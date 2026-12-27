@@ -45,6 +45,7 @@ const viewer = $('viewer')
 for (const [k,v] of Object.entries(areas)) $('area').add(new Option(v,k))
 for (const [label] of shortcuts) {
   const button = el('button',label)
+  button.dataset.topic = label
   button.onclick = () => { topic = label; render() }
   $('shortcuts').append(button)
 }
@@ -83,7 +84,7 @@ function render() {
     const text = normalize(p.search)
     return shortcuts.get(topic)(p) && words.every(word => text.includes(word))
   })
-  for (const btn of $('shortcuts').children) btn.setAttribute('aria-pressed',String(btn.textContent === topic))
+  for (const btn of $('shortcuts').children) btn.setAttribute('aria-pressed',String(btn.dataset.topic === topic))
   $('grid').replaceChildren(...selection.map(tile))
   $('empty').hidden = selection.length > 0
   $('export').disabled = selection.length === 0

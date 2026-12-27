@@ -199,7 +199,8 @@
     }
   });
   const resize=()=>{
-    document.documentElement.style.setProperty('--header',document.querySelector('header').offsetHeight+'px');
+    const barHeight = document.querySelector('.site-head')?.offsetHeight || 0;
+    document.documentElement.style.setProperty('--header',(document.querySelector('header').offsetHeight+barHeight)+'px');
     fit();
   };
   addEventListener('hashchange',route);

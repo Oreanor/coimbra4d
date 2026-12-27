@@ -68,6 +68,8 @@
     catalogue: ["Каталог","Catalogue","Catálogo"],
     mnmc: ["Каталог MNMC","MNMC catalogue","Catálogo do MNMC"],
     second: ["Второй экземпляр","Second specimen","Segundo exemplar"],
+    emerita: ["Аналог · Эмерита","For comparison · Emerita","Para comparação · Emerita"],
+    variant: ["Другая разновидность","Different variety","Outra variante"],
     figure: ["Ж. де Аларкан · PDF 71, рис. 37","J. de Alarcão · PDF 71, fig. 37","J. de Alarcão · PDF 71, fig. 37"],
     sources: ["О коллекции и источниках","Collection and sources","Coleção e fontes"],
     top: ["Наверх ↑","Back to top ↑","Voltar ao topo ↑"],

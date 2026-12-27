@@ -1,0 +1,41 @@
+body { --green:#164b42; --line:#dedbd1; --ink:#173834; color:var(--ink); background:#f7f5ef; font-family:system-ui,sans-serif }
+.wrap { width:min(1240px,92%) }
+header { background:linear-gradient(112deg,#123732,#194b42); padding:0 0 25px; color:#fffaf0 }
+header .wrap { padding:0; display:block }
+header .topbar { display:flex; align-items:center; gap:28px; min-height:72px; border-bottom:1px solid #e6d3a636; margin-bottom:25px; font-size:15px }
+.topbar a { text-decoration:none; color:inherit }
+.topbar .home { margin-right:auto; font:25px Georgia,serif; display:flex; align-items:center; gap:10px }
+.home svg { color:#dcbc81; width:39px; height:39px }
+.topbar a:hover, .topbar a[aria-current] { color:#e8cf9d }
+.topbar a[aria-current] { text-decoration:underline; text-underline-offset:7px }
+.languages { display:flex; padding:2px; border:1px solid #e6d3a64a; border-radius:7px }
+.languages button { padding:0; min-height:31px; width:35px; font-size:12px; font-weight:600; border:0; border-radius:4px; background:transparent; color:inherit }
+.languages button:hover { color:#e8cf9d }
+.languages button[aria-pressed=true] { color:#173834; background:#e8cf9d }
+header h1 { font:normal clamp(34px,4vw,55px)/1.12 Georgia,serif; margin:4px 0 10px }
+header .small { color:#e8cf9d; margin:0 0 9px }
+header .directory { color:#e8cf9d; margin:15px 0 0; font:500 14px/1.5 system-ui; padding:0; background:none; border:0 }
+header summary { cursor:pointer; padding:3px 0; width:fit-content; color:inherit }
+.directory nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:8px 18px; padding:14px 0 0 }
+.directory a { display:inline; margin:0; color:#fffaf0; text-decoration:none }
+.directory a:hover { text-decoration:underline }
+article { border-radius:10px; background:#fffefa }
+input,select,button { max-width:100%; min-width:0 }
+#detail { width:min(225px,100%) }
+#view { max-width:min(100%,325px) }
+#themes button, #modes button { border-radius:30px }
+#themes button[aria-pressed=true], #modes button[aria-pressed=true] { background:var(--green); color:#fff }
+@media(max-width:800px){
+  header .topbar { gap:14px; font-size:14px }
+}
+@media(max-width:700px){
+  header .topbar { display:grid; grid-template-columns:repeat(3,auto); gap:15px 5px; padding:14px 0 18px; margin-bottom:20px; justify-content:space-between }
+  .topbar .home { grid-column:1/3; font-size:21px }
+  .topbar .languages { grid-column:3; grid-row:1; justify-self:end }
+  .topbar .languages button { width:32px }
+  .topbar [aria-current] { justify-self:start }
+  .topbar a:last-of-type { justify-self:end }
+  #filters select, .filters select, .appearance select { width:100%; max-width:100% }
+  #filters #q, .filters #q { flex-basis:100% }
+  .line { flex-wrap:wrap }
+}

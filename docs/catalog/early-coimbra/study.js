@@ -77,6 +77,15 @@ function options() {
     rows.sort((a,b)=>a.p.inspected.individual.n-b.p.inspected.individual.n);
   for (const {p,i} of rows) select.add(new Option(markNumber(p,i) + ' · ' + street(p), i));
 }
+if (medieval) {
+  const requested = new URLSearchParams(location.search).get('filter');
+  const filter = byId('filter');
+  if (requested && Array.from(filter.options).some(option => option.value === requested)) {
+    filter.value = requested;
+    if (!inSelection(marks[current])) current = marks.findIndex(inSelection);
+    if (current < 0) { filter.value = 'all'; current = 0; }
+  }
+}
 options();
 
 function kingdomMark(p, i) {

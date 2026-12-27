@@ -103,13 +103,16 @@ window.coinStand = {
       catalog: "Villaronga, с. 289; Farrés 1865 или 1866; MNMC кат. 11",
       find: "Двор епископского дворца.",
       scope: "Коимбра",
-      image: "",
+      image: "img/rpc-487536-obv.jpg",
+      image2: "img/rpc-487536-rev.jpg",
+      photoSource: "https://rpc.ashmus.ox.ac.uk/coin/487536",
+      photoCredit: "RPC I 32 · 4 · Ibercoin",
       page: 76,
       inv: 12973,
       size: 26,
       weight: "5,1",
-      imageNote: "В каталоге под № 11 есть только описание. Рядом помещено фото асса с алтарём.",
-      kind: "none"
+      imageNote: "У MNMC № 11 стёрта легенда. Для сравнения показан RPC I 32, экземпляр 4 с лучистой головой и городскими воротами.",
+      kind: "example"
     },
     {
       id: "calagurris-bull",
@@ -343,9 +346,12 @@ window.coinStand = {
       catalog: "Miles 123; Pliego 174; CNV 135",
       find: "Чекан Иминия.",
       scope: "Коимбра",
-      image: "",
-      imageNote: "Аларкан упоминает чеканку при этом короле. Отдельное изображение для этого типа не подтверждено.",
-      kind: "none"
+      image: "img/liuva.jpg",
+      photoSource: "https://commons.wikimedia.org/wiki/File:LiuvaII_Tremis_Emerita.jpg",
+      photoCredit: "Numismática Pliego · CC BY-SA 3.0",
+      comparison: "emerita",
+      imageNote: "На фото тремисс того же короля из Эмериты (Мерида). Описание относится к чекану Коимбры.",
+      kind: "example"
     },
     {
       id: "vis-sisebut",
@@ -374,9 +380,12 @@ window.coinStand = {
       catalog: "Miles 294; Pliego 484; CNV 384",
       find: "Чекан Эминия.",
       scope: "Коимбра",
-      image: "",
-      imageNote: "Аларкан упоминает чеканку при этом короле. Отдельное изображение для этого типа не подтверждено.",
-      kind: "none"
+      image: "img/chintila.jpg",
+      photoSource: "https://www.maravedis.net/monedas/676-458.html",
+      photoCredit: "Maravedis.net · Chintila",
+      comparison: "emerita",
+      imageNote: "На фото тремисс того же короля из Эмериты (Мерида). Описание относится к чекану Коимбры.",
+      kind: "example"
     },
     {
       id: "vis-emerita",
@@ -553,13 +562,17 @@ window.coinStand = {
       catalog: "AG S1 04.02; FV SI 06.07; MNMC кат. 469",
       find: "Криптопортик, 1993 год.",
       scope: "Коимбра",
-      image: "",
+      image: "img/sancho-18147-obv.jpg",
+      image2: "img/sancho-18147-rev.jpg",
+      photoSource: "https://www.portugalmoedas.com.pt/pt/moedas-de-d-sancho-i-1185-1211/18147-dinheiro-bolhao-de-d-sancho-i-1185-1211-legenda-portvgal-rex-sancio-ref-alberto-gomes-s10202-mbc.html",
+      photoCredit: "Portugal Moedas · 18147",
+      comparison: "variant",
       page: 345,
       inv: 13431,
       size: 17,
       weight: "0,3",
-      imageNote: "У записи № 469 фотография отсутствует.",
-      kind: "none"
+      imageNote: "На фото другая разновидность диньейру Саншу I (AG S1 02.02) с четырьмя щитками. У описанного экземпляра MNMC № 469 пять щитков.",
+      kind: "example"
     },
     {
       id: "sancho-i-mealha",

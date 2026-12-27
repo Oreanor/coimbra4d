@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коимбра</title>
+<link rel="stylesheet" href="sections.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1080px,91%);margin:clamp(28px,6vw,78px) auto;display:grid;grid-template-columns:2fr 1fr;gap:7%}
+h1,h2{font:normal clamp(36px,4vw,56px)/1.1 Georgia,serif;margin:14px 0 24px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px}
+small{font-size:12px;letter-spacing:.13em;color:#875524;text-transform:uppercase;font-weight:bold}
+p{font:21px/1.6 Georgia,serif;margin-bottom:32px}
+a{color:#164b42;text-underline-offset:4px}
+#action{display:inline-block;background:#164b42;color:#fffaf0;text-decoration:none;padding:11px 20px;border-radius:7px;margin:0 16px 14px 0}
+#action:hover{background:#236256}
+aside{background:#fffefa;border:1px solid #dedbd1;border-radius:12px;padding:24px}
+aside a{display:block;text-decoration:none;padding:8px 0;border-top:1px solid #e6e2d9;font-size:15px}
+aside a[aria-current],aside a:hover{color:#905926;text-decoration:underline}
+#file{font:13px system-ui;color:#5a645e;overflow-wrap:anywhere}
+@media(max-width:720px){main{grid-template-columns:100%;gap:24px}}
+</style>
+<script defer src="locale.js"></script>
+<script defer src="section-labels.js"></script>
+<script defer src="sections.js" data-section="guide"></script>
+<script defer src="guide.js"></script>
+</head>
+<body><main><article>
+<small></small><h1></h1><p id="description"></p>
+<a id="action"></a><a id="original"></a><p id="file"></p>
+</article><aside><h2></h2><div id="list"></div></aside></main></body></html>

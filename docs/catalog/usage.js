@@ -1,4 +1,5 @@
 'use strict';
+const {t:tr,locale,mount}=window.archiveUI;
 const byId=id=>document.getElementById(id);
 const [names,tags]=window.atlasTags;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^а-яa-z0-9]+/g,' ').trim();
@@ -14,12 +15,13 @@ const el=(tag,text='',cls='')=>{
  const n=document.createElement(tag); n.textContent=text; n.className=cls; return n;
 };
 function link(path,text){
- const a=el('a',text);
+ const a=el('a',tr(text));
  if(/^https?:\/\//i.test(path))a.href=path;
  else {
   const [file,fragment]=path.split('#');
   a.href='../../'+file.split('/').map(encodeURIComponent).join('/')+(fragment?'#'+fragment:'');
  }
+ if(a.pathname.endsWith('.html'))a.href=locale.localized(a.href);
  a.target='_blank'; a.rel='noopener noreferrer';
  return a;
 }
@@ -141,12 +143,12 @@ function entry(rec,e,citation=false){
 }
 function card(r){
  const item=el('article'), left=el('div'), right=el('div');
- left.append(el('span',r.state,'badge'+(states.indexOf(r.state)<2?' done':'')));
- if(r.again)left.append(el('span','Вернуться','badge next'));
- left.append(el('div',[...r.codes,r.group,r.pages?r.pages+' с.':''].filter(Boolean).join(' · '),'meta'));
+ left.append(el('span',tr(r.state),'badge'+(states.indexOf(r.state)<2?' done':'')));
+ if(r.again)left.append(el('span',tr('Вернуться'),'badge next'));
+ left.append(el('div',[...r.codes,tr(r.group),r.pages?r.pages+' '+tr('с.'):''].filter(Boolean).join(' · '),'meta'));
  const thumbnail=r.thumb||(r.reviews.length&&/\.(jpe?g|png|webp)$/i.test(r.source)?r.source:'');
  if(thumbnail&&r.source){
-  const preview=link('docs/'+r.source,'');preview.className='thumb';preview.title='Открыть местный файл';
+  const preview=link('docs/'+r.source,'');preview.className='thumb';preview.title=tr('Открыть местный файл');
   const img=el('img');img.alt=r.title;img.loading='lazy';img.decoding='async';
   img.onerror=()=>preview.remove();
   img.src='../'+thumbnail.split('/').map(encodeURIComponent).join('/');
@@ -163,7 +165,7 @@ function card(r){
  if(r.book)links.append(link('docs/coimbra-timeline/literature/literature.md','Библиография'));
  if(r.manifest)links.append(link(r.manifest,'Опись'));
  left.append(links);
- const refs=details('Код, файлы и упоминания');
+ const refs=details(tr('Код, файлы и упоминания'));
  refs.append(el('code',r.id));
  for(const f of r.files)refs.append(link('docs/'+f,f));
  for(const f of r.refs)refs.append(link(f,f));
@@ -181,7 +183,7 @@ function card(r){
  }
  if(r.hints.length){
   const hint=el('div','','hint');
-  hint.append(el('strong','Подсказка · '+r.hints.join(', ')),el('p','По описи или поиску в тексте. Требуется просмотр.','meta'));
+  hint.append(el('strong',tr('Подсказка')+' · '+r.hints.map(tr).join(', ')),el('p',tr('По описи или поиску в тексте. Требуется просмотр.'),'meta'));
   if(r.captions.length)hint.append(el('p',r.captions.join(' · '),'meta'));
   if(r.look&&r.source?.endsWith('.pdf')){
    for(const phrase of r.look.split('; ')){
@@ -200,7 +202,7 @@ function card(r){
  }
  if(r.question&&!r.entries.some(e=>e.next===r.question)){
   const q=el('div','','question');
-  q.append(el('strong',r.book==='no'?'Найти публикацию':'Вопрос из библиографии'),el('p',r.question));right.append(q);
+  q.append(el('strong',r.book==='no'?tr('Найти публикацию'):tr('Вопрос из библиографии')),el('p',r.question));right.append(q);
  }
  const blocks=[];
  for(const e of r.entries)if(e.result&&!visible.has(e))blocks.push(entry(r,e));
@@ -210,18 +212,18 @@ function card(r){
   blocks.push(note);
  }
  if(r.citations.length){
-  const cites=details('Что указано в карточках · '+r.citations.length);
-  cites.append(el('p','Приведён весь вывод со списком источников в карточке. Даты и степень уверенности относятся к этому выводу.','meta'));
+  const cites=details(tr('Что указано в карточках')+' · '+r.citations.length);
+  cites.append(el('p',tr('Приведён весь вывод со списком источников в карточке. Даты и степень уверенности относятся к этому выводу.'),'meta'));
   for(const e of r.citations)cites.append(entry(r,e,true));
   blocks.push(cites);
  }
  if(blocks.length&&!visible.size)right.append(blocks.shift());
  if(blocks.length){
-  const extra=details('Остальные записи · '+blocks.length);
+  const extra=details(tr('Остальные записи')+' · '+blocks.length);
   extra.append(...blocks); right.append(extra);
  }
- if(!visible.size&&r.why&&!r.question&&r.why!==r.title)right.append(el('p','Метка атласа · '+r.why,'meta'));
- if(!right.childNodes.length)right.append(el('p',r.refs.length?'Есть упоминания. Проверить, какие данные отсюда взяли.':'Выводы пока не записаны.','meta'));
+ if(!visible.size&&r.why&&!r.question&&r.why!==r.title)right.append(el('p',tr('Метка атласа')+' · '+r.why,'meta'));
+ if(!right.childNodes.length)right.append(el('p',r.refs.length?tr('Есть упоминания. Проверить, какие данные отсюда взяли.'):tr('Выводы пока не записаны.'),'meta'));
  item.append(left,right);return item;
 }
 const q=byId('q'), group=byId('group'), state=byId('state');
@@ -246,7 +248,7 @@ function more(){
  shown=Math.min(shown+24,selected.length);
  byId('more').hidden=shown>=selected.length;
  byId('save').disabled=!selected.length;
- byId('status').textContent=selected.length?'Показано '+shown+' из '+selected.length+' · во всём журнале '+rows.length:'Совпадений нет. Попробуйте снять фильтры.';
+ byId('status').textContent=selected.length?tr('Показано')+' '+shown+' '+tr('из')+' '+selected.length+' · '+tr('во всём журнале')+' '+rows.length:tr('Совпадений нет. Попробуйте снять фильтры.');
 }
 function render(){
  const words=norm(q.value).split(' ').filter(Boolean);
@@ -259,7 +261,7 @@ function render(){
   (exact?r===exact:words.every(w=>r.search.includes(w))));
  Object.entries(modes).forEach(([name,predicate],i)=>{
   const b=byId('modes').children[i];
-  b.textContent=name+' · '+base.filter(predicate).length;
+  b.textContent=tr(name)+' · '+base.filter(predicate).length;
   b.setAttribute('aria-pressed',String(name===mode));
  });
  selected=base.filter(modes[mode]);shown=0;byId('items').replaceChildren();more();
@@ -270,11 +272,11 @@ for(const control of selectors)control.onchange=render;
 byId('clear').onclick=()=>{for(const control of [q,...selectors])control.value='';mode='Все';render()};
 byId('more').onclick=more;
 function exportRows(items){
- const lines=[['Код','Название','Вид','Состояние','Сведения','Объект','Задача','Где','Что взяли','К чему вернуться','Дата','Основание','Файл или адрес','Теги и назначение','Облик города','Детали облика','Подсказки без проверки']];
+ const lines=[['Код','Название','Вид','Состояние','Сведения','Объект','Задача','Где','Что взяли','К чему вернуться','Дата','Основание','Файл или адрес','Теги и назначение','Облик города','Детали облика','Подсказки без проверки'].map(tr)];
  for(const r of items){
   const emit=(kind,e)=>{
    const review=r.reviews.find(x=>x.entry===e);
-   lines.push([r.id,r.title,r.group,r.state,kind,e.object,e.purpose,e.where,e.result,e.next,e.date,e.ref,r.source||r.url,[...r.info,r.tags,r.why].filter(Boolean).join(' · '),review?.kind,review?.topics.join(', '),[...r.hints,r.look].filter(Boolean).join(' · ')]);
+   lines.push([r.id,r.title,tr(r.group),tr(r.state),tr(kind),e.object,e.purpose,e.where,e.result,e.next,e.date,e.ref,r.source||r.url,[...r.info,r.tags,r.why].filter(Boolean).join(' · '),tr(review?.kind),review?.topics.map(tr).join(', '),[...r.hints,r.look].filter(Boolean).join(' · ')]);
   };
   for(const e of r.entries)emit(e.result?'Выписка':'Вопрос',e);
   for(const e of r.citations)emit('По карточке',e);
@@ -290,4 +292,4 @@ byId('save').onclick=()=>{
  const a=el('a');a.download='coimbra-usage.tsv';a.href=URL.createObjectURL(blob);a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-render();
+mount(render);

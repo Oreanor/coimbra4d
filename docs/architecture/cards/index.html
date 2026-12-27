@@ -4,6 +4,10 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:3vw;background:#f4f1e9;color:#242f2d;max-width:1540px;font:16px/1.5 system-ui}h1,h2{font:normal 2.4em Georgia;margin:.4em 0}h2{font-size:1.35em}a{color:#155850}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between}nav{padding:1em 0;position:sticky;top:0;background:#f4f1e9;z-index:2}input,select,button{font:inherit;border:1px solid #b1bdb5;background:white;padding:.45em;border-radius:4px;max-width:100%}input{flex:1;min-width:170px}button{cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:20px;align-items:start}article{padding:14px;background:white;border-top:3px solid #206957;max-width:680px}small{color:#805130}figure{margin:0;display:grid;place-items:center;aspect-ratio:4/3;background:#edeae4;overflow:hidden}img{width:100%;height:100%;min-height:0;object-fit:contain;grid-area:1/1}figure{grid-template:100%/100%}img.side{width:75%;height:133.33%;max-width:none}footer{gap:4px;margin:.7em 0}footer button{font-size:13px;border:none;background:#e4efea;color:#1c544a;padding:3px 6px}p{font-size:14px}article>a{margin-right:12px;font-size:14px}button:hover{background:#c9e6d9}output{font-variant-numeric:tabular-nums}
 </style>
+<link rel="stylesheet" href="../../catalog/sections.css">
+<script defer src="../../catalog/locale.js"></script>
+<script defer src="../../catalog/section-labels.js"></script>
+<script defer src="../../catalog/sections.js" data-section="cards"></script>
 <header><h1>Коимбра на открытках</h1><a href="matches.md">Сверка с архивом</a></header>
 Поиск по месту, деталям, номеру и подписи. Нажмите тег, чтобы увидеть все связанные виды. Снимок открывает оригинал.
 <nav><input id="query" type="search" aria-label="Поиск" placeholder="Например, Santa Cruz или крыши"><select id="group" aria-label="Коллекция"><option value="">Обе коллекции</option><option value="own">Личные открытки</option><option value="chiado">Выставка Chiado</option></select><select id="filter" aria-label="Тег"></select><button id="clear">Сбросить</button><output id="count"></output></nav>

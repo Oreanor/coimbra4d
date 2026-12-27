@@ -1,4 +1,5 @@
 'use strict';
+const {t:tr,locale,mount}=window.archiveUI;
 const $=id=>document.getElementById(id);
 const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^а-яa-z0-9]+/g,' ').trim();
 const topics={
@@ -66,7 +67,7 @@ function element(tag,txt='',cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;
 }
 function makeLink(href,label){
- const a=element('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+ const a=element('a',label);a.href=/\.html(?:[?#]|$)/.test(href)?locale.localized(href):href;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function local(p){
  const [name,pg]=p.split('#page=');
@@ -75,7 +76,7 @@ function local(p){
 function references(article,label,links){
  if(!links?.length)return;
  const box=element('details','','references');
- box.append(element('summary',label+' · '+links.length));
+ box.append(element('summary',tr(label)+' · '+links.length));
  const list=element('ul');
  const priority=p=>p.startsWith('catalog/facts/')?0:p.startsWith('../data/cards/')?1:p.endsWith('.md')?2:3;
  for(const {file,pages} of [...links].sort((a,b)=>priority(a.file)-priority(b.file))){
@@ -97,13 +98,13 @@ function chip(label,title,action){
 function tagBlock(t){
  const box=element('div','','tags'),chips=element('div','','chips');
  const [kind,ids,when,topic,why,hand,look]=t;
- chips.append(chip(kind,'Показать все: '+kind,()=>{$('what').value=kind;render();}));
+ chips.append(chip(tr(kind),tr('Показать все')+': '+tr(kind),()=>{$('what').value=kind;render();}));
  if(when)chips.append(element('span',when,'when'));
- if(topic)chips.append(chip(topic,'Искать по теме',()=>{$('q').value=topic;render();}));
- for(const i of ids.slice(0,6))chips.append(chip(tagNames[i]||i,'Все источники об этом: '+i,()=>{object=i;render();}));
+ if(topic)chips.append(chip(tr(topic),tr('Искать по теме'),()=>{$('q').value=topic;render();}));
+ for(const i of ids.slice(0,6))chips.append(chip(tagNames[i]||i,tr('Все источники об этом')+': '+i,()=>{object=i;render();}));
  box.append(chips);
- if(why)box.append(element('p',(hand?'Зачем: ':'')+why));
- if(look)box.append(element('p','Что искать: '+look,'look'));
+ if(why)box.append(element('p',(hand?tr('Зачем')+': ':'')+why));
+ if(look)box.append(element('p',tr('Что искать')+': '+look,'look'));
  return box;
 }
 // A sheet from a large book carries the tags of the whole book. It counts for an object only if the book is about few of them.
@@ -117,7 +118,7 @@ function card([kind,name,path,desc,,url,thumb,y,z,id,,png]){
   const prev=makeLink(dest||local(thumb),'');prev.className='preview';prev.title=name;
   const img=element('img');img.alt=name;img.loading='lazy';img.src=local(thumb);prev.append(img);a.append(prev);
  }
- const body=element('div','','body'),k=element('div',kind,'kind');
+ const body=element('div','','body'),k=element('div',tr(kind),'kind');
  k.append(element('span',y&&z&&y!==z?y+' – '+z:y||''));
  const title=element('h2');title.append(dest?makeLink(dest,name):name);
  body.append(k,title);
@@ -131,12 +132,12 @@ function card([kind,name,path,desc,,url,thumb,y,z,id,,png]){
  const nav=element('div','','links');
  if(kind==='Топоним'){
   for(const [,v,refs] of desc.matchAll(/(?:Loureiro |; )(II?) (\d+(?:, \d+)*)/g)){
-   for(const p of refs.split(', '))nav.append(makeLink('loureiro-'+v.toLowerCase()+'.html?p='+p,'Лоурейру · '+v+' · '+p));
+   for(const p of refs.split(', '))nav.append(makeLink('loureiro-'+v.toLowerCase()+'.html?p='+p,tr('Лоурейру')+' · '+v+' · '+p));
   }
  }
  if(kind==='Се-Велья'){
   const stamp=path.match(/_(\d{6})\.jpg$/)?.[1];
-  if(stamp)nav.append(makeLink('../architecture/sevelha/tomo-i.html?foto='+stamp,'Читать в томе I'));
+  if(stamp)nav.append(makeLink('../architecture/sevelha/tomo-i.html?foto='+stamp,tr('Читать в томе')+' I'));
  }
  if(kind==='Лоурейру'){
   const shot=path.match(/\/toponimia\/t([12])\/.*-(\d{6})\.jpg$/);
@@ -146,29 +147,29 @@ function card([kind,name,path,desc,,url,thumb,y,z,id,,png]){
   const reader=v=>'loureiro-'+v.toLowerCase()+'.html?';
   if(shot){
    const v='I'.repeat(Number(shot[1]));
-   nav.append(makeLink(reader(v)+'foto='+shot[2],'Читать в томе '+v));
+   nav.append(makeLink(reader(v)+'foto='+shot[2],tr('Читать в томе')+' '+v));
   }
-  if(article)nav.append(makeLink(reader(article[1])+'p='+article[2],'Читать в томе '+article[1]));
-  if(index)for(const p of index[2].split(/, */))nav.append(makeLink(reader(index[1])+'p='+p,'Читать с. '+p));
+  if(article)nav.append(makeLink(reader(article[1])+'p='+article[2],tr('Читать в томе')+' '+article[1]));
+  if(index)for(const p of index[2].split(/, */))nav.append(makeLink(reader(index[1])+'p='+p,tr('Читать с.')+' '+p));
   if(illustration){
    const v=illustration[1],p=desc.match(/вклейка у с\. (\d+)/)?.[1]||illustration[2];
-   nav.append(makeLink(reader(v)+'p='+p,'Иллюстрация в томе '+v));
+   nav.append(makeLink(reader(v)+'p='+p,tr('Иллюстрация в томе')+' '+v));
   }
  }
  if(path&&/\.(?:pdf|jpe?g|png|tiff?|webp|gif)(?:#page=\d+)?$/i.test(path)||kind==='Текст'||kind==='По ссылке')
-  nav.append(makeLink('usage.html?source='+encodeURIComponent(path?.split('#')[0]||id),'Что взяли'));
- if(photos.has(path))nav.append(makeLink('../architecture/photos/index.html#'+id,'Сравнить виды'));
- if(path)nav.append(makeLink(local(path),path.includes('#page=')?'PDF · '+path.split('#page=')[1]:kind==='Объект'?'Данные':'Открыть файл'));
+  nav.append(makeLink('usage.html?source='+encodeURIComponent(path?.split('#')[0]||id),tr('Что взяли')));
+ if(photos.has(path))nav.append(makeLink('../architecture/photos/index.html#'+id,tr('Сравнить виды')));
+ if(path)nav.append(makeLink(local(path),path.includes('#page=')?'PDF · '+path.split('#page=')[1]:kind==='Объект'?tr('Данные'):tr('Открыть файл')));
  if(png)nav.append(makeLink(local(png),'PNG · 600 dpi'));
- if(href)nav.append(makeLink(href,'Источник ↗'));
- if(kind==='Лист'&&thumb&&path.includes('#page='))nav.append(makeLink(local(thumb),'Превью'));
+ if(href)nav.append(makeLink(href,tr('Источник ↗')));
+ if(kind==='Лист'&&thumb&&path.includes('#page='))nav.append(makeLink(local(thumb),tr('Превью')));
  if(nav.children.length)a.append(nav);
  return a;
 }
 function more(){
  for(const row of results.slice(shown,shown+36))$('grid').append(card(row[0]));
  shown=Math.min(shown+36,results.length);
- $('status').textContent=results.length?'Показано '+shown+' из '+results.length.toLocaleString('ru'):'Совпадений нет. Попробуйте убрать дату или выбрать другую тему.';
+ $('status').textContent=results.length?tr('Показано')+' '+shown+' '+tr('из')+' '+results.length.toLocaleString(locale.lang):tr('Совпадений нет. Попробуйте убрать дату или выбрать другую тему.');
  $('more').hidden=shown>=results.length;
 }
 function render(){
@@ -186,18 +187,18 @@ function render(){
   }
   return words.some(w=>s.includes(w))&&tokens.every(group=>group.some(w=>s.includes(w)));
  });
- for(const b of $('themes').children)b.setAttribute('aria-pressed',String(b.textContent===topic));
- $('object').hidden=!object;$('object').textContent='Объект: '+(tagNames[object]||object)+' ×';
+ for(const b of $('themes').children)b.setAttribute('aria-pressed',String(b.dataset.topic===topic));
+ $('object').hidden=!object;$('object').textContent=tr('Объект')+': '+(tagNames[object]||object)+' ×';
  shown=0;$('grid').replaceChildren();more();
 }
 for(const t of Object.keys(topics)){
- const b=element('button',t);
+ const b=element('button',t);b.dataset.topic=t;
  b.addEventListener('click',()=>{topic=t;render();});$('themes').append(b);
 }
 for(const cat of new Set(rows.map(r=>r[0][0])))$('type').add(new Option(cat,cat));
 const kinds=new Map();
 for(const [,,t] of rows)if(t)kinds.set(t[0],(kinds.get(t[0])||0)+1);
-for(const [k,n] of [...kinds].sort((a,b)=>b[1]-a[1]))$('what').add(new Option(k+' · '+n,k));
+for(const [k,n] of [...kinds].sort((a,b)=>b[1]-a[1]))$('what').add(new Option(k[0].toUpperCase()+k.slice(1)+' · '+n,k));
 $('object').addEventListener('click',()=>{object='';render();});
 let timer;
 $('more').addEventListener('click',more);
@@ -205,4 +206,4 @@ $('filters').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(
 $('clear').addEventListener('click',()=>{for(const x of ['q','from','to','type','what'])$(x).value='';object='';$('inside').checked=false;topic='Все';render();});
 const asked=new URLSearchParams(location.search);
 $('q').value=asked.get('q')||'';$('what').value=asked.get('what')||'';object=asked.get('object')||'';
-render();
+mount(render);

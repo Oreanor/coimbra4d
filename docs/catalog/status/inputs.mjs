@@ -15,6 +15,7 @@ const files = [
   'docs/coimbra-timeline/data-in/seen-2026.json', 'docs/coimbra-timeline/dossiers/evidence.json',
   'docs/catalog/objects.tsv', 'docs/catalog/usage-data.js',
   ...journalInputs,
+  ...['locale.js','section-labels.js','sections.js','sections.css'].map(f=>'docs/catalog/'+f),
   'lib/coimbra.ts', 'lib/town/years.ts', 'lib/town/placeTexts.ts',
   'scripts/town/outlines.mjs', 'scripts/town/plots.mjs',
   ...[...scripts,'template.html','style.css','parts.tsv','build.mjs','inputs.mjs','data.mjs','gaps.mjs'].map(f=>'docs/catalog/status/'+f),

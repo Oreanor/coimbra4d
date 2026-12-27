@@ -7,14 +7,12 @@
   const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
   const filter = { period: "", saved: false };
   const reader = $("reader");
-  const languageKey = "coimbra.coins.language";
-  let initial = "ru";
+  const locale = window.coimbraLocale;
+  const provenance = t => ui[t.comparison] || kinds[t.kind];
   const saved = new Set();
   const storageKey = "coimbra.coins.saved";
   let visible = [], sequence = [], current, view = "grid";
   try {
-    const stored = localStorage.getItem(languageKey);
-    if (Object.hasOwn(languages, stored)) initial = stored;
     for (const id of JSON.parse(localStorage.getItem(storageKey) || "[]")) {
       if (window.coinStand.types.some(t => t.id === id)) saved.add(id);
     }
@@ -135,7 +133,7 @@
       const show = t.captions ? [srcs[variant]] : srcs;
       art = show.map((src,i) => {
         const label = t.captions ? t.captions[variant] : show.length === 2 && t.id !== "calagurris-bull"
-          ? [ui.obverse,ui.reverse][i] : kinds[t.kind];
+          ? [ui.obverse,ui.reverse][i] : provenance(t);
         return `<img ${large ? "" : 'loading="lazy"'} src="${src}" alt="${t.name}, ${t.reign} · ${label}">`;
       }).join("");
     }
@@ -145,12 +143,12 @@
   function card(t) {
     return `<article>
       ${tag(t)}
-      <button class="open" data-open="${t.id}" aria-haspopup="dialog" aria-label="${t.name} · ${t.reign} · ${ui.metals[t.metal]} · ${kinds[t.kind]}">
+      <button class="open" data-open="${t.id}" aria-haspopup="dialog" aria-label="${t.name} · ${t.reign} · ${ui.metals[t.metal]} · ${provenance(t)}">
         <span class="mount">${illustration(t)}</span>
         <span class="description">
           <span class="title">${t.name}</span>
           <span class="reign">${t.reign}</span>
-          <span class="provenance" data-kind="${t.kind}">${kinds[t.kind]}${t.captions ? " · " + ui.variants : t.scope === "Коимбра" && t.kind !== "example" ? " · " + ui.city : ""}</span>
+          <span class="provenance" data-kind="${t.kind}">${provenance(t)}${t.captions ? " · " + ui.variants : t.scope === "Коимбра" && t.kind !== "example" ? " · " + ui.city : ""}</span>
           ${icon("arr")}
         </span>
       </button>
@@ -197,6 +195,8 @@
     const link = (href, label) => `<a class="source" href="${href}" target="_blank" rel="noopener">${label} ${icon("out")}</a>`;
     const links = [];
     if (t.page) links.push(link(books.mnmc + "#page=" + t.page, ui.mnmc + " · PDF " + t.page));
+    if (t.photoSource) links.push(link(t.photoSource,t.photoCredit));
+    if (t.id === "vis-liuwa") links.push(link("https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 3.0"));
     if (t.photoPage) links.push(link(books.mnmc + "#page=" + t.photoPage, ui.image + " · PDF " + t.photoPage));
     if (t.id === "fernando-pilart") links.push(link(books.mnmc + "#page=384", ui.second + " · PDF 384"));
     if (t.period === "visigoth" && !t.commons) links.push(link(books.alarcao + "#page=71", ui.figure));
@@ -237,7 +237,7 @@
     const p = periods.find(p => p.id === t.period);
     $("content").innerHTML = `<div class="detail">${viewer(t)}
       <div class="sheet" aria-live="polite">
-        <div class="reader-label">${tag(t)}${kinds[t.kind]}${bookmark(t)}</div>
+        <div class="reader-label">${tag(t)}${provenance(t)}${bookmark(t)}</div>
         <h2 id="title">${t.name}</h2><p class="reign">${t.reign}</p>
         ${t.inv ? `<div class="measure"><span>MNMC ${t.inv}</span><span>${t.size} ${ui.unit[0]}</span><span>${t.weight} ${ui.unit[1]}</span></div>` : ""}
         <dl>
@@ -316,8 +316,8 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (b?.dataset.lang) {
-      setLanguage(b.dataset.lang);
-      try { localStorage.setItem(languageKey,b.dataset.lang); } catch {}
+      locale.set(b.dataset.lang);
+      setLanguage(locale.lang);
     } else if (b?.dataset.open) {
       const t = byId.get(b.dataset.open);
       sequence = visible.includes(t) ? visible : [t];
@@ -351,5 +351,5 @@
       plate.innerHTML = icon("book") + ui.failed;
     }
   },true);
-  setLanguage(initial);
+  setLanguage(locale.lang);
 })();

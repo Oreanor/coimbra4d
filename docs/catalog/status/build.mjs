@@ -25,7 +25,11 @@ const exported = statSync('docs/catalog/usage-data.js').mtimeMs;
 const preview = process.argv.includes('--live') && journalInputs.some(f=>statSync(f).mtimeMs>exported);
 const data = snapshot(preview ? JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',
   ['-X','utf8','docs/catalog/usage.py','--status'],{windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024})) : undefined);
+const ui = ['locale.js', 'section-labels.js', 'sections.js'].map(file=>read('../'+file)).join('\n');
+new Script(ui);
 const html = read('template.html')
+  .replace('</head>',()=>'<style>'+read('../sections.css')+'</style></head>')
+  .replace('</body>',()=>'<script data-section="status">'+ui+'</script></body>')
   .replace('/* STYLE */',()=>read('style.css'))
   .replace('/* SCRIPT */',()=>js)
   .replace('/* DATA */',()=>JSON.stringify(data).replaceAll('<','\\u003c'));
