@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { LngLat } from '../src/world3d/mercator.ts';
 import { lngFrom01, latFrom01, mercatorPerMeter, mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
 import { FORUM, NEAR_AT, NEAR_REACH, NEAR_ZOOM } from './coimbra.ts';
-import { metresFrom } from './FreeEye.ts';
+import { DECK_DEPTH, deckStop, metresFrom } from './FreeEye.ts';
 import { PlaceMap, type Inside, type PlaceOptions } from './PlaceMap.ts';
 import type { Volume } from './town/markers.ts';
 import { ageOf, aged, countAges, type HouseAge } from './town/ages.ts';
@@ -59,6 +59,7 @@ export class TownMap extends PlaceMap {
   private deckOf: typeof deckOf | null = null;
   /** the roadways of the bridges, for whoever goes over them */
   private decks: ((x: number, z: number) => number | null)[] = [];
+  private bridges: typeof this.decks = [];
   private readonly wantsTown: boolean;
   private readonly matrix = new THREE.Matrix4();
   private over = false;
@@ -136,16 +137,27 @@ export class TownMap extends PlaceMap {
 
   /** Where one stands at a place, m over the sea: on a bridge its roadway, in the Botanical Garden its terrace, unless one is under it (`from`: where one comes from). */
   override floorAt(at: LngLat, from: number | null) {
-    const land = super.floorAt(at, from);
-    if (!this.decks.length) return land;
+    let land = super.floorAt(at, from);
+    if (!this.decks.length && !this.solids) return land;
     const [east, north] = metresFrom(at, FORUM);
-    for (const deck of this.decks) { const h = deck(east, -north); if (h != null && (land == null || h > land) && (from == null || from > h - 2.5)) return h; }
+    if (this.solids) land = this.solids.raisedFloor(east, -north, land);
+    for (const deck of this.decks) { const h = deck(east, -north); if (h != null && (land == null || h > land) && (from == null || from > h - DECK_DEPTH)) return h; }
     return land;
   }
 
   /** Whether a body at this place and height is inside a house, a building or a wall. */
   blocked(at: LngLat, altitude: number) {
     return !!this.solids?.blocked(at, altitude, this.landAt);
+  }
+  verticalStop(at: LngLat, from: number, to: number) {
+    let stop = this.solids?.verticalStop(at, from, to, this.landAt) ?? to;
+    if (!this.bridges.length) return stop;
+    const [east, north] = metresFrom(at, FORUM);
+    for (const deck of this.bridges) {
+      const h = deck(east, -north);
+      if (h != null) stop = deckStop(h, from, stop);
+    }
+    return stop;
   }
   private readonly landAt = (at: LngLat) => this.groundAt(at, null);
   /** The highest roof or wall over this place, or none. */
@@ -217,7 +229,8 @@ export class TownMap extends PlaceMap {
         prepare: (it) => this.prepareObject(it), upload: (meshes) => this.uploadMeshes(meshes), wake: () => this.triggerRepaint() });
       const { streets, year } = this.data;
       // (and the terraces of the Botanical Garden, which bring their own ground: the land lies metres under them)
-      this.decks = [...streets.filter((s) => s.kind === 'bridge').map((s) => this.deckOf!(s, heights, streets)), (x, z) => gardenLevel(x, z, year)];
+      this.bridges = streets.filter(s => s.kind === 'bridge').map(s => this.deckOf!(s, heights, streets));
+      this.decks = [...this.bridges, (x, z) => gardenLevel(x, z, year)];
       if (this.agesShown) this.town.age(this.agesShown);
       this.town.place(this.matrix);
       inside.scene.add(this.town.group);

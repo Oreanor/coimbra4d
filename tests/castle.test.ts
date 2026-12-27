@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { FORUM } from '../lib/coimbra.ts';
+import { CRUISE, EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
+import { Solids } from '../lib/town/solids.ts';
+import type { Town } from '../lib/town/city.ts';
 import { Vector3 } from 'three';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { frameOf } from '../lib/town/build.ts';
@@ -26,6 +31,86 @@ function drawn(build: (kit: MeshKit) => void) {
 const each = (check: (it: Monument, year: number, detail: 0 | 1 | 2, amiss: (what: string) => void) => void) => { const list: string[] = []; for (const it of VOLUMES) for (const year of yearsOf(it)) for (const detail of [0, 1, 2] as const) check(it, year, detail, (what) => list.push(`${it.id} ${year}, detail ${detail}: ${what}`)); assert.deepEqual(list, []); };
 /** What stands on other volumes and not on the ground: a roof between battlements, a chapel on a wall. */
 const RAISED = ['castleRoof', 'observatoryRoof', 'castleChapel', 'castleTank', 'madeGround'];
+
+test('the eye can descend into the open keep and onto both stairs beside the walls in 1500', () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL('../public/y1500/town.json.gz', import.meta.url))).toString()) as Town;
+  const solids = new Solids(town), ground = () => 104.2;
+  const map = {
+    floorAt: ground, setNear() {}, jumpTo() {},
+    topAt: (at: FreeEye['at']) => solids.top(at, ground),
+    blocked: (at: FreeEye['at'], y: number) => solids.blocked(at, y, ground),
+  };
+  function descend(id: string, fraction: number, expected: number) {
+    const m = town.monuments.find(m => m.id === id)!;
+    const p = new Vector3((fraction - 0.5) * m.size[0], 0, -m.size[1] / 2).applyMatrix4(frameOf(m.at, m.turn, m.floor));
+    const eye = new FreeEye();
+    eye.at = moved(FORUM, p.x, -p.z);
+    eye.altitude = 140;
+    for (let i = 0; i < 160; i++) {
+      const before = eye.altitude;
+      eye.fly(0, -1, false, 1 / 30);
+      eye.hold(map, eye.at, before);
+      eye.show(map, 800);
+    }
+    assert.ok(Math.abs(eye.altitude - expected - EYE) < 0.001, id + ' at ' + fraction + ': ' + eye.altitude);
+    assert.equal(map.blocked(eye.at, expected - 0.1), true);
+    assert.equal(map.blocked(eye.at, eye.altitude), false);
+  }
+  descend('castle-keep', 0.5, 116.8);
+  descend('castle-keep', 0.15, 123.5);
+  for (const id of ['castle-stair-west', 'castle-stair-south']) {
+    for (let step = 1; step <= 28; step++) descend(id, (step - 0.5) / 28, 104.2 + step * 0.25);
+  }
+});
+
+test('descent in the castle yard stops on the paving, not on the adjacent curtain wall', () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL('../public/y1500/town.json.gz', import.meta.url))).toString()) as Town;
+  const solids = new Solids(town), ground = () => 105.1;
+  assert.equal(solids.raisedFloor(214, 115, 104.11), 104.11);
+  assert.equal(solids.raisedFloor(240, 125, 107), 107);
+  for (const [x, z] of [[240, 125], [245, 125], [233.77, 125.33]]) {
+    const eye = new FreeEye();
+    eye.at = moved(FORUM, x, -z);
+    eye.altitude = 140;
+    const map = {
+      floorAt: () => solids.raisedFloor(x, z, ground()), setNear() {}, jumpTo() {},
+      topAt: (at: FreeEye['at']) => solids.top(at, ground),
+      blocked: (at: FreeEye['at'], y: number) => solids.blocked(at, y, ground),
+    };
+    for (let i = 0; i < 180; i++) {
+      const before = eye.altitude;
+      eye.fly(0, -1, false, 1 / 30);
+      eye.hold(map, eye.at, before);
+      eye.show(map, 800);
+    }
+    assert.ok(Math.abs(eye.altitude - (106.12 + EYE)) < 0.001);
+    assert.equal(map.blocked(eye.at, eye.altitude), false);
+  }
+  assert.equal(solids.blocked(moved(FORUM, 233.15, -125.01), 107.82, ground), true);
+});
+
+test('a Shift frame cannot skip the 60 cm castle forewall, but can fly over it', () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL('../public/y1500/town.json.gz', import.meta.url))).toString()) as Town;
+  const solids = new Solids(town), ground = () => 100;
+  const map = { blocked: (at: FreeEye['at'], y: number) => solids.blocked(at, y, ground) };
+  const start = moved(FORUM, 260.9, -154.3);
+  assert.equal(map.blocked(start, 101.7), false);
+  assert.equal(map.blocked(moved(start, 0, 1.4), 101.7), true);
+  for (const altitude of [101.7, 120]) {
+    const eye = new FreeEye();
+    eye.at = start; eye.altitude = altitude; eye.pace = CRUISE * 3;
+    eye.fly(1, 0, true, 1 / 30);
+    assert.equal(map.blocked(eye.at, altitude), false);
+    const target = eye.at;
+    eye.hold(map, start, altitude);
+    if (altitude === 120) assert.deepEqual(eye.at, target);
+    else {
+      assert.ok(metresFrom(eye.at, start)[1] < 1.4);
+      assert.equal(map.blocked(eye.at, altitude), false);
+      assert.equal(eye.pace, 0);
+    }
+  }
+});
 
 test('every kind of the castle has its entries, each inside its own years', () => {
   assert.deepEqual(Object.keys(CASTLE).filter((kind) => !VOLUMES.some((m) => m.kind === kind)), []);

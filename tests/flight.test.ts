@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { FORUM, SNAPSHOTS } from '../lib/coimbra.ts';
-import { inReach, offReach } from '../lib/reach.ts';
+import { offReach } from '../lib/reach.ts';
 import { EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
 import { Flight, isThere, restBy, standOff, type Around, type Goal, type Pose } from '../lib/Flight.ts';
 import { marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
@@ -50,10 +50,18 @@ const list = JSON.parse(readFileSync(new URL('../public/cards/index.json', impor
 for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands there has a mark, once, in three languages`, () => {
   const town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
   const volumes = town.monuments.map((m): Volume => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: FORUM, base: m.floor!, top: m.floor! + m.size[2], wide: m.size[0], front: m.turn })), signed = new Set(town.monuments.filter((m) => m.sign != null).map((m) => m.id));
-  const marks = marksOf(volumes, signed, list, year, (at) => { const [east, north] = metresFrom(at, FORUM); return inReach(east, -north); }), ids = [...signed, ...marks.map((m) => m.id)], card = (v: Volume) => list.of[v.id] ?? list.of[v.site ?? ''];
+  const marks = marksOf(volumes, signed, list, year), ids = [...signed, ...marks.map((m) => m.id)], card = (v: Volume) => list.of[v.id] ?? list.of[v.site ?? ''];
   assert.equal(new Set(ids).size, ids.length);
   const has = new Set([...volumes.filter((v) => signed.has(v.id)).map(card), ...marks.map((m) => m.id)]);
   for (const v of volumes) if (card(v)) assert.ok(has.has(card(v)), `${v.id} has a story but no mark`);
+  const modeled = new Set(volumes.map(card));
+  for (const [key, p] of Object.entries(list.places!)) {
+    const expected = list.of[key] === key && !modeled.has(key) && !signed.has(key) && p.from <= year && year < (p.to ?? Infinity);
+    const pin = marks.find((m) => m.id === key);
+    assert.equal(!!pin?.needsModel, expected, key);
+    if (pin) assert.equal(pin.approximate, !p.sure, key);
+    if (expected) assert.deepEqual(pin?.at, p.at);
+  }
   for (const m of marks) for (const l of ['en', 'pt', 'ru'] as const) assert.ok(m.name[l], `${m.id} ${l}`);
 });
 test('the eye never ends lower than it can stand', () => assert.ok(restBy(from, goal, open).altitude > 20 + EYE));

@@ -154,16 +154,47 @@ test('A and D turn, W flies where it looks, and letting go it stops', () => {
   assert.ok(eye.pace > CRUISE * 0.95 && eye.pace <= CRUISE);
   const [east, north] = metresFrom(eye.at, VIEWS[2].at);
   assert.ok(east > 20 && Math.abs(north) < 1 && eye.altitude > 90);
-  const held = eye.pace;
+  const stopped = [...eye.at, eye.altitude];
   eye.fly(0, 0, false, 0.05);
-  assert.ok(eye.pace < held);
-  for (let i = 0; i < 30; i++) eye.fly(0, 0, false, 0.05);
+  assert.deepEqual([...eye.at, eye.altitude], stopped);
   assert.equal(eye.pace, 0);
   const back = eye.at, high = eye.altitude;
   for (let i = 0; i < 40; i++) eye.fly(-1, 0, false, 0.05);
   assert.ok(eye.pace < -CRUISE * 0.95);
   assert.ok(metresFrom(eye.at, back)[0] < -20 && eye.altitude < high);
+  const reversed = [...eye.at, eye.altitude];
+  eye.fly(0, 0, true, 0.05);
+  assert.equal(eye.pace, 0);
+  assert.deepEqual([...eye.at, eye.altitude], reversed);
 });
+test('a head-on wall stops acceleration but still allows sliding and rising', () => {
+  const eye = new FreeEye();
+  const wall = { blocked: (at: typeof eye.at) => at[0] > FORUM[0] };
+  for (const [north, rise] of [[0, 0], [0, 1], [2, 0]]) {
+    eye.at = moved(FORUM, 1, north);
+    eye.altitude = 100 + rise;
+    eye.pace = CRUISE;
+    eye.hold(wall, FORUM, 100);
+    assert.equal(eye.at[0], FORUM[0]);
+    assert.ok(Math.abs(metresFrom(eye.at, FORUM)[1] - north) < 1e-6);
+    assert.equal(eye.altitude, 100 + rise);
+    assert.equal(eye.pace, north ? CRUISE : 0);
+  }
+});
+
+test('a large wheel step lands above the roof instead of bouncing to the old height', () => {
+  const eye = new FreeEye();
+  eye.altitude = 140;
+  eye.height = 40;
+  const map = { blocked: (_at: typeof eye.at, y: number) => y < 120, topAt: () => 120 };
+  eye.rise(-30);
+  eye.hold(map, eye.at, 140);
+  assert.equal(eye.altitude, 121.7);
+  assert.ok(Math.abs(eye.height - 21.7) < 1e-8);
+  eye.rise(1);
+  assert.equal(eye.altitude, 122.7);
+});
+
 test('every view stands where nothing is built, in any year', () => {
   const towns = SNAPSHOTS.map((s) => JSON.parse(gunzipSync(open(s.town)).toString()) as Town);
   for (const view of VIEWS) assert.ok(clearanceOf(towns, view.at) >= 4, `${view.id}: ${clearanceOf(towns, view.at).toFixed(1)} m`);

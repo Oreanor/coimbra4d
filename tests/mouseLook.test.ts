@@ -7,6 +7,17 @@ const view = { left: 0, top: 0, right: 1200, bottom: 800 };
 const years = { left: 16, right: 944, top: 733, bottom: 784 };
 const still = { right: 0, up: 0 };
 
+test('a collapsed viewport preserves the view until mouse input can resume', () => {
+  const eye = new FreeEye();
+  eye.heading = 90; eye.tilt = -15;
+  dragLook(eye, 1, 0, 0);
+  assert.deepEqual([eye.heading, eye.tilt], [90, -15]);
+  assert.deepEqual(edgeLook(0, 0, { ...view, right: 0 }), still);
+  assert.deepEqual(edgeLook(0, 0, { ...view, bottom: 0 }), still);
+  dragLook(eye, 12, 0, 720);
+  assert.deepEqual([eye.heading, eye.tilt], [89, -15]);
+});
+
 test('hover leaves the centre still and turns progressively in the outer tenth', () => {
   for (const x of [120, 600, 1080]) for (const y of [80, 400, 653]) assert.deepEqual(edgeLook(x, y, view, years), still);
   const slow = edgeLook(96, 64, view, years), fast = edgeLook(48, 32, view, years);

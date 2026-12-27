@@ -117,6 +117,19 @@ function look(eye: THREE.Vector3, heading: number, tilt = -5) {
 /** where its beds lie, m from the forum */
 const places = (beds: Laid[], east = 0, south = 0) => beds.map(({ plan, count, list }) => Array.from({ length: count }, (_, i) => `${plan.of} ${(list[i * 4] + east).toFixed(1)} ${(list[i * 4 + 1] + south).toFixed(1)} ${list[i * 4 + 2]}`).sort());
 
+test('the first overhead pass reuses the prepared ground colour with the selected look', () => {
+  const { it } = meadow();
+  const ground = new THREE.ShaderMaterial({ blending: THREE.NoBlending, defines: { SCREEN_MIRROR: 1 } });
+  const colour = it.groundColour(ground);
+  assert.equal(colour.defines.SCREEN_MIRROR, 1);
+  assert.equal(colour.blending, THREE.NoBlending);
+  assert.equal(colour.side, THREE.DoubleSide);
+  assert.equal(ground.side, THREE.FrontSide);
+  assert.equal(it.groundColour(ground), colour);
+  it.dispose();
+  ground.dispose();
+});
+
 test('beds are laid where the eye looks, the same ones at the same place each time, and none for an eye high up', () => {
   const { it, beds } = meadow(), eye = new THREE.Vector3(20, 11.7, -35);
   it.choose(look(eye, 40), eye);
@@ -140,6 +153,21 @@ test('the plants stay on the land when the scene takes another middle', () => {
   a.it.choose(look(eye, 100), eye); b.it.choose(look(moved, 100), moved);
   assert.deepEqual(places(b.beds, 400, -200), places(a.beds));
   a.it.dispose(); b.it.dispose();
+});
+test('a stationary camera recovers missing beds on tile arrival without polling', () => {
+  let height: number | null = null, calls = 0;
+  const { it, beds } = meadow('medium', 0, 0, () => { calls++; return height; });
+  const eye = new THREE.Vector3(0, 11.7, 0), clip = look(eye, 0);
+  it.choose(clip, eye);
+  const first = calls;
+  assert.ok(first > 0 && beds.every(b => !b.count));
+  height = 10;
+  it.choose(clip, eye);
+  assert.equal(calls, first);
+  it.tileReady();
+  it.choose(clip, eye);
+  assert.ok(beds.some(b => b.count > 0));
+  it.dispose();
 });
 test('there are none where there is no land, and those on a slope are laid by its height', () => {
   const eye = new THREE.Vector3(0, 11.7, 0), none = meadow('medium', 0, 0, () => null);

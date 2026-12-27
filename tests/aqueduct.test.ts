@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { FORUM } from '../lib/coimbra.ts';
-import { moved } from '../lib/FreeEye.ts';
+import { FreeEye, moved } from '../lib/FreeEye.ts';
 import { AXIS, HONOUR, SLANT, SPANS, aqueduct, spansOf } from '../lib/town/aqueduct.ts';
 import { stands, type Monument, type Street, type Wall } from '../lib/town/city.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
@@ -47,6 +47,32 @@ test('one walks through the openings and not through the piers or the closed wal
   for (const s of [262, 280, 320]) assert.equal(at(s, 1.7), true, `the closed wall at ${s}`);
   assert.equal(at(250, 12), true, 'the wall over the arch of honour'); assert.equal(at(250, 16), false);
   assert.equal(solids.top(moved(FORUM, path.spot(250).x, -path.spot(250).z), ground), null, 'one stands under the arch'); assert.ok(solids.top(moved(FORUM, path.spot(290).x, -path.spot(290).z), ground)! > 99);
+});
+
+test('a fast vertical move cannot cross the masonry over the arch of honour', () => {
+  const solids = new Solids({ houses: [], monuments: [], walls: rows(2026) });
+  const p = pathOf(AXIS).spot(250), at = moved(FORUM, p.x, -p.z), ground = () => 86.5;
+  const map = {
+    blocked: (where: typeof at, y: number) => solids.blocked(where, y, ground),
+    verticalStop: (where: typeof at, from: number, to: number) => solids.verticalStop(where, from, to, ground),
+    topAt: (where: typeof at) => solids.top(where, ground),
+  };
+  const move = (from: number, to: number) => {
+    const eye = new FreeEye();
+    eye.at = at; eye.altitude = from; eye.height = from - ground();
+    eye.rise(to - from);
+    eye.hold(map, at, from);
+    assert.equal(map.blocked(at, eye.altitude), false);
+    assert.ok(Math.abs(eye.height + ground() - eye.altitude) < 1e-6);
+    return eye.altitude;
+  };
+  const below = move(89, 110), above = move(110, 89);
+  assert.ok(below > 90 && below < 98.5);
+  assert.ok(above > 98.5 && above < 109);
+  assert.equal(move(below, 89), 89);
+  assert.equal(move(above, 110), 110);
+  assert.equal(move(89, 90), 90);
+  assert.equal(move(110, 109), 109);
 });
 
 test('the walls beside it leave the roadways free', () => {

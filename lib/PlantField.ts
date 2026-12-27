@@ -461,7 +461,10 @@ export class PlantField {
   /** From now on what lies wholly behind the land and these houses is not sent to the card (its shadow is). */
   async hideBehind(relief: Relief, houses: readonly House[]) {
     const screen = new PlantScreen(relief.grid);
-    if (await atEase(screen.lay(relief, houses), () => this.gone, 4) !== null) this.screen = screen;
+    if (await atEase(screen.lay(relief, houses), () => this.gone, 4) === null) return;
+    this.screen = screen;
+    // The camera may have stopped before the occlusion map was ready.
+    this.seen.elements[0] = NaN;
   }
 
   /** Pick what the camera sees. */

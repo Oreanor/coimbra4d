@@ -244,6 +244,20 @@ export class CloudSky {
     twin.frustumCulled = false; twin.renderOrder = mesh.renderOrder; twin.visible = mesh.visible;
     return twin;
   }
+  get startupPasses() { return [this.noisePass, this.coverPass, this.heaps]; }
+
+  /** Fill the same targets while the terrain programs link. Leave the final
+   * light check and the switch to the new picture to the first real frame. */
+  prepareSky(renderer: THREE.WebGLRenderer, lighting: () => Lighting) {
+    if (this.ready) return;
+    if (this.slices === NOISE && this.working < 0) {
+      if (this.lights.some(light => light.lengthSq() > 0)) return;
+      CloudSky.toward(lighting(), this.asked);
+      this.begin(this.asked);
+    }
+    this.work(renderer, 32);
+  }
+
   /** (each map counts its metres from a place of its own) */
   seenFrom(eye: THREE.Vector3) { this.mesh.material.uniforms.uEye.value.copy(eye); }
 
@@ -265,7 +279,7 @@ export class CloudSky {
     if (this.still > 4 || !this.ready) this.see(this.asked, this.ready && this.still > 60 ? this.coming : null);
     // (what is waited for goes faster than what is only made ready)
     const asked = this.light.angleTo(this.asked) < 0.02;
-    if (this.slices < NOISE || this.working >= 0 && (asked || calm || !this.ready)) this.work(renderer, !this.ready ? 16 : asked ? 3 : 1);
+    if (this.slices < NOISE || this.working >= 0 && (asked || calm || !this.ready)) this.work(renderer, !this.ready ? 64 : asked ? 3 : 1);
     u.uFresh.value = Math.min(1, u.uFresh.value + dt / 1.6);
     u.uEye.value.copy(eye);
     u.uSkyReach.value = reach;

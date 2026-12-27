@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import * as THREE from 'three';
 import { Picked, boxIn, rangeOf, spanOf, squaresOf, type Plants } from '../lib/plantData.ts';
-import { StillShade, depthFor, grainsOf, piecesUnder } from '../lib/PlantField.ts';
+import { PlantField, StillShade, depthFor, grainsOf, piecesUnder } from '../lib/PlantField.ts';
 import { PlantScreen } from '../lib/plantScreen.ts';
 import type { House } from '../lib/town/city.ts';
 import type { Relief } from '../lib/town/relief.ts';
@@ -292,6 +292,20 @@ test('the picture sharpens while the eye rests, and goes on as before', () => {
   const slow = run((scale) => 45 * scale ** 2, 40, 1000 / 60, 0.72, (now) => now > 20_000), rest = slow.scales.filter(([now]) => now > 24_000);
   assert.ok(slow.pace.scale > 0.75 && slow.pace.scale < 0.95 && rest.length < 12, `${slow.pace.scale} ${rest.length}`);
 });
+test('a stationary view picks plants once more when the occlusion map arrives', async () => {
+  const clip = new THREE.Matrix4().makeScale(2, 2, 2), eye = new THREE.Vector3(0, 20, 0);
+  let picks = 0;
+  const field: PlantField = Object.assign(Object.create(PlantField.prototype), {
+    seen: new THREE.Matrix4(), eye: new THREE.Vector3(), back: new THREE.Matrix4(),
+    drawn: { show() {} }, highest: 60, pick() { picks++; },
+  });
+  field.choose(clip, eye);
+  await field.hideBehind({ grid: 64, tiles: [] }, []);
+  field.choose(clip, eye);
+  field.choose(clip, eye);
+  assert.equal(picks, 2);
+});
+
 test('plants are left out only where houses hide all of them', () => {
   // level land at 20 m, and across the view to the north a row of houses of four floors, 80 m long, with or without a gap in it
   const grid = 64, n = 2 ** NEAR_ZOOM, x = Math.floor(mercatorX01(FORUM[0]) * n), y = Math.floor(mercatorY01(FORUM[1]) * n), tiles: Relief['tiles'] = [];

@@ -8,6 +8,8 @@ import { PLACES_TEXT } from './town/placeTexts.ts';
 type Text = Record<Lang, string>;
 
 export const UI = {
+  approximateSite: { en: 'Approximate location', pt: 'Localização aproximada', ru: 'Примерное место' },
+  needsModel: { en: 'Reconstruction needed for this period', pt: 'Falta reconstruir nesta época', ru: 'Нужна реконструкция для этой эпохи' },
   title: { en: 'Coimbra through time', pt: 'Coimbra ao longo do tempo', ru: 'Коимбра во времени' },
   loading: { en: 'Laying out the land… {share}%', pt: 'A preparar o terreno… {share}%', ru: 'Собираю землю… {share}%' },
   failed: { en: 'The land did not load. Please reload the page.', pt: 'Não foi possível carregar o terreno. Recarregue a página.', ru: 'Не удалось загрузить землю. Обновите страницу.' },

@@ -700,7 +700,7 @@ function patternsFor(level: Level) {
 }
 
 /** The land seen from close by. `ground` is the engine's own material of this map, before it is first compiled; `yards`: the ground of the town on it; `unseen`: nobody looks while the tiles come in. */
-export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms, level: Level, yards = new YardLook(), unseen = false): { dispose(): void } {
+export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms, level: Level, yards = new YardLook(), unseen = false, overlays: THREE.ShaderMaterial[] = []): { dispose(): void } {
   // the patterns are painted one by one while the tiles come in, not all at a stroke; till then the land is plain
   const patterns = patternsFor(level), uGrain = patterns.uniform;
   const chart = new LandChart();
@@ -725,6 +725,9 @@ export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms
     material.needsUpdate = true;
   };
   dress(ground);
+  // The meadow can sample the overlays before the first terrain draw. Give
+  // both passes the same finished shader before the meadow caches its copy.
+  for (const overlay of overlays) dress(overlay);
 
   /** tiles by what of them has been read: a tile's water comes in after its land */
   const read = new Map<THREE.Object3D, number>();

@@ -1,3 +1,4 @@
+import { LandRanges } from './visibleRanges.ts';
 import * as THREE from 'three';
 import { ThreeMap, type ThreeMapOptions } from '../src/world3d/map/ThreeMap.ts';
 import type { WorldTiles } from '../src/world3d/map/WorldTiles.ts';
@@ -49,6 +50,7 @@ export type Inside = {
   skyEdge: { step: (dt: number, far: number, land: number | null) => void };
   hazeFar: (dt: number, asked: number) => number;
   meshWarming: (mesh: THREE.Mesh) => boolean;
+  warmGpu: () => void;
   nightGlow: number;
   cityGlow: { at: (at: LngLat) => number };
   origin: { x01: number; y01: number; lat: number };
@@ -75,7 +77,7 @@ export type Inside = {
 };
 type Ahead = { sent: unknown[]; keepsUp: (since: number) => boolean; add: (gl: WebGL2RenderingContext, now: number) => void; full: (gl: WebGL2RenderingContext, now: number) => boolean; forget: () => void };
 /** … and of the tiles'. */
-export type InsideTiles = { request: (key: string, tile: unknown, lite?: boolean, past?: string) => void; receive: (worker: number, message: { data?: { lite?: boolean } }) => void; pending: { size: number }; load: number[]; workers: Worker[]; workerReady: boolean[]; startWorker: (index: number) => void; fetchBytes: (url: string, kind: 'vector' | 'dem', job: number) => Promise<ArrayBuffer | null>; template: string | null; speed: number; compactUntil: number; allHands: boolean; reachMore: number; densityMore: number; vegetation: { forests: (THREE.Object3D & { choose: () => void })[] }; tiles: Map<string, { surfaces: THREE.BufferGeometry[] }>; groundMat: THREE.ShaderMaterial; waterMat: THREE.ShaderMaterial };
+export type InsideTiles = { request: (key: string, tile: unknown, lite?: boolean, past?: string) => void; receive: (worker: number, message: { data?: { lite?: boolean } }) => void; pending: { size: number }; load: number[]; workers: Worker[]; workerReady: boolean[]; startWorker: (index: number) => void; fetchBytes: (url: string, kind: 'vector' | 'dem', job: number) => Promise<ArrayBuffer | null>; template: string | null; speed: number; compactUntil: number; allHands: boolean; reachMore: number; densityMore: number; vegetation: { forests: (THREE.Object3D & { choose: () => void })[] }; tiles: Map<string, { surfaces: THREE.BufferGeometry[] }>; groundMat: THREE.ShaderMaterial; overlayMats: THREE.ShaderMaterial[]; waterMat: THREE.ShaderMaterial };
 
 /** The tiles are loaded round a point so far before a player who stands, m (WorldTiles.update): it is taken off again. */
 const AHEAD = 520, DEGREE = 111_320;
@@ -131,6 +133,7 @@ export class PlaceMap extends ThreeMap {
   /** maps there are on the page */
   private static alive = 0;
   private readonly meadow: Meadow;
+  private readonly river: ReturnType<typeof dressWater>;
   private readonly looks: { dispose(): void }[];
   /** the ground of the town, once there is one (TownMap) */
   protected readonly yards = new YardLook();
@@ -199,12 +202,21 @@ export class PlaceMap extends ThreeMap {
     world.cullBeyond = (at) => cull(at, OPEN_SIGHT);
 
     // ---- the land beyond ----
-    this.far = new FarLand(inside.uniforms, place.far, (error) => { this.farError ??= error ?? null; this.triggerRepaint(); });
+    this.far = new FarLand(inside.uniforms, place.far, (error) => {
+      if (!error && this.linking) this.prepareShaders(this.far.group);
+      this.farError ??= error ?? null;
+      this.triggerRepaint();
+    });
     inside.scene.add(this.far.group);
     const origin = world.setOrigin.bind(world);
 
     // ---- its own plants in place of today's ----
-    this.plants = new PlantField(inside.uniforms, place, inside.renderer.extensions.has('WEBGL_multi_draw'), (error) => { this.farError ??= error ?? null; this.shade.touched(); this.triggerRepaint(); });
+    this.plants = new PlantField(inside.uniforms, place, inside.renderer.extensions.has('WEBGL_multi_draw'), (error) => {
+      if (!error && this.linking) this.prepareShaders(this.plants.group);
+      this.farError ??= error ?? null;
+      this.shade.touched();
+      this.triggerRepaint();
+    });
     inside.scene.add(this.plants.group);
     this.shade = new StillShade(inside.uniforms, level, (clip, closeness, camera) => { this.lit(clip, camera); return this.plants.cast(clip, closeness); });
     inside.shadowTouched = () => this.shade.touched();
@@ -219,17 +231,46 @@ export class PlaceMap extends ThreeMap {
     };
     this.meadow = new Meadow(inside.uniforms, level, (lng, lat) => this.groundAt([lng, lat], null), this.yards);
     inside.scene.add(this.meadow.group);
+    const onTile = world.onTile;
+    world.onTile = key => {
+      onTile(key);
+      this.meadow.tileReady();
+    };
     // (the engine has set its origin already, before there was anything here to follow it)
     const follow = (x01: number, y01: number, metres: number) => { this.far.setOrigin(x01, y01, metres); this.plants.setOrigin(x01, y01, metres); this.meadow.setOrigin(x01, y01, metres); this.shade.setOrigin(x01, y01, metres); };
     follow(inside.origin.x01, inside.origin.y01, 1 / mercatorPerMeter(inside.origin.lat));
     world.setOrigin = (x01, y01, metres) => { origin(x01, y01, metres); follow(x01, y01, metres); };
+    const landView = new THREE.Frustum(), upload = world.onMesh;
+    const split = inside.renderer.extensions.has('WEBGL_multi_draw');
+    world.onMesh = mesh => {
+      upload(mesh);
+      const { geometry, material, onBeforeRender, onAfterRender } = mesh;
+      const cells = geometry.userData.selection?.cells;
+      if (!cells) return;
+      geometry.userData.selection = undefined;
+      if (material !== tiles.groundMat && !tiles.overlayMats.includes(material as THREE.ShaderMaterial)) return;
+      const land = new LandRanges(cells, geometry.index!.array.BYTES_PER_ELEMENT);
+      let active: ReturnType<LandRanges['choose']> | undefined;
+      mesh.onBeforeRender = function (renderer, scene, camera, drawn, mat, group) {
+        onBeforeRender.call(this, renderer, scene, camera, drawn, mat, group);
+        if (scene !== inside.scene || camera !== inside.sceneCamera || drawn !== geometry || mat !== material || !geometry.drawRange.count) return;
+        active = land.choose(landView, mesh.matrixWorld, inside.uniforms.uExag.value);
+        active.begin(geometry, split);
+      };
+      mesh.onAfterRender = function (...args) {
+        if (active) {
+          geometry.setDrawRange(0, Infinity);
+          if (split) active.finish(args[0]);
+          active = undefined;
+        }
+        onAfterRender.apply(this, args);
+      };
+    };
     const cullBuildings = world.cullBuildings.bind(world);
     world.cullBuildings = (clip, eye, ...rest) => {
       // (today's trees: not drawn, nor gone through one by one for what of them is in view)
       for (const forest of tiles.vegetation.forests) { forest.visible = false; forest.choose = none; }
-      // All the land near by is a million and a half triangles, for the card much the same as the part of it in view. To cut it to the
-      // view as the engine does for a city took 5 ms a frame and sent a new list for every tile the eye turned past.
-      for (const { surfaces } of tiles.tiles.values()) for (const surface of surfaces) if (surface.userData.selection) surface.userData.selection = undefined;
+      landView.setFromProjectionMatrix(clip);
       cullBuildings(clip, eye, ...rest);
       this.plants.choose(clip, eye);
       this.meadow.choose(clip, eye);
@@ -237,7 +278,13 @@ export class PlaceMap extends ThreeMap {
 
     // ---- high summer, and an hour that is set ----
     dryGrass(materialsIn(tiles));
-    this.looks = [dressGround(tiles.groundMat, inside.uniforms, level, this.yards, !!beside), this.yards, dressWater(tiles.waterMat, inside.uniforms, level, !!beside)];
+    // Opaque NormalBlending already disables GL blending. Make it explicit so
+    // Three omits the unused OPAQUE define and reuses the overlay program.
+    // The overlay itself keeps its custom edge blending.
+    tiles.groundMat.blending = THREE.NoBlending;
+    const landLook = dressGround(tiles.groundMat, inside.uniforms, level, this.yards, !!beside, tiles.overlayMats);
+    this.river = dressWater(tiles.waterMat, inside.uniforms, level, !!beside);
+    this.looks = [landLook, this.yards, this.river];
     pin(inside, 'seasonMode', 'summer');
     inside.shownTime = () => momentOf(this.hourNow(), place.at[0]);
     // (the engine has a T of its own, for its presets, and hears it first)
@@ -292,7 +339,11 @@ export class PlaceMap extends ThreeMap {
     this.pace = this.ownPace();
     inside.renderScale = this.pace.scale;
     const behind = inside.gpuBehind.bind(this);
-    inside.gpuBehind = () => behind() || !this.pace.due(tick());
+    inside.gpuBehind = () => {
+      if (this.linking?.()) return true;
+      this.linking = null;
+      return behind() || !this.pace.due(tick());
+    };
     this.on('render', () => {
       this.pictures++;
       this.pace.drawn(tick());
@@ -301,6 +352,39 @@ export class PlaceMap extends ThreeMap {
     this.on('webglcontextlost', () => this.shade.forget());
     this.on('resize', () => { if (this.most) this.fitPoints(); });
     if (beside) this.setAside();
+  }
+
+  private linking: (() => boolean) | null = null;
+  // Link the expensive offscreen passes together while the map files arrive.
+  // Waiting for uniforms on the first draw would serialize the driver work.
+  private linkFirstFrame(tiles: InsideTiles, inside: Inside) {
+    const { renderer } = inside, properties = renderer.properties;
+    const sample = new THREE.Mesh(new THREE.BufferGeometry(), this.clouds.startupPasses);
+    const sky = this.prepareShaders(sample);
+    sample.material = [tiles.groundMat, this.meadow.groundColour(tiles.groundMat), tiles.waterMat, this.river.edgeMaterial()];
+    const programs = new Set(this.prepareShaders(sample));
+    sample.geometry.dispose();
+    this.prepareShaders(this.meadow.group);
+    this.prepareShaders(inside.sky.dome);
+    const lighting = () => {
+      const [lng, lat] = this.camera.state.center;
+      return computeLighting(inside.shownTime(lat, lng), lat, lng);
+    };
+    // A lost context or a driver that never signals completion must not block startup.
+    const until = performance.now() + 8000;
+    let last = -Infinity;
+    return () => {
+      if (!programs.size) return false;
+      const now = performance.now();
+      if (properties !== renderer.properties || now >= until) return false;
+      if (now - last < 8) return true;
+      last = now;
+      for (const program of programs) if (program.isReady()) programs.delete(program);
+      if (!programs.size) return false;
+      this.bringIn();
+      if (sky.length && sky.every(p => p.isReady())) this.clouds.prepareSky(renderer, lighting);
+      return true;
+    };
   }
 
   // ---- two maps on one canvas ----
@@ -362,7 +446,12 @@ export class PlaceMap extends ThreeMap {
     inside.keepForMirror();
   }
   /** Its tiles come a step nearer, without a picture. */
-  bringIn() { this.world.update(this.camera.state.center, 0, true, undefined, false, undefined, undefined, 0, false, false); }
+  bringIn() {
+    this.world.update(this.camera.state.center, 0, true, undefined, false, undefined, undefined, 0, false, false);
+    // The normal frame drains this queue too. During loading there can be
+    // many ticks between frames. Keep the same upload budget and GPU fence.
+    if (this.startupUploadsPending()) (this as unknown as Inside).warmGpu();
+  }
   /** One picture from here, at once, into `to` (null: only for the card to have seen it all once, and very small). */
   drawAside(view: Parameters<ThreeMap['jumpTo']>[0], to: THREE.WebGLRenderTarget | null, scale: number) {
     const inside = this as unknown as Inside;
@@ -427,11 +516,16 @@ export class PlaceMap extends ThreeMap {
   private most: GraphicsLook | null = null;
   /** `look`: the richest the engine has; the level takes of it what the machine can draw (lookOf). */
   override applyLook(look: GraphicsLook) {
+    const first = !this.most && !this.isAside;
     this.most = look;
     const { width, height } = this.viewSize(), fit = lookOf(this.level, look, width, height);
     super.applyLook(fit);
     // (the engine sets it by the frame in the game alone)
     (this as unknown as Inside).postFx.setMultisample(fit.multisample);
+    // The look sets SCREEN_MIRROR. The meadow copies these defines on first use.
+    const inside = this as unknown as Inside;
+    if (first && inside.renderer.extensions.has('KHR_parallel_shader_compile'))
+      this.linking = this.linkFirstFrame(this.world as unknown as InsideTiles, inside);
   }
   private fitPoints() { const { width, height } = this.viewSize(); this.setPixelRatio(lookOf(this.level, this.most!, width, height).pixelRatio); }
 

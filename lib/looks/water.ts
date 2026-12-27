@@ -577,7 +577,7 @@ let made: Float32Array | null = null;
 const SETTLED = 250;
 
 /** The river. `water` is the engine's own material of this map, before it is first compiled. `survey` charts at once what water there is; it is done of itself soon after the last of it has come. */
-export function dressWater(water: THREE.ShaderMaterial, _uniforms: BaseUniforms, level: Level, unseen = false): { survey(scene: THREE.Object3D): void; dispose(): void } {
+export function dressWater(water: THREE.ShaderMaterial, _uniforms: BaseUniforms, level: Level, unseen = false): { edgeMaterial(): THREE.ShaderMaterial; survey(scene: THREE.Object3D): void; dispose(): void } {
   const none = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1), at = new THREE.Vector4(0, 0, 1, 1);
   none.needsUpdate = true;
   const own = {
@@ -689,6 +689,7 @@ export function dressWater(water: THREE.ShaderMaterial, _uniforms: BaseUniforms,
     own.uCloudLit.value.copy(clouds.uLit.value); own.uCloudShade.value.copy(clouds.uShade.value); own.uCloudOn.value = clouds.uNow.value ? 1 : 0;
   };
   return {
+    edgeMaterial() { alike(); return strip; },
     survey,
     dispose() {
       surveys++;

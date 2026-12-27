@@ -1,6 +1,6 @@
 import type { LngLat } from '../../src/world3d/mercator.ts';
 import { FORUM } from '../coimbra.ts';
-import { metresFrom } from '../FreeEye.ts';
+import { EYE, metresFrom } from '../FreeEye.ts';
 import { spansOf } from './aqueduct.ts';
 import type { Gate, House, Monument, Town, Wall } from './city.ts';
 import { pathOf } from './walls.ts';
@@ -9,10 +9,10 @@ import { pathOf } from './walls.ts';
 
 type P = readonly [number, number];
 /** one stretch of a wall: its top is known, or so high over the ground */
-type Stretch = { a: P; b: P; half: number; top: number | null; tall: number; /** one walks through these */ gates: readonly Gate[]; /** arches on piers: only the channel on them is in the way */ arches: boolean; /** its openings, where they are known: then its piers and its closed lengths are in the way down to the ground */ spans: Span[] | null };
+type Stretch = { a: P; b: P; half: number; clearance: number; top: number | null; tall: number; /** one walks through these */ gates: readonly Gate[]; /** arches on piers: only the channel on them is in the way */ arches: boolean; /** its openings, where they are known: then its piers and its closed lengths are in the way down to the ground */ spans: Span[] | null };
 /** an opening of an aqueduct: its middle, the way of the wall there, half its width, how far under the top its crown is, how far it slants for each metre across the wall */
 type Span = { at: P; along: P; half: number; crown: number; slant: number };
-type Building = { ring: P[]; low: number; high: number; /** up to here it surely hides what is behind it: a tower or a gable may stand higher */ full: number; house?: House };
+type Building = { ring: P[]; low: number; high: number; stair?: boolean; surface?: (x: number, z: number) => number; /** up to here it surely hides what is behind it: a tower or a gable may stand higher */ full: number; house?: House };
 type Solid = Building | Stretch;
 
 const RAD = Math.PI / 180;
@@ -70,6 +70,7 @@ const squareOf = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
 /** The volumes of one year. */
 export class Solids {
   private readonly squares = new Map<number, Solid[]>();
+  private readonly terraces: { ring: P[]; height: number }[] = [];
 
   constructor(town: Pick<Town, 'houses' | 'monuments' | 'walls'>) {
     for (const h of town.houses) {
@@ -91,11 +92,16 @@ export class Solids {
         this.add({ ring, low: h.foot - 1, high: h.courts.deck, full: h.courts.deck });
       }
     }
-    for (const m of town.monuments) if (bars(m)) this.add({ ring: monumentRing(m), low: m.floor - 2, high: m.floor + m.size[2] + 1, full: m.floor + m.size[2] * 0.6 });
+    for (const m of town.monuments) {
+      // madeGround draws an earth lid 2 cm above its datum, not a roof.
+      if (m.kind === 'madeGround') this.terraces.push({ ring: monumentRing(m), height: m.floor + 0.02 });
+      else if (bars(m)) this.add({ ring: monumentRing(m), low: m.floor - 2, high: m.floor + m.size[2] + 1, full: m.floor + m.size[2] * 0.6, stair: m.kind === 'wallStair', surface: walkableTop(m) });
+    }
     for (const w of town.walls) {
       const line = lineOf(w), top = w.level == null ? null : (typeof w.level === 'number' ? w.level : Math.max(...w.level)) + 0.4;
       const arches = w.kind === 'aqueduct', path = arches ? pathOf(w.line) : null, spans = path && (spansOf(w, path)?.map((o): Span => { const m = path.spot((o.a + o.b) / 2); return { at: [m.x, m.z], along: [m.tx, m.tz], half: (o.b - o.a) / 2, crown: o.crown + 0.4, slant: o.slant ?? 0 }; }) ?? null);
-      for (let i = 1; i < line.length; i++) this.add({ a: line[i - 1], b: line[i], half: w.thick / 2, top, tall: w.height + 0.4, gates: w.gates, arches, spans });
+      const clearance = w.kind === 'castle' ? 0.35 : BODY;
+      for (let i = 1; i < line.length; i++) this.add({ a: line[i - 1], b: line[i], half: w.thick / 2, clearance, top, tall: w.height + 0.4, gates: w.gates, arches, spans });
     }
   }
   private add(solid: Solid) {
@@ -110,14 +116,37 @@ export class Solids {
   }
   private at(x: number, z: number) { return this.squares.get(squareOf(Math.floor(x / SQUARE), Math.floor(z / SQUARE))) ?? []; }
 
+  /** Raised earth is solid down to the terrain, even when arriving from below. */
+  raisedFloor(x: number, z: number, land: number | null) {
+    for (const t of this.terraces) {
+      if ((land == null || land < t.height) && inside(x, z, t.ring)) land = t.height;
+    }
+    return land;
+  }
+
+  /** A vertical wheel gesture can start and end in air on opposite sides
+   * of an arch. Check its full height interval, including slanted openings. */
+  verticalStop(at: LngLat, from: number, to: number, ground: (at: LngLat) => number | null) {
+    const [x, z] = townAt(at), solids = this.at(x, z);
+    let stop = to;
+    for (const s of solids) {
+      if ('ring' in s || (!s.arches && !s.gates.length) || !touches(x, z, s, solids)) continue;
+      const top = topOf(s, at, ground), bottom = passageCeiling(x, z, s, at, top, ground);
+      if (!Number.isFinite(bottom) || bottom >= top) continue;
+      if (to < from && from >= top && stop < top + EYE) stop = Math.min(from, top + EYE);
+      if (to > from && from < bottom && stop > bottom - 0.3) stop = Math.max(from, bottom - 0.3);
+    }
+    return stop;
+  }
+
   /** Whether a body at this place and height is inside a house, a building or a wall. */
   blocked(at: LngLat, altitude: number, ground: (at: LngLat) => number | null) {
-    const [x, z] = townAt(at);
-    for (const s of this.at(x, z)) {
-      if ('ring' in s) { if (altitude > s.low && altitude < s.high && covers(x, z, s, BODY)) return true; }
-      else if (touches(x, z, s)) {
-        const top = topOf(s, at, ground), gate = gateAt(x, z, s);
-        if (altitude < top && !(s.arches && altitude < top - under(x, z, s)) && !(gate && (gate.arch === 'open' || altitude < (ground(at) ?? 0) + gate.height))) return true;
+    const [x, z] = townAt(at), solids = this.at(x, z);
+    for (const s of solids) {
+      if ('ring' in s) { if (altitude > s.low && altitude < s.high && covers(x, z, s, s.stair ? 0 : BODY) && altitude < (s.surface?.(x, z) ?? s.high)) return true; }
+      else if (touches(x, z, s, solids)) {
+        const top = topOf(s, at, ground);
+        if (altitude < top && altitude >= passageCeiling(x, z, s, at, top, ground)) return true;
       }
     }
     return false;
@@ -138,18 +167,50 @@ export class Solids {
   }
   /** The highest roof or wall over this place, or none: what one can stand under is none. */
   top(at: LngLat, ground: (at: LngLat) => number | null) {
-    const [x, z] = townAt(at);
+    const [x, z] = townAt(at), solids = this.at(x, z);
     let top: number | null = null;
-    for (const s of this.at(x, z)) if ('ring' in s ? covers(x, z, s, BODY) : touches(x, z, s) && !(s.arches && under(x, z, s) < Infinity) && !gateAt(x, z, s)) top = Math.max(top ?? -Infinity, 'ring' in s ? s.high : topOf(s, at, ground));
+    for (const s of solids) {
+      if ('ring' in s) {
+        if (covers(x, z, s, s.stair ? 0 : BODY)) top = Math.max(top ?? -Infinity, s.surface?.(x, z) ?? s.high);
+      } else if (touches(x, z, s, solids) && !(s.arches && under(x, z, s) < Infinity) && !gateAt(x, z, s)) {
+        top = Math.max(top ?? -Infinity, topOf(s, at, ground));
+      }
+    }
     return top;
   }
+}
+/** Inverse of frameOf. Use the close-up surfaces in medievalCastle even
+ * while a simpler mesh is on screen, so changing detail never moves the eye. */
+function walkableTop(m: Monument & { floor: number }) {
+  if (m.kind !== 'wallStair' && m.kind !== 'castleKeep') return;
+  const [w, d, h] = m.size, a = m.turn * RAD, ox = Math.sin(a), oz = -Math.cos(a);
+  const steps = Math.round(h / 0.25), walk = h - 2.35;
+  return (x: number, z: number) => {
+    const dx = x - m.at[0], dz = z - m.at[1], u = oz * dx - ox * dz;
+    if (m.kind === 'wallStair') {
+      const step = Math.max(1, Math.min(steps, 1 + Math.floor((u / w + 0.5) * steps)));
+      return m.floor + h * step / steps;
+    }
+    const r = Math.max(Math.abs(u), Math.abs(ox * dx + oz * dz + d / 2));
+    if (r >= w / 2 - 0.5 - BODY) return m.floor + h;
+    if (r >= 5.3) return m.floor + walk;
+    if (r >= 4.1) return m.floor + walk - 0.45;
+    if (r >= 2.9 - BODY) return m.floor + walk - 0.9;
+    return m.floor + 12.6;
+  };
 }
 function covers(x: number, z: number, { ring, house }: Building, radius = 0) {
   if (!inside(x, z, ring)) return radius > 0 && awayFrom(x, z, ring) < radius;
   const court = house?.courts?.rings.find(r => inside(x, z, r));
   return !court || (radius > 0 && awayFrom(x, z, court) < radius);
 }
-const touches = (x: number, z: number, { a, b, half }: Stretch) => fromLine(x, z, a, b) < half + BODY;
+const touches = (x: number, z: number, { a, b, half, clearance }: Stretch, solids: Solid[]) => {
+  const gap = fromLine(x, z, a, b) - half;
+  if (gap >= clearance) return false;
+  // The castle stairs are only 0.60–0.75 m wide. Keep the near plane
+  // clear of the wall without pushing the eye up onto its parapet.
+  return gap < 0.3 || !solids.some(s => 'ring' in s && s.stair && inside(x, z, s.ring));
+};
 /** how deep an aqueduct's channel is with the crown of the arch under it, m */
 const CHANNEL = 2.5;
 /** How far under an aqueduct's top there is air at this place, m: under the round of the arch one stands in; none in a pier. */
@@ -162,6 +223,11 @@ const under = (x: number, z: number, { spans }: Stretch) => {
   return Infinity;
 };
 const gateAt = (x: number, z: number, { gates }: Stretch) => gates.find(({ at, width }) => Math.hypot(x - at[0], z - at[1]) < width / 2);
+function passageCeiling(x: number, z: number, s: Stretch, at: LngLat, top: number, ground: (at: LngLat) => number | null) {
+  const gate = gateAt(x, z, s);
+  if (gate?.arch === 'open') return Infinity;
+  return Math.max(s.arches ? top - under(x, z, s) : -Infinity, gate ? (ground(at) ?? 0) + gate.height : -Infinity);
+}
 const topOf = (s: Stretch, at: LngLat, ground: (at: LngLat) => number | null) => s.top ?? (ground(at) ?? 0) + s.tall;
 const townAt = (at: LngLat): P => { const [east, north] = metresFrom(at, FORUM); return [east, -north]; };
 

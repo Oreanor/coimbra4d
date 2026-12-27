@@ -25,6 +25,8 @@ test('the shader is put together once, with the summer colours under it or witho
   const body = shader.slice(shader.indexOf('`') + 1, shader.lastIndexOf('`')), dry = withLine(body, LINES.ground)!;
   for (const source of [body, dry]) {
     const out = dressedGround(source)!;
+    // PlaceMap shares the non-OPAQUE program with the blended overlays.
+    assert.doesNotMatch(out, /\bOPAQUE\b|#include\s*<opaque_fragment>/);
     assert.ok(out.includes('uniform highp sampler2DArray uGrain'));
     assert.ok(out.indexOf('vec3 before = albedo') > out.indexOf(ANCHORS.colour));
     assert.equal(dressedGround(out), null, 'not twice');

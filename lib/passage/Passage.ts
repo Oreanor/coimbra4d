@@ -98,6 +98,9 @@ export class Passage {
   setNear(metres: number) { this.front.setNear(metres); (this.wave ?? this.making)?.map?.setNear(metres); }
   /** Whether there is a house or a wall there: of the year one sees, never of one that is only made ready. */
   blocked(at: LngLat, altitude: number) { return (this.wave && this.passed() >= 0.5 ? this.wave.map : this.front).blocked(at, altitude); }
+  verticalStop(at: LngLat, from: number, to: number) {
+    return (this.wave && this.passed() >= 0.5 ? this.wave.map : this.front).verticalStop(at, from, to);
+  }
   /** Follow the same year as the walk, even with other years preloaded beside it. */
   fountainFlows() {
     return (this.wave && this.passed() >= 0.5 ? this.wave.map : this.front).town?.fountainFlows() ?? [];
@@ -120,7 +123,7 @@ export class Passage {
     if (this.sway || this.making && !this.making.early && !this.gone && this.nudge(now)) { this.swing(this.sway!, view, now); return; }
     this.front.jumpTo(view);
     // (between the pictures, and all the same where there is nothing between them)
-    if (this.front.pictures !== pictures && !this.making?.stage && ++this.skipped < 4) return;
+    if (this.front.pictures !== pictures && (!this.making || this.making.early) && ++this.skipped < 4) return;
     this.skipped = 0;
     // (not before the new one has drawn on the page: it takes over the shaders it needs for that)
     if (this.gone) { if (this.front.pictures > this.gone.since + 2) { this.keep(this.gone.year, this.gone.map, ''); this.gone = null; } return; }
@@ -196,9 +199,8 @@ export class Passage {
       front.given();
       if (sway.calm != null && this.swung(sway, now) <= 0) { this.sway = null; front.leads = false; front.takePage(); ripple!.rest(); return; }
     }
-    // (between the pictures, and all the same where there is nothing between them)
-    if (due && !this.making?.stage && ++this.skipped < 4) return;
-    this.skipped = 0;
+    // A requested year gets an upload step even on a slow display where
+    // every tick has to draw the ripple. Speculative work stays throttled.
     if (this.making && !this.making.early) this.step(this.making, view);
   }
 
@@ -257,7 +259,14 @@ export class Passage {
       const own = this.water(), its = map.shadersInto(this.ripple!.fresh);
       it.ready = () => own() && its();
     }
-    if (!here) { if (now - it.drawn > EVERY) { map.drawAside(view, null, 0.1); this.front.asBefore(); it.drawn = now; } else map.bringIn(); return; }
+    if (!here) {
+      if (now - it.drawn > (it.early ? EVERY : EVERY / 2)) {
+        map.drawAside(view, null, 0.1);
+        it.drawn = now;
+      } else map.bringIn();
+      this.front.asBefore();
+      return;
+    }
     const ripple = this.ripple!;
     if (!it.stage) {
       ripple.fit(map.gl);

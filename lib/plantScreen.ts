@@ -165,9 +165,12 @@ export class PlantScreen {
     const over = top - h, up = over > 0 ? over / near : over / Math.sqrt(Math.max(w * w, e * e) + Math.max(n * n, s * s));
     // the directions they take up, from the middle one to either side
     const cx = (w + e) / 2, cz = (n + s) / 2;
+    // This direction is always in the rounded interval below.
+    const middle = Math.atan2(cz, cx), { looks, found, ends, place } = this;
+    const center = Math.round(middle / TURN) & (DIRECTIONS - 1);
+    if (found[center] === place && looks[center * STEPS.length + Math.min(k, ends[center])] < up) return false;
     let least = 0, most = 0;
     for (let c = 0; c < 4; c++) { const px = c & 1 ? e : w, pz = c & 2 ? s : n, a = Math.atan2(cx * pz - cz * px, cx * px + cz * pz); if (a < least) least = a; if (a > most) most = a; }
-    const middle = Math.atan2(cz, cx), { looks, found, ends, place } = this;
     for (let d = Math.floor((middle + least) / TURN), to = Math.ceil((middle + most) / TURN); d <= to; d++) {
       const direction = d & (DIRECTIONS - 1);
       if (found[direction] !== place) this.look(direction);

@@ -9,10 +9,17 @@ import type { LngLat } from '../src/world3d/mercator.ts';
 
 /** a person's eyes over the ground, m */
 export const EYE = 1.7;
+/** Same boundary for choosing the floor and stopping a climb under a bridge. */
+export const DECK_DEPTH = 2.5;
+export function deckStop(deck: number, from: number, to: number) {
+  const underside = deck - DECK_DEPTH;
+  if (from <= underside) return Math.min(to, underside);
+  return Math.max(to, Math.min(from, deck + EYE));
+}
 /** cruise, m/s, once W or S has gathered it */
 export const CRUISE = 28;
-/** how quickly that speed is gathered or let go, 1/s */
-const GATHER = 9, LET_GO = 16;
+/** how quickly that speed is gathered, 1/s */
+const GATHER = 9;
 /** A and D, degrees a second */
 const TURN = 72;
 const EARTH = 6_371_008.8, RAD = Math.PI / 180, FOV = 36.87 * RAD;
@@ -73,9 +80,9 @@ export class FreeEye {
    * E and Q still rise and sink. `fast` is Shift.
    */
   fly(wish: number, up: number, fast: boolean, dt: number) {
-    const want = wish * CRUISE * (fast ? 3 : 1), rate = wish ? GATHER : LET_GO;
-    this.pace += (want - this.pace) * (1 - Math.exp(-rate * dt));
-    if (!wish && Math.abs(this.pace) < 0.04) this.pace = 0;
+    const want = wish * CRUISE * (fast ? 3 : 1);
+    if (wish * this.pace <= 0) this.pace = 0;
+    if (wish) this.pace += (want - this.pace) * (1 - Math.exp(-GATHER * dt));
     if (this.pace) {
       const t = this.tilt * RAD, h = this.heading * RAD, dist = this.pace * dt, flat = Math.cos(t) * dist;
       const [x, y] = metresFrom(moved(this.at, Math.sin(h) * flat, Math.cos(h) * flat), FORUM);
@@ -96,10 +103,63 @@ export class FreeEye {
   }
 
   /** After a step: stay out of houses and walls, sliding along them if need be. */
-  hold(map: { blocked?(at: LngLat, altitude: number): boolean }, was: LngLat, wasAlt: number | null) {
-    if (!map.blocked || this.altitude == null || this.at === was && this.altitude === wasAlt || !map.blocked(this.at, this.altitude)) return;
+  hold(map: { blocked?(at: LngLat, altitude: number): boolean; topAt?(at: LngLat): number | null; verticalStop?(at: LngLat, from: number, to: number): number }, was: LngLat, wasAlt: number | null) {
+    if (!map.blocked || this.altitude == null || this.at === was && this.altitude === wasAlt) return;
+    if (wasAlt != null && this.altitude !== wasAlt && map.verticalStop) {
+      const stop = map.verticalStop(was, wasAlt, this.altitude);
+      if (this.at === was) this.height += stop - this.altitude;
+      this.altitude = stop;
+    }
+    // At 30 fps Shift covers 2.8 m. A thin wall can lie entirely between
+    // the two positions. Keep the original target in unobstructed flight.
+    if (this.at !== was && wasAlt != null) {
+      const target = this.at, altitude = this.altitude;
+      const [east, north] = metresFrom(target, was);
+      const steps = Math.ceil(Math.hypot(east, north, altitude - wasAlt) / 0.9);
+      if (steps > 1) {
+        let last = was, level = wasAlt;
+        const dx = (target[0] - was[0]) / steps, dy = (target[1] - was[1]) / steps;
+        let sliding = false;
+        for (let i = 1; i <= steps; i++) {
+          this.at = !sliding && i === steps ? target : [last[0] + dx, last[1] + dy];
+          this.altitude = i === steps ? altitude : wasAlt + (altitude - wasAlt) * (i / steps);
+          if (map.blocked(this.at, this.altitude)) {
+            this.slide(map, last, level);
+            if (this.at === last && this.altitude === level) return;
+            sliding = true;
+          }
+          last = this.at;
+          level = this.altitude;
+        }
+        return;
+      }
+    }
+    if (!map.blocked(this.at, this.altitude)) return;
+    // A wheel step can cross the roof in one event. Land on it when
+    // descending from above, without lifting someone under an arch.
+    if (this.at === was && wasAlt != null) {
+      const top = this.altitude < wasAlt ? map.topAt?.(was) : null;
+      const stop = top != null && wasAlt >= top + EYE ? top + EYE : wasAlt;
+      this.height += stop - this.altitude;
+      this.altitude = stop;
+      this.pace = 0;
+      return;
+    }
+    this.slide(map, was, wasAlt);
+  }
+
+  private slide(map: { blocked?(at: LngLat, altitude: number): boolean }, was: LngLat, wasAlt: number | null) {
     const [east, north] = metresFrom(this.at, was);
-    const slide = (e: number, n: number) => { this.at = moved(was, e, n); return !map.blocked!(this.at, this.altitude!); };
+    const slide = (e: number, n: number) => {
+      this.at = moved(was, e, n);
+      if (map.blocked!(this.at, this.altitude!)) return false;
+      // Returning to the same spot is a stop, even if E/Q changed altitude.
+      if (Math.abs(e) + Math.abs(n) < 1e-6) {
+        this.at = was;
+        this.pace = 0;
+      }
+      return true;
+    };
     if (slide(east, 0) || slide(0, north)) return;
     this.at = was;
     if (wasAlt != null) this.altitude = wasAlt;

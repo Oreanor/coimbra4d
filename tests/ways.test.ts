@@ -7,6 +7,7 @@ import { PALETTE } from '../lib/town/palette.ts';
 import { buildWall, wallParts } from '../lib/town/walls.ts';
 import { buildWay, deckOf, pavingOf } from '../lib/town/ways.ts';
 import { YEARS } from '../lib/town/years.ts';
+import { DECK_DEPTH, EYE, FreeEye, deckStop } from '../lib/FreeEye.ts';
 
 // Streets, walls and bridges on a hill made up for the test: a slope with a hollow and a break, and a river bed beyond x = -300.
 
@@ -75,6 +76,26 @@ test('each time has its paving', () => {
 
 const over: P[] = [[-290, 10], [-510, 30]];
 const bridges: [string, number, number, number][] = [['ponte-romana', 100, 100, 6], ['ponte-afonsina', 1132, 1185, 6], ['ponte-manuelina', 1513, 1660, 6.16], ['ponte-ferro', 1875, 1934, 9], ['ponte-santa-clara', 1954, 2026, 18], ['ponte-rainha-santa', 2004, 2026, 28], ['ponte-pedro-ines', 2006, 2026, 4], ['acude-ponte', 1981, 2026, 22]];
+test('fast height changes keep the camera on its own side of the bridge', () => {
+  for (const [id, from, , width] of bridges) {
+    const deck = deckOf(way(id, 'bridge', width, over, { from }), hill)(-400, 20)!;
+    const map = { blocked: () => false, verticalStop: (_at: P, a: number, b: number) => deckStop(deck, a, b) };
+    const eye = new FreeEye();
+    const move = (start: number, delta: number) => {
+      eye.altitude = start;
+      eye.height = start - 3;
+      eye.rise(delta);
+      eye.hold(map, eye.at, start);
+      assert.ok(Math.abs(eye.height + 3 - eye.altitude) < 1e-6, id);
+      return eye.altitude;
+    };
+    const below = move(5, 50), above = move(deck + 10, -50);
+    assert.equal(below, deck - DECK_DEPTH, id);
+    assert.equal(above, deck + EYE, id);
+    assert.ok(move(below, -0.5) < below && move(above, 0.5) > above, id);
+  }
+});
+
 test('bridges stand on the river bed, and one walks on to them from the land at both ends', () => {
   for (const [id, from, year, width] of bridges) {
     const w = way(id, 'bridge', width, over, { from }), deck = deckOf(w, hill);

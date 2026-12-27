@@ -396,15 +396,18 @@ export class Meadow {
   /** how far any of it is seen, m */
   readonly reach: number;
   private readonly beds: Bed[] = [];
+  private readonly grids = new Map<number, { reach: number; beds: Bed[] }>();
   private readonly shared: Record<string, THREE.IUniform>;
   private readonly frustum = new THREE.Frustum();
   private readonly box = new THREE.Box3();
   private readonly seen = new THREE.Matrix4();
+  private missingGround = false;
+  private seenYards = -1;
   private readonly eye = new THREE.Vector3();
   /** the scene's origin in metres from the forum, and the scene's metre */
   private at = { x: 0, z: 0, scale: 1 };
   /** the lowest and the highest ground of a square, by its size and place */
-  private readonly grounds = new Map<string, [number, number] | null>();
+  private readonly grounds = new Map<number | string, [number, number] | null>();
 
   private readonly clumps = new Map<string, Float32Array>();
 
@@ -450,6 +453,13 @@ export class Meadow {
       // (where only the first of its plants are left, no more than those are sent to the card)
       const all = this.bed(plan, 0, thinned);
       this.beds.push(all, this.bed(plan, thinned, Infinity, all));
+    }
+    for (const bed of this.beds) {
+      const { side, ring } = bed.plan;
+      const grid = this.grids.get(side) ?? { reach: 0, beds: [] as Bed[] };
+      grid.reach = Math.max(grid.reach, ring[3]);
+      grid.beds.push(bed);
+      this.grids.set(side, grid);
     }
     const plain = (defines: Record<string, number | string>, only?: 'alpha') => new THREE.ShaderMaterial({
       name: 'Meadow from above', uniforms: { uExag: uniforms.uExag, uMapAt: this.mapAt, uForum: this.shared.uForum, ...yards.uniforms }, vertexShader: ABOVE, fragmentShader: LAND, defines: { LIFT: '0.0', BARE: 1, ...defines }, side: THREE.DoubleSide,
@@ -508,32 +518,44 @@ export class Meadow {
     this.seen.elements[0] = NaN;
   }
 
+  /** Retry missing heights when tiles arrive, even if the camera has stopped. */
+  tileReady() {
+    if (this.missingGround) this.seen.elements[0] = NaN;
+  }
+
   /** Lay the beds that the camera sees. */
   choose(clip: THREE.Matrix4, eyeInScene: THREE.Vector3) {
-    if (this.seen.equals(clip)) return;
+    if (this.seen.equals(clip) && this.seenYards === this.yards.laid) return;
     this.seen.copy(clip);
+    this.seenYards = this.yards.laid;
+    this.missingGround = false;
     const { eye, box, at } = this, ex = eyeInScene.x * at.scale + at.x, ez = eyeInScene.z * at.scale + at.z;
     eye.copy(eyeInScene);
     this.frustum.setFromProjectionMatrix(clip);
-    for (const bed of this.beds) {
-      const { side, ring } = bed.plan, reach = ring[3];
-      bed.count = 0;
+    for (const bed of this.beds) bed.count = 0;
+    for (const [side, { reach, beds }] of this.grids) {
       for (let j = Math.floor((ez - reach) / side); j <= Math.floor((ez + reach) / side); j++) for (let i = Math.floor((ex - reach) / side); i <= Math.floor((ex + reach) / side); i++) {
         const x0 = i * side, z0 = j * side, dx = Math.max(x0 - ex, 0, ex - x0 - side), dz = Math.max(z0 - ez, 0, ez - z0 - side);
         if (dx * dx + dz * dz > reach * reach) continue;
         if (this.yards?.bare(x0, z0, side)) continue;
         const ground = this.groundOf(i, j, side);
-        if (!ground) continue;
+        if (!ground) { this.missingGround = true; continue; }
         const dy = Math.max(ground[0] - eye.y, 0, eye.y - ground[1] - 1.5);
         const away = Math.sqrt(dx * dx + dz * dz + dy * dy);
-        if (away > reach || away < bed.from || away >= bed.to) continue;
+        if (away > reach) continue;
         const fx = Math.max(Math.abs(x0 - ex), Math.abs(x0 + side - ex)), fz = Math.max(Math.abs(z0 - ez), Math.abs(z0 + side - ez)), fy = Math.max(Math.abs(ground[0] - eye.y), Math.abs(ground[1] - eye.y));
-        if (fx * fx + fz * fz + fy * fy < ring[0] * Math.abs(ring[0])) continue;
+        const far2 = fx * fx + fz * fz + fy * fy;
         box.min.set((x0 - at.x) / at.scale - 0.4, ground[0] - 0.6, (z0 - at.z) / at.scale - 0.4);
         box.max.set((x0 + side - at.x) / at.scale + 0.4, ground[1] + 1.8, (z0 + side - at.z) / at.scale + 0.4);
         if (!this.frustum.intersectsBox(box)) continue;
-        if (bed.plan.clump) this.layClumps(bed, box.min.x + 0.4, box.min.z + 0.4, i, j); else this.lay(bed, box.min.x + 0.4, box.min.z + 0.4, turnOf(i, j), 0);
+        for (const bed of beds) {
+          const { ring } = bed.plan;
+          if (away > ring[3] || away < bed.from || away >= bed.to || far2 < ring[0] * Math.abs(ring[0])) continue;
+          if (bed.plan.clump) this.layClumps(bed, box.min.x + 0.4, box.min.z + 0.4, i, j); else this.lay(bed, box.min.x + 0.4, box.min.z + 0.4, turnOf(i, j), 0);
+        }
       }
+    }
+    for (const bed of this.beds) {
       const { mesh } = bed;
       mesh.visible = bed.count > 0;
       mesh.geometry.instanceCount = bed.count;
@@ -576,7 +598,9 @@ export class Meadow {
   }
 
   private groundOf(i: number, j: number, side: number) {
-    const key = `${side}/${i}/${j}`;
+    // Integer bed sizes, two signed 16-bit grid coordinates around the forum.
+    const key = i >= -32768 && i < 32768 && j >= -32768 && j < 32768
+      ? side * 0x100000000 + i * 65536 + j : `${side}/${i}/${j}`;
     let ground = this.grounds.get(key);
     if (ground) return ground;
     if (this.grounds.size > 6000) this.grounds.clear();
@@ -670,6 +694,9 @@ export class Meadow {
       renderer.setRenderTarget(bound);
     }
   }
+
+  /** The first overhead colour pass uses this even before the other surfaces arrive. */
+  groundColour(ground: THREE.ShaderMaterial) { return this.twinOf(ground); }
 
   /** The land's own material, seen in plain light. */
   private twinOf(material: THREE.ShaderMaterial) {

@@ -1,3 +1,4 @@
+import { VisibleRanges } from '../visibleRanges.ts';
 import * as THREE from 'three';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
@@ -249,13 +250,28 @@ export class TownView {
     this.help.upload?.(node.meshes);
     // (from now on: the upload draws one triangle of it, whatever is in view)
     const { geometry } = mesh, { parts } = built;
-    mesh.onBeforeRender = (renderer, _scene, camera) => this.narrow(geometry, parts, camera, renderer.info.render.frame);
-    // (whoever else draws the same triangles, the meadow from above, has all of them)
-    mesh.onAfterRender = () => geometry.setDrawRange(0, Infinity);
+    let pending = false;
+    const runs = built.index.BYTES_PER_ELEMENT === 2 ? this.shortRuns : this.intRuns;
+    mesh.onBeforeRender = (renderer, _scene, camera, drawn, material) => {
+      const split = camera !== this.lamp && drawn === geometry && material === this.paint &&
+        renderer.extensions.has('WEBGL_multi_draw');
+      this.narrow(geometry, parts, camera, renderer.info.render.frame, runs, split);
+      pending = split;
+    };
+    mesh.onAfterRender = renderer => {
+      geometry.setDrawRange(0, Infinity);
+      if (pending) runs.finish(renderer);
+      pending = false;
+    };
     return bytes;
   }
 
   // ---- only what is in view of it ----
+
+  // Three finishes each mesh before starting the next. Only the index width
+  // differs between blocks, so reuse the scratch arrays across the town.
+  private readonly shortRuns = new VisibleRanges(2, 768 * 3);
+  private readonly intRuns = new VisibleRanges(4, 768 * 3);
 
   /** the six planes of the view last drawn with, in the town's metres, and whose and when it was */
   private readonly planes = new Float64Array(24);
@@ -269,8 +285,7 @@ export class TownView {
   /** The shadows' camera sees all of their map, but only the piece of it that `clip` holds is being drawn. */
   light(clip: THREE.Matrix4, camera: THREE.Camera) { this.beam.copy(clip); this.lamp = camera; this.seer = null; }
 
-  /** Of a square, that the view is known to touch, only the parts from the first in view to the last are drawn. */
-  private narrow(geometry: THREE.BufferGeometry, parts: Float32Array, camera: THREE.Camera, picture: number) {
+  private narrow(geometry: THREE.BufferGeometry, parts: Float32Array, camera: THREE.Camera, picture: number, runs: VisibleRanges, split: boolean) {
     const { planes } = this;
     if (camera !== this.seer || picture !== this.picture) {
       this.seer = camera; this.picture = picture;
@@ -278,15 +293,15 @@ export class TownView {
       this.frustum.setFromProjectionMatrix(this.clip.multiply(this.at));
       this.frustum.planes.forEach(({ normal: { x, y, z }, constant }, i) => { const k = i * 4; planes[k] = x; planes[k + 1] = y; planes[k + 2] = z; planes[k + 3] = constant + SPARE; });
     }
-    let from = Infinity, to = 0;
+    runs.clear();
     for (let p = 0; p < parts.length; p += PART) {
       if (parts[p] === parts[p + 1]) continue;
       let seen = true;
       // (the corner of its box that lies furthest in)
       for (let k = 0; k < 24 && seen; k += 4) seen = planes[k] * parts[p + (planes[k] > 0 ? 5 : 2)] + planes[k + 1] * parts[p + (planes[k + 1] > 0 ? 6 : 3)] + planes[k + 2] * parts[p + (planes[k + 2] > 0 ? 7 : 4)] + planes[k + 3] > 0;
-      if (seen) { if (from > parts[p]) from = parts[p]; to = parts[p + 1]; }
+      if (seen) runs.add(parts[p], parts[p + 1]);
     }
-    geometry.setDrawRange(to ? from : 0, to ? to - from : 0);
+    runs.begin(geometry, split);
   }
   /** A square goes out of the scene, and is made anew if it is wanted again. */
   private drop(node: Node) {

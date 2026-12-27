@@ -23,7 +23,6 @@ import { TownMap, type Sign } from '../lib/TownMap';
 import { asset } from '@/config/basePath';
 import { graphicsQuality } from '@/game/graphicsQuality';
 import { FORUM, NEAR_AT, NEAR_REACH, PLACES, SNAPSHOTS, VIEWS, nearTiles, type Trust } from '../lib/coimbra';
-import { inReach } from '../lib/reach';
 import { MapSheet } from './MapSheet';
 import AgePanel from './AgePanel';
 import KeysPanel from './KeysPanel';
@@ -70,7 +69,7 @@ const START = 16;
 /** A name over a place: a building's, `top` over the sea, or one that stands without a town, `up` over the ground. */
 type Named = { id: string; site?: string; at: LngLat; trust: Trust; top?: number; up?: number; source: { text: string; url?: string };
   /** it has no name of its own on the picture, only a story: a mark, and this is what it is called */
-  name?: Record<Lang, string>;
+  name?: Record<Lang, string>; approximate?: boolean; needsModel?: boolean;
   /** what it was called in the year that is shown, where that is not what it is called today */
   called?: Record<Lang, string>;
   /** the building under it, for whoever flies there */
@@ -83,15 +82,18 @@ const namesOf = (map: TownMap, year: number, list: CardList): Named[] => {
   const bodies = new Map(map.volumes.map((v) => [v.id, v])), signed = new Set(map.signs.map((s) => s.id));
   const then = SNAPSHOTS[year].year;
   const signs = map.signs.filter((sign) => !givesWay(sign.id, signed))
-    .map((sign) => { const v = bodies.get(sign.id); return { ...named(sign), called: nameThen(sign.id, then), base: v?.base, wide: v?.wide, front: v?.front }; });
-  const marks = marksOf(map.volumes, signed, list, SNAPSHOTS[year].year, (at) => { const [east, north] = metresFrom(at, FORUM); return inReach(east, -north); }).map((it) => ({ ...it, source: { text: it.source } }));
+    .map((sign) => { const v = bodies.get(sign.id); return {  ...named(sign), approximate: list.places?.[list.of[sign.id] ?? list.of[sign.site ?? '']]?.sure === false, called: nameThen(sign.id, then), base: v?.base, wide: v?.wide, front: v?.front }; });
+  const marks = marksOf(map.volumes, signed, list, then).map((it) => ({ ...it, source: { text: it.source } }));
   return [...signs, ...marks, ...(map.signs.length ? RIVER_NAME : year ? [] : PLACES).map((it) => it.id === 'mondego' ? { ...it, trust: riverTrust(then) } : it)];
 };
 /** a mark farther off than this stays a dot, m: only the great names are written out from afar; and a near mark gives way to a name so much farther */
 const WRITTEN = 260, GIVES_WAY = 120;
 /** the names of what is new stay lit so long, ms */
 const LIT = 5000;
+const FADE_MS = 260;
 const STYLE = `
+  .cb-overlay { transition: opacity ${FADE_MS}ms ease; }
+  .cb-overlay[inert] { opacity: 0; }
   .cb-name { transition: box-shadow 0.9s, background-color 0.9s; }
   [data-lit] .cb-name { background-color: var(--cb-lit) !important; box-shadow: 0 0 0 2px rgba(222, 160, 62, 0.95), 0 0 26px 6px rgba(255, 205, 110, 0.85); }
   .cb-come { animation: cb-come 0.9s ease-out; }
@@ -102,6 +104,9 @@ const STYLE = `
   .cb-sign:hover, .cb-sign:focus-visible { z-index: 1; }
   .cb-stem { display: block; width: 2px; height: 26px; margin: 0 auto; background: rgba(255, 252, 244, 0.86); }
   .cb-dot { display: none; width: 13px; height: 13px; margin: 5px; border-radius: 50%; border: 3px solid; background: var(--cb-solid); box-shadow: 0 1px 4px rgba(40, 34, 26, 0.55); transition: transform 0.15s; }
+  .cb-sign[data-missing] .cb-dot { border-radius: 2px; background: #ffcb75; }
+  .cb-sign[data-approx] .cb-dot { border-style: dashed; width: 16px; height: 16px; margin: 3.5px; }
+  .cb-sign[data-approx] .cb-name { outline: 1px dashed currentColor; }
   .cb-sign[data-dot] .cb-dot { display: block; }
   .cb-sign[data-dot]:hover .cb-dot { transform: scale(1.35); }
   .cb-sign[data-dot] .cb-stem { display: none; }
@@ -117,15 +122,19 @@ const STYLE = `
     .cb-tools { margin-right: 136px; }
     .cb-sheet { bottom: 80px; width: 120px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name { transition: none; } }`;
+  @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name, .cb-overlay { transition: none; } }`;
 
 /** The plate over a place; where it is and how clearly it is seen is set from outside, picture by picture. */
-const Name = memo(function Name({ id, its, trust, lang, signs, onOpen }: { id: string; its?: Record<Lang, string>; trust: Trust; lang: Lang; signs: { current: Map<string, HTMLButtonElement> }; onOpen: { current: (id: string) => void } }) {
+const Name = memo(function Name({ id, its, trust, lang, signs, onOpen, approximate, needsModel }: { approximate?: boolean; needsModel?: boolean; id: string; its?: Record<Lang, string>; trust: Trust; lang: Lang; signs: { current: Map<string, HTMLButtonElement> }; onOpen: { current: (id: string) => void } }) {
   const name = say(its ?? placeText(id).name, lang);
-  return <button type="button" className="cb-sign" aria-label={say(UI.about, lang, { name })} ref={(node) => { if (node) signs.current.set(id, node); else signs.current.delete(id); }}
+  const status = [approximate && say(UI.approximateSite, lang), needsModel && say(UI.needsModel, lang)].filter(Boolean).join(' · ');
+  return <button type="button" className="cb-sign" data-approx={approximate || undefined} data-missing={needsModel || undefined}
+    aria-label={[say(UI.about, lang, { name }), status].filter(Boolean).join(' · ')} ref={(node) => { if (node) signs.current.set(id, node); else signs.current.delete(id); }}
     onClick={(e) => { onOpen.current(id); e.currentTarget.blur(); }}
     style={{ visibility: 'hidden' }}>
-    <span className="cb-paper cb-name" style={{ display: 'block', padding: '4px 11px', fontSize: 15, borderBottom: `3px solid ${TRUST_COLOR[trust]}`, whiteSpace: 'nowrap' }}>{name}</span>
+    <span className="cb-paper cb-name" style={{ display: 'block', padding: '4px 11px', fontSize: 15, borderBottom: `3px solid ${TRUST_COLOR[trust]}`, whiteSpace: 'nowrap' }}>{approximate && '≈ '}{name}
+      {status && <small style={{ display: 'block', fontSize: 12 }}>{status}</small>}
+    </span>
     <span className="cb-stem" />
     <span className="cb-dot" style={{ borderColor: TRUST_COLOR[trust] }} />
   </button>;
@@ -188,7 +197,7 @@ export default function Timeline() {
 
   useEffect(() => {
     if (!asked) return;
-    const p = new URLSearchParams(location.search), container = host.current!, eye = eyeRef.current!;
+    const p = new URLSearchParams(location.search), container = host.current!, ui = overlay.current!, eye = eyeRef.current!;
     const here = (path: string) => new URL(asset(path), location.origin).href.replace(/%7B/g, '{').replace(/%7D/g, '}');
     const level = levelOf(p.get('level')), town = p.get('town') !== '0';
     const network = (navigator as Navigator & { connection?: Parameters<typeof mapLoading>[2] }).connection;
@@ -232,7 +241,6 @@ export default function Timeline() {
       ended: (year) => { shown = namesOf(years.front, year, cards.current); heights.clear(); setNames(shown); setCounts(years.front.ages); },
     }, preload);
     setHour(hour);
-    onName.current = (id) => { const it = shown.find((p) => p.id === id); if (!it) return; show(id, it.site, it.name ? undefined : it); flyTo(it); };
     window.__coimbra = { get map() { return years.front; }, eye, passage: years };
     const audible = recall('fountainSound') !== '0';
     setWaterSound(audible);
@@ -250,15 +258,36 @@ export default function Timeline() {
       if (calm.matches) eye.glide(eye.flight.seconds);
     };
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    // Keep the old panels in place while they fade, then load the new story during the flight.
+    let pending: { place: Named; after: number } | null = null;
+    const story = (it: Named) => show(it.id, it.site, it.name ? undefined : it);
+    onName.current = (id) => {
+      const it = shown.find((p) => p.id === id);
+      if (!it) return;
+      flyTo(it);
+      if (!eye.flight || calm.matches) return story(it);
+      ui.inert = true;
+      pending = { place: it, after: performance.now() + FADE_MS };
+    };
     const down = new Set<string>();
     let frame = 0, last = performance.now(), told = -1, looked = 0;
     const patience = new Patience();
     const heights = new Map<string, number>(), hidden = new Set<string>(), covered = new Set<string>(), crowded = new Set<string>();
     let hung = -1, asking = 0;
     /** The names over the places: always as big, dimmer behind a hill; of two that would lie on one another the nearer place keeps its own. */
+    let loadedCards = cards.current;
     const hang = (now: number) => {
+      if (ready && loadedCards !== cards.current && !years.preparing) {
+        loadedCards = cards.current;
+        shown = namesOf(years.front, point, loadedCards);
+        setNames(shown);
+        looked = -Infinity;
+      }
+      // Landing and manual takeover both clear eye.flight. H still controls hidden independently.
+      if (ui.inert && !eye.flight) ui.inert = false;
+      if (pending && (!eye.flight || now >= pending.after)) { story(pending.place); pending = null; }
       // Recheck positions and overlaps on the first frame after the markers return.
-      if (overlay.current?.hidden || markerLayer.current?.hidden) { looked = -Infinity; return; }
+      if (ui.hidden || ui.inert || markerLayer.current?.hidden) { looked = -Infinity; return; }
       const look = now - looked > 250, map = years.front;
       // (where they hang is taken from the picture on the screen: without a new one there is nothing to move)
       if (!look && map.pictures === hung && !years.running) return;
@@ -298,7 +327,7 @@ export default function Timeline() {
         const over = (box: readonly number[]) => taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]), small: { place: Named; x: number; y: number }[] = [];
         for (const it of [...seenNow].sort((a, b) => order(a) - order(b))) {
           if (away(it)) continue;
-          const { place, x, y } = it, sign = signs.current.get(place.id)!, w = (sign.firstElementChild as HTMLElement).offsetWidth / 2 + 3, box: [number, number, number, number] = [x - w, y - 58, x + w, y - 24];
+          const { place, x, y } = it, sign = signs.current.get(place.id)!, w = (sign.firstElementChild as HTMLElement).offsetWidth / 2 + 3, box: [number, number, number, number] = [x - w, y - (place.approximate || place.needsModel ? 74 : 58), x + w, y - 24];
           if (place.name && it.far > WRITTEN && !lit.has(place.id) || over(box)) small.push(it); else { taken.push(box); delete sign.dataset.dot; }
         }
         // those there is no room for are dots, and of two dots on one another the nearer one
@@ -327,15 +356,15 @@ export default function Timeline() {
       const axis = (n: number) => Math.max(-1, Math.min(1, n));
       if (eye.flight) { eye.glide(dt); eye.show(years, container.clientHeight); hang(now); return; }
       const turnBy = axis(held('KeyD', 'KeyA') + held('ArrowRight', 'ArrowLeft'));
+      const forward = axis(held('KeyW', 'KeyS') + held('ArrowUp', 'ArrowDown'));
       eye.turn(turnBy, dt);
       const { right, up } = edge;
       if (right || up) {
-        const flying = held('KeyW', 'KeyS') || held('ArrowUp', 'ArrowDown') || Math.abs(eye.pace) > 0.4;
         eye.look(right * 60 * dt, up * 34 * dt);
-        if (up && flying) eye.rise(up * Math.max(14, eye.height * 0.55) * dt);
+        if (up && forward) eye.rise(up * Math.max(14, eye.height * 0.55) * dt);
       }
       const was = eye.at, wasAlt = eye.altitude;
-      eye.fly(axis(held('KeyW', 'KeyS') + held('ArrowUp', 'ArrowDown')), held('KeyE', 'KeyQ'), down.has('ShiftLeft') || down.has('ShiftRight'), dt);
+      eye.fly(forward, held('KeyE', 'KeyQ'), down.has('ShiftLeft') || down.has('ShiftRight'), dt);
       eye.hold(years, was, wasAlt);
       eye.show(years, container.clientHeight);
       hang(now);
@@ -375,37 +404,50 @@ export default function Timeline() {
       setHour(hour);
     };
     const key = (e: KeyboardEvent) => {
+      if (e.type === 'keyup') { down.delete(e.code); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (KEYS.has(e.code)) { e.preventDefault(); eye.flight = null; }
-      if (e.type === 'keydown') down.add(e.code); else down.delete(e.code);
-      if (e.type !== 'keydown' || e.repeat) return;
+      down.add(e.code);
+      if (e.repeat) return;
       if (e.code === 'KeyH') { if (ready) { leave(); setUiHidden((off) => !off); } return; }
-      if (e.code === 'KeyK' || e.code === 'Escape') { if (ready && !overlay.current?.hidden) setKeysShown((on) => !on); return; }
+      if (e.code === 'KeyK' || e.code === 'Escape') { if (ready && !ui.hidden && !ui.inert) setKeysShown((on) => !on); return; }
       const digit = /^Digit([0-9])$/.exec(e.code), { wish } = years.wishes, to = digit ? (Number(digit[1]) || 10) - 1 : e.code === 'BracketRight' ? wish + 1 : e.code === 'BracketLeft' ? wish - 1 : -1;
       if (ready && SNAPSHOTS[to]) years.ask(to);
     };
     let edge = { right: 0, up: 0 };
     const leave = () => { edge = { right: 0, up: 0 }; };
-    let press: { id: number; x: number; y: number; at: number; dragging: boolean } | null = null;
+    let press: { id: number; x: number; y: number; at: number; dragging: boolean; overUi: boolean; mask: number } | null = null;
     const release = () => { press = null; container.style.cursor = ''; };
     const hold = (e: PointerEvent) => {
       if (!e.isPrimary || (e.button !== 0 && e.button !== 1)) return;
+      const overUi = e.currentTarget === ui;
+      const target = e.target as Element;
+      if (overUi && (e.pointerType !== 'mouse' || e.button !== 0 || target.closest('input, select, textarea, [role="dialog"], [contenteditable]'))) return;
       leave();
-      container.setPointerCapture(e.pointerId);
+      // Keep ordinary clicks on their controls until the mouse actually moves.
+      if (!overUi) container.setPointerCapture(e.pointerId);
       const middle = e.button === 1;
       if (middle) { e.preventDefault(); eye.flight = null; container.style.cursor = 'grabbing'; }
-      press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, dragging: middle };
+      press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, dragging: middle, overUi, mask: middle ? 4 : 1 };
     };
     const turn = (e: PointerEvent) => {
       if (!press) {
+        if (e.currentTarget === ui) return;
         if (e.buttons || e.pointerType === 'touch') return leave();
-        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), overlay.current?.hidden ? undefined : timeline.current?.getBoundingClientRect());
+        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), ui.hidden || ui.inert ? undefined : timeline.current?.getBoundingClientRect());
         return;
       }
       if (e.pointerId !== press.id) return;
+      // With multiple mouse buttons, pointerup only fires for the last release.
+      if (e.pointerType === 'mouse' && !(e.buttons & press.mask)) {
+        release();
+        if (container.hasPointerCapture(e.pointerId)) container.releasePointerCapture(e.pointerId);
+        return;
+      }
       const dx = e.clientX - press.x, dy = e.clientY - press.y;
       if (!press.dragging) {
-        if (Math.hypot(dx, dy) <= 5) return;
+        if (e.pointerType === 'mouse' ? !dx && !dy : Math.hypot(dx, dy) <= 5) return;
+        if (press.overUi) container.setPointerCapture(e.pointerId);
         press.dragging = true;
         eye.flight = null;
         container.style.cursor = 'grabbing';
@@ -415,9 +457,9 @@ export default function Timeline() {
     };
     const lift = (e: PointerEvent) => {
       if (!press || e.pointerId !== press.id) return;
-      const click = !press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5 && e.timeStamp - press.at <= 500;
+      const click = !press.overUi && !press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5 && e.timeStamp - press.at <= 500;
       release();
-      if (!click || overlay.current?.hidden) return;
+      if (!click || ui.hidden || ui.inert) return;
       const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const, its = agesRef.current ? years.front.yearsAt(...at) : null;
       if (its) { setHouse(its); return; }
       const it = years.front.pick(...at);
@@ -431,6 +473,10 @@ export default function Timeline() {
     window.addEventListener('keyup', key);
     window.addEventListener('blur', rest);
     container.addEventListener('pointerdown', hold);
+    ui.addEventListener('pointerdown', hold, true);
+    ui.addEventListener('pointermove', turn, true);
+    ui.addEventListener('pointerup', lift, true);
+    ui.addEventListener('pointercancel', rest, true);
     container.addEventListener('pointermove', turn);
     container.addEventListener('pointerleave', leave);
     container.addEventListener('pointerup', lift);
@@ -447,6 +493,10 @@ export default function Timeline() {
       window.removeEventListener('keyup', key);
       window.removeEventListener('blur', rest);
       container.removeEventListener('pointerdown', hold);
+      ui.removeEventListener('pointerdown', hold, true);
+      ui.removeEventListener('pointermove', turn, true);
+      ui.removeEventListener('pointerup', lift, true);
+      ui.removeEventListener('pointercancel', rest, true);
       container.removeEventListener('pointermove', turn);
       container.removeEventListener('pointerleave', leave);
       container.removeEventListener('pointerup', lift);
@@ -472,9 +522,9 @@ export default function Timeline() {
   return <main className="cb-root" data-theme={theme} style={{ position: 'fixed', inset: 0, overflow: 'hidden', userSelect: 'none' }}>
     <style>{STYLE + PANEL_STYLE}</style>
     <div ref={host} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />
-    <div ref={overlay} hidden={uiHidden}>
+    <div ref={overlay} className="cb-overlay" hidden={uiHidden}>
     <div ref={markerLayer} hidden={!markersShown}>
-      {names.map(({ id, name, called, trust }) => <Name key={id} id={id} its={name ?? called} trust={trust} lang={lang} signs={signs} onOpen={onName} />)}
+      {names.map(({ id, name, called, trust, approximate, needsModel }) => <Name approximate={approximate} needsModel={needsModel} key={id} id={id} its={name ?? called} trust={trust} lang={lang} signs={signs} onOpen={onName} />)}
     </div>
     <Narration lang={lang} preference={voice} year={snapshot.year}>
     {/* the point of time, under it the ages of the houses, and at the foot the line of time: one below the other, however long they are */}
@@ -513,7 +563,7 @@ export default function Timeline() {
       </nav>
     </div>
     {ready && keysShown && <KeysPanel hour={clock(hour)} lang={lang} onClose={() => setKeysShown(false)} />}
-    {card && <PlaceCard card={card} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
+    {card && <PlaceCard card={card} needsModel={names.some((it) => it.id === card.id && it.needsModel && !it.gone)} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
     {open && about && <Panel of={open.id} name={say(about.name, lang)} under={say(TRUST[open.trust], lang)} underColor={TRUST_COLOR[open.trust]} lang={lang} onClose={() => setOpen(null)} style={third}
       story={`${say(about.name, lang)}. ${say(about.about, lang)} ${say(UI.today, lang)}. ${say(about.today, lang)}`}>
       <div>{say(about.about, lang)}</div>
