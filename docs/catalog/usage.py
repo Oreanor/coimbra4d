@@ -110,7 +110,9 @@ def inventory():
               if r['source'] in videos and r['ref'].endswith('.jpg')}
     for path, row in files.items():
         ext = Path(path).suffix.lower()
-        if row['warning'] or '/small/' in path:
+        if '/small/' in path:
+            continue
+        if row['warning'] and not (ext == '.pdf' and row['warning'] == 'check-pdf'):
             continue
         if ext == '.txt' and path in deliveries and path not in book_files:
             group = 'Веб-страницы и справки'

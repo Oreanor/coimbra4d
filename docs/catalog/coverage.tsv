@@ -6,62 +6,62 @@ alegria-arch	Arco da Alegria	site	site		0	0	5	3		alegria arch | arco da alegria
 aljube-de-coimbra	Aljube eclesiástico	other	candidate	1	0	0	3	1		aljube de coimbra | aljube eclesiastico | cadeia do bispo
 alma-shopping	Alma Shopping	market	card		0	5	5	3		alma shopping | dolce vita coimbra
 alma-terraces	Edifícios em terraços junto ao Alma	site	site		0	0	0	0		alma terraces | edificios em terracos junto ao alma
-almedina	Porta e Torre de Almedina	site	site		0	0	2	1		porta e torre de almedina
-anto	Torre de Anto	site	site		0	0	36	17	180038	torre de anto
-aqueduct	Aqueduto de São Sebastião (Arcos do Jardim)	site	site		119	0	55	31	180010	aqueduto de s sebastiao | aqueduto de s sebastiao arcos do jardim | aqueduto de sao sebastiao | aqueduto de sao sebastiao arcos do jardim
+almedina	Porta e Torre de Almedina	site	site		0	0	3	1		porta e torre de almedina
+anto	Torre de Anto	site	site		0	0	38	17	180038	torre de anto
+aqueduct	Aqueduto de São Sebastião (Arcos do Jardim)	site	site		119	0	56	31	180010	aqueduto de s sebastiao | aqueduto de s sebastiao arcos do jardim | aqueduto de sao sebastiao | aqueduto de sao sebastiao arcos do jardim
 aqueduto-de-santa-clara	Os dois aquedutos de Santa Clara	aqueduct	card	2	0	9	10	8	180019	aqueduto de macomboa | aqueduto de santa clara | aqueduto do real mosteiro de santa clara | arcos da mina do bordalo | mina da agua de santa clara | os dois aquedutos de santa clara
-aqueduto-de-sao-sebastiao	Aqueduto de São Sebastião	aqueduct	card	3	3	10	89	52	180010	aqueduto de s sebastiao | aqueduto de sao sebastiao | arcos de s sebastiao | arcos de sao sebastiao | arcos do jardim
+aqueduto-de-sao-sebastiao	Aqueduto de São Sebastião	aqueduct	card	3	3	10	92	52	180010	aqueduto de s sebastiao | aqueduto de sao sebastiao | arcos de s sebastiao | arcos de sao sebastiao | arcos do jardim
 arco-da-alegria	Arco da Alegria	gate	candidate	1	2	0	5	3		arco da alegria
 arco-da-barbaca	Arco da Barbacã	gate	candidate	2	0	0	32	15	180004	arco da barbaca | arco pequeno de almedina | porta da barbaca
-arco-do-bispo	Arco do Bispo	gate	candidate	2	8	0	23	14		arco do bispo
-arco-do-ivo	Arco do Ivo	gate	candidate	1	0	0	9	5		arco do ivo
-arquivo-da-universidade	Arquivo da Universidade	other	card	1	3	5	204	106	180425	arquivo da universidade | arquivo distrital de coimbra
-artes	Colégio das Artes	site	site		0	0	157	92	180434,180224	colegio das artes
-associacao-academica	Associação Académica e Teatro Gil Vicente	theatre	card	3	43	14	85	45	180354	associacao academica | associacao academica e teatro gil vicente | cantinas azuis | cantinas centrais | instalacoes academicas | jardins da aac | teatro academico de gil vicente
-associacao-comercial	Associação Comercial e Industrial de Coimbra	other	candidate	1	0	0	36	23		associacao comercial | associacao comercial e industrial de coimbra
-ateneu-de-coimbra	Antiga sede do Ateneu de Coimbra	other	card		0	4	6	4		antiga sede do ateneu de coimbra | ateneu de coimbra
-avenida-navarro	Avenida Emídio Navarro	square	candidate	1	0	0	63	38		avenida emidio navarro | avenida navarro
+arco-do-bispo	Arco do Bispo	gate	candidate	2	8	0	24	14		arco do bispo
+arco-do-ivo	Arco do Ivo	gate	candidate	1	0	0	10	5		arco do ivo
+arquivo-da-universidade	Arquivo da Universidade	other	card	1	3	5	216	106	180425	arquivo da universidade | arquivo distrital de coimbra
+artes	Colégio das Artes	site	site		0	0	161	91	180434,180224	colegio das artes
+associacao-academica	Associação Académica e Teatro Gil Vicente	theatre	card	3	43	14	87	45	180354	associacao academica | associacao academica e teatro gil vicente | cantinas azuis | cantinas centrais | instalacoes academicas | jardins da aac | teatro academico de gil vicente
+associacao-comercial	Associação Comercial e Industrial de Coimbra	other	candidate	1	0	0	37	23		associacao comercial | associacao comercial e industrial de coimbra
+ateneu-de-coimbra	Antiga sede do Ateneu de Coimbra	other	card		0	4	7	4		antiga sede do ateneu de coimbra | ateneu de coimbra
+avenida-navarro	Avenida Emídio Navarro	square	candidate	1	0	0	66	38		avenida emidio navarro | avenida navarro
 azenhas-da-ribela	Azenhas da Quinta da Ribela	factory	candidate	1	0	0	0	0		azenhas da quinta da ribela | azenhas da ribela | azenhas de santa cruz
 bairro-da-relvinha	Bairro da Relvinha	other	candidate	1	0	0	10	6		bairro da relvinha
 bairro-de-celas	Bairro de Celas	other	candidate	2	0	0	24	18		bairro de celas | bairro dos desalojados da alta
-bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	square	card	2	5	7	70	40		avenida de santa cruz | bairro de santa cruz | bairro de santa cruz e avenida sa da bandeira | quinta de santa cruz loteamento | vale da ribela
+bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	square	card	2	5	7	73	40		avenida de santa cruz | bairro de santa cruz | bairro de santa cruz e avenida sa da bandeira | quinta de santa cruz loteamento | vale da ribela
 bairro-do-alto-de-santa-clara	Bairro do Alto de Santa Clara	other	candidate	1	0	0	1	1		bairro da quinta da esperanca | bairro do alto de santa clara
 bairro-economico-do-loreto	Bairro do Loreto	other	candidate	1	0	0	7	4		bairro do loreto | bairro economico do loreto
 bairro-norton-de-matos	Bairro Norton de Matos	other	candidate	1	1	0	42	33		bairro marechal carmona | bairro norton de matos
-bairro-operario	Bairro Operário de Coimbra	other	candidate	2	0	0	27	15		bairro operario | bairro operario de coimbra
+bairro-operario	Bairro Operário de Coimbra	other	candidate	2	0	0	28	15		bairro operario | bairro operario de coimbra
 bairro-sousa-pinto	Bairro Sousa Pinto	square	candidate	1	0	0	33	20		bairro sousa pinto
-banco-de-portugal	Banco de Portugal	other	card	2	3	5	64	30	180416	agencia de coimbra do banco de portugal | agencia do banco de portugal em coimbra | banco de portugal
+banco-de-portugal	Banco de Portugal	other	card	2	3	5	76	30	180416	agencia de coimbra do banco de portugal | agencia do banco de portugal em coimbra | banco de portugal
 belcouce	Porta de Belcouce e arco romano	site	site		0	0	0	0		porta de belcouce e arco romano
-biblioteca-geral	Biblioteca Geral da Universidade	other	card	2	6	8	137	78	180425	antiga faculdade de letras | biblioteca geral | biblioteca geral da universidade | faculdade de letras de silva pinto | primitiva faculdade de letras
-biblioteca-joanina	Biblioteca Joanina	other	card	3	6	9	78	38		biblioteca joanina | casa da livraria | prisao academica
+biblioteca-geral	Biblioteca Geral da Universidade	other	card	2	6	8	139	78	180425	antiga faculdade de letras | biblioteca geral | biblioteca geral da universidade | faculdade de letras de silva pinto | primitiva faculdade de letras
+biblioteca-joanina	Biblioteca Joanina	other	card	3	6	9	80	38		biblioteca joanina | casa da livraria | prisao academica
 bishops-quarter	Bairro Operário do Bispo-Conde	site	site		0	0	1	0		bairro operario do bispo conde | bishops quarter
-boiler-house	Casa das Caldeiras	factory	card		2	4	21	11		boiler house | casa das caldeiras | central termica dos hospitais da universidade
-botanic-garden	Jardim Botânico da Universidade	garden	card		11	27	70	25	180050	botanic garden | cerca de s bento | cerca de sao bento | horto botanico | jardim botanico da universidade | jardim botanico de coimbra
+boiler-house	Casa das Caldeiras	factory	card		2	4	22	11		boiler house | casa das caldeiras | central termica dos hospitais da universidade
+botanic-garden	Jardim Botânico da Universidade	garden	card		11	27	74	25	180050	botanic garden | cerca de s bento | cerca de sao bento | horto botanico | jardim botanico da universidade | jardim botanico de coimbra
 bridge	Pontes do Mondego	site	site		0	0	1	0		pontes do mondego
-burgo-de-celas	Burgo de Celas	square	candidate	1	0	0	9	6		burgo de celas
-cadeia-da-portagem	Cadeia da Portagem	other	card	2	2	8	22	9		cadeia da cidade | cadeia da portagem | cadeia publica
+burgo-de-celas	Burgo de Celas	square	candidate	1	0	0	12	6		burgo de celas
+cadeia-da-portagem	Cadeia da Portagem	other	card	2	2	8	24	9		cadeia da cidade | cadeia da portagem | cadeia publica
 cadeia-da-universidade	Cadeia da Universidade	other	card	2	2	7	27	8		cadeia academica | cadeia da universidade | carcere academico | prisao academica
 cafe-arcadia	Café Arcádia	other	candidate	1	0	0	5	4		cafe arcadia
 cafe-internacional	Café Internacional	other	candidate	1	0	0	3	2		cafe internacional
 cais-de-coimbra	Cais do Cerieiro e Cais das Ameias	other	candidate	2	0	0	23	12		cais das ameias | cais de coimbra | cais do cerieiro | cais do cerieiro e cais das ameias
-caixa-geral-de-depositos	Caixa Geral de Depósitos	other	candidate	1	0	0	37	24		caixa geral de depositos
+caixa-geral-de-depositos	Caixa Geral de Depósitos	other	candidate	1	0	0	39	24		caixa geral de depositos
 calhabe	Calhabé	other	candidate	2	1	0	0	0		casal do gaudencio | taberna do calhabe
-camara-municipal	Paços do Concelho	other	candidate	2	0	0	601	345		camara municipal | camara municipal de coimbra | pacos do concelho
-capela-da-esperanca	Capela de Nossa Senhora da Esperança	chapel	card	2	5	18	32	18	180181,180277	capela da esperanca | capela de nossa senhora da esperanca | ermida de nossa senhora da esperanca | senhora da esperanca
+camara-municipal	Paços do Concelho	other	candidate	2	0	0	669	344		camara municipal | camara municipal de coimbra | pacos do concelho
+capela-da-esperanca	Capela de Nossa Senhora da Esperança	chapel	card	2	5	18	37	18	180181,180277	capela da esperanca | capela de nossa senhora da esperanca | ermida de nossa senhora da esperanca | senhora da esperanca
 capela-de-guadalupe	Capela de Nossa Senhora de Guadalupe	chapel	candidate	1	0	0	3	3	180414	capela de guadalupe | capela de nossa senhora de guadalupe
 capela-de-santo-agostinho-cerca	Capela de Santo Agostinho, na Cerca	chapel	card		1	6	6	4	180400	capela da cerca do colegio novo | capela de baixo | capela de santo agostinho | capela de santo agostinho cerca | capela de santo agostinho na cerca
-capela-de-sao-martinho-perdida	Capela de São Martinho	chapel	candidate	1	0	0	7	4	180244,180274	capela de s martinho | capela de s martinho perdida | capela de sao martinho | capela de sao martinho perdida | s martinho de eira das patas | sao martinho de eira das patas
-capela-de-sao-miguel	Capela de São Miguel	chapel	candidate	2	0	0	83	35	180063,180267,180172	capela da universidade | capela de s miguel | capela de sao miguel | capela real do paco
-capela-de-sao-romao	Capela de São Romão	chapel	card	1	0	3	5	5	180421	capela de s romao | capela de sao romao
-capela-de-sao-sebastiao-olivais	Capela de São Sebastião, Olivais	chapel	card	1	0	5	17	7	180027,180367,180268,180288,180197,180144	capela de s sebastiao | capela de s sebastiao olivais | capela de sao sebastiao | capela de sao sebastiao olivais
+capela-de-sao-martinho-perdida	Capela de São Martinho	chapel	candidate	1	0	0	9	4	180244,180274	capela de s martinho | capela de s martinho perdida | capela de sao martinho | capela de sao martinho perdida | s martinho de eira das patas | sao martinho de eira das patas
+capela-de-sao-miguel	Capela de São Miguel	chapel	candidate	2	0	0	86	35	180063,180267,180172	capela da universidade | capela de s miguel | capela de sao miguel | capela real do paco
+capela-de-sao-romao	Capela de São Romão	chapel	card	1	0	3	7	5	180421	capela de s romao | capela de sao romao
+capela-de-sao-sebastiao-olivais	Capela de São Sebastião, Olivais	chapel	card	1	0	5	21	7	180027,180367,180268,180288,180197,180144	capela de s sebastiao | capela de s sebastiao olivais | capela de sao sebastiao | capela de sao sebastiao olivais
 capela-do-arnado	Capela do Senhor do Arnado	chapel	card	2	0	5	15	9	180204	capela do arnado | capela do santo cristo do arnado | capela do senhor do arnado | cruzeiro do arnado | cruzeiro do santo cristo do arnado | santo cristo do arnado
 capela-do-bairro-operario	Capela do bairro operário do Bispo-Conde	chapel	card		2	6	0	0		capela de nossa senhora de lurdes do bairro operario | capela do bairro manuel de bastos pina | capela do bairro operario | capela do bairro operario do bispo conde
 capela-do-corpo-de-deus	Capela do Corpo de Deus, ou de Nossa Senhora da Vitória	chapel	card	2	3	7	21	12	180190	capela de nossa senhora da vitoria | capela do corpo de deus | capela do corpo de deus ou de nossa senhora da vitoria | ermida do corpo de deus
-capela-do-loreto	Capela de Nossa Senhora do Loreto	chapel	card	2	0	4	8	4	180121	capela de nossa senhora da guia | capela de nossa senhora do loreto | capela do loreto | ermida de nossa senhora do loreto
-capela-do-senhor-dos-remedios	Capela do Senhor dos Remédios, Celas	chapel	card	1	3	3	1	1		capela do senhor dos remedios | capela do senhor dos remedios celas | senhor dos remedios de celas
-capela-do-tesoureiro	Capela do Tesoureiro	chapel	card	2	3	5	31	15	180263,180040	capela de nossa senhora da assuncao | capela do tesoureiro | capela do tesoureiro da igreja de s domingos | capela do tesoureiro da igreja de sao domingos
-carmelo-de-santa-teresa	Convento de Santa Teresa	convent	candidate	3	0	0	21	13	180223	carmelo de coimbra | carmelo de santa teresa | convento de santa teresa
-carmo	Colégio de Nossa Senhora do Carmo	college	card		5	12	83	45	180074	colegio de nossa senhora da conceicao | colegio de nossa senhora do carmo | colegio do carmo | colegio dos carmelitas calcados | hospital da ordem terceira | igreja do carmo
+capela-do-loreto	Capela de Nossa Senhora do Loreto	chapel	card	2	0	4	9	4	180121	capela de nossa senhora da guia | capela de nossa senhora do loreto | capela do loreto | ermida de nossa senhora do loreto
+capela-do-senhor-dos-remedios	Capela do Senhor dos Remédios, Celas	chapel	card	1	3	3	3	1		capela do senhor dos remedios | capela do senhor dos remedios celas | senhor dos remedios de celas
+capela-do-tesoureiro	Capela do Tesoureiro	chapel	card	2	3	5	32	15	180263,180040	capela de nossa senhora da assuncao | capela do tesoureiro | capela do tesoureiro da igreja de s domingos | capela do tesoureiro da igreja de sao domingos
+carmelo-de-santa-teresa	Convento de Santa Teresa	convent	candidate	3	0	0	22	13	180223	carmelo de coimbra | carmelo de santa teresa | convento de santa teresa
+carmo	Colégio de Nossa Senhora do Carmo	college	card		5	12	97	45	180074	colegio de nossa senhora da conceicao | colegio de nossa senhora do carmo | colegio do carmo | colegio dos carmelitas calcados | hospital da ordem terceira | igreja do carmo
 carmo-chapel	Capela de Nossa Senhora do Carmo	site	site		0	0	3	1		capela de nossa senhora do carmo | carmo chapel
 casa-arte-nova-oliveira-matos	Casa Arte Nova da Rua Oliveira Matos	villa	card	2	0	2	0	0		casa arte nova da rua oliveira matos | casa arte nova oliveira matos | casa de maximiano augusto da cunha
 casa-brasonada-rua-fernandes-tomas-46	Casa brasonada da Rua Fernandes Tomás, 46	manor	card		0	2	0	0		casa brasonada da rua fernandes tomas | casa brasonada da rua fernandes tomas 46 | casa brasonada rua fernandes tomas 46
@@ -76,18 +76,18 @@ casa-da-rua-pedro-rocha-27	Casa dos cinco vãos, Rua Pedro Rocha	other	card		0	2
 casa-da-se	Casa da Sé	villa	card	2	0	2	4	1		casa da se
 casa-da-travessa-da-rua-velha	Casa do portal da Travessa da Rua Velha	other	card		0	4	2	2		casa da travessa da rua velha | casa do portal da travessa da rua velha | centro de noite telha amiga | travessa da rua velha 11 a 19
 casa-da-viscondessa-de-seabra	Casa da Viscondessa de Seabra	other	card		0	1	1	0		casa da viscondessa de seabra
-casa-das-caldeiras	Casa das Caldeiras	factory	candidate	1	0	0	21	11		casa das caldeiras | central termica dos hospitais da universidade
+casa-das-caldeiras	Casa das Caldeiras	factory	candidate	1	0	0	22	11		casa das caldeiras | central termica dos hospitais da universidade
 casa-das-colunas	Casa das Colunas	manor	candidate	1	0	0	6	3	180164	casa antiga de vilela | casa das colunas
-casa-das-cruzes	Casa das Cruzes	other	card	1	0	2	34	21		casa das cruzes | palacios confusos
-casa-das-talhas	Casa das Talhas	manor	card		0	7	14	10		casa das talhas
+casa-das-cruzes	Casa das Cruzes	other	card	1	0	2	36	21		casa das cruzes | palacios confusos
+casa-das-talhas	Casa das Talhas	manor	card		0	7	15	10		casa das talhas
 casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	manor	card	2	7	11	33	15		casa da quinta da ribela | casa da quinta do mosteiro | casa de campo do prior de santa cruz | casa de verao do prior de santa cruz | ninho dos pequenitos | quinta do mosteiro
-casa-de-d-filipe-de-sousa	Casa de D. Filipe de Sousa	manor	card	2	0	4	16	8		casa de d filipe de sousa | escola de almedina on its place | patio do castilho
+casa-de-d-filipe-de-sousa	Casa de D. Filipe de Sousa	manor	card	2	0	4	29	8		casa de d filipe de sousa | escola de almedina on its place | patio do castilho
 casa-de-eca-de-queiros	Casa onde viveu Eça de Queirós (casa dos Dórias)	other	card	2	0	5	3	1		casa de eca de queiros | casa dos dorias | casa onde viveu eca de queiros | casa onde viveu eca de queiros casa dos dorias | rua do loureiro 12
 casa-de-fortunato-de-almeida	Casa do Dr. Fortunato de Almeida	villa	candidate	1	0	0	0	0		casa de fortunato de almeida | casa do dr fortunato de almeida
 casa-de-joao-francisco-dos-santos	Casa de João Francisco dos Santos	other	card		1	2	0	0		casa de joao francisco dos santos
 casa-de-jose-falcao	Casa de José Falcão	other	card		0	4	1	1		casa de jose falcao
 casa-do-almegue-das-armas	Casa de José Bonifácio no Almegue	manor	candidate	2	0	0	0	0		casa das armas de ferro do almegue | casa de jose bonifacio no almegue | casa do almegue das armas
-casa-do-arco	Casa do Arco, Casa da Escrita	manor	card	3	3	5	30	16		arco de d jacinta | casa da escrita | casa do arco | casa do arco casa da escrita | casa dos cochofel | casa dos viscondes de espinhal
+casa-do-arco	Casa do Arco, Casa da Escrita	manor	card	3	3	5	32	16		arco de d jacinta | casa da escrita | casa do arco | casa do arco casa da escrita | casa dos cochofel | casa dos viscondes de espinhal
 casa-do-bispo-bencanta	Casa do Bispo	manor	candidate	2	0	0	6	4	180044	casa do bispo | casa do bispo bencanta | quinta da mitra a confirmar | quinta de s martinho a confirmar | quinta de sao martinho a confirmar
 casa-do-capc	Casa do Círculo de Artes Plásticas (CAPC)	villa	card	1	0	3	5	2		capc sede | casa do capc | casa do circulo de artes plasticas | casa do circulo de artes plasticas capc | edificio da rua castro matoso | edificio sede do circulo de artes plasticas de coimbra | rua castro matoso 18
 casa-do-forno	Casa do Forno, o forno de cal de Santa Clara	factory	card	1	3	5	10	6	180076	casa do forno | casa do forno o forno de cal de santa clara | forno da cal de santa clara
@@ -99,16 +99,16 @@ casa-do-painel-das-almas	Casa do painel das almas, Praça do Comércio	other	car
 casa-do-patio-da-inquisicao-24	Palacete do Pátio da Inquisição	palace	card		0	2	0	0		casa do patio da inquisicao 24 | palacete do patio da inquisicao | patio da inquisicao 24 a 27
 casa-do-registo-da-trindade	Casa da esquina da Rua da Sofia	other	card		2	2	3	2		casa da esquina da rua da sofia | casa do registo da trindade | farmacia universal | praca 8 de maio 31 a 35
 casa-do-vale-do-forno	Casa do Vale do Forno	manor	candidate	1	0	0	0	0	180333	casa do vale do forno
-casa-dos-alpoins	Casa dos Alpoins	manor	card	3	3	4	12	8	180325	casa dos alpoim | casa dos alpoins | reparticao de financas antiga
+casa-dos-alpoins	Casa dos Alpoins	manor	card	3	3	4	13	8	180325	casa dos alpoim | casa dos alpoins | reparticao de financas antiga
 casa-dos-contadores	Casa dos Contadores	palace	card	2	1	2	6	1		casa do contador | casa dos contadores
-casa-dos-cunhas-de-pombeiro	Casa dos Cunhas de Pombeiro	manor	candidate	1	0	0	2	0		casa dos cunhas de pombeiro
+casa-dos-cunhas-de-pombeiro	Casa dos Cunhas de Pombeiro	manor	candidate	1	0	0	3	0		casa dos cunhas de pombeiro
 casa-dos-limas	Casa dos Limas	villa	card		0	5	2	0		casa dos lima | casa dos limas | faculdade de economia main house | palacio dos limas
 casa-dos-marqueses-de-reriz	Casa dos Marqueses de Reriz	manor	candidate	1	0	0	1	1		casa dos marqueses de reriz
-casa-dos-melos	Casa dos Melos	palace	card	3	3	5	38	21	180326	casa dos melos | faculdade de farmacia | faculdade de farmacia antiga | palacio dos melos
-casa-dos-pobres	Casa dos Pobres	hospital	candidate	1	0	0	10	6		casa dos pobres
-casa-dos-sas	Casa dos Sás	manor	candidate	2	0	0	6	4	180215	casa dos sas
+casa-dos-melos	Casa dos Melos	palace	card	3	3	5	40	21	180326	casa dos melos | faculdade de farmacia | faculdade de farmacia antiga | palacio dos melos
+casa-dos-pobres	Casa dos Pobres	hospital	candidate	1	0	0	10	5		casa dos pobres
+casa-dos-sas	Casa dos Sás	manor	candidate	2	0	0	7	4	180215	casa dos sas
 casa-dos-sete-vaos	Casa dos sete vãos, Praça do Comércio	other	card		0	1	0	0		casa dos sete vaos | casa dos sete vaos praca do comercio | praca do comercio 43 a 49
-casa-dos-vinte-e-quatro	Casa da Cidade e Paço dos Tabeliães	other	card	2	0	7	29	15		acougues da cidade | casa da camara praca | casa da cidade e paco dos tabeliaes | casa da cidade na praca | casa dos vinte e quatro | paco dos tabeliaes
+casa-dos-vinte-e-quatro	Casa da Cidade e Paço dos Tabeliães	other	card	2	0	7	35	15		acougues da cidade | casa da camara praca | casa da cidade e paco dos tabeliaes | casa da cidade na praca | casa dos vinte e quatro | paco dos tabeliaes
 casa-medieval	Casa Medieval	other	card		0	6	22	12	180465	casa medieval | casa medieval na rua sargento mor n o 4 a 6
 casa-medieval-sargento-mor	Casa Medieval da Rua Sargento-Mor	other	candidate	2	0	0	0	0		casa medieval da rua sargento mor | casa medieval sargento mor
 casa-museu-bissaya-barreto	Casa-Museu Bissaya Barreto	villa	card	2	3	8	14	7		casa de bissaya barreto | casa museu bissaya barreto
@@ -116,21 +116,21 @@ casa-museu-elisio-de-moura	Casa-Museu Elísio de Moura	other	candidate	1	0	0	0	0
 casa-museu-miguel-torga	Casa-Museu Miguel Torga	villa	card	2	2	7	5	2		casa de miguel torga | casa museu miguel torga
 casa-neoarabe	Casa neoárabe	villa	card	2	0	2	1	0		casa de jose de mello santos | casa neoarabe
 casa-neomanuelina	Casa neomanuelina da Rua Alexandre Herculano	villa	card	1	0	2	1	0		casa neomanuelina | casa neomanuelina da rua alexandre herculano
-casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	palace	card	3	2	3	14	3		casa dos cunhas de pombeiro | casa dos cunhas de pombeiro depois de d garcia de almeida | casas de d garcia de almeida | casas do conde de portalegre | casas do reitor d garcia de almeida | paco da estrela | palacio da estrela
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	palace	card	3	2	3	17	3		casa dos cunhas de pombeiro | casa dos cunhas de pombeiro depois de d garcia de almeida | casas de d garcia de almeida | casas do conde de portalegre | casas do reitor d garcia de almeida | paco da estrela | palacio da estrela
 casas-de-raul-lino	Casas de Raul Lino	villa	card	2	0	3	1	0		casa antonio maria pimenta | casa caetano da silva | casa de albino caetano da silva | casa de antonio maria pimenta | casas de raul lino
-casas-dos-viscondes-da-baia	Casas dos Viscondes da Baía	manor	candidate	1	0	0	3	3		casa dos coutinhos | casas dos viscondes da baia | coutinho de seabra
+casas-dos-viscondes-da-baia	Casas dos Viscondes da Baía	manor	candidate	1	0	0	4	3		casa dos coutinhos | casas dos viscondes da baia | coutinho de seabra
 casas-nobres-de-ribeira-de-frades	Casas nobres de Ribeira de Frades	manor	candidate	1	0	0	0	0		casa da marquesa de tentugal | casa do visconde de taveiro | casa dos maris | casa dos reriz | casas nobres de ribeira de frades
 casas-romanas-de-aeminium	Casas romanas de Aeminium	other	card		0	6	0	0		casas romanas de aeminium
-castelo-de-coimbra	Castelo de Coimbra	tower	candidate	3	3	0	125	41		castelo de coimbra | torre de hercules | torre de menagem | torre pentagonal
+castelo-de-coimbra	Castelo de Coimbra	tower	candidate	3	3	0	140	41		castelo de coimbra | torre de hercules | torre de menagem | torre pentagonal
 castle	Castelo, Observatório, Praça de D. Dinis	site	site		99	0	0	0		castelo observatorio praca de d dinis
-cefa	Edifício do CEFA	other	candidate	1	0	0	3	2		centro de estudos e formacao autarquica | edificio do cefa
-celas	Mosteiro de Celas	site	site		37	0	62	38	180012	mosteiro de celas
+cefa	Edifício do CEFA	other	candidate	1	0	0	4	2		centro de estudos e formacao autarquica | edificio do cefa
+celas	Mosteiro de Celas	site	site		37	0	65	38	180012	mosteiro de celas
 celeiro-de-santa-cruz	Celeiro de Santa Cruz (antiga cadeia)	other	card	2	3	10	16	9		cadeia de santa cruz | casa dos meninos de palhava | casa dos mocos fidalgos | casa vermelha | celeiro de santa cruz | celeiro de santa cruz antiga cadeia | esquadra da psp
-cemiterio-da-conchada	Cemitério da Conchada	other	card	2	3	11	45	25		cemiterio da conchada | cemiterio municipal de coimbra | quinta da conchada | quinta do pio
+cemiterio-da-conchada	Cemitério da Conchada	other	card	2	3	11	46	25		cemiterio da conchada | cemiterio municipal de coimbra | quinta da conchada | quinta do pio
 centro-do-bcg	Centro do BCG de Coimbra	hospital	candidate	1	0	0	4	2		centro de diagnostico pneumologico | centro do bcg | centro do bcg de coimbra | dispensario antituberculoso
-ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	factory	card	2	1	6	13	4		ceramica antiga | fabrica da isabelinha | fabrica do lagar | fabrica do terreiro da erva | olaria do terreiro da erva | sociedade de ceramica antiga de coimbra
+ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	factory	card	2	1	6	14	4		ceramica antiga | fabrica da isabelinha | fabrica do lagar | fabrica do terreiro da erva | olaria do terreiro da erva | sociedade de ceramica antiga de coimbra
 ceramica-lusitania	Fábrica da Cerâmica Limitada / Lusitânia	factory	candidate	2	0	0	2	0		ceramica lusitania | empresa lusitania de ceramica | fabrica da ceramica limitada lusitania
-cerca-de-coimbra	Cerca de Coimbra	other	candidate	3	0	0	66	33	180003	cerca de coimbra | cerca urbana | muralhas de coimbra
+cerca-de-coimbra	Cerca de Coimbra	other	candidate	3	0	0	73	33	180003	cerca de coimbra | cerca urbana | muralhas de coimbra
 cerca-de-santo-agostinho	Cerca de Santo Agostinho	site	site		1	0	8	5		cerca de santo agostinho
 chafariz-da-feira	Chafariz da Feira	fountain	card	2	3	5	8	5		arca do chafariz da feira | chafariz da feira | chafariz do largo da feira dos estudantes | fontanario dos bicos | fonte dos bicos | fonte dos bicos deposito a confirmar
 chafariz-da-praca	Chafariz da Praça de São Bartolomeu	site	site		0	0	5	3		chafariz da praca | chafariz da praca de s bartolomeu | chafariz da praca de sao bartolomeu
@@ -142,200 +142,200 @@ choupal	Mata Nacional do Choupal	garden	candidate	2	26	0	15	11		mata nacional do
 cine-teatro-tivoli	Cine-Teatro Tivoli	theatre	candidate	1	0	0	0	0		cine teatro tivoli
 city-stadium	Estádio Cidade de Coimbra	site	site		0	0	4	3		city stadium | estadio cidade de coimbra
 claustro-da-portaria	Claustro da Portaria de Santa Cruz	other	candidate	1	0	0	22	12		claustro da portaria | claustro da portaria de santa cruz | pacos do concelho primitivos santa cruz
-coimbra-editora	Coimbra Editora	factory	candidate	2	0	0	115	52		coimbra editora
-colegio-da-graca	Colégio e Igreja da Graça	college	card	3	5	7	89	44	180039	colegio da graca | colegio de nossa senhora da graca | colegio e igreja da graca | igreja da graca | quartel da graca | quartel da sofia
-colegio-da-trindade	Colégio da Trindade	college	card	2	6	11	55	30	180217	casa da jurisprudencia | colegio da santissima trindade | colegio da trindade
-colegio-das-artes	Colégio das Artes	college	card	3	57	11	212	116	180434,180224	colegio das artes | colegio das artes da companhia de jesus | escolas menores | hospitais da universidade | hospital da universidade | liceu de coimbra | real colegio das artes
-colegio-de-jesus	Colégio de Jesus	college	card	3	56	15	153	79	180202	colegio das onze mil virgens | colegio de jesus | colegio dos apostolos | colegio dos jesuitas | hospital da conceicao | hospital da universidade 1779 | museu de historia natural
-colegio-de-santo-antonio-da-estrela	Colégio de Santo António da Estrela	college	candidate	2	0	0	31	21	180401,180047	colegio de santo antonio da estrela | colegio dos capuchos | igreja da estrela | junta de freguesia de almedina
-colegio-de-santo-antonio-da-pedreira	Colégio de Santo António da Pedreira	college	card	2	2	5	37	22	180203	asilo da infancia desvalida | casa da infancia dr elisio de moura | casa da infancia dr elysio de moura | colegio de santo antonio da pedreira
-colegio-de-sao-bento	Colégio de São Bento	college	card	3	6	8	93	47	180218	colegio de s bento | colegio de sao bento | departamento de ciencias da vida | instituto de botanica | liceu de coimbra | liceu de coimbra antigo
-colegio-de-sao-bernardo	Colégio do Espírito Santo	college	candidate	2	0	0	46	26	180192	colegio de s bernardo | colegio de sao bernardo | colegio do espirito santo | colegio dos bernardos
-colegio-de-sao-boaventura-alta	Colégio de São Boaventura (Alta)	college	card	2	6	7	47	24	180231	colegio de s boaventura | colegio de s boaventura alta | colegio de s boaventura iii | colegio de sao boaventura | colegio de sao boaventura alta | colegio de sao boaventura iii | instituto de antropologia
-colegio-de-sao-boaventura-sofia	Colégio de São Boaventura (Rua da Sofia)	college	candidate	2	0	0	40	21	180231	colegio de s boaventura | colegio de s boaventura rua da sofia | colegio de s boaventura sofia | colegio de sao boaventura | colegio de sao boaventura rua da sofia | colegio de sao boaventura sofia | colegio dos pimentas | colegio dos venturas
-colegio-de-sao-jeronimo	Colégio de São Jerónimo	college	card	2	6	10	105	52	180081	colegio de s jeronimo | colegio de sao jeronimo | hospital da universidade | hospital de s jeronimo | hospital de sao jeronimo | museu academico
-colegio-de-sao-jose-dos-marianos	Colégio de São José dos Marianos	college	candidate	2	0	0	57	28	180220	colegio de s jose dos marianos | colegio de sao jose dos marianos | hospital militar | real colegio ursulino das chagas
-colegio-de-sao-paulo-apostolo	Colégio de São Paulo Apóstolo	college	card	3	5	9	41	19	180424	colegio de s paulo apostolo | colegio de s paulo o apostolo | colegio de sao paulo apostolo | colegio de sao paulo o apostolo | colegio real de s paulo | colegio real de sao paulo | real colegio de s paulo | real colegio de sao paulo
-colegio-de-sao-paulo-eremita	Colégio de São Paulo Eremita, a Bastilha	college	card	3	5	7	129	48		a bastilha | clube dos lentes | colegio de s paulo eremita | colegio de s paulo eremita a bastilha | colegio de sao paulo eremita | colegio de sao paulo eremita a bastilha | colegio dos paulistas | instituto de coimbra | sede da associacao academica
-colegio-de-sao-pedro	Colégio de São Pedro	college	card	2	4	6	79	41		colegio de s pedro | colegio de s pedro junto ao paco | colegio de sao pedro | colegio de sao pedro junto ao paco | colegio pontificio e real de s pedro | colegio pontificio e real de sao pedro | residencia real
-colegio-de-sao-pedro-dos-terceiros	Colégio de São Pedro dos Religiosos Terceiros	college	candidate	2	0	0	13	4		casa de repouso de coimbra | colegio de s pedro dos religiosos terceiros | colegio de s pedro dos terceiros | colegio de sao pedro dos religiosos terceiros | colegio de sao pedro dos terceiros | colegio dos borras
-colegio-de-tomar	Colégio de Tomar	college	card	3	6	6	34	19		colegio da ordem de cristo | colegio de tomar | real colegio de nossa senhora da conceicao | real colegio de nossa senhora da conceicao da ordem de cristo
-colegio-do-carmo	Colégio de Nossa Senhora do Carmo	college	candidate	2	0	0	72	42	180074	colegio de nossa senhora do carmo | colegio do carmo | hospital da veneravel ordem terceira | igreja do carmo
-colegio-dos-loios	Colégio dos Lóios	college	card	3	26	5	108	57	180401	colegio de s joao evangelista | colegio de sao joao evangelista | colegio dos loios | governo civil | governo civil ate 1943
-colegio-dos-militares	Colégio dos Militares	college	card	2	46	5	46	24	180334	colegio das ordens militares de avis e santiago | colegio dos militares | hospital do castelo | hospital dos lazaros
-colegio-dos-orfaos	Colégio dos Órfãos de São Caetano	college	card	2	3	8	29	16		casa dos orfaos | colegio de s caetano | colegio de sao caetano | colegio dos orfaos | colegio dos orfaos de s caetano | colegio dos orfaos de sao caetano
-colegio-novo	Colégio Novo (Santo Agostinho)	college	card	3	27	11	188	110	180011	colegio da sapiencia | colegio de santo agostinho | colegio dos orfaos | colegio novo | colegio novo santo agostinho | faculdade de psicologia | santa casa da misericordia
+coimbra-editora	Coimbra Editora	factory	candidate	2	0	0	124	52		coimbra editora
+colegio-da-graca	Colégio e Igreja da Graça	college	card	3	5	7	91	44	180039	colegio da graca | colegio de nossa senhora da graca | colegio e igreja da graca | igreja da graca | quartel da graca | quartel da sofia
+colegio-da-trindade	Colégio da Trindade	college	card	2	6	11	59	30	180217	casa da jurisprudencia | colegio da santissima trindade | colegio da trindade
+colegio-das-artes	Colégio das Artes	college	card	3	57	11	218	115	180434,180224	colegio das artes | colegio das artes da companhia de jesus | escolas menores | hospitais da universidade | hospital da universidade | liceu de coimbra | real colegio das artes
+colegio-de-jesus	Colégio de Jesus	college	card	3	56	15	166	79	180202	colegio das onze mil virgens | colegio de jesus | colegio dos apostolos | colegio dos jesuitas | hospital da conceicao | hospital da universidade 1779 | museu de historia natural
+colegio-de-santo-antonio-da-estrela	Colégio de Santo António da Estrela	college	candidate	2	0	0	33	21	180401,180047	colegio de santo antonio da estrela | colegio dos capuchos | igreja da estrela | junta de freguesia de almedina
+colegio-de-santo-antonio-da-pedreira	Colégio de Santo António da Pedreira	college	card	2	2	5	38	22	180203	asilo da infancia desvalida | casa da infancia dr elisio de moura | casa da infancia dr elysio de moura | colegio de santo antonio da pedreira
+colegio-de-sao-bento	Colégio de São Bento	college	card	3	6	8	97	47	180218	colegio de s bento | colegio de sao bento | departamento de ciencias da vida | instituto de botanica | liceu de coimbra | liceu de coimbra antigo
+colegio-de-sao-bernardo	Colégio do Espírito Santo	college	candidate	2	0	0	49	26	180192	colegio de s bernardo | colegio de sao bernardo | colegio do espirito santo | colegio dos bernardos
+colegio-de-sao-boaventura-alta	Colégio de São Boaventura (Alta)	college	card	2	6	7	51	24	180231	colegio de s boaventura | colegio de s boaventura alta | colegio de s boaventura iii | colegio de sao boaventura | colegio de sao boaventura alta | colegio de sao boaventura iii | instituto de antropologia
+colegio-de-sao-boaventura-sofia	Colégio de São Boaventura (Rua da Sofia)	college	candidate	2	0	0	41	21	180231	colegio de s boaventura | colegio de s boaventura rua da sofia | colegio de s boaventura sofia | colegio de sao boaventura | colegio de sao boaventura rua da sofia | colegio de sao boaventura sofia | colegio dos pimentas | colegio dos venturas
+colegio-de-sao-jeronimo	Colégio de São Jerónimo	college	card	2	6	10	109	52	180081	colegio de s jeronimo | colegio de sao jeronimo | hospital da universidade | hospital de s jeronimo | hospital de sao jeronimo | museu academico
+colegio-de-sao-jose-dos-marianos	Colégio de São José dos Marianos	college	candidate	2	0	0	64	28	180220	colegio de s jose dos marianos | colegio de sao jose dos marianos | hospital militar | real colegio ursulino das chagas
+colegio-de-sao-paulo-apostolo	Colégio de São Paulo Apóstolo	college	card	3	5	9	42	19	180424	colegio de s paulo apostolo | colegio de s paulo o apostolo | colegio de sao paulo apostolo | colegio de sao paulo o apostolo | colegio real de s paulo | colegio real de sao paulo | real colegio de s paulo | real colegio de sao paulo
+colegio-de-sao-paulo-eremita	Colégio de São Paulo Eremita, a Bastilha	college	card	3	5	7	136	48		a bastilha | clube dos lentes | colegio de s paulo eremita | colegio de s paulo eremita a bastilha | colegio de sao paulo eremita | colegio de sao paulo eremita a bastilha | colegio dos paulistas | instituto de coimbra | sede da associacao academica
+colegio-de-sao-pedro	Colégio de São Pedro	college	card	2	4	6	81	41		colegio de s pedro | colegio de s pedro junto ao paco | colegio de sao pedro | colegio de sao pedro junto ao paco | colegio pontificio e real de s pedro | colegio pontificio e real de sao pedro | residencia real
+colegio-de-sao-pedro-dos-terceiros	Colégio de São Pedro dos Religiosos Terceiros	college	candidate	2	0	0	15	4		casa de repouso de coimbra | colegio de s pedro dos religiosos terceiros | colegio de s pedro dos terceiros | colegio de sao pedro dos religiosos terceiros | colegio de sao pedro dos terceiros | colegio dos borras
+colegio-de-tomar	Colégio de Tomar	college	card	3	6	6	35	19		colegio da ordem de cristo | colegio de tomar | real colegio de nossa senhora da conceicao | real colegio de nossa senhora da conceicao da ordem de cristo
+colegio-do-carmo	Colégio de Nossa Senhora do Carmo	college	candidate	2	0	0	84	42	180074	colegio de nossa senhora do carmo | colegio do carmo | hospital da veneravel ordem terceira | igreja do carmo
+colegio-dos-loios	Colégio dos Lóios	college	card	3	26	5	114	57	180401	colegio de s joao evangelista | colegio de sao joao evangelista | colegio dos loios | governo civil | governo civil ate 1943
+colegio-dos-militares	Colégio dos Militares	college	card	2	46	5	48	24	180334	colegio das ordens militares de avis e santiago | colegio dos militares | hospital do castelo | hospital dos lazaros
+colegio-dos-orfaos	Colégio dos Órfãos de São Caetano	college	card	2	3	8	30	16		casa dos orfaos | colegio de s caetano | colegio de sao caetano | colegio dos orfaos | colegio dos orfaos de s caetano | colegio dos orfaos de sao caetano
+colegio-novo	Colégio Novo (Santo Agostinho)	college	card	3	27	11	195	110	180011	colegio da sapiencia | colegio de santo agostinho | colegio dos orfaos | colegio novo | colegio novo santo agostinho | faculdade de psicologia | santa casa da misericordia
 coliseu-de-coimbra	Coliseu de Coimbra, a praça de touros de Santa Clara	theatre	card	2	1	5	3	2		coliseu de coimbra | coliseu de coimbra a praca de touros de santa clara | colizeu de coimbra | praca de touros de santa clara
 conceicao-e-santa-catarina	Capela de Nossa Senhora da Conceição da Ponte	chapel	card	1	3	5	8	8	180186	capela da conceicao de santa clara | capela da ordem terceira de s francisco | capela da ordem terceira de sao francisco | capela de nossa senhora da conceicao da ponte | capela de nossa senhora da conceicao e capela de santa catarina | conceicao e santa catarina
-convento-de-sao-domingos-velho	Convento velho de São Domingos	convent	card	3	0	8	28	17		chao da torre | convento de s domingos da figueira velha | convento de s domingos velho | convento de sao domingos da figueira velha | convento de sao domingos velho | convento velho de s domingos | convento velho de sao domingos | s domingos da figueira velha | s domingos o velho | sao domingos da figueira velha | sao domingos o velho | torre dos sinos de s domingos | torre dos sinos de sao domingos
-convento-de-sao-francisco	Convento de São Francisco	convent	candidate	3	0	0	144	77	180183	centro de convencoes e espaco cultural | convento de s francisco | convento de sao francisco | convento novo de s francisco da ponte | convento novo de sao francisco da ponte
+convento-de-sao-domingos-velho	Convento velho de São Domingos	convent	card	3	0	8	30	17		chao da torre | convento de s domingos da figueira velha | convento de s domingos velho | convento de sao domingos da figueira velha | convento de sao domingos velho | convento velho de s domingos | convento velho de sao domingos | s domingos da figueira velha | s domingos o velho | sao domingos da figueira velha | sao domingos o velho | torre dos sinos de s domingos | torre dos sinos de sao domingos
+convento-de-sao-francisco	Convento de São Francisco	convent	candidate	3	0	0	169	77	180183	centro de convencoes e espaco cultural | convento de s francisco | convento de sao francisco | convento novo de s francisco da ponte | convento novo de sao francisco da ponte
 convento-do-carmo-de-tentugal	Convento de Nossa Senhora do Carmo de Tentúgal	convent	candidate	1	0	0	2	2		convento das carmelitas de tentugal | convento de nossa senhora do carmo de tentugal | convento do carmo de tentugal
-couraca-de-lisboa	Couraça de Lisboa e torre da muralha	other	candidate	2	22	0	85	46		couraca de lisboa | couraca de lisboa e torre da muralha | mirante da couraca
-couraca-dos-apostolos	Couraça dos Apóstolos e cerca de Santo Agostinho	other	candidate	1	23	0	93	51		couraca dos apostolos | couraca dos apostolos e cerca de santo agostinho
-cruz-de-celas	Cruz de Celas	other	card		0	3	23	16		cruz de celas
-cruzeiro-de-celas	Cruzeiro de Celas	other	candidate	1	0	0	25	18	180199	cruz de celas | cruzeiro de celas
+couraca-de-lisboa	Couraça de Lisboa e torre da muralha	other	candidate	2	22	0	89	46		couraca de lisboa | couraca de lisboa e torre da muralha | mirante da couraca
+couraca-dos-apostolos	Couraça dos Apóstolos e cerca de Santo Agostinho	other	candidate	1	23	0	98	51		couraca dos apostolos | couraca dos apostolos e cerca de santo agostinho
+cruz-de-celas	Cruz de Celas	other	card		0	3	24	16		cruz de celas
+cruzeiro-de-celas	Cruzeiro de Celas	other	candidate	1	0	0	26	18	180199	cruz de celas | cruzeiro de celas
 cruzeiro-dos-olivais	Cruzeiro dos Olivais	other	candidate	1	0	0	3	3	180200	cruzeiro dos olivais
 dom-dinis	Estátua de D. Dinis	other	card		3	3	29	9		dom dinis | estatua de d dinis
 edificio-da-acm	Edifício da ACM	other	candidate	1	0	0	3	1		associacao crista da mocidade | edificio da acm
 edificio-do-chiado	Edifício Chiado	market	card	2	3	6	32	16	180084	edificio chiado | edificio do chiado | grandes armazens do chiado | museu municipal colecao telo de morais
-edificio-dos-correios	Edifício dos Correios	other	candidate	1	0	0	25	14		correios telegrafos e telefones | edificio dos correios
+edificio-dos-correios	Edifício dos Correios	other	candidate	1	0	0	26	14		correios telegrafos e telefones | edificio dos correios
 elevador-do-mercado	Elevador do Mercado	other	candidate	1	0	0	7	3		elevador do mercado
-enfermaria-de-santa-cruz	Enfermaria de Santa Cruz (Dormitório do Pilar)	hospital	card	2	3	9	40	25	180443	dormitorio do pilar | enfermaria de santa cruz | enfermaria de santa cruz dormitorio do pilar | escola secundaria jaime cortesao | hospicio dos abandonados | roda dos expostos | roda dos expostos 1872
-ermida-de-santa-comba	Ermida e Fonte de Santa Comba	chapel	card	2	3	9	10	6	180072,180321	capela de santa comba | ermida de santa comba | ermida e fonte de santa comba | fonte de santa comba | quinta de santa comba | santa comba de celas
-ermida-do-espirito-santo	Ermida do Espírito Santo dos Olivais	chapel	card	2	0	8	33	13	180055	capela do espirito santo | capela do espirito santo dos olivais | ermida do espirito santo | ermida do espirito santo dos olivais
-escadas-monumentais	Escadas Monumentais	other	card	2	6	8	56	26		escadaria monumental | escadas do liceu before 1947 | escadas monumentais
-escola-agricola	Escola Nacional de Agricultura	other	candidate	2	0	0	20	10		escola agricola | escola nacional de agricultura | escola superior agraria de coimbra
+enfermaria-de-santa-cruz	Enfermaria de Santa Cruz (Dormitório do Pilar)	hospital	card	2	3	9	42	25	180443	dormitorio do pilar | enfermaria de santa cruz | enfermaria de santa cruz dormitorio do pilar | escola secundaria jaime cortesao | hospicio dos abandonados | roda dos expostos | roda dos expostos 1872
+ermida-de-santa-comba	Ermida e Fonte de Santa Comba	chapel	card	2	3	9	12	6	180072,180321	capela de santa comba | ermida de santa comba | ermida e fonte de santa comba | fonte de santa comba | quinta de santa comba | santa comba de celas
+ermida-do-espirito-santo	Ermida do Espírito Santo dos Olivais	chapel	card	2	0	8	38	13	180055	capela do espirito santo | capela do espirito santo dos olivais | ermida do espirito santo | ermida do espirito santo dos olivais
+escadas-monumentais	Escadas Monumentais	other	card	2	6	8	58	26		escadaria monumental | escadas do liceu before 1947 | escadas monumentais
+escola-agricola	Escola Nacional de Agricultura	other	candidate	2	0	0	21	10		escola agricola | escola nacional de agricultura | escola superior agraria de coimbra
 escola-avelar-brotero	Escola Avelar Brotero	site	site		0	0	9	7		escola avelar brotero
-escola-brotero	Escola Industrial e Comercial Brotero	other	candidate	2	0	0	19	13		escola brotero | escola industrial e comercial brotero | escola secundaria avelar brotero
-escola-central	Escola Central	other	candidate	1	0	0	19	11		escola central | escola de santa cruz
+escola-brotero	Escola Industrial e Comercial Brotero	other	candidate	2	0	0	21	13		escola brotero | escola industrial e comercial brotero | escola secundaria avelar brotero
+escola-central	Escola Central	other	candidate	1	0	0	20	11		escola central | escola de santa cruz
 escola-de-enfermagem	Escola de Enfermagem Dr. Ângelo da Fonseca	other	candidate	1	0	0	10	7		escola de enfermagem | escola de enfermagem dr angelo da fonseca | escola de enfermeiros de coimbra
 escola-do-moura	Escola do Moura	other	card		0	1	0	0		escola do moura
-espirito-santo	Colégio de São Bernardo ou do Espírito Santo	college	card		1	5	187	77	180055,180192,180299	colegio de s bernardo ou do espirito santo | colegio de sao bernardo ou do espirito santo | colegio do espirito santo | colegio do infante | colegio dos bernardos | espirito santo
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	college	card		1	5	214	77	180055,180192,180299	colegio de s bernardo ou do espirito santo | colegio de sao bernardo ou do espirito santo | colegio do espirito santo | colegio do infante | colegio dos bernardos | espirito santo
 estacao-coimbra-parque	Estação Coimbra-Parque	station	candidate	1	0	0	0	0		estacao coimbra parque | estacao do ramal da lousa
-estacao-dos-bombeiros	Estação dos Bombeiros Municipais	other	candidate	1	0	0	19	11		estacao dos bombeiros | estacao dos bombeiros municipais | inspecao de incendios | policia municipal
-estacao-nova	Estação Nova	station	candidate	3	0	0	560	292		coimbra a | estacao das ameias | estacao de coimbra | estacao nova
-estacao-velha	Estação Velha (Coimbra-B)	station	card	2	4	10	81	49		coimbra b | estacao do caminho de ferro do norte | estacao do padrao | estacao velha | estacao velha coimbra b
+estacao-dos-bombeiros	Estação dos Bombeiros Municipais	other	candidate	1	0	0	21	11		estacao dos bombeiros | estacao dos bombeiros municipais | inspecao de incendios | policia municipal
+estacao-nova	Estação Nova	station	candidate	3	0	0	588	291		coimbra a | estacao das ameias | estacao de coimbra | estacao nova
+estacao-velha	Estação Velha (Coimbra-B)	station	card	2	4	10	82	49		coimbra b | estacao do caminho de ferro do norte | estacao do padrao | estacao velha | estacao velha coimbra b
 estadio-cidade-de-coimbra	Estádio Cidade de Coimbra	other	card		0	4	8	7		estadio cidade de coimbra | estadio do calhabe | estadio municipal de coimbra
-estadio-municipal	Estádio Cidade de Coimbra	other	candidate	2	0	0	30	22		estadio cidade de coimbra | estadio municipal | estadio municipal do calhabe
+estadio-municipal	Estádio Cidade de Coimbra	other	candidate	2	0	0	32	22		estadio cidade de coimbra | estadio municipal | estadio municipal do calhabe
 estadio-universitario	Estádio Universitário de Coimbra	other	candidate	1	0	0	28	15		estadio universitario | estadio universitario de coimbra
 estalagem-da-donata	Estalagem da Donata	other	card		0	2	4	2		estalagem da donata | estalagem do pintor
-estalagens-antigas	Estalagens antigas de Coimbra	other	candidate	1	0	0	5	2		estalagem de diogo marmeleiro | estalagem do paco do conde | estalagem nova | estalagens antigas | estalagens antigas de coimbra
+estalagens-antigas	Estalagens antigas de Coimbra	other	candidate	1	0	0	6	2		estalagem de diogo marmeleiro | estalagem do paco do conde | estalagem nova | estalagens antigas | estalagens antigas de coimbra
 estatua-de-d-dinis	Estátua de D. Dinis	other	candidate	1	0	0	6	1		estatua de d dinis
-estatua-de-d-joao-iii	Estátua de D. João III	other	candidate	1	0	0	9	5		estatua de d joao iii
+estatua-de-d-joao-iii	Estátua de D. João III	other	candidate	1	0	0	10	5		estatua de d joao iii
 estatuaria-artistica	Estatuária Artística de Coimbra	factory	candidate	1	0	0	3	0		estatuaria artistica | estatuaria artistica de coimbra
-estrela	Colégio de Santo António da Estrela	college	card		29	9	27	18	180401,180047	colegio de santo antonio da estrela | convento da estrela | fabrica de massas da estrela | junta de freguesia de almedina igreja
+estrela	Colégio de Santo António da Estrela	college	card		29	9	29	18	180401,180047	colegio de santo antonio da estrela | convento da estrela | fabrica de massas da estrela | junta de freguesia de almedina igreja
 estudo-geral-velho	Estudos Velhos (primeiro Estudo Geral)	college	card	2	0	6	14	4		escolas de d dinis | escolas velhas | estudo geral dionisino | estudo geral velho | estudos velhos | estudos velhos primeiro estudo geral
 fabrica-de-cerveja	Companhia da Cerveja de Coimbra	factory	card	2	0	7	9	4		cerveja de coimbra lda | cerveja topazio | cervejaria da fabrica | cervejas de coimbra ld a | companhia da cerveja de coimbra | fabrica de cerveja
-fabrica-de-curtumes	Fábrica de Curtumes de Coimbra	factory	candidate	1	0	0	11	3		fabrica de curtumes | fabrica de curtumes de coimbra
+fabrica-de-curtumes	Fábrica de Curtumes de Coimbra	factory	candidate	1	0	0	21	3		fabrica de curtumes | fabrica de curtumes de coimbra
 fabrica-de-malhas	Fábrica de malhas Aníbal de Lima & Irmão	factory	candidate	1	0	0	4	0		fabrica de malhas | fabrica de malhas anibal de lima irmao
 fabrica-do-gas	Fábrica do Gás	factory	candidate	2	0	0	13	5		fabrica do gas
 fabrica-ideal	Fábrica de Malhas A Ideal	factory	card		0	6	10	3		a ideal lda | fabrica de malhas a ideal | fabrica ideal | ideal do arnado
 fabrica-miranda	Fábrica Miranda	factory	card	2	3	4	1	0		fabrica de massas de miranda | fabrica miranda
 fabrica-triunfo	Fábrica Triunfo	factory	card	2	0	7	14	5		fabrica triunfo | fabricas triunfo lda | sociedade de mercearias ld a | sociedade de mercearias lda
-faculdade-de-ciencias	Departamentos de Matemática, Física e Química	other	candidate	1	0	0	283	158	180451,180452	departamentos de matematica | departamentos de matematica fisica e quimica | faculdade de ciencias | faculdade de ciencias e tecnologia
-faculdade-de-letras	Faculdade de Letras	other	candidate	2	0	0	418	217	180424	faculdade de letras
-faculdade-de-medicina	Faculdade de Medicina	other	candidate	1	0	0	139	63	180453	faculdade de medicina
-faianca-de-brioso	Fábrica de faiança de Manuel da Costa Brioso	factory	candidate	1	0	0	1	1		fabrica de faianca de manuel da costa brioso | faianca de brioso | louca brioso
+faculdade-de-ciencias	Departamentos de Matemática, Física e Química	other	candidate	1	0	0	314	158	180451,180452	departamentos de matematica | departamentos de matematica fisica e quimica | faculdade de ciencias | faculdade de ciencias e tecnologia
+faculdade-de-letras	Faculdade de Letras	other	candidate	2	0	0	476	216	180424	faculdade de letras
+faculdade-de-medicina	Faculdade de Medicina	other	candidate	1	0	0	144	63	180453	faculdade de medicina
+faianca-de-brioso	Fábrica de faiança de Manuel da Costa Brioso	factory	candidate	1	0	0	2	1		fabrica de faianca de manuel da costa brioso | faianca de brioso | louca brioso
 faianca-de-vandelli	Fábrica de louça de Vandelli	factory	card	2	0	6	3	0		fabrica de faiancas de antonio augusto goncalves 1888 | fabrica de louca de vandelli | fabrica do rocio de santa clara | fabrica do rossio de santa clara | faianca de vandelli | louca de vandel | louca de vandelles | louca vandel
 fontanario-da-se-velha	Fontanário da Sé Velha	fountain	candidate	1	0	0	3	1		chafariz da se velha | fontanario da se velha
 fonte-da-cheira	Fonte da Cheira	fountain	card	1	0	2	5	5	180194	fonte da cheira
-fonte-da-madalena	Fonte da Madalena	fountain	candidate	1	0	0	11	6		fonte da madalena
-fonte-de-celas	Fonte de Celas	fountain	card	1	1	4	7	6	180195	fonte d el rei | fonte de celas
+fonte-da-madalena	Fonte da Madalena	fountain	candidate	1	0	0	12	6		fonte da madalena
+fonte-de-celas	Fonte de Celas	fountain	card	1	1	4	8	6	180195	fonte d el rei | fonte de celas
 fonte-de-santa-ana	Fonte de Santana	fountain	card		4	4	3	2		chafariz de santana | fonte de santa ana | fonte de santana
-fonte-do-castanheiro	Fonte do Castanheiro	fountain	card	1	1	5	35	24	180196	fonte do castanheiro
+fonte-do-castanheiro	Fonte do Castanheiro	fountain	card	1	1	5	37	24	180196	fonte do castanheiro
 fonte-do-gato	Fonte da Calçada do Gato	fountain	candidate	1	0	0	5	5	180193	fonte da calcada do gato | fonte do gato
-fonte-dos-amores	Fonte dos Amores	fountain	card	3	8	16	33	16		cano dos amores | fonte das lagrimas | fonte dos amores
-fonte-nova	Fonte Nova (Fonte dos Judeus)	fountain	card	2	6	10	58	37	180189	fonte dos judeus | fonte nova | fonte nova fonte dos judeus
+fonte-dos-amores	Fonte dos Amores	fountain	card	3	8	16	34	16		cano dos amores | fonte das lagrimas | fonte dos amores
+fonte-nova	Fonte Nova (Fonte dos Judeus)	fountain	card	2	6	10	61	37	180189	fonte dos judeus | fonte nova | fonte nova fonte dos judeus
 forum	Fórum, Paço Episcopal, Museu Machado de Castro	site	site		0	0	0	0		forum paco episcopal museu machado de castro
-forum-de-aeminium	Fórum romano de Aeminium e criptopórtico	other	candidate	3	0	0	75	33		forum augustano | forum de aeminium | forum of aeminium | forum romano de aeminium e criptoportico | forum romano de coimbra
+forum-de-aeminium	Fórum romano de Aeminium e criptopórtico	other	candidate	3	0	0	91	33		forum augustano | forum de aeminium | forum of aeminium | forum romano de aeminium e criptoportico | forum romano de coimbra
 gasworks	Fábrica do Gás	factory	card		4	7	13	5		companhia conimbricense de iluminacao a gaz | fabrica do gas | remise do gas
 general-library	Estudos Velhos, São Paulo Apóstolo, Biblioteca Geral	site	site		19	0	19	4		estudos velhos | estudos velhos s paulo apostolo biblioteca geral | estudos velhos sao paulo apostolo biblioteca geral | general library
-graca	Colégio da Graça	site	site		0	0	54	27		colegio da graca
-grande-guerra	Monumento aos Mortos da Grande Guerra	site	site		0	0	66	37		grande guerra | monumento aos mortos da grande guerra
-gruta-dos-alqueves	Gruta dos Alqueves	other	card	1	3	5	17	7		caverna dos alqueves | cova da moura | gruta dos alqueves
+graca	Colégio da Graça	site	site		0	0	56	27		colegio da graca
+grande-guerra	Monumento aos Mortos da Grande Guerra	site	site		0	0	68	37		grande guerra | monumento aos mortos da grande guerra
+gruta-dos-alqueves	Gruta dos Alqueves	other	card	1	3	5	18	7		caverna dos alqueves | cova da moura | gruta dos alqueves
 hall-couraca	Edifício junto à Couraça	site	site		0	0	0	0		edificio junto a couraca | hall couraca
 hall-cumeada	Edifício da Cumeada	site	site		0	0	0	0		edificio da cumeada | hall cumeada
 herois-do-ultramar	Heróis do Ultramar	site	site		0	0	6	6	180259	herois do ultramar
-hospitais-medievais	Hospitais e albergarias medievais	hospital	candidate	1	0	0	22	9		albergaria de s bartolomeu | albergaria de sao bartolomeu | hospitais e albergarias medievais | hospitais medievais | hospital da vera cruz | hospital de montarroio | hospital de s giao | hospital de s lourenco | hospital de s marcos | hospital de sao giao | hospital de sao lourenco | hospital de sao marcos
-hospital-de-sao-lazaro	Hospital de São Lázaro	hospital	card	2	6	6	51	27		gafaria de coimbra | hospital de s lazaro | hospital de sao lazaro | hospital dos lazaros fora de portas
+hospitais-medievais	Hospitais e albergarias medievais	hospital	candidate	1	0	0	23	9		albergaria de s bartolomeu | albergaria de sao bartolomeu | hospitais e albergarias medievais | hospitais medievais | hospital da vera cruz | hospital de montarroio | hospital de s giao | hospital de s lourenco | hospital de s marcos | hospital de sao giao | hospital de sao lourenco | hospital de sao marcos
+hospital-de-sao-lazaro	Hospital de São Lázaro	hospital	card	2	6	6	54	27		gafaria de coimbra | hospital de s lazaro | hospital de sao lazaro | hospital dos lazaros fora de portas
 hospital-dos-covoes	Hospital dos Covões, na Quinta dos Vales	hospital	card	2	2	7	21	12		escola pro patria | hospital dos covoes | hospital dos covoes na quinta dos vales | hospital geral de coimbra | hospital sanatorio da colonia portuguesa do brasil | quinta dos vales | sanatorio dos covoes
 hospital-dos-mirleus	Hospital dos Mirleus	hospital	card	1	0	4	15	9		albergaria de mirleus | hospital de s pedro | hospital de sao pedro | hospital dos milreus | hospital dos mirleos | hospital dos mirleus
-hospital-real	Hospital Real	hospital	candidate	3	1	0	95	44	180225	hospital de d manuel | hospital de nossa senhora da conceicao | hospital real
+hospital-real	Hospital Real	hospital	candidate	3	1	0	105	44	180225	hospital de d manuel | hospital de nossa senhora da conceicao | hospital real
 hospital-sobral-cid	Hospital Sobral Cid	hospital	candidate	1	0	0	9	3		hospital sobral cid
 hotel-astoria	Hotel Astória	other	card	3	18	5	23	13	180415	companhia de seguros a nacional | hotel astoria
 hotel-avenida	Hotel Avenida	other	candidate	1	0	0	11	8		hotel avenida
-hotel-braganca	Hotel Bragança	other	candidate	1	1	0	11	9		hotel braganca
+hotel-braganca	Hotel Bragança	other	candidate	1	1	0	12	9		hotel braganca
 hotel-central	Hotel Central, casa da Viscondessa de Maiorca	other	card		1	4	9	5		fundacao casa aninhas | hotel central | hotel central casa da viscondessa de maiorca
 hotel-comercio	Hotel Comércio	other	card		1	4	7	5		hotel comercio | hotel commercio
 hotel-dos-caminhos-de-ferro	Hotel dos Caminhos de Ferro	other	card		1	2	6	4		hotel dos caminhos de ferro | praca 8 de maio 24 a 26
 hotel-mondego	Hotel Mondego	other	card	1	0	2	14	9		hospedaria do lopes | hotel central do mondego | hotel continental | hotel do mondego | hotel mondego
 igreja-de-lurdes	Igreja de Nossa Senhora de Lurdes, Montes Claros	church	card	1	0	4	3	0		igreja de lurdes | igreja de nossa senhora de lurdes | igreja de nossa senhora de lurdes montes claros
-igreja-de-sao-bartolomeu	Igreja de São Bartolomeu	church	candidate	2	2	0	68	39	180022	igreja de s bartolomeu | igreja de sao bartolomeu
-igreja-de-sao-bento	Igreja de São Bento	church	card	2	4	5	27	17	180048	igreja de s bento | igreja de sao bento | igreja do colegio de s bento | igreja do colegio de sao bento
-igreja-de-sao-cristovao	Igreja de São Cristóvão	church	candidate	2	0	0	58	31		igreja de s cristovao | igreja de sao cristovao
-igreja-de-sao-domingos	Igreja e Convento de São Domingos (Sofia)	convent	candidate	2	0	0	52	27	180016	galeria comercial de s domingos | galeria comercial de sao domingos | igreja de s domingos | igreja de sao domingos | igreja e convento de s domingos | igreja e convento de s domingos sofia | igreja e convento de sao domingos | igreja e convento de sao domingos sofia | s domingos o novo | sao domingos o novo
-igreja-de-sao-jose	Igreja de São José	church	card	2	0	6	17	11		igreja de s jose | igreja de s jose do calhabe | igreja de sao jose | igreja de sao jose do calhabe
-igreja-de-sao-pedro	Igreja de São Pedro	church	candidate	3	0	0	128	61	180191	igreja de s pedro | igreja de sao pedro | mosteiro de s pedro | mosteiro de sao pedro | s pedro da alta | sao pedro da alta
-igreja-de-sao-tiago	Igreja de São Tiago	church	candidate	3	0	0	130	61	180033	igreja de s tiago | igreja de santiago | igreja de sao tiago
-imprensa-da-universidade	Imprensa da Universidade	other	card	2	4	10	413	203		imprensa da universidade | instituto de coimbra | real oficina da universidade | real oficina tipografica da universidade
-inquisition	Colégios de São Miguel e de Todos-os-Santos, Inquisição	site	site		4	0	21	8		colegios de s miguel e de todos os santos | colegios de s miguel e de todos os santos inquisicao | colegios de sao miguel e de todos os santos | colegios de sao miguel e de todos os santos inquisicao
-instituto-geofisico	Instituto Geofísico da Universidade	other	candidate	2	0	0	19	7		instituto geofisico | instituto geofisico da universidade | observatorio meteorologico e magnetico
+igreja-de-sao-bartolomeu	Igreja de São Bartolomeu	church	candidate	2	2	0	69	39	180022	igreja de s bartolomeu | igreja de sao bartolomeu
+igreja-de-sao-bento	Igreja de São Bento	church	card	2	4	5	28	17	180048	igreja de s bento | igreja de sao bento | igreja do colegio de s bento | igreja do colegio de sao bento
+igreja-de-sao-cristovao	Igreja de São Cristóvão	church	candidate	2	0	0	59	31		igreja de s cristovao | igreja de sao cristovao
+igreja-de-sao-domingos	Igreja e Convento de São Domingos (Sofia)	convent	candidate	2	0	0	54	27	180016	galeria comercial de s domingos | galeria comercial de sao domingos | igreja de s domingos | igreja de sao domingos | igreja e convento de s domingos | igreja e convento de s domingos sofia | igreja e convento de sao domingos | igreja e convento de sao domingos sofia | s domingos o novo | sao domingos o novo
+igreja-de-sao-jose	Igreja de São José	church	card	2	0	6	18	11		igreja de s jose | igreja de s jose do calhabe | igreja de sao jose | igreja de sao jose do calhabe
+igreja-de-sao-pedro	Igreja de São Pedro	church	candidate	3	0	0	138	61	180191	igreja de s pedro | igreja de sao pedro | mosteiro de s pedro | mosteiro de sao pedro | s pedro da alta | sao pedro da alta
+igreja-de-sao-tiago	Igreja de São Tiago	church	candidate	3	0	0	138	61	180033	igreja de s tiago | igreja de santiago | igreja de sao tiago
+imprensa-da-universidade	Imprensa da Universidade	other	card	2	4	10	442	203		imprensa da universidade | instituto de coimbra | real oficina da universidade | real oficina tipografica da universidade
+inquisition	Colégios de São Miguel e de Todos-os-Santos, Inquisição	site	site		4	0	22	8		colegios de s miguel e de todos os santos | colegios de s miguel e de todos os santos inquisicao | colegios de sao miguel e de todos os santos | colegios de sao miguel e de todos os santos inquisicao
+instituto-geofisico	Instituto Geofísico da Universidade	other	candidate	2	0	0	20	7		instituto geofisico | instituto geofisico da universidade | observatorio meteorologico e magnetico
 insua-do-cerieiro	Ínsua do Cerieiro	other	candidate	1	0	0	2	2		insua do cerieiro
-insua-dos-bentos	Ínsua dos Bentos	garden	candidate	2	2	0	55	34	180336	insua de s bento | insua de sao bento | insua dos bentos | parque da cidade | parque dr manuel braga
-ivo-arch	Arco do Ivo	site	site		0	0	9	5		arco do ivo | ivo arch
-jardim-botanico	Jardim Botânico da Universidade	garden	card	3	37	28	191	94	180050	cerca de s bento | cerca de sao bento | horto botanico | jardim botanico | jardim botanico da universidade | jardim botanico de coimbra
-jardim-da-manga	Claustro e Fonte da Manga (Jardim da Manga)	fountain	card	3	5	7	90	53	180008	claustro da manga | claustro e fonte da manga | claustro e fonte da manga jardim da manga | fonte da manga | jardim da manga | terceiro claustro de santa cruz
+insua-dos-bentos	Ínsua dos Bentos	garden	candidate	2	2	0	57	34	180336	insua de s bento | insua de sao bento | insua dos bentos | parque da cidade | parque dr manuel braga
+ivo-arch	Arco do Ivo	site	site		0	0	10	5		arco do ivo | ivo arch
+jardim-botanico	Jardim Botânico da Universidade	garden	card	3	37	28	199	94	180050	cerca de s bento | cerca de sao bento | horto botanico | jardim botanico | jardim botanico da universidade | jardim botanico de coimbra
+jardim-da-manga	Claustro e Fonte da Manga (Jardim da Manga)	fountain	card	3	5	7	93	53	180008	claustro da manga | claustro e fonte da manga | claustro e fonte da manga jardim da manga | fonte da manga | jardim da manga | terceiro claustro de santa cruz
 jardim-escola-joao-de-deus	Jardim-Escola João de Deus	other	candidate	3	2	0	9	6	180426	jardim escola joao de deus
-jesuits	Colégio de Jesus, Sé Nova, museus	site	site		0	0	96	50		colegio de jesus | colegio de jesus se nova museus
-joao-iii	Estátua de D. João III	other	card		4	3	265	125		estatua de d joao iii | joao iii | monumento a d joao iii
-judiaria-nova	Judiaria Nova	other	card	2	0	3	112	55		judiaria de sansao | judiaria de santa justa | judiaria nova | rua nova
-judiaria-velha	Judiaria Velha	other	candidate	3	0	0	38	19		bairro judeu da rua corpo de deus | judiaria de santiago | judiaria velha
-laboratorio-quimico	Laboratório Químico	college	card	3	5	10	115	56	180423	laboratorio chimico | laboratorio quimico | museu da ciencia
+jesuits	Colégio de Jesus, Sé Nova, museus	site	site		0	0	101	50		colegio de jesus | colegio de jesus se nova museus
+joao-iii	Estátua de D. João III	other	card		4	3	279	124		estatua de d joao iii | joao iii | monumento a d joao iii
+judiaria-nova	Judiaria Nova	other	card	2	0	3	119	55		judiaria de sansao | judiaria de santa justa | judiaria nova | rua nova
+judiaria-velha	Judiaria Velha	other	candidate	3	0	0	39	19		bairro judeu da rua corpo de deus | judiaria de santiago | judiaria velha
+laboratorio-quimico	Laboratório Químico	college	card	3	5	10	119	56	180423	laboratorio chimico | laboratorio quimico | museu da ciencia
 ladeira-da-forca	Ladeira da Forca	other	card	2	0	3	11	6		escadas de santa justa | forca da ponte de agua de maias | forca de coimbra | ladeira da forca
 lanificios-de-santa-clara	Fábrica de Lanifícios de Santa Clara	factory	candidate	2	0	0	9	4		fabrica de lanificios de santa clara | lanificios de santa clara | peig planas c a | planas c a
-largo-da-feira	Largo da Feira dos Estudantes	square	candidate	2	20	0	95	48		largo da feira | largo da feira dos estudantes | largo da se nova | terreiro da feira
-largo-da-portagem	Largo da Portagem	square	candidate	3	0	0	125	69		largo da portagem | largo miguel bombarda | largo principe d carlos
-largo-da-se-velha-30	Casa do Largo da Sé Velha, 30	other	card		0	3	1	0		casa do largo da se velha | casa do largo da se velha 30 | largo da se velha 30
-largo-do-castelo-e-rua-larga	Rua Larga e Largo do Castelo	square	candidate	3	0	0	126	65		largo do castelo | largo do castelo e rua larga | rua larga | rua larga e largo do castelo
-letters	Faculdade de Letras	other	card		6	5	418	217	180424	edificio da faculdade de letras | faculdade de letras
+largo-da-feira	Largo da Feira dos Estudantes	square	candidate	2	20	0	101	48		largo da feira | largo da feira dos estudantes | largo da se nova | terreiro da feira
+largo-da-portagem	Largo da Portagem	square	candidate	3	0	0	129	69		largo da portagem | largo miguel bombarda | largo principe d carlos
+largo-da-se-velha-30	Casa do Largo da Sé Velha, 30	other	card		0	3	2	0		casa do largo da se velha | casa do largo da se velha 30 | largo da se velha 30
+largo-do-castelo-e-rua-larga	Rua Larga e Largo do Castelo	square	candidate	3	0	0	133	65		largo do castelo | largo do castelo e rua larga | rua larga | rua larga e largo do castelo
+letters	Faculdade de Letras	other	card		6	5	476	216	180424	edificio da faculdade de letras | faculdade de letras
 liceu-d-duarte	Liceu D. Duarte	other	candidate	1	0	0	6	4		escola secundaria d duarte | liceu d duarte
 liceu-infanta-d-maria	Liceu Infanta D. Maria	other	candidate	1	0	0	11	8		escola secundaria infanta d maria | liceu infanta d maria
 liceu-infanta-dona-maria	Liceu Infanta D. Maria	site	site		0	0	7	5		liceu infanta d maria | liceu infanta dona maria
-liceu-jose-falcao	Liceu José Falcão	other	candidate	2	0	0	25	14	180353	escola secundaria jose falcao | liceu d joao iii | liceu jose falcao | liceu nacional de coimbra
+liceu-jose-falcao	Liceu José Falcão	other	candidate	2	0	0	26	14	180353	escola secundaria jose falcao | liceu d joao iii | liceu jose falcao | liceu nacional de coimbra
 livraria-arnado	Livraria Arnado	other	candidate	1	0	0	0	0		livraria arnado
 loggia-rua-nova	Casa da loggia, Rua Nova	site	site		0	0	0	0		casa da loggia | casa da loggia rua nova | loggia rua nova
 lyceum	Liceu José Falcão	site	site		0	0	9	5		liceu jose falcao
-magisterio-primario	Escola do Magistério Primário	other	candidate	1	0	0	24	12		escola do magisterio primario | escola superior de educacao de coimbra | magisterio primario
-manutencao-militar	Manutenção Militar	factory	card	1	1	5	23	12		manutencao militar
-marianos	Colégio de São José dos Marianos	college	card		3	14	59	29	180220	centro de saude militar | colegio de s jose dos marianos | colegio de sao jose dos marianos | colegio dos carmelitas descalcos | hospital militar | real colegio ursulino das chagas
-market	Mercado D. Pedro V	market	card		43	13	289	144		a praca | mercado d pedro v | mercado municipal d pedro v | praca d pedro v
-matadouro	Matadouro Municipal	factory	candidate	1	0	0	18	12		matadouro municipal
-maternidade-bissaya-barreto	Maternidade Bissaya Barreto	hospital	candidate	2	0	0	26	11		instituto maternal | maternidade bissaya barreto | quinta da rainha
+magisterio-primario	Escola do Magistério Primário	other	candidate	1	0	0	25	12		escola do magisterio primario | escola superior de educacao de coimbra | magisterio primario
+manutencao-militar	Manutenção Militar	factory	card	1	1	5	27	12		manutencao militar
+marianos	Colégio de São José dos Marianos	college	card		3	14	66	29	180220	centro de saude militar | colegio de s jose dos marianos | colegio de sao jose dos marianos | colegio dos carmelitas descalcos | hospital militar | real colegio ursulino das chagas
+market	Mercado D. Pedro V	market	card		43	13	303	144		a praca | mercado d pedro v | mercado municipal d pedro v | praca d pedro v
+matadouro	Matadouro Municipal	factory	candidate	1	0	0	19	12		matadouro municipal
+maternidade-bissaya-barreto	Maternidade Bissaya Barreto	hospital	candidate	2	0	0	28	11		instituto maternal | maternidade bissaya barreto | quinta da rainha
 mathematics	Departamento de Matemática	college	card		4	4	36	12		departamento de matematica | edificio da matematica | faculdade de ciencias seccao de matematica
-medicine	Faculdade de Medicina (Pólo I)	college	card		6	3	139	63	180453	edificio da faculdade de medicina | faculdade de medicina | faculdade de medicina polo i
-melos	Casa dos Melos	site	site		0	0	28	15	180326	casa dos melos
-mercado-d-pedro-v	Mercado D. Pedro V	market	candidate	3	0	0	82	46	180352	mercado d pedro v | mercado municipal
+medicine	Faculdade de Medicina (Pólo I)	college	card		6	3	144	63	180453	edificio da faculdade de medicina | faculdade de medicina | faculdade de medicina polo i
+melos	Casa dos Melos	site	site		0	0	29	15	180326	casa dos melos
+mercado-d-pedro-v	Mercado D. Pedro V	market	candidate	3	0	0	83	46	180352	mercado d pedro v | mercado municipal
 mikveh-de-coimbra	Mikveh de Coimbra	other	card	2	0	4	1	0		banhos judaicos medievais | mikveh de coimbra
 militares	Colégio das Ordens Militares, Matemática	site	site		0	0	6	3		colegio das ordens militares | colegio das ordens militares matematica
-minerva-stair	Escadas de Minerva	gate	card		2	7	20	6		escadas de minerva | minerva stair
+minerva-stair	Escadas de Minerva	gate	card		2	7	22	6		escadas de minerva | minerva stair
 miradouro-do-vale-do-inferno	Miradouro do Vale do Inferno	garden	candidate	1	0	0	14	9		miradouro do vale do inferno | vale do inferno
 mirante-do-fidalgo	Mirante do Fidalgo	manor	candidate	1	0	0	0	0		mirante do fidalgo | mirante dos abreus
-misericordia	Igreja velha da Misericórdia, sobre Santiago	church	card		9	6	5	2		capela da misericordia | igreja velha da misericordia | igreja velha da misericordia sobre santiago | misericordia velha
-misericordia-velha	Igreja e Casa da Misericórdia (Baixa)	church	candidate	2	2	0	3	2		igreja e casa da misericordia | igreja e casa da misericordia baixa | misericordia velha
-monumento-a-camoes	Monumento a Camões, o leão dos estudantes	other	card	2	5	12	9	5		leao de camoes | monumento a camoes | monumento a camoes o leao dos estudantes
-monumento-aos-mortos-da-grande-guerra	Monumento aos Mortos da Grande Guerra	other	card	2	1	10	3	0		monumento aos mortos da grande guerra
+misericordia	Igreja velha da Misericórdia, sobre Santiago	church	card		9	6	8	2		capela da misericordia | igreja velha da misericordia | igreja velha da misericordia sobre santiago | misericordia velha
+misericordia-velha	Igreja e Casa da Misericórdia (Baixa)	church	candidate	2	2	0	5	2		igreja e casa da misericordia | igreja e casa da misericordia baixa | misericordia velha
+monumento-a-camoes	Monumento a Camões, o leão dos estudantes	other	card	2	5	12	10	5		leao de camoes | monumento a camoes | monumento a camoes o leao dos estudantes
+monumento-aos-mortos-da-grande-guerra	Monumento aos Mortos da Grande Guerra	other	card	2	1	10	4	0		monumento aos mortos da grande guerra
 monumento-joaquim-antonio-de-aguiar	Monumento a Joaquim António de Aguiar	other	card	2	3	6	9	8		mata frades | monumento a joaquim antonio de aguiar | monumento joaquim antonio de aguiar
-mosteiro-de-celas	Mosteiro de Santa Maria de Celas	monastery	candidate	3	15	0	74	41	180012	asilo de celas | mosteiro de celas | mosteiro de celas de vimarannes | mosteiro de santa maria de celas | sanatorio de celas
-mosteiro-de-lorvao	Mosteiro de Lorvão	monastery	candidate	3	0	0	75	33		mosteiro de lorvao | s mamede de lorvao | santa maria de lorvao | sao mamede de lorvao
-mosteiro-de-sandelgas	Mosteiro de Nossa Senhora de Campos, Sandelgas	convent	candidate	2	0	0	5	4	180131	convento de sandelgas | mosteiro de nossa senhora de campos | mosteiro de nossa senhora de campos sandelgas | mosteiro de sandelgas | quinta de sandelgas
-mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	monastery	card	3	15	10	350	164	180008,180006	igreja de santa cruz | mosteiro de santa cruz | mosteiro dos cruzios | panteao nacional | santa cruz de coimbra
-mosteiro-de-santana	Mosteiro de Santa Ana	monastery	candidate	3	0	0	52	35		convento de santana | mosteiro de santa ana | mosteiro de santana | quartel de santana | regimento de infantaria 23
+mosteiro-de-celas	Mosteiro de Santa Maria de Celas	monastery	candidate	3	15	0	77	41	180012	asilo de celas | mosteiro de celas | mosteiro de celas de vimarannes | mosteiro de santa maria de celas | sanatorio de celas
+mosteiro-de-lorvao	Mosteiro de Lorvão	monastery	candidate	3	0	0	82	33		mosteiro de lorvao | s mamede de lorvao | santa maria de lorvao | sao mamede de lorvao
+mosteiro-de-sandelgas	Mosteiro de Nossa Senhora de Campos, Sandelgas	convent	candidate	2	0	0	6	4	180131	convento de sandelgas | mosteiro de nossa senhora de campos | mosteiro de nossa senhora de campos sandelgas | mosteiro de sandelgas | quinta de sandelgas
+mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	monastery	card	3	15	10	363	163	180008,180006	igreja de santa cruz | mosteiro de santa cruz | mosteiro dos cruzios | panteao nacional | santa cruz de coimbra
+mosteiro-de-santana	Mosteiro de Santa Ana	monastery	candidate	3	0	0	58	35		convento de santana | mosteiro de santa ana | mosteiro de santana | quartel de santana | regimento de infantaria 23
 mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	monastery	card	3	5	10	15	8	180018	mosteiro de s jorge de milreus | mosteiro de sao jorge de milreus | quinta de s jorge | quinta de sao jorge | quinta do mosteiro de s jorge | quinta do mosteiro de sao jorge | s jorge de milreu | s jorge junto a coimbra | sao jorge de milreu | sao jorge junto a coimbra
-mosteiro-de-sao-marcos	Mosteiro de São Marcos	monastery	candidate	3	0	0	23	15		mosteiro de s marcos | mosteiro de sao marcos | palacio de s marcos | palacio de sao marcos | s marcos de tentugal | sao marcos de tentugal
-mosteiro-de-sao-paulo-de-almaziva	Mosteiro de São Paulo de Almaziva	monastery	candidate	2	0	0	44	32	180082,180147	mosteiro de s paulo de almaziva | mosteiro de sao paulo de almaziva | s paulo de frades | sao paulo de frades
-mosteiro-de-semide	Mosteiro de Santa Maria de Semide	monastery	candidate	2	0	0	21	11		convento de semide | mosteiro de santa maria de semide | mosteiro de semide
+mosteiro-de-sao-marcos	Mosteiro de São Marcos	monastery	candidate	3	0	0	26	15		mosteiro de s marcos | mosteiro de sao marcos | palacio de s marcos | palacio de sao marcos | s marcos de tentugal | sao marcos de tentugal
+mosteiro-de-sao-paulo-de-almaziva	Mosteiro de São Paulo de Almaziva	monastery	candidate	2	0	0	49	32	180082,180147	mosteiro de s paulo de almaziva | mosteiro de sao paulo de almaziva | s paulo de frades | sao paulo de frades
+mosteiro-de-semide	Mosteiro de Santa Maria de Semide	monastery	candidate	2	0	0	24	11		convento de semide | mosteiro de santa maria de semide | mosteiro de semide
 municipal-library	Casa Municipal da Cultura	site	site		0	0	18	7		casa municipal da cultura | municipal library
-museu-da-agua	Museu da Água	factory	candidate	1	0	0	29	19		casa das maquinas | estacao elevatoria do parque | museu da agua
+museu-da-agua	Museu da Água	factory	candidate	1	0	0	31	19		casa das maquinas | estacao elevatoria do parque | museu da agua
 observatorio-de-santa-clara	Observatório Astronómico de Santa Clara	other	card	2	4	8	3	1		observatorio astronomico de santa clara | observatorio de almas de freire | observatorio de santa clara | observatorio geofisico e astronomico da universidade | observatorio geofisico e astronomico da universidade de coimbra
-observatorio-do-castelo	Observatório do Castelo	other	card	2	6	6	6	1		lavandaria do hospital | observatorio astronomico i | observatorio de pombal | observatorio do castelo | observatorio pombalino
+observatorio-do-castelo	Observatório do Castelo	other	card	2	6	6	7	1		lavandaria do hospital | observatorio astronomico i | observatorio de pombal | observatorio do castelo | observatorio pombalino
 observatorio-do-patio	Observatório Astronómico do Pátio	other	card	3	6	3	22	9		observatorio astronomico da universidade | observatorio astronomico da universidade ii | observatorio astronomico do patio | observatorio do patio
-observatorio-meteorologico	Observatório Meteorológico, hoje Instituto Geofísico	other	card		3	5	23	9		instituto geofisico da universidade de coimbra | observatorio meteorologico | observatorio meteorologico e magnetico | observatorio meteorologico hoje instituto geofisico
-old-santa-justa	Igreja de Santa Justa, a Velha	church	card		2	7	114	71	180379	adro de santa justa | igreja de santa justa | igreja de santa justa a velha | old santa justa | santa justa a antiga | terreiro da erva
+observatorio-meteorologico	Observatório Meteorológico, hoje Instituto Geofísico	other	card		3	5	25	9		instituto geofisico da universidade de coimbra | observatorio meteorologico | observatorio meteorologico e magnetico | observatorio meteorologico hoje instituto geofisico
+old-santa-justa	Igreja de Santa Justa, a Velha	church	card		2	7	118	71	180379	adro de santa justa | igreja de santa justa | igreja de santa justa a velha | old santa justa | santa justa a antiga | terreiro da erva
 old-sao-domingos	São Domingos-o-Velho	site	site		0	0	1	0		old s domingos | old sao domingos | s domingos o velho | sao domingos o velho
-paco-da-rainha-santa	Paço da Rainha Santa e hospital de Santa Isabel	palace	card	3	0	10	21	9		hospital de santa isabel | hospital de santa isabel da hungria | o culgo | paco da rainha santa | paco da rainha santa e hospital de santa isabel | paco de santa clara | pacos da rainha
-paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	palace	card	3	7	11	169	82	180034	paco das escolas | paco real da alcacova | paco real da alcacova hoje paco das escolas | paco real de coimbra | pacos da universidade | patio das escolas
+paco-da-rainha-santa	Paço da Rainha Santa e hospital de Santa Isabel	palace	card	3	0	10	23	9		hospital de santa isabel | hospital de santa isabel da hungria | o culgo | paco da rainha santa | paco da rainha santa e hospital de santa isabel | paco de santa clara | pacos da rainha
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	palace	card	3	7	11	181	82	180034	paco das escolas | paco real da alcacova | paco real da alcacova hoje paco das escolas | paco real de coimbra | pacos da universidade | patio das escolas
 paco-de-botao	Paço de Botão	palace	candidate	1	0	0	1	1	180102	paco de botao
-paco-de-sub-ripas	Paço de Sub-Ripas	palace	card	3	6	10	34	18	180037	casa da torre e casa do arco | casa de baixo e casa de cima | casa de cima e casa de baixo | casa de sub ripas | paco de sobre ribas | paco de sub ripas | torre da contenda
-paco-de-tentugal	Paço Ducal de Tentúgal	palace	candidate	2	0	0	3	2		paco de tentugal | paco do infante d pedro | paco dos duques de cadaval | paco ducal de tentugal
-paco-do-conde	Paço do Conde de Cantanhede	palace	card	3	1	11	41	18	180226	casa dos condes de cantanhede | casas do marechal | estalagem do paco do conde | paco do conde | paco do conde de cantanhede | recolhimento do paco do conde
-paco-episcopal	Paço Episcopal, Museu Nacional de Machado de Castro	palace	card	3	5	6	236	108	180015	museu nacional de machado de castro | paco do bispo | paco dos bispos | paco episcopal | paco episcopal museu nacional de machado de castro | pacos episcopais
+paco-de-sub-ripas	Paço de Sub-Ripas	palace	card	3	6	10	35	18	180037	casa da torre e casa do arco | casa de baixo e casa de cima | casa de cima e casa de baixo | casa de sub ripas | paco de sobre ribas | paco de sub ripas | torre da contenda
+paco-de-tentugal	Paço Ducal de Tentúgal	palace	candidate	2	0	0	4	2		paco de tentugal | paco do infante d pedro | paco dos duques de cadaval | paco ducal de tentugal
+paco-do-conde	Paço do Conde de Cantanhede	palace	card	3	1	11	46	18	180226	casa dos condes de cantanhede | casas do marechal | estalagem do paco do conde | paco do conde | paco do conde de cantanhede | recolhimento do paco do conde
+paco-episcopal	Paço Episcopal, Museu Nacional de Machado de Castro	palace	card	3	5	6	256	108	180015	museu nacional de machado de castro | paco do bispo | paco dos bispos | paco episcopal | paco episcopal museu nacional de machado de castro | pacos episcopais
 paco-episcopal-de-bastos-pina	Paço Novo de Bastos Pina	palace	card	2	1	9	9	4		administracao regional de saude do centro | hospital dos colericos | maternidade antiga | maternidade daniel de matos antiga | paco episcopal de bastos pina | paco novo de bastos pina
 palace-hotel	Palace Hotel	other	candidate	1	0	0	8	4		palace hotel
-palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	palace	card	3	3	6	36	17		governo civil de coimbra | governo civil de coimbra estrela | hotel projetado por raul lino | palace hotel da estrela | palacete angelo da fonseca | palacete da estrela | palacete do dr angelo da fonseca
+palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	palace	card	3	3	6	38	17		governo civil de coimbra | governo civil de coimbra estrela | hotel projetado por raul lino | palace hotel da estrela | palacete angelo da fonseca | palacete da estrela | palacete do dr angelo da fonseca
 palacete-bandeira-de-neiva	Palacete Bandeira de Neiva	palace	card		0	5	0	0		antiga sede do ippar em coimbra | palacete bandeira de neiva | palacete da rua fernandes tomas 76
 palacete-marta	Palacete Marta	villa	card	2	0	6	2	0		antiga sede da academica aac oaf | casa da familia marta | casa dos martas | edificio da associacao academica oaf | palacete marta
 palacio-costa-lobo	Palácio Costa Lobo	palace	card	3	0	6	0	0		casa costa lobo | casa de jose de sousa gonzaga | palacio costa lobo
-palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	palace	card	3	7	8	71	43	180324,180031	colegio de s tomas | colegio de s tomas de aquino | colegio de s tomas palacete ameal palacio da justica | colegio de sao tomas | colegio de sao tomas de aquino | colegio de sao tomas palacete ameal palacio da justica | palacete dos condes do ameal | palacio ameal | palacio da justica | tribunal da relacao de coimbra
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	palace	card	3	7	8	74	43	180324,180031	colegio de s tomas | colegio de s tomas de aquino | colegio de s tomas palacete ameal palacio da justica | colegio de sao tomas | colegio de sao tomas de aquino | colegio de sao tomas palacete ameal palacio da justica | palacete dos condes do ameal | palacio ameal | palacio da justica | tribunal da relacao de coimbra
 palacio-da-portela	Palácio da Quinta da Portela	palace	card		11	4	2	2		palacio da portela | palacio da quinta da portela | palacio dos marqueses de pomares | portela do lunado
 palacio-da-quinta-da-portela	Palácio da Portela	site	site		0	0	2	2		palacio da portela | palacio da quinta da portela
 palacio-de-sao-silvestre	Palácio de São Silvestre	palace	candidate	2	0	0	2	2	180056	palacio de s silvestre | palacio de sao silvestre | quinta de s silvestre | quinta de sao silvestre | quinta do paco de s silvestre | quinta do paco de sao silvestre | solar dos cabral de moura
@@ -344,57 +344,57 @@ palacio-dos-bobones	Palácio dos Bobones	palace	candidate	1	0	0	1	1		palacio dos
 palacio-dos-condes-do-ameal	Palácio dos Condes do Ameal	palace	candidate	2	0	0	4	3	180030	palacio dos condes do ameal | solar do ameal
 palacio-dos-correios-mores	Palácio dos Correios-Mores	palace	card		0	7	10	4		casa do correio | casa dos zuzartes | palacio dos correios mores | patio do correio mor
 palacio-dos-figueiredos-condeixa	Palácio dos Figueiredos	palace	candidate	1	0	0	14	9		camara municipal de condeixa | paco do capitao mor | palacio dos condes de portalegre | palacio dos figueiredos | palacio dos figueiredos condeixa
-palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	college	card	3	4	8	34	18	180323	casa dos professores | colegio de santa rita | colegio dos agostinhos descalcos | colegio dos grilos | palacio dos grilos | palacio dos grilos colegio de santa rita
+palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	college	card	3	4	8	35	18	180323	casa dos professores | colegio de santa rita | colegio dos agostinhos descalcos | colegio dos grilos | palacio dos grilos | palacio dos grilos colegio de santa rita
 palacio-sacadura-botte	Palácio Sacadura Botte	palace	card	2	1	8	1	0		palacio sacadura botte | praca sacadura botte before it name of 1899
 palacio-sotto-mayor-condeixa	Palácio Sotto Mayor	palace	candidate	2	0	0	3	2		palacio dos lemos | palacio dos ramalhos | palacio sotto mayor | palacio sotto mayor condeixa
 papa-joao-paulo-ii	Papa João Paulo II	other	card		0	4	11	8		papa joao paulo ii
-parque-de-santa-cruz	Parque de Santa Cruz	garden	candidate	3	7	0	125	77	180049	fonte da nogueira | jardim da sereia | parque de santa cruz | quinta da ribela | quinta de santa cruz
-parque-manuel-braga	Parque Dr. Manuel Braga	garden	card	2	5	11	93	48	180336	insua dos bentos | parque da cidade | parque dr manuel braga | parque manuel braga | passeio publico
+parque-de-santa-cruz	Parque de Santa Cruz	garden	candidate	3	7	0	131	77	180049	fonte da nogueira | jardim da sereia | parque de santa cruz | quinta da ribela | quinta de santa cruz
+parque-manuel-braga	Parque Dr. Manuel Braga	garden	card	2	5	11	97	48	180336	insua dos bentos | parque da cidade | parque dr manuel braga | parque manuel braga | passeio publico
 parque-verde-do-mondego	Parque Verde do Mondego	garden	candidate	1	0	0	39	26		parque verde do mondego
 passos-de-santa-isabel	Capelas dos Passos da Calçada de Santa Isabel	chapel	card	1	2	6	3	3	180184	capelas dos passos da calcada de santa isabel | passos da via sacra na calcada de santa isabel | passos de santa isabel | via sacra de santa clara
-patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	college	card	3	5	9	100	55		centro de artes visuais | colegio de s miguel | colegio de sao miguel | colegio de todos os santos | inquisicao de coimbra | patio da inquisicao | patio da inquisicao colegios e inquisicao | real colegio das artes 1548
-patio-do-castilho	Pátio do Castilho	other	candidate	1	0	0	16	8		patio do castilho
-pedreira	Colégio de Santo António da Pedreira	site	site		0	0	26	15	180203	colegio de santo antonio da pedreira
+patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	college	card	3	5	9	105	54		centro de artes visuais | colegio de s miguel | colegio de sao miguel | colegio de todos os santos | inquisicao de coimbra | patio da inquisicao | patio da inquisicao colegios e inquisicao | real colegio das artes 1548
+patio-do-castilho	Pátio do Castilho	other	candidate	1	0	0	29	8		patio do castilho
+pedreira	Colégio de Santo António da Pedreira	site	site		0	0	27	15	180203	colegio de santo antonio da pedreira
 pelourinho	Pelourinho de Coimbra	other	card	2	2	7	4	3	180046	pelourinho das justicas | pelourinho de coimbra
-penedo-da-meditacao	Penedo da Meditação	garden	candidate	1	0	0	18	12		penedo da meditacao
-penedo-da-saudade	Penedo da Saudade	garden	candidate	3	14	0	67	38	180343	penedo da saudade
-penitenciaria	Penitenciária de Coimbra	other	candidate	3	0	0	41	20	180290	cadeia penitenciaria | estabelecimento prisional de coimbra | penitenciaria de coimbra
+penedo-da-meditacao	Penedo da Meditação	garden	candidate	1	0	0	21	12		penedo da meditacao
+penedo-da-saudade	Penedo da Saudade	garden	candidate	3	14	0	69	38	180343	penedo da saudade
+penitenciaria	Penitenciária de Coimbra	other	candidate	3	0	0	42	20	180290	cadeia penitenciaria | estabelecimento prisional de coimbra | penitenciaria de coimbra
 physics	Departamentos de Física e de Química	college	card		4	2	15	7		auditorio da reitoria | departamentos de fisica e de quimica | faculdade de ciencias seccao de fisica e quimica
 piscinas-e-pavilhao-da-solum	Centro Olímpico de Piscinas e Pavilhão Mário Mexia	other	card		0	6	0	0		centro olimpico de piscinas e pavilhao mario mexia | complexo olimpico de piscinas municipais | pavilhao multiusos de coimbra | piscinas e pavilhao da solum
 planas-factory	Fábrica de Lanifícios de Santa Clara	factory	card		3	7	9	4		fabrica de lanificios de santa clara | fabrica planas | peig planas c a | planas c a | planas factory
 ponte-de-agua-de-maias	Ponte de Água de Maias	bridge	card	2	0	9	10	7		ponte da ribeira de coselhas | ponte de agua de maias | ponte junto a coimbra b | ponte medieval de coimbra b
-ponte-de-ferro	Ponte de Ferro	bridge	candidate	2	0	0	21	13		ponte da portagem | ponte de ferro
-ponte-de-santa-clara	Ponte de Santa Clara	bridge	candidate	2	0	0	53	27		ponte de santa clara
+ponte-de-ferro	Ponte de Ferro	bridge	candidate	2	0	0	22	13		ponte da portagem | ponte de ferro
+ponte-de-santa-clara	Ponte de Santa Clara	bridge	candidate	2	0	0	54	27		ponte de santa clara
 ponte-pedro-e-ines	Ponte Pedro e Inês	bridge	candidate	2	0	0	7	5		ponte pedro e ines
 ponte-rainha-santa	Ponte Rainha Santa Isabel	bridge	candidate	1	0	0	23	14		ponte europa | ponte rainha santa | ponte rainha santa isabel
-ponte-velha	Ponte velha do Mondego	bridge	candidate	3	9	0	97	52		ponte de coimbra | ponte de d afonso henriques | ponte de d manuel | ponte de santa clara | ponte do mondego | ponte manuelina | ponte real | ponte velha | ponte velha do mondego
-porta-da-traicao	Porta da Traição	gate	candidate	2	0	0	81	33		arco da traicao | porta da genicoca | porta da traicao
+ponte-velha	Ponte velha do Mondego	bridge	candidate	3	9	0	103	52		ponte de coimbra | ponte de d afonso henriques | ponte de d manuel | ponte de santa clara | ponte do mondego | ponte manuelina | ponte real | ponte velha | ponte velha do mondego
+porta-da-traicao	Porta da Traição	gate	candidate	2	0	0	85	33		arco da traicao | porta da genicoca | porta da traicao
 porta-de-santa-margarida	Porta de Santa Margarida	gate	card	2	1	5	16	12		arco de santa margarida | arco de santa sofia | porta de santa margarida | porta de santa sofia | torre de santa margarida
-porta-do-sol	Porta do Sol	gate	candidate	2	1	0	90	40		arco do castelo | porta do castelo | porta do sol
-porta-e-torre-de-almedina	Porta e Torre de Almedina	gate	candidate	3	0	0	149	103		arco de almedina | casa da vereacao | nucleo da cidade muralhada | porta e torre de almedina | torre da relacao
+porta-do-sol	Porta do Sol	gate	candidate	2	1	0	100	40		arco do castelo | porta do castelo | porta do sol
+porta-e-torre-de-almedina	Porta e Torre de Almedina	gate	candidate	3	0	0	159	102		arco de almedina | casa da vereacao | nucleo da cidade muralhada | porta e torre de almedina | torre da relacao
 porta-e-torre-de-belcouce	Porta e Torre de Belcouce	gate	candidate	2	0	0	7	4		arco da estrela | porta e torre de belcouce
-porta-ferrea	Porta Férrea	gate	card	3	63	7	81	38		porta do paco da alcacova | porta ferrea
-porta-nova	Porta Nova	gate	candidate	1	2	0	78	34		arco do colegio novo | porta nova
-portagem	Largo da Portagem	square	card		104	11	126	69		largo da portagem | largo miguel bombarda | largo principe d carlos | rossio da portagem
+porta-ferrea	Porta Férrea	gate	card	3	63	7	87	38		porta do paco da alcacova | porta ferrea
+porta-nova	Porta Nova	gate	candidate	1	2	0	85	34		arco do colegio novo | porta nova
+portagem	Largo da Portagem	square	card		104	11	130	69		largo da portagem | largo miguel bombarda | largo principe d carlos | rossio da portagem
 portugal-dos-pequenitos	Portugal dos Pequenitos	garden	card	3	56	13	50	29	180349	aldeia do ninho dos pequenitos | casa da crianca rainha santa isabel | ninho dos pequenitos de santa clara | portugal dos pequenitos
-praca-8-de-maio	Praça 8 de Maio	square	card	3	77	15	144	86		largo de sansao | praca 8 de maio | praca de sansao | terreiro de sansao | terreiro de santa cruz
-praca-da-republica	Praça da República	square	card	2	23	9	100	59		largo d luis | praca d luis | praca d luis i | praca da republica
-praca-do-comercio	Praça do Comércio, Praça Velha	square	card	3	5	12	302	146	180201	a praca | praca da cidade | praca de s bartolomeu | praca de sao bartolomeu | praca do comercio | praca do comercio praca velha | praca velha | terreiro de s bartolomeu | terreiro de sao bartolomeu
-praca-velha	Hospital Real	site	site		40	0	141	69	180225,180201	hospital real | praca velha
+praca-8-de-maio	Praça 8 de Maio	square	card	3	77	15	147	85		largo de sansao | praca 8 de maio | praca de sansao | terreiro de sansao | terreiro de santa cruz
+praca-da-republica	Praça da República	square	card	2	23	9	109	59		largo d luis | praca d luis | praca d luis i | praca da republica
+praca-do-comercio	Praça do Comércio, Praça Velha	square	card	3	5	12	319	146	180201	a praca | praca da cidade | praca de s bartolomeu | praca de sao bartolomeu | praca do comercio | praca do comercio praca velha | praca velha | terreiro de s bartolomeu | terreiro de sao bartolomeu
+praca-velha	Hospital Real	site	site		40	0	153	69	180225,180201	hospital real | praca velha
 predio-dos-pratas	Prédio dos irmãos Pratas Inácio	other	candidate	1	0	0	0	0		predio dos irmaos pratas inacio | predio dos pratas
-press	Imprensa da Universidade	site	site		0	0	385	190		imprensa da universidade
-prison	Colégio de Tomar, Penitenciária	site	site		9	0	32	18		colegio de tomar | colegio de tomar penitenciaria
+press	Imprensa da Universidade	site	site		0	0	410	190		imprensa da universidade
+prison	Colégio de Tomar, Penitenciária	site	site		9	0	33	18		colegio de tomar | colegio de tomar penitenciaria
 quay	Cais e Avenida Emídio Navarro	site	site		0	0	0	0		cais e avenida emidio navarro
-quinta-da-alegria	Quinta da Alegria	quinta	candidate	1	0	0	6	3		quinta da alegria
+quinta-da-alegria	Quinta da Alegria	quinta	candidate	1	0	0	8	3		quinta da alegria
 quinta-da-arregaca	Quinta da Arregaça	quinta	candidate	2	0	0	5	3		quinta da arregaca | quinta de simao pereira homem
 quinta-da-bica	Casa da Quinta da Bica	quinta	candidate	1	0	0	3	3	180185	casa da quinta da bica | quinta da bica
-quinta-da-boavista	Solar da Quinta da Boavista	manor	card	1	3	5	13	6	180433	escola de hotelaria e turismo de coimbra | quinta da boavista | solar da quinta da boavista | solar dos barata de alpoim
+quinta-da-boavista	Solar da Quinta da Boavista	manor	card	1	3	5	15	6	180433	escola de hotelaria e turismo de coimbra | quinta da boavista | solar da quinta da boavista | solar dos barata de alpoim
 quinta-da-cheira	Quinta da Cheira	quinta	candidate	3	0	0	11	4		casa de tome rodrigues sobral | casal da cheira | quinta da cheira | quinta da chira
 quinta-da-conchada	Quinta da Conchada	quinta	candidate	2	0	0	16	8		casarao da conchada | quinta da conchada | quinta da misericordia | quinta do pio
 quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid	quinta	card	2	2	9	12	5	180105	asilo colonia da conraria | hospital sobral cid | quinta da conraria | quinta da conraria e hospital sobral cid | quinta pedagogica da apcc
 quinta-da-copeira	Quinta da Copeira	quinta	card	1	0	10	7	4	180077	quinta da copeira | solar da copeira
 quinta-da-corujeira	Quinta da Corujeira	quinta	candidate	1	0	0	2	2		lar de s martinho | lar de sao martinho | quinta da corujeira | solar dos fidalgos
-quinta-da-esperanca	Quinta da Esperança	quinta	candidate	1	0	0	96	43		observatorio astronomico | quinta da esperanca
+quinta-da-esperanca	Quinta da Esperança	quinta	candidate	1	0	0	99	43		observatorio astronomico | quinta da esperanca
 quinta-da-espertina	Quinta da Espertina	quinta	candidate	1	0	0	4	4	180174	quinta da espertina
 quinta-da-geria	Quinta da Geria	quinta	candidate	2	0	0	1	1		casa de d andre de almada | quinta da geria
 quinta-da-lamarosa	Quinta da Lamarosa	quinta	candidate	2	0	0	6	3	180366,180129,180291	capela do senhor dos aflitos | quinta da lamarosa
@@ -403,33 +403,33 @@ quinta-da-maozinha	Quinta da Mãozinha	quinta	candidate	1	0	0	0	0		quinta da mao
 quinta-da-nora	Quinta da Nora	quinta	candidate	1	0	0	5	3		quinta da nora
 quinta-da-portela	Quinta da Portela	quinta	candidate	3	11	0	21	15	180374,180228	capela de santo antonio da portela | paco da portela | palacio da portela | palacio dos marqueses de pomares | portela do lunado | portela do mondego | quinta da portela | quinta da portella | solar da quinta da portela
 quinta-da-pousada	Quinta da Pousada	quinta	candidate	1	0	0	2	2		quinta da pousada
-quinta-da-rainha	Quinta da Rainha	quinta	candidate	2	0	0	17	9		casa de fresco da quinta da rainha | maternidade bissaya barreto | quinta da rainha
-quinta-da-romeira	Quinta da Romeira e sua capela	quinta	candidate	1	0	0	5	5	180444	capela da quinta da romeira | quinta da romeira | quinta da romeira e sua capela
+quinta-da-rainha	Quinta da Rainha	quinta	candidate	2	0	0	19	9		casa de fresco da quinta da rainha | maternidade bissaya barreto | quinta da rainha
+quinta-da-romeira	Quinta da Romeira e sua capela	quinta	candidate	1	0	0	6	5	180444	capela da quinta da romeira | quinta da romeira | quinta da romeira e sua capela
 quinta-da-saudade	Quinta da Saudade	quinta	candidate	1	0	0	3	3	180445	quinta da saudade
 quinta-da-varzea	Quinta da Várzea	quinta	card	1	4	13	19	11		casa da varzea | quinta da varzea | quinta da varzea de santa clara
 quinta-da-zombaria	Quinta da Zombaria	quinta	candidate	1	0	0	5	3	180431	quinta da zombaria
 quinta-das-alpenduradas	Quinta das Alpenduradas	quinta	candidate	1	0	0	1	0		quinta das alpenduradas
-quinta-das-canas	Quinta das Canas e Lapa dos Esteios	quinta	card	2	3	15	38	20	180021	fonte do castilho | lapa dos esteios | lapa dos poetas | quinta das canas | quinta das canas de santa clara | quinta das canas e lapa dos esteios
-quinta-das-flores	Quinta das Flores	quinta	candidate	1	0	0	31	25		quinta das flores | vale das flores
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	quinta	card	2	3	15	40	20	180021	fonte do castilho | lapa dos esteios | lapa dos poetas | quinta das canas | quinta das canas de santa clara | quinta das canas e lapa dos esteios
+quinta-das-flores	Quinta das Flores	quinta	candidate	1	0	0	32	25		quinta das flores | vale das flores
 quinta-das-janelas	Quinta das Janelas	quinta	candidate	1	0	0	7	6	180069	quinta da cidreira | quinta da janela | quinta das janelas
-quinta-das-lagrimas	Quinta das Lágrimas	quinta	card	3	25	17	69	43	180045	casa das lagrimas | fonte das lagrimas | fonte dos amores | hotel quinta das lagrimas | palacio das lagrimas | quinta das lagrimas | quinta do pombal | solar da quinta das lagrimas | solar das lagrimas
+quinta-das-lagrimas	Quinta das Lágrimas	quinta	card	3	25	17	72	43	180045	casa das lagrimas | fonte das lagrimas | fonte dos amores | hotel quinta das lagrimas | palacio das lagrimas | quinta das lagrimas | quinta do pombal | solar da quinta das lagrimas | solar das lagrimas
 quinta-das-nogueiras	Quinta das Nogueiras	quinta	candidate	1	0	0	1	1		quinta das nogueiras
 quinta-das-sete-fontes	Casa das Sete Fontes	quinta	card	2	3	9	12	8	180331	casa das sete fontes | casa dos condes de fijo | quinta das sete fontes | quinta dos pereira de melo
-quinta-das-varandas	Quinta das Varandas	quinta	candidate	2	0	0	7	5	180447	quinta das varandas
-quinta-das-varandas-e-malavada	Quinta das Varandas e Quinta da Malavada	quinta	candidate	1	0	0	11	7	180447	quinta da malavada | quinta das varandas | quinta das varandas e malavada | quinta das varandas e quinta da malavada
+quinta-das-varandas	Quinta das Varandas	quinta	candidate	2	0	0	8	5	180447	quinta das varandas
+quinta-das-varandas-e-malavada	Quinta das Varandas e Quinta da Malavada	quinta	candidate	1	0	0	12	7	180447	quinta da malavada | quinta das varandas | quinta das varandas e malavada | quinta das varandas e quinta da malavada
 quinta-de-d-joao	Quinta de D. João	quinta	candidate	1	0	0	0	0		quinta de d joao | quinta dom joao
-quinta-de-marrocos	Quinta do Pinhal de Marrocos	quinta	candidate	1	0	0	15	11	180433	pinhal de marrocos | quinta de marrocos | quinta do pinhal de marrocos
+quinta-de-marrocos	Quinta do Pinhal de Marrocos	quinta	candidate	1	0	0	18	11	180433	pinhal de marrocos | quinta de marrocos | quinta do pinhal de marrocos
 quinta-de-montarroio	Quinta de Montarroio	quinta	candidate	1	0	0	19	13		cerca de s bernardo | cerca de sao bernardo | quinta de montarroio
 quinta-de-montes-claros	Quinta de Montes Claros	quinta	candidate	1	0	0	1	0		quinta de celas | quinta de montes claros
 quinta-de-nossa-senhora-da-conceicao	Quinta de Nossa Senhora da Conceição	quinta	candidate	1	0	0	1	1		quinta de nossa senhora da conceicao
-quinta-de-santa-comba	Quinta de Santa Comba	chapel	candidate	2	0	0	6	5	180072	capela de santa comba | quinta de santa comba | santa comba de celas
-quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	quinta	card	3	7	21	127	77	180049	cerca dos cruzios | jardim da sereia | jardim de santa cruz | jogo da bola | parque de santa cruz | quinta da ribela | quinta de santa cruz | quinta de santa cruz jardim da sereia
+quinta-de-santa-comba	Quinta de Santa Comba	chapel	candidate	2	0	0	7	5	180072	capela de santa comba | quinta de santa comba | santa comba de celas
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	quinta	card	3	7	21	133	77	180049	cerca dos cruzios | jardim da sereia | jardim de santa cruz | jogo da bola | parque de santa cruz | quinta da ribela | quinta de santa cruz | quinta de santa cruz jardim da sereia
 quinta-de-santo-antonio-do-almegue	Quinta de Santo António do Almegue	quinta	candidate	1	0	0	11	5		quinta de santo antonio | quinta de santo antonio do almegue
 quinta-de-sao-facundo	Quinta de São Facundo	quinta	candidate	2	0	0	3	3	180360	casa antiga de s facundo | casa antiga de sao facundo | quinta de s facundo | quinta de sao facundo
 quinta-de-sao-jeronimo	Quinta de São Jerónimo	quinta	card	2	3	10	13	11	180450	fonte de s jeronimo | fonte de sao jeronimo | quinta da cumeada | quinta de s jeronimo | quinta de sao jeronimo | quinta do vale da cabreira | quinta dos jeronimos
-quinta-de-sao-martinho-do-bispo	Quinta do Bispo, em São Martinho	quinta	card	3	3	11	30	16	180044	casa do bispo | escola de regentes agricolas de coimbra | escola nacional de agricultura | escola superior agraria de coimbra | quinta da mitra | quinta de s martinho | quinta de s martinho do bispo | quinta de sao martinho | quinta de sao martinho do bispo | quinta do bispo | quinta do bispo em s martinho | quinta do bispo em sao martinho
-quinta-de-sao-miguel	Quinta de São Miguel	quinta	candidate	1	0	0	2	0		casal de s miguel | casal de sao miguel | quinta de s miguel | quinta de sao miguel | quinta do pardela
-quinta-de-sao-tome-condeixa	Quinta de São Tomé	quinta	candidate	1	0	0	6	4		quinta de s tome | quinta de s tome condeixa | quinta de sao tome | quinta de sao tome condeixa
+quinta-de-sao-martinho-do-bispo	Quinta do Bispo, em São Martinho	quinta	card	3	3	11	33	16	180044	casa do bispo | escola de regentes agricolas de coimbra | escola nacional de agricultura | escola superior agraria de coimbra | quinta da mitra | quinta de s martinho | quinta de s martinho do bispo | quinta de sao martinho | quinta de sao martinho do bispo | quinta do bispo | quinta do bispo em s martinho | quinta do bispo em sao martinho
+quinta-de-sao-miguel	Quinta de São Miguel	quinta	candidate	1	0	0	4	0		casal de s miguel | casal de sao miguel | quinta de s miguel | quinta de sao miguel | quinta do pardela
+quinta-de-sao-tome-condeixa	Quinta de São Tomé	quinta	candidate	1	0	0	7	4		quinta de s tome | quinta de s tome condeixa | quinta de sao tome | quinta de sao tome condeixa
 quinta-de-valmeao	Quinta de Valmeão	quinta	candidate	1	0	0	0	0		quinta de valmeao | quinta de valmiam
 quinta-de-vila-franca	Quinta de Vila Franca	quinta	candidate	3	0	0	11	6	180072	quinta de recreio do colegio de jesus | quinta de santa comba | quinta de vila franca
 quinta-de-vila-pouca-do-campo	Quinta de Vila Pouca do Campo	quinta	candidate	1	0	0	3	3	180029	palacete de vila pouca | quinta de vila pouca do campo
@@ -438,108 +438,108 @@ quinta-do-almegue	Quintas do Almegue	quinta	card	2	1	15	4	4		casa de jose bonifa
 quinta-do-carmo-de-eiras	Quinta do Carmo	quinta	candidate	1	0	0	3	3	180124	casa antiga de eiras | quinta do carmo | quinta do carmo de eiras
 quinta-do-castanheiro	Quinta do Castanheiro	quinta	candidate	1	0	0	4	4	180448	quinta da estrela | quinta do castanheiro | quinta do lobo
 quinta-do-cidral	Quinta do Cidral	quinta	candidate	1	0	0	10	6		quinta de santa teresa | quinta de santo antonio aos loios | quinta do cidral
-quinta-do-colaco	Quinta do Colaço	quinta	candidate	1	0	0	29	21	180250,180359,180283,180269,180270,180404,180442,180287,180229,180391,180374,180132,180253,180276,180398	capela de santo antonio | morgado do colaco | quinta do colaco
-quinta-do-correio-mor	Capela da Quinta do Correio-Mor	quinta	candidate	1	0	0	3	3	180377	capela da quinta do correio mor | quinta do correio mor
+quinta-do-colaco	Quinta do Colaço	quinta	candidate	1	0	0	33	21	180250,180359,180283,180269,180270,180404,180442,180287,180229,180391,180374,180132,180253,180276,180398	capela de santo antonio | morgado do colaco | quinta do colaco
+quinta-do-correio-mor	Capela da Quinta do Correio-Mor	quinta	candidate	1	0	0	4	3	180377	capela da quinta do correio mor | quinta do correio mor
 quinta-do-espinheiro	Quinta do Espinheiro	quinta	candidate	2	0	0	1	1		quinta do espinheiro
 quinta-do-fabiano	Quinta do Fabiano	quinta	candidate	1	0	0	3	3		quinta da maia | quinta do fabiano | quinta do fabiano martins
-quinta-do-loreto	Casa antiga do Loreto	quinta	card	1	0	3	4	3	180121,180122	capela de nossa senhora do loreto | casa antiga do loreto | quinta do loreto
+quinta-do-loreto	Casa antiga do Loreto	quinta	card	1	0	3	5	3	180121,180122	capela de nossa senhora do loreto | casa antiga do loreto | quinta do loreto
 quinta-do-nogueira	Quinta do Nogueira	quinta	candidate	1	0	0	3	3	180355	capela da quinta do nogueira | quinta do nogueira
-quinta-do-paco-de-eiras	Quinta do Paço de Eiras	quinta	candidate	2	0	0	12	7	180407,180186	capela de santa catarina | quinta do paco de eiras | solar dos zuzarte cardoso
+quinta-do-paco-de-eiras	Quinta do Paço de Eiras	quinta	candidate	2	0	0	14	7	180407,180186	capela de santa catarina | quinta do paco de eiras | solar dos zuzarte cardoso
 quinta-do-rangel	Quinta do Rangel	quinta	candidate	1	0	0	5	4	180227	quinta do rangel
 quinta-do-regalo	Solar da Quinta do Regalo	manor	card	3	3	8	4	3	180067	casa do regalo | quinta do meio | quinta do regalo | solar da quinta do regalo
-quinta-do-seminario-maior	Quinta do Seminário	quinta	candidate	2	0	0	5	4	180208	cerca do seminario maior | quinta do seminario | quinta do seminario maior
-quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo	quinta	card	2	0	7	5	4	180208	quinta da mitra dos casais | quinta do seminario | quinta do seminario em casais do campo | quinta do seminario s martinho | quinta do seminario sao martinho | quinta dos casais do campo
+quinta-do-seminario-maior	Quinta do Seminário	quinta	candidate	2	0	0	6	4	180208	cerca do seminario maior | quinta do seminario | quinta do seminario maior
+quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo	quinta	card	2	0	7	6	4	180208	quinta da mitra dos casais | quinta do seminario | quinta do seminario em casais do campo | quinta do seminario s martinho | quinta do seminario sao martinho | quinta dos casais do campo
 quinta-dos-condes-da-esperanca	Quinta dos Condes da Esperança	quinta	candidate	2	0	0	5	5	180289	colegio apostolico de cernache | colegio da imaculada conceicao | quinta dos condes da esperanca | quinta dos padres
 quinta-dos-jesuitas-do-loreto	Quinta dos Jesuítas	quinta	candidate	1	0	0	3	3	180430	quinta dos jesuitas | quinta dos jesuitas do loreto
 quinta-dos-loios	Quinta dos Lóios	quinta	candidate	1	0	0	5	4	180221	quinta do colegio de s joao evangelista | quinta do colegio de sao joao evangelista | quinta dos loios
 quinta-dos-sardoes	Portal da Quinta dos Sardões	quinta	candidate	1	0	0	4	3		portal da quinta dos sardoes | quinta dos sardoens | quinta dos sardoes
 quinta-dos-vales	Quinta dos Vales	hospital	candidate	2	0	0	18	11		hospital dos covoes | hospital geral da colonia portuguesa do brasil | quinta dos vales | sanatorio dos covoes
-quinta-nova-do-cidral	Quinta Nova do Cidral	quinta	candidate	1	0	0	3	2		quinta nova | quinta nova do cidral
-refeitorio-de-santa-cruz	Refeitório de Santa Cruz (Sala da Cidade)	other	card	2	5	11	29	19		refeitorio de santa cruz | refeitorio de santa cruz sala da cidade | sala da cidade | sede da associacao dos artistas de coimbra
+quinta-nova-do-cidral	Quinta Nova do Cidral	quinta	candidate	1	0	0	5	2		quinta nova | quinta nova do cidral
+refeitorio-de-santa-cruz	Refeitório de Santa Cruz (Sala da Cidade)	other	card	2	5	11	30	19		refeitorio de santa cruz | refeitorio de santa cruz sala da cidade | sala da cidade | sede da associacao dos artistas de coimbra
 remise-da-alegria	Remise e central elétrica da Rua da Alegria	station	card	2	0	5	3	1		museu do eletrico | museu dos eletricos | museu dos transportes urbanos | remise da alegria | remise e central eletrica da rua da alegria
 republicas-de-coimbra	Repúblicas de estudantes	other	card	2	4	16	17	12		real republica palacio da loucura | real republica pra kys tao | real republica ribatejana | republica dos kagados | republicas de coimbra | republicas de estudantes | solar dos kapangas | solares de estudantes
 reservatorio-do-botanico	Reservatório do Botânico	other	candidate	1	0	0	1	1		reservatorio do botanico
 river-park	Parque Manuel Braga e coreto	site	site		0	0	0	0		parque manuel braga e coreto | river park
 river-yard	Pátio junto ao rio	site	site		0	0	0	0		patio junto ao rio | river yard
-roda-dos-expostos	Roda dos Expostos de Montarroio	other	card	2	0	6	38	19		asilo da mendicidade | casa da roda | roda dos enjeitados | roda dos expostos | roda dos expostos de montarroio
-roman-amphitheatre	Anfiteatro romano (hipótese)	other	card		0	7	18	9		anfiteatro romano | anfiteatro romano hipotese | roman amphitheatre
-roman-road	Via de Olisipo a Bracara	site	site		0	0	8	1		roman road | via de olisipo a bracara
-roman-theatre	Teatro romano (hipótese)	theatre	card		0	6	33	10		roman theatre | teatro romano | teatro romano hipotese
+roda-dos-expostos	Roda dos Expostos de Montarroio	other	card	2	0	6	41	19		asilo da mendicidade | casa da roda | roda dos enjeitados | roda dos expostos | roda dos expostos de montarroio
+roman-amphitheatre	Anfiteatro romano (hipótese)	other	card		0	7	23	9		anfiteatro romano | anfiteatro romano hipotese | roman amphitheatre
+roman-road	Via de Olisipo a Bracara	site	site		0	0	12	1		roman road | via de olisipo a bracara
+roman-theatre	Teatro romano (hipótese)	theatre	card		0	6	48	10		roman theatre | teatro romano | teatro romano hipotese
 rossio-de-santa-clara	Rossio de Santa Clara	square	card	1	3	15	21	12		feira dos 23 | praca das cortes de coimbra | rossio de santa clara
-royal-hospital	Hospital Real	hospital	card		6	9	96	44	180225	hospital da praca | hospital de d manuel | hospital de nossa senhora da conceicao | hospital novo | hospital real | royal hospital
-rua-da-sofia	Rua da Sofia, a rua dos colégios	other	card	3	5	5	278	151	180041	rua da sofia | rua da sofia a rua dos colegios | rua de santa sofia | rua nova
+royal-hospital	Hospital Real	hospital	card		6	9	106	44	180225	hospital da praca | hospital de d manuel | hospital de nossa senhora da conceicao | hospital novo | hospital real | royal hospital
+rua-da-sofia	Rua da Sofia, a rua dos colégios	other	card	3	5	5	287	150	180041	rua da sofia | rua da sofia a rua dos colegios | rua de santa sofia | rua nova
 rua-do-norte-25-27	Casa da Rua do Norte, 25-27	other	card		0	1	2	0		casa da rua do norte | casa da rua do norte 25 27 | rua do norte 25 27
 rua-fernandes-tomas-roman	Casas romanas sob a Rua Fernandes Tomás	site	site		0	0	0	0		casas romanas sob a rua fernandes tomas | rua fernandes tomas roman
-rua-ferreira-borges	Rua Ferreira Borges e Rua Visconde da Luz	other	card	3	17	7	165	92		rua da calcada | rua de coruche | rua dos francos | rua ferreira borges | rua ferreira borges e rua visconde da luz
+rua-ferreira-borges	Rua Ferreira Borges e Rua Visconde da Luz	other	card	3	17	7	170	92		rua da calcada | rua de coruche | rua dos francos | rua ferreira borges | rua ferreira borges e rua visconde da luz
 rua-joao-jacinto-23	Palacete da Rua João Jacinto, 23	palace	card		1	1	1	0		palacete da rua joao jacinto | palacete da rua joao jacinto 23 | residencia joao jacinto | rua joao jacinto 23
-santa-ana	Convento de Santa Ana, hoje quartel	convent	card		6	11	108	58	180316,180376,180017,180222,180177	convento de sant ana | convento de santa ana | convento de santa ana hoje quartel | quartel de santana | santa ana
+santa-ana	Convento de Santa Ana, hoje quartel	convent	card		6	11	115	58	180316,180376,180017,180222,180177	convento de sant ana | convento de santa ana | convento de santa ana hoje quartel | quartel de santana | santa ana
 santa-ana-velha	Primeiro convento de Santa Ana, à ponte	convent	card		2	6	16	10		celas da ponte | mosteiro de santa ana do o da ponte | primeiro convento de santa ana | primeiro convento de santa ana a ponte | santa ana velha
-santa-clara-a-nova	Santa Clara-a-Nova	monastery	card	3	7	9	130	74	180013	convento da rainha santa isabel | convento de santa clara | mosteiro de santa clara do monte da esperanca | mosteiro de santa isabel | santa clara a nova | santuario da rainha santa isabel
-santa-clara-a-velha	Santa Clara-a-Velha	monastery	card	3	6	15	117	67	180014	convento velho de santa clara | mosteiro de santa clara de coimbra | mosteiro de santa clara e santa isabel | real mosteiro de santa clara e santa isabel | santa clara a velha
-santa-clara-nova	Santa Clara-a-Nova	site	site		84	0	65	44	180013	santa clara a nova | santa clara nova
-santa-clara-velha	Santa Clara-a-Velha	site	site		94	0	106	64	180014	santa clara a velha | santa clara velha
-santa-cristina	Igreja de Santa Cristina, à Porta de Almedina	church	card		0	4	35	15		ermida de santa cristina | igreja de santa cristina | igreja de santa cristina a porta de almedina | santa cristina
+santa-clara-a-nova	Santa Clara-a-Nova	monastery	card	3	7	9	143	74	180013	convento da rainha santa isabel | convento de santa clara | mosteiro de santa clara do monte da esperanca | mosteiro de santa isabel | santa clara a nova | santuario da rainha santa isabel
+santa-clara-a-velha	Santa Clara-a-Velha	monastery	card	3	6	15	132	67	180014	convento velho de santa clara | mosteiro de santa clara de coimbra | mosteiro de santa clara e santa isabel | real mosteiro de santa clara e santa isabel | santa clara a velha
+santa-clara-nova	Santa Clara-a-Nova	site	site		84	0	70	44	180013	santa clara a nova | santa clara nova
+santa-clara-velha	Santa Clara-a-Velha	site	site		94	0	120	64	180014	santa clara a velha | santa clara velha
+santa-cristina	Igreja de Santa Cristina, à Porta de Almedina	church	card		0	4	40	15		ermida de santa cristina | igreja de santa cristina | igreja de santa cristina a porta de almedina | santa cristina
 santa-cruz	Banhos, Mosteiro de Santa Cruz, Câmara Municipal	site	site		273	0	0	0		banhos mosteiro de santa cruz camara municipal
-santa-justa	Igreja de Santa Justa	church	card		5	6	171	91	180379,180187	igreja de santa justa | santa justa | santa justa a nova
-santa-justa-nova	Igreja de Santa Justa (a Nova)	church	candidate	2	0	0	72	44	180379,180187	igreja de santa justa | igreja de santa justa a nova | igreja e cruzeiro de santa justa | santa justa nova
-santa-justa-velha	Igreja de Santa Justa (a Velha)	church	candidate	2	0	0	72	44	180379	igreja de santa justa | igreja de santa justa a velha | santa justa a velha | santa justa velha
-santa-rita	Colégio de Santa Rita (Grilos)	site	site		0	0	42	18	180323	colegio de santa rita | colegio de santa rita grilos | santa rita
-santa-teresa	Convento de Santa Teresa	site	site		2	0	48	25	180223	convento de santa teresa | santa teresa
+santa-justa	Igreja de Santa Justa	church	card		5	6	180	91	180379,180187	igreja de santa justa | santa justa | santa justa a nova
+santa-justa-nova	Igreja de Santa Justa (a Nova)	church	candidate	2	0	0	74	44	180379,180187	igreja de santa justa | igreja de santa justa a nova | igreja e cruzeiro de santa justa | santa justa nova
+santa-justa-velha	Igreja de Santa Justa (a Velha)	church	candidate	2	0	0	74	44	180379	igreja de santa justa | igreja de santa justa a velha | santa justa a velha | santa justa velha
+santa-rita	Colégio de Santa Rita (Grilos)	site	site		0	0	47	18	180323	colegio de santa rita | colegio de santa rita grilos | santa rita
+santa-teresa	Convento de Santa Teresa	site	site		2	0	50	25	180223	convento de santa teresa | santa teresa
 santana-velha	Mosteiro velho de Santa Ana	convent	candidate	1	0	0	17	11		celas da ponte | cellas da ponte | mosteiro velho de santa ana | o da ponte lugar | santana velha
-santo-antoninho-dos-porcos	Capela de Santo Antoninho dos Porcos	chapel	card	2	0	8	33	22	180429,180359,180283,180269,180270,180404,180442,180287,180229,180391,180374,180132,180253,180276,180398	capela de s jose | capela de santo antoninho dos porcos | capela de santo antonio | capela de sao jose | casa dos ferreira de araujo | casa neomanuelina dos ferreira d araujo | santo antoninho | santo antoninho dos porcos
-santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	church	card	3	29	10	100	67	180043	capelas dos passos dos olivais | convento de santo antonio dos olivais | igreja e convento de santo antonio dos olivais | santo antao dos olivais | santo antonio dos olivais | santuario de santo antonio dos olivais
-santo-cristo-das-maleitas	Santo Cristo das Maleitas e capela de São Martinho	chapel	card	1	0	7	0	0		capela de s martinho de eira de patas | capela de sao martinho de eira de patas | ermida do senhor das maleitas | santo cristo das maleitas | santo cristo das maleitas e capela de s martinho | santo cristo das maleitas e capela de sao martinho
-sao-bartolomeu	Igreja de São Bartolomeu	church	card		12	7	224	121	180225,180226,180004,180416,180190,180465,180417,180084,180415,180022,180033,180201,180023,180275	colegiada de s bartolomeu | colegiada de sao bartolomeu | igreja de s bartolomeu | igreja de sao bartolomeu | s bartolomeu | s cristovao primeira invocacao antes de 957 | sao bartolomeu | sao cristovao primeira invocacao antes de 957
-sao-bento	Colégio de São Bento	site	site		62	0	214	103	180218,180048,180258	colegio de s bento | colegio de sao bento | s bento | sao bento
-sao-bento-church	Igreja do Colégio de São Bento	church	card		12	11	27	17	180048	igreja de s bento | igreja de sao bento | igreja do colegio de s bento | igreja do colegio de sao bento | s bento church | sao bento church
-sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	college	card		0	4	40	21	180231	colegio de s boaventura | colegio de s boaventura na rua da sofia dito dos pimentas | colegio de sao boaventura | colegio de sao boaventura na rua da sofia dito dos pimentas | colegio dos pimentas | colegio velho de s boaventura | colegio velho de sao boaventura | s boaventura sofia | sao boaventura sofia
-sao-cristovao	Igreja de São Cristóvão	church	card		3	10	156	95		colegiada de s cristovao | colegiada de sao cristovao | igreja de s cristovao | igreja de sao cristovao | s cristovao | sao cristovao
-sao-domingos	Convento de São Domingos, na Rua da Sofia	convent	card		2	8	208	98	180235,180243,180016,180278	centro comercial sofia | convento de s domingos | convento de s domingos na rua da sofia | convento de sao domingos | convento de sao domingos na rua da sofia | convento novo de s domingos | convento novo de sao domingos | igreja de s domingos inacabada | igreja de sao domingos inacabada | s domingos | sao domingos
-sao-francisco	Convento de São Francisco	convent	card		45	12	271	143	180183,180257	convento de s francisco | convento de sao francisco | convento s francisco | convento sao francisco | s francisco | s francisco da ponte novo | sao francisco | sao francisco da ponte novo
-sao-francisco-da-ponte	Convento velho de São Francisco da Ponte	convent	candidate	2	0	0	49	26		convento de s francisco primitivo | convento de sao francisco primitivo | convento velho de s francisco da ponte | convento velho de sao francisco da ponte | s francisco da ponte | sao francisco da ponte
-sao-francisco-ponte	São Francisco da Ponte	convent	card		1	9	49	26		convento velho de s francisco | convento velho de sao francisco | s francisco da ponte | s francisco ponte | sao francisco da ponte | sao francisco ponte
-sao-jeronimo	Colégio de São Jerónimo	site	site		72	0	142	76	180450,180081,180399	colegio de s jeronimo | colegio de sao jeronimo | s jeronimo | sao jeronimo
-sao-joao	Igreja de São João de Almedina	church	card		3	11	112	59	180330,180175	capela do paco episcopal | igreja de s joao de almedina | igreja de sao joao de almedina | s joao evangelista | sao joao evangelista
-sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	church	card	3	6	11	81	42	180007	cafe santa cruz | igreja de s joao das donas | igreja de s joao de santa cruz | igreja de s joao de santa cruz cafe santa cruz | igreja de sao joao das donas | igreja de sao joao de santa cruz | igreja de sao joao de santa cruz cafe santa cruz | mosteiro das donas | s joao das donas | sao joao das donas
-sao-joao-de-almedina	Igreja de São João de Almedina	church	candidate	2	36	0	123	66	180330	igreja de s joao de almedina | igreja de sao joao de almedina | s joao de almedina | sao joao de almedina
-sao-jose	Igreja de São José	site	site		0	0	17	11		igreja de s jose | igreja de sao jose
-sao-martinho-do-bispo	Igreja de São Martinho do Bispo	church	card	2	0	4	220	102	180244,180144,180145,180329,180143,180301,180205,180300,180272,180274,180162	igreja de s martinho do bispo | igreja de sao martinho do bispo | igreja paroquial de s martinho do bispo | igreja paroquial de sao martinho do bispo | s martinho | s martinho do bispo | sao martinho | sao martinho do bispo
-sao-miguel	Real Capela de São Miguel, na Universidade	chapel	card		4	7	256	106	180063,180267,180133,180172	capela da universidade | capela de s miguel do paco da alcacova | capela de sao miguel do paco da alcacova | real capela da universidade | real capela de s miguel | real capela de s miguel na universidade | real capela de sao miguel | real capela de sao miguel na universidade | s miguel | sao miguel
-sao-pedro	Igreja de São Pedro	church	card		6	9	295	133	180191	cantina escolar de s pedro | cantina escolar de sao pedro | colegiada de s pedro | colegiada de sao pedro | igreja de s pedro | igreja de sao pedro | s pedro | s pedro da almedina | sao pedro da almedina
-sao-salvador	Igreja de São Salvador	church	card	2	15	8	198	100	180009	colegiada de s salvador | colegiada de sao salvador | igreja de s salvador | igreja de sao salvador | igreja do salvador | s salvador | sao salvador
-sao-tiago	Igreja de Santiago	church	card		43	8	207	107	180080,180117,180033,180167	colegiada de santiago | igreja de s tiago | igreja de sant iago | igreja de santiago | igreja de sao tiago | s cucufate igreja anterior segundo alarcao | s tiago | sao cucufate igreja anterior segundo alarcao | sao tiago
-sao-tomas	Colégio de São Tomás, Palácio da Justiça	site	site		0	0	96	50	180324,180031	colegio de s tomas | colegio de s tomas palacio da justica | colegio de sao tomas | colegio de sao tomas palacio da justica | s tomas | sao tomas
-se-nova	Sé Nova	church	card	3	122	9	236	142	180428,180010,180290,180432,180400,180413,180081,180354,180223,180454,180353,180451,180452,180453,180009,180423,180412,180202,180015,180049,180046,180343,180221,180222,180224,180032	catedral de coimbra | catedral nova | igreja das onze mil virgens | igreja do colegio de jesus | igreja do santissimo nome de jesus | se nova
-se-velha	Sé Velha	church	card	3	209	10	368	198	180005,180020,180032	catedral velha | igreja de nossa senhora da assuncao | igreja de s cristovao sede da paroquia de 1816 em diante | igreja de santa maria de coimbra | igreja de sao cristovao sede da paroquia de 1816 em diante | se catedral de coimbra | se de coimbra | se velha
+santo-antoninho-dos-porcos	Capela de Santo Antoninho dos Porcos	chapel	card	2	0	8	38	22	180429,180359,180283,180269,180270,180404,180442,180287,180229,180391,180374,180132,180253,180276,180398	capela de s jose | capela de santo antoninho dos porcos | capela de santo antonio | capela de sao jose | casa dos ferreira de araujo | casa neomanuelina dos ferreira d araujo | santo antoninho | santo antoninho dos porcos
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	church	card	3	29	10	102	67	180043	capelas dos passos dos olivais | convento de santo antonio dos olivais | igreja e convento de santo antonio dos olivais | santo antao dos olivais | santo antonio dos olivais | santuario de santo antonio dos olivais
+santo-cristo-das-maleitas	Santo Cristo das Maleitas e capela de São Martinho	chapel	card	1	0	7	2	0		capela de s martinho de eira de patas | capela de sao martinho de eira de patas | ermida do senhor das maleitas | santo cristo das maleitas | santo cristo das maleitas e capela de s martinho | santo cristo das maleitas e capela de sao martinho
+sao-bartolomeu	Igreja de São Bartolomeu	church	card		12	7	244	120	180225,180226,180004,180416,180190,180465,180417,180084,180415,180022,180033,180201,180023,180275	colegiada de s bartolomeu | colegiada de sao bartolomeu | igreja de s bartolomeu | igreja de sao bartolomeu | s bartolomeu | s cristovao primeira invocacao antes de 957 | sao bartolomeu | sao cristovao primeira invocacao antes de 957
+sao-bento	Colégio de São Bento	site	site		62	0	230	103	180218,180048,180258	colegio de s bento | colegio de sao bento | s bento | sao bento
+sao-bento-church	Igreja do Colégio de São Bento	church	card		12	11	28	17	180048	igreja de s bento | igreja de sao bento | igreja do colegio de s bento | igreja do colegio de sao bento | s bento church | sao bento church
+sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	college	card		0	4	41	21	180231	colegio de s boaventura | colegio de s boaventura na rua da sofia dito dos pimentas | colegio de sao boaventura | colegio de sao boaventura na rua da sofia dito dos pimentas | colegio dos pimentas | colegio velho de s boaventura | colegio velho de sao boaventura | s boaventura sofia | sao boaventura sofia
+sao-cristovao	Igreja de São Cristóvão	church	card		3	10	163	95		colegiada de s cristovao | colegiada de sao cristovao | igreja de s cristovao | igreja de sao cristovao | s cristovao | sao cristovao
+sao-domingos	Convento de São Domingos, na Rua da Sofia	convent	card		2	8	240	98	180235,180243,180016,180278	centro comercial sofia | convento de s domingos | convento de s domingos na rua da sofia | convento de sao domingos | convento de sao domingos na rua da sofia | convento novo de s domingos | convento novo de sao domingos | igreja de s domingos inacabada | igreja de sao domingos inacabada | s domingos | sao domingos
+sao-francisco	Convento de São Francisco	convent	card		45	12	299	143	180183,180257	convento de s francisco | convento de sao francisco | convento s francisco | convento sao francisco | s francisco | s francisco da ponte novo | sao francisco | sao francisco da ponte novo
+sao-francisco-da-ponte	Convento velho de São Francisco da Ponte	convent	candidate	2	0	0	50	26		convento de s francisco primitivo | convento de sao francisco primitivo | convento velho de s francisco da ponte | convento velho de sao francisco da ponte | s francisco da ponte | sao francisco da ponte
+sao-francisco-ponte	São Francisco da Ponte	convent	card		1	9	50	26		convento velho de s francisco | convento velho de sao francisco | s francisco da ponte | s francisco ponte | sao francisco da ponte | sao francisco ponte
+sao-jeronimo	Colégio de São Jerónimo	site	site		72	0	150	76	180450,180081,180399	colegio de s jeronimo | colegio de sao jeronimo | s jeronimo | sao jeronimo
+sao-joao	Igreja de São João de Almedina	church	card		3	11	121	59	180330,180175	capela do paco episcopal | igreja de s joao de almedina | igreja de sao joao de almedina | s joao evangelista | sao joao evangelista
+sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	church	card	3	6	11	85	42	180007	cafe santa cruz | igreja de s joao das donas | igreja de s joao de santa cruz | igreja de s joao de santa cruz cafe santa cruz | igreja de sao joao das donas | igreja de sao joao de santa cruz | igreja de sao joao de santa cruz cafe santa cruz | mosteiro das donas | s joao das donas | sao joao das donas
+sao-joao-de-almedina	Igreja de São João de Almedina	church	candidate	2	36	0	131	66	180330	igreja de s joao de almedina | igreja de sao joao de almedina | s joao de almedina | sao joao de almedina
+sao-jose	Igreja de São José	site	site		0	0	18	11		igreja de s jose | igreja de sao jose
+sao-martinho-do-bispo	Igreja de São Martinho do Bispo	church	card	2	0	4	245	102	180244,180144,180145,180329,180143,180301,180205,180300,180272,180274,180162	igreja de s martinho do bispo | igreja de sao martinho do bispo | igreja paroquial de s martinho do bispo | igreja paroquial de sao martinho do bispo | s martinho | s martinho do bispo | sao martinho | sao martinho do bispo
+sao-miguel	Real Capela de São Miguel, na Universidade	chapel	card		4	7	285	105	180063,180267,180133,180172	capela da universidade | capela de s miguel do paco da alcacova | capela de sao miguel do paco da alcacova | real capela da universidade | real capela de s miguel | real capela de s miguel na universidade | real capela de sao miguel | real capela de sao miguel na universidade | s miguel | sao miguel
+sao-pedro	Igreja de São Pedro	church	card		6	9	331	133	180191	cantina escolar de s pedro | cantina escolar de sao pedro | colegiada de s pedro | colegiada de sao pedro | igreja de s pedro | igreja de sao pedro | s pedro | s pedro da almedina | sao pedro da almedina
+sao-salvador	Igreja de São Salvador	church	card	2	15	8	221	100	180009	colegiada de s salvador | colegiada de sao salvador | igreja de s salvador | igreja de sao salvador | igreja do salvador | s salvador | sao salvador
+sao-tiago	Igreja de Santiago	church	card		43	8	222	107	180080,180117,180033,180167	colegiada de santiago | igreja de s tiago | igreja de sant iago | igreja de santiago | igreja de sao tiago | s cucufate igreja anterior segundo alarcao | s tiago | sao cucufate igreja anterior segundo alarcao | sao tiago
+sao-tomas	Colégio de São Tomás, Palácio da Justiça	site	site		0	0	100	50	180324,180031	colegio de s tomas | colegio de s tomas palacio da justica | colegio de sao tomas | colegio de sao tomas palacio da justica | s tomas | sao tomas
+se-nova	Sé Nova	church	card	3	122	9	251	141	180428,180010,180290,180432,180400,180413,180081,180354,180223,180454,180353,180451,180452,180453,180009,180423,180412,180202,180015,180049,180046,180343,180221,180222,180224,180032	catedral de coimbra | catedral nova | igreja das onze mil virgens | igreja do colegio de jesus | igreja do santissimo nome de jesus | se nova
+se-velha	Sé Velha	church	card	3	209	10	388	198	180005,180020,180032	catedral velha | igreja de nossa senhora da assuncao | igreja de s cristovao sede da paroquia de 1816 em diante | igreja de santa maria de coimbra | igreja de sao cristovao sede da paroquia de 1816 em diante | se catedral de coimbra | se de coimbra | se velha
 sede-da-acm	Sede da ACM	other	card		0	5	3	1		associacao crista da mocidade | associacao crista de estudantes ace | federacao de academicos | sede da acm
-seminario-maior	Seminário Maior da Sagrada Família	college	candidate	3	0	0	35	15	180219	seminario de jesus maria jose | seminario episcopal de coimbra | seminario maior | seminario maior da sagrada familia
-seminary	Seminário Maior de Coimbra	college	card		9	19	40	20	180208	igreja da sagrada familia | quinta do seminario | seminario de jesus maria e jose | seminario episcopal | seminario maior de coimbra
-sereia	Jardim da Sereia	site	site		0	0	73	49	180049	jardim da sereia
+seminario-maior	Seminário Maior da Sagrada Família	college	candidate	3	0	0	48	15	180219	seminario de jesus maria jose | seminario episcopal de coimbra | seminario maior | seminario maior da sagrada familia
+seminary	Seminário Maior de Coimbra	college	card		9	19	53	20	180208	igreja da sagrada familia | quinta do seminario | seminario de jesus maria e jose | seminario episcopal | seminario maior de coimbra
+sereia	Jardim da Sereia	site	site		0	0	75	49	180049	jardim da sereia
 slaughterhouse	Matadouro	site	site		0	0	0	0		
 sociedade-de-porcelanas	Sociedade de Porcelanas, Ld.ª	factory	candidate	1	0	0	6	1		sociedade de porcelanas | sociedade de porcelanas ld a
 solar-da-bencanta	Quinta dos Plátanos, solar da Bencanta	manor	card	2	0	9	28	19		casa fundacao bissaya barreto | fundacao bissaya barreto | quinta de montesao | quinta dos platanos | quinta dos platanos solar da bencanta | solar da bencanta
 solar-de-alvaro-anes-de-cernache	Solar de Álvaro Anes de Cernache	manor	candidate	2	0	0	1	1		hospital de cernache | solar de alvaro anes de cernache
 solum-halls	Pavilhão e piscinas da Solum	site	site		0	0	0	0		pavilhao e piscinas da solum | solum halls
-station	Estação Nova (Coimbra-A)	station	card		5	8	564	294		coimbra a | coimbra cidade | estacao das ameias | estacao nova | estacao nova coimbra a
+station	Estação Nova (Coimbra-A)	station	card		5	8	592	293		coimbra a | coimbra cidade | estacao das ameias | estacao nova | estacao nova coimbra a
 students	Casa da Quinta da Ribela, Associação Académica e Teatro Gil Vicente	site	site		190	0	2	1		casa da quinta da ribela | casa da quinta da ribela associacao academica e teatro gil vicente
-sub-ripas	Palácio de Sub-Ripas	site	site		19	0	63	30	180037	palacio de sub ripas | sub ripas
-synagogue	Judiaria Velha	other	card		2	6	63	36		judiaria de coimbra | judiaria de santiago | judiaria velha | rua do corpo de deus
-teatro-academico	Teatro Académico	theatre	card	2	4	11	59	31	180354	teatro academico | teatro da academia | teatro da academia dramatica | teatro do colegio de s paulo | teatro do colegio de sao paulo
-teatro-avenida	Teatro Avenida	theatre	card	3	2	10	28	14		galerias avenida | teatro avenida | teatro circo de coimbra | teatro circo principe real | theatro circo
+sub-ripas	Palácio de Sub-Ripas	site	site		19	0	68	30	180037	palacio de sub ripas | sub ripas
+synagogue	Judiaria Velha	other	card		2	6	66	36		judiaria de coimbra | judiaria de santiago | judiaria velha | rua do corpo de deus
+teatro-academico	Teatro Académico	theatre	card	2	4	11	60	31	180354	teatro academico | teatro da academia | teatro da academia dramatica | teatro do colegio de s paulo | teatro do colegio de sao paulo
+teatro-avenida	Teatro Avenida	theatre	card	3	2	10	29	14		galerias avenida | teatro avenida | teatro circo de coimbra | teatro circo principe real | theatro circo
 teatro-sousa-bastos	Teatro Sousa Bastos	theatre	candidate	3	0	0	35	26		cineteatro sousa bastos | teatro d luis | teatro sousa bastos
-terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	college	card		1	4	15	7		asilo da mendicidade | casa de saude de coimbra | colegio de s pedro da terceira ordem | colegio de s pedro dos franciscanos calcados | colegio de s pedro dos terceiros | colegio de s pedro dos terceiros dito dos borras | colegio de sao pedro da terceira ordem | colegio de sao pedro dos franciscanos calcados | colegio de sao pedro dos terceiros | colegio de sao pedro dos terceiros dito dos borras | colegio dos borras
-terreiro-da-erva	Terreiro da Erva	square	candidate	1	3	0	71	43		adro de santa justa | largo de santa justa | terreiro da erva
-torre-da-universidade	Torre da Universidade	tower	card	3	5	10	106	45		a cabra | torre da cabra | torre da universidade | torre do relogio | torre horaria da universidade
-torre-de-anto	Torre de Anto	tower	card	3	5	13	41	21	180038	casa do artesanato | nucleo da guitarra e do fado | nucleo da guitarra e do fado de coimbra | torre de anto | torre do ameal | torre do prior do ameal
-torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz	tower	card	3	6	9	57	26		torre de montarroio | torre de santa cruz | torre dos sinos de santa cruz | torre sineira de santa cruz | torre sineira do mosteiro de santa cruz | torre velha
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	college	card		1	4	17	7		asilo da mendicidade | casa de saude de coimbra | colegio de s pedro da terceira ordem | colegio de s pedro dos franciscanos calcados | colegio de s pedro dos terceiros | colegio de s pedro dos terceiros dito dos borras | colegio de sao pedro da terceira ordem | colegio de sao pedro dos franciscanos calcados | colegio de sao pedro dos terceiros | colegio de sao pedro dos terceiros dito dos borras | colegio dos borras
+terreiro-da-erva	Terreiro da Erva	square	candidate	1	3	0	74	43		adro de santa justa | largo de santa justa | terreiro da erva
+torre-da-universidade	Torre da Universidade	tower	card	3	5	10	113	45		a cabra | torre da cabra | torre da universidade | torre do relogio | torre horaria da universidade
+torre-de-anto	Torre de Anto	tower	card	3	5	13	43	21	180038	casa do artesanato | nucleo da guitarra e do fado | nucleo da guitarra e do fado de coimbra | torre de anto | torre do ameal | torre do prior do ameal
+torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz	tower	card	3	6	9	64	26		torre de montarroio | torre de santa cruz | torre dos sinos de santa cruz | torre sineira de santa cruz | torre sineira do mosteiro de santa cruz | torre velha
 torre-dos-sinos-velha	Torre velha dos sinos de Santa Cruz	tower	card	2	0	6	2	1		torre de santa madalena | torre de santa maria madalena | torre dos sinos velha | torre velha dos sinos de santa cruz
 torres-do-chimico	Torres do Chimico	tower	candidate	1	0	0	1	0		torres do chimico
 torres-do-engenho-e-da-joana	Torre do Engenho e Torre de Dona Joana	tower	candidate	2	0	0	7	3		torre do engenho e torre de dona joana | torre do trabuquete | torres do engenho e da joana
-town-hall	Paços do Concelho	other	card		15	7	473	288		camara municipal de coimbra | casa da camara | pacos do concelho | town hall | tribunal da comarca
-town-wall	Muralha da cidade	site	site		3	0	59	27		muralha da cidade | town wall
-trindade	Colégio da Trindade	site	site		0	0	46	23		colegio da trindade
+town-hall	Paços do Concelho	other	card		15	7	494	287		camara municipal de coimbra | casa da camara | pacos do concelho | town hall | tribunal da comarca
+town-wall	Muralha da cidade	site	site		3	0	63	27		muralha da cidade | town wall
+trindade	Colégio da Trindade	site	site		0	0	50	23		colegio da trindade
 university	Alcáçova, Paço Real, Universidade	site	site		692	0	0	0		alcacova paco real universidade
 university-hospital	Hospitais da Universidade	site	site		0	0	64	34		hospitais da universidade | university hospital
 university-stadium	Estádio Universitário	site	site		0	0	28	15		estadio universitario | university stadium
-vale-de-canas	Mata Nacional de Vale de Canas	garden	candidate	1	0	0	27	18		mata nacional de vale de canas | vale de canas
+vale-de-canas	Mata Nacional de Vale de Canas	garden	candidate	1	0	0	28	18		mata nacional de vale de canas | vale de canas
 vila-marini	Vila Marini	villa	card	2	0	5	4	4	180446	palacete garcia | quinta marini | quinta vila marini | vila marini

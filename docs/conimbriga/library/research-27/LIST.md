@@ -31,6 +31,7 @@
 | `archeologo-portugues-13-1908.pdf` | *O Archeólogo Português*, том XIII | Заметка 1907 года о бальнеарии у восточной стены |
 | `archeologo-portugues-14-1909.pdf` | *O Archeólogo Português*, том XIV, 1909 | Заметка Вержилиу Коррейи о находках |
 | `boletim-architectura-archeologia-01.pdf` | *Boletim de architectura e de archeologia*, том I | Описание стен, акведука и находок в Кондейше |
+| `ruivo-correia-roquinho-2023-inscricoes-muralha-conimbriga.pdf` | Ruivo, Correia, Roquinho, *Humanitas* 82, 2023 | Надписи и сполии из поздней стены, работы 2020–2021 годов |
 | `revista-archaeologica-03-1889.pdf` | *Revista Archeologica*, том III, 1889 | Надписи с руин до систематических раскопок |
 | `bairrao-oleiro-biografia.pdf` | Биография Байрана Олейру | Музей 1962 года и журнал *Conimbriga* |
 | `conimbriga-journal-58-2019.pdf` | Журнал *Conimbriga*, том 58, 2019 | Общий выпуск; статьи о самом городе смотреть по оглавлению |

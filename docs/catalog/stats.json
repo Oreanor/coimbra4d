@@ -1,15 +1,15 @@
 {
- "files": 19730,
- "bytes": 27476751412,
- "unique": 18989,
- "bad_media": 10,
- "pdf": 1190,
- "unique_pdf": 1120,
- "pages": 111294,
- "readable_pages": 93049,
+ "files": 19874,
+ "bytes": 28832157001,
+ "unique": 19127,
+ "bad_media": 16,
+ "pdf": 1307,
+ "unique_pdf": 1231,
+ "pages": 125698,
+ "readable_pages": 106323,
  "pdf_layers": {
-  "text": 932,
-  "no-text": 171,
+  "text": 1024,
+  "no-text": 190,
   "sparse": 17
  },
  "photos_catalogued": 3436,
@@ -61,8 +61,8 @@
   "no-path": 87,
   "folder": 7
  },
- "bibliography": 8005,
- "alarcao": 3339,
+ "bibliography": 8991,
+ "alarcao": 3891,
  "new": {
   ".pdf": 527,
   ".png": 7,

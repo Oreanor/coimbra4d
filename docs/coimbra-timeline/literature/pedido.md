@@ -93,6 +93,14 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Ricardo Costeira da Silva, O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015
 - Vasco Gil Mantas, População e mobilidade nas cidades romanas de Portugal (I Congresso Histórico Internacional, vol. 2)
 - Virgílio Hipólito Correia, A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013
+- Armando Redentor, Sobre a epigrafia romana de Aeminium, 2016
+- Virgílio Hipólito Correia, Conimbriga: a vida de uma cidade da Lusitânia, 2024
+- José Ruivo, Virgílio Hipólito Correia (eds.), Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana, 2021
+- Virgílio Hipólito Correia, The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs, 2017
+- Luís da Silva Fernandes, A presença da mulher na epigrafia do conventus Scallabitanus, 1998–1999
+- Museo Nazionale e zona archeologica di Luni, Statua maschile di togato (Luni)
+- Musei Vaticani, Augustus from Prima Porta (Braccio Nuovo)
+- British Museum, Marble bust of Trajan (1805,0703.93)
 - António Filipe Pimentel, A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade, 2005
 - Luísa Trindade, A Casa Corrente em Coimbra: dos finais da Idade Média aos inícios da Época Moderna, 2002
 - Luísa Trindade, O Paço de Sobre-a-Riba, em Coimbra (Conimbriga XLV), 2006
@@ -332,3 +340,58 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Câmara Municipal de Coimbra, Relatório de Atividades de 2025. Galeria Almedina, exposições temporárias, 2025
 - Museu Municipal de Coimbra, Plataforma online do Museu Municipal de Coimbra. Exposições e pesquisa, 2026
 - Património Cultural, I.P., Endovélico. PATA, projeto 2174064, registo 2601515 (índice de pesquisa), 2026
+- Augusto Soares de Azevedo Barbosa de Pinho Leal, Portugal antigo e moderno, vol. II, 1874
+- Esteves Pereira e Guilherme Rodrigues, Portugal: diccionario historico, vol. II, 1906
+- António Nogueira Gonçalves, Colaboração em publicações periódicas, vols. I–II, 2019
+- Maria Leonor Botelho e Joana Lencart, Coimbra (Almedina): Sé Velha, Enciclopédia do Românico em Portugal, 2023
+- Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira, O urbanismo de Bobadela e o seu anfiteatro, 1995
+- Rui Silva, Bobadela na época romana (dissertação de mestrado), 2014
+- João Miguel Cid Brito, O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado), 2021
+- Maria Pilar Reis, Las termas y balnea romanos de Lusitania, 2004
+- Maria Pilar Reis, Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1, 2014
+- Helena Frade, José Beleza Moreira, As termas romanas de São Pedro do Sul, 1992
+- Pedro Alarcão, O teatro de Conimbriga: entre a razão e a intuição, 2011
+- Pedro C. Carvalho, O forum de Igaedis, 2010
+- S. Lacerda, M. Osório, P. C. Carvalho, O povoamento rural da civitas Igaeditanorum, 2019
+- Ana Matias, O povoamento rural dos Igaeditanorum (dissertação de mestrado), 2017
+- Salete da Ponte, Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995
+- Miguel Pessoa, Contributo para o estudo dos mosaicos romanos no território das civitates de Aeminium e de Conimbriga, Portugal, 2005
+- Marco Penajoia, Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10, 2011
+- Marco Penajoia, Elementos para o estudo da ocupação romana na foz do Mondego
+- Rui Silva, Bruno Almeida, Isabel Pereira, Santa Olaia na época romana, 2021
+- Fernanda Magalhães, Domus no noroeste peninsular, AAP monografias 13, 2023
+- Trinidad Nogales Basarrate (ed.), Ciudad y foro en Lusitania romana, Studia Lusitana 4, 2009
+- João Pedro Bernardes, Civitas Collipponensis (tese), 2002
+- Helena Frade, A villa de Centum Celas, 2002
+- Marco Penajoia, A questão portuária em torno de Montemor-o-Velho, 2012
+- Marco Penajoia, Montemor-o-Velho: enclaves portuários (dissertação de mestrado), 2011
+- Miguel Pessoa, A villa romana do Rabaçal (tese de doutoramento), 2011
+- Miguel Pessoa, A villa romana do Rabaçal (dissertação de mestrado), 2000
+- Vicente, Mendes, Simões, A villa romana de São Simão, Penela, 2019
+- Ficheiro Epigráfico 183, Mosaico com inscrição da villa de São Simão, Penela, 2019
+- Rodrigo Pereira, Os mosaicos da villa de Santiago da Guarda, 2017
+- Rodrigo Pereira, O sítio do Carvalhal, Santiago da Guarda, 2019
+- Sílvia Cravo, O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado), 2010
+- Kremer, Os mosaicos geométricos da villa de Cardílio, 2008
+- Tomás Cordero Ruiz, Egitania y su territorio en la Lusitania tardoantigua, 2018
+- Cordero Ruiz e outros, Os batistérios de Egitania, Munibe, 2020
+- Isabel Sánchez Ramos, Arquitectura tardoantiga de Idanha-a-Velha, Pyrenae 51, 2020
+- Catarina Tente, Adriaan De Man, Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga, 2016
+- Lívia Vaqueira, O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC), 2015
+- Antunes, Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC), 2013
+- Museu Nacional de Arqueologia, Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998
+- Montemor-o-Velho: o castelo e a fase muçulmana
+- Marco Penajoia, Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14, 2014
+- Casimiro, Ferreira, Silva, O núcleo habitacional do Alfange, Santarém, 2015
+- Marco Liberato, Santarém entre a Antiguidade Tardia e o período islâmico: a necrópole do Alporão, 2012
+- Marco Liberato, Helena Santos, Necrópoles de Santarém dos séculos VIII–XIII, 2017
+- Luísa Trindade, Banhos públicos nas cidades portuguesas, 2015
+- Santos e outros, Cerâmicas islâmicas do Gharb setentrional, 2020
+- CIGA, Arqueologia Medieval 12, 2012
+- Luísa Trindade, Urbanismo na composição de Portugal (tese), 2009
+- Museu Nacional de Arqueologia, De Ulisses a Viriato. O primeiro milénio a.C., 1996
+- Museu Nacional de Arqueologia, Lusitânia Romana. Origem de dois povos, 2016
+- Virgílio Hipólito Correia, Vivir y morir en Lusitania, 2015
+- Jorge Ruivo, Virgílio Hipólito Correia, Conimbriga: vinte e cinco anos de investigação, 2017
+- Trinidad Nogales Basarrate (ed.), Lusitania romana: pasado y presente de la investigación, IX Mesa, 2017
+- Museu Nacional de Arqueologia, Portugal Romano. A Exploração dos Recursos Naturais, 1997

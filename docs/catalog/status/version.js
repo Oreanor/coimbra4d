@@ -1,1 +1,1 @@
-window.coimbraStatusVersion="d518e51283092fcb1059";
+window.coimbraStatusVersion="346d1b8c8c34784ccfd3";

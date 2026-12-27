@@ -2,13 +2,13 @@
 
 <!-- Собрано из books.json и карточек: node docs/coimbra-timeline/literature/build.mjs. Руками не править. -->
 
-Книг и планов в списке: 303. Есть у нас: 252. Не достали: 51.
+Книг и планов в списке: 366. Есть у нас: 315. Не достали: 51.
 [Журнал использования и повторных проверок](../../catalog/usage.html) · [Новые материалы 27 декабря](../../catalog/usage.html?q=research-27)
 По каждому зданию и месту отдельно: [objects.md](objects.md). Лист на португальском для библиотеки: [pedido.md](pedido.md).
 
 «Прочитаны нужные страницы» значит, что всю книгу мы не читали. Поступление в библиотеку само по себе не подтверждает чтение. В журнале отдельно указаны задачи, выписки и страницы.
 
-## Получены, к разбору · 12
+## Получены, к разбору · 64
 
 - **Ricardo Costeira da Silva. Conimbriga 50: квартал мастерских к западу от форума**, 2011. [PDF](../../coimbra-timeline/library/research-26/roman/silva-2011-quarteirao-urbano-a-poente-do-forum-de-aeminium-a-sua-doc-78f01b0.pdf) [ссылка](https://dl.uc.pt/handle/10316.2/35100)
   - Сверить планы мастерских и сукновальни с западной стороной форума.
@@ -46,6 +46,162 @@
 - **Vergílio Correia. Uma descrição quinhentista do Mosteiro de Santa Cruz**, 1930. [PDF](../../coimbra-timeline/library/research-27/bnp/correia-1930-descricao-quinhentista-santa-cruz.pdf) [ссылка](https://purl.pt/42108)
   - Выписать помещения, дворы и утраченные части.
   - Темы — монастыри.
+- **Augusto Soares de Azevedo Barbosa de Pinho Leal. Portugal antigo e moderno, vol. II**, 1874. [PDF](../../coimbra-timeline/library/research-27/us/pinho-leal-1874-portugal-antigo-moderno-vol2.pdf) [ссылка](https://archive.org/details/gri_33125005925470)
+  - Выписать статью о Коимбре и сверить список ворот.
+  - Темы — стены и замок, ворота, улицы.
+- **Esteves Pereira e Guilherme Rodrigues. Portugal: diccionario historico, vol. II**, 1906. [PDF](../../coimbra-timeline/library/research-27/us/pereira-1906-portugal-diccionario-vol2.pdf) [ссылка](https://archive.org/details/portugaldicciona02pere)
+  - Найти статьи Coimbra и Condeixa.
+  - Темы — история зданий, улицы.
+- **António Nogueira Gonçalves. Colaboração em publicações periódicas, vols. I–II**, 2019. [PDF](../../coimbra-timeline/library/research-27/cmc/goncalves-2019-colaboracao-periodicas-vol1.pdf) [ссылка](https://www.cm-coimbra.pt/areas/viver/cultura/edicoes-municipais/antonio-nogueira-goncalves)
+  - Выписать статьи о стенах, воротах и исчезнувших домах.
+  - Темы — архитектура, укрепления, улицы.
+- **Maria Leonor Botelho e Joana Lencart. Coimbra (Almedina): Sé Velha, Enciclopédia do Românico em Portugal**, 2023. [PDF](../../coimbra-timeline/library/research-27/romanico/botelho-2023-se-velha-enciclopedia-romanico.pdf) [ссылка](https://hdl.handle.net/10216/154916)
+  - Сверить описание портала и клуатра.
+  - Темы — Се-Велья, романская архитектура.
+- **Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira. O urbanismo de Bobadela e o seu anfiteatro**, 1995. [PDF](../../portugal/library/research-27/centro/roman/frade-1995-urbanismo-bobadela-tae.pdf)
+  - Выписать арену, подиум, сток, улицу у форума и дату пожара. Размер арены в Коимбру не переносить.
+  - Темы — римское время, форум, амфитеатр.
+- **Rui Silva. Bobadela na época romana (dissertação de mestrado)**, 2014. [PDF](../../portugal/library/research-27/centro/roman/silva-2014-bobadela-epoca-romana.pdf)
+  - Выписать планы форума, амфитеатра и кварталов из раздела 4.2.
+  - Темы — римское время, форум.
+- **João Miguel Cid Brito. O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado)**, 2021. [PDF](../../portugal/library/research-27/centro/roman/brito-2021-povoamento-rural-mondego-cobral.pdf)
+  - Выписать дороги и типы усадеб округи Бобаделы.
+  - Темы — римское время, дороги, сельское поселение.
+- **Maria Pilar Reis. Las termas y balnea romanos de Lusitania**, 2004. [PDF](../../portugal/library/research-27/centro/roman/reis-2004-termas-balnea-lusitania.pdf)
+  - Выписать карточку гипокауста во дворе Пасу-даш-Эшколаш и бани Конимбриги.
+  - Темы — римское время, бани.
+- **Maria Pilar Reis. Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1**, 2014. [PDF](../../portugal/library/research-27/centro/roman/reis-2015-lusitaniae-urbium-balneis-vol1.pdf)
+  - Прочитать печ. с. 356–365 об Аеминии и главы о банях Конимбриги. Тома таблиц нет.
+  - Темы — римское время, бани, акведук.
+- **Helena Frade, José Beleza Moreira. As termas romanas de São Pedro do Sul**, 1992. [PDF](../../portugal/library/research-27/centro/roman/frade-moreira-1992-termas-sao-pedro-do-sul.pdf)
+  - Выписать бассейн, ступени и колоннаду. Это лечебная баня у источника, не городские термы Коимбры.
+  - Темы — римское время, бани.
+- **Pedro Alarcão. O teatro de Conimbriga: entre a razão e a intuição**, 2011. [PDF](../../portugal/library/research-27/centro/roman/alarcao-2011-teatro-conimbriga.pdf)
+  - В файле только начало главы. Искать полный текст и рисунки.
+  - Темы — римское время, театр.
+- **Pedro C. Carvalho. O forum de Igaedis**, 2010. [PDF](../../portugal/library/research-27/centro/roman/carvalho-2010-forum-igaeditani.pdf)
+  - Выписать подий, портик и дату. План форума Аеминия брать из местных обмеров.
+  - Темы — римское время, форум.
+- **S. Lacerda, M. Osório, P. C. Carvalho. O povoamento rural da civitas Igaeditanorum**, 2019. [PDF](../../portugal/library/research-27/centro/roman/lacerda-2019-povoamento-rural-igaedis.pdf)
+  - Выписать, как усадьбы стоят относительно форума и дорог.
+  - Темы — римское время, сельское поселение.
+- **Ana Matias. O povoamento rural dos Igaeditanorum (dissertação de mestrado)**, 2017. [PDF](../../portugal/library/research-27/centro/roman/matias-2017-povoamento-rural-igaeditanorum.pdf)
+  - Выписать воду, стену Игаедис и типы сельских мест.
+  - Темы — римское время, сельское поселение.
+- **Salete da Ponte. Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI**, 1995. [PDF](../../portugal/library/research-27/centro/roman/ponte-1995-carta-arqueologica-tomar-sellium.pdf)
+  - Выписать римские мосты, форум Селлия и признаки вилл.
+  - Темы — римское время, дороги, мосты, форум.
+- **Marco Penajoia. Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10**, 2011. [PDF](../../portugal/library/research-27/centro/roman/penajoia-2011-sevelha-verride.pdf)
+  - Выписать черепицу, цоколь колонны и мозаичный пол.
+  - Темы — римское время, керамика, мозаики.
+- **Marco Penajoia. Elementos para o estudo da ocupação romana na foz do Mondego**. [PDF](../../portugal/library/research-27/centro/roman/penajoia-ocupacao-romana-foz-mondego.pdf)
+  - Выписать печи, керамику и сведения о русле устья.
+  - Темы — римское время, ремесло, река.
+- **Rui Silva, Bruno Almeida, Isabel Pereira. Santa Olaia na época romana**, 2021. [PDF](../../portugal/library/research-27/centro/roman/silva-almeida-pereira-2021-santa-olaia-romana.pdf)
+  - Выписать печь, амфоры и римские находки.
+  - Темы — римское время, ремесло.
+- **Fernanda Magalhães. Domus no noroeste peninsular, AAP monografias 13**, 2023. [PDF](../../portugal/library/research-27/centro/roman/magalhaes-2023-domus-no-peninsular.pdf)
+  - Выписать способ стройки домов северо-запада. Это дальний аналог, план не переносить.
+  - Темы — римское время, рядовые дома.
+- **Trinidad Nogales Basarrate (ed.). Ciudad y foro en Lusitania romana, Studia Lusitana 4**, 2009. [PDF](../../portugal/library/research-27/centro/roman/nogales-2009-cidade-foro-lusitania.pdf)
+  - В файле только оглавление и глава Энкарнасана. Искать полный том.
+  - Темы — римское время, форум.
+- **João Pedro Bernardes. Civitas Collipponensis (tese)**, 2002. [PDF](../../portugal/library/research-27/centro/roman/bernardes-2002-civitas-collipponensis.pdf)
+  - Получен только портфель и неполные вложения. Искать полный текст.
+  - Темы — римское время, сельское поселение.
+- **Helena Frade. A villa de Centum Celas**, 2002. [PDF](../../portugal/library/research-27/centro/roman/frade-2002-centum-celas-villa.pdf)
+  - В скане нет текста раскопок. Искать полный текст с планами.
+  - Темы — римское время, виллы.
+- **Marco Penajoia. A questão portuária em torno de Montemor-o-Velho**, 2012. [PDF](../../portugal/library/research-27/centro/roman/penajoia-2012-questao-portuaria-montemor.pdf)
+  - В скане только обложка и предисловия. Искать полный текст.
+  - Темы — река, порт.
+- **Marco Penajoia. Montemor-o-Velho: enclaves portuários (dissertação de mestrado)**, 2011. [PDF](../../portugal/library/research-27/centro/roman/penajoia-montemor-enclaves-portuarios.pdf)
+  - В файле нет полевых глав. Искать полный текст диссертации.
+  - Темы — римское время, река, порт.
+- **Miguel Pessoa. A villa romana do Rabaçal (tese de doutoramento)**, 2011. [PDF](../../portugal/library/research-27/centro/late/pessoa-2011-villa-rabacal-tese.pdf)
+  - Выписать перистиль, баню, триклиний, кухню и черепицу.
+  - Темы — римское время, виллы, бани, мозаики.
+- **Miguel Pessoa. A villa romana do Rabaçal (dissertação de mestrado)**, 2000. [PDF](../../portugal/library/research-27/centro/late/pessoa-2000-villa-rabacal-mestrado.pdf)
+  - В скане нет тела глав. Для планов читать диссертацию 2011 года.
+  - Темы — римское время, виллы.
+- **Vicente, Mendes, Simões. A villa romana de São Simão, Penela**, 2019. [PDF](../../portugal/library/research-27/centro/late/vicente-2019-villa-sao-simao-penela.pdf)
+  - Выписать кладку, обмазку, пол и состав комнат.
+  - Темы — римское время, виллы.
+- **Ficheiro Epigráfico 183. Mosaico com inscrição da villa de São Simão, Penela**, 2019. [PDF](../../portugal/library/research-27/centro/late/pessoa-2019-mosaico-sao-simao-penela.pdf)
+  - Выписать план комнаты и чтение надписи. Текст в Коимбру не переносить.
+  - Темы — римское время, мозаики, надписи.
+- **Rodrigo Pereira. Os mosaicos da villa de Santiago da Guarda**, 2017. [PDF](../../portugal/library/research-27/centro/late/pereira-2017-santiago-da-guarda-mosaicos.pdf)
+  - Выписать состав комнат, частную баню и тип пола.
+  - Темы — римское время, виллы, мозаики, бани.
+- **Rodrigo Pereira. O sítio do Carvalhal, Santiago da Guarda**, 2019. [PDF](../../portugal/library/research-27/centro/late/pereira-2019-carvalhal-santiago-da-guarda.pdf)
+  - Выписать галерею, бассейн и связь с хозяйством.
+  - Темы — римское время, вода.
+- **Sílvia Cravo. O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado)**, 2010. [PDF](../../portugal/library/research-27/centro/late/cravo-2010-territorio-ansiao-dueca.pdf)
+  - Выписать дороги и рамку вилл Рабасал, Сан-Симан и Сантьягу-да-Гуарда.
+  - Темы — римское время, дороги, виллы.
+- **Kremer. Os mosaicos geométricos da villa de Cardílio**, 2008. [PDF](../../portugal/library/research-27/centro/late/kremer-2008-villa-cardilio-mosaicos.pdf)
+  - Выписать модуль и цвета. Торреш-Новаш — дальний аналог, узор не переносить.
+  - Темы — римское время, мозаики.
+- **Tomás Cordero Ruiz. Egitania y su territorio en la Lusitania tardoantigua**, 2018. [PDF](../../portugal/library/research-27/centro/late/cordero-2018-egitania-lusitania.pdf)
+  - Выписать перемены епископского города IV–VIII веков. План Иданьи не переносить.
+  - Темы — поздняя античность, епископский город.
+- **Cordero Ruiz e outros. Os batistérios de Egitania, Munibe**, 2020. [PDF](../../portugal/library/research-27/centro/late/egitania-baptisterios-munibe-2020.pdf)
+  - Выписать форму купелей и opus signinum.
+  - Темы — поздняя античность, церкви.
+- **Isabel Sánchez Ramos. Arquitectura tardoantiga de Idanha-a-Velha, Pyrenae 51**, 2020. [PDF](../../portugal/library/research-27/centro/late/sanchez-ramos-2020-idanha-arquitectura-tardoantiga.pdf)
+  - Выписать позднюю стену, северные ворота и кладку из сполий.
+  - Темы — поздняя античность, стены и замок.
+- **Lívia Vaqueira. O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC)**, 2015. [PDF](../../portugal/library/research-27/centro/late/vaqueira-2015-torre-velha-3.pdf)
+  - Выписать посуду и двор. Округ Серпа — дальний аналог, план не переносить.
+  - Темы — поздняя античность, быт, керамика.
+- **Antunes. Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC)**, 2013. [PDF](../../portugal/library/research-27/centro/late/antunes-2013-lorvao-mosteiro-lugar.pdf)
+  - Выписать римский слой и ранний монастырь. Поздние главы к срезу 1000 года не относить без проверки.
+  - Темы — римское время, монастыри, Лорван.
+- **Museu Nacional de Arqueologia. Portugal Islâmico. Os últimos sinais do Mediterrâneo**, 1998. [PDF](../../portugal/library/research-27/centro/islamic/mna-1998-portugal-islamico.pdf)
+  - Выписать дом, быт, керамику и укрепления. Коимбрские упоминания сверить отдельно.
+  - Темы — мусульманское время, быт, керамика, стены и замок.
+- **. Montemor-o-Velho: o castelo e a fase muçulmana**. [PDF](../../portugal/library/research-27/centro/islamic/montemor-o-velho-castelo-fase-muculmana.pdf)
+  - Выписать вход коленом, башню из табии и римский камень.
+  - Темы — мусульманское время, стены и замок.
+- **Marco Penajoia. Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14**, 2014. [PDF](../../portugal/library/research-27/centro/islamic/penajoia-2014-montemor-inscricao-arabe.pdf)
+  - Выписать план ограды и места знаков. Чтение надписи оставить предварительным.
+  - Темы — мусульманское время, стены и замок, надписи.
+- **Casimiro, Ferreira, Silva. O núcleo habitacional do Alfange, Santarém**, 2015. [PDF](../../portugal/library/research-27/centro/islamic/casimiro-alfange-santarem-casas-islamicas.pdf)
+  - Выписать табию, известковый пол, очаг и посуду. Сантарен — дальний аналог.
+  - Темы — мусульманское время, рядовые дома, быт.
+- **Marco Liberato. Santarém entre a Antiguidade Tardia e o período islâmico: a necrópole do Alporão**, 2012. [PDF](../../portugal/library/research-27/centro/islamic/liberato-2012-santarem-alporao.pdf)
+  - Выписать край города и положение могильника.
+  - Темы — мусульманское время, некрополи.
+- **Marco Liberato, Helena Santos. Necrópoles de Santarém dos séculos VIII–XIII**, 2017. [PDF](../../portugal/library/research-27/centro/islamic/liberato-santos-2017-santarem-necropoles.pdf)
+  - Выписать положение кладбищ относительно стены.
+  - Темы — мусульманское время, некрополи.
+- **Luísa Trindade. Banhos públicos nas cidades portuguesas**, 2015. [PDF](../../portugal/library/research-27/centro/islamic/trindade-2015-banhos-publicos-portugal.pdf)
+  - Выписать, где ставили баню и как подводили воду. Место в Коимбре статья не раскапывает.
+  - Темы — мусульманское время, бани.
+- **Santos e outros. Cerâmicas islâmicas do Gharb setentrional**, 2020. [PDF](../../portugal/library/research-27/centro/islamic/santos-ceramicas-islamicas-garb-setentrional.pdf)
+  - Выписать рис. 3 с керамикой двора Пасу и формы посуды. Глава начинается на PDF 14.
+  - Темы — мусульманское время, керамика.
+- **CIGA. Arqueologia Medieval 12**, 2012. [PDF](../../portugal/library/research-27/centro/islamic/arqueologia-medieval-12-ciga-ega-coimbra.pdf)
+  - Выписать керамику нижней марки, Кондейшу у Де Ман и раскопки Эги.
+  - Темы — мусульманское время, керамика, Кондейша.
+- **Luísa Trindade. Urbanismo na composição de Portugal (tese)**, 2009. [PDF](../../portugal/library/research-27/centro/culture/trindade-2009-urbanismo-composicao-portugal.pdf)
+  - Прочитать исламскую матрицу и дом с двором. Главы XII–XV веков на 1000 год не переносить.
+  - Темы — мусульманское время, улицы, рядовые дома.
+- **Museu Nacional de Arqueologia. De Ulisses a Viriato. O primeiro milénio a.C.**, 1996. [PDF](../../portugal/library/research-27/centro/culture/mna-1996-de-ulisses-a-viriato.pdf)
+  - Выписать главу Изабел Перейры о Санта-Олае, печ. с. 60.
+  - Темы — железный век, быт, Санта-Олая.
+- **Virgílio Hipólito Correia. Vivir y morir en Lusitania**, 2015. [PDF](../../portugal/library/research-27/centro/culture/correia-2015-vivir-y-morir-lusitania.pdf)
+  - Выписать состав жителей и роль форума. Цифры Конимбриги не переносить.
+  - Темы — римское время, быт, форум.
+- **Jorge Ruivo, Virgílio Hipólito Correia. Conimbriga: vinte e cinco anos de investigação**, 2017. [PDF](../../portugal/library/research-27/centro/culture/ruivo-correia-2017-quarto-seculo-conimbriga.pdf)
+  - Выписать переделки домов и позднюю жизнь. План квартала в Коимбру не переносить.
+  - Темы — римское время, рядовые дома, поздняя античность.
+- **Trinidad Nogales Basarrate (ed.). Lusitania romana: pasado y presente de la investigación, IX Mesa**, 2017. [PDF](../../portugal/library/research-27/centro/culture/nogales-2017-lusitania-romana-pasado-presente.pdf)
+  - В файле только начало тома. Глава о Конимбриге лежит отдельным файлом.
+  - Темы — римское время.
+- **Museu Nacional de Arqueologia. Portugal Romano. A Exploração dos Recursos Naturais**, 1997. [PDF](../../portugal/library/research-27/centro/daily/mna-1997-portugal-romano-recursos-naturais.pdf)
+  - Выписать воду, мельницу Конимбриги, стол и промыслы.
+  - Темы — римское время, быт, вода.
 
 ## 1. Использовано
 
@@ -82,24 +238,57 @@
   - Где видно: записей в городе: 15; карточки: Дом-корабль, Дом с резной дверью на Травесса-да-Руа-Велья, Дом дона Филипе де Соузы, Дом Алпоинов, Городской дом и палата нотариусов, Дом сеньоров Помбейру, затем дона Гарсии де Алмейда и ещё 26.
   - Теги: улицы, XVI-XVII века, монастыри, колледжи и университет, виды и гравюры.
 - **Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva. The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80**, 2017 (прочитано). [PDF](../../coimbra-timeline/refs/forums-of-conimbriga-and-aeminium-comparison-and-summary-of-alarcao-2017-forums.pdf) [ссылка](https://doi.org/10.14201/zephyrus201780131146)
-  - Взяли: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей.
+  - Взяли: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей. Рис. 18 показывает базилику A и зал B напротив. Его назначение спорно.
   - Где видно: записей в городе: 1.
   - Теги: римское время, форум.
 - **Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC)**, 2015 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/silva-museum/silva-2015-museu-nacional-de-machado-de-castro-um-ensaio-de-arqueologia-vol1.pdf) [ссылка](https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/29447)
-  - Взяли: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
+  - Взяли: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
   - Где видно: записей в городе: 23; карточки: Капелла Казначея, Старый монастырь Сан-Домингуш, Епископский дворец, музей Машаду де Каштру, Церковь Сан-Жуан-де-Алмедина.
   - Теги: римское время, форум, криптопортик, улицы, лестницы, реставрация, скульптура, одежда.
 - **Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC)**, 2015 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/silva-museum/silva-2015-museu-machado-de-castro-um-ensaio-de-arqueologia-urbana-vol2.pdf) [ссылка](https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/29447)
-  - Взяли: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+  - Взяли: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
   - Теги: римское время, форум, криптопортик, обмеры, планы и разрезы, лестницы, реконструкции, скульптура, одежда.
 - **Vasco Gil Mantas. População e mobilidade nas cidades romanas de Portugal (I Congresso Histórico Internacional, vol. 2)** (прочитано). [ссылка](https://chi.guimaraes.pt/actas/1CHI/vol2/1chi-vol2-004.pdf)
   - Взяли: Число жителей, схема поздней римской стены и улиц (рис. 6).
   - Где видно: записей в городе: 6.
   - Теги: римское время, стены и замок.
-- **Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013)**, 2010-2013 (есть у нас, прочитаны нужные страницы).
-  - Взяли: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года.
+- **Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013)**, 2010-2013 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/conimbriga-content-1/correia-2013-arquitectura-domestica-de-conimbriga-e-as-estruturas-economicas-conimbriga-content-1.pdf)
+  - Взяли: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года. С. 100, 135–136, 246 дают прорези под щиты лавок и следы малых опор во дворе Кантабра.
   - Где видно: карточки: Дома римского Аеминиума, Римский амфитеатр (гипотеза), Римский театр (гипотеза).
+  - Ещё нужно: Сверить фазу двора Кантабра с датой выбранного дома Коимбры.
   - Теги: римское время, рядовые дома.
+- **Armando Redentor. Sobre a epigrafia romana de Aeminium**, 2016 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/research-26/uc/redentor-2016-sobre-epigrafia-romana-aeminium-dl-41869.pdf) [ссылка](https://dl.uc.pt/handle/10316.2/41869)
+  - Взяли: С. 63–64 и № 15. Предложен зал напротив базилики. Голова вероятной Венеры I века имеет надписи. Алтарь гению базилики значительно позже.
+  - Ещё нужно: Уточнить время появления надписей на голове.
+  - Теги: римское время, форум, скульптура.
+- **Virgílio Hipólito Correia. Conimbriga: a vida de uma cidade da Lusitânia**, 2024 (есть у нас, прочитаны нужные страницы). [PDF](../../conimbriga/library/research-27/correia-2024-conimbriga-vida-cidade-lusitania.pdf) [ссылка](https://doi.org/10.14195/978-989-26-2484-6)
+  - Взяли: С. 116 и 187. Связь культа Марса с форумом Флавиев предположительна. На амулете возможного местного происхождения изображена Афродита.
+  - Ещё нужно: Сопоставить тип носителя и место находки до переноса мотивов в Аеминиум.
+  - Теги: Конимбрига, римское время, форум, религия.
+- **José Ruivo, Virgílio Hipólito Correia (eds.). Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana**, 2021 (есть у нас, прочитаны нужные страницы). [PDF](../../conimbriga/library/research-27/ruivo-correia-deman-conimbriga-diripitur.pdf) [ссылка](https://doi.org/10.14195/978-989-26-2149-4)
+  - Взяли: С. 131, 142–143, 161, 187. Позднее здание следует линии форума. Закладка двери и вторичное заселение в двух домах относятся к разным фазам.
+  - Ещё нужно: Проверить, какие переделки домов надёжно датируются VII веком.
+  - Теги: Конимбрига, раннее средневековье, рядовые дома.
+- **Virgílio Hipólito Correia. The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs**, 2017 (есть у нас, прочитаны нужные страницы). [PDF](../../conimbriga/library/research-27/correia-2017-mosaics-of-conimbriga.pdf) [ссылка](https://doi.org/10.26658/jmr.357032)
+  - Взяли: С. 130 и 149–151. Ранний белый пол терм, скудные остатки I века и избирательное размещение сюжетных сцен в Доме фонтанов.
+  - Ещё нужно: Проверить самые ранние датированные жилые покрытия, отдельно от терм.
+  - Теги: Конимбрига, римское время, мозаики.
+- **Luís da Silva Fernandes. A presença da mulher na epigrafia do conventus Scallabitanus**, 1998–1999 (есть у нас, прочитаны нужные страницы). [ссылка](https://ler.letras.up.pt/uploads/ficheiros/3847.pdf)
+  - Взяли: С. 149, прим. 42. Посвящение Аполлону Августу на малом алтаре в Конимбриге, предположительно II век.
+  - Ещё нужно: Проверить, есть ли свидетельство именно о статуе в Аеминиуме.
+  - Теги: римское время, скульптура, Конимбрига.
+- **Museo Nazionale e zona archeologica di Luni. Statua maschile di togato (Luni)** (есть у нас, прочитаны нужные страницы). [ссылка](https://luni.cultura.gov.it/sculture/togato.html)
+  - Взяли: Музей предполагает выдвинутую правую руку и свиток в согнутой левой у тогата середины I века. Дальняя аналогия.
+  - Ещё нужно: Сравнить с тогатами Лузитании.
+  - Теги: римское время, скульптура, аналогии.
+- **Musei Vaticani. Augustus from Prima Porta (Braccio Nuovo)** (есть у нас, прочитаны нужные страницы). [ссылка](https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/braccio-nuovo/Augusto-di-Prima-Porta.html)
+  - Взяли: Панцирь и жест обращения к войску. Сравнение для позы императора, без местной атрибуции.
+  - Ещё нужно: Отделить положение древних частей руки от реставрации.
+  - Теги: римское время, скульптура, аналогии.
+- **British Museum. Marble bust of Trajan (1805,0703.93)** (есть у нас, прочитаны нужные страницы). [ссылка](https://artsandculture.google.com/asset/marble-bust-of-trajan/3AEDHTSuo4L0ZQ?hl=en)
+  - Взяли: Римский бюст Траяна 108–117 гг., 75 см. Сравнение со вставной головой из Аеминиума.
+  - Ещё нужно: Проверить состав и дополнения бюста по полной музейной карточке.
+  - Теги: римское время, скульптура, аналогии.
 - **António Filipe Pimentel. A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade**, 2005 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/pimentel-paco/pimentel-2005-morada-da-sabedoria-i-o-paco-real-de-coimbra-das-origens.pdf) [ссылка](https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/84952)
   - Взяли: Планы и фасады дворца по эпохам: алкасар, дворец Мануэла, переделки университета. PDF 149–150. Раздельные планы зондажей и реконструкции периметра с размерами.
   - Где видно: записей в городе: 4; карточки: Библиотека Жуанина, Студенческая тюрьма, Коллегия искусств, Коллегия Сан-Паулу Апоштолу, Старая школа (первый Эштуду Жерал), Лестница Минервы и ещё 6.
@@ -409,8 +598,9 @@
 - **Cyrille Aillet. El monasterio de Lorvão y los confines de la Beira (siglos IX-XII), Studia Historica. Historia Medieval 27, 71-95**, 2009 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/aillet-2009-lorvao/aillet-2009-el-monasterio-de-lorvao-y-los-confines-de-la-beira-studia-historica-27.pdf) [ссылка](https://revistas.usal.es/uno/index.php/Studia_H_Historia_Medieval/article/download/7646/7684/27466)
   - Взяли: Дома семьи Бану Незерон в Коимбре (967), мастер Закария из Кордовы и четыре моста (966-985), мельницы на Forma.
   - Теги: мусульманское время, река и мосты, рядовые дома.
-- **Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32**, 2022 (есть у нас, прочитаны нужные страницы). [ссылка](https://journals.openedition.org/medievalista/5635)
-  - Взяли: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Файла в проекте нет, читали на сайте журнала до § 79.
+- **Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32**, 2022 (есть у нас, прочитаны нужные страницы). [PDF](../../portugal/library/research-27/centro/late/real-2022-lorvao-origens-presuria.pdf) [ссылка](https://journals.openedition.org/medievalista/5635)
+  - Взяли: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Читали на сайте журнала до § 79. PDF теперь лежит в portugal/library/research-27/centro/late/; сохранённый файл заново не сверялся.
+  - Ещё нужно: Сверить сохранённый PDF с прежней выпиской до § 79 и дочитать дальше.
   - Теги: мусульманское время, соборы и церкви.
 - **António Rei. Cronologia do Gharb al-Andalus (711-1250), IEM** (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/rei-cronologia-gharb/rei-cronologia-do-gharb-al-andalus-711-1250-iem.pdf) [ссылка](https://iem.fcsh.unl.pt/wp-content/uploads/2022/12/cronologia_gharbalandalus.pdf)
   - Взяли: Строки о Коимбре с 714 по 997 год. Взятие 878 года стоит под 889, без довода.
@@ -423,7 +613,7 @@
   - Ещё нужно: Сопоставить храмы и строительные приёмы между Дору и Мондегу. Начать с оглавления на листах PDF 10–11 и раздела о Визеу и Коимбре на PDF 364. На титуле сентябрь 2016 года.
   - Теги: раннее средневековье, IX–X века, Дору и Мондегу, соборы и церкви, дороманская архитектура, мусульманское время.
 - **Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII**, 2014 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/research-27/pdf/de-man-tente-2014-estudos-ceramica-medieval.pdf) [ссылка](https://livros.fcsh.unl.pt/iem/catalog/download/40/31/105?inline=1)
-  - Взяли: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+  - Взяли: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
   - Ещё нужно: Сопоставить зоны по рис. 1 и 7 и сравнить с керамикой Pátio das Escolas с PDF 71.
   - Теги: раннее средневековье, IX–XII века, форум, керамика, королевский дворец.
 - **Mariana Castro Barreira. A vida e a morte das comunidades laicas e eclesiásticas da paróquia medieval de São Bartolomeu de Coimbra. Uma abordagem a partir do Timelink**, 2023 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/research-27/pdf/barreira-2023-paroquia-sao-bartolomeu-timelink.pdf)
@@ -737,8 +927,8 @@
   - Ещё нужно: Сверить инвентарь 1362 года по изданию Коэлью, если понадобится полный список вещей.
   - Теги: быт, ремёсла, рынок и торговля, XIV-XV века.
 - **Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium**, 2018 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/research-27/daily-life/silva-2018-ceramica-comum-forum-aeminium.pdf)
-  - Взяли: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге.
-  - Ещё нужно: Сверить рисунки форм, если понадобится ставить конкретный сосуд в дом.
+  - Взяли: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге. На с. 37 показаны венчики, лощёные полосы и профили горшков.
+  - Ещё нужно: Проверить бытование форм рис. 10–11 к 100 году.
   - Теги: римское время, керамика, быт.
 - **Maria Amélia Álvaro de Campos. Alimentar a cidade de Coimbra na Baixa Idade Média**, 2014 (есть у нас, прочитаны нужные страницы). [PDF](../../coimbra-timeline/library/research-26/uc/campos-2014-alimentar-cidade-coimbra-baixa-idade-media-notas-sobre-os-dl-34032.pdf)
   - Взяли: PDF 8–21. Мясо на рынке, рыба с лодок, городские печи, около одиннадцати маслобоен у реки, огородники, пекарши. Вино в городе почти не давили.
@@ -936,6 +1126,18 @@
 - **Património Cultural, I.P.. Endovélico. PATA, projeto 2174064, registo 2601515 (índice de pesquisa)**, 2026 (есть у нас, прочитаны нужные страницы). [ссылка](https://wsarqueologia.patrimoniocultural.pt/table_api.php?tbl=WARQ_PATAS_INFO)
   - Взяли: Поиск перепечаток планов у Алмедины. Поисковый фрагмент указывает на работы напротив № 80, ноябрь 2006. Прямое подтверждение не получено.
   - Теги: археология, рядовые дома.
+- **Miguel Pessoa. Contributo para o estudo dos mosaicos romanos no território das civitates de Aeminium e de Conimbriga, Portugal**, 2005 (есть у нас, прочитаны нужные страницы). [PDF](../../portugal/library/research-27/centro/roman/pessoa-2005-mosaicos-aeminium-conimbriga.pdf)
+  - Взяли: С. 367, 384–385, 390–391. Девять музейных панелей, вероятно, из Конимбриги. Выделены повторяющиеся мотивы и ограничения по датам.
+  - Ещё нужно: Выписать места округи Аеминия и проверить происхождение панелей по инвентарным номерам.
+  - Теги: римское время, мозаики.
+- **Catarina Tente, Adriaan De Man. Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga**, 2016 (есть у нас, прочитаны нужные страницы). [PDF](../../portugal/library/research-27/centro/late/tente-deman-ceramica-vale-mondego.pdf)
+  - Взяли: С. 60–64. Сходные формы в обоих городах, белая роспись сильнее выражена в Коимбре. Новые формы IX–XII веков не переносить в 650 год.
+  - Ещё нужно: Отдельно выделить комплексы V–VII веков и проверить местные даты форм у форума.
+  - Теги: раннее средневековье, керамика, быт.
+- **Museu Nacional de Arqueologia. Lusitânia Romana. Origem de dois povos**, 2016 (есть у нас, прочитаны нужные страницы). [PDF](../../portugal/library/research-27/centro/culture/mna-2016-lusitania-romana-origem-dois-povos.pdf)
+  - Взяли: С. 270–271, № 143–144. Ливия и Веспасиан из Коимбры описаны как вставные головы. Видны покрывало и следы переработки портрета.
+  - Ещё нужно: Выписать разделы о городе, дорогах, виллах и упоминания Аеминия.
+  - Теги: римское время, город, виллы, скульптура.
 
 ## 2. Не достали, спросить в университете
 
@@ -1119,7 +1321,7 @@
 - Autor e editor não identificados. Álbum de postais numerados de Coimbra (n.os 520, 532, 542 e outro), c. 1905-1907: По № 542 построен фасад Семинарии; по остальным сверены башня Санта-Круш, сад Манги, епископский дворец, Сантьягу.
 - Ricardo Costeira da Silva. Do fórum augustano ao paço episcopal de Afonso de Castelo Branco: um ensaio de arqueologia urbana em Coimbra (Monografias AAP, 8), 2019: Западный фасад форума и площадь с фонтаном перед ним, ширина римской улицы, судьба форума, даты церкви Сан-Жуан де Алмедина.
 - João Alves da Cunha. Igreja de São José, Coimbra: história da sua construção, Lusitania Sacra 39, pp. 269-302, 2019: Обе церкви Сан-Жозе, 1932 и 1962 годов: план участка, чертежи, фотографии.
-- Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Файла в проекте нет, читали на сайте журнала до § 79.
+- Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Читали на сайте журнала до § 79. PDF теперь лежит в portugal/library/research-27/centro/late/; сохранённый файл заново не сверялся.
 - Paulo Manuel Quintas de Almeida Fernandes. Matéria das Astúrias. Ritmos e realizações da expansão asturiano-leonesa no actual centro de Portugal, séculos VIII-X (tese, UC, 10316/32275), 2016: PDF 178 и 190. По ссылкам на Catarino и Filipe 2006 проверены охват раскопок, двухлицевая кладка и условие датировки UE 11.
 - Paulo Almeida Fernandes. Velhos e novos materiais da expansão asturiana e leonesa no Ocidente peninsular entre os rios Douro e Mondego, 2017: К разбору. Разобрать датировки памятников и перестройки в Лоурозе на PDF 6–7. Отделить региональные аналогии от прямых свидетельств о Коимбре.
 - Maria Amélia Álvaro de Campos. Santa Justa de Coimbra na Idade Média: o espaço urbano, religioso e socio-económico, 2012: PDF 109–110. Из-за русла Руны и границ прихода отождествление Rua dos Oleiros и Louça остаётся спорным.
@@ -1133,6 +1335,7 @@
 - António de Vasconcelos. A Sé-Velha de Coimbra (apontamentos para a sua história), vol. I, 1930: По семи ранее снятым таблицам, в том числе плану Элсдена и виду 1870 года, исправлены терраса, большая лестница, оба фонтана, «дом воска» и проход вдоль южной стены. Теперь снят весь том. На с. 65 автор отвергает постройку справа на гравюре с. 63. Описание 1721–1725 годов на с. 458 даёт 14 ступеней к паперти. На вклейках к с. 88 и 90 показана стена Couraça de Lisboa. С. 318–319 датируют снятие резной обшивки главной апсиды второй половиной декабря 1893 года. Сохранили фламандские ретабло и конху.
 - Guilherme Elsden. Plantas pombalinas: castelo, universidade, Sé Velha (BGUC, Ms. 3377), 1772-1773: Обмерены замок, его дворы и башни; по ним стоит вся крепость.
 - Maria de Lurdes Craveiro. A Porta Especiosa, 2005: К разбору. Обмеры портала и передний двор собора 1498 года.
+- Maria Leonor Botelho e Joana Lencart. Coimbra (Almedina): Sé Velha, Enciclopédia do Românico em Portugal, 2023: К разбору. Сверить описание портала и клуатра.
 - **Спросить:** DGEMN, Boletim 109 (Sé Velha) e Boletim 89 (Jardim da Manga, 1957); Câmara Municipal de Coimbra, Arqueologia: sondagens no Largo da Sé Velha.
 
 ### Монастыри
@@ -1151,6 +1354,7 @@
 - T. Lino d’Assumpção. As freiras de Lorvão, 1899: Лорван, за пределами Коимбры · PDF 20. При входе во двор справа дом монахов, прямо корпус церкви под углом к крылу. Упомянуты ограда и фонтан. Сведения относятся к Лорвану. Для планировки монастырей в городе годится лишь как аналогия.
 - Joaquim da Silva Pereira. Coimbra Glorioza, 1783: К разбору. Разобрать главы о приходах, колледжах и монастырях.
 - Vergílio Correia. Uma descrição quinhentista do Mosteiro de Santa Cruz, 1930: К разбору. Выписать помещения, дворы и утраченные части.
+- Antunes. Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC), 2013: К разбору. Выписать римский слой и ранний монастырь. Поздние главы к срезу 1000 года не относить без проверки.
 - **Спросить:** Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal: Cidade de Coimbra; Maria Helena da Cruz Coelho, João Cunha Matos, O Convento velho de S. Domingos de Coimbra; Artur Côrte-Real (ed.), Mosteiro de Santa Clara de Coimbra: do convento à ruína; Ilídio Silva, Princípio, fundação, união, reformação e progresso. O discurso dos Cónegos Regrantes de Santo Agostinho portugueses na arquitetura cenobítica (1128-1834) (tese, Universidade do Minho).
 
 ### Санта-Круш
@@ -1244,13 +1448,18 @@
 - Câmara Municipal de Coimbra. Relatório de Gestão 2014. Trabalhos arqueológicos no Pátio do Castilho, 2014: Проверено в сети. С. 336–337, перечень отчётов. В списке промежуточный археологический отчёт по шурфам и отдельный итоговый палеоантропологический. Запросить первый с планом шурфов.
 - Câmara Municipal de Coimbra. 20 anos de Arqueologia em Desenhos. Galeria Almedina, 2025: Проверено в сети. Анонс выставки 24.09–23.11.2025. Организатор Gabinete de Arqueologia. Объявлена полевая графика из разных проектов. Участки не перечислены. Получить опись выставки.
 - Câmara Municipal de Coimbra. 20 anos de Arqueologia em Desenhos. Cartaz, 2025: Проверено в сети. Афиша, лист 1. На фотографии полевая фиксация. Участок не назван, плана домов нет. Есть ли каталог листов?
+- Augusto Soares de Azevedo Barbosa de Pinho Leal. Portugal antigo e moderno, vol. II, 1874: К разбору. Выписать статью о Коимбре и сверить список ворот.
+- Isabel Sánchez Ramos. Arquitectura tardoantiga de Idanha-a-Velha, Pyrenae 51, 2020: К разбору. Выписать позднюю стену, северные ворота и кладку из сполий.
+- Museu Nacional de Arqueologia. Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998: К разбору. Выписать дом, быт, керамику и укрепления. Коимбрские упоминания сверить отдельно.
+- . Montemor-o-Velho: o castelo e a fase muçulmana: К разбору. Выписать вход коленом, башню из табии и римский камень.
+- Marco Penajoia. Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14, 2014: К разбору. Выписать план ограды и места знаков. Чтение надписи оставить предварительным.
 - **Спросить:** Raquel Santos, Testemunhos Arqueológicos. Relatório do Gabinete de Arqueologia, Arte e História, Câmara Municipal de Coimbra; Ana Lima Revez, Nuno Santos, Escola de Almedina, Pátio do Castilho. Plantas e alçados das estruturas arqueológicas para o Gabinete de Arqueologia, Arte e História (descrição do conjunto); José Costa dos Santos, Ana Revez, Intervenção arqueológica no edifício da Coimbra Editora – Centro Histórico de Coimbra. Relatório de progresso (dois relatórios, segundo R. C. da Silva); Berta Duarte, Um achado singular no Centro Histórico de Coimbra: relatório sucinto de uma intervenção arqueológica. Arquivo Coimbrão 42, pp. 49–58.
 
 ### Королевский дворец
 
 - António Filipe Pimentel. A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade, 2005: Планы и фасады дворца по эпохам: алкасар, дворец Мануэла, переделки университета. PDF 149–150. Раздельные планы зондажей и реконструкции периметра с размерами.
 - Sónia Filipe. Arqueologia urbana em Coimbra: um testemunho na Reitoria da Universidade, Conimbriga 45, pp. 337-357, 2006: Римский дом под двором университета: мозаика, цистерна, бани; размеры алкасара; колледж Триндаде.
-- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
 - Susana Gómez Martínez (coord.). Al-Ândalus, espaço de mudança. Balanço de 25 anos de história e arqueologia medievais (capa e início do índice), 2006: На PDF 3 у издателя напечатано «cidade da fronteira». В разделе II статья Catarino и Filipe начинается на с. 73, следующая на с. 86. В файле три листа без текста статей.
 - Helena Maria Gomes Catarino. Relatório, FLUC (comunicações e publicações sobre Qulumbriya): В списке докладов и в библиографии встречаются две формы названия статьи. В списке публикаций указаны с. 73–85.
 - **Спросить:** Helena Catarino, Sónia Filipe, Madinat Qulumbriya: arqueologia numa cidade de fronteira; Helena Catarino, Notas sobre o período islâmico na Marca Inferior (Tagr al-Gharbí) e as escavações na Universidade de Coimbra. In: Muçulmanos e Cristãos entre o Tejo e o Douro, 195-214; Helena Catarino, Sónia Filipe, A «História tal qual se faz» no Pátio da Universidade de Coimbra: apresentação sumária dos vestígios de época romana, 49-63.
@@ -1275,7 +1484,8 @@
 
 - Exposição, Edifício Chiado. O Postal Ilustrado — Contributo para a Imagem de Coimbra, 1986: Фотографии репродукций и описи в docs/architecture/cards/README.md. Для сверки фасадов, площадей, берегов Мондегу и университетского двора. Номера выставки отличаются от издательских.
 - José Pinto Loureiro. Toponímia de Coimbra, 2 vols., 1960-1964 (сверить по титулу): По таблицам исправлены верх башни Алмедины и панели под окнами. В выписках по тексту есть устройство башни, размеры участка у Portagem и история Rua Nova da Rainha.
-- Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года.
+- Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года. С. 100, 135–136, 246 дают прорези под щиты лавок и следы малых опор во дворе Кантабра.
+- José Ruivo, Virgílio Hipólito Correia (eds.). Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana, 2021: С. 131, 142–143, 161, 187. Позднее здание следует линии форума. Закладка двери и вторичное заселение в двух домах относятся к разным фазам.
 - Luísa Trindade. A Casa Corrente em Coimbra: dos finais da Idade Média aos inícios da Época Moderna, 2002: Размер участков, этажность, материалы, выступы над улицей. Прочитаны главы, а не вся книга: у нас скан без текста.
 - Luísa Trindade. O Paço de Sobre-a-Riba, em Coimbra (Conimbriga XLV), 2006: Дворец у башни Анту и городская стена рядом.
 - António Ginja. The Medieval House of Coimbra; La casa medieval de Coimbra, 2019: Дом на Rua do Sargento-Mor 4-6: устройство фахверка, этажи, возраст.
@@ -1355,21 +1565,33 @@
 - Câmara Municipal de Coimbra. Relatório de Atividades de 2025. Galeria Almedina, exposições temporárias, 2025: Поиск перепечаток планов у Алмедины. 424 посетителя, период 25.09–23.11. Перечня экспонатов в таблице нет.
 - Museu Municipal de Coimbra. Plataforma online do Museu Municipal de Coimbra. Exposições e pesquisa, 2026: Поиск перепечаток планов у Алмедины. Нет выдачи по выставке, магазину и двору. Almedina даёт посторонний MMC-2-57.
 - Património Cultural, I.P.. Endovélico. PATA, projeto 2174064, registo 2601515 (índice de pesquisa), 2026: Поиск перепечаток планов у Алмедины. Поисковый фрагмент указывает на работы напротив № 80, ноябрь 2006. Прямое подтверждение не получено.
+- Fernanda Magalhães. Domus no noroeste peninsular, AAP monografias 13, 2023: К разбору. Выписать способ стройки домов северо-запада. Это дальний аналог, план не переносить.
+- Casimiro, Ferreira, Silva. O núcleo habitacional do Alfange, Santarém, 2015: К разбору. Выписать табию, известковый пол, очаг и посуду. Сантарен — дальний аналог.
+- Luísa Trindade. Urbanismo na composição de Portugal (tese), 2009: К разбору. Прочитать исламскую матрицу и дом с двором. Главы XII–XV веков на 1000 год не переносить.
+- Jorge Ruivo, Virgílio Hipólito Correia. Conimbriga: vinte e cinco anos de investigação, 2017: К разбору. Выписать переделки домов и позднюю жизнь. План квартала в Коимбру не переносить.
 - **Спросить:** Jorge de Alarcão, Coimbra no século XVII; Gil, Catarino (org.), Os revestimentos e os acabamentos do Centro Histórico de Coimbra; , Planta do bairro das olarias, Coimbra, 1810-1820; Raquel Santos, Testemunhos Arqueológicos. Relatório do Gabinete de Arqueologia, Arte e História, Câmara Municipal de Coimbra; Ana Lima Revez, Nuno Santos, Escola de Almedina, Pátio do Castilho. Plantas e alçados das estruturas arqueológicas para o Gabinete de Arqueologia, Arte e História (descrição do conjunto); José Costa dos Santos, Ana Revez, Intervenção arqueológica no edifício da Coimbra Editora – Centro Histórico de Coimbra. Relatório de progresso (dois relatórios, segundo R. C. da Silva); Berta Duarte, Um achado singular no Centro Histórico de Coimbra: relatório sucinto de uma intervenção arqueológica. Arquivo Coimbrão 42, pp. 49–58; José Costa Santos, Ana Revez, Intervenção Arqueológica. Poster afixado na cave da Livraria LeYa, Coimbra.
 
 ### Форум
 
 - Isabel Pereira, Teófilo Silva, António Pacheco, Ricardo Costeira da Silva. A Coleção Numismática do Museu Nacional de Machado de Castro, 2021: Сверены избранные записи № 3–12, 57–63, 454–465, 467–491 и 535–536. Для музея монет выписаны инвентарные номера, масса, размеры и страницы с изображениями. Для № 482 отмечен близкий образец № 483.
-- Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva. The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80, 2017: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva. The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80, 2017: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей. Рис. 18 показывает базилику A и зал B напротив. Его назначение спорно.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
+- Armando Redentor. Sobre a epigrafia romana de Aeminium, 2016: С. 63–64 и № 15. Предложен зал напротив базилики. Голова вероятной Венеры I века имеет надписи. Алтарь гению базилики значительно позже.
+- Virgílio Hipólito Correia. Conimbriga: a vida de uma cidade da Lusitânia, 2024: С. 116 и 187. Связь культа Марса с форумом Флавиев предположительна. На амулете возможного местного происхождения изображена Афродита.
 - Ricardo Costeira da Silva. Do fórum augustano ao paço episcopal de Afonso de Castelo Branco: um ensaio de arqueologia urbana em Coimbra (Monografias AAP, 8), 2019: Западный фасад форума и площадь с фонтаном перед ним, ширина римской улицы, судьба форума, даты церкви Сан-Жуан де Алмедина.
 - Ricardo Costeira da Silva. A Arqueologia de Salvaguarda no Museu Nacional de Machado de Castro. In: Arqueologia a Serviço da Cidade, Recife, UFPE, 2013: Как и где копали под музеем.
-- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
 - J. M. Bairrão Oleiro. O criptopórtico de Aeminium, 1955–1956: Humanitas VII–VIII, с. 151–160. План и обмеры на PDF 4–5, состояние расчистки на PDF 6–7. Сопоставлены с рис. 1c Carvalho и Silva 2021. Обозначения галерей различаются. Другой скан UC подтверждает 1,05 м на с. 153. Обмеры 1973 года дают 0,90 м. Старая G ведёт на нижний ярус.
 - J. M. Bairrão Oleiro. Trabalhos em Conimbriga e no criptopórtico de Aeminium, 1959: На с. 122 (PDF 4) зафиксированы расчистка восточной F и частичное восстановление свода. Объясняет, что изменилось между публикациями 1955–1956 и 1973 годов.
 - J. M. Bairrão Oleiro, Jorge de Alarcão. Le cryptoportique d’Aeminium (Portugal), 1973: Les cryptoportiques dans l’architecture romaine, с. 349–369. На с. 351–356 сверены проходы, лестницы, ширина F 3,50 м, пол камер +0,90 м и их размеры по группам. На с. 357 уточнена длина F, на с. 369 проверен план. Читали на Persée, локально сохранены выписки без PDF.
 - Pedro C. Carvalho, Ricardo Costeira da Silva. South Gaulish terra sigillata in the forum of Aeminium (Coimbra, Portugal). A decisive component of the dating process, 2021: Estudos & Memórias 18, с. 47–56. По строительным засыпкам авторы относят по меньшей мере начало второй стройки форума к середине I века н. э., возможно ко времени Клавдия (PDF 12). План галерей и разрез на PDF 6, фото и стратиграфический профиль на PDF 7. При сверке с Олейру совпали схема проходов и семь камер, включая укороченную № 4. Ширину D уточняют обмеры 1973 года (3,50 м). Длина C по плану около 36 м, точки обмера 40,72 м неизвестны.
+- Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira. O urbanismo de Bobadela e o seu anfiteatro, 1995: К разбору. Выписать арену, подиум, сток, улицу у форума и дату пожара. Размер арены в Коимбру не переносить.
+- Rui Silva. Bobadela na época romana (dissertação de mestrado), 2014: К разбору. Выписать планы форума, амфитеатра и кварталов из раздела 4.2.
+- Pedro C. Carvalho. O forum de Igaedis, 2010: К разбору. Выписать подий, портик и дату. План форума Аеминия брать из местных обмеров.
+- Salete da Ponte. Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995: К разбору. Выписать римские мосты, форум Селлия и признаки вилл.
+- Trinidad Nogales Basarrate (ed.). Ciudad y foro en Lusitania romana, Studia Lusitana 4, 2009: К разбору. В файле только оглавление и глава Энкарнасана. Искать полный том.
+- Virgílio Hipólito Correia. Vivir y morir en Lusitania, 2015: К разбору. Выписать состав жителей и роль форума. Цифры Конимбриги не переносить.
 - **Спросить:** Pedro C. Carvalho, O Forum de Aeminium.
 
 ### История зданий
@@ -1384,6 +1606,7 @@
 - Milton Pedro Dias Pacheco. «Nos Paaços que fforom de Dom Gil Bispo»: a residência episcopal de Coimbra nos inícios do século XV. Actas do 3.º Congresso Internacional Casa Nobre, pp. 864-880, 2013: К разбору. Дворец комната за комнатой в начале XV века, для слепка 1500 года.
 - António Ginja. Towards a portrayal of the archaeology of architecture in Portugal: 15 years of custodial practice in the city of Coimbra (2001-2016), Arqueología de la Arquitectura 21, 378, 2024: С. 5, прим. 7. Итоговый отчёт по Ferreira Borges 71–73 утверждён 11.09.2003. Шифр DRCC (2001) 06.03/44 требует указания года и адреса.
 - A. Cardoso Borges de Figueiredo. Coimbra antiga e moderna (cópia do Internet Archive), 1886: Ратуша у Санта-Круш на PDF 92, отдельная колокольня Се-Вельи на 142. Размеры фасада университета со стороны Largo do Museu и 29 окон на PDF 311–312. Пагинация совпадает с архивной копией. Выписка о мантилье сделана по архивному скану PDF 173–174.
+- Esteves Pereira e Guilherme Rodrigues. Portugal: diccionario historico, vol. II, 1906: К разбору. Найти статьи Coimbra и Condeixa.
 - **Спросить:** vários autores, Monumentos 25 (номер о Коимбре); Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal: Cidade de Coimbra; José Pinto Loureiro, Coimbra no Passado (1964); Coimbra no século XIX, Arquivo Coimbrão 23 (1967); Relatório sobre o Mosteiro de Santa Cruz, Arquivo Coimbrão 15 (1958); Nelson Correia Borges, Coimbra e Região; Adília Alarcão, De Paço a Museu: um edifício singular; Milton Pedro Dias Pacheco, Por detrás de um Museu. O Paço Episcopal de Coimbra: história e memória (dissertação de mestrado, FLUC).
 
 ### Цвет и отделка
@@ -1404,9 +1627,17 @@
 ### Акведук
 
 - Sousa Viterbo. Diccionario historico e documental dos architectos, engenheiros e constructores, III, 1922: Акведук Коимбры · PDF 107. Процитирована атрибуция арок Коимбры Tercio у Frei Francisco de S. Luís. Рядом другой акведук в Vila do Conde. Для числа и профиля арок упоминания недостаточно. Том вышел в 1922 году.
+- Maria Pilar Reis. Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1, 2014: К разбору. Прочитать печ. с. 356–365 об Аеминии и главы о банях Конимбриги. Тома таблиц нет.
+
+### Амфитеатр
+
+- Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira. O urbanismo de Bobadela e o seu anfiteatro, 1995: К разбору. Выписать арену, подиум, сток, улицу у форума и дату пожара. Размер арены в Коимбру не переносить.
 
 ### Аналогии
 
+- Museo Nazionale e zona archeologica di Luni. Statua maschile di togato (Luni): Музей предполагает выдвинутую правую руку и свиток в согнутой левой у тогата середины I века. Дальняя аналогия.
+- Musei Vaticani. Augustus from Prima Porta (Braccio Nuovo): Панцирь и жест обращения к войску. Сравнение для позы императора, без местной атрибуции.
+- British Museum. Marble bust of Trajan (1805,0703.93): Римский бюст Траяна 108–117 гг., 75 см. Сравнение со вставной головой из Аеминиума.
 - Vergílio Correia. Monumentos e esculturas (séculos III–XVI), 1919: Се и коллекция Museu Machado de Castro · PDF 74. Фасад Се упомянут для сравнения с другим храмом. В разделе о музее описана готическая скульптура. Не брать чужое окно или музейные фигуры за документ фасада Коимбры.
 - António dos Santos Rocha. Memórias sobre a antiguidade, 1897: Стены из трамбованной земли · PDF 202. Обсуждается происхождение техники с примером Алгарве. Для сравнения материалов полезно, но не подтверждает наличие такой стены на конкретной улице Коимбры.
 
@@ -1471,6 +1702,10 @@
 - Património Cultural, I.P.. Endovélico. PATA, projeto 2174064, registo 2601515 (índice de pesquisa), 2026: Поиск перепечаток планов у Алмедины. Поисковый фрагмент указывает на работы напротив № 80, ноябрь 2006. Прямое подтверждение не получено.
 - **Спросить:** José Costa Santos, Ana Revez, Intervenção Arqueológica. Poster afixado na cave da Livraria LeYa, Coimbra.
 
+### Архитектура
+
+- António Nogueira Gonçalves. Colaboração em publicações periódicas, vols. I–II, 2019: К разбору. Выписать статьи о стенах, воротах и исчезнувших домах.
+
 ### Астурия и Леон
 
 - Paulo Almeida Fernandes. Velhos e novos materiais da expansão asturiana e leonesa no Ocidente peninsular entre os rios Douro e Mondego, 2017: К разбору. Разобрать датировки памятников и перестройки в Лоурозе на PDF 6–7. Отделить региональные аналогии от прямых свидетельств о Коимбре.
@@ -1485,6 +1720,15 @@
 - John Murray. A Handbook for Travellers in Portugal (1875), 1875: Северный берег и Ponte de Águas de Maias · PDF 163. Описана строящаяся набережная в сторону железнодорожного моста. Железная замена на семи каменных опорах названа у Águas de Maias. Переход через Мондегу описан отдельно на PDF 170. Не переносить семь опор на него.
 - Augusto Filippe Simões. Da architectura religiosa em Coimbra durante a edade media, 1875: São Salvador, Santiago и Се-Велья · PDF 22. У Salvador карниз на консолях над дверью и отдельная башня. У Santiago северный карниз и круглое окно над порталом, частично нарушенное балконом. У Се описаны контрфорсы и прежняя башня. Автор Augusto Filippe Simões. В файле сшито несколько работ.
 - A. Cardoso Borges de Figueiredo. Coimbra antiga e moderna (cópia do Internet Archive), 1886: Ратуша у Санта-Круш на PDF 92, отдельная колокольня Се-Вельи на 142. Размеры фасада университета со стороны Largo do Museu и 29 окон на PDF 311–312. Пагинация совпадает с архивной копией. Выписка о мантилье сделана по архивному скану PDF 173–174.
+
+### Бани
+
+- Maria Pilar Reis. Las termas y balnea romanos de Lusitania, 2004: К разбору. Выписать карточку гипокауста во дворе Пасу-даш-Эшколаш и бани Конимбриги.
+- Maria Pilar Reis. Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1, 2014: К разбору. Прочитать печ. с. 356–365 об Аеминии и главы о банях Конимбриги. Тома таблиц нет.
+- Helena Frade, José Beleza Moreira. As termas romanas de São Pedro do Sul, 1992: К разбору. Выписать бассейн, ступени и колоннаду. Это лечебная баня у источника, не городские термы Коимбры.
+- Miguel Pessoa. A villa romana do Rabaçal (tese de doutoramento), 2011: К разбору. Выписать перистиль, баню, триклиний, кухню и черепицу.
+- Rodrigo Pereira. Os mosaicos da villa de Santiago da Guarda, 2017: К разбору. Выписать состав комнат, частную баню и тип пола.
+- Luísa Trindade. Banhos públicos nas cidades portuguesas, 2015: К разбору. Выписать, где ставили баню и как подводили воду. Место в Коимбре статья не раскапывает.
 
 ### Башни
 
@@ -1523,10 +1767,17 @@
 ### Быт
 
 - Octávio Cunha Gonçalves Simões Augusto. A Baixa de Coimbra em finais da Idade Média. Sociedade e cotidiano nas freguesias de S. Bartolomeu e Santiago, 2013: Прочитан ход по улицам нижнего города. У реки маслобойни, дубильни и лодочники; на São Gião масло и бочки; Tanoeiros и Peliteiros держат бочаров и скорняков; Coruche и Calçada — купцов. Инвентарь купца Эштевана Домингеша 1362 года даёт постель, посуду и мебель зажиточного дома.
-- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге.
+- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге. На с. 37 показаны венчики, лощёные полосы и профили горшков.
 - Maria Amélia Álvaro de Campos. Alimentar a cidade de Coimbra na Baixa Idade Média, 2014: PDF 8–21. Мясо на рынке, рыба с лодок, городские печи, около одиннадцати маслобоен у реки, огородники, пекарши. Вино в городе почти не давили.
 - Luís Diogo Fareleira Simão Gomes. O Estudo dos Outros Materiais provenientes do Museu Nacional de Machado de Castro, 2014: В сети прочитан перечень 891 вещи: иглы, веретёна, ключи, пряжки, подковы, ножи. Около 40 % из засыпок, дата каждой вещи требует осторожности. В PDF 25, 28, 129–134. Ориентация храма, лоджия, угол улиц и планы секторов раскопок. Мелкие находки отдельно.
 - Arquivo Histórico Municipal de Coimbra. Artes & Ofícios de Outras Eras, 1997: В сети прочитан устав процессии 1517 года и записи о пекаршах, горшечниках и женских занятиях. В PDF 3, 9, 24. Площадь, лавки, гончары прихода Santa Cruz. Гравюры из разных изданий, фасады не подтверждают.
+- Catarina Tente, Adriaan De Man. Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga, 2016: С. 60–64. Сходные формы в обоих городах, белая роспись сильнее выражена в Коимбре. Новые формы IX–XII веков не переносить в 650 год.
+- Lívia Vaqueira. O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC), 2015: К разбору. Выписать посуду и двор. Округ Серпа — дальний аналог, план не переносить.
+- Museu Nacional de Arqueologia. Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998: К разбору. Выписать дом, быт, керамику и укрепления. Коимбрские упоминания сверить отдельно.
+- Casimiro, Ferreira, Silva. O núcleo habitacional do Alfange, Santarém, 2015: К разбору. Выписать табию, известковый пол, очаг и посуду. Сантарен — дальний аналог.
+- Museu Nacional de Arqueologia. De Ulisses a Viriato. O primeiro milénio a.C., 1996: К разбору. Выписать главу Изабел Перейры о Санта-Олае, печ. с. 60.
+- Virgílio Hipólito Correia. Vivir y morir en Lusitania, 2015: К разбору. Выписать состав жителей и роль форума. Цифры Конимбриги не переносить.
+- Museu Nacional de Arqueologia. Portugal Romano. A Exploração dos Recursos Naturais, 1997: К разбору. Выписать воду, мельницу Конимбриги, стол и промыслы.
 - **Спросить:** António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640.
 
 ### Вестготы
@@ -1542,6 +1793,16 @@
 - Pier Maria Baldi. Vista de Coimbra, 1669: Силуэт города и замка для 1660 года.
 - Câmara Municipal de Coimbra. Um olhar sobre o passado. Gravuras antigas de Coimbra (séc. XVI-XIX), 1995: Каталог выставки. На PDF 16 дама в мантилье Левека 1812 года, на PDF 25 водоноска Пальяреша, названная триканой.
 
+### Виллы
+
+- Helena Frade. A villa de Centum Celas, 2002: К разбору. В скане нет текста раскопок. Искать полный текст с планами.
+- Miguel Pessoa. A villa romana do Rabaçal (tese de doutoramento), 2011: К разбору. Выписать перистиль, баню, триклиний, кухню и черепицу.
+- Miguel Pessoa. A villa romana do Rabaçal (dissertação de mestrado), 2000: К разбору. В скане нет тела глав. Для планов читать диссертацию 2011 года.
+- Vicente, Mendes, Simões. A villa romana de São Simão, Penela, 2019: К разбору. Выписать кладку, обмазку, пол и состав комнат.
+- Rodrigo Pereira. Os mosaicos da villa de Santiago da Guarda, 2017: К разбору. Выписать состав комнат, частную баню и тип пола.
+- Sílvia Cravo. O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado), 2010: К разбору. Выписать дороги и рамку вилл Рабасал, Сан-Симан и Сантьягу-да-Гуарда.
+- Museu Nacional de Arqueologia. Lusitânia Romana. Origem de dois povos, 2016: С. 270–271, № 143–144. Ливия и Веспасиан из Коимбры описаны как вставные головы. Видны покрывало и следы переработки портрета.
+
 ### Владельцы
 
 - Mariana Castro Barreira. A vida e a morte das comunidades laicas e eclesiásticas da paróquia medieval de São Bartolomeu de Coimbra. Uma abordagem a partir do Timelink, 2023: На PDF 54 и 70 перечислены ориентиры прихода и виды угодий позади жилых домов. PDF 66–67 и 180. Схема владений у São Bartolomeu даёт соседство выходов к улице и ко двору без размеров. Баррейра, PDF 65–66. Упоминание platea в 1199 году помогает проверить соседство улицы и церковной площади. Точная глубина двора не следует из текста.
@@ -1550,6 +1811,8 @@
 ### Вода
 
 - José Adolpho Troni. Questão ácerca da fonte dos Amores na Quinta das Lagrimas, 1869: Quinta das Lágrimas, границы и вода · PDF 54. Описаны подпорная стена дороги на Лиссабон, проезд для телег, оливковые участки, межевые камни и водовод к маслобойне. Промеры даны в varas, в одном отрезке 30½. Это границы и расстояния, не длина фасада.
+- Rodrigo Pereira. O sítio do Carvalhal, Santiago da Guarda, 2019: К разбору. Выписать галерею, бассейн и связь с хозяйством.
+- Museu Nacional de Arqueologia. Portugal Romano. A Exploração dos Recursos Naturais, 1997: К разбору. Выписать воду, мельницу Конимбриги, стол и промыслы.
 
 ### Ворота
 
@@ -1560,6 +1823,7 @@
 - J. M. Teixeira de Carvalho. A Universidade de Coimbra no século XVI (Guevara, notas e documentos), 1922: Подходы к Санта-Круш и Rua de Coruche · PDF 21. Автор противопоставляет белый портал рыжеватому камню, описывает узкую тенистую Coruche с лавками и путь через Porta Nova со стороны огорода. Это позднее повествование о XVI веке.
 - Augusto Mendes Simões de Castro. O brasão de Coimbra, 1877: Герб у ворот моста · PDF 23. Есть рассказ о знаке на камне у мостовых ворот. Полезен для поиска символики. Пересказ старой истории не удостоверяет сохранность ворот при издании и точный рисунок камня.
 - Manuel Augusto Rodrigues e Avelino de Jesus da Costa (dir.). Livro Preto. Cartulário da Sé de Coimbra, 1999: Belcouce, Porta da Traição и соседние ворота · PDF 196–198. У Belcouce указаны арочный проход и направление к мосту. Это редакторская ссылка на словарь Machado, отдельно приведены варианты имён у Traição. Для поиска актов полезны варианты названий. Реконструкция римской арки по примечанию рискованна.
+- Augusto Soares de Azevedo Barbosa de Pinho Leal. Portugal antigo e moderno, vol. II, 1874: К разбору. Выписать статью о Коимбре и сверить список ворот.
 
 ### Выставка
 
@@ -1570,6 +1834,10 @@
 - Augusto Mendes Simões de Castro. Guia histórico do viajante em Coimbra, 1867: Здания, прогулки и деревья перед 1873 годом. Rua da Sofia и дорога к станции · PDF 37. Улица выделяется шириной, длиной и регулярностью. Упомянуты жилые переделки колледжей, магазины, кафе, бильярдные и путь к станции. Выше указано начало газового освещения улиц в 1856 году.
 - Augusto Mendes Simões de Castro. O brasão de Coimbra, 1877: Герб у ворот моста · PDF 23. Есть рассказ о знаке на камне у мостовых ворот. Полезен для поиска символики. Пересказ старой истории не удостоверяет сохранность ворот при издании и точный рисунок камня.
 - Eugénio de Castro. Guia de Coimbra, б. г.: Фасады и ограды Санта-Круш и Се-Вельи на PDF 28 и 48, фонарь у портала Ameal на 75, Via Latina на 92, лестница Се-Нова на 103, сады на 140 и 145. Текст на PDF 148 упоминает закрытие монастыря в 1910 году. Даты снимков требуют проверки.
+
+### Город
+
+- Museu Nacional de Arqueologia. Lusitânia Romana. Origem de dois povos, 2016: С. 270–271, № 143–144. Ливия и Веспасиан из Коимбры описаны как вставные головы. Видны покрывало и следы переработки портрета.
 
 ### Горожане
 
@@ -1611,6 +1879,9 @@
 ### Дороги
 
 - José Adolpho Troni. Questão ácerca da fonte dos Amores na Quinta das Lagrimas, 1869: Quinta das Lágrimas, границы и вода · PDF 54. Описаны подпорная стена дороги на Лиссабон, проезд для телег, оливковые участки, межевые камни и водовод к маслобойне. Промеры даны в varas, в одном отрезке 30½. Это границы и расстояния, не длина фасада.
+- João Miguel Cid Brito. O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado), 2021: К разбору. Выписать дороги и типы усадеб округи Бобаделы.
+- Salete da Ponte. Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995: К разбору. Выписать римские мосты, форум Селлия и признаки вилл.
+- Sílvia Cravo. O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado), 2010: К разбору. Выписать дороги и рамку вилл Рабасал, Сан-Симан и Сантьягу-да-Гуарда.
 
 ### Дорожки
 
@@ -1635,9 +1906,17 @@
 
 - Maria Amélia Álvaro de Campos. Alimentar a cidade de Coimbra na Baixa Idade Média, 2014: PDF 8–21. Мясо на рынке, рыба с лодок, городские печи, около одиннадцати маслобоен у реки, огородники, пекарши. Вино в городе почти не давили.
 
+### Епископский город
+
+- Tomás Cordero Ruiz. Egitania y su territorio en la Lusitania tardoantigua, 2018: К разбору. Выписать перемены епископского города IV–VIII веков. План Иданьи не переносить.
+
 ### Епископский дворец
 
 - Luís Diogo Fareleira Simão Gomes. O Estudo dos Outros Materiais provenientes do Museu Nacional de Machado de Castro, 2014: В сети прочитан перечень 891 вещи: иглы, веретёна, ключи, пряжки, подковы, ножи. Около 40 % из засыпок, дата каждой вещи требует осторожности. В PDF 25, 28, 129–134. Ориентация храма, лоджия, угол улиц и планы секторов раскопок. Мелкие находки отдельно.
+
+### Железный век
+
+- Museu Nacional de Arqueologia. De Ulisses a Viriato. O primeiro milénio a.C., 1996: К разбору. Выписать главу Изабел Перейры о Санта-Олае, печ. с. 60.
 
 ### Живопись
 
@@ -1669,11 +1948,17 @@
 
 ### Керамика
 
-- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
 - Rui Morais. South Gaulish Terra Sigillata Found in Bracara Augusta (North Portugal), 2021: К разбору. Только для сравнения с Брагой. В этом файле глава о форуме Аеминиума есть лишь в оглавлении на PDF 4.
 - Marco Liberato. Cerâmica, povoamento e formações sociais entre Tejo e Mondego, nos séculos VI a XIV, 2024: К разбору. Проверить, как керамика помогает датировать поселения между Тежу и Мондегу и где границы этого метода.
 - Pedro C. Carvalho, Ricardo Costeira da Silva. South Gaulish terra sigillata in the forum of Aeminium (Coimbra, Portugal). A decisive component of the dating process, 2021: Estudos & Memórias 18, с. 47–56. По строительным засыпкам авторы относят по меньшей мере начало второй стройки форума к середине I века н. э., возможно ко времени Клавдия (PDF 12). План галерей и разрез на PDF 6, фото и стратиграфический профиль на PDF 7. При сверке с Олейру совпали схема проходов и семь камер, включая укороченную № 4. Ширину D уточняют обмеры 1973 года (3,50 м). Длина C по плану около 36 м, точки обмера 40,72 м неизвестны.
-- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге.
+- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге. На с. 37 показаны венчики, лощёные полосы и профили горшков.
+- Marco Penajoia. Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10, 2011: К разбору. Выписать черепицу, цоколь колонны и мозаичный пол.
+- Catarina Tente, Adriaan De Man. Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga, 2016: С. 60–64. Сходные формы в обоих городах, белая роспись сильнее выражена в Коимбре. Новые формы IX–XII веков не переносить в 650 год.
+- Lívia Vaqueira. O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC), 2015: К разбору. Выписать посуду и двор. Округ Серпа — дальний аналог, план не переносить.
+- Museu Nacional de Arqueologia. Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998: К разбору. Выписать дом, быт, керамику и укрепления. Коимбрские упоминания сверить отдельно.
+- Santos e outros. Cerâmicas islâmicas do Gharb setentrional, 2020: К разбору. Выписать рис. 3 с керамикой двора Пасу и формы посуды. Глава начинается на PDF 14.
+- CIGA. Arqueologia Medieval 12, 2012: К разбору. Выписать керамику нижней марки, Кондейшу у Де Ман и раскопки Эги.
 
 ### Колледжи
 
@@ -1692,10 +1977,21 @@
 
 - Eugénio de Castro. Guia de Coimbra, б. г.: Фасады и ограды Санта-Круш и Се-Вельи на PDF 28 и 48, фонарь у портала Ameal на 75, Via Latina на 92, лестница Се-Нова на 103, сады на 140 и 145. Текст на PDF 148 упоминает закрытие монастыря в 1910 году. Даты снимков требуют проверки.
 
+### Кондейша
+
+- CIGA. Arqueologia Medieval 12, 2012: К разбору. Выписать керамику нижней марки, Кондейшу у Де Ман и раскопки Эги.
+
+### Конимбрига
+
+- Virgílio Hipólito Correia. Conimbriga: a vida de uma cidade da Lusitânia, 2024: С. 116 и 187. Связь культа Марса с форумом Флавиев предположительна. На амулете возможного местного происхождения изображена Афродита.
+- José Ruivo, Virgílio Hipólito Correia (eds.). Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana, 2021: С. 131, 142–143, 161, 187. Позднее здание следует линии форума. Закладка двери и вторичное заселение в двух домах относятся к разным фазам.
+- Virgílio Hipólito Correia. The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs, 2017: С. 130 и 149–151. Ранний белый пол терм, скудные остатки I века и избирательное размещение сюжетных сцен в Доме фонтанов.
+- Luís da Silva Fernandes. A presença da mulher na epigrafia do conventus Scallabitanus, 1998–1999: С. 149, прим. 42. Посвящение Аполлону Августу на малом алтаре в Конимбриге, предположительно II век.
+
 ### Криптопортик
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - J. M. Bairrão Oleiro. O criptopórtico de Aeminium, 1955–1956: Humanitas VII–VIII, с. 151–160. План и обмеры на PDF 4–5, состояние расчистки на PDF 6–7. Сопоставлены с рис. 1c Carvalho и Silva 2021. Обозначения галерей различаются. Другой скан UC подтверждает 1,05 м на с. 153. Обмеры 1973 года дают 0,90 м. Старая G ведёт на нижний ярус.
 - J. M. Bairrão Oleiro. Trabalhos em Conimbriga e no criptopórtico de Aeminium, 1959: На с. 122 (PDF 4) зафиксированы расчистка восточной F и частичное восстановление свода. Объясняет, что изменилось между публикациями 1955–1956 и 1973 годов.
 - J. M. Bairrão Oleiro, Jorge de Alarcão. Le cryptoportique d’Aeminium (Portugal), 1973: Les cryptoportiques dans l’architecture romaine, с. 349–369. На с. 351–356 сверены проходы, лестницы, ширина F 3,50 м, пол камер +0,90 м и их размеры по группам. На с. 357 уточнена длина F, на с. 369 проверен план. Читали на Persée, локально сохранены выписки без PDF.
@@ -1722,8 +2018,8 @@
 
 ### Лестницы
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - J. M. Bairrão Oleiro. O criptopórtico de Aeminium, 1955–1956: Humanitas VII–VIII, с. 151–160. План и обмеры на PDF 4–5, состояние расчистки на PDF 6–7. Сопоставлены с рис. 1c Carvalho и Silva 2021. Обозначения галерей различаются. Другой скан UC подтверждает 1,05 м на с. 153. Обмеры 1973 года дают 0,90 м. Старая G ведёт на нижний ярус.
 - J. M. Bairrão Oleiro, Jorge de Alarcão. Le cryptoportique d’Aeminium (Portugal), 1973: Les cryptoportiques dans l’architecture romaine, с. 349–369. На с. 351–356 сверены проходы, лестницы, ширина F 3,50 м, пол камер +0,90 м и их размеры по группам. На с. 357 уточнена длина F, на с. 369 проверен план. Читали на Persée, локально сохранены выписки без PDF.
 - Duarte Manuel Roque de Freitas. Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. I, 2014: На титуле 2014, в каталоге 2015. С. 393, прим. 1459–1460 (PDF 394) дают сведения о лестницах и архивные шифры DGEMN для работ 1957–1960 годов.
@@ -1733,6 +2029,7 @@
 ### Лорван
 
 - Mário de Gouveia. O limiar da tradição no moçarabismo conimbricense. Os “Anais de Lorvão” e a memória monástica do território de fronteira (séc. IX-XII), 2010: К разбору. Найти запись «878 – presúria de Coimbra» и проверить, когда и в каком виде зафиксирована память о взятии города. Сохранён текст статьи.
+- Antunes. Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC), 2013: К разбору. Выписать римский слой и ранний монастырь. Поздние главы к срезу 1000 года не относить без проверки.
 
 ### Мантилья
 
@@ -1748,6 +2045,16 @@
 - António dos Santos Rocha. Memórias sobre a antiguidade, 1897: Стены из трамбованной земли · PDF 202. Обсуждается происхождение техники с примером Алгарве. Для сравнения материалов полезно, но не подтверждает наличие такой стены на конкретной улице Коимбры.
 - Sousa Viterbo. Diccionario historico e documental dos architectos, engenheiros e constructores, II, 1904: Real Colégio de São Paulo · PDF 514–515. Для ремонта кровель, дверей и окон указан каштан. Описано состояние стропил и предложена переборка крыш. Это заключение о необходимых работах. Титул PDF 7 датирует том 1904 годом.
 
+### Мозаики
+
+- Virgílio Hipólito Correia. The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs, 2017: С. 130 и 149–151. Ранний белый пол терм, скудные остатки I века и избирательное размещение сюжетных сцен в Доме фонтанов.
+- Miguel Pessoa. Contributo para o estudo dos mosaicos romanos no território das civitates de Aeminium e de Conimbriga, Portugal, 2005: С. 367, 384–385, 390–391. Девять музейных панелей, вероятно, из Конимбриги. Выделены повторяющиеся мотивы и ограничения по датам.
+- Marco Penajoia. Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10, 2011: К разбору. Выписать черепицу, цоколь колонны и мозаичный пол.
+- Miguel Pessoa. A villa romana do Rabaçal (tese de doutoramento), 2011: К разбору. Выписать перистиль, баню, триклиний, кухню и черепицу.
+- Ficheiro Epigráfico 183. Mosaico com inscrição da villa de São Simão, Penela, 2019: К разбору. Выписать план комнаты и чтение надписи. Текст в Коимбру не переносить.
+- Rodrigo Pereira. Os mosaicos da villa de Santiago da Guarda, 2017: К разбору. Выписать состав комнат, частную баню и тип пола.
+- Kremer. Os mosaicos geométricos da villa de Cardílio, 2008: К разбору. Выписать модуль и цвета. Торреш-Новаш — дальний аналог, узор не переносить.
+
 ### Мосты
 
 - Augusto Mendes Simões de Castro. Guia histórico do viajante em Coimbra, 1867: Здания, прогулки и деревья перед 1873 годом. Rua da Sofia и дорога к станции · PDF 37. Улица выделяется шириной, длиной и регулярностью. Упомянуты жилые переделки колледжей, магазины, кафе, бильярдные и путь к станции. Выше указано начало газового освещения улиц в 1856 году.
@@ -1755,6 +2062,7 @@
 - José Bonifácio de Andrada e Silva. Obras do Mondego e da ponte de Coimbra (instruções), 1813: Старый мост у Портажень · PDF 14–15. У Портажень назван повреждённый свод арки. Восстановление свода и ремонт ограждений предписаны в будущем времени. Профиль новых парапетов по этому тексту неизвестен.
 - Augusto Mendes Simões de Castro. O brasão de Coimbra, 1877: Герб у ворот моста · PDF 23. Есть рассказ о знаке на камне у мостовых ворот. Полезен для поиска символики. Пересказ старой истории не удостоверяет сохранность ворот при издании и точный рисунок камня.
 - John Murray. A Handbook for Travellers in Portugal (1875), 1875: Северный берег и Ponte de Águas de Maias · PDF 163. Описана строящаяся набережная в сторону железнодорожного моста. Железная замена на семи каменных опорах названа у Águas de Maias. Переход через Мондегу описан отдельно на PDF 170. Не переносить семь опор на него.
+- Salete da Ponte. Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995: К разбору. Выписать римские мосты, форум Селлия и признаки вилл.
 
 ### Мощение
 
@@ -1777,7 +2085,7 @@
 - Isabel Anjinho. Fortificação de Coimbra: das origens à modernidade (tese, UC, 3 vols.), 2016: Прочитаны фрагменты в сети. Т. II, гл. 6, с. 259–261, 274–275 и подписи к илл. 19–25 и 32–35. У школы и у книжного магазина разные раскопы. Зафиксирован номер дела магазина и наложение находок на план 1993 г. Т. II, прим. 299. Отдельно проверены размеры рва и его засыпка. С. 1549–1551, перечень источников. Павильон школы S–20823, региональное дело (1996) 06.03/26, I–II.
 - Sónia Filipe. Arqueologia urbana em Coimbra: um testemunho na Reitoria da Universidade, Conimbriga 45, pp. 337-357, 2006: Римский дом под двором университета: мозаика, цистерна, бани; размеры алкасара; колледж Триндаде.
 - Cyrille Aillet. El monasterio de Lorvão y los confines de la Beira (siglos IX-XII), Studia Historica. Historia Medieval 27, 71-95, 2009: Дома семьи Бану Незерон в Коимбре (967), мастер Закария из Кордовы и четыре моста (966-985), мельницы на Forma.
-- Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Файла в проекте нет, читали на сайте журнала до § 79.
+- Manuel Luís Real. A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022: Церковь Санта-Кристина у ворот Алмедина, дарение 926-927 годов, графы Коимбры X века. Читали на сайте журнала до § 79. PDF теперь лежит в portugal/library/research-27/centro/late/; сохранённый файл заново не сверялся.
 - António Rei. Cronologia do Gharb al-Andalus (711-1250), IEM: Строки о Коимбре с 714 по 997 год. Взятие 878 года стоит под 889, без довода.
 - Paulo Manuel Quintas de Almeida Fernandes. Matéria das Astúrias. Ritmos e realizações da expansão asturiano-leonesa no actual centro de Portugal, séculos VIII-X (tese, UC, 10316/32275), 2016: PDF 178 и 190. По ссылкам на Catarino и Filipe 2006 проверены охват раскопок, двухлицевая кладка и условие датировки UE 11.
 - Susana Gómez Martínez (coord.). Al-Ândalus, espaço de mudança. Balanço de 25 anos de história e arqueologia medievais (capa e início do índice), 2006: На PDF 3 у издателя напечатано «cidade da fronteira». В разделе II статья Catarino и Filipe начинается на с. 73, следующая на с. 86. В файле три листа без текста статей.
@@ -1791,12 +2099,32 @@
 - Património Cultural, I.P.. Sítios Arqueológicos. Coimbra, Pavilhão da Escola Almedina e Coimbra Editora (CNS 20823 e 38076): В сети. CNS 20823, OBJECTID 101853, карточка 2373583. Тип Cidade, широкие средневековый и новый периоды. Публичный список вложений пуст. CNS 38076, OBJECTID 111413, карточка 3492946. Тип Torre, периодизация включает исламское и христианское Средневековье. Публичный список вложений пуст.
 - Câmara Municipal de Coimbra, GCH, Berta Duarte. Ficha técnica da obra. Construção do Pavilhão Multifuncional e Balneário Anexo da Escola de Almedina, 2007: PDF 7–9, 12. Фото до и после. Дверные проёмы на обоих этажах пристройки переносили при изменении уровней и включении раскрытых арок. PDF 12–13, заключение Berta Duarte. В низкой части у стены и башни сохранились стены здания и дверной проём. Выход во двор и принадлежность Сеснанду предположены. IX–XVI вв. относятся к группе фаз. PDF 14, верхняя пара фотографий, также обложка PDF 1. Справа видны длинная стенка, поперечные кладки и округлый элемент. Слева ограда с решёткой. На обложке повтор вида сверху.
 - Câmara Municipal de Coimbra, GCH. Subsídios para o levantamento arqueológico da freguesia de S. Bartolomeu, 2013: PDF 21–22, § 4.10.1, прим. 17. После засыпки четырёх ям в исламское время установлены стены жилища, пол из известково-песчаного раствора, очаг и плитное мощение двора. Западная стена башни включает прежнюю конструкцию, южная — силос. PDF 21–22, 53, точка 17. GCH даёт Ferreira Borges 77–81 и Arco 2–8, а CNS 38076 — 71–73. Башня, 4 ямы и срез рва 34 см связывают описания. Границы участка не установлены. PDF 52, первая запись. Указан стенд José Costa Santos и Ana Revez 2006 года в подвале Livraria LeYa. Иллюстрации стенда не получены.
+- Museu Nacional de Arqueologia. Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998: К разбору. Выписать дом, быт, керамику и укрепления. Коимбрские упоминания сверить отдельно.
+- . Montemor-o-Velho: o castelo e a fase muçulmana: К разбору. Выписать вход коленом, башню из табии и римский камень.
+- Marco Penajoia. Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14, 2014: К разбору. Выписать план ограды и места знаков. Чтение надписи оставить предварительным.
+- Casimiro, Ferreira, Silva. O núcleo habitacional do Alfange, Santarém, 2015: К разбору. Выписать табию, известковый пол, очаг и посуду. Сантарен — дальний аналог.
+- Marco Liberato. Santarém entre a Antiguidade Tardia e o período islâmico: a necrópole do Alporão, 2012: К разбору. Выписать край города и положение могильника.
+- Marco Liberato, Helena Santos. Necrópoles de Santarém dos séculos VIII–XIII, 2017: К разбору. Выписать положение кладбищ относительно стены.
+- Luísa Trindade. Banhos públicos nas cidades portuguesas, 2015: К разбору. Выписать, где ставили баню и как подводили воду. Место в Коимбре статья не раскапывает.
+- Santos e outros. Cerâmicas islâmicas do Gharb setentrional, 2020: К разбору. Выписать рис. 3 с керамикой двора Пасу и формы посуды. Глава начинается на PDF 14.
+- CIGA. Arqueologia Medieval 12, 2012: К разбору. Выписать керамику нижней марки, Кондейшу у Де Ман и раскопки Эги.
+- Luísa Trindade. Urbanismo na composição de Portugal (tese), 2009: К разбору. Прочитать исламскую матрицу и дом с двором. Главы XII–XV веков на 1000 год не переносить.
 - **Спросить:** Helena Catarino, Sónia Filipe, Madinat Qulumbriya: arqueologia numa cidade de fronteira; Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology; Helena Catarino, Notas sobre o período islâmico na Marca Inferior (Tagr al-Gharbí) e as escavações na Universidade de Coimbra. In: Muçulmanos e Cristãos entre o Tejo e o Douro, 195-214; Raquel Santos, Testemunhos Arqueológicos. Relatório do Gabinete de Arqueologia, Arte e História, Câmara Municipal de Coimbra; Ana Lima Revez, Nuno Santos, Escola de Almedina, Pátio do Castilho. Plantas e alçados das estruturas arqueológicas para o Gabinete de Arqueologia, Arte e História (descrição do conjunto); José Costa dos Santos, Ana Revez, Intervenção arqueológica no edifício da Coimbra Editora – Centro Histórico de Coimbra. Relatório de progresso (dois relatórios, segundo R. C. da Silva); Dolores Serrano-Niza, работы об андалусской одежде (название уточнить).
+
+### Надписи
+
+- Ficheiro Epigráfico 183. Mosaico com inscrição da villa de São Simão, Penela, 2019: К разбору. Выписать план комнаты и чтение надписи. Текст в Коимбру не переносить.
+- Marco Penajoia. Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14, 2014: К разбору. Выписать план ограды и места знаков. Чтение надписи оставить предварительным.
 
 ### Названия
 
 - José Pinto Loureiro. Toponímia de Coimbra, 2 vols., 1960-1964 (сверить по титулу): По таблицам исправлены верх башни Алмедины и панели под окнами. В выписках по тексту есть устройство башни, размеры участка у Portagem и история Rua Nova da Rainha.
 - A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886: Описание города глазами 1886 года: церкви, колледжи, старые названия. На с. 157–158 (PDF 173–174 архивного скана) описана коимбрская мантилья около 1858–1859 годов.
+
+### Некрополи
+
+- Marco Liberato. Santarém entre a Antiguidade Tardia e o período islâmico: a necrópole do Alporão, 2012: К разбору. Выписать край города и положение могильника.
+- Marco Liberato, Helena Santos. Necrópoles de Santarém dos séculos VIII–XIII, 2017: К разбору. Выписать положение кладбищ относительно стены.
 
 ### Нумизматика
 
@@ -1804,7 +2132,7 @@
 
 ### Обмеры
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - J. M. Bairrão Oleiro. O criptopórtico de Aeminium, 1955–1956: Humanitas VII–VIII, с. 151–160. План и обмеры на PDF 4–5, состояние расчистки на PDF 6–7. Сопоставлены с рис. 1c Carvalho и Silva 2021. Обозначения галерей различаются. Другой скан UC подтверждает 1,05 м на с. 153. Обмеры 1973 года дают 0,90 м. Старая G ведёт на нижний ярус.
 - J. M. Bairrão Oleiro, Jorge de Alarcão. Le cryptoportique d’Aeminium (Portugal), 1973: Les cryptoportiques dans l’architecture romaine, с. 349–369. На с. 351–356 сверены проходы, лестницы, ширина F 3,50 м, пол камер +0,90 м и их размеры по группам. На с. 357 уточнена длина F, на с. 369 проверен план. Читали на Persée, локально сохранены выписки без PDF.
 
@@ -1830,8 +2158,8 @@
 
 ### Одежда
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886: Описание города глазами 1886 года: церкви, колледжи, старые названия. На с. 157–158 (PDF 173–174 архивного скана) описана коимбрская мантилья около 1858–1859 годов.
 - A. Cardoso Borges de Figueiredo. Coimbra antiga e moderna (cópia do Internet Archive), 1886: Ратуша у Санта-Круш на PDF 92, отдельная колокольня Се-Вельи на 142. Размеры фасада университета со стороны Largo do Museu и 29 окон на PDF 311–312. Пагинация совпадает с архивной копией. Выписка о мантилье сделана по архивному скану PDF 173–174.
 - Ana Maria Leitão Bandeira. O Hospital Real de Coimbra: acervo documental de uma instituição assistencial (1504-1772), 2015: На PDF 55 книги поступлений 1704–1755 годов иногда описывают одежду больных: fatos de tricana, mantilha, capote de saragoça.
@@ -1911,7 +2239,7 @@
 
 ### Планы и разрезы
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - J. M. Bairrão Oleiro. O criptopórtico de Aeminium, 1955–1956: Humanitas VII–VIII, с. 151–160. План и обмеры на PDF 4–5, состояние расчистки на PDF 6–7. Сопоставлены с рис. 1c Carvalho и Silva 2021. Обозначения галерей различаются. Другой скан UC подтверждает 1,05 м на с. 153. Обмеры 1973 года дают 0,90 м. Старая G ведёт на нижний ярус.
 - J. M. Bairrão Oleiro, Jorge de Alarcão. Le cryptoportique d’Aeminium (Portugal), 1973: Les cryptoportiques dans l’architecture romaine, с. 349–369. На с. 351–356 сверены проходы, лестницы, ширина F 3,50 м, пол камер +0,90 м и их размеры по группам. На с. 357 уточнена длина F, на с. 369 проверен план. Читали на Persée, локально сохранены выписки без PDF.
 - Duarte Manuel Roque de Freitas. Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. II (Anexos), 2014: На титуле 2014, в каталоге 2015. Для сопоставления стадий расчистки использованы план 1954 года (ил. 390), схема ярусов (ил. 405) и планы по изданию 2009 года (ил. 66–67). На PDF 358 фото головы, приписанной Ливии.
@@ -1930,6 +2258,19 @@
 ### Повреждения
 
 - Teófilo Braga. Historia da Universidade de Coimbra, IV (1801–1872), 1902: Университет при французском вторжении · PDF 308. Типография, склад бумаги и обсерватория перечислены по отдельности. Полезно для проверки дат повреждений. Список потерь имущества не даёт развёртки фасадов. На титуле том IV, 1902.
+
+### Поздняя античность
+
+- Tomás Cordero Ruiz. Egitania y su territorio en la Lusitania tardoantigua, 2018: К разбору. Выписать перемены епископского города IV–VIII веков. План Иданьи не переносить.
+- Cordero Ruiz e outros. Os batistérios de Egitania, Munibe, 2020: К разбору. Выписать форму купелей и opus signinum.
+- Isabel Sánchez Ramos. Arquitectura tardoantiga de Idanha-a-Velha, Pyrenae 51, 2020: К разбору. Выписать позднюю стену, северные ворота и кладку из сполий.
+- Lívia Vaqueira. O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC), 2015: К разбору. Выписать посуду и двор. Округ Серпа — дальний аналог, план не переносить.
+- Jorge Ruivo, Virgílio Hipólito Correia. Conimbriga: vinte e cinco anos de investigação, 2017: К разбору. Выписать переделки домов и позднюю жизнь. План квартала в Коимбру не переносить.
+
+### Порт
+
+- Marco Penajoia. A questão portuária em torno de Montemor-o-Velho, 2012: К разбору. В скане только обложка и предисловия. Искать полный текст.
+- Marco Penajoia. Montemor-o-Velho: enclaves portuários (dissertação de mestrado), 2011: К разбору. В файле нет полевых глав. Искать полный текст диссертации.
 
 ### Порталы
 
@@ -1980,11 +2321,13 @@
 
 ### Раннее средневековье
 
+- José Ruivo, Virgílio Hipólito Correia (eds.). Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana, 2021: С. 131, 142–143, 161, 187. Позднее здание следует линии форума. Закладка двери и вторичное заселение в двух домах относятся к разным фазам.
 - Paulo Manuel Quintas de Almeida Fernandes. Matéria das Astúrias. Ritmos e realizações da expansão asturiano-leonesa no actual centro de Portugal, séculos VIII-X (tese, UC, 10316/32275), 2016: PDF 178 и 190. По ссылкам на Catarino и Filipe 2006 проверены охват раскопок, двухлицевая кладка и условие датировки UE 11.
-- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
 - Paulo Almeida Fernandes. Velhos e novos materiais da expansão asturiana e leonesa no Ocidente peninsular entre os rios Douro e Mondego, 2017: К разбору. Разобрать датировки памятников и перестройки в Лоурозе на PDF 6–7. Отделить региональные аналогии от прямых свидетельств о Коимбре.
 - André Evangelista Marques. La Alta Edad Media cristiana en Portugal (siglos VIII-XI). Fuentes, historiografía y problemas, 2023: К разбору. В разделе Fuentes найти обзор письменных и археологических источников и пробелы в сведениях о севере Португалии. Сохранён текст статьи.
 - Mário de Gouveia. O limiar da tradição no moçarabismo conimbricense. Os “Anais de Lorvão” e a memória monástica do território de fronteira (séc. IX-XII), 2010: К разбору. Найти запись «878 – presúria de Coimbra» и проверить, когда и в каком виде зафиксирована память о взятии города. Сохранён текст статьи.
+- Catarina Tente, Adriaan De Man. Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga, 2016: С. 60–64. Сходные формы в обоих городах, белая роспись сильнее выражена в Коимбре. Новые формы IX–XII веков не переносить в 650 год.
 
 ### Раскопки
 
@@ -1993,6 +2336,12 @@
 ### Расселение
 
 - Marco Liberato. Cerâmica, povoamento e formações sociais entre Tejo e Mondego, nos séculos VI a XIV, 2024: К разбору. Проверить, как керамика помогает датировать поселения между Тежу и Мондегу и где границы этого метода.
+
+### Река
+
+- Marco Penajoia. Elementos para o estudo da ocupação romana na foz do Mondego: К разбору. Выписать печи, керамику и сведения о русле устья.
+- Marco Penajoia. A questão portuária em torno de Montemor-o-Velho, 2012: К разбору. В скане только обложка и предисловия. Искать полный текст.
+- Marco Penajoia. Montemor-o-Velho: enclaves portuários (dissertação de mestrado), 2011: К разбору. В файле нет полевых глав. Искать полный текст диссертации.
 
 ### Река и мосты
 
@@ -2008,7 +2357,11 @@
 
 ### Реконструкции
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
+
+### Религия
+
+- Virgílio Hipólito Correia. Conimbriga: a vida de uma cidade da Lusitânia, 2024: С. 116 и 187. Связь культа Марса с форумом Флавиев предположительна. На амулете возможного местного происхождения изображена Афродита.
 
 ### Рельеф
 
@@ -2030,9 +2383,14 @@
 - Arquivo Histórico Municipal de Coimbra. Artes & Ofícios de Outras Eras, 1997: В сети прочитан устав процессии 1517 года и записи о пекаршах, горшечниках и женских занятиях. В PDF 3, 9, 24. Площадь, лавки, гончары прихода Santa Cruz. Гравюры из разных изданий, фасады не подтверждают.
 - **Спросить:** António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640.
 
+### Ремесло
+
+- Marco Penajoia. Elementos para o estudo da ocupação romana na foz do Mondego: К разбору. Выписать печи, керамику и сведения о русле устья.
+- Rui Silva, Bruno Almeida, Isabel Pereira. Santa Olaia na época romana, 2021: К разбору. Выписать печь, амфоры и римские находки.
+
 ### Реставрация
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
 - J. M. Bairrão Oleiro. Trabalhos em Conimbriga e no criptopórtico de Aeminium, 1959: На с. 122 (PDF 4) зафиксированы расчистка восточной F и частичное восстановление свода. Объясняет, что изменилось между публикациями 1955–1956 и 1973 годов.
 - Duarte Manuel Roque de Freitas. Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. I, 2014: На титуле 2014, в каталоге 2015. С. 393, прим. 1459–1460 (PDF 394) дают сведения о лестницах и архивные шифры DGEMN для работ 1957–1960 годов.
 - Duarte Manuel Roque de Freitas. Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. II (Anexos), 2014: На титуле 2014, в каталоге 2015. Для сопоставления стадий расчистки использованы план 1954 года (ил. 390), схема ярусов (ил. 405) и планы по изданию 2009 года (ил. 66–67). На PDF 358 фото головы, приписанной Ливии.
@@ -2040,11 +2398,18 @@
 ### Римское время
 
 - Isabel Pereira, Teófilo Silva, António Pacheco, Ricardo Costeira da Silva. A Coleção Numismática do Museu Nacional de Machado de Castro, 2021: Сверены избранные записи № 3–12, 57–63, 454–465, 467–491 и 535–536. Для музея монет выписаны инвентарные номера, масса, размеры и страницы с изображениями. Для № 482 отмечен близкий образец № 483.
-- Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva. The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80, 2017: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva. The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80, 2017: Планы, разрезы и фасад форума эпох Августа и Клавдия, размеры двора и галерей. Рис. 18 показывает базилику A и зал B напротив. Его назначение спорно.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
 - Vasco Gil Mantas. População e mobilidade nas cidades romanas de Portugal (I Congresso Histórico Internacional, vol. 2): Число жителей, схема поздней римской стены и улиц (рис. 6).
-- Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года.
+- Virgílio Hipólito Correia. A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013: Планы и размеры обычных римских домов и лавок: по ним построены дома и лавки 100 года. С. 100, 135–136, 246 дают прорези под щиты лавок и следы малых опор во дворе Кантабра.
+- Armando Redentor. Sobre a epigrafia romana de Aeminium, 2016: С. 63–64 и № 15. Предложен зал напротив базилики. Голова вероятной Венеры I века имеет надписи. Алтарь гению базилики значительно позже.
+- Virgílio Hipólito Correia. Conimbriga: a vida de uma cidade da Lusitânia, 2024: С. 116 и 187. Связь культа Марса с форумом Флавиев предположительна. На амулете возможного местного происхождения изображена Афродита.
+- Virgílio Hipólito Correia. The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs, 2017: С. 130 и 149–151. Ранний белый пол терм, скудные остатки I века и избирательное размещение сюжетных сцен в Доме фонтанов.
+- Luís da Silva Fernandes. A presença da mulher na epigrafia do conventus Scallabitanus, 1998–1999: С. 149, прим. 42. Посвящение Аполлону Августу на малом алтаре в Конимбриге, предположительно II век.
+- Museo Nazionale e zona archeologica di Luni. Statua maschile di togato (Luni): Музей предполагает выдвинутую правую руку и свиток в согнутой левой у тогата середины I века. Дальняя аналогия.
+- Musei Vaticani. Augustus from Prima Porta (Braccio Nuovo): Панцирь и жест обращения к войску. Сравнение для позы императора, без местной атрибуции.
+- British Museum. Marble bust of Trajan (1805,0703.93): Римский бюст Траяна 108–117 гг., 75 см. Сравнение со вставной головой из Аеминиума.
 - Octávio Augusto. A Praça de Coimbra e a afirmação da Baixa (2012); A Baixa de Coimbra em finais da Idade Média (2013), 2012-2013: Карта улиц нижнего города по документам XIII-XV веков (с. 136), имена улиц и годы упоминания. В диссертации A Praça de Coimbra, PDF 82, 85, 87–93 и 100–101, сопоставлены развилка Almoxarife, две дороги к мосту и форма Coruche. Аугушту, диссертация, PDF 82, 84. Автор обсуждает соответствие названий у Pintadores. Совпадение на всём протяжении с Almoxarife не доказано. PDF 109 и 175–176. На карте 2 синий путь по Мантасу, красный по Augusto. PDF 93, с. 94. Оценка ширины Calçada не переносится на Francos, автор допускает новую разбивку.
 - Correia, Barraca, Detry, Tereso, Vaz, Oliveira. Trabalhos arqueológicos na casa de Andercus (Conimbriga), RPA 26-27: Угли и семена: какие деревья и посевы росли рядом в 100-500 годах.
 - Jorge de Alarcão. Coimbra: a montagem do cenário urbano, 2008: По с. 40–41 проверена интерпретация арки у Belcouce, по с. 136–137 рассмотрены объединение домов и общий двор. PDF 15, 143, 149–150, 187–188. Сопоставлены двор São Cristóvão, ранняя связь за Santiago и предполагаемый путь гончаров вдоль Руны. На PDF 46 головы Агриппины и Ливии. Аларкан, PDF 149–150. Ранний вариант пути Francos дискуссионен. Местный проход у ворот сам по себе не доказывает непрерывную прямую от моста. PDF 23–24, 97, 187–188, 219. Проверены продольные профили Couraça и Loureiro, гипотеза о смещении узла у Estrela и варианты трассы к Руне.
@@ -2062,9 +2427,47 @@
 - Zeitschriftendatenbank. Biblos (Coimbra). Registo da edição impressa e coleções das bibliotecas, ZDB-ID 127346-2: Веб-каталог печатной серии, ISSN 0870-4112. Год 1992 входит в расписанные подшивки UB Bielefeld и WLB Stuttgart. Наличие текста Мантаса проверять при выдаче.
 - Mariana Pascoal Campos. Baixa crúzia : contribuição para a reabilitação de uma área na Baixa de Coimbra, 2014: PDF 30, прим. 12. Датировка Rua da Louça XII веком заимствована у Аларкана. PDF 107–110 и 219. Сопоставлены схемы Rossa и Mantas, рис. 54–55.
 - Sofia Isabel Carneiro da Cunha. A casa corrente na Baixa de Coimbra. Aproximação a uma estratégia de intervenção, 2012: PDF 22 и 30. Две схемы по разным фотограммам. Проверить происхождение второй через Graveto, 2005.
-- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге.
+- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho. La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018: Середина I века, засыпки форума. Местная и областная посуда: кувшины, миски, горшки, сосуды для хранения. Формы близки Конимбриге. На с. 37 показаны венчики, лощёные полосы и профили горшков.
 - Luís Diogo Fareleira Simão Gomes. O Estudo dos Outros Materiais provenientes do Museu Nacional de Machado de Castro, 2014: В сети прочитан перечень 891 вещи: иглы, веретёна, ключи, пряжки, подковы, ножи. Около 40 % из засыпок, дата каждой вещи требует осторожности. В PDF 25, 28, 129–134. Ориентация храма, лоджия, угол улиц и планы секторов раскопок. Мелкие находки отдельно.
+- Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira. O urbanismo de Bobadela e o seu anfiteatro, 1995: К разбору. Выписать арену, подиум, сток, улицу у форума и дату пожара. Размер арены в Коимбру не переносить.
+- Rui Silva. Bobadela na época romana (dissertação de mestrado), 2014: К разбору. Выписать планы форума, амфитеатра и кварталов из раздела 4.2.
+- João Miguel Cid Brito. O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado), 2021: К разбору. Выписать дороги и типы усадеб округи Бобаделы.
+- Maria Pilar Reis. Las termas y balnea romanos de Lusitania, 2004: К разбору. Выписать карточку гипокауста во дворе Пасу-даш-Эшколаш и бани Конимбриги.
+- Maria Pilar Reis. Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1, 2014: К разбору. Прочитать печ. с. 356–365 об Аеминии и главы о банях Конимбриги. Тома таблиц нет.
+- Helena Frade, José Beleza Moreira. As termas romanas de São Pedro do Sul, 1992: К разбору. Выписать бассейн, ступени и колоннаду. Это лечебная баня у источника, не городские термы Коимбры.
+- Pedro Alarcão. O teatro de Conimbriga: entre a razão e a intuição, 2011: К разбору. В файле только начало главы. Искать полный текст и рисунки.
+- Pedro C. Carvalho. O forum de Igaedis, 2010: К разбору. Выписать подий, портик и дату. План форума Аеминия брать из местных обмеров.
+- S. Lacerda, M. Osório, P. C. Carvalho. O povoamento rural da civitas Igaeditanorum, 2019: К разбору. Выписать, как усадьбы стоят относительно форума и дорог.
+- Ana Matias. O povoamento rural dos Igaeditanorum (dissertação de mestrado), 2017: К разбору. Выписать воду, стену Игаедис и типы сельских мест.
+- Salete da Ponte. Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995: К разбору. Выписать римские мосты, форум Селлия и признаки вилл.
+- Miguel Pessoa. Contributo para o estudo dos mosaicos romanos no território das civitates de Aeminium e de Conimbriga, Portugal, 2005: С. 367, 384–385, 390–391. Девять музейных панелей, вероятно, из Конимбриги. Выделены повторяющиеся мотивы и ограничения по датам.
+- Marco Penajoia. Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10, 2011: К разбору. Выписать черепицу, цоколь колонны и мозаичный пол.
+- Marco Penajoia. Elementos para o estudo da ocupação romana na foz do Mondego: К разбору. Выписать печи, керамику и сведения о русле устья.
+- Rui Silva, Bruno Almeida, Isabel Pereira. Santa Olaia na época romana, 2021: К разбору. Выписать печь, амфоры и римские находки.
+- Fernanda Magalhães. Domus no noroeste peninsular, AAP monografias 13, 2023: К разбору. Выписать способ стройки домов северо-запада. Это дальний аналог, план не переносить.
+- Trinidad Nogales Basarrate (ed.). Ciudad y foro en Lusitania romana, Studia Lusitana 4, 2009: К разбору. В файле только оглавление и глава Энкарнасана. Искать полный том.
+- João Pedro Bernardes. Civitas Collipponensis (tese), 2002: К разбору. Получен только портфель и неполные вложения. Искать полный текст.
+- Helena Frade. A villa de Centum Celas, 2002: К разбору. В скане нет текста раскопок. Искать полный текст с планами.
+- Marco Penajoia. Montemor-o-Velho: enclaves portuários (dissertação de mestrado), 2011: К разбору. В файле нет полевых глав. Искать полный текст диссертации.
+- Miguel Pessoa. A villa romana do Rabaçal (tese de doutoramento), 2011: К разбору. Выписать перистиль, баню, триклиний, кухню и черепицу.
+- Miguel Pessoa. A villa romana do Rabaçal (dissertação de mestrado), 2000: К разбору. В скане нет тела глав. Для планов читать диссертацию 2011 года.
+- Vicente, Mendes, Simões. A villa romana de São Simão, Penela, 2019: К разбору. Выписать кладку, обмазку, пол и состав комнат.
+- Ficheiro Epigráfico 183. Mosaico com inscrição da villa de São Simão, Penela, 2019: К разбору. Выписать план комнаты и чтение надписи. Текст в Коимбру не переносить.
+- Rodrigo Pereira. Os mosaicos da villa de Santiago da Guarda, 2017: К разбору. Выписать состав комнат, частную баню и тип пола.
+- Rodrigo Pereira. O sítio do Carvalhal, Santiago da Guarda, 2019: К разбору. Выписать галерею, бассейн и связь с хозяйством.
+- Sílvia Cravo. O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado), 2010: К разбору. Выписать дороги и рамку вилл Рабасал, Сан-Симан и Сантьягу-да-Гуарда.
+- Kremer. Os mosaicos geométricos da villa de Cardílio, 2008: К разбору. Выписать модуль и цвета. Торреш-Новаш — дальний аналог, узор не переносить.
+- Antunes. Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC), 2013: К разбору. Выписать римский слой и ранний монастырь. Поздние главы к срезу 1000 года не относить без проверки.
+- Museu Nacional de Arqueologia. Lusitânia Romana. Origem de dois povos, 2016: С. 270–271, № 143–144. Ливия и Веспасиан из Коимбры описаны как вставные головы. Видны покрывало и следы переработки портрета.
+- Virgílio Hipólito Correia. Vivir y morir en Lusitania, 2015: К разбору. Выписать состав жителей и роль форума. Цифры Конимбриги не переносить.
+- Jorge Ruivo, Virgílio Hipólito Correia. Conimbriga: vinte e cinco anos de investigação, 2017: К разбору. Выписать переделки домов и позднюю жизнь. План квартала в Коимбру не переносить.
+- Trinidad Nogales Basarrate (ed.). Lusitania romana: pasado y presente de la investigación, IX Mesa, 2017: К разбору. В файле только начало тома. Глава о Конимбриге лежит отдельным файлом.
+- Museu Nacional de Arqueologia. Portugal Romano. A Exploração dos Recursos Naturais, 1997: К разбору. Выписать воду, мельницу Конимбриги, стол и промыслы.
 - **Спросить:** Vasco Gil Mantas, Notas sobre a estrutura urbana de Aeminium, Biblos 68; Carvalho, Silva, Lacerda, Работа об Аэминиуме (название уточнить); Pedro C. Carvalho, O Forum de Aeminium; Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology; Helena Catarino, Sónia Filipe, A «História tal qual se faz» no Pátio da Universidade de Coimbra: apresentação sumária dos vestígios de época romana, 49-63; Vasco de Souza, Corpus Signorum Imperii Romani. Portugal: Coimbra; Luís Jorge Rodrigues Gonçalves, каталог скульптуры музея Машаду де Каштру, 2007 (название уточнить); Pedro José Garcia do Nascimento Graveto, A Zona Histórica de Coimbra enquanto património: permanências e transformações (FAUP).
+
+### Романская архитектура
+
+- Maria Leonor Botelho e Joana Lencart. Coimbra (Almedina): Sé Velha, Enciclopédia do Românico em Portugal, 2023: К разбору. Сверить описание портала и клуатра.
 
 ### Руины
 
@@ -2103,9 +2506,20 @@
 - Mariana Castro Barreira. A vida e a morte das comunidades laicas e eclesiásticas da paróquia medieval de São Bartolomeu de Coimbra. Uma abordagem a partir do Timelink, 2023: На PDF 54 и 70 перечислены ориентиры прихода и виды угодий позади жилых домов. PDF 66–67 и 180. Схема владений у São Bartolomeu даёт соседство выходов к улице и ко двору без размеров. Баррейра, PDF 65–66. Упоминание platea в 1199 году помогает проверить соседство улицы и церковной площади. Точная глубина двора не следует из текста.
 - Maria Amélia Álvaro de Campos. La parroquia de São Bartolomeu de Coímbra en la Edad Media, 2021: PDF 7, 9, 11, 13. Разные варианты названий у моста и пути к церковному двору. PDF 13, с. 613 и прим. 62. Уточнено направление Francos между Portagem и Almedina. Проверить документ 114 о новой Calçada от 4 декабря 1392 года.
 
+### Санта-Олая
+
+- Museu Nacional de Arqueologia. De Ulisses a Viriato. O primeiro milénio a.C., 1996: К разбору. Выписать главу Изабел Перейры о Санта-Олае, печ. с. 60.
+
 ### Север Португалии
 
 - André Evangelista Marques. La Alta Edad Media cristiana en Portugal (siglos VIII-XI). Fuentes, historiografía y problemas, 2023: К разбору. В разделе Fuentes найти обзор письменных и археологических источников и пробелы в сведениях о севере Португалии. Сохранён текст статьи.
+
+### Сельское поселение
+
+- João Miguel Cid Brito. O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado), 2021: К разбору. Выписать дороги и типы усадеб округи Бобаделы.
+- S. Lacerda, M. Osório, P. C. Carvalho. O povoamento rural da civitas Igaeditanorum, 2019: К разбору. Выписать, как усадьбы стоят относительно форума и дорог.
+- Ana Matias. O povoamento rural dos Igaeditanorum (dissertação de mestrado), 2017: К разбору. Выписать воду, стену Игаедис и типы сельских мест.
+- João Pedro Bernardes. Civitas Collipponensis (tese), 2002: К разбору. Получен только портфель и неполные вложения. Искать полный текст.
 
 ### Сигиллата
 
@@ -2121,8 +2535,13 @@
 
 ### Скульптура
 
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015: Рис. 27–29 (PDF 32–34) дают план, разрез 1968 года и ход расчистки. Сверены фото лестницы и проёмов на рис. 32 и 206. Рис. 210, 214, 215 и 217 показывают реконструкцию. По рис. 215 проверены размеры камеры № 4. На PDF 172–175 римские портреты, тога и драпированные фрагменты. Рис. 189 и приложение 3.2 уточняют жесты и номера фрагментов.
+- Armando Redentor. Sobre a epigrafia romana de Aeminium, 2016: С. 63–64 и № 15. Предложен зал напротив базилики. Голова вероятной Венеры I века имеет надписи. Алтарь гению базилики значительно позже.
+- Luís da Silva Fernandes. A presença da mulher na epigrafia do conventus Scallabitanus, 1998–1999: С. 149, прим. 42. Посвящение Аполлону Августу на малом алтаре в Конимбриге, предположительно II век.
+- Museo Nazionale e zona archeologica di Luni. Statua maschile di togato (Luni): Музей предполагает выдвинутую правую руку и свиток в согнутой левой у тогата середины I века. Дальняя аналогия.
+- Musei Vaticani. Augustus from Prima Porta (Braccio Nuovo): Панцирь и жест обращения к войску. Сравнение для позы императора, без местной атрибуции.
+- British Museum. Marble bust of Trajan (1805,0703.93): Римский бюст Траяна 108–117 гг., 75 см. Сравнение со вставной головой из Аеминиума.
 - Maria de Lurdes Craveiro. O Mosteiro de Santa Cruz de Coimbra, 2011: С. 56–57 (PDF 30). Ниша XVIII века, Богоматерь с голубем, внизу Тритон раскрывает пасть одного дельфина. Отдельная дата группы не указана.
 - Augusto Mendes Simões de Castro. Guia histórico do viajante em Coimbra, 1867: Здания, прогулки и деревья перед 1873 годом. Rua da Sofia и дорога к станции · PDF 37. Улица выделяется шириной, длиной и регулярностью. Упомянуты жилые переделки колледжей, магазины, кафе, бильярдные и путь к станции. Выше указано начало газового освещения улиц в 1856 году.
 - Jorge de Alarcão. Coimbra: a montagem do cenário urbano, 2008: По с. 40–41 проверена интерпретация арки у Belcouce, по с. 136–137 рассмотрены объединение домов и общий двор. PDF 15, 143, 149–150, 187–188. Сопоставлены двор São Cristóvão, ранняя связь за Santiago и предполагаемый путь гончаров вдоль Руны. На PDF 46 головы Агриппины и Ливии. Аларкан, PDF 149–150. Ранний вариант пути Francos дискуссионен. Местный проход у ворот сам по себе не доказывает непрерывную прямую от моста. PDF 23–24, 97, 187–188, 219. Проверены продольные профили Couraça и Loureiro, гипотеза о смещении узла у Estrela и варианты трассы к Руне.
@@ -2130,6 +2549,7 @@
 - Bigaglia. Pulpito di Santa Cruz di Coimbra, 1898: Санта-Круш, кафедра · PDF 9. Разбор резьбы и спор об авторстве кафедры внутри церкви. Для уличного портала и ограды эти детали неприменимы.
 - Vergílio Correia. Monumentos e esculturas (séculos III–XVI), 1919: Се и коллекция Museu Machado de Castro · PDF 74. Фасад Се упомянут для сравнения с другим храмом. В разделе о музее описана готическая скульптура. Не брать чужое окно или музейные фигуры за документ фасада Коимбры.
 - Manuel Luís Real, Paulo Almeida Fernandes. A Construção e as Artes ao tempo de D. Sesnando. Parte 2: Coimbra e Montemor no século XI, 2021: На PDF 9 бюст из Сан-Жуан-де-Алмедина разобран как возможный портрет светского сановника в алжубе.
+- Museu Nacional de Arqueologia. Lusitânia Romana. Origem de dois povos, 2016: С. 270–271, № 143–144. Ливия и Веспасиан из Коимбры описаны как вставные головы. Видны покрывало и следы переработки портрета.
 - **Спросить:** Vasco de Souza, Corpus Signorum Imperii Romani. Portugal: Coimbra; Luís Jorge Rodrigues Gonçalves, каталог скульптуры музея Машаду де Каштру, 2007 (название уточнить).
 
 ### Сравнительный материал
@@ -2169,6 +2589,10 @@
 
 - António de Vasconcellos. Real Capella da Universidade, 1908: Капелла Сан-Мигел со двора · PDF 100. К парному порталу ведут четыре ступени, по сторонам два больших окна. На выступе трансепта окно меньше, у алтаря выше. На крыше фигура Михаила обращена во двор, дальше крест. Южная башенка частично скрыта пристройками библиотеки.
 
+### Театр
+
+- Pedro Alarcão. O teatro de Conimbriga: entre a razão e a intuição, 2011: К разбору. В файле только начало главы. Искать полный текст и рисунки.
+
 ### Тежу и Мондегу
 
 - Marco Liberato. Cerâmica, povoamento e formações sociais entre Tejo e Mondego, nos séculos VI a XIV, 2024: К разбору. Проверить, как керамика помогает датировать поселения между Тежу и Мондегу и где границы этого метода.
@@ -2191,13 +2615,17 @@
 - Своих источников по теме пока нет.
 - **Спросить:** Catarina Tente; Andreia Arezes, работы об украшениях V–VIII веков на западе Пиренейского полуострова (названия уточнить).
 
+### Укрепления
+
+- António Nogueira Gonçalves. Colaboração em publicações periódicas, vols. I–II, 2019: К разбору. Выписать статьи о стенах, воротах и исчезнувших домах.
+
 ### Улицы
 
 - Exposição, Edifício Chiado. O Postal Ilustrado — Contributo para a Imagem de Coimbra, 1986: Фотографии репродукций и описи в docs/architecture/cards/README.md. Для сверки фасадов, площадей, берегов Мондегу и университетского двора. Номера выставки отличаются от издательских.
 - José Pinto Loureiro. Toponímia de Coimbra, 2 vols., 1960-1964 (сверить по титулу): По таблицам исправлены верх башни Алмедины и панели под окнами. В выписках по тексту есть устройство башни, размеры участка у Portagem и история Rua Nova da Rainha.
 - Jorge de Alarcão. Coimbra e a sua região no tempo de D. Sesnando, Portvgalia 42, 2021: Главный источник для 1000 и 1185 годов: линия стены, ворота, алкасар, приходские церкви, улицы, нижний город (рис. 2, 4, 5).
 - Jorge de Alarcão. Coimbra: o ressurgimento da cidade em 1537, 2022: Город около 1537 года: старый монастырь Св. Анны, дома, колледжи, разбор гравюры Хуфнагеля, рисунки Ж. Л. Мадейры.
-- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007.
+- Ricardo Costeira da Silva. O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015: Раскопы и чертежи форума (рис. 207–222 во втором томе), водостоки вдоль римских улиц. С. 41–50 объясняют смену букв, доступы и переделки. С. 320 даёт трактовку западной G как опоры портика. На PDF 301–303 разобраны императорские портреты и названы Souza 1990 и Gonçalves 2007. С. 296–303 дают масштаб, варианты размещения, возможную Венеру у фонтана и руки с благовониями.
 - Luísa Trindade. A Casa Corrente em Coimbra: dos finais da Idade Média aos inícios da Época Moderna, 2002: Размер участков, этажность, материалы, выступы над улицей. Прочитаны главы, а не вся книга: у нас скан без текста.
 - Lília Basílio, Miguel Almeida. Baixinha de Coimbra (Arqueología de la Arquitectura 7), 2010: Археология домов нижнего города: кладка, перестройки, этажи.
 - Octávio Augusto. A Praça de Coimbra e a afirmação da Baixa (2012); A Baixa de Coimbra em finais da Idade Média (2013), 2012-2013: Карта улиц нижнего города по документам XIII-XV веков (с. 136), имена улиц и годы упоминания. В диссертации A Praça de Coimbra, PDF 82, 85, 87–93 и 100–101, сопоставлены развилка Almoxarife, две дороги к мосту и форма Coruche. Аугушту, диссертация, PDF 82, 84. Автор обсуждает соответствие названий у Pintadores. Совпадение на всём протяжении с Almoxarife не доказано. PDF 109 и 175–176. На карте 2 синий путь по Мантасу, красный по Augusto. PDF 93, с. 94. Оценка ширины Calçada не переносится на Francos, автор допускает новую разбивку.
@@ -2257,6 +2685,10 @@
 - LeYa. Lista de livrarias LeYa com venda de manuais escolares — 2012, 2012: С. 1, список LeYa 2012. Для магазина указан адрес Ferreira Borges 77–79. Границы подвала из этого не следуют.
 - José António Bandeirinha. A Project with Many Dates. Fernando Távora, Santa Cruz and Sansão Square in Coimbra, 2022: PDF 3–4. Веер подходов к Santa Cruz и подсыпки не задают средневековой кромки Sansão.
 - Mário Gonçalves Fernandes. Morfogénese e intenções, planos e projetos de atravessamento da Baixa de Coimbra: outros contributos de um geógrafo, 2017: PDF 8. Расширение Coruche описано как процесс 1857–1866 годов в связи с трассой королевской дороги.
+- Augusto Soares de Azevedo Barbosa de Pinho Leal. Portugal antigo e moderno, vol. II, 1874: К разбору. Выписать статью о Коимбре и сверить список ворот.
+- Esteves Pereira e Guilherme Rodrigues. Portugal: diccionario historico, vol. II, 1906: К разбору. Найти статьи Coimbra и Condeixa.
+- António Nogueira Gonçalves. Colaboração em publicações periódicas, vols. I–II, 2019: К разбору. Выписать статьи о стенах, воротах и исчезнувших домах.
+- Luísa Trindade. Urbanismo na composição de Portugal (tese), 2009: К разбору. Прочитать исламскую матрицу и дом с двором. Главы XII–XV веков на 1000 год не переносить.
 - **Спросить:** Jorge de Alarcão, Coimbra no século XVII; vários autores, Monumentos 25 (номер о Коимбре); Vasco Gil Mantas, Notas sobre a estrutura urbana de Aeminium, Biblos 68; José Pinto Loureiro, Coimbra no Passado (1964); Coimbra no século XIX, Arquivo Coimbrão 23 (1967); Relatório sobre o Mosteiro de Santa Cruz, Arquivo Coimbrão 15 (1958); Câmara Municipal de Coimbra, Arqueologia: sondagens no Largo da Sé Velha; J. M. O. Lemos, Fontes e Chafarizes de Coimbra; Yann Loic Macedo Araújo, A Quinta de Santa Cruz: contributo para o estudo da sua história contemporânea; , Planta do bairro das olarias, Coimbra, 1810-1820.
 
 ### Университет
@@ -2313,6 +2745,10 @@
 
 - Fr. António de Santa Clara. Relaçam do acto solemne no Real Convento de S. Crux de Coimbra, 1721: Санта-Круш, места участников · PDF 246–248. Упомянутые решётки относятся к главной капелле и средокрестию. Для ограды перед порталом на Praça 8 de Maio эти страницы не подходят.
 
+### Церкви
+
+- Cordero Ruiz e outros. Os batistérios de Egitania, Munibe, 2020: К разбору. Выписать форму купелей и opus signinum.
+
 ### Чертежи
 
 - Pedro Manuel Pereira da Silva Tavares. O claustro do Mosteiro de Santa Clara-a-Nova de Coimbra e o seu contexto histórico, simbólico e arquitetónico, 2023: Санта-Клара-а-Нова, двор клуатра · PDF 228. Слева внизу фрагмент фасада аркады и плана с масштабом. Справа историческая аналогия. Выше геометрическая схема двора. Титул PDF 1 однозначно указывает Nova. Для средневековой Velha эти размеры не годятся.
@@ -2339,7 +2775,7 @@
 
 ### IX–XII века
 
-- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки.
+- Adriaan De Man, Catarina Tente (coords.). Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014: Costeira da Silva, PDF 81–82. Выделены четыре зоны находок IX–XI веков на участке форума и вокруг него. Ramos и др., PDF 71, 73–74. Две фазы у São Miguel, разделены старые и новые раскопки. С. 81–85, рис. 4 дают форму и две датировки светильника из Beco das Condeixeiras.
 - Mário de Gouveia. O limiar da tradição no moçarabismo conimbricense. Os “Anais de Lorvão” e a memória monástica do território de fronteira (séc. IX-XII), 2010: К разбору. Найти запись «878 – presúria de Coimbra» и проверить, когда и в каком виде зафиксирована память о взятии города. Сохранён текст статьи.
 
 ### VI–XIV века
