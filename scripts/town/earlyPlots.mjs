@@ -1,7 +1,7 @@
-// The two sequences meet in 1185. Resolve its references from both 1500 and 1000 first.
+// The two sequences meet in 1500. Its later reference and the 1185 plots must both be ready.
 export const bakeOrder = years => [
-  ...years.filter(y => y.year > 1185).reverse(),
-  ...years.filter(y => y.year <= 1185),
+  ...years.filter(y => y.year > 1500).reverse(),
+  ...years.filter(y => y.year <= 1500),
 ];
 
 // Working correspondences between short stretches of two reconstructed street networks.
@@ -96,5 +96,20 @@ export function* kingdomPlots(previous, streets) {
     if (ring && ring.length !== 4) continue;
     const before = ways.find(s => frontageGap(h, s) <= 3 && frontageGap(h, next.get(kingdomStreet(s.id))) <= 3);
     if (before) yield { was: h, before, street: next.get(kingdomStreet(before.id)) };
+  }
+}
+
+// Phase suffixes differ, e.g. rua-do-loureiro-900 and rua-do-loureiro-1400.
+// Keep branch names. Do not equate parallel roads just because they are nearby.
+export const medievalRoute = id => id.replace(/-\d{3,4}(?=$|-)/, '');
+export function* candidates1500(previous, streets) {
+  const way = s => !['square', 'bridge'].includes(s.kind);
+  const routes = previous.streets.filter(way).flatMap(before => streets
+    .filter(s => way(s) && medievalRoute(s.id) === medievalRoute(before.id))
+    .map(street => ({ before, street })));
+  for (const was of previous.houses) {
+    if (!['house', 'court', 'shop', 'tower'].includes(was.kind)) continue;
+    const pair = routes.find(({ before, street }) => frontageGap(was, before) <= 3 && frontageGap(was, street) <= 3);
+    if (pair) yield { was, ...pair };
   }
 }

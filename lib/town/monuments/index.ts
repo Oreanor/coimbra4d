@@ -1,6 +1,7 @@
 import type { Builder } from '../build.ts';
 import { HONOUR_KINDS } from '../aqueduct.ts';
 import { ALMA_KINDS } from './alma.ts';
+import { ASTORIA_KINDS } from './astoria.ts';
 import { BISSAYA_KINDS } from './bissayaBarreto.ts';
 import { GARDEN } from './botanicGarden.ts';
 import { CASA } from './casaMedieval.ts';
@@ -27,6 +28,7 @@ import { LOIOS_KINDS } from './loios.ts';
 import { MEDIEVAL } from './medieval.ts';
 import { CASTLE } from './medievalCastle.ts';
 import { MODERN } from './modern.ts';
+import { OLD_LETTERS } from './oldLetters.ts';
 import { OLIVAIS_KINDS } from './olivais.ts';
 import { POOLS_KINDS } from './pools.ts';
 import { PLAN_1934 } from './plan1934.ts';
@@ -35,6 +37,7 @@ import { ribelaHouse } from './ribela.ts';
 import { ACADEMIC_KINDS } from './instalacoesAcademicas.ts';
 import { RIVER_FRONT_KINDS } from './riverFront.ts';
 import { ROMAN } from './roman.ts';
+import { ROMAN_HOUSES } from './romanHouses.ts';
 import { SHOWS } from './romanShows.ts';
 import { SANTANA_KINDS } from './santaAnaFountain.ts';
 import { AVENIDA_KINDS } from './teatroAvenida.ts';
@@ -55,8 +58,9 @@ import { STADIUM_KINDS } from './stadiumCity.ts';
 import { camoesColumn } from './camoes.ts';
 import { aguiar } from './aguiar.ts';
 import { celasCross } from './celasCross.ts';
+import { joaoPauloII } from './joaoPauloII.ts';
 import { greatWarMemorial } from './memorials.ts';
 import { terraced } from './terraced.ts';
 
 /** Every kind of building there is. Each family's file gives its own; here they only come together. */
-export const MONUMENTS: Record<string, Builder> = { ...ROMAN, ...EARLY, ...LATE, ...SHOWS, ...AGOSTINHO_KINDS, ...SANTANA_KINDS, ...AVENIDA_KINDS, ...FONTE_NOVA_KINDS, ...ESPERANCA_KINDS, ...LAGRIMAS_PALACE, ...LAGRIMAS_OLD, ...LAGRIMAS_SPRING, ...LURDES_KINDS, ...MEDIEVAL, ...CASTLE, ...MODERN, ...CASA, ...PORCOS, ...PLAN_1934, ...GARDEN, ...SEMINARY_GROUNDS, ...TIAGO_KINDS, ...BARTOLOMEU_KINDS, ...BENTO_KINDS, ...LOGGIA, ...SEREIA_KINDS, ribelaHouse, ...ACADEMIC_KINDS, ...HILL_KINDS, hospitalReal, hospitalRear, marketObelisk, marketSpout, ...FOUNTAIN_KINDS, ...JERONIMO_KINDS, ...ARCH_KINDS, artesCollege, estrelaCollege, ...CRUZ_PARISH, ...SOFIA, ...LEFT_BANK, ...COURACA, ...LOUREIRO, ...ALMA_KINDS, ...POOLS_KINDS, ...STADIUM_KINDS, ...EAST_KINDS, ...OLIVAIS_KINDS, ...BISSAYA_KINDS, ...HONOUR_KINDS, ...ESTRELA_KINDS, ...RIVER_FRONT_KINDS, ...LOIOS_KINDS, ...NOVO_KINDS, ...INQUISITION_KINDS, greatWarMemorial, camoesColumn, aguiar, celasCross, terraced };
+export const MONUMENTS: Record<string, Builder> = { ...ROMAN, ...ROMAN_HOUSES, ...EARLY, ...LATE, ...SHOWS, ...AGOSTINHO_KINDS, ...SANTANA_KINDS, ...AVENIDA_KINDS, ...OLD_LETTERS, ...FONTE_NOVA_KINDS, ...ESPERANCA_KINDS, ...ASTORIA_KINDS, ...LAGRIMAS_PALACE, ...LAGRIMAS_OLD, ...LAGRIMAS_SPRING, ...LURDES_KINDS, ...MEDIEVAL, ...CASTLE, ...MODERN, ...CASA, ...PORCOS, ...PLAN_1934, ...GARDEN, ...SEMINARY_GROUNDS, ...TIAGO_KINDS, ...BARTOLOMEU_KINDS, ...BENTO_KINDS, ...LOGGIA, ...SEREIA_KINDS, ribelaHouse, ...ACADEMIC_KINDS, ...HILL_KINDS, hospitalReal, hospitalRear, marketObelisk, marketSpout, ...FOUNTAIN_KINDS, ...JERONIMO_KINDS, ...ARCH_KINDS, artesCollege, estrelaCollege, ...CRUZ_PARISH, ...SOFIA, ...LEFT_BANK, ...COURACA, ...LOUREIRO, ...ALMA_KINDS, ...POOLS_KINDS, ...STADIUM_KINDS, ...EAST_KINDS, ...OLIVAIS_KINDS, ...BISSAYA_KINDS, ...HONOUR_KINDS, ...ESTRELA_KINDS, ...RIVER_FRONT_KINDS, ...LOIOS_KINDS, ...NOVO_KINDS, ...INQUISITION_KINDS, greatWarMemorial, camoesColumn, aguiar, celasCross, joaoPauloII, terraced };

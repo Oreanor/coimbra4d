@@ -111,6 +111,29 @@ for x in items:
         x[3]+=' • PDF по названию '+v['pdf_matches']
         if x[8]=='2026' and not objects[x[9]]['to']:x[8]='…'
     if x[0]=='PDF' and x[2].startswith(R):x[4]+=' поступления'
+# Include individually tagged images and saved pages from subsequent deliveries.
+# Existing atlas rows (including PDF entries) keep their source metadata.
+for b in read(D/'coimbra-timeline/literature/books.json'):
+    entry=byfile.get(b.get('file'))
+    if entry and entry[0]=='PDF' and entry[1].endswith('.pdf'):
+        entry[1]=b['t']
+        entry[3]=' · '.join([b['a'],b['y'],entry[3]])
+for tag in rows('tags-hand.tsv'):
+    path=tag['path']
+    if path in byfile or not re.search(r'/research-\d+/',path) or path not in files:continue
+    picture=Path(path).suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif')
+    if not picture and not path.endswith('.txt'):continue
+    info={}
+    if not picture:
+        with (D/path).open(encoding='utf-8-sig',errors='replace') as f:
+            for line in f:
+                if not line.strip() or ': ' not in line:break
+                key,value=line.strip().split(': ',1)
+                info[key]=value
+    title=info.get('TITLE') or (tag['why'] if picture else Path(path).stem)
+    desc=' · '.join(info[key] for key in ('ADDRESS','NAMES') if key in info)
+    items.append(['Фото' if picture else 'Текст', title, path, desc, tag['objects'],
+                  info.get('URL',''),path if picture else '','','','',0])
 data=plates+items+reg
 (H/'data.js').write_text('window.atlas='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n','utf8')
 print(len(plates),'selected,',len(reg),'CMC,',len(data),'total',flush=True)

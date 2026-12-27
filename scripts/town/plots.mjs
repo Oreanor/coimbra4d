@@ -12,7 +12,7 @@ import { doorOf } from '../../lib/town/houses.ts';
 import { deckOf } from '../../lib/town/ways.ts';
 import { ROUND } from '../../lib/reach.ts';
 import { drawnGround } from './ground.mjs';
-import { frontageGap, halvesOf, inheritedPlots, kingdomPlots, overlapsPlot } from './earlyPlots.mjs';
+import { candidates1500, frontageGap, halvesOf, inheritedPlots, kingdomPlots, overlapsPlot } from './earlyPlots.mjs';
 import { footOf } from './widths.mjs';
 import { area, inside, middle, readBlocks } from './outlines.mjs';
 import { seenOutlines, storeysSeen, streetKey, todayOutlines } from './seen.mjs';
@@ -254,6 +254,25 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   }
   const areaOf = (r) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
   /** An outline cut off along the wall of each named building that it runs into; null: too little of it is left, or it is no plain plan any more. */
+  // Survey edges refer to the uncut outline. Trimming a different corner
+  // can change every following index. Keep the surviving directed segment,
+  // even if one of its endpoints is new. Never assign its index to a cut face.
+  function surveyedEdge(ring, cut, index) {
+    const p=ring[index], q=ring[(index+1)%ring.length];
+    if (!p || !q) return undefined;
+    const dx=q[0]-p[0], dz=q[1]-p[1], len=Math.hypot(dx,dz);
+    if(!len) return undefined;
+    const along=([x,z])=>((x-p[0])*dx+(z-p[1])*dz)/len;
+    const across=([x,z])=>Math.abs((x-p[0])*dz-(z-p[1])*dx)/len;
+    let found, longest=0;
+    for(const [i,a] of cut.entries()){
+      const b=cut[(i+1)%cut.length];
+      if(across(a)>1e-5 || across(b)>1e-5) continue;
+      const overlap=Math.min(len,along(b))-Math.max(0,along(a));
+      if(overlap>longest){found=i;longest=overlap;}
+    }
+    return found;
+  }
   function trimmed(ring) {
     let left = ring;
     for (const m of monuments) {
@@ -279,15 +298,16 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   // ---- today's outlines, where the old town still stands ----
   const taken = quarters.map(() => 0), countBy = (list) => { const all = quarters.map(() => 0); for (const h of list) { const a = h.turn * Math.PI / 180, q = quarterOf(h.at[0] - Math.sin(a) * h.d / 2, h.at[1] + Math.cos(a) * h.d / 2); if (q >= 0) all[q]++; } return all; };
   // ---- houses pulled down that a plan of their time has, on their own outlines (data/gone-houses.json; the first side is the front); `yard`: ground it shows open ----
-  for (const { from, to, floors, kind, outline, yard } of now.gone ?? []) {
+  for (const { from, to, floors, kind, outline, yard, front } of now.gone ?? []) {
     if (year < from || year >= to) continue;
     if (yard) { grid.each(outline, (k) => { if (what[k] === FREE) what[k] = FAR; }); continue; }
     const [a, b] = outline, w = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / w, nz = (b[0] - a[0]) / w, d = Math.max(...outline.map((p) => (a[0] - p[0]) * nx + (a[1] - p[1]) * nz)), q = quarterOf(...middle(outline));
     // (a storey was put on many a house in the 18th century)
-    const h = { at: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)], turn: round(degrees(nx, nz), 10), w: round(w), d: round(d), floor: 0, foot: 0, floors: year < 1700 ? Math.max(2, floors - 1) : floors, seed: seedAt(...middle(outline), 7), kind, outline };
+    const h = { at: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)], turn: round(degrees(nx, nz), 10), w: round(w), d: round(d), floor: 0, foot: 0, floors: year < 1700 ? Math.max(2, floors - 1) : floors, seed: seedAt(...middle(outline), 7), kind, outline, ...(front && { front }) };
     settle(h, outline, h.floors); mark(outline); houses.push(h); if (q >= 0) taken[q]++;
   }
   for (let o of outlines) {
+    if (year === 2026 && o.cleared) continue;
     const q = year < 1873 ? quarterOf(...o.m) : quarterOf(...o.m, 400), out = beyond(o.m), quarter = quarters[q] ?? (out || year >= 1873 ? COUNTRY : null); // (from 1873 also what stands between the quarters and the end of the round town: a plan or the map has it there)
     if (!quarter || (o.size > 6000 && !out)) continue;
     // before 1873: a younger house stands on a plot of the old town, if the plan has it built over (but not in the outline of one that is surely later than that plan: it had another shape)
@@ -303,7 +323,15 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // from 1873 the outline of a house that stands is surer than the strip kept free round a building, or a street's line and width
     let cells = 0; const on = new Array(10).fill(0), sure = year >= 1873 && o.built <= year, count = () => { cells = 0; on.fill(0); grid.each(o.ring, (k) => { cells++; on[what[k]]++; }); if (sure && on[BUILDING]) { const least = inNamed(o.ring); on[FREE] += on[BUILDING] - least; on[BUILDING] = least; } }; count();
     // it ends at the wall of a named building it runs into by a little
-    if (on[BUILDING] > cells * 0.015 && on[BUILDING] <= cells * 0.25) { const less = trimmed(o.ring); if (less) { o = { ...o, ring: less }; count(); } }
+    if (on[BUILDING] > cells * 0.015 && on[BUILDING] <= cells * 0.25) {
+      const less = trimmed(o.ring);
+      if (less) {
+        const edge = year>=2026 && o.front?.from===2026 && o.edge!=null
+          ? surveyedEdge(o.ring,less,o.edge) : o.edge;
+        o = { ...o, ring: less, edge };
+        count();
+      }
+    }
     const named = on[BUILDING] + on[WATER], wall = on[WALL];
     // (in later times houses did stand on the old wall; while it was a wall they kept clear of it)
     if (!cells || named > cells * 0.25 || cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4) || wall > cells * (year < 1873 ? 0 : 0.25)) continue;
@@ -316,14 +344,18 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
       const r = o.ring[(i + 1) % o.ring.length], l = Math.hypot(r[0] - p[0], r[1] - p[1]), nx = -(r[1] - p[1]) / l, nz = (r[0] - p[0]) / l, x = (p[0] + r[0]) / 2, z = (p[1] + r[1]) / 2; if (l < 2) return;
       let score = Math.min(l, 14) * 0.25, street = false; for (const [k, d] of [0.6, 1.5, 2.5, 4, 6].entries()) { const c = grid.at(x + nx * d, z + nz * d); if (onStreet(c)) { score += 12 - k * 2; street = true; break; } if (c === HOUSE || c === BUILDING) { score -= 3; break; } }
       if (looks(x, z, nx, nz)) { score += 20; street = true; }
+      // A long return can also look across its lane towards the named square.
+      // Prefer the wall on that square itself for an observed present-day front.
+      if (year === 2026 && o.front && o.edge == null && its.some(s => s.kind === 'square' && inside(s.line, x + nx * 0.6, z + nz * 0.6))) score += 12;
       if (i === o.edge) { score += 60; street = true; }
       if (score > best) { best = score; first = i; lane = street; }
     });
     if (year < 1873 && !lane && !out) continue; // what stands in a yard today says nothing of then
     const ring = [...o.ring.slice(first), ...o.ring.slice(0, first)].map((p) => [...p]), [a, b] = ring, l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
-    // Keep the surveyed footprint. Otherwise filling a strip of pavement can
-    // shift a facade and its gates when the chosen street or its width changes.
-    if (lane && o.front?.from !== 2026) {
+    // Keep both generations of surveyed fronts on their measured outlines
+    // today. Pushing just the older records into the pavement opens spurious
+    // side windows where two party walls should meet. Leave earlier years alone.
+    if (lane && !(year === 2026 && o.front) && o.front?.from !== 2026) {
       const gap = (t) => { const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; for (let g = 0; g <= 3; g += 0.25) { const c = grid.at(x + nx * (g + 0.1), z + nz * (g + 0.1)); if (onStreet(c)) return g; if (c !== FREE) return 0; } return 0; }, g = Math.min(gap(0.1), gap(0.5), gap(0.9));
       if (g > 0) for (const p of [a, b]) { p[0] += nx * g; p[1] += nz * g; }
     }
@@ -380,13 +412,21 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     houses.push(h);
   }
   // the plots that were made up for the later year; where the town was built less closely then (`keep`), some of them were gardens still, and stay free of houses
+  const assumedGardens = [];
   for (const was of later) {
     if (known.has(was.seed) || (was.built && was.built > year)) continue;
     const ring = ringOf(was), m = middle(ring), q = quarterOf(...m), quarter = quarters[q]; if (!quarter || !quarter.built) continue;
     // The town's register of 1532 has fronts of 3.85 m in the middle: the broader ones of later years stand on two or three of the old narrow plots.
     const parts = year < 1560 && quarter.kind === 'town' && ring.length === 4 ? Math.max(1, Math.round(was.w / (quarter.plot[0] * 1.08))) : 1, along = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     const farm = quarter.kind === 'farms', size = Math.abs(area(ring)) / parts; if ((farm && was.kind !== 'farm') || size > quarter.plot[0] * quarter.plot[1] * 3.2 || !stillFree(was, ring) || !facing(was, farm ? 12 : 5)) continue;
-    if (throwOf(was.seed, 63) > (keep?.[q] ?? 1)) { grid.each(ring, (k) => { if (what[k] === FREE) what[k] = FAR; }); continue; }
+    if (throwOf(was.seed, 63) > (keep?.[q] ?? 1)) {
+      grid.each(ring, k => {
+        if (what[k] !== FREE) return;
+        if (year === 1500) assumedGardens.push(k);
+        what[k] = FAR;
+      });
+      continue;
+    }
     for (let j = 0; j < parts; j++) {
       const own = parts < 2 ? ring : [along(ring[0], ring[1], j / parts), along(ring[0], ring[1], (j + 1) / parts), along(ring[3], ring[2], (j + 1) / parts), along(ring[3], ring[2], j / parts)], front = parts < 2 ? was.at : along(own[0], own[1], 0.5).map((v) => round(v));
       const it = parts < 2 ? was : { ...was, at: front, w: round(was.w / parts), seed: j ? seedAt(...own[0], 71) : was.seed, ...(was.outline ? { outline: own.map((v) => v.map((c) => round(c))) } : {}) };
@@ -499,6 +539,53 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
       i = k;
       if (farm || (loose && r(9) > 0.45)) { const share = Math.max(0.06, quarter.built); i += Math.round(w * (1 - share) / share * (farm ? 1 : 1.8) * mix(0.5, 1.5, r(10)) / STEP); last = -1; }
     }
+  }
+
+  // In 1500 the later evidence has priority. Recover only free ground that has a
+  // frontage on the same street in 1185. Test both halves before accepting either.
+  if (year === 1500 && now.previous?.year === 1185 && ((fill && keep) || !after)) {
+    const seeds = new Set(houses.map(h => h.seed)), used = houses.map(footOf);
+    const prior = new Map(now.reference1500.houses.map(h => [h.seed, h]));
+    // A documented open yard is never available. The density pass also sets
+    // aside hypothetical gardens on later lots. Only a previously recorded
+    // 1185–1500 match may reclaim these, after the new proposals are settled.
+    const options = [...candidates1500(now.previous, streets)];
+    for (const recovering of [false, true]) {
+      if (recovering) for (const k of assumedGardens) if (what[k] === FAR) what[k] = FREE;
+      for (const { was, street, before } of options) {
+        if (prior.has(was.seed) !== recovering) continue;
+        if (seeds.has(was.seed)) continue;
+        const original = footOf(was), q = quarterOf(...middle(original)), quarter = quarters[q];
+        if (!quarter?.built || quarter.kind === 'farms' || !stillFree(was, original, 0) || !clearFront(was)) continue;
+        if (used.some(r => overlapsPlot(r, original))) continue;
+        const restore = prior.get(was.seed);
+        if (restore && (restore.w !== was.w || restore.d !== was.d)) continue;
+        if (!restore && original.length !== 4) continue;
+        const split = !restore && quarter.kind === 'town' && was.w >= 2 * quarter.plot[0];
+        const parts = split ? halvesOf(original) : [original], proposed = [];
+        for (const [j, ring] of parts.entries()) {
+          const [p, r, u, v] = ring, at = split ? p.map((c, i) => round((c + r[i]) / 2)) : was.at;
+          const w = split ? round(Math.hypot(p[0] - r[0], p[1] - r[1])) : was.w;
+          if (w < NARROW || Math.hypot(u[0] - v[0], u[1] - v[1]) < NARROW || quarterOf(...middle(ring)) !== q) break;
+          const seed = split ? seedAt(...at, 1501 + j) : was.seed;
+          const floors = Math.max(was.floors, restore?.floors ?? quarter.floors[0]);
+          const h = { at, turn: was.turn, w, d: was.d, seed, floors, kind: split ? 'house' : was.kind,
+            plot1185: { seed: was.seed, street: before.id, part: split ? j + 1 : 0, ...(restore ? { restored: true } : {}) },
+            ...(split ? { outline: ring } : was.outline ? { outline: was.outline } : {}) };
+          if (seeds.has(seed) || frontageGap(h, street) > 3 || !clearFront(h) || !settle(h, ring, 3)) break;
+          if (Math.abs(h.floor - was.floor) > 1.5 || h.floor - h.foot > 4) break;
+          proposed.push(h);
+        }
+        if (proposed.length !== parts.length) continue;
+        for (const [i, h] of proposed.entries()) {
+          mark(parts[i]);
+          seeds.add(h.seed);
+          used.push(parts[i]);
+          houses.push(h);
+        }
+      }
+    }
+    for (const k of assumedGardens) if (what[k] === FREE) what[k] = FAR;
   }
 
   /** The grid as a house there sees it: what is only kept free round a named building, or before a church, is open ground; the building itself is not. */

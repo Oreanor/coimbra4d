@@ -18,7 +18,7 @@ WORK=CMC/'neighbours'
 RADIUS=120.
 
 
-def sources(records,houses,atlas,cloud):
+def sources(records,houses,atlas,cloud,include_sheds=False):
     library=[]
     for r in records:
         seed=r['seed']
@@ -31,7 +31,7 @@ def sources(records,houses,atlas,cloud):
         poly,photo,pts,_=prepare(r,cloud,atlas)
         height,face=levels(model,pts[:,:2])
         for i,c in enumerate(model['caps']):
-            wide=bool(c.get('gable'))
+            wide=bool(c.get('gable') or (include_sheds and c.get('dormer')))
             if c.get('inferred') or not (wide or c.get('chimney')):
                 continue
             ring=np.array(c['ring'])-r['ring'][0]
@@ -44,13 +44,17 @@ def sources(records,houses,atlas,cloud):
             lip=mid@c['plane'][:2]+c['plane'][2]
             rise=c.get('gable',0)
             err=pts[:,2]-lip-rise*np.maximum(0,1-abs(u)/half[0])
+            if wide and not rise:
+                err-=(pts[:,:2]-mid)@c['plane'][:2]
             mask=((abs(u)<half[0]+.10)&(abs(v)<half[1]+.10)&(pts[:,2]-height>.32)&
                   (face==k[0])&(abs(err)<.30))
             if mask.sum()<(4 if wide else 2) or np.median(abs(err[mask]))>.19:
                 continue
             if np.ptp(pts[mask,:2],axis=0).max()<(.75 if wide else .26):
                 continue
-            library.append(dict(id=seed,index=i,wide=wide,axes=axes,location=mid+r['ring'][0],
+            shed_pitch=float(axes[1]@c['plane'][:2]) if wide and not rise else 0
+            library.append(dict(id=seed,index=i,wide=wide,tiled=bool(c.get('tiled')),shed_pitch=shed_pitch,
+                axes=axes,location=mid+r['ring'][0],
                 half=half,pitch=np.linalg.norm(plane[:2]),rise=rise,clearance=lip-base[0],
                 support=int(mask.sum()),photo=photo,mid=mid))
     return library
@@ -235,7 +239,7 @@ def evidence(model,poly,photo,pts,detections,library):
         clearance=src['clearance']*hit['scale']
         if wide:
             clearance+=(pitch-src['pitch'])*d
-        pred=base+clearance+src['rise']*hit['scale']*np.maximum(0,1-abs(u)/w)
+        pred=base+clearance+src['rise']*hit['scale']*np.maximum(0,1-abs(u)/w)+src.get('shed_pitch',0)*v
         shift=pts[:,2]-pred
         good=region&(dz>.30)&(abs(shift)<(.67 if wide else .86))
         low=inside&(abs(dz)<.21)
@@ -263,6 +267,11 @@ def project(model,poly,ring,pts,hit,src):
     scale=hit['scale']
     w,d=src['half']*scale
     rise=src['rise']*scale
+    # Carry the shed's uphill gradient into the target frame. The main
+    # roof must still climb faster than the cover of the dormer.
+    tilt=src.get('shed_pitch',0)
+    if tilt and tilt>=pitch-.025:
+        return
     mid=np.array(hit['xy'])@axes.T
     z,faces=levels(model,pts[:,:2])
     uv=pts[:,:2]@axes.T
@@ -272,9 +281,9 @@ def project(model,poly,ring,pts,hit,src):
     if wide:
         clearance+=(pitch-src['pitch'])*d
     prior=plane[2]+pitch*mid[1]+clearance
-    def profile(u):
-        return rise*np.maximum(0,1-abs(u)/w)
-    offsets=pts[:,2]-prior-profile(u)
+    def profile(u,v):
+        return rise*np.maximum(0,1-abs(u)/w)+tilt*v
+    offsets=pts[:,2]-prior-profile(u,v)
     good=(abs(u)<w+.14)&(abs(v)<d+.14)&(dz>.32)&(faces==k)&(abs(offsets)<(.65 if wide else .87))
     # Refine the measured translation by at most 12 cm. Never chase
     # another bright patch or move a building to meet the source.
@@ -282,16 +291,16 @@ def project(model,poly,ring,pts,hit,src):
         correction=np.clip(np.median(uv[good],axis=0)-mid,-.12,.12)
         mid+=correction*np.array([1.,.5 if wide else 1.])
         u,v=(uv-mid).T
-    votes=pts[good,2]-profile(u[good])
+    votes=pts[good,2]-profile(u[good],v[good])
     lip=prior
     if len(votes):
         lip+=np.clip(np.median(votes)-prior,-.66,.66)*min(.98,.65+len(votes)*.1)
     if wide:
-        lip=max(lip,plane[2]+pitch*(mid[1]+d*.35)+.205)
+        lip=max(lip,plane[2]+pitch*(mid[1]+d*.35)+.205-tilt*d*.35)
     front=mid[1]-d
     back=mid[1]+d
     if wide:
-        back=min(back,(lip-.205-plane[2])/pitch)
+        back=min(back,(lip-.205-plane[2]-tilt*mid[1])/(pitch-tilt))
     boundary=poly.buffer(-.19)
     # Only small trims to the source outline are allowed. Prefer to
     # shorten the downhill overhang where an irregular wall clips it.
@@ -314,6 +323,7 @@ def project(model,poly,ring,pts,hit,src):
     corners,w,front,shift=fitted
     u-=shift
     base,owner=levels(model,corners)
+    base-=tilt*(corners@axes[1]-mid[1])
     if (owner!=k).any() or lip-max(base)<.19 or lip-min(base)>3.15:
         return
     if wide and (back-front<.98 or lip-max(base[[0,3]])<.83 or w<.54):
@@ -321,15 +331,22 @@ def project(model,poly,ring,pts,hit,src):
     if not wide and (lip-max(base)<.37 or min(w,d)<.18):
         return
     near=(abs(u)<w+.09)&(uv[:,1]>front-.09)&(uv[:,1]<back+.09)&(faces==k)
-    hits=int((near&(dz>.3)&(abs(pts[:,2]-lip-profile(u))<.32)).sum())
+    hits=int((near&(dz>.3)&(abs(pts[:,2]-lip-profile(u,v))<.32)).sum())
     margin=.18 if wide else .13
     inner=(abs(u)<w-margin)&(uv[:,1]>front+margin)&(uv[:,1]<back-margin)
     bad=int((inner&((abs(dz)<.21)|(dz>3.5))).sum())
     if bad>hits//3 or (hits==0 and good.any()):
         return
     cap=dict(ring=(corners+ring[0]).round(3).tolist(),plane=[0,0,round(float(lip),4)])
+    if tilt:
+        gradient=(tilt*axes[1]).round(5)
+        cap['plane']=[*gradient.tolist(),round(float(lip-gradient@(mid@axes)),4)]
     if wide:
-        cap.update(dormer=True,gable=round(float(rise),4),tiled=True)
+        cap.update(dormer=True)
+        if rise:
+            cap['gable']=round(float(rise),4)
+        if rise or src.get('tiled'):
+            cap['tiled']=True
     else:
         cap.update(chimney=True)
     if hits<2:
@@ -398,17 +415,21 @@ def detect(r,model,poly,photo,pts,detections,library):
                    metres=round(float(np.linalg.norm(src['location']-ring[0]-hit['xy'])),2))
 
 
-def propose(records,houses,atlas,cloud):
-    library=sources(records,houses,atlas,cloud)
-    cache=read(WORK/'matches.json.gz')
-    if cache['library']!=[[s['id'],s['index']] for s in library]:
+def propose(records,houses,atlas,cloud,*,work=WORK,library=None,skip=(),exclude_refs=()):
+    if library is None:
+        library=sources(records,houses,atlas,cloud)
+    cache=read(work/'matches.json.gz')
+    ids=cache.get('library')
+    if ids is None:
+        ids=[[f['seed'],f['index']] for f in cache['catalogue']['features']]
+    if ids!=[[s['id'],s['index']] for s in library]:
         raise ValueError('Refresh source matches')
     found=[]
     for r in records:
         seed=r['seed']
         h=houses.get(seed,{})
-        hits=cache['matches'].get(str(seed))
-        if not hits or not r['editable'] or not h.get('lidar') or h.get('front') or h.get('courts'):
+        hits=[m for m in cache['matches'].get(str(seed),[]) if m['ref'] not in exclude_refs]
+        if seed in skip or not hits or not r['editable'] or not h.get('lidar') or h.get('front') or h.get('courts'):
             continue
         if h['outline']!=r['ring']:
             raise ValueError('Stale outline '+str(seed))
@@ -422,9 +443,13 @@ def propose(records,houses,atlas,cloud):
         test[:,:2]+=r['ring'][0]
         found.append(dict(seed=seed,ring=h['outline'],prior=h['lidar'],model=model,
                           shift=r['shift'],items=details,test=test.round(4).tolist()))
-        print(seed,' '.join(('g' if d['cap'].get('gable') else 'c')+str(d['hits'])+'/'+str(d['score']) for d in details))
-    print(len(found),Counter(('g' if d['cap'].get('gable') else 'c',min(2,d['hits'])) for f in found for d in f['items']))
-    save(WORK/'proposals.json.gz',found)
+        def label(d):
+            cap=d['cap']
+            kind='c' if cap.get('chimney') else 'g' if cap.get('gable') else 's'
+            return kind+str(d['hits'])+'/'+str(d['score'])
+        print(seed,' '.join(map(label,details)))
+    print(len(found),Counter(('dormer' if d['cap'].get('dormer') else 'stack',min(2,d['hits'])) for f in found for d in f['items']))
+    save(work/'proposals.json.gz',found)
 
 
 def inputs(path):

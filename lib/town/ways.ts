@@ -11,7 +11,8 @@ import type { Detail } from './build.ts';
 import type { Ground, P, Street } from './city.ts';
 import { archHole, chance, clamp, mix, pathOf, pierced, railing, reveal, voussoirs, type Path } from './walls.ts';
 import { junctionsOf } from './junctions.ts';
-import { RANK, courseOf, roomOf, eased, liftOf, pavingOf, seedOf, type Paving, type Pattern } from './paving.ts';
+import { streetGrade } from './streetGrade.ts';
+import { pavingRank, courseOf, roomOf, eased, liftOf, pavingOf, seedOf, type Paving, type Pattern } from './paving.ts';
 import { waterIn } from './years.ts';
 
 export { pavingOf };
@@ -36,6 +37,7 @@ function stripsOf(p: Paving, width: number, detail: Detail): Strip[] {
   } else if (p.rims && detail < 2) { add(-w, -w + 0.32, 0.15, 'stoneOld'); add(-w + 0.32, w - 0.32, 0, detail ? p.way : p.slabs!, detail ? 3.2 : 1.1); add(w - 0.32, w, 0.15, 'stoneOld'); }
   else if (p.slabs && detail === 0) add(-w, w, 0, p.slabs, 1.1);
   else if (p.middle && detail < 2) { const e = w * p.worn!; add(-w, -e, 0, p.way); add(-e, e, 0, p.middle); add(e, w, 0, p.way); }
+  else if (p.way === 'busAsphalt') add(-w, w, 0, p.way, detail === 2 || w < 3 ? w : w/2);
   else add(-w, w, 0, p.way, detail === 2 ? 8 : 3.2);
   return out;
 }
@@ -67,7 +69,10 @@ function ribbon(kit: MeshKit, path: Path, strips: readonly Strip[], a: number, b
   }
   let gone = low.map((r, i) => r.map((_, j) => { if (!under) return false; const c = [bed[i][j], bed[i + 1][j], bed[i + 1][j + 1], bed[i][j + 1]]; return c.every((q) => under(q.x, q.z)) && under((c[0].x + c[2].x) / 2, (c[0].z + c[2].z) / 2); }));
   // where it goes in under a greater way it dives, so that no corner of it comes up through the other's paving
-  if (under) for (const r of bed) for (const p of r) if (under(p.x, p.z)) p.y -= 0.16;
+  // The transit surface continues in the junction. Only recess its overlap
+  // a few centimetres or the ground shows through the last partial quad.
+  const dip = strips[0].m === 'busAsphalt' ? 0.025 : 0.16;
+  if (under) for (const r of bed) for (const p of r) if (under(p.x, p.z)) p.y -= dip;
   if (fit) {
     // where the land is flat one length does for several
     if (strips.every((s) => typeof s.m === 'string')) {
@@ -96,7 +101,7 @@ function ribbon(kit: MeshKit, path: Path, strips: readonly Strip[], a: number, b
   return (s: number, u: number): number | null => {
     const i = ss.findIndex((e, n) => n + 1 < ss.length && s >= e && s <= ss[n + 1]), j = strips.findIndex((e) => u >= e.u0 && u <= e.u1); if (i < 0 || j < 0 || gone[i][j]) return null;
     const a = (s - ss[i]) / (ss[i + 1] - ss[i]), c = (u - strips[j].u0) / (strips[j].u1 - strips[j].u0), [p, q, r, t] = [bed[i][j].y, bed[i + 1][j].y, bed[i + 1][j + 1].y, bed[i][j + 1].y];
-    return Math.max(p + a * (q - p) + c * (r - q), p + c * (t - p) + a * (r - t)) + (low[i][j] ? 0 : strips[j].h);
+    return (a >= c ? p + a * (q - p) + c * (r - q) : p + c * (t - p) + a * (r - t)) + (low[i][j] ? 0 : strips[j].h);
   };
 }
 
@@ -110,21 +115,44 @@ function meeting(way: Street, others: readonly Street[], ground: Ground, year: n
   const box = (s: Street, by: number) => { let b = BOXES.get(s); if (!b) BOXES.set(s, b = [Math.min(...s.line.map((p) => p[0])), Math.min(...s.line.map((p) => p[1])), Math.max(...s.line.map((p) => p[0])), Math.max(...s.line.map((p) => p[1]))]); return [b[0] - by, b[1] - by, b[2] + by, b[3] + by]; }, me = box(way, way.width);
   const near = others.filter((o) => o.id !== way.id && o.line.length > 1).map((o) => ({ o, box: box(o, o.kind === 'square' ? 0.5 : o.width / 2) })).filter(({ box: b }) => b[0] < me[2] && b[2] > me[0] && b[1] < me[3] && b[3] > me[1])
     .map(({ o, box }) => ({ o, box, square: o.kind === 'square', path: o.kind === 'square' ? pathOf(o.line, true) : courseOf(o), half: o.width / 2 - (pavingOf(o, year).side ?? 0) }));
-  const at = ({ box: b }: (typeof near)[number], x: number, z: number, by: number) => x > b[0] - by && x < b[2] + by && z > b[1] - by && z < b[3] + by, rank = (o: Street) => RANK[o.kind] * 100 + o.width;
-  const greater = near.filter(({ o }) => o.kind !== 'bridge' && o.kind !== 'steps' && (rank(o) > rank(way) || (rank(o) === rank(way) && o.id > way.id)));
+  const at = ({ box: b }: (typeof near)[number], x: number, z: number, by: number) => x > b[0] - by && x < b[2] + by && z > b[1] - by && z < b[3] + by, rank = pavingRank;
+  const bus = way.id.startsWith('metrobus-');
+  const greater = near.filter(({ o }) => o.kind !== 'bridge' && o.kind !== 'steps' && (rank(o) > rank(way) || (!bus && rank(o) === rank(way) && o.id > way.id)));
   // a bridge goes on over the land as a causeway: the street under it is not there
   const over = others.filter((o) => o.kind === 'bridge').map((o) => ({ o, b: box(o, 260) })).filter(({ b }) => b[0] < me[2] && b[2] > me[0] && b[1] < me[3] && b[3] > me[1]).map(({ o }) => spanned(o, ground, others));
   // (but what runs across under a deck on piers, high enough to go through, is)
   const mine = way.kind === 'square' ? null : courseOf(way), across = (b: Span, s: number, x: number, z: number) => { if (!mine) return true; const p = b.path.spot(s), q = mine.spot(mine.nearest([x, z]).s); return Math.abs(p.tx * q.tx + p.tz * q.tz) < 0.88 * Math.hypot(p.tx, p.tz) * Math.hypot(q.tx, q.tz); };
   const bridged = (x: number, z: number) => over.some((b) => { const { s, away } = b.path.nearest([x, z]); if (away >= b.half(s) + 0.6) return false; const up = b.deck(s) - ground(x, z); return up > 0.12 && !(up > 2.6 && b.way.from >= 1950 && (up > 4.5 && isViaduct(b.way.id) || across(b, s, x, z))); });
   const holds = (n: (typeof near)[number], x: number, z: number, by: number) => at(n, x, z, by) && (n.square ? inside([x, z], n.o.line) : n.path.nearest([x, z]).away < n.half + by), loose = new Map(near.map((n) => [n, bare(pavingOf(n.o, year))]));
+  // From afar, the separate ribbons take the place of the junction net.
+  // Lay a reserved lane on the grade of the carriageway it shares.
+  const roads = bus ? near.filter(n => pavingOf(n.o,year).way === 'asphalt') : [];
+  const grades = new Map<Street, ReturnType<typeof streetGrade>>();
+  function sharedGrade(x: number, z: number) {
+    let high = ground(x,z);
+    for (const n of roads) {
+      if (!at(n,x,z,1)) continue;
+      const { s, away } = n.path.nearest([x,z]);
+      if (away > n.o.width/2+1) continue;
+      let grade = grades.get(n.o);
+      if (!grade) grades.set(n.o, grade = streetGrade(n.o,ground,n.half));
+      const p = n.path.spot(s);
+      // The far ribbon includes the uphill pavement. Follow the same
+      // crossfall out to that edge, including the cut into the slope.
+      const shoulder = Math.max(0, Math.min(away,n.o.width/2) - n.half);
+      // Allow for interpolation between the coarse 11 m asphalt sections,
+      // using the same clearance as the far ribbon's terrain fit.
+      high = Math.max(high, grade(s,(x-p.x)*p.nx+(z-p.z)*p.nz) + shoulder*0.14 + liftOf(n.o,2)*0.6);
+    }
+    return high;
+  }
   return {
     /** the ground here is another way's bare earth or gravel: how high that lies over the land; null: it is paved, or no way at all */
     soft: (x: number, z: number, by = 0) => { let up: number | null = null; for (const n of near) if (holds(n, x, z, by)) { if (!loose.get(n)) return null; up = Math.max(up ?? 0, liftOf(n.o, 0)); } return up; },
     /** a paved way lies here */
     hard: (x: number, z: number, by = 0) => near.some((n) => !loose.get(n) && holds(n, x, z, by)),
     on: (x: number, z: number, by = 0) => near.some((n) => at(n, x, z, by) && (n.square ? inside([x, z], n.o.line) : n.path.nearest([x, z]).away < n.half + by)),
-    bridged,
+    bridged, sharedGrade,
     under: (x: number, z: number) => bridged(x, z) || greater.some((n) => { if (!at(n, x, z, 0)) return false; const { s, away } = n.path.nearest([x, z]); return n.square ? inside([x, z], n.o.line) && away > 0.25 : away < n.o.width / 2 - 0.25 && s > 0.01 && s < n.path.length - 0.01; }),
   };
 }
@@ -152,17 +180,31 @@ function frayed(kit: MeshKit, path: Path, k: 1 | -1, p: Paving, half: number, be
 }
 /** A street on the land; by the river it is banked up out of the water. */
 function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number, others?: readonly Street[]) {
-  const p = pavingOf(way, year), up = liftOf(way, detail), dry = waterIn(year) + 0.4, bed: Ground = (x, z) => Math.max(ground(x, z) + up, dry), path = courseOf(way), strips = stripsOf(p, way.width, detail), room = p.side ? null : roomOf(way), { on, under: below, bridged, soft, hard } = others ? meeting(way, others, ground, year) : { on: undefined, under: undefined, bridged: undefined, soft: undefined, hard: undefined }, seed = seedOf(way.id);
+  const p = pavingOf(way, year), up = liftOf(way, detail), dry = waterIn(year) + 0.4, bed: Ground = (x, z) => Math.max(ground(x, z) + up, dry), path = courseOf(way), strips = stripsOf(p, way.width, detail), room = p.side ? null : roomOf(way), { on, under: below, bridged, soft, hard, sharedGrade } = others ? meeting(way, others, ground, year) : { on: undefined, under: undefined, bridged: undefined, soft: undefined, hard: undefined, sharedGrade: undefined }, seed = seedOf(way.id);
   // where it meets others they are all laid as one (junctions.ts), and it is a ribbon only between those places
+  const bus = p.way === 'busAsphalt';
   const meets = others && p.side && detail < 2 ? junctionsOf(others, ground, detail, year) : null, shared = meets?.parts(way) ?? [], alone: [number, number][] = []; let from = 0;
   for (const [a, b] of shared) { if (a > from + 0.05) alone.push([from, a]); from = b; } if (from < path.length - 0.05) alone.push([from, path.length]);
   meets?.draw(kit, way, bridged!);
   // a lane without pavements of its own ends where it comes to such a place: its mouth is laid there with the rest
   const net = others && !p.side && detail < 2 ? junctionsOf(others, ground, detail, year) : null, under = net ? (x: number, z: number) => below!(x, z) || net.covers(x, z) : below;
   // a pavement at the foot of a steep bank goes no steeper than one can walk: the bank comes down over it
-  const kerb = way.width / 2 - (p.side ?? 0), lie = (s: number, x: number, z: number) => { if (!p.side) return bed(x, z); const c = path.spot(s), d = Math.hypot(x - c.x, z - c.z); return d < kerb + 0.3 ? bed(x, z) : Math.min(bed(x, z), bed(c.x + (x - c.x) * kerb / d, c.z + (z - c.z) * kerb / d) + (d - kerb) * 0.3); };
+  const kerb = way.width / 2 - (p.side ?? 0);
+  const grade = year === 2026 && p.way === 'asphalt' ? streetGrade(way, ground, kerb) : null;
+  const lie = (s: number, x: number, z: number) => {
+    if (bus && detail === 2 && sharedGrade) return Math.max(dry, sharedGrade(x,z) + up + 0.1);
+    if (!p.side && !grade) return bed(x, z);
+    const c = path.spot(s), dx = x - c.x, dz = z - c.z, d = Math.hypot(dx, dz);
+    if (grade) {
+      const h = grade(s, dx * c.nx + dz * c.nz) + up;
+      // Allow the uphill pavement to meet its bank without rolling the whole lane onto it.
+      return Math.max(dry, h, Math.min(bed(x, z) - 0.04, h + Math.max(0, d - kerb) * 0.14));
+    }
+    return d < kerb + 0.3 ? bed(x, z) : Math.min(bed(x, z), bed(c.x + dx * kerb / d, c.z + dz * kerb / d) + (d - kerb) * 0.3);
+  };
   const laid: ReturnType<typeof ribbon>[] = [];
-  for (const [a, b] of alone) laid.push(ribbon(kit, path, strips, a, b, p.slabs && detail === 0 ? 1.35 : [2.5, 5, 11][detail], lie, [0.8, 0.9, 1][detail], seed, { on, under, fit: up * 0.6, room }));
+  const step = p.slabs && detail === 0 ? 1.35 : (bus ? [1.5,3,5] : [2.5,5,11])[detail];
+  for (const [a, b] of alone) laid.push(ribbon(kit, path, strips, a, b, step, lie, grade ? 5 : [0.8, 0.9, 1][detail], seed, { on, under, fit: up * 0.6, room }));
   // round ends, so that no corner is left open where ways meet
   if (!path.loop) for (const s of [0, path.length]) {
     const line = path.spot(s), here = room?.(s) ?? { mid: 0, share: 1 }, e = { ...line, x: line.x + line.nx * here.mid, z: line.z + line.nz * here.mid }, k = s ? 1 : -1, r = (way.width / 2 - (p.side ?? 0)) * here.share, n = [8, 5, 3][detail];
@@ -170,7 +212,7 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
     if (on && !on(e.x, e.z, way.width / 2 + 1) || shared.some(([a, b]) => s >= a && s <= b)) continue;
     const rim = Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * i / n, u = Math.cos(a) * r, d = Math.sin(a) * r * k, x = e.x + e.nx * u + e.tx * d, z = e.z + e.nz * u + e.tz * d; return v3(x, bed(x, z) - 0.004, z); }), middle = v3(e.x, bed(e.x, e.z) - 0.004, e.z);
     if (under && (under(e.x, e.z) || rim.every((q) => under(q.x, q.z)))) continue; // (its end lies in a greater way: nothing of it stands out beyond)
-    if (net) for (const q of [middle, ...rim]) if (under!(q.x, q.z)) q.y -= 0.16; // (as a ribbon does)
+    if (net) for (const q of [middle, ...rim]) if (under!(q.x, q.z)) q.y -= bus ? 0.025 : 0.16;
     kit.material = p.way;
     for (let i = 0; i < n; i++) kit.tri(middle, rim[i], rim[i + 1], UP);
   }
@@ -203,7 +245,22 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
   }
   if (p.lines && detail < 2) {
     kit.material = 'white';
-    for (let s = 3; s + 4 < path.length; s += 7) { const m = path.spot(s + 1.5); if (on?.(m.x, m.z) || shared.some(([a, b]) => s + 3 > a && s < b)) continue; const q = [[s, -0.06], [s + 3, -0.06], [s + 3, 0.06], [s, 0.06]].map(([a, u]) => { const e = path.spot(a), x = e.x + e.nx * u, z = e.z + e.nz * u; return v3(x, bed(x, z) + 0.012 * (detail + 1), z); }); kit.quad(q[0], q[1], q[2], q[3], UP); }
+    const paint = (s: number, u: number) => {
+      const e = path.spot(s), x = e.x + e.nx * u, z = e.z + e.nz * u;
+      for (const piece of laid) {
+        const y = piece(s, u);
+        if (y != null) return v3(x, y + 0.016 * (detail + 1), z);
+      }
+      return null;
+    };
+    for (let s = 3; s + 4 < path.length; s += 7) {
+      const m = path.spot(s + 1.5);
+      if (on?.(m.x, m.z) || shared.some(([a, b]) => s + 3 > a && s < b)) continue;
+      for (let a = s; a < s + 3; a++) {
+        const l = paint(a, -0.06), r = paint(a, 0.06), p = paint(a + 1, -0.06), q = paint(a + 1, 0.06);
+        if (l && r && p && q) kit.quad(l, p, q, r, UP);
+      }
+    }
   }
 }
 
@@ -261,7 +318,8 @@ const cutBy = (ring: P[], axis: 0 | 1, at: number, keep: 1 | -1): P[] => ring.fl
 function square(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number) {
   const ring = pathOf(way.line, true).points.slice(0, -1);
   if (ring.length < 3) return;
-  const c = [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c), up = ([x, z]: P) => v3(x, bed(x, z), z), flat = ring.map((p) => new THREE.Vector2(...p));
+  const republica = way.id === 'praca-da-republica-hoje';
+  const c = republica && detail < 2 ? 2 : [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c), up = ([x, z]: P) => v3(x, bed(x, z), z), flat = ring.map((p) => new THREE.Vector2(...p));
   kit.material = pavingOf(way, year).way;
   for (const face of THREE.ShapeUtils.triangulateShape(flat, [])) {
     const t = face.map((i) => ring[i]), [x0, x1] = [Math.min(...t.map((p) => p[0])), Math.max(...t.map((p) => p[0]))];
@@ -273,6 +331,24 @@ function square(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
     }
   }
   const edge = pathOf(ring, true), turn = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? -1 : 1, ss = edge.cuts(0, edge.length, c);
+  if (republica && detail < 2) {
+    // The continuous eight-loop calçada inlay. CMC 2021, before the works.
+    const N = detail ? 192 : 384, a = 12.35, b = 5.4, angle = Math.PI / 8 + 0.07;
+    const pair = (i: number) => {
+      const t = i * 2 * Math.PI / N, u = angle + t, v = angle - 7*t;
+      const x = 511.5 + a*Math.cos(u) + b*Math.cos(v), z = -46.8 + a*Math.sin(u) + b*Math.sin(v);
+      const dx = -a*Math.sin(u) + 7*b*Math.sin(v), dz = a*Math.cos(u) - 7*b*Math.cos(v);
+      const half = 0.5 / Math.hypot(dx, dz);
+      return [-half, half].map(k => v3(x-k*dz, bed(x-k*dz,z+k*dx)+0.025, z+k*dx));
+    };
+    kit.material = 'settsDark';
+    let [l,r] = pair(0);
+    for (let i=1; i<=N; i++) {
+      const [p,q] = pair(i);
+      kit.quad(l,p,q,r,UP);
+      l = p; r = q;
+    }
+  }
   kit.material = 'stone';
   for (let i = 0; i + 1 < ss.length; i++) { const [p, q, m] = [edge.spot(ss[i]), edge.spot(ss[i + 1]), edge.spot((ss[i] + ss[i + 1]) / 2)], [a, b] = [up([p.x, p.z]), up([q.x, q.z])]; kit.quad(v3(a.x, a.y - 0.6, a.z), v3(b.x, b.y - 0.6, b.z), b, a, v3(m.nx * turn, 0, m.nz * turn)); }
 }
@@ -636,4 +712,15 @@ export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Deta
     else steps(kit, way, ground, detail, year, others);
   }
   else { street(kit, way, ground, detail, year, others); if (isRailway(way.id)) rails(kit, courseOf(way), (x, z) => ground(x, z) + liftOf(way, detail), detail); }
+  if (way.id === 'praca-da-republica-faixa' && others && detail < 2) {
+    const junction = junctionsOf(others, ground, detail, year);
+    const mark = (x: number, u: number) => {
+      const z = -45 + (x-553)*0.065 + u;
+      return v3(x, junction.top(x,z) + 0.03, z);
+    };
+    kit.material = 'white';
+    for (let x = 547.4; x < 559.5; x += 1.05) for (let u=-2.5; u<2.5; u++) {
+      kit.quad(mark(x,u), mark(x+0.5,u), mark(x+0.5,u+1), mark(x,u+1), UP);
+    }
+  }
 }

@@ -17,8 +17,11 @@ export const PALETTE: Record<string, string> = {
   timberDark: '#3a2e28', timberPale: '#80623f', timberWorn: '#54402c', oxblood: '#85624d', doorRed: '#764d3a', rust: '#8f6245', jamb: '#a8956b',
   // the frames and the door of Rua do Sargento-Mor 8 (off the photographs of 2025)
   wine: '#80434f',
+  // the painted ground storey of the houses by the Porta Férrea (alta-249, alta-184: near black on the photographs, its hue unknown)
+  plasterDark: '#5a5552',
   // underfoot
-  paving: '#a89c84', cobbles: '#9a9080', earth: '#a68d68', sand: '#c9b78f', gravel: '#b8ab90', asphalt: '#6c6a68', concrete: '#c3beb2',
+  paving: '#a89c84', cobbles: '#9a9080', earth: '#a68d68', sand: '#c9b78f', gravel: '#b8ab90', asphalt: '#6c6a68', busAsphalt: '#aa4939', concrete: '#c3beb2',
+  hotelGlass: '#447582', hotelSpandrel: '#315665',
   setts: '#cdc6b8', settsDark: '#77726b',
   marble: '#ddd6c8', brick: '#a8664a', gold: '#c9a24a', water: '#5d7f86', hedge: '#6d8350', leaf: '#7c9455',
   // the Botanical Garden: its walks of beaten sand (off the air photograph of 2018), the earth of its beds and between them, kerbs, lawn; the glasshouse, white iron and clear panes with what is behind them, its roof from above; laths against the sun
@@ -38,6 +41,7 @@ export const PALETTE: Record<string, string> = {
   // pots and jars: the red clay of the place, pale clay from the south
   clay: '#a5735a', clayPale: '#c9b08c',
   bronze: '#4b4a4b', bronzeShadow: '#242326', bronzeWorn: '#5d5956', bronzePatina: '#4b685f',
+  pitch: '#486f52',
 };
 /** Night emission. By day these paints have exactly their ordinary colour and surface. */
 export const CANDLE: Record<string, number> = {
@@ -45,13 +49,15 @@ export const CANDLE: Record<string, number> = {
   stoneCandle: 0.085, stoneOldCandle: 0.085,
 };
 /** How much of the sky a clear pane mirrors, of what a window does: the great glasshouse is pale on every photograph, not blue. */
-export const MIRRORS: Record<string, number> = { glassClear: 0.22, glassRoof: 0.2 };
+export const MIRRORS: Record<string, number> = { glassClear: 0.22, glassRoof: 0.2, hotelGlass: 0.36 };
 /** (tileOld, tilePale: rows of tiles too, whatever the engine makes of their names) */
 /** Metres to a tile of the pattern, where it is not the engine's: small stones underfoot, not the long blocks of a wall. */
 export const TILE: Record<string, number> = { rubbleSe: 1.7, cobbles: 0.9, setts: 0.7, settsDark: 0.7, rubbleWarm: 1.7, rubbleGrey: 1.7, rubbleDark: 1.7, dressed: 2.5, dressedPale: 2.5 };
-export const AS: Record<string, string> = { bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
+export const AS: Record<string, string> = { busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
 
 AS.bronzePatina = 'bronze';
+AS.pitch = 'leaf';
+AS.plasterDark = 'white';
 for (const name of Object.keys(CANDLE)) {
   const base = name.replace(/Candles?$/, '');
   PALETTE[name] = PALETTE[base];

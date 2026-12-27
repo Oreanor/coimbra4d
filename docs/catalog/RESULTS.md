@@ -10,17 +10,17 @@
 
 | Что подсчитано | Количество |
 |---|---:|
-| Файлы в docs без самой системы каталога | 18 124 · 24,28 ГБ |
-| Разных файлов по SHA-256 | 17 387 |
-| PDF с копиями / без байтовых копий | 1063 / 996 |
-| Страниц в разных PDF / с извлечением более 40 знаков | 79 483 / 67 801 |
-| PDF с хорошим, редким, практически отсутствующим текстовым слоем | 824 / 9 / 163 |
-| Позиции в атласе / отобранные листы | 8 389 / 170 |
-| Идентификаторы объектов / готовые карточки | 525 / 248 |
-| Записи о владельцах и пользователях / ссылки в карточках | 558 / 1 750 |
-| Пары «название объекта и PDF» / усадьбы с совпадениями из 92 | 22 106 / 85 |
+| Файлы в docs без самой системы каталога | 19 730 · 27,48 ГБ |
+| Разных файлов по SHA-256 | 18 989 |
+| PDF с копиями / без байтовых копий | 1190 / 1120 |
+| Страниц в разных PDF / с извлечением более 40 знаков | 111 294 / 93 049 |
+| PDF с хорошим, редким, практически отсутствующим текстовым слоем | 932 / 17 / 171 |
+| Позиции в атласе / отобранные листы | 9 162 / 170 |
+| Идентификаторы объектов / готовые карточки | 544 / 251 |
+| Записи о владельцах и пользователях / ссылки в карточках | 559 / 1 783 |
+| Пары «название объекта и PDF» / усадьбы с совпадениями из 92 | 24 418 / 86 |
 | Строки описи CMC / разные номера | 408 / 406 |
-| Возможные библиографические записи / контексты Alarcão | 7 024 / 2 789 |
+| Возможные библиографические записи / контексты Alarcão | 8 005 / 3 339 |
 | Карточки репозитория UC в отдельном списке | 375 |
 
 Текстовый слой оценён до добавления OCR Россы. Сумма страниц учитывает самостоятельные файлы, в том числе разные издания и фрагменты. Цифры не означают, что все листы прочитаны вручную. Атлас объединяет разные типы записей, включая указатели к тем же файлам.
@@ -29,22 +29,22 @@
 
 | Папка | Файлов | PDF с копиями | Объём, МБ |
 |---|---:|---:|---:|
-| [architecture](../architecture/) | 773 | 64 | 3491.5 |
-| [coimbra-timeline](../coimbra-timeline/) | 9 | 0 | 0.3 |
-| [coimbra-timeline/cards](../coimbra-timeline/cards/) | 50 | 0 | 4.7 |
+| [architecture](../architecture/) | 1 353 | 70 | 3441.3 |
+| [coimbra-timeline](../coimbra-timeline/) | 10 | 0 | 0.6 |
+| [coimbra-timeline/cards](../coimbra-timeline/cards/) | 50 | 0 | 4.8 |
 | [coimbra-timeline/castle](../coimbra-timeline/castle/) | 49 | 0 | 18.5 |
-| [coimbra-timeline/data-in](../coimbra-timeline/data-in/) | 76 | 0 | 6.7 |
-| [coimbra-timeline/dossiers](../coimbra-timeline/dossiers/) | 74 | 0 | 11.2 |
+| [coimbra-timeline/data-in](../coimbra-timeline/data-in/) | 179 | 0 | 7.8 |
+| [coimbra-timeline/dossiers](../coimbra-timeline/dossiers/) | 110 | 0 | 23.0 |
 | [coimbra-timeline/fit](../coimbra-timeline/fit/) | 60 | 0 | 17.7 |
-| [coimbra-timeline/images](../coimbra-timeline/images/) | 7 588 | 0 | 3225.4 |
-| [coimbra-timeline/library](../coimbra-timeline/library/) | 9 071 | 996 | 17331.6 |
-| [coimbra-timeline/literature](../coimbra-timeline/literature/) | 5 | 0 | 0.6 |
-| [coimbra-timeline/newdocs](../coimbra-timeline/newdocs/) | 59 | 0 | 9.5 |
-| [coimbra-timeline/next](../coimbra-timeline/next/) | 106 | 0 | 6.0 |
-| [coimbra-timeline/refs](../coimbra-timeline/refs/) | 76 | 3 | 31.8 |
-| [coimbra-timeline/review](../coimbra-timeline/review/) | 46 | 0 | 32.1 |
-| [coimbra-timeline/shots](../coimbra-timeline/shots/) | 76 | 0 | 92.2 |
-| [conimbriga](../conimbriga/) | 6 | 0 | 3.7 |
+| [coimbra-timeline/images](../coimbra-timeline/images/) | 7 610 | 0 | 3291.3 |
+| [coimbra-timeline/library](../coimbra-timeline/library/) | 9 232 | 1085 | 19810.4 |
+| [coimbra-timeline/literature](../coimbra-timeline/literature/) | 5 | 0 | 1.2 |
+| [coimbra-timeline/newdocs](../coimbra-timeline/newdocs/) | 60 | 0 | 9.5 |
+| [coimbra-timeline/next](../coimbra-timeline/next/) | 587 | 0 | 101.6 |
+| [coimbra-timeline/refs](../coimbra-timeline/refs/) | 156 | 3 | 58.0 |
+| [coimbra-timeline/review](../coimbra-timeline/review/) | 111 | 0 | 34.6 |
+| [coimbra-timeline/shots](../coimbra-timeline/shots/) | 119 | 0 | 109.2 |
+| [conimbriga](../conimbriga/) | 39 | 32 | 547.1 |
 
 ## По типам объектов
 
@@ -65,11 +65,11 @@
 | hospital | 12 | 5 | 5 | 12 | 12 |
 | manor | 24 | 10 | 6 | 18 | 17 |
 | market | 5 | 3 | 2 | 5 | 4 |
-| monastery | 10 | 4 | 4 | 10 | 10 |
-| other | 121 | 64 | 42 | 105 | 99 |
+| monastery | 10 | 4 | 5 | 10 | 10 |
+| other | 124 | 67 | 42 | 107 | 101 |
 | palace | 26 | 18 | 13 | 23 | 21 |
-| quinta | 66 | 12 | 8 | 62 | 60 |
-| site | 47 | 0 | 18 | 38 | 37 |
+| quinta | 66 | 12 | 10 | 63 | 60 |
+| site | 63 | 0 | 18 | 48 | 45 |
 | square | 13 | 6 | 8 | 13 | 13 |
 | station | 5 | 3 | 2 | 4 | 4 |
 | theatre | 7 | 5 | 4 | 6 | 6 |
@@ -78,11 +78,11 @@
 
 ## Проверить в первую очередь
 
-- Нет карточки — 277 ID.
-- Нет прямого снимка — 77 ID.
+- Нет карточки — 293 ID.
+- Нет прямого снимка — 79 ID.
 - Мало ссылок — 7 ID.
 
 В [таблице файлов](files.tsv) поле warning заполнено у 10 файлов. Старые файлы оставлены на месте. См. также [проверку ссылок из карточек](card-sources.tsv) и [сопоставление дубликатов](duplicates.tsv).
 
-Усадьбы из исходного списка без прямого совпадения по выбранным словосочетаниям в PDF — Calhabé, Casa de José Bonifácio no Almegue, Casa do Vale do Forno, Casas nobres de Ribeira de Frades, Quinta da Mãozinha, Quinta de D. João, Quinta de São Miguel. Проверить варианты и номер CMC в [таблице](estates.tsv).
+Усадьбы из исходного списка без прямого совпадения по выбранным словосочетаниям в PDF — Calhabé, Casa de José Bonifácio no Almegue, Casa do Vale do Forno, Casas nobres de Ribeira de Frades, Quinta da Mãozinha, Quinta de D. João. Проверить варианты и номер CMC в [таблице](estates.tsv).
 

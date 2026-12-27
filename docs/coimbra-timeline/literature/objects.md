@@ -2,7 +2,7 @@
 
 <!-- Собрано из books.json и карточек: node docs/coimbra-timeline/literature/build.mjs. Руками не править. -->
 
-Мест: 248. Названия источников и вопросы оставлены на языке записи.
+Мест: 251. Названия источников и вопросы оставлены на языке записи.
 
 ## Акведук Сан-Себаштиан (Aqueduto de São Sebastião)
 
@@ -1315,6 +1315,25 @@
 - Two more designs by Lino for Penedo da Saudade, for D. Amélia da Conceição Silva Pinto and Dr José Bruno de Cabedo, were printed in 1909; whether they were built we do not know.
 - Number 11 for António Maria Pimenta's house is our reading: Anacleto gives the street and a photograph, the open map gives the number.
 
+## Дома римского Аеминиума (Casas romanas de Aeminium)
+
+Прочитано:
+
+- Helena Catarino, Ricardo Costeira da Silva, Sónia Filipe, Pedro C. Carvalho. Aeminium (Coimbra, Portugal), in: La arquitectura doméstica urbana de la Lusitania romana, MYTRA 6, 2020, pp. 257-266, figs. 1-6
+- Ricardo Costeira da Silva. O quarteirão urbano a poente do forum de Aeminium: a sua configuração ao longo do século I d. C., Conimbriga 50, 2011, pp. 79-99
+- Jorge Pinho, Susana Henriques. Was There a Pre-Roman Occupation in Coimbra, Portugal? The Contribution of Rua Fernandes Thomaz, 72-74, Heritage 2, 2019, pp. 184-206
+- Virgílio Hipólito Correia. A Arquitectura Doméstica de Conimbriga e as Estruturas Económicas e Sociais da Cidade Romana, Anexos de Conimbriga 5, 2013, pp. 195-246
+- Câmara Municipal de Coimbra. CM de Coimbra dá nova vida à Casa das Talhas, 2022, whole page
+- Câmara Municipal de Coimbra. Casa das Talhas recebe novos moradores após reabilitação, 2026, whole page
+
+Чего не знаем:
+
+- How big any of these houses was, how many floors it had and what its front looked like.
+- Figure 1 of the paper of 2020 has the numbers 4 and 5 the other way round against its own text and against the street numbers (no. 46 lies north of nos. 58-66, no. 76 south of them); we follow the street numbers.
+- Whether the walls at Rua Fernandes Tomás 72-74 belonged to a dwelling at all: the authors call this open.
+- Filipe 2006, Correia 1946 and Vasconcelos 1935 have to be read in the original: they may have measures.
+- Whether the finds on the north of the Pátio das Escolas, by the chapel of São Miguel, belong to the same rich house (Alarcão 2008, p. 64).
+
 ## Домик в скале на улице Мартинш-де-Карвалью (Casa na rocha, Rua Martins de Carvalho)
 
 Прочитано:
@@ -1676,6 +1695,11 @@
 - Wikipédia. Quinta das Lágrimas
 - A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 102-105
 - Isabel Moura Anjinho. Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (master thesis, Universidade de Coimbra), 2008, p. 107
+- Robert Peter Napper for Francis Frith. Coimbra, Portugal, from Quinta Lagrimas (photograph, 1860s), 1865, the house from behind, its roofs, the barn and the dovecote
+- Direção-Geral do Território. LiDAR Portugal continental 2024, CC BY 4.0, 2024, roofs, stair, drive, dovecote and ground, on a grid of one metre
+- Threeohsix. Portão de acesso à Quinta das Lágrimas (photograph, 27 July 2025, CC BY-SA 4.0), 2025, the gate from the road, with the year 1886 in its iron
+- Daderot. Quinta das Lagrimas entry (photograph, 4 November 2019, CC0), 2019, the three doors and the great stair
+- Daderot. Chapel, Quinta das Lágrimas (photograph, 5 November 2019, CC0), 2019, the chapel at the end of the right wing
 
 Только по чужим выдержкам:
 
@@ -1690,6 +1714,9 @@
 - When Wellington stayed: 1808 or 1813. António Maria Osório, called the owner by the inventories, took charge of the estate only after 1823.
 - Who drew the house of the 18th century and that of 1880 is not known.
 - The state's page of the listing refuses automated visits: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=73803
+- The gate bears the year 1886. Whether the house was finished by then or earlier, no paper we saw says.
+- No picture shows the front of the house before the fire of 1879.
+- How many windows the attic bay had: two are seen on the photograph of the 1860s, two more are taken by symmetry, where a roof hides the wall.
 
 ## Кинта-де-Сан-Жерониму (Quinta de São Jerónimo)
 
@@ -1724,6 +1751,13 @@
 
 Прочитано:
 
+- Paulo Abrantes. Decapitaram o Tritão, Denúncia Coimbrã, 2007, sereio.jpg, taken 6 December, published 7 December
+- Parque de Santa Cruz ou Jardim da Sereia 3, 2009, 27 April, centre of the frame, both statues
+- Coimbra, Quinta de Santa Cruz, Fonte da Sereia, Chiado, postal 310, n.º 354
+- Fonte da Sereia, two women at the basin, commons-205, c. 1900–1925
+- Maria de Lurdes Craveiro. O Mosteiro de Santa Cruz de Coimbra, 2011, pp. 56–57 (PDF 30)
+- Património Cultural. Parque de Santa Cruz ou Jardim da Sereia, Ulysses, 73923, Fonte da Nogueira
+- Passeio por Coimbra, Jardim da Sereia, 2017, P3300099.JPG and P3300104.JPG, taken 30 March 2015
 - A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 77-80, 302-304
 - Câmara Municipal de Coimbra. Património Edificado com Interesse Cultural. Concelho de Coimbra, 2009, Sé Nova, no. 353
 - Margarida Relvão Calmeiro. Urbanismo antes dos planos: Coimbra 1834-1934, 2021, pp. 88-89, 107, 128-133
@@ -1750,7 +1784,7 @@
 - When the son took over from Frutuoso José da Silva, why the two bear different surnames, and what grew and who lived there between 1839 and 1885.
 - The order of the statues of Charity and Hope is as Nunes gives it, seen from the front.
 - The year of the heritage protection: a tourist page (lifecooler.com) says 1970; the council's list of 2009 has the park as a property of public interest without a year.
-- The triton: Rosa writes that vandals struck off his head and shows a picture of 1993; whether it was put back, and what the works of 2005 mended, we have not found. Castel-Branco sees two dolphins with him, Nunes one.
+- Rosa mentions a photograph from 1993. Check what it shows and what was repaired in 2005. The triton had lost his head by December 2007. The Virgin seems to have lost hers between April 2009 and March 2015. Was either head replaced later? Castel-Branco counts two dolphins, Nunes and Craveiro one. How do the tails join the bodies behind the arms?
 - The garden sheet in the European inventory of historic gardens (europeangardens.eu, PTIEJP_Centro_J13) now leads only to the front page of the site.
 - The sheet of the town council on its historic gardens refused our visit (HTTP 403).
 - The game of the court is called jogo da bola in some books and jogo da péla (a kind of tennis) in others.
@@ -2589,6 +2623,18 @@
 - No free photograph of the house was found; the two pictures are plans.
 - The nomination book of 2012 describes a school of photography that was planned here; it is not known to have come.
 
+## Крест Селаша (Cruz de Celas)
+
+Прочитано:
+
+- Cruzeiros de Celas
+- Gazeta de Coimbra, 1930, PDF 9
+- Cruzeiro de Celas em 2025, Fotos 01–03, 2025
+
+Чего не знаем:
+
+- Check the date of dismantling and the earlier position against a survey. The proposed garden and fence are not confirmed.
+
 ## Лазарет Санта-Круш (Дормиториу-ду-Пилар) (Enfermaria de Santa Cruz (Dormitório do Pilar))
 
 Прочитано:
@@ -3382,6 +3428,19 @@
 - How many men of Coimbra it stands for, and whether their names are kept with it.
 - Which end of the avenue the bronze inscription originally faced, and when the ground around the plinth was repaved.
 - The date of the deed that gave the monument to the town: the archive’s picture shows it, the text we have does not say.
+
+## Папа Иоанн Павел II (Papa João Paulo II)
+
+Прочитано:
+
+- CCDR Centro, Museu Virtual de Arte Pública, Papa João Paulo II
+- Diego Delso, Acueducto de San Sebastián, Coímbra, DD 01, 2012
+- Diego Delso, Acueducto de San Sebastián, Coímbra, DD 02, 2012
+- Paulo Gonçalves, Viajar e descobrir, Estátua do Papa João Paulo II, 2016
+
+Чего не знаем:
+
+- Check the back of the cape, the present plaque, the exact bearing and whether the limestone steps were included in the catalogue height.
 
 ## Парк Мануэла Браги (Parque Dr. Manuel Braga)
 
@@ -4788,6 +4847,10 @@
 - SIPA, Sistema de Informação para o Património Arquitetónico. Jardim da Quinta das Lágrimas, IPA.00007013
 - SIPA, Sistema de Informação para o Património Arquitetónico. Solar da Quinta das Lágrimas, IPA.00002789
 - Wikipédia. Quinta das Lágrimas
+- Direção-Geral do Território. LiDAR Portugal continental 2024, CC BY 4.0, 2024, the level place before the springs, the tank, the terrace wall under the channel, on a grid of one metre
+- Daderot. Fonte das Lágrimas (photograph, 4 November 2019, CC0), 2019, the hollow under the rock and the channel
+- Daderot. Fonte dos Amores (photograph, 4 November 2019, CC0), 2019, the pointed door and window
+- Aurélio da Paz dos Reis. Coimbra: amigos de Hilda e Horácio na janela manuelina do jardim da Quinta das Lágrimas (stereo pair), 1917, the twin window with people in it
 
 Только по чужим выдержкам:
 
@@ -4950,6 +5013,7 @@
 - João Monteiro. Arquitetura religiosa contemporânea em Portugal (dissertação, Universidade de Coimbra; partly after a talk with the parish priest, 19 April 2013), 2013, 59-69, 71; conversation with the parish priest, 19 April 2013, pp. 123-131
 - António de Jesus Ramos. Alguns traços para o perfil de Monsenhor Nunes Pereira, in Monsenhor Nunes Pereira. O percurso de uma vida (printed in the blog A' Cerca de Coimbra), 2001
 - A. J. Ramos. O Bispo de Coimbra D. Manuel Correia de Bastos Pina (printed in the blog A' Cerca de Coimbra), 1995, 183-184
+- Direção-Geral do Território. LiDAR Portugal continental 2024, CC BY 4.0, 2024, roofs and ground of the church and round it, on a grid of one metre
 
 Чего не знаем:
 
@@ -4957,8 +5021,9 @@
 - The altarpiece: the parish book has it as 17th-century and a gift of the Bobone family; nothing more is known of it.
 - In 1964 the stones of the Renaissance chapel called do Tesoureiro were brought to Montes Claros to be built into a church planned here. The plan failed and the chapel went to the museum (see its own card).
 - The Way of the Cross is named by A. J. Ramos in a text of the 1990s, before the present church; that it hangs in the new building we take from a photograph listed in the thesis.
-- No picture of the church is in the project.
 - The image outside: the main text of the thesis calls it Our Lady and the one from the chapel, the talk with the priest calls it the Immaculate Heart of Mary.
+- The photographs are of 2011-2013 (in the thesis, for looking only). None newer is in the project; three patches of plaster had then fallen from the edge of the roof to the street, and they are not in the model.
+- The front under the yard, to the south, is known from the plan only: bays of glass between piers, behind a walk.
 
 ## Церковь Сан-Бартоломеу (Igreja de São Bartolomeu)
 

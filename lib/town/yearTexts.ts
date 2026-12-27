@@ -73,9 +73,9 @@ export const YEAR_TEXT: Record<string, { name: Text; note: Text; story: { when: 
   y1500: {
     name: { en: 'Coimbra, 1500', pt: 'Coimbra, 1500', ru: 'Коимбра, 1500 год' },
     note: {
-      en: 'No plan of the town is as old as this. The main streets are traced back from later plans and from documents. The houses are a guess, and so is the look of the friaries by the river.',
-      pt: 'Não há planta da cidade tão antiga. As ruas principais foram deduzidas de plantas posteriores e de documentos. As casas são uma suposição, tal como o aspeto dos conventos junto ao rio.',
-      ru: 'Планов города такой давности нет. Главные улицы выведены из более поздних планов и из документов. Дома предположены, как и вид монастырей у реки.',
+      en: 'No plan of the town is as old as this. The main streets are traced back from later plans and from documents. Compare Rua do Cabido with 1185. One house keeps its courtyard, the next is divided in two. These plots and the appearance of the riverside friaries are conjectural.',
+      pt: 'Não há planta da cidade tão antiga. As ruas principais foram deduzidas de plantas posteriores e de documentos. Compare a Rua do Cabido com 1185. Uma casa mantém o pátio e a vizinha divide-se em duas. Estes lotes e o aspeto dos conventos junto ao rio são conjeturais.',
+      ru: 'Планов города такой давности нет. Главные улицы выведены из более поздних планов и из документов. Сравните Rua do Cabido с 1185 годом. Один дом сохранил двор, соседний разделён надвое. Эти участки и облик монастырей у реки условны.',
     },
     story: {
       when: { en: '13th to 15th century', pt: 'Séculos XIII a XV', ru: 'XIII–XV века' },

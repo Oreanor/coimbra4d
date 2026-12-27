@@ -1,5 +1,13 @@
 # Коимбра 4D · каталог всей папки docs
 
+**[Состояние проекта](catalog/status.html)** · [Достоверность домов по годам](catalog/status.html#trust) · [План](catalog/status.html#plan) · [Модели](catalog/status.html#objects) · [Пробелы и запросы для библиотеки](catalog/status.html#gaps)
+
+Локальная страница открывается без сервера. Та же сводка доступна в приложении по адресу `/status`. Сводка обновляется автоматически вместе с реестром осмотров, журналом и сценами. [Как устроен подсчёт](catalog/status/README.md).
+
+**[Журнал источников](catalog/usage.html)** · [К чему вернуться](catalog/usage.html?mode=Вернуться) · [Новые материалы 27 декабря](catalog/usage.html?q=research-27) · [Как записать результат или вопрос](catalog/USAGE.md)
+
+**[Коимбра на фотографиях](architecture/photos/index.html)** · [171 новый кадр](architecture/photos/index.html?batch=Новые) · [Что сверять по сериям и как читать даты](architecture/photos/README.md)
+
 [Часовня Santo Agostinho, 180400 · фотографии, планы и привязка](architecture/Santo-Agostinho/index.html)
 
 **[Сверка 406 номеров муниципальной описи](catalog/cmc/index.html)** · [232 позиции без привязки](catalog/cmc/absent.tsv) · [Что взять в реконструкцию, записка Клоду](coimbra-timeline/next/cmc-brief.md)
@@ -8,11 +16,19 @@
 
 Для Клода и следующих сессий — [принятое решение по театру и амфитеатру](architecture/AEMINIUM-THEATRES.md), [анализ планов и доказательств](architecture/Aeminium-theatres/README.md), [рабочие выводы по остальному городу и очередность проверки](catalog/HYPOTHESES.md). Согласовано показывать два соседних здания в римском срезе. Оба остаются гипотезами. Настоящее исследование не меняет модели.
 
-**[Аеминиум около 100 г. и Кулумрия около 1000 г.](catalog/facts/aeminium-qulumriya.md)** · [Девять PDF с номерами листов и ссылками](architecture/Aeminium-Qulumriya/SOURCES.tsv) · [Семь грамот о домах, предместье и воротах](catalog/facts/aeminium-qulumriya.md#charters)
+**[Аеминиум около 100 г. и Кулумрия около 1000 г.](catalog/facts/aeminium-qulumriya.md)** · [PDF с номерами листов и ссылками](architecture/Aeminium-Qulumriya/SOURCES.tsv) · [Семь грамот о домах, предместье и воротах](catalog/facts/aeminium-qulumriya.md#charters)
+
+**[Жилища, быт, занятия и предметы](catalog/facts/daily-life.md)** · [Новые тексты о быте](coimbra-timeline/library/research-27/daily-life/LIST.md)
+
+**[Стенд монет](catalog/coins/index.html)** · типы по эпохам, поиск, местные находки музея
+
+**[Алмедина, планы и архивные дела](catalog/facts/almedina-search.md)** · [Статья о Кулумрии, с. 73–85](catalog/facts/almedina-search.md#catarino) · [Исходная легенда рис. 3 Мантаса](catalog/facts/almedina-search.md#mantas)
 
 **[Коимбра около 650 года на основной шкале](catalog/facts/coimbra-650.md)** · [План города](../public/y650/map.webp) · [Сопоставление 348 домов с римской моделью](catalog/facts/coimbra-650-plots.tsv) · [Карта 100, 650 и 1000 годов](catalog/early-coimbra/index.html) · [41 участок и все допущения](catalog/facts/early-continuity.md)
 
 **[От Кулумрии к королевской Коимбре, 1000 → 1185](catalog/facts/coimbra-1000-1185.md)** · [Карта 125 участков](catalog/early-coimbra/kingdom.html) · [Семь пар видов](../output/coimbra-1185/coimbra-1000-1185-views.png) · [148 домов](catalog/facts/coimbra-1000-1185-plots.tsv) · [Все решения по 463 участкам](catalog/facts/coimbra-1000-1185-review.tsv)
+
+**[Коимбра между 1185 и 1500 годами](catalog/facts/coimbra-1185-1500.md)** · [Карта и спорные места](catalog/early-coimbra/medieval.html) · [Повторная сверка 315 домов](catalog/facts/coimbra-1185-1500-315.md) · [Ручная проверка 56 домов по источникам](catalog/facts/coimbra-1185-1500-56.md) · [36 домов, пороги и пути от дверей](catalog/facts/coimbra-1185-1500-36.md) · [Планы и археология для 32 домов](catalog/facts/coimbra-1185-1500-32.md) · [24 дома и поиски в AHMC](catalog/facts/coimbra-1185-1500-24.md) · [Рукописи 1859 года и 17 домов](catalog/facts/coimbra-1185-1500-17.md) · [План 1857 года и 14 домов](catalog/facts/coimbra-1185-1500-14.md) · [Восемь пар видов](coimbra-timeline/dossiers/coimbra-1185-1500-views.png) · [Сверка 627 ключей](catalog/facts/coimbra-1185-1500-audit.tsv) · [Все 975 домов](catalog/facts/coimbra-1185-1500-review.tsv)
 
 **[Форум Эминия около 100 и 650 гг. в 3D](catalog/forum-650/index.html)** · [Обмеры фонтана, раскопки и все допущения](catalog/forum-650/README.md) · [Почему не показана вестготская крепость](catalog/forum-650/README.md#fortress)
 
@@ -30,7 +46,7 @@
 | Санта-Круш, городские стены, ворота и башни | [Монастырь Санта-Круш](catalog/facts/santa-cruz.md) · [Оборонительный контур](catalog/facts/town-wall.md) | [Алмедина](catalog/facts/almedina.md) · [Пасу-собре-а-Риба](catalog/facts/sobre-a-riba.md) |
 | Найти книгу или снимок по старому имени | [Прежние и новые пути, названия и SHA-256](catalog/renames.tsv) | [Где упомянут файл](catalog/file-links.tsv) · [Источники по карточкам и страницам](catalog/card-sources.tsv) |
 | Все папки, файлы и повторы | [Сводка и объём](catalog/RESULTS.md) · [все файлы](catalog/files.tsv) · [дубликаты по SHA-256](catalog/duplicates.tsv) | Реестр охватывает исходные папки docs, включая добавленные источники. Исключены сам каталог, CATALOG.md и временные файлы каталога |
-| Все книги и статьи | [Различные PDF с объёмом, началом текста и URL](catalog/pdf.tsv) · [122 позиции прежней библиографии](coimbra-timeline/literature/literature.md) | [По объектам](coimbra-timeline/literature/objects.md) · [исходная база](coimbra-timeline/literature/books.json) · [старый заказ](coimbra-timeline/literature/pedido.md) |
+| Все книги и статьи | [Различные PDF с объёмом, началом текста и URL](catalog/pdf.tsv) · [Библиография и задачи чтения](coimbra-timeline/literature/literature.md) | [По объектам](coimbra-timeline/literature/objects.md) · [исходная база](coimbra-timeline/literature/books.json) · [старый заказ](coimbra-timeline/literature/pedido.md) |
 | Что нашлось в интернете | [Поступления по темам и ссылки на скачивание](catalog/ACQUIRED.md) · [папка research-26](coimbra-timeline/library/research-26/) | [Реестр с правами, URL и контрольными суммами](coimbra-timeline/library/research-26/manifest.json) · [записи репозитория UC](catalog/uc-links.tsv) |
 | На кого ссылаются авторы | [Ссылки из карточек, включая страницы](catalog/card-sources.tsv) · [кандидаты из библиографий PDF](catalog/references.tsv) | [Упоминания Alarcão](catalog/alarcao.tsv), начать с отметок `plate?`. Различать Jorge, Pedro и Adília. Проверять подпись глазами |
 | Что за источник и что в нём полезного | [Метки](catalog/TAGS.md) · [атлас, список «Что это»](catalog/index.html) | [Таблица меток](catalog/tags.tsv) с колонками вид, объекты, период, тема, зачем, что искать. Правки вносить в [tags-hand.tsv](catalog/tags-hand.tsv) |
@@ -38,6 +54,7 @@
 | Чего не хватает | [Актуализация 39 позиций старого заказа, книги и рисунки](catalog/REQUESTS.md) · [пробелы карточек](catalog/gaps.tsv) | [Результаты поиска по именам](catalog/coverage.tsv) · [номера страниц в PDF](catalog/place-hits.tsv) · [проверка по муниципальной описи](catalog/municipal.tsv) |
 | Здание, дворец, церковь, колледж, фабрика, ворота | [Сводный список по типам с прямыми ссылками](catalog/OBJECTS.md) · [полная таблица](catalog/objects.tsv) | [Карточки проекта](coimbra-timeline/cards/index.html) · [городской список](coimbra-timeline/cards/list-town.json) · [старые дома](coimbra-timeline/cards/old-houses/) |
 | Кинты и имения | [Цепочки владения и источники](catalog/ESTATES.md) · [92 позиции](catalog/estates.tsv) | [Имена, роли, годы и ссылки](catalog/owners.tsv) · [поиск quinta](catalog/index.html?q=quinta) |
+| Се-Велья, стены и клуатр | Васконселуш · [Том I](architecture/sevelha/tomo-i.html) · [Выписки и проверка съёмки](catalog/SEVELHA.md) | [269 снимков](catalog/sevelha-i.tsv) · [Журнал](catalog/usage.html?q=sevelha) · [План](architecture/sevelha/tomo-i.html?p=62) · [Описание начала XVIII века](architecture/sevelha/tomo-i.html?p=458) |
 | Прежние названия улиц | Лоурейру · [Том I](catalog/loureiro-i.html) · [Том II](catalog/loureiro-ii.html) · [Страницы и иллюстрации](catalog/LOUREIRO.md) · [Указатель названий](catalog/LOUREIRO.md#указатель-названий) | [Опись 603 фотографий](catalog/loureiro.tsv) · [Выписки об улицах и зданиях](coimbra-timeline/newdocs/loureiro.md) · [Уличные данные](../data/street-names.json) · [Поиск в атласе](catalog/index.html?q=loureiro%20artigo) |
 | Карты, старые виды, графика | [Исходная фототека](coimbra-timeline/images/index.html) · [записи и права](catalog/images.tsv) · [отобранные страницы](catalog/PLATES.md) | [Пять отдельных карт и видов](architecture/maps/), включая Braun и Hogenberg 1598, van der Aa 1730, 1908 и 1929 годы · [другие фотографии](architecture/photos/) |
 
@@ -100,7 +117,8 @@ python -X utf8 docs/catalog/look.py
 python -X utf8 docs/catalog/tags.py
 python -X utf8 docs/catalog/publish.py
 python -X utf8 docs/catalog/links.py
+python -X utf8 docs/catalog/usage.py
 python -X utf8 docs/catalog/check.py --hash
 ```
 
-`look.py` находит полезные страницы, `tags.py` ставит метки. Предпоследняя команда строит обратный указатель. Последняя проверяет местные ссылки, границы страниц, соответствие реестров и контрольные суммы поступлений. Для ручного отбора листов служит [plates.txt](catalog/plates.txt), для привязок к книгам — [loureiro.txt](catalog/loureiro.txt). Пятое поле в строке листа при наличии указывает на полноразмерный PNG относительно `docs/`. При переносе проекта сохраните рядом с `docs/` папки `data/` и `output/pdf/`. Внешние URL могут измениться. По возможности пользуйтесь постоянной страницей публикации из описи.
+`look.py` находит полезные страницы, `tags.py` ставит метки. `links.py` строит обратный указатель. `usage.py` обновляет журнал источников и очередь повторной проверки. Последняя проверяет местные ссылки, границы страниц, соответствие реестров и контрольные суммы поступлений. Для ручного отбора листов служит [plates.txt](catalog/plates.txt), для привязок к книгам — [loureiro.txt](catalog/loureiro.txt). Пятое поле в строке листа при наличии указывает на полноразмерный PNG относительно `docs/`. При переносе проекта сохраните рядом с `docs/` папки `data/` и `output/pdf/`. Внешние URL могут измениться. По возможности пользуйтесь постоянной страницей публикации из описи.

@@ -1,9 +1,10 @@
 import test from 'node:test';
+import { beforeShadows } from './roofStages.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { registeredFit, repeatedFit } from '../scripts/town/compound.mjs';
+import { registeredFit, repeatedFit, checkNeighbour } from '../scripts/town/compound.mjs';
 import { withRegisteredRoofs } from '../scripts/town/volumes.mjs';
 import { compoundFaces, elevation } from '../lib/town/roofPlanes.ts';
 import type { House, Town, CompoundRoof, P } from '../lib/town/city.ts';
@@ -12,16 +13,25 @@ const dir=process.env.PUB??fileURLToPath(new URL('../public/',import.meta.url));
 const json=(p:string|URL)=>JSON.parse(gunzipSync(readFileSync(p)).toString());
 const town:Town=json(dir+'/today/town.json.gz');
 const rows=json(new URL('../data/roof-local.json.gz',import.meta.url)).roofs;
+const transfers:[number,P[],NonNullable<House['lidar']>,CompoundRoof,...unknown[]][]=[
+  ...json(new URL('../data/roof-neighbours.json.gz',import.meta.url)).roofs,
+  ...json(new URL('../data/roof-library-fits.json.gz',import.meta.url)).roofs,
+];
 
 test('local registration requires the reviewed footprint and roof, and respects dated fronts',()=>{
-  const selected=town.houses.filter(h=>h.lidar?.registered);
+  const selected=town.houses.filter(h=>h.lidar?.registered).map(beforeShadows);
   assert.ok(selected.length>0);
   for(const h of selected){
     const row=rows.find(([id]:[number])=>id===h.seed);
     const base:House={...h,lidar:row[2]};
     const registered=registeredFit(base);
     assert.ok(registered);
-    const final=h.lidar?.repeated ? repeatedFit({...h,lidar:{...registered}}) : registered;
+    let final:House['lidar']=h.lidar?.repeated ? repeatedFit({...h,lidar:{...registered}}) : registered;
+    if(h.lidar?.neighbour){
+      const [,ring,prior,model]=transfers.find(([id])=>id===h.seed)!;
+      assert.deepEqual(final?.compound,prior.compound);
+      final=checkNeighbour({...h,lidar:prior},{ring,base:prior,model});
+    }
     assert.deepEqual(final?.compound,h.lidar?.compound);
     assert.equal(registeredFit({...base,outline:base.outline!.slice().reverse()}),undefined);
     assert.equal(registeredFit({...base,lidar:{...base.lidar!,ridge:base.lidar!.ridge+.1}}),undefined);

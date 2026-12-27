@@ -45,6 +45,9 @@ import { TRUST, UI, placeText, say, townAndTime, yearText } from '../lib/texts';
 import { clock } from '../lib/summerClock';
 import { plainIn } from '../lib/town/years';
 import { levelOf } from '../lib/looks/level';
+import { GRID } from '../lib/maps/format';
+import { MapReader, type MapStart } from '../lib/maps/reader';
+import { mapLoading } from '../lib/maps/loading';
 import { givesWay, nameThen, riverTrust } from '../lib/town/namesThen';
 import { type Lang } from '@/i18n/messages';
 import { useLang } from '@/i18n/react';
@@ -104,6 +107,16 @@ const STYLE = `
   .cb-sign[data-dot] .cb-stem { display: none; }
   .cb-sign[data-dot] .cb-name { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); opacity: 0; pointer-events: none; }
   .cb-sign[data-dot]:hover .cb-name, .cb-sign[data-dot]:focus-visible .cb-name { opacity: 1; }
+  .cb-timeline { right: 256px; }
+  .cb-sheet { bottom: 16px; width: 224px; }
+  .cb-tools { flex: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cb-tools button { pointer-events: auto; }
+  @media (max-width: 640px) {
+    .cb-timeline { right: 16px; }
+    .cb-timeline nav { overflow-x: auto; }
+    .cb-tools { margin-right: 136px; }
+    .cb-sheet { bottom: 80px; width: 120px; }
+  }
   @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name { transition: none; } }`;
 
 /** The plate over a place; where it is and how clearly it is seen is set from outside, picture by picture. */
@@ -128,10 +141,13 @@ export default function Timeline() {
   const lang = useLang(), town = yearText(snapshot.id, snapshot.year);
   // the text of the years is folded away in all of them at once, and stays so, as the theme does, until it is wanted again
   const [folded, setFolded] = useState(false), [theme, setTheme] = useState<Theme>('light');
+  const [uiHidden, setUiHidden] = useState(false), overlay = useRef<HTMLDivElement>(null);
+  const [markersShown, setMarkersShown] = useState(true), markerLayer = useRef<HTMLDivElement>(null);
   const [waterSound, setWaterSound] = useState(true), sound = useRef<FountainSound | null>(null);
   const [voice, setVoice] = useState<VoiceChoice>('female');
   useEffect(() => {
     setFolded(recall('folded') === '1');
+    setMarkersShown(recall('markers') !== '0');
     setTheme(recall('theme') === 'dark' ? 'dark' : 'light');
     setVoice(recall('voice') === 'male' ? 'male' : 'female');
   }, []);
@@ -174,9 +190,17 @@ export default function Timeline() {
     if (!asked) return;
     const p = new URLSearchParams(location.search), container = host.current!, eye = eyeRef.current!;
     const here = (path: string) => new URL(asset(path), location.origin).href.replace(/%7B/g, '{').replace(/%7D/g, '}');
+    const level = levelOf(p.get('level')), town = p.get('town') !== '0';
+    const network = (navigator as Navigator & { connection?: Parameters<typeof mapLoading>[2] }).connection;
+    const { prepared, preload } = mapLoading(p, process.env.NODE_ENV === 'production', network);
+    const compiled: Record<string, MapStart> = prepared
+      ? JSON.parse(process.env.NEXT_PUBLIC_COIMBRA_MAPS || '{}') : {};
+    const pack = (year: number) => compiled[year + '-' + level];
     const make = (point: number, beside?: TownMap) => {
       const snapshot = SNAPSHOTS[point];
-      const map = new TownMap({ beside, container, center: FORUM, zoom: 16, pitch: 80, bearing: 0, maxPitch: 175, region: 'Portugal', level: levelOf(p.get('level')), town: p.get('town') === '0' ? undefined : here(snapshot.town),
+      const start = pack(snapshot.year);
+      const map = new TownMap({ beside, container, center: FORUM, zoom: 16, pitch: 80, bearing: 0, maxPitch: 175, region: 'Portugal', level, town: town ? here(snapshot.town) : undefined,
+        reader: start ? new MapReader(start, snapshot.year, GRID[level], here, town) : undefined,
         place: { year: snapshot.year, tiles: here(snapshot.tiles), dem: here(snapshot.dem), plants: here(snapshot.plants), leaves: here('/plants/leaves.webp'), at: NEAR_AT, reach: NEAR_REACH, far: here(snapshot.far), plain: plainIn(snapshot.year) } });
       map.setRelief(true);
       map.setInteractive({ pan: false, rotate: false });
@@ -206,7 +230,7 @@ export default function Timeline() {
         history.replaceState(history.state, '', url);
       },
       ended: (year) => { shown = namesOf(years.front, year, cards.current); heights.clear(); setNames(shown); setCounts(years.front.ages); },
-    });
+    }, preload);
     setHour(hour);
     onName.current = (id) => { const it = shown.find((p) => p.id === id); if (!it) return; show(id, it.site, it.name ? undefined : it); flyTo(it); };
     window.__coimbra = { get map() { return years.front; }, eye, passage: years };
@@ -233,6 +257,8 @@ export default function Timeline() {
     let hung = -1, asking = 0;
     /** The names over the places: always as big, dimmer behind a hill; of two that would lie on one another the nearer place keeps its own. */
     const hang = (now: number) => {
+      // Recheck positions and overlaps on the first frame after the markers return.
+      if (overlay.current?.hidden || markerLayer.current?.hidden) { looked = -Infinity; return; }
       const look = now - looked > 250, map = years.front;
       // (where they hang is taken from the picture on the screen: without a new one there is nothing to move)
       if (!look && map.pictures === hung && !years.running) return;
@@ -326,7 +352,8 @@ export default function Timeline() {
     /** The files of the other years come into the browser's store once the page is open, the nearest years first, a few at a time: then a year asked for has only to be built. */
     const stop = new AbortController();
     const ahead = async () => {
-      const urls = SNAPSHOTS.map((it, i) => ({ it, away: Math.abs(i - point) })).filter(({ away }) => away).sort((a, b) => a.away - b.away)
+      if (!preload || pack(SNAPSHOTS[point].year)) return;
+      const urls = SNAPSHOTS.map((it, i) => ({ it, away: Math.abs(i - point) })).filter(({ away, it }) => away && !pack(it.year)).sort((a, b) => a.away - b.away)
         .flatMap(({ it }) => [it.town, it.plants, it.far, ...nearTiles().flatMap(({ tile: { x, y, z } }) => [it.tiles, it.dem].map((path) => path.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))))]);
       const one = async () => {
         while (urls.length && !stop.signal.aborted) {
@@ -352,7 +379,8 @@ export default function Timeline() {
       if (KEYS.has(e.code)) { e.preventDefault(); eye.flight = null; }
       if (e.type === 'keydown') down.add(e.code); else down.delete(e.code);
       if (e.type !== 'keydown' || e.repeat) return;
-      if (e.code === 'KeyK' || e.code === 'Escape') { if (ready) setKeysShown((on) => !on); return; }
+      if (e.code === 'KeyH') { if (ready) { leave(); setUiHidden((off) => !off); } return; }
+      if (e.code === 'KeyK' || e.code === 'Escape') { if (ready && !overlay.current?.hidden) setKeysShown((on) => !on); return; }
       const digit = /^Digit([0-9])$/.exec(e.code), { wish } = years.wishes, to = digit ? (Number(digit[1]) || 10) - 1 : e.code === 'BracketRight' ? wish + 1 : e.code === 'BracketLeft' ? wish - 1 : -1;
       if (ready && SNAPSHOTS[to]) years.ask(to);
     };
@@ -371,7 +399,7 @@ export default function Timeline() {
     const turn = (e: PointerEvent) => {
       if (!press) {
         if (e.buttons || e.pointerType === 'touch') return leave();
-        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), timeline.current?.getBoundingClientRect());
+        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), overlay.current?.hidden ? undefined : timeline.current?.getBoundingClientRect());
         return;
       }
       if (e.pointerId !== press.id) return;
@@ -389,7 +417,7 @@ export default function Timeline() {
       if (!press || e.pointerId !== press.id) return;
       const click = !press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5 && e.timeStamp - press.at <= 500;
       release();
-      if (!click) return;
+      if (!click || overlay.current?.hidden) return;
       const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const, its = agesRef.current ? years.front.yearsAt(...at) : null;
       if (its) { setHouse(its); return; }
       const it = years.front.pick(...at);
@@ -439,15 +467,18 @@ export default function Timeline() {
 
   const ready = share >= 1, about = open && placeText(open.id), [place, time] = townAndTime(say(town.name, lang));
   const fold = () => { setFolded(!folded); keep('folded', folded ? '0' : '1'); };
-  const detail = !!card || !!(open && about), beside = detail ? `calc(${THIRD} + 28px)` : 256, third = { position: 'absolute', right: 16, top: 66, bottom: 16, width: THIRD } as const;
+  const detail = !!card || !!(open && about), beside = detail ? `calc(${THIRD} + 28px)` : undefined, third = { position: 'absolute', right: 16, top: 66, bottom: 16, width: THIRD } as const;
   const label = (i: number) => i === SNAPSHOTS.length - 1 ? say(UI.now, lang) : String(SNAPSHOTS[i].year);
   return <main className="cb-root" data-theme={theme} style={{ position: 'fixed', inset: 0, overflow: 'hidden', userSelect: 'none' }}>
     <style>{STYLE + PANEL_STYLE}</style>
     <div ref={host} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />
-    {names.map(({ id, name, called, trust }) => <Name key={id} id={id} its={name ?? called} trust={trust} lang={lang} signs={signs} onOpen={onName} />)}
+    <div ref={overlay} hidden={uiHidden}>
+    <div ref={markerLayer} hidden={!markersShown}>
+      {names.map(({ id, name, called, trust }) => <Name key={id} id={id} its={name ?? called} trust={trust} lang={lang} signs={signs} onOpen={onName} />)}
+    </div>
     <Narration lang={lang} preference={voice} year={snapshot.year}>
     {/* the point of time, under it the ages of the houses, and at the foot the line of time: one below the other, however long they are */}
-    <div style={{ position: 'absolute', left: 16, top: 16, right: beside, bottom: 16, display: 'flex', flexDirection: 'column', gap: 10, pointerEvents: 'none' }}>
+    <div className="cb-timeline" style={{ position: 'absolute', left: 16, top: 16, right: beside, bottom: 16, display: 'flex', flexDirection: 'column', gap: 10, pointerEvents: 'none' }}>
       <div style={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
           <Panel of={snapshot.id} name={place} under={[...new Set([time, say(town.story.when, lang)])].filter(Boolean).join(' · ')} big level={1} lang={lang}
             onFold={fold} style={folded ? { flexShrink: 0 } : { minHeight: 150 }}
@@ -460,8 +491,17 @@ export default function Timeline() {
         {ages && counts && <AgePanel counts={counts} shown={ages} house={house} lang={lang} onShow={showAges} onClose={() => showAges(null)} />}
         {lost && <div role="status" className="cb-paper cb-come" style={{ flex: 'none', padding: '7px 14px' }}>{say(UI.lost, lang)}</div>}
       </div>
-      {counts && <button type="button" className="cb-paper cb-button" aria-pressed={!!ages} style={{ flex: 'none', alignSelf: 'flex-start', pointerEvents: 'auto' }}
-        onClick={(e) => { showAges(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
+      <div className="cb-tools" style={detail ? { marginRight: 0 } : undefined}>
+        {counts && <button type="button" className="cb-paper cb-button" aria-pressed={!!ages}
+          onClick={(e) => { showAges(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
+        <button type="button" className="cb-paper cb-button"
+          onClick={() => { setMarkersShown(!markersShown); keep('markers', markersShown ? '0' : '1'); }}>
+          {say(markersShown ? UI.hideMarkers : UI.showMarkers, lang)}
+        </button>
+        {(making ?? missed) != null && <div role="status" className="cb-paper cb-come" style={{ marginLeft: 'auto', padding: '7px 14px' }}>
+          {say(making != null ? UI.making : UI.missed, lang, { year: label((making ?? missed)!) })}
+        </div>}
+      </div>
       {/* the line of time: a point for every year, the one it shows filled */}
       <nav ref={timeline} className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
         {SNAPSHOTS.map((it, i) => <button key={it.id} type="button" aria-current={i === point ? 'date' : undefined} title={say(yearText(it.id, it.year).name, lang)} onClick={(e) => { if (ready) passage.current?.ask(i); e.currentTarget.blur(); }}
@@ -472,9 +512,6 @@ export default function Timeline() {
         </button>)}
       </nav>
     </div>
-    {(making ?? missed) != null && <div role="status" className="cb-paper cb-come" style={{ position: 'absolute', right: beside, bottom: 84, padding: '7px 14px' }}>
-      {say(making != null ? UI.making : UI.missed, lang, { year: label((making ?? missed)!) })}
-    </div>}
     {ready && keysShown && <KeysPanel hour={clock(hour)} lang={lang} onClose={() => setKeysShown(false)} />}
     {card && <PlaceCard card={card} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
     {open && about && <Panel of={open.id} name={say(about.name, lang)} under={say(TRUST[open.trust], lang)} underColor={TRUST_COLOR[open.trust]} lang={lang} onClose={() => setOpen(null)} style={third}
@@ -483,13 +520,14 @@ export default function Timeline() {
       <div style={{ marginTop: 10 }}><b>{say(UI.today, lang)}.</b> {say(about.today, lang)}</div>
       <div style={{ marginTop: 10 }}><b>{say(UI.source, lang)}.</b> {open.source.url ? <a href={open.source.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{open.source.text}</a> : open.source.text}</div>
     </Panel>}
-    {ready && <Settings lang={lang} theme={theme} onTheme={(it) => { setTheme(it); keep('theme', it); }} onKeys={() => setKeysShown(true)}
+    {ready && <Settings hidden={uiHidden} lang={lang} theme={theme} onTheme={(it) => { setTheme(it); keep('theme', it); }} onKeys={() => setKeysShown(true)}
       onVoice={(it) => { setVoice(it); keep('voice', it); }}
       waterSound={waterSound} onWaterSound={(on) => {
         sound.current?.setEnabled(on); setWaterSound(on); keep('fountainSound', on ? '1' : '0');
       }} />}
     </Narration>
-    <MapSheet sheet={snapshot.sheet} lang={lang} hidden={detail} />
+    <MapSheet sheet={snapshot.sheet} lang={lang} hidden={detail || uiHidden} />
+    </div>
     {!ready && <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'var(--cb-ground)', color: 'var(--cb-ink)', font: '20px Georgia, serif' }}>
       {say(blind ? UI.blind : failed ? UI.failed : UI.loading, lang, { share: Math.floor(share * 100) })}
     </div>}

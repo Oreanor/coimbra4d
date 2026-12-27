@@ -1,0 +1,275 @@
+{
+ "id": "casas-romanas-de-aeminium",
+ "kind": "other",
+ "name": {
+  "en": "Houses of Roman Aeminium",
+  "pt": "Casas romanas de Aeminium",
+  "ru": "Дома римского Аеминиума"
+ },
+ "at": [
+  -8.42597,
+  40.20739
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "of": [
+  "domus-court",
+  "house-trindade",
+  "house-se-velha",
+  "house-opposite-trindade",
+  "house-talhas",
+  "house-fernandes-tomas",
+  "house-rua-do-norte",
+  "decumanus-block"
+ ],
+ "from": 50,
+ "to": 500,
+ "short": {
+  "en": "Of the homes of the Roman town only corners and floors are left, dug up at eight places on the hill. Each house here stands where something was found, and shows what was found.",
+  "pt": "Das casas da cidade romana restam apenas cantos e pavimentos, escavados em oito sítios da colina. Cada casa está aqui onde algo se encontrou, e mostra o que se encontrou.",
+  "ru": "От жилья римского города остались только углы стен и полы, их раскопали в восьми местах холма. Каждый дом стоит здесь там, где что-то нашли, и показывает найденное."
+ },
+ "life": [
+  {
+   "year": 50,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "c20",
+    "s11"
+   ],
+   "text": {
+    "en": "The forum is made larger, and the quarter west of it is laid out anew: a great drain under the street, and beside it a building with an open walk on pillars, probably flats.",
+    "pt": "O fórum é ampliado e o quarteirão a poente é refeito: um grande esgoto sob a rua e, ao lado, um edifício com fachada porticada, provavelmente uma insula.",
+    "ru": "Форум расширяют, а квартал к западу от него перестраивают: под улицей большой сток, рядом здание с открытой галереей на столбах, вероятно, доходный дом."
+   }
+  },
+  {
+   "year": 100,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": {
+    "en": "The rich house on the top of the hill is lived in: mosaic, painted walls, a cistern, a press and a small bath of three rooms. The bath is made over about this time.",
+    "pt": "Vive-se na casa rica do alto da colina: mosaico, paredes pintadas, cisterna, lagar e um pequeno balneário de três salas. O balneário é remodelado por esta altura.",
+    "ru": "В богатом доме на вершине холма живут: мозаика, расписные стены, цистерна, пресс и маленькая баня из трёх комнат. Баню примерно тогда же переделывают."
+   }
+  },
+  {
+   "year": 400,
+   "until": 700,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": {
+    "en": "The rich house comes down in the world. Walls are set straight upon the mosaic, a new hearth is made in the kitchen, the bath and the cistern are given up.",
+    "pt": "A casa rica decai. Levantam-se paredes diretamente sobre o mosaico, faz-se nova lareira na cozinha, o balneário e a cisterna são abandonados.",
+    "ru": "Богатый дом беднеет. Стены ставят прямо на мозаику, в кухне складывают новый очаг, баню и цистерну бросают."
+   }
+  },
+  {
+   "year": 1933,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": {
+    "en": "Before the Old Cathedral two plastered walls come to light, 5 m apart, with a floor of brick tiles. Virgílio Correia takes them for the cellar of a house.",
+    "pt": "Diante da Sé Velha aparecem duas paredes rebocadas, a 5 m uma da outra, com pavimento de tijoleira. Virgílio Correia vê nelas a cave de uma habitação.",
+    "ru": "Перед старым собором открываются две оштукатуренные стены в 5 м одна от другой и пол из кирпичной плитки. Виржилиу Коррейя считает это подвалом дома."
+   }
+  },
+  {
+   "year": 2000,
+   "about": true,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": {
+    "en": "Digs in the courtyard of the University find the rich house. A room with red and yellow walls follows in the College of the Trinity.",
+    "pt": "As escavações no Pátio das Escolas encontram a casa rica. Segue-se, no Colégio da Trindade, uma sala de paredes vermelhas e amarelas.",
+    "ru": "Раскопки во дворе университета находят богатый дом. Потом в коллегии Тринидади открывают комнату с красно-жёлтыми стенами."
+   }
+  },
+  {
+   "year": 2019,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "ph19"
+   ],
+   "text": {
+    "en": "The dig at Rua Fernandes Tomás 72-74 is published: a corner of strong walls and a floor of pebbles on earth that had been brought and levelled.",
+    "pt": "Publica-se a escavação da Rua Fernandes Tomás, 72-74: um canto de paredes fortes e um pavimento de seixos sobre terra trazida e nivelada.",
+    "ru": "Выходит статья о раскопе на Руа-Фернандеш-Томаш, 72-74: угол крепких стен и пол из гальки на насыпанной и выровненной земле."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "guess",
+   "src": [
+    "c20"
+   ],
+   "who": {
+    "en": "Not known",
+    "pt": "Não se sabe",
+    "ru": "Неизвестно"
+   },
+   "how": {
+    "en": "No find names anyone who lived in these houses",
+    "pt": "Nenhum achado dá o nome de quem viveu nestas casas",
+    "ru": "Ни одна находка не называет тех, кто жил в этих домах"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "cmc26",
+   "c20"
+  ],
+  "text": {
+   "en": "Nothing is seen in the streets. The Roman tank is kept in the lowest cellar of the Casa das Talhas, where a museum room is planned.",
+   "pt": "Nas ruas nada se vê. O tanque romano conserva-se na subcave da Casa das Talhas, onde está previsto um espaço museológico.",
+   "ru": "На улицах ничего не видно. Римский водоём сохранён в нижнем подвале Каза-даш-Тальяш, там задуман музейный зал."
+  }
+ },
+ "told": {
+  "en": "How did people live in Roman Coimbra? We know surprisingly little. The hill was built over again and again, and each time the builders cut away what lay below. What is left are corners. In one place a floor of mosaic, in another a wall painted red with yellow bands, in a third a tank for water. The houses were of the hill's own limestone, uneven stones laid in lime, and they stood on steps, because hardly any ground here is level. The foot of a wall was often simply cut into the soft rock. The richest house we know stood on the top, where the University has its courtyard. It had a bath with a heated floor and a press for oil or wine. In its open court somebody had set up a kitchen, with a hearth of bricks. Walk round these houses and look for the one thing in each that was really found. The rest, the roofs, windows and doors, is our guess after the houses of Conimbriga, a day's walk to the south.",
+  "pt": "Como se vivia na Coimbra romana? Sabemos surpreendentemente pouco. A colina foi construída e reconstruída, e de cada vez os construtores cortaram o que estava por baixo. Restam cantos. Num sítio um chão de mosaico, noutro uma parede pintada de vermelho com faixas amarelas, noutro um tanque de água. As casas eram do calcário da própria colina, pedras irregulares assentes em cal, e dispunham-se em degraus, porque aqui quase não há chão plano. A base das paredes era muitas vezes talhada na rocha branda. A casa mais rica que conhecemos ficava no alto, onde a Universidade tem o seu pátio. Tinha um banho com o chão aquecido e um lagar de azeite ou vinho. No pátio aberto alguém instalou uma cozinha, com lareira de tijolo. Dê a volta a estas casas e procure em cada uma aquilo que de facto se encontrou. O resto, telhados, janelas e portas, é suposição nossa, segundo as casas de Conímbriga, a um dia de caminho para sul.",
+  "ru": "Как жили в римской Коимбре? Мы знаем на удивление мало. Холм застраивали снова и снова, и каждый раз строители срезали то, что лежало ниже. Остались уголки. В одном месте мозаичный пол, в другом стена, красная с жёлтыми полосами, в третьем водоём. Дома клали из здешнего известняка, из неровных камней на извести, и стояли они уступами, потому что ровной земли тут почти нет. Низ стены часто просто вырубали в мягкой скале. Самый богатый из известных домов стоял на вершине, где теперь двор университета. В нём были баня с тёплым полом и пресс для масла или вина. В открытом дворе кто-то устроил кухню с кирпичным очагом. Обойдите эти дома и найдите в каждом то, что действительно раскопали. Остальное, то есть крыши, окна и двери, предположено по домам Конимбриги, до которой день пути на юг."
+ },
+ "looks": [
+  {
+   "from": 50,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": "All houses: local dolomitic limestone in opus incertum, the foot cut into the soft rock, floors at different levels on terraces."
+  },
+  {
+   "from": 50,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "c13"
+   ],
+   "text": "By the houses of Conimbriga: walls plastered, roofs of tegula and imbrex at about 25 degrees, small high windows to the street, court houses of 112 to 220 square metres."
+  },
+  {
+   "from": 60,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": "Pátio das Escolas: walls of the dig cover about 24 m east-west by 16 m north-south. Cistern of 10.4 square metres with an apse, opus signinum with a small basin over it; press north of it; court with a brick hearth; bath of three rooms, the heated one on the north, a small one of 4.6 square metres, a larger one on the south; mosaic of white, blue, yellow and red."
+  },
+  {
+   "from": 50,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "c20"
+   ],
+   "text": "Trindade: one room, floor of opus signinum, walls Pompeian red with yellow bands and traces of a white line that makes corners."
+  },
+  {
+   "from": 50,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "cmc22",
+    "c20"
+   ],
+   "text": "Casa das Talhas: a structure lined with opus signinum with a half-round bead, two floors below the street; its size is not published."
+  },
+  {
+   "from": 50,
+   "to": 500,
+   "sure": "scholar",
+   "src": [
+    "ph19"
+   ],
+   "text": "Rua Fernandes Tomás 72-74: an L of mortared masonry and a pavement of pebbles and limestone tufa that covers its footing, on a levelled fill."
+  }
+ ],
+ "open": [
+  "How big any of these houses was, how many floors it had and what its front looked like.",
+  "Figure 1 of the paper of 2020 has the numbers 4 and 5 the other way round against its own text and against the street numbers (no. 46 lies north of nos. 58-66, no. 76 south of them); we follow the street numbers.",
+  "Whether the walls at Rua Fernandes Tomás 72-74 belonged to a dwelling at all: the authors call this open.",
+  "Filipe 2006, Correia 1946 and Vasconcelos 1935 have to be read in the original: they may have measures.",
+  "Whether the finds on the north of the Pátio das Escolas, by the chapel of São Miguel, belong to the same rich house (Alarcão 2008, p. 64)."
+ ],
+ "sources": [
+  {
+   "id": "c20",
+   "title": "Aeminium (Coimbra, Portugal), in: La arquitectura doméstica urbana de la Lusitania romana, MYTRA 6",
+   "author": "Helena Catarino, Ricardo Costeira da Silva, Sónia Filipe, Pedro C. Carvalho",
+   "year": 2020,
+   "page": "pp. 257-266, figs. 1-6",
+   "url": "https://igaedis.uc.pt/wp-content/uploads/2022/09/arquitetura.domestica.lusitania.IGAEDIS.pdf",
+   "read": "pages",
+   "file": "library/research-26/roman/pizzo-2020-arquitectura-domestica-urbana-de-la-lusitania-romana-doc-27f207b.pdf"
+  },
+  {
+   "id": "s11",
+   "title": "O quarteirão urbano a poente do forum de Aeminium: a sua configuração ao longo do século I d. C., Conimbriga 50",
+   "author": "Ricardo Costeira da Silva",
+   "year": 2011,
+   "page": "pp. 79-99",
+   "read": "pages",
+   "file": "library/research-26/roman/silva-2011-quarteirao-urbano-a-poente-do-forum-de-aeminium-a-sua-doc-78f01b0.pdf"
+  },
+  {
+   "id": "ph19",
+   "title": "Was There a Pre-Roman Occupation in Coimbra, Portugal? The Contribution of Rua Fernandes Thomaz, 72-74, Heritage 2",
+   "author": "Jorge Pinho, Susana Henriques",
+   "year": 2019,
+   "page": "pp. 184-206",
+   "read": "pages",
+   "file": "library/mdpi-fernandes-tomas/pre-roman-occupation-in-coimbra-doc-a626d96.pdf"
+  },
+  {
+   "id": "c13",
+   "title": "A Arquitectura Doméstica de Conimbriga e as Estruturas Económicas e Sociais da Cidade Romana, Anexos de Conimbriga 5",
+   "author": "Virgílio Hipólito Correia",
+   "year": 2013,
+   "page": "pp. 195-246",
+   "read": "pages",
+   "file": "library/conimbriga-content-1/correia-2013-arquitectura-domestica-de-conimbriga-e-as-estruturas-economicas-conimbriga-content-1.pdf"
+  },
+  {
+   "id": "cmc22",
+   "title": "CM de Coimbra dá nova vida à Casa das Talhas",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2022,
+   "page": "whole page",
+   "read": "pages",
+   "file": "library/web/coimbra-pt-2022-12-cm-de-coimbra-da-nova-vida-a-casa-das-talhas-com-ob-04820f/text.txt"
+  },
+  {
+   "id": "cmc26",
+   "title": "Casa das Talhas recebe novos moradores após reabilitação",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2026,
+   "page": "whole page",
+   "read": "pages",
+   "file": "library/web/coimbra-pt-2026-10-casa-das-talhas-recebe-novos-moradores-apos-reabili-aa33eb/text.txt"
+  }
+ ]
+}

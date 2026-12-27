@@ -1,9 +1,10 @@
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from './build.ts';
 import type { Ground, P, Street } from './city.ts';
-import { RANK, courseOf, liftOf, pavingOf, type Paving } from './paving.ts';
+import { pavingRank, courseOf, liftOf, pavingOf, type Paving } from './paving.ts';
 import type { Path } from './walls.ts';
 import { waterIn } from './years.ts';
+import { streetGrade } from './streetGrade.ts';
 
 // Where ways with pavements meet. Along its length such a street is a ribbon (ways.ts); a ribbon each, though, leaves scraps of kerb and holes between them
 // where three ways come together at a sharp angle, or two run side by side. So near another way the ribbons stop, and one surface is
@@ -51,18 +52,21 @@ export class Junctions {
   private readonly ways: Way[];
   private readonly squares: { ring: P[]; box: Box }[];
   private readonly ground: Ground;
+  private readonly modern: boolean;
   private readonly cell: number;
   private readonly kerb: number;
   private readonly dry: number;
   private readonly blocks = new Map<string, Block>();
   private readonly heights = new Map<number, number>();
   private readonly found = new Map<string, [number, number][]>();
+  private readonly grades = new Map<Street, ReturnType<typeof streetGrade>>();
 
   constructor(streets: readonly Street[], ground: Ground, detail: Detail, year: number) {
+    this.modern = year === 2026;
     this.ground = ground; this.cell = CELL[detail] ?? CELL[1]; this.kerb = detail ? 0 : KERB; this.dry = waterIn(year) + 0.4;
     this.ways = streets.filter((s) => s.kind !== 'bridge' && s.kind !== 'square' && s.line.length > 1).map((way) => {
       const paving = pavingOf(way, year), path = courseOf(way), half = way.width / 2;
-      return { way, path, half, road: half - (paving.side ?? 0), paving, paved: !!paving.side, lift: liftOf(way, detail), rank: RANK[way.kind] * 100 + way.width, box: boxOf(path.points, half) };
+      return { way, path, half, road: half - (paving.side ?? 0), paving, paved: !!paving.side, lift: liftOf(way, detail), rank: pavingRank(way), box: boxOf(path.points, half) };
     });
     this.squares = streets.filter((s) => s.kind === 'square' && s.line.length > 2).map((s) => ({ ring: [...s.line, s.line[0]], box: boxOf(s.line, 0) }));
   }
@@ -147,7 +151,21 @@ export class Junctions {
       const p = w.path.spot(w.path.nearest([x, z]).s), d = Math.hypot(x - p.x, z - p.z) || 1, t = w.road / d;
       most = Math.max(most, Math.max(ground(p.x + (x - p.x) * t, p.z + (z - p.z) * t) + up, this.dry) + (d - w.road) * 0.3);
     }
-    const bed = Math.max(g + up + more, this.dry), y = free || most === -Infinity ? bed : Math.min(bed, most);
+    const bed = Math.max(g + up + more, this.dry);
+    let y = free || most === -Infinity ? bed : Math.min(bed, most);
+    // Sample the same transverse sections as the ribbons at their ends.
+    // At a fork blend all approaches, regardless of which one draws this cell.
+    let weight = 0, target = 0;
+    if (this.modern) for (const { w, off } of beside) {
+      if (w.paving.way !== 'asphalt') continue;
+      let grade = this.grades.get(w.way);
+      if (!grade) this.grades.set(w.way, grade = streetGrade(w.way, ground, w.road));
+      const { s } = w.path.nearest([x, z]), p = w.path.spot(s);
+      const k = Math.min(1, (w.half + NEAR - off) / NEAR) ** 2;
+      target += k * grade(s, (x - p.x) * p.nx + (z - p.z) * p.nz);
+      weight += k;
+    }
+    if (weight) y = Math.max(free ? y : y - 0.04, target / weight + up, this.dry);
     this.heights.set(key, y);
     return y;
   }
@@ -155,7 +173,7 @@ export class Junctions {
   /** How high the surface laid here together lies at a place. */
   top(x: number, z: number) {
     const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell), { near } = this.block(Math.floor(i / BLOCK), Math.floor(j / BLOCK)), u = x / cell - i, v = z / cell - j, [a, b, c, d] = [this.height(i, j, near), this.height(i + 1, j, near), this.height(i + 1, j + 1, near), this.height(i, j + 1, near)];
-    return Math.max(a + (b - a) * u + (c - b) * v, a + (c - d) * u + (d - a) * v);
+    return u >= v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
   }
 
   /** Whether a place is laid here together, a hand's breadth inside its edge: a lane without pavements that comes in is not to be drawn over it a second time. */
@@ -196,9 +214,14 @@ export class Junctions {
       const knots = ks.map((k, n): Knot => ({ x: x + (n === 1 || n === 2 ? cell : 0), z: z + (n > 1 ? cell : 0), y: 0, road: road[k], out: out[k] }));
       if (knots.every((k) => skip(k.x, k.z))) continue;
       knots.forEach((k, n) => { k.y = this.height(i + (n === 1 || n === 2 ? 1 : 0), j + (n > 1 ? 1 : 0), near); });
-      if (both[0] && both[1] && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => w.paving.way === me.paving.way || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
-      if (both[0]) this.lay(kit, [knots[0], knots[1], knots[2]], near, me);
-      if (both[1]) this.lay(kit, [knots[0], knots[2], knots[3]], near, me);
+      // A one-way Metrobus lane can pass between all four corners of a
+      // 4 m cell. Split only cells along its course, on the same two planes.
+      const step = near.reduce((by, w) => w.paving.way === 'busAsphalt' &&
+        toWay(w, x + cell / 2, z + cell / 2) <= w.road + cell * Math.SQRT1_2
+        ? Math.min(by, w.road < 3 ? 1 : 2) : by, cell);
+      if (step === cell && both[0] && both[1] && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => w.paving.way === me.paving.way || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
+      if (both[0]) this.lay(kit, [knots[0], knots[1], knots[2]], near, me, cell / step);
+      if (both[1]) this.lay(kit, [knots[0], knots[2], knots[3]], near, me, cell / step);
     }
     // as large as they go without leaving the land by more than a finger's breadth
     const high = (i: number, j: number) => this.heights.get(keyOf(i, j))!;
@@ -223,15 +246,22 @@ export class Junctions {
   }
 
   /** One triangle of the net: cut along the kerb and along the outer edge. */
-  private lay(kit: MeshKit, three: readonly Knot[], near: readonly Passing[], me: Way) {
+  private lay(kit: MeshKit, three: readonly Knot[], near: readonly Passing[], me: Way, divisions: number) {
+    if (divisions > 1) {
+      const mid = (a: Knot, b: Knot) => ({ x: (a.x+b.x)/2, z: (a.z+b.z)/2, y: (a.y+b.y)/2, road: (a.road+b.road)/2, out: (a.out+b.out)/2 });
+      const [a,b,c] = three, u = mid(a,b), v = mid(b,c), w = mid(c,a);
+      for (const piece of [[a,u,w],[b,v,u],[c,w,v],[u,v,w]]) this.lay(kit, piece, near, me, divisions / 2);
+      return;
+    }
     const { kerb } = this, whole = cut(three, 'out', 0, -1); if (whole.length < 3) return;
     const flat = (ring: readonly Knot[], h: number, m: string) => { if (ring.length < 3) return; kit.material = m; kit.fan(ring.map((k) => v3(k.x, k.y + h, k.z)), UP); };
     // the sides: of the kerb towards the roadway, of all of it outwards
     const side = (ring: readonly Knot[], of: 'road' | 'out', low: number, high: number) => { for (let n = 0; n < ring.length; n++) { const a = ring[n], b = ring[(n + 1) % ring.length]; if (a[of] !== 0 || b[of] !== 0) continue; const c = ring.find((k) => k[of] !== 0); if (!c) continue; const ux = b.x - a.x, uz = b.z - a.z, k = ux * (c.z - a.z) - uz * (c.x - a.x) > 0 ? 1 : -1; kit.material = 'stone'; kit.quad(v3(a.x, a.y + low, a.z), v3(b.x, b.y + low, b.z), v3(b.x, b.y + high, b.z), v3(a.x, a.y + high, a.z), v3(uz * k, 0, -ux * k)); } };
     const road = cut(whole, 'road', 0, -1), walk = cut(whole, 'road', 0, 1), HIGH = me.paving.high ?? KERB_HIGH;
-    if (road.length > 2) { this.pave(kit, road, near, me); side(road, 'out', -SKIRT, 0); }
+    const skirt = this.modern && me.paving.way === 'asphalt' ? 5 : SKIRT;
+    if (road.length > 2) { this.pave(kit, road, near, me); side(road, 'out', -skirt, 0); }
     if (walk.length < 3) return;
-    side(walk, 'road', 0, HIGH); side(walk, 'out', -SKIRT, HIGH);
+    side(walk, 'road', 0, HIGH); side(walk, 'out', -skirt, HIGH);
     if (kerb) { flat(cut(walk, 'road', kerb, -1), HIGH, me.paving.kerb!); flat(cut(walk, 'road', kerb, 1), HIGH, me.paving.walk!); } else flat(walk, HIGH, me.paving.walk!);
   }
 

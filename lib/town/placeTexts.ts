@@ -7,6 +7,19 @@ type Text = Record<Lang, string>;
  * name speaks of its place alone. Facts: the sources of monuments.json and docs/coimbra-timeline (library, castle/annals.json).
  */
 export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text }> = {
+  'papa-joao-paulo-ii': {
+    name: { en: 'Pope John Paul II', pt: 'Papa João Paulo II', ru: 'Папа Иоанн Павел II' },
+    about: {
+      en: 'John Paul II came to Coimbra on 15 May 1982. Cabral Antunes portrayed him with both hands raised in greeting. The municipality of Gouveia gave the granite pedestal. The monument was unveiled on 18 May 1985.',
+      pt: 'João Paulo II visitou Coimbra a 15 de maio de 1982. Cabral Antunes representou o papa com as duas mãos erguidas em saudação. A Câmara Municipal de Gouveia ofereceu o pedestal de granito. O monumento foi inaugurado a 18 de maio de 1985.',
+      ru: 'Иоанн Павел II посетил Коимбру 15 мая 1982 года. Скульптор Кабрал Антунеш изобразил Папу с поднятыми в приветствии руками. Гранитный постамент подарил город Говейя. Памятник открыли 18 мая 1985 года.',
+    },
+    today: {
+      en: 'The bronze figure stands on the grass in the middle of the roundabout beside the aqueduct. The lower date on the pedestal is the day of the visit.',
+      pt: 'A figura de bronze ergue-se no relvado da rotunda junto aos Arcos do Jardim. A data mais abaixo no pedestal assinala o dia da visita.',
+      ru: 'Бронзовая фигура стоит на газоне посреди круговой развязки у акведука. Нижняя дата на постаменте напоминает о дне визита.',
+    },
+  },
   // ---- the river, in every year --------------------------------------------------
   mondego: {
     name: { en: 'Mondego', pt: 'Mondego', ru: 'Мондегу' },
@@ -292,14 +305,92 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'domus-court': {
     name: { en: 'House with a mosaic', pt: 'Casa do mosaico', ru: 'Дом с мозаикой' },
     about: {
-      en: 'A rich house of the 1st and 2nd centuries, lived in until the 4th or 5th. The dig found a room with a mosaic, a cistern, a press and a bath with a heated floor. Where its outer walls ran is a guess.',
-      pt: 'Uma casa rica dos séculos I e II, habitada até ao IV ou V. A escavação encontrou uma sala com mosaico, uma cisterna, um lagar e um banho com o chão aquecido. O traçado das paredes exteriores é uma suposição.',
-      ru: 'Богатый дом I–II веков, в нём жили до IV или V века. При раскопках нашли комнату с мозаикой, цистерну, пресс и баню с подогревом пола. Где проходили наружные стены, предположено.',
+      en: 'A rich house of the 1st and 2nd centuries, lived in until the 4th or 5th. Look into its courts from above: a floor of mosaic, a kitchen with a brick hearth, a press for oil or wine, a small bath with a heated floor, and a cistern under the pink yard. All of this was dug up and lies here as on the plan. The outer walls, the rooms on the street and the garden are a guess.',
+      pt: 'Uma casa rica dos séculos I e II, habitada até ao IV ou V. Espreite os pátios de cima: um chão de mosaico, uma cozinha com lareira de tijolo, um lagar de azeite ou vinho, um pequeno banho com o chão aquecido e uma cisterna sob o pátio rosado. Tudo isto foi escavado e está aqui como na planta. As paredes exteriores, as salas da rua e o jardim são suposição.',
+      ru: 'Богатый дом I–II веков, в нём жили до IV или V века. Загляните в его дворы сверху: мозаичный пол, кухня с кирпичным очагом, пресс для масла или вина, маленькая баня с подогревом пола и цистерна под розовым двориком. Всё это раскопали, и лежит оно здесь, как на плане. Наружные стены, комнаты вдоль улицы и сад предположены.',
     },
     today: {
       en: 'It was found in 2000 under the courtyard of the University, the Pátio das Escolas.',
       pt: 'Foi encontrada em 2000 sob o Pátio das Escolas, na Universidade.',
       ru: 'Его нашли в 2000 году под двором университета, Патиу-даш-Эшколаш.',
+    },
+  },
+  'house-trindade': {
+    name: { en: 'House with a painted room', pt: 'Casa da sala pintada', ru: 'Дом с расписной комнатой' },
+    about: {
+      en: 'One room of this house is known. It was partly cut into the rock. The floor was of lime and crushed tile, the walls were red with yellow bands and a thin white line. Look for it on the left side of the house, through the wide opening. The rest of the house is our guess, after the houses of Conimbriga.',
+      pt: 'Desta casa conhece-se uma sala, em parte talhada na rocha. O chão era de cal e telha moída, as paredes vermelhas, com faixas amarelas e um fino traço branco. Procure-a no lado esquerdo da casa, pela abertura larga. O resto da casa é suposição nossa, segundo as casas de Conímbriga.',
+      ru: 'От этого дома известна одна комната. Её частью вырубили в скале. Пол был из извести с толчёной черепицей, стены красные, с жёлтыми полосами и тонкой белой линией. Ищите её с левой стороны дома, в широком проёме. Остальной дом предположен по домам Конимбриги.',
+    },
+    today: {
+      en: 'It was found when the College of the Trinity was rebuilt for the University. How the lines on the wall went on is not known: here they are finished by guess.',
+      pt: 'Foi encontrada quando o Colégio da Trindade foi reconstruído para a Universidade. Não se sabe como continuavam as linhas da parede: aqui estão completadas por suposição.',
+      ru: 'Её нашли, когда коллегию Тринидади перестраивали для университета. Как шли линии на стене дальше, неизвестно: здесь они дорисованы по догадке.',
+    },
+  },
+  'house-se-velha': {
+    name: { en: 'House over a cellar', pt: 'Casa com cave', ru: 'Дом с подвалом' },
+    about: {
+      en: 'In 1933 two plastered walls were dug up before the Old Cathedral, five metres apart, with a floor of brick tiles and the cut rock at the end. It was probably the cellar of a house. Bricks of round columns were found too, so the owner was not poor. Look in at the lower end of the house. What stood over the cellar is a guess.',
+      pt: 'Em 1933 escavaram-se diante da Sé Velha duas paredes rebocadas, a cinco metros uma da outra, com chão de tijoleira e a rocha talhada ao fundo. Era provavelmente a cave de uma casa. Apareceram também tijolos de colunas, por isso o dono não era pobre. Espreite pelo lado mais baixo da casa. O que havia por cima da cave é suposição.',
+      ru: 'В 1933 году перед старым собором раскопали две оштукатуренные стены в пяти метрах одна от другой, пол из кирпичной плитки и вырубленную скалу в конце. Вероятно, это подвал дома. Нашли и кирпичи от круглых колонн, значит, хозяин был не беден. Загляните внутрь с нижнего конца дома. Что стояло над подвалом, предположено.',
+    },
+    today: {
+      en: 'The find lies under the square before the Old Cathedral. The place on our map is good to about 15 metres.',
+      pt: 'O achado está sob o largo da Sé Velha. No nosso mapa, o lugar é certo até cerca de 15 metros.',
+      ru: 'Находка лежит под площадью перед старым собором. На нашей карте место верно примерно до 15 метров.',
+    },
+  },
+  'house-opposite-trindade': {
+    name: { en: 'House with a concrete floor', pt: 'Casa do chão de betão', ru: 'Дом с бетонным полом' },
+    about: {
+      en: 'The Romans poured concrete too: lime, sand and stones. A wall and a floor of it came to light when a house opposite the church of the Trinity was being rebuilt. Nothing more has been published. The house on its terrace, the yard and the jars are our guess.',
+      pt: 'Os Romanos também faziam betão, de cal, areia e pedras. Uma parede e um chão assim apareceram quando se reconstruía uma casa em frente da igreja da Trindade. Nada mais se publicou. A casa no seu terraço, o pátio e as ânforas são suposição nossa.',
+      ru: 'Бетон был и у римлян: известь, песок и камни. Стена и пол из него открылись, когда перестраивали дом напротив церкви Тринидади. Больше о находке ничего не напечатано. Дом на террасе, двор и кувшины предположены нами.',
+    },
+    today: {
+      en: 'It lies opposite the church of the College of the Trinity and is known from a short notice. The place is good to about 15 metres.',
+      pt: 'Fica em frente da igreja do Colégio da Trindade e conhece-se por uma breve notícia. O lugar é certo até cerca de 15 metros.',
+      ru: 'Она лежит напротив церкви коллегии Тринидади и известна по короткому сообщению. Место верно примерно до 15 метров.',
+    },
+  },
+  'house-talhas': {
+    name: { en: 'House with a water tank', pt: 'Casa do tanque romano', ru: 'Дом с водоёмом' },
+    about: {
+      en: 'Two floors below the street, under the Casa das Talhas, lies a Roman tank. Its walls are plastered. The floor is of lime and crushed tile, rounded off along the walls to keep the water in. Look for it on the terrace behind the house, on the side of the river. The house and the size of the tank are a guess.',
+      pt: 'Dois pisos abaixo da rua, sob a Casa das Talhas, há um tanque romano. As paredes são rebocadas. O chão é de cal e telha moída, arredondado junto às paredes para reter a água. Procure-o no terraço atrás da casa, do lado do rio. A casa e o tamanho do tanque são suposição.',
+      ru: 'Двумя этажами ниже улицы, под Каза-даш-Тальяш, лежит римский водоём. Стены у него оштукатурены. Пол из извести с толчёной черепицей, вдоль стен он скруглён, чтобы вода не уходила. Ищите его на террасе за домом, со стороны реки. Дом и размер водоёма предположены.',
+    },
+    today: {
+      en: 'A tower and then the town wall were built upon it. The Casa das Talhas was rebuilt from 2022 to 2025, and its cellars are to be a small museum.',
+      pt: 'Sobre ele fizeram uma torre e depois a muralha da cidade. A Casa das Talhas foi reconstruída entre 2022 e 2025, e nas caves está previsto um pequeno museu.',
+      ru: 'На нём построили башню, а потом и городскую стену. Каза-даш-Тальяш восстановили между 2022 и 2025 годами, в её подвалах должен быть маленький музей.',
+    },
+  },
+  'house-fernandes-tomas': {
+    name: { en: 'House with a pebble floor', pt: 'Casa do chão de seixos', ru: 'Дом с полом из гальки' },
+    about: {
+      en: 'The slope is steep, so earth was brought here and levelled, and pebbles were laid on it. Beside them stood a corner of strong walls, later built into the town wall. Was it a home or a store near the river port? The finds do not say. Here it is both: rooms on the street, a store in the yard. That is a guess.',
+      pt: 'A encosta é íngreme: trouxeram terra, nivelaram-na e assentaram seixos por cima. Ao lado havia um canto de paredes fortes, mais tarde metido na muralha da cidade. Seria uma casa ou um armazém perto do porto do rio? Os achados não o dizem. Aqui é as duas coisas: quartos para a rua, armazém no pátio. É suposição.',
+      ru: 'Склон крутой, поэтому сюда насыпали земли, выровняли её и выложили галькой. Рядом был угол крепких стен, потом он вошёл в городскую стену. Жили здесь или держали склад у речного порта? По находкам не понять. У нас и то и другое: комнаты на улицу, склад во дворе. Это догадка.',
+    },
+    today: {
+      en: 'It was found under the house at Rua Fernandes Tomás 72 to 74 and published in 2019.',
+      pt: 'Foi encontrado sob a casa da Rua Fernandes Tomás, 72 a 74, e publicado em 2019.',
+      ru: 'Его нашли под домом 72–74 на Руа-Фернандеш-Томаш, статья о раскопках вышла в 2019 году.',
+    },
+  },
+  'house-rua-do-norte': {
+    name: { en: 'House by Rua do Norte', pt: 'Casa da Rua do Norte', ru: 'Дом у Руа-ду-Норте' },
+    about: {
+      en: 'Only a piece of wall and layers of Roman days were found here, behind the Old Cathedral. So this steep lane was built up. We have drawn a plain house as the hill would have it: the lower floor cut into the rock, the upper one with a door on its side straight to the slope.',
+      pt: 'Aqui, atrás da Sé Velha, só se encontraram um pedaço de parede e camadas do tempo dos Romanos. Portanto, esta viela íngreme tinha construções. Desenhámos uma casa simples, como a encosta a pede: o piso de baixo talhado na rocha, o de cima com uma porta ao lado, direta para a encosta.',
+      ru: 'Здесь, за старым собором, нашли только кусок стены и слои римского времени. Значит, этот крутой переулок был застроен. Мы нарисовали простой дом, какой просится на такой склон: нижний этаж врезан в скалу, из верхнего сбоку есть дверь прямо на склон.',
+    },
+    today: {
+      en: 'The place is good to about 15 metres. The house itself is a guess.',
+      pt: 'O lugar é certo até cerca de 15 metros. A casa em si é suposição.',
+      ru: 'Место верно примерно до 15 метров. Сам дом предположен.',
     },
   },
   alcacova: {
@@ -536,6 +627,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'From 1550 the college of São Paulo was built on the ruins. The University’s General Library is there now.',
       pt: 'A partir de 1550 construiu-se sobre as ruínas o Colégio de São Paulo. Hoje está ali a Biblioteca Geral da Universidade.',
       ru: 'С 1550 года на развалинах строили коллегию Сан-Паулу. Теперь там Главная библиотека университета.',
+    },
+  },
+  'old-letters': {
+    name: { en: 'Faculty of Letters', pt: 'Faculdade de Letras', ru: 'Факультет словесности' },
+    about: {
+      en: 'In 1912 the new faculty was given the unfinished walls of a students’ theatre. Augusto da Silva Pinto made a house in the classical manner of them, with arches, half columns and a gable. The work went on until 1929. Lawns and three stairs lay before the doors.',
+      pt: 'Em 1912 a nova faculdade recebeu as paredes por acabar de um teatro académico. Augusto da Silva Pinto fez delas um edifício de gosto clássico, com arcos, meias colunas e frontão. As obras duraram até 1929. Diante das portas havia relvados e três escadas.',
+      ru: 'В 1912 году новому факультету отдали недостроенные стены студенческого театра. Аугушту да Силва Пинту сделал из них здание в классическом духе, с арками, полуколоннами и фронтоном. Работы шли до 1929 года. Перед дверями лежали газоны и три лестницы.',
+    },
+    today: {
+      en: 'The faculty moved across the street in 1951. Its old walls are inside the General Library, inaugurated in 1956.',
+      pt: 'A faculdade mudou-se em 1951 para o outro lado da rua. As velhas paredes estão dentro da Biblioteca Geral, inaugurada em 1956.',
+      ru: 'В 1951 году факультет переехал через улицу. Старые стены остались внутри Главной библиотеки, открытой в 1956 году.',
     },
   },
   'general-library': {

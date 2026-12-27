@@ -10,9 +10,12 @@ import { setHouses } from './plots.mjs';
 import { readBlocks } from './outlines.mjs';
 import { seenOutlines } from './seen.mjs';
 import { bakeOrder } from './earlyPlots.mjs';
+import { detailHouses, detailStreets } from './details1500.mjs';
+import { fitMedievalWalls, originalHouse, sampleWalls } from './medievalWalls.mjs';
 import { fitted } from './widths.mjs';
 import { withCourts } from './courts.mjs';
 import { withLidar } from './lidar.mjs';
+import { present } from './present.mjs';
 
 export const readCity = () => Object.fromEntries(['streets', 'quarters', 'walls', 'monuments', 'sites'].map((name) => {
   const file = new URL(`../../data/${name}.json`, import.meta.url);
@@ -32,19 +35,26 @@ function readSnapshot(ref, requiredFor) {
   if (town.year !== ref.year) throw new Error(`Expected ${ref.year} in ${file}`);
   return town;
 }
+// Fix the input of the already published 1185 study independently of later revisions.
+// The forward pass in 1500 cannot become evidence for the 1185 plans that produced it.
+const kingdomReference = JSON.parse(readFileSync(new URL('../../data/kingdom-reference.json', import.meta.url), 'utf8'));
 export function referenceTown(year) {
   if (year < 1000) return null;
   if (year === 1000) return readSnapshot(YEARS.find(y => y.year === 650), year);
-  return readSnapshot(YEARS.find(y => y.year > year), year === 1185 ? year : undefined);
+  if (year === 1185) return kingdomReference;
+  return readSnapshot(YEARS.find(y => y.year > year), year === 1500 ? year : undefined);
 }
 /** About 1570 too the plots are those of the plan of about 1880 and of the houses that still stand, as setHouses has it from 1600 on: streets and blocks keep their lines while houses are replaced one by one. */
 const plan = (year) => year >= 1560 && year < 1600 ? [seenOutlines(), readBlocks()] : [undefined, undefined];
-export function townOf(city, year, ground, after = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true) {
+export function townOf(city, year, ground, after = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true, shadows = true, silhouettes = true, multi = true) {
   const all = cityIn(city, year), now = { ...all, streets: joined(all.streets, year) }, monuments = now.monuments.map((m) => settled(m, ground));
-  const previous = year === 1185 ? readSnapshot(YEARS.find(y => y.year === 1000), year) : undefined;
-  const houses = setHouses({ ...now, monuments, previous, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
-  const town = { year, streets: fitted(now.streets, houses, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
-  return withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours);
+  const previous = year === 1185 ? readSnapshot(YEARS.find(y => y.year === 1000), year)
+    : year === 1500 ? readSnapshot(YEARS.find(y => y.year === 1185), year) : undefined;
+  if (year === 1500) previous.houses = previous.houses.map(h => originalHouse(h, 1185));
+  const lots = setHouses({ ...now, monuments, previous, reference1500: kingdomReference, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
+  const houses = detailHouses(fitMedievalWalls(lots, year, ground), year, ground, sampleWalls);
+  const town = { year, streets: detailStreets(fitted(now.streets, houses, year), year, houses), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
+  return present(withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours, shadows, silhouettes, multi));
 }
 /** The relief of a snapshot (RELIEF: this one for all of them; LANDS: a folder of lands not yet in public/); one that has none of its own yet stands on Aeminium's. */
 export const reliefOf = (id) => { if (process.env.RELIEF) return process.env.RELIEF; const lands = `${process.env.LANDS}/${id}/dem/14`; if (process.env.LANDS && existsSync(lands)) return lands; const own = `${PUBLIC}/${id}/dem/14`; return existsSync(own) ? own : `${PUBLIC}/aeminium/dem/14`; };
@@ -58,10 +68,12 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('scripts/town/bake.mjs')) {
     const town = townOf(city, year, await groundOf(option('relief') ?? reliefOf(id)), undefined,
       !process.argv.includes('--simple-roofs'), !process.argv.includes('--no-ortho'), !process.argv.includes('--no-cmc'),
       !process.argv.includes('--no-local-roofs'), !process.argv.includes('--no-repeated-roofs'),
-      !process.argv.includes('--no-neighbour-roofs'));
+      !process.argv.includes('--no-neighbour-roofs'), !process.argv.includes('--no-shadow-roofs'),
+      !process.argv.includes('--no-silhouette-roofs'), !process.argv.includes('--no-multi-roofs'));
     const folder = `${option('to') ?? PUBLIC}/${id}`, file = gzipSync(JSON.stringify(town), { level: 9 });
     mkdirSync(folder, { recursive: true });
     writeFileSync(`${folder}/town.json.gz`, file);
     console.log(id, `${town.houses.length} houses, ${town.streets.length} streets, ${town.walls.length} walls, ${town.monuments.length} buildings, ${Math.round(file.length / 1024)} KB`);
   }
+  if (!option('to')) (await import('../../docs/catalog/status/refresh.mjs')).refreshStatus();
 }

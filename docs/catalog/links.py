@@ -26,7 +26,7 @@ def text_files():
                 p = Path(parent) / name
                 if p == HERE / 'forum-650' / 'scene.js':  # Generated from model.mjs and viewer.mjs
                     continue
-                if p.parent == HERE and (name in ('data.js', 'file-links.js', 'tags.js', 'rossa-ocr.json',
+                if p.parent == HERE and (name in ('data.js', 'usage-data.js', 'file-links.js', 'tags.js', 'rossa-ocr.json',
                                                 'loureiro-i-data.js', 'loureiro-i-ocr.js', 'loureiro-ii-data.js', 'loureiro-ii-ocr.js') or p.suffix == '.tsv'):
                     continue
                 if p.is_relative_to(LIBRARY / 'found') and name != 'found.json':
@@ -115,10 +115,14 @@ def publish_links():
     (HERE / 'file-links.js').write_text('window.atlasLinks=' + payload + ';\n', 'utf8')
 
 
-FILE = re.compile(r'(?<![\w-])([a-z0-9-]+\.(?:pdf(?:\.txt)?|(?:jpg|png|gif|webp|tif)(?:\.jpg)?))\b(?:#page=(\d+))?')
+FILE = re.compile(r'(?<![\w-])([a-z0-9-]+\.(?:pdf(?:\.txt)?|txt|(?:jpg|png|gif|webp|tif)(?:\.jpg)?))\b(?:#page=(\d+))?')
 if __name__ == '__main__':
     with (HERE / 'files.tsv').open(encoding='utf-8-sig') as f:
         for row in csv.DictReader(f, delimiter='\t'):
+            # Saved research articles can have only a text copy. Ignore generic text sidecars.
+            if row['path'].endswith('.txt') and not row['path'].endswith('.pdf.txt') and not re.search(
+                    r'/research-\d+/(?:web|pdf)/', row['path']):
+                continue
             if not row['warning'] and FILE.fullmatch(Path(row['path']).name):
                 register(DOCS / row['path'])
     for folder in (HERE / 'cmc/evidence', ROOT / 'output/pdf/santa-clara-a-velha'):
@@ -128,6 +132,12 @@ if __name__ == '__main__':
     for p in text_files():
         collect(p)
     collect_loureiro()
+    import sevelha
+    for line, row in enumerate(sevelha.inventory(), 2):
+        target = 'docs/' + row['path']
+        LINKS[target, 'docs/catalog/sevelha-i.tsv'].add(str(line))
+        if row['status'] != 'reject':
+            LINKS[target, 'docs/' + sevelha.READER].add(row['stamp'])
     with (HERE / 'file-links.tsv').open('w', encoding='utf-8-sig', newline='') as f:
         writer = csv.writer(f, delimiter='\t', lineterminator='\n')
         writer.writerow(['target', 'referenced_by', 'lines_or_folder'])

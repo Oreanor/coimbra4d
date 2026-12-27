@@ -29,7 +29,8 @@ export function pavingOf({ kind, width, id = '' }: Pick<Street, 'kind' | 'width'
   if (year < 1850) return kind === 'square' ? { way: year < 1700 ? 'gravel' : 'cobbles' } : kind === 'road' ? { way: 'earth', middle: 'gravel', worn: 0.55 } : kind === 'lane' && year < 1550 ? { way: 'earth' } : { way: 'cobbles', middle: 'paving', worn: 0.5 / width };
   // the railway to Lousã, and the red lanes of the Metrobus on its bed: no pavements
   if (/^linha-/.test(id)) return { way: 'gravel' };
-  if (/^metrobus-/.test(id)) return { way: 'panelBrown', lines: width >= 6 };
+  if (id.startsWith('metrobus-')) return { way: 'busAsphalt', lines: width >= 6 };
+  if (id === 'praca-da-republica-hoje') return { way: 'setts' };
   // The climb to the Arco do Castelo (alta-102, 144, 280), and the walk from
   // Porta Férrea towards D. Dinis (Rua Larga panorama, June 2026).
   if ((year === 1934 && id === 'rua-de-sao-bento') || (year >= 1960 && id === 'rua-larga'))
@@ -43,6 +44,8 @@ export function pavingOf({ kind, width, id = '' }: Pick<Street, 'kind' | 'width'
 }
 
 export const RANK = { lane: 0, steps: 0, street: 1, road: 2, square: 3, bridge: 4 } as const;
+// In a shared surface, the reserved lane continues across the wider carriageway.
+export const pavingRank = (w: Street) => w.id.startsWith('metrobus-') ? 290 : RANK[w.kind] * 100 + w.width;
 export const liftOf = (way: Street, detail: Detail) => (0.06 + RANK[way.kind] * 0.018 + seedOf(way.id) % 7 * 0.002) * [1, 2.5, 6][detail];
 
 /** A map's line often ends in a little hook that only says which street it joins: within the street's own half width it is no part of it. */
@@ -51,12 +54,14 @@ export function unhooked(line: readonly P[], width: number): P[] {
   return hook(hook([...line]));
 }
 /** A line with its corners eased, so that a wide way does not fold on the inner side of a bend. */
-export function eased(line: readonly P[], by: number): P[] {
+export function eased(line: readonly P[], by: number, sweep = false): P[] {
   const out: P[] = [line[0]];
   for (let i = 1; i + 1 < line.length; i++) {
     const [a, b, c] = [line[i - 1], line[i], line[i + 1]], la = Math.hypot(a[0] - b[0], a[1] - b[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]), turn = Math.abs(Math.atan2((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]), (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])));
-    if (turn < 0.12 || la < 0.3 || lc < 0.3) { out.push(b); continue; }
-    const k = Math.min(by * Math.min(1.6, turn), la * 0.46, lc * 0.46), p: P = [b[0] + (a[0] - b[0]) * k / la, b[1] + (a[1] - b[1]) * k / la], q: P = [b[0] + (c[0] - b[0]) * k / lc, b[1] + (c[1] - b[1]) * k / lc], n = Math.max(2, Math.ceil(turn / 0.35));
+    if (turn < (sweep ? 0.02 : 0.12) || la < 0.3 || lc < 0.3) { out.push(b); continue; }
+    // On the long, shallow bends at the aqueduct a fillet of one metre
+    // leaves a visible kink. Use the same tangent length along both kerbs.
+    const k = Math.min(sweep ? 8 : by * Math.min(1.6, turn), la * 0.46, lc * 0.46), p: P = [b[0] + (a[0] - b[0]) * k / la, b[1] + (a[1] - b[1]) * k / la], q: P = [b[0] + (c[0] - b[0]) * k / lc, b[1] + (c[1] - b[1]) * k / lc], n = Math.max(sweep ? 8 : 2, Math.ceil(turn / 0.35));
     for (let j = 0; j <= n; j++) { const t = j / n, e = 1 - t; out.push([p[0] * e * e + 2 * b[0] * e * t + q[0] * t * t, p[1] * e * e + 2 * b[1] * e * t + q[1] * t * t]); }
   }
   out.push(line.at(-1)!);
@@ -67,7 +72,7 @@ const COURSES = new WeakMap<Street, Path>();
 /** The middle of a street as it is drawn: without its hooks, its corners eased. */
 export function courseOf(way: Street): Path {
   let path = COURSES.get(way);
-  if (!path) COURSES.set(way, path = pathOf(eased(unhooked(way.line, way.width), Math.max(2, way.width * 0.75))));
+  if (!path) COURSES.set(way, path = pathOf(eased(unhooked(way.line, way.width), Math.max(2, way.width * 0.75), way.id === 'calcada-martim-de-freitas')));
   return path;
 }
 /** What there is of a way at a place along it: the middle of it, m to the side of its line, and what share of its width; none where it is as wide all along. */

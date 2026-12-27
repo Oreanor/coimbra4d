@@ -81,6 +81,8 @@ test('a yard in its walls, the earth behind a wall and a road along a slope lie 
   for (const [x, z, h] of [[277, 127, 95.6], [285, 140, 94.4], [288, 154, 94]]) at(h, x, z, 1873, 1934);
   // (the platform over the road ends at its wall: some six metres in the breadth of the road)
   for (const year of [1873, 1934]) assert.ok(ground(year, 268, 131) > 102 && ground(year, 277, 127) < 96, `${ground(year, 268, 131)}`);
+  // (the lane of Sao Pedro beside the old Faculty of Letters, off the survey of its side: level before the corner house, then down)
+  for (const [x, z, h] of [[73, 142, 101.15], [73.8, 146, 101.05], [75.6, 155.5, 100.05], [79, 174.5, 98], [80.8, 193, 96.2]]) at(h, x, z, 1934);
   at(44.3, -223, -168, 1500, 1660, 1777); at(45, -223, -168, 1873, 1934); at(29.4, -86, -262, 1873, 1934); at(25, -196, -278, 1873, 1934); assert.ok(ground(1777, -196, -281) < 23.6);
 });
 test('the table is whole: years in order, sources named, no two at one place and time that disagree', () => {

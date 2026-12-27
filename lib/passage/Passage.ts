@@ -73,7 +73,7 @@ export class Passage {
   /** which way the years were last gone through */
   private way: 1 | -1 = 1;
 
-  constructor(private readonly make: (year: number, beside?: TownMap) => TownMap, year: number, private readonly tell: Told) {
+  constructor(private readonly make: (year: number, beside?: TownMap) => TownMap, year: number, private readonly tell: Told, private readonly preload = true) {
     this.front = make(year);
     this.wishes = new Wishes(year, { make: (y) => this.begin(y), drop: (y) => this.drop(y), run: (y) => this.run(y) });
   }
@@ -120,7 +120,7 @@ export class Passage {
     if (this.sway || this.making && !this.making.early && !this.gone && this.nudge(now)) { this.swing(this.sway!, view, now); return; }
     this.front.jumpTo(view);
     // (between the pictures, and all the same where there is nothing between them)
-    if (this.front.pictures !== pictures && ++this.skipped < 4) return;
+    if (this.front.pictures !== pictures && !this.making?.stage && ++this.skipped < 4) return;
     this.skipped = 0;
     // (not before the new one has drawn on the page: it takes over the shaders it needs for that)
     if (this.gone) { if (this.front.pictures > this.gone.since + 2) { this.keep(this.gone.year, this.gone.map, ''); this.gone = null; } return; }
@@ -138,6 +138,7 @@ export class Passage {
   /** While the eye rests: the years next to the one that is shown, one at a time, and what is near the eye in those that are there. */
   private foresee(view: View, now: number) {
     if (this.clear()) return;
+    if (!this.preload) { this.front.sparing = false; return; }
     if (this.front.placeShare() < 1) return;
     if (!this.ripples) { this.water(); return; }
     if (this.making) { this.front.sparing = true; this.step(this.making, view); return; }
@@ -196,7 +197,7 @@ export class Passage {
       if (sway.calm != null && this.swung(sway, now) <= 0) { this.sway = null; front.leads = false; front.takePage(); ripple!.rest(); return; }
     }
     // (between the pictures, and all the same where there is nothing between them)
-    if (due && ++this.skipped < 4) return;
+    if (due && !this.making?.stage && ++this.skipped < 4) return;
     this.skipped = 0;
     if (this.making && !this.making.early) this.step(this.making, view);
   }
@@ -249,17 +250,29 @@ export class Passage {
     it.all ||= share >= 1;
     const here = share >= 1 && (map.whole || (it.turn ||= now) < now - NEAR);
     if (performance.now() - now > 5) return;
-    if (!here) { if (now - it.drawn > EVERY) { map.drawAside(view, null, 0.1); this.front.asBefore(); it.drawn = now; } else map.bringIn(); return; }
-    // all of it is there: now what the wave needs, one thing a time
-    const { gl } = map, ripple = this.ripple ??= new Ripple();
-    switch (it.stage) {
-      case 0: { ripple.fit(gl); const own = ripple.shaders(gl), its = map.shadersInto(ripple.fresh); it.ready = () => own() && its(); if (!it.early) this.tell.coming(it.year, map); it.stage++; break; }
-      case 1: if (it.ready!()) it.stage++; break;
-      default:
-        if (it.early) { this.making = null; ripple.rest(); this.keep(it.year, map, this.seen); this.front.sparing = false; return; }
-        if (it.stage < 4) { map.drawAside(view, ripple.fresh, it.stage === 2 ? 0.1 : this.front.sharpness * TWICE); this.front.asBefore(); it.stage++; return; }
-        this.wishes.ready(it.year); this.say();
+    // The first small offscreen picture establishes the render targets. Link
+    // the transition shaders while geometry and shadows are still arriving.
+    // The coming-year labels must wait until the scene really is ready.
+    if (!it.ready && (here || it.drawn && (map.town || share > 0.6))) {
+      const own = this.water(), its = map.shadersInto(this.ripple!.fresh);
+      it.ready = () => own() && its();
     }
+    if (!here) { if (now - it.drawn > EVERY) { map.drawAside(view, null, 0.1); this.front.asBefore(); it.drawn = now; } else map.bringIn(); return; }
+    const ripple = this.ripple!;
+    if (!it.stage) {
+      ripple.fit(map.gl);
+      if (!it.early) this.tell.coming(it.year, map);
+      it.stage = 1;
+    }
+    if (it.stage === 1) {
+      if (!it.ready!()) return;
+      if (it.early) { this.making = null; ripple.rest(); this.keep(it.year, map, this.seen); this.front.sparing = false; return; }
+      it.stage = 2;
+    }
+    // One warm-up draw per frame. Don't spend another four frames between
+    // each draw once the background work is complete.
+    if (it.stage < 4) { map.drawAside(view, ripple.fresh, it.stage === 2 ? 0.1 : this.front.sharpness * TWICE); this.front.asBefore(); it.stage++; return; }
+    this.wishes.ready(it.year); this.say();
   }
 
   // ---- the wave ----

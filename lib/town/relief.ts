@@ -34,11 +34,12 @@ const inside = (x: number, z: number, rings: Water['rings']) => {
   for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd; }
   return odd;
 };
-export function groundOn({ grid, tiles }: Relief): Ground {
+export function groundOn({ grid, tiles }: Relief, sample?: (i: number, j: number) => void): Ground {
   const by = new Map(tiles.map((t) => [t.x * N + t.y, t]));
   let last = tiles[0];
   return (x, z) => {
     const u = MIDDLE[0] + x / TILE, v = MIDDLE[1] + z / TILE, i = Math.floor(u), j = Math.floor(v);
+    sample?.(i, j);
     if (last.x !== i || last.y !== j) { const tile = by.get(i * N + j); if (!tile) return 0; last = tile; }
     const land = gridGround(last.heights, grid, u - i, v - j);
     let water = -Infinity;

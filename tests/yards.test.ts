@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { gunzipSync } from 'node:zlib';
 import { existsSync, readFileSync } from 'node:fs';
 import type { House, Street, Town } from '../lib/town/city.ts';
-import { GROWS, REACH, handedYards, inLand, yardsOf, type Yards } from '../lib/town/yards.ts';
+import { GROWS, REACH, handedYards, inLand, pavedOf, yardsOf, type Yards } from '../lib/town/yards.ts';
 import { YEARS } from '../lib/town/years.ts';
 
 // The ground between the houses (lib/town/yards.ts): what the rule must keep to in any year.
@@ -54,4 +54,12 @@ test('the towns there are: all on their charts, their ways bare, their edges off
     for (const s of town.streets) if (inLand(s, year) && s.kind !== 'square' && s.width > y.cell * 2.5) for (const [x, z] of s.line) assert.equal(at(y, x, z).bare, 1, `${year} ${s.id}`);
     for (let i = 0; i < y.wide; i++) for (const j of [0, y.high - 1]) assert.ok(y.data[(j * y.wide + i) * 4] < 40, `${year}: the chart ends in a yard`);
   }
+});
+test('nothing grows on the ground a building has paved itself, and the ring is told in its own metres', () => {
+  const m = { id: 'm', kind: 'block', at: [20, 200], turn: 90, size: [10, 10, 5], look: { pad: false, paved: '-6,9 6,9 6,-14 -6,-14' } } as unknown as Town['monuments'][number];
+  // its front looks east: what is out before it lies at a greater x, its right hand as one looks at it to the north
+  assert.deepEqual(pavedOf(m).map((p) => p.map(Math.round)), [[29, 206], [29, 194], [6, 194], [6, 206]]);
+  const y = yardsOf(row(2026, { monuments: [m] })), plain = yardsOf(row(2026, { monuments: [{ ...m, look: { pad: false } }] }));
+  for (const [x, z] of [[27, 203], [20, 200], [8, 196]]) { const on = at(y, x, z); assert.equal(on.bare, 1); assert.ok(on.edge < 0); assert.ok(at(plain, x, z).bare < 0.5); }
+  assert.ok(at(y, 38, 200).bare < 0.5 && at(y, 20, 212).bare < 0.5);
 });

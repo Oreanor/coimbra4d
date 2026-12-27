@@ -6,7 +6,7 @@ import { simpleLit, type SimpleLitUniforms } from '../../src/world3d/map/simpleL
 import { MIDDLE, REACH, UNDATED } from './ages.ts';
 import { AS, CANDLE, MIRRORS, PALETTE, TILE } from './palette.ts';
 import { spillGLSL } from './lamplight.ts';
-import { PAINTS } from './squares.ts';
+import { PAINTS } from './plots.ts';
 
 // One material for the whole town, with all its colours in it: which of them a triangle has, its corners say (squares.ts). With a material to each colour a square
 // was some twenty-five meshes, the town in view two and a half thousand, and each had to be looked at, sorted and called for in every frame, and again for the shadows:

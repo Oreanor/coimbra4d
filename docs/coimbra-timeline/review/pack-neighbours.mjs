@@ -7,13 +7,17 @@ import assert from 'node:assert/strict';
 import { checkNeighbour } from '../../../scripts/town/compound.mjs';
 import { elevations } from './roof-elevations.mjs';
 
-const root='node_modules/.cache/coimbra-lidar/cmc/neighbours/';
+const library=process.argv.includes('--library');
+const cache='node_modules/.cache/coimbra-lidar/cmc/';
+const root=cache+(library?'library/':'neighbours/');
 const json=f=>JSON.parse(gunzipSync(read(f)));
-const town=json((process.env.PUB??root+'base')+'/today/town.json.gz');
+const town=json((process.env.PUB??cache+'neighbours/base')+'/today/town.json.gz');
 const houses=new Map(town.houses.map(h=>[h.seed,h]));
 const proposals=json(root+'proposals.json.gz');
 const preview=process.argv.includes('--preview');
-const choices=preview?null:JSON.parse(read(new URL('./neighbours-reviewed.json',import.meta.url)));
+const choices=preview?null:JSON.parse(read(new URL(library?'./library-reviewed.json':'./neighbours-reviewed.json',import.meta.url)));
+const catalogue=library?json('data/roof-library.json.gz'):undefined;
+const reserved=new Set(library?json('data/roof-neighbours.json.gz').roofs.map(r=>r[0]):[]);
 const selected=new Map(choices?.map(([id,...v])=>[id,v]));
 const result=[], total=[], changed=[];
 
@@ -26,6 +30,7 @@ const alignment=json('data/roof-registration.json.gz');
 const offsets=new Map(alignment.roofs.map(([seed,ring,shift])=>[seed,{ring,shift}]));
 const donors=new Map();
 function compose(r,indices) {
+  assert.ok(!reserved.has(r.seed),'Local matches take precedence');
   const offset=offsets.get(r.seed);
   if(offset)assert.deepEqual(offset.ring,r.ring);
   assert.deepEqual(r.shift,offset?.shift??alignment.base);
@@ -38,6 +43,12 @@ function compose(r,indices) {
     const ref=donor.lidar?.compound?.caps?.[item.index];
     assert.ok(ref && !ref.inferred && donor.seed!==r.seed && !donor.lidar.neighbour);
     assert.ok(item.support>=(cap.dormer?4:2) && !!ref.dormer===!!cap.dormer);
+    if(library) {
+      const feature=catalogue.features.find(f=>f.seed===item.source && f.index===item.index);
+      assert.equal(feature?.hits,item.support);
+      item.family=catalogue.groups.findIndex(g=>g.members.includes(catalogue.features.indexOf(feature)));
+      assert.ok(item.family>=0);
+    }
     assert.equal(!!cap.inferred,item.hits<2);
     assert.ok(!caps.includes(cap));
     donors.set(item.source,[item.source,donor.outline,donor.lidar]);
@@ -53,6 +64,11 @@ for(const r of proposals) {
   const h=houses.get(r.seed);
   const options=preview?r.items.map((_,i)=>[i]):[selected.get(r.seed)[0]];
   if(preview && r.items.length>1)options.push(r.items.map((_,i)=>i));
+  if(preview && library && r.items.length>2) {
+    // Review shorter rows too when just one element disagrees with the scan.
+    const all=r.items.map((_,i)=>i);
+    for(const skip of all)options.push(all.filter(i=>i!==skip));
+  }
   for(const indices of options) {
     const entry=compose(r,indices);
     const [id,ring,base,model]=entry;
@@ -84,5 +100,7 @@ if(!preview) {
   assert.equal(choices.length,result.length);
   console.log('previous / supporting slopes / with neighbour matches',total.length,error(total),changed.length,error(changed));
   const source=json('data/roof-repeats.json.gz').source+'  Cross-building image matches: neighbour_roofs.py. Frozen pre-transfer donors.';
-  writeFileSync('data/roof-neighbours.json.gz',gzipSync(JSON.stringify({source,donors:[...donors.values()],roofs:result}),{level:9}));
+  const file=library?'data/roof-library-fits.json.gz':'data/roof-neighbours.json.gz';
+  writeFileSync(file,gzipSync(JSON.stringify({source:library?catalogue.source:source,
+    donors:[...donors.values()],roofs:result}),{level:9}));
 }

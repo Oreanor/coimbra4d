@@ -1,5 +1,11 @@
 # What to read of Codex's finds, and for what (26.12 12:17, lead)
 
+27.12 · [Школа и магазин. Поиск приложений в Portal do Arqueólogo](../../catalog/facts/cns-almedina.md). Раскоп 3538090 (2004) проходит фильтр цифровых отчётов. Для школы искать 2005 г. в проекте 171881 и архиве GAAH. Угол магазина на рис. 1 Temudo, PDF 23. Отдельно 2012/1(299) по дому 37–39.
+
+27.12 · [Гравету и приложения по домам Алмедины](../../catalog/facts/graveto-almedina.md). FAUP, старая шифровка T.6.4.2, Alma 990001042270108801. Школа CNS 20823, фото PDF 14. Магазин CNS 38076, описание PDF 21 и адреса 71–73 / 77–81. Для дома 37–39 искать отчёт 2012 г. и решение 2383/2021. План по № 30 проверен на листе 6.
+
+27.12 · [Алмедина и обе статьи в диссертациях](../../catalog/facts/almedina-theses.md). Начать с Cunha, PDF 22 и 30 (две разные фотограммы), Augusto, PDF 175–176 (цвета дорог), Pimentel, PDF 149–150 (раскопы и реконструкция) и Fernandes, PDF 190 (условие датировки UE 11). В деле школы искать также входящий CMC 055320. Обмеры жилищ и обе полные статьи остаются в поиске.
+
 Codex laid down docs/catalog (index.html, ACQUIRED.md, BRIDGE.md, ESTATES.md, REQUESTS.md, PLATES.md) and library/research-26 (4.6 GB, 323 entries, 152 PDFs, manifest.json with source, rights, sha256). It is data to be checked, not proof. Its own folders are not edited by us.
 Limits at 12:17: five hours 80 % (new at 14:50), week 82 % (new 30.12 11:00): NO big reading by helpers before 14:50; afterwards only what the present step needs.
 1. Now: masonry (almedina-torre-esquecida-da-cidade-town-almedina.pdf, uc/trindade-2006-paco-sobre-a-riba-torre-cerca-coimbra-uc-79518-1.pdf); Roman houses (silva-2011-quarteirao-urbano-a-poente-do-forum-de-aeminium-a-sua-doc-78f01b0.pdf, silva-2019-do-forum-augustano-ao-paco-episcopal-de-afonso-de-castelo-branco-roman-silva-aap.pdf); step 5 (town/cmc-2009-patrimonio-edificado-coimbra-town-cmc.pdf: municipal list of 2009; fernandes-2008-requalificacao-da-periferia-urbana-coimbra-doc-c5f4277.pdf: outskirts; uc/almeida-2012-nova-centralidade-sul-de-coimbra-estruturacao-urbana-de-uma-zona-uc-100051-1.pdf p. 113 Portela).
@@ -39,7 +45,9 @@ Rows with `monument` in next/codex-centre/seen/rua-da-sofia.json:
 
 ## Codex, 26.12.2026 — для Клода, срезы 100 и 1000
 
-[Дополнение к обеим сводкам с печатными страницами и ссылками](../../catalog/facts/aeminium-qulumriya.md) · [9 добавленных PDF](../../architecture/Aeminium-Qulumriya/SOURCES.tsv). Только исследование. Данные и модели не менялись.
+[Дополнение к обеим сводкам с печатными страницами и ссылками](../../catalog/facts/aeminium-qulumriya.md) · [Файлы и страницы](../../architecture/Aeminium-Qulumriya/SOURCES.tsv). Только исследование. Данные и модели не менялись.
+
+27.12, дополнение. [Школа Алмедины](../../catalog/facts/almedina-search.md#school) — чертежи Ana Lima Revez и Nuno Santos, GCH № 614/2005, E6, E11 и E12. [Coimbra Editora](../../catalog/facts/almedina-search.md#shop) — два промежуточных отчёта Santos и Revez за 2004 г. Отдельно [рис. 3 Мантаса с исходной подписью](../../catalog/facts/almedina-search.md#mantas) и [Catarino и Filipe, точные страницы и шифр](../../catalog/facts/almedina-search.md#catarino). Обмеры ранних домов и оба полных текста ещё нужны.
 
 - [Театр и амфитеатр](../../architecture/Aeminium-theatres/README.md). Полный Alarcão 2008 найден в библиотеке. Его рис. 28 даёт около 67 × 53 м, внутри 37 × 23 м. Сохранять текущий масштаб пары. Ширина декумана 6,5 м рассчитана для одного места. Вскрытие коллектора у Sé даёт дополнительную точку трассы.
 - [Xelb 9, с. 333–378, три раскопа](../../catalog/facts/aeminium-qulumriya.md#xelb). Прочитаны также тексты Anjinho I и II. [Шифр дела по Coimbra Editora и отдельный отчёт по школе](../../catalog/facts/aeminium-qulumriya.md#houses). De Man 2004b относится к керамике Конимбриги. Остаются нужны Santos 2006 и планы Ferreira Borges 71–73.

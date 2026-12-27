@@ -3,7 +3,7 @@
 //   node --no-warnings --experimental-strip-types docs/coimbra-timeline/next/codex-centre/list.mjs --check   checks seen/*.json, writes nothing
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readOutlines } from '../../../../scripts/town/outlines.mjs';
-import { readSeen } from '../../../../scripts/town/seen.mjs';
+import { clearedSite, readSeen } from '../../../../scripts/town/seen.mjs';
 
 const HERE = new URL('./', import.meta.url), DATA = new URL('../../../../data/', import.meta.url), json = (url) => JSON.parse(readFileSync(url, 'utf8'));
 /** Quarters of outlines.mjs that make up the historic centre. */
@@ -28,12 +28,23 @@ for (const file of files) {
     for (const n of [up, down]) if (n !== undefined && !(Number.isInteger(n) && n > 0 && n < 13)) say(`floors ${n}`);
     if (h.front?.up && !/^[wslpmer]+$/.test(h.front.up)) say(`front.up ${h.front.up}`);
     if (h.front?.bays !== undefined && !(Number.isInteger(h.front.bays) && h.front.bays > 0 && h.front.bays < 40)) say(`front.bays ${h.front.bays}`);
+    if (h.cleared && (!clearedSite(h) || !o.m.every((v,i)=>Math.round(v*10)/10===h.at?.[i]))) say('check cleared site');
     if (mine.some((m) => m.no === h.no)) say('twice'); mine.push(h);
   }
 }
 const streets = json(new URL('streets.json', DATA)).filter((s) => (s.from ?? -Infinity) <= 2026 && 2026 < (s.to ?? Infinity)), names = new Map();
 for (const s of json(new URL('street-names.json', DATA)).streets) if (s.now) for (const id of s.lines) names.set(id, s.now);
-const lead = new Set(readSeen().map((h) => h.no)), codex = new Set(mine.filter((h) => !h.skip).map((h) => h.no)), skipped = new Set(mine.filter((h) => h.skip).map((h) => h.no)), sofia = streets.filter((s) => names.get(s.id) === 'Rua da Sofia'), by = {};
+const lead = new Set(readSeen().map((h) => h.no)), codex = new Set(mine.filter((h) => !h.skip || clearedSite(h)).map((h) => h.no)), skipped = new Set(mine.filter((h) => h.skip && !clearedSite(h)).map((h) => h.no)), sofia = streets.filter((s) => names.get(s.id) === 'Rua da Sofia'), by = {};
+// Some individually drawn street walls have a dated inspection but no
+// ordinary front record. A visit counts for coverage only. Version checks
+// and the decision about a match are still made separately in the audit.
+const visits=readFileSync(new URL('seen/visits.jsonl', HERE),'utf8').split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
+for (const v of new Map(visits.map(v=>[v.no,v])).values()) {
+  if (lead.has(v.no) || codex.has(v.no) || skipped.has(v.no)) continue;
+  if (!v.checked || !v.seen || !v.evidence || !v.view || !v.version || !v.modelVisit ||
+      !['adjusted','match','partial'].includes(v.face)) continue;
+  if (outlines[v.no]?.m.every((x,i)=>Math.round(x*10)/10===v.at?.[i])) codex.add(v.no);
+}
 outlines.forEach((o, no) => {
   const west = overTheBridge(o.m); if (!CORE.has(o.zone) && !west && !sofia.some((s) => near(o.m, s.line) < 30)) return;
   let street = '?', least = Infinity; for (const s of streets) if (names.has(s.id)) { const d = near(o.m, s.line) - (s.width ?? 4) / 2; if (d < least) { least = d; street = names.get(s.id); } }

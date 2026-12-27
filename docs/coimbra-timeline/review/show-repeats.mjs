@@ -6,7 +6,7 @@ import { view } from './roof-view.mjs';
 
 const root='node_modules/.cache/coimbra-lidar/cmc/';
 const json=name=>JSON.parse(gunzipSync(read(name)));
-const mean=ring=>[0,1].map(i=>ring.reduce((s,p)=>s+p[i],0)/ring.length);
+import {mean,svg,txt,crop} from './photo-crop.mjs';
 const norm=p=>p.map(x=>x/Math.hypot(...p));
 const size=348,width=1128;
 const rows=[
@@ -15,22 +15,6 @@ const rows=[
   [1471534793,0,13,'Rua Carlos Alberto Pinto de Abreu','Три вероятные трубы. По одной точке на каждую.']
 ];
 const height=185+rows.length*411;
-const svg=(w,h,s)=>Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+s+'</svg>');
-const txt=(x,y,s,px,bold=false,color='#193a39')=>'<text x="'+x+'" y="'+y+'" font-size="'+px+'" fill="'+color+'" font-family="Arial, sans-serif" font-weight="'+(bold?'bold':'normal')+'">'+s+'</text>';
-async function crop(ring,shift,caps,centre,span,size) {
-  const cell=mean(ring).map(x=>Math.floor(x/200)*200);
-  const pixels=span*10;
-  const start=centre.map((v,i)=>Math.round((v+shift[i]-cell[i]+24)*10-pixels/2));
-  const pos=p=>p.map((x,i)=>((x+shift[i]-cell[i]+24)*10-start[i])*size/pixels).join(',');
-  const lines=caps.map(cap=>{
-    const colour=cap.inferred?'#fff16d':'#55f6ff';
-    return '<polygon points="'+cap.ring.map(pos).join(' ')+'" fill="none" stroke="#132d36" stroke-opacity=".6" stroke-width="3"/>'+
-      '<polygon points="'+cap.ring.map(pos).join(' ')+'" fill="none" stroke="'+colour+'" stroke-width="1.7"/>';
-  }).join('');
-  return sharp(root+cell.join('_')+'.jpg').extract({left:start[0],top:start[1],width:pixels,height:pixels}).resize(size,size)
-    .composite([{input:svg(size,size,lines)}]).png().toBuffer();
-}
-
 async function sheets() {
   const list=json(root+'repeats/proposals.json.gz').flatMap(r=>r.rows.map((row,i)=>({
     ...row,seed:r.seed,ring:r.ring,shift:r.shift,i

@@ -73,6 +73,13 @@ export class Solids {
 
   constructor(town: Pick<Town, 'houses' | 'monuments' | 'walls'>) {
     for (const h of town.houses) {
+      if (h.podium != null) {
+        this.add({ ring: houseRing(h), low: h.foot - 1, high: h.podium + .35, full: h.podium, house: h });
+        for (const t of h.towers ?? []) {
+          this.add({ ring: t.ring, low: h.podium - .1, high: t.top + .35, full: t.eaves ?? t.top, house: h });
+        }
+        continue;
+      }
       if (h.lidar?.parts) {
         for (const { ring, ridge, eaves } of h.lidar.parts)
           this.add({ ring, low: h.foot - 1, high: ridge + 1.5, full: eaves, house: h });

@@ -123,29 +123,6 @@ function drumCorner(kit: MeshKit, x: number, z: number, r: number, foot: number,
   kit.material = 'lead'; turned(kit, x, z, [[r * 1.02, top - 0.2], [r * 1.02, top + dome * 0.12], [r * 0.94, top + dome * 0.4], [r * 0.68, top + dome * 0.66], [r * 0.3, top + dome * 0.82], [r * 0.2, top + dome * 0.9], [0, top + dome]], [16, 10, 6][detail]);
 }
 
-/**
- * hotel: the Astoria (Adaes Bermudes, 1925-26), off the cards of the 1930s and Novais's view over the river: a narrow wedge of five
- * floors with gabled ends, its point rounded under a cupola. The front is the long side to the river, the point is on its right.
- */
-export const hotel: Builder = (kit, it, ground, detail) => {
-  const [w, d, h] = it.size, r = Math.min(4.6, d * 0.36), e = h * 0.72, s = e / 5, skin: Skin = { wall: 'plaster', trim: 'stone', roof: 'slate' }, x1 = w / 2 - r, cz = -r, T = detail === 2, foot = footOf(ground, [-w / 2, -d, w / 2, 0]);
-  const floors: Row[] = [{ y: 0.5, t: s * 0.72, w: 1.1, rise: 0.5, bars: [2, 2], frame: 0.2 }, ...[1, 2, 3].map((i): Row => ({ y: s * i + 0.55, t: s * i + s * 0.82, w: 0.7, bars: [2, 3], frame: 0.24, head: i < 3 ? 'ledge' : undefined })), { y: s * 4 + 0.6, t: s * 4 + s * 0.72, w: 0.62, bars: [2, 2] }];
-  // its back runs aslant to the point
-  const a = [-w / 2, -d] as const, b = [x1, cz - r * 0.98] as const, len = Math.hypot(b[0] - a[0], b[1] - a[1]), back = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) / len, -(b[0] - a[0]) / len);
-  const f = facade(kit, (x1 - w / 2) / 2, 0, 0, 1), H = (x1 + w / 2) / 2, side = facade(kit, -w / 2, -d / 2, -1, 0);
-  front(f, -H, H, foot, e, floors, skin, detail, { step: 3.3, land: ground, cellar: false }); front(back, -len / 2, len / 2, foot, e, floors, skin, detail, { step: 3.6, land: ground, cellar: false }); front(side, -d / 2, d / 2, foot, e, floors.slice(1), skin, detail, { step: 4, land: ground, cellar: false });
-  kit.material = 'stone';
-  if (!T) for (const [g, half] of [[f, H], [back, len / 2], [side, d / 2]] as const) { for (const y of [s, s * 2, s * 4]) ledge(g, -half, half, y - 0.1, y + 0.25, 0.32, detail); ledge(g, -half, half, e - 0.4, e, 0.6, detail); }
-  if (detail === 0) { for (let i = 0, n = Math.round(H * 2 / 3.3); i < n; i++) for (const k of [1, 2]) if ((i + k) % 2) balcony(f, -H + (i + 0.5) * 2 * H / n, 1.05, s * k + 0.4, 'stone', 0.7); }
-  // mansard on three sides, dormers, two gabled fronts
-  const lean = 1.7, top = h * 0.89, A = [v3(-w / 2, e, 0), v3(x1, e, 0), v3(b[0], e, b[1]), v3(a[0], e, a[1])], B = [v3(-w / 2 + lean, top, -lean), v3(x1, top, -lean), v3(b[0], top, b[1] + lean * 0.8), v3(a[0] + lean, top, a[1] + lean)];
-  kit.material = 'slate'; kit.loft(A, B); kit.material = 'lead'; kit.quad(B[0], B[1], B[2], B[3], UP);
-  if (!T) for (const [u, wide] of [[-H + 3, 2.6], [H - 2.2, 2]] as const) { kit.material = 'plaster'; shaped(f, u, [[wide, e], [wide, e + 3.4], [wide + 0.3, e + 3.5], [wide + 0.3, e + 3.8], ...round(wide + 0.1, e + 3.8, 1.6, detail ? 3 : 6)], -3, 0.35, true); kit.material = 'glass'; f.fill({ u, half: 0.8, y0: e + 0.9, spring: e + 2.6, rise: 0.8 }, 0.4, 5); finial(kit, f.at(u, 0, 0).x, 0, e + 5.2, 1.5, detail, true); }
-  if (detail === 0) for (let u = -H + 7.4; u < H - 5; u += 3.3) { kit.material = 'stone'; shaped(f, u, [[0.8, e + 0.3], [0.8, e + 2.2], ...round(0.8, e + 2.2, 0.5, 4)], -1.6, -0.1); kit.material = 'glass'; f.panel(u - 0.5, u + 0.5, e + 0.7, e + 2.1, -0.06); }
-  drumCorner(kit, x1, cz, r, foot, [[0.6, s * 0.76], ...[1, 2, 3].map((i) => [s * i + 0.6, s * i + s * 0.8] as const), [s * 4 + 0.5, s * 4 + s * 0.78], [e + 0.6, e + 2.6]], e + 3.4, h - e - 3.4 + 1, skin, detail, -Math.PI * 0.62, Math.PI * 0.5, 6);
-  if (!T) { kit.material = 'gold'; turned(kit, x1, cz, [[0.3, h + 0.8], [0.55, h + 1.3], [0.2, h + 1.8], [0, h + 2.4]], 6); }
-};
-
 /** bank: Banco de Portugal's house at the Portagem (Adaes Bermudes, 1912): two rich storeys, a rail on top, a small cupola at the right corner. */
 export const bank: Builder = (kit, it, ground, detail) => {
   const [w, d, h] = it.size, e = h * 0.74, s = e * 0.5, r = Math.min(3, w * 0.13), skin: Skin = { wall: 'yellow', trim: 'stone', roof: 'tile' }, x1 = w / 2 - r, rows: Row[] = [{ y: 1.4, t: s - 1.6, w: 0.75, rise: 0.75, bars: [2, 3], frame: 0.26 }, { y: s + 0.9, t: e - 1.5, w: 0.72, bars: [2, 3], frame: 0.26, head: 'gable' }];

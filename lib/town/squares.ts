@@ -1,38 +1,19 @@
 import * as THREE from 'three';
 import { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
-import type { Ground, P, Town as TownData } from './city.ts';
+import type { Ground, Town as TownData } from './city.ts';
 import { frameOf, groundFrom } from './build.ts';
 import { collectFlows, type Flow } from './flow.ts';
 import { buildHouse } from './houses.ts';
 import { MONUMENTS } from './monuments/index.ts';
-import { PALETTE } from './palette.ts';
 import { buildWall } from './walls.ts';
 import { buildWay } from './ways.ts';
 import { inLand } from './yards.ts';
 import { waterIn } from './years.ts';
+import { keyOf, PAINTS, PART, PARTS, plotsOf, SIDE, type Built, type Plot } from './plots.ts';
 
-// The town of a snapshot, cut into squares: which there are and what is in each (plotsOf), and the triangles of one of them (Builder).
-// Nothing here knows of a scene or a page: a worker does it (town.worker.ts), or the page itself where there is none (Town.ts).
+export { keyOf, PAINTS, PART, PARTS, plotsOf, SIDE, type Built, type Plot } from './plots.ts';
 
-/** a square's side by detail, m: each is four of the one before */
-export const SIDE = [120, 240, 480] as const;
-
-/** A square, and what is drawn in it: numbers of houses and then buildings, and of walls and then streets. */
-export type Plot = { key: string; detail: Detail; i: number; j: number; items: number[]; lines: number[] };
-/**
- * What is drawn in it, in one piece: its corners, each kept once; of each the way its face looks (−127 … 127) and its paint; and `index`, which three of them make
- * a triangle. The triangles lie part by part (PARTS), and in a part paint by paint: `runs` says which of them have which paint, [paint, the first, how many], and
- * `parts` where each part begins and ends, and its box, PART numbers a part. All those are told in places of the index. And the room it all takes up.
- */
-export type Built = { at: Float32Array; out: Int8Array; index: Uint16Array | Uint32Array; runs: [number, number, number][]; parts: Float32Array; box: number[]; ball: number[]; flows?: Flow[] };
-/**
- * A square is cut in so many parts a side. They follow one another along a line that never leaps (Hilbert's), so those in view mostly lie together:
- * one draw from the first of them to the last (Town.narrow) leaves out nearly as much as one to each would.
- */
-export const PARTS = 4;
-/** what is told of a part: the place in the index where it begins, where the next one does, and its box; an empty one has none */
-export const PART = 8;
 /** by row and column of a part, its turn */
 const TURNS = (() => {
   const turns = new Uint8Array(PARTS * PARTS);
@@ -43,56 +24,27 @@ const TURNS = (() => {
   }
   return turns;
 })();
-/** The paints by number: the palette's names, and before them one for a name it has not. */
-export const PAINTS = ['?', ...Object.keys(PALETTE)];
 const NUMBER = new Map(PAINTS.map((name, n) => [name, n]));
-
-export const keyOf = (d: number, i: number, j: number) => `${d}/${i}/${j}`;
-
-/** How far from its line a wall or a way is drawn, m. A bridge goes on over the land until the land has come up to it (ways.ts, levelSpan). */
-const ASIDE = 14, ONWARD = 300;
-/** a line is walked in steps of so many metres to see which squares it goes through */
-const PACE = 20;
-
-/** Every square there is something in, by its key; its larger ones always come with it. */
-export function plotsOf(town: TownData): Map<string, Plot> {
-  const plots = new Map<string, Plot>();
-  const add = (list: 'items' | 'lines', n: number, i: number, j: number) => {
-    for (const detail of [0, 1, 2] as const) {
-      const a = i >> detail, b = j >> detail, key = keyOf(detail, a, b);
-      let plot = plots.get(key);
-      if (!plot) plots.set(key, plot = { key, detail, i: a, j: b, items: [], lines: [] });
-      if (plot[list].at(-1) === n) return; // (then its larger ones have it as well)
-      plot[list].push(n);
-    }
-  };
-  let n = 0;
-  const at = (x: number, z: number) => add('items', n++, Math.floor(x / SIDE[0]), Math.floor(z / SIDE[0]));
-  for (const { at: [x, z] } of town.houses) at(x, z);
-  for (const it of town.monuments) { const a = it.turn * Math.PI / 180, back = it.size[1] / 2; at(it.at[0] - Math.sin(a) * back, it.at[1] + Math.cos(a) * back); }
-  n = 0;
-  const cells = (x0: number, z0: number, x1: number, z1: number, to: Map<string, [number, number]>) => {
-    for (let i = Math.floor(x0 / SIDE[0]); i <= Math.floor(x1 / SIDE[0]); i++) for (let j = Math.floor(z0 / SIDE[0]); j <= Math.floor(z1 / SIDE[0]); j++) to.set(`${i}/${j}`, [i, j]);
-  };
-  const along = (line: readonly P[], by: number, whole: boolean) => {
-    const to = new Map<string, [number, number]>();
-    if (whole) cells(Math.min(...line.map((p) => p[0])) - by, Math.min(...line.map((p) => p[1])) - by, Math.max(...line.map((p) => p[0])) + by, Math.max(...line.map((p) => p[1])) + by, to);
-    else for (let k = 0; k < line.length; k++) {
-      const a = line[k], b = line[Math.min(k + 1, line.length - 1)], m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / PACE)), more = by + PACE / 2;
-      for (let s = 0; s <= m; s++) { const x = a[0] + (b[0] - a[0]) * s / m, z = a[1] + (b[1] - a[1]) * s / m; cells(x - more, z - more, x + more, z + more, to); }
-    }
-    for (const [i, j] of to.values()) add('lines', n, i, j);
-    n++;
-  };
-  for (const wall of town.walls) along([...wall.line, ...(wall.closed ? [wall.line[0]] : []), ...wall.towers.map((t) => t.at), ...wall.gates.map((g) => g.at)], wall.thick + ASIDE, false);
-  for (const way of town.streets) along(way.line, way.kind === 'bridge' ? ONWARD : way.width / 2 + ASIDE, way.kind === 'square' || way.kind === 'bridge');
-  return plots;
-}
 
 type Lists = Map<string, number[]>;
 /** The triangles of a kit so far: 6 numbers a corner. Taken as they are: `finish` would copy each house's by itself and measure it, a quarter of the whole time. */
 const listsOf = (kit: MeshKit): Lists => kit['parts'];
-type Piece = { paint: number; at: Float32Array; out: Int8Array };
+// Smooth adjacent faces of the road before cutting it into display tiles.
+// Keep the vertical faces of kerbs and retaining walls sharp.
+function smoothStreet(list: number[]) {
+  const normals = new Map<string, THREE.Vector3>(), at: THREE.Vector3[] = [];
+  for (let i = 0; i < list.length; i += 6) {
+    if (list[i+4] < 0.65) continue;
+    const key = Math.round(list[i]*1000) + '/' + Math.round(list[i+1]*1000) + '/' + Math.round(list[i+2]*1000);
+    let n = normals.get(key);
+    if (!n) normals.set(key, n = new THREE.Vector3());
+    n.x += list[i+3]; n.y += list[i+4]; n.z += list[i+5];
+    at[i/6] = n;
+  }
+  for (const n of normals.values()) n.normalize();
+  at.forEach((n, i) => n.toArray(list, i*6+3));
+}
+type Piece = { line: number; paint: number; at: Float32Array; out: Int8Array };
 /** Corners `from` … `to` of a list into the arrays of a square, from corner `n` on. */
 function pack(list: readonly number[], from: number, to: number, paint: number, at: Float32Array, out: Int8Array, n: number) {
   for (let k = from * 6, a = n * 3, b = n * 4; k < to * 6; k += 6, a += 3, b += 4) {
@@ -160,7 +112,11 @@ export class Builder {
   /** walls and streets run through many squares: each is drawn whole and then cut up. By detail: those that are, and the pieces by square */
   private readonly cut = [0, 1, 2].map(() => ({ done: new Set<number>(), pieces: new Map<string, Piece[]>() }));
 
-  constructor(town: TownData, ground: Ground, plots = plotsOf(town)) { this.town = town; this.ground = ground; this.plots = plots; }
+  /** The offline compiler tracks samples of a shared street once, for every square it crosses. */
+  private readonly lineGround?: (n: number, detail: Detail) => Ground;
+  constructor(town: TownData, ground: Ground, plots = plotsOf(town), lineGround?: (n: number, detail: Detail) => Ground) {
+    this.town = town; this.ground = ground; this.plots = plots; this.lineGround = lineGround;
+  }
 
   /** The larger squares are all made: what is left of their streets here belongs to squares another worker has made. */
   farDone() { for (const d of [1, 2]) this.cut[d] = { done: new Set(), pieces: new Map() }; }
@@ -176,6 +132,9 @@ export class Builder {
     const flows: Flow[] = [];
     for (const item of plot?.items ?? []) { this.item(kit, item, detail, flows); yield; }
     const lists = new Map([...listsOf(kit)].map(([name, list]) => [this.paintOf(name), list])), mine = pieces.get(key) ?? [];
+    // A neighbouring square may have cut a street first. A partial rebuild
+    // must emit exactly the same triangles in the same order as a clean one.
+    if (this.lineGround) mine.sort((a, b) => a.line - b.line);
     let n = 0;
     for (const list of lists.values()) n += list.length / 6;
     for (const p of mine) n += p.at.length / 3;
@@ -216,10 +175,11 @@ export class Builder {
 
   /** A wall or a street of one detail, each triangle to the square its middle is in. */
   private cutLine(n: number, detail: Detail) {
-    const { town, ground } = this, kit = new MeshKit(), side = SIDE[detail], { pieces } = this.cut[detail];
+    const { town } = this, ground = this.lineGround?.(n, detail) ?? this.ground, kit = new MeshKit(), side = SIDE[detail], { pieces } = this.cut[detail];
     this.attempt(() => { if (n < town.walls.length) buildWall(kit, town.walls[n], ground, detail, town.year); else { const way = town.streets[n - town.walls.length]; if (isBuilt(way, town.year, ground)) buildWay(kit, way, ground, detail, town.year, town.streets); } });
     const mine: Plot[] = [];
     for (const [name, list] of listsOf(kit)) {
+      if (town.year === 2026 && n >= town.walls.length && /^(asphalt|busAsphalt|marble|setts|stone)$/.test(name)) smoothStreet(list);
       const paint = this.paintOf(name), by = new Map<number, number[]>();
       for (let t = 0; t < list.length; t += 18) {
         const i = Math.floor((list[t] + list[t + 6] + list[t + 12]) / 3 / side), j = Math.floor((list[t + 2] + list[t + 8] + list[t + 14]) / 3 / side), k = i * 65536 + j, those = by.get(k);
@@ -235,7 +195,7 @@ export class Builder {
         }
         const at = new Float32Array(those.length * 9), out = new Int8Array(those.length * 12);
         those.forEach((t, m) => pack(list, t / 6, t / 6 + 3, paint, at, out, m * 3));
-        const here = pieces.get(key), piece = { paint, at, out };
+        const here = pieces.get(key), piece = { line: n, paint, at, out };
         if (here) here.push(piece); else pieces.set(key, [piece]);
       }
     }

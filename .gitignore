@@ -72,6 +72,7 @@ __pycache__/
 !/docs/coimbra-timeline/library/*.sh
 !/docs/coimbra-timeline/library/**/*.py
 !/docs/coimbra-timeline/library/**/README.md
+!/docs/coimbra-timeline/library/research-*/LIST.md
 !/docs/coimbra-timeline/library/**/facts.md
 /docs/coimbra-timeline/library/found/
 /docs/coimbra-timeline/library/web/
@@ -79,3 +80,7 @@ __pycache__/
 # полные распознанные тексты чужих книг: Loureiro 1960, Rossa 2001
 /docs/catalog/loureiro-*-ocr.js
 /docs/catalog/rossa-ocr.json
+
+# Local compiler state and immutable production map assets
+/.map-cache/
+/public/maps/

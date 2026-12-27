@@ -61,7 +61,7 @@ function tablet(f: Facade, u: number, half: number, y0: number, y1: number, d: n
  * the rock's own depth, its height. The rock and the bare hollow at all times; the tank and the slabs with the 17th century; the stone with the verses from about 1810; the studded wall and its date plate from about 1890.
  */
 const springTears: Builder = (kit, it, ground, detail, year) => {
-  const f = facade(kit, 0, 0, 0, 1), { at } = f, tank = year >= 1650, L = -27.2, R = 0.15, N = 5.7, S = 25.65;
+  const f = facade(kit, 0, 0, 0, 1), { at } = f, tank = year >= 1650, L = -27.2, R = 5.7, N = 5.7, S = 25.65;
   // the land of the app has no hole for a tank: its water lies a hand above the highest ground in it, and the coping stands as far over the grass as it lies over the water in truth
   const high = Math.max(0, ...[0.1, 0.35, 0.6, 0.85].flatMap((a) => [0.1, 0.5, 0.9].map((b) => ground(L + (R - L) * a, N + (S - N) * b)))), pond = tank ? high + 0.07 : 0, Y = tank ? pond + 0.26 : 0.16, W = tank ? pond + 0.13 : 0.05;
   // the rock: it overhangs a low dark hollow, out of which the water comes

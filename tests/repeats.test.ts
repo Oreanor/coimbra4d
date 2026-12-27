@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { beforeShadows } from './roofStages.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -13,7 +14,11 @@ const town:Town=json(dir+'/today/town.json.gz');
 type Evidence={k:number,kind:'chimney'|'dormer',score:number,members:[number,number|null][]};
 type Entry=[number,P[],NonNullable<House['lidar']>,CompoundRoof,P,Evidence[]];
 const rows:Entry[]=json(new URL('../data/roof-repeats.json.gz',import.meta.url)).roofs;
-const houses=new Map(town.houses.map(h=>[h.seed,h]));
+const receiving:[number,P[],NonNullable<House['lidar']>,...unknown[]][]=[
+  ...json(new URL('../data/roof-neighbours.json.gz',import.meta.url)).roofs,
+  ...json(new URL('../data/roof-library-fits.json.gz',import.meta.url)).roofs,
+];
+const houses=new Map(town.houses.map(h=>[h.seed,beforeShadows(h)]));
 
 test('repeated roof details apply once to the surveyed roof in the present day',()=>{
   assert.ok(rows.length>0);
@@ -21,7 +26,10 @@ test('repeated roof details apply once to the surveyed roof in the present day',
   for(const [id,ring,lidar,model] of rows){
     const h=houses.get(id)!;
     assert.ok(h.lidar?.repeated);
-    assert.deepEqual(h.lidar.compound,model);
+    // A later search can append a dormer on the other pitch.
+    const snapshot=h.lidar.neighbour?receiving.find(r=>r[0]===id)?.[2]:h.lidar;
+    assert.deepEqual(snapshot?.compound,model);
+    assert.deepEqual(h.lidar.compound?.caps?.slice(0,model.caps!.length),model.caps);
     const base={...h,lidar};
     assert.deepEqual(repeatedFit(base)?.compound,model);
     assert.equal(repeatedFit(h),undefined);

@@ -78,6 +78,8 @@ export type BuildingHit = { tile: string; index: number };
 export type WorldTilesOptions = {
   /** its tiles are the app's own (`template` is set from without): today's list is not asked for */
   ownTiles?: boolean;
+  /** Optional prepared geometry. A missing tile falls back to the normal builder. */
+  prebuiltTile?: (tile: TileId, lite: boolean) => Promise<WorldTileData | null>;
   zoom: number;
   /** tiles within this distance of the focus are loaded (and drawn) */
   loadRadius: number;
@@ -625,7 +627,7 @@ export class WorldTiles {
     for (let i = 0; i < size; i++) {
       this.load.push(0);
       this.workerRestarts.push(0);
-      this.startWorker(i);
+      if (!options.prebuiltTile) this.startWorker(i);
     }
     this.driveWorkers = size;
     this.mapWorkers = Math.max(size, Math.min(MAP_WORKERS, cores - 2));
@@ -640,6 +642,7 @@ export class WorldTiles {
    */
   private mapCrew(open: boolean, now: number) {
     this.mapBuild = open;
+    if (this.options.prebuiltTile && !this.workers.length) return;
     if (!(this.mapWorkers > this.driveWorkers)) return;
     if (open) {
       this.mapClosedAt = 0;
@@ -668,6 +671,8 @@ export class WorldTiles {
 
   /** how many of the workers take jobs now: all of them on the open map, else the first ones */
   private crew() {
+    // Keep the normal in-flight limit when requests only read prepared tiles.
+    if (this.options.prebuiltTile && !this.workers.length) return this.driveWorkers;
     return this.mapBuild ? this.workers.length : Math.min(this.workers.length, this.driveWorkers || this.workers.length);
   }
 
@@ -1305,13 +1310,32 @@ export class WorldTiles {
 
   /** `past`: the other ground of a visit to this landmark's past, to be parked behind the one drawn. */
   private request(key: string, tile: TileId, lite = false, past?: string) {
-    if (!this.workers.some((_, i) => this.workerReady[i])) return;
     const era = past ?? this.era;
+    const read = era == null && this.options.prebuiltTile;
+    if (!read && !this.options.prebuiltTile && !this.workerReady.some(Boolean)) return;
     if (past) key = pastKey(key);
     const id = this.nextId++;
     // no worker yet (-1): it gets one when its bytes are in and a worker is free (pump)
     this.jobs.set(id, { key, worker: -1 });
     this.pending.set(key, { id, key, tile, lite, past: past !== undefined });
+    if (read) {
+      void read(tile, lite).catch(() => null).then(data => {
+        if (this.disposed || this.pending.get(key)?.id !== id || !this.jobs.has(id)) return;
+        if (data) this.receive(-1, { id, ok: true, data });
+        else this.buildTile(id, key, tile, lite, era);
+      });
+      return;
+    }
+    this.buildTile(id, key, tile, lite, era);
+  }
+
+  private buildTile(id: number, key: string, tile: TileId, lite: boolean, era: string | null) {
+    if (!this.workers.length && this.options.prebuiltTile)
+      for (let i = 0; i < this.driveWorkers; i++) this.startWorker(i);
+    if (!this.workerReady.some(Boolean)) {
+      this.receive(-1, { id, ok: false, error: 'No tile builder available' });
+      return;
+    }
     const size = 2 ** tile.z;
     const around = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(([dx, dy]) => {
       const y = tile.y + dy;
@@ -1402,9 +1426,11 @@ export class WorldTiles {
         if (bytes === sent && this.bytes.get(url) === current) this.bytes.delete(url);
       }, () => {}); // fetchBytes already evicts rejected requests
     }
-    this.load[job.worker] = Math.max(0, this.load[job.worker] - 1);
-    // this worker is free for the next most wanted job
-    this.pump();
+    if (job.worker >= 0) {
+      this.load[job.worker] = Math.max(0, this.load[job.worker] - 1);
+      // this worker is free for the next most wanted job
+      this.pump();
+    }
     const pending = this.pending.get(job.key);
     if (!pending || pending.id !== message.id) return;
     this.pending.delete(job.key);

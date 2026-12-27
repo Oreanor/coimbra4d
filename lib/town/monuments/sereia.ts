@@ -1,4 +1,6 @@
 import { jet, ringJets } from '../flow.ts';
+import { sereiaPitch } from './santaCruzPitch.ts';
+import { nogueira } from './nogueira.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
@@ -165,7 +167,7 @@ export const sereiaCascade: Builder = (kit, _it, ground, detail) => {
 /** Where the long stair goes, from the forum: the head of the right-hand flight, two round places, the spring at the top. */
 const WAY: readonly (readonly [number, number])[] = [[661.6, -31.8], [673, -14], [697, 7], [724, 34]];
 /** sereiaStair: the canons' stair: level stretches with short flights between, round places with a jet, the wall of the triton at the top. */
-export const sereiaStair: Builder = (kit, it, ground, detail) => {
+export const sereiaStair: Builder = (kit, it, ground, detail, year) => {
   const near = detail === 0, T = detail === 2, to = framed({ at: it.at, turn: it.turn }), way = WAY.map(to), R = [0, 5, 6, 5.5], half = 2.5;
   const over = (x: number, z: number, r: number) => { let y = -1e9; for (let i = 0; i < 8; i++) y = Math.max(y, ground(x + Math.cos(i * Math.PI / 4) * r, z + Math.sin(i * Math.PI / 4) * r)); return Math.max(y, ground(x, z)) + 0.05; };
   const level = way.map(([x, z], i) => i ? over(x, z, R[i] * 0.95) : ground(x, z) + 0.05);
@@ -184,6 +186,12 @@ export const sereiaStair: Builder = (kit, it, ground, detail) => {
   // the places
   for (let i = 1; i < way.length; i++) {
     const [x, z] = way[i], y = level[i], r = R[i], n = near ? 20 : 8, last = i === way.length - 1, low = Math.min(...Array.from({ length: 8 }, (_, k) => ground(x + Math.cos(k * Math.PI / 4) * r, z + Math.sin(k * Math.PI / 4) * r))) - 0.8;
+    if (last) {
+      // The final leg of WAY is aligned with the stair's 315° frame.
+      // Its last landing has straight returns in both historic views.
+      nogueira(kit, x, y, z - (r - .9), low, detail, year);
+      continue;
+    }
     kit.material = 'paving'; turned(kit, x, z, [[r, low], [r, y], [0, y + 0.01]], n);
     // the jet in its lobed basin
     kit.material = 'stone'; turned(kit, x, z, [[1.35, y], [1.35, y + 0.2], [1.1, y + 0.2], [1.1, y + 0.1]], near ? 12 : 6); kit.material = 'water'; turned(kit, x, z, [[1.12, y + 0.12], [0, y + 0.13]], 8);
@@ -191,7 +199,7 @@ export const sereiaStair: Builder = (kit, it, ground, detail) => {
     kit.material = 'stone'; turned(kit, x, z, [[0.22, y + 0.1], [0.14, y + 0.45], [0, y + 0.5]], 6);
     if (near) ringJets(kit, x, z, 4, [0.018, y + 0.495], [0.48, y + 0.126], 0.32, 4.95, 0.024);
     // round it a bench with a back of tiles, open where the stair comes in and goes on
-    const ways = [way[i - 1], ...(last ? [] : [way[i + 1]])].map(([a, b]) => Math.atan2(b - z, a - x)), gap = Math.asin((half + 0.5) / r);
+    const ways = [way[i - 1], way[i + 1]].map(([a, b]) => Math.atan2(b - z, a - x)), gap = Math.asin((half + 0.5) / r);
     for (let k = 0; k < n; k++) {
       const a0 = k / n * Math.PI * 2, a1 = (k + 1) / n * Math.PI * 2, mid = (a0 + a1) / 2; if (ways.some((w) => Math.abs(Math.atan2(Math.sin(mid - w), Math.cos(mid - w))) < gap + 0.02)) continue;
       const p = (a: number, q: number, h: number) => v3(x + Math.cos(a) * q, y + h, z + Math.sin(a) * q), inn = v3(-Math.cos(mid), 0, -Math.sin(mid));
@@ -200,19 +208,6 @@ export const sereiaStair: Builder = (kit, it, ground, detail) => {
       kit.material = 'stone'; kit.quad(p(a0, r - 0.27, 1.1), p(a1, r - 0.27, 1.1), p(a1, r + 0.02, 1.1), p(a0, r + 0.02, 1.1), UP); kit.quad(p(a0, r, 0), p(a1, r, 0), p(a1, r, 1.1), p(a0, r, 1.1), inn.clone().negate());
     }
     for (const w of ways) for (const s of [-1, 1]) { const a = w + s * (gap + 0.03); needle(kit, x + Math.cos(a) * r, z + Math.sin(a) * r, y + 0.4, 3, detail, -a); }
-    if (!last) continue;
-    // Fonte da Nogueira: a wall of rough stone and shells, the niche, the triton with his dolphin under it
-    const b = way[i - 1], l = Math.hypot(x - b[0], z - b[1]), nx = (b[0] - x) / l, nz = (b[1] - z) / l, g = facade(kit, x - nx * (r - 0.9), z - nz * (r - 0.9), nx, nz);
-    kit.material = 'foot'; g.block(-4.2, 4.2, low, y + 2.3, -0.9, 0); kit.material = 'stone'; g.block(-4.3, 4.3, y + 2.3, y + 2.5, -1, 0.1);
-    for (const s of [-1, 1]) { const p = g.at(s * 4.2, 0, 0.1); needle(kit, p.x, p.z, y + 0.4, 4.3, detail, -Math.atan2(nz, nx)); const q = g.at(s * 2.6, 0, -0.45); kit.material = 'stone'; vase(kit, q.x, q.z, y + 2.9, 1.7, detail); }
-    kit.material = 'limeOld'; shaped(g, 0, [[3, y + 2.5], [2.9, y + 2.9], [1.8, y + 3], [1.15, y + 3.5], [0.95, y + 4.2], [0.95, y + 5], [1.2, y + 5.08], [1.2, y + 5.25], ...round(1.05, y + 5.25, 0.5, 4)], -0.8, 0.02, true); kit.material = 'stone'; shaped(g, 0, [[0.45, y + 5.7], [0.2, y + 6.3], [0.3, y + 6.4], [0.05, y + 7]], -0.6, -0.2, true);
-    kit.material = 'dark'; g.fill({ u: 0, half: 0.42, y0: y + 3.2, spring: y + 4.35, rise: 0.42 }, 0.05, 6); kit.material = 'stone'; { const p = g.at(0, 0, 0.12); robed(kit, p.x, p.z, y + 3.2, 1.35, detail); const q = g.at(0, 0, 0.35); turned(kit, q.x, q.z, [[1.5, y], [1.5, y + 0.55], [1.25, y + 0.55], [1.25, y + 0.4]], near ? 12 : 6); }
-    kit.material = 'rough'; { const p = g.at(0, 0, 0.1); turned(kit, p.x, p.z, [[1.05, y + 0.5], [0.9, y + 1.2], [0.6, y + 1.8], [0.2, y + 2.2]], 7); } kit.material = 'stoneDark'; for (const u of [-0.45, 0, 0.45]) { const p = g.at(u, 0, 0.95); robed(kit, p.x, p.z, y + 0.55, u ? 0.75 : 1.15, detail); }
-    if (near) {
-      const q = g.at(0, 0, 0.35);
-      kit.material = 'water'; turned(kit, q.x, q.z, [[1.24, y + 0.47], [0, y + 0.47]], 12);
-      jet(kit, g.at(0, y + 1.43, 1.08), g.at(0, y + 0.47, 1.365), 0.16);
-    }
   }
 };
 
@@ -225,4 +220,4 @@ export const sereiaLake: Builder = (kit, _it, ground, detail) => {
   kit.material = 'stone'; turned(kit, 0, z, [[R + 0.15, low - 0.8], [R + 0.15, top + 0.32], [R + 0.2, top + 0.34], [R + 0.2, top + 0.44], [R - 0.35, top + 0.44], [R - 0.35, top - 0.2]], n);
   turned(kit, 0, z, [[3.5, top - 0.3], [3.5, top + 0.4], [3.1, top + 0.4], [3.1, top + 0.3]], detail ? 10 : 24); kit.material = 'lawn'; turned(kit, 0, z, [[3.15, top + 0.32], [0, top + 0.42]], 12);
 };
-export const SEREIA_KINDS: Record<string, Builder> = { sereiaGate, sereiaCascade, sereiaStair, sereiaLake };
+export const SEREIA_KINDS: Record<string, Builder> = { sereiaGate, sereiaCascade, sereiaStair, sereiaLake, sereiaPitch };

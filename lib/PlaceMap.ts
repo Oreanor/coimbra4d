@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ThreeMap, type ThreeMapOptions } from '../src/world3d/map/ThreeMap.ts';
 import type { WorldTiles } from '../src/world3d/map/WorldTiles.ts';
+import type { MapReader } from './maps/reader.ts';
 import type { GraphicsLook } from '../src/game/graphicsQuality.ts';
 import type { SkyView } from '../src/world3d/map/sky.ts';
 import { computeLighting, type Lighting, type TimeMode } from '../src/world3d/map/lighting.ts';
@@ -31,6 +32,7 @@ import { by, type Level } from './looks/level.ts';
 // the game is as it was. What it reaches into is named in `Inside`; tests/engine.test.ts says when the engine has renamed any of it.
 
 export type PlaceOptions = Omit<ThreeMapOptions, 'dem'> & {
+  reader?: MapReader;
   /** `tiles` and `dem` {z}/{x}/{y} within `reach` m of `at`, the `plants` on them and the sheet of their `leaves`, and `far` the land from there to the horizon */
   place: { year: number; tiles: string; dem: string; plants: string; leaves: string; at: LngLat; reach: number; far: string; /** how high the river's plain lies there, m over the sea */ plain?: number };
   /** how rich the picture is */
@@ -143,11 +145,14 @@ export class PlaceMap extends ThreeMap {
   /** the near plane, m */
   private near = 0.75;
 
+  protected readonly reader?: MapReader;
   constructor(options: PlaceOptions) {
-    const { place, level = 'medium', beside, ...rest } = options;
+    const { place, level = 'medium', beside, reader, ...rest } = options;
     if (beside) lend((beside as unknown as Inside).renderer.getContext() as WebGL2RenderingContext);
-    super({ ...rest, center: rest.center ?? place.at, dem: place.dem, ownTiles: true });
+    super({ ...rest, center: rest.center ?? place.at, dem: place.dem, ownTiles: true,
+      prebuiltTile: reader ? ({ z, x, y }) => reader.tile([z, x, y].join('/')) : undefined });
     this.place = place;
+    this.reader = reader;
     setPlain(place.plain ?? 8.6);
     this.level = level;
     const inside = this as unknown as Inside, world = this.world, tiles = world as unknown as InsideTiles;
@@ -165,7 +170,11 @@ export class PlaceMap extends ThreeMap {
     world.tileFetchTimeoutMs = 120_000;
     const { request, receive } = tiles;
     tiles.request = (key, tile, _lite, past) => request.call(world, key, tile, true, past);
-    tiles.receive = (worker, message) => { if (message.data) message.data.lite = false; receive.call(world, worker, message); };
+    tiles.receive = (worker, message) => {
+      if (message.data) message.data.lite = false;
+      receive.call(world, worker, message);
+      if (worker < 0 && message.data) { this.loadedTiles++; this.triggerRepaint(); }
+    };
     // (nor are the lights of today's towns asked for)
     inside.cityGlow.at = () => 0;
     // nothing is put off for a frame's sake: all of it comes in before anything is shown
@@ -367,14 +376,32 @@ export class PlaceMap extends ThreeMap {
   /** All the shaders its pictures may ask for, of what is out of view as well, and those they end with when they go into `to` and not on the page; true when they are made. */
   shadersInto(to: THREE.WebGLRenderTarget) {
     const { postFx, renderer, scene, sceneCamera } = this as unknown as Inside, material = this.level === 'high' ? postFx.final : postFx.finalSmooth, bound = renderer.getRenderTarget();
-    renderer.setRenderTarget(postFx.target);
-    renderer.compile(scene, sceneCamera);
-    this.meadow.compile(renderer);
-    postFx.quad.material = material;
-    renderer.setRenderTarget(to);
-    renderer.compile(postFx.scene, postFx.camera);
-    renderer.setRenderTarget(bound);
-    return () => renderer.info.programs!.every((program) => (program as unknown as { isReady(): boolean }).isReady());
+    // The renderer is shared. Only wait for the programs used by these passes,
+    // not every program of every year still held by the renderer.
+    type Program = { isReady(): boolean };
+    const programs = new Set<Program>(), properties = renderer.properties, before = postFx.quad.material;
+    const include = (materials: Set<THREE.Material>) => {
+      for (const mat of materials) {
+        const { currentProgram } = properties.get(mat) as { currentProgram?: Program };
+        if (currentProgram) programs.add(currentProgram);
+      }
+    };
+    try {
+      renderer.setRenderTarget(postFx.target);
+      include(renderer.compile(scene, sceneCamera));
+      include(this.meadow.compile(renderer));
+      postFx.quad.material = material;
+      renderer.setRenderTarget(to);
+      include(renderer.compile(postFx.scene, postFx.camera));
+    } finally {
+      postFx.quad.material = before;
+      renderer.setRenderTarget(bound);
+    }
+    return () => {
+      if (properties !== renderer.properties) return true;
+      for (const program of programs) if (program.isReady()) programs.delete(program);
+      return !programs.size;
+    };
   }
   /** Its eye goes there, and nothing is drawn. */
   look(view: Parameters<ThreeMap['jumpTo']>[0]) { super.jumpTo(view); }
@@ -441,7 +468,8 @@ export class PlaceMap extends ThreeMap {
   /** all of the land has come in; and the first shadows on it are drawn, at this time; and the card has got through its first pictures of it all, which take it several times as long */
   private allIn = false;
   private readonly receivedFiles = new Set<string>();
-  get loadSteps() { return this.receivedFiles.size; }
+  private loadedTiles = 0;
+  get loadSteps() { return this.receivedFiles.size + this.loadedTiles; }
   get building() {
     const tiles = this.world as unknown as InsideTiles;
     return tiles.pending.size > 0 || tiles.load.some(Boolean);
@@ -511,6 +539,7 @@ export class PlaceMap extends ThreeMap {
   remove(stays = false) {
     this.removedNow = true;
     this.leaving.abort();
+    this.reader?.close();
     Pace.usual = this.pace.moving;
     if (!--PlaceMap.alive) delete (skyUniforms.uHaze.value as { set?: unknown }).set;
     this.shade.dispose((this as unknown as Inside).scene);

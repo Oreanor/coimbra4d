@@ -47,7 +47,7 @@ export type Snapshot = {
   sheet: Sheet;
 };
 export const SNAPSHOTS: Snapshot[] = YEARS.map(({ id, year }) => ({ id, year, tiles: `/${id}/{z}/{x}/{y}.pbf`, dem: `/${id}/dem/{z}/{x}/{y}.png`,
-  plants: `/${id}/plants.bin.gz`, far: `/${id}/far.bin.gz`, town: `/${id}/town.json.gz`, sheet: id === 'y1570' ? { id, src: '/views/hoefnagel-1598.webp', width: 2860, height: 2163 } : { id, src: `/${id}/map.webp`, width: id === 'today' ? 1800 : 1600, height: id === 'today' ? 1800 : 1120 } })); // (about 1570 the town was drawn from life: that view; today's takes in the wing to Portela: scripts/map.mjs)
+  plants: `/${id}/plants.bin.gz`, far: `/${id}/far.bin.gz`, town: `/${id}/town.json.gz`, sheet: id === 'y1570' ? { id, src: '/views/hoefnagel-1598.webp', width: 2206, height: 1395 } : { id, src: `/${id}/map.webp`, width: id === 'today' ? 1800 : 1600, height: id === 'today' ? 1800 : 1120 } })); // (about 1570 the town was drawn from life: that view; today's takes in the wing to Portela: scripts/map.mjs)
 
 export type View = { id: string; at: LngLat; /** the eye over the ground, m */ height: number; /** degrees from north */ heading: number; /** degrees over the horizon */ tilt: number };
 /** Where to look from first: the hill of the town, the river below it, the far bank, and high up; over Solum and Alma to the town, and before the church of Olivais. Each place is open in every year. */

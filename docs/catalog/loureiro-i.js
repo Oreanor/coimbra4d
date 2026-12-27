@@ -1,6 +1,8 @@
 'use strict';
 (() => {
-  const {spreads,names,volume}=window.loureiroBook, text=window.loureiroOCR;
+  const book=window.photoBook||window.loureiroBook;
+  const {spreads,names,volume,title='Toponímia de Coimbra',root='../',start='titulo'}=book;
+  const text=window.photoOCR||window.loureiroOCR||{};
   const $=id=>document.getElementById(id);
   const el=(name,s)=>{const a=document.createElement(name);a.textContent=s;return a};
   const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
@@ -11,24 +13,25 @@
     for(const page of s.pages)places.set(page,i);
     shots.set(s.stamp,i);
     if(s.previous)shots.set(s.previous.stamp,i);
+    if(s.alternate)shots.set(s.alternate.stamp,i);
   }
   const shortcuts={titulo:'Титул',rosto:'Выходные данные',explicacao:'Предисловие',terceira:'Третья часть'};
-  const pageName=p=>shortcuts[p]||p;
+  const pageName=p=>book.labels?.[p]||shortcuts[p]||p;
   const pageRef=p=>'#p='+encodeURIComponent(p);
   const subject=s=>[...new Set(s.names),...s.figures].join(' · ')||s.title;
   const byName=names.flatMap(([label,refs])=>refs.map(p=>({p,label,type:'Указатель'})));
-  const figures=spreads.flatMap(s=>s.figures.map(label=>({p:s.pages.at(-1),label,type:'Иллюстрация'})));
+  const figures=spreads.flatMap(s=>s.figures.map((label,i)=>({p:s.figurePages?.[i]||s.pages.at(-1),label,type:'Иллюстрация'})));
   const list=sequence.map(s=>({p:s.pages[0],label:subject(s),type:s.note,pages:s.label}));
   const full=Object.entries(text).map(([p,[source,confidence]])=>({
     p,source:source.replace(/(\p{L})-\s*\n\s*(?=\p{L})/gu,'$1').replace(/\s+/g,' '),
-    type:confidence<60?'Распознавание · низкое качество':'Распознанный текст'
+    type:book.transcribed?.includes(p)?'Ручная расшифровка':confidence!=null&&confidence<60?'Распознавание · низкое качество':'Распознанный текст'
   }));
   const corpus=[...byName,...figures,...full];
   for(const row of corpus){
     row.key=clean(row.label||row.source);
     if(row.source)row.folded=row.source.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
   }
-  let current=0,mode='names',zoom=1,angle=0,reading=false;
+  let current=0,mode='names',zoom=1,angle=0,reading=false,photo;
   const stage=$('stage'),pic=$('image'),frame=$('frame'),notice=$('notice');
   const controls=[...document.querySelectorAll('[data-mode]')];
   function active(){
@@ -53,7 +56,7 @@
     const box=$('results');
     box.replaceChildren();
     $('count').textContent=query?(hits.length?'Найдено · '+hits.length:'Совпадений нет. Попробуйте часть названия.'):
-      {names:names.length+' названий · все ссылки указателя',figures:figures.length+' иллюстраций',pages:'В книге снимков · '+spreads.length}[mode];
+      {names:book.indexLabel||names.length+' названий · все ссылки указателя',figures:book.figureLabel||figures.length+' иллюстраций',pages:'В книге снимков · '+spreads.length}[mode];
     const longest=words.reduce((a,b)=>a.length>=b.length?a:b);
     for(const row of hits){
       const a=el('a',''), idx=places.get(row.p);
@@ -81,7 +84,7 @@
     if(frame.hidden||!pic.naturalWidth)return;
     const spread=sequence[current];
     // The t1 phone wrote EXIF quarter-turns on upright spreads. Earlier single pages are sideways.
-    const auto=Math.abs(spread.turn)===90&&/\/t[12]\//.test(spread.path)&&pic.naturalWidth>pic.naturalHeight?0:spread.turn;
+    const auto=Math.abs(photo.turn)===90&&(/\/t[12]\//.test(photo.path)||book.landscape&&spread.pages[0]!==start)&&pic.naturalWidth>pic.naturalHeight?0:photo.turn;
     const rotation=angle+auto, swap=rotation%180!==0;
     const width=swap?pic.naturalHeight:pic.naturalWidth,height=swap?pic.naturalWidth:pic.naturalHeight;
     const factor=Math.min(stage.clientWidth/width,stage.clientHeight/height)*zoom;
@@ -108,21 +111,26 @@
     const rect=stage.getBoundingClientRect();
     magnify(zoom>1?0:2.4,(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
   };
-  function render(p){
+  function render(p,shot){
     current=places.get(p);
     const s=sequence[current];
+    photo=s.alternate&&s.alternate.stamp===shot?s.alternate:s;
     $('jump').value=shortcuts[p]?'':p;
     $('jump').placeholder=shortcuts[p]?'Стр.':'';
     $('prev').disabled=current===0;$('next').disabled=current===sequence.length-1;
     $('title').textContent=s.label+(subject(s)!==s.label?' · '+subject(s):'');
-    $('note').textContent=s.note;
-    $('number').textContent='Снимок '+(s.order+1)+' из '+spreads.length+' · '+s.stamp;
+    $('note').textContent=photo.note;
+    $('number').textContent='Снимок '+(s.order+1)+' из '+spreads.length+' · '+photo.stamp;
     $('status').textContent='';
-    $('source').href='../'+s.path;
-    $('extra').hidden=!(s.extra||s.previous);
-    if(!$('extra').hidden){
+    $('source').href=root+photo.path;
+    $('extra').hidden=!(s.extra||s.previous||s.alternate);
+    if(s.alternate){
+      $('extra').removeAttribute('target');
+      $('extra').textContent=photo===s?'Другой кадр':'Основной кадр';
+      $('extra').href=photo===s?'#foto='+s.alternate.stamp:pageRef(p);
+    }else if(!$('extra').hidden){
       $('extra').textContent=s.previous?'Первый кадр ↗':'Текст крупнее ↗';
-      $('extra').href='../'+(s.extra||s.previous.path);
+      $('extra').href=root+(s.extra||s.previous.path);
     }else $('extra').removeAttribute('href');
     const hasText=s.pages.some(page=>text[page]);
     $('read').disabled=!hasText;
@@ -134,11 +142,12 @@
     angle=0;zoom=1;
     if(reading&&hasText){
       const panel=$('text');
-      panel.replaceChildren(el('small','Черновое распознавание. Проверяйте имена, даты и цитаты по фотографии.'));
+      const manual=s.pages.every(p=>book.transcribed?.includes(p));
+      panel.replaceChildren(el('small',(manual?'Ручная расшифровка.':'Черновое распознавание.')+' Проверяйте имена, даты и цитаты по фотографии.'));
       for(const page of s.pages){
         if(!text[page])continue;
         const [body,conf]=text[page],para=el('p',body);
-        panel.append(el('h2',pageName(page)+(conf<60?' · низкая точность':'')));
+        panel.append(el('h2',pageName(page)+(conf!=null&&conf<60?' · низкая точность':'')));
         para.lang='pt';panel.append(para);
       }
     }else{
@@ -150,21 +159,21 @@
         if(sequence[current]!==s)return;
         notice.hidden=false;notice.textContent='Не удалось открыть оригинал. Проверьте путь к папке с фотографиями.';
       };
-      pic.alt='Toponímia de Coimbra · '+volume+' · '+s.label;
-      pic.src='../'+s.path;
+      pic.alt=title+' · '+volume+' · '+s.label;
+      pic.src=root+photo.path;
     }
     active();
-    document.title='Том '+volume+' · '+s.label+' · Toponímia de Coimbra';
+    document.title='Том '+volume+' · '+s.label+' · '+title;
   }
   function route(){
     const params=new URLSearchParams(location.hash.slice(1)||location.search);
     const shot=params.get('foto');
-    let page=params.get('p')||(shot?sequence[shots.get(shot)]?.pages[0]:'titulo');
+    let page=params.get('p')||(shot?sequence[shots.get(shot)]?.pages[0]:start);
     if(page&&!places.has(page))page=page.toUpperCase();
     if(!places.has(page)){
-      render('titulo');
+      render(start);
       $('note').textContent='Такой страницы или фотографии в описи нет.';
-    }else render(page);
+    }else render(page,shot);
   }
   function move(delta){
     const s=sequence[current+delta];
@@ -175,6 +184,7 @@
     let p=$('jump').value.trim().toUpperCase();
     if(/^\d+$/.test(p))p=String(Number(p));
     if(places.has(p)){location.hash=pageRef(p);$('jump').blur()}
+    else if(book.pageHint)$('note').textContent=book.pageHint;
     else $('note').textContent=volume==='I'?
       (p==='416'?'Между с. 415 и 417 пустой оборот.':'Введите номер печатной страницы от VII до XXXIV или от 1 до 426.'):
       (['308','309','310'].includes(p)?'После с. 307 идёт заголовок третьей части. Текст начинается на с. 311.':

@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { readTown, planOf, ring, writeTable } from './studyPlans.mjs';
 import { kingdomPlots, kingdomStreet, halvesOf } from './earlyPlots.mjs';
 import { footOf } from './widths.mjs';
+import { inheritedPlan } from './details1500.mjs';
 import { courtPlan } from '../../lib/town/houses.ts';
 
 const [roman, previous, now] = ['aeminium', 'qulumriya', 'kingdom'].map(readTown);
@@ -38,7 +39,7 @@ for (const old of previous.houses) {
   if (next.length === 2) assert.deepEqual(next.map(h => h.plot1000.part), [1, 2]);
   for (const h of next) {
     const { part } = h.plot1000;
-    assert.deepEqual(footOf(h), part ? halvesOf(footOf(old))[part - 1] : footOf(old));
+    assert.deepEqual(inheritedPlan(h), part ? halvesOf(footOf(old))[part - 1] : footOf(old));
     assert.equal(h.kind === 'court', how === 'yard');
     changes.push(['догадка', decision, part, ...streets, ...row(old), ...row(h),
       (h.floor - old.floor).toFixed(2), from650 ? 'да' : 'нет', from100 ? 'да' : 'нет']);

@@ -1,5 +1,6 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
+import { jeronimoRoof } from './altaRoofs.ts';
 import { belfry, crossOn, facade, footOf, front, ledge, portal, rail, rim, ring, steps, v3, window, wing, type Box, type Detail, type Facade, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 /*
@@ -32,7 +33,7 @@ function dormer(f: Facade, u: number, y: number, h: number, w: number, deep: num
 /** Only the roof over a box. */
 const roof = (kit: MeshKit, box: Box, eaves: number, rise: number, detail: Detail, more: { roof?: 'hip' | 'gable'; along?: 'x' | 'z'; over?: number } = {}) => wing(kit, { box, eaves, rise, skin: SKIN, hide: 'frbl', ...more }, () => 0, detail);
 
-const jeronimoChurch: Builder = (kit, it, ground, detail) => {
+const jeronimoChurch: Builder = (kit, it, ground, detail, year) => {
   const [w, d] = it.size, X = w / 2, T = detail === 2, E = 15.8, state = String(it.look?.state ?? 'church'), sacred = state === 'church', foot = footOf(ground, [-X, -d, X, 0]);
   const rows: Row[] = [window(1, 3.7, 0.66, { bars: [2, 4], head: 'ledge', rail: state === 'mansard' }), window(7, 2.7, 0.66, { bars: [4, 4], head: 'ledge' }), window(11.4, 2.7, 0.66, { bars: [4, 4], head: 'ledge' })];
   const f = facade(kit, 0, 0, 0, 1), b = facade(kit, 0, -d, 0, -1), r = facade(kit, X, -d / 2, 1, 0), l = facade(kit, -X, -d / 2, -1, 0);
@@ -60,7 +61,9 @@ const jeronimoChurch: Builder = (kit, it, ground, detail) => {
     bays(f, -X + 1.2, X - 1.2, 3, [{ ...rows[0], y: 0.35, t: 3.9, rail: false, only: (i) => i !== 1 }, rows[1], rows[2]]);
     kit.material = 'door'; f.panel(-0.9, 0.9, 0.2, 3.7, 0.08); if (!T) { kit.material = 'stone'; f.block(-1.15, -0.9, 0.2, 3.7, 0, 0.14); f.block(0.9, 1.15, 0.2, 3.7, 0, 0.14); f.block(-1.3, 1.3, 3.7, 4.05, 0, 0.2); kit.material = 'paving'; steps(f, 0, 1.5, 0.2, ground, detail); }
     blank(r, -d / 2, -d / 2 + 7.5); bays(r, -d / 2 + 7.5, -d / 2 + 33.4, 5); blank(r, -d / 2 + 33.4, d / 2);
-    if (state === 'mansard') {
+    if (state === 'mansard' && year===2026 && it.id==='sao-jeronimo-wards-1920') {
+      jeronimoRoof(kit,w,d,E,detail);
+    } else if (state === 'mansard') {
       const y1 = E + 3.4, i = 1.1, O: Box = [-X - 0.15, -d - 0.15, X + 0.15, 0.15], I: Box = [-X + i, -d + i, X - i, -i];
       kit.material = 'tile'; rim(kit, O, I, E, y1);
       for (const [g, us, half] of [[f, [-4.1, 0, 4.1], X], [b, [-4.1, 0, 4.1], X], [r, [-15.4, -7.95, -2.77, 2.41, 7.59, 12.77], d / 2], [l, [-12, -6, 0, 6, 12], d / 2]] as [Facade, number[], number][]) {

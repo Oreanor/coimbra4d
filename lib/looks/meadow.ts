@@ -662,10 +662,13 @@ export class Meadow {
       const mesh = it as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>, kind = mesh.isMesh ? surfaceOf(mesh) : null;
       if (kind) for (const material of [this.plain[kind], this.plain.shade, this.twinOf(mesh.material)]) if (!had.has(material)) { had.add(material); const twin = new THREE.Mesh(mesh.geometry, material); studio.add(twin); }
     });
-    renderer.setRenderTarget(this.front.colour);
-    renderer.compile(studio, this.camera);
-    studio.clear();
-    renderer.setRenderTarget(bound);
+    try {
+      renderer.setRenderTarget(this.front.colour);
+      return renderer.compile(studio, this.camera);
+    } finally {
+      studio.clear();
+      renderer.setRenderTarget(bound);
+    }
   }
 
   /** The land's own material, seen in plain light. */

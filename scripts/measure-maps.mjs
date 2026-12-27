@@ -1,0 +1,151 @@
+// Run against a local production build. Each invocation gets its own empty browser profile.
+// node scripts/measure-maps.mjs 100 1500 2026 1934 [--port=3100] [--live|--expect-packs] [--shots=tmp/run]
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { YEARS } from '../lib/town/years.ts';
+
+const argv = process.argv.slice(2);
+const option = (k) => argv.find(a => a.startsWith('--' + k + '='))?.split('=')[1];
+const years = argv.filter(a => !a.startsWith('--')).map(Number);
+if (!years.length) years.push(100, 1500, 2026, 1934);
+const ids = years.map(year => YEARS.findIndex(it => it.year === year));
+if (ids.includes(-1)) throw new Error('Unknown snapshot');
+const chrome = process.env.CHROME_PATH || [process.env.LOCALAPPDATA + '/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(existsSync);
+if (!chrome) throw new Error('Set CHROME_PATH to a Chromium browser executable');
+const url = new URL('http://127.0.0.1:' + Number(option('port') || 3100) + '/');
+url.searchParams.set('year', years[0]);
+// Keep the next requested year cold even if taking a screenshot is slow.
+if (!argv.includes('--prefetch')) url.searchParams.set('prefetch', '0');
+if (argv.includes('--no-packs') || argv.includes('--expect-packs')) url.searchParams.set('maps', '1');
+if (argv.includes('--live')) url.searchParams.set('maps', '0');
+if (option('level')) url.searchParams.set('level', option('level'));
+if (option('view')) url.searchParams.set('view', option('view'));
+if (option('shots')) mkdirSync(option('shots'), { recursive: true });
+const profile = mkdtempSync(join(tmpdir(), 'coimbra-perf-'));
+const child = spawn(chrome, ['--headless=new','--remote-debugging-port=0','--user-data-dir=' + profile,
+  '--no-first-run','--disable-background-networking','--enable-gpu','--mute-audio','--window-size=1280,800',
+  '--force-device-scale-factor=1','about:blank'], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
+const closed = once(child, 'close');
+let ws;
+try {
+  let port;
+  child.stderr.setEncoding('utf8').on('data', s => {
+    port ??= s.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1];
+    if (!port && /ERROR/.test(s) && !s.includes('external_registry_loader')) console.warn(s.slice(0,200));
+  });
+  for (let i=0; !port && child.exitCode == null && i<150; i++) await sleep(100);
+  if (!port) throw new Error('Could not launch test browser, exit ' + child.exitCode);
+  const targets = await (await fetch('http://127.0.0.1:' + port + '/json')).json();
+  ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
+  await once(ws,'open');
+  let id = 0;
+  const pending = new Map();
+  ws.onmessage = ({ data }) => {
+    const r = JSON.parse(data);
+    if (r.id) { pending.get(r.id)?.(r); pending.delete(r.id); }
+    if (r.method === 'Runtime.exceptionThrown') console.warn(r.params.exceptionDetails.exception?.description);
+    if (r.method === 'Runtime.consoleAPICalled' && ['warning','error'].includes(r.params.type))
+      console.warn(r.params.args.map(a => a.value ?? a.description).join(' ').slice(0,250));
+  };
+  const send = async (method, params = {}) => {
+    const key = ++id;
+    const reply = new Promise((resolve,reject) => {
+      const t = setTimeout(() => reject(new Error('timeout ' + method)), 150000);
+      pending.set(key, r => { clearTimeout(t); if (r.error) reject(new Error(r.error.message)); else resolve(r.result); });
+    });
+    ws.send(JSON.stringify({id:key, method, params}));
+    return reply;
+  };
+  const evaluate = async expression => {
+    const r = await send('Runtime.evaluate', {expression, awaitPromise:true, returnByValue:true});
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+    return r.result.value;
+  };
+  await send('Runtime.enable');
+  await send('Page.enable');
+  if (argv.includes('--no-packs')) {
+    await send('Network.enable');
+    await send('Network.setBlockedURLs', { urls: ['*/maps/*.bin'] });
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+  await send('Page.navigate',{url:url.href});
+  for (let n=0; n<900; n++) {
+    if (await evaluate('!!window.__coimbra').catch(()=>false)) break;
+    if (n===899) throw new Error(await evaluate('document.body.innerText.slice(0,400)'));
+    await sleep(100);
+  }
+  console.log(url.href, await evaluate(`(() => {
+    const gl=window.__coimbra.map.gl.getContext(), info=gl.getExtension('WEBGL_debug_renderer_info');
+    performance.setResourceTimingBufferSize(4000);
+    return [navigator.userAgent, navigator.hardwareConcurrency,info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)];
+  })()`));
+  function measure(index, start, timings) {
+    const {passage:p}=window.__coimbra, since=start ? 0 : performance.now();
+    const result={prepared:p.atHand.includes(index) || p.making?.year===index};
+    if (!start) p.ask(index);
+    return new Promise((resolve,reject)=>{
+      function frame(){
+        const ms=Math.round(performance.now()-since);
+        const m=start ? p.front : p.making?.map ?? p.wave?.map ?? (p.wishes.shown===index?p.front:null);
+        if (m) {
+          result.created ??= ms;
+          if (!start && p.making?.year === index) {
+            if (p.making.ready) result.linking ??= ms;
+            if (p.making.stage) result.staging ??= ms;
+            if (p.making.stage>=2) result.linked ??= ms;
+          }
+          if (m.town) result.townStarted ??= ms;
+          if (m.town?.ready) result.townReady ??= ms;
+          if (m.allIn) result.landReady ??= ms;
+          if (m.whole) result.whole ??= ms;
+          if (m.farError || m.townError) return reject(new Error(String(m.farError || m.townError)));
+        }
+        if (p.wishes.failed!=null || ms>130000) return reject(new Error(JSON.stringify({ms,result,error:p.wishes.failed})));
+        if (p.running) result.wave ??= ms;
+        if (p.passed()>=.5) result.half ??= ms;
+        if (p.wishes.shown===index && !p.running && !document.querySelector('[role=status]')) {
+          const files=performance.getEntriesByType('resource').filter(r=>r.startTime>=since);
+          const bytes=files.reduce((s,r)=>s+r.transferSize,0);
+          const nodes=[...p.front.town.nodes.values()];
+          const packs=files.filter(r=>r.name.includes('/maps/'));
+          if (timings) {
+            const timing=r=>[new URL(r.name).pathname.split('/').at(-1),Math.round(r.startTime-since),Math.round(r.responseEnd-since)];
+            result.firstPacks=packs.slice(0,4).map(timing);
+            result.scripts=files.filter(r=>r.name.includes('/_next/static/chunks/') && r.transferSize>30000).map(timing);
+            result.assets=files.filter(r=>/\.gz$/.test(r.name)).map(timing);
+          }
+          return resolve({...result,ms,requests:files.length,MB:+(bytes/1e6).toFixed(2),packs:packs.length,
+            packMB:+(packs.reduce((s,r)=>s+r.transferSize,0)/1e6).toFixed(2),
+            scriptMB:+(files.filter(r=>r.name.includes('/_next/static/chunks/')).reduce((s,r)=>s+r.transferSize,0)/1e6).toFixed(2),
+            worldWorkers:p.front.world.workers.length,compiled:!!p.front.town.reader,
+            uploaded:nodes.filter(n=>n.state==='up').length,squares:nodes.length,
+            problems:[...p.front.town.troubles].slice(0,3)});
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    });
+  }
+  for (const [i,index] of ids.entries()) {
+    const result = await evaluate('(' + measure.toString() + ')(' + index + ',' + (i===0) + ',' + argv.includes('--timings') + ')');
+    console.log(JSON.stringify({year:years[i],...result}));
+    if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers)) throw new Error('Map fell back to generators');
+    if ((argv.includes('--live') || argv.includes('--no-packs')) && result.compiled) throw new Error('Expected live mode');
+    if (option('shots')) {
+      const r=await send('Page.captureScreenshot',{format:'png'});
+      writeFileSync(join(option('shots'), years[i]+'.png'),Buffer.from(r.data,'base64'));
+    }
+    await sleep(350);
+  }
+} finally {
+  if (ws?.readyState===1) { ws.send(JSON.stringify({id:900000,method:'Browser.close'})); ws.close(); }
+  if (child.exitCode==null) await Promise.race([closed,sleep(2500)]);
+  if (child.exitCode==null) { child.kill(); await closed; }
+  rmSync(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300});
+}

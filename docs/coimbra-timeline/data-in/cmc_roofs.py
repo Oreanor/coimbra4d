@@ -27,7 +27,9 @@ class FinePhoto(Photo):
 
 
 class Atlas:
-    def __init__(self,cells=None):
+    def __init__(self,cells=None,folder=CMC,padding=23):
+        self.folder=folder
+        self.padding=padding
         if cells is None:
             cells=json.loads((CMC/'cells.json').read_text())
         self.tiles={tuple(key):None for key in cells}
@@ -38,10 +40,10 @@ class Atlas:
         if key not in self.tiles:
             return
         if self.tiles[key] is None:
-            self.tiles[key]=np.memmap(CMC/('%d_%d.rgb'%key),dtype='u1',mode='r',shape=(2480,2480,3))
+            self.tiles[key]=np.memmap(self.folder/('%d_%d.rgb'%key),dtype='u1',mode='r',shape=(2480,2480,3))
         pixel=(ring-key+24)*10-.5
-        a,b=np.floor(pixel.min(axis=0)-23).astype(int)
-        c,d=np.ceil(pixel.max(axis=0)+24).astype(int)
+        a,b=np.floor(pixel.min(axis=0)-self.padding).astype(int)
+        c,d=np.ceil(pixel.max(axis=0)+self.padding+1).astype(int)
         if min(a,b)<0 or max(c,d)>2480:
             return
         return FinePhoto(self.tiles[key][b:d,a:c].astype(float),pixel[0]-[a,b])

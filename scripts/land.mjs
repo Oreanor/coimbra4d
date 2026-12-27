@@ -24,6 +24,7 @@ import { YEARS } from '../lib/town/years.ts';
 import { readCity, settled, townOf } from './town/bake.mjs';
 import { courtCrowns } from './town/courts.mjs';
 import { canopyHeights } from './town/lidar.mjs';
+import { informaticsGround } from './town/informatics.mjs';
 import { SPECIES } from '../lib/species.ts';
 import { groundsOf, roadway, sown } from '../lib/town/greens.ts';
 import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
@@ -33,8 +34,11 @@ import { courtFall, courtPlantLevel } from '../lib/town/monuments/modernUniversi
 import { NOVA_STEPS } from '../lib/town/monuments/modernChurches.ts';
 import { GARDEN_BOX, gardenLevel } from '../lib/town/monuments/gardenPlan.ts';
 import { layStreets } from './streetLand.mjs';
+import { courseOf } from '../lib/town/paving.ts';
+import { surveyedGrade } from '../lib/town/streetGrade.ts';
 import { pressUnder } from './underDecks.mjs';
 import { showLand } from '../lib/town/monuments/romanShows.ts';
+import { pavedOf } from '../lib/town/yards.ts';
 
 const said = process.argv.slice(2), cache = said.find((a) => !a.startsWith('--')) ?? fileURLToPath(new URL('../node_modules/.cache/coimbra-land', import.meta.url));
 const out = said.find((a) => a.startsWith('--to='))?.slice(5) ?? fileURLToPath(new URL('../public', import.meta.url)),
@@ -402,7 +406,7 @@ for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) {
     const steep = smooth(0.42, 0.66, noise(x, y, 240, 21)), top = Math.max(0.5, at.plain - level - 0.8);
     const bank = level + 0.12 + (d <= 0 ? 0 : 0.36 * smooth(0, 14, d) + Math.max(0, d - 6) * 0.012 + top * (steep * smooth(9, 30 + 12 * noise(x, y, 90, 22), d) + (1 - steep) * smooth(12, 105, d)));
     // (where a quay or the way up to the bridge is known to have stood, the ground is up at once)
-    h = bank + (Math.max(bank, h) - bank) * Math.max(smooth(12, 100, d), old.firm(x, y) * smooth(12, 34, d));
+    h = bank + (Math.max(bank, h) - bank) * Math.max(smooth(12, 100, d), old.firm(x, y) * smooth(12, 34, d), old.quay(x, y));
   }
   dem[m] = h;
 }
@@ -477,6 +481,11 @@ for (const m of buildings) if (m.kind === 'romanTheatre' || m.kind === 'romanAmp
 {
   const ways = cityIn(city, year).streets.filter((way) => way.kind !== 'square' && way.line.length > 1 && (way.kind !== 'bridge' || Math.hypot(way.line[0][0] - way.line.at(-1)[0], way.line[0][1] - way.line.at(-1)[1]) < 60)), free = new Float32Array(dem.length).fill(1);
   for (const m of buildings) if (m.look?.pad !== false || m.id === 'forum') about(m, (k, off, x, z) => { const [w, d] = m.size, before = Math.hypot(Math.max(0, Math.abs(x) - Math.min(w / 2, 6)), Math.max(0, z - 2, -1 - z)); free[k] = Math.min(free[k], smooth(0, 3.5, before), Math.max(0.35, smooth(0.5, 3.5, off))); });
+  // (and the ground a building has paved itself, look.paved, keeps the levels it is drawn to: it is not raised to the street beside it)
+  for (const m of buildings) { const ring = pavedOf(m), more = 4 + fall; if (ring.length < 3) continue;
+    const [i0, i1] = [Math.min, Math.max].map((most, s) => Math.round((forum[0] + (most(...ring.map((p) => p[0])) + (s ? more : -more)) / TILE - X0) * PX)), [j0, j1] = [Math.min, Math.max].map((most, s) => Math.round((forum[1] + (most(...ring.map((p) => p[1])) + (s ? more : -more)) / TILE - Y0) * PX));
+    for (let j = Math.max(0, j0); j <= Math.min(dh - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(dw - 1, i1); i++) { const x = ((i + 0.5) / PX + X0 - forum[0]) * TILE, y = ((j + 0.5) / PX + Y0 - forum[1]) * TILE, off = inside2(x, y, ring) ? 0 : Math.min(...ring.map((p, q) => offLine(x, y, p, ring[(q + 1) % ring.length]))); free[j * dw + i] = Math.min(free[j * dw + i], smooth(0, 4, off)); }
+  }
   for (let k = 0; k < free.length; k++) free[k] *= smooth(6, 26, offShore[k]);
   // (nor the bed of a brook under a small bridge)
   for (const { line } of ways.filter((way) => way.kind === 'bridge')) {
@@ -492,6 +501,30 @@ if (year >= 1774) {
   const [x0, y0, x1, y1] = GARDEN_BOX, by = piecesBy(cityIn(city, year).streets.filter((way) => way.kind !== 'square'), (way) => way.width / 2);
   const { up, moved } = pressUnder(dem, { dw, px: PX, at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX], box: [x0 - 16, y0 - 16, x1 + 16, y1 + 16], floor: floorAt, street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
   console.log(`land under the garden: at most ${up.toFixed(2)} m through a terrace, a street beside it moved by ${moved.toFixed(2)} m at most`);
+}
+// These measured surfaces, like the garden terraces, cut through the coarse
+// terrain mesh. Keep surrounding streets fixed as far as the grid permits.
+if (year === 2026) {
+  const streets = cityIn(city, year).streets, freitas = streets.find(s => s.id === 'calcada-martim-de-freitas');
+  const path = courseOf(freitas), pitch = buildings.find(m => m.kind === 'sereiaPitch');
+  const by = piecesBy(streets.filter(s => s.kind !== 'square' && s !== freitas), s => s.width / 2);
+  const press = (box, floor) => pressUnder(dem, { dw, px: PX, box, floor, step: 1,
+    at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX],
+    street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
+  press([246, 110, 482, 278], (x, z) => {
+    const { s, away } = path.nearest([x, z]);
+    return away <= freitas.width / 2 + 0.7 ? surveyedGrade(s) : null;
+  });
+  press([672, -188, 831, -53], (x, z) => inside2(x, z, pitch.outline) ? pitch.floor : null);
+  // The four south wings of Engenharia Informática meet on a lower terrace
+  // (DGT 68.1 m). The coarse hill used to come up through the whole link.
+  const u = (forum[0]-X0)*PX, v = (forum[1]-Y0)*PX;
+  for (let j=Math.floor(v+2480/fall); j<=v+2541/fall; j++) {
+    for (let i=Math.floor(u+780/fall); i<=u+914/fall; i++) {
+      const k = j*dw+i;
+      dem[k] = informaticsGround((i+.5-u)*fall,(j+.5-v)*fall,dem[k]);
+    }
+  }
 }
 // The 1185 layout joins two published snapshots. Use the same finished 1/16 m grid
 // as town/bake.mjs for both floors and lot selection. Otherwise the floodplain
@@ -852,7 +885,7 @@ for (const id of groves) {
     ...town.monuments.filter((m) => !m.look?.open).map((m) => [planOf(m), true, Math.max(1.2, m.look?.clear ?? 0)])
   ].map(([r, great, off, courts]) => ({ r, great, off, courts, x0: Math.min(...r.map((p) => p[0])) - off, x1: Math.max(...r.map((p) => p[0])) + off, y0: Math.min(...r.map((p) => p[1])) - off, y1: Math.max(...r.map((p) => p[1])) + off }));
   const near = (line, x, y) => { let d = Infinity; for (let i = 1; i < line.length; i++) d = Math.min(d, offLine(x, y, line[i - 1], line[i])); return d; };
-  const paved = (way) => year >= 1850 && way.width >= 6 && (way.kind === 'street' || way.kind === 'road') ? roadway(way.width).half + 0.5 : way.width / 2 + 0.4;
+  const paved = (way) => year >= 1850 && way.width >= 6 && (way.kind === 'street' || way.kind === 'road') && !way.id.startsWith('metrobus-') ? roadway(way.width).half + 0.5 : way.width / 2 + 0.4;
   // (an aqueduct is a row of piers, broader than its wall, with ledges: no stem within 3 m of its middle)
   const roads = piecesBy(town.streets.filter((way) => way.kind !== 'square'), paved), barriers = piecesBy(town.walls, (w) => Math.max(w.thick / 2 + 0.5, w.kind === 'aqueduct' ? 3 : 0)), blocks = bySquares(solid, (o) => [o.x0, o.y0, o.x1, o.y1]), isBy = ([p, q, far], x, y) => offLine(x, y, p, q) < far;
   const inWay = (x, y) => roads(x, y).some((o) => isBy(o, x, y)) || barriers(x, y).some((o) => isBy(o, x, y))
@@ -883,6 +916,16 @@ for (const id of groves) {
 // reach 4.6 km so; the head of the file says how many parts a metre has): one that is rounded over the edge would cut two squares in pieces
 const PER = 7, part = (v) => Math.round(v * PER) / PER, square = (p) => (Math.floor((part(p.y) + 4096) / PLANT_CELL) * 64 + Math.floor((part(p.x) + 4096) / PLANT_CELL)) * 256 + p.kind * 8 + p.shape;
 if (year === 2026) console.log('trees fitted to LiDAR:', plants.filter(p => p.lidar).length);
+// A metre-wide water channel can pass between the centres of the planting
+// grid. Check the actual footprint after rounding to the file coordinates.
+for (const m of town.monuments) if (m.kind === 'queensChannel' && m.outline) {
+  const xs = m.outline.map(p => p[0]), zs = m.outline.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  for (let i = plants.length - 1; i >= 0; i--) {
+    const x = part(plants[i].x), z = part(plants[i].y);
+    if (x >= x0 && x <= x1 && z >= z0 && z <= z1 && inside2(x, z, m.outline)) plants.splice(i, 1);
+  }
+}
 plants.sort((a, b) => square(a) - square(b));
 {
   const n = plants.length, planes = [new Uint32Array([PER << 24 | n]), Int16Array.from(plants, (p) => Math.round(p.x * PER)), Int16Array.from(plants, (p) => Math.round(p.y * PER)), Uint16Array.from(plants, (p) => Math.round((p.h + 50) * 50)),

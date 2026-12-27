@@ -11,6 +11,10 @@ C=H/'.cache'
 CAPTION=r'(?:fig(?:ura|\.)?|ilustra\w*|imagem|img\.|est(?:ampa|\.)|desenho|mapa|planta)\s*\.?\s*[\divx]+[^\n]{0,140}'
 # Label, what must stand on the page, how many times
 SIGNS=[
+ ('ограды и ворота',re.compile(r'\b(?:gradeamento[s]?|portoes|portao|balaustradas?|balaustres|parapeitos?|muros? (?:de|da) (?:veda[cç]ao|cerca|quinta|jardim)|grades? de ferro|guardas? da ponte)\b'),1),
+ ('киоски и посты',re.compile(r'\b(?:quiosques?|kiosks?|guaritas?|cabines? (?:telefonicas?|de policia)|postos? (?:de policia|de transito)|colunas? (?:publicitarias?|de anuncios)|afixacao de cartazes)\b'),1),
+ ('уличное освещение',re.compile(r'\b(?:candeeiros? (?:de rua|a gas|a gaz|de iluminacao)|lampioes|ill?uminacao (?:publica|a ga[sz]))\b'),1),
+ ('фасады и витрины',re.compile(r'\b(?:fachadas?|frontarias?|montras?|marquises?|varandas?|sacadas?|beira[li]s?|cornijas?|frontispicios?)\b'),3),
  ('планы и чертежи',re.compile(CAPTION+r'?(?:planta|alcado|corte|mapa|levantamento|carta |cartogra|axonom|reconstitu|perfil)'),1),
  ('старые виды',re.compile(CAPTION+r'?(?:gravura|litografia|baldi|hoefnagel|vista de|panoram|postal|fotografia (?:de|do|dos) (?:18|19[0-4]))'),1),
  ('размеры и высоты',re.compile(r'\b\d{1,3}(?:[.,]\d{1,2})? ?(?:m|metros|palmos|varas|bracas|pes) (?:de|por|x) ?(?:alt|larg|compr|esp|\d|diam|lado|profund|frente|fundo)|\bcota(?:s)? (?:de |dos )?\d|pe[- ]direito'),2),

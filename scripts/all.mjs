@@ -13,7 +13,7 @@ const asked = said.filter((a) => !a.startsWith('--')), years = asked.length ? YE
 if (!years.length) throw new Error(`no such year: ${asked.join(', ')}; there are ${YEARS.map((y) => y.id).join(', ')}`);
 const run = (script, ...args) => { const { status } = spawnSync(process.execPath, ['--no-warnings', '--experimental-strip-types', here(script), ...args], { stdio: 'inherit' }); if (status !== 0) throw new Error(`${script} ${args.join(' ')}: ${status}`); };
 
-// Later plots go backwards. In 1185 the layout also uses the preceding snapshot of 1000.
+// Later plots go backwards. The 1500 layout uses both the earlier 1185 study and the next snapshot.
 process.env.AFTER ??= to;
 for (const { id } of bakeOrder(years)) {
   const start = Date.now();
@@ -25,3 +25,4 @@ for (const { id } of bakeOrder(years)) {
   console.log(`== ${id}: ${Math.round((Date.now() - start) / 1000)} s`);
 }
 rmSync(fresh, { recursive: true, force: true });
+if (to===here('../public')) (await import('../docs/catalog/status/refresh.mjs')).refreshStatus();

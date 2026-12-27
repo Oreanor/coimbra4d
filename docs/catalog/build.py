@@ -2,10 +2,12 @@
 import csv
 import gzip
 import json
+import os
 import posixpath
 import re
 import sqlite3
 import sys
+import time
 import unicodedata as ud
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -61,6 +63,7 @@ for name in ['list-town','list-estates']:
         listed[row['id']].append((name,row))
 sites={r['id']:r for r in read(A/'sites.json')}
 book=read(T/'literature/books.json')
+editions={b['file']:b for b in book if b.get('file')}
 objects=sorted(set(listed)|set(cards)|set(sites))
 base=key(T)+'/'
 images=base+'images/'
@@ -92,7 +95,7 @@ def pdf_data(sha):
 def role(k):
     if '/images/small/' in k:return 'thumbnail'
     if '/shots/' in k:return 'project-render'
-    if '/research-26/' in k or k.startswith('architecture/Aeminium-theatres/'):return 'acquisition'
+    if re.search(r'/research-\d+/',k) or k.startswith('architecture/Aeminium-theatres/'):return 'acquisition'
     if k.startswith(images):return 'image-catalogue'
     if '/web/' in k:return 'web'
     if '/library/' in k:return 'library'
@@ -138,7 +141,8 @@ items=[]
 bib=[]
 matches=[]
 pdfs=[]
-db=sqlite3.connect(C/'build.sqlite')
+staging_db=C/f'build-{os.getpid()}.sqlite'
+db=sqlite3.connect(staging_db)
 db.executescript("""
 PRAGMA journal_mode=OFF;
 PRAGMA synchronous=OFF;
@@ -157,7 +161,8 @@ def meta(k,sha):
     author=ext.get('author') or linked.get('author') or source.get('author')
     year=ext.get('year') or linked.get('year') or source.get('year')
     url=ext.get('page') or linked.get('url') or source.get('url')
-    return flat(title),flat(author),flat(year),flat(url)
+    b=editions.get(k,{})
+    return flat(title or b.get('t')),flat(author or b.get('a')),flat(year or b.get('y')),flat(url or b.get('l'))
 def line_info(text):
     return flat(text).replace('  ',' ')
 al=re.compile(r'(?i)\bAlarc[ãa]o\b')
@@ -223,7 +228,7 @@ for i,sha in enumerate(all_pdf):
     status='no-text' if pp==0 else 'sparse' if pp*2<len(pages) else 'text'
     pdfs.append([k,len(pages),pp,status,len(groups[sha]),a,y,title,u,tags,intro,sha])
     note=new.get(k,{}).get('note','')
-    add_item('PDF',title,k,' • '.join(x for x in (a,y,str(len(pages))+' с.',note,{'no-text':'Нет текстового слоя','sparse':'Мало текста','text':''}[status]) if x),tags+' '+intro,u,id=new.get(k,{}).get('id',''))
+    add_item('PDF',title,k,' • '.join(x for x in (a,y,str(len(pages))+' с.',note,{'no-text':'Нет текстового слоя','sparse':'Мало текста','text':''}[status]) if x),' '.join([tags,intro,*editions.get(k,{}).get('g',[])]),u,id=new.get(k,{}).get('id',''))
     if i%100==99:print('PDF',i+1,flush=True)
 write_tsv('pdf.tsv','path pages text_pages layer copies author year title url objects opening sha256',pdfs)
 write_tsv('references.tsv','from_pdf page possible_reference',bib)
@@ -234,9 +239,19 @@ kinds={'photograph':'Фото','plan':'План','drawing':'Рисунок','pos
 image_rows=[]
 seen_pics=set()
 pic_by_tag=defaultdict(set)
+with (H/'photo-links.tsv').open(encoding='utf-8-sig',newline='') as f:
+    # A related view alone never makes the original file local.
+    received={r['source']:r for r in csv.DictReader(f,delimiter='\t') if r['sha256']}
+by_received_path={r['path']:r for r in received.values()}
 for p in pics:
     raw=p.get('file') or ''
     k=images+raw if raw else ''
+    receipt=received.get(p['id'])
+    if not raw and receipt:
+        k=receipt['path']
+        raw=posixpath.relpath(k,images)
+        p=dict(p,width=int(receipt['width']),height=int(receipt['height']),
+               file_url=receipt['download'],notes=receipt['note']+' · Прежняя опись · '+(p.get('notes') or ''))
     exists=k in files and k not in bad
     small=images+(p.get('small') or '')
     thumb=small if small in files and small not in bad else k
@@ -276,6 +291,11 @@ for k,v in files.items():
     if v[2] in seen_pics or k in bad or not k.endswith(('.jpg','.png','.webp','.gif')):continue
     if not (k.startswith(('conimbriga/','architecture/maps/','architecture/photos/',base+'refs/')) or '/owner-2026' in k or '/ces-santa-cruz/' in k or '/commons-jardim/' in k or '/commons-se-velha/' in k or '/commons-santa-cruz/' in k):continue
     seen_pics.add(v[2])
+    if k in by_received_path:
+        receipt=by_received_path[k]
+        add_item('Фото',receipt['title'],k,receipt['note'],receipt['topics'],receipt['page'],k)
+        add_search(receipt['title'],receipt['topics']+' '+receipt['note'],k,0,'image')
+        continue
     t,a,y,u=meta(k,v[2])
     add_item('Иллюстрация',t or k.split('/')[-1],k,' • '.join(x for x in (a,k.split('/')[-2]) if x),'',u,k,y,private=bool(re.search('interior|refeito|chapel-interior|inside',k,re.I)))
 write_tsv('images.tsv','id status path type from to date_sure title shows author holder width height page file_url rights paid_use notes',image_rows)
@@ -336,6 +356,9 @@ for k in sorted(files):
             add_search(title,' '.join(lines[n:n+45]),k,n+1,'notes')
 for b in book:
     add_search(b['t'],' '.join(flat(b.get(v)) for v in ['a','y','g','u','w','s']),base+'literature/books.json',0,'book')
+    path=b.get('file','')
+    if path.endswith('.txt') and path in files:
+        add_item('Текст',b['t'],path,flat(b['a']+' · '+b['y']),' '.join(b['g']),b.get('l',''))
 def toponymy():
     import loureiro
     photos=loureiro.join(renamed)
@@ -457,6 +480,21 @@ def toponymy():
             add_item('Топоним',title,path,detail,' '.join(r.get('lines') or []),id=r.get('id',''))
             add_search(title,detail+' '+json.dumps(r,ensure_ascii=False),path,0,'object')
 toponymy()
+def cathedral_book():
+    import sevelha
+    reader=sevelha.publish()
+    text=sevelha.ocr()
+    for spread in reader['spreads']:
+        path=spread['path']
+        title=f"Vasconcelos · {sevelha.TITLE} · I · {spread['label']}"
+        desc=' · '.join(filter(None,[spread['title'],*spread['figures'],spread['note']]))
+        add_item('Се-Велья',title,path,desc,'sevelha se-velha Васконселуш '+spread['stamp'],year=1930,private=True)
+        add_search(title,desc,path,0,'image')
+        for page in spread['pages']:
+            if page in text:
+                body=re.sub(r'(?<=\w)-\s*\n\s*(?=\w)','',text[page][0])
+                add_search(f"Vasconcelos · {sevelha.TITLE} · I · {page}",body,path,int(page),'image')
+cathedral_book()
 def text_file(k):
     return (D/k).read_text(encoding='utf-8-sig',errors='replace')
 readable={v[-1] for v in pdfs if v[3]=='text'}
@@ -492,7 +530,15 @@ for note in H.glob('*.md'):
         add_search(note.stem,note.read_text('utf8'),'catalog/'+note.name,0,'research')
 db.commit()
 db.close()
-(C/'build.sqlite').replace(C/'search.sqlite')
+# Windows can briefly lock the published database while it is being searched.
+for attempt in range(31):
+    try:
+        staging_db.replace(C/'search.sqlite')
+        break
+    except PermissionError:
+        if attempt == 30:
+            raise
+        time.sleep(2)
 print('Search database ready',flush=True)
 report={'files':len(files),'bytes':sum(z[0] for z in files.values()),'unique':len(groups),'bad_media':len(bad),'pdf':sum(1 for k in files if k.endswith('.pdf')),'unique_pdf':len(pdfs),'pages':sum(x[1] for x in pdfs),'readable_pages':sum(x[2] for x in pdfs),'pdf_layers':dict(Counter(x[3] for x in pdfs)),'photos_catalogued':len(pics),'pictures_local':sum(x[1]=='local' for x in image_rows[:len(pics)]),'pictures_old':dict(Counter(x[3] for x in image_rows[:len(pics)] if x[1]=='local')),'images_missing':sum(x[1]!='local' for x in image_rows[:len(pics)]),'objects':len(objects),'cards':len(cards),'town':sum(1 for ls in listed.values() for src,x in ls if src=='list-town'),'estates':sum(1 for ls in listed.values() for src,x in ls if src=='list-estates'),'owners':len(owners),'places_by_kind':dict(Counter(x[4] for x in places)),'card_sources':len(src_rows),'source_status':dict(Counter(x[-1] for x in src_rows)),'bibliography':len(bib),'alarcao':len(matches),'new':dict(Counter(Path(k).suffix for k in new)),'new_bytes':sum(x['bytes'] for x in new.values()),'repeat':len(extra)-len(new)}
 compact_json('stats.json',report)

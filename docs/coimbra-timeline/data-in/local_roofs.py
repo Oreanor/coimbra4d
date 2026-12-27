@@ -22,8 +22,8 @@ class CentreAtlas(Atlas):
         # A monastery may cross several blocks. Use their cores, without
         # counting the 24 m overlap twice or mixing different pixel grids.
         xy=np.asarray(ring)*10-.5
-        a,b=np.floor(xy.min(axis=0)-23).astype(int)
-        c,d=np.ceil(xy.max(axis=0)+24).astype(int)
+        a,b=np.floor(xy.min(axis=0)-self.padding).astype(int)
+        c,d=np.ceil(xy.max(axis=0)+self.padding+1).astype(int)
         rgb=np.empty((d-b,c-a,3),dtype='u1')
         for u in range(a//2000*2000,c,2000):
             for v in range(b//2000*2000,d,2000):
@@ -31,7 +31,7 @@ class CentreAtlas(Atlas):
                 if key not in self.tiles:
                     return
                 if self.tiles[key] is None:
-                    self.tiles[key]=np.memmap(CMC/('%d_%d.rgb'%key),dtype='u1',mode='r',shape=(2480,2480,3))
+                    self.tiles[key]=np.memmap(self.folder/('%d_%d.rgb'%key),dtype='u1',mode='r',shape=(2480,2480,3))
                 x,z=max(a,u),max(b,v)
                 w,h=min(c,u+2000)-x,min(d,v+2000)-z
                 sx,sz=x-u+240,z-v+240

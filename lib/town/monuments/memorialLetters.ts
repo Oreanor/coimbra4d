@@ -33,7 +33,7 @@ export function capitals(kit: MeshKit, p: LetterFace, line: string, top: number,
       const point = (k: number) => at(Number(path[k]), Number(path[k+1]));
       for (let k = 2; k < path.length; k += 2) stroke(point(k-2), point(k));
     }
-    if (line[i] === 'Õ') {
+    if ('ÕÃ'.includes(line[i])) {
       stroke(at(.2,-1), at(1.2,-1.7));
       stroke(at(1.2,-1.7), at(2.8,-1));
       stroke(at(2.8,-1), at(3.8,-1.7));

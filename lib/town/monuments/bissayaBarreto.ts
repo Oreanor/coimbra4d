@@ -1,4 +1,6 @@
 import { ringJets } from '../flow.ts';
+import { surveyedGrade } from '../streetGrade.ts';
+import { eased } from '../paving.ts';
 import { v3, type MeshKit, type V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { cornice, domeProfile, facade, ngon, rect, swept, turned, type Facade, type Opening, type Plan } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
@@ -268,9 +270,13 @@ const terraceWall: Builder = (kit, m, land, detail) => {
 /** Black iron posts with a gilt band along the kerb, every so many metres (look.step). */
 const kerbPosts: Builder = (kit, m, land, detail) => {
   if (detail === 2) return;
-  const ring = local(m, m.outline as P[]), path = pathOf(ring.slice(0, ring.length / 2)), step = Number(m.look?.step ?? 2.7), n = Math.floor(path.length / step), k = detail ? 4 : 8;
+  const ring = local(m, m.outline as P[]), path = pathOf(eased(ring.slice(0, ring.length / 2), 8, true)), step = Number(m.look?.step ?? 2.7), n = Math.floor(path.length / step), k = detail ? 4 : 8;
   for (let i = 0; i <= n; i++) {
-    const { x, z } = path.spot(i * step), y = land(x, z); kit.material = 'iron';
+    // This line starts 34.57 m down Calçada Martim de Freitas. The
+    // pavement is raised above its graded bed, including over the cut bank.
+    const { x, z } = path.spot(i * step);
+    const y = m.id === 'arches-kerb-posts' && m.floor != null ? surveyedGrade(34.57 + i * step * 0.99) + 0.21 - m.floor : land(x, z);
+    kit.material = 'iron';
     if (detail) { turned(kit, x, z, [[0.07, y - 0.2], [0.07, y + 0.95], [0, y + 1]], k); continue; }
     turned(kit, x, z, [[0.1, y - 0.2], [0.1, y + 0.12], [0.065, y + 0.2], [0.065, y + 0.78], [0.085, y + 0.82], [0.085, y + 0.9], [0.05, y + 0.97], [0, y + 1]], k); kit.material = 'gold'; turned(kit, x, z, [[0.071, y + 0.6], [0.071, y + 0.74]], k);
   }

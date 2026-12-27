@@ -355,21 +355,24 @@ function around(kit: MeshKit, ground: Ground, detail: Detail) {
   const near = detail === 0;
   const drive = (x0: number, x1: number, way: readonly P2[], wall: 'W' | 'E') => {
     for (let k = 0; k + 1 < way.length; k++) {
-      const [[z1, y1], [z0, y0]] = [way[k], way[k + 1]]; kit.material = 'asphalt'; kit.quad(v3(x0, y0, z0), v3(x1, y0, z0), v3(x1, y1, z1), v3(x0, y1, z1), UP);
+      const [[z1, h1], [z0, y0]] = [way[k], way[k + 1]], up = (x: number) => z1 === 1.6 ? street(x) : h1, y1 = up(wall === 'W' ? x1 : x0); // it leaves the street without a step
+      kit.material = 'asphalt'; kit.quad(v3(x0, y0, z0), v3(x1, y0, z0), v3(x1, up(x1), z1), v3(x0, up(x0), z1), UP);
       const x = wall === 'W' ? x1 : x0, foot = Math.min(y0, y1, ground(x, z0), ground(x, z1)) - 0.8; kit.material = 'concrete'; kit.quad(v3(x, foot, z0), v3(x, foot, z1), v3(x, y1, z1), v3(x, y0, z0), v3(wall === 'W' ? 1 : -1, 0, 0));
     }
     const [z, y] = way[way.length - 1]; face(kit, 'concrete', 'S', z, x0, x1, Math.min(y, ground(x0, z), ground(x1, z)) - 0.8, y);
   };
   drive(-38, E, EAST, 'E'); level(kit, 'asphalt', E, -27, GAP[1], -19.7, -3.38); drive(35.1, 42.4, WEST.slice(0, 7), 'W'); drive(W, 42.4, WEST.slice(6), 'W');
   // the pavement at the foot of the brick in the west, a step along the porch where the street has fallen a little
-  level(kit, 'paving', W, 30.9, -31.2, -18.6, -4.26); face(kit, 'stone', 'W', 30.9, -31.2, -18.6, -4.5, -4.26);
+  level(kit, 'paving', W, 30.9, -31.2, -18.5, -4.26); face(kit, 'stone', 'W', 30.9, -31.2, -18.5, -4.5, -4.26);
+  // the court between the kerb and the drive, up to the terrace's wall
+  kit.material = 'asphalt'; kit.quad(v3(30.9, -4.38, -20), v3(35.1, -4.38, -20), v3(35.1, -4.144, -18.5), v3(30.9, -4.38, -18.5), UP);
   level(kit, 'stone', -12, 15.1, 0, 0.36, -0.2); face(kit, 'stone', 'N', 0.36, -12, 15.1, -1.4, -0.2);
   for (let k = 0; k + 1 < STREET.length; k++) {
     const [[a, h], [b, g]] = [STREET[k], STREET[k + 1]], flat = (m: string, x0: number, x1: number, z0: number, z1: number, over: number) => { kit.material = m; kit.quad(v3(x0, street(x0) + over, z0), v3(x1, street(x1) + over, z0), v3(x1, street(x1) + over, z1), v3(x0, street(x0) + over, z1), UP); };
     flat('asphalt', a, b, 1.6, 17, 0); flat('paving', Math.max(a, E), Math.min(b, 35.1), 0, 1.6, 0.1); kit.material = 'stone'; kit.quad(v3(Math.max(a, E), street(Math.max(a, E)) - 0.1, 1.6), v3(Math.min(b, 35.1), street(Math.min(b, 35.1)) - 0.1, 1.6), v3(Math.min(b, 35.1), street(Math.min(b, 35.1)) + 0.1, 1.6), v3(Math.max(a, E), street(Math.max(a, E)) + 0.1, 1.6), v3(0, 0, 1));
     const foot = Math.min(h, g, ground(a, 17), ground(b, 17)) - 0.8; kit.material = 'concrete'; kit.quad(v3(a, foot, 17), v3(b, foot, 17), v3(b, g, 17), v3(a, h, 17), v3(0, 0, 1));
   }
-  face(kit, 'asphalt', 'N', 1.6, -38, E, -0.6, street(-34)); face(kit, 'concrete', 'W', 41, 1.6, 17, Math.min(ground(41, 2), ground(41, 10), ground(41, 17)) - 0.8, -0.76); face(kit, 'concrete', 'E', -38, 1.6, 17, Math.min(-0.1, ground(-38, 2), ground(-38, 17)) - 0.8, -0.06);
+  face(kit, 'concrete', 'W', 41, 1.6, 17, Math.min(ground(41, 2), ground(41, 10), ground(41, 17)) - 0.8, -0.76); face(kit, 'concrete', 'E', -38, 1.6, 17, Math.min(-0.1, ground(-38, 2), ground(-38, 17)) - 0.8, -0.06);
 
   if (detail === 2) return;
   // the place for cars (the photograph from the north-east): islands with kerbs, a row of young silk trees, white lines

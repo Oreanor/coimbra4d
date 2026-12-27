@@ -2,7 +2,7 @@
 // All elevations are metres above sea level, in the same datum as the DGT terrain.
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { canSurvey, withVolumes, withPhotoRoofs, withRegisteredRoofs, withRepeatedRoofs, withNeighbourRoofs } from './volumes.mjs';
+import { canSurvey, withVolumes, withPhotoRoofs, withRegisteredRoofs, withRepeatedRoofs, withNeighbourRoofs, withShadowRoofs, withSilhouettes, withMultiRoofs } from './volumes.mjs';
 import { isPavilion } from '../../lib/town/pavilion.ts';
 import { outlineSeed } from './plots.mjs';
 import { todayOutlines } from './seen.mjs';
@@ -39,7 +39,7 @@ export function fitRoof(h, [, count, coverage, low, middle, high], known) {
   return { eaves, ridge, floors };
 }
 
-export function withLidar(town, ground, fitPlanes = true, fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true) {
+export function withLidar(town, ground, fitPlanes = true, fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true, shadows = true, silhouettes = true, multi = true) {
   if (town.year !== 2026) return town;
   const plots = new Map(todayOutlines().map(o => [outlineSeed(o.m), o]));
   const measurements = new Map(data().roofs.map(r => [r[0], r]));
@@ -61,7 +61,14 @@ export function withLidar(town, ground, fitPlanes = true, fitCompound = true, fi
     if (fine) withPhotoRoofs(town,ground,plots,true);
     if (fine && local) withRegisteredRoofs(town,ground,plots);
     if (fine && local && repeated) withRepeatedRoofs(town,ground,plots);
-    if (fine && local && repeated && neighbours) withNeighbourRoofs(town,ground,plots);
+    if (fine && local && repeated && neighbours) {
+      withNeighbourRoofs(town,ground,plots);
+      if (shadows) withShadowRoofs(town,ground,plots);
+      if (shadows && silhouettes) {
+        withSilhouettes(town,ground,plots);
+        if (multi) withMultiRoofs(town,ground,plots);
+      }
+    }
   }
   return town;
 }

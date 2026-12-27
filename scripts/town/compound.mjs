@@ -186,20 +186,81 @@ export function checkNeighbour(h,row) {
 let neighbours;
 export function neighbourSurvey(houses) {
   if (!neighbours) {
-    const file=new URL('../../data/roof-neighbours.json.gz',import.meta.url);
-    neighbours=JSON.parse(gunzipSync(readFileSync(file)));
+    neighbours=['roof-neighbours','roof-library-fits'].map(name=>{
+      const file=new URL('../../data/'+name+'.json.gz',import.meta.url);
+      return JSON.parse(gunzipSync(readFileSync(file)));
+    });
   }
   const current=new Map(houses.map(h=>[h.seed,h]));
-  const valid=new Set();
-  for (const [seed,ring,base] of neighbours.donors) {
-    const h=current.get(seed);
-    if (h && !h.front && !h.courts && JSON.stringify(ring)===JSON.stringify(h.outline) &&
-        JSON.stringify(base)===JSON.stringify(h.lidar)) valid.add(seed);
-  }
   const eligible=new Map();
-  for (const [seed,ring,base,model,,items] of neighbours.roofs) {
-    if (items.every(c=>c.source!==seed && valid.has(c.source)))
-      eligible.set(seed,{ring,base,model});
+  for (const {donors,roofs} of neighbours) {
+    // Each survey pins its own source geometry. Prefer the local survey.
+    const valid=new Set();
+    for (const [seed,ring,base] of donors) {
+      const h=current.get(seed);
+      if (h && !h.front && !h.courts && !h.lidar?.neighbour &&
+          JSON.stringify(ring)===JSON.stringify(h.outline) &&
+          JSON.stringify(base)===JSON.stringify(h.lidar)) valid.add(seed);
+    }
+    for (const [seed,ring,base,model,,items] of roofs) {
+      if (!eligible.has(seed) && items.every(c=>c.source!==seed && valid.has(c.source)))
+        eligible.set(seed,{ring,base,model});
+    }
   }
   return h=>checkNeighbour(h,eligible.get(h.seed));
+}
+
+// Shadows are a final, independent observation. Heights are relative to
+// the exact receiving slope and cannot survive replacement of that roof.
+export function checkShadow(h,row) {
+  const old=h.lidar;
+  if (!row || !old || old.shadow || old.parts || old.cmc || h.front || h.courts ||
+      JSON.stringify(row.base)!==JSON.stringify(old)) return;
+  const result=validate(h,old,row);
+  if (result) return {...result,shadow:true};
+}
+
+let shadows;
+export function shadowFit(h) {
+  if (!shadows) {
+    const file=new URL('../../data/roof-shadows.json.gz',import.meta.url);
+    const data=JSON.parse(gunzipSync(readFileSync(file)));
+    shadows=new Map(data.roofs.map(([id,ring,base,model])=>[id,{ring,base,model}]));
+  }
+  return checkShadow(h,shadows.get(h.seed));
+}
+
+// Keep the height survey independent of the later outline comparison.
+export function checkSilhouette(h,row) {
+  const old=h.lidar;
+  if (!row || !old?.compound || old.silhouette || old.parts || old.cmc || h.front || h.courts ||
+      JSON.stringify(row.base)!==JSON.stringify(old)) return;
+  const result=validate(h,old,row);
+  if (result) return {...result,silhouette:true};
+}
+
+let silhouettes;
+export function silhouetteFit(h) {
+  if (!silhouettes) {
+    const file=new URL('../../data/roof-silhouettes.json.gz',import.meta.url);
+    const data=JSON.parse(gunzipSync(readFileSync(file)));
+    silhouettes=new Map(data.roofs.map(([id,ring,base,model])=>[id,{ring,base,model}]));
+  }
+  return checkSilhouette(h,silhouettes.get(h.seed));
+}
+
+// Each multi-date contour was compared against this exact pre-fit model.
+// In particular, never replay a correction over a changed single-date fit.
+let multi;
+export function multiFit(h) {
+  if (!multi) {
+    const file=new URL('../../data/roof-multi.json.gz',import.meta.url);
+    const data=JSON.parse(gunzipSync(readFileSync(file)));
+    multi=new Map(data.roofs.map(([id,ring,base,model])=>[id,{ring,base,model}]));
+  }
+  const row=multi.get(h.seed),old=h.lidar;
+  if (!row || !old?.compound || old.multiShadow || old.parts || old.cmc || h.front || h.courts ||
+      JSON.stringify(row.base)!==JSON.stringify(old)) return;
+  const result=validate(h,old,row);
+  if (result) return {...result,multiShadow:true};
 }

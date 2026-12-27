@@ -279,11 +279,13 @@ export function oldLand(forum, year = 100) {
     };
   });
   const laid = (x, y, h) => made.reduce((so, on) => on(x, y, so), h);
+  /** 0..1: ground held up by a wall at the water's edge (`laid` with `quay`), which has no strand before it. */
+  const quays = table.laid.filter((it) => it.quay && it.years[0] <= year && it.years[1] >= year), quay = (x, y) => quays.reduce((most, it) => Math.max(most, 1 - smooth(0, it.soft, offOutline(x, y, it.outline))), 0);
   const { estuary } = old, bits = gunzipSync(read('estuary.bin.gz'));
   /** 0..1: the sea's arm that reached up the valley */
   function tide(x, y) {
     const i = Math.floor((x - estuary.x) / estuary.cell), j = Math.floor((y - estuary.y) / estuary.cell), k = j * estuary.wide + i;
     return i < 0 || j < 0 || i >= estuary.wide || j >= estuary.high ? 0 : bits[k >> 3] >> (7 - (k & 7)) & 1;
   }
-  return { valley, unfilled, carry, risen, onHill, beyond, pit, laid, firm, tide, runa: [...old.runa, [470, -92], [560, -40], [660, 10], [780, 40]], arms: ARMS, water: old.banks.filter((b) => b.years[0] <= year && year < b.years[1]).map((b) => b.water) };
+  return { valley, unfilled, carry, risen, onHill, beyond, pit, laid, firm, quay, tide, runa: [...old.runa, [470, -92], [560, -40], [660, 10], [780, 40]], arms: ARMS, water: old.banks.filter((b) => b.years[0] <= year && year < b.years[1]).map((b) => b.water) };
 }

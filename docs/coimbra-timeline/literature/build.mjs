@@ -1,6 +1,7 @@
 // Makes the lists of literature from books.json and the sources kept in data/ and data/cards/.
 //   node docs/coimbra-timeline/literature/build.mjs
-// books.json: one line a book. s: read | part | plan | own | quoted | no; p: 1 first .. 3 last (only "no");
+// books.json: one line a book. s: read | part | plan | own | queue (получено, к разбору) | no; p: 1 first .. 3 last (only "no");
+// file is relative to docs/. A local copy can have a reading task (w) before the first result (u).
 // a author, t title, pt the title for the Portuguese sheet when t is in Russian, y year, g tags, u what we took, w what we want, l link, m pattern that finds it in the sources.
 import fs from 'node:fs';
 const here = new URL('.', import.meta.url), root = new URL('../../../', here);
@@ -14,26 +15,34 @@ for (const b of books) {
   b.cards = m ? cards.filter(c => (c.sources || []).some(s => m.test(s.title || ''))) : [];
   b.count = m ? things.filter(s => m.test(s)).length : 0;
 }
-const have = books.filter(b => b.s !== 'no'), want = books.filter(b => b.s === 'no');
-const head = b => `**${b.a}. ${b.t}**${b.y ? `, ${b.y}` : ''}`, link = b => b.l ? ` [ссылка](${b.l})` : '';
+const have = books.filter(b => b.s !== 'no'), usedBooks = have.filter(b => b.s !== 'queue'), queue = have.filter(b => b.s === 'queue'), want = books.filter(b => b.s === 'no');
+const head = b => `**${b.a}. ${b.t}**${b.y ? `, ${b.y}` : ''}`, link = b => (b.file ? ` [${b.file.endsWith('.txt') ? 'Текст' : b.file.endsWith('.html') ? 'Читать' : 'PDF'}](../../${b.file})` : '') + (b.l ? ` [ссылка](${b.l})` : '');
 const where = b => [b.count && `записей в городе: ${b.count}`, b.cards.length && `карточки: ${b.cards.slice(0, 6).map(name).join(', ')}${b.cards.length > 6 ? ` и ещё ${b.cards.length - 6}` : ''}`].filter(Boolean).join('; ');
 const used = b => `- ${head(b)} (${STATE[b.s]}).${link(b)}\n  - Взяли: ${b.u}${where(b) ? `\n  - Где видно: ${where(b)}.` : ''}${b.w ? `\n  - Ещё нужно: ${b.w}` : ''}\n  - Теги: ${b.g.join(', ')}.`;
+const pending = b => `- ${head(b)}.${link(b)}
+  - ${b.w}
+  - Темы — ${b.g.join(', ')}.`;
 const asked = b => `- [ ] ${head(b)}.${link(b)}\n  - Зачем: ${b.w}\n  - Теги: ${b.g.join(', ')}.`;
 const ARCH = ['соборы и церкви', 'Се-Велья', 'монастыри', 'Санта-Круш', 'Санта-Клара', 'стены и замок', 'королевский дворец', 'колледжи и университет', 'рядовые дома', 'форум', 'история зданий', 'цвет и отделка'];
 const REST = [...new Set(books.flatMap(b => b.g))].filter(g => !ARCH.includes(g)).sort((a, b) => a.localeCompare(b, 'ru'));
-const theme = g => { const h = have.filter(b => b.g.includes(g)), n = want.filter(b => b.g.includes(g)); return `### ${g[0].toUpperCase() + g.slice(1)}\n\n${h.map(b => `- ${b.a}. ${b.t}${b.y ? `, ${b.y}` : ''}: ${b.u}`).join('\n') || '- Своих источников по теме пока нет.'}${n.length ? `\n- **Спросить:** ${n.map(b => `${b.a}, ${b.t}`).join('; ')}.` : ''}\n`; };
+const theme = g => { const h = have.filter(b => b.g.includes(g)), n = want.filter(b => b.g.includes(g)); return `### ${g[0].toUpperCase() + g.slice(1)}\n\n${h.map(b => `- ${b.a}. ${b.t}${b.y ? `, ${b.y}` : ''}: ${b.s === 'queue' ? 'К разбору. ' + b.w : b.u}`).join('\n') || '- Своих источников по теме пока нет.'}${n.length ? `\n- **Спросить:** ${n.map(b => `${b.a}, ${b.t}`).join('; ')}.` : ''}\n`; };
 const note = '<!-- Собрано из books.json и карточек: node docs/coimbra-timeline/literature/build.mjs. Руками не править. -->\n';
 fs.writeFileSync(new URL('literature.md', here), `# Литература по Коимбре: что использовано и что спросить
 
 ${note}
 Книг и планов в списке: ${books.length}. Есть у нас: ${have.length}. Не достали: ${want.length}.
+[Журнал использования и повторных проверок](../../catalog/usage.html) · [Новые материалы 27 декабря](../../catalog/usage.html?q=research-27)
 По каждому зданию и месту отдельно: [objects.md](objects.md). Лист на португальском для библиотеки: [pedido.md](pedido.md).
 
-«Прочитаны нужные страницы» значит, что всю книгу мы не читали. На книги из второй части ссылаться как на прочитанные нельзя.
+«Прочитаны нужные страницы» значит, что всю книгу мы не читали. Поступление в библиотеку само по себе не подтверждает чтение. В журнале отдельно указаны задачи, выписки и страницы.
+
+## Получены, к разбору · ${queue.length}
+
+${queue.map(pending).join('\n')}
 
 ## 1. Использовано
 
-${have.map(used).join('\n')}
+${usedBooks.map(used).join('\n')}
 
 ## 2. Не достали, спросить в университете
 

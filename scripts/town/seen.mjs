@@ -19,12 +19,18 @@ export const readSeen = (file = FILE) => existsSync(file) ? JSON.parse(readFileS
 
 // Keep the two notebooks separate. The street checklist uses readSeen() for the earlier pass.
 const CENTRE = new URL('../../docs/coimbra-timeline/next/codex-centre/seen/', import.meta.url);
-export function readCentre() {
+export const clearedSite = row => row.cleared === true && row.skip === 'not there' &&
+  row.wrong === 'not there' && !!row.view && !!row.sideView && row.view !== row.sideView;
+
+export function readCentre({ includeCleared = false } = {}) {
   const taken = new Set(readSeen().map(h => h.no));
   const rows = [];
   for (const file of readdirSync(CENTRE).filter(f => f.endsWith('.json')).sort()) {
     for (const row of JSON.parse(readFileSync(new URL(file, CENTRE), 'utf8'))) {
-      if (row.skip || row.monument || taken.has(row.no)) continue;
+      // A missed view can never remove a building. A cleared site needs a separate,
+      // explicit finding against the current outline and a second observation.
+      const cleared = includeCleared && clearedSite(row);
+      if ((row.skip && !cleared) || row.monument || taken.has(row.no)) continue;
       taken.add(row.no);
       rows.push(row);
     }
@@ -32,14 +38,44 @@ export function readCentre() {
   return rows;
 }
 
+// A corner plot can overlap the project's line of a narrow passage. Shorten
+// the two adjoining edges inward only. Its number, seed, centre, neighbouring
+// plots and the street grid (including all placement tests) remain unchanged.
+function leaveLane(ring, {edge, start, end}) {
+  const n=ring.length;
+  if (!Number.isInteger(edge) || edge<0 || edge>=n || n<4) throw Error('Invalid lane edge');
+  const moved=ring.slice();
+  for (const [i,j,amount] of [[edge,(edge+n-1)%n,start],[(edge+1)%n,(edge+2)%n,end]]) {
+    const [x,z]=ring[i], dx=ring[j][0]-x, dz=ring[j][1]-z;
+    const t=amount/Math.hypot(dx,dz);
+    if (!(t>=0 && t<1)) throw Error('Invalid lane inset');
+    moved[i]=[x+dx*t,z+dz*t];
+  }
+  // Reject a crossing or outward cut. The entire retained polygon has to
+  // lie on the inside of the new wall, and the clipped points outside.
+  const [x,z]=moved[edge], [a,b]=moved[(edge+1)%n];
+  const side=([u,v])=>(u-x)*(b-z)-(v-z)*(a-x);
+  if (moved.some(p=>side(p)<-1e-6) || side(ring[edge])>1e-6 || side(ring[(edge+1)%n])>1e-6)
+    throw Error('Lane cuts through plot');
+  return moved;
+}
+
 /** Apply observations after estimating the neighbours, only for the present day. */
-export function todayOutlines(outlines = seenOutlines(), rows = readCentre()) {
+export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ includeCleared: true })) {
   const result = outlines.slice();
-  for (const { no, at, floors, street, front, kind, shop, edge } of rows) {
+  for (const row of rows) {
+    const { no, at, floors, street, front, kind, shop, edge } = row;
     const o = outlines[no];
     if (!o || !at || Math.hypot(o.m[0] - at[0], o.m[1] - at[1]) > NEAR) continue;
+    if (row.skip || row.cleared) {
+      // Do not splice the numbered array or change the historical outline.
+      if (clearedSite(row) && o.m.every((v,i)=>Math.round(v*10)/10 === at[i]))
+        result[no] = { ...o, cleared: true };
+      continue;
+    }
     const use = kind ?? (shop === 'yes' ? 'shop' : undefined);
     result[no] = { ...o, floors: floors.down ?? floors.up, sure: true, seen: floors,
+      ...(row.laneInset ? {ring:leaveLane(o.ring,row.laneInset)} : {}),
       on: streetKey(street), edge, ...(KINDS.includes(use) ? { use } : {}),
       ...(front ? { front: { ...front, from: 2026 } } : {}) };
   }

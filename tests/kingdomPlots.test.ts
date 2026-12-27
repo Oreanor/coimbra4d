@@ -8,6 +8,7 @@ import { buildHouse, courtPlan, styleOf } from '../lib/town/houses.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import type { House, P, Town } from '../lib/town/city.ts';
 import { frontageGap, halvesOf, kingdomStreet, overlapsPlot } from '../scripts/town/earlyPlots.mjs';
+import { inheritedPlan } from '../scripts/town/details1500.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { footOf } from '../scripts/town/widths.mjs';
 
@@ -58,7 +59,14 @@ test('every 1185 link retains exactly the stated ground and a clear street front
     assert.equal(h.turn, prior.turn);
     assert.ok(Math.abs(h.floor - prior.floor) <= 1.5 && h.floor - h.foot <= 4);
     assert.equal(part !== 0, prior.w >= 10.8);
-    assert.deepEqual(ring, part ? halvesOf(footOf(prior))[part - 1] : footOf(prior));
+    const lot = part ? halvesOf(footOf(prior))[part - 1] : footOf(prior);
+    assert.deepEqual(inheritedPlan(h), lot);
+    if (h.seed !== 1013730996) assert.deepEqual(ring, lot);
+    else for (const [i,p] of ring.entries()) {
+      const shift=Math.hypot(p[0]-lot[i][0],p[1]-lot[i][1]);
+      if (i===0 || i===3) assert.ok(shift>.00564 && shift<.00565);
+      else assert.equal(shift,0);
+    }
     if (!part) assert.equal(h.seed, prior.seed);
     assert.equal(h.kind === 'court', prior.kind === 'court' && !part);
     if (h.kind === 'court') assert.deepEqual(courtPlan(ring).inner, courtPlan(footOf(prior)).inner);

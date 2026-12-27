@@ -20,9 +20,9 @@ const street: Street = { id: 'roman-loureiro', from: 50, source: 'guess: test', 
 
 test('only the early town goes forward, including partial builds', () => {
   const order = bakeOrder(YEARS).map(y => y.year);
-  assert.deepEqual(order.slice(-4), [100, 650, 1000, 1185]);
-  assert.deepEqual(order.slice(0, -4), YEARS.slice(4).reverse().map(y => y.year));
-  assert.deepEqual(bakeOrder(YEARS.slice(2, 5)).map(y => y.year), [1500, 1000, 1185]);
+  assert.deepEqual(order.slice(-5), [100, 650, 1000, 1185, 1500]);
+  assert.deepEqual(order.slice(0, -5), YEARS.slice(5).reverse().map(y => y.year));
+  assert.deepEqual(bakeOrder(YEARS.slice(2, 5)).map(y => y.year), [1000, 1185, 1500]);
   assert.deepEqual(bakeOrder(YEARS.slice(1, 3)), YEARS.slice(1, 3));
 });
 

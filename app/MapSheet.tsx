@@ -17,15 +17,16 @@ export function MapSheet({ sheet, lang, hidden }: { sheet: Sheet; lang: Lang; hi
   const close = () => { setOpen(false); small.current?.focus(); };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || hidden) return;
     // (before the page's own keys: nobody walks behind an open map)
     const key = (e: KeyboardEvent) => {
+      if (e.code === 'KeyH') return;
       if (e.code === 'Escape') close();
       if (e.code !== 'Tab' && e.code !== 'Enter' && e.code !== 'Space') { e.stopPropagation(); e.preventDefault(); }
     };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
-  }, [open]);
+  }, [open, hidden]);
 
   /** The point under the hand stays where it is. */
   const zoom = (e: WheelEvent) => {
@@ -38,8 +39,8 @@ export function MapSheet({ sheet, lang, hidden }: { sheet: Sheet; lang: Lang; hi
   const drag = (e: PointerEvent) => { if (e.buttons & 1) setView((v) => v.by > 1 ? { ...v, x: v.x + e.movementX, y: v.y + e.movementY } : v); };
 
   return <>
-    <button ref={small} type="button" className="cb-paper" aria-label={`${say(UI.enlarge, lang)}: ${say(text.name, lang)}`} onClick={() => { setView({ x: 0, y: 0, by: 1 }); setOpen(true); }}
-      style={{ visibility: hidden ? 'hidden' : undefined, position: 'absolute', right: 16, bottom: 16, width: 224, padding: 6, textAlign: 'left', cursor: 'zoom-in' }}>
+    <button ref={small} type="button" className="cb-paper cb-sheet" aria-label={`${say(UI.enlarge, lang)}: ${say(text.name, lang)}`} onClick={() => { setView({ x: 0, y: 0, by: 1 }); setOpen(true); }}
+      style={{ visibility: hidden ? 'hidden' : undefined, position: 'absolute', right: 16, padding: 6, textAlign: 'left', cursor: 'zoom-in' }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- one still picture of our own, enlarged from the same file */}
       <img src={src} alt="" width={sheet.width} height={sheet.height} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6 }} />
       <span style={{ display: 'block', padding: '5px 4px 1px', fontSize: 13, lineHeight: 1.35 }}>{say(text.name, lang)}<span style={{ display: 'block', fontSize: 11, opacity: 0.7 }}>© OpenStreetMap</span></span>

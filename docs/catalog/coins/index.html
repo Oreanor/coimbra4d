@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Монеты Коимбры · Виртуальный музей</title>
+  <link rel="stylesheet" href="museum.css">
+  <script defer src="data.js"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="languages.js"></script>
+  <script defer src="museum.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="log" viewBox="0 0 24 24"><path d="M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM3 17.5Q3 15 6 15h14M8 7h7M8 11h4"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><use href="#search"/><path d="M7.5 10.5h6M10.5 7.5v6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><use href="#search"/><path d="M7.5 10.5h6"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z"/></symbol>
+    <symbol id="shield" viewBox="0 0 10 13"><path d="M1 1h8v6q0 3-4 5-4-2-4-5Z"/><path d="M3.5 4h.1m2.8 0h.1M5 6h.1M3.5 8h.1m2.8 0h.1"/></symbol>
+    <symbol id="seal" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22.5"/><circle cx="24" cy="24" r="19.5" stroke-dasharray=".1 3.12" stroke-width="1.8"/>
+      <use href="#shield" x="20" y="7" width="8" height="10"/><use href="#shield" x="20" y="18" width="8" height="10"/>
+      <use href="#shield" x="20" y="29" width="8" height="10"/><use href="#shield" x="10" y="18" width="8" height="10"/>
+      <use href="#shield" x="30" y="18" width="8" height="10"/>
+    </symbol>
+    <!-- These contours follow the white studio background of the two cover photographs only. -->
+    <clipPath id="shield-edge" clipPathUnits="objectBoundingBox"><path transform="scale(.001041667)" d="M929 480 927 503 924 527 919 549 913 572 907 594 899 616 891 638 884 660 876 682 868 704 855 723 839 741 824 759 808 775 791 791 774 806 756 821 738 835 720 849 701 862 681 874 660 884 638 893 617 902 595 910 573 916 549 919 527 923 503 925 480 925 457 924 433 924 410 920 387 915 366 907 343 900 322 891 301 882 281 871 261 860 241 847 223 834 205 820 188 804 172 788 155 772 140 755 127 736 112 719 98 701 86 681 76 660 67 638 60 617 54 594 48 572 43 549 40 526 39 503 40 480 42 457 45 434 46 411 49 388 52 365 56 342 61 319 68 297 78 275 89 254 101 234 115 215 131 197 149 182 166 166 183 150 200 134 218 120 237 106 257 94 278 83 300 75 321 65 343 58 365 50 387 44 410 40 433 37 457 35 480 35 503 37 526 39 549 42 573 44 596 48 619 53 641 60 664 66 686 76 707 87 728 98 750 109 768 124 790 135 808 152 824 170 838 190 851 210 863 231 875 252 885 274 893 296 900 319 906 342 911 365 917 387 921 410 926 433 929 456Z"/></clipPath>
+    <clipPath id="cross-edge" clipPathUnits="objectBoundingBox"><path transform="scale(.001041667)" d="M925 480 924 503 922 526 918 549 912 572 906 594 899 616 892 638 883 659 874 681 863 701 853 722 841 742 826 760 809 776 791 791 774 806 756 821 738 835 719 848 701 863 682 876 661 887 640 896 618 904 595 909 572 912 549 916 526 919 503 922 480 925 457 927 433 926 409 925 386 922 363 918 339 913 316 908 294 898 272 888 252 876 233 861 216 843 197 830 180 814 164 796 148 779 134 760 122 740 110 720 100 700 88 680 77 659 67 638 59 617 52 595 46 572 42 549 39 526 37 503 37 480 37 457 38 434 40 410 44 387 49 365 56 342 64 320 73 299 81 277 90 255 101 234 113 213 128 195 143 176 159 159 178 144 196 130 217 118 238 107 258 96 279 86 300 75 321 66 342 57 364 48 387 43 410 39 433 36 457 34 480 32 503 33 527 35 550 39 573 45 595 50 617 58 637 70 660 76 681 85 702 96 722 108 741 121 759 135 778 149 795 165 812 181 828 198 844 215 858 234 871 254 882 275 891 297 900 319 908 341 915 364 920 386 924 410 927 433 926 457Z"/></clipPath>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><svg class="icon"><use href="#seal"/></svg><span>Коимбра</span></a>
+      <nav aria-label="Навигация по музею">
+        <a href="../index.html" aria-label="Атлас источников"><svg class="icon"><use href="#book"/></svg><span>Атлас источников</span></a>
+        <a href="../usage.html" aria-label="Журнал источников"><svg class="icon"><use href="#log"/></svg><span>Журнал</span></a>
+        <button id="saved" aria-pressed="false" aria-label="Избранное"><svg class="icon"><use href="#mark"/></svg><span>Избранное</span><b id="total">0</b></button>
+        <div class="languages" role="group" aria-label="Язык">
+          <button type="button" lang="ru" data-lang="ru" title="Русский">RU</button>
+          <button type="button" lang="en" data-lang="en" title="English">EN</button>
+          <button type="button" lang="pt-PT" data-lang="pt" title="Português">PT</button>
+        </div>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="kicker"><svg class="icon"><use href="#star"/></svg><span>Нумизматическая коллекция</span></div>
+        <h1>Монеты Коимбры</h1>
+        <div class="stats">
+          <span id="summary"></span><i></i><span>I в. до н. э. — XVI в.</span>
+          <button id="about" aria-label="О коллекции" title="О коллекции"><svg class="icon"><use href="#info"/></svg></button>
+        </div>
+      </div>
+      <button class="feature" data-open="joao-iii-cruzado" aria-label="Рассмотреть крузаду Жуана III">
+        <svg class="engraving" viewBox="0 0 820 600" aria-hidden="true">
+          <g transform="translate(410 300)" fill="none" stroke="currentColor">
+            <g id="guilloche"></g>
+            <circle r="245"/><circle r="251" stroke-width="5" stroke-dasharray="1 5"/>
+            <circle r="266"/><circle r="270" stroke-width=".6"/><circle r="315" stroke-dasharray="2 6"/>
+            <path d="M-400 0H400M0-300V300M-320-185 320 185M-320 185 320-185" stroke-width=".7"/>
+            <use href="#star" x="259" y="-11" width="22" height="22"/><use href="#star" x="-281" y="-11" width="22" height="22"/>
+          </g>
+        </svg>
+        <span class="gold">
+          <img alt="" src="img/joao-iii-cruzado-obv.jpg" width="960" height="960" style="clip-path:url(#shield-edge)">
+          <img alt="" src="img/joao-iii-cruzado-rev.jpg" width="960" height="960" style="clip-path:url(#cross-edge)">
+        </span>
+        <span class="caption"><span>Крузаду · Жуан III</span> <svg class="icon"><use href="#out"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="rail">
+      <div class="wrap tools">
+        <div id="periods" role="group" aria-label="Эпохи"></div>
+        <label class="search"><svg class="icon"><use href="#search"/></svg>
+          <input id="q" type="search" aria-label="Поиск по коллекции" placeholder="Монета, правитель, легенда…" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="toolbar">
+        <div id="heading"></div>
+        <div class="controls">
+          <label class="select"><select id="metal" aria-label="Металл"><option value="">Все металлы</option></select><svg class="icon"><use href="#down"/></svg></label>
+          <label class="select"><select id="kind" aria-label="Иллюстрация">
+            <option value="">Все карточки</option>
+            <option value="shown">С изображением</option>
+            <option value="museum">Из музея</option>
+            <option value="example">Аналоги</option>
+            <option value="drawing">Прориси</option>
+            <option value="none">Без снимка</option>
+          </select><svg class="icon"><use href="#down"/></svg></label>
+          <div class="toggle" role="group" aria-label="Вид коллекции">
+            <button data-view="grid" aria-label="Витрина" title="Витрина"><svg class="icon"><use href="#grid"/></svg></button>
+            <button data-view="list" aria-label="Список" title="Список"><svg class="icon"><use href="#list"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="feedback"><span id="status" role="status"></span><button id="reset" hidden><span>Сбросить фильтры</span> <svg class="icon"><use href="#close"/></svg></button></div>
+      <div id="stand"></div>
+    <noscript>Для просмотра каталога включите JavaScript. <span lang="en">Enable JavaScript to view the catalogue.</span> <span lang="pt">Ative o JavaScript para consultar o catálogo.</span></noscript>
+    </div>
+  </main>
+
+  <footer class="wrap"><button id="collection">О коллекции и источниках</button><a href="#top">Наверх ↑</a></footer>
+  <dialog id="reader" aria-labelledby="title">
+    <div class="reader-bar">
+      <div id="step">
+        <button id="prev" aria-label="Предыдущая монета"><svg class="icon"><use href="#arr"/></svg></button>
+        <span id="counter"></span>
+        <button id="next" aria-label="Следующая монета"><svg class="icon"><use href="#arr"/></svg></button>
+      </div>
+      <button id="close-reader" aria-label="Закрыть" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

@@ -75,6 +75,7 @@ const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&a
 const face={
   match:['Совпадало сразу','#106752'], adjusted:['Совпало после правок','#009982'],partial:['Частично','#df9142'],
   recorded:['Ранняя запись','#3877a0'],lead:['У ведущей','#7974ac'],ask:['Особая модель','#987149'],
+  cleared:['Объём снят','#755093'],
   blocked:['Закрыт обзор','#a1637a'],stale:['Версия изменилась','#c63b2e'],todo:['Нет осмотра','#cbd1c8']};
 const roof={full:['Вся крыша сверена','#106752'],detail:['Видна деталь','#517f9c'],edge:['Виден край','#b88352'],
  hidden:['Верх скрыт','#8e6778'],pending:['Нет сверки','#cbd1c8'],edit:['Записана правка','#009982'],design:['Детали в модели','#9077aa'],stale:face.stale};
@@ -86,9 +87,11 @@ const filters=[
  ['visit','Есть история сверок',h=>h.history.length],
  ...Object.entries(face).map(([k,[title]])=>[k,title,h=>h.status===k]),
  ['floor','Изменилась этажность',h=>h.changes?.floors],['wall','Стены вернулись к контуру',h=>h.changes?.outline],
+ ['levelsSeen','Расхождения по счёту с улицы',h=>h.history.at(-1)?.modelVisit?.floorDiscrepancy],
+ ['surveyedWall','Контур восстановлен при сборке',h=>h.revisions?.some(r=>r.cornerErrorAfter===0)],
  ['front','Сменили сторону фасада',h=>h.changes?.orientation],['gaps','Изменены проёмы',h=>h.changes?.upper||h.changes?.ground],
  ['two','Считали с двух сторон',h=>h.floors.other!=null],['stage','В пробной модели',h=>h.model],['app','Совпадают с приложением',h=>h.exact],
- ['notlive','Ожидают общей сборки',h=>h.model&&!h.exact],
+ ['notlive','Ожидают общей сборки',h=>h.model&&!h.exact||h.cleared&&h.floors.app!=null],
  ['edits','Описаны правки крыши',h=>h.roof.change],['design','Заданы детали верха',h=>h.roof.design.length],
  ['shape','Поменялось покрытие в модели',changed],['levels','Сохранены измеренные высоты',h=>h.roof.source==='Профиль из замеров проекта'],
  ...['full','detail','edge','hidden','pending'].map(k=>['r'+k,roof[k][0],h=>h.roof.checked===k])];
@@ -134,31 +137,47 @@ map.onpointerup=e=>{if(drag?.id!==e.pointerId)return;if(!drag.moved&&drag.i!==un
 map.onpointercancel=()=>{drag=undefined};
 $('plus').onclick=()=>zoom(.55);$('minus').onclick=()=>zoom(1/.55);$('fit').onclick=()=>fit(show);$('home').onclick=()=>setBox(box.slice());
 window.addEventListener('resize',()=>setBox(bounds));
-function pano(h){
- const v=h.view&&/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(h.view)?h.view:h.lat+','+h.lng;
- const [la,lo]=v.split(',').map(Number);
- const angle=(Math.atan2((h.lng-lo)*Math.cos(la*Math.PI/180),h.lat-la)*180/Math.PI+360)%360;
- return '<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint='+encodeURIComponent(v)+'&amp;heading='+Math.round(angle)+'&amp;pitch=12">'+(v===h.view?'Панорама у точки осмотра':'Искать панораму у дома')+' ↗</a>';
+function pano(h,visit=h){
+ const valid=x=>typeof x==='string' && /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(x);
+ const main=valid(visit.view)?visit.view:h.lat+','+h.lng;
+ const points=visit.panoramas?.length ? visit.panoramas.map(p=>[p.at,esc(p.label)+' · '+date(p.month)]) : [[main,valid(visit.view)?'Точка осмотра':'Искать панораму у дома'],[visit.sideView,'Другой ракурс'],[visit.roofView,'Вид на крышу'],[visit.earlierView,'Прежняя точка']];
+ return points.filter(([v],i)=>valid(v)&&points.findIndex(e=>e[0]===v)===i).map(([v,label])=>{
+  const [la,lo]=v.split(',').map(Number);
+  const angle=(Math.atan2((h.lng-lo)*Math.cos(la*Math.PI/180),h.lat-la)*180/Math.PI+360)%360;
+  return '<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint='+encodeURIComponent(v)+'&amp;heading='+Math.round(angle)+'&amp;pitch=12">'+label+' ↗</a>';
+ }).join(' · ');
 }
 function details(rows){return '<dl>'+rows.filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'}
 function renderCard(h){
  const v=h.history.at(-1),c=h.changes,r=h.roof,f=h.floors,arr=a=>a.join(' · '),val=x=>x??'—';
- const edits=c?Object.entries({floors:'этажность',outline:'контур стен',orientation:'сторона фасада',upper:'верхние проёмы',ground:'нижние проёмы',finish:'отделка'}).filter(([k])=>c[k]).map(([,s])=>s).join(', '):'';
+ const edits=c?Object.entries({newHouse:'восстановлен отсутствовавший корпус',floors:'этажность',outline:'контур стен',orientation:'сторона фасада',upper:'верхние проёмы',ground:'нижние проёмы',finish:'отделка'}).filter(([k])=>c[k]).map(([,s])=>s).join(', '):'';
  const badge='<span class="key">'+dot(face[h.status][1])+esc(face[h.status][0])+'</span>';
  let html='<div class="infohead"><span>Участок '+h.no+'</span>'+badge+'</div><h2>'+esc(h.street)+'</h2>';
  if(h.viewStreet!==h.street)html+='<p>Вид с '+esc(h.viewStreet)+'</p>';
- html+='<p class="small">'+pano(h)+'</p>'+details([['Снимки',h.photos.map(date).join(' · ')||'Нет даты'],['Последняя сверка',v&&date(v.checked)],['Источник записи',h.who],['Сборка',h.published]]);
+ html+='<p class="small">'+pano(h,{...v,view:h.view})+'</p>'+details([['Снимки',h.photos.map(date).join(' · ')||'Нет даты'],['Последняя сверка',v&&date(v.checked)],['Источник записи',h.who],['Сборка',h.published]]);
+ if(v?.panoramas?.length && h.sourcePhotos?.length)html+='<p class="small">Точки Street View указывают направления проверки, включая места с закрытым обзором. Даты фотографий ниже указаны отдельно.</p>';
+ if(h.sourcePhotos?.length)html+='<p class="small">Дополнительные фотографии · '+h.sourcePhotos.filter(p=>/^https:\/\/(?:commons\.wikimedia\.org|www\.diariocoimbra\.pt)\//.test(p.url)).map(p=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">'+esc(p.name)+' ↗</a>').join(' · ')+'</p>';
  if(v)html+='<p>'+(stale(h)?'<b>Ранее. </b>':'')+esc(v.evidence)+'</p>';
  if(h.due)html+='<div class="note"><b>'+(h.status==='todo'?'Очередь':'Проверить')+'</b><br>'+esc(h.due)+'</div>';
- html+='<h3>Этажи и фасад</h3>'+details([['До → пробная версия',val(f.original)+' → '+val(f.preview)],['С главной стороны',f.street],['С другой стороны',f.other],['В приложении',f.app]]);
- if(c)html+='<p>'+esc(edits?'Изменены '+edits+'.':'В этих полях разницы нет.')+'</p>'+details([['Проёмы по этажам',arr(c.openingsBefore)+' → '+arr(c.openingsAfter)],['Отклонение углов',c.cornerErrorBefore+' → '+c.cornerErrorAfter+' см']]);
+ html+='<h3>Этажи и фасад</h3>'+details([['До → пробная версия',val(f.original)+' → '+(h.cleared?'нет корпуса':val(f.preview))],['Запись по главной стороне',f.street],['Запись по второй стороне',f.other],['В приложении',f.app]]);
+ const observed=v?.modelVisit;
+ if(observed?.streetCounts){
+   const kind=observed.floorEvidence==='partial'?'Видимых ярусов, счёт требует уточнения':'Видимых уровней';
+   html+='<h3>'+(h.status==='stale'?'Предыдущий осмотр':'Последний осмотр')+'</h3>'+details(Object.entries(observed.streetCounts).map(([street,n])=>[street,kind+' · '+n]));
+   if(observed.floorDiscrepancy)html+='<p>При сверке отмечено расхождение в числе уровней. '+(observed.changed&&observed.beforeFloors!==observed.afterFloors?'Счёт в пробе исправлен.':'См. обстоятельства в истории осмотров.')+'</p>';
+ }
+ if(c)html+='<p>'+esc(c.newHouse?'Восстановлен отсутствовавший корпус.':edits?'Изменены '+edits+'.':'В этих полях разницы нет.')+'</p>'+details([['Проёмы по этажам',arr(c.openingsBefore)+' → '+arr(c.openingsAfter)],['Отклонение углов',(c.newHouse?'От контура участка на ':c.cornerErrorBefore+' → ')+c.cornerErrorAfter+' см']]);
  html+='<h3>Крыша и верх стены</h3>'+details([['Осмотр',roof[r.checked][0]],['Пробная модель',r.source],['Приложение',r.live],['Форма в записи',[r.type,...r.special].filter(Boolean).join(', ')],
- ['Карниз / конёк',r.heights?.eaves!=null&&r.heights?.ridge!=null?n(r.heights.eaves)+' / '+n(r.heights.ridge)+' м':null]]);
+ [r.type==='без крыши'?'Верх стен / щипец':'Карниз / конёк',r.heights?.eaves!=null&&r.heights?.ridge!=null?n(r.heights.eaves)+' / '+n(r.heights.ridge)+' м':null]]);
  if(r.change)html+='<p><b>'+(r.editCurrent?'':'Прежняя версия · ')+date(r.editDate)+'</b><br>'+esc(r.change)+'</p>';
+ if(v?.roofProfileChange)html+='<p><b>По замерам проекта</b><br>'+esc(v.roofProfileChange)+'</p>';
+ if(v?.modelVisit?.groundPartial)html+='<p class="note">Подтверждена только часть нижнего ряда. Остальные проёмы расставлены автоматически.</p>';
  if(typeof r.observation==='string'&&!r.change)html+='<p class="small">'+esc(r.observation)+'</p>';
- if(c)html+='<p class="small">'+esc(r.difference)+'. Сравнение с исходной моделью включает автоматическую перестройку.</p>';
+ if(c?.newHouse)html+='<p class="small">'+esc(r.difference)+'.</p>';
+ else if(c)html+='<p class="small">'+esc(r.difference)+'. Сравнение с исходной моделью включает автоматическую перестройку.</p>';
+ if(h.revisions)html+='<h3>Правки отрисовки</h3>'+h.revisions.map(a=>'<p><b>'+date(a.changed)+'</b><br>'+esc(a.detail)+(a.removedSteps?' · '+esc(a.removedSteps):'')+'</p>').join('');
  if(h.sourceNote)html+='<details'+(!v?' open':'')+'><summary>Наблюдения на улице</summary><p>'+esc(h.sourceNote)+'</p></details>';
- if(v)html+='<details><summary>История сверок · '+h.history.length+'</summary>'+h.history.slice().reverse().map(t=>'<div class="event"><b>'+date(t.checked)+' · '+esc(face[t.face][0])+'</b><br>Съёмка '+[t.seen,...(t.alsoSeen||[])].map(date).join(' · ')+'<p>'+esc(t.evidence)+'</p><p>'+esc(roof[t.roof][0])+(t.roofChange?'. '+esc(t.roofChange):'')+'</p>'+(t.next?'<p>'+esc(t.next)+'</p>':'')+'<small>'+esc(t.version)+'</small></div>').join('')+'</details>';
+ if(v)html+='<details><summary>История сверок · '+h.history.length+'</summary>'+h.history.slice().reverse().map(t=>'<div class="event"><b>'+date(t.checked)+' · '+esc(face[t.face][0])+'</b><br>Съёмка '+[t.seen,...(t.alsoSeen||[])].map(date).join(' · ')+'<p>'+esc(t.evidence)+'</p><p>'+esc(roof[t.roof][0])+(t.roofProfileChange?' · '+esc(t.roofProfileChange):'')+(t.roofChange?'. '+esc(t.roofChange):'')+'</p>'+(t.next?'<p>'+esc(t.next)+'</p>':'')+'<p class="small">'+pano(h,t)+'</p><small>'+esc(t.version)+'</small></div>').join('')+'</details>';
  html+='<p class="small">¹ Учитываются правки крыши, описанные при сверке. Вид с улицы часто позволяет проверить только карниз.</p><p class="small">Версия '+esc(h.version)+' · '+esc(h.at.join(', '))+'</p>';
  $('card').innerHTML=html;$('card').scrollTop=0
 }

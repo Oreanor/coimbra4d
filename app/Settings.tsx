@@ -12,20 +12,21 @@ import { VoicePicker } from './Narration';
 export type Theme = 'light' | 'dark';
 const THEMES: readonly Theme[] = ['light', 'dark'];
 
-export default function Settings({ lang, theme, onTheme, waterSound, onWaterSound, onVoice, onKeys }: {
+export default function Settings({ lang, theme, onTheme, waterSound, onWaterSound, onVoice, onKeys, hidden }: {
+  hidden: boolean;
   onVoice: (choice: VoiceChoice) => void;
   lang: Lang; theme: Theme; onTheme: (theme: Theme) => void; waterSound: boolean; onWaterSound: (on: boolean) => void; onKeys: () => void;
 }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!open) return;
+    if (!open || hidden) return;
     // (before the page's own keys: Esc closes this first, and does not bring up the keys)
     const key = (e: KeyboardEvent) => { if (e.code === 'Escape') { e.stopPropagation(); setOpen(false); } };
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     window.addEventListener('keydown', key, true);
     window.addEventListener('pointerdown', away, true);
     return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('pointerdown', away, true); };
-  }, [open]);
+  }, [open, hidden]);
   const done = (e: MouseEvent<HTMLButtonElement>, act: () => void) => { act(); e.currentTarget.blur(); };
   const row = { display: 'flex', gap: 6, margin: '4px 0 12px' } as const;
   return <div ref={box} style={{ position: 'absolute', right: 16, top: 16, zIndex: 4, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>

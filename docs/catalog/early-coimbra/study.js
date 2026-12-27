@@ -1,6 +1,7 @@
 'use strict';
 const kingdom = typeof kingdomPlans !== 'undefined';
-const { plans, marks } = kingdom ? kingdomPlans : earlyPlans;
+const medieval = typeof medievalPlans !== 'undefined';
+const { plans, marks } = medieval ? medievalPlans : kingdom ? kingdomPlans : earlyPlans;
 const byId = id => document.getElementById(id);
 const names = {
   'rua-borges-carneiro-900': 'Rua Borges Carneiro',
@@ -31,33 +32,58 @@ const names = {
   'caminho-do-porto': 'Caminho do Porto',
   'rua-de-quebra-costas-900': 'Quebra-Costas',
 };
-const street = p => names[p.streets[1]] || p.streets[1];
-const houseNames = { court: 'с двором', house: 'дом', shop: 'с лавкой', room: 'без двора', domus: 'домус', taberna: 'таберна' };
+const street = p => medieval ? medievalName(p.streets[0]) : names[p.streets[1]] || p.streets[1];
+const houseNames = { court: 'с двором', house: 'дом', shop: 'с лавкой', room: 'без двора', tower: 'башня', domus: 'домус', taberna: 'таберна' };
 const typeOf = h => houseNames[h.kind] || h.kind;
 const num = n => n.toLocaleString('ru', { maximumFractionDigits: 2 });
 const d = ring => 'M' + ring.join('L');
 const polygon = ring => d(ring) + 'Z';
 const shared = p => p.match === 'план';
-const keys = kingdom ? '34' : '123';
+const keys = medieval ? '45' : kingdom ? '34' : '123';
 const bySeed = seed => marks.findIndex(p => p.seed === Number(seed));
 const map = byId('map'), select = byId('plot'), buttons = document.querySelectorAll('[data-year]');
 let current = bySeed(location.hash.slice(1)), phase = plans.length - 1, closeUp = false;
-if (current < 0) current = Math.max(0, bySeed(kingdom ? 1066308798 : 532076055));
+if (current < 0) current = Math.max(0, bySeed(medieval ? 220679526 : kingdom ? 1066308798 : 532076055));
 
-if (kingdom) {
+if (medieval) {
+  for (const kind of phases1500) byId(kind).textContent = marks.filter(m => m.how === kind).length;
+  byId('filter').onchange = () => {
+    const first = marks.findIndex(inSelection);
+    if (first < 0) byId('filter').value = 'all';
+    select.options.length = 0;
+    options();
+    choose(Number(select.options[0].value));
+  };
+} else if (kingdom) {
   for (const kind of ['whole', 'yard', 'both', 'half']) byId(kind).textContent = marks.filter(m => m.how === kind).length;
 } else {
   const n = marks.filter(shared).length;
   byId('n3').textContent = n;
   byId('n2').textContent = marks.length - n;
 }
-marks.forEach((p, i) => select.add(new Option((i + 1) + ' · ' + street(p), i)));
+function inSelection(p) {
+  if (!medieval) return true;
+  const value = byId('filter').value;
+  return value === 'all' || value === p.how || (value === 'flagged' && p.next.length && p.flags.length) ||
+    (value === 'quarry' && p.quarry) || inReview(p,value);
+}
+function markNumber(p,i) {
+  const item=p.inspected?.individual;
+  return item && ['manual','revisit','open'].includes(byId('filter').value) ? '№ '+item.n : String(i+1);
+}
+function options() {
+  const rows=marks.map((p,i)=>({p,i})).filter(({p})=>inSelection(p));
+  if (medieval && ['manual','revisit','open'].includes(byId('filter').value))
+    rows.sort((a,b)=>a.p.inspected.individual.n-b.p.inspected.individual.n);
+  for (const {p,i} of rows) select.add(new Option(markNumber(p,i) + ' · ' + street(p), i));
+}
+options();
 
 function kingdomMark(p, i) {
   const houses = phase === 0 ? [p.old] : p.next;
   const paths = houses.map(h => '<path class="mark ' + p.how + (i === current ? ' active' : '') +
     '" data-index="' + i + '" d="' + polygon(h.ring) + '"><title>' +
-    (i + 1) + ' · ' + street(p) + ' · ' + h.seed + '</title></path>' +
+    markNumber(p,i) + ' · ' + street(p) + ' · ' + h.seed + '</title></path>' +
     (h.yard ? '<path class="court" d="' + polygon(h.yard) + '"/>' : '')).join('');
   if (phase === 0) return paths;
   if (p.how === 'half') return '<path class="remnant" d="' + polygon(p.old.ring) + '"/>' + paths;
@@ -75,27 +101,32 @@ function kingdomInfo(p) {
     both: 'По границам прежнего участка поставили два дома. Общая стена соединяет середины фасада и задней границы.',
     half: 'Участок разделён. Привязка сохранилась только для одной половины. Судьба второй неизвестна.',
   };
-  byId('status').textContent = status[p.how];
+  byId('status').textContent = p.seed===1013730996 ?
+    'Сохранили участок. В 1185 году стена отступила на 5,64 мм у соседней половины участка 120881543.' : status[p.how];
   byId('levels').innerHTML = [p.old, ...p.next].map((h, i) =>
     '<tr class="' + (phase === Math.min(i, 1) ? 'active' : '') + '"><th>' + (i ? 1185 : 1000) +
     '</th><td>' + typeOf(h) + '</td><td>' + num(h.w) + '</td><td>' + h.floors + '</td><td>' + num(h.floor) + '</td></tr>').join('');
+  byId('later').innerHTML = typeof to1500 === 'undefined' ? '' : (to1500[p.seed] ?? []).map((s, i, a) =>
+    '<a href="medieval.html#' + s + '">К 1500 году' + (a.length > 1 ? ' · дом ' + (i + 1) : '') + ' →</a>').join(' · ');
+  if(p.seed===1013730996) byId('later').innerHTML+='<a href="../facts/coimbra-1185-1500-36.md#n45">Поправка стены у № 45 →</a>';
   byId('prior').innerHTML = p.from650 ? '<a href="index.html#' + p.seed + '">Контур 1000 года встречается и в ' +
     (p.from100 ? '100 и 650 годах' : '650 году') + ' →</a>' : '';
 }
 
 function draw() {
   const town = plans[phase], selected = marks[current], [x, z] = selected.at;
-  const scale = closeUp ? 5 : 1;
-  const frame = kingdom ? [-540, -351, 944, 696] : [-430, -225, 724, 534];
+  const scale = closeUp ? (medieval && selected.inspected ? 12 : 5) : 1;
+  const frame = medieval ? [-700, -530, 1260, 930] : kingdom ? [-540, -351, 944, 696] : [-430, -225, 724, 534];
   const view = closeUp ? [x - 362 / scale, z - 267 / scale, 724 / scale, 534 / scale] : frame;
   map.setAttribute('viewBox', view.join(' '));
   byId('scale').style.width = (10000 / scale / view[2]) + '%';
   byId('scale').textContent = (100 / scale) + ' м';
-  const lines = town.streets.map(s => s.kind === 'square'
-    ? '<path fill="#fffdf7" d="' + polygon(s.line) + '"/>'
+  const lines = town.streets.map(s => s.kind === 'square' || s.band
+    ? '<path fill="#fffdf7" d="' + polygon(s.band || s.line) + '"/>'
     : '<path stroke="#fffdf7" stroke-width="' + s.width + '" d="' + d(s.line) + '"/>').join('');
   const chosen = town.streets.find(s => s.id === selected.streets[phase === plans.length - 1 ? 1 : 0]);
   const markers = marks.map((p, i) => {
+    if (medieval) return inSelection(p) ? medievalMark(p, i) : '';
     if (kingdom) return kingdomMark(p, i);
     const ghost = phase === 0 && !shared(p);
     const cls = (shared(p) ? 'three' : 'two') + (ghost ? ' ghost' : '') + (i === current ? ' active' : '');
@@ -105,14 +136,18 @@ function draw() {
   const radius = 16 / scale;
   const pin = '<circle cx="' + x + '" cy="' + z + '" r="' + radius +
     '" fill="none" stroke="#382c1e" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>';
-  map.innerHTML = '<g fill="none" stroke-linejoin="round" stroke-linecap="round">' + lines +
+  const quarry = medieval && phase && selected.quarry;
+  map.innerHTML = (quarry ? '<path d="' + polygon(medievalPlans.quarry) +
+    '" fill="#e7c288" stroke="#99652a" stroke-width="1.2"><title>Педрейра · условная граница</title></path>' : '') +
+    '<g fill="none" stroke-linejoin="round" stroke-linecap="round">' + lines +
     (chosen ? '<path d="' + d(chosen.line) + '" stroke="#bd8f42" stroke-width="1.15"/>' : '') +
     '<path d="' + town.walls.map(d).join('') + '" stroke="#523930" stroke-width="2.2"/></g>' +
     '<path d="' + town.houses.map(polygon).join('') + '" fill="#cfc5ac" stroke="#f8f6e8" stroke-width=".34" fill-rule="nonzero"/>' +
     '<g fill="#a49778" stroke="#6b5b43" stroke-width=".5">' + town.buildings.map(r => '<path d="' + polygon(r) + '"/>').join('') +
-    '</g>' + markers + (closeUp ? '' : pin);
+    '</g>' + markers + (closeUp ? '' : pin) + (medieval ? reviewOverlay(selected) : '');
   byId('caption').textContent = town.year + ' год · ' + town.houses.length + ' рядовых домов в модели. Золотом показана выбранная улица.' +
-    (kingdom ? (phase === 1 ? ' Пунктиром отмечена вторая половина без установленной связи.' : ' Цвет показывает дальнейшее изменение участка.') :
+    (quarry ? ' Охрой выделены предполагаемые границы каменоломни.' : '') +
+    (medieval ? (phase ? ' Пунктиром показаны участки без подтверждённой пары.' : ' Цвет показывает изменение к 1500 году.') : kingdom ? (phase === 1 ? ' Пунктиром отмечена вторая половина без установленной связи.' : ' Цвет показывает дальнейшее изменение участка.') :
       phase === 0 ? ' Оранжевый пунктир показывает для сравнения контуры 650 года.' : '');
   buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.year) === phase));
   byId('zoom').textContent = closeUp ? 'Весь центр' : 'Приблизить участок';
@@ -121,6 +156,7 @@ function draw() {
   const rows = [['Ключ участка', selected.seed], ['Фасад × глубина', num(selected.w) + ' × ' + num(selected.d) + ' м'],
     ['Восток / юг', num(x) + ' / ' + num(z) + ' м'], ['Азимут фасада', num(selected.turn) + '°']];
   byId('values').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+  if (medieval) return medievalInfo(selected);
   if (kingdom) return kingdomInfo(selected);
   byId('later').innerHTML = typeof to1185 !== 'undefined' && to1185.includes(selected.seed)
     ? '<a href="kingdom.html#' + selected.seed + '">Что стало с этим участком в 1185 году →</a>' : '';
@@ -136,13 +172,20 @@ function draw() {
 }
 
 function choose(i) {
+  const direction = i < current ? -1 : 1;
   current = (i + marks.length) % marks.length;
+  while (!inSelection(marks[current])) current = (current + direction + marks.length) % marks.length;
   draw();
   location.hash = String(marks[current].seed);
 }
 select.onchange = () => choose(Number(select.value));
-byId('next').onclick = () => choose(current + 1);
-byId('prev').onclick = () => choose(current - 1);
+function moveSelection(direction) {
+  if (!medieval) return choose(current+direction);
+  const rows=Array.from(select.options,option=>Number(option.value));
+  choose(rows[(rows.indexOf(current)+direction+rows.length)%rows.length]);
+}
+byId('next').onclick = () => moveSelection(1);
+byId('prev').onclick = () => moveSelection(-1);
 byId('zoom').onclick = () => { closeUp = !closeUp; draw(); };
 map.onclick = event => {
   const mark = event.target.closest('[data-index]');
@@ -156,6 +199,9 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => {
   const i = bySeed(location.hash.slice(1));
-  if (i >= 0 && i !== current) { current = i; draw(); }
+  if (i >= 0 && i !== current) {
+    if (!inSelection(marks[i])) { byId('filter').value = 'all'; select.options.length = 0; options(); }
+    current = i; draw();
+  }
 });
 draw();

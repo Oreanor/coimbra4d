@@ -6,13 +6,18 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
 const cells=[[400,0],[200,-400],[-200,-400],[-400,-200],[0,0],[-400,0],[0,-400],[-200,-200],[-600,-400],[1400,1200],[1400,1000],[600,1400],[1600,1200],[-400,-400],[1000,1200],[400,1400],[400,-400],[800,0],[-800,1400],[1000,800],[200,-1400],[0,-200],[-200,0],[200,0]];
-const cache='node_modules/.cache/coimbra-lidar/cmc/';
-const service='https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2024/MapServer/export';
+const previous=process.argv.includes('--2021');
+const root='node_modules/.cache/coimbra-lidar/cmc/';
+const cache=previous?root+'2021/':root;
+const service='https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_'+(previous?'2021':'2024')+'/MapServer/export';
 const a=Math.PI/180,r=6378137,scale=Math.cos(40.2091*a)*40075016.7/(2*Math.PI*r);
 const cx=r*(-8.4257)*a,cy=Math.log(Math.tan(Math.PI/4+40.2091*a*.5))*r;
 mkdirSync(cache,{recursive:true});
 const centre=process.argv.includes('--centre');
-if(centre){
+if(previous){
+  // Match exactly the reference survey's grid, even if the street index has since changed.
+  cells.splice(0,cells.length,...JSON.parse(readFileSync(root+'centre.json')).cells);
+}else if(centre){
   const {readOutlines}=await import('../../../scripts/town/outlines.mjs');
   const {outlineSeed}=await import('../../../scripts/town/plots.mjs');
   const os=readOutlines();
@@ -63,4 +68,4 @@ for(const [x,z] of cells) {
   }
   console.log(x,z);
 }
-if(!centre)writeFileSync(cache+'cells.json',JSON.stringify(cells));
+if(!centre||previous)writeFileSync(cache+'cells.json',JSON.stringify(cells));

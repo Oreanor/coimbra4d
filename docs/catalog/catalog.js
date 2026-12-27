@@ -19,7 +19,7 @@ const topics={
  'Планы и карты':'план | map |mapa|planta |cartograf|topograf| plan |levantamento',
  'Панорамы':'panor|vista geral|vista de coimbra|view of coimbra|veduta',
  'Аларкан':'alarcao|аларкан|аларкау',
- 'Поступления':'поступления|research 26|aeminium theatres',
+ 'Поступления':'поступления|research 26|research 27|aeminium theatres',
  'Лоурейру':'loureiro|лоурейр|toponimia',
  'Улицы':'топоним|toponimia|arruamento|rua |toponym',
  'Опись CMC':'опись cmc'
@@ -28,6 +28,23 @@ const aliases={'мост':'ponte|bridge|мост','мосты':'ponte|bridge|м�
 Object.assign(aliases,{'сереия':'sereia|сереи','аларкао':'alarcao|аларкан','аларкау':'alarcao|аларкан','театр':'театр|teatro|theatre','амфитеатр':'амфитеатр|anfiteatro|amphitheat','кинты':'quinta','усадьбы':'quinta|solar |усадьб','чертеж':'чертеж|planta|alcado|corte','план':'план|planta|plan ','гравюры':'гравюр|engraving|gravura'});
 Object.assign(aliases,{'санта':'санта|santa','круш':'круш|cruz','клара':'клара|clara','велья':'велья|velha','маседу':'маседу|macedo','корте':'корте|corte','реал':'реал|real','разрез':'разрез|corte |seccao|section'});
 const [tagNames,tags]=window.atlasTags||[{},{}];
+// Keep the handwritten descriptions when the general inventory is regenerated.
+const photos = new Map((window.coimbraPhotos?.records || []).map(p=>['architecture/photos/'+p.file,p]));
+if(photos.size){
+ const indexed = new Map(window.atlas.map((a,i)=>[a[2],i]));
+ for(const [path,p] of photos){
+  const idx=indexed.get(path);
+  const previous=window.atlas[idx] || [];
+  const desc=[p.areaName,p.place,p.note].join(' · ');
+  const years=p.ref && p.date?.endsWith('· фототека') ? window.coimbraPhotos.archive[p.ref].slice(1,3)
+    : /^([0-9]{2}\.[0-9]{2}\.)?[0-9]{4} · (снос|подпись)$/.test(p.date) ? [p.date.split(' ')[0].slice(-4)] : [];
+  const keywords=[p.search,previous[4]].filter(Boolean).join(' ');
+  const row=['Фотоархив',p.title,path,desc,keywords,previous[5]||'',path,years[0],years[1],p.code,false,''];
+  if(idx===undefined)window.atlas.push(row);
+  else window.atlas[idx]=row;
+  tags[path]=[p.kind,p.objects||[],p.date||'','','',0,''];
+ }
+}
 const tagOf=a=>a[2]?tags[a[2].split('#page=')[0]]:undefined;
 const tagText=t=>t?[t[0],...t[1],...t[1].map(i=>tagNames[i]),t[2],t[3],t[4],t[6]].join(' '):'';
 const rows=window.atlas.map(a=>[a,' '+normalize([a[0],a[1],a[2],a[3],a[4],a[7],a[8],a[9],a[11],tagText(tagOf(a))].join(' '))+' ',tagOf(a)]);
@@ -117,6 +134,10 @@ function card([kind,name,path,desc,,url,thumb,y,z,id,,png]){
    for(const p of refs.split(', '))nav.append(makeLink('loureiro-'+v.toLowerCase()+'.html?p='+p,'Лоурейру · '+v+' · '+p));
   }
  }
+ if(kind==='Се-Велья'){
+  const stamp=path.match(/_(\d{6})\.jpg$/)?.[1];
+  if(stamp)nav.append(makeLink('../architecture/sevelha/tomo-i.html?foto='+stamp,'Читать в томе I'));
+ }
  if(kind==='Лоурейру'){
   const shot=path.match(/\/toponimia\/t([12])\/.*-(\d{6})\.jpg$/);
   const index=desc.match(/ · (II?), с\. ([\d, ]+) · указатель названий/);
@@ -134,6 +155,9 @@ function card([kind,name,path,desc,,url,thumb,y,z,id,,png]){
    nav.append(makeLink(reader(v)+'p='+p,'Иллюстрация в томе '+v));
   }
  }
+ if(path&&/\.(?:pdf|jpe?g|png|tiff?|webp|gif)(?:#page=\d+)?$/i.test(path)||kind==='Текст'||kind==='По ссылке')
+  nav.append(makeLink('usage.html?source='+encodeURIComponent(path?.split('#')[0]||id),'Что взяли'));
+ if(photos.has(path))nav.append(makeLink('../architecture/photos/index.html#'+id,'Сравнить виды'));
  if(path)nav.append(makeLink(local(path),path.includes('#page=')?'PDF · '+path.split('#page=')[1]:kind==='Объект'?'Данные':'Открыть файл'));
  if(png)nav.append(makeLink(local(png),'PNG · 600 dpi'));
  if(href)nav.append(makeLink(href,'Источник ↗'));
@@ -148,10 +172,12 @@ function more(){
  $('more').hidden=shown>=results.length;
 }
 function render(){
+ const batch=$('q').value.match(/\bresearch-\d+\b/i)?.[0].toLowerCase();
  const tokens=normalize($('q').value).split(' ').filter(Boolean).map(s=>(aliases[s]||s).split('|'));
  const what=$('what').value,cat=$('type').value,before=$('to').value,after=$('from').value;
  const words=topics[topic].split('|').map(w=>w==='selectedplate'?w:normalize(w));
  results=rows.filter(([a,s,t])=>{
+  if(batch&&!a[2]?.includes('/'+batch+'/'))return false;
   if(what&&t?.[0]!==what||object&&!about(a,t)&&a[9]!==object)return false;
   if((cat&&cat!==a[0])||(a[10]&&!$('inside').checked))return false;
   if(before||after){

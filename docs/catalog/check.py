@@ -12,6 +12,8 @@ from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
 import loureiro
+import sevelha
+import usage
 
 H=Path(__file__).resolve().parent
 D=H.parent
@@ -38,6 +40,30 @@ def local_path(path):
 def anchors(p):
     text=p.read_text('utf-8-sig')
     names=set(re.findall(r'(?:id|name)="([^"]+)"',text))
+    if p == H / 'status.html':
+        # The map opens named views via location.hash in the embedded controls.
+        names.update(re.findall(r"""location\.hash\s*===\s*['"]#([\w-]+)['"]""", text))
+    if p == D / 'architecture/photos/index.html':
+        # viewer.js accepts #P035 and #P035/gaps1-93, with choices specific to each photo.
+        file = 'architecture/photos/photos.js'
+        groups = usage.records(file, 'groups')
+        photos = usage.records(file, 'records')
+        codes = {r['id']: f"P{r['id']:03}" for r in photos}
+        names.update(codes.values())
+        for r in photos:
+            related = {codes[i] for group in groups if r['id'] in group for i in group if i != r['id']}
+            choices = [r.get('ref'), r.get('plan'), r.get('compare'), *r.get('views', []), *related]
+            names.update(codes[r['id']] + '/' + option for option in choices if option)
+    if p == D / 'coimbra-timeline/next/codex-centre/audit.html':
+        records = text.split('id="records">', 1)[1].split('</script>', 1)[0]
+        names.update(str(h['no']) for h in json.loads(records)['houses'])
+    if p.parent == H / 'early-coimbra':
+        plans = {'index.html':'plans.js', 'kingdom.html':'kingdom-plans.js',
+                 'medieval.html':'medieval-plans.js'}
+        if p.name in plans:
+            js = (p.parent / plans[p.name]).read_text('utf8')
+            obj = json.loads(js.split(' = ', 1)[1].strip().removesuffix(';'))
+            names.update(str(mark['seed']) for mark in obj['marks'])
     for title in re.findall(r'^#+ (.+)$',text,re.M):
         title=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',title.lower())
         slug=re.sub(r'[^\w -]','',title).strip()
@@ -139,8 +165,22 @@ for volume in loureiro.VOLUMES:
     check({p for p in book_pages if p.isdigit() and int(p)<=end and p not in ocr}==illustrated,'Loureiro OCR coverage',volume)
 guides={*H.glob('*.md'),*(H/'facts').glob('*.md'),*(H/'cmc').glob('*.md'),
         D/'CATALOG.md',H/'index.html',*(H/name for name in readers),H/'cmc/index.html',H/'cmc/template.html',library/'index.html'}
+sv=sevelha.reader_data()
+check(sv==json.loads((H/'sevelha-i-data.js').read_text('utf8').removeprefix('window.photoBook=').strip().removesuffix(';')), 'Stale Sé-Velha reader')
+sv_pages={p for s in sv['spreads'] for p in s['pages']}
+sv_photos=list(sevelha.inventory())
+check({f.name for f in (D/sevelha.FOLDER).glob('*.jpg')}=={r['source'] for r in sv_photos},'Sé-Velha photo inventory')
+readers[Path(sevelha.READER).name]=sv_pages,{r['stamp'] for r in sv_photos if r['status']!='reject'}
+check(all(p in sv_pages for _,refs in sv['names'] for p in refs),'Sé-Velha contents')
+check(sevelha.ocr().keys()<=sv_pages,'Sé-Velha OCR pagination')
+check({x[2] for x in items if x[0]=='Се-Велья'}=={s['path'] for s in sv['spreads']},'Sé-Velha atlas coverage')
+for r in sv_photos:
+    path=r['path']
+    check(path in hashes and not hashes[path]['warning'],path,'Sé-Velha photo missing')
+    if '--hash' in sys.argv and path in hashes:
+        check(digest(D/path)==hashes[path]['sha256'],path,'Sé-Velha digest')
 # Downloaded third-party HTML pages use their publisher's own relative URLs.
-guides.update((H/'forum-650/index.html',H/'forum-650/README.md'))
+guides.update((H/'forum-650/index.html',H/'forum-650/README.md',H/'usage.html'))
 guides.update(D/k for k in hashes if k.endswith('.md') or
               (k.endswith('.html') and not k.startswith('coimbra-timeline/library/')))
 link_count=0
@@ -154,8 +194,8 @@ for f in sorted(guides):
         if target.name in readers:
             book_pages,stamps=readers[target.name]
             params=parse_qs(url.query or url.fragment)
-            for p in params.get('p',[]):check(p in book_pages,f,v,'Loureiro page')
-            for t in params.get('foto',[]):check(t in stamps,f,v,'Loureiro photo')
+            for p in params.get('p',[]):check(p in book_pages,f,v,'reader page')
+            for t in params.get('foto',[]):check(t in stamps,f,v,'reader photo')
             loc(target,f)
         else:loc(target,f,url.fragment)
         link_count+=1
@@ -211,6 +251,21 @@ check(listing.keys()<=tagged,'Loureiro tags missing')
 for x in catalog:
     if x['added'] and x['file'].endswith(('.pdf','.jpg','.png')):
         check(x['file'] in tagged or hashes.get(x['file'],{}).get('copies')!='1',x['file'],'acquisition without tags')
+journal=json.loads((H/'usage-data.js').read_text('utf8').removeprefix('window.sourceUse=').strip().removesuffix(';'))
+check(journal==usage.collect(),'Stale source journal. Run python docs/catalog/usage.py')
+available={p for rec in journal for p in rec.get('files',[])}
+check({r['path'] for r in sv_photos}<=available & tagged,'Sé-Velha journal and tags')
+check({r['path'] for r in rows(H/'pdf.tsv')} <= available,'PDF missing in source journal')
+check({r['path'] for r in rows(H/'images.tsv') if r['path']} <= available,'Image missing in source journal')
+for b in data(D/'coimbra-timeline/literature/books.json'):
+    if b['s']=='queue':
+        check(bool(b.get('file') and b.get('w')),b['t'],'missing reading task or file')
+    if b.get('file'):
+        check(b['file'] in available,b['t'],'edition missing in source journal')
+for r in journal:
+    if r.get('manifest'):
+        check(any(p in tagged for p in r['files']),r['title'],'new material without tags')
+print('Source journal',len(journal),dict(Counter(r['state'] for r in journal)))
 houses=rows(H/'alta-houses.tsv')
 for r in houses:loc(D/r['path'],r['address'],'page='+r['pdf_page'])
 print('Tags',len(tags),'by hand',sum(r['by']=='вручную' for r in tags),'houses',len(houses))

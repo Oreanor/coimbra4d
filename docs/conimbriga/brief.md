@@ -24,7 +24,7 @@
 | **Форум Флавиев, для расцвета** | `refs/coimbra-forum-flavian.png` | есть |
 | Текст к чертежам форума | `../coimbra-timeline/refs/forums-of-conimbriga-and-aeminium-comparison-and-summary-of-alarcao-2017-forums.pdf` | есть, прочитан |
 | Правила рядовых домов | Correia, Rodrigues, Gonçalves 2016, <https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27739> | не прочитано |
-| Планы домов (Repuxos, Cantaber и другие), термы, амфитеатр | нужно искать | нет |
+| Планы домов (Repuxos, Cantaber и другие), термы, амфитеатр | `library/research-27/` и прежние PDF в `../coimbra-timeline/library/` | часть скачана 27.12.2026; тома *Fouilles* I и корпус мозаик ещё нет |
 
 Числа:
 

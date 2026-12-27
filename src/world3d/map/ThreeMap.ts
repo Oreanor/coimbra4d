@@ -12,7 +12,7 @@ import { buildingTexturesLoaded, retryBuildingTextures, setBuildingAnisotropy } 
 import { BASE_REACH, type GraphicsLook } from '../../game/graphicsQuality.ts';
 import * as THREE from 'three';
 import { MapCamera, latFrom01, lngFrom01, mercatorPerMeter, mercatorX01, mercatorY01 } from './camera.ts';
-import { NEAR_DETAIL_M, WorldTiles, defaultWorldOptions, type BuildingHit } from './WorldTiles.ts';
+import { NEAR_DETAIL_M, WorldTiles, defaultWorldOptions, type BuildingHit, type WorldTilesOptions } from './WorldTiles.ts';
 import { WarmBatch, WARM_BATCH_SIZE } from './WarmBatch.ts';
 import { FIRE_SOOT_S, baseUniforms, flatFromFirstVertex, setGroundDetailOrigin, setGroundMapping, useGroundTexture, type BaseUniforms } from './materials.ts';
 import type { GeoFeature } from '../tiles/worldTile.ts';
@@ -162,6 +162,7 @@ export type ThreeMapOptions = {
   dem?: string | null;
   /** all its tiles are its own: today's are not asked for */
   ownTiles?: boolean;
+  prebuiltTile?: WorldTilesOptions['prebuiltTile'];
   /** country of the start city: biases building styles */
   region?: string;
 };
@@ -484,7 +485,7 @@ export class ThreeMap {
     this.sunShadow = new SunShadow(this.uniforms);
     this.nearShadow = new SunShadow(this.uniforms, 'near');
     this.movingShadow = new SunShadow(this.uniforms, 'moving');
-    this.world = new WorldTiles(this.uniforms, { ...defaultWorldOptions, demTemplate: options.dem ?? null, ownTiles: options.ownTiles, region: options.region ?? '',
+    this.world = new WorldTiles(this.uniforms, { ...defaultWorldOptions, demTemplate: options.dem ?? null, ownTiles: options.ownTiles, prebuiltTile: options.prebuiltTile, region: options.region ?? '',
       cityCenter: options.cityCenter ?? options.center });
     this.world.onMesh = mesh => {
       // An unprepared visible mesh bypassed the upload queue: the main render

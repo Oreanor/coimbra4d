@@ -65,6 +65,10 @@ def collect():
             result[path]=[kind,list(dict.fromkeys(ids)),when,topic,why,by,note]
     for r in rows('tags-hand.tsv'):
         put(r['path'],r['kind'],r['objects'].split(),r['period'],r['topic'],r['why'],'вручную')
+    import sevelha
+    for r in sevelha.inventory():
+        why=' · '.join([sevelha.TITLE, 'I', r['label'], *r['figures'].values()])
+        put(r['path'],'фото книги',['se-velha'],'1930','Васконселуш, том I',why,'авто')
     for r in rows('loureiro.tsv'):
         volume=r['volume']
         kind={'indice':'указатель названий','gravuras':'указатель иллюстраций'}.get(r['kind'],'фото книги')

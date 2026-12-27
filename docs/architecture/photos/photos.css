@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--ink:#172e31;--green:#205852;--clay:#904127;--paper:#f5f2ea;--line:#cfcfc3;--muted:#526563}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1520px,93%);margin:auto}
+header{background:#173c3d;color:#fffaf0;padding:24px 0 34px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(34px,4vw,60px);margin:26px 0 10px}
+h2{font-size:clamp(24px,2.1vw,36px);margin:8px 0}
+p,figure{margin:0}
+nav,.line,.toolbar,#shortcuts,#compare,#refs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,#refs{gap:10px 24px;font-size:14px}
+a,.link{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{color:#e4dabe}
+button,select,input{font:inherit;color:inherit;background:#fffef9;border:1px solid #adbcb4;padding:10px 12px;border-radius:4px;max-width:100%;min-height:44px}
+button,select{cursor:pointer}
+button:hover,a:hover{color:var(--clay)}
+nav a:hover,figure a:hover{color:white}
+:focus-visible{outline:3px solid #d88a3d;outline-offset:3px}
+#filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:25px 0 16px}
+label{font-size:13px;font-weight:600;color:var(--muted);max-width:100%}
+label>*{margin-top:5px;width:100%;font-size:16px;font-weight:400;display:block;color:var(--ink)}
+.find{flex:1 1 270px}
+#shortcuts button,#compare button{border-radius:24px;font-size:14px;min-height:35px;padding:5px 13px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.link{border:0;background:none;text-decoration:underline;padding:0}
+.line{justify-content:space-between;margin:9px 0 16px;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;align-items:stretch}
+article{border:1px solid #dad9cf;background:#fffef9;border-radius:5px;overflow:hidden}
+.open{display:block;width:100%;border:0;border-radius:0;padding:0;background:#e6e5db;cursor:zoom-in}
+.open:focus-visible{outline-offset:-4px}
+.open img{width:100%;height:clamp(210px,17vw,315px);object-fit:contain;display:block}
+.body{padding:16px 18px 19px}
+.meta,#flags,.small{font-size:13px;font-weight:600;color:var(--green)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.unsure,.compareTitle{color:var(--clay)}
+h3{font-size:23px;margin:9px 0 10px}
+.body p{font-size:14px;color:#425451}
+.body .small{margin-top:12px}
+footer{padding:24px 0 40px;border-top:1px solid var(--line);margin-top:25px;font-size:14px;color:var(--muted)}
+dialog{background:var(--paper);color:var(--ink);width:min(1550px,97vw);max-width:97vw;padding:0;border:0;border-radius:6px;max-height:96dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#091b1de8}
+body:has(dialog[open]){overflow:hidden}
+.toolbar{background:var(--paper);padding:10px 18px;position:sticky;top:0;z-index:1}
+.toolbar button{padding:5px 12px;min-width:42px}
+#position{font-size:14px}
+#close{margin-left:auto}
+#pictures{display:flex;background:#111b1d;gap:2px}
+figure{min-width:0;flex:1;text-align:center;background:#182525}
+figure{--photo-height:54dvh}
+figure img,.locator{width:100%;height:var(--photo-height);object-fit:contain;display:block}
+.locator{display:grid;place-items:center;container-type:size}
+.sheet{position:relative;width:min(100cqw,100cqh * var(--ratio,1))}
+.sheet img{height:auto}
+.ring{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,5%,42px);aspect-ratio:1;border:3px solid #d62e14;border-radius:50%;box-shadow:0 0 0 2px white,inset 0 0 0 1px white,0 1px 5px #000b;pointer-events:none}
+figcaption{padding:6px 12px 10px;font-size:14px}
+figure a{color:#f4e3bf;cursor:zoom-in}
+.details{padding:18px 3% 22px}
+#compare,#refs,#file{margin-top:16px}
+#file{font:13px/1.5 monospace;overflow-wrap:anywhere;color:var(--muted)}
+#refs:empty,#compare:empty{display:none}
+@media(max-width:720px){
+ #filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .find,label:has(#area){grid-column:span 2}
+ label{min-width:0}
+ #filters button{grid-column:span 2;padding:5px}
+ nav{gap:6px 12px}
+ #pictures:has(figure+figure){display:block}
+ figure{--photo-height:42dvh}
+ #pictures:has(figure+figure) figure{--photo-height:27dvh}
+ figcaption{font-size:12px;padding:4px}
+ .toolbar{padding:6px;gap:5px}
+ #position{font-size:12px}
+ .details{padding:16px}
+ .line{gap:0}
+}

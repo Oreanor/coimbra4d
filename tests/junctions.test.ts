@@ -13,7 +13,7 @@ const way = (id: string, width: number, line: P[], kind: Street['kind'] = 'stree
 /** The great junction by the prison, more or less: five ways at sharp angles, two of them side by side for a while; and a lane and a stair that come in. */
 const town = [way('long', 14, [[-90, 60], [-20, 0], [10, -60], [30, -110]]), way('east', 14, [[-18, -2], [40, -18], [110, -40]]), way('beside', 9, [[-60, 38], [-22, 9], [2, -30]]), way('south', 12, [[-14, 4], [-2, 30], [-30, 100]]), way('low', 13, [[-10, 6], [60, 28], [120, 48]]), way('lane', 4, [[60, 90], [58, 30]], 'lane'), way('stair', 3, [[80, -80], [78, -30]], 'steps')];
 type Face = { t: THREE.Triangle; name: string };
-function draw(ways: readonly Street[], detail: 0 | 1 = 0, year = 2026): Face[] {
+function draw(ways: readonly Street[], detail: 0 | 1 | 2 = 0, year = 2026): Face[] {
   const kit = new MeshKit(), out: Face[] = []; for (const w of ways) buildWay(kit, w, hill, detail, year, ways);
   for (const [name, g] of kit.finish()) { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i += 3) out.push({ name, t: new THREE.Triangle(...[0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(p as THREE.BufferAttribute, i + k)) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]) }); }
   return out;
@@ -28,6 +28,19 @@ function seen(faces: readonly Face[], x: number, z: number) {
   return { top, name };
 }
 const away = (line: readonly P[], x: number, z: number) => { let d = Infinity; for (let i = 0; i + 1 < line.length; i++) { const [a, b] = [line[i], line[i + 1]], ux = b[0] - a[0], uz = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz))); d = Math.min(d, Math.hypot(a[0] + ux * t - x, a[1] + uz * t - z)); } return d; };
+
+test('a narrow Metrobus lane keeps its red surface through a merge and a crossing at every distance', () => {
+  // 3.5 m, centred between two 4 m grid rows. Neither row lies on the lane.
+  const ways = [way('metrobus-one',3.5,[[-50,2],[50,2]],'road'),
+    way('wide',16,[[-55,13],[-12,0],[56,0]],'road'), way('cross',18,[[8,-40],[8,40]],'road')];
+  for (const detail of [0,1,2] as const) {
+    const faces = draw(ways,detail);
+    for (let x=-47; x<48; x+=0.5) {
+      assert.equal(seen(faces,x,2).name,'busAsphalt',`detail ${detail}, x = ${x}`);
+    }
+    assert.equal(seen(faces,24,-2.5).name,'asphalt');
+  }
+});
 
 test('the middle of every street is open roadway all through the junction', () => {
   const faces = draw(town);

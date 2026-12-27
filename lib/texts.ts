@@ -44,6 +44,8 @@ export const UI = {
   certain: { en: 'What is certain here', pt: 'O que aqui é certo', ru: 'Что здесь достоверно' },
   language: { en: 'Language', pt: 'Idioma', ru: 'Язык' },
   ages: { en: 'Age of the houses', pt: 'Idade das casas', ru: 'Возраст домов' },
+  hideMarkers: { en: 'Hide markers', pt: 'Ocultar marcadores', ru: 'Скрыть метки' },
+  showMarkers: { en: 'Show markers', pt: 'Mostrar marcadores', ru: 'Показать метки' },
 } satisfies Record<string, Text>;
 
 /** What the keys and the mouse do (app/KeysPanel.tsx). */
@@ -57,6 +59,7 @@ export const CONTROLS: readonly { keys: Text; does: Text }[] = [
   { keys: { en: 'Hold Shift', pt: 'Shift premido', ru: 'Зажать Shift' }, does: { en: 'faster', pt: 'mais depressa', ru: 'быстрее' } },
   { keys: { en: 'T or Shift+T', pt: 'T ou Shift+T', ru: 'T или Shift+T' }, does: { en: 'an hour later, an hour earlier (now {hour})', pt: 'mais uma hora, uma hora antes (agora {hour})', ru: 'на час вперёд, на час назад (сейчас {hour})' } },
   { keys: { en: '1–9, 0 or [, ]', pt: '1–9, 0 ou [, ]', ru: '1–9, 0 или [, ]' }, does: { en: 'change the year', pt: 'mudar de ano', ru: 'сменить год' } },
+  { keys: { en: 'H', pt: 'H', ru: 'Клавиша H' }, does: { en: 'hide or show the entire interface', pt: 'ocultar ou mostrar toda a interface', ru: 'скрыть или показать весь интерфейс' } },
   { keys: { en: 'K or Esc', pt: 'K ou Esc', ru: 'K или Esc' }, does: { en: 'show or hide this panel', pt: 'mostrar ou ocultar este painel', ru: 'показать или скрыть эту панель' } },
 ];
 

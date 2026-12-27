@@ -1,6 +1,7 @@
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
+import { libraryRoof, physicsRoof } from './altaRoofs.ts';
 import { boxFaces, facade, flatTop, footOf, front, ledge, rim, ring, steps, v3, window, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The university town of 1942-1975 and the blocks of our own day.
@@ -39,7 +40,7 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
  * light over a door near each end. Heights and fronts of those three: the survey of 1966 in Vilas Boas 2010 (alta/1966-rua-larga-elevations-…), roofs by the
  * air views of about 1957 and 1962. Physics and Mathematics have tiles too on the air view of 1974 (alta/1974-air-view-…), Physics all its ranges at one height: look.level.
  */
-export const faculty: Builder = (kit, it, ground, detail) => {
+export const faculty: Builder = (kit, it, ground, detail, year) => {
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
   if (look.slab) {
     // its long sides all windows, its ends bare
@@ -49,7 +50,11 @@ export const faculty: Builder = (kit, it, ground, detail) => {
     if (!T) { const f = facade(kit, 0, 0, 0, 1); kit.material = 'concrete'; f.block(-w * 0.3, w * 0.3, 3.2, 3.6, 0, 3); kit.material = 'glass'; f.panel(-w * 0.24, w * 0.24, 0.1, 3.1, 0.06); steps(f, 0, w * 0.3, 0.1, ground, detail); }
     return;
   }
-  const tiles = look.roof === 'tile' || look.roof === 'rim', rim2 = look.roof === 'rim', top = h; h = tiles ? Number(look.eaves ?? h - 2.2) : h;
+  const surveyed = year === 2026 && it.id === 'physics';
+  const tiles = look.roof === 'tile' || look.roof === 'rim', rim2 = look.roof === 'rim';
+  const library = year === 2026 && it.id === 'general-library';
+  const top = library ? 20.9 : surveyed ? Number(look.eaves) + 2.2 : h;
+  h = tiles ? Number(look.eaves ?? h - 2.2) : h;
   if (look.front === 'rows') { rowed(kit, it, h, top, ground, detail); return; }
   const cut = rim2 ? d * 0.68 : Math.max(12, Math.min(18, d * 0.3)), fd = d > cut + 14 ? cut : d, low = d > fd && !look.level ? h - Math.min(4.4, h * 0.2) : h, base = 0.9, BACK: Skin = tiles ? { ...PALE, roof: 'tile' } : PALE;
   // the front block
@@ -89,16 +94,20 @@ export const faculty: Builder = (kit, it, ground, detail) => {
     const i = 1.6, y = h + 0.36, O: Box = [box[0] + i, box[1] + i, box[2] - i, box[3] - i], I: Box = [O[0] + 4, O[1] + 4, O[2] - 4, O[3] - 4];
     if (!rim2) wing(kit, { box: O, eaves: y, rise: top - y, skin: BACK, hide: 'frbl', over: 0.1 }, ground, detail);
     else {
-      kit.material = 'tile'; rim(kit, O, I, y, top); kit.material = 'gravel'; kit.quad(v3(I[0], top, I[1]), v3(I[2], top, I[1]), v3(I[2], top, I[3]), v3(I[0], top, I[3]), v3(0, 1, 0));
-      const z = (I[1] + I[3]) / 2; kit.material = 'stone'; turned(kit, 0, z, [[4.2, top], [4.2, top + 0.7]], 8, Math.PI / 8); kit.material = 'glass'; turned(kit, 0, z, [[4.1, top + 0.7], [0, top + 2]], 8, Math.PI / 8);
+      kit.material = 'tile'; rim(kit, O, I, y, top); kit.material = library ? 'iron' : 'gravel'; kit.quad(v3(I[0], top, I[1]), v3(I[2], top, I[1]), v3(I[2], top, I[3]), v3(I[0], top, I[3]), v3(0, 1, 0));
+      if (library) libraryRoof(kit, detail);
+      else {
+        const z = (I[1] + I[3]) / 2; kit.material = 'stone'; turned(kit, 0, z, [[4.2, top], [4.2, top + 0.7]], 8, Math.PI / 8); kit.material = 'glass'; turned(kit, 0, z, [[4.1, top + 0.7], [0, top + 2]], 8, Math.PI / 8);
+      }
     }
   }
   if (d <= fd) return;
   // the ranges behind
   const back: Box = [-w / 2 + 1.2, -d, w / 2 - 1.2, -fd], deep = Math.min(15, Math.max(9, w * 0.2)), rows = grid(low);
   if (w > 40 && d - fd > 34) {
-    const court: Box = [back[0] + deep, back[1] + deep, back[2] - deep, back[3] - 6];
+    const court: Box = surveyed ? [-29.7,-71.5,30.6,-25.1] : [back[0] + deep, back[1] + deep, back[2] - deep, back[3] - 6];
     ring(kit, { box: back, court, eaves: low, rise: tiles ? 2.2 : 0.01, skin: BACK, step: 3.4, lite: true, rows, hide: 'f', paving: 'concrete', cellar: true }, ground, detail);
+    if (surveyed) physicsRoof(kit,detail);
   } else wing(kit, { box: back, eaves: low, rise: tiles ? 2.2 : 0, roof: tiles ? 'hip' : 'flat', parapet: 0.6, skin: BACK, step: 3.4, lite: true, rows, hide: 'f' }, ground, detail);
 };
 

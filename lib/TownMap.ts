@@ -10,16 +10,15 @@ import type { Monument, Town as TownData } from './town/city.ts';
 import { gardenLevel } from './town/monuments/gardenPlan.ts';
 import { Solids } from './town/solids.ts';
 import { Crew } from './town/crew.ts';
-import { groundOn, reliefOf, type LandTile } from './town/relief.ts';
-import type { Town } from './town/Town.ts';
+import { groundOn, reliefOf, type LandTile, type Relief } from './town/relief.ts';
+import { GRID } from './maps/format.ts';
+import type { TownView as Town } from './town/TownView.ts';
 import { unpack } from './town/unpack.ts';
 import type { deckOf } from './town/ways.ts';
 
 // The land with its town on it: the houses, walls and streets of one year (public/<snapshot>/town.json.gz) come up once the land is there,
 // for they stand on it.
 
-/** ground cells along a side of a tile: the streets lie on them, and the engine's own 29 m cut through a steep hill */
-const GRID = { low: 96, medium: 128, high: 192 } as const;
 /** ms a frame for what of the town is still to go to the graphics card (or to be made, where there are no workers): while nothing is shown yet, while the eye rests, while it moves */
 const LOADING = 24, RESTING = 5, MOVING = 2;
 /** … and while another year is on the page and this one is made ready beside it */
@@ -56,6 +55,7 @@ export class TownMap extends PlaceMap {
   private Town: typeof Town | null = null;
   /** who builds it */
   private crew: Crew | null = null;
+  private savedGround: Relief | null = null;
   private deckOf: typeof deckOf | null = null;
   /** the roadways of the bridges, for whoever goes over them */
   private decks: ((x: number, z: number) => number | null)[] = [];
@@ -105,21 +105,28 @@ export class TownMap extends PlaceMap {
         const packed = new Uint8Array(await response.arrayBuffer());
         if (this.over) throw new Error('town: not wanted any more');
         // (the workers start and read it while the land still comes in)
-        if (!this.over) this.crew = new Crew(packed);
+        if (this.reader) {
+          const [data, ground] = await Promise.all([unpack(packed), this.reader.ground]);
+          this.savedGround = ground;
+          if (!this.over && !ground) this.crew = new Crew(packed);
+          return data;
+        }
+        this.crew = new Crew(packed);
         return unpack(packed);
       };
-      const [data, drawn, ways] = await Promise.all([file(), import('./town/Town.ts'), import('./town/ways.ts')]);
+      const drawing = this.reader ? import('./town/TownView.ts').then(m => m.TownView) : import('./town/Town.ts').then(m => m.Town);
+      const [data, drawn, ways] = await Promise.all([file(), drawing, import('./town/ways.ts')]);
       if (this.over) return;
       const middle = (m: (typeof data.monuments)[number]) => { const a = m.turn * Math.PI / 180, back = m.size[1] / 2; return toLngLat(m.at[0] - Math.sin(a) * back, m.at[1] + Math.cos(a) * back); };
       this.signs = data.monuments.filter((m) => m.sign != null).map((m) => ({ id: m.id, trust: m.trust, source: m.source, site: m.site, at: middle(m), top: m.floor + m.sign! }));
       this.volumes = data.monuments.map((m) => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: middle(m), base: m.floor, top: m.floor + Math.max(LEAST, m.size[2]), wide: Math.max(m.size[0], m.size[1]), front: m.turn }));
-      this.Town = drawn.Town;
+      this.Town = drawn;
       this.deckOf = ways.deckOf;
       this.data = data;
       this.ages = aged(data) ? countAges(data) : null;
       this.solids = new Solids(data);
       this.triggerRepaint();
-      const chart = await (this.crew?.yards() ?? Promise.reject(new Error('no workers'))).catch(async () => (await import('./town/yards.ts')).yardsOf(data)).catch((why) => { console.warn('[town] its yards:', why); return null; });
+      const chart = (await this.reader?.chart) ?? await (this.crew?.yards() ?? Promise.reject(new Error('no workers'))).catch(async () => (await import('./town/yards.ts')).yardsOf(data)).catch((why) => { console.warn('[town] its yards:', why); return null; });
       if (this.over) return;
       if (chart) this.yards.lay(chart, data.year);
       this.charted = true;
@@ -200,10 +207,14 @@ export class TownMap extends PlaceMap {
     const land = super.placeShare(), inside = this as unknown as Inside;
     if (!this.wantsTown || this.over) return land;
     if (this.townError) return Math.min(land, 0.99);
-    if (this.data && this.Town && !this.town && (this.charted || !this.quiet) && this.world.loadShare(NEAR_AT, NEAR_REACH, 0, () => false) >= 1) {
-      const relief = reliefOf((this.world as unknown as { tiles: Map<string, LandTile> }).tiles.values(), this.world.options.grid);
+    if (this.data && this.Town && !this.town && (this.savedGround ||
+        (this.charted || !this.quiet) && this.world.loadShare(NEAR_AT, NEAR_REACH, 0, () => false) >= 1)) {
+      const relief = this.savedGround ?? reliefOf((this.world as unknown as { tiles: Map<string, LandTile> }).tiles.values(), this.world.options.grid);
       const heights = relief ? groundOn(relief) : (x: number, z: number) => { const at = toLngLat(x, z); return this.world.drawnGroundAt(at[0], at[1]) ?? 0; };
-      this.town = new this.Town(this.data, inside.uniforms, heights, { solids: this.solids, level: this.level, crew: this.crew, relief, prepare: (it) => this.prepareObject(it), upload: (meshes) => this.uploadMeshes(meshes), wake: () => this.triggerRepaint() });
+      this.town = new this.Town(this.data, inside.uniforms, heights, { solids: this.solids, level: this.level, crew: this.crew, relief,
+        reader: this.savedGround ? this.reader : undefined,
+        failed: error => { this.townError = error; this.triggerRepaint(); },
+        prepare: (it) => this.prepareObject(it), upload: (meshes) => this.uploadMeshes(meshes), wake: () => this.triggerRepaint() });
       const { streets, year } = this.data;
       // (and the terraces of the Botanical Garden, which bring their own ground: the land lies metres under them)
       this.decks = [...streets.filter((s) => s.kind === 'bridge').map((s) => this.deckOf!(s, heights, streets)), (x, z) => gardenLevel(x, z, year)];
@@ -213,8 +224,8 @@ export class TownMap extends PlaceMap {
       if (relief) void this.plants.hideBehind(relief, this.data.houses);
     }
     const now = performance.now();
-    if (this.town && !this.town.ready && now - this.last > 4) {
-      this.town.step(this.quiet ? BESIDE : LOADING);
+    if (this.town && (!this.town.ready || this.savedGround && this.town.due) && now - this.last > 4) {
+      this.town.step(this.quiet ? (this.savedGround ? 8 : BESIDE) : LOADING);
       this.last = performance.now();
       if (this.town.ready) inside.shadowTouched();
       this.triggerRepaint();

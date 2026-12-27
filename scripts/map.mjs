@@ -87,7 +87,7 @@ function latePlan(m) {
 function drawTown(file, year) {
   if (!existsSync(file)) return { map: '', names: '', any: false };
   const town = JSON.parse(gunzipSync(readFileSync(file)).toString()), taken = [];
-  const ways = town.streets.map((s) => s.kind === 'square' ? `<path d="${path(s.line, true)}" fill="#f3e9d0"/>` : `<path d="${path(s.line)}" fill="none" stroke="${s.kind === 'bridge' ? '#7d6a50' : '#f3e9d0'}" stroke-width="${Math.max(1.6, s.width / SCALE).toFixed(1)}" stroke-linejoin="round" stroke-linecap="${s.kind === 'bridge' ? 'butt' : 'round'}"/>`).join('');
+  const ways = town.streets.slice().sort((a,b) => Number(a.id.startsWith('metrobus-')) - Number(b.id.startsWith('metrobus-'))).map((s) => s.kind === 'square' ? `<path d="${path(s.line, true)}" fill="#f3e9d0"/>` : `<path d="${path(s.line)}" fill="none" stroke="${s.id.startsWith('metrobus-') ? '#b65341' : s.kind === 'bridge' ? '#7d6a50' : '#f3e9d0'}" stroke-width="${Math.max(1.6, s.width / SCALE).toFixed(1)}" stroke-linejoin="round" stroke-linecap="${s.kind === 'bridge' ? 'butt' : 'round'}"/>`).join('');
   const houses = town.houses.map((h) => {
     const outline = path(h.outline ?? block(h), true);
     if (!h.courts) return `<path d="${outline}"/>`;
@@ -96,6 +96,7 @@ function drawTown(file, year) {
   const walls = town.walls.filter((w) => w.kind !== 'garden').map((w) => `<path d="${path(w.line, w.closed)}" stroke-width="${w.kind === 'aqueduct' ? 1.6 : (6 / SCALE).toFixed(1)}"${w.kind === 'aqueduct' ? ' stroke-dasharray="7 4"' : ''}/>`
     + w.towers.map((t) => { const [x, y] = spot(t.at), r = Math.max(2.5, t.size / SCALE / 2); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#5a4632"/>`; }).join('')).join('');
   const large = town.monuments.map((m) => {
+    if (m.kind === 'sereiaPitch') return `<path d="${path(m.outline, true)}" fill="#809768" stroke="#fcf5df"/>`;
     if (year === 650 && m.kind in LATE) return latePlan(m);
     const base = year === 650 && m.id === 'forum-platform' ? ' fill="#d2ad86"' : '';
     return `<path d="${path(block({ ...m, w: m.size[0], d: m.size[1] }), true)}"${base}/>`;

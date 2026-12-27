@@ -131,16 +131,20 @@ export function yardsOf(town: Town, most = MOST): Yards {
 
   // ---- the ways: how far to their edge, less than 0 on them ----
   const way = new Float32Array(n).fill(9), stones = new Uint8Array(n);
+  const within = (line: readonly P[], see: (k: number, off: number) => void) => {
+    const xs = line.map((p) => p[0]), zs = line.map((p) => p[1]), rim = new Map<number, number>();
+    along(line, true, 7, (k, off) => { rim.set(k, Math.min(off, rim.get(k) ?? 9)); });
+    over(Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), 0, (k, x, z) => { if (inside(x, z, line)) rim.set(k, -(rim.get(k) ?? 7)); });
+    for (const [k, off] of rim) see(k, off);
+  };
   for (const s of ways) {
     const { way: of, middle, worn = 0 } = pavingOf(s, year), half = s.width / 2, gravel = of !== 'earth';
     const take = (k: number, off: number, mid: number) => { if (off < way[k]) { way[k] = off; if (off < 0) stones[k] = gravel || middle === 'gravel' && mid < worn ? 1 : 0; } };
     if (s.kind !== 'square') { along(s.line, false, half + 7, (k, off) => take(k, off - half, off / half)); continue; }
-    if (s.line.length < 3) continue;
-    const xs = s.line.map((p) => p[0]), zs = s.line.map((p) => p[1]), rim = new Map<number, number>();
-    along(s.line, true, 7, (k, off) => { rim.set(k, Math.min(off, rim.get(k) ?? 9)); });
-    over(Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), 0, (k, x, z) => { if (inside(x, z, s.line)) rim.set(k, -(rim.get(k) ?? 7)); });
-    for (const [k, off] of rim) take(k, off, 1);
+    if (s.line.length >= 3) within(s.line, (k, off) => take(k, off, 1));
   }
+  // (and what a building has paved round itself: nothing grows through its own steps, drives and courts)
+  for (const m of monuments) { const ring = pavedOf(m); if (ring.length > 2) within(ring, (k, off) => { if (off < way[k]) { way[k] = off; if (off < 0) stones[k] = 1; } }); }
 
   // ---- put together ----
   const looks = lots.map(({ turn }) => ({ s: Math.sin(turn * Math.PI / 180), c: Math.cos(turn * Math.PI / 180) }));
@@ -223,6 +227,12 @@ export function yardsOf(town: Town, most = MOST): Yards {
   const thin = Math.ceil(14 / cell);
   for (let j = 0; j < high; j++) for (let i = 0; i < wide; i++) { const d = Math.min(i, j, wide - 1 - i, high - 1 - j); if (d < thin) data[(j * wide + i) * 4] *= d / thin; else if (i === thin && wide > 2 * thin) i = wide - 1 - thin; }
   return { x0, z0, cell, wide, high, data };
+}
+/** The ground a building draws and paves itself, m from the forum: its `look.paved`, "x,z x,z …" in its own metres, x to the right as one looks at its front, z out from it. */
+export function pavedOf({ at, turn, look }: Pick<Town['monuments'][number], 'at' | 'turn' | 'look'>): P[] {
+  if (typeof look?.paved !== 'string') return [];
+  const a = turn * Math.PI / 180, s = Math.sin(a), c = Math.cos(a);
+  return look.paved.trim().split(/\s+/).map((p) => { const [x, z] = p.split(',').map(Number); return [at[0] - x * c + z * s, at[1] - x * s - z * c]; });
 }
 /** No garden smaller than this is worth a fence, m² */
 const SCRAP = 45;

@@ -22,6 +22,15 @@ test('on a slope one door has steps, the others are windows; the steps keep to t
   }
 });
 
+// (the owner, 27.12.2026: what a photograph shows goes before a rule; the rule is only for what nobody knows)
+test('doors known from a photograph stay doors on a slope, and go down to the pavement where it shows them so', () => {
+  const land = [0.1, -1.1, -0.7, 0.4], front = { ground: 'dddd', rows: ['wwww'], from: 1900, whole: true as const }, count = (h: House) => doorways(new MeshKit(), h, 1934).filter((d) => d.steps);
+  assert.ok(count(house({ land })).length < 4, 'nothing is known of it: the rule stands');
+  assert.equal(count(house({ land, front })).length, 4);
+  const down = count(house({ land, front: { ...front, pavementDoors: true } })); assert.equal(down.length, 4);
+  for (const d of down) assert.ok(Math.abs(d.steps!.rest) < 0.1, `a step of ${d.steps!.rest} m before a door without steps`);
+});
+
 const ROOT = process.env.TOWNS ?? new URL('../public', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 const off = (x: number, z: number, a: P, b: P) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); };
 for (const { id, year } of YEARS) {

@@ -99,12 +99,30 @@ const LEAVES = { old: ['door', 'doorGreen', 'timber', 'door', 'oxblood'], mid: [
 const BOARDS = { old: ['timber', 'dark', 'doorGreen'], mid: ['dark', 'oxblood', 'doorGreen', 'white', 'dark', 'timberDark'], now: ['white', 'dark', 'red', 'concrete', 'white', 'iron'] };
 
 const ageOf = (year: number) => year < 1890 ? 'old' : year < 1960 ? 'mid' : 'now';
+/** The walkable part of one glazed opening may be offset from its centre. */
+export function leafCentre(o: Hole) {
+  const limits=o.shopfront?.doorSpan;
+  return o.u+(limits ? (limits[0]+limits[1]-1)*o.half : 0);
+}
+
 /** A surveyed ground floor, with empty intervals kept in the rhythm. The same
  * centres set the height of the doorway in plots.mjs and its position here. */
-export function entryAt(front: HouseFront | undefined, year: number, length: number) {
-  if (!front?.ground || year < (front.from ?? SINCE)) return;
+export function entryAt(front: HouseFront | undefined, year: number, length: number, jamb=0) {
+  if (!front || year < (front.from ?? SINCE)) return;
+  if (!front.ground && front.partialGround) {
+    const {span:[a,b],ground}=front.partialGround;
+    const bay=groundRow({...front,ground},(b-a)*length,jamb).find(o=>o.pane==='door');
+    if (bay && a>=0 && a<b && b<=1) return (a+b-1)*length/2+leafCentre(bay);
+  }
+  if (!front.ground) return;
   const k = front.ground.search(/[dg]/);
-  if (k >= 0) return ((k + 0.5) / front.ground.length - 0.5) * (length - 0.4);
+  if (k < 0) return;
+  if (front.from===2026 && (front.groundWeights || front.shopfronts)) {
+    // Match the pedestrian entrance even if a vehicle gate precedes it.
+    const bay=groundRow(front,length,jamb).find(o=>o.pedestrian);
+    if (bay) return leafCentre(bay);
+  }
+  return ((k + 0.5) / front.ground.length - 0.5) * (length - 0.4);
 }
 
 function groundRow(f: HouseFront, length: number, wide: number): Hole[] {
@@ -120,8 +138,8 @@ function groundRow(f: HouseFront, length: number, wide: number): Hole[] {
     if (item === '-') continue;
     if (item === 'X' || item === 'y') {
       const half = Math.min(f.entryHalf ?? 1.3, 1.3, step / 2 - wide - .05);
-      const rise = f.entryHeads?.[k] === 'a' ? Math.min(.32, half * .42) : 0;
-      if (half >= .23) holes.push({ u, half, pane: 'shutter', colour: f.infill ?? 'brick', blind: true, y0: item === 'y' ? .85 : .05, y1: 2.26 - rise, rise });
+      const rise = f.entryHeads?.[k] === 'o' ? Math.min(half,1.1) : f.entryHeads?.[k] === 'a' ? Math.min(.32, half * .42) : 0;
+      if (half >= .23) holes.push({ u, half, pane: 'shutter', colour: f.infill ?? 'brick', blind: true, y0: item === 'y' ? .85 : .05, y1: (f.entryHeights?.[k+1] ?? 2.26) - rise, rise });
       continue;
     }
     if (item === 'x') {
@@ -129,23 +147,58 @@ function groundRow(f: HouseFront, length: number, wide: number): Hole[] {
       if (half >= .35) holes.push({ u, half, pane: 'shutter', colour: 'brick', y0: .94, y1: 1.28, rise: Math.min(.72,half) });
       continue;
     }
-    if (item === 'v' || item === 'h') {
+    if (item === 'v' || item === 'h' || item === 'V') {
       const half = Math.min(0.65, step / 2 - wide - 0.08);
-      if (half >= 0.2) holes.push({ u, half, pane: item === 'h' ? 'plain' : 'lattice', y0: 1.26, y1: 1.84, colour: f.shop ?? 'iron' });
+      if (half >= 0.2) holes.push({ u, half, pane: item === 'h' ? 'plain' : 'lattice', y0: item === 'V' ? 2.45 : 1.26, y1: item === 'V' ? 3.52 : 1.84, colour: f.shop ?? 'iron' });
       continue;
     }
-    const half = Math.min(f.entryHalf ?? Infinity, step / 2 - wide - 0.05, (item === 'w' && !f.highEntry) || item === 'd' ? 0.56 : item === 'g' ? 1.65 : 2.4);
+    if (item === 'A' || item === 'P') {
+      const half = Math.min((f.entryWidths?.[k+1] ?? Infinity)/2, step / 2 - wide - .07, f.entryHalf ?? 2.45);
+      const rise = f.entryHeads?.[k] === 'o' ? half : f.entryHeads?.[k] === 'a' ? Math.min(.72,half*.38) : 0;
+      if (half >= .5) holes.push({ u, half, rise, y0:0, y1:(f.entryHeights?.[k+1] ?? (item === 'P' ? 2.72 : 5.12)) - rise,
+        pane:item === 'P' ? 'dark' : 'door', colour:f.entryColours?.[k+1] ?? f.shop ?? 'iron',
+        ...(item === 'P' ? { recess:2.4 } : { transom:true }) });
+      continue;
+    }
+    const fanlight = item === 'd' && (f.entryHeads?.[k] === 'f' || f.entryHeads?.[k] === 'F');
+    const clipped = item === 'd' && f.entryHeads?.[k] === 'c';
+    const shopfront = f.shopfronts?.[k+1];
+    const double = item==='d' && !shopfront?.leaf && (f.pairedDoors?.includes(k+1) || shopfront?.sidelight || shopfront?.transom);
+    const half = Math.min((f.entryWidths?.[k+1] ?? Infinity)/2, item==='w' ? f.windowHalf ?? Infinity : Infinity, f.entryHalf ?? Infinity, step / 2 - wide - 0.05, shopfront?.doorSpan && f.entryWidths?.[k+1] ? Infinity : shopfront?.leaf || shopfront?.openBay || shopfront?.latticeLight ? 2.4 : fanlight || clipped ? .78 : double ? 1.15 : (item === 'w' && !f.highEntry) || item === 'd' ? 0.56 : item === 'g' ? 1.65 : item === 'G' ? Infinity : 2.4);
     if (half < 0.23) continue;
-    const pane = item === 's' ? 'shop' : item === 'p' ? 'plain' : item === 'w' ? f.pane ?? 'sash' : 'door';
+    const pane = item === 's' ? 'shop' : item === 'p' ? 'plain' : item === 'w' || item === 'i' ? f.pane ?? 'sash' : 'door';
     const high = f.highEntry;
     const head = f.entryHeads?.[k];
-    const rise = head === 'o' ? Math.min(1.1, half) : (head ? head === 'a' : f.arches) ? Math.min(high ? 1.15 : 0.32, half * 0.42) : 0;
+    const rise = head === 'o' ? Math.min(1.1, half) : (head ? head === 'a' : f.arches) ? Math.min(f.paired && f.rise != null ? f.rise : high ? 1.15 : 0.32, half * 0.42) : 0;
     const depth = f.shopRecess?.[k];
-    holes.push({ u, half, pane, rise, ...(pane === 'shop' && depth && depth > 0 ? { recess: Math.min(depth,2.4) } : {}),
-      y0: item === 'p' ? 0.65 : item === 'w' ? 0.85 : 0, y1: (high ? item === 'w' ? 4.3 : 5.2 : pane === 'shop' ? 2.65 : 2.35) - rise,
-      colour: f.entryColours?.[k+1] ?? f.shop ?? (pane === 'shop' ? 'iron' : 'door'), sill: item === 'w', blind: item === 'g' });
+    holes.push({ u, half, pane, rise, ...((pane==='shop' || (pane==='door' && shopfront)) && depth && depth > 0 ? { recess: Math.min(depth,2.4) } : {}),
+      ...(f.from===2026 && (pane==='door' || pane==='shop') ? {surveyedEntry:true, pedestrian:item==='d' || item==='g'} : {}),
+      ...(shopfront ? {shopfront, ...(shopfront.leaf && shopfront.leaf!=='panelPair' ? {glazed:true} : {})} : {}),
+      y0: item === 'i' ? .48 : item === 'p' ? 0.65 : item === 'w' ? 0.85 : 0, y1: (f.entryHeights?.[k+1] ?? (high ? item === 'w' ? 4.3 : 5.2 : fanlight || clipped ? 2.73 : pane === 'shop' ? 2.65 : 2.35)) - rise,
+      ...(f.awnings?.[k+1] ? {awning:f.awnings[k+1]} : {}),
+      ...(f.shopGrilles?.[k+1] ? {grille:f.shopGrilles[k+1]} : {}),
+      ...(item === 'G' && f.foldedGates?.includes(k+1) ? {folded:true} : {}),
+      ...(clipped ? { glazed:true, clipped:true } : fanlight ? { fanlight: true, hood: head === 'f' } : double || item === 'd' && f.glazedDoors?.includes(k+1) ? { glazed: true } : {}),
+      colour: f.entryColours?.[k+1] ?? f.shop ?? (pane === 'shop' ? 'iron' : 'door'), sill: item === 'w' || item === 'i', ...(item === 'i' ? { guard:true } : {}), blind: item === 'g' || item === 'G' });
   }
   return holes;
+}
+
+/** The same pier width and head on either side of the covered walkway.
+ * A passage only cuts an exposed corner. It never crosses a party wall. */
+function passageOf(h: House, f: HouseFront, wide: number) {
+  const shape=f.cornerPassage, ring=h.outline;
+  if (!shape || !ring || !f.ground || ring.length<3) return;
+  const left=shape.end==='left', edge=left ? ring.length-1 : 1;
+  if (f.ground.at(left?0:-1)!=='P' || !h.open?.includes(edge)) return;
+  const length=(i:number,j:number)=>Math.hypot(ring[i][0]-ring[j][0],ring[i][1]-ring[j][1]);
+  const l=length(0,1), side=length(edge,(edge+1)%ring.length);
+  const bay=groundRow(f,l,wide).at(left?0:-1);
+  if (!bay || bay.pane!=='dark' || bay.rise) return;
+  const pier=l/2+(left ? bay.u : -bay.u)-bay.half;
+  const depth=Math.min(shape.depth,side-.25);
+  if (pier<.16 || depth<pier+.7) return;
+  return {edge,left,pier,depth,width:pier+2*bay.half,head:bay.y1,steps:shape.steps??0};
 }
 
 /** The openings of a face on the main street: those of a front we know over its ground floor, and its shops. `at`: where the face stands. */
@@ -155,48 +208,83 @@ function facing(at0: P, year: number, known: Front | undefined, wide: number, do
     const f = known!, all = f.up || 'w', code = all[Math.min(i - 1, all.length - 1)];
     const row = s.first ? f.rows?.[i - 1] : undefined;
     if (row !== undefined || (code === 'r' && f.bare && f.from === 2026)) {
-      const count = row?.length ?? bays ?? 1, step = (l - 0.4) / count;
+      const count = row?.length ?? bays ?? 1, unit = (l - 0.4) / count;
+      const weights = f.upperWeights?.length === count && f.upperWeights.every(w=>w>0 && Number.isFinite(w)) ? f.upperWeights : undefined;
+      const scale = weights ? (l-.4) / weights.reduce((sum,w)=>sum+w,0) : unit;
+      const centres = [-(l-.4)/2];
+      if (weights) for (const w of weights) centres.push(centres[centres.length-1] + w*scale);
       const holes: Hole[] = [];
       for (let k = 0; k < count; k++) {
         const opening = row?.[k];
+        const step = weights ? scale*weights[k] : unit;
+        const u = weights ? centres[k]+step/2 : (k + .5 - count / 2) * step;
+        const curtain = opening === 'T' && (f.ribbonRows?.[i] ?? f.curtains)?.[k];
+        if (curtain) {
+          const [a,b] = curtain.span, half = (b-a)*l/2;
+          if (a>=0 && b<=1 && half>.2) holes.push({ u:(a+b-1)*l/2, half, pane:'bare', y0:.05, y1:2.7,
+            curtain, own:true, recess:curtain.recess ?? (curtain.post == null ? .02 : .26) });
+          continue;
+        }
+        if (opening === 'v') {
+          const half = Math.min(.38, step/2-wide-.08);
+          if (half >= .2) holes.push({u,half,pane:'lattice',y0:1.2,y1:1.68,colour:f.frame ?? 'iron'});
+          continue;
+        }
+        if (opening === 'S' || opening === 'h') {
+          const half = Math.min(step/2-wide-.08,opening === 'h' ? 1.6 : 1.2);
+          if (half>.2) holes.push({u,half,pane:opening === 'h' ? 'bare' : 'casement',
+            y0:opening === 'h' ? 1.5 : .16, y1:opening === 'h' ? 2.05 : 3.2});
+          continue;
+        }
         if (opening === '-') continue;
         if (opening === 'u') {
           // Keep the slab and the pier between two unfinished bays. No window trim.
-          const half = step / 2 - 0.13;
-          if (half >= 0.35) holes.push({ u: (k + 0.5 - count / 2) * step, half, pane: 'dark',
-            y0: 0.04, y1: 2.85, own: true, recess: Math.min(1.25, step * 0.6) });
+          const half = step / 2 - (f.retained ? wide + .10 : .13);
+          if (half >= 0.35) holes.push({ u, half, pane: 'dark',
+            y0: 0.04, y1: 2.85, ...(f.retained ? {} : { own: true, recess: Math.min(1.25, step * 0.6) }) });
           continue;
         }
         if (row && (opening === 'q' || opening === 'Q')) {
           const first = k;
           while (opening === 'q' && row[k + 1] === 'q') k++;
-          const half = (k + 1 - first) * step / 2 - wide - 0.1;
-          if (half >= 0.5) holes.push({ u: (first + k + 1 - count) * step / 2, half, pane: 'loggia', y0: 0.04, y1: 2.85, colour: f.wall });
+          const width = weights ? centres[k+1]-centres[first] : (k+1-first)*step;
+          const half = width/2 - wide - .1;
+          if (half >= 0.5) holes.push({ u: weights ? centres[first]+width/2 : (first + k + 1 - count) * step / 2, half, pane: 'loggia', y0: 0.04, y1: 2.85, colour: f.wall });
           continue;
         }
         const shared = opening === 'l', covered = opening === 'c', bow = opening === 'b', juliet = opening === 'j';
         const balcony = opening === 's' || juliet || bow || shared || covered, arch = opening === 'a', short = opening === 'n';
         const apron = opening === 'w' || opening === 'r' ? f.spandrels?.[opening] : undefined;
-        const half = Math.min(step / 2 - wide - 0.035, arch || opening === 'r' ? 1.46 : short ? 0.54 : apron ? 0.96 : row ? f.tall ? 0.84 : 0.56 : 1.1);
+        const spec=f.bayDetails?.[i+1]?.[k+1];
+        const half = Math.min(spec?.width!=null ? spec.width/2 : f.upperHalf ?? Infinity, step / 2 - wide - 0.035, spec?.width!=null ? Infinity : bow && f.from===2026 && f.bowHalf ? Math.min(f.bowHalf,1.46) : arch || opening === 'r' ? 1.46 : short ? 0.54 : apron ? 0.96 : row ? f.tall ? 0.84 : 0.56 : 1.1);
         if (half < 0.21) continue;
-        const rise = arch ? Math.min(half,1.3) : f.rowRise?.[i-1] ?? f.rise ?? 0;
+        const rise = arch ? Math.min(half,1.3) : f.headRise?.[i+1]?.[k+1] ?? f.rowRise?.[i-1] ?? f.rise ?? 0;
         const infilled = opening === 'X' || opening === 'Y';
         let rail: Hole['rail'];
         if (row && shared && row[k - 1] !== 'l') {
           let last = k;
           while (row[last + 1] === 'l') last++;
-          rail = [(k - count/2) * step + 0.08, (last + 1 - count/2) * step - 0.08];
+          rail = weights ? [centres[k]+.08,centres[last+1]-.08] : [(k - count/2) * step + 0.08, (last + 1 - count/2) * step - 0.08];
         }
-        holes.push({ u: (k + 0.5 - count / 2) * step, half, rise,
+        holes.push({ u, half, rise,
           y0: balcony || opening === 'Y' ? 0.05 : arch ? 0.34 : opening === 'r' ? 1.12 : 0.85,
-          y1: (short ? 1.94 : f.tall && i === 1 ? 3.18 : 2.3) - rise,
+          y1: (short ? 1.94 : f.upperTop ?? (f.tall && i === 1 ? 3.18 : 2.3)) - rise,
           pane: balcony ? 'casement' : opening === 't' || infilled ? 'shutter' : f.pane ?? 'sash',
+          ...(spec?.grid ? {grid:spec.grid} : f.paneGrid?.[i+1] ? {grid:f.paneGrid[i+1]} : {}),
+          ...(spec ? {bayDetail:spec} : {}),
+          ...(spec?.recess && spec.recess>0 ? {recess:Math.min(1.3,spec.recess)} : {}),
+          ...(((balcony && f.balconyLights?.includes(i+1)) || f.transomRows?.includes(i+1)) ? {balconyLight:true} : {}),
           ...(infilled ? { colour: f.infill ?? 'brick', blind: true } : {}),
           ...(opening === 't' ? { colour: f.frame ?? 'timber' } : {}),
           ...(covered ? { canopy: Math.min(1.7, step/2 - 0.08) } : {}),
+          ...(f.bayParapets && opening === 'r' && i === 1 ? { recess: .84 } : {}),
           balcony: bow ? 'bow' : (covered || opening === 's' || juliet || rail) ? f.rails ?? 'iron' : undefined, rail,
           ...(juliet ? { flush: true } : {}),
-          sill: !!row && !balcony, hood: f.hoods?.includes(i), apron });
+          ...(balcony && f.crossedRails?.includes(i) ? {crossed:true} : {}),
+          ...(opening==='s' && f.bracketRails?.includes(i+1) ? {bracketed:true} : {}),
+          ...((rail || opening==='s') && f.balconyDetail?.[i+1] ? {ironwork:f.balconyDetail[i+1]} : {}),
+          ...(f.wallUnit && f.wallUnit[0]===i+1 && f.wallUnit[1]===k+1 ? {unit:f.wallUnit[2]} : {}),
+          sill: !!row && !balcony, guard: opening === 'i', hood: f.hoods?.includes(i), apron });
       }
       return holes;
     }
@@ -213,11 +301,26 @@ function facing(at0: P, year: number, known: Front | undefined, wide: number, do
     const high = age === 'now' ? 2.8 : 2.65, rise = known?.arches ? 0.3 : 0, edge = l / 2 - 0.55 - wide - 0.06, out: Hole[] = [];
     // (in a narrow front the door goes to one side, so that there is room for a shop on the other)
     const at = l < 5.6 ? (door < 0 || (door === 0 && r(9) < 0.5) ? -edge : edge) : clamp(door, -edge, edge);
-    const run = (a: number, b: number) => {
+    const run = (a: number, b: number, count?:number) => {
       const w = b - a; if (w < 1 + 2 * wide) return;
-      const n = Math.max(1, Math.round(w / (rise ? 1.9 : 3))), half = w / n / 2 - wide - 0.05; if (half < 0.35) return;
-      for (let k = 0; k < n; k++) out.push({ u: a + (k + 0.5) * w / n, half, y0: 0, y1: high - rise, rise, pane: age === 'old' && r(10 + k) < 0.45 ? 'door' : 'shop', colour: leaf, awning: cloth, board: board && !k ? [board, a + 0.05, b - 0.05] : undefined });
+      const n = count && Number.isInteger(count) && count>0 ? count : Math.max(1, Math.round(w / (rise ? 1.9 : 3))), half = w / n / 2 - wide - 0.05; if (half < 0.35) return;
+      for (let k = 0; k < n; k++) out.push({ u: a + (k + 0.5) * w / n, half, ...(count ? {surveyedEntry:true} : {}), y0: 0, y1: high - rise, rise, pane: age === 'old' && r(10 + k) < 0.45 ? 'door' : 'shop', colour: leaf, awning: cloth, board: board && !k ? [board, a + 0.05, b - 0.05] : undefined });
     };
+    // A row of stalls can obscure all but one shop. Keep the known
+    // opening sequence together. Do not invent a second central doorway.
+    if (known?.partialGround && !known.ground) {
+      const {span:[a,b],ground}=known.partialGround;
+      const left=(a-.5)*l, right=(b-.5)*l;
+      if (a>=0 && a<b && b<=1 && right-left>1) {
+        const observed=groundRow({...known,ground},right-left,wide);
+        // A photograph may reveal the number of openings beyond the
+        // surveyed span while their sills and uses remain hidden.
+        run(-l/2+.12,left,known.partialGround.leftCount);
+        for (const o of observed) out.push({...o,u:o.u+(left+right)/2});
+        run(right,l/2-.12,known.partialGround.rightCount);
+        return out.map(o=>({...o,awning:undefined,board:undefined}));
+      }
+    }
     run(-l / 2 + 0.12, at - 0.5 - wide - 0.04); out.push({ u: at, half: 0.5, y0: 0, y1: high - rise, rise, pane: 'door', colour: age === 'now' ? 'door' : leaf }); run(at + 0.5 + wide + 0.04, l / 2 - 0.12);
     return out;
   };
@@ -233,63 +336,114 @@ export function dressed(look: Look, h: House, year: number, door: number): Look 
   const surveyed = known?.from === 2026 || !!known?.whole;
   const roof = known?.roof;
   const profile = surveyed ? known?.profile : undefined;
-  const gallery = surveyed && known?.eavesGallery ? 2.26 : 0;
-  const heights = look.floors.map((height, i) => !i ? Math.max(first, known?.highEntry ? 5.95 : known?.ground?.includes('s') ? 3.25 : 2.8)
+  const gallery = !surveyed ? 0 : known?.eavesGallery ? 2.26 : (known?.atticBays || known?.archedAttic) ? 1.55 : known?.oculusBelowGable ? 2.85 : 0;
+  const heights = look.floors.map((height, i) => !i ? Math.max(first, known?.highEntry ? 5.95 : /[Ff]/.test(known?.entryHeads ?? '') ? 3.52 : known?.ground?.includes('s') ? 3.25 : 2.8)
     : known?.doubleBase && i === 1 ? 2.45 : known?.tall && i === 1 ? 4.1 : known?.setback && i === h.floors - 1 ? 2.65 : height);
   if (profile) {
     // Measured eaves take precedence over a guess about domestic floor spacing.
     // Leave a clear lintel on each floor, even beneath a low tiled roof.
     // Narrow town houses sometimes have less than 2.45 m between floors.
     // fit() also caps each opening at the actual lintel clearance.
-    const available = profile.eaves - h.floor - gallery;
+    const ledge = known?.setback && (known.setbackLevels ?? 1) === 1 && heights.length > 1 ? profile.ledge : undefined;
+    const upper = ledge && profile.eaves-ledge.level >= 2.3 ? profile.eaves-ledge.level : 0;
+    if (upper) heights.pop();
+    const available = profile.eaves - upper - h.floor - gallery;
     const min = clamp(available / heights.length, 2.3, 2.45);
     const free = Math.max(0, available - min * heights.length);
     const extra = heights.map(v => Math.max(0.1, v - min)), sum = extra.reduce((a,b) => a+b, 0);
     for (const [i,v] of extra.entries()) heights[i] = min + free * v / sum;
+    const shares = known?.storeyWeights;
+    if (!upper && shares?.length === heights.length && shares.every(v=>Number.isFinite(v) && v>0)) {
+      const factor = available / shares.reduce((sum,v)=>sum+v,0);
+      if (shares.every(w=>factor*w>=2.3)) for (const [i,w] of shares.entries()) heights[i]=w*factor;
+    }
+    if (upper) heights.push(upper);
     heights[heights.length-1] += gallery;
-  }
+  } else if (surveyed && (known?.atticBays || known?.archedAttic || known?.oculusBelowGable) && heights.length) heights[heights.length-1] += gallery;
   return {
     ...look, wide, floors: [first, ...look.floors.slice(1)], ...(known ? { jetty: 0, posts: undefined, wall: known.wall && year >= (known.paint ?? 1900) ? known.wall : look.wall, dormer: known.dormer ?? look.dormer } : {}), ...(street ? { base: ['stoneOld', 0.5] as const, low: known?.arches || age === 'old' ? look.low : r(8) < (age === 'now' ? 0.5 : 0.35) ? 'stone' : look.low } : {}),
     ...(surveyed ? {
       // Use the same finer arch for the reveal, frame, glazing and mullions of an observed opening.
       archSegments: known.arches || known.entryHeads || known.rise || known.rowRise?.some(Boolean) || known.rows?.some(r=>r.includes('a')) || Object.values(known.sides ?? {}).some(s=>s.arches || s.entryHeads || s.rows.some(r=>r.includes('a'))) ? 12 : undefined,
-      doubleBase: known.doubleBase, roofBalustrade: known.roofBalustrade,
-      balconyBase: known.balconyBase, topProjection: known.topProjection, wallSection: known.wallSection,
-      observedGable: roof === 'gable' || !!known.shapedEnd || known.sideGable, stairScreen: known.stairScreen,
-      railFinish: known.railFinish, mansard: known.mansard,
-      shapedEnd: known.shapedEnd, eavesGallery: known.eavesGallery,
-      balconyPlants: known.balconyPlants, ...(known.plinth ? { base: [known.plinth, .48] as const } : {}),
-      entryLights: known.entryLights, roundLights: known.roundLights, boxDormers: known.boxDormers, dormerFinish: known.dormerFinish,
+      doubleBase: known.doubleBase, roofBalustrade: known.roofBalustrade, sideBase: known.sides, simpleSash: known.simpleSash,
+      balconyBase: known.balconyBase, balconyApron: known.balconyApron, raisedCoping: known.raisedCoping, scrolls: known.scrolls, topProjection: known.topProjection, wallSection: known.wallSection,
+      observedGable: roof === 'gable' || roof === 'shed' || !!known.shapedEnd || known.sideGable, stairScreen: known.stairScreen,
+      gableTrim: known.gableTrim, bracketCourses: known.bracketCourses,
+      stairGlazing: known.stairGlazing, tileMedallions: known.tileMedallions,
+      lampNiche: known.lampNiche, shopCanopies: known.shopCanopies,
+      railFinish: known.railFinish, mansard: known.mansard, cornerBalconies: known.cornerBalconies,
+      gableLights:known.gableLights, passage:passageOf(h,known,wide),
+      tileRows:known.tileRows, roofLights:known.roofLights, roofStack:known.roofStack, friezePanels:known.friezePanels,
+      wrapRails: known.wrapRails, bracedEaves: known.bracedEaves,
+      shapedEnd: known.shapedEnd, tileLip: known.tileLip, partialWindows: known.partialWindows, eavesGallery: known.eavesGallery, galleryWindows:known.galleryWindows,
+      balconyPlants: known.balconyPlants, ...(known.plinth ? { base: [known.plinth, known.plinthHeight ?? .48] as const } : {}),
+      entryLights: known.entryLights, roundLights: known.roundLights, boxDormers: known.boxDormers, dormerSpan: known.dormerSpan, dormerFinish: known.dormerFinish,
       band: known.band ?? (known.bare ? 'limeAsh' : 'stone'), frame: known.frame ?? 'white',
       cornice: known.bare ? undefined : 'stone', low: known.low, topWall: known.topWall, corners: known.corners, belts: known.belts,
-      parapet: false, grand: false, dormer: known.dormer ?? false, chimneys: 0, seam: undefined,
+      archedAttic:known.archedAttic, ceramicCrest:known.ceramicCrest, parapetTeeth:known.parapetTeeth,
+      raisedBase: known.from===2026 ? known.raisedBase : undefined, atticBays: known.atticBays, oculusBelowGable: known.oculusBelowGable, parapet: known.frontParapet ? 'front' : false,
+      grand: false, dormer: known.dormer ?? false, chimneys: 0, seam: undefined,
       floors: heights,
       flush: known.flush, piers: known.piers, terrace: known.terrace, setback: known.setback, end: known.end,
+      colonnade:known.colonnade, parapetHeight:typeof known.frontParapet==='number' ? known.frontParapet : known.parapetHeight,
+      screenOnly:typeof known.frontParapet==='number', pediment:known.pediment, roofRail:known.roofRail, glassBay:known.glassBay,
+      loggiaRails:known.loggiaRails, roofWell:known.roofWell,
+      loggiaFinish:known.loggiaFinish, facingPanels:known.facingPanels,
       slotted: known.rows?.some(r => /[qQ]/.test(r)), oculi: known.oculi, stairOculi: known.stairOculi, balustrade: known.balustrade, retained: known.retained,
       roof: roof === 'flat' ? { form: roof, pitch: 0, over: known.terrace ? 0 : 0.4, tile: 'gravel' }
-        : roof ? { form: roof, pitch: known.shallowRoof ? 0.18 : 0.42, over: 0.34, tile: 'tile', under: known.soffit ?? 'white',
-          rise: profile && !known.mansard ? Math.max(0, profile.ridge-profile.eaves) : undefined } : look.roof,
+        : roof ? { form: roof, pitch: known.shallowRoof ? 0.18 : 0.42, over: 0.34, tile: known.roofFinish ?? 'tile', under: known.soffit ?? 'white',
+          hipEdges:known.roofLights ? Object.keys(known.roofLights).map(Number) : undefined, rise: profile && !known.mansard ? Math.max(0, profile.ridge-profile.eaves) : undefined }
+        // A wall-only observation must not let an automatic pitch replace
+        // the existing measured ridge when no new roof form was specified.
+        : profile && !known.mansard && look.roof.form!=='flat'
+          ? { ...look.roof, rise:Math.max(0,profile.ridge-profile.eaves) } : look.roof,
     } : {}),
     holes(s, i, l) {
       const observed = !s.first && s.edge !== undefined ? known?.sides?.[s.edge] : undefined;
       if (known && observed) {
-        const side = { ...known, groundWeights: undefined, shopRecess: undefined, entryHeads: undefined, entryColours: undefined, ...observed };
+        const side = { ...known, bayDetails:undefined, tileRows:undefined, transomRows: undefined, headRise: undefined, bracketRails: undefined, balconyLights: undefined, wallUnit: undefined, shopfronts: undefined, paneGrid: undefined, partialGround: undefined, shopGrilles: undefined, raisedBase: undefined, groundWeights: undefined, upperWeights: undefined, upperTop: undefined, windowHalf: undefined, curtains: undefined, ribbonRows: undefined, entryWidths: undefined, entryHeights: undefined, foldedGates: undefined, awnings: undefined, shopRecess: undefined, entryHeads: undefined, entryColours: undefined, glazedDoors: undefined, pairedDoors: undefined, bayParapets: undefined, ...observed };
         // A party wall may leave only a narrow, exposed strip at the corner.
-        const [start,end] = s.free ?? [-l/2,l/2], span = end - start, offset = (start + end)/2;
+        const [start,end] = s.free ?? [-l/2,l/2];
+        const [a,b]=observed.span ?? [0,1];
+        const left=start+a*(end-start), right=start+b*(end-start), span=right-left, offset=(left+right)/2;
+        const unseen=()=>i && s.open && known.bays && l>2.6
+          ? upper(s,i,l,Math.max(1,Math.round(known.bays*l/h.w))) : look.holes(s,i,l);
+        if (observed.span && (!(a>=0 && a<b && b<=1) || !(i ? observed.rows[i-1] : observed.ground))) return unseen();
         const openings = i ? facing(h.at, year, side, wide, 0).upper({ ...s, first: true }, i, span) : groundRow(side, span, wide);
-        if (!offset) return openings;
-        return openings.map(o => ({ ...o, u: o.u + offset,
+        const placed = !offset ? openings : openings.map(o => ({ ...o, u: o.u + offset,
           rail: o.rail ? [o.rail[0]+offset, o.rail[1]+offset] as const : undefined }));
+        if (!observed.span) return placed;
+        // Only replace openings within sight of the camera. Preserve the procedural
+        // bays on the hidden stretch unless their surrounds overlap the visible one.
+        return placed.concat(unseen().filter(o=>o.u+o.half+wide<left || o.u-o.half-wide>right)).sort((p,q)=>p.u-q.u);
       }
-      if (!s.first && known?.blindSides) return [];
+      if (!s.first && (known?.blindSides || known?.blindEdges?.includes(s.edge ?? -1))) return [];
       if (!s.first && known?.end === s.face) {
         return i === h.floors - 1 ? [{ u: 0, half: 0.4, y0: 0.85, y1: 2.25, pane: 'casement' }] : [];
       }
       if (s.open && !s.first && i > 0 && l > 2.6 && known?.bays) return upper(s, i, l, Math.max(1, Math.round(known.bays * l / h.w)));
       if (!s.first || l < 2.2) return look.holes(s, i, l);
       if (i > 0) return known?.bays || known?.rows?.[i - 1] ? upper(s, i, l) : look.holes(s, i, l);
-      if (known?.ground) return groundRow(known, l, wide);
-      return street ? shops(l) : look.holes(s, i, l);
+      if (known?.ground) {
+        const row = groundRow(known, l, wide);
+        const lift = known.from === 2026 ? known.raisedBase : undefined;
+        if (!lift || lift <= 0 || lift > 1.8) return row;
+        return row.map(o => ({ ...o, y0:o.y0+lift, y1:o.y1+lift, raisedEntry:o.y0===0 }));
+      }
+      // Seeing one entrance on a residential street is no evidence for a
+      // run of shop windows. Keep the existing openings beyond that span.
+      if (known?.partialGround && h.kind!=='shop' && !street) {
+        const {span:[a,b],ground,leftCount,rightCount}=known.partialGround;
+        const left=(a-.5)*l, right=(b-.5)*l;
+        if (leftCount==null && rightCount==null && a>=0 && b<=1 && right-left>1) {
+          const observed=groundRow({...known,ground},right-left,wide)
+            .map(o=>({...o,u:o.u+(left+right)/2}));
+          const other=look.holes(s,i,l).filter(o=>
+            (o.u<left || o.u>right) && observed.every(p=>Math.abs(p.u-o.u)>p.half+o.half+2*wide));
+          return [...observed,...other].sort((a,b)=>a.u-b.u);
+        }
+      }
+      return street || known?.partialGround ? shops(l) : look.holes(s, i, l);
     },
   };
 }
@@ -304,17 +458,37 @@ export function twoFaced(look: Look, h: House, year: number, ring: readonly P[],
   // the eaves, starting at the higher pavement, without shortening the lower side.
   const primary = frontOf(h, year), reverse = primary?.reverse;
   if (primary?.blindSides) return look;
-  if (reverse) {
-    const second = (s: Side) => !s.party && (reverse.edge == null ? s.face === 'back' : s.edge === reverse.edge);
-    const wide = reverse.bare ? 0.045 : 0.12;
-    const face = facing(h.at, year, { ...reverse, at: h.at, from: 2026 }, wide, 0);
-    return { ...look, second, opposite(s) {
-      const p = s.f.at(0, 0, 0.5), offset = over(p.x, p.z) + 0.09;
+  if (reverse || Object.values(primary?.sides ?? {}).some(s=>s.floors)) {
+    const returns = new Map<number, HouseFront & { floors: number }>();
+    for (const [k,v] of Object.entries(primary?.sides ?? {})) {
+      if (v.floors && v.floors > 0) returns.set(Number(k),{ ...v, floors:v.floors });
+    }
+    const forSide = (s: Side) => s.party ? undefined : returns.get(s.edge ?? -1) ??
+      ((reverse?.edge == null ? s.face === 'back' : s.edge === reverse.edge) ? reverse : undefined);
+    return { ...look, second:s=>!!forSide(s), opposite(s) {
+      const wall = forSide(s)!;
+      const wide = wall.bare ? .045 : .12;
+      const observed = { ...wall, at: h.at, from: 2026 };
+      const face = facing(h.at, year, observed, wide, 0);
+      const base = s.edge==null ? undefined : primary?.sides?.[s.edge]?.mergeBase;
+      const merged=base && base>1 && look.floors.length-base+1===wall.floors ? base : 0;
+      const p = s.f.at(0, 0, 0.5), offset = merged ? 0 : over(p.x, p.z) + 0.09;
       const available = look.floors.reduce((a, b) => a + b, 0) - offset;
-      const floors = Array<number>(reverse.floors).fill(available / reverse.floors);
-      return { offset, look: { ...look, floors, wide, low: reverse.low, wall: reverse.wall ?? look.wall,
-        frame: reverse.frame ?? 'white', band: reverse.band ?? 'stone', land: (x, z) => over(x, z) - offset,
-        holes: (side, i, l) => i ? face.upper(reverse.rows ? { ...side, first: true } : side, i, l) : reverse.ground ? groundRow(reverse, l, wide) : face.shops(l) } };
+      const floors = Array<number>(wall.floors).fill(available / wall.floors);
+      // A landing on a flight of stairs is neither of the two street datums.
+      // Keep upper windows on their common course and seat each entry separately.
+      if ((merged || wall.alignUpper) && wall.floors<=look.floors.length) {
+        const shared=look.floors.slice(look.floors.length-wall.floors+1);
+        const first=available-shared.reduce((sum,h)=>sum+h,0);
+        if(first>=2.3) floors.splice(0,wall.floors,first,...shared);
+      }
+      return { offset, look: { ...look, floors, wide, low: wall.low, wall: wall.wall ?? look.wall,
+        paired:wall.paired, vents:wall.vents,
+        onSteps:!!merged, tileRows:wall.tileRows, passage:undefined, friezePanels:wall.friezePanels,
+        ...(wall.railFinish ? {railFinish:wall.railFinish} : {}),
+        ...(wall.belts ? {belts:wall.belts} : {}),
+        frame: wall.frame ?? 'white', band: wall.band ?? 'stone', land: (x, z) => over(x, z) - offset,
+        holes: (side, i, l) => i ? face.upper(wall.rows ? { ...side, first: true } : side, i, l) : wall.ground ? groundRow(primary?.from === 2026 && year >= 2026 ? observed : wall, l, wide) : face.shops(l) } };
     } };
   }
   if (year < CALCADA_FROM || onCalcada(h) || (h.kind !== 'house' && h.kind !== 'shop')) return look;

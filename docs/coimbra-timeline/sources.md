@@ -230,3 +230,8 @@
 
 - **Santo António dos Olivais** (церковь, лестница, шесть капелл, кладбище): SIPA IPA.00002790 и чертежи DES.00008307-08313 (1962); Portugal Pittoresco, 1879; фотография января 1884 года; Aurélio da Paz dos Reis, около 1905; Mário Novais, около 1930; Marques Abreu, 1910-1950; лазерная съёмка DGT 2024; © участники OpenStreetMap. Всё лежит в `images/` и `library/`.
 - **Какие дома круглого города стояли около 1934 года**: план Santa Clara 1932-34 годов (`data-in/plan-santa-clara-1934.json`), карта в Calmeiro 2021, рис. 13 (`data-in/plan34_round.py`, `round-plan34.json`), соседи (`data-in/teeth-1934.json`); что из этого вошло в данные и почему, по каждому дому: `data-in/join-1934.mjs`, `join-1934.json`.
+
+## Год около 1570 (27.12.2026)
+
+- **Illustris civitatis Conimbriae in Lusitania ad flumen Illundam effigies**: Йорис Хуфнагель (рисунок около 1566), Braun & Hogenberg, Civitates Orbis Terrarum, V, 1598. Лист ICGC (Картографический и геологический институт Каталонии), Public Domain Mark. В приложении: `public/views/hoefnagel-1598.webp`, обрезан по рамке. Разбор по местам и опоры: `fit/hoefnagel/READING.md`, `anchors.json`, `between.json`. Масштаба нет: говорит, что стояло, а не где.
+- **Каменоломня под дворцом**: книга города (Tombo) 1532 года и гравюра. **Сан-Домингуш у Руа-да-София**, начат после переезда: гравюра (H) и источники в строке `sao-domingos-begun`.

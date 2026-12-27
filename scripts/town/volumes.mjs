@@ -9,7 +9,7 @@ import { elevation, roofFaces } from '../../lib/town/roofPlanes.ts';
 import { drawnGround } from './ground.mjs';
 import { outlineSeed } from './plots.mjs';
 import { todayOutlines } from './seen.mjs';
-import { compoundFit, photoFit, municipalFit, registeredFit, repeatedFit, neighbourSurvey } from './compound.mjs';
+import { compoundFit, photoFit, municipalFit, registeredFit, repeatedFit, neighbourSurvey, shadowFit, silhouetteFit, multiFit } from './compound.mjs';
 
 const survey = JSON.parse(gunzipSync(readFileSync(new URL('../../data/roof-parts.json.gz', import.meta.url))));
 export const openings = survey.openings;
@@ -110,6 +110,18 @@ export function withRepeatedRoofs(town, ground, plots) {
 export function withNeighbourRoofs(town, ground, plots) {
   if (town.year !== 2026) return town;
   return applySurvey(town,ground,plots,neighbourSurvey(town.houses));
+}
+
+export function withShadowRoofs(town,ground,plots) {
+  return applySurvey(town,ground,plots,shadowFit);
+}
+
+export function withMultiRoofs(town,ground,plots) {
+  return applySurvey(town,ground,plots,multiFit);
+}
+
+export function withSilhouettes(town,ground,plots) {
+  return applySurvey(town,ground,plots,silhouetteFit);
 }
 
 function applySurvey(town, ground, plots, fit) {
