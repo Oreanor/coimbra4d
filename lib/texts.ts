@@ -54,8 +54,8 @@ export const UI = {
 export const CONTROLS: readonly { keys: Text; does: Text }[] = [
   { keys: { en: 'Click a name or a dot', pt: 'Clique num nome ou ponto', ru: 'Клик по названию или точке' }, does: { en: 'fly there', pt: 'voar até lá', ru: 'перелёт туда' } },
   { keys: { en: 'W, S or ↑, ↓', pt: 'W, S ou ↑, ↓', ru: 'W, S или ↑, ↓' }, does: { en: 'fly forward and back', pt: 'voar em frente e para trás', ru: 'лететь вперёд и назад' } },
+  { keys: { en: 'W held', pt: 'W premido', ru: 'W зажата' }, does: { en: 'the mouse steers', pt: 'o rato dirige', ru: 'мышь подруливает' } },
   { keys: { en: 'A, D or ←, →', pt: 'A, D ou ←, →', ru: 'A, D или ←, →' }, does: { en: 'turn', pt: 'virar', ru: 'поворот' } },
-  { keys: { en: 'Mouse at the edge', pt: 'Rato na borda', ru: 'Мышь у края экрана' }, does: { en: 'turn the view', pt: 'virar a vista', ru: 'поворот взгляда' } },
   { keys: { en: 'Hold left button or wheel', pt: 'Botão esquerdo ou roda premidos', ru: 'Зажать ЛКМ или колесо' }, does: { en: 'drag to look around', pt: 'arrastar para olhar em volta', ru: 'вести мышь, чтобы осмотреться на месте' } },
   { keys: { en: 'Wheel or E, Q', pt: 'Roda ou E, Q', ru: 'Колесо или E, Q' }, does: { en: 'up and down', pt: 'subir e descer', ru: 'выше и ниже' } },
   { keys: { en: 'Hold Shift', pt: 'Shift premido', ru: 'Зажать Shift' }, does: { en: 'faster', pt: 'mais depressa', ru: 'быстрее' } },

@@ -4,7 +4,7 @@
 // Ten years to choose from, each with its own land and town. The eye stays where it is when the year changes: the new one is made ready beside
 // the old, and then comes up through it as in water that was nudged (lib/passage/Passage.ts).
 // A touch on a name or a mark over a place flies there (lib/Flight.ts) and tells its story; any key of flight, the wheel or a drag takes over on the way.
-// W and S fly where it looks, A and D turn, hovering at an edge or dragging with the left or middle button looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys.
+// W and S fly where it looks, A and D turn, while W is held the mouse steers, dragging with the left or middle button looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys. A story stays until one moves on.
 //
 // Not a part of the game: only the engine's libraries are shared, and nothing in them is made for this page (lib/PlaceMap.ts).
 //
@@ -35,7 +35,7 @@ import { EPOCHS, type HouseAge } from '../lib/town/ages';
 import { FountainSound } from '../lib/town/fountainSound';
 import type { Card } from '../lib/town/cards';
 import { FreeEye, hiddenByLand, metresFrom } from '../lib/FreeEye';
-import { dragLook, edgeLook } from '../lib/mouseLook';
+import { dragLook } from '../lib/mouseLook';
 import { Flight, isThere, type Goal } from '../lib/Flight';
 import { marksOf, type CardList } from '../lib/town/markers';
 import { Passage } from '../lib/passage/Passage';
@@ -142,13 +142,12 @@ const Name = memo(function Name({ id, its, trust, lang, signs, onOpen, approxima
 
 export default function Timeline() {
   const host = useRef<HTMLDivElement>(null), eyeRef = useRef<FreeEye>(null), hourRef = useRef<number>(null);
-  const timeline = useRef<HTMLElement>(null);
   const [share, setShare] = useState(0), [failed, setFailed] = useState(false), [open, setOpen] = useState<Named | null>(null), [names, setNames] = useState<Named[]>([]);
   const [point, setPoint] = useState(0), snapshot = SNAPSHOTS[point], first = useRef(0), passage = useRef<Passage>(null);
   // the year that is on its way, and the one that did not come
   const [making, setMaking] = useState<number | null>(null), [missed, setMissed] = useState<number | null>(null);
   const lang = useLang(), town = yearText(snapshot.id, snapshot.year);
-  // the text of the years is folded away in all of them at once, and stays so, as the theme does, until it is wanted again
+  // the text of a year folds when one moves on, and opens again when another year comes
   const [folded, setFolded] = useState(false), [theme, setTheme] = useState<Theme>('light');
   const [uiHidden, setUiHidden] = useState(false), overlay = useRef<HTMLDivElement>(null);
   const [markersShown, setMarkersShown] = useState(true), markerLayer = useRef<HTMLDivElement>(null);
@@ -233,7 +232,7 @@ export default function Timeline() {
       },
       year: (year) => {
         point = year; first.current = year;
-        setPoint(year); setOpen(null); setHouse(null);
+        setPoint(year); setOpen(null); setHouse(null); setFolded(false); keep('folded', '0');
         const url = new URL(location.href);
         url.searchParams.set('year', String(SNAPSHOTS[year].year));
         history.replaceState(history.state, '', url);
@@ -265,6 +264,7 @@ export default function Timeline() {
       const it = shown.find((p) => p.id === id);
       if (!it) return;
       flyTo(it);
+      if (eye.flight) { setFolded(true); keep('folded', '1'); }
       if (!eye.flight || calm.matches) return story(it);
       ui.inert = true;
       pending = { place: it, after: performance.now() + FADE_MS };
@@ -358,11 +358,6 @@ export default function Timeline() {
       const turnBy = axis(held('KeyD', 'KeyA') + held('ArrowRight', 'ArrowLeft'));
       const forward = axis(held('KeyW', 'KeyS') + held('ArrowUp', 'ArrowDown'));
       eye.turn(turnBy, dt);
-      const { right, up } = edge;
-      if (right || up) {
-        eye.look(right * 60 * dt, up * 34 * dt);
-        if (up && forward) eye.rise(up * Math.max(14, eye.height * 0.55) * dt);
-      }
       const was = eye.at, wasAlt = eye.altitude;
       eye.fly(forward, held('KeyE', 'KeyQ'), down.has('ShiftLeft') || down.has('ShiftRight'), dt);
       eye.hold(years, was, wasAlt);
@@ -403,19 +398,18 @@ export default function Timeline() {
       years.setHour(hour);
       setHour(hour);
     };
+    const away = () => { pending = null; drop(); setOpen(null); setHouse(null); setFolded(true); keep('folded', '1'); };
     const key = (e: KeyboardEvent) => {
       if (e.type === 'keyup') { down.delete(e.code); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (KEYS.has(e.code)) { e.preventDefault(); eye.flight = null; }
+      if (KEYS.has(e.code)) { e.preventDefault(); eye.flight = null; if (!e.repeat) away(); }
       down.add(e.code);
       if (e.repeat) return;
-      if (e.code === 'KeyH') { if (ready) { leave(); setUiHidden((off) => !off); } return; }
+      if (e.code === 'KeyH') { if (ready) setUiHidden((off) => !off); return; }
       if (e.code === 'KeyK' || e.code === 'Escape') { if (ready && !ui.hidden && !ui.inert) setKeysShown((on) => !on); return; }
       const digit = /^Digit([0-9])$/.exec(e.code), { wish } = years.wishes, to = digit ? (Number(digit[1]) || 10) - 1 : e.code === 'BracketRight' ? wish + 1 : e.code === 'BracketLeft' ? wish - 1 : -1;
       if (ready && SNAPSHOTS[to]) years.ask(to);
     };
-    let edge = { right: 0, up: 0 };
-    const leave = () => { edge = { right: 0, up: 0 }; };
     let press: { id: number; x: number; y: number; at: number; dragging: boolean; overUi: boolean; mask: number } | null = null;
     const release = () => { press = null; container.style.cursor = ''; };
     const hold = (e: PointerEvent) => {
@@ -423,18 +417,18 @@ export default function Timeline() {
       const overUi = e.currentTarget === ui;
       const target = e.target as Element;
       if (overUi && (e.pointerType !== 'mouse' || e.button !== 0 || target.closest('input, select, textarea, [role="dialog"], [contenteditable]'))) return;
-      leave();
       // Keep ordinary clicks on their controls until the mouse actually moves.
       if (!overUi) container.setPointerCapture(e.pointerId);
       const middle = e.button === 1;
-      if (middle) { e.preventDefault(); eye.flight = null; container.style.cursor = 'grabbing'; }
+      if (middle) { e.preventDefault(); eye.flight = null; away(); container.style.cursor = 'grabbing'; }
       press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, dragging: middle, overUi, mask: middle ? 4 : 1 };
     };
     const turn = (e: PointerEvent) => {
       if (!press) {
-        if (e.currentTarget === ui) return;
-        if (e.buttons || e.pointerType === 'touch') return leave();
-        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), ui.hidden || ui.inert ? undefined : timeline.current?.getBoundingClientRect());
+        if (down.has('KeyW') && e.pointerType !== 'touch' && (e.movementX || e.movementY)) {
+          eye.flight = null;
+          dragLook(eye, e.movementX, e.movementY, container.clientHeight);
+        }
         return;
       }
       if (e.pointerId !== press.id) return;
@@ -450,6 +444,7 @@ export default function Timeline() {
         if (press.overUi) container.setPointerCapture(e.pointerId);
         press.dragging = true;
         eye.flight = null;
+        away();
         container.style.cursor = 'grabbing';
       }
       dragLook(eye, dx, dy, container.clientHeight);
@@ -465,8 +460,8 @@ export default function Timeline() {
       const it = years.front.pick(...at);
       if (it) show(it.id, it.site, shown.find((p) => p.id === it.id));
     };
-    const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
-    const rest = () => { down.clear(); leave(); release(); };
+    const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; away(); const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
+    const rest = () => { down.clear(); release(); };
     const hush = (e: Event) => { if ((e as MouseEvent).button === 1) e.preventDefault(); };
     window.addEventListener('keydown', later);
     window.addEventListener('keydown', key);
@@ -478,7 +473,6 @@ export default function Timeline() {
     ui.addEventListener('pointerup', lift, true);
     ui.addEventListener('pointercancel', rest, true);
     container.addEventListener('pointermove', turn);
-    container.addEventListener('pointerleave', leave);
     container.addEventListener('pointerup', lift);
     container.addEventListener('pointercancel', rest);
     container.addEventListener('lostpointercapture', release);
@@ -498,7 +492,6 @@ export default function Timeline() {
       ui.removeEventListener('pointerup', lift, true);
       ui.removeEventListener('pointercancel', rest, true);
       container.removeEventListener('pointermove', turn);
-      container.removeEventListener('pointerleave', leave);
       container.removeEventListener('pointerup', lift);
       container.removeEventListener('pointercancel', rest);
       container.removeEventListener('lostpointercapture', release);
@@ -511,7 +504,7 @@ export default function Timeline() {
       sound.current = null;
       years.remove();
     };
-  }, [asked, show]);
+  }, [asked, drop, show, setFolded]);
 
   useEffect(() => { document.title = `${say(UI.title, lang)}`; }, [lang]);
 
@@ -553,7 +546,7 @@ export default function Timeline() {
         </div>}
       </div>
       {/* the line of time: a point for every year, the one it shows filled */}
-      <nav ref={timeline} className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
+      <nav className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
         {SNAPSHOTS.map((it, i) => <button key={it.id} type="button" aria-current={i === point ? 'date' : undefined} title={say(yearText(it.id, it.year).name, lang)} onClick={(e) => { if (ready) passage.current?.ask(i); e.currentTarget.blur(); }}
           style={{ flex: 1, position: 'relative', border: 0, padding: 0, background: 'none', color: 'inherit', font: `${i === point ? 600 : 400} clamp(11px, 3vw, 14px)/1.2 Georgia, serif`, cursor: 'pointer' }}>
           <span aria-hidden="true" style={{ position: 'absolute', left: i ? 0 : '50%', right: i < SNAPSHOTS.length - 1 ? 0 : '50%', top: 6, height: 2, background: 'var(--cb-line)' }} />
