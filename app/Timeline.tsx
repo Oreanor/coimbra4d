@@ -3,8 +3,8 @@
 // Coimbra through time (docs/coimbra-timeline/plan.md): the game's own map with a land of its own, without the game.
 // Ten years to choose from, each with its own land and town. The eye stays where it is when the year changes: the new one is made ready beside
 // the old, and then comes up through it as in water that was nudged (lib/passage/Passage.ts).
-// A touch on a name or a mark over a place flies there (lib/Flight.ts) and tells its story; any key of flight, the wheel or the held wheel takes over on the way.
-// W and S fly where it looks, A and D turn, the mouse turns the view at the edges of the picture and only there, holding the wheel looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys.
+// A touch on a name or a mark over a place flies there (lib/Flight.ts) and tells its story; any key of flight, the wheel or a drag takes over on the way.
+// W and S fly where it looks, A and D turn, hovering at an edge or dragging with the left or middle button looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys.
 //
 // Not a part of the game: only the engine's libraries are shared, and nothing in them is made for this page (lib/PlaceMap.ts).
 //
@@ -36,6 +36,7 @@ import { EPOCHS, type HouseAge } from '../lib/town/ages';
 import { FountainSound } from '../lib/town/fountainSound';
 import type { Card } from '../lib/town/cards';
 import { FreeEye, hiddenByLand, metresFrom } from '../lib/FreeEye';
+import { dragLook, edgeLook } from '../lib/mouseLook';
 import { Flight, isThere, type Goal } from '../lib/Flight';
 import { marksOf, type CardList } from '../lib/town/markers';
 import { Passage } from '../lib/passage/Passage';
@@ -62,9 +63,6 @@ const THIRD = 'max(33.333% - 16px, 320px)';
 
 /** the hour it opens at: the sun on the town's side of the hill, from over the river */
 const START = 16;
-
-/** How hard the mouse turns the view, −1 … 1, for where it is across the picture (−1 … 1): not at all but in the outermost part. */
-const EDGE = 0.86, atEdge = (v: number) => Math.sign(v) * Math.max(0, (Math.abs(v) - EDGE) / (1 - EDGE)) ** 1.5;
 
 /** A name over a place: a building's, `top` over the sea, or one that stands without a town, `up` over the ground. */
 type Named = { id: string; site?: string; at: LngLat; trust: Trust; top?: number; up?: number; source: { text: string; url?: string };
@@ -122,6 +120,7 @@ const Name = memo(function Name({ id, its, trust, lang, signs, onOpen }: { id: s
 
 export default function Timeline() {
   const host = useRef<HTMLDivElement>(null), eyeRef = useRef<FreeEye>(null), hourRef = useRef<number>(null);
+  const timeline = useRef<HTMLElement>(null);
   const [share, setShare] = useState(0), [failed, setFailed] = useState(false), [open, setOpen] = useState<Named | null>(null), [names, setNames] = useState<Named[]>([]);
   const [point, setPoint] = useState(0), snapshot = SNAPSHOTS[point], first = useRef(0), passage = useRef<Passage>(null);
   // the year that is on its way, and the one that did not come
@@ -303,10 +302,10 @@ export default function Timeline() {
       if (eye.flight) { eye.glide(dt); eye.show(years, container.clientHeight); hang(now); return; }
       const turnBy = axis(held('KeyD', 'KeyA') + held('ArrowRight', 'ArrowLeft'));
       eye.turn(turnBy, dt);
-      // the mouse turns the view only at the edges of the picture, the faster the nearer; in the middle one can aim in peace, in flight too
-      if (!looking) {
-        const right = atEdge(nose.x), up = -atEdge(nose.y), flying = !!(held('KeyW', 'KeyS') || held('ArrowUp', 'ArrowDown') || Math.abs(eye.pace) > 0.4);
-        if (right || up) eye.look(right * 60 * dt, up * 34 * dt);
+      const { right, up } = edge;
+      if (right || up) {
+        const flying = held('KeyW', 'KeyS') || held('ArrowUp', 'ArrowDown') || Math.abs(eye.pace) > 0.4;
+        eye.look(right * 60 * dt, up * 34 * dt);
         if (up && flying) eye.rise(up * Math.max(14, eye.height * 0.55) * dt);
       }
       const was = eye.at, wasAlt = eye.altitude;
@@ -357,37 +356,47 @@ export default function Timeline() {
       const digit = /^Digit([0-9])$/.exec(e.code), { wish } = years.wishes, to = digit ? (Number(digit[1]) || 10) - 1 : e.code === 'BracketRight' ? wish + 1 : e.code === 'BracketLeft' ? wish - 1 : -1;
       if (ready && SNAPSHOTS[to]) years.ask(to);
     };
-    let looking = false;
-    const nose = { x: 0, y: 0 };
-    const aim = (e: PointerEvent) => {
-      const box = container.getBoundingClientRect();
-      nose.x = ((e.clientX - box.left) / box.width) * 2 - 1;
-      nose.y = ((e.clientY - box.top) / box.height) * 2 - 1;
+    let edge = { right: 0, up: 0 };
+    const leave = () => { edge = { right: 0, up: 0 }; };
+    let press: { id: number; x: number; y: number; at: number; dragging: boolean } | null = null;
+    const release = () => { press = null; container.style.cursor = ''; };
+    const hold = (e: PointerEvent) => {
+      if (!e.isPrimary || (e.button !== 0 && e.button !== 1)) return;
+      leave();
+      container.setPointerCapture(e.pointerId);
+      const middle = e.button === 1;
+      if (middle) { e.preventDefault(); eye.flight = null; container.style.cursor = 'grabbing'; }
+      press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp, dragging: middle };
     };
     const turn = (e: PointerEvent) => {
-      aim(e);
-      if (!looking && !(e.buttons & 4)) return;
-      const degrees = 60 / container.clientHeight;
-      eye.look(-e.movementX * degrees, e.movementY * degrees);
-    };
-    const leave = () => { nose.x = 0; nose.y = 0; };
-    // a touch, not a turn of the head: the building under it tells its story
-    let touch: { x: number; y: number; at: number } | null = null;
-    const hold = (e: PointerEvent) => {
-      container.setPointerCapture(e.pointerId);
-      if (e.button === 1) { e.preventDefault(); eye.flight = null; looking = true; touch = null; container.style.cursor = 'grabbing'; return; }
-      touch = e.button === 0 ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
+      if (!press) {
+        if (e.buttons || e.pointerType === 'touch') return leave();
+        edge = edgeLook(e.clientX, e.clientY, container.getBoundingClientRect(), timeline.current?.getBoundingClientRect());
+        return;
+      }
+      if (e.pointerId !== press.id) return;
+      const dx = e.clientX - press.x, dy = e.clientY - press.y;
+      if (!press.dragging) {
+        if (Math.hypot(dx, dy) <= 5) return;
+        press.dragging = true;
+        eye.flight = null;
+        container.style.cursor = 'grabbing';
+      }
+      dragLook(eye, dx, dy, container.clientHeight);
+      press.x = e.clientX; press.y = e.clientY;
     };
     const lift = (e: PointerEvent) => {
-      if (looking && (e.button === 1 || !(e.buttons & 4))) { looking = false; container.style.cursor = ''; }
-      if (!touch || Math.hypot(e.clientX - touch.x, e.clientY - touch.y) > 5 || performance.now() - touch.at > 500) return;
+      if (!press || e.pointerId !== press.id) return;
+      const click = !press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5 && e.timeStamp - press.at <= 500;
+      release();
+      if (!click) return;
       const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const, its = agesRef.current ? years.front.yearsAt(...at) : null;
       if (its) { setHouse(its); return; }
       const it = years.front.pick(...at);
       if (it) show(it.id, it.site, shown.find((p) => p.id === it.id));
     };
     const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
-    const rest = () => { down.clear(); looking = false; container.style.cursor = ''; };
+    const rest = () => { down.clear(); leave(); release(); };
     const hush = (e: Event) => { if ((e as MouseEvent).button === 1) e.preventDefault(); };
     window.addEventListener('keydown', later);
     window.addEventListener('keydown', key);
@@ -398,6 +407,7 @@ export default function Timeline() {
     container.addEventListener('pointerleave', leave);
     container.addEventListener('pointerup', lift);
     container.addEventListener('pointercancel', rest);
+    container.addEventListener('lostpointercapture', release);
     container.addEventListener('mousedown', hush);
     container.addEventListener('auxclick', hush);
     container.addEventListener('wheel', wheel, { passive: false });
@@ -413,6 +423,7 @@ export default function Timeline() {
       container.removeEventListener('pointerleave', leave);
       container.removeEventListener('pointerup', lift);
       container.removeEventListener('pointercancel', rest);
+      container.removeEventListener('lostpointercapture', release);
       container.removeEventListener('mousedown', hush);
       container.removeEventListener('auxclick', hush);
       container.removeEventListener('wheel', wheel);
@@ -452,7 +463,7 @@ export default function Timeline() {
       {counts && <button type="button" className="cb-paper cb-button" aria-pressed={!!ages} style={{ flex: 'none', alignSelf: 'flex-start', pointerEvents: 'auto' }}
         onClick={(e) => { showAges(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
       {/* the line of time: a point for every year, the one it shows filled */}
-      <nav className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
+      <nav ref={timeline} className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
         {SNAPSHOTS.map((it, i) => <button key={it.id} type="button" aria-current={i === point ? 'date' : undefined} title={say(yearText(it.id, it.year).name, lang)} onClick={(e) => { if (ready) passage.current?.ask(i); e.currentTarget.blur(); }}
           style={{ flex: 1, position: 'relative', border: 0, padding: 0, background: 'none', color: 'inherit', font: `${i === point ? 600 : 400} clamp(11px, 3vw, 14px)/1.2 Georgia, serif`, cursor: 'pointer' }}>
           <span aria-hidden="true" style={{ position: 'absolute', left: i ? 0 : '50%', right: i < SNAPSHOTS.length - 1 ? 0 : '50%', top: 6, height: 2, background: 'var(--cb-line)' }} />
