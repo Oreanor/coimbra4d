@@ -1,0 +1,1793 @@
+[
+ {
+  "key": "views",
+  "facts": [
+   {
+    "what": "In 1873 the ground between the Botanic Garden street, the aqueduct and the convent of Sant'Ana has no houses at all. It holds two plots of trees planted in a chequer, trees along the road, and a wide open road-square before the convent. The convent's plan of 1873-74 shows this. Vivian's view of 1839 shows the same place open as far as the garden gate, Sao Bento and the aqueduct.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (Haghe after Vivian, 1839), read together with our images/coimbra/1873-1874-convent-of-santa-ana-and-grounds-coimbra-304.jpg",
+    "page": "catalogue p. 12; plan, north of the convent (crop newdocs/views/views-santana-1874-plan-fountain.jpg)",
+    "years": "1873",
+    "grade": "A",
+    "ours": "public/y1873/town.json.gz has six invented 'farm' houses on this ground, with fronts at [573.3,340.2], [543.4,349.1], [508.0,315.0], [505.4,336.8], [505.6,360.1] and [617.0,338.5]. They hide the convent and the garden gate.",
+    "verdict": "ours is wrong",
+    "change": "Remove the six houses in 1873. Keep the area x 500-660, z 300-355 free of generated houses and plant the two chequered plots shown on the plan. For 1777 there is no witness either way; an empty square is the safer guess.",
+    "place": "estrada-de-santana, santa-ana"
+   },
+   {
+    "what": "The old fountain of Sant'Ana: a large urn-shaped stone body with a small door in its round base, a concave neck, a four-sided cap and a vase with an agave. It has a low basin and stone bollards round it. By the people beside it, the base is 4.5-5 m wide and the stone about 7 m high. It stands before the north terrace of the convent as a black square on the plan of 1873-74 and a hatched square of about 5 x 5 m on the plan of 1906.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (Haghe after Vivian, 1839); our coimbra-304 (1874) and portugal-1018 (1906)",
+    "page": "catalogue p. 12; crops newdocs/views/views-santana-1874-plan-fountain.jpg and views-santana-1906-plan-fountain.jpg",
+    "years": "1839 to 1906 seen, so 1873. It looks old in 1839, so 1777 is likely but not proved.",
+    "grade": "A",
+    "ours": "No fountain in monuments.json, squares.ts or yards.ts, and it is not in the evidence.md tables. Only a small later fountain on the Alameda is noted in jardim-botanico.md.",
+    "verdict": "ours lacks it",
+    "change": "Add a fountain at about [593,353], good to 2 m (the two plans give [592.2,352.5] and [593.5,353.5]). Base 4.6 m, height 7 m, low basin on the street side, bollards round it. Years: from a guess before 1777 to after 1906.",
+    "place": "new id, e.g. fonte-de-santana"
+   },
+   {
+    "what": "The whole east side of Rua de Sao Joao facing the church was a closed block of tall houses, with a second block south of the lane. The south corner house had shop doors, single balconies on the first floor, an iron balcony round the corner on the third floor and a set-back attic, 5 levels in all. North of it stood a long lower house of 5-6 bays, then a narrow one with a small triangular pediment. The storey plan of 1943 gives plots and levels for every pulled-down house.",
+    "source": "photos/coimbra-foto-estampa2.png (pen drawing of 1988 after older photographs), confirmed by our alta-46 (about 1935) and the storey plans alta/1943-number-of-storeys... and alta/1943-storeys...coloured",
+    "page": "whole picture; viewer at about [50,45] looking north",
+    "years": "1934; probably 1873 in outline",
+    "grade": "A",
+    "ours": "y1934/town.json.gz has two loose cottages on that side, [64.8,10.4] 4.5 x 3.7 m and [62.8,-3.7] 4 x 3.7 m, two floors each, on grass. Behind them are backs of houses with random floors (2-4).",
+    "verdict": "ours is wrong",
+    "change": "Use the plots and levels of the 1943 plan. Block one: [64.1,-18.7], [77.8,-21.6], [97.5,14.9], [70.9,20.9]. Block two: [72.3,26.3], [98.7,20.4], [103.7,40.3], [76.0,39.2]. House lines, levels and the conversion to our metres are in newdocs/views/rua-de-sao-joao.json. The same conversion serves the other pulled-down houses, about 130.",
+    "place": "rua-de-sao-joao-velha"
+   },
+   {
+    "what": "The street itself was about 6.4 m wide at the bishop's arch, 8.6-9 m beside the church and about 10 m at its south end. The church forecourt lay lower than the street, behind a low wall, with some six wide steps down to it.",
+    "source": "photos/coimbra-foto-estampa2.png with our alta/c1942-1960-number-of-storeys-of-the-demolished-houses-alta-7.png",
+    "page": "foreground left; plan fitted at 1.2 m on the church front",
+    "years": "1934, probably 1873",
+    "grade": "A",
+    "ours": "data/streets.json rua-de-sao-joao-velha: width 5.5 m, line [54,-43],[58,-18],[62,10],[65,31]. That is 3-4 m too far west.",
+    "verdict": "ours is wrong",
+    "change": "Line about [60.9,-22],[63,-2],[65,12],[66.5,22]; width 6.4 at the arch, 8.8 by the church, 10 at the south. Forecourt ring [37.5,10.9],[58.8,3.7],[61.2,24.3],[43.8,30.4], lower than the street, with a wall and steps.",
+    "place": "rua-de-sao-joao-velha, sao-joao"
+   },
+   {
+    "what": "Along the lower town the river was held by a sheer stone wall some 4-5 m high. Its top was level with the riverside road and with the roadway of the bridge, and houses and garden walls stood right behind it. Flights of steps led down to the water.",
+    "source": "photos/coimbra-foto-card00537-fr.jpg (postcard, about 1905-10); our gaps1-248 (Fillon, about 1860), portugal-508 (1870), portugal-576 (Biel)",
+    "page": "middle of the picture, whole width",
+    "years": "1873, 1934",
+    "grade": "A",
+    "ours": "data/walls.json quay-ameias (from 1840) and quay-park (from 1888): height 1.6 m at the water's edge. A green slope rises behind them to the road, seen in our drawings of 1873 and 1934.",
+    "verdict": "ours is wrong",
+    "change": "Raise the top of both quays to the level of the road and bridge head (about 4-5 m over the water, some 20-20.5 m over the sea by the old bridge). Fill the ground behind to that level, with no green slope, and add stairs to the water. Trust 'known' for the existence, 'restored' for the exact height.",
+    "place": "quay-ameias, quay-park"
+   },
+   {
+    "what": "The crossing of the new cathedral is a large pale SQUARE block standing clear of the roofs. It has a straight cornice with pinnacles at the corners and along the sides. A low, smooth, pale dome sits behind the cornice with a tall lantern. Five views agree: 1839 (two), 1869, about 1940, and the drawing of 1988.",
+    "source": "photos/coimbra-foto-estampa2.png; catolharsobrepassado-doc-3df1386.pdf (Legrand 1839, Haghe 1839); our world-215 (1869) and alta/c1935-1948-museum-and-se-nova-over-the-roofs-alta-90.jpg",
+    "page": "catalogue pp. 6 and 12; ESTAMPA2 upper middle; sheet newdocs/views/views-se-nova-crossing-four-views.jpg",
+    "years": "1777, 1873, 1934, 2026",
+    "grade": "A",
+    "ours": "se-nova (seNova in lib/town/monuments/modernChurches.ts): a round dome of red tile sits straight on the ridge, with no square block and no pinnacles. evidence.md also says only 'dome without a drum'.",
+    "verdict": "ours is wrong",
+    "change": "Add a square block over the crossing, about 2.4 belfries wide. Give it a cornice at about the height of the belfry cornice, 8-12 pinnacles, a low pale plastered dome and a tall lantern with a cross. Take the exact side from Elsden's plan. The colour is seen as pale on photographs only; the red in the owner's print of Haghe is hand tinting.",
+    "place": "se-nova"
+   },
+   {
+    "what": "By our year 1777 the gate tower at the town end of the bridge had a flat top and no tiled roof. The street profile of about 1775 shows a low stone block with one passage and an open balustrade on top, about 7 m high. The elevation of 1781 shows a level cornice some 8.4 m over the roadway. Legrand (1839) and Barclay still show a flat top.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (Legrand; Barclay and Ciceri); our portugal/c1772-1800-profile-portagem-to-alegria-arch-portugal-138.jpg and portugal/1781-old-bridge-elevation-and-plan-portugal-1010.jpg",
+    "page": "catalogue pp. 8 and 10; crops newdocs/views/views-portagem-c1775-gate.jpg and views-bridge-1781-tower.jpg",
+    "years": "1777",
+    "grade": "A",
+    "ours": "toll() in lib/town/ways.ts puts the top at 30.9 m (10.4 m over the deck) under a tiled roof 3.4 m higher, for every year. The tower is not drawn at all now (known fault, b.from > 11).",
+    "verdict": "ours is wrong",
+    "change": "When the tower is brought back: for 1777 a flat top at about 7-8.5 m over the roadway (some 28-29 m over the sea) with a cornice and balustrade, no tiles. Keep the tiled roof only for 1500 and 1660, where Hoefnagel is the only witness.",
+    "place": "ponte-manuelina"
+   },
+   {
+    "what": "Electric trams with rails, posts and wires ran in the Alta by April 1932: a stub terminus at Porta Ferrea, and a tram passing under Arco do Castelo. A mule-tram track crossed Praca 8 de Maio by May 1906. On Avenida Navarro, in a card posted in March 1913, a railway track in ballast with grass verges lies beside a separate tram track with bracket posts.",
+    "source": "photos/coimbra-foto-porta-ferrea.jpg, coimbra-foto-arco-do-castelo-cmc-1.jpg, coimbra-foto-praca-8-de-maio-americano-1.jpg, coimbra-foto-avenida-navarro-alegria-cmc-5.jpg, with their captions",
+    "page": "foreground of each",
+    "years": "1934",
+    "grade": "A",
+    "ours": "No rails, posts or wires anywhere: nothing in ways.ts, squares.ts or city.ts. The railway along the quay is also noted by the plans study.",
+    "verdict": "ours lacks it",
+    "change": "For 1934 lay tram rails with posts and wires on Rua Larga to Porta Ferrea, under Arco do Castelo, on Rua de Sao Joao, Praca 8 de Maio and Avenida Navarro. Lay one railway track along the avenue beside the river; its line is in newdocs/plans.md.",
+    "place": "avenida-emidio-navarro, praca-8-de-maio, porta-ferrea"
+   },
+   {
+    "what": "The house at the mouth of Rua Visconde da Luz turned its MAIN front to Praca 8 de Maio: four bays, shops below and three rows of windows with balconies, and a hipped roof with two dormers.",
+    "source": "photos/coimbra-foto-praca-8-de-maio-americano-1.jpg",
+    "page": "middle right",
+    "years": "1934 (picture not later than May 1906); probably 1873",
+    "grade": "A",
+    "ours": "House at [-292.4,-171.2], 12.8 x 18.2 m, 4 floors, turn 88.2. Size and floors are right, but its blank end wall with a few scattered holes faces the square.",
+    "verdict": "ours is wrong",
+    "change": "Give this house a front to the north as well (turn about 0, four bays, balconies on the first floor, two dormers). As a rule for houses.ts, a side wall that looks onto a square or street gets a regular front.",
+    "place": "praca-8-de-maio"
+   },
+   {
+    "what": "The belfries of Sao Joao de Almedina are capped by pale four-sided stone pyramids with a ball. The gable has concave sides rising to a flat square top with a small stepped piece, and one large round-headed window with a grid between two smaller ones. No cross is seen about 1935.",
+    "source": "photos/coimbra-foto-estampa2.png, checked on our alta-46 (about 1935)",
+    "page": "left edge",
+    "years": "1777, 1873, 1934",
+    "grade": "A",
+    "ours": "Entry sao-joao: red tiled pyramids, a curved gable with a cross and one small window, white walls. evidence.md (row on the church) says 'domes', which is also wrong.",
+    "verdict": "ours is wrong",
+    "change": "Stone-coloured pyramids with a ball; concave gable with a flat top; one large window (about a third of the gable's width) and two small ones; no cross in 1934. Correct the line in evidence.md.",
+    "place": "sao-joao"
+   },
+   {
+    "what": "At Arco do Castelo a tall plastered building adjoins the arch on the left, seen from inside looking east. It has three rows of high windows with cornices, and iron balconies on the middle row. On the right is rough rubble masonry with big bare plane trees and a kiosk with a scalloped awning. The far dome is probably the prison.",
+    "source": "photos/coimbra-foto-arco-do-castelo-cmc-1.jpg",
+    "page": "left third, right third, centre",
+    "years": "1934 (after 1911, when trams began)",
+    "grade": "A",
+    "ours": "sao-jeronimo-church [216,76.2] is still drawn in 1934 as a church with a few small windows and grass at its foot (the wrong use is known in evidence.md). No trees by the arch.",
+    "verdict": "ours is wrong",
+    "change": "For 1934 draw the south side as a hospital front with three rows of high windows over the street and iron balconies on the middle one, joined to the arch. Add 2-4 large plane trees just inside the arch.",
+    "place": "sao-jeronimo-church, castle-arch-block"
+   },
+   {
+    "what": "By the old bridge, on the downstream side, long white one-storey houses stood directly on the quay in 1870. Taller houses began only behind them.",
+    "source": "our portugal-508 (1870), read while comparing photos/coimbra-foto-card00537-fr.jpg, where low houses and a pedimented building still stand on the river front",
+    "page": "left of the bridge head",
+    "years": "1873",
+    "grade": "A",
+    "ours": "Our drawing of 1873 from the Santa Clara side has a front row of 4-5 storey houses there.",
+    "verdict": "ours is wrong",
+    "change": "In 1873 make the first row on the quay, for about 60-80 m downstream of the bridge head, one storey high (two at most) with 6-8 openings.",
+    "place": "largo-da-portagem, river front"
+   },
+   {
+    "what": "The parapet of the bridge's round place, the 'O', was built of huge blocks. By the figures beside it, it was about 1.2-1.5 m thick, enough to sit and lie on.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (W. Barclay, lithographed by Ciceri, printed by Lemercier, undated)",
+    "page": "catalogue p. 10",
+    "years": "1777, 1873",
+    "grade": "B",
+    "ours": "manueline() in lib/town/ways.ts: ring wall 0.6 m thick, 0.95 m high. The place, ramps, plain parapet and half-buried arches agree with the picture.",
+    "verdict": "ours is wrong",
+    "change": "Thicken the ring wall to about 1.2 m and keep its height. Draw it as two rows of large slabs on top.",
+    "place": "ponte-manuelina"
+   },
+   {
+    "what": "The catalogue entry coimbra-161 is this same lithograph. The sheet itself carries the names of W. Barclay, Eug. Ciceri and the printer Lemercier. It is not by George Vivian and not dated 1836-39.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf; our images/coimbra/c1836-1839-vivian-old-bridge-o-and-town-coimbra-161.jpg",
+    "page": "catalogue p. 10 and list no. 7",
+    "years": "undated; before 1852-57, when the tower was pulled down",
+    "grade": "A",
+    "ours": "images/catalogue.json coimbra-161: author Vivian, 1836-1839",
+    "verdict": "ours is wrong",
+    "change": "Author: W. Barclay (drawing), Eugene Ciceri (stone), Lemercier, Paris. Year: undated, about 1840s, not sure. Correct any card that quotes Vivian for it.",
+    "place": "ponte-manuelina"
+   },
+   {
+    "what": "The photograph of Praca 8 de Maio with the mule-tram track is not later than May 1906: the date is written on the card and it is postmarked. The Porta Ferrea card was posted in April 1932 and the Avenida Navarro card in March 1913.",
+    "source": "photos/coimbra-foto-praca-8-de-maio-americano-1.jpg; Porta-Ferrea.txt; Avenida-Navarro-Alegria-CMC-5.txt",
+    "page": "top of the card; captions",
+    "years": "1906, 1913, 1932",
+    "grade": "A",
+    "ours": "catalogue.json alta-413 is dated 1905-1925; gaps1-550 (Porta Ferrea) has no such date",
+    "verdict": "ours is wrong",
+    "change": "alta-413: year_to 1906. gaps1-550: posted April 1932, so year_to 1932.",
+    "place": "praca-8-de-maio, porta-ferrea"
+   },
+   {
+    "what": "A square lookout turret with windows on all sides and a pyramid roof stands on a house on the right-hand (west) side of Praca do Comercio, looking south to Sao Bartolomeu. Both sides are closed rows of 4-6 levels, with round-arched shop fronts near the camera on the left.",
+    "source": "photos/coimbra-foto-coimbra-portugal-baixa-antiga.jpg (about 1950, already ours as coimbra-76)",
+    "page": "upper right",
+    "years": "about 1950, probably 1934",
+    "grade": "B",
+    "ours": "No lookout turrets in houses.ts or monuments.json. The east side of our square has a gap of grass and a blank end wall. Sao Bartolomeu is hidden because it is turned backwards (known).",
+    "verdict": "ours lacks it",
+    "change": "Close the gap on the east side. Add one roof turret about 4 x 4 m on a west-side house once the plot is found. Give round-arched shop openings to the houses at the north end.",
+    "place": "praca-do-comercio"
+   },
+   {
+    "what": "The end tower and the tower by the church of Santa Clara-a-Nova have swelling four-sided roofs with a ball. Lemos draws them as full domes, but the photograph of 1869 shows bent pyramids. A long stone retaining terrace runs before the dormitory.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (Lemos), corrected by our world-208 (Laurent, 1869)",
+    "page": "catalogue p. 28",
+    "years": "1777, 1873, 1934, 2026",
+    "grade": "A",
+    "ours": "santa-clara-nova: the end tower has a plain hipped tile roof. No terrace wall is seen in our 1873 drawing.",
+    "verdict": "sources disagree",
+    "change": "Follow the photograph: a four-sided roof with a bulging curve and a stone ball on both towers, and a rough stone terrace wall in front of the dormitory. Do not build domes from Lemos.",
+    "place": "santa-clara-nova"
+   },
+   {
+    "what": "The street outside the Botanic Garden: on the garden side, rusticated piers with urns and tall iron railings on a plinth. On the other side, a tree row behind a low fence of stone posts with rails.",
+    "source": "catolharsobrepassado-doc-3df1386.pdf (J. Mariz and Pedrozo, Arquivo Pitoresco X, 1867)",
+    "page": "catalogue p. 17",
+    "years": "1873",
+    "grade": "A",
+    "ours": "botanic-railing-north and south-1..3 agree. On the other side we have bare grass, no fence, and an invented long house near the gate at [508,315].",
+    "verdict": "ours lacks it",
+    "change": "In 1873 add a low fence (stone posts about 1 m, rails) along the east side of the street from about z 370 north to z 290, with the tree row just behind it. No house there.",
+    "place": "alameda-do-jardim-botanico"
+   },
+   {
+    "what": "The front of Santa Cruz about 1905: a curved iron railing on stone posts with steps before the door. To the right of the tower is a plain two-storey plastered house with a tiled roof, two grid windows and two plain doors. Merson (1865) and Lady Jackson (1874) show the same.",
+    "source": "photos/coimbra-foto-card00534-fr.jpg; catolharsobrepassado-doc-3df1386.pdf (Merson 1865; Lady Jackson 1874)",
+    "page": "whole card; catalogue pp. 26 and 27",
+    "years": "1873, 1934 (the house until the cafe of 1923)",
+    "grade": "A",
+    "ours": "The railing, steps and posts are missing in our 1873 and 1934. In 1873 sao-joao-santa-cruz shows a gable with a rose window and a pointed door. dossiers/santa-cruz.md already asks for the railing and the plain wall.",
+    "verdict": "ours is wrong",
+    "change": "No new work beyond the Santa Cruz dossier. These three pictures confirm its text for 1873 and add a date near 1905 for the railing.",
+    "place": "praca-8-de-maio, sao-joao-santa-cruz"
+   },
+   {
+    "what": "The Sao Pedro wing beside Porta Ferrea in 1932: two steep pyramid roofs with finials on its corners, two rows of framed windows over a low ground row, and stone corner strips.",
+    "source": "photos/coimbra-foto-porta-ferrea.jpg",
+    "page": "middle",
+    "years": "1934",
+    "grade": "A",
+    "ours": "university-ranges shows the same roofs, rows and proportions. Beside it the Camoes monument is still a man on a block instead of a column (known).",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "university-ranges, porta-ferrea"
+   },
+   {
+    "what": "Before 1943 the university court was a garden with clipped hedges higher than a man, a tall araucaria-like conifer and broad trees in front of the tower. After the garden was removed (postcard 159_001) it was bare.",
+    "source": "photos/coimbra-foto-coimbra-estampa.png (pen drawing of 1988 after older photographs); photos/coimbra-foto-159-001.jpg",
+    "page": "whole pictures",
+    "years": "1934",
+    "grade": "B",
+    "ours": "greens.json: court-hedge-1870-1..4 (box, 1870-1945), court-trees-1870 and the 1934 groves are there. They are described as ordinary box hedges.",
+    "verdict": "ours agrees",
+    "change": "Only check that the hedges stand about 1.8-2 m high in 1934 and that one tall conifer stands before the tower.",
+    "place": "patio-das-escolas"
+   },
+   {
+    "what": "Van der Aa's plate (1730) and the plate of 1718 repeat Hoefnagel's drawing of the 1560s, down to the walls, the three fountains and the ruin on the island. They keep the medieval towers although the town had changed.",
+    "source": "architecture/maps (Braun and Hogenberg 1598; van der Aa 1730); catolharsobrepassado-doc-3df1386.pdf",
+    "page": "whole plates; catalogue pp. 4 and 5",
+    "years": "1500, 1660",
+    "grade": "A",
+    "ours": "We hold the same plates in larger scans (makers-43, 7706 px; makers-41, 6096 px). review/walls.md already uses Hoefnagel.",
+    "verdict": "ours agrees",
+    "change": "Count all these plates as ONE witness for 1500 and 1660, and never as evidence for 1777.",
+    "place": ""
+   }
+  ],
+  "worth": "catolharsobrepassado-doc-3df1386.pdf (exhibition catalogue, 1995): good for authors, publishers and years of the prints. Its reproductions are small and tinted, and we already own most of them in far larger scans.\n- Haghe after Vivian 1839 is the best view in it. Its fountain and open square are confirmed by two later plans. Its colours are hand tinting and prove nothing.\n- Lady Jackson 1874 and Merson 1865 agree with photographs of Santa Cruz and are good for details of the front.\n- Barclay is good for the bridge and undated.\n- Legrand 1839 has the order of buildings right but no scale: use it for what stood where, not for sizes.\n- Lemos has the order right but exaggerates (domes at Santa Clara).\n- Holland and St Clair are landscapes: use them for the outline of the hill only.\n- The costume plates (pp. 19-25) say nothing about buildings.\n- Hoefnagel, the 1718 plate and van der Aa are one witness of the 1560s.\n\nPhotographs and postcards: proof (grade A) for their own year and a little either side. Three carry firm latest dates (May 1906, March 1913, April 1932). Tinted cards are no evidence for colour. old-hotel-oslo shows the 1950s, after our nine years.\n\nThe two pen drawings were made in 1988 after older photographs. They are a guide to where to look, not a witness; everything taken from ESTAMPA2 was checked on a photograph of about 1935 and on the 1943 storey plan.\n\nMeasures: positions in Rua de Sao Joao are good to 1-2 m and the fountain of Sant'Ana to about 2 m. The quay height, fountain height and parapet thickness are judged by eye against people and houses, good to about a quarter.",
+  "pictures": [
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-card00537-fr.jpg: the town and quay from the Santa Clara bank, tinted postcard no. 1052, about 1905-10; from CardCow (their watermark on it); publisher not named; no licence stated",
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-card00534-fr.jpg: front of Santa Cruz with the railing and the plain house before the cafe, postcard no. 416, about 1905; the file name suggests CardCow; no licence stated",
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-159-001.jpg: university court after the garden was removed, postcard, edition Marinho, 1940s-50s; from delcampe; no licence stated, probably still in copyright",
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-avenida-navarro-alegria-cmc-5.jpg: Avenida Navarro with the railway and tram tracks, postcard used in March 1913; publisher read only from the file name (CMC); no licence stated",
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-estampa2.png: Rua de Sao Joao with Sao Joao de Almedina and the new cathedral, pen drawing signed (Martins?) 1988, view before 1943; living or recent author, ask before showing",
+   "library/owner-2026-12-25/architecture/photos/coimbra-foto-coimbra-estampa.png: university court before 1943, pen drawing by the same hand, 1988; ask before showing",
+   "catolharsobrepassado-doc-3df1386.pdf p. 17: street outside the Botanic Garden, wood engraving by J. Mariz and Pedrozo, Arquivo Pitoresco vol. X, 1867; old enough to be out of copyright, a clean scan of the magazine is needed",
+   "catolharsobrepassado-doc-3df1386.pdf p. 26: front of the church of Santa Cruz, O. Merson, Magasin Pittoresque, 1865; out of copyright by age",
+   "catolharsobrepassado-doc-3df1386.pdf p. 29: Fonte dos Amores, Cristino and Pedrozo, Arquivo Pitoresco, 1860; out of copyright by age",
+   "catolharsobrepassado-doc-3df1386.pdf p. 30: Santo Antonio dos Olivais, J. Mariz and Pedrozo, Arquivo Pitoresco, 1868; nearly the same view as our books-81 (1895), so it adds little",
+   "Better copies of pictures we have: photos/coimbra-foto-old-hotel-oslo-coimbra.jpg (3181 px against our 960, gaps1-540) and photos/coimbra-foto-arco-do-castelo-cmc-1.jpg (640 px against 400, alta-216)"
+  ],
+  "left": "Not done:\n- The rest of the 1943 storey plan (about 130 pulled-down houses of the Alta). Only the two blocks by Rua de Sao Joao were traced. The conversion to our metres is in C:/work/coimbra/docs/coimbra-timeline/newdocs/views/rua-de-sao-joao.json and holds for that part of the sheet; check it again farther off.\n- The plot of the house with the lookout turret on Praca do Comercio was not found.\n- The small house with a round turret inside the garden by the aqueduct (Vivian 1839) was not placed.\n- The hillside houses on card00537 were not compared one by one.\n- St Clair 1815, both Holland views and the prior's house were looked at only for the outline.\n- The drawing tool I used seems not to show trees, so hedges and groves were checked by data, not by eye.\n- I did not test by eye every one of the 3425 catalogue pictures: 'new' means not found by author, title and year, then by looking at the likely ones.\n\nWorth finding:\n- A. Carneiro da Silva, Estampas Coimbras (1964), with about 300 prints of the town.\n- Barclay's album of Portugal printed by Lemercier, for the date of the bridge view.\n- The photographs behind the two pen drawings of 1988, probably in the municipal Imagoteca.\n- Clean scans of Arquivo Pitoresco 1860, 1867 and 1868, and of Magasin Pittoresque 1865.\n- A municipal paper on the fountain of Sant'Ana (when built, when moved): Calmeiro 2021 only names it.\n- A large scan of the convent plan of 1873-74 (ours is 476 px).\n\nReport: C:/work/coimbra/docs/coimbra-timeline/newdocs/views.md. Crops and data: C:/work/coimbra/docs/coimbra-timeline/newdocs/views/.",
+  "checked": {
+   "verdicts": [
+    {
+     "what": "1873: six invented farm houses on the open ground before the convent of Sant'Ana",
+     "holds": "holds",
+     "why": "I laid our 1873 houses on the convent plan of 1873-74, fitted on the convent's north front. All six stand on ground that is open or planted there. Vivian's view of 1839 shows the same ground open. They come from the quarter 'quintas' (a guess). More houses of that quarter stand farther along the road where the plan has none, for example [647.8,339.2] and [652.9,355.5].",
+     "change": "Cut the quarter 'quintas' out of this ground for 1873. The area x 500-660, z 300-355 given by the first reader misses most of the planting. The plan has THREE planted plots: [454,287][493,298][512,331][468,342]; a long wedge [470,349][519,337][509,509][495,456]; a crescent by the aqueduct [503,298][575,339][560,339][519,325]. greens.json already has trees there (botanico-east-field-1860, alameda-outer-row-1840), but the ring of the field lies some 15-25 m too far east and covers the road: move it and add no second layer. For 1777 there is no witness."
+    },
+    {
+     "what": "The old fountain of Sant'Ana, missing in ours",
+     "holds": "holds",
+     "why": "Seen on Vivian's plate, as a black square on the plan of 1873-74 and as a hatched square on the plan of 1906. My own fit gives [592.2-592.5, 352-353.3]. Nothing like it is in our data.",
+     "change": "Add it at about [593,353]. Base 4.6 m wide (4-5.5 by the figures), stone 6-7 m high, about 7 m with the vase; these sizes come from figures in a drawing, so 'restored', not 'known'. Model it from our own far larger scan of the same plate, books-1 (13246 x 9040). The place and existence are grade A for 1873; 1777 is a guess."
+    },
+    {
+     "what": "The east side of Rua de Sao Joao was a closed block of tall houses",
+     "holds": "holds",
+     "why": "Seen on the drawing of 1988 and, independently, on photographs alta-46, c1943, portugal-376 (1905) and gaps2-6. Ours has two cottages on grass. I tested the first reader's conversion of the storeys sheet over the whole sheet: standing buildings fit to 1-3 m.",
+     "change": "Build the two blocks from the storeys sheet, for 1934 and in outline for 1873. The sheet is not a plan of 1943: it is a later scholar's drawing (Rosmaninho 2006) of private houses pulled down, and its levels count attics. The south corner house had 5 levels in 1934 but 4 in 1873: an earlier photograph (gaps2-6) shows no set-back attic. The east half of block two was a public building. Move our misplaced colleges first (see missed), or the houses will overlap them."
+    },
+    {
+     "what": "Rua de Sao Joao: line, widths and the church forecourt",
+     "holds": "partly",
+     "why": "The line 3-4 m too far west and the widths 6.4 / 8.6-9 / 10 m agree with the plan. The forecourt is described wrongly. Photographs alta-46 and gaps1-6 and the measured drawing gaps1-215 show a level terrace held ABOVE the street by a retaining wall on the south, with seven or eight steps leading UP from it to the church door. The street climbs and meets the door's level at the church's east corner. The steps on the drawing of 1988 run another way than on the photographs.",
+     "change": "Take the new line and widths. Make the forecourt ring a level paved terrace about 1.4-1.8 m under the church floor (floor 90.3), with a retaining wall to the lower street on its south and south-east, and about eight wide steps parallel to the front going up to the door. Do not sink it below the street. This is the state of the 1930s; the earlier photograph shows a stone balustrade with statues or vases on its edge, so 1873 differs."
+    },
+    {
+     "what": "A sheer stone river wall along the lower town, not a low kerb with a green slope",
+     "holds": "holds",
+     "why": "Clear on Fillon (about 1860), the panorama of 1870, Laurent 1869, Biel and the postcard. Ours is 1.6 m high with grass rising behind it.",
+     "change": "Raise quay-ameias to the level of the bridge head and road, 4.5-5.5 m over the water by my measure (about 1 m either way), fill behind it and add stairs to the water. For quay-park the year is wrong as well: a sheer wall upstream of the bridge stood already in 1869-70 (see missed), so 1873 needs it too."
+    },
+    {
+     "what": "The crossing of the new cathedral is a square pale block with pinnacles and a pale dome",
+     "holds": "holds",
+     "why": "Seen on the drawing of 1988, alta-90, portugal-376 (1905, very clear), Laurent 1869, Legrand and Vivian. Ours is a round red tiled dome straight on the ridge. The line in evidence.md ('dome without a drum') misses the block too.",
+     "change": "As proposed: a square block about 2.4 belfries wide, straight cornice, pinnacles, pale plastered dome, tall lantern. Take the dome's height from the photographs: it looks low from below, but on Vivian's view from the north-east it is nearly a half-sphere, so do not flatten it. Correct evidence.md."
+    },
+    {
+     "what": "By 1777 the gate tower at the bridge had a flat top and no tiles, about 7-8.5 m high",
+     "holds": "partly",
+     "why": "The flat top without tiles is right: the profile of about 1775, the elevation of 1781, Legrand and Barclay agree. The height is wrong. On the elevation of 1781 the tower rises about 10.2 m over the roadway, by the scale from the tower to the round place (276 m). That agrees with our 10.4 m. The 6.6-7 m of the 1775 profile is drawn in perspective.",
+     "change": "For 1777 only take the tiled roof off and add a cornice and an open balustrade. Keep the top at about 30-31 m over the sea; do not lower it to 28-29. Keep the tiles for 1500 and 1660. review/walls.md already notes that the tower is missing and that its two sides are swapped."
+    },
+    {
+     "what": "Tram rails, posts and wires, and a railway track by the river, in 1934",
+     "holds": "holds",
+     "why": "Seen on all four photographs and on alta-46. I found no rails in our ways.ts, squares.ts, city.ts or yards.ts. A tram history already in our library dates the lines: Museum line past Sao Joao 1932, the loop through the Alta from 1 July 1934, double track from the aqueduct arches to the University from September 1932.",
+     "change": "Lay them for 1934 by the lines already checked in newdocs/plans.md, items 6-8. Double track from the Arcos do Jardim to the University, single on the steep museum street. The mule-tram track on Praca 8 de Maio is proved for 1906 only; for 1934 it is the electric track. Do not extend a tram along Avenida Fernao de Magalhaes: plans.md found no proof for 1934."
+    },
+    {
+     "what": "The house at the mouth of Rua Visconde da Luz turned its main front to Praca 8 de Maio",
+     "holds": "holds",
+     "why": "Seen on the card of May 1906: four bays, openings below, three rows of windows, hipped roof with two dormers. Ours at [-292.4,-171.2] has the right size and floors but shows the square a blank end with a few scattered windows.",
+     "change": "Give it a regular four-bay front to the north with two dormers. Correction: the row of balconies is on the SECOND floor (the middle of the three rows); on the first floor only one is seen, at the right. The general rule, that a wall facing a square or street gets a regular front, is sound."
+    },
+    {
+     "what": "Belfry caps, gable and windows of Sao Joao de Almedina",
+     "holds": "holds",
+     "why": "Seen on alta-46, portugal-376, gaps1-6 and the measured drawing: pale stone or mortar pyramids with a ball, a flat-topped gable, one large window between two small ones, no cross about 1935-40. Ours has red tiled pyramids, a round gable with a cross and one small window. The 'small domes' and cross in evidence.md are wrong.",
+     "change": "As proposed, with three corrections. The large window is about a quarter of the gable's width (22-27 %), not a third, and has a low flattened arch. The gable is concave above but swells out in shoulders below. The whole front is dressed stone, not white plaster."
+    },
+    {
+     "what": "Arco do Castelo: a tall hospital front joined to the arch, with trees and a kiosk",
+     "holds": "partly",
+     "why": "The building, its three visible rows of windows with cornices, the rubble wall, bare trees and the kiosk are there. But the iron balconies are on the LOWEST of the three rows, above a blank ground wall, not on the middle one. evidence.md already says the church became a hospital in the 1870s with four rows of windows and an attic with dormers.",
+     "change": "Draw the building by the street elevation for 1934 (alta/1934-rua-larga-elevations-both-sides-alta-231.png, no. 10: four rows, dormers, cornice about 16.5 m), a reconstruction of 2010 but fuller than the card. On the street side put balconies on the lowest of the upper rows, over a blank wall, joined to the arch. Two to four bare plane trees and a kiosk by the arch are well founded."
+    },
+    {
+     "what": "Long white one-storey houses on the quay by the bridge in 1870",
+     "holds": "partly",
+     "why": "They are there on the panorama of 1870 and on Laurent 1869, just downstream of the bridge, for about 45-60 m. Their walls are nearly blank: 3-5 openings are seen, not 6-8. Houses of two and three storeys begin right behind and farther on.",
+     "change": "In 1873 make the first row for about 45-60 m downstream of the bridge head one storey high, with 3-5 openings. Leave higher houses behind it and farther downstream."
+    },
+    {
+     "what": "The parapet of the bridge's round place 'O' was 1.2-1.5 m thick",
+     "holds": "partly",
+     "why": "The picture shows huge blocks on which a man sits. By the figures I read 1.5-1.8 m. It is a single romantic lithograph with figures enlarged in front, and the plan of 1781 gives no thickness that can be measured. Ours is 0.6 m.",
+     "change": "Thicken the ring to about 1.2 m as a cautious middle, height as it is, two rows of large slabs on top. Mark it 'guess' or 'restored', grade C rather than B."
+    },
+    {
+     "what": "coimbra-161 is the lithograph by Barclay, Ciceri and Lemercier, not by Vivian",
+     "holds": "holds",
+     "why": "I set the two side by side: the same stone, line for line. On our own copy the cut credits at the bottom edge can still be made out. The 1995 catalogue names the three and gives no date.",
+     "change": "Author: W. Barclay (drawing), Eugene Ciceri (stone), Lemercier, Paris. Undated; 'about 1840s' only as a guess. Drop George Vivian and the years 1836-39, also in any card."
+    },
+    {
+     "what": "Dates of three postcards",
+     "holds": "holds",
+     "why": "alta-413 and gaps1-550 are the same photographs as the owner's. The Praca 8 de Maio card carries a hand-written date and a postmark of May 1906. April 1932 and March 1913 rest on the captions.",
+     "change": "alta-413: year_to 1906. gaps1-550: year_to 1932. Beware of the reverse mistake: a posting date is only the latest limit, and card00534 reprints a negative of 1869 (see the Santa Cruz item)."
+    },
+    {
+     "what": "Praca do Comercio: a lookout turret on the west side, closed rows, arched shops",
+     "holds": "holds",
+     "why": "The turret is seen on three more pictures: gaps1-528 (about 1905), portugal-893 (1930-60) and coimbra-560 (about 1945). So it is proved for 1934. Ours has no turret, and a gap of grass on the east side.",
+     "change": "Grade A for 1934, not B. Its place: over the roof on the west side just behind and south of the former royal hospital, near our house [-324.1,35.1]; about 4 x 4 m, windows all round, pyramid roof. Close the east side. The four-level house at the right of the owner's picture is of the 1940s: in 1934 that plot had two levels (see missed)."
+    },
+    {
+     "what": "Santa Clara-a-Nova: bulging four-sided roofs with a ball, and a terrace wall",
+     "holds": "holds",
+     "why": "Laurent 1869 enlarged shows a hipped roof with a swelling curve and a ball on the end tower, and stone finials at its corners. The tower by the church has a lower, more swollen four-sided roof. Ours has a plain hip on the first and a ROUND tiled dome on the second. The rough terrace wall before the dormitory is plain on both pictures.",
+     "change": "Change both roofs, not only the end tower: replace the round dome of the gatehouse tower as well. Add the rough stone terrace wall; in 1869 a row of old openings shows in its lower part. Follow the photograph, not Lemos."
+    },
+    {
+     "what": "Street by the Botanic Garden: railing with urns on one side, trees behind a low fence on the other",
+     "holds": "partly",
+     "why": "Both sides are as described and ours has no fence. But the place is wrong. On the engraving the garden is on the left and the gate lies ahead, so the artist stands SOUTH of the gate looking north. The photograph of 1899 (portugal-804) shows the same fence running south from the gate. It is not posts with rails, but stone posts with iron railing panels between them.",
+     "change": "Set the fence along the east side from the gate southwards, z about 350 to 560, not 370 to 290. Stone posts about 1 m high with iron panels, trees just behind on ground lower than the street. This also bounds the long planted plot of the 1874 plan. No house at [508,315]."
+    },
+    {
+     "what": "The front of Santa Cruz about 1905: railing, steps, plain house beside it",
+     "holds": "partly",
+     "why": "The railing and house are there, but the date is wrong. card00534 is Laurent's photograph no. 854 of 1869 reprinted: same lamp, same cart, same monastery front that was pulled down in 1876-79. We hold it at 5505 x 7137. The engraving of 1874 is drawn from the same photograph. So these are one witness, of 1869. The house shows three rows of openings, not two storeys.",
+     "change": "Use it for 1873 only and add no '1905' date. For 1934 the railing rests on Alvao's photograph of about 1930 (portugal-351), already in dossiers/santa-cruz.md. The plain side house in 1873: two doors, two sash windows above, one more window under the eaves."
+    },
+    {
+     "what": "The Sao Pedro wing beside Porta Ferrea in 1932 agrees with ours",
+     "holds": "holds",
+     "why": "Seen: two steep pyramids with finials, two rows of framed windows over a low ground row, stone corner strips.",
+     "change": "No change to the building. The same photograph also gives for 1934 a low iron fence at its foot, young trees on lawns, and the Camoes monument as a column with a wreath and a lion on a stepped base."
+    },
+    {
+     "what": "The university court before 1943: hedges higher than a man, a tall conifer before the tower",
+     "holds": "partly",
+     "why": "'Higher than a man' comes only from the drawing of 1988, and there the hedge top lies on the horizon, that is at eye level, about 1.5 m. On the photograph of 1899 it is about 1 m. Ours comes out at 0.7 m (box 0.8 m x 0.9), so ours does not agree. The conifer is a tiered araucaria in the very middle of the garden (postcard alta-171, about 1905), not merely a tree before the tower.",
+     "change": "Hedges about 0.7 m in 1873 (newly planted), about 1.5 m in 1934; not 1.8-2 m. One tall tiered araucaria at the crossing of the paths, about [-24,183], reaching nearly to the ridge of the great hall about 1905. Whether it still stood in 1934 rests on the 1988 drawing alone."
+    },
+    {
+     "what": "The plates of 1718 and 1730 repeat Hoefnagel and are one witness",
+     "holds": "holds",
+     "why": "I set four plates side by side. Van der Aa copies the old drawing closely. The other is redrawn freely, with Santa Clara enlarged in front, but the town, walls and towers are the same.",
+     "change": "Count them as one witness for 1500 and 1660 and never for 1777, as proposed. What the freer plate changes is invention, not news."
+    }
+   ],
+   "missed": [
+    "Praca do Comercio, 1873 and 1934: the former royal hospital on the west side had only TWO levels (arched shops and one row of tall windows with small balconies). Photographs of about 1905, 1930-60 and about 1945 show it, and the thesis Dias 2020 in our library says the two upper floors were added after 1930. Ours has 4 floors at [-326.4,20.0] in 1934 and 5 floors at [-324.9,28.0] in 1873. The chapel part south of it was higher, with a blank gable. Grade A.",
+    "The river wall UPSTREAM of the bridge stood already in 1869-70 (portugal-508, world-215): a sheer pale wall from the bridge head, a long straight ramp down to the water, a second wall behind, ending in a broad slope or stair about 100-110 m upstream. Our quay-park begins only in 1888, so 1873 has none. Barclay's undated view still shows a natural bank there. Grade A for 1873.",
+    "Lost colleges of the Alta stand 5-8 m off against the storeys sheet, on which the standing buildings fit to 1-3 m. Sao Boaventura: south edge [100.6,114.5]-[121.6,109.4], ours [91.2,124.8]-[126,115.8]. Loios: south edge [127.1,106.8]-[178,95.6], ours [131.1,113.9]-[163.7,105.5]. Sao Paulo Eremita: [128.2,116.5][157.6,110.3][160.3,132.8][131.2,138.4], ours [131.8,123.5][160.2,116.1][166.1,138.7][137.8,146.2]. old-letters is about 5 m off and turned about 10 degrees. Our entries claim about a metre. Settle this before any houses of the Alta are placed.",
+    "Vivian's view over the gardens of Santa Cruz (1839; ours as books-46, 13182 px) is the best picture of the five half-round towers of the town wall under the Sao Jeronimo dormitory, with balconies on top of them. evidence.md names the towers but does not cite this picture. Our wall-east ends in 1570 and the dormitory is a plain box, so 1660, 1777 and 1873 lack them.",
+    "1873: on the quay at the foot of the Couraca, upstream of the bridge, a free-standing white three-storey house with a gable and three bays, and farther up a long low one-storey building (panorama of 1870). Compare with our loose houses there.",
+    "gaps1-110, dated 1890-1912 in our catalogue, shows the university court WITHOUT the garden and with modern houses on the hills behind. It was most likely taken after the garden was removed and before the observatory was pulled down, about 1944-50. Correct the date, or it will be used against the garden of 1934.",
+    "Santo Antonio dos Olivais, engraving of 1868 in the 1995 catalogue: entrance with three arches, chapels with pyramid roofs along the stairs, belfry on the left, scrolled gable. It is the witness nearest to 1873. The church is still absent from the town (evidence.md says so) and the engraving is not cited there.",
+    "The forecourt of Sao Joao de Almedina was remade: the earlier Marburg photograph (gaps2-6, before the tram rails) shows a stone balustrade with statues or vases on its edge, the photographs of the 1930s a plain retaining wall. So 1873 and 1934 need different forecourts.",
+    "Two photographs of 1905 (portugal/1905-paz-dos-reis-republica-rua-de-sao-joao and -2) show a low white house of five bays with a heavy cornice and doors on the street. It is probably the long low house north of the corner house in Rua de Sao Joao; the place is likely, not proved."
+   ]
+  }
+ },
+ {
+  "key": "plans",
+  "facts": [
+   {
+    "what": "The whole plot of the Penitenciaria. The best plan is Goes 1898, already in our library; I laid it on today's cross by the four ends of its arms (errors 0.6-1.4 m; the crossing Alexandre Herculano x Venancio Rodrigues, not used in the fit, falls 6 m off). The plans of 1908 and 1929 show the same outer contour, roughly drawn (up to 15 m out).",
+    "source": "docs/coimbra-timeline/images/gaps1/1898-goes-penitentiary-general-plan-gaps1-331.jpg, checked on mapa-large-old-map-of-coimbra-city-1908.jpg and mapa-portugal-coimbra-1929-vintage-map.jpg",
+    "page": "whole sheet; on both guide plans south-east of Praca da Republica",
+    "years": "1934 (from about 1889-1898)",
+    "grade": "A",
+    "ours": "data/monuments.json `prison` at [726.3,162.6] turn 33.6 size [86.1,149,24]: only the cross. No prison wall in data/walls.json when I looked; another session is at work on it",
+    "verdict": "ours lacks it",
+    "change": "Outer wall: (497,296)(531,259)(617,168)(661,117)(669,113)(677,111)(802,118)(812,119)(818,124)(820,132)(817,140)(781,172)(758,192)(722,265)(698,309)(653,345)(572,342)(525,313)(508,299). Inner guard wall: (605,263)(702,119)(782,172)(687,317). Cross wall (531,259)-(656,342). Garden wall (565,338)(599,286)(605,263). Office (607,309)(615,296)(649,319)(640,332). Small courts (609,286)(618,271)(631,279)(622,294) and (649,313)(659,298)(671,306)(662,321). Round exercise yards: centre (635,251) r about 15; (716,152)(731,160)(726,202)(745,172) r about 14. Long house (538,275)(543,268)(564,281)(560,289). File: newdocs/plans/prison-1898-in-our-metres.json",
+    "place": "prison"
+   },
+   {
+    "what": "The quarter of Penedo da Saudade / Sant'Ana is laid out with a net of streets in 1929 and villas on it by 1944; in 1908 there is only a walled road. Calmeiro's book (2021, pp. 166-168, 212-213), already ours, dates it: street from Santana to Penedo designed in 1903, plan approved 14.09.1907, plots sold from that year, Rua Camilo Castelo Branco after the exchange of land in 1908.",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg; 1944 Guia de Portugal plan; library/calmeiro-2021/text.txt",
+    "page": "east of the barracks on the 1929 sheet",
+    "years": "1934",
+    "grade": "A",
+    "ours": "data/streets.json has no street there in 1934 (none within 35 m of any of the five); data/quarters.json has no quarter for it",
+    "verdict": "ours lacks it",
+    "change": "Add from 1907-1910, by today's axes: Filipe Simoes w17 (712,313)(715,321)(686,396)(696,429)(736,542); Fernando de Melo w21 (875,364)(725,314)(721,305); Sousa Refoios w19 (656,345)(660,355)(692,379)(766,404)(844,434)(851,431)(862,404); Aires de Campos (800,507)(766,404)(816,266); Camilo Castelo Branco w15.5 (721,499)(521,563). In 1934 thinly built: a row north-east of Fernando de Melo from about (770,320) to (910,430), a block by (665,350), one by (680,550), the rest empty plots (house places good to 15-35 m only)",
+    "place": "penedo-da-saudade"
+   },
+   {
+    "what": "The railway runs in the open along the quay and the Avenida Navarro and on towards Lousa. The sheet of 1934 draws every rail; the plans of 1908 and 1929 and the map of 1947 in Rochette's fig. 5D show the same line.",
+    "source": "images/alta/1934-town-plan-sheet-16-river-and-park-alta-422.jpg; 1908 and 1929 guide plans; cordeiro-morphological-system-and-urban-planning-a15-cvu-14-rochette.pdf",
+    "page": "sheet 16; Rochette fig. 5D",
+    "years": "1934",
+    "grade": "A",
+    "ours": "No rails drawn anywhere: railway only in texts and in scripts/land.mjs (its bank)",
+    "verdict": "ours lacks it",
+    "change": "Line of 1934, good to about 5 m by the houses near it: (-366,202)(-337,228)(-305,254)(-261,301)(-204,349)(-140,403)(-76,458)(-13,512)(12,548)(43,582)(74,622)(103,695)(128,778)(153,854)(187,937)(222,1014)(258,1084)(302,1128)(357,1162). North of the Portagem by the map of 1947, good to 10-25 m: (-316,177)(-534,7)(-659,-161)(-781,-399)(-929,-568)",
+    "place": "avenida-emidio-navarro"
+   },
+   {
+    "what": "Slaughterhouse of 1897: a square building round a court at the north edge of the Santa Cruz quarter. Named on Calmeiro's fig. 3, drawn to shape on her fig. 4; the map of 1947 has the same building 10-25 m from it, and the 1929 plan a building with a court there.",
+    "source": "calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf; Rochette fig. 5D",
+    "page": "figs 3 and 4",
+    "years": "1934",
+    "grade": "A",
+    "ours": "Not in monuments.json; cards/list-town.json has `matadouro` at about (383,-611), some 330 m away",
+    "verdict": "ours is wrong",
+    "change": "Add from 1897: outline (607,-371)(664,-347)(648,-311)(591,-335), court (612,-360)(647,-346)(638,-326)(602,-340), place good to about 10 m; height unknown. Correct the place in list-town.json to about (627,-341)",
+    "place": "matadouro"
+   },
+   {
+    "what": "The bishop's workers' quarter (bairro operario, 1897-98, pulled down from 1955) stands just west of the slaughterhouse: one long row, two short rows and a small building between them, most likely the chapel.",
+    "source": "calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf",
+    "page": "fig. 4",
+    "years": "1934",
+    "grade": "B",
+    "ours": "Not in monuments.json; cards/list-town.json `bairro-operario` at (-43,-433), more than 550 m away though its address there is right",
+    "verdict": "ours is wrong",
+    "change": "Rows (514,-396)(584,-376)(581,-367)(511,-385); (508,-368)(531,-361)(528,-351)(505,-359); (547,-358)(570,-351)(567,-341)(544,-348); small building (537,-371)(546,-368)(542,-354)(534,-356); good to about 10 m; from 1898 to 1955. Correct the place in list-town.json",
+    "place": "bairro-operario"
+   },
+   {
+    "what": "Rua Abilio Roque (today Padre Antonio Vieira) climbs the slope under the Jesuits' college and the hospital. Shown in 1929 and lettered on the hospitals' plan of 1933; the project to open it is of 1899 (Calmeiro 2021, fig. 54).",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg; images/gaps1/1933-hospitals-general-plan-gaps1-324.jpg",
+    "page": "north slope of the hill",
+    "years": "1934",
+    "grade": "A",
+    "ours": "streets.json: nothing on that line in 1934; the nearest are travessa-do-colegio-das-artes 26 m off and largo-do-marques-de-pombal 20 m off",
+    "verdict": "ours lacks it",
+    "change": "Add from 1899: (390,-92)(363,-54)(354,-49)(345,-51)(255,-125)(194,-169)(168,-176)(90,-180)(72,-175)(31,-152)(33,-138). The 1929 plan has a row of houses on its lower side",
+    "place": "rua-abilio-roque"
+   },
+   {
+    "what": "North of the Santa Cruz quarter the plan of 1929 has three more streets: Rua 12 de Outubro (today Trindade Coelho), the lower part of R. Oriental de Montarroio (today Eca de Queiroz) with a row of villas on its north-east side, and Rua Joao de Deus.",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg",
+    "page": "north part of the Santa Cruz quarter",
+    "years": "1934",
+    "grade": "A",
+    "ours": "streets.json: none within 35 m of any of the three in 1934",
+    "verdict": "ours lacks it",
+    "change": "Add for 1934 by today's axes: Trindade Coelho w15.5 (790,-290)(734,-305)(722,-305)(596,-246)(581,-244)(566,-249)(556,-257)(538,-284)(554,-338)(567,-386); Eca de Queiroz w12 (341,-314)(360,-309)(386,-301)(511,-237); Joao de Deus w11.5 (657,-226)(710,-165)(716,-154). Years of opening not known to me",
+    "place": "bairro-de-santa-cruz"
+   },
+   {
+    "what": "Tram lines cross the whole lower town: 1908 (mule cars), 1929, and the sheet of 1934 with single rails, a loop round the monument to Aguiar and a siding into the town's yard with its car sheds. Electric from 1 January 1911; mule cars before.",
+    "source": "images/alta/1934-town-plan-sheet-16-river-and-park-alta-422.jpg; 1908 and 1929 plans; calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf; Rochette fig. 5D",
+    "page": "sheet 16; Rochette fig. 5D",
+    "years": "1934",
+    "grade": "A",
+    "ours": "No rails, wires, cars or sheds; only a sentence in lib/town/yearTexts.ts",
+    "verdict": "ours lacks it",
+    "change": "Loop of the lower town by the map of 1947 (10-25 m): (-282,-209)(-310,172)(-363,164)(-414,116)(-468,-38)(-637,-501)(-506,-585)(-282,-209); line to the upper town (-282,-209)(-105,-233)(-23,-231)(72,-258)(131,-291)(260,-264)(461,-100). The part by Fernao de Magalhaes should be checked for 1934. By the sheet of 1934 (about 5 m): long shed (7,421)(15,417)(43,460)(33,466), second shed (71,466)(77,463)(93,485)(85,490), yard gate (52,506)",
+    "place": "rua-ferreira-borges"
+   },
+   {
+    "what": "Bandstand in the river park: today's eight-sided house, 7.7 m across, stands at (-143.7, 507.8), and the sheet of 1934 has a small red building on the same spot. A second red round building stood at (-102,480). Our list of places says the bandstand was moved to the park in 1934; no source I read says which of the two it was.",
+    "source": "images/alta/1934-town-plan-sheet-16-river-and-park-alta-422.jpg; data/outlines.json.gz",
+    "page": "middle of the park",
+    "years": "1934, 2026",
+    "grade": "B",
+    "ours": "monuments.json `bandstand` at [-162.4,442.9], said to be good to about 20 m; the eight-sided outline is drawn a second time among the ordinary houses, built 1988",
+    "verdict": "ours is wrong",
+    "change": "Move `bandstand` to centre (-143.7, 507.8) (65 m south) and leave that outline out of the ordinary houses",
+    "place": "bandstand"
+   },
+   {
+    "what": "The upper valley of the Ribela runs through the park of Santa Cruz (Sereia) towards Celas. The article's stream map and our own laser ground agree: the valley floor is 67 m at x 620, z -40; 70 m at x 660, z -30; 82 m at x 767, z -140.",
+    "source": "cordeiro-morphological-system-and-urban-planning-a15-cvu-14-rochette.pdf",
+    "page": "fig. 5A",
+    "years": "100-1500",
+    "grade": "B",
+    "ours": "scripts/oldLand.mjs line 263 carries `runa` on by (560,-40)(660,10)(780,40), which climbs the side of the valley: 74.6 and 90.2 m on the same ground",
+    "verdict": "ours is wrong",
+    "change": "Replace the four added points by (470,-92)(560,-75)(620,-40)(660,-30)(700,-65)(767,-140)",
+    "place": "runa"
+   },
+   {
+    "what": "Age of the buildings by parish, census of 2011, read off a chart to about 1 %: before 1919 / 1919-45 / 1946-70 / 1971-90 / after 1991. Almedina 72/8/10/6/4; S. Bartolomeu 14/29/21/30/6; Santa Cruz 11/17/36/22/14; Se Nova 9/19/29/31/12; Olivais 2/5/35/33/25; Santa Clara 3/7/28/35/27; whole municipality 4/8/29/32/27.",
+    "source": "cmc-2013-estudos-caracterizacao-pdm-coimbra.pdf",
+    "page": "p. 75, chart (the picture is nearly black in the file; lightened copy newdocs/plans/plans-estudos-p75-age-of-buildings.png)",
+    "years": "1934, 2026",
+    "grade": "A",
+    "ours": "data/outlines.json.gz, years guessed by scripts/town/outlines.mjs: before 1919 zone `hill` 86 %, `baixa` 86 %, `outer` 9 %, `santaclara` 95 %, all houses on the left bank 24 %",
+    "verdict": "sources disagree",
+    "change": "In builtIn() make the outer parts younger: before 1919 about 2-3 % east of the town and 3-5 % on the left bank outside the old street of Santa Clara; after 1991 about 25 % in both. Leave the hill. Do not mend the lower town by the 14 % of S. Bartolomeu: it looks like years of rebuilding (my reading), and parish and zone limits differ",
+    "place": "houses"
+   },
+   {
+    "what": "Floors by parish, 1-2 / 3-4 / 5 or more, in per cent: Almedina 41/47/13 (389 buildings), S. Bartolomeu 45/49/6 (305), Santa Cruz 57/36/7 (1424), Se Nova 36/46/18 (1331), Olivais 61/26/13 (5719), Santa Clara 63/30/7 (2232).",
+    "source": "cmc-2013-estudos-caracterizacao-pdm-coimbra.pdf",
+    "page": "p. 76, table",
+    "years": "2026",
+    "grade": "A",
+    "ours": "outlines.json.gz: `hill` 20/75/5, `baixa` 14/70/16; most of these floors are guesses after the neighbours (stored below 0)",
+    "verdict": "sources disagree",
+    "change": "Where the floors are guessed, give more low houses: on the hill about two in five, in the lower town more than two in five with 1-2 floors, and in the lower town fewer of 5 or more (6 %, not 16 %). Leave floors that the map states",
+    "place": "houses"
+   },
+   {
+    "what": "Teatro Avenida, a large public building on the north side of Avenida Sa da Bandeira on the plan of 1929; opened in 1892 as a circus theatre by Hans Dickel (Calmeiro 2021, p. 131).",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg",
+    "page": "Avenida Sa da Bandeira, north side",
+    "years": "1934",
+    "grade": "A",
+    "ours": "Not in monuments.json; known in cards/list-town.json at (210,-285)",
+    "verdict": "ours lacks it",
+    "change": "Add from 1892, centre about (200,-278); on the 1929 sheet it covers about x 185-215, z -290 to -265 (good to 15 m); outline to be taken from sheet 10 or 11 of the plan of 1934",
+    "place": "teatro-avenida"
+   },
+   {
+    "what": "The railway station of 1929 is still the old one, on the river side of the rails; the plan shows no trace of the new building.",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg",
+    "page": "by the quay, about (-570...-540, 25...65)",
+    "years": "1934",
+    "grade": "B",
+    "ours": "monuments.json `station` from 1931 at [-533.9,39.4]",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "station"
+   },
+   {
+    "what": "Avenida Fernao de Magalhaes was already so named on 30 November 1933, when its widening from the Portagem to the street of the gasworks was only proposed.",
+    "source": "calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf (the same in library/calmeiro-2021)",
+    "page": "note 27",
+    "years": "1934",
+    "grade": "A",
+    "ours": "streets.json `avenida-fernao-de-magalhaes` (and -2 to -5) from 1942, 'the year is a guess'; until then rua-da-madalena and rua-dos-oleiros on that line",
+    "verdict": "ours is wrong",
+    "change": "In 1934 keep the old width of rua-da-madalena and rua-dos-oleiros but show the name Avenida Fernao de Magalhaes (their old names in brackets); keep the wide avenue for later",
+    "place": "avenida-fernao-de-magalhaes"
+   },
+   {
+    "what": "Barracks of Sant'Ana: the plans of 1929 and 1944 draw two courts. Calmeiro's book (2021, p. 213) says the project of 1911 joined the two cloisters into one parade yard, and that the houses to the east were bought only at the end of the 1930s.",
+    "source": "mapa-portugal-coimbra-1929-vintage-map.jpg against library/calmeiro-2021/text.txt",
+    "page": "south-east of the prison",
+    "years": "1934",
+    "grade": "A",
+    "ours": "monuments.json `santa-ana-barracks` [103.4,92,13] from 1906 with one yard",
+    "verdict": "sources disagree",
+    "change": "Leave one yard: the account of the works outweighs a guide plan. Some houses may stand on the east side in 1934",
+    "place": "santa-ana-barracks"
+   },
+   {
+    "what": "Lower Ribela: the article takes the stream from Praca 8 de Maio south-west through the lower town to the river near today's station: (-306,-273)(-396,-209)(-470,-160)(-484,-95)(-470,-38)(-527,22). It does not say how the line was found; it looks reckoned from today's relief.",
+    "source": "cordeiro-morphological-system-and-urban-planning-a15-cvu-14-rochette.pdf",
+    "page": "fig. 5A",
+    "years": "100-1500",
+    "grade": "C",
+    "ours": "scripts/old/old.json `runa` agrees as far as about (-480,-196), then goes straight to the bank at (-547,-156): the mouths lie some 180 m apart",
+    "verdict": "sources disagree",
+    "change": "",
+    "place": "runa"
+   },
+   {
+    "what": "The valley of the Botanical Garden is drawn with an old stream falling from 73 to 22 m: (387,343)(306,365)(160,352)(92,405)(18,430)(-28,505). The fall is confirmed by our laser ground; that water ran there all year is not said.",
+    "source": "cordeiro-morphological-system-and-urban-planning-a15-cvu-14-rochette.pdf",
+    "page": "figs 5A, 5C",
+    "years": "100-1660",
+    "grade": "B",
+    "ours": "scripts/old/old.json and land.mjs have one brook only, `runa`; the valley itself is in our ground",
+    "verdict": "ours lacks it",
+    "change": "If a brook is wanted, a thin one along this line for the years before the garden (100-1660), marked as likely",
+    "place": "jardim-botanico"
+   },
+   {
+    "what": "No island in the Mondego on the plans of 1908 or 1929: even banks, trees along the left bank. The sheet of 1934 draws broad sandbanks in low water between the iron bridge and the end of the park.",
+    "source": "mapa-large-old-map-of-coimbra-city-1908.jpg; mapa-portugal-coimbra-1929-vintage-map.jpg; 1934 sheet 16",
+    "page": "river",
+    "years": "1934",
+    "grade": "A",
+    "ours": "No island in 1934. I did not check in the running app whether low-water sands are shown",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "mondego"
+   },
+   {
+    "what": "The lower town was not rebuilt: the reform plans of 1899-1901, 1928 and 1936 stayed on paper. The red lines on Calmeiro's figs 4 and 5 are projects and must not be drawn as streets.",
+    "source": "calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf",
+    "page": "figs 4-6 and text",
+    "years": "1934",
+    "grade": "A",
+    "ours": "The lower town of 1934 keeps the old streets; Simoes de Castro, Manuel Rodrigues and Joao Machado come only in 1955",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "baixa"
+   },
+   {
+    "what": "Dates of the first works: Rua de Coruche widened from 1858 (Visconde da Luz); market 1867; railway 1864; iron bridge, Portagem and riverside walk after the project of May 1874, so not in our 1873; gas lamps from 1856.",
+    "source": "calmeiro-evolution-and-permanence-in-coimbra-phoebus-calmeiro-1.pdf",
+    "page": "text and fig. 2",
+    "years": "1873, 1934",
+    "grade": "A",
+    "ours": "streets.json rua-visconde-da-luz 1858, largo-da-portagem-1875, avenida-emidio-navarro 1888, market-old 1867: agree. I found no street lamps in either year (search of the code)",
+    "verdict": "ours lacks it",
+    "change": "Gas lamps on the main streets in 1873; electric light with the tram wires in 1934. No source here gives the places of single lamps",
+    "place": "rua-visconde-da-luz"
+   },
+   {
+    "what": "Main streets of the Santa Cruz quarter (Sa da Bandeira, Alexandre Herculano, Castro Matoso, Tomar, Garrett) were all opened at the end of 1889; the avenue at first only as a street 20 m wide.",
+    "source": "library/calmeiro-2021/text.txt, met while checking the new article",
+    "page": "p. 131",
+    "years": "1889-1934",
+    "grade": "A",
+    "ours": "streets.json, years marked as guesses: rua-alexandre-herculano 1895, rua-castro-matoso 1900, rua-de-tomar 1905, rua-almeida-garrett 1905",
+    "verdict": "ours is wrong",
+    "change": "Set `from` to 1889 for these four. None of our nine years changes its look",
+    "place": "bairro-de-santa-cruz"
+   },
+   {
+    "what": "Growth of the town in figures: 5,200 people in 1527 and 10,000 in 1570; by the end of the 16th century one built mass from Santa Justa to the Praca Velha that hardly changed until late in the 19th; area 26 ha (within the walls), 44.5 ha (16th c.), 120.7 ha (survey of 1873), 1,106 ha (plan of 1940).",
+    "source": "cmc-2013-estudos-caracterizacao-pdm-coimbra.pdf",
+    "page": "pp. 101, 103",
+    "years": "1500, 1660, 1777, 1873",
+    "grade": "B",
+    "ours": "No population found in lib/town/yearTexts.ts by search",
+    "verdict": "ours lacks it",
+    "change": "The two population figures may go into the text of 1500 and 1660, quoted as the municipality's. The 1,106 ha is the area of the plan, not of the houses. The drawing on p. 103 is a scheme, not for outlines",
+    "place": "town"
+   },
+   {
+    "what": "The Muirhead plan of 1929 lies on the ground by 24 points with a mean error of 15.5 m, largest 34.2 m (leaving one out: mean 17.0, largest 36.4); its own scale bar is 5 % short. The Baedeker of 1908 by 22 points: mean 14.1 m, largest 70.4 m in the north-west; upper town and prison mostly 2-13 m.",
+    "source": "both guide plans",
+    "page": "whole sheets",
+    "years": "1908, 1929",
+    "grade": "A",
+    "ours": "The project's earlier fit (baed1.py, baed3.py) was of the Baedeker of 1901: 10.9 m mean, worst 29.8",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "town"
+   },
+   {
+    "what": "Botanical Garden leaflet: bamboo brought in 1852, great glasshouse finished 1865, iron leaves of the gate 1844 by Manuel Galinha, lime walk finished in 1891 with 26 limes, cold house by Cottinelli Telmo about 1945.",
+    "source": "tourist picture-map of the Botanical Garden (architecture/maps)",
+    "page": "texts round the bird's-eye view",
+    "years": "1873, 1934, 2026",
+    "grade": "A",
+    "ours": "monuments.json botanic-gate 1838 (stone) with leaves of 1844, botanic-glasshouse 1865, botanic-cold-house 1949 (building of 1945-49); greens.json bamboo 1852",
+    "verdict": "ours agrees",
+    "change": "",
+    "place": "jardim-botanico"
+   }
+  ],
+  "worth": "Muirhead 1929 (drawn by Creak Davis, agency's mark, work only): trust it for WHICH streets, blocks, walls and public buildings existed in 1929; never for placing a house (15 m mean, up to 36 m). It shows two courts in the Sant'Ana barracks although the works had joined them, so it is not up to date everywhere.\n\nBaedeker 1908 (Wagner & Debes): good to 2-13 m in the upper town and round the prison, poor in the lower town by the Arnado (up to 70 m); its scale bar is 20-25 % wrong. It is a later state of the sheet of 1901 that we already have, so not an independent witness for anything both show; new in it are the prison walls, the tram and new streets.\n\nBetter than both, and already ours: sheet 16 of the town plan of 1934. I laid it anew (turn 4.0 degrees, 0.674 m a pixel, fitted by two points only: the monument to Aguiar and the garden pool); the houses between fall within about 5 m by eye. The rails, tram yard and bandstand come from it, not from the owner's new papers.\n\nCalmeiro 2022 (IPHS): reliable for dates, but a digest of her book of 2021 that we already use, so no second witness. New are larger prints of the projects of 1874, 1928 and 1936, and her even redrawing of the town about 1900 (fig. 4: six points, mean 9 m, largest 18 m). It is a modern reconstruction: fine for shape and place, but the red lines are projects never carried out.\n\nRochette Cordeiro 2021: good on rock, slopes and the shape of the valleys; its 'ancient streams' have no stated method, no date and no levels, so they show where valleys run, not where water ran in a given century. Text and map disagree on the lower town (river silt over 60 m deep in places against slope deposits). It gives nothing on the river's old bed or level. Fig. 5D is a useful map of 1947 with tram and rail lines (five points, mean 10 m).\n\nEstudos de Caracterizacao 2013: official and firm for today's figures (age and floors by parish, listed buildings); the history on p. 101 is a summary without sources; the landscape chapter is about the whole municipality and says almost nothing of the old town.\n\nPicture-map of the Botanical Garden: modern, all rights reserved, work only; agrees with our dossier and adds nothing that needs mending.",
+  "pictures": [
+   "architecture/maps/mapa-large-old-map-of-coimbra-city-1908.jpg: plan of Coimbra by Wagner & Debes for Baedeker, 3000x2005, 1908; brought by the owner, site of origin and licence not stated in the file; not in the catalogue (which has the edition of 1901)",
+   "architecture/maps/mapa-portugal-coimbra-1929-vintage-map.jpg: plan of Coimbra from Muirhead's guide, drawn by Creak Davis, 1300x940, 1929; carries an agency's mark, so for work only; not in the catalogue",
+   "architecture/maps, tourist picture-map with the Botanical Garden: bird's-eye view with texts, University of Coimbra, after 2013, rights reserved, for work only; not in the catalogue",
+   "newdocs/plans/plans-calmeiro2022-fig4-town-about-1900.png: the town about 1900 redrawn house by house, with the unbuilt street project of 1900-01 in red, 943x915; M. R. Calmeiro 2022, IPHS Proceedings; licence not read",
+   "newdocs/plans/plans-calmeiro2022-fig3-santa-cruz-1885.jpg: reconstruction of Loureiro's plan of 1885 for the Santa Cruz quarter, names the slaughterhouse, 605x344; same article, licence not read",
+   "newdocs/plans/plans-calmeiro2022-fig5-1928-lower-town.jpg: Dias Urbano's plan of the lower town, 18 December 1928 (the article's caption says 1924), 674x519; larger than our gaps1 copy (425x328); town archive by the article, licence not read",
+   "newdocs/plans/plans-calmeiro2022-fig6-1936-benavente.jpg: Benavente's plan of the lower town, 1936, 679x448; larger than our gaps1 copy (476x313); licence not read",
+   "newdocs/plans/plans-calmeiro2022-fig2-1874-portagem.jpg: project for the Largo da Portagem and the river walk, 20 May 1874, 945x351; larger than our gaps1 copy (532x198); carries the town archive's stamp, licence not read",
+   "newdocs/plans/plans-rochette-fig5.jpg: four maps of the hill and the Ribela valley (contours and old streams, rock, landforms, the town in 1947 with tram and rail), 682x1321; Rochette Cordeiro 2021, Cuadernos de Vivienda y Urbanismo; licence not read"
+  ],
+  "left": "Not done or only partly done. (1) I compared the 1929 plan with our data files and with outlines laid over the plans, not with the running app, so what is drawn on screen in 1934 (lamps, sandbanks, houses in the new quarters) was judged by searching the code and data. (2) Santa Clara on the 1929 sheet: its south-west corner has no control points, so nothing there was measured. The military hospital of the Ursulines was seen but not compared in detail. (3) A building with a wing by the market halls, 'Correio' by Rua da Madalena about (-475,-75), and the filled blocks between that street and the railway are noted in the report without a firm finding. (4) Of the Estudos I read pp. 15-17, 73-80 and 101-110; the small maps of the whole municipality only on contact sheets, and pp. 18-36 and 81-86 only by their headings or in part. (5) The shares on p. 75 are read off a chart, about 1 % sure. (6) I did not check the licences of the two articles.\n\nWorth finding: sheets 9, 10, 15, 17 and 20-22 of the town plan of 1934 by J. Baptista Lopes (we have only 11 and 16): at 1:1000 they would settle the Penedo quarter, the Teatro Avenida, the slaughterhouse, the market's side buildings and the rails by the station. Also in the municipal archive (AHMC, Reparticao de Obras Municipais): Lopes Neves's plan of the Penedo streets, 1909, in full size; drawings of the slaughterhouse of 1897 and of the workers' quarter; the plan of the tram network of 1911. For the river's old bed and level: borings and digs in the lower town, since Rochette gives none.\n\nReport: C:/work/coimbra/docs/coimbra-timeline/newdocs/plans.md; points, fits and crops: C:/work/coimbra/docs/coimbra-timeline/newdocs/plans/",
+  "checked": {
+   "verdicts": [
+    {
+     "what": "1. Plot of the Penitenciaria (plan of 1898)",
+     "holds": "partly",
+     "why": "The 1898 plan and its fit on our cross are good, and the plans of 1908 and 1929 show the same contour. But 'ours lacks it' is out of date: walls.json now has prison-wall, inner, cross and office walls, and monuments.json has prison-office. The two 'small courts' (609,286) and (649,313) are filled blocks on the 1898 plan and buildings on the plan of about 1934. The 1934 air photograph shows no round exercise yards, only straight strips and cells. The book's 2021 map of the town in 1934 still draws one, but the photograph outweighs a redrawing.",
+     "change": "Keep the outer contour as now drawn by the other session. Treat the two 'small courts' as low buildings (about x 608-632, z 268-294 and x 649-672, z 298-321). Take the round yards away before 1934: lib/town/monuments/prison.ts draws them until 1950. The year they went is unknown. Add for 1934 the row of four small houses in the north corner of the plot, about x 734-778, z 124-137."
+    },
+    {
+     "what": "2. Streets and villas of Penedo da Saudade / Sant'Ana",
+     "holds": "partly",
+     "why": "All five streets are on the 1929 plan, on the plan of about 1934 and on the 1934 air photograph; 1908 has only a walled road. But streets.json already has these same streets, from 1955, so they are not missing, only too late. The houses are wrong: north-east of Fernando de Melo the plots are open in 1934, and the block 'by (665,350)' stands at (688,342).",
+     "change": "Change `from` of rua-filipe-simoes, rua-fernando-de-melo, rua-sousa-refoios, rua-aires-de-campos and rua-camilo-castelo-branco from 1955 to about 1907-1910; add no second copies. Leave out the row north-east of Fernando de Melo. Villas in 1934, centres good to about 5 m: (755,308)(779,303)(780,316)(747,344)(771,346)(722,369)(748,381)(758,384)(711,403)(712,423)(720,442)(728,462)(733,481)(743,499)(753,423)(757,438)(773,474)(801,439)(805,459)(846,460)(814,397)(589,552)(645,552)(667,550)(691,546)(749,566)(571,587, with a court)(765,253, about 34 m)(816,253)(911,358)(920,342)(688,342)."
+    },
+    {
+     "what": "3. Railway in the open along the quay",
+     "holds": "partly",
+     "why": "The tracks are on sheet 16, on the plans of 1908 and 1929 and on the plan of about 1934, and nothing in our code draws rails. The line from the Portagem southwards is right. The part north of the Portagem, taken from the map of 1947, runs through our station and through houses: it is 20-50 m off.",
+     "change": "South of (-366,202) use the reader's line. North of it use, good to about 10 m: (-915,-476)(-877,-423)(-824,-364)(-771,-273)(-723,-193)(-680,-129)(-637,-71)(-605,-33)(-579,15)(-541,57)(-499,89)(-440,137)(-381,185)(-366,202), on the river side of the station."
+    },
+    {
+     "what": "4. Slaughterhouse of 1897",
+     "holds": "partly",
+     "why": "The building is named on Calmeiro's figures and on the plan of about 1934, and the 1929 plan has a building with a court there. We have none, and the place in list-town.json is wrong. His outline lies about 20 m too far east.",
+     "change": "Add from 1897: outline (587,-377)(644,-357)(631,-320)(573,-343), court (595,-366)(630,-353)(625,-336)(590,-348), way in on the west about (579,-353), good to about 5 m; height unknown. Put list-town.json at (609,-349)."
+    },
+    {
+     "what": "5. The bishop's workers' quarter",
+     "holds": "partly",
+     "why": "The rows are there, ours lacks the buildings (only a card for the chapel exists) and the place in list-town.json is wrong. His rows are 20-28 m too far east, across Rua Trindade Coelho. The chapel is not 'most likely' but certain: the 2021 book tells of 15 houses in two bands, nine and six, the second broken by the chapel and its little square.",
+     "change": "Grade A. Long row (495,-402)(557,-386)(554,-377)(494,-395); short rows (490,-380)(511,-375)(510,-367)(489,-373) and (526,-368)(548,-364)(547,-355)(525,-361); chapel (517,-378)(524,-378)(523,-369)(515,-370). One floor, a cellar where the ground falls, small gardens; from 1898 to 1955. Correct list-town.json."
+    },
+    {
+     "what": "6. Rua Abilio Roque",
+     "holds": "holds",
+     "why": "I saw it on the 1929 plan, the plan of about 1934 and the 1934 air photograph; his line fits within a few metres, and the project is of 1899.",
+     "change": "We already have it as rua-padre-antonio-vieira from 1950. Move its `from` to about 1899-1900 and add no second street. In 1934 its name is Rua Abilio Roque, with houses on the lower, northern side."
+    },
+    {
+     "what": "7. Three streets north of the Santa Cruz quarter",
+     "holds": "partly",
+     "why": "Eca de Queiroz (with villas) and Joao de Deus are on the plan of about 1934 and on the air photograph. Trindade Coelho is not yet a street in 1934: the photograph shows bare ground with footpaths and the plan does not draw it. The guide of 1929 lettered it ahead of time. We have all three, but from 1955.",
+     "change": "Move `from` of rua-eca-de-queiroz, rua-eca-de-queiroz-2 (or the street is a dead end) and rua-joao-de-deus to before 1934; the ministry approved the first on 4 July 1901. For Trindade Coelho show in 1934 only the short piece by the slaughterhouse (567,-386)-(554,-338); the rest is an unmade strip without houses."
+    },
+    {
+     "what": "8. Tram lines, loop, yard and sheds",
+     "holds": "partly",
+     "why": "Rails, the loop round the monument to Aguiar, the yard and both sheds are on sheet 16, and electric cars ran from 1 January 1911. But the loop by Avenida Fernao de Magalhaes comes from a map of 1947; the book's map of the lines of 1929, already in our library, has no line there. The photograph filed as c1911-1930-tram-avenida-fernao-de-magalhaes-gaps1-287.jpg shows mid-century buildings, so it is no witness for 1934.",
+     "change": "For 1934 follow images/gaps1/2021-tram-lines-about-1929-gaps1-381.jpg: station - Portagem - Ferreira Borges - Praca 8 de Maio - Sa da Bandeira - Praca da Republica - Alexandre Herculano - Arcos do Jardim - Largo do Castelo - Rua Larga; branches to Celas, Montes Claros and Calhabe; Rua da Sofia to the old station. Leave out Fernao de Magalhaes. Sheds and yard as he gives them. No rails in 1873: the first horse line is of 1874."
+    },
+    {
+     "what": "9. Bandstand in the river park",
+     "holds": "partly",
+     "why": "Our place is indeed wrong, and today's eight-sided outline stands at (-143.7,507.8), drawn a second time among our houses. But his change is wrong for 1934. Our own park card says the bandstand of 1904 stood on the promenade by the bridge and that the council agreed to move it on 29 August 1934. Two maps of the book's author draw a round thing of about 8 m there and nothing on the spot in the park. On sheet 16 the red spot at (-144,508) is small and irregular; the round, many-sided one is that at (-102,480). I cannot tell what either was.",
+     "change": "Two entries: from 1904 to 1934, shown in our 1934, at (-444,161) on the promenade, good to about 4 m; from 1935 at (-143.7,507.8). Take the eight-sided outline out of the ordinary houses."
+    },
+    {
+     "what": "10. Upper valley of the Ribela",
+     "holds": "holds",
+     "why": "I measured both lines on our own ground: our added points climb the side to 74.3 and 90.3 m, his follow the floor (64.5, 66.1, 66.8, 70.3, 76.1, 82.4 m).",
+     "change": "Replace the points of scripts/oldLand.mjs by his. In the old years our bed is already cut through (560,-40), so either keep that point or cut the bed anew along the new line."
+    },
+    {
+     "what": "11. Age of buildings by parish, p. 75",
+     "holds": "partly",
+     "why": "I read the chart myself and the figures are right to about 1 %. But parishes are not our zones, and the project already has the census of 2011 by block (data-in/census-blocks.json), which is far finer. By it, before 1919: hill 49 %, lower town 21 %, outer 6 %, Santa Clara 24 %; ours 85, 86, 11 and 72 %. How the census dates a rebuilt house I do not know.",
+     "change": "Do not tune builtIn() by the parish chart; use the census blocks. The outer parts can be made younger. Do not make the old quarters younger without a second witness."
+    },
+    {
+     "what": "12. Floors by parish, p. 76",
+     "holds": "partly",
+     "why": "The figures are in the table, but its floors come from the census of 2001, not of today, and parishes are not our zones. By the blocks of 2011 the lower town is 18/65/18 (1-2 / 3-4 / 5 and more) against our 14/72/14, which is close; the hill is 58/36/6 against our 22/73/6; the outer parts 51/33/17 against our 64/28/8.",
+     "change": "Lower the guessed houses of the hill (well over half with 1-2 floors). Leave the lower town as it is: his advice to lower it is wrong. Raise the outer parts (about 17 % with five floors or more). Work by census block, not by parish."
+    },
+    {
+     "what": "13. Teatro Avenida",
+     "holds": "partly",
+     "why": "It is on the plans of 1929 and about 1934 ('Teatro-Circo') and in the book. We have a card but no building. His rectangle lies about 20 m too far south, on the roadway.",
+     "change": "Add from 1892: (189,-322)(222,-320)(222,-275)(189,-277), centre (205,-298), about 32 by 45 m, front to the avenue; height unknown."
+    },
+    {
+     "what": "14. Station still the old one in 1929",
+     "holds": "holds",
+     "why": "The 1929 plan shows only a small building by the quay; ours is from 1931.",
+     "change": "None."
+    },
+    {
+     "what": "15. Avenida Fernao de Magalhaes in 1934",
+     "holds": "partly",
+     "why": "The note is there: on 30 November 1933 the council speaks of the already named avenue and wants it wider. Our 1942 is wrong. But his change, to keep the old lanes and only rename them, is wrong too. The plan of about 1934 draws the avenue on today's axis, 13-18 m between kerbs, an air photograph of about 1930 shows it wide and straight, and the book (p. 181) tells of its paving.",
+     "change": "Show the avenue in 1934 on (-471,6)(-499,-63)(-580,-258)(-648,-421), 13-18 m wide, in place of rua-da-madalena and rua-dos-oleiros on that line; keep the 22 m for after 1942."
+    },
+    {
+     "what": "16. Barracks of Sant'Ana, one yard or two",
+     "holds": "wrong",
+     "why": "The 1934 air photograph shows two long yards with a roofed range between them, clearly. The plan of about 1934 and the 2021 map, both by the author of the book, draw two, as do 1929 and 1944. The book's sentence on one parade yard tells of the project of 1911.",
+     "change": "Two yards in 1934: (571,392)(602,385)(616,456)(586,463) and (614,376)(638,368)(654,450)(629,456), a roofed range between. When they were joined is unknown; keep one yard for today only."
+    },
+    {
+     "what": "17. Lower Ribela by Rochette",
+     "holds": "cannot tell",
+     "why": "The line is on fig. 5A as he says, but the article gives no method, and its main line ends in the river. It is no measured bed.",
+     "change": "None: leave ours."
+    },
+    {
+     "what": "18. Stream in the valley of the Botanical Garden",
+     "holds": "partly",
+     "why": "The figure has the line, and our ground confirms the fall (73.1, 65.7, 49.0, 36.6, 22.2, 21.7 m). That water ran there no source in the share says beyond the drawing.",
+     "change": "The valley is already in our ground. A brook, if wanted, only as likely (C)."
+    },
+    {
+     "what": "19. No island in 1908 and 1929",
+     "holds": "holds",
+     "why": "I saw both plans: even banks, no island. Sheet 16 shows sandbanks at low water.",
+     "change": "None."
+    },
+    {
+     "what": "20. The lower town was not rebuilt",
+     "holds": "partly",
+     "why": "True of the old core: the plans of 1899-1901, 1924-28 and 1936 were not carried out. But 'ours agrees' is wrong at the northern edge. The plan of about 1934 already has the streets of the Arnado, and the book (p. 181) tells of new streets opened there. Ours have rua-doutor-manuel-rodrigues, rua-joao-machado, rua-joao-de-ruao and both rua-(de-)simoes-de-castro from 1955.",
+     "change": "Move `from` of these streets to before 1934, in the parts that the plan of about 1934 draws. Do not draw the red lines of the projects."
+    },
+    {
+     "what": "21. Dates of the first works; gas lamps",
+     "holds": "partly",
+     "why": "The years stand in the article: widening from 1858, gas 1856, railway 1864, market November 1867, river front project 1874; ours agree. But places of lamps are known: our library has the book's map of the 421 gas lamps of 1893 with every lit street. The book gives 220 lamps ten years after 1856, and oil lamps from 27 November 1836.",
+     "change": "Gas lamps in 1873, somewhat over 220, on the main streets of images/gaps1/2021-map-gas-lamps-1893-gaps1-378.jpg, without the Santa Cruz quarter. Electric light and tram wires in 1934."
+    },
+    {
+     "what": "22. Streets of the Santa Cruz quarter opened at the end of 1889",
+     "holds": "holds",
+     "why": "I read the sentence in the book (p. 131). It names Sa da Bandeira, Alexandre Herculano, Escola Industrial, Castro Matoso, Tomar and Garrett, and the avenue at first only 20 m wide.",
+     "change": "Set `from` to 1889 for the four, no longer as a guess. None of our nine years changes."
+    },
+    {
+     "what": "23. Growth of the town in figures",
+     "holds": "holds",
+     "why": "The figures are on the printed pages 101 and 103 as he gives them. They already stand in our plan.md, so they are not new to the project, only absent from the year texts.",
+     "change": "The two population figures may go into the texts of 1500 and 1660 as the municipality's own; the hectares not as built area."
+    },
+    {
+     "what": "24. How well the plans of 1929 and 1908 lie on the ground",
+     "holds": "holds",
+     "why": "My overlays with his matrices agree with his errors. But for 1934 a far better plan is already in our library: images/alta/c1934-2014-calveiro-new-quarter-as-carried-out-alta-373.png lies on 12 building corners with a mean error of 2.4 m, largest 4.1 m.",
+     "change": "Use that plan for 1934: x = 2.79304 px + 0.00605 py - 924.91; z = -0.00605 px + 2.79304 py - 736.94. The two guides serve only as second witnesses."
+    },
+    {
+     "what": "25. Leaflet of the Botanical Garden",
+     "holds": "holds",
+     "why": "I read the leaflet: bamboo 1852, glasshouse 1865, gate 1844, lime walk of 26 trees 1891, cold house 1945. All of it is already in monuments.json and greens.json; the cold house of 1945-49 does not contradict it.",
+     "change": "None."
+    }
+   ],
+   "missed": [
+    "The best sources for 1934 were already in our library and were not used: images/alta/c1934-2014-calveiro-new-quarter-as-carried-out-alta-373.png (every house and street, fits to 2.4 m; a modern redrawing by the author of the 2021 book), images/alta/1934-air-photograph-of-the-bairro-de-santa-cruz-alta-374.png, and the book's maps of tram lines, lamps and the riverside in images/gaps1.",
+    "Public buildings named on the plan of about 1934 that we lack: Escola Central (about x 119-139, z -313 to -285), Associacao Comercial e Industrial ((117,-243) to (142,-229)), the fire station (312,-138) to (326,-127), and the plot of the Ninho dos Pequeninos (392,-86)(468,-38)(464,-14)(367,-50).",
+    "Football ground in the Arnado in 1934, about x -906 to -790, z -608 to -476.",
+    "The river park on sheet 16 has a building with a hipped roof at about (-159,489) and a round, many-sided one at (-102,480), neither in our 1934; what they were is not known.",
+    "Names of 1934: Largo Miguel Bombarda for the Portagem, Rua Candido dos Reis for Rua Larga, Avenida Dias da Silva on the line of our avenida-marnoco-e-sousa.",
+    "Rochette, pp. 8-9: on the steepest slope of the hill some houses have more than three floors below the street, while in the lower town the houses of one block have the same number of floors. I did not check how our houses do on this.",
+    "The photograph images/gaps1/c1911-1930-tram-avenida-fernao-de-magalhaes-gaps1-287.jpg is wrongly dated: the buildings behind the tram are of the middle of the 20th century. It must not be used for 1934.",
+    "A path or lane west of the barracks, about (565,367) to (512,463), on the plans of 1908 and 1929 and on the 1934 air photograph."
+   ]
+  }
+ },
+ {
+  "key": "houses",
+  "facts": [
+   {
+    "what": "Register of the town's own houses, 1532, 26 of them with sizes: median front 3.85 m (2.2 to 11 m), depth about 2.5 times the front, 61 % under 40 m2. The register of 1504 also gives about 4.5 m as the commonest front.",
+    "source": "docs/coimbra-timeline/library/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf (ours, listed as unopened; it can be read with newdocs/houses/read-trindade-scan.py); cunha-2012-casa-corrente",
+    "page": "Trindade pp. 140-141 (table and graph I); Cunha p. 43 note 19",
+    "years": "1500",
+    "grade": "A",
+    "ours": "public/y1500/town.json.gz, 1483 houses without farms: median front 5.99 m, depth 1.33 times the front, 41 % under 40 m2; scripts/town/plots.mjs:267-270, quarters.json baixa-1400 plot [5.6, 9], alta-1300 [6.2, 9]",
+    "verdict": "ours is wrong",
+    "change": "In 1500 bring town plots to fronts of 3.3-4.5 m and a depth of twice the front or more (Baixa about [4, 9.5]). NARROW = 3 in plots.mjs:17 has to come down a little. Check the number of houses against the count of inhabitants of 1527 afterwards.",
+    "place": "all town quarters of 1500, first the Baixa"
+   },
+   {
+    "what": "Rua da Calcada in 1532: most houses had three storeys; houses of four, five and six storeys are 20 % of the whole register, all of them in this street, with a few one-storey houses among them. Three storeys were already required of a new house there in 1451.",
+    "source": "trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf; trindade-2002-calcada/text.txt",
+    "page": "Trindade 2002 pp. 141-143, graph II and the drawn street front on p. 142; Praca e Calcada pp. 134, 138",
+    "years": "1500",
+    "grade": "A",
+    "ours": "y1500: 38 houses within 7 m of the street line: 16 of two storeys, 21 of three, 1 of four; quarters.json:31 baixa-1400 floors [2, 3]",
+    "verdict": "ours is wrong",
+    "change": "Along rua-ferreira-borges-1392 use storeys 3 to 6, mostly 3, with one house in ten of a single storey. Keep the other streets at 1-2.",
+    "place": "rua-ferreira-borges-1392 (the Calcada)"
+   },
+   {
+    "what": "Away from the Calcada the town was low. 1395: 60.9 % two storeys, 24.1 % one, the rest not stated. 1504: three storeys only 6.45 %, none higher. From the cathedral square up to the castle one-storey houses prevailed.",
+    "source": "trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf",
+    "page": "pp. 126-129, 142",
+    "years": "1500",
+    "grade": "A",
+    "ours": "y1500 with farms: 25 % one storey, 60 % two, 14 % three, 4 houses of four",
+    "verdict": "ours agrees",
+    "change": "The shares of one and two storeys agree. Lower three storeys outside the Calcada and the Praca from about 14 % to 5-7 %; in the upper town near the castle make one storey the rule.",
+    "place": "alta-1300, alta-nascente-1300, baixa-1400"
+   },
+   {
+    "what": "Rua da Sofia: an order of the 1530s asked for houses of two upper floors over the ground floor, with the whole front of stone and lime.",
+    "source": "trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf; trindade-2002-calcada/text.txt",
+    "page": "Trindade 2002 p. 81 note 280; Praca e Calcada p. 138 and note 58",
+    "years": "1660",
+    "grade": "A",
+    "ours": "quarters.json:41 sofia-1540 floors [2, 3]; in y1660 about 39 of the 60 ordinary houses there have two storeys",
+    "verdict": "ours is wrong",
+    "change": "sofia-1540 floors [3, 3], plastered stone fronts, no visible timber.",
+    "place": "rua-da-sofia-1535"
+   },
+   {
+    "what": "Of about 24 ordinary houses drawn on Couraca de Lisboa none has a dormer. On the square of Samsao in 1796 one house of five has two small ones.",
+    "source": "images/portugal/c1772-1800-profiles-couraca-de-lisboa-houses-portugal-142.jpg; images/coimbra/1796-magne-santa-cruz-square-panorama-coimbra-1.png (both in our catalogue; houses not counted before)",
+    "page": "both profiles; right end of the panorama",
+    "years": "1777",
+    "grade": "A",
+    "ours": "lib/town/houses.ts:366 modest(): dormer on 16 % of houses of two storeys and more from 1750; 306 houses in y1777",
+    "verdict": "ours is wrong",
+    "change": "In 1777 about 2 %, only on large houses at squares. Leave 1873: the photograph before 1866 shows several dormers.",
+    "place": "all ordinary houses"
+   },
+   {
+    "what": "Balconies are rare in 1777: on Couraca de Lisboa only the one four-storey house has them, three windows of its main floor. On the square of Samsao two houses of five have them, with thin dark upright bars, on one or two floors.",
+    "source": "the same two drawings",
+    "page": "lower profile, right half; right end of the panorama",
+    "years": "1777",
+    "grade": "A",
+    "ours": "houses.ts:360-361 modest(): tall window with a balcony on 20 % of houses in any street; 363 of 1745 in y1777",
+    "verdict": "ours is wrong",
+    "change": "None in lanes and on houses under three storeys; up to 40 % on squares and main streets. The metal rail from 1750 (line 361) agrees with the drawings.",
+    "place": "all ordinary houses"
+   },
+   {
+    "what": "1796: two of the five houses on the square have close yellow timber lattices before their windows. Tiled lean-to roofs on struts hang over the shop doors, and one wide ground-floor opening is closed by yellow joinery in small squares.",
+    "source": "images/coimbra/1796-magne-santa-cruz-square-panorama-coimbra-1.png; enlarged in newdocs/houses/houses-samsao-1796-houses-enlarged.jpg",
+    "page": "right end of the panorama",
+    "years": "1777",
+    "grade": "A",
+    "ours": "houses.ts:18 has no lattice among its panes; line 374 knows cloth awnings from 1881 and nothing over shop doors before",
+    "verdict": "ours lacks it",
+    "change": "New pane: lattice, yellow or brown, for part of the upper windows on squares and main streets in 1777. New part: a tiled lean-to on struts, about 1 m deep, over shop doors. For 1660 only by inference (B).",
+    "place": "praca-8-de-maio (Samsao), Calcada, Praca do Comercio"
+   },
+   {
+    "what": "Chimneys: about 7 of 24 houses on Couraca de Lisboa and 2 of 5 on Samsao, drawn as a broad flat stack with a row of small holes under a flat top. In the early 16th century they were still scarce in ordinary houses in Portugal; smoke went out through lifted tiles.",
+    "source": "the same two drawings; trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf; cunha-2012",
+    "page": "both drawings; Trindade pp. 65-66; Cunha p. 47",
+    "years": "1500, 1660, 1777",
+    "grade": "A",
+    "ours": "houses.ts:340 medieval(): 18 % in 1500; line 366 modest(): 55 % in 1660 and 1777 (1048 of 1974); lines 275-280 a shaft 0.7-1.2 m wide and 0.6 m deep",
+    "verdict": "ours is wrong",
+    "change": "1500: 2-3 %, only houses of three storeys and more (B). 1777: 30-35 %, stacks 1.2-1.5 m wide with small holes (A). 1660: nothing known, not more than in 1777.",
+    "place": "all ordinary houses"
+   },
+   {
+    "what": "Materials written of for houses in Coimbra in the 14th to 16th centuries: stone and lime, timber, brick, adobe, tiles. Thatch is not among them, though it is listed for Guimaraes, Ponte de Lima and Sintra. The walls of a house by the castle gate were rendered by 1503.",
+    "source": "trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf",
+    "page": "pp. 64, 80-82, note 280",
+    "years": "1185, 1500",
+    "grade": "A",
+    "ours": "houses.ts:335 medieval(): thatch on 6 % of low houses in 1500 and 30 % in 1185, 2.2 times more on farms",
+    "verdict": "ours is wrong",
+    "change": "Town houses of 1500: no thatch. For 1185 there is no source: keep it as a guess or drop it. Farms may keep it (C).",
+    "place": "all town quarters of 1500"
+   },
+   {
+    "what": "Ferrand Pimentel d'Almeida house, Coimbra, second or third decade of the 20th century, measured by its scale bar on all four fronts. Main block 14.7 x 18.5 m, street front with north wing 16.6 m. Walls 10.0 m, ridge 14.6 m; ashlar foot 3.0 m; storeys 3.0 / 3.7 / 3.3 m. Windows 1.08 x 2.02 and 1.08 x 1.82 m, axes 4.7 m apart. Corner strips 0.62 m, eaves 0.5 m out, roof pitch 0.5, four chimneys. Veranda 2.06 m deep with tiles dated 1933.",
+    "source": "owner-2026-12-25/architecture/joelho-7-history-of-portuguese-architecture.pdf",
+    "page": "PDF pp. 24-28, printed 179-184, fig. 6; rulers in newdocs/houses/ferrand-*.png, numbers in elements.json",
+    "years": "1934, 2026",
+    "grade": "A",
+    "ours": "not in monuments.json nor in the cards; houses.ts:393-405 villa() has no ashlar foot, string course, corner strips, tile panels, veranda or street stair",
+    "verdict": "ours lacks it",
+    "change": "Add a rich villa look for the avenues on the ridge in 1934 with these sizes. The house itself cannot be placed: the article names neither street nor direction. The fronts are called hypothetical, as before the stair of 1935.",
+    "place": "cumeada-1905, bairro-de-sao-jose-1912, montes-claros-1910"
+   },
+   {
+    "what": "The 1934 town gets the colours of today. The one villa of that time in the new documents is light sand to greyish, with white joinery and blue and white tile panels.",
+    "source": "our code; joelho-7-history-of-portuguese-architecture.pdf photographs",
+    "page": "printed p. 183",
+    "years": "1934",
+    "grade": "B",
+    "ours": "houses.ts:396 villa(): wall: paint(h.seed, 2020), whatever the snapshot; 481 houses in y1934",
+    "verdict": "ours is wrong",
+    "change": "paint(h.seed, year).",
+    "place": "all villas of 1934"
+   },
+   {
+    "what": "The photograph taken before 1866 shows a light town: plain light gables, a few dark walls with light corner strips, dormers, single and running balconies on the bigger houses. No parapet is to be seen.",
+    "source": "images/world/c1858-1865-panorama-lower-town-from-santa-clara-world-44.jpg (in our catalogue)",
+    "page": "middle and right thirds, enlarged in newdocs/houses/houses-v-and-a-before-1866-lower-town-enlarged.jpg",
+    "years": "1873",
+    "grade": "B",
+    "ours": "houses.ts:34 madeIn(): a quarter of houses of unknown age count as built in 1868, so 215 houses of y1873 get the iron style by chance; only 63 have a known date",
+    "verdict": "ours is wrong",
+    "change": "Bring the chance down from 0.25 to a few per cent, or tie it to streets laid out in the 1860s.",
+    "place": "all ordinary houses of 1873"
+   },
+   {
+    "what": "Parapets before pitched roofs came into general use from 1872, when a law asked for roof drains; this is said of the Algarve. The photograph of Coimbra before 1866 shows none.",
+    "source": "owner-2026-12-25/architecture/vernacular-architecture-in-portugal.pdf; the V&A photograph",
+    "page": "printed p. 84",
+    "years": "1873, 1934",
+    "grade": "D",
+    "ours": "houses.ts:380-383 iron(): a parapet in 28 % of houses only pulls the eaves in to 0.1 m; no parapet is drawn",
+    "verdict": "ours is wrong",
+    "change": "1873: no parapets, normal eaves. 1934: either draw a wall 0.6-1 m high before the roof or leave the eaves alone.",
+    "place": "houses of the iron style"
+   },
+   {
+    "what": "In the lower town rooms are traditionally darkened by timber shutters on the inside. No outer boards are named.",
+    "source": "library/cunha-2012-casa-corrente/text.txt",
+    "page": "printed p. 85",
+    "years": "1873, 1934, 2026",
+    "grade": "A",
+    "ours": "houses.ts:360-361 modest(): 12 % of windows are old ones, most of them drawn as closed outer boards, green after 1800; line 402 villa(): a quarter closed with green boards",
+    "verdict": "ours is wrong",
+    "change": "On old town houses replace the closed green boards by a window with light boards behind the glass. For villas the source says nothing.",
+    "place": "modest houses"
+   },
+   {
+    "what": "Two drawings with a scale in palmos give real houses. Rua de Sao Jeronimo, 1772-1820: dwellings 7.3 and 4.4 m wide with two windows and one, axes 3.3-3.4 m, storeys 2.8 / 2.75 / 3.1 m, pitch 0.6. Couraca dos Apostolos, 1828: seven bays of 2.56 m, storeys 3.15 / 3.0 / 3.1 m, pitch 0.5. In both the outer walls are 0.7 m thick, the openings about 0.95-1.2 m wide and the stone surrounds 0.19 m.",
+    "source": "images/coimbra/c1772-1820-university-houses-in-rua-de-sao-jeronimo-coimbra-346.jpg; 1828-leal-front-of-the-houses-in-couraca-dos-apostolos-coimbra-347.jpg; 1828-couraca-dos-apostolos-houses-section-coimbra-485.jpg",
+    "page": "whole sheets; numbers in elements.json under measured",
+    "years": "1777, 1873",
+    "grade": "A",
+    "ours": "houses.ts:42 modest bays 2.2-3.1 m; line 358 ground floor 2.8-3.3 m; line 364 surround 0.12-0.17 m, upper floors 2.75-3.1 m; line 365 pitch 0.4-0.52",
+    "verdict": "ours agrees",
+    "change": "Bays and storeys agree. Small changes: surround 0.18-0.2 m, pitch up to 0.6, windows 1.45-1.57 m high. This closes the task in evidence.md:407 to take sizes from these drawings.",
+    "place": "modest houses"
+   },
+   {
+    "what": "Both University drawings have a string course 0.25-0.27 m high at every floor. The 1828 one has flat corner strips 0.61 m wide on pedestals 0.96 m wide and 1.3 m high, and a straight moulded cornice over every opening.",
+    "source": "the same drawings",
+    "page": "fronts",
+    "years": "1777, 1873",
+    "grade": "A",
+    "ours": "houses.ts:357-366 modest(): no string courses at all; line 265 corner strips 0.34 m; no cornices over windows",
+    "verdict": "ours lacks it",
+    "change": "For better houses of 1777 and 1873: string courses 0.25 m, corner strips 0.6 m, a straight cornice over the windows. On plain houses leave them out, as on Couraca de Lisboa.",
+    "place": "palace and larger modest houses"
+   },
+   {
+    "what": "Windows for the width of a front differ by quarter. Lower town now: two openings a floor on 3-5 m, three or four on 7-9 m. Upper town 1772-1820: one window on 4.4-4.6 m, one per 3.5 m on the average.",
+    "source": "cunha-2012-casa-corrente; the profiles of Couraca de Lisboa; the Rua de Sao Jeronimo front",
+    "page": "Cunha printed p. 83 and image 40; drawings",
+    "years": "1777, 1873, 1934, 2026",
+    "grade": "A",
+    "ours": "bays by houses.ts:42-45: on 3-5 m one bay in 324 of 472 houses of y1777, on 7-9 m three bays in 319 of 423",
+    "verdict": "sources disagree",
+    "change": "For the lower town from 1873 on, at least two bays on fronts from 3.6 m. Leave the upper town as it is.",
+    "place": "baixa"
+   },
+   {
+    "what": "Fronts on Couraca de Lisboa open to the street below by doors, one to eight in a row, and by low slits; ground-floor windows are few. Upper windows sit high under the eaves. Two houses have a stone stair along the wall up to a raised door.",
+    "source": "images/portugal/c1772-1800-profiles-couraca-de-lisboa-houses-portugal-142.jpg",
+    "page": "both profiles, enlarged in newdocs/houses/houses-couraca-de-lisboa-1772-1800-enlarged.jpg",
+    "years": "1777",
+    "grade": "A",
+    "ours": "houses.ts:374 modest(): one door, and in houses that are not shops a window 0.72 m wide in 55 % of the other bays; no outer stair anywhere",
+    "verdict": "ours is wrong",
+    "change": "1777: two or more doors on fronts from 6 m; slits about 0.8 x 0.2 m instead of most ground-floor windows; an outer stone stair on a few houses standing on a slope, which would also cure doors hanging over the ground (review/eyes.md:28).",
+    "place": "alta-1700, couraca-de-lisboa"
+   },
+   {
+    "what": "Farm and village houses of central Portugal: bare or half-plastered rubble, store and beasts below, a stone stair along the front to the upper door, the roof often carried on over it on timber posts, few small windows, mostly no chimney, walled yards with fruit trees beside.",
+    "source": "owner-2026-12-25/architecture/from-stone-masonry-to-emigrant-mansion.pdf; vernacular-architecture-in-portugal.pdf",
+    "page": "Cernache pp. 3-5; chapter 4 printed pp. 68-70, fig. 4.11",
+    "years": "1660, 1777, 1873, 1934",
+    "grade": "C",
+    "ours": "houses.ts:32 and 470: the style farm is never returned by styleOf and would be drawn by modest(); 73 farms in y1777 look like town houses",
+    "verdict": "ours lacks it",
+    "change": "A farm look of its own for 1660-1934: two storeys, outer stair, porch on posts on about half, few windows, chimney on one in five. The shares are guesses; the documents give no dates.",
+    "place": "quintas, casas-da-estrada-da-beira-1500"
+   },
+   {
+    "what": "Joined fronts in the lower town are each framed by strips of stone, or of plaster made like stone; two neighbours may share one.",
+    "source": "library/cunha-2012-casa-corrente/text.txt",
+    "page": "printed p. 83",
+    "years": "1873, 1934, 2026",
+    "grade": "A",
+    "ours": "houses.ts:366 modest(): corner strips on 30 %, and only when nothing is joined on the left; line 382 iron(): 40 %",
+    "verdict": "ours lacks it",
+    "change": "From 1873 on in the lower town: a flat strip 0.3-0.5 m wide between most joined fronts, drawn once for both. The width is a guess.",
+    "place": "baixa"
+   },
+   {
+    "what": "Glazed tiles: plaster is the usual finish; some fronts of the lower town are tiled wholly, others in part, and tiles at street level were common. No date is given.",
+    "source": "library/cunha-2012-casa-corrente/text.txt",
+    "page": "printed p. 87",
+    "years": "1934, 2026",
+    "grade": "A",
+    "ours": "houses.ts:378 promises glazed tiles; line 382 gives plain blue, green or yellow plaster on 20 % of iron houses",
+    "verdict": "ours lacks it",
+    "change": "A tile pattern on part of the iron fronts and on some ground floors in 1934 and 2026. For 1873 no source: use plain light plaster.",
+    "place": "iron houses of the Baixa"
+   },
+   {
+    "what": "Around 1400-1530 a town house had shutters of boards and no glass, often one window to a floor, none below. Shoemakers and smiths by the Almedina gate had two or three doors side by side in 1395, one of them for the way up. A shop there had a balcony over the street.",
+    "source": "trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf",
+    "page": "pp. 51-59, 129",
+    "years": "1500",
+    "grade": "A",
+    "ours": "houses.ts:334-349 medieval(): shutters, half boards, no glass, jetties on half of the houses above one storey, doors and stalls in shops",
+    "verdict": "ours agrees",
+    "change": "Keep. Optional: a second narrow door beside the shop door on craftsmen's houses near the Almedina gate. The general description of windows is for Portugal (B), the doors and the balcony are for Coimbra (A).",
+    "place": "medieval houses"
+   },
+   {
+    "what": "Islamic houses dug at Mertola, 12th-13th c., as drawn: rooms round a small court, tiled slopes falling into it, only doors in the street wall. After 1238 small houses of one storey with a single slope to the street replaced them.",
+    "source": "owner-2026-12-25/architecture/vernacular-architecture-south-of-portugal-doc-c987081.pdf",
+    "page": "pp. 418-423, fig. 9 (p. 423)",
+    "years": "1000",
+    "grade": "D",
+    "ours": "houses.ts:320-330 andalusi(): flat earth roofs on 22 %, slits in 35 % of the bays of the street wall; court() slopes fall inward",
+    "verdict": "ours is wrong",
+    "change": "Leave the street wall blank but for the door. Flat earth roofs have no support either way. The inward slopes of court() agree. This is another end of the country and later than 1000, not a proof for Coimbra.",
+    "place": "cidade-900"
+   },
+   {
+    "what": "Colours of doors, and glass in ordinary windows in the 17th and 18th centuries, are written of by no document of this share. The drawings of 1772-1800 leave the openings dark.",
+    "source": "all documents of the share; Trindade 2002; Cunha 2012",
+    "page": "tz.md section 5 names the same gaps",
+    "years": "1660, 1777",
+    "grade": "E",
+    "ours": "houses.ts:355 DOORS: green, red and grey leaves in every year from 1560; line 358: glazed sashes in 88 % of the windows of y1777",
+    "verdict": "sources disagree",
+    "change": "Doors of 1660 and 1777 in plain timber, the only thing that claims nothing. Leave the sashes of 1777 as a guess noted in our files. No source contradicts them; this is a gap, not a dispute.",
+    "place": "modest houses"
+   },
+   {
+    "what": "Quinta de Almiara at Verride, once owned by Santa Cruz of Coimbra: an 18th-century range of two storeys with small regular cell windows, an end turret of three floors under a hipped roof, a pediment with a round window over an arcade of four arches, stone corner strips and ochre-pink plaster. A door is dated 1580. The drawing has no scale.",
+    "source": "owner-2026-12-25/architecture/joelho-7-history-of-portuguese-architecture.pdf",
+    "page": "PDF pp. 10-13, printed 165-168",
+    "years": "1777, 1873",
+    "grade": "C",
+    "ours": "no large quinta of this kind; houses.ts palace sort is a town front only",
+    "verdict": "ours lacks it",
+    "change": "Nothing to build now. A model for a rich monastic quinta outside the town, if one is wanted; take no sizes from it.",
+    "place": "quintas"
+   }
+  ],
+  "worth": "Trindade 2002 (ours, not of the owner's parcel, listed in sources.md as unopened): the best source there is for ordinary houses of Coimbra 1395-1532, grade A for sizes, storeys, doors and materials. Its register of 1532 is mostly the Calcada, so it must not be spread over the whole town; pages about windows and chimneys draw on other towns (B).\nCunha 2012 (ours): good for the lower town as it stands now (A); its Middle Ages only retell Trindade, so it is no second witness.\nCouraca de Lisboa profiles 1772-1800 and Magne 1796 (ours): first-hand drawings of real houses, A for what is there and how often. I counted by eye on a picture 768 px wide, so numbers are good to one or two houses; wall colour is not to be taken from them.\nLeal's drawings (ours): scaled in palmos, A. The 1828 front is a project of rebuilding, not a record.\nJOELHO 07 (joelho-7-history-of-portuguese-architecture.pdf): student drawings. Ferrand house: measured with a scale bar, good to 1 %, but the elevations are called hypothetical, the architect is disputed and the street is not named. Almiara: no scale, forms only (C).\nCernache 2019: a sound description of one district of central Portugal, types without dates; use for farms (C), never for the Middle Ages.\nAdobe 2014: trustworthy on where and when adobe was used (peak in the first half of the 20th c.). It names the lower Mondego house but gives no plan or size, so it does not deliver that house.\nMertola 2021: careful and dug, but the far south; for how a house works, not how it looked here (D).\nChapter 4 (2019): a survey with no house marked round Coimbra on its map (p. 58); useful for the law of 1872 on roof drains (Algarve) and for porches of Beira Interior.\nSustainable 2009, figs 2, 6 and 7: Alentejo and Lisbon, not to be carried over; the date in the caption of fig. 7 looks too early for what it shows.\nPhotography article 2016: solid on who photographed when; says Possidonio da Silva photographed the portal of Se Velha in 1861 (PDF p. 5) but does not print it.",
+  "pictures": [
+   "joelho-7-history-of-portuguese-architecture.pdf, PDF pp. 24-28: Ferrand Pimentel d'Almeida house, Coimbra: four elevations with a scale bar, plans, photographs; house of the 1910s-1920s, drawings by students (tutor Rui Lobo), published in JOELHO 07, 2016; no licence seen in the text I read. Measured copies: C:/work/coimbra/docs/coimbra-timeline/newdocs/houses/houses-ferrand-west-street-rulers-px.png, houses-ferrand-south-rulers-px.png, houses-ferrand-east-rulers-px.png, houses-ferrand-north-rulers-px.png",
+   "joelho-7-history-of-portuguese-architecture.pdf, PDF pp. 10-13: Quinta de Almiara, Verride (Montemor-o-Velho): elevations without scale and photographs; 16th-18th c. building; JOELHO 07; no licence seen in the text I read",
+   "vernacular-architecture-south-of-portugal-doc-c987081.pdf, p. 423 fig. 9: five house types of Mertola from the 12th c. to about 1900, drawings by the authors Costa and Rosado, 2021, A|Z ITU; no licence seen in the text I read. Copy: C:/work/coimbra/docs/coimbra-timeline/newdocs/houses/houses-mertola-fig9-house-types.jpg",
+   "from-stone-masonry-to-emigrant-mansion.pdf, pp. 3-10: Cernache do Bonjardim: houses with outer stairs, porches and glazed galleries, villas of men back from Brazil; photographs of 2019 or before; IOP conference series 603 022064; CC BY 3.0",
+   "adobe-architecture-in-portugal.pdf, p. 114 fig. 3: one-storey adobe house at Corticeiro de Cima, Cantanhede, photograph of 2008, matched to its caption by the kind of house; also an Aveiro row of 1928 and an Ilhavo villa (figs 5-6); Fernandes 2014, publisher's copyright",
+   "architecture-et-photographie.pdf, PDF p. 9 fig. 6: Carlos Relvas, Village, 1880-1890, place not named: rubble houses, porch on posts; article of Trevisan and Maia 2016, INHA, all rights reserved",
+   "vernacular-architecture-in-portugal.pdf, p. 58 fig. 4.1 map of house types and p. 69 fig. 4.11 glazed timber gallery in Beira Interior, undated; Simoes et al. 2019, publisher's copyright",
+   "Enlargements of pictures already in the catalogue, for checking only: C:/work/coimbra/docs/coimbra-timeline/newdocs/houses/houses-couraca-de-lisboa-1772-1800-enlarged.jpg (portugal-142, museum, non-commercial only), houses-samsao-1796-houses-enlarged.jpg (coimbra-1, no licence stated), houses-v-and-a-before-1866-lower-town-enlarged.jpg (world/c1858-1865-panorama-lower-town-from-santa-clara-world-44.jpg)"
+  ],
+  "left": "Delivered: C:/work/coimbra/docs/coimbra-timeline/newdocs/houses.md (report) and newdocs/houses/elements.json (25 parts of a house by nine years and seven kinds, 25 faults of the generator with file and line, all measurements); every cell without a source is marked unknown. For 100 nothing in this share helps, for 1000 only Mertola (D), for 1185 nothing before deeds of 1312-1326; for 1660 only the Sofia order.\n\nNot read: Trindade 2002 pp. 11-50, 67-76, 97-125, 133-139, 147-153 and the full tables pp. 155-186 (1395 house by house, 1532 house by house). These tables could seat houses street by street and are the first thing to read next: newdocs/houses/read-trindade-scan.py turns its pages into pictures. Also not read: Costa 2014 on colour (416 MB, 124 fronts with colours), Cunha's worked examples pp. 117-131, the figures of Sustainable other than 2, 6 and 7.\n\nNot measured: share of dormers, chimneys and gables on the photograph before 1866; it is sharp enough for a count and would settle 1873. My house counts on the two 18th-century drawings are by eye.\n\nWorth finding: Arquitectura Popular em Portugal (volume with the Beiras); Oliveira and Galhano, Arquitectura Tradicional Portuguesa, on the house of the lower Mondego; Inquerito a Habitacao Rural, vol. 2, 1947; Almeida 1997, A cidade Baixa, the source of the front types A, B and C; Craveiro 1983 on Raul Lino in Coimbra; the municipal licence file of the Ferrand Pimentel d'Almeida house (1935 stair), which would give the street; a larger scan of the Couraca de Lisboa profiles from the Museu Nacional de Machado de Castro; Possidonio da Silva's photograph of the Se Velha portal, 1861.",
+  "checked": {
+   "verdicts": [
+    {
+     "what": "1. Register of 1532: fronts, depths and areas of the town's own houses",
+     "holds": "partly",
+     "why": "Seen in Trindade 2002, table IX. It holds 44 houses with sizes, not 26: 18 on p. 139 were missed. The figures survive: median front 3.85 m (half of them 3.3-4.95), median depth 9.3 m, ratio 2.2 (the author says 2.5), 61 % under 40 m2. But 32 of the 44 stand on the Calcada (4.4 x 10.3 m); the 12 elsewhere are 3.15 x 7.3 m. The author warns on p. 143 that this may not be extended to the whole town. Cunha p. 43 gives fronts of 2.5-6 m and a depth about twice that. Ours confirmed: front 5.99 m, ratio 1.33, 40-41 % under 40 m2.",
+     "change": "1500: Calcada plots about [4.4, 10]; the rest of the Baixa and the Almedina gate about [4, 8-9], spread over 2.5-6 m. Keep broader, shallower plots on the outskirts and side streets (Cunha p. 41). Lower NARROW a little in plots.mjs:17, then check the number of houses against 1527. Grade A for the Calcada, B elsewhere."
+    },
+    {
+     "what": "2. Calcada: mostly three storeys, some of four to six",
+     "holds": "holds",
+     "why": "Seen in the table, graph II and article p. 138. Of the 32 houses there: one storey 6, two 2, three 16, four 4, five 3, six 1. The demand for three storeys in 1451 is there too. Ours confirmed: 16 of two, 21 of three, 1 of four. The author also says (article pp. 124-125) that the street looked much the same at the end of the 15th century, so 1532 serves for 1500.",
+     "change": "Along rua-ferreira-borges-1392: half the houses of three storeys, about a quarter of four to six, few of two, and one in ten to one in five of a single storey (the table gives 19 %, her text calls them almost negligible). 'Other streets 1-2' is not right for Rua de Coruche, where building up to three storeys was asked for in 1345 (p. 127 note 492)."
+    },
+    {
+     "what": "3. Away from the Calcada the town was low",
+     "holds": "holds",
+     "why": "Seen on pp. 126-129 and 142: 60.9 % and 24.1 % in 1395, 6.45 % of three storeys in 1504, one-storey houses gaining ground from the cathedral square to the castle. But our surplus of three storeys is not in the upper town: alta-1300 has 27 of 576, alta-nascente-1300 5 of 147, baixa-1400 178 of 435.",
+     "change": "Change baixa-1400: floors mostly 2, some 1, three storeys about 5-7 % outside the Calcada and the Praca. Leave alta-1300 alone. In alta-nascente-1300 make one storey the rule (now 49 of 147)."
+    },
+    {
+     "what": "4. Rua da Sofia: two upper floors and a whole front of stone and lime",
+     "holds": "partly",
+     "why": "The order of the 1530s is there (p. 81 note 280; article p. 138 note 58, p. 140 note 67). Our fault is overstated: I count 8-9 houses of two storeys out of 29-30 along the street itself in y1660, and 15 of 35 in the quarter sofia-1540. '39 of 60' could not be reproduced and must take in back lanes.",
+     "change": "sofia-1540 floors [3, 3], plastered stone fronts without visible timber, only for houses fronting the street. The lanes behind stay as they are. A small mend."
+    },
+    {
+     "what": "5. Dormers hardly exist in 1777",
+     "holds": "holds",
+     "why": "Both drawings opened: none on Couraca de Lisboa, two small ones on one house at Samsao (that drawing is of 1796). Cunha p. 85 also calls dormers later additions. Ours: 306 houses in y1777, houses.ts:366.",
+     "change": "About 2 % in 1777, on large houses at squares. Leave 1873: the photograph of 1863 shows several, as small boarded boxes under tiled roofs of their own."
+    },
+    {
+     "what": "6. Balconies are rare in 1777",
+     "holds": "holds",
+     "why": "Seen: only the tallest house on Couraca de Lisboa has them; two of five at Samsao, with thin upright bars. Ours confirmed: 363 of 1745.",
+     "change": "None in lanes or on houses under three storeys. On squares and main streets about a third; 'up to 40 %' rests on five houses only."
+    },
+    {
+     "what": "7. Timber lattices, tiled lean-tos over shop doors, joinery in small squares (1796)",
+     "holds": "holds",
+     "why": "Seen on the enlarged panorama. There are also small oval windows beside or over doors on two houses. Lean-tos are older than the reader says: the register of 1532 names an alpendre on a house of the Calcada and on one at Madalena (Trindade p. 144).",
+     "change": "New lattice pane for part of the upper windows on squares and main streets in 1777. A tiled lean-to on struts over some shop doors in 1777, and sparingly on the Calcada and the Praca in 1500 and 1660 (documented in 1532, form unknown)."
+    },
+    {
+     "what": "8. Too many chimneys, and of the wrong shape",
+     "holds": "partly",
+     "why": "1777 is right: about 7 of 24 and 2 of 5, broad flat stacks with a row of holes. Ours confirmed: 18 % and 55 %. But '2-3 % in 1500' is the reader's own number. Trindade pp. 65-66 gives about 30 % of one owner's houses at Evora in 1509, about 10 % at Santarem in 1535, none known at Guimaraes.",
+     "change": "1500: about 5-10 %, B/C, first on taller houses. 1777: 30-35 %, stacks 1.2-1.5 m wide with holes. 1660: not more than 1777, unknown. 1873: the photograph of 1863 shows large stacks on nearly every house, brick shafts and broad whitewashed ones with 4-6 holes, so the broad form is needed there too."
+    },
+    {
+     "what": "9. Materials of the 14th-16th centuries; no thatch in the town",
+     "holds": "partly",
+     "why": "Seen, pp. 80-83: Coimbra has stone, lime, timber, brick, adobe and tiles; Guimaraes, Ponte de Lima and Sintra have straw as well. But the author calls the Coimbra notes few and vague, so it is silence, not proof: B. Better support is p. 64, where tile is general in all towns. The render at the castle gate by 1503 is there.",
+     "change": "No thatch in the town of 1500. Tiles on farms round Coimbra too: the one local order for a village house (S. Martinho da Arvore) asks for timber and tiles; thatch is said to be common only for Beira Interior (chapter 4 p. 69). 1185 stays a guess: better tiles."
+    },
+    {
+     "what": "10. Ferrand Pimentel d'Almeida house, measured",
+     "holds": "partly",
+     "why": "Checked against the scale bar: 16.6 m with the wing, walls 10.05, ridge 14.6; right. Wrong: 'names neither street nor direction'. Captions and text give the main front to the WEST, the veranda to the east and the south-east corner, the stair added in 1935 on the north. Wrong too: 'ashlar foot'. The photograph on p. 183 shows the ground floor plastered in the same colour as the walls, with scored joints, the plaster fallen near the ground. Author unsure: Silva Pinto or Raul Lino.",
+     "change": "A rich villa look for the ridge avenues in 1934 with these sizes, but with the lowest floor in plaster scored like blocks, not bare stone. The house itself still cannot be placed, as the street is not named."
+    },
+    {
+     "what": "11. Villas of 1934 take the colours of 2020",
+     "holds": "holds",
+     "why": "houses.ts:396 read: paint(h.seed, 2020) for every year; 481 villas. Photographs seen: sand and greyish plaster, white joinery, blue and white tile panels. The photographs are of today, so they do not prove the colour of 1934.",
+     "change": "paint(h.seed, year)."
+    },
+    {
+     "what": "12. The light town before 1866, and the 'iron' houses given by chance in 1873",
+     "holds": "holds",
+     "why": "Photograph seen; 215 by chance and 63 by a known date confirmed; houses.ts:34. A second, independent and firmly dated witness in our own catalogue says the same from close by: Possidonio da Silva, 1863 (images/books/1863-possidonio-general-view-lower-town-books-54.jpg): plain whitewashed houses without strips, belts or parapets.",
+     "change": "Bring the chance from 0.25 to a few per cent, or tie it to streets laid out in the 1860s. Use the picture of 1863 as the model for the Baixa of 1873."
+    },
+    {
+     "what": "13. Parapets from 1872 in the Algarve; none in Coimbra",
+     "holds": "holds",
+     "why": "Read, printed p. 84: a law of 1872 on roof drains spread parapets to all roofs. It is about the Algarve and second-hand (Agarez 2013), so D. The photographs of 1863 and before 1866 show none in Coimbra. Code confirmed: iron() only cuts the eaves to 0.1 m.",
+     "change": "1873: no parapets, normal eaves. 1934: draw a real wall before the roof or leave the eaves alone; its height of 0.6-1 m is a guess."
+    },
+    {
+     "what": "14. Inner timber shutters, no outer boards",
+     "holds": "holds",
+     "why": "Cunha p. 85, seen; he speaks of the Baixa. The photograph of 1863 agrees: of some two dozen windows none is closed by outer boards. Code confirmed at houses.ts:360-361 and 402.",
+     "change": "On old town houses from 1873 on, no closed green boards; a sash with some light boards behind the glass. Before 1800 and for villas the source says nothing."
+    },
+    {
+     "what": "15. Two University drawings with scales in palmos",
+     "holds": "partly",
+     "why": "Drawings opened; for 1828 I worked out the scale again: front about 20.1 m, axes 2.56 m, storeys 3.0-3.2 m, pitch about 0.5. Sao Jeronimo I saw but did not measure again. They are University projects, not common houses. The photograph of 1863 shows narrow surrounds on small houses, or none to be seen.",
+     "change": "Bays and storeys agree: leave them. Surround 0.18-0.2 m only on better houses; on small ones leave 0.12-0.17 m or draw none. Pitch up to 0.6 may be allowed."
+    },
+    {
+     "what": "16. String courses, wide corner strips on pedestals, cornices over openings",
+     "holds": "holds",
+     "why": "Seen on the drawings. The 1828 front also has low segmental heads and a central balcony on two upper floors, left out by the reader. The houses of 1863 in the lower town have no belts and no strips; one has a cornice over its balcony window.",
+     "change": "Only on larger and better houses of 1777 and 1873: belts 0.25 m, strips 0.6 m, straight cornices. Never on plain houses."
+    },
+    {
+     "what": "17. Number of windows for the width differs by quarter",
+     "holds": "holds",
+     "why": "Cunha p. 83: 3-5 m two openings, 7-9 m three or four. Our counts confirmed: one bay in 324 of 472, three in 319 of 423. The limit of 3.6 m is the reader's own number, and Cunha describes the lower town as it stands now.",
+     "change": "Lower town from 1873: usually two bays on fronts of about 3.6-5 m. Upper town unchanged."
+    },
+    {
+     "what": "18. Couraca de Lisboa: several doors, low slits, few ground windows, stairs along the wall",
+     "holds": "holds",
+     "why": "Seen on both profiles. The large double stair belongs to a big college-like building, not to a dwelling. The street is a steep one with cellars below, so it does not speak for the flat Baixa.",
+     "change": "1777, upper town and slopes: two or more doors on fronts from 6 m, slits instead of most ground windows, a single stone stair on a few houses. Not a rule for the Baixa."
+    },
+    {
+     "what": "19. A farm look: outer stair, porch, few windows, no chimney",
+     "holds": "partly",
+     "why": "The paper is about Cernache do Bonjardim (Serta, shale), not the Cernache by Coimbra. It confirms the stair, the porch on posts, the store below and scarce chimneys, but calls tiny windows unusual there (p. 5). 'Few small windows' comes from chapter 4 p. 68, Beira Interior, granite. The nearest pictured house in the share was not used: Corticeiro de Cima, Cantanhede, one long low storey along the road, plastered adobe, two doors and two windows (Adobe p. 113, fig. 3, photograph of 2008). Of our 73 farms in 1777, 43 have one storey and 29 two. Style 'farm' is indeed never returned.",
+     "change": "Two farm looks, C: one storey, long, plastered, gable at the side, one or two doors; and two storeys with the stair along the front and a porch on some. No porch or stair on one-storey farms. Tiles, few chimneys. All shares are guesses; no document dates them."
+    },
+    {
+     "what": "20. Strips of stone or plaster between joined fronts",
+     "holds": "holds",
+     "why": "Cunha p. 83, seen: each front framed, a strip sometimes shared, often plaster painted like stone. It describes the town of now; the close view of 1863 shows none on the small houses.",
+     "change": "2026 and 1934 in the Baixa: one shared strip between most joined fronts, width a guess. In 1873 only on better houses."
+    },
+    {
+     "what": "21. Glazed tiles on some fronts of the lower town",
+     "holds": "holds",
+     "why": "Cunha p. 87, seen; no dates given. Code confirmed: plain coloured plaster instead of tiles, houses.ts:378-382.",
+     "change": "Tile pattern on part of the iron fronts and some ground floors in 2026 and, less surely, 1934. In 1873 light plaster only."
+    },
+    {
+     "what": "22. Town house of about 1400-1530: boards, no glass, two or three doors, balcony over a shop",
+     "holds": "holds",
+     "why": "Seen on pp. 53, 57-58 and 129: 'three' or 'two' doorways let to shoemakers, mercers and smiths in the late 14th century, one of them for the way up; board shutters; glass only a luxury from the 16th century.",
+     "change": "Keep medieval(). Optional second narrow door beside the shop door on craftsmen's houses near the Almedina gate."
+    },
+    {
+     "what": "23. Islamic houses of Mertola: only doors to the street, slopes into the court",
+     "holds": "holds",
+     "why": "Fig. 9 (p. 423) and pp. 425-426 seen: one storey, slopes into the court, single opening to the street, smaller houses after 1238. It is Almohad, later than 1000 and far off: D. Our own plan.md already asks for a blank wall to the street about 1000, so the slits in houses.ts:330 go against our own rule.",
+     "change": "Blank street wall but for the door. Flat earth roofs: no support found; prefer tiled slopes into the court."
+    },
+    {
+     "what": "24. Door colours, and glass in ordinary windows, 1660 and 1777: nothing known",
+     "holds": "partly",
+     "why": "The gap is real in this share. But the openings in the drawings are not all dark: at Samsao in 1796 one rich house has a row of windows with a fine white grid, small panes or a light lattice. For 1873 the gap is closed: in 1863 ordinary houses have lifting sashes with small panes in light frames.",
+     "change": "Doors of 1660 and 1777 in plain timber. Keep the sashes of 1777 as a guess in our files. 1873: small-paned sashes, about 3 x 4 panes, light, some raised."
+    },
+    {
+     "what": "25. Quinta de Almiara at Verride",
+     "holds": "holds",
+     "why": "Text, plan, front and photographs seen: Santa Cruz as owner, door of 1580, 18th-century range, one turret of three floors with a hipped roof, the second never finished, pediment with a round window over four arches, stone corner strips, ochre plaster. No scale.",
+     "change": "Nothing to build. Keep as a model for a monastic quinta, without sizes, if one is wanted."
+    }
+   ],
+   "missed": [
+    "The best witness for ordinary houses in 1873 was not used, though the share names its author: Possidonio da Silva, 'Vista principal', 1863, images/books/1863-possidonio-general-view-lower-town-books-54.jpg (houses at x 1106-2581, y 1335-1843). Seen close by: lifting sashes with small panes in light frames, no outer shutters, narrow surrounds or none, big chimneys on nearly every house (brick shafts and broad whitewashed stacks with 4-6 holes), boarded dormers under tiled roofs, two houses with thin-barred balconies, one tiled hood over a window, whitewash, no belts, corner strips or parapets. A for 1873.",
+    "A plan of Coimbra about 1500 drawn over today's map: Trindade, 'A Praca e a Rua da Calcada', p. 125 fig. 2 (library/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf, 3000 x 2250). Streets, blocks, wall with barbican, brook, banks, bridge, monasteries. No entry of streets.json cites it, and 30 of our 150 streets of 1500 are guesses.",
+    "The Calcada and the east side of the Praca house by house in 1532, with storeys and places against the Almedina gate and the towers: same article figs 1, 5, 11, 12 (pp. 124, 133, 148, 149), and the street front in Trindade 2002 p. 142. This allows the street to be built from the register and not by chance.",
+    "Arco de Jorge Vaz: a passage between two houses over the south end of the Calcada by the Portagem, named since the 16th century, pulled down on 10 January 1859 after a fire (article p. 140 note 64; library/anjinho-2008 line 328; library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf.txt lines 810-850, which says it is on Miranda's plan). Not in monuments.json, nor found in our cards. To add for 1660 and 1777; for 1500 only a question; gone by 1873.",
+    "Casa Medieval, Rua do Sargento-Mor: Trindade p. 50 prints about 10.7 m for the front without the roof, ours is 7.1 m. The old photograph (article p. 137, fig. 6) with a woman beside the door supports our survey: at 10.7 m she would be over two metres tall. Keep our size and record the disagreement in the dossier.",
+    "Another surviving house of about 1500: Travessa da Rua Velha, two storeys, front about 5.5 m high, Manueline portal (Trindade p. 50 with photograph; Cunha pp. 44, 191). Not in our data.",
+    "Gardens behind houses: 28 houses with gardens in the register of 1532; on the uphill side of the Calcada they reach the barbican (Trindade pp. 144-145, 148). For yards.ts in 1500.",
+    "The village house type of the plain near Coimbra: one long low storey of plastered adobe (Corticeiro de Cima, Cantanhede). The paper only names the 'Baixo Mondego' and 'Gandaresa' types and sends to Galhano and Oliveira 1994, pp. 193-194, 205-208, 219-224: a book worth getting for the villages.",
+    "The Baixa today: two to five storeys, mostly three or four, heights 7-17 m, mostly 9-15 m (Cunha p. 89). A check for our heights of 2026 there.",
+    "Agreements worth keeping: two-storey houses of about 1500 some 5.5 m to the eaves (ours 4.9-5.5); roofs of one or two slopes, hipped only for prestige (Trindade pp. 64-65).",
+    "To be put right in newdocs/houses/elements.json, which I may not touch: measured.tombo_1532 holds 26 of the 44 houses; the villa's direction is known and its lowest floor is plastered; '2-3 %' chimneys in 1500 and '39 of 60' on Rua da Sofia do not stand.",
+    "Lead only: Raul Lino had several houses in Coimbra (Craveiro, 'Raul Lino em Coimbra', Mundo da Arte 15, 1983, pp. 31-44, cited in the villa's article; library/anjinho-2008 line 620). Useful for the avenues of 1934."
+   ]
+  }
+ },
+ {
+  "key": "watson",
+  "facts": [
+   {
+    "place": "santa-clara-velha",
+    "what": "The round window is on the south side of the old church. Fig. 30 shows it beside the bell tower. Checked against the SIPA plan DES.00008364 (north arrow) and photographs of about 1927, about 1935 and 1958: tower in the third bay from the west, round window in the fourth, both in the SOUTH wall.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "pp. 74-77, fig. 30; newdocs/watson/watson-compare-santa-clara-plan.jpg and watson-compare-santa-clara-south-side.jpg",
+    "years": "1500-2026",
+    "grade": "A",
+    "ours": "lib/town/monuments/medievalClara.ts: tower and round window on s < 0 (north wall), TOWER z = -BAY*4.5 (fifth bay from the west), rose at -BAY*3.5. Our own card says south side.",
+    "verdict": "ours is wrong",
+    "change": "Put both on s > 0 (the cloister side, x > 0). Tower centred at z = -BAY*2.5 (third bay from the west), rose stays at z = -BAY*3.5."
+   },
+   {
+    "place": "santa-clara-velha",
+    "what": "About 1905 the chancel of the old church is gone. Valle e Sousa's drawing of about 1904 shows an open chancel arch with lean-tos; our card puts a threshing floor where the main apse was. The side chapels were rebuilt only in 1934-35.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/books/c1900-1904-valle-e-sousa-santa-clara-velha-east-side-books-177.jpg",
+    "page": "pp. 74-77",
+    "years": "1873 (B), 1934 (A)",
+    "grade": "A",
+    "ours": "medievalClara.ts draws the five-sided chancel and both chapels whole in every year",
+    "verdict": "ours is wrong",
+    "change": "1873 and 1934: no main apse, the chancel arch closed by low farm sheds, a level threshing floor behind it. For 2026 follow what stands today."
+   },
+   {
+    "place": "santa-clara-velha",
+    "what": "The church is a farm barn sunk in silt. The floor put in lies almost at the springing of the aisle arches; of the south door only the crown of the arch shows above the ground. By the tower a tiled open shelter with a terrace stands above one broad roof. Pictures show it from 1888 to about 1935; by 1958 it is gone.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "pp. 75-77, fig. 30",
+    "years": "1873 (B), 1934 (A)",
+    "grade": "A",
+    "ours": "santa-clara-velha has no farm additions in any year. The height of the land we give it in 1873 and 1934 was not checked.",
+    "verdict": "ours lacks it",
+    "change": "1873 and 1934: add the tiled open shelter on posts beside the tower above the roof. Check that the land reaches the crown of the south door's arch."
+   },
+   {
+    "place": "bishops-loggia",
+    "what": "The loggia has seven arches on Doric columns below, Ionic columns with a straight architrave above, a wooden ceiling, and a balustrade only between the outer columns. Haupt's drawing, a photograph of 1913 and the 1940s measured drawing also give seven arches. On that drawing the upper storey has one column per bay and runs two bays farther north (nine in all). The court side is open at the ground.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/gaps1/c1935-1945-1940s-museum-west-front-drawing-gaps1-46.jpg",
+    "page": "p. 255",
+    "years": "1660-2026",
+    "grade": "A",
+    "ours": "modernPalace.ts line 60: n = 8 arches over 24.6 m; line 75: posts at every half bay upstairs (n*2); stone rail at the ground on both sides",
+    "verdict": "ours is wrong",
+    "change": "n = 7 (3.51 m a bay); upstairs one Ionic column over each lower one; no ground rail towards the court. Check whether the upper storey should run two bays farther north. The retaining wall below is 50-60 ft, about 15-18 m."
+   },
+   {
+    "place": "bishops-palace",
+    "what": "A fountain stands in the middle of the bishops' court. Haupt and a photograph of about 1905 show it too: a round-cornered basin with a carved shaft and bowl.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/alta/c1890-1912-bishops-palace-court-alta-160.jpg",
+    "page": "p. 255",
+    "years": "1777, 1873, 1934",
+    "grade": "A",
+    "ours": "modernPalace.ts has no fountain in the court. Our card paco-episcopal dates the fountain 1672-83.",
+    "verdict": "ours lacks it",
+    "change": "Add the fountain in the middle of the court from about 1680 on (years 1777, 1873, 1934). Whether it stands there in 2026 was not checked."
+   },
+   {
+    "place": "bishops-palace",
+    "what": "On the south side of the court a stair on a half-arch climbs to a small porch. Its steep pointed roof rests on two walls and ONE small column. The photograph of about 1905 shows a square plan.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "pp. 255-256",
+    "years": "1660-1934",
+    "grade": "A",
+    "ours": "modernPalace.ts, palace: a six-sided roof on six posts",
+    "verdict": "ours is wrong",
+    "change": "Square porch in the corner: two walls, one column at the free corner, four-sided steep tiled roof, half-arch under the stair."
+   },
+   {
+    "place": "sao-miguel",
+    "what": "The chapel's door to the court is double, with a middle post of three shafts. Flat trefoil heads, above them a great trefoil with a cross-shaped top and shields, twisted side shafts ending in pinnacles, four long steps. The post is still there in photographs of 1939, 1941, 1954 and 1955-75.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 160, fig. 54",
+    "years": "1660, 1777, 1873, 1934",
+    "grade": "A",
+    "ours": "modernUniversity.ts, saoMiguel: one arch at u 53, half width 1.25, no middle post",
+    "verdict": "ours is wrong",
+    "change": "Two door leaves with a middle post, trefoil heads, twisted side shafts with pinnacles, four steps. For 2026 check first: a caption in the catalogue (gaps1-460) says the post was later taken out."
+   },
+   {
+    "place": "sao-miguel",
+    "what": "Beside the door the wall is smooth and white. The two windows have a broken Manueline head and stand on small corbels. To the right is a baroque stone door with a balcony window over it, already there in Laurent's view of 1869. Corbelled cornice and merlons run above.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 160, fig. 54",
+    "years": "1873-2026 (windows also 1660, 1777)",
+    "grade": "A",
+    "ours": "saoMiguel: plain round-headed windows at u 44, 59.5, 66; buttress blocks at u 49.4 and 56.6; no baroque door seen in the builder",
+    "verdict": "ours is wrong",
+    "change": "Take away the buttresses at u 49.4 and 56.6; give the windows the broken Manueline head and corbels; add the baroque door with its balcony to the right for 1873, 1934 and 2026 (its year is not in this source)."
+   },
+   {
+    "place": "se-velha",
+    "what": "The roofs of the old cathedral are flat and paved, with the lantern windows just above. In Paz dos Reis's view from the University tower (1905) the nave roof is pale and smooth beside dark house tiles. A photograph of 1910-50 shows a very low gable laid with flat tiles, and SIPA calls it a terrace of ceramic slabs.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/portugal/1905-paz-dos-reis-roofs-from-the-university-tower-north-portugal-375.jpg",
+    "page": "p. 51; newdocs/watson/watson-compare-se-velha-roof-and-loggia-1905.jpg",
+    "years": "1873 (B), 1934 (A)",
+    "grade": "A",
+    "ours": "medievalSe.ts lines 60-61: old barrel tiles ('tileOld'), nave ridge 2.4 m over the wall walk, transept 1.6. The dossier measures only about 1.6 for the nave.",
+    "verdict": "ours is wrong",
+    "change": "Nave: flat brick or ceramic paving in place of barrel tiles for 1873 and 1934, ridge lowered to about 1.6 m over the foot. For 1500-1777 the same is likely but not shown (B). 2026 keeps the new orange tiles."
+   },
+   {
+    "place": "sao-bento-church",
+    "what": "The front was never finished. Three arches to the porch, the middle one wider and higher; three shell-headed niches; then three windows, two oblong with a round one between, all in rectangular frames; broad pilasters below, thin tall Doric ones above. Over the cornice only an unfinished gable end. Two oblong towers never rose above the roof.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/world/c1886-1890-haupt-s-bento-fassade-world-106.jpg",
+    "page": "p. 257",
+    "years": "1660, 1777, 1873",
+    "grade": "A",
+    "ours": "modernChurches.ts, collegeChurch/churchFront: a finished gable with cross and finials, one rectangular middle window",
+    "verdict": "ours is wrong",
+    "change": "Raw broken gable without cross or finials; three windows (middle one round) in square frames; three shell niches; middle arch wider and higher; two flat-topped tower stumps level with the roof."
+   },
+   {
+    "place": "sao-bento-church",
+    "what": "The size disagrees. Watson: about 50 m long inside, nave about 18.3 x 10.7 m. Haupt's plan by its own bar: 51.5 x 23.6 m outside. But Haupt overstates widths: his front of Santa Cruz measures 23.5 m where 18.45 stands.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/world/c1886-1890-haupt-s-bento-kirche-world-112.jpg",
+    "page": "p. 257",
+    "years": "1660-1873",
+    "grade": "B",
+    "ours": "monuments.json sao-bento-church size [22, 47.5, 24], from town plans of 1764 and 1893",
+    "verdict": "sources disagree",
+    "change": ""
+   },
+   {
+    "place": "colegio-novo",
+    "what": "Fig. 96, called 'Misericordia', shows the cloister of the Colegio Novo. Three wide arches a side; between them pairs of fluted Doric columns with a square-headed opening, no pairs in the corners. Upstairs square-headed windows with short Ionic columns, iron balconies over the pairs; small obelisks with balls on the cornice. At the left a round stone well under a conical tiled roof.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/world/c1886-1890-haupt-misericordia-hof-world-98.jpg",
+    "page": "p. 255, fig. 96",
+    "years": "1660-2026 (iron balconies: 1873-1934)",
+    "grade": "A",
+    "ours": "monuments.json colegio-novo, builder 'college': a generic arcaded ring; evidence.json already calls it a common box",
+    "verdict": "ours is wrong",
+    "change": "Its own court: three broad arches a side with coupled Doric columns between, square openings between the pair, windowed upper floor, obelisks over the columns, round well with a conical roof."
+   },
+   {
+    "place": "colegio-novo",
+    "what": "Watson gives this court to the Misericordia of 1590. By our sources it is the canons' Colegio Novo: begun 1593, cloister 1596. The Misericordia moved in only in 1841-42.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 255",
+    "years": "1593 on",
+    "grade": "A",
+    "ours": "card colegio-novo: 1593, cloister 1596; the catalogue names Haupt's sheet rightly",
+    "verdict": "ours agrees",
+    "change": ""
+   },
+   {
+    "place": "sao-domingos",
+    "what": "Only the chancel, its flanking chapels and the transept were ever built. Of the transept vaults there is only the springing. About 1905 the church was full of coaches and cabs, with broken gilt stone altarpieces behind them.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "pp. 256-257",
+    "years": "1660-1934",
+    "grade": "A",
+    "ours": "monuments.json sao-domingos [27, 31, 18], drawn as a finished church and turned the wrong way (already in review/cruz.md no. 3)",
+    "verdict": "ours is wrong",
+    "change": "Draw a truncated head: chancel, side chapels and transept with a rough closing wall where the nave should begin; no finished front, no tower. 1873 and 1934: a wide coach door."
+   },
+   {
+    "place": "sao-tomas",
+    "what": "Cloister of Sao Tomas: arches in pairs between big square buttresses that rise to the roof, Ionic capitals below; upstairs thin Doric columns under a straight architrave.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 242",
+    "years": "1660, 1777, 1873 (gone 1928)",
+    "grade": "A",
+    "ours": "monuments.json sao-tomas, builder 'college': generic arcade; evidence.json calls it a common box",
+    "verdict": "ours is wrong",
+    "change": "Cloister bay = pair of round arches between full-height square buttresses; upper floor = slim columns with a straight beam."
+   },
+   {
+    "place": "carmo",
+    "what": "Cloister of the Carmo: the same scheme as Sao Tomas, with twice as many small columns on the upper floor.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 242",
+    "years": "1660-2026",
+    "grade": "A",
+    "ours": "monuments.json carmo, builder 'college': generic arcade",
+    "verdict": "ours is wrong",
+    "change": "As at Sao Tomas, with the upper columns doubled in number."
+   },
+   {
+    "place": "carmo-church",
+    "what": "The Carmo church is a hall about 135 ft long with the chancel and nearly 40 ft wide (41 x 12 m inside), two rectangular chapels and one half-round on each side. The Graca next door is almost the same, plain outside.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 257",
+    "years": "1660-2026",
+    "grade": "A",
+    "ours": "carmo-church [21.5, 42.2, 18], graca-church [21.6, 37.6, 17]",
+    "verdict": "ours agrees",
+    "change": ""
+   },
+   {
+    "place": "se-velha-sacristy",
+    "what": "The sacristy of 1593 is lit by a large half-round window at its NORTH end. It has a coffered barrel vault and is entered from the south transept by a curved passage round the south apse.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 256; plan p. 49",
+    "years": "1660, 1777, 1873",
+    "grade": "A",
+    "ours": "medievalSe.ts, seVelhaSacristy: three equal small windows on every side",
+    "verdict": "ours is wrong",
+    "change": "North end: one large half-round window high up in place of the three; add the low curved passage round the south apse to the south transept."
+   },
+   {
+    "place": "se-velha-sacristy",
+    "what": "His rough plan gives the sacristy about 17.4 x 9.1 m outside, turned about 3 degrees, its north end about 2 m farther north than ours. Craveiro 2011 ends it at the middle line of the north apse, which is where ours ends.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); library/craveiro-2011",
+    "page": "plan p. 49; newdocs/watson/measured.json",
+    "years": "1660-1873",
+    "grade": "B",
+    "ours": "box x -6.6 to 9.9, depth 44 to 55.4 (16.5 x 11.4), after Elsden 1772",
+    "verdict": "sources disagree",
+    "change": ""
+   },
+   {
+    "place": "se-velha",
+    "what": "West front about 1905 (fig. 19): terrace with balustrade, fountain in a round arch near the corner, belfry on the porch with two openings in front and one at the side, a restored slit in the north bay, tracery in the great window. He dates the belfry 1837; the dossier has 1839.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "pp. 51-52, fig. 19",
+    "years": "1873, state of 1905",
+    "grade": "A",
+    "ours": "dossiers/se-velha.md and medievalSe.ts: terrace to 1933, fountain, belfry 1839-1933",
+    "verdict": "ours agrees",
+    "change": ""
+   },
+   {
+    "place": "santa-cruz",
+    "what": "The square before the church about 1905 has a palm in a round iron railing, an iron fence with stone posts and market umbrellas.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 209, fig. 69",
+    "years": "about 1905; for 1934 to be checked",
+    "grade": "A",
+    "ours": "not found among the things read (monuments.json); squares.ts was not opened for this",
+    "verdict": "ours lacks it",
+    "change": "No change for the nine years until a photograph of about 1934 shows whether palm and railing were still there."
+   },
+   {
+    "place": "santa-cruz",
+    "what": "Plan and text give a nave of 11.9-12.1 m, a front of 22 m and a sacristy of 15.8 x 7.9 m. SIPA plan DES.00013026 gives 15.3 x 10.7 for the sacristy; the true front is 18.45. He also names Marcos Pires as first architect; our sources name Boitaca first.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908); images/gaps1/c1935-1970-santa-cruz-church-plan-gaps1-200.jpg",
+    "page": "pp. 204-206, 264",
+    "years": "1522 on",
+    "grade": "A",
+    "ours": "dossiers/santa-cruz.md: sacristy 15.5 x 10.8, nave 10.0-10.8 x 33.7; monuments.json: Boitaca, then Marcos Pires",
+    "verdict": "ours agrees",
+    "change": ""
+   },
+   {
+    "place": "santa-clara-nova",
+    "what": "The cloister of the new convent has coupled Doric columns between the arches; above, niches flanked by Ionic columns between square windows. Chancel at the south end, two-storied nuns' choir at the north. He gives 1640 as the start; our card has the king's order of 12 December 1647 and building from 1649.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 266",
+    "years": "1777-2026",
+    "grade": "A",
+    "ours": "modernChurches.ts, santaClaraNova: cloister with double columns below and gabled windows above, no niches",
+    "verdict": "ours lacks it",
+    "change": "Upper floor of the cloister: niches between pairs of Ionic columns, alternating with the square windows. Keep 1649."
+   },
+   {
+    "place": "se-nova",
+    "what": "Fig. 95 agrees with our front. The square about 1905 is beaten earth with young trees, a lamp post and a bench.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 255, fig. 95",
+    "years": "about 1905",
+    "grade": "A",
+    "ours": "modernChurches.ts, seNova; begun 1598 (his dates 1552 and 1580 are out of date)",
+    "verdict": "ours agrees",
+    "change": ""
+   },
+   {
+    "place": "ordinary houses",
+    "what": "For the whole country: plaster washed pink, yellow or white, low red pantile roofs, sash windows as a rule, chimneys that let the smoke out through arranged tiles rather than pots.",
+    "source": "architecture/portuguese-architecture-pg29370-images-3.pdf (Watson 1908)",
+    "page": "p. 276",
+    "years": "1873, 1934",
+    "grade": "C",
+    "ours": "lib/town/houses.ts and palette.ts were not opened for this comparison",
+    "verdict": "ours agrees",
+    "change": "Only check that 1873 and 1934 have sash windows and tiled smoke slits on the chimneys; not proved for Coimbra by this source."
+   }
+  ],
+  "worth": "Watson, Portuguese Architecture, 1908 (Project Gutenberg edition, 444 PDF pages; page numbers here are PDF pages).\n- What he saw and what the plates show: grade A for the state of about 1905. He came in three successive springs shortly before 1908 and does not name the years. It is most useful for 1873 and 1934, before the restorations of the 1930s to 50s.\n- Plan of the Se Velha: right to 2-5 % against what stands; good for checking, not for building.\n- Plan of Santa Cruz: the chancel is right, the widths of nave, front and sacristy are not. Haupt's plan of the same church overstates widths in the same way. Watson himself calls his plans rough.\n- Names of masters and years: old, not to be used without a newer source. Later work sets him right on Santa Cruz (Boitaca before Marcos Pires), the 'Misericordia' court (Colegio Novo), the Graca (Diogo de Castilho, 1543-55), the sacristy's lavabo (1598 in Craveiro 2011, he says 1593), the start of the new Santa Clara and of the Se Nova, and the bishops' north wing, whose Manueline look dates from 1895-96.\n- On ordinary houses he speaks of the whole country: grade C.",
+  "pictures": [
+   "None of these is in images/catalogue.json. All are from the Gutenberg edition of Watson 1908, about 770 x 1000 px. The Coimbra plates carry no photographer's name, while other plates in the book are credited to E. Biel or L. Oram. The preface thanks friends for getting photographs, so Watson as photographer is likely but not proved. The book is out of copyright on his death in 1934.",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-plan-se-velha.png: plan of the Se Velha with sacristy, passage and north walk of the cloister, scale in feet, about 1905, drawn from Watson's rough measurements",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-plan-santa-cruz.png: plan of Santa Cruz, scale in feet, about 1905, from rough measurements",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig18-se-velha-interior.jpg: Se Velha, inside, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig19-se-velha-west.jpg: Se Velha, west front with terrace, fountain and belfry, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig30-santa-clara-velha.jpg: old Santa Clara from the south as a farm barn, tower, round window and roof shelter, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig51-sala-dos-capelos.jpg: ceiling of the University's great hall, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig54-university-chapel-door.jpg: door of the University chapel with its middle post, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig69-santa-cruz-west.jpg: Santa Cruz, west front and square with palm, railing and market umbrellas, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig70-santa-cruz-cloister.jpg: Santa Cruz, Cloister of Silence, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig75-se-velha-reredos.jpg: Se Velha, high altar, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig95-se-nova.jpg: Se Nova and its square, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig96-colegio-novo-cloister.jpg: cloister of the Colegio Novo, called Misericordia in the book, about 1905",
+   "C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/watson-fig99-santa-cruz-sacristy.jpg: Santa Cruz, sacristy, about 1905",
+   "For work only, not to be shown (they hold photographs whose holders must be asked): watson-compare-santa-clara-plan.jpg, watson-compare-santa-clara-south-side.jpg, watson-compare-se-velha-roof-and-loggia-1905.jpg in the same folder"
+  ],
+  "left": "Full report in Russian: C:/work/coimbra/docs/coimbra-timeline/newdocs/watson.md; measured points: C:/work/coimbra/docs/coimbra-timeline/newdocs/watson/measured.json.\nNot in Watson: the Manga garden; the old Misericordia on the market square.\nNot checked:\n- the height of our land at old Santa Clara in 1873 and 1934 (the measure is the south door: only the crown of its arch shows);\n- when the middle post of the University chapel's door was taken out, and whether it was (it is there in 1954 and in a picture of 1955-75; our only word for the removal is a caption);\n- whether the fountain still stands in the bishops' court in 2026;\n- the square before Santa Cruz about 1934;\n- lib/town/houses.ts, palette.ts and squares.ts;\n- Alarcao 2013 was not opened itself, only what the dossiers already take from it;\n- figs 71-74 and 76 (tomb, pulpit, cloister relief, stalls, chapel of Sao Pedro) were taken out but give nothing for the outside of the buildings; the treasury pieces were passed over.\nWorth finding: a good scan of the 1908 printing (larger plates); the DGEMN survey drawings of old Santa Clara before 1934; a dated photograph of the chapel door after 1975; a view of the Se Velha roofs between 1860 and 1890.",
+  "checked": {
+   "verdicts": [
+    {
+     "what": "1. santa-clara-velha: bell tower and round window on the SOUTH side",
+     "holds": "holds",
+     "why": "Seen myself. SIPA plan DES.00008364 with its north arrow puts the tower stair in the third bay from the west and the round window in the fourth, both in the south wall. Photographs of 1872, c.1927, c.1935, 1954 and 1958 agree, as does the thesis of Rita Cruz (pp. 62-65). In medievalClara.ts both stand on s < 0, the north, while our own card says south.",
+     "change": "Put both on s > 0. Tower axis about 20 m from the west face (z = -BAY*2.5 is right). The window axis measures about 27 m on the plan, so z = -27 is better than -BAY*3.5 (-28.5)."
+    },
+    {
+     "what": "2. santa-clara-velha: chancel gone about 1905",
+     "holds": "partly",
+     "why": "True, but too narrow. The thesis (library/up-150403, pp. 53-55, 77, 97) says only pieces of the apse were left at the end of the 18th century, beside a recent threshing floor. Rebuilding the chancel was proposed in 1934 and never done, so it is missing in 2026 as well. The outer shape is also wrong in every year: the plan shows side chapels rectangular outside and an apse of three sides, where we draw polygonal chapels and five sides.",
+     "change": "No whole main apse in 1777 (B), 1873, 1934 and 2026 (A). In 2026 only its first straight vaulted bay stands, between low flat-topped side chapels. In 1873 and 1934 there are farm sheds and a level threshing floor behind the arch. In all years make the side chapels rectangular outside, and give the whole apse three sides in 1500 and 1660."
+    },
+    {
+     "what": "3. santa-clara-velha: a farm barn sunk in silt, with a tiled shelter by the tower",
+     "holds": "partly",
+     "why": "The state is real and ours has none of it. But 1873 is proved directly by photographs of 1872 (images/portugal/1872-santa-clara-a-velha-south-side*.jpg), so its grade is A, not 'from 1888'. 1934 is a different state: the farm left in 1928, its dwelling walls were pulled down, and the roof annexe went about 1934-35. I did not check the height of our land there.",
+     "change": "1873: shelter on posts beside the tower, terrace with crenels, barred windows, a balcony over the arch in the second bay, ground up to the crown of the south door's arch, a ragged tower top. 1934: an emptied church, at most the terrace and shelter still up, no working farm."
+    },
+    {
+     "what": "4. bishops-loggia: seven arches, Ionic columns above, upper storey two bays longer",
+     "holds": "partly",
+     "why": "Seven arches, one Ionic column per bay above, nine upper bays, a balustrade only on the outer side and an open court side are all there in Haupt, the photographs of 1905-34 and the 1940s measured drawing. The proposed bay of 3.51 m is wrong. By the scale of the measured west and south fronts, seven arches take about 19.5-20.5 m, or 2.8-2.9 m each. Our 24.6 m is the length of the nine upper bays.",
+     "change": "n = 7 at about 2.9 m (about 20 m), with blank wall under the two northern upper bays. Upper storey of nine bays, about 25-26 m, one Ionic column per bay under a straight beam. No ground rail towards the court. Do not stretch seven arches over 24.6 m."
+    },
+    {
+     "what": "5. bishops-palace: fountain in the middle of the court",
+     "holds": "holds",
+     "why": "Watson p. 255, Haupt, and photographs of 1905, 1913, 1934 and 1955-75 show it. SIPA 5683 describes it at the centre of the court, built 1672-83 and restored in the works of 2006-12. modernPalace.ts has none.",
+     "change": "Add it from about 1680 for 1777, 1873, 1934 and also 2026: round-cornered basin, carved shaft and bowl."
+    },
+    {
+     "what": "6. bishops-palace: porch on two walls and one column",
+     "holds": "holds",
+     "why": "Text pp. 255-256, the photograph of about 1905 and a mid-20th-century one by Novais show two walls, one column, a steep four-sided tiled roof and a half-arch under the stair. Ours is a six-sided roof on six posts.",
+     "change": "As proposed, and keep it for 2026 too. No picture seen shows it removed, but I saw no photograph of today."
+    },
+    {
+     "what": "7. sao-miguel: double door with a middle post",
+     "holds": "partly",
+     "why": "The door is double, but the three-shaft post Watson saw is of 1895. Pimentel (pim.txt, note 1390) says it replaced a Renaissance column with a Corinthian capital put in during the 1540s. The photograph images/portugal/1870-university-chapel-door-portugal-607.jpg shows that column. He calls the post of 1895 the present one, so the caption about its removal is not borne out. Our door also stands in the wrong place: on SIPA's measured front DES.00041357 it is at u 63.5, ours is at 53.",
+     "change": "Move the door to u 63.5. 1660, 1777 and 1873: two leaves with one smooth Corinthian column between, plaster up to the carving until 1896. 1934 and 2026: the triple-shaft post. Trefoil heads, twisted side shafts and pinnacles in all years; whole door about 4.9 m wide and 8.6 m high to the cross."
+    },
+    {
+     "what": "8. sao-miguel: smooth wall, Manueline windows, baroque door, no buttresses",
+     "holds": "partly",
+     "why": "The windows with broken heads on corbels are right. The baroque door is real (Laurent 1869) but is already ours: the 'university' builder draws it at u 78.6, where the measured front gives 73.6. Taking away the blocks at u 49.4 and 56.6 is wrong as put. They stand for the real quoined corners, at 49.9 and 56.3, of a projecting body whose eaves are 2-3 m above the nave's.",
+     "change": "Replace the two blocks by that projecting higher body (u 49.9 to 56.3, eaves about 15 m against 12.3 m). Nave windows at u 58.5 and 68.2 with the broken Manueline head and corbels, chancel window at 45.4. Move the existing baroque door from 78.6 to 73.6 and do not add a second."
+    },
+    {
+     "what": "9. se-velha: flat paved roofs, not barrel tiles",
+     "holds": "holds",
+     "why": "Watson p. 51, the 1905 view from the tower and a photograph of 1910-50 show pale smooth terraces beside dark house tiles. SIPA 2673 describes terraces clad in ceramic plates. The air photograph of 2018 still shows a smooth brown nave; orange comes only with the works of 2021-23. The builder has old barrel tiles and a ridge 2.4 m up.",
+     "change": "1873 (B) and 1934 (A): smooth ceramic paving in place of barrel tiles, on a very low gable. The 1.6 m ridge was measured from a 2026 photograph (plus or minus 0.4), so for the old roof it is only approximate. 1500-1777 likely the same (B). Leave 2026 as it is."
+    },
+    {
+     "what": "10. sao-bento-church: unfinished front",
+     "holds": "partly",
+     "why": "Text p. 257, Haupt's front of 1888 and the photograph of 1932 agree on three arches, shell niches, a round window between two oblong ones, and a raw gable. Two points are wrong. The window row has five openings, since each outer (tower) bay has one too. And there are no flat-topped tower stumps to see: one ragged gable slope runs over the whole front, tower bays included. Ours has a finished gable with cross and finials.",
+     "change": "One broad raw gable over the full width, no cross or finials, with an unfinished pedimented frame at its middle. Five windows: round in the centre in a square frame, two framed oblongs, one plain oblong in each outer bay. Three shell niches, middle arch wider and higher. No towers above the cornice. The dome is low and sits on a square block. Years 1660, 1777, 1873."
+    },
+    {
+     "what": "11. sao-bento-church: size",
+     "holds": "holds",
+     "why": "Watson's 164 ft inside with a nave of 60 by about 35 ft is on p. 257, and Haupt's plan with its bar gives a longer and wider church than ours. It is right to call this a disagreement: Haupt's bar overstates the width of Santa Cruz by a quarter, while ours follows town plans of 1764 and 1893.",
+     "change": "None. Keep 22 x 47.5. If the length is taken up again, look at it apart from the width."
+    },
+    {
+     "what": "12. colegio-novo: its own cloister (fig. 96)",
+     "holds": "partly",
+     "why": "Fig. 96, Haupt and a photograph of about 1900 show broad arches, paired fluted Doric columns with a square opening between, Ionic columns above, iron balconies, obelisks and a well with a conical roof. But 'three arches a side' holds only for the short sides. The measured plan in library/found/pics-alta/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5.pdf (around p. 219) shows four arches and three pairs on the long sides. Ours is the generic ring.",
+     "change": "Oblong court: short sides three arches and two column pairs, long sides four arches and three pairs. About 15.6 x 21.6 m inside if the block is 42.7 m wide (ours comes out 16.7 x 27). Square opening and carved panel between each pair, windowed upper floor, obelisks over the pairs. Well in the middle with a conical roof and wheel about 1900. Iron balconies only for 1873 and later."
+    },
+    {
+     "what": "13. colegio-novo is what Watson calls the Misericordia",
+     "holds": "holds",
+     "why": "Fig. 96 is the same court as Haupt's 'Misericordia-Hof' and the photograph of the Colegio Novo cloister. The plans book gives 1593 for the start, a cloister dated 1596 by its inscription, and the Misericordia receiving the building in 1841.",
+     "change": "None. Our card is right."
+    },
+    {
+     "what": "14. sao-domingos: only chancel, side chapels and transept built",
+     "holds": "holds",
+     "why": "Text pp. 256-257 says exactly this, and Castro 1867 and review/cruz.md no. 3 agree. Ours is a finished church facing the street. Watson does not say where the coaches went in, so the coach door's place is a guess.",
+     "change": "Truncated head turned round: the blind back wall of the chancel, with the duke's arms and a cross, stands on Rua da Sofia; the rough closing wall is at the other end, towards the river. No nave, front or tower. A coach door on the river or side face is E. For 2026 use another state: a shopping centre of 1981 inside the walls, the Treasurer's chapel moved to the museum in the 1960s."
+    },
+    {
+     "what": "15. sao-tomas: paired arches between buttresses",
+     "holds": "partly",
+     "why": "The lower floor is as told (p. 242) and ours is generic. But 'gone 1928' is wrong: SIPA 16282 says the cloister is the one part that survives, inside the Palace of Justice. The upper floor was also reworked by Joao Machado in 1895-1907, so Watson may describe the new work. Our card already gives 18.4 x 18.2 m and three groups of arches a side.",
+     "change": "Court 18.4 x 18.2 m, three groups of paired arches a side on Ionic capitals between square buttresses. Upper floor of thin Doric columns under a straight beam is B for 1660-1873. Keep the same cloister inside law-courts in 1934 and 2026; the 'school' builder has none."
+    },
+    {
+     "what": "16. carmo: the same cloister with more columns above",
+     "holds": "holds",
+     "why": "Text p. 242, and seen in plans, a section and photographs in universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5.pdf (pp. 142-150). Ours is a generic arcade with a walled, windowed upper floor.",
+     "change": "Two bays a side between full-height piers. Below, each bay has two round arches on one Ionic column. Above, an open gallery with three thin columns (four openings) a bay under a straight beam and a wooden roof. Court about 16 x 14.5 m, scaled by the church front of 21.5 m."
+    },
+    {
+     "what": "17. carmo-church and graca-church: size",
+     "holds": "holds",
+     "why": "Text p. 257: about 135 ft long with the chancel, nearly 40 ft wide, two rectangular chapels and one half-round a side, the Graca almost the same. That fits our outside sizes of 21.5 x 42.2 and 21.6 x 37.6.",
+     "change": "None on size. That the porch and towers are missing in our data is already in review/cruz.md no. 5."
+    },
+    {
+     "what": "18. se-velha-sacristy: large half-round window at the north end",
+     "holds": "partly",
+     "why": "The window and the passage from the south transept are in the text (p. 256) and ours has three equal windows on every face. But the 1772 plan (images/portugal/1772-plan-of-the-se-velha-to-be-used-as-the-church-of-portugal-161.jpg) also shows two ordinary windows in the north wall, at its ends, with a shallow recess between. It shows no window in the east wall and only closed recesses on the south.",
+     "change": "North end: two ordinary windows at the ends and one large half-round window high above the middle (its exact place is B, no picture of that end was found). East wall blind. No windows drawn on the south in 1772. Add the curved passage from the south transept round the south apse."
+    },
+    {
+     "what": "19. se-velha-sacristy: size",
+     "holds": "holds",
+     "why": "I opened his plan. It gives about 17.4 x 9.1 m, but he calls his plans rough, and his transept comes out 1.2 m too long. Ours follows the measured plan of 1772.",
+     "change": "None. Keep ours. The south part of the sacristy still stands today, so it should not vanish whole in 1912."
+    },
+    {
+     "what": "20. se-velha: west front about 1905 (fig. 19)",
+     "holds": "holds",
+     "why": "Seen in the plate: terrace with balustrade, fountain in a round arch near the corner, belfry with two openings in front, slit in the north bay. The builder has all of them.",
+     "change": "None. Keep 1839 for the belfry."
+    },
+    {
+     "what": "21. santa-cruz: palm, railing and umbrellas before the church",
+     "holds": "holds",
+     "why": "Fig. 69 shows them. For 1934, a stereo view of 1933 (images/world/1933-torras-street-santa-cruz-stereo-world-194.jpg) still shows the railing with stone posts and no palm before the door. The dossier keeps railing and steps until 1946-48.",
+     "change": "No palm before the door in 1934. Keep the oval railing with stone posts and the steps in 1873 and 1934."
+    },
+    {
+     "what": "22. santa-cruz: Watson's plan and measures",
+     "holds": "holds",
+     "why": "His figures stand in the text (nave 39 ft wide, sacristy 52 x 26 ft), and his plan's bar gives a front of 22 m where 18.45 stands. The figures quoted from the SIPA plan I did not measure again.",
+     "change": "None. Keep the dossier's measures and Boitaca first."
+    },
+    {
+     "what": "23. santa-clara-nova: niches in the upper cloister",
+     "holds": "holds",
+     "why": "Text p. 266 and three photographs (c.1903, c.1905, Novais) show niches between pairs of Ionic columns, alternating with windows. The small pediments sit over the niches, while ours puts gables over the windows. Our card already describes this rightly.",
+     "change": "Upper floor: niche with small pediment between paired Ionic columns, alternating with square windows that have stone balustrades. Balustrade with urns along the top, seven bays a side, rounded corners with a niche and basin. Take the gables off the windows. The cloister was finished in 1760, so all this from 1777 on. Keep 1649 for the convent."
+    },
+    {
+     "what": "24. se-nova: front and square (fig. 95)",
+     "holds": "holds",
+     "why": "The plate shows the finished front, a square of beaten earth, young trees and a lamp. No difference from our front was found by eye.",
+     "change": "None."
+    },
+    {
+     "what": "25. ordinary houses: colours, roofs, sashes, chimneys",
+     "holds": "partly",
+     "why": "On p. 276 the pink, yellow and white walls are said of country houses and the chimneys of the country near Lisbon, not of Coimbra or of the whole country alike. Only sash windows are given as a general rule, and houses.ts already uses them in later years.",
+     "change": "None. Grade C for sashes and D for the chimneys. Do not add smoke slits on this source."
+    }
+   ],
+   "missed": [
+    "University chapel (Watson p. 160, checked on SIPA DES.00041357): the whole front is laid out wrongly in ours. The door stands about 10.5 m from its true place (u 53 against 63.5), the baroque door 5 m off (78.6 against 73.6), and the higher projecting chancel body between u 49.9 and 56.3 is missing.",
+    "University chapel door: the post in Watson's fig. 54 is a work of 1895 (Pimentel, note 1390). For 1660, 1777 and 1873 a single smooth Renaissance column stood there. Copying the plate back into the older years would be an error.",
+    "Old Santa Clara, west front: about 1906 the west rose was destroyed and a door with an iron balcony was in its place; the rose was rebuilt about 1934-35. Ours shows the rose in every year. For 1873 I saw no picture of the west front (B).",
+    "Old Santa Clara, tower and roof: the tower's pointed gable was rebuilt only at the end of 1935, so it should be ragged in 1873 and 1934. Until 1935 one roof covered all three naves; since then the nave has its own gable and the aisles separate lean-to roofs. Ours has one roof and a clean gable in every year.",
+    "The cloister of Sao Tomas (p. 242) still stands inside the Palace of Justice (SIPA 16282). Our law-courts entry (1934, 2026) has no cloister.",
+    "A better source than Watson for the college cloisters is already in our library: library/found/pics-alta/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5.pdf has measured plans, sections and photographs of the Carmo (pp. 142-150) and the Colegio Novo (about pp. 218-234). Build from it, not from Watson's words.",
+    "Bishops' palace: by the measured south front the south block is about 18.5-19.5 m wide; ours is 13.7 m.",
+    "Santa Cruz, west door (p. 207): the great arch, about 18 ft wide, was once divided by a middle post with a figure of Christ, and about 1905 the front stood several feet below the street. dossiers/santa-cruz.md already has both; check that the model shows the post in 1660.",
+    "Santa Cruz, Cloister of Silence (p. 208): the upper walk has a wooden roof and three flat arches to each bay on short round shafts; the buttresses run up in front of it and end in a cross; the fountain stands under a vault in the north-east corner. The first reader did not report it; I did not compare the model bay by bay.",
+    "Celas (pp. 72-73): cloister of round arches on coupled columns with carved capitals of about 1300, more than half of the arcades rebuilt in the 17th century; nuns' choir to the west of the round church, chancel to the east. Not reported by the first reader. The capitals and the rebuilt part matter for 1660 and later."
+   ]
+  }
+ }
+]

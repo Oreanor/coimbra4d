@@ -1,0 +1,310 @@
+{
+ "id": "quinta-do-regalo",
+ "kind": "manor",
+ "name": {
+  "en": "Quinta do Regalo",
+  "pt": "Solar da Quinta do Regalo",
+  "ru": "Кинта-ду-Регалу"
+ },
+ "also": [
+  "Casa do Regalo",
+  "Quinta do Meio"
+ ],
+ "at": [
+  -8.48679,
+  40.23804
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1600,
+ "short": {
+  "en": "Summer house of the Pereira Coutinho, the family that was given Bahia in Brazil. Built about 1600 by the fields of the Mondego, with a cool room of five stone bays round a fountain, one of few left near the city.",
+  "pt": "Casa de verão dos Pereira Coutinho, a família a quem coube a Bahia, no Brasil. Feita por 1600 junto aos campos do Mondego, com uma casa de fresco de cinco panos de pedra e fonte, das poucas que restam perto da cidade.",
+  "ru": "Летний дом Перейра Коутинью, семьи, которой пожаловали бразильскую Баию. Построен около 1600 года у полей Мондегу. При нём прохладный павильон в пять каменных звеньев с фонтаном: под городом таких осталось немного."
+ },
+ "life": [
+  {
+   "year": 1600,
+   "about": true,
+   "what": "built",
+   "patron": "Família Pereira Coutinho",
+   "sure": "scholar",
+   "src": [
+    "dgpc",
+    "sipa"
+   ],
+   "text": {
+    "en": "The Pereira Coutinho of Coimbra built the house between the last years of the 16th century and about 1610, as a place for the summer. Their chief house was in the city.",
+    "pt": "Os Pereira Coutinho, de Coimbra, fizeram a casa entre os últimos anos do século XVI e cerca de 1610, para o verão. A casa principal era na cidade.",
+    "ru": "Семья Перейра Коутинью из Коимбры построила дом между концом XVI века и примерно 1610 годом, чтобы жить здесь летом. Главный их дом стоял в городе."
+   }
+  },
+  {
+   "year": 1890,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "text": {
+    "en": "João Maria Coutinho Cerveira, the last of the family to own it, could not pay a debt. The house went to the man he owed.",
+    "pt": "João Maria Coutinho Cerveira, o último da família a possuí-la, não pôde pagar uma dívida. A casa passou para o credor.",
+    "ru": "Жуан Мария Коутинью Сервейра, последний владелец из этой семьи, не смог вернуть долг. Дом перешёл к кредитору."
+   }
+  },
+  {
+   "year": 1985,
+   "about": true,
+   "what": "restored",
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "text": {
+    "en": "The house was repaired in the 1980s and the rooms done anew, with kitchen and dining room below and bedrooms and library above, as in the old order.",
+    "pt": "A casa foi restaurada nos anos 80 e o interior remodelado, com a cozinha e a sala de jantar em baixo e os quartos e a biblioteca em cima, segundo a ordem antiga.",
+    "ru": "В 1980-х дом отремонтировали, а комнаты обновили: кухня и столовая внизу, спальни и библиотека наверху, как было заведено встарь."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "council"
+   ],
+   "text": {
+    "en": "The city put the house on its list of buildings of cultural interest, under the name Quinta do Meio (Casa do Regalo).",
+    "pt": "A Câmara incluiu a casa na lista do património com interesse cultural, com o nome Quinta do Meio (Casa do Regalo).",
+    "ru": "Город внёс дом в список зданий, ценных для культуры, под названием Кинта-ду-Мейу (Каза-ду-Регалу)."
+   }
+  },
+  {
+   "year": 2017,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "dgpc",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 7 December the house, gardens, chapel, porch, fountain and tank were listed as a monument of public interest. The owner had asked for it in 2013.",
+    "pt": "A 7 de dezembro o solar, os jardins, a capela, o telheiro, a fonte e o tanque foram classificados como monumento de interesse público. O proprietário pedira-o em 2013.",
+    "ru": "7 декабря дом, сады, капеллу, навес, фонтан и бассейн взяли под охрану как памятник общественного значения. Хозяин просил об этом ещё в 2013 году."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1600,
+   "to": 1890,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "who": {
+    "en": "The Pereira Coutinho family",
+    "pt": "A família Pereira Coutinho",
+    "ru": "Семья Перейра Коутинью"
+   },
+   "how": {
+    "en": "Built for them",
+    "pt": "Feita para eles",
+    "ru": "Построен для них"
+   }
+  },
+  {
+   "from": 1890,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "who": {
+    "en": "A creditor of João Maria Coutinho Cerveira",
+    "pt": "Um credor de João Maria Coutinho Cerveira",
+    "ru": "Кредитор Жуана Марии Коутинью Сервейры"
+   },
+   "how": {
+    "en": "In payment of a debt; his name is not given",
+    "pt": "Em pagamento de uma dívida; não se diz o nome",
+    "ru": "В уплату долга; имя не названо"
+   }
+  }
+ ],
+ "best": {
+  "from": 1610,
+  "to": 1700,
+  "sure": "scholar",
+  "src": [
+   "dgpc"
+  ],
+  "text": {
+   "en": "In the hot months the family left the city for this house. They lived on the upper floor, with its porched verandas; kitchens and servants were below, behind the arcade. By the road stood the \"regalo\", the delight, whose name the farm bears: a stone front open to the air, with niches between rough pillars and a spout running into two tanks. One sat there for the cool. Mass was said in their own chapel, before a stone altarpiece from a Coimbra workshop.",
+   "pt": "Nos meses de calor a família trocava a cidade por esta casa. Vivia no andar nobre, de varandas alpendradas; cozinhas e criados ficavam em baixo, atrás da arcada. Junto à estrada estava o «regalo», de que a quinta tem o nome: uma casa de fresco em pedra, com nichos entre pilares rusticados e uma bica a correr para dois tanques. Ali se estava ao fresco. A missa dizia-se na capela da casa, diante de um retábulo de pedra de oficina coimbrã.",
+   "ru": "В жаркие месяцы семья перебиралась из города сюда. Жили наверху, где крытые веранды; кухни и слуги были внизу, за аркадой. У дороги стоял тот самый «регалу», «услада», чьё имя носит и усадьба: каменный павильон, открытый воздуху, с нишами между грубо тёсаными столбами и струёй, бегущей в два бассейна. Там сидели в прохладе. Мессу служили в домовой капелле, перед каменным алтарём коимбрской мастерской."
+  }
+ },
+ "today": {
+  "year": 2025,
+  "sure": "press",
+  "src": [
+   "dgpc",
+   "guests",
+   "air"
+  ],
+  "text": {
+   "en": "Lived in and very well kept, said the heritage office in 2017; it now takes paying guests. The house stands alone among fields and orchards by the motorway, with the armorial gate and the cool house on the road.",
+   "pt": "Habitada e muito bem conservada, dizia a DGPC em 2017; hoje recebe hóspedes. A casa está isolada entre campos e pomares, junto à autoestrada; o portão armoriado e a casa de fresco dão para a estrada.",
+   "ru": "В 2017 году ведомство наследия писало, что дом жилой и прекрасно ухожен; теперь здесь принимают постояльцев. Он стоит один среди полей и садов у автомагистрали, ворота с гербом и павильон выходят на дорогу."
+  }
+ },
+ "told": {
+  "en": "Many families of the city had a farm by the river for the hot months. This one belonged to the Pereira Coutinho, whose name stands among the first lords of Bahia, across the ocean. They built nothing loud here: an arcade, two verandas, a stair at the side. The show was kept for the cool. By the road is a small stone front in five parts, rough and grand like a grotto, with an arch in the middle and water under it. A house of three centuries was then lost for one unpaid debt. The stone altarpiece has left the chapel, but water room, arcade and verandas are here, almost as they were.",
+  "pt": "Muitas famílias da cidade tinham uma quinta junto ao rio para os meses de calor. Esta era dos Pereira Coutinho, nome que está entre os primeiros senhores da Bahia, do outro lado do mar. Aqui não fizeram nada de vistoso: uma arcada, duas varandas, uma escada ao lado. O aparato ficou para a frescura. Junto à estrada há uma pequena fachada de pedra em cinco panos, tosca e grandiosa como uma gruta, com um arco ao meio e água por baixo. Três séculos de casa perderam-se depois por uma dívida. O retábulo de pedra saiu da capela, mas a casa de fresco, a arcada e as varandas estão cá, quase como eram.",
+  "ru": "У многих городских семей была усадьба у реки на жаркие месяцы. Эта принадлежала Перейра Коутинью, чьё имя стоит среди первых владетелей Баии, за океаном. Здесь они не построили ничего кричащего: аркада, две веранды, лестница сбоку. Всю пышность оставили для прохлады. У дороги стоит небольшой каменный фасад в пять частей, грубый и величавый, как грот, с аркой посередине и водой под ней. Три века владения пропали потом из-за одного долга. Каменного алтаря в капелле больше нет, но павильон, аркада и веранды на месте, почти такие же, как были."
+ },
+ "looks": [
+  {
+   "from": 1600,
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "text": "House: L-shaped plan, two floors, plain fronts; an arcade on the ground floor; porched verandas above, one of them with a row of columns; a stone stair at the side ending in a porched landing."
+  },
+  {
+   "from": 1600,
+   "sure": "scholar",
+   "src": [
+    "dgpc"
+   ],
+   "text": "Chapel apart, opposite the main door: rectangular doorway, gable with an oculus between pinnacles, bell-cote on top, a porch added; inside one nave, stone floor, coffered barrel vault of stone."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "ph3"
+   ],
+   "text": "House from the road (2025): it lies long and white on the hill above an orchard, red hipped roof, thick white chimney; at its western end the upper porch on thin stone columns."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "ph1"
+   ],
+   "text": "Cool house (2025): a stone front of five bays under a heavy cornice; pillars of squared blocks, one empty round-headed niche with a big keystone in each of the four side bays, plain panels beneath; the wide middle arch has a ribbed half-dome like a shell and stone seats inside, and a stone channel carries the water into a long tank with goldfish. An iron railing parts it from the road."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "ph2"
+   ],
+   "text": "Gate (2025): two square pillars of banded stone and a flat lintel; on it a scrolled stone panel with the arms between two small pyramids; a name in tiles on the left pillar."
+  },
+  {
+   "from": 1600,
+   "sure": "scholar",
+   "src": [
+    "dgpc",
+    "sipa"
+   ],
+   "text": "Cool house by the road: front of five bays parted by rusticated pillars, big stone niches, a round arch in the middle; beneath it a fountain with a spout and two rectangular tanks of different size. Gate with a coat of arms."
+  },
+  {
+   "from": 2018,
+   "sure": "document",
+   "src": [
+    "air"
+   ],
+   "text": "From the air (2018, 2025): the house is an L of red roofs, about 35 m by 17 m, its long arm north to south, on a rise north of the road EN 111; walled lawns with crossing paths and a pool on the west side, an outbuilding north-west, orchard to the east. The drive comes in a curve from the gate, about 110 m to the east."
+  }
+ ],
+ "open": [
+  "The builder by name: only the family is known.",
+  "The year the debt was paid with the house: \"until the end of the 19th century\", no more.",
+  "Where the stone altarpiece of the 16th century went.",
+  "SIPA places it at Cidreira, the heritage office at Geria: the house lies between the two.",
+  "The windows of the house cannot be counted from the road: trees stand before it. The arcade is on a side no photograph shows.",
+  "The other name, Quinta do Meio, stands only in the council’s list of 2009."
+ ],
+ "sources": [
+  {
+   "id": "dgpc",
+   "author": "DGPC, Catarina Oliveira",
+   "title": "Solar da Quinta do Regalo, jardins, capela, telheiro, fonte e tanque",
+   "year": 2017,
+   "url": "https://arquivo.pt/noFrame/replay/2018/http://www.patrimoniocultural.gov.pt/pt/patrimonio/patrimonio-imovel/pesquisa-do-patrimonio/classificado-ou-em-vias-de-classificacao/geral/view/19323108",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2018-https-patrimoniocultural-gov-pt-pt-patr-8fc9ee/text.txt"
+  },
+  {
+   "id": "ph1",
+   "author": "Threeohsix",
+   "title": "Solar da Quinta do Regalo, em 2025 - Foto 06 (photograph, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_do_Regalo,_em_2025_-_Foto_06.jpg",
+   "read": "whole",
+   "file": "library/commons-regalo-water-house-2025/commons-regalo-water-house-2025.jpg"
+  },
+  {
+   "id": "ph2",
+   "author": "Threeohsix",
+   "title": "Solar da Quinta do Regalo, em 2025 - Foto 09 (photograph, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_do_Regalo,_em_2025_-_Foto_09.jpg",
+   "read": "whole",
+   "file": "library/commons-regalo-gate-2025/commons-regalo-gate-2025.jpg"
+  },
+  {
+   "id": "ph3",
+   "author": "Threeohsix",
+   "title": "Solar da Quinta do Regalo, em 2025 - Foto 11 (photograph, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_do_Regalo,_em_2025_-_Foto_11.jpg",
+   "read": "whole",
+   "file": "library/commons-regalo-house-2025/commons-regalo-house-2025.jpg"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Patrícia Costa",
+   "title": "Casa do Regalo, IPA.00011846",
+   "year": 2002,
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=11846",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-0e12ee/text.txt"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 2018 and 2025 round the house",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-quinta-do-regalo/dgt-ortho-quinta-do-regalo.png"
+  },
+  {
+   "id": "guests",
+   "title": "Quinta do Regalo (page of a booking site)",
+   "year": 2026,
+   "url": "https://www.booking.com/hotel/pt/quinta-do-regalo-coimbra.html",
+   "read": "quoted",
+   "closed": "a commercial page, seen only in search results; used only for the fact that guests are taken"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património edificado com interesse cultural, Concelho de Coimbra (list, Antuzede)",
+   "year": 2009,
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/text.txt"
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "id": "casa-dos-limas",
+ "kind": "villa",
+ "name": {
+  "en": "Casa dos Limas",
+  "pt": "Casa dos Limas",
+  "ru": "Дом семьи Лима"
+ },
+ "also": [
+  "Casa dos Lima",
+  "Palácio dos Limas",
+  "Faculdade de Economia (main house)"
+ ],
+ "at": [
+  -8.409085,
+  40.214791
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1915,
+ "short": {
+  "en": "A rich family's town palace of 1915 on the ridge of Cumeada, pink, with a slate roof like in Paris and a tower to look from. It stood empty so long that people gave it ghosts. In 1975 the students of Economics moved in.",
+  "pt": "Palacete de uma família rica, de 1915, no alto da Cumeada: cor-de-rosa, com telhado de lousa à moda de Paris e um torreão para ver a vista. Esteve vazio tanto tempo que o povo lhe deu fantasmas. Em 1975 entraram os estudantes de Economia.",
+  "ru": "Особняк богатой семьи 1915 года на гребне Кумеады: розовый, со сланцевой крышей на парижский лад и башней для обзора. Он так долго пустовал, что люди поселили в нём призраков. В 1975 году въехали студенты-экономисты."
+ },
+ "life": [
+  {
+   "year": 1915,
+   "what": "founded",
+   "patron": "Família Lima",
+   "master": "Augusto Silva Pinto",
+   "sure": "press",
+   "src": [
+    "clube"
+   ],
+   "text": {
+    "en": "The Lima family had a house designed for the new avenue along the ridge, where professors and men of business were building. The architect was Augusto Silva Pinto, trained in Lisbon and Paris, a teacher at the Brotero school.",
+    "pt": "A família Lima mandou projetar uma casa para a nova avenida da Cumeada, onde construíam lentes e homens de negócios. O arquiteto foi Augusto Silva Pinto, formado em Lisboa e em Paris, professor na escola Brotero.",
+    "ru": "Семья Лима заказала проект дома на новом проспекте вдоль гребня, где строились профессора и дельцы. Архитектор Аугушту Силва Пинту учился в Лиссабоне и Париже и преподавал в школе Бротеру."
+   }
+  },
+  {
+   "year": 1916,
+   "about": true,
+   "what": "built",
+   "master": "João Machado",
+   "sure": "press",
+   "src": [
+    "clube"
+   ],
+   "text": {
+    "en": "The work was given to the master mason João Machado. His shop carved the great doorway, the frames and the balconies in soft white stone. The year of the finish is not told.",
+    "pt": "A obra foi entregue ao mestre João Machado. A sua oficina lavrou em pedra branca e macia o grande portal, as molduras e as varandas. Não se diz em que ano acabou.",
+    "ru": "Стройку отдали мастеру Жуану Машаду. Его мастерская вырезала из мягкого белого камня большой портал, рамы окон и балконы. В каком году закончили, не сказано."
+   }
+  },
+  {
+   "year": 1975,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "feuc30",
+    "seculo"
+   ],
+   "text": {
+    "en": "The young Faculty of Economics, crowded in the old lecture rooms of the University, had rented the empty house a year before and repaired it. Now offices and classes moved in. Huts for more classes were set up in the grounds and came into use in 1976. The students called them the henhouses.",
+    "pt": "A jovem Faculdade de Economia, apertada nos Gerais da Universidade, tinha arrendado a casa vazia um ano antes e mandado arranjá-la. Agora vieram os serviços e as aulas. No terreno montaram-se pavilhões, que abriram em 1976. Os estudantes chamaram-lhes galinheiros.",
+    "ru": "Молодому факультету экономики было тесно в старых аудиториях университета. За год до того он снял пустующий дом и привёл его в порядок. Теперь сюда переехали канцелярия и занятия. На участке поставили бараки, их открыли в 1976 году. Студенты прозвали их курятниками."
+   }
+  },
+  {
+   "year": 1990,
+   "until": 1995,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "feuc30"
+   ],
+   "text": {
+    "en": "The whole estate had been taken over by law for the University. A teaching block was opened on 5 July 1990, a research block and a library in 1994. The old house was restored under the architect Vasco Cunha and opened again on 9 November 1995 for the offices and the heads of the school.",
+    "pt": "A quinta fora toda expropriada para a Universidade. O bloco de ensino abriu a 5 de julho de 1990, o de investigação e a biblioteca em 1994. A casa antiga foi restaurada pelo arquiteto Vasco Cunha e reabriu a 9 de novembro de 1995, para os serviços e a direção.",
+    "ru": "Всю усадьбу принудительно выкупили для университета. Учебный корпус открыли 5 июля 1990 года, исследовательский и библиотеку в 1994-м. Старый дом восстановили под началом архитектора Вашку Куньи и вновь открыли 9 ноября 1995 года для канцелярии и дирекции."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1915,
+   "sure": "press",
+   "src": [
+    "clube"
+   ],
+   "who": {
+    "en": "The Lima family",
+    "pt": "Família Lima",
+    "ru": "Семья Лима"
+   },
+   "how": {
+    "en": "Built it for themselves; until when they kept it we have not found",
+    "pt": "Construíram-na para si; até quando a tiveram, não apurámos",
+    "ru": "Построили для себя; до какого года владели, мы не нашли"
+   }
+  },
+  {
+   "from": 1973,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "feuc30",
+    "seculo"
+   ],
+   "who": {
+    "en": "A private owner, who let it to the Faculty",
+    "pt": "Um proprietário particular, que a arrendou à Faculdade",
+    "ru": "Частный владелец, сдавший дом факультету"
+   },
+   "how": {
+    "en": "The house was rented late in 1973 or early in 1974. How it had passed from the Limas we have not found",
+    "pt": "A casa foi arrendada em finais de 1973 ou no início de 1974. Como tinha passado dos Limas, não apurámos",
+    "ru": "Дом сняли в конце 1973 или в начале 1974 года. Как он ушёл от семьи Лима, мы не нашли"
+   }
+  },
+  {
+   "from": 1975,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "feuc30"
+   ],
+   "who": {
+    "en": "The University of Coimbra, Faculty of Economics",
+    "pt": "Universidade de Coimbra, Faculdade de Economia",
+    "ru": "Коимбрский университет, факультет экономики"
+   },
+   "how": {
+    "en": "First as tenant. In May 1975 the taking of the land by law was announced; in the end the whole estate was expropriated. The year of the deed is not given",
+    "pt": "Primeiro como inquilina. Em maio de 1975 anunciou-se a expropriação dos terrenos; por fim foi expropriada toda a quinta. O ano do ato não vem dito",
+    "ru": "Сначала снимал. В мае 1975 года объявили о принудительном выкупе земли, в итоге выкупили всю усадьбу. Год сделки не назван"
+   }
+  }
+ ],
+ "best": {
+  "from": 1975,
+  "to": 1990,
+  "sure": "press",
+  "src": [
+   "galinheiros"
+  ],
+  "text": {
+   "en": "Those who studied here still show photographs of the garage, the keeper's cottage and the pool of the family's days, and of the four huts: A, B and C for classes, D for the teachers. One woman remembers the keeper running a hose over the zinc roof of hut C during the June examinations. Lecture notes were made in the cellar of the fine house.",
+   "pt": "Quem aqui estudou mostra ainda fotografias da garagem, da casa do caseiro e da piscina do tempo da família, e dos quatro pavilhões: A, B e C para aulas, D para os professores. Uma antiga aluna lembra a mangueira a correr sobre o telhado de zinco do C, nos exames de junho. A secção de textos ficava na cave do palacete.",
+   "ru": "Бывшие студенты до сих пор показывают снимки гаража, домика сторожа и бассейна, оставшихся от семьи, и четырёх бараков: A, B и C для занятий, D для преподавателей. Одна из них помнит, как на июньских экзаменах цинковую крышу барака C поливали из шланга. Конспекты размножали в подвале особняка."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "clube",
+   "feuc30",
+   "osm"
+  ],
+  "text": {
+   "en": "It is the front house of the Faculty of Economics, Avenida Dias da Silva 165: the head of the school and the offices sit there. From the avenue and the garden it is seen well; inside it is an office, not a museum.",
+   "pt": "É a casa principal da Faculdade de Economia, na Avenida Dias da Silva, 165: ali estão a direção e os serviços. Vê-se bem da avenida e do jardim; por dentro é lugar de trabalho, não museu.",
+   "ru": "Это главный дом факультета экономики, проспект Диаш да Силва, 165: здесь дирекция и канцелярия. С проспекта и из сада он хорошо виден; внутри это место работы, а не музей."
+  }
+ },
+ "told": {
+  "en": "About 1900 the ridge above Coimbra was quiet and bare, with a wide view on both sides. Then an avenue was laid along it, and professors and men of business began to build there. One of the families was called Lima. In 1915 they had a house drawn by Augusto Silva Pinto, who had studied in Paris, and it shows: a steep slate roof, dormers, a tower with a gallery just to look about. The stone was carved by João Machado, the best-known mason of the town. Look at the leaves round the door. Then, we do not know when, the family left, and the house stood empty for years. People said there were ghosts in it. The students of Economics were not afraid. Their faculty was new and had no room of its own. It rented the house, and in 1975 the classes moved in. Huts were put up in the grounds, and the students called them the henhouses. In the nineties came proper buildings, and the pink house was restored. The huts are gone. The ghosts are remembered only in an old newspaper cutting.",
+  "pt": "Por volta de 1900, a cumeada acima de Coimbra era sossegada e nua, com vista larga para os dois lados. Depois abriu-se ali uma avenida, e lentes e homens de negócios começaram a construir. Uma dessas famílias chamava-se Lima. Em 1915 encomendou a casa a Augusto Silva Pinto, que estudara em Paris, e nota-se: telhado íngreme de lousa, mansardas, um torreão com varanda só para olhar em volta. A pedra lavrou-a João Machado, o canteiro mais conhecido da cidade. Repare nas folhas à volta da porta. Depois, não sabemos quando, a família saiu, e a casa ficou anos vazia. Dizia o povo que tinha fantasmas. Os estudantes de Economia não tiveram medo. A faculdade era nova e não tinha casa sua. Alugou esta, e em 1975 mudaram-se para cá as aulas. No terreno montaram-se pavilhões, e os estudantes chamaram-lhes galinheiros. Nos anos noventa vieram edifícios a sério, e a casa cor-de-rosa foi restaurada. Os galinheiros acabaram. Dos fantasmas ficou-nos um velho recorte de jornal.",
+  "ru": "Около 1900 года гребень над Коимброй был тихим и голым, с широким видом на обе стороны. Потом по нему провели проспект, и там начали строиться профессора и дельцы. Одна из семей носила фамилию Лима. В 1915 году дом для неё начертил Аугушту Силва Пинту, учившийся в Париже, и это видно: крутая сланцевая крыша, мансардные окна, башня с галереей, просто чтобы смотреть вокруг. Камень резал Жуан Машаду, самый известный каменотёс города. Взгляните на листья вокруг двери. Потом, неизвестно когда, семья уехала, и дом годами стоял пустым. Люди говорили, что в нём призраки. Студенты-экономисты не испугались. Факультет был новый, своего дома у него не было. Он снял этот, и в 1975 году сюда переехали занятия. На участке поставили бараки, студенты прозвали их курятниками. В девяностые построили настоящие корпуса, а розовый дом восстановили. Бараков больше нет. А от призраков осталась старая газетная вырезка."
+ },
+ "looks": [
+  {
+   "from": 1915,
+   "sure": "press",
+   "src": [
+    "galinheiros",
+    "clube",
+    "osm"
+   ],
+   "text": "Tall, nearly square town palace, about 19 by 24 m, alone in its garden behind a low wall with stone piers and iron railings. Two floors over a basement and a steep blue-grey slate mansard with round-topped dormers; a square tower beside the main block, joined to it at the back, that rises above the roof, with an iron-railed gallery round it, a small slate pavilion roof and a flagpole. Walls plain, salmon-pink today, pale in the photographs of the 1970s. All frames of white limestone, carved with leaves and garlands; the main door under a round arch with two carved bands, a stone balcony over it; bands of Art Nouveau tiles; terrace with a stone balustrade."
+  }
+ ],
+ "open": [
+  "Who the Limas were, what their trade was and when they left.",
+  "From whom and in what year exactly the University took the estate over; the faculty's history names the landlord of 1973-1974, whom we leave unnamed here, and speaks of expropriation without a date.",
+  "The year the house was finished, and when the huts were taken down. A school club wrote in January 2014 that the house had lately been repaired once more.",
+  "The first course of 1973, with 227 students, was held in the old lecture rooms of the University (the Gerais), not here, though a former students' blog can be read otherwise.",
+  "Other homes were thought of for the Faculty: the old maternity, Penedo da Saudade, the Colégio dos Órfãos (Ferreira 2003, notes 191-193)."
+ ],
+ "sources": [
+  {
+   "id": "feuc30",
+   "author": "Jaime Ferreira",
+   "title": "Nos 30 anos da FEUC, in Notas Económicas, 17, pp. 102-134",
+   "year": 2003,
+   "url": "https://dl.uc.pt/bitstream/10316.2/24984/1/notaseconomicas17_artigo7.pdf",
+   "read": "pages",
+   "page": "section \"A Casa dos Limas\" (PDF p. 15), notes 190-198",
+   "file": "library/web/dl-uc-pt-bitstream-10316-2-24984-1-notaseconomicas17-artigo7-pdf-f07594/ferreira-2003-nos-30-anos-da-feuc-in-notas-economicas-17-pp-102-134-web-f07594.pdf"
+  },
+  {
+   "id": "seculo",
+   "author": "O Século (newspaper), clipping kept by the University of Porto",
+   "title": "A Faculdade de Economia instalada no Palácio dos Limas, 21 March 1975",
+   "year": 1975,
+   "url": "https://repositorio-tematico.up.pt/handle/10405/26037",
+   "read": "whole",
+   "file": "library/web/repositorio-tematico-up-pt-bitstream-10405-26037-1-an4-n678-p217-png-bf41e7/repositorio-tematico-up-pt-bitstream-10405-26037-1-an4.png"
+  },
+  {
+   "id": "clube",
+   "author": "Clube do Património, Escola Básica Eugénio de Castro",
+   "title": "Casa dos Lima, 17 January 2014 (archived copy)",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-2020id-https-clubepatrimonio-blogs-sapo-pt-casa-do-c84135/original.html",
+   "url": "https://web.archive.org/web/20201210235007id_/https://clubepatrimonio.blogs.sapo.pt/casa-dos-lima-41656",
+   "year": 2014
+  },
+  {
+   "id": "galinheiros",
+   "author": "Former students of the Faculty of Economics (blog FEUC, curso 79/83)",
+   "title": "40 anos da FEUC: fotos do tempo dos galinheiros",
+   "url": "http://galinheiros.blogspot.com/2012/04/40-anos-da-feuc-fotos-do-tempo-dos.html",
+   "read": "whole",
+   "file": "library/web/galinheiros-blogspot-com-2012-04-40-anos-da-feuc-fotos-do-tempo-dos-ht-dfc5ca/original.html",
+   "year": 2012
+  },
+  {
+   "id": "osm",
+   "author": "OpenStreetMap contributors",
+   "title": "Building of the Faculty of Economics (way 224039773), looked up December 2026",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/way/224039773",
+   "read": "whole",
+   "closed": "a record of the open map, read through its interface; not a page to keep"
+  }
+ ],
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "seculo"
+   ],
+   "text": {
+    "en": "The house stood empty for a long time, and in the town it was said that ghosts had taken it over. In March 1975 a Lisbon newspaper wrote, with a smile, that the Faculty of Economics had not been afraid of them and had rented it all the same.",
+    "pt": "A casa esteve muito tempo desabitada, e na cidade dizia-se que os fantasmas tinham tomado conta dela. Em março de 1975, um jornal de Lisboa contou, a sorrir, que a Faculdade de Economia não teve medo deles e a alugou na mesma.",
+    "ru": "Дом долго стоял пустым, и в городе говорили, что им завладели призраки. В марте 1975 года лиссабонская газета с улыбкой писала, что факультет экономики их не испугался и всё равно снял дом."
+   }
+  }
+ ]
+}

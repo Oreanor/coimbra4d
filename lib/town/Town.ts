@@ -1,0 +1,397 @@
+import * as THREE from 'three';
+import type { Detail } from '../../src/world3d/landmarks/parts.ts';
+import type { SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
+import { SHADOW_LAYER } from '../../src/world3d/map/sunShadow.ts';
+import { EPOCHS, SIDE as AGE_SIDE, ageMap } from './ages.ts';
+import type { Level } from '../looks/level.ts';
+import type { Ground, Town as TownData } from './city.ts';
+import type { Crew, Hand } from './crew.ts';
+import { fountainGeometry, fountainMaterial } from './fountainWater.ts';
+import type { Flow } from './flow.ts';
+import { lightsFor } from './lamps.ts';
+import { streetLights } from './streetLights.ts';
+import type { Solids } from './solids.ts';
+import { paintBox } from './paint.ts';
+import type { Relief } from './relief.ts';
+import { Builder, PART, SIDE, plotsOf, type Built, type Plot } from './squares.ts';
+
+// The town of a snapshot, in the scene. It is cut into squares, small ones near the eye with everything on them, larger ones further off
+// with less and less (Detail 0, 1, 2; squares.ts). All of the farthest kind and the middling ones round the eye are there before anything is shown, the other
+// middling ones come after them; the near ones are made as the eye comes to them, and the plainer square stays until all in its place are ready.
+// Workers build them (crew.ts) and the page only hands them to the graphics card, a little a frame; without workers it builds them too, a few milliseconds a frame.
+
+export { SIDE };
+/** from here on a square of the next detail does, m */
+export const FROM = [0, 260, 900] as const;
+/** … and so much sooner it is made, so that it is there when its turn comes, m */
+const SOONER = 60;
+/** triangles kept of the nearest detail; past it, those longest out of use go */
+const KEPT = 2_600_000;
+/** what a frame may hand to the graphics card for each millisecond it is given, bytes */
+const RATE = 500_000;
+/** what lies less than this past the edge of a view is drawn with it, m: the shadows are drawn piece by piece, and their edges are a texel wide */
+const SPARE = 2;
+
+/** none: not made; asked: somebody is at it; come: its triangles are here, not yet on the card; up: it can be shown */
+type State = 'none' | 'asked' | 'come' | 'up';
+type Node = Plot & { under: Node[]; state: State; built: Built | null; meshes: THREE.Mesh[]; triangles: number; /** when it was last wanted, and last shown (Town.clock) */ used: number; shown: number; low: number; high: number; /** the lower the sooner it is made */ rank: number; /** the worker that has cut most of its streets already */ hand: number };
+
+/** What the page lends the town. */
+export type Help = {
+  solids?: Solids | null;
+  /** how rich the picture is: the walls' stones go by it */ level?: Level;
+  crew?: Crew | null; /** the land for the crew */ relief?: Relief | null;
+  /** makes the shaders of an object ready */
+  prepare?: (object: THREE.Object3D) => Promise<void>;
+  /** hands meshes to the graphics card before they are seen */
+  upload?: (meshes: THREE.Mesh[]) => void;
+  /** something has come: `step` has work */
+  wake?: () => void;
+};
+
+export class Town {
+  readonly group = new THREE.Group();
+  /** all that is seen from afar is there */
+  ready = false;
+  /** how much of that, 0..1 */
+  share = 0;
+  triangles = 0;
+  /** what could not be drawn, once each (for the curious) */
+  readonly troubles = new Set<string>();
+  private readonly data: TownData;
+  private readonly ground: Ground;
+  private readonly help: Help;
+  private crew: Crew | null;
+  private readonly plots: Map<string, Plot>;
+  private readonly nodes = new Map<string, Node>();
+  private readonly roots: Node[] = [];
+  private readonly lamps?: ReturnType<typeof streetLights>;
+  private readonly paint: ReturnType<typeof paintBox>;
+  /** what the eye wants made, the most wanted first */
+  private wanted: Node[] = [];
+  /** what has come and is to be put up */
+  private arrived: Node[] = [];
+  private shown: Node[] = [];
+  private readonly water: THREE.ShaderMaterial;
+  private readonly fountains = new Map<THREE.Mesh, Flow[]>();
+  private readonly waterView = new THREE.Frustum();
+  /** middling squares still to be made */
+  private farLeft = 0;
+  private near = 0;
+  /** where squares have come the last time what is seen has changed, in the scene; not those that took the place of finer ones, as the eye goes away: the shadows of these are only better */
+  fresh: THREE.Box3[] = [];
+  private builder: Builder | null = null;
+  private work: { node: Node; run: Generator<void, Built> } | null = null;
+  private painted = false;
+  private over = false;
+  private readonly back = new THREE.Matrix4();
+  /** where the meshes are: one matrix for all of them */
+  private readonly at = new THREE.Matrix4();
+  private readonly eye = new THREE.Vector3(NaN);
+  private readonly spot = new THREE.Vector3();
+  private clock = 0;
+
+  constructor(town: TownData, uniforms: SimpleLitUniforms, ground: Ground, help: Help = {}) {
+    this.paint = paintBox(uniforms, help.level); this.data = town; this.ground = ground; this.help = help;
+    this.water = fountainMaterial(uniforms);
+    const lights = lightsFor(town, ground, help.solids);
+    if (lights.length && !Array.isArray(this.paint)) {
+      this.lamps = streetLights(lights, this.paint, uniforms);
+      this.group.add(this.lamps.group);
+    }
+    this.group.name = 'town';
+    this.group.matrixAutoUpdate = false;
+    this.plots = plotsOf(town);
+    for (const plot of this.plots.values()) this.nodes.set(plot.key, { ...plot, under: [], state: 'none', built: null, meshes: [], triangles: 0, used: 0, shown: 0, low: Infinity, high: -Infinity, rank: 0, hand: 0 });
+    for (const node of this.nodes.values()) if (node.detail === 2) this.roots.push(node); else this.nodes.get(`${node.detail + 1}/${node.i >> 1}/${node.j >> 1}`)!.under.push(node);
+    this.farLeft = [...this.nodes.values()].filter((n) => n.detail === 1).length;
+    this.crew = help.crew && help.relief && help.crew.failed == null ? help.crew : null;
+    if (this.crew) this.employ(this.crew, help.relief!);
+    this.prepare();
+    this.look();
+  }
+
+  // ---- who makes them ----
+
+  private employ(crew: Crew, relief: Relief) {
+    // each worker its own side of the town: a long street is cut up once by each of them that needs it
+    const all = this.roots.reduce((sum, n) => sum + n.items.length + n.lines.length, 0); let sum = 0;
+    for (const root of [...this.roots].sort((a, b) => a.i - b.i || a.j - b.j)) {
+      const hand = Math.min(crew.hands.length - 1, Math.floor(sum / all * crew.hands.length));
+      sum += root.items.length + root.lines.length;
+      root.hand = hand; for (const n of root.under) { n.hand = hand; for (const m of n.under) m.hand = hand; }
+    }
+    crew.onBuilt = (key, built, troubles) => {
+      for (const it of troubles) this.troubles.add(it);
+      const node = this.nodes.get(key);
+      if (node?.state === 'asked') this.come(node, built);
+      this.ask(); this.help.wake?.();
+    };
+    crew.onFail = (why) => {
+      this.crew = null; this.troubles.add(why);
+      for (const node of this.nodes.values()) if (node.state === 'asked') node.state = 'none';
+      this.look(); this.help.wake?.();
+    };
+    crew.land(relief);
+  }
+  private ask() {
+    if (!this.crew) return;
+    for (const hand of this.crew.hands) {
+      if (hand.busy) continue;
+      const next = this.next(hand);
+      // (what is left may be for another of them)
+      if (!next) continue;
+      next.state = 'asked';
+      this.crew.build(hand, next.key);
+    }
+  }
+  /** The most wanted square nobody is at. A worker sooner takes one on its own side, and leaves the others to who has their streets while they are few. */
+  private next(hand?: Hand) {
+    const free = this.wanted.filter((n) => n.state === 'none'), first = free[0], how = (n: Node) => Math.floor(n.rank / 1e6);
+    if (!first || !hand || first.hand === hand.n) return first;
+    return free.find((n) => n.hand === hand.n && how(n) === how(first)) ?? (how(first) !== 2 || free.length > 3 ? first : free.find((n) => n.hand === hand.n));
+  }
+  private come(node: Node, built: Built) {
+    node.built = built; node.state = 'come';
+    this.arrived.push(node);
+  }
+
+  // ---- in the scene ----
+
+  /** The town's shader before anything is drawn with it: or the first square would stop a flight. */
+  private prepare() {
+    const { prepare } = this.help;
+    if (!prepare) { this.painted = true; return; }
+    this.painted = false;
+    const all = new THREE.Group(), one = this.shape({ at: new Float32Array(9), out: new Int8Array(12), index: new Uint16Array([0, 1, 2]), runs: [[0, 0, 3]], parts: new Float32Array(0), box: [0, 0, 0, 0, 0, 0], ball: [0, 0, 0, 0] });
+    for (const material of [this.paint].flat()) all.add(new THREE.Mesh(one, material));
+    void prepare(all).catch(() => {}).then(() => { one.dispose(); if (this.over) return; this.painted = true; this.help.wake?.(); });
+  }
+  private shape({ at, out, index, runs, box: [x0, y0, z0, x1, y1, z1], ball: [x, y, z, r] }: Built) {
+    const geometry = new THREE.BufferGeometry(), corners = new THREE.BufferAttribute(at, 3), faces = new THREE.InterleavedBuffer(out, 4), order = new THREE.BufferAttribute(index, 1);
+    // (once the card has them the page needs them no more: they would be held twice)
+    if (this.help.upload) { corners.onUpload(() => { corners.array = new Float32Array(0); }); faces.onUpload(() => { faces.array = new Int8Array(0); }); order.onUpload(() => { order.array = new Uint16Array(0); }); }
+    geometry.setAttribute('position', corners);
+    geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(faces, 4, 0, true));
+    geometry.setAttribute('aPaint', new THREE.InterleavedBufferAttribute(faces, 1, 3, true));
+    geometry.setIndex(order);
+    if (Array.isArray(this.paint)) for (const [paint, from, count] of runs) geometry.addGroup(from, count, paint);
+    geometry.boundingBox = new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1));
+    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(x, y, z), r);
+    return geometry;
+  }
+  /** A square that has come goes into the scene, not to be seen yet. How many bytes that were. */
+  private put(node: Node) {
+    const built = node.built!;
+    let triangles = built.index.length / 3, bytes = built.at.byteLength + built.out.byteLength + built.index.byteLength;
+    node.built = null; node.state = 'up';
+    if (!triangles) return 0;
+    const mesh = new THREE.Mesh(this.shape(built), this.paint);
+    mesh.name = 'Town'; mesh.visible = false; mesh.matrixAutoUpdate = false;
+    mesh.layers.enable(SHADOW_LAYER);
+    mesh.matrixWorld = this.at;
+    this.group.add(mesh); node.meshes.push(mesh);
+    if (built.flows?.length) {
+      const geometry = fountainGeometry(built.flows), water = new THREE.Mesh(geometry, this.water);
+      water.name = 'Fountain water'; water.visible = false; water.matrixAutoUpdate = false;
+      water.matrixWorld = this.at;
+      this.group.add(water); node.meshes.push(water); this.fountains.set(water, built.flows);
+      triangles += geometry.index!.count / 3;
+      bytes += geometry.index!.array.byteLength;
+      for (const attr of Object.values(geometry.attributes)) bytes += attr.array.byteLength;
+    }
+    node.low = built.box[1]; node.high = built.box[4];
+    node.triangles = triangles; this.triangles += triangles; if (!node.detail) this.near += triangles;
+    this.help.upload?.(node.meshes);
+    // (from now on: the upload draws one triangle of it, whatever is in view)
+    const { geometry } = mesh, { parts } = built;
+    mesh.onBeforeRender = (renderer, _scene, camera) => this.narrow(geometry, parts, camera, renderer.info.render.frame);
+    // (whoever else draws the same triangles, the meadow from above, has all of them)
+    mesh.onAfterRender = () => geometry.setDrawRange(0, Infinity);
+    return bytes;
+  }
+
+  // ---- only what is in view of it ----
+
+  /** the six planes of the view last drawn with, in the town's metres, and whose and when it was */
+  private readonly planes = new Float64Array(24);
+  private seer: THREE.Camera | null = null;
+  private picture = -1;
+  private readonly clip = new THREE.Matrix4();
+  private readonly frustum = new THREE.Frustum();
+  private lamp: THREE.Camera | null = null;
+  private readonly beam = new THREE.Matrix4();
+
+  /** The shadows' camera sees all of their map, but only the piece of it that `clip` holds is being drawn. */
+  light(clip: THREE.Matrix4, camera: THREE.Camera) { this.beam.copy(clip); this.lamp = camera; this.seer = null; }
+
+  /** Of a square, that the view is known to touch, only the parts from the first in view to the last are drawn. */
+  private narrow(geometry: THREE.BufferGeometry, parts: Float32Array, camera: THREE.Camera, picture: number) {
+    const { planes } = this;
+    if (camera !== this.seer || picture !== this.picture) {
+      this.seer = camera; this.picture = picture;
+      if (camera === this.lamp) this.clip.copy(this.beam); else this.clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      this.frustum.setFromProjectionMatrix(this.clip.multiply(this.at));
+      this.frustum.planes.forEach(({ normal: { x, y, z }, constant }, i) => { const k = i * 4; planes[k] = x; planes[k + 1] = y; planes[k + 2] = z; planes[k + 3] = constant + SPARE; });
+    }
+    let from = Infinity, to = 0;
+    for (let p = 0; p < parts.length; p += PART) {
+      if (parts[p] === parts[p + 1]) continue;
+      let seen = true;
+      // (the corner of its box that lies furthest in)
+      for (let k = 0; k < 24 && seen; k += 4) seen = planes[k] * parts[p + (planes[k] > 0 ? 5 : 2)] + planes[k + 1] * parts[p + (planes[k + 1] > 0 ? 6 : 3)] + planes[k + 2] * parts[p + (planes[k + 2] > 0 ? 7 : 4)] + planes[k + 3] > 0;
+      if (seen) { if (from > parts[p]) from = parts[p]; to = parts[p + 1]; }
+    }
+    geometry.setDrawRange(to ? from : 0, to ? to - from : 0);
+  }
+  /** A square goes out of the scene, and is made anew if it is wanted again. */
+  private drop(node: Node) {
+    for (const mesh of node.meshes) { this.fountains.delete(mesh); mesh.removeFromParent(); mesh.geometry.dispose(); }
+    this.triangles -= node.triangles; if (!node.detail) this.near -= node.triangles;
+    if (node.detail === 1 && node.state === 'up') this.farLeft++;
+    node.meshes = []; node.built = null; node.triangles = 0; node.state = 'none'; node.shown = 0;
+  }
+
+  private ages: THREE.DataTexture | null = null;
+  /** The houses in the colours of their age, those of the epochs that are `shown`, the rest pale; null: as they are. */
+  age(shown: readonly boolean[] | null) {
+    if (Array.isArray(this.paint)) return;
+    const { uAgeOn, uAges, uAgeTints } = this.paint.uniforms;
+    uAgeOn.value = shown ? 1 : 0;
+    if (this.lamps) this.lamps.group.visible = !shown;
+    if (!shown) { this.ages?.dispose(); this.ages = uAges.value = null; return; }
+    if (!this.ages) {
+      this.ages = new THREE.DataTexture(ageMap(this.data), AGE_SIDE, AGE_SIDE, THREE.RedFormat);
+      this.ages.minFilter = this.ages.magFilter = THREE.NearestFilter; this.ages.unpackAlignment = 1; this.ages.needsUpdate = true;
+      uAges.value = this.ages;
+    }
+    const colour = new THREE.Color();
+    EPOCHS.forEach((epoch, i) => { colour.set(epoch.colour); (uAgeTints.value as THREE.Vector4[])[i + 1].set(colour.r, colour.g, colour.b, shown[i] ? 1 : 0); });
+  }
+
+  /** The scene's floating origin: `matrix` takes metres from the forum to it. */
+  place(matrix: THREE.Matrix4) {
+    this.group.matrix.copy(matrix); this.group.matrixWorld.copy(matrix); this.at.copy(matrix);
+    this.back.copy(matrix).invert();
+    this.lamps?.group.updateMatrixWorld(true);
+  }
+
+  /** Some of the work that is left, for about `ms`. True if something new has come to be seen. */
+  step(ms: number) {
+    const until = performance.now() + ms; let room = ms * RATE, made = false;
+    do {
+      const node = this.painted ? this.arrived[0] : undefined;
+      if (node) {
+        this.arrived.shift();
+        // (the eye has gone by before it was here)
+        if (!node.detail && node.used !== this.clock) { this.drop(node); continue; }
+        room -= this.put(node); made = true;
+        if (node.detail === 1 && !--this.farLeft) { this.crew?.farDone(); this.builder?.farDone(); }
+      } else if (!this.crew) {
+        if (!this.work) {
+          const next = this.next();
+          if (!next) break;
+          next.state = 'asked';
+          this.work = { node: next, run: (this.builder ??= new Builder(this.data, this.ground, this.plots)).build(next.key) };
+        }
+        const { value, done } = this.work.run.next();
+        if (done) { for (const it of this.builder!.troubles) this.troubles.add(it); this.come(this.work.node, value); this.work = null; }
+      } else break;
+    } while (performance.now() < until && room > 0);
+    return made && this.look();
+  }
+  /** Something the eye wants is still to be made … */
+  get busy() { return !!this.work || this.arrived.length > 0 || this.wanted.some((n) => n.state !== 'up'); }
+  /** … and `step` can go on with it now. */
+  get due() { return this.arrived.length > 0 && this.painted || !this.crew && this.busy; }
+
+  /** Active squares, including those behind the listener. Cached squares stay silent. */
+  *fountainFlows() {
+    for (const [mesh, flows] of this.fountains) if (mesh.visible) yield* flows;
+  }
+
+  /** Keep a stationary view alive only while a nearby fountain is in it. */
+  flowing(clip: THREE.Matrix4) {
+    if (!this.fountains.size) return false;
+    this.waterView.setFromProjectionMatrix(this.clip.multiplyMatrices(clip, this.at));
+    for (const mesh of this.fountains.keys()) {
+      const sphere = mesh.geometry.boundingSphere!;
+      if (mesh.visible && sphere.distanceToPoint(this.eye) < 60 && this.waterView.intersectsSphere(sphere)) return true;
+    }
+    return false;
+  }
+
+  /** What the eye sees of it, and what must be made next. True if what is seen has changed. */
+  choose(eyeInScene: THREE.Vector3, hour = 21) {
+    if (this.lamps && !Array.isArray(this.paint)) this.paint.uniforms.uLate.value = hour < 12 ? hour + 24 : hour;
+    const eye = this.spot.copy(eyeInScene).applyMatrix4(this.back);
+    if (eye.distanceToSquared(this.eye) < 4) return false;
+    this.eye.copy(eye);
+    this.lamps?.choose(eye);
+    return this.look();
+  }
+  private away(n: Node) {
+    if (Number.isNaN(this.eye.x)) return 0;
+    const side = SIDE[n.detail], { eye } = this, x = Math.max(0, n.i * side - eye.x, eye.x - (n.i + 1) * side), z = Math.max(0, n.j * side - eye.z, eye.z - (n.j + 1) * side);
+    // (how high it is, is known only once it is made)
+    return Math.hypot(x, z, n.low > n.high ? 0 : Math.max(0, n.low - eye.y, eye.y - n.high));
+  }
+  /** True if what is seen has changed. */
+  private look() {
+    const clock = ++this.clock, somewhere = !Number.isNaN(this.eye.x), seen: Node[] = [], wanted: Node[] = []; let lacking = 0, there = 0;
+    const show = (n: Node) => { if (n.state === 'up') seen.push(n); }, want = (n: Node, how: number, away: number) => { n.used = clock; if (n.state === 'up') return true; n.rank = how * 1e6 + away; wanted.push(n); return false; };
+    for (const root of this.roots) {
+      // (as long as nobody has said where the eye is, everything is near, and nothing so near that all of it must be seen)
+      const far = this.away(root);
+      if (want(root, 0, far)) there++; else lacking++;
+      if (!this.farLeft && far > FROM[2]) { show(root); continue; }
+      let whole = true;
+      for (const middle of root.under) if (!want(middle, far > FROM[2] ? 3 : 1, this.away(middle))) { whole = false; if (far <= FROM[2]) lacking++; } else if (far <= FROM[2]) there++;
+      if (far > FROM[2] || !whole) { show(root); if (far > FROM[2]) continue; }
+      for (const middle of root.under) {
+        const away = somewhere ? this.away(middle) : Infinity;
+        let all = away <= FROM[1];
+        if (away <= FROM[1] + SOONER) for (const n of middle.under) if (!want(n, 2, this.away(n))) all = false;
+        if (whole) if (all) middle.under.forEach(show); else show(middle);
+      }
+    }
+    this.wanted = wanted.sort((a, b) => a.rank - b.rank);
+    this.ready ||= !lacking;
+    this.share = this.ready ? 1 : Math.max(this.share, there / (there + lacking));
+    this.ask();
+    if (!this.ready) return false;
+    const came: Node[] = [], gone: Node[] = [], within = (n: Node, o: Node) => n.detail < o.detail && n.i >> o.detail - n.detail === o.i && n.j >> o.detail - n.detail === o.j; let changed = false;
+    for (const n of seen) { if (n.shown !== clock - 1 || !n.shown) { for (const mesh of n.meshes) mesh.visible = true; changed ||= n.meshes.length > 0; came.push(n); } n.shown = clock; }
+    for (const n of this.shown) if (n.shown !== clock) { for (const mesh of n.meshes) mesh.visible = false; n.shown = 0; gone.push(n); }
+    this.shown = seen;
+    this.fresh = [...came.filter((n) => !gone.some((o) => within(o, n))), ...gone.filter((o) => came.some((n) => within(n, o)))].flatMap((n) => n.meshes.map(({ geometry }) => geometry.boundingBox!.clone().applyMatrix4(this.at)));
+    this.forget();
+    return changed;
+  }
+  private forget() {
+    if (this.near <= KEPT) return;
+    for (const n of [...this.nodes.values()].filter((it) => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a, b) => a.used - b.used)) { if (this.near <= KEPT) break; this.drop(n); }
+  }
+
+  /** The graphics card has lost everything, and the page no longer has it: all of it is made again. */
+  lost() {
+    for (const node of this.nodes.values()) if (node.state !== 'none') this.drop(node);
+    this.fountains.clear();
+    this.arrived = []; this.shown = []; this.work = null; this.builder = null; this.near = this.triangles = 0;
+    this.farLeft = [...this.nodes.values()].filter((n) => n.detail === 1).length;
+    this.crew?.farDone();
+    this.prepare(); this.look();
+  }
+
+  dispose() {
+    this.over = true;
+    this.crew?.end(); this.crew = null;
+    this.work = null; this.wanted = []; this.arrived = []; this.shown = [];
+    this.lamps?.dispose();
+    for (const mesh of this.group.children as THREE.Mesh[]) mesh.geometry.dispose();
+    for (const material of [this.paint].flat()) material.dispose();
+    this.fountains.clear(); this.water.dispose();
+    this.ages?.dispose();
+    this.group.clear(); this.group.removeFromParent();
+  }
+}

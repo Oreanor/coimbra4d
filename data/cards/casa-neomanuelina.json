@@ -1,0 +1,123 @@
+{
+ "id": "casa-neomanuelina",
+ "kind": "villa",
+ "name": {
+  "en": "The house of ropes and spheres",
+  "pt": "Casa neomanuelina da Rua Alexandre Herculano",
+  "ru": "Дом с канатами и сферами"
+ },
+ "at": [
+  -8.419897,
+  40.208852
+ ],
+ "atSure": "about",
+ "stands": "whole",
+ "from": 1920,
+ "short": {
+  "en": "Four floors of carved stone in the manner of King Manuel: ropes, shields, armillary spheres, a loggia under the roof. One of the best of its kind in Coimbra, and nobody knows who built it, for whom, or when.",
+  "pt": "Quatro pisos de pedra lavrada à maneira do rei D. Manuel: cordas, escudos, esferas armilares, uma loggia sob o telhado. É das melhores do género em Coimbra, e ninguém sabe quem a fez, para quem, nem quando.",
+  "ru": "Четыре этажа резного камня в духе короля Мануэла: канаты, щиты, армиллярные сферы, лоджия под крышей. Один из лучших домов такого рода в Коимбре, и никто не знает, кто его построил, для кого и когда."
+ },
+ "life": [
+  {
+   "year": 1920,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "The house went up in the new street some time between the 1890s and 1930. Regina Anacleto found no papers: no owner, no designer, no year.",
+    "pt": "A casa ergueu-se na rua nova, algures entre os anos de 1890 e 1930. Regina Anacleto não encontrou papéis: nem dono, nem autor, nem ano.",
+    "ru": "Дом появился на новой улице где-то между 1890-ми и 1930 годом. Режина Анаклету не нашла бумаг: ни хозяина, ни автора, ни года."
+   }
+  },
+  {
+   "year": 1930,
+   "about": true,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "barata"
+   ],
+   "text": {
+    "en": "When José Barata died, the town's best carver in the Manueline taste, the notice named among his last works the ornament of a building in this very street. It is probably this one; the notice does not say which.",
+    "pt": "Quando morreu José Barata, o melhor canteiro da cidade no gosto manuelino, a notícia citou, entre as suas últimas obras, a decoração de um prédio desta mesma rua. É provavelmente este; a notícia não diz qual.",
+    "ru": "Когда умер Жозе Барата, лучший в городе резчик в мануэлинском вкусе, в некрологе среди последних его работ назвали украшения дома на этой самой улице. Вероятно, этого; какого именно, не сказано."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1920,
+   "about": true,
+   "sure": "guess",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "Not known",
+    "pt": "Desconhecido",
+    "ru": "Неизвестен"
+   },
+   "how": {
+    "en": "No deed or building permit has been found",
+    "pt": "Não apareceu escritura nem licença",
+    "ru": "Ни купчей, ни разрешения на стройку не нашли"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "anacleto"
+  ],
+  "text": {
+   "en": "Standing, with a weathered yellow front and closed ground floor, in the photograph printed in Anacleto's study of 2013-2016. Private; best seen from across the street, next to the tobacconist with green tiles.",
+   "pt": "De pé, com a frente amarela gasta pelo tempo e o piso térreo fechado, na fotografia do estudo de Anacleto, de 2013-2016. Particular; vê-se melhor do outro lado da rua, ao lado da tabacaria de azulejo verde.",
+   "ru": "На снимке из работы Анаклету 2013-2016 годов дом стоит, жёлтый фасад выветрился, нижний этаж закрыт. Дом частный; лучше смотреть с другой стороны улицы, рядом с табачной лавкой в зелёной плитке."
+  }
+ },
+ "told": {
+  "en": "Around 1500, under King Manuel, Portuguese masons carved ships' ropes, spheres and crosses into their churches. Four hundred years later somebody in this street wanted the same for his house. So here they are: ropes, shields, the cross of the Order of Christ, and over the two doors the armillary sphere, the king's own sign. Each floor has its stone balcony, and no two are alike. At the very top there is a loggia, a place to sit above the roofs. Who was he? The historian of this quarter looked for the papers and found none: no owner, no architect, no year. A newspaper of 1930, writing of the death of the carver José Barata, says that he had lately ornamented a building in this street. If it was this one, the house is from the last years of his life. The stone tells whom it admires. It does not tell its own name.",
+  "pt": "Por volta de 1500, no tempo do rei D. Manuel, os canteiros portugueses esculpiam nas igrejas cordas de navio, esferas e cruzes. Quatrocentos anos depois, alguém nesta rua quis o mesmo para a sua casa. Cá estão: cordas, escudos, a cruz da Ordem de Cristo e, sobre as duas portas, a esfera armilar, o sinal do próprio rei. Cada andar tem a sua varanda de pedra, e não há duas iguais. No alto há uma loggia, um lugar para estar acima dos telhados. Quem era ele? A historiadora deste bairro procurou os papéis e não achou nenhum: nem dono, nem arquiteto, nem ano. Um jornal de 1930, ao dar notícia da morte do canteiro José Barata, diz que ele decorara havia pouco um prédio desta rua. Se foi este, a casa é dos últimos anos da vida dele. A pedra diz quem admira. Não diz o seu próprio nome.",
+  "ru": "Около 1500 года, при короле Мануэле, португальские каменотёсы вырезали в церквях корабельные канаты, сферы и кресты. Четыреста лет спустя кто-то на этой улице захотел того же для своего дома. Вот они: канаты, щиты, крест ордена Христа, а над двумя дверями армиллярная сфера, знак самого короля. На каждом этаже каменный балкон, и двух одинаковых нет. На самом верху лоджия, чтобы сидеть над крышами. Кто он был? Историк этого квартала искала бумаги и не нашла: ни хозяина, ни архитектора, ни года. Газета 1930 года, сообщая о смерти резчика Жозе Бараты, пишет, что он недавно украсил дом на этой улице. Если этот, то дом построен в последние годы жизни мастера. Камень говорит, кем он восхищается. Своего имени он не говорит."
+ },
+ "looks": [
+  {
+   "from": 1920,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": "Narrow, tall terraced front, ochre-yellow render streaked with grey, pale limestone ornament. Ground floor of stone: at the left two narrow doors with cusped arches under one big moulded arch with a rosette, at the right a wide low round-arched gateway with a dark door. Above, two uneven bays: the left one steps slightly forward and carries small stone balconies of different forms, one of them a covered box on columns; the right bay has a twin round-arched window with iron railing, above it a covered stone balcony with a pointed tiled canopy, and at the top a loggia of two or three arches. Flat, wide eaves on brackets; low tile roof. Sculpted ropes, shields, spheres and crosses on the mouldings."
+  }
+ ],
+ "open": [
+  "Owner, architect and year: Regina Anacleto found none of the three.",
+  "Whether the building José Barata ornamented is this one.",
+  "The number, 7, is our reading: in the photograph the house stands beside the shop with green tiles, which the map gives as number 5."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, in Belas-Artes, Revista e Boletim da Academia Nacional de Belas-Artes, 32-34 (2013-2016), pp. 127-186",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/anacleto-2016-coimbra-alargamento-do-espaco-urbano-no-cotovelo-dos-seculos-xix-web-fb71cf.pdf",
+   "page": "pp. 159-160, fig. 28 (with a photograph)"
+  },
+  {
+   "id": "barata",
+   "author": "A' Cerca de Coimbra",
+   "title": "Coimbra e as suas personalidades: José Barata",
+   "url": "https://arquivo.pt/noFrame/replay/20260625202514/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-personalidades-jose-97273",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-e-as-suas-personalidades-jose-97273.html"
+  }
+ ]
+}

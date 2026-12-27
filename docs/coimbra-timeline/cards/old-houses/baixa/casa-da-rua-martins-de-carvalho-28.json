@@ -1,0 +1,141 @@
+{
+ "id": "casa-da-rua-martins-de-carvalho-28",
+ "kind": "other",
+ "name": {
+  "en": "Little house in the rock, Rua Martins de Carvalho",
+  "pt": "Casa na rocha, Rua Martins de Carvalho",
+  "ru": "Домик в скале на улице Мартинш-де-Карвалью"
+ },
+ "also": [
+  "Rua Martins de Carvalho, 28 a 30"
+ ],
+ "at": [
+  -8.428486,
+  40.210723
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1850,
+ "short": {
+  "en": "A house squeezed into a gap between two others. Part of its back wall is the hill itself, cut straight, and it grew upward one step at a time.",
+  "pt": "Uma casa metida num vão entre outras duas. Parte da parede do fundo é o próprio monte, talhado a direito, e a casa cresceu para cima aos poucos.",
+  "ru": "Дом, втиснутый в щель между двумя другими. Часть задней стены у него сама гора, срезанная отвесно, а вверх он рос постепенно."
+ },
+ "life": [
+  {
+   "year": 1850,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "ginja",
+    "office"
+   ],
+   "text": {
+    "en": "Somebody closes an open space between two houses with walls and floors. It may have been a lane, a yard or the space over a low building. The town’s office for the old centre puts the house in the 19th century. The archaeologist found nothing that dates it. The year is the middle of that century.",
+    "pt": "Alguém fecha com paredes e sobrados um espaço aberto entre duas casas. Podia ser uma rua, um pátio ou o espaço por cima de uma construção térrea. O Gabinete para o Centro Histórico põe a casa no século XIX. O arqueólogo não achou nada que a date. O ano é o meio desse século.",
+    "ru": "Кто-то закрывает стенами и полами пустое место между двумя домами. Это мог быть переулок, двор или пространство над низкой постройкой. Городское бюро исторического центра относит дом к XIX веку. Археолог ничего датирующего не нашёл. Год здесь просто середина века."
+   }
+  },
+  {
+   "year": 1950,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "Two more floors go on top, of boards, brick and cement. The archaeologist calls the walls recent; he gives no year. Ours is a guess.",
+    "pt": "Acrescentam-se dois pisos, em tábua, tijolo e cimento. O arqueólogo diz que as paredes são recentes; não dá o ano. O nosso é suposição.",
+    "ru": "Сверху добавляют ещё два этажа, из досок, кирпича и цемента. Археолог называет эти стены недавними; года не даёт. Наш год догадка."
+   }
+  },
+  {
+   "year": 2015,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "The roof has fallen in, and the house is rebuilt inside on a new timber frame. In July and August the archaeologist António Ginja studies the outer walls. The old rooms are already gone; of them he hears from the workmen. His report is of 2017.",
+    "pt": "O telhado ruíra, e a casa é refeita por dentro com uma estrutura nova de madeira. Em julho e agosto, o arqueólogo António Ginja estuda as paredes de fora. Os compartimentos antigos já não existem; deles sabe pelos operários. O relatório é de 2017.",
+    "ru": "Крыша обвалилась, и дом перестраивают внутри на новом деревянном каркасе. В июле и августе археолог Антониу Жинжа изучает наружные стены. Старых комнат уже нет; о них он узнаёт от рабочих. Отчёт вышел в 2017 году."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "ginja",
+   "osm"
+  ],
+  "text": {
+   "en": "Rua Martins de Carvalho 28 to 30, repaired, with a tavern and wine bar on the ground floor.",
+   "pt": "Rua Martins de Carvalho, 28 a 30, reabilitada, com uma taberna e bar de vinhos no rés-do-chão.",
+   "ru": "Улица Мартинш-де-Карвалью, 28–30: дом отремонтирован, внизу таверна и винный бар."
+  }
+ },
+ "told": {
+  "en": "Not every old house begins with a plan. This one began as a gap. There were two houses on this street, with an open space between them and the hill behind. The rock had been cut straight and served as the lower part of the back wall. Somebody laid floors across from one neighbour’s wall to the other. The builder had to make almost no walls of his own. Inside, light partitions of crossed timbers divided the rooms. Later the owners wanted more room. There was only one way to go, and two floors went up on top. In 2015, when the house was being repaired, an archaeologist read the walls layer by layer and worked this out. What he could not find was a date. The town’s experts, who judge by the look of it, say the 19th century.",
+  "pt": "Nem todas as casas antigas começam por um plano. Esta começou por um vão. Havia duas casas nesta rua, com um espaço aberto entre elas e o monte por trás. A rocha estava talhada a direito e servia de parte de baixo da parede do fundo. Alguém lançou sobrados da parede de um vizinho à do outro. Quase não teve de fazer paredes suas. Por dentro, tabiques leves de madeira cruzada dividiam as divisões. Mais tarde faltou espaço. Só havia um caminho, e subiram dois pisos. Em 2015, durante as obras, um arqueólogo leu as paredes camada por camada e deduziu isto. O que não descobriu foi uma data. Os técnicos da Câmara, que julgam pelo aspeto, dizem século XIX.",
+  "ru": "Не всякий старый дом начинается с плана. Этот начался со щели. На улице стояли два дома, между ними было пустое место, а позади гора. Скала была срезана отвесно и служила низом задней стены. Кто-то перекинул полы от стены одного соседа к стене другого. Своих стен почти не понадобилось. Внутри комнаты делили лёгкие перегородки из скрещённых брусьев. Потом стало тесно. Путь был один, и сверху поставили ещё два этажа. В 2015 году, во время ремонта, археолог прочитал эти стены слой за слоем и всё это вывел. Не нашёл он только даты. Городские специалисты, судя по виду, говорят: XIX век."
+ },
+ "looks": [
+  {
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": "A narrow house of about 50 square metres between party walls. Ground floor and floors 1 to 2 older, floors 3 and 4 a later addition in boards, brick and cement. The back wall is cut in the limestone up to part of floor 2, with rubble walls above. Partitions of crossed timbers, as the workmen told the archaeologist. A small open yard at the back.",
+   "from": 1850
+  },
+  {
+   "from": 2013,
+   "sure": "document",
+   "src": [
+    "office"
+   ],
+   "text": "Seen from the street in 2013: three floors to the cornice and a mansard above. Ground floor with three openings framed in stone: two doors of two leaves at the sides with fanlights and wrought iron guards, a glazed door in the middle. Two windows on each of the two upper floors, wooden, two leaves with fanlight and inner shutters. Red tiles."
+  }
+ ],
+ "open": [
+  "The age of the first house. The report gives no date for the first phase and no finds; the sheet of the town’s office says 19th century without giving a reason.",
+  "Whether the numbers 3 and 4 of the report are the third and fourth floors above the street: it counts from floor 0.",
+  "The brick and cement wall on the west side of the two top floors: built for this house, for the neighbour, or for both, is not said.",
+  "When the rock was cut, and for which house: not said."
+ ],
+ "sources": [
+  {
+   "id": "ginja",
+   "author": "António Ginja",
+   "title": "Edifício na Rua Martins de Carvalho n.º 28 a 30: relatório final",
+   "year": 2017,
+   "read": "pages",
+   "file": "library/owner-2026-12-26/archaeology/Edificio_na_Rua_Martins_de_Carvalho_n_o.txt",
+   "page": "works of 22 July to 3 August 2015; report of February and April 2017"
+  },
+  {
+   "id": "office",
+   "author": "Luísa Maria Silva, Florbela Oliveira, Office for the Historic Centre of the town of Coimbra",
+   "title": "Inventory sheets of other buildings, file of the University of Coimbra for the World Heritage List",
+   "year": 2013,
+   "url": "https://www.uc.pt/site/assets/files/685079/otherbuildings.pdf",
+   "read": "pages",
+   "file": "library/found/castle-words/pdf/ucother.p.txt",
+   "page": "sheet Rua Martins de Carvalho 28"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap, house numbers and shops of Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/today26-osm-2026-12-25/11.xml",
+   "page": "Rua Martins de Carvalho 28"
+  }
+ ]
+}

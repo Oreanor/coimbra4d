@@ -1,0 +1,444 @@
+{
+ "id": "palacio-dos-grilos",
+ "kind": "college",
+ "name": {
+  "en": "College of the Grilos (Santa Rita)",
+  "pt": "Palácio dos Grilos (Colégio de Santa Rita)",
+  "ru": "Коллегия «сверчков» (Санта-Рита)"
+ },
+ "also": [
+  "Colégio dos Grilos",
+  "Colégio de Santa Rita",
+  "Casa dos Professores"
+ ],
+ "at": [
+  -8.427533,
+  40.20768
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "of": [
+  "santa-rita"
+ ],
+ "from": 1755,
+ "short": {
+  "en": "The house of the barefoot Augustinians, whom people called crickets. After them it was let to students, sold to a professor, let to schools, and from 1949 to 1962 it was the seat of the students’ union.",
+  "pt": "A casa dos agostinhos descalços, a quem o povo chamava grilos. Depois foi arrendada a estudantes, vendida a um professor, alugada a colégios e, de 1949 a 1962, sede da Associação Académica.",
+  "ru": "Дом босых августинцев, которых в народе звали сверчками. Потом его сдавали студентам, продали профессору, снимали школы, а с 1949 по 1962 год здесь был студенческий союз."
+ },
+ "life": [
+  {
+   "year": 1755,
+   "what": "founded",
+   "patron": "Ordem dos Eremitas Descalços de Santo Agostinho",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The barefoot Augustinians laid the first stone on 22 May. Five months later came the great earthquake. The little church was given to Saint Rita of Cascia.",
+    "pt": "Os agostinhos descalços lançaram a primeira pedra a 22 de maio. Cinco meses depois veio o grande terramoto. A pequena igreja foi dedicada a Santa Rita de Cássia.",
+    "ru": "Босые августинцы заложили первый камень 22 мая. Через пять месяцев случилось великое землетрясение. Маленькую церковь посвятили святой Рите Кашийской."
+   }
+  },
+  {
+   "year": 1785,
+   "what": "built",
+   "sure": "document",
+   "src": [
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The work was still not over. On 3 September the brothers completed the purchase of three houses that stood where they wanted their church.",
+    "pt": "A obra ainda não acabara. A 3 de setembro os frades concluíram a compra de três moradas de casas, no sítio onde queriam a igreja.",
+    "ru": "Стройка всё не кончалась. 3 сентября братья оформили покупку трёх домов на месте, где хотели поставить церковь."
+   }
+  },
+  {
+   "year": 1834,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos",
+    "planos"
+   ],
+   "text": {
+    "en": "The order was abolished. The offices of the new district moved in, and later grew into the civil government of Coimbra.",
+    "pt": "A ordem foi extinta. Instalaram-se aqui as repartições do novo distrito, de onde nasceu o Governo Civil de Coimbra.",
+    "ru": "Орден упразднили. Сюда въехали конторы нового округа, из которых выросло гражданское управление Коимбры."
+   }
+  },
+  {
+   "year": 1836,
+   "what": "changed",
+   "patron": "Universidade de Coimbra",
+   "sure": "document",
+   "src": [
+    "vasconcelos",
+    "planos"
+   ],
+   "text": {
+    "en": "On 27 October the house passed to the university, as lodgings for teachers, students and staff. It was let to a household of students.",
+    "pt": "A 27 de outubro a casa passou para a Universidade, para nela morarem professores, estudantes e funcionários. Arrendou-se a uma república de estudantes.",
+    "ru": "27 октября дом передали университету под жильё для преподавателей, студентов и служащих. Его сдали студенческой коммуне."
+   }
+  },
+  {
+   "year": 1844,
+   "what": "sold",
+   "patron": "Adrião Pereira Forjaz de Sampaio",
+   "sure": "document",
+   "src": [
+    "vasconcelos",
+    "planos",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The State auctioned it on 27 April, valued at 5,600,000 réis. Adrião Pereira Forjaz de Sampaio, a professor of the university, bought it and made it his home.",
+    "pt": "O Estado pô-la em praça a 27 de abril, avaliada em 5.600$000 réis. Comprou-a o lente Adrião Pereira Forjaz de Sampaio, que fez dela a sua casa.",
+    "ru": "27 апреля государство пустило дом с торгов, оценив в 5 600 000 рейсов. Его купил профессор университета Адриан Перейра Форжаш де Сампайу и поселился в нём."
+   }
+  },
+  {
+   "year": 1870,
+   "until": 1943,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "planos"
+   ],
+   "text": {
+    "en": "The owner moved out and let the house. Two boys' schools and a drama society used it in turn, and from September 1933 the girls' college of São José.",
+    "pt": "O dono mudou-se e pôs a casa de renda. Passaram por aqui dois colégios de rapazes e uma sociedade dramática e, desde setembro de 1933, o colégio feminino de S. José.",
+    "ru": "Хозяин съехал и стал сдавать дом. Здесь сменили друг друга две школы для мальчиков и драматическое общество, а с сентября 1933 года пансион Святого Иосифа для девочек."
+   }
+  },
+  {
+   "year": 1943,
+   "what": "seized",
+   "patron": "Estado (CAPOCUC)",
+   "master": "Alberto José Pessoa",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The State took the house by a minister's order for the new university city. Then, by one account, it was almost wholly pulled down inside and rebuilt. Alberto José Pessoa drew the plans in 1944, for a residence of foreign professors that never opened.",
+    "pt": "O Estado expropriou a casa, por despacho ministerial, para a Cidade Universitária. Segundo um relato, foi depois quase toda demolida e refeita. O projeto, de 1944, é de Alberto José Pessoa e previa uma residência de professores estrangeiros, que nunca abriu.",
+    "ru": "Государство изъяло дом приказом министра для нового университетского городка. По одному рассказу, его потом почти целиком разобрали и построили заново. Проект 1944 года сделал Алберту Жозе Песоа: здесь должны были жить иностранные профессора, но жильё так и не открылось."
+   },
+   "until": 1949
+  },
+  {
+   "year": 1949,
+   "what": "changed",
+   "patron": "Associação Académica de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "santos",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The students’ union had lost its seat in the Rua Larga to the demolitions. In August it moved in here, and it stayed until its own building was ready in 1962.",
+    "pt": "A Associação Académica perdera a sede da Rua Larga com as demolições. Em agosto instalou-se aqui e ficou até ter edifício próprio, em 1962.",
+    "ru": "Студенческий союз лишился дома на улице Ларга из-за сноса. В августе он переехал сюда и оставался, пока в 1962 году не получил собственное здание."
+   }
+  },
+  {
+   "year": 1951,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "planos"
+   ],
+   "text": {
+    "en": "From 21 May plans were made to turn the house into a museum of student life, the Academic Museum.",
+    "pt": "Desde 21 de maio projetou-se fazer da casa o museu da vida académica, o Museu Académico.",
+    "ru": "С 21 мая задумывали устроить в этом доме музей студенческой жизни, Академический музей."
+   }
+  },
+  {
+   "year": 1964,
+   "until": 1970,
+   "what": "restored",
+   "master": "Amoroso Lopes; Oldemiro Carneiro; Joaquim Rebocho",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "planos"
+   ],
+   "text": {
+    "en": "The ministry gave the house to the university centre of Mocidade Portuguesa, the state's youth organisation. Amoroso Lopes gave it back something of its friary look; the works ended on 3 August 1970. Joaquim Rebocho mended the old tiles of the stairs and made five panels anew.",
+    "pt": "O ministério deu a casa ao centro universitário da Mocidade Portuguesa, a organização de juventude do regime. Amoroso Lopes procurou devolver-lhe o ar de convento; as obras acabaram a 3 de agosto de 1970. Joaquim Rebocho restaurou os azulejos antigos da escada e refez cinco painéis.",
+    "ru": "Министерство отдало дом университетскому центру «Португальской молодёжи», молодёжной организации режима. Аморозу Лопеш постарался вернуть ему монастырский вид, работы закончили 3 августа 1970 года. Жоаким Ребошу починил старые изразцы на лестнице и заново сделал пять панно."
+   }
+  },
+  {
+   "year": 2023,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "tc",
+    "lusa",
+    "ept"
+   ],
+   "text": {
+    "en": "The state's Transparency Authority, which checks the declarations of income and property of politicians and high officials, moved in. The university had repaired the house for it.",
+    "pt": "Instalou-se aqui a Entidade para a Transparência, que fiscaliza as declarações de rendimentos e património de políticos e altos cargos públicos. A Universidade tinha feito obras na casa para a receber.",
+    "ru": "Сюда въехало государственное ведомство прозрачности: оно проверяет декларации о доходах и имуществе политиков и высших чиновников. Университет подготовил для него дом."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1755,
+   "to": 1834,
+   "sure": "scholar",
+   "src": [
+    "vasconcelos"
+   ],
+   "who": {
+    "en": "The barefoot hermits of Saint Augustine",
+    "pt": "Os eremitas descalços de Santo Agostinho",
+    "ru": "Босые отшельники святого Августина"
+   },
+   "how": {
+    "en": "Built by them; three more houses bought by 1785",
+    "pt": "Construíram-na; compraram mais três casas até 1785",
+    "ru": "Построили сами; к 1785 году докупили ещё три дома"
+   }
+  },
+  {
+   "from": 1834,
+   "to": 1844,
+   "sure": "document",
+   "src": [
+    "vasconcelos"
+   ],
+   "who": {
+    "en": "The State; from 1836 the university",
+    "pt": "O Estado; desde 1836 a Universidade",
+    "ru": "Государство; с 1836 года университет"
+   },
+   "how": {
+    "en": "The religious orders were abolished in May 1834 and their houses taken",
+    "pt": "Extinção das ordens religiosas, em maio de 1834, com a tomada dos seus bens",
+    "ru": "В мае 1834 года монашеские ордена упразднили, а их дома забрали в казну"
+   }
+  },
+  {
+   "from": 1844,
+   "to": 1943,
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "rosmaninho"
+   ],
+   "who": {
+    "en": "Adrião Pereira Forjaz de Sampaio, professor, then owners we have not found",
+    "pt": "Adrião Pereira Forjaz de Sampaio, lente, e depois donos que não apurámos",
+    "ru": "Профессор Адриан Перейра Форжаш де Сампайу, потом владельцы, которых мы не нашли"
+   },
+   "how": {
+    "en": "Bought at auction. The owner lived here until about 1870 and then let the house",
+    "pt": "Compra em hasta pública. O dono morou aqui até cerca de 1870 e depois arrendou a casa",
+    "ru": "Куплен на торгах. Хозяин жил здесь примерно до 1870 года, потом сдавал дом"
+   }
+  },
+  {
+   "from": 1943,
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "rosmaninho",
+    "tc"
+   ],
+   "who": {
+    "en": "The University of Coimbra",
+    "pt": "Universidade de Coimbra",
+    "ru": "Университет Коимбры"
+   },
+   "how": {
+    "en": "Taken by the State for the university city; it belongs to the university today",
+    "pt": "Expropriada pelo Estado para a Cidade Universitária; é hoje da Universidade",
+    "ru": "Изъят государством для университетского городка; сегодня принадлежит университету"
+   }
+  }
+ ],
+ "best": {
+  "from": 1870,
+  "to": 1962,
+  "sure": "scholar",
+  "src": [
+   "planos",
+   "santos",
+   "rosmaninho"
+  ],
+  "text": {
+   "en": "After the friars the house was seldom quiet. It was let to schools and to a drama society. In the 1920s the lodgers were two teachers of the university, António de Oliveira Salazar and Manuel Gonçalves Cerejeira. Later came a college of girls and at last, for some thirteen years, the students' union with its clubs.",
+   "pt": "Depois dos frades a casa raramente esteve em sossego. Arrendou-se a colégios e a uma sociedade dramática. Nos anos vinte moravam aqui dois professores da Universidade, António de Oliveira Salazar e Manuel Gonçalves Cerejeira. Veio depois um colégio de meninas e, por fim, durante uns treze anos, a Associação Académica com as suas secções.",
+   "ru": "После монахов дом редко бывал тихим. Его сдавали школам и драматическому обществу. В 1920-е годы здесь жили два университетских преподавателя, Антониу де Оливейра Салазар и Мануэл Гонсалвиш Сережейра. Потом был пансион для девочек и, наконец, лет тринадцать студенческий союз со своими кружками."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "tc",
+   "ept",
+   "planos"
+  ],
+  "text": {
+   "en": "It belongs to the University of Coimbra and is the seat of the Transparency Authority, which works beside the Constitutional Court. It is an office, not a museum; whether one may see the chapel or the tiled stairs we have not found.",
+   "pt": "É da Universidade de Coimbra e serve de sede à Entidade para a Transparência, que funciona junto do Tribunal Constitucional. É um serviço, não um museu; não apurámos se se podem ver a capela ou a escada dos azulejos.",
+   "ru": "Принадлежит университету Коимбры, здесь работает ведомство прозрачности при Конституционном суде. Это учреждение, а не музей; пускают ли посмотреть капеллу и лестницу с изразцами, мы не узнали."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The brothers were called Grilos, crickets, after the farm near Lisbon where their order had its main house. Townspeople liked them: they were quiet, kind and learned.",
+    "pt": "Chamavam-lhes grilos por causa da quinta, perto de Lisboa, onde a ordem tinha a casa principal. O povo gostava deles: eram modestos, bondosos e sabedores.",
+    "ru": "Сверчками братьев прозвали по названию усадьбы под Лиссабоном, где был главный дом ордена. В городе их любили: они были скромные, добрые и учёные."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "planos"
+   ],
+   "text": {
+    "en": "The students who rented the house after 1836 kept their dogs in the private chapel on the upper floor, and its tiles suffered.",
+    "pt": "Os estudantes que arrendaram a casa depois de 1836 fizeram canil da capela interior, no andar de cima, e os azulejos sofreram com isso.",
+    "ru": "Студенты, снимавшие дом после 1836 года, держали в домовой капелле наверху собак, и её изразцы пострадали."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "In the 1920s Salazar lived here. When the house was gutted in the 1940s he had long been head of the government. His minister Augusto Cancela de Abreu gave orders that the rooms he had lived in be left as they were. It was Salazar, too, who had proposed the house for the professors.",
+    "pt": "Nos anos vinte viveu aqui Salazar. Quando a casa foi esventrada, na década de 1940, ele governava o país havia muito. O ministro Augusto Cancela de Abreu mandou que os aposentos onde morara ficassem como estavam. Fora também Salazar quem lembrara a casa para residência dos professores.",
+    "ru": "В 1920-е годы здесь жил Салазар. Когда в 1940-х дом ломали внутри, он давно правил страной. Министр Аугушту Канселла де Абреу велел оставить комнаты, где тот жил, как были. И отдать дом под жильё профессорам предложил тоже Салазар."
+   }
+  }
+ ],
+ "told": {
+  "en": "In May 1755 a small and poor order of Augustinians began a college on the steep western side of the hill. In November the earth shook. They went on building all the same, and thirty years later they were still at it. People called them the crickets and were fond of them. They had less than eighty years. In 1834 they had to go, and the house began to change hands. Clerks of the district sat here, then students, who kept dogs in the chapel. A professor bought it at auction and made it his home. After him there were schools for boys and for girls. In the 1920s two teachers of the university lived here whom the whole country would come to know: António de Oliveira Salazar, later head of the government, and Manuel Gonçalves Cerejeira, later patriarch of Lisbon. In the 1940s the State took the house and rebuilt most of it, all but Salazar’s rooms. In 1949 the students’ union moved in and stayed till it had a house of its own, in 1962. Today an office of the State works here that checks what politicians declare of their income.",
+  "pt": "Em maio de 1755 uma ordem pequena e pobre, a dos agostinhos descalços, começou um colégio na encosta íngreme do lado poente. Em novembro a terra tremeu. Continuaram a construir, e trinta anos depois ainda construíam. O povo chamava-lhes grilos e gostava deles. Não chegaram a ter oitenta anos. Em 1834 tiveram de sair, e a casa começou a mudar de mãos. Estiveram cá os empregados do distrito e depois estudantes, que faziam da capela canil. Um lente comprou-a em leilão e fez dela a sua casa. Vieram a seguir colégios de rapazes e de raparigas. Nos anos vinte moraram aqui dois professores da Universidade que o país inteiro viria a conhecer: António de Oliveira Salazar, depois chefe do governo, e Manuel Gonçalves Cerejeira, depois patriarca de Lisboa. Na década de 1940 o Estado expropriou a casa e refez quase tudo, menos os aposentos de Salazar. Em 1949 entrou a Associação Académica, que ficou até ter casa própria, em 1962. Hoje trabalha aqui um serviço do Estado que verifica o que os políticos declaram dos seus rendimentos.",
+  "ru": "В мае 1755 года маленький и небогатый орден босых августинцев начал строить коллегию на крутом западном склоне холма. В ноябре задрожала земля. Они продолжали строить и спустя тридцать лет всё ещё строили. В народе их звали сверчками и любили. Им досталось меньше восьмидесяти лет. В 1834 году пришлось уйти, и дом пошёл по рукам. Здесь сидели чиновники округа, потом жили студенты и держали в капелле собак. Профессор купил дом с торгов и поселился в нём. После него были школы для мальчиков и для девочек. В 1920-е годы здесь жили два преподавателя университета, которых потом узнала вся страна: Антониу де Оливейра Салазар, будущий глава правительства, и Мануэл Гонсалвиш Сережейра, будущий патриарх Лиссабона. В 1940-е государство изъяло дом и почти всё в нём перестроило, кроме комнат Салазара. В 1949 году въехал студенческий союз и пробыл тут, пока в 1962-м не получил собственный дом. Сегодня здесь работает государственное ведомство, которое проверяет декларации политиков о доходах."
+ },
+ "looks": [
+  {
+   "from": 1785,
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "rosmaninho",
+    "pictures"
+   ],
+   "text": "A long plain house of three storeys round a court, on a steep slope with a high base to the west; white walls, even rows of framed windows, tile roof, a big kitchen chimney. The south end is a lower entrance wing with a baroque stone doorway behind an iron gate, reached by a ramp between walls; the double-headed eagle of the order over it. Inside a tiled rococo stair and a refectory with a pulpit. The stair tiles are 18th-century, mended and partly remade in 1969-70; the inside is mostly of the 1940s and 1960s."
+  }
+ ],
+ "pictures": [
+  "alta/c1900-1938-colegio-dos-grilos-door-and-south-front-alta-308.jpg",
+  "alta/c1900-1938-colegio-dos-grilos-west-front-alta-309.jpg",
+  "alta/c1940-1965-colegio-dos-grilos-alta-40.jpg",
+  "alta/c1965-1969-colegio-dos-grilos-works-alta-41.jpg"
+ ],
+ "open": [
+  "The architect of the college is not named.",
+  "Who owned the house between Forjaz de Sampaio (the owner lived there until about 1870) and 1943.",
+  "The university's dossier says that professors lived in the residence planned in 1944; Rosmaninho, from the archive of the works, says it was never used so. Salazar and Cerejeira lodged here in the 1920s, before the State took the house.",
+  "The students' union left in 1962 (Rosmaninho's chronology and the dossier) or 1963 (Rosmaninho's chapter on the college).",
+  "Another page of the dossier puts the State's purchase in 1934; the sheet of the building and Rosmaninho's account speak for 1943.",
+  "The plan of 2012 to give the house to the Faculty of Law: whether it was ever carried out in part."
+ ],
+ "sources": [
+  {
+   "id": "planos",
+   "author": "Universidade de Coimbra",
+   "title": "Universidade de Coimbra - Alta e Sofia: planos directores (book of building sheets of the World Heritage nomination), part 1",
+   "year": 2012,
+   "page": "pp. 155-166 (PDF pp. 159-170)",
+   "url": "https://ucpages.uc.pt/site/assets/files/2252590/5_planos_diretores_compressed-paginas-1.pdf",
+   "read": "pages",
+   "file": "library/found/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf"
+  },
+  {
+   "id": "vasconcelos",
+   "author": "António de Vasconcelos",
+   "title": "Os Colégios Universitários de Coimbra (1938), in Escritos Vários I, as excerpted in the blog A' Cerca de Coimbra",
+   "year": 1987,
+   "page": "p. 280",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171044/https://acercadecoimbra.blogs.sapo.pt/coimbra-colegio-dos-grilos-ou-de-s-117294",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-colegio-dos-grilos-ou-de-s-117294.html"
+  },
+  {
+   "id": "santos",
+   "author": "Gonçalo Ferreira Santos",
+   "title": "Para além da utopia: um projeto para a Casa dos Estudantes hoje (master's thesis, Universidade de Coimbra)",
+   "year": 2020,
+   "page": "PDF pp. 47-51",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/92111",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/santos-2020-para-alem-da-utopia-um-projeto-para-a-casa-dos-estudantes-hoje-santos92111.pdf"
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra",
+   "year": 2006,
+   "page": "pp. 118-120, 324-327, 331-332 (the PDF page is one higher)",
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"
+  },
+  {
+   "id": "pictures",
+   "title": "Pictures and plans kept in docs/coimbra-timeline/images (alta)",
+   "page": "the pictures named in this card",
+   "read": "whole",
+   "file": "images/alta/catalogue.json"
+  },
+  {
+   "id": "tc",
+   "author": "Tribunal Constitucional",
+   "title": "Statement of the President of the Constitutional Court on the seat of the Transparency Authority",
+   "year": 2023,
+   "url": "https://www.tribunalconstitucional.pt/tc/textos01-bd7106.html",
+   "read": "whole",
+   "file": "library/web/tribunalconstitucional-pt-tc-textos01-bd7106-html-65b9ca/original.html"
+  },
+  {
+   "id": "ept",
+   "author": "Entidade para a Transparência",
+   "title": "News page with the authority's address, 2024",
+   "year": 2024,
+   "url": "https://www.tribunalconstitucional.pt/tc/ept/noticias-y2024.html",
+   "read": "pages",
+   "file": "library/web/tribunalconstitucional-pt-tc-ept-noticias-y2024-html-c7f01c/original.html"
+  },
+  {
+   "id": "lusa",
+   "author": "Dinheiro Vivo / Lusa",
+   "title": "Entidade para a Transparência quer ter plataforma a funcionar nas legislativas, 4 January 2024",
+   "year": 2024,
+   "url": "https://dinheirovivo.dn.pt/entidade-para-a-transparencia-quer-ter-plataforma-a-funcionar-nas-legislativas-17605494.html",
+   "read": "whole",
+   "file": "library/web/dinheirovivo-dn-pt-entidade-para-a-transparencia-quer-ter-plataforma-a-724aaa/original.html"
+  }
+ ]
+}

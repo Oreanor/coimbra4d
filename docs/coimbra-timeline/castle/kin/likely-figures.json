@@ -1,0 +1,347 @@
+{
+ "note": "What no source tells of Coimbra's castle, judged by its kin (kin.json, wall-heights.json). ALL ARE GUESSES BY LIKENESS (G). Metres over the ground at the wall's outer foot. Where Elsden's 1772 drawings give a figure, that figure stands above these. likely, then [low, high].",
+ "figures": [
+  {
+   "part": "west court",
+   "what": "wall beside the keep, walk",
+   "years": "1185-1772",
+   "likely": 11.8,
+   "range": [
+    10,
+    12
+   ],
+   "why": "The 1772 section has the walk at 11.8 and the keep's door sill at 11.9. At Guimaraes and Lousa the keep's only door also opens at the level of the walk. The two look planned together, so this stretch was likely that high when the keep was built."
+  },
+  {
+   "part": "west court",
+   "what": "wall beside the keep, merlon tops",
+   "years": "1185-1772",
+   "likely": 13.9,
+   "range": [
+    11.8,
+    14.2
+   ],
+   "why": "Measured on the 1772 section, +-0.3."
+  },
+  {
+   "part": "whole",
+   "what": "other walls of the castle, walk",
+   "years": "1185",
+   "likely": 9,
+   "range": [
+    6.5,
+    11.8
+   ],
+   "why": "Walls 2.2-2.4 thick. Twelve like walls 2.1-2.6 thick stand 6.6-12.5 high, middle 9.7; the seven of 1160-1228 have a middle of 11.0."
+  },
+  {
+   "part": "whole",
+   "what": "other walls of the castle, merlon tops",
+   "years": "1185",
+   "likely": 11,
+   "range": [
+    8.3,
+    13.9
+   ],
+   "why": "The same with 1.8-2.1 of breast wall and merlon."
+  },
+  {
+   "part": "whole",
+   "what": "other walls of the castle, walk",
+   "years": "1500 and 1660",
+   "likely": 10,
+   "range": [
+    7.5,
+    11.8
+   ],
+   "why": "The same walls. Raising in the 14th c. is usual (Feira, Guimaraes) but not told of here."
+  },
+  {
+   "part": "whole",
+   "what": "other walls of the castle, merlon tops",
+   "years": "1500 and 1660",
+   "likely": 12,
+   "range": [
+    9.3,
+    13.9
+   ],
+   "why": "As above. By 1660 show worn merlons and plants, not gaps in the wall."
+  },
+  {
+   "part": "whole",
+   "what": "width of the wall-walk",
+   "years": "1185-1772",
+   "likely": 1.8,
+   "range": [
+    1.5,
+    1.95
+   ],
+   "why": "2.2-2.4 less a parapet of about 0.45 (Guimaraes 0.38-0.40). No parapet on the inner side."
+  },
+  {
+   "part": "whole",
+   "what": "merlons in 1185",
+   "years": "1185",
+   "likely": {
+    "high": 1.2,
+    "wide": 0.8,
+    "gap": 0.6,
+    "thick": 0.45,
+    "breast wall": 0.9
+   },
+   "range": {
+    "high": [
+     1.0,
+     1.5
+    ],
+    "wide": [
+     0.6,
+     1.0
+    ],
+    "gap": [
+     0.5,
+     0.7
+    ],
+    "thick": [
+     0.4,
+     0.5
+    ],
+    "breast wall": [
+     0.8,
+     1.1
+    ]
+   },
+   "why": "Romanesque merlons were as a rule taller than wide (Barroca). Flat tops likeliest; pointed ones are seen at Mansilla, 1181."
+  },
+  {
+   "part": "whole",
+   "what": "merlons in 1500 and 1660",
+   "years": "1500 and 1660",
+   "likely": {
+    "high": 0.7,
+    "wide": 0.65,
+    "gap": 0.55
+   },
+   "why": "As on the 1772 section by the keep. Do not put stone-bracketed boxes on them: none is told of or drawn."
+  },
+  {
+   "part": "whole",
+   "what": "wooden galleries",
+   "years": "1185",
+   "likely": "none in time of peace",
+   "why": "First seen in Portugal at Longroiva, 1174, by its sockets. No sockets are drawn on Coimbra's keep in 1772."
+  },
+  {
+   "part": "whole",
+   "what": "turrets along the walls",
+   "years": "1185",
+   "likely": 2,
+   "range": [
+    0,
+    4
+   ],
+   "size": "square, 3-5 wide, 1.5-2.5 out, tops 1-3 over the walk",
+   "why": "Few turrets before the 13th c.; none at first at Guimaraes, Castro Laboreiro, Germanelo; many only at Templar Tomar."
+  },
+  {
+   "part": "whole",
+   "what": "turrets along the walls",
+   "years": "1500 and 1660",
+   "likely": 3,
+   "range": [
+    2,
+    6
+   ],
+   "size": "tops 2-5 over the walk",
+   "why": "Elsden draws only the gate turrets and one round turret about 2.4 across; follow his plan."
+  },
+  {
+   "part": "castle gate",
+   "what": "two turrets, height with merlons",
+   "years": "1500, 1660",
+   "likely": 11,
+   "range": [
+    8,
+    14
+   ],
+   "why": "4.3 x 3.7 each. Gate turrets: Montalegre 7.0, Alpalhao's turrets 8.8, Guimaraes 12 and 15; they rise 1-3 over the walk beside them."
+  },
+  {
+   "part": "castle gate",
+   "what": "opening",
+   "years": "1500, 1660",
+   "likely": {
+    "wide": 2.5,
+    "high": 3.8
+   },
+   "range": {
+    "high": [
+     3.2,
+     4.5
+    ]
+   },
+   "why": "Width by Elsden. Montalegre 2 wide, 4 high; Longroiva 2.5 wide. Round arch if of 1160-1200, pointed if of about 1280-1375."
+  },
+  {
+   "part": "castle gate",
+   "what": "date of the two turrets",
+   "years": "1185?",
+   "likely": "open",
+   "why": "For the 12th c.: Tomar 1160-69, Lanhoso 1071-91. For 1280-1375: Barroca makes gates framed by turrets a mark of King Dinis's time, and the pair at Ansiaes was added then. For 1185 show a plain arch in the wall, or the turrets with a mark of doubt."
+  },
+  {
+   "part": "town gate",
+   "what": "arch",
+   "years": "1185-1772",
+   "likely": {
+    "wide": 3.6,
+    "high": 4.6
+   },
+   "range": {
+    "high": [
+     4.0,
+     5.5
+    ]
+   },
+   "why": "Width by Elsden."
+  },
+  {
+   "part": "town gate",
+   "what": "wall over it, with merlons",
+   "years": "1185-1772",
+   "likely": 9,
+   "range": [
+    7,
+    11
+   ],
+   "why": "A town wall 2.0-2.5 thick; Ciudad Rodrigo 1160 8.36, Porto 6-10, Sortelha 11.5. The older guess was 6-7; that looks low."
+  },
+  {
+   "part": "forewall",
+   "what": "is there one",
+   "years": "1185",
+   "likely": "no",
+   "why": "Forewalls at Coimbra are first written of on 29 July 1373 and 7 February 1376 (with a ditch); in 1472 a road goes round the one at the castle gate. Elsewhere in Portugal they are mostly later still."
+  },
+  {
+   "part": "forewall",
+   "what": "height with merlons",
+   "years": "1500 and 1660",
+   "likely": 3,
+   "range": [
+    2,
+    4.5
+   ],
+   "why": "Only 0.6 thick. Like walls give 2.0-3.1 by their thickness; the drawn ones of 1509, 1.1 thick, are 4.4-6.6."
+  },
+  {
+   "part": "outer wall",
+   "what": "walk",
+   "years": "1500 and 1660",
+   "likely": 6,
+   "range": [
+    4.5,
+    8.5
+   ],
+   "why": "1.4-1.9 thick. By thickness 5.5-8.4; Alpalhao 5.0, Longroiva 5.6-8.0, Guimaraes 6-8 inside. Anjinho and Vilas Boas 2019 draw a low outer wall of about 5. On the slope the outer face is higher than the inner by the fall of the ground."
+  },
+  {
+   "part": "outer wall",
+   "what": "in 1185",
+   "years": "1185",
+   "likely": "open",
+   "why": "No source. A low outer wall on the slope is likelier of the 14th c.; leave it out or mark the doubt."
+  },
+  {
+   "part": "houses",
+   "what": "governor's house",
+   "years": "1500 and 1660",
+   "likely": {
+    "eaves": 6,
+    "hall": [
+     8.3,
+     6.1
+    ]
+   },
+   "range": {
+    "eaves": [
+     5,
+     7.5
+    ]
+   },
+   "why": "Two storeys, hall above, stores below, stone stair outside, chimney, tile roof: Alpalhao 1505, Mogadouro 1507-10, Ega 1508. The estimate of 1573 names the alcaide's great house and has all roofs tiled."
+  },
+  {
+   "part": "houses",
+   "what": "stable",
+   "years": "1500 and 1660",
+   "likely": {
+    "size": [
+     19.8,
+     5
+    ],
+    "eaves": 3
+   },
+   "range": {
+    "eaves": [
+     2.5,
+     3.5
+    ]
+   },
+   "why": "Alpalhao 19.8 x 4.4, Castelo Branco 19.8 x 6.6. One storey, tiles, against the wall."
+  },
+  {
+   "part": "houses",
+   "what": "kitchen, granary, men's lodging",
+   "years": "1500 and 1660",
+   "likely": {
+    "kitchen": [
+     6.1,
+     3.9
+    ],
+    "granary": [
+     9.4,
+     3.3
+    ],
+    "lodging": [
+     9.4,
+     3.3
+    ]
+   },
+   "why": "Alpalhao 1505. One storey, a big chimney on the kitchen."
+  },
+  {
+   "part": "houses",
+   "what": "in 1185",
+   "years": "1185",
+   "likely": "two or three low houses of rubble or timber and clay against the walls, tile or thatch, eaves 2.5-3",
+   "why": "Only the few dwellings at Germanelo; the king lived in the palace, not here."
+  },
+  {
+   "part": "whole",
+   "what": "surface and colour",
+   "years": "1185-1772",
+   "likely": "keep: bare squared dolostone, pale yellow, fresh about RGB 194,170,128, weathered darker and greyer; five-sided tower: smooth pale squared stone at the foot, another, eaten stone above (text of 1733 in ../annals.json); walls: rubble with full lime joints and old Roman blocks low down; the small Tower of the Women plastered outside after 1573",
+   "why": "Stone colour measured on the Old Cathedral. The estimate of 1573 (../annals.json) has the outer face of the Tower of the Women repaired and plastered: the only such word on Coimbra. White to yellowish lime coats on whole castles are known about 1500 in the south (Moura, Portel, Mourao, Serpa, Elvas: Teixeira 2007), not here. So leave the keep and the walls bare, whiten only houses."
+  },
+  {
+   "part": "whole",
+   "what": "about 1000",
+   "years": "987-1064",
+   "likely": "either only the town's wall and gate here, or a small yard on it 20-30 across, wall 5 high [4-7], 1.5-2.5 thick, one plain gate, no keep",
+   "why": "Feira, 10th c.: 19.8 x 14, 2.5 thick, about 4 high. No find and no text shows a castle on this spot then. Very weak."
+  },
+  {
+   "part": "whole",
+   "what": "1064-1131",
+   "years": "1064-1131",
+   "likely": "the same small yard, wall 6 high [4-8], a cistern, 0-4 small turrets, no keep",
+   "why": "Penela of Sesnando about 25 x 14 with a cistern; Germanelo 1142 21.5 x 32. Alarcao is sure Sesnando had a castle but leaves its place open. Weak."
+  }
+ ],
+ "cross-check": {
+  "with two scholars' models": "Madeira 2008: town and yard walls 10.5-11 (+-10-15 %). Anjinho and Vilas Boas 2019: yard walls 8-10.6, gate towers 11-12.5, town wall 9-10, low outer wall 5 (+-20 %). Rossa and Trindade 2021, town about 1250: enclosure 10-12, castle gate tower 12-14, town gate with two turrets 12-14, town wall 6-8 (+-2). All as read by the other gatherers (../views/measures.json, ../digs/facts.jsonl).",
+  "result": "The figures from the kin (tops 11, gate turrets 11, town wall 9) fall inside theirs. This is agreement of guesses, not proof: they too judged by like castles.",
+  "door": "The text of 1723 says one passed from the curtain wall to the door of the five-sided tower by a gallery: the same way in as at Guimaraes and Lousa."
+ }
+}

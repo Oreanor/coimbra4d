@@ -1,0 +1,360 @@
+{
+ "id": "paco-episcopal-de-bastos-pina",
+ "kind": "palace",
+ "name": {
+  "en": "The palace the bishop refused",
+  "pt": "Paço Novo de Bastos Pina",
+  "ru": "Дворец, от которого отказался епископ"
+ },
+ "also": [
+  "Paço Episcopal de Bastos Pina",
+  "Hospital dos Coléricos",
+  "Maternidade Daniel de Matos (antiga)",
+  "Administração Regional de Saúde do Centro"
+ ],
+ "at": [
+  -8.419066,
+  40.203695
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1878,
+ "short": {
+  "en": "A new palace begun for Bishop Bastos Pina late in the 1870s. He disliked the plan and never moved in. His arms are still over the door, but behind them came the university's doctors, women in childbirth, and in the end offices.",
+  "pt": "Um paço novo começado nos finais da década de 1870 para o bispo Bastos Pina. Não gostou da planta e nunca lá viveu. As suas armas continuam no frontão, mas atrás delas estiveram médicos, parturientes e, por fim, repartições.",
+  "ru": "Новый дворец, который начали строить в конце 1870-х для епископа Баштуша Пины. План ему не понравился, и он так и не въехал. Его герб до сих пор на фронтоне, а за ним были врачи университета, роженицы и, наконец, конторы."
+ },
+ "life": [
+  {
+   "year": 1873,
+   "what": "founded",
+   "patron": "D. Manuel Correia de Bastos Pina",
+   "sure": "document",
+   "src": [
+    "freitas"
+   ],
+   "text": {
+    "en": "In October a town newspaper called the old bishops' palace on the hill a disgrace, so ruined it was, and gave the price of a new one: 32,500 mil-réis.",
+    "pt": "Em outubro, um jornal da cidade chamou vergonha ao velho paço do bispo, tão arruinado estava, e deu o preço de um novo: 32.500$000 réis.",
+    "ru": "В октябре городская газета назвала старый епископский дворец позором, так он обветшал, и сообщила цену нового: 32 500 мильрейсов."
+   }
+  },
+  {
+   "year": 1874,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "freitas"
+   ],
+   "text": {
+    "en": "The government asked Parliament on 20 February to let the bishop sell the old palace and build a smaller one with the money. Parliament agreed on 30 March, but the sale was never made.",
+    "pt": "A 20 de fevereiro, o governo pediu ao Parlamento que deixasse o bispo vender o paço velho e fazer outro mais pequeno com o dinheiro. O Parlamento aceitou a 30 de março, mas a venda nunca se fez.",
+    "ru": "20 февраля правительство попросило парламент разрешить епископу продать старый дворец и построить на эти деньги новый, поменьше. 30 марта парламент согласился, но продажа не состоялась."
+   }
+  },
+  {
+   "year": 1878,
+   "about": true,
+   "what": "built",
+   "patron": "D. Manuel Correia de Bastos Pina",
+   "master": "Matias Cipriano Pereira Heitor de Macedo",
+   "sure": "scholar",
+   "src": [
+    "freitas",
+    "anacleto"
+   ],
+   "text": {
+    "en": "Work began in the grounds of the convent of Santa Ana. The plan was by the state engineer Matias Heitor de Macedo, who had just given the town its iron bridge. Money kept running out, and the works kept stopping.",
+    "pt": "Começou a obra na cerca do convento de Santa Ana. O projeto era do engenheiro do Estado Matias Heitor de Macedo, que acabara de dar à cidade a ponte de ferro. O dinheiro faltava e a obra parava.",
+    "ru": "На земле монастыря Санта-Ана начали строить. План составил государственный инженер Матиаш Эйтор де Маседу, только что давший городу железный мост. Деньги то и дело кончались, и стройка вставала."
+   }
+  },
+  {
+   "year": 1890,
+   "until": 1892,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "patron": "Câmara Municipal de Coimbra (Manuel da Costa Alemão)",
+   "text": {
+    "en": "The doctors of the University wanted a new hospital on the slope by Santa Ana. The mayor, Manuel da Costa Alemão, a professor of medicine himself, bought the bishop's building and the land round it for the town, and the building was ceded to the University. The engineers then found the slope too steep, and no hospital was built.",
+    "pt": "Os médicos da Universidade queriam um hospital novo na encosta de Santa Ana. O presidente da Câmara, Manuel da Costa Alemão, ele próprio lente de Medicina, comprou para a cidade o edifício do bispo e os terrenos anexos, e o edifício foi cedido à Universidade. Os engenheiros acharam depois a encosta íngreme demais, e o hospital não se fez.",
+    "ru": "Врачи университета хотели построить на склоне у Санта-Аны новую больницу. Мэр Мануэл да Кошта Алемау, сам профессор медицины, купил для города здание епископа и землю вокруг, и здание уступили университету. Потом инженеры сочли склон слишком крутым, и больницу строить не стали."
+   }
+  },
+  {
+   "year": 1894,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "freitas",
+    "auc"
+   ],
+   "text": {
+    "en": "The bishop lived at the Seminary. From August the state's engineers repaired the north wing of the old palace for him instead. At some time the new building was fitted out, at the state's cost, as a hospital for cholera patients; the year is not told.",
+    "pt": "O bispo vivia no Seminário. A partir de agosto, os engenheiros do Estado arranjaram para ele a ala norte do paço velho. Em ano que não é dito, o edifício novo foi adaptado, à custa do Estado, a hospital de coléricos.",
+    "ru": "Епископ жил в семинарии. С августа государственные инженеры чинили для него северное крыло старого дворца. А новое здание когда-то приспособили за счёт государства под больницу для холерных; в каком году, не сказано."
+   }
+  },
+  {
+   "year": 1911,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "jas",
+    "loureiro"
+   ],
+   "text": {
+    "en": "Before this year births were attended in two places: the University's obstetric clinic in this building, and the hospice for abandoned children by Santa Cruz. On 22 February the new republic made the hospice into a maternity of the Faculty of Medicine. When it was joined to the clinic here we have not found.",
+    "pt": "Até este ano havia partos assistidos em dois lugares: na Clínica Obstétrica da Universidade, neste edifício, e no Hospício dos Abandonados, junto a Santa Cruz. A 22 de fevereiro, a República fez do hospício uma maternidade anexa à Faculdade de Medicina. Quando se juntou à clínica daqui, não apurámos.",
+    "ru": "До этого года роды принимали в двух местах: в акушерской клинике университета, в этом здании, и в приюте для брошенных детей у Санта-Круш. 22 февраля новая республика превратила приют в родильный дом медицинского факультета. Когда его соединили со здешней клиникой, мы не нашли."
+   }
+  },
+  {
+   "year": 1973,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "By now this was the maternity called after the doctor Daniel de Matos. The University decided to put its new Faculty of Economics in the building. The faculty ended up elsewhere, in a villa on Avenida Dias da Silva.",
+    "pt": "Nesta altura era aqui a maternidade com o nome do médico Daniel de Matos. A Universidade decidiu instalar no edifício a nova Faculdade de Economia. A faculdade acabou por ficar noutro lado, num palacete da Avenida Dias da Silva.",
+    "ru": "К этому времени здесь был родильный дом имени врача Даниэла де Матуша. Университет решил поселить в здании новый факультет экономики. Но факультет в итоге устроился в другом месте, в особняке на проспекте Диаш да Силва."
+   }
+  },
+  {
+   "year": 1974,
+   "what": "moved",
+   "sure": "press",
+   "src": [
+    "vieira"
+   ],
+   "text": {
+    "en": "The maternity moved to another house, where it still was fifty years later. The births here were over.",
+    "pt": "A maternidade mudou-se para outra casa, onde ainda estava cinquenta anos depois. Acabaram os partos neste edifício.",
+    "ru": "Родильный дом переехал в другое здание, где оставался и пятьдесят лет спустя. Здесь больше не рожали."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1878,
+   "to": 1890,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "freitas",
+    "calmeiro"
+   ],
+   "who": {
+    "en": "The bishopric of Coimbra, for its bishop Manuel Correia de Bastos Pina",
+    "pt": "A mitra de Coimbra, para o bispo D. Manuel Correia de Bastos Pina",
+    "ru": "Коимбрская епархия, для епископа Мануэла Коррейи де Баштуш Пины"
+   },
+   "how": {
+    "en": "Built in the grounds of the convent of Santa Ana",
+    "pt": "Construído na cerca do convento de Santa Ana",
+    "ru": "Построен на земле монастыря Санта-Ана"
+   }
+  },
+  {
+   "from": 1890,
+   "to": 1892,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Bought, with the land round it, under the mayor Manuel da Costa Alemão, who held office from January 1890 to December 1892",
+    "pt": "Comprado, com os terrenos anexos, no tempo do presidente Manuel da Costa Alemão, em funções de janeiro de 1890 a dezembro de 1892",
+    "ru": "Купил вместе с землёй вокруг при мэре Мануэле да Коште Алемау, который занимал пост с января 1890 по декабрь 1892 года"
+   }
+  },
+  {
+   "from": 1892,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "calmeiro",
+    "jas",
+    "freitas"
+   ],
+   "who": {
+    "en": "The University, for its hospitals; later the state's health offices",
+    "pt": "A Universidade, para os seus hospitais; depois os serviços de saúde do Estado",
+    "ru": "Университет, для своих больниц; позже государственное управление здравоохранения"
+   },
+   "how": {
+    "en": "Ceded by the town. When and how it passed from the hospitals to the health offices we have not found",
+    "pt": "Cedido pela Câmara. Quando e como passou dos hospitais para os serviços de saúde, não encontrámos",
+    "ru": "Уступлен городом. Когда и как он перешёл от больниц к управлению здравоохранения, мы не нашли"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "photo",
+   "freitas"
+  ],
+  "text": {
+   "en": "In 2025 it was photographed as the seat of the regional health administration. Who will have it next we do not know. It is an office, not a sight, but it is well seen through the railings.",
+   "pt": "Em 2025 foi fotografado como sede da Administração Regional de Saúde do Centro. Quem o ocupará a seguir, não sabemos. É um edifício de serviços, não um monumento visitável; vê-se bem através do gradeamento.",
+   "ru": "В 2025 году его сняли как здание областного управления здравоохранения. Кому дом достанется потом, мы не знаем. Это контора, а не музей, но через ограду его хорошо видно."
+  }
+ },
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "freitas"
+   ],
+   "text": {
+    "en": "Why did the bishop refuse a new palace? The old priests of the diocese used to say: because nobody had asked him. He was never allowed a word about the plan, and when it was done there was no proper room for his own offices.",
+    "pt": "Porque recusou o bispo um paço novo? Os padres velhos da diocese contavam: porque ninguém lhe perguntou nada. Nunca o deixaram opinar sobre a planta e, no fim, não havia lugar capaz para os serviços dele.",
+    "ru": "Почему епископ отказался от нового дворца? Старые священники рассказывали: потому что его не спросили. Ему не дали сказать ни слова о плане, а в готовом доме не нашлось подходящего места для его же канцелярии."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "jas",
+    "auc",
+    "calmeiro"
+   ],
+   "text": {
+    "en": "It is told that Doctor Daniel de Matos once treated the bishop in an illness, and that in thanks the bishop let the unused palace go to the hospitals. The first half may well be true: the bishop's accounts of 1883 to 1887 pay for medicines prescribed by that very doctor. But the building was no gift. The town bought it.",
+    "pt": "Conta-se que o médico Daniel de Matos tratou o bispo numa doença e que este, em agradecimento, deixou o paço sem uso aos hospitais. A primeira metade pode ser verdade: as contas do bispo de 1883 a 1887 pagam remédios receitados por esse mesmo médico. Mas o edifício não foi oferta. Comprou-o a Câmara.",
+    "ru": "Рассказывают, что врач Даниэл де Матуш однажды лечил епископа, и тот в благодарность отдал пустующий дворец больницам. Первая половина похожа на правду: в счетах епископа за 1883–1887 годы оплачены лекарства, прописанные этим самым врачом. Но здание не подарили. Его купил город."
+   }
+  }
+ ],
+ "told": {
+  "en": "Look up at the pediment: those are the arms of a bishop. He never lived here. In 1873 the old bishops' palace on the hill was falling down, and a newspaper called it a disgrace. The government let Bishop Manuel de Bastos Pina sell it and build a new one. Late in the 1870s the work began here, in the grounds of the convent of Santa Ana, to the plan of the engineer who had made the iron bridge. The money ran out again and again. And the bishop did not like the plan. The old priests said it was because nobody had asked him. He stayed at the Seminary, and later had a wing of the old palace repaired. About 1890 the mayor, a professor of medicine, bought the building for the town and passed it to the University, which dreamed of a new hospital on this slope. The hospital was never built. But the women of Coimbra came here to give birth, first to the doctors' clinic, later to a maternity named after one of them, Daniel de Matos. In 1973 it was nearly a faculty of economics. In the end the health offices came. The arms stayed over the door.",
+  "pt": "Olhe para o frontão: são as armas de um bispo. Ele nunca viveu aqui. Em 1873, o velho paço do bispo, no alto da cidade, caía aos bocados, e um jornal chamou-lhe vergonha. O governo deixou o bispo D. Manuel de Bastos Pina vendê-lo e fazer outro. Nos finais da década de 1870 começou a obra, aqui, na cerca do convento de Santa Ana, com projeto do engenheiro da ponte de ferro. O dinheiro faltou muitas vezes. E o bispo não gostou da planta. Os padres velhos diziam que era por ninguém lhe ter perguntado nada. Ficou no Seminário e, mais tarde, mandou-se arranjar uma ala do paço velho. Por volta de 1890, o presidente da Câmara, lente de Medicina, comprou o edifício para a cidade e passou-o à Universidade, que sonhava com um hospital novo nesta encosta. O hospital nunca se fez. Mas as mulheres de Coimbra vinham aqui dar à luz, primeiro à clínica dos médicos, depois a uma maternidade com o nome de um deles, Daniel de Matos. Em 1973 esteve para ser faculdade de Economia. Por fim vieram os serviços de saúde. As armas ficaram sobre a porta.",
+  "ru": "Посмотрите на фронтон: это герб епископа. Но епископ здесь никогда не жил. В 1873 году старый епископский дворец на холме разваливался, и газета назвала его позором. Правительство разрешило епископу Мануэлу де Баштуш Пине продать его и построить новый. В конце 1870-х стройка началась здесь, на земле монастыря Санта-Ана, по плану инженера, который сделал железный мост. Деньги кончались снова и снова. Да и план епископу не понравился. Старые священники говорили: потому что его не спросили. Он остался в семинарии, а позже для него починили крыло старого дворца. Около 1890 года мэр, профессор медицины, купил здание для города и передал университету, который мечтал о новой больнице на этом склоне. Больницу так и не построили. Зато сюда приходили рожать женщины Коимбры: сначала в клинику врачей, потом в родильный дом, названный именем одного из них, Даниэла де Матуша. В 1973 году здесь чуть не поселился экономический факультет. В конце концов въехало управление здравоохранения. А герб над дверью остался."
+ },
+ "looks": [
+  {
+   "from": 1880,
+   "sure": "document",
+   "src": [
+    "photo",
+    "freitas"
+   ],
+   "text": "A long two-storey block of nine or more bays standing on a grassy rise back from the road. Walls very pale pink to white, cornice, corner strips and window frames of grey-white limestone; tall segment-arched windows (now blue-framed); the three middle bays step slightly forward under a low triangular pediment with the carved arms, with an iron or stone balcony below. Hipped orange tile roof behind a cornice; the four or more small white dormers are probably later. Along the road a low stone wall with square piers and dark iron railings, and an ornate iron gate between two tall stone posts."
+  }
+ ],
+ "pictures": [
+  "coimbra/1873-1874-convent-of-santa-ana-and-grounds-coimbra-304.jpg"
+ ],
+ "open": [
+  "The exact years of the building: Freitas says only late in the 1870s.",
+  "When it was fitted out for cholera. Portugal feared an outbreak in 1884-1885; that this was the reason is our guess.",
+  "When the obstetric clinic moved in, and when the maternity of 1911 joined it. The hospice's maternity left the house by Santa Cruz for the prior's old summer house in 1923 (Rosmaninho), and that house was lost in 1930; Rosmaninho finds the maternity in this building in 1973. Calmeiro calls the clinic here gynaecological, the blog obstetric.",
+  "From whom exactly the town bought it, on what day and for how much: Calmeiro (2021, p. 168) names only the mayor who did it. The minutes of the council of 1890-1892 would tell.",
+  "The state's own sheet, IPA.00022430, could not be opened: the site times out and neither archive holds it.",
+  "Milton Pacheco's study, from which Freitas quotes the old priests, was not read by us.",
+  "Whether the cholera hospital came before the town bought the building or after. Freitas puts it after the bishop had given the palace up, without a year."
+ ],
+ "sources": [
+  {
+   "id": "freitas",
+   "author": "Duarte Manuel Roque de Freitas",
+   "title": "Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), doctoral thesis, Universidade de Coimbra, vol. 1",
+   "read": "pages",
+   "file": "library/freitas-2014/freitas-2015-memorial-de-um-complexo-arquitetonico-enquanto-espaco-museologico-freitas-2014.pdf",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/86939",
+   "year": 2014,
+   "page": "pp. 208-210"
+  },
+  {
+   "id": "jas",
+   "author": "jasfarma.com, copied on the blog of a Coimbra shop",
+   "title": "100 anos da Maternidade Daniel de Matos, archived copy",
+   "url": "https://bebeconfortcoimbra.com/semcintosintomuito/2011/02/22/100-anos-da-maternidade-daniel-de-matos/",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-2016id-https-bebeconfortcoimbra-com-semcintosintom-ecb5a1/original.html",
+   "year": 2011
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf",
+   "page": "p. 98 (PDF)"
+  },
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, in Belas-Artes, Revista e Boletim da Academia Nacional de Belas-Artes, 32-34 (2013-2016), pp. 127-186",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/anacleto-2016-coimbra-alargamento-do-espaco-urbano-no-cotovelo-dos-seculos-xix-web-fb71cf.pdf",
+   "page": "p. 130, fig. 3"
+  },
+  {
+   "id": "photo",
+   "author": "Wikimedia Commons",
+   "title": "Paço Episcopal de Coimbra, atual sede da Administração Regional de Saúde do Centro, Foto 01 and Foto 03",
+   "url": "https://commons.wikimedia.org/wiki/File:Paço_Episcopal_de_Coimbra,_atual_sede_da_Administração_Regional_de_Saúde_do_Centro_-_ARS,_IP_-_Foto_01.jpg",
+   "read": "whole",
+   "file": "library/web/commons-wikimedia-org-wiki-file-pa-o-episcopal-de-coimbra-atual-sede-d-ffbb3a/file-paco-episcopal-de-coimbra-atual-sede-da-ffbb3a-img-03.jpg",
+   "year": 2025
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934 (Câmara Municipal de Coimbra)",
+   "year": 2021,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "page": "pp. 48, 168, 204",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "auc",
+   "author": "Ana Maria Leitão Bandeira, Ana Margarida Dias da Silva, Marta Luísa Gama Mendes",
+   "title": "Mitra Episcopal de Coimbra: descrição arquivística e inventário do fundo documental (Arquivo da Universidade de Coimbra)",
+   "url": "https://www.uc.pt/site/assets/files/1180271/dio_mitraepiscopalcoimbra.pdf",
+   "read": "pages",
+   "page": "PDF pp. 5, 40",
+   "file": "library/web/uc-pt-site-assets-files-1180271-dio-mitraepiscopalcoimbra-pdf-bfc16e/bandeira-mitra-episcopal-de-coimbra-descricao-arquivistica-e-inventario-web-bfc16e.pdf"
+  },
+  {
+   "id": "loureiro",
+   "author": "J. Pinto Loureiro, quoted by A' Cerca de Coimbra",
+   "title": "Relatório sobre os edifícios e terrenos do antigo Mosteiro de Santa Cruz (Arquivo Coimbrão, XV)",
+   "year": 1958,
+   "url": "https://arquivo.pt/noFrame/replay/20251215194210/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-roda-dos-expostos-60862",
+   "read": "whole",
+   "page": "pp. 12-18",
+   "file": "library/found/pics-alta/ac/coimbra-a-roda-dos-expostos-60862.html"
+  },
+  {
+   "id": "vieira",
+   "author": "Cristina Vieira (Movimento Democrático de Mulheres)",
+   "title": "Speech on the new maternity of Coimbra",
+   "year": 2025,
+   "url": "https://mdm.org.pt/wp-content/uploads/2025/03/CristinaVieira_fechoMaternidades_compressed.pdf",
+   "read": "pages",
+   "page": "p. 1",
+   "file": "library/web/mdm-org-pt-wp-content-uploads-2025-03-cristinavieira-fechomaternidades-1f73b4/vieira-2025-speech-on-the-new-maternity-of-coimbra-web-1f73b4.pdf"
+  }
+ ]
+}

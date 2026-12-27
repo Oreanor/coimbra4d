@@ -1,0 +1,313 @@
+{
+ "id": "quinta-do-seminario-sao-martinho",
+ "kind": "quinta",
+ "name": {
+  "en": "Quinta do Seminário at Casais do Campo",
+  "pt": "Quinta do Seminário, em Casais do Campo",
+  "ru": "Семинарская усадьба в Казайш-ду-Кампу"
+ },
+ "also": [
+  "Quinta dos Casais do Campo",
+  "Quinta da Mitra dos Casais"
+ ],
+ "at": [
+  -8.48158,
+  40.2089
+ ],
+ "atSure": "about",
+ "stands": "altered",
+ "from": 1743,
+ "short": {
+  "en": "A country house and farm that Bishop Miguel da Anunciação bought so that the pupils of his seminary could rest and get well there. In 1863 it was sold at auction, by the laws that took the land of church bodies. The street that leads to it is still Rua do Seminário.",
+  "pt": "Casa de campo e quinta que o bispo D. Miguel da Anunciação comprou para recreio e convalescença dos alunos do seu seminário. Em 1863 foi vendida em praça, pelas leis que tiravam as terras às corporações religiosas. A rua ainda se chama do Seminário.",
+  "ru": "Загородный дом с землёй, купленный епископом Мигелом да Анунсиасаном, чтобы ученики его семинарии могли отдыхать и поправляться. В 1863 году его продали с торгов по законам, отнимавшим землю у церкви. Улица к нему и сейчас зовётся Семинарской."
+ },
+ "life": [
+  {
+   "year": 1650,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "carvalho"
+   ],
+   "text": {
+    "en": "The house and its chapel are put in the seventeenth century. Who built them is not known.",
+    "pt": "A casa e a capela são atribuídas ao século XVII. Não se sabe quem as fez.",
+    "ru": "Дом и часовню относят к семнадцатому веку. Кто их построил, неизвестно."
+   }
+  },
+  {
+   "year": 1743,
+   "about": true,
+   "what": "event",
+   "patron": {
+    "en": "Bishop Miguel da Anunciação",
+    "pt": "Bispo D. Miguel da Anunciação",
+    "ru": "епископ Мигел да Анунсиасан"
+   },
+   "sure": "scholar",
+   "src": [
+    "mitra",
+    "martins",
+    "carvalho"
+   ],
+   "text": {
+    "en": "The bishop's first seminary, opened in the town in 1741, moved for a time to houses at São Martinho do Bispo, where the pupils were cramped. One study says that they were these, and that it lasted about three years; a writer of 1868 says many years, and does not name the house.",
+    "pt": "O primeiro seminário do bispo, aberto na cidade em 1741, passou por uns tempos a casas de São Martinho do Bispo, onde os alunos viviam apertados. Um estudo diz que eram estas, durante uns três anos; um autor de 1868 fala de muitos anos e não diz que casa era.",
+    "ru": "Первая семинария епископа, открытая в городе в 1741 году, на время переехала в дома в Сан-Мартинью-ду-Бишпу, где ученикам было тесно. В одной работе сказано, что это был этот дом и прожили здесь года три; автор 1868 года пишет о многих годах, а дома не называет."
+   }
+  },
+  {
+   "year": 1763,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "carvalho"
+   ],
+   "text": {
+    "en": "The house was altered by the first rector of the seminary.",
+    "pt": "A casa foi alterada pelo primeiro reitor do seminário.",
+    "ru": "Дом перестроил первый ректор семинарии."
+   }
+  },
+  {
+   "year": 1768,
+   "what": "event",
+   "patron": {
+    "en": "Bishop Miguel da Anunciação",
+    "pt": "Bispo D. Miguel da Anunciação",
+    "ru": "епископ Мигел да Анунсиасан"
+   },
+   "sure": "document",
+   "src": [
+    "ayres"
+   ],
+   "text": {
+    "en": "On 12 July the crown let the seminary own the farm and house. The bishop had bought them from Manuel Pinheiro Souto Maior for seven thousand cruzados, for the rest and recovery of the pupils.",
+    "pt": "A 12 de julho a coroa autorizou o seminário a possuir a quinta e casa. O bispo comprara-as a Manuel Pinheiro Souto Maior por sete mil cruzados, para recreio e convalescença dos alunos.",
+    "ru": "12 июля корона разрешила семинарии владеть усадьбой и домом. Епископ купил их у Мануэла Пиньейру Соту Майора за семь тысяч крузаду, чтобы ученики могли отдыхать и выздоравливать."
+   }
+  },
+  {
+   "year": 1768,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "martins",
+    "mota"
+   ],
+   "text": {
+    "en": "On 8 December soldiers came for the bishop. A month before he had forbidden his flock to read certain books that the king's censors allowed. The rector of the seminary was arrested with him. The bishop was held for eight years without a trial.",
+    "pt": "A 8 de dezembro vieram soldados prender o bispo. Um mês antes proibira aos fiéis certos livros que a censura do rei deixava ler. Com ele foi preso o reitor do seminário. O bispo ficou oito anos detido sem julgamento.",
+    "ru": "8 декабря за епископом пришли солдаты. За месяц до того он запретил верующим читать книги, которые королевская цензура разрешала. Вместе с ним взяли ректора семинарии. Епископа держали восемь лет без суда."
+   }
+  },
+  {
+   "year": 1863,
+   "what": "sold",
+   "sure": "document",
+   "src": [
+    "ayres"
+   ],
+   "text": {
+    "en": "On 10 January the farm went under the hammer, by the laws that forced church bodies to sell their land. José Augusto Orcel bought it for 15 contos and 110 thousand réis.",
+    "pt": "A 10 de janeiro a quinta foi à praça, pelas leis que obrigavam as corporações eclesiásticas a vender as terras. Arrematou-a José Augusto Orcel por 15 contos e 110 mil réis.",
+    "ru": "10 января усадьбу продали с торгов по законам, которые заставляли церковные учреждения расставаться с землёй. Её купил Жозе Аугушту Орсел за 15 конту 110 тысяч рейсов."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1768,
+   "about": true,
+   "who": {
+    "en": "Manuel Pinheiro Souto Maior",
+    "pt": "Manuel Pinheiro Souto Maior",
+    "ru": "Мануэл Пиньейру Соту Майор"
+   },
+   "how": {
+    "en": "Sold it to the bishop; the year of the sale is not given",
+    "pt": "Vendeu-a ao bispo; o ano da venda não vem dito",
+    "ru": "Продал епископу; год продажи не указан"
+   },
+   "sure": "document",
+   "src": [
+    "ayres"
+   ]
+  },
+  {
+   "from": 1768,
+   "to": 1863,
+   "who": {
+    "en": "Seminary of Coimbra",
+    "pt": "Seminário de Coimbra",
+    "ru": "Семинария Коимбры"
+   },
+   "how": {
+    "en": "Bought for it by Bishop Miguel da Anunciação for seven thousand cruzados",
+    "pt": "Comprada para ele pelo bispo D. Miguel da Anunciação por sete mil cruzados",
+    "ru": "Куплена для неё епископом Мигелом да Анунсиасаном за семь тысяч крузаду"
+   },
+   "sure": "document",
+   "src": [
+    "ayres"
+   ]
+  },
+  {
+   "from": 1863,
+   "to": 1867,
+   "who": {
+    "en": "José Augusto Orcel (still the owner in 1867)",
+    "pt": "José Augusto Orcel (ainda dono em 1867)",
+    "ru": "Жозе Аугушту Орсел (в 1867 году ещё владелец)"
+   },
+   "how": {
+    "en": "Bought at public auction",
+    "pt": "Comprou-a em hasta pública",
+    "ru": "Купил с публичных торгов"
+   },
+   "sure": "document",
+   "src": [
+    "ayres"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "document",
+  "src": [
+   "cmc"
+  ],
+  "text": {
+   "en": "The council's book of heritage lists it among the houses with a chapel. Who owns it now, and in what state it is, we have not found. It is not shown to visitors as far as we know.",
+   "pt": "O livro do património da Câmara regista-a entre as casas com capela. Quem é hoje o dono, e em que estado está, não encontrámos. Que saibamos, não se visita.",
+   "ru": "Книга городского наследия числит её среди домов с часовней. Кто владеет ею теперь и в каком она виде, мы не нашли. Насколько известно, посетителей не пускают."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "martins"
+   ],
+   "text": {
+    "en": "The first rector of the seminary came from Naples. He was Nicola Giliberti, and later he ran the College of Nobles in Lisbon. In 1746 he helped the bishop write a secret pamphlet. It was printed on another farm of the bishop's, nearer the town.",
+    "pt": "O primeiro reitor do seminário veio de Nápoles. Chamava-se Nicolau Giliberti e mais tarde dirigiu o Colégio dos Nobres, em Lisboa. Em 1746 ajudou o bispo a escrever um folheto secreto, impresso noutra quinta do bispo, mais perto da cidade.",
+    "ru": "Первый ректор семинарии приехал из Неаполя. Звали его Никола Джилиберти, позже он руководил Коллегией дворян в Лиссабоне. В 1746 году он помог епископу написать тайную брошюру. Её напечатали в другой усадьбе епископа, ближе к городу."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "instituto"
+   ],
+   "text": {
+    "en": "In 1853 a learned paper of the university told its readers where to buy new books: at the press of the university, or in the shop of Mr J. Orcel.",
+    "pt": "Em 1853 um jornal da Universidade dizia aos leitores onde comprar livros novos: na Imprensa da Universidade ou na loja do sr. J. Orcel.",
+    "ru": "В 1853 году университетский журнал подсказывал читателям, где купить новые книги: в университетской типографии или в лавке господина Ж. Орсела."
+   }
+  }
+ ],
+ "told": {
+  "en": "A bishop builds a school for priests and thinks of everything, even of boys who cough. Miguel da Anunciação opened his seminary in 1741 in a few houses in the town. For a time it moved out here, among the fields of São Martinho. He then built the great house by the Botanical Garden, and bought this farm from Manuel Pinheiro Souto Maior for seven thousand cruzados. The deed says what for: rest, and getting well. The crown gave its leave on 12 July 1768. Five months later the bishop was in prison, for a letter against books the king's censors allowed. He sat there eight years. The pupils kept their farm for almost a century. In 1863 the state had it auctioned with other land of the Church. The buyer was José Augusto Orcel, and Orcel was a name that Coimbra knew from a bookshop.",
+  "pt": "Um bispo faz uma escola para padres e pensa em tudo, até nos rapazes que tossem. D. Miguel da Anunciação abriu o seminário em 1741, numas casas da cidade. Por uns tempos mudou-se para aqui, entre os campos de São Martinho. Depois fez a grande casa ao pé do Jardim Botânico e comprou esta quinta a Manuel Pinheiro Souto Maior, por sete mil cruzados. O papel diz para quê: recreio e convalescença. A coroa deu licença a 12 de julho de 1768. Cinco meses depois o bispo estava preso, por uma carta contra livros que a censura do rei permitia. Esteve lá oito anos. Os alunos ficaram com a quinta quase um século. Em 1863 o Estado mandou-a à praça com outras terras da Igreja. Comprou-a José Augusto Orcel, e Orcel era um nome que Coimbra conhecia de uma livraria.",
+  "ru": "Епископ строит школу для священников и думает обо всём, даже о мальчиках, которые кашляют. Мигел да Анунсиасан открыл семинарию в 1741 году в нескольких городских домах. На время она переехала сюда, в поля Сан-Мартинью. Потом он построил большой дом у Ботанического сада, а эту усадьбу купил у Мануэла Пиньейру Соту Майора за семь тысяч крузаду. В бумаге сказано зачем: для отдыха и выздоровления. Корона дала разрешение 12 июля 1768 года. Через пять месяцев епископ сидел в тюрьме за послание против книг, которые королевская цензура разрешала. Просидел он восемь лет. А усадьба оставалась у учеников почти век. В 1863 году государство продало её с торгов вместе с другой церковной землёй. Купил Жозе Аугушту Орсел, а фамилию Орсел в Коимбре знали по книжной лавке."
+ },
+ "looks": [
+  {
+   "from": 1763,
+   "sure": "scholar",
+   "src": [
+    "carvalho",
+    "cmc"
+   ],
+   "text": "A country house with a chapel, seventeenth century, altered in 1763; nothing more of its look is known to us. A photograph is needed."
+  },
+  {
+   "from": 2026,
+   "sure": "guess",
+   "src": [
+    "cmc"
+   ],
+   "text": "Rua do Seminário runs from about 40.2088, -8.4804 west and then south to the old chapel of São Frutuoso; the house should be sought on its northern bend. No building is drawn there on the open map."
+  }
+ ],
+ "open": [
+  "The exact place. The list gives the bend of Rua do Seminário. The map also shows an old stately house in the shape of a U at 40.2100, -8.4776, on the way to Corujeira, 350 m away. Somebody must look which one it is.",
+  "Whether it was the bishops' house before (so says the thesis of A. J. M. Soares de Carvalho as noted in our list) or a private house until Bishop Miguel bought it, as the royal licence of 1768 shows. We follow the licence. The thesis (Estudo Geral, 10316/19746) asks for a robot check.",
+  "The year in which the bishop bought it. If the pupils lived in this very house from 1743, he must have had it by then; if they lived in other houses of São Martinho do Bispo, he may have bought it later.",
+  "All owners after 1867, its state and use today.",
+  "Whether José Augusto Orcel himself kept the Orcel bookshop: the notices of 1853 name only \"Mr J. Orcel\". The trade was older: a bookseller Jacques Orcel witnessed the inventory of Bishop Francisco de Lemos in 1822 (Mitra Episcopal, p. 43)."
+ ],
+ "sources": [
+  {
+   "id": "ayres",
+   "author": "João Correia Ayres de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do Archivo da Camara Municipal de Coimbra",
+   "year": 1867,
+   "page": "p. 303 and its note 1",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/ayres-campos-1867-p303/ayres-campos-1867-p303.jpg"
+  },
+  {
+   "id": "mitra",
+   "author": "Ana Maria Leitão Bandeira; Ana Margarida Dias da Silva; Marta Gama Mendes",
+   "title": "Mitra Episcopal de Coimbra: descrição arquivística e inventário do fundo documental (Arquivo da Universidade de Coimbra)",
+   "page": "pp. 6-8",
+   "url": "https://www.uc.pt/site/assets/files/1180271/dio_mitraepiscopalcoimbra.pdf",
+   "read": "pages",
+   "file": "library/web/uc-pt-site-assets-files-1180271-dio-mitraepiscopalcoimbra-pdf-bfc16e/bandeira-mitra-episcopal-de-coimbra-descricao-arquivistica-e-inventario-web-bfc16e.pdf"
+  },
+  {
+   "id": "carvalho",
+   "author": "António José de Matos Soares de Carvalho",
+   "title": "Arquitectura setecentista no Baixo Mondego Litoral (thesis, University of Coimbra)",
+   "year": 2011,
+   "page": "pp. 11-12, 85 of the PDF",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "read": "quoted",
+   "closed": "The university's store asks for a robot check; known to us only from the note in this project's list of estates"
+  },
+  {
+   "id": "martins",
+   "author": "Joaquim Martins de Carvalho",
+   "title": "Apontamentos para a historia contemporanea",
+   "year": 1868,
+   "page": "pp. 318-319, 328, 332",
+   "url": "https://archive.org/details/apontamentospara00mart",
+   "read": "pages",
+   "file": "library/martins-carvalho-1868/original.txt"
+  },
+  {
+   "id": "cmc",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património edificado com interesse cultural: concelho de Coimbra",
+   "year": 2009,
+   "page": "parish list of São Martinho do Bispo",
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html"
+  },
+  {
+   "id": "instituto",
+   "author": "O Instituto, jornal scientifico e litterario",
+   "title": "Notices of books for sale, vols. I and II",
+   "year": 1853,
+   "url": "https://archive.org/details/institutojornals12coim",
+   "read": "pages",
+   "file": "library/instituto-vol1-2-1853/original.txt"
+  },
+  {
+   "id": "mota",
+   "author": "Guilhermina Mota",
+   "title": "Morte e glorificação de D. Miguel da Anunciação (1703-1779), Bispo de Coimbra, Boletim do AUC XXXVI-1",
+   "year": 2023,
+   "page": "pp. 109-110",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/13036/9368/57361",
+   "read": "pages",
+   "file": "library/web/impactum-journals-uc-pt-boletimauc-article-download-13036-9368-57361-1b1088/mota-2023-morte-e-glorificacao-de-d-miguel-da-anunciacao-1703-1779-bispo-web-1b1088.pdf"
+  }
+ ]
+}

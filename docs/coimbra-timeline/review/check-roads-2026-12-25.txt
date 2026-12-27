@@ -1,0 +1,608 @@
+aeminium
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 7
+    outline -331,14 on decumanus-maximus-west by 3.0
+    outline -331,20 on decumanus-maximus-west by 1.4
+    outline -64,109 on roman-spur-west by 1.4
+    plot 157,206 on roman-cross-far-east by 1.4
+    outline -73,228 on roman-spur-west by 1.2
+    outline -62,232 on roman-spur-west by 1.2
+    outline -197,99 on roman-spur-foot by 0.4
+qulumriya
+  stop short: 0
+  stand out: 2
+    rua-jose-falcao-900 beyond rua-de-sao-pedro-velha-900 by 2.1 at 85,220
+    caminho-da-runa beyond caminho-da-ribela by 1.0 at -294,-238
+  houses on a roadway: 12
+    plot 57,-36 on rua-de-sao-salvador-900 by 2.1
+    plot 55,-48 on rua-de-sao-salvador-900 by 2.0
+    outline -233,140 on rua-de-sao-cristovao-900 by 1.9
+    outline 85,220 on rua-jose-falcao-900 by 1.8
+    plot -230,129 on rua-de-sao-cristovao-900 by 1.6
+    plot -175,-87 on rua-de-sobre-ribas-900 by 1.3
+    plot 15,-54 on rua-do-loureiro-900 by 1.1
+    plot -256,181 on rua-da-estrela-900 by 0.9
+    outline -90,-72 on rua-de-sao-salvador-900 by 0.7
+    plot -245,49 on arco-de-almedina-900 by 0.4
+    plot 85,245 on rua-do-arco-da-traicao-900 by 0.4
+    outline -210,-82 on rua-de-sobre-ribas-900 by 0.4
+kingdom
+  stop short: 0
+  stand out: 1
+    adro-de-cima-1150 beyond adro-de-baixo-1150 by 0.7 at -317,79
+  houses on a roadway: 12
+    outline -230,131 on rua-de-sao-cristovao-900 by 2.0
+    plot 89,219 on rua-jose-falcao-900 by 1.8
+    outline -129,-76 on rua-da-boa-vista-1100 by 1.7
+    outline -137,-77 on rua-da-boa-vista-1100 by 1.7
+    outline -444,-284 on via-north by 1.5
+    plot -255,185 on rua-joaquim-antonio-de-aguiar-900 by 1.4
+    plot 11,-56 on largo-de-sao-salvador-900 by 1.3
+    outline -326,126 on caminho-do-porto by 1.3
+    plot -50,-113 on rua-da-matematica-1100 by 0.9
+    plot -245,49 on arco-de-almedina-900 by 0.5
+    outline -339,-219 on caminho-da-runa by 0.5
+    outline -69,-67 on beco-do-loureiro-1100 by 0.4
+y1500
+  stop short: 1
+    escadas-da-carqueja-1400 > rua-de-sao-cristovao-1400 by 1.1 at -176,83
+  stand out: 3
+    caminho-da-porta-ferrea-1400 beyond rua-larga-velha-1400 by 1.5 at 18,146
+    travessa-adelino-veiga-1400 beyond travessa-do-paco-do-conde-1500 by 1.5 at -363,-67
+    rua-de-santa-clara-velha-1286 beyond via-south by 1.3 at -748,646
+  houses on a roadway: 29
+    outline -392,-251 on rua-joao-cabreira-1400 by 2.3
+    outline -232,135 on rua-de-sao-cristovao-1400 by 2.0
+    outline -230,131 on rua-de-sao-cristovao-1400 by 2.0
+    outline -377,-279 on terreiro-do-marmeleiro-1500 by 2.0
+    outline -339,-92 on rua-velha-1400 by 1.8
+    outline -449,-288 on via-north by 1.5
+    outline -444,-284 on via-north by 1.5
+    plot -747,644 on rua-de-santa-clara-velha-1286 by 1.4
+    outline -294,232 on rua-da-alegria-1500 by 1.3
+    outline -387,-248 on rua-joao-cabreira-1400 by 1.3
+    outline -208,-303 on rua-de-montarroio-low by 1.3
+    outline -326,126 on rua-do-sargento-mor-1200 by 1.3
+    outline -344,-67 on travessa-da-rua-velha-1400 by 1.2
+    outline -219,182 on beco-de-sao-cristovao-1400 by 1.2
+    outline -322,145 on travessa-dos-gatos-1400 by 1.2
+    outline -69,-67 on beco-do-loureiro-1400 by 1.2
+    outline -347,-115 on rua-das-padeiras-1300 by 1.1
+    outline -434,-105 on rua-simao-de-evora-1500 by 1.1
+    outline -164,-81 on rua-joao-jacinto-1400 by 1.0
+    outline -77,-70 on rua-de-sao-salvador-1400 by 0.9
+    outline -355,-134 on rua-da-fornalhinha-1400 by 0.8
+    outline -106,-387 on travessa-de-montarroio-1500 by 0.8
+    outline -367,-105 on rua-do-almoxarife-1300 by 0.7
+    outline -275,-46 on rua-do-corpo-de-deus-1400 by 0.5
+    plot 95,255 on couraca-de-lisboa-1400 by 0.5
+    outline -44,-61 on travessa-do-loureiro-1400 by 0.4
+    outline -45,-52 on travessa-do-loureiro-1400 by 0.4
+    outline -182,208 on palacios-confusos-1400 by 0.4
+    plot -157,-79 on rua-joao-jacinto-1400 by 0.4
+y1660
+  stop short: 1
+    escadas-da-carqueja-1400 > rua-de-sao-cristovao-1400 by 1.1 at -176,83
+  stand out: 6
+    couraca-dos-apostolos-1593 beyond rua-do-colegio-novo-1593 by 0.8 at -142,-174
+    travessa-de-sao-joao-1540 beyond rua-de-sao-joao-velha-1400 by 1.2 at 64,45
+    travessa-da-feira-1540 beyond rua-de-sao-joao-velha-1400 by 1.5 at 62,26
+    travessa-adelino-veiga-1400 beyond travessa-do-paco-do-conde-1500 by 1.5 at -363,-67
+    rua-da-madalena-1550 beyond rua-da-moeda-oeste-1500 by 1.7 at -524,-145
+    rua-de-santa-clara-velha-1286 beyond via-south-1513 by 1.3 at -748,646
+  houses on a roadway: 78
+    plot -572,-648 on rua-da-sofia-1535 by 3.5
+    plot -574,-642 on rua-da-sofia-1535 by 3.2
+    outline -169,-82 on rua-joao-jacinto-1400 by 2.9
+    outline -38,-168 on rua-joao-jacinto-1400 by 2.5
+    outline -299,100 on adro-de-baixo-1150 by 2.3
+    outline -242,54 on arco-de-almedina-1400 by 2.3
+    outline -173,187 on rua-guilherme-moreira-1400 by 2.2
+    outline -71,23 on rua-do-norte-1400 by 2.0
+    outline -198,218 on palacios-confusos-1400 by 1.9
+    outline -339,-92 on rua-velha-1400 by 1.8
+    outline -340,-96 on rua-velha-1400 by 1.8
+    outline -393,89 on travessa-do-romal-1300 by 1.7
+    outline -324,77 on adro-de-cima-1150 by 1.7
+    outline -392,-251 on rua-joao-cabreira-1400 by 1.7
+    outline -231,133 on rua-de-sao-cristovao-1400 by 1.6
+    outline -57,-118 on largo-da-matematica-1400 by 1.6
+    outline 14,-56 on largo-de-sao-salvador-1400 by 1.6
+    outline -377,-279 on terreiro-do-marmeleiro-1500 by 1.6
+    outline -461,-300 on rua-dos-oleiros-1530 by 1.6
+    outline -63,-68 on beco-do-loureiro-1400 by 1.5
+    outline -437,-271 on beco-do-castilho-1540 by 1.5
+    outline -405,-255 on rua-do-arco-do-ivo-1500 by 1.5
+    outline -128,-168 on rua-do-colegio-novo-1593 by 1.5
+    outline -15,-44 on travessa-de-sao-salvador-1400 by 1.4
+    plot -747,644 on rua-de-santa-clara-velha-1286 by 1.4
+    outline -354,-132 on rua-da-fornalhinha-1400 by 1.4
+    outline -400,9 on beco-de-santa-maria-1400 by 1.4
+    outline -391,7 on beco-de-santa-maria-1400 by 1.4
+    outline -334,-281 on travessa-do-marmeleiro-1540 by 1.3
+    outline -326,126 on rua-do-sargento-mor-1200 by 1.3
+    outline -322,145 on travessa-dos-gatos-1400 by 1.2
+    plot 63,48 on travessa-de-sao-joao-1540 by 1.2
+    outline -219,182 on beco-de-sao-cristovao-1400 by 1.2
+    outline -379,137 on beco-do-forno-1400 by 1.2
+    outline -357,114 on beco-do-forno-1400 by 1.1
+    outline -359,114 on beco-do-forno-1400 by 1.0
+    outline -344,-67 on travessa-da-rua-velha-1400 by 1.0
+    outline -341,-62 on travessa-da-rua-velha-1400 by 1.0
+    outline -334,-283 on travessa-do-marmeleiro-1540 by 1.0
+    outline -336,-295 on travessa-do-marmeleiro-1540 by 1.0
+    outline -368,84 on beco-da-boa-uniao-1400 by 1.0
+    outline -348,-72 on travessa-do-paco-do-conde-1500 by 1.0
+    outline -333,76 on beco-dos-prazeres-1300 by 1.0
+    outline -212,-316 on beco-de-montarroio-1500 by 1.0
+    outline -357,16 on beco-das-canivetas-1400 by 1.0
+    outline -369,-103 on rua-do-almoxarife-1300 by 1.0
+    outline -25,-45 on travessa-da-matematica-1400 by 0.9
+    outline -382,6 on travessa-das-canivetas-1400 by 0.9
+    outline -77,-70 on rua-de-sao-salvador-1400 by 0.9
+    outline -381,-141 on rua-da-fornalhinha-1400 by 0.9
+    outline -179,77 on beco-da-carqueja-1400 by 0.9
+    outline -364,21 on beco-das-canivetas-1400 by 0.8
+    outline -365,14 on beco-das-canivetas-1400 by 0.8
+    outline -106,-387 on travessa-de-montarroio-1500 by 0.8
+    outline -330,-94 on travessa-da-rua-velha-1400 by 0.8
+    plot 95,255 on couraca-de-lisboa-1400 by 0.8
+    outline -356,125 on adro-de-baixo-1150 by 0.8
+    outline -244,71 on beco-da-imprensa-1400 by 0.8
+    outline -365,89 on beco-da-boa-uniao-1400 by 0.8
+    outline -367,83 on beco-da-boa-uniao-1400 by 0.8
+    outline -232,48 on beco-da-imprensa-1400 by 0.8
+    outline -94,-12 on travessa-do-cabido-1400 by 0.8
+    outline -364,95 on beco-da-boa-uniao-1400 by 0.8
+    outline -436,-107 on rua-simao-de-evora-1500 by 0.7
+    outline -96,-72 on rua-de-sao-salvador-1400 by 0.7
+    outline -424,-143 on rua-do-corvo-1300 by 0.7
+    outline -338,-55 on rua-do-almoxarife-1300 by 0.7
+    outline -382,138 on beco-do-forno-1400 by 0.7
+    plot -490,-320 on rua-direita-de-fora-1535 by 0.7
+    plot 148,146 on rua-do-guedes-1540 by 0.6
+    outline -343,-282 on travessa-do-marmeleiro-1540 by 0.6
+    outline -346,-286 on travessa-do-marmeleiro-1540 by 0.6
+    plot -157,-79 on rua-joao-jacinto-1400 by 0.6
+    outline -445,-263 on beco-do-bacalhau-1540 by 0.5
+    outline -352,-78 on travessa-adelino-veiga-1400 by 0.5
+    outline -46,-62 on travessa-do-loureiro-1400 by 0.4
+    outline -45,-52 on travessa-do-loureiro-1400 by 0.4
+    outline -182,213 on palacios-confusos-1400 by 0.4
+y1777
+  stop short: 1
+    escadas-da-carqueja > rua-de-sao-cristovao by 1.1 at -176,83
+  stand out: 6
+    rua-do-guedes beyond rua-da-trindade by 1.5 at 162,199
+    travessa-de-sao-joao beyond rua-de-sao-joao-velha by 1.2 at 64,45
+    travessa-da-feira beyond rua-de-sao-joao-velha by 1.5 at 62,26
+    travessa-adelino-veiga beyond travessa-do-paco-do-conde by 1.5 at -363,-67
+    rua-da-madalena-1550 beyond rua-da-moeda-oeste by 1.7 at -524,-145
+    rua-de-santa-clara-velha-1286 beyond via-south-1513 by 1.3 at -748,646
+  houses on a roadway: 79
+    plot -572,-648 on rua-da-sofia by 3.5
+    plot -574,-642 on rua-da-sofia by 3.2
+    outline -173,187 on rua-guilherme-moreira by 3.0
+    outline -169,-82 on rua-joao-jacinto by 2.9
+    outline 14,-56 on largo-de-sao-salvador by 2.7
+    outline -38,-168 on rua-joao-jacinto by 2.5
+    outline -242,54 on arco-de-almedina by 2.3
+    outline -71,23 on rua-do-norte by 2.0
+    outline -63,-68 on beco-do-loureiro by 2.0
+    outline -198,218 on palacios-confusos by 1.9
+    outline -264,-306 on rua-de-montarroio-low by 1.8
+    outline -339,-92 on rua-velha by 1.8
+    outline -340,-96 on rua-velha by 1.8
+    plot -470,12 on rua-da-madalena-1550 by 1.8
+    outline -393,89 on travessa-do-romal by 1.7
+    outline -392,-251 on rua-joao-cabreira by 1.7
+    outline -128,-168 on rua-do-colegio-novo by 1.7
+    outline -57,-118 on largo-da-matematica by 1.7
+    outline -231,133 on rua-de-sao-cristovao by 1.6
+    outline -377,-279 on terreiro-do-marmeleiro by 1.6
+    outline -446,-313 on rua-dos-oleiros-1530 by 1.6
+    outline -437,-271 on beco-do-castilho by 1.5
+    outline -405,-255 on rua-do-arco-do-ivo by 1.4
+    plot -747,644 on rua-de-santa-clara-velha-1286 by 1.4
+    outline -354,-132 on rua-da-fornalhinha by 1.4
+    outline -400,9 on beco-de-santa-maria by 1.4
+    outline -391,7 on beco-de-santa-maria by 1.4
+    outline -334,-281 on travessa-do-marmeleiro by 1.3
+    outline -326,126 on rua-do-sargento-mor by 1.3
+    outline -322,145 on travessa-dos-gatos by 1.2
+    plot 63,48 on travessa-de-sao-joao by 1.2
+    outline -219,182 on beco-de-sao-cristovao by 1.2
+    outline -379,137 on beco-do-forno by 1.2
+    outline 193,92 on rua-larga-velha by 1.2
+    outline -357,114 on beco-do-forno by 1.1
+    outline -106,-387 on travessa-de-montarroio by 1.1
+    plot 95,255 on couraca-de-lisboa by 1.1
+    outline -359,114 on beco-do-forno by 1.0
+    outline -344,-67 on travessa-da-rua-velha by 1.0
+    outline -341,-62 on travessa-da-rua-velha by 1.0
+    outline -334,-283 on travessa-do-marmeleiro by 1.0
+    outline -336,-295 on travessa-do-marmeleiro by 1.0
+    outline -368,84 on beco-da-boa-uniao by 1.0
+    outline -348,-72 on travessa-do-paco-do-conde by 1.0
+    outline -333,76 on beco-dos-prazeres by 1.0
+    plot -490,-320 on rua-direita-de-fora-1535 by 1.0
+    outline -212,-316 on beco-de-montarroio by 1.0
+    outline -357,16 on beco-das-canivetas by 1.0
+    outline -369,-103 on rua-do-almoxarife by 1.0
+    outline 6,-57 on largo-de-sao-salvador by 1.0
+    outline -77,-70 on rua-de-sao-salvador by 0.9
+    outline -25,-45 on travessa-da-matematica by 0.9
+    outline -382,6 on travessa-das-canivetas by 0.9
+    outline -381,-141 on rua-da-fornalhinha by 0.9
+    outline -179,77 on beco-da-carqueja by 0.9
+    outline -324,77 on beco-dos-prazeres by 0.9
+    outline -364,21 on beco-das-canivetas by 0.8
+    outline -365,14 on beco-das-canivetas by 0.8
+    outline -330,-94 on travessa-da-rua-velha by 0.8
+    outline -244,71 on beco-da-imprensa by 0.8
+    outline -365,89 on beco-da-boa-uniao by 0.8
+    outline -367,83 on beco-da-boa-uniao by 0.8
+    outline -232,48 on beco-da-imprensa by 0.8
+    outline -94,-12 on travessa-do-cabido by 0.8
+    outline -364,95 on beco-da-boa-uniao by 0.8
+    outline -436,-107 on rua-simao-de-evora by 0.7
+    outline -96,-72 on rua-de-sao-salvador by 0.7
+    outline -424,-143 on rua-do-corvo by 0.7
+    outline -338,-55 on rua-do-almoxarife by 0.7
+    outline -382,138 on beco-do-forno by 0.7
+    plot 148,146 on rua-do-guedes by 0.6
+    outline -343,-282 on travessa-do-marmeleiro by 0.6
+    outline -346,-286 on travessa-do-marmeleiro by 0.6
+    plot -157,-79 on rua-joao-jacinto by 0.6
+    outline -445,-263 on beco-do-bacalhau by 0.5
+    outline -352,-78 on travessa-adelino-veiga by 0.5
+    outline -46,-62 on travessa-do-loureiro by 0.4
+    outline -45,-52 on travessa-do-loureiro by 0.4
+    outline -182,213 on palacios-confusos by 0.4
+y1873
+  stop short: 1
+    escadas-da-carqueja > rua-de-sao-cristovao by 1.1 at -176,83
+  stand out: 5
+    rua-do-guedes beyond rua-da-trindade by 1.5 at 162,199
+    travessa-de-sao-joao beyond rua-de-sao-joao-velha by 1.2 at 64,45
+    travessa-da-feira beyond rua-de-sao-joao-velha by 1.5 at 62,26
+    rua-simao-de-evora beyond rua-da-madalena by 0.8 at -505,-77
+    travessa-adelino-veiga beyond travessa-do-paco-do-conde by 1.5 at -363,-67
+  houses on a roadway: 75
+    outline -173,187 on rua-guilherme-moreira by 3.0
+    outline -169,-82 on rua-joao-jacinto by 2.9
+    outline 14,-56 on largo-de-sao-salvador by 2.7
+    outline -38,-168 on rua-joao-jacinto by 2.5
+    outline -242,54 on arco-de-almedina by 2.3
+    outline -117,-131 on beco-de-sao-marcos by 2.2
+    outline -446,-313 on rua-dos-oleiros by 2.1
+    outline -71,23 on rua-do-norte by 2.0
+    outline -63,-68 on beco-do-loureiro by 2.0
+    outline -198,218 on palacios-confusos by 1.9
+    outline -264,-306 on rua-de-montarroio-low by 1.8
+    outline -339,-92 on rua-velha by 1.8
+    outline -340,-96 on rua-velha by 1.8
+    outline -385,78 on travessa-do-romal by 1.7
+    outline -392,-251 on rua-joao-cabreira by 1.7
+    outline -128,-168 on rua-do-colegio-novo by 1.7
+    outline -57,-118 on largo-da-matematica by 1.7
+    outline -231,133 on rua-de-sao-cristovao by 1.6
+    outline -377,-279 on terreiro-do-marmeleiro by 1.6
+    outline -437,-271 on beco-do-castilho by 1.5
+    outline -405,-255 on rua-do-arco-do-ivo by 1.4
+    outline -354,-132 on rua-da-fornalhinha by 1.4
+    outline -400,9 on beco-de-santa-maria by 1.4
+    outline -391,7 on beco-de-santa-maria by 1.4
+    outline -403,-25 on rua-adelino-veiga by 1.3
+    outline -334,-281 on travessa-do-marmeleiro by 1.3
+    outline -326,126 on rua-do-sargento-mor by 1.3
+    outline -322,145 on travessa-dos-gatos by 1.2
+    plot 63,48 on travessa-de-sao-joao by 1.2
+    outline -219,182 on beco-de-sao-cristovao by 1.2
+    outline -379,137 on beco-do-forno by 1.2
+    outline -357,114 on beco-do-forno by 1.1
+    outline -382,6 on travessa-das-canivetas by 1.1
+    plot 95,255 on couraca-de-lisboa by 1.1
+    outline -359,114 on beco-do-forno by 1.0
+    outline -344,-67 on travessa-da-rua-velha by 1.0
+    outline -341,-62 on travessa-da-rua-velha by 1.0
+    outline -334,-283 on travessa-do-marmeleiro by 1.0
+    outline -336,-295 on travessa-do-marmeleiro by 1.0
+    outline -368,84 on beco-da-boa-uniao by 1.0
+    outline -348,-72 on travessa-do-paco-do-conde by 1.0
+    outline -333,76 on beco-dos-prazeres by 1.0
+    outline -212,-316 on beco-de-montarroio by 1.0
+    outline -357,16 on beco-das-canivetas by 1.0
+    outline -369,-103 on rua-do-almoxarife by 1.0
+    outline 6,-57 on largo-de-sao-salvador by 1.0
+    outline -77,-70 on rua-de-sao-salvador by 0.9
+    outline -25,-45 on travessa-da-matematica by 0.9
+    outline -381,-141 on rua-da-fornalhinha by 0.9
+    outline -179,77 on beco-da-carqueja by 0.9
+    outline -324,77 on beco-dos-prazeres by 0.9
+    outline -364,21 on beco-das-canivetas by 0.8
+    outline -365,14 on beco-das-canivetas by 0.8
+    outline -330,-94 on travessa-da-rua-velha by 0.8
+    outline -244,71 on beco-da-imprensa by 0.8
+    outline -365,89 on beco-da-boa-uniao by 0.8
+    outline -367,83 on beco-da-boa-uniao by 0.8
+    outline -232,48 on beco-da-imprensa by 0.8
+    outline -94,-12 on travessa-do-cabido by 0.8
+    outline -364,95 on beco-da-boa-uniao by 0.8
+    outline -436,-107 on rua-simao-de-evora by 0.7
+    outline -413,-24 on rua-adelino-veiga by 0.7
+    outline -96,-72 on rua-de-sao-salvador by 0.7
+    outline -424,-143 on rua-do-corvo by 0.7
+    outline -338,-55 on rua-do-almoxarife by 0.7
+    outline -382,138 on beco-do-forno by 0.7
+    outline -343,-282 on travessa-do-marmeleiro by 0.6
+    outline -346,-286 on travessa-do-marmeleiro by 0.6
+    plot -157,-79 on rua-joao-jacinto by 0.6
+    outline -445,-263 on beco-do-bacalhau by 0.5
+    outline -352,-78 on travessa-adelino-veiga by 0.5
+    outline -46,-62 on travessa-do-loureiro by 0.4
+    outline -45,-52 on travessa-do-loureiro by 0.4
+    outline -182,213 on palacios-confusos by 0.4
+    outline -998,913 on calcada-de-santa-isabel-1649 by 0.4
+y1934
+  stop short: 1
+    escadas-da-carqueja > rua-de-sao-cristovao by 1.1 at -176,83
+  stand out: 5
+    rua-do-guedes beyond rua-da-trindade by 1.5 at 162,199
+    travessa-de-sao-joao beyond rua-de-sao-joao-velha by 1.2 at 64,45
+    travessa-da-feira beyond rua-de-sao-joao-velha by 1.5 at 62,26
+    rua-simao-de-evora beyond rua-da-madalena by 0.8 at -505,-77
+    travessa-adelino-veiga beyond travessa-do-paco-do-conde by 1.5 at -363,-67
+  houses on a roadway: 88
+    outline -173,187 on rua-guilherme-moreira by 3.0
+    outline -169,-82 on rua-joao-jacinto by 2.9
+    outline 14,-56 on largo-de-sao-salvador by 2.7
+    outline -38,-168 on rua-joao-jacinto by 2.5
+    outline -242,54 on arco-de-almedina by 2.3
+    outline -117,-131 on beco-de-sao-marcos by 2.2
+    outline -222,237 on couraca-da-estrela by 2.1
+    outline -446,-313 on rua-dos-oleiros by 2.1
+    outline -71,23 on rua-do-norte by 2.0
+    outline -63,-68 on beco-do-loureiro by 2.0
+    outline -198,218 on palacios-confusos by 1.9
+    outline -264,-306 on rua-de-montarroio-low by 1.8
+    outline -339,-92 on rua-velha by 1.8
+    outline -340,-96 on rua-velha by 1.8
+    plot -280,-28 on rua-ferreira-borges by 1.7
+    outline -392,-251 on rua-joao-cabreira by 1.7
+    outline -128,-168 on rua-do-colegio-novo by 1.7
+    outline -57,-118 on largo-da-matematica by 1.7
+    outline -231,133 on rua-de-sao-cristovao by 1.6
+    outline -377,-279 on terreiro-do-marmeleiro by 1.6
+    outline 348,-19 on rua-de-entre-muros by 1.6
+    outline -437,-271 on beco-do-castilho by 1.5
+    outline -581,-396 on rua-direita-de-fora by 1.5
+    outline -405,-255 on rua-do-arco-do-ivo by 1.4
+    outline -31,22 on beco-das-condeixeiras by 1.4
+    outline -354,-132 on rua-da-fornalhinha by 1.4
+    outline -400,9 on beco-de-santa-maria by 1.4
+    outline -391,7 on beco-de-santa-maria by 1.4
+    outline -365,6 on travessa-das-canivetas by 1.3
+    outline -403,-25 on rua-adelino-veiga by 1.3
+    outline -334,-281 on travessa-do-marmeleiro by 1.3
+    outline -326,126 on rua-do-sargento-mor by 1.3
+    outline -348,-72 on travessa-do-paco-do-conde by 1.2
+    plot 63,48 on travessa-de-sao-joao by 1.2
+    outline -379,137 on beco-do-forno by 1.1
+    outline -357,114 on beco-do-forno by 1.1
+    outline -382,6 on travessa-das-canivetas by 1.1
+    plot 95,255 on couraca-de-lisboa by 1.1
+    outline -359,114 on beco-do-forno by 1.0
+    outline -344,-67 on travessa-da-rua-velha by 1.0
+    outline -341,-62 on travessa-da-rua-velha by 1.0
+    outline -334,-283 on travessa-do-marmeleiro by 1.0
+    outline -336,-295 on travessa-do-marmeleiro by 1.0
+    outline -368,84 on beco-da-boa-uniao by 1.0
+    outline -333,76 on beco-dos-prazeres by 1.0
+    outline -212,-316 on beco-de-montarroio by 1.0
+    outline -46,-104 on rua-das-flores by 1.0
+    outline -357,16 on beco-das-canivetas by 1.0
+    outline -369,-103 on rua-do-almoxarife by 1.0
+    outline 6,-57 on largo-de-sao-salvador by 1.0
+    outline -77,-70 on rua-de-sao-salvador by 0.9
+    outline -25,-45 on travessa-da-matematica by 0.9
+    outline -381,-141 on rua-da-fornalhinha by 0.9
+    outline 366,-432 on rua-antonio-jose-de-almeida by 0.9
+    outline -354,-110 on rua-das-padeiras by 0.9
+    outline -179,77 on beco-da-carqueja by 0.9
+    outline -401,-51 on travessa-do-paco-do-conde by 0.9
+    outline -324,77 on beco-dos-prazeres by 0.9
+    outline -364,21 on beco-das-canivetas by 0.8
+    outline -365,14 on beco-das-canivetas by 0.8
+    outline -352,-113 on rua-das-padeiras by 0.8
+    outline -330,-94 on travessa-da-rua-velha by 0.8
+    outline -244,71 on beco-da-imprensa by 0.8
+    outline -365,89 on beco-da-boa-uniao by 0.8
+    outline -367,83 on beco-da-boa-uniao by 0.8
+    outline -232,48 on beco-da-imprensa by 0.8
+    outline -94,-12 on travessa-do-cabido by 0.8
+    outline -364,95 on beco-da-boa-uniao by 0.8
+    outline 530,820 on ladeira-do-seminario by 0.8
+    outline -436,-107 on rua-simao-de-evora by 0.7
+    outline -413,-24 on rua-adelino-veiga by 0.7
+    outline -182,-71 on rua-do-colegio-novo by 0.7
+    outline -96,-72 on rua-de-sao-salvador by 0.7
+    outline -424,-143 on rua-do-corvo by 0.7
+    outline -338,-55 on rua-do-almoxarife by 0.7
+    outline -382,138 on beco-do-forno by 0.7
+    outline -343,-282 on travessa-do-marmeleiro by 0.6
+    outline -346,-286 on travessa-do-marmeleiro by 0.6
+    outline -4,-358 on rua-de-saragoca by 0.6
+    outline -588,-401 on rua-direita-de-fora by 0.6
+    outline -344,13 on rua-das-azeiteiras by 0.6
+    outline -445,-263 on beco-do-bacalhau by 0.5
+    outline -352,-78 on travessa-adelino-veiga by 0.5
+    outline -385,78 on travessa-do-romal by 0.5
+    outline -46,-62 on travessa-do-loureiro by 0.4
+    outline -45,-52 on travessa-do-loureiro by 0.4
+    outline -182,213 on palacios-confusos by 0.4
+    outline -998,913 on calcada-de-santa-isabel-1649 by 0.4
+today
+  stop short: 1
+    escadas-da-carqueja > rua-de-sao-cristovao by 1.1 at -176,83
+  stand out: 3
+    travessa-adelino-veiga beyond travessa-do-paco-do-conde by 1.5 at -363,-67
+    rua-joao-cabreira beyond rua-pedro-olaio by 1.6 at -499,-196
+    rua-nicolau-chanterenne beyond rua-machado-de-castro by 1.5 at 664,-596
+  houses on a roadway: 155
+    outline 158,-462 on travessa-nova-da-rua-antonio-jose-de-almeida by 6.0
+    outline 256,-522 on travessa-nova-da-rua-antonio-jose-de-almeida by 5.8
+    outline 257,-451 on travessa-do-marco-preto by 4.7
+    outline 241,-847 on travessa-da-rua-padre-manuel-da-nobrega-2 by 3.9
+    outline -173,187 on rua-guilherme-moreira by 3.0
+    outline -169,-82 on rua-joao-jacinto by 2.9
+    outline -702,672 on travessa-da-rua-de-baixo by 2.7
+    outline -38,-168 on rua-joao-jacinto by 2.5
+    outline -242,54 on arco-de-almedina by 2.3
+    outline -117,-131 on beco-de-sao-marcos by 2.2
+    outline -222,237 on couraca-da-estrela by 2.1
+    outline -1110,324 on rua-da-coutada by 2.1
+    outline -343,112 on adro-de-baixo by 2.1
+    outline -998,913 on calcada-de-santa-isabel by 2.0
+    outline -71,23 on rua-do-norte by 2.0
+    outline -63,-68 on beco-do-loureiro by 2.0
+    outline 530,770 on travessa-da-ladeira-do-seminario by 1.9
+    outline -198,218 on palacios-confusos by 1.9
+    outline -264,-306 on rua-de-montarroio-low-1935 by 1.8
+    outline 290,-320 on travessa-do-marco-preto by 1.8
+    outline -339,-92 on rua-velha by 1.8
+    outline -340,-96 on rua-velha by 1.8
+    outline -392,-251 on rua-joao-cabreira by 1.7
+    outline -128,-168 on rua-do-colegio-novo by 1.7
+    outline -57,-118 on largo-da-matematica by 1.7
+    outline -231,133 on rua-de-sao-cristovao by 1.6
+    outline -377,-279 on terreiro-do-marmeleiro by 1.6
+    outline 100,-798 on praceta-padre-jose-anchieta by 1.6
+    outline 880,1124 on rua-da-fonte-do-castanheiro by 1.5
+    outline -437,-271 on beco-do-castilho by 1.5
+    outline -405,-255 on rua-do-arco-do-ivo by 1.5
+    outline 208,-382 on rua-antero-de-quental by 1.4
+    outline 438,223 on rua-castro-matoso by 1.4
+    outline -31,22 on beco-das-condeixeiras by 1.4
+    outline -385,78 on travessa-do-romal by 1.4
+    outline -265,-1289 on rua-rego-do-bonfim by 1.4
+    outline -400,9 on beco-de-santa-maria by 1.4
+    outline -391,7 on beco-de-santa-maria by 1.4
+    outline -365,6 on travessa-das-canivetas by 1.3
+    outline -342,-908 on rua-guilherme-gomes-fernandes by 1.3
+    outline -403,-25 on rua-adelino-veiga by 1.3
+    outline -334,-281 on travessa-do-marmeleiro by 1.3
+    outline -326,126 on rua-do-sargento-mor by 1.3
+    outline -348,-72 on travessa-do-paco-do-conde by 1.2
+    outline -433,-37 on beco-da-rua-adelino-veiga by 1.2
+    outline -206,-1240 on estrada-velha-de-coselhas by 1.2
+    outline 619,1079 on rua-de-dom-joao by 1.2
+    outline 1499,-134 on rua-gil-vicente by 1.1
+    outline -357,114 on beco-do-forno by 1.1
+    outline -382,6 on travessa-das-canivetas by 1.1
+    outline -238,-390 on rua-particular-a-travessa-de-montarroio by 1.1
+    outline 14,-56 on largo-de-sao-salvador by 1.1
+    outline -365,131 on beco-do-forno by 1.1
+    outline -254,115 on beco-das-cruzes by 1.1
+    outline -359,114 on beco-do-forno by 1.0
+    outline -344,-67 on travessa-da-rua-velha by 1.0
+    outline -341,-62 on travessa-da-rua-velha by 1.0
+    outline -334,-283 on travessa-do-marmeleiro by 1.0
+    outline -336,-295 on travessa-do-marmeleiro by 1.0
+    outline -368,84 on beco-da-boa-uniao by 1.0
+    outline -333,76 on beco-dos-prazeres by 1.0
+    outline -381,88 on beco-dos-esteireiros by 1.0
+    outline -46,-104 on rua-das-flores by 1.0
+    outline -357,16 on beco-das-canivetas by 1.0
+    outline -429,-26 on beco-da-rua-adelino-veiga by 1.0
+    outline -354,-132 on rua-da-fornalhinha by 1.0
+    outline -369,-103 on rua-do-almoxarife by 1.0
+    outline -77,-70 on rua-de-sao-salvador by 0.9
+    outline -25,-45 on travessa-da-matematica by 0.9
+    outline -1132,381 on rua-coelho-da-rocha by 0.9
+    outline 892,1112 on rua-da-fonte-do-castanheiro by 0.9
+    outline -381,-141 on rua-da-fornalhinha by 0.9
+    outline 1163,889 on rua-da-fonte-do-bispo by 0.9
+    outline 155,-814 on praceta-padre-jose-anchieta by 0.9
+    outline 366,-432 on rua-antonio-jose-de-almeida by 0.9
+    outline -354,-110 on rua-das-padeiras by 0.9
+    outline -179,77 on beco-da-carqueja by 0.9
+    outline -243,-604 on largo-da-conchada by 0.9
+    outline -401,-51 on travessa-do-paco-do-conde by 0.9
+    outline -435,-39 on beco-da-rua-adelino-veiga by 0.9
+    outline 621,1019 on rua-de-dom-joao by 0.9
+    outline -432,-27 on beco-da-rua-adelino-veiga by 0.9
+    outline -234,-376 on rua-particular-a-travessa-de-montarroio by 0.9
+    outline -324,77 on beco-dos-prazeres by 0.9
+    outline -364,21 on beco-das-canivetas by 0.8
+    outline -365,14 on beco-das-canivetas by 0.8
+    outline -1137,381 on rua-coelho-da-rocha by 0.8
+    outline -352,-113 on rua-das-padeiras by 0.8
+    outline -292,-761 on rua-29-de-julho by 0.8
+    outline -330,-94 on travessa-da-rua-velha by 0.8
+    outline -244,71 on beco-da-imprensa by 0.8
+    outline -365,89 on beco-da-boa-uniao by 0.8
+    outline -367,83 on beco-da-boa-uniao by 0.8
+    outline 675,-366 on rua-adolfo-coelho-2 by 0.8
+    outline -232,48 on beco-da-imprensa by 0.8
+    outline -382,89 on beco-dos-esteireiros by 0.8
+    outline -147,-822 on rua-doutor-alexandre-da-silva by 0.8
+    outline -94,-12 on travessa-do-cabido by 0.8
+    outline -364,95 on beco-da-boa-uniao by 0.8
+    outline 530,820 on ladeira-do-seminario by 0.8
+    outline -436,-107 on rua-simao-de-evora by 0.7
+    outline -413,-24 on rua-adelino-veiga by 0.7
+    outline 853,505 on rua-do-penedo-da-saudade by 0.7
+    outline -182,-71 on rua-do-colegio-novo by 0.7
+    outline -96,-72 on rua-de-sao-salvador by 0.7
+    outline -409,18 on rua-das-ras by 0.7
+    outline 646,-446 on rua-adolfo-coelho by 0.7
+    outline -424,-143 on rua-do-corvo by 0.7
+    outline -338,-55 on rua-do-almoxarife by 0.7
+    outline -252,-1283 on rua-rego-do-bonfim by 0.7
+    outline 657,-480 on rua-adolfo-coelho by 0.7
+    outline 631,690 on bairro-de-sao-jose by 0.7
+    outline 653,-469 on rua-adolfo-coelho by 0.7
+    outline 655,-475 on rua-adolfo-coelho by 0.7
+    outline 817,715 on rua-do-teodoro by 0.7
+    outline 120,-793 on praceta-padre-jose-anchieta by 0.7
+    outline 1169,229 on quinta-dos-alpoes by 0.7
+    outline 445,-348 on rua-dom-manuel-de-bastos-pina by 0.7
+    outline -195,-723 on rego-do-bonfim by 0.6
+    outline 681,-1474 on rua-anibal-de-lima by 0.6
+    outline 620,1036 on rua-de-dom-joao by 0.6
+    outline -217,-306 on beco-de-montarroio by 0.6
+    outline -279,-744 on rua-29-de-julho by 0.6
+    outline -343,-282 on travessa-do-marmeleiro by 0.6
+    outline -346,-286 on travessa-do-marmeleiro by 0.6
+    outline 689,686 on ladeira-das-alpenduradas by 0.6
+    outline -4,-358 on rua-de-saragoca by 0.6
+    outline -785,-765 on rua-da-figueira-da-foz by 0.6
+    outline -789,-768 on rua-da-figueira-da-foz by 0.6
+    outline -195,-682 on rua-do-olival-de-sao-domingos by 0.6
+    outline -344,13 on rua-das-azeiteiras by 0.6
+    outline 1107,252 on quinta-dos-alpoes by 0.5
+    outline 1137,897 on rua-da-fonte-do-bispo by 0.5
+    outline 452,1032 on estrada-da-beira by 0.5
+    outline 446,1035 on estrada-da-beira by 0.5
+    outline 650,-457 on rua-adolfo-coelho by 0.5
+    outline 652,-464 on rua-adolfo-coelho by 0.5
+    outline -375,134 on beco-do-forno by 0.5
+    outline -352,-78 on travessa-adelino-veiga by 0.5
+    outline -260,-1292 on rua-rego-do-bonfim by 0.5
+    outline 255,-1195 on vale-meao by 0.5
+    outline 944,1000 on rua-sanches-da-gama by 0.5
+    outline 677,1335 on rua-da-fonte-do-castanheiro by 0.5
+    outline -382,96 on beco-dos-esteireiros by 0.5
+    outline -142,-802 on rua-doutor-alexandre-da-silva by 0.5
+    outline -46,-62 on travessa-do-loureiro by 0.4
+    outline -45,-52 on travessa-do-loureiro by 0.4
+    outline 643,-434 on rua-adolfo-coelho by 0.4
+    outline -182,213 on palacios-confusos by 0.4
+    outline 28,-140 on rua-inacio-duarte by 0.4
+    outline 528,827 on ladeira-do-seminario by 0.4
+    outline -79,-868 on rua-do-olival-de-sao-domingos by 0.4
+    outline 1380,-584 on rua-sa-de-miranda by 0.4
+    outline -833,-819 on rua-da-figueira-da-foz by 0.4
+    outline 885,31 on bairro-silva-rosas by 0.4

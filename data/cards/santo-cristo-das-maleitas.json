@@ -1,0 +1,293 @@
+{
+ "id": "santo-cristo-das-maleitas",
+ "kind": "chapel",
+ "name": {
+  "en": "Christ of the Fevers and the chapel of São Martinho",
+  "pt": "Santo Cristo das Maleitas e capela de São Martinho",
+  "ru": "Христос от лихорадки и часовня Сан-Мартинью"
+ },
+ "also": [
+  "Ermida do Senhor das Maleitas",
+  "Capela de São Martinho de Eira de Patas"
+ ],
+ "at": [
+  -8.42,
+  40.20655
+ ],
+ "atSure": "about",
+ "of": ["santo-cristo-chapel", "sao-martinho-chapel", "sao-martinho-chapel-ruin"],
+ "stands": "gone",
+ "from": 1500,
+ "to": 1880,
+ "short": {
+  "en": "Two small wayside chapels outside the castle gate, where the road to Beira left the town. One had grown round a stone cross before which people prayed against marsh fever. Both are gone. A cross of that name is in the museum.",
+  "pt": "Duas capelinhas de caminho fora da porta do castelo, onde a estrada da Beira saía da cidade. Uma crescera à volta de um cruzeiro, a que se rezava contra as maleitas, as febres dos pauis. Nenhuma existe. Uma cruz com esse nome está no museu.",
+  "ru": "Две придорожные часовенки за воротами замка, где из города выходила дорога в Бейру. Одна выросла вокруг каменного креста, перед которым молились от болотной лихорадки. Обеих больше нет. Крест с этим именем хранится в музее."
+ },
+ "life": [
+  {
+   "year": 1500,
+   "until": 1525,
+   "about": true,
+   "what": "founded",
+   "master": "João Álvares (atribuição do museu)",
+   "sure": "guess",
+   "src": [
+    "goncalves",
+    "photo"
+   ],
+   "text": {
+    "en": "A stone cross was set up beside the road, a little way out of the castle gate. The one now in the museum is given to João Álvares and to the years 1520 to 1525; we take it for the same.",
+    "pt": "Ergueu-se um cruzeiro de pedra à beira da estrada, pouco depois da porta do castelo. O que está hoje no museu é atribuído a João Álvares e aos anos de 1520 a 1525; supomos que seja o mesmo.",
+    "ru": "У дороги, недалеко от ворот замка, поставили каменный крест. Тот, что теперь в музее, приписывают Жуану Алварешу и 1520–1525 годам; мы думаем, что это он и есть."
+   }
+  },
+  {
+   "year": 1529,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "trindade"
+   ],
+   "text": {
+    "en": "The town listed what it owned. It had olive yards and vineyards in several places just outside, and São Martinho de Eira de Patas is one of the names. A threshing floor must have been there once: that is what eira means.",
+    "pt": "A câmara fez o rol dos seus bens. Tinha olivais e vinhas em vários sítios à saída da cidade, e um dos nomes é São Martinho de Eira de Patas. Ali terá havido em tempos uma eira.",
+    "ru": "Город составил опись своего имущества. У него были оливковые сады и виноградники в нескольких местах сразу за городом, и одно из имён там Сан-Мартинью-де-Эйра-де-Паташ. Когда-то здесь, видимо, был ток: это и значит слово eira."
+   }
+  },
+  {
+   "year": 1532,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "campos",
+    "alarcao22"
+   ],
+   "text": {
+    "en": "The town's book of lands names the hermitage of São Martinho. So it stood by then; Alarcão thinks it may have been there in 1520.",
+    "pt": "O tombo dos bens da câmara nomeia a ermida de São Martinho. Já existia, portanto; Alarcão pensa que talvez já lá estivesse em 1520.",
+    "ru": "Книга городских земель называет часовню Сан-Мартинью. Значит, она уже стояла; Аларкан думает, что, может быть, и в 1520 году."
+   }
+  },
+  {
+   "year": 1561,
+   "what": "event",
+   "patron": "D. Sebastião",
+   "sure": "document",
+   "src": [
+    "campos"
+   ],
+   "text": {
+    "en": "The college of Tomar and the monastery of Santa Cruz were at odds over a road. The town had given it to the college, and it ran from the hermitage of São Martinho to the nuns of Celas. On 30 July the crown promised to settle the matter.",
+    "pt": "O colégio de Tomar e o mosteiro de Santa Cruz andavam desavindos por causa de uma serventia. A câmara dera-a ao colégio, e ela ia da ermida de São Martinho até às freiras de Celas. A 30 de julho a coroa prometeu resolver o caso.",
+    "ru": "Коллегия Томар и монастырь Санта-Круш спорили из-за дороги. Город отдал её коллегии, а шла она от часовни Сан-Мартинью до монахинь Селаша. 30 июля корона обещала решить дело."
+   }
+  },
+  {
+   "year": 1573,
+   "what": "event",
+   "patron": "D. Sebastião",
+   "sure": "document",
+   "src": [
+    "campos"
+   ],
+   "text": {
+    "en": "There was talk of a fountain at São Martinho. A royal letter of 7 May ended it: the town was to build its two fountains, share the water equally between them, and leave out the one here.",
+    "pt": "Falava-se em fazer uma fonte em São Martinho. Uma carta régia de 7 de maio acabou com isso: a cidade faria as suas duas fontes, com a água repartida por igual, e a daqui não se faria.",
+    "ru": "Был разговор об источнике у Сан-Мартинью. Королевское письмо от 7 мая его закончило: город построит два своих источника, вода поровну, а здешнего не будет."
+   }
+  },
+  {
+   "year": 1650,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "goncalves"
+   ],
+   "text": {
+    "en": "The cross was closed in and became an oratory, later called a hermitage. We have no year for it; it was before the Jesuits' list of silver, which already speaks of a hermitage.",
+    "pt": "O cruzeiro foi fechado e passou a oratório, a que mais tarde chamaram ermida. Não temos o ano; foi antes do rol das pratas dos jesuítas, que já fala de ermida.",
+    "ru": "Крест обнесли стенами, и он стал молельней, потом её называли часовней-эрмидой. Года мы не знаем; это было до описи иезуитского серебра, где уже говорится об эрмиде."
+   }
+  },
+  {
+   "year": 1760,
+   "about": true,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "A list of the silver in the Jesuit church up the hill, today the New Cathedral, notes things kept in the chapel of Saint Mary Magdalene that did not belong to the Jesuits. They had come from the hermitage of Our Lord of the Fevers outside the castle: a silver chalice, a painted panel and an image of the Virgin of Lapa with a silver crown.",
+    "pt": "Um rol das pratas da igreja dos jesuítas, no alto, hoje a Sé Nova, aponta peças guardadas na capela de Santa Maria Madalena que não eram deles. Tinham vindo da ermida do Senhor das Maleitas, fora do castelo: um cálice de prata, um painel e uma imagem da Senhora da Lapa com coroa de prata.",
+    "ru": "В описи серебра иезуитской церкви на холме, нынешнего Нового собора, отмечены вещи из придела Марии Магдалины, которые иезуитам не принадлежали. Их принесли из часовни Господа от лихорадки за замком: серебряная чаша, картина на доске и статуя Богоматери Лапской в серебряной короне."
+   }
+  },
+  {
+   "year": 1845,
+   "until": 1875,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "alarcao22",
+    "campos"
+   ],
+   "text": {
+    "en": "The town plan of 1845 still marks São Martinho. Thirty years later the scholar Aires de Campos, going through the old papers of the town, wrote that the hermitage was now in ruins.",
+    "pt": "A planta da cidade de 1845 ainda marca São Martinho. Trinta anos depois, Aires de Campos, ao rever os papéis antigos da câmara, escreveu que a ermida estava agora em ruínas.",
+    "ru": "План города 1845 года ещё отмечает Сан-Мартинью. Через тридцать лет учёный Айреш де Кампуш, разбирая старые бумаги города, записал, что часовня теперь в руинах."
+   }
+  },
+  {
+   "year": 1880,
+   "about": true,
+   "what": "fell",
+   "sure": "guess",
+   "src": [
+    "campos",
+    "goncalves"
+   ],
+   "text": {
+    "en": "After 1875 we find no more word of either chapel. An article of 1952 speaks of them as long gone. When the ruin was cleared, when the oratory went and by whose order, we have not found.",
+    "pt": "Depois de 1875 não achamos mais notícia de nenhuma das capelas. Um artigo de 1952 fala delas como coisa há muito desaparecida. Quando se limpou a ruína, quando foi o oratório e por ordem de quem, não achámos.",
+    "ru": "После 1875 года ни об одной из часовен мы больше ничего не находим. Статья 1952 года говорит о них как о давно исчезнувших. Когда убрали руины, когда не стало молельни и по чьему приказу, мы не нашли."
+   }
+  }
+ ],
+ "owners": [],
+ "best": {
+  "from": 1570,
+  "to": 1770,
+  "about": true,
+  "sure": "scholar",
+  "src": [
+   "goncalves"
+  ],
+  "text": {
+   "en": "While the castle gate was the gate to Beira, this was the last of the town or the first of it. A row of houses faced the arches of the aqueduct. Nogueira Gonçalves pictured the quarter with taverns, small trade and poor men ready to carry any load. Whoever set out for the mountains could stop at the cross, and at São Martinho a few steps on.",
+   "pt": "Enquanto a porta do castelo foi a saída para a Beira, era aqui o fim da cidade, ou o princípio. Uma correnteza de casas olhava os arcos do aqueduto. Nogueira Gonçalves imaginou o bairro com tabernas, pequeno comércio e gente pobre pronta para qualquer carrego. Quem partia para a serra podia parar na cruz e, uns passos adiante, em São Martinho.",
+   "ru": "Пока ворота замка вели в Бейру, здесь город кончался или начинался. Напротив арок акведука тянулся ряд домов. Ногейра Гонсалвеш представлял себе этот квартал с тавернами, мелкой торговлей и бедняками, готовыми нести любой груз. Кто уходил в горы, мог остановиться у креста, а через несколько шагов и у Сан-Мартинью."
+  }
+ },
+ "today": {
+  "year": 2019,
+  "sure": "document",
+  "src": [
+   "photo",
+   "goncalves"
+  ],
+  "text": {
+   "en": "Nothing is left on the spot: it is the open ground between the aqueduct and the former prison. The stone cross called Christ of the Fevers stands in the Machado de Castro museum and can be seen in its hours.",
+   "pt": "No sítio nada resta: é o espaço aberto entre o aqueduto e a antiga penitenciária. A cruz de pedra chamada Cristo das Maleitas está no Museu Nacional de Machado de Castro e vê-se nas horas do museu.",
+   "ru": "На месте ничего не осталось: это открытое пространство между акведуком и бывшей тюрьмой. Каменный крест, который зовут Христом от лихорадки, стоит в музее Машаду де Каштру; его можно увидеть в часы работы."
+  }
+ },
+ "told": {
+  "en": "Everyone who left Coimbra for the mountains came this way: out by the castle gate, along the arches of the aqueduct, and off over the ridge. Just outside there was a small poor quarter, and in it two very small chapels. One was São Martinho. It was here by 1532, and its name was good enough to say where a road began. In 1573 there was even talk of a fountain beside it, but the king said no. The other chapel began as a stone cross by the road. In these parts people fell ill with marsh fever, which shook them for days. Its name was maleitas, and the cross was called the Christ of the Fevers. In time walls were put round it. What it owned we know from the Jesuits: in their church they were keeping a silver chalice, a painting and a Virgin with a silver crown that belonged to the hermitage. Then the traces fade. São Martinho is still on the town plan of 1845, and thirty years later it was a ruin. Of the other we do not know even that. But go to the museum in the old bishop's palace. There stands a stone cross, all thorns and leaves, with a small thin Christ. It bears the same name. We think it is the one from the road.",
+  "pt": "Quem saía de Coimbra para a serra vinha por aqui: pela porta do castelo, ao longo dos arcos do aqueduto, e pela lomba fora. Logo à saída havia um pequeno bairro pobre, e nele duas capelas muito pequenas. Uma era São Martinho. Já cá estava em 1532, e o nome servia para dizer onde começava um caminho. Em 1573 até se falou em fazer uma fonte ao lado, mas o rei disse que não. A outra capela começou por ser um cruzeiro à beira da estrada. Nestas terras muita gente adoecia com as febres dos pauis, que a faziam tremer durante dias. Chamavam-lhes maleitas, e à cruz chamaram Cristo das Maleitas. Com o tempo fizeram-lhe paredes à volta. O que tinha de seu sabemo-lo pelos jesuítas: na igreja deles guardavam-se um cálice de prata, um painel e uma Senhora com coroa de prata que eram da ermida. Depois o rasto apaga-se. São Martinho ainda está na planta da cidade de 1845, e trinta anos depois era uma ruína. Da outra nem isso sabemos. Mas vá ao museu, no antigo paço dos bispos. Está lá uma cruz de pedra, toda espinhos e folhas, com um Cristo pequeno e magro. Tem o mesmo nome. Pensamos que é a da estrada.",
+  "ru": "Все, кто уходил из Коимбры в горы, шли здесь: через ворота замка, вдоль арок акведука и дальше по гребню. Сразу за воротами был маленький бедный квартал, а в нём две совсем маленькие часовни. Одна звалась Сан-Мартинью. В 1532 году она уже стояла, и по ней объясняли, откуда начинается дорога. В 1573 году рядом даже хотели сделать источник, но король не позволил. Другая началась с каменного креста у дороги. В этих краях люди болели болотной лихорадкой, от которой трясло по нескольку дней. По-местному она малейташ, и крест прозвали Христом от лихорадки. Со временем вокруг него поставили стены. Что у часовни было своего, мы знаем от иезуитов: в их церкви хранились её серебряная чаша, картина и Богоматерь в серебряной короне. Потом следы теряются. Сан-Мартинью ещё есть на плане города 1845 года, а через тридцать лет это руина. О другой мы не знаем и этого. Но зайдите в музей в старом епископском дворце. Там стоит каменный крест, весь в шипах и листьях, с маленьким худым Христом. Имя у него то же. Мы думаем, это тот самый, с дороги."
+ },
+ "looks": [
+  {
+   "from": 1520,
+   "to": 1880,
+   "sure": "document",
+   "src": [
+    "photo"
+   ],
+   "text": "The cross: pale limestone, a round shaft wound with carved leaves, a row of thorn-like teeth along every edge, a cup of leaves at each end, and a small crucified Christ; below his feet a short inscription in Gothic letters. By the picture about as tall as a child."
+  },
+  {
+   "from": 1650,
+   "to": 1880,
+   "sure": "guess",
+   "src": [
+    "goncalves",
+    "plan1845",
+    "campos"
+   ],
+   "text": "The two chapels: no picture or measure is known. Draw two plain whitewashed rooms with tiled roofs beside the road, the oratory about 4 by 4 m round its cross, São Martinho a little larger and further from the town, on the side of the later prison. On the plan of 1845 the row of houses along the aqueduct ends there in two or three small separate buildings. After about 1850 draw São Martinho as a roofless ruin."
+  }
+ ],
+ "open": [
+  "Loureiro puts São Martinho by the arch of honour of the aqueduct, at a wall with a gate, next to the close of the college of Tomar (Toponímia de Coimbra, I, pp. 147-149). The city model follows him; its measures are guesses.",
+  "The place is given only in words: São Martinho on the side of the prison, the oratory slightly before it. Our point is the end of the row of houses on the plan of 1845 and may be 50 m off. Alarcão says the plan marks São Martinho; our copy of it is too small to read the letters. The full sheet is in the town's archive.",
+  "That the cross in the museum comes from this oratory is our reading of its name; the museum's own record was not reached (its catalogue put up a bot check). The attribution to João Álvares and the years 1520-1525 are known to us from the caption of a photograph on Wikimedia Commons.",
+  "The council's list of buildings of cultural interest (about 2009) has a Cruzeiro das Maleitas, no. 352, in the parish of Sé Nova, among the crosses. Whether that is the cross in the museum or another one still in the open, we could not settle.",
+  "The state sheet of the New Cathedral quotes the list of silver without a date; it most likely follows the expulsion of the Jesuits in 1759.",
+  "What feast was kept for the healing of the fevers, and any story of a cure, was not found in writing.",
+  "Who owned either chapel is not said anywhere we read. The land round São Martinho was partly the town's in 1529.",
+  "The article of Nogueira Gonçalves is dated 25 December 1952 in one entry of the blog and 1951 in another."
+ ],
+ "sources": [
+  {
+   "id": "goncalves",
+   "author": "António Nogueira Gonçalves",
+   "title": "Antigos caminhos e pequenos bairros a nascente da Cidade, Diário de Coimbra, 25.12.1952; in Colaboração em Publicações Periódicas, vol. II (2019) (printed in the blog A' Cerca de Coimbra)",
+   "year": 1952,
+   "page": "498-500",
+   "url": "https://arquivo.pt/noFrame/replay/20260614170719/https://acercadecoimbra.blogs.sapo.pt/coimbra-antigos-caminhos-e-pequenos-177483",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-antigos-caminhos-e-pequenos-177483.html"
+  },
+  {
+   "id": "trindade",
+   "author": "Luísa Trindade",
+   "title": "A Casa Corrente em Coimbra. Dos finais da Idade Média aos inícios da Época Moderna (printed in the blog A' Cerca de Coimbra)",
+   "year": 2002,
+   "page": "132-136",
+   "url": "https://arquivo.pt/noFrame/replay/20200920125532/https://acercadecoimbra.blogs.sapo.pt/coimbra-propriedades-do-municipio-em-62500",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-propriedades-do-municipio-em-62500.html"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Colégio de Jesus / Sé Nova de Coimbra, IPA.00002809",
+   "page": "note 5, the list of silver",
+   "url": "https://web.archive.org/web/20260414193540id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2809",
+   "read": "pages",
+   "file": "library/sipa-coimbra/2809/text.txt"
+  },
+  {
+   "id": "photo",
+   "author": "Jl FilpoC",
+   "title": "Cristo das Maleitas, Museu Nacional de Machado de Castro (photograph, 20 February 2019, CC BY-SA 4.0)",
+   "year": 2019,
+   "url": "https://commons.wikimedia.org/wiki/File:Cristo_das_Maleitas_(Coimbra).jpg",
+   "read": "whole",
+   "file": "library/photo-cristo-das-maleitas-2019/photo-cristo-das-maleitas-2019.jpg"
+  },
+  {
+   "id": "campos",
+   "author": "João Correia Aires de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do archivo da Camara Municipal de Coimbra",
+   "year": 1875,
+   "page": "summaries of the royal letters of 30 July 1561 and 7 May 1573; parchments, 2nd ed. (1875), p. 62, note 1",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/inventario.txt"
+  },
+  {
+   "id": "alarcao22",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537 (Imprensa da Universidade de Coimbra)",
+   "year": 2022,
+   "page": "175, and note 41 on p. 271",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "plan1845",
+   "author": "Isidoro Emílio da Expectação Baptista",
+   "title": "Planta topográfica da cidade de Coimbra (town archive; small copy)",
+   "year": 1845,
+   "page": "the row of houses along the aqueduct outside the castle gate",
+   "read": "pages",
+   "file": "images/coimbra/1845-baptista-town-plan-redrawn-coimbra-40.jpg"
+  }
+ ]
+}

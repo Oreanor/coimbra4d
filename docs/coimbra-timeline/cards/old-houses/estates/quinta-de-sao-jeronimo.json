@@ -1,0 +1,367 @@
+{
+ "id": "quinta-de-sao-jeronimo",
+ "kind": "quinta",
+ "name": {
+  "en": "Quinta de São Jerónimo",
+  "pt": "Quinta de São Jerónimo",
+  "ru": "Кинта-де-Сан-Жерониму"
+ },
+ "also": [
+  "Quinta da Cumeada",
+  "Quinta do Vale da Cabreira"
+ ],
+ "at": [
+  -8.407751,
+  40.212496
+ ],
+ "atSure": "sure",
+ "stands": "part",
+ "from": 1650,
+ "short": {
+  "en": "Farm and pleasure ground of the Hieronymite monks, on the hill of Cumeada. Their two houses, a chapel and five springs set in a half circle with verses on tiles stand among new flats.",
+  "pt": "Quinta agrícola e de recreio dos monges de São Jerónimo, na Cumeada. As duas casas, a capela e cinco fontes em semicírculo, com versos em azulejo, estão hoje entre prédios novos.",
+  "ru": "Ферма и место отдыха монахов-иеронимитов на холме Кумеада. Два их дома, капелла и пять источников полукругом, со стихами на изразцах, стоят теперь среди новых домов."
+ },
+ "life": [
+  {
+   "year": 1650,
+   "about": true,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "text": {
+    "en": "The monks of the college of São Jerónimo got the farm in the 17th or the 18th century; the deed was not found. It was some thirty hectares, from the ridge down to the valley of Calhabé. The vaulted cells under the house are of the 17th century.",
+    "pt": "Os monges do Colégio de São Jerónimo tiveram a quinta entre os séculos XVII e XVIII; a escritura não se achou. Eram uns trinta hectares, do alto até ao vale do Calhabé. As celas abobadadas sob a casa são do século XVII.",
+    "ru": "Монахи коллегии Сан-Жерониму получили ферму в XVII или XVIII веке; купчую не нашли. Это было около тридцати гектаров, от гребня холма до долины Калябе. Сводчатые кельи под домом построены в XVII веке."
+   }
+  },
+  {
+   "year": 1750,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "fontes"
+   ],
+   "text": {
+    "en": "The springs were given their tiles with Latin verses. The new main house was begun with a gallery between two small towers, and never finished. The chapel is also put in this century.",
+    "pt": "As fontes receberam os azulejos com versos latinos. Começou-se a nova casa principal, com uma varanda entre dois torreões, e nunca se acabou. A capela é também dada como deste século.",
+    "ru": "Источники украсили изразцами с латинскими стихами. Начали новый главный дом с галереей между двумя башенками, но так и не достроили. К тому же веку относят и капеллу."
+   }
+  },
+  {
+   "year": 1834,
+   "what": "seized",
+   "sure": "document",
+   "src": [
+    "lemos"
+   ],
+   "text": {
+    "en": "The religious orders were abolished and the State took the farm.",
+    "pt": "As ordens religiosas foram extintas e a quinta passou para o Estado.",
+    "ru": "Монашеские ордена упразднили, и ферма отошла государству."
+   }
+  },
+  {
+   "year": 1839,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "pedro",
+    "anjinho"
+   ],
+   "text": {
+    "en": "The jurist Basílio Alberto de Sousa Pinto bought it at auction, by then about half of the old farm. He was later rector of the University and viscount of São Jerónimo. Works of the middle of the century gave the main house its present look.",
+    "pt": "O jurista Basílio Alberto de Sousa Pinto comprou-a em hasta pública; restava então cerca de metade da antiga quinta. Foi mais tarde reitor da Universidade e visconde de São Jerónimo. Obras do meio do século deram à casa principal o aspeto atual.",
+    "ru": "Её купил с торгов юрист Базилиу Алберту де Соуза Пинту; от прежней фермы оставалась примерно половина. Позже он стал ректором университета и виконтом Сан-Жерониму. Работы середины века придали главному дому нынешний вид."
+   }
+  },
+  {
+   "year": 1951,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "lemos7"
+   ],
+   "text": {
+    "en": "The streets and water pipes of the Cumeada quarter were finished, on land taken from the farm some time after 1930. The old tenant farmer, Fabiano Martins, had been buying the low fields bit by bit; much of the Solum quarter stands on them.",
+    "pt": "Acabaram-se as ruas e a água do bairro da Cumeada, em terras tiradas à quinta algum tempo depois de 1930. O antigo caseiro, Fabiano Martins, foi comprando aos poucos os campos de baixo; boa parte da Solum assenta neles.",
+    "ru": "Закончили улицы и водопровод квартала Кумеада, на земле, взятой у фермы после 1930 года. Прежний арендатор Фабиану Мартинш понемногу скупал нижние поля; на них стоит большая часть района Солум."
+   }
+  },
+  {
+   "year": 1988,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "text": {
+    "en": "The main house, the tenants' house and the box garden were sold as one plot. The rest of the last eleven hectares was built over after eleven years of plans.",
+    "pt": "A casa principal, a casa dos caseiros e o jardim de buxo foram vendidos num só lote. O resto dos últimos onze hectares foi urbanizado, ao fim de onze anos de projetos.",
+    "ru": "Главный дом, дом арендаторов и самшитовый сад продали одним участком. Остаток последних одиннадцати гектаров застроили после одиннадцати лет проектов."
+   }
+  },
+  {
+   "year": 2016,
+   "about": true,
+   "what": "restored",
+   "sure": "press",
+   "src": [
+    "fontes"
+   ],
+   "text": {
+    "en": "A local writer found the springs well restored, with a small lake and a bridge below them, open to walkers.",
+    "pt": "Um autor local achou as fontes muito bem recuperadas, com um lago e uma ponte por baixo, abertas a quem passa.",
+    "ru": "Местный автор нашёл источники прекрасно восстановленными: внизу озерцо и мостик, гулять можно всем."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1650,
+   "to": 1834,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "fontes"
+   ],
+   "who": {
+    "en": "The Hieronymite monks of the college of São Jerónimo",
+    "pt": "Os monges do Colégio de São Jerónimo",
+    "ru": "Монахи-иеронимиты коллегии Сан-Жерониму"
+   }
+  },
+  {
+   "from": 1834,
+   "to": 1839,
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "who": {
+    "en": "The State",
+    "pt": "O Estado",
+    "ru": "Государство"
+   }
+  },
+  {
+   "from": 1839,
+   "to": 1988,
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "who": {
+    "en": "Basílio Alberto de Sousa Pinto and his heirs",
+    "pt": "Basílio Alberto de Sousa Pinto e herdeiros",
+    "ru": "Базилиу Алберту де Соуза Пинту и его наследники"
+   },
+   "how": {
+    "en": "Bought at auction. A southern part became the Quinta de São Miguel of the Mascarenhas de Lemos",
+    "pt": "Em hasta pública. A parte sul deu a Quinta de São Miguel, dos Mascarenhas de Lemos",
+    "ru": "Куплено с торгов. Южная часть стала Кинтой-де-Сан-Мигел семьи Машкареньяш де Лемуш"
+   }
+  }
+ ],
+ "best": {
+  "from": 1750,
+  "to": 1834,
+  "sure": "scholar",
+  "src": [
+   "lemos",
+   "fontes"
+  ],
+  "text": {
+   "en": "This was where the monks of the college came to rest from the city. By the houses stood a wood of oak and cork oak; olives and vines went round it, and the low land was ploughed. A path led down to a hollow with five springs. Four of them ran in small grottoes with a stone bench, under tiles with verses; the largest had a painted wall. All the water met in one wide tank and went on to the fields.",
+   "pt": "Era aqui que os monges do colégio descansavam da cidade. Junto às casas havia uma mata de carvalho e sobreiro, à volta olival e vinha, e em baixo as terras de lavoura. Descia-se a uma cova com cinco fontes. Quatro corriam em pequenas grutas com banco de pedra, sob azulejos com versos; a maior tinha a parede pintada. As águas juntavam-se num tanque largo e seguiam para os campos.",
+   "ru": "Здесь монахи коллегии отдыхали от города. У домов стояла роща из дубов и пробковых дубов, вокруг росли оливы и виноград, внизу лежала пашня. Тропа вела в ложбину к пяти источникам. Четыре били в маленьких гротах с каменной скамьёй, под изразцами со стихами; у самого большого стену расписали. Вся вода сходилась в широкий бассейн и шла дальше, на поля."
+  }
+ },
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "fontes",
+   "lemos",
+   "air",
+   "air2"
+  ],
+  "text": {
+   "en": "The springs and their garden are a park of the new quarter. The square old house stands beside them, the chapel above. The main house is private, in its own grove a little higher up.",
+   "pt": "As fontes e o jardim são parque do novo bairro. A velha casa quadrada fica ao lado, a capela por cima. A casa principal é particular, no seu arvoredo, um pouco mais acima.",
+   "ru": "Источники с садом стали парком нового квартала. Рядом стоит старый квадратный дом, выше капелла. Главный дом частный, он чуть выше по склону, среди своих деревьев."
+  }
+ },
+ "told": {
+  "en": "The colleges of the city kept farms outside it, for food and for air. The monks of São Jerónimo had about thirty hectares of this hill. They left an odd house: a gallery of five openings between two small towers, begun in the grand manner and never finished, on top of plain vaulted cells a century older. Lower down they had a place to sit by the water, a half circle of five springs with stone benches. The tiles over them speak Latin, and one tells of a spring that was rich and is now poor. In 1839 a jurist bought the farm, then its own tenant bought its fields, and at last came the flats. The springs still run.",
+  "pt": "Os colégios da cidade tinham quintas fora dela, para sustento e para tomar ares. Os monges de São Jerónimo tinham uns trinta hectares desta encosta. Deixaram uma casa estranha: uma varanda de cinco vãos entre dois torreões, começada em grande e nunca acabada, por cima de simples celas abobadadas um século mais velhas. Mais abaixo tinham onde estar sentados junto à água, um semicírculo de cinco fontes com bancos de pedra. Os azulejos falam latim, e um deles diz que a fonte foi rica e agora é pobre. Em 1839 a quinta foi comprada por um jurista, o caseiro comprou-lhe os campos, e por fim vieram os prédios. As fontes ainda correm.",
+  "ru": "Коллегии держали фермы за чертой города: и еда, и воздух. У монахов Сан-Жерониму было около тридцати гектаров этого холма. Дом после них остался странный: галерея в пять проёмов между двумя башенками, начатая с размахом и не законченная, а под ней простые сводчатые кельи, старше на век. Ниже было где посидеть у воды: полукруг из пяти источников с каменными скамьями. Изразцы над ними говорят по-латыни, и один рассказывает, что источник был богат, а теперь беден. В 1839 году ферму купил юрист, потом поля скупил её же арендатор, а под конец пришли многоэтажки. Вода бежит до сих пор."
+ },
+ "looks": [
+  {
+   "from": 1750,
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "text": "Main house: long and low, a central body between two small towers, a little round flight of steps before it, a gallery of five openings on the upper floor, a pediment with a coat of arms; never finished. Vaulted cells on the ground floor. Changed about 1850."
+  },
+  {
+   "from": 1650,
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "text": "Older house of the monks on a lower terrace by the springs: 17th century, square plan, windows with stone seats inside and rectangular aprons below, a tile panel with arms of the 18th century."
+  },
+  {
+   "from": 2013,
+   "sure": "document",
+   "src": [
+    "ph1"
+   ],
+   "text": "Seen from below in 2013: a white wall curves round the hollow. In its middle a round arch with a stone frame opens a deep dark grotto; above it a tile label with a scrolled edge and, on a stone shelf, two scrolls with a lozenge between them and a small obelisk at each end. On each side of the arch a small low arch with its own tile label under a straight moulding. The gable of the chapel, with its round window, rises behind a hedge right above."
+  },
+  {
+   "from": 2012,
+   "sure": "document",
+   "src": [
+    "ph2"
+   ],
+   "text": "Chapel (2012): one white cell with yellow corner bands, a plain gable with a round window, a framed door with a small ornament on top, two stone urns on the corners, a cross on the ridge; before it a stone cross on a column, on a cobbled yard."
+  },
+  {
+   "from": 1750,
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "fontes"
+   ],
+   "text": "The springs lie in a hollow of the slope in a half circle, in deep arches; the middle one is the largest, with a mask at the spout and remains of painting; tile labels with Latin above; a big tank on a lower level. Yard with a stone cross before the chapel. Tunnels of clipped box, more than 150 years old in 1996."
+  },
+  {
+   "from": 2018,
+   "sure": "document",
+   "src": [
+    "air",
+    "air2",
+    "map"
+   ],
+   "text": "From the air (2018, 2025): the main house is a long tiled range lying north-west to south-east, about 40 m, with a small half-round flight of steps on its south-west side towards a gravel yard, a newer wing behind it, a pool at its south-east end and thick trees round it. The older house by the springs is a square of about 12 m under one four-sided hipped roof. The tank before the springs is a dark many-sided basin."
+  }
+ ],
+ "open": [
+  "Which building is which was read off the air photographs, a map name (\"Casa de São Jerónimo\") and the words of the thesis: main house outline 376 (1526,-378), older square house outline 2757 (1609,-283), chapel outline 4669 (1612,-342), wall of the springs about (1630,-305). Nobody has checked it on the spot. All three outlines have years of the 20th or 21st century in our file: wrong.",
+  "Dates differ: Mascarenhas de Lemos puts the springs once in the 17th century and their tiles in the 18th; Lemos (2004) found no date of building, only the rebuilding of the 18th century.",
+  "When and from whom the monks got the farm.",
+  "The arms on the pediment are not described. Count of windows not found.",
+  "He gives the works of about 1850 without naming the owner who ordered them; the farm was then the Sousa Pinto family's.",
+  "No sheet in the state register was found.",
+  "The thesis counts five springs, four in small grottoes; Lemos (2004) describes three arches. The photograph shows three in the front wall and the start of another on the left.",
+  "The coat of arms, the box tunnels and the vaulted cells were described in 1996; whether all of it is still there was not found."
+ ],
+ "sources": [
+  {
+   "id": "lemos",
+   "author": "E. C. Mascarenhas de Lemos",
+   "title": "Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra: A Urbanização da Quinta de S. Jerónimo (thesis, Poznan 1996, quoted at length in a forum thread)",
+   "year": 1996,
+   "page": "message 118",
+   "url": "https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "read": "quoted",
+   "file": "library/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt"
+  },
+  {
+   "id": "ph1",
+   "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+   "title": "Quinta de São Jerónimo - Coimbra - Portugal (32373915140) (photograph, CC BY-SA 2.0)",
+   "year": 2013,
+   "url": "https://commons.wikimedia.org/wiki/File:Quinta_de_S%C3%A3o_Jer%C3%B3nimo_-_Coimbra_-_Portugal_(32373915140).jpg",
+   "read": "whole",
+   "file": "library/commons-sao-jeronimo-springs-2013/commons-sao-jeronimo-springs-2013.jpg"
+  },
+  {
+   "id": "ph2",
+   "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+   "title": "Capela de São Jerónimo - Coimbra - Portugal (7421790208) (photograph, CC BY-SA 2.0)",
+   "year": 2012,
+   "url": "https://commons.wikimedia.org/wiki/File:Capela_de_S%C3%A3o_Jer%C3%B3nimo_-_Coimbra_-_Portugal_(7421790208).jpg",
+   "read": "whole",
+   "file": "library/commons-sao-jeronimo-chapel-2012/commons-sao-jeronimo-chapel-2012.jpg"
+  },
+  {
+   "id": "fontes",
+   "author": "J. M. O. Lemos",
+   "title": "Fontes e Chafarizes de Coimbra, p. 65 (printed in the blog A' Cerca de Coimbra with a note of 2016)",
+   "year": 2004,
+   "url": "https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-de-s-jeronimo-73469",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-a-fonte-de-s-jeronimo-73469.html"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 2004-2006, 2018 and 2025 round the main house",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-sao-jeronimo-main-house/dgt-ortho-sao-jeronimo-main-house.png"
+  },
+  {
+   "id": "air2",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 2018 and 2025 round the springs",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-sao-jeronimo-springs/dgt-ortho-sao-jeronimo-springs.png"
+  },
+  {
+   "id": "map",
+   "author": "OpenStreetMap contributors, ODbL",
+   "title": "Way 776903737, \"Casa de São Jerónimo\"",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/way/776903737",
+   "read": "whole",
+   "closed": "one line of an open map: the name of the house"
+  },
+  {
+   "id": "lemos7",
+   "author": "E. C. Mascarenhas de Lemos",
+   "title": "The same thesis, on the neighbouring farms (quoted in the same forum thread, next page)",
+   "year": 1996,
+   "url": "https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7",
+   "read": "quoted",
+   "file": "library/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-188ac2/text.txt"
+  },
+  {
+   "id": "pedro",
+   "author": "Ana Maria Leitão Bandeira",
+   "title": "O arquivo do Pontifício e Real Colégio de São Pedro (1545-1834)",
+   "year": 2024,
+   "page": "PDF pp. 13, 20",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/13584/9926",
+   "read": "pages",
+   "file": "library/web/impactum-journals-uc-pt-boletimauc-article-download-13584-9926-5507c8/text.txt"
+  },
+  {
+   "id": "anjinho",
+   "author": "Isabel Anjinho",
+   "title": "Memórias do sítio da Estrela: um encontro de caminhos, vol. 1",
+   "year": 2008,
+   "page": "PDF p. 52",
+   "url": "https://estudogeral.uc.pt/handle/10316/31085",
+   "read": "pages",
+   "file": "library/anjinho-2008/text.txt"
+  }
+ ]
+}

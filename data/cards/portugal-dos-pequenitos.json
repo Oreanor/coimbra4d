@@ -1,0 +1,504 @@
+{
+ "id": "portugal-dos-pequenitos",
+ "kind": "garden",
+ "name": {
+  "en": "Portugal dos Pequenitos",
+  "pt": "Portugal dos Pequenitos",
+  "ru": "Португал-душ-Пекенитуш"
+ },
+ "also": [
+  "Ninho dos Pequenitos de Santa Clara",
+  "Aldeia do Ninho dos Pequenitos",
+  "Casa da Criança Rainha Santa Isabel"
+ ],
+ "at": [
+  -8.434448,
+  40.202468
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1938,
+ "short": {
+  "en": "A small Portugal for small people, thought up by a surgeon and drawn by a modern architect in 1937. Children walk into houses of every province, the monuments of Coimbra and the pavilions of a colonial empire that no longer exists.",
+  "pt": "Um Portugal pequeno para gente pequena, imaginado por um cirurgião e desenhado por um arquiteto modernista em 1937. As crianças entram em casas de todas as províncias, nos monumentos de Coimbra e nos pavilhões de um império colonial que já não existe.",
+  "ru": "Маленькая Португалия для маленьких людей: её придумал хирург, а нарисовал в 1937 году архитектор-модернист. Дети заходят в дома всех провинций, в памятники Коимбры и в павильоны колониальной империи, которой больше нет."
+ },
+ "life": [
+  {
+   "year": 1937,
+   "what": "founded",
+   "patron": "Fernando Bissaya Barreto",
+   "master": "Cassiano Branco",
+   "sure": "scholar",
+   "src": [
+    "pinto",
+    "matos"
+   ],
+   "text": {
+    "en": "Bissaya Barreto, surgeon, professor and head of the provincial council, ran nurseries and a home for small children whose mothers had tuberculosis. He knew the methods of Froebel and Montessori. He asked Cassiano Branco of Lisbon, an architect of cinemas and flats, for a park where children would learn by playing.",
+    "pt": "Bissaya Barreto, cirurgião, professor e presidente da Junta de Província, tinha creches e uma casa para filhos pequenos de mães tuberculosas. Conhecia os métodos de Froebel e Montessori. Pediu a Cassiano Branco, de Lisboa, arquiteto de cinemas e prédios, um parque onde as crianças aprendessem brincando.",
+    "ru": "Бисайя Баррету, хирург, профессор и глава совета провинции, устроил ясли и дом для малышей, чьи матери болели туберкулёзом. Он знал методы Фрёбеля и Монтессори. Кассиану Бранку из Лиссабона, архитектора кинотеатров и жилых домов, он попросил нарисовать парк, где дети учились бы играя."
+   }
+  },
+  {
+   "year": 1938,
+   "what": "built",
+   "patron": "Junta de Província da Beira Litoral",
+   "master": "Cassiano Branco",
+   "sure": "document",
+   "src": [
+    "planta",
+    "sipa"
+   ],
+   "text": {
+    "en": "Work began. The general plan of 1938 still calls it the Village of the Nest of the Little Ones: a square, a ring of small houses, a chapel, a pond, and one big house for the real children.",
+    "pt": "Começaram as obras. A planta geral de 1938 ainda lhe chama Aldeia do Ninho dos Pequenitos: uma praça, um anel de casinhas, uma capela, um lago e uma casa grande para as crianças de verdade.",
+    "ru": "Началась стройка. На плане 1938 года парк ещё зовётся «Деревня Гнезда малышей»: площадь, кольцо домиков, часовня, пруд и один большой дом для настоящих детей."
+   }
+  },
+  {
+   "year": 1940,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "pinto",
+    "matos",
+    "parque"
+   ],
+   "text": {
+    "en": "The park opened on 8 June, in the year when Portugal kept its eight hundredth birthday. Only the village was ready, with a small rider in its square: Afonso Henriques, the first king.",
+    "pt": "O parque abriu a 8 de junho, no ano em que Portugal festejava oitocentos anos. Só a aldeia estava pronta, com um pequeno cavaleiro na praça: D. Afonso Henriques, o primeiro rei.",
+    "ru": "Парк открыли 8 июня, в год, когда Португалия праздновала своё восьмисотлетие. Готова была только деревня с маленьким всадником на площади: это Афонсу Энрикеш, первый король."
+   }
+  },
+  {
+   "year": 1940,
+   "what": "added",
+   "patron": "Junta de Província da Beira Litoral",
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": {
+    "en": "On 12 July the children's house, named after Queen Saint Isabel, opened beside the park. It was a nursery for the poorest families, and it was the reason for the park.",
+    "pt": "A 12 de julho abriu ao lado a Casa da Criança Rainha Santa Isabel. Era uma creche para as famílias mais pobres, e foi por causa dela que o parque nasceu.",
+    "ru": "12 июля рядом открылся детский дом имени королевы Изабеллы Святой. Это были ясли для самых бедных семей, и ради них парк и затеяли."
+   }
+  },
+  {
+   "year": 1940,
+   "until": 1951,
+   "what": "added",
+   "master": "Cassiano Branco",
+   "sure": "scholar",
+   "src": [
+    "pinto"
+   ],
+   "text": {
+    "en": "Next came the Coimbra House, which packs the university tower, the Via Latina and the old churches into one courtyard. North of it rose a gate and pavilions for each colony, for the islands and for Brazil.",
+    "pt": "Seguiu-se a Casa de Coimbra, que junta num só pátio a torre da universidade, a Via Latina e as velhas igrejas. A norte ergueram-se um portal e pavilhões para cada colónia, para as ilhas e para o Brasil.",
+    "ru": "Затем построили Дом Коимбры: в одном дворе уместились башня университета, Виа Латина и старые церкви. К северу выросли ворота и павильоны каждой колонии, островов и Бразилии."
+   }
+  },
+  {
+   "year": 1951,
+   "until": 1962,
+   "what": "added",
+   "master": "Cassiano Branco",
+   "sure": "scholar",
+   "src": [
+    "pinto",
+    "matos"
+   ],
+   "text": {
+    "en": "The last part was the monuments of the mainland, several fused into each building. Barreto paid for the sculptor to travel and see every original.",
+    "pt": "A última parte foram os monumentos do continente, vários fundidos em cada edifício. Barreto pagou as viagens do escultor para que visse todos os originais.",
+    "ru": "Последней строили часть с памятниками материковой Португалии, по нескольку в каждом здании. Баррету оплатил скульптору поездки, чтобы тот увидел все подлинники."
+   }
+  },
+  {
+   "year": 1959,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "dn2020",
+    "matos"
+   ],
+   "text": {
+    "en": "The park passed to the foundation that Barreto had set up the year before and that was to inherit all he had.",
+    "pt": "O parque passou para a fundação que Barreto criara no ano anterior e que viria a herdar tudo o que tinha.",
+    "ru": "Парк перешёл фонду, который Баррету основал годом раньше и который потом унаследовал всё его имущество."
+   }
+  },
+  {
+   "year": 1974,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": {
+    "en": "At the time of the April revolution the Brazil pavilion was robbed of its stones, masks and rare woods. It stayed shut for most of the next thirty years.",
+    "pt": "Na altura da revolução de Abril, o pavilhão do Brasil foi assaltado e perdeu pedras, máscaras e madeiras raras. Ficou fechado quase sempre nos trinta anos seguintes.",
+    "ru": "Во время Апрельской революции павильон Бразилии обокрали: пропали камни, маски, редкие породы дерева. Почти все следующие тридцать лет он стоял закрытым."
+   }
+  },
+  {
+   "year": 1991,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": {
+    "en": "The historian Luís de Albuquerque rewrote the texts carved beside the colonial pavilions. Where they had praised a civilising mission they now speak of friendly relations with African civilisations.",
+    "pt": "O historiador Luís de Albuquerque reescreveu os textos gravados junto aos pavilhões coloniais. Onde se louvava a ação civilizadora fala-se agora de relações amistosas com civilizações africanas.",
+    "ru": "Историк Луиш де Албукерке переписал тексты, высеченные у колониальных павильонов. Там, где хвалили «цивилизаторское дело», теперь говорится о дружеских отношениях с африканскими цивилизациями."
+   }
+  },
+  {
+   "year": 1997,
+   "what": "added",
+   "sure": "press",
+   "src": [
+    "dn2020",
+    "matos"
+   ],
+   "text": {
+    "en": "A museum of costume opened in the monument part, with about three hundred small dresses and suits sewn by hand about 1950. Museums of ships and of furniture stand next to it.",
+    "pt": "Abriu na zona monumental o Museu do Traje, com cerca de trezentos vestidos e fatos pequenos, cosidos à mão por volta de 1950. Ao lado há um de navios e outro de mobiliário.",
+    "ru": "Среди памятников открылся музей костюма: около трёхсот маленьких платьев и костюмов, сшитых вручную примерно в 1950 году. Рядом музеи кораблей и мебели."
+   }
+  },
+  {
+   "year": 2007,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The busiest year on record: 331 thousand people came.",
+    "pt": "O ano mais concorrido de que há registo: vieram 331 mil pessoas.",
+    "ru": "Самый многолюдный год из известных: пришла 331 тысяча человек."
+   }
+  },
+  {
+   "year": 2020,
+   "until": 2021,
+   "what": "restored",
+   "patron": "Fundação Bissaya Barreto",
+   "master": "Frederico Vital Soares, Eduardo Costa Pinto",
+   "sure": "press",
+   "src": [
+    "dn2021"
+   ],
+   "text": {
+    "en": "The park shut for seven months. Pipes and paving were renewed, plants of each country were put beside its pavilion, and every house got a code to be read with a telephone. It reopened on 28 May 2021.",
+    "pt": "O parque fechou sete meses. Renovaram-se redes e pavimentos, plantaram-se espécies de cada país junto ao seu pavilhão e cada casa ganhou um código para ler com o telefone. Reabriu a 28 de maio de 2021.",
+    "ru": "Парк закрыли на семь месяцев. Обновили трубы и мощение, у павильонов посадили растения их стран, на каждом домике появился код для телефона. Открыли снова 28 мая 2021 года."
+   }
+  },
+  {
+   "year": 2024,
+   "what": "event",
+   "patron": "Fundação Bissaya Barreto",
+   "master": "Álvaro Siza, Eduardo Souto de Moura, Rem Koolhaas, Luís Pedro Silva, João Pedro Falcão de Campos",
+   "sure": "press",
+   "src": [
+    "observador"
+   ],
+   "text": {
+    "en": "The foundation showed plans for another hectare on the south side: five buildings of our time made small, among them the Casa da Música and Siza's Portuguese pavilion, reworked by their own architects.",
+    "pt": "A fundação mostrou o projeto de mais um hectare a sul: cinco edifícios do nosso tempo em ponto pequeno, entre eles a Casa da Música e o Pavilhão de Portugal de Siza, redesenhados pelos próprios autores.",
+    "ru": "Фонд показал проект: ещё гектар на юге и пять зданий нашего времени в уменьшенном виде, среди них «Каза да Музика» и португальский павильон Сизы. Переделывают их сами авторы."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1938,
+   "to": 1959,
+   "about": true,
+   "who": {
+    "en": "The provincial council of Beira Litoral, whose president was Bissaya Barreto",
+    "pt": "Junta de Província da Beira Litoral, presidida por Bissaya Barreto",
+    "ru": "Совет провинции Бейра-Литорал; его возглавлял Бисайя Баррету"
+   },
+   "how": {
+    "en": "Built with public money as part of its chain of children's houses. From whom the land came we have not found",
+    "pt": "Construído com dinheiro público, na sua rede de casas da criança. De quem veio o terreno, não o encontrámos",
+    "ru": "Построен на общественные деньги среди других детских домов совета. У кого взяли землю, мы не нашли"
+   },
+   "sure": "scholar",
+   "src": [
+    "pinto",
+    "matos"
+   ]
+  },
+  {
+   "from": 1959,
+   "who": {
+    "en": "Fundação Bissaya Barreto",
+    "pt": "Fundação Bissaya Barreto",
+    "ru": "Фонд Бисайи Баррету"
+   },
+   "how": {
+    "en": "A private foundation made by the doctor in 1958; it took over the park the next year",
+    "pt": "Fundação privada criada pelo médico em 1958; recebeu o parque no ano seguinte",
+    "ru": "Частный фонд, созданный врачом в 1958 году; парк получил на следующий год"
+   },
+   "sure": "document",
+   "src": [
+    "sipa",
+    "dn2020"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1940,
+  "to": 1962,
+  "sure": "scholar",
+  "src": [
+   "pinto",
+   "matos"
+  ],
+  "text": {
+   "en": "The years when it was being built. A tuberculosis ward, a nursery and a play village were parts of one plan by one doctor. The architect fitted a whole country on a strip of ground 230 metres long. For the state it was also a lesson in pride: an empire that a child could walk through.",
+   "pt": "Os anos em que se foi construindo. Um sanatório, uma creche e uma aldeia de brincar faziam parte do mesmo plano, de um só médico. O arquiteto meteu um país inteiro numa faixa de 230 metros. Para o Estado era também uma lição de orgulho: um império que uma criança podia atravessar a pé.",
+   "ru": "Годы, пока его строили. Туберкулёзная больница, ясли и игрушечная деревня были частями одного замысла одного врача. Архитектор уместил целую страну на полосе длиной 230 метров. Для государства это был ещё и урок гордости: империя, которую ребёнок может обойти пешком."
+  }
+ },
+ "today": {
+  "sure": "scholar",
+  "src": [
+   "parque",
+   "horario",
+   "castelbranco"
+  ],
+  "text": {
+   "en": "Open every day but Christmas, from ten to five in winter and to seven in summer, with a ticket. It belongs to the Bissaya Barreto foundation. The children's house beside it is still a nursery. The trees are now giants above the small houses.",
+   "pt": "Aberto todos os dias menos no Natal, das dez às cinco no inverno e até às sete no verão, com bilhete. É da Fundação Bissaya Barreto. A Casa da Criança, ao lado, continua a ser creche. As árvores são hoje gigantes por cima das casinhas.",
+   "ru": "Открыт каждый день, кроме Рождества: зимой с десяти до пяти, летом до семи, вход по билету. Принадлежит фонду Бисайи Баррету. В детском доме рядом по-прежнему ясли. Деревья стали великанами среди домиков."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "nunes",
+    "costa"
+   ],
+   "text": {
+    "en": "Before the small houses there was a very large one here. The bullring of Coimbra, for ten thousand people, stood on the southern part of the ground from 1925. On 4 April 1935 it burnt to embers in half an hour.",
+    "pt": "Antes das casinhas houve aqui uma casa enorme. A praça de touros de Coimbra, para dez mil pessoas, ficava desde 1925 na parte sul do terreno. A 4 de abril de 1935 ardeu toda em meia hora.",
+    "ru": "До маленьких домиков здесь стоял очень большой дом. С 1925 года южную часть участка занимала арена для боя быков на десять тысяч человек. 4 апреля 1935 года она за полчаса сгорела дотла."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": {
+    "en": "Cassiano Branco worked for the presidential campaign of General Humberto Delgado, the rival of Salazar's man, and in 1958 the political police locked him up. Bissaya Barreto was Salazar's friend and by then no longer close to the architect. Still he is said to have done what he could to have him released.",
+    "pt": "Cassiano Branco apoiou a candidatura presidencial do general Humberto Delgado, contra o candidato de Salazar, e em 1958 a PIDE prendeu-o. Bissaya Barreto era amigo de Salazar e já estava afastado do arquiteto. Mesmo assim, terá feito o que pôde para o libertarem.",
+    "ru": "Кассиану Бранку помогал на президентских выборах генералу Умберту Делгаду, сопернику салазаровского кандидата, и в 1958 году политическая полиция его арестовала. Бисайя Баррету был другом Салазара и с архитектором уже разошёлся. И всё же, как пишут, он сделал что мог, чтобы того отпустили."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": {
+    "en": "The words first drawn for the front of the Brazil pavilion made Portugal sound like a father. Not everyone agreed. In 1951 they were changed, and the front still says that Portugal and Brazil are two sister nations.",
+    "pt": "A frase pensada primeiro para a fachada do pavilhão do Brasil punha Portugal no papel de pai. Nem todos concordaram. Em 1951 foi mudada, e a fachada diz ainda hoje que Portugal e o Brasil são duas pátrias irmãs.",
+    "ru": "В первой надписи для павильона Бразилии Португалия говорила как отец. Согласны были не все. В 1951 году слова заменили, и на фасаде до сих пор написано, что Португалия и Бразилия две страны-сестры."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "sinos"
+   ],
+   "text": {
+    "en": "The little bells of the park are made of big ones. When the tower of Santa Cruz was brought down in 1935 its nine bells broke. In 1940 the pieces were taken to be recast for the small churches here. The parish priest went to law and lost in the highest court by one vote. Then Salazar ordered nearly all of it given back; the state kept 280 kilos of bronze.",
+    "pt": "As sinetas do parque foram feitas de sinos grandes. Quando a torre de Santa Cruz foi deitada abaixo, em 1935, partiram-se os seus nove sinos. Em 1940 levaram os pedaços para fundir de novo, para as igrejinhas daqui. O pároco foi a tribunal e perdeu na última instância por um voto. Depois Salazar mandou devolver quase tudo; o Estado ficou com 280 quilos de bronze.",
+    "ru": "Маленькие колокола парка сделаны из больших. Когда в 1935 году обрушили башню Санта-Круш, её девять колоколов разбились. В 1940 году осколки увезли, чтобы отлить колокольчики для здешних церквушек. Священник прихода пошёл в суд и в последней инстанции проиграл с перевесом в один голос. Потом Салазар велел вернуть почти всё; государство оставило себе 280 килограммов бронзы."
+   }
+  }
+ ],
+ "told": {
+  "en": "In 1937 a surgeon of Coimbra, Bissaya Barreto, wanted a garden for the small children in his care. He had read the great teachers of his time and thought that a child learns best at play. He called an architect from Lisbon, Cassiano Branco, known for cinemas and modern flats, and asked him for a village. On 8 June 1940 it opened, in the year Portugal kept its eight hundredth birthday. There was a square with a small king on a horse, a chapel, and houses from every province, with doors made to the measure of a child. A month later the nursery opened beside it. Then the park grew for twenty-two years. The university tower came, no taller than a house. Pavilions came for each colony, because the country was still an empire and wanted its children to be proud of it. Last came the monuments, several melted into one. The empire ended, and the words carved on the stones were written again. The architect, who worked here for twenty-five years, was arrested in 1958 for helping the opposition. It is said that the surgeon, a friend of Salazar, tried to get him out. In 2007 the park had 331 thousand visitors. The trees grew to their full height. The houses did not.",
+  "pt": "Em 1937 um cirurgião de Coimbra, Bissaya Barreto, queria um jardim para as crianças das suas creches. Lera os grandes pedagogos e achava que uma criança aprende melhor a brincar. Chamou de Lisboa um arquiteto, Cassiano Branco, conhecido por cinemas e prédios modernos, e pediu-lhe uma aldeia. Abriu a 8 de junho de 1940, no ano em que Portugal festejava oitocentos anos. Havia uma praça com um rei pequeno a cavalo, uma capela e casas de todas as províncias, com portas à medida de uma criança. Um mês depois abriu ao lado a creche. Depois o parque cresceu durante vinte e dois anos. Veio a torre da universidade, da altura de uma casa. Vieram pavilhões para cada colónia, porque o país ainda era um império e queria que as crianças se orgulhassem dele. Por fim vieram os monumentos, vários fundidos num só. O império acabou, e as palavras gravadas nas pedras foram reescritas. O arquiteto, que aqui trabalhou vinte e cinco anos, foi preso em 1958 por ajudar a oposição. Diz-se que o cirurgião, amigo de Salazar, tentou libertá-lo. Em 2007 o parque teve 331 mil visitantes. As árvores cresceram até à sua altura. As casas não.",
+  "ru": "В 1937 году хирург из Коимбры Бисайя Баррету задумал сад для детей из своих яслей и приютов. Он читал великих педагогов и считал, что лучше всего ребёнок учится в игре. Из Лиссабона он позвал архитектора Кассиану Бранку, известного кинотеатрами и современными домами, и попросил нарисовать деревню. Она открылась 8 июня 1940 года, когда Португалия праздновала восьмисотлетие. Там была площадь с маленьким королём на коне, часовня и дома всех провинций с дверями по росту ребёнка. Через месяц рядом открылись ясли. Потом парк рос двадцать два года. Появилась университетская башня ростом с обычный дом. Появились павильоны всех колоний: страна ещё была империей и хотела, чтобы дети ею гордились. Последними построили памятники, по нескольку в одном здании. Империя кончилась, и слова на камнях переписали. Архитектора, который работал здесь двадцать пять лет, в 1958 году арестовали за помощь оппозиции. Говорят, хирург, друг Салазара, старался его вызволить. В 2007 году в парке побывала 331 тысяча человек. Деревья выросли в полный рост. А домики нет."
+ },
+ "looks": [
+  {
+   "from": 1940,
+   "sure": "scholar",
+   "src": [
+    "pinto"
+   ],
+   "text": "A strip of about 13,000 sq m, some 230 by 56 m, running north to south between two streets. South part, 1940: a village of whitewashed one- and two-storey cottages with brown Roman tiles on crazy paving, round a square and a small roundabout with a fountain; a pond with a harbour and lighthouse, an aqueduct, a farmyard. Main gate at the north, two pointed turrets and a pointed arch shaped as an open book."
+  },
+  {
+   "from": 1940,
+   "sure": "document",
+   "src": [
+    "planta"
+   ],
+   "text": "Coimbra House, measured by us off the drawing of August 1940 against the man drawn beside it: the court front about 12 m long, its tower about 7.7 m to the balustrade; a gabled porch of three arches on steps, battlements along the eaves, two steep hipped roofs."
+  },
+  {
+   "from": 1951,
+   "sure": "scholar",
+   "src": [
+    "matos"
+   ],
+   "text": "North part: pavilions of Angola, Mozambique, Guinea, Cape Verde, São Tomé, India (a door guarded by elephants), Macau, Timor, Brazil (front pillars like palm trees), a chapel of the Missions, a world map in a basin with Prince Henry beside it, palms and bananas. The thatched roofs were later remade in cement painted black."
+  }
+ ],
+ "pictures": [
+  "portugal/c1955-1975-aerial-portugal-dos-pequenitos-portugal-568.jpg",
+  "gaps1/c1940-1962-1950s-portugal-dos-pequenitos-coimbra-patio-and-garden-gaps1-649.png",
+  "gaps1/c1940-1962-1950s-portugal-dos-pequenitos-village-chapel-and-children-gaps1-646.png",
+  "gaps1/1938-cassiano-branco-portugal-dos-pequenitos-general-plan-gaps1-654.png",
+  "portugal/1943-gouveia-portugal-dos-pequenitos-portugal-926.jpg",
+  "portugal/c1940-1950-alvao-portugal-dos-pequenitos-india-pavilion-elephant-portugal-345.jpg"
+ ],
+ "open": [
+  "Whose land it was before 1938: not found. A town plan of the 1930s shows the bullring (card coliseu-de-coimbra) on the southern part of the ground; it had burnt down in 1935. The thesis of Ricardo Jerónimo Silva on the buildings of Bissaya Barreto (Coimbra 2013, https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24754) and that of Ângela Gil on the park itself (https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/44826) may tell; the repository checks for a browser and gives nothing to a machine.",
+  "The order of the later parts: SIPA and the park's own page put the monuments second and the colonies third, at the end of the 1950s; Pinto and Delgado, who worked from the architect's papers, put the colonies before 1951 and the monuments from 1951 to 1962. We follow the papers.",
+  "The museums: the newspaper of 2020 dates the museum of costume to 1997, Matos gives 8 June 2000 for the three together.",
+  "A tent called the Sundial, of 2003 by João Paulo Revez Conceição, was taken down in 2010 after winter storms (Matos); SIPA still speaks of it as there.",
+  "Whether the southern extension shown in November 2024 has been begun. In October 2025 the press expected a start in January 2026 (https://www.theportugalnews.com/news/2025-10-21/7-million-for-new-miniature-houses/905224); a search of December 2026 found no news of work on the ground. To be asked of the foundation.",
+  "Bandeirinha 1996 (Quinas vivas), the basic book on the park, is known to us only through the two articles."
+ ],
+ "sources": [
+  {
+   "id": "castelbranco",
+   "author": "Cristina Castel-Branco",
+   "title": "Os jardins de Coimbra. Um colar verde dentro da cidade, Monumentos 25 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2006,
+   "page": "pp. 180-181",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171957/https://acercadecoimbra.blogs.sapo.pt/coimbra-portugal-dos-pequenitos-120937",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-portugal-dos-pequenitos-120937.html"
+  },
+  {
+   "id": "pinto",
+   "author": "Paulo Tormenta Pinto; João Paulo Delgado",
+   "title": "Portugal dos Pequenitos as an urban laboratory for rehearsing national identity, Nations and Nationalism 25 (4)",
+   "year": 2019,
+   "page": "PDF pp. 3-20",
+   "url": "https://repositorio.iscte-iul.pt/bitstream/10071/25568/1/article_67301.pdf",
+   "read": "pages",
+   "file": "library/iscte-2019-pequenitos/pinto-2019-portugal-dos-pequenitos-as-an-urban-laboratory-for-rehearsing-iscte-2019-pequenitos.pdf"
+  },
+  {
+   "id": "matos",
+   "author": "Patrícia Ferraz de Matos",
+   "title": "A História e os Mitos: manifestações da ideologia colonial na construção do Portugal dos Pequenitos em Coimbra (7.º Congresso Ibérico de Estudos Africanos)",
+   "year": 2010,
+   "page": "pp. 2-18",
+   "url": "https://repositorio.iscte-iul.pt/bitstream/10071/2194/1/CIEA7_1_MATOS%2c%20A%20Hist%c3%b3ria%20e%20os%20Mitos.pdf",
+   "read": "pages",
+   "file": "library/matos-2010-pequenitos/matos-2010-historia-e-os-mitos-manifestacoes-da-ideologia-colonial-matos-2010-pequenitos.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Portugal dos Pequenitos, IPA.00027217",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=27217",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-bbc907/original.html"
+  },
+  {
+   "id": "parque",
+   "author": "Fundação Bissaya Barreto",
+   "title": "Portugal dos Pequenitos: História; Horário",
+   "year": 2026,
+   "url": "https://www.portugaldospequenitos.pt/historia/",
+   "read": "whole",
+   "file": "library/web/portugaldospequenitos-pt-historia-c633e7/original.html"
+  },
+  {
+   "id": "horario",
+   "author": "Fundação Bissaya Barreto",
+   "title": "Portugal dos Pequenitos: Horário (opening hours)",
+   "year": 2026,
+   "url": "https://www.portugaldospequenitos.pt/horario/",
+   "read": "whole",
+   "file": "library/web/portugaldospequenitos-pt-horario-f05e66/original.html"
+  },
+  {
+   "id": "dn2020",
+   "author": "Diário de Notícias",
+   "title": "Portugal dos Pequenitos comemora 80 anos com entradas grátis",
+   "year": 2020,
+   "url": "https://www.dn.pt/arquivo/diario-de-noticias/portugal-dos-pequenitos-comemora-80-anos-com-entradas-gratis-12290936.html",
+   "read": "whole",
+   "file": "library/web/dn-pt-arquivo-diario-de-noticias-portugal-dos-pequenitos-comemora-80-a-129839/original.html"
+  },
+  {
+   "id": "dn2021",
+   "author": "Diário de Notícias",
+   "title": "Portugal dos Pequenitos reabre mais tecnológico e educativo",
+   "year": 2021,
+   "url": "https://www.dn.pt/sociedade/portugal-dos-pequenitos-reabre-mais-tecnologico-e-educativo-13777277.html",
+   "read": "whole",
+   "file": "library/web/dn-pt-sociedade-portugal-dos-pequenitos-reabre-mais-tecnologico-e-educ-f433df/original.html"
+  },
+  {
+   "id": "observador",
+   "author": "Lusa / Observador",
+   "title": "Souto Moura, Siza Vieira e Koolhaas na expansão do Portugal do Pequenitos em Coimbra",
+   "year": 2024,
+   "url": "https://observador.pt/2024/11/26/souto-moura-siza-vieira-e-koolhaas-na-expansao-do-portugal-do-pequenitos-em-coimbra/",
+   "read": "whole",
+   "file": "library/web/observador-pt-2024-11-26-souto-moura-siza-vieira-e-koolhaas-na-expansa-d5d1d9/original.html"
+  },
+  {
+   "id": "sinos",
+   "author": "Manuel da Silva Alexandre",
+   "title": "Os Sinos da Torre do Mosteiro de Santa Cruz, Campeão das Províncias",
+   "year": 2020,
+   "url": "https://www.campeaoprovincias.pt/2020/09/25/os-sinos-da-torre-do-mosteiro-de-santa-cruz/",
+   "read": "whole",
+   "file": "library/web/campeaoprovincias-pt-2020-09-25-os-sinos-da-torre-do-mosteiro-de-santa-f1051e/original.html"
+  },
+  {
+   "id": "planta",
+   "author": "Cassiano Branco (Arquivo Municipal de Lisboa)",
+   "title": "Planta geral da Aldeia do Ninho dos Pequenitos de Santa Clara, 1938; Síntese de Coimbra, alçado do pátio, August 1940 (drawings)",
+   "year": 1938,
+   "page": "the two drawings",
+   "read": "whole",
+   "file": "images/gaps1/1940-cassiano-branco-synthesis-of-coimbra-front-gaps1-655.jpg"
+  },
+  {
+   "id": "nunes",
+   "author": "M. Nunes",
+   "title": "Associação Humanitária dos Bombeiros Voluntários de Coimbra (1889-1998) (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1998,
+   "page": "pp. 44-87",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171849/https://acercadecoimbra.blogs.sapo.pt/coimbra-os-grandes-incendios-ocorridos-50158",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-os-grandes-incendios-ocorridos-50158.html"
+  },
+  {
+   "id": "costa",
+   "author": "Rodrigues Costa",
+   "title": "Coimbra: Queima das Fitas de 1931, comments of 5 May 2018 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2018,
+   "url": "https://arquivo.pt/noFrame/replay/20260614172019/https://acercadecoimbra.blogs.sapo.pt/coimbra-queima-das-fitas-de-1931-130750",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-queima-das-fitas-de-1931-130750.html"
+  }
+ ]
+}

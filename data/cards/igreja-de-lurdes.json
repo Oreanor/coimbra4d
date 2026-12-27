@@ -1,0 +1,221 @@
+{
+ "id": "igreja-de-lurdes",
+ "kind": "church",
+ "name": {
+  "en": "Church of Our Lady of Lourdes, Montes Claros",
+  "pt": "Igreja de Nossa Senhora de Lurdes, Montes Claros",
+  "ru": "Церковь Лурдской Богоматери в Монтеш-Кларуш"
+ },
+ "at": [
+  -8.418832,
+  40.212035
+ ],
+ "atSure": "sure",
+ "of": [
+  "igreja-de-lurdes"
+ ],
+ "stands": "whole",
+ "from": 1965,
+ "short": {
+  "en": "A church of white walls, brick and wood round an open yard that looks across the valley to the university. It took nineteen years and four priests from the first order to the blessing. It is the third house of prayer on this slope.",
+  "pt": "Uma igreja de paredes brancas, tijolo e madeira à volta de um adro aberto, virado para a Universidade do outro lado do vale. Entre a encomenda e a sagração passaram dezanove anos e quatro párocos. É a terceira casa de oração nesta encosta.",
+  "ru": "Церковь из белых стен, кирпича и дерева вокруг открытого двора, который смотрит через долину на университет. От заказа до освящения прошло девятнадцать лет и сменилось четыре священника. Это третий молитвенный дом на этом склоне."
+ },
+ "life": [
+  {
+   "year": 1965,
+   "about": true,
+   "what": "built",
+   "patron": "Congregação de padres italianos",
+   "sure": "scholar",
+   "src": [
+    "monteiro",
+    "ramos95"
+   ],
+   "text": {
+    "en": "The chapel of the workers' quarter had been the first, opened in 1901 at Queen Amélia's cost. Italian fathers, who had charge of the parish in those years, now built a church: one plain long hall. It dates from the 1960s or 1970s. The font of the new church comes from it.",
+    "pt": "A primeira fora a capela do bairro operário, aberta em 1901 a expensas da rainha D. Amélia. Uns padres italianos, que tinham então a paróquia, fizeram agora uma igreja: uma só sala comprida e simples. É dos anos 60 ou 70. A pia batismal da igreja nova veio de lá.",
+    "ru": "Первой была часовня рабочего посёлка, открытая в 1901 году на деньги королевы Амелии. Теперь итальянские священники, которым тогда был поручен приход, построили церковь: один простой длинный зал. Это 1960-е или 1970-е годы. Купель новой церкви взята оттуда."
+   }
+  },
+  {
+   "year": 1992,
+   "what": "event",
+   "patron": "Padre Jaime Cunha",
+   "master": "Flavio Barbini, Maria João Silva",
+   "sure": "scholar",
+   "src": [
+    "monteiro"
+   ],
+   "text": {
+    "en": "Father Jaime Cunha ordered a new church from the architects Flavio Barbini and Maria João Silva: 250 seats that could become 500, a parish centre, rooms for teaching, a bar, a house for the priest. He asked that it should also tie together the streets around. He did not see the work begin, and he had died by 2013.",
+    "pt": "O padre Jaime Cunha encomendou uma igreja nova aos arquitetos Flavio Barbini e Maria João Silva: 250 lugares que pudessem chegar a 500, centro paroquial, salas de catequese, bar, casa do pároco. Pediu ainda que ligasse as ruas à volta. Não chegou a ver o começo da obra, e em 2013 já tinha morrido.",
+    "ru": "Священник Жайме Кунья заказал новую церковь архитекторам Флавио Барбини и Марии Жуан Силва: 250 мест с возможностью вместить 500, приходской центр, классы, бар, дом священника. Он просил, чтобы здание связало окрестные улицы. Начала стройки он не увидел, а к 2013 году его уже не было в живых."
+   }
+  },
+  {
+   "year": 2003,
+   "until": 2011,
+   "what": "built",
+   "master": "Flavio Barbini, Maria João Silva",
+   "sure": "scholar",
+   "src": [
+    "monteiro"
+   ],
+   "text": {
+    "en": "Building began under Father José Moço. Under Father Luís Ribeiro it stood still for want of money. Committees of parishioners, among them engineers and architects, changed the plans as they went, and the parish and its architects parted. The yard with its paving and its tubs is the committee's work.",
+    "pt": "A obra começou com o padre José Moço. Com o padre Luís Ribeiro esteve parada por falta de dinheiro. Comissões de paroquianos, com engenheiros e arquitetos entre eles, foram alterando os planos, e a paróquia e os arquitetos separaram-se. O adro, com o seu chão e os seus vasos, é já da comissão.",
+    "ru": "Стройка началась при священнике Жозе Мосу. При Луише Рибейру она стояла: не было денег. Комитеты прихожан, среди них инженеры и архитекторы, меняли планы на ходу, и приход разошёлся со своими архитекторами. Двор с его мощением и кадками придумал уже комитет."
+   }
+  },
+  {
+   "year": 2011,
+   "what": "event",
+   "patron": "Paróquia de Nossa Senhora de Lurdes",
+   "master": "Eduarda Gouveia e Melo (presbitério)",
+   "sure": "document",
+   "src": [
+    "monteiro"
+   ],
+   "text": {
+    "en": "On 20 October the church was consecrated, under Father Carlos Delgado. The altar, the reading desk and the seats were drawn by a member of the last committee, the architect Eduarda Gouveia e Melo.",
+    "pt": "A 20 de outubro a igreja foi sagrada, sendo pároco o padre Carlos Delgado. O altar, o ambão e as cadeiras foram desenhados por um membro da última comissão, a arquiteta Eduarda Gouveia e Melo.",
+    "ru": "20 октября церковь освятили; настоятелем был Карлуш Делгаду. Алтарь, пюпитр для чтения и сиденья нарисовала архитектор Эдуарда Говейя и Мелу из последнего комитета."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1965,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "monteiro"
+   ],
+   "who": {
+    "en": "The parish of Our Lady of Lourdes",
+    "pt": "Paróquia de Nossa Senhora de Lurdes",
+    "ru": "Приход Лурдской Богоматери"
+   },
+   "how": {
+    "en": "Built and paid for by the parish on the ground of the old quarter; how the land came to it is not told",
+    "pt": "Feita e paga pela paróquia no chão do antigo bairro; como o terreno passou para ela, não se diz",
+    "ru": "Построил и оплатил приход на земле бывшего посёлка; как земля досталась ему, не сказано"
+   }
+  }
+ ],
+ "best": {
+  "from": 2011,
+  "to": 2026,
+  "about": true,
+  "sure": "scholar",
+  "src": [
+   "monteiro",
+   "ramos"
+  ],
+  "text": {
+   "en": "Since 2011 it is used as it was meant to be: mass, lessons, meetings, a bar, and the yard with its olive trees in tubs that are also benches. The hall of the Italian fathers beside it is home to the scouts and serves for much else. Things from before were brought in: the font, and an old altarpiece which the Bobone family is said to have given. The parish also has a Way of the Cross cut in wood by the priest and artist Augusto Nunes Pereira.",
+   "pt": "Desde 2011 serve para o que foi pensada: missa, catequese, reuniões, um bar, e o adro com oliveiras em vasos que são também bancos. A sala dos padres italianos, ao lado, é a casa dos escuteiros e serve para muito mais. Trouxeram-se coisas de antes: a pia batismal e um retábulo antigo, que se diz oferecido pela família Bobone. A paróquia tem também uma via-sacra gravada em madeira pelo padre e artista Augusto Nunes Pereira.",
+   "ru": "С 2011 года она работает так, как задумана: месса, занятия, собрания, бар и двор с оливами в кадках, которые служат и скамьями. Зал итальянских священников рядом отдан скаутам и служит для многого другого. Сюда перенесли прежние вещи: купель и старинный алтарь, подаренный, как говорят, семьёй Бобоне. Есть в приходе и крестный путь, вырезанный по дереву священником и художником Аугушту Нунешем Перейрой."
+  }
+ },
+ "today": {
+  "year": 2013,
+  "sure": "scholar",
+  "src": [
+   "monteiro"
+  ],
+  "text": {
+   "en": "A parish church in use, on the Rua Trindade Coelho at Montes Claros. A cross stands at the way into the yard. The yard is open and gives a view of the university and the botanic garden. In 2013 the priest complained that the plaster and the wood were ageing fast. For the hours of mass ask the parish; we did not find them written.",
+   "pt": "É igreja paroquial, em uso, na Rua Trindade Coelho, em Montes Claros. À entrada do adro há uma cruz. O adro é aberto e dá vista para a Universidade e o Jardim Botânico. Em 2013 o pároco queixava-se de que o reboco e as madeiras envelheciam depressa. As horas das missas pergunte-as à paróquia; não as encontrámos escritas.",
+   "ru": "Действующая приходская церковь на улице Триндади Куэлью в Монтеш-Кларуш. У входа во двор стоит крест. Двор открыт, из него видны университет и ботанический сад. В 2013 году священник жаловался, что штукатурка и дерево быстро стареют. О часах месс спросите в приходе: записанными мы их не нашли."
+  }
+ },
+ "told": {
+  "en": "Three churches have stood on this slope in little more than a hundred years. The first was a chapel with a palm tree, in the middle of a row of workmen's houses. The houses went, the chapel went. Then came Italian fathers and built a church like a plain long hall. It is still here, beside the new one, and the scouts meet in it. In 1992 the parish priest ordered something larger. The architects drew three wings round a yard and turned the open side to the south, so that from the yard you see the university across the valley. Then the waiting began. Committees met. Plans changed. Money ran out, and the work stood still. The priest who ordered it was followed by three others before the church was consecrated, on the twentieth of October 2011. Go through the passage under the classrooms into the yard. The olive trees grow in tubs made wide enough to sit on.",
+  "pt": "Em pouco mais de cem anos houve nesta encosta três igrejas. A primeira era uma capela com uma palmeira, a meio de uma fila de casas de operários. Foram-se as casas, foi-se a capela. Depois vieram uns padres italianos e fizeram uma igreja como uma sala comprida e simples. Ainda cá está, ao lado da nova, e é lá que se juntam os escuteiros. Em 1992 o pároco encomendou uma coisa maior. Os arquitetos desenharam três alas à volta de um adro e viraram o lado aberto a sul, para que dali se veja a Universidade do outro lado do vale. Depois começou a espera. Reuniram-se comissões. Mudaram-se planos. Acabou-se o dinheiro, e a obra parou. Ao padre que a encomendou seguiram-se outros três antes de a igreja ser sagrada, a vinte de outubro de 2011. Entre pela passagem debaixo das salas de catequese até ao adro. As oliveiras crescem em vasos largos, feitos para a gente se sentar.",
+  "ru": "За сто с небольшим лет на этом склоне было три церкви. Первая, часовня с пальмой, стояла посреди ряда рабочих домов. Не стало домов, не стало и часовни. Потом пришли итальянские священники и построили церковь, похожую на простой длинный зал. Он и сейчас здесь, рядом с новой церковью, в нём собираются скауты. В 1992 году священник заказал здание побольше. Архитекторы нарисовали три крыла вокруг двора, а открытую сторону повернули на юг, чтобы со двора был виден университет через долину. Потом началось ожидание. Собирались комитеты. Менялись планы. Кончились деньги, и стройка встала. После заказавшего её священника сменилось ещё трое, прежде чем 20 октября 2011 года церковь освятили. Пройдите под классами во двор. Оливы растут там в широких кадках, на которых можно сидеть."
+ },
+ "looks": [
+  {
+   "from": 2011,
+   "sure": "scholar",
+   "src": [
+    "monteiro",
+    "laser"
+   ],
+   "text": "Three wings under one flat roof, 58.2 by 40.2 m, set like a U round a yard open to the south; the street is on the north. The roof's edge stands 8.65 m over the yard, the tower 24.6 m. White plastered concrete, bare red brick on the east, the south and the west, and tall sheets of golden plywood that are the doors. To the street a porch 4 m deep runs the whole length under the roof's edge, with one round white column at the east corner; five openings lead under the classrooms into the yard. On the west part of this front a low wall is drawn as blocks, with a dark cross by the way in (the architects' drawing has it at the far end; the photograph of 2013 shows it here). The yard, 20 by 24 m: small white stones with a belt of eighteen crosses in lozenges, drawn in dark stones, and four white tubs with olive trees, each grown together with a seat. The church turns to it a porch 5 m deep with three beams and doors 15.6 m long. The tower, 2.6 by 5.4 m, has a foot of bare concrete, an opening right through under its top and an arm to the south that makes a cross of it. The priest's house, of three floors, ends the east wing. On the west the brick frames a deep opening with the white wall behind the altar and a strip of glass over it; below, a dark canopy over the way to the chapels for the dead, and a terrace with the old image of Our Lady under a small tiled roof. A ramp in two flights goes down from the yard between high walls. The older hall of the 1960s-70s, one plain long box, stands beside it."
+  },
+  {
+   "from": 2011,
+   "sure": "scholar",
+   "src": [
+    "monteiro"
+   ],
+   "text": "Inside: one rectangular room with a U-shaped gallery above, light falling on the altar from a hidden opening in the roof, three steps up. To the right the font, to the left the chapel of the Sacrament with the old gilded altarpiece, each with a sheet of glass from floor to roof."
+  }
+ ],
+ "open": [
+  "Which Italian congregation it was, and the exact years of the first church, are not said in the thesis. J. B. Carvalho's article on the workers' quarter in Arquivo Coimbrão XVIII (1963), on paper only, or the parish archive would tell.",
+  "The altarpiece: the parish book has it as 17th-century and a gift of the Bobone family; nothing more is known of it.",
+  "In 1964 the stones of the Renaissance chapel called do Tesoureiro were brought to Montes Claros to be built into a church planned here. The plan failed and the chapel went to the museum (see its own card).",
+  "The Way of the Cross is named by A. J. Ramos in a text of the 1990s, before the present church; that it hangs in the new building we take from a photograph listed in the thesis.",
+  "The image outside: the main text of the thesis calls it Our Lady and the one from the chapel, the talk with the priest calls it the Immaculate Heart of Mary.",
+  "The photographs are of 2011-2013 (in the thesis, for looking only). None newer is in the project; three patches of plaster had then fallen from the edge of the roof to the street, and they are not in the model.",
+  "The front under the yard, to the south, is known from the plan only: bays of glass between piers, behind a walk."
+ ],
+ "sources": [
+  {
+   "id": "monteiro",
+   "author": "João Monteiro",
+   "title": "Arquitetura religiosa contemporânea em Portugal (dissertação, Universidade de Coimbra; partly after a talk with the parish priest, 19 April 2013)",
+   "year": 2013,
+   "page": "59-69, 71; conversation with the parish priest, 19 April 2013, pp. 123-131",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24412",
+   "read": "pages",
+   "file": "library/monteiro-igrejas/monteiro-2013-arquitetura-religiosa-contemporanea-em-portugal-dissertacao-monteiro-igrejas.pdf"
+  },
+  {
+   "id": "ramos",
+   "author": "António de Jesus Ramos",
+   "title": "Alguns traços para o perfil de Monsenhor Nunes Pereira, in Monsenhor Nunes Pereira. O percurso de uma vida (printed in the blog A' Cerca de Coimbra)",
+   "year": 2001,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171646/https://acercadecoimbra.blogs.sapo.pt/coimbra-monsenhor-nunes-pereira-5-258307",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-monsenhor-nunes-pereira-5-258307.html"
+  },
+  {
+   "id": "ramos95",
+   "author": "A. J. Ramos",
+   "title": "O Bispo de Coimbra D. Manuel Correia de Bastos Pina (printed in the blog A' Cerca de Coimbra)",
+   "year": 1995,
+   "page": "183-184",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171332/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-o-primeiro-bairro-operario-do-4315",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-e-o-primeiro-bairro-operario-do-4315.html"
+  },
+  {
+   "id": "laser",
+   "author": "Direção-Geral do Território",
+   "title": "LiDAR Portugal continental 2024, CC BY 4.0",
+   "year": 2024,
+   "page": "roofs and ground of the church and round it, on a grid of one metre",
+   "url": "https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/",
+   "read": "pages",
+   "closed": "the point cloud is too large to keep here; its grids are made anew by docs/coimbra-timeline/data-in/lidar_grid.py"
+  }
+ ],
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "monteiro"
+   ],
+   "text": {
+    "en": "The parish has two images of the Virgin. One stands outside. People say a man of the workers' quarter made it by hand. The Italian fathers ordered another, finer one to replace it, but nobody took to it: it had not been made by one of their own. That one now stands in the passage to the parish rooms.",
+    "pt": "A paróquia tem duas imagens da Virgem. Uma está cá fora. Diz-se que a fez à mão um homem do bairro operário. Os padres italianos encomendaram outra, de melhor qualidade, para a substituir, mas ninguém se afeiçoou a ela: não a fizera gente da casa. Essa está hoje no corredor das salas paroquiais.",
+    "ru": "У прихода две статуи Девы. Одна стоит на улице. Говорят, её своими руками сделал житель рабочего посёлка. Итальянские священники заказали другую, лучше сделанную, ей на замену, но она не полюбилась: её сделал чужой. Теперь она стоит в коридоре у приходских комнат."
+   }
+  }
+ ]
+}

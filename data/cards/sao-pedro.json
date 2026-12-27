@@ -1,0 +1,567 @@
+{
+ "id": "sao-pedro",
+ "kind": "church",
+ "name": {
+  "en": "Church of São Pedro",
+  "pt": "Igreja de São Pedro",
+  "ru": "Церковь Сан-Педру"
+ },
+ "also": [
+  "São Pedro da Almedina",
+  "Colegiada de São Pedro",
+  "Cantina escolar de São Pedro"
+ ],
+ "at": [
+  -8.4245,
+  40.2072
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 980,
+ "to": 1945,
+ "short": {
+  "en": "A small parish church of the upper town, older than Portugal. Under its plain 18th-century coat were stones of the 1100s and earlier. In 1944 the state let a wrecker have it, to make room for the University City.",
+  "pt": "Pequena igreja paroquial da Alta, mais velha do que Portugal. Debaixo da capa simples do século XVIII havia pedras do século XII e mais antigas. Em 1944 o Estado entregou-a a um demolidor, para dar lugar à Cidade Universitária.",
+  "ru": "Маленькая приходская церковь верхнего города, старше самой Португалии. Под простой оболочкой XVIII века прятались камни XII века и ещё более ранние. В 1944 году государство отдало её на слом ради Университетского города."
+ },
+ "life": [
+  {
+   "year": 980,
+   "what": "founded",
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "david",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "A certain Cresconius gave the abbot of Lorvão land by São Pedro. So the church stood before Almansor took the town in 987, and it was Lorvão's. When it was pulled down, stones carved in the Visigothic manner came out of its walls.",
+    "pt": "Um certo Crescónio deu ao abade de Lorvão terras junto de São Pedro. A igreja existia pois antes de Almançor tomar a cidade, em 987, e era de Lorvão. Quando a demoliram, saíram das paredes pedras lavradas à maneira visigótica.",
+    "ru": "Некий Крешконий подарил аббату Лорвана землю возле Сан-Педру. Значит, церковь стояла ещё до того, как аль-Мансур взял город в 987 году, и принадлежала Лорвану. При сносе из её стен вынули камни, резанные на вестготский лад."
+   }
+  },
+  {
+   "year": 1087,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "david",
+    "alarcao21"
+   ],
+   "text": {
+    "en": "Diogo Fredariz left his goods to the monastery of São Pedro in the town. In 1091, 1093 and 1096 two women gave it vineyards and a house in the churchyard. One prior then ruled both Lorvão and São Pedro.",
+    "pt": "Diogo Fredariz deixou os seus bens ao mosteiro de São Pedro, na cidade. Em 1091, 1093 e 1096 duas mulheres deram-lhe vinhas e uma casa no adro. Um só prior governava então Lorvão e São Pedro.",
+    "ru": "Диогу Фредариш завещал своё имущество монастырю Сан-Педру в городе. В 1091, 1093 и 1096 годах две женщины подарили ему виноградники и дом в церковном дворе. Лорваном и Сан-Педру тогда управлял один приор."
+   }
+  },
+  {
+   "year": 1101,
+   "until": 1133,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "In the first third of the century the church was built anew in the Romanesque manner of the counts' time, older and stranger than that of the cathedral. Double arches on carved pillars stood in the side walls of the chancel.",
+    "pt": "No primeiro terço do século a igreja foi refeita no românico do tempo dos condes, mais antigo e mais estranho do que o da Sé Velha. Nas paredes laterais da capela-mor havia arcos duplos sobre pilares lavrados.",
+    "ru": "В первой трети века церковь построили заново в романском духе времён графов, более раннем и причудливом, чем у Старого собора. В боковых стенах алтарной части стояли двойные арки на резных столбах."
+   }
+  },
+  {
+   "year": 1109,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "david"
+   ],
+   "text": {
+    "en": "On 29 July Count Henry gave the monastery of Lorvão, with all that it had, to the cathedral. São Pedro went with it.",
+    "pt": "A 29 de julho o conde D. Henrique deu à Sé o mosteiro de Lorvão com tudo o que tinha. São Pedro foi com ele.",
+    "ru": "29 июля граф Энрике отдал собору монастырь Лорван со всем его имуществом. Вместе с ним отошла и Сан-Педру."
+   }
+  },
+  {
+   "year": 1127,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "A knight named Magnus, killed by a dreadful wound, was buried in the porch. The stone is lost; a writer of the 1600s copied it.",
+    "pt": "Um cavaleiro de nome Magno, morto de uma ferida terrível, foi sepultado no alpendre. A pedra perdeu-se; copiou-a um autor do século XVII.",
+    "ru": "В притворе похоронили рыцаря по имени Магнус, умершего от страшной раны. Камень пропал, надпись списал автор XVII века."
+   }
+  },
+  {
+   "year": 1500,
+   "until": 1521,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "It was altered under King Manuel. In the north apse there was a fresco of that time: angels with candles, and beside them what was left of a Virgin.",
+    "pt": "Foi alterada no tempo de D. Manuel. No absidíolo norte havia um fresco dessa época: anjos com círios e o resto de uma imagem da Virgem.",
+    "ru": "При короле Мануэле её переделали. В северной апсиде была фреска тех лет: ангелы со свечами и остатки фигуры Девы Марии."
+   }
+  },
+  {
+   "year": 1537,
+   "what": "event",
+   "patron": "D. João III",
+   "sure": "document",
+   "src": [
+    "alarcao22"
+   ],
+   "text": {
+    "en": "The University had just come back from Lisbon. On 24 September King John III wrote that he meant to build its schools beside this church. By 1540 he had dropped the plan.",
+    "pt": "A Universidade acabara de voltar de Lisboa. A 24 de setembro D. João III escreveu que tencionava fazer o edifício dela junto desta igreja. Em 1540 já tinha abandonado a ideia.",
+    "ru": "Университет только что вернулся из Лиссабона. 24 сентября король Жуан III написал, что хочет построить здание для него возле этой церкви. К 1540 году он от замысла отказался."
+   }
+  },
+  {
+   "year": 1559,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "figueiredo",
+    "eve"
+   ],
+   "text": {
+    "en": "Fernão Lopes de Castanheda was buried in the church. He had lived about ten years in India and wrote the first history of its discovery by the Portuguese to be printed. He ended as keeper of the University's papers and books. His stone gave 23 March.",
+    "pt": "Aqui foi sepultado Fernão Lopes de Castanheda. Vivera uns dez anos na Índia e escreveu a primeira história impressa do seu descobrimento pelos portugueses. Acabou guarda do cartório e da livraria da Universidade. A campa dizia 23 de março.",
+    "ru": "В церкви похоронили Фернана Лопеша де Каштаньеду. Он прожил в Индии около десяти лет и написал первую напечатанную историю её открытия португальцами. Под конец он хранил бумаги и книги университета. На плите стояло 23 марта."
+   }
+  },
+  {
+   "year": 1780,
+   "until": 1810,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "A great repair gave the church its last face: a Doric door, a balcony window with a broken pediment and the papal arms, and the stumps of two towers. Much of the old walls stayed inside, under tiles and plaster.",
+    "pt": "Uma grande reforma deu-lhe a última cara: porta dórica, janela de sacada com frontão interrompido e as armas do papa, e o arranque de duas torres. Boa parte das paredes velhas ficou lá dentro, sob azulejo e reboco.",
+    "ru": "Большая перестройка дала церкви последний облик: дорический портал, балконное окно с разорванным фронтоном и папским гербом, основания двух башен. Внутри, под изразцами и штукатуркой, осталась немалая часть старых стен."
+   }
+  },
+  {
+   "year": 1854,
+   "until": 1855,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "It stopped being a parish church when the town's parishes were redrawn. Its slow neglect began.",
+    "pt": "Deixou de ser sede de paróquia quando se refez o mapa das freguesias. Começou o abandono.",
+    "ru": "Границы приходов перекроили, и церковь перестала быть приходской. Началось её запустение."
+   }
+  },
+  {
+   "year": 1905,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "cpf"
+   ],
+   "text": {
+    "en": "The students held a mock funeral of their degrees on the open ground before the church. Two photographs show the crowd, the floats and people watching from the balcony of the church.",
+    "pt": "Os estudantes fizeram o Enterro do Grau no terreiro em frente da igreja. Duas fotografias mostram a multidão, os carros e gente a ver da varanda da igreja.",
+    "ru": "На пустыре перед церковью студенты устроили шуточные похороны учёной степени. На двух фотографиях видны толпа, повозки и люди на балконе церкви."
+   }
+  },
+  {
+   "year": 1910,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "After the Republic it was no longer a place of worship. It served as a school canteen. By 1935 it had been lent to the University for its choir to practise in, and in 1944 one side chapel was a stable.",
+    "pt": "Depois da República deixou de ser lugar de culto. Serviu de cantina escolar. Em 1935 já estava cedida à Universidade para os ensaios do orfeão, e em 1944 uma das capelas laterais era cavalariça.",
+    "ru": "После провозглашения республики службы прекратились. Здесь была школьная столовая. К 1935 году церковь отдали университету для репетиций хора, а в 1944 году одна из боковых капелл служила конюшней."
+   }
+  },
+  {
+   "year": 1940,
+   "about": true,
+   "what": "fell",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "By this year the roofs of the aisles had fallen in.",
+    "pt": "Por esta altura já tinham ruído os telhados das naves.",
+    "ru": "К этому году кровли нефов уже обвалились."
+   }
+  },
+  {
+   "year": 1942,
+   "what": "dug-up",
+   "sure": "press",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "In February workmen took the tiles off the chancel walls. Behind them stood an arcade on small carved pillars, some nine hundred years old, said the newspaper. One such pillar had been seen already in 1920.",
+    "pt": "Em fevereiro tiraram-se os azulejos das paredes da capela-mor. Atrás deles estava uma arcada sobre pilares lavrados, com uns nove séculos, dizia o jornal. Um desses pilares já se vira em 1920.",
+    "ru": "В феврале со стен алтарной части снимали изразцы. За ними оказалась аркада на резных столбиках, которой, по словам газеты, было около девяти веков. Один такой столбик видели ещё в 1920 году."
+   }
+  },
+  {
+   "year": 1943,
+   "until": 1945,
+   "what": "pulled-down",
+   "patron": "CAPOCUC (Comissão da Cidade Universitária)",
+   "master": "Acácio Costa Pereira, empreiteiro",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The clearing of the hill for the University City reached the church. Work began in the summer, stopped in September and started again on 11 November 1944. The wrecker paid 4,105 escudos and could keep whatever came out. The arches of the aisles were sold to the Santa Isabel school for its chapel.",
+    "pt": "As demolições para a Cidade Universitária chegaram à igreja. Começaram no verão, pararam em setembro e recomeçaram a 11 de novembro de 1944. O empreiteiro pagou 4105 escudos e ficava com tudo o que saísse. As arcadas das naves foram para a capela do Colégio de Santa Isabel.",
+    "ru": "Расчистка холма под Университетский город дошла до церкви. Работы начали летом, в сентябре остановили и возобновили 11 ноября 1944 года. Подрядчик заплатил 4105 эскудо и мог забрать всё, что найдёт. Аркады нефов купила для своей капеллы школа Санта-Изабел."
+   }
+  },
+  {
+   "year": 1952,
+   "what": "dug-up",
+   "sure": "press",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "Diggers on the site struck a Romanesque stone coffin full of bones, and more frescoes. The coffin went to the museum. Where the frescoes went is not known.",
+    "pt": "As escavações no local deram com um túmulo românico cheio de ossos e com mais frescos. O túmulo foi para o museu. Não se sabe que destino tiveram os frescos.",
+    "ru": "При земляных работах на этом месте нашли романский каменный гроб с костями и новые фрески. Гроб отправили в музей. Куда делись фрески, неизвестно."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 980,
+   "to": 1109,
+   "about": true,
+   "who": {
+    "en": "The monastery of Lorvão",
+    "pt": "O mosteiro de Lorvão",
+    "ru": "Монастырь Лорван"
+   },
+   "how": {
+    "en": "It was Lorvão's by 980; how it became so is not known. A legend has King Ferdinand give it in the 11th century.",
+    "pt": "Já era de Lorvão em 980; não se sabe como. Uma lenda diz que a deu o rei Fernando no século XI.",
+    "ru": "К 980 году уже принадлежала Лорвану, как она ему досталась, неизвестно. По легенде, её подарил в XI веке король Фердинанд."
+   },
+   "sure": "scholar",
+   "src": [
+    "david",
+    "figueiredo"
+   ]
+  },
+  {
+   "from": 1109,
+   "to": 1854,
+   "about": true,
+   "who": {
+    "en": "The cathedral; later a parish with its college of priests",
+    "pt": "A Sé; depois paróquia com a sua colegiada",
+    "ru": "Собор; потом приход со своей коллегией священников"
+   },
+   "how": {
+    "en": "Given with Lorvão by Count Henry on 29 July 1109.",
+    "pt": "Dada com Lorvão pelo conde D. Henrique a 29 de julho de 1109.",
+    "ru": "Отдана вместе с Лорваном графом Энрике 29 июля 1109 года."
+   },
+   "sure": "scholar",
+   "src": [
+    "david",
+    "rosmaninho"
+   ]
+  },
+  {
+   "from": 1910,
+   "to": 1940,
+   "about": true,
+   "who": {
+    "en": "The state, with a school canteen and then the University as users",
+    "pt": "O Estado; usaram-na uma cantina escolar e depois a Universidade",
+    "ru": "Государство; пользовались школьная столовая, потом университет"
+   },
+   "how": {
+    "en": "Taken from worship after 1910. The University's works commission of 1934-1936 lists it among the buildings of the state.",
+    "pt": "Retirada do culto depois de 1910. A comissão de obras da Universidade (1934-1936) conta-a entre os edifícios do Estado.",
+    "ru": "После 1910 года изъята из церковного пользования. Комиссия по стройкам университета (1934–1936) числит её среди государственных зданий."
+   },
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ]
+  },
+  {
+   "from": 1940,
+   "to": 1944,
+   "about": true,
+   "who": {
+    "en": "The church fabric board of Sé Nova",
+    "pt": "A comissão fabriqueira da Sé Nova",
+    "ru": "Церковный совет прихода Се-Нова"
+   },
+   "how": {
+    "en": "It was paid as the owner in 1944. How the church came back to it was not found.",
+    "pt": "Foi indemnizada como proprietária em 1944. Não se achou como a igreja voltou às suas mãos.",
+    "ru": "В 1944 году получил выплату как владелец. Как церковь к нему вернулась, выяснить не удалось."
+   },
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ]
+  },
+  {
+   "from": 1944,
+   "to": 1945,
+   "who": {
+    "en": "The University City commission",
+    "pt": "A Comissão da Cidade Universitária",
+    "ru": "Комиссия по строительству Университетского города"
+   },
+   "how": {
+    "en": "Expropriated on 20 June 1944 for 150,000 escudos.",
+    "pt": "Expropriada a 20 de junho de 1944 por 150 000 escudos.",
+    "ru": "Изъята 20 июня 1944 года за 150 тысяч эскудо."
+   },
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1110,
+  "to": 1200,
+  "sure": "scholar",
+  "src": [
+   "rosmaninho",
+   "figueiredo",
+   "alarcao22"
+  ],
+  "text": {
+   "en": "The time of the counts and first kings. It stood between the castle and the palace, on a street that ran from the Traição gate to the bishop's house, and had a bell tower that stood apart. People of rank lay in its porch: the knight Magnus, and Randulfina, praised in verse for feeding widows and pilgrims and saying no ill of anyone. Its stones were carved with beasts and leaves, with two birds drinking from one cup and a mermaid with two tails.",
+   "pt": "O tempo dos condes e dos primeiros reis. Ficava entre o castelo e o paço, numa rua que ia da porta da Traição à casa do bispo, e tinha uma torre sineira à parte. No alpendre jazia gente de qualidade: o cavaleiro Magno e Randulfina, louvada em verso por sustentar viúvas e peregrinos e não dizer mal de ninguém. As pedras tinham bichos e folhagem, duas aves a beber de um cálice e uma sereia de duas caudas.",
+   "ru": "Время графов и первых королей. Церковь стояла между замком и дворцом, на улице от ворот Трайсан к дому епископа, и имела отдельную колокольню. В притворе лежали знатные люди: рыцарь Магнус и Рандульфина, которую в стихах хвалили за то, что кормила вдов и паломников и ни о ком не говорила дурно. На камнях были вырезаны звери и листья, две птицы, пьющие из одной чаши, и русалка с двумя хвостами."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "rosmaninho"
+  ],
+  "text": {
+   "en": "Nothing stands here. University buildings cover the place. The carved capitals, pillars and the papal arms are in the Machado de Castro museum.",
+   "pt": "Não resta nada no local, ocupado por edifícios da Universidade. Os capitéis, os pilares lavrados e as armas do papa estão no Museu Nacional Machado de Castro.",
+   "ru": "На месте ничего не осталось, там стоят здания университета. Резные капители, столбы и папский герб хранятся в музее Машаду де Каштру."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The priest and scholar António Nogueira Gonçalves kept coming to the ruin. He tipped the workmen out of his own pocket so that they would lower the carved stones instead of throwing them down. Then he passed a private garden and saw a capital from São Pedro holding up a flowerpot. He wrote to the ministry that he would not go back.",
+    "pt": "O padre e historiador António Nogueira Gonçalves ia muitas vezes à ruína. Dava gorjetas do seu bolso aos operários, para que descessem as pedras lavradas em vez de as atirarem. Um dia passou por um jardim particular e viu um capitel de São Pedro a servir de base a um vaso. Escreveu ao ministério que não voltaria lá.",
+    "ru": "Священник и историк Антониу Ногейра Гонсалвеш то и дело приходил на развалины. Он из своего кармана приплачивал рабочим, чтобы они спускали резные камни, а не сбрасывали. Однажды в чужом саду он увидел капитель из Сан-Педру под цветочным горшком. Он написал в министерство, что больше туда не пойдёт."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "An official found the fresco of the angels in a side chapel used as a stable, just above the manger. It was photographed, and lost with the wall.",
+    "pt": "Um funcionário encontrou o fresco dos anjos numa capela lateral feita cavalariça, mesmo por cima da manjedoura. Foi fotografado e perdeu-se com a parede.",
+    "ru": "Чиновник нашёл фреску с ангелами в боковой капелле, ставшей конюшней, прямо над кормушкой. Её сфотографировали, и она погибла вместе со стеной."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "pimentel",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Castanheda, the historian buried here, kept the University's library. He wrote that he had to open its door twice a day for two hours, watch that nobody tore or scribbled in the books, and keep them clean of worms. He was keeper of the archive too, but a rector held the papers in his own rooms. Castanheda was still asking for them in 1555.",
+    "pt": "Castanheda, o historiador aqui sepultado, guardava a livraria da Universidade. Escreveu que tinha de lhe abrir a porta duas vezes por dia, duas horas de cada vez, ver que ninguém rasgasse nem riscasse os livros e livrá-los do bicho. Era também guarda do cartório, mas um reitor tinha os papéis nos seus quartos. Em 1555 Castanheda ainda os pedia.",
+    "ru": "Каштаньеда, историк, похороненный здесь, хранил университетскую библиотеку. Он писал, что должен дважды в день открывать её на два часа, следить, чтобы никто не рвал и не марал книги, и беречь их от червя. Ему полагалось хранить и архив, но бумаги держал у себя в покоях ректор. В 1555 году Каштаньеда всё ещё просил их отдать."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "david"
+   ],
+   "text": {
+    "en": "The French historian Pierre David lived his last years in Coimbra. Before the church fell he wrote a few pages asking that it be spared, or at least taken down under the eye of an archaeologist. A museum of old stones could be housed in it, he thought. The pages were printed only after his death.",
+    "pt": "O historiador francês Pierre David viveu em Coimbra os últimos anos. Antes da demolição escreveu umas páginas a pedir que poupassem a igreja, ou que ao menos um arqueólogo vigiasse o trabalho. Podia guardar-se nela, dizia, uma coleção de arqueologia. As páginas só se imprimiram depois da sua morte.",
+    "ru": "Французский историк Пьер Давид провёл в Коимбре последние годы жизни. До сноса он написал несколько страниц с просьбой пощадить церковь или хотя бы разбирать её под присмотром археолога. В ней, считал он, можно было бы разместить собрание древних камней. Напечатали эти страницы уже после его смерти."
+   }
+  }
+ ],
+ "told": {
+  "en": "This was a small church on a high wall, with eight steps up from the street. A photographer had his shop in its yard, a coal seller behind it. A guide of 1886 calls it modern and finds nothing in it worth a look. Yet land beside it was given away in 980, a century and a half before there was a king of Portugal. A knight killed by a terrible wound lay in its porch. Inside lay Castanheda, whose history of the Portuguese in India was the first to be printed. The parish left in the 1850s. After 1910 the church fed schoolchildren, then heard the student choir, then its roof fell in. In 1942 the tiles came off the chancel, and behind them stood pillars carved with animals. All the same, two years later a young wrecker got the church, with everything he might find. Capitals went to collectors for a few coins, until a priest wrote to Lisbon and a newspaper made a noise. What was won back is in the museum. University buildings cover the place.",
+  "pt": "Era uma igreja pequena, em cima de um muro alto, com oito degraus a subir da rua. Um fotógrafo tinha loja no adro, e nas traseiras vendia-se carvão. Um livro de 1886 chama-lhe moderna e não lhe acha nada digno de nota. No entanto, já em 980 se doavam terras junto dela, século e meio antes de haver rei em Portugal. No alpendre jazia um cavaleiro morto de uma ferida terrível. Dentro jazia Castanheda, autor da primeira história impressa dos portugueses na Índia. A paróquia saiu nos anos de 1850. Depois de 1910 a igreja deu de comer a crianças das escolas, ouviu ensaios do orfeão e perdeu o telhado. Em 1942 tiraram os azulejos da capela-mor, e atrás deles havia pilares com animais esculpidos. Mesmo assim, dois anos depois a igreja foi entregue a um jovem demolidor, com tudo o que lá achasse. Venderam-se capitéis a colecionadores por uns trocos, até que um padre escreveu para Lisboa e um jornal protestou. O que se recuperou está no museu. O sítio está coberto por edifícios da Universidade.",
+  "ru": "Это была маленькая церковь на высокой подпорной стене, с улицы к ней вели восемь ступеней. Во дворике держал лавку фотограф, позади торговали углём. Книга 1886 года называет её новой и не находит в ней ничего примечательного. А ведь землю рядом с ней дарили ещё в 980 году, за полтора века до первого короля Португалии. В притворе лежал рыцарь, убитый страшной раной. Внутри лежал Каштаньеда, автор первой напечатанной истории португальцев в Индии. В 1850-х приход ушёл. После 1910 года церковь кормила школьников, слушала студенческий хор, а потом у неё рухнула крыша. В 1942 году с алтарных стен сняли изразцы, и за ними открылись столбы с резными зверями. И всё же через два года церковь отдали молодому подрядчику со всем, что он найдёт. Капители расходились по коллекционерам за гроши, пока один священник не написал в Лиссабон, а газета не подняла шум. Что удалось вернуть, лежит в музее. На месте церкви стоят здания университета."
+ },
+ "looks": [
+  {
+   "from": 1101,
+   "to": 1780,
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "barroca",
+    "david"
+   ],
+   "text": "Small Romanesque church with a long square-ended chancel and two shorter side chapels to the east, these with barrel vaults of thin bricks laid aslant and quarter-dome ends; a crossing with a lantern above. Double arches on square carved pillars in the side walls of the chancel. A separate bell tower stood outside the church, level with the chancel. A porch covered the west door."
+  },
+  {
+   "from": 1800,
+   "to": 1940,
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "cpf"
+   ],
+   "text": "A small whitewashed church facing Rua de São Pedro (west), raised on a high retaining wall; eight oblique steps at the corner of Travessa de São Pedro; a tiny forecourt with a low parapet. Front with the stumps of two towers, Doric door, balcony window with segmental head and triangular broken pediment with the papal arms. Scrolls at the shoulders of the gable, a stone cross on top. Inside three aisles, round arches on slender columns with a carved garland a third of the way up. In 1899-1905 the ground before it, where the Teatro Académico had stood until 1888, lay open; the Faculty of Letters was built there from 1912. A coal shed against the apse. The drawn volume is about 14 by 38 m, 11.5 m high."
+  },
+  {
+   "from": 1943,
+   "to": 1945,
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": "Roofless shell: the white front with its gable, a row of tall round arches on columns, heaps of rubble, four-storey houses close around."
+  }
+ ],
+ "pictures": [
+  "portugal/1905-paz-dos-reis-church-of-sao-pedro-portugal-840.jpg",
+  "gaps1/c1925-1943-sao-pedro-church-front-gaps1-354.jpg",
+  "coimbra/1943-sao-pedro-church-being-pulled-down-coimbra-156.jpg",
+  "coimbra/1943-sao-pedro-church-arches-coimbra-157.jpg",
+  "alta/1899-paz-dos-reis-rua-larga-from-the-tower-alta-219.jpg",
+  "portugal/1905-paz-dos-reis-church-of-sao-pedro-2-portugal-841.jpg"
+ ],
+ "open": [
+  "Who founded it and when: before 980 (David); Nogueira Gonçalves thought of Visigothic times, from the carved stones. Alarcão (2021) takes 1087 for the first mention; the deed of 980 speaks of land outside the walls near São Pedro.",
+  "Figueiredo (1886) says the old church was pulled down and a new one put up; Nogueira Gonçalves, quoted by Rosmaninho, shows that much of the old walls stayed.",
+  "Randulfina's epitaph is given to 1162; it is known only from Gasco in the 17th century, and Barroca has doubts about it.",
+  "Alarcão gives 1945 for the end; newspapers have the walls coming down from November 1944; remains were still being cleared in 1946 and 1952.",
+  "Who held the building between 1855 and 1910, and how it passed from the state back to the parish of Sé Nova before 1944, was not found.",
+  "The Inventário Artístico (1947, pp. 25-27), with the fullest description of the church before its end, was read only as Rosmaninho quotes it. He says the demolition began in June 1943; the newspaper that he names for it is of 31 August."
+ ],
+ "sources": [
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra",
+   "year": 2006,
+   "page": "127-138 (pdf)",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "217-219",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "alarcao21",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra e a sua região no tempo de D. Sesnando, Portvgalia 42",
+   "year": 2021,
+   "page": "163",
+   "url": "https://doi.org/10.21747/09714290/port42a8",
+   "read": "pages",
+   "file": "library/alarcao-2021/alarcao-2021-coimbra-e-a-sua-regiao-no-tempo-de-d-sesnando-portvgalia-42.pdf"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1",
+   "year": 2000,
+   "page": "293-294",
+   "url": "https://hdl.handle.net/10216/55736",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  },
+  {
+   "id": "david",
+   "author": "Pierre David",
+   "title": "Sur l'église de São Pedro de Coimbra (Revista Portuguesa de História, printed after his death)",
+   "page": "121-124",
+   "url": "https://dl.uc.pt/handle/10316.2/46736",
+   "read": "whole",
+   "file": "library/david-sao-pedro/david-sur-l-eglise-de-sao-pedro-de-coimbra-revista-portuguesa-david-sao-pedro.pdf"
+  },
+  {
+   "id": "eve",
+   "author": "Ana Paula Avelar",
+   "title": "Fernão Lopes de Castanheda, Encyclopaedia of Portuguese Expansion",
+   "year": 2009,
+   "url": "https://eve.fcsh.unl.pt/en/node/5011",
+   "read": "whole",
+   "file": "library/web/eve-fcsh-unl-pt-en-node-5011-695b3d/original.html"
+  },
+  {
+   "id": "alarcao22",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537",
+   "year": 2022,
+   "page": "179-181",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "pimentel",
+   "author": "António Filipe Pimentel",
+   "title": "A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade",
+   "year": 2005,
+   "page": "456-460",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/84952",
+   "read": "pages",
+   "file": "library/found/txt/pimentel.txt"
+  },
+  {
+   "id": "cpf",
+   "author": "Aurélio da Paz dos Reis / Centro Português de Fotografia",
+   "title": "Enterro do Grau em Coimbra (two stereo views, PT/CPF/APR)",
+   "year": 1905,
+   "url": "https://digitarq.arquivos.pt/documentDetails/64833e18549f407991b2bd961a34bddb",
+   "read": "whole",
+   "file": "images/portugal/1905-paz-dos-reis-church-of-sao-pedro-portugal-840.jpg"
+  }
+ ]
+}

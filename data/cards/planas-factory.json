@@ -1,0 +1,334 @@
+{
+ "id": "planas-factory",
+ "kind": "factory",
+ "name": {
+  "en": "Santa Clara wool mill",
+  "pt": "Fábrica de Lanifícios de Santa Clara",
+  "ru": "Шерстяная фабрика Санта-Клара"
+ },
+ "also": [
+  "Peig, Planas & C.ª",
+  "Planas & C.ª",
+  "Fábrica Planas",
+  "Clarcoop"
+ ],
+ "at": [
+  -8.4359,
+  40.2039
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1888,
+ "to": 1995,
+ "short": {
+  "en": "A wool mill set up in 1888 by manufacturers from Catalonia in the old convent of São Francisco. It ran for 106 years, at the end in the hands of its own workers. Its tall chimney could be seen from many parts of the town.",
+  "pt": "Fábrica de lanifícios fundada em 1888 por industriais catalães no antigo convento de São Francisco. Trabalhou 106 anos, no fim nas mãos dos próprios operários. A sua alta chaminé via-se de vários pontos da cidade.",
+  "ru": "Шерстяная фабрика, которую в 1888 году устроили в бывшем монастыре Сан-Франсишку промышленники из Каталонии. Она проработала 106 лет, под конец — силами самих рабочих. Её высокую трубу было видно из разных мест города."
+ },
+ "life": [
+  {
+   "year": 1875,
+   "what": "event",
+   "patron": "Companhia de Fiação e Tecidos de Coimbra",
+   "sure": "press",
+   "src": [
+    "fio1"
+   ],
+   "text": {
+    "en": "A first company tried to spin and weave in the convent. It failed, but left behind it a chimney so tall that a local paper joked about it.",
+    "pt": "Uma primeira companhia tentou fiar e tecer no convento. Falhou, mas deixou uma chaminé tão alta que um jornal da terra brincou com ela.",
+    "ru": "Первая компания попробовала прясть и ткать в монастыре. Не вышло, но от неё осталась труба такой высоты, что над ней подшучивала местная газета."
+   }
+  },
+  {
+   "year": 1888,
+   "what": "founded",
+   "patron": "Peig, Planas & C.ª",
+   "sure": "document",
+   "src": [
+    "fio2"
+   ],
+   "text": {
+    "en": "In March the paper O Conimbricense welcomed three wool men from Sabadell in Catalonia. From April steam engines, boilers and power looms came from abroad; on 24 July the firm Peig, Planas & C.ª was signed; on 7 December everything was running.",
+    "pt": "Em março, O Conimbricense saudou três industriais de Sabadell, na Catalunha. A partir de abril chegaram do estrangeiro máquinas a vapor, caldeiras e teares mecânicos; a 24 de julho assinou-se a firma Peig, Planas & C.ª; a 7 de dezembro tudo trabalhava.",
+    "ru": "В марте газета «О Конимбрисенсе» приветствовала трёх промышленников из каталонского Сабаделя. С апреля из-за границы везли паровые машины, котлы и механические станки; 24 июля подписали договор фирмы «Печ, Планас и Ко»; 7 декабря всё работало."
+   }
+  },
+  {
+   "year": 1938,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "fio2"
+   ],
+   "text": {
+    "en": "The mill turned fifty. Its masters thanked both those who led it and those who worked in it for getting through hard years.",
+    "pt": "A fábrica fez cinquenta anos. A direção agradeceu a dirigentes e trabalhadores por terem atravessado anos difíceis.",
+    "ru": "Фабрике исполнилось пятьдесят. Хозяева благодарили и начальство, и рабочих: трудные годы пережили вместе."
+   }
+  },
+  {
+   "year": 1942,
+   "until": 1947,
+   "what": "added",
+   "sure": "document",
+   "src": [
+    "presumivel"
+   ],
+   "text": {
+    "en": "The mill had its own steam power house of 144 kilowatts. It sold current to the town and bought it too.",
+    "pt": "A fábrica tinha central termoelétrica própria, de 144 quilowatts. Vendia energia à cidade e também lha comprava.",
+    "ru": "У фабрики была своя тепловая электростанция на 144 киловатта. Она и продавала городу ток, и покупала его."
+   }
+  },
+  {
+   "year": 1956,
+   "until": 1957,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "fio2"
+   ],
+   "text": {
+    "en": "Two of the masters died within thirteen months, Jaime Castanhinha Dória and Vitorino Planas Dória, and a third left: he saw that ready-made clothes would be the end of cloth sold by the length.",
+    "pt": "Em treze meses morreram dois dos donos, Jaime Castanhinha Dória e Vitorino Planas Dória, e um terceiro saiu: previa que o pronto-a-vestir acabaria com a venda de fazendas.",
+    "ru": "За тринадцать месяцев умерли двое хозяев, Жайме Каштаньинья Дориа и Виторину Планас Дориа, а третий ушёл: он видел, что готовая одежда погубит торговлю сукном."
+   }
+  },
+  {
+   "year": 1962,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "fio2"
+   ],
+   "text": {
+    "en": "On 14 December the engineer George Greenwood Meunier, married into the family, bought shares and became partner and manager.",
+    "pt": "A 14 de dezembro, o engenheiro George Greenwood Meunier, casado na família, comprou quotas e tornou-se sócio e gestor.",
+    "ru": "14 декабря инженер Джордж Гринвуд Менье, породнившийся с семьёй, купил доли и стал совладельцем и управляющим."
+   }
+  },
+  {
+   "year": 1970,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "fio3"
+   ],
+   "text": {
+    "en": "On 30 January the firm founded a branch, Dislan, to keep up with the clothing trade. The books of 1969 had already closed with a loss.",
+    "pt": "A 30 de janeiro, a firma criou uma nova empresa, a Dislan, para acompanhar o comércio do vestuário. As contas de 1969 já tinham fechado com prejuízo.",
+    "ru": "30 января фирма основала дочернюю «Дислан», чтобы поспеть за торговлей одеждой. Счета 1969 года уже закрылись с убытком."
+   }
+  },
+  {
+   "year": 1974,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "fio3"
+   ],
+   "text": {
+    "en": "On 15 June, weeks after the revolution, the firm wrote to the Ministry of Labour that its state was grave. It went bankrupt soon after.",
+    "pt": "A 15 de junho, semanas depois da revolução, a firma escreveu ao Ministério do Trabalho que a sua situação era grave. Pouco depois faliu.",
+    "ru": "15 июня, через несколько недель после революции, фирма написала в министерство труда, что её положение тяжёлое. Вскоре она разорилась."
+   }
+  },
+  {
+   "year": 1978,
+   "what": "changed",
+   "patron": "Clarcoop",
+   "sure": "document",
+   "src": [
+    "fio3",
+    "publico"
+   ],
+   "text": {
+    "en": "The workers formed a cooperative, Clarcoop, rented the convent and the machines from the bankrupt estate, and went on making wool cloth and men's clothes.",
+    "pt": "Os trabalhadores formaram uma cooperativa, a Clarcoop, alugaram à massa falida o convento e as máquinas e continuaram a fazer lanifícios e roupa de homem.",
+    "ru": "Рабочие создали кооператив «Кларкооп», сняли у обанкротившейся фирмы монастырь и машины и продолжали делать сукно и мужскую одежду."
+   }
+  },
+  {
+   "year": 1994,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "fio3",
+    "publico"
+   ],
+   "text": {
+    "en": "At the end of the year the looms stopped; in 1995 the cooperative was formally wound down.",
+    "pt": "No fim do ano os teares pararam; em 1995, a cooperativa encerrou oficialmente.",
+    "ru": "В конце года станки остановились; в 1995-м кооператив закрыли официально."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1888,
+   "to": 1977,
+   "about": true,
+   "who": {
+    "en": "Peig, Planas & C.ª, later Planas & C.ª",
+    "pt": "Peig, Planas & C.ª, depois Planas & C.ª",
+    "ru": "«Печ, Планас и Ко», затем «Планас и Ко»"
+   },
+   "how": {
+    "en": "Founded by partners from Sabadell and kept in the family. In 1888 the building was rented from Emídio Júlio Navarro.",
+    "pt": "Fundada por sócios de Sabadell e mantida na família. Em 1888, o edifício era arrendado a Emídio Júlio Navarro.",
+    "ru": "Основана компаньонами из Сабаделя и оставалась в семье. В 1888 году здание снимали у Эмидиу Жулиу Навару."
+   },
+   "sure": "document",
+   "src": [
+    "fio2",
+    "fio3"
+   ]
+  },
+  {
+   "from": 1978,
+   "to": 1995,
+   "who": {
+    "en": "Clarcoop, a cooperative of its workers",
+    "pt": "Clarcoop, cooperativa dos trabalhadores",
+    "ru": "«Кларкооп», кооператив рабочих"
+   },
+   "how": {
+    "en": "Rented building and machines from the bankrupt estate. The town council had owned the building since 1986.",
+    "pt": "Alugou edifício e máquinas à massa falida. O edifício era da Câmara Municipal desde 1986.",
+    "ru": "Снимал здание и машины у обанкротившейся фирмы. С 1986 года здание принадлежало городской палате."
+   },
+   "sure": "document",
+   "src": [
+    "fio3",
+    "publico"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1888,
+  "to": 1950,
+  "sure": "document",
+  "src": [
+   "fio2",
+   "presumivel"
+  ],
+  "text": {
+   "en": "From the first full day of work, 7 December 1888, through the fiftieth year in 1938 to the power house of the 1940s, the mill came through half a century. It made wool and worsted cloth, spinning, carding and weaving under one roof.",
+   "pt": "Do primeiro dia de plena laboração, a 7 de dezembro de 1888, ao cinquentenário, em 1938, e à central elétrica dos anos 40, a fábrica atravessou meio século. Fazia tecidos de lã e estambre: cardava, fiava e tecia debaixo do mesmo teto.",
+   "ru": "От первого полного рабочего дня, 7 декабря 1888 года, до пятидесятилетия в 1938-м и своей электростанции в 1940-х фабрика прожила полвека. Она делала шерстяные и камвольные ткани: чесала, пряла и ткала под одной крышей."
+  }
+ },
+ "today": {
+  "sure": "document",
+  "src": [
+   "convento"
+  ],
+  "text": {
+   "en": "The mill is gone. The convent it filled is the city's concert and congress centre, and one can go in.",
+   "pt": "A fábrica desapareceu. O convento que ela ocupava é o centro de cultura e congressos da cidade e pode ser visitado.",
+   "ru": "Фабрики больше нет. Монастырь, который она занимала, стал городским центром концертов и конгрессов, и туда можно войти."
+  },
+  "year": 2026
+ },
+ "told": {
+  "en": "In March 1888 the paper O Conimbricense had good news: three wool men from Sabadell in Catalonia were coming to the empty convent across the bridge. Steam engines, boilers and looms came from abroad. By 7 December the mill was in full work. A tall chimney was waiting for them, left by a company that had failed. The mill filled the convent and even the church. It kept going through the fall of the monarchy and two wars. In the 1940s it had its own power house and sold current to the town. But people began to buy ready-made clothes instead of cloth. By 1969 there was a loss, and soon after the revolution of 1974 the firm failed. The workers did not go home. In 1978 they formed a cooperative, rented the machines and wove for sixteen more years. The looms stopped at the end of 1994, after 106 years.",
+  "pt": "Em março de 1888, O Conimbricense dava uma boa notícia: três industriais de Sabadell, na Catalunha, vinham para o convento vazio do outro lado da ponte. Do estrangeiro chegaram máquinas a vapor, caldeiras e teares. A 7 de dezembro, a fábrica trabalhava em pleno. Esperava-os uma chaminé alta, deixada por uma companhia que falhara. A fábrica encheu o convento e até a igreja. Atravessou o fim da monarquia e duas guerras. Nos anos 40 tinha central elétrica própria e vendia energia à cidade. Mas as pessoas começaram a comprar roupa feita em vez de fazenda. Em 1969 havia prejuízo e, pouco depois da revolução de 1974, a firma faliu. Os trabalhadores não foram para casa. Em 1978 formaram uma cooperativa, alugaram as máquinas e teceram mais dezasseis anos. Os teares pararam no fim de 1994, ao cabo de 106 anos.",
+  "ru": "В марте 1888 года «О Конимбрисенсе» сообщил хорошую новость: трое промышленников из каталонского Сабаделя едут в пустой монастырь за мостом. Из-за границы привезли паровые машины, котлы и станки. К 7 декабря фабрика работала вовсю. Высокая труба их уже ждала: осталась от прогоревшей компании. Фабрика заняла весь монастырь и даже церковь. Она пережила конец монархии и две войны. В 1940-х у неё была своя электростанция, и она продавала ток городу. Но люди стали покупать готовую одежду вместо сукна. В 1969 году были убытки, а вскоре после революции 1974 года фирма разорилась. Рабочие не разошлись. В 1978 году они создали кооператив, сняли машины и ткали ещё шестнадцать лет. Станки остановились в конце 1994 года, через 106 лет."
+ },
+ "looks": [
+  {
+   "from": 1888,
+   "to": 1994,
+   "sure": "document",
+   "src": [
+    "ginja",
+    "fio1"
+   ],
+   "text": "The mill sat in the white convent itself: cells knocked together, windows widened, a boiler and a fuel tank in the cloister. Beside it to the north and behind, long low sheds with tiled roofs, and a tall brick chimney that shows in photographs above the stadium."
+  },
+  {
+   "from": 1920,
+   "to": 1994,
+   "sure": "document",
+   "src": [
+    "presumivel"
+   ],
+   "text": "A small square tower-like building with a pyramid roof stood before the convent in the square; from the 1920s it held the mill's transformer."
+  }
+ ],
+ "pictures": [
+  "portugal/c1954-1980-stadium-and-town-from-santa-clara-factory-portugal-87.jpg",
+  "portugal/c1960-1975-jose-joaquim-stadium-and-town-portugal-912.jpg",
+  "gaps2/c1955-1975-marburg-sao-francisco-and-the-square-with-cars-gaps2-81.jpg"
+ ],
+ "open": [
+  "The exact outline of the sheds is not known to us; the map's place for them is a guess.",
+  "How many people worked there in any year was not found. When the firm bought the building from its landlord, and the year the bankruptcy was declared, were not found either.",
+  "The book on the mill (O Fio da Memória, 2019) could be read only in extracts: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/94864 stops automated visits; the article in Público is for subscribers."
+ ],
+ "sources": [
+  {
+   "id": "fio1",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 27-29",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171421/https://acercadecoimbra.blogs.sapo.pt/coimbra-fabrica-de-lanificios-de-santa-180489",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-fabrica-de-lanificios-de-santa-180489.html"
+  },
+  {
+   "id": "fio2",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171421/https://acercadecoimbra.blogs.sapo.pt/coimbra-fabrica-de-lanificios-de-santa-181177",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-fabrica-de-lanificios-de-santa-181177.html"
+  },
+  {
+   "id": "fio3",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171422/https://acercadecoimbra.blogs.sapo.pt/coimbra-fabrica-de-lanificios-de-santa-181498",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-fabrica-de-lanificios-de-santa-181498.html"
+  },
+  {
+   "id": "presumivel",
+   "author": "Carlos Ferrão",
+   "title": "the small building in the square before the convent and the mill's power supply (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171958/https://acercadecoimbra.blogs.sapo.pt/coimbra-presumivel-capela-junto-ao-181989",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-presumivel-capela-junto-ao-181989.html"
+  },
+  {
+   "id": "convento",
+   "author": "Câmara Municipal de Coimbra, Convento São Francisco",
+   "title": "Convento São Francisco: História",
+   "url": "https://coimbraconvento.pt/pt/convento-sao-francisco/historia/",
+   "read": "whole",
+   "file": "library/web/coimbraconvento-pt-pt-convento-sao-francisco-historia-be8ea9/original.html"
+  },
+  {
+   "id": "publico",
+   "author": "Público",
+   "title": "Ascensão e queda da fábrica que marcou Coimbra (first paragraphs; the rest is for subscribers)",
+   "year": 2019,
+   "url": "https://www.publico.pt/2019/07/08/local/noticia/ascensao-queda-fabrica-coimbra-1878945",
+   "read": "pages",
+   "file": "library/web/publico-pt-2019-07-08-local-noticia-ascensao-queda-fabrica-coimbra-187-676185/original.html"
+  },
+  {
+   "id": "ginja",
+   "author": "Mónica Ginja; António Ginja",
+   "title": "Convento de São Francisco da Ponte (Coimbra): novas perspectivas arquitectónicas, in Velhos e Novos Mundos",
+   "page": "on the changes made by the mill",
+   "url": "https://livros.fcsh.unl.pt/cham/catalog/download/96/374/1380?inline=1",
+   "read": "whole",
+   "file": "library/cham-96-1380/ginja-convento-de-sao-francisco-da-ponte-coimbra-novas-perspectivas-cham-96-1380.pdf"
+  }
+ ]
+}

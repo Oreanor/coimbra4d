@@ -1,0 +1,329 @@
+{
+ "id": "casa-dos-melos",
+ "kind": "palace",
+ "name": {
+  "en": "House of the Melos",
+  "pt": "Casa dos Melos",
+  "ru": "Дом Мелу"
+ },
+ "also": [
+  "Palácio dos Melos",
+  "Faculdade de Farmácia"
+ ],
+ "at": [
+  -8.426053,
+  40.20835
+ ],
+ "atSure": "sure",
+ "of": [
+  "melos"
+ ],
+ "stands": "altered",
+ "from": 1560,
+ "short": {
+  "en": "Town house of two cathedral schoolmasters, father and son, just below the University. Pharmacists were taught here for almost a hundred years; a law library by Álvaro Siza is planned beside it.",
+  "pt": "Casa de dois mestres-escola da catedral, pai e filho, logo abaixo da Universidade. Durante quase cem anos ensinou-se aqui Farmácia; ao lado está prevista a biblioteca de Direito de Álvaro Siza.",
+  "ru": "Городской дом двух соборных схоластиков, отца и сына, сразу под университетом. Почти сто лет здесь учили аптекарей, а рядом задумана библиотека права по проекту Алвару Сизы."
+ },
+ "life": [
+  {
+   "year": 1300,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "sheet"
+   ],
+   "text": {
+    "en": "An older house stood here. A pointed double window of the 13th or early 14th century came to light in its walls six hundred years later; it is now in the Machado de Castro museum.",
+    "pt": "Houve aqui uma casa mais antiga. Seiscentos anos depois apareceu nas paredes uma janela dupla em ogiva, do século XIII ou do começo do XIV; está hoje no Museu Machado de Castro.",
+    "ru": "Здесь стоял дом постарше. Шестьсот лет спустя в стенах нашли двойное стрельчатое окно XIII или начала XIV века; теперь оно в музее Машаду де Каштру."
+   }
+  },
+  {
+   "year": 1560,
+   "about": true,
+   "what": "rebuilt",
+   "patron": "Manuel and Duarte de Melo",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho",
+    "sheet"
+   ],
+   "text": {
+    "en": "Duarte de Melo made the house what it was, in the second half of the century. He was schoolmaster of the cathedral, a high post in the chapter, as his father Manuel had been.",
+    "pt": "Foi Duarte de Melo quem deu à casa a sua forma, na segunda metade do século. Era mestre-escola da Sé, alto cargo do cabido, como já o fora o pai, Manuel.",
+    "ru": "Свой облик дом получил при Дуарте де Мелу, во второй половине века. Тот был схоластиком собора, важным лицом в капитуле, как до него его отец Мануэл."
+   }
+  },
+  {
+   "year": 1890,
+   "about": true,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "sheet",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "Late in the century the University bought the house. Its chaplain, its master builder and other servants lived there; carpenters worked in it, and building stuff was stored.",
+    "pt": "No fim do século a Universidade comprou a casa. Viveram lá o capelão, o mestre de obras e outros funcionários; serviu de carpintaria e de armazém de materiais.",
+    "ru": "В конце века дом купил университет. Здесь жили капеллан, мастер-строитель и другие служащие, работала столярная мастерская, лежали стройматериалы."
+   }
+  },
+  {
+   "year": 1911,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "works"
+   ],
+   "text": {
+    "en": "The young republic freed pharmacy from the Faculty of Medicine, and the house was given to the School of Pharmacy.",
+    "pt": "A jovem República separou a Farmácia da Faculdade de Medicina, e a casa foi entregue à Escola de Farmácia.",
+    "ru": "Молодая республика отделила фармацию от медицинского факультета, и дом отдали фармацевтической школе."
+   }
+  },
+  {
+   "year": 1912,
+   "until": 1915,
+   "what": "rebuilt",
+   "master": "Augusto de Carvalho da Silva Pinto",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The architect Augusto da Silva Pinto turned the old house into a school in the manner of the 16th century. The colonnade in the court is his, after the cloisters of the colleges. The school opened in 1915.",
+    "pt": "O arquiteto Augusto da Silva Pinto fez da velha casa uma escola à maneira do século XVI. A colunata do pátio é dele, segundo os claustros dos colégios. A escola abriu em 1915.",
+    "ru": "Архитектор Аугушту да Силва Пинту превратил старый дом в школу в духе XVI века. Колоннада во дворе его работы, по образцу двориков коллегий. Школа открылась в 1915 году."
+   }
+  },
+  {
+   "year": 1942,
+   "about": true,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "When the state razed the houses around for its new university town, this one was on the list to be kept. It was mended and went on as the School of Pharmacy.",
+    "pt": "Quando o Estado arrasou as casas em volta para a nova Cidade Universitária, esta ficou na lista das que se guardavam. Foi arranjada e continuou Escola de Farmácia.",
+    "ru": "Когда государство сносило дома вокруг ради нового университетского городка, этот внесли в список тех, что остаются. Его починили, и он остался фармацевтической школой."
+   }
+  },
+  {
+   "year": 1954,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "The club of the Mocidade Portuguesa, the regime's youth movement, was given rooms here; about 1959 came some departments of the Faculty of Letters.",
+    "pt": "Instalou-se aqui o centro universitário da Mocidade Portuguesa, a organização juvenil do regime; por volta de 1959 vieram alguns serviços da Faculdade de Letras.",
+    "ru": "Здесь получил комнаты клуб «Мосидаде Португеза», молодёжной организации режима, а около 1959 года въехали некоторые кафедры филологического факультета."
+   }
+  },
+  {
+   "year": 2009,
+   "about": true,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "works"
+   ],
+   "text": {
+    "en": "Before building, archaeologists dug in the yard. They met walls of poorer houses from about 1500 and a big rubbish heap of the 17th and 18th centuries over them.",
+    "pt": "Antes das obras, arqueólogos escavaram o pátio. Encontraram muros de casas mais modestas, de cerca de 1500, e por cima uma grande lixeira dos séculos XVII e XVIII.",
+    "ru": "Перед стройкой археологи копали двор. Они нашли стены домов попроще, примерно 1500 года, а поверх них большую свалку XVII и XVIII веков."
+   }
+  },
+  {
+   "year": 2009,
+   "about": true,
+   "what": "moved",
+   "sure": "press",
+   "src": [
+    "blog",
+    "sheet"
+   ],
+   "text": {
+    "en": "The pharmacists moved to new buildings in the health campus by the hospital; their offices were the last to leave.",
+    "pt": "A Farmácia mudou-se para instalações novas no polo das ciências da saúde, junto ao hospital; os serviços foram os últimos a sair.",
+    "ru": "Фармацевты переехали в новые корпуса у больницы; последними съехали их канцелярии."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1560,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "sheet"
+   ],
+   "who": {
+    "en": "Manuel de Melo, then his son Duarte de Melo",
+    "pt": "Manuel de Melo e depois o filho, Duarte de Melo",
+    "ru": "Мануэл де Мелу, затем его сын Дуарте де Мелу"
+   },
+   "how": {
+    "en": "They had it built. Who had it after Duarte is not found: the books are silent until the University bought it",
+    "pt": "Mandaram-na construir. Não se apurou de quem foi depois de Duarte: os livros calam-se até à compra pela Universidade",
+    "ru": "Построили его. Чей он был после Дуарте, не выяснено: книги молчат до самой покупки университетом"
+   },
+   "to": 1600
+  },
+  {
+   "from": 1890,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "who": {
+    "en": "University of Coimbra",
+    "pt": "Universidade de Coimbra",
+    "ru": "Коимбрский университет"
+   },
+   "how": {
+    "en": "Bought late in the 19th century; from whom is not said",
+    "pt": "Compra no fim do século XIX; não se diz a quem",
+    "ru": "Купил в конце XIX века; у кого, не сказано"
+   }
+  }
+ ],
+ "best": {
+  "from": 1915,
+  "to": 2009,
+  "sure": "document",
+  "src": [
+   "sheet",
+   "blog"
+  ],
+  "text": {
+   "en": "For most of the 20th century the house and the study of pharmacy in Coimbra were one thing. Teaching had gone on since the days of Pombal in the old Jesuit buildings; here it had a door of its own for the first time.",
+   "pt": "Durante quase todo o século XX, a casa e o ensino da Farmácia em Coimbra foram uma e a mesma coisa. Desde o tempo de Pombal ensinava-se nos antigos edifícios dos jesuítas; aqui teve pela primeira vez porta própria.",
+   "ru": "Почти весь XX век этот дом и обучение фармации в Коимбре были одним и тем же. Со времён Помбала занятия шли в бывших иезуитских зданиях, а здесь у школы впервые появилась собственная дверь."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "lusa",
+   "works"
+  ],
+  "text": {
+   "en": "The house belongs to the University; the pharmacists have moved to the new campus by the hospital. In May 2025 the University showed Álvaro Siza's plans for a law library beside it, for more than 400,000 books, and hoped to begin building in 2026.",
+   "pt": "A casa é da Universidade; a Farmácia mudou-se para o polo junto ao hospital. Em maio de 2025 a Universidade apresentou o projeto de Álvaro Siza para a biblioteca de Direito, ao lado, com mais de 400 000 livros, e contava começar em 2026.",
+   "ru": "Дом принадлежит университету; фармацевты переехали в новый корпус у больницы. В мае 2025 года университет показал проект Алвару Сизы: рядом будет библиотека права более чем на 400 тысяч книг. Стройку надеялись начать в 2026 году."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "works"
+   ],
+   "text": {
+    "en": "The rubbish heap under the yard told how people by the University had lived. In it were plates with coats of arms, porcelain from China, chamber pots, gaming dice, tools for writing, lead seals and a small clay Saint Anthony. Somebody had also lost a gold coin of King João V, struck in 1724.",
+    "pt": "A lixeira debaixo do pátio contou como vivia a gente à sombra da Universidade. Havia pratos com brasão, porcelana da China, penicos, dados de jogar, instrumentos de escrita, selos de chumbo e um pequeno Santo António de barro. Alguém perdera também uma moeda de ouro de D. João V, de 1724.",
+    "ru": "Свалка под двором рассказала, как жили люди возле университета. В ней были тарелки с гербами, китайский фарфор, ночные горшки, игральные кости, письменные принадлежности, свинцовые пломбы и маленький глиняный святой Антоний. А ещё кто-то потерял золотую монету короля Жуана V, отчеканенную в 1724 году."
+   }
+  }
+ ],
+ "told": {
+  "en": "Just below the great court of the University, on the shady side, there is a gate with a pediment, and behind it a quiet yard. This was the house of the Melos. Manuel de Melo and then his son Duarte were schoolmasters of the cathedral, and Duarte rebuilt the house in the second half of the 16th century. On its walls are the arms of two popes, Clement VII and Paul III. Then comes a long silence: for three hundred years the books say nothing of who lived here. Near the end of the 19th century the University bought it, for its chaplain, its builder and its planks. In 1911 the house was given to the pharmacists. The architect Silva Pinto put a row of round arches into the court, after the cloisters of the old colleges. The school opened in 1915 and stayed for more than ninety years. In the 1940s the streets around were pulled down for the new university, but this house was spared. Now a library for the Faculty of Law is planned beside it, partly under the ground.",
+  "pt": "Logo abaixo do grande pátio da Universidade, do lado da sombra, há um portão com frontão e, por trás, um pátio sossegado. Era a casa dos Melos. Manuel de Melo e depois o filho, Duarte, foram mestres-escola da Sé, e Duarte refez a casa na segunda metade do século XVI. Nas paredes estão as armas de dois papas, Clemente VII e Paulo III. Segue-se um longo silêncio: durante trezentos anos os livros não dizem quem aqui viveu. Perto do fim do século XIX comprou-a a Universidade, para o capelão, o mestre de obras e as tábuas. Em 1911 a casa foi dada aos farmacêuticos. O arquiteto Silva Pinto pôs no pátio uma fila de arcos redondos, à maneira dos claustros dos velhos colégios. A escola abriu em 1915 e ficou mais de noventa anos. Nos anos 1940 deitaram-se abaixo as ruas em volta para a nova Universidade, mas esta casa foi poupada. Agora está prevista ao lado uma biblioteca para a Faculdade de Direito, em parte debaixo da terra.",
+  "ru": "Сразу под большим двором университета, на теневой стороне, есть ворота с фронтоном, а за ними тихий дворик. Это дом семьи Мелу. Мануэл де Мелу, а за ним его сын Дуарте были схоластиками собора, и во второй половине XVI века Дуарте перестроил дом. На стенах гербы двух римских пап, Климента VII и Павла III. Дальше долгое молчание: триста лет книги не говорят, кто здесь жил. Ближе к концу XIX века дом купил университет, для капеллана, мастера-строителя и досок. В 1911 году его отдали фармацевтам. Архитектор Силва Пинту поставил во дворе ряд круглых арок, по образцу двориков старых коллегий. Школа открылась в 1915 году и пробыла здесь больше девяноста лет. В 1940-х улицы вокруг снесли ради нового университета, а этот дом пощадили. Теперь рядом задумана библиотека юридического факультета, частью под землёй."
+ },
+ "looks": [
+  {
+   "from": 1560,
+   "to": 1911,
+   "sure": "scholar",
+   "src": [
+    "sheet",
+    "rosmaninho"
+   ],
+   "text": "Town palace stepping down the steep Rua do Norte below the University: aproned windows, a corner window still in place, an inner gallery on columns, a two-light pointed window from an older house; garden and kitchen garden behind, edged by a piece of the inner defences with a view over the old cathedral."
+  },
+  {
+   "from": 1915,
+   "to": 2009,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": "Court closed by a wide gate with a triangular pediment; one side is a colonnade of round arches with an open gallery on thin columns above it, white walls, tile roofs. Arms of popes Clement VII and Paul III on the fronts. Laboratories of the 1960s behind. The inner gallery was partly rebuilt by the state monuments office."
+  }
+ ],
+ "pictures": [
+  "makers/c1930-1967-novais-reproducao-de-fotografia-de-coimbra-patio-da-casa-dos-m-makers-120.jpg",
+  "coimbra/c1965-1985-casa-dos-melos-courtyard-coimbra-553.jpg",
+  "alta/c1949-1955-works-at-casa-dos-melos-alta-45.jpg"
+ ],
+ "open": [
+  "Owners between the Melos and the University, and from whom the University bought it.",
+  "The exact year of the purchase and of Duarte de Melo's works. The popes whose arms are on the walls reigned from 1523 to 1549, earlier than the second half of the century given for the house; no source we read explains it.",
+  "The study by Manuel J. Fernandes Costa (1937) and that of J. Ramos Bandeira, Universidade de Coimbra (1943-47), are not online.",
+  "worldheritage.uc.pt/meloshouse and the inventory on www.uc.pt could not be opened by an automatic visit.",
+  "Whether the works for the library began in 2026: not found."
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "author": "Universidade de Coimbra, Alta e Sofia",
+   "title": "UNESCO nomination, book 5: Planos diretores, sheet Casa dos Melos",
+   "year": 2012,
+   "url": "https://ucpages.uc.pt/site/assets/files/2252590/5_planos_diretores_compressed-paginas-1.pdf",
+   "read": "pages",
+   "page": "pp. 195-199",
+   "file": "library/found/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf"
+  },
+  {
+   "id": "works",
+   "author": "Universidade de Coimbra, Alta e Sofia",
+   "title": "UNESCO nomination, book 6: Execução, Casa dos Melos, with the report of the dig",
+   "year": 2012,
+   "url": "https://ucpages.uc.pt/site/assets/files/2252590/6_execucao.pdf",
+   "read": "pages",
+   "page": "pp. 187-215",
+   "file": "library/found/pics-alta/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-execucao-book-of-execucao6.pdf"
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf",
+   "page": "p. 121"
+  },
+  {
+   "id": "blog",
+   "author": "Rodrigues Costa",
+   "title": "A Faculdade de Farmácia e a sua história, 2, in the blog A' Cerca de Coimbra",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171426/https://acercadecoimbra.blogs.sapo.pt/coimbra-faculdade-de-farmacia-e-a-sua-261405",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-faculdade-de-farmacia-e-a-sua-261405.html"
+  },
+  {
+   "id": "lusa",
+   "author": "Lusa",
+   "title": "Coimbra University to build new €28M law library",
+   "year": 2025,
+   "url": "https://aman-alliance.org/Home/ContentDetail/90641",
+   "read": "whole",
+   "file": "library/web/aman-alliance-org-home-contentdetail-90641-524c0f/original.html"
+  }
+ ]
+}

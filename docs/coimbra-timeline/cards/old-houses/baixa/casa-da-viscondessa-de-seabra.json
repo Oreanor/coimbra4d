@@ -1,0 +1,114 @@
+{
+ "id": "casa-da-viscondessa-de-seabra",
+ "kind": "other",
+ "name": {
+  "en": "House of the Viscountess of Seabra",
+  "pt": "Casa da Viscondessa de Seabra",
+  "ru": "Дом виконтессы де Сеабра"
+ },
+ "at": [
+  -8.419579,
+  40.2071
+ ],
+ "atSure": "about",
+ "stands": "altered",
+ "from": 1892,
+ "short": {
+  "en": "A viscountess from Mogofores bought two plots here in 1890, in the new quarter. An Austrian teacher of drawing planned her house for the corner of two streets.",
+  "pt": "Uma viscondessa de Mogofores comprou aqui dois lotes em 1890, no bairro novo. Um austríaco, professor de desenho, projetou-lhe a casa para a esquina de duas ruas.",
+  "ru": "Виконтесса из Могофореша купила здесь два участка в 1890 году, в новом квартале. Дом на углу двух улиц ей спроектировал австриец, учитель рисования."
+ },
+ "life": [
+  {
+   "year": 1890,
+   "what": "event",
+   "patron": "Viscondessa de Seabra",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "On 18 December the Viscountess of Seabra buys two plots where Rua Alexandre Herculano and Rua de Tomar meet, to build a dwelling. She lives in Mogofores, near Anadia.",
+    "pt": "A 18 de dezembro, a Viscondessa de Seabra compra dois lotes na extremidade das ruas Alexandre Herculano e de Tomar, para fazer uma casa de habitação. Vive em Mogofores, perto da Anadia.",
+    "ru": "18 декабря виконтесса де Сеабра покупает два участка там, где сходятся улицы Алешандре Эркулану и Томар, чтобы построить жилой дом. Сама она живёт в Могофореше, близ Анадии."
+   }
+  },
+  {
+   "year": 1892,
+   "about": true,
+   "what": "built",
+   "master": "Hans Dickel; Joaquim Augusto Ladeiro",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "She has the plans by Hans Dickel and hires the master builder Joaquim Augusto Ladeiro.",
+    "pt": "Já tem o projeto de Hans Dickel e ajusta a obra com o mestre-de-obras Joaquim Augusto Ladeiro.",
+    "ru": "У неё готов проект Ханса Диккеля, и она нанимает мастера-строителя Жоакима Аугушту Ладейру."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1890,
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "The Viscountess of Seabra",
+    "pt": "A Viscondessa de Seabra",
+    "ru": "Виконтесса де Сеабра"
+   },
+   "how": {
+    "en": "Bought two plots in the new quarter on 18 December 1890",
+    "pt": "Comprou dois lotes no bairro novo a 18 de dezembro de 1890",
+    "ru": "Купила два участка в новом квартале 18 декабря 1890 года"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "anacleto"
+  ],
+  "text": {
+   "en": "Regina Anacleto wrote of it in 2016 as a standing house, on the square now called João Paulo II, by the aqueduct. Our mark is on the corner house at nos. 50 to 52, the only one at that corner; no paper with the number has been found.",
+   "pt": "Regina Anacleto escreveu dela em 2016 como casa de pé, no atual Largo João Paulo II, junto aos Arcos do Jardim. A nossa marca está na casa de esquina, nos n.os 50 a 52, a única nesse canto; não se achou papel com o número.",
+   "ru": "В 2016 году Режина Анаклету писала о нём как о стоящем доме, на нынешней площади Иоанна Павла II, у акведука. Наша метка стоит на угловом доме, 50–52, единственном на этом углу; бумаги с номером не нашлось."
+  }
+ },
+ "told": {
+  "en": "In 1890 this was open ground, with the arches of the aqueduct on one side and new streets just drawn on the other. The town was selling its plots. The Viscountess of Seabra lived far away, in Mogofores, but she bought two of them, at the point where two streets meet. For the plans she went to Hans Dickel. He had been hired in Vienna to teach drawing at the new industrial school, and soon he was planning houses all over this quarter. For her he drew something very plain. The only movement in it is at the corner, where the front turns from one street into the other. Across the way the Marta family later built a house full of carving. Did she live here, or let it? We did not find out.",
+  "pt": "Em 1890 isto era terreno aberto, com os arcos do aqueduto de um lado e ruas acabadas de traçar do outro. A Câmara vendia os lotes. A Viscondessa de Seabra vivia longe, em Mogofores, mas comprou dois, no ponto em que duas ruas se juntam. Para o projeto procurou Hans Dickel. Fora contratado em Viena para ensinar desenho na nova escola industrial, e em pouco tempo projetava casas por todo este bairro. Para ela desenhou uma coisa muito simples. O único movimento está na esquina, onde a fachada passa de uma rua para a outra. Em frente, a família Marta fez depois uma casa cheia de cantaria lavrada. Viveu ela aqui, ou arrendou-a? Não descobrimos.",
+  "ru": "В 1890 году здесь был пустырь: с одной стороны арки акведука, с другой только что намеченные улицы. Город продавал участки. Виконтесса де Сеабра жила далеко, в Могофореше, но купила два, там, где сходятся две улицы. Проект она заказала Хансу Диккелю. Его пригласили из Вены учить рисованию в новой промышленной школе, и скоро он проектировал дома по всему этому кварталу. Для неё он начертил нечто очень простое. Единственное движение на углу, где фасад поворачивает с одной улицы на другую. Напротив семья Марта позже построила дом, полный резного камня. Жила ли она здесь сама или сдавала дом? Мы не узнали."
+ },
+ "looks": [
+  {
+   "from": 1892,
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": "Very plain outside, with slight ornament in the taste the author calls Arquitetura Escola Livre. The only movement is in the front at the angle between the two streets."
+  }
+ ],
+ "open": [
+  "Which building it is. Anacleto puts it on the corner across Rua Alexandre Herculano from the Marta house and speaks of it as standing. The only outline at that corner is that of nos. 50-52 (no. 1977). Our own data date that house, weakly, to 1919-1960, so it may have been rebuilt or our dating may be wrong.",
+  "Whether the viscountess ever lived there: not found."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, Boletim da Academia Nacional de Belas-Artes 32-34",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/text.txt",
+   "page": "pp. 163-164, 168, 170-171"
+  }
+ ]
+}

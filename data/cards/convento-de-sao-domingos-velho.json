@@ -1,0 +1,384 @@
+{
+ "id": "convento-de-sao-domingos-velho",
+ "kind": "convent",
+ "name": {
+  "en": "Old friary of São Domingos",
+  "pt": "Convento velho de São Domingos",
+  "ru": "Старый монастырь Сан-Домингуш"
+ },
+ "also": [
+  "São Domingos o Velho",
+  "Convento de São Domingos da Figueira Velha",
+  "Chão da Torre"
+ ],
+ "at": [
+  -8.4327,
+  40.2116
+ ],
+ "atSure": "about",
+ "of": [
+  "old-sao-domingos",
+  "old-sao-domingos-church"
+ ],
+ "stands": "gone",
+ "from": 1227,
+ "to": 1546,
+ "short": {
+  "en": "A friary by the river, begun by two daughters of a king. The river buried it. Its walls came to light nine metres down, when a car park was being dug beside the avenue.",
+  "pt": "Um convento junto ao rio, começado por duas filhas de rei. O rio enterrou-o. As paredes apareceram a nove metros de fundo, quando se abria um parque de estacionamento ao lado da avenida.",
+  "ru": "Монастырь у реки, который заложили две дочери короля. Река его и похоронила. Стены нашлись на глубине девяти метров, когда рядом с проспектом рыли подземную стоянку."
+ },
+ "life": [
+  {
+   "year": 1227,
+   "what": "founded",
+   "patron": "D. Branca; D. Teresa",
+   "sure": "scholar",
+   "src": [
+    "coelho",
+    "guia",
+    "dgpc"
+   ],
+   "text": {
+    "en": "Branca, daughter of King Sancho I, chose the place called Figueira Velha, among orchards outside the wall, for a house of Friars Preacher. Her sister Teresa paid for the ground, Branca for the building. The order was a little over ten years old. A legacy of 1226 may mean that friars were here already.",
+    "pt": "D. Branca, filha de D. Sancho I, escolheu o sítio da Figueira Velha, entre pomares fora da muralha, para uma casa de frades pregadores. A irmã, D. Teresa, pagou o terreno; D. Branca pagou a obra. A ordem tinha pouco mais de dez anos. Um legado de 1226 talvez queira dizer que os frades já cá estavam.",
+    "ru": "Бранка, дочь короля Саншу I, выбрала место под названием Фигейра-Велья, среди садов за городской стеной, для дома братьев-проповедников. Землю оплатила её сестра Тереза, постройку сама Бранка. Ордену было чуть больше десяти лет. Завещание 1226 года, возможно, значит, что братья уже жили здесь."
+   }
+  },
+  {
+   "year": 1229,
+   "until": 1244,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "coelho"
+   ],
+   "text": {
+    "en": "In 1229 a citizen of Coimbra was already buried here. The house was not finished: Silvestre, archbishop of Braga from 1229 to 1244, passed by and promised forty days' indulgence to every man who came to help with the works.",
+    "pt": "Em 1229 já aqui se sepultou um cidadão de Coimbra. A casa não estava acabada: D. Silvestre, arcebispo de Braga de 1229 a 1244, passou por ela e deu quarenta dias de indulgência a quem viesse ajudar nas obras.",
+    "ru": "В 1229 году здесь уже похоронили горожанина. Дом ещё строили: Силвештре, архиепископ Браги с 1229 по 1244 год, был здесь проездом и обещал сорокадневную индульгенцию каждому, кто придёт помогать."
+   }
+  },
+  {
+   "year": 1350,
+   "about": true,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "coelho",
+    "dig"
+   ],
+   "text": {
+    "en": "The water was already doing harm. The bed of the river was rising with sand, and the friars kept raising their floors.",
+    "pt": "A água já fazia estragos. O leito do rio subia com as areias, e os frades iam levantando os pavimentos.",
+    "ru": "Вода уже вредила дому. Дно реки поднималось от песка, и братья раз за разом поднимали полы."
+   }
+  },
+  {
+   "year": 1360,
+   "until": 1362,
+   "about": true,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "bellezas",
+    "guia"
+   ],
+   "text": {
+    "en": "Vasco, archbishop of Toledo, driven out of Castile by King Pedro the Cruel, found shelter in this friary and lived in it for his last two years. On 20 February 1362 he hallowed the church of São Francisco across the river. He died a month later.",
+    "pt": "D. Vasco, arcebispo de Toledo, desterrado de Castela por D. Pedro o Cruel, acolheu-se a este convento e nele viveu os últimos dois anos. A 20 de fevereiro de 1362 sagrou a igreja de São Francisco, do outro lado do rio. Morreu um mês depois.",
+    "ru": "Вашку, архиепископ Толедо, изгнанный из Кастилии королём Педро Жестоким, нашёл приют в этом монастыре и прожил здесь последние два года. 20 февраля 1362 года он освятил церковь Сан-Франсишку за рекой. Через месяц он умер."
+   }
+  },
+  {
+   "year": 1506,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "dgpc"
+   ],
+   "text": {
+    "en": "In March a letter of the pope allowed the friars to move. They wavered, and went on mending the old house for another forty years.",
+    "pt": "Em março um diploma do papa autorizou os frades a mudar de sítio. Hesitaram, e durante mais quarenta anos foram remendando a casa velha.",
+    "ru": "В марте грамота папы разрешила братьям переехать. Они колебались и ещё сорок лет латали старый дом."
+   }
+  },
+  {
+   "year": 1539,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "On 16 October the students of the order came from Batalha and were lodged here with the others. This was the beginning of the college of São Tomás.",
+    "pt": "A 16 de outubro chegaram da Batalha os estudantes da ordem e alojaram-se aqui com os outros. Assim começou o colégio de São Tomás.",
+    "ru": "16 октября из Батальи приехали студенты ордена, их поселили здесь вместе с остальными. Так началась коллегия Сан-Томаш."
+   }
+  },
+  {
+   "year": 1546,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "dgpc",
+    "vasconcelos",
+    "guia"
+   ],
+   "text": {
+    "en": "The water was eating away walls that had never been strong, and the friars feared they would fall all at once. With leave and alms from the king they left for new ground in Rua da Sofia.",
+    "pt": "A água roía umas paredes que nunca tinham sido fortes, e temia-se que caíssem de repente. Com licença e esmolas do rei, os frades saíram para um terreno novo na Rua da Sofia.",
+    "ru": "Вода подтачивала стены, и без того непрочные, братья боялись, что они рухнут разом. С разрешения короля и на его пожертвования монахи ушли на новую землю, на улицу Софии."
+   }
+  },
+  {
+   "year": 1845,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "dig"
+   ],
+   "text": {
+    "en": "A map of the town still has a small square building here, with the names Ground of the Tower, Ruins of the Tower and Site of the Old Friary.",
+    "pt": "Uma planta da cidade ainda traz aqui uma pequena construção quadrada, com os nomes Chão da Torre, Ruínas da Torre e Sítio do Antigo Convento.",
+    "ru": "На плане города здесь ещё есть маленькая квадратная постройка с подписями: «Земля башни», «Развалины башни», «Место старого монастыря»."
+   }
+  },
+  {
+   "year": 1867,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "Nothing of the friary could be seen any more. The Ground of the Tower was one of the best-kept farms about the town. Its owner, Dr Fernandes Costa, professor of medicine, had planted mulberry trees of several kinds and was trying to raise silkworms.",
+    "pt": "Do convento já nada se via. O Chão da Torre era uma das propriedades mais bem cultivadas dos arredores. O dono, o Dr. Fernandes Costa, lente de Medicina, plantara amoreiras de várias espécies e ensaiava a criação do bicho-da-seda.",
+    "ru": "От монастыря уже ничего не было видно. «Земля башни» стала одним из лучших хозяйств в окрестностях. Хозяин, профессор медицины доктор Фернандеш Кошта, посадил тутовые деревья разных пород и пробовал разводить шелкопряда."
+   }
+  },
+  {
+   "year": 2005,
+   "about": true,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "dig",
+    "coelho",
+    "silva"
+   ],
+   "text": {
+    "en": "At Avenida Fernão de Magalhães 221 a pit was being dug for a block of flats with five floors of underground parking. At nine metres the machines came upon the walls of the friary. The work was stopped and archaeologists dug the eastern half of the plot. Their final report is dated 2010.",
+    "pt": "No n.º 221 da Avenida Fernão de Magalhães abria-se a cave de um prédio, com cinco pisos de estacionamento. A nove metros as máquinas deram com as paredes do convento. A obra parou, e os arqueólogos escavaram a metade nascente do lote. O relatório final é de 2010.",
+    "ru": "На проспекте Фернан де Магальяйнш, 221, рыли котлован под жилой дом с пятиярусной подземной стоянкой. На девяти метрах машины наткнулись на стены монастыря. Стройку остановили, восточную половину участка раскопали археологи. Их итоговый отчёт помечен 2010 годом."
+   },
+   "until": 2010
+  }
+ ],
+ "owners": [
+  {
+   "from": 1227,
+   "to": 1546,
+   "sure": "scholar",
+   "src": [
+    "coelho",
+    "guia",
+    "dgpc"
+   ],
+   "who": {
+    "en": "The Friars Preacher (Dominicans)",
+    "pt": "Ordem dos Pregadores (dominicanos)",
+    "ru": "Братья-проповедники (доминиканцы)"
+   },
+   "how": {
+    "en": "Ground bought by Teresa, building paid for by Branca, so says the order's chronicler. Townspeople left the friars goods, houses and land in their wills.",
+    "pt": "Terreno comprado por D. Teresa e obra paga por D. Branca, segundo o cronista da ordem. A gente da cidade deixava aos frades bens, casas e terras em testamento.",
+    "ru": "Землю купила Тереза, стройку оплатила Бранка, так пишет хронист ордена. Горожане завещали братьям имущество, дома и земли."
+   }
+  },
+  {
+   "from": 1867,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "guia"
+   ],
+   "who": {
+    "en": "Dr Fernandes Costa, professor of medicine at the university",
+    "pt": "Dr. Fernandes Costa, lente de Medicina na Universidade",
+    "ru": "Доктор Фернандеш Кошта, профессор медицины университета"
+   },
+   "how": {
+    "en": "Owner of the Ground of the Tower in the guide book of 1867. How the ground had come to him, and from whom, is not said.",
+    "pt": "Dono do Chão da Torre no guia de 1867. Não se diz como nem de quem lhe veio.",
+    "ru": "Владелец «Земли башни», по путеводителю 1867 года. Как и от кого она ему досталась, не сказано."
+   }
+  }
+ ],
+ "best": {
+  "from": 1229,
+  "to": 1350,
+  "sure": "scholar",
+  "src": [
+   "coelho"
+  ],
+  "text": {
+   "en": "Friar Paio of Coimbra preached here. We have 407 of his sermons, the largest collection left from medieval Portugal. The lives of the first brothers, a book that went round the order in 1259, already told of his preaching and his wonders. People of the town chose to be buried with the friars. The church had altars of Saint Giles, Saint Irene and Saint Catherine; the cloister had two storeys, and the chapter house opened on the upper one.",
+   "pt": "Aqui pregou Frei Paio de Coimbra. Restam 407 sermões seus, o maior conjunto do Portugal medieval. As vidas dos primeiros irmãos, livro que correu na ordem em 1259, já falavam da sua pregação e dos seus milagres. Gente da cidade escolhia sepultura junto dos frades. A igreja tinha altares de São Frei Gil, Santa Iria e Santa Catarina; o claustro tinha dois pisos, e a sala do capítulo abria para o de cima.",
+   "ru": "Здесь проповедовал брат Пайу из Коимбры. До нас дошло 407 его проповедей, самое большое собрание от средневековой Португалии. Жития первых братьев, книга, разошедшаяся по ордену в 1259 году, уже рассказывали о его проповеди и чудесах. Горожане завещали похоронить себя у братьев. В церкви были алтари святого Жиля, святой Ирии и святой Екатерины; клуатр был в два этажа, и зал капитула открывался на верхний."
+  }
+ },
+ "today": {
+  "year": 2019,
+  "sure": "scholar",
+  "src": [
+   "dig",
+   "coelho",
+   "note"
+  ],
+  "text": {
+   "en": "Nothing to see. The site lies behind the former Hotel Almedina on Avenida Fernão de Magalhães, under a block of flats and shops with a deep car park. What became of the walls after the dig we did not find in print; a note on a local blog says that they were judged too deep to be shown.",
+   "pt": "Nada se vê. O sítio fica nas traseiras do antigo Hotel Almedina, na Avenida Fernão de Magalhães, debaixo de um prédio de habitação e comércio com estacionamento fundo. Não achámos publicado o que se fez às paredes depois da escavação; uma nota num blogue local diz que as acharam fundas de mais para se mostrarem.",
+   "ru": "Смотреть не на что. Место за бывшей гостиницей «Алмедина» на проспекте Фернан де Магальяйнш занято домом с квартирами, магазинами и глубокой стоянкой. Что стало со стенами после раскопок, в печати мы не нашли; в местном блоге пишут, что их сочли слишком глубокими для показа."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "When the river rose, the friars rang a bell. That was the custom, writes the order's historian Luís de Sousa, and rich and poor answered it alike. They made their way through the flood, often at the risk of their lives, with so many alms that the house had stores for days after the water had gone.",
+    "pt": "Quando o rio subia, os frades tocavam o sino. Era o costume, escreve Frei Luís de Sousa, cronista da ordem, e acudiam ricos e pobres. Atravessavam a cheia, muitas vezes com risco de vida, e traziam tantas esmolas que a casa ficava provida para muitos dias.",
+    "ru": "Когда поднималась река, братья звонили в колокол. Таков был обычай, пишет историк ордена Луиш де Соза, и на зов шли и богатые, и бедные. Они пробирались через разлив, часто с риском для жизни, и приносили столько, что припасов хватало ещё надолго."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "dig",
+    "guia"
+   ],
+   "text": {
+    "en": "The order's historian Luís de Sousa saw why the river rose. When the friary was founded it ran deep between its banks. Then people ploughed the hills upstream. Each winter the rain washed the loosened soil down, and the hills were left bare to the rock while the fields below drowned in sand.",
+    "pt": "O cronista Luís de Sousa percebeu porque subia o rio. Quando se fundou o convento, corria fundo entre as margens. Depois lavraram-se os montes, rio acima. Todos os invernos a chuva trazia a terra solta, e ficavam os montes em rocha nua e os campos de baixo cobertos de areia.",
+    "ru": "Историк ордена Луиш де Соза понял, отчего поднялась река. Когда основали монастырь, она текла глубоко между берегами. Потом выше по течению распахали холмы. Каждую зиму дождь смывал рыхлую землю вниз, холмы оголялись до скалы, а поля внизу тонули в песке."
+   }
+  }
+ ],
+ "told": {
+  "en": "Stand on Avenida Fernão de Magalhães and think of nine metres of earth under your feet. So deep lay the friary of São Domingos. In 1227 two daughters of King Sancho settled the Friars Preacher here, on a bank full of orchards. The river ran deep and low then. Friar Paio spoke here, and more than four hundred of his sermons have come down to us. But upstream the hills were being cleared and ploughed. Sand came down with the winter floods, and the river bed rose. The friars raised their floors, and the water followed. In some winters the house stood for days like an island. Then the friars rang their bell, and people came through the flood with alms. The pope let them go in 1506, yet they stayed another forty years. In 1546 they moved to Rua da Sofia. The river finished the work, layer upon layer; in one of the layers lay the pots thrown out by the potters next door. A map of 1845 still marks the ruins of a tower. Twenty years later there was a farm with mulberry trees. Then came an avenue and houses. At the beginning of our century somebody dug a car park, and at nine metres there were the walls.",
+  "pt": "Pare na Avenida Fernão de Magalhães e pense em nove metros de terra debaixo dos pés. A essa fundura estava o convento de São Domingos. Em 1227 duas filhas de D. Sancho trouxeram para aqui os frades pregadores, para uma margem cheia de pomares. O rio corria então fundo. Aqui falou Frei Paio, e chegaram até nós mais de quatrocentos sermões seus. Mas rio acima desbravavam-se e lavravam-se os montes. A areia vinha com as cheias do inverno, e o leito subia. Os frades levantavam o chão, e a água vinha atrás. Houve invernos em que a casa ficou dias seguidos feita ilha. Então os frades tocavam o sino, e a gente vinha pela cheia com esmolas. O papa deixou-os sair em 1506, e eles ainda ficaram quarenta anos. Em 1546 mudaram-se para a Rua da Sofia. O rio acabou o trabalho, camada sobre camada; numa delas estava a louça que os oleiros vizinhos deitavam fora. Uma planta de 1845 ainda marca as ruínas de uma torre. Vinte anos depois havia ali uma quinta com amoreiras. Vieram depois a avenida e os prédios. No começo deste século abriu-se um parque de estacionamento, e a nove metros lá estavam as paredes.",
+  "ru": "Встаньте на проспекте Фернан де Магальяйнш и представьте девять метров земли у себя под ногами. На такой глубине лежал монастырь Сан-Домингуш. В 1227 году две дочери короля Саншу поселили здесь братьев-проповедников, на берегу, полном садов. Река текла тогда глубоко внизу. Здесь говорил брат Пайу, до нас дошло больше четырёхсот его проповедей. Но выше по реке сводили лес и пахали холмы. С зимними паводками приходил песок, и дно поднималось. Братья поднимали полы, вода шла следом. Бывали зимы, когда дом по нескольку дней стоял островом. Тогда братья звонили в колокол, и люди шли через разлив с подаянием. Папа отпустил их в 1506 году, а они пробыли ещё сорок лет. В 1546 году монастырь перебрался на улицу Софии. Река довершила дело, слой за слоем; в одном из слоёв лежала посуда, которую выбрасывали соседи-гончары. План 1845 года ещё отмечает развалины башни. Двадцать лет спустя тут была усадьба с тутовыми деревьями. Потом провели проспект, построили дома. В начале нашего века рыли подземную стоянку, и на девяти метрах показались стены."
+ },
+ "looks": [
+  {
+   "from": 1227,
+   "to": 1546,
+   "sure": "scholar",
+   "src": [
+    "coelho",
+    "dig",
+    "guia"
+   ],
+   "text": "No plan is published. Known: a church with several side altars (one of Our Lady of the Rosary from the end of the 15th century), a cloister of two storeys with the chapter-house door opening on the upper one, a bell tower, a fenced ground with outbuildings, all on the flat right bank by the potters' landing, with orchards round it at first. The walls were not strong, says the order's historian. The dig went from 12.5 to 8.5 m above sea level; the street today is some nine metres above the ruins. Draw it plain and low, in rubble and lime with tiled roofs; this last is our guess."
+  },
+  {
+   "from": 1546,
+   "to": 1867,
+   "sure": "document",
+   "src": [
+    "dig",
+    "guia"
+   ],
+   "text": "A ruin sinking into sand and mud, at the end only the stump of the square tower in open ground between the potters' yards and Rua Direita. By 1867 nothing: a tended river farm with rows of mulberry trees."
+  }
+ ],
+ "open": [
+  "The year of the founding: the order's chronicler has 1227; a legacy of 1226 may be older. Whether Branca or Teresa was the real founder is also in dispute.",
+  "The first prior: Friar João (the chronicler, as Coelho and Matos quote him) or Friar Paio (the guides of 1831 and 1867). The book of 1831 has Paio die in 1267.",
+  "When the new friary was begun: works from 1543 (Coelho and Matos), leave to move only in 1546 (DGPC).",
+  "The year of the dig: the paper of 2013 gives none, a local blog says the beginning of the millennium, the final report (V. Dias and R. C. da Silva, typed) is of 2010. The full study of the friary, with a plan of the church, was announced and we have not found it printed.",
+  "What was done with the walls after the dig. The pit for the building was to be 15 m deep, below the floors of the friary.",
+  "Whose the ground was between 1546 and the 19th century, and who built the block of flats.",
+  "A. Nogueira Gonçalves had put the friary about a hundred metres away, at the foot of Rua Direita. An editor's note in Vasconcelos's text has the ruins twelve metres deep, under the Hotel Almedina itself.",
+  "No old picture of it is known; Hoefnagel's view of about 1567 shows buildings on this bank that may belong to it."
+ ],
+ "sources": [
+  {
+   "id": "dig",
+   "author": "Sara Almeida, Ricardo Costeira da Silva, Vítor Dias, João Perpétuo",
+   "title": "O lugar da Torre dos Sinos (Convento Velho de S. Domingos), Coimbra",
+   "year": 2013,
+   "page": "Velhos e Novos Mundos, pp. 483-488",
+   "read": "whole",
+   "file": "library/domingos-2013/almeida-2013-lugar-da-torre-dos-sinos-convento-velho-de-s-domingos-coimbra.pdf"
+  },
+  {
+   "id": "dgpc",
+   "author": "Direção-Geral do Património Cultural",
+   "title": "Igreja de São Domingos (capela-mor) inacabada",
+   "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=69811",
+   "read": "whole",
+   "file": "library/web/imovel-patrimoniocultural-gov-pt-detalhes-php-code-69811-55d425/original.html"
+  },
+  {
+   "id": "coelho",
+   "author": "Maria Helena da Cruz Coelho, João José da Cunha Matos",
+   "title": "O Convento velho de S. Domingos de Coimbra. Contributo para a sua história (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1986,
+   "page": "Arquivo Histórico Dominicano Português III/2",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171121/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-velho-de-s-domingos-152206",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-velho-de-s-domingos-152206.html"
+  },
+  {
+   "id": "vasconcelos",
+   "author": "António de Vasconcelos",
+   "title": "Escritos Vários Relativos à Universidade de Coimbra, vol. I (reprint) (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1987,
+   "page": "pp. 184-186",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171041/https://acercadecoimbra.blogs.sapo.pt/coimbra-colegio-de-s-tomas-108566",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-colegio-de-s-tomas-108566.html"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores (quotes at length Luís de Sousa, Historia de S. Domingos, book 3)",
+   "year": 1867,
+   "page": "25-29, 227-228",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/castro-1867/original.txt"
+  },
+  {
+   "id": "bellezas",
+   "author": "Antonio Moniz Barreto Corte Real",
+   "title": "Bellezas de Coimbra (follows Luís de Sousa, Historia de S. Domingos)",
+   "year": 1831,
+   "page": "82-84",
+   "url": "https://archive.org/download/bellezasdecoimbr00moni/bellezasdecoimbr00moni_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/bellezas.txt"
+  },
+  {
+   "id": "silva",
+   "author": "Ricardo Costeira da Silva",
+   "title": "O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra (doctoral thesis; its book list names the typed report of 2010 on Avenida Fernão de Magalhães 221)",
+   "year": 2015,
+   "page": "226, 342",
+   "read": "pages",
+   "file": "library/found/forum/s1.txt"
+  },
+  {
+   "id": "note",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Descobertas arqueológicas no subsolo do edifício da Livraria Coimbra Editora (note under the post)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171157/https://acercadecoimbra.blogs.sapo.pt/coimbra-descobertas-arqueologicas-no-383292",
+   "read": "whole",
+   "file": "library/found/castle-digs/blogs/a-coimbra-descobertas-arqueologicas-no-383292.txt"
+  }
+ ]
+}

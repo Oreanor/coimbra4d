@@ -1,0 +1,714 @@
+[
+ {
+  "year": "about 300-325",
+  "event": "The town wall is built, late Roman, round nearly 20 hectares; no castle is known in it.",
+  "part": "outer wall",
+  "how": "R",
+  "source": "J. de Alarcao, article in Portvgalia, nova serie, 42, 2021, https://doi.org/10.21747/09714290/port42a8, p. 162 (Alarcao)",
+  "shape": "The wall is older than the castle. Others date the same wall to the Visigoths (V. Correia), to Alfonso III after 878 (Nogueira Goncalves) or to Almanzor and his son, 994-1008 (Pimentel 2005, pp. 195-199)."
+ },
+ {
+  "year": "878",
+  "event": "Alfonso III of Asturias takes Coimbra and has it settled again.",
+  "part": "whole",
+  "how": "D",
+  "source": "J. de Alarcao, article in Portvgalia, nova serie, 42, 2021, https://doi.org/10.21747/09714290/port42a8, p. 160",
+  "shape": "No castle is named."
+ },
+ {
+  "year": "987",
+  "event": "Almanzor takes the town back; it is Muslim again until 1064.",
+  "part": "whole",
+  "how": "D",
+  "source": "J. de Alarcao, article in Portvgalia, nova serie, 42, 2021, https://doi.org/10.21747/09714290/port42a8, p. 160",
+  "shape": "No castle is named. A snapshot of about 1000 has a town wall with towers here, and no castle that any text or dig proves."
+ },
+ {
+  "year": "11th century",
+  "event": "Castles of the 11th century in Portugal had no keep; it was still unknown here (Barroca).",
+  "part": "keep",
+  "how": "R",
+  "source": "M. J. Barroca, Castelos medievais portugueses. Origens e evolucao (sec. IX-XIV), in La Fortaleza Medieval, 1998, pp. 13-30, https://medievalistas.es/wp-content/uploads/2023/09/04.pdf, p. 21 of the volume (his example: S. Martinho de Mouros)",
+  "shape": "Whatever Sesnando had on this spot, it was not the square keep."
+ },
+ {
+  "year": "1064-1091",
+  "event": "Count Sesnando Davides rebuilds and strengthens the town.",
+  "part": "whole",
+  "how": "D",
+  "source": "Livro Preto, text dated 1085 (perhaps forged), after A. Filipe Pimentel, A Morada da Sabedoria I, 2005, p. 220",
+  "shape": "A small castle on this spot in his time is only \"possible\" (Alarcao 2021, pp. 162-163). Alarcao and Anjinho also think of a castle of the counts lower down, by the Belcouce gate."
+ },
+ {
+  "year": "1064, 20 January - 9 July",
+  "event": "Fernando I of Leon besieges and takes Coimbra. The Christian chronicle says engines broke the town wall; the Arab one (Ibn Idhari) says the governor went over to the besiegers and the town was then stormed.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "sources in J. de Alarcao, article in Portvgalia, nova serie, 42, 2021, https://doi.org/10.21747/09714290/port42a8, p. 160; A. Filipe Pimentel, A Morada da Sabedoria I, 2005, p. 219; dates: M. H. da Cruz Coelho 2013, pp. 11-12",
+  "shape": "The fight is for the town wall. No keep or castle is named in either account. The tale that a few Moorish knights held out one more day in the castle is of the 17th century (Coelho Gasco)."
+ },
+ {
+  "year": "1087, 1088",
+  "event": "The Porta do Sol (Sun Gate) is first named in deeds.",
+  "part": "town gate",
+  "how": "D",
+  "source": "Livro Preto 349 and 390A = Diplomata et Chartae 673 and 714",
+  "shape": "A gate on the sunrise side of the town. That it is the later castle gate is the usual opinion, not a proof (Anjinho, post on the Genicoca gate, 4 Oct 2020)."
+ },
+ {
+  "year": "1088, 1 March",
+  "event": "A deed speaks of a house by a gate, once Count Sesnando's own.",
+  "part": "town gate",
+  "how": "D",
+  "source": "Livro Preto 21 = Diplomata et Chartae 700",
+  "shape": "Which gate is disputed: Almedina (Ventura, Alarcao), the castle gate (Vasconcelos), Porta do Sol or da Traicao (Pimentel, note 423, p. 248, who calls the castle here \"future\")."
+ },
+ {
+  "year": "1094",
+  "event": "The Porta da Traicao (postern on the south) is named; its horseshoe arch was still seen in the 19th century.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "A. Filipe Pimentel, A Morada da Sabedoria I, 2005, pp. 195-199",
+  "shape": "For Pimentel the horseshoe arch puts this wall in the time of Almanzor or his son; Alarcao keeps the late Roman date and lets the gates be rebuilt."
+ },
+ {
+  "year": "1108",
+  "event": "A reform of the town wall by Teresa is put in 1108, and a little earlier a private man is said to have rebuilt the towers of the Porta da Traicao.",
+  "part": "outer wall",
+  "how": "R",
+  "source": "inventory sheet of the city (2011), https://www.uc.pt/site/assets/files/685079/otherbuildings.pdf, p. 3, after the state inventory",
+  "shape": "It does not agree with the usual story that Teresa rebuilt the Porta do Sol after the siege of 1117. The deed itself (Documentos Regios I, no. 59) could not be opened."
+ },
+ {
+  "year": "1111, 26 May",
+  "event": "Count Henrique gives the town its charter after it had resisted him; the alcaide is to be a townsman.",
+  "part": "whole",
+  "how": "D",
+  "source": "A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, pp. 265-266",
+  "shape": "There is an alcaide, that is a commander of a fortress, by now."
+ },
+ {
+  "year": "1112-1128",
+  "event": "The Porta do Sol is rebuilt under Countess Teresa.",
+  "part": "town gate",
+  "how": "D",
+  "source": "Documentos Medievais Portugueses, Documentos Regios I, no. 59, as cited in J. de Alarcao, article in Portvgalia, nova serie, 42, 2021, https://doi.org/10.21747/09714290/port42a8, p. 163",
+  "shape": "The gate beside the later castle is work of the early 12th century at the latest in its older part."
+ },
+ {
+  "year": "1117, June",
+  "event": "The emir Ali ibn Yusuf besieges Coimbra for about twenty days, burns the suburbs and cannot break the walls.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "Chronica Gothorum and Arab chronicles, after A. Filipe Pimentel, A Morada da Sabedoria I, 2005, p. 303 and note 623",
+  "shape": "A 17th-century writer (Pedro Alvares Nogueira) says the enemy got in and Teresa with bishop Goncalo held out in \"the castle\". Vasconcelos believed it, Pierre David denied it; Pimentel says \"castle\" could then only mean the royal palace (Alcacova)."
+ },
+ {
+  "year": "1126-1166",
+  "event": "The alcaides of Coimbra are known by name: Goncalo Dias (1126-1137), Rodrigo Pais (1137-1154), Cerveira (from 1166).",
+  "part": "whole",
+  "how": "D",
+  "source": "M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-1, after L. Ventura and the Livro Santo of Santa Cruz",
+  "shape": "A royal commander sits here without a break in the very years in which the keep is thought to be built."
+ },
+ {
+  "year": "1137",
+  "event": "A \"Porta Mourisca\" (Moorish gate) is named; it may be the same gate.",
+  "part": "town gate",
+  "how": "R",
+  "source": "A. Carneiro da Silva, Estampas Coimbras I, p. 27, after A. Filipe Pimentel, A Morada da Sabedoria I, 2005, note 380",
+  "shape": "On this word Fernandes Martins (Biblos XXVII, 1951) drew the gate as a horseshoe arch between two towers: his conjecture."
+ },
+ {
+  "year": "1154",
+  "event": "The geographer al-Idrisi describes Coimbra with strong walls and three gates; he names no castle.",
+  "part": "whole",
+  "how": "D",
+  "source": "A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, p. 267",
+  "shape": "Silence, not proof; but a tall keep would have been worth naming."
+ },
+ {
+  "year": "1160-1174",
+  "event": "The oldest dated keeps of Portugal are all Templar: Tomar 1160, Penas Roias 1166 or 1172, Pombal and Almourol 1171, Longroiva 1174. Barroca thinks the first ones may go back to the first half of the 12th century, but none is dated.",
+  "part": "keep",
+  "how": "R",
+  "source": "M. J. Barroca, Do Castelo da Reconquista ao Castelo Romanico, Portugalia n.s. 11-12, 1990-91, https://repositorio-aberto.up.pt/handle/10216/8327, p. 121; M. J. Barroca, Castelos medievais portugueses. Origens e evolucao (sec. IX-XIV), in La Fortaleza Medieval, 1998, pp. 13-30, https://medievalistas.es/wp-content/uploads/2023/09/04.pdf",
+  "shape": "Comparison, not proof: a keep at Coimbra under Afonso Henriques (1128-1185) fits, most easily from about 1150 on. Such keeps stand alone in the yard on the highest ground, with no opening below and a door on the first floor reached by a wooden stair that could be taken in."
+ },
+ {
+  "year": "reign of Afonso Henriques, probably about 1150-1185",
+  "event": "The square keep is built, of squared stone like that of the Old Cathedral and with the same masons marks.",
+  "part": "keep",
+  "how": "R",
+  "source": "V. Correia 1932, p. 231; A. Nogueira Goncalves, Inventario Artistico, Cidade de Coimbra, pp. 1b-2; both after A. Filipe Pimentel, A Morada da Sabedoria I, 2005, note 419, p. 248",
+  "shape": "No dated stone and no charter is known for it: the only evidence is the masonry. The 18th century gave the keep to King Dinis (Coimbra Gloriosa) or to Fernando."
+ },
+ {
+  "year": "undated",
+  "event": "A second Latin line, inside the same tower, calls it \"Quinaria turris Herculea fundata manu\".",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note IV; A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, p. 241",
+  "shape": "It is the seed of the legend that Hercules built it. The people called it the Tower of Hercules by 1573."
+ },
+ {
+  "year": "1198 and 1211, as a pair",
+  "event": "These two stones of Coimbra are the only royal building inscriptions on any fortress of Portugal before the middle of the 13th century; many-sided keeps elsewhere are all of King Dinis or later.",
+  "part": "five-sided tower",
+  "how": "R",
+  "source": "M. J. Barroca, Castelos medievais portugueses. Origens e evolucao (sec. IX-XIV), in La Fortaleza Medieval, 1998, pp. 13-30, https://medievalistas.es/wp-content/uploads/2023/09/04.pdf, pp. 28-30",
+  "shape": "The tower of 1198 has no fellow in the country but Belcouce. Those who trust the stone (Barroca) call it early; the one who doubts (Anjinho) does so for this reason."
+ },
+ {
+  "year": "1198 (Era 1236), before 1 September",
+  "event": "The five-sided tower is built (Barroca: begun) by order of King Sancho I, son of Afonso and Mafalda, in the 13th year of his reign with Queen Dulce, the 133rd (or 134th) from the taking of Coimbra by King Fernando, Pedro being bishop.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "stone of 0.90 x 0.36 m that stood over the tower door; reading of J. P. Ribeiro in Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, pp. 17-18; critical edition: M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-1, no. 205, pp. 530-538 (limestone, MNMC inv. 661, not found in the stores by him)",
+  "shape": "Three ways of dating in one text agree on 1198. Barroca keeps it: before 1 September 1198, when Queen Dulce died. The false reading Era 1232 (1194) goes back to Fr. Leao de S. Tomas, 1644; for the date 1189 of popular pages no ground was found. Anjinho (handout, 2023) puts the tower in the 13th or 14th century by its shape, against the stone."
+ },
+ {
+  "year": "1209-1211",
+  "event": "The Belcouce tower at the other end of the wall is built, five-sided too, with an inscription of the same make.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. II, p. 120",
+  "shape": "A dated sister of the five-sided tower."
+ },
+ {
+  "year": "1210",
+  "event": "King Sancho I leaves in his will money kept in the towers of Coimbra.",
+  "part": "whole",
+  "how": "D",
+  "source": "will of Sancho I, cited in I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (III)",
+  "shape": "The towers are strong enough to be a treasury."
+ },
+ {
+  "year": "13th century",
+  "event": "Fernao Fernandes Cogominho is alcaide-mor of Coimbra.",
+  "part": "whole",
+  "how": "D",
+  "source": "M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-1",
+  "shape": ""
+ },
+ {
+  "year": "1246-1248",
+  "event": "The alcaide Martim de Freitas holds the castle for the deposed Sancho II against his brother, the later Afonso III; the story says he gave up the keys only after seeing the king dead in Toledo.",
+  "part": "castle gate",
+  "how": "R",
+  "source": "told in A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, pp. 248-250, and in A. M. Simoes de Castro, Guia historico do viajante em Coimbra, 1867, pp. 146-148, https://archive.org/details/gri_33125000191813",
+  "shape": "A castle that can stand a siege with its own alcaide. The scene in Toledo is late and is held to be a legend."
+ },
+ {
+  "year": "1266-1324",
+  "event": "Kings Afonso III (1266) and Dinis limit the fee that prisoners pay to the alcaide to five soldos; the letter of 6 July 1324 says it of prisoners \"in the castle\".",
+  "part": "whole",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchments, no. I and VII (6 July 1324)",
+  "shape": "The alcaide keeps his prison in the castle by 1324 at the latest, long before 1573."
+ },
+ {
+  "year": "1269",
+  "event": "Vasco Afonso is alcaide of Coimbra.",
+  "part": "whole",
+  "how": "D",
+  "source": "A. Filipe Pimentel, A Morada da Sabedoria I, 2005, note 1209",
+  "shape": ""
+ },
+ {
+  "year": "1312, 12 May",
+  "event": "King Dinis writes to the alcaide of Coimbra.",
+  "part": "whole",
+  "how": "D",
+  "source": "A. Filipe Pimentel, A Morada da Sabedoria I, 2005, note 1209",
+  "shape": "No building work of Afonso III or Dinis on this castle was found in any text read."
+ },
+ {
+  "year": "before 1367",
+  "event": "The kings keep treasure in a tower of the castle at Lisbon, Santarem and, in the same way, Porto and Coimbra.",
+  "part": "keep",
+  "how": "D",
+  "source": "Fernao Lopes, Chronica de el-rei D. Pedro, ch. XII, 1895 ed., p. 50, https://archive.org/details/chronicadeelreid00lope",
+  "shape": "One tower of the castle is a locked treasury with its own keepers; the tower is not named."
+ },
+ {
+  "year": "1367-1383",
+  "event": "A broken stone names Martim Alvernaz as the man in charge of works of King Fernando.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-2, no. 642, pp. 1799-1803 (MNMC inv. 10130 and 10073)",
+  "shape": "Its place in the town is unknown, most likely the wall."
+ },
+ {
+  "year": "1373, February",
+  "event": "Enrique II of Castile marches past; his army lodges round the town (at the palace by Santa Clara, S. Francisco, Sant'Ana), and there is only a skirmish on the bridge. Queen Leonor is inside and bears Beatriz.",
+  "part": "whole",
+  "how": "D",
+  "source": "Fernao Lopes, Chronica de el-rei D. Fernando, 1895 ed., vol. 2, https://archive.org/details/chronicadeelfern00lope, pp. 39-40",
+  "shape": "The scare after which the great works of July 1373 start."
+ },
+ {
+  "year": "1373, 29 July",
+  "event": "King Fernando makes everybody within ten to twelve leagues serve on the lengths of wall, the towers and the barbicans of Coimbra.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, letters of the kings, fl. 16v (Era 1411)",
+  "shape": "A great campaign on the whole wall; a barbican (low outer wall) is named."
+ },
+ {
+  "year": "1374-1375",
+  "event": "The alcaide-mor of the castle is Goncalo Mendes de Vasconcelos (24 June 1374), then Rodrigo Afonso (14 June 1375).",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchments XXV and XXX",
+  "shape": ""
+ },
+ {
+  "year": "1374, 24 July (Era 1412)",
+  "event": "King Fernando has a \"new tower\" of the castle made; the stone with the royal arms and those of Queen Leonor Teles stood over its door.",
+  "part": "keep",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, pp. 22-23, no. 12: 1.02 m wide, 0.78 m high; came from the castle in 1773; critical edition: M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-2, no. 650, pp. 1822-1827 (MNMC inv. 662)",
+  "shape": "WHICH tower is not said. Borges de Figueiredo, the Institute and Barroca take it for the \"Torre das Mulheres\" (tower of the Women), which stood against the keep: not the keep itself, though it is put under \"keep\" here for want of a better word; A. F. Barata (1874) thought of the keep itself."
+ },
+ {
+  "year": "1376, 7 February",
+  "event": "King Fernando writes that he wants the town fortified with towers, a barbican and a ditch; the council builds these and the king \"our tower\"; a third of the labour owed for twelve leagues round goes to the tower.",
+  "part": "forewall",
+  "how": "D",
+  "source": "letter printed by Fr. M. dos Santos, 1727, p. 193, in M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-2, no. 650, pp. 1826-1827, and vol. I, p. 346",
+  "shape": "The barbican and the ditch are work of 1373-1376 and after. Nothing earlier speaks of them: a model of 1185 should have neither."
+ },
+ {
+  "year": "1376, 6 April",
+  "event": "A list of what each place pays for the works in Coimbra leaves out the towns that the king took for \"the work of the tower\" he is having made.",
+  "part": "keep",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchment XXXI (Era 1414)",
+  "shape": "The new tower was still in building two years later: a large work."
+ },
+ {
+  "year": "1384, early",
+  "event": "Juan I of Castile comes before Coimbra. Goncalo Mendes de Vasconcelos holds the castle, Count Goncalo the town with 350 lances: two commands. There is no assault, only arrows and a skirmish; the talks are held at the bridge.",
+  "part": "whole",
+  "how": "D",
+  "source": "Fernao Lopes, Chronica de el-rei D. Joao I, part I, 1897 ed., https://archive.org/details/chronicadeelreid0103lopeuoft, ch. LXXIV, LXXIX-LXXXII, vol. II, pp. 15-17, 25-33",
+  "shape": "The castle is shut off from the town and can be held alone."
+ },
+ {
+  "year": "1384, spring",
+  "event": "Nuno Alvares Pereira speaks with the alcaide at a postern of the castle, on its outer side.",
+  "part": "castle gate",
+  "how": "D",
+  "source": "Fernao Lopes, Chronica de el-rei D. Joao I, part I, 1897 ed., https://archive.org/details/chronicadeelreid0103lopeuoft, ch. CXXVII, pp. 160-162",
+  "shape": "The castle had a small door of its own to the open country, apart from the town gate."
+ },
+ {
+  "year": "1385, April",
+  "event": "Joao I, chosen king at Coimbra, has Vasco Martins de Melo slip in and take the castle while the alcaide is out; he then gives it to Lopo Vasques de Sequeira for life.",
+  "part": "castle gate",
+  "how": "D",
+  "source": "Fernao Lopes, Chronica de el-rei D. Joao I, part II, https://archive.org/details/chronicadeelreid0406lopeuoft, ch. V, vol. IV, pp. 27-28",
+  "shape": "No siege and no damage."
+ },
+ {
+  "year": "1385, August",
+  "event": "Castilian troops fight at the Almedina gate; the castle is not attacked.",
+  "part": "whole",
+  "how": "R",
+  "source": "only in Wikipedia (pt), Castelo de Coimbra, and pages that copy it; not found in the parts of Fernao Lopes read",
+  "shape": ""
+ },
+ {
+  "year": "about 1400",
+  "event": "Anjinho's picture of the gate: the outer gate led first into the castle, and a second door, at a right angle, from there into the town.",
+  "part": "castle gate",
+  "how": "R",
+  "source": "I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (IV)",
+  "shape": "For the snapshot of 1500: no straight street through the gate yet."
+ },
+ {
+  "year": "1413, 11 August",
+  "event": "Coimbra is freed from works elsewhere because it has to mend its own walls, the enclosure of the tower of Dona Joana and other towers.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchment LIV (Era 1451)",
+  "shape": ""
+ },
+ {
+  "year": "1448",
+  "event": "The Infante Pedro, duke of Coimbra, has the king's envoy shown over the whole castle of Coimbra, to prove that it is neither armed nor provisioned; his store of arms is in the town.",
+  "part": "whole",
+  "how": "D",
+  "source": "Rui de Pina, Chronica de el-rei D. Affonso V, ch. XCIII-XCIV, 1901 ed., vol. II, pp. 41-42, https://archive.org/details/chronicadeelreid00pinauoft",
+  "shape": "In the 15th century the castle is one of the duke's two chief castles, but stands empty; he himself lives in the palace."
+ },
+ {
+  "year": "1449, spring",
+  "event": "The king means to besiege the Infante Pedro in Coimbra, a town held to be too strong to take quickly; Pedro marches out on 5 May and falls at Alfarrobeira. There is no siege.",
+  "part": "whole",
+  "how": "D",
+  "source": "Rui de Pina, same work, ch. CXII, CXVI-CXVII, vol. II, pp. 75-76, 87-89",
+  "shape": "No damage to walls or castle."
+ },
+ {
+  "year": "1472, 31 May",
+  "event": "A vineyard \"at the castle gate\" is sold; it is bounded by the paved road, by vineyards, and by the road that goes round the barbican.",
+  "part": "forewall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchment LXXXIX",
+  "shape": "Outside the castle gate there is a barbican with a road round it, and then vineyards: no houses."
+ },
+ {
+  "year": "1517-1526",
+  "event": "The town wall is repaired by order of the king.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. II (declaration of 26 October 1526); A. Filipe Pimentel, A Morada da Sabedoria I, 2005, p. 413",
+  "shape": ""
+ },
+ {
+  "year": "1520, 9 May",
+  "event": "A deed walks round the common ground outside: from the Eira das Patas by the paved road to the castle gate, and along the walls to Porta Nova; the old Jewish cemetery lies on the slope.",
+  "part": "ground",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, parchments, pp. 61-62",
+  "shape": "Bare common land north and east of the castle, with one paved road up to its gate."
+ },
+ {
+  "year": "1535",
+  "event": "The district (Correicao) prison is added to the prison already in the castle.",
+  "part": "houses",
+  "how": "R",
+  "source": "I. Anjinho, handout of 2023 (copy: https://fotos.web.sapo.io/i/Bd217fe3c/22484225_gpiNp.jpeg through web.archive.org)",
+  "shape": ""
+ },
+ {
+  "year": "1537 and after",
+  "event": "The University settles in Coimbra; the ways up to the royal palace from the east are opened.",
+  "part": "town gate",
+  "how": "R",
+  "source": "I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (IV)",
+  "shape": "The straight street from the castle gate to the palace becomes the main way in only from now on."
+ },
+ {
+  "year": "1549-1568",
+  "event": "The college of S. Jeronimo gets the land north of the castle and builds on the town wall from the castle gate towards the Jesuits; its dormitory was to stand on some 44 bracas (about 97 m) of that wall.",
+  "part": "outer wall",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, letter of 22 August 1561; A. de Vasconcelos, Escritos Varios I, pp. 236-240",
+  "shape": "North of the gate the wall disappears under a college from about 1565 on."
+ },
+ {
+  "year": "1561, 8 March",
+  "event": "The queen regent answers the council about the castle \"which is about to fall\".",
+  "part": "whole",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note VII (letter in the municipal archive, Provisoes e Capitulos de Cortes, fl. 34)",
+  "shape": ""
+ },
+ {
+  "year": "1561, 25 October",
+  "event": "The land between the enclosure of the Jesuits and the castle gate, on the slope of Ribela, may be let to the Jesuits.",
+  "part": "ground",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. I-II",
+  "shape": "The slope outside the wall north of the gate was still open town land."
+ },
+ {
+  "year": "1566, 7 March",
+  "event": "The king has ordered steps on the widening and repair of the prison and the towers of the castle.",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. I, letter of 7 March 1566, fl. 26",
+  "shape": ""
+ },
+ {
+  "year": "1568-1570",
+  "event": "King Sebastiao rebuilds the aqueduct, which ends at the castle.",
+  "part": "cistern",
+  "how": "D",
+  "source": "see docs/landmarks/coimbra-17c.md; A. Filipe Pimentel, A Morada da Sabedoria I, 2005, note 381",
+  "shape": "A trough stood outside the castle gate; its waste water was given to S. Jeronimo on 30 June 1622 (Indices e Summarios)."
+ },
+ {
+  "year": "1569, 22 June",
+  "event": "The alcaide-mor, the Duke of Aveiro, names the jailer of the castle.",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. I",
+  "shape": ""
+ },
+ {
+  "year": "1573",
+  "event": "The castle is divided: one part for the prison, the other for the alcaide; the old castle gate becomes the town gate.",
+  "part": "castle gate",
+  "how": "R",
+  "source": "I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (IV)",
+  "shape": ""
+ },
+ {
+  "year": "1573, tower of Hercules",
+  "event": "From the estimate: a new floor of mortar under a tiled roof on a stone post 3.74 m high, a wall 0.55 m thick and 1.76 m high all round under the roof, a slab-paved walk between it and the merlons with stone spouts; an open wall-walk leads to the tower.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note VII",
+  "shape": "From 1573 the five-sided tower carries a low tiled roof inside its merlons; before that it was open or had an older roof on a wooden post."
+ },
+ {
+  "year": "1573, tower of the Women",
+  "event": "From the estimate: an upper room with a splayed window to S. Martinho with two iron bars; a dark lower room to be whitewashed; a walk between roof and merlons, spouts jutting 0.22 m; the quoins and the outer face repaired and plastered.",
+  "part": "keep",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note VII",
+  "shape": "A third tower, plastered outside. A stone stair goes from the upper room of the keep to its roof: it stands against the keep and is lower than it."
+ },
+ {
+  "year": "1573, the great house",
+  "event": "From the estimate: in the great house of the alcaide a ruined wall over a slit window is made good, a window is walled up and a smaller one opened higher.",
+  "part": "houses",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note VII",
+  "shape": ""
+ },
+ {
+  "year": "1573, 5 April",
+  "event": "Estimate of the stone, lime and timber work to be done in four months on the tower of Hercules, the tower of the Women, the keep and the great house of the alcaide, at the cost of the alcaide-mor and the town.",
+  "part": "whole",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, note VII (text printed from the Registo do archivo municipal, vol. III, fl. 250v)",
+  "shape": "The best text on the look of the castle. All towers and houses are to be tiled. See the facts."
+ },
+ {
+  "year": "1573, 7 May",
+  "event": "The king answers that the town is not bound to build the stairs of the castle.",
+  "part": "castle gate",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, letter of 7 May 1573, fl. 215v",
+  "shape": "There were outside stairs of the castle, in ruin or missing."
+ },
+ {
+  "year": "1575",
+  "event": "The fees of the jailer of the castle prison are reformed.",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. II, p. 167",
+  "shape": ""
+ },
+ {
+  "year": "1579, 23 December",
+  "event": "A man is held prisoner in the castle.",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft",
+  "shape": ""
+ },
+ {
+  "year": "1589-1591",
+  "event": "Under Philip I a Spanish castellan, D. Juan de Carvajal, commands soldiers living in the castle; on 3 January 1590 the town is told to look after them.",
+  "part": "houses",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, fasc. I and fasc. II (register, vol. VI, fl. 93v)",
+  "shape": "For some years it is a manned fort again."
+ },
+ {
+  "year": "1594",
+  "event": "Pero de Mariz, a man of Coimbra: Hercules made \"that tower of five corners\" which is still called his; its shape is unlike Greek or Roman work.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "P. de Mariz, Dialogos de varia historia, dialogue I, ch. III, ed. of 1749, pp. 14-16, https://archive.org/details/dialogosdevariah00mari",
+  "shape": "The tower was a landmark seen from the town; the legend was then in full use."
+ },
+ {
+  "year": "1607, 19 December",
+  "event": "After an escape of prisoners the king orders the alcaide-mor to repair the castle and the keep, \"which were about to fall\".",
+  "part": "keep",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft, letter of 19 December 1607, fl. 21",
+  "shape": "The keep in bad state by 1607."
+ },
+ {
+  "year": "1615, 25 July",
+  "event": "First stone of the College of the Military Orders on the south side of the castle, on the ground of the alcaide.",
+  "part": "houses",
+  "how": "D",
+  "source": "A. de Vasconcelos, Escritos Varios I, p. 267; Simoes de Castro 1867, pp. 149-150",
+  "shape": "The southern half of the castle is lost to the college."
+ },
+ {
+  "year": "early 17th century",
+  "event": "A. Coelho Gasco: the castle stands on the highest point of the town on living rock, with high towers and walls, somewhat ruined; the five-cornered tower is very old, the tower beside it less old but nobler, with much water inside.",
+  "part": "whole",
+  "how": "D",
+  "source": "A. Coelho Gasco, Conquista, antiguidade e nobreza ... de Coimbra, printed 1805, pp. 8-9, https://archive.org/details/conquistaantigui00coel",
+  "shape": "He says that King Manuel had the cistern of the keep emptied to look for treasure, and found none."
+ },
+ {
+  "year": "1622, 30 June",
+  "event": "The waste water of the trough outside the castle gate is given to the college of S. Jeronimo.",
+  "part": "cistern",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft",
+  "shape": "There was a trough with running water (from the aqueduct) outside the gate."
+ },
+ {
+  "year": "1667",
+  "event": "Three buttress arches are thrown over the \"gates of the town\" beside the castle, to hold up the church of the college of S. Jeronimo.",
+  "part": "arch",
+  "how": "R",
+  "source": "I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (IV)",
+  "shape": ""
+ },
+ {
+  "year": "1708",
+  "event": "A. Carvalho da Costa: the chapel of Bom Jesus, a wonder-working image, stands over the gate of the castle; the gate adjoins the proud tower of Hercules and another very high one, which always has water. The Latin line of Hercules is cut in a stone inside the castle.",
+  "part": "castle gate",
+  "how": "D",
+  "source": "A. Carvalho da Costa, Corografia Portugueza, vol. II, 1708, p. 11, https://archive.org/details/corografiaportug02carv_0",
+  "shape": "The chapel over the gate is older than 1708. The gate lies between, or hard by, both great towers."
+ },
+ {
+  "year": "early 18th century",
+  "event": "A chapel of the \"Senhor do Castelo\" is made on the lower arch by the gate; it is pulled down in April 1773.",
+  "part": "arch",
+  "how": "D",
+  "source": "A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, p. 245",
+  "shape": ""
+ },
+ {
+  "year": "1723, its door",
+  "event": "The letter of M. Pereira da Silva Leal on the five-sided tower: very high outside, over a steep hill, and high inside too; from the curtain wall one passed to its door, in the middle, 120 palmos (26.4 m) above the ground, by a gallery almost in ruin; well above the door the inscribed stone. Inside \"it is old and not so well built as the modern one\" (the keep).",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (III)",
+  "shape": "26.4 m is more than the tower's own height of 22.88 m, so the drop of the outer slope is in it, or it is a rough guess. The doors were at the level of the wall-walk, not at the ground."
+ },
+ {
+  "year": "1723, its inside",
+  "event": "A dressed stone stair about 9 palmos (1.98 m) wide and 25 (5.50 m) high rose to a door on the north. Within, to the right going west, a room with two narrow slits to the north; over it a lighter, larger room of the governor, and the merlons; between south and west a small vaulted cell with a round hole on top, for the flag.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "text of 1723 (Leal) as quoted in I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (III); the same words are given to Coimbra Gloriosa",
+  "shape": ""
+ },
+ {
+  "year": "1723, 5 April",
+  "event": "M. Pereira da Silva Leal to the Academy of History: the merlons of the five-sided tower are broken, the walk to it is a danger to life, its walls and floor are full of holes made by treasure hunters.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "letter quoted in I. Anjinho, Fortificacoes de Coimbra: Castelo de Coimbra, posts I-IV, https://coimbramedieval.wixsite.com/coimbramedieval (III); the treasure holes from Wikipedia (pt), Castelo de Coimbra",
+  "shape": ""
+ },
+ {
+  "year": "1733",
+  "event": "B. de Brito Botelho: two castles side by side by the aqueduct; the five-sided one has at its foot, to the height of two lances, squared stone of Anca as sharp as when it was laid, and above it another stone, eaten away, like the merlons; the other castle is square, with a cistern of great height and width.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "B. de Brito Botelho, Historia breve de Coimbra, 1733 (ed. A. F. Barata 1873), https://archive.org/details/historiabrevedec00brit",
+  "shape": "Two kinds of stone on the five-sided tower: smooth pale ashlar below, weathered stone above."
+ },
+ {
+  "year": "1733, the chapel",
+  "event": "B. de Brito Botelho names the \"Santo Cristo do Castelo\", an image of many miracles, by the college; the town has seven gates.",
+  "part": "arch",
+  "how": "D",
+  "source": "B. de Brito Botelho, Historia breve de Coimbra, 1733, https://archive.org/details/historiabrevedec00brit",
+  "shape": ""
+ },
+ {
+  "year": "1742",
+  "event": "The Duke of Aveiro is still alcaide-mor.",
+  "part": "whole",
+  "how": "D",
+  "source": "J. C. Ayres de Campos, Indices e Summarios ... Archivo da Camara Municipal de Coimbra, 1867-1872, https://archive.org/details/inventriodoarc00coimuoft",
+  "shape": ""
+ },
+ {
+  "year": "1755-1756",
+  "event": "The earthquake: the bishop's report on Coimbra tells of the college of S. Jeronimo beside the castle (the keystone of the church vault fell, the dormitories were propped with many struts) and says nothing of the castle in the part printed.",
+  "part": "whole",
+  "how": "D",
+  "source": "Torre do Tombo, PT-TT-MR-NE-02-638, images 167-171, partly transcribed at https://acercadecoimbra.blogs.sapo.pt/tag/terramoto+de+1755+efeitos+em+coimbra (through web.archive.org)",
+  "shape": "No ground to show the castle as an earthquake ruin. A blog puts the propping arches after 1755; Anjinho gives 1667."
+ },
+ {
+  "year": "1762",
+  "event": "Fr. Tomas da Encarnacao sees the stone of 1198 still at the door of the \"old castle\".",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "cited in M. J. Barroca, Epigrafia Medieval Portuguesa (862-1422), thesis, Porto 1995, https://repositorio-aberto.up.pt/handle/10216/55736, vol. II-1, p. 534",
+  "shape": ""
+ },
+ {
+  "year": "1772, 11 October",
+  "event": "The king grants the castle to the University for an observatory.",
+  "part": "whole",
+  "how": "D",
+  "source": "royal letter, Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, p. 5; Simoes de Castro 1867, p. 148",
+  "shape": ""
+ },
+ {
+  "year": "1773, spring",
+  "event": "Demolition begins: 29 March (Lobo and Martins) or 19 April (Institute, 1877).",
+  "part": "whole",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, pp. 5 and 17; Lobo and Martins, Rua Larga 57",
+  "shape": ""
+ },
+ {
+  "year": "1773, 7 August",
+  "event": "Roman gravestones come out of the foundation of the castle yard.",
+  "part": "ground",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, pp. 5-6",
+  "shape": ""
+ },
+ {
+  "year": "1774, 15 March",
+  "event": "The stone of 1198 is taken from over the door of the five-sided tower; on 19 November the tower is down, after seven months, fire and more than 8,000 cruzados.",
+  "part": "five-sided tower",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, p. 17 and note IV (after Coimbra Gloriosa)",
+  "shape": ""
+ },
+ {
+  "year": "1774, spring to November",
+  "event": "The five-sided tower is pulled down: its stone was taken off on 15 March 1774, the work took seven months and ended on 19 November.",
+  "part": "five-sided tower",
+  "how": "G",
+  "source": "inference from the dates in Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, p. 17 and note IV",
+  "shape": "Until the spring of 1774 it still stood whole."
+ },
+ {
+  "year": "1774, beginning of October",
+  "event": "Major W. Dalrymple at Coimbra: ruins of a \"Moorish castle\" are still to be seen, and an observatory is being built with great spirit under Lt. Col. Elsden.",
+  "part": "whole",
+  "how": "D",
+  "source": "W. Dalrymple, Travels through Spain and Portugal in 1774, London 1777, pp. 129-131, https://archive.org/details/10901468bsb (left Coimbra on the 4th; letters of 20 September and of October 1774)",
+  "shape": "Half ruin, half building site: the five-sided tower was still coming down."
+ },
+ {
+  "year": "1774, Couraca de Lisboa",
+  "event": "A Roman milestone comes out of the ruins of the Couraca de Lisboa beside the castle.",
+  "part": "ground",
+  "how": "D",
+  "source": "Instituto de Coimbra, Catalogo dos objectos existentes no Museu de Archeologia, 1873-1877 (Coimbra 1877), https://archive.org/details/catalogodosobjec00inst, pp. 5-7",
+  "shape": ""
+ },
+ {
+  "year": "1775, September",
+  "event": "Work on the observatory stops; its walls stand 3 m high (Borges de Figueiredo) or at least 8 m (F. B. Figueiredo).",
+  "part": "observatory",
+  "how": "R",
+  "source": "A. C. Borges de Figueiredo, Coimbra Antiga e Moderna, 1886, https://archive.org/details/coimbraantigaemo00figu, p. 240; F. B. Figueiredo 2013",
+  "shape": ""
+ },
+ {
+  "year": "2004 (found)",
+  "event": "A medieval ditch cut in the rock, still about 2.5 m deep, is found by the Almedina gate, the only one known in the town.",
+  "part": "forewall",
+  "how": "D",
+  "source": "Publico, 19 December 2004, copied at https://acercadecoimbra.blogs.sapo.pt/tag/coimbra+s%C3%A9c.+xiv",
+  "shape": "It shows that the ditch of the letter of 1376 was really dug, at least there; at the castle none has been found."
+ }
+]

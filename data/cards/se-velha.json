@@ -1,0 +1,843 @@
+{
+ "id": "se-velha",
+ "kind": "church",
+ "name": {
+  "en": "Old Cathedral",
+  "pt": "Sé Velha",
+  "ru": "Старый собор"
+ },
+ "also": [
+  "Sé de Coimbra",
+  "Igreja de Santa Maria de Coimbra",
+  "Sé Catedral de Coimbra",
+  "Igreja de São Cristóvão (sede da paróquia, de 1816 em diante)"
+ ],
+ "at": [
+  -8.426996,
+  40.208778
+ ],
+ "atSure": "sure",
+ "of": [
+  "mosque",
+  "se-velha-cloister",
+  "se-velha-press",
+  "porta-especiosa",
+  "se-velha-sacristy",
+  "se-velha-sacristy-end",
+  "se-velha-terrace",
+  "se-velha-wax-house",
+  "se-velha-spire",
+  "se-velha-bell-tower",
+  "se-velha-bell-tower-foot"
+ ],
+ "stands": "altered",
+ "from": 1064,
+ "short": {
+  "en": "The cathedral of Portugal's first kings, built like a fort in the 1100s. It lost its bishop in 1772, passed from hand to hand for a century, and was stripped back to bare Romanesque stone from 1893.",
+  "pt": "A catedral dos primeiros reis de Portugal, construída como uma fortaleza no século XII. Perdeu o bispo em 1772, andou um século de mão em mão e, a partir de 1893, voltou à pedra nua do românico.",
+  "ru": "Собор первых королей Португалии, построенный в XII веке как крепость. В 1772 году он лишился епископа, сто лет переходил из рук в руки, а с 1893 года его вернули к голому романскому камню."
+ },
+ "life": [
+  {
+   "year": 1064,
+   "what": "founded",
+   "patron": "Fernando Magno",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "alarcao21"
+   ],
+   "text": {
+    "en": "King Ferdinand of León took the town, and the bishop's seat came back to it. Old books say that he turned the mosque into the cathedral. Historians today are wary: only a dig could settle it.",
+    "pt": "O rei Fernando de Leão tomou a cidade e a sede do bispo voltou para cá. Os livros antigos dizem que fez da mesquita a catedral. Os historiadores de hoje têm reservas: só uma escavação o poderia decidir.",
+    "ru": "Король Фердинанд Леонский взял город, и сюда вернулась епископская кафедра. Старые книги говорят, что он сделал из мечети собор. Нынешние историки осторожны: решить это могли бы только раскопки."
+   }
+  },
+  {
+   "year": 1080,
+   "about": true,
+   "what": "rebuilt",
+   "patron": "Bispo D. Paterno",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "barroca"
+   ],
+   "text": {
+    "en": "Bishop Paterno rebuilt the cathedral for the new Roman rite. In 1086 it had three aisles, three apses and altars of Mary, Peter and Martin of Tours. A lintel with Mary's name, found in 1895 under a pillar, is from this church or the one after it.",
+    "pt": "O bispo D. Paterno refez a catedral para o novo rito romano. Em 1086 tinha três naves, três capelas ao fundo e altares de Santa Maria, São Pedro e São Martinho de Tours. Um lintel com o nome de Maria, achado em 1895 debaixo de um pilar, vem dessa igreja ou da seguinte.",
+    "ru": "Епископ Патерну перестроил собор под новый римский обряд. В 1086 году у него было три нефа, три апсиды и алтари Марии, Петра и Мартина Турского. Балка с именем Марии, найденная в 1895 году под одним из столбов, происходит из этой церкви или из следующей."
+   }
+  },
+  {
+   "year": 1108,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "barroca",
+    "sipa"
+   ],
+   "text": {
+    "en": "A deed of this year calls the cathedral a new church, so it seems to have been rebuilt a second time within thirty years. It was probably wrecked when a Muslim army attacked the town in 1117.",
+    "pt": "Um documento deste ano chama à catedral igreja nova: parece, portanto, que foi refeita segunda vez em trinta anos. É provável que tenha sido destruída no ataque muçulmano de 1117.",
+    "ru": "Грамота этого года называет собор новой церковью: похоже, за тридцать лет его перестроили во второй раз. Вероятно, он погиб, когда в 1117 году на город напало мусульманское войско."
+   }
+  },
+  {
+   "year": 1140,
+   "about": true,
+   "what": "built",
+   "patron": "D. Afonso Henriques e os bispos de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "wiki",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The present church was begun. The books disagree on the year: some say between 1128 and 1146, others that work went on in earnest only from about 1162, under Bishop Miguel Salomão.",
+    "pt": "Começou a igreja atual. Os livros não estão de acordo quanto ao ano: uns dizem entre 1128 e 1146, outros que só por volta de 1162, com o bispo D. Miguel Salomão, a obra avançou a sério.",
+    "ru": "Начали нынешнюю церковь. О годе книги спорят: одни называют промежуток между 1128 и 1146 годами, другие говорят, что всерьёз строить стали лишь около 1162 года, при епископе Мигеле Саломане."
+   }
+  },
+  {
+   "year": 1160,
+   "until": 1180,
+   "about": true,
+   "what": "built",
+   "patron": "Bispo D. Miguel Salomão",
+   "master": "Mestre Roberto, mestre Bernardo, mestre Soeiro",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Master Bernardo led the work for ten years. Master Roberto, who was also building the cathedral of Lisbon, came several times to correct the doors and the plan. In 1172 Master Soeiro took over. The king lent Moorish workmen.",
+    "pt": "Mestre Bernardo dirigiu a obra durante dez anos. Mestre Roberto, que também fazia a Sé de Lisboa, veio várias vezes emendar o portal e o traçado. Em 1172 sucedeu mestre Soeiro. O rei cedeu trabalhadores mouros.",
+    "ru": "Десять лет стройкой руководил мастер Бернарду. Мастер Роберту, строивший и собор в Лиссабоне, несколько раз приезжал поправить портал и чертёж. В 1172 году его сменил мастер Суэйру. Король дал рабочих-мавров."
+   }
+  },
+  {
+   "year": 1175,
+   "about": true,
+   "what": "event",
+   "patron": "Bispo D. Miguel Salomão",
+   "sure": "scholar",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "The high altar was hallowed. Its broken inscription counts by the age of the king's son Sancho, who was 21. An earlier reader made it 31 and so got the year 1184. The altar turned up in 1931 in the cemetery of Olivais and is in use here again.",
+    "pt": "Foi sagrado o altar-mor. A inscrição, partida, conta pela idade do infante D. Sancho, que tinha 21 anos. Um leitor mais antigo viu ali 31 e chegou a 1184. O altar apareceu em 1931 no cemitério dos Olivais e voltou a servir aqui.",
+    "ru": "Освятили главный алтарь. Обломанная надпись ведёт счёт по возрасту инфанта Саншу: ему был 21 год. Прежний исследователь прочёл 31 и получил 1184 год. Алтарь нашёлся в 1931 году на кладбище Оливайш и снова служит здесь."
+   }
+  },
+  {
+   "year": 1185,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "barroca",
+    "figueiredo",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 9 December Bishop Martinho crowned Sancho I and Queen Dulce here. He was the second king of Portugal. Worship had begun the year before, while the masons were still at work.",
+    "pt": "A 9 de dezembro o bispo D. Martinho coroou aqui D. Sancho I, segundo rei de Portugal, e a rainha D. Dulce. O culto regular começara no ano anterior, ainda com pedreiros na obra.",
+    "ru": "9 декабря епископ Мартинью короновал здесь Саншу I, второго короля Португалии, и королеву Дулсе. Регулярные службы начались годом раньше, когда каменщики ещё работали."
+   }
+  },
+  {
+   "year": 1218,
+   "about": true,
+   "what": "added",
+   "patron": "D. Afonso Henriques, D. Sancho I, D. Afonso II",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The Gothic cloister was ready or nearly so: the chancellor Julião Pais, dead since 1215, was laid in one of its chapels. Three kings, Afonso Henriques, Sancho I and Afonso II, had given money for it.",
+    "pt": "O claustro gótico estava pronto ou quase: o chanceler Julião Pais, morto em 1215, foi sepultado numa das suas capelas. Três reis, D. Afonso Henriques, D. Sancho I e D. Afonso II, tinham dado dinheiro para ele.",
+    "ru": "Готический клуатр был готов или почти готов: в одной из его капелл похоронили канцлера Жулиана Паиша, умершего в 1215 году. Деньги на клуатр давали три короля: Афонсу Энрикеш, Саншу I и Афонсу II."
+   }
+  },
+  {
+   "year": 1222,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "craveiro"
+   ],
+   "text": {
+    "en": "A burial note names the bell tower. It stood apart from the church, behind the south-western corner of the cloister.",
+    "pt": "Uma nota de enterramento nomeia a torre dos sinos. Ficava separada da igreja, atrás do canto sudoeste do claustro.",
+    "ru": "Запись о погребении упоминает колокольню. Она стояла отдельно от церкви, за юго-западным углом клуатра."
+   }
+  },
+  {
+   "year": 1336,
+   "until": 1337,
+   "what": "added",
+   "master": "Mestre Pêro",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "wiki"
+   ],
+   "text": {
+    "en": "Master Pêro carved the tomb of Vataça Lascaris, a lady of Byzantine imperial blood who had come to Portugal with Queen Isabel. Its sign is the eagle with two heads.",
+    "pt": "Mestre Pêro esculpiu o túmulo de D. Vataça Lascaris, senhora de sangue imperial bizantino que viera para Portugal com a rainha Santa Isabel. O seu sinal é a águia de duas cabeças.",
+    "ru": "Мастер Перу высек гробницу Ватасы Ласкарис, дамы из рода византийских императоров, приехавшей в Португалию с королевой Изабеллой. Её знак — двуглавый орёл."
+   }
+  },
+  {
+   "year": 1498,
+   "until": 1508,
+   "what": "changed",
+   "patron": "Bispo D. Jorge de Almeida",
+   "master": "Olivier de Gand e Jean d'Ypres",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "Bishop Jorge de Almeida laid out a raised yard over the old graveyard, before both doors, with a stone railing. He set a garland of stone flames along the east wall, at the foot of the tower over the crossing, and ordered the great gilded altarpiece from two Flemings, set up on 12 November 1508.",
+    "pt": "O bispo D. Jorge de Almeida fez um adro elevado sobre o antigo cemitério, diante das duas portas, com guarda de pedra. Pôs uma grinalda de chamas de pedra ao longo da parede nascente, ao pé da torre do cruzeiro, e encomendou a dois flamengos o grande retábulo dourado, assente a 12 de novembro de 1508.",
+    "ru": "Епископ Жорже де Алмейда устроил над старым кладбищем приподнятый двор перед обеими дверями, с каменной оградой. По верху восточной стены, у подножия башни над средокрестием, он пустил гирлянду из каменных языков пламени и заказал двум фламандцам большой золочёный алтарь. Его установили 12 ноября 1508 года."
+   }
+  },
+  {
+   "year": 1500,
+   "about": true,
+   "what": "event",
+   "patron": "D. Manuel I",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The Misericórdia, the town's brotherhood of mercy, was founded with a hundred brothers. Its first home was a chapel of this cloister, until it moved to the church of Santiago after 1526.",
+    "pt": "Foi instituída a Misericórdia, com cem irmãos. A primeira casa foi uma capela deste claustro, até passar para a igreja de Santiago depois de 1526.",
+    "ru": "Основали Мизерикордию, городское братство милосердия: сто братьев. Первым её домом была капелла этого клуатра, а после 1526 года братство перешло в церковь Сантьягу."
+   }
+  },
+  {
+   "year": 1503,
+   "what": "added",
+   "patron": "Bispo D. Jorge de Almeida",
+   "master": "Fernán Martínez Guijarro e Pedro de Herrera",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The altar's carver, Olivier, went to Seville and bought painted tiles in the potters' quarter of Triana. They covered the pillars and the walls. A few patches are left.",
+    "pt": "O entalhador do retábulo, Olivier, foi a Sevilha comprar azulejos no bairro oleiro de Triana. Cobriram pilares e paredes. Restam alguns panos.",
+    "ru": "Резчик алтаря Оливье поехал в Севилью и купил расписные изразцы в гончарном квартале Триана. Ими покрыли столбы и стены. Остались отдельные куски."
+   }
+  },
+  {
+   "year": 1530,
+   "until": 1540,
+   "about": true,
+   "what": "added",
+   "patron": "Bispo D. Jorge de Almeida",
+   "master": "João de Ruão e Nicolau de Chanterene (atribuição)",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The Porta Especiosa, a three-storey Renaissance front of soft white stone, was set over the north door. It is given to João de Ruão and Nicolau Chanterene, two Frenchmen working in Coimbra.",
+    "pt": "Sobre a porta norte ergueu-se a Porta Especiosa, frontaria renascentista de três andares em pedra branca e macia. É atribuída a João de Ruão e a Nicolau de Chanterene, dois franceses que trabalhavam em Coimbra.",
+    "ru": "Над северной дверью поставили Порта-Эшпесиозу — ренессансный фасад в три яруса из мягкого белого камня. Его приписывают Жуану де Руану и Николау Шантерене, двум французам, работавшим в Коимбре."
+   }
+  },
+  {
+   "year": 1566,
+   "what": "added",
+   "patron": "Bispo D. João Soares",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The south apse was opened at the back to make the round chapel of the Sacrament, with Christ and the apostles in stone.",
+    "pt": "O absidíolo sul foi aberto por trás para fazer a capela redonda do Santíssimo, com Cristo e os apóstolos em pedra.",
+    "ru": "Южную апсиду открыли сзади и сделали круглую капеллу Святых Даров с каменными Христом и апостолами."
+   }
+  },
+  {
+   "year": 1585,
+   "what": "added",
+   "patron": "Bispo D. Afonso de Castelo Branco",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "figueiredo",
+    "craveiro"
+   ],
+   "text": {
+    "en": "Bishop Afonso de Castelo Branco built a sacristy against the east end, enlarged the choir to 64 seats, made the raised yard larger and renewed its fountain.",
+    "pt": "O bispo D. Afonso de Castelo Branco encostou uma sacristia à cabeceira, aumentou o coro para 64 cadeiras, alargou o adro elevado e renovou o chafariz.",
+    "ru": "Епископ Афонсу де Каштелу-Бранку пристроил к восточной стороне ризницу, увеличил хор до 64 мест, расширил приподнятый двор и обновил в нём фонтан."
+   },
+   "until": 1615
+  },
+  {
+   "year": 1635,
+   "until": 1643,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "The spire over the crossing was faced with blue and white tiles. It rose in three storeys to a point and could be seen from across the river: Pier Maria Baldi drew it in 1669.",
+    "pt": "Forrou-se de azulejo azul e branco o coruchéu sobre o cruzeiro. Subia em três pisos até uma ponta e via-se do outro lado do rio: Pier Maria Baldi desenhou-o em 1669.",
+    "ru": "Шпиль над средокрестием облицевали сине-белыми изразцами. Он поднимался тремя ярусами к острию и был виден из-за реки: в 1669 году его нарисовал Пьер Мария Бальди."
+   }
+  },
+  {
+   "year": 1684,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "craveiro"
+   ],
+   "text": {
+    "en": "Under Bishop João de Melo two great windows were cut in the west front, one on each side of the door. They stayed until 1900.",
+    "pt": "No tempo do bispo D. João de Melo rasgaram-se duas grandes janelas na fachada poente, uma de cada lado da porta. Ficaram até 1900.",
+    "ru": "При епископе Жуане де Мелу в западном фасаде прорубили два больших окна, по обе стороны двери. Они оставались до 1900 года."
+   },
+   "until": 1704,
+   "patron": "Bispo D. João de Melo"
+  },
+  {
+   "year": 1706,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "craveiro",
+    "sipa"
+   ],
+   "text": {
+    "en": "The spire was taken down for fear that it would fall. In its place Bishop António de Vasconcelos e Sousa had the present dome built, in blue and white tiles.",
+    "pt": "O coruchéu foi demolido por se temer a ruína. No seu lugar o bispo D. António de Vasconcelos e Sousa mandou fazer o zimbório atual, de azulejos azuis e brancos.",
+    "ru": "Шпиль разобрали, боясь обвала. На его месте епископ Антониу де Вашконселуш-и-Соза велел поставить нынешний купол, в сине-белых изразцах."
+   },
+   "until": 1717,
+   "patron": "Bispo D. António de Vasconcelos e Sousa"
+  },
+  {
+   "year": 1717,
+   "until": 1730,
+   "what": "changed",
+   "patron": "Cabido da Sé",
+   "master": "Agostinho de Paiva e Manuel da Silva (azulejos)",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The see had no bishop for thirteen years and the canons did as they liked. They cut away a pillar to make room for an organ, widened a window and lined the cloister with blue tiles.",
+    "pt": "A diocese esteve treze anos sem bispo e os cónegos fizeram o que quiseram. Cortaram um pilar para dar lugar a um órgão, alargaram uma janela e forraram o claustro de azulejo.",
+    "ru": "Тринадцать лет у епархии не было епископа, и каноники хозяйничали сами. Они срубили столб, чтобы поставить орган, расширили окно и выложили клуатр изразцами."
+   }
+  },
+  {
+   "year": 1772,
+   "what": "moved",
+   "patron": "Marquês de Pombal",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 21 October the chapter moved to the church of the banished Jesuits, taking font and stalls. The old cathedral went to the Misericórdia, bare. The cloister went to the University, which cut off its upper floor and put a printing house there.",
+    "pt": "A 21 de outubro o cabido mudou-se para a igreja dos jesuítas expulsos e levou a pia e o cadeiral. A velha sé foi dada, vazia, à Misericórdia. O claustro foi para a Universidade, que lhe tirou o andar de cima e ali pôs a imprensa.",
+    "ru": "21 октября капитул перебрался в церковь изгнанных иезуитов и увёз купель и сиденья хора. Старый собор пустым отдали Мизерикордии. Клуатр получил университет: он снёс верхний этаж и устроил там типографию."
+   }
+  },
+  {
+   "year": 1775,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "craveiro"
+   ],
+   "text": {
+    "en": "Rector Francisco de Lemos ordered the bell tower down. It had nine openings for bells, a clock and a roof of blue and white tiles. One storey was left, and people went up there to look over the town. It still stands.",
+    "pt": "O reitor D. Francisco de Lemos mandou demolir a torre dos sinos. Tinha nove ventanas, um relógio e um telhado de azulejo azul e branco. Restou um piso, de onde se ia ver a cidade. Ainda lá está.",
+    "ru": "Ректор Франсишку де Лемуш приказал снести колокольню. У неё было девять проёмов для колоколов, часы и крыша из сине-белых изразцов. Остался один ярус, с которого смотрели на город. Он стоит до сих пор."
+   },
+   "patron": "D. Francisco de Lemos"
+  },
+  {
+   "year": 1778,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The Misericórdia had moved in only in May 1774 and found the place a burden. Queen Maria I let it go home, and on 23 October it gave the church up.",
+    "pt": "A Misericórdia só entrara em maio de 1774 e achou a casa um fardo. D. Maria I deixou-a voltar, e a 23 de outubro desistiu da igreja.",
+    "ru": "Мизерикордия въехала лишь в мае 1774 года и нашла здание обузой. Королева Мария I разрешила ей вернуться, и 23 октября братство отказалось от церкви."
+   }
+  },
+  {
+   "year": 1816,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "After thirty years with the lay Third Order of Saint Francis, who hung bells in a wooden frame over the north door, the church became the seat of the parish of São Cristóvão.",
+    "pt": "Depois de trinta anos com a Ordem Terceira de São Francisco, que pôs os sinos num campanário de madeira sobre a Porta Especiosa, a igreja passou a sede da paróquia de São Cristóvão.",
+    "ru": "Тридцать лет здесь был Третий орден святого Франциска, он повесил колокола в деревянной звоннице над северной дверью. Потом церковь стала приходской: сюда перевели приход Сан-Криштован."
+   }
+  },
+  {
+   "year": 1839,
+   "what": "added",
+   "patron": "Padre António Teodoro de Oliveira",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "The parish priest António Teodoro de Oliveira had a stone belfry built above the front. Its four bells came from the closed college of the Order of Christ. It stood there until 1933.",
+    "pt": "O pároco António Teodoro de Oliveira mandou fazer um campanário de pedra por cima da fachada. Os quatro sinos vieram do extinto colégio da Ordem de Cristo. Ficou até 1933.",
+    "ru": "Настоятель Антониу Теодору де Оливейра поставил над фасадом каменную звонницу. Четыре колокола взяли из закрытого колледжа ордена Христа. Она простояла до 1933 года."
+   }
+  },
+  {
+   "year": 1893,
+   "until": 1902,
+   "what": "restored",
+   "patron": "Bispo D. Manuel Correia de Bastos Pina",
+   "master": "António Augusto Gonçalves",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "On 30 January a great restoration began. Baroque altars, choir, plaster and the two great windows of the front were taken away to bring back the church of the 1100s. In 1898 the raised yard was made shorter and got an iron railing.",
+    "pt": "A 30 de janeiro começou o grande restauro. Tiraram-se altares barrocos, coro, reboco e as duas grandes janelas da fachada, para recuperar a igreja do século XII. Em 1898 o adro elevado foi encurtado e recebeu grade de ferro.",
+    "ru": "30 января началась большая реставрация. Убрали барочные алтари, хор, штукатурку и два больших окна на фасаде, чтобы вернуть церковь XII века. В 1898 году приподнятый двор укоротили и обнесли железной решёткой."
+   }
+  },
+  {
+   "year": 1907,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The printing-house rooms built over the cloister in the 1770s were pulled down, and the arches saw the sky again. In June 1910 the church was listed as a national monument.",
+    "pt": "Foram demolidas as salas da imprensa levantadas sobre o claustro nos anos de 1770, e os arcos voltaram a ver o céu. Em junho de 1910 a igreja foi classificada monumento nacional.",
+    "ru": "Снесли помещения типографии, надстроенные над клуатром в 1770-х, и над арками снова открылось небо. В июне 1910 года церковь признали национальным памятником."
+   }
+  },
+  {
+   "year": 1912,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "craveiro"
+   ],
+   "text": {
+    "en": "The sacristy of about 1600 was pulled down, so that the Romanesque east end could be seen.",
+    "pt": "Demoliu-se a sacristia de cerca de 1600, para deixar ver a cabeceira românica.",
+    "ru": "Ризницу, построенную около 1600 года, снесли, чтобы открыть романскую восточную стену."
+   },
+   "until": 1918
+  },
+  {
+   "year": 1932,
+   "until": 1935,
+   "what": "restored",
+   "patron": "DGEMN",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "craveiro"
+   ],
+   "text": {
+    "en": "The state's monuments office took off the stone garland, the belfry and the raised yard, and laid the present steps before both doors. New bells hang behind, by the cloister. A dig in 1933 came upon an old graveyard, held to be Visigothic.",
+    "pt": "Os Monumentos Nacionais tiraram a grinalda de pedra, o campanário e o adro elevado, e fizeram as escadas atuais diante das duas portas. Os sinos ficam agora atrás, junto ao claustro. Uma escavação de 1933 deu com um cemitério antigo, tido por visigótico.",
+    "ru": "Государственная служба памятников убрала каменную гирлянду, звонницу и приподнятый двор и сложила перед обеими дверями нынешние лестницы. Колокола теперь висят сзади, у клуатра. В 1933 году раскопки открыли старое кладбище, которое считают вестготским."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1064,
+   "to": 1772,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The bishop and chapter of Coimbra",
+    "pt": "O bispo e o cabido de Coimbra",
+    "ru": "Епископ и капитул Коимбры"
+   },
+   "how": {
+    "en": "The see came back with the Christian conquest. Counts and kings endowed it: with the monastery of Vacariça in 1094 and that of Lorvão in 1109.",
+    "pt": "A sede voltou com a conquista cristã. Condes e reis dotaram-na: em 1094 com o mosteiro da Vacariça, em 1109 com o de Lorvão.",
+    "ru": "Кафедра вернулась с христианским завоеванием. Графы и короли одаривали её: в 1094 году монастырём Вакариса, в 1109-м монастырём Лорван."
+   }
+  },
+  {
+   "from": 1772,
+   "to": 1934,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The University (the cloister only), for its press",
+    "pt": "A Universidade (só o claustro), para a imprensa",
+    "ru": "Университет (только клуатр), для типографии"
+   },
+   "how": {
+    "en": "Given in the reform of the Marquis of Pombal. The press was abolished in the 1930s.",
+    "pt": "Dado na reforma do Marquês de Pombal. A imprensa foi extinta nos anos de 1930.",
+    "ru": "Передан при реформе маркиза де Помбала. Типографию упразднили в 1930-х."
+   }
+  },
+  {
+   "from": 1772,
+   "to": 1778,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Misericórdia of Coimbra",
+    "pt": "A Misericórdia de Coimbra",
+    "ru": "Мизерикордия Коимбры"
+   },
+   "how": {
+    "en": "Given bare of furniture when the chapter left. The brotherhood handed it back.",
+    "pt": "Dada sem alfaias quando o cabido saiu. A irmandade devolveu-a.",
+    "ru": "Получила пустое здание после ухода капитула и сама вернула его."
+   }
+  },
+  {
+   "from": 1785,
+   "to": 1816,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Third Order of Saint Francis (use)",
+    "pt": "A Ordem Terceira de São Francisco (uso)",
+    "ru": "Третий орден святого Франциска (пользование)"
+   }
+  },
+  {
+   "from": 1816,
+   "to": 1910,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The parish of São Cristóvão (use)",
+    "pt": "A paróquia de São Cristóvão (uso)",
+    "ru": "Приход Сан-Криштован (пользование)"
+   }
+  },
+  {
+   "from": 1910,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Portuguese state; the parish keeps the worship",
+    "pt": "O Estado português; o culto continua a cargo da paróquia",
+    "ru": "Португальское государство; службы ведёт приход"
+   },
+   "how": {
+    "en": "National monument since June 1910. In 2007 it was put in the care of the state's culture office for the Centre.",
+    "pt": "Monumento nacional desde junho de 1910. Em 2007 ficou afeta à Direção Regional de Cultura do Centro.",
+    "ru": "Национальный памятник с июня 1910 года. В 2007 году передан региональному управлению культуры Центра."
+   }
+  }
+ ],
+ "best": {
+  "from": 1483,
+  "to": 1543,
+  "sure": "scholar",
+  "src": [
+   "sipa",
+   "figueiredo"
+  ],
+  "text": {
+   "en": "For sixty years the church had one bishop, Jorge de Almeida, rich and fond of new art. Tiles from Seville shone on the pillars, the Flemish altar filled the chancel with gold, French carvers cut the altar of Saint Peter and the north door. He left the cathedral all his silver and was buried in it.",
+   "pt": "Durante sessenta anos a igreja teve um só bispo, D. Jorge de Almeida, rico e amigo da arte nova. Os azulejos de Sevilha brilhavam nos pilares, o retábulo flamengo enchia de ouro a capela-mor, escultores franceses lavraram o altar de São Pedro e a porta norte. Deixou à Sé toda a sua prata e nela foi sepultado.",
+   "ru": "Шестьдесят лет у церкви был один епископ, Жорже де Алмейда, богатый и любивший новое искусство. На столбах блестели севильские изразцы, фламандский алтарь заливал алтарную часть золотом, французские резчики сделали алтарь святого Петра и северную дверь. Всё своё серебро он завещал собору и похоронен в нём же."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "sipa",
+   "guide"
+  ],
+  "text": {
+   "en": "A parish church and a monument, open to visitors most days for a small charge that takes in the cloister. The hours given in guides differ, so ask before you come.",
+   "pt": "Igreja paroquial e monumento, aberta a visitas quase todos os dias, com uma entrada pequena que inclui o claustro. Os horários variam de guia para guia: convém confirmar antes.",
+   "ru": "Приходская церковь и памятник. Почти каждый день открыта для осмотра за небольшую плату, куда входит и клуатр. Часы в путеводителях разные, лучше уточнить заранее."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The accounts of Bishop Miguel survive. Master Bernardo had wages, a suit of clothes and a place at the bishop's table. Master Roberto came from Lisbon with four servants and four donkeys, all fed by the bishop. Master Soeiro got no place at table: he had a suit a year, and bread and wine by measure.",
+    "pt": "Conservam-se as contas do bispo D. Miguel. Mestre Bernardo tinha soldada, um fato e lugar à mesa do bispo. Mestre Roberto vinha de Lisboa com quatro criados e quatro jumentos, todos sustentados pelo bispo. Mestre Soeiro já não comia à mesa: tinha um fato por ano, e pão e vinho por medida.",
+    "ru": "Сохранились счета епископа Мигела. Мастер Бернарду получал жалованье, платье и место за епископским столом. Мастер Роберту приезжал из Лиссабона с четырьмя слугами и четырьмя ослами, и всех кормил епископ. Мастера Суэйру за стол уже не звали: ему давали платье раз в год и отмеряли хлеб и вино."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Borges de Figueiredo tells, without naming his source, that on the first day of 1246, in the war between King Sancho II and his brother, soldiers broke in, killed some of the priests who had hidden here and locked up others. One of them, Gomes Anes, put on a bishop's robes and made a mock of the mass.",
+    "pt": "Borges de Figueiredo conta, sem dizer onde o leu, que no primeiro dia de 1246, na guerra entre D. Sancho II e o irmão, soldados entraram à força, mataram parte dos clérigos aqui refugiados e prenderam outros. Um deles, Gomes Anes, vestiu-se de bispo e fez troça da missa.",
+    "ru": "Боржеш де Фигейреду рассказывает, не называя источника, что в первый день 1246 года, во время войны короля Саншу II с братом, солдаты ворвались в собор, часть укрывшихся там священников убили, других бросили в тюрьму. Один из солдат, Гомеш Анеш, надел епископское облачение и передразнивал мессу."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo",
+    "arabic"
+   ],
+   "text": {
+    "en": "High on the north wall is a stone with a line in Arabic. In the 1800s Pascual de Gayangos read in it that one Ahmed ben Ismael built something firmly. In 1940 A. R. Nykl read it as a man's thought that his hand will perish and his work remain. Who cut it nobody knows.",
+    "pt": "No alto da parede norte há uma pedra com uma linha em árabe. No século XIX Pascual de Gayangos leu nela que um Ahmed ben Ismael construiu algo com solidez. Em 1940 A. R. Nykl leu o pensamento de um homem: a mão há de perecer, a obra fica. Ninguém sabe quem a gravou.",
+    "ru": "Высоко на северной стене есть камень со строкой по-арабски. В XIX веке Паскуаль де Гаянгос прочёл, что некий Ахмед бен Исмаил что-то прочно построил. В 1940 году А. Р. Никль увидел здесь мысль человека: рука истлеет, а дело останется. Кто вырезал надпись, неизвестно."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Legend: Afonso Henriques kept his mother in prison, and the bishop nailed the pope's ban to the cathedral door and fled. The king told the canons to choose another bishop. They would not. He called back the last to leave, an old black canon named Çoleima, and made him bishop there and then.",
+    "pt": "Lenda: D. Afonso Henriques tinha a mãe presa, e o bispo pregou na porta da Sé a excomunhão do papa e fugiu. O rei mandou os cónegos eleger outro bispo. Recusaram. Chamou então o último a sair, um velho cónego negro de nome Çoleima, e fê-lo bispo ali mesmo.",
+    "ru": "Легенда: Афонсу Энрикеш держал мать в заточении, и епископ прибил к дверям собора папское отлучение и бежал. Король велел каноникам выбрать другого. Они отказались. Тогда он окликнул последнего, кто выходил, — старого чернокожего каноника по имени Солейма — и тут же сделал его епископом."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "serenade"
+   ],
+   "text": {
+    "en": "In May students in black capes fill the steps at night for the serenade of their festival. In 2024 the police set conditions that could not be met in time, and the organisers moved it to the New Cathedral. The fado section would not play there. It called a demonstration on these steps instead, guitars and all.",
+    "pt": "Em maio, à noite, estudantes de capa enchem as escadas para a serenata da Queima das Fitas. Em 2024 a polícia pôs condições que já não havia tempo de cumprir, e a organização mudou-a para a Sé Nova. A Secção de Fado não quis tocar lá. Convocou uma manifestação para estas escadas, com guitarras.",
+    "ru": "В мае ночью студенты в чёрных плащах заполняют ступени: здесь поют серенаду их праздника. В 2024 году полиция поставила условия, выполнить которые уже не успевали, и устроители перенесли её к Новому собору. Секция фаду играть там отказалась. Она объявила на этих ступенях демонстрацию, с гитарами."
+   }
+  }
+ ],
+ "told": {
+  "en": "It looks like a fort, and it was built on a frontier. The town was taken from the Muslims in 1064, and wars came back more than once. In the 1160s Bishop Miguel paid masons out of his own purse. One master ate at his table; another rode up from Lisbon with four servants and four donkeys. In December 1185, with the work not quite done, Sancho the First was crowned here, second king of Portugal. Three centuries on, Bishop Jorge de Almeida filled the plain church with colour: tiles from Seville, a golden altar by two Flemings, a white door by two Frenchmen. Then, in 1772, the bishop's seat moved up the hill to the empty church of the Jesuits. The old one was given away bare. A brotherhood took it and gave it back, a printing house worked in the cloister, a parish hung its bells on the front. In 1893 people began to undo all that. Baroque gold came down, and the grey-yellow stone came out again. What you see is the twelfth century, and also what the nineteenth thought the twelfth had been.",
+  "pt": "Parece uma fortaleza, e foi feita numa terra de fronteira. A cidade fora tomada aos muçulmanos em 1064, e a guerra voltou mais de uma vez. Nos anos de 1160 o bispo D. Miguel pagou aos pedreiros do seu bolso. Um mestre comia à mesa dele; outro subia de Lisboa com quatro criados e quatro jumentos. Em dezembro de 1185, com a obra por acabar, foi aqui coroado D. Sancho I, segundo rei de Portugal. Três séculos depois, o bispo D. Jorge de Almeida encheu de cor a igreja severa: azulejos de Sevilha, um altar dourado de dois flamengos, uma porta branca de dois franceses. Em 1772 a sede do bispo mudou-se para o alto, para a igreja vazia dos jesuítas. A velha foi dada sem nada dentro. Uma irmandade recebeu-a e devolveu-a, uma imprensa trabalhou no claustro, uma paróquia pendurou os sinos na fachada. Em 1893 começou-se a desfazer tudo isso. Desceu o ouro barroco e voltou a pedra. O que se vê é o século XII, e também aquilo que o século XIX pensou que ele tinha sido.",
+  "ru": "Он похож на крепость и построен на границе. В 1064 году город отняли у мусульман, и война потом возвращалась не раз. В 1160-х епископ Мигел платил каменщикам из своего кошелька. Один мастер ел за его столом, другой приезжал из Лиссабона с четырьмя слугами и четырьмя ослами. В декабре 1185 года, когда работы ещё шли, здесь короновали Саншу I, второго короля Португалии. Через три века епископ Жорже де Алмейда наполнил суровую церковь цветом: изразцы из Севильи, золотой алтарь двух фламандцев, белая дверь двух французов. В 1772 году кафедра перебралась выше, в пустую церковь иезуитов. Старую отдали голой. Одно братство взяло её и вернуло, в клуатре работала типография, приход повесил колокола на фасад. В 1893 году всё это начали убирать. Барочное золото сняли, и снова показался камень. То, что вы видите, — двенадцатый век, а ещё то, каким его представлял себе девятнадцатый."
+ },
+ "looks": [
+  {
+   "from": 1180,
+   "to": 1498,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": "A fortress-like Romanesque church of yellowish local limestone: three aisles, crossing, three round apses; the west front with a projecting middle, a deep door of many arches and a like window above it; pyramid-topped merlons all round, slit windows; the roofs hide behind the merlons. The drawn volume is about 25.5 by 46 m; the tower over the crossing, of the 13th century, is 9.3 m to a side and 22.4 m high, with today’s lantern 32.6 m."
+  },
+  {
+   "from": 1218,
+   "to": 1772,
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": "Early Gothic cloister on the south side, higher up the slope than the church floor: pointed arches, each holding two small round-headed arches and a round opening; an upper floor above until 1772."
+  },
+  {
+   "from": 1503,
+   "to": 1893,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "figueiredo",
+    "photos"
+   ],
+   "text": "Inside: pillars and walls faced with coloured Seville tiles, gilded Flemish altarpiece in the chancel, later baroque altars and choir. Outside: the white three-storey Renaissance Porta Especiosa on the north side, soft stone, now badly worn: a deep round door between slanting cheeks with statues, an open loggia of three bays, a storey of niches. From 1566 the southern apse is the round chapel of the Sacrament, wider and higher than its twin was, with a small stone lantern. From some time in the 17th century until the restoration two large round-headed windows with iron bars open on either side of the west door, where slits were before and are now."
+  },
+  {
+   "from": 1635,
+   "to": 1706,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "craveiro",
+    "figueiredo"
+   ],
+   "text": "Over the crossing a spire of three storeys faced with blue and white tiles, taken down in 1706-17 for a dome in tiles of the same colours. Apart from the church, behind the cloister's south-western corner, until 1775 a bell tower with nine openings (three each to the east, north and west), a clock over the middle one of the north, its roof tiled blue and white, with the ringer's rooms beside it; the cloister has an upper floor with sixteen barred windows. No belfry on the west front."
+  },
+  {
+   "from": 1839,
+   "to": 1933,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "photos",
+    "craveiro"
+   ],
+   "text": "A wall with bell openings, itself battlemented, stands on the middle of the west front. Before the front a raised terrace with a stone balustrade, entered from the open street end by the church; its western stair, still on Elsden’s plan of about 1773, is gone on the photographs from 1862. Shortened in 1898 with an iron railing and a southern entrance, gone in 1933. Two great windows beside the door until 1900."
+  },
+  {
+   "from": 1935,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "No belfry on the front; a gabled belfry with three openings for bells, two below and one above, stands by the apse and the cloister. Bare stone inside and out; the lantern has a low tiled dome; the yard slopes down from the steps."
+  }
+ ],
+ "pictures": [
+  "makers/c1869-1892-laurent-se-velha-berlin-makers-230.jpg",
+  "coimbra/1896-1900-se-velha-under-restoration-coimbra-173.jpg",
+  "makers/c1930-1967-novais-fachada-principal-da-se-velha-de-coimbra-makers-124.jpg",
+  "makers/c1930-1967-novais-claustro-da-se-velha-de-coimbra-2-makers-125.jpg",
+  "books/c1880-1902-biel-se-velha-high-altar-books-11.jpg",
+  "coimbra/1838-se-velha-or-old-cathedral-coimbra-coimbra-402.jpg"
+ ],
+ "open": [
+  "The year the present church was begun: 1128-1146 (SIPA), or in earnest from about 1162 (others).",
+  "The high altar: hallowed 1174-75 (David, Real, Barroca) or 1184-85 (Vasconcelos); David also doubted that the altar came from this church.",
+  "Whether a mosque stood here: never dug.",
+  "How the state became owner is not told in what we read; SIPA only says public property, in the care of the regional culture office (orders of 2007 and 2009). That office has since been reorganised; who has the care now was not found.",
+  "No official page with hours and prices could be read; visitportugal.com asks for a bot check.",
+  "The heritage office's page (imovel.patrimoniocultural.gov.pt), the Inventário of Correia and Nogueira Gonçalves on the council's site and the theses of Estudo Geral refuse automated visits.",
+  "When the spire over the crossing was built: in the second half of the 13th century, as Nogueira Gonçalves held (after Alarcão 2022, pp. 49-50); against it, Hoefnagel’s view of 1566-67 does not show it. It came down under the bishop of 1706-17 (Craveiro); the year is not told. Its height is not told either: ours, 42 m over the tower, is scaled off Baldi’s view of 1669, which allows 37 to 55 m.",
+  "The bell tower: its place and its side of 13 m are known to about a metre, for its foot stands (town plan 1:1000, laser survey of 2024; the press’s plan of 1772-77 agrees, Elsden’s site plan does not). Its full height is a guess by Baldi’s view, 18 m over the storey that is left, from 10 to 24; Baldi draws two thin points on top. The nine openings and the tiled roof are told for the 1720s only: Bishop João de Melo (1684-1704) may have rebuilt it. Craveiro names Vasconcelos 1930, p. 460, which we have not read ourselves.",
+  "How people came up to the terrace between the end of its western stair (after 1777, before 1862) and the southern entrance of 1898: no source says.",
+  "The mock mass of 1246 is told by Borges de Figueiredo with invented speeches and no source."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Catedral de Coimbra / Sé Velha de Coimbra (IPA.00002673)",
+   "url": "https://web.archive.org/web/20261012211210id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2673",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20261012211210id-http-www-monumentos-gov-pt-site-a-0d0588/original.html"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "123-144",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1",
+   "year": 2000,
+   "page": "128-129, 395-399",
+   "url": "https://hdl.handle.net/10216/55736",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  },
+  {
+   "id": "alarcao21",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra e a sua região no tempo de D. Sesnando, Portvgalia 42",
+   "year": 2021,
+   "page": "163",
+   "url": "https://doi.org/10.21747/09714290/port42a8",
+   "read": "pages",
+   "file": "library/alarcao-2021/alarcao-2021-coimbra-e-a-sua-regiao-no-tempo-de-d-sesnando-portvgalia-42.pdf"
+  },
+  {
+   "id": "wiki",
+   "title": "Sé Velha de Coimbra (Wikipédia)",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A9_Velha_de_Coimbra",
+   "read": "whole",
+   "file": "library/web/pt-wikipedia-org-wiki-s-velha-de-coimbra-e3baee/original.html"
+  },
+  {
+   "id": "arabic",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Sé Velha: inscrição em árabe",
+   "url": "https://arquivo.pt/noFrame/replay/20260614172118/https://acercadecoimbra.blogs.sapo.pt/coimbra-se-velha-inscricao-em-arabe-245556",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-se-velha-inscricao-em-arabe-245556.html"
+  },
+  {
+   "id": "serenade",
+   "author": "Lusa",
+   "title": "Estudantes de Coimbra recorrem a manifestação para assegurar serenata",
+   "year": 2024,
+   "url": "https://www.noticiasaominuto.com/pais/2567176/estudantes-de-coimbra-recorrem-a-manifestacao-para-assegurar-serenata",
+   "read": "whole",
+   "file": "library/web/noticiasaominuto-com-pais-2567176-estudantes-de-coimbra-recorrem-a-man-e0a75f/original.html"
+  },
+  {
+   "id": "guide",
+   "title": "Sé Velha de Coimbra: guia (Dica de Portugal)",
+   "url": "https://dicadeportugal.com/coimbra/se-velha-de-coimbra",
+   "read": "whole",
+   "file": "library/web/dicadeportugal-com-coimbra-se-velha-de-coimbra-9636f6/original.html"
+  },
+  {
+   "id": "photos",
+   "title": "Photographs of the west front: J. Laurent, 1869; about 1898, during the restoration; Mário Novais, undated",
+   "page": "makers/c1869-1892-laurent-se-velha-berlin-makers-230.jpg, coimbra/1896-1900-se-velha-under-restoration-coimbra-173.jpg, makers/c1930-1967-novais-fachada-principal-da-se-velha-de-coimbra-makers-124.jpg",
+   "read": "whole",
+   "file": "images/makers/c1869-1892-laurent-se-velha-berlin-makers-230.jpg"
+  },
+  {
+   "id": "craveiro",
+   "author": "Maria de Lurdes Craveiro",
+   "title": "A Sé Velha de Coimbra",
+   "year": 2011,
+   "page": "file pages 21, 23, 26, 29-32, 78",
+   "read": "pages",
+   "file": "library/craveiro-2011/text.txt"
+  }
+ ]
+}

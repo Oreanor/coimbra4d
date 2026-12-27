@@ -1,0 +1,1 @@
+OpenStreetMap, nine pieces of the box round the forum, API 0.6, taken 25.12.2026: https://api.openstreetmap.org/api/0.6/map?bbox=... (the box of each piece is in its <bounds>). OpenStreetMap contributors, ODbL 1.0. osm.py turns them into metres from the forum.

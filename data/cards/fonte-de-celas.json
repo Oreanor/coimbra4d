@@ -1,0 +1,112 @@
+{
+ "id": "fonte-de-celas",
+ "kind": "fountain",
+ "name": {
+  "en": "Fountain of Celas",
+  "pt": "Fonte de Celas",
+  "ru": "Фонтан Селаш"
+ },
+ "also": [
+  "Fonte d’El-Rei"
+ ],
+ "at": [
+  -8.412505,
+  40.214109
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1761,
+ "short": {
+  "en": "A wall with the arms of King Joseph, two stone masks and four urns, at the old entrance to Celas. Its Latin verse compares the king to a pelican.",
+  "pt": "Uma parede com as armas de D. José, duas carrancas e quatro urnas, à entrada do antigo lugar de Celas. Os seus versos em latim comparam o rei a um pelicano.",
+  "ru": "Стена с гербом короля Жозе, двумя масками и четырьмя вазами у старого въезда в Селаш. Латинские стихи на ней сравнивают короля с пеликаном."
+ },
+ "life": [
+  {
+   "year": 1761,
+   "patron": "D. José I",
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "lemos"
+   ],
+   "text": {
+    "en": "The fountain was made in the eleventh year of King Joseph, as the stone says. The verse tells that as the pelican feeds its young with its own blood, so the king makes his people happy with his gifts.",
+    "pt": "A fonte fez-se no décimo primeiro ano do reinado de D. José, como diz a pedra. Os versos contam que, como o pelicano alimenta os filhos com o próprio sangue, assim o rei faz feliz o povo com as suas dádivas.",
+    "ru": "Фонтан построили в одиннадцатый год правления короля Жозе, так сказано на камне. Стихи говорят: как пеликан кормит птенцов своей кровью, так король дарами делает счастливым свой народ."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "map",
+   "air"
+  ],
+  "text": {
+   "en": "It stands in Rua Bernardo de Albuquerque, set back from the pavement in a small paved corner. The map says that the water is not for drinking.",
+   "pt": "Está na Rua Bernardo de Albuquerque, recuada do passeio, num pequeno recanto calçado. O mapa diz que a água não é para beber.",
+   "ru": "Он стоит на улице Бернарду де Албукерке, чуть отступив от тротуара, в маленьком мощёном углу. На карте помечено, что вода не для питья."
+  }
+ },
+ "told": {
+  "en": "This is a king’s advertisement in stone. In 1761 the people of Celas got water, and over the water they got a poem. It is in Latin, so few of those who came with jugs could read it. It says that the king is like a pelican. People believed then that a pelican opens its own breast to feed its young with blood. The water came from a mine in the land next door, by three channels, and ran out of the mouths of two stone faces. You had to go down for it: two flights of steps, eighteen steps each, led from the road to the basin. When there was water to spare, it ran on in a pipe to the garden of the nuns of Celas.",
+  "pt": "Isto é o anúncio de um rei, em pedra. Em 1761 a gente de Celas recebeu água, e por cima da água recebeu um poema. Está em latim, e poucos dos que vinham com cântaros o sabiam ler. Diz que o rei é como um pelicano. Acreditava-se então que o pelicano abre o próprio peito para dar sangue aos filhos. A água vinha de uma mina no terreno ao lado, por três ramos, e saía da boca de duas caras de pedra. Era preciso descer: duas escadas de dezoito degraus levavam da estrada ao tanque. Quando sobrava água, seguia por um cano para a cerca das freiras de Celas.",
+  "ru": "Это королевская реклама в камне. В 1761 году жители Селаша получили воду, а над водой стихотворение. Оно на латыни, и мало кто из приходивших с кувшинами мог его прочесть. Там сказано, что король подобен пеликану. Тогда верили, что пеликан раскрывает себе грудь и кормит птенцов кровью. Вода шла из штольни на соседнем участке, по трём рукавам, и лилась изо ртов двух каменных лиц. За ней надо было спускаться: две лестницы по восемнадцать ступеней вели от дороги к чаше. Когда воды было в избытке, она уходила по трубе в сад монахинь Селаша."
+ },
+ "looks": [
+  {
+   "from": 1761,
+   "sure": "document",
+   "src": [
+    "lemos",
+    "photo"
+   ],
+   "text": "A flat wall of grey limestone about 9 m wide: four plain pilasters, the two in the middle standing further out, a bent gable over the middle bay, urns over the pilasters, in the middle a large royal shield in scrolls under a crown, a tablet with the verse below it, a plain base with two masks and a stone basin. It lay below the road, reached by two parallel flights of 18 steps with solid parapets."
+  }
+ ],
+ "pictures": [
+  "portugal/c1955-1975-jose-joaquim-celas-fountain-portugal-534.jpg"
+ ],
+ "open": [
+  "Its height was not found; ours is by eye off the photograph.",
+  "When the steps were taken away."
+ ],
+ "sources": [
+  {
+   "id": "lemos",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: a Fonte de Celas (after J. M. O. Lemos, Fontes e Chafarizes de Coimbra, 2004, pp. 46-49)",
+   "url": "https://arquivo.pt/noFrame/replay/20251215160650/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-de-celas-72787",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-a-fonte-de-celas-72787.html"
+  },
+  {
+   "id": "photo",
+   "author": "José Joaquim collection, Centro Português de Fotografia",
+   "title": "Fonte de Celas, Coimbra, PT/CPF/JJ/001/001041",
+   "url": "https://digitarq.arquivos.pt/documentDetails/d0bcf93f3d3a4f7d99546e7d77499b50",
+   "read": "whole",
+   "file": "images/portugal/c1955-1975-jose-joaquim-celas-fountain-portugal-534.jpg"
+  },
+  {
+   "id": "map",
+   "author": "OpenStreetMap contributors",
+   "title": "OpenStreetMap, extract of the east of Coimbra, 26 December 2026 (ODbL)",
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/step5-osm-2026-12-26"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of Portugal, 2025 (CC BY 4.0)",
+   "year": 2025,
+   "url": "https://ortos.dgterritorio.gov.pt",
+   "read": "pages",
+   "closed": "read from the open service as it stands; the pieces are not kept in the library"
+  }
+ ]
+}

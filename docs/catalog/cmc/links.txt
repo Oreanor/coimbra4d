@@ -1,0 +1,176 @@
+# Last digits of CMC number | main project object or lead(s) | geometry tags (m monuments, w walls, s streets, g greens, f footprint) | ? optional provisional | rationale
+333|casa-do-vale-do-forno
+250|quinta-do-colaco|||Часовня упомянута в описании владения и среди его имён.
+218|colegio-de-sao-bento|m:sao-bento
+48|igreja-de-sao-bento sao-bento-church|m:sao-bento-church||Отдельная от колледжа строка CMC для утраченной церкви.
+425|biblioteca-geral arquivo-da-universidade|m:general-library||Совмещённая позиция. Проверен главный корпус библиотеки, архив проверять отдельно.
+429|santo-antoninho-dos-porcos|m:porcos-chapel
+42|casa-da-nau
+325|casa-dos-alpoins|||Идентификация по названию. Перепроверить против 180215 и не переносить номер из списка автоматически.
+326|casa-dos-melos|m:casa-dos-melos
+215|casa-dos-sas|||Самостоятельная строка. 180215 в таблице CMC обозначает Sás, хотя в старом материале Alpoins встречается этот номер.
+438||f:114||По адресу Rua do Brasil 41 и тегу school. Фото coimbra-211. Casa da Criança Rainha Santa в Santa Clara — другое место.
+439||f:12||Rua do Brasil 49, school. Проверить попадание современного контура в 1934 год. Соседний спортзал 207 проверять отдельно.
+336|parque-manuel-braga|m:bandstand||Музыкальный павильон в парке прямо назван bandstand.
+204|capela-do-arnado|||Крест и утраченная часовня разобраны вместе. Уточнить состояние креста для каждого среза.
+401|estrela colegio-de-santo-antonio-da-estrela|m:estrela||Не подменять соседним колледжем Lóios.
+424|faculdade-de-letras colegio-de-sao-paulo-apostolo|m:letters m:sao-paulo||Две фазы в одной строке CMC. Привязку исторического участка проверить отдельно.
+5|se-velha|m:se-velha
+47|estrela|m:estrela-church||Церковь колледжа. Придорожная часовня с близким именем учтена отдельно в проекте.
+217|colegio-da-trindade|m:trindade m:trindade-church
+203|colegio-de-santo-antonio-da-pedreira|m:pedreira
+220|marianos colegio-de-sao-jose-dos-marianos|m:marianos
+426|jardim-escola-joao-de-deus
+50|jardim-botanico|m:botanic-garden||Отдельно проверять границы cerca по эпохам.
+11|colegio-novo|m:colegio-novo||Учитывается комплекс. Полнота церкви и клуатра требует проверки.
+37|paco-de-sub-ripas|m:sub-ripas
+34|paco-das-escolas|m:royal-palace m:university-ranges
+323|palacio-dos-grilos|m:santa-rita
+219|seminary seminario-maior|m:seminary
+38|torre-de-anto|m:anto
+30|palacio-dos-condes-do-ameal|||Ameal. Отдельно проверить ссылку на 180029, это другая позиция в CMC.
+29|quinta-de-vila-pouca-do-campo|||Не смешивать дворец в Vila Pouca do Campo с 180030.
+69|quinta-das-janelas|||В CMC указана Geria, в проекте Cidreira. Имя и приход совпадают, участок проверить. Номер 180085 из старого списка ведёт в São Facundo.
+85||||В CMC безымянный дом в São Facundo. У Quinta das Janelas отдельный номер 180069.
+360|quinta-de-sao-facundo
+67|quinta-do-regalo
+102|paco-de-botao
+105|quinta-da-conraria
+18|mosteiro-de-sao-jorge-de-milreus
+289|quinta-dos-condes-da-esperanca|||Quinta dos Padres указана как второе название.
+407|quinta-do-paco-de-eiras||?|Известна усадьба. Каменное обрамление из описи требует отдельного опознания.
+121|capela-do-loreto
+182|casa-antiga-eiras||?|В старом списке один общий ID на два безымянных дома. Нужна карта легенды.
+120|casa-antiga-eiras||?|В старом списке один общий ID на два безымянных дома. Нужна карта легенды.
+124|quinta-do-carmo-de-eiras
+123|casas-do-arco-pintado-eiras
+430|quinta-dos-jesuitas-do-loreto
+180|quinta-da-lamarosa|||В проекте описана именно шестигранная часовня усадьбы.
+129|quinta-da-lamarosa
+355|quinta-do-nogueira|||Проверить участок в Almegue по координатам. Индексы контуров в старых тегах разошлись.
+185|quinta-da-bica
+21|quinta-das-canas
+19|aqueduto-de-santa-clara|||Отдельный от Arcos do Jardim водовод.
+377|quinta-do-correio-mor|||Часовня известна по имени. Совпадение с Copeira не доказано.
+186|conceicao-e-santa-catarina
+181|capela-da-esperanca
+184|passos-de-santa-isabel
+76|casa-do-forno-santa-clara casa-do-forno||?|В проекте есть одноимённые дом и печь для извести. Прежде чем связывать, проверить адрес и легенду.
+183|sao-francisco|m:sao-francisco||Не переносить на место раннего монастыря у моста.
+13|santa-clara-a-nova|m:santa-clara-nova
+14|santa-clara-a-velha|m:santa-clara-velha
+349|portugal-dos-pequenitos
+77|quinta-da-copeira
+45|quinta-das-lagrimas|g:lagrimas-spring-1326 g:lagrimas-wood-1||В зелёном слое есть источник и роща. Усадебный дом требует отдельной проверки.
+122|quinta-do-loreto
+411|portal-da-pedrulha
+231|colegio-de-sao-boaventura-sofia|m:sao-boaventura-sofia||В этой строке речь о Santa Cruz, а не о втором корпусе в Alta.
+8|jardim-da-manga|m:manga
+191|terceiros colegio-de-sao-pedro-dos-terceiros|m:terceiros m:terceiros-church||Rua da Sofia. Не связывать с церковью São Pedro в Alta.
+39|colegio-da-graca|m:graca m:graca-church
+434|patio-da-inquisicao|m:inquisition-north m:inquisition-south||Нижняя площадка, в отличие от 180224.
+192|espirito-santo colegio-de-sao-bernardo|m:espirito-santo
+443|enfermaria-de-santa-cruz|m:enfermaria-de-santa-cruz||Проверено совпадение бывшей больницы с нынешней школой. Фазы разделять.
+188|fonte-da-madalena|||Вариант написания Madelena.
+189|fonte-nova
+334|hospital-de-sao-lazaro|||Здесь учреждение в Santa Cruz. Не переносить на позднее место в Colégio dos Militares.
+6|mosteiro-de-santa-cruz|m:santa-cruz
+379|old-santa-justa|m:old-santa-justa
+16|sao-domingos|m:sao-domingos-head||Именно сохранившаяся алтарная часть, проверить дату.
+74|carmo|m:carmo m:carmo-church
+187|santa-justa|m:santa-justa||Отмечено по церкви. Крест как отдельную форму проверить.
+7|sao-joao-das-donas|m:sao-joao-santa-cruz||Важна конкретная церковь, обращённая в кафе. Не переносить на более раннюю монастырскую фазу.
+352|mercado-d-pedro-v|m:market
+324|palacio-da-justica|m:law-courts m:sao-tomas
+41|rua-da-sofia|s:rua-da-sofia
+449||f:12763|?|В исходных контурах Capela do Areeiro, OSM way/284121006. Посвящение Remédios независимо не подтверждено. Не Celas и не Fala.
+196|fonte-do-castanheiro
+445|quinta-da-saudade
+447|quinta-das-varandas|||Проверить, какая из крыш принадлежит усадьбе.
+448|quinta-do-castanheiro|||Есть alias Quinta do Lobo.
+446|vila-marini
+198|capela-do-senhor-dos-remedios|m:capela-do-senhor-dos-remedios||Celas. В муниципальной описи Senhora, в проекте Senhor. Проверить посвящение.
+199|cruzeiro-de-celas
+195|fonte-de-celas|m:fonte-de-celas
+12|mosteiro-de-celas|m:celas
+331|quinta-das-sete-fontes|m:quinta-das-sete-fontes
+381||f:129 f:235||Rua Padre Manuel da Nóbrega 176. Соседний контур 235 имеет тег church, но номер 186. Состав комплекса проверить.
+414|capela-de-guadalupe
+197|capela-de-sao-sebastiao-olivais|||Современный контур 12685, OSM way/767740802. Хронологию проверить отдельно.
+421|capela-de-sao-romao
+229|santo-antonio-dos-olivais|m:olivais-gothic-chapel|?|В ансамбле есть несколько часовен. Уточнить соответствие по карте и паспорту.
+43|santo-antonio-dos-olivais|m:santo-antonio-dos-olivais
+200|cruzeiro-dos-olivais|m:olivais-cross
+193|fonte-do-gato
+433|quinta-da-boavista|||Pinhal de Marrocos — топоним. Усадьбу не заменять всем районом.
+374|quinta-da-portela||?|В списке есть alias Capela de Santo António da Portela. Сверить принадлежность часовни и самостоятельное положение на карте.
+228|quinta-da-portela palacio-da-portela|m:palacio-da-portela
+444|quinta-da-romeira|||В списке прямо указана часовня имения.
+72|ermida-de-santa-comba|||
+321|ermida-de-santa-comba|||Источник в общей карточке с часовней.
+450|quinta-de-sao-jeronimo|||Часовня при усадьбе. Отличать от одноимённого колледжа Alta.
+194|fonte-da-cheira|m:fonte-da-cheira
+380|igreja-de-sao-jose|m:sao-jose m:sao-jose-first
+227|quinta-do-rangel
+225|royal-hospital|m:royal-hospital
+226|paco-do-conde
+4|arco-da-barbaca|m:arco-pequeno-houses m:arco-pequeno-1227
+3|cerca-de-coimbra|w:almedina
+416|banco-de-portugal|m:banco-de-portugal
+190|capela-do-corpo-de-deus|m:corpo-de-deus
+465|casa-medieval|m:casa-medieval
+417|estacao-nova station|m:station||Береговая станция Coimbra A. В муниципальной таблице название обрывается.
+84|edificio-do-chiado
+415|hotel-astoria|m:astoria
+22|sao-bartolomeu|m:sao-bartolomeu
+33|sao-tiago|m:sao-tiago||Только Santiago у Praça do Comércio.
+201|praca-do-comercio|s:praca-do-comercio
+23|casa-do-largo-do-romal|||Дом на углу Largo do Romal, № 2.
+131|mosteiro-de-sandelgas
+145|casa-da-familia-moura
+329|casa-de-buenos-aires
+382|casa-do-juiz-bencanta|||В старом списке прямо отмечена часовня.
+44|quinta-de-sao-martinho-do-bispo casa-do-bispo-bencanta
+208|quinta-do-seminario-sao-martinho|||Casais do Campo. Не Seminário Maior в центре.
+295|quinta-de-nossa-senhora-da-conceicao|||Усадьба и принадлежащая ей часовня, ныне Graça de São Filipe.
+205|sao-martinho-do-bispo
+82|mosteiro-de-sao-paulo-de-almaziva||?|Привязка монастыря ведёт к приходской церкви. Проверить, какие части сохранились, хранить оба номера.
+147|mosteiro-de-sao-paulo-de-almaziva
+1|mosteiro-de-sao-marcos||?|Составная часть церкви São Marcos. Возможная отдельная деталь комплекса.
+35|mosteiro-de-sao-marcos||?|Церковь входит в известный комплекс. Проверить самостоятельный контур.
+56|palacio-de-sao-silvestre
+428|paco-episcopal-de-bastos-pina|||Вариант использования дворца как Administração Regional de Saúde.
+400||f:6405||Нижняя часовня на террасе Cerca de Santo Agostinho. PDM 18, объект 283. Точка внутри контура, в 1934 и сегодня обычный дом, seed 206211023. Связанные записи couraca-dos-apostolos и colegio-novo. Есть фото и планы.
+10|aqueduto-de-sao-sebastiao|a:aqueduct
+290|prison penitenciaria|m:prison
+432|quinta-de-d-joao||?|Похожее название Quinta de D. João. Часовню São João и дом не отождествлять до проверки.
+413|cefa
+81|colegio-de-sao-jeronimo|m:sao-jeronimo
+399|colegio-de-sao-jeronimo||?|Некрополь при известном здании. Видимые с поверхности элементы пока не установлены.
+354|associacao-academica|m:aac m:tagv||Корпуса AAC и театра. Отдельно проверить столовые.
+223|santa-teresa|m:santa-teresa
+454|santo-cristo-das-maleitas|||В истории часовни отдельно обсуждается судьба креста. CMC 352 в легенде.
+353|liceu-jose-falcao|m:lyceum
+451|physics|m:physics
+452|mathematics|m:mathematics
+453|medicine|m:medicine
+9|sao-salvador|m:sao-salvador
+423|laboratorio-quimico|m:laboratorio-chimico
+412|monumento-a-camoes|m:camoes m:camoes-avenue||Учитывать перенос.
+202|colegio-de-jesus|m:natural-history
+15|paco-episcopal|m:bishops-palace m:museum-wing
+40|capela-do-tesoureiro|||Сохранившийся фрагмент перенесён. Первоначальный и музейный контексты различать.
+330|sao-joao|m:sao-joao
+17|santa-ana||?|Речь о перенесённых порталах в музее. Связь со зданием есть, показ камней требует проверки.
+31|palacio-da-justica||?|Проверить отдельно портал в музее и бывший колледж на Sofia.
+49|parque-de-santa-cruz|m:sereia-gate m:sereia-cascade
+46|pelourinho|m:pillory||Историческая позиция в Portagem и современный фрагмент в музее требуют разных дат.
+343|penedo-da-saudade|g:penedo-da-saudade-1
+221|quinta-dos-loios
+222|santa-ana|m:santa-ana m:santa-ana-barracks
+224|colegio-das-artes|m:artes
+32|se-nova|m:se-nova
+160|casa-dos-marqueses-de-reriz||?|Родовое имя и посёлок совпадают. Проверить, относится ли эта часовня к известному дому.
+164|casa-das-colunas
+174|quinta-da-espertina
+431|quinta-da-zombaria

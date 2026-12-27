@@ -1,0 +1,330 @@
+{
+ "id": "santa-justa",
+ "kind": "church",
+ "name": {
+  "en": "Church of Santa Justa",
+  "pt": "Igreja de Santa Justa",
+  "ru": "Церковь Санта-Жушта"
+ },
+ "also": [
+  "Santa Justa, a Nova"
+ ],
+ "at": [
+  -8.43275,
+  40.215569
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1710,
+ "short": {
+  "en": "Built high on the slope so that the river should never reach it again. It has two towers, a stair of two flights and, over the door, an older altar of stone, which probably came from the drowned church below.",
+  "pt": "Feita no alto da encosta para que o rio não voltasse a chegar-lhe. Tem duas torres, uma escadaria de dois lanços e, sobre a porta, um retábulo de pedra mais antigo, que terá vindo da igreja alagada lá em baixo.",
+  "ru": "Её поставили высоко на склоне, чтобы река больше до неё не добралась. У неё две башни, лестница в два марша, а над дверью каменный алтарь старше самой церкви; вероятно, его принесли из затопленной церкви внизу."
+ },
+ "life": [
+  {
+   "year": 1710,
+   "what": "founded",
+   "patron": "D. António de Vasconcelos e Sousa",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "On 24 August bishop António de Vasconcelos e Sousa blessed the first stone before canons of the cathedral and a crowd. Two tablets at the foot of the towers tell the story: the floods, the procession of 1708, this day.",
+    "pt": "A 24 de agosto o bispo D. António de Vasconcelos e Sousa benzeu a primeira pedra diante de cónegos da Sé e de muito povo. Duas lápides ao pé das torres contam a história: as cheias, a procissão de 1708, este dia.",
+    "ru": "24 августа епископ Антониу де Вашконселуш-и-Соза освятил первый камень при соборных канониках и множестве народа. Две плиты у подножия башен рассказывают эту историю: наводнения, крестный ход 1708 года, этот день."
+   }
+  },
+  {
+   "year": 1718,
+   "what": "added",
+   "sure": "press",
+   "src": [
+    "rota",
+    "blog"
+   ],
+   "text": {
+    "en": "The gilded high altar, with twisted columns, birds, flowers and children, is of these years. A local guide names the carver Francisco Machado and the year 1718. The scholar Nelson Correia Borges found no maker's name and took it for work of a Porto shop.",
+    "pt": "É destes anos o retábulo-mor dourado, com colunas torcidas, pássaros, flores e meninos. Um guia local dá o entalhador Francisco Machado e o ano de 1718. O historiador Nelson Correia Borges não achou nome de autor e julga-o obra de uma oficina do Porto.",
+    "ru": "К этим годам относится золочёный главный алтарь с витыми колоннами, птицами, цветами и младенцами. Местный путеводитель называет резчика Франсишку Машаду и 1718 год. Историк Нелсон Коррейя Боржеш имени мастера не нашёл и считает алтарь работой мастерской из Порту."
+   },
+   "about": true
+  },
+  {
+   "year": 1724,
+   "what": "built",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The church was hallowed and opened on 28 February.",
+    "pt": "A igreja foi sagrada e aberta a 28 de fevereiro.",
+    "ru": "28 февраля церковь освятили и открыли."
+   }
+  },
+  {
+   "year": 1750,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "blog"
+   ],
+   "text": {
+    "en": "Four side altars of painted and gilt wood were set up, their columns wound with garlands of flowers.",
+    "pt": "Puseram-se quatro altares laterais de talha pintada e dourada, com as colunas enroladas em grinaldas.",
+    "ru": "Поставили четыре боковых алтаря из крашеного и золочёного дерева; их колонны обвиты гирляндами."
+   }
+  },
+  {
+   "year": 1854,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "By a decree of 20 November the parish was joined to Santa Cruz. Three brotherhoods stayed on: Santa Justa, the Senhor Jesus and São José. The college of priests came to an end in 1866.",
+    "pt": "Por decreto de 20 de novembro a paróquia foi anexada à de Santa Cruz. Ficaram três irmandades: a de Santa Justa, a do Senhor Jesus e a de São José. A colegiada acabou em 1866.",
+    "ru": "Декретом от 20 ноября приход присоединили к Санта-Круш. Остались три братства: Санта-Жушты, Господа Иисуса и святого Иосифа. Коллегии священников не стало в 1866 году."
+   }
+  },
+  {
+   "year": 1938,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Water was getting in and the building was in a bad way. The state's office for monuments priced the repairs at 33,600 escudos; the brotherhood of the Senhor Jesus meant to carry them out with help from the state.",
+    "pt": "Entrava água e o edifício estava em mau estado. A Direção-Geral dos Monumentos orçou as obras em 33 600 escudos; a Irmandade do Senhor Jesus queria fazê-las com ajuda do Estado.",
+    "ru": "Внутрь проникала вода, здание было в плохом состоянии. Управление памятников оценило ремонт в 33 600 эскудо; братство Господа Иисуса собиралось провести его с помощью государства."
+   }
+  },
+  {
+   "year": 1943,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 10 June the bishop handed the church to the Capuchin friars for their services. In 1946 a house for them was built against its right side.",
+    "pt": "A 10 de junho o bispo entregou a igreja aos frades capuchinhos, para nela celebrarem. Em 1946 fez-se a residência deles, encostada ao lado direito.",
+    "ru": "10 июня епископ передал церковь братьям-капуцинам для богослужений. В 1946 году к её правой стороне пристроили для них дом."
+   }
+  },
+  {
+   "year": 2012,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 24 December the church, its yard and its steps were listed as a monument of public interest.",
+    "pt": "A 24 de dezembro a igreja, o adro e a escadaria foram classificados como monumento de interesse público.",
+    "ru": "24 декабря церковь, двор и лестницу признали памятником общественного значения."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1710,
+   "to": 1854,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The parish of Santa Justa and its college of priests",
+    "pt": "A paróquia de Santa Justa e a sua colegiada",
+    "ru": "Приход Санта-Жушта и его коллегия священников"
+   },
+   "how": {
+    "en": "Heirs to the old church by the river. The college outlived the parish by twelve years.",
+    "pt": "Herdeiras da igreja velha junto ao rio. A colegiada durou mais doze anos do que a paróquia.",
+    "ru": "Наследники старой церкви у реки. Коллегия пережила приход на двенадцать лет."
+   }
+  },
+  {
+   "from": 1854,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "blog"
+   ],
+   "who": {
+    "en": "The Catholic Church, within the parish of Santa Cruz",
+    "pt": "A Igreja Católica, na paróquia de Santa Cruz",
+    "ru": "Католическая церковь, в составе прихода Санта-Круш"
+   },
+   "how": {
+    "en": "Its own parish was abolished in 1854. The Capuchins held the church from 1943; by 2019 they were spoken of as former keepers. The year they left was not found.",
+    "pt": "A paróquia própria foi extinta em 1854. Os Capuchinhos tiveram a igreja desde 1943; em 2019 já se falava deles como antigos detentores. Não se achou o ano em que saíram.",
+    "ru": "Собственный приход упразднили в 1854 году. С 1943 года церковью ведали капуцины; в 2019 году о них писали уже в прошедшем времени. Когда они ушли, выяснить не удалось."
+   }
+  }
+ ],
+ "best": {
+  "from": 1724,
+  "to": 1800,
+  "sure": "scholar",
+  "src": [
+   "blog",
+   "sipa"
+  ],
+  "text": {
+   "en": "The parish was that of the potters, who made white ware and red, and of the painters of tiles; their quarter lay round the old church, by the river. Their patrons, Justa and Rufina, stand over the door and at the high altar. Their own Christ, carved in the 15th century, hangs near the entrance. By about 1750 the nave had its gilt altars and, above them, eight paintings of the Passion. One altar, with vines and birds and the beheading of the Martyrs of Morocco, was cut to fit from a 17th-century one of the old church.",
+   "pt": "A freguesia era a dos oleiros, de louça branca e vermelha, e dos pintores de azulejo; o bairro deles ficava em volta da igreja velha, junto ao rio. As padroeiras, Justa e Rufina, estão sobre a porta e no altar-mor. O Cristo dos oleiros, do século XV, está perto da entrada. Por 1750 a nave já tinha os altares dourados e, por cima deles, oito telas da Paixão. Um dos altares, com videiras, pássaros e a degolação dos Mártires de Marrocos, foi adaptado de outro, seiscentista, da igreja velha.",
+   "ru": "Это был приход гончаров, делавших белую и красную посуду, и живописцев по изразцам; их квартал лежал вокруг старой церкви, у реки. Их покровительницы, Жушта и Руфина, стоят над дверью и у главного алтаря. Распятие гончаров, XV века, висит недалеко от входа. К 1750 году в нефе уже были золочёные алтари, а над ними восемь картин Страстей. Один алтарь, с лозами, птицами и казнью марокканских мучеников, переделан из алтаря XVII века, стоявшего в старой церкви."
+  }
+ },
+ "today": {
+  "year": 2021,
+  "sure": "press",
+  "src": [
+   "sipa",
+   "trc",
+   "blog"
+  ],
+  "text": {
+   "en": "Still a church, and the property of the Catholic Church, at the north end of Rua da Sofia, up the Ladeira de Santa Justa. The court of appeal held its Easter concert here in 2021. We found neither the hours of opening nor those of the services; ask at the parish of Santa Cruz.",
+   "pt": "Continua a ser igreja e pertence à Igreja Católica. Fica no extremo norte da Rua da Sofia, na Ladeira de Santa Justa. O Tribunal da Relação fez aqui o seu concerto de Páscoa em 2021. Não achámos horários de visita nem de missas; o melhor é perguntar na paróquia de Santa Cruz.",
+   "ru": "По-прежнему церковь, принадлежит Католической церкви. Стоит у северного конца улицы Софии, на подъёме Санта-Жушта. В 2021 году апелляционный суд устроил здесь пасхальный концерт. Ни часов посещения, ни расписания служб мы не нашли; лучше спросить в приходе Санта-Круш."
+  }
+ },
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Jorge Cardoso, who collected lives of saints in the 17th century, tells a legend of the crucifix of the high altar. King Afonso Henriques had it carved from memory, with the look of Christ as he had appeared to him on the field of Ourique. Figueiredo retold it in 1886 and could not keep back an exclamation mark.",
+    "pt": "Jorge Cardoso, que no século XVII juntou vidas de santos, conta uma lenda do crucifixo do altar-mor. D. Afonso Henriques tê-lo-ia mandado fazer de memória, com o aspeto de Cristo quando lhe apareceu no campo de Ourique. Figueiredo repetiu-a em 1886 e não resistiu a um ponto de exclamação.",
+    "ru": "Жорже Кардозу, собиравший в XVII веке жития святых, рассказывает легенду о распятии главного алтаря. Король Афонсу Энрикеш будто бы велел вырезать его по памяти, с тем обликом Христа, какой явился ему на поле Орике. Фигейреду пересказал это в 1886 году и не удержался от восклицательного знака."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "In Lent of 1721 the brotherhood of Saint Nicholas quarrelled with the friars of Graça over a procession. The friars got a ban from the pope's envoy. The crowd in the Old Cathedral shouted \"death to Graça\", took up arms and walked in the procession to Santa Justa all the same. Figueiredo does not say to which one: the new church was still being built.",
+    "pt": "Na Quaresma de 1721 a irmandade de São Nicolau zangou-se com os frades da Graça por causa de uma procissão. Os frades conseguiram do núncio uma proibição. O povo, na Sé Velha, gritou «morra a Graça», armou-se e foi na mesma em procissão até Santa Justa. Figueiredo não diz a qual delas: a igreja nova ainda andava em obras.",
+    "ru": "В пост 1721 года братство святого Николая поссорилось с монахами Грасы из-за крестного хода. Монахи добились запрета от папского нунция. Толпа в Старом соборе закричала «смерть Грасе», вооружилась и всё равно пошла крестным ходом к Санта-Жуште. К которой из двух, Фигейреду не говорит: новую церковь ещё строили."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "figueiredo",
+    "barroca"
+   ],
+   "text": {
+    "en": "In 1886 the gravestone of the priest Rodrigo, who built the old church anew and died in 1155, stood by the north door here. Its Latin verses say that his cloister would not fall. The cloister is gone; the stone is in the Machado de Castro museum.",
+    "pt": "Em 1886 a lápide do presbítero Rodrigo, que refez a igreja velha e morreu em 1155, estava aqui, junto à porta norte. Os seus versos latinos dizem que o claustro não havia de ruir. O claustro desapareceu; a pedra está no Museu Machado de Castro.",
+    "ru": "В 1886 году здесь, у северной двери, стояло надгробие священника Родригу, который заново построил старую церковь и умер в 1155 году. Латинские стихи на нём говорят, что его клуатр не рухнет. Клуатра нет, а камень хранится в музее Машаду де Каштру."
+   }
+  }
+ ],
+ "told": {
+  "en": "The old Santa Justa stood by the river, and the river kept coming in. In February 1708 the Sacrament and the crucifix were taken away, by boat, it is said. Two years later the bishop climbed this slope, with his canons and a crowd, and blessed the first stone of a church the Mondego could not touch. It opened in 1724. Look at the front. Between the windows sits a stone altar with saints and small columns. It is older than the walls round it, and most likely it came from the church by the river. Above it stand Justa and Rufina, the saints of the potters. Inside, the high altar is all gold, birds and children. One guide knows who carved it and when; a scholar of the town says that no name has come down to us. On the left, by the entrance, hangs the Christ of the potters. He is more than two hundred years older than the building. When the Capuchin friars had the church in the 20th century, they changed some of the old saints for new ones.",
+  "pt": "A velha Santa Justa ficava junto ao rio, e o rio entrava por ela dentro. Em fevereiro de 1708 levaram de lá o Santíssimo e o crucifixo, de barco, segundo se conta. Dois anos depois o bispo subiu esta encosta, com os cónegos e muito povo, e benzeu a primeira pedra de uma igreja a que o Mondego não chegasse. Abriu em 1724. Repare na frontaria. Entre as janelas está um retábulo de pedra, com santos e pequenas colunas. É mais velho do que as paredes e o mais certo é ter vindo da igreja junto ao rio. Por cima estão Justa e Rufina, as santas dos oleiros. Lá dentro, o altar-mor é todo ouro, pássaros e meninos. Um guia sabe quem o talhou e quando; um historiador da cidade diz que não ficou nome nenhum. À esquerda, perto da entrada, está o Cristo dos oleiros. É mais de duzentos anos mais velho do que a casa. No século XX, quando os frades capuchinhos tiveram a igreja, trocaram alguns santos antigos por outros novos.",
+  "ru": "Старая Санта-Жушта стояла у реки, и река раз за разом заходила внутрь. В феврале 1708 года оттуда увезли Святые Дары и распятие, говорят, что на лодке. Через два года епископ с канониками и толпой народа поднялся на этот склон и освятил первый камень церкви, до которой Мондегу не достать. Открыли её в 1724 году. Посмотрите на фасад. Между окнами стоит каменный алтарь со святыми и тонкими колоннами. Он старше стен вокруг, и скорее всего его принесли из церкви у реки. Над ним стоят Жушта и Руфина, святые гончаров. Внутри главный алтарь весь в золоте, птицах и младенцах. Один путеводитель знает, кто и когда его вырезал; городской историк говорит, что имени до нас не дошло. Слева у входа висит распятие гончаров. Оно старше самого здания больше чем на двести лет. В XX веке, когда церковью ведали капуцины, они заменили часть старых святых новыми."
+ },
+ "looks": [
+  {
+   "from": 1724,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "Front to the west, three parts between giant stone pilasters. Middle of bare limestone: a straight-headed door with stepped pilasters and a dentil cornice, two tall windows, above them a stone altarpiece of three bays and two tiers under a small pediment, balcony windows with iron rails and four niches with statues, then three windows of a passage between the towers and a gable with the signs of the Passion and a cross. White plastered towers with round-headed bell openings (two in the north, three in the south), low plastered domes and stone spikes with balls at the corners."
+  },
+  {
+   "from": 1724,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "Sides and back plastered white, plain cornices, tiled gable roofs stepping down from nave to chancel to store. A paved yard with an iron rail; stairs of two flights, the lower one wide and many-sided; a tall retaining wall and a zigzag ramp, a stone cross at the top and a small tiled shrine of souls at the bottom. In the city model it is drawn 24.9 by 41.7 m and 17 m high. From 1946 the friars' house leans on the south side; another house, on the north, stood empty when the sheet was written."
+  }
+ ],
+ "pictures": [
+  "coimbra/c1890-1930-santa-justa-coimbra-78.jpg",
+  "portugal/1941-ladeira-de-santa-justa-portugal-235.jpg"
+ ],
+ "open": [
+  "The architect and the makers of the altars are not known (SIPA, Borges). Only the tourist page of the Rota da Bairrada gives Francisco Machado and 1718 for the high altar, without a source.",
+  "The stone altarpiece of the front, second half of the 16th century: Borges says it was brought from the old church, SIPA (after Nogueira Gonçalves, 1947) only that it may have been.",
+  "Whether the crucifix of the legend is the potters' Christ. In 1886 it stood at the high altar; the potters' Christ now hangs in the first arch on the left and is of the 15th century, far too young for King Afonso Henriques.",
+  "When the Capuchins left, whether mass is still said, and in what state the building is: some travel pages without sources call it closed and in bad repair.",
+  "Whether the repairs priced in 1938 were carried out.",
+  "Figueiredo counted three altars on each side, as today."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Igreja de Santa Justa (IPA.00001022)",
+   "url": "http://web.archive.org/web/20250125071828id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1022",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20250125071828id-http-www-monumentos-gov-pt-site-a-5ee23e/original.html"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "343-347",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "blog",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Igreja de Santa Justa (texto de N. C. Borges)",
+   "year": 2019,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171524/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-santa-justa-151947",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-santa-justa-151947.html"
+  },
+  {
+   "id": "rota",
+   "author": "Rota da Bairrada",
+   "title": "Igreja de Santa Justa",
+   "url": "https://rotadabairrada.pt/en/where-to-go/igreja-de-santa-justa",
+   "read": "whole",
+   "file": "library/web/rotadabairrada-pt-en-where-to-go-igreja-de-santa-justa-34fb3c/original.html"
+  },
+  {
+   "id": "trc",
+   "author": "Tribunal da Relação de Coimbra",
+   "title": "Concerto de Páscoa 2021, Igreja de Santa Justa",
+   "year": 2021,
+   "url": "https://trc.pt/concerto-de-pascoa-2021-2-de-abril-as-19-horas-na-igreja-de-santa-justa/",
+   "read": "whole",
+   "file": "library/web/trc-pt-concerto-de-pascoa-2021-2-de-abril-as-19-horas-na-igreja-de-san-5b96ff/original.html"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1, n.º 101",
+   "year": 2000,
+   "page": "261-265",
+   "url": "https://repositorio-aberto.up.pt/",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  }
+ ]
+}

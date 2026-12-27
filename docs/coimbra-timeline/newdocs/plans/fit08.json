@@ -1,0 +1,260 @@
+{
+ "plan": "mapa-large-old-map-of-coimbra-city-1908.jpg",
+ "pixels_of": "3000 x 2005",
+ "points": [
+  {
+   "name": "Tomar x Garrett",
+   "px": [
+    2730,
+    1157.5
+   ],
+   "metres": [
+    662.8,
+    107.4
+   ]
+  },
+  {
+   "name": "Herculano x Venancio",
+   "px": [
+    2395,
+    1202.5
+   ],
+   "metres": [
+    505,
+    111.5
+   ]
+  },
+  {
+   "name": "Oliveira Matos x Castro Matoso",
+   "px": [
+    2117.5,
+    1187.5
+   ],
+   "metres": [
+    356,
+    106
+   ]
+  },
+  {
+   "name": "prison NE end",
+   "px": [
+    2768.5,
+    1302.5
+   ],
+   "metres": [
+    728.5,
+    163.5
+   ]
+  },
+  {
+   "name": "prison SW end",
+   "px": [
+    2630,
+    1507
+   ],
+   "metres": [
+    646,
+    288
+   ]
+  },
+  {
+   "name": "prison W arm",
+   "px": [
+    2619.5,
+    1395.5
+   ],
+   "metres": [
+    638.5,
+    217
+   ]
+  },
+  {
+   "name": "prison E arm",
+   "px": [
+    2740.5,
+    1472.5
+   ],
+   "metres": [
+    713.5,
+    266.5
+   ]
+  },
+  {
+   "name": "S Bento E corner",
+   "px": [
+    2076,
+    1395
+   ],
+   "metres": [
+    325,
+    230
+   ]
+  },
+  {
+   "name": "S Bento S corner",
+   "px": [
+    1979,
+    1476
+   ],
+   "metres": [
+    265,
+    280
+   ]
+  },
+  {
+   "name": "Santa Ana NW",
+   "px": [
+    2462.5,
+    1647.5
+   ],
+   "metres": [
+    551,
+    376
+   ]
+  },
+  {
+   "name": "Santa Ana SW",
+   "px": [
+    2496.5,
+    1808.5
+   ],
+   "metres": [
+    573,
+    477
+   ]
+  },
+  {
+   "name": "Santa Ana SE",
+   "px": [
+    2650,
+    1778.5
+   ],
+   "metres": [
+    663,
+    457
+   ]
+  },
+  {
+   "name": "Jesuits NW",
+   "px": [
+    1600,
+    760
+   ],
+   "metres": [
+    37,
+    -135
+   ]
+  },
+  {
+   "name": "Jesuits NE",
+   "px": [
+    1760,
+    727.5
+   ],
+   "metres": [
+    132,
+    -156
+   ]
+  },
+  {
+   "name": "Jesuits SE",
+   "px": [
+    1795,
+    906.5
+   ],
+   "metres": [
+    156,
+    -47
+   ]
+  },
+  {
+   "name": "University NE",
+   "px": [
+    1522.5,
+    1175
+   ],
+   "metres": [
+    -2,
+    115
+   ]
+  },
+  {
+   "name": "University NW",
+   "px": [
+    1327.5,
+    1207.5
+   ],
+   "metres": [
+    -88,
+    121
+   ]
+  },
+  {
+   "name": "Artes NW",
+   "px": [
+    1820,
+    872.5
+   ],
+   "metres": [
+    165,
+    -72
+   ]
+  },
+  {
+   "name": "Sofia x Carmo",
+   "px": [
+    800,
+    265
+   ],
+   "metres": [
+    -409,
+    -413
+   ]
+  },
+  {
+   "name": "Direita x Carmo",
+   "px": [
+    655,
+    385
+   ],
+   "metres": [
+    -494,
+    -320
+   ]
+  },
+  {
+   "name": "Visconde da Luz N end",
+   "px": [
+    1022.5,
+    670
+   ],
+   "metres": [
+    -290,
+    -187
+   ]
+  },
+  {
+   "name": "Direita x Arnado",
+   "px": [
+    420,
+    245
+   ],
+   "metres": [
+    -690,
+    -490
+   ]
+  }
+ ],
+ "metres = M @ (px,py,1)": [
+  [
+   0.5830225722889215,
+   0.004204561542792362,
+   -894.171279258406
+  ],
+  [
+   -0.004204561542792362,
+   0.5830225722889215,
+   -574.3580305976488
+  ]
+ ]
+}

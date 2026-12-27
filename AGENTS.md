@@ -1,0 +1,13 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+## Коимбра — стандарт визуальной реконструкции
+
+Каждый дом и объект должен быть узнаваем и достоверно детализирован при близком осмотре. Особый приоритет у всех исторических объектов во всех эпохах и у всего центра, включая рядовую застройку. Перед отметкой «готово» сравни модель с источниками с улицы и крупным планом с разных сторон. Отделяй подтверждённые детали от предположений. См. [принцип и порядок визуальной проверки](docs/coimbra-timeline/plan.md#узнаваемость-и-достоверность-вблизи).

@@ -1,0 +1,404 @@
+{
+ "id": "sao-francisco-ponte",
+ "kind": "convent",
+ "name": {
+  "en": "São Francisco by the bridge",
+  "pt": "São Francisco da Ponte",
+  "ru": "Сан-Франсишку у моста"
+ },
+ "also": [
+  "Convento velho de São Francisco"
+ ],
+ "at": [
+  -8.432464,
+  40.205184
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1247,
+ "to": 1641,
+ "short": {
+  "en": "The first Franciscan convent by the bridge, begun about 1247 by a king's son. Old writers place here the assembly of 1385 that gave Portugal a new king. The river buried it in sand, and nothing is left to see.",
+  "pt": "O primeiro convento franciscano junto à ponte, começado por volta de 1247 por um filho de rei. Os autores antigos põem aqui as cortes de 1385, que deram a Portugal um novo rei. O rio enterrou-o em areia e nada resta à vista.",
+  "ru": "Первый францисканский монастырь у моста: его начал около 1247 года королевский сын. Старые авторы помещают сюда собрание 1385 года, давшее Португалии нового короля. Река занесла его песком, и увидеть теперь нечего."
+ },
+ "life": [
+  {
+   "year": 1247,
+   "until": 1248,
+   "what": "founded",
+   "patron": "Infante D. Pedro Sanches",
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo",
+    "convento"
+   ],
+   "text": {
+    "en": "The infante Pedro, son of King Sancho I, began a house by the bridge for the Franciscans. They lived at Santo António dos Olivais and found it too far from the town.",
+    "pt": "O infante D. Pedro, filho de D. Sancho I, começou uma casa junto à ponte para os franciscanos. Viviam em Santo António dos Olivais e achavam-no longe demais da cidade.",
+    "ru": "Инфант Педру, сын короля Саншу I, начал строить у моста дом для францисканцев. Они жили в Санту-Антониу-душ-Оливайш, и до города им было далеко."
+   }
+  },
+  {
+   "year": 1269,
+   "what": "event",
+   "patron": "D. Constança Sanches",
+   "sure": "scholar",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "The infante had left the kingdom and his half-sister Constança Sanches had carried the work on. She died on 8 August, the church still unfinished, and left money in her will to complete it.",
+    "pt": "O infante saíra do reino e a sua meia-irmã D. Constança Sanches continuara a obra. Morreu a 8 de agosto, com a igreja por acabar, e deixou em testamento dinheiro para a concluir.",
+    "ru": "Инфант уехал из королевства, и стройку вела его единокровная сестра Констанса Саншеш. Она умерла 8 августа, когда церковь была ещё не готова, и завещала деньги на её окончание."
+   }
+  },
+  {
+   "year": 1322,
+   "about": true,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "guia",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "King Dinis gathered his men in the convent before he sent them against his own rebel son, the later Afonso IV.",
+    "pt": "O rei D. Dinis reuniu no convento os seus homens, antes de os mandar contra o próprio filho revoltado, o futuro D. Afonso IV.",
+    "ru": "Король Диниш собрал в монастыре своих людей, прежде чем послать их против собственного мятежного сына, будущего Афонсу IV."
+   }
+  },
+  {
+   "year": 1362,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo",
+    "sipa",
+    "fio0"
+   ],
+   "text": {
+    "en": "The church was consecrated by Vasco, archbishop of Toledo, who had fled from King Pedro of Castile and lived nearby at São Domingos. Most books say 20 February, one says 20 January.",
+    "pt": "A igreja foi sagrada por D. Vasco, arcebispo de Toledo, que fugira do rei D. Pedro de Castela e vivia perto, em São Domingos. A maioria dos livros diz 20 de fevereiro, um diz 20 de janeiro.",
+    "ru": "Церковь освятил Вашку, архиепископ Толедо: он бежал от кастильского короля Педро и жил рядом, в Сан-Домингуш. Большинство книг называет 20 февраля, одна — 20 января."
+   }
+  },
+  {
+   "year": 1373,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo",
+    "alarcao"
+   ],
+   "text": {
+    "en": "When Henrique II of Castile marched into Portugal, the infante Dinis, son of Inês de Castro, came with him against his own half-brother the king, and lodged his men in the convent.",
+    "pt": "Quando Henrique II de Castela entrou em Portugal, veio com ele o infante D. Dinis, filho de Inês de Castro, contra o rei seu meio-irmão, e alojou os seus homens no convento.",
+    "ru": "Когда Энрике II Кастильский вошёл в Португалию, с ним против единокровного брата-короля пришёл инфант Диниш, сын Инес де Каштру; своих людей он разместил в монастыре."
+   }
+  },
+  {
+   "year": 1385,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo",
+    "pimentel",
+    "loureiro"
+   ],
+   "text": {
+    "en": "Prelates, nobles and men of the towns debated who should be king; the lawyer João das Regras spoke, and on 6 April they chose João, Master of Avis. Older writers say it was in this church. Historians today point to the royal palace, where the deed was drawn up.",
+    "pt": "Prelados, nobres e homens das vilas debateram quem devia ser rei; falou o jurista João das Regras e, a 6 de abril, escolheram D. João, Mestre de Avis. Os autores antigos dizem que foi nesta igreja. Os historiadores de hoje apontam o paço real, onde se lavrou o auto.",
+    "ru": "Прелаты, дворяне и люди городов решали, кому быть королём; говорил законник Жуан даш Реграш, и 6 апреля выбрали Жуана, магистра Ависского ордена. Старые авторы пишут: в этой церкви. Нынешние историки указывают на королевский дворец, где составили акт."
+   }
+  },
+  {
+   "year": 1506,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "guia",
+    "ginja",
+    "convento"
+   ],
+   "text": {
+    "en": "River sand had raised the ground round the convent so far that King Manuel got leave from Pope Julius II to move it. It took almost a century more.",
+    "pt": "A areia do rio tinha subido tanto à volta do convento que D. Manuel obteve do papa Júlio II licença para o mudar. Levou ainda quase um século.",
+    "ru": "Речной песок так поднял землю вокруг монастыря, что король Мануэл получил от папы Юлия II разрешение его перенести. На это ушло ещё почти сто лет."
+   }
+  },
+  {
+   "year": 1524,
+   "until": 1527,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "Works were done on the church at the king's expense. The papers about them hold a drawing of its plan, torn at the foot, and say that it stood on twelve arches of well-cut stone.",
+    "pt": "Fizeram-se obras na igreja à custa do rei. Nos papéis delas há um desenho da planta, rasgado em baixo, e lê-se que assentava em doze arcos de pedraria bem lavrados.",
+    "ru": "На деньги короля чинили церковь. В бумагах об этих работах сохранился чертёж её плана с оторванным низом. Там же сказано, что она стоит на двенадцати арках из хорошо отёсанного камня."
+   }
+  },
+  {
+   "year": 1537,
+   "what": "changed",
+   "master": "Mestre André (carpinteiro)",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "In November the carpenter Mestre André, of Porto, signed for work on the friars' choir: the house was still being kept up.",
+    "pt": "Em novembro, o carpinteiro Mestre André, do Porto, contratou obras no coro dos frades: a casa ainda se cuidava.",
+    "ru": "В ноябре плотник местре Андре из Порту подрядился на работы в хоре монахов: за домом ещё следили."
+   }
+  },
+  {
+   "year": 1602,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "guia",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 2 May the first stone was laid for a new convent higher up, at the foot of the hill.",
+    "pt": "A 2 de maio lançou-se a primeira pedra de um convento novo, mais acima, no sopé da colina.",
+    "ru": "2 мая заложили первый камень нового монастыря, выше, у подножия холма."
+   }
+  },
+  {
+   "year": 1609,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "guia",
+    "fio0",
+    "convento"
+   ],
+   "text": {
+    "en": "On 29 November the friars walked in procession to the new house. The old one was let for a couple of years.",
+    "pt": "A 29 de novembro, os frades foram em procissão para a casa nova. A velha esteve arrendada durante uns dois anos.",
+    "ru": "29 ноября монахи крестным ходом ушли в новый дом. Старый года два сдавали внаём."
+   }
+  },
+  {
+   "year": 1641,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "convento"
+   ],
+   "text": {
+    "en": "What was left was destroyed. A writer of that century, Coelho Gasco, still saw part of the cloister above the sand.",
+    "pt": "O que restava foi destruído. Um autor desse século, Coelho Gasco, ainda viu parte do claustro acima da areia.",
+    "ru": "Остатки разрушили. Писатель того века Коэлью Гашку ещё видел часть клуатра над песком."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1247,
+   "to": 1609,
+   "who": {
+    "en": "The Franciscan friars",
+    "pt": "Os frades franciscanos",
+    "ru": "Монахи-францисканцы"
+   },
+   "how": {
+    "en": "Built for them by the infante Pedro and Constança Sanches.",
+    "pt": "Construído para eles pelo infante D. Pedro e por D. Constança Sanches.",
+    "ru": "Построен для них инфантом Педру и Констансой Саншеш."
+   },
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "convento"
+   ]
+  },
+  {
+   "from": 1609,
+   "to": 1641,
+   "who": {
+    "en": "The Franciscan friars, who let it",
+    "pt": "Os frades franciscanos, que o arrendaram",
+    "ru": "Монахи-францисканцы, сдававшие его внаём"
+   },
+   "how": {
+    "en": "That it was still theirs is our reading; to whom it was let is not said.",
+    "pt": "Que ainda era deles é leitura nossa; não se diz a quem foi arrendado.",
+    "ru": "Что он ещё был их — наше предположение; кому сдавали, не сказано."
+   },
+   "sure": "guess",
+   "src": [
+    "convento"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "scholar",
+  "src": [
+   "guia",
+   "fio0"
+  ],
+  "text": {
+   "en": "Nothing is seen. It lies somewhere under the river bank, between the end of the bridge and the stadium. The exact place is not known.",
+   "pt": "Nada se vê. Está algures debaixo da margem, entre o fim da ponte e o estádio. O lugar exato não se conhece.",
+   "ru": "Ничего не видно. Он где-то под берегом, между концом моста и стадионом. Точное место неизвестно."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "On 3 March 1385 the Master of Avis rode towards Coimbra. A league from the town a crowd of boys met him, riding on canes for horses, and shouted for Portugal and for King João. He was not king yet: that came a month later.",
+    "pt": "A 3 de março de 1385, o Mestre de Avis vinha a caminho de Coimbra. A uma légua da cidade saiu-lhe ao encontro um bando de rapazes, montados em canas como se fossem cavalos, a dar vivas a Portugal e ao rei D. João. Ainda não era rei: isso foi um mês depois.",
+    "ru": "3 марта 1385 года магистр Ависский подъезжал к Коимбре. За лигу от города его встретила толпа мальчишек верхом на тростинках вместо лошадей; они кричали за Португалию и за короля Жуана. Королём он ещё не был: им он стал через месяц."
+   }
+  }
+ ],
+ "told": {
+  "en": "The first Franciscans of Coimbra lived among olive trees outside the town, and it was too far to walk. About 1247 the infante Pedro began a convent for them right by the bridge. He left the kingdom, and his half-sister Constança Sanches went on with it; when she died in 1269 the church was still not finished. It was consecrated in 1362 by an archbishop of Toledo in exile. A house by the bridge was handy for armies too. King Dinis gathered his men here against his own son; a son of Inês de Castro lodged here when he came with Castile against his brother. In 1385 Coimbra chose João of Avis as king. Old writers set that assembly in this church; historians today set it in the palace on the hill. Meanwhile the river kept bringing sand. In 1506 the pope allowed the friars to move; they left on 29 November 1609. In 1641 the remains were destroyed. Nothing can be seen today.",
+  "pt": "Os primeiros franciscanos de Coimbra viviam entre oliveiras, fora da cidade, e era longe para ir a pé. Por volta de 1247, o infante D. Pedro começou-lhes um convento mesmo junto à ponte. Saiu do reino, e continuou a obra a sua meia-irmã D. Constança Sanches; quando ela morreu, em 1269, a igreja ainda não estava acabada. Sagrou-a em 1362 um arcebispo de Toledo no exílio. Uma casa junto à ponte também servia aos exércitos. D. Dinis reuniu aqui os seus homens contra o próprio filho; um filho de Inês de Castro alojou-se aqui quando veio com Castela contra o irmão. Em 1385, Coimbra escolheu para rei D. João de Avis. Os autores antigos põem essas cortes nesta igreja; os historiadores de hoje, no paço, no alto da colina. Entretanto, o rio ia trazendo areia. Em 1506, o papa deixou os frades mudar-se; partiram a 29 de novembro de 1609. Em 1641, os restos foram destruídos. Hoje nada se vê.",
+  "ru": "Первые францисканцы Коимбры жили среди олив за городом, и ходить было далеко. Около 1247 года инфант Педру начал строить им монастырь у самого моста. Он уехал из королевства, и дело продолжила его единокровная сестра Констанса Саншеш; когда она умерла в 1269 году, церковь ещё не достроили. Освятил её в 1362 году изгнанник, архиепископ Толедо. Дом у моста годился и для войск. Король Диниш собирал здесь людей против собственного сына; сын Инес де Каштру стоял здесь, когда пришёл с кастильцами против брата. В 1385 году Коимбра выбрала королём Жуана Ависского. Старые авторы помещают это собрание в здешнюю церковь, нынешние историки — во дворец на холме. А река всё несла песок. В 1506 году папа позволил монахам переехать; они ушли 29 ноября 1609 года. В 1641-м остатки разрушили. Сейчас здесь ничего не видно."
+ },
+ "looks": [
+  {
+   "from": 1247,
+   "to": 1609,
+   "sure": "scholar",
+   "src": [
+    "alarcao"
+   ],
+   "text": "The plan drawn for the works of 1524-27 shows a church of three naves, the side ones lower, about 19.7 m wide, with a transept of about 34.6 m, longer on the south, three many-sided chapels with ribbed vaults at the head and a round stair in the corner of the south arm, probably that of the bell tower. The drawing is torn after the first bays; with six columns a side the church was some 53 m long. The altar looks east-south-east. No picture shows its walls. The cloister is not on the drawing; where it lay is a guess."
+  },
+  {
+   "from": 1247,
+   "to": 1500,
+   "sure": "guess",
+   "src": [
+    "guia"
+   ],
+   "text": "At its founding the house stood some twenty steps above the river; by the end the sand was higher than its floor."
+  },
+  {
+   "from": 1500,
+   "to": 1641,
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "alarcao"
+   ],
+   "text": "Half sunk in sand banks beside the bridge, with water round it in floods, like the neighbouring convents of Santa Clara and Santa Ana."
+  }
+ ],
+ "pictures": [
+  "commons/c1596-1598-illustris-civitatis-conimbriae-rijksmuseum-commons-78.jpg"
+ ],
+ "open": [
+  "Where exactly it stood: near the southern end of the bridge, by some near today's university stadium. No digging has found it.",
+  "Where the Cortes of 1385 met: the guide of 1867 and Borges de Figueiredo (1886) say in this church; Pimentel says in the royal palace; Loureiro has the deed of election drawn up in the palace and the king crowned in São Cristóvão the same day.",
+  "The year of the gathering of King Dinis's troops is not given by the books read; about 1322 is when father and son fought over Coimbra.",
+  "One study has the house wholly empty only from 1594 or after; the convent's own site says it was let for two years and destroyed in 1641, without naming its document."
+ ],
+ "sources": [
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 225-228",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 95-96",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Convento de São Francisco, IPA.00004240",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=4240",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-a43bca/original.html"
+  },
+  {
+   "id": "fio0",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 66-70",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171747/https://acercadecoimbra.blogs.sapo.pt/coimbra-o-convento-de-s-francisco-182144",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-o-convento-de-s-francisco-182144.html"
+  },
+  {
+   "id": "convento",
+   "author": "Câmara Municipal de Coimbra, Convento São Francisco",
+   "title": "Convento São Francisco: História",
+   "url": "https://coimbraconvento.pt/pt/convento-sao-francisco/historia/",
+   "read": "whole",
+   "file": "library/web/coimbraconvento-pt-pt-convento-sao-francisco-historia-be8ea9/original.html"
+  },
+  {
+   "id": "ginja",
+   "author": "Mónica Ginja; António Ginja",
+   "title": "Convento de São Francisco da Ponte (Coimbra): novas perspectivas arquitectónicas, in Velhos e Novos Mundos",
+   "page": "whole article",
+   "url": "https://livros.fcsh.unl.pt/cham/catalog/download/96/374/1380?inline=1",
+   "read": "whole",
+   "file": "library/cham-96-1380/ginja-convento-de-sao-francisco-da-ponte-coimbra-novas-perspectivas-cham-96-1380.pdf"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra em 1537",
+   "year": 2022,
+   "page": "p. 19 and note 11; pp. 24-26, figs 5-6 (the plan of 1524, after S. A. Gomes 2008)",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "pimentel",
+   "author": "António Filipe Pimentel",
+   "title": "A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade",
+   "year": 2005,
+   "page": "p. 269",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/84952",
+   "read": "pages",
+   "file": "library/pimentel-paco/pimentel-2005-morada-da-sabedoria-i-o-paco-real-de-coimbra-das-origens.pdf"
+  },
+  {
+   "id": "loureiro",
+   "author": "J. Pinto Loureiro",
+   "title": "Coimbra no Passado, vol. I (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1964,
+   "page": "pp. 243-244",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171142/https://acercadecoimbra.blogs.sapo.pt/coimbra-cortes-de-1385-23578",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-cortes-de-1385-23578.html"
+  }
+ ],
+ "of": [
+  "sao-francisco-ponte-church"
+ ]
+}

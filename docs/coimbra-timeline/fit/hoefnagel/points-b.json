@@ -1,0 +1,1311 @@
+{
+ "scan": "images/world/c1598-icgc-braun-hogenberg-world-70.jpg",
+ "note": "reader b. Pixel of the foot of each thing on the scan (7158x5413); at = metres from the forum, x east, z south; basis and sure as asked; given = what was done with a point of points.json. No point was set by a fit or an overlay of the view",
+ "date": "Drawing: Hoefnagel was here in 1566 or 1567 (A. de Oliveira 2010, in Alarcão 2022). The sheet agrees: the bridge has no round space on it, which Alarcão dates about 1568, and Sant'Ana, left in 1561, is a ruin on its island. Key: later than the drawing. It calls the aqueduct built by king Sebastian (1568-70), the Jesuit schools still being built (begun 1568) and their former college now the prison of the Inquisition (after 1566); the fountain of the square is said to be ordered by a letter of 1573. So the key is of about 1570-73. Printed 1598. That Sao Jeronimo (from about 1565) is not seen fits the drawing's date but proves nothing.",
+ "unsure": [
+  "The two big round towers before the castle, feet [5140,1760] and [5280,1740]: no survey has them. Outer works, or the two great towers drawn twice. Do not use.",
+  "The corner tower [4793,2198]: I take it for the southern bend of the wall (-18,311), 1772-1800 plan. Our data has the bend at (-41,312) and the Mirante at (-102,297); if it were the Mirante the point would move 80 m west.",
+  "Porta da Traicao: no gate is drawn on the stretch where it stood, neither at [4793,2198] nor at the tower [4985,1860]. That single tower stands for one of at least three, so it has no place.",
+  "The couraca to the river: tower feet [5055,2420] and [5045,2735], small arch [5020,2747], river fort feet [4680,3013], [4850,3010], gate [4760,3005]. Remains of the gate were seen in the 1980s near Avenida Navarro 58; I found no metres for that number.",
+  "The small arch in the couraca is not surely the Arco da Alegria: on the 1772-1800 plan that arch stood about (-222,270), by the ramp's hairpin.",
+  "The Belcouce gate and tower are not drawn, only the Roman arch. Our tower at (-260.7,237.2) differs from Alarcão 2022, fig. 9: (-275,212).",
+  "nn and mm: the letters seem to be shifted or swapped. The count's palace (-399.6,-44.4) lay north of the Rua das Solas; the house under mm lies south of the Azeiteiras.",
+  "Sao Bartolomeu (front at -342,93) is not marked in the key and I cannot find it at the south end of the square.",
+  "Fountains Q [3250,2720] and V [2957,2710]: no measured place. T only roughly.",
+  "Round drum with an onion dome, foot [3957,1693], right of the cathedral: not known what it is.",
+  "Other towers on the north wall ([3333,1757], [3607,1620], [3710,1583], [3790,1500], [4040,1443], [4143,1407], [4223,1337], [4490,1380], [4998,1515]): their number and spacing are not to be trusted.",
+  "Bridge piers: about 9 arches drawn, about 25 built. Only the ends can be used.",
+  "Sao Francisco and Sant'Ana: our data puts both upstream and south of the bridge end; Alarcão and the plan of 1845 put Sao Francisco downstream. Our data should be looked at again.",
+  "Walled ground by the Arnado, corners [1360,3190] and [945,2990], and the pool [1650,3050]: no known place.",
+  "The Dominican, Carmelite and Bernardine fronts are drawn short and the gaps between them long: use the doors before the ends.",
+  "The metres of Alarcão's fig. 1 (Sao Francisco, Sant'Ana) and of the 1772-1800 plan come from my own laying of those plans on today's houses, not from the view."
+ ],
+ "points": [
+  {
+   "id": "castle-keep",
+   "key": "B",
+   "px": [
+    5108,
+    1565
+   ],
+   "at": [
+    214.1,
+    121.5
+   ],
+   "group": "hill",
+   "why": "Tall battlemented tower, left of the two behind the round ones: the keep. Foot at its left edge; the stair hides the rest. Place from Elsden's survey of 1772",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "moved from [5130,1740], which is the foot of a round tower in front, a thing not on Elsden's survey"
+  },
+  {
+   "id": "castle-five",
+   "key": "B",
+   "px": [
+    5252,
+    1566
+   ],
+   "at": [
+    250.5,
+    136.2
+   ],
+   "group": "hill",
+   "why": "Second tall tower behind, foot at its left edge: the five-sided tower of 1198. Place from Elsden's survey of 1772",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "moved from [5270,1720], the foot of the other round tower in front"
+  },
+  {
+   "id": "castle-gate",
+   "key": "C",
+   "px": [
+    5043,
+    1512
+   ],
+   "at": [
+    246.4,
+    93.4
+   ],
+   "group": "hill",
+   "why": "Small arch in the wall just left of the keep, by the letter C. The town gate at the castle; its place comes from Alarcão 2021, good to about 8 m, and which gate opening C means is not certain",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "aqueduct-castle",
+   "key": "D",
+   "px": [
+    5325,
+    1583
+   ],
+   "at": [
+    287,
+    159.5
+   ],
+   "group": "hill",
+   "why": "Foot of the first aqueduct pier by the castle. The line west of Sao Bento is on plans of 1678-1934; the castle hides the join, so the pier may be another one",
+   "basis": "measured-plan",
+   "sure": "maybe"
+  },
+  {
+   "id": "wall-ne-corner",
+   "key": "",
+   "px": [
+    4813,
+    1377
+   ],
+   "at": [
+    274,
+    -14
+   ],
+   "group": "hill",
+   "why": "Tower on the back wall where the wall turns down to the castle gate: the north-east corner of the town wall. Place after Alarcão 2021, good to 8-17 m; foot hidden by a roof",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "chimico-west",
+   "key": "",
+   "px": [
+    3857,
+    1477
+   ],
+   "at": [
+    170,
+    -129.4
+   ],
+   "group": "hill",
+   "why": "Left of two towers drawn close together on the back wall. Two towers 27 m apart still stand behind the Chimico; that these are the two is only likely from their closeness",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "chimico-east",
+   "key": "",
+   "px": [
+    3920,
+    1477
+   ],
+   "at": [
+    188,
+    -109.4
+   ],
+   "group": "hill",
+   "why": "Right one of the same pair",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "wall-south-corner",
+   "key": "",
+   "px": [
+    4793,
+    2198
+   ],
+   "at": [
+    -18.3,
+    311.5
+   ],
+   "group": "hill",
+   "why": "Square tower where the town wall turns and the couraca starts for the river. The plan of 1772-1800 (Estrela to the Traicao arch), laid by me on the Trindade college, has a tower just at this bend; good to about 5 m along the wall. Not the Porta da Traicao (no gate drawn; it lies 150 m further east) and not the Mirante (which stands 80 m further west on the straight wall)",
+   "basis": "measured-plan",
+   "sure": "likely"
+  },
+  {
+   "id": "ramp-hairpin",
+   "key": "",
+   "px": [
+    4623,
+    2727
+   ],
+   "at": [
+    -216.5,
+    268.5
+   ],
+   "group": "low",
+   "why": "Sharp corner at the right end of the walled ramp from Portagem up to the hill: the hairpin of the Couraca da Estrela. The wall with its round buttresses of 1517 stands (town trail no. 6)",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "palace-terrace-sw",
+   "key": "A",
+   "px": [
+    4650,
+    1807
+   ],
+   "at": [
+    -87,
+    251
+   ],
+   "group": "hill",
+   "why": "Foot of the buttressed terrace at its nearest corner: south-west corner of the palace yard before the library of 1717. The terrace edge of 1566 is not measured",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "palace-se-tower",
+   "key": "A",
+   "px": [
+    4905,
+    1597
+   ],
+   "at": [
+    17.5,
+    189.1
+   ],
+   "group": "hill",
+   "why": "Round tower with a pointed roof at the right end of the terrace: south-east corner tower of the palace, drawn at this corner on Alarcão's plan of the medieval town",
+   "basis": "restored",
+   "sure": "likely"
+  },
+  {
+   "id": "palace-gate",
+   "key": "A",
+   "px": [
+    4817,
+    1507
+   ],
+   "at": [
+    9.6,
+    144
+   ],
+   "group": "hill",
+   "why": "Arch in the right-hand range of the yard: the palace gate, where the Porta Ferrea of 1634 stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "palace-yard-ne",
+   "key": "A",
+   "px": [
+    4793,
+    1502
+   ],
+   "at": [
+    -0.5,
+    103
+   ],
+   "group": "hill",
+   "why": "Inner corner where the long back range meets the gate range; both ranges stand on the old lines",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "palace-cubelo",
+   "key": "A",
+   "px": [
+    4640,
+    1510
+   ],
+   "at": [
+    -85,
+    122
+   ],
+   "group": "hill",
+   "why": "Pointed round tower before the back range; Alarcão takes it for the turret near the west end of that range. Foot on the yard",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "se-velha",
+   "key": "E",
+   "px": [
+    3720,
+    1957
+   ],
+   "at": [
+    -132.9,
+    35.4
+   ],
+   "group": "hill",
+   "why": "West door of the old cathedral, foot of the front; stands",
+   "basis": "stands",
+   "sure": "sure",
+   "given": "kept, 5 px aside"
+  },
+  {
+   "id": "se-velha-n",
+   "key": "E",
+   "px": [
+    3603,
+    1957
+   ],
+   "at": [
+    -133.3,
+    22.7
+   ],
+   "group": "hill",
+   "why": "North corner of the cathedral's west front; stands. The church is blown up about four times, use the door for its place",
+   "basis": "stands",
+   "sure": "sure"
+  },
+  {
+   "id": "se-velha-s",
+   "key": "E",
+   "px": [
+    3835,
+    1963
+   ],
+   "at": [
+    -132.5,
+    48.1
+   ],
+   "group": "hill",
+   "why": "South corner of the same front; stands",
+   "basis": "stands",
+   "sure": "sure"
+  },
+  {
+   "id": "se-terrace-n",
+   "key": "E",
+   "px": [
+    3527,
+    1987
+   ],
+   "at": [
+    -142.9,
+    18.2
+   ],
+   "group": "hill",
+   "why": "North corner of the raised yard before the cathedral; its wall stands, rebuilt on the old line",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "se-terrace-s",
+   "key": "E",
+   "px": [
+    3850,
+    1997
+   ],
+   "at": [
+    -142.1,
+    41.2
+   ],
+   "group": "hill",
+   "why": "South corner of the same yard; the stair here was changed",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "se-cloister-sw",
+   "key": "",
+   "px": [
+    4000,
+    1897
+   ],
+   "at": [
+    -117.4,
+    49.2
+   ],
+   "group": "hill",
+   "why": "Cloister where it meets the church's south side; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "se-cloister-s",
+   "key": "",
+   "px": [
+    4130,
+    1897
+   ],
+   "at": [
+    -115,
+    82.4
+   ],
+   "group": "hill",
+   "why": "Near right corner of the cloister; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "se-cloister-e",
+   "key": "",
+   "px": [
+    4190,
+    1873
+   ],
+   "at": [
+    -83.3,
+    80
+   ],
+   "group": "hill",
+   "why": "Far right corner of the cloister; stands, the drawn corner is partly hidden",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "sao-cristovao",
+   "key": "G",
+   "px": [
+    3871,
+    2147
+   ],
+   "at": [
+    -229,
+    150.9
+   ],
+   "group": "hill",
+   "why": "West door of Sao Cristovao; pulled down about 1859, its place on the plan of 1845 and by the theatre built on it",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "kept"
+  },
+  {
+   "id": "roman-arch",
+   "key": "F",
+   "px": [
+    4047,
+    2330
+   ],
+   "at": [
+    -245,
+    239
+   ],
+   "group": "hill",
+   "why": "Middle of the foot of the ruined arch. Its footings were dug in 2001 where the Couraca de Lisboa meets the Rua da Estrela; the metres are read from the text, good to about 6 m",
+   "basis": "dug",
+   "sure": "likely",
+   "given": "moved about 27 m from [-269.5,251]"
+  },
+  {
+   "id": "artes-new",
+   "key": "L",
+   "px": [
+    4310,
+    1400
+   ],
+   "at": [
+    216.2,
+    -8.5
+   ],
+   "group": "hill",
+   "why": "Foot of the block by the letter L: the Jesuit schools, begun 1568. The college stands, but the drawn block may be only what was begun",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "jesuits",
+   "key": "I",
+   "px": [
+    3553,
+    1770
+   ],
+   "at": [
+    96.8,
+    -88.9
+   ],
+   "group": "hill",
+   "why": "Foot of the block by the letter I: the Jesuit college. The front that stands is later than the drawing, on the same ground",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "bishop-palace",
+   "key": "ll",
+   "px": [
+    4260,
+    1450
+   ],
+   "at": [
+    -9,
+    16
+   ],
+   "group": "hill",
+   "why": "Between the two towers marked ll; the bishop's palace stands but its towers are gone, so only its middle is meant",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "porta-nova-corner",
+   "key": "",
+   "px": [
+    3143,
+    1882
+   ],
+   "at": [
+    -172,
+    -172
+   ],
+   "group": "hill",
+   "why": "Foot of the tower where the town wall turns at its left end, above Corpus Christi: the corner by the Porta Nova. Alarcão 2021, good to about 8 m. No gate opening is drawn",
+   "basis": "restored",
+   "sure": "likely",
+   "given": "kept, foot 12 px aside; the thing is the corner tower, not the gate"
+  },
+  {
+   "id": "anto",
+   "key": "",
+   "px": [
+    3403,
+    2122
+   ],
+   "at": [
+    -221.9,
+    -89.4
+   ],
+   "group": "hill",
+   "why": "First tower of the wall down from the Porta Nova corner: the Torre de Anto; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "contenda",
+   "key": "",
+   "px": [
+    3493,
+    2092
+   ],
+   "at": [
+    -229.8,
+    -52.1
+   ],
+   "group": "hill",
+   "why": "Next tower towards Almedina: the tower in the house of Sub-Ripas; stands. It may be an inner tower, for the wall leaves from the one before",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "corpo-de-deus",
+   "key": "M",
+   "px": [
+    3252,
+    2210
+   ],
+   "at": [
+    -223.8,
+    -173.1
+   ],
+   "group": "hill",
+   "why": "Door of the chapel of Corpus Christi; the chapel made over about 1780 stands on the same place",
+   "basis": "stands",
+   "sure": "likely",
+   "given": "kept"
+  },
+  {
+   "id": "almedina",
+   "key": "H",
+   "px": [
+    3547,
+    2327
+   ],
+   "at": [
+    -256.7,
+    26.9
+   ],
+   "group": "hill",
+   "why": "Foot of the arch of Almedina; stands",
+   "basis": "stands",
+   "sure": "sure",
+   "given": "kept, foot 17 px lower"
+  },
+  {
+   "id": "portagem-gate",
+   "key": "R",
+   "px": [
+    4050,
+    2540
+   ],
+   "at": [
+    -305.1,
+    172.8
+   ],
+   "group": "low",
+   "why": "Foot of the gate between two towers with the letter R before it. The key says Portagem, so it is the arch at the mouth of the Calcada on the Portagem (Arco dos Contos), not Belcouce. Alarcão 2022 (Coimbra em 1537), fig. 9, laid on ten corners of today's houses to 1 m",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "moved 85 m from the Belcouce gate [-254.9,241]; neither the Belcouce gate nor its tower is drawn"
+  },
+  {
+   "id": "stair-foot",
+   "key": "",
+   "px": [
+    3600,
+    2598
+   ],
+   "at": [
+    -305,
+    63
+   ],
+   "group": "low",
+   "why": "Foot of the stair from the square up to the Calcada: Escadas de Sao Bartolomeu; Alarcão reads it so too",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "stair-top",
+   "key": "",
+   "px": [
+    3630,
+    2522
+   ],
+   "at": [
+    -288,
+    41
+   ],
+   "group": "low",
+   "why": "Top of the same stair on the Calcada",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "square-row-s",
+   "key": "P",
+   "px": [
+    3587,
+    2573
+   ],
+   "at": [
+    -304,
+    53
+   ],
+   "group": "low",
+   "why": "Right corner of the long house row on the square's upper side, next to the stair; the row stands on its old lines",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "square-row-n",
+   "key": "P",
+   "px": [
+    3400,
+    2572
+   ],
+   "at": [
+    -308.5,
+    -27
+   ],
+   "group": "low",
+   "why": "Left end of the same row, by the stair of Sao Tiago; the drawn porch beside it is not explained",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "corpo-de-deus-mouth",
+   "key": "",
+   "px": [
+    3425,
+    2348
+   ],
+   "at": [
+    -280,
+    -48
+   ],
+   "group": "low",
+   "why": "Lower mouth of the Rua do Corpo de Deus on the Calcada",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "corpo-de-deus-top",
+   "key": "",
+   "px": [
+    2955,
+    2025
+   ],
+   "at": [
+    -72,
+    -216
+   ],
+   "group": "hill",
+   "why": "Where that street meets the walled lane behind Santa Cruz, by the small gates; plan of 1845",
+   "basis": "measured-plan",
+   "sure": "maybe"
+  },
+  {
+   "id": "lane-mouth",
+   "key": "",
+   "px": [
+    3015,
+    2560
+   ],
+   "at": [
+    -279,
+    -186
+   ],
+   "group": "low",
+   "why": "Lower mouth of the lane along the south side of Santa Cruz (Rua Martins de Carvalho)",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "sao-tiago",
+   "key": "N",
+   "px": [
+    3193,
+    2580
+   ],
+   "at": [
+    -313.5,
+    -42.6
+   ],
+   "group": "low",
+   "why": "West door of Sao Tiago, foot on the steps; the church stands",
+   "basis": "stands",
+   "sure": "sure",
+   "given": "kept, 10 px lower"
+  },
+  {
+   "id": "sao-tiago-s",
+   "key": "N",
+   "px": [
+    3253,
+    2597
+   ],
+   "at": [
+    -310.5,
+    -32.5
+   ],
+   "group": "low",
+   "why": "South corner of its front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "sao-tiago-n",
+   "key": "N",
+   "px": [
+    3143,
+    2590
+   ],
+   "at": [
+    -316.5,
+    -52.7
+   ],
+   "group": "low",
+   "why": "North corner of its front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "misericordia",
+   "key": "O",
+   "px": [
+    3240,
+    2320
+   ],
+   "at": [
+    -288.7,
+    -52.5
+   ],
+   "group": "low",
+   "why": "Building behind and above Sao Tiago by the letter O: the Misericordia of 1549, over the church's north side",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "solas-mouth",
+   "key": "",
+   "px": [
+    3203,
+    2767
+   ],
+   "at": [
+    -330,
+    -20
+   ],
+   "group": "low",
+   "why": "First street from the square to the river, counted from Sao Tiago: Rua das Solas, now Adelino Veiga",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "solas-river",
+   "key": "",
+   "px": [
+    3203,
+    3095
+   ],
+   "at": [
+    -471,
+    6
+   ],
+   "group": "low",
+   "why": "River end of that street, corner of the last house. Today's end at the Sota; the front of 1566 may have stood nearer the town",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "azeiteiras-mouth",
+   "key": "",
+   "px": [
+    3385,
+    2765
+   ],
+   "at": [
+    -328,
+    8.5
+   ],
+   "group": "low",
+   "why": "Second street from the square to the river: Rua das Azeiteiras",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "royal-hospital",
+   "key": "nn/mm",
+   "px": [
+    3465,
+    2800
+   ],
+   "at": [
+    -325,
+    23.5
+   ],
+   "group": "low",
+   "why": "House with a cloister court just beyond the second street. The key's mm (count's palace) stands on it, but the royal hospital had the court and stood here, south of the Azeiteiras; plans of the 1770s; Alarcão too doubts the letters",
+   "basis": "measured-plan",
+   "sure": "maybe"
+  },
+  {
+   "id": "river-row-e",
+   "key": "",
+   "px": [
+    3770,
+    2963
+   ],
+   "at": [
+    -350.9,
+    197.5
+   ],
+   "group": "river",
+   "why": "End of the riverside house row nearest the bridge; the 16th-century block in Alarcão 2022 (Coimbra em 1537), fig. 9, laid on ten corners of today's houses to 1 m",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "santa-cruz",
+   "key": "S",
+   "px": [
+    2813,
+    2560
+   ],
+   "at": [
+    -278,
+    -201.7
+   ],
+   "group": "low",
+   "why": "Middle of the front of Santa Cruz; stands",
+   "basis": "stands",
+   "sure": "sure",
+   "given": "kept, 13 px aside"
+  },
+  {
+   "id": "santa-cruz-n",
+   "key": "S",
+   "px": [
+    2740,
+    2567
+   ],
+   "at": [
+    -279.4,
+    -210.8
+   ],
+   "group": "low",
+   "why": "North corner of its front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "santa-cruz-s",
+   "key": "S",
+   "px": [
+    2887,
+    2553
+   ],
+   "at": [
+    -276.6,
+    -192.6
+   ],
+   "group": "low",
+   "why": "South corner of its front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "samson-fountain",
+   "key": "T",
+   "px": [
+    2721,
+    2690
+   ],
+   "at": [
+    -306,
+    -228
+   ],
+   "group": "low",
+   "why": "Foot of the fountain of Samson; place known only as about the north part of the square",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "sofia-mouth",
+   "key": "",
+   "px": [
+    2510,
+    2530
+   ],
+   "at": [
+    -303,
+    -260
+   ],
+   "group": "low",
+   "why": "Gap between the Inquisition and Santa Cruz where the Sofia opens on the square",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "direita-mouth",
+   "key": "",
+   "px": [
+    2650,
+    2790
+   ],
+   "at": [
+    -311,
+    -218
+   ],
+   "group": "low",
+   "why": "First street from the square towards the river, left of the three: Rua Direita",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "moeda-mouth",
+   "key": "",
+   "px": [
+    2838,
+    2800
+   ],
+   "at": [
+    -310,
+    -207
+   ],
+   "group": "low",
+   "why": "Second, a narrow lane: Rua da Moeda. By order only",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "louca-mouth",
+   "key": "",
+   "px": [
+    2990,
+    2790
+   ],
+   "at": [
+    -306,
+    -184
+   ],
+   "group": "low",
+   "why": "Third: Rua da Louca. By order only",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "inquisition-corner",
+   "key": "X",
+   "px": [
+    2323,
+    2640
+   ],
+   "at": [
+    -302.3,
+    -269.7
+   ],
+   "group": "low",
+   "why": "Right corner of the long building X at the start of the Sofia; the college building stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "inquisition-south",
+   "key": "X",
+   "px": [
+    2200,
+    2643
+   ],
+   "at": [
+    -312.7,
+    -284.3
+   ],
+   "group": "low",
+   "why": "Middle of that front, if X is the southern building only; it may cover the northern one too",
+   "basis": "stands",
+   "sure": "maybe",
+   "given": "kept, but better replaced by the corner"
+  },
+  {
+   "id": "espirito-santo",
+   "key": "Z",
+   "px": [
+    1933,
+    2650
+   ],
+   "at": [
+    -374.4,
+    -372.7
+   ],
+   "group": "low",
+   "why": "Door of the Bernardines' college; the building stands",
+   "basis": "stands",
+   "sure": "likely",
+   "given": "kept, 8 px aside"
+  },
+  {
+   "id": "espirito-santo-e",
+   "key": "Z",
+   "px": [
+    1977,
+    2647
+   ],
+   "at": [
+    -354.5,
+    -343.7
+   ],
+   "group": "low",
+   "why": "Right end of its front as drawn; stands",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "espirito-santo-w",
+   "key": "Z",
+   "px": [
+    1880,
+    2660
+   ],
+   "at": [
+    -394.3,
+    -401.7
+   ],
+   "group": "low",
+   "why": "Left end of its front as drawn; stands",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "carmo",
+   "key": "Y",
+   "px": [
+    1743,
+    2655
+   ],
+   "at": [
+    -420.9,
+    -440.8
+   ],
+   "group": "low",
+   "why": "Door of the Carmelites' college; stands",
+   "basis": "stands",
+   "sure": "likely",
+   "given": "kept"
+  },
+  {
+   "id": "graca-church",
+   "key": "aa",
+   "px": [
+    1600,
+    2660
+   ],
+   "at": [
+    -437.2,
+    -471.4
+   ],
+   "group": "low",
+   "why": "Door of the church of the Graca (1555); stands",
+   "basis": "stands",
+   "sure": "sure",
+   "given": "kept"
+  },
+  {
+   "id": "graca-e",
+   "key": "aa",
+   "px": [
+    1660,
+    2660
+   ],
+   "at": [
+    -431.1,
+    -462.5
+   ],
+   "group": "low",
+   "why": "Right corner of that front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "graca-w",
+   "key": "aa",
+   "px": [
+    1540,
+    2663
+   ],
+   "at": [
+    -443.3,
+    -480.3
+   ],
+   "group": "low",
+   "why": "Left corner of that front; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "sofia-gate",
+   "key": "hh",
+   "px": [
+    1313,
+    2683
+   ],
+   "at": [
+    -570.4,
+    -642.3
+   ],
+   "group": "low",
+   "why": "Small arch at the left end of the Sofia: gate of Santa Margarida, 1538-1826. Known by the street's end on later plans, good to about 10 m",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "kept, 23 px aside"
+  },
+  {
+   "id": "sao-domingos",
+   "key": "bb",
+   "px": [
+    1840,
+    3000
+   ],
+   "at": [
+    -463.5,
+    -425.5
+   ],
+   "group": "low",
+   "why": "Open arch of the unfinished church, seen from the river: the river end of the chancel, the only part built, which stands. Two lone pillars of the nave are drawn before it",
+   "basis": "stands",
+   "sure": "likely",
+   "given": "moved: [-438,-443] is the end on the Sofia, 30 m away"
+  },
+  {
+   "id": "carmo-street-mouth",
+   "key": "",
+   "px": [
+    2045,
+    2725
+   ],
+   "at": [
+    -409,
+    -413
+   ],
+   "group": "low",
+   "why": "Mouth on the Sofia of the only street between Sao Domingos and Santa Justa: Rua do Carmo. The view puts it right of Z, the ground left of it",
+   "basis": "stands",
+   "sure": "maybe"
+  },
+  {
+   "id": "old-santa-justa",
+   "key": "cc",
+   "px": [
+    2180,
+    2933
+   ],
+   "at": [
+    -431.4,
+    -329.3
+   ],
+   "group": "low",
+   "why": "West door of the old Santa Justa, left 1710 for the floods; place from its remains named on today's map",
+   "basis": "restored",
+   "sure": "likely",
+   "given": "kept, 10 px aside"
+  },
+  {
+   "id": "bridge-tower",
+   "key": "dd",
+   "px": [
+    3960,
+    2850
+   ],
+   "at": [
+    -333,
+    207.2
+   ],
+   "group": "river",
+   "why": "Foot of the arch of the tower at the town end of the bridge. Its remains were dug in 1981; centre of the tower from Alarcão 2022 (Coimbra em 1537), fig. 9, laid on ten corners of today's houses to 1 m",
+   "basis": "dug",
+   "sure": "likely",
+   "given": "this replaces bridge-north [-346,205], about 13 m off"
+  },
+  {
+   "id": "bridge-tower-w",
+   "key": "",
+   "px": [
+    3901,
+    2860
+   ],
+   "at": [
+    -339.6,
+    208.9
+   ],
+   "group": "river",
+   "why": "Left (downstream) corner of the tower's river face; dug 1981, same plan",
+   "basis": "dug",
+   "sure": "likely"
+  },
+  {
+   "id": "bridge-tower-e",
+   "key": "",
+   "px": [
+    4030,
+    2843
+   ],
+   "at": [
+    -332.1,
+    214.3
+   ],
+   "group": "river",
+   "why": "Right (upstream) corner of the same face",
+   "basis": "dug",
+   "sure": "likely"
+  },
+  {
+   "id": "quay-bridge",
+   "key": "",
+   "px": [
+    3927,
+    3033
+   ],
+   "at": [
+    -339.9,
+    208.6
+   ],
+   "group": "river",
+   "why": "Foot of the quay wall where the bridge leaves it: town bank of the 16th century on the same plan",
+   "basis": "restored",
+   "sure": "maybe"
+  },
+  {
+   "id": "bridge-south",
+   "key": "dd",
+   "px": [
+    4980,
+    4240
+   ],
+   "at": [
+    -509,
+    428
+   ],
+   "group": "river",
+   "why": "Middle of the roadway at the far end of the bridge, between the parapet ends. Bridge of 1513 on surveys of 1781-1875, good to about 15 m",
+   "basis": "measured-plan",
+   "sure": "likely",
+   "given": "kept, 30 px aside"
+  },
+  {
+   "id": "sao-francisco-ponte",
+   "key": "ff",
+   "px": [
+    4378,
+    4168
+   ],
+   "at": [
+    -620,
+    420
+   ],
+   "group": "river",
+   "why": "Door of old Sao Francisco. Alarcão's town plan and the plan of 1845 put it just downstream (north-west) of the bridge's far end, as the view does; read off a small plan, good to 20 m at best",
+   "basis": "restored",
+   "sure": "maybe",
+   "given": "moved from [-576.6,554.4], which lies south of the bridge end, while the view draws it downstream"
+  },
+  {
+   "id": "santa-clara",
+   "key": "gg",
+   "px": [
+    5812,
+    4207
+   ],
+   "at": [
+    -682.6,
+    720.4
+   ],
+   "group": "river",
+   "why": "West end of Santa Clara-a-Velha, foot of the front; stands, dug out",
+   "basis": "stands",
+   "sure": "likely",
+   "given": "kept in metres, foot moved from [5870,4130]"
+  },
+  {
+   "id": "santa-clara-e",
+   "key": "gg",
+   "px": [
+    6100,
+    4190
+   ],
+   "at": [
+    -629.5,
+    690
+   ],
+   "group": "river",
+   "why": "East end of the same church; stands",
+   "basis": "stands",
+   "sure": "likely"
+  },
+  {
+   "id": "santa-ana",
+   "key": "ee",
+   "px": [
+    5965,
+    3495
+   ],
+   "at": [
+    -471,
+    472
+   ],
+   "group": "river",
+   "why": "Foot of the arch of the ruin on its island. Alarcão's small town plan puts the old convent just upstream of the bridge's far end; no dig, good to 20-30 m at best",
+   "basis": "restored",
+   "sure": "maybe"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+﻿id	object	kind	status	priority	images	cites	pdf_matches	new_pdf_matches	cmc_candidates	queries
+calhabe	Calhabé	other	candidate	2	1	0	0	0		casal do gaudencio | taberna do calhabe
+casa-das-colunas	Casa das Colunas	manor	candidate	1	0	0	6	3	180164	casa antiga de vilela | casa das colunas
+casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	manor	card	2	7	11	33	15		casa da quinta da ribela | casa da quinta do mosteiro | casa de campo do prior de santa cruz | casa de verao do prior de santa cruz | ninho dos pequenitos | quinta do mosteiro
+casa-do-almegue-das-armas	Casa de José Bonifácio no Almegue	manor	candidate	2	0	0	0	0		casa das armas de ferro do almegue | casa de jose bonifacio no almegue | casa do almegue das armas
+casa-do-forno-santa-clara	Casa do Forno	manor	candidate	1	0	0	9	6	180076	casa do forno | casa do forno santa clara
+casa-do-vale-do-forno	Casa do Vale do Forno	manor	candidate	1	0	0	0	0	180333	casa do vale do forno
+casa-dos-marqueses-de-reriz	Casa dos Marqueses de Reriz	manor	candidate	1	0	0	1	1		casa dos marqueses de reriz
+casas-nobres-de-ribeira-de-frades	Casas nobres de Ribeira de Frades	manor	candidate	1	0	0	0	0		casa da marquesa de tentugal | casa do visconde de taveiro | casa dos maris | casa dos reriz | casas nobres de ribeira de frades
+convento-do-carmo-de-tentugal	Convento de Nossa Senhora do Carmo de Tentúgal	convent	candidate	1	0	0	2	2		convento das carmelitas de tentugal | convento de nossa senhora do carmo de tentugal | convento do carmo de tentugal
+insua-do-cerieiro	Ínsua do Cerieiro	other	candidate	1	0	0	2	2		insua do cerieiro
+insua-dos-bentos	Ínsua dos Bentos	garden	candidate	2	2	0	54	34	180336	insua de s bento | insua de sao bento | insua dos bentos | parque da cidade | parque dr manuel braga
+mosteiro-de-lorvao	Mosteiro de Lorvão	monastery	candidate	3	0	0	59	33		mosteiro de lorvao | s mamede de lorvao | santa maria de lorvao | sao mamede de lorvao
+mosteiro-de-sandelgas	Mosteiro de Nossa Senhora de Campos, Sandelgas	convent	candidate	2	0	0	5	4	180131	convento de sandelgas | mosteiro de nossa senhora de campos | mosteiro de nossa senhora de campos sandelgas | mosteiro de sandelgas | quinta de sandelgas
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	monastery	card	3	5	10	12	8	180018	mosteiro de s jorge de milreus | mosteiro de sao jorge de milreus | quinta de s jorge | quinta de sao jorge | quinta do mosteiro de s jorge | quinta do mosteiro de sao jorge | s jorge de milreu | s jorge junto a coimbra | sao jorge de milreu | sao jorge junto a coimbra
+mosteiro-de-sao-marcos	Mosteiro de São Marcos	monastery	candidate	3	0	0	20	15		mosteiro de s marcos | mosteiro de sao marcos | palacio de s marcos | palacio de sao marcos | s marcos de tentugal | sao marcos de tentugal
+mosteiro-de-sao-paulo-de-almaziva	Mosteiro de São Paulo de Almaziva	monastery	candidate	2	0	0	42	32	180082,180147	mosteiro de s paulo de almaziva | mosteiro de sao paulo de almaziva | s paulo de frades | sao paulo de frades
+mosteiro-de-semide	Mosteiro de Santa Maria de Semide	monastery	candidate	2	0	0	15	11		convento de semide | mosteiro de santa maria de semide | mosteiro de semide
+paco-de-botao	Paço de Botão	palace	candidate	1	0	0	1	1	180102	paco de botao
+paco-de-tentugal	Paço Ducal de Tentúgal	palace	candidate	2	0	0	3	2		paco de tentugal | paco do infante d pedro | paco dos duques de cadaval | paco ducal de tentugal
+palacio-de-sao-silvestre	Palácio de São Silvestre	palace	candidate	2	0	0	2	2	180056	palacio de s silvestre | palacio de sao silvestre | quinta de s silvestre | quinta de sao silvestre | quinta do paco de s silvestre | quinta do paco de sao silvestre | solar dos cabral de moura
+palacio-dos-almadas-condeixa	Palácio dos Almadas	palace	candidate	1	0	0	3	2		palacio dos almadas | palacio dos almadas condeixa | pousada de santa cristina
+palacio-dos-condes-do-ameal	Palácio dos Condes do Ameal	palace	candidate	2	0	0	4	3	180030	palacio dos condes do ameal | solar do ameal
+palacio-dos-figueiredos-condeixa	Palácio dos Figueiredos	palace	candidate	1	0	0	14	9		camara municipal de condeixa | paco do capitao mor | palacio dos condes de portalegre | palacio dos figueiredos | palacio dos figueiredos condeixa
+palacio-sotto-mayor-condeixa	Palácio Sotto Mayor	palace	candidate	2	0	0	3	2		palacio dos lemos | palacio dos ramalhos | palacio sotto mayor | palacio sotto mayor condeixa
+quinta-da-alegria	Quinta da Alegria	quinta	candidate	1	0	0	5	3		quinta da alegria
+quinta-da-arregaca	Quinta da Arregaça	quinta	candidate	2	0	0	4	3		quinta da arregaca | quinta de simao pereira homem
+quinta-da-boavista	Solar da Quinta da Boavista	manor	card	1	3	5	11	6	180433	escola de hotelaria e turismo de coimbra | quinta da boavista | solar da quinta da boavista | solar dos barata de alpoim
+quinta-da-cheira	Quinta da Cheira	quinta	candidate	3	0	0	11	4		casa de tome rodrigues sobral | casal da cheira | quinta da cheira | quinta da chira
+quinta-da-conchada	Quinta da Conchada	quinta	candidate	2	0	0	13	8		casarao da conchada | quinta da conchada | quinta da misericordia | quinta do pio
+quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid	quinta	card	2	2	9	12	5	180105	asilo colonia da conraria | hospital sobral cid | quinta da conraria | quinta da conraria e hospital sobral cid | quinta pedagogica da apcc
+quinta-da-copeira	Quinta da Copeira	quinta	card	1	0	10	7	4	180077	quinta da copeira | solar da copeira
+quinta-da-corujeira	Quinta da Corujeira	quinta	candidate	1	0	0	2	2		lar de s martinho | lar de sao martinho | quinta da corujeira | solar dos fidalgos
+quinta-da-esperanca	Quinta da Esperança	quinta	candidate	1	0	0	83	43		observatorio astronomico | quinta da esperanca
+quinta-da-espertina	Quinta da Espertina	quinta	candidate	1	0	0	4	4	180174	quinta da espertina
+quinta-da-geria	Quinta da Geria	quinta	candidate	2	0	0	1	1		casa de d andre de almada | quinta da geria
+quinta-da-lamarosa	Quinta da Lamarosa	quinta	candidate	2	0	0	5	3	180366,180129,180291	capela do senhor dos aflitos | quinta da lamarosa
+quinta-da-malavada	Quinta da Malavada	quinta	candidate	2	0	0	5	3		quinta da malavada
+quinta-da-maozinha	Quinta da Mãozinha	quinta	candidate	1	0	0	0	0		quinta da maozinha
+quinta-da-nora	Quinta da Nora	quinta	candidate	1	0	0	5	3		quinta da nora
+quinta-da-portela	Quinta da Portela	quinta	candidate	3	0	0	20	15	180374,180228	capela de santo antonio da portela | paco da portela | palacio da portela | palacio dos marqueses de pomares | portela do lunado | portela do mondego | quinta da portela | quinta da portella | solar da quinta da portela
+quinta-da-pousada	Quinta da Pousada	quinta	candidate	1	0	0	2	2		quinta da pousada
+quinta-da-rainha	Quinta da Rainha	quinta	candidate	2	0	0	17	9		casa de fresco da quinta da rainha | maternidade bissaya barreto | quinta da rainha
+quinta-da-romeira	Quinta da Romeira e sua capela	quinta	candidate	1	0	0	5	5	180444	capela da quinta da romeira | quinta da romeira | quinta da romeira e sua capela
+quinta-da-saudade	Quinta da Saudade	quinta	candidate	1	0	0	3	3	180445	quinta da saudade
+quinta-da-varzea	Quinta da Várzea	quinta	card	1	4	13	16	11		casa da varzea | quinta da varzea | quinta da varzea de santa clara
+quinta-da-zombaria	Quinta da Zombaria	quinta	candidate	1	0	0	4	3	180431	quinta da zombaria
+quinta-das-alpenduradas	Quinta das Alpenduradas	quinta	candidate	1	0	0	1	0		quinta das alpenduradas
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	quinta	card	2	3	15	33	20	180021	fonte do castilho | lapa dos esteios | lapa dos poetas | quinta das canas | quinta das canas de santa clara | quinta das canas e lapa dos esteios
+quinta-das-flores	Quinta das Flores	quinta	candidate	1	0	0	31	25		quinta das flores | vale das flores
+quinta-das-janelas	Quinta das Janelas	quinta	candidate	1	0	0	7	6	180069	quinta da cidreira | quinta da janela | quinta das janelas
+quinta-das-lagrimas	Quinta das Lágrimas	quinta	card	3	23	12	59	43	180045	casa das lagrimas | fonte das lagrimas | fonte dos amores | hotel quinta das lagrimas | palacio das lagrimas | quinta das lagrimas | quinta do pombal | solar da quinta das lagrimas | solar das lagrimas
+quinta-das-nogueiras	Quinta das Nogueiras	quinta	candidate	1	0	0	1	1		quinta das nogueiras
+quinta-das-sete-fontes	Casa das Sete Fontes	quinta	card	2	3	9	12	8	180331	casa das sete fontes | casa dos condes de fijo | quinta das sete fontes | quinta dos pereira de melo
+quinta-das-varandas	Quinta das Varandas	quinta	candidate	2	0	0	7	5	180447	quinta das varandas
+quinta-de-d-joao	Quinta de D. João	quinta	candidate	1	0	0	0	0		quinta de d joao | quinta dom joao
+quinta-de-marrocos	Quinta do Pinhal de Marrocos	quinta	candidate	1	0	0	14	11	180433	pinhal de marrocos | quinta de marrocos | quinta do pinhal de marrocos
+quinta-de-montarroio	Quinta de Montarroio	quinta	candidate	1	0	0	19	13		cerca de s bernardo | cerca de sao bernardo | quinta de montarroio
+quinta-de-montes-claros	Quinta de Montes Claros	quinta	candidate	1	0	0	1	0		quinta de celas | quinta de montes claros
+quinta-de-nossa-senhora-da-conceicao	Quinta de Nossa Senhora da Conceição	quinta	candidate	1	0	0	1	1		quinta de nossa senhora da conceicao
+quinta-de-santa-comba	Quinta de Santa Comba	chapel	candidate	2	0	0	6	5	180072	capela de santa comba | quinta de santa comba | santa comba de celas
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	quinta	card	3	7	14	123	77	180049	cerca dos cruzios | jardim da sereia | jardim de santa cruz | jogo da bola | parque de santa cruz | quinta da ribela | quinta de santa cruz | quinta de santa cruz jardim da sereia
+quinta-de-santo-antonio-do-almegue	Quinta de Santo António do Almegue	quinta	candidate	1	0	0	7	5		quinta de santo antonio | quinta de santo antonio do almegue
+quinta-de-sao-facundo	Quinta de São Facundo	quinta	candidate	2	0	0	3	3	180360	casa antiga de s facundo | casa antiga de sao facundo | quinta de s facundo | quinta de sao facundo
+quinta-de-sao-jeronimo	Quinta de São Jerónimo	quinta	card	2	0	10	13	11	180450	fonte de s jeronimo | fonte de sao jeronimo | quinta da cumeada | quinta de s jeronimo | quinta de sao jeronimo | quinta do vale da cabreira | quinta dos jeronimos
+quinta-de-sao-martinho-do-bispo	Quinta do Bispo, em São Martinho	quinta	card	3	3	11	26	16	180044	casa do bispo | escola de regentes agricolas de coimbra | escola nacional de agricultura | escola superior agraria de coimbra | quinta da mitra | quinta de s martinho | quinta de s martinho do bispo | quinta de sao martinho | quinta de sao martinho do bispo | quinta do bispo | quinta do bispo em s martinho | quinta do bispo em sao martinho
+quinta-de-sao-miguel	Quinta de São Miguel	quinta	candidate	1	0	0	0	0		casal de s miguel | casal de sao miguel | quinta de s miguel | quinta de sao miguel | quinta do pardela
+quinta-de-sao-tome-condeixa	Quinta de São Tomé	quinta	candidate	1	0	0	6	4		quinta de s tome | quinta de s tome condeixa | quinta de sao tome | quinta de sao tome condeixa
+quinta-de-vila-franca	Quinta de Vila Franca	quinta	candidate	3	0	0	11	6	180072	quinta de recreio do colegio de jesus | quinta de santa comba | quinta de vila franca
+quinta-de-vila-pouca-do-campo	Quinta de Vila Pouca do Campo	quinta	candidate	1	0	0	3	3	180029	palacete de vila pouca | quinta de vila pouca do campo
+quinta-de-voimaraes	Quinta de Voimarães	quinta	candidate	2	0	0	2	2		quinta de vimaraes | quinta de vimaranes | quinta de voimaraes
+quinta-do-almegue	Quintas do Almegue	quinta	card	2	1	15	4	4		casa de jose bonifacio | casa do almegue | casa do almegue das armas | casarao do almegue | quinta de santo antonio do almegue | quinta do almegue | quinta do nogueira | quintas do almegue
+quinta-do-carmo-de-eiras	Quinta do Carmo	quinta	candidate	1	0	0	3	3	180124	casa antiga de eiras | quinta do carmo | quinta do carmo de eiras
+quinta-do-castanheiro	Quinta do Castanheiro	quinta	candidate	1	0	0	4	4	180448	quinta da estrela | quinta do castanheiro | quinta do lobo
+quinta-do-cidral	Quinta do Cidral	quinta	candidate	1	0	0	9	6		quinta de santa teresa | quinta de santo antonio aos loios | quinta do cidral
+quinta-do-colaco	Quinta do Colaço	quinta	candidate	1	0	0	29	21	180250,180359,180283,180269,180270,180404,180442,180287,180229,180391,180374,180132,180253,180276,180398	capela de santo antonio | morgado do colaco | quinta do colaco
+quinta-do-espinheiro	Quinta do Espinheiro	quinta	candidate	2	0	0	1	1		quinta do espinheiro
+quinta-do-fabiano	Quinta do Fabiano	quinta	candidate	1	0	0	3	3		quinta da maia | quinta do fabiano | quinta do fabiano martins
+quinta-do-loreto	Casa antiga do Loreto	quinta	card	1	0	3	4	3	180121,180122	capela de nossa senhora do loreto | casa antiga do loreto | quinta do loreto
+quinta-do-nogueira	Quinta do Nogueira	quinta	candidate	1	0	0	3	3	180355	capela da quinta do nogueira | quinta do nogueira
+quinta-do-paco-de-eiras	Quinta do Paço de Eiras	quinta	candidate	2	0	0	11	7	180407,180186	capela de santa catarina | quinta do paco de eiras | solar dos zuzarte cardoso
+quinta-do-regalo	Solar da Quinta do Regalo	manor	card	3	3	8	3	3	180067	casa do regalo | quinta do meio | quinta do regalo | solar da quinta do regalo
+quinta-do-seminario-maior	Quinta do Seminário	quinta	candidate	2	0	0	4	4	180208	cerca do seminario maior | quinta do seminario | quinta do seminario maior
+quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo	quinta	card	2	0	7	4	4	180208	quinta da mitra dos casais | quinta do seminario | quinta do seminario em casais do campo | quinta do seminario s martinho | quinta do seminario sao martinho | quinta dos casais do campo
+quinta-dos-condes-da-esperanca	Quinta dos Condes da Esperança	quinta	candidate	2	0	0	5	5	180289	colegio apostolico de cernache | colegio da imaculada conceicao | quinta dos condes da esperanca | quinta dos padres
+quinta-dos-jesuitas-do-loreto	Quinta dos Jesuítas	quinta	candidate	1	0	0	3	3	180430	quinta dos jesuitas | quinta dos jesuitas do loreto
+quinta-dos-loios	Quinta dos Lóios	quinta	candidate	1	0	0	4	4	180221	quinta do colegio de s joao evangelista | quinta do colegio de sao joao evangelista | quinta dos loios
+quinta-dos-sardoes	Portal da Quinta dos Sardões	quinta	candidate	1	0	0	4	3		portal da quinta dos sardoes | quinta dos sardoens | quinta dos sardoes
+quinta-dos-vales	Quinta dos Vales	hospital	candidate	2	0	0	18	11		hospital dos covoes | hospital geral da colonia portuguesa do brasil | quinta dos vales | sanatorio dos covoes
+quinta-nova-do-cidral	Quinta Nova do Cidral	quinta	candidate	1	0	0	2	2		quinta nova | quinta nova do cidral
+solar-da-bencanta	Quinta dos Plátanos, solar da Bencanta	manor	card	2	0	9	28	19		casa fundacao bissaya barreto | fundacao bissaya barreto | quinta de montesao | quinta dos platanos | quinta dos platanos solar da bencanta | solar da bencanta
+solar-de-alvaro-anes-de-cernache	Solar de Álvaro Anes de Cernache	manor	candidate	2	0	0	1	1		hospital de cernache | solar de alvaro anes de cernache
+vila-marini	Vila Marini	villa	card	2	0	5	4	4	180446	palacete garcia | quinta marini | quinta vila marini | vila marini

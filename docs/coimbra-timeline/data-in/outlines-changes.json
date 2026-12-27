@@ -1,0 +1,2399 @@
+{
+ "note": "What today's outlines (data/outlines.json.gz) get wrong, 25.12.2026. `remove`, `floors` and `add` are applied by apply_outlines_changes.py; `split`, `noRoof` and `look` are only for looking at. Numbers are places in the file whose houses have the sha1 below. Heights: municipal model of 2024, no licence stated: do not ship them. Floors below 0 are a guess, as in the outlines.",
+ "houses_sha1": "68b4c20de85abd7fbf638bf4b7402ab96ebd8c31",
+ "remove": [
+  {
+   "no": 812,
+   "at": [
+    -507.7,
+    828.2
+   ],
+   "stoodLast": 2018,
+   "goneBy": 2021,
+   "now": "meadow",
+   "proof": "air photos of 2018 and 2021, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 2207,
+   "at": [
+    -485.8,
+    835.2
+   ],
+   "stoodLast": 2018,
+   "goneBy": 2021,
+   "now": "meadow",
+   "proof": "air photos of 2018 and 2021, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 4108,
+   "at": [
+    -474.2,
+    -256.0
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "bare ground by Rua da Sofia",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 5026,
+   "at": [
+    -480.5,
+    -248.4
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "bare ground by Rua da Sofia",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 5329,
+   "at": [
+    -487.8,
+    -242.8
+   ],
+   "stoodLast": 2018,
+   "goneBy": 2025,
+   "now": "bare ground by Rua da Sofia; under trees before",
+   "proof": "air photos of 2018 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 4368,
+   "at": [
+    -464.6,
+    -246.5
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "bare ground by Rua da Sofia",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 1609,
+   "at": [
+    934.2,
+    -1025.0
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "car park",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 5775,
+   "at": [
+    -771.2,
+    604.6
+   ],
+   "stoodLast": 2021,
+   "goneBy": 2023,
+   "now": "bare field",
+   "proof": "air photos of 2021 and 2023, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 7194,
+   "at": [
+    1201.6,
+    330.3
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "car park",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 2967,
+   "at": [
+    624.1,
+    659.5
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "cleared",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 6354,
+   "at": [
+    818.8,
+    1334.4
+   ],
+   "stoodLast": 2021,
+   "goneBy": 2023,
+   "now": "scrub",
+   "proof": "air photos of 2021 and 2023, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 4116,
+   "at": [
+    1168.3,
+    831.8
+   ],
+   "stoodLast": 2021,
+   "goneBy": 2025,
+   "now": "a paved yard",
+   "proof": "air photos of 2021 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 2587,
+   "at": [
+    1296.6,
+    840.7
+   ],
+   "stoodLast": 2007,
+   "goneBy": 2018,
+   "now": "road and pavement",
+   "proof": "air photos of 2007 and 2018, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 7112,
+   "at": [
+    -567.6,
+    -137.0
+   ],
+   "stoodLast": 2007,
+   "goneBy": 2018,
+   "now": "yard of works",
+   "proof": "air photos of 2007 and 2018, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 6377,
+   "at": [
+    599.0,
+    1478.4
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "cleared, Bairro da Fonte do Castanheiro",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 5827,
+   "at": [
+    650.7,
+    1446.4
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "cleared, Bairro da Fonte do Castanheiro",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 6227,
+   "at": [
+    652.9,
+    1493.7
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "cleared, Bairro da Fonte do Castanheiro",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 6086,
+   "at": [
+    659.0,
+    1489.6
+   ],
+   "stoodLast": 2023,
+   "goneBy": 2025,
+   "now": "cleared, Bairro da Fonte do Castanheiro",
+   "proof": "air photos of 2023 and 2025, DGT, CC BY 4.0, by eye 25.12.2026"
+  },
+  {
+   "no": 1388,
+   "at": [
+    -815.6,
+    -469.2
+   ],
+   "why": "a planted roof garden, 5 m high in 2024: not a house (seen in the photos of 2023 and 2025)"
+  },
+  {
+   "no": 2444,
+   "at": [
+    -1507.4,
+    -117.4
+   ],
+   "why": "the sports pitch beside the Decathlon: not a house"
+  }
+ ],
+ "floors": [
+  {
+   "no": 204,
+   "at": [
+    1160.9,
+    531.6
+   ],
+   "was": -1,
+   "floors": 7,
+   "why": "Papillon Nature: seven floors (OWNER-NOTES.md)"
+  },
+  {
+   "no": 250,
+   "at": [
+    1205.5,
+    514.4
+   ],
+   "was": -1,
+   "floors": 7,
+   "why": "Papillon Nature: seven floors (OWNER-NOTES.md)"
+  }
+ ],
+ "add": [
+  {
+   "name": "uc-biomed main block",
+   "ring": [
+    6114,
+    -11457,
+    6435,
+    -11082,
+    6771,
+    -11346,
+    6465,
+    -11721
+   ],
+   "zone": "outer",
+   "floors": -5,
+   "age": [
+    2021,
+    2026,
+    2026,
+    "A",
+    "photo2021-|dated",
+    5,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; opened 24.11.2026 (changes-2011-2026.json: uc-biomed); up to 24 m high; the floors are a guess"
+  },
+  {
+   "name": "uc-biomed low part",
+   "ring": [
+    6444,
+    -11082,
+    6696,
+    -10761,
+    6975,
+    -10956,
+    6645,
+    -11256
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    2021,
+    2026,
+    2026,
+    "A",
+    "photo2021-|dated",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; part of the same building"
+  },
+  {
+   "name": "choupalinho-shed",
+   "ring": [
+    -4758,
+    5420,
+    -4618,
+    5590,
+    -4362,
+    5406,
+    -4498,
+    5212
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    1995,
+    2004,
+    2000,
+    "B",
+    "photo1995-|photo2004+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; open shed, up to 15.7 m high"
+  },
+  {
+   "name": "stadium hall no. 2",
+   "ring": [
+    -9395,
+    2708,
+    -9200,
+    3065,
+    -8675,
+    2775,
+    -8870,
+    2420
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    2007,
+    2018,
+    2010,
+    "B",
+    "photo2007-|photo2018+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; open courts in 2007; it stands on the photo of 2010 too (looked at only)"
+  },
+  {
+   "name": "house [887,-805]",
+   "ring": [
+    8770,
+    -7984,
+    9030,
+    -7994,
+    9030,
+    -8050,
+    8936,
+    -8050,
+    8924,
+    -8100,
+    8984,
+    -8144,
+    8948,
+    -8204,
+    8724,
+    -8074
+   ],
+   "zone": "outer",
+   "floors": -2,
+   "age": [
+    1919,
+    2004,
+    1955,
+    "D",
+    "guess|photo2004+",
+    2,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; partly under trees; the photo of 1995 is too dark to say"
+  },
+  {
+   "name": "house [-374,-798]",
+   "ring": [
+    -3758,
+    -7862,
+    -3628,
+    -7932,
+    -3658,
+    -8086,
+    -3828,
+    -8058
+   ],
+   "zone": "outer",
+   "floors": -3,
+   "age": [
+    2021,
+    2025,
+    2024,
+    "B",
+    "photo2021-|photo2025+",
+    3,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; frame in 2023"
+  },
+  {
+   "name": "gomes-freire-new",
+   "ring": [
+    12786,
+    -3352,
+    12986,
+    -3302,
+    13016,
+    -3426,
+    12816,
+    -3462
+   ],
+   "zone": "outer",
+   "floors": -3,
+   "age": [
+    2021,
+    2025,
+    2024,
+    "B",
+    "photo2021-|photo2025+",
+    3,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline by eye off the DGT air photo of 2025, CC BY 4.0, good to 2 m; frame in 2023; the floors are a guess"
+  },
+  {
+   "name": "way/1245442408",
+   "ring": [
+    -15240,
+    7999,
+    -15232,
+    7801,
+    -15302,
+    7798,
+    -15313,
+    8059,
+    -14643,
+    8088,
+    -14641,
+    8025
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    1981,
+    2004,
+    1993,
+    "D",
+    "guess|photo2004+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; garages"
+  },
+  {
+   "name": "way/1325493866",
+   "ring": [
+    14556,
+    -8384,
+    14567,
+    -8411,
+    14595,
+    -8399,
+    14619,
+    -8457,
+    14637,
+    -8448,
+    14664,
+    -8488,
+    14709,
+    -8591,
+    14728,
+    -8611,
+    14961,
+    -8521,
+    14986,
+    -8596,
+    14916,
+    -8612,
+    14847,
+    -8637,
+    14684,
+    -8701,
+    14579,
+    -8452,
+    14495,
+    -8482,
+    14468,
+    -8442,
+    14457,
+    -8425
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    1961,
+    2004,
+    1980,
+    "D",
+    "guess|photo2004+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; garages"
+  },
+  {
+   "name": "way/1108444416",
+   "ring": [
+    8216,
+    -14851,
+    8226,
+    -14793,
+    8255,
+    -14798,
+    8260,
+    -14772,
+    8277,
+    -14775,
+    8284,
+    -14739,
+    8368,
+    -14755,
+    8362,
+    -14789,
+    8367,
+    -14790,
+    8338,
+    -14953,
+    8277,
+    -14942,
+    8273,
+    -14967,
+    8171,
+    -14948,
+    8176,
+    -14922,
+    8137,
+    -14915,
+    8150,
+    -14839
+   ],
+   "zone": "outer",
+   "floors": -2,
+   "age": [
+    1961,
+    2004,
+    1985,
+    "D",
+    "guess|photo2004+",
+    2,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026"
+  },
+  {
+   "name": "way/1380574800",
+   "ring": [
+    -6820,
+    -6489,
+    -6686,
+    -6400,
+    -6663,
+    -6439,
+    -6844,
+    -6555,
+    -6963,
+    -6363,
+    -6917,
+    -6334,
+    -6901,
+    -6360
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    2004,
+    2007,
+    2006,
+    "B",
+    "photo2004-|photo2007+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; a roof between two halls"
+  },
+  {
+   "name": "way/1380574755",
+   "ring": [
+    -7509,
+    -4903,
+    -7442,
+    -4940,
+    -7476,
+    -5001,
+    -7493,
+    -5033,
+    -7378,
+    -5097,
+    -7407,
+    -5154,
+    -7478,
+    -5099,
+    -7581,
+    -5033
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    1961,
+    2018,
+    1990,
+    "E",
+    "guess|photo2018+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; a lean-to; the earlier photos do not tell"
+  },
+  {
+   "name": "way/312645262",
+   "ring": [
+    9998,
+    -2578,
+    9989,
+    -2573,
+    10004,
+    -2542,
+    9932,
+    -2507,
+    9927,
+    -2517,
+    9859,
+    -2484,
+    9883,
+    -2435,
+    10082,
+    -2532,
+    10018,
+    -2663,
+    9978,
+    -2643,
+    9974,
+    -2650,
+    9965,
+    -2645
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    2007,
+    2018,
+    2012,
+    "B",
+    "photo2007-|photo2018+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; a terrace before"
+  },
+  {
+   "name": "way/1189541137",
+   "ring": [
+    5799,
+    539,
+    5789,
+    530,
+    5768,
+    551,
+    5705,
+    488,
+    5679,
+    514,
+    5667,
+    527,
+    5761,
+    621,
+    5895,
+    487,
+    5873,
+    465
+   ],
+   "zone": "cumeada",
+   "floors": -1,
+   "age": [
+    1961,
+    2018,
+    1985,
+    "E",
+    "guess|photo2018+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; garages"
+  },
+  {
+   "name": "way/1110928553",
+   "ring": [
+    14337,
+    9073,
+    14375,
+    9077,
+    14499,
+    9077,
+    14499,
+    9039,
+    14367,
+    9038,
+    14367,
+    9011,
+    14345,
+    9009
+   ],
+   "zone": "outer",
+   "floors": -1,
+   "age": [
+    1961,
+    2025,
+    1990,
+    "E",
+    "guess|photo2025+",
+    1,
+    "by hand",
+    null,
+    null
+   ],
+   "why": "outline from OpenStreetMap, ODbL, 25.12.2026; garages"
+  }
+ ],
+ "noRoof": [
+  {
+   "no": 4344,
+   "at": [
+    -481.4,
+    -230.0
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 2974,
+   "at": [
+    -471.2,
+    -233.2
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 1075,
+   "at": [
+    -472.3,
+    -219.4
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 2234,
+   "at": [
+    381.9,
+    90.6
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 4598,
+   "at": [
+    -466.0,
+    -265.4
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 3434,
+   "at": [
+    -365.1,
+    -242.7
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 4385,
+   "at": [
+    -315.1,
+    1634.6
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 4426,
+   "at": [
+    -1345.9,
+    999.3
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 1885,
+   "at": [
+    -309.3,
+    1641.8
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 4320,
+   "at": [
+    -190.0,
+    -997.8
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 2178,
+   "at": [
+    617.3,
+    1262.8
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 982,
+   "at": [
+    536.4,
+    1166.9
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 4666,
+   "at": [
+    492.7,
+    35.6
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 5985,
+   "at": [
+    -341.0,
+    -879.6
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 6018,
+   "at": [
+    -1213.0,
+    737.9
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  },
+  {
+   "no": 5051,
+   "at": [
+    -1088.1,
+    -1282.8
+   ],
+   "why": "no roof on the photo of 2025: a ruin or works; the walls stand, so it stays"
+  }
+ ],
+ "look": [
+  {
+   "no": 7,
+   "at": [
+    138.9,
+    36.0
+   ],
+   "map": 4,
+   "height": 34.9,
+   "top": 34.9,
+   "floorsByHeight": 10,
+   "guess": null
+  },
+  {
+   "no": 11,
+   "at": [
+    234.8,
+    -46.9
+   ],
+   "map": 3,
+   "height": 27.7,
+   "top": 27.7,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 17,
+   "at": [
+    265.0,
+    228.4
+   ],
+   "map": 3,
+   "height": 28.2,
+   "top": 28.2,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 22,
+   "at": [
+    -683.4,
+    -572.4
+   ],
+   "map": 10,
+   "height": 26.3,
+   "top": 32.7,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 26,
+   "at": [
+    -53.5,
+    148.6
+   ],
+   "map": 2,
+   "height": 29.5,
+   "top": 29.5,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 37,
+   "at": [
+    19.2,
+    70.5
+   ],
+   "map": 3,
+   "height": 30.2,
+   "top": 30.2,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 39,
+   "at": [
+    986.2,
+    -666.2
+   ],
+   "map": 2,
+   "height": 32.8,
+   "top": 32.8,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 43,
+   "at": [
+    886.9,
+    -626.8
+   ],
+   "map": 1,
+   "height": 17.2,
+   "top": 17.2,
+   "floorsByHeight": 4,
+   "guess": null
+  },
+  {
+   "no": 57,
+   "at": [
+    823.5,
+    -11.0
+   ],
+   "map": 2,
+   "height": 21.8,
+   "top": 22.6,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 80,
+   "at": [
+    -537.3,
+    -444.6
+   ],
+   "map": 2,
+   "height": 52.8,
+   "top": 52.8,
+   "floorsByHeight": 16,
+   "guess": null
+  },
+  {
+   "no": 85,
+   "at": [
+    247.5,
+    172.7
+   ],
+   "map": 7,
+   "height": 36.5,
+   "top": 36.5,
+   "floorsByHeight": 11,
+   "guess": null
+  },
+  {
+   "no": 91,
+   "at": [
+    -278.1,
+    -373.9
+   ],
+   "map": 2,
+   "height": 18.0,
+   "top": 18.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 102,
+   "at": [
+    -56.0,
+    412.1
+   ],
+   "map": 8,
+   "height": 20.2,
+   "top": 20.2,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 107,
+   "at": [
+    -492.5,
+    -282.6
+   ],
+   "map": 5,
+   "height": 10.0,
+   "top": 21.6,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 132,
+   "at": [
+    382.6,
+    -39.5
+   ],
+   "map": 5,
+   "height": 8.4,
+   "top": 17.1,
+   "floorsByHeight": 1,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 137,
+   "at": [
+    -146.0,
+    -247.6
+   ],
+   "map": 3,
+   "height": 21.4,
+   "top": 21.4,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 141,
+   "at": [
+    940.8,
+    -759.9
+   ],
+   "map": 6,
+   "height": 30.0,
+   "top": 30.0,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 190,
+   "at": [
+    -839.3,
+    -1426.9
+   ],
+   "map": 7,
+   "height": 11.9,
+   "top": 29.3,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 222,
+   "at": [
+    -560.2,
+    1412.8
+   ],
+   "map": 1,
+   "height": 19.4,
+   "top": 19.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 227,
+   "at": [
+    -841.5,
+    -483.2
+   ],
+   "map": 4,
+   "height": 4.2,
+   "top": 4.2,
+   "floorsByHeight": 1,
+   "guess": null
+  },
+  {
+   "no": 240,
+   "at": [
+    -798.3,
+    -1425.2
+   ],
+   "map": 7,
+   "height": 11.9,
+   "top": 26.8,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 243,
+   "at": [
+    -880.0,
+    -1422.8
+   ],
+   "map": 7,
+   "height": 14.9,
+   "top": 30.6,
+   "floorsByHeight": 3,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 256,
+   "at": [
+    -728.5,
+    -604.9
+   ],
+   "map": 6,
+   "height": 8.4,
+   "top": 24.0,
+   "floorsByHeight": 1,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 265,
+   "at": [
+    -161.1,
+    -42.8
+   ],
+   "map": 2,
+   "height": 20.0,
+   "top": 20.0,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 271,
+   "at": [
+    -743.9,
+    -627.7
+   ],
+   "map": 6,
+   "height": 8.6,
+   "top": 24.0,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 273,
+   "at": [
+    -758.4,
+    -646.9
+   ],
+   "map": 6,
+   "height": 9.1,
+   "top": 24.9,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 283,
+   "at": [
+    936.2,
+    -37.6
+   ],
+   "map": 6,
+   "height": 31.3,
+   "top": 31.3,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 286,
+   "at": [
+    -909.1,
+    1057.3
+   ],
+   "map": 4,
+   "height": 31.0,
+   "top": 31.0,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 291,
+   "at": [
+    966.0,
+    -120.2
+   ],
+   "map": 6,
+   "height": 30.6,
+   "top": 30.6,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 293,
+   "at": [
+    1299.4,
+    176.4
+   ],
+   "map": 9,
+   "height": 22.0,
+   "top": 22.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 301,
+   "at": [
+    -427.8,
+    -674.5
+   ],
+   "map": 1,
+   "height": 44.6,
+   "top": 44.6,
+   "floorsByHeight": 13,
+   "guess": null
+  },
+  {
+   "no": 309,
+   "at": [
+    -278.4,
+    -854.8
+   ],
+   "map": 2,
+   "height": 19.5,
+   "top": 19.5,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 354,
+   "at": [
+    -771.6,
+    -664.5
+   ],
+   "map": 6,
+   "height": 9.2,
+   "top": 24.6,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 371,
+   "at": [
+    -909.9,
+    -846.8
+   ],
+   "map": 5,
+   "height": 7.0,
+   "top": 20.2,
+   "floorsByHeight": 1,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 414,
+   "at": [
+    905.8,
+    652.6
+   ],
+   "map": 5,
+   "height": 29.3,
+   "top": 29.3,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 437,
+   "at": [
+    406.2,
+    -758.4
+   ],
+   "map": 5,
+   "height": 26.8,
+   "top": 26.8,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 463,
+   "at": [
+    -127.8,
+    -653.8
+   ],
+   "map": 3,
+   "height": 22.5,
+   "top": 22.5,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 468,
+   "at": [
+    -267.1,
+    215.6
+   ],
+   "map": 2,
+   "height": 23.6,
+   "top": 23.6,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 491,
+   "at": [
+    951.5,
+    -78.9
+   ],
+   "map": 5,
+   "height": 28.4,
+   "top": 28.4,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 563,
+   "at": [
+    1077.6,
+    -399.0
+   ],
+   "map": 4,
+   "height": 25.5,
+   "top": 25.5,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 587,
+   "at": [
+    -470.3,
+    87.2
+   ],
+   "map": 6,
+   "height": 4.0,
+   "top": 6.0,
+   "floorsByHeight": 1,
+   "guess": null
+  },
+  {
+   "no": 656,
+   "at": [
+    717.5,
+    743.9
+   ],
+   "map": 4,
+   "height": 27.0,
+   "top": 27.0,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 692,
+   "at": [
+    -332.7,
+    160.3
+   ],
+   "map": 4,
+   "height": 24.4,
+   "top": 24.4,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 754,
+   "at": [
+    -788.5,
+    -686.7
+   ],
+   "map": 6,
+   "height": 12.6,
+   "top": 26.2,
+   "floorsByHeight": 3,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 770,
+   "at": [
+    923.2,
+    -453.9
+   ],
+   "map": 3,
+   "height": 22.1,
+   "top": 22.1,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 787,
+   "at": [
+    1233.1,
+    -246.9
+   ],
+   "map": 9,
+   "height": 18.4,
+   "top": 18.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 796,
+   "at": [
+    -912.5,
+    1092.4
+   ],
+   "map": 4,
+   "height": 26.9,
+   "top": 26.9,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 816,
+   "at": [
+    816.5,
+    -628.8
+   ],
+   "map": 9,
+   "height": 40.4,
+   "top": 40.4,
+   "floorsByHeight": 12,
+   "guess": null
+  },
+  {
+   "no": 830,
+   "at": [
+    -781.2,
+    -677.1
+   ],
+   "map": 6,
+   "height": 9.7,
+   "top": 24.9,
+   "floorsByHeight": 2,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 876,
+   "at": [
+    586.8,
+    1558.9
+   ],
+   "map": 2,
+   "height": 18.1,
+   "top": 18.1,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 885,
+   "at": [
+    -160.7,
+    -664.6
+   ],
+   "map": 3,
+   "height": 23.0,
+   "top": 23.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 900,
+   "at": [
+    341.6,
+    124.2
+   ],
+   "map": 4,
+   "height": 4.3,
+   "top": 13.8,
+   "floorsByHeight": 1,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 929,
+   "at": [
+    1599.9,
+    -12.4
+   ],
+   "map": 4,
+   "height": 24.2,
+   "top": 24.2,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 971,
+   "at": [
+    296.7,
+    978.7
+   ],
+   "map": 5,
+   "height": 31.4,
+   "top": 31.4,
+   "floorsByHeight": 9,
+   "guess": null
+  },
+  {
+   "no": 1022,
+   "at": [
+    -206.0,
+    284.7
+   ],
+   "map": 4,
+   "height": 27.0,
+   "top": 27.0,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 1034,
+   "at": [
+    -527.3,
+    1016.9
+   ],
+   "map": 7,
+   "height": 17.1,
+   "top": 26.2,
+   "floorsByHeight": 4,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 1043,
+   "at": [
+    -282.8,
+    -770.6
+   ],
+   "map": 2,
+   "height": 19.5,
+   "top": 19.5,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 1191,
+   "at": [
+    -917.4,
+    1024.8
+   ],
+   "map": 4,
+   "height": 25.0,
+   "top": 25.0,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 1227,
+   "at": [
+    -152.8,
+    76.2
+   ],
+   "map": 2,
+   "height": 19.0,
+   "top": 19.0,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 1230,
+   "at": [
+    1639.3,
+    4.0
+   ],
+   "map": 3,
+   "height": 25.1,
+   "top": 25.1,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 1231,
+   "at": [
+    -485.0,
+    1001.7
+   ],
+   "map": 7,
+   "height": 17.6,
+   "top": 25.9,
+   "floorsByHeight": 4,
+   "guess": "a low block with a tower on it: the outline has the floors of the tower; wants a second outline"
+  },
+  {
+   "no": 1308,
+   "at": [
+    -159.7,
+    222.7
+   ],
+   "map": 3,
+   "height": 25.0,
+   "top": 25.0,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 1324,
+   "at": [
+    596.0,
+    720.1
+   ],
+   "map": 2,
+   "height": 20.9,
+   "top": 20.9,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1493,
+   "at": [
+    -536.6,
+    -227.4
+   ],
+   "map": 1,
+   "height": 19.4,
+   "top": 19.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 1552,
+   "at": [
+    41.4,
+    282.2
+   ],
+   "map": 4,
+   "height": 24.8,
+   "top": 24.8,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 1600,
+   "at": [
+    -259.0,
+    100.0
+   ],
+   "map": 3,
+   "height": 23.2,
+   "top": 23.2,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1623,
+   "at": [
+    -206.7,
+    70.8
+   ],
+   "map": 3,
+   "height": 21.5,
+   "top": 21.5,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1637,
+   "at": [
+    -928.7,
+    1001.2
+   ],
+   "map": 3,
+   "height": 21.0,
+   "top": 21.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1692,
+   "at": [
+    440.8,
+    183.4
+   ],
+   "map": 3,
+   "height": 21.1,
+   "top": 21.1,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1749,
+   "at": [
+    1617.4,
+    -4.5
+   ],
+   "map": 3,
+   "height": 23.8,
+   "top": 23.8,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1865,
+   "at": [
+    77.8,
+    -188.4
+   ],
+   "map": 3,
+   "height": 22.4,
+   "top": 22.4,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 1943,
+   "at": [
+    -285.0,
+    -426.9
+   ],
+   "map": 1,
+   "height": 18.6,
+   "top": 18.6,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 1965,
+   "at": [
+    61.7,
+    -181.2
+   ],
+   "map": 3,
+   "height": 22.1,
+   "top": 22.1,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 2061,
+   "at": [
+    217.1,
+    -172.6
+   ],
+   "map": 5,
+   "height": 27.6,
+   "top": 27.6,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 2064,
+   "at": [
+    230.2,
+    -163.2
+   ],
+   "map": 5,
+   "height": 26.7,
+   "top": 26.7,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 2119,
+   "at": [
+    -269.7,
+    188.2
+   ],
+   "map": 2,
+   "height": 25.9,
+   "top": 25.9,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 2334,
+   "at": [
+    -945.2,
+    1290.1
+   ],
+   "map": 2,
+   "height": 17.7,
+   "top": 17.7,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 2443,
+   "at": [
+    -455.7,
+    100.3
+   ],
+   "map": 8,
+   "height": 4.0,
+   "top": 5.8,
+   "floorsByHeight": 1,
+   "guess": null
+  },
+  {
+   "no": 2446,
+   "at": [
+    14.6,
+    -419.7
+   ],
+   "map": 3,
+   "height": 22.0,
+   "top": 22.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 2515,
+   "at": [
+    -259.8,
+    36.9
+   ],
+   "map": 3,
+   "height": 28.9,
+   "top": 28.9,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 2521,
+   "at": [
+    -296.0,
+    -66.0
+   ],
+   "map": 3,
+   "height": 25.4,
+   "top": 25.4,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 2626,
+   "at": [
+    98.2,
+    -407.4
+   ],
+   "map": 3,
+   "height": 21.6,
+   "top": 21.6,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 2767,
+   "at": [
+    -138.6,
+    374.6
+   ],
+   "map": 2,
+   "height": 19.5,
+   "top": 19.5,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 2861,
+   "at": [
+    -853.2,
+    737.2
+   ],
+   "map": 2,
+   "height": 18.2,
+   "top": 18.2,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 2910,
+   "at": [
+    -542.3,
+    -213.0
+   ],
+   "map": 1,
+   "height": 19.4,
+   "top": 19.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 2915,
+   "at": [
+    -50.9,
+    -355.0
+   ],
+   "map": 4,
+   "height": 25.5,
+   "top": 25.5,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 2946,
+   "at": [
+    -147.5,
+    235.8
+   ],
+   "map": 3,
+   "height": 21.5,
+   "top": 21.5,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3003,
+   "at": [
+    128.6,
+    -396.0
+   ],
+   "map": 3,
+   "height": 22.6,
+   "top": 22.6,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3031,
+   "at": [
+    -297.4,
+    -27.0
+   ],
+   "map": 3,
+   "height": 21.1,
+   "top": 21.1,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3055,
+   "at": [
+    371.2,
+    -238.4
+   ],
+   "map": 3,
+   "height": 20.9,
+   "top": 20.9,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3106,
+   "at": [
+    -834.5,
+    817.2
+   ],
+   "map": 4,
+   "height": 6.6,
+   "top": 6.6,
+   "floorsByHeight": 1,
+   "guess": null
+  },
+  {
+   "no": 3228,
+   "at": [
+    87.2,
+    -408.1
+   ],
+   "map": 3,
+   "height": 21.3,
+   "top": 21.3,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3331,
+   "at": [
+    641.8,
+    1558.0
+   ],
+   "map": 5,
+   "height": 12.1,
+   "top": 12.1,
+   "floorsByHeight": 2,
+   "guess": null
+  },
+  {
+   "no": 3358,
+   "at": [
+    -265.9,
+    146.5
+   ],
+   "map": 3,
+   "height": 21.2,
+   "top": 21.2,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3407,
+   "at": [
+    -263.9,
+    157.1
+   ],
+   "map": 3,
+   "height": 22.7,
+   "top": 22.7,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3430,
+   "at": [
+    190.0,
+    -184.9
+   ],
+   "map": 5,
+   "height": 26.9,
+   "top": 26.9,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 3484,
+   "at": [
+    363.4,
+    -241.9
+   ],
+   "map": 2,
+   "height": 18.3,
+   "top": 18.3,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 3531,
+   "at": [
+    540.9,
+    782.6
+   ],
+   "map": 2,
+   "height": 19.7,
+   "top": 19.7,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 3534,
+   "at": [
+    69.7,
+    -352.2
+   ],
+   "map": 3,
+   "height": 24.3,
+   "top": 24.3,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 3685,
+   "at": [
+    -161.5,
+    -192.8
+   ],
+   "map": 2,
+   "height": 22.4,
+   "top": 22.4,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 3910,
+   "at": [
+    181.1,
+    -188.6
+   ],
+   "map": 2,
+   "height": 21.3,
+   "top": 21.3,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4015,
+   "at": [
+    -184.3,
+    277.6
+   ],
+   "map": 5,
+   "height": 12.4,
+   "top": 12.8,
+   "floorsByHeight": 2,
+   "guess": null
+  },
+  {
+   "no": 4029,
+   "at": [
+    115.0,
+    -354.2
+   ],
+   "map": 3,
+   "height": 21.0,
+   "top": 21.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4079,
+   "at": [
+    -851.9,
+    -820.8
+   ],
+   "map": 2,
+   "height": 17.8,
+   "top": 17.8,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 4202,
+   "at": [
+    164.6,
+    -189.6
+   ],
+   "map": 3,
+   "height": 23.0,
+   "top": 23.0,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4225,
+   "at": [
+    107.8,
+    -405.2
+   ],
+   "map": 2,
+   "height": 18.9,
+   "top": 18.9,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 4246,
+   "at": [
+    -188.8,
+    94.6
+   ],
+   "map": 2,
+   "height": 18.2,
+   "top": 18.2,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 4261,
+   "at": [
+    172.5,
+    -188.7
+   ],
+   "map": 3,
+   "height": 23.6,
+   "top": 23.6,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4329,
+   "at": [
+    -213.8,
+    8.7
+   ],
+   "map": 3,
+   "height": 22.5,
+   "top": 22.5,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4410,
+   "at": [
+    149.7,
+    -193.4
+   ],
+   "map": 4,
+   "height": 25.4,
+   "top": 25.4,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 4459,
+   "at": [
+    156.7,
+    -189.8
+   ],
+   "map": 3,
+   "height": 23.2,
+   "top": 23.2,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 4491,
+   "at": [
+    142.2,
+    -190.6
+   ],
+   "map": 4,
+   "height": 25.3,
+   "top": 25.4,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 4578,
+   "at": [
+    122.4,
+    -354.8
+   ],
+   "map": 1,
+   "height": 15.4,
+   "top": 18.5,
+   "floorsByHeight": 4,
+   "guess": null
+  },
+  {
+   "no": 5087,
+   "at": [
+    -705.4,
+    611.6
+   ],
+   "map": 1,
+   "height": 17.8,
+   "top": 17.8,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 5111,
+   "at": [
+    328.0,
+    -262.9
+   ],
+   "map": 3,
+   "height": 22.8,
+   "top": 22.8,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 5211,
+   "at": [
+    -924.3,
+    736.3
+   ],
+   "map": 1,
+   "height": 16.2,
+   "top": 16.2,
+   "floorsByHeight": 4,
+   "guess": null
+  },
+  {
+   "no": 5383,
+   "at": [
+    321.4,
+    -266.3
+   ],
+   "map": 2,
+   "height": 18.4,
+   "top": 18.4,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 5385,
+   "at": [
+    315.0,
+    -269.5
+   ],
+   "map": 2,
+   "height": 19.1,
+   "top": 19.1,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 5622,
+   "at": [
+    62.0,
+    -353.0
+   ],
+   "map": 2,
+   "height": 19.9,
+   "top": 24.3,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 6979,
+   "at": [
+    -222.4,
+    101.8
+   ],
+   "map": 2,
+   "height": 18.7,
+   "top": 18.7,
+   "floorsByHeight": 5,
+   "guess": null
+  },
+  {
+   "no": 7041,
+   "at": [
+    -48.7,
+    -346.8
+   ],
+   "map": 4,
+   "height": 25.5,
+   "top": 25.5,
+   "floorsByHeight": 7,
+   "guess": null
+  },
+  {
+   "no": 7323,
+   "at": [
+    -249.1,
+    27.5
+   ],
+   "map": 3,
+   "height": 28.9,
+   "top": 28.9,
+   "floorsByHeight": 8,
+   "guess": null
+  },
+  {
+   "no": 7559,
+   "at": [
+    1073.4,
+    -550.3
+   ],
+   "map": 1,
+   "height": 40.2,
+   "top": 40.2,
+   "floorsByHeight": 12,
+   "guess": null
+  },
+  {
+   "no": 7868,
+   "at": [
+    118.3,
+    -237.9
+   ],
+   "map": 1,
+   "height": 23.5,
+   "top": 23.5,
+   "floorsByHeight": 6,
+   "guess": null
+  },
+  {
+   "no": 8107,
+   "at": [
+    -268.5,
+    25.5
+   ],
+   "map": 4,
+   "height": 28.9,
+   "top": 28.9,
+   "floorsByHeight": 8,
+   "guess": null
+  }
+ ],
+ "split": [
+  {
+   "no": 52,
+   "why": "one outline over the L-shaped house of 1932 and the yard where the new six-floor block of Critical Software stands since 2026; the new block is on no photo we have, so no outline is given"
+  },
+  {
+   "no": 2,
+   "why": "the pitch and stands of the university stadium in one outline"
+  }
+ ]
+}

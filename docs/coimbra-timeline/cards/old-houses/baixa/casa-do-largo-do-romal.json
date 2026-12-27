@@ -1,0 +1,141 @@
+{
+ "id": "casa-do-largo-do-romal",
+ "kind": "other",
+ "name": {
+  "en": "House with the Virgin in tiles, Largo do Romal",
+  "pt": "Casa do painel do Largo do Romal",
+  "ru": "Дом с изразцовой Богородицей на площади Ромал"
+ },
+ "at": [
+  -8.430078,
+  40.208758
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1750,
+ "short": {
+  "en": "A plain corner house with one treasure: an 18th-century tile picture of the Virgin over the globe, with the snake and the moon at her feet and Purgatory below.",
+  "pt": "Uma casa simples de esquina com um tesouro: um painel de azulejos do século XVIII com a Virgem sobre o globo, a serpente e a Lua aos pés e o Purgatório em baixo.",
+  "ru": "Простой угловой дом с одним сокровищем: изразцовой картиной XVIII века. Богородица стоит на земном шаре, у её ног змей и луна, ниже чистилище."
+ },
+ "life": [
+  {
+   "year": 1750,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "sipa851"
+   ],
+   "text": {
+    "en": "The state register puts both the house and the tile picture in the 18th century. It gives no year and no builder; the year here is the middle of the century.",
+    "pt": "O inventário do Estado põe a casa e o painel no século XVIII. Não dá ano nem construtor; o ano aqui é o meio do século.",
+    "ru": "Государственный реестр относит и дом, и изразцы к XVIII веку. Ни года, ни строителя в нём нет; год здесь просто середина века."
+   }
+  },
+  {
+   "year": 1981,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa851"
+   ],
+   "text": {
+    "en": "On 29 December the National Tile Museum asks that the house be protected. A file is opened within days.",
+    "pt": "A 29 de dezembro, o Museu Nacional do Azulejo propõe a classificação da casa. O processo abre poucos dias depois.",
+    "ru": "29 декабря Национальный музей изразца просит взять дом под охрану. Через несколько дней заводят дело."
+   }
+  },
+  {
+   "year": 1987,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa851"
+   ],
+   "text": {
+    "en": "The ministry agrees to list it as of interest to the municipality. But the act is never completed.",
+    "pt": "A tutela homologa a classificação como imóvel de interesse municipal. Mas o ato nunca se conclui.",
+    "ru": "Министерство соглашается признать дом памятником муниципального значения. Но дело так и не доводят до конца."
+   }
+  },
+  {
+   "year": 2023,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "dr"
+   ],
+   "text": {
+    "en": "After forty-one years the file is closed without a listing. The notice is printed in February 2025.",
+    "pt": "Ao fim de quarenta e um anos, o processo é arquivado sem classificação. O anúncio sai em fevereiro de 2025.",
+    "ru": "Через сорок один год дело закрывают, памятником дом не становится. Объявление печатают в феврале 2025 года."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "dr",
+   "sipa851",
+   "inv"
+  ],
+  "text": {
+   "en": "Largo do Romal 2, a private dwelling. It has no protection of the state now. The town’s inventory of 2009 still had it as a house waiting to be listed.",
+   "pt": "Largo do Romal, 2, habitação particular. Já não tem proteção do Estado. O inventário municipal de 2009 dava-a ainda como em vias de classificação.",
+   "ru": "Площадь Ромал, 2, частное жильё. Государственной охраны у дома больше нет. В городском описании 2009 года он ещё числился ожидающим охраны."
+  }
+ },
+ "told": {
+  "en": "The house is plain: stone round the windows, plastered walls, a tiled roof. Look at the wall. Somebody in the 18th century had a picture made of glazed tiles and set it into the wall. The Virgin stands on the globe. A snake and the moon lie at her feet, and lower down souls wait in Purgatory. In 1981 the museum of tiles in Lisbon asked that the house be protected. The papers were opened, approved and then left lying. In 2023, after forty-one years, they were closed, and the house was never listed. Who lived here and who paid for the tiles we did not find.",
+  "pt": "A casa é simples: pedra à volta das janelas, paredes rebocadas, telhado de telha. Olhe para a parede. No século XVIII alguém mandou fazer um painel de azulejos e embutiu-o na parede. A Virgem está de pé sobre o globo. Aos pés tem a serpente e a Lua e, mais abaixo, as almas esperam no Purgatório. Em 1981, o museu do azulejo, em Lisboa, pediu que a casa fosse protegida. Os papéis abriram-se, aprovaram-se e ficaram parados. Em 2023, ao fim de quarenta e um anos, foram arquivados, e a casa nunca foi classificada. Quem aqui morou e quem pagou os azulejos não encontrámos.",
+  "ru": "Дом простой: камень вокруг окон, оштукатуренные стены, черепичная крыша. Посмотрите на стену. В XVIII веке кто-то заказал картину из глазурованных изразцов и вставил её в стену. Богородица стоит на земном шаре. У ног её змей и луна, а ниже души ждут в чистилище. В 1981 году лиссабонский музей изразца попросил взять дом под охрану. Бумаги завели, одобрили и оставили лежать. В 2023 году, через сорок один год, дело закрыли, и памятником дом так и не стал. Кто здесь жил и кто заплатил за изразцы, мы не нашли."
+ },
+ "looks": [
+  {
+   "from": 1750,
+   "sure": "document",
+   "src": [
+    "sipa851"
+   ],
+   "text": "Square plan, four-sided hipped roof of Portuguese tiles. The register says two floors. The main front has a straight-headed door, two-leaved windows with stone frames and sash windows with wooden frames. An 18th-century panel of tiles on the wall: Our Lady of the Conception on the globe with the snake, the moon and Purgatory at her feet. Poor rubble walls, plastered. Joined to its neighbours."
+  }
+ ],
+ "open": [
+  "The register says two floors; the map of today and our outline do not settle the number.",
+  "Older lists of ours call the house listed. It is not: the file was closed in 2023.",
+  "What Gonçalves wrote of it in 1947 has not been read."
+ ],
+ "sources": [
+  {
+   "id": "sipa851",
+   "author": "Horácio Bonifácio, SIPA",
+   "title": "Edifício no Largo do Romal, n.º 2 (IPA.00000851)",
+   "year": 1991,
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=851",
+   "read": "whole",
+   "file": "library/sipa-coimbra/851/text.txt"
+  },
+  {
+   "id": "dr",
+   "author": "Património Cultural, I. P.",
+   "title": "Anúncio n.º 48/2025, Diário da República, 2.ª série, no. 36, 20 February 2025",
+   "year": 2025,
+   "url": "https://www.ccdrc.pt/wp-content/uploads/2025/02/Anuncio_48-25-Edificio_Largo_Romal-Coimbra.pdf",
+   "read": "whole",
+   "file": "library/web/ccdrc-pt-wp-content-uploads-2025-02-anuncio-48-25-edificio-largo-romal-e37e84/text.txt"
+  },
+  {
+   "id": "inv",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património Edificado com Interesse Cultural. Concelho de Coimbra",
+   "year": 2009,
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/text.txt",
+   "page": "São Bartolomeu, no. 180023"
+  }
+ ]
+}

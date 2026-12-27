@@ -1,0 +1,153 @@
+{
+ "id": "estadio-cidade-de-coimbra",
+ "kind": "other",
+ "name": {
+  "en": "Coimbra City Stadium",
+  "pt": "Estádio Cidade de Coimbra",
+  "ru": "Городской стадион Коимбры"
+ },
+ "also": [
+  "Estádio Municipal de Coimbra",
+  "Estádio do Calhabé"
+ ],
+ "at": [
+  -8.407656,
+  40.204204
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "of": [
+  "city-stadium",
+  "city-stadium-field"
+ ],
+ "from": 1949,
+ "short": {
+  "en": "The town’s stadium since 1949, made new for the European football championship of 2004: dark glass, round stair towers and a long pale roof. The Rolling Stones opened it.",
+  "pt": "O estádio da cidade desde 1949, refeito para o campeonato da Europa de 2004: vidro escuro, torres de escadas redondas e uma longa cobertura clara. Foram os Rolling Stones que o estrearam.",
+  "ru": "Городской стадион с 1949 года, обновлённый к чемпионату Европы 2004 года: тёмное стекло, круглые лестничные башни и длинный светлый навес. Открывали его Rolling Stones."
+ },
+ "life": [
+  {
+   "year": 1949,
+   "what": "built",
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "text": {
+    "en": "The municipal stadium was built in the fields of Calhabé, with one ring of seats round the pitch and the track.",
+    "pt": "O estádio municipal foi construído nos campos do Calhabé, com um só anel de bancadas à volta do relvado e da pista.",
+    "ru": "Городской стадион построили на полях Кальябе: одно кольцо трибун вокруг поля и дорожки."
+   }
+  },
+  {
+   "year": 2001,
+   "until": 2003,
+   "master": "António Monteiro (Plarq); KSS",
+   "what": "rebuilt",
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "text": {
+    "en": "It was almost wholly rebuilt for the championship. António Monteiro of the office Plarq, with KSS of London, kept the old lower seats and set a second tier and a roof over them.",
+    "pt": "Foi quase todo refeito para o campeonato. António Monteiro, do gabinete Plarq, com a KSS de Londres, aproveitou as bancadas antigas e pôs sobre elas um segundo anel e uma cobertura.",
+    "ru": "Стадион почти целиком перестроили к чемпионату. Антониу Монтейру из бюро Plarq вместе с лондонским KSS сохранил старые нижние места и поднял над ними второй ярус и навес."
+   }
+  },
+  {
+   "year": 2003,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "text": {
+    "en": "On 27 September the Rolling Stones played before some 50,000 people. The first match came a month later, on 29 October: Académica lost to Benfica, one to three.",
+    "pt": "A 27 de setembro tocaram os Rolling Stones perante umas 50.000 pessoas. O primeiro jogo foi um mês depois, a 29 de outubro: a Académica perdeu com o Benfica por um a três.",
+    "ru": "27 сентября здесь играли Rolling Stones, пришло около 50 000 человек. Первый матч состоялся через месяц, 29 октября: «Академика» проиграла «Бенфике» один три."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "who": {
+    "en": "The city of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   }
+  }
+ ],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "photos",
+   "wiki"
+  ],
+  "text": {
+   "en": "Académica plays here. There are 29,622 seats, two thirds of them under the roof, and the running track is still in use.",
+   "pt": "Joga aqui a Académica. Tem 29.622 lugares, dois terços deles cobertos, e a pista de atletismo continua em uso.",
+   "ru": "Здесь играет «Академика». Мест 29 622, две трети из них под навесом, беговая дорожка по-прежнему в деле."
+  }
+ },
+ "told": {
+  "en": "The first people who filled this stadium did not come for football. On 27 September 2003 they came to hear the Rolling Stones, some 50,000 of them, far more than there are seats, because the grass was full too. Football waited until the end of October, and then the home team lost. But the place is older than its glass. There has been a stadium here since 1949, when Calhabé was still mostly fields. The architects did not throw the old stands away. They built a second tier above them and hung a roof on steel over that. The round towers outside hold the stairs. To the north there is only one low ring, with sails for a roof, because behind it stands the shopping centre.",
+  "pt": "As primeiras pessoas que encheram este estádio não vieram pelo futebol. A 27 de setembro de 2003 vieram ouvir os Rolling Stones, umas 50.000, muito mais do que os lugares, porque também a relva estava cheia. O futebol esperou pelo fim de outubro, e então a equipa da casa perdeu. Mas o lugar é mais velho do que o seu vidro. Há aqui um estádio desde 1949, quando o Calhabé ainda era quase só campos. Os arquitetos não deitaram fora as bancadas antigas. Puseram-lhes em cima um segundo anel e, sobre ele, uma cobertura suspensa em aço. As torres redondas, por fora, têm as escadas. A norte há só um anel baixo, com telas por telhado, porque atrás está o centro comercial.",
+  "ru": "Первые, кто заполнил этот стадион, пришли не на футбол. 27 сентября 2003 года здесь слушали Rolling Stones, около 50 000 человек, намного больше, чем мест: стояли и на траве. Футбол ждал до конца октября, и хозяева проиграли. Но само место старше своего стекла. Стадион здесь с 1949 года, когда Кальябе был ещё почти сплошным полем. Старые трибуны архитекторы не выбросили. Они подняли над ними второй ярус, а над ним на стальных фермах повесили навес. В круглых башнях снаружи лестницы. На севере трибуна низкая, в одно кольцо, с парусами вместо крыши: за ней стоит торговый центр."
+ },
+ "looks": [
+  {
+   "from": 2003,
+   "sure": "document",
+   "src": [
+    "map",
+    "air",
+    "photos"
+   ],
+   "text": "191 by 255 m by the map, open to the north, the pitch about 8 m under the street to the north. Dark blue glass of four floors between about a dozen round silver stair towers, a white brow like a pipe round the top, pale roof on a steel truss over the west, south and east stands, eight-lane red track, white sails over the low north stand."
+  }
+ ],
+ "open": [
+  "How the stadium of 1949 looked is not shown: no year of ours stands between 1934 and today."
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "author": "Wikipedia",
+   "title": "Estádio Cidade de Coimbra",
+   "url": "https://en.wikipedia.org/wiki/Est%C3%A1dio_Cidade_de_Coimbra",
+   "read": "whole",
+   "file": "library/today26-stadium-wikipedia-en/original.html"
+  },
+  {
+   "id": "photos",
+   "author": "Wikimedia Commons, several authors",
+   "title": "Photographs of Solum, 2005 to 2025 (credits.json: author and licence of each)",
+   "url": "https://commons.wikimedia.org/wiki/Category:Santo_Ant%C3%B3nio_dos_Olivais_%28Coimbra%29",
+   "read": "whole",
+   "file": "library/today26-commons-solum/credits.json"
+  },
+  {
+   "id": "map",
+   "author": "OpenStreetMap contributors",
+   "title": "OpenStreetMap, extract of the east of Coimbra, 26 December 2026 (ODbL)",
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/step5-osm-2026-12-26"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of Portugal, 2025 (CC BY 4.0)",
+   "year": 2025,
+   "url": "https://ortos.dgterritorio.gov.pt",
+   "read": "pages",
+   "closed": "read from the open service as it stands; the pieces are not kept in the library"
+  }
+ ]
+}

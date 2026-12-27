@@ -1,0 +1,274 @@
+{
+ "id": "casa-medieval",
+ "kind": "other",
+ "name": {
+  "en": "Medieval House",
+  "pt": "Casa Medieval",
+  "ru": "Средневековый дом"
+ },
+ "also": [
+  "Casa Medieval na Rua Sargento-Mor, n.º 4 a 6"
+ ],
+ "at": [
+  -8.42962,
+  40.20797
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "of": [
+  "casa-medieval-early",
+  "casa-medieval-tip-early",
+  "casa-medieval-tip"
+ ],
+ "from": 1600,
+ "short": {
+  "en": "A narrow house of timber on a ground floor of stone, with three storeys that lean out over the lane. It is held to be one of the oldest in the lower town, but nobody has proved its age.",
+  "pt": "Uma casa estreita de madeira sobre um piso térreo de pedra, com três andares que avançam sobre a rua. É tida por uma das mais antigas da Baixa, mas ninguém lhe provou a idade.",
+  "ru": "Узкий деревянный дом на каменном нижнем этаже: три этажа нависают над улочкой. Его считают одним из старейших в нижнем городе, но возраст никто не доказал."
+ },
+ "life": [
+  {
+   "year": 1600,
+   "about": true,
+   "what": "built",
+   "sure": "guess",
+   "src": [
+    "ginja",
+    "sipa",
+    "council"
+   ],
+   "text": {
+    "en": "The house is taken to be of the 16th century: the state register says so as a conjecture, and the historian Luísa Trindade calls it a house of the 16th century type. No paper names its building, and no beam of it has been dated.",
+    "pt": "A casa é atribuída ao século XVI: o inventário do Estado di-lo como conjetura, e a historiadora Luísa Trindade chama-lhe casa de tipo quinhentista. Nenhum documento fala da construção, e nenhuma viga foi datada.",
+    "ru": "Дом относят к XVI веку: в государственном реестре это названо предположением, а историк Луиза Триндаде пишет о доме «типа XVI века». Ни одна бумага не говорит о постройке, и ни одну балку не датировали."
+   }
+  },
+  {
+   "year": 1772,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "The block with its pointed end can be seen on the plan of the town of 1772. It is the first sure sign of the house.",
+    "pt": "O quarteirão, com a sua ponta em cunha, vê-se na planta da cidade de 1772. É o primeiro sinal seguro da casa.",
+    "ru": "Квартал с острым концом виден на плане города 1772 года. Это первое надёжное свидетельство о доме."
+   }
+  },
+  {
+   "year": 1880,
+   "about": true,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "plan"
+   ],
+   "text": {
+    "en": "A plan of the town shows the whole wedge built over: the timber house, and the house at the tip of the block that leans against it.",
+    "pt": "Uma planta da cidade mostra a cunha toda construída: a casa de madeira e, encostada a ela, a casa na ponta do quarteirão.",
+    "ru": "На плане города клин застроен целиком: деревянный дом и прислонённый к нему дом на самом острие квартала."
+   }
+  },
+  {
+   "year": 2017,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "The archaeologist António Ginja opened its walls in sixteen places. Under the lime he found posts, struts and braces, with bricks cut like a fish’s tail between them. He also found traces of a fire. The top floor was still lived in.",
+    "pt": "O arqueólogo António Ginja abriu as paredes em dezasseis pontos. Sob a cal encontrou prumos, escoras e travessas, com tijolos cortados em rabo de peixe entre eles, e sinais de um incêndio. O último andar ainda era habitado.",
+    "ru": "Археолог Антониу Жинжа вскрыл стены в шестнадцати местах. Под известью оказались стойки, подкосы и связи, а между ними кирпичи с концами, срезанными «рыбьим хвостом». Нашлись и следы пожара. На верхнем этаже тогда ещё жили."
+   }
+  },
+  {
+   "year": 2025,
+   "what": "sold",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "press",
+   "src": [
+    "council"
+   ],
+   "text": {
+    "en": "On the 20th of August the town council bought two buildings here from the heirs, for 170,000 euros together. It means to keep the house and to show it to visitors.",
+    "pt": "A 20 de agosto, a Câmara Municipal comprou aqui dois prédios aos herdeiros, por 170 000 euros os dois. Quer conservar a casa e mostrá-la a quem visita a cidade.",
+    "ru": "20 августа мэрия купила здесь у наследников два здания, за 170 000 евро вместе. Дом собираются сохранить и показывать гостям города."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 2025,
+   "sure": "press",
+   "src": [
+    "council"
+   ],
+   "who": {
+    "en": "A family whose name the news does not give",
+    "pt": "Uma família que a notícia não nomeia",
+    "ru": "Семья, имени которой в новости нет"
+   },
+   "how": {
+    "en": "The heirs signed the deed of sale.",
+    "pt": "Os herdeiros assinaram a escritura de venda.",
+    "ru": "Договор о продаже подписали наследники."
+   }
+  },
+  {
+   "from": 2025,
+   "sure": "press",
+   "src": [
+    "council"
+   ],
+   "who": {
+    "en": "Town council of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Мэрия Коимбры"
+   },
+   "how": {
+    "en": "Bought.",
+    "pt": "Por compra.",
+    "ru": "Покупка."
+   }
+  }
+ ],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "photos",
+   "council"
+  ],
+  "text": {
+   "en": "It stands at Rua do Sargento-Mor 4 and 6, by the Adro de Cima, with its doors shut. A board of the council tells what it is. We found no date for the works or for its opening.",
+   "pt": "Está na Rua do Sargento-Mor, 4 e 6, junto ao Adro de Cima, com as portas fechadas. Uma placa do município explica o que é. Não encontrámos data para as obras nem para a abertura.",
+   "ru": "Дом стоит на улице Сарженту-Мор, 4 и 6, у Адру-де-Сима, двери закрыты. Что это такое, рассказывает муниципальная табличка. Сроков ремонта и открытия мы не нашли."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "cunha"
+   ],
+   "text": {
+    "en": "Inside there is one room to a floor. By the entrance is a stone sink, and in a wall upstairs a niche, perhaps for a saint. The kitchen has a great hearth, with stone round it against fire. The chimney is gone, and tiles of glass cover the hole it left in the roof.",
+    "pt": "Lá dentro há uma divisão por andar. Junto à entrada fica uma pia de despejo, e numa parede de cima um nicho, talvez para um santo. A cozinha tem um grande fogão, com pedra em volta por causa do fogo. A chaminé desapareceu, e telhas de vidro tapam o buraco que deixou.",
+    "ru": "Внутри на каждом этаже по одной комнате. У входа каменная раковина для слива, наверху в стене ниша, возможно для фигуры святого. В кухне большой очаг, пол вокруг него выложен камнем от огня. Трубы больше нет, дыру в крыше закрывают стеклянные черепицы."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "Timber storeys that lean out over a street are not always old. After 1708, when the church of Santa Justa was given up, somebody built just such a house over its nave, by the Terreiro da Erva.",
+    "pt": "Andares de madeira que avançam sobre a rua nem sempre são antigos. Depois de 1708, quando a igreja de Santa Justa foi abandonada, alguém fez uma casa assim sobre a sua nave, junto ao Terreiro da Erva.",
+    "ru": "Деревянные этажи, нависающие над улицей, не всегда старые. После 1708 года, когда церковь Санта-Жушта забросили, кто-то построил точно такой дом прямо над её нефом, у Террейру-да-Эрва."
+   }
+  }
+ ],
+ "told": {
+  "en": "Look up. On two low doors and a wall of stone stand three storeys of timber, and each one leans out a little further over the lane. Dark beams carry them. Under the lime there are posts and braces, with bricks between them. The plot is a triangle, so the beams spread like a fan. How old is it? People call it the Medieval House. Historians think of the 16th century. But no paper tells who built it, or when. The first plan that surely has it was drawn in 1772, and in Coimbra such a house was still being built after 1708. A shop was below, and people lived above, one room to a floor, until a few years ago. In 2025 the town council bought it. Its beams could still tell their age, if somebody asked them.",
+  "pt": "Olhe para cima. Sobre duas portas baixas e uma parede de pedra erguem-se três andares de madeira, e cada um avança um pouco mais sobre a rua. São vigas escuras que os seguram. Debaixo da cal há prumos e travessas, com tijolos entre eles. O terreno é um triângulo, por isso as vigas abrem-se em leque. Que idade tem? Chamam-lhe Casa Medieval. Os historiadores pensam no século XVI. Mas nenhum papel diz quem a fez, nem quando. A primeira planta em que está com certeza é de 1772, e em Coimbra ainda se fez uma casa assim depois de 1708. Em baixo havia uma loja, em cima morava gente, uma divisão por andar, até há poucos anos. Em 2025 a Câmara Municipal comprou-a. As vigas ainda podem dizer a idade, se alguém lhes perguntar.",
+  "ru": "Посмотрите вверх. На двух низких дверях и каменной стене стоят три деревянных этажа, и каждый выступает над улочкой чуть дальше прежнего. Держат их тёмные балки. Под известью прячутся стойки и связи, между ними кирпич. Участок треугольный, поэтому балки расходятся веером. Сколько дому лет? Его зовут Средневековым. Историки думают о XVI веке. Но ни одна бумага не говорит, кто и когда его построил. Первый план, на котором он точно есть, начерчен в 1772 году, а похожий дом в Коимбре построили ещё и после 1708 года. Внизу была лавка, наверху жили, по комнате на этаж, и так до недавних лет. В 2025 году дом купила мэрия. Балки ещё могут назвать свой возраст, если кто-нибудь их спросит."
+ },
+ "looks": [
+  {
+   "from": 1600,
+   "to": 1772,
+   "sure": "guess",
+   "src": [
+    "ginja",
+    "photos"
+   ],
+   "text": "The front as it is today, with fresh lime, its beams dark; boards for windows, no gutter. The side wall towards the churchyard bare and limed: whether the tip of the block was built over is not known. The street about half a metre lower."
+  },
+  {
+   "from": 1772,
+   "to": 1950,
+   "sure": "guess",
+   "src": [
+    "ginja",
+    "plan"
+   ],
+   "text": "The same front; the house at the tip stands against it. Panes in the windows from the 19th century, zinc gutters from the 20th: both after the habit of the town, not after a picture."
+  },
+  {
+   "from": 2017,
+   "sure": "document",
+   "src": [
+    "photos",
+    "ginja"
+   ],
+   "text": "Front 3.6 m wide on the street, eaves about 7.1 m up; ground floor of stone 1.2 m to the soffit of a lintel in two pieces on two corbels; two doors of six planks each, red-brown; rim beams at 3.1–3.3 m and 5.0–5.2 m, black and brown; storeys out over the stone wall by 0.15, 0.3 and 0.6 m at the right end and about 0.3 m at the left; three windows in red-brown wooden frames, white casements; lime stained sandy and grey, black at the left edge; no brick and no timber frame shows outside. Roof of old round tiles, one slope to the street."
+  }
+ ],
+ "open": [
+  "When was it built? The register says 16th century as a conjecture; Trindade: 16th century type; Ginja: not provable, such houses were built into the 18th century. Rings of its beams or radiocarbon would tell.",
+  "Was the tip of the block built over by 1772? Ginja calls the house there later than the timber one; we have not seen the plan of 1772 itself.",
+  "How did it look before 2012? The photograph in Cunha 2012 is the oldest we have found.",
+  "The roof is not seen from the street: its slope and its ridge are drawn after Ginja’s model."
+ ],
+ "sources": [
+  {
+   "id": "ginja",
+   "author": "António Ginja",
+   "title": "The “Medieval House” of Coimbra: Archeology of Architecture in the Demystification of Chronotypologies",
+   "year": 2019,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/87372",
+   "read": "whole",
+   "file": "library/medieval-house-coimbra/ginja-2019-medieval-house-of-coimbra-archeology-of-architecture-in-doc-f37b716.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Margarida Silva)",
+   "title": "Casa Medieval na Rua Sargento-Mor, n.º 4 a 6, IPA.00023038",
+   "year": 2005,
+   "url": "https://web.archive.org/web/20231209212108id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=23038",
+   "read": "whole",
+   "file": "library/sipa-coimbra/23038/original.html"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra, APBC",
+   "title": "Coimbra City Council acquires 16th century house in historic center",
+   "year": 2025,
+   "url": "https://marketplace.baixacoimbra.pt/en/blog/news/cm-de-coimbra-adquire-casa-quinhentista-no-centro-historico/",
+   "read": "whole",
+   "file": "library/casa-medieval-council-2025/original.html"
+  },
+  {
+   "id": "cunha",
+   "author": "Sofia Cunha",
+   "title": "A Casa Corrente na Baixa de Coimbra",
+   "year": 2012,
+   "page": "52–54",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/20937",
+   "read": "pages",
+   "file": "library/cunha-2012-casa-corrente/cunha-2012-casa-corrente-na-baixa-de-coimbra-aproximacao-a-uma-estrategia.pdf"
+  },
+  {
+   "id": "photos",
+   "author": "Threeohsix, Wikimedia Commons, CC BY-SA 4.0",
+   "title": "Casa Medieval na Rua Sargento-Mor, n.º 4 a 6, em 2025, seven photographs",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Casa_Medieval_na_Rua_Sargento-Mor,_n.º_4_a_6,_em_2025_-_Foto_01.jpg",
+   "read": "whole",
+   "file": "library/casa-medieval-commons-2025/01/01-casa-medieval-na-rua-sargento-mor-n.jpg"
+  },
+  {
+   "id": "plan",
+   "author": "Centro Português de Fotografia, negative by Alvão, CC BY-SA 4.0",
+   "title": "Planta toponímica da cidade de Coimbra, a negative of an undated plan; by what it shows, of about 1875–1885",
+   "year": 1880,
+   "page": "the block by the church of São Bartolomeu",
+   "url": "https://digitarq.arquivos.pt/documentDetails/98f7a058dc4146c381bc247d807708bd",
+   "read": "whole",
+   "file": "images/portugal/c1870-1930-plan-of-coimbra-photographed-portugal-591.jpg"
+  }
+ ]
+}

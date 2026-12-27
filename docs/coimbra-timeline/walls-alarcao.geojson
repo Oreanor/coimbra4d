@@ -1,0 +1,413 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "city wall, 11th-12th c.",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8.42772,
+      40.210645
+     ],
+     [
+      -8.427485,
+      40.210722
+     ],
+     [
+      -8.427033,
+      40.210722
+     ],
+     [
+      -8.426493,
+      40.210678
+     ],
+     [
+      -8.425389,
+      40.210559
+     ],
+     [
+      -8.425166,
+      40.21042
+     ],
+     [
+      -8.424408,
+      40.210313
+     ],
+     [
+      -8.423392,
+      40.209978
+     ],
+     [
+      -8.42248,
+      40.209215
+     ],
+     [
+      -8.422474,
+      40.209152
+     ],
+     [
+      -8.422812,
+      40.208253
+     ],
+     [
+      -8.422829,
+      40.208087
+     ],
+     [
+      -8.422629,
+      40.207903
+     ],
+     [
+      -8.422857,
+      40.207691
+     ],
+     [
+      -8.423618,
+      40.207052
+     ],
+     [
+      -8.424263,
+      40.206795
+     ],
+     [
+      -8.424557,
+      40.206677
+     ],
+     [
+      -8.426187,
+      40.206293
+     ],
+     [
+      -8.426904,
+      40.206431
+     ],
+     [
+      -8.427198,
+      40.206525
+     ],
+     [
+      -8.427638,
+      40.206587
+     ],
+     [
+      -8.42799,
+      40.206658
+     ],
+     [
+      -8.428196,
+      40.206734
+     ],
+     [
+      -8.428537,
+      40.206909
+     ],
+     [
+      -8.428696,
+      40.206931
+     ],
+     [
+      -8.428948,
+      40.207061
+     ],
+     [
+      -8.428972,
+      40.20712
+     ],
+     [
+      -8.428968,
+      40.20774
+     ],
+     [
+      -8.428846,
+      40.208243
+     ],
+     [
+      -8.428724,
+      40.208657
+     ],
+     [
+      -8.428777,
+      40.208828
+     ],
+     [
+      -8.428736,
+      40.20885
+     ],
+     [
+      -8.428755,
+      40.209277
+     ],
+     [
+      -8.428409,
+      40.209552
+     ],
+     [
+      -8.428398,
+      40.20966
+     ],
+     [
+      -8.428316,
+      40.20983
+     ],
+     [
+      -8.428206,
+      40.21028
+     ],
+     [
+      -8.427995,
+      40.210546
+     ],
+     [
+      -8.42772,
+      40.210645
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "gate",
+    "name": "Porta do Sol",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.422812,
+     40.208253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "gate",
+    "name": "Porta Nova, opened about 1160",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.42772,
+     40.210645
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "gate",
+    "name": "Porta de Ibn Bodron, later da Traicao",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.424287,
+     40.206781
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "gate",
+    "name": "Porta de Belcouce",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.428696,
+     40.206931
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "gate",
+    "name": "Porta de Almedina",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.428765,
+     40.208837
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "Belcouce tower",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.429019,
+     40.207178
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "castle",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.423069,
+     40.207952
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "pentagonal tower",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.422635,
+     40.207903
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "Alcacova",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.426496,
+     40.20756
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "Se",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.427034,
+     40.208795
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "S. Salvador",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.425375,
+     40.209552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "S. Joao",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.425262,
+     40.209085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "S. Cristovao",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.42834,
+     40.207714
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "S. Tiago",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.429278,
+     40.209519
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "S. Bartolomeu",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.429674,
+     40.208287
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "what": "place",
+    "name": "Santa Cruz",
+    "source": "Alarcao 2021, Portvgalia 42, fig. 5, laid by nine known places; mean error 8 m, worst 17 m"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.42866,
+     40.210971
+    ]
+   }
+  }
+ ]
+}

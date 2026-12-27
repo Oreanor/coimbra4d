@@ -1,0 +1,2130 @@
+[
+ {
+  "id": "quinta-das-lagrimas",
+  "name_pt": "Quinta das Lágrimas",
+  "also": [
+   "Quinta do Pombal",
+   "Solar das Lágrimas",
+   "Fonte dos Amores",
+   "Fonte das Lágrimas"
+  ],
+  "kind": "quinta",
+  "lng": -8.43384,
+  "lat": 40.19799,
+  "place_sure": "sure",
+  "address": "Hotel Quinta das Lágrimas and its gardens, Rua António Augusto Gonçalves, Santa Clara",
+  "from": 1326,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "The wood and springs of Pedro and Inês: called Quinta do Pombal, its springs led to the convent of Santa Clara in the 14th c.; from the 18th c. of the Osório Cabral family, who built the palace from about 1730; it burned in 1879 and was rebuilt; a hotel since 1995, the gardens open to all",
+  "weight": 3,
+  "read": [
+   "SIPA 7013, Jardim da Quinta das Lágrimas / Quinta do Pombal: https://arquivo.pt/noFrame/replay/20231206104015/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=7013",
+   "SIPA 2789, Solar da Quinta das Lágrimas / Quinta do Pombal: https://arquivo.pt/noFrame/replay/20231206104020/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2789",
+   "State heritage register, code 73803: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=73803",
+   "Wikipedia, Quinta das Lágrimas: https://en.wikipedia.org/wiki/Quinta_das_L%C3%A1grimas",
+   "Council leaflet on the historic gardens: https://www.cm-coimbra.pt/wp-content/uploads/2018/09/jardins-histo%CC%81ricos_final.pdf",
+   "Blog A'Cerca de Coimbra, Quinta das Lágrimas (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-quinta-das-lagrimas-121092",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 22, 69-74: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794",
+   "Hotel: https://quintadaslagrimas.pt/en/about-coimbra",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): books-15, makers-31, portugal-239, -775, -847, -848, -925, world-295, -296"
+  ]
+ },
+ {
+  "id": "quinta-das-canas",
+  "name_pt": "Quinta das Canas",
+  "also": [
+   "Lapa dos Esteios",
+   "Quinta das Canas de Santa Clara",
+   "Fonte do Castilho"
+  ],
+  "kind": "quinta",
+  "lng": -8.42596,
+  "lat": 40.19161,
+  "place_sure": "sure",
+  "address": "Estrada das Lajes, Santa Clara, by the Rainha Santa bridge; the Guarda (GNR) uses it",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Country house above the river, 17th c., of the Sá Pessoa family (their arms are over the gate); bought in 1860 by the later Viscount and Count of Canas de Senhorim; its Lapa dos Esteios is the rock of the spring feasts of Castilho and the poets; then of the statesman José Dias Ferreira; sold to the Guarda Fiscal in 1979",
+  "weight": 3,
+  "read": [
+   "SIPA 10366, Jardim da Lapa dos Esteios / Jardim da Quinta das Canas: https://web.archive.org/web/20250126214633id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=10366",
+   "State heritage register, code 73181: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=73181",
+   "Tatiana Nkwah Bantec, thesis on the Lapa dos Esteios, 2018: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/86124",
+   "Blog A'Cerca de Coimbra, a Fonte do Castilho (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castilho-74174",
+   "Geneall forum, thread on Almegue, on the Sá Pessoa arms: https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 22, 69: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794",
+   "Rota da Bairrada: https://rotadabairrada.pt/en/where-to-go/lapa-dos-esteios"
+  ]
+ },
+ {
+  "id": "quinta-de-santa-cruz",
+  "name_pt": "Quinta de Santa Cruz",
+  "also": [
+   "Cerca dos Crúzios",
+   "Jardim da Sereia",
+   "Parque de Santa Cruz",
+   "Quinta da Ribela",
+   "Jogo da Bola"
+  ],
+  "kind": "quinta",
+  "lng": -8.41804,
+  "lat": 40.20977,
+  "place_sure": "sure",
+  "address": "Jardim da Sereia, Praça da República, Avenida Sá da Bandeira and the streets round them",
+  "from": 1131,
+  "to": 1885,
+  "years_sure": false,
+  "stands": "part",
+  "why": "The walled pleasure ground of the canons of Santa Cruz, remade in 1723-1752 under D. Gaspar da Encarnação as a baroque garden with lake, cascade and ball court; sold in 1839 to António Joaquim Coutinho for 5 contos, bought by the council in January 1885 for 22 contos and cut into the new town; the Sereia park is what is left",
+  "weight": 3,
+  "read": [
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 15, 32, 39, 97 and on (the whole story of the new quarter): https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Raquel Romero Magalhães, A Urbanização da Quinta de Santa Cruz, Arquivo Coimbrão 35, 2002",
+   "Blog A'Cerca de Coimbra, apropriação e conversão do Mosteiro de Santa Cruz 1; parts 2 and 3: coimbra-apropriacao-e-conversao-do-239568, -240090 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-apropriacao-e-conversao-do-239079",
+   "Blog A'Cerca de Coimbra, Silva Pinto e a expansão urbana (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-silva-pinto-e-a-expansao-urbana-283620",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 11, 17-19: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794",
+   "Maria de Lurdes Craveiro, O Renascimento em Coimbra, PhD thesis 2002, vol. 1, PDF pp. 281, 435 (Ribela): https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/47825",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): books-41 (1864), coimbra-cidade-verde"
+  ]
+ },
+ {
+  "id": "casa-de-campo-do-prior-de-santa-cruz",
+  "name_pt": "Casa de recreio do prior de Santa Cruz",
+  "also": [
+   "Quinta do Mosteiro",
+   "Ninho dos Pequenitos"
+  ],
+  "kind": "manor",
+  "lng": -8.42132,
+  "lat": 40.20948,
+  "place_sure": "about",
+  "address": "Associação Académica de Coimbra, Rua Padre António Vieira / Praça da República",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The prior's summer house in the quinta of Santa Cruz; the Brotero industrial school moved into it in December 1918; the students' union, the Associação Académica, stands on its ground",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, a Brotero, uma escola (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-brotero-uma-escola-com-79568",
+   "SIPA 22406, Associação Académica de Coimbra: https://arquivo.pt/noFrame/replay/20220513021700/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=22406"
+  ]
+ },
+ {
+  "id": "quinta-de-sao-martinho-do-bispo",
+  "name_pt": "Quinta de São Martinho do Bispo",
+  "also": [
+   "Quinta do Bispo",
+   "Quinta da Mitra",
+   "Casa do Bispo",
+   "Escola Nacional de Agricultura",
+   "Escola Superior Agrária de Coimbra"
+  ],
+  "kind": "quinta",
+  "lng": -8.44762,
+  "lat": 40.21694,
+  "place_sure": "about",
+  "address": "Escola Superior Agrária de Coimbra (ESAC), Bencanta, São Martinho do Bispo",
+  "from": 1500,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Country house and farm of the bishops of Coimbra across the river; in 1561 bishop D. João Soares gave it to the flooded nuns of Santana, who stayed until their new convent in the town was ready (about 1610); the first seminary was lodged by it in the 1740s; since 1887 the agrarian school, still a working farm",
+  "weight": 3,
+  "read": [
+   "SIPA 852, Casa do Bispo / Quinta de São Martinho do Bispo / Escola Superior Agrária: https://web.archive.org/web/20240707103211/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=852",
+   "SIPA 16508, Convento de Santa Ana / Quartel de Santana (the nuns at the quinta): http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=16508",
+   "SIPA 21798, Igreja Paroquial de São Martinho do Bispo (the land since 1080): https://web.archive.org/web/20240707085049id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=21798",
+   "Blog A'Cerca de Coimbra, convento de Santana (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santana-evolucao-ao-381940",
+   "Blog A'Cerca de Coimbra, a mitra episcopal de Coimbra 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-mitra-episcopal-de-coimbra-2-158301",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 10, 41, 68: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794"
+  ]
+ },
+ {
+  "id": "quinta-da-portela",
+  "name_pt": "Quinta da Portela",
+  "also": [
+   "Palácio da Portela",
+   "Palácio dos Marqueses de Pomares",
+   "Portela do Lunado",
+   "Portela do Mondego"
+  ],
+  "kind": "palace",
+  "lng": -8.40089,
+  "lat": 40.18442,
+  "place_sure": "sure",
+  "address": "Alameda Marquesa de Pomares, Portela do Mondego",
+  "from": 1171,
+  "to": null,
+  "years_sure": false,
+  "stands": "whole",
+  "why": "Named Portela do Lunado in 1171, of the cathedral chapter by 1364; sold with licence of 1617 to Diogo Marmeleiro de Noronha, auctioned in the 1740s to D. João Luís de Meneses, then of dean Manuel de Brito Barreto da Costa e Castro and the marquises of Pomares; the U-shaped palace with its chapel, listed in 2015, is restored and still in the family, the fields are blocks of flats",
+  "weight": 2,
+  "read": [
+   "SIPA 17170, Palácio da Quinta da Portela / Palácio dos Marqueses de Pomares: https://arquivo.pt/noFrame/replay/20251119034533/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=17170",
+   "Council page, Palace of Quinta da Portela (Portaria 131/2015): https://www.cm-coimbra.pt/en/areas/viver/urbanismo-em-atualizacao-2/patrimonio-classificado/palacio-da-quinta-da-portela",
+   "Blog A'Cerca de Coimbra, Quinta da Portela 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-quinta-da-portela-1-146267",
+   "Blog A'Cerca de Coimbra, Quinta da Portela 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-quinta-da-portela-2-146580",
+   "L. M. C. F. O. Mora, A Quinta da Portela: História e Arte, typescript, Faculdade de Letras de Coimbra, 2001",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 63, 93, 112-113: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): portugal-229, -909"
+  ]
+ },
+ {
+  "id": "mosteiro-de-sao-jorge-de-milreus",
+  "name_pt": "Mosteiro de São Jorge de Milréus",
+  "also": [
+   "Quinta de São Jorge",
+   "Quinta do Mosteiro de São Jorge",
+   "São Jorge de Milreu"
+  ],
+  "kind": "monastery",
+  "lng": -8.41443,
+  "lat": 40.17568,
+  "place_sure": "sure",
+  "address": "Quinta de São Jorge, left bank opposite the Portela, Castelo Viegas",
+  "from": 1080,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Priory of canons said to be founded by D. Sesnando in 1080, in being by 1088, with 26 canons in 1192, great herds and lands down to Portalegre; church of 1526, given to the Jesuits, sold after them as a private quinta; searched in October 1910 for hidden Jesuits; about 9000 baroque tiles; a school until 2013, then for sale",
+  "weight": 3,
+  "read": [
+   "SIPA 4862, Mosteiro de São Jorge de Milreus: https://arquivo.pt/noFrame/replay/20251119031410/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=4862",
+   "Blog A'Cerca de Coimbra, Mosteiro de S. Jorge (from Saul António Gomes) (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-mosteiro-de-s-jorge-387402",
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Castelo Viegas, Quinta de São Jorge): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "Blog A'Cerca de Coimbra, a implantação da República 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-2-77265",
+   "Blog A'Cerca de Coimbra, a implantação da República 3 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-3-77500",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 186: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Sale notice with its recent story, since withdrawn (look for a kept copy): https://www.imovirtual.com/pt/anuncio/quinta-do-mosteiro-de-sao-jorge-em-coimbra-ID1cxu7.html",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): portugal-908"
+  ]
+ },
+ {
+  "id": "quinta-da-copeira",
+  "name_pt": "Quinta da Copeira",
+  "also": [
+   "Solar da Copeira"
+  ],
+  "kind": "quinta",
+  "lng": -8.42193,
+  "lat": 40.18,
+  "place_sure": "about",
+  "address": "Copeira, Volta do Salgueiral, left bank opposite the Pólo II",
+  "from": 1557,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Noble house of the 16th-17th c. over the Mondego with a 16th-c. chapel, the altarpiece given to João de Ruão and a fountain with 17th-c. tiles; private and empty; its listing, begun in 1997, was dropped, and a plan to parcel it came to the council in 2024",
+  "weight": 2,
+  "read": [
+   "SIPA 2649, Quinta da Copeira: https://arquivo.pt/noFrame/replay/20251119024156/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2649",
+   "Maria de Lurdes Craveiro, O Renascimento em Coimbra, PhD thesis 2002, vol. 1, PDF pp. 447: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/47825",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 211): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf",
+   "Council meeting of 9 September 2024 (plan to parcel the quinta): https://www.cm-coimbra.pt/wp-content/uploads/2024/09/0909.pdf"
+  ]
+ },
+ {
+  "id": "quinta-da-conraria",
+  "name_pt": "Quinta da Conraria",
+  "also": [
+   "Conraria"
+  ],
+  "kind": "quinta",
+  "lng": -8.39764,
+  "lat": 40.1744,
+  "place_sure": "sure",
+  "address": "Conraria, Castelo Viegas; farm and workshops of the Associação de Paralisia Cerebral de Coimbra",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "A house with chapel on the council's heritage list; today the farm, riding ground and workshops of the cerebral palsy association; the Sobral Cid hospital was built on Conraria land too",
+  "weight": 2,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Castelo Viegas, Quinta da Conraria, palace or house with chapel): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 306): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf",
+   "DESIS Lab, Quinta da Conraria (what is done there now): https://www.idmais.org/desislab/wp-content/uploads/2021/04/DIS-Quinta-da-Conraria.pdf"
+  ]
+ },
+ {
+  "id": "quinta-da-cheira",
+  "name_pt": "Quinta da Cheira",
+  "also": [
+   "Casa de Tomé Rodrigues Sobral",
+   "Casal da Cheira",
+   "Quinta da Chira"
+  ],
+  "kind": "quinta",
+  "lng": -8.40592,
+  "lat": 40.20043,
+  "place_sure": "about",
+  "address": "Quarter of the Quinta da Cheira and Bairro Norton de Matos; the point is the Fonte da Cheira, Rua do Brasil",
+  "from": 1564,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Of the university beadle Sebastião Stockamer in 1564, then of the Jesuits, later a pleasure farm of the college of São Pedro, let out in 1819 and 1825; here too stood the house of the chemistry professor Tomé Rodrigues Sobral, who made gunpowder against the French in 1808; Masséna's soldiers burned it with his library and manuscripts on 1 October 1810; the government ordered it rebuilt; the quarter Norton de Matos covered its fields from the 1940s",
+  "weight": 3,
+  "read": [
+   "O arquivo do Pontifício e Real Colégio de São Pedro (1545-1834), Boletim do Arquivo da Universidade de Coimbra 37-1, 2024, pp. 95-155, PDF pp. 11, 26, 30, 44: https://impactum-journals.uc.pt/boletimauc/article/download/13584/9926/65012",
+   "Blog A'Cerca de Coimbra, a Fonte da Cheira (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-da-cheira-73540",
+   "Blog A'Cerca de Coimbra, vaga de crimes (the robbery of 20 January 1802) (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-vaga-de-crimes-na-transicao-do-65114",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 317, 336: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 59, 74, 79, 97: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html"
+  ]
+ },
+ {
+  "id": "quinta-de-sao-jeronimo",
+  "name_pt": "Quinta de São Jerónimo",
+  "also": [
+   "Quinta da Cumeada",
+   "Quinta do Vale da Cabreira",
+   "Quinta dos Jerónimos"
+  ],
+  "kind": "quinta",
+  "lng": -8.40554,
+  "lat": 40.21048,
+  "place_sure": "sure",
+  "address": "Garden and chapel of the Quinta de São Jerónimo, off Avenida Dias da Silva, Cumeada",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Farm and pleasure ground of the college of São Jerónimo, about 30 ha; bought at auction in 1839 by the jurist Basílio Alberto de Sousa Pinto; an unfinished 18th-c. house over 17th-c. vaulted cells, a chapel and box tunnels stand among the flats",
+  "weight": 2,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "E. Mascarenhas de Lemos, Urbanização da Quinta de S. Jerónimo: https://www.behance.net/gallery/944698/Urbanizacao-da-Quinta-de-S-Jeronimo",
+   "Blog A'Cerca de Coimbra, a Fonte de S. Jerónimo (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-de-s-jeronimo-73469",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 79, 89: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Elisa Rosendo Silva, Evolução identitária de um lugar: Conchada, thesis 2013, vol. I, PDF pp. 49: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/23236"
+  ]
+ },
+ {
+  "id": "quinta-de-sao-miguel",
+  "name_pt": "Quinta de São Miguel",
+  "also": [
+   "Casal de São Miguel",
+   "Quinta do Pardela"
+  ],
+  "kind": "quinta",
+  "lng": -8.40437,
+  "lat": 40.20827,
+  "place_sure": "sure",
+  "address": "Quinta de São Miguel, below São Jerónimo, Cumeada",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "The southern part of São Jerónimo, before that Quinta do Pardela; came by inheritance to the Mascarenhas de Lemos family",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7"
+  ]
+ },
+ {
+  "id": "quinta-da-maozinha",
+  "name_pt": "Quinta da Mãozinha",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.40523,
+  "lat": 40.21323,
+  "place_sure": "sure",
+  "address": "Quinta da Mãozinha, by São Jerónimo, Olivais",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Neighbour of the friars' quinta of São Jerónimo, by whose wall the fountain of São Jerónimo stands",
+  "weight": 1,
+  "read": [
+   "Blog A'Cerca de Coimbra, a Fonte de S. Jerónimo (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-de-s-jeronimo-73469"
+  ]
+ },
+ {
+  "id": "quinta-do-fabiano",
+  "name_pt": "Quinta do Fabiano",
+  "also": [
+   "Quinta do Fabiano Martins",
+   "Quinta da Maia"
+  ],
+  "kind": "quinta",
+  "lng": -8.4019,
+  "lat": 40.2115,
+  "place_sure": "about",
+  "address": "Quinta da Maia, Vale dos Tovins; the Eugénio de Castro school and the Solum quarter",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The tenant farmer of São Jerónimo, Fabiano Martins, bought its fields bit by bit; a good part of the Solum quarter stands on them",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7"
+  ]
+ },
+ {
+  "id": "quinta-dos-loios",
+  "name_pt": "Quinta dos Lóios",
+  "also": [
+   "Quinta do Colégio de São João Evangelista"
+  ],
+  "kind": "quinta",
+  "lng": -8.40908,
+  "lat": 40.20875,
+  "place_sure": "about",
+  "address": "CCDRC, Rua Bernardim Ribeiro, and the nuns' school beside it (the old Azinhaga dos Lóios)",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Bought in the 17th c. by the rector of the Lóios college, D. António de S. Pantaleão, as its pleasure farm; in the 1930s-40s the Cruz family built on it the house that is now the regional commission",
+  "weight": 2,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7",
+   "Elisa Rosendo Silva, Evolução identitária de um lugar: Conchada, thesis 2013, vol. I, PDF pp. 49: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/23236",
+   "Blog A'Cerca de Coimbra, fotografias antigas (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-fotografias-antigas-120676"
+  ]
+ },
+ {
+  "id": "quinta-nova-do-cidral",
+  "name_pt": "Quinta Nova do Cidral",
+  "also": [
+   "Quinta Nova"
+  ],
+  "kind": "quinta",
+  "lng": -8.40761,
+  "lat": 40.20673,
+  "place_sure": "about",
+  "address": "Escola Secundária Infanta D. Maria, Rua Infanta D. Maria",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "At the end of the Cumeada ridge; the girls' lyceum was built on it",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7",
+   "Elisa Rosendo Silva, Evolução identitária de um lugar: Conchada, thesis 2013, vol. I, PDF pp. 49: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/23236"
+  ]
+ },
+ {
+  "id": "quinta-do-cidral",
+  "name_pt": "Quinta do Cidral",
+  "also": [
+   "Quinta de Santa Teresa",
+   "Quinta de Santo António aos Lóios"
+  ],
+  "kind": "quinta",
+  "lng": -8.40601,
+  "lat": 40.20793,
+  "place_sure": "about",
+  "address": "Ladeira do Cidral / Cidral, Cumeada; council land in part",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Lent to the college of São Pedro for its feasts in the 17th c.; driven out in 1910, the Carmelite nuns of Santa Teresa came back and lived in this house, lent by the diocese, from March 1937 until they walked home to their convent on 12 January 1947",
+  "weight": 2,
+  "read": [
+   "O arquivo do Pontifício e Real Colégio de São Pedro (1545-1834), Boletim do Arquivo da Universidade de Coimbra 37-1, 2024, pp. 95-155, PDF pp. 11, 16 (feasts of the college here, 1647): https://impactum-journals.uc.pt/boletimauc/article/download/13584/9926/65012",
+   "Blog A'Cerca de Coimbra, convento de Santa Teresa 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santa-teresa-de-242469",
+   "Council property list, \"Quinta de Santa Teresa ou do Cidral\": https://www.cm-coimbra.pt/wp-content/uploads/2022/02/Imoveis-Dominio-Privado.pdf"
+  ]
+ },
+ {
+  "id": "quinta-dos-sardoes",
+  "name_pt": "Quinta dos Sardões",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.41089,
+  "lat": 40.21283,
+  "place_sure": "sure",
+  "address": "Gate of the Quinta dos Sardões, Celas",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Its spring was piped to the city in 1866; the gate stands",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, abastecimento de água 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-1-139613",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 266-267: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732"
+  ]
+ },
+ {
+  "id": "quinta-da-rainha",
+  "name_pt": "Quinta da Rainha",
+  "also": [
+   "Casa de fresco da Quinta da Rainha",
+   "Maternidade Bissaya Barreto"
+  ],
+  "kind": "quinta",
+  "lng": -8.41482,
+  "lat": 40.21211,
+  "place_sure": "sure",
+  "address": "Maternidade Bissaya Barreto, Rua Augusta, Celas",
+  "from": 1600,
+  "to": 1963,
+  "years_sure": false,
+  "stands": "part",
+  "why": "A quinta with a 17th-c. garden house and an armorial gate; the council bought a part in 1893 for the slaughterhouse; Dr. Manuel Lopes Quadros gave ground for the streets in 1925 on condition that one be named Augusta for his mother; Bissaya Barreto's maternity of 1963 stands on it and keeps the garden house",
+  "weight": 2,
+  "read": [
+   "Cláudia Franco, A Arquitetura da Maternidade: reutilização do Complexo da Quinta da Rainha, thesis 2014: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27259",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 260, 316, 381: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Coimbra Coolectiva on the maternity: https://web.archive.org/web/20250813212111id_/https://coimbracoolectiva.pt/historias/bissaya-barreto-a-maternidade-das-duvidas-e-expectativas/"
+  ]
+ },
+ {
+  "id": "quinta-da-conchada",
+  "name_pt": "Quinta da Conchada",
+  "also": [
+   "Quinta do Pio",
+   "Quinta da Misericórdia",
+   "Casarão da Conchada"
+  ],
+  "kind": "quinta",
+  "lng": -8.42964,
+  "lat": 40.21837,
+  "place_sure": "about",
+  "address": "Bairro da Misericórdia, by the Conchada cemetery",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Part became the city's first cemetery (ground marked out in 1851); Father Joaquim Inácio de Miranda Pio left the rest to the Misericórdia in 1865; the Misericórdia ceded land for the workers' quarter in 1941 and the big house, the Casarão, sheltered poor families",
+  "weight": 2,
+  "read": [
+   "Elisa Rosendo Silva, Evolução identitária de um lugar: Conchada, thesis 2013, vol. I, PDF pp. 49-65, 75, 87: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/23236",
+   "Blog A'Cerca de Coimbra, o cemitério da Conchada (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-cemiterio-da-conchada-ou-o-93420",
+   "Blog A'Cerca de Coimbra, fotografias antigas (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-fotografias-antigas-120676",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 195, 235, 358, 406: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, on the Conchada quarter: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "José Pinto Loureiro, Toponímia de Coimbra, vol. II, pp. 63-64",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): portugal-558"
+  ]
+ },
+ {
+  "id": "quinta-de-voimaraes",
+  "name_pt": "Quinta de Voimarães",
+  "also": [
+   "Quinta de Vimarães",
+   "Quinta de Vimaranes"
+  ],
+  "kind": "quinta",
+  "lng": -8.41006,
+  "lat": 40.21898,
+  "place_sure": "about",
+  "address": "Avenida Bissaya Barreto (the old Azinhaga de Santa Comba), Celas",
+  "from": 1500,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "About 10 ha in the old valley of Vimarães beside the nuns of Celas; its 16th-17th c. house grew into a palacete; two gates stood on; the land went to the Soares de Albergaria and Sacadura Botte families, then to the Celas houses of 1945-47 for people turned out of the Alta",
+  "weight": 2,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Elisa Rosendo Silva, Evolução identitária de um lugar: Conchada, thesis 2013, vol. I, PDF pp. 49: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/23236",
+   "Council property list (Quinta de Voimarães, land of the old children's hospital): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/Imoveis-Dominio-Privado.pdf",
+   "Blog A'Cerca de Coimbra, demolição da Alta e os bairros (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-demolicao-da-alta-coimbra-e-os-401449"
+  ]
+ },
+ {
+  "id": "quinta-do-espinheiro",
+  "name_pt": "Quinta do Espinheiro",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.4135,
+  "lat": 40.2205,
+  "place_sure": "about",
+  "address": "Hospitais da Universidade (CHUC), side entrance from Avenida Bissaya Barreto",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "South part of Voimarães; the ochre house stood where the side gate of the University Hospital of the 1980s now is",
+  "weight": 2,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6"
+  ]
+ },
+ {
+  "id": "quinta-das-sete-fontes",
+  "name_pt": "Quinta das Sete Fontes",
+  "also": [
+   "Casa dos Condes de Fijô",
+   "Quinta dos Pereira de Melo"
+  ],
+  "kind": "quinta",
+  "lng": -8.40993,
+  "lat": 40.22437,
+  "place_sure": "about",
+  "address": "Calçada da Quinta das Sete Fontes, Celas",
+  "from": 1660,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Known since 1660 as the Pereira de Melo family's, of canons and deans of the cathedral; bought about 1900 by Aníbal de Lima and given as dowry when his daughter married the Count of Fijô in 1927; the hospital and the villas of 1961 took its fields, but the house, chapel, library, garden and part of the wood stand and are listed (Conjunto de Interesse Público)",
+  "weight": 3,
+  "read": [
+   "State heritage register, Quinta das Sete Fontes, code 3743964: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=3743964",
+   "Geneall forum, Quinta das Sete Fontes: https://geneall.net/pt/forum/19093/quinta-das-sete-fontes-em-coimbra/",
+   "Pedro da França Machado, Os perpétuos guardiães da Sé Velha: o deão Luís Pereira de Melo, Munda 33, May 1997, pp. 13-18",
+   "Augusto de Oliveira Cardoso Fonseca, Outros tempos ou velharias de Coimbra, 1850 a 1880, Lisbon 1911, pp. 119-122",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 358: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "O arquivo do Pontifício e Real Colégio de São Pedro (1545-1834), Boletim do Arquivo da Universidade de Coimbra 37-1, 2024, pp. 95-155, PDF pp. 11: https://impactum-journals.uc.pt/boletimauc/article/download/13584/9926/65012",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 79, 89: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051"
+  ]
+ },
+ {
+  "id": "quinta-de-vila-franca",
+  "name_pt": "Quinta de Vila Franca",
+  "also": [
+   "Quinta de recreio do Colégio de Jesus",
+   "Quinta de Santa Comba"
+  ],
+  "kind": "quinta",
+  "lng": -8.4096,
+  "lat": 40.18462,
+  "place_sure": "about",
+  "address": "Riverside below the Pólo II of the University, Portela do Mondego",
+  "from": 1574,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Country house of the Jesuit college from the last quarter of the 16th c., its refuge from the plague and its weekly rest, with a small chapel; Father António Vieira wrote letters from it in the 1660s; after the Jesuits it came to the marquises of Pomares; the Pólo II was laid out on part of the land",
+  "weight": 3,
+  "read": [
+   "Maria João Pereira Coutinho and António Júlio Trigueiros, Quinta de Vila Franca, Portela do Mondego, Coimbra, in N. Golvers and C. Simões (eds.), 1655 Escala em Coimbra, 2022: https://research.unl.pt/ws/files/41980763/Capitulo_QuintaVilaFranca.pdf (record: https://www.rcaap.pt/v1/detail.jsp?id=oai:run.unl.pt:10362/133515)",
+   "O diário do Reitor D. Manuel Corte-Real de Abranches (1664-1666), Boletim do Arquivo da Universidade de Coimbra 39, 2026, pp. 263-280, PDF p. 16 (Vieira's two letters): https://impactum-journals.uc.pt/boletimauc/article/download/18284/12632",
+   "Paper on the Jesuits' country estates (behind a bot check, open by hand): https://run.unl.pt/bitstreams/b8687685-e4e9-4267-a6fa-cd285a683357/download",
+   "Maria de Lurdes Craveiro, O Renascimento em Coimbra, PhD thesis 2002, vol. 1, PDF pp. 243: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/47825",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 315-316, 335: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 103, 105, 113, 125, 127: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051"
+  ]
+ },
+ {
+  "id": "quinta-das-varandas",
+  "name_pt": "Quinta das Varandas",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.4225,
+  "lat": 40.1925,
+  "place_sure": "about",
+  "address": "Right bank by the Rainha Santa bridge; seat of the road authority's regional office in 2012",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Old house of the Brandão family of Coimbra; offered to let in the Gazeta of 16 January 1820 by the family of the Count of Farrobo, sold to José Maria da Silva da Fonseca, later of the Braamcamp Mancelos; searched in October 1910 for hidden Jesuits; a businessmen's club, then offices",
+  "weight": 2,
+  "read": [
+   "Geneall forum, Quinta das Varandas, Coimbra: https://geneall.net/pt/forum/64442/quinta-das-varandas-coimbra/",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Blog A'Cerca de Coimbra, a implantação da República 3 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-3-77500",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 95, 103, 123, 143: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051"
+  ]
+ },
+ {
+  "id": "quinta-da-malavada",
+  "name_pt": "Quinta da Malavada",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.41384,
+  "lat": 40.19065,
+  "place_sure": "about",
+  "address": "Rua da Quinta da Malavada, by the Instituto Pedro Nunes and the Pólo II",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Broken into in October 1910 by armed men looking for hidden Jesuits; taken into the city limits in 1932; the institute and the Pólo II were built on its land from the 1990s and the map marks ruins",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, a implantação da República 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-2-77265",
+   "Blog A'Cerca de Coimbra, a implantação da República 3 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-3-77500",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 101, 109, 111-113, 155: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 315-316, 335: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 65: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794"
+  ]
+ },
+ {
+  "id": "quinta-da-boavista",
+  "name_pt": "Quinta da Boavista",
+  "also": [
+   "Solar da Quinta da Boavista",
+   "Solar dos Barata de Alpoim"
+  ],
+  "kind": "quinta",
+  "lng": -8.41921,
+  "lat": 40.19004,
+  "place_sure": "sure",
+  "address": "Escola de Hotelaria e Turismo de Coimbra, Rua Teófilo Braga",
+  "from": 1750,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Residence of the canon and inquisitor Luís Barata de Lima (born 1715), secretary of the house of the Infantado, with the chapel of Nossa Senhora da Boa Memória; his heirs the Barata de Alpoim sold it to the council in the later 20th c.; the hotel school since 1989",
+  "weight": 2,
+  "read": [
+   "SIPA 17169, Solar da Quinta da Boavista / Escola de Hotelaria de Coimbra: https://web.archive.org/web/20250224053224id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=17169",
+   "Geneall forum, família Tovar de Coimbra: https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 97, 101, 119: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Bruna Marques, report on the Coimbra hotel school: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/84005"
+  ]
+ },
+ {
+  "id": "quinta-das-flores",
+  "name_pt": "Quinta das Flores",
+  "also": [
+   "Vale das Flores"
+  ],
+  "kind": "quinta",
+  "lng": -8.40869,
+  "lat": 40.19235,
+  "place_sure": "about",
+  "address": "Escola Secundária Quinta das Flores and the Conservatório de Música, Vale das Flores",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The farm that left its name to the school, the conservatory and the valley where the southern city grew",
+  "weight": 1,
+  "read": [
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 101, 107: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 59: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794"
+  ]
+ },
+ {
+  "id": "quinta-da-nora",
+  "name_pt": "Quinta da Nora",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.41897,
+  "lat": 40.19305,
+  "place_sure": "about",
+  "address": "Fire brigade, Norton de Matos health centre and the Oficina Municipal do Teatro (Teatrão)",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Farm of the valley south of the Estrada da Beira; the fire station, a health centre and a theatre stand on its land and the Malavada's",
+  "weight": 1,
+  "read": [
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 101, 119: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051"
+  ]
+ },
+ {
+  "id": "quinta-das-nogueiras",
+  "name_pt": "Quinta das Nogueiras",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.40257,
+  "lat": 40.19608,
+  "place_sure": "about",
+  "address": "South-east of the Bairro Norton de Matos",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "One of the farms round the old Calhabé that the southern city took in",
+  "weight": 1,
+  "read": [
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 93, 121, 139: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html"
+  ]
+ },
+ {
+  "id": "quinta-de-marrocos",
+  "name_pt": "Quinta do Pinhal de Marrocos",
+  "also": [
+   "Pinhal de Marrocos"
+  ],
+  "kind": "quinta",
+  "lng": -8.40542,
+  "lat": 40.1908,
+  "place_sure": "about",
+  "address": "Pólo II of the University, Pinhal de Marrocos",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The pine wood on the hill over the river where the University's engineering campus was laid out in the 1990s",
+  "weight": 1,
+  "read": [
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 97, 103: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html"
+  ]
+ },
+ {
+  "id": "quinta-da-romeira",
+  "name_pt": "Quinta da Romeira",
+  "also": [
+   "Capela da Quinta da Romeira"
+  ],
+  "kind": "quinta",
+  "lng": -8.39497,
+  "lat": 40.19521,
+  "place_sure": "about",
+  "address": "Quinta da Romeira, Olivais, towards the Ceira road",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Farm whose chapel is on the council's heritage list, now a quarter of flats",
+  "weight": 1,
+  "read": [
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 262, Capela da Quinta da Romeira): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "calhabe",
+  "name_pt": "Calhabé",
+  "also": [
+   "Casal do Gaudêncio",
+   "Taberna do Calhabé"
+  ],
+  "kind": "other",
+  "lng": -8.4122,
+  "lat": 40.2025,
+  "place_sure": "about",
+  "address": "City stadium, the Solum and Rua do Brasil (the old Estrada da Beira)",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The tavern of old Calhabé, on the road out of the city, where the students of the 18th c. drank and which their mock-Latin Palito Métrico sang; a hamlet of 13 hearths and 42 people in 1885, then the stadium and the largest quarter of the city; the farm Casal do Gaudêncio lay here",
+  "weight": 2,
+  "read": [
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html",
+   "Blog A'Cerca de Coimbra, vaga de crimes (the robbery at the Cheira, 1802) (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-vaga-de-crimes-na-transicao-do-65114",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): coimbra-284"
+  ]
+ },
+ {
+  "id": "quinta-da-arregaca",
+  "name_pt": "Quinta da Arregaça",
+  "also": [
+   "Quinta de Simão Pereira Homem"
+  ],
+  "kind": "quinta",
+  "lng": -8.41857,
+  "lat": 40.19917,
+  "place_sure": "about",
+  "address": "Rua da Arregaça and the vale da Arregaça",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "The first Carmelite nuns of Santa Teresa lived four years, until 23 June 1744, in the quinta of Simão Pereira Homem here while their convent was building; a quinta of the Barata Tovar family stood in the same valley, its name older than the Christian city",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, convento de Santa Teresa 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santa-teresa-de-241987",
+   "Blog A'Cerca de Coimbra, convento de Santa Teresa 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santa-teresa-de-242469",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 5, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-5",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Geneall forum, família Tovar de Coimbra: https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/"
+  ]
+ },
+ {
+  "id": "quinta-do-castanheiro",
+  "name_pt": "Quinta da Fonte do Castanheiro",
+  "also": [
+   "Quinta do Castanheiro",
+   "Quinta da Estrela",
+   "Quinta do Lobo"
+  ],
+  "kind": "quinta",
+  "lng": -8.41812,
+  "lat": 40.19644,
+  "place_sure": "sure",
+  "address": "Rua da Fonte do Castanheiro, Arregaça",
+  "from": 1701,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Farm with an 18th-c. gate beside the fountain rebuilt in 1701, whose water the city sent for and where the bonfires of São João were kept; a printed legend of 1828 makes the fountain a nymph",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, a Fonte do Castanheiro (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castanheiro-73001",
+   "J. M. O. Lemos, Fontes e Chafarizes de Coimbra, Câmara Municipal de Coimbra, 2004, pp. 60-61",
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Council property list: https://www.cm-coimbra.pt/wp-content/uploads/2022/02/Imoveis-Dominio-Privado.pdf",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): coimbra-219"
+  ]
+ },
+ {
+  "id": "quinta-das-alpenduradas",
+  "name_pt": "Quinta das Alpenduradas",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.4169,
+  "lat": 40.2024,
+  "place_sure": "about",
+  "address": "Church of São José and Ladeira das Alpenduradas",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Land between the Estrada da Beira and the Avenida dos Combatentes on which the new church of São José was planned and built",
+  "weight": 1,
+  "read": [
+   "Blog A'Cerca de Coimbra, igreja de S. José 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-jose-1-384893",
+   "João Alves da Cunha, article on the church of São José, Lusitania Sacra 39, 2019, pp. 269-302",
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html"
+  ]
+ },
+ {
+  "id": "quinta-da-saudade",
+  "name_pt": "Quinta da Saudade",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.4157,
+  "lat": 40.205,
+  "place_sure": "about",
+  "address": "Slope of the Penedo da Saudade",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old farm under the Penedo da Saudade, the lookout of the poets",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6"
+  ]
+ },
+ {
+  "id": "quinta-de-d-joao",
+  "name_pt": "Quinta de D. João",
+  "also": [
+   "Quinta Dom João"
+  ],
+  "kind": "quinta",
+  "lng": -8.418,
+  "lat": 40.1997,
+  "place_sure": "about",
+  "address": "Quarter Quinta Dom João, below the Seminary",
+  "from": 1800,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Nineteenth-century farm that left its name to a quarter of flats",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6"
+  ]
+ },
+ {
+  "id": "quinta-do-seminario-maior",
+  "name_pt": "Quinta do Seminário",
+  "also": [
+   "Cerca do Seminário Maior"
+  ],
+  "kind": "quinta",
+  "lng": -8.4215,
+  "lat": 40.2026,
+  "place_sure": "about",
+  "address": "Grounds of the Seminário Maior, Rua Vandelli and Vale da Arregaça",
+  "from": 1748,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Farm and garden of the bishop's seminary of 1748-1765, with a carved gate under a curved pediment and cross",
+  "weight": 2,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 6, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "Blog A'Cerca de Coimbra, a mitra episcopal de Coimbra 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-mitra-episcopal-de-coimbra-2-158301"
+  ]
+ },
+ {
+  "id": "vila-marini",
+  "name_pt": "Vila Marini",
+  "also": [
+   "Palacete Garcia"
+  ],
+  "kind": "villa",
+  "lng": -8.40936,
+  "lat": 40.20186,
+  "place_sure": "sure",
+  "address": "Rua do Brasil 309",
+  "from": 1916,
+  "to": null,
+  "years_sure": false,
+  "stands": "whole",
+  "why": "Rich man's palacete of the 1910s, its carved fountain of 1916 the work of José Barata, one of the Coimbra masons of the Regaleira at Sintra",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, José Barata (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-personalidades-jose-97273",
+   "Calhabé, origem deste nome (from Fernando Rovira): http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html"
+  ]
+ },
+ {
+  "id": "quinta-de-montes-claros",
+  "name_pt": "Quinta de Montes Claros",
+  "also": [
+   "Quinta de Celas"
+  ],
+  "kind": "quinta",
+  "lng": -8.41959,
+  "lat": 40.21378,
+  "place_sure": "about",
+  "address": "Quarter of Montes Claros, Rua Nicolau Chanterene and Rua Filipe Hodart",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Farm of the Maia de Carvalho family, cut into the villas of Montes Claros; a small farm building was left between the streets",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7"
+  ]
+ },
+ {
+  "id": "quinta-de-montarroio",
+  "name_pt": "Quinta de Montarroio",
+  "also": [
+   "Cerca de São Bernardo"
+  ],
+  "kind": "quinta",
+  "lng": -8.4275,
+  "lat": 40.2119,
+  "place_sure": "about",
+  "address": "Montarroio, above the Rua da Sofia",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "The slope behind the colleges of the Sofia, out of the grounds of Santa Cruz and São Bernardo",
+  "weight": 1,
+  "read": [
+   "SkyscraperCity thread \"Coimbra - Iconografia, plantas, cartas e mapas\", p. 7, quoting E. C. Mascarenhas de Lemos, A Urbanização da Quinta de S. Jerónimo, 1996: https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-7"
+  ]
+ },
+ {
+  "id": "quinta-de-santa-comba",
+  "name_pt": "Quinta de Santa Comba",
+  "also": [
+   "Capela de Santa Comba",
+   "Santa Comba de Celas"
+  ],
+  "kind": "chapel",
+  "lng": -8.41786,
+  "lat": 40.22003,
+  "place_sure": "sure",
+  "address": "Pólo III of the University (Health Sciences), behind Celas",
+  "from": 1400,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Hermitage of the 15th c. where the city said Santa Comba was martyred, the chapel of about 1612; the porch fell and it stood in very poor state among the medical faculties in 2014; the council began to list chapel and fountain in 1998",
+  "weight": 2,
+  "read": [
+   "HAP, Capela de Santa Comba: https://hap.pt/en/content/capela-de-santa-comba",
+   "Vergílio Correia and A. Nogueira Gonçalves, Inventário Artístico de Portugal, Cidade de Coimbra, 1947, pp. 192-193",
+   "A. de Vasconcelos, Correio de Coimbra, 25 November 1926",
+   "Council minutes of 2 November 1998: https://www.cm-coimbra.pt/wp-content/uploads/2008/05/ACTA981102.pdf"
+  ]
+ },
+ {
+  "id": "quinta-da-alegria",
+  "name_pt": "Quinta da Alegria",
+  "also": [],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Unknown; outside the old city",
+  "from": 1640,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "The college of São Pedro gave its dinner here on the day of the Rainha Santa in the 1640s: blancmange, candied pumpkin; the account books are kept",
+  "weight": 1,
+  "read": [
+   "O arquivo do Pontifício e Real Colégio de São Pedro (1545-1834), Boletim do Arquivo da Universidade de Coimbra 37-1, 2024, pp. 95-155, PDF pp. 11, 16: https://impactum-journals.uc.pt/boletimauc/article/download/13584/9926/65012"
+  ]
+ },
+ {
+  "id": "insua-dos-bentos",
+  "name_pt": "Ínsua dos Bentos",
+  "also": [
+   "Parque Dr. Manuel Braga",
+   "Parque da Cidade",
+   "Ínsua de São Bento"
+  ],
+  "kind": "garden",
+  "lng": -8.42746,
+  "lat": 40.20496,
+  "place_sure": "sure",
+  "address": "Parque Dr. Manuel Braga, Avenida Emídio Navarro",
+  "from": null,
+  "to": 1921,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "River meadow of the Benedictine college; levelled in 1905, planted in 1912, made the city park of the 1920s with its bandstand",
+  "weight": 2,
+  "read": [
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 106, 249-250: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 83, 91: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051",
+   "Council leaflet on the historic gardens: https://www.cm-coimbra.pt/wp-content/uploads/2018/09/jardins-histo%CC%81ricos_final.pdf",
+   "Blog A'Cerca de Coimbra, o coreto 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-o-coreto-2-3907",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): coimbra-277, world-279"
+  ]
+ },
+ {
+  "id": "insua-do-cerieiro",
+  "name_pt": "Ínsua do Cerieiro",
+  "also": [],
+  "kind": "other",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Riverside, near the old slaughterhouse ground",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "River meadow the council bought in 1888 for a slaughterhouse and a park",
+  "weight": 1,
+  "read": [
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 302-303: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732"
+  ]
+ },
+ {
+  "id": "quinta-do-almegue",
+  "name_pt": "Quinta do Almegue",
+  "also": [
+   "Casarão do Almegue",
+   "Casa do Almegue"
+  ],
+  "kind": "quinta",
+  "lng": -8.44154,
+  "lat": 40.21494,
+  "place_sure": "about",
+  "address": "Almegue, Santa Clara, left bank opposite the Choupal",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Large house with a chapel, a well, a fountain and servants' quarters, of Leocádia Machado's family, named with the Mendes Barreto, Tavares de Carvalho and Figueiredo Dinis; abandoned and overgrown in 2012",
+  "weight": 2,
+  "read": [
+   "Geneall forum, Quinta do Almegue, Coimbra: https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+   "As pontes de madeira em Coimbra: http://meioseculodeaprendizagens.blogspot.com/2009/08/as-pontes-de-madeira-em-coimbra.html",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): portugal-533, Casarão do Almegue, 1930"
+  ]
+ },
+ {
+  "id": "casa-do-almegue-das-armas",
+  "name_pt": "Casa de José Bonifácio no Almegue",
+  "also": [
+   "Casa das armas de ferro do Almegue"
+  ],
+  "kind": "manor",
+  "lng": -8.44327,
+  "lat": 40.21142,
+  "place_sure": "about",
+  "address": "Avenida José Bonifácio de Andrade e Silva, by the Forum Coimbra shopping centre",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "House with an iron coat of arms where, it is told, José Bonifácio de Andrada e Silva, professor at Coimbra and later the father of Brazil's independence, lived; the tale needs proof",
+  "weight": 2,
+  "read": [
+   "Geneall forum, Quinta do Almegue, Coimbra: https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/"
+  ]
+ },
+ {
+  "id": "quinta-de-santo-antonio-do-almegue",
+  "name_pt": "Quinta de Santo António do Almegue",
+  "also": [
+   "Quinta de Santo António"
+  ],
+  "kind": "quinta",
+  "lng": -8.44354,
+  "lat": 40.21433,
+  "place_sure": "about",
+  "address": "Estrada do Almegue",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Farm with a chapel beside the Almegue, ruins on today's map",
+  "weight": 1,
+  "read": [
+   "Geneall forum, Quinta do Almegue, Coimbra: https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+   "Municipal plan, extracts of 2025: https://www.cm-coimbra.pt/wp-content/uploads/2025/08/03_Extratos-PDM.pdf"
+  ]
+ },
+ {
+  "id": "quinta-do-nogueira",
+  "name_pt": "Quinta do Nogueira",
+  "also": [
+   "Capela da Quinta do Nogueira"
+  ],
+  "kind": "quinta",
+  "lng": -8.44172,
+  "lat": 40.21214,
+  "place_sure": "about",
+  "address": "Almegue, Santa Clara",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Neighbour of the Almegue with a chapel of its own on the council's list",
+  "weight": 1,
+  "read": [
+   "Geneall forum, Quinta do Almegue, Coimbra: https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 203): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "casa-do-forno-santa-clara",
+  "name_pt": "Casa do Forno",
+  "also": [],
+  "kind": "manor",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Santa Clara",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old house of Santa Clara on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (Santa Clara, nos. 203-206): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "quinta-da-varzea",
+  "name_pt": "Quinta da Várzea",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.43098,
+  "lat": 40.19348,
+  "place_sure": "about",
+  "address": "Rua Quinta da Várzea, Santa Clara; the Exploratório and the riverside park are on part of it",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Riverside orange groves of the left bank, now science centre, park and flats",
+  "weight": 1,
+  "read": [
+   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde, thesis 2009, PDF pp. 39, 57-58: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/11794"
+  ]
+ },
+ {
+  "id": "quinta-da-esperanca",
+  "name_pt": "Quinta da Esperança",
+  "also": [
+   "Observatório Astronómico"
+  ],
+  "kind": "quinta",
+  "lng": -8.44436,
+  "lat": 40.19966,
+  "place_sure": "about",
+  "address": "Observatório Geofísico e Astronómico, Santa Clara",
+  "from": null,
+  "to": 1950,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Taken about 1950 for the University's new observatory, when the old one in the palace yard was pulled down",
+  "weight": 1,
+  "read": [
+   "Luís Sérgio Salazar Almeida, Nova centralidade Sul de Coimbra, thesis 2012, PDF pp. 81: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/100051"
+  ]
+ },
+ {
+  "id": "quinta-do-loreto",
+  "name_pt": "Quinta do Loreto",
+  "also": [
+   "Casa Antiga do Loreto",
+   "Capela de Nossa Senhora do Loreto"
+  ],
+  "kind": "quinta",
+  "lng": -8.44538,
+  "lat": 40.23464,
+  "place_sure": "sure",
+  "address": "Estrada do Loreto, north of the city",
+  "from": 1548,
+  "to": null,
+  "years_sure": true,
+  "stands": "altered",
+  "why": "Hermitage begun on land given on 18 May 1548 by D. Leonor Cabral to the hermit Frei Manuel, of the chapter from 1564; canon Manuel Teles rebuilt the chapel in 1596 and the hermit's house in 1617; the 17th-c. house with arcade and veranda and an 18th-c. granary with arms stand",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, capela de Nossa Senhora do Loreto (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-capela-de-nossa-senhora-do-160168",
+   "Council report on the heritage sites, 2021: https://www.cm-coimbra.pt/wp-content/uploads/2021/08/Relatorio.pdf"
+  ]
+ },
+ {
+  "id": "quinta-dos-jesuitas-do-loreto",
+  "name_pt": "Quinta dos Jesuítas",
+  "also": [],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Loreto, north of the city",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Farm at Loreto that keeps the Jesuits' name, on the council's heritage report",
+  "weight": 1,
+  "read": [
+   "Council report on the heritage sites, 2021: https://www.cm-coimbra.pt/wp-content/uploads/2021/08/Relatorio.pdf"
+  ]
+ },
+ {
+  "id": "solar-da-bencanta",
+  "name_pt": "Solar da Bencanta",
+  "also": [
+   "Quinta de Montesão",
+   "Quinta dos Plátanos",
+   "Casa Fundação Bissaya Barreto"
+  ],
+  "kind": "manor",
+  "lng": -8.46074,
+  "lat": 40.21444,
+  "place_sure": "about",
+  "address": "Fundação Bissaya Barreto, Bencanta, São Martinho do Bispo",
+  "from": 1770,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Late 18th-c. noble front and a gate under a broken pediment on the old Quinta de Montesão; seat of the foundation of Bissaya Barreto, the doctor who made the Portugal dos Pequenitos",
+  "weight": 2,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 9-10, 82: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Nelson Correia Borges, Coimbra e Região, p. 127"
+  ]
+ },
+ {
+  "id": "quinta-de-nossa-senhora-da-conceicao",
+  "name_pt": "Quinta de Nossa Senhora da Conceição",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.464,
+  "lat": 40.215,
+  "place_sure": "about",
+  "address": "Old people's home of the Graça de São Filipe, Bencanta",
+  "from": 1700,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Eighteenth-century house with a tower and a chapel under a cross, split off from the Quinta de Montesão; its inside was lost to a home for the old",
+  "weight": 1,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 10-11, 83: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746"
+  ]
+ },
+ {
+  "id": "quinta-do-seminario-sao-martinho",
+  "name_pt": "Quinta do Seminário",
+  "also": [
+   "Quinta da Mitra dos Casais"
+  ],
+  "kind": "quinta",
+  "lng": -8.48158,
+  "lat": 40.2089,
+  "place_sure": "about",
+  "address": "Casais, São Martinho do Bispo",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "House and chapel of the 17th c. of the bishops, where D. Miguel da Anunciação kept the first pupils of his seminary for about three years from 1743; altered in 1763 by its first rector",
+  "weight": 2,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 11-12, 85: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Vergílio Correia and A. Nogueira Gonçalves, Inventário Artístico de Portugal, Distrito de Coimbra, 1953",
+   "Blog A'Cerca de Coimbra, a mitra episcopal de Coimbra 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-mitra-episcopal-de-coimbra-2-158301"
+  ]
+ },
+ {
+  "id": "quinta-da-corujeira",
+  "name_pt": "Quinta da Corujeira",
+  "also": [
+   "Solar dos Fidalgos",
+   "Lar de São Martinho"
+  ],
+  "kind": "quinta",
+  "lng": -8.47612,
+  "lat": 40.20764,
+  "place_sure": "about",
+  "address": "Corujeira, São Martinho do Bispo",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Manor called the Solar dos Fidalgos, of the Braamcamp Mancelos family; from 1973 the boys' home of Father Francisco Proença Serra was in it",
+  "weight": 1,
+  "read": [
+   "Geneall forum, Quinta das Varandas (on the family): https://geneall.net/pt/forum/64442/quinta-das-varandas-coimbra/",
+   "Council minutes of 5 June 2006: https://www.cm-coimbra.pt/wp-content/uploads/2008/05/ACTA060605.pdf",
+   "Municipal plan, extracts of 2025: https://www.cm-coimbra.pt/wp-content/uploads/2025/08/03_Extratos-PDM.pdf"
+  ]
+ },
+ {
+  "id": "quinta-dos-vales",
+  "name_pt": "Quinta dos Vales",
+  "also": [
+   "Hospital dos Covões",
+   "Sanatório dos Covões",
+   "Hospital Geral da Colónia Portuguesa do Brasil"
+  ],
+  "kind": "hospital",
+  "lng": -8.45944,
+  "lat": 40.19545,
+  "place_sure": "sure",
+  "address": "Hospital Geral (Covões), São Martinho do Bispo",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "House for war orphans paid for by the Portuguese of Brazil, ceded to the State in February 1931 and opened in 1935 as Bissaya Barreto's sanatorium for men with tuberculosis; then the city's second general hospital",
+  "weight": 2,
+  "read": [
+   "Margarida Relvão Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934, PhD thesis 2015, vol. I, PDF pp. 372: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732",
+   "Parish of São Martinho do Bispo e Ribeira de Frades, history: https://www.saomartinhodobispoeribeiradefrades.pt/freguesia/historia"
+  ]
+ },
+ {
+  "id": "casas-nobres-de-ribeira-de-frades",
+  "name_pt": "Casas nobres de Ribeira de Frades",
+  "also": [
+   "Casa dos Reriz",
+   "Casa dos Maris",
+   "Casa do Visconde de Taveiro",
+   "Casa da Marquesa de Tentúgal"
+  ],
+  "kind": "manor",
+  "lng": -8.49244,
+  "lat": 40.20332,
+  "place_sure": "about",
+  "address": "Ribeira de Frades village",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "A small village with the houses of four titled families: Reriz, Maris, Taveiro and Tentúgal",
+  "weight": 1,
+  "read": [
+   "Parish of São Martinho do Bispo e Ribeira de Frades, history: https://www.saomartinhodobispoeribeiradefrades.pt/freguesia/historia"
+  ]
+ },
+ {
+  "id": "casa-dos-marqueses-de-reriz",
+  "name_pt": "Casa dos Marqueses de Reriz",
+  "also": [],
+  "kind": "manor",
+  "lng": -8.5028,
+  "lat": 40.20304,
+  "place_sure": "about",
+  "address": "Taveiro",
+  "from": 1710,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Noble house of the first half of the 18th c., burnt out; the gate with the arms is left",
+  "weight": 1,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 27-28, 110: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Vergílio Correia and A. Nogueira Gonçalves, Inventário Artístico de Portugal, Distrito de Coimbra, 1953"
+  ]
+ },
+ {
+  "id": "palacio-dos-condes-do-ameal",
+  "name_pt": "Palácio dos Condes do Ameal",
+  "also": [
+   "Solar do Ameal"
+  ],
+  "kind": "palace",
+  "lng": -8.54788,
+  "lat": 40.18924,
+  "place_sure": "about",
+  "address": "Rua de Coimbra, Ameal",
+  "from": 1700,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Eighteenth-century manor of the Ayres de Campos, still said to be the family's seat; its son João Maria, 1st Count of Ameal (1847-1920), collected pictures and books in his palace in the city, now the courthouse",
+  "weight": 2,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Ameal): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "Wikipedia, Count of Ameal: https://en.wikipedia.org/wiki/Count_of_Ameal",
+   "Old pictures at hand (docs/coimbra-timeline/images/<folder>/catalogue.json): commons-7, a room of his town palace, about 1920"
+  ]
+ },
+ {
+  "id": "quinta-de-vila-pouca-do-campo",
+  "name_pt": "Quinta de Vila Pouca do Campo",
+  "also": [
+   "Palacete de Vila Pouca"
+  ],
+  "kind": "quinta",
+  "lng": -8.52375,
+  "lat": 40.19094,
+  "place_sure": "about",
+  "address": "Vila Pouca do Campo, Ameal",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Farm with a small palace on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Ameal, Vila Pouca do Campo): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf"
+  ]
+ },
+ {
+  "id": "quinta-da-geria",
+  "name_pt": "Quinta da Geria",
+  "also": [
+   "Casa de D. André de Almada"
+  ],
+  "kind": "quinta",
+  "lng": -8.4898,
+  "lat": 40.2364,
+  "place_sure": "about",
+  "address": "Geria, Antuzede",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Built in the 17th c. by D. André de Almada, nobleman and professor of the University; in ruins",
+  "weight": 2,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 14-15, 88-89: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Vergílio Correia and A. Nogueira Gonçalves, Inventário Artístico de Portugal, Distrito de Coimbra, 1953"
+  ]
+ },
+ {
+  "id": "quinta-do-regalo",
+  "name_pt": "Quinta do Regalo",
+  "also": [
+   "Quinta do Meio",
+   "Casa do Regalo",
+   "Solar da Quinta do Regalo"
+  ],
+  "kind": "quinta",
+  "lng": -8.48679,
+  "lat": 40.23804,
+  "place_sure": "sure",
+  "address": "Geria, Antuzede; a guest house",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "whole",
+  "why": "Seventeenth-century country house of the Pereira Coutinho, lords of the captaincy of Bahia in Brazil, theirs until the late 19th c.; fountain, garden house and vaulted chapel; listed in 2017, restored and taking guests",
+  "weight": 3,
+  "read": [
+   "State heritage register, Solar da Quinta do Regalo, code 19323108: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=19323108",
+   "Council page: https://www.cm-coimbra.pt/en/areas/viver/urbanismo-em-atualizacao-2/patrimonio-classificado/solar-da-quinta-do-regalo-2/solar-da-quinta-do-regalo",
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 14, 88: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Antuzede): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "Guest house: https://www.booking.com/hotel/pt/quinta-do-regalo-coimbra.html"
+  ]
+ },
+ {
+  "id": "quinta-das-janelas",
+  "name_pt": "Quinta das Janelas",
+  "also": [
+   "Quinta da Cidreira",
+   "Quinta da Janela"
+  ],
+  "kind": "quinta",
+  "lng": -8.48536,
+  "lat": 40.23884,
+  "place_sure": "sure",
+  "address": "Cidreira, Antuzede; hired for weddings and events",
+  "from": 1600,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Seventeenth-century house with a row of eight windows over the river fields",
+  "weight": 1,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 14, 86-87: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Antuzede): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 46): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "quinta-de-sao-facundo",
+  "name_pt": "Quinta de São Facundo",
+  "also": [
+   "Casa antiga de São Facundo"
+  ],
+  "kind": "quinta",
+  "lng": -8.4933,
+  "lat": 40.24553,
+  "place_sure": "about",
+  "address": "São Facundo, Antuzede",
+  "from": 1165,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Land of the canons of Santa Cruz by 1165, given by D. João III to the Jesuits, after them to the University; its old house is of the later 18th c.",
+  "weight": 2,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Antuzede, São Facundo): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 45): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf",
+   "Council report on the heritage sites, 2021: https://www.cm-coimbra.pt/wp-content/uploads/2021/08/Relatorio.pdf",
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 15, 90: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746"
+  ]
+ },
+ {
+  "id": "quinta-da-zombaria",
+  "name_pt": "Quinta da Zombaria",
+  "also": [],
+  "kind": "quinta",
+  "lng": -8.46521,
+  "lat": 40.26822,
+  "place_sure": "about",
+  "address": "Zombaria, north of the city",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Farm of a mocking name, found derelict in 2013; it is told of the friendship of Bissaya Barreto and Salazar",
+  "weight": 1,
+  "read": [
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 56): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf",
+   "A visit in 2013: http://mikoslab.blogspot.com/2013/06/zombaria.html"
+  ]
+ },
+ {
+  "id": "quinta-da-espertina",
+  "name_pt": "Quinta da Espertina",
+  "also": [],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "North-west of the municipality",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Farm with a chapel on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 66): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "palacio-de-sao-silvestre",
+  "name_pt": "Palácio de São Silvestre",
+  "also": [
+   "Quinta de São Silvestre",
+   "Quinta do Paço de São Silvestre",
+   "Solar dos Cabral de Moura"
+  ],
+  "kind": "palace",
+  "lng": -8.534,
+  "lat": 40.22888,
+  "place_sure": "sure",
+  "address": "Largo do Terreiro 5, São Silvestre; hotel since 2019",
+  "from": 1700,
+  "to": null,
+  "years_sure": false,
+  "stands": "whole",
+  "why": "Palace of the first quarter of the 18th c. of the Cabral de Moura e Horta family, arms over the gate; its land book of 1688, remade in 1759 in 1453 leaves, names every tenant and field and lies in the town archive",
+  "weight": 2,
+  "read": [
+   "State heritage register, Palácio de São Silvestre, code 71518: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=71518",
+   "Blog A'Cerca de Coimbra, Arquivo Histórico Municipal, curiosidades 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-arquivo-historico-municipal-de-163708",
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 19-21: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Vergílio Correia and A. Nogueira Gonçalves, Inventário Artístico de Portugal, Distrito de Coimbra, 1953, p. 65",
+   "Idealista, the palace made a hotel: https://www.idealista.pt/news/node/73505"
+  ]
+ },
+ {
+  "id": "mosteiro-de-sao-marcos",
+  "name_pt": "Mosteiro de São Marcos",
+  "also": [
+   "São Marcos de Tentúgal",
+   "Palácio de São Marcos"
+  ],
+  "kind": "monastery",
+  "lng": -8.5497,
+  "lat": 40.24333,
+  "place_sure": "sure",
+  "address": "São Marcos, São Silvestre; palace of the University of Coimbra",
+  "from": 1451,
+  "to": null,
+  "years_sure": true,
+  "stands": "part",
+  "why": "Hieronymite house founded in 1451 by D. Beatriz de Meneses, pantheon of the Silvas with eleven carved tombs; closed in 1834, burnt in 1860; the ruins were made a palace for the Braganças in the 1950s; the State's in 1976, the University's guest palace since 1981",
+  "weight": 3,
+  "read": [
+   "SIPA 1624, Mosteiro de São Marcos: https://arquivo.pt/noFrame/replay/20251119033324/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1624",
+   "State heritage register, Igreja de São Marcos, code 70711: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70711",
+   "University of Coimbra, history: https://www.uc.pt/saomarcos/historia",
+   "HAP: https://hap.pt/en/content/igreja-e-mosteiro-de-sao-marcos",
+   "Maria de Lurdes Craveiro, O Renascimento em Coimbra, PhD thesis 2002, vol. 1, PDF pp. 466: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/47825",
+   "Eva Castro, thesis on São Marcos: https://estudogeral.uc.pt/retrieve/277576/Eva%20Castro.pdf",
+   "University archive, fonds of the monastery: https://pesquisa.auc.uc.pt/details?id=111793"
+  ]
+ },
+ {
+  "id": "mosteiro-de-sandelgas",
+  "name_pt": "Mosteiro de Nossa Senhora de Campos, Sandelgas",
+  "also": [
+   "Convento de Sandelgas",
+   "Quinta de Sandelgas"
+  ],
+  "kind": "convent",
+  "lng": -8.5616,
+  "lat": 40.22117,
+  "place_sure": "about",
+  "address": "Sandelgas, São Martinho de Árvore; residence and place for events",
+  "from": 1691,
+  "to": 1848,
+  "years_sure": true,
+  "stands": "altered",
+  "why": "Nuns flooded out of Montemor moved in 1691 to the quinta of canon João Henriques de Carvalho and were known for their sweets; the last went to Santa Clara in 1848",
+  "weight": 2,
+  "read": [
+   "SIPA 5203, Convento de Nossa Senhora de Campos, Sandelgas: http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5203",
+   "Blog A'Cerca de Coimbra, a doçaria conventual 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-a-docaria-conventual-1-39124",
+   "Blog A'Cerca de Coimbra, a doçaria conventual 2 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-a-docaria-conventual-2-39168"
+  ]
+ },
+ {
+  "id": "quinta-da-lamarosa",
+  "name_pt": "Quinta da Lamarosa",
+  "also": [
+   "Capela do Senhor dos Aflitos"
+  ],
+  "kind": "quinta",
+  "lng": -8.57315,
+  "lat": 40.22647,
+  "place_sure": "about",
+  "address": "Lamarosa",
+  "from": 1660,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Its six-sided chapel of the later 17th c., the Senhor dos Aflitos, set up again in 1800, is a rare plan in the region",
+  "weight": 2,
+  "read": [
+   "HAP, Capela do Senhor dos Aflitos: https://hap.pt/en/content/capela-do-senhor-dos-aflitos",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (Lamarosa): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "paco-de-tentugal",
+  "name_pt": "Paço Ducal de Tentúgal",
+  "also": [
+   "Paço do Infante D. Pedro",
+   "Paço dos Duques de Cadaval"
+  ],
+  "kind": "palace",
+  "lng": -8.57959,
+  "lat": 40.21697,
+  "place_sure": "about",
+  "address": "Tentúgal (Montemor-o-Velho)",
+  "from": 1413,
+  "to": 1834,
+  "years_sure": false,
+  "stands": "ruin",
+  "why": "Palace of the Infante D. Pedro, duke of Coimbra, given the place in 1413, then of the counts of Tentúgal and dukes of Cadaval; a ruin by 1721, burnt by the liberals in 1834; walls stand, listed in 2013",
+  "weight": 2,
+  "read": [
+   "SIPA 5214, Paço dos Duques de Cadaval, Tentúgal: https://arquivo.pt/noFrame/replay/20260430033532/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5214",
+   "Blog A'Cerca de Coimbra, Paço de D. Pedro em Tentúgal (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-paco-de-d-pedro-em-tentugal-187046",
+   "Rui Lobo, Paço Ducal de Tentúgal: património a proteger com urgência, 2011: https://www.academia.edu/23377940/"
+  ]
+ },
+ {
+  "id": "convento-do-carmo-de-tentugal",
+  "name_pt": "Convento de Nossa Senhora do Carmo de Tentúgal",
+  "also": [
+   "Convento das Carmelitas de Tentúgal"
+  ],
+  "kind": "convent",
+  "lng": -8.58426,
+  "lat": 40.22512,
+  "place_sure": "about",
+  "address": "Tentúgal (Montemor-o-Velho)",
+  "from": 1565,
+  "to": null,
+  "years_sure": false,
+  "stands": "part",
+  "why": "Carmelite nuns whose thin-leaved pastry outlived them and feeds the town still",
+  "weight": 1,
+  "read": [
+   "António José de Matos Soares de Carvalho, Arquitectura setecentista no Baixo Mondego Litoral, thesis 2011, PDF pp. 30 and on: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "Blog A'Cerca de Coimbra, a doçaria conventual 1 (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-a-docaria-conventual-1-39124",
+   "Rui Lobo, Paço Ducal de Tentúgal: património a proteger com urgência, 2011: https://www.academia.edu/23377940/"
+  ]
+ },
+ {
+  "id": "quinta-do-paco-de-eiras",
+  "name_pt": "Quinta do Paço de Eiras",
+  "also": [
+   "Solar dos Zuzarte Cardoso",
+   "Capela de Santa Catarina"
+  ],
+  "kind": "quinta",
+  "lng": -8.41548,
+  "lat": 40.24822,
+  "place_sure": "about",
+  "address": "By the bridge over the stream, Eiras",
+  "from": 1500,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "House of the Zuzarte Cardoso, captains-major of the little municipality of Eiras in the 18th c., with the chapel of Santa Catarina; a 16th-c. stone ring is in the wall",
+  "weight": 2,
+  "read": [
+   "SIPA 5189, Quinta do Paço: http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5189",
+   "Ana Isabel Ribeiro, As elites de Eiras nos finais do século XVIII, 2003, PDF pp. 4-7: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/12759",
+   "Blog A'Cerca de Coimbra, Eiras nos finais do século XVIII (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-eiras-nos-finais-do-seculo-258899"
+  ]
+ },
+ {
+  "id": "quinta-do-carmo-de-eiras",
+  "name_pt": "Quinta do Carmo",
+  "also": [
+   "Casa Antiga de Eiras"
+  ],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Eiras",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old house of Eiras on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Eiras): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 123): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "mosteiro-de-sao-paulo-de-almaziva",
+  "name_pt": "Mosteiro de São Paulo de Almaziva",
+  "also": [
+   "São Paulo de Frades"
+  ],
+  "kind": "monastery",
+  "lng": -8.39325,
+  "lat": 40.24614,
+  "place_sure": "about",
+  "address": "Parish church of São Paulo de Frades",
+  "from": 1220,
+  "to": 1555,
+  "years_sure": true,
+  "stands": "part",
+  "why": "Cistercian house founded in 1220 by Fernando Peres, precentor of Lisbon, confirmed by king and pope in 1221; its rents went in 1554 to the order's new college of São Bernardo in the city; the church with its front and vault of 1689 is the village church",
+  "weight": 2,
+  "read": [
+   "Maria José Azevedo Santos, Vida e morte de um mosteiro cisterciense: São Paulo de Almaziva, séculos XIII-XVI, Lisbon, Colibri, 1998",
+   "University archive, Colégio de São Bernardo, PDF p. 3: https://www.uc.pt/site/assets/files/1180791/col_saobernardo.pdf",
+   "SIPA 1002, Mosteiro de São Paulo / Igreja Paroquial de São Paulo de Frades: https://web.archive.org/web/20251120025610id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1002"
+  ]
+ },
+ {
+  "id": "paco-de-botao",
+  "name_pt": "Paço de Botão",
+  "also": [],
+  "kind": "palace",
+  "lng": -8.40296,
+  "lat": 40.30666,
+  "place_sure": "about",
+  "address": "Botão",
+  "from": 1500,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Manor house of the time of D. Manuel, on the council's heritage list with the church of Botão",
+  "weight": 1,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Botão): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf"
+  ]
+ },
+ {
+  "id": "casa-das-colunas",
+  "name_pt": "Casa das Colunas",
+  "also": [
+   "Casa Antiga de Vilela"
+  ],
+  "kind": "manor",
+  "lng": -8.42282,
+  "lat": 40.27254,
+  "place_sure": "about",
+  "address": "Torre de Vilela",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old houses of Torre de Vilela, the one with its columns, on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "Municipal plan, extracts of 2025: https://www.cm-coimbra.pt/wp-content/uploads/2025/08/03_Extratos-PDM.pdf"
+  ]
+ },
+ {
+  "id": "mosteiro-de-lorvao",
+  "name_pt": "Mosteiro de Lorvão",
+  "also": [
+   "São Mamede de Lorvão",
+   "Santa Maria de Lorvão"
+  ],
+  "kind": "monastery",
+  "lng": -8.31747,
+  "lat": 40.25943,
+  "place_sure": "sure",
+  "address": "Lorvão (Penacova)",
+  "from": null,
+  "to": 1887,
+  "years_sure": false,
+  "stands": "whole",
+  "why": "The oldest monastery of the Coimbra country, likely founded after the first Christian conquest of 878, a great landlord in the city, where the Lorvão Apocalypse was painted in 1189; made a house of Cistercian nuns in 1206, the last of whom died in 1887; Bissaya Barreto's mental hospital until 2012",
+  "weight": 3,
+  "read": [
+   "SIPA 1598, Mosteiro de Lorvão: https://arquivo.pt/noFrame/replay/20251224014558/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1598",
+   "Wikipedia, Mosteiro de Lorvão: https://pt.wikipedia.org/wiki/Mosteiro_de_Lorv%C3%A3o"
+  ]
+ },
+ {
+  "id": "mosteiro-de-semide",
+  "name_pt": "Mosteiro de Santa Maria de Semide",
+  "also": [
+   "Convento de Semide"
+  ],
+  "kind": "monastery",
+  "lng": -8.33668,
+  "lat": 40.15756,
+  "place_sure": "sure",
+  "address": "Semide (Miranda do Corvo)",
+  "from": 1154,
+  "to": 1896,
+  "years_sure": true,
+  "stands": "altered",
+  "why": "Chartered in 1154, of nuns from 1183 under a granddaughter of Martim Anaia, a great family of early Coimbra; burnt in 1664, 1964 and 1990; the last nun died on 21 August 1896",
+  "weight": 2,
+  "read": [
+   "SIPA 5126, Mosteiro de Santa Maria de Semide: https://arquivo.pt/noFrame/replay/20251119025019/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5126",
+   "State heritage register, Mosteiro de Semide, code 74998: https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74998"
+  ]
+ },
+ {
+  "id": "quinta-dos-condes-da-esperanca",
+  "name_pt": "Quinta dos Condes da Esperança",
+  "also": [
+   "Quinta dos Padres",
+   "Colégio da Imaculada Conceição",
+   "Colégio Apostólico de Cernache"
+  ],
+  "kind": "quinta",
+  "lng": -8.47043,
+  "lat": 40.1407,
+  "place_sure": "sure",
+  "address": "Colégio da Imaculada Conceição, Cernache",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Walled estate with gardens and an old tower on the pilgrims' road to Santiago, bought by the Jesuits for their college",
+  "weight": 2,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Cernache): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "Caminho Português, Cernache: https://viajecaminodesantiago.com/pt/caminho-portugues/cernache/",
+   "Gronze, Cernache: https://www.gronze.com/coimbra/cernache"
+  ]
+ },
+ {
+  "id": "solar-de-alvaro-anes-de-cernache",
+  "name_pt": "Solar de Álvaro Anes de Cernache",
+  "also": [
+   "Hospital de Cernache"
+  ],
+  "kind": "manor",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Cernache",
+  "from": 1380,
+  "to": null,
+  "years_sure": false,
+  "stands": "gone",
+  "why": "Knight of the time of Aljubarrota (1385) who founded a hospital for travellers in his own manor",
+  "weight": 2,
+  "read": [
+   "Blog A'Cerca de Coimbra, Cernache, o concelho que foi (archived): https://arquivo.pt/noFrame/replay/2024/https://acercadecoimbra.blogs.sapo.pt/coimbra-cernache-o-concelho-que-foi-a-161815",
+   "António Simões Figueira, A comunidade de Cernache 1787-1834, thesis 2009, PDF pp. 18: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/13483"
+  ]
+ },
+ {
+  "id": "quinta-da-pousada",
+  "name_pt": "Quinta da Pousada",
+  "also": [],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Cernache",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Farm of the priors-major of Santa Cruz, then of the University",
+  "weight": 1,
+  "read": [
+   "António Simões Figueira, A comunidade de Cernache 1787-1834, thesis 2009, PDF pp. 17, 172: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/13483"
+  ]
+ },
+ {
+  "id": "quinta-do-colaco",
+  "name_pt": "Quinta do Colaço",
+  "also": [
+   "Capela de Santo António",
+   "Morgado do Colaço"
+  ],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Almalaguês",
+  "from": 1685,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Entail founded by prior António Gomes Colaço between 1685 and 1739, with a chapel of Santo António",
+  "weight": 1,
+  "read": [
+   "Património Edificado com Interesse Cultural - Concelho de Coimbra, Câmara Municipal, 2009 (Almalaguês): https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Livro_Patrimonio_web1_noprint.pdf",
+   "António Simões Figueira, A comunidade de Cernache 1787-1834, thesis 2009, PDF pp. 91, 137: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/13483"
+  ]
+ },
+ {
+  "id": "casa-do-vale-do-forno",
+  "name_pt": "Casa do Vale do Forno",
+  "also": [],
+  "kind": "manor",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "By Almalaguês",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old house on the council's heritage list",
+  "weight": 1,
+  "read": [
+   "PDM, Sítios com potencial arqueológico e outros imóveis de interesse patrimonial (no. 335): https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf"
+  ]
+ },
+ {
+  "id": "palacio-dos-figueiredos-condeixa",
+  "name_pt": "Palácio dos Figueiredos",
+  "also": [
+   "Paço do Capitão-Mor",
+   "Palácio dos Condes de Portalegre",
+   "Câmara Municipal de Condeixa"
+  ],
+  "kind": "palace",
+  "lng": -8.499,
+  "lat": 40.11287,
+  "place_sure": "sure",
+  "address": "Town hall of Condeixa-a-Nova",
+  "from": 1650,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Bought in ruins in the 17th c. by Martim Gomes de Figueiredo and restored by his heirs; of all the town it suffered most from Napoleon's army in 1811; court, club and now the town hall",
+  "weight": 1,
+  "read": [
+   "SIPA 2633, Palácio dos Figueiredos: https://arquivo.pt/noFrame/replay/20251119032736/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2633",
+   "Marta Rodrigues, Habitação nobre da vila de Condeixa, thesis 2011, PDF pp. 23, 37, 42: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/18533"
+  ]
+ },
+ {
+  "id": "palacio-sotto-mayor-condeixa",
+  "name_pt": "Palácio Sotto Mayor",
+  "also": [
+   "Palácio dos Lemos",
+   "Palácio dos Ramalhos"
+  ],
+  "kind": "palace",
+  "lng": -8.49743,
+  "lat": 40.116,
+  "place_sure": "sure",
+  "address": "Condeixa-a-Nova",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Palace of the Lemos and Ramalho where D. João VI, D. Miguel and D. Maria II stayed on the road; in the 20th c. of the banker Cândido Sotto Mayor and one of the great employers of the town",
+  "weight": 2,
+  "read": [
+   "SIPA 2797, Palácio Sotto Mayor: https://web.archive.org/web/20230415151730id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2797",
+   "Marta Rodrigues, Habitação nobre da vila de Condeixa, thesis 2011, PDF pp. 59-62: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/18533"
+  ]
+ },
+ {
+  "id": "palacio-dos-almadas-condeixa",
+  "name_pt": "Palácio dos Almadas",
+  "also": [
+   "Pousada de Santa Cristina"
+  ],
+  "kind": "palace",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Pousada de Condeixa-a-Nova, Santa Cristina",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "altered",
+  "why": "Manor of the Almadas on whose ground the State inn of Santa Cristina stands",
+  "weight": 1,
+  "read": [
+   "SIPA 17350, Palácio dos Almadas / Pousada de Santa Cristina: https://arquivo.pt/noFrame/replay/20251119010924/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=17350",
+   "Marta Rodrigues, Habitação nobre da vila de Condeixa, thesis 2011, PDF pp. 49, 117: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/18533"
+  ]
+ },
+ {
+  "id": "quinta-de-sao-tome-condeixa",
+  "name_pt": "Quinta de São Tomé",
+  "also": [],
+  "kind": "quinta",
+  "lng": null,
+  "lat": null,
+  "place_sure": "unknown",
+  "address": "Condeixa-a-Velha",
+  "from": null,
+  "to": null,
+  "years_sure": false,
+  "stands": "unknown",
+  "why": "Old manor of the Figueiredos at Condeixa-a-Velha, before their palace in the new town; its chapel keeps their arms in stone, taken from the front of that palace",
+  "weight": 1,
+  "read": [
+   "Marta Rodrigues, Habitação nobre da vila de Condeixa, thesis 2011, PDF pp. 32-38, 42: https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/18533"
+  ]
+ }
+]

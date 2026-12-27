@@ -1,0 +1,240 @@
+{
+ "id": "gruta-dos-alqueves",
+ "kind": "other",
+ "name": {
+  "en": "Cave of the Alqueves",
+  "pt": "Gruta dos Alqueves",
+  "ru": "Пещера Алкевеш"
+ },
+ "also": [
+  "Caverna dos Alqueves",
+  "Cova da Moura"
+ ],
+ "at": [
+  -8.44438,
+  40.19794
+ ],
+ "atSure": "sure",
+ "stands": "ruin",
+ "from": -3000,
+ "short": {
+  "en": "A limestone cave behind the hill of Santa Clara. Some five thousand years ago people laid their dead in it. For a long time it was the only proof that anybody lived so near Coimbra before the Romans.",
+  "pt": "Uma gruta de calcário por trás do monte de Santa Clara. Há uns cinco mil anos deixaram nela os mortos. Durante muito tempo foi a única prova de gente tão perto de Coimbra antes dos romanos.",
+  "ru": "Известняковая пещера за холмом Санта-Клара. Около пяти тысяч лет назад люди клали в неё своих умерших. Долгое время это был единственный знак, что до римлян кто-то жил так близко от Коимбры."
+ },
+ "life": [
+  {
+   "year": -3000,
+   "about": true,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "cmc"
+   ],
+   "text": {
+    "en": "People of the late Stone Age used the cave as a burial place, at the time when the first copper was coming into use.",
+    "pt": "Gente do fim do Neolítico fez da gruta um lugar de enterro, quando começava a usar-se o cobre.",
+    "ru": "Люди конца каменного века хоронили здесь умерших; в те времена как раз входила в дело первая медь."
+   }
+  },
+  {
+   "year": 1898,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "boletim",
+    "sipa"
+   ],
+   "text": {
+    "en": "In June António dos Santos Rocha of Figueira da Foz dug here with his archaeological society. He found potsherds, flint blades and bone pins, and saw that it was a graveyard.",
+    "pt": "Em junho António dos Santos Rocha, da Figueira da Foz, escavou aqui com a sua sociedade arqueológica. Achou cacos, lâminas de sílex e alfinetes de osso, e viu que era uma necrópole.",
+    "ru": "В июне здесь копал Антониу душ Сантуш Роша из Фигейры-да-Фош со своим археологическим обществом. Он нашёл черепки, кремнёвые пластины и костяные булавки и понял, что это кладбище."
+   }
+  },
+  {
+   "year": 1899,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Bernardino Machado, then professor of anthropology at Coimbra, took human bones out of the cave.",
+    "pt": "Bernardino Machado, então professor de Antropologia em Coimbra, recolheu ossos humanos na gruta.",
+    "ru": "Бернардину Машаду, тогда профессор антропологии в Коимбре, собрал в пещере человеческие кости."
+   }
+  },
+  {
+   "year": 1900,
+   "until": 1901,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "alarcao"
+   ],
+   "text": {
+    "en": "António Mesquita de Figueiredo dug for two seasons. He found an untouched grave, a whole round bowl and six lower jaws.",
+    "pt": "António Mesquita de Figueiredo escavou durante duas épocas. Achou uma sepultura intacta, uma taça redonda inteira e seis maxilares inferiores.",
+    "ru": "Антониу Мешкита де Фигейреду копал два сезона. Он нашёл нетронутую могилу, целую круглую чашу и шесть нижних челюстей."
+   }
+  },
+  {
+   "year": 1985,
+   "until": 1987,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Raquel Vilaça led three seasons of digging and confirmed that the cave was a burial place. An iron grille was then put across the mouth.",
+    "pt": "Raquel Vilaça dirigiu três campanhas e confirmou que a gruta serviu de necrópole. Pôs-se então uma grade de ferro à entrada.",
+    "ru": "Ракел Виласа вела раскопки три сезона и подтвердила, что в пещере хоронили. Тогда же вход закрыли железной решёткой."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The case for protecting the cave, opened in 1988, lapsed under a new law. The state's sheet quotes an order to protect it, but the order never took effect.",
+    "pt": "O processo de classificação da gruta, aberto em 1988, caducou com uma nova lei. A ficha do Estado cita um despacho que a mandava classificar, mas não chegou a ter efeito.",
+    "ru": "Дело об охране пещеры, начатое в 1988 году, закрылось по новому закону. Государственная опись приводит распоряжение взять её под охрану, но в силу оно не вступило."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1996,
+   "about": true,
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "Município de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "It is given as municipal property; since when is not said",
+    "pt": "Dada como propriedade municipal; não se diz desde quando",
+    "ru": "Числится муниципальной собственностью; с какого года, не сказано"
+   },
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "scholar",
+  "src": [
+   "sipa"
+  ],
+  "text": {
+   "en": "The mouth is beside blocks of flats of the Costa do Sol estate. The grille had been broken when the state's sheet was last written, in 2007. It is not arranged for visitors. Some of the finds are in the museum of Figueira da Foz.",
+   "pt": "A entrada fica junto aos prédios da Urbanização Costa do Sol. A grade estava vandalizada quando a ficha do Estado foi revista, em 2007. Não está preparada para visitas. Parte do achado está no museu da Figueira da Foz.",
+   "ru": "Вход находится рядом с домами квартала Кошта-ду-Сол. Когда в 2007 году обновляли государственную опись, решётка была сломана. Для посетителей пещера не устроена. Часть находок хранится в музее Фигейры-да-Фош."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "ferro",
+    "alarcao"
+   ],
+   "text": {
+    "en": "In 1979 the archaeologist Jorge de Alarcão wrote that the cave was the nearest sign of people before the Romans, and that on the hill of the town nothing had been proved. Since then an arrowhead of the Copper Age and a small deposit of the Iron Age have been reported from the hill.",
+    "pt": "Em 1979 o arqueólogo Jorge de Alarcão escreveu que a gruta era o sinal mais próximo de gente anterior aos romanos, e que no monte da cidade nada estava provado. Desde então o monte deu uma ponta de seta do Calcolítico e um depósito da Idade do Ferro.",
+    "ru": "В 1979 году археолог Жорже де Аларкан писал, что пещера и есть ближайший след людей доримского времени, а на городском холме ничего не доказано. С тех пор с холма стали известны наконечник стрелы медного века и небольшой слой железного."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "boletim"
+   ],
+   "text": {
+    "en": "António Mesquita de Figueiredo gave the museum of Figueira da Foz a skull, other bones and a clay pot from this cave. In the same gift were potsherds from the cloister of the cathedral of Lisbon.",
+    "pt": "António Mesquita de Figueiredo ofereceu ao museu da Figueira da Foz um crânio, outros ossos e um vaso de barro desta gruta. Na mesma oferta iam cacos do claustro da Sé de Lisboa.",
+    "ru": "Антониу Мешкита де Фигейреду подарил музею Фигейры-да-Фош череп, другие кости и глиняный сосуд из этой пещеры. В том же подарке были черепки из клуатра лиссабонского собора."
+   }
+  }
+ ],
+ "told": {
+  "en": "Long before there was a town, somebody chose a hole in the limestone west of the river for the dead. One goes in close under the roof and down a steep slope. There are two rooms, and between them only a narrow passage high up. In winter rain gathers in the farther room and makes a small lake. The bones lay there with flint blades, bone pins and pots until 1898. Then Santos Rocha came from Figueira da Foz with his friends of the archaeological society. After him came a professor, Bernardino Machado, who later was twice president of the Republic. In 1900 Mesquita de Figueiredo found a grave that nobody had touched. On the hill of Coimbra itself, across the river, a single stone arrowhead is about as old.",
+  "pt": "Muito antes de haver cidade, alguém escolheu para os mortos um buraco no calcário, a poente do rio. Entra-se rente ao teto e desce-se uma rampa íngreme. Há duas salas e, entre elas, só uma passagem estreita, lá em cima. No inverno a chuva junta-se na sala do fundo e faz um pequeno lago. Os ossos ficaram ali, com lâminas de sílex, alfinetes de osso e vasos, até 1898. Veio então Santos Rocha, da Figueira da Foz, com os amigos da sociedade arqueológica. Depois veio um professor, Bernardino Machado, que mais tarde foi duas vezes presidente da República. Em 1900 Mesquita de Figueiredo achou uma sepultura em que ninguém tocara. No monte de Coimbra, do outro lado do rio, só uma ponta de seta de pedra tem idade parecida.",
+  "ru": "Задолго до города кто-то выбрал для умерших дыру в известняке к западу от реки. Входят под самым сводом и спускаются по крутому склону. Внутри два зала, и соединяет их только узкий ход под потолком. Зимой в дальнем зале собирается дождевая вода и получается озерцо. Кости с кремнёвыми пластинами, костяными булавками и горшками лежали там до 1898 года. Тогда из Фигейры-да-Фош приехал Сантуш Роша с друзьями из археологического общества. После него пришёл профессор Бернардину Машаду, позже он дважды был президентом республики. В 1900 году Мешкита де Фигейреду нашёл могилу, которой никто не касался. На самом холме Коимбры, за рекой, почти так же стар лишь один каменный наконечник стрелы."
+ },
+ "looks": [
+  {
+   "from": -3000,
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": "A long karst corridor 5 to 6 m wide; mouth facing south-south-west, near the cave's roof; steep earth slope down, then level; two halls parted by fill, joined by a small gallery under the ceiling; the far hall clayey, with a hollow that holds water in winter. Eastern slope of the valley of the Póvoa stream."
+  }
+ ],
+ "open": [
+  "How old exactly: the sheet says end of the Neolithic or beginning of the Copper Age, that is about 3500 to 2500 BC; no radiocarbon date is known to us, and our 3000 BC is only the middle. The council's book of 2009 says six thousand years.",
+  "How many people lay there, and what they ate: Umbelino, Pérez-Pérez and Cunha studied their diet (3rd Congress of Peninsular Archaeology, 2000), which we could not find to read.",
+  "The digs of 1985-1987 are published by R. Vilaça and J. P. Cunha Ribeiro (Porto, 1988); we know them only through the sheet.",
+  "Where the bones and pots are now, apart from those given to the museum of Figueira da Foz.",
+  "The bulletin of 1904 adds a tube of polished bone from the dig of 1898 and says that no engraved slate plaques, common in graves farther south, came to light here. The full report is in the review Portugália, part II, p. 338, not read.",
+  "The name Cova da Moura, the Moorish woman's den, is only in the title of the state's sheet; no legend to go with it was found."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Gruta dos Alqueves, IPA.00002652",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2652",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-4a5621/original.html"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "As Origens de Coimbra (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1979,
+   "page": "pp. 25-27",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171838/https://acercadecoimbra.blogs.sapo.pt/coimbra-origens-2-52622",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-origens-2-52622.html"
+  },
+  {
+   "id": "boletim",
+   "author": "Sociedade Archeologica Santos Rocha",
+   "title": "Boletim da Sociedade Archeologica Santos Rocha, vol. I (reports on 1898-1904)",
+   "year": 1904,
+   "url": "https://archive.org/details/boletimdasocieda01soci",
+   "read": "pages",
+   "file": "library/santos-rocha-boletim-1904/original.txt"
+  },
+  {
+   "id": "cmc",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património edificado com interesse cultural: concelho de Coimbra",
+   "year": 2009,
+   "page": "the page on the parish of Santa Clara",
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html"
+  },
+  {
+   "id": "ferro",
+   "author": "Sara Almeida, Raquel Vilaça, Ana Maria Silva, Cleia Detry, Sónia Filipe",
+   "title": "Vestígios da ocupação do Ferro Antigo de Coimbra e o mito fundacional do local, Conimbriga 60",
+   "year": 2021,
+   "page": "p. 70",
+   "url": "https://doi.org/10.14195/1647-8657_60_2",
+   "read": "pages",
+   "file": "library/found/castle-after/dl/con/almeida-2021-vestigios-da-ocupacao-do-ferro-antigo-de-coimbra-e-o-mito-con9396.pdf"
+  }
+ ]
+}

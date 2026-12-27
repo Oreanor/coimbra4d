@@ -1,0 +1,537 @@
+{
+ "id": "sao-tiago",
+ "kind": "church",
+ "name": {
+  "en": "Church of Santiago",
+  "pt": "Igreja de Santiago",
+  "ru": "Церковь Сантьягу"
+ },
+ "also": [
+  "Igreja de São Tiago",
+  "Igreja de Sant'Iago",
+  "Colegiada de Santiago",
+  "São Cucufate (igreja anterior, segundo Alarcão)"
+ ],
+ "at": [
+  -8.429248,
+  40.209496
+ ],
+ "atSure": "sure",
+ "of": [
+  "sao-cucufate"
+ ],
+ "stands": "altered",
+ "from": 1094,
+ "short": {
+  "en": "The merchants' church on the square of the lower town, hallowed in 1206. For three and a half centuries it carried a second church on its roof. Its front was put together again between 1908 and 1935.",
+  "pt": "A igreja dos mercadores, na praça da Baixa, sagrada em 1206. Durante três séculos e meio teve outra igreja em cima do telhado. A frontaria foi recomposta entre 1908 e 1935.",
+  "ru": "Церковь торговцев на площади нижнего города, освящённая в 1206 году. Три с половиной века она держала на крыше вторую церковь. Её фасад собрали заново в 1908–1935 годах."
+ },
+ "life": [
+  {
+   "year": 1064,
+   "what": "founded",
+   "sure": "legend",
+   "src": [
+    "botelho",
+    "castro"
+   ],
+   "text": {
+    "en": "Legend: King Ferdinand prayed to Saint James before taking Coimbra, and the town fell on the saint's own day. He built this church in thanks. Another church had stood here before; Jorge de Alarcão thinks it was that of Saint Cucuphas.",
+    "pt": "Lenda: o rei Fernando rezou a Santiago antes de tomar Coimbra, e a cidade caiu no dia do santo. Em agradecimento fez esta igreja. Já antes havia aqui outra; Jorge de Alarcão pensa que era a de São Cucufate.",
+    "ru": "Легенда: перед взятием Коимбры король Фердинанд молился святому Иакову, и город пал в день этого святого. В благодарность король построил церковь. Здесь и раньше была церковь; Жорже де Аларкан думает, что святого Кукуфата."
+   }
+  },
+  {
+   "year": 1094,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "text": {
+    "en": "The first paper that names canons of Santiago of Coimbra. Their church belonged to the cathedral of Compostela, far in the north, which had long owned land outside the walls here.",
+    "pt": "O primeiro documento que nomeia cónegos de Santiago de Coimbra. A igreja pertencia à sé de Compostela, muito a norte, que tinha há muito bens neste arrabalde.",
+    "ru": "Первый документ, где названы каноники Сантьягу в Коимбре. Их церковь принадлежала собору Компостелы, далеко на севере, который издавна владел землёй в здешнем предместье."
+   }
+  },
+  {
+   "year": 1131,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "text": {
+    "en": "Its prior, Honório, was one of the men who founded the monastery of Santa Cruz.",
+    "pt": "O seu prior, D. Honório, foi um dos fundadores do mosteiro de Santa Cruz.",
+    "ru": "Её приор Онориу был среди основателей монастыря Санта-Круш."
+   }
+  },
+  {
+   "year": 1183,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "botelho",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The archbishop of Compostela gave up his rights in the church to the bishop of Coimbra, before King Afonso Henriques.",
+    "pt": "O arcebispo de Compostela desistiu dos seus direitos sobre a igreja a favor do bispo de Coimbra, na presença de D. Afonso Henriques.",
+    "ru": "Архиепископ Компостелы в присутствии короля Афонсу Энрикеша уступил права на церковь епископу Коимбры."
+   }
+  },
+  {
+   "year": 1206,
+   "what": "rebuilt",
+   "patron": "D. Daniela (sagração)",
+   "sure": "document",
+   "src": [
+    "botelho",
+    "castro",
+    "sipa"
+   ],
+   "text": {
+    "en": "Bishop Pedro Soares hallowed the new church on 28 August. The church's own calendar of saints' days said that a noblewoman, Dona Daniela, had borne the cost. Work on the front may have gone on for some years.",
+    "pt": "O bispo D. Pedro Soares sagrou a igreja nova a 28 de agosto. O martirológio da casa dizia que foi à custa de uma senhora nobre, D. Daniela. As obras da frontaria podem ter durado mais alguns anos.",
+    "ru": "28 августа епископ Педру Суариш освятил новую церковь. В церковном месяцеслове было записано, что расходы взяла на себя знатная дама дона Даниэла. Фасад, возможно, достраивали ещё несколько лет."
+   }
+  },
+  {
+   "year": 1320,
+   "until": 1321,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "text": {
+    "en": "The king taxed every church for a crusade. Santiago was rated at 650 pounds, the highest of any parish in Coimbra.",
+    "pt": "O rei lançou um imposto sobre todas as igrejas para uma cruzada. Santiago foi avaliada em 650 libras, o valor mais alto das paróquias de Coimbra.",
+    "ru": "Король обложил все церкви налогом на крестовый поход. Сантьягу оценили в 650 ливров, больше всех приходов Коимбры."
+   }
+  },
+  {
+   "year": 1449,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "castro",
+    "figueiredo",
+    "botelho"
+   ],
+   "text": {
+    "en": "Tradition sets the oath of two friends here. Prince Pedro, duke of Coimbra, and Álvaro Vaz de Almada, count of Avranches, took communion and swore that neither would outlive the other. Both were killed at Alfarrobeira on 20 May.",
+    "pt": "A tradição põe aqui o juramento de dois amigos. O infante D. Pedro, duque de Coimbra, e Álvaro Vaz de Almada, conde de Avranches, comungaram e juraram não sobreviver um ao outro. Morreram ambos em Alfarrobeira, a 20 de maio.",
+    "ru": "По преданию, здесь дали клятву двое друзей. Инфант Педру, герцог Коимбрский, и Алвару Ваш де Алмада, граф Авранша, причастились и поклялись не пережить друг друга. Оба погибли при Алфарробейре 20 мая."
+   }
+  },
+  {
+   "year": 1514,
+   "what": "added",
+   "sure": "document",
+   "src": [
+    "castro",
+    "figueiredo"
+   ],
+   "patron": "Pedro d'Alpoim",
+   "text": {
+    "en": "Pedro d'Alpoim laid the bones of his forefather, Afonso Domingues of Aveiro, in a tomb in the chapel of Saint Ildephonsus. That man had founded the chapel. Over its arch stood the Alpoim arms, with a motto in French.",
+    "pt": "Pedro d'Alpoim pôs os ossos do seu antepassado Afonso Domingues, de Aveiro, num túmulo da capela de Santo Ildefonso, que este tinha instituído. Por cima do arco ficavam as armas dos Alpoins, com uma divisa em francês.",
+    "ru": "Педру д'Алпоин положил кости своего предка Афонсу Домингеша из Авейру в гробницу капеллы святого Ильдефонса, которую тот основал. Над аркой был герб рода Алпоин с девизом по-французски."
+   }
+  },
+  {
+   "year": 1538,
+   "what": "added",
+   "patron": "Ourives de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "figueiredo",
+    "castro",
+    "sipa"
+   ],
+   "text": {
+    "en": "The goldsmiths and silversmiths of the town set up a chapel of their patron, Saint Eligius, with the right to be buried in it.",
+    "pt": "Os ourives do ouro e da prata da cidade instituíram a capela do seu patrono, Santo Elói, com direito a sepultura.",
+    "ru": "Городские золотых и серебряных дел мастера устроили капеллу своего покровителя, святого Элигия, с правом быть в ней похороненными."
+   }
+  },
+  {
+   "year": 1546,
+   "until": 1549,
+   "what": "added",
+   "patron": "Misericórdia de Coimbra",
+   "master": "Diogo de Castilho assina o contrato; João de Ruão, retábulos",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "botelho",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The brotherhood of the Misericórdia signed a contract with the priests and built its own church over the south aisle. The round window of the front was broken open and became a balcony door.",
+    "pt": "A Misericórdia assinou contrato com os padres e construiu a sua própria igreja por cima da nave sul. O óculo da fachada foi rasgado e passou a porta de sacada.",
+    "ru": "Братство Мизерикордии заключило договор со священниками и построило над южным нефом собственную церковь. Круглое окно фасада пробили шире и превратили в балконную дверь."
+   }
+  },
+  {
+   "year": 1718,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The round columns were cased in square ones of soft Ançã stone and the ceilings plastered. One book gives 1718, another 1758.",
+    "pt": "As colunas redondas foram forradas de pedra de Ançã e ficaram quadradas; os tetos levaram estuque. Um livro diz 1718, outro 1758.",
+    "ru": "Круглые колонны обложили мягким камнем из Ансана и сделали квадратными, потолки оштукатурили. Одна книга называет 1718 год, другая 1758-й."
+   }
+  },
+  {
+   "year": 1845,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "botelho"
+   ],
+   "text": {
+    "en": "The parish was abolished and joined to São Bartolomeu, at the other end of the square. The church was left to a brotherhood of Our Lady of the Conception.",
+    "pt": "A paróquia foi extinta e unida à de São Bartolomeu, na outra ponta da praça. A igreja ficou à Irmandade de Nossa Senhora da Conceição.",
+    "ru": "Приход упразднили и присоединили к Сан-Бартоломеу на другом конце площади. Церковь оставили братству Богоматери Непорочного Зачатия."
+   }
+  },
+  {
+   "year": 1861,
+   "what": "pulled-down",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "botelho",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The street behind was widened, and the east end was cut off at a slant: much of the chancel and of the south apse went. An older half-round chancel came to light, with carved columns and, says Figueiredo, statues of the evangelists. It was filled in again.",
+    "pt": "Alargou-se a rua de trás e a cabeceira foi cortada em viés: perdeu-se boa parte da capela-mor e do absidíolo sul. Apareceu a antiga capela-mor em meia-lua, com colunas lavradas e, diz Figueiredo, estátuas dos evangelistas. Foi logo entulhada.",
+    "ru": "Улицу позади расширили и срезали восточный конец церкви наискось: пропала большая часть алтаря и южной апсиды. Открылся старый полукруглый алтарь с резными колоннами и, по словам Фигейреду, статуями евангелистов. Его снова засыпали."
+   }
+  },
+  {
+   "year": 1908,
+   "until": 1911,
+   "what": "restored",
+   "master": "Silva Pinto",
+   "sure": "document",
+   "src": [
+    "botelho",
+    "sipa"
+   ],
+   "text": {
+    "en": "The upper church was taken down to free the old one. The side windows, the round window and the gable were made anew, wide steps were built, and a gothic chapel was moved from the south aisle to the north. Then the money ran out, and Santiago stood without a roof for some twenty years.",
+    "pt": "Desmontou-se a igreja de cima para libertar a antiga. Refizeram-se as frestas, o óculo e a empena, fez-se a larga escadaria e mudou-se uma capela gótica da nave sul para a do norte. Depois acabou-se o dinheiro, e Santiago ficou uns vinte anos sem telhado.",
+    "ru": "Верхнюю церковь разобрали, чтобы освободить старую. Заново сделали боковые окна, круглое окно и фронтон, построили широкую лестницу, а готическую капеллу перенесли из южного нефа в северный. Потом кончились деньги, и лет двадцать Сантьягу простояла без крыши."
+   }
+  },
+  {
+   "year": 1929,
+   "until": 1935,
+   "what": "restored",
+   "patron": "DGEMN",
+   "master": "Baltazar de Castro",
+   "sure": "document",
+   "src": [
+    "botelho",
+    "sipa"
+   ],
+   "text": {
+    "en": "The state's monuments office gave it a timber roof and worked on the front again. In 1930, while it still stood empty, a Protestant pastor asked to have it for his services. On 8 December 1935 it opened again as a Catholic church.",
+    "pt": "Os Monumentos Nacionais deram-lhe telhado de madeira e voltaram a trabalhar na fachada. Em 1930, ainda vazia, um pastor evangélico pediu-a para o seu culto. A 8 de dezembro de 1935 reabriu como igreja católica.",
+    "ru": "Государственная служба памятников сделала деревянную кровлю и снова занялась фасадом. В 1930 году, пока церковь пустовала, её просил для своих служб протестантский пастор. 8 декабря 1935 года она вновь открылась как католическая."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1094,
+   "to": 1183,
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "who": {
+    "en": "The church of Santiago de Compostela",
+    "pt": "A igreja de Santiago de Compostela",
+    "ru": "Церковь Сантьяго-де-Компостела"
+   },
+   "how": {
+    "en": "Compostela had held lands outside the walls of Coimbra since the 9th century.",
+    "pt": "Compostela tinha bens no arrabalde de Coimbra desde o século IX.",
+    "ru": "Компостела владела землями в предместье Коимбры с IX века."
+   }
+  },
+  {
+   "from": 1183,
+   "to": 1845,
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "who": {
+    "en": "The bishopric of Coimbra: a parish with its own college of canons",
+    "pt": "O bispado de Coimbra: paróquia com a sua colegiada",
+    "ru": "Епархия Коимбры: приход с собственной коллегией каноников"
+   },
+   "how": {
+    "en": "By agreement with the archbishop of Compostela.",
+    "pt": "Por composição com o arcebispo de Compostela.",
+    "ru": "По соглашению с архиепископом Компостелы."
+   }
+  },
+  {
+   "from": 1845,
+   "to": 1908,
+   "sure": "scholar",
+   "src": [
+    "botelho"
+   ],
+   "who": {
+    "en": "Brotherhood of Our Lady of the Conception",
+    "pt": "Irmandade de Nossa Senhora da Conceição",
+    "ru": "Братство Богоматери Непорочного Зачатия"
+   }
+  },
+  {
+   "from": 1910,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Portuguese state, lent to the parish of São Bartolomeu",
+    "pt": "O Estado português, cedida à paróquia de São Bartolomeu",
+    "ru": "Португальское государство, в пользовании прихода Сан-Бартоломеу"
+   },
+   "how": {
+    "en": "National monument since June 1910. The parish has had it on loan since 1934.",
+    "pt": "Monumento nacional desde junho de 1910. Está cedida à paróquia, a título precário, desde 1934.",
+    "ru": "Национальный памятник с июня 1910 года. Приход получил её во временное пользование в 1934 году."
+   }
+  }
+ ],
+ "best": {
+  "from": 1528,
+  "to": 1640,
+  "sure": "scholar",
+  "src": [
+   "tombo2",
+   "tombo",
+   "botelho"
+  ],
+  "text": {
+   "en": "Around 1600 this was the most peopled parish of the town and perhaps the richest. The market stood at its door. Eight brotherhoods met in it, nobles in one and goldsmiths in another, and each kept a chest of wax for its candles. The list of its goods counts an organ, seven chalices, and cloths of silk and damask, some from India. It also names two pails for holy water, one of brass and one of clay.",
+   "pt": "Por volta de 1600 era a paróquia mais povoada da cidade e talvez a mais rica. O mercado ficava-lhe à porta. Juntavam-se nela oito confrarias, uma de nobres, outra de ourives, cada qual com a sua arca de cera para as velas. O inventário conta um órgão, sete cálices e panos de seda e damasco, alguns da Índia. Conta também duas caldeirinhas de água benta, uma de latão e outra de barro.",
+   "ru": "Около 1600 года это был самый людный приход города и, может быть, самый богатый. Рынок стоял у самых дверей. Здесь собирались восемь братств, в одном дворяне, в другом ювелиры, и у каждого был сундук с воском для свечей. Опись называет орган, семь потиров и ткани из шёлка и дамаста, иные из Индии. Названы в ней и два ведёрка для святой воды, одно латунное, другое глиняное."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "sipa"
+  ],
+  "text": {
+   "en": "A working church of the parish of São Bartolomeu and a national monument. One goes in from the square, up the steps, when it is open.",
+   "pt": "Igreja em uso, da paróquia de São Bartolomeu, e monumento nacional. Entra-se pela praça, subindo a escadaria, quando está aberta.",
+   "ru": "Действующая церковь прихода Сан-Бартоломеу и национальный памятник. Вход с площади, по лестнице, когда открыто."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The founder of one side chapel, that of Saint Ildephonsus, left an odd duty with it: an ox was to be shared out in the cloister among the poor of the parish.",
+    "pt": "O instituidor de uma das capelas, a de Santo Ildefonso, deixou-lhe uma obrigação curiosa: repartir no claustro um boi pelos pobres da freguesia.",
+    "ru": "Основатель одной из капелл, святого Ильдефонса, завещал ей странную обязанность: раздавать в клуатре быка бедным прихода."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "A chronicler tells that when the prince and the count asked the priest Álvaro Afonso for communion on their oath, he told them it was close to killing oneself. He could not talk them out of it.",
+    "pt": "Conta-se que, quando o infante e o conde pediram ao padre Álvaro Afonso que lhes desse a comunhão sobre o juramento, ele disse-lhes que aquilo era quase matar-se. Não os convenceu.",
+    "ru": "Рассказывают: когда инфант и граф попросили священника Алвару Афонсу причастить их на эту клятву, он сказал, что это почти самоубийство. Отговорить их он не смог."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "castro",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "In 1861 workmen opened a grave behind the altar of the Conception. Its lid bore a tall cross and not one letter. With the bones lay bits of white glass, a rusty buckle and a silver vintém of King Manuel. Nobody ever learned who it was.",
+    "pt": "Em 1861 os operários abriram uma sepultura junto ao altar da Conceição. Na tampa havia uma grande cruz e nem uma letra. Com os ossos estavam pedacinhos de vidro branco, uma fivela ferrugenta e um vintém de prata de D. Manuel. Nunca se soube de quem era.",
+    "ru": "В 1861 году рабочие вскрыли могилу у алтаря Непорочного Зачатия. На плите был большой крест и ни одной буквы. Рядом с костями лежали осколки белого стекла, ржавая пряжка и серебряный винтен короля Мануэла. Кто там лежал, так и не узнали."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "mariano"
+   ],
+   "text": {
+    "en": "For three centuries the Misericórdia had its own church on the roof of this one. In Rome, says a friar's book of 1712, someone asked an Italian what he had seen in Coimbra. Among other things, he answered, a church on top of a church.",
+    "pt": "Durante três séculos a Misericórdia teve a sua própria igreja por cima desta. Conta um frade, num livro de 1712, que em Roma perguntaram a um italiano o que vira em Coimbra. Entre outras coisas, respondeu, uma igreja em cima de outra igreja.",
+    "ru": "Три века у братства Мизерикордия была своя церковь на крыше этой. В книге 1712 года монах пишет: в Риме одного итальянца спросили, что он видел в Коимбре. Среди прочего, ответил тот, церковь на церкви."
+   }
+  }
+ ],
+ "told": {
+  "en": "Look at the columns of the doors: spirals, leaves, beasts. They were cut about 1200, when this was the merchants' end of town. The church belonged first to Compostela, then to the bishop, and was hallowed in August 1206. In 1449, people say, two friends knelt here and swore to die together. They did, in battle, soon after. A century on, the brotherhood of mercy wanted a church in the heart of the town and could find no ground. So it built one on the roof. For three hundred and sixty years there were two churches here, one above the other. In 1861 the street behind was made wider and the altar end was cut away. In 1908 the upper church was taken off, and the lower one was left without a roof for twenty years. What you see is what was then put back: old doors, old columns, a new gable.",
+  "pt": "Olhe para as colunas das portas: espirais, folhas, bichos. Foram lavradas por volta de 1200, quando esta era a ponta dos mercadores. A igreja foi primeiro de Compostela, depois do bispo, e sagrou-se em agosto de 1206. Em 1449, diz-se, dois amigos ajoelharam aqui e juraram morrer juntos. Morreram, em batalha, pouco depois. Um século mais tarde a Misericórdia queria uma igreja no coração da cidade e não achava chão. Construiu-a em cima do telhado. Durante trezentos e sessenta anos houve aqui duas igrejas, uma sobre a outra. Em 1861 alargou-se a rua de trás e cortou-se a cabeceira. Em 1908 tirou-se a igreja de cima, e a de baixo ficou vinte anos sem telhado. O que se vê é o que então se refez: portas velhas, colunas velhas, empena nova.",
+  "ru": "Посмотрите на колонны дверей: спирали, листья, звери. Их вырезали около 1200 года, когда здесь жили торговцы. Церковь принадлежала сначала Компостеле, потом епископу, а освятили её в августе 1206 года. В 1449 году, как рассказывают, двое друзей на коленях поклялись здесь умереть вместе. Вскоре оба пали в битве. Ещё через сто лет братство милосердия искало место для церкви в самом сердце города и не нашло земли. Тогда оно построило её на крыше. Триста шестьдесят лет здесь стояли две церкви, одна на другой. В 1861 году расширяли улицу позади и срезали алтарный конец. В 1908 году верхнюю церковь сняли, а нижняя двадцать лет простояла без кровли. То, что вы видите, собрали тогда: старые двери, старые колонны, новый фронтон."
+ },
+ "looks": [
+  {
+   "from": 1206,
+   "to": 1546,
+   "sure": "scholar",
+   "src": [
+    "botelho",
+    "alarcao22"
+   ],
+   "text": "Romanesque church of yellowish limestone, three aisles, wooden roof on tall slender round columns, three apses at the east end (half round inside, many-sided outside). Deep west door of four carved arches on four pairs of decorated columns, a tall narrow window each side; south door with scallop shells and rosettes. Alarcão draws the west steps rising along the front to a landing, not straight up. The gothic side chapel (15th century) stood on the south side until 1908."
+  },
+  {
+   "from": 1546,
+   "to": 1908,
+   "sure": "document",
+   "src": [
+    "botelho",
+    "sipa"
+   ],
+   "text": "The west front is buried under two storeys of plastered rooms with ordinary windows and a small belfry; only the carved doorway shows. The main door of the upper church is on the street behind (Rua de Coruche, now Visconde da Luz). Columns inside boxed in square, ceilings of plaster."
+  },
+  {
+   "from": 1861,
+   "sure": "document",
+   "src": [
+    "botelho"
+   ],
+   "text": "The east end is cut off on a slant by Rua Visconde da Luz; only the north apse is whole."
+  },
+  {
+   "from": 1935,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "botelho"
+   ],
+   "text": "Bare stone gable with a cross, round window over the door, two tall side windows, wide straight stair to the square; roof of tiles on open timbers. The drawn volume is 21 by 26.7 m, 14 m high."
+  }
+ ],
+ "pictures": [
+  "portugal/c1911-1912-front-of-the-church-of-sao-tiago-portugal-639.jpg",
+  "makers/c1930-1967-novais-portal-principal-da-igreja-de-santiago-makers-185.jpg",
+  "commons/c1900-1932-sao-tiago-inside-before-restoration-commons-83.jpg",
+  "commons/c1932-1948-sao-tiago-after-restoration-commons-84.jpg",
+  "portugal/c1910-1950-marques-abreu-sao-tiago-under-repair-portugal-663.jpg",
+  "books/1869-1870-simoes-sao-tiago-doors-books-99.jpg"
+ ],
+ "open": [
+  "The hallowing: 1206 in the cathedral's book of anniversaries; 1204 in the church's own martyrology as Castro copied it (with Dona Daniela's name); 1166 in the state bulletin of 1942 (a mistaken reckoning of the era, according to Botelho and Lencart).",
+  "Whether the church of 957, Saint Cucuphas, stood exactly here is Alarcão's reading, not proven; Manuel Real thought of Saint Christina.",
+  "The casing of the columns: 1718 (SIPA) or 1758 (Figueiredo).",
+  "The inventory printed by N. C. Borges is dated 1697 in the title and 1607 in the text of the blog that quotes it. 1607 is likelier: a chapel founded in 1653 is not yet in it.",
+  "Restored window, gable, cross and stair are 20th-century work; Alarcão calls the restoration badly done. Botelho and Lencart give the windows and the steps to 1908-1911, the roof and the top of the front to 1929-1935; but a photograph catalogued as of 1911-1912 already shows the gable with its cross and no roof behind it.",
+  "Opening hours were not found; visitportugal.com asks for a bot check.",
+  "The thesis of I. Anjinho on the restoration (estudogeral.uc.pt, 10316/31091) sits behind a bot check.",
+  "The contract with the Misericórdia: 3 June 1546 (Borges) or 3 July 1546 (SIPA). The balcony door in place of the round window: 1547 (Figueiredo) or after 1589 (Anjinho's list of dates).",
+  "The end of the parish: joined to São Bartolomeu in the middle of the 1700s and abolished in 1845; the study gives both without explaining. The upper church went in 1908 (SIPA, Botelho), in 1906 by one list of dates."
+ ],
+ "sources": [
+  {
+   "id": "botelho",
+   "author": "Maria Leonor Botelho e Joana Lencart",
+   "title": "Coimbra (São Bartolomeu): Igreja de Santiago, Enciclopédia do Românico em Portugal",
+   "year": 2023,
+   "page": "775-786",
+   "url": "https://hdl.handle.net/10216/154911",
+   "read": "whole",
+   "file": "library/botelho-lencart-2023-santiago/botelho-2023-coimbra-sao-bartolomeu-igreja-de-santiago-enciclopedia-botelho-lencart-2023-santiago.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Igreja Paroquial de Santiago / Igreja de São Tiago (IPA.00001626)",
+   "url": "http://web.archive.org/web/20251007213932id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1626",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20251007213932id-http-www-monumentos-gov-pt-site-a-0b3578/original.html"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "19-25",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "castro",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia histórico do viajante em Coimbra",
+   "year": 1867,
+   "page": "72-76",
+   "url": "https://archive.org/details/gri_33125000191813",
+   "read": "pages",
+   "file": "library/castro-1867/original.txt"
+  },
+  {
+   "id": "alarcao22",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537",
+   "year": 2022,
+   "page": "137-139",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "tombo",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Igreja de Santiago 1 (segundo N. C. Borges, 1980)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171532/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-santiago-1-150671",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-santiago-1-150671.html"
+  },
+  {
+   "id": "tombo2",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Igreja de Santiago 2 (segundo N. C. Borges, 1980)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171532/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-santiago-2-150900",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-santiago-2-150900.html"
+  },
+  {
+   "id": "mariano",
+   "author": "Frei Agostinho de Santa Maria",
+   "title": "Santuario Mariano, e historia das imagens milagrosas de Nossa Senhora, tomo IV",
+   "year": 1712,
+   "page": "338-339",
+   "url": "https://archive.org/details/santuariomariano04sant",
+   "read": "pages",
+   "file": "library/santuario-mariano-4-1712/original.txt"
+  }
+ ]
+}

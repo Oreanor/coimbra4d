@@ -1,0 +1,154 @@
+{
+ "id": "casa-das-cruzes",
+ "kind": "other",
+ "name": {
+  "en": "House of the Crosses",
+  "pt": "Casa das Cruzes",
+  "ru": "Дом крестов"
+ },
+ "at": [
+  -8.427925,
+  40.207281
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1550,
+ "short": {
+  "en": "House of the 16th century, once the property of the Misericórdia, the brotherhood that cared for the poor. It stands in the tangle of stairs called Palácios Confusos. In 2025 the town opened 17 small flats in it for people in need.",
+  "pt": "Casa do século XVI, que foi da Irmandade da Misericórdia, a confraria que cuidava dos pobres. Fica no labirinto de escadas dos Palácios Confusos. Em 2025 a Câmara abriu nela 17 pequenas habitações para quem precisa.",
+  "ru": "Дом XVI века, принадлежавший Мизерикордии, братству помощи бедным. Он стоит в путанице лестниц под названием Палашьюш-Конфузуш. В 2025 году город открыл в нём 17 маленьких квартир для нуждающихся."
+ },
+ "life": [
+  {
+   "year": 1550,
+   "about": true,
+   "what": "built",
+   "sure": "press",
+   "src": [
+    "campeao"
+   ],
+   "text": {
+    "en": "The house is dated to the 16th century. The year is not known, and we have not seen the document or the study behind the date.",
+    "pt": "A casa é datada do século XVI. Não se sabe o ano, e não vimos o documento nem o estudo em que a data se apoia.",
+    "ru": "Дом датируют XVI веком. Год неизвестен, а документа или исследования, на котором держится дата, мы не видели."
+   }
+  },
+  {
+   "year": 2019,
+   "patron": "Câmara Municipal de Coimbra",
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "c19"
+   ],
+   "text": {
+    "en": "The town gave the rebuilding to a firm for 854,464 euros. The plan followed the old walls and floor levels, but the stairs were to be wholly new and a court was to be cut inside. The cistern in the northern yard was to be repaired outside and sealed within.",
+    "pt": "A Câmara adjudicou a reabilitação por 854.464 euros. O projeto seguiu as paredes e os níveis antigos, mas previa escadas inteiramente novas e um pátio aberto no interior. A cisterna do pátio norte seria recuperada por fora e selada por dentro.",
+    "ru": "Город заказал перестройку за 854 464 евро. Проект исходил из старых стен и уровней полов, но лестницы предполагались целиком новые, а внутри прорезали двор. Цистерну в северном дворе решили поправить снаружи и закупорить изнутри."
+   }
+  },
+  {
+   "year": 2025,
+   "patron": "Câmara Municipal de Coimbra",
+   "what": "restored",
+   "sure": "press",
+   "src": [
+    "campeao"
+   ],
+   "text": {
+    "en": "On 29 July the house was opened again after what a newspaper calls a deep reshaping: 17 flats, from one room to two bedrooms, for people without work who are being trained and for workers between jobs. It cost 959,228 euros in all.",
+    "pt": "A 29 de julho a casa reabriu, depois do que um jornal chama uma profunda reconfiguração: 17 fogos, de T0 a T2, para desempregados em formação e trabalhadores em transição. Custou ao todo 959.228 euros.",
+    "ru": "29 июля дом открыли снова после, как пишет газета, глубокой перепланировки: 17 квартир, от студии до двух спален, для безработных, которые учатся, и для тех, кто меняет работу. Всё обошлось в 959 228 евро."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "press",
+   "src": [
+    "campeao"
+   ],
+   "who": {
+    "en": "Brotherhood of the Misericórdia of Coimbra",
+    "pt": "Irmandade da Misericórdia de Coimbra",
+    "ru": "Братство Мизерикордии Коимбры"
+   },
+   "how": {
+    "en": "From when and until when is not found",
+    "pt": "Não se apurou desde quando nem até quando",
+    "ru": "С какого и по какое время, не выяснено"
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "c19"
+   ],
+   "who": {
+    "en": "Municipality of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Since when is not found; owner in 2019",
+    "pt": "Não se apurou desde quando; dona em 2019",
+    "ru": "С какого времени, не выяснено; владелец в 2019 году"
+   }
+  }
+ ],
+ "today": {
+  "year": 2025,
+  "sure": "press",
+  "src": [
+   "campeao"
+  ],
+  "text": {
+   "en": "Social housing of the municipality, with a common room and a laundry for those who live there. It is a dwelling house and is seen from outside.",
+   "pt": "Habitação social do município, com uma sala comunitária e uma lavandaria para os moradores. É casa habitada e vê-se de fora.",
+   "ru": "Социальное жильё города, с общей комнатой и прачечной для жильцов. Дом жилой, смотреть его можно снаружи."
+  }
+ },
+ "told": {
+  "en": "You are in the part of the old town called Palácios Confusos, the Confused Palaces, and the name fits. Stairs turn, streets end, and one house can have doors on three levels. The Casa das Cruzes is just such a house. You enter its lowest flat from one street, the next floor from another, and two more flats from a flight of steps in between. The house is said to be of the 16th century. It belonged to the Misericórdia, the brotherhood that looked after the poor and the sick. Why it is called the House of the Crosses we have not found out. By our own time it needed much repair. The town rebuilt it from within: new stairs, a new inner court, the old cistern sealed. In the summer of 2025 it was opened again, with seventeen small flats for people who are getting back on their feet. So the old house of a charity is a house of help once more.",
+  "pt": "Está na parte da Alta chamada Palácios Confusos, e o nome assenta-lhe bem. As escadas dão voltas, as ruas acabam, e uma casa pode ter portas em três níveis. A Casa das Cruzes é assim. Entra-se na habitação mais baixa por uma rua, no piso seguinte por outra, e em mais duas por um lanço de escadas entre elas. Diz-se que é do século XVI. Foi da Misericórdia, a irmandade que cuidava dos pobres e dos doentes. Porque se chama Casa das Cruzes, não conseguimos apurar. No nosso tempo precisava de grandes obras. A Câmara refez-lhe o interior: escadas novas, um pátio novo, a velha cisterna selada. No verão de 2025 reabriu, com dezassete pequenas habitações para quem está a refazer a vida. A velha casa de uma irmandade de caridade volta assim a ajudar.",
+  "ru": "Вы в той части верхнего города, что зовётся Палашьюш-Конфузуш, «запутанные дворцы», и имя ей подходит. Лестницы петляют, улицы обрываются, а у одного дома двери бывают на трёх уровнях. Каза-даш-Крузеш именно такая. В нижнюю квартиру входят с одной улицы, на следующий этаж с другой, а ещё в две квартиры с лестницы между ними. Говорят, что дом построен в XVI веке. Он принадлежал Мизерикордии, братству, которое заботилось о бедных и больных. Почему он зовётся Домом крестов, выяснить не удалось. К нашему времени он требовал большого ремонта. Город переделал его изнутри: новые лестницы, новый внутренний двор, старая цистерна закупорена. Летом 2025 года его снова открыли: семнадцать маленьких квартир для тех, кто встаёт на ноги. Так старый дом благотворительного братства опять помогает людям."
+ },
+ "looks": [
+  {
+   "from": 2019,
+   "sure": "document",
+   "src": [
+    "c19"
+   ],
+   "text": "House on a steep slope, five levels in the project (0 to 4), four storeys to the press: level 0 with a door on Rua das Esteirinhas 19; level 1 from Palácios Confusos, with an outer yard; part of level 2 from the steps joining Rua da Ilha to Palácios Confusos; level 4 smaller. Paved north yard with a cistern. So the lower side shows more floors than the upper one."
+  }
+ ],
+ "open": [
+  "Ana Paula Margarido (A morfologia urbana da «Alta» de Coimbra, Cadernos de Geografia 6, 1987, p. 59) prints a photograph of 1982 with the corner of the Casa das Cruzes and says it is «today destroyed». How this agrees with the 16th-century house rebuilt in 2019-2025 is not clear, so how much of the old house still stands is not certain.",
+  "Where the name comes from: from crosses on the house, or from the nearby Beco das Cruzes.",
+  "How and when the house passed from the Misericórdia to the municipality.",
+  "Pottery from before the Romans was picked up here (S. Oliveira Almeida and R. Vilaça, in our library, found/txt/p3u.txt); the report itself was not found.",
+  "The municipality’s old papers give the numbers 3-9 of Palácios Confusos; the map of today has 13, 13A and 13B.",
+  "Whether the first tenants moved in: the newspaper of 30 July 2025 expected them early in August."
+ ],
+ "sources": [
+  {
+   "id": "campeao",
+   "title": "Casa das Cruzes renasce como habitação social no coração da Alta de Coimbra (local newspaper)",
+   "author": "Campeão das Províncias",
+   "year": 2025,
+   "url": "https://www.campeaoprovincias.pt/2025/07/30/casa-das-cruzes-renasce-como-habitacao-social-no-coracao-da-alta-de-coimbra/",
+   "read": "whole",
+   "file": "library/web/campeaoprovincias-pt-2025-07-30-casa-das-cruzes-renasce-como-habitacao-4abe8d/text.txt"
+  },
+  {
+   "id": "c19",
+   "title": "CM Coimbra adjudica reabilitação da Casa das Cruzes que vai ser casa de autonomização",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2019,
+   "url": "https://www.coimbra.pt/2019/07/cm-coimbra-adjudica-reabilitacao-da-casa-das-cruzes-que-vai-ser-casa-de-autonomizacao/",
+   "read": "pages",
+   "file": "library/web/coimbra-pt-2019-07-cm-coimbra-adjudica-reabilitacao-da-casa-das-cruzes-35e5d1/text.txt"
+  }
+ ]
+}

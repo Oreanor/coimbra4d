@@ -1,0 +1,582 @@
+{
+ "id": "torre-de-anto",
+ "kind": "tower",
+ "name": {
+  "en": "Tower of Anto",
+  "pt": "Torre de Anto",
+  "ru": "Башня Анту"
+ },
+ "also": [
+  "Torre do Prior do Ameal",
+  "Torre do Ameal",
+  "Casa do Artesanato",
+  "Núcleo da Guitarra e do Fado de Coimbra"
+ ],
+ "at": [
+  -8.428349,
+  40.209864
+ ],
+ "atSure": "sure",
+ "of": [
+  "anto",
+  "anto-old"
+ ],
+ "stands": "altered",
+ "from": 350,
+ "short": {
+  "en": "A tower of the town wall, perhaps first raised by the Romans, that was made into a house around 1500. The poet António Nobre slept in it for a few days in 1890 and called himself and the tower Anto. The name stayed. Now it is a museum of Coimbra's guitar and song.",
+  "pt": "Uma torre da muralha, talvez erguida primeiro pelos romanos, que se fez casa por volta de 1500. O poeta António Nobre dormiu nela uns dias em 1890 e chamou Anto a si e à torre. O nome ficou. Hoje é o museu da guitarra e do fado de Coimbra.",
+  "ru": "Башня городской стены, которую начали, возможно, ещё римляне. Около 1500 года её превратили в дом. В 1890 году поэт Антониу Нобре провёл в ней несколько дней и назвал и себя, и башню «Анту». Имя осталось. Теперь это музей коимбрской гитары и песни."
+ },
+ "life": [
+  {
+   "year": 350,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "temudo",
+    "temudo23"
+   ],
+   "text": {
+    "en": "The archaeologists who dug here before the museum was built think that the foot of the tower is of the 4th century. Roman blocks were set in it, two of them from a cornice, and in the soil that went with them lay a coin struck between 355 and 361.",
+    "pt": "Os arqueólogos que escavaram aqui antes das obras do museu pensam que o pé da torre é do século IV. Há nele blocos romanos, dois deles de uma cornija, e na terra que os acompanhava estava uma moeda cunhada entre 355 e 361.",
+    "ru": "Археологи, копавшие здесь перед устройством музея, считают, что подножие башни сложено в IV веке. В нём лежат римские блоки, два из них от карниза, а в земле при них нашлась монета, отчеканенная между 355 и 361 годом."
+   }
+  },
+  {
+   "year": 1064,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "temudo",
+    "sheet"
+   ],
+   "text": {
+    "en": "When Fernando the Great took Coimbra after a siege of six months, the tower, as the council's historians read the accounts, was already standing in the wall.",
+    "pt": "Quando Fernando Magno tomou Coimbra, ao fim de um cerco de seis meses, a torre, segundo leem os historiadores da Câmara, já estava de pé na muralha.",
+    "ru": "Когда Фернанду Великий после полугодовой осады взял Коимбру, башня, как читают летописи городские историки, уже стояла в стене."
+   }
+  },
+  {
+   "year": 1200,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "temudo"
+   ],
+   "text": {
+    "en": "The upper part, with its arrow slits and the traces of battlements, is laid like Coimbra's churches of the 12th and 13th centuries. On some stones are masons' marks that are also found in the old cathedral.",
+    "pt": "A parte de cima, com as seteiras e o sinal das ameias, é assente como as igrejas de Coimbra dos séculos XII e XIII. Em algumas pedras há siglas de pedreiro que também se veem na Sé Velha.",
+    "ru": "Верхняя часть с бойницами и следами зубцов сложена так же, как коимбрские церкви XII–XIII веков. На некоторых камнях есть знаки каменщиков, какие видны и на старом соборе."
+   }
+  },
+  {
+   "year": 1470,
+   "until": 1514,
+   "about": true,
+   "what": "changed",
+   "patron": "Martim Domingues, prior de Ameal",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "trindade"
+   ],
+   "text": {
+    "en": "In the second half of the 15th century Martim Domingues, prior of Ameal, took a lease of the tower and lived in it; a deed of 1514 still names him here. For centuries it was called the Prior of Ameal's tower.",
+    "pt": "Na segunda metade do século XV, Martim Domingues, prior do Ameal, tomou a torre de aforamento e foi viver nela; uma escritura de 1514 ainda o nomeia aqui. Durante séculos chamou-se Torre do Prior do Ameal.",
+    "ru": "Во второй половине XV века башню взял в аренду и поселился в ней Мартин Домингеш, приор Амеала; договор 1514 года ещё называет его здесь. Много веков она звалась башней приора Амеала."
+   }
+  },
+  {
+   "year": 1500,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "sheet",
+    "trindade",
+    "temudo"
+   ],
+   "text": {
+    "en": "The arrow slits of the three lower floors were cut into broad pointed windows, a floor was added above the old battlements and a fireplace put in. The council's sheet dates this to King Manuel's time; the archaeologists put the windows in the 15th century.",
+    "pt": "As seteiras dos três pisos de baixo foram alargadas em janelas de arco quebrado, acrescentou-se um andar acima das ameias e fez-se uma lareira. A ficha da Câmara data isto do tempo de D. Manuel; os arqueólogos põem as janelas no século XV.",
+    "ru": "Бойницы трёх нижних этажей расширили в стрельчатые окна, над старыми зубцами надстроили этаж, сделали камин. Городская опись относит это ко времени короля Мануэла, археологи же датируют окна XV веком."
+   }
+  },
+  {
+   "year": 1515,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "The council gave the church of Santiago the rents of this tower and of its neighbour, Sub-Ripas, to pay for a piece of church land used for the steps down to the square.",
+    "pt": "A Câmara cedeu à igreja de Santiago as rendas desta torre e da vizinha, Sub-Ripas, em troca de um terreno da igreja ocupado pela escadaria que desce à Praça.",
+    "ru": "Город отдал церкви Сантьягу плату за эту башню и за соседнюю, Суб-Рипаш: взамен клочка церковной земли, занятого лестницей к площади."
+   }
+  },
+  {
+   "year": 1593,
+   "about": true,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "sipa"
+   ],
+   "text": {
+    "en": "The wall between the tower and the Porta Nova went under the new college of Santo Agostinho, today the Colégio Novo; much of its stone was used again.",
+    "pt": "O lanço da muralha entre a torre e a Porta Nova ficou debaixo do novo colégio de Santo Agostinho, hoje Colégio Novo; muita da sua pedra foi reaproveitada.",
+    "ru": "Стену между башней и Новыми воротами заняла новая коллегия Санту-Агоштинью, нынешний Колежиу-Нову. Много её камня пошло на стройку."
+   }
+  },
+  {
+   "year": 1886,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "The tax books describe it as houses with a passage in the street of Sub-Ripas and value it at 600 thousand réis.",
+    "pt": "Os livros da matriz descrevem-na como umas casas com passadiço na rua de Sub-Ripas e avaliam-na em 600 mil réis.",
+    "ru": "Податные книги описывают её как дома с переходом на улице Суб-Рипаш и оценивают в 600 тысяч реалов."
+   }
+  },
+  {
+   "year": 1890,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "nobre3",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "In October António Nobre, who had failed his law examinations twice, came back to Coimbra to collect his papers for Paris. For those few days he took a room in the tower.",
+    "pt": "Em outubro, António Nobre, duas vezes reprovado em Direito, voltou a Coimbra para tratar dos papéis para Paris. Nesses poucos dias instalou-se na torre.",
+    "ru": "В октябре Антониу Нобре, дважды проваливший экзамены по праву, вернулся в Коимбру за бумагами для Парижа. На эти несколько дней он поселился в башне."
+   }
+  },
+  {
+   "year": 1890,
+   "about": true,
+   "what": "changed",
+   "master": "António Augusto Gonçalves",
+   "sure": "scholar",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "In the late 19th century António Augusto Gonçalves, master of the free school of arts, had the street front remade with a double window in the old style. The top floor, the hipped roof and the big chimney are older: a photograph taken before 1866 shows them.",
+    "pt": "No fim do século XIX, António Augusto Gonçalves, mestre da Escola Livre das Artes do Desenho, fez refazer a frente da rua com uma janela dupla à maneira antiga. O último andar, o telhado de quatro águas e a grande chaminé são mais antigos: já se veem numa fotografia anterior a 1866.",
+    "ru": "В конце XIX века Антониу Аугушту Гонсалвеш, глава свободной школы искусств, переделал уличный фасад и поставил двойное окно в старинном духе. Верхний этаж, четырёхскатная крыша и большая труба старше: они видны уже на снимке, сделанном до 1866 года."
+   }
+  },
+  {
+   "year": 1915,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "occidente",
+    "sheet"
+   ],
+   "text": {
+    "en": "In the last days of February young men of Coimbra held a feast for the poet, in rain and mud: a mass in the old cathedral, a concert and a procession. A plaque was unveiled on the tower, set up by a committee led by the officer Tito Bettencourt.",
+    "pt": "Nos últimos dias de fevereiro, com chuva e lama, uns rapazes de Coimbra fizeram uma festa ao poeta: missa na Sé Velha, sarau e cortejo. Descerrou-se uma lápide na torre, posta por uma comissão presidida pelo oficial Tito Bettencourt.",
+    "ru": "В последние дни февраля, под дождём и по грязи, молодёжь Коимбры устроила праздник в честь поэта: мессу в старом соборе, концерт и шествие. На башне открыли доску, её поставил комитет во главе с офицером Титу Бетанкуром."
+   }
+  },
+  {
+   "year": 1935,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "On 10 December the tower became a national monument.",
+    "pt": "A 10 de dezembro a torre foi classificada monumento nacional.",
+    "ru": "10 декабря башню объявили национальным памятником."
+   }
+  },
+  {
+   "year": 1965,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "temudo"
+   ],
+   "text": {
+    "en": "João Couto, head of the Museum of Ancient Art in Lisbon, gave the tower to the town and was given its gold medal. He wished for a house-museum of Nobre here. A tenant would not leave, and in 1967 the council went to court to put him out.",
+    "pt": "João Couto, diretor do Museu de Arte Antiga, em Lisboa, ofereceu a torre à cidade e recebeu a medalha de ouro. Desejava aqui uma casa-museu de Nobre. Um inquilino não saía, e em 1967 a Câmara foi a tribunal para o despejar.",
+    "ru": "Жуан Коту, директор Музея старинного искусства в Лиссабоне, подарил башню городу и получил золотую медаль. Он хотел, чтобы здесь был дом-музей Нобре. Жилец не съезжал, и в 1967 году город решил выселять его через суд."
+   }
+  },
+  {
+   "year": 1979,
+   "until": 1995,
+   "what": "changed",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "document",
+   "src": [
+    "sheet",
+    "craft"
+   ],
+   "text": {
+    "en": "On 25 April the council opened a house of crafts in the tower, with work of the region's weavers and potters. It lasted to the end of 1995. Before that, after the revolution of 1974, the residents' committee had met here.",
+    "pt": "A 25 de abril a Câmara abriu na torre a Casa do Artesanato, com trabalhos de tecedeiras e oleiros da região. Durou até ao fim de 1995. Antes, depois da revolução de 1974, reunira-se aqui a comissão de moradores.",
+    "ru": "25 апреля город открыл в башне Дом ремёсел с работами ткачих и гончаров края. Он работал до конца 1995 года. А до того, после революции 1974 года, здесь собирался комитет жителей."
+   }
+  },
+  {
+   "year": 2015,
+   "what": "changed",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "press",
+   "src": [
+    "rtp",
+    "sheet"
+   ],
+   "text": {
+    "en": "On 4 July, the town's day, the museum of the guitar and the fado of Coimbra opened on its four floors. The plan for it dated from 2003, the building works from 2012.",
+    "pt": "A 4 de julho, Dia da Cidade, abriu nos quatro pisos o Núcleo da Guitarra e do Fado de Coimbra. O projeto vinha de 2003, a obra de 2012.",
+    "ru": "4 июля, в День города, на четырёх этажах открылся музей гитары и фаду Коимбры. Проект был готов в 2003 году, работы начались в 2012-м."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1470,
+   "about": true,
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "A cidade de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "As part of the town wall, leased out from the later 15th century. In 1515 the rent went to the church of Santiago",
+    "pt": "Como parte da muralha, aforada desde a segunda metade do século XV. Em 1515 a renda passou para a igreja de Santiago",
+    "ru": "Как часть городской стены; со второй половины XV века сдавалась. В 1515 году плату за неё передали церкви Сантьягу"
+   },
+   "sure": "document",
+   "src": [
+    "alarcao",
+    "sheet"
+   ]
+  },
+  {
+   "from": 1470,
+   "to": 1515,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "sheet",
+    "trindade"
+   ],
+   "who": {
+    "en": "Martim Domingues, prior of Ameal, tenant",
+    "pt": "Martim Domingues, prior de Ameal, foreiro",
+    "ru": "Мартин Домингеш, приор Амеала, арендатор"
+   },
+   "how": {
+    "en": "By lease; he still lived there in 1514. Who had it after him is not found",
+    "pt": "Por aforamento; ainda lá vivia em 1514. De quem foi depois não se apurou",
+    "ru": "По договору аренды; в 1514 году ещё жил здесь. Чья она была после него, не выяснено"
+   }
+  },
+  {
+   "to": 1941,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "who": {
+    "en": "Manuel Augusto Rodrigues da Silva, of Lisbon",
+    "pt": "Manuel Augusto Rodrigues da Silva, de Lisboa",
+    "ru": "Мануэл Аугушту Родригеш да Силва из Лиссабона"
+   },
+   "how": {
+    "en": "Sole owner at his death, before March 1941; since when, and from whom, is not said",
+    "pt": "Único proprietário à data da morte, antes de março de 1941; não se diz desde quando nem de quem a houve",
+    "ru": "К смерти, до марта 1941 года, был единственным владельцем; с каких пор и от кого, не сказано"
+   },
+   "from": 1930,
+   "about": true
+  },
+  {
+   "from": 1941,
+   "to": 1965,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "who": {
+    "en": "João Rodrigues da Silva Couto, head of the Museum of Ancient Art",
+    "pt": "João Rodrigues da Silva Couto, diretor do Museu de Arte Antiga",
+    "ru": "Жуан Родригеш да Силва Коту, директор Музея старинного искусства"
+   },
+   "how": {
+    "en": "Inherited as the only heir",
+    "pt": "Por herança, como herdeiro único",
+    "ru": "Унаследовал как единственный наследник"
+   }
+  },
+  {
+   "from": 1965,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "who": {
+    "en": "The Municipality of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Given by João Couto; deed of 21 October 1965",
+    "pt": "Doada por João Couto; escritura de 21 de outubro de 1965",
+    "ru": "Подарил Жуан Коту; запись от 21 октября 1965 года"
+   }
+  }
+ ],
+ "best": {
+  "from": 1890,
+  "to": 1915,
+  "sure": "document",
+  "src": [
+   "nobre3",
+   "occidente",
+   "wiki"
+  ],
+  "text": {
+   "en": "A few days made it famous. In a letter of 4 October 1890 Nobre told a friend how he had woken in the tower with the Middle Ages all round him, thrown open the pointed windows and looked out on the river and the poplars. His one book, Só, came out in Paris in 1892. He died in 1900, and by 1915 Coimbra was walking in procession to his tower.",
+   "pt": "Bastaram uns dias para a tornar célebre. Numa carta de 4 de outubro de 1890, Nobre contou a um amigo como acordara na torre com a Idade Média em volta, abrira as ogivas e vira o rio e os choupos. O seu único livro em vida, Só, saiu em Paris em 1892. Morreu em 1900, e em 1915 já Coimbra ia em cortejo à torre dele.",
+   "ru": "Чтобы прославить её, хватило нескольких дней. В письме от 4 октября 1890 года Нобре рассказал другу, как проснулся в башне среди Средневековья, распахнул стрельчатые окна и увидел реку и тополя. Его единственная прижизненная книга, «Só», вышла в Париже в 1892 году. Он умер в 1900-м, а в 1915-м Коимбра уже шла к его башне процессией."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "rtp",
+   "baixa"
+  ],
+  "text": {
+   "en": "The museum of the Coimbra guitar and song, part of the Municipal Museum; open to visitors. Among its things are the guitar of Artur Paredes, later played by his son Carlos, and a song in José Afonso's hand.",
+   "pt": "Núcleo da Guitarra e do Fado de Coimbra, do Museu Municipal; visita-se. Guarda, entre outras peças, a guitarra de Artur Paredes, tocada depois pelo filho Carlos, e uma canção escrita pela mão de José Afonso.",
+   "ru": "Музей коимбрской гитары и песни, часть Городского музея; открыт для посетителей. Здесь хранятся гитара Артура Паредеша, на которой потом играл его сын Карлуш, и песня, записанная рукой Жозе Афонсу."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "The tower had a war of plaques. In October 1925 Alberto de Oliveira, a friend of the poet who then lived in the tower, asked leave to put up a new one. It went up before the council had agreed; the council had it taken down and the old one put back. He asked again, and in 1932 he sought leave for a tiled panel explaining why there were two.",
+    "pt": "A torre teve uma guerra de lápides. Em outubro de 1925, Alberto de Oliveira, amigo do poeta e então morador na torre, pediu licença para pôr uma nova. Foi posta antes de a Câmara consentir, e a Câmara mandou-a tirar e repor a antiga. Ele voltou a pedir, e em 1932 quis colocar um painel de azulejo a explicar por que razão havia duas.",
+    "ru": "У башни была своя война табличек. В октябре 1925 года друг поэта Алберту де Оливейра, живший тогда в башне, попросил разрешения повесить новую доску. Её повесили, не дождавшись согласия, и город велел её снять и вернуть старую. Он просил снова, а в 1932 году хотел поставить изразцовую надпись о том, почему досок две."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "temudo"
+   ],
+   "text": {
+    "en": "Before the museum came, archaeologists read the tower like a book from the bottom up. Under the lowest stones lay a Roman coin. Higher in the ground were cooking pots and bowls of the 11th and 12th centuries, perhaps the kitchen things of the soldiers who kept watch here. Above those were broken plates from the time when it was a house.",
+    "pt": "Antes do museu, os arqueólogos leram a torre como um livro, de baixo para cima. Junto às pedras mais fundas estava uma moeda romana. Mais acima havia panelas e tigelas dos séculos XI e XII, talvez a loiça dos soldados que aqui vigiavam. Por cima, pratos partidos do tempo em que já era casa.",
+    "ru": "Перед устройством музея археологи прочли башню как книгу, снизу вверх. У самых нижних камней лежала римская монета. Выше были горшки и миски XI–XII веков, может быть, посуда воинов, стоявших здесь на страже. Ещё выше битые тарелки той поры, когда башня уже была домом."
+   }
+  }
+ ],
+ "told": {
+  "en": "This tower was built for bowmen. It stood in the wall of the upper town, over the slope. How old it is, its lowest stones may tell: archaeologists found Roman blocks there and a coin of about 360. Soldiers used it for hundreds of years. When there was no more need to fight from it, a priest, the prior of Ameal, rented it and moved in. The narrow slits were cut into windows, and a floor was set on top of the battlements. Its fame came much later. In October 1890 a student named António Nobre came back to Coimbra for a few days. He had failed his law examinations twice and was leaving for Paris. He slept in the tower and woke up happy: the Middle Ages, he wrote, were on every side of him. From António he made Anto, and the tower took the name. His book of poems came out in Paris, and he died young. In 1941 the tower was inherited by João Couto, who ran a great museum in Lisbon, and in 1965 he gave it to the town as a present. There were crafts for sale here, and since 2015 there has been a museum of the guitar and the songs of Coimbra. It has four floors, one above the other.",
+  "pt": "Esta torre foi feita para besteiros. Fazia parte da muralha da Alta, sobre a encosta. A idade talvez a digam as pedras mais fundas: os arqueólogos encontraram ali blocos romanos e uma moeda de cerca de 360. Durante centenas de anos serviu a soldados. Quando já não era preciso combater, um padre, o prior do Ameal, tomou-a de renda e foi lá viver. As seteiras estreitas abriram-se em janelas, e pôs-se um andar em cima das ameias. A fama veio muito depois. Em outubro de 1890 um estudante chamado António Nobre voltou a Coimbra por uns dias. Tinha reprovado duas vezes em Direito e ia partir para Paris. Dormiu na torre e acordou feliz: tinha a Idade Média por todos os lados, escreveu. De António fez Anto, e a torre ficou com o nome. O seu livro de versos saiu em Paris, e ele morreu novo. Em 1941 herdou a torre João Couto, que dirigia um grande museu em Lisboa, e em 1965 ofereceu-a à cidade. Já se vendeu aqui artesanato, e desde 2015 é o museu da guitarra e do fado de Coimbra. Tem quatro pisos, uns por cima dos outros.",
+  "ru": "Эту башню построили для стрелков. Она стояла в стене верхнего города, над склоном. О её возрасте, быть может, говорят самые нижние камни: археологи нашли там римские блоки и монету примерно 360 года. Сотни лет она служила воинам. Когда воевать стало не нужно, её снял священник, приор Амеала, и поселился в ней. Узкие бойницы растесали в окна, а на зубцы поставили ещё один этаж. Слава пришла гораздо позже. В октябре 1890 года в Коимбру на несколько дней вернулся студент Антониу Нобре. Он дважды провалил экзамены по праву и уезжал в Париж. Он переночевал в башне и проснулся счастливым: Средневековье, писал он, было со всех сторон. Из имени Антониу он сделал «Анту», и башня взяла это имя себе. Книга его стихов вышла в Париже, а сам он умер молодым. В 1941 году башню унаследовал Жуан Коту, директор большого музея в Лиссабоне, и в 1965-м подарил городу. Здесь торговали изделиями ремесленников, а с 2015 года тут музей коимбрской гитары и песни. В нём четыре этажа, один над другим."
+ },
+ "looks": [
+  {
+   "from": 350,
+   "to": 1200,
+   "sure": "scholar",
+   "src": [
+    "temudo"
+   ],
+   "text": "A lower, squarish tower of the late Roman wall, thought to have been a little over 8 m high, on bare rock: big reused Roman blocks at the foot, white limestone at the corners, the wall-walk running into it on the north and south. The next tower down the wall (Sub-Ripas) is about 47 m away."
+  },
+  {
+   "from": 1200,
+   "to": 1500,
+   "sure": "scholar",
+   "src": [
+    "temudo",
+    "sheet"
+   ],
+   "text": "Rectangular tower of narrow regular courses of pale limestone, two small arrow slits on each face near the top, crowned with merlons and battlements whose outline can still be read in the wall; two large arrow slits lower down."
+  },
+  {
+   "from": 1500,
+   "to": 1850,
+   "sure": "scholar",
+   "src": [
+    "sheet",
+    "trindade"
+   ],
+   "text": "The same with broad plain pointed windows on all four sides, a floor above the filled-in merlons, a low roof, an outer stone stair against the south side up to a pointed doorway; the wall-walk joins it to Sub-Ripas and, until the 1590s, to the Porta Nova. Four floors of one room each, under 20 sq m a floor."
+  },
+  {
+   "from": 1850,
+   "sure": "document",
+   "src": [
+    "sheet",
+    "sipa"
+   ],
+   "text": "Four floors joined by a narrow spiral stair; from about 1890 a double window in a Manueline manner on the street side; hipped tile roof with a triple eave, oversize square chimney near the south-west corner. About 8.5 x 6.5 m on the map."
+  }
+ ],
+ "pictures": [
+  "world/c1858-1865-panorama-lower-town-from-santa-clara-world-44.jpg",
+  "commons/c1940-1960-bust-of-antonio-nobre-commons-201.jpg"
+ ],
+ "open": [
+  "How old the tower is. Temudo and Silva (2013), after the dig, put its foot in the 4th century by a coin and reused Roman stones, call this a first analysis and cannot date the courses above it; Temudo says the same in 2023. SIPA gives the walls as a whole to the 9th to 12th centuries. The app draws a tower here only from 1514.",
+  "How long Nobre lived here. The council's walk by C. Santarém Andrade, which quotes his letter of 4 October 1890, has him in the tower only for a few days, and Rosmaninho too writes of a brief stay; the English side of the university's text for UNESCO has him living in it until the summer of 1889, and most guides and the plaque say that he lived here as a student. We follow the letter.",
+  "The often repeated detail that he pencilled the name Anto on doors and windows was not found in any source we read.",
+  "The council's sheet suggests that Martim Domingues may be the canon whom King Sebastião had arrested for refusing land to the college of Santo Agostinho. He lived here before 1514, so it would have to be a later man: left out.",
+  "When the top floor was built. The council’s sheet puts a floor above the battlements about 1500; the dig of 2013 gives the walls of the top floor to the 19th century; a photograph of before 1866 (Victoria and Albert Museum 46257) already has it. The city model shows the tower a storey lower until 1850, which is a guess.",
+  "Owners between 1514 and Manuel Augusto Rodrigues da Silva (died by 1941).",
+  "The council's sheet of 2013 calls Alberto de Oliveira a resident of the tower in 1925; whether as owner or tenant it does not say.",
+  "The document on João Couto's gift names the deed of 21 October 1965; what became of the Nobre house-museum after that is not told.",
+  "No old photograph of the tower itself was found among our pictures, only distant views."
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "author": "Luísa Silva, Gabinete para o Centro Histórico, Câmara Municipal de Coimbra",
+   "title": "Torre de Anto: inventory sheet, in Other buildings, UNESCO nomination of the University of Coimbra, Alta and Sofia",
+   "year": 2013,
+   "page": "PDF pp. 1-8",
+   "url": "https://www.uc.pt/site/assets/files/685079/otherbuildings.pdf",
+   "read": "pages",
+   "file": "library/found/castle-words/pdf/universidade-de-coimbra-2013-fichas-de-inventario-outros-edificios-ucother.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00002632: Cerca de Coimbra, with the Torre de Anto, archived copy",
+   "url": "https://arquivo.pt/noFrame/replay/20240202160302/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2632",
+   "read": "pages",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-bc84c4/original.html"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537 (Imprensa da Universidade de Coimbra)",
+   "year": 2022,
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf",
+   "page": "pp. 15, 42, 136-137"
+  },
+  {
+   "id": "nobre3",
+   "author": "Carlos Santarém Andrade",
+   "title": "Passear na Literatura: António Nobre (Câmara Municipal de Coimbra), reprinted in the blog A' Cerca de Coimbra",
+   "url": "https://arquivo.pt/noFrame/replay/20260614170720/https://acercadecoimbra.blogs.sapo.pt/coimbra-antonio-nobre-aluno-da-260394",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-antonio-nobre-aluno-da-260394.html",
+   "page": "posts 259543, 259901, 260394"
+  },
+  {
+   "id": "craft",
+   "author": "A. Pires and others",
+   "title": "A Casa do Artesanato da Região de Coimbra, in the blog A' Cerca de Coimbra",
+   "url": "https://arquivo.pt/noFrame/replay/20251215194042/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-casa-do-artesanato-da-regiao-56737",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-a-casa-do-artesanato-da-regiao-56737.html",
+   "year": 2016
+  },
+  {
+   "id": "rtp",
+   "author": "Lusa / RTP",
+   "title": "Torre onde viveu o poeta António Nobre é agora museu sobre o Fado de Coimbra",
+   "year": 2015,
+   "url": "https://www.rtp.pt/noticias/cultura/torre-onde-viveu-o-poeta-antonio-nobre-e-agora-museu-sobre-o-fado-de-coimbra_n841757",
+   "read": "whole",
+   "file": "library/web/rtp-pt-noticias-cultura-torre-onde-viveu-o-poeta-antonio-nobre-e-agora-58ed42/original.html"
+  },
+  {
+   "id": "baixa",
+   "author": "Baixa de Coimbra",
+   "title": "Coimbra Municipal Museum with free admission this Saturday, October 25",
+   "year": 2025,
+   "url": "https://marketplace.baixacoimbra.pt/en/blog/news/museu-municipal-de-coimbra-com-entradas-gratuitas-este-sabado-25-de-outubro/",
+   "read": "whole",
+   "file": "library/web/marketplace-baixacoimbra-pt-en-blog-news-museu-municipal-de-coimbra-co-66f527/original.html"
+  },
+  {
+   "id": "temudo",
+   "author": "Susana Temudo, Luísa Maria Silva",
+   "title": "A Torre de Anto na história das muralhas da cidade de Coimbra à luz das novas evidências arqueológicas (Arqueologia em Portugal: 150 Anos)",
+   "year": 2013,
+   "page": "pp. 969-977",
+   "url": "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/I_congresso_actas/artigos/artigo_112c.pdf",
+   "read": "whole",
+   "file": "library/temudo-2013/temudo-2013-torre-de-anto-na-historia-das-muralhas-da-cidade-de-coimbra-a-luz.pdf"
+  },
+  {
+   "id": "temudo23",
+   "author": "Susana Temudo",
+   "title": "Do solo para a parede: a intervenção arqueológica no Pátio do Castilho e a(s) Torre(s) de Almedina da muralha(s) de Coimbra (Arqueologia em Portugal 2023)",
+   "year": 2023,
+   "page": "pp. 1129-1137",
+   "url": "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/IV_congresso_actas/Artigos/G04/Artigo4.10_IVCongAAP.pdf",
+   "read": "pages",
+   "file": "library/aap-iv-4-10/temudo-2023-do-solo-para-a-parede-a-intervencao-arqueologica-no-patio-aap-iv-4-10.pdf"
+  },
+  {
+   "id": "trindade",
+   "author": "Luísa Trindade",
+   "title": "O Paço sobre a Riba: histórias de uma torre na cerca coimbrã (Conimbriga XLV)",
+   "year": 2006,
+   "page": "pp. 402, 411-412, 420",
+   "url": "https://dl.uc.pt/bitstream/10316.2/37738/1/o_paco_sobre_a_riba.pdf",
+   "read": "whole",
+   "file": "library/trindade-2006-riba/trindade-2006-paco-sobre-a-riba-historias-de-uma-torre-na-cerca-coimbra-trindade-2006-riba.pdf"
+  },
+  {
+   "id": "occidente",
+   "title": "Occidente, no. 1302, February 1915: the feast for António Nobre",
+   "year": 1915,
+   "page": "no. 1302",
+   "url": "https://archive.org/details/oocidente-1915-fmaio-1311",
+   "read": "pages",
+   "file": "library/found/pics-books/occn/oocidente-1915-fmaio-1311__OOcidente1915FevereiroN1302_djvu.txt"
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "page": "on the remains of the wall",
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"
+  },
+  {
+   "id": "wiki",
+   "author": "Wikipédia",
+   "title": "António Nobre",
+   "url": "https://pt.wikipedia.org/wiki/António_Nobre",
+   "read": "pages",
+   "file": "library/web/pt-wikipedia-org-wiki-ant-nio-nobre-7ca5fa/original.html"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "largo-da-se-velha-30",
+ "kind": "other",
+ "name": {
+  "en": "House at Largo da Sé Velha 30",
+  "pt": "Casa do Largo da Sé Velha, 30",
+  "ru": "Дом на площади Се-Велья, 30"
+ },
+ "at": [
+  -8.42756,
+  40.208557
+ ],
+ "atSure": "about",
+ "stands": "altered",
+ "from": 1530,
+ "short": {
+  "en": "From outside just another old house. When the town came to repair it, archaeologists found a 16th-century dwelling at its heart, one of the few plain houses of that age to be studied in Coimbra.",
+  "pt": "Por fora, mais uma casa velha. Quando a Câmara a foi reabilitar, os arqueólogos encontraram no seu interior uma habitação do século XVI, uma das poucas casas comuns dessa época estudadas em Coimbra.",
+  "ru": "Снаружи просто старый дом. Когда город взялся его чинить, археологи нашли внутри жилище XVI века, один из немногих изученных в Коимбре простых домов того времени."
+ },
+ "life": [
+  {
+   "year": 1530,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "A dwelling of the first half of the 16th century is the core of the house. Later work covers it almost entirely.",
+    "pt": "O núcleo da casa é uma habitação da primeira metade do século XVI, quase toda escondida por obras posteriores.",
+    "ru": "Сердцевина дома: жилище первой половины XVI века. Поздние перестройки почти целиком его скрыли."
+   }
+  },
+  {
+   "year": 1850,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "In the 19th century the old dwelling was enclosed in the house that is seen today. The exact year is not known.",
+    "pt": "No século XIX a habitação antiga ficou envolvida pela casa que hoje se vê. Não se conhece o ano certo.",
+    "ru": "В XIX веке старое жилище оказалось внутри дома, который виден сегодня. Точный год неизвестен."
+   }
+  },
+  {
+   "year": 2014,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "almeida",
+    "lsv30"
+   ],
+   "text": {
+    "en": "While the town had the house repaired, archaeologists studied its walls and watched the trench for a gas pipe. They recognised the old dwelling. The earth itself was mostly fill of the 20th century.",
+    "pt": "Durante a reabilitação municipal, os arqueólogos estudaram as paredes e acompanharam a vala da conduta do gás. Reconheceram a habitação antiga. A terra era quase toda aterro do século XX.",
+    "ru": "Пока город ремонтировал дом, археологи изучали его стены и следили за траншеей для газовой трубы. Они узнали старое жилище. Сама земля оказалась в основном насыпью XX века."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "scholar",
+   "src": [
+    "almeida"
+   ],
+   "who": {
+    "en": "Municipality of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Owner when the house was repaired; since when is not found",
+    "pt": "Dona à data da reabilitação; não se apurou desde quando",
+    "ru": "Владел домом во время ремонта; с какого времени, не выяснено"
+   }
+  }
+ ],
+ "today": {
+  "year": 2014,
+  "sure": "scholar",
+  "src": [
+   "almeida"
+  ],
+  "text": {
+   "en": "Repaired by the municipality. What is in it now we have not found out; one looks at it from the square.",
+   "pt": "Reabilitada pela Câmara. Não apurámos o que lá funciona agora; vê-se do largo.",
+   "ru": "Отремонтирован городом. Что в нём теперь, мы не выяснили; смотреть можно с площади."
+  }
+ },
+ "told": {
+  "en": "Look at this house and you will not guess its age. What you see is of the 19th century. But a town house is seldom pulled down altogether. People take what stands and build on. That is what happened here. When the municipality repaired the house, in 2014, an archaeologist went over its walls. Under the later work she found a dwelling of the first half of the 16th century. It was not a palace and not a college. It was a plain house, from about the time when the University came back to Coimbra. We have palaces and churches enough from those years, but plain houses are hardly known. That is why this one matters. Who lived in it we do not know. The lane behind is called Beco da Carqueja.",
+  "pt": "Olhe para esta casa e não lhe adivinha a idade. O que se vê é do século XIX. Mas uma casa de cidade raramente se deita toda abaixo. Aproveita-se o que está de pé e constrói-se por cima. Foi o que aconteceu aqui. Quando a Câmara a reabilitou, em 2014, uma arqueóloga examinou as paredes. Debaixo das obras posteriores encontrou uma habitação da primeira metade do século XVI. Não era palácio nem colégio. Era uma casa comum, mais ou menos do tempo em que a Universidade voltou a Coimbra. Palácios e igrejas desses anos temos bastantes, mas casas comuns quase não se conhecem. Por isso esta tem valor. Quem lá morou, não sabemos. O beco de trás chama-se Beco da Carqueja.",
+  "ru": "Посмотрите на этот дом: возраста его не угадать. То, что вы видите, сделано в XIX веке. Но городской дом редко сносят целиком. Берут то, что стоит, и строят дальше. Так вышло и здесь. Когда в 2014 году город ремонтировал дом, археолог осмотрела стены. Под поздними переделками она нашла жилище первой половины XVI века. Не дворец и не коллегия, а обычный дом, примерно тех лет, когда университет вернулся в Коимбру. Дворцов и церквей от тех лет осталось довольно, а простых домов почти не знают. Поэтому этот так ценен. Кто в нём жил, неизвестно. Переулок позади называется Беку-да-Каркежа."
+ },
+ "looks": [
+  {
+   "from": 2014,
+   "sure": "document",
+   "src": [
+    "lista",
+    "almeida"
+   ],
+   "text": "By the municipality’s list: ground floor, two upper floors and attic; joined with the house Beco da Carqueja 3 behind it. The front speaks the language of the 19th century; the 16th-century parts are hardly to be seen from outside."
+  }
+ ],
+ "open": [
+  "Sara Almeida’s paper itself was not read, nor the municipality’s article on the dig (LSV30): both sites refuse automated reading. They should give plans, finds and years. What we have is the abstract and a few lines, as a web search quotes them.",
+  "When the repair began and ended; the archaeological work is dated 2014.",
+  "The outline of the house (2155) comes from the street number and is not certain."
+ ],
+ "sources": [
+  {
+   "id": "almeida",
+   "title": "Ecos de património na salvaguarda arqueológica de imóvel no Largo da Sé Velha ou revelações de uma casa quinhentista em Coimbra",
+   "author": "Sara Oliveira Almeida",
+   "url": "https://www.academia.edu/12560101",
+   "read": "quoted",
+   "closed": "academia.edu refuses automated reading (403); only the abstract, as quoted by a web search."
+  },
+  {
+   "id": "lsv30",
+   "title": "Largo da Sé Velha 30 and Beco da Carqueja 3: archaeological and anthropological work (article of the municipality)",
+   "author": "Câmara Municipal de Coimbra, Carmen Pereira",
+   "year": 2014,
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2018/12/Artigo-Divulgac%CC%A7a%CC%83o-LSV30_Bc3.14.pdf",
+   "read": "quoted",
+   "closed": "The municipality's site refuses automated reading (403); seen only as a web search quotes it."
+  },
+  {
+   "id": "lista",
+   "title": "List of the municipality’s properties in the Alta",
+   "author": "Câmara Municipal de Coimbra",
+   "url": "https://www.cm-coimbra.pt/areas/viver/urbanismo/reabilitacao-urbana/imoveis-na-alta-de-coimbra/inventario",
+   "read": "quoted",
+   "closed": "The municipality's site refuses automated reading (403); seen only in a web search."
+  }
+ ]
+}

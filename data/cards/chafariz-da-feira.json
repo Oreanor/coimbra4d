@@ -1,0 +1,77 @@
+{
+  "id": "chafariz-da-feira",
+  "kind": "fountain",
+  "name": {"en": "Fountain of the Diamond Points", "pt": "Chafariz da Feira", "ru": "Фонтан на Ларгу-да-Фейра"},
+  "also": ["Fonte dos Bicos", "Chafariz do Largo da Feira dos Estudantes", "Fontanário dos Bicos"],
+  "at": [-8.424036, 40.208922],
+  "atSure": "about",
+  "of": ["feira-end"],
+  "stands": "gone",
+  "from": 1573,
+  "to": 1949,
+  "short": {
+    "en": "Three spouts ran below a wall studded with stone points. The reservoir behind it received water from the aqueduct and sent some on to the old cathedral.",
+    "pt": "Três bicas corriam ao pé de uma parede de pedra lavrada em ponta de diamante. O depósito por trás recebia a água do aqueduto e mandava parte dela para a Sé Velha.",
+    "ru": "Три струи лились из стены с каменными выступами в форме пирамид. В резервуар за стеной приходила вода акведука. Часть её шла дальше, к Старому собору."
+  },
+  "life": [
+    {"year": 1570, "until": 1572, "what": "built", "sure": "scholar", "src": ["pacheco"], "text": {
+      "en": "A reservoir is built at the students’ market to receive the water of the São Sebastião aqueduct and feed the fountain at the old cathedral.",
+      "pt": "Constrói-se na feira dos estudantes o depósito que recebe a água do aqueduto de São Sebastião e abastece o chafariz da Sé Velha.",
+      "ru": "На студенческом рынке строят резервуар. Сюда приходит вода акведука Сан-Себаштиан, отсюда она поступает к фонтану у Старого собора."
+    }},
+    {"year": 1573, "what": "built", "patron": "D. Sebastião", "sure": "scholar", "src": ["pacheco"], "text": {
+      "en": "On 7 May the king orders a fountain here. An earlier outlet is mentioned, so this may have been a rebuilding.",
+      "pt": "A 7 de maio o rei manda construir o chafariz da Feira. Já se falava numa bica neste lugar. Pode ter sido uma reconstrução.",
+      "ru": "7 мая король велит построить фонтан на рынке. Воду здесь набирали и прежде, так что речь могла идти о перестройке."
+    }},
+    {"year": 1747, "what": "rebuilt", "sure": "scholar", "src": ["pacheco", "gazeta"], "text": {
+      "en": "The front is renewed and the pipes to the old cathedral and the market in the lower town are cleared.",
+      "pt": "Renova-se o frontispício e desentopem-se os canos que levam a água à Sé Velha e à Praça da Baixa.",
+      "ru": "Фасад обновляют, прочищают трубы к Старому собору и к рыночной площади в Нижнем городе."
+    }},
+    {"year": 1864, "what": "added", "sure": "scholar", "src": ["pacheco", "gazeta"], "text": {
+      "en": "The town puts its arms and the date above the three spouts. The works provide a reserve of water for fires.",
+      "pt": "A cidade põe as suas armas e a data sobre as três bicas. As obras garantem uma reserva de água para incêndios.",
+      "ru": "Над тремя струями помещают герб города и дату. При перестройке предусматривают запас воды на случай пожара."
+    }},
+    {"year": 1907, "about": true, "what": "changed", "sure": "press", "src": ["gazeta", "cmc"], "text": {
+      "en": "Under Marnoco e Sousa the deep basin is made shallower. The newspaper gives no exact year.",
+      "pt": "No tempo de Marnoco e Sousa reduz-se a altura do tanque, que era muito fundo. O jornal não dá o ano exato.",
+      "ru": "При Марноку-и-Созе глубокую чашу делают мельче. Газета не указывает точный год."
+    }},
+    {"year": 1949, "about": true, "what": "pulled-down", "sure": "scholar", "src": ["pacheco"], "text": {
+      "en": "The fountain, still used for watering and washing, is demolished during works for the Faculty of Medicine and the Institute of Forensic Medicine.",
+      "pt": "Ainda se usava a água para regas e lavagens quando se demoliu a fonte nas obras da Faculdade de Medicina e do Instituto de Medicina Legal.",
+      "ru": "Фонтан сносят при строительстве медицинского факультета и Института судебной медицины. До самого сноса воду брали для полива и уборки."
+    }}
+  ],
+  "owners": [],
+  "today": {"year": 2026, "sure": "scholar", "src": ["pacheco"], "text": {
+    "en": "The medical buildings of the university occupy this side of the square. The three spouts are gone.",
+    "pt": "Os edifícios de Medicina da Universidade ocupam este lado do largo. Desapareceram as três bicas.",
+    "ru": "На этой стороне площади стоят медицинские корпуса университета. Фонтан не сохранился."
+  }},
+  "told": {
+    "en": "At the students’ market you could fill a jug at any of three spouts. Above them rows of little stone pyramids gave the fountain its name, Fonte dos Bicos. Behind that wall lay a reservoir. The São Sebastião aqueduct brought water to the top of the hill. From here some ran downhill to the old cathedral and on to the market in the lower town. In 1864 the city put its arms on the front and had the date carved beneath them. When the medical buildings went up in the late 1940s the fountain was still in use. People took its water to wash and to water plants.",
+    "pt": "Na feira dos estudantes podia encher-se o cântaro em qualquer das três bicas. Por cima delas, as fiadas de pedra lavrada em ponta de diamante deram à fonte o nome de Fonte dos Bicos. Atrás daquela parede ficava um depósito. O aqueduto de São Sebastião trazia a água ao alto da colina. Daqui parte dela descia à Sé Velha e seguia para a Praça na Baixa. Em 1864 a cidade pôs as suas armas na frente e gravou a data por baixo. Quando se ergueram os edifícios de Medicina, no fim dos anos 1940, ainda se ia buscar água à fonte para regas e lavagens.",
+    "ru": "На студенческом рынке можно было подставить кувшин под любую из трёх струй. Над ними из стены выступали ряды каменных пирамидок. За эти острые выступы фонтан и прозвали Фонте-душ-Бикуш. За стеной скрывался резервуар. Воду на вершину холма доставлял акведук Сан-Себаштиан. Отсюда часть её спускалась к Старому собору, а дальше к рынку в Нижнем городе. В 1864 году на фасаде поместили герб Коимбры, под ним высекли дату. В конце 1940-х, когда здесь начали строить медицинские корпуса, к фонтану всё ещё ходили за водой для полива и уборки."
+  },
+  "looks": [
+    {"from": 1573, "to": 1747, "sure": "guess", "src": ["pacheco", "gazeta"], "text": "The first elevation is unknown. A plain wall of the reservoir and the three outlets recorded for the life of the fountain."},
+    {"from": 1747, "to": 1864, "sure": "guess", "src": ["pacheco", "late"], "text": "The renewed front is drawn from later photographs, without the city arms. The dates of the pediment and the diamond points are uncertain."},
+    {"from": 1864, "to": 1949, "sure": "document", "src": ["gazeta", "reis", "late"], "text": "Photographs show four courses of diamond points, an opening to the left, a pediment above the trough on the right, and iron railings. The arms and date were added in 1864."}
+  ],
+  "pictures": ["coimbra/c1930-1948-fountain-of-the-bicos-largo-da-feira-coimbra-288.jpg", "portugal/1905-paz-dos-reis-largo-da-feira-fonte-dos-bicos-portugal-819.jpg", "alta/c1875-1915-largo-da-feira-with-fountain-and-loios-alta-341.jpg"],
+  "open": [
+    "The early elevation, the extent of the reservoir and the exact positions of the three outlets are not measured.",
+    "1907 and 1949 are approximate. The first is a convention for Marnoco e Sousa’s term, the second for the late 1940s."
+  ],
+  "sources": [
+    {"id": "cmc", "title": "Câmara Municipal de Coimbra, Presidentes da Câmara Municipal de Coimbra, 1834–2013", "page": "p. 4", "url": "https://www.cm-coimbra.pt/wp-content/uploads/2019/06/CM-Coimbra-de-1834-2013.pdf#page=4", "read": "pages", "closed": "Consulted on the municipal website."},
+    {"id": "pacheco", "author": "Milton Pedro Dias Pacheco", "title": "Do aqueduto, das fontes e das pontes. A arquitetura da água na Coimbra de Quinhentos", "year": 2013, "page": "pp. 225–226", "url": "https://revistas.ufg.br/historia/article/download/29862/22735/193861#page=10", "read": "pages", "file": "library/web/dialnet-unirioja-es-descarga-articulo-4852093-pdf-2de427/pacheco-2013-do-aqueduto-das-fontes-e-das-pontes-a-arquitetura-da-agua-web-2de427.pdf"},
+    {"id": "gazeta", "title": "Gazeta de Coimbra, Fontes e Chafarizes de Coimbra e suas immediações, V. Chafariz da Feira", "year": 1924, "page": "p. 1", "url": "https://am.uc.pt/republica/download/wqnDicKmw5jDhMONw47Cl8KRXWxoZ2jClsKRwpnCnWzClWNybg%3D%3D/UCSIB-GHC-169-1924-t1_0005_65-80_t24-C-R0120.pdf#page=1", "read": "pages", "closed": "Consulted in the online newspaper archive of Universidade de Coimbra."},
+    {"id": "reis", "author": "Aurélio da Paz dos Reis", "title": "Largo da Feira, Fonte dos Bicos", "year": 1905, "page": "stereograph, portugal-819", "read": "whole", "file": "images/portugal/1905-paz-dos-reis-largo-da-feira-fonte-dos-bicos-portugal-819.jpg"},
+    {"id": "late", "title": "Fonte dos Bicos, Largo da Feira", "page": "photograph, coimbra-288", "read": "whole", "file": "images/coimbra/c1930-1948-fountain-of-the-bicos-largo-da-feira-coimbra-288.jpg"}
+  ]
+}

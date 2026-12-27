@@ -1,0 +1,283 @@
+{
+ "id": "santa-ana-velha",
+ "kind": "convent",
+ "name": {
+  "en": "First convent of Santa Ana, by the bridge",
+  "pt": "Primeiro convento de Santa Ana, à ponte",
+  "ru": "Первый монастырь Санта-Ана, у моста"
+ },
+ "also": [
+  "Celas da Ponte",
+  "Mosteiro de Santa Ana do Ó da Ponte"
+ ],
+ "at": [
+  -8.43113,
+  40.20366
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1174,
+ "to": 1561,
+ "short": {
+  "en": "A small house of nuns on the left bank just above the bridge, founded in 1174 by a canoness on her own land. The river turned its ground into an islet and then swallowed it; in 1561 the nuns left.",
+  "pt": "Pequena casa de freiras na margem esquerda, logo acima da ponte, fundada em 1174 por uma cónega em terra sua. O rio fez do seu chão um ilhéu e depois engoliu-o; em 1561, as freiras saíram.",
+  "ru": "Небольшая женская обитель на левом берегу чуть выше моста, основанная в 1174 году канониссой на собственной земле. Река сначала превратила её землю в островок, а потом поглотила; в 1561 году монахини ушли."
+ },
+ "life": [
+  {
+   "year": 1174,
+   "what": "founded",
+   "patron": "D. Joana Pais; D. Miguel, bispo de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "capelo",
+    "guia",
+    "figueiredo",
+    "dina1"
+   ],
+   "text": {
+    "en": "Joana Pais, a canoness of São João das Donas and niece of Bishop Miguel, founded the house on land and a vineyard she had inherited. The bishop blessed the first stone on 26 July, Saint Anne's day.",
+    "pt": "D. Joana Pais, cónega de São João das Donas e sobrinha do bispo D. Miguel, fundou a casa em terra e vinha que herdara. O bispo benzeu a primeira pedra a 26 de julho, dia de Santa Ana.",
+    "ru": "Жуана Паиш, канонисса Сан-Жуан-даш-Донаш и племянница епископа Мигела, основала обитель на унаследованной земле с виноградником. Епископ освятил первый камень 26 июля, в день святой Анны."
+   }
+  },
+  {
+   "year": 1184,
+   "what": "built",
+   "patron": "Mestre Martinho, cónego",
+   "sure": "scholar",
+   "src": [
+    "capelo",
+    "guia"
+   ],
+   "text": {
+    "en": "The house was finished with the help of Martinho, a canon and later bishop. Joana Pais came as first prioress, with Maria Martins to teach the novices and Maria Lopes to keep the door.",
+    "pt": "A casa acabou-se com a ajuda de Mestre Martinho, cónego e mais tarde bispo. D. Joana Pais veio como primeira prioresa, com Maria Martins para mestra das noviças e Maria Lopes para a porta.",
+    "ru": "Дом достроили с помощью Мартинью, каноника, а позже епископа. Жуана Паиш стала первой настоятельницей; Мария Мартинш учила послушниц, Мария Лопеш стерегла дверь."
+   }
+  },
+  {
+   "year": 1285,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "Bishop Aimerico let the nuns move to the Quinta da Várzea, away from the floods. It seems they never went.",
+    "pt": "O bispo D. Aimerico autorizou as freiras a mudarem-se para a Quinta da Várzea, longe das cheias. Parece que nunca foram.",
+    "ru": "Епископ Аймерику позволил монахиням переселиться в имение Варзеа, подальше от разливов. Похоже, они так и не переехали."
+   }
+  },
+  {
+   "year": 1347,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "A paper of this year speaks of the house built again after the river had wrecked it.",
+    "pt": "Um documento deste ano fala da casa reconstruída depois de o rio a ter destruído.",
+    "ru": "Документ этого года говорит о доме, отстроенном заново после того, как его разрушила река."
+   }
+  },
+  {
+   "year": 1506,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "Pope Julius II gave leave to move the convent, together with Santa Clara, São Francisco and São Domingos. All four stood too near the river.",
+    "pt": "O papa Júlio II deu licença para mudar o convento, com os de Santa Clara, São Francisco e São Domingos. Os quatro estavam perto demais do rio.",
+    "ru": "Папа Юлий II разрешил перенести монастырь, а с ним Санта-Клару, Сан-Франсишку и Сан-Домингуш. Все четыре стояли слишком близко к реке."
+   }
+  },
+  {
+   "year": 1528,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "alarcao",
+    "guia"
+   ],
+   "text": {
+    "en": "About ten canonesses of São João das Donas, whose house at Santa Cruz was closed, were taken in here. The guide of 1867 puts this in 1534.",
+    "pt": "Foram aqui recebidas umas dez donas de São João, cuja casa junto a Santa Cruz foi extinta. O guia de 1867 põe isto em 1534.",
+    "ru": "Сюда приняли около десяти канонисс Сан-Жуан-даш-Донаш, чью обитель при Санта-Круш закрыли. Путеводитель 1867 года относит это к 1534 году."
+   }
+  },
+  {
+   "year": 1554,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "The poet Inácio de Morais saw the house sinking into the sand. Some years before it was already an islet.",
+    "pt": "O poeta Inácio de Morais viu a casa afundar-se na areia. Alguns anos antes já era um ilhéu.",
+    "ru": "Поэт Инасиу де Морайш видел, как дом тонет в песке. За несколько лет до того место уже было островком."
+   }
+  },
+  {
+   "year": 1561,
+   "what": "moved",
+   "patron": "D. João Soares, bispo de Coimbra",
+   "sure": "document",
+   "src": [
+    "capelo",
+    "dina1"
+   ],
+   "text": {
+    "en": "Bishop João Soares gave the nuns the Quinta de São Martinho, down the valley, and they left. It was meant to be for a short while; they stayed there until 1610.",
+    "pt": "O bispo D. João Soares deu às freiras a Quinta de São Martinho, mais abaixo no vale, e elas partiram. Era para pouco tempo; ficaram lá até 1610.",
+    "ru": "Епископ Жуан Суареш подарил монахиням имение Сан-Мартинью ниже по долине, и они ушли. Думали — ненадолго, а прожили там до 1610 года."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1174,
+   "to": 1561,
+   "who": {
+    "en": "The nuns of Santa Ana",
+    "pt": "As freiras de Santa Ana",
+    "ru": "Монахини Санта-Аны"
+   },
+   "how": {
+    "en": "Founded on Joana Pais's inherited land. The house was poor and lived on alms from the bishops.",
+    "pt": "Fundado em terra herdada por D. Joana Pais. A casa era pobre e vivia de esmolas dos bispos.",
+    "ru": "Основан на унаследованной земле Жуаны Паиш. Обитель была бедной и жила на милостыню епископов."
+   },
+   "sure": "scholar",
+   "src": [
+    "capelo",
+    "guia"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "scholar",
+  "src": [
+   "ferreira"
+  ],
+  "text": {
+   "en": "Nothing is left to see. The place lies under the river bank above the old bridge and is not known exactly.",
+   "pt": "Nada resta à vista. O lugar está debaixo da margem, acima da ponte antiga, e não se conhece ao certo.",
+   "ru": "Ничего не видно. Место лежит под берегом выше старого моста и точно не известно."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "ferreira"
+   ],
+   "text": {
+    "en": "Of all the women in Portugal who had themselves walled up to do penance, those by the bridge of Coimbra may have been the first. The door was closed with stone and lime, and food came in through a narrow opening.",
+    "pt": "De todas as mulheres que em Portugal se fizeram emparedar por penitência, as da ponte de Coimbra terão sido as primeiras. A porta fechava-se a pedra e cal, e a comida entrava por uma fresta.",
+    "ru": "Из всех женщин Португалии, которые велели замуровать себя ради покаяния, затворницы у моста Коимбры, возможно, были первыми. Дверь закладывали камнем на извести, а еду подавали через узкую щель."
+   }
+  }
+ ],
+ "told": {
+  "en": "Before this convent, women lived by the bridge walled up in small cells, fed through a slit; people called the place the Cells by the Bridge. In 1174 the canoness Joana Pais began a proper convent here, on land and a vineyard of her own, and gave it to Saint Anne. Her uncle, the bishop, blessed the first stone on the saint's day, 26 July. It was a poor house and lived on what the bishops gave. The river was a hard neighbour. A paper of 1347 tells of rebuilding after great harm. The floods brought sand, the ground round the house rose, and the nuns were more than once in danger of their lives. By 1537 it stood on an islet; in 1554 a poet saw it sinking. In 1561 the bishop gave the nuns a farm at São Martinho, and they went. Their new convent on the hill was ready only in 1610.",
+  "pt": "Antes deste convento, viviam junto à ponte mulheres emparedadas em pequenas celas, alimentadas por uma fresta; o povo chamava ao lugar as Celas da Ponte. Em 1174, a cónega D. Joana Pais começou aqui um convento a sério, em terra e vinha suas, e dedicou-o a Santa Ana. O tio, bispo, benzeu a primeira pedra no dia da santa, 26 de julho. Era uma casa pobre e vivia do que os bispos davam. O rio era mau vizinho. Um documento de 1347 fala de obras depois de grande estrago. As cheias traziam areia, o chão à volta subia e as freiras correram perigo de vida mais de uma vez. Em 1537 estava num ilhéu; em 1554, um poeta viu-o afundar-se. Em 1561, o bispo deu às freiras uma quinta em São Martinho, e elas foram. O convento novo, na colina, só ficou pronto em 1610.",
+  "ru": "До этого монастыря у моста жили затворницы: их замуровывали в маленьких кельях и кормили через щель. Место звали Кельями у моста. В 1174 году канонисса Жуана Паиш начала здесь настоящий монастырь на своей земле с виноградником и посвятила его святой Анне. Её дядя-епископ освятил первый камень в день святой, 26 июля. Обитель была бедной и жила тем, что давали епископы. Река была плохим соседом. Документ 1347 года говорит о стройке после большого разрушения. Разливы несли песок, земля вокруг поднималась, и монахини не раз бывали в смертельной опасности. К 1537 году дом стоял на островке; в 1554-м поэт видел, как он тонет. В 1561 году епископ подарил монахиням имение в Сан-Мартинью, и они ушли. Новый монастырь на холме был готов только в 1610 году."
+ },
+ "looks": [
+  {
+   "from": 1184,
+   "to": 1561,
+   "sure": "guess",
+   "src": [
+    "capelo",
+    "guia"
+   ],
+   "text": "No plan or description is known. A small, poor convent: a plain church and a few low buildings round a yard, on flat ground at the water's edge above the bridge."
+  },
+  {
+   "from": 1537,
+   "to": 1600,
+   "sure": "scholar",
+   "src": [
+    "alarcao",
+    "dina1"
+   ],
+   "text": "On an islet in the river bed, sand banks round it; at the end of the century ruins on an islet above the bridge, as a print of about 1598 shows them."
+  }
+ ],
+ "pictures": [
+  "books/c1566-1598-hoefnagel-view-copy-1886-books-104.jpg",
+  "commons/c1596-1598-illustris-civitatis-conimbriae-rijksmuseum-commons-78.jpg"
+ ],
+ "open": [
+  "Its exact place is known only to about 100 metres.",
+  "Who founded it: Joana Pais by Nicolau de Santa Maria and those who follow him; other old writers, and the deed of gift of 1561, name Bishop Martinho.",
+  "How the walled-in women by the bridge were tied to the convent is not cleared up; two officers who wrote its story leave the question open.",
+  "The date the canonesses of São João came: about 1528-29 (Alarcão) or 1534 (guide of 1867)."
+ ],
+ "sources": [
+  {
+   "id": "capelo",
+   "author": "Ludovina Cartaxo Capelo, Arquivo da Universidade de Coimbra",
+   "title": "Convento de Santa Ana de Coimbra (inventory)",
+   "year": 2006,
+   "url": "https://www.uc.pt/site/assets/files/1180791/conv_santaana_coimbra.pdf",
+   "read": "whole",
+   "file": "library/web/uc-pt-site-assets-files-1180791-conv-santaana-coimbra-pdf-36f457/ludovina-cartaxo-capelo-2006-convento-de-santa-ana-de-coimbra-inventory-web-36f457.pdf"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 142-145 and notes",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 86-87",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra em 1537",
+   "year": 2022,
+   "page": "pp. 19, 71-79 and note 11",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "dina1",
+   "author": "Dina de Sousa",
+   "title": "Comer e curar no Convento de Santa Ana de Coimbra (1859 a 1871) (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171110/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santa-ana-379286",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-de-santa-ana-379286.html"
+  },
+  {
+   "id": "ferreira",
+   "author": "J. M. V. A. Ferreira; J. R. M. Caldeira",
+   "title": "Sant'Anna. Três séculos de Convento, um século de Quartel (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2006,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171115/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santana-evolucao-ao-381940",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-de-santana-evolucao-ao-381940.html"
+  }
+ ]
+}

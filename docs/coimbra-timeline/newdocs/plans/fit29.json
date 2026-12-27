@@ -1,0 +1,282 @@
+{
+ "plan": "mapa-portugal-coimbra-1929-vintage-map.jpg",
+ "pixels_of": "1300 x 940",
+ "points": [
+  {
+   "name": "prison NE end",
+   "px": [
+    1130,
+    467.5
+   ],
+   "metres": [
+    728.5,
+    163.5
+   ]
+  },
+  {
+   "name": "prison SW end",
+   "px": [
+    1075.8,
+    546.3
+   ],
+   "metres": [
+    646.0,
+    288.0
+   ]
+  },
+  {
+   "name": "prison W arm",
+   "px": [
+    1070.5,
+    515
+   ],
+   "metres": [
+    638.5,
+    217.0
+   ]
+  },
+  {
+   "name": "S Bento N corner",
+   "px": [
+    792.5,
+    493
+   ],
+   "metres": [
+    286.0,
+    183.0
+   ]
+  },
+  {
+   "name": "S Bento S corner",
+   "px": [
+    765,
+    568.8
+   ],
+   "metres": [
+    265.0,
+    280.0
+   ]
+  },
+  {
+   "name": "Santa Ana, middle",
+   "px": [
+    1050.6,
+    646.7
+   ],
+   "metres": [
+    607.0,
+    416.6
+   ]
+  },
+  {
+   "name": "Ursulines, NW end",
+   "px": [
+    850,
+    748
+   ],
+   "metres": [
+    336.5,
+    543.0
+   ]
+  },
+  {
+   "name": "Garden, S end of railings",
+   "px": [
+    964.5,
+    758.3
+   ],
+   "metres": [
+    506.2,
+    568.7
+   ]
+  },
+  {
+   "name": "Jesuits NW corner",
+   "px": [
+    598,
+    244.5
+   ],
+   "metres": [
+    37.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Jesuits SE corner",
+   "px": [
+    677.5,
+    301.3
+   ],
+   "metres": [
+    156.0,
+    -47.0
+   ]
+  },
+  {
+   "name": "Town hall NW",
+   "px": [
+    354.3,
+    153.8
+   ],
+   "metres": [
+    -284.0,
+    -258.0
+   ]
+  },
+  {
+   "name": "Santa Cruz SW front",
+   "px": [
+    355,
+    203.8
+   ],
+   "metres": [
+    -277.0,
+    -193.0
+   ]
+  },
+  {
+   "name": "University NE",
+   "px": [
+    558.8,
+    441.3
+   ],
+   "metres": [
+    -2.0,
+    115.0
+   ]
+  },
+  {
+   "name": "University NW",
+   "px": [
+    480,
+    457.5
+   ],
+   "metres": [
+    -88.0,
+    121.0
+   ]
+  },
+  {
+   "name": "Colegio Novo, middle",
+   "px": [
+    417.5,
+    246.3
+   ],
+   "metres": [
+    -189.0,
+    -127.0
+   ]
+  },
+  {
+   "name": "Artes SW corner",
+   "px": [
+    696.3,
+    336.3
+   ],
+   "metres": [
+    179.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "S Bartolomeu",
+   "px": [
+    297.5,
+    412.5
+   ],
+   "metres": [
+    -333.0,
+    95.0
+   ]
+  },
+  {
+   "name": "S Tiago",
+   "px": [
+    326.3,
+    323.8
+   ],
+   "metres": [
+    -301.0,
+    -47.0
+   ]
+  },
+  {
+   "name": "Herculano x Venancio",
+   "px": [
+    950.5,
+    426.3
+   ],
+   "metres": [
+    505.0,
+    111.5
+   ]
+  },
+  {
+   "name": "Carmo church",
+   "px": [
+    282.5,
+    27.5
+   ],
+   "metres": [
+    -384.0,
+    -425.0
+   ]
+  },
+  {
+   "name": "Santa Teresa",
+   "px": [
+    1266,
+    548.8
+   ],
+   "metres": [
+    908.0,
+    288.0
+   ]
+  },
+  {
+   "name": "Tomar x Garrett",
+   "px": [
+    1092.5,
+    420
+   ],
+   "metres": [
+    662.8,
+    107.4
+   ]
+  },
+  {
+   "name": "Republica, middle",
+   "px": [
+    955,
+    315.5
+   ],
+   "metres": [
+    512.0,
+    -37.4
+   ]
+  },
+  {
+   "name": "Direita x Carmo",
+   "px": [
+    182.5,
+    103.8
+   ],
+   "metres": [
+    -494.0,
+    -320.0
+   ]
+  }
+ ],
+ "metres = M @ (px,py,1)": [
+  [
+   1.2972432069935995,
+   -0.028468840927530437,
+   -725.025314916096
+  ],
+  [
+   0.028468840927530437,
+   1.2972432069935995,
+   -465.5781111080552
+  ]
+ ]
+}

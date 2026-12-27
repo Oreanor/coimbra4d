@@ -1,0 +1,67 @@
+// Sets the town of a snapshot: picks what stands in its year from data/*.json, sets the houses along its streets on its own relief,
+// and writes public/<snapshot>/town.json.gz.   node --experimental-strip-types scripts/town/bake.mjs [id ...] [--relief=folder] [--to=folder]
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { cityIn } from '../../lib/town/city.ts';
+import { YEARS } from '../../lib/town/years.ts';
+import { PUBLIC, groundOf } from './ground.mjs';
+import { joined } from './ends.mjs';
+import { setHouses } from './plots.mjs';
+import { readBlocks } from './outlines.mjs';
+import { seenOutlines } from './seen.mjs';
+import { bakeOrder } from './earlyPlots.mjs';
+import { fitted } from './widths.mjs';
+import { withCourts } from './courts.mjs';
+import { withLidar } from './lidar.mjs';
+
+export const readCity = () => Object.fromEntries(['streets', 'quarters', 'walls', 'monuments', 'sites'].map((name) => {
+  const file = new URL(`../../data/${name}.json`, import.meta.url);
+  return [name, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []];
+}));
+const GONE = JSON.parse(readFileSync(new URL('../../data/gone-houses.json', import.meta.url), 'utf8'));
+/** Where a building's ground floor is: as given, or the ground in the middle of its front. */
+export const settled = (m, ground) => ({ ...m, floor: m.floor ?? Math.round(ground(...m.at) * 10) / 10 });
+
+/** Prefer a snapshot built in this run to the one already in the app. */
+function readSnapshot(ref, requiredFor) {
+  if (!ref) return null;
+  const file = [process.env.AFTER, PUBLIC].filter(Boolean).map(folder => `${folder}/${ref.id}/town.json.gz`).find(existsSync);
+  if (!file && requiredFor) throw new Error(`Build ${ref.year} before ${requiredFor} with scripts/all.mjs ${ref.year} ${requiredFor}`);
+  if (!file) return null;
+  const town = JSON.parse(gunzipSync(readFileSync(file)).toString());
+  if (town.year !== ref.year) throw new Error(`Expected ${ref.year} in ${file}`);
+  return town;
+}
+export function referenceTown(year) {
+  if (year < 1000) return null;
+  if (year === 1000) return readSnapshot(YEARS.find(y => y.year === 650), year);
+  return readSnapshot(YEARS.find(y => y.year > year), year === 1185 ? year : undefined);
+}
+/** About 1570 too the plots are those of the plan of about 1880 and of the houses that still stand, as setHouses has it from 1600 on: streets and blocks keep their lines while houses are replaced one by one. */
+const plan = (year) => year >= 1560 && year < 1600 ? [seenOutlines(), readBlocks()] : [undefined, undefined];
+export function townOf(city, year, ground, after = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true) {
+  const all = cityIn(city, year), now = { ...all, streets: joined(all.streets, year) }, monuments = now.monuments.map((m) => settled(m, ground));
+  const previous = year === 1185 ? readSnapshot(YEARS.find(y => y.year === 1000), year) : undefined;
+  const houses = setHouses({ ...now, monuments, previous, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
+  const town = { year, streets: fitted(now.streets, houses, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
+  return withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours);
+}
+/** The relief of a snapshot (RELIEF: this one for all of them; LANDS: a folder of lands not yet in public/); one that has none of its own yet stands on Aeminium's. */
+export const reliefOf = (id) => { if (process.env.RELIEF) return process.env.RELIEF; const lands = `${process.env.LANDS}/${id}/dem/14`; if (process.env.LANDS && existsSync(lands)) return lands; const own = `${PUBLIC}/${id}/dem/14`; return existsSync(own) ? own : `${PUBLIC}/aeminium/dem/14`; };
+
+if (process.argv[1]?.replaceAll('\\', '/').endsWith('scripts/town/bake.mjs')) {
+  const option = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3), asked = process.argv.slice(2).filter((a) => !a.startsWith('--')), city = readCity();
+  process.env.AFTER ??= option('to') ?? '';
+  for (const { id, year } of bakeOrder(YEARS)) {
+    if (asked.length && !asked.includes(id)) continue;
+    // The survey fitter uses a baseline with ordinary planes only.
+    const town = townOf(city, year, await groundOf(option('relief') ?? reliefOf(id)), undefined,
+      !process.argv.includes('--simple-roofs'), !process.argv.includes('--no-ortho'), !process.argv.includes('--no-cmc'),
+      !process.argv.includes('--no-local-roofs'), !process.argv.includes('--no-repeated-roofs'),
+      !process.argv.includes('--no-neighbour-roofs'));
+    const folder = `${option('to') ?? PUBLIC}/${id}`, file = gzipSync(JSON.stringify(town), { level: 9 });
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(`${folder}/town.json.gz`, file);
+    console.log(id, `${town.houses.length} houses, ${town.streets.length} streets, ${town.walls.length} walls, ${town.monuments.length} buildings, ${Math.round(file.length / 1024)} KB`);
+  }
+}

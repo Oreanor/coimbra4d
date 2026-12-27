@@ -1,0 +1,486 @@
+'use client';
+
+// Coimbra through time (docs/coimbra-timeline/plan.md): the game's own map with a land of its own, without the game.
+// Ten years to choose from, each with its own land and town. The eye stays where it is when the year changes: the new one is made ready beside
+// the old, and then comes up through it as in water that was nudged (lib/passage/Passage.ts).
+// A touch on a name or a mark over a place flies there (lib/Flight.ts) and tells its story; any key of flight, the wheel or the held wheel takes over on the way.
+// W and S fly where it looks, A and D turn, the mouse turns the view at the edges of the picture and only there, holding the wheel looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys.
+//
+// Not a part of the game: only the engine's libraries are shared, and nothing in them is made for this page (lib/PlaceMap.ts).
+//
+//   ?year=aeminium|y650|qulumriya|…     which point of the timeline (lib/town/years.ts)
+//   &view=hill|river|farBank|high     where to begin
+//   &at=lng,lat &height=2 &heading=90 &tilt=0     or any place: the eye over the ground, m, and where it looks
+//   &level=low|medium|high     how rich the picture is
+//   &hour=0 … 23     by the sun; the day is always the same one in July
+//   &town=1     with the houses (while they are being drawn)
+//   &ages=1     the houses in the colours of their age
+//
+// window.__coimbra: { map, eye, passage }; passage.hold = 0 … 1 stops the wave there, to be looked at (null: on)
+
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { TownMap, type Sign } from '../lib/TownMap';
+import { asset } from '@/config/basePath';
+import { graphicsQuality } from '@/game/graphicsQuality';
+import { FORUM, NEAR_AT, NEAR_REACH, PLACES, SNAPSHOTS, VIEWS, nearTiles, type Trust } from '../lib/coimbra';
+import { inReach } from '../lib/reach';
+import { MapSheet } from './MapSheet';
+import AgePanel from './AgePanel';
+import KeysPanel from './KeysPanel';
+import Settings, { type Theme } from './Settings';
+import { Narration } from './Narration';
+import type { VoiceChoice } from '../lib/narration';
+import { PANEL_STYLE, Panel, SURENESS } from './Panel';
+import PlaceCard from './PlaceCard';
+import { EPOCHS, type HouseAge } from '../lib/town/ages';
+import { FountainSound } from '../lib/town/fountainSound';
+import type { Card } from '../lib/town/cards';
+import { FreeEye, hiddenByLand, metresFrom } from '../lib/FreeEye';
+import { Flight, isThere, type Goal } from '../lib/Flight';
+import { marksOf, type CardList } from '../lib/town/markers';
+import { Passage } from '../lib/passage/Passage';
+import { Patience } from '../lib/passage/patience';
+import { TRUST, UI, placeText, say, townAndTime, yearText } from '../lib/texts';
+import { clock } from '../lib/summerClock';
+import { plainIn } from '../lib/town/years';
+import { levelOf } from '../lib/looks/level';
+import { givesWay, nameThen, riverTrust } from '../lib/town/namesThen';
+import { type Lang } from '@/i18n/messages';
+import { useLang } from '@/i18n/react';
+import type { LngLat } from '@/world3d/mercator';
+
+const TRUST_COLOR: Record<Trust, string> = SURENESS;
+const KEYS = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyE', 'KeyQ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+declare global { interface Window { __coimbra?: { readonly map: TownMap; eye: FreeEye; passage: Passage } } }
+
+/** What was chosen before, kept by the browser if it keeps anything. */
+const recall = (what: string) => { try { return localStorage.getItem(`coimbra.${what}`); } catch { return null; } };
+const keep = (what: string, value: string) => { try { localStorage.setItem(`coimbra.${what}`, value); } catch { /* for this visit only */ } };
+
+/** the right third of the picture, for the story of a place */
+const THIRD = 'max(33.333% - 16px, 320px)';
+
+/** the hour it opens at: the sun on the town's side of the hill, from over the river */
+const START = 16;
+
+/** How hard the mouse turns the view, −1 … 1, for where it is across the picture (−1 … 1): not at all but in the outermost part. */
+const EDGE = 0.86, atEdge = (v: number) => Math.sign(v) * Math.max(0, (Math.abs(v) - EDGE) / (1 - EDGE)) ** 1.5;
+
+/** A name over a place: a building's, `top` over the sea, or one that stands without a town, `up` over the ground. */
+type Named = { id: string; site?: string; at: LngLat; trust: Trust; top?: number; up?: number; source: { text: string; url?: string };
+  /** it has no name of its own on the picture, only a story: a mark, and this is what it is called */
+  name?: Record<Lang, string>;
+  /** what it was called in the year that is shown, where that is not what it is called today */
+  called?: Record<Lang, string>;
+  /** the building under it, for whoever flies there */
+  base?: number; wide?: number; front?: number;
+  /** while the wave runs: it is not there in the year to come; it was not there before; or it is there in both, and then so */
+  gone?: boolean; fresh?: boolean; then?: Named };
+const named = (sign: Sign): Named => ({ ...sign, source: { text: sign.source } });
+const RIVER_NAME = PLACES.filter((p) => p.id === 'mondego');
+const namesOf = (map: TownMap, year: number, list: CardList): Named[] => {
+  const bodies = new Map(map.volumes.map((v) => [v.id, v])), signed = new Set(map.signs.map((s) => s.id));
+  const then = SNAPSHOTS[year].year;
+  const signs = map.signs.filter((sign) => !givesWay(sign.id, signed))
+    .map((sign) => { const v = bodies.get(sign.id); return { ...named(sign), called: nameThen(sign.id, then), base: v?.base, wide: v?.wide, front: v?.front }; });
+  const marks = marksOf(map.volumes, signed, list, SNAPSHOTS[year].year, (at) => { const [east, north] = metresFrom(at, FORUM); return inReach(east, -north); }).map((it) => ({ ...it, source: { text: it.source } }));
+  return [...signs, ...marks, ...(map.signs.length ? RIVER_NAME : year ? [] : PLACES).map((it) => it.id === 'mondego' ? { ...it, trust: riverTrust(then) } : it)];
+};
+/** a mark farther off than this stays a dot, m: only the great names are written out from afar; and a near mark gives way to a name so much farther */
+const WRITTEN = 260, GIVES_WAY = 120;
+/** the names of what is new stay lit so long, ms */
+const LIT = 5000;
+const STYLE = `
+  .cb-name { transition: box-shadow 0.9s, background-color 0.9s; }
+  [data-lit] .cb-name { background-color: var(--cb-lit) !important; box-shadow: 0 0 0 2px rgba(222, 160, 62, 0.95), 0 0 26px 6px rgba(255, 205, 110, 0.85); }
+  .cb-come { animation: cb-come 0.9s ease-out; }
+  @keyframes cb-come { from { opacity: 0; } }
+  .cb-wait { animation: cb-wait 1.8s ease-in-out infinite; }
+  @keyframes cb-wait { 50% { box-shadow: 0 0 0 6px rgba(166, 112, 34, 0.28); } }
+  .cb-sign { position: absolute; left: 0; top: 0; border: 0; padding: 0; background: none; cursor: pointer; will-change: transform; }
+  .cb-sign:hover, .cb-sign:focus-visible { z-index: 1; }
+  .cb-stem { display: block; width: 2px; height: 26px; margin: 0 auto; background: rgba(255, 252, 244, 0.86); }
+  .cb-dot { display: none; width: 13px; height: 13px; margin: 5px; border-radius: 50%; border: 3px solid; background: var(--cb-solid); box-shadow: 0 1px 4px rgba(40, 34, 26, 0.55); transition: transform 0.15s; }
+  .cb-sign[data-dot] .cb-dot { display: block; }
+  .cb-sign[data-dot]:hover .cb-dot { transform: scale(1.35); }
+  .cb-sign[data-dot] .cb-stem { display: none; }
+  .cb-sign[data-dot] .cb-name { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); opacity: 0; pointer-events: none; }
+  .cb-sign[data-dot]:hover .cb-name, .cb-sign[data-dot]:focus-visible .cb-name { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name { transition: none; } }`;
+
+/** The plate over a place; where it is and how clearly it is seen is set from outside, picture by picture. */
+const Name = memo(function Name({ id, its, trust, lang, signs, onOpen }: { id: string; its?: Record<Lang, string>; trust: Trust; lang: Lang; signs: { current: Map<string, HTMLButtonElement> }; onOpen: { current: (id: string) => void } }) {
+  const name = say(its ?? placeText(id).name, lang);
+  return <button type="button" className="cb-sign" aria-label={say(UI.about, lang, { name })} ref={(node) => { if (node) signs.current.set(id, node); else signs.current.delete(id); }}
+    onClick={(e) => { onOpen.current(id); e.currentTarget.blur(); }}
+    style={{ visibility: 'hidden' }}>
+    <span className="cb-paper cb-name" style={{ display: 'block', padding: '4px 11px', fontSize: 15, borderBottom: `3px solid ${TRUST_COLOR[trust]}`, whiteSpace: 'nowrap' }}>{name}</span>
+    <span className="cb-stem" />
+    <span className="cb-dot" style={{ borderColor: TRUST_COLOR[trust] }} />
+  </button>;
+});
+
+export default function Timeline() {
+  const host = useRef<HTMLDivElement>(null), eyeRef = useRef<FreeEye>(null), hourRef = useRef<number>(null);
+  const [share, setShare] = useState(0), [failed, setFailed] = useState(false), [open, setOpen] = useState<Named | null>(null), [names, setNames] = useState<Named[]>([]);
+  const [point, setPoint] = useState(0), snapshot = SNAPSHOTS[point], first = useRef(0), passage = useRef<Passage>(null);
+  // the year that is on its way, and the one that did not come
+  const [making, setMaking] = useState<number | null>(null), [missed, setMissed] = useState<number | null>(null);
+  const lang = useLang(), town = yearText(snapshot.id, snapshot.year);
+  // the text of the years is folded away in all of them at once, and stays so, as the theme does, until it is wanted again
+  const [folded, setFolded] = useState(false), [theme, setTheme] = useState<Theme>('light');
+  const [waterSound, setWaterSound] = useState(true), sound = useRef<FountainSound | null>(null);
+  const [voice, setVoice] = useState<VoiceChoice>('female');
+  useEffect(() => {
+    setFolded(recall('folded') === '1');
+    setTheme(recall('theme') === 'dark' ? 'dark' : 'light');
+    setVoice(recall('voice') === 'male' ? 'male' : 'female');
+  }, []);
+  const [hour, setHour] = useState(START), [keysShown, setKeysShown] = useState(false);
+  // the houses by their age: which epochs are shown (null: the houses are as they are), how many of each this year has (null: not known), and the house that was touched
+  const [ages, setAges] = useState<readonly boolean[] | null>(null), agesRef = useRef(ages), [counts, setCounts] = useState<number[] | null>(null), [house, setHouse] = useState<HouseAge | null>(null);
+  const showAges = useCallback((shown: readonly boolean[] | null) => { agesRef.current = shown; setAges(shown); if (!shown) setHouse(null); passage.current?.showAges(shown); }, []);
+  // the stories of the places (public/cards): one stays open while the years change, for it is told of each of them
+  const [card, setCard] = useState<Card | null>(null), cards = useRef<CardList>({ of: {} });
+  useEffect(() => { void fetch(asset('/cards/index.json')).then((r) => r.ok ? r.json() : null).then((list) => { if (list) cards.current = list; }).catch(() => {}); }, []);
+  // (only the last one asked for is shown, however late the answer to an earlier one comes)
+  const wanted = useRef(0), [lost, setLost] = useState(false), drop = useCallback(() => { wanted.current++; setLost(false); setCard(null); }, []);
+  const show = useCallback((id: string, site?: string, place?: Named) => {
+    const turn = ++wanted.current, its = cards.current.of[id] ?? (site ? cards.current.of[site] : undefined);
+    setLost(false);
+    if (!its) { if (place) { setCard(null); setOpen(place); } return; }
+    void fetch(asset(`/cards/${its}.json`)).then((r) => { if (!r.ok) throw new Error(`card ${its}: ${r.status}`); return r.json() as Promise<Card>; }).then((it) => { if (turn === wanted.current) { setOpen(null); setCard(it); } })
+      .catch((error) => { console.warn('[timeline]', error); if (turn !== wanted.current) return; setCard(null); if (place) setOpen(place); setLost(true); });
+  }, []);
+  const signs = useRef(new Map<string, HTMLButtonElement>()), onName = useRef<(id: string) => void>(() => {});
+
+  // (the address is the browser's: it is read after the first picture of the page)
+  const [asked, setAsked] = useState(false), [blind, setBlind] = useState(false);
+  useEffect(() => {
+    const p = new URLSearchParams(location.search), eye = eyeRef.current = new FreeEye();
+    eye.go(VIEWS.find((v) => v.id === p.get('view')) ?? VIEWS[2]);
+    const place = p.get('at')?.split(',').map(Number), number = (name: string, or: number) => p.has(name) ? Number(p.get(name)) : or;
+    if (place?.length === 2 && place.every(Number.isFinite)) eye.at = [place[0], place[1]];
+    eye.height = number('height', eye.height); eye.heading = number('heading', eye.heading); eye.tilt = number('tilt', eye.tilt);
+    hourRef.current = Math.floor(number('hour', START)) % 24;
+    if (p.get('ages') === '1') showAges(EPOCHS.map(() => true));
+    const year = SNAPSHOTS.findIndex((it) => it.id === p.get('year') || String(it.year) === p.get('year'));
+    if (year > 0) { first.current = year; setPoint(year); }
+    // (nothing here can be shown without it: said in words, not with the framework's own page)
+    if (!document.createElement('canvas').getContext('webgl2')) { setBlind(true); return; }
+    setAsked(true);
+  }, [showAges]);
+
+  useEffect(() => {
+    if (!asked) return;
+    const p = new URLSearchParams(location.search), container = host.current!, eye = eyeRef.current!;
+    const here = (path: string) => new URL(asset(path), location.origin).href.replace(/%7B/g, '{').replace(/%7D/g, '}');
+    const make = (point: number, beside?: TownMap) => {
+      const snapshot = SNAPSHOTS[point];
+      const map = new TownMap({ beside, container, center: FORUM, zoom: 16, pitch: 80, bearing: 0, maxPitch: 175, region: 'Portugal', level: levelOf(p.get('level')), town: p.get('town') === '0' ? undefined : here(snapshot.town),
+        place: { year: snapshot.year, tiles: here(snapshot.tiles), dem: here(snapshot.dem), plants: here(snapshot.plants), leaves: here('/plants/leaves.webp'), at: NEAR_AT, reach: NEAR_REACH, far: here(snapshot.far), plain: plainIn(snapshot.year) } });
+      map.setRelief(true);
+      map.setInteractive({ pan: false, rotate: false });
+      map.setHour(hour, true);
+      map.showAges(agesRef.current);
+      map.applyLook(graphicsQuality('ultra', window.devicePixelRatio || 1));
+      return map;
+    };
+    let hour = hourRef.current ?? START, shown: Named[] = [], point = first.current, ready = false;
+    /** when each new name was lit */
+    const lit = new Map<string, number>();
+    const years = passage.current = new Passage(make, point, {
+      wished: (making, missed) => { setMaking(making); setMissed(missed); },
+      coming: (year, map) => {
+        const now = shown.filter((it) => !it.fresh), next = new Map((map ? namesOf(map, year, cards.current) : []).map((it) => [it.id, it])), old = new Set(now.map((it) => it.id));
+        shown = map ? [...now.map((it) => ({ ...it, gone: !next.has(it.id), then: next.get(it.id) })), ...[...next.values()].filter((it) => !old.has(it.id)).map((it) => ({ ...it, fresh: true }))]
+          : now.map((it) => ({ ...it, gone: undefined, then: undefined }));
+        // (a few at a time: eighty new ones at once would stop the picture)
+        const all = shown, more = (n: number) => { if (shown !== all) return; setNames(all.slice(0, n)); if (n < all.length) setTimeout(more, 60, n + 8); };
+        more(now.length + 8);
+      },
+      year: (year) => {
+        point = year; first.current = year;
+        setPoint(year); setOpen(null); setHouse(null);
+        const url = new URL(location.href);
+        url.searchParams.set('year', String(SNAPSHOTS[year].year));
+        history.replaceState(history.state, '', url);
+      },
+      ended: (year) => { shown = namesOf(years.front, year, cards.current); heights.clear(); setNames(shown); setCounts(years.front.ages); },
+    });
+    setHour(hour);
+    onName.current = (id) => { const it = shown.find((p) => p.id === id); if (!it) return; show(id, it.site, it.name ? undefined : it); flyTo(it); };
+    window.__coimbra = { get map() { return years.front; }, eye, passage: years };
+    const audible = recall('fountainSound') !== '0';
+    setWaterSound(audible);
+    const fountains = sound.current = new FountainSound(asset('/audio/fountain.wav'), audible);
+    let heard = 0;
+
+    /** To a place one has touched: over the roofs and down before it; it stays where it is if one stands before it already. */
+    const flyTo = (it: Named) => {
+      const map = years.front, land = it.base ?? map.groundAt(it.at, null);
+      if (!ready || eye.altitude == null || land == null) return;
+      const body = map.volumes.find((v) => v.id === it.id), goal: Goal = { at: it.at, base: land, top: body?.top ?? it.top ?? land + (it.up ?? 10), wide: it.wide ?? 40, front: it.front };
+      const from = { at: eye.at, altitude: eye.altitude, heading: eye.heading, tilt: eye.tilt };
+      if (isThere(from, goal, map)) return;
+      eye.flight = new Flight(from, goal, map);
+      if (calm.matches) eye.glide(eye.flight.seconds);
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const down = new Set<string>();
+    let frame = 0, last = performance.now(), told = -1, looked = 0;
+    const patience = new Patience();
+    const heights = new Map<string, number>(), hidden = new Set<string>(), covered = new Set<string>(), crowded = new Set<string>();
+    let hung = -1, asking = 0;
+    /** The names over the places: always as big, dimmer behind a hill; of two that would lie on one another the nearer place keeps its own. */
+    const hang = (now: number) => {
+      const look = now - looked > 250, map = years.front;
+      // (where they hang is taken from the picture on the screen: without a new one there is nothing to move)
+      if (!look && map.pictures === hung && !years.running) return;
+      hung = map.pictures;
+      if (look) looked = now;
+      const { clientWidth, clientHeight } = container, taken: [number, number, number, number][] = [], seenNow: { place: Named; top: number; x: number; y: number; far: number }[] = [];
+      for (const it of shown) {
+        const sign = signs.current.get(it.id);
+        if (!sign) continue;
+        // the wave takes the old names with it and leaves the new ones lit
+        const share = it.gone || it.fresh || it.then ? years.passed() : 0, place = it.then && share > 0.5 ? it.then : it, there = it.gone ? 1 - share : it.fresh ? share : 1;
+        if (it.fresh && share > 0.4 && !lit.has(it.id)) { lit.set(it.id, now); sign.dataset.lit = ''; }
+        else if (lit.has(it.id) && now - lit.get(it.id)! > LIT) { lit.delete(it.id); delete sign.dataset.lit; }
+        sign.dataset.there = there.toFixed(2);
+        if (there < 0.02) { sign.style.visibility = 'hidden'; continue; }
+        if (look && place.top == null) {
+          const land = map.groundAt(place.at, null);
+          if (land != null) heights.set(place.id, land + (place.up ?? 0));
+        }
+        const top = place.top ?? heights.get(place.id), at = top == null ? null : map.project(place.at, top);
+        const seen = !!at && at.x > -200 && at.y > -60 && at.x < clientWidth + 200 && at.y < clientHeight + 60;
+        if (look && seen && eye.altitude != null) hidden[hiddenByLand((q) => map.groundAt(q, null), eye.at, eye.altitude, place.at, top!) ? 'add' : 'delete'](place.id);
+        if (seen) seenNow.push({ place, top: top!, x: at.x, y: at.y, far: Math.hypot(...metresFrom(place.at, eye.at)) });
+        else sign.style.visibility = 'hidden';
+      }
+      // whether houses stand before them: a few at a time, by turns, as many as a picture has time for
+      if (eye.altitude != null) for (let n = 0, start = performance.now(); n < seenNow.length && performance.now() - start < 0.6; n++) {
+        const { place, top, far } = seenNow[asking++ % seenNow.length];
+        covered[far > 25 && map.behindHouses(eye.at, eye.altitude, place.at, top) ? 'add' : 'delete'](place.id);
+      }
+      // (down in a street, or among the roofs, the name of a far place would hang on the wall before one's eyes as if it were this house's)
+      const inStreet = eye.height < 30, away = ({ place, far }: { place: Named; far: number }) => inStreet && far > 60 && covered.has(place.id) && !lit.has(place.id);
+      if (look) {
+        crowded.clear(); const dots: [number, number][] = [];
+        // (what has just come goes before what one has seen already)
+        const order = (it: { place: Named; far: number }) => it.far + (hidden.has(it.place.id) || covered.has(it.place.id) ? 1e5 : 0) - (lit.has(it.place.id) ? 2e5 : 0) + (it.place.name ? GIVES_WAY : 0);
+        const over = (box: readonly number[]) => taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]), small: { place: Named; x: number; y: number }[] = [];
+        for (const it of [...seenNow].sort((a, b) => order(a) - order(b))) {
+          if (away(it)) continue;
+          const { place, x, y } = it, sign = signs.current.get(place.id)!, w = (sign.firstElementChild as HTMLElement).offsetWidth / 2 + 3, box: [number, number, number, number] = [x - w, y - 58, x + w, y - 24];
+          if (place.name && it.far > WRITTEN && !lit.has(place.id) || over(box)) small.push(it); else { taken.push(box); delete sign.dataset.dot; }
+        }
+        // those there is no room for are dots, and of two dots on one another the nearer one
+        for (const { place, x, y } of small) {
+          signs.current.get(place.id)!.dataset.dot = '';
+          if (over([x - 8, y - 20, x + 8, y - 4]) || dots.some(([u, v]) => Math.hypot(u - x, v - y) < 17)) crowded.add(place.id); else dots.push([x, y]);
+        }
+      }
+      for (const it of seenNow) {
+        const { place, x, y } = it, sign = signs.current.get(place.id)!;
+        sign.style.visibility = crowded.has(place.id) || away(it) ? 'hidden' : 'visible';
+        sign.style.opacity = String(((hidden.has(place.id) || covered.has(place.id)) && !lit.has(place.id) ? 0.45 : 1) * Number(sign.dataset.there ?? 1));
+        sign.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+      }
+    };
+    const step = (now: number) => {
+      frame = requestAnimationFrame(step);
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (ready && eye.altitude != null && now - heard >= 50) {
+        heard = now;
+        const [east, north] = metresFrom(eye.at, FORUM);
+        fountains.listen(years.fountainFlows(), east, eye.altitude, -north, eye.heading);
+      }
+      const held = (a: string, b: string) => (down.has(a) ? 1 : 0) - (down.has(b) ? 1 : 0);
+      const axis = (n: number) => Math.max(-1, Math.min(1, n));
+      if (eye.flight) { eye.glide(dt); eye.show(years, container.clientHeight); hang(now); return; }
+      const turnBy = axis(held('KeyD', 'KeyA') + held('ArrowRight', 'ArrowLeft'));
+      eye.turn(turnBy, dt);
+      // the mouse turns the view only at the edges of the picture, the faster the nearer; in the middle one can aim in peace, in flight too
+      if (!looking) {
+        const right = atEdge(nose.x), up = -atEdge(nose.y), flying = !!(held('KeyW', 'KeyS') || held('ArrowUp', 'ArrowDown') || Math.abs(eye.pace) > 0.4);
+        if (right || up) eye.look(right * 60 * dt, up * 34 * dt);
+        if (up && flying) eye.rise(up * Math.max(14, eye.height * 0.55) * dt);
+      }
+      const was = eye.at, wasAlt = eye.altitude;
+      eye.fly(axis(held('KeyW', 'KeyS') + held('ArrowUp', 'ArrowDown')), held('KeyE', 'KeyQ'), down.has('ShiftLeft') || down.has('ShiftRight'), dt);
+      eye.hold(years, was, wasAlt);
+      eye.show(years, container.clientHeight);
+      hang(now);
+      if (!ready) {
+        const map = years.front;
+        let next = told, lost = false;
+        try { next = map.placeShare(); } catch (error) { console.warn('[timeline]', error); lost = true; }
+        if (Math.floor(next * 100) !== Math.floor(told * 100)) { told = next; setShare(next); }
+        if (lost || map.farError || map.townError || patience.over(next, now, map.loadSteps, map.building)) setFailed(true);
+        if (next >= 1) { ready = true; shown = namesOf(map, point, cards.current); setNames(shown); setCounts(map.ages); setShare(1); setTimeout(() => void ahead(), 1500); }
+      }
+    };
+    frame = requestAnimationFrame(step);
+    /** The files of the other years come into the browser's store once the page is open, the nearest years first, a few at a time: then a year asked for has only to be built. */
+    const stop = new AbortController();
+    const ahead = async () => {
+      const urls = SNAPSHOTS.map((it, i) => ({ it, away: Math.abs(i - point) })).filter(({ away }) => away).sort((a, b) => a.away - b.away)
+        .flatMap(({ it }) => [it.town, it.plants, it.far, ...nearTiles().flatMap(({ tile: { x, y, z } }) => [it.tiles, it.dem].map((path) => path.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))))]);
+      const one = async () => {
+        while (urls.length && !stop.signal.aborted) {
+          // Leave the browser's connections to the year being built, even on a slow server.
+          if (years.preparing) { await new Promise(resolve => setTimeout(resolve, 350)); continue; }
+          const url = urls.shift()!;
+          if ([point, ...years.atHand].some(i => url.startsWith('/' + SNAPSHOTS[i].id + '/'))) continue;
+          await fetch(here(url), { priority: 'low', signal: stop.signal }).then(r => r.arrayBuffer()).catch(() => {});
+        }
+      };
+      await Promise.all([one(), one(), one()]);
+    };
+
+    const later = (e: KeyboardEvent) => {
+      if (e.code !== 'KeyT' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      hour = hourRef.current = (hour + (e.shiftKey ? 23 : 1)) % 24;
+      years.setHour(hour);
+      setHour(hour);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (KEYS.has(e.code)) { e.preventDefault(); eye.flight = null; }
+      if (e.type === 'keydown') down.add(e.code); else down.delete(e.code);
+      if (e.type !== 'keydown' || e.repeat) return;
+      if (e.code === 'KeyK' || e.code === 'Escape') { if (ready) setKeysShown((on) => !on); return; }
+      const digit = /^Digit([0-9])$/.exec(e.code), { wish } = years.wishes, to = digit ? (Number(digit[1]) || 10) - 1 : e.code === 'BracketRight' ? wish + 1 : e.code === 'BracketLeft' ? wish - 1 : -1;
+      if (ready && SNAPSHOTS[to]) years.ask(to);
+    };
+    let looking = false;
+    const nose = { x: 0, y: 0 };
+    const aim = (e: PointerEvent) => {
+      const box = container.getBoundingClientRect();
+      nose.x = ((e.clientX - box.left) / box.width) * 2 - 1;
+      nose.y = ((e.clientY - box.top) / box.height) * 2 - 1;
+    };
+    const turn = (e: PointerEvent) => {
+      aim(e);
+      if (!looking && !(e.buttons & 4)) return;
+      const degrees = 60 / container.clientHeight;
+      eye.look(-e.movementX * degrees, e.movementY * degrees);
+    };
+    const leave = () => { nose.x = 0; nose.y = 0; };
+    // a touch, not a turn of the head: the building under it tells its story
+    let touch: { x: number; y: number; at: number } | null = null;
+    const hold = (e: PointerEvent) => {
+      container.setPointerCapture(e.pointerId);
+      if (e.button === 1) { e.preventDefault(); eye.flight = null; looking = true; touch = null; container.style.cursor = 'grabbing'; return; }
+      touch = e.button === 0 ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
+    };
+    const lift = (e: PointerEvent) => {
+      if (looking && (e.button === 1 || !(e.buttons & 4))) { looking = false; container.style.cursor = ''; }
+      if (!touch || Math.hypot(e.clientX - touch.x, e.clientY - touch.y) > 5 || performance.now() - touch.at > 500) return;
+      const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const, its = agesRef.current ? years.front.yearsAt(...at) : null;
+      if (its) { setHouse(its); return; }
+      const it = years.front.pick(...at);
+      if (it) show(it.id, it.site, shown.find((p) => p.id === it.id));
+    };
+    const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
+    const rest = () => { down.clear(); looking = false; container.style.cursor = ''; };
+    const hush = (e: Event) => { if ((e as MouseEvent).button === 1) e.preventDefault(); };
+    window.addEventListener('keydown', later);
+    window.addEventListener('keydown', key);
+    window.addEventListener('keyup', key);
+    window.addEventListener('blur', rest);
+    container.addEventListener('pointerdown', hold);
+    container.addEventListener('pointermove', turn);
+    container.addEventListener('pointerleave', leave);
+    container.addEventListener('pointerup', lift);
+    container.addEventListener('pointercancel', rest);
+    container.addEventListener('mousedown', hush);
+    container.addEventListener('auxclick', hush);
+    container.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      cancelAnimationFrame(frame);
+      stop.abort();
+      window.removeEventListener('keydown', later);
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('keyup', key);
+      window.removeEventListener('blur', rest);
+      container.removeEventListener('pointerdown', hold);
+      container.removeEventListener('pointermove', turn);
+      container.removeEventListener('pointerleave', leave);
+      container.removeEventListener('pointerup', lift);
+      container.removeEventListener('pointercancel', rest);
+      container.removeEventListener('mousedown', hush);
+      container.removeEventListener('auxclick', hush);
+      container.removeEventListener('wheel', wheel);
+      delete window.__coimbra;
+      passage.current = null;
+      fountains.dispose();
+      sound.current = null;
+      years.remove();
+    };
+  }, [asked, show]);
+
+  useEffect(() => { document.title = `${say(UI.title, lang)}`; }, [lang]);
+
+  const ready = share >= 1, about = open && placeText(open.id), [place, time] = townAndTime(say(town.name, lang));
+  const fold = () => { setFolded(!folded); keep('folded', folded ? '0' : '1'); };
+  const detail = !!card || !!(open && about), beside = detail ? `calc(${THIRD} + 28px)` : 256, third = { position: 'absolute', right: 16, top: 66, bottom: 16, width: THIRD } as const;
+  const label = (i: number) => i === SNAPSHOTS.length - 1 ? say(UI.now, lang) : String(SNAPSHOTS[i].year);
+  return <main className="cb-root" data-theme={theme} style={{ position: 'fixed', inset: 0, overflow: 'hidden', userSelect: 'none' }}>
+    <style>{STYLE + PANEL_STYLE}</style>
+    <div ref={host} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />
+    {names.map(({ id, name, called, trust }) => <Name key={id} id={id} its={name ?? called} trust={trust} lang={lang} signs={signs} onOpen={onName} />)}
+    <Narration lang={lang} preference={voice} year={snapshot.year}>
+    {/* the point of time, under it the ages of the houses, and at the foot the line of time: one below the other, however long they are */}
+    <div style={{ position: 'absolute', left: 16, top: 16, right: beside, bottom: 16, display: 'flex', flexDirection: 'column', gap: 10, pointerEvents: 'none' }}>
+      <div style={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+          <Panel of={snapshot.id} name={place} under={[...new Set([time, say(town.story.when, lang)])].filter(Boolean).join(' · ')} big level={1} lang={lang}
+            onFold={fold} style={folded ? { flexShrink: 0 } : { minHeight: 150 }}
+            story={`${say(town.name, lang)}. ${say(town.story.text, lang)} ${say(UI.certain, lang)}. ${say(town.note, lang)}`}>
+            {!folded && <div key={snapshot.id} className="cb-come">
+              {say(town.story.text, lang)}
+              <div style={{ marginTop: 10, fontSize: 13, opacity: 0.8 }}><b>{say(UI.certain, lang)}.</b> {say(town.note, lang)}</div>
+            </div>}
+          </Panel>
+        {ages && counts && <AgePanel counts={counts} shown={ages} house={house} lang={lang} onShow={showAges} onClose={() => showAges(null)} />}
+        {lost && <div role="status" className="cb-paper cb-come" style={{ flex: 'none', padding: '7px 14px' }}>{say(UI.lost, lang)}</div>}
+      </div>
+      {counts && <button type="button" className="cb-paper cb-button" aria-pressed={!!ages} style={{ flex: 'none', alignSelf: 'flex-start', pointerEvents: 'auto' }}
+        onClick={(e) => { showAges(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
+      {/* the line of time: a point for every year, the one it shows filled */}
+      <nav className="cb-paper" aria-label={say(UI.years, lang)} style={{ flex: 'none', padding: '8px 12px', display: 'flex', pointerEvents: 'auto' }}>
+        {SNAPSHOTS.map((it, i) => <button key={it.id} type="button" aria-current={i === point ? 'date' : undefined} title={say(yearText(it.id, it.year).name, lang)} onClick={(e) => { if (ready) passage.current?.ask(i); e.currentTarget.blur(); }}
+          style={{ flex: 1, position: 'relative', border: 0, padding: 0, background: 'none', color: 'inherit', font: `${i === point ? 600 : 400} clamp(11px, 3vw, 14px)/1.2 Georgia, serif`, cursor: 'pointer' }}>
+          <span aria-hidden="true" style={{ position: 'absolute', left: i ? 0 : '50%', right: i < SNAPSHOTS.length - 1 ? 0 : '50%', top: 6, height: 2, background: 'var(--cb-line)' }} />
+          <span aria-hidden="true" className={i === making ? 'cb-wait' : undefined} style={{ position: 'relative', display: 'block', width: 10, height: 10, margin: '0 auto 4px', borderRadius: 7, border: '2px solid var(--cb-accent)', background: i === point ? 'var(--cb-accent)' : 'var(--cb-solid)' }} />
+          {label(i)}
+        </button>)}
+      </nav>
+    </div>
+    {(making ?? missed) != null && <div role="status" className="cb-paper cb-come" style={{ position: 'absolute', right: beside, bottom: 84, padding: '7px 14px' }}>
+      {say(making != null ? UI.making : UI.missed, lang, { year: label((making ?? missed)!) })}
+    </div>}
+    {ready && keysShown && <KeysPanel hour={clock(hour)} lang={lang} onClose={() => setKeysShown(false)} />}
+    {card && <PlaceCard card={card} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
+    {open && about && <Panel of={open.id} name={say(about.name, lang)} under={say(TRUST[open.trust], lang)} underColor={TRUST_COLOR[open.trust]} lang={lang} onClose={() => setOpen(null)} style={third}
+      story={`${say(about.name, lang)}. ${say(about.about, lang)} ${say(UI.today, lang)}. ${say(about.today, lang)}`}>
+      <div>{say(about.about, lang)}</div>
+      <div style={{ marginTop: 10 }}><b>{say(UI.today, lang)}.</b> {say(about.today, lang)}</div>
+      <div style={{ marginTop: 10 }}><b>{say(UI.source, lang)}.</b> {open.source.url ? <a href={open.source.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{open.source.text}</a> : open.source.text}</div>
+    </Panel>}
+    {ready && <Settings lang={lang} theme={theme} onTheme={(it) => { setTheme(it); keep('theme', it); }} onKeys={() => setKeysShown(true)}
+      onVoice={(it) => { setVoice(it); keep('voice', it); }}
+      waterSound={waterSound} onWaterSound={(on) => {
+        sound.current?.setEnabled(on); setWaterSound(on); keep('fountainSound', on ? '1' : '0');
+      }} />}
+    </Narration>
+    <MapSheet sheet={snapshot.sheet} lang={lang} hidden={detail} />
+    {!ready && <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'var(--cb-ground)', color: 'var(--cb-ink)', font: '20px Georgia, serif' }}>
+      {say(blind ? UI.blind : failed ? UI.failed : UI.loading, lang, { share: Math.floor(share * 100) })}
+    </div>}
+  </main>;
+}

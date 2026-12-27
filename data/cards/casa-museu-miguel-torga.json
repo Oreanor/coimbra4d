@@ -1,0 +1,307 @@
+{
+ "id": "casa-museu-miguel-torga",
+ "kind": "villa",
+ "name": {
+  "en": "Miguel Torga House Museum",
+  "pt": "Casa-Museu Miguel Torga",
+  "ru": "Дом-музей Мигела Торги"
+ },
+ "also": [
+  "Casa de Miguel Torga"
+ ],
+ "at": [
+  -8.40711,
+  40.215315
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1952,
+ "short": {
+  "en": "The plain family house of the poet Miguel Torga, who by day was the ear, nose and throat doctor Adolfo Rocha. He lived here from 1953 until his death in 1995, and planted at the door the heather he had named himself after.",
+  "pt": "A casa simples do poeta Miguel Torga, que de dia era o médico Adolfo Rocha, de ouvidos, nariz e garganta. Viveu aqui de 1953 até morrer, em 1995, e plantou à porta a urze de que tirou o nome.",
+  "ru": "Простой семейный дом поэта Мигела Торги, который днём был врачом Адолфу Рошей и лечил уши, нос и горло. Он жил здесь с 1953 года до смерти в 1995-м и посадил у входа вереск, по которому взял себе имя."
+ },
+ "life": [
+  {
+   "year": 1952,
+   "until": 1953,
+   "what": "built",
+   "patron": "Adolfo Correia da Rocha (Miguel Torga)",
+   "master": "Manuel Travassos Valdez",
+   "sure": "document",
+   "src": [
+    "town2020",
+    "town2024"
+   ],
+   "text": {
+    "en": "The architect Manuel Travassos Valdez, a friend of the family, designed the house; it was built in 1952 and 1953. Its lines are calm and plain, at a time when many builders still dressed houses in old styles.",
+    "pt": "O arquiteto Manuel Travassos Valdez, amigo da família, desenhou a casa, construída em 1952 e 1953. As linhas são calmas e simples, numa época em que muitos ainda vestiam as casas de estilos antigos.",
+    "ru": "Дом нарисовал архитектор Мануэл Травасуш Валдеш, друг семьи; построили его в 1952 и 1953 годах. Линии спокойные и простые, хотя тогда дома ещё любили наряжать под старину."
+   }
+  },
+  {
+   "year": 1953,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "andrade",
+    "rocha"
+   ],
+   "text": {
+    "en": "The writer moved in with his wife, Andrée Crabbé, from a small house by the river road. Soon a daughter, Clara, was born.",
+    "pt": "O escritor mudou-se para cá com a mulher, Andrée Crabbé, vindo de uma casa pequena na estrada junto ao rio. Em breve nasceu a filha, Clara.",
+    "ru": "Писатель переехал сюда с женой, Андре Краббе, из маленького дома у дороги вдоль реки. Вскоре родилась дочь Клара."
+   }
+  },
+  {
+   "year": 1995,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "town2024"
+   ],
+   "text": {
+    "en": "Miguel Torga died in Coimbra on 17 January.",
+    "pt": "Miguel Torga morreu em Coimbra a 17 de janeiro.",
+    "ru": "17 января Мигел Торга умер в Коимбре."
+   }
+  },
+  {
+   "year": 2004,
+   "what": "sold",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 22 December the town decided to buy the house for a museum. His daughter gave the furniture, the books and the pictures.",
+    "pt": "A 22 de dezembro a Câmara decidiu comprar a casa para fazer um museu. A filha deu o recheio: móveis, livros e quadros.",
+    "ru": "22 декабря город решил купить дом под музей. Мебель, книги и картины подарила дочь."
+   }
+  },
+  {
+   "year": 2007,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "town2024"
+   ],
+   "text": {
+    "en": "The museum opened on 12 August, the day Torga would have been a hundred years old.",
+    "pt": "O museu abriu a 12 de agosto, no dia em que Torga faria cem anos.",
+    "ru": "Музей открылся 12 августа, в день, когда Торге исполнилось бы сто лет."
+   }
+  },
+  {
+   "year": 2020,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "town2020"
+   ],
+   "text": {
+    "en": "On 27 March the state listed the house as a monument of public interest: less for its walls than for the life and the talk it had seen.",
+    "pt": "A 27 de março o Estado classificou a casa como monumento de interesse público: menos pelas paredes do que pela vida e pelas conversas que viu.",
+    "ru": "27 марта государство взяло дом под охрану: не столько за стены, сколько за жизнь и разговоры, которые они видели."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1952,
+   "to": 1995,
+   "sure": "document",
+   "src": [
+    "town2020",
+    "town2024"
+   ],
+   "who": {
+    "en": "Adolfo Correia da Rocha, known as Miguel Torga (1907-1995)",
+    "pt": "Adolfo Correia da Rocha, Miguel Torga (1907-1995)",
+    "ru": "Адолфу Коррейя да Роша, он же Мигел Торга (1907–1995)"
+   },
+   "how": {
+    "en": "Had it built",
+    "pt": "Mandou-a construir",
+    "ru": "Построил для себя"
+   }
+  },
+  {
+   "from": 1995,
+   "to": 2005,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "His family",
+    "pt": "A família",
+    "ru": "Его семья"
+   },
+   "how": {
+    "en": "By inheritance",
+    "pt": "Por herança",
+    "ru": "По наследству"
+   }
+  },
+  {
+   "from": 2005,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "town2020"
+   ],
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Bought after the decision of 22 December 2004",
+    "pt": "Comprada na sequência da decisão de 22 de dezembro de 2004",
+    "ru": "Купил по решению от 22 декабря 2004 года"
+   }
+  }
+ ],
+ "best": {
+  "from": 1953,
+  "to": 1995,
+  "sure": "scholar",
+  "src": [
+   "rocha",
+   "town2020"
+  ],
+  "text": {
+   "en": "Forty-two years in one house. Every day he went down to his surgery on Largo da Portagem by tram or trolleybus, stopping at the printer's, the bookshops and the café table of his friends. Here he wrote, and here friends, politicians and writers came to talk. Much of his Diary, sixteen volumes in all, belongs to these years.",
+   "pt": "Quarenta e dois anos na mesma casa. Todos os dias descia ao consultório, no Largo da Portagem, de elétrico ou de trólei, passando pela tipografia, pelas livrarias e pela mesa de café dos amigos. Aqui escrevia, e aqui vinham conversar amigos, políticos e escritores. Boa parte do Diário, dezasseis volumes ao todo, é destes anos.",
+   "ru": "Сорок два года в одном доме. Каждый день он ехал на трамвае или троллейбусе в свой кабинет на площади Портажен, а по пути заходил в типографию, в книжные лавки и в кафе к друзьям. Здесь он писал, и сюда приходили поговорить друзья, политики и писатели. К этим годам относится большая часть его «Дневника», а в нём шестнадцать томов."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "town2024",
+   "town2020"
+  ],
+  "text": {
+   "en": "It is the town's museum, Praceta Fernando Pessoa 3. In 2024 it was open on weekdays from 14:00 to 17:30, and guided visits were free. Inside are his furniture, books, manuscripts and pictures.",
+   "pt": "É um museu municipal, na Praceta Fernando Pessoa, 3. Em 2024 abria nos dias úteis das 14h00 às 17h30, com visitas guiadas gratuitas. Dentro estão os móveis, os livros, os manuscritos e os quadros dele.",
+   "ru": "Это городской музей на площади Фернанду Песоа, 3. В 2024 году он работал по будням с 14:00 до 17:30, экскурсии были бесплатными. Внутри его мебель, книги, рукописи и картины."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "torga2",
+    "town2024"
+   ],
+   "text": {
+    "en": "Torga is a small wild heather of the northern hills where he was born. The young doctor Adolfo Rocha took it for his writer's name in 1934, and Miguel in honour of Cervantes and Unamuno. Beside the entrance of this house he planted the heather itself.",
+    "pt": "Torga é uma urze brava dos montes do Norte onde ele nasceu. Em 1934 o jovem médico Adolfo Rocha fez dela o seu nome de escritor, e pôs-lhe Miguel em homenagem a Cervantes e a Unamuno. À entrada desta casa plantou a própria urze.",
+    "ru": "Торга — это дикий вереск северных холмов, где он родился. В 1934 году молодой врач Адолфу Роша взял это слово писательским именем, а Мигелом назвался в честь Сервантеса и Унамуно. У входа в этот дом он посадил сам вереск."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "rocha",
+    "andrade"
+   ],
+   "text": {
+    "en": "For more than fifty years he had two trades. A plate on Largo da Portagem said: Adolfo Rocha, ears, nose and throat. When patients grew fewer, he wrote at the same desk, looking out over the river.",
+    "pt": "Durante mais de cinquenta anos teve dois ofícios. No Largo da Portagem uma placa dizia: Adolfo Rocha, ouvidos, nariz e garganta. Quando os doentes rareavam, escrevia à mesma mesa, com o rio à frente.",
+    "ru": "Больше пятидесяти лет у него было два ремесла. На площади Портажен висела табличка: «Адолфу Роша, уши, нос, горло». Когда больных стало меньше, он писал за тем же столом, глядя на реку."
+   }
+  }
+ ],
+ "told": {
+  "en": "This house is so plain that you might walk past. Look for the heather by the door. In the north, where the poet was born in 1907, they call it torga. The young doctor Adolfo Rocha took that word as his writer's name: Miguel Torga. The house was drawn by a friend, the architect Manuel Travassos Valdez, and built in 1952 and 1953. The poet moved in with his wife Andrée, and soon they had a daughter, Clara. Every day he went down to the town, to his surgery on Largo da Portagem, where the plate said ears, nose and throat. Friends, writers and politicians came here to talk, and here he wrote. He stayed until his death in 1995. Then the town bought the house, his daughter gave what was in it, and on the day he would have been a hundred, 12 August 2007, it opened as a museum. The heather is what greets you first.",
+  "pt": "Esta casa é tão simples que se pode passar sem a ver. Procure a urze junto à porta. No Norte, onde o poeta nasceu em 1907, chamam-lhe torga. O jovem médico Adolfo Rocha fez dessa palavra o seu nome de escritor: Miguel Torga. A casa foi desenhada por um amigo, o arquiteto Manuel Travassos Valdez, e construída em 1952 e 1953. O poeta mudou-se com a mulher, Andrée, e em breve tiveram uma filha, Clara. Todos os dias descia à cidade, ao consultório do Largo da Portagem, onde a placa dizia ouvidos, nariz e garganta. Aqui vinham conversar amigos, escritores e políticos, e aqui escrevia. Ficou até morrer, em 1995. Depois a Câmara comprou a casa, a filha deu o recheio, e no dia em que ele faria cem anos, 12 de agosto de 2007, abriu como museu. É a urze que primeiro nos recebe.",
+  "ru": "Дом такой простой, что можно пройти мимо. Ищите у двери вереск. На севере, где поэт родился в 1907 году, его называют «торга». Молодой врач Адолфу Роша взял это слово писательским именем: Мигел Торга. Дом нарисовал его друг, архитектор Мануэл Травасуш Валдеш, а построили его в 1952 и 1953 годах. Поэт переехал сюда с женой Андре, и вскоре у них родилась дочь Клара. Каждый день он спускался в город, в свой кабинет на площади Портажен, где на табличке стояло: уши, нос, горло. А сюда приходили поговорить друзья, писатели и политики, и здесь он писал. Он прожил тут до смерти в 1995 году. Потом дом купил город, дочь подарила то, что в нём было, и в день, когда ему исполнилось бы сто лет, 12 августа 2007 года, открылся музей. Первым вас встречает вереск."
+ },
+ "looks": [
+  {
+   "from": 1953,
+   "sure": "document",
+   "src": [
+    "photo",
+    "town2020"
+   ],
+   "text": "A detached house of two floors, plain white walls without ornament, on a raised garden behind a low curved retaining wall of white render with a dark stone coping, on a small round square. Low-pitched roof of orange-red clay tiles with a wide eave and white cornice. The left two thirds of the front are opened: below, an arcade of three broad round arches with a paved porch behind; above it a deep covered terrace under the main roof, carried by two slim round grey stone columns, with a dark iron railing and white glazed doors with small panes. The right third is a plain wall with one window with dark green, nearly black shutters above. Brown wooden front door under the right arch. A short tiled wall steps down at the left. Steps and patches of rough limestone; low iron gate and a drive at the right. Garden with hydrangeas and shrubs, a small tree before the front, a vine or wisteria over the gate. Seen in July 2025."
+  }
+ ],
+ "open": [
+  "The price the town paid and the date of the deed: only the decision of 22 December 2004 is given.",
+  "The state's sheet dates the house to the early 20th century; the state's own order of 2020, quoted by the town, gives 1952-1953.",
+  "What was changed when the house became a museum; the photographs we describe are of July 2025. The state's page 6257889 and the council's old site refuse automatic visits.",
+  "Opening hours are those of January 2024."
+ ],
+ "sources": [
+  {
+   "id": "town2020",
+   "author": "Câmara Municipal de Coimbra / Lusa",
+   "title": "Casa-Museu Miguel Torga classificada como monumento de interesse público",
+   "url": "https://www.coimbra.pt/2020/03/casa-museu-miguel-torga-classificada-como-monumento-de-interesse-publico/",
+   "read": "whole",
+   "file": "library/web/coimbra-pt-2020-03-casa-museu-miguel-torga-classificada-como-monumento-d0d7ae/original.html",
+   "year": 2020
+  },
+  {
+   "id": "town2024",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Casa-Museu Miguel Torga mostra vida e obra do escritor falecido há 29 anos",
+   "url": "https://www.coimbra.pt/2024/01/casa-museu-miguel-torga-mostra-vida-e-obra-do-escritor-falecido-ha-29-anos/",
+   "read": "whole",
+   "file": "library/web/coimbra-pt-2024-01-casa-museu-miguel-torga-mostra-vida-e-obra-do-escri-52aab9/original.html",
+   "year": 2024
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00035308, archived copy",
+   "url": "https://web.archive.org/web/20250126214640id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=35308",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-c3864d/original.html"
+  },
+  {
+   "id": "andrade",
+   "author": "Carlos Santarém Andrade, quoted by A' Cerca de Coimbra",
+   "title": "A ver correr, serenas, as águas do Mondego (Passear na Literatura, Câmara Municipal de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171640/https://acercadecoimbra.blogs.sapo.pt/coimbra-miguel-torga-e-os-seus-lugares-275221",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-miguel-torga-e-os-seus-lugares-275221.html"
+  },
+  {
+   "id": "rocha",
+   "author": "Clara Rocha, quoted by A' Cerca de Coimbra",
+   "title": "Miguel Torga. Fotobiografia (Dom Quixote, 2000), pp. 76, 80-81, 117",
+   "url": "https://arquivo.pt/noFrame/replay/20260417110617/https://acercadecoimbra.blogs.sapo.pt/coimbra-torga-e-a-cidade-1-33455",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-torga-e-a-cidade-1-33455.html",
+   "year": 2000
+  },
+  {
+   "id": "photo",
+   "author": "Wikimedia Commons",
+   "title": "Casa-Museu Miguel Torga, em 2025, Foto 01 and Foto 03 (photographs of the front, 2025)",
+   "url": "https://commons.wikimedia.org/wiki/File:Casa-Museu_Miguel_Torga,_em_2025_-_Foto_01.jpg",
+   "read": "whole",
+   "file": "library/web/commons-wikimedia-org-wiki-file-casa-museu-miguel-torga-em-2025-foto-0-7b1b12/file-casa-museu-miguel-torga-em-2025-foto-01-jpg-7b1b12-img-03.jpg",
+   "year": 2025
+  },
+  {
+   "id": "torga2",
+   "author": "Carlos Santarém Andrade, quoted by A' Cerca de Coimbra",
+   "title": "Coimbra: Miguel Torga e os seus lugares na Cidade 1 (Passear na Literatura, Câmara Municipal de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171638/https://acercadecoimbra.blogs.sapo.pt/coimbra-miguel-torga-e-os-seus-lugares-274740",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-miguel-torga-e-os-seus-lugares-274740.html"
+  }
+ ]
+}

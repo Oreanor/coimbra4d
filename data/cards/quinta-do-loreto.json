@@ -1,0 +1,183 @@
+{
+ "id": "quinta-do-loreto",
+ "kind": "quinta",
+ "name": {
+  "en": "Old House of Loreto",
+  "pt": "Casa antiga do Loreto",
+  "ru": "Старый дом в Лорету"
+ },
+ "also": [
+  "Quinta do Loreto"
+ ],
+ "at": [
+  -8.445401,
+  40.234657
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1650,
+ "short": {
+  "en": "Farm house of the 17th century on the old road north. An open arcade below, a veranda with stone columns above, and across the yard a vast granary with a coat of arms nobody has yet explained.",
+  "pt": "Casa de quinta do século XVII, na velha estrada para norte. Em baixo uma arcada, em cima uma varanda de colunas de pedra e, do outro lado do pátio, um enorme celeiro com um brasão ainda por explicar.",
+  "ru": "Усадебный дом XVII века на старой дороге на север. Внизу открытая аркада, над ней веранда с каменными колоннами, а через двор огромный амбар с гербом, которого пока никто не объяснил."
+ },
+ "life": [
+  {
+   "year": 1650,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": {
+    "en": "The house is of the 17th century. It shows four balconies to the road, with their cornices and cut iron rails of that time; the arcade and the veranda open on the yard behind.",
+    "pt": "A casa é do século XVII. Mostra à estrada quatro sacadas, com a cornija e os ferros recortados desse tempo; a arcada e a varanda abrem para o pátio, atrás.",
+    "ru": "Дом построен в XVII веке. На дорогу смотрят четыре балкона с карнизами и резными железными перилами того времени; аркада и веранда выходят во двор."
+   }
+  },
+  {
+   "year": 1750,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": {
+    "en": "A vast granary was built across the yard in the 18th century, with a graceful balcony. On its back end somebody set a coat of arms.",
+    "pt": "No século XVIII fez-se, do outro lado do pátio, um vasto celeiro com uma elegante sacada. No topo de trás alguém pôs um brasão.",
+    "ru": "В XVIII веке через двор построили огромный амбар с изящным балконом. На его задний торец кто-то поместил герб."
+   }
+  },
+  {
+   "year": 1953,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": {
+    "en": "The two scholars who made the inventory of the art of the district described the house as \"old house, at Loreto\". They named no owner.",
+    "pt": "Os dois autores do inventário artístico do distrito descreveram-na como «casa antiga», no Loreto. Não disseram de quem era.",
+    "ru": "Два учёных, составивших опись искусства округа, описали её как «старый дом» в Лорету. Чей он, они не сказали."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "council"
+   ],
+   "text": {
+    "en": "The city put the farm on its list of buildings of cultural interest.",
+    "pt": "A Câmara incluiu a quinta na lista do património com interesse cultural.",
+    "ru": "Город внёс усадьбу в список зданий, ценных для культуры."
+   }
+  },
+  {
+   "year": 2019,
+   "what": "visit",
+   "sure": "press",
+   "src": [
+    "inv"
+   ],
+   "text": {
+    "en": "A writer who knew Coimbra well came to see the chapel and found this house by chance. He had never heard of it. A tile by the gate gives its name.",
+    "pt": "Um autor que conhecia bem Coimbra veio ver a capela e deu por acaso com esta casa. Nunca ouvira falar dela. Um azulejo à entrada diz-lhe o nome.",
+    "ru": "Знаток Коимбры приехал посмотреть капеллу и случайно наткнулся на этот дом. Он никогда о нём не слышал. Название написано на изразце у входа."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "inv",
+   "air"
+  ],
+  "text": {
+   "en": "House and granary stood in the air photograph of 2025, a short walk from the chapel of Our Lady of Loreto. In 2019 a tile gave the name of the farm. Whether one may go in is not known to us.",
+   "pt": "A casa e o celeiro viam-se na fotografia aérea de 2025, a poucos passos da capela de Nossa Senhora do Loreto. Em 2019 um azulejo dizia o nome da quinta. Não sabemos se se pode entrar.",
+   "ru": "На аэроснимке 2025 года дом и амбар на месте, недалеко от капеллы Богоматери Лоретской. В 2019 году название усадьбы было написано на изразце. Пускают ли внутрь, мы не знаем."
+  }
+ },
+ "told": {
+  "en": "Few who drive north out of Coimbra know that this house is here. It turned a good side to the traveller: four balconies with cut iron rails of the 17th century. The better side is hidden. In the yard five arches stand on Doric columns, and over them runs a veranda with six openings, one of them for the stair. Across the yard is a granary of the 18th century. It is vast, it has a balcony of its own, and high on its back end there is a coat of arms. Whose arms they are, no book we have read can say.",
+  "pt": "Poucos dos que saem de Coimbra para norte sabem que esta casa aqui está. Mostrava boa cara ao viajante: quatro sacadas com ferros recortados do século XVII. O melhor está escondido. No pátio, cinco arcos assentam em colunas dóricas e, por cima, corre uma varanda de seis vãos, um deles para a escada. Em frente fica um celeiro do século XVIII. É vasto, tem sacada própria e, no alto do topo de trás, um brasão. De quem são as armas, nenhum livro que lemos o diz.",
+  "ru": "Мало кто из выезжающих из Коимбры на север знает, что здесь стоит этот дом. Путнику он показывал хорошее лицо: четыре балкона с резными железными перилами XVII века. Лучшее спрятано за ним. Во дворе пять арок стоят на дорических колоннах, над ними тянется веранда в шесть проёмов, один из них занят лестницей. Напротив амбар XVIII века. Он огромный, у него свой балкон, а высоко на заднем торце герб. Чей это герб, не говорит ни одна прочитанная нами книга."
+ },
+ "looks": [
+  {
+   "from": 1650,
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": "Road front: four balcony windows with cornices and cut iron rails of the 17th century, and one more window at the end, which belongs to the veranda. Two floors."
+  },
+  {
+   "from": 1650,
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": "Yard side: below, five openings with arches on Doric columns; above, six openings between columns, one of them taken by the stair; a stone frieze."
+  },
+  {
+   "from": 1750,
+   "sure": "scholar",
+   "src": [
+    "inv"
+   ],
+   "text": "Across the yard, facing the arcade, a vast granary of the 18th century with one elegant balcony; a coat of arms high on its rear end wall."
+  },
+  {
+   "from": 2018,
+   "sure": "document",
+   "src": [
+    "air"
+   ],
+   "text": "From the air (2018, 2025): the house is a block of about 18 m by 20 m under a brown hipped roof, west of the road and of a belt of trees. South of it, across a yard of some 8 m, lies the granary: a long roof about 11 m wide and 27 m long, north to south, at (-1670,-2813). A big modern shed with a white roof stands north-west of the house."
+  }
+ ],
+ "open": [
+  "Whose house it was, and whose arms are on the granary: not described in any source we could read. The blog has photographs of the house, the granary and the arms; someone who knows heraldry should read them.",
+  "What was stored in the granary, and whose rents they were: not said. The inventory only calls it a granary.",
+  "How the house stands to the hermitage of canon Manuel Teles next door (the hermit's house of 1617 is another building, now gone).",
+  "The spot is OpenStreetMap’s building with this name, and the air photographs show house, yard and granary there as the inventory describes them; our own outlines end south of it."
+ ],
+ "sources": [
+  {
+   "id": "inv",
+   "author": "Vergílio Correia and A. Nogueira Gonçalves",
+   "title": "Inventário Artístico de Portugal, Distrito de Coimbra, vol. IV, p. 56 (printed with a visit of 2019 in the blog A' Cerca de Coimbra)",
+   "year": 1953,
+   "page": "p. 56",
+   "url": "https://arquivo.pt/noFrame/replay/20241022093948/https://acercadecoimbra.blogs.sapo.pt/coimbra-capela-de-nossa-senhora-do-160168",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-capela-de-nossa-senhora-do-160168.html"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património edificado com interesse cultural, Concelho de Coimbra (list, no. 180122)",
+   "year": 2009,
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/text.txt"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 2018 and 2025 round the house",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-quinta-do-loreto/dgt-ortho-quinta-do-loreto.png"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "id": "casa-do-arco",
+ "kind": "manor",
+ "name": {
+  "en": "House with the Arch, House of Writing",
+  "pt": "Casa do Arco, Casa da Escrita",
+  "ru": "Дом с аркой, Дом письма"
+ },
+ "also": [
+  "Casa dos Cochofel",
+  "Casa dos Viscondes de Espinhal"
+ ],
+ "at": [
+  -8.427451,
+  40.209834
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1550,
+ "short": {
+  "en": "Two old houses joined over a street by an arch. A poet was born here in 1919, and in the years of the dictatorship writers and musicians met in his rooms. The city bought the house and gave it to people who write.",
+  "pt": "Duas casas antigas unidas por um arco sobre a rua. Um poeta nasceu aqui em 1919, e nos anos da ditadura escritores e músicos encontravam-se nas suas salas. A Câmara comprou a casa e deu-a a quem escreve.",
+  "ru": "Два старых дома, соединённых аркой над улицей. В 1919 году здесь родился поэт, и в годы диктатуры в его комнатах собирались писатели и музыканты. Город купил дом и отдал его тем, кто пишет."
+ },
+ "life": [
+  {
+   "year": 1550,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The state's sheet gives the 16th century for the oldest parts and says no more. Who built it is not known.",
+    "pt": "A ficha do Estado dá o século XVI para as partes mais antigas e nada mais diz. Não se sabe quem a construiu.",
+    "ru": "Государственная опись относит старейшие части к XVI веку и больше ничего не говорит. Кто строил, неизвестно."
+   }
+  },
+  {
+   "year": 1883,
+   "what": "sold",
+   "sure": "press",
+   "src": [
+    "rota"
+   ],
+   "text": {
+    "en": "The viscounts of Espinhal sold the house to a professor of medicine, great-grandfather of the poet.",
+    "pt": "Os viscondes de Espinhal venderam a casa a um professor de Medicina, bisavô do poeta.",
+    "ru": "Виконты де Эшпиньял продали дом профессору медицины, прадеду поэта."
+   }
+  },
+  {
+   "year": 1919,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "text": {
+    "en": "João José de Melo Cochofel Aires de Campos was born in this street on 17 July. His grandfather was the count of Ameal, whose palace is now the law courts.",
+    "pt": "A 17 de julho nasceu nesta rua João José de Melo Cochofel Aires de Campos. O avô era o conde do Ameal, cujo palácio é hoje o tribunal.",
+    "ru": "17 июля на этой улице родился Жуан Жозе де Мелу Кошофел Айреш де Кампуш. Его дедом был граф Амеал, в чьём дворце теперь суд."
+   }
+  },
+  {
+   "year": 1941,
+   "about": true,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "wiki",
+    "rota"
+   ],
+   "text": {
+    "en": "Cochofel was one of those who started the Novo Cancioneiro, a series of small books by young poets who wrote about the poor. The friends met in his house.",
+    "pt": "Cochofel foi um dos que lançaram o Novo Cancioneiro, coleção de livrinhos de poetas novos que escreviam sobre os pobres. Os amigos reuniam-se em casa dele.",
+    "ru": "Кошофел был среди тех, кто начал «Нову Кансьонейру», серию маленьких книг молодых поэтов, писавших о бедных. Друзья собирались у него дома."
+   }
+  },
+  {
+   "year": 2005,
+   "what": "restored",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "rota"
+   ],
+   "text": {
+    "en": "The city had bought the house, which stood empty, and began to repair it.",
+    "pt": "A Câmara comprara a casa, que estava devoluta, e começou a restaurá-la.",
+    "ru": "Город купил пустовавший дом и начал ремонт."
+   }
+  },
+  {
+   "year": 2010,
+   "about": true,
+   "what": "changed",
+   "master": "João Mendes Ribeiro",
+   "sure": "press",
+   "src": [
+    "arch",
+    "rota"
+   ],
+   "text": {
+    "en": "It opened as the Casa da Escrita: an open archive, rooms for workshops, and lodging for writers from abroad. The architect was João Mendes Ribeiro.",
+    "pt": "Abriu como Casa da Escrita: arquivo aberto, salas para oficinas e quartos para escritores de fora. O arquiteto foi João Mendes Ribeiro.",
+    "ru": "Дом открылся как «Каза да Эшкрита», Дом письма: открытый архив, комнаты для занятий и жильё для приезжих писателей. Архитектор Жуан Мендеш Рибейру."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1883,
+   "sure": "press",
+   "src": [
+    "rota"
+   ],
+   "who": {
+    "en": "The viscounts of Espinhal",
+    "pt": "Os viscondes de Espinhal",
+    "ru": "Виконты де Эшпиньял"
+   },
+   "how": {
+    "en": "Theirs until the sale of 1883; since when, and who had it before, is not known",
+    "pt": "Deles até à venda de 1883; desde quando, e de quem foi antes, não se sabe",
+    "ru": "Их дом до продажи 1883 года; с какого времени и чей он был раньше, неизвестно"
+   },
+   "from": 1800,
+   "about": true
+  },
+  {
+   "from": 1883,
+   "to": 2004,
+   "about": true,
+   "sure": "press",
+   "src": [
+    "rota",
+    "wiki"
+   ],
+   "who": {
+    "en": "A professor of medicine, then his heirs, the Cochofel Aires de Campos family",
+    "pt": "Um professor de Medicina, depois os herdeiros, a família Cochofel Aires de Campos",
+    "ru": "Профессор медицины, затем его наследники, семья Кошофел Айреш де Кампуш"
+   },
+   "how": {
+    "en": "Bought from the viscounts",
+    "pt": "Comprada aos viscondes",
+    "ru": "Куплен у виконтов"
+   }
+  },
+  {
+   "from": 2004,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "rota"
+   ],
+   "who": {
+    "en": "City of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Bought",
+    "pt": "Compra",
+    "ru": "Покупка"
+   }
+  }
+ ],
+ "best": {
+  "from": 1938,
+  "to": 1955,
+  "sure": "press",
+  "src": [
+   "rota",
+   "wiki"
+  ],
+  "text": {
+   "en": "Among those who came here were many of the new writers of the time: Carlos de Oliveira, Fernando Namora, Joaquim Namorado; also Miguel Torga, Vitorino Nemésio and the essayist Eduardo Lourenço. The composer Fernando Lopes-Graça came, and so did Mário Soares, a future president. Many of them were against the regime.",
+   "pt": "Entre os que aqui vinham estavam muitos dos escritores novos da época: Carlos de Oliveira, Fernando Namora, Joaquim Namorado; e também Miguel Torga, Vitorino Nemésio e o ensaísta Eduardo Lourenço. Vinha o compositor Fernando Lopes-Graça, e também Mário Soares, futuro presidente. Muitos deles eram contra o regime.",
+   "ru": "Среди тех, кто сюда приходил, было много новых писателей того времени: Карлуш де Оливейра, Фернанду Намора, Жуакин Наморадо, а ещё Мигел Торга, Виторину Немезиу и эссеист Эдуарду Лоуренсу. Бывал композитор Фернанду Лопеш-Граса, бывал и Мариу Соареш, будущий президент. Многие из них были против режима."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "rtp",
+   "rota"
+  ],
+  "text": {
+   "en": "The house belongs to the city and holds readings, courses and exhibitions; one can visit it. For two years an association ran it under another name; in 2026 it became the House of Writing again. The city said then that the building needed repairs, made urgent by that winter's storms.",
+   "pt": "A casa é da Câmara e tem leituras, cursos e exposições; visita-se. Durante dois anos geriu-a uma associação, com outro nome; em 2026 voltou a ser a Casa da Escrita. A Câmara disse então que o edifício precisava de obras, urgentes depois dos temporais desse inverno.",
+   "ru": "Дом принадлежит городу, здесь идут чтения, занятия и выставки; его можно посетить. Два года им под другим именем управляло общество, а в 2026 году он снова стал Домом письма. Тогда же город сообщил, что зданию нужен ремонт, срочный после бурь той зимы."
+  }
+ },
+ "tales": [
+  {
+   "sure": "press",
+   "src": [
+    "wiki"
+   ],
+   "text": {
+    "en": "Cochofel's parents divorced in 1932. The boy was thirteen, and he was declared of age by law. He was his own master before he had finished school.",
+    "pt": "Os pais de Cochofel divorciaram-se em 1932. O rapaz tinha treze anos e foi legalmente emancipado. Era senhor de si antes de acabar o liceu.",
+    "ru": "Родители Кошофела развелись в 1932 году. Мальчику было тринадцать, и его по закону признали самостоятельным. Он стал сам себе хозяин, ещё не окончив школы."
+   }
+  }
+ ],
+ "told": {
+  "en": "Going down Rua do Loureiro, you walk under a room. The arch over the street ties two houses into one, and people call it simply the House with the Arch. Its oldest parts are put in the 16th century, but we have not found the name of the first owner. In the 19th century it was the viscounts of Espinhal's, and in 1883 a professor of medicine bought it from them. His great-grandson João José Cochofel was born here in 1919. He was thirteen when his parents divorced and the law made him his own master. He wrote poems, wrote about music, and kept a large house with an open door. In the 1940s the young writers of Coimbra met in his rooms. They wrote about the poor, in the years of the dictatorship. Some of them put out a series of small books of verse, the Novo Cancioneiro, and Cochofel was among those who began it. He died in Lisbon in 1982 and lies in Coimbra. The city bought the house, which stood empty, and gave it to people who write.",
+  "pt": "Quem desce a Rua do Loureiro passa por baixo de um quarto. O arco sobre a rua liga duas casas numa só, e o povo chama-lhe apenas Casa do Arco. As partes mais antigas são dadas como do século XVI, mas não achámos o nome do primeiro dono. No século XIX era dos viscondes de Espinhal, e em 1883 comprou-lha um professor de Medicina. O bisneto, João José Cochofel, nasceu aqui em 1919. Tinha treze anos quando os pais se divorciaram e a lei o fez senhor de si. Fazia versos, escrevia sobre música, tinha uma casa grande e a porta aberta. Na década de 1940 os escritores novos de Coimbra juntavam-se nas suas salas. Escreviam sobre os pobres, nos anos da ditadura. Alguns lançaram uma coleção de livrinhos de versos, o Novo Cancioneiro, e Cochofel foi um dos que a começaram. Morreu em Lisboa em 1982 e está sepultado em Coimbra. A Câmara comprou a casa, que estava vazia, e deu-a a quem escreve.",
+  "ru": "Спускаясь по улице Лоурейру, проходишь под комнатой. Арка над улицей связывает два дома в один, и люди зовут его просто Домом с аркой. Старейшие его части относят к XVI веку, но имени первого хозяина мы не нашли. В XIX веке дом принадлежал виконтам де Эшпиньял, а в 1883 году его купил у них профессор медицины. Его правнук Жуан Жозе Кошофел родился здесь в 1919 году. Ему было тринадцать, когда родители развелись и закон сделал его самому себе хозяином. Он писал стихи, писал о музыке, жил в большом доме и держал дверь открытой. В 1940-х в его комнатах собирались молодые писатели Коимбры. Они писали о бедных, и было это в годы диктатуры. Некоторые из них начали серию маленьких книжек стихов, «Нову Кансьонейру», и Кошофел был среди основателей. Он умер в Лиссабоне в 1982 году и похоронен в Коимбре. Город купил дом, стоявший пустым, и отдал его тем, кто пишет."
+ },
+ "looks": [
+  {
+   "from": 1883,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "arch"
+   ],
+   "text": "Tall plain town house on a steep slope, leaning against its neighbours, with a closed passage on an arch across Rua do Loureiro to the second house; plastered walls, stone frames, tile roof, a terraced garden behind. Inside, since 2010, pale wood floors and shelves by Joao Mendes Ribeiro."
+  }
+ ],
+ "open": [
+  "The first owners and the building year: the state's sheet only says '16th and 20th century' and 'under study'.",
+  "Since when the viscounts of Espinhal had the house, and the name of the professor who bought it in 1883; the visitors' page does not name him.",
+  "When exactly the city bought it: before 2005.",
+  "The city's own report on the restoration and its survey of Rua do Loureiro (www.cm-coimbra.pt, PDF files) refuse automatic visits; they surely hold more on the owners.",
+  "No old photograph of the house was found in our collection.",
+  "The name Arco de D. Jacinta: the council's survey of Rua do Loureiro seems to use it for this arch, but the paper itself refuses automatic visits and was seen only in a search engine's extract.",
+  "Most of what is told of the poet and his guests rests on a tourist page and on Wikipedia; a biography of Cochofel or the papers of the house were not read."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00023470, archived copy",
+   "url": "https://arquivo.pt/noFrame/replay/20251119031251/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=23470",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-032eb2/original.html"
+  },
+  {
+   "id": "rota",
+   "author": "Rota da Bairrada",
+   "title": "Casa da Escrita (The House of Writing)",
+   "url": "https://rotadabairrada.pt/en/where-to-go/casa-da-escrita-the-house-of-writing",
+   "read": "whole",
+   "file": "library/web/rotadabairrada-pt-en-where-to-go-casa-da-escrita-the-house-of-writing-430a6b/original.html"
+  },
+  {
+   "id": "wiki",
+   "author": "Wikipédia",
+   "title": "João José Cochofel (with references to the parish registers)",
+   "url": "https://pt.wikipedia.org/wiki/João_José_Cochofel",
+   "read": "pages",
+   "file": "library/web/pt-wikipedia-org-wiki-jo-o-jos-cochofel-6b7d77/original.html"
+  },
+  {
+   "id": "arch",
+   "author": "ArchDaily",
+   "title": "Casa da Escrita / João Mendes Ribeiro",
+   "year": 2016,
+   "url": "https://www.archdaily.com/784976/casa-da-escrita-joao-mendes-ribeiro-e-cristina-guedes",
+   "read": "whole",
+   "file": "library/web/archdaily-com-784976-casa-da-escrita-joao-mendes-ribeiro-e-cristina-gu-9e613b/original.html"
+  },
+  {
+   "id": "rtp",
+   "author": "RTP / Lusa",
+   "title": "Casa da Escrita em Coimbra regressa à sua vocação original com nova programação",
+   "year": 2026,
+   "url": "https://www.rtp.pt/noticias/cultura/casa-da-escrita-em-coimbra-regressa-a-sua-vocacao-original-com-nova-programacao_n1721301",
+   "read": "whole",
+   "file": "library/web/rtp-pt-noticias-cultura-casa-da-escrita-em-coimbra-regressa-a-sua-voca-eddf7f/original.html"
+  }
+ ]
+}

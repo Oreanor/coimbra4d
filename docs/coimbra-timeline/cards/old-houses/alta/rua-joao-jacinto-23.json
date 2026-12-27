@@ -1,0 +1,144 @@
+{
+ "id": "rua-joao-jacinto-23",
+ "kind": "palace",
+ "name": {
+  "en": "Small mansion at Rua João Jacinto 23",
+  "pt": "Palacete da Rua João Jacinto, 23",
+  "ru": "Особнячок на улице Жуана Жасинту, 23"
+ },
+ "also": [
+  "Residência João Jacinto"
+ ],
+ "at": [
+  -8.427017,
+  40.210493
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1873,
+ "short": {
+  "en": "Small town mansion behind a wall, with two gardens, a stone fountain and a front crowned by a pediment with a round eye. Who built it is not known. Walls and garden are on the plan of 1873-74; the house got its present shape later, before 1934.",
+  "pt": "Pequeno palacete por trás de um muro, com dois jardins, uma fonte de pedra e uma frontaria com frontão e óculo redondo. Não se sabe quem o fez. Muros e jardim já estão na planta de 1873-74; a casa ganhou a forma atual depois, antes de 1934.",
+  "ru": "Небольшой особняк за оградой, с двумя садами, каменным фонтаном и фасадом под фронтоном с круглым окошком. Кто его построил, неизвестно. Ограда и сад есть на плане 1873-74 годов; нынешний вид дом получил позже, до 1934 года."
+ },
+ "life": [
+  {
+   "year": 1845,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alves"
+   ],
+   "text": {
+    "en": "The town plan of this year shows buildings on the two streets, but not the house in its present shape.",
+    "pt": "A planta da cidade deste ano mostra construções junto às duas ruas, mas não a casa na forma atual.",
+    "ru": "План города этого года показывает постройки вдоль обеих улиц, но не дом в его нынешнем виде."
+   }
+  },
+  {
+   "year": 1873,
+   "until": 1874,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alves"
+   ],
+   "text": {
+    "en": "The plan of the Goullard brothers has the walls of the plot, a narrower house dividing the ground in two, and a garden laid out in the larger part.",
+    "pt": "A planta dos irmãos Goullard traz os muros do lote, uma casa mais estreita a dividir o terreno em dois e um jardim desenhado na parte maior.",
+    "ru": "На плане братьев Гулар есть ограда участка, более узкий дом, который делит землю надвое, и сад в большей части."
+   }
+  },
+  {
+   "year": 1907,
+   "until": 1909,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alves"
+   ],
+   "text": {
+    "en": "A photograph of these years by Adelino Furtado shows the place and names a students’ house, República Couraça dos Apóstolos.",
+    "pt": "Uma fotografia de Adelino Furtado, destes anos, mostra o sítio e dá o nome de uma casa de estudantes, República Couraça dos Apóstolos.",
+    "ru": "Снимок Аделину Фуртаду этих лет показывает это место и называет студенческий дом: Республика Коураса-душ-Апостолуш."
+   }
+  },
+  {
+   "year": 1934,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "alves"
+   ],
+   "text": {
+    "en": "By the plan of 1932-34 the house has its present size, and its front turns with the street. The change was made at some time in the sixty years before.",
+    "pt": "Na planta de 1932-34 a casa já tem o tamanho atual, e a frontaria acompanha a curva da rua. A mudança fez-se em algum momento dos sessenta anos anteriores.",
+    "ru": "На плане 1932-34 годов дом уже нынешнего размера, а фасад повторяет изгиб улицы. Перестроили его когда-то за предыдущие шестьдесят лет."
+   }
+  },
+  {
+   "year": 2018,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "alves"
+   ],
+   "text": {
+    "en": "The house had been turned from a small mansion into rooms for students and had then stood empty for about fifteen years. A student of architecture measured it and drew a project to bring it back to life.",
+    "pt": "O palacete fora transformado em alojamento de estudantes e estava vazio havia cerca de quinze anos. Um estudante de Arquitetura levantou-o e desenhou um projeto para o recuperar.",
+    "ru": "Особняк когда-то переделали под комнаты для студентов, а потом он около пятнадцати лет стоял пустым. Студент-архитектор обмерил его и нарисовал проект восстановления."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2018,
+  "sure": "scholar",
+  "src": [
+   "alves"
+  ],
+  "text": {
+   "en": "In 2018 the house was empty and in need of repair. What has become of it since we have not found. Only the gate and the front can be seen from the street.",
+   "pt": "Em 2018 a casa estava vazia e a precisar de obras. Não apurámos o que lhe aconteceu depois. Da rua veem-se só o portão e a frontaria.",
+   "ru": "В 2018 году дом стоял пустым и требовал ремонта. Что с ним стало потом, мы не выяснили. С улицы видны только ворота и фасад."
+  }
+ },
+ "told": {
+  "en": "Behind this wall is a house that looks like a little palace. A gate of wrought iron, a front with a triangle on top, and in the triangle a round eye. There are two gardens, one of them with a stone fountain and a long walk under an iron frame for climbing plants. So who lived here? We do not know. The architect who studied the house in 2018 looked for its history and found little. He could only guess: a modest nobleman of the upper town, or a merchant of the lower town who had done well. What he had were the maps. In 1845 the house was not there as it is now. In 1873 there are walls, a garden and a narrower house. By 1934 the house has the size it has today. Later it was divided into rooms for students, and then the students left. In 2018 it had been empty for some fifteen years. If you know a family who lived here, you know more than the books do.",
+  "pt": "Por trás deste muro há uma casa que parece um pequeno palácio. Um portão de ferro forjado, uma frontaria com um triângulo em cima e, no triângulo, um olho redondo. Tem dois jardins, um deles com uma fonte de pedra e um longo passeio sob uma pérgola de ferro. Quem morou aqui? Não sabemos. O arquiteto que estudou a casa em 2018 procurou-lhe a história e encontrou pouco. Só pôde supor: um fidalgo modesto da Alta, ou um comerciante da Baixa que enriqueceu. O que tinha eram as plantas. Em 1845 a casa não existia como é hoje. Em 1873 há muros, jardim e uma casa mais estreita. Em 1934 já tem o tamanho atual. Mais tarde foi dividida em quartos para estudantes, e depois os estudantes foram-se embora. Em 2018 estava vazia havia uns quinze anos. Se conhece uma família que aqui viveu, sabe mais do que os livros.",
+  "ru": "За этой оградой стоит дом, похожий на маленький дворец. Кованые ворота, фасад с треугольником наверху, а в треугольнике круглый глаз. Садов два, в одном каменный фонтан и длинная дорожка под железной перголой. Кто здесь жил? Мы не знаем. Архитектор, изучавший дом в 2018 году, искал его историю и нашёл мало. Он мог только предполагать: скромный дворянин из верхнего города или разбогатевший торговец из нижнего. Зато у него были планы города. В 1845 году такого дома ещё нет. В 1873-м есть ограда, сад и дом поуже. К 1934-му дом уже нынешнего размера. Позже его разделили на комнаты для студентов, потом студенты уехали. В 2018 году он пустовал уже лет пятнадцать. Если вы знаете семью, которая здесь жила, вы знаете больше, чем книги."
+ },
+ "looks": [
+  {
+   "from": 1934,
+   "sure": "document",
+   "src": [
+    "alves"
+   ],
+   "text": "L-shaped house of about 192 square metres, two floors and a cellar on the slope, ridge about 9.2 m. Front to the street behind a wall about 2 m high with a wrought-iron gate: neoclassical, white, green window frames, triangular pediment with a round bull’s-eye. Ground floor: window, window, door (the door off the axis); first floor: window, balcony window, window; sash windows; wrought-iron brackets of the gutter. Two courts: the larger with an iron pergola walk of about 40 m and a stone fountain. The north side towards the Couraça dos Apóstolos had another round eye in the 1860s-70s photograph of A. Hayes, since removed."
+  }
+ ],
+ "pictures": [
+  "gaps1/1907-1909-republica-couraca-dos-apostolos-furtado-gaps1-662.jpg"
+ ],
+ "open": [
+  "Whether the house as it stands is older than 1900: it got its present size and front at some time between the plans of 1873-74 and of 1932-34. Only the plot, the walls and a narrower house are sure for 1873-74.",
+  "Who built the house and when; Alves only guesses at «a modest aristocrat» or a merchant of the lower town. Owners: none found.",
+  "Whether the picture of 1907-09 shows this very house or the students’ house beside it.",
+  "Our file of house ages gives this outline (3199) 1909 to 1980; the plans of the town suggest an older core.",
+  "What has happened to the house since 2018."
+ ],
+ "sources": [
+  {
+   "id": "alves",
+   "title": "Dissertation in architecture on the reuse of the house at Rua João Jacinto 23 (Universidade de Coimbra)",
+   "author": "Sérgio Alves",
+   "year": 2018,
+   "page": "pp. 34-37, 49-55",
+   "url": "https://estudogeral.uc.pt/handle/10316/86764",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/alves-2018-dissertation-in-architecture-on-the-reuse-of-the-house-at-rua-alves86764.pdf"
+  }
+ ]
+}

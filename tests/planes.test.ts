@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import type { House, P, RoofPlane, Town } from '../lib/town/city.ts';
+import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
+import { buildHouse } from '../lib/town/houses.ts';
+import { elevation, roofFaces, roofHeight, wallProfile } from '../lib/town/roofPlanes.ts';
+import { area } from '../scripts/town/outlines.mjs';
+import { groundOf } from '../scripts/town/ground.mjs';
+import { withRoofPlanes } from '../scripts/town/volumes.mjs';
+import { crestCollector, referenceRidge, compareRidge } from '../docs/coimbra-timeline/review/ridges.mjs';
+
+const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
+const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());
+const fitted = town.houses.filter(h=>h.lidar?.planes || h.lidar?.parts?.some(w=>w.planes));
+const ring: P[] = [[101,-64],[101,-50],[121,-50],[121,-64]];
+// .4x + .1z = 6 - .3x - .075z, with x,z relative to the first vertex.
+const slopes: RoofPlane[] = [[.4,.1,28],[-.3,-.075,34]];
+const house: House = {
+  at: [101,-57], floor:20, foot:19, floors:2, kind:'house', turn:270,
+  w:14, d:20, seed:723, outline:ring, lidar:{ eaves:26.95, ridge:31.43, planes:slopes }
+};
+
+test('unequal slopes meet off centre at the measured angle, including both gable walls', () => {
+  for (const [k,u] of [[1,(6-.175*14)/.7/20],[3,1-6/.7/20]] as const) {
+    const profile = wallProfile(slopes,ring[0],ring[k],ring[(k+1)%4]);
+    assert.equal(profile.length,3);
+    assert.ok(Math.abs(profile[1][0]-u)<1e-8);
+    assert.ok(Math.abs(profile[1][1]-(28+6*.4/.7))<1e-8);
+  }
+  const ridge = referenceRidge(ring, slopes)!;
+  for (const detail of [0,1,2] as const) {
+    const kit = new MeshKit(), collector = crestCollector();
+    buildHouse(kit,house,2026,detail);
+    for (const [name,g] of kit.finish()) {
+      if (!name.startsWith('tile')) continue;
+      const p=g.getAttribute('position'), n=g.getAttribute('normal');
+      for (let k=0;k<p.count;k+=3) collector.triangle(p,n,k);
+    }
+    const error = compareRidge(ridge,ring,collector.crests)!;
+    assert.ok(error.gap<.001 && error.angle<.01);
+  }
+});
+
+test('a hip and a re-entrant outline keep their volume and do not bridge a missing wing', () => {
+  const hips: RoofPlane[] = [[.4,0,28],[-.4,0,36],[0,.4,28],[0,-.4,33.6]];
+  const faces = roofFaces(ring,hips);
+  assert.equal(faces.length,4);
+  assert.ok(Math.abs(roofHeight(hips,ring[0],[111,-57])-30.8)<1e-7);
+  const concave: P[] = [[0,0],[0,9],[5,9],[5,3],[8,3],[8,9],[14,9],[14,0]];
+  for (const outline of [concave,ring]) {
+    const pieces = roofFaces(outline,slopes);
+    assert.ok(Math.abs(pieces.reduce((a,f)=>a+Math.abs(area(f.outline)),0)-Math.abs(area(outline)))<1e-6);
+    for (const f of pieces) for (const p of f.outline)
+      assert.ok(Math.abs(elevation(f.plane,outline[0],p)-roofHeight(slopes,outline[0],p))<1e-6);
+  }
+});
+
+test('stale geometry, surveyed fronts, high terrain and historical years block fitting', async () => {
+  const ground = await groundOf(pub+'/today/dem/14');
+  const h=fitted.find(o=>o.lidar?.planes)!;
+  const strip = (): House => ({...h,lidar:{...h.lidar!,planes:undefined}});
+  const rebuilt = withRoofPlanes({year:2026,houses:[strip()]},ground);
+  assert.deepEqual(rebuilt.houses[0].lidar!.planes,h.lidar!.planes);
+  const altered = strip();
+  altered.outline = h.outline!.slice().reverse();
+  const front = strip();
+  front.front = { from:2026 };
+  const stale = withRoofPlanes({year:2026,houses:[altered,front]},ground);
+  assert.equal(stale.houses[0].lidar!.planes,undefined);
+  assert.equal(stale.houses[1].lidar!.planes,undefined);
+  assert.equal(withRoofPlanes({year:1934,houses:[strip()]},ground).houses[0].lidar!.planes,undefined);
+  assert.equal(withRoofPlanes({year:2026,houses:[strip()]},()=>500).houses[0].lidar!.planes,undefined);
+});
+
+test('every fitted face agrees with the exported mesh and stays between its wall and ridge', () => {
+  assert.ok(fitted.length>1000);
+  assert.ok(fitted.some(h=>h.lidar?.parts));
+  for (const h of fitted) {
+    assert.equal(h.courts,undefined);
+    assert.equal(h.front,undefined);
+    const roof = h.lidar!;
+    for (const w of roof.parts ?? [{...roof,ring:h.outline!}]) {
+      if (!w.planes) continue;
+      const faces=roofFaces(w.ring,w.planes);
+      const ys=faces.flatMap(f=>f.outline.map(p=>elevation(f.plane,w.ring[0],p)));
+      assert.ok(Math.abs(Math.max(...ys)-w.ridge)<.011);
+      assert.ok(Math.abs(Math.min(...ys)-w.eaves)<.011);
+      assert.ok(Math.abs(faces.reduce((a,f)=>a+Math.abs(area(f.outline)),0)-Math.abs(area(w.ring)))<.01);
+    }
+    if (!roof.planes) continue; // Volumes have their own mesh coverage test.
+    const kit = new MeshKit();
+    buildHouse(kit,h,2026,2);
+    let sum=0;
+    for (const [name,geo] of kit.finish()) {
+      if (!/^(tile|tileOld|tilePale|thatch|gravel)$/.test(name)) continue;
+      const p = geo.getAttribute('position');
+      for (let k=0;k<p.count;k+=3) {
+        const tri: P[] = [k,k+1,k+2].map(i=>[p.getX(i),p.getZ(i)]);
+        sum += Math.abs(area(tri));
+        for (let j=0;j<3;j++)
+          assert.ok(Math.abs(p.getY(k+j)-roofHeight(roof.planes,h.outline![0],tri[j]))<.002,String(h.seed));
+      }
+    }
+    assert.ok(Math.abs(sum-Math.abs(area(h.outline!)))<.1,'coverage '+h.seed);
+  }
+});

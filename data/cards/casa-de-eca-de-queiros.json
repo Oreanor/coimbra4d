@@ -1,0 +1,187 @@
+{
+ "id": "casa-de-eca-de-queiros",
+ "kind": "other",
+ "name": {
+  "en": "The Dória house, where Eça de Queirós lodged",
+  "pt": "Casa onde viveu Eça de Queirós (casa dos Dórias)",
+  "ru": "Дом Дориа, где жил Эса де Кейрош"
+ },
+ "also": [
+  "Casa dos Dórias",
+  "Rua do Loureiro, 12"
+ ],
+ "at": [
+  -8.427075,
+  40.209738
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1861,
+ "short": {
+  "en": "A boy of about fifteen came to Coimbra in 1861 to study law, and this was his first lodging. He became Portugal's great novelist, and later put the famous old tree of the Dórias, which stood here, into a novel to make people smile.",
+  "pt": "Um rapaz dos seus quinze anos veio em 1861 estudar Direito para Coimbra, e foi esta a sua primeira morada. Fez-se o grande romancista português, e mais tarde meteu a velha árvore dos Dórias, que existia aqui, num romance, para fazer sorrir.",
+  "ru": "Юноша лет пятнадцати приехал в 1861 году в Коимбру учиться праву, и это было его первое жильё. Он стал великим романистом Португалии и позже вписал знаменитое старое дерево Дориа, которое росло здесь, в роман, ради улыбки."
+ },
+ "life": [
+  {
+   "year": 1861,
+   "what": "visit",
+   "sure": "press",
+   "src": [
+    "roteiro",
+    "council"
+   ],
+   "text": {
+    "en": "José Maria de Eça de Queirós, born in 1845, entered the faculty of law and took his first lodging here. He stayed for the first two years of his course.",
+    "pt": "José Maria de Eça de Queirós, nascido em 1845, entrou em Direito e teve aqui a primeira morada. Ficou os dois primeiros anos do curso.",
+    "ru": "Жозе Мария де Эса де Кейрош, родившийся в 1845 году, поступил на юридический факультет и поселился сначала здесь. Он прожил тут первые два года учёбы."
+   }
+  },
+  {
+   "year": 1863,
+   "about": true,
+   "what": "moved",
+   "sure": "press",
+   "src": [
+    "council",
+    "roteiro"
+   ],
+   "text": {
+    "en": "He moved a few steps up, to Rua de São Salvador 16. The town's guide calls that his last student room. He took his degree in 1866 and left for Lisbon.",
+    "pt": "Mudou-se uns passos acima, para a Rua de São Salvador, 16. O roteiro da cidade diz que foi o seu último quarto de estudante. Formou-se em 1866 e partiu para Lisboa.",
+    "ru": "Он перебрался на несколько шагов выше, на улицу Сан-Салвадор, 16. Городской путеводитель называет это его последней студенческой комнатой. В 1866 году он получил диплом и уехал в Лиссабон."
+   }
+  },
+  {
+   "year": 1878,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "primo"
+   ],
+   "text": {
+    "en": "In the novel O Primo Basílio the solemn Counsellor Acácio reads aloud from his own guide to the chief towns of Portugal. In Coimbra he admires the famous tree of the Dórias, in the garden of that respectable family.",
+    "pt": "No romance O Primo Basílio, o solene conselheiro Acácio lê em voz alta o seu guia das principais cidades do país. Em Coimbra admira a célebre árvore dos Dórias, no jardim dessa família respeitável.",
+    "ru": "В романе «Кузен Базилиу» важный советник Акасиу читает вслух свой путеводитель по главным городам страны. В Коимбре он восхищён знаменитым деревом Дориа в саду этой почтенной семьи."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1861,
+   "about": true,
+   "sure": "guess",
+   "src": [
+    "roteiro"
+   ],
+   "who": {
+    "en": "The Dória family",
+    "pt": "Família Dória",
+    "ru": "Семья Дориа"
+   },
+   "how": {
+    "en": "The house is known as the old house of the Dórias, and their tree stood here. We have read no deed",
+    "pt": "A casa é conhecida por antiga casa dos Dórias, e a árvore deles existia aqui. Não lemos escritura",
+    "ru": "Дом известен как старый дом семьи Дориа, и здесь росло их дерево. Документов мы не читали"
+   }
+  }
+ ],
+ "best": {
+  "from": 1861,
+  "to": 1863,
+  "sure": "press",
+  "src": [
+   "roteiro",
+   "memoriam"
+  ],
+  "text": {
+   "en": "In these years came the meeting he never forgot. One mild night in April or May, on the steps of the Sé Nova, a few minutes up the hill, with his lecture notes in his pocket, Eça came upon Antero de Quental speaking to a ring of students. He sat down on a step and, as he wrote, stayed a pupil for life.",
+   "pt": "Desses anos é o encontro que nunca esqueceu. Numa noite amena de abril ou maio, nas escadas da Sé Nova, a poucos minutos dali, com os apontamentos no bolso, Eça deu com Antero de Quental a discursar para uma roda de colegas. Sentou-se num degrau e, segundo escreveu, ficou discípulo para a vida.",
+   "ru": "На студенческие годы пришлась встреча, которую он не забыл. Тёплой ночью в апреле или мае на ступенях Нового собора, в нескольких минутах отсюда, Эса с конспектами в кармане застал Антеру де Кентала: тот говорил перед кругом студентов. Эса сел на ступеньку и, как писал сам, остался учеником на всю жизнь."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "roteiro",
+   "osm",
+   "council"
+  ],
+  "text": {
+   "en": "The house stands at Rua do Loureiro 12, with a plaque about the writer on its front. The council counts it on its walk of the writers. The plaque can be read from the street; the house is not a museum.",
+   "pt": "A casa está na Rua do Loureiro, 12, com uma lápide sobre o escritor na fachada. A Câmara inclui-a no roteiro dos escritores. Lê-se a lápide da rua; a casa não é museu.",
+   "ru": "Дом стоит на улице Лоурейру, 12, на фасаде памятная доска о писателе. Город включил его в маршрут по следам писателей. Доску можно прочесть с улицы; музея в доме нет."
+  }
+ },
+ "told": {
+  "en": "In 1861 a boy of about fifteen climbed to the upper town to become a lawyer. He found his first lodging in Rua do Loureiro, in the house known as the Dórias'. His name was José Maria de Eça de Queirós. One spring night, a few minutes up the hill, on the steps before the new cathedral, he found a ring of students round the poet Antero de Quental, who was making a speech. The boy sat down on a step, almost at his feet, and listened. Later he wrote that he had stayed so for life. After two years he moved to another room round the corner, and in 1866 he took his degree. Twelve years later his novel Cousin Basílio came out. In it a very important and very dull gentleman reads from his guidebook, and in Coimbra he praises the tree of the Dórias. The author knew that tree: he had lived close by it as a student. The tree has gone. The house has a plaque.",
+  "pt": "Em 1861, um rapaz dos seus quinze anos subiu à Alta para se fazer advogado. Teve a primeira morada na Rua do Loureiro, na casa conhecida por casa dos Dórias. Chamava-se José Maria de Eça de Queirós. Numa noite de primavera, a poucos minutos dali, nas escadas da Sé Nova, encontrou uma roda de estudantes à volta do poeta Antero de Quental, que discursava. O rapaz sentou-se num degrau, quase aos pés dele, e ouviu. Mais tarde escreveu que assim ficara para toda a vida. Passados dois anos mudou-se para outro quarto, ao virar da esquina, e em 1866 formou-se. Doze anos depois saiu o romance O Primo Basílio. Nele, um senhor muito importante e muito maçador lê o seu guia de viagens e, em Coimbra, gaba a árvore dos Dórias. O autor conhecia bem essa árvore: vivera ali perto em estudante. A árvore já não existe. A casa tem uma lápide.",
+  "ru": "В 1861 году юноша лет пятнадцати поднялся в верхний город, чтобы стать юристом. Первое жильё он нашёл на улице Лоурейру, в доме, который знали как дом Дориа. Звали его Жозе Мария де Эса де Кейрош. Однажды весенней ночью, в нескольких минутах отсюда, на ступенях Нового собора, он увидел студентов вокруг поэта Антеру де Кентала: тот держал речь. Юноша сел на ступеньку почти у его ног и слушал. Позже он написал, что так и остался на всю жизнь. Через два года он переехал в другую комнату, за углом, а в 1866 году получил диплом. Двенадцать лет спустя вышел роман «Кузен Базилиу». В нём очень важный и очень скучный господин читает свой путеводитель и в Коимбре хвалит дерево Дориа. Автор знал это дерево: студентом он жил совсем рядом. Дерева больше нет. На доме висит доска."
+ },
+ "looks": [
+  {
+   "from": 1861,
+   "sure": "guess",
+   "src": [
+    "osm"
+   ],
+   "text": "We have no picture of the house itself that we could check. The street, seen in photographs of 2016, is a narrow, steep, winding lane of round cobbles between plastered houses of two and three floors, white or ochre with a darker painted base, stone-framed sash windows, tile eaves close overhead, iron lamps on brackets. The Dórias' garden with its very old tree lay in the same street."
+  }
+ ],
+ "open": [
+  "Who built the house and when, and the Dória family's own story.",
+  "The council's survey of Rua do Loureiro would tell more, but cm-coimbra.pt refuses automatic visits: https://www.cm-coimbra.pt/wp-content/uploads/2008/05/coimbra.old_joomlatools-files_docman-files_rua_do_loureiro_-_par.pdf. A search engine quotes it as saying that no. 12 is the old house of the Dórias, that he lived there in 1861-1863, and that the plaque dates from 1995, 150 years after his birth. We have the name of the Dórias as householders only from there.",
+  "Whether the tree stood behind no. 12 or in another garden of the street. The University's page on it refuses automatic visits: https://www.uc.pt/person/universcidade/univercidade/urbanidade/alta/arvore-dos-dorias/.",
+  "Another account gives him a bed at Couraça de Lisboa 97 in his last months, in one room with the poet João Penha; we know it only from a search engine's words.",
+  "Whether the night on the steps of the Sé Nova fell in his two years here: he gives the season, not the year."
+ ],
+ "sources": [
+  {
+   "id": "roteiro",
+   "author": "Centro Nacional de Cultura (e-cultura)",
+   "title": "Roteiro Queiroziano",
+   "url": "https://www.e-cultura.pt/artigo/19321",
+   "read": "whole",
+   "file": "library/web/e-cultura-pt-artigo-19321-dcefdd/original.html"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Writers: a walk through the town (leaflet)",
+   "url": "https://visitecoimbra.pt/wp-content/uploads/2025/02/WRITERS_UK_V1_1-1-compressed.pdf",
+   "read": "whole",
+   "file": "library/web/visitecoimbra-pt-wp-content-uploads-2025-02-writers-uk-v1-1-1-compress-6d5986/camara-municipal-de-2025-writers-a-walk-through-the-town-leaflet-web-6d5986.pdf",
+   "year": 2025
+  },
+  {
+   "id": "primo",
+   "author": "Eça de Queirós",
+   "title": "O Primo Basílio, chapter XI (first published 1878)",
+   "url": "https://www.livros-digitais.com/eca-de-queiros/o-primo-basilio/295",
+   "read": "pages",
+   "file": "library/web/livros-digitais-com-eca-de-queiros-o-primo-basilio-295-dd4fb0/original.html",
+   "year": 1878,
+   "page": "p. 295 of the web edition"
+  },
+  {
+   "id": "osm",
+   "author": "OpenStreetMap contributors",
+   "title": "House number 12, Rua do Loureiro (node 10435045110), looked up December 2026",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/node/10435045110",
+   "read": "whole",
+   "closed": "a record of the open map, read through its interface; not a page to keep"
+  },
+  {
+   "id": "memoriam",
+   "author": "Ana Maria Almeida Martins",
+   "title": "Eça de Queirós e o In Memoriam de Antero de Quental, in Revista de História das Ideias, 13",
+   "year": 1991,
+   "url": "https://dl.uc.pt/bitstream/10316.2/92975/1/eca_de_querios_e_o_in_memoriam.pdf",
+   "read": "pages",
+   "page": "p. 386 (PDF p. 9)",
+   "file": "library/web/dl-uc-pt-bitstream-10316-2-92975-1-eca-de-querios-e-o-in-memoriam-pdf-dbadb5/martins-1991-eca-de-queiros-e-o-in-memoriam-de-antero-de-quental-in-revista-web-dbadb5.pdf"
+  }
+ ]
+}

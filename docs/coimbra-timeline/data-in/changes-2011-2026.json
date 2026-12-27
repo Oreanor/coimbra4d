@@ -1,0 +1,1887 @@
+[
+ {
+  "id": "metrobus-line",
+  "what": "Metrobus: busway of flush red asphalt with low concrete platforms, in place of rails; works from about 2020 on",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -425,
+   168
+  ],
+  "source": [
+   "https://portugal.gov.pt/pt/gc25/comunicacao/noticias/metro-do-mondego-comeca-a-funcionar-a-partir-de-29-de-agosto",
+   "RTP n1679511",
+   "library/today26-gov-inaugura (inaugurated 16.12.2025)",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "First ran 29.8.2025 between Portagem and Vale das Flores; to Serpins from 16.12.2025. Lines, 30 platforms at 16 stops in our metres: metrobus-2026.json (7.2 km built within 1.85 km of the forum, about two thirds of it two lanes wide). None of it is in streets.json"
+ },
+ {
+  "id": "metrobus-river",
+  "what": "Metrobus along the river, Coimbra-B to Portagem, on the bed of the old railway: 1.85 km, two-way lane 7 m wide, stops Casa do Sal, Açude, Arnado, Aeminium",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -875,
+   -420
+  ],
+  "source": [
+   "library/today26-rtp-balanco (RTP, 10.9.2026)",
+   "As Beiras, \"Já estão a ser levantados os carris entre as duas estações\" (1.85 km, 7 m)",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Open since 10.9.2026"
+ },
+ {
+  "id": "metrobus-baixa",
+  "what": "Metrobus through the Baixa: Aeminium, Loja do Cidadão, under the Edifício-Ponte, Câmara, Mercado, Avenida Sá da Bandeira, Praça da República",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -345,
+   -240
+  ],
+  "source": [
+   "library/today26-rtp-balanco (RTP, 10.9.2026)",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Open since 10.9.2026. On Avenida Sá da Bandeira one lane on each side; stops Câmara [-345,-240], Mercado [70,-275], República [470,-65]"
+ },
+ {
+  "id": "metrobus-hospital",
+  "what": "Metrobus from Praça da República by Rua Lourenço de Almeida Azevedo and Celas to the hospitals",
+  "from": null,
+  "to": null,
+  "at": [
+   868,
+   -215
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2026/07/25/ensaios-do-metrobus-em-coimbra-b-e-praca-da-republica-comecam-na-segunda-feira/",
+   "library/today26-ed-dois-milhoes (Executive Digest, 2.9.2026)"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "NOT open in 2026: works, promised for the first quarter of 2027. Draw a finished lane without stops, or a works strip"
+ },
+ {
+  "id": "rail-a-b",
+  "what": "Railway between Coimbra-B and Coimbra-A closed; rails lifted",
+  "from": 2025,
+  "to": 2025,
+  "at": [
+   -692,
+   -111
+  ],
+  "source": [
+   "library/today26-estacao-nova-fim (last train 0:20 on 12.1.2025)",
+   "OpenStreetMap, 25.12.2026 (end_date 2025-01-12)"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "streets.json and monuments.json draw no rails there today; keep it so. The air photo of 2025 shows the bed bare"
+ },
+ {
+  "id": "station-a",
+  "what": "Station Coimbra-A (Estação Nova): building stands, shut; platform roof and platforms still there",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -534,
+   39
+  ],
+  "source": [
+   "library/today26-estacao-nova-projeto (echoboomer, 24.2.2026: project of EUR 16 million approved 23.2.2026)",
+   "Diário de Coimbra, 19.5.2026 (still design)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "Right as a building. No trains, no trolley of rails; the square planned on the platforms is NOT built"
+ },
+ {
+  "id": "ramal-lousa",
+  "what": "Lousã branch line from Coimbra-A by Avenida Emídio Navarro, Parque and Solum: rails gone, busway in their place",
+  "from": 2025,
+  "to": null,
+  "at": [
+   56,
+   604
+  ],
+  "source": [
+   "gov.pt gc25; OpenStreetMap, 25.12.2026",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Trains stopped at the end of 2009 or start of 2010 (not checked again here); the busway bed is seen on the photo of 2023, red asphalt on that of 2025"
+ },
+ {
+  "id": "via-central",
+  "what": "Avenida Dom Sesnando Davides (Via Central, Avenida Central) from Avenida Fernão de Magalhães to Rua da Sofia, through houses pulled down for it",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -425,
+   -215
+  ],
+  "source": [
+   "https://www.coimbra.pt/2025/03/avenida-central-vai-abrir-no-proximo-sabado/",
+   "library/today26-ip-canal-baixa (works handed over September 2020)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "streets.json has it from 2023 as a street with cars: opened to walkers 22.3.2025, buses from 10.9.2026, no ordinary cars. The strip: partly cleared in 2010, wider in 2018, two bus lanes with light paving in 2025. Its width was not found in a text; our 14 m was not checked"
+ },
+ {
+  "id": "edificio-ponte",
+  "what": "Edifício-Ponte: house over the busway at Rua da Sofia / Praça 8 de Maio, by Gonçalo Byrne, ground and 3 floors, about 1250 m2, white, flat roof",
+  "from": 2024,
+  "to": null,
+  "at": [
+   -320,
+   -260
+  ],
+  "source": [
+   "As Beiras, 11.10.2024 (hoarding gone 10.10.2024)",
+   "https://www.coimbra.pt/2026/11/camara-aprova-intencao-de-adquirir-quatro-fracoes-do-edificio-ponte-para-concentrar-servicos-municipais/",
+   "OpenStreetMap, 25.12.2026",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "We have a house of 1849 there. It needs a passage through the ground floor. Inside still being finished in November 2026. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 2524,
+    "at": [
+     -320,
+     -259
+    ],
+    "ourYear": 1849,
+    "ourFloors": -4,
+    "height": 17.9
+   }
+  ]
+ },
+ {
+  "id": "casa-aninhas",
+  "what": "Rear part of Casa Aninhas pulled down for a small square and the stop Câmara",
+  "from": 2023,
+  "to": 2025,
+  "at": [
+   -335,
+   -232
+  ],
+  "source": [
+   "https://www.coimbra.pt/2022/05/cm-coimbra-e-metro-mondego-formalizam-protocolo-para-arranjo-urbanistico-da-via-central/",
+   "https://www.campeaoprovincias.pt/2025/03/19/avenida-central-vai-abrir-no-proximo-sabado-na-baixa-de-coimbra/"
+  ],
+  "sure": "fairly",
+  "ours": "missing",
+  "note": "Agreed 2022; the exact day of the demolition was not found"
+ },
+ {
+  "id": "rua-pedro-olaio",
+  "what": "Rua Pedro Olaio",
+  "from": null,
+  "to": null,
+  "at": [
+   -510,
+   -240
+  ],
+  "source": [
+   "OpenStreetMap, 25.12.2026 (start_date 2024-01-24)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "rough",
+  "ours": "right",
+  "note": "The map dates it 2024, but a street lies there on the photo of 2010: most likely only the name is of 2024. Keep it"
+ },
+ {
+  "id": "rua-da-sofia",
+  "what": "Rua da Sofia one-way, only public transport and access",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -420,
+   -420
+  ],
+  "source": [
+   "library/today26-rtp-balanco (RTP, 10.9.2026)",
+   "library/today26-transito-centro"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Few cars there; nothing to build"
+ },
+ {
+  "id": "rua-olimpio",
+  "what": "Rua Olímpio Nicolau Rui Fernandes rebuilt with bus lanes, by the market",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -150,
+   -300
+  ],
+  "source": [
+   "library/today26-transito-centro (works from 13.1.2026)",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "missing",
+  "note": "Three lanes shared with the buses"
+ },
+ {
+  "id": "passeio-aeminium",
+  "what": "Passeio Ribeirinho de Aeminium: right bank from the Açude to Portagem, 1.3 km, new river walls, walk and cycle way; cars gone for good from Avenida Cidade Aeminium",
+  "from": 2022,
+  "to": null,
+  "at": [
+   -866,
+   -386
+  ],
+  "source": [
+   "https://www.coimbra.pt/2022/09/passeio-ribeirinho-de-aeminium-reaberto-a-circulacao-pedonal-apos-obras-de-requalificacao/",
+   "OpenStreetMap, 25.12.2026 (highway=pedestrian)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "streets.json draws avenida-cidade-aeminium as a street of 14 m from 1960: end it in 2018 (works from October 2018) and put a promenade from 2022, with the busway behind it from 2026"
+ },
+ {
+  "id": "parque-manuel-braga",
+  "what": "Parque Manuel Braga made over: new river wall, bandstand restored, tile panels, lake, paths",
+  "from": 2022,
+  "to": null,
+  "at": [
+   -202,
+   421
+  ],
+  "source": [
+   "https://www.coimbra.pt/2022/07/parque-manuel-braga-abre-amanha/",
+   "https://www.campeaoprovincias.pt/2020/07/30/coimbra-parque-manuel-braga-requalificado-com-obra-de-48-milhoes-de-euros/",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "Reopened in the main 2.7.2022. The layout on the photos of 2010 and 2025 is the same, so our park holds"
+ },
+ {
+  "id": "docas",
+  "what": "Docas of Parque Verde: a second storey of 4 boxes on the old low row",
+  "from": 2020,
+  "to": null,
+  "at": [
+   -61,
+   686
+  ],
+  "source": [
+   "https://www.coimbra.pt/2019/07/camara-adjudica-empreitada-para-conclusao-das-docas-no-parque-verde-do-mondego/",
+   "https://www.coimbra.pt/2020/09/parque-verde-do-mondego-vai-ter-gastrobar-italiano-e-gelados-artesanais/"
+  ],
+  "sure": "fairly",
+  "ours": "missing",
+  "note": "Handed to the builder again 30.9.2019; finished in 2020. Two storeys today"
+ },
+ {
+  "id": "choupalinho-shed",
+  "what": "Big open shed in Parque do Choupalinho, about 28 x 28 m, up to 15.7 m high",
+  "from": null,
+  "to": null,
+  "at": [
+   -456,
+   542
+  ],
+  "source": [
+   "municipal 3D model of 20.9.2024",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Stands already on the photo of 2010; not in our outlines. The coloured ground of 2025 is a fair"
+ },
+ {
+  "id": "terreiro-da-erva",
+  "what": "Terreiro da Erva made a paved square, with the iron tree by Aureliano Aguiar (2022) and terraces",
+  "from": 2018,
+  "to": null,
+  "at": [
+   -405,
+   -345
+  ],
+  "source": [
+   "https://www.coimbra.pt/2026/08/arrancam-os-trabalhos-para-concluir-intervencao-no-terreiro-da-erva/",
+   "https://www.coimbra.pt/2022/02/escultura-de-aureliano-aguiar-instalada-no-terreiro-da-erva/",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "missing",
+  "note": "Works began 2016; parked cars on the photo of 2015, terraces on that of 2018. The last part (EUR 280 000) is in works from August 2026, due January 2027",
+  "span": [
+   2016,
+   2018
+  ]
+ },
+ {
+  "id": "praca-europa",
+  "what": "Praça Europa, forecourt of the busway at Coimbra-B, with a mural by Paul de Gobert",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -1200,
+   -1740
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2026/07/11/metrobus-chega-a-coimbra-b-e-praca-da-republica-entre-o-final-de-agosto-e-setembro/"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "11.7.2026. More than 1.8 km away"
+ },
+ {
+  "id": "papillon-nature",
+  "what": "Papillon Nature: two rounded terraced blocks, mirror images, 7 floors with the ground floor; architect Pedro Karst Guimarães & Associados, builder Pascoal & Pascoal",
+  "from": 2021,
+  "to": null,
+  "at": [
+   1183,
+   523
+  ],
+  "source": [
+   "https://greenroofs.pt/pt/projeto/complexo-residencial (2018-2021)",
+   "refs/alma-twins/README.md",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "census 2021 (BGRI)"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "monuments.json alma-terraces-west and -east have from 2000 (a guess). Pit in 2015, both up in 2018, done by 2021: put 2021 (the shell from 2018). On the site before: a white shed, gone by 2012. Heights 27.0 and 32.7 m from the lowest ground to the top. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 204,
+    "at": [
+     1161,
+     532
+    ],
+    "ourYear": 1999,
+    "ourFloors": -1,
+    "height": 27.0
+   },
+   {
+    "no": 250,
+    "at": [
+     1205,
+     514
+    ],
+    "ourYear": 1991,
+    "ourFloors": -1,
+    "height": 32.7
+   }
+  ],
+  "span": [
+   2016,
+   2021
+  ]
+ },
+ {
+  "id": "terracos-do-rio",
+  "what": "Terraços do Rio (before: Jardins do Mondego), long terraced estate between Rua do Brasil and Avenida da Lousã",
+  "from": 2022,
+  "to": null,
+  "at": [
+   238,
+   944
+  ],
+  "source": [
+   "https://www.noticiasdecoimbra.pt/esquecer-o-passado-dos-jardins-do-mondego-para-subir-aos-terracos-do-rio-camara-viabiliza-regresso-ao-mercado-imobiliario/",
+   "https://www.noticiasdecoimbra.pt/terracos-do-rio-em-coimbra-sem-iluminacao-publica-moradores-queixam-se-de-inseguranca-com-video/",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Work stopped by the town in 2005; bare concrete frames until 2020; people live there in 2022; the north block with the pool finished between 2023 and 2025. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 652,
+    "at": [
+     231,
+     988
+    ],
+    "ourYear": 1993,
+    "ourFloors": 7,
+    "height": 24.0
+   },
+   {
+    "no": 780,
+    "at": [
+     199,
+     805
+    ],
+    "ourYear": 1973,
+    "ourFloors": -1,
+    "height": 18.6
+   },
+   {
+    "no": 833,
+    "at": [
+     255,
+     953
+    ],
+    "ourYear": 1978,
+    "ourFloors": 5,
+    "height": 15.9
+   },
+   {
+    "no": 843,
+    "at": [
+     264,
+     970
+    ],
+    "ourYear": 1996,
+    "ourFloors": 5,
+    "height": 15.9
+   },
+   {
+    "no": 865,
+    "at": [
+     225,
+     874
+    ],
+    "ourYear": 1960,
+    "ourFloors": 5,
+    "height": 18.6
+   },
+   {
+    "no": 866,
+    "at": [
+     251,
+     1027
+    ],
+    "ourYear": 1961,
+    "ourFloors": 7,
+    "height": 25.1
+   },
+   {
+    "no": 880,
+    "at": [
+     211,
+     946
+    ],
+    "ourYear": 1958,
+    "ourFloors": 7,
+    "height": 25.3
+   },
+   {
+    "no": 890,
+    "at": [
+     277,
+     1066
+    ],
+    "ourYear": 1959,
+    "ourFloors": 7,
+    "height": 25.2
+   },
+   {
+    "no": 916,
+    "at": [
+     231,
+     892
+    ],
+    "ourYear": 1995,
+    "ourFloors": 5,
+    "height": 18.6
+   },
+   {
+    "no": 933,
+    "at": [
+     240,
+     914
+    ],
+    "ourYear": 1956,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 941,
+    "at": [
+     296,
+     1029
+    ],
+    "ourYear": 1997,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 947,
+    "at": [
+     196,
+     904
+    ],
+    "ourYear": 1967,
+    "ourFloors": 7,
+    "height": 25.1
+   },
+   {
+    "no": 981,
+    "at": [
+     218,
+     851
+    ],
+    "ourYear": 1994,
+    "ourFloors": -1,
+    "height": 18.6
+   },
+   {
+    "no": 985,
+    "at": [
+     307,
+     1044
+    ],
+    "ourYear": 1980,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 992,
+    "at": [
+     282,
+     1008
+    ],
+    "ourYear": 1972,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 1045,
+    "at": [
+     274,
+     992
+    ],
+    "ourYear": 1993,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 1050,
+    "at": [
+     205,
+     818
+    ],
+    "ourYear": 1974,
+    "ourFloors": -2,
+    "height": 18.6
+   },
+   {
+    "no": 1051,
+    "at": [
+     211,
+     834
+    ],
+    "ourYear": 1984,
+    "ourFloors": -2,
+    "height": 18.6
+   },
+   {
+    "no": 1110,
+    "at": [
+     245,
+     931
+    ],
+    "ourYear": 1996,
+    "ourFloors": 5,
+    "height": 15.7
+   },
+   {
+    "no": 1136,
+    "at": [
+     177,
+     813
+    ],
+    "ourYear": 1925,
+    "ourFloors": -1,
+    "height": 18.6
+   },
+   {
+    "no": 7424,
+    "at": [
+     265,
+     1047
+    ],
+    "ourYear": 1971,
+    "ourFloors": -4,
+    "height": null
+   }
+  ],
+  "span": [
+   2020,
+   2025
+  ]
+ },
+ {
+  "id": "uc-biomed",
+  "what": "UC Biomed, research building at Pólo III, 12 629 m2 gross, up to 24 m high, dark flat roofs",
+  "from": 2026,
+  "to": null,
+  "at": [
+   643,
+   -1137
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2026/11/20/edificio-uc-biomed-e-inaugurado-em-coimbra-apos-investimento-de-38-me/",
+   "municipal 3D model of 20.9.2024",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Opened 24.11.2026; meadow in 2021, frame in 2023. Main block about 1750 m2 of ground, a low part of 1400 m2 at [670,-1104]"
+ },
+ {
+  "id": "ipo-new",
+  "what": "New surgery and imaging building of the cancer hospital (IPO), 6 floors, 16 270 m2",
+  "from": null,
+  "to": null,
+  "at": [
+   1346,
+   -865
+  ],
+  "source": [
+   "Diário de Coimbra, 4.9.2026 (opening end of April 2027)",
+   "https://www.campeaoprovincias.pt/2021/09/24/ipo-de-coimbra-inicia-segunda-feira-novo-edificio-de-cirurgia-e-imagiologia/",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026 (building=construction)"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Begun 27.9.2021 in place of an older white block; stands with its plant on the roof in 2025, not yet open in 2026. Site identified by us from the map and photos. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 75,
+    "at": [
+     1347,
+     -861
+    ],
+    "ourYear": 1979,
+    "ourFloors": 5,
+    "height": 17.0
+   }
+  ]
+ },
+ {
+  "id": "health-centre-magalhaes",
+  "what": "Centro de Saúde Fernão de Magalhães, 4 floors, flat roof, garden",
+  "from": 2024,
+  "to": null,
+  "at": [
+   -840,
+   -483
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2024/03/30/centro-de-saude-de-fernao-de-magalhaes-reabre-segunda-feira-nas-novas-instalacoes/",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Works from September 2020, opened 1.4.2024. An empty lot until 2018. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 227,
+    "at": [
+     -842,
+     -483
+    ],
+    "ourYear": 1966,
+    "ourFloors": 4,
+    "height": 4.2
+   },
+   {
+    "no": 1388,
+    "at": [
+     -816,
+     -469
+    ],
+    "ourYear": 1994,
+    "ourFloors": 1,
+    "height": 5.0
+   }
+  ]
+ },
+ {
+  "id": "critical-software",
+  "what": "Critical Software head office in the old Coimbra Editora (1932), by João Mendes Ribeiro, with a new block, about 6000 m2, 6 floors, and an open square",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -737,
+   -408
+  ],
+  "source": [
+   "https://www.coimbra.pt/2026/10/critical-software-instala-nova-sede-na-baixa-e-da-nova-vida-a-antiga-coimbra-editora/",
+   "OpenStreetMap, 25.12.2026 (Rua do Arnado 15)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Opened 27.10.2026. The old L-shaped house stays; the saw-tooth halls south of it stood in 2023 and were gone in 2025. We have one house of 2 floors over the whole plot; the new block is not on any photo we have. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 52,
+    "at": [
+     -747,
+     -414
+    ],
+    "ourYear": 1979,
+    "ourFloors": 2,
+    "height": 5.9
+   }
+  ]
+ },
+ {
+  "id": "emeis",
+  "what": "Residência Assistida Rio Mondego in the old factory Ideal, Rua do Arnado, 3 floors, 120 rooms",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -813,
+   -449
+  ],
+  "source": [
+   "https://www.noticiasdecoimbra.pt/emeis-abre-nova-residencia-assistida-em-coimbra-fica-numa-antiga-unidade-fabril-da-baixa/",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "Opened 2.6.2025; the factory shape is kept"
+ },
+ {
+  "id": "almegue-blocks",
+  "what": "Seven new blocks of flats on the hill of Almegue, by Estrada do Almegue: flat white and grey roofs, pairs in two rows",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -1500,
+   -510
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026 (added 30.5.2026)",
+   "municipal 3D model of 20.9.2024 (marked as under works, 9 m)"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Bare ground in 2023, all seven up in 2025, some roofs not finished. Name, architect and floors not found. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 144,
+    "at": [
+     -1579,
+     -543
+    ],
+    "ourYear": 1962,
+    "ourFloors": -1,
+    "height": null
+   },
+   {
+    "no": 195,
+    "at": [
+     -1455,
+     -481
+    ],
+    "ourYear": 1975,
+    "ourFloors": -2,
+    "height": null
+   },
+   {
+    "no": 247,
+    "at": [
+     -1522,
+     -479
+    ],
+    "ourYear": 1869,
+    "ourFloors": -2,
+    "height": null
+   },
+   {
+    "no": 262,
+    "at": [
+     -1487,
+     -480
+    ],
+    "ourYear": 1986,
+    "ourFloors": -1,
+    "height": null
+   },
+   {
+    "no": 447,
+    "at": [
+     -1492,
+     -531
+    ],
+    "ourYear": 1994,
+    "ourFloors": -2,
+    "height": 1.4
+   },
+   {
+    "no": 540,
+    "at": [
+     -1455,
+     -540
+    ],
+    "ourYear": 1927,
+    "ourFloors": -2,
+    "height": 1.4
+   },
+   {
+    "no": 592,
+    "at": [
+     -1530,
+     -530
+    ],
+    "ourYear": 1995,
+    "ourFloors": -2,
+    "height": 9.0
+   }
+  ],
+  "span": [
+   2023,
+   2026
+  ]
+ },
+ {
+  "id": "henriques-seco",
+  "what": "House of flats, Avenida Afonso Henriques 119, stepped, on a corner plot",
+  "from": 2023,
+  "to": null,
+  "at": [
+   990,
+   -176
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Works in 2021, done in 2023. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 569,
+    "at": [
+     991,
+     -175
+    ],
+    "ourYear": 1958,
+    "ourFloors": -1,
+    "height": null
+   }
+  ],
+  "span": [
+   2022,
+   2023
+  ]
+ },
+ {
+  "id": "ladeira-block",
+  "what": "Long block of flats, about 80 x 16 m, dark roof",
+  "from": 2025,
+  "to": null,
+  "at": [
+   1296,
+   3
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Trees in 2021, works in 2023, done in 2025. Name not found. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 148,
+    "at": [
+     1296,
+     4
+    ],
+    "ourYear": 2000,
+    "ourFloors": -2,
+    "height": null
+   }
+  ],
+  "span": [
+   2023,
+   2025
+  ]
+ },
+ {
+  "id": "andre-gouveia",
+  "what": "Two joined blocks with a pool, Rua André Gouveia 35, behind the hotel Meliá",
+  "from": 2018,
+  "to": null,
+  "at": [
+   940,
+   -760
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Bare in 2015, nearly done in 2018. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 141,
+    "at": [
+     941,
+     -760
+    ],
+    "ourYear": 1977,
+    "ourFloors": 6,
+    "height": 30.0
+   }
+  ],
+  "span": [
+   2016,
+   2018
+  ]
+ },
+ {
+  "id": "carrington-new",
+  "what": "Three joined blocks of flats over a wide deck, by Rua Helena Carrington, Santa Clara",
+  "from": 2019,
+  "to": null,
+  "at": [
+   -577,
+   975
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "census 2021 (BGRI)"
+  ],
+  "sure": "fairly",
+  "ours": "wrong",
+  "note": "Works in 2015, one block up in 2018, all by 2021. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 1365,
+    "at": [
+     -577,
+     975
+    ],
+    "ourYear": 1991,
+    "ourFloors": -2,
+    "height": 18.1
+   },
+   {
+    "no": 1174,
+    "at": [
+     -562,
+     965
+    ],
+    "ourYear": 1874,
+    "ourFloors": -2,
+    "height": 17.3
+   },
+   {
+    "no": 1059,
+    "at": [
+     -591,
+     986
+    ],
+    "ourYear": 1998,
+    "ourFloors": 4,
+    "height": null
+   }
+  ],
+  "span": [
+   2016,
+   2021
+  ]
+ },
+ {
+  "id": "avenida-navarro-new",
+  "what": "House of flats between old houses, south foot of the Alta",
+  "from": 2020,
+  "to": null,
+  "at": [
+   -173,
+   337
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "A ruin in 2018, new in 2021. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 588,
+    "at": [
+     -171,
+     332
+    ],
+    "ourYear": 1965,
+    "ourFloors": 5,
+    "height": 18.1
+   }
+  ],
+  "span": [
+   2019,
+   2021
+  ]
+ },
+ {
+  "id": "conchada-new",
+  "what": "House with a white roof below Conchada",
+  "from": 2020,
+  "to": null,
+  "at": [
+   -253,
+   -781
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Works in 2018, done in 2021. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 2009,
+    "at": [
+     -253,
+     -779
+    ],
+    "ourYear": 1993,
+    "ourFloors": 1,
+    "height": 10.7
+   }
+  ],
+  "span": [
+   2018,
+   2021
+  ]
+ },
+ {
+  "id": "pedro-monteiro-124",
+  "what": "House of flats, Rua Pedro Monteiro 124, 5 floors",
+  "from": 2013,
+  "to": null,
+  "at": [
+   939,
+   -200
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Empty in 2010, works in 2012, done in 2015. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 906,
+    "at": [
+     943,
+     -201
+    ],
+    "ourYear": 1994,
+    "ourFloors": 5,
+    "height": 15.0
+   }
+  ],
+  "span": [
+   2012,
+   2015
+  ]
+ },
+ {
+  "id": "north-rim-house",
+  "what": "House with a ramp on the north slope",
+  "from": 2022,
+  "to": null,
+  "at": [
+   492,
+   -1746
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Works in 2021, done in 2023. 1.8 km away",
+  "span": [
+   2021,
+   2023
+  ]
+ },
+ {
+  "id": "gomes-freire-new",
+  "what": "House of flats near Rua João Pinto Ribeiro, with a pool deck",
+  "from": 2024,
+  "to": null,
+  "at": [
+   1285,
+   -341
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Cleared in 2021, frame in 2023, done in 2025; not in our outlines",
+  "span": [
+   2023,
+   2025
+  ]
+ },
+ {
+  "id": "small-new-2023-25",
+  "what": "Three small houses of flats: [476,-345], [1246,-314], [1271,-389]",
+  "from": 2025,
+  "to": null,
+  "at": [
+   476,
+   -345
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "wrong",
+  "note": "The first two were done or nearly in 2025; the third in works in 2025. Marked as building sites on the map of February to April 2025. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 1951,
+    "at": [
+     478,
+     -344
+    ],
+    "ourYear": 1983,
+    "ourFloors": 4,
+    "height": null
+   },
+   {
+    "no": 2353,
+    "at": [
+     1246,
+     -312
+    ],
+    "ourYear": 1997,
+    "ourFloors": -3,
+    "height": 12.6
+   },
+   {
+    "no": 1905,
+    "at": [
+     1271,
+     -385
+    ],
+    "ourYear": 1951,
+    "ourFloors": 3,
+    "height": 10.6
+   }
+  ],
+  "span": [
+   2023,
+   2026
+  ]
+ },
+ {
+  "id": "lar-mendes-barros",
+  "what": "Lar Doutor José Mendes de Barros, home for the old, bent white block of 3 floors",
+  "from": 2014,
+  "to": null,
+  "at": [
+   261,
+   -877
+  ],
+  "source": [
+   "OpenStreetMap, 25.12.2026 (start_date 2014)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Frame in 2012, done in 2015. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 276,
+    "at": [
+     262,
+     -875
+    ],
+    "ourYear": 2002,
+    "ourFloors": 3,
+    "height": 14.8
+   }
+  ],
+  "span": [
+   2012,
+   2015
+  ]
+ },
+ {
+  "id": "school-montes-claros",
+  "what": "Centro Escolar Montes Claros, low school with solar roof",
+  "from": 2011,
+  "to": null,
+  "at": [
+   564,
+   -679
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "In works in 2010, done in 2012. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 131,
+    "at": [
+     563,
+     -681
+    ],
+    "ourYear": 1984,
+    "ourFloors": 2,
+    "height": 6.9
+   }
+  ],
+  "span": [
+   2010,
+   2012
+  ]
+ },
+ {
+  "id": "kindergarten",
+  "what": "Escolinha Encantada, white box",
+  "from": 2012,
+  "to": null,
+  "at": [
+   983,
+   1043
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Missing in 2010, stands in 2012. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 836,
+    "at": [
+     985,
+     1045
+    ],
+    "ourYear": 1985,
+    "ourFloors": -2,
+    "height": 8.7
+   }
+  ],
+  "span": [
+   2011,
+   2012
+  ]
+ },
+ {
+  "id": "mcdonalds",
+  "what": "McDonald's, Avenida Fernão de Magalhães, one floor",
+  "from": 2012,
+  "to": null,
+  "at": [
+   -1013,
+   -884
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Missing in 2010, stands in 2012. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 424,
+    "at": [
+     -1017,
+     -884
+    ],
+    "ourYear": 1949,
+    "ourFloors": -2,
+    "height": 5.4
+   }
+  ],
+  "span": [
+   2011,
+   2012
+  ]
+ },
+ {
+  "id": "aldi",
+  "what": "Aldi Santa Clara, shop with parking and terraces of retaining walls",
+  "from": 2018,
+  "to": null,
+  "at": [
+   -968,
+   360
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Trees in 2015, nearly done in 2018. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 112,
+    "at": [
+     -965,
+     368
+    ],
+    "ourYear": 1978,
+    "ourFloors": -2,
+    "height": 9.5
+   }
+  ],
+  "span": [
+   2016,
+   2018
+  ]
+ },
+ {
+  "id": "decathlon",
+  "what": "Decathlon by Forum Coimbra, big box 60 x 60 m, 13 m high, with a pitch on the side",
+  "from": 2019,
+  "to": null,
+  "at": [
+   -1456,
+   -101
+  ],
+  "source": [
+   "https://www.noticiasdecoimbra.pt/decathlon-abre-junto-ao-forum-coimbra/ (news of 23.11.2018)",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "wrong",
+  "note": "Meadow on the photo of 2018, stands in 2021; the opening day was not found. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 20,
+    "at": [
+     -1463,
+     -93
+    ],
+    "ourYear": 1973,
+    "ourFloors": 1,
+    "height": 12.7
+   },
+   {
+    "no": 2444,
+    "at": [
+     -1507,
+     -117
+    ],
+    "ourYear": 1997,
+    "ourFloors": -2,
+    "height": null
+   }
+  ],
+  "span": [
+   2018,
+   2021
+  ]
+ },
+ {
+  "id": "sportmaran",
+  "what": "Shop Sportmaran, white box",
+  "from": 2019,
+  "to": null,
+  "at": [
+   -1096,
+   -1235
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Works in 2018, stands in 2021. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 278,
+    "at": [
+     -1096,
+     -1235
+    ],
+    "ourYear": 1990,
+    "ourFloors": -1,
+    "height": 9.5
+   }
+  ],
+  "span": [
+   2018,
+   2021
+  ]
+ },
+ {
+  "id": "all-house",
+  "what": "All House, furniture shop, bent dark box 80 x 25 m, Rua Cidade de Poitiers",
+  "from": 2025,
+  "to": null,
+  "at": [
+   -967,
+   -1258
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "OpenStreetMap, 25.12.2026 (added 19.8.2026)",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Small old houses there in 2012, gone by 2015; earthworks in 2023; stands in 2025. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 82,
+    "at": [
+     -959,
+     -1263
+    ],
+    "ourYear": 1972,
+    "ourFloors": -1,
+    "height": 13.7
+   }
+  ],
+  "span": [
+   2023,
+   2025
+  ]
+ },
+ {
+  "id": "celas-health",
+  "what": "Low white pavilion of the health centre of Celas",
+  "from": 2020,
+  "to": null,
+  "at": [
+   1103,
+   -724
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Missing in 2018, stands in 2021. A new centre at Celas was only being paid for in December 2026 (https://www.noticiasdecoimbra.pt/coimbra-vai-vender-tres-imoveis-para-financiar-novo-centro-de-saude-em-celas/). Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 763,
+    "at": [
+     1104,
+     -724
+    ],
+    "ourYear": 1953,
+    "ourFloors": -1,
+    "height": 4.2
+   }
+  ],
+  "span": [
+   2019,
+   2021
+  ]
+ },
+ {
+  "id": "seminary-annex",
+  "what": "White annexe of the Seminário Maior",
+  "from": 2017,
+  "to": null,
+  "at": [
+   469,
+   822
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Missing in 2015, stands in 2018. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 1236,
+    "at": [
+     469,
+     827
+    ],
+    "ourYear": 1905,
+    "ourFloors": -1,
+    "height": 5.2
+   }
+  ],
+  "span": [
+   2016,
+   2018
+  ]
+ },
+ {
+  "id": "hotel-braganca",
+  "what": "Hotel Bragança, Largo das Ameias: rebuilt inside the old walls with a new flat white roof, 88 rooms",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -525,
+   -13
+  ],
+  "source": [
+   "As Beiras, \"Hotéis de quatro e cinco estrelas abrem este ano\"",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "Roof off in 2023, new roof in 2025. Opening was announced for the last quarter of 2026; that it opened was not found",
+  "houses": [
+   {
+    "no": 254,
+    "at": [
+     -526,
+     -13
+    ],
+    "ourYear": 1966,
+    "ourFloors": 5,
+    "height": 20.4
+   }
+  ]
+ },
+ {
+  "id": "tivoli",
+  "what": "Hotel Tivoli, Arnado, made over inside",
+  "from": 2026,
+  "to": null,
+  "at": [
+   -679,
+   -566
+  ],
+  "source": [
+   "As Beiras, \"Hotel Tivoli Coimbra reabre em abril de 2026 após renovação total\""
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "Same outer shape",
+  "houses": [
+   {
+    "no": 22,
+    "at": [
+     -683,
+     -572
+    ],
+    "ourYear": 1985,
+    "ourFloors": 10,
+    "height": 26.3
+   }
+  ]
+ },
+ {
+  "id": "hotel-mondego",
+  "what": "Hotel Mondego, Largo das Ameias, reopened after years shut",
+  "from": 2021,
+  "to": null,
+  "at": [
+   -470,
+   40
+  ],
+  "source": [
+   "https://www.noticiasdecoimbra.pt/hotel-mondego-renasceu-hoje-para-prestar-homenagem-ao-rio-a-cidade-e-aos-conimbricenses-com-video/"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "August 2021; place only by the square's name"
+ },
+ {
+  "id": "cac",
+  "what": "Centro de Arte Contemporânea in the house by Arco de Almedina",
+  "from": 2020,
+  "to": null,
+  "at": [
+   -272,
+   11
+  ],
+  "source": [
+   "https://portugal.gov.pt/gc22/comunicacao/noticias/inauguracao-do-novo-centro-de-arte-contemporanea-de-coimbra",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "4.7.2020, in an old house; nothing to build"
+ },
+ {
+  "id": "res-alegria-combatentes",
+  "what": "University residences Alegria (42 beds) and Combatentes (90 beds) made over",
+  "from": 2026,
+  "to": null,
+  "at": [
+   906,
+   652
+  ],
+  "source": [
+   "library/today26-residencias-uc (echoboomer, 8.6.2026; opened 3.6.2026)"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "Old houses; exact house numbers not found, the point is only Rua dos Combatentes"
+ },
+ {
+  "id": "res-monumentais",
+  "what": "Residence Monumentais: two old houses in Rua Oliveira Matos made over, 41 beds",
+  "from": 2026,
+  "to": null,
+  "at": [
+   420,
+   40
+  ],
+  "source": [
+   "https://www.diariocoimbra.pt/2026/11/28/residencia-monumentais-inaugurada-segunda-feira/"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": "Opened 30.11.2026"
+ },
+ {
+  "id": "res-camoes",
+  "what": "Residence Luís de Camões in the former school ISCAC, 156 beds",
+  "from": 2026,
+  "to": null,
+  "at": null,
+  "source": [
+   "https://www.campeaoprovincias.pt/2026/12/18/universidade-de-coimbra-inaugura-residencia-de-148-milhoes-de-euros-com-156-camas/"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "Opened in the middle of December 2026; its place was not found on our map"
+ },
+ {
+  "id": "res-almeida",
+  "what": "Residence António José de Almeida, 202 beds",
+  "from": null,
+  "to": null,
+  "at": [
+   713,
+   -345
+  ],
+  "source": [
+   "library/today26-residencias-uc",
+   "https://www.diariocoimbra.pt/2026/12/01/universidade-reforca-aposta-no-alojamento-para-estudantes/",
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "NOT open in 2026, expected January or February 2027",
+  "houses": [
+   {
+    "no": 321,
+    "at": [
+     714,
+     -345
+    ],
+    "ourYear": 1961,
+    "ourFloors": 4,
+    "height": 23.6
+   }
+  ]
+ },
+ {
+  "id": "pequenitos-south",
+  "what": "Portugal dos Pequenitos: new part of about 1 ha south of the park, five small copies of modern buildings",
+  "from": null,
+  "to": null,
+  "at": [
+   -742,
+   790
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2024/11/26/expansao-do-portugal-dos-pequenitos-dedicada-a-arquitectura/",
+   "https://www.diariocoimbra.pt/2026/06/05/portugal-dos-pequenitos-celebra-86-anos-com-olhos-postos-no-futuro/"
+  ],
+  "sure": "fairly",
+  "ours": "missing",
+  "note": "In works in 2026, due 2027: a building site"
+ },
+ {
+  "id": "castanheiro",
+  "what": "Bairro da Fonte do Castanheiro: the town rebuilds its small houses",
+  "from": 2023,
+  "to": null,
+  "at": [
+   541,
+   1537
+  ],
+  "source": [
+   "https://www.campeaoprovincias.pt/2023/08/17/bairro-da-fonte-do-castanheiro-em-coimbra-ganha-nova-vida/"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "Same rows; not looked at house by house"
+ },
+ {
+  "id": "santa-clara-two",
+  "what": "Two buildings just south-east of the Santa Clara-a-Velha visitor centre: a tiled L-shaped house and a white hall",
+  "from": 2018,
+  "to": 2021,
+  "at": [
+   -500,
+   832
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "wrong",
+  "note": "Stood in 2018, a meadow in 2021 and 2025. Still on OpenStreetMap, so still in our outlines: take them out for today. Our years and floors for it are guesses, see houses",
+  "houses": [
+   {
+    "no": 812,
+    "at": [
+     -508,
+     828
+    ],
+    "ourYear": 1967,
+    "ourFloors": -1,
+    "height": null
+   },
+   {
+    "no": 2207,
+    "at": [
+     -486,
+     835
+    ],
+    "ourYear": 1954,
+    "ourFloors": -1,
+    "height": null
+   }
+  ]
+ },
+ {
+  "id": "via-central-houses",
+  "what": "Houses of the Baixa pulled down for the Via Central",
+  "from": null,
+  "to": 2023,
+  "at": [
+   -400,
+   -225
+  ],
+  "source": [
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026",
+   "library/today26-ip-canal-baixa"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "Our outlines have no houses on the strip; part was cleared before 2010, the last part by Rua da Sofia between 2018 and 2023"
+ },
+ {
+  "id": "fornalhinha",
+  "what": "A house fell down in Rua da Fornalhinha",
+  "from": 2025,
+  "to": null,
+  "at": null,
+  "source": [
+   "Diário de Coimbra, 7.12.2025"
+  ],
+  "sure": "fairly",
+  "ours": "wrong",
+  "note": "6.12.2025. Which house was not found"
+ },
+ {
+  "id": "ruins",
+  "what": "502 parts of buildings are marked as ruins and 21 as under works in the municipal model",
+  "from": 2024,
+  "to": null,
+  "at": null,
+  "source": [
+   "municipal 3D model of 20.9.2024"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "We show every house whole. The biggest named one is Teatro Sousa Bastos [-214,149], still a ruin in 2026 (https://www.campeaoprovincias.pt/2026/07/01/camara-de-coimbra-assina-contrato-de-emprestimo-de-22-milhoes-para-avancar-com-obras/)"
+ },
+ {
+  "id": "sao-francisco-2016",
+  "what": "Convento São Francisco, congress hall by Carrilho da Graça",
+  "from": 2016,
+  "to": null,
+  "at": [
+   -842,
+   550
+  ],
+  "source": [
+   "monuments.json",
+   "DGT air photos (orthophotos 2010, 2012, 2015, 2018, 2021, 2023, 2025), looked at 25.12.2026"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": ""
+ },
+ {
+  "id": "machado-castro",
+  "what": "Museu Machado de Castro, wing by Gonçalo Byrne",
+  "from": 2012,
+  "to": null,
+  "at": [
+   -27,
+   -2
+  ],
+  "source": [
+   "monuments.json"
+  ],
+  "sure": "sure",
+  "ours": "right",
+  "note": ""
+ },
+ {
+  "id": "bridges",
+  "what": "No new bridge over the Mondego since 2006; fish pass at the Açude from 2011",
+  "from": 2011,
+  "to": null,
+  "at": [
+   -1261,
+   -601
+  ],
+  "source": [
+   "OpenStreetMap, 25.12.2026"
+  ],
+  "sure": "fairly",
+  "ours": "right",
+  "note": "The four bridges in streets.json are all there are. Fish pass is missing, a small thing"
+ },
+ {
+  "id": "big-houses-missing",
+  "what": "Large buildings of today that our outlines lack",
+  "from": null,
+  "to": null,
+  "at": [
+   1538,
+   376
+  ],
+  "source": [
+   "municipal 3D model of 20.9.2024, laid over data/outlines.json.gz"
+  ],
+  "sure": "sure",
+  "ours": "missing",
+  "note": "87 parts of more than 120 m2 within 1.69 km. The largest that were not named above: sports hall Mário Mexia [1538,376], 3500 m2, 3.8 to 6 m; sports hall no. 2 of the university stadium [-905,275], 2400 m2, 12.7 m; a house at [887,-805], 412 m2, 8.9 m; Albergue Rainha Santa [-965,778], 370 m2, 13.6 m; house at [-374,-798], 330 m2, 12.2 m. Their years were not looked for"
+ }
+]

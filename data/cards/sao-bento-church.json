@@ -1,0 +1,455 @@
+{
+ "id": "sao-bento-church",
+ "kind": "church",
+ "name": {
+  "en": "Church of the college of São Bento",
+  "pt": "Igreja do Colégio de São Bento",
+  "ru": "Церковь коллегии Сан-Бенту"
+ },
+ "also": [
+  "Igreja de São Bento"
+ ],
+ "at": [
+  -8.422823,
+  40.207222
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1634,
+ "to": 1932,
+ "short": {
+  "en": "The domed church of the Benedictine college beside the aqueduct, hallowed in 1634. A German architect drew it in 1888. The state listed it in 1928, and by January 1932 the state had pulled it down.",
+  "pt": "A igreja de zimbório do colégio beneditino, junto ao aqueduto, sagrada em 1634. Um arquiteto alemão desenhou-a em 1888. O Estado classificou-a em 1928 e em janeiro de 1932 já a tinha demolido.",
+  "ru": "Церковь с куполом при бенедиктинской коллегии у акведука, освящённая в 1634 году. В 1888 году её зарисовал немецкий архитектор. В 1928 году государство взяло её под охрану, а к январю 1932-го само же и снесло."
+ },
+ "life": [
+  {
+   "year": 1576,
+   "what": "founded",
+   "patron": "Ordem de São Bento",
+   "master": "Afonso Álvares; Baltasar Álvares (atribuída)",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "rosmaninho",
+    "colegios"
+   ],
+   "text": {
+    "en": "The first stone of the college was laid for the monks of Saint Benedict who studied at the university. The church was the last part to be built. Until then they prayed in a small chapel indoors.",
+    "pt": "Lançou-se a primeira pedra do colégio para os monges de São Bento que estudavam na Universidade. A igreja foi a última parte a construir-se. Até lá rezavam numa pequena capela interior.",
+    "ru": "Заложили первый камень коллегии для монахов-бенедиктинцев, учившихся в университете. Церковь строили последней. До того они молились в маленькой часовне внутри дома."
+   }
+  },
+  {
+   "year": 1634,
+   "what": "built",
+   "sure": "document",
+   "src": [
+    "colegios",
+    "planos",
+    "rosmaninho",
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The church was hallowed on 19 March, with great ceremony. It had one broad nave, three chapels on each side, a dome over the crossing and a deep chancel, all under coffered stone vaults.",
+    "pt": "A igreja foi sagrada a 19 de março, com grande solenidade. Tinha uma só nave larga, três capelas de cada lado, zimbório sobre o cruzeiro e uma capela-mor funda, tudo com abóbadas de caixotões de pedra.",
+    "ru": "19 марта церковь торжественно освятили. У неё был один широкий неф, по три капеллы с каждой стороны, купол над средокрестием и глубокая алтарная часть, и всё это под каменными кессонными сводами."
+   }
+  },
+  {
+   "year": 1700,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos",
+    "colegios"
+   ],
+   "text": {
+    "en": "In the 1700s the chapel of the Sacrament, the middle one on the right side, was rebuilt larger, with a small dome, stucco and wall painting. The monks also gave the university part of their grounds for the Botanic Garden.",
+    "pt": "No século XVIII a capela do Santíssimo, a do meio do lado direito, foi refeita e ampliada, com cúpula, estuques e pintura a fresco. Os monges deram também à Universidade parte da cerca para o Jardim Botânico.",
+    "ru": "В XVIII веке капеллу Святых Даров, среднюю с правой стороны, перестроили и расширили, с куполом, лепниной и росписью. Тогда же монахи отдали университету часть своей земли под Ботанический сад."
+   },
+   "until": 1799
+  },
+  {
+   "year": 1834,
+   "what": "seized",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The religious orders were abolished. In 1836 the college passed to the university, which let its rooms to professors and students. Mass went on in the church.",
+    "pt": "Extinguiram-se as ordens religiosas. Em 1836 o colégio passou para a Universidade, que alugou os quartos a lentes e estudantes. Na igreja continuou o culto.",
+    "ru": "Религиозные ордена упразднили. В 1836 году коллегия перешла университету, и он сдавал комнаты профессорам и студентам. В церкви продолжались службы."
+   }
+  },
+  {
+   "year": 1848,
+   "until": 1854,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "colegios",
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "Soldiers were quartered in a part of the college until 1854. They stole and broke a great deal there. Whether the church suffered too, our sources do not say; inside it was complete in 1869.",
+    "pt": "Alojaram-se tropas numa parte do colégio até 1854. Roubaram e partiram ali muita coisa. Se a igreja também sofreu, as nossas fontes não o dizem; em 1869 o interior estava completo.",
+    "ru": "До 1854 года в части коллегии стояли солдаты. Многое они там растащили и переломали. Пострадала ли церковь, наши источники не говорят; в 1869 году внутри всё было цело."
+   }
+  },
+  {
+   "year": 1870,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "colegios",
+    "planos",
+    "postcard"
+   ],
+   "text": {
+    "en": "The town's lyceum moved into the college. The boys gathered under the arch of the aqueduct, before the church doors.",
+    "pt": "O liceu da cidade instalou-se no colégio. Os rapazes juntavam-se debaixo do arco do aqueduto, diante das portas da igreja.",
+    "ru": "В коллегию переехал городской лицей. Мальчики собирались под аркой акведука, перед дверями церкви."
+   }
+  },
+  {
+   "year": 1871,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "sipase"
+   ],
+   "text": {
+    "en": "An altarpiece and some images from this church were set up in the Old Cathedral.",
+    "pt": "Um retábulo e algumas imagens desta igreja foram postos na Sé Velha.",
+    "ru": "Один алтарь и несколько статуй из этой церкви поставили в Старом соборе."
+   }
+  },
+  {
+   "year": 1888,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "The German architect Albrecht Haupt passed through Coimbra in October and drew the plan, the front and one side of the nave. He printed them in Frankfurt in 1890. No other measured drawing of it is known to us.",
+    "pt": "O arquiteto alemão Albrecht Haupt passou por Coimbra em outubro e desenhou a planta, a fachada e um lado da nave. Publicou-os em Francoforte em 1890. Não conhecemos outro desenho medido dela.",
+    "ru": "В октябре через Коимбру проезжал немецкий архитектор Альбрехт Хаупт. Он зарисовал план, фасад и одну сторону нефа и напечатал их во Франкфурте в 1890 году. Других обмеров этой церкви мы не знаем."
+   }
+  },
+  {
+   "year": 1900,
+   "about": true,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos",
+    "sipa"
+   ],
+   "text": {
+    "en": "Worship ended about this time, when the college was rebuilt for the lyceum. The altars, the rails of ebony and bronze and the tiles were taken away. Some blue and yellow tiles went to the cemetery chapel of São Paio de Gramaços, near Oliveira do Hospital. Its building was backed by António de Vasconcelos, who later wrote the lament for this church.",
+    "pt": "Por esta altura acabou o culto, quando se fizeram grandes obras no colégio para o liceu. Levaram-se os altares, as balaustradas de pau-preto e bronze e os azulejos. Alguns, azuis e amarelos, foram para a capela do cemitério de São Paio de Gramaços, perto de Oliveira do Hospital. Patrocinava essa obra António de Vasconcelos, que mais tarde escreveu o lamento por esta igreja.",
+    "ru": "Примерно тогда, когда коллегию перестраивали под лицей, прекратились службы. Алтари, перила из чёрного дерева с бронзой и изразцы вывезли. Часть сине-жёлтых изразцов попала в кладбищенскую часовню Сан-Пайу-де-Грамасуш близ Оливейра-ду-Ошпитал. Её строительству помогал Антониу де Вашконселуш, который потом оплакал эту церковь в своей статье."
+   }
+  },
+  {
+   "year": 1928,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "A decree of 3 February listed the church as a building of public interest. The state was to look after it, and the lyceum was to pay for fitting it to a new use.",
+    "pt": "Um decreto de 3 de fevereiro classificou a igreja como imóvel de interesse público. A conservação ficava a cargo do Estado e as obras de adaptação a cargo do liceu.",
+    "ru": "Декретом от 3 февраля церковь объявили зданием общественного значения. Следить за ней должно было государство, а приспособить её к новому делу лицей, на свои деньги."
+   }
+  },
+  {
+   "year": 1932,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "vasconcelos",
+    "watercolour",
+    "planos"
+   ],
+   "text": {
+    "en": "It was pulled down all the same; the work ended in January. There had been protests, and a promise to number the stones and build it up elsewhere as a museum of plaster casts. That was never done. The lyceum was finished on the ground, and a street was opened.",
+    "pt": "Foi demolida apesar disso; os trabalhos acabaram em janeiro. Houve protestos, e prometera-se numerar as pedras e reerguê-la noutro sítio, para museu de gessos. Nunca se fez. No lugar completou-se o liceu e abriu-se uma rua.",
+    "ru": "Её всё равно снесли, работы кончились в январе. Были протесты, и были обещания: пронумеровать камни и собрать церковь в другом месте, под музей гипсовых слепков. Этого так и не сделали. На её месте достроили лицей и открыли улицу."
+   }
+  },
+  {
+   "year": 1959,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "A decree of 8 May struck the vanished church from the list of protected buildings.",
+    "pt": "Um decreto de 8 de maio retirou da lista dos imóveis protegidos a igreja que já não existia.",
+    "ru": "Декретом от 8 мая исчезнувшую церковь вычеркнули из списка охраняемых зданий."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1576,
+   "to": 1834,
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "colegios"
+   ],
+   "who": {
+    "en": "The Benedictine order",
+    "pt": "A Ordem de São Bento",
+    "ru": "Орден бенедиктинцев"
+   },
+   "how": {
+    "en": "Their college was founded in 1555 by friar Diogo de Murça, rector of the university. They bought the ground outside the wall themselves.",
+    "pt": "O colégio foi fundado em 1555 por Frei Diogo de Murça, reitor da Universidade. O terreno, fora da muralha, compraram-no eles.",
+    "ru": "Коллегию основал в 1555 году брат Диогу де Мурса, ректор университета. Землю за городской стеной монахи купили сами."
+   }
+  },
+  {
+   "from": 1836,
+   "to": 1932,
+   "sure": "scholar",
+   "src": [
+    "planos",
+    "colegios",
+    "sipa"
+   ],
+   "who": {
+    "en": "The University of Coimbra and the state; used by the lyceum from 1870",
+    "pt": "A Universidade de Coimbra e o Estado; usada pelo liceu desde 1870",
+    "ru": "Университет Коимбры и государство; с 1870 года при лицее"
+   },
+   "how": {
+    "en": "Taken from the monks in 1834, added to the university's property in 1836; a decree of 21 November 1848 confirmed it.",
+    "pt": "Tirada aos monges em 1834, incorporada na fazenda da Universidade em 1836; confirmou-o um decreto de 21 de novembro de 1848.",
+    "ru": "Отобрана у монахов в 1834 году, в 1836-м вошла в имущество университета, что подтвердил декрет от 21 ноября 1848 года."
+   }
+  }
+ ],
+ "best": {
+  "from": 1634,
+  "to": 1900,
+  "sure": "scholar",
+  "src": [
+   "vasconcelos"
+  ],
+  "text": {
+   "en": "The historian António de Vasconcelos first saw it in 1869. He remembered a grave and rich room: carved stone everywhere, tiles between the stones, those of the chancel in many colours. Each chapel had its gilt altar from floor to vault, and angels and saints looked down from the ceiling of the chancel. The front was plain. Three doors of wrought iron opened under it. The gable had no crown, the niches no statues and the two towers no tops.",
+   "pt": "O historiador António de Vasconcelos viu-a pela primeira vez em 1869. Lembrava-se de um interior grave e rico: cantaria lavrada por toda a parte, azulejos entre as pedras, os da capela-mor de muitas cores. Cada capela tinha o seu altar dourado do chão à abóbada, e do teto da capela-mor olhavam anjos e santos. A fachada era simples, com três portas de ferro forjado. Faltavam o remate do frontão, as imagens dos nichos e o cimo das duas torres.",
+   "ru": "Историк Антониу де Вашконселуш впервые увидел её в 1869 году. Он помнил строгий и богатый зал: повсюду резной камень, между камнями изразцы, в алтарной части многоцветные. В каждой капелле золочёный алтарь поднимался от пола до свода, а с потолка алтарной части смотрели ангелы и святые. Фасад был прост, с тремя коваными дверями. У фронтона не было завершения, у ниш статуй, у двух башен верха."
+  }
+ },
+ "today": {
+  "year": 2012,
+  "sure": "document",
+  "src": [
+   "planos"
+  ],
+  "text": {
+   "en": "Nothing stands. Rua do Arco da Traição passes over the place, between the old college and the aqueduct. The college is the university's; botany and anthropology were housed in it.",
+   "pt": "Não resta nada. A Rua do Arco da Traição passa pelo lugar, entre o antigo colégio e o aqueduto. O colégio é da Universidade e albergou a botânica e a antropologia.",
+   "ru": "Ничего не осталось. По этому месту, между бывшей коллегией и акведуком, проходит улица Арку-да-Трайсан. Здание коллегии принадлежит университету, в нём разместили ботанику и антропологию."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "vasconcelos"
+   ],
+   "text": {
+    "en": "When Vasconcelos wanted a picture for his lament over the lost church, he asked what drawings had been made of it before the hammers came. He had to print the sketches of the German traveller, made forty years before.",
+    "pt": "Quando Vasconcelos quis uma imagem para o seu lamento pela igreja perdida, perguntou que desenhos se tinham feito dela antes da demolição. Teve de publicar os do viajante alemão, de quarenta anos antes.",
+    "ru": "Когда Вашконселуш искал рисунок к своему плачу о погибшей церкви, он спросил, какие чертежи сделали перед сносом. Ему пришлось напечатать наброски немецкого путешественника, сделанные за сорок лет до того."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "watercolour",
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The last arch of the aqueduct framed the church in the postcards, and it outlived it by twenty-six years. In 1958 the architect Raul Lino was asked whether it too might go. He wrote of the fine church that had stood here: someone had wished to set its stone arches up again in a garden, and nobody listened. Then he advised to let the arch go as well. It came down in November.",
+    "pt": "O último arco do aqueduto emoldurava a igreja nos postais e durou mais vinte e seis anos do que ela. Em 1958 perguntou-se ao arquiteto Raul Lino se também ele podia sair. Lembrou a bela igreja que ali estivera: alguém quisera reerguer num jardim os seus arcos de pedra, e ninguém ouviu. Depois aconselhou a que se sacrificasse também o arco. Caiu em novembro.",
+    "ru": "Последняя арка акведука обрамляла церковь на открытках и пережила её на двадцать шесть лет. В 1958 году архитектора Раула Лину спросили, можно ли убрать и её. Он вспомнил прекрасную церковь, стоявшую здесь: кто-то предлагал поставить её каменные арки в саду, но никто не откликнулся. А потом посоветовал пожертвовать и аркой. В ноябре её разобрали."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "occidente",
+    "postcard"
+   ],
+   "text": {
+    "en": "The space before the church was the schoolyard of the lyceum. On a postcard of about 1905 the boys stand there in dark coats and caps. In the students' strike of 1907 a Lisbon paper printed a photograph of the same place: cavalry holding the lyceum boys back at the arch.",
+    "pt": "O largo da igreja era o recreio do liceu. Num postal de cerca de 1905 estão ali os rapazes, de casaco escuro e boné. Na greve académica de 1907 um jornal de Lisboa publicou uma fotografia do mesmo sítio: a cavalaria a conter os estudantes do liceu junto ao arco.",
+    "ru": "Площадка перед церковью служила лицею школьным двором. На открытке около 1905 года там стоят мальчики в тёмных пальто и кепках. Во время студенческой забастовки 1907 года лиссабонский журнал напечатал снимок того же места: конница сдерживает лицеистов у арки."
+   }
+  }
+ ],
+ "told": {
+  "en": "Stand by the aqueduct where the road now runs down past the Botanical Garden. A church stood in the way of that road. It belonged to the college of the Benedictines, and they built it last of all. On 19 March 1634 it was hallowed. From outside it was plain, and the two towers had no tops. Inside there was a dome, and vaults cut in squares, and angels and saints looking down over the altar. The monks were sent away in 1834. Mass went on, and the lyceum boys filled the yard. In October 1888 a German architect stopped here with a sketchbook. Forty years later the state put the church on its list of protected buildings, and four years after that it had pulled it down. People had been told that the stones would be numbered and the church built again. Nobody did it. When a professor of Coimbra wrote its obituary, he had to borrow the German's drawings.",
+  "pt": "Ponha-se junto ao aqueduto, onde a rua desce agora ao lado do Jardim Botânico. No caminho dessa rua estava uma igreja. Era do colégio dos beneditinos, que a construíram em último lugar. A 19 de março de 1634 foi sagrada. Por fora era simples, e às duas torres faltava o cimo. Por dentro havia um zimbório e abóbadas de caixotões, e sobre o altar olhavam anjos e santos. Em 1834 mandaram embora os monges. O culto continuou, e o largo encheu-se com os rapazes do liceu. Em outubro de 1888 um arquiteto alemão parou aqui com um caderno de desenho. Quarenta anos mais tarde o Estado pôs a igreja na lista dos edifícios protegidos, e quatro anos depois já a tinha deitado abaixo. Tinham dito às pessoas que se numerariam as pedras e que a igreja se ergueria outra vez. Ninguém o fez. Quando um professor de Coimbra lhe escreveu o necrológio, teve de pedir emprestados os desenhos do alemão.",
+  "ru": "Встаньте у акведука, где улица теперь спускается вдоль Ботанического сада. На её пути стояла церковь. Она принадлежала коллегии бенедиктинцев, и построили её последней. 19 марта 1634 года её освятили. Снаружи она была проста, у обеих башен не было верха. Внутри был купол и своды из каменных квадратов, а над алтарём смотрели вниз ангелы и святые. В 1834 году монахов выслали. Службы продолжались, а двор заполнили лицеисты. В октябре 1888 года здесь остановился с альбомом немецкий архитектор. Через сорок лет государство внесло церковь в список охраняемых, а ещё через четыре года её уже не было: снесло её то же государство. Людям обещали, что камни пронумеруют и церковь соберут снова. Никто этого не сделал. Когда профессор из Коимбры писал о ней некролог, рисунки пришлось взять у немца."
+ },
+ "looks": [
+  {
+   "from": 1634,
+   "to": 1932,
+   "sure": "document",
+   "src": [
+    "vasconcelos",
+    "haupt"
+   ],
+   "text": "Front to the north, towards the aqueduct: two storeys of pilasters; below, three round-headed doors with iron grilles opening on a porch; above, blind niches (empty), square windows and a round one in a square frame; a gable without its crown; two stub towers no higher than the front. Haupt's plan: porch between the towers, nave of three bays with joined side chapels, crossing with a dome of the full width of the nave, square-ended chancel. About 22 m wide and 47 m long by the app's plan (after Haupt and the old town plans)."
+  },
+  {
+   "from": 1900,
+   "to": 1932,
+   "sure": "press",
+   "src": [
+    "watercolour"
+   ],
+   "text": "A low red-tiled round dome with a small lantern on a pale drum; walls of pale plaster weathered to yellow-grey, stone pilasters. The long college stands against its south side."
+  },
+  {
+   "from": 1931,
+   "to": 1932,
+   "sure": "document",
+   "src": [
+    "picture"
+   ],
+   "text": "During the demolition: the barrel vault of the nave open to the sky like a half shell, the dome behind still whole, scrub and a palm in the garden."
+  }
+ ],
+ "pictures": [
+  "alta/c1886-1895-haupt-church-of-sao-bento-plan-and-front-alta-259.jpg",
+  "alta/c1900-1912-postcard-sao-bento-church-and-last-arch-alta-223.jpg",
+  "alta/c1900-1931-church-of-sao-bento-through-the-arch-alta-254.jpg",
+  "alta/c1930-1959-watercolour-sao-bento-and-last-arch-alta-203.jpg",
+  "alta/c1931-1933-church-of-sao-bento-being-pulled-down-alta-299.jpg"
+ ],
+ "open": [
+  "The architect: Afonso Álvares (nomination book, p. 109), or Baltasar Álvares (Haupt, and the same nomination book further on).",
+  "The exact year when worship ended was not found; Vasconcelos says about 1900, and that the church had been out of use for more than thirty years when it was given up.",
+  "Where the stones went is not told by any source read here. Raul Lino (1958) only says that the idea of using the arches in a garden or terrace found no echo.",
+  "The exact place is taken from Haupt's plan and the pictures; no survey of the footprint was used.",
+  "R. Anacleto, João Machado o Homem e a Obra (1983), on the pieces taken to São Paio de Gramaços, was not read, only as quoted by SIPA.",
+  "The barracks: from 1848 in the nomination book, from 1849 in Vasconcelos.",
+  "Why it was pulled down: to open Rua do Arco da Traição (nomination book) or to complete the lyceum (Vasconcelos). Both were done. Who gave the order was not found; the papers of the Edifícios e Monumentos Nacionais would tell.",
+  "Raul Lino's opinion was given for the national board of education in 1958 (Rosmaninho, document 7); whether his advice or another decided the arch is not said.",
+  "The heritage sheet still calls its ground private property of a corporate body; the nomination book gives the college to the university."
+ ],
+ "sources": [
+  {
+   "id": "planos",
+   "author": "Universidade de Coimbra",
+   "title": "Universidade de Coimbra - Alta e Sofia: planos directores (candidatura a Património Mundial), parte 1",
+   "year": 2012,
+   "page": "pp. 109-118",
+   "url": "https://ucpages.uc.pt/site/assets/files/2252590/5_planos_diretores_compressed-paginas-1.pdf",
+   "read": "pages",
+   "file": "library/found/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Igreja de São Bento (IPA.00001267)",
+   "url": "http://web.archive.org/web/20250126214951id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1267",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20250126214951id-http-www-monumentos-gov-pt-site-a-aadf32/original.html"
+  },
+  {
+   "id": "vasconcelos",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Igreja de S. Bento que já não há (texto de António de Vasconcelos, Escritos Vários, I, pp. 400-401)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171527/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-bento-que-ja-nao-123327",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-s-bento-que-ja-nao-123327.html"
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra",
+   "year": 2006,
+   "page": "p. 121; pp. 376-377 (opinion of Raul Lino, 1958)",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"
+  },
+  {
+   "id": "watercolour",
+   "author": "Rua Larga, n.º 22 (aguarela assinada Arlindo)",
+   "title": "Igreja de São Bento e Aqueduto de São Sebastião, com legenda impressa",
+   "year": 1959,
+   "url": "https://guitarradecoimbra.blogspot.com/2006/08/colgio-e-igreja-de-so-bento-1-rara.html",
+   "read": "pages",
+   "file": "images/alta/c1930-1959-watercolour-sao-bento-and-last-arch-alta-203.jpg"
+  },
+  {
+   "id": "haupt",
+   "author": "Albrecht Haupt",
+   "title": "Die Baukunst der Renaissance in Portugal",
+   "year": 1890,
+   "page": "planta e alçado da igreja de São Bento",
+   "read": "pages",
+   "file": "images/alta/c1886-1895-haupt-church-of-sao-bento-plan-and-front-alta-259.jpg"
+  },
+  {
+   "id": "picture",
+   "title": "Fotografia da igreja em demolição",
+   "page": "alta/c1931-1933-church-of-sao-bento-being-pulled-down-alta-299.jpg",
+   "read": "whole",
+   "file": "images/alta/c1931-1933-church-of-sao-bento-being-pulled-down-alta-299.jpg"
+  },
+  {
+   "id": "colegios",
+   "author": "António de Vasconcelos",
+   "title": "Os Colégios Universitários de Coimbra, in Escritos Vários I (extracts in the blog A’ Cerca de Coimbra)",
+   "year": 1987,
+   "page": "p. 243",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171031/https://acercadecoimbra.blogs.sapo.pt/coimbra-colegio-de-s-bento-113012",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-colegio-de-s-bento-113012.html"
+  },
+  {
+   "id": "sipase",
+   "author": "SIPA, Direção-Geral do Património Cultural",
+   "title": "Heritage sheet IPA.00002673, Sé Velha de Coimbra (chronology, 1871)",
+   "read": "pages",
+   "url": "https://web.archive.org/web/20261012211210id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2673",
+   "file": "library/web/web-archive-org-web-20261012211210id-http-www-monumentos-gov-pt-site-a-0d0588/original.html"
+  },
+  {
+   "id": "occidente",
+   "author": "O Occidente",
+   "title": "A parede dos estudantes da Universidade de Coimbra",
+   "year": 1907,
+   "page": "page of three photographs, with its caption",
+   "read": "pages",
+   "file": "images/books/1907-occidente-students-strike-books-87.jpg"
+  },
+  {
+   "id": "postcard",
+   "title": "Postcard \"Coimbra. Estudantes do Lyceu\"",
+   "page": "about 1905",
+   "read": "whole",
+   "file": "images/alta/c1900-1912-postcard-sao-bento-church-and-last-arch-alta-223.jpg"
+  }
+ ]
+}

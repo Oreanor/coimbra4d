@@ -1,0 +1,5 @@
+{
+ "note": "Houses of 2026 on a slope whose storeys, given by the map, may have been counted from the lower street and so stand too high over the upper one (found by the checker of the tour, part 1; the worst first; numbers of data/outlines.json.gz). To be counted by eye in the street and written into seen-2026.json; this list itself is read by nothing.",
+ "houses": [ 899, 3099, 4384, 904, 181, 3655, 4452, 7054, 3874, 809, 117, 134, 384, 2577, 234, 5839, 940, 2930, 129, 488, 4090, 225, 2766, 5712, 3644, 3809, 1099, 1917, 6628, 5899, 1517, 2527, 474, 1026, 4964, 5950, 2853, 1292, 401, 1317, 1762, 4580, 4793, 816, 1953, 205, 2699, 4726, 5787, 1388, 778, 1267, 4241, 872, 3357, 386, 3369, 122, 544, 1205, 1262, 4251, 5595, 5914, 347, 3891, 5933, 891, 2214, 2656, 4059, 534, 4339, 613, 2505, 2822, 4245, 203, 396, 549, 1025, 2688, 4751, 5984, 7483, 2092, 2156, 2288, 1081, 1118, 2814, 5350, 1096, 1283, 1727, 2042, 2065, 3240, 3660, 1265, 1944, 2341
+ ]
+}

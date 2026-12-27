@@ -1,0 +1,211 @@
+{
+ "id": "casas-de-raul-lino",
+ "kind": "villa",
+ "name": {
+  "en": "The houses of Raul Lino",
+  "pt": "Casas de Raul Lino",
+  "ru": "Дома Раула Лину"
+ },
+ "also": [
+  "Casa de Albino Caetano da Silva",
+  "Casa de António Maria Pimenta"
+ ],
+ "at": [
+  -8.41955,
+  40.2087
+ ],
+ "atSure": "about",
+ "stands": "whole",
+ "from": 1908,
+ "short": {
+  "en": "Three family houses by Raul Lino, the architect who wanted Portuguese houses to keep their white walls, tiles and wide eaves. In March 1908 he showed his drawings in Coimbra; that same year a citizen began to build.",
+  "pt": "Três casas de família de Raul Lino, o arquiteto que queria para as casas portuguesas paredes brancas, azulejos e beirais largos. Em março de 1908 mostrou os desenhos em Coimbra; nesse ano, um cidadão começou a construir.",
+  "ru": "Три семейных дома Раула Лину, архитектора, который хотел, чтобы у португальских домов остались белые стены, плитка и широкие карнизы. В марте 1908 года он показал в Коимбре свои рисунки, и в тот же год один горожанин начал строить."
+ },
+ "life": [
+  {
+   "year": 1908,
+   "what": "event",
+   "master": "Raul Lino",
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "On 14 March Lino opened an exhibition of his work in the rooms of the Instituto. The town was planning a new quarter at Penedo da Saudade, and a newspaper thought that houses of his kind would look well there. The Instituto had made him a member four years before.",
+    "pt": "A 14 de março, Lino abriu uma exposição dos seus trabalhos na sede do Instituto. A cidade projetava um bairro novo no Penedo da Saudade, e um jornal achava que casas como as dele ficariam lá bem. O Instituto fizera-o sócio quatro anos antes.",
+    "ru": "14 марта Лину открыл выставку своих работ в залах Института. Город задумал новый квартал на Пенеду-да-Саудаде, и газета писала, что дома в его духе там были бы к месту. Институт принял его в члены четырьмя годами раньше."
+   }
+  },
+  {
+   "year": 1908,
+   "what": "built",
+   "patron": "Albino Caetano da Silva",
+   "master": "Raul Lino",
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "Albino Caetano da Silva began his house in Rua Alexandre Herculano. Lino drew the coloured tiles of the front as well as the walls.",
+    "pt": "Albino Caetano da Silva começou a sua casa na Rua Alexandre Herculano. Lino desenhou tanto as paredes como os azulejos de cor da fachada.",
+    "ru": "Албину Каэтану да Силва начал строить дом на улице Алешандре Эркулану. Лину нарисовал и стены, и цветную плитку для фасада."
+   }
+  },
+  {
+   "year": 1910,
+   "about": true,
+   "what": "built",
+   "patron": "António Maria Pimenta",
+   "master": "Raul Lino",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "osm",
+    "negatives"
+   ],
+   "text": {
+    "en": "A little later António Maria Pimenta had a smaller house built round the corner, at Rua Venâncio Rodrigues 11. His son Belisário, an officer, photographed the town; his glass negatives are in the University library.",
+    "pt": "Pouco depois, António Maria Pimenta mandou fazer uma casa mais pequena ao virar da esquina, na Rua Venâncio Rodrigues, 11. O filho, Belisário, militar, fotografou a cidade; os negativos de vidro estão na biblioteca da Universidade.",
+    "ru": "Чуть позже Антониу Мария Пимента построил дом поменьше за углом, на улице Венансиу Родригеш, 11. Его сын Белизариу, офицер, фотографировал город; его стеклянные негативы хранятся в университетской библиотеке."
+   }
+  },
+  {
+   "year": 1910,
+   "about": true,
+   "what": "built",
+   "master": "Raul Lino",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "A third house by Lino stands in Rua Lourenço de Almeida Azevedo, a little above the Casa da Sé. For whom it was made, and when, is not known.",
+    "pt": "Uma terceira casa de Lino está na Rua Lourenço de Almeida Azevedo, um pouco acima da Casa da Sé. Para quem foi feita, e quando, não se sabe.",
+    "ru": "Третий дом Лину стоит на улице Лоуренсу де Алмейда Азеведу, чуть выше «соборного дома». Для кого и когда его построили, неизвестно."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1908,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "Albino Caetano da Silva (Rua Alexandre Herculano)",
+    "pt": "Albino Caetano da Silva (Rua Alexandre Herculano)",
+    "ru": "Албину Каэтану да Силва (улица Алешандре Эркулану)"
+   },
+   "how": {
+    "en": "Had it built; later owners are not known to us",
+    "pt": "Mandou-a construir; não conhecemos os donos seguintes",
+    "ru": "Построил для себя; дальнейших хозяев мы не знаем"
+   }
+  },
+  {
+   "from": 1910,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "António Maria Pimenta (Rua Venâncio Rodrigues 11)",
+    "pt": "António Maria Pimenta (Rua Venâncio Rodrigues, 11)",
+    "ru": "Антониу Мария Пимента (улица Венансиу Родригеш, 11)"
+   },
+   "how": {
+    "en": "Had it built; later owners are not known to us",
+    "pt": "Mandou-a construir; não conhecemos os donos seguintes",
+    "ru": "Построил для себя; дальнейших хозяев мы не знаем"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "anacleto"
+  ],
+  "text": {
+   "en": "All three stood when they were photographed for Anacleto's study of 2013-2016: the big house white and freshly painted, the small one with its garden railings. They are private and seen from the street.",
+   "pt": "As três estavam de pé quando foram fotografadas para o estudo de Anacleto, de 2013-2016: a casa grande branca e pintada de fresco, a pequena com o seu gradeamento de jardim. São particulares e veem-se da rua.",
+   "ru": "Все три дома стояли, когда их снимали для работы Анаклету 2013-2016 годов: большой белый и свежевыкрашенный, маленький за садовой решёткой. Они частные, смотреть можно с улицы."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "Lino came to Coimbra often and liked its craftsmen. When he built elsewhere in Portugal he would order carved stone and forged iron from the workshops here.",
+    "pt": "Lino vinha muitas vezes a Coimbra e gostava dos seus artífices. Quando construía noutros lugares, encomendava às oficinas de cá as cantarias e os ferros forjados.",
+    "ru": "Лину часто бывал в Коимбре и любил здешних мастеров. Когда он строил в других местах, резной камень и кованое железо часто заказывал здесь."
+   }
+  }
+ ],
+ "told": {
+  "en": "Raul Lino was twenty-eight when he hung his drawings in the rooms of the Instituto, in March 1908. He had studied in England and in Germany, and he had come home with a stubborn idea: a Portuguese house should look Portuguese. White walls. Tiles. Wide eaves that turn up at the corners. A porch to sit in. The journalist Quim Martins, who had once driven him round the new streets in a carriage, liked that he looked at the land and its colours before he drew. The town was laying out new streets, and people had begun to want houses with a face. That same year Albino Caetano da Silva started to build this one, and Lino drew even its tiles. Round the corner he made a smaller house for António Maria Pimenta, with brick arches and a little roofed porch. A third stands up the hill by the park, and nobody has found out whose it was. Ten years after the exhibition his hall for the Christian students opened on the next corner.",
+  "pt": "Raul Lino tinha vinte e oito anos quando pendurou os seus desenhos nas salas do Instituto, em março de 1908. Estudara em Inglaterra e na Alemanha e voltara com uma ideia teimosa: uma casa portuguesa deve parecer portuguesa. Paredes brancas. Azulejos. Beirais largos, revirados nos cantos. Um alpendre para estar. O jornalista Quim Martins, que um dia o levara de caleche pelas ruas novas, gostava que ele olhasse para a terra e para as suas cores antes de desenhar. A cidade abria ruas novas, e as pessoas começavam a querer casas com cara própria. Nesse mesmo ano, Albino Caetano da Silva começou esta, e Lino desenhou-lhe até os azulejos. Ao virar da esquina fez outra, mais pequena, para António Maria Pimenta, com arcos de tijolo e um alpendre. Uma terceira está mais acima, junto ao parque, e ninguém descobriu de quem foi. Dez anos depois da exposição, abriu na esquina seguinte a sua casa dos estudantes cristãos.",
+  "ru": "Раулу Лину было двадцать восемь лет, когда в марте 1908 года он развесил рисунки в залах Института. Он учился в Англии и Германии и вернулся с упрямой мыслью: португальский дом должен быть похож на португальский. Белые стены. Плитка. Широкие карнизы, загнутые на углах. Крыльцо, где можно посидеть. Журналист Ким Мартинш, который однажды возил его в коляске по новым улицам, хвалил его за то, что он сначала смотрит на землю и её краски, а потом рисует. Город прокладывал новые улицы, и людям захотелось домов с собственным лицом. В том же году Албину Каэтану да Силва начал строить этот, и Лину нарисовал ему даже плитку. За углом он сделал дом поменьше для Антониу Марии Пименты, с кирпичными арками и крытым крыльцом. Третий стоит выше, у парка, и чей он был, никто не выяснил. А через десять лет после выставки на соседнем углу открылся его дом для студентов-христиан."
+ },
+ "looks": [
+  {
+   "from": 1908,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": "House of Albino Caetano da Silva: tall white house of a plain ground floor with a wide low arched gateway at the left, two main floors and a small attic. On the top floor two triple windows whose middle light is round-arched under a raised hood mould, flat strips between them; green-grey patterned tile friezes beside the arches and above the first-floor windows; dark green sashes; hipped tile roof with wide, slightly upturned eaves, and over it a small attic room with three windows and its own curved tile roof. A lower wing with a tile roof at the left."
+  },
+  {
+   "from": 1910,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": "House of António Maria Pimenta, Rua Venâncio Rodrigues 11: one high floor with an attic under a clipped gable, white walls, blue-and-white tile panels in a band under the eaves, round-arched windows set in square frames of red-orange brick with squat stone columns at the sides, corner pilasters of cream stone. At the front a small porch of brick parapet, two stout stone columns and its own pyramid roof of old tiles. Terracotta finials on the roof. Low wall with stone piers and iron railings to the street."
+  }
+ ],
+ "open": [
+  "Who built the third house, in Rua Lourenço de Almeida Azevedo, and when.",
+  "The house number of Albino Caetano da Silva: placed opposite the neo-Manueline house (no. 7) from the words of the study.",
+  "What Albino Caetano da Silva did for a living.",
+  "About 1912 Belisário Pimenta photographed a house being built in this quarter (coimbra/c1900-1919-pimenta-house-being-built-from-the-street-coimbra-479.jpg). Its gate is not that of number 11 today, so we do not say it is his father's.",
+  "Two more designs by Lino for Penedo da Saudade, for D. Amélia da Conceição Silva Pinto and Dr José Bruno de Cabedo, were printed in 1909; whether they were built we do not know.",
+  "Number 11 for António Maria Pimenta's house is our reading: Anacleto gives the street and a photograph, the open map gives the number."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, in Belas-Artes, Revista e Boletim da Academia Nacional de Belas-Artes, 32-34 (2013-2016), pp. 127-186",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/anacleto-2016-coimbra-alargamento-do-espaco-urbano-no-cotovelo-dos-seculos-xix-web-fb71cf.pdf",
+   "page": "pp. 155, 158, 160-162, 180-181, figs. 26, 29 (with photographs)"
+  },
+  {
+   "id": "osm",
+   "author": "OpenStreetMap contributors",
+   "title": "House 11, Rua Venâncio Rodrigues (way 473307634), looked up December 2026",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/way/473307634",
+   "read": "whole",
+   "closed": "a record of the open map, read through its interface; not a page to keep"
+  },
+  {
+   "id": "negatives",
+   "author": "Belisário Pimenta (1879-1969), his collection",
+   "title": "Colecção de fotografias de Belisário Pimenta: selecção de negativos (Biblioteca Geral da Universidade de Coimbra, Alma Mater)",
+   "url": "https://am.uc.pt/item/44224",
+   "read": "whole",
+   "file": "images/coimbra/c1900-1919-pimenta-house-being-built-from-the-street-coimbra-479.jpg"
+  }
+ ]
+}

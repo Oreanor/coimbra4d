@@ -1,0 +1,139 @@
+{
+ "id": "casa-da-se",
+ "kind": "villa",
+ "name": {
+  "en": "The house like a cathedral",
+  "pt": "Casa da Sé",
+  "ru": "Дом, похожий на собор"
+ },
+ "at": [
+  -8.41875,
+  40.21008
+ ],
+ "atSure": "about",
+ "stands": "whole",
+ "from": 1895,
+ "short": {
+  "en": "A town house that plays at being the old cathedral: battlements, gargoyles, a great round-arched window over the door. It went up when the real cathedral was being restored, perhaps by the same man.",
+  "pt": "Uma casa de cidade que brinca a ser a Sé Velha: ameias, gárgulas, um grande janelão de arco redondo sobre a porta. Fez-se quando a verdadeira Sé estava em restauro, talvez pela mesma mão.",
+  "ru": "Городской дом, который играет в старый собор: зубцы, водостоки-чудища, большое окно с круглой аркой над дверью. Его построили, когда чинили настоящий собор, и, возможно, тот же человек."
+ },
+ "life": [
+  {
+   "year": 1891,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "From May 1891 the town opened a new street along the park of the monks of Santa Cruz and called it after the mayor who had bought the park, Lourenço de Almeida Azevedo. Plots were sold, and houses soon followed.",
+    "pt": "A partir de maio de 1891, a Câmara abriu uma rua nova ao longo do parque dos frades de Santa Cruz e deu-lhe o nome do presidente que comprara a quinta, Lourenço de Almeida Azevedo. Venderam-se lotes e logo vieram as casas.",
+    "ru": "С мая 1891 года город прокладывал новую улицу вдоль парка монахов Санта-Круш и назвал её в честь мэра, который этот парк купил: Лоуренсу де Алмейда Азеведу. Участки продали, и скоро появились дома."
+   }
+  },
+  {
+   "year": 1895,
+   "about": true,
+   "what": "built",
+   "master": "António Augusto Gonçalves (proposed by R. Anacleto)",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "blog1"
+   ],
+   "text": {
+    "en": "This house is one of the two Anacleto notes at the very beginning of the street. No paper names its builder or its year. Regina Anacleto proposes António Augusto Gonçalves, who led the restoring of the old cathedral from 1893: the great window over the door is close kin to the cathedral's.",
+    "pt": "Esta casa é uma das duas que Anacleto aponta logo no começo da rua. Nenhum papel diz o autor nem o ano. Regina Anacleto propõe António Augusto Gonçalves, que dirigiu o restauro da Sé Velha a partir de 1893: o janelão sobre a porta é parente próximo do da Sé.",
+    "ru": "Это один из двух домов, которые Анаклету отмечает в самом начале улицы. Ни одна бумага не называет ни автора, ни года. Режина Анаклету предлагает Антониу Аугушту Гонсалвеша, который с 1893 года вёл восстановление старого собора: большое окно над дверью сродни соборному."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1895,
+   "about": true,
+   "sure": "guess",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "Not known",
+    "pt": "Desconhecido",
+    "ru": "Неизвестен"
+   },
+   "how": {
+    "en": "The study of the quarter found no papers for this house",
+    "pt": "O estudo do bairro não encontrou papéis desta casa",
+    "ru": "Исследование квартала не нашло бумаг об этом доме"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "anacleto"
+  ],
+  "text": {
+   "en": "The house stood whole, with its stone darkened, when it was photographed for Anacleto's study of 2013-2016. It is private; the front is seen from the street, across from the park.",
+   "pt": "A casa estava inteira, com a pedra escurecida, quando foi fotografada para o estudo de Anacleto, de 2013-2016. É particular; a frente vê-se da rua, em frente do parque.",
+   "ru": "Дом стоял целый, с потемневшим камнем, когда его снимали для работы Анаклету 2013-2016 годов. Он частный; фасад виден с улицы, напротив парка."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "The Middle Ages stop at the door. Inside, Anacleto notes, the rooms are laid out like those of any house of about 1900.",
+    "pt": "A Idade Média acaba na porta. Por dentro, nota Anacleto, as salas arrumam-se como em qualquer casa de cerca de 1900.",
+    "ru": "Средневековье кончается у двери. Внутри, замечает Анаклету, комнаты устроены как в любом доме примерно 1900 года."
+   }
+  }
+ ],
+ "told": {
+  "en": "People call it the Casa da Sé, the cathedral house, and one sees why. It has battlements like the old cathedral. Four gargoyles spit the rain from the roof. Over the door there is a wide round arch, cut deep into the wall, as over the great door of the Sé Velha. But no bishop ever lived here. This is a family house of the 1890s or a little later, in a street newly cut beside the monks' park. In those years António Augusto Gonçalves was freeing the old cathedral of its plaster and its later additions, and the stone-cutters he had taught were at work all over the town. The historian Regina Anacleto thinks he may have drawn this house too. She says so with care, because no plan has been found, and nobody knows for whom it was built. Behind the front the Middle Ages stop: the rooms are those of any house of its time.",
+  "pt": "Chamam-lhe Casa da Sé, e percebe-se porquê. Tem ameias como a Sé Velha. Quatro gárgulas cospem a chuva do telhado. Sobre a porta há um largo arco redondo, fundo na parede, como na porta grande da catedral. Mas nenhum bispo viveu aqui. É uma casa de família dos anos de 1890, ou pouco depois, numa rua acabada de abrir junto ao parque dos frades. Nesses anos, António Augusto Gonçalves libertava a Sé Velha dos rebocos e dos acrescentos, e os canteiros que ele ensinara trabalhavam por toda a cidade. A historiadora Regina Anacleto pensa que esta casa também pode ser desenho dele. Di-lo com cuidado, porque nenhum projeto apareceu e ninguém sabe para quem foi feita. Por trás da fachada a Idade Média acaba: as salas são as de qualquer casa do seu tempo.",
+  "ru": "Его зовут Каза-да-Се, соборный дом, и понятно почему. У него зубцы, как у старого собора. Четыре чудища сливают с крыши дождь. Над дверью широкая круглая арка, глубоко врезанная в стену, как над большими дверями Се-Велья. Но епископы здесь не жили. Это семейный дом 1890-х годов или чуть позже, на улице, только что проложенной вдоль монашеского парка. В те годы Антониу Аугушту Гонсалвеш очищал старый собор от штукатурки и поздних пристроек, а каменотёсы, которых он выучил, работали по всему городу. Историк Режина Анаклету думает, что и этот дом мог нарисовать он. Говорит она об этом осторожно: чертежей не нашли, и никто не знает, для кого дом строили. За фасадом средневековье кончается: комнаты как в любом доме того времени."
+ },
+ "looks": [
+  {
+   "from": 1895,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": "Terraced house of two main floors with a low attic row; front of pale yellowish limestone, darkened. A wider middle bay stands forward and rises above the roof as a small tower with five square battlements between corner piers; under them a pair of round-arched windows with colonnettes. Below, on the main floor, a deep round arch with a carved archivolt holds a tall glazed door to an iron scrollwork balcony; at street level a similar stepped arch over a dark carved wooden door with an iron fanlight. The side bays have twin round-arched windows with columns, a row of tiny arched attic windows between corbels, and four dark stone gargoyles at the eaves. White window sashes with crossed bars."
+  }
+ ],
+ "open": [
+  "For whom it was built, and when. No papers were found by the historian; our 1895 stands for between 1891 and about 1910.",
+  "Gonçalves as the author is an opinion drawn from likeness.",
+  "The house number: placed at the lower end of the street from the words of the study.",
+  "The other house at the beginning of the street, with a balcony like a small minaret, is by local tradition by Silva Pinto; its owner is not named either."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, in Belas-Artes, Revista e Boletim da Academia Nacional de Belas-Artes, 32-34 (2013-2016), pp. 127-186",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/anacleto-2016-coimbra-alargamento-do-espaco-urbano-no-cotovelo-dos-seculos-xix-web-fb71cf.pdf",
+   "page": "pp. 150-155, fig. 21 (with a photograph)"
+  },
+  {
+   "id": "blog1",
+   "author": "Regina Anacleto, quoted by A' Cerca de Coimbra",
+   "title": "Arquitectura Revivalista de Coimbra, in Mundo da Arte, 8-9 (1982), pp. 3-29",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171217/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-a-arquitetura-revivalista-1-90788",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-e-a-arquitetura-revivalista-1-90788.html",
+   "year": 1982
+  }
+ ]
+}

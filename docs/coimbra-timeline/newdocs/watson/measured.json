@@ -1,0 +1,89 @@
+{
+ "note": "Measured by the agent 'watson' on 25.12.2026 on Watson's two plans (1908). He calls them drawn from rough measurements. Lengths in metres.",
+ "se-velha": {
+  "scale_by_bar_px_per_m": 15.75,
+  "scale_by_what_stands_px_per_m": 16.2,
+  "check": {
+   "transept outside": [
+    27.4,
+    26.2
+   ],
+   "porch front to back of apse": [
+    46.2,
+    45.4
+   ],
+   "order": "Watson by his bar, true"
+  },
+  "frame": "x to the right when standing before the west front (south), d = depth from the porch front eastwards; scale 16.2",
+  "sacristy_corners_outside": {
+   "north-west": [
+    -8.3,
+    44.5
+   ],
+   "north-east": [
+    -8.8,
+    53.6
+   ],
+   "south-east": [
+    8.6,
+    54.4
+   ],
+   "south-west": [
+    9.4,
+    45.8
+   ]
+  },
+  "sacristy_size_outside": [
+   17.4,
+   9.1
+  ],
+  "sacristy_turn_against_church_deg": 3,
+  "ours": "medievalSe.ts, box x -6.6 to 9.9, d 44 to 55.4 (G. Elsden 1772)",
+  "judgement": "Craveiro 2011 ends it at the middle line of the north apse, which is our -6.6: keep ours"
+ },
+ "santa-cruz": {
+  "scale_by_bar_px_per_m": 13.45,
+  "check": {
+   "chancel inside": [
+    "8.4 x 16.1",
+    "8.2 x 16.6"
+   ],
+   "nave inside": [
+    "12.1 x 31.1",
+    "10.0-10.8 x 33.7"
+   ],
+   "front": [
+    "22",
+    "18.45"
+   ],
+   "order": "Watson, SIPA or dossier"
+  },
+  "judgement": "widths of the nave and front are not to be trusted",
+  "sacristy_inside": {
+   "Watson text": [
+    15.8,
+    7.9
+   ],
+   "SIPA DES.00013026 measured": [
+    15.3,
+    10.7
+   ],
+   "dossier": [
+    15.5,
+    10.8
+   ]
+  },
+  "haupt_plan_check": {
+   "front": [
+    23.5,
+    18.45
+   ],
+   "nave width": [
+    12.0,
+    "10.0-10.8"
+   ],
+   "order": "Haupt by his bar, true",
+   "judgement": "Haupt overstates widths too"
+  }
+ }
+}

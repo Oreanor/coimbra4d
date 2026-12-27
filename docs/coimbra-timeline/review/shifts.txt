@@ -1,0 +1,122 @@
+== buildings, the same name in two years
+1000 1185 roman-arch-ruin moved 0.0 m, turned 0.0, floor +0.2, size [13, 5, 9] [13, 5, 9]
+1185 1500 sao-tiago moved 0.0 m, turned 0.0, floor +1.4, size [21, 26.7, 14] [21, 26.7, 14]
+1185 1500 sao-bartolomeu-old moved 0.0 m, turned 0.0, floor +1.6, size [11, 24, 12] [11, 24, 12]
+1185 1500 old-santa-justa moved 0.0 m, turned 0.0, floor +1.8, size [12, 25, 11.5] [12, 25, 11.5]
+1185 1500 roman-arch-ruin moved 0.0 m, turned 0.0, floor +4.0, size [13, 5, 9] [13, 5, 9]
+1185 1500 santa-ana-velha moved 0.0 m, turned 0.0, floor +3.4, size [40, 36, 10] [40, 36, 10]
+1185 1500 santa-ana-velha-church moved 0.0 m, turned 0.0, floor +3.4, size [9, 30, 10] [9, 30, 10]
+1500 1660 sao-tiago moved 0.0 m, turned 0.0, floor +0.1, size [21, 26.7, 14] [21, 26.7, 14]
+1500 1660 sao-bartolomeu-old moved 0.0 m, turned 0.0, floor +0.5, size [11, 24, 12] [11, 24, 12]
+1500 1660 old-santa-justa moved 0.0 m, turned 0.0, floor +1.6, size [12, 25, 11.5] [12, 25, 11.5]
+1500 1660 roman-arch-ruin moved 0.0 m, turned 0.0, floor +0.4, size [13, 5, 9] [13, 5, 9]
+1500 1660 santa-clara-velha moved 0.0 m, turned 0.0, floor +2.4, size [20, 61.2, 24.6] [20, 61.2, 24.6]
+1500 1660 santa-clara-velha-cloister moved 0.0 m, turned 0.0, floor +2.7, size [45.9, 51.4, 11.4] [45.9, 51.4, 11.4]
+1660 1777 sao-tiago moved 0.0 m, turned 0.0, floor +0.5, size [21, 26.7, 14] [21, 26.7, 14]
+1660 1777 royal-hospital moved 0.0 m, turned 0.0, floor +1.2, size [22, 20, 13] [22, 20, 13]
+1660 1777 roman-arch-ruin moved 0.0 m, turned 0.0, floor -0.1, size [13, 5, 9] [13, 5, 9]
+1660 1777 carmo moved 0.0 m, turned 0.0, floor +0.1, size [47.5, 69.5, 13] [47.5, 69.5, 13]
+1660 1777 carmo-church moved 0.0 m, turned 0.0, floor +0.2, size [21.5, 42.2, 18] [21.5, 42.2, 18]
+1660 1777 graca moved 0.0 m, turned 0.0, floor +0.2, size [89, 57.2, 13] [89, 57.2, 13]
+1660 1777 terceiros moved 0.0 m, turned 0.0, floor +0.1, size [91, 49, 12] [91, 49, 12]
+1660 1777 sao-domingos moved 0.0 m, turned 0.0, floor +0.1, size [27, 31, 18] [27, 31, 18]
+1660 1777 espirito-santo moved 0.0 m, turned 0.0, floor +0.1, size [70.3, 53.3, 13] [70.3, 53.3, 13]
+1660 1777 sao-boaventura-sofia moved 0.0 m, turned 0.0, floor +0.1, size [24.6, 18, 11] [24.6, 18, 11]
+1660 1777 inquisition-north moved 0.0 m, turned 0.0, floor -0.2, size [21.1, 82.8, 12] [21.1, 82.8, 12]
+1660 1777 inquisition-south moved 0.0 m, turned 0.0, floor +0.2, size [35.8, 41.2, 12] [35.8, 41.2, 12]
+1660 1777 santa-clara-velha moved 0.0 m, turned 0.0, floor +1.3, size [20, 61.2, 24.6] [20, 61.2, 24.6]
+1777 1873 sao-tiago moved 0.0 m, turned 0.0, floor -0.4, size [21, 26.7, 14] [21, 26.7, 14]
+1777 1873 sao-bartolomeu moved 0.0 m, turned 0.0, floor +0.4, size [18.6, 27, 16] [18.6, 27, 16]
+1777 1873 carmo moved 0.0 m, turned 0.0, floor +0.9, size [47.5, 69.5, 13] [47.5, 69.5, 13]
+1777 1873 carmo-church moved 0.0 m, turned 0.0, floor +0.7, size [21.5, 42.2, 18] [21.5, 42.2, 18]
+1777 1873 graca moved 0.0 m, turned 0.0, floor +1.0, size [89, 57.2, 13] [89, 57.2, 13]
+1777 1873 graca-church moved 0.0 m, turned 0.0, floor +1.1, size [21.6, 37.6, 17] [21.6, 37.6, 17]
+1777 1873 terceiros moved 0.0 m, turned 0.0, floor +0.3, size [91, 49, 12] [91, 49, 12]
+1777 1873 terceiros-church moved 0.0 m, turned 0.0, floor +0.8, size [14.5, 29, 14] [14.5, 29, 14]
+1777 1873 sao-tomas moved 0.0 m, turned 0.0, floor +0.7, size [64.7, 47.7, 12] [64.7, 47.7, 12]
+1777 1873 sao-domingos moved 0.0 m, turned 0.0, floor +1.1, size [27, 31, 18] [27, 31, 18]
+1777 1873 espirito-santo moved 0.0 m, turned 0.0, floor +1.1, size [70.3, 53.3, 13] [70.3, 53.3, 13]
+1777 1873 sao-boaventura-sofia moved 0.0 m, turned 0.0, floor +1.1, size [24.6, 18, 11] [24.6, 18, 11]
+1777 1873 inquisition-north moved 0.0 m, turned 0.0, floor +0.8, size [21.1, 82.8, 12] [21.1, 82.8, 12]
+1777 1873 inquisition-south moved 0.0 m, turned 0.0, floor +1.0, size [35.8, 41.2, 12] [35.8, 41.2, 12]
+1777 1873 santa-clara-velha moved 0.0 m, turned 0.0, floor +1.4, size [20, 61.2, 24.6] [20, 61.2, 24.6]
+1873 1934 sao-tiago moved 0.0 m, turned 0.0, floor +0.3, size [21, 26.7, 14] [21, 26.7, 14]
+1873 1934 sao-bartolomeu moved 0.0 m, turned 0.0, floor -0.1, size [18.6, 27, 16] [18.6, 27, 16]
+1873 1934 gasworks moved 0.0 m, turned 0.0, floor +0.1, size [26, 24, 8] [26, 24, 8]
+1873 1934 graca moved 0.0 m, turned 0.0, floor +0.1, size [89, 57.2, 13] [89, 57.2, 13]
+1873 1934 graca-church moved 0.0 m, turned 0.0, floor +0.1, size [21.6, 37.6, 17] [21.6, 37.6, 17]
+1873 1934 espirito-santo moved 0.0 m, turned 0.0, floor +0.1, size [70.3, 53.3, 13] [70.3, 53.3, 13]
+1873 1934 santa-clara-velha moved 0.0 m, turned 0.0, floor +0.2, size [20, 61.2, 24.6] [20, 61.2, 24.6]
+1934 2026 sao-bartolomeu moved 0.0 m, turned 0.0, floor -0.1, size [18.6, 27, 16] [18.6, 27, 16]
+1934 2026 town-hall moved 0.0 m, turned 0.0, floor -0.1, size [50, 33.7, 17] [50, 33.7, 17]
+1934 2026 astoria moved 0.0 m, turned 0.0, floor +0.1, size [50.8, 12.1, 22] [50.8, 12.1, 22]
+1934 2026 carmo moved 0.0 m, turned 0.0, floor +0.1, size [47.5, 69.5, 13] [47.5, 69.5, 13]
+1934 2026 graca moved 0.0 m, turned 0.0, floor +0.1, size [89, 57.2, 13] [89, 57.2, 13]
+1934 2026 graca-church moved 0.0 m, turned 0.0, floor +0.1, size [21.6, 37.6, 17] [21.6, 37.6, 17]
+1934 2026 terceiros-church moved 0.0 m, turned 0.0, floor +0.1, size [14.5, 29, 14] [14.5, 29, 14]
+1934 2026 sao-domingos moved 0.0 m, turned 0.0, floor +0.1, size [27, 31, 18] [27, 31, 18]
+1934 2026 espirito-santo moved 0.0 m, turned 0.0, floor +0.1, size [70.3, 53.3, 13] [70.3, 53.3, 13]
+1934 2026 sao-boaventura-sofia moved 0.0 m, turned 0.0, floor +0.1, size [24.6, 18, 11] [24.6, 18, 11]
+1934 2026 inquisition-south moved 0.0 m, turned 0.0, floor -0.1, size [35.8, 41.2, 12] [35.8, 41.2, 12]
+1934 2026 santa-clara-velha moved 0.0 m, turned 0.0, floor -4.2, size [20, 61.2, 24.6] [20, 61.2, 24.6]
+1934 2026 bandstand moved 0.0 m, turned 0.0, floor +0.7, size [8, 8, 7] [8, 8, 7]
+== volumes of one site that follow one another
+sao-joao-first (to 1130) -> sao-joao-old: middle 4.1 m, turned 0.0, floor +0.0, size [9, 18] [14, 21.5]
+royal-palace (to 1513) -> manuel-palace: middle 0.4 m, turned 0.0, floor +0.0, size [78.5, 80.2] [87.8, 90.8]
+castle-lodging (to 1376) -> castle-alcaide-house: middle 0.9 m, turned 1.0, floor +0.0, size [10.3, 4.5] [9.0, 6.0]
+sao-cucufate (to 1180) -> sao-tiago: middle 1.3 m, turned 0.0, floor +0.0, size [9, 17] [21, 26.7]
+sao-bartolomeu-first (to 1150) -> sao-bartolomeu-old: middle 3.0 m, turned 0.0, floor +0.0, size [9, 18] [11, 24]
+santa-cruz-tower-first (to 1300) -> santa-cruz-tower-castle: middle 4.4 m, turned 0.0, floor +0.0, size [8.5, 11.5] [20, 20]
+santa-cruz-tower-castle (to 1530) -> santa-cruz-bells-first: middle 4.2 m, turned 0.0, floor +19.1, size [20, 20] [9.3, 9.3]
+santa-cruz-ranges (to 1876) -> town-hall: middle 0.5 m, turned 1.3, floor +0.0, size [50.5, 32.2] [50, 33.7]
+synagogue (to 1367) -> corpo-de-deus-first: middle 5.3 m, turned 21.0, floor -0.1, size [10, 13] [8.9, 14]
+corpo-de-deus-first (to 1780) -> corpo-de-deus: middle 0.0 m, turned 0.0, floor +0.7, size [8.9, 14] [8.9, 14]
+corpo-de-deus-court-first (to 1780) -> corpo-de-deus-court: middle 0.0 m, turned 0.0, floor +0.7, size [12, 18.5] [12, 18.5]
+santa-ana (to 1906) -> santa-ana-barracks: middle 1.6 m, turned 0.0, floor -0.6, size [95.5, 103] [103.4, 92]
+== houses
+100 1000 houses 544 -> 452: the same place 0, nearly 3 floors the same seed or kind changed 0 0 storeys: more 0 fewer 0  e.g. [(1.4, [57, -36]), (3.3, [-168, 190]), (1.1, [-187, 24])]
+1000 1185 houses 452 -> 953: the same place 3, nearly 33 floor off by over 0.5 m: 1, most +0.6 seed or kind changed 3 3 storeys: more 1 fewer 0  e.g. [(1.2, [-207, 134]), (1.8, [-245, 63]), (0.1, [-5, 83]), (1.4, [-186, 23])]
+1185 1500 houses 953 -> 1592: the same place 671, nearly 3 floor off by over 0.5 m: 77, most +9.0 seed or kind changed 0 0 storeys: more 37 fewer 0  e.g. [(3.5, [-150, -308]), (2.2, [-323, -221]), (0.8, [-482, -306])]
+1500 1660 houses 1592 -> 1979: the same place 843, nearly 10 floor off by over 0.5 m: 302, most +4.5 seed or kind changed 0 48 storeys: more 236 fewer 20  e.g. [(1.6, [-43, -44]), (1.9, [-63, 21]), (2.8, [-339, 81]), (2.2, [-78, -19])]
+1660 1777 houses 1979 -> 2005: the same place 1861, nearly 2 floor off by over 0.5 m: 412, most +4.7 seed or kind changed 0 2 storeys: more 324 fewer 5  e.g. [(0.1, [-62, -166]), (4.0, [-149, -199])]
+1777 1873 houses 2005 -> 2173: the same place 1624, nearly 8 floor off by over 0.5 m: 531, most +2.7 seed or kind changed 0 4 storeys: more 199 fewer 9  e.g. [(0.1, [-101, -387]), (0.6, [-284, -142]), (0.4, [-283, -117]), (0.8, [-258, -354])]
+1873 1934 houses 2173 -> 3200: the same place 1829, nearly 3 floor off by over 0.5 m: 43, most +2.1 seed or kind changed 0 0 storeys: more 213 fewer 1  e.g. [(0.3, [-300, 191]), (1.7, [-294, 67]), (0.8, [-218, 231])]
+1934 2026 houses 3200 -> 8075: the same place 2504, nearly 8 floor off by over 0.5 m: 63, most -5.0 seed or kind changed 0 0 storeys: more 142 fewer 19  e.g. [(0.1, [-278, -350]), (0.1, [6, 283]), (0.1, [-4, 286]), (0.1, [-14, 290])]
+== streets and walls: the same name, another line; another name, nearly the same line
+streets decumanus-maximus-west -> rua-de-quebra-costas-900 900 off by up to 3.3 m, on average 0.5
+streets decumanus-maximus-west -> rua-borges-carneiro-900 900 off by up to 3.9 m, on average 0.9
+streets cardo-maximus -> rua-de-sao-joao-velha-900 900 off by up to 4.1 m, on average 1.0
+streets cardo-maximus -> rua-de-sao-pedro-velha-900 900 off by up to 4.1 m, on average 1.5
+streets mantas-street-north -> rua-do-loureiro-900 900 off by up to 8.7 m, on average 6.7
+streets via-olisipo-bracara -> rua-eduardo-coelho-1131 1131 off by up to 6.2 m, on average 3.2
+streets via-north--20 -> via-north 1131 off by up to 7.0 m, on average 0.6
+streets couraca-dos-apostolos-1400 -> couraca-dos-apostolos-1593 1593 off by up to 4.6 m, on average 0.5
+streets beco-das-cruzes-1300 -> beco-das-cruzes-1400 1400 off by up to 4.3 m, on average 0.9
+streets beco-da-carqueja-1300 -> beco-da-carqueja-1400 1400 off by up to 3.7 m, on average 1.0
+streets couraca-da-estrela-900 -> couraca-da-estrela-1132 1132 off by up to 8.6 m, on average 1.4
+streets rua-do-arco-da-traicao-1777 -> rua-do-arco-da-traicao-1840 1840 off by up to 1.6 m, on average 0.1
+streets rua-de-sao-joao-velha -> rua-de-sao-joao 1945 off by up to 4.5 m, on average 2.5
+streets rua-de-sao-pedro-velha -> rua-de-sao-pedro 1945 off by up to 4.6 m, on average 3.8
+streets rua-de-sao-bento-1180 -> rua-de-sao-bento-1530 1530 off by up to 1.0 m, on average 0.1
+streets rua-de-sao-bento-1530 -> rua-de-sao-bento-1777 1777 off by up to 4.0 m, on average 0.2
+streets bairro-sousa-pinto-1860 -> bairro-sousa-pinto 1950 off by up to 8.5 m, on average 1.7
+streets rua-ferreira-borges-1210 -> rua-ferreira-borges-1392 1392 off by up to 7.4 m, on average 1.1
+streets rua-visconde-da-luz-1210 -> rua-visconde-da-luz 1858 off by up to 4.0 m, on average 2.5
+streets rua-da-sota-1500 -> rua-da-sota 1770 off by up to 5.3 m, on average 0.7
+streets rua-adelino-veiga-1210 -> rua-adelino-veiga 1770 off by up to 5.3 m, on average 0.5
+streets rua-da-sofia-1535 -> rua-da-sofia 1770 off by up to 5.7 m, on average 1.0
+streets ladeira-de-santa-justa-1710 -> ladeira-de-santa-justa 1770 off by up to 7.6 m, on average 2.0
+streets rua-do-moreno-1500 -> rua-do-moreno 1770 off by up to 3.9 m, on average 0.6
+streets beco-de-sao-boaventura-1540 -> beco-de-sao-boaventura 1770 off by up to 1.5 m, on average 0.3
+streets adro-de-santa-justa-1150 -> adro-de-santa-justa 1770 off by up to 4.6 m, on average 1.5
+streets rua-olimpio-nicolau-rui-fernandes-1889 -> rua-olimpio-nicolau-rui-fernandes 1935 off by up to 2.6 m, on average 0.4
+streets 790 entries, 27 that slide
+walls castle-old-wall -> castle-yard-north 1150 off by up to 3.0 m, on average 0.6
+walls castle-old-wall -> castle-yard-east 1150 off by up to 1.6 m, on average 0.7
+walls castle-yard-south-early -> castle-yard-south 1376 off by up to 2.9 m, on average 1.1
+walls castle-yard-south-early -> castle-stub-east 1376 off by up to 6.7 m, on average 4.0
+walls castle-yard-south-early -> castle-stub-west 1376 off by up to 7.0 m, on average 4.0
+walls castle-yard-west-early -> castle-yard-west 1376 off by up to 2.2 m, on average 0.6
+walls castle-town-gate-late -> castle-arch-low 1773 off by up to 1.0 m, on average 0.7
+walls castle-town-gate-inner -> castle-arch-low 1773 off by up to 9.0 m, on average 8.8
+walls 58 entries, 8 that slide

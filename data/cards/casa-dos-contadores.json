@@ -1,0 +1,189 @@
+{
+ "id": "casa-dos-contadores",
+ "kind": "palace",
+ "name": {
+  "en": "House of the Accountants",
+  "pt": "Casa dos Contadores",
+  "ru": "Дом счетоводов"
+ },
+ "also": [
+  "Casa do Contador"
+ ],
+ "at": [
+  -8.425661,
+  40.208139
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1600,
+ "short": {
+  "en": "A house on the steep Rua do Norte that belonged to the University Press, fell into ruin for want of money and was put up anew for the pharmacists.",
+  "pt": "Uma casa na íngreme Rua do Norte que pertenceu à Imprensa da Universidade, caiu em ruína por falta de dinheiro e foi erguida de novo para os farmacêuticos.",
+  "ru": "Дом на крутой улице Норте, который принадлежал университетской типографии, разрушился из-за безденежья и был отстроен заново для фармацевтов."
+ },
+ "life": [
+  {
+   "year": 1919,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "rosmaninho",
+    "works"
+   ],
+   "text": {
+    "en": "Until this year the house served the University Press. Then it passed to the School of Pharmacy next door, in the house of the Melos.",
+    "pt": "Até este ano a casa servia a Imprensa da Universidade. Passou então para a Escola de Farmácia, que ficava ao lado, na Casa dos Melos.",
+    "ru": "До этого года домом пользовалась университетская типография. Затем он перешёл соседям, фармацевтической школе в доме Мелу."
+   }
+  },
+  {
+   "year": 1930,
+   "about": true,
+   "what": "fell",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The school had no money to use the house. It stood unused and decayed until it was a complete ruin; from what year is not said.",
+    "pt": "A escola não tinha verba para usar a casa. Ficou sem uso e degradou-se até à ruína completa; desde que ano, não se diz.",
+    "ru": "У школы не было денег, чтобы занять дом. Он стоял без дела и разрушался, пока не превратился в полную руину; с какого года, не сказано."
+   }
+  },
+  {
+   "year": 1942,
+   "about": true,
+   "what": "event",
+   "patron": "Comissão Administrativa do Plano de Obras da Cidade Universitária de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "In the 1940s, when most of the upper town was being pulled down for the new university, the planners agreed to keep this house and the next one and give both to Pharmacy.",
+    "pt": "Na década de 1940, quando boa parte da Alta era demolida para a nova universidade, os responsáveis concordaram em guardar esta casa e a vizinha e dá-las a Farmácia.",
+    "ru": "В 1940-х, когда большую часть верхнего города сносили ради нового университета, строители согласились сохранить этот дом и соседний и отдать оба фармацевтам."
+   }
+  },
+  {
+   "year": 1969,
+   "until": 1973,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The house was built up again for the School of Pharmacy. The works began in December 1968 or early in 1969 and ended in the middle of 1973. The state's council for monuments objected: it found the design muddled and said that it hid the front of the old palace.",
+    "pt": "A casa foi reconstruída para a Escola de Farmácia. As obras começaram em dezembro de 1968 ou já em 1969 e acabaram em meados de 1973. A junta que velava pelos monumentos protestou: achou a arquitetura equívoca e disse que prejudicava a vista da fachada do Paço das Escolas.",
+    "ru": "Дом отстроили заново для фармацевтической школы. Работы начались в декабре 1968 года или уже в 1969-м и кончились в середине 1973-го. Государственный совет по памятникам возражал: проект он счёл невнятным и нашёл, что дом портит вид на фасад старого дворца."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1919,
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "who": {
+    "en": "University Press",
+    "pt": "Imprensa da Universidade",
+    "ru": "Университетская типография"
+   },
+   "how": {
+    "en": "It had the house by 1919; since when is not said, 1900 is only our mark",
+    "pt": "Tinha a casa em 1919; não se diz desde quando, e 1900 é só marca nossa",
+    "ru": "Владела домом к 1919 году; с какого времени, не сказано, 1900 здесь лишь наша отметка"
+   },
+   "from": 1900,
+   "about": true
+  },
+  {
+   "from": 1919,
+   "sure": "document",
+   "src": [
+    "rosmaninho",
+    "works"
+   ],
+   "who": {
+    "en": "University of Coimbra, for the School of Pharmacy",
+    "pt": "Universidade de Coimbra, para a Escola de Farmácia",
+    "ru": "Коимбрский университет, для фармацевтической школы"
+   },
+   "how": {
+    "en": "Handed over by the Press; the University's own sheet calls it a purchase",
+    "pt": "Cedida pela Imprensa; a ficha da Universidade fala em aquisição",
+    "ru": "Передана типографией; университетская опись говорит о покупке"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "works"
+  ],
+  "text": {
+   "en": "The house is part of the University's old pharmacy buildings on Rua do Norte. The project for the law library, by Álvaro Siza, takes it in. It is not open to visitors.",
+   "pt": "A casa faz parte das antigas instalações de Farmácia, na Rua do Norte. O projeto da biblioteca de Direito, de Álvaro Siza, abrange-a. Não se visita.",
+   "ru": "Дом входит в бывшие корпуса фармацевтического факультета на улице Норте. Он включён в проект библиотеки права Алвару Сизы. Для посещений закрыт."
+  }
+ },
+ "told": {
+  "en": "The Rua do Norte runs down the cold side of the hill, from the gate of the University to the old cathedral. One of its houses is called after accountants. Who they were and when they sat here, nobody we have read can say. What is known begins with books of another kind: until 1919 the house belonged to the University Press. In that year it was handed to the School of Pharmacy next door. The school had no money to use it, and the house decayed until it was a ruin. In the 1940s much of the upper town was pulled down for the new university. This house and its neighbour were kept, for the pharmacists. But the building had to wait for more than twenty years. It was put up again between 1969 and 1973. A photograph of the works shows how: concrete posts, planks, and a man in an overcoat walking past. The guardians of monuments complained that the new building got in the way of the old palace above. So the name is old, and most of what one sees is about fifty years old.",
+  "pt": "A Rua do Norte desce pelo lado frio da colina, da porta da Universidade até à Sé Velha. Uma das suas casas tem o nome de uns contadores. Quem eram e quando aqui trabalharam, ninguém do que lemos o sabe dizer. O que se sabe começa com livros de outra espécie: até 1919 a casa foi da Imprensa da Universidade. Nesse ano passou para a Escola de Farmácia, ali ao lado. A escola não tinha dinheiro para a usar, e a casa degradou-se até ser uma ruína. Na década de 1940 demoliu-se boa parte da Alta para fazer a nova universidade. Esta casa e a vizinha ficaram, para os farmacêuticos. Mas a obra teve de esperar mais de vinte anos: a casa só se ergueu de novo entre 1969 e 1973. Uma fotografia das obras mostra como: pilares de betão, tábuas, e um homem de sobretudo a passar. Os guardas dos monumentos queixaram-se de que a construção nova estorvava o velho paço, lá em cima. O nome é antigo; quase tudo o que se vê tem uns cinquenta anos.",
+  "ru": "Улица Норте спускается по холодной стороне холма, от ворот университета к старому собору. Один из её домов назван по счетоводам. Кто они были и когда здесь сидели, никто из прочитанных нами авторов не говорит. Известное начинается с книг другого рода: до 1919 года дом принадлежал университетской типографии. В том году его передали соседям, фармацевтической школе. Денег, чтобы занять его, у школы не было, и дом разрушался, пока не стал руиной. В 1940-х ради нового университета снесли большую часть верхнего города. Этот дом и соседний оставили, для фармацевтов. Но стройки пришлось ждать больше двадцати лет: дом подняли заново только в 1969–1973 годах. На снимке работ видно как: бетонные столбы, доски и прохожий в пальто. Хранители памятников жаловались, что новая постройка мешает старому дворцу наверху. Так что имя старое, а почти всему, что видно, лет пятьдесят."
+ },
+ "looks": [
+  {
+   "from": 1600,
+   "to": 1969,
+   "sure": "guess",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": "How the old house looked is not told in anything we read; before the rebuilding it was a complete ruin."
+  },
+  {
+   "from": 1973,
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": "Long plain building of three to four floors on the east side of the narrow, steep Rua do Norte, concrete frame behind plastered walls with even rows of windows, tile roof, as rebuilt in 1969-73."
+  }
+ ],
+ "pictures": [
+  "alta/c1945-1955-casa-dos-contadores-rua-do-norte-alta-44.jpg"
+ ],
+ "open": [
+  "When the house was built and for whom: not found. The year 1600 here is only a placeholder for an old house; the name points to the king's accountants, but we found no paper.",
+  "The photograph of the works (alta/c1945-1955-casa-dos-contadores-rua-do-norte-alta-44.jpg) carries no date; 1948 in its file name is a guess of our catalogue. Rosmaninho knows of one rebuilding only, that of 1968/69-1973, prints two photographs of it, and a passing car looks like the 1960s: the picture is most likely of about 1969-72.",
+  "The council's survey of the fronts of Rua do Norte lies on www.cm-coimbra.pt, which refuses automatic visits."
+ ],
+ "sources": [
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf",
+   "page": "pp. 119-121, 192, 332"
+  },
+  {
+   "id": "works",
+   "author": "Universidade de Coimbra, Alta e Sofia",
+   "title": "UNESCO nomination, book 6: Execução, Casa dos Melos",
+   "year": 2012,
+   "url": "https://ucpages.uc.pt/site/assets/files/2252590/6_execucao.pdf",
+   "read": "pages",
+   "page": "pp. 187-198",
+   "file": "library/found/pics-alta/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-execucao-book-of-execucao6.pdf"
+  }
+ ]
+}

@@ -1,0 +1,559 @@
+﻿id	object	from	to	approximate	name	certainty	sources
+a-brasileira	Café A Brasileira	1921	1995		Uma empresa do Porto, das Brasileiras de Adriano Teles	scholar	neto,wiki
+a-brasileira	Café A Brasileira	1995	2010	True	Um pronto-a-vestir	press	noticias,publico
+a-brasileira	Café A Brasileira	2010	2025		Lúcio Borges, industrial de pastelaria	press	noticias,publico
+aqueduto-de-santa-clara	Os dois aquedutos de Santa Clara	1650	1891		As freiras de Santa Clara	scholar	gomes,sipa,convento
+aqueduto-de-santa-clara	Os dois aquedutos de Santa Clara	1891			O Estado português	document	sipa,convento
+aqueduto-de-sao-sebastiao	Aqueduto de São Sebastião	1570			A coroa, depois a cidade de Coimbra	guess	pacheco
+arquivo-da-universidade	Arquivo da Universidade	1943			Universidade de Coimbra	scholar	poder,pl2
+associacao-academica	Associação Académica e Teatro Gil Vicente	1930	1955	True	A Junta Geral do Distrito, com o Ninho dos Pequenitos de Bissaya Barreto	scholar	rosmaninho,sipa
+associacao-academica	Associação Académica e Teatro Gil Vicente	1962			Universidade de Coimbra	document	santos,planos
+ateneu-de-coimbra	Antiga sede do Ateneu de Coimbra		1810	True	Cabido da Sé de Coimbra	scholar	sheet
+ateneu-de-coimbra	Antiga sede do Ateneu de Coimbra	2024		True	Um senhorio particular, que não nomeamos	document	rel24
+bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	1131	1834		Os cónegos de Santa Cruz	document	anacleto
+bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	1839	1885		Particulares, o primeiro António Joaquim Coutinho	document	anacleto,silvapinto
+bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	1885			A Câmara de Coimbra	document	calmeiro,silvapinto
+bairro-de-santa-cruz	Bairro de Santa Cruz e Avenida Sá da Bandeira	1889			Os compradores dos lotes	document	anacleto
+banco-de-portugal	Banco de Portugal	1909			O Banco de Portugal	scholar	anacleto1,anacleto2,guia
+biblioteca-geral	Biblioteca Geral da Universidade	1912			Universidade de Coimbra	scholar	planos,vasconcelos
+biblioteca-joanina	Biblioteca Joanina	1717			Universidade de Coimbra	scholar	planos,ferrao
+boiler-house	Casa das Caldeiras	1941	1987		Hospitais da Universidade de Coimbra	scholar	hill
+boiler-house	Casa das Caldeiras	1987			Universidade de Coimbra	scholar	hill
+botanic-garden	Jardim Botânico da Universidade	1568	1774	True	Beneditinos do Colégio de São Bento	scholar	brites1,planos,rosmaninho
+botanic-garden	Jardim Botânico da Universidade	1774			Universidade de Coimbra	scholar	brites2,brites4,planos
+cadeia-da-portagem	Cadeia da Portagem	1592	1859		A Câmara de Coimbra	scholar	loureiro,lopes
+cadeia-da-universidade	Cadeia da Universidade		1597		A Coroa	scholar	pimentel
+cadeia-da-universidade	Cadeia da Universidade	1597		True	Universidade de Coimbra	document	pimentel,pacheco
+capela-da-esperanca	Capela de Nossa Senhora da Esperança	1510		True	O morador da cidade que fez a primeira ermida; o nome perdeu-se	legend	santuario
+capela-da-esperanca	Capela de Nossa Senhora da Esperança	1712		True	Cabido da Sé de Coimbra, como padroeiro	document	santuario
+capela-da-esperanca	Capela de Nossa Senhora da Esperança	2018			Fábrica da Igreja Paroquial da Freguesia de Santa Clara	document	camara25,camara23
+capela-de-santo-agostinho-cerca	Capela de Santo Agostinho, na Cerca		1834		Os cónegos de Santa Cruz, para o seu colégio	scholar	almeida
+capela-de-santo-agostinho-cerca	Capela de Santo Agostinho, na Cerca	1841			Santa Casa da Misericórdia de Coimbra	scholar	vasconcelos,almeida
+capela-de-sao-romao	Capela de São Romão	1850		True	Marqueses de Pomares	guess	inventario
+capela-do-arnado	Capela do Senhor do Arnado	1540	1652	True	Os dominicanos de Coimbra	scholar	sipa,guia
+capela-do-arnado	Capela do Senhor do Arnado	1722		True	A confraria do Senhor do Arnado	document	guia,figueiredo
+capela-do-arnado	Capela do Senhor do Arnado	1930		True	O Estado português (o cruzeiro)	document	sipa
+capela-do-bairro-operario	Capela do bairro operário do Bispo-Conde	1897	1911		Bispo de Coimbra	document	calmeiro
+capela-do-bairro-operario	Capela do bairro operário do Bispo-Conde	1911	1955		Câmara Municipal de Coimbra	document	calmeiro
+capela-do-corpo-de-deus	Capela do Corpo de Deus, ou de Nossa Senhora da Vitória	1367	1475	True	Dotada por Ana Afonso; os rendimentos cabiam aos padres de Santiago	document	castro
+capela-do-corpo-de-deus	Capela do Corpo de Deus, ou de Nossa Senhora da Vitória	1867		True	Donos particulares	document	castro,sipa
+capela-do-loreto	Capela de Nossa Senhora do Loreto	1548	1564		Frei Manuel, ermitão	document	castro
+capela-do-loreto	Capela de Nossa Senhora do Loreto	1564	1834	True	Cabido da Sé de Coimbra	document	castro
+capela-do-senhor-dos-remedios	Capela do Senhor dos Remédios, Celas	1999			Igreja Católica, diocese de Coimbra	document	sipa
+capela-do-tesoureiro	Capela do Tesoureiro	1558	1834		O tesoureiro Francisco Monteiro e a sua capela no convento de São Domingos	document	register
+capela-do-tesoureiro	Capela do Tesoureiro	1834	1962		Proprietários particulares da igreja	document	ferrao,sipa
+capela-do-tesoureiro	Capela do Tesoureiro	1962			O Estado; Museu Nacional de Machado de Castro	document	joelho,museum
+carmo	Colégio de Nossa Senhora do Carmo	1540	1543		D. Frei Baltasar Limpo, bispo do Porto	document	sipa,inventory
+carmo	Colégio de Nossa Senhora do Carmo	1543	1834		Ordem dos Carmelitas Calçados	document	sipa,inventory
+carmo	Colégio de Nossa Senhora do Carmo	1834	1845		O Estado	document	inventory,ams3
+carmo	Colégio de Nossa Senhora do Carmo	1845			Venerável Ordem Terceira de São Francisco de Coimbra	document	ams3,vasconcelos,otsf
+casa-arte-nova-oliveira-matos	Casa Arte Nova da Rua Oliveira Matos	1914		True	Maximiano Augusto da Cunha, professor, e depois a família	scholar	anacleto
+casa-da-nau	Casa da Nau	1530	1550	True	D. Lopo de Almeida, primeiro morador conhecido	scholar	lusa
+casa-da-nau	Casa da Nau	2004		True	Proprietário particular	document	sipa
+casa-da-se	Casa da Sé	1895		True	Desconhecido	guess	anacleto
+casa-da-travessa-da-rua-velha	Casa do portal da Travessa da Rua Velha	2003			Câmara Municipal de Coimbra	press	telha
+casa-da-viscondessa-de-seabra	Casa da Viscondessa de Seabra	1890			A Viscondessa de Seabra	scholar	anacleto
+casa-das-cruzes	Casa das Cruzes				Irmandade da Misericórdia de Coimbra	press	campeao
+casa-das-cruzes	Casa das Cruzes				Câmara Municipal de Coimbra	document	c19
+casa-das-talhas	Casa das Talhas		2008	True	Um proprietário particular, que não nomeamos	press	rtp
+casa-das-talhas	Casa das Talhas	2008		True	Câmara Municipal de Coimbra	document	anjinho,t22,t26
+casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	1550	1834	True	Os cónegos de Santa Cruz	scholar	rosmaninho,figueira
+casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	1834	1930		O Estado	scholar	rosmaninho
+casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	1930	1955		Junta Geral do Distrito de Coimbra	scholar	rosmaninho
+casa-de-campo-do-prior-de-santa-cruz	Casa de verão do prior de Santa Cruz	1955			O Estado, para a Cidade Universitária	document	rosmaninho
+casa-de-d-filipe-de-sousa	Casa de D. Filipe de Sousa	1532			D. Filipe de Sousa, fidalgo, e os seus herdeiros	document	alarcao
+casa-de-eca-de-queiros	Casa onde viveu Eça de Queirós (casa dos Dórias)	1861		True	Família Dória	guess	roteiro
+casa-de-joao-francisco-dos-santos	Casa de João Francisco dos Santos	1897		True	João Francisco dos Santos, artífice escultor	scholar	anacleto
+casa-do-arco	Casa do Arco, Casa da Escrita	1800	1883	True	Os viscondes de Espinhal	press	rota
+casa-do-arco	Casa do Arco, Casa da Escrita	1883	2004	True	Um professor de Medicina, depois os herdeiros, a família Cochofel Aires de Campos	press	rota,wiki
+casa-do-arco	Casa do Arco, Casa da Escrita	2004		True	Câmara Municipal de Coimbra	document	sipa,rota
+casa-do-capc	Casa do Círculo de Artes Plásticas (CAPC)	1935		True	Família Quadros	scholar	policarpo
+casa-do-capc	Casa do Círculo de Artes Plásticas (CAPC)	1960			Círculo de Artes Plásticas, como inquilino	scholar	policarpo
+casa-do-forno	Casa do Forno, o forno de cal de Santa Clara	1930		True	Uma família particular	scholar	sipa
+casa-dos-alpoins	Casa dos Alpoins	1390	1525	True	Família Alpoim; por fim, Pedro de Alpoim	scholar	alarcao,anjinho
+casa-dos-contadores	Casa dos Contadores	1900	1919	True	Imprensa da Universidade	document	rosmaninho
+casa-dos-contadores	Casa dos Contadores	1919			Universidade de Coimbra, para a Escola de Farmácia	document	rosmaninho,works
+casa-dos-limas	Casa dos Limas	1915			Família Lima	press	clube
+casa-dos-limas	Casa dos Limas	1973		True	Um proprietário particular, que a arrendou à Faculdade	scholar	feuc30,seculo
+casa-dos-limas	Casa dos Limas	1975		True	Universidade de Coimbra, Faculdade de Economia	scholar	feuc30
+casa-dos-melos	Casa dos Melos	1560	1600	True	Manuel de Melo e depois o filho, Duarte de Melo	scholar	sheet
+casa-dos-melos	Casa dos Melos	1890		True	Universidade de Coimbra	document	sheet
+casa-dos-vinte-e-quatro	Casa da Cidade e Paço dos Tabeliães	1511	1810		A câmara de Coimbra	document	alarcao22,campos
+casa-medieval	Casa Medieval		2025		Uma família que a notícia não nomeia	press	council
+casa-medieval	Casa Medieval	2025			Câmara Municipal de Coimbra	press	council
+casa-museu-bissaya-barreto	Casa-Museu Bissaya Barreto		1923		Câmara Municipal de Coimbra	document	anacleto
+casa-museu-bissaya-barreto	Casa-Museu Bissaya Barreto	1923	1974		Fernando Bissaya Barreto (1886-1974), cirurgião e professor	document	anacleto,apcm
+casa-museu-bissaya-barreto	Casa-Museu Bissaya Barreto	1974			Fundação Bissaya Barreto	document	apcm,papers
+casa-museu-miguel-torga	Casa-Museu Miguel Torga	1952	1995		Adolfo Correia da Rocha, Miguel Torga (1907-1995)	document	town2020,town2024
+casa-museu-miguel-torga	Casa-Museu Miguel Torga	1995	2005	True	A família	document	sipa
+casa-museu-miguel-torga	Casa-Museu Miguel Torga	2005		True	Câmara Municipal de Coimbra	document	sipa,town2020
+casa-neoarabe	Casa neoárabe	1913			José de Mello Santos	document	anacleto
+casa-neomanuelina	Casa neomanuelina da Rua Alexandre Herculano	1920		True	Desconhecido	guess	anacleto
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida		1500	True	D. Afonso de Ataíde, alcaide-mor de Coimbra	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1500	1529	True	João Álvares da Cunha, 6.º senhor de Pombeiro da Beira	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1529	1554	True	D. Tomásia da Cunha e o marido, D. Garcia de Almeida	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1554	1580	True	Os filhos: João de Almeida, depois D. Margarida da Silva	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1580	1686	True	Condes de Portalegre, desde 1625 também marqueses de Gouveia	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1686	1691		D. João de Mascarenhas, 5.º conde de Santa Cruz	scholar	anjinho
+casas-de-d-garcia-de-almeida	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida	1691	1707		D. Martinho de Mascarenhas, 6.º conde de Santa Cruz	scholar	anjinho
+casas-de-raul-lino	Casas de Raul Lino	1908			Albino Caetano da Silva (Rua Alexandre Herculano)	document	anacleto
+casas-de-raul-lino	Casas de Raul Lino	1910		True	António Maria Pimenta (Rua Venâncio Rodrigues, 11)	scholar	anacleto
+celeiro-de-santa-cruz	Celeiro de Santa Cruz (antiga cadeia)	1600	1834		Cónegos Regrantes de Santa Cruz	scholar	lobo
+celeiro-de-santa-cruz	Celeiro de Santa Cruz (antiga cadeia)	1834	1836		O Estado	document	calmeiro
+celeiro-de-santa-cruz	Celeiro de Santa Cruz (antiga cadeia)	1836			Município de Coimbra	document	calmeiro,fichas
+cemiterio-da-conchada	Cemitério da Conchada	1851			A Câmara de Coimbra	document	simoes2,sipa
+ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	1790	1867	True	Um dono de nome perdido	scholar	gaspar2
+ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	1867	1905		Vários rendeiros e mestres; no fim a família Pessoa	document	gaspar2
+ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	1915			António Cardoso de Carvalho	document	gaspar2
+ceramica-antiga	Sociedade de Cerâmica Antiga de Coimbra	1965			Sociedade de Cerâmica Antiga de Coimbra, Lda	scholar	gaspar2,arqa
+chafariz-de-sansao	Chafariz de Sansão	1400	1834	True	Os cónegos de Santa Cruz	scholar	lemos,alarcao22
+chafariz-de-sansao	Chafariz de Sansão	1834	1838		O município de Coimbra	scholar	lemos
+colegio-da-graca	Colégio e Igreja da Graça	1543	1834		Eremitas Calçados de Santo Agostinho, os gracianos	document	sipa,brochura
+colegio-da-graca	Colégio e Igreja da Graça	1834	1852		O Estado, com a Câmara a cuidar do quartel	document	sipa
+colegio-da-graca	Colégio e Igreja da Graça	1852	1866		Câmara Municipal de Coimbra	document	sipa
+colegio-da-graca	Colégio e Igreja da Graça	1866			O Estado: o Exército e, desde 1999, por partes, a Universidade	document	sipa,brochura
+colegio-da-graca	Colégio e Igreja da Graça	1836			Irmandade do Senhor dos Passos: a igreja	document	sipa,passos
+colegio-da-trindade	Colégio da Trindade	1562	1834		Ordem da Santíssima Trindade da Redenção dos Cativos	scholar	vasconcelos,capelo
+colegio-da-trindade	Colégio da Trindade	1834	1849		O Estado português	scholar	planos,capelo
+colegio-da-trindade	Colégio da Trindade	1849	1895		Padre Manuel Simões Dias Cardoso (casa e quintal)	scholar	capelo,vasconcelos
+colegio-da-trindade	Colégio da Trindade	1895			Padre José Simões Dias e, depois dele, particulares	scholar	capelo,rosmaninho
+colegio-da-trindade	Colégio da Trindade	2003			A Universidade de Coimbra	scholar	planos,betar
+colegio-das-artes	Colégio das Artes	1555	1759		Companhia de Jesus	scholar	planos
+colegio-das-artes	Colégio das Artes	1759	1836		A Coroa; de novo os jesuítas de 1832 a 1834	scholar	vasconcelos,planos
+colegio-das-artes	Colégio das Artes	1836			Universidade de Coimbra	scholar	planos,costa
+colegio-de-jesus	Colégio de Jesus	1547	1759		Companhia de Jesus	scholar	craveiro,vasconcelos
+colegio-de-jesus	Colégio de Jesus	1759	1772		A Coroa; os edifícios ficaram devolutos	scholar	vasconcelos
+colegio-de-jesus	Colégio de Jesus	1772			Universidade de Coimbra; a igreja e dependências, o bispo e o cabido	document	lobo20
+colegio-de-santo-antonio-da-pedreira	Colégio de Santo António da Pedreira	1602	1834		Os Capuchos da Província de Santo António	scholar	vasconcelos
+colegio-de-santo-antonio-da-pedreira	Colégio de Santo António da Pedreira	1834	1852		O Estado português	scholar	vasconcelos
+colegio-de-santo-antonio-da-pedreira	Colégio de Santo António da Pedreira	1852			O Asilo da Infância Desvalida, hoje Casa da Infância Dr. Elísio de Moura	document	vasconcelos,planos
+colegio-de-sao-bento	Colégio de São Bento	1555	1834		Ordem de São Bento	scholar	vasconcelos
+colegio-de-sao-bento	Colégio de São Bento	1834	1836		O Estado português	scholar	vasconcelos
+colegio-de-sao-bento	Colégio de São Bento	1836			Universidade de Coimbra	document	planos
+colegio-de-sao-boaventura-alta	Colégio de São Boaventura (Alta)		1834		Os franciscanos conventuais, a quem os estudantes chamavam Venturas	scholar	vasconcelos
+colegio-de-sao-boaventura-alta	Colégio de São Boaventura (Alta)	1834	1949		Universidade de Coimbra	scholar	rosmaninho
+colegio-de-sao-jeronimo	Colégio de São Jerónimo	1549	1834		Ordem de São Jerónimo	scholar	vasconcelos
+colegio-de-sao-jeronimo	Colégio de São Jerónimo	1834	1836		O Estado português	scholar	planos
+colegio-de-sao-jeronimo	Colégio de São Jerónimo	1836			Universidade de Coimbra	scholar	planos
+colegio-de-sao-paulo-apostolo	Colégio de São Paulo Apóstolo	1549	1834		O Real Colégio de São Paulo, corpo próprio sob proteção do rei	scholar	bandeira,vasconcelos
+colegio-de-sao-paulo-apostolo	Colégio de São Paulo Apóstolo	1834	1888		Universidade de Coimbra	document	bandeira
+colegio-de-sao-paulo-eremita	Colégio de São Paulo Eremita, a Bastilha	1779	1834		Ordem de São Paulo Primeiro Eremita (Paulistas)	scholar	vasconcelos
+colegio-de-sao-paulo-eremita	Colégio de São Paulo Eremita, a Bastilha	1836	1949		Universidade de Coimbra	scholar	cand
+colegio-de-sao-pedro	Colégio de São Pedro	1572	1834		O Colégio de São Pedro, pontifício e real	scholar	bandeira,vasconcelos
+colegio-de-sao-pedro	Colégio de São Pedro	1834			Universidade de Coimbra	document	vasconcelos,planos
+colegio-de-tomar	Colégio de Tomar	1566	1834		Ordem de Cristo	document	auc
+colegio-de-tomar	Colégio de Tomar	1834	1852		O Estado português, depois a Câmara Municipal	scholar	vasconcelos,auc
+colegio-de-tomar	Colégio de Tomar	1852	1873		Frutuoso José da Silva	document	auc
+colegio-de-tomar	Colégio de Tomar	1873	1888	True	A Câmara, depois o distrito	scholar	auc,martins
+colegio-de-tomar	Colégio de Tomar	1888			O Estado português	scholar	martins
+colegio-dos-loios	Colégio dos Lóios	1597	1834		Cónegos Seculares de São João Evangelista (Lóios)	scholar	vasconcelos
+colegio-dos-loios	Colégio dos Lóios	1834	1944		O Estado; desde 1843, sede do Governo Civil	scholar	rosmaninho,vasconcelos
+colegio-dos-militares	Colégio dos Militares	1615	1834		Ordens militares de Santiago da Espada e de São Bento de Avis	scholar	vasconcelos
+colegio-dos-militares	Colégio dos Militares	1834	1961		Universidade de Coimbra	scholar	vasconcelos,rosmaninho
+colegio-dos-orfaos	Colégio dos Órfãos de São Caetano		1804		José Pinto da Silva, lente de prima de Medicina	press	miseric
+colegio-dos-orfaos	Colégio dos Órfãos de São Caetano	1804		True	Santa Casa da Misericórdia de Coimbra	document	castro,sipa
+colegio-novo	Colégio Novo (Santo Agostinho)	1552	1834		Os cónegos regrantes de Santa Cruz	scholar	silva,vasconcelos
+colegio-novo	Colégio Novo (Santo Agostinho)	1834	1841		O Estado português	scholar	vasconcelos
+colegio-novo	Colégio Novo (Santo Agostinho)	1841			Santa Casa da Misericórdia de Coimbra	scholar	planos,vasconcelos
+conceicao-e-santa-catarina	Capela de Nossa Senhora da Conceição da Ponte	1740			Venerável Ordem Terceira da Penitência de São Francisco de Coimbra	document	conceicao,ordem
+convento-de-sao-domingos-velho	Convento velho de São Domingos	1227	1546		Ordem dos Pregadores (dominicanos)	scholar	coelho,guia,dgpc
+convento-de-sao-domingos-velho	Convento velho de São Domingos	1867		True	Dr. Fernandes Costa, lente de Medicina na Universidade	document	guia
+dom-dinis	Estátua de D. Dinis	1950			A Universidade e a cidade	scholar	poder
+edificio-do-chiado	Edifício Chiado	1909	1952		Nunes dos Santos & C.ª, de Lisboa	document	magalhaes
+edificio-do-chiado	Edifício Chiado	1952	1973		Santiago Álvarez Mendes, depois a têxtil Santix	document	magalhaes
+edificio-do-chiado	Edifício Chiado	1973	1977		Banco Intercontinental Português	document	magalhaes
+edificio-do-chiado	Edifício Chiado	1977	1984		Banco Pinto e Sotto Mayor	document	magalhaes,operacao
+edificio-do-chiado	Edifício Chiado	1984			A Câmara Municipal de Coimbra	document	operacao,guide
+enfermaria-de-santa-cruz	Enfermaria de Santa Cruz (Dormitório do Pilar)	1633	1834		Cónegos Regrantes de Santa Cruz	document	ces,lobo
+enfermaria-de-santa-cruz	Enfermaria de Santa Cruz (Dormitório do Pilar)	1834	1836		O Estado	document	calmeiro
+enfermaria-de-santa-cruz	Enfermaria de Santa Cruz (Dormitório do Pilar)	1836			Município de Coimbra, depois com serviços públicos: distrito, faculdade, escolas	document	calmeiro,loureiro
+ermida-de-santa-comba	Ermida e Fonte de Santa Comba		1491		A Câmara de Coimbra (padroeira)	scholar	inventario
+ermida-de-santa-comba	Ermida e Fonte de Santa Comba	1491	1834	True	Cabido da Sé de Coimbra (padroeiro)	scholar	inventario
+ermida-de-santa-comba	Ermida e Fonte de Santa Comba	1925		True	Particular	document	sipa
+ermida-do-espirito-santo	Ermida do Espírito Santo dos Olivais		1834	True	Cabido da Sé de Coimbra	scholar	anacleto
+ermida-do-espirito-santo	Ermida do Espírito Santo dos Olivais	1911	1912	True	O Estado	scholar	vasconcelos,comment
+ermida-do-espirito-santo	Ermida do Espírito Santo dos Olivais	1912		True	Particulares	press	comment
+escadas-monumentais	Escadas Monumentais	1889	1945		Câmara Municipal de Coimbra	scholar	boletim
+escadas-monumentais	Escadas Monumentais	1945	1969		Estado: Comissão Administrativa do Plano de Obras da Cidade Universitária	scholar	poder
+escola-do-moura	Escola do Moura	1911	1950	True	Umas senhoras que residiam na Rua dos Coutinhos	press	bastos
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	1541	1549		Cardeal-Infante D. Henrique	document	pacheco
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	1549	1834		Monges de Cister, de Alcobaça (Bernardos)	document	pacheco,auc
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	1834	1838		O Estado	document	plans
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	1838	2002		Particulares, primeiro a família Cid Novais	scholar	plans,inventory
+espirito-santo	Colégio de São Bernardo ou do Espírito Santo	2002			Um só proprietário particular	document	inventory
+estacao-velha	Estação Velha (Coimbra-B)	1864			O caminho de ferro: primeiro a companhia que fez a linha do Norte, depois o Estado	scholar	wiki,abragao2
+estadio-cidade-de-coimbra	Estádio Cidade de Coimbra				Câmara Municipal de Coimbra	press	wiki
+estalagem-da-donata	Estalagem da Donata	1850		True	Donata	scholar	inns,route
+estrela	Colégio de Santo António da Estrela	1707	1834		Província franciscana da Conceição	document	anjinho,sipa
+estrela	Colégio de Santo António da Estrela	1834	1843		O Estado	document	anjinho
+estrela	Colégio de Santo António da Estrela	1843	1843		João António Lopes Bastos	document	anjinho
+estrela	Colégio de Santo António da Estrela	1844	1854		D. Antónia Bandeira de Neiva, depois a filha, D. Francisca Emília	scholar	anjinho
+estrela	Colégio de Santo António da Estrela	1854	1889		Luís de Melo Tocho Soares de Albergaria	document	anjinho
+estrela	Colégio de Santo António da Estrela	1889	1913		D. Maria Benedita, baronesa de Paranhos	document	anjinho
+estrela	Colégio de Santo António da Estrela	1913	1915		Os três herdeiros da baronesa	document	anjinho
+estrela	Colégio de Santo António da Estrela	1902		True	A igreja: a junta de paróquia, hoje a freguesia de Coimbra	document	anjinho,parish
+estudo-geral-velho	Estudos Velhos (primeiro Estudo Geral)	1309	1377		A Universidade, por mercê de D. Dinis	scholar	pimentel
+estudo-geral-velho	Estudos Velhos (primeiro Estudo Geral)	1377	1550		A Coroa	scholar	pimentel
+fabrica-de-cerveja	Companhia da Cerveja de Coimbra	1922	1934		Cerveja de Coimbra, Lda, depois Companhia da Cerveja de Coimbra	scholar	ferreira,route
+fabrica-de-cerveja	Companhia da Cerveja de Coimbra	1934	1982		Sociedade Central de Cervejas	scholar	ferreira,obs
+fabrica-ideal	Fábrica de Malhas A Ideal	1917	1929	True	Sociedade de Malhas, Lda	scholar	gaspar
+fabrica-ideal	Fábrica de Malhas A Ideal	1934	1991		A Ideal, Lda, depois Fábricas Ideal, Indústrias Têxteis, S.A.	scholar	gaspar,route
+fabrica-ideal	Fábrica de Malhas A Ideal	2017		True	Astripetag, S.A.	document	afasia
+fabrica-miranda	Fábrica Miranda	1901			José Vitorino Botelho de Miranda, depois a firma Miranda, Lda.	scholar	gaspar,costa
+fabrica-triunfo	Fábrica Triunfo	1913	1997		A sociedade: Sociedade de Mercearias, desde 1932 Fábricas Triunfo, Lda, mais tarde sociedade por ações	scholar	ferreira,pereira,agro
+fabrica-triunfo	Fábrica Triunfo	1997	2004		O grupo Nutrinveste, da família Mello	press	agro
+fabrica-triunfo	Fábrica Triunfo	2004			United Biscuits (a marca e o negócio, não os edifícios de Coimbra)	press	agro,resident
+faianca-de-vandelli	Fábrica de louça de Vandelli	1784			Domingos Vandelli, lente da Universidade	document	queiros,ayres
+faianca-de-vandelli	Fábrica de louça de Vandelli	1800		True	Os seus sucessores, de nome desconhecido	scholar	queiros
+faianca-de-vandelli	Fábrica de louça de Vandelli	1888	1888		António Augusto Gonçalves	document	queiros
+faianca-de-vandelli	Fábrica de louça de Vandelli	1888	1889		Outro empresário, não nomeado	document	queiros
+fonte-dos-amores	Fonte dos Amores		1326		Os cónegos de Santa Cruz	document	fonte700,castelbranco
+fonte-dos-amores	Fonte dos Amores	1326	1834	True	A água das duas nascentes: as freiras de Santa Clara; a terra: os donos da quinta	document	fonte700,castelbranco
+fonte-dos-amores	Fonte dos Amores	1834	2006	True	A família Osório Cabral e os seus herdeiros	document	questao,judice
+fonte-dos-amores	Fonte dos Amores	2006			Fundação Inês de Castro	press	wikipt,fundacao
+fonte-nova	Fonte Nova (Fonte dos Judeus)	1137	1725		Não se sabe ao certo; o chão junto dela era da cidade	scholar	alarcao22
+fonte-nova	Fonte Nova (Fonte dos Judeus)	1725			A cidade de Coimbra	document	figueiredo,sipa
+gasworks	Fábrica do Gás	1854	1857		Hardy Hislop, empresário inglês	document	calmeiro,gaspar
+gasworks	Fábrica do Gás	1857	1904		Companhia Conimbricense de Iluminação a Gaz	document	calmeiro,gaspar
+gasworks	Fábrica do Gás	1904			A Câmara de Coimbra	document	calmeiro,gaspar,trams
+gasworks	Fábrica do Gás				O Ministério da Justiça	scholar	trams
+gruta-dos-alqueves	Gruta dos Alqueves	1996		True	Município de Coimbra	scholar	sipa
+hospital-de-sao-lazaro	Hospital de São Lázaro	1210	1774		A própria gafaria, sob proteção do rei. Os doentes reuniam-se em cabido com o vedor e o escrivão e aforavam juntos as terras	document	pergaminhos
+hospital-de-sao-lazaro	Hospital de São Lázaro	1774			A Universidade de Coimbra	document	lopes,simoes
+hospital-dos-covoes	Hospital dos Covões, na Quinta dos Vales	1921	1930	True	Assistência da Colónia Portuguesa do Brasil aos Órfãos da Guerra	scholar	costa
+hospital-dos-covoes	Hospital dos Covões, na Quinta dos Vales	1931			O Estado	scholar	costa,gamarosa,sipa
+hospital-dos-mirleus	Hospital dos Mirleus	1150	1526	True	A Coroa	scholar	rocha
+hospital-dos-mirleus	Hospital dos Mirleus	1526			Hospital Real de Coimbra	scholar	bandeira
+hotel-astoria	Hotel Astória	1919		True	A companhia de seguros A Nacional, nacionalizada em 1975	document	anacleto1,anacleto2,silva
+hotel-astoria	Hotel Astória	1926			Alexandre de Almeida e a sua empresa hoteleira (primeiro como arrendatários)	scholar	anacleto2,silva
+hotel-central	Hotel Central, casa da Viscondessa de Maiorca		1871	True	A Viscondessa de Maiorca	scholar	silva
+hotel-dos-caminhos-de-ferro	Hotel dos Caminhos de Ferro	1900		True	José Gomes Ribeiro	scholar	silva
+hotel-mondego	Hotel Mondego	1861		True	Domingos Maria Pereira e José Maria de Oliveira	scholar	silva
+igreja-de-lurdes	Igreja de Nossa Senhora de Lurdes, Montes Claros	1965		True	Paróquia de Nossa Senhora de Lurdes	document	monteiro
+igreja-de-sao-bento	Igreja de São Bento	1634	1834		Ordem de São Bento	scholar	vasconcelos
+igreja-de-sao-bento	Igreja de São Bento	1836	1932		Universidade de Coimbra	scholar	planos
+igreja-de-sao-jose	Igreja de São José	1932			Paróquia de São José, Diocese de Coimbra	scholar	cunha1
+imprensa-da-universidade	Imprensa da Universidade		1772		O Cabido: claustro e casas da Sé Velha	scholar	planos
+imprensa-da-universidade	Imprensa da Universidade	1772			Universidade de Coimbra	scholar	planos
+jardim-botanico	Jardim Botânico da Universidade	1568	1774	True	Beneditinos do Colégio de São Bento	scholar	brites1,planos,rosmaninho
+jardim-botanico	Jardim Botânico da Universidade	1774			Universidade de Coimbra	scholar	brites2,brites4,planos,henriques
+jardim-da-manga	Claustro e Fonte da Manga (Jardim da Manga)	1533	1834		Cónegos Regrantes de Santa Cruz	document	lobo,sipa
+jardim-da-manga	Claustro e Fonte da Manga (Jardim da Manga)	1834	1836		O Estado	document	lobo,calmeiro
+jardim-da-manga	Claustro e Fonte da Manga (Jardim da Manga)	1836			Município de Coimbra	document	calmeiro,sipa
+joao-iii	Estátua de D. João III	1950			Universidade de Coimbra	scholar	poder
+judiaria-nova	Judiaria Nova	1370	1497		Provavelmente o rei, como na judiaria velha	guess	trindade,alarcao22
+laboratorio-quimico	Laboratório Químico		1759		Companhia de Jesus: refeitório e cozinhas do Colégio de Jesus	scholar	planos,lobo
+laboratorio-quimico	Laboratório Químico	1772			Universidade de Coimbra	document	planos
+ladeira-da-forca	Ladeira da Forca	1620	1839		A Câmara e a justiça do rei	guess	seco
+largo-da-se-velha-30	Casa do Largo da Sé Velha, 30				Câmara Municipal de Coimbra	scholar	almeida
+letters	Faculdade de Letras		1942		Muitos proprietários de pequenas casas, e a cidade quanto ao largo	scholar	poder
+letters	Faculdade de Letras	1942	1951		O Estado português	scholar	poder
+letters	Faculdade de Letras	1951		True	Universidade de Coimbra	scholar	poder,sipa
+manutencao-militar	Manutenção Militar		1834		Mosteiro de Santa Cruz	scholar	anacleto,man
+manutencao-militar	Manutenção Militar	1836	1899		A Câmara Municipal	scholar	man,parish
+manutencao-militar	Manutenção Militar	1899			O Ministério da Guerra	document	parish
+manutencao-militar	Manutenção Militar	2017		True	De novo a Câmara Municipal	press	man
+marianos	Colégio de São José dos Marianos	1606	1834		Carmelitas Descalços	scholar	castro,vasconcelos
+marianos	Colégio de São José dos Marianos	1834	1851		O Estado; desde 1836 com uso da Câmara Municipal	scholar	vasconcelos,calmeiro
+marianos	Colégio de São José dos Marianos	1851	1910		Real Colégio Ursulino das Chagas	document	castro,vasconcelos
+marianos	Colégio de São José dos Marianos	1910	1924		O Estado, Ministério da Justiça	scholar	sipa
+marianos	Colégio de São José dos Marianos	1924			O Exército	document	sipa,omcentro
+market	Mercado D. Pedro V	1131	1834		Os cónegos de Santa Cruz: era a sua horta	guess	lobo,calmeiro
+market	Mercado D. Pedro V	1836			O município de Coimbra	document	calmeiro
+mathematics	Departamento de Matemática	1964			Universidade de Coimbra	scholar	pl2,poder
+medicine	Faculdade de Medicina (Pólo I)	1951			Universidade de Coimbra	scholar	poder,pl2
+mikveh-de-coimbra	Mikveh de Coimbra	1250	1370	True	A comunidade judaica, em chão do rei	guess	castroluis,trindade
+mikveh-de-coimbra	Mikveh de Coimbra		2020		Donos particulares da casa	scholar	castroluis
+mikveh-de-coimbra	Mikveh de Coimbra	2020			O município de Coimbra	press	echo,castroluis
+minerva-stair	Escadas de Minerva	1724			Universidade de Coimbra	scholar	hill
+misericordia	Igreja velha da Misericórdia, sobre Santiago	1546	1908		A Santa Casa da Misericórdia de Coimbra	document	castro,sipa
+monumento-a-camoes	Monumento a Camões, o leão dos estudantes	1881			O Município de Coimbra	press	poder
+monumento-aos-mortos-da-grande-guerra	Monumento aos Mortos da Grande Guerra	1932			O Município de Coimbra	document	ahmc,anacleto
+monumento-joaquim-antonio-de-aguiar	Monumento a Joaquim António de Aguiar	1913			A cidade de Coimbra	document	nunes
+mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	1131	1834		Cónegos Regrantes de Santo Agostinho, os crúzios	document	lobo,ces,sipa
+mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	1834	1836		Fazenda Nacional	document	lobo,calmeiro
+mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	1836			Município de Coimbra (tudo o que não era a igreja)	document	calmeiro,lobo
+mosteiro-de-santa-cruz	Mosteiro de Santa Cruz	1834			O Estado (a igreja e o que lhe pertence); o uso é da paróquia de Santa Cruz	scholar	sipa,cafe
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1136	1564		Cónegos regrantes de Santo Agostinho de São Jorge	document	instituto,gomes
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1564	1775	True	Os cónegos de Santa Cruz; as rendas do priorado eram dos Jesuítas de Évora até 1759	scholar	instituto,sipasjorge
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1775	1834	True	Um comprador que não se nomeia; depois, outra vez os cónegos	scholar	instituto,guia
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1834	1856	True	José da Silva Carvalho, político	scholar	instituto,sipasjorge
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1856	1900	True	A família Soares de Albergaria	scholar	sipasjorge,tumulo
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1910	1997	True	Um republicano do Porto; mais tarde, Luís Nunes da Ponte e os seus herdeiros	scholar	republica3,sipasjorge
+mosteiro-de-sao-jorge-de-milreus	Mosteiro de São Jorge de Milreus	1997			Uma associação ou sociedade com o nome de São Jorge de Milreu	scholar	sipasjorge,venda
+observatorio-de-santa-clara	Observatório Astronómico de Santa Clara	1951			Universidade de Coimbra	document	rosmaninho,ogauc
+observatorio-do-castelo	Observatório do Castelo		1772		A Coroa: castelo de Coimbra	scholar	lobo
+observatorio-do-castelo	Observatório do Castelo	1772	1947		Universidade de Coimbra	scholar	lobo,costa
+observatorio-do-patio	Observatório Astronómico do Pátio	1791	1951		Universidade de Coimbra	scholar	figueiredo
+observatorio-meteorologico	Observatório Meteorológico, hoje Instituto Geofísico	1864			Universidade de Coimbra	document	map
+old-santa-justa	Igreja de Santa Justa, a Velha	1102	1250	True	O priorado de La Charité-sur-Loire, da ordem de Cluny	document	justa
+old-santa-justa	Igreja de Santa Justa, a Velha	1250	1710	True	A paróquia e a sua colegiada de clérigos seculares, sob o bispo	scholar	justa,campos
+paco-da-rainha-santa	Paço da Rainha Santa e hospital de Santa Isabel	1322	1328	True	Rainha D. Isabel de Aragão	document	cruz,guedes
+paco-da-rainha-santa	Paço da Rainha Santa e hospital de Santa Isabel	1328	1677		Freiras de Santa Clara, com uso reservado à família real	document	cruz
+paco-da-rainha-santa	Paço da Rainha Santa e hospital de Santa Isabel	1598			O hortelão do convento, foreiro das freiras	document	cruz
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	994	1064	True	Os governadores muçulmanos de Qulumriyya	scholar	pim
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	1064	1131	True	O conde D. Sesnando e os governadores seguintes	scholar	ala
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	1131	1597	True	Os reis de Portugal	scholar	pim
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	1429	1449		Infante D. Pedro, duque de Coimbra	scholar	pim
+paco-das-escolas	Paço Real da Alcáçova, hoje Paço das Escolas	1597			Universidade de Coimbra	document	sipa,fig
+paco-de-sub-ripas	Paço de Sub-Ripas		1514		A Câmara de Coimbra; a torre aforada à família de Bastião Gonçalves	document	trindade,alarcao
+paco-de-sub-ripas	Paço de Sub-Ripas	1514	1546	True	O licenciado João Vaz, juiz e vereador da cidade	document	trindade,alarcao,sipa
+paco-de-sub-ripas	Paço de Sub-Ripas	1546	1600	True	Os herdeiros: o filho António Vaz, e a viúva Bartolesa Cabral com o segundo marido, João Homem	scholar	trindade,alarcao,sipa
+paco-de-sub-ripas	Paço de Sub-Ripas	1600	1900	True	A família Perestrelo	scholar	trindade,gaio
+paco-de-sub-ripas	Paço de Sub-Ripas	1900	1974	True	Particulares, sem nome apurado	document	sipa,gaio
+paco-de-sub-ripas	Paço de Sub-Ripas	1974	1987		O Estado (Casa de Baixo)	document	trindade,sipa,rosmaninho
+paco-de-sub-ripas	Paço de Sub-Ripas	1987			A Universidade de Coimbra (Casa de Baixo); a Casa de Cima é particular	document	plan
+paco-do-conde	Paço do Conde de Cantanhede		1390		Martim Malho, depois a Coroa	document	aug
+paco-do-conde	Paço do Conde de Cantanhede	1390	1400	True	Álvaro Gonçalves Camelo, marechal, prior do Hospital	document	aug
+paco-do-conde	Paço do Conde de Cantanhede	1504	1696	True	Os condes de Cantanhede, da família Meneses	document	ala,inv,fig
+paco-do-conde	Paço do Conde de Cantanhede	1696	1890	True	Recolhimento do bispo, da invocação da Madalena, desde 1827 de N. S.ª das Necessidades	document	inv,fig,bomb,guia
+paco-episcopal	Paço Episcopal, Museu Nacional de Machado de Castro	1120	1164	True	O bispo e moradores como Pero Pais e Godinha	scholar	silva,fig
+paco-episcopal	Paço Episcopal, Museu Nacional de Machado de Castro	1164	1912		Os bispos de Coimbra, desde os anos de 1470 também condes de Arganil	scholar	fig,silva,guia
+paco-episcopal	Paço Episcopal, Museu Nacional de Machado de Castro	1912			Estado português	scholar	pacheco
+paco-episcopal-de-bastos-pina	Paço Novo de Bastos Pina	1878	1890	True	A mitra de Coimbra, para o bispo D. Manuel Correia de Bastos Pina	scholar	freitas,calmeiro
+paco-episcopal-de-bastos-pina	Paço Novo de Bastos Pina	1890	1892	True	Câmara Municipal de Coimbra	scholar	calmeiro
+paco-episcopal-de-bastos-pina	Paço Novo de Bastos Pina	1892		True	A Universidade, para os seus hospitais; depois os serviços de saúde do Estado	scholar	calmeiro,jas,freitas
+palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	1915	1922		João Rodrigues da Silva Couto	document	anjinho
+palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	1922	1924		Rodrigues Barbosa, Lda.	document	anjinho
+palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	1924	1974		D. Ângela Maria Vila Moura da Fonseca	document	anjinho
+palacete-angelo-da-fonseca	Palacete do Dr. Ângelo da Fonseca	1974			A família do médico	document	anjinho
+palacete-bandeira-de-neiva	Palacete Bandeira de Neiva	1840			António da Cunha Pereira Bandeira de Neiva, depois os herdeiros	scholar	anjinho,franca
+palacete-marta	Palacete Marta	1905	1974	True	Família Marta	scholar	anacleto
+palacete-marta	Palacete Marta	1974	2016	True	Clube Académico de Coimbra, depois Académica (AAC/OAF)	press	coolectiva,ndc
+palacete-marta	Palacete Marta	2016		True	Um sócio do clube, não nomeado	press	ndc
+palacio-costa-lobo	Palácio Costa Lobo		1870	True	Família Coutinho (a casa principal)	press	cool
+palacio-costa-lobo	Palácio Costa Lobo	1870	1890	True	José de Sousa Gonzaga	press	cool,oslo
+palacio-costa-lobo	Palácio Costa Lobo	1890	1945	True	Maria Estrela e Francisco Miranda da Costa Lobo (morto em 1945)	press	oslo,unesco
+palacio-costa-lobo	Palácio Costa Lobo	1945			Os seus descendentes	press	oslo,reg
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	1549	1834		Ordem de São Domingos	document	sipa,vasconcelos
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	1834	1892		A Fazenda Nacional e depois donos que não apurámos	document	sipa,trc
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	1892	1920		João Maria Correia Aires de Campos, 1.º conde do Ameal (1847-1920)	document	nunes,sipa
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	1920	1928		Os herdeiros e depois a firma A. Amado, Lda	press	trc,figueiredo
+palacio-da-justica	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça	1928			O Estado (Ministério da Justiça)	document	sipa,trc,curiosidades
+palacio-da-portela	Palácio da Quinta da Portela	1364	1617		Cabido da Sé de Coimbra	scholar	mora1
+palacio-da-portela	Palácio da Quinta da Portela	1617	1745		Diogo Marmeleiro de Noronha e os que lhe sucederam	scholar	mora1
+palacio-da-portela	Palácio da Quinta da Portela	1745		True	Os morgados, depois marqueses de Pomares, e a sua família	scholar	mora1,mora2
+palacio-dos-correios-mores	Palácio dos Correios-Mores	1701	1813	True	Família Zuzarte, correios-mores de Coimbra	scholar	ferreira,vasconcelos
+palacio-dos-correios-mores	Palácio dos Correios-Mores	1912		True	Um ramo dos Garcias Mascarenhas, aparentado com os Zuzartes	scholar	vasconcelos
+palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	1755	1834		Os eremitas descalços de Santo Agostinho	scholar	vasconcelos
+palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	1834	1844		O Estado; desde 1836 a Universidade	document	vasconcelos
+palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	1844	1943		Adrião Pereira Forjaz de Sampaio, lente, e depois donos que não apurámos	scholar	planos,rosmaninho
+palacio-dos-grilos	Palácio dos Grilos (Colégio de Santa Rita)	1943			Universidade de Coimbra	scholar	planos,rosmaninho,tc
+palacio-sacadura-botte	Palácio Sacadura Botte		1972		Família Sacadura Botte, fidalgos da Aguieira, Nelas	press	wiki
+palacio-sacadura-botte	Palácio Sacadura Botte	1972			Universidade de Coimbra	press	wiki,ndc
+parque-manuel-braga	Parque Dr. Manuel Braga	1576	1888	True	Os beneditinos, diz o nome; depois deles não sabemos	scholar	sipa,coreto2
+parque-manuel-braga	Parque Dr. Manuel Braga	1888			O Município de Coimbra	scholar	coreto2,sipa
+passos-de-santa-isabel	Capelas dos Passos da Calçada de Santa Isabel	1550		True	Bento Taborda, que fez a primeira	scholar	sipa
+passos-de-santa-isabel	Capelas dos Passos da Calçada de Santa Isabel	1999			Um particular	document	sipa
+patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	1535	1565		Cónegos Regrantes de Santa Cruz	document	dossier,silva
+patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	1565	1821		Tribunal do Santo Ofício, a Inquisição de Coimbra	document	silva,figueiredo
+patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	1826			Particulares e, numa parte, o município	press	figueiredo,fichas
+patio-da-inquisicao	Pátio da Inquisição (colégios e Inquisição)	1953		True	Município de Coimbra	document	sipa,fichas
+pelourinho	Pelourinho de Coimbra	1419			A cidade de Coimbra	scholar	anacleto,augusto
+physics	Departamentos de Física e de Química	1966			Universidade de Coimbra	scholar	pl2,poder
+piscinas-e-pavilhao-da-solum	Centro Olímpico de Piscinas e Pavilhão Mário Mexia				Câmara Municipal de Coimbra	document	city
+planas-factory	Fábrica de Lanifícios de Santa Clara	1888	1977	True	Peig, Planas & C.ª, depois Planas & C.ª	document	fio2,fio3
+planas-factory	Fábrica de Lanifícios de Santa Clara	1978	1995		Clarcoop, cooperativa dos trabalhadores	document	fio3,publico
+ponte-de-agua-de-maias	Ponte de Água de Maias	1620		True	A cidade e a Coroa	document	botelho,fish
+porta-de-santa-margarida	Porta de Santa Margarida	1538	1826		A Câmara de Coimbra	guess	campos,figueiredo,rossa
+porta-ferrea	Porta Férrea		1597		Os reis de Portugal: porta do seu paço	scholar	pimentel
+porta-ferrea	Porta Férrea	1597			Universidade de Coimbra	document	pimentel
+portagem	Largo da Portagem	1361	1836		O rei e a cidade. A portagem era do rei, arrendada a quem mais dava	document	augusto,alarcao22
+portagem	Largo da Portagem	1836			A cidade de Coimbra	document	calmeiro
+portugal-dos-pequenitos	Portugal dos Pequenitos	1938	1959	True	Junta de Província da Beira Litoral, presidida por Bissaya Barreto	scholar	pinto,matos
+portugal-dos-pequenitos	Portugal dos Pequenitos	1959			Fundação Bissaya Barreto	document	sipa,dn2020
+praca-8-de-maio	Praça 8 de Maio	1131	1834	True	Os cónegos de Santa Cruz	document	alarcao22
+praca-8-de-maio	Praça 8 de Maio	1834			O município de Coimbra	scholar	calmeiro,bandeirinha
+praca-da-republica	Praça da República	1131	1834		Os cónegos de Santa Cruz	document	anacleto
+praca-da-republica	Praça da República	1839	1885		Particulares, donos da quinta	document	anacleto
+praca-da-republica	Praça da República	1885			A Câmara de Coimbra	document	calmeiro
+praca-do-comercio	Praça do Comércio, Praça Velha	1391		True	A cidade de Coimbra	scholar	augusto
+quinta-da-boavista	Solar da Quinta da Boavista	1750		True	Luís Barata de Lima, cónego e inquisidor	scholar	forum
+quinta-da-boavista	Solar da Quinta da Boavista				Manuel José da Fonseca Barata, capitão, nascido em 1739	scholar	forum,blog
+quinta-da-boavista	Solar da Quinta da Boavista		1970	True	Os seus descendentes, por fim os Barata de Alpoim	scholar	forum
+quinta-da-boavista	Solar da Quinta da Boavista	1970		True	A Câmara de Coimbra, depois a escola de hotelaria	scholar	forum
+quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid	1526	1834	True	Mosteiro de São Jorge de Milréus, senhorio na Conraria (não se sabe se de toda a quinta)	document	ayres
+quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid		1935		D. Maria Albertina de Almeida Festas	scholar	sipa
+quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid	1935			O Estado português	scholar	sipa
+quinta-da-conraria	Quinta da Conraria e Hospital Sobral Cid	1983			Associação de Paralisia Cerebral de Coimbra, que usa a quinta (não se sabe em que termos)	document	apcc
+quinta-da-copeira	Quinta da Copeira	1610			F. da Silva, de um olival na Copeira (não se sabe se desta casa)	document	ayres
+quinta-da-copeira	Quinta da Copeira	1734	1834	True	Convento de Santa Ana, como senhorio direto de terras na Copeira	document	capelo
+quinta-da-copeira	Quinta da Copeira	1851			Os fidalgos do Sardoal	scholar	mota
+quinta-da-copeira	Quinta da Copeira	1997			Um proprietário particular	document	sipa
+quinta-da-varzea	Quinta da Várzea	1735	1737	True	António Luís de Melo e D. Isabel Maria Pereira, que aqui moravam em 1735	document	graca
+quinta-da-varzea	Quinta da Várzea	1737	1786	True	Aires de Sá e Melo, senhor da Anadia	scholar	graca,aires,mota
+quinta-da-varzea	Quinta da Várzea	1786	1809	True	João Rodrigues de Sá e Melo, seu filho, 1.º conde de Anadia	document	ayres,anadia
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	1650	1860	True	A família Sá Pessoa	scholar	bantec,rota,geneall
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	1860	1895	True	José Maria de Vasconcelos de Azevedo Silva e Carvajal, visconde e conde de Canas de Senhorim	scholar	bantec,sipalapa
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	1895	1979	True	José Dias Ferreira; depois, donos que não se encontraram	scholar	sipalapa
+quinta-das-canas	Quinta das Canas e Lapa dos Esteios	1979			O Estado, para a Guarda Fiscal, hoje Guarda Nacional Republicana	document	sipalapa
+quinta-das-lagrimas	Quinta das Lágrimas	1326	1543		Os cónegos de Santa Cruz, para o prior-mor; explorada por foreiros	document	fonte700,questao
+quinta-das-lagrimas	Quinta das Lágrimas	1543	1730		A Universidade de Coimbra; foreiros: os Alpoins, depois Tomé Pinheiro da Veiga	document	questao
+quinta-das-lagrimas	Quinta das Lágrimas	1730	1811		Manuel Homem Freire e os seus herdeiros, os Freire de Figueiredo Deusdará	document	questao,judice
+quinta-das-lagrimas	Quinta das Lágrimas	1811	1890		A família Osório Cabral: António Maria (m. 1858), depois o filho Miguel (m. 1890)	document	judice
+quinta-das-lagrimas	Quinta das Lágrimas	1890	1968		Miguel Osório Cabral de Alarcão	document	judice
+quinta-das-lagrimas	Quinta das Lágrimas	1968			Os seus descendentes; desde 2006, os jardins estão com a Fundação Inês de Castro	scholar	sipasolar,wikipt
+quinta-das-sete-fontes	Casa das Sete Fontes	1660		True	A família Pereira de Melo: um deão e dois cónegos da Sé	scholar	dgpc,forum
+quinta-das-sete-fontes	Casa das Sete Fontes		1834		José Vaz da Cunha	press	fonseca
+quinta-das-sete-fontes	Casa das Sete Fontes	1900	1927	True	Aníbal de Lima	scholar	forum
+quinta-das-sete-fontes	Casa das Sete Fontes	1927			Os condes de Fijô e herdeiros	scholar	forum
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1131	1834		Cónegos Regrantes de Santa Cruz	scholar	calmeiro,calmeiro14,lobo
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1834	1839		O Estado	document	calmeiro,figueiredo
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1839	1840		António Joaquim Coutinho	document	calmeiro,anacleto,figueiredo
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1840	1882	True	Frutuoso José da Silva	scholar	calmeiro,figueiredo
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1882	1885	True	José António Leite Ribeiro, seu filho	document	calmeiro
+quinta-de-santa-cruz	Quinta de Santa Cruz (Jardim da Sereia)	1885			Município de Coimbra	document	calmeiro,silvapinto
+quinta-de-sao-jeronimo	Quinta de São Jerónimo	1650	1834	True	Os monges do Colégio de São Jerónimo	scholar	lemos,fontes
+quinta-de-sao-jeronimo	Quinta de São Jerónimo	1834	1839		O Estado	scholar	lemos
+quinta-de-sao-jeronimo	Quinta de São Jerónimo	1839	1988		Basílio Alberto de Sousa Pinto e herdeiros	scholar	lemos
+quinta-de-sao-martinho-do-bispo	Quinta do Bispo, em São Martinho	1094	1887		Os bispos de Coimbra (Mitra)	scholar	junta,mitra,ipc
+quinta-de-sao-martinho-do-bispo	Quinta do Bispo, em São Martinho	1887			O Estado: a escola agrícola, hoje do Politécnico de Coimbra	scholar	ipc,esac
+quinta-do-almegue	Quintas do Almegue	1510	1743	True	Hospital Real de Coimbra (algumas terras e olivais; senhorio direto)	scholar	bandeira
+quinta-do-almegue	Quintas do Almegue	1699		True	António Luís de Melo (a Quinta do Almegue)	press	geneall
+quinta-do-almegue	Quintas do Almegue	1778			Bernardo António de Andrade, cidadão de Coimbra (uma das quintas; não se sabe qual)	document	mota
+quinta-do-almegue	Quintas do Almegue	1900		True	Família Machado, por fim as irmãs D. Leocádia e D. Luzia Machado (a quinta junto ao poço)	press	geneall
+quinta-do-almegue	Quintas do Almegue	1958		True	Instituto das Servas do Apostolado (Quinta de Santo António)	press	geneall
+quinta-do-regalo	Solar da Quinta do Regalo	1600	1890	True	A família Pereira Coutinho	scholar	dgpc
+quinta-do-regalo	Solar da Quinta do Regalo	1890		True	Um credor de João Maria Coutinho Cerveira	scholar	dgpc
+quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo		1768	True	Manuel Pinheiro Souto Maior	document	ayres
+quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo	1768	1863		Seminário de Coimbra	document	ayres
+quinta-do-seminario-sao-martinho	Quinta do Seminário, em Casais do Campo	1863	1867		José Augusto Orcel (ainda dono em 1867)	document	ayres
+refeitorio-de-santa-cruz	Refeitório de Santa Cruz (Sala da Cidade)	1528	1834		Cónegos Regrantes de Santa Cruz	document	lobo
+refeitorio-de-santa-cruz	Refeitório de Santa Cruz (Sala da Cidade)	1834	1836		O Estado	document	calmeiro
+refeitorio-de-santa-cruz	Refeitório de Santa Cruz (Sala da Cidade)	1836			Município de Coimbra	document	calmeiro,lobo
+remise-da-alegria	Remise e central elétrica da Rua da Alegria	1909			O Município de Coimbra	document	costa2,smtuc
+republicas-de-coimbra	Repúblicas de estudantes				Senhorios particulares, a Universidade e algumas das próprias repúblicas	press	participedia,obs21
+roda-dos-expostos	Roda dos Expostos de Montarroio	1712	1823		A Santa Casa da Misericórdia (primeira casa)	document	loureiro,hospicio
+roda-dos-expostos	Roda dos Expostos de Montarroio	1823	1839		A Casa dos Expostos, governada pela Misericórdia (segunda casa)	scholar	hospicio
+roda-dos-expostos	Roda dos Expostos de Montarroio	1839			A câmara municipal	document	loureiro,silva
+roman-amphitheatre	Anfiteatro romano (hipótese)				Não se sabe	guess	s12
+roman-theatre	Teatro romano (hipótese)				Não se sabe	guess	s12
+rossio-de-santa-clara	Rossio de Santa Clara	1622		True	Câmara de Coimbra	scholar	ayres
+rossio-de-santa-clara	Rossio de Santa Clara	1694		True	As freiras de Santa Clara, quanto ao chão da estalagem	document	expo
+royal-hospital	Hospital Real	1504	1772		O próprio hospital, sob a proteção do rei	document	bandeira,macedo
+royal-hospital	Hospital Real	1772	1790		A Universidade de Coimbra	document	bandeira,dias
+royal-hospital	Hospital Real	1790			Particulares	scholar	dias
+rua-da-sofia	Rua da Sofia, a rua dos colégios	1535	1541		Mosteiro de Santa Cruz	document	sipa
+rua-da-sofia	Rua da Sofia, a rua dos colégios	1538	1834		Lado nascente: colégios das ordens. Lado poente: foreiros, e depois também dois colégios e um convento	document	sipa,rossa
+rua-da-sofia	Rua da Sofia, a rua dos colégios	1834			Casa a casa: Estado, Exército, irmandades, particulares. A rua é pública	document	sipa
+rua-ferreira-borges	Rua Ferreira Borges e Rua Visconde da Luz	1150		True	Rua pública da cidade. Muitas casas eram da câmara, aforadas para sempre a mercadores, tabeliães e ourives	document	calcada,calmeiro
+santa-ana	Convento de Santa Ana, hoje quartel	1600	1885		As freiras de Santa Ana, eremitas de Santo Agostinho	document	capelo,guia
+santa-ana	Convento de Santa Ana, hoje quartel	1885			O Estado: o exército	document	capelo,ferreira,brigade
+santa-ana-velha	Primeiro convento de Santa Ana, à ponte	1174	1561		As freiras de Santa Ana	scholar	capelo,guia
+santa-clara-a-nova	Santa Clara-a-Nova	1649	1891		Freiras de Santa Clara, do padroado real	document	sipa,guedes
+santa-clara-a-nova	Santa Clara-a-Nova	1891			Estado português	document	sipa
+santa-clara-a-nova	Santa Clara-a-Nova	1891			Confraria da Rainha Santa Isabel, quanto à igreja, coros e claustro	document	sipa
+santa-clara-a-nova	Santa Clara-a-Nova	2024			Soft Time, concessionária do hotel	press	rtp
+santa-clara-a-velha	Santa Clara-a-Velha	1286	1302		D. Mor Dias, fundadora	document	cruz
+santa-clara-a-velha	Santa Clara-a-Velha	1302	1311		Clarissas, em litígio com Santa Cruz	document	cruz
+santa-clara-a-velha	Santa Clara-a-Velha	1311	1314		Mosteiro de Santa Cruz	document	cruz
+santa-clara-a-velha	Santa Clara-a-Velha	1314	1853		Freiras de Santa Clara	document	cruz,guedes,corte2
+santa-clara-a-velha	Santa Clara-a-Velha	1853	1976		António Maria Osório, mais tarde D. Miguel Osório Cabral de Alarcão e herdeiros	document	cruz,sipa,corte2
+santa-clara-a-velha	Santa Clara-a-Velha	1976			Estado português	document	cruz,sipa,lusa2026
+santa-cristina	Igreja de Santa Cristina, à Porta de Almedina		933		Ramiro II, rei de Leão	document	merea
+santa-cristina	Igreja de Santa Cristina, à Porta de Almedina	933			Mosteiro de Lorvão	document	merea,loureiro
+santa-justa	Igreja de Santa Justa	1710	1854		A paróquia de Santa Justa e a sua colegiada	document	sipa
+santa-justa	Igreja de Santa Justa	1854			A Igreja Católica, na paróquia de Santa Cruz	document	sipa,blog
+santo-antoninho-dos-porcos	Capela de Santo Antoninho dos Porcos	1920		True	Família Ferreira d’Araújo	scholar	costa
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais		1217		Cabido da Sé de Coimbra	scholar	anacleto
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	1217	1247		Os primeiros franciscanos (acolhidos pelo cabido, ou por dádiva da rainha)	scholar	anacleto,castro
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	1247	1540		De novo o cabido da Sé	scholar	anacleto,register
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	1540	1834		Franciscanos capuchos: Província da Piedade, depois da Soledade	scholar	sipa,anacleto
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	1835	1851		Padre Manuel António Coelho da Rocha, da Universidade (o convento, não a igreja)	document	sipa
+santo-antonio-dos-olivais	Igreja e Convento de Santo António dos Olivais	1854			Igreja Católica: paróquia de Santo António dos Olivais, diocese de Coimbra (a igreja)	document	sipa
+sao-bartolomeu	Igreja de São Bartolomeu	957	1109		O mosteiro de Lorvão, por doação	document	borges
+sao-bartolomeu	Igreja de São Bartolomeu	1574	1834	True	Paróquia e colegiada do padroado real	document	sipa
+sao-bartolomeu	Igreja de São Bartolomeu	1834		True	A Igreja Católica, diocese de Coimbra	document	sipa
+sao-bento-church	Igreja do Colégio de São Bento	1576	1834		A Ordem de São Bento	scholar	planos,colegios
+sao-bento-church	Igreja do Colégio de São Bento	1836	1932		A Universidade de Coimbra e o Estado; usada pelo liceu desde 1870	scholar	planos,colegios,sipa
+sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	1543	1616		Franciscanos da província de Portugal, os Venturas; outros viviam com eles	scholar	plans,vasconcelos
+sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	1616	1834		Franciscanos da província dos Algarves, os Pimentas	scholar	sipa,vasconcelos
+sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	1834	1859		O Estado	document	plans
+sao-boaventura-sofia	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas	1859			Manuel José Ferreira Leitão, depois vários particulares	document	plans
+sao-cristovao	Igreja de São Cristóvão	1108	1857	True	Primeiro casa de cónegos de Santo Agostinho; depois paróquia e colegiada	scholar	figueiredo,medieval1
+sao-cristovao	Igreja de São Cristóvão	1857	1860	True	A junta da paróquia	scholar	calmeiro
+sao-cristovao	Igreja de São Cristóvão	1860		True	A Associação Recreativa Conimbricense, para o seu teatro	scholar	sipa,figueiredo,blog1,rtp
+sao-domingos	Convento de São Domingos, na Rua da Sofia	1546	1834		Ordem dos Pregadores (dominicanos)	document	register,castro
+sao-domingos	Convento de São Domingos, na Rua da Sofia	1834			O Estado, por pouco tempo	document	joelho
+sao-domingos	Convento de São Domingos, na Rua da Sofia	1867	1962		Particulares; em 1940, Joaquim Simões Dias	document	castro,sipa
+sao-domingos	Convento de São Domingos, na Rua da Sofia	1962	1980	True	Francisco de Oliveira Lda, empresa de camionagem	document	sipa,joelho
+sao-domingos	Convento de São Domingos, na Rua da Sofia	1981		True	Proprietários particulares do Centro Comercial Sofia	document	sipa
+sao-francisco	Convento de São Francisco	1602	1834		Os frades franciscanos	document	guia,sipa
+sao-francisco	Convento de São Francisco	1834	1842		O Estado	document	sipa,ginja
+sao-francisco	Convento de São Francisco	1842	1875		José Melo Soares Albergaria	document	convento
+sao-francisco	Convento de São Francisco	1875	1884	True	Companhia de Fiação e Tecidos de Coimbra	press	fio1,convento
+sao-francisco	Convento de São Francisco	1884	1888	True	José Lopes Guimarães, negociante de vinhos	scholar	convento
+sao-francisco	Convento de São Francisco	1888			Emídio Júlio Navarro	scholar	convento
+sao-francisco	Convento de São Francisco	1986			Câmara Municipal de Coimbra	scholar	convento,ginja
+sao-francisco-ponte	São Francisco da Ponte	1247	1609		Os frades franciscanos	scholar	guia,convento
+sao-francisco-ponte	São Francisco da Ponte	1609	1641		Os frades franciscanos, que o arrendaram	guess	convento
+sao-joao	Igreja de São João de Almedina	1087	1910	True	Os bispos de Coimbra; foi também paróquia	scholar	alarcao21,barroca,silva
+sao-joao	Igreja de São João de Almedina	1914			O Estado português: Museu Nacional de Machado de Castro	document	rtp,sipa
+sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	1530	1834		Cónegos de Santa Cruz, para a freguesia de São João	scholar	lobo,alemao
+sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	1834			O município (propriedade pública, segundo a ficha do património)	document	sipa
+sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	1921	1924	True	A firma do café, de Adriano Lucas, Mário Pais e Adriano Cunha, os fundadores	press	alemao,sipa
+sao-joao-das-donas	Igreja de São João de Santa Cruz (Café Santa Cruz)	1974			Os exploradores seguintes do café	scholar	sipa
+sao-martinho-do-bispo	Igreja de São Martinho do Bispo	1079	1094	True	Abade Pedro	document	alarcao21,borges
+sao-martinho-do-bispo	Igreja de São Martinho do Bispo	1094			A Sé, depois a Diocese de Coimbra	document	borges,sipa
+sao-miguel	Real Capela de São Miguel, na Universidade	1085	1597	True	A coroa de Portugal	document	pimentel,sipa
+sao-miguel	Real Capela de São Miguel, na Universidade	1597			A Universidade de Coimbra	document	sipa,planos
+sao-pedro	Igreja de São Pedro	980	1109	True	O mosteiro de Lorvão	scholar	david,figueiredo
+sao-pedro	Igreja de São Pedro	1109	1854	True	A Sé; depois paróquia com a sua colegiada	scholar	david,rosmaninho
+sao-pedro	Igreja de São Pedro	1910	1940	True	O Estado; usaram-na uma cantina escolar e depois a Universidade	scholar	rosmaninho
+sao-pedro	Igreja de São Pedro	1940	1944	True	A comissão fabriqueira da Sé Nova	document	rosmaninho
+sao-pedro	Igreja de São Pedro	1944	1945		A Comissão da Cidade Universitária	document	rosmaninho
+sao-salvador	Igreja de São Salvador	1064	1094		O mosteiro da Vacariça	document	botelho
+sao-salvador	Igreja de São Salvador	1094	1910		A Sé de Coimbra; paróquia e colegiada até 1854	document	botelho
+sao-salvador	Igreja de São Salvador	1910			O Estado português; usada pela paróquia da Sé Nova	document	sipa
+sao-tiago	Igreja de Santiago	1094	1183		A igreja de Santiago de Compostela	document	botelho
+sao-tiago	Igreja de Santiago	1183	1845		O bispado de Coimbra: paróquia com a sua colegiada	document	botelho
+sao-tiago	Igreja de Santiago	1845	1908		Irmandade de Nossa Senhora da Conceição	scholar	botelho
+sao-tiago	Igreja de Santiago	1910			O Estado português, cedida à paróquia de São Bartolomeu	document	sipa
+se-nova	Sé Nova	1598	1759		Companhia de Jesus	scholar	vasconcelos
+se-nova	Sé Nova	1759	1772		A Coroa	scholar	vasconcelos
+se-nova	Sé Nova	1772	1910	True	Bispo e cabido de Coimbra	document	lobo20,vasconcelos
+se-nova	Sé Nova	1910		True	O Estado português; a diocese tem o uso	document	sipa
+se-velha	Sé Velha	1064	1772		O bispo e o cabido de Coimbra	document	sipa
+se-velha	Sé Velha	1772	1934		A Universidade (só o claustro), para a imprensa	document	sipa
+se-velha	Sé Velha	1772	1778		A Misericórdia de Coimbra	document	sipa
+se-velha	Sé Velha	1785	1816		A Ordem Terceira de São Francisco (uso)	document	sipa
+se-velha	Sé Velha	1816	1910		A paróquia de São Cristóvão (uso)	document	sipa
+se-velha	Sé Velha	1910			O Estado português; o culto continua a cargo da paróquia	document	sipa
+sede-da-acm	Sede da ACM	1918			Associação Cristã de Estudantes (ACE), desde 1959 ACM Coimbra	press	acm,acm105
+seminary	Seminário Maior de Coimbra		1748		Vários donos de olivais	scholar	claudino1
+seminary	Seminário Maior de Coimbra	1748			O Seminário, casa da diocese de Coimbra	document	claudino2,aires,house,obras
+solar-da-bencanta	Quinta dos Plátanos, solar da Bencanta	1743			Mitra de Coimbra, a quem a quinta de Bencanta pagava um sexto (senhorio)	document	mitra
+solar-da-bencanta	Quinta dos Plátanos, solar da Bencanta				Fundação Bissaya Barreto, que aqui tem a sede	document	relatorio
+station	Estação Nova (Coimbra-A)	1885	1910		Companhia Real dos Caminhos de Ferro Portugueses	scholar	calmeiro,wiki
+station	Estação Nova (Coimbra-A)	1910		True	Companhias de caminhos de ferro: a CP e as que lhe sucederam	scholar	wiki,calmeiro
+station	Estação Nova (Coimbra-A)	2026			O município, como concessionário por cinquenta anos	press	echo
+synagogue	Judiaria Velha		1395		O rei. As famílias judias tinham as casas dele, mediante um foro	scholar	trindade
+teatro-academico	Teatro Académico	1839	1888		A Academia Dramática dos estudantes, num edifício da Universidade	scholar	ic,santos
+teatro-avenida	Teatro Avenida		1834		Os cónegos de Santa Cruz	scholar	anacleto83,calmeiro
+teatro-avenida	Teatro Avenida	1839	1885		Particulares, donos da antiga quinta do mosteiro	scholar	anacleto83,calmeiro
+teatro-avenida	Teatro Avenida	1885	1891		A Câmara de Coimbra	document	anacleto83
+teatro-avenida	Teatro Avenida	1891	1902		Uma sociedade de vinte cidadãos	document	anacleto,anacleto83
+teatro-avenida	Teatro Avenida	1902			António Jacob Júnior, depois com outros	press	anacleto83,restos
+teatro-avenida	Teatro Avenida		1990		Pedro Mendes de Abreu, exibidor de cinema	press	ganho
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	1540	1574		O fundador Rui Lopes de Carvalho, depois o sobrinho e os colegiais	document	sipa
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	1574	1834		Religiosos da Terceira Ordem Regular de São Francisco, os Borras	scholar	sipa,plans,vasconcelos
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	1834			O Estado	document	vasconcelos
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	1869	1877		João Vitorino de Morais Duarte e Silva, depois os herdeiros	document	sipa,plans
+terceiros	Colégio de São Pedro dos Terceiros, dito dos Borras	1877			Asilo da Mendicidade de Coimbra, hoje Casa de Repouso, com a Casa de Saúde	document	plans,sipa
+torre-da-universidade	Torre da Universidade	1561	1597		A Universidade, hóspede no paço do rei	scholar	pimentel
+torre-da-universidade	Torre da Universidade	1597			Universidade de Coimbra	document	pimentel
+torre-de-anto	Torre de Anto		1470	True	A cidade de Coimbra	document	alarcao,sheet
+torre-de-anto	Torre de Anto	1470	1515	True	Martim Domingues, prior de Ameal, foreiro	document	sheet,trindade
+torre-de-anto	Torre de Anto	1930	1941	True	Manuel Augusto Rodrigues da Silva, de Lisboa	document	sheet
+torre-de-anto	Torre de Anto	1941	1965		João Rodrigues da Silva Couto, diretor do Museu de Arte Antiga	document	sheet
+torre-de-anto	Torre de Anto	1965			Câmara Municipal de Coimbra	document	sheet
+torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz		1834		Cónegos Regrantes de Santo Agostinho de Santa Cruz (crúzios)	document	almeida,lobo
+torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz	1834	1935		O Estado	scholar	almeida,campeao,fichas
+torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz	1935	1968	True	A diocese de Coimbra (o terreno vazio)	scholar	fichas
+torre-dos-sinos-de-santa-cruz	Torre dos Sinos de Santa Cruz	1968			Câmara Municipal de Coimbra	scholar	fichas
+torre-dos-sinos-velha	Torre velha dos sinos de Santa Cruz	1160	1593	True	Mosteiro de Santa Cruz (cónegos regrantes de Santo Agostinho)	scholar	alarcao09,silva1
+town-hall	Paços do Concelho	1131	1834		Os cónegos de Santa Cruz	document	calmeiro
+town-hall	Paços do Concelho	1834	1836		O Estado	document	calmeiro
+town-hall	Paços do Concelho	1836			O município de Coimbra	document	calmeiro,sipa
+vila-marini	Vila Marini	1916		True	Família Garcia	press	barata
+vila-marini	Vila Marini	1950		True	Família Marini	press	bnm19

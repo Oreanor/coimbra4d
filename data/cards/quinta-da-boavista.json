@@ -1,0 +1,296 @@
+{
+ "id": "quinta-da-boavista",
+ "kind": "manor",
+ "name": {
+  "en": "Boavista House",
+  "pt": "Solar da Quinta da Boavista",
+  "ru": "Дом Боавишта"
+ },
+ "also": [
+  "Quinta da Boavista",
+  "Escola de Hotelaria e Turismo de Coimbra"
+ ],
+ "at": [
+  -8.419325,
+  40.189804
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1750,
+ "short": {
+  "en": "Coimbra home of an inquisitor and, after him, of his godson's family, whose arms are over the gate. It stands on the slope above the Mondego. Since 1989 cooks and hotel keepers have been taught here.",
+  "pt": "Residência em Coimbra de um inquisidor e, depois, da família do afilhado, cujas armas estão sobre o portão. Fica na encosta sobre o Mondego. Desde 1989 é escola de hotelaria.",
+  "ru": "Коимбрская резиденция инквизитора, а после него семьи его крестника; их герб висит над воротами. Дом стоит на склоне над Мондегу. С 1989 года здесь учат поваров и отельеров."
+ },
+ "life": [
+  {
+   "year": 1750,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "The house was the residence in Coimbra of Luís Barata de Lima, born in 1715, canon of the cathedral, inquisitor, and secretary of the household lands of the king's brother, later King Pedro III. The estate was made up of several leases.",
+    "pt": "Era a residência em Coimbra do Dr. Luís Barata de Lima, nascido em 1715, cónego da Sé, inquisidor e secretário da Casa do Infantado no tempo de D. Pedro III. A quinta juntava vários prazos.",
+    "ru": "Дом был коимбрской резиденцией Луиша Бараты де Лимы, родившегося в 1715 году: каноника собора, инквизитора и секретаря Дома инфантов при доне Педру III. Усадьба складывалась из нескольких аренд."
+   }
+  },
+  {
+   "year": 1787,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "blog",
+    "forum"
+   ],
+   "text": {
+    "en": "On 18 February his godson and heir, Captain Manuel José da Fonseca Barata, was granted arms: Fonseca, Barata and Henriques. They stand over the tall gate of the courtyard.",
+    "pt": "A 18 de fevereiro o afilhado e herdeiro, o capitão Manuel José da Fonseca Barata, recebeu carta de brasão: Fonseca, Barata e Henriques. As armas estão no portão alto do pátio.",
+    "ru": "18 февраля его крестник и наследник, капитан Мануэл Жозе да Фонсека Барата, получил герб: Фонсека, Барата и Энрикеш. Этот герб стоит на высоких воротах двора."
+   }
+  },
+  {
+   "year": 1850,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "blog"
+   ],
+   "text": {
+    "en": "The state register puts the main house and its chapel in the 19th century. If so, the family built anew on the old spot.",
+    "pt": "A ficha do inventário do Estado põe a casa principal e a capela no século XIX. A ser assim, a família construiu de novo no mesmo lugar.",
+    "ru": "Государственный реестр относит главный дом и капеллу к XIX веку. Если так, семья построила всё заново на старом месте."
+   }
+  },
+  {
+   "year": 1950,
+   "about": true,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "The Barata de Alpoim, descendants of the captain, sold the estate to the city in the second half of the 20th century. The year is not given.",
+    "pt": "Os Barata de Alpoim, descendentes do capitão, venderam a quinta à Câmara na segunda metade do século XX. O ano não vem dito.",
+    "ru": "Барата де Алпоин, потомки капитана, продали усадьбу городу во второй половине XX века. Год не назван."
+   },
+   "until": 1989
+  },
+  {
+   "year": 1989,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "blog"
+   ],
+   "text": {
+    "en": "The hotel school was opened here. A new wing faces the old house across the yard.",
+    "pt": "Abriu aqui a Escola de Hotelaria. Um corpo novo ficou em frente da casa antiga, do outro lado do pátio.",
+    "ru": "Здесь открылась школа гостиничного дела. Новый корпус встал напротив старого дома, через двор."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "visit",
+   "sure": "press",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "A visitor wrote that the chapel stood abandoned and in poor repair, and was sorry for it.",
+    "pt": "Um visitante escreveu que a capela estava abandonada e mal conservada, e lamentou-o.",
+    "ru": "Один из посетителей написал, что капелла заброшена и запущена, и пожалел об этом."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1750,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "Luís Barata de Lima, canon and inquisitor",
+    "pt": "Luís Barata de Lima, cónego e inquisidor",
+    "ru": "Луиш Барата де Лима, каноник и инквизитор"
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "forum",
+    "blog"
+   ],
+   "who": {
+    "en": "Manuel José da Fonseca Barata, captain, born in 1739",
+    "pt": "Manuel José da Fonseca Barata, capitão, nascido em 1739",
+    "ru": "Мануэл Жозе да Фонсека Барата, капитан, родился в 1739 году"
+   },
+   "how": {
+    "en": "Heir of the canon, his godfather",
+    "pt": "Herdeiro do cónego, seu padrinho",
+    "ru": "Наследник каноника, своего крёстного"
+   }
+  },
+  {
+   "to": 1970,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "His descendants, last the Barata de Alpoim",
+    "pt": "Os seus descendentes, por fim os Barata de Alpoim",
+    "ru": "Его потомки, последними Барата де Алпоин"
+   }
+  },
+  {
+   "from": 1970,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "The city of Coimbra, then the hotel school",
+    "pt": "A Câmara de Coimbra, depois a escola de hotelaria",
+    "ru": "Город Коимбра, затем школа гостиничного дела"
+   },
+   "how": {
+    "en": "Bought in the second half of the 20th century; the year is not given",
+    "pt": "Por compra, na segunda metade do século XX; o ano não vem dito",
+    "ru": "Куплено во второй половине XX века; год не назван"
+   }
+  }
+ ],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "ph1",
+   "ph2",
+   "blog"
+  ],
+  "text": {
+   "en": "The hotel and tourism school of Coimbra. The old house is the southern wing of the court; the northern one is new.",
+   "pt": "Escola de Hotelaria e Turismo de Coimbra. A casa antiga é a ala sul do pátio; a do norte é nova.",
+   "ru": "Школа гостиничного дела и туризма. Старый дом занимает южную сторону двора, северная построена заново."
+  }
+ },
+ "told": {
+  "en": "A canon of the cathedral who was also a judge of the Inquisition had his house here, on the slope the city calls the Pinhal de Marrocos. He came from a farm in the hills of Alvares, and there his family kept a chapel to Our Lady of Good Memory. This house got one of the same name. His heir was his godson, a captain. In 1787 the captain was granted arms, and you can still read them over the gate: Fonseca, Barata, Henriques. The family held on for about two hundred years. Then it sold the place to the city, and since 1989 it has been a hotel school.",
+  "pt": "Um cónego da Sé que era também juiz da Inquisição tinha aqui a sua casa, na encosta a que a cidade chama Pinhal de Marrocos. Vinha de uma quinta nas serras de Alvares, onde a família tinha uma capela a Nossa Senhora da Boa Memória. Esta casa teve outra do mesmo nome. O herdeiro foi o afilhado, um capitão. Em 1787 o capitão recebeu carta de brasão, e as armas ainda se leem sobre o portão: Fonseca, Barata, Henriques. A família ficou cerca de duzentos anos. Depois vendeu a quinta à Câmara, e desde 1989 é escola de hotelaria.",
+  "ru": "Здесь, на склоне, который в городе зовут Пиньял-де-Маррокуш, был дом каноника собора, он же судья инквизиции. Родом он был с фермы в горах Алвареша, где у семьи стояла капелла Богоматери Доброй Памяти. В этом доме появилась капелла того же имени. Наследником стал крестник, капитан. В 1787 году капитан получил герб, его и сейчас можно прочесть над воротами: Фонсека, Барата, Энрикеш. Семья владела усадьбой лет двести. Потом продала её городу, и с 1989 года здесь школа гостиничного дела."
+ },
+ "looks": [
+  {
+   "from": 1989,
+   "sure": "document",
+   "src": [
+    "blog"
+   ],
+   "text": "Plan in the shape of a U: two long buildings face each other and are joined on the east by various smaller ones; the old house is the southern one, the northern is new. In the middle a court, entered by a gate with a tall top that carries the arms."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "ph2"
+   ],
+   "text": "Court side of the old house, counted on a photograph of 2025: two floors, white, sash windows in plain stone frames. In the middle a part under a triangular gable with a small carved panel in it: above, a balcony door between two windows; below, the entrance between two windows. To the right of it (the end by the gate) three windows on each floor; to the left at least three more, the rest hidden by a tree. A plain stone band between the floors. A stone urn on the corner of the roof."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "ph1"
+   ],
+   "text": "Gate of the court (2025): a low arch between two pillars of banded stone; on top a high curved panel, waisted, with a moulded cap that rises to a point, and on it the shield; a stone bird on the left pillar and a round stone finial on the right. The walls sweep up to it on both sides."
+  },
+  {
+   "from": 1850,
+   "sure": "document",
+   "src": [
+    "blog"
+   ],
+   "text": "The chapel is part of the main front, on the west: a door in a plain rectangular frame, a tall window over it, a triangular gable. Inside one nave, a gallery reached straight from the noble floor, an arch, two steps up to the chancel, a carved altarpiece, one window on the right-hand side."
+  },
+  {
+   "from": 1787,
+   "sure": "document",
+   "src": [
+    "blog"
+   ],
+   "text": "The arms: four fields, first and fourth Fonseca, second Barata, third Henriques, with helmet, crest of the Fonsecas and leafy ornament."
+  },
+  {
+   "from": 2018,
+   "sure": "document",
+   "src": [
+    "air"
+   ],
+   "text": "From the air (2018, 2025): the southern wing runs north-west to south-east, about 30 m, under a hipped red roof, and ends in a broader square block at its south-east end; a flat modern annex leans on its south-west side. The gate wall closes the court on the north-west."
+  }
+ ],
+ "open": [
+  "The age of the house. The state register says 19th century for house and chapel. The descendants say that the canon born in 1715 lived here and that the arms were granted in 1787. Both can be true if the house was rebuilt; no paper for the building was found.",
+  "The register sheet itself (SIPA 17169) does not answer and is not in the web archive; it was read as copied out by the blog Solares e Brasões.",
+  "The year of the sale to the city, and whether the chapel has been repaired since 2009.",
+  "Our map file has both wings and the links between them in one outline (12333) with a modern year (1991-1995 on 26.12.2026): wrong for the southern wing. The point of this card lies in the southern wing.",
+  "What was grown here: not found. The front with the chapel is not counted: no straight photograph."
+ ],
+ "sources": [
+  {
+   "id": "blog",
+   "author": "Solares e Brasões (blog)",
+   "title": "Quinta da Boavista (arms, photographs and the text of the state register, PT020603180154)",
+   "year": 2012,
+   "url": "https://arquivo.pt/noFrame/replay/2013/https://solaresebrasoes.blogspot.pt/search/label/coimbra%20cidade",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2013-https-solaresebrasoes-blogspot-pt-searc-bebec4/text.txt"
+  },
+  {
+   "id": "forum",
+   "title": "Família Tovar de Coimbra (forum; message of N. M. Figueira, 4 June 2009)",
+   "year": 2009,
+   "url": "https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/",
+   "read": "whole",
+   "file": "library/web/geneall-net-pt-forum-153384-familia-tovar-de-coimbra-fb5027/text.txt"
+  },
+  {
+   "id": "ph1",
+   "author": "Threeohsix",
+   "title": "Solar da Quinta da Boavista, atual Escola de Hotelaria e Turismo de Coimbra, em 2025 - Foto 04 (photograph, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_04.jpg",
+   "read": "whole",
+   "file": "library/commons-boavista-gate-2025/commons-boavista-gate-2025.jpg"
+  },
+  {
+   "id": "ph2",
+   "author": "Threeohsix",
+   "title": "Solar da Quinta da Boavista, atual Escola de Hotelaria e Turismo de Coimbra, em 2025 - Foto 05 (photograph, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_05.jpg",
+   "read": "whole",
+   "file": "library/commons-boavista-court-2025/commons-boavista-court-2025.jpg"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 2018 and 2025 round the school",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png"
+  }
+ ]
+}

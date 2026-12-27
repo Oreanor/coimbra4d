@@ -1,0 +1,119 @@
+{
+ "id": "casa-do-registo-da-trindade",
+ "kind": "other",
+ "name": {
+  "en": "Corner house at the start of Rua da Sofia",
+  "pt": "Casa da esquina da Rua da Sofia",
+  "ru": "Угловой дом в начале улицы Софии"
+ },
+ "also": [
+  "Praça 8 de Maio, 31 a 35",
+  "Farmácia Universal"
+ ],
+ "at": [
+  -8.429237,
+  40.211174
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1700,
+ "short": {
+  "en": "The tall pink house on the corner of Rua da Sofia and Rua Direita. It has a tile picture of the Trinity, popular work of the Coimbra kilns of the 17th or 18th century.",
+  "pt": "A casa alta e cor-de-rosa na esquina da Rua da Sofia com a Rua Direita. Tem um painel de azulejos da Trindade, obra popular dos fornos de Coimbra do século XVII ou XVIII.",
+  "ru": "Высокий розовый дом на углу улиц Софии и Дирейта. На нём изразцовая картина Троицы, народная работа коимбрских печей XVII или XVIII века."
+ },
+ "life": [
+  {
+   "year": 1700,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "parish"
+   ],
+   "text": {
+    "en": "The parish history, after the art inventory of 1947, gives the house to the 17th and 18th centuries and calls it of great interest. No year and no builder are named.",
+    "pt": "A história da freguesia, segundo o inventário artístico de 1947, dá a casa aos séculos XVII e XVIII e considera-a de grande interesse. Não nomeia ano nem construtor.",
+    "ru": "История прихода, вслед за описью искусства 1947 года, относит дом к XVII–XVIII векам и называет его очень интересным. Ни года, ни строителя нет."
+   }
+  },
+  {
+   "year": 1700,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "parish"
+   ],
+   "text": {
+    "en": "A tile picture of the Holy Trinity goes on the wall, popular work of the Coimbra kilns. It too is only dated to the 17th or 18th century.",
+    "pt": "Põe-se na parede um registo de azulejos da Santíssima Trindade, obra popular dos fornos de Coimbra. Também só se data dos séculos XVII ou XVIII.",
+    "ru": "На стене появляется изразцовая картина Святой Троицы, народная работа коимбрских печей. Она тоже датирована лишь XVII или XVIII веком."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "osm"
+  ],
+  "text": {
+   "en": "There is a chemist’s shop at the corner, the Farmácia Universal. The floors above are dwellings or rooms; we did not look inside.",
+   "pt": "Na esquina há uma farmácia, a Farmácia Universal. Os andares de cima são habitação ou salas; não vimos por dentro.",
+   "ru": "На углу аптека, «Фармасия Универсал». Выше жильё или комнаты; внутри мы не были."
+  }
+ },
+ "told": {
+  "en": "Two old ways out of Coimbra part at this corner. Rua Direita is the older one. Rua da Sofia is the straight street of the colleges, opened in the 16th century. The house looks down both. It is narrow and tall, and under the windows of the third floor there are raised stone panels, shaped like aprons. Somebody also had the Holy Trinity painted on tiles and fixed to the wall. The parish history calls it popular work: it came from the kilns of Coimbra in the 17th or 18th century. Whether it still hangs in its place we have not seen. Look for it. Who built the house and who lived in it we did not find.",
+  "pt": "Nesta esquina separam-se dois caminhos antigos para fora de Coimbra. A Rua Direita é a mais velha. A Rua da Sofia é a rua reta dos colégios, aberta no século XVI. A casa olha para as duas. É estreita e alta, e por baixo das janelas do terceiro andar há painéis de pedra salientes, em forma de avental. Alguém mandou também pintar a Santíssima Trindade em azulejo e fixou-a na parede. A história da freguesia chama-lhe obra popular: saiu dos fornos de Coimbra no século XVII ou XVIII. Se ainda está no seu lugar, não vimos. Procure-o. Quem fez a casa e quem nela morou não encontrámos.",
+  "ru": "На этом углу расходятся две старые дороги из Коимбры. Улица Дирейта старше. Улица Софии, прямая улица колледжей, открыта в XVI веке. Дом смотрит на обе. Он узкий и высокий, а под окнами третьего этажа выступают каменные панели, похожие на фартуки. Кто-то ещё заказал на изразцах Святую Троицу и укрепил её на стене. История прихода называет её народной работой: она вышла из коимбрских печей в XVII или XVIII веке. На месте ли она до сих пор, мы не видели. Поищите её. Кто построил дом и кто в нём жил, мы не нашли."
+ },
+ "looks": [
+  {
+   "from": 1700,
+   "sure": "scholar",
+   "src": [
+    "parish"
+   ],
+   "text": "Two rows of openings on the front towards Rua Direita and three on the front to Rua da Sofia. On the third floor windows with padded stone aprons. A tile panel of the Trinity on the wall."
+  },
+  {
+   "from": 1955,
+   "sure": "guess",
+   "src": [
+    "parish"
+   ],
+   "text": "Read by us off photographs: about 1955 the house is tall, with two axes to the square, two long balconies one over the other and a storey under a hipped roof set above the cornice. Today five floors and pink walls."
+  }
+ ],
+ "pictures": [
+  "gaps1/c1950-1962-praca-8-de-maio-bank-postcard-gaps1-588.jpg",
+  "alta/c1911-1940-trams-praca-8-de-maio-and-rua-da-sofia-alta-412.jpg"
+ ],
+ "open": [
+  "The parish history gives two groups of numbers, 31-32 and 33-35; whether these are one house or two joined is not clear.",
+  "Whether the tile picture is still in its place: we have not seen it in a photograph.",
+  "Our own outline data date the present building to 1919-1934. If that is right, the upper part was rebuilt then."
+ ],
+ "sources": [
+  {
+   "id": "parish",
+   "author": "João Pinho",
+   "title": "Freguesia de Santa Cruz: História, Memória e Monumentalidade",
+   "page": "chapter III, 11.1, after Correia and Gonçalves 1947",
+   "read": "pages",
+   "file": "library/owner-2026-12-25/santa-cruz/freguesia-santa-cruz-historia-memoria-monumentalidade-doc-43c22a2.pdf.txt"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap, house numbers and shops of Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/today26-osm-2026-12-25/11.xml",
+   "page": "Praça 8 de Maio, Farmácia Universal"
+  }
+ ]
+}

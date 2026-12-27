@@ -1,0 +1,351 @@
+{
+ "id": "palacete-angelo-da-fonseca",
+ "kind": "palace",
+ "name": {
+  "en": "House of Dr Ângelo da Fonseca",
+  "pt": "Palacete do Dr. Ângelo da Fonseca",
+  "ru": "Особняк доктора Анжелу да Фонсеки"
+ },
+ "also": [
+  "Palace Hotel da Estrela",
+  "Governo Civil de Coimbra",
+  "Palacete da Estrela"
+ ],
+ "at": [
+  -8.428859,
+  40.207146
+ ],
+ "atSure": "sure",
+ "of": [
+  "estrela-palace",
+  "estrela-porch",
+  "estrela-terraces",
+  "estrela-court-chapel"
+ ],
+ "stands": "whole",
+ "from": 1923,
+ "short": {
+  "en": "It was begun in 1923 as a grand hotel and finished as a doctor's house. The architect Raul Lino set it on the town wall, above the bridge, with stones of the friars' college that had stood there. From 1946 to 2011 it was the seat of the governor of the district.",
+  "pt": "Começou em 1923 como grande hotel e acabou como casa de um médico. O arquiteto Raul Lino assentou-a na muralha, por cima da ponte, com pedras do colégio de frades que ali estivera. De 1946 a 2011 foi a sede do Governo Civil.",
+  "ru": "Его начали в 1923 году как большой отель, а закончили как дом врача. Архитектор Раул Лину поставил его на городскую стену, над мостом, и пустил в дело камни монашеской коллегии, стоявшей здесь прежде. С 1946 по 2011 год тут сидел губернатор округа."
+ },
+ "life": [
+  {
+   "year": 1915,
+   "what": "sold",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "couto"
+   ],
+   "text": {
+    "en": "João Couto, a young graduate who was later to run Lisbon's museum of ancient art, bought the ruined college on 5 November from the heirs of the baroness of Paranhos for 11,300 escudos. The church was not in the sale: it belonged to the parish.",
+    "pt": "João Couto, jovem bacharel que viria a dirigir em Lisboa o Museu de Arte Antiga, comprou a 5 de novembro o colégio em ruínas aos herdeiros da baronesa de Paranhos por 11 300 escudos. A igreja não entrou na venda: era da paróquia.",
+    "ru": "Жуан Коту, молодой выпускник, а в будущем директор лиссабонского Музея старинного искусства, купил 5 ноября развалины коллегии у наследников баронессы де Параньюш за 11 300 эскудо. Церковь в сделку не вошла: она принадлежала приходу."
+   }
+  },
+  {
+   "year": 1922,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "On 1 September seven partners, Couto and his uncle among them, set up the firm Rodrigues Barbosa to build a large hotel for visitors on this ground.",
+    "pt": "A 1 de setembro, sete sócios, entre eles Couto e o tio, criaram a firma Rodrigues Barbosa para erguer neste terreno um grande hotel de turismo.",
+    "ru": "1 сентября семь компаньонов, среди них Коту и его дядя, учредили фирму «Родригеш Барбоза», чтобы построить здесь большой отель для туристов."
+   },
+   "patron": "Rodrigues Barbosa, Lda."
+  },
+  {
+   "year": 1923,
+   "what": "built",
+   "patron": "Rodrigues Barbosa, Lda.",
+   "master": "Raul Lino",
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "Work began in May. Raul Lino's Palace Hotel da Estrela was to have some seventy rooms, a wine room in the friars' vaults and a lift down to the bridge. It soon stopped, it is thought for want of money.",
+    "pt": "As obras começaram em maio. O Palace Hotel da Estrela, de Raul Lino, teria uns setenta quartos, uma sala de provas nas abóbadas dos frades e um elevador até à ponte. Pararam depressa, ao que se pensa por falta de dinheiro.",
+    "ru": "В мае начались работы. В «Палас-отеле Эштрела» Раула Лину предполагались около семидесяти комнат, винный зал под монашескими сводами и лифт вниз, к мосту. Стройка скоро встала, как думают, из-за нехватки денег."
+   }
+  },
+  {
+   "year": 1924,
+   "what": "sold",
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "On 24 November the partners sold all their shares, and with them the ground, for 130 contos to Ângela Maria, only daughter of the doctor Ângelo da Fonseca. The town always took the house for his, but the owner on paper was she.",
+    "pt": "A 24 de novembro os sócios venderam todas as quotas, e com elas o terreno, por 130 contos, a D. Ângela Maria, filha única do médico Ângelo da Fonseca. A cidade teve sempre a casa por dele, mas no papel a dona era ela.",
+    "ru": "24 ноября компаньоны продали все паи, а с ними и участок, за 130 конту Анжеле Марии, единственной дочери доктора Анжелу да Фонсеки. Город всегда считал дом докторским, но по бумагам хозяйкой была она."
+   }
+  },
+  {
+   "year": 1925,
+   "until": 1928,
+   "what": "built",
+   "patron": "Ângela Maria Vila Moura da Fonseca, for her father Ângelo da Fonseca",
+   "master": "Raul Lino",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "sipa"
+   ],
+   "text": {
+    "en": "Raul Lino's plans for a house instead of the hotel were passed on 28 May 1925. He kept the old wall and the foot of the tower and used stones of the friars' cloister in the porch. In June 1928 the owner bought one more strip from the parish, and there the chapel rose, with the friars' carved gate.",
+    "pt": "A 28 de maio de 1925 foi aprovado o projeto de Raul Lino para uma casa em lugar do hotel. Manteve a muralha e a base da torre e pôs no alpendre pedras do claustro dos frades. Em junho de 1928 a dona comprou mais uma faixa à freguesia, e aí se fez a capela, com o portal lavrado dos frades.",
+    "ru": "28 мая 1925 года утвердили новый проект Раула Лину: вместо отеля жилой дом. Он сохранил стену и низ башни, а на крыльцо пустил камни монастырского дворика. В июне 1928 года хозяйка докупила у прихода ещё полосу земли, и там встала часовня с резными воротами монахов."
+   }
+  },
+  {
+   "year": 1942,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "Ângelo da Fonseca died here on 7 July. The family moved to Lisbon.",
+    "pt": "Ângelo da Fonseca morreu aqui a 7 de julho. A família mudou-se para Lisboa.",
+    "ru": "7 июля здесь умер Анжелу да Фонсека. Семья переехала в Лиссабон."
+   }
+  },
+  {
+   "year": 1943,
+   "until": 1945,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "In the middle of the war the house was let to a German institute that served the Reich's propaganda. It stayed till 1945.",
+    "pt": "Em plena guerra, a casa foi arrendada a um instituto alemão ao serviço da propaganda do Reich. Ficou até 1945.",
+    "ru": "В разгар войны дом сдали немецкому институту, служившему пропаганде рейха. Он пробыл здесь до 1945 года."
+   }
+  },
+  {
+   "year": 1946,
+   "until": 2011,
+   "about": true,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "sipa",
+    "council"
+   ],
+   "text": {
+    "en": "The state rented the house for the governor of the district. In 1961 it took a second floor as well. The governor's office stayed until the post was done away with, in 2011.",
+    "pt": "O Estado arrendou a casa para o Governo Civil do distrito e em 1961 alargou o arrendamento ao segundo piso. O Governo Civil ficou aqui até ser extinto, em 2011.",
+    "ru": "Государство сняло дом для губернатора округа, а в 1961 году заняло и второй этаж. Канцелярия губернатора оставалась здесь, пока в 2011 году должность не упразднили."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1915,
+   "to": 1922,
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "João Rodrigues da Silva Couto",
+    "pt": "João Rodrigues da Silva Couto",
+    "ru": "Жуан Родригеш да Силва Коту"
+   },
+   "how": {
+    "en": "Bought from the heirs of the baroness of Paranhos",
+    "pt": "Comprou aos herdeiros da baronesa de Paranhos",
+    "ru": "Купил у наследников баронессы де Параньюш"
+   }
+  },
+  {
+   "from": 1922,
+   "to": 1924,
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "The firm Rodrigues Barbosa, Lda.",
+    "pt": "Rodrigues Barbosa, Lda.",
+    "ru": "Фирма «Родригеш Барбоза»"
+   },
+   "how": {
+    "en": "Couto brought the ground in as his share",
+    "pt": "Couto entrou com o terreno como quota",
+    "ru": "Коту внёс участок как свой пай"
+   }
+  },
+  {
+   "from": 1924,
+   "to": 1974,
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "Ângela Maria Vila Moura da Fonseca",
+    "pt": "D. Ângela Maria Vila Moura da Fonseca",
+    "ru": "Анжела Мария Вила Моура да Фонсека"
+   },
+   "how": {
+    "en": "Bought all the shares of the firm for 130 contos on 24 November 1924",
+    "pt": "Comprou todas as quotas da firma por 130 contos, a 24 de novembro de 1924",
+    "ru": "Купила все паи фирмы за 130 конту 24 ноября 1924 года"
+   }
+  },
+  {
+   "from": 1974,
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "The doctor's family",
+    "pt": "A família do médico",
+    "ru": "Семья врача"
+   },
+   "how": {
+    "en": "By inheritance; in 2008 the owner was his granddaughter. We have not traced it further",
+    "pt": "Por herança; em 2008 a dona era a neta. Não seguimos o rasto depois disso",
+    "ru": "По наследству; в 2008 году домом владела его внучка. Дальше мы не проследили"
+   }
+  }
+ ],
+ "best": {
+  "from": 1928,
+  "to": 1942,
+  "sure": "document",
+  "src": [
+   "anjinho",
+   "sipa",
+   "iron"
+  ],
+  "text": {
+   "en": "The dining room was in the tower, with an eight-sided wooden ceiling and tiles that show country people at work. Next to it was a panelled drawing room with a pink marble fireplace. In 1930 the smith Lourenço Chaves de Almeida made a chandelier for the house. The doctor saw patients in a small building by the lower gate. The garden went down in terraces over an old cistern.",
+   "pt": "A sala de jantar ficava na torre, com teto octogonal de madeira e azulejos de gente do campo a trabalhar. Ao lado, uma sala forrada de madeira, com lareira de mármore rosa. Em 1930 o serralheiro Lourenço Chaves de Almeida fez um candelabro para a casa. O médico dava consulta num pequeno edifício junto à entrada de baixo. O jardim descia em terraços, por cima de uma velha cisterna.",
+   "ru": "Столовая была в башне: восьмигранный деревянный потолок, на изразцах крестьяне за работой. Рядом гостиная в деревянных панелях с камином из розового мрамора. В 1930 году кузнец Лоуренсу Шавеш де Алмейда выковал для дома люстру. Больных доктор принимал в маленьком здании у нижнего входа. Сад спускался террасами над старой цистерной."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "council",
+   "anjinho"
+  ],
+  "text": {
+   "en": "A private house that has been let to different offices. Who is in it since the governor left in 2011, we have not found. It is seen well from the street and from the bridge.",
+   "pt": "Casa particular, que tem sido arrendada a várias instituições. Não apurámos quem a ocupa desde que o Governo Civil saiu, em 2011. Vê-se bem da rua e da ponte.",
+   "ru": "Частный дом, который сдавали разным учреждениям. Кто занимает его после ухода губернатора в 2011 году, мы не выяснили. Дом хорошо виден с улицы и с моста."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "Before the hotel there was a biscuit factory in the old college. The new owner went to law in 1915 to turn the biscuit maker out, and lost in three courts. He tried again in 1918 with another reason, that the building had to come down, and won.",
+    "pt": "Antes do hotel havia no velho colégio uma fábrica de bolachas. Em 1915 o novo dono foi a tribunal para despejar o bolacheiro e perdeu em três instâncias. Em 1918 voltou com outra razão, a de que o prédio tinha de ser demolido, e ganhou.",
+    "ru": "До отеля в старой коллегии работала фабрика печенья. В 1915 году новый хозяин пошёл в суд, чтобы выселить кондитера, и проиграл в трёх инстанциях. В 1918-м он попробовал снова, с другим доводом: здание надо сносить. И выиграл."
+   }
+  }
+ ],
+ "told": {
+  "en": "This looks like an old palace, but it was finished only in 1928. In the 18th century Franciscan friars had built a college here, on the town wall, where Dom Garcia de Almeida once had his houses. By 1915 it was a ruin with a biscuit factory inside. Seven partners wanted to build a grand hotel in its place. They went to Raul Lino, one of the best known architects in Portugal. He drew seventy rooms, terraces, a hall with a view of the river and a lift from the bridge. In 1923 the building began, and soon it stopped. The next year the whole firm was sold to the daughter of a doctor, Ângelo da Fonseca. Lino drew again: this time a house. He did not clear away what was old. The town wall stayed, and so did the tower. Stones of the friars' cloister went into the porch, and their gate became the door of the chapel. The doctor lived here until he died in 1942. Then came a German institute, in the war, and in 1946 the governor of the district, whose office stayed until 2011. The house is private. From the bridge you can see its high tiled roof above the wall.",
+  "pt": "Parece um palácio antigo, mas só ficou pronto em 1928. No século XVIII frades franciscanos tinham feito aqui, em cima da muralha, um colégio, no lugar onde D. Garcia de Almeida tivera as suas casas. Em 1915 era uma ruína com uma fábrica de bolachas dentro. Sete sócios quiseram fazer um grande hotel no seu lugar. Procuraram Raul Lino, um dos arquitetos mais conhecidos de Portugal. Ele desenhou setenta quartos, terraços, um salão com vista para o rio e um elevador desde a ponte. Em 1923 a obra começou, e depressa parou. No ano seguinte a firma inteira foi vendida à filha de um médico, Ângelo da Fonseca. Lino voltou a desenhar: desta vez, uma casa. Não varreu o que era antigo. A muralha ficou, e a torre também. Pedras do claustro dos frades foram para o alpendre, e o portal deles é a porta da capela. O médico viveu aqui até morrer, em 1942. Depois veio um instituto alemão, durante a guerra, e em 1946 o Governo Civil, que ficou até 2011. A casa é particular. Da ponte vê-se o seu telhado alto por cima da muralha.",
+  "ru": "С виду это старинный дворец, но закончили его только в 1928 году. В XVIII веке здесь, на городской стене, построили коллегию францисканцы. А ещё раньше тут стояли дома дона Гарсии де Алмейды. К 1915 году от неё остались руины, а в них работала фабрика печенья. Семь компаньонов решили построить на этом месте большой отель. Они пошли к Раулу Лину, одному из самых известных архитекторов Португалии. Он нарисовал семьдесят комнат, террасы, зал с видом на реку и лифт от моста. В 1923 году стройка началась и вскоре встала. На следующий год всю фирму продали дочери врача, Анжелу да Фонсеки. Лину взялся рисовать снова, теперь уже жилой дом. Старое он не стал сметать. Осталась городская стена, осталась и башня. Камни монашеского дворика пошли на крыльцо, а ворота монахов стали дверью часовни. Доктор жил здесь до самой смерти в 1942 году. Потом, в войну, был немецкий институт, а с 1946 года губернатор округа, чья канцелярия пробыла тут до 2011-го. Дом частный. С моста видна его высокая черепичная крыша над стеной."
+ },
+ "looks": [
+  {
+   "from": 1928,
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "anjinho-plates",
+    "sipa"
+   ],
+   "text": "Small palace of four joined bodies at different levels on the slope, white walls with stone corners, cornices and pinnacles, tiled roofs; a square tower with a steep pyramid roof stands over them. L-shaped porch of round arches on Tuscan columns round a small court; stepped gardens faced with yellow and green pattern tiles; the blind five-sided medieval tower projects below; chapel with a curved baroque doorway against the church of the Estrela."
+  }
+ ],
+ "pictures": [
+  "alta/c1900-1938-door-of-the-estrela-college-on-a-newer-chapel-alta-305.jpg",
+  "coimbra/c1870-1910-colegio-da-estrela-and-couraca-coimbra-254.jpg",
+  "portugal/c1935-1946-jose-joaquim-river-beach-under-the-town-portugal-875.jpg"
+ ],
+ "open": [
+  "Some guides say the hotel became a factory before it became a house. The factories (pasta after 1874, biscuits from 1910) were in the old college, before the hotel; the deeds read by Anjinho leave no room for one after 1923.",
+  "When the state came in: Anjinho has 1946 from the contract and the family; the state's sheet has rooms let to the governor in 1952 and more in 1961.",
+  "Who rents the house since 2011. The council's pages and its leaflet of 2023 refuse automatic visits; our copy of the leaflet is of 2018.",
+  "The state's sheet names a bank among the users of the house, without dates.",
+  "The heritage sheet says that Ângelo da Fonseca bought the place on 24 November 1924. The deed, read by Anjinho, names his daughter, then unmarried.",
+  "The lower consulting rooms are absent from the 1929 photograph. Their initial completion date remains uncertain. The 1942 proposal to add a storey differs from the later photographs in Anjinho, vol. 2."
+ ],
+ "sources": [
+  {
+   "id": "anjinho-plates",
+   "author": "Isabel Anjinho",
+   "title": "Memórias do sítio da Estrela, um encontro de caminhos, vol. 2 (Universidade de Coimbra)",
+   "year": 2008,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085",
+   "read": "pages",
+   "page": "figs. 1.3, 1.5–17, 2.22–30, 2.32, 2.34–40, 3.87",
+   "file": "library/research-26/uc/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-uc-31085-2.pdf"
+  },
+  {
+   "id": "anjinho",
+   "author": "Isabel Anjinho",
+   "title": "Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (master thesis, Universidade de Coimbra)",
+   "year": 2008,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085",
+   "read": "pages",
+   "page": "pp. 8-30, 54-60",
+   "file": "library/anjinho-2008/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-anjinho-2008.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00017559, archived copy",
+   "url": "https://web.archive.org/web/20230506190530id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=17559",
+   "read": "pages",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f055ac/original.html"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Coimbra Muralhada (leaflet)",
+   "year": 2018,
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2018/09/CoimbraMuralhada_final.pdf",
+   "read": "whole",
+   "file": "library/found/castle-digs/dl/camara-municipal-de-2018-coimbra-muralhada-leaflet-muralhada-pt.pdf"
+  },
+  {
+   "id": "iron",
+   "author": "Rodrigues Costa, after Regina Anacleto",
+   "title": "A arte do ferro forjado em Coimbra, 9, in the blog A' Cerca de Coimbra",
+   "url": "https://arquivo.pt/noFrame/replay/20250904044503/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-arte-do-ferro-forjado-9-a-333010",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-a-arte-do-ferro-forjado-9-a-333010.html"
+  },
+  {
+   "id": "couto",
+   "author": "Wikipédia",
+   "title": "João Rodrigues da Silva Couto",
+   "url": "https://pt.wikipedia.org/wiki/João_Rodrigues_da_Silva_Couto",
+   "read": "whole",
+   "file": "library/web/pt-wikipedia-org-wiki-jo-o-rodrigues-da-silva-couto-0e8699/original.html"
+  }
+ ]
+}

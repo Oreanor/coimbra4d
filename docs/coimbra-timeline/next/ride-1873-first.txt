@@ -1,0 +1,26 @@
+21.0 ["1.000",17,5358]
+errors []
+{
+  x: 625.6211377650236,
+  y: 277.5522684842117,
+  pick: 'santa-cruz-tower'
+}
+
+----
+×
+Bell tower of Santa Cruz
+Standing
+A small castle on the edge of the monastery that became its bell tower and for four centuries was the landmark of the lower town. It was brought down on purpose in 1935.
+Owner in 1873. The state
+By the year 1873
+about 1150–1200 The monastery, founded in 1131, stood outside the town walls and had a wall of its own with towers. The canons may have raised the first tower here, on the Montarroio slope, in the twelfth century. No document gives the year.
+for Cónegos Regrantes de Santa Cruz
+about 1200–1400 The tower was enlarged several times until it was a small castle, twenty metres a side and nineteen high. Its south front alone was 17.5 metres long.
+for Cóne
+[]
+bus: Rua da Sofia          fps 37 median 24.8 p95 50.2 p99 83.6 worst 100.1 over 34 ms 13.0%
+bus: Couraca de Lisboa     fps 58 median 16.7 p95 16.9 p99 33.4 worst 33.6 over 34 ms 0.0%
+round: se-velha            fps 48 median 16.7 p95 33.5 p99 100.0 worst 383.7 over 34 ms 2.4%
+round: santa-cruz          fps 57 median 16.7 p95 17.5 p99 50.0 worst 66.7 over 34 ms 1.3%
+fps over all 49.9
+[]

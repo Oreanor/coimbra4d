@@ -1,0 +1,32 @@
+--- a/scripts/land.mjs
++++ b/scripts/land.mjs
+@@ -13,7 +13,7 @@
+ // Run: node --experimental-strip-types coimbra/scripts/land.mjs [folder for the downloads] --snapshot=<id of lib/town/years.ts> [--near: not the far land] [--to=folder: to look at first]     (needs network once)
+ import { mkdirSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+ import { fileURLToPath } from 'node:url';
+-import { gzipSync } from 'node:zlib';
++import { gunzipSync, gzipSync } from 'node:zlib';
+ import { VectorTile } from '@mapbox/vector-tile';
+ import { PbfReader, PbfWriter } from 'pbf';
+ import sharp from 'sharp';
+@@ -23,6 +23,7 @@
+ import { readCity, settled, townOf } from './town/bake.mjs';
+ import { SPECIES } from '../lib/species.ts';
+ import { groundsOf, roadway, sown } from '../lib/town/greens.ts';
++import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
+ import { oldLand } from './oldLand.mjs';
+ import { forumLand } from '../lib/town/monuments/roman.ts';
+ import { courtFall } from '../lib/town/monuments/modernUniversity.ts';
+@@ -780,8 +781,11 @@
+   const paved = (way) => year >= 1850 && way.width >= 6 && (way.kind === 'street' || way.kind === 'road') ? roadway(way.width).half + 0.5 : way.width / 2 + 0.4;
+   const inWay = (x, y) => town.streets.some((way) => way.kind !== 'square' && near(way.line, x, y) < paved(way)) || town.walls.some((w) => near(w.line, x, y) < w.thick / 2 + 0.5)
+     || solid.some(({ r, great, off, x0, x1, y0, y1 }) => x > x0 && x < x1 && y > y0 && y < y1 && (inside2(x, y, r) || near([...r, r[0]], x, y) < off) && !(great && squares.some((way) => inside2(x, y, way.line))));
++  // today's trees are those of the air photographs, one by one; what a rule had put in their reach goes
++  const photo = year >= PHOTO_FROM ? photographed(JSON.parse(gunzipSync(readFileSync(new URL('../data/crowns.json.gz', import.meta.url)))), greens, town.streets, year, NEAR_REACH) : null;
++  if (photo) { const kept = plants.filter((p) => photo.rules(SPECIES[p.kind].id, p.size, p.x, p.y)); console.log(`photographed: ${plants.length - kept.length} trees by rule give way`); plants.length = 0; for (const p of kept) plants.push(p); }
+   const before = plants.length; let no = 0;
+-  for (const p of sown(greens, town.streets, year, NEAR_REACH)) if (Math.hypot(p.x, p.y) < NEAR_REACH) { if (atPixel(offShore, forum[0] + p.x / TILE, forum[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else plant(p.id, p.x, p.y, p.size, 90, p.turn, false); }
++  for (const p of sown(greens, town.streets, year, NEAR_REACH).filter((p) => !photo || photo.rules(p.id, p.size, p.x, p.y)).concat(photo?.trees ?? [])) if (Math.hypot(p.x, p.y) < NEAR_REACH) { if (atPixel(offShore, forum[0] + p.x / TILE, forum[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else plant(p.id, p.x, p.y, p.size, 90, p.turn, false); }
+   console.log(`planted: ${plants.length - before} of ${greens.length} entries, ${no} had no room`);
+ }
+ // by squares, and in them by kind and shape: the eye's side draws them in runs (lib/plantData.ts). The square is that of the place as it is written, to a tenth of a metre:

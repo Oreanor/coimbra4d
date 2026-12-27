@@ -1,0 +1,324 @@
+{
+ "id": "quinta-das-varandas",
+ "kind": "manor",
+ "name": {
+  "en": "Quinta das Varandas",
+  "pt": "Quinta das Varandas",
+  "ru": "Кинта-даш-Варандаш"
+ },
+ "at": [
+  -8.421607,
+  40.193694
+ ],
+ "atSure": "about",
+ "stands": "altered",
+ "from": 1600,
+ "short": {
+  "en": "Country house by the river, of the Brandões, later of the future Count of Farrobo, who offered it to let in the newspaper. In the weeks after the revolution of 1910 armed men searched it for hidden Jesuits. There were none.",
+  "pt": "Casa de campo junto ao rio, dos Brandões e mais tarde do futuro conde de Farrobo, que a anunciou para arrendar no jornal. Nas semanas a seguir à revolução de 1910 homens armados procuraram aqui jesuítas escondidos. Não havia nenhum.",
+  "ru": "Загородный дом у реки: сначала семьи Брандан, позже будущего графа Фарробу, который сдавал его через газету. В первые недели после революции 1910 года вооружённые люди искали здесь спрятанных иезуитов. Не нашли никого."
+ },
+ "life": [
+  {
+   "year": 1600,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "forum",
+    "lemos"
+   ],
+   "text": {
+    "en": "The estate belonged in the 16th century to the Brandões of Coimbra, a family with its own tomb in a church of Rua da Sofia. The house is put in the 17th century.",
+    "pt": "No século XVI a quinta era dos Brandões de Coimbra, família com sepultura própria numa igreja da Rua da Sofia. A casa é dada como do século XVII.",
+    "ru": "В XVI веке усадьба принадлежала коимбрским Бранданам, у которых была своя усыпальница в церкви на улице Софии. Сам дом относят к XVII веку."
+   }
+  },
+  {
+   "year": 1820,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "On 16 January the Lisbon gazette offered it to let: bread land, trees and houses. The owner was Joaquim Pedro Quintela do Farrobo, soon Count of Farrobo, and the same notice let a paper mill and seven salt pans near Lisbon.",
+    "pt": "A 16 de janeiro a Gazeta de Lisboa anunciava-a para arrendar: terras de pão, árvores e casas. O dono era Joaquim Pedro Quintela do Farrobo, futuro conde de Farrobo; o mesmo anúncio dava de renda uma fábrica de papel e sete marinhas de sal perto de Lisboa.",
+    "ru": "16 января лиссабонская газета предлагала её внаём: хлебная земля, деревья и дома. Хозяином был Жоаким Педру Кинтела ду Фарробу, будущий граф Фарробу; в том же объявлении сдавались бумажная фабрика и семь соляных промыслов под Лиссабоном."
+   }
+  },
+  {
+   "year": 1835,
+   "about": true,
+   "what": "sold",
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "José Maria da Silva da Fonseca, lord of the house of Alcobaça, bought it from the count. His wife was D. Rita de Bourbon da Silva e Albuquerque. The year is not given; the family thinks of the 1830s.",
+    "pt": "José Maria da Silva da Fonseca, senhor da casa de Alcobaça, comprou-a ao conde. Era casado com D. Rita de Bourbon da Silva e Albuquerque. O ano não vem dito; a família pensa nos anos 30.",
+    "ru": "Её купил у графа Жозе Мария да Силва да Фонсека, владелец дома в Алкобасе. Женат он был на доне Рите де Бурбон да Силва и Албукерке. Год не назван; в семье думают о 1830-х."
+   }
+  },
+  {
+   "year": 1875,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "mota"
+   ],
+   "text": {
+    "en": "The parish roll finds D. Rita de Albuquerque living here with her own chaplain and five maids. Six more households lived on the estate, three of them of field diggers.",
+    "pt": "O rol da freguesia encontra aqui D. Rita de Albuquerque, com o seu capelão e cinco criadas. Na quinta viviam mais seis famílias, três delas de cavadores.",
+    "ru": "По приходской книге здесь живёт дона Рита де Албукерке со своим капелланом и пятью служанками. На усадьбе ещё шесть дворов, три из них батрацкие."
+   }
+  },
+  {
+   "year": 1910,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "republic"
+   ],
+   "text": {
+    "en": "In the weeks after the republic was proclaimed, bands of armed men broke doors in the houses round the city, looking for Jesuits. They came here, to São Jorge and to the Malavada. It was all without ground.",
+    "pt": "Nas semanas que se seguiram à República, grupos armados arrombaram portas nas quintas em volta da cidade, à procura de jesuítas. Vieram aqui, a São Jorge e à Malavada. Tudo sem fundamento.",
+    "ru": "В первые недели республики вооружённые отряды ломали двери в усадьбах вокруг города: искали иезуитов. Приходили и сюда, и в Сан-Жоржи, и в Малаваду. Всё было без оснований."
+   }
+  },
+  {
+   "year": 1996,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "lemos",
+    "forum"
+   ],
+   "text": {
+    "en": "The house was the seat of a businessmen’s club.",
+    "pt": "A casa era sede do Clube dos Empresários.",
+    "ru": "В доме помещался клуб предпринимателей."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "council"
+   ],
+   "text": {
+    "en": "The city put the estate on its list of buildings of cultural interest.",
+    "pt": "A Câmara incluiu a quinta na lista do património com interesse cultural.",
+    "ru": "Город внёс усадьбу в список зданий, ценных для культуры."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "The Brandões of Coimbra (16th century)",
+    "pt": "Os Brandões de Coimbra (século XVI)",
+    "ru": "Коимбрские Бранданы (XVI век)"
+   }
+  },
+  {
+   "from": 1820,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "Joaquim Pedro Quintela, later Count of Farrobo",
+    "pt": "Joaquim Pedro Quintela, depois conde de Farrobo",
+    "ru": "Жоаким Педру Кинтела, позже граф Фарробу"
+   }
+  },
+  {
+   "from": 1835,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "José Maria da Silva da Fonseca, then Silvério de Albuquerque Pereira da Silva",
+    "pt": "José Maria da Silva da Fonseca, depois Silvério de Albuquerque Pereira da Silva",
+    "ru": "Жозе Мария да Силва да Фонсека, затем Силвериу де Албукерке Перейра да Силва"
+   },
+   "how": {
+    "en": "Bought from the Count of Farrobo",
+    "pt": "Comprada ao conde de Farrobo",
+    "ru": "Куплено у графа Фарробу"
+   }
+  },
+  {
+   "from": 1875,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "mota"
+   ],
+   "who": {
+    "en": "D. Rita de Albuquerque",
+    "pt": "D. Rita de Albuquerque",
+    "ru": "Дона Рита де Албукерке"
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "forum"
+   ],
+   "who": {
+    "en": "The Braamcamp Mancelos of the Quinta da Corujeira (19th century)",
+    "pt": "Os Braamcamp Mancelos, da Quinta da Corujeira (século XIX)",
+    "ru": "Браамкамп Манселуш из Кинты-да-Коружейра (XIX век)"
+   }
+  }
+ ],
+ "best": {
+  "from": 1870,
+  "to": 1880,
+  "sure": "scholar",
+  "src": [
+   "mota"
+  ],
+  "text": {
+   "en": "In 1875 this was a small world of its own. The lady of the house kept a chaplain, as two other great houses of Coimbra did in that year, and five maids. On the estate there were six more households, three of them of field diggers. What was grown then is not told.",
+   "pt": "Em 1875 isto era um pequeno mundo à parte. A senhora da casa tinha capelão, como nesse ano outras duas grandes casas de Coimbra, e cinco criadas. Na quinta havia mais seis fogos, três deles de cavadores. O que então se cultivava não vem dito.",
+   "ru": "В 1875 году это был отдельный маленький мир. Хозяйка держала капеллана, как в том же году ещё два больших дома Коимбры, и пять служанок. На усадьбе было ещё шесть дворов, три из них батрацкие. Что здесь тогда выращивали, не сказано."
+  }
+ },
+ "today": {
+  "year": 2025,
+  "sure": "guess",
+  "src": [
+   "address",
+   "air",
+   "forum"
+  ],
+  "text": {
+   "en": "The name lives on at Avenida Cónego Urbano Duarte. There, above an orchard by the river, a row of old roofs stood in the air photograph of 2025. Which of them is the house with the coat of arms, nobody has checked for us.",
+   "pt": "O nome vive na Avenida Cónego Urbano Duarte. Ali, sobre um pomar junto ao rio, via-se na fotografia aérea de 2025 uma fila de telhados antigos. Qual deles é a casa do brasão, ninguém nos confirmou ainda.",
+   "ru": "Название сохранилось на проспекте Конегу-Урбану-Дуарте. Там, над садом у реки, на аэроснимке 2025 года виден ряд старых крыш. Какая из них дом с гербом, пока никто не проверил."
+  }
+ },
+ "told": {
+  "en": "The name means the farm of the verandas. It had corn land, trees and houses, says a newspaper of 1820. The owner was the later Count of Farrobo. He lived in Lisbon and was looking for a tenant. After him came a squire from Alcobaça, and in the same century the family of another farm across the river, who may have brought their stone coat of arms with them. In 1875 a lady lived here with her chaplain and five maids. Then, in the autumn of 1910, the king had fled, people talked of hidden Jesuits, and armed men broke in to look for them. They found nobody.",
+  "pt": "O nome diz tudo: a quinta das varandas. Tinha terras de pão, árvores e casas, segundo um jornal de 1820. O dono era o futuro conde de Farrobo. Morava em Lisboa e procurava rendeiro. Depois dele veio um senhor de Alcobaça e, no mesmo século, a família de outra quinta, da margem de lá, que talvez tenha trazido consigo a pedra de armas. Em 1875 vivia aqui uma senhora com o seu capelão e cinco criadas. Depois, no outono de 1910, o rei fugira, falava-se de jesuítas escondidos, e homens armados arrombaram as portas para os procurar. Não acharam ninguém.",
+  "ru": "Название значит «усадьба с верандами». Хлебная земля, деревья и дома, пишет о ней газета 1820 года. Хозяином был будущий граф Фарробу. Он жил в Лиссабоне и искал арендатора. После него усадьба была у помещика из Алкобасы, а в том же веке у семьи из другой усадьбы, с того берега, которая, возможно, привезла с собой каменный герб. В 1875 году здесь жила дама с капелланом и пятью служанками. А осенью 1910 года король бежал, пошли слухи о спрятанных иезуитах, и вооружённые люди вломились сюда их искать. Никого не нашли."
+ },
+ "looks": [
+  {
+   "from": 1600,
+   "sure": "press",
+   "src": [
+    "forum"
+   ],
+   "text": "Two floors, roughly; a porch on the upper floor with an outside stair going down to the ground; a stone with a coat of arms of the last noble owners, thought to come from the Quinta da Corujeira. A walled ground with a main drive."
+  },
+  {
+   "from": 1995,
+   "sure": "guess",
+   "src": [
+    "air"
+   ],
+   "text": "From the air (1995, 2010, 2025): between the avenue and an orchard that goes down to the river, a chain of joined tiled roofs about 50 m long, running north to south round (350,1715), with a pool on the river side; across a narrow yard to the east a second long roof (372,1707), and to the south, by the bridge ramp, a separate L-shaped house (372,1762). In the infrared photograph of 1995 the same roofs are there. Which of them is the 17th-century house is not known."
+  }
+ ],
+ "open": [
+  "The exact house. The first draft put the point at (272,1848), on waste ground south of the bridge where no house stands in any air photograph from 2004 to 2025. The point is now on the row of old roofs by Avenida Cónego Urbano Duarte (outlines 12389, 12485; also 12438, 12395), because an agency there gives its address as Quinta das Varandas. To be seen on the spot before the card is tied to a building.",
+  "The forum prints the date of the gazette as 1920, a slip for 1820.",
+  "Whose arms are on the stone: P. França thinks of the Braamcamp Mancelos.",
+  "P. França also names the Serpa Pimentel among later owners, but was not sure.",
+  "D. Rita de Albuquerque of 1875 bears the name of the wife of José Maria da Silva da Fonseca, D. Rita de Bourbon da Silva e Albuquerque, whose son Silvério was also lord of the farm: likely the same lady or her kin, not proved.",
+  "Which church had the tomb of the Brandões: Carmo or Graça, he did not remember.",
+  "That the house is of the 17th century is said by Mascarenhas de Lemos without a paper.",
+  "Our list says that a thesis of 2012 (Almeida, Nova centralidade Sul de Coimbra) puts an office of the road authority here. We have not read that thesis; the draft gave the fact under sources that do not hold it, so it was taken out."
+ ],
+ "sources": [
+  {
+   "id": "forum",
+   "title": "Quinta das Varandas-Coimbra (forum; messages of P. França and P. Brehm, December 2010, with the notice of the Gazeta de Lisboa and the Livro de Oiro da Nobreza, vol. 2)",
+   "year": 2010,
+   "url": "https://geneall.net/pt/forum/64442/quinta-das-varandas-coimbra/",
+   "read": "whole",
+   "file": "library/web/geneall-net-pt-forum-64442-quinta-das-varandas-coimbra-aaf73e/text.txt"
+  },
+  {
+   "id": "mota",
+   "author": "Guilhermina Mota",
+   "title": "Famílias em Coimbra nos séculos XVIII e XIX",
+   "year": 2010,
+   "page": "pp. 355, 380",
+   "url": "https://impactum-journals.uc.pt/rhsc/article/download/15208/10317/67810",
+   "read": "pages",
+   "file": "library/web/impactum-journals-uc-pt-rhsc-article-download-15208-10317-67810-183865/text.txt"
+  },
+  {
+   "id": "republic",
+   "author": "Blog A' Cerca de Coimbra",
+   "title": "Coimbra: a implantação da República 3",
+   "url": "https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-3-77500",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-a-implantacao-da-republica-3-77500.html"
+  },
+  {
+   "id": "lemos",
+   "author": "E. C. Mascarenhas de Lemos",
+   "title": "Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra (thesis of 1996, quoted in a forum thread)",
+   "year": 1996,
+   "url": "https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6",
+   "read": "quoted",
+   "file": "library/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "photographs of 1995, 2010 and 2025 of the houses by Avenida Cónego Urbano Duarte",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "whole",
+   "file": "library/dgt-ortho-quinta-das-varandas/dgt-ortho-quinta-das-varandas.png"
+  },
+  {
+   "id": "council",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Património edificado com interesse cultural, Concelho de Coimbra (list, no. 180447)",
+   "year": 2009,
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/text.txt"
+  },
+  {
+   "id": "address",
+   "title": "Address of an estate agency: \"Quinta das Varandas, Av. Cónego Urbano Duarte 65\"",
+   "year": 2026,
+   "url": "https://www.imovirtual.com/pt/anuncio/moradia-isolada-t4-ID1hNtu",
+   "read": "pages",
+   "closed": "a commercial advertisement; only the line with the address was used"
+  }
+ ],
+ "tales": [
+  {
+   "sure": "press",
+   "src": [
+    "forum"
+   ],
+   "text": {
+    "en": "A historian told in 2010 how he had once gone in at dusk to photograph the coat of arms. Dogs barked, a boy cried out, a light went on in the porch, and down the outside stair came a watchman with a shotgun. He had his pictures, and he left fast.",
+    "pt": "Um historiador contou em 2010 que certa vez entrou ao cair da noite para fotografar o brasão. Ladraram os cães, um garoto gritou, acendeu-se uma luz no alpendre e pela escada desceu um guarda de caçadeira. As fotografias já estavam tiradas, e ele saiu depressa.",
+    "ru": "В 2010 году историк рассказал, как однажды под вечер зашёл сюда снять герб. Залаяли собаки, закричал мальчишка, под навесом зажёгся свет, и по наружной лестнице спустился сторож с дробовиком. Снимки были уже сделаны, и историк поспешно ушёл."
+   }
+  }
+ ]
+}

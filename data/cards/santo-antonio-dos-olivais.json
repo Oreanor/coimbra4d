@@ -1,0 +1,679 @@
+{
+ "id": "santo-antonio-dos-olivais",
+ "kind": "church",
+ "name": {
+  "en": "Church and convent of Santo António dos Olivais",
+  "pt": "Igreja e Convento de Santo António dos Olivais",
+  "ru": "Церковь и монастырь Санту-Антониу-душ-Оливайш"
+ },
+ "also": [
+  "Santo Antão dos Olivais",
+  "Convento de Santo António dos Olivais",
+  "Santuário de Santo António dos Olivais"
+ ],
+ "at": [
+  -8.40381,
+  40.21808
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1217,
+ "short": {
+  "en": "A hermitage among olive trees where the first Franciscans of Coimbra lived and where, in 1220, a canon of Santa Cruz took the name of António. The church and its stairs are of the 18th century; the convent burned in 1851.",
+  "pt": "Uma ermida entre oliveiras onde viveram os primeiros franciscanos de Coimbra e onde, em 1220, um cónego de Santa Cruz tomou o nome de António. A igreja e o escadório são do século XVIII; o convento ardeu em 1851.",
+  "ru": "Часовня среди олив, где жили первые францисканцы Коимбры и где в 1220 году каноник из Санта-Круш принял имя Антоний. Церковь и лестница построены в XVIII веке, а монастырь сгорел в 1851 году."
+ },
+ "life": [
+  {
+   "year": 1217,
+   "until": 1218,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "sipa",
+    "register",
+    "castro"
+   ],
+   "text": {
+    "en": "A chapel of Saint Anthony the Hermit stood here among the olive trees. The first Franciscans to reach Coimbra settled beside it in a few wooden cells. Old chroniclers say Queen Urraca gave them the chapel. Regina Anacleto writes that the cathedral chapter owned it and let them in.",
+    "pt": "Havia aqui, entre as oliveiras, uma capela de Santo Antão, o eremita. Os primeiros franciscanos chegados a Coimbra instalaram-se ao lado, em celas de madeira. Os cronistas antigos dizem que foi a rainha D. Urraca quem lhes deu a capela. Regina Anacleto escreve que era do cabido da Sé, que os acolheu.",
+    "ru": "Здесь, среди олив, стояла часовня Антония Отшельника. Рядом с ней, в деревянных кельях, поселились первые францисканцы Коимбры. Старые хронисты пишут, что часовню подарила им королева Уррака. По словам Режины Анаклету, она принадлежала соборному капитулу, и он их приютил."
+   }
+  },
+  {
+   "year": 1220,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "sipa"
+   ],
+   "text": {
+    "en": "Five friars who had passed through here were killed in Morocco, and their remains were brought to the monastery of Santa Cruz. Fernando de Bulhões, a canon there, knew the friars who came begging at its gate. That summer he went up to the Olivais with them, put on their habit and became António.",
+    "pt": "Cinco frades que por aqui tinham passado foram mortos em Marrocos, e os seus restos vieram para o mosteiro de Santa Cruz. Fernando de Bulhões, cónego do mosteiro, conhecia os frades que iam pedir esmola à portaria. Nesse verão subiu com eles aos Olivais, vestiu o hábito e passou a chamar-se António.",
+    "ru": "Пятерых братьев, которые останавливались здесь по пути, убили в Марокко, и их останки привезли в монастырь Санта-Круш. Тамошний каноник Фернанду де Бульойнш знал братьев, просивших милостыню у ворот. Тем летом он ушёл с ними в Оливайш, надел их рясу и стал Антонием."
+   }
+  },
+  {
+   "year": 1232,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "sipa"
+   ],
+   "text": {
+    "en": "António had died in Italy the year before and was now made a saint. The chapel changed its patron: from Anthony the Hermit to Anthony the preacher.",
+    "pt": "António morrera no ano anterior em Itália e foi agora canonizado. A capela mudou de orago: de Santo Antão, o eremita, para Santo António, o pregador.",
+    "ru": "Антоний умер годом раньше в Италии, и теперь его причислили к святым. Часовня сменила покровителя: вместо Антония Отшельника им стал Антоний-проповедник."
+   }
+  },
+  {
+   "year": 1247,
+   "about": true,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "sipa",
+    "costa"
+   ],
+   "text": {
+    "en": "The friars went down to a new convent by the bridge, São Francisco da Ponte. The town was too far from here for men who lived by preaching and alms. The chapter kept the chapel, with a hermit to mind the key.",
+    "pt": "Os frades desceram para um convento novo junto à ponte, São Francisco da Ponte. Para quem vivia da pregação e da esmola, a cidade ficava longe. O cabido ficou com a capela, e um ermitão com a chave.",
+    "ru": "Братья перебрались в новый монастырь у моста, Сан-Франсишку-да-Понте. Для тех, кто жил проповедью и подаянием, город был отсюда слишком далеко. Часовня осталась капитулу, а ключ хранил отшельник."
+   }
+  },
+  {
+   "year": 1480,
+   "about": true,
+   "what": "rebuilt",
+   "patron": "Cabido da Sé de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "register"
+   ],
+   "text": {
+    "en": "So many people came that the chapter had the chapel made larger. The pointed doorway between the porch and the nave is of that time. Bishop João Galvão offered the place to the strict Franciscans, who said no.",
+    "pt": "Vinha tanta gente que o cabido mandou aumentar a capela. É dessa altura o portal em arco quebrado, entre o átrio e a nave. O bispo D. João Galvão ofereceu o lugar aos franciscanos observantes, que o recusaram.",
+    "ru": "Народу приходило столько, что капитул велел расширить часовню. От того времени остался стрельчатый портал между притвором и нефом. Епископ Жуан Галван предлагал это место францисканцам строгого устава, но они отказались."
+   }
+  },
+  {
+   "year": 1536,
+   "what": "added",
+   "patron": "Cabido da Sé de Coimbra",
+   "master": "João de Ruão",
+   "sure": "document",
+   "src": [
+    "anacleto",
+    "register"
+   ],
+   "text": {
+    "en": "On 12 May the chapter ordered 1,800 réis paid to João de Ruão for a stone cross with the figure of Christ. It stood under a small roof where two roads met. The date is cut in its foot. The 18th century gave it a steep tiled roof, and it still stands below the church.",
+    "pt": "A 12 de maio o cabido mandou pagar 1800 réis a João de Ruão por uma cruz de pedra com a imagem de Cristo. Ficava sob um pequeno alpendre, no encontro de dois caminhos. Tem a data gravada no pé. No século XVIII o abrigo ganhou um telhado alto e pontiagudo; ainda lá está, abaixo da igreja.",
+    "ru": "12 мая капитул велел заплатить Жуану де Руану 1800 реалов за каменный крест с фигурой Христа. Он стоял под навесом на развилке двух дорог, дата вырезана у подножия. В XVIII веке навес перестроили и покрыли крутой черепичной крышей; он и теперь стоит под церковью."
+   }
+  },
+  {
+   "year": 1537,
+   "until": 1540,
+   "what": "built",
+   "patron": "D. Álvaro da Costa; D. João III; Cabido da Sé",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "castro",
+    "anacleto"
+   ],
+   "text": {
+    "en": "A small convent was built for the Capuchos of the Piedade province, poor Franciscans with a strict rule. Dom Álvaro da Costa wished it, the king paid from the alms fund, and the chapter gave chapel, olive yard and garden. They moved in by 1540. The chapter room was made where the saint's cell was said to have been.",
+    "pt": "Construiu-se um pequeno convento para os capuchos da Província da Piedade, franciscanos pobres de regra apertada. Quis a obra D. Álvaro da Costa, o rei ajudou com dinheiro das obras pias, e o cabido deu a capela, o olival e a horta. Em 1540 já lá estavam. A sala do capítulo ficou onde se dizia ter sido a cela do santo.",
+    "ru": "Для капушу провинции Пьедаде, бедных францисканцев строгого устава, построили небольшой монастырь. Замысел был Алвару да Кошты, король дал денег из фонда милостыни, а капитул отдал часовню, оливковую рощу и огород. К 1540 году братья уже жили здесь. Зал капитула устроили там, где, по преданию, была келья святого."
+   }
+  },
+  {
+   "year": 1673,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "castro",
+    "register"
+   ],
+   "text": {
+    "en": "The province was split in two at the Tagus. The house at the Olivais went to the northern half, the Soledade.",
+    "pt": "A província dividiu-se em duas pelo Tejo. A casa dos Olivais ficou na metade norte, a da Soledade.",
+    "ru": "Провинцию разделили по реке Тежу надвое. Дом в Оливайше отошёл к северной, Соледаде."
+   }
+  },
+  {
+   "year": 1700,
+   "until": 1750,
+   "about": true,
+   "what": "rebuilt",
+   "patron": "Capuchos da Província da Soledade",
+   "master": "António Vital Rifarto (azulejos, atribuídos)",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "anacleto",
+    "register"
+   ],
+   "text": {
+    "en": "In the first half of the century the friars rebuilt the church as we see it: a new front with a low wide arch, gilt altars, blue tiles with the life of the saint, a painted sacristy. In front they laid the stair with its gate and six chapels of the Passion.",
+    "pt": "Na primeira metade do século os frades refizeram a igreja tal como a vemos: fachada nova com um arco largo e baixo, altares dourados, azulejos azuis com a vida do santo, sacristia pintada. À frente fizeram o escadório, com o pórtico e seis capelas da Paixão.",
+    "ru": "В первой половине века братья перестроили церковь в нынешний вид: новый фасад с широкой низкой аркой, золочёные алтари, синие изразцы с житием святого, расписная ризница. Перед ней сделали лестницу с воротами и шестью часовнями Страстей."
+   }
+  },
+  {
+   "year": 1779,
+   "what": "added",
+   "master": "Pascoal Parente",
+   "sure": "document",
+   "src": [
+    "anacleto",
+    "sipa"
+   ],
+   "text": {
+    "en": "The Neapolitan painter Pascoal Parente, who had settled in Coimbra, signed the great canvas of Our Lady over the high altar.",
+    "pt": "O pintor napolitano Pascoal Parente, que se fixara em Coimbra, assinou a grande tela da Senhora da Conceição do altar-mor.",
+    "ru": "Неаполитанский художник Паскуал Паренте, поселившийся в Коимбре, подписал большое полотно с Богоматерью над главным алтарём."
+   }
+  },
+  {
+   "year": 1834,
+   "until": 1835,
+   "what": "seized",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The religious orders were abolished, and in May the state made a list of all the friars had. The next year it sold the convent to Father Manuel António Coelho da Rocha of the university.",
+    "pt": "Extinguiram-se as ordens religiosas, e em maio o Estado inventariou tudo o que era dos frades. No ano seguinte vendeu o convento ao padre Manuel António Coelho da Rocha, da Universidade.",
+    "ru": "Монашеские ордена распустили, и в мае государство описало всё имущество братьев. Через год монастырь продали священнику Мануэлу Антониу Коэльу да Роше из университета."
+   }
+  },
+  {
+   "year": 1851,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "castro",
+    "figueiredo",
+    "anacleto"
+   ],
+   "text": {
+    "en": "In the night of 10 to 11 November the convent burned. Only the church, the sacristy and a couple of chapels were left. Private people had been living in it.",
+    "pt": "Na noite de 10 para 11 de novembro o convento ardeu. Salvaram-se a igreja, a sacristia e pouco mais. Moravam lá então particulares.",
+    "ru": "В ночь с 10 на 11 ноября монастырь сгорел. Уцелели церковь, ризница и пара часовен. Тогда в нём жили частные люди."
+   }
+  },
+  {
+   "year": 1854,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "anacleto"
+   ],
+   "text": {
+    "en": "A parish of Santo António dos Olivais was made by a decree of 20 November. The church became its seat once it had been put in order.",
+    "pt": "Um decreto de 20 de novembro criou a freguesia de Santo António dos Olivais. Feitas as obras, a igreja passou a ser a matriz.",
+    "ru": "Декретом от 20 ноября учредили приход Санту-Антониу-душ-Оливайш. После ремонта церковь стала приходской."
+   }
+  },
+  {
+   "year": 1880,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "anacleto",
+    "pictures"
+   ],
+   "text": {
+    "en": "A tall bell tower took the place of the old low belfry. It is not in an engraving of 1879 but is in a photograph of January 1884. Its pointed roof was later replaced.",
+    "pt": "Uma torre sineira alta substituiu o antigo campanário baixo. Não está numa gravura de 1879, mas está numa fotografia de janeiro de 1884. O remate em bico foi depois mudado.",
+    "ru": "Вместо старой низкой звонницы поставили высокую колокольню. На гравюре 1879 года её нет, а на фотографии января 1884-го она уже видна. Острую кровлю позже заменили."
+   }
+  },
+  {
+   "year": 1895,
+   "about": true,
+   "what": "added",
+   "patron": "Ruben Tavares de Almeida Araújo Pinto e D. Angelina Araújo Pinto",
+   "master": "António Augusto Gonçalves",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "anacleto"
+   ],
+   "text": {
+    "en": "A chapel in the Gothic manner was built where the saint's cell was believed to have been. António Augusto Gonçalves drew it; the Araújo Pinto family paid. Its altar came from the church of São João de Almedina.",
+    "pt": "No lugar onde se cria ter sido a cela do santo fez-se uma capela ao gosto gótico. Desenhou-a António Augusto Gonçalves; pagou-a a família Araújo Pinto. O retábulo veio da igreja de São João de Almedina.",
+    "ru": "Там, где, как верили, была келья святого, построили часовню в готическом духе. Нарисовал её Антониу Аугушту Гонсалвеш, заплатила семья Араужу Пинту. Алтарь привезли из церкви Сан-Жуан-де-Алмедина."
+   }
+  },
+  {
+   "year": 1927,
+   "what": "added",
+   "master": "José dos Santos Sousa Barata",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "barata"
+   ],
+   "text": {
+    "en": "The stone carver José Barata finished a baptismal font thick with ropes and lopped branches in the manner of King Manuel's time. It cost 3,375 escudos.",
+    "pt": "O canteiro José Barata acabou uma pia batismal carregada de cordas e troncos podados, à maneira manuelina. Custou 3375 escudos.",
+    "ru": "Резчик по камню Жозе Барата закончил купель, увитую канатами и обрубленными ветвями, как делали при короле Мануэле. Она стоила 3375 эскудо."
+   }
+  },
+  {
+   "year": 1974,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "wiki",
+    "sipa"
+   ],
+   "text": {
+    "en": "Franciscan friars, back in Coimbra since the late 1960s, took charge of the parish in November.",
+    "pt": "Os franciscanos, de novo em Coimbra desde o fim dos anos sessenta, tomaram conta da paróquia em novembro.",
+    "ru": "Францисканцы, вернувшиеся в Коимбру в конце 1960-х, в ноябре приняли приход."
+   }
+  },
+  {
+   "year": 2003,
+   "until": 2005,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "While the ground round the church was laid out anew, diggers found walls of the lost convent and big jars from its larder or cellar.",
+    "pt": "Ao arranjar-se o terreno em volta, as escavações encontraram paredes do convento perdido e grandes potes da ucharia ou da adega.",
+    "ru": "Когда приводили в порядок землю вокруг, при раскопках нашли стены исчезнувшего монастыря и большие кувшины из кладовой или погреба."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1217,
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "The chapter of Coimbra cathedral",
+    "pt": "Cabido da Sé de Coimbra",
+    "ru": "Капитул собора Коимбры"
+   },
+   "how": {
+    "en": "It held several small chapels round the town",
+    "pt": "Tinha várias capelas pequenas à roda da cidade",
+    "ru": "Ему принадлежало несколько часовен вокруг города"
+   }
+  },
+  {
+   "from": 1217,
+   "to": 1247,
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "castro"
+   ],
+   "who": {
+    "en": "The first Franciscans (as guests of the chapter, or by the queen's gift)",
+    "pt": "Os primeiros franciscanos (acolhidos pelo cabido, ou por dádiva da rainha)",
+    "ru": "Первые францисканцы (гости капитула или по дару королевы)"
+   },
+   "how": {
+    "en": "The authors do not agree on who let them in",
+    "pt": "Os autores não concordam sobre quem os acolheu",
+    "ru": "Кто их принял, авторы говорят по-разному"
+   }
+  },
+  {
+   "from": 1247,
+   "to": 1540,
+   "sure": "scholar",
+   "src": [
+    "anacleto",
+    "register"
+   ],
+   "who": {
+    "en": "The chapter of the cathedral again",
+    "pt": "De novo o cabido da Sé",
+    "ru": "Снова соборный капитул"
+   },
+   "how": {
+    "en": "The friars had left for the convent by the bridge",
+    "pt": "Os frades tinham partido para o convento da ponte",
+    "ru": "Братья ушли в монастырь у моста"
+   }
+  },
+  {
+   "from": 1540,
+   "to": 1834,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "anacleto"
+   ],
+   "who": {
+    "en": "Franciscan Capuchos: the Piedade province, then the Soledade",
+    "pt": "Franciscanos capuchos: Província da Piedade, depois da Soledade",
+    "ru": "Францисканцы-капушу: провинция Пьедаде, затем Соледаде"
+   },
+   "how": {
+    "en": "Handed over by the chapter with the olive yard, the garden and the offerings; John III stepped in",
+    "pt": "Entregue pelo cabido com o olival, a horta e as ofertas; D. João III interveio",
+    "ru": "Капитул передал его с оливковой рощей, огородом и приношениями; помог король Жуан III"
+   }
+  },
+  {
+   "from": 1835,
+   "to": 1851,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "Father Manuel António Coelho da Rocha, of the university (the convent, not the church)",
+    "pt": "Padre Manuel António Coelho da Rocha, da Universidade (o convento, não a igreja)",
+    "ru": "Священник Мануэл Антониу Коэльу да Роша из университета (монастырь, но не церковь)"
+   },
+   "how": {
+    "en": "Bought from the state after the orders were abolished",
+    "pt": "Comprado ao Estado depois da extinção das ordens",
+    "ru": "Купил у государства после роспуска орденов"
+   }
+  },
+  {
+   "from": 1854,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Catholic Church: parish of Santo António dos Olivais, diocese of Coimbra (the church)",
+    "pt": "Igreja Católica: paróquia de Santo António dos Olivais, diocese de Coimbra (a igreja)",
+    "ru": "Католическая церковь: приход Санту-Антониу-душ-Оливайш, епархия Коимбры (сам храм)"
+   },
+   "how": {
+    "en": "Worship had come back in 1843, when the state handed church and sacristy to a priest, João Mendes Garcia",
+    "pt": "O culto voltara em 1843, quando o Estado entregou igreja e sacristia ao padre João Mendes Garcia",
+    "ru": "Службы вернулись в 1843 году, когда государство отдало церковь и ризницу священнику Жуану Мендешу Гарсии"
+   }
+  }
+ ],
+ "best": {
+  "from": 1700,
+  "to": 1834,
+  "sure": "document",
+  "src": [
+   "sipa"
+  ],
+  "text": {
+   "en": "The list made in 1834 lets us walk through the house of the friars. There was a cloister of two storeys, with refectory, kitchen, flour room, cellar and a still below, and about twenty cells and a library full of books above. A paved yard had a cistern with a pulley. Guests lodged by the wall, over the stables. The walled land held cornfields, fruit trees, an orange grove, a spring, a kitchen garden and a wood with six little chapels and grottoes for prayer. The Nativity had 75 clay figures.",
+   "pt": "O inventário de 1834 deixa-nos entrar na casa dos frades. Havia um claustro de dois pisos: em baixo o refeitório, a cozinha, a casa da farinha, a adega e um alambique; em cima umas vinte celas e uma livraria bem fornecida. O pátio de tijolo tinha uma cisterna com roldana. Os hóspedes ficavam junto ao muro, por cima das cavalariças. A cerca tinha searas, fruteiras, laranjal, fonte, horta e uma mata com seis capelinhas e grutas para rezar. O presépio tinha 75 figuras de barro.",
+   "ru": "Опись 1834 года позволяет пройтись по дому братьев. Двухэтажный клуатр: внизу трапезная, кухня, мучная, погреб и перегонный куб, наверху около двадцати келий и богатая библиотека. В мощёном дворе колодец-цистерна с блоком. Гостей селили у ограды, над конюшнями. За стеной были пашня, фруктовые деревья, апельсиновая роща, источник, огород и лес с шестью часовенками и гротами для молитвы. В вертепе стояло 75 глиняных фигур."
+  }
+ },
+ "today": {
+  "year": 2020,
+  "sure": "document",
+  "src": [
+   "sipa",
+   "register"
+  ],
+  "text": {
+   "en": "A parish church and shrine, open for worship, owned by the Catholic Church and listed since 1963. The stair with its six chapels is open to all. Where the convent and its land were there is a state centre for young offenders and two cemeteries.",
+   "pt": "Igreja paroquial e santuário, aberta ao culto, propriedade da Igreja Católica e classificada desde 1963. O escadório com as seis capelas é de acesso livre. No lugar do convento e da cerca há um centro educativo do Estado e dois cemitérios.",
+   "ru": "Приходская церковь и святыня, открыта для служб; принадлежит католической церкви, под охраной с 1963 года. Лестница с шестью часовнями открыта для всех. Там, где были монастырь и его земли, теперь государственный центр для несовершеннолетних и два кладбища."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "In 1931 someone looked hard at a carved stone in the cemetery here. It was the foot of the high altar of the Old Cathedral, hallowed in the 1170s and long lost. The next year it went back to its place and is in use again. Nobody knows when it had been carried up to the Olivais.",
+    "pt": "Em 1931 alguém olhou com atenção para uma pedra lavrada do cemitério. Era o pé do altar-mor da Sé Velha, sagrado na década de 1170 e há muito perdido. No ano seguinte voltou ao seu lugar, e está de novo ao culto. Não se sabe quando o tinham levado para os Olivais.",
+    "ru": "В 1931 году кто-то внимательно посмотрел на резной камень на здешнем кладбище. Это оказалось подножие главного алтаря Старого собора, освящённого в 1170-х годах и давно потерянного. Через год его вернули на место, и он снова служит. Когда его увезли в Оливайш, никто не знает."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "In 1886 a guide writer was let down by the small church after such a grand stair. He noted wax legs, arms and heads hung up by the grateful, and a plump black saint, Benedict. People sang of him that he neither ate nor drank and yet stayed fat.",
+    "pt": "Em 1886 o autor de um guia ficou desiludido com a igreja tão pequena depois de tamanho escadório. Reparou nas pernas, braços e cabeças de cera deixados pelos agradecidos e num santo negro e gorducho, São Benedito. Dele cantava o povo que não comia nem bebia e andava sempre gordo.",
+    "ru": "В 1886 году автора путеводителя разочаровала маленькая церковь после такой большой лестницы. Он заметил восковые ноги, руки и головы от благодарных богомольцев и чёрного толстенького святого Бенедикта. О нём пели, что он не ест и не пьёт, а всё равно толстый."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "castro",
+    "sipa"
+   ],
+   "text": {
+    "en": "The oldest legend of the place is a room. A narrow cell with an earth floor was shown for centuries as the one where Saint Anthony had slept. It became the friars' chapter room, burned in 1851, was built again as a plain chapel, and then as the Gothic one.",
+    "pt": "A lenda mais antiga do lugar é um quarto. Durante séculos mostrou-se uma cela estreita, de chão térreo, onde Santo António teria dormido. Foi sala do capítulo dos frades, ardeu em 1851, refez-se como capela modesta e depois como a capela gótica de hoje.",
+    "ru": "Самая старая легенда этого места о комнате. Веками показывали тесную келью с земляным полом, где будто бы спал святой Антоний. Она стала залом капитула, сгорела в 1851 году, потом её отстроили как простую часовню, а затем как нынешнюю готическую."
+   }
+  }
+ ],
+ "told": {
+  "en": "In 1220 this was a hill of olive trees far from the town, with a chapel and a few wooden cells. Friars lived in them. They went down to beg at the gate of the rich monastery of Santa Cruz, and there a young canon, Fernando, used to talk to them. Then the bodies of five of their brothers came back from Morocco, killed for their preaching. That summer Fernando walked up the hill with the beggars and stayed. He changed his name to António, and soon went away for good. He died in Italy eleven years later, and within a year he was a saint. The friars themselves moved closer to the town, but people kept climbing up here to see his cell. In the 1530s a small convent was built round it. In the eighteenth century the friars made the stair with its six chapels, where clay figures act out the Passion of Christ. The state closed the convent in 1834, and one November night in 1851 it burned. The church was spared. Look for the pointed door inside the porch: it is the oldest thing here, and even that was made two hundred years after António.",
+  "pt": "Em 1220 isto era um monte de oliveiras longe da cidade, com uma capela e umas celas de madeira. Viviam nelas frades. Desciam a pedir esmola à portaria do rico mosteiro de Santa Cruz, e um jovem cónego, Fernando, conversava com eles. Vieram então de Marrocos os corpos de cinco irmãos seus, mortos por pregarem. Nesse verão Fernando subiu o monte com os pedintes e ficou. Mudou o nome para António e pouco depois partiu para sempre. Morreu em Itália onze anos mais tarde, e dentro de um ano era santo. Os próprios frades mudaram-se para mais perto da cidade, mas o povo continuou a subir para ver a sua cela. Na década de 1530 fez-se à volta dela um pequeno convento. No século XVIII os frades construíram o escadório com seis capelas, onde figuras de barro representam a Paixão de Cristo. O Estado fechou o convento em 1834, e numa noite de novembro de 1851 ele ardeu. A igreja salvou-se. Procure a porta em arco quebrado, dentro do átrio: é o que há aqui de mais antigo, e mesmo essa é mais de duzentos anos posterior a António.",
+  "ru": "В 1220 году это был далёкий от города холм с оливами, часовней и несколькими деревянными кельями. В них жили нищие братья. Они ходили просить милостыню к воротам богатого монастыря Санта-Круш, и там с ними разговаривал молодой каноник Фернанду. Потом из Марокко привезли тела пятерых их братьев, убитых за проповедь. Тем летом Фернанду поднялся на холм вместе с нищими и остался. Он взял имя Антоний и вскоре уехал навсегда. Через одиннадцать лет он умер в Италии, а ещё через год стал святым. Сами братья перебрались поближе к городу, но люди всё шли сюда посмотреть на его келью. В 1530-х годах вокруг неё построили маленький монастырь. В XVIII веке братья сделали лестницу с шестью часовнями, где глиняные фигуры представляют Страсти Христовы. В 1834 году государство закрыло монастырь, а ноябрьской ночью 1851 года он сгорел. Церковь уцелела. Найдите стрельчатую дверь в притворе: старше неё здесь ничего нет, но и она появилась через двести с лишним лет после Антония."
+ },
+ "looks": [
+  {
+   "from": 1217,
+   "to": 1480,
+   "sure": "guess",
+   "src": [
+    "anacleto",
+    "sipa"
+   ],
+   "text": "A small plain chapel on a round hilltop among olive trees, with a hut for the hermit and, until 1247, a few wooden cells; no picture and no plan are known, so the model shows only a plain chapel as a guess. A country road forks at the foot of the hill."
+  },
+  {
+   "from": 1540,
+   "to": 1700,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "anacleto"
+   ],
+   "text": "The chapel enlarged in the late 15th c., with the area it has now but for a shorter chancel (Anacleto), the pointed door in its front; its heights, windows and bell are a guess. A low convent on the north side (left as one faces the church), where the remains of its cloister are, olive yard and garden within a wall; the porch chapel of the Conceição, on six columns with three bays in front. The stone cross of 1536 under a small shelter open on all sides, where the Tovim road meets the Calçada do Gato."
+  },
+  {
+   "from": 1750,
+   "to": 1851,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "anacleto",
+    "pictures"
+   ],
+   "text": "White church with grey limestone corners: front 9.9 m wide over the corner piers, under a wavy gable, basket-handle arch with an iron grille, choir window between two niches with clay saints; a low bell-cote in the plane of the front on the left corner, its top some 13 m over the porch floor. Stair of six flights running west to a gate of three round arches, three square chapels a side with steep roofs of green and honey-yellow glazed tiles. Convent of two storeys round a cloister to the north (its outline is a guess), guest house by the east wall, chapel of the Crib by the south wall (its architecture is of the 17th century). The cross of 1536 now in a small square chapel with corner pilasters and a steep roof of the same glazed tiles. Terraced walled grounds with an orange grove and a wood with small chapels."
+  },
+  {
+   "from": 1851,
+   "to": 1880,
+   "sure": "document",
+   "src": [
+    "castro",
+    "pictures"
+   ],
+   "text": "The same church and stair with the old low bell-cote (engraving of 1879); the convent gone, the wall of the nave bare on the north, a terrace with trees, flower beds and seats in its place (Castro 1867), two small cemeteries, a plain chapel some 3.6 m wide on the site of the cell."
+  },
+  {
+   "from": 1884,
+   "sure": "document",
+   "src": [
+    "pictures",
+    "sipa"
+   ],
+   "text": "Off the drawings of 1962 (1:100), read by their scale and laid over four old views: front 9.9 m wide, cornice 8.7 m, top of the gable 11 m; bell tower on the left 3.2 m wide, cornice at 16 m, clock on the second stage, one bell arch a side; whole length 33.8 m, buttresses on the south side. In January 1884 the tower ends in four low gables with a tall tiled pyramid behind them and has a rosette where the clock is now; by 1905 in a low pediment with four urns. Small ashlar Gothic chapel with blind sides, 5 m wide between its corner buttresses and some 10 m to the gable (10.5 m by the drawing, less by a photograph of about 1930), on the north side since about 1895; the two-storey plastered range along the nave is not yet there in 1884. White walls, grey stone, red tile roofs, the stair chapels glazed green and honey."
+  }
+ ],
+ "pictures": [
+  "books/c1870-1879-portugal-pittoresco-santo-antonio-dos-olivais-books-92.jpg",
+  "portugal/1884-santo-antonio-dos-olivais-portugal-599.jpg",
+  "portugal/1905-paz-dos-reis-santo-antonio-dos-olivais-portugal-388.jpg",
+  "portugal/c1910-1950-marques-abreu-olivais-stairs-portugal-426.jpg",
+  "portugal/c1910-1950-marques-abreu-olivais-from-the-square-portugal-425.jpg",
+  "gaps1/1962-santo-antonio-dos-olivais-side-and-front-gaps1-186.jpg"
+ ],
+ "open": [
+  "Who let the friars in: the 17th-century chroniclers (after them Castro 1867 and Figueiredo 1886) name Queen Urraca; Anacleto (2005) the cathedral chapter. No charter is quoted by either.",
+  "The five friars passed through in 1219 (Anacleto); the state sheet has 1209, which cannot be right, since the order was only then beginning.",
+  "The convent: begun in 1537-38 and occupied in 1539-40 (state sheet), 1539 (Castro, Figueiredo), 1540 (Anacleto). Álvaro da Costa is called bishop in the state sheet; Castro gives no office. We found no bishop of Coimbra of that name and give none.",
+  "The split of the province: 1672-73 (state sheet, register, Castro) or 1763 (Figueiredo, Anacleto): most likely the figures were turned round in the later books.",
+  "The year of the bell tower: \"end of the 19th century\" in the books; our pictures put it between the engraving of 1879 (which may follow an older photograph) and January 1884. When its pointed roof was changed we do not know.",
+  "The year of the Gothic chapel is given only as the end of the 19th century; the tiles of the lost cloister were set in it in 1915-16.",
+  "Who owned the burnt convent and its land between Coelho da Rocha (1835) and 1923, when the Ministry of Finance passed it to the Ministry of Justice.",
+  "When the Franciscans came back: 1967 (Wikipedia, after a book of the order) or 1968, at first in the parish of Lurdes (state sheet).",
+  "Not read: Manuel da Esperança (1656), Manuel de Monforte (1751), J. M. Azevedo e Silva's guide; the inventory of 1834 in the Torre do Tombo is known to us by the state sheet.",
+  "When the range along the north side of the nave was built: it is not on the photograph of January 1884 and is on the drawings of 1962. The model lets it come with the Gothic chapel, about 1895, which is a guess.",
+  "Where exactly the walls of the convent ran: those found in 2003-05 are north of the church (state sheet), but we have seen no plan of the dig. The model's outline of it is a guess.",
+  "The year of the second stair, to the cemetery: it is on photographs of about 1930; 1925 in the model is a guess.",
+  "Which way the door of the little chapel of the cross looks, and its heights: no picture of it is among ours. The model follows Anacleto and the state sheet in words only.",
+  "Whether the long range on the east of the yard is the guest house of 1834 rebuilt: the place fits the list, no source says so."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Santo António dos Olivais: de ermitério a freguesia (lecture of 2005, printed in six parts in the blog A' Cerca de Coimbra)",
+   "year": 2005,
+   "page": "parts 1-6 (this copy: part 3)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614172108/https://acercadecoimbra.blogs.sapo.pt/coimbra-s-antonio-dos-olivais-de-104031",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-s-antonio-dos-olivais-de-104031.html"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Convento de Santo António dos Olivais / Igreja Paroquial (IPA.00002790)",
+   "url": "https://arquivo.pt/noFrame/replay/20251119033320/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2790",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-48a435/original.html"
+  },
+  {
+   "id": "register",
+   "author": "Património Cultural, I.P.",
+   "title": "Igreja de Santo António dos Olivais, com seu adro, escadório e capelas",
+   "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74011",
+   "read": "whole",
+   "file": "library/web/imovel-patrimoniocultural-gov-pt-detalhes-php-code-74011-738a94/original.html"
+  },
+  {
+   "id": "castro",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia histórico do viajante em Coimbra",
+   "year": 1867,
+   "page": "pp. 136-139",
+   "url": "https://archive.org/details/gri_33125000191813",
+   "read": "pages",
+   "file": "library/castro-1867/original.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 333-336",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "costa",
+   "author": "Ângela Dias Costa",
+   "title": "Convento de São Francisco de Coimbra: da construção no século XVII à recuperação no século XXI (master's thesis, Universidade do Porto)",
+   "year": 2018,
+   "page": "PDF pp. 35-37",
+   "url": "https://repositorio-aberto.up.pt/bitstreams/da6a61ad-5313-493a-ad5e-7784bf399b7b/download",
+   "read": "pages",
+   "file": "library/costa-2018/1932-1938-2018-planta-de-coimbra-em-concreto-santa-clara-figure-6-costa-2018.pdf"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1",
+   "year": 2000,
+   "page": "no. 150, pp. 394-396",
+   "url": "https://repositorio-aberto.up.pt/",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  },
+  {
+   "id": "barata",
+   "author": "Rodrigues Costa (blogue A' Cerca de Coimbra)",
+   "title": "Coimbra e as suas personalidades: José Barata (after the notes of Regina Anacleto)",
+   "url": "https://arquivo.pt/noFrame/replay/20260625202514/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-personalidades-jose-97273",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-e-as-suas-personalidades-jose-97273.html"
+  },
+  {
+   "id": "wiki",
+   "title": "Igreja de Santo António dos Olivais, Wikipédia (after S. Centomo, 50 anos de história em Portugal, 2018)",
+   "url": "https://pt.wikipedia.org/wiki/Igreja_de_Santo_Ant%C3%B3nio_dos_Olivais",
+   "read": "whole",
+   "file": "library/web/pt-wikipedia-org-wiki-igreja-de-santo-ant-nio-dos-olivais-412d29/original.html"
+  },
+  {
+   "id": "pictures",
+   "title": "Old pictures of the church compared by us: engraving 1879, photographs January 1884 and 1905, drawing of the monuments office 1960-62",
+   "page": "images/books, images/portugal, images/gaps1: catalogue.json",
+   "read": "whole",
+   "file": "images/portugal/1884-santo-antonio-dos-olivais-portugal-599.jpg"
+  }
+ ],
+ "of": [
+  "santo-antonio-dos-olivais",
+  "olivais-chapel-first",
+  "olivais-chapel",
+  "olivais-church-old",
+  "olivais-church-spire",
+  "olivais-stair",
+  "olivais-passo-calvario",
+  "olivais-passo-descida",
+  "olivais-passo-veronica",
+  "olivais-passo-flagelacao",
+  "olivais-passo-horto",
+  "olivais-passo-prisao",
+  "olivais-convent",
+  "olivais-guest-house",
+  "olivais-cell-chapel",
+  "olivais-gothic-chapel",
+  "olivais-crib-chapel",
+  "olivais-porch-chapel-first",
+  "olivais-porch-chapel",
+  "olivais-yard-first",
+  "olivais-yard-old",
+  "olivais-yard-burnt",
+  "olivais-yard",
+  "olivais-cemetery-stair",
+  "olivais-cross-first",
+  "olivais-cross"
+ ]
+}

@@ -1,0 +1,18 @@
+[
+{"what": "Quinta de Santa Teresinha, blocks under the Circular: a terrace cut into the hill", "outline": [[2100, 130], [2150, -20], [2265, -200], [2340, -165], [2245, 30], [2175, 145]]},
+{"what": "Casa Branca: the floor dug out under the slope for the blocks and halls", "outline": [[1020, 250], [1240, 265], [1430, 300], [1430, 480], [1180, 480], [1040, 500], [985, 420], [1000, 330]]},
+{"what": "The road of Casa Branca to Solum and the terraces along it", "outline": [[1180, 160], [1290, 60], [1400, 70], [1560, 110], [1790, 80], [1810, 250], [1400, 250], [1230, 260]]},
+{"what": "Alma Shopping, its car decks and Rua General Humberto Delgado", "outline": [[1420, 360], [1665, 360], [1665, 485], [1420, 485]]},
+{"what": "The stadium, bowl and banks (first opened in 1949, made anew 2003)", "outline": [[1405, 485], [1665, 485], [1665, 760], [1600, 830], [1480, 830], [1405, 740]]},
+{"what": "Solum and Quinta da Maia: the terraces of the blocks", "outline": [[1640, 230], [2100, 230], [2080, 700], [2140, 830], [1640, 830]], "trust": 0.004},
+{"what": "Norton de Matos: the hill at its west end cut in terraces", "outline": [[1075, 1190], [1130, 1130], [1190, 1130], [1200, 1330], [1110, 1330]]},
+{"what": "Norton de Matos: the terraces and walls along its south edge", "outline": [[850, 1440], [1080, 1310], [1280, 1280], [1700, 1265], [1870, 1160], [1960, 1180], [1950, 1400], [1500, 1440], [1200, 1480], [900, 1540]], "trust": 0.004},
+{"what": "Quinta da Portela: the platform between railway and road", "outline": [[2130, 1990], [2260, 1690], [2320, 1700], [2260, 1960], [2180, 2060]]},
+{"what": "The cut platform east of it", "outline": [[2240, 2010], [2310, 2010], [2330, 2090], [2270, 2110]]},
+{"what": "The spur cut through by the railway and the road before the bridge of Portela", "outline": [[2090, 2130], [2200, 2070], [2190, 2200], [2180, 2330], [2125, 2330], [2110, 2200]]},
+{"what": "The floor of the valley that the road goes down to the bridge of Portela in: as it is", "outline": [[1990, 2110], [2090, 2100], [2120, 2200], [2125, 2412], [1950, 2412], [1985, 2300]], "keep": 0.3},
+{"what": "The floor of the valley of the avenue Elísio de Moura: as it is", "outline": [[1865, -540], [1960, -480], [2010, -200], [1990, 20], [1900, 20], [1895, -250]], "keep": 0.2},
+{"what":"The University Hospital (opened in 1987): the platforms cut into the slope and filled out over it","outline":[[870,-1500],[1290,-1480],[1300,-1250],[1230,-1060],[980,-1010],[870,-1200]],"trust":0.004,"whole":true},
+{"what":"The university's Pole III north of it: a shelf of 300 m cut and filled over the valley","outline":[[830,-1765],[1185,-1770],[1180,-1590],[900,-1555],[835,-1640]],"trust":0.003},
+{"what": "The floor of the valley of Coselhas beside the ring road, with its stream: as it is, or the ground before the road stood 6 m high across it, with a pit behind", "outline": [[24, -1589], [72, -1603], [96, -1633], [144, -1655], [192, -1673], [240, -1697], [288, -1719], [336, -1711], [408, -1707], [480, -1697], [552, -1698], [624, -1699], [672, -1720], [720, -1757], [768, -1793], [816, -1839], [864, -1865], [936, -1855], [984, -1855], [1032, -1875], [1128, -1875], [1176, -1866], [1296, -1865], [1392, -1857], [1440, -1859], [1440, -1825], [1392, -1823], [1296, -1831], [1176, -1832], [1128, -1841], [1032, -1841], [984, -1821], [936, -1821], [864, -1831], [816, -1805], [768, -1759], [720, -1723], [672, -1686], [624, -1665], [552, -1664], [480, -1663], [408, -1673], [336, -1677], [288, -1685], [240, -1663], [192, -1639], [144, -1621], [96, -1599], [72, -1569], [24, -1555]], "keep": 0.3}
+]

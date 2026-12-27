@@ -1,0 +1,371 @@
+{
+ "id": "old-santa-justa",
+ "kind": "church",
+ "name": {
+  "en": "Old Church of Santa Justa",
+  "pt": "Igreja de Santa Justa, a Velha",
+  "ru": "Старая церковь Санта-Жушта"
+ },
+ "also": [
+  "Santa Justa-a-Antiga",
+  "Adro de Santa Justa",
+  "Terreiro da Erva"
+ ],
+ "at": [
+  -8.430623,
+  40.212076
+ ],
+ "atSure": "sure",
+ "stands": "part",
+ "from": 1098,
+ "short": {
+  "en": "The potters' church by the river, given to French monks in 1102. The Mondego drowned it slowly for six hundred years. Its floor now lies some eight metres down, and houses stand on its vaults.",
+  "pt": "A igreja dos oleiros junto ao rio, dada em 1102 a monges franceses. O Mondego foi-a afogando durante seiscentos anos. O seu chão está hoje uns oito metros abaixo, e há casas sobre as abóbadas.",
+  "ru": "Церковь гончаров у реки, в 1102 году её отдали французским монахам. Шестьсот лет Мондегу топил её понемногу. Теперь её пол лежит метрах в восьми под землёй, а на сводах стоят дома."
+ },
+ "life": [
+  {
+   "year": 1098,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "justa",
+    "campos"
+   ],
+   "text": {
+    "en": "Santa Justa is first named in a deed. It lay outside the walls, among fields and sand, by the old Roman road.",
+    "pt": "Santa Justa aparece pela primeira vez num documento. Ficava fora dos muros, entre campos e areais, junto à antiga via romana.",
+    "ru": "Санта-Жушту впервые называет грамота. Она стояла за стенами, среди полей и песков, у старой римской дороги."
+   }
+  },
+  {
+   "year": 1102,
+   "what": "moved",
+   "patron": "Bispo D. Maurício Burdino",
+   "sure": "document",
+   "src": [
+    "justa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "On 4 February bishop Maurício gave the church to abbot Hugh of Cluny, to settle here monks from La Charité on the Loire. Only three houses in the land that became Portugal belonged to Cluny.",
+    "pt": "A 4 de fevereiro o bispo D. Maurício deu a igreja ao abade Hugo de Cluny, para aqui viverem monges de La Charité-sur-Loire. Na terra que viria a ser Portugal só três casas eram de Cluny.",
+    "ru": "4 февраля епископ Маурисиу отдал церковь аббату Клюни Гуго, чтобы поселить здесь монахов из Ла-Шарите на Луаре. В будущей Португалии Клюни принадлежали лишь три обители."
+   }
+  },
+  {
+   "year": 1115,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "Gonçalo Folegatus died on 10 November. He left the church three farms and the third part of a mill, that he might be prayed for every year.",
+    "pt": "A 10 de novembro morreu Gonçalo Folegatus. Deixou à igreja três casais e a terça parte de um moinho, para que rezassem por ele todos os anos.",
+    "ru": "10 ноября умер Гонсалу Фолегатуш. Он оставил церкви три хутора и третью часть мельницы, чтобы за него молились каждый год."
+   }
+  },
+  {
+   "year": 1155,
+   "what": "rebuilt",
+   "patron": "Presbítero Rodrigo",
+   "sure": "document",
+   "src": [
+    "barroca",
+    "justa",
+    "campos"
+   ],
+   "text": {
+    "en": "By now the priest Rodrigo had built the church anew, of stone, with a cloister and houses joined round it. He died on 15 August. His epitaph in Latin verse says the work would never fall.",
+    "pt": "Por esta altura o presbítero Rodrigo tinha refeito a igreja em pedra, com claustro e casas pegadas em redor. Morreu a 15 de agosto. O seu epitáfio, em verso latino, diz que a obra não havia de cair.",
+    "ru": "К этому времени священник Родригу заново построил церковь из камня, с клуатром и домами вокруг. Умер он 15 августа. Эпитафия в латинских стихах говорит, что постройка не рухнет."
+   }
+  },
+  {
+   "year": 1166,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "Maria Mendes, wife of João Pais, was laid in a stone coffin 2.3 metres long. It is in the Machado de Castro museum, broken in several places and without its lid.",
+    "pt": "Maria Mendes, mulher de João Pais, foi posta num sarcófago de pedra com 2,30 m de comprido. Está no Museu Machado de Castro, partido em vários pontos e sem tampa.",
+    "ru": "Марию Мендеш, жену Жуана Паиша, положили в каменный саркофаг длиной 2,3 метра. Он хранится в музее Машаду де Каштру, в трещинах и без крышки."
+   }
+  },
+  {
+   "year": 1259,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "justa"
+   ],
+   "text": {
+    "en": "The church is missing from the lists of Cluny. The monks had gone; a prior and about ten clerics held it as a parish.",
+    "pt": "A igreja já não consta das listas de Cluny. Os monges tinham-se ido; ficou paróquia, com um prior e uns dez clérigos.",
+    "ru": "В списках Клюни церкви уже нет. Монахи ушли; остался приход с приором и примерно десятком клириков."
+   }
+  },
+  {
+   "year": 1500,
+   "about": true,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "campos"
+   ],
+   "text": {
+    "en": "The bishop's visitors kept ordering repairs, a level floor and glass for the grated window of the chancel. River sand was raising the ground year after year.",
+    "pt": "Os visitadores do bispo mandavam vez após vez reparar as naves, nivelar o chão e pôr vidro na fresta gradeada da capela-mor. As areias do rio iam alteando o terreno de ano para ano.",
+    "ru": "Епископские ревизоры раз за разом велели чинить нефы, ровнять пол и вставить стекло в зарешёченное окно алтаря. Речной песок год за годом поднимал землю вокруг."
+   }
+  },
+  {
+   "year": 1708,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "figueiredo",
+    "blog"
+   ],
+   "text": {
+    "en": "In a winter of floods the clergy left the church. On 17 February the Christ of the potters was carried in procession to São Tiago; it is told that it went by boat.",
+    "pt": "Num inverno de cheias o clero deixou a igreja. A 17 de fevereiro o Santo Cristo dos oleiros foi levado em procissão para São Tiago; conta-se que foi de barco.",
+    "ru": "В зиму наводнений духовенство оставило церковь. 17 февраля распятие гончаров перенесли крестным ходом в Сан-Тьягу; рассказывают, что плыли на лодке."
+   }
+  },
+  {
+   "year": 1710,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "campos"
+   ],
+   "text": {
+    "en": "The first stone of a new Santa Justa was laid on the hillside, out of reach of the river. The old church was broken up, and houses grew on what was left.",
+    "pt": "Lançou-se na encosta, a salvo do rio, a primeira pedra de uma nova Santa Justa. A velha foi sendo desfeita, e sobre o que ficou cresceram casas.",
+    "ru": "На склоне, куда река не доставала, заложили первый камень новой Санта-Жушты. Старую разбирали, а на том, что осталось, выросли дома."
+   }
+  },
+  {
+   "year": 2016,
+   "until": 2018,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "justa",
+    "campos"
+   ],
+   "text": {
+    "en": "Archaeologists dug here in 2016, and ground water got in their way. More trenches followed in 2017 and 2018, and a plan to restore the building was in preparation.",
+    "pt": "Os arqueólogos escavaram aqui em 2016, e a água do subsolo estorvou-os. Em 2017 e 2018 fizeram-se mais sondagens, e preparava-se um projeto para reabilitar o edifício.",
+    "ru": "В 2016 году здесь копали археологи, и им мешали грунтовые воды. В 2017 и 2018 годах заложили новые шурфы; готовили проект восстановления здания."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1102,
+   "to": 1250,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "justa"
+   ],
+   "who": {
+    "en": "The priory of La Charité-sur-Loire, of the order of Cluny",
+    "pt": "O priorado de La Charité-sur-Loire, da ordem de Cluny",
+    "ru": "Приорат Ла-Шарите-сюр-Луар ордена Клюни"
+   },
+   "how": {
+    "en": "Gift of bishop Maurício. When exactly the monks left is unknown.",
+    "pt": "Doação do bispo D. Maurício. Não se sabe quando saíram os monges.",
+    "ru": "Дар епископа Маурисиу. Когда ушли монахи, точно неизвестно."
+   }
+  },
+  {
+   "from": 1250,
+   "to": 1710,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "justa",
+    "campos"
+   ],
+   "who": {
+    "en": "The parish and its college of secular priests, under the bishop",
+    "pt": "A paróquia e a sua colegiada de clérigos seculares, sob o bispo",
+    "ru": "Приход и его коллегия белого духовенства, под властью епископа"
+   },
+   "how": {
+    "en": "In a deed of 1380 it is a college of secular clergy.",
+    "pt": "Num documento de 1380 já é colegiada secular.",
+    "ru": "В грамоте 1380 года это уже коллегия белого духовенства."
+   }
+  }
+ ],
+ "best": {
+  "from": 1300,
+  "to": 1400,
+  "sure": "document",
+  "src": [
+   "campos",
+   "justa"
+  ],
+  "text": {
+   "en": "In the 14th century a lively place lay round the church. Houses closed the yard on all sides, with the graves in the middle and the oven that baked the church's bread. The prior had his own house to the north, with a porch; from it one could hear what went on in the church. Townspeople founded altars to the Saviour, the Holy Ghost, Saint Marina and the Trinity. This was the potters' quarter, and it grew as people came in from the country.",
+   "pt": "No século XIV havia muita vida em volta da igreja. As casas fechavam o adro por todos os lados, com as sepulturas ao meio e o forno que cozia o pão da igreja. O prior tinha a sua casa a norte, com alpendre; de lá dava-se conta do que se passava no templo. Os paroquianos fundaram altares ao Salvador, ao Espírito Santo, a Santa Marinha e à Trindade. Era o bairro das olarias, e crescia com a gente que vinha do campo.",
+   "ru": "В XIV веке вокруг церкви кипела жизнь. Дома замыкали двор со всех сторон, посередине были могилы и печь, где пекли хлеб для церкви. К северу стоял дом приора с навесом; оттуда было слышно, что делается в храме. Прихожане основали алтари Спасителя, Святого Духа, святой Марины и Троицы. Это был квартал гончаров, и он рос: сюда переселялись люди из деревень."
+  }
+ },
+ "today": {
+  "year": 2018,
+  "sure": "scholar",
+  "src": [
+   "justa",
+   "campos"
+  ],
+  "text": {
+   "en": "On the square called Terreiro da Erva. Two vaults of the church, those of the chancel and of the chapel beside it, are caught in an old house; the ground outside has risen to where the vaults begin. One can look at the building from the square. Its restoration was planned in 2018; whether it has begun was not found.",
+   "pt": "No Terreiro da Erva. Duas abóbadas da igreja, a da capela-mor e a da capela ao lado, estão metidas numa casa velha; cá fora o chão subiu até onde elas começam. O edifício vê-se do largo. Em 2018 estava prevista a sua reabilitação; não se achou se já começou.",
+   "ru": "На площади Террейру-да-Эрва. Два свода церкви, над алтарём и над соседней капеллой, оказались внутри старого дома; земля снаружи поднялась до самого их начала. Здание видно с площади. В 2018 году его собирались восстановить; начались ли работы, выяснить не удалось."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "Rodrigo's verses promise that the cloister he founded would not fall. The cloister is gone; the stone with the promise has been moved more than once and is whole.",
+    "pt": "Os versos de Rodrigo prometem que o claustro que fundou não havia de ruir. O claustro desapareceu; a pedra com a promessa mudou de sítio mais de uma vez e está inteira.",
+    "ru": "Стихи Родригу обещают, что основанный им клуатр не рухнет. Клуатра нет, а камень с обещанием не раз переезжал и цел."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "campos"
+   ],
+   "text": {
+    "en": "At street level, among the old vaults, there was once a workshop with parts for motor cars. The high altar had stood some eight metres below.",
+    "pt": "Ao nível da rua, entre as velhas abóbadas, houve em tempos uma oficina de materiais para automóveis. O altar-mor ficara uns oito metros mais abaixo.",
+    "ru": "На уровне улицы, среди старых сводов, была одно время мастерская с автомобильными частями. Главный алтарь стоял метров на восемь ниже."
+   }
+  }
+ ],
+ "told": {
+  "en": "There is a church under this square. In 1102 a bishop gave it to monks from La Charité, in France, who came to live here on the sand, outside the walls. The priest Rodrigo built it anew in stone. He died in 1155, and his gravestone promises that the work will never fall. Nor did it fall. It sank. Flood after flood the Mondego brought sand, and every century the ground stood higher. Potters were christened here, and they were buried in the churchyard, near the oven that baked the church's bread. In February 1708 the river came in once more, and the priests gave up. They carried their Christ away, by boat, people say. A new church was built on the hill. The old one was cut down and houses were set upon it. Two of its vaults are still there, inside an old house. To stand on Rodrigo's floor you would have to dig eight metres.",
+  "pt": "Há uma igreja debaixo deste largo. Em 1102 um bispo deu-a a monges de La Charité, em França, que vieram viver aqui no areal, fora dos muros. O presbítero Rodrigo refê-la em pedra. Morreu em 1155, e a sua lápide promete que a obra nunca há de cair. E não caiu. Afundou-se. Cheia após cheia, o Mondego trazia areia, e a cada século o chão estava mais alto. Aqui se batizaram os oleiros, e no adro se enterravam, perto do forno que cozia o pão da igreja. Em fevereiro de 1708 o rio entrou mais uma vez, e os padres desistiram. Levaram o seu Cristo, de barco, diz-se. Fez-se uma igreja nova na encosta. A velha foi cortada e puseram-lhe casas em cima. Ainda lá estão duas abóbadas, dentro de uma casa velha. Para pisar o chão de Rodrigo era preciso cavar oito metros.",
+  "ru": "Под этой площадью есть церковь. В 1102 году епископ отдал её монахам из французского Ла-Шарите, и они поселились здесь, на песке за стенами. Священник Родригу построил её заново из камня. Он умер в 1155 году, и надгробие обещает, что постройка никогда не рухнет. Она и не рухнула. Она ушла в землю. С каждым паводком Мондегу приносил песок, и с каждым веком земля поднималась. Здесь крестили гончаров, и хоронили их тут же, во дворе, рядом с печью, где пекли хлеб для церкви. В феврале 1708 года река вошла снова, и священники сдались. Они увезли своё распятие, говорят, на лодке. На склоне построили новую церковь. Старую срезали, а сверху поставили дома. Два её свода и сейчас целы внутри старого дома. Чтобы встать на пол Родригу, пришлось бы копать восемь метров."
+ },
+ "looks": [
+  {
+   "from": 1155,
+   "to": 1710,
+   "sure": "scholar",
+   "src": [
+    "campos",
+    "justa"
+   ],
+   "text": "Romanesque church of coursed stone and rubble with more than one aisle; vaulted square chancel and a vaulted chapel on its south side, the aisles probably under a timber roof (as in São Tiago); a main door to the west, a side door, and a door of Saint Marina. A cloister with houses round it, the prior's house with a porch to the north. Churchyard ringed by low houses, with graves and an oven. The ground was some 8 m below today's at first and rose steadily with river sand."
+  },
+  {
+   "from": 1710,
+   "sure": "document",
+   "src": [
+    "picture",
+    "campos"
+   ],
+   "text": "Remains built into a house of two and three storeys on the east side of the square: a low arch at street level, heavy sloping buttress walls, plaster in cream and grey, tiled roofs at odd angles. Painted so in 1932."
+  }
+ ],
+ "pictures": [
+  "portugal/1932-terreiro-da-erva-with-the-building-over-the-church-of-santa-portugal-233.jpg",
+  "portugal/c1930-1975-jose-joaquim-flood-terreiro-da-erva-portugal-859.jpg"
+ ],
+ "open": [
+    "Whose the plot and the houses on it were after 1710. The books say only that the church was turned to common use.",
+    "The day in 1708: the stone in the new church has the bishop's procession of prayer with the image on 17 February; SIPA and N. C. Borges have the image carried to São Tiago in that flood, Borges by boat.",
+  "Who owns the building with the vaults now, and what came of the restoration planned in 2018. The council's report on digs at Rua Direita 134-138 and Adro de Santa Justa 22 (cm-coimbra.pt) refused our reader; it may be about this very house.",
+  "When the monks left: Figueiredo has them expelled by Afonso Henriques; the studies find monks here in 1155 and the lists of Cluny silent only in 1254-1259.",
+  "That the church then belonged to the canons of Santa Cruz (Figueiredo, after an old chronicle) is denied by Avelino de Jesus da Costa.",
+  "SIPA says it became a college of priests in 1567; the deeds show priors from 1175, portioners from 1226 and a college in 1380.",
+  "The date of death of Maria Mendes: 1165 in Figueiredo, 13 June 1166 in Barroca.",
+  "M. A. Campos's thesis on the parish (2012, estudogeral.uc.pt/handle/10316/21840) is open to readers but the site stops automated visits; it was read only through her later articles."
+ ],
+ "sources": [
+  {
+   "id": "justa",
+   "author": "Maria Leonor Botelho e Joana Lencart",
+   "title": "Coimbra (Santa Cruz): Igreja de Santa Justa (vestígios), Enciclopédia do Românico em Portugal",
+   "year": 2023,
+   "page": "772-774",
+   "url": "https://hdl.handle.net/10216/156428",
+   "read": "whole",
+   "file": "library/botelho-lencart-2023-santa-justa/botelho-2023-coimbra-santa-cruz-igreja-de-santa-justa-vestigios-enciclopedia-botelho-lencart-2023-santa-justa.pdf"
+  },
+  {
+   "id": "campos",
+   "author": "Maria Amélia Álvaro de Campos, Maria Leonor Botelho",
+   "title": "Criar e recriar o desaparecido: o sítio e a igreja românica de Santa Justa de Coimbra na cidade de hoje",
+   "year": 2017,
+   "page": "284-294",
+   "url": "https://hdl.handle.net/10216/103461",
+   "read": "whole",
+   "file": "library/campos-botelho-2017/campos-2017-criar-e-recriar-o-desaparecido-o-sitio-e-a-igreja-romanica-campos-botelho-2017.pdf"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1",
+   "year": 2000,
+   "page": "179, 261-265, 317-319",
+   "url": "https://repositorio-aberto.up.pt/",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "343-345",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Igreja de Santa Justa / Capela do Santo Cristo dos Oleiros (IPA.00001022)",
+   "url": "http://web.archive.org/web/20250125071828id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1022",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20250125071828id-http-www-monumentos-gov-pt-site-a-5ee23e/original.html"
+  },
+  {
+   "id": "blog",
+   "author": "A' Cerca de Coimbra (blogue)",
+   "title": "Igreja de Santa Justa (texto de N. C. Borges)",
+   "year": 2019,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171524/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-santa-justa-151947",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-santa-justa-151947.html"
+  },
+  {
+   "id": "picture",
+   "author": "Álvaro Eliseu",
+   "title": "Terreiro da Erva (pintura)",
+   "year": 1932,
+   "read": "whole",
+   "page": "1932-terreiro-da-erva-with-the-building-over-the-church-of-santa-portugal-233.jpg",
+   "file": "images/portugal/catalogue.json"
+  }
+ ]
+}

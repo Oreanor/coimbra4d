@@ -1,0 +1,487 @@
+{
+ "id": "paco-episcopal",
+ "kind": "palace",
+ "name": {
+  "en": "Bishops' Palace, Machado de Castro Museum",
+  "pt": "Paço Episcopal, Museu Nacional de Machado de Castro",
+  "ru": "Епископский дворец, музей Машаду де Каштру"
+ },
+ "also": [
+  "Paço do Bispo",
+  "Paços Episcopais"
+ ],
+ "at": [
+  -8.425494,
+  40.208792
+ ],
+ "atSure": "sure",
+ "of": [
+  "bishops-palace-old",
+  "bishops-palace",
+  "bishops-loggia",
+  "bishops-palace-north",
+  "bishops-palace-north-1913",
+  "museum-wing",
+  "bishops-palace-1592",
+  "bishops-palace-1945",
+  "bishops-yard",
+  "bishops-gate",
+  "bishops-gate-freed",
+  "bishops-palace-street",
+  "arco-do-bispo"
+ ],
+ "stands": "altered",
+ "from": 1120,
+ "short": {
+  "en": "For almost eight centuries the bishops of Coimbra lived here, on top of the Roman forum. Bishop Afonso de Castelo Branco gave the palace its gate and its two-storeyed gallery over the town. The republic took it in 1912 and made it a museum.",
+  "pt": "Durante quase oito séculos os bispos de Coimbra viveram aqui, em cima do fórum romano. O bispo D. Afonso de Castelo Branco deu ao paço o portal e a galeria de dois andares sobre a cidade. A República tomou-o em 1912 e fez dele museu.",
+  "ru": "Почти восемь веков епископы Коимбры жили здесь, прямо на римском форуме. Епископ Афонсу де Каштелу Бранку дал дворцу ворота и двухъярусную галерею над городом. В 1912 году республика забрала дворец и устроила в нём музей."
+ },
+ "life": [
+  {
+   "year": 1087,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "A will of this year, Count Sesnando's, speaks of a church of São João going up on the old forum. Some scholars think that the bishop already lived beside it in the last years of the century. No paper says so; one stone doorway in the north wing may be of that time.",
+    "pt": "O testamento do conde D. Sesnando, deste ano, fala de uma igreja de São João em construção sobre o velho fórum. Há quem pense que o bispo já vivia ao lado nos últimos anos do século. Nenhum papel o diz; uma porta de pedra na ala norte pode ser desse tempo.",
+    "ru": "В завещании графа Сеснанду этого года сказано, что на старом форуме строят церковь Сан-Жуан. Некоторые учёные думают, что епископ уже в конце века жил рядом с ней. Бумаги об этом молчат; к тому времени может относиться одна каменная дверь в северном крыле."
+   }
+  },
+  {
+   "year": 1120,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "sipa"
+   ],
+   "text": {
+    "en": "After the Almoravids had ravaged the country in 1117, Bishop Gonçalo lived in houses by São João, and the bishops after him stayed. A wall with a double gate of horseshoe arches closed the place in. The gate is still to be seen outside the museum; it is dated to about 1128 or to the second half of the century.",
+    "pt": "Depois da razia almorávida de 1117, o bispo D. Gonçalo viveu em casas junto a São João, e os bispos seguintes ficaram. Fechava o sítio um muro com uma porta dupla de arcos em ferradura. A porta ainda se vê no exterior do museu; datam-na de cerca de 1128 ou da segunda metade do século.",
+    "ru": "После набега Альморавидов 1117 года епископ Гонсалу жил в домах возле Сан-Жуана, и следующие епископы здесь остались. Место обнесли стеной с двойными воротами в виде подковы. Ворота и сейчас видны снаружи музея; их относят примерно к 1128 году или ко второй половине века."
+   }
+  },
+  {
+   "year": 1164,
+   "what": "added",
+   "patron": "Bishop Miguel Salomão",
+   "sure": "scholar",
+   "src": [
+    "fig",
+    "silva"
+   ],
+   "text": {
+    "en": "In December Bishop Miguel Salomão bought houses on this ground from Pero Pais, his wife Godinha and their children. Bishop João Anaia before him had bought plots too. So the bishops got the hilltop piece by piece.",
+    "pt": "Em dezembro o bispo D. Miguel Salomão comprou neste sítio casas a Pero Pais, à mulher, Godinha, e aos filhos. Já o bispo D. João Anaia comprara terrenos. Foi assim, aos bocados, que os bispos ficaram com o alto.",
+    "ru": "В декабре епископ Мигел Саломан купил на этом месте дома у Перу Паиша, его жены Годиньи и их детей. Участки покупал и его предшественник Жуан Анайя. Так, кусок за куском, епископы собрали вершину холма."
+   }
+  },
+  {
+   "year": 1416,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Bishop Gil Alma had died the year before, and the palace was listed for the chapter: a house with a chapel and an orchard on the north side; on the south, stables with a granary above, a straw store and a mill with two stones. All of it was close to ruin.",
+    "pt": "O bispo D. Gil Alma morrera no ano anterior, e o paço foi descrito para o cabido: do lado norte, a casa com capela e pomar; do lado sul, cavalariças com celeiro por cima, um palheiro e uma atafona com duas mós. Estava tudo quase em ruína.",
+    "ru": "Годом раньше умер епископ Жил Алма, и дворец описали для капитула: с севера дом с капеллой и плодовым садом, с юга конюшни с житницей наверху, сеновал и мельница с двумя жерновами. Всё это почти развалилось."
+   }
+  },
+  {
+   "year": 1500,
+   "about": true,
+   "what": "rebuilt",
+   "patron": "Bishop Jorge de Almeida",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Jorge de Almeida, bishop for sixty years, made it a fine house: ceilings of coloured wood in the Moorish manner, tiles of Seville type, carved windows and doors. Two of the doors came to light in the walls some years ago.",
+    "pt": "D. Jorge de Almeida, bispo durante sessenta anos, fez dele uma casa rica: tetos mudéjares, azulejos hispano-árabes, janelas e portas lavradas. Duas dessas portas reapareceram há anos nas paredes.",
+    "ru": "Жорже де Алмейда, епископ в течение шестидесяти лет, сделал из него богатый дом: деревянные потолки в мавританском духе, испано-мавританские изразцы, резные окна и двери. Две такие двери недавно нашлись в стенах."
+   }
+  },
+  {
+   "year": 1592,
+   "what": "rebuilt",
+   "patron": "Bishop Afonso de Castelo Branco",
+   "master": "gallery attributed to Filippo Terzi",
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "fig"
+   ],
+   "text": {
+    "en": "The date on the main gate. Afonso de Castelo Branco, bishop since 1585, built a south wing with stables below and joined it to the north one by a gallery of two rows of columns, open to the west. On the gate he set the arms of his forerunner Almeida beside his own.",
+    "pt": "É a data do portal. D. Afonso de Castelo Branco, bispo desde 1585, fez a ala sul, com cavalariças em baixo, e uniu-a à do norte por uma galeria de duas ordens de colunas, aberta ao poente. No portal pôs as armas do antecessor Almeida ao lado das suas.",
+    "ru": "Эта дата стоит на воротах. Афонсу де Каштелу Бранку, епископ с 1585 года, построил южное крыло с конюшнями внизу и соединил его с северным галереей в два ряда колонн, открытой на запад. На воротах рядом со своим гербом он поместил герб предшественника, Алмейды."
+   }
+  },
+  {
+   "year": 1672,
+   "until": 1683,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The fountain in the court was made in these years; the church of São João next door was built anew from 1684.",
+    "pt": "Nestes anos fez-se o chafariz do pátio; a igreja de São João, ao lado, foi refeita a partir de 1684.",
+    "ru": "В эти годы сделали фонтан во дворе; соседнюю церковь Сан-Жуан с 1684 года построили заново."
+   }
+  },
+  {
+   "year": 1800,
+   "about": true,
+   "what": "added",
+   "patron": "Bishop Francisco de Lemos",
+   "sure": "scholar",
+   "src": [
+    "ros"
+   ],
+   "text": {
+    "en": "Bishop Francisco de Lemos had a covered bridge thrown over the street, so that he could walk from his palace to the new cathedral. The Bishop's Arch was pulled down from the end of April 1948, when the street was widened.",
+    "pt": "O bispo D. Francisco de Lemos mandou fazer um passadiço sobre a rua, para ir do paço à Sé Nova. O Arco do Bispo foi demolido a partir de fins de abril de 1948, quando se alargou a rua.",
+    "ru": "Епископ Франсишку де Лемуш велел перекинуть через улицу крытый мост, чтобы ходить из дворца в новый собор. Арку епископа начали сносить в конце апреля 1948 года, когда расширяли улицу."
+   }
+  },
+  {
+   "year": 1895,
+   "until": 1896,
+   "what": "rebuilt",
+   "patron": "Bishop Manuel Correia de Bastos Pina",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Bishop Bastos Pina had the palace done up, and the north wing was dressed in a new Manueline style. Under the floors workmen came upon the Roman galleries. The director of public works, Franco Frazão, let nobody study them and had them filled in again. The newspapers were furious.",
+    "pt": "O bispo D. Manuel Bastos Pina fez grandes obras, e a ala norte ficou de feição neomanuelina. Debaixo do chão, os operários deram com as galerias romanas. O diretor das Obras Públicas, Franco Frazão, não deixou estudá-las e mandou-as entulhar outra vez. Os jornais protestaram com fúria.",
+    "ru": "Епископ Баштуш Пина затеял большой ремонт, северное крыло отделали в неомануэлинском духе. Под полами рабочие наткнулись на римские галереи. Начальник общественных работ Франку Фразан не дал их изучить и велел снова засыпать. Газеты негодовали."
+   }
+  },
+  {
+   "year": 1912,
+   "what": "seized",
+   "sure": "document",
+   "src": [
+    "pacheco",
+    "ros"
+   ],
+   "text": {
+    "en": "A decree of 26 May 1911 had founded the museum but gave it no house. António Augusto Gonçalves, its head, wanted this one. The palace was occupied on 10 February 1912, and the old bishop, away from the town, came back to live in the seminary. The museum opened on 11 October 1913.",
+    "pt": "Um decreto de 26 de maio de 1911 criara o museu, mas sem lhe dar casa. O diretor, António Augusto Gonçalves, queria esta. O paço foi ocupado a 10 de fevereiro de 1912, e o velho bispo, que estava fora, voltou para viver no Seminário. O museu abriu a 11 de outubro de 1913.",
+    "ru": "Декрет от 26 мая 1911 года основал музей, но дома ему не дал. Его глава Антониу Аугушту Гонсалвеш хотел именно этот. 10 февраля 1912 года дворец заняли, и старый епископ, бывший в отъезде, вернулся уже в семинарию. Музей открылся 11 октября 1913 года."
+   },
+   "until": 1913
+  },
+  {
+   "year": 1930,
+   "until": 1971,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "sipa"
+   ],
+   "text": {
+    "en": "The new head of the museum, Vergílio Correia, went down into the Roman galleries and began to clear them. The earth in them had been thrown there while the palace stood above, up to 1592. The work went on by turns to the 1960s, and the upper floor was opened to visitors in 1971.",
+    "pt": "O novo diretor do museu, Vergílio Correia, desceu às galerias romanas e começou a desentulhá-las. A terra fora para lá deitada quando já havia paço por cima, até 1592. O trabalho durou, com pausas, até aos anos 60, e o piso de cima abriu ao público em 1971.",
+    "ru": "Новый глава музея Вержилиу Коррейя спустился в римские галереи и начал их расчищать. Землю туда сбрасывали, когда наверху уже стоял дворец, вплоть до 1592 года. Работы шли с перерывами до 1960-х, а в 1971 году верхний ярус открыли для посетителей."
+   }
+  },
+  {
+   "year": 1955,
+   "until": 1958,
+   "what": "added",
+   "master": "Amoroso Lopes",
+   "sure": "scholar",
+   "src": [
+    "ros",
+    "sipa"
+   ],
+   "text": {
+    "en": "The museum grew. On the ground freed by the arch Amoroso Lopes planned a new wing with a lecture hall, and the main entrance got the doorway of the vanished convent of Santa Ana. The new square before the cathedral was raised, and the palace has looked lower ever since.",
+    "pt": "O museu cresceu. No terreno livre do arco, Amoroso Lopes projetou um corpo novo com sala de conferências, e a entrada principal recebeu a porta do antigo Convento de Sant'Ana. O largo novo diante da Sé Nova subiu, e desde então o paço parece mais baixo.",
+    "ru": "Музей вырос. На месте арки по проекту Амороу Лопеша построили новый корпус с лекционным залом, а на главный вход перенесли портал бывшего монастыря Санта-Ана. Новую площадь перед собором подняли, и с тех пор дворец кажется ниже."
+   }
+  },
+  {
+   "year": 2006,
+   "until": 2012,
+   "what": "added",
+   "master": "Gonçalo Byrne",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The museum had closed at the end of 2003. Gonçalo Byrne's design brought new wings beside the old court and mended the gallery and the Roman vaults. It opened again in 2012.",
+    "pt": "O museu fechara no fim de 2003. O projeto de Gonçalo Byrne trouxe corpos novos ao lado do velho pátio e o restauro da galeria e das abóbadas romanas. Reabriu em 2012.",
+    "ru": "Музей закрылся в конце 2003 года. По проекту Гонсалу Бирна рядом со старым двором поставили новые корпуса, починили галерею и римские своды. В 2012 году он открылся снова."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1120,
+   "to": 1164,
+   "about": true,
+   "who": {
+    "en": "The bishop, and townspeople such as Pero Pais and Godinha",
+    "pt": "O bispo e moradores como Pero Pais e Godinha",
+    "ru": "Епископ и горожане, такие как Перу Паиш и Годинья"
+   },
+   "how": {
+    "en": "The bishops lived by the church and bought the neighbours out",
+    "pt": "Os bispos viviam junto à igreja e foram comprando as casas dos vizinhos",
+    "ru": "Епископы жили у церкви и выкупали дома соседей"
+   },
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "fig"
+   ]
+  },
+  {
+   "from": 1164,
+   "to": 1912,
+   "who": {
+    "en": "The bishops of Coimbra, from the 1470s also counts of Arganil",
+    "pt": "Os bispos de Coimbra, desde os anos de 1470 também condes de Arganil",
+    "ru": "Епископы Коимбры, с 1470-х годов также графы Арганила"
+   },
+   "how": {
+    "en": "As the seat of their office",
+    "pt": "Como residência do cargo",
+    "ru": "Как резиденция по должности"
+   },
+   "sure": "scholar",
+   "src": [
+    "fig",
+    "silva",
+    "guia"
+   ]
+  },
+  {
+   "from": 1912,
+   "who": {
+    "en": "The Portuguese state",
+    "pt": "Estado português",
+    "ru": "Португальское государство"
+   },
+   "how": {
+    "en": "Taken over in February 1912, after the law that parted church and state",
+    "pt": "Tomado em fevereiro de 1912, depois da Lei da Separação",
+    "ru": "Занят в феврале 1912 года, после закона об отделении церкви"
+   },
+   "sure": "scholar",
+   "src": [
+    "pacheco"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1585,
+  "to": 1615,
+  "sure": "scholar",
+  "src": [
+   "fig",
+   "silva"
+  ],
+  "text": {
+   "en": "Castelo Branco is said to have spent over eighty thousand cruzados on it. It was known for its woven hangings. His was the first coach seen in Coimbra, it seems, but he went to the cathedral on foot, with a staff in his hand. On Palm Sundays the council had his good works read out at the cathedral door.",
+   "pt": "Diz-se que Castelo Branco gastou nele mais de oitenta mil cruzados. Eram famosas as suas tapeçarias. O coche dele foi, ao que parece, o primeiro que se viu em Coimbra, mas à Sé ia a pé, de cajado na mão. No Domingo de Ramos a Câmara mandava apregoar à porta da Sé o bem que ele fizera.",
+   "ru": "Говорят, Каштелу Бранку потратил на дворец больше восьмидесяти тысяч крузаду. Дворец славился ткаными коврами на стенах. Карета епископа была, видимо, первой, какую увидели в Коимбре, но в собор он ходил пешком, с посохом в руке. В Вербное воскресенье город велел оглашать у дверей собора, что доброго он сделал."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "sipa"
+  ],
+  "text": {
+   "en": "The national museum of Machado de Castro: sculpture above all, and under it the two floors of Roman vaults that carried the forum. Open to visitors; from the gallery one looks over the old cathedral to the river.",
+   "pt": "Museu Nacional de Machado de Castro: sobretudo escultura e, por baixo, os dois pisos de abóbadas romanas que sustentavam o fórum. Visita-se; da galeria vê-se a Sé Velha e o rio.",
+   "ru": "Национальный музей Машаду де Каштру: прежде всего скульптура, а под ней два этажа римских сводов, державших форум. Открыт для посетителей; с галереи виден старый собор и река."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "fig"
+   ],
+   "text": {
+    "en": "At a sitting of the council a member teased Castelo Branco: your coach has broken up all our pavements. The bishop saw what was wanted, and gave the town fifty thousand réis a year to mend them.",
+    "pt": "Numa sessão da Câmara, um vereador meteu-se com Castelo Branco: o seu coche tem-nos desfeito as calçadas. O bispo percebeu o que se queria e deu à cidade cinquenta mil réis por ano para as consertar.",
+    "ru": "На заседании городского совета один из советников поддел Каштелу Бранку: ваша карета разбила нам все мостовые. Епископ понял, к чему тот клонит, и назначил городу пятьдесят тысяч рейсов в год на починку."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "fig"
+   ],
+   "text": {
+    "en": "In 1809 the English general Beresford stayed at the palace. For three days running Bishop Francisco de Lemos came out dressed in a new way each time. He had the right, the guest was told: he was count of Arganil, lord of Coja and governor of Avô.",
+    "pt": "Em 1809 o general inglês Beresford hospedou-se no paço. Três dias seguidos o bispo D. Francisco de Lemos apareceu vestido de maneira diferente. Tinha esse direito, explicaram ao hóspede: era conde de Arganil, senhor de Coja e alcaide-mor de Avô.",
+    "ru": "В 1809 году во дворце гостил английский генерал Бересфорд. Три дня подряд епископ Франсишку де Лемуш выходил каждый раз в новом наряде. Гостю объяснили, что он имеет право: он граф Арганила, сеньор Кожи и комендант Аво."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "pacheco"
+   ],
+   "text": {
+    "en": "How the last bishop lost his house was told in 1949 by a man who had been near. The poet Eugénio de Castro, married to the bishop's niece, stood at a window and saw the republicans coming. He hurried the bishop out by the gate under the arch, then met the visitors on the stairs: the bishop was away in the country.",
+    "pt": "Como o último bispo perdeu a casa contou-o em 1949 um homem que andara por perto. O poeta Eugénio de Castro, casado com uma sobrinha do bispo, estava à janela e viu chegar os republicanos. Fez sair o bispo à pressa pelo portão do arco e depois recebeu as visitas na escada: o bispo estava fora, em Carregosa.",
+    "ru": "Как последний епископ лишился дома, рассказал в 1949 году человек, бывший поблизости. Поэт Эужениу де Каштру, женатый на племяннице епископа, стоял у окна и увидел, что идут республиканцы. Он поспешно вывел епископа через ворота под аркой, а гостей встретил на лестнице: епископ, мол, в деревне."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "pacheco"
+   ],
+   "text": {
+    "en": "The museum had too little money to open. So its head sold the bishop's furniture by auction, in the palace itself, from noon on 20 April 1913 and on the Sundays after. Ten years later the same man wrote bitterly of how cheaply the treasures of the convents had been auctioned off.",
+    "pt": "O museu não tinha dinheiro para abrir. O diretor vendeu então em leilão o recheio do bispo, no próprio paço, a partir do meio-dia de 20 de abril de 1913 e nos domingos seguintes. Dez anos depois, o mesmo homem escrevia com amargura sobre o preço vil a que se leiloara a arte dos conventos.",
+    "ru": "Музею не хватало денег на открытие. Тогда его глава распродал с торгов обстановку епископа прямо во дворце, начав в полдень 20 апреля 1913 года и продолжая по воскресеньям. Через десять лет он же с горечью писал, как дёшево ушли с молотка сокровища монастырей."
+   }
+  }
+ ],
+ "told": {
+  "en": "The Romans levelled the top of the hill with two floors of vaults and put the forum of the town on them. A thousand years later the bishops moved in upstairs. They began with some houses beside the church of São João, bought the neighbours out one after another, and closed the place with a wall. By 1416 the palace was falling down. Jorge de Almeida made it rich again. But the man whose palace we see is Afonso de Castelo Branco. On his gate stands the year 1592. He built a new wing with stables below and drew a long gallery with two rows of columns along the edge of the hill, so that one could walk in the shade and look down at the river. He was the first in Coimbra to keep a coach, and still went to church on foot. In 1895 workmen broke through into the Roman galleries, but an official had them filled in again. The last bishop lost the house in 1912, and the next year it opened as a museum. Only then was the earth below cleared away, over thirty years. You can go down into them, and then come up and stand in the bishop's gallery.",
+  "pt": "Os romanos aplanaram o alto da colina com dois pisos de abóbadas e puseram em cima o fórum da cidade. Mil anos depois, os bispos instalaram-se no andar de cima. Começaram por umas casas ao lado da igreja de São João, foram comprando as dos vizinhos e fecharam tudo com um muro. Em 1416 o paço estava a cair. D. Jorge de Almeida tornou-o rico outra vez. Mas o paço que vemos é o de D. Afonso de Castelo Branco. No portal está o ano de 1592. Fez uma ala nova, com cavalariças em baixo, e lançou à beira da colina uma longa galeria com duas ordens de colunas, para se passear à sombra a olhar para o rio. Foi o primeiro em Coimbra a ter coche, e mesmo assim ia à missa a pé. Em 1895 os operários deram com as galerias romanas, mas um funcionário mandou-as entulhar outra vez. O último bispo perdeu a casa em 1912, e no ano seguinte ela abriu como museu. Só depois se tirou a terra de baixo, ao longo de trinta anos. Pode descer-se até lá, e depois subir à galeria do bispo.",
+  "ru": "Римляне выровняли вершину холма двумя этажами сводов и поставили на них городской форум. Через тысячу лет наверх въехали епископы. Начали они с нескольких домов у церкви Сан-Жуан, один за другим выкупили дома соседей и обнесли всё стеной. К 1416 году дворец разваливался. Жорже де Алмейда снова сделал его богатым. Но дворец, который мы видим, принадлежит Афонсу де Каштелу Бранку. На его воротах стоит 1592 год. Он построил новое крыло с конюшнями внизу, а по краю холма протянул длинную галерею в два ряда колонн, чтобы гулять в тени и смотреть на реку. Он первым в Коимбре завёл карету, а в церковь всё равно ходил пешком. В 1895 году рабочие пробились в римские галереи, но чиновник велел снова их засыпать. Последний епископ лишился дома в 1912 году, а через год здесь открылся музей. Только потом, за тридцать лет, землю снизу вынесли. Туда можно спуститься, а потом подняться и постоять в галерее епископа."
+ },
+ "looks": [
+  {
+   "from": 1120,
+   "to": 1590,
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "sipa"
+   ],
+   "text": "Loose group round a yard on the Roman platform: the bishop's house and chapel along the north side, church of São João with a small cloister on the east, private houses then outbuildings and an orchard on the south, a wall with a double horseshoe-arched gate at the south-east. After 1500 coloured wooden ceilings, relief tiles and Manueline windows in the north wing."
+  },
+  {
+   "from": 1592,
+   "to": 1945,
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "sipa"
+   ],
+   "text": "Wings round a paved court entered by a gate dated 1592, with the arms of Almeida and Castelo Branco; north and south wings of two floors, joined on the west by a loggia of two superposed orders of columns standing on a rough buttress wall above the slope. Fountain of 1672-83 in the court. White plaster, limestone frames, tile roofs. From 1895-96 the windows of the north wing are in a new Manueline style. North of São João the palace reaches some 5 m past the church to the street, a higher end of two rows of windows. From there, from about 1800 to 1948, a covered bridge on one arch leads over the street to the new cathedral: some 6 m between the piers, 5 m to the crown, one floor with a window, a tiled roof (photographs of the 1930s). Until 1684 the west front of the old São João closed the court on the east; the eastern range with the stair came after."
+  },
+  {
+   "from": 1945,
+   "to": 2006,
+   "sure": "scholar",
+   "src": [
+    "ros",
+    "sipa"
+   ],
+   "text": "The same wings and gallery as a museum. The south front to the street was made over in 1945: five shallow arches with a window in each, above them seven doors on one long balcony that turns the corner; before it stands the old gate of two horseshoe arches, freed in the 1930s. The arch over the street is gone (1948), a plain new wing with the doorway of the convent of Santa Ana stands between the church of São João and Rua de São Salvador, and the street and square on the east lie higher than before."
+  },
+  {
+   "from": 2012,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "The same court restored, with pale new blocks by Gonçalo Byrne on the south and west slope below it, and the Roman cryptoporticus open underneath."
+  }
+ ],
+ "pictures": [
+  "coimbra/c1880-1930-bishops-palace-courtyard-coimbra-52.jpg",
+  "books/c1886-1895-haupt-bishops-palace-loggia-books-145.jpg",
+  "portugal/1905-paz-dos-reis-bishops-palace-and-se-nova-from-the-tower-portugal-376.jpg",
+  "alta/c1930-1945-sao-joao-church-and-arco-do-bispo-alta-153.jpg",
+  "makers/c1930-1960-conway-postcard-machado-de-castro-loggia-makers-375.jpg"
+ ],
+ "open": [
+  "When the bishops first lived here. Alarcão (2008) and Costeira da Silva think of the end of the 11th century, António de Vasconcelos of the years after 1117, Borges de Figueiredo of the purchase of 1164.",
+  "Filippo Terzi's hand in the gallery is an attribution; no contract is known.",
+  "Borges de Figueiredo tells the stories of the coach and of Beresford without naming his source; the second we mark as a legend.",
+  "The palace's use in the French invasions of 1810 was not found in what we read.",
+  "Not read: Milton Pacheco, Por detrás de um Museu (2009, on paper), his study of the inventory of 13 February 1416 (https://run.unl.pt/entities/publication/3cdee78c-682d-42a1-a324-2ae899e8e9e4/full refuses automated visits), the thesis on turning the palace into a museum (Estudo Geral 10316/86939, not given to us) and Duarte Freitas's thesis on the museum (2014).",
+  "The gate with horseshoe arches: the state's sheet thinks it was building in 1128, Costeira da Silva puts it in the second half of the 12th century.",
+  "The tale of the poet and the bishop was taken down in 1949 at second hand; Gonçalves himself wrote that the bishop left of his own will."
+ ],
+ "sources": [
+  {
+   "id": "silva",
+   "author": "Ricardo Costeira da Silva",
+   "title": "O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, do fórum augustano ao paço episcopal de Afonso de Castelo Branco (doctoral thesis, Universidade de Coimbra), vol. 1",
+   "year": 2015,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/29447",
+   "read": "pages",
+   "file": "library/found/txt/silva1.txt",
+   "page": "printed pp. 15-16, 39-40, 65, 175, 324-329 (PDF 20-21, 44-45, 70, 180, 329-334)"
+  },
+  {
+   "id": "fig",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt",
+   "page": "pp. 159-161"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00005683, archived copy",
+   "url": "http://web.archive.org/web/20250917175453id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5683",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-186207/original.html"
+  },
+  {
+   "id": "ros",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf",
+   "page": "pp. 122-126"
+  },
+  {
+   "id": "pacheco",
+   "author": "Milton Pedro Dias Pacheco",
+   "title": "Os Templos das Musas: política cultural e cultura museológica na Coimbra republicana (1911-1926), in Biblos, n. s. IX",
+   "year": 2011,
+   "page": "pp. 311-322 (PDF 8-19)",
+   "url": "https://dl.uc.pt/bitstream/10316.2/32462/1/biblosix_artigo12.pdf",
+   "read": "pages",
+   "file": "library/pacheco-2011/pacheco-2011-templos-das-musas-politica-cultural-e-cultura-museologica.pdf"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia Histórico do Viajante em Coimbra e Arredores",
+   "year": 1867,
+   "page": "on the bishops (João Galvão, first count of Arganil)",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/castro-1867/original.txt"
+  }
+ ]
+}

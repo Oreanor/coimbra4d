@@ -1,0 +1,256 @@
+{
+ "id": "solar-da-bencanta",
+ "kind": "manor",
+ "name": {
+  "en": "Quinta dos Plátanos, the manor of Bencanta",
+  "pt": "Quinta dos Plátanos, solar da Bencanta",
+  "ru": "Кинта-душ-Платануш, усадьба Бенканты"
+ },
+ "also": [
+  "Solar da Bencanta",
+  "Quinta de Montesão",
+  "Fundação Bissaya Barreto"
+ ],
+ "at": [
+  -8.46136,
+  40.21367
+ ],
+ "atSure": "about",
+ "stands": "altered",
+ "from": 1770,
+ "short": {
+  "en": "A country house with a noble front of the late eighteenth century, on the old Quinta de Montesão west of the city. Today it is the seat of the foundation of the doctor Bissaya Barreto, who made the Portugal dos Pequenitos.",
+  "pt": "Casa de campo com fachada nobre do fim do século XVIII, na antiga Quinta de Montesão, a oeste da cidade. Hoje é sede da fundação do médico Bissaya Barreto, que fez o Portugal dos Pequenitos.",
+  "ru": "Загородный дом с парадным фасадом конца восемнадцатого века, на земле старой Кинты-де-Монтезан к западу от города. Сегодня здесь правление фонда врача Бисайи Баррету, создателя парка «Португал-душ-Пекенитуш»."
+ },
+ "life": [
+  {
+   "year": 1743,
+   "until": 1746,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "mitra"
+   ],
+   "text": {
+    "en": "A survey of the bishop's lands lists a farm of Bencanta. Its holders owed one sixth of the crop, and a fee when the land was sold. Whether it is this farm is not known.",
+    "pt": "Um reconhecimento das terras da Mitra aponta uma quinta de Bencanta. Quem a tinha pagava um sexto da colheita e laudémio nas vendas. Não se sabe se é esta.",
+    "ru": "В описи епископских земель названа кинта Бенканта. Её держатели отдавали шестую часть урожая и платили при продаже земли. Эта ли усадьба, неизвестно."
+   }
+  },
+  {
+   "year": 1762,
+   "until": 1815,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "ayres"
+   ],
+   "text": {
+    "en": "From this year to 1815 the town's books name people at Montesão who held land from the university or from Santa Cruz, and shared the privileges of those houses.",
+    "pt": "Desde este ano até 1815 os livros da Câmara nomeiam gente de Montesão que tinha terras da Universidade ou de Santa Cruz, e que gozava dos privilégios dessas casas.",
+    "ru": "С этого года по 1815-й городские книги называют жителей Монтезана, которые держали землю от университета или от Санта-Круш и пользовались их льготами."
+   }
+  },
+  {
+   "year": 1770,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "carvalho"
+   ],
+   "text": {
+    "en": "The house got its noble front in the last third of the century, and a gate under a broken pediment. The builder and the family are not known to us.",
+    "pt": "A casa recebeu a fachada nobre no último terço do século, e um portão de frontão interrompido. Não sabemos quem a fez nem de que família era.",
+    "ru": "В последней трети века дом получил парадный фасад и ворота под разорванным фронтоном. Кто строил и чья это была семья, мы не знаем."
+   }
+  },
+  {
+   "year": 1958,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "fundacao",
+    "patrimonio"
+   ],
+   "text": {
+    "en": "Friends of the doctor Bissaya Barreto signed the statutes of a foundation in his name, to carry on his work for the sick and for children. He himself gave its first money, 1,200 contos.",
+    "pt": "Amigos do médico Bissaya Barreto assinaram os estatutos de uma fundação com o seu nome, para continuar a obra pelos doentes e pelas crianças. Ele próprio deu o primeiro dinheiro, 1200 contos.",
+    "ru": "Друзья врача Бисайи Баррету подписали устав фонда его имени, чтобы продолжать его дело для больных и детей. Первые деньги, 1200 конту, дал он сам."
+   }
+  },
+  {
+   "year": 1974,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "patrimonio",
+    "matos"
+   ],
+   "text": {
+    "en": "Bissaya Barreto died in Lisbon on 16 September and left the foundation all he had, with land and houses in several municipalities. Whether this farm was among them, or was bought at another time, is not said.",
+    "pt": "Bissaya Barreto morreu em Lisboa a 16 de setembro e deixou à fundação tudo o que tinha, com terras e casas em vários concelhos. Não se diz se esta quinta estava entre elas ou se foi comprada noutra altura.",
+    "ru": "Бисайя Баррету умер в Лиссабоне 16 сентября и оставил фонду всё, что имел, с землёй и домами в нескольких муниципалитетах. Была ли среди них эта усадьба или её купили в другое время, не сказано."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1743,
+   "who": {
+    "en": "The bishop's estate, to which the farm of Bencanta paid a sixth of its crop (as ground landlord)",
+    "pt": "Mitra de Coimbra, a quem a quinta de Bencanta pagava um sexto (senhorio)",
+    "ru": "Епископская казна: ей кинта Бенканта платила шестую часть урожая (верховный собственник)"
+   },
+   "sure": "document",
+   "src": [
+    "mitra"
+   ]
+  },
+  {
+   "who": {
+    "en": "Fundação Bissaya Barreto, for which this is the seat",
+    "pt": "Fundação Bissaya Barreto, que aqui tem a sede",
+    "ru": "Фонд Бисайи Баррету, здесь его правление"
+   },
+   "how": {
+    "en": "How and when it got the house is not known",
+    "pt": "Não se sabe como nem quando a obteve",
+    "ru": "Как и когда дом достался фонду, неизвестно"
+   },
+   "sure": "document",
+   "src": [
+    "relatorio"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "document",
+  "src": [
+   "relatorio",
+   "colegio"
+  ],
+  "text": {
+   "en": "The seat of the Fundação Bissaya Barreto, with a school of the foundation and other new buildings round it. It is a place of work, not a museum; the foundation's museum is the doctor's house in the city.",
+   "pt": "Sede da Fundação Bissaya Barreto, com um colégio e outros edifícios novos à volta. É lugar de trabalho e não museu; o museu da fundação é a casa do médico, na cidade.",
+   "ru": "Правление фонда Бисайи Баррету, вокруг школа фонда и другие новые здания. Это место работы, а не музей; музей фонда устроен в доме врача в городе."
+  },
+  "year": 2026
+ },
+ "told": {
+  "en": "Not every house tells its story. This one keeps silent. About 1770 somebody gave a country house at Bencanta a noble front and a gate with a broken pediment, but who it was we do not know. Round it lay the fields of São Martinho, where nearly everyone owed something to someone. The bishop took a sixth of the harvest, and other people at Montesão held their land from the university or from Santa Cruz. Two hundred years later another name came here. The doctor Bissaya Barreto had filled the province with hospitals, homes for children and a park of small houses. In 1958 friends founded a body to carry this on, and at his death it got all he owned. The old house is its seat. The papers that would name the first owners may lie in the archive in the city, waiting to be read.",
+  "pt": "Nem todas as casas contam a sua história. Esta cala-se. Por volta de 1770 alguém deu a uma casa de campo da Bencanta uma fachada nobre e um portão de frontão interrompido, mas não sabemos quem. À volta ficavam os campos de São Martinho, onde quase todos deviam alguma coisa a alguém. O bispo levava um sexto da colheita, e outros em Montesão tinham terras da Universidade ou de Santa Cruz. Duzentos anos depois chegou outro nome. O médico Bissaya Barreto enchera a província de hospitais, casas para crianças e um parque de casas pequenas. Em 1958 uns amigos criaram uma fundação para continuar a obra, e ela herdou tudo o que ele tinha. A casa antiga é a sua sede. Os papéis com o nome dos primeiros donos talvez estejam no arquivo, na cidade, à espera de quem os leia.",
+  "ru": "Не каждый дом рассказывает свою историю. Этот молчит. Около 1770 года кто-то дал загородному дому в Бенканте парадный фасад и ворота с разорванным фронтоном, но кто, мы не знаем. Вокруг лежали поля Сан-Мартинью, где почти каждый был кому-то должен. Епископ брал шестую часть урожая, а другие в Монтезане держали землю от университета или от Санта-Круш. Через двести лет сюда пришло другое имя. Врач Бисайя Баррету покрыл провинцию больницами, детскими домами и устроил парк маленьких домиков. В 1958 году друзья основали фонд, чтобы продолжать это дело, а после смерти врача фонд получил всё его имущество. Старый дом стал его правлением. Бумаги с именами первых хозяев, может быть, лежат в городском архиве и ждут читателя."
+ },
+ "looks": [
+  {
+   "from": 1770,
+   "sure": "scholar",
+   "src": [
+    "carvalho"
+   ],
+   "text": "A late 18th-century noble front; a gate under a broken pediment. The number of windows and floors, and the colours, not known to us: a photograph is needed."
+  },
+  {
+   "from": 2026,
+   "sure": "guess",
+   "src": [
+    "mapa"
+   ],
+   "text": "The map marks as a manor a building of about 780 sq m at this point; another, of about 480 sq m, stands 330 m to the east by the railway halt (40.21477, -8.45752) and may be the \"house of the judge\"."
+  }
+ ],
+ "open": [
+  "The family that built the house, and all its owners before the foundation. The thesis of A. J. M. Soares de Carvalho (Estudo Geral, 10316/19746) treats it; the university's store asks for a robot check, so all we have of it is a line in our list.",
+  "How and when the foundation got the farm. Its report for 2021 speaks of buying the house of its first seat, but does not say that this is the one.",
+  "Manuel dos Santos Pereira Jardim (1818-1887), professor and mayor of Coimbra from 1865, was made viscount of Monte-São (O Occidente, 1887). Whether the title comes from this Montesão, and whether the farm was his, no paper seen by us says; he died at his house at Lamarosa.",
+  "The exact house: the map shows two old manors at Bencanta. We take the one by the bus stop \"Bissaya Barreto\"; the foundation's own link to the map points about 120 m further north.",
+  "An institute for the deaf was set up at Bencanta under Bissaya Barreto; in which building and which year was not found (Martins and Tomé name it without a date).",
+  "No picture of the house was found in the project."
+ ],
+ "sources": [
+  {
+   "id": "mitra",
+   "author": "Ana Maria Leitão Bandeira; Ana Margarida Dias da Silva; Marta Gama Mendes",
+   "title": "Mitra Episcopal de Coimbra: descrição arquivística e inventário do fundo documental (Arquivo da Universidade de Coimbra)",
+   "page": "p. 30",
+   "url": "https://www.uc.pt/site/assets/files/1180271/dio_mitraepiscopalcoimbra.pdf",
+   "read": "pages",
+   "file": "library/web/uc-pt-site-assets-files-1180271-dio-mitraepiscopalcoimbra-pdf-bfc16e/bandeira-mitra-episcopal-de-coimbra-descricao-arquivistica-e-inventario-web-bfc16e.pdf"
+  },
+  {
+   "id": "ayres",
+   "author": "João Correia Ayres de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do Archivo da Camara Municipal de Coimbra",
+   "year": 1867,
+   "page": "pp. 269, 272, 274",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/inventario.txt"
+  },
+  {
+   "id": "carvalho",
+   "author": "António José de Matos Soares de Carvalho",
+   "title": "Arquitectura setecentista no Baixo Mondego Litoral (thesis, University of Coimbra)",
+   "year": 2011,
+   "page": "pp. 9-10, 82 of the PDF",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/19746",
+   "read": "quoted",
+   "closed": "The university's store asks for a robot check; known to us only from the note in this project's list of estates"
+  },
+  {
+   "id": "fundacao",
+   "author": "Fundação Bissaya Barreto",
+   "title": "A Instituição",
+   "url": "https://www.fbb.pt/instituicao/",
+   "read": "whole",
+   "file": "library/web/fbb-pt-instituicao-830bce/original.html"
+  },
+  {
+   "id": "patrimonio",
+   "author": "Fundação Bissaya Barreto",
+   "title": "Património inicial",
+   "url": "https://www.fbb.pt/patrimonio-inicial/",
+   "read": "whole",
+   "file": "library/web/fbb-pt-patrimonio-inicial-e67332/original.html"
+  },
+  {
+   "id": "relatorio",
+   "author": "Fundação Bissaya Barreto",
+   "title": "Relatório de atividades e contas 2015; 2021",
+   "year": 2021,
+   "page": "opening pages; index 1.5",
+   "url": "https://www.fbb.pt/wp-content/uploads/2022/04/RAC-FBB-2021-low.pdf",
+   "read": "pages",
+   "file": "library/web/fbb-pt-wp-content-uploads-2022-04-rac-fbb-2021-low-pdf-bdf648/fundacao-bissaya-barreto-2021-relatorio-de-atividades-e-contas-2015-2021-web-bdf648.pdf"
+  },
+  {
+   "id": "colegio",
+   "author": "Colégio Bissaya Barreto",
+   "title": "Colégio Bissaya Barreto",
+   "url": "https://cbb.fbb.pt/",
+   "read": "whole",
+   "file": "library/web/cbb-fbb-pt-9c1f0a/original.html"
+  },
+  {
+   "id": "mapa",
+   "author": "OpenStreetMap contributors",
+   "title": "Map of Bencanta: old manor houses, ways 1210876602 and 1353954185",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/way/1210876602",
+   "read": "whole",
+   "closed": "A live map; looked at on 25 December 2026, no copy kept"
+  },
+  {
+   "id": "matos",
+   "author": "Patrícia Ferraz de Matos",
+   "title": "A História e os Mitos: manifestações da ideologia colonial na construção do Portugal dos Pequenitos em Coimbra (7.º Congresso Ibérico de Estudos Africanos)",
+   "year": 2010,
+   "page": "p. 2, note (his dates)",
+   "url": "https://repositorio.iscte-iul.pt/bitstream/10071/2194/1/CIEA7_1_MATOS%2c%20A%20Hist%c3%b3ria%20e%20os%20Mitos.pdf",
+   "read": "pages",
+   "file": "library/matos-2010-pequenitos/matos-2010-historia-e-os-mitos-manifestacoes-da-ideologia-colonial-matos-2010-pequenitos.pdf"
+  }
+ ]
+}

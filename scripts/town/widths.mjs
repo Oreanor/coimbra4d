@@ -1,0 +1,63 @@
+// Fits the streets between the houses they run through: the outlines of the houses are known to half a metre, the widths of the streets are mostly read off a plan by eye.
+// A lane is drawn from wall to wall, narrower and wider as it goes (`room`, lib/town/paving.ts); a broad street with pavements keeps one width, a little less where houses stand in it.
+import { courseOf, pavingOf } from '../../lib/town/paving.ts';
+
+/** what a lane keeps at the least, m: less, and it goes under a house or through it, and nothing is changed; how far to each side a tight place is felt, m */
+const LEAST = 0.8, AROUND = 2; // (the becos of the low town are a metre wide in places)
+/** a street with pavements loses no more than this share of its width */
+const MOST = 0.25;
+/** where that is not enough it goes round the house: how far aside, m, and how many metres along for one aside */
+const ASIDE = 2.6, BEND = 14;
+export const footOf = (h) => { if (h.outline) return h.outline; const a = h.turn * Math.PI / 180, nx = Math.sin(a), nz = -Math.cos(a), t = [-nz, nx], w = h.w / 2, [x, z] = h.at; return [[x + t[0] * w, z + t[1] * w], [x - t[0] * w, z - t[1] * w], [x - t[0] * w - nx * h.d, z - t[1] * w - nz * h.d], [x + t[0] * w - nx * h.d, z + t[1] * w - nz * h.d]]; };
+
+/** The stretches between the houses on a line across a way, from -half to half. */
+function gapsAt(rings, p, half) {
+  const taken = [];
+  for (const ring of rings) {
+    // where the line across goes in and out of the house
+    const cuts = [];
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = [ring[j][0] - p.x, ring[j][1] - p.z], b = [ring[i][0] - p.x, ring[i][1] - p.z], da = a[0] * p.tx + a[1] * p.tz, db = b[0] * p.tx + b[1] * p.tz; if ((da > 0) === (db > 0)) continue; const t = da / (da - db); cuts.push((a[0] + (b[0] - a[0]) * t) * p.nx + (a[1] + (b[1] - a[1]) * t) * p.nz); }
+    cuts.sort((a, b) => a - b); for (let i = 0; i + 1 < cuts.length; i += 2) if (cuts[i] < half && cuts[i + 1] > -half) taken.push([cuts[i], cuts[i + 1]]);
+  }
+  taken.sort((a, b) => a[0] - b[0]); let at = -half; const gaps = [];
+  for (const [a, b] of [...taken, [half, half]]) { if (a > at) gaps.push([at, a]); at = Math.max(at, b); }
+  return gaps;
+}
+/** The widest of them. */
+const gapAt = (rings, p, half) => gapsAt(rings, p, half).reduce((best, g) => (g[1] - g[0] > best[1] - best[0] ? g : best), [0, 0]);
+/** A street led round the houses that still stand on its roadway (`road`: half of that), where there is ground on the other side; its ends stay. */
+function roundHouses(way, path, about, road) {
+  const n = Math.max(2, Math.ceil(path.length)), step = path.length / n, seen = road + ASIDE, right = new Float64Array(n + 1), left = new Float64Array(n + 1); let any = false;
+  for (let i = 1; i < n; i++) {
+    const p = path.spot(i * step), ways = gapsAt(about(p.x, p.z, seen + 1), p, seen).filter(([a, b]) => b - a > road).map(([a, b]) => (b - a < road * 2 ? (a + b) / 2 : Math.min(Math.max(0, a + road), b - road))).filter((u) => Math.abs(u) <= ASIDE).sort((a, b) => Math.abs(a) - Math.abs(b));
+    if (!ways.length || Math.abs(ways[0]) < 0.1) continue;
+    const u = Math.sign(ways[0]) * Math.min(Math.abs(ways[0]), Math.min(i, n - i) * step / BEND * 2); (u > 0 ? right : left)[i] = Math.abs(u); any = true;
+  }
+  if (!any) return way;
+  for (const side of [right, left]) { for (let i = 1; i <= n; i++) side[i] = Math.max(side[i], side[i - 1] - step / BEND); for (let i = n - 1; i >= 0; i--) side[i] = Math.max(side[i], side[i + 1] - step / BEND); side[0] = side[n] = 0; }
+  const line = [way.line[0]], every = Math.max(1, Math.round(4 / step));
+  for (let i = every; i < n - every / 2; i += every) { const p = path.spot(i * step), u = right[i] - left[i]; line.push([Math.round((p.x + p.nx * u) * 10) / 10, Math.round((p.z + p.nz * u) * 10) / 10]); }
+  return { ...way, line: [...line, way.line.at(-1)] };
+}
+
+export function fitted(streets, houses, year) {
+  const cell = 24, grid = new Map(), boxes = houses.map((h) => { const ring = footOf(h), xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { ring, box: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }; });
+  for (const b of boxes) for (let i = Math.floor(b.box[0] / cell); i <= b.box[2] / cell; i++) for (let j = Math.floor(b.box[1] / cell); j <= b.box[3] / cell; j++) { const k = `${i}/${j}`; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(b); }
+  const about = (x, z, by) => { const out = new Set(); for (let i = Math.floor((x - by) / cell); i <= (x + by) / cell; i++) for (let j = Math.floor((z - by) / cell); j <= (z + by) / cell; j++) for (const b of grid.get(`${i}/${j}`) ?? []) if (b.box[0] < x + by && b.box[2] > x - by && b.box[1] < z + by && b.box[3] > z - by) out.add(b.ring); return [...out]; };
+  return streets.map((way) => {
+    if (way.kind === 'square' || way.kind === 'bridge' || way.kind === 'steps' || way.line.length < 2) return way;
+    const side = pavingOf(way, year).side ?? 0, half = way.width / 2, path = courseOf(way), n = Math.max(1, Math.ceil(path.length)), raw = Array.from({ length: n + 1 }, (_, i) => { const p = path.spot(path.length * i / n); return gapAt(about(p.x, p.z, half + 1), p, half); });
+    if (raw.every(([a, b]) => a < -half + 0.05 && b > half - 0.05)) return way;
+    if (side) {
+      // (what the tightest twentieth of it leaves is left to the pavement)
+      const tight = raw.map(([a, b]) => Math.min(-a, b)).sort((a, b) => a - b)[Math.floor(raw.length * 0.02)], road = half - side, led = (w) => { const r = w.width / 2 - (pavingOf(w, year).side ?? 0); return path.loop || raw.every(([a, b]) => a <= 0.1 - r && b >= r - 0.1) ? w : roundHouses(w, path, about, r); }; if (tight >= road) return led(way);
+      const width = Math.round(Math.max(way.width * (1 - MOST), tight * way.width / road) * 10) / 10; return pavingOf({ ...way, width }, year).side ? led({ ...way, width }) : led(way);
+    }
+    const near = Math.round(AROUND / (path.length / n)), kept = raw.map(([a, b]) => b - a < LEAST ? [-half, half] : [a, b]);
+    const even = kept.map((_, i) => { let a = -half, b = half; for (let k = Math.max(0, i - near); k <= Math.min(n, i + near); k++) { a = Math.max(a, kept[k][0]); b = Math.min(b, kept[k][1]); } return b - a < LEAST ? kept[i] : [a, b]; });
+    // only the places where it changes
+    const room = [], put = (i) => room.push(Math.round(path.length * i / n * 10) / 10, Math.round(even[i][0] * 100) / 100, Math.round(even[i][1] * 100) / 100); put(0);
+    for (let i = 0; i < n;) { let e = i + 1; while (e < n) { let good = true; for (let m = i + 1; m <= e && good; m++) for (const c of [0, 1]) if (Math.abs(even[i][c] + (even[e + 1][c] - even[i][c]) * (m - i) / (e + 1 - i) - even[m][c]) > 0.08) good = false; if (!good) break; e++; } put(e); i = e; }
+    return { ...way, room };
+  });
+}

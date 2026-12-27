@@ -1,0 +1,376 @@
+{
+ "id": "fonte-nova",
+ "kind": "fountain",
+ "name": {
+  "en": "Fonte Nova, the fountain of the Jews",
+  "pt": "Fonte Nova (Fonte dos Judeus)",
+  "ru": "Фонте-Нова, источник евреев"
+ },
+ "also": [
+  "Fonte dos Judeus"
+ ],
+ "at": [
+  -8.427856,
+  40.211719
+ ],
+ "atSure": "sure",
+ "of": [
+  "fonte-nova",
+  "fonte-nova-avenue",
+  "fonte-nova-steps"
+ ],
+ "stands": "altered",
+ "from": 1137,
+ "short": {
+  "en": "The oldest spring by the town with a name on paper. It was the Jews’ fountain first, then the New one. Its stone face of 1725 boasts that it speaks with tongues of silver. It has been moved twice to make way for streets.",
+  "pt": "A nascente mais antiga da cidade com nome escrito. Foi primeiro a fonte dos Judeus, depois a Nova. A sua fachada de 1725 gaba-se de falar com línguas de prata. Já mudou duas vezes de sítio para dar lugar a ruas.",
+  "ru": "Самый старый городской источник, чьё имя есть в бумагах. Сначала он был Еврейским, потом стал Новым. Каменный лик 1725 года хвалится, что говорит серебряными языками. Ради улиц его дважды переносили."
+ },
+ "life": [
+  {
+   "year": 1137,
+   "about": true,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alarcao22",
+    "sipa"
+   ],
+   "text": {
+    "en": "The “fountain of the Jews” is named as a mark in the bounds of the new parish of Santa Cruz. It lay at the end of the Jewish quarter, near its graveyard.",
+    "pt": "A «fonte dos Judeus» aparece como marco nos limites da nova freguesia de Santa Cruz. Ficava no extremo da judiaria, perto do seu cemitério.",
+    "ru": "«Источник евреев» назван как знак на границе нового прихода Санта-Круш. Он был на краю еврейского квартала, у его кладбища."
+   }
+  },
+  {
+   "year": 1429,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "figueiredo",
+    "alarcao22"
+   ],
+   "text": {
+    "en": "Prince Pedro wants to lead water of a “new fountain” to the cathedral and the market square. Many have taken it for this one. Jorge de Alarcão looks for that spring higher up, between Santana and the Penedo da Saudade. Here people still said “the Jews’ fountain” in the sixteenth century.",
+    "pt": "O infante D. Pedro quer levar a água de uma «fonte nova» à Sé e à Praça. Muitos julgaram que era esta. Jorge de Alarcão procura essa nascente mais acima, entre Santana e o Penedo da Saudade. Aqui, no século XVI, ainda se dizia «fonte dos Judeus».",
+    "ru": "Принц Педру хочет отвести воду «нового источника» к собору и на рыночную площадь. Многие считали, что речь об этом источнике. Жорже де Аларкан ищет тот выше, между Сантаной и Пенеду-да-Саудаде. А здесь и в XVI веке ещё говорили «источник евреев»."
+   }
+  },
+  {
+   "year": 1725,
+   "what": "rebuilt",
+   "patron": "Pedro Rodrigues de Almeida",
+   "sure": "document",
+   "src": [
+    "figueiredo",
+    "sipa"
+   ],
+   "text": {
+    "en": "The fountain is built anew, by order of King John V’s judge and overseer of works, Pedro Rodrigues de Almeida, who had studied in Coimbra.",
+    "pt": "A fonte é refeita por ordem do desembargador e superintendente das obras de D. João V, Pedro Rodrigues de Almeida, antigo estudante de Coimbra.",
+    "ru": "Источник строят заново по приказу судьи и смотрителя работ короля Жуана V, Педру Родригеша де Алмейды, который учился в Коимбре."
+   }
+  },
+  {
+   "year": 1749,
+   "what": "added",
+   "master": "Manuel Rodrigues",
+   "sure": "document",
+   "src": [
+    "lemos"
+   ],
+   "text": {
+    "en": "Master Manuel Rodrigues is to be paid for a covered water chamber that he added to save the spring.",
+    "pt": "O mestre Manuel Rodrigues deve ser pago pela arca de água que acrescentou para guardar a nascente.",
+    "ru": "Мастеру Мануэлу Родригешу должны заплатить за крытую водяную камеру, которую он пристроил, чтобы сберечь источник."
+   }
+  },
+  {
+   "year": 1901,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "In May the town’s committee for improvements asks that the fountain be moved nearer to the market, to widen the start of the avenue. It has to wait many years.",
+    "pt": "Em maio a comissão de melhoramentos pede que a fonte passe para mais perto do mercado, para alargar o começo da avenida. Teve de esperar muitos anos.",
+    "ru": "В мае комиссия по благоустройству просит передвинуть источник ближе к рынку, чтобы расширить начало проспекта. Ждать пришлось много лет."
+   }
+  },
+  {
+   "year": 1915,
+   "about": true,
+   "what": "moved",
+   "sure": "guess",
+   "src": [
+    "goullard",
+    "plan34"
+   ],
+   "text": {
+    "en": "The survey of 1873-74 and the plan of 1934 do not put it on quite the same spot. We think it was set some fifteen metres aside when the first house of the avenue was built there, after 1915. No text says so.",
+    "pt": "O levantamento de 1873-74 e a planta de 1934 não a põem bem no mesmo sítio. Pensamos que foi afastada uns quinze metros quando ali se fez a primeira casa da avenida, depois de 1915. Nenhum texto o diz.",
+    "ru": "Съёмка 1873–1874 годов и план 1934 года ставят его не совсем на одно место. Мы думаем, что его отодвинули метров на пятнадцать, когда там строили первый дом проспекта, после 1915 года. В текстах об этом нет."
+   }
+  },
+  {
+   "year": 1945,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "New street works push the fountain aside. It is set against a private house above the market.",
+    "pt": "Obras nas ruas afastam a fonte. É encostada a uma casa particular, ao cimo do mercado.",
+    "ru": "Из-за дорожных работ источник переносят. Его приставляют к частному дому над рынком."
+   }
+  },
+  {
+   "year": 1986,
+   "what": "moved",
+   "patron": "Câmara Municipal de Coimbra",
+   "master": "António Monteiro",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "lemos"
+   ],
+   "text": {
+    "en": "It is cleaned, repaired and built into the new steps of Montarroio, facing the Manga garden. The mayor Mendes Silva wished it so; António Monteiro drew the plan.",
+    "pt": "É limpa, reparada e integrada na nova escadaria de Montarroio, em frente ao Jardim da Manga. Quis assim o presidente Mendes Silva; o projeto é de António Monteiro.",
+    "ru": "Его чистят, чинят и встраивают в новую лестницу Монтаррою, напротив сада Манга. Так пожелал мэр Мендеш Силва, проект сделал Антониу Монтейру."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1137,
+   "to": 1725,
+   "sure": "scholar",
+   "src": [
+    "alarcao22"
+   ],
+   "who": {
+    "en": "Not known for certain; the ground by it was the town’s",
+    "pt": "Não se sabe ao certo; o chão junto dela era da cidade",
+    "ru": "Точно неизвестно; земля у источника была городской"
+   },
+   "how": {
+    "en": "In 1520 the council and a squire settled a quarrel: the slope down to the fountain stayed common ground of the town",
+    "pt": "Em 1520 a câmara e um escudeiro puseram fim a uma contenda: a ladeira até à fonte ficou rossio da cidade",
+    "ru": "В 1520 году совет и один дворянин уладили спор: склон до источника остался общей землёй города"
+   }
+  },
+  {
+   "from": 1725,
+   "sure": "document",
+   "src": [
+    "figueiredo",
+    "sipa"
+   ],
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "A cidade de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "The front bears the arms of the town and of the king. Today it is municipal property",
+    "pt": "A fachada tem as armas da cidade e do rei. Hoje é propriedade municipal",
+    "ru": "На фасаде гербы города и короля. Сегодня это собственность муниципалитета"
+   }
+  }
+ ],
+ "best": {
+  "from": 1725,
+  "to": 1945,
+  "sure": "scholar",
+  "src": [
+   "sipa",
+   "lemos",
+   "calmeiro"
+  ],
+  "text": {
+   "en": "It stood at the mouth of the valley where the avenue Sá da Bandeira now begins, by the way into the monastery’s park and at the foot of the paths to the upper town. Water ran from the mouths of two stone masks into a trough as wide as the whole front. People came here for it with jars.",
+   "pt": "Ficava à entrada do vale onde hoje começa a Avenida Sá da Bandeira, junto à entrada da quinta do mosteiro e no fundo dos caminhos da Alta. A água corria da boca de duas carrancas para um tanque da largura de toda a fachada. Aqui se vinha buscá-la com cântaros.",
+   "ru": "Он стоял у начала долины, где теперь начинается проспект Са-да-Бандейра, возле входа в монастырский парк и у подножия дорожек в верхний город. Вода текла изо ртов двух каменных масок в жёлоб во всю ширину стенки. Сюда приходили за ней с кувшинами."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "sipa",
+   "lemos"
+  ],
+  "text": {
+   "en": "It stands on the landing of the Montarroio steps in Rua Olímpio Nicolau Rui Fernandes, before a wall of blue and white tiles. It is an ornament now, open at any hour.",
+   "pt": "Está no patamar da escadaria de Montarroio, na Rua Olímpio Nicolau Rui Fernandes, diante de uma parede de azulejos azuis e brancos. Hoje é só ornamento, à vista a qualquer hora.",
+   "ru": "Стоит на площадке лестницы Монтаррою, на улице Олимпиу-Николау-Руй-Фернандеш, у стены из синих и белых изразцов. Теперь это лишь украшение, подойти можно в любой час."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "augusto",
+    "alarcao22"
+   ],
+   "text": {
+    "en": "About 1429 Prince Pedro and the town led away the water of a “new fountain” by force, with many hands, as far as a certain rock near an oil press. They wanted a fountain at the cathedral and others in the market square. The monastery of Santa Cruz stopped them. The story was long told of this fountain; it may belong to another one higher up.",
+    "pt": "Por volta de 1429 o infante D. Pedro e o concelho levaram à força a água de uma «fonte nova», com muita gente, até um penedo perto de um lagar. Queriam um chafariz na Sé e outros na Praça. O mosteiro de Santa Cruz travou-os. A história contou-se muito tempo desta fonte; talvez seja de outra, mais acima.",
+    "ru": "Около 1429 года принц Педру и город силой, со множеством рук, повели воду «нового источника» до одной скалы у маслодавильни. Они хотели фонтан у собора и другие на рыночной площади. Монастырь Санта-Круш их остановил. Эту историю долго рассказывали про здешний источник; возможно, она о другом, выше по склону."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "lemos",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The man who cut the inscription of 1725 was given more words than his stone could hold. He squeezed them more and more, until the last line could hardly be read.",
+    "pt": "Quem gravou a inscrição de 1725 recebeu mais palavras do que cabiam na pedra. Foi-as apertando, até a última linha quase não se poder ler.",
+    "ru": "Резчику надписи 1725 года дали больше слов, чем помещалось на камне. Он сжимал их всё сильнее, пока последнюю строку стало почти не прочесть."
+   }
+  }
+ ],
+ "told": {
+  "en": "In 1137 or a little later, when the bounds of the parish of Santa Cruz were set down, one of the marks was the fountain of the Jews. Their quarter ended here, and their dead lay close by on the slope. People called it so for centuries. In 1725 a royal judge who had once been a student here gave it a new face, and with the face came a new name: Fonte Nova, the New Fountain. There are two masks that spit water, the arms of the town, the arms of the king, and a long inscription full of learned pride. It says the old fountain has risen like the phoenix and speaks with tongues of silver. Then the streets began to grow. In 1945 the fountain was put up against a private house, and in 1986 it came to these steps. Nobody comes for water any more. But this is still the spring of the old paper.",
+  "pt": "Em 1137 ou pouco depois, quando se escreveram os limites da freguesia de Santa Cruz, um dos marcos era a fonte dos Judeus. O bairro deles acabava aqui, e os seus mortos estavam perto, na encosta. Assim lhe chamaram durante séculos. Em 1725 um desembargador do rei, que fora estudante aqui, deu-lhe cara nova, e com a cara veio o nome: Fonte Nova. Tem duas carrancas que deitam água, as armas da cidade, as armas do rei e uma inscrição comprida, cheia de orgulho erudito. Diz que a velha fonte renasceu como a fénix e fala com línguas de prata. Depois as ruas começaram a crescer. Em 1945 encostaram a fonte a uma casa particular, e em 1986 veio para estas escadas. Já ninguém vem aqui buscar água. Mas é ainda a nascente do papel antigo.",
+  "ru": "В 1137 году или чуть позже, когда записывали границы прихода Санта-Круш, одним из знаков был источник евреев. Здесь кончался их квартал, а рядом на склоне лежали их мёртвые. Так его называли веками. В 1725 году королевский судья, когда-то здешний студент, дал источнику новое лицо, а с лицом пришло и новое имя: Фонте-Нова, Новый источник. Там две маски, изо рта которых льётся вода, герб города, герб короля и длинная надпись, полная учёной гордости. Она говорит, что старый источник возродился, как феникс, и вещает серебряными языками. Потом стали расти улицы. В 1945 году фонтан приставили к частному дому, а в 1986-м он пришёл на эту лестницу. За водой сюда больше не ходят. Но это всё тот же источник из старой бумаги."
+ },
+ "looks": [
+  {
+   "from": 1725,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "picture"
+   ],
+   "text": "One flat front of pale limestone: two Doric pilasters, an entablature and a triangular gable broken by the king’s arms in a scrolled frame; at each side a lying scroll and a pedestal with a small pyramid. In the middle, from below: two masks with spouts, a long inscription in a lying scroll, the arms of the town. A trough with rounded corners as wide as the front. About 6.7 m across and 5.6 m high to the top of the crown, the trough 0.8 m (by the bicycle beside it in the photograph, good to 10 %). Behind it a square water chamber of some 4.5 m on the survey of 1873-74."
+  },
+  {
+   "from": 1137,
+   "to": 1725,
+   "sure": "guess",
+   "src": [
+    "alarcao22"
+   ],
+   "text": "Nothing is known of its form: a spring at the foot of the slope where roads from the upper town, from Celas and along the monastery’s wall came together, with kitchen gardens and olive trees round it."
+  }
+ ],
+ "pictures": [
+  "gaps1/1958-fonte-nova-fonte-dos-judeus-the-fountain-and-its-stone-gaps1-117.jpg",
+  "gaps1/1958-fonte-nova-fonte-dos-judeus-detail-gaps1-118.jpg",
+  "coimbra/c1870-1884-jesuit-grounds-and-museum-plan-coimbra-472.jpg",
+  "gaps1/1958-fonte-nova-fonte-dos-judeus-gaps1-119.jpg",
+  "gaps1/1873-1874-goullard-survey-sheet-6-santa-cruz-gaps1-516.png"
+ ],
+ "open": [
+  "The first paper: Lemos, SIPA and the lists give June 1137, Alarcão (2022, note 42) dates the same setting of bounds to 1139.",
+  "The name New: the heritage sheet and Borges de Figueiredo take the “fonte nova” of Prince Pedro’s letter of 1429 for this one; Alarcão (2022, p. 135) places that spring between Santana and the Penedo da Saudade and has this one renamed only in 1725, as Martins de Carvalho held before him.",
+  "Who carved it: unknown.",
+  "The photographs of 1958 are SIPA’s and may not be used in a paid app without leave.",
+  "Its place before 1945 is good to 3 to 5 m: by the survey of 1873-74 and the plan photographed by Alvão at the foot of the slope, by a small bow on the plan of 1934 at the corner of an empty plot.",
+  "The two half rings before it on the plans of the 1870s: seats, basins or steps; not drawn.",
+  "How the water chamber behind it looked: only its square plan is known.",
+  "The pattern and size of the tiled wall behind it today: Lemos says blue and white, set in a geometrical way."
+ ],
+ "sources": [
+  {
+   "id": "alarcao22",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537",
+   "year": 2022,
+   "page": "pp. 135, 172-178, notes 38-42",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "augusto",
+   "author": "Octávio Augusto",
+   "title": "A Praça de Coimbra e a afirmação da Baixa: origens, evolução urbanística e caracterização social (master thesis, UC)",
+   "year": 2012,
+   "page": "p. 130, note 373",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/29366",
+   "read": "pages",
+   "file": "library/augusto-2012/text.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 77-78",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "lemos",
+   "author": "J. M. O. Lemos",
+   "title": "Fontes e Chafarizes de Coimbra (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2004,
+   "page": "pp. 22-31",
+   "url": "https://arquivo.pt/noFrame/replay/20251215160845/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-nova-72344",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-a-fonte-nova-72344.html"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Direção-Geral do Património Cultural",
+   "title": "Heritage sheet IPA.00005184",
+   "url": "http://web.archive.org/web/2025id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5184",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-2025id-http-www-monumentos-gov-pt-site-app-pagesus-428f00/original.html"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "p. 163",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "file": "library/found/places/dl/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934-urban.pdf"
+  },
+  {
+   "id": "picture",
+   "author": "SIPA, former DGEMN archive",
+   "title": "Fonte Nova / Fonte dos Judeus (FOTO.00098999)",
+   "year": 1958,
+   "url": "http://web.archive.org/web/20250126214607id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5184",
+   "read": "whole",
+   "file": "images/gaps1/1958-fonte-nova-fonte-dos-judeus-the-fountain-and-its-stone-gaps1-117.jpg"
+  },
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra",
+   "year": 1964,
+   "url": "",
+   "read": "pages",
+   "page": "II, pp. 414, 418",
+   "file": "../architecture/toponimia/loureiro-1960-1964-toponimia-de-coimbra-vol2-p414-415-avenida-sa-da-bandeira-20261226-123929.jpg"
+  },
+  {
+   "id": "goullard",
+   "author": "Francisque and César Goullard",
+   "title": "Planta topográfica de Coimbra, sheet 6",
+   "year": 1874,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/106055",
+   "read": "whole",
+   "file": "images/gaps1/1873-1874-goullard-survey-sheet-6-santa-cruz-gaps1-516.png"
+  },
+  {
+   "id": "plan34",
+   "title": "Planta de Coimbra (joined sheets, with the avenue and its trams)",
+   "year": 1934,
+   "url": "https://ibercarto.ign.es/resources/documentos/encuentros/08/tratamento-e-difusao-da-cartografia-historica-na-camara-municipal-de-coimbra.pdf",
+   "read": "whole",
+   "file": "images/coimbra/1873-1874-goullard-town-plan-upper-town-coimbra-46.png"
+  }
+ ]
+}

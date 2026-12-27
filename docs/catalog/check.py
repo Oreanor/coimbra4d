@@ -1,0 +1,230 @@
+"""Check the generated local atlas, its sources and physical page numbers."""
+import csv
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import sys
+from pathlib import Path
+from urllib.parse import parse_qs,unquote,urlsplit
+from collections import Counter
+from functools import lru_cache
+from html.parser import HTMLParser
+import loureiro
+
+H=Path(__file__).resolve().parent
+D=H.parent
+T=D/'architecture'/'Aeminium-theatres'
+def rows(f):
+    with f.open(encoding='utf-8-sig',newline='') as h:
+        return list(csv.DictReader(h,delimiter='\t'))
+def data(p):
+    return json.loads(p.read_text(encoding='utf-8-sig'))
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+bad=[]
+def check(ok,*message):
+    if not ok:bad.append(message)
+hashes={v['path']:v for v in rows(H/'files.tsv')}
+pages={v['sha256']:int(v['pages']) for v in rows(H/'pdf.tsv')}
+@lru_cache(maxsize=None)
+def local_path(path):
+    p=path.resolve()
+    return p,p.exists()
+
+@lru_cache(maxsize=None)
+def anchors(p):
+    text=p.read_text('utf-8-sig')
+    names=set(re.findall(r'(?:id|name)="([^"]+)"',text))
+    for title in re.findall(r'^#+ (.+)$',text,re.M):
+        title=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',title.lower())
+        slug=re.sub(r'[^\w -]','',title).strip()
+        names.update((slug.replace(' ','-'),re.sub(' +','-',slug)))
+    return names
+
+def loc(path,ref,fragment=''):
+    p,exists=local_path(path)
+    check(p.is_relative_to(D.parent),ref,p,'path')
+    check(exists,ref,p,'absent')
+    if not exists:return
+    if fragment.startswith('page=') and p.suffix.lower()=='.pdf':
+        key=p.relative_to(D).as_posix()
+        # The separate municipal dossier is outside the library's PDF inventory.
+        if key in hashes:
+            check(0<int(fragment[5:])<=pages.get(hashes[key]['sha256'],0),ref,key,fragment,'pagination')
+        else:
+            check(p.parent==H/'cmc/evidence' and int(fragment[5:])>0,ref,key,fragment,'unindexed PDF')
+    elif fragment and p.suffix.lower() in ('.md','.html'):
+        check(unquote(fragment) in anchors(p),ref,p,fragment,'anchor')
+catalog=data(D/'coimbra-timeline/library/research-26/manifest.json')
+check(len(catalog)==len({x['id'] for x in catalog}),'repeated source ID')
+for x in catalog:
+    p=D/x['file']
+    check(all(x.get(f) for f in ('page','download','rights','title')),x['id'],'metadata')
+    check(p.is_file() and p.stat().st_size==x['bytes'] and hashes.get(x['file'],{}).get('sha256')==x['sha256'],x['file'],'manifest')
+    if '--hash' in sys.argv and p.is_file():check(digest(p)==x['sha256'],x['file'],'digest')
+sources=rows(T/'SOURCES.tsv')
+for x in sources:
+    p=T/x['file']
+    check(p.exists() and digest(p)==x['sha256'],p,'theatre digest')
+    check(all(x.get(f) for f in ('source','pdf_pages','use')),p,'metadata')
+check({x['file'] for x in sources}=={p.name for p in T.iterdir() if p.suffix.lower() in ('.jpg','.pdf')},'theatre file list')
+items=json.loads((H/'data.js').read_text('utf8').removeprefix('window.atlas=').strip().removesuffix(';'))
+files,edges=json.loads((H/'file-links.js').read_text('utf8').removeprefix('window.atlasLinks=').strip().removesuffix(';'))
+paths=[Path(os.path.normpath(D/f)).relative_to(D.parent).as_posix() for f in files]
+folders={}
+for path in paths:
+    file=D.parent/path
+    if file.parent not in folders:
+        folders[file.parent]={p.name for p in file.parent.iterdir()} if file.parent.is_dir() else set()
+    check(file.name in folders[file.parent],path,'missing cross-reference')
+index=rows(H/'file-links.tsv')
+check(len(index)==len(edges),'number of cross-references')
+for (target,origin,numbers),row in zip(edges,index):
+    check((paths[target],paths[origin])==(row['target'],row['referenced_by']),paths[target],'link pair')
+    expected=sorted({int(n) for n in re.findall(r'#page=(\d+)',row['lines_or_folder'])})
+    check(numbers==expected,paths[target],'page list')
+    if numbers:
+        file=files[target]
+        if file in hashes:
+            check(0<numbers[0]<=numbers[-1]<=pages.get(hashes[file]['sha256'],0),file,'linked pages')
+print('File links',len(edges),'pairs,',len(files),'paths')
+for x in items:
+    check(len(x) in (11,12) and x[1] and (x[2] or x[5]),'entry',x[:3])
+    for name in (x[2],x[6],*x[11:]):
+        if not name:continue
+        path,_,page=name.partition('#page=')
+        loc(D/path,x[1],'page='+page if page else '')
+class DocumentLinks(HTMLParser):
+    def handle_starttag(self,tag,attributes):
+        for key,value in attributes:
+            if key in ('href','src','poster','data-src') and value:
+                self.links.append(value)
+
+def links(f):
+    text=f.read_text('utf-8-sig')
+    if f.suffix=='.md':
+        return re.findall(r'\]\(([^)]+)\)',text)+re.findall(r'(?:href|src)="([^"]+)"',text)
+    parser=DocumentLinks()
+    parser.links=[]
+    parser.feed(text)
+    return parser.links
+
+library=D/'coimbra-timeline/library'
+readers={}
+books={}
+for volume in loureiro.VOLUMES:
+    stem='loureiro-'+volume.lower()
+    reader=H/(stem+'.html')
+    book=books[volume]=json.loads((H/(stem+'-data.js')).read_text('utf8').removeprefix('window.loureiroBook=').strip().removesuffix(';'))
+    book_pages=[p for s in book['spreads'] for p in s['pages']]
+    stamps={s['stamp'] for s in book['spreads']}
+    check(len(book_pages)==len(set(book_pages)) and len(stamps)==len(book['spreads']),'duplicate Loureiro page or photo',volume)
+    stamps.update(s['previous']['stamp'] for s in book['spreads'] if 'previous' in s)
+    readers[reader.name]=set(book_pages),stamps
+    if volume=='I':
+        expected_pages=[p for p in range(1,427) if p!=416]
+        end,illustrated=415,{'7','25','33','85','95','109','117','125'}
+    else:
+        expected_pages=[p for p in range(1,435) if p not in (308,309,310,426)]
+        end,illustrated=425,set()
+    check([int(p) for p in book_pages if p.isdigit()]==expected_pages,'Loureiro pagination',volume)
+    check(all(p in book_pages for t,refs in book['names'] for p in refs),'Loureiro index coverage',volume)
+    check(len(book['names'])=={'I':300,'II':221}[volume],'Loureiro names',volume)
+    check(sum(len(s['figures']) for s in book['spreads'])=={'I':36,'II':33}[volume],'Loureiro figures',volume)
+    ocr=loureiro.ocr(volume)
+    check(ocr.keys()<=set(book_pages) and all(t and 0<=c<=100 for t,c in ocr.values()),'Loureiro OCR text',volume)
+    check({p for p in book_pages if p.isdigit() and int(p)<=end and p not in ocr}==illustrated,'Loureiro OCR coverage',volume)
+guides={*H.glob('*.md'),*(H/'facts').glob('*.md'),*(H/'cmc').glob('*.md'),
+        D/'CATALOG.md',H/'index.html',*(H/name for name in readers),H/'cmc/index.html',H/'cmc/template.html',library/'index.html'}
+# Downloaded third-party HTML pages use their publisher's own relative URLs.
+guides.update((H/'forum-650/index.html',H/'forum-650/README.md'))
+guides.update(D/k for k in hashes if k.endswith('.md') or
+              (k.endswith('.html') and not k.startswith('coimbra-timeline/library/')))
+link_count=0
+for f in sorted(guides):
+    check(f.exists(),f,'guide')
+    if not f.exists():continue
+    for v in links(f):
+        url=urlsplit(v)
+        if url.scheme or url.netloc or not (url.path or url.fragment):continue
+        target=f.parent/unquote(url.path) if url.path else f
+        if target.name in readers:
+            book_pages,stamps=readers[target.name]
+            params=parse_qs(url.query or url.fragment)
+            for p in params.get('p',[]):check(p in book_pages,f,v,'Loureiro page')
+            for t in params.get('foto',[]):check(t in stamps,f,v,'Loureiro photo')
+            loc(target,f)
+        else:loc(target,f,url.fragment)
+        link_count+=1
+print('Local guide links',link_count,'in',len(guides),'documents')
+for entry in data(library/'sources.json'):
+    if entry.get('file'):
+        loc(library/entry['folder']/entry['file'],entry['folder'])
+for entry in rows(H/'card-sources.tsv'):
+    if entry['file']:
+        check(entry['status'] in ('local','folder'),entry['id'],entry['file'],'card source')
+        loc(D/entry['file'],entry['id'])
+
+renames={r['old_path'].removeprefix('docs/'):r for r in rows(H/'renames.tsv')}
+photos=loureiro.join({k:r['new_path'].removeprefix('docs/') for k,r in renames.items()})
+for volume,book in books.items():
+    check(book==loureiro.reader_data(photos,volume),'Loureiro reader out of date',volume)
+listing={row['path']:row for row in rows(H/'loureiro.tsv')}
+check(len(listing)==len(photos),'Loureiro inventory')
+atlas=Counter((x[2],x[1]) for x in items if x[0]=='Лоурейру')
+expected=Counter()
+backlinks={(r['target'],r['referenced_by']) for r in index}
+for photo in photos:
+    path=photo['path']
+    row=listing[path]
+    check(row['keywords']==' | '.join(e[0] for e in photo['entries']) and
+          row['page_notes']==photo['notes'],path,'Loureiro tags')
+    sha=renames[photo['old']]['sha256']
+    check(hashes[path]['sha256']==sha,path,'Loureiro identity')
+    if '--hash' in sys.argv:check(digest(D/path)==sha,path,'photo digest')
+    for origin in [*photo['refs'],'catalog/LOUREIRO.md']:
+        check(('docs/'+path,'docs/'+origin) in backlinks,path,origin,'Loureiro backlink')
+    for title,_,_,candidate in photo['entries']:
+        target=path
+        if candidate:
+            key=loureiro.OWNER+'20261225_'+candidate.rstrip('?')+'.jpg'
+            target=renames[key]['new_path'].removeprefix('docs/')
+        expected[target,title]+=1
+check(atlas==expected,'Loureiro entries',list((expected-atlas).items())[:3],list((atlas-expected).items())[:3])
+print('Loureiro',len(photos),'photos,',sum(expected.values()),'entries')
+tags=rows(H/'tags.tsv')
+known={r['id'] for r in rows(H/'objects.tsv')}
+import tags as tagger
+check(len(tags)==len({r['path'] for r in tags}),'repeated tag path')
+for r in tags:
+    check((D/r['path']).exists(),r['path'],'tagged file')
+    check(bool(r['kind']),r['path'],'tag kind')
+    if r['by']=='вручную':
+        check(bool(r['why']),r['path'],'hand tag without a reason')
+        for i in r['objects'].split():check(i in known or i in tagger.SUBJECTS,r['path'],i,'unknown object in tag')
+        check(D.joinpath(r['path']).suffix!='.pdf' or r['path'] in hashes,r['path'],'tag outside inventory')
+tagged={r['path'] for r in tags}
+check(listing.keys()<=tagged,'Loureiro tags missing')
+for x in catalog:
+    if x['added'] and x['file'].endswith(('.pdf','.jpg','.png')):
+        check(x['file'] in tagged or hashes.get(x['file'],{}).get('copies')!='1',x['file'],'acquisition without tags')
+houses=rows(H/'alta-houses.tsv')
+for r in houses:loc(D/r['path'],r['address'],'page='+r['pdf_page'])
+print('Tags',len(tags),'by hand',sum(r['by']=='вручную' for r in tags),'houses',len(houses))
+inv=rows(H/'municipal.tsv')
+check(len({r['inventory'] for r in inv})==406,'municipal capture')
+check(len(rows(H/'estates.tsv'))==len(data(D/'coimbra-timeline/cards/list-estates.json')),'estates')
+check(len(rows(H/'coverage.tsv'))==len(rows(H/'objects.tsv')),'objects')
+print('Manifest',len(catalog),'records,',sum(bool(x['added']) for x in catalog),'added. Theatre dossier',len(sources),'files.')
+print('Atlas',len(items),dict(Counter(x[0] for x in items)))
+print('PDF hits',len(rows(H/'place-hits.tsv')),'estate names',sum(int(r['pdf_matches'])>0 for r in rows(H/'estates.tsv')))
+if (H/'.cache/search.sqlite').is_file():
+    db=sqlite3.connect((H/'.cache/search.sqlite').as_uri()+'?mode=ro',uri=True)
+    print('Search',dict(db.execute('SELECT kind, count(*) FROM pages GROUP BY kind')))
+    db.close()
+for issue in bad[:32]:print(*issue)
+if bad:raise SystemExit(str(len(bad))+' problems')
+print('Local links, document pages and data checks passed.')

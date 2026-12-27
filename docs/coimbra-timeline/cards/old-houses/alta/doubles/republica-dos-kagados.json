@@ -1,0 +1,140 @@
+{
+ "id": "republica-dos-kagados",
+ "kind": "other",
+ "name": {
+  "en": "República dos Kágados",
+  "pt": "República dos Kágados",
+  "ru": "Республика Кагадуш"
+ },
+ "at": [
+  -8.427923,
+  40.208489
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1850,
+ "short": {
+  "en": "House of the 19th century that students have shared since the 1930s. In 1948 the six student republics of Coimbra founded their first council here. The name means the Terrapins.",
+  "pt": "Casa do século XIX partilhada por estudantes desde os anos trinta. Em 1948, as seis repúblicas de Coimbra fundaram aqui o seu primeiro Conselho.",
+  "ru": "Дом XIX века, где с 1930-х годов сообща живут студенты. В 1948 году шесть студенческих республик Коимбры основали здесь свой первый совет. Название значит «пресноводные черепахи»."
+ },
+ "life": [
+  {
+   "year": 1850,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "The municipality’s survey dates the house to the 19th century; the year is not known.",
+    "pt": "O levantamento da Câmara data a casa do século XIX; não se sabe o ano.",
+    "ru": "Городская опись относит дом к XIX веку; год неизвестен."
+   }
+  },
+  {
+   "year": 1933,
+   "what": "founded",
+   "sure": "press",
+   "src": [
+    "comercio"
+   ],
+   "text": {
+    "en": "Students from the north of Portugal, most of them from Minho, founded their republic: a house they keep, run and pay for together. It grew out of two older ones, Ribatejana and Porvir.",
+    "pt": "Estudantes do norte, sobretudo do Minho, fundaram a sua república: uma casa que sustentam e governam em conjunto. Nasceu de duas mais antigas, a Ribatejana e a Porvir.",
+    "ru": "Студенты с севера, больше всего из Минью, основали свою «республику»: дом, который сами содержат и ведут сообща. Она выросла из двух более старых, Рибатежаны и Порвира."
+   }
+  },
+  {
+   "year": 1948,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "comercio"
+   ],
+   "text": {
+    "en": "On 11 September, at the Kágados’ own call, the six republics that existed then met in the house and founded the Council of the Republics.",
+    "pt": "A 11 de setembro, por iniciativa dos Kágados, as seis repúblicas de então reuniram-se na casa e fundaram o Conselho das Repúblicas.",
+    "ru": "11 сентября по призыву Кагадуш шесть существовавших тогда республик собрались в этом доме и основали Совет республик."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2025,
+  "sure": "press",
+  "src": [
+   "comercio"
+  ],
+  "text": {
+   "en": "Still a students’ republic, listed by the State among the shops and houses «with history». It is a home, so ask before you go in.",
+   "pt": "Continua a ser república de estudantes e está na lista estatal do «Comércio com História». É uma casa habitada: peça licença antes de entrar.",
+   "ru": "До сих пор студенческая республика; государство внесло её в список «Торговля с историей». Это жилой дом, так что сначала спросите разрешения."
+  }
+ },
+ "tales": [
+  {
+   "sure": "press",
+   "src": [
+    "comercio"
+   ],
+   "text": {
+    "en": "In 1948 the six republics signed a pact of friendship and alliance. It said that they would keep the students’ customs and look after their common interests. There was no word of politics in it, yet the council soon had weight in every quarrel between students and the State.",
+    "pt": "Em 1948 as seis repúblicas assinaram um pacto de amizade e aliança. Prometiam guardar a praxe e defender os interesses comuns. Não falava de política, mas o Conselho ganhou peso em todas as crises académicas.",
+    "ru": "В 1948 году шесть республик подписали договор о дружбе и союзе. Они обещали хранить студенческие обычаи и защищать общие интересы. О политике там не было ни слова, но совет приобрёл вес во всех спорах студентов с властями."
+   }
+  }
+ ],
+ "told": {
+  "en": "In Coimbra a republic can be a house. A few students live together, share the kitchen and the bills, and decide everything among themselves. This one is called Kágados, the Terrapins. It was founded in 1933 by young men from the north, most of them from Minho. They came out of two older student houses. The building is older than they are: it was put up in the 19th century, for whom we do not know. Its great day was 11 September 1948. The six republics of the town came here and made a pact. They would keep the old student customs and stand up for one another. That was the first Council of the Republics. The pact had no politics in it. But when the students later quarrelled with the government, people listened to the Council. Students still live here. There is a library, and there are paintings on the walls inside.",
+  "pt": "Em Coimbra, uma república pode ser uma casa. Uns quantos estudantes vivem juntos, dividem a cozinha e as contas e decidem tudo entre si. Esta chama-se Kágados. Fundaram-na em 1933 rapazes do norte, quase todos do Minho, vindos de duas casas de estudantes mais antigas. O edifício tem mais idade do que eles: é do século XIX, feito não sabemos para quem. O seu grande dia foi 11 de setembro de 1948. As seis repúblicas da cidade vieram aqui e fizeram um pacto. Guardariam os costumes dos estudantes e defender-se-iam umas às outras. Foi o primeiro Conselho das Repúblicas. O pacto não falava de política. Mas, quando mais tarde os estudantes se zangaram com o governo, o Conselho fez-se ouvir. Ainda aqui moram estudantes. Há uma biblioteca, e há pinturas nas paredes de dentro.",
+  "ru": "В Коимбре республикой может быть дом. Несколько студентов живут вместе, делят кухню и счета и всё решают сами. Эта республика зовётся Кагадуш, «пресноводные черепахи». Её основали в 1933 году молодые люди с севера, почти все из Минью; они вышли из двух более старых студенческих домов. Само здание старше их: оно построено в XIX веке, для кого, мы не знаем. Главный его день был 11 сентября 1948 года. Сюда пришли шесть республик города и заключили договор: хранить студенческие обычаи и стоять друг за друга. Это был первый Совет республик. О политике договор молчал. Но когда студенты потом поссорились с правительством, к совету прислушивались. Студенты живут здесь и сейчас. В доме есть библиотека, а на стенах внутри рисунки."
+ },
+ "looks": [
+  {
+   "from": 1850,
+   "sure": "document",
+   "src": [
+    "sheet",
+    "paving"
+   ],
+   "text": "Ground floor, three upper floors and an attic, tiles on the front, n.os 96-98 of Rua Joaquim António de Aguiar. In the pavement before the door a terrapin of small stones, recorded and laid again when the town renewed the paving."
+  }
+ ],
+ "open": [
+  "Whether the republic was in this very house from 1933: the municipality’s survey only says Rua do Correio, the old name of the street.",
+  "Lifecooler, a leisure guide, gives 1951 and the Casa da Nau for the «Paços da República dos Kágados»: it has probably mixed it up with another republic, Prá-Kys-Tão.",
+  "Who built the house and who owned it before the republic."
+ ],
+ "sources": [
+  {
+   "id": "comercio",
+   "title": "Associação República dos Kágados (Comércio com História)",
+   "author": "Direção-Geral das Atividades Económicas",
+   "year": 2025,
+   "url": "https://www.comerciocomhistoria.gov.pt/en/listings/associacao-republica-dos-kagados-3566/",
+   "read": "whole",
+   "file": "library/web/comerciocomhistoria-gov-pt-en-listings-associacao-republica-dos-kagado-8d743a/text.txt"
+  },
+  {
+   "id": "sheet",
+   "title": "Levantamento Histórico e Artístico das fachadas da Alta de Coimbra (sheets of the municipality, 2003-2007)",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2006,
+   "page": "sheet of n.os 96-98",
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2008/05/coimbra.old_joomlatools-files_docman-files_rua_joaquim_antonio_de_aguiar_-_par.pdf",
+   "read": "quoted",
+   "closed": "The municipality's site refuses automated reading (403); we saw only what a web search quotes of the sheet."
+  },
+  {
+   "id": "paving",
+   "title": "Archaeological work, new paving of Rua dos Coutinhos, Rua do Colégio Novo, Rua da Fonte Nova and Rua Joaquim António de Aguiar",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2023,
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2023/01/Trabalhos-arqueologicos-Repavimentacao-e-Remodelacao-de-Infraestruturas-da-Rua-dos-Coutinhos-Rua-do-Colegio-Novo-Rua-da-Fonte-Nova-e-Rua-Joaquim-Antonio-de-Aguiar.pdf",
+   "read": "quoted",
+   "closed": "The municipality's site refuses automated reading (403); seen only as a web search quotes it."
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "id": "hotel-central",
+ "kind": "other",
+ "name": {
+  "en": "Hotel Central, house of the Viscountess of Maiorca",
+  "pt": "Hotel Central, casa da Viscondessa de Maiorca",
+  "ru": "Гостиница «Сентрал», дом виконтессы де Майорка"
+ },
+ "also": [
+  "Hotel Central",
+  "Fundação Casa Aninhas"
+ ],
+ "at": [
+  -8.429327,
+  40.211252
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1871,
+ "short": {
+  "en": "The house with the pointed gable at the start of Rua da Sofia. It belonged to a viscountess, and from 1871 it was a hotel for more than a hundred years.",
+  "pt": "A casa de empena em bico no começo da Rua da Sofia. Foi de uma viscondessa e, desde 1871, foi hotel durante mais de cem anos.",
+  "ru": "Дом с треугольным фронтоном в начале улицы Софии. Он принадлежал виконтессе, а с 1871 года больше ста лет был гостиницей."
+ },
+ "life": [
+  {
+   "year": 1866,
+   "what": "founded",
+   "patron": "Joaquim Pedro Nogueira",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Joaquim Pedro Nogueira opens the Hotel Central by the river, in the old inn of Lopes. An advertisement of the hotel gives another year for its founding, 1873.",
+    "pt": "Joaquim Pedro Nogueira abre o Hotel Central junto ao rio, na antiga Hospedaria do Lopes. Um anúncio do próprio hotel dá outro ano de fundação, 1873.",
+    "ru": "Жоаким Педру Ногейра открывает гостиницу «Сентрал» у реки, на старом постоялом дворе Лопеша. В рекламе самой гостиницы стоит другой год основания, 1873."
+   }
+  },
+  {
+   "year": 1871,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The hotel moves to the house of the Viscountess of Maiorca in this square, then Largo de Sansão. When that house was built we did not find.",
+    "pt": "O hotel muda-se para a casa da Viscondessa de Maiorca neste largo, então Largo de Sansão. Não encontrámos quando essa casa se fez.",
+    "ru": "Гостиница переезжает в дом виконтессы де Майорка на этой площади, тогда площади Сансан. Когда построен сам дом, мы не нашли."
+   }
+  },
+  {
+   "year": 1925,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The Gazeta de Coimbra praises its parlour with a piano, its dining room and its kitchen.",
+    "pt": "A Gazeta de Coimbra elogia a sala de visitas com piano, a sala de jantar e a cozinha.",
+    "ru": "«Газета де Коимбра» хвалит гостиную с роялем, столовую и кухню."
+   }
+  },
+  {
+   "year": 2025,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "avenue",
+    "metro"
+   ],
+   "text": {
+    "en": "In March the new street behind the house opens to Rua da Sofia. The town had allowed the back part of the Casa Aninhas, built late in the 20th century, to be pulled down for the square of the new station.",
+    "pt": "Em março, a nova avenida por trás da casa abre-se à Rua da Sofia. A Câmara autorizara a demolição da parte de trás da Casa Aninhas, feita no fim do século XX, para a praça da nova estação.",
+    "ru": "В марте новую улицу позади дома открывают до улицы Софии. Ради площади у новой станции город разрешил снести заднюю часть «Каза Аниньяш», построенную в конце XX века."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "about": true,
+   "to": 1871,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "who": {
+    "en": "The Viscountess of Maiorca",
+    "pt": "A Viscondessa de Maiorca",
+    "ru": "Виконтесса де Майорка"
+   },
+   "how": {
+    "en": "The house was hers when the hotel moved in, in 1871. Which viscountess, the study does not say.",
+    "pt": "A casa era dela quando o hotel entrou, em 1871. O estudo não diz qual viscondessa.",
+    "ru": "Дом был её, когда в 1871 году въехала гостиница. Какая именно виконтесса, в работе не сказано."
+   }
+  }
+ ],
+ "best": {
+  "from": 1920,
+  "to": 1935,
+  "sure": "scholar",
+  "src": [
+   "silva"
+  ],
+  "text": {
+   "en": "In the 1920s the society for the promotion of Coimbra recommended this hotel. It stayed in one family. The owner and manager Artur Mota advertised it under his own name. Trams passed the door, and the guests had a parlour with a piano.",
+   "pt": "Na década de 1920, a Sociedade de Defesa e Propaganda de Coimbra recomendava este hotel. Ficou sempre na mesma família. O proprietário e gerente, Artur Mota, anunciava-o com o seu nome. Os elétricos passavam à porta, e os hóspedes tinham uma sala de visitas com piano.",
+   "ru": "В 1920-е годы гостиницу рекомендовало Общество защиты и пропаганды Коимбры. Дело оставалось в одной семье. Владелец и управляющий Артур Мота печатал рекламу со своим именем. Мимо дверей ходили трамваи, а для гостей была гостиная с роялем."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "silva",
+   "osm"
+  ],
+  "text": {
+   "en": "Praça 8 de Maio 36 to 38. The foundation Casa Aninhas had its rooms here in 2018. There is a restaurant on the ground floor.",
+   "pt": "Praça 8 de Maio, 36 a 38. A Fundação Casa Aninhas tinha aqui as suas salas em 2018. No rés-do-chão há um restaurante.",
+   "ru": "Площадь 8 Мая, 36–38. В 2018 году здесь был фонд «Каза Аниньяш». Внизу ресторан."
+  }
+ },
+ "told": {
+  "en": "Look for the house with a gable like a small temple, and three round-topped windows on every floor. In 1871 it belonged to the Viscountess of Maiorca, and a hotel moved in. It had started five years before, by the river. Here it stood at the best corner in the town: the kings’ church in front, the street of colleges at the side, and later the trams at the door. The name was written along the iron balcony: Hotel Central. In the 1920s the paper praised the kitchen, the dining room and the parlour with its piano. By the study, the hotel stayed here all through the 20th century. Of the viscountess we know only that the house was hers. When it was built, and whether she ever lived in it, we did not find.",
+  "pt": "Procure a casa com empena de templo pequeno, três janelas de arco em cada andar. Em 1871 era da Viscondessa de Maiorca, e entrou nela um hotel. Começara cinco anos antes, junto ao rio. Aqui ficou na melhor esquina da cidade: a igreja dos reis em frente, a rua dos colégios ao lado e, mais tarde, os elétricos à porta. O nome estava escrito ao longo da varanda de ferro: Hotel Central. Na década de 1920 o jornal elogiava a cozinha, a sala de jantar e a sala de visitas com piano. Segundo o estudo, o hotel ficou aqui durante todo o século XX. Da viscondessa sabemos só que a casa era sua. Quando se fez, e se ela alguma vez cá morou, não encontrámos.",
+  "ru": "Найдите дом с фронтоном, как у маленького храма, и с тремя полукруглыми окнами на каждом этаже. В 1871 году он принадлежал виконтессе де Майорка, и сюда въехала гостиница. Начиналась она пятью годами раньше, у реки. Здесь ей достался лучший угол города: впереди церковь с могилами королей, сбоку улица колледжей, а позже и трамваи у дверей. Имя написали вдоль железного балкона: Hotel Central. В 1920-е годы газета хвалила кухню, столовую и гостиную с роялем. По словам исследовательницы, гостиница прожила тут весь XX век. О виконтессе мы знаем только то, что дом был её. Когда его построили и жила ли она в нём сама, мы не нашли."
+ },
+ "looks": [
+  {
+   "from": 1920,
+   "sure": "document",
+   "src": [
+    "silva"
+   ],
+   "text": "Front of three axes, about 10 metres wide, four floors, ending in a low triangular gable with a stone moulding and a small keystone. Ground floor: three round-arched doors, the middle one the entrance. First floor: three round-arched French windows on one long iron balcony that once carried the board HOTEL CENTRAL. Second floor: three round-arched French windows, each with its own low iron rail. A thick stone cornice. Gable floor: a middle round-arched window with a small balcony and two smaller ones that have carved volutes left beside them, so they were once wider. Walls pale grey-blue in 2018, frames of pale stone."
+  }
+ ],
+ "pictures": [
+  "alta/c1911-1940-trams-praca-8-de-maio-and-rua-da-sofia-alta-412.jpg"
+ ],
+ "open": [
+  "The number: Silva says no. 30; the advertisement she prints says Praça 8 de Maio, 37, and the photograph of about 1925 and the map agree with 36-38. No. 30 today is a small shop on the other side of the corner house.",
+  "The founding: 1866 by the newspaper of that year, 1873 by the hotel’s own advertisement.",
+  "When the house was built, and when it got its gabled front: not found. The year 1871 is only the first we have.",
+  "Who was meant by the Viscountess of Maiorca in 1871: not found.",
+  "Whether the back part has already been pulled down: the town’s page speaks only of the permission."
+ ],
+ "sources": [
+  {
+   "id": "silva",
+   "author": "Sara Silva",
+   "title": "A Hotelaria Coimbrã dos anos 20: dos pequenos hotéis à utopia do Grande Hotel",
+   "year": 2018,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/82437",
+   "read": "pages",
+   "file": "library/silva-2018-hotelaria/text.txt",
+   "page": "pp. 60-62 and the advertisement among the figures"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap, house numbers and shops of Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/today26-osm-2026-12-25/11.xml",
+   "page": "Praça 8 de Maio 30-38"
+  },
+  {
+   "id": "avenue",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Avenida Central vai abrir no próximo sábado",
+   "year": 2025,
+   "url": "https://www.coimbra.pt/2025/03/avenida-central-vai-abrir-no-proximo-sabado/",
+   "read": "whole",
+   "file": "library/today26-avenida-central/text.txt"
+  },
+  {
+   "id": "metro",
+   "title": "Andanças na arqueologia urbana da cidade de Coimbra: um historial de duas décadas do processo Metro Mondego, in Arqueologia em Portugal 2023",
+   "year": 2023,
+   "url": "https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/IV_congresso_actas/Artigos/G09/Artigo9.6_IVCongAAP.pdf",
+   "read": "pages",
+   "file": "library/aap-iv-9-6/text.txt",
+   "page": "p. 2169, note 21: plot 24 is the back of the Casa Aninhas",
+   "author": "António Batarda Fernandes"
+  }
+ ]
+}

@@ -1,0 +1,569 @@
+{
+ "id": "santa-clara-a-nova",
+ "kind": "monastery",
+ "name": {
+  "en": "New Santa Clara",
+  "pt": "Santa Clara-a-Nova",
+  "ru": "Новая Санта-Клара"
+ },
+ "also": [
+  "Convento de Santa Clara",
+  "Convento da Rainha Santa Isabel",
+  "Mosteiro de Santa Clara do Monte da Esperança"
+ ],
+ "at": [
+  -8.437773,
+  40.202851
+ ],
+ "atSure": "sure",
+ "of": [
+  "santa-clara-nova"
+ ],
+ "stands": "altered",
+ "from": 1649,
+ "short": {
+  "en": "The convent the king built on the hill when the river had won. It keeps the body of Queen Isabel, patron of the city, in a tomb of silver and crystal. It has been a convent, a school and a barracks; a hotel has been promised.",
+  "pt": "O convento que o rei mandou fazer no monte quando o rio venceu. Guarda o corpo da rainha D. Isabel, padroeira da cidade, num túmulo de prata e cristal. Foi convento, colégio e quartel; está prometido um hotel.",
+  "ru": "Монастырь, который король построил на горе, когда победила река. В нём, в гробнице из серебра и хрусталя, лежит королева Изабел, покровительница города. Здесь были монастырь, школа и казарма, а теперь обещают гостиницу."
+ },
+ "life": [
+  {
+   "year": 1647,
+   "what": "founded",
+   "patron": "D. João IV",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 12 December King João IV ordered a new convent on the Monte da Esperança, by the little chapel there. The Crown was to pay for it.",
+    "pt": "A 12 de dezembro, D. João IV mandou fazer um convento novo no Monte da Esperança, junto à ermida que lá havia. Pagava a Coroa.",
+    "ru": "12 декабря король Жуан IV велел построить новый монастырь на горе Эшперанса, у стоявшей там часовни. Платить должна была казна."
+   }
+  },
+  {
+   "year": 1648,
+   "what": "event",
+   "patron": "D. João IV",
+   "master": "Frei João Turriano",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The plan was given on 4 November to Friar João Turriano, a Benedictine and the chief engineer of the realm. The king wanted a rich chancel, since kings might be buried in it, and rooms next door for his own family.",
+    "pt": "A 4 de novembro, o risco foi confiado a frei João Turriano, beneditino e engenheiro-mor do reino. O rei queria uma capela-mor rica, onde talvez se sepultassem reis, e aposentos ao lado para a sua família.",
+    "ru": "4 ноября план поручили брату Жуану Турриану, бенедиктинцу и главному инженеру королевства. Король хотел богатый алтарный придел, где, возможно, лягут короли, и покои рядом для своей семьи."
+   }
+  },
+  {
+   "year": 1649,
+   "what": "built",
+   "patron": "D. João IV",
+   "master": "Domingos de Freitas; Pedro de Freitas (desde 1655)",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "guedes",
+    "botelho",
+    "guia"
+   ],
+   "text": {
+    "en": "The first stone was laid on 3 July by the rector of the University, Manuel de Saldanha. He put gold and silver coins under it for the king, and the town's judge put some for the town. The dormitories were built first, because the nuns could not wait.",
+    "pt": "A primeira pedra foi lançada a 3 de julho pelo reitor da Universidade, D. Manuel de Saldanha. Pôs debaixo dela moedas de ouro e prata em nome do rei, e o juiz de fora outras em nome da cidade. Começou-se pelos dormitórios, porque as freiras não podiam esperar.",
+    "ru": "Первый камень 3 июля заложил ректор университета Мануэл де Салданья. Под камень он положил золотые и серебряные монеты от короля, а городской судья от города. Начали со спален, потому что монахини ждать не могли."
+   }
+  },
+  {
+   "year": 1677,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "guedes",
+    "guia"
+   ],
+   "text": {
+    "en": "On 29 October the queen's body, her stone tomb and the altars of the old church were taken up the hill, the body in a great procession with seventy-four nuns. The silver coffin was locked with three keys: for the regent, the bishop and the abbess. The new church was not ready, and a hall by the refectory served for it.",
+    "pt": "A 29 de outubro subiram ao monte o corpo da rainha, o túmulo de pedra e altares da igreja velha; o corpo em grande procissão, com setenta e quatro freiras. O cofre de prata fechou-se com três chaves: uma para o regente, outra para o bispo, outra para a abadessa. A igreja nova não estava pronta e serviu uma sala junto ao refeitório.",
+    "ru": "29 октября на гору подняли тело королевы, её каменную гробницу и алтари старой церкви; тело несли большим крестным ходом, шли семьдесят четыре монахини. Серебряный ковчег заперли на три ключа, их получили регент, епископ и аббатиса. Новая церковь не была готова, служили в зале у трапезной."
+   }
+  },
+  {
+   "year": 1692,
+   "until": 1693,
+   "what": "added",
+   "master": "António Gomes; Domingos Nunes; Domingos Lopes",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Two carvers from Porto, António Gomes and Domingos Nunes, were hired to make eleven gilded altarpieces. The high altar of Domingos Lopes came out too big, and the chancel had to be made five palms longer.",
+    "pt": "Dois entalhadores do Porto, António Gomes e Domingos Nunes, foram contratados para onze retábulos dourados. O retábulo-mor, de Domingos Lopes, saiu grande demais e foi preciso alongar a capela-mor cinco palmos.",
+    "ru": "Двух резчиков из Порту, Антониу Гомеша и Домингуша Нунеша, наняли вырезать одиннадцать золочёных алтарей. Главный алтарь работы Домингуша Лопеша вышел слишком большим, и апсиду пришлось удлинить на пять пядей."
+   }
+  },
+  {
+   "year": 1696,
+   "what": "built",
+   "master": "Mateus do Couto; Manuel do Couto",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The church was hallowed on 26 June. On 3 July the queen's coffin was set in the silver tomb over the high altar. Her old stone tomb was put in the nuns' lower choir.",
+    "pt": "A igreja foi sagrada a 26 de junho. A 3 de julho, o caixão da rainha foi posto no túmulo de prata, sobre o altar-mor. O velho túmulo de pedra ficou no coro baixo das freiras.",
+    "ru": "26 июня церковь освятили. 3 июля гроб королевы поставили в серебряную гробницу над главным алтарём. Старую каменную гробницу поместили на нижних хорах монахинь."
+   }
+  },
+  {
+   "year": 1704,
+   "until": 1760,
+   "what": "added",
+   "master": "Manuel do Couto; Custódio Vieira; Carlos Mardel",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Manuel do Couto drew the cloister. One side of it began to give way in 1734 and was taken down. Custódio Vieira drew it anew, Carlos Mardel went on with the work and declared it finished in 1760.",
+    "pt": "Manuel do Couto desenhou o claustro. Uma das alas começou a ceder em 1734 e foi demolida. Custódio Vieira refez o projeto, Carlos Mardel continuou a obra e deu-a por concluída em 1760.",
+    "ru": "Клуатр начертил Мануэл ду Коуту. В 1734 году одна сторона стала оседать, и её разобрали. Новый проект сделал Куштодиу Виейра, продолжил работу Карлуш Мардел и в 1760 году объявил её законченной."
+   }
+  },
+  {
+   "year": 1810,
+   "until": 1814,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "In the years of the French invasions the nuns walled the silver tomb up in one of the cells. It stayed hidden until 1814.",
+    "pt": "Nos anos das invasões francesas, as freiras emparedaram o túmulo de prata numa cela. Ficou escondido até 1814.",
+    "ru": "Во время французских нашествий монахини замуровали серебряную гробницу в одной из келий. Она простояла спрятанной до 1814 года."
+   }
+  },
+  {
+   "year": 1834,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The religious orders were abolished. Decrees of 1835 and 1837 let the houses of nuns stand until the last nun in each had died.",
+    "pt": "As ordens religiosas foram extintas. Decretos de 1835 e 1837 deixaram durar as casas femininas até morrer nelas a última freira.",
+    "ru": "Монашеские ордена упразднили. Указы 1835 и 1837 годов позволили женским обителям существовать, пока в них не умрёт последняя монахиня."
+   }
+  },
+  {
+   "year": 1860,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The silver tomb with the queen's body was taken down from the high altar and moved to the nuns' upper choir. Today it is over the high altar again.",
+    "pt": "O túmulo de prata com o corpo da rainha desceu do altar-mor e passou para o coro alto das freiras. Hoje está de novo sobre o altar-mor.",
+    "ru": "Серебряную гробницу с телом королевы сняли с главного алтаря и перенесли на верхние хоры монахинь. Сейчас она снова над главным алтарём."
+   }
+  },
+  {
+   "year": 1886,
+   "until": 1891,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "guedes"
+   ],
+   "text": {
+    "en": "Maria Antónia do Patrocínio, the last nun of Santa Clara, died in January at eighty-four. A sister from Sandelgas, whose community had been given shelter here in 1848, lived on alone until 10 June 1891.",
+    "pt": "Em janeiro morreu, com oitenta e quatro anos, Maria Antónia do Patrocínio, a última freira de Santa Clara. Uma irmã de Sandelgas, cuja comunidade fora acolhida aqui em 1848, viveu ainda sozinha até 10 de junho de 1891.",
+    "ru": "В январе в восемьдесят четыре года умерла Мария Антония ду Патросиниу, последняя монахиня Санта-Клары. Одна сестра из Санделгаша, чью общину приютили здесь в 1848 году, прожила в доме одна до 10 июня 1891 года."
+   }
+  },
+  {
+   "year": 1896,
+   "what": "changed",
+   "patron": "Rainha D. Amélia (imagem)",
+   "master": "António Teixeira Lopes (imagem)",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The Sisters of Saint Joseph of Cluny opened a missionary college in the north part. The same year a new image of the queen by Teixeira Lopes, ordered by Queen Amélia, was blessed in the church.",
+    "pt": "As irmãs de São José de Cluny abriram um colégio missionário na parte norte. No mesmo ano foi benzida na igreja a nova imagem da rainha, de Teixeira Lopes, encomenda da rainha D. Amélia.",
+    "ru": "Сёстры святого Иосифа из Клюни открыли в северной части миссионерскую школу. В том же году в церкви освятили новую статую королевы работы Тейшейры Лопеша, заказанную королевой Амелией."
+   }
+  },
+  {
+   "year": 1910,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The republic closed the college. The brotherhood of the Holy Queen, which already had the church, was given the choirs and the cloister too. The army took the rest: an infantry regiment and a machine-gun group.",
+    "pt": "A República extinguiu o colégio. À Confraria da Rainha Santa, que já tinha a igreja, cederam-se também os coros e o claustro. O resto foi para o exército: um regimento de infantaria e um grupo de metralhadoras.",
+    "ru": "Республика закрыла школу. Братству Святой королевы, у которого уже была церковь, отдали ещё хоры и клуатр. Остальное заняла армия: пехотный полк и пулемётная группа."
+   },
+   "until": 1911
+  },
+  {
+   "year": 1954,
+   "what": "added",
+   "master": "Luís Benavente; Álvaro de Brée",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "A statue of the queen by Álvaro de Brée was made for the new forecourt laid out by Luís Benavente.",
+    "pt": "Para o novo adro, traçado por Luís Benavente, fez-se uma estátua da rainha, de Álvaro de Brée.",
+    "ru": "Для новой площадки перед церковью, которую распланировал Луиш Бенавенте, Алвару де Бре сделал статую королевы."
+   }
+  },
+  {
+   "year": 1978,
+   "until": 1994,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "From 1978 to 1993 the army's selection centre for recruits was in the barracks. In 1994 a battalion of the medical service came from Setúbal.",
+    "pt": "De 1978 a 1993 esteve no quartel o centro de seleção de recrutas do exército. Em 1994 veio de Setúbal o Batalhão do Serviço de Saúde.",
+    "ru": "С 1978 по 1993 год в казарме был армейский центр отбора призывников. В 1994-м из Сетубала сюда перевели медицинский батальон."
+   }
+  },
+  {
+   "year": 2016,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "dn2016"
+   ],
+   "text": {
+    "en": "The army had lately gone and its part stood empty. On 28 December it was put on the state's list of thirty buildings to be let for hotels.",
+    "pt": "O exército saíra havia pouco e a sua parte estava vazia. A 28 de dezembro entrou na lista de trinta imóveis que o Estado queria concessionar para hotéis.",
+    "ru": "Армия незадолго до того ушла, и её часть пустовала. 28 декабря её внесли в список тридцати зданий, которые государство сдаёт под гостиницы."
+   }
+  },
+  {
+   "year": 2024,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "rtp"
+   ],
+   "text": {
+    "en": "In May the firm Soft Time signed for the barracks for fifty years, to make a five-star hotel. The contract gave it two years to finish the plans and the works.",
+    "pt": "Em maio, a empresa Soft Time assinou a concessão do quartel por cinquenta anos, para um hotel de cinco estrelas. O contrato dava-lhe dois anos para licenciar e concluir as obras.",
+    "ru": "В мае фирма Soft Time получила казарму на пятьдесят лет под пятизвёздочную гостиницу. По договору на проект и стройку давали два года."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1649,
+   "to": 1891,
+   "who": {
+    "en": "Nuns of Santa Clara, under the Crown's patronage",
+    "pt": "Freiras de Santa Clara, do padroado real",
+    "ru": "Монахини Санта-Клары под покровительством короны"
+   },
+   "how": {
+    "en": "Built and paid for by the Crown; the nuns kept the use of it until the last of them died.",
+    "pt": "Construído e pago pela Coroa; as freiras tiveram o uso até morrer a última.",
+    "ru": "Построен на деньги короны; монахини пользовались им, пока не умерла последняя."
+   },
+   "sure": "document",
+   "src": [
+    "sipa",
+    "guedes"
+   ]
+  },
+  {
+   "from": 1891,
+   "who": {
+    "en": "The Portuguese state",
+    "pt": "Estado português",
+    "ru": "Португальское государство"
+   },
+   "how": {
+    "en": "The house closed for good when the last nun died. The army had the convent part from 1910 or 1911 until some years before 2016.",
+    "pt": "A casa extinguiu-se com a morte da última freira. O exército teve a parte conventual desde 1910 ou 1911 até poucos anos antes de 2016.",
+    "ru": "Обитель закрылась со смертью последней монахини. Жилые корпуса занимала армия: с 1910 или 1911 года и почти до 2016-го."
+   },
+   "sure": "document",
+   "src": [
+    "sipa"
+   ]
+  },
+  {
+   "from": 1891,
+   "who": {
+    "en": "Confraria da Rainha Santa Isabel, for the church, the choirs and the cloister",
+    "pt": "Confraria da Rainha Santa Isabel, quanto à igreja, coros e claustro",
+    "ru": "Братство Святой королевы Изабел: церковь, хоры и клуатр"
+   },
+   "how": {
+    "en": "Left alone to look after the church in 1891; its right was confirmed by decrees of 1897 and 1898. The choirs and the cloister were ceded to it in 1910.",
+    "pt": "Ficou sozinha a cuidar da igreja em 1891; os decretos de 1897 e 1898 confirmaram-lhe a posse. Os coros e o claustro foram-lhe cedidos em 1910.",
+    "ru": "В 1891 году осталось одно смотреть за церковью; права подтвердили указами 1897 и 1898 годов. Хоры и клуатр ему передали в 1910-м."
+   },
+   "sure": "document",
+   "src": [
+    "sipa"
+   ]
+  },
+  {
+   "from": 2024,
+   "who": {
+    "en": "Soft Time, holder of the hotel concession",
+    "pt": "Soft Time, concessionária do hotel",
+    "ru": "Фирма Soft Time, держатель концессии на гостиницу"
+   },
+   "how": {
+    "en": "Fifty-year contract of May 2024 for the barracks, under the state programme Revive. In 2026 the council spoke of ending it.",
+    "pt": "Contrato de cinquenta anos para o quartel, de maio de 2024, no programa estatal Revive. Em 2026 a Câmara falava em rescindi-lo.",
+    "ru": "Договор на казарму на пятьдесят лет, май 2024 года, государственная программа Revive. В 2026 году в мэрии заговорили о его расторжении."
+   },
+   "sure": "press",
+   "src": [
+    "rtp"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1677,
+  "to": 1760,
+  "sure": "document",
+  "src": [
+   "sipa",
+   "guia",
+   "trindade"
+  ],
+  "text": {
+   "en": "In 1681 eighty nuns and four girl boarders lived here, though the house had means for only seventy. Royal architects came from Lisbon to look after the work. The abbesses had altars gilded, walls painted and organs built; the nuns' choir has seventy-eight stalls. Every year on 29 October the cathedral chapter climbed the hill to say mass for the day the queen moved. In 1669 Cosimo de' Medici had already come to the grille of the old house to hear the sisters sing.",
+   "pt": "Em 1681 viviam aqui oitenta freiras e quatro educandas, embora a casa só tivesse rendas para setenta. De Lisboa vinham arquitetos régios vigiar a obra. As abadessas mandavam dourar altares, pintar paredes e fazer órgãos; o coro tem setenta e oito cadeiras. Todos os anos, a 29 de outubro, o cabido da Sé subia o monte para dizer missa no dia da mudança da rainha. Já em 1669 Cosme de Médicis fora à grade da casa velha ouvir cantar as irmãs.",
+   "ru": "В 1681 году здесь жили восемьдесят монахинь и четыре воспитанницы, хотя средств у обители хватало только на семьдесят. Присматривать за стройкой приезжали королевские архитекторы из Лиссабона. Аббатисы заказывали позолоту алтарей, роспись стен, органы; на хорах монахинь семьдесят восемь кресел. Каждый год 29 октября соборный капитул поднимался на гору служить мессу в день переезда королевы. Ещё в 1669 году к решётке старого дома приходил послушать пение сестёр Козимо Медичи."
+  }
+ },
+ "today": {
+  "sure": "press",
+  "src": [
+   "rtp",
+   "rtp2",
+   "sipa"
+  ],
+  "text": {
+   "en": "The church, the choirs and the cloister are in the care of the brotherhood and can be visited. The barracks part stands empty except when the Anozero art biennial uses it. In 2026 the council had still seen no plans for the hotel; its head said the contract might be ended and the tender opened again.",
+   "pt": "A igreja, os coros e o claustro estão ao cuidado da Confraria e podem visitar-se. A parte do quartel está vazia, salvo quando recebe a bienal de arte Anozero. Em 2026 a Câmara ainda não vira projetos do hotel; a presidente admitiu a rescisão do contrato e um novo concurso.",
+   "ru": "О церкви, хорах и клуатре заботится братство, их можно посетить. Казарма пустует, только на время биеннале Anozero её занимают художники. В 2026 году мэрия всё ещё не получила проекта гостиницы; её глава допустила, что договор расторгнут и объявят новый конкурс."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "When officials came in 1887 to list the works of art for the museums, the one sister left refused to have some of them written down. They were her own, she said. The list was never finished.",
+    "pt": "Em 1887, quando vieram fazer a lista das obras de arte para os museus, a única freira que restava não deixou inscrever algumas. Eram dela, dizia. A lista ficou por acabar.",
+    "ru": "В 1887 году чиновники пришли составлять опись искусства для музеев. Единственная оставшаяся монахиня кое-что записать не дала: мол, это её собственное. Опись так и не закончили."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "guia",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "A thick iron chain lay in the forecourt, one end fixed to the wall. It was the sign of an old right of the convent: whoever took refuge there could not be arrested. By 1867 it was only a keepsake.",
+    "pt": "No adro havia uma grossa corrente de ferro, presa à parede por uma ponta. Era o sinal de um velho privilégio do convento: quem ali se acolhesse não podia ser preso. Em 1867 já não passava de uma recordação.",
+    "ru": "Во дворе лежала толстая железная цепь, одним концом закреплённая в стене. Она напоминала о старом праве монастыря: укрывшегося здесь нельзя было арестовать. К 1867 году от права осталась одна память."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "In 1933 the brotherhood and the War Ministry signed a contract over the rain water in the cisterns: half for the cloister garden, half for the soldiers.",
+    "pt": "Em 1933, a Confraria e o Ministério da Guerra assinaram um contrato sobre a água das cisternas: metade para o jardim do claustro, metade para os soldados.",
+    "ru": "В 1933 году братство и военное министерство заключили договор о воде в цистернах: половина на сад клуатра, половина солдатам."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "In 1908, between the nuns and the soldiers, some women asked to be let in. They were given cells in the old convent to live in.",
+    "pt": "Em 1908, entre as freiras e os soldados, algumas mulheres pediram abrigo. Deram-lhes celas do velho convento para lá viverem.",
+    "ru": "В 1908 году, когда монахинь уже не было, а солдат ещё не было, приюта попросили несколько женщин. Им дали для жилья кельи."
+   }
+  }
+ ],
+ "told": {
+  "en": "The nuns asked for dry ground, and the king gave them a hill. In 1649 the masons began with the dormitories, because down by the river the water was already in the church. It took twenty-eight years before they could move. On 29 October 1677 they walked up with the coffin of their queen, dead for more than three hundred years. It had three locks, and the regent, the bishop and the abbess each had a key. The church was ready in 1696. The carved high altar did not fit, so the chancel was made longer. Isabel was laid over it in silver and crystal. When the French came, the nuns bricked the silver up in a cell. After 1834 the law let the house live only as long as its nuns. The last nun of Santa Clara died in 1886. A sister from another convent, who had found shelter here, stayed on alone until 1891. Then came a missionary college, and after it soldiers, for the greater part of a century. Behind the same wall the queen's brotherhood kept the church. The soldiers have gone. The long barracks waits for a hotel that has not come.",
+  "pt": "As freiras pediram terra seca e o rei deu-lhes um monte. Em 1649, os pedreiros começaram pelos dormitórios, porque lá em baixo, junto ao rio, a água já andava dentro da igreja. Passaram vinte e oito anos até à mudança. A 29 de outubro de 1677 subiram com o caixão da sua rainha, morta havia mais de trezentos anos. Tinha três fechaduras, e o regente, o bispo e a abadessa ficaram cada um com sua chave. A igreja ficou pronta em 1696. O retábulo-mor não cabia, e alongou-se a capela. Isabel foi posta por cima, em prata e cristal. Quando vieram os franceses, as freiras emparedaram a prata numa cela. Depois de 1834, a lei só deixava viver a casa enquanto vivessem as freiras. A última de Santa Clara morreu em 1886. Uma irmã de outro convento, que aqui achara abrigo, ficou sozinha até 1891. Veio depois um colégio missionário e, a seguir, soldados, durante a maior parte de um século. Do outro lado da mesma parede, a confraria da rainha guardou a igreja. Os soldados já saíram. O comprido quartel espera por um hotel que não chega.",
+  "ru": "Монахини просили сухой земли, и король дал им гору. В 1649 году каменщики начали со спален: внизу, у реки, вода уже стояла в церкви. До переезда прошло двадцать восемь лет. 29 октября 1677 года сёстры поднялись на гору с гробом своей королевы, умершей больше трёхсот лет назад. На ковчеге было три замка, и ключи получили регент, епископ и аббатиса. Церковь закончили в 1696 году. Резной главный алтарь не поместился, и апсиду удлинили. Над ним, в серебре и хрустале, положили Изабел. Когда пришли французы, монахини замуровали серебро в келье. После 1834 года закон позволял обители жить, только пока живы её монахини. Последняя сестра Санта-Клары умерла в 1886 году. Монахиня из другой обители, нашедшая здесь приют, прожила в доме одна до 1891 года. Потом была миссионерская школа, а после неё, большую часть века, солдаты. За той же стеной церковь берегло братство королевы. Солдаты ушли. Длинная казарма ждёт гостиницу, которая всё не приходит."
+ },
+ "looks": [
+  {
+   "from": 1677,
+   "to": 1910,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "On the brow of the hill, end-on to the slope and seen from the whole town: a very long plain dormitory range of two storeys towards the river, rows of small square windows, white plaster with limestone trim, tiled roofs, and a lookout tower at each end. A walled enclosure behind with olive groves and orchards."
+  },
+  {
+   "from": 1696,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "The church stands along the range and is entered from its long east side, as nuns' churches are: six giant plain pilasters with ball finials, five bays, square-headed windows high up, a doorway with triple Tuscan pilasters and the royal arms held by two angels. Inside one nave with a coffered barrel vault, gilded altars all along the walls, a chancel narrower and lower."
+  },
+  {
+   "from": 1760,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "The cloister: four sides of seven bays, two storeys. Heavy round arches below; above, balcony windows between niches framed by Ionic columns with little pediments; a stone balustrade with urns and ball finials on top. Each corner is rounded, with a niche and a half-round basin with dolphins. Raised flower beds and a column with the Virgin in the middle."
+  },
+  {
+   "from": 1911,
+   "to": 2016,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "The barracks: brick and concrete sheds, workshops and drill grounds on the west side behind the convent; the enclosure wall and its two gates kept. The forecourt to the south planted with trees; since 1954 the queen's statue stands in it."
+  }
+ ],
+ "pictures": [
+  "portugal/c1955-1975-aerial-santa-clara-a-nova-colour-portugal-400.jpg",
+  "books/c1880-1903-biel-convento-santa-clara-books-24.jpg",
+  "books/c1880-1903-biel-santa-clara-cloister-books-25.jpg",
+  "books/c1880-1903-biel-silver-tomb-queen-isabel-books-27.jpg",
+  "books/c1880-1903-biel-tomb-queen-isabel-books-26.jpg",
+  "commons/c1830-mondego-old-bridge-and-convents-lemos-commons-167.jpg"
+ ],
+ "open": [
+  "The day of the first stone: 3 July 1649 in the heritage sheet, in Guedes and in the inscription once laid with it; 4 August in Botelho's book of 1733.",
+  "The king's order to move: 12 December 1647 in the heritage sheet, 2 July 1647 in Rita da Cruz's thesis on the old convent.",
+  "The cloister: Carlos Mardel declared it finished in 1760, but a royal order of 23 December 1773 says the works were not done yet.",
+  "The last nun's death: 28 January 1886 in the heritage sheet, 29 January in Guedes.",
+  "When the silver tomb came back from the upper choir, where it was put in 1860, to the high altar.",
+  "The army's last year in the house: the last unit we know of came in 1994, and in September 2016 a newspaper wrote that the army had left not long before.",
+  "RTP's page on the concession bears no date; it says 'about two years' after the contract of May 2024. Whether the contract was ended later in 2026 we do not know.",
+  "Opening hours and the price of a visit: the ticket sellers' pages disagree; ask the brotherhood."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Mosteiro de Santa Clara-a-Nova, IPA.00002678",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2678",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-4efb94/original.html"
+  },
+  {
+   "id": "guedes",
+   "author": "Gracinda Guedes",
+   "title": "Convento de Santa Clara de Coimbra: inventário do acervo documental, Boletim do AUC XXV",
+   "year": 2012,
+   "page": "pp. 41-48",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/25_2/361/3067",
+   "read": "pages",
+   "file": "library/auc-santa-clara-2012/guedes-2012-convento-de-santa-clara-de-coimbra-inventario-do-acervo-auc-santa-clara-2012.pdf"
+  },
+  {
+   "id": "botelho",
+   "author": "Bernardo de Brito Botelho",
+   "title": "Historia breve de Coimbra",
+   "year": 1733,
+   "page": "pp. 43-44",
+   "url": "https://archive.org/download/historiabrevedec00brit/historiabrevedec00brit_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/botelho.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "ch. IV, pp. 93-107",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 228-234",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "trindade",
+   "author": "S. D. Trindade; L. I. Gambini",
+   "title": "Mosteiro de Santa Clara-a-Velha (as quoted by the blog A'Cerca de Coimbra)",
+   "page": "pp. 27-28",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171649/https://acercadecoimbra.blogs.sapo.pt/coimbra-morte-de-ines-de-castro-e-28973",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-morte-de-ines-de-castro-e-28973.html"
+  },
+  {
+   "id": "rtp",
+   "author": "Lusa / RTP",
+   "title": "Concessão para Mosteiro de Santa Clara-a-Nova em Coimbra poderá ser rescindida",
+   "year": 2026,
+   "url": "https://www.rtp.pt/noticias/economia/concessao-para-mosteiro-de-santa-clara-a-nova-em-coimbra-podera-ser-rescindida_n1740727",
+   "read": "whole",
+   "file": "library/web/rtp-pt-noticias-economia-concessao-para-mosteiro-de-santa-clara-a-nova-43aabd/original.html"
+  },
+  {
+   "id": "rtp2",
+   "author": "Lusa / RTP",
+   "title": "Bienal Anozero em Coimbra mantém-se no Mosteiro de Santa Clara-a-Nova em 2026",
+   "year": 2025,
+   "url": "https://www.rtp.pt/noticias/cultura/bienal-anozero-em-coimbra-mantem-se-no-mosteiro-de-santa-clara-a-nova-em-2026_n1667207",
+   "read": "whole",
+   "file": "library/web/rtp-pt-noticias-cultura-bienal-anozero-em-coimbra-mantem-se-no-mosteir-593af7/original.html"
+  },
+  {
+   "id": "dn2016",
+   "author": "Diário de Notícias",
+   "title": "Convento de Santa Clara a Nova vai ser hotel (22 September 2016)",
+   "year": 2016,
+   "url": "https://www.dn.pt/artes/convento-de-santa-clara-a-nova-vai-ser-hotel-5402334.html",
+   "read": "whole",
+   "file": "library/web/dn-pt-artes-convento-de-santa-clara-a-nova-vai-ser-hotel-5402334-html-561e4c/original.html"
+  }
+ ]
+}

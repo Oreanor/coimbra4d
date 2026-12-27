@@ -1,0 +1,4930 @@
+{
+ "about": "What was seen by eye when the catalogues were joined; read by merge.py. The collectors own files stay as they are.",
+ "records": {
+  "alta-3": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2013,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "the drawing is of 2013 over the plan of 1934"
+  },
+  "alta-198": {
+   "set": {
+    "year_from": 1836,
+    "year_to": 1964,
+    "year_sure": false,
+    "depicts_from": 1772,
+    "depicts_to": 1773
+   },
+   "why": "a later copy; it shows the castle in 1772-1773"
+  },
+  "alta-199": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1930,
+    "year_sure": false,
+    "depicts_from": 1800,
+    "depicts_to": 1836
+   },
+   "why": "a reconstruction made later (not after 1964); it shows the gate before 1836 printed by A. de Vasconcelos in 1930; the gate was taken down in 1836, so it is drawn from memory or older pictures (inferred)"
+  },
+  "alta-261": {
+   "set": {
+    "year_from": 1999,
+    "year_to": 1999,
+    "year_sure": true,
+    "depicts_from": 1565,
+    "depicts_to": 1565
+   },
+   "why": "the drawing is of 1999"
+  },
+  "alta-265": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1773,
+    "depicts_to": 1773
+   },
+   "why": "the drawing is of 2010"
+  },
+  "alta-289": {
+   "set": {
+    "year_from": 2008,
+    "year_to": 2008,
+    "year_sure": true,
+    "depicts_from": 1200,
+    "depicts_to": 1400
+   },
+   "why": "the drawing is of 2008 (Alarcao) a scholar's drawing",
+   "add": [
+    "reconstruction"
+   ]
+  },
+  "alta-290": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1325,
+    "depicts_to": 1357
+   },
+   "why": "the drawing is of 2005 (Pimentel) the same drawing in Pimentel's book is given to the time of Afonso IV",
+   "add": [
+    "reconstruction"
+   ]
+  },
+  "alta-291": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1325,
+    "depicts_to": 1357
+   },
+   "why": "the drawing is of 2005 (Pimentel) the same drawing in Pimentel's book is given to the time of Afonso IV",
+   "add": [
+    "reconstruction"
+   ]
+  },
+  "alta-292": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1561,
+    "depicts_to": 1600
+   },
+   "why": "the drawing is of 2005 (Pimentel) the same drawing stands in Pimentel's book (gaps1-462), where it shows the palace with its first clock tower",
+   "add": [
+    "reconstruction",
+    "tower",
+    "via-latina"
+   ]
+  },
+  "alta-293": {
+   "set": {
+    "year_from": 2008,
+    "year_to": 2008,
+    "year_sure": true,
+    "depicts_from": 1200,
+    "depicts_to": 1400
+   },
+   "why": "the drawing is of 2008 (Alarcao) a scholar's drawing",
+   "add": [
+    "reconstruction"
+   ]
+  },
+  "alta-294": {
+   "set": {
+    "year_from": 2002,
+    "year_to": 2002,
+    "year_sure": true,
+    "depicts_from": 1300,
+    "depicts_to": 1500
+   },
+   "why": "the drawing is of 2002 a scholar's drawing",
+   "add": [
+    "reconstruction"
+   ]
+  },
+  "alta-307": {
+   "set": {
+    "year_from": 1938,
+    "year_to": 1938,
+    "year_sure": true,
+    "depicts_from": 1713,
+    "depicts_to": 1873
+   },
+   "why": "the plan is of 1938; the college it shows was gone by then"
+  },
+  "alta-311": {
+   "set": {
+    "year_from": 1938,
+    "year_to": 1938,
+    "year_sure": true,
+    "depicts_from": 1500,
+    "depicts_to": 1834
+   },
+   "why": "the plan is of 1938"
+  },
+  "alta-313": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1938,
+    "year_sure": false,
+    "depicts_from": 1700,
+    "depicts_to": 1834
+   },
+   "why": "printed in 1938; the drawing's own date is not given"
+  },
+  "alta-320": {
+   "set": {
+    "year_from": 2006,
+    "year_to": 2006,
+    "year_sure": true,
+    "depicts_from": 1100,
+    "depicts_to": 1994
+   },
+   "why": "the plan is of 2006"
+  },
+  "alta-328": {
+   "set": {
+    "year_from": 1999,
+    "year_to": 1999,
+    "year_sure": true,
+    "depicts_from": 1550,
+    "depicts_to": 1700
+   },
+   "why": "the drawing is of 1999 (Lobo) time shown"
+  },
+  "alta-329": {
+   "set": {
+    "year_from": 1999,
+    "year_to": 1999,
+    "year_sure": true,
+    "depicts_from": 1550,
+    "depicts_to": 1772
+   },
+   "why": "the drawing is of 1999 (Lobo) time shown"
+  },
+  "alta-330": {
+   "set": {
+    "year_from": 1999,
+    "year_to": 1999,
+    "year_sure": true,
+    "depicts_from": 1780,
+    "depicts_to": 1780
+   },
+   "why": "the drawing is of 1999 (Lobo) time shown"
+  },
+  "alta-333": {
+   "set": {
+    "year_from": 1999,
+    "year_to": 1999,
+    "year_sure": true,
+    "depicts_from": 1565,
+    "depicts_to": 1565
+   },
+   "why": "the drawing is of 1999 (Lobo) time shown"
+  },
+  "alta-366": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1834,
+    "depicts_to": 1834
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-367": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1834,
+    "depicts_to": 1834
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-368": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1840,
+    "depicts_to": 1840
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-369": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1867,
+    "depicts_to": 1900
+   },
+   "why": "the plan is of 2014, the photograph beside it of about 1870-1900"
+  },
+  "alta-371": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1885,
+    "depicts_to": 1889
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-372": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1885,
+    "depicts_to": 1889
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-373": {
+   "set": {
+    "year_from": 2014,
+    "year_to": 2014,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "the plan is of 2014"
+  },
+  "alta-382": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2013,
+    "year_sure": true,
+    "depicts_from": 1942,
+    "depicts_to": 1942
+   },
+   "why": "made in 2013"
+  },
+  "alta-383": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2013,
+    "year_sure": true,
+    "depicts_from": 1942,
+    "depicts_to": 1942
+   },
+   "why": "made in 2013"
+  },
+  "castle-11": {
+   "set": {
+    "year_from": 2020,
+    "year_to": 2020,
+    "year_sure": true,
+    "depicts_from": 1772,
+    "depicts_to": 1773
+   },
+   "why": "a detail of the plan of 1772-1773 with numbers put on it in 2020"
+  },
+  "castle-6": {
+   "set": {
+    "depicts_from": 1300,
+    "depicts_to": 1772
+   },
+   "why": "time shown is not stated narrower"
+  },
+  "coimbra-328": {
+   "set": {
+    "year_from": 1872,
+    "year_to": 1872,
+    "year_sure": true,
+    "depicts_from": 1773,
+    "depicts_to": 1779
+   },
+   "why": "the sheet is a copy of August 1872"
+  },
+  "coimbra-329": {
+   "set": {
+    "year_from": 1872,
+    "year_to": 1872,
+    "year_sure": true,
+    "depicts_from": 1773,
+    "depicts_to": 1779
+   },
+   "why": "the sheet is a copy of August 1872"
+  },
+  "coimbra-309": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1950,
+    "year_sure": false,
+    "depicts_from": 1807,
+    "depicts_to": 1807
+   },
+   "why": "a later copy"
+  },
+  "coimbra-183": {
+   "set": {
+    "year_from": 1960,
+    "year_to": 1960,
+    "year_sure": false,
+    "depicts_from": 1900,
+    "depicts_to": 1947
+   },
+   "why": "a drawing from memory or older pictures painted afterwards from memory and photographs, as one page says; the arch was pulled down in 1947"
+  },
+  "coimbra-214": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1957,
+    "year_sure": false,
+    "depicts_from": 1566,
+    "depicts_to": 1598
+   },
+   "why": "redrawn in the 20th century after Hoefnagel"
+  },
+  "world-77": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1898,
+    "year_sure": false
+   },
+   "why": "not later than the accession number of 1898"
+  },
+  "world-268": {
+   "set": {
+    "year_from": 1925,
+    "year_to": 1925,
+    "year_sure": true
+   },
+   "why": "the year stands in the title"
+  },
+  "world-274": {
+   "set": {
+    "year_from": 1911,
+    "year_to": 1962,
+    "year_sure": true
+   },
+   "why": "the years stand in the title"
+  },
+  "world-84": {
+   "set": {
+    "year_from": 1596,
+    "year_to": 1657,
+    "year_sure": false
+   },
+   "why": "the plate was first printed in 1596-1598, so the page's 1576 cannot be right"
+  },
+  "commons-83": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the page marks it public domain, but it is a photograph of the state's monuments office printed in 1948, photographer not named: ask SIPA / the ministry"
+   },
+   "why": "the page marks it public domain, but it is a photograph of the state's monuments office printed in 1948, photographer not named: ask SIPA / the ministry"
+  },
+  "commons-84": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the page marks it public domain, but it is a photograph of the state's monuments office printed in 1948, photographer not named: ask SIPA / the ministry"
+   },
+   "why": "the page marks it public domain, but it is a photograph of the state's monuments office printed in 1948, photographer not named: ask SIPA / the ministry"
+  },
+  "commons-120": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "a press photograph of 1966, public domain only under the Brazilian rule the page names"
+   },
+   "why": "a press photograph of 1966, public domain only under the Brazilian rule the page names"
+  },
+  "commons-20": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the photographer is named (Adriano Gomes Tinoco) and the year of his death is not known to us; PD-Portugal-URAA alone does not settle it"
+   },
+   "why": "the photographer is named (Adriano Gomes Tinoco) and the year of his death is not known to us; PD-Portugal-URAA alone does not settle it"
+  },
+  "commons-16": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-35": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-36": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-37": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-38": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-39": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-86": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-87": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-88": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-89": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-90": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-91": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-92": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-98": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "commons-99": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+   },
+   "why": "the archive gives CC BY-SA 4.0, but the photographer died in 1997 (year from general knowledge, not from the page): have the archive confirm that it holds his rights"
+  },
+  "coimbra-18": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-19": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-20": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-21": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-22": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-23": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-24": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-25": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-26": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-476": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-477": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-478": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-479": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "coimbra-480": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0 on the item page, but Belisario Pimenta died in 1969 and may not be the maker of every picture in his fund: have the library confirm"
+  },
+  "makers-241": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+  },
+  "makers-242": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+  },
+  "makers-243": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+  },
+  "makers-244": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+  },
+  "makers-245": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+  },
+  "makers-246": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; he did not take the picture (C. E. Hablutzel did), so the right to give it is not shown the note itself says so",
+   "add": [
+    "portugal-dos-pequenitos"
+   ]
+  },
+  "makers-254": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the owner of the slide gives CC BY 2.0; the photographer is not named, so the right to give it is not shown"
+   },
+   "why": "the owner of the slide gives CC BY 2.0; the photographer is not named, so the right to give it is not shown"
+  },
+  "makers-382": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-383": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-384": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-385": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-386": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-387": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-388": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-389": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-390": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-391": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-392": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-393": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-394": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-395": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-396": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-397": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-398": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "makers-399": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+   },
+   "why": "the site's foot gives CC BY 4.0 for the whole site; the photographer of 1969 is not named and living people are seen: ask the centre"
+  },
+  "portugal-406": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "a photograph of 1954 by named makers (Anne and Rene Bernard): the archive's CC BY-SA mark has to be confirmed"
+   },
+   "why": "a photograph of 1954 by named makers (Anne and Rene Bernard): the archive's CC BY-SA mark has to be confirmed"
+  },
+  "portugal-1027": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the plan was printed in 1944 and its draughtsman is not known to us; the Public Domain Mark is the library's"
+   },
+   "why": "the plan was printed in 1944 and its draughtsman is not known to us; the Public Domain Mark is the library's"
+  },
+  "world-258": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "labels of 1940-1970 by unnamed makers, with names of living hotels; the Public Domain Mark is the library's"
+   },
+   "why": "labels of 1940-1970 by unnamed makers, with names of living hotels; the Public Domain Mark is the library's"
+  },
+  "alta-231": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2010 for a master's thesis; 1934 is the year it shows"
+  },
+  "alta-232": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2010 for a master's thesis; 1934 is the year it shows"
+  },
+  "alta-233": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2010 for a master's thesis; 1934 is the year it shows"
+  },
+  "alta-234": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2010 for a master's thesis; 1934 is the year it shows"
+  },
+  "alta-235": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1799,
+    "depicts_to": 1799
+   },
+   "why": "drawn in 2010 for a master's thesis; 1799 is the year it shows"
+  },
+  "alta-236": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1799,
+    "depicts_to": 1799
+   },
+   "why": "drawn in 2010 for a master's thesis; 1799 is the year it shows"
+  },
+  "alta-237": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1799,
+    "depicts_to": 1799
+   },
+   "why": "drawn in 2010 for a master's thesis; 1799 is the year it shows"
+  },
+  "alta-238": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1678,
+    "depicts_to": 1678
+   },
+   "why": "drawn in 2010 for a master's thesis; 1678 is the year it shows"
+  },
+  "alta-239": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1678,
+    "depicts_to": 1678
+   },
+   "why": "drawn in 2010 for a master's thesis; 1678 is the year it shows"
+  },
+  "alta-240": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1678,
+    "depicts_to": 1678
+   },
+   "why": "drawn in 2010 for a master's thesis; 1678 is the year it shows"
+  },
+  "alta-241": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1377,
+    "depicts_to": 1377
+   },
+   "why": "drawn in 2010 for a master's thesis; 1377 is the year it shows, a conjecture"
+  },
+  "alta-242": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1377,
+    "depicts_to": 1377
+   },
+   "why": "drawn in 2010 for a master's thesis; 1377 is the year it shows, a conjecture"
+  },
+  "alta-243": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1377,
+    "depicts_to": 1377
+   },
+   "why": "drawn in 2010 for a master's thesis; 1377 is the year it shows, a conjecture"
+  },
+  "alta-244": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1966,
+    "depicts_to": 1966
+   },
+   "why": "drawn in 2010 for a master's thesis; it shows the plan of the new university town as it stood to 1966"
+  },
+  "alta-245": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1966,
+    "depicts_to": 1966
+   },
+   "why": "drawn in 2010 for a master's thesis; it shows the plan of the new university town as it stood to 1966"
+  },
+  "alta-246": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2010,
+    "year_sure": true,
+    "depicts_from": 1966,
+    "depicts_to": 1966
+   },
+   "why": "drawn in 2010 for a master's thesis; it shows the plan of the new university town as it stood to 1966"
+  },
+  "alta-332": {
+   "left_out": "современные снимки 1980-1999 годов",
+   "why": "modern photographs, kept in the folder for the shape of the cloister"
+  },
+  "castle-10": {
+   "left_out": "современный снимок 2020 года, полезен для размеров арки замка",
+   "why": "a modern photograph, kept in the folder: it shows where the castle arch sprang from"
+  },
+  "coimbra-134": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1874,
+    "year_sure": false,
+    "title_en": "General view of Coimbra with the old stone bridge, postcard"
+   },
+   "drop": [
+    "bridge-iron"
+   ],
+   "add": [
+    "bridge-old"
+   ],
+   "why": "the same photograph as coimbra-160 (Carlos Relvas): the bridge is the old stone one, not the iron one of 1875"
+  },
+  "coimbra-54": {
+   "set": {
+    "title_en": "The old bridge, the convent of Sao Francisco and Santa Clara-a-Nova (the blog's \"1472\" is wrong)"
+   },
+   "why": "seen by eye"
+  },
+  "coimbra-55": {
+   "set": {
+    "title_en": "Front of the old Faculty of Letters, where the General Library stands today"
+   },
+   "why": "the title was a cut sentence of the page"
+  },
+  "coimbra-107": {
+   "drop": [
+    "arco-do-bispo"
+   ],
+   "why": "no arch of the bishops in the picture"
+  },
+  "coimbra-376": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the unfinished observatory on the castle hill, not the one in the university yard"
+  },
+  "coimbra-380": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the unfinished observatory on the castle hill, not the one in the university yard"
+  },
+  "coimbra-318": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the unfinished observatory on the castle hill, not the one in the university yard"
+  },
+  "coimbra-447": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the unfinished observatory on the castle hill, not the one in the university yard"
+  },
+  "coimbra-448": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the unfinished observatory on the castle hill, not the one in the university yard"
+  },
+  "commons-198": {
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "seen by eye"
+  },
+  "books-114": {
+   "set": {
+    "turn": 180
+   },
+   "why": "lies upside down in its file"
+  },
+  "portugal-453": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-457": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-455": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-474": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-809": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-1008": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-1076": {
+   "set": {
+    "mirrored": true
+   },
+   "why": "the collector's note says the scan is reversed; the tower stands to the left of the Via Latina in truth"
+  },
+  "portugal-432": {
+   "set": {
+    "view_from": "Largo do Castelo, looking out through the arch",
+    "place_sure": "likely"
+   },
+   "add": [
+    "arco-do-castelo",
+    "largo-do-castelo",
+    "penitentiary"
+   ],
+   "drop": [
+    "sao-sebastiao",
+    "santa-clara-nova"
+   ],
+   "why": "corrected by eye (inferred): the dairy at the left and the arch are those of alta-66 and alta-247, and the dome beyond is that of the prison; so it is the castle arch, not that of Sao Sebastiao"
+  },
+  "portugal-417": {
+   "set": {
+    "year_from": 1965,
+    "year_to": 1989,
+    "year_sure": false
+   },
+   "drop": [
+    "bridge-iron"
+   ],
+   "why": "the tall blocks of flats at the left are of the 1960s or later (inferred), so the bridge in the distance cannot be the iron Santa Clara bridge replaced in 1954, as the archive says"
+  },
+  "portugal-733": {
+   "set": {
+    "year_from": 1965,
+    "year_to": 1989,
+    "year_sure": false
+   },
+   "drop": [
+    "bridge-iron"
+   ],
+   "why": "same place, same marks of light on the film as portugal-417, so of the same day (inferred); the bridge in the distance is not the iron Santa Clara bridge"
+  },
+  "portugal-909": {
+   "add": [
+    "portela",
+    "railway-bridge"
+   ],
+   "why": "the page names both bridges"
+  },
+  "portugal-1038": {
+   "left_out": "вероятно, это двор арсенала Санта-Клара в Лиссабоне",
+   "why": "the library adds [Coimbra] of its own; the park of Santa Clara was the army's arsenal in Lisbon (inferred)"
+  },
+  "makers-154": {
+   "add": [
+    "interiors"
+   ],
+   "why": "the two pictures are mirror images of one another; which of them is the right way round is not settled"
+  },
+  "makers-157": {
+   "add": [
+    "interiors"
+   ],
+   "why": "the two pictures are mirror images of one another; which of them is the right way round is not settled"
+  },
+  "makers-74": {
+   "add": [
+    "general-library",
+    "interiors"
+   ],
+   "why": "seen by eye and by the page"
+  },
+  "makers-75": {
+   "add": [
+    "general-library",
+    "interiors"
+   ],
+   "why": "seen by eye and by the page"
+  },
+  "makers-78": {
+   "add": [
+    "general-library",
+    "interiors"
+   ],
+   "why": "seen by eye and by the page"
+  },
+  "makers-85": {
+   "add": [
+    "faculty-of-letters-new",
+    "interiors"
+   ],
+   "why": "the page names the building"
+  },
+  "makers-86": {
+   "add": [
+    "faculty-of-letters-new"
+   ],
+   "why": "the page names the building"
+  },
+  "makers-87": {
+   "add": [
+    "faculty-of-medicine"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-89": {
+   "add": [
+    "faculty-of-medicine"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-90": {
+   "add": [
+    "faculty-of-medicine"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-84": {
+   "add": [
+    "statue-joao-iii"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-93": {
+   "add": [
+    "rua-larga"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-94": {
+   "add": [
+    "rua-larga"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-106": {
+   "add": [
+    "praca-dom-dinis"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-108": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the tile picture shows the project for the castle hill"
+  },
+  "makers-109": {
+   "add": [
+    "theatre-gil-vicente",
+    "praca-da-republica"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-110": {
+   "add": [
+    "theatre-gil-vicente",
+    "praca-da-republica"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-112": {
+   "add": [
+    "sculpture"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-113": {
+   "add": [
+    "sculpture"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-120": {
+   "add": [
+    "casa-dos-melos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-121": {
+   "add": [
+    "colegio-das-artes"
+   ],
+   "why": "the page names it"
+  },
+  "makers-122": {
+   "add": [
+    "gerais"
+   ],
+   "why": "the page names it"
+  },
+  "makers-134": {
+   "set": {
+    "title_en": "Cloister of Silence, Santa Cruz (the holder calls it the Old Cathedral)"
+   },
+   "add": [
+    "santa-cruz",
+    "claustro-do-silencio"
+   ],
+   "drop": [
+    "se-velha"
+   ],
+   "why": "the holder's title is wrong: it is the same corner of the Cloister of Silence as in makers-155, by the same photographer"
+  },
+  "makers-155": {
+   "add": [
+    "claustro-do-silencio"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-158": {
+   "add": [
+    "claustro-do-silencio"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-161": {
+   "add": [
+    "claustro-do-silencio"
+   ],
+   "why": "seen by eye"
+  },
+  "makers-181": {
+   "add": [
+    "carmo"
+   ],
+   "why": "the page names it"
+  },
+  "makers-182": {
+   "add": [
+    "carmo"
+   ],
+   "why": "the page names it"
+  },
+  "makers-183": {
+   "add": [
+    "carmo"
+   ],
+   "why": "the page names it"
+  },
+  "makers-195": {
+   "add": [
+    "portugal-dos-pequenitos",
+    "project"
+   ],
+   "drop": [
+    "santa-clara-velha"
+   ],
+   "why": "a drawing for the park of small houses, not the old convent"
+  },
+  "makers-197": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-198": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-200": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-201": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-202": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-203": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-204": {
+   "add": [
+    "portugal-dos-pequenitos"
+   ],
+   "why": "the page names it"
+  },
+  "makers-205": {
+   "add": [
+    "hospital"
+   ],
+   "why": "the page names it"
+  },
+  "makers-206": {
+   "add": [
+    "hospital"
+   ],
+   "why": "the page names it"
+  },
+  "makers-207": {
+   "add": [
+    "hospital"
+   ],
+   "why": "the page names it"
+  },
+  "makers-208": {
+   "add": [
+    "hospital"
+   ],
+   "why": "the page names it"
+  },
+  "makers-227": {
+   "add": [
+    "hospital"
+   ],
+   "why": "the page names it"
+  },
+  "makers-210": {
+   "add": [
+    "casa-da-crianca"
+   ],
+   "why": "the page names it"
+  },
+  "makers-211": {
+   "add": [
+    "casa-da-crianca"
+   ],
+   "why": "the page names it"
+  },
+  "makers-212": {
+   "add": [
+    "casa-da-crianca"
+   ],
+   "why": "the page names it"
+  },
+  "makers-214": {
+   "add": [
+    "liceu",
+    "schools",
+    "project"
+   ],
+   "why": "the page names it"
+  },
+  "makers-216": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "observatory-new"
+   ],
+   "why": "the observatory of 1951 outside the town"
+  },
+  "makers-218": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "observatory-new"
+   ],
+   "why": "the observatory of 1951 outside the town"
+  },
+  "makers-217": {
+   "drop": [
+    "observatory"
+   ],
+   "why": "no observatory in the picture"
+  },
+  "makers-250": {
+   "add": [
+    "penedo-da-saudade"
+   ],
+   "why": "the page names it"
+  },
+  "coimbra-331": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-332": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-374": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-381": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-369": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-371": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-372": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-375": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-368": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-416": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-335": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-418": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-430": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-431": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-432": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-433": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-434": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-481": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "coimbra-484": {
+   "add": [
+    "pateo"
+   ],
+   "drop": [
+    "courtyard"
+   ],
+   "why": "one name for the university yard"
+  },
+  "portugal-391": {
+   "add": [
+    "sala-dos-capelos"
+   ],
+   "why": "seen by eye"
+  },
+  "portugal-629": {
+   "add": [
+    "sala-dos-capelos"
+   ],
+   "why": "seen by eye"
+  },
+  "commons-72": {
+   "add": [
+    "fonte-dos-amores"
+   ],
+   "why": "a print worked over after the photograph makers-31 (or one from the same spot), the edge of the pool drawn anew"
+  },
+  "commons-165": {
+   "set": {
+    "year_from": 1861,
+    "year_to": 1861,
+    "year_sure": true
+   },
+   "why": "the same block was printed in 1861 (commons-101); this tinted print is of 1870"
+  },
+  "portugal-606": {
+   "set": {
+    "year_from": 1866,
+    "year_to": 1870,
+    "year_sure": false
+   },
+   "add": [
+    "sala-dos-capelos"
+   ],
+   "why": "the same photograph stands in the V&A as Thurston Thompson's of before 1868 (makers-18) and in the Portuguese archive as of 1870 by the Photographia Academico-Conimbricense: the holders disagree on maker and year"
+  },
+  "portugal-578": {
+   "set": {
+    "year_from": 1866,
+    "year_to": 1873,
+    "year_sure": false
+   },
+   "why": "the same photograph is given as Thompson's of 1866 on a blog (coimbra-172) and as of May 1873 by the Photographia Academico-Conimbricense in the archive: maker and year are not settled"
+  },
+  "coimbra-172": {
+   "set": {
+    "year_from": 1866,
+    "year_to": 1873,
+    "year_sure": false
+   },
+   "why": "see portugal-578: the archive dates the same photograph to May 1873"
+  },
+  "commons-164": {
+   "set": {
+    "year_from": 1890,
+    "year_to": 1913,
+    "year_sure": false
+   },
+   "why": "the page says 19th century, a card with the same photograph (coimbra-126) was written on in 1913"
+  },
+  "coimbra-186": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1985,
+    "year_sure": false
+   },
+   "why": "the two pages that show it disagree on the time"
+  },
+  "alta-209": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1985,
+    "year_sure": false
+   },
+   "why": "the two pages that show it disagree on the time"
+  },
+  "portugal-60": {
+   "drop": [
+    "observatory"
+   ],
+   "add": [
+    "castle-observatory"
+   ],
+   "why": "the project for the castle hill"
+  },
+  "portugal-1004": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the same photograph as portugal-697; 1939, the maker not known, so the seventy years after his death cannot be counted"
+   },
+   "why": "the same photograph as portugal-697; 1939, the maker not known, so the seventy years after his death cannot be counted"
+  },
+  "books-34": {
+   "add": [
+    "houses"
+   ],
+   "why": "a drawing (F. Weysser for Haupt's book) that follows the photograph makers-231 closely, or one from the same spot"
+  },
+  "portugal-591": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "a negative by Fotografia Alvao of an older plan, neither of them dated: the collector's own note says to ask the archive"
+   },
+   "why": "a negative by Fotografia Alvao of an older plan, neither of them dated: the collector's own note says to ask the archive"
+  },
+  "alta-200": {
+   "set": {
+    "year_from": 1960,
+    "year_to": 1960,
+    "year_sure": false,
+    "depicts_from": 1900,
+    "depicts_to": 1947
+   },
+   "why": "painted afterwards from memory and photographs, as one page says; the arch was pulled down in 1947"
+  },
+  "world-90": {
+   "left_out": "за этой записью у хранителя стоят Элваш и Вила-Нова, а не Коимбра",
+   "why": "the holder's record or scan is wrong"
+  },
+  "books-104": {
+   "set": {
+    "year_from": 1886,
+    "year_to": 1886,
+    "year_sure": true,
+    "depicts_from": 1566,
+    "depicts_to": 1598
+   },
+   "why": "a lithographed copy in a book of 1886; the town it shows is that of the plate of 1598"
+  },
+  "gaps1-399": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 950,
+    "depicts_to": 1064
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-401": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 950,
+    "depicts_to": 1064
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-402": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 950,
+    "depicts_to": 1064
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-403": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 950,
+    "depicts_to": 1064
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-404": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 950,
+    "depicts_to": 1064
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-414": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1064,
+    "depicts_to": 1130
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-415": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1064,
+    "depicts_to": 1130
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-419": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1325,
+    "depicts_to": 1357
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-420": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1325,
+    "depicts_to": 1357
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-424": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1385,
+    "depicts_to": 1433
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-426": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1385,
+    "depicts_to": 1433
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-441": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1526
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-442": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1526
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-443": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1526
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-447": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1429,
+    "depicts_to": 1449
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-448": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1429,
+    "depicts_to": 1449
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-451": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1526
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-452": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1526
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-453": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1537
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-454": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1507,
+    "depicts_to": 1537
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-455": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1537,
+    "depicts_to": 1560
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-456": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1537,
+    "depicts_to": 1560
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-457": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1537,
+    "depicts_to": 1560
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-458": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1537,
+    "depicts_to": 1560
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-461": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1540,
+    "depicts_to": 1570
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-462": {
+   "set": {
+    "year_from": 2005,
+    "year_to": 2005,
+    "year_sure": true,
+    "depicts_from": 1561,
+    "depicts_to": 1600
+   },
+   "why": "drawn for a book of 2005; the collector gave the years it shows"
+  },
+  "gaps1-497": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1928,
+    "year_sure": false,
+    "depicts_from": 1316,
+    "depicts_to": 1677
+   },
+   "why": "printed in 1928; the collector gave the years it shows"
+  },
+  "gaps1-498": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 2014,
+    "year_sure": false,
+    "depicts_from": 1316,
+    "depicts_to": 1559
+   },
+   "why": "the year of the drawing is not known; the collector gave the years it shows"
+  },
+  "gaps1-506": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2013,
+    "year_sure": true,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn in 2013; the collector gave the years it shows"
+  },
+  "gaps1-507": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2013,
+    "year_sure": true,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn in 2013; the collector gave the years it shows"
+  },
+  "gaps1-510": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2023,
+    "year_sure": false,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn after Alarcao (2013) for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-511": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2023,
+    "year_sure": false,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn after Alarcao (2013) for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-512": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2023,
+    "year_sure": false,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn after Alarcao (2013) for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-513": {
+   "set": {
+    "year_from": 2013,
+    "year_to": 2023,
+    "year_sure": false,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn after Alarcao (2013) for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-509": {
+   "set": {
+    "year_from": 2023,
+    "year_to": 2023,
+    "year_sure": true,
+    "depicts_from": 1500,
+    "depicts_to": 1935
+   },
+   "why": "drawn for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-514": {
+   "set": {
+    "year_from": 2023,
+    "year_to": 2023,
+    "year_sure": true,
+    "depicts_from": 1130,
+    "depicts_to": 1700
+   },
+   "why": "drawn for a thesis of 2023; the collector gave the years it shows"
+  },
+  "gaps1-637": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1129,
+    "depicts_to": 1500
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-638": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1600,
+    "depicts_to": 1834
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-639": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1616,
+    "depicts_to": 1772
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-640": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1930,
+    "depicts_to": 1942
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-677": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1930,
+    "depicts_to": 1942
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-678": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1930,
+    "depicts_to": 1942
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-679": {
+   "set": {
+    "year_from": 2010,
+    "year_to": 2019,
+    "year_sure": false,
+    "depicts_from": 1930,
+    "depicts_to": 1942
+   },
+   "why": "a modern reconstruction printed in 2019; the collector gave the years it shows"
+  },
+  "gaps1-406": {
+   "set": {
+    "year_from": 1951,
+    "year_to": 1951,
+    "year_sure": true,
+    "depicts_from": 1000,
+    "depicts_to": 1200
+   },
+   "why": "signed and dated 1951; the collector gave the years of the wall"
+  },
+  "gaps1-356": {
+   "set": {
+    "depicts_from": 1845,
+    "depicts_to": 1845
+   },
+   "why": "drawn in 2021; the time it shows stands in its title in 1845 the old stone bridge stood; the iron one is of 1875",
+   "drop": [
+    "bridge-iron"
+   ],
+   "add": [
+    "bridge-old"
+   ]
+  },
+  "gaps1-357": {
+   "set": {
+    "depicts_from": 1845,
+    "depicts_to": 1845
+   },
+   "why": "drawn in 2021; the time it shows stands in its title in 1845 the old stone bridge stood; the iron one is of 1875",
+   "drop": [
+    "bridge-iron"
+   ],
+   "add": [
+    "bridge-old"
+   ]
+  },
+  "gaps1-358": {
+   "set": {
+    "depicts_from": 1875,
+    "depicts_to": 1875
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-359": {
+   "set": {
+    "depicts_from": 1895,
+    "depicts_to": 1895
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-360": {
+   "set": {
+    "depicts_from": 1905,
+    "depicts_to": 1905
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-361": {
+   "set": {
+    "depicts_from": 1919,
+    "depicts_to": 1919
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-362": {
+   "set": {
+    "depicts_from": 1934,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-363": {
+   "set": {
+    "depicts_from": 1845,
+    "depicts_to": 1875
+   },
+   "why": "drawn in 2021; the time it shows stands in its title the time shown begins before the iron bridge",
+   "add": [
+    "bridge-old"
+   ]
+  },
+  "gaps1-364": {
+   "set": {
+    "depicts_from": 1875,
+    "depicts_to": 1895
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-365": {
+   "set": {
+    "depicts_from": 1895,
+    "depicts_to": 1905
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-366": {
+   "set": {
+    "depicts_from": 1905,
+    "depicts_to": 1920
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-367": {
+   "set": {
+    "depicts_from": 1920,
+    "depicts_to": 1934
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-368": {
+   "set": {
+    "depicts_from": 1934,
+    "depicts_to": 1936
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-369": {
+   "set": {
+    "depicts_from": 1800,
+    "depicts_to": 1834
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-370": {
+   "set": {
+    "depicts_from": 1800,
+    "depicts_to": 1834
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-371": {
+   "set": {
+    "depicts_from": 1800,
+    "depicts_to": 1834
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-372": {
+   "set": {
+    "depicts_from": 1867,
+    "depicts_to": 1867
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-373": {
+   "set": {
+    "depicts_from": 1835,
+    "depicts_to": 1835
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-374": {
+   "set": {
+    "depicts_from": 1856,
+    "depicts_to": 1856
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-375": {
+   "set": {
+    "depicts_from": 1880,
+    "depicts_to": 1889
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-376": {
+   "set": {
+    "depicts_from": 1900,
+    "depicts_to": 1910
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-377": {
+   "set": {
+    "depicts_from": 1884,
+    "depicts_to": 1884
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-378": {
+   "set": {
+    "depicts_from": 1893,
+    "depicts_to": 1893
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-379": {
+   "set": {
+    "depicts_from": 1874,
+    "depicts_to": 1874
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-380": {
+   "set": {
+    "depicts_from": 1913,
+    "depicts_to": 1913
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-381": {
+   "set": {
+    "depicts_from": 1929,
+    "depicts_to": 1929
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-382": {
+   "set": {
+    "depicts_from": 1919,
+    "depicts_to": 1919
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-385": {
+   "set": {
+    "depicts_from": 1885,
+    "depicts_to": 1931
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-386": {
+   "set": {
+    "depicts_from": 1931,
+    "depicts_to": 1931
+   },
+   "why": "drawn in 2021; the time it shows stands in its title"
+  },
+  "gaps1-355": {
+   "drop": [
+    "bridge-iron"
+   ],
+   "why": "the sheet shows the ground alone"
+  },
+  "gaps1-93": {
+   "set": {
+    "year_from": 1890,
+    "year_to": 1908,
+    "year_sure": false
+   },
+   "why": "the same photograph three times; a bicycle leans at the left and the front was stripped in 1908, so of 1890-1908 (inferred); printed in a magazine in 1909"
+  },
+  "gaps1-295": {
+   "set": {
+    "year_from": 1890,
+    "year_to": 1908,
+    "year_sure": false
+   },
+   "why": "the same photograph three times; a bicycle leans at the left and the front was stripped in 1908, so of 1890-1908 (inferred); printed in a magazine in 1909"
+  },
+  "gaps1-530": {
+   "set": {
+    "year_from": 1890,
+    "year_to": 1908,
+    "year_sure": false
+   },
+   "why": "the same photograph three times; a bicycle leans at the left and the front was stripped in 1908, so of 1890-1908 (inferred); printed in a magazine in 1909"
+  },
+  "gaps1-347": {
+   "set": {
+    "year_from": 1908,
+    "year_to": 1909,
+    "year_sure": false
+   },
+   "why": "the same photograph as gaps1-531, which was printed in 1909"
+  },
+  "gaps1-518": {
+   "set": {
+    "year_from": 1908,
+    "year_to": 1909,
+    "year_sure": false
+   },
+   "why": "the same photograph as gaps1-531, which was printed in 1909"
+  },
+  "gaps1-250": {
+   "add": [
+    "bridge-old",
+    "estrela",
+    "river",
+    "bank"
+   ],
+   "why": "seen by eye: the old bridge runs across the foot of the picture, the walls of the Estrela stand above"
+  },
+  "gaps1-287": {
+   "set": {
+    "year_from": 1945,
+    "year_to": 1970,
+    "year_sure": false
+   },
+   "why": "the house behind with its balconies is of the 1940s or later (inferred), so 1911-1930 cannot be right"
+  },
+  "gaps1-336": {
+   "set": {
+    "year_from": 1911,
+    "year_to": 1931,
+    "year_sure": false
+   },
+   "add": [
+    "trams",
+    "hotels"
+   ],
+   "why": "an electric car stands on the rails before the station, and the electric cars began to run in 1911 (from general knowledge); the book says 1901. The words on the print name the Palace Hotel"
+  },
+  "gaps1-351": {
+   "set": {
+    "kind": "plan"
+   },
+   "add": [
+    "project"
+   ],
+   "why": "a measured sheet of drawings, not a photograph"
+  },
+  "gaps1-405": {
+   "set": {
+    "year_from": 1900,
+    "year_to": 1930,
+    "year_sure": false,
+    "depicts_from": 1800,
+    "depicts_to": 1836
+   },
+   "why": "printed by A. de Vasconcelos in 1930; the gate was taken down in 1836, so it is drawn from memory or older pictures (inferred)"
+  },
+  "gaps1-431": {
+   "left_out": "современный снимок 1980-х годов",
+   "why": "a modern photograph"
+  },
+  "gaps1-536": {
+   "add": [
+    "reconstruction"
+   ],
+   "why": "a modern measured drawing of the old convent"
+  },
+  "gaps1-537": {
+   "add": [
+    "reconstruction"
+   ],
+   "why": "a modern measured drawing of the old convent"
+  },
+  "gaps1-538": {
+   "add": [
+    "reconstruction"
+   ],
+   "why": "a modern measured drawing of the old convent"
+  },
+  "gaps1-601": {
+   "set": {
+    "place_sure": "likely"
+   },
+   "add": [
+    "colegio-dos-loios"
+   ],
+   "why": "the collector of alta-187 reads the same photograph as the Loios; the gate and two-storey arcade agree with the cloister of alta-114 (inferred)"
+  },
+  "gaps2-105": {
+   "set": {
+    "kind": "painting"
+   },
+   "why": "painted by hand on glass; which tomb it is is not known"
+  },
+  "gaps2-107": {
+   "add": [
+    "tower",
+    "via-latina",
+    "pateo"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-108": {
+   "add": [
+    "sao-miguel-chapel",
+    "pateo"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-54": {
+   "add": [
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-55": {
+   "add": [
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-22": {
+   "drop": [
+    "river"
+   ],
+   "why": "no river in the picture"
+  },
+  "gaps2-39": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-41": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-57": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-40": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-43": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-44": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-58": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-59": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-60": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-61": {
+   "add": [
+    "pateo",
+    "royal-palace"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-93": {
+   "add": [
+    "pateo"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-94": {
+   "add": [
+    "pateo"
+   ],
+   "why": "seen by eye"
+  },
+  "gaps2-161": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-162": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-163": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-164": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-165": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-166": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-167": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-168": {
+   "add": [
+    "surroundings"
+   ],
+   "why": "a film or a set of sketches; the page is to be opened by a person"
+  },
+  "gaps2-10": {
+   "set": {
+    "title_en": "The house of the Ninho dos Pequenitos at the foot of the slope, the University hospital above",
+    "place_sure": "likely"
+   },
+   "drop": [
+    "botanical-garden"
+   ],
+   "add": [
+    "ninho-dos-pequenitos",
+    "hospital",
+    "upper-town-demolished"
+   ],
+   "why": "seen by eye: it is the same house with the same buttresses, windows and hospital above it as in gaps1-323; the holder's \"former art school\" is doubtful by its own question mark"
+  },
+  "gaps2-154": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the holder gives CC0, but the snapshot of 1946 has no photographer named and shows a known writer: have the holder confirm that it holds his rights"
+   },
+   "why": "the holder gives CC0, but the snapshot of 1946 has no photographer named and shows a known writer: have the holder confirm that it holds his rights"
+  },
+  "gaps2-155": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the holder gives CC0, but the snapshot of 1946 has no photographer named and shows a known writer: have the holder confirm that it holds his rights"
+   },
+   "why": "the holder gives CC0, but the snapshot of 1946 has no photographer named and shows a known writer: have the holder confirm that it holds his rights"
+  },
+  "commons-5": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "a photograph of the 1930s by an unknown maker taken from a private Flickr page; PD-Portugal-URAA alone does not settle it"
+   },
+   "why": "a photograph of the 1930s by an unknown maker taken from a private Flickr page; PD-Portugal-URAA alone does not settle it"
+  },
+  "commons-67": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the page dates the card about 1950 and does not know the maker: seventy years are not sure"
+   },
+   "why": "the page dates the card about 1950 and does not know the maker: seventy years are not sure"
+  },
+  "coimbra-393": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the library gives CC BY 4.0, but the photographer G. Tinoco is named and the year of his death is not known to us: have the library confirm"
+   },
+   "why": "the library gives CC BY 4.0, but the photographer G. Tinoco is named and the year of his death is not known to us: have the library confirm"
+  },
+  "makers-355": {
+   "set": {
+    "paid_app": "ask",
+    "paid_why": "the repository gives CC BY for its scan; the year of the painter's death (Agnes M. Goodall) is not known to us"
+   },
+   "why": "the repository gives CC BY for its scan; the year of the painter's death (Agnes M. Goodall) is not known to us"
+  },
+  "portugal-537": {
+   "set": {
+    "year_from": 1885,
+    "year_to": 1905,
+    "year_sure": false
+   },
+   "why": "the station sheds of the branch line, opened in 1885, stand on the quay: later than the archive's 1870-1880; the coloured card made from it is of 1900-1910"
+  },
+  "commons-40": {
+   "set": {
+    "year_from": 1885,
+    "year_to": 1905,
+    "year_sure": false
+   },
+   "why": "the station sheds of the branch line, opened in 1885, stand on the quay: later than the archive's 1870-1880; the coloured card made from it is of 1900-1910"
+  },
+  "portugal-546": {
+   "set": {
+    "year_from": 1880,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885: the archive's 1870-1880 is likely too early (inferred)"
+  },
+  "portugal-413": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-609": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-610": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-611": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-612": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-756": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "portugal-770": {
+   "set": {
+    "year_from": 1870,
+    "year_to": 1900,
+    "year_sure": false
+   },
+   "why": "the archive says 1870-1880 (portugal-413: 1870); from one set with portugal-537 (same French handwriting, neighbouring numbers), which shows the station of 1885, so perhaps as late (inferred)"
+  },
+  "world-67": {
+   "set": {
+    "year_from": 1841,
+    "year_to": 1841,
+    "year_sure": false,
+    "author": "after James Holland, Bibliographisches Institut, Hildburghausen (Meyer's Universum)"
+   },
+   "why": "plate of the eighth volume of Meyer's Universum; copied, a little simpler, after the English plate by Edward Goodall from James Holland's drawing (coimbra-403)"
+  },
+  "commons-104": {
+   "set": {
+    "year_from": 1841,
+    "year_to": 1841,
+    "year_sure": false,
+    "author": "after James Holland, Bibliographisches Institut, Hildburghausen (Meyer's Universum)"
+   },
+   "why": "plate of the eighth volume of Meyer's Universum; copied, a little simpler, after the English plate by Edward Goodall from James Holland's drawing (coimbra-403) plate of the eighth volume of the Meyer Universum"
+  },
+  "portugal-748": {
+   "set": {
+    "author": "James Holland, engraved by Edward Goodall",
+    "year_from": 1837,
+    "year_to": 1839,
+    "year_sure": false
+   },
+   "why": "the English plate, as coimbra-403, photographed later with a border of another hand the plate stands in 'The Tourist in Portugal' and the Landscape Annual, text by W. H. Harrison, plates after James Holland (copy books-2)"
+  },
+  "commons-147": {
+   "drop": [
+    "santa-clara-nova"
+   ],
+   "why": "the convent is only the tram's goal, it is not seen"
+  },
+  "coimbra-3": {
+   "drop": [
+    "plan"
+   ],
+   "why": "a view, not a plan"
+  },
+  "world-68": {
+   "set": {
+    "year_from": 1598,
+    "year_to": 1598,
+    "year_sure": false
+   },
+   "why": "the plate of Braun and Hogenberg, fifth book (1596-98), after Hoefnagel's drawing of the 1560s; one of the copies (books-104) is a facsimile of 1886, another (makers-43) an impression coloured by hand"
+  },
+  "makers-43": {
+   "set": {
+    "year_from": 1598,
+    "year_to": 1598,
+    "year_sure": false
+   },
+   "why": "the plate of Braun and Hogenberg, fifth book (1596-98), after Hoefnagel's drawing of the 1560s; one of the copies (books-104) is a facsimile of 1886, another (makers-43) an impression coloured by hand"
+  },
+  "world-69": {
+   "set": {
+    "year_from": 1841,
+    "year_to": 1841,
+    "year_sure": false
+   },
+   "why": "plate of the eighth volume of the Meyer Universum"
+  },
+  "commons-29": {
+   "set": {
+    "year_from": 1841,
+    "year_to": 1841,
+    "year_sure": false
+   },
+   "why": "plate of the eighth volume of the Meyer Universum"
+  },
+  "coimbra-404": {
+   "set": {
+    "year_from": 1841,
+    "year_to": 1841,
+    "year_sure": false
+   },
+   "why": "plate of the eighth volume of the Meyer Universum"
+  },
+  "coimbra-403": {
+   "set": {
+    "year_from": 1837,
+    "year_to": 1839,
+    "year_sure": false
+   },
+   "why": "the plate stands in 'The Tourist in Portugal' and the Landscape Annual, text by W. H. Harrison, plates after James Holland (copy books-2)"
+  },
+  "makers-73": {
+   "set": {
+    "year_from": 1969,
+    "year_to": 1982,
+    "year_sure": false,
+    "title_en": "The finished University City from the air, with Cottinelli Telmo's drawing of the monumental stairs laid over it"
+   },
+   "drop": [
+    "upper-town-demolished"
+   ],
+   "why": "a true air photograph, not a project: the Mathematics tower (about 1969, known otherwise) and the bridge of 1954 stand; the drawing pasted in is of the 1940s; shown in the exhibition of 1982"
+  },
+  "gaps1-617": {
+   "set": {
+    "year_from": 1969,
+    "year_to": 1982,
+    "year_sure": false,
+    "title_en": "The finished University City from the air, with Cottinelli Telmo's drawing of the monumental stairs laid over it"
+   },
+   "drop": [
+    "upper-town-demolished"
+   ],
+   "why": "a true air photograph, not a project: the Mathematics tower (about 1969, known otherwise) and the bridge of 1954 stand; the drawing pasted in is of the 1940s; shown in the exhibition of 1982"
+  },
+  "gaps1-340": {
+   "set": {
+    "kind": "drawing",
+    "title_en": "The left part of the wash panorama of the square before Santa Cruz (as coimbra-1)"
+   },
+   "drop": [
+    "plan"
+   ],
+   "why": "not a plan of plots, as its title said, but the perspective drawing of 1796"
+  },
+  "coimbra-265": {
+   "set": {
+    "year_from": 1634,
+    "year_to": 1634,
+    "year_sure": false
+   },
+   "why": "the book on the plans (coimbra-556, books-165) dates this series to 1634"
+  },
+  "coimbra-266": {
+   "set": {
+    "year_from": 1634,
+    "year_to": 1634,
+    "year_sure": false
+   },
+   "why": "the book on the plans (coimbra-556, books-165) dates this series to 1634"
+  },
+  "coimbra-267": {
+   "set": {
+    "year_from": 1634,
+    "year_to": 1634,
+    "year_sure": false
+   },
+   "why": "the book on the plans (coimbra-556, books-165) dates this series to 1634"
+  },
+  "coimbra-268": {
+   "set": {
+    "year_from": 1634,
+    "year_to": 1634,
+    "year_sure": false
+   },
+   "why": "the book on the plans (coimbra-556, books-165) dates this series to 1634"
+  },
+  "coimbra-43": {
+   "set": {
+    "year_from": 1770,
+    "year_to": 1800,
+    "year_sure": false
+   },
+   "why": "sketch for the map of the parishes; the narrower span is that of the thesis"
+  },
+  "gaps1-255": {
+   "set": {
+    "year_from": 1770,
+    "year_to": 1800,
+    "year_sure": false
+   },
+   "why": "sketch for the map of the parishes; the narrower span is that of the thesis"
+  }
+ },
+ "same": [
+  [
+   "books-1",
+   "world-220"
+  ],
+  [
+   "makers-230",
+   "world-205"
+  ],
+  [
+   "coimbra-227",
+   "commons-5"
+  ],
+  [
+   "books-109",
+   "portugal-593"
+  ],
+  [
+   "world-54",
+   "makers-31"
+  ],
+  [
+   "alta-183",
+   "alta-249"
+  ],
+  [
+   "books-100",
+   "commons-74"
+  ],
+  [
+   "portugal-697",
+   "portugal-1004"
+  ],
+  [
+   "coimbra-395",
+   "commons-22"
+  ],
+  [
+   "coimbra-134",
+   "coimbra-160"
+  ],
+  [
+   "makers-230",
+   "world-205"
+  ],
+  [
+   "commons-101",
+   "commons-165"
+  ],
+  [
+   "coimbra-126",
+   "commons-164"
+  ],
+  [
+   "coimbra-172",
+   "portugal-578"
+  ],
+  [
+   "coimbra-72",
+   "portugal-573"
+  ],
+  [
+   "coimbra-174",
+   "makers-370"
+  ],
+  [
+   "makers-46",
+   "portugal-194"
+  ],
+  [
+   "alta-183",
+   "alta-249"
+  ],
+  [
+   "books-109",
+   "portugal-593"
+  ],
+  [
+   "alta-394",
+   "coimbra-279"
+  ],
+  [
+   "coimbra-99",
+   "commons-31"
+  ],
+  [
+   "alta-105",
+   "alta-106"
+  ],
+  [
+   "alta-418",
+   "commons-107"
+  ],
+  [
+   "commons-57",
+   "commons-6"
+  ],
+  [
+   "commons-152",
+   "coimbra-169"
+  ],
+  [
+   "alta-161",
+   "alta-253"
+  ],
+  [
+   "coimbra-7",
+   "books-115"
+  ],
+  [
+   "books-107",
+   "coimbra-410"
+  ],
+  [
+   "books-15",
+   "coimbra-415"
+  ],
+  [
+   "books-25",
+   "coimbra-413"
+  ],
+  [
+   "books-47",
+   "coimbra-397"
+  ],
+  [
+   "books-28",
+   "books-29"
+  ],
+  [
+   "books-28",
+   "coimbra-2"
+  ],
+  [
+   "portugal-808",
+   "portugal-809"
+  ],
+  [
+   "makers-154",
+   "makers-157"
+  ],
+  [
+   "commons-78",
+   "makers-43"
+  ],
+  [
+   "world-303",
+   "world-304"
+  ],
+  [
+   "world-303",
+   "world-306"
+  ],
+  [
+   "gaps1-93",
+   "gaps1-295"
+  ],
+  [
+   "gaps1-93",
+   "gaps1-530"
+  ],
+  [
+   "gaps1-518",
+   "gaps1-347"
+  ],
+  [
+   "gaps1-518",
+   "gaps1-531"
+  ],
+  [
+   "gaps1-405",
+   "alta-199"
+  ],
+  [
+   "gaps1-419",
+   "alta-290"
+  ],
+  [
+   "gaps1-420",
+   "alta-291"
+  ],
+  [
+   "gaps1-462",
+   "alta-292"
+  ],
+  [
+   "gaps1-601",
+   "alta-187"
+  ],
+  [
+   "gaps1-600",
+   "alta-188"
+  ],
+  [
+   "gaps1-541",
+   "alta-99"
+  ],
+  [
+   "gaps1-544",
+   "gaps1-605"
+  ],
+  [
+   "gaps1-605",
+   "alta-9"
+  ],
+  [
+   "gaps2-109",
+   "commons-101"
+  ],
+  [
+   "gaps1-345",
+   "portugal-573"
+  ],
+  [
+   "gaps1-115",
+   "coimbra-143"
+  ],
+  [
+   "gaps2-104",
+   "commons-93"
+  ],
+  [
+   "gaps2-104",
+   "commons-95"
+  ],
+  [
+   "gaps2-104",
+   "commons-22"
+  ],
+  [
+   "gaps2-104",
+   "gaps2-111"
+  ],
+  [
+   "gaps2-104",
+   "gaps2-112"
+  ],
+  [
+   "gaps1-598",
+   "alta-190"
+  ],
+  [
+   "gaps2-104",
+   "gaps2-110"
+  ],
+  [
+   "alta-377",
+   "alta-170"
+  ],
+  [
+   "gaps1-249",
+   "portugal-135"
+  ],
+  [
+   "gaps1-256",
+   "coimbra-42"
+  ],
+  [
+   "gaps1-465",
+   "alta-262"
+  ],
+  [
+   "gaps2-121",
+   "makers-401"
+  ],
+  [
+   "gaps2-121",
+   "alta-112"
+  ],
+  [
+   "gaps2-121",
+   "alta-205"
+  ],
+  [
+   "makers-368",
+   "books-8"
+  ],
+  [
+   "makers-381",
+   "world-250"
+  ],
+  [
+   "gaps2-132",
+   "makers-412"
+  ],
+  [
+   "alta-46",
+   "alta-153"
+  ],
+  [
+   "books-3",
+   "portugal-751"
+  ],
+  [
+   "portugal-194",
+   "portugal-193"
+  ],
+  [
+   "portugal-194",
+   "commons-19"
+  ],
+  [
+   "portugal-194",
+   "world-289"
+  ],
+  [
+   "alta-151",
+   "books-119"
+  ],
+  [
+   "alta-192",
+   "coimbra-153"
+  ],
+  [
+   "alta-192",
+   "alta-341"
+  ],
+  [
+   "commons-162",
+   "gaps2-108"
+  ],
+  [
+   "coimbra-127",
+   "commons-40"
+  ],
+  [
+   "coimbra-127",
+   "portugal-537"
+  ],
+  [
+   "commons-198",
+   "makers-108"
+  ],
+  [
+   "commons-164",
+   "portugal-546"
+  ],
+  [
+   "books-118",
+   "coimbra-104"
+  ],
+  [
+   "books-123",
+   "coimbra-439"
+  ],
+  [
+   "books-35",
+   "world-128"
+  ],
+  [
+   "books-48",
+   "portugal-596"
+  ],
+  [
+   "books-49",
+   "portugal-475"
+  ],
+  [
+   "books-49",
+   "portugal-476"
+  ],
+  [
+   "books-51",
+   "portugal-769"
+  ],
+  [
+   "alta-191",
+   "alta-52"
+  ],
+  [
+   "portugal-416",
+   "portugal-601"
+  ],
+  [
+   "alta-248",
+   "gaps1-548"
+  ],
+  [
+   "alta-247",
+   "gaps1-543"
+  ],
+  [
+   "alta-104",
+   "alta-392"
+  ],
+  [
+   "alta-103",
+   "alta-186"
+  ],
+  [
+   "alta-206",
+   "coimbra-205"
+  ],
+  [
+   "alta-206",
+   "coimbra-206"
+  ],
+  [
+   "alta-206",
+   "portugal-166"
+  ],
+  [
+   "alta-207",
+   "portugal-168"
+  ],
+  [
+   "alta-267",
+   "portugal-171"
+  ],
+  [
+   "world-303",
+   "world-305"
+  ],
+  [
+   "alta-374",
+   "coimbra-34"
+  ],
+  [
+   "alta-374",
+   "gaps1-602"
+  ],
+  [
+   "commons-55",
+   "alta-410"
+  ],
+  [
+   "commons-55",
+   "gaps1-539"
+  ],
+  [
+   "alta-99",
+   "portugal-262"
+  ],
+  [
+   "alta-99",
+   "portugal-261"
+  ],
+  [
+   "commons-104",
+   "world-67"
+  ],
+  [
+   "coimbra-403",
+   "portugal-748"
+  ],
+  [
+   "coimbra-409",
+   "commons-195"
+  ],
+  [
+   "coimbra-130",
+   "gaps1-262"
+  ],
+  [
+   "commons-161",
+   "portugal-545"
+  ],
+  [
+   "commons-161",
+   "portugal-470"
+  ],
+  [
+   "alta-338",
+   "alta-270"
+  ],
+  [
+   "alta-223",
+   "alta-254"
+  ],
+  [
+   "alta-289",
+   "castle-4"
+  ],
+  [
+   "coimbra-54",
+   "coimbra-162"
+  ],
+  [
+   "commons-69",
+   "commons-149"
+  ],
+  [
+   "coimbra-372",
+   "portugal-151"
+  ],
+  [
+   "alta-169",
+   "gaps1-111"
+  ],
+  [
+   "gaps1-601",
+   "alta-277"
+  ],
+  [
+   "coimbra-392",
+   "makers-240"
+  ],
+  [
+   "alta-201",
+   "alta-202"
+  ],
+  [
+   "books-160",
+   "world-302"
+  ],
+  [
+   "gaps1-499",
+   "world-246"
+  ],
+  [
+   "alta-230",
+   "books-109"
+  ],
+  [
+   "portugal-577",
+   "portugal-753"
+  ],
+  [
+   "portugal-845",
+   "portugal-1001"
+  ],
+  [
+   "alta-175",
+   "gaps1-348"
+  ],
+  [
+   "alta-145",
+   "coimbra-117"
+  ],
+  [
+   "alta-218",
+   "alta-81"
+  ],
+  [
+   "makers-155",
+   "makers-158"
+  ],
+  [
+   "coimbra-403",
+   "books-2"
+  ],
+  [
+   "alta-172",
+   "coimbra-126"
+  ],
+  [
+   "coimbra-261",
+   "coimbra-255"
+  ],
+  [
+   "world-68",
+   "makers-43"
+  ],
+  [
+   "coimbra-263",
+   "gaps1-263"
+  ],
+  [
+   "coimbra-264",
+   "gaps1-264"
+  ],
+  [
+   "coimbra-258",
+   "gaps1-241"
+  ],
+  [
+   "coimbra-273",
+   "gaps1-312"
+  ],
+  [
+   "coimbra-305",
+   "gaps1-334"
+  ],
+  [
+   "coimbra-27",
+   "gaps1-272"
+  ],
+  [
+   "coimbra-27",
+   "gaps1-285"
+  ],
+  [
+   "alta-4",
+   "gaps1-603"
+  ],
+  [
+   "alta-269",
+   "coimbra-345"
+  ],
+  [
+   "coimbra-249",
+   "coimbra-359"
+  ],
+  [
+   "coimbra-240",
+   "coimbra-357"
+  ],
+  [
+   "coimbra-1",
+   "gaps1-340"
+  ],
+  [
+   "alta-321",
+   "gaps1-244"
+  ],
+  [
+   "coimbra-43",
+   "gaps1-255"
+  ],
+  [
+   "books-165",
+   "coimbra-556"
+  ],
+  [
+   "books-165",
+   "coimbra-265"
+  ],
+  [
+   "alta-288",
+   "portugal-132"
+  ]
+ ],
+ "not_same": [
+  [
+   "alta-231",
+   "alta-232"
+  ],
+  [
+   "alta-231",
+   "alta-233"
+  ],
+  [
+   "alta-231",
+   "alta-234"
+  ],
+  [
+   "alta-231",
+   "alta-235"
+  ],
+  [
+   "alta-231",
+   "alta-236"
+  ],
+  [
+   "alta-231",
+   "alta-237"
+  ],
+  [
+   "alta-231",
+   "alta-238"
+  ],
+  [
+   "alta-231",
+   "alta-239"
+  ],
+  [
+   "alta-231",
+   "alta-240"
+  ],
+  [
+   "alta-231",
+   "alta-241"
+  ],
+  [
+   "alta-231",
+   "alta-242"
+  ],
+  [
+   "alta-231",
+   "alta-243"
+  ],
+  [
+   "alta-231",
+   "alta-244"
+  ],
+  [
+   "alta-231",
+   "alta-245"
+  ],
+  [
+   "alta-231",
+   "alta-246"
+  ],
+  [
+   "alta-232",
+   "alta-233"
+  ],
+  [
+   "alta-232",
+   "alta-234"
+  ],
+  [
+   "alta-232",
+   "alta-235"
+  ],
+  [
+   "alta-232",
+   "alta-236"
+  ],
+  [
+   "alta-232",
+   "alta-237"
+  ],
+  [
+   "alta-232",
+   "alta-238"
+  ],
+  [
+   "alta-232",
+   "alta-239"
+  ],
+  [
+   "alta-232",
+   "alta-240"
+  ],
+  [
+   "alta-232",
+   "alta-241"
+  ],
+  [
+   "alta-232",
+   "alta-242"
+  ],
+  [
+   "alta-232",
+   "alta-243"
+  ],
+  [
+   "alta-232",
+   "alta-244"
+  ],
+  [
+   "alta-232",
+   "alta-245"
+  ],
+  [
+   "alta-232",
+   "alta-246"
+  ],
+  [
+   "alta-233",
+   "alta-234"
+  ],
+  [
+   "alta-233",
+   "alta-235"
+  ],
+  [
+   "alta-233",
+   "alta-236"
+  ],
+  [
+   "alta-233",
+   "alta-237"
+  ],
+  [
+   "alta-233",
+   "alta-238"
+  ],
+  [
+   "alta-233",
+   "alta-239"
+  ],
+  [
+   "alta-233",
+   "alta-240"
+  ],
+  [
+   "alta-233",
+   "alta-241"
+  ],
+  [
+   "alta-233",
+   "alta-242"
+  ],
+  [
+   "alta-233",
+   "alta-243"
+  ],
+  [
+   "alta-233",
+   "alta-244"
+  ],
+  [
+   "alta-233",
+   "alta-245"
+  ],
+  [
+   "alta-233",
+   "alta-246"
+  ],
+  [
+   "alta-234",
+   "alta-235"
+  ],
+  [
+   "alta-234",
+   "alta-236"
+  ],
+  [
+   "alta-234",
+   "alta-237"
+  ],
+  [
+   "alta-234",
+   "alta-238"
+  ],
+  [
+   "alta-234",
+   "alta-239"
+  ],
+  [
+   "alta-234",
+   "alta-240"
+  ],
+  [
+   "alta-234",
+   "alta-241"
+  ],
+  [
+   "alta-234",
+   "alta-242"
+  ],
+  [
+   "alta-234",
+   "alta-243"
+  ],
+  [
+   "alta-234",
+   "alta-244"
+  ],
+  [
+   "alta-234",
+   "alta-245"
+  ],
+  [
+   "alta-234",
+   "alta-246"
+  ],
+  [
+   "alta-235",
+   "alta-236"
+  ],
+  [
+   "alta-235",
+   "alta-237"
+  ],
+  [
+   "alta-235",
+   "alta-238"
+  ],
+  [
+   "alta-235",
+   "alta-239"
+  ],
+  [
+   "alta-235",
+   "alta-240"
+  ],
+  [
+   "alta-235",
+   "alta-241"
+  ],
+  [
+   "alta-235",
+   "alta-242"
+  ],
+  [
+   "alta-235",
+   "alta-243"
+  ],
+  [
+   "alta-235",
+   "alta-244"
+  ],
+  [
+   "alta-235",
+   "alta-245"
+  ],
+  [
+   "alta-235",
+   "alta-246"
+  ],
+  [
+   "alta-236",
+   "alta-237"
+  ],
+  [
+   "alta-236",
+   "alta-238"
+  ],
+  [
+   "alta-236",
+   "alta-239"
+  ],
+  [
+   "alta-236",
+   "alta-240"
+  ],
+  [
+   "alta-236",
+   "alta-241"
+  ],
+  [
+   "alta-236",
+   "alta-242"
+  ],
+  [
+   "alta-236",
+   "alta-243"
+  ],
+  [
+   "alta-236",
+   "alta-244"
+  ],
+  [
+   "alta-236",
+   "alta-245"
+  ],
+  [
+   "alta-236",
+   "alta-246"
+  ],
+  [
+   "alta-237",
+   "alta-238"
+  ],
+  [
+   "alta-237",
+   "alta-239"
+  ],
+  [
+   "alta-237",
+   "alta-240"
+  ],
+  [
+   "alta-237",
+   "alta-241"
+  ],
+  [
+   "alta-237",
+   "alta-242"
+  ],
+  [
+   "alta-237",
+   "alta-243"
+  ],
+  [
+   "alta-237",
+   "alta-244"
+  ],
+  [
+   "alta-237",
+   "alta-245"
+  ],
+  [
+   "alta-237",
+   "alta-246"
+  ],
+  [
+   "alta-238",
+   "alta-239"
+  ],
+  [
+   "alta-238",
+   "alta-240"
+  ],
+  [
+   "alta-238",
+   "alta-241"
+  ],
+  [
+   "alta-238",
+   "alta-242"
+  ],
+  [
+   "alta-238",
+   "alta-243"
+  ],
+  [
+   "alta-238",
+   "alta-244"
+  ],
+  [
+   "alta-238",
+   "alta-245"
+  ],
+  [
+   "alta-238",
+   "alta-246"
+  ],
+  [
+   "alta-239",
+   "alta-240"
+  ],
+  [
+   "alta-239",
+   "alta-241"
+  ],
+  [
+   "alta-239",
+   "alta-242"
+  ],
+  [
+   "alta-239",
+   "alta-243"
+  ],
+  [
+   "alta-239",
+   "alta-244"
+  ],
+  [
+   "alta-239",
+   "alta-245"
+  ],
+  [
+   "alta-239",
+   "alta-246"
+  ],
+  [
+   "alta-240",
+   "alta-241"
+  ],
+  [
+   "alta-240",
+   "alta-242"
+  ],
+  [
+   "alta-240",
+   "alta-243"
+  ],
+  [
+   "alta-240",
+   "alta-244"
+  ],
+  [
+   "alta-240",
+   "alta-245"
+  ],
+  [
+   "alta-240",
+   "alta-246"
+  ],
+  [
+   "alta-241",
+   "alta-242"
+  ],
+  [
+   "alta-241",
+   "alta-243"
+  ],
+  [
+   "alta-241",
+   "alta-244"
+  ],
+  [
+   "alta-241",
+   "alta-245"
+  ],
+  [
+   "alta-241",
+   "alta-246"
+  ],
+  [
+   "alta-242",
+   "alta-243"
+  ],
+  [
+   "alta-242",
+   "alta-244"
+  ],
+  [
+   "alta-242",
+   "alta-245"
+  ],
+  [
+   "alta-242",
+   "alta-246"
+  ],
+  [
+   "alta-243",
+   "alta-244"
+  ],
+  [
+   "alta-243",
+   "alta-245"
+  ],
+  [
+   "alta-243",
+   "alta-246"
+  ],
+  [
+   "alta-244",
+   "alta-245"
+  ],
+  [
+   "alta-244",
+   "alta-246"
+  ],
+  [
+   "alta-245",
+   "alta-246"
+  ],
+  [
+   "books-48",
+   "books-49"
+  ],
+  [
+   "books-48",
+   "books-50"
+  ],
+  [
+   "books-48",
+   "books-51"
+  ],
+  [
+   "books-48",
+   "books-52"
+  ],
+  [
+   "books-48",
+   "books-53"
+  ],
+  [
+   "books-48",
+   "books-54"
+  ],
+  [
+   "books-48",
+   "books-55"
+  ],
+  [
+   "books-49",
+   "books-50"
+  ],
+  [
+   "books-49",
+   "books-51"
+  ],
+  [
+   "books-49",
+   "books-52"
+  ],
+  [
+   "books-49",
+   "books-53"
+  ],
+  [
+   "books-49",
+   "books-54"
+  ],
+  [
+   "books-49",
+   "books-55"
+  ],
+  [
+   "books-50",
+   "books-51"
+  ],
+  [
+   "books-50",
+   "books-52"
+  ],
+  [
+   "books-50",
+   "books-53"
+  ],
+  [
+   "books-50",
+   "books-54"
+  ],
+  [
+   "books-50",
+   "books-55"
+  ],
+  [
+   "books-51",
+   "books-52"
+  ],
+  [
+   "books-51",
+   "books-53"
+  ],
+  [
+   "books-51",
+   "books-54"
+  ],
+  [
+   "books-51",
+   "books-55"
+  ],
+  [
+   "books-52",
+   "books-53"
+  ],
+  [
+   "books-52",
+   "books-54"
+  ],
+  [
+   "books-52",
+   "books-55"
+  ],
+  [
+   "books-53",
+   "books-54"
+  ],
+  [
+   "books-53",
+   "books-55"
+  ],
+  [
+   "books-54",
+   "books-55"
+  ],
+  [
+   "coimbra-265",
+   "coimbra-266"
+  ],
+  [
+   "coimbra-265",
+   "coimbra-267"
+  ],
+  [
+   "coimbra-265",
+   "coimbra-268"
+  ],
+  [
+   "coimbra-266",
+   "coimbra-267"
+  ],
+  [
+   "coimbra-266",
+   "coimbra-268"
+  ],
+  [
+   "coimbra-267",
+   "coimbra-268"
+  ],
+  [
+   "coimbra-372",
+   "coimbra-375"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-351"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-351",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-351",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-352",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-450",
+   "coimbra-451"
+  ],
+  [
+   "alta-198",
+   "alta-288"
+  ],
+  [
+   "coimbra-365",
+   "coimbra-366"
+  ],
+  [
+   "alta-366",
+   "alta-367"
+  ],
+  [
+   "alta-366",
+   "alta-368"
+  ],
+  [
+   "alta-366",
+   "alta-369"
+  ],
+  [
+   "alta-366",
+   "alta-371"
+  ],
+  [
+   "alta-366",
+   "alta-372"
+  ],
+  [
+   "alta-366",
+   "alta-373"
+  ],
+  [
+   "alta-367",
+   "alta-368"
+  ],
+  [
+   "alta-367",
+   "alta-369"
+  ],
+  [
+   "alta-367",
+   "alta-371"
+  ],
+  [
+   "alta-367",
+   "alta-372"
+  ],
+  [
+   "alta-367",
+   "alta-373"
+  ],
+  [
+   "alta-368",
+   "alta-369"
+  ],
+  [
+   "alta-368",
+   "alta-371"
+  ],
+  [
+   "alta-368",
+   "alta-372"
+  ],
+  [
+   "alta-368",
+   "alta-373"
+  ],
+  [
+   "alta-369",
+   "alta-371"
+  ],
+  [
+   "alta-369",
+   "alta-372"
+  ],
+  [
+   "alta-369",
+   "alta-373"
+  ],
+  [
+   "alta-371",
+   "alta-372"
+  ],
+  [
+   "alta-371",
+   "alta-373"
+  ],
+  [
+   "alta-372",
+   "alta-373"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-349"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-350"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-351"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-361"
+  ],
+  [
+   "coimbra-348",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-349",
+   "coimbra-350"
+  ],
+  [
+   "coimbra-349",
+   "coimbra-351"
+  ],
+  [
+   "coimbra-349",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-349",
+   "coimbra-361"
+  ],
+  [
+   "coimbra-349",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-350",
+   "coimbra-351"
+  ],
+  [
+   "coimbra-350",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-350",
+   "coimbra-361"
+  ],
+  [
+   "coimbra-350",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-351",
+   "coimbra-352"
+  ],
+  [
+   "coimbra-351",
+   "coimbra-361"
+  ],
+  [
+   "coimbra-351",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-352",
+   "coimbra-361"
+  ],
+  [
+   "coimbra-352",
+   "coimbra-486"
+  ],
+  [
+   "coimbra-361",
+   "coimbra-486"
+  ],
+  [
+   "portugal-388",
+   "portugal-389"
+  ],
+  [
+   "portugal-377",
+   "portugal-380"
+  ],
+  [
+   "portugal-386",
+   "portugal-387"
+  ],
+  [
+   "commons-56",
+   "portugal-764"
+  ],
+  [
+   "world-133",
+   "world-134"
+  ],
+  [
+   "world-133",
+   "world-135"
+  ],
+  [
+   "world-133",
+   "world-136"
+  ],
+  [
+   "world-133",
+   "world-137"
+  ],
+  [
+   "world-133",
+   "world-138"
+  ],
+  [
+   "world-134",
+   "world-135"
+  ],
+  [
+   "world-134",
+   "world-136"
+  ],
+  [
+   "world-134",
+   "world-137"
+  ],
+  [
+   "world-134",
+   "world-138"
+  ],
+  [
+   "world-135",
+   "world-136"
+  ],
+  [
+   "world-135",
+   "world-137"
+  ],
+  [
+   "world-135",
+   "world-138"
+  ],
+  [
+   "world-136",
+   "world-137"
+  ],
+  [
+   "world-136",
+   "world-138"
+  ],
+  [
+   "world-137",
+   "world-138"
+  ],
+  [
+   "portugal-391",
+   "portugal-629"
+  ],
+  [
+   "makers-35",
+   "commons-151"
+  ],
+  [
+   "world-58",
+   "commons-151"
+  ],
+  [
+   "portugal-613",
+   "commons-151"
+  ],
+  [
+   "makers-31",
+   "commons-72"
+  ],
+  [
+   "world-54",
+   "commons-72"
+  ],
+  [
+   "makers-231",
+   "books-34"
+  ],
+  [
+   "makers-231",
+   "world-103"
+  ],
+  [
+   "gaps1-157",
+   "gaps1-158"
+  ],
+  [
+   "gaps1-171",
+   "gaps1-172"
+  ],
+  [
+   "gaps1-155",
+   "gaps1-156"
+  ],
+  [
+   "gaps1-155",
+   "gaps1-157"
+  ],
+  [
+   "gaps1-155",
+   "gaps1-158"
+  ],
+  [
+   "gaps1-156",
+   "gaps1-157"
+  ],
+  [
+   "gaps1-156",
+   "gaps1-158"
+  ],
+  [
+   "gaps1-157",
+   "gaps1-158"
+  ],
+  [
+   "gaps1-171",
+   "gaps1-172"
+  ],
+  [
+   "gaps1-171",
+   "gaps1-173"
+  ],
+  [
+   "gaps1-171",
+   "gaps1-174"
+  ],
+  [
+   "gaps1-172",
+   "gaps1-173"
+  ],
+  [
+   "gaps1-172",
+   "gaps1-174"
+  ],
+  [
+   "gaps1-173",
+   "gaps1-174"
+  ],
+  [
+   "gaps1-206",
+   "gaps1-207"
+  ],
+  [
+   "gaps1-206",
+   "gaps1-208"
+  ],
+  [
+   "gaps1-207",
+   "gaps1-208"
+  ],
+  [
+   "gaps1-510",
+   "gaps1-511"
+  ],
+  [
+   "gaps1-510",
+   "gaps1-512"
+  ],
+  [
+   "gaps1-510",
+   "gaps1-513"
+  ],
+  [
+   "gaps1-511",
+   "gaps1-512"
+  ],
+  [
+   "gaps1-511",
+   "gaps1-513"
+  ],
+  [
+   "gaps1-512",
+   "gaps1-513"
+  ],
+  [
+   "gaps1-506",
+   "gaps1-507"
+  ],
+  [
+   "gaps1-385",
+   "gaps1-386"
+  ],
+  [
+   "gaps1-308",
+   "gaps1-325"
+  ],
+  [
+   "gaps1-34",
+   "gaps1-35"
+  ],
+  [
+   "makers-105",
+   "makers-95"
+  ],
+  [
+   "makers-88",
+   "makers-89"
+  ],
+  [
+   "makers-103",
+   "makers-97"
+  ],
+  [
+   "portugal-989",
+   "portugal-990"
+  ],
+  [
+   "commons-159",
+   "portugal-764"
+  ],
+  [
+   "commons-110",
+   "gaps2-99"
+  ],
+  [
+   "commons-119",
+   "gaps1-474"
+  ],
+  [
+   "commons-108",
+   "portugal-782"
+  ],
+  [
+   "makers-138",
+   "portugal-11"
+  ],
+  [
+   "alta-165",
+   "books-143"
+  ],
+  [
+   "gaps1-140",
+   "gaps1-144"
+  ],
+  [
+   "alta-265",
+   "gaps1-473"
+  ],
+  [
+   "alta-10",
+   "alta-314"
+  ],
+  [
+   "alta-10",
+   "alta-11"
+  ],
+  [
+   "alta-10",
+   "alta-99"
+  ],
+  [
+   "alta-314",
+   "alta-11"
+  ],
+  [
+   "alta-314",
+   "alta-99"
+  ],
+  [
+   "alta-11",
+   "alta-99"
+  ],
+  [
+   "gaps2-90",
+   "gaps2-91"
+  ],
+  [
+   "gaps2-49",
+   "gaps2-50"
+  ],
+  [
+   "makers-179",
+   "portugal-51"
+  ],
+  [
+   "portugal-877",
+   "portugal-957"
+  ],
+  [
+   "gaps2-74",
+   "portugal-446"
+  ],
+  [
+   "makers-19",
+   "world-126"
+  ],
+  [
+   "portugal-164",
+   "coimbra-332"
+  ],
+  [
+   "books-2",
+   "world-67"
+  ],
+  [
+   "books-2",
+   "world-69"
+  ],
+  [
+   "books-2",
+   "commons-29"
+  ],
+  [
+   "books-2",
+   "coimbra-404"
+  ],
+  [
+   "books-2",
+   "commons-104"
+  ],
+  [
+   "commons-11",
+   "commons-101"
+  ],
+  [
+   "commons-56",
+   "commons-159"
+  ],
+  [
+   "coimbra-403",
+   "commons-104"
+  ],
+  [
+   "coimbra-403",
+   "world-67"
+  ],
+  [
+   "coimbra-403",
+   "world-69"
+  ],
+  [
+   "coimbra-403",
+   "commons-29"
+  ],
+  [
+   "coimbra-403",
+   "coimbra-404"
+  ],
+  [
+   "books-2",
+   "commons-104"
+  ],
+  [
+   "books-2",
+   "world-67"
+  ],
+  [
+   "books-2",
+   "world-69"
+  ],
+  [
+   "books-2",
+   "commons-29"
+  ],
+  [
+   "books-2",
+   "coimbra-404"
+  ],
+  [
+   "portugal-748",
+   "commons-104"
+  ],
+  [
+   "portugal-748",
+   "world-67"
+  ],
+  [
+   "portugal-748",
+   "world-69"
+  ],
+  [
+   "portugal-748",
+   "commons-29"
+  ],
+  [
+   "portugal-748",
+   "coimbra-404"
+  ]
+ ],
+ "no_file_is": {
+  "world-256": "commons-1",
+  "world-239": "commons-218",
+  "world-221": "castle-1",
+  "world-238": "makers-38",
+  "world-287": "makers-46",
+  "world-237": "books-48"
+ }
+}

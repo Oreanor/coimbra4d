@@ -1,0 +1,376 @@
+{
+ "id": "casas-de-d-garcia-de-almeida",
+ "kind": "palace",
+ "name": {
+  "en": "House of the lords of Pombeiro, later of Dom Garcia de Almeida",
+  "pt": "Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida",
+  "ru": "Дом сеньоров Помбейру, затем дона Гарсии де Алмейда"
+ },
+ "also": [
+  "Paço da Estrela",
+  "Casas do reitor D. Garcia de Almeida",
+  "Casas do conde de Portalegre"
+ ],
+ "at": [
+  -8.4286,
+  40.2072
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1510,
+ "to": 1707,
+ "short": {
+  "en": "The great house by the gate of Belcouce where, in the spring of 1537, the University just back from Lisbon gave some of its first lessons in Coimbra. Most of it burned before 1554; one carved door is left.",
+  "pt": "A grande casa junto à porta de Belcouce onde, na primavera de 1537, a Universidade acabada de voltar de Lisboa deu em Coimbra algumas das primeiras lições. Quase toda ardeu antes de 1554; ficou um portal lavrado.",
+  "ru": "Большой дом у ворот Белкоуси, где весной 1537 года университет, только что вернувшийся из Лиссабона, прочёл часть своих первых лекций в Коимбре. До 1554 года дом почти весь сгорел; остался один резной портал."
+ },
+ "life": [
+  {
+   "year": 1510,
+   "about": true,
+   "what": "built",
+   "patron": "João Álvares da Cunha",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "João Álvares da Cunha, lord of Pombeiro da Beira, made a palace out of tumbledown houses at the end of Rua das Fangas that had been Dom Afonso de Ataíde's, the governor of Coimbra castle. No paper gives the year; the door is of the 1510s by its carving.",
+    "pt": "João Álvares da Cunha, senhor de Pombeiro da Beira, fez um palácio dos pardieiros ao fim da Rua das Fangas que tinham sido de D. Afonso de Ataíde, alcaide-mor de Coimbra. Nenhum papel dá o ano; o portal, pela talha, é da década de 1510.",
+    "ru": "Жуан Алвареш да Кунья, сеньор Помбейру-да-Бейра, сделал дворец из ветхих домов в конце улицы Фангаш, которые прежде принадлежали дону Афонсу де Атаиде, коменданту замка. Год в бумагах не назван; по резьбе портал относят к 1510-м."
+   }
+  },
+  {
+   "year": 1532,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "The town's book of properties still lists the house under the heirs of João Álvares. It took in a tower of the wall, the five-sided one of King Sancho's time.",
+    "pt": "O tombo da cidade ainda regista a casa em nome dos herdeiros de João Álvares. Abrangia uma torre da muralha, a de cinco faces, do tempo de D. Sancho.",
+    "ru": "Городская опись ещё числит дом за наследниками Жуана Алвареша. К нему относилась башня стены, пятигранная, времён короля Саншу."
+   }
+  },
+  {
+   "year": 1537,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "alarcao"
+   ],
+   "text": {
+    "en": "On 1 March King João III named Dom Garcia rector of the University, which he was moving to Coimbra. It had no building there, and Garcia lent his own house. On 9 May the University wrote to the king that its chairs and benches stood ready and the first lessons had been read. Other courses met in the colleges of Santa Cruz.",
+    "pt": "A 1 de março, D. João III nomeou D. Garcia reitor da Universidade, que transferia para Coimbra. Não havia edifício para ela, e Garcia cedeu a sua casa. A 9 de maio a Universidade escreveu ao rei que tinha lá cadeiras e bancos prontos e dadas as primeiras lições. Outros cursos liam-se nos colégios de Santa Cruz.",
+    "ru": "1 марта король Жуан III назначил дона Гарсию ректором университета, который переводил в Коимбру. Своего здания у него не было, и Гарсия отдал собственный дом. 9 мая университет написал королю, что кафедры и скамьи там готовы и первые лекции прочитаны. Другие курсы шли в коллегиях Санта-Круш."
+   }
+  },
+  {
+   "year": 1537,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "alarcao",
+    "anjinho"
+   ],
+   "text": {
+    "en": "On 24 September the king sent the lessons up to his own palace. Dom Garcia, who took no pay, gave up the office on 27 October.",
+    "pt": "A 24 de setembro o rei mandou passar as aulas para o seu próprio paço. D. Garcia, que nada recebia, deixou o cargo a 27 de outubro.",
+    "ru": "24 сентября король велел перенести занятия в свой собственный дворец. Дон Гарсия, служивший без жалованья, 27 октября оставил должность."
+   }
+  },
+  {
+   "year": 1554,
+   "about": true,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "alarcao"
+   ],
+   "text": {
+    "en": "In a poem printed that year, Inácio de Morais, who taught at the University, mourns the house. A sudden fire driven by the wind had lately eaten most of it, with its furniture and treasures.",
+    "pt": "Num poema impresso nesse ano, Inácio de Morais, mestre da Universidade, chora a casa. Um fogo súbito, empurrado pelo vento, comera havia pouco a maior parte, com móveis e riquezas.",
+    "ru": "В поэме, напечатанной в этом году, преподаватель университета Инасиу де Морайш оплакивает дом. Внезапный пожар, раздутый ветром, незадолго до того уничтожил большую его часть вместе с утварью и сокровищами."
+   }
+  },
+  {
+   "year": 1603,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "On 18 June the barefoot Carmelites of the college of São José moved into the count of Portalegre's houses here while their own was building. Its first stone was laid in 1606, and they left about 1610.",
+    "pt": "A 18 de junho os carmelitas descalços do colégio de São José instalaram-se aqui, nas casas do conde de Portalegre, enquanto não tinham a sua. A primeira pedra dela pôs-se em 1606, e saíram por volta de 1610.",
+    "ru": "18 июня в дома графа Порталегре въехали босые кармелиты коллегии Сан-Жозе, пока у них не было своего здания. Первый камень его заложили в 1606 году, и около 1610-го они ушли."
+   },
+   "until": 1610
+  },
+  {
+   "year": 1669,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "Pier Maria Baldi, travelling with the prince of Tuscany, drew the slope. Where the palace had been he shows plain houses and one tower.",
+    "pt": "Pier Maria Baldi, em viagem com o príncipe da Toscana, desenhou a encosta. No lugar do palácio mostra casas simples e uma torre.",
+    "ru": "Пьер Мария Бальди, ехавший с принцем Тосканским, нарисовал этот склон. На месте дворца у него простые дома и одна башня."
+   }
+  },
+  {
+   "year": 1707,
+   "what": "pulled-down",
+   "sure": "document",
+   "src": [
+    "anjinho",
+    "sipa"
+   ],
+   "text": {
+    "en": "The owner, who lived in Lisbon, gave the ground and houses to Franciscan friars for a college, and King João V paid him for the loss. The friars built the college of Santo António da Estrela.",
+    "pt": "O dono, que vivia em Lisboa, cedeu o terreno e as casas aos franciscanos para um colégio, e D. João V compensou-o da perda. Os frades ergueram ali o colégio de Santo António da Estrela.",
+    "ru": "Владелец, живший в Лиссабоне, уступил землю и дома францисканцам под коллегию, а король Жуан V возместил ему убыток. Монахи построили коллегию Санту-Антониу-да-Эштрела."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1500,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "Dom Afonso de Ataíde, governor of Coimbra castle",
+    "pt": "D. Afonso de Ataíde, alcaide-mor de Coimbra",
+    "ru": "Дон Афонсу де Атаиде, комендант коимбрского замка"
+   }
+  },
+  {
+   "from": 1500,
+   "to": 1529,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "João Álvares da Cunha, sixth lord of Pombeiro da Beira",
+    "pt": "João Álvares da Cunha, 6.º senhor de Pombeiro da Beira",
+    "ru": "Жуан Алвареш да Кунья, шестой сеньор Помбейру-да-Бейра"
+   },
+   "how": {
+    "en": "Probably bought from Ataíde or his heir; no deed is known",
+    "pt": "Provavelmente por compra a Ataíde ou ao herdeiro; não se conhece escritura",
+    "ru": "Вероятно, купил у Атаиде или его наследника; сделка не найдена"
+   }
+  },
+  {
+   "from": 1529,
+   "to": 1554,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "Tomásia da Cunha and her husband Dom Garcia de Almeida",
+    "pt": "D. Tomásia da Cunha e o marido, D. Garcia de Almeida",
+    "ru": "Томазия да Кунья и её муж дон Гарсия де Алмейда"
+   },
+   "how": {
+    "en": "She inherited it, or had it as her dowry",
+    "pt": "Por herança ou dote dela",
+    "ru": "Её наследство или приданое"
+   }
+  },
+  {
+   "from": 1554,
+   "to": 1580,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "Their children: João de Almeida, then Margarida da Silva",
+    "pt": "Os filhos: João de Almeida, depois D. Margarida da Silva",
+    "ru": "Их дети: Жуан де Алмейда, затем Маргарида да Силва"
+   },
+   "how": {
+    "en": "By inheritance",
+    "pt": "Por herança",
+    "ru": "По наследству"
+   }
+  },
+  {
+   "from": 1580,
+   "to": 1686,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "The counts of Portalegre, from 1625 also marquises of Gouveia",
+    "pt": "Condes de Portalegre, desde 1625 também marqueses de Gouveia",
+    "ru": "Графы Порталегре, с 1625 года также маркизы Гувейя"
+   },
+   "how": {
+    "en": "Through Margarida's daughter Filipa, fourth countess, then her sons and a grandson; the last, João da Silva, died childless in 1686",
+    "pt": "Por D. Filipa, filha de Margarida e 4.ª condessa, depois os filhos e um neto; o último, D. João da Silva, morreu sem filhos em 1686",
+    "ru": "Через Филипу, дочь Маргариды и четвёртую графиню, затем её сыновей и внука; последний, Жуан да Силва, умер бездетным в 1686 году"
+   }
+  },
+  {
+   "from": 1686,
+   "to": 1691,
+   "who": {
+    "en": "Dom João de Mascarenhas, fifth count of Santa Cruz",
+    "pt": "D. João de Mascarenhas, 5.º conde de Santa Cruz",
+    "ru": "Дон Жуан де Машкареньяш, пятый граф Санта-Круш"
+   },
+   "how": {
+    "en": "Inherited from his mother's brother, the last count of Portalegre",
+    "pt": "Herdou do tio materno, o último conde de Portalegre",
+    "ru": "Унаследовал от дяди по матери, последнего графа Порталегре"
+   },
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ]
+  },
+  {
+   "from": 1691,
+   "to": 1707,
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "who": {
+    "en": "Dom Martinho de Mascarenhas, sixth count of Santa Cruz",
+    "pt": "D. Martinho de Mascarenhas, 6.º conde de Santa Cruz",
+    "ru": "Дон Мартинью де Машкареньяш, шестой граф Санта-Круш"
+   },
+   "how": {
+    "en": "Inherited from his father; given to the Franciscans at twenty-six",
+    "pt": "Herdou do pai; cedeu-a aos franciscanos aos vinte e seis anos",
+    "ru": "Унаследовал от отца; в двадцать шесть лет уступил францисканцам"
+   }
+  }
+ ],
+ "best": {
+  "from": 1529,
+  "to": 1554,
+  "sure": "document",
+  "src": [
+   "anjinho",
+   "alarcao"
+  ],
+  "text": {
+   "en": "Dom Garcia was a natural son of the second count of Abrantes, a nephew of Bishop Jorge de Almeida and of the first viceroy of India, and had taught the king's son. A poet of the time counted his house among the six finest in Coimbra. For a few months of 1537 it was also a home of the University.",
+   "pt": "D. Garcia era filho natural do segundo conde de Abrantes, sobrinho do bispo D. Jorge de Almeida e do primeiro vice-rei da Índia, e fora mestre do infante. Um poeta do tempo contou a sua casa entre as seis melhores de Coimbra. Durante alguns meses de 1537 foi também casa da Universidade.",
+   "ru": "Дон Гарсия был побочным сыном второго графа Абрантеша, племянником епископа Жорже де Алмейда и первого вице-короля Индии и учил королевского сына. Поэт того времени числил его дом среди шести лучших в Коимбре. Несколько месяцев 1537 года здесь жил и университет."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "anjinho"
+  ],
+  "text": {
+   "en": "Raul Lino's palace of the 1920s and the little church of the Estrela stand here. The church door, framed by a knotted stone rope, is believed to be the door of this house, perhaps still in its first place. It can be seen from the street.",
+   "pt": "Estão aqui o palacete de Raul Lino, dos anos 1920, e a pequena igreja da Estrela. Julga-se que a porta da igreja, emoldurada por um cordão de nós em pedra, é o portal desta casa, talvez ainda no sítio. Vê-se da rua.",
+   "ru": "Теперь здесь дворец Раула Лину 1920-х годов и маленькая церковь Эштрела. Дверь церкви в раме из каменной верёвки с узлами считают порталом этого дома, быть может, на прежнем месте. Её видно с улицы."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "When the king ordered the chairs and benches carried up to his palace, he added a warning: nobody was to make holes in the walls or break the bricks of the floors.",
+    "pt": "Quando o rei mandou levar as cadeiras e os bancos para o seu paço, juntou um aviso: que não se furassem as paredes nem se partisse ladrilho algum do chão.",
+    "ru": "Веля перенести кафедры и скамьи в свой дворец, король добавил предостережение: стен не дырявить и плит на полу не бить."
+   }
+  }
+ ],
+ "told": {
+  "en": "At the end of the street of the granaries, by the gate one entered from the bridge, stood one of the richest houses in Coimbra. João Álvares da Cunha, lord of Pombeiro, had made it, probably in the 1510s, and his daughter brought it to her husband, Dom Garcia de Almeida. In March 1537 the king named Garcia rector of the University, which was coming back to Coimbra from Lisbon. It had no building of its own there. So the rector lent his house. By May there were chairs and benches in the rooms, and the first lessons had been read. Other courses met in the colleges of Santa Cruz, down in the lower town. In September the king let the University into his own palace on the top of the hill, and it has been there ever since. The house did not last. Before 1554 a fire, driven by the wind, burned most of it. Counts and marquises inherited the ruin and the plain houses that followed, but as far as is known those of the 17th century never lived there. In 1707 the last one gave the place to the friars. What is left is a door with a knotted rope cut in stone. You find it on the front of the small church of the Estrela.",
+  "pt": "Ao fim da rua dos celeiros, junto à porta por onde se entrava vindo da ponte, erguia-se uma das casas mais ricas de Coimbra. Fizera-a João Álvares da Cunha, senhor de Pombeiro, provavelmente na década de 1510, e a filha levou-a ao marido, D. Garcia de Almeida. Em março de 1537 o rei nomeou Garcia reitor da Universidade, que voltava de Lisboa para Coimbra. Não tinha ali edifício seu. O reitor emprestou a sua casa. Em maio havia já cadeiras e bancos nas salas, e tinham-se dado as primeiras lições. Outros cursos liam-se nos colégios de Santa Cruz, na Baixa. Em setembro o rei abriu à Universidade o seu próprio paço, no alto da colina, e lá ficou até hoje. A casa não durou. Antes de 1554 um fogo, empurrado pelo vento, queimou a maior parte. Condes e marqueses herdaram a ruína e as casas simples que se seguiram, mas, que se saiba, os do século XVII nunca lá viveram. Em 1707 o último cedeu o lugar aos frades. Resta uma porta com um cordão de nós talhado em pedra. Está na frente da pequena igreja da Estrela.",
+  "ru": "В конце улицы хлебных амбаров, у ворот, через которые входили с моста, стоял один из самых богатых домов Коимбры. Его построил, вероятно в 1510-х годах, Жуан Алвареш да Кунья, сеньор Помбейру, а его дочь принесла дом мужу, дону Гарсии де Алмейда. В марте 1537 года король назначил Гарсию ректором университета, который возвращался из Лиссабона в Коимбру. Своего здания у него там не было. И ректор отдал собственный дом. К маю в комнатах уже стояли кафедры и скамьи и были прочитаны первые лекции. Другие курсы шли в коллегиях Санта-Круш, в нижнем городе. В сентябре король пустил университет в собственный дворец на вершине холма, там он и остался. Дому не повезло. До 1554 года пожар, раздутый ветром, уничтожил большую его часть. Руины и простые дома на их месте наследовали графы и маркизы, но в XVII веке, насколько известно, никто из них тут не жил. В 1707 году последний владелец уступил место монахам. Осталась дверь, обвитая каменной верёвкой с узлами. Её можно найти на фасаде маленькой церкви Эштрела."
+ },
+ "looks": [
+  {
+   "from": 1510,
+   "to": 1554,
+   "sure": "scholar",
+   "src": [
+    "anjinho",
+    "alarcao"
+   ],
+   "text": "Large town palace on the south-west edge of the hill, on the line of the wall just north of the gate of Belcouce, facing Rua das Fangas across a small open place; the five-sided bastion tower of the wall belonged to it, blind and cut down. Manueline door with a knotted rope on composite bases and a shield with a ribbon on the keystone. Nothing else of its shape is recorded."
+  },
+  {
+   "from": 1554,
+   "to": 1707,
+   "sure": "document",
+   "src": [
+    "anjinho"
+   ],
+   "text": "Burnt ruin, then ordinary houses with one turret behind the Estrela tower, as in Baldi's view of 1669."
+  }
+ ],
+ "pictures": [
+  "alta/c1900-1938-colegio-santo-antonio-da-estrela-church-front-alta-304.jpg",
+  "commons/1669-general-view-pier-maria-baldi-commons-25.jpg"
+ ],
+ "open": [
+  "What was taught here in 1537: Alarcão has law and perhaps canon law, the state's sheet law and medicine, Anjinho medicine, law and canon law.",
+  "The year of the fire. The poem of 1554 calls it recent; the state's sheet puts it in the 1540s; Anjinho takes 1554 itself.",
+  "António Nogueira Gonçalves, O paço dos senhores de Pombeiro na cidade de Coimbra (1959), who recognised the arms on the door, was not to be found online; we have him through Anjinho.",
+  "That the palace stood where King Sancho's daughter had lived in the 13th century is a guess of Anjinho's and of the state's sheet.",
+  "The house is drawn from words, a door and a view of 1669; its floors and size are not known.",
+  "The date of the palace: a lease of January 1520 still speaks of João Álvares's tumbledown houses beside the gate of Belcouce. Either only a part had been made new by then, or the palace is a little later than the 1510s.",
+  "That João Álvares bought the ground from Dom Afonso de Ataíde is Anjinho's inference from the same lease; she found no deed."
+ ],
+ "sources": [
+  {
+   "id": "anjinho",
+   "author": "Isabel Anjinho",
+   "title": "Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (master thesis, Universidade de Coimbra)",
+   "year": 2008,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085",
+   "read": "pages",
+   "file": "library/anjinho-2008/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-anjinho-2008.pdf",
+   "page": "pp. 87-107"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537 (Imprensa da Universidade de Coimbra)",
+   "year": 2022,
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf",
+   "page": "pp. 16-18, 36-37, 163-166"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00017559, archived copy",
+   "url": "https://web.archive.org/web/20230506190530id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=17559",
+   "read": "pages",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f055ac/original.html"
+  }
+ ]
+}

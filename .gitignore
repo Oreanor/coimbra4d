@@ -1,0 +1,81 @@
+# ── Зависимости ───────────────────────────────────────────────
+# ставятся заново: npm install
+node_modules/
+
+# ── Сборка Next.js и TypeScript ───────────────────────────────
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# ── Секреты и личные настройки ────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+.claude/settings.local.json
+.claude/worktrees/
+
+# ── Система, редакторы, журналы ───────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+__pycache__/
+*.pyc
+
+# ── Рабочие папки ─────────────────────────────────────────────
+# tmp: пробы и черновики; output: готовые рендеры и вырезки из PDF
+/tmp/
+/output/
+# снимки экрана в корне (look.png, old.png)
+/*.png
+/*.jpg
+# недопечённый срез: scripts/all.mjs пишет сюда, потом переименовывает
+/public/.new/
+
+# public/ и data/ НЕ исключены: без них приложение не запустится,
+# а перепечь public/ без исходников из docs/ нельзя.
+
+# ── Доки: в репозитории только своё ───────────────────────────
+# Тексты, таблицы, скрипты и JSON остаются. Книги, сканы, фото,
+# ортофото и базы (около 24 ГБ, в основном чужое) живут только на диске.
+/docs/**/*.pdf
+/docs/**/*.jpg
+/docs/**/*.jpeg
+/docs/**/*.png
+/docs/**/*.webp
+/docs/**/*.gif
+/docs/**/*.tif
+/docs/**/*.tiff
+/docs/**/*.img
+/docs/**/*.npz
+/docs/**/*.gpkg
+/docs/**/*.zip
+/docs/**/*.sqlite
+
+# картинки досье нужны самим текстам, их около 10 МБ
+!/docs/coimbra-timeline/dossiers/**/*.jpg
+!/docs/coimbra-timeline/dossiers/**/*.png
+!/docs/coimbra-timeline/dossiers/**/*.webp
+
+# кэш каталога: поисковая база, OCR, пробы
+/docs/catalog/.cache/
+
+# Библиотека: скачанные книги и страницы вместе с их текстом.
+# Остаются список источников, свои скрипты и заметки.
+/docs/coimbra-timeline/library/**
+!/docs/coimbra-timeline/library/**/
+!/docs/coimbra-timeline/library/sources.json
+!/docs/coimbra-timeline/library/*.sh
+!/docs/coimbra-timeline/library/**/*.py
+!/docs/coimbra-timeline/library/**/README.md
+!/docs/coimbra-timeline/library/**/facts.md
+/docs/coimbra-timeline/library/found/
+/docs/coimbra-timeline/library/web/
+
+# полные распознанные тексты чужих книг: Loureiro 1960, Rossa 2001
+/docs/catalog/loureiro-*-ocr.js
+/docs/catalog/rossa-ocr.json

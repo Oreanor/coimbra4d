@@ -1,0 +1,8 @@
+15.8 ["1.000",17,3593]
+errors []
+bus: Rua da Sofia          pictures/s 55 median 18.2 p95 21.0 p99 26.8 worst 38.0 over 40 ms 0.0% sharpness 0.78 lowest 0.72 every 1.0 ticks of 18.1 ms
+bus: Couraca de Lisboa     pictures/s 38 median 21.6 p95 38.2 p99 39.5 worst 40.5 over 40 ms 0.4% sharpness 0.74 lowest 0.72 every 1.6 ticks of 18.0 ms
+round: se-velha            pictures/s 55 median 18.2 p95 20.9 p99 22.9 worst 36.2 over 40 ms 0.0% sharpness 0.72 lowest 0.72 every 1.0 ticks of 18.1 ms
+round: santa-cruz          pictures/s 29 median 35.8 p95 39.2 p99 43.4 worst 44.4 over 40 ms 2.9% sharpness 0.72 lowest 0.72 every 1.9 ticks of 18.0 ms
+pictures a second over all 44.2
+[]

@@ -1,0 +1,157 @@
+{
+ "id": "hotel-dos-caminhos-de-ferro",
+ "kind": "other",
+ "name": {
+  "en": "Railway Hotel",
+  "pt": "Hotel dos Caminhos de Ferro",
+  "ru": "Железнодорожная гостиница"
+ },
+ "also": [
+  "Praça 8 de Maio, 24 a 26"
+ ],
+ "at": [
+  -8.42948,
+  40.211002
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1900,
+ "short": {
+  "en": "A narrow house in yellow tiles, facing the church of Santa Cruz, with a lane on each side. It was most likely built about 1900 as a hotel named after the railway.",
+  "pt": "Uma casa estreita de azulejo amarelo, em frente à igreja de Santa Cruz, com uma rua de cada lado. Foi muito provavelmente feita por volta de 1900 para um hotel com o nome dos caminhos de ferro.",
+  "ru": "Узкий дом в жёлтых изразцах напротив церкви Санта-Круш, с улочкой по каждую сторону. Скорее всего его построили около 1900 года для гостиницы, названной в честь железной дороги."
+ },
+ "life": [
+  {
+   "year": 1862,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "José Maria de Oliveira founds a hotel of this name in Adro de Santa Justa 4. The railway is then on its way to Coimbra.",
+    "pt": "José Maria de Oliveira funda um hotel com este nome no Adro de Santa Justa, 4. O caminho de ferro vinha então a caminho de Coimbra.",
+    "ru": "Жозе Мария де Оливейра открывает гостиницу с этим именем на Адру-де-Санта-Жушта, 4. Железная дорога тогда только шла к Коимбре."
+   }
+  },
+  {
+   "year": 1871,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The hotel is at Rua da Sofia 88. In 1875 it is at Rua da Calçada 119.",
+    "pt": "O hotel está na Rua da Sofia, 88. Em 1875 está na Rua da Calçada, 119.",
+    "ru": "Гостиница на улице Софии, 88. В 1875 году она уже на улице Калсада, 119."
+   }
+  },
+  {
+   "year": 1900,
+   "about": true,
+   "what": "built",
+   "patron": "José Gomes Ribeiro",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "In February the newspaper tells of the hotel in its new house, built for it, facing the church of Santa Cruz. The owner is José Gomes Ribeiro. That it was this house is worked out by Sara Silva, not written.",
+    "pt": "Em fevereiro o jornal fala do hotel na casa nova, feita para ele, em frente à igreja de Santa Cruz. O dono é José Gomes Ribeiro. Que fosse esta casa é dedução de Sara Silva, não vem escrito.",
+    "ru": "В феврале газета пишет о гостинице в новом доме, построенном для неё, напротив церкви Санта-Круш. Хозяин Жозе Гомеш Рибейру. Что это именно этот дом, вывела Сара Силва; прямо это нигде не сказано."
+   }
+  },
+  {
+   "year": 1933,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The writer Manuel Teixeira Gomes counts it among the best hotels of Coimbra. It closes near the end of the century, and offices and shops move in.",
+    "pt": "O escritor Manuel Teixeira Gomes conta-o entre os melhores hotéis de Coimbra. Fecha nos finais do século, e entram consultórios e lojas.",
+    "ru": "Писатель Мануэл Тейшейра Гомеш ставит её в ряд лучших гостиниц Коимбры. К концу века она закрывается, и дом занимают конторы и лавки."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "about": true,
+   "from": 1900,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "who": {
+    "en": "José Gomes Ribeiro",
+    "pt": "José Gomes Ribeiro",
+    "ru": "Жозе Гомеш Рибейру"
+   },
+   "how": {
+    "en": "Owner of the hotel in 1900.",
+    "pt": "Dono do hotel em 1900.",
+    "ru": "Хозяин гостиницы в 1900 году."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "silva",
+   "osm"
+  ],
+  "text": {
+   "en": "Praça 8 de Maio 24 to 26, between Rua da Moeda and Rua Direita. There are shops below, and between them a door to the stairs.",
+   "pt": "Praça 8 de Maio, 24 a 26, entre a Rua da Moeda e a Rua Direita. Em baixo há lojas e, entre elas, uma porta para a escada.",
+   "ru": "Площадь 8 Мая, 24–26, между улицами Моэда и Дирейта. Внизу лавки, а между ними дверь на лестницу."
+  }
+ },
+ "told": {
+  "en": "This house is only three windows wide, but walk down the lane at its side: it goes back a long way, seven windows. Yellow tiles with flowers cover it, and a stone rail hides the roof. In 1862 a man opened a hotel in Coimbra and named it after the railway, which was only then on its way to the town. The hotel moved from street to street for almost forty years. Then, about 1900, it got a house of its own, facing the kings’ church. The newspaper gave no number. A historian went from door to door, compared the old numbers and came to this one. It is her reasoning, not a document. In the 1930s it was still counted among the best in the town. Near the end of the century it closed. Behind the middle door there is only a staircase now. The historian thinks that the guests’ way in was walled up beside it.",
+  "pt": "A casa tem só três janelas de largura, mas desça a rua ao lado: vai muito para dentro, sete janelas. Cobrem-na azulejos amarelos com flores, e uma balaustrada esconde o telhado. Em 1862 abriu em Coimbra um hotel com o nome dos caminhos de ferro, quando o comboio ainda vinha a caminho. Andou de rua em rua quase quarenta anos. Depois, por volta de 1900, teve casa própria, em frente à igreja dos reis. O jornal não deu o número. Uma historiadora foi de porta em porta, comparou os números antigos e chegou a esta. É raciocínio dela, não é documento. Na década de 1930 ainda o contavam entre os melhores da cidade. Nos finais do século fechou. Atrás da porta do meio há hoje só uma escada. A historiadora pensa que a entrada dos hóspedes foi tapada ao lado.",
+  "ru": "Дом всего в три окна, но пройдите по улочке сбоку: в глубину он тянется на семь. Его покрывают жёлтые изразцы с цветами, а каменные перила прячут крышу. В 1862 году в Коимбре открылась гостиница, названная в честь железной дороги, хотя поезда до города ещё не доходили. Почти сорок лет она переезжала с улицы на улицу. А около 1900 года получила собственный дом, напротив церкви, где лежат короли. Номера газета не назвала. Историк прошла от двери к двери, сравнила старые номера и пришла к этому дому. Это её рассуждение, не документ. В 1930-е годы гостиницу ещё считали одной из лучших в городе. К концу века она закрылась. За средней дверью теперь только лестница. Историк думает, что вход для постояльцев рядом заложили."
+ },
+ "looks": [
+  {
+   "from": 1900,
+   "sure": "document",
+   "src": [
+    "silva"
+   ],
+   "text": "Free on three sides: a lane on each side, about 9 metres wide and 20 deep. Cellar, ground floor, three floors and a mansard. Front of three openings: ground floor with three round arches of Ançã stone on Ionic pilasters, the middle one carved with geometric shapes; first floor three windows with segmental heads; second floor three French windows on one long curved balcony with wrought iron; third floor two windows and a middle one with a balcony. The side fronts have seven openings on every floor. Yellow tiles with a flower pattern on all walls, stronger yellow on the ground floor; white stone frames with keystones, corner strips and cornice; a balustrade over the front; two dormers to the square."
+  }
+ ],
+ "pictures": [
+  "gaps1/c1950-1962-praca-8-de-maio-bank-postcard-gaps1-588.jpg"
+ ],
+ "open": [
+  "Which of the three houses it was: Silva takes the middle one and calls it Pensão Santa Cruz, but she reads the numbers 24 and 25 on its doors. On the map the numbers 24 to 26 belong to the northern house and the name Pensão Santa Cruz to no. 21 next to it. We follow the door numbers and her photographs, which show the house with the shop Girabel, no. 24.",
+  "The year 1900 is that of the newspaper; the building may have been begun in 1899.",
+  "The designer: not found."
+ ],
+ "sources": [
+  {
+   "id": "silva",
+   "author": "Sara Silva",
+   "title": "A Hotelaria Coimbrã dos anos 20: dos pequenos hotéis à utopia do Grande Hotel",
+   "year": 2018,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/82437",
+   "read": "pages",
+   "file": "library/silva-2018-hotelaria/text.txt",
+   "page": "pp. 57-60"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap, house numbers and shops of Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/today26-osm-2026-12-25/11.xml",
+   "page": "Praça 8 de Maio 21-26"
+  }
+ ]
+}

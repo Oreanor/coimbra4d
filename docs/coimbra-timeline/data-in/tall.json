@@ -1,0 +1,4138 @@
+{
+ "what": "Buildings of 8 floors and more within 1.85 km of the forum, built since about 1960, standing in 2026. \"no\" is the place of the house in data/outlines.json.gz, \"at\" metres from the forum (x east, z south).",
+ "floors": "from the map where it has them; \"floorsByHeight\" is the rule floors = (height-4.6)/3.0 on the height of the municipal 3D model of 2024 and is only a check: on slopes the height is taken from the lowest ground",
+ "years": "[from, to] is the span the evidence leaves; \"year\" is the middle of the fullest census age in that span, a working value, not a found date. No architect or exact year was looked up for each block: none of these is a found building date unless \"how\" says so",
+ "sources": [
+  "OpenStreetMap, API 0.6, 25.12.2026 (ODbL)",
+  "Câmara Municipal de Coimbra, Edificios3D scene layer (objects of 20.9.2024), licence not stated",
+  "INE, BGRI 2011",
+  "Direção-Geral do Território, orthophotos 1995, 2004-06, 2007, 2010, 2012, 2015, 2018, 2021 (CC BY 4.0)",
+  "municipal study of 2013, built-up areas 1947/1982/1999/2011, by way of data-in/built-up.json"
+ ],
+ "twins": [
+  {
+   "no": 204,
+   "name": "Papillon Nature, west block",
+   "address": "Rua General Humberto Delgado 365",
+   "at": [
+    1161,
+    532
+   ],
+   "floors": 7,
+   "floorsFrom": "counted with the ground floor on the owner's Street View picture (refs/alma-twins); no text gives the number",
+   "height": 27.0,
+   "years": [
+    2016,
+    2021
+   ],
+   "year": 2020,
+   "architect": "Pedro Karst Guimarães & Associados",
+   "builder": "Pascoal & Pascoal Construções",
+   "sure": "sure",
+   "osm": "way/778436186",
+   "how": "DGT photos: an open pit in 2015, both blocks up in 2018 (the west roof still bare), finished in 2021; greenroofs.pt project page: 2018-2021; census 2021: two buildings of 2011-2021 in the block"
+  },
+  {
+   "no": 250,
+   "name": "Papillon Nature, east block",
+   "address": "Rua General Humberto Delgado 347",
+   "at": [
+    1205,
+    514
+   ],
+   "floors": 7,
+   "floorsFrom": "same",
+   "height": 32.7,
+   "years": [
+    2016,
+    2021
+   ],
+   "year": 2020,
+   "architect": "Pedro Karst Guimarães & Associados",
+   "builder": "Pascoal & Pascoal Construções",
+   "sure": "sure",
+   "osm": "way/778436185",
+   "how": "same"
+  }
+ ],
+ "tall": [
+  {
+   "no": 1849,
+   "parts": [
+    458,
+    51
+   ],
+   "name": "Hospitais da Universidade de Coimbra (HUC), main block",
+   "address": "Praceta Professor Mota Pinto",
+   "at": [
+    1155,
+    -1237
+   ],
+   "floors": 14,
+   "floorsFrom": "map (OSM building:levels of the hospital 14)",
+   "floorsByHeight": 12,
+   "height": 55.8,
+   "years": [
+    1987,
+    1987
+   ],
+   "year": 1987,
+   "sure": "sure",
+   "how": "data/monuments.json, university-hospital: 1987; census 2011: the 3 buildings of the block are of 1981-1990",
+   "osm": "way/224026154"
+  },
+  {
+   "no": 166,
+   "name": "Edifício Panorama",
+   "address": "11",
+   "at": [
+    -287,
+    -584
+   ],
+   "floors": 14,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 14,
+   "height": 47.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1",
+   "osm": "way/1210662427"
+  },
+  {
+   "no": 80,
+   "name": "Torre do Arnado / Galerias do Arnado",
+   "address": "Rua João de Ruão 2",
+   "at": [
+    -537,
+    -445
+   ],
+   "floors": 14,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 16,
+   "height": 52.8,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1",
+   "osm": "way/110976443"
+  },
+  {
+   "no": 346,
+   "address": "Avenida Urbano Duarte Lote 7",
+   "at": [
+    461,
+    1367
+   ],
+   "floors": 13,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 13,
+   "height": 42.4,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 4",
+   "osm": "way/401103123"
+  },
+  {
+   "no": 395,
+   "address": "Avenida Urbano Duarte Lote 6",
+   "at": [
+    438,
+    1400
+   ],
+   "floors": 13,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 13,
+   "height": 42.5,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 4",
+   "osm": "way/401103121"
+  },
+  {
+   "no": 359,
+   "address": "Avenida Urbano Duarte Lote 5",
+   "at": [
+    473,
+    1432
+   ],
+   "floors": 13,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 13,
+   "height": 42.4,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 4",
+   "osm": "way/401103120"
+  },
+  {
+   "no": 357,
+   "address": "Avenida Urbano Duarte Lote 8",
+   "at": [
+    497,
+    1396
+   ],
+   "floors": 13,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 42.0,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 4",
+   "osm": "way/401103122"
+  },
+  {
+   "no": 636,
+   "address": "Rua de Aveiro 2",
+   "at": [
+    -334,
+    -626
+   ],
+   "floors": 12,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 41.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/473331023"
+  },
+  {
+   "no": 111,
+   "address": "444",
+   "at": [
+    983,
+    599
+   ],
+   "floors": 12,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 39.0,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/473522616"
+  },
+  {
+   "no": 350,
+   "at": [
+    -855,
+    -1452
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 11; 1971-1980: 4; 1981-1990: 4",
+   "osm": "way/1064645366"
+  },
+  {
+   "no": 846,
+   "parts": [
+    301
+   ],
+   "address": "Rua de Aveiro 5",
+   "at": [
+    -431,
+    -690
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 13,
+   "height": 44.6,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/474314472"
+  },
+  {
+   "no": 537,
+   "address": "Rua de Aveiro 4",
+   "at": [
+    -380,
+    -644
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 40.4,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/473331026"
+  },
+  {
+   "no": 666,
+   "address": "Rua de Aveiro 3",
+   "at": [
+    -357,
+    -636
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 41.5,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/473331024"
+  },
+  {
+   "no": 187,
+   "address": "Rua António José de Almeida 329",
+   "at": [
+    949,
+    -514
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 40.0,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/221555171"
+  },
+  {
+   "no": 119,
+   "name": "Edifício Cruzeiro",
+   "address": "Largo da Cruz de Celas 4",
+   "at": [
+    1047,
+    -542
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 40.2,
+   "years": [
+    1971,
+    1995
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 1; 1991-1995: 1",
+   "osm": "way/200238001"
+  },
+  {
+   "no": 1058,
+   "address": "Rua Miguel Torga 302",
+   "at": [
+    1118,
+    196
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.6,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3; 1981-1990: 1",
+   "osm": "way/312613900"
+  },
+  {
+   "no": 769,
+   "address": "Rua Infanta Dona Maria 12",
+   "at": [
+    1343,
+    293
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.7,
+   "years": [
+    1971,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2",
+   "osm": "way/615004956"
+  },
+  {
+   "no": 161,
+   "address": "Avenida Emídio Navarro 81",
+   "at": [
+    -23,
+    472
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 37.3,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 3",
+   "osm": "way/340306916"
+  },
+  {
+   "no": 47,
+   "name": "two towers over a supermarket (Pingo Doce Combatentes)",
+   "address": "Rua dos Combatentes 23A, 23B",
+   "at": [
+    1076,
+    744
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 38.0,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 1; 1981-1990: 2",
+   "osm": "way/821948608"
+  },
+  {
+   "no": 522,
+   "address": "Praça Mestre Pero Lote 3",
+   "at": [
+    687,
+    997
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 35.7,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 2; 1981-1990: 5",
+   "osm": "way/1063250681"
+  },
+  {
+   "no": 1025,
+   "address": "Praça Mestre Pero 21",
+   "at": [
+    781,
+    990
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 36.1,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 5",
+   "osm": "way/1063250700"
+  },
+  {
+   "no": 128,
+   "address": "Rua da Fonte do Bispo 136",
+   "at": [
+    954,
+    930
+   ],
+   "floors": 11,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 37.9,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1",
+   "osm": "way/777166816"
+  },
+  {
+   "no": 74,
+   "name": "Ferticentro",
+   "address": "72;84",
+   "at": [
+    -908,
+    -724
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 38.5,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 3; 1981-1990: 1",
+   "osm": "way/778987410"
+  },
+  {
+   "no": 156,
+   "name": "Edifício Fernão de Magalhães",
+   "address": "Rua Padre Estevão Cabral 79",
+   "at": [
+    -875,
+    -675
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.9,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 5; 1981-1990: 1",
+   "osm": "way/380028728"
+  },
+  {
+   "no": 139,
+   "name": "Hotel Coimbra Aeminium",
+   "address": "Alameda Armando Gonçalves 20",
+   "at": [
+    1009,
+    -754
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 36.1,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 1",
+   "osm": "way/930785929"
+  },
+  {
+   "no": 1438,
+   "address": "Avenida Fernão de Magalhães 151",
+   "at": [
+    -574,
+    -202
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 34.1,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1",
+   "osm": "way/249298428"
+  },
+  {
+   "no": 64,
+   "name": "Galerias Avenida",
+   "address": "Avenida Sá da Bandeira 33",
+   "at": [
+    210,
+    -313
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.0,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1971-1980: 10; 1981-1990: 21; 1991-1995: 2",
+   "osm": "way/110547138"
+  },
+  {
+   "no": 1827,
+   "address": "Avenida Sá da Bandeira 43;45",
+   "at": [
+    236,
+    -276
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.7,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1971-1980: 10; 1981-1990: 21; 1991-1995: 2",
+   "osm": "way/306150423"
+  },
+  {
+   "no": 413,
+   "name": "Golden Shopping Center",
+   "address": "Avenida Sá da Bandeira 115",
+   "at": [
+    413,
+    -163
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 34.1,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1971-1980: 10; 1981-1990: 21; 1991-1995: 2",
+   "osm": "way/110547141"
+  },
+  {
+   "no": 279,
+   "address": "Rua Sanches da Gama 160",
+   "at": [
+    847,
+    918
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 36.8,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 3; 1981-1990: 2; 1991-1995: 2",
+   "osm": "way/1063250725"
+  },
+  {
+   "no": 905,
+   "address": "Rua da Fonte do Bispo 1",
+   "at": [
+    1302,
+    910
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.1,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 12; 1971-1980: 1; 1981-1990: 2",
+   "osm": "way/777166835"
+  },
+  {
+   "no": 859,
+   "address": "Rua Filipe Terzi 48",
+   "at": [
+    672,
+    1053
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 34.0,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 7",
+   "osm": "way/1063250686"
+  },
+  {
+   "no": 1406,
+   "parts": [
+    2475
+   ],
+   "address": "Rua Filipe Terzi Lote 8",
+   "at": [
+    686,
+    1071
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 7",
+   "osm": "way/1063250685"
+  },
+  {
+   "no": 526,
+   "address": "Praça Mestre Pero Lote 9",
+   "at": [
+    715,
+    1049
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 33.4,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 5",
+   "osm": "way/1063250696"
+  },
+  {
+   "no": 797,
+   "address": "Praça Mestre Pero Lote 10",
+   "at": [
+    732,
+    1033
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 33.3,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 5",
+   "osm": "way/1063250693"
+  },
+  {
+   "no": 804,
+   "address": "Praça Mestre Pero 27",
+   "at": [
+    747,
+    1020
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.7,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 5",
+   "osm": "way/1063250698"
+  },
+  {
+   "no": 1049,
+   "address": "Praça Mestre Pero 23",
+   "at": [
+    760,
+    1007
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.1,
+   "years": [
+    1982,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 5; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/1063250690"
+  },
+  {
+   "no": 811,
+   "address": "Rua de Macau",
+   "at": [
+    1238,
+    1065
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.2,
+   "years": [
+    1950,
+    1965
+   ],
+   "year": 1958,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011: its block has 3 buildings of 1946-1960 and none later",
+   "osm": "way/777321782"
+  },
+  {
+   "no": 813,
+   "address": "Rua Adolfo Loureiro 5",
+   "at": [
+    1265,
+    1029
+   ],
+   "floors": 10,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.6,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1981-1990: 1",
+   "osm": "way/473527419"
+  },
+  {
+   "no": 415,
+   "name": "Laburcol",
+   "address": "Avenida Fernão de Magalhães 584",
+   "at": [
+    -853,
+    -758
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.6,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3",
+   "osm": "way/862178465"
+  },
+  {
+   "no": 22,
+   "name": "Hotel Tivoli Coimbra",
+   "address": "4",
+   "at": [
+    -679,
+    -566
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.7,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 7",
+   "osm": "way/169529045"
+  },
+  {
+   "no": 1343,
+   "address": "Rua Virgílio Correia 74",
+   "at": [
+    516,
+    -718
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.6,
+   "years": [
+    2001,
+    2005
+   ],
+   "year": 2003,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 2001-2005: 3",
+   "osm": "way/223229361"
+  },
+  {
+   "no": 618,
+   "address": "Praça Fausto Correia 23",
+   "at": [
+    704,
+    -572
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.9,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 25; 1981-1990: 2",
+   "osm": "way/221105918"
+  },
+  {
+   "no": 911,
+   "address": "Avenida Calouste Gulbenkian 129",
+   "at": [
+    743,
+    -570
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.3,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 25; 1981-1990: 2",
+   "osm": "way/222020477"
+  },
+  {
+   "no": 875,
+   "address": "Avenida Calouste Gulbenkian 123",
+   "at": [
+    760,
+    -564
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 33.0,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 25; 1981-1990: 2",
+   "osm": "way/222020478"
+  },
+  {
+   "no": 574,
+   "address": "Avenida Calouste Gulbenkian 107",
+   "at": [
+    794,
+    -565
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.5,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020479"
+  },
+  {
+   "no": 816,
+   "address": "98",
+   "at": [
+    816,
+    -629
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 40.4,
+   "years": [
+    1991,
+    1995
+   ],
+   "year": 1993,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1991-1995: 1",
+   "osm": "way/118351377"
+  },
+  {
+   "no": 200,
+   "address": "89",
+   "at": [
+    831,
+    -566
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.6,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020480"
+  },
+  {
+   "no": 1410,
+   "address": "Avenida Calouste Gulbenkian 81",
+   "at": [
+    861,
+    -562
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.0,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020481"
+  },
+  {
+   "no": 1262,
+   "address": "Avenida Calouste Gulbenkian 75",
+   "at": [
+    878,
+    -562
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.7,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020482"
+  },
+  {
+   "no": 43,
+   "at": [
+    887,
+    -627
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 12,
+   "height": 41.5,
+   "years": [
+    1991,
+    1995
+   ],
+   "year": 1993,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1991-1995: 1",
+   "osm": "way/118351377"
+  },
+  {
+   "no": 1141,
+   "address": "Avenida Calouste Gulbenkian 69",
+   "at": [
+    893,
+    -565
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.7,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020483"
+  },
+  {
+   "no": 1168,
+   "address": "Avenida Calouste Gulbenkian 63",
+   "at": [
+    910,
+    -564
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.0,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/1216156059"
+  },
+  {
+   "no": 1143,
+   "name": "Residência Estudantil Gulbenkian 55",
+   "address": "Avenida Calouste Gulbenkian 55",
+   "at": [
+    927,
+    -564
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.0,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020484"
+  },
+  {
+   "no": 521,
+   "address": "Avenida Calouste Gulbenkian 47",
+   "at": [
+    947,
+    -560
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.8,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/222020485"
+  },
+  {
+   "no": 39,
+   "name": "Edifício Celas Plaza",
+   "address": "15;19;25;29;31;33;9",
+   "at": [
+    988,
+    -670
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.8,
+   "years": [
+    2006,
+    2007
+   ],
+   "year": 2006,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 2005-2007; census 2011, buildings of its block by age (all heights together): 2006-2011: 1",
+   "osm": "way/222020486"
+  },
+  {
+   "no": 2010,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1098,
+    -859
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.0,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 7",
+   "osm": "way/778173555"
+  },
+  {
+   "no": 2074,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1103,
+    -909
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 32.2,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 7",
+   "osm": "way/778173558"
+  },
+  {
+   "no": 1167,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1117,
+    -854
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.6,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 7",
+   "osm": "way/778173556"
+  },
+  {
+   "no": 1169,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1123,
+    -910
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 33.8,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 7",
+   "osm": "way/473335666"
+  },
+  {
+   "no": 1299,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1219,
+    -849
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.4,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1994-2000; census 2011, buildings of its block by age (all heights together): 1996-2000: 1",
+   "osm": "way/778173563"
+  },
+  {
+   "no": 1232,
+   "name": "Edifício Dallas",
+   "address": "Avenida Fernão de Magalhães 153",
+   "at": [
+    -580,
+    -218
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.5,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1",
+   "osm": "way/117597953"
+  },
+  {
+   "no": 289,
+   "address": "20",
+   "at": [
+    1065,
+    -449
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.8,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 3",
+   "osm": "way/312792875"
+  },
+  {
+   "no": 787,
+   "address": "Rua João Pinto Ribeiro 16",
+   "at": [
+    1234,
+    -247
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 5,
+   "height": 18.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 3; 1971-1980: 6; 1981-1990: 1",
+   "osm": "way/313774060"
+  },
+  {
+   "no": 102,
+   "name": "Galerias Topázio",
+   "at": [
+    -58,
+    415
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 5,
+   "height": 20.2,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 1",
+   "osm": "way/290622199"
+  },
+  {
+   "no": 474,
+   "address": "Rua Miguel Torga 353",
+   "at": [
+    998,
+    283
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 33.3,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+   "osm": "way/912995016"
+  },
+  {
+   "no": 225,
+   "address": "Rua Miguel Torga 249",
+   "at": [
+    1240,
+    206
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.1,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+   "osm": "way/912994975"
+  },
+  {
+   "no": 293,
+   "address": "Rua Miguel Torga 225",
+   "at": [
+    1294,
+    179
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 6,
+   "height": 22.0,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+   "osm": "way/912994974"
+  },
+  {
+   "no": 620,
+   "address": "Rua Infanta Dona Maria 310",
+   "at": [
+    1322,
+    287
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 30.0,
+   "years": [
+    1971,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2",
+   "osm": "way/1115383120"
+  },
+  {
+   "no": 808,
+   "address": "Rua Fernão Lopes Lote 1",
+   "at": [
+    1381,
+    290
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.8,
+   "years": [
+    1982,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/912994973"
+  },
+  {
+   "no": 358,
+   "address": "Rua Miguel Torga 64",
+   "at": [
+    1669,
+    118
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 20; 1981-1990: 8",
+   "osm": "way/258031452"
+  },
+  {
+   "no": 100,
+   "address": "Rua Carlos Alberto Pinto de Abreu 78",
+   "at": [
+    -920,
+    911
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.2,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 11; 1981-1990: 11; 1991-1995: 2",
+   "osm": "way/1251041771"
+  },
+  {
+   "no": 333,
+   "address": "Rua do Brasil 210",
+   "at": [
+    962,
+    837
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 35.5,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 2",
+   "osm": "way/473522622"
+  },
+  {
+   "no": 324,
+   "address": "Rua do Brasil 214",
+   "at": [
+    981,
+    827
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 35.9,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 2",
+   "osm": "way/473522621"
+  },
+  {
+   "no": 312,
+   "address": "222D",
+   "at": [
+    1016,
+    826
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 33.0,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 2",
+   "osm": "way/1063250709"
+  },
+  {
+   "no": 163,
+   "address": "14;307;607",
+   "at": [
+    1341,
+    805
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.7,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1981-1990: 3",
+   "osm": "way/957377499"
+  },
+  {
+   "no": 274,
+   "address": "Rua Júlio Dinis 21",
+   "at": [
+    1366,
+    765
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 34.3,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1981-1990: 3",
+   "osm": "way/1093003299"
+  },
+  {
+   "no": 1428,
+   "address": "Rua Filipe Terzi 61",
+   "at": [
+    640,
+    1007
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 7",
+   "osm": "way/1063250683"
+  },
+  {
+   "no": 1281,
+   "address": "Rua Filipe Terzi 55",
+   "at": [
+    653,
+    1023
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.7,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 7",
+   "osm": "way/1063250684"
+  },
+  {
+   "no": 1521,
+   "address": "Praça Mestre Pero Lote 4",
+   "at": [
+    708,
+    985
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.6,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 2; 1981-1990: 5",
+   "osm": "way/1063250682"
+  },
+  {
+   "no": 680,
+   "address": "Rua Adolfo Loureiro 25",
+   "at": [
+    1215,
+    1029
+   ],
+   "floors": 9,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1981-1990: 1",
+   "osm": "way/406674378"
+  },
+  {
+   "no": 214,
+   "address": "Rua Cidade de Santos 60-61",
+   "at": [
+    -927,
+    -1421
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.5,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 11; 1981-1990: 5",
+   "osm": "way/257641578"
+  },
+  {
+   "no": 243,
+   "address": "Urbanização Panorama 1",
+   "at": [
+    -875,
+    -1421
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1994,
+    1996
+   ],
+   "year": 1995,
+   "sure": "fairly",
+   "how": "air photos of DGT: absent or in building before, standing after, 1994-1996; the census block has none of that age",
+   "osm": "way/1130783342"
+  },
+  {
+   "no": 190,
+   "address": "Urbanização Panorama 2",
+   "at": [
+    -839,
+    -1422
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.3,
+   "years": [
+    1994,
+    1996
+   ],
+   "year": 1995,
+   "sure": "fairly",
+   "how": "air photos of DGT: absent or in building before, standing after, 1994-1996; the census block has none of that age",
+   "osm": "way/1064645367"
+  },
+  {
+   "no": 240,
+   "address": "Urbanização Panorama 3",
+   "at": [
+    -803,
+    -1423
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.8,
+   "years": [
+    1995,
+    1997
+   ],
+   "year": 1996,
+   "sure": "fairly",
+   "how": "air photos of DGT: absent or in building before, standing after, 1995-1997; the census block has none of that age",
+   "osm": "way/1130783341"
+  },
+  {
+   "no": 670,
+   "address": "Praceta Cidade de Halle 16; 17; 18",
+   "at": [
+    -768,
+    -1465
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.2,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 11; 1971-1980: 4; 1981-1990: 4",
+   "osm": "way/1064645369"
+  },
+  {
+   "no": 196,
+   "name": "Edifício Tricana",
+   "address": "120",
+   "at": [
+    -992,
+    -690
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.8,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 1; 1991-1995: 1",
+   "osm": "way/787269030"
+  },
+  {
+   "no": 73,
+   "name": "Edifício Mondego",
+   "address": "609;619",
+   "at": [
+    -934,
+    -758
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 3; 1981-1990: 1",
+   "osm": "way/778987412"
+  },
+  {
+   "no": 1042,
+   "address": "Rua Padre Estevão Cabral 20",
+   "at": [
+    -826,
+    -755
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 25.6,
+   "years": [
+    1981,
+    1990
+   ],
+   "year": 1986,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3",
+   "osm": "way/473527353"
+  },
+  {
+   "no": 212,
+   "address": "Avenida Fernão de Magalhães 465 B",
+   "at": [
+    -806,
+    -581
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.6,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 5; 1981-1990: 1",
+   "osm": "way/778985527"
+  },
+  {
+   "no": 847,
+   "address": "Praceta Padre José Anchieta 2",
+   "at": [
+    62,
+    -790
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.7,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5",
+   "osm": "way/224022550"
+  },
+  {
+   "no": 841,
+   "address": "Praceta Padre José Anchieta 1",
+   "at": [
+    82,
+    -765
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.2,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5",
+   "osm": "way/224022549"
+  },
+  {
+   "no": 635,
+   "address": "Praceta Padre José Anchieta 3",
+   "at": [
+    100,
+    -805
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.7,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5",
+   "osm": "way/224022548"
+  },
+  {
+   "no": 717,
+   "address": "Praceta Padre José Anchieta 4",
+   "at": [
+    120,
+    -779
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.2,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5",
+   "osm": "way/224022547"
+  },
+  {
+   "no": 121,
+   "address": "10;12;8",
+   "at": [
+    211,
+    -527
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.5,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/1177992452"
+  },
+  {
+   "no": 1404,
+   "address": "Rua Virgílio Correia 58",
+   "at": [
+    557,
+    -724
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.7,
+   "years": [
+    2001,
+    2005
+   ],
+   "year": 2003,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 2001-2005: 3",
+   "osm": "way/223229364"
+  },
+  {
+   "no": 1173,
+   "address": "Rua Virgílio Correia 44",
+   "at": [
+    598,
+    -730
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.5,
+   "years": [
+    2001,
+    2005
+   ],
+   "year": 2003,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 2001-2005: 3",
+   "osm": "way/223229367"
+  },
+  {
+   "no": 898,
+   "address": "Rua António José de Almeida 295",
+   "at": [
+    882,
+    -470
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 24.9,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/221555168"
+  },
+  {
+   "no": 92,
+   "address": "10;12;16;18;20;22;26;8",
+   "at": [
+    1047,
+    -602
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.9,
+   "years": [
+    2005,
+    2007
+   ],
+   "year": 2006,
+   "sure": "fairly",
+   "how": "air photos of DGT: absent or in building before, standing after, 2005-2007; the census block has none of that age",
+   "osm": "way/200237984"
+  },
+  {
+   "no": 1086,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1159,
+    -901
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.3,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 2",
+   "osm": "way/778173560"
+  },
+  {
+   "no": 1028,
+   "address": "Rua de São Teotónio",
+   "at": [
+    1218,
+    -872
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.8,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1994-2000; census 2011, buildings of its block by age (all heights together): 1996-2000: 1",
+   "osm": "way/778173564"
+  },
+  {
+   "no": 1273,
+   "address": "Rua de São Teotónio 49",
+   "at": [
+    1223,
+    -895
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1996,
+    2000
+   ],
+   "year": 1998,
+   "sure": "sure",
+   "how": "air photos of DGT: absent or in building before, standing after, 1994-2000; census 2011, buildings of its block by age (all heights together): 1996-2000: 1",
+   "osm": "way/778173565"
+  },
+  {
+   "no": 467,
+   "address": "30",
+   "at": [
+    -618,
+    -204
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.9,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1",
+   "osm": "way/299393326"
+  },
+  {
+   "no": 3502,
+   "address": "Rua dos Oleiros 22",
+   "at": [
+    -598,
+    -198
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.9,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1",
+   "osm": "way/299393325"
+  },
+  {
+   "no": 3382,
+   "address": "Rua dos Oleiros 20",
+   "at": [
+    -589,
+    -200
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.9,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1",
+   "osm": "way/1243092565"
+  },
+  {
+   "no": 1067,
+   "address": "Rua António José de Almeida 82",
+   "at": [
+    202,
+    -440
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 6,
+   "height": 21.1,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 18; 1971-1980: 29; 1981-1990: 2",
+   "osm": "way/224042207"
+  },
+  {
+   "no": 1109,
+   "address": "Rua António José de Almeida 84",
+   "at": [
+    225,
+    -437
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 24.3,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 18; 1971-1980: 29; 1981-1990: 2",
+   "osm": "way/224042206"
+  },
+  {
+   "no": 2588,
+   "address": "Rua António José de Almeida 86",
+   "at": [
+    241,
+    -434
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 6,
+   "height": 24.0,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 18; 1971-1980: 29; 1981-1990: 2",
+   "osm": "way/224042205"
+  },
+  {
+   "no": 959,
+   "address": "Rua António José de Almeida 287",
+   "at": [
+    864,
+    -458
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 25.1,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 9; 1971-1980: 13",
+   "osm": "way/221555167"
+  },
+  {
+   "no": 682,
+   "address": "Rua Padre Américo 42",
+   "at": [
+    1281,
+    -137
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.6,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 1; 1981-1990: 12; 1991-1995: 4",
+   "osm": "way/1058445345"
+  },
+  {
+   "no": 85,
+   "name": "Departamento de Matemática, University",
+   "address": "Largo Dom Dinis",
+   "at": [
+    238,
+    168
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 11,
+   "height": 36.5,
+   "years": [
+    1964,
+    1969
+   ],
+   "year": 1966,
+   "sure": "sure",
+   "how": "monuments.json, mathematics: 1964-69 (UNESCO nomination dossier of the University, 2012, book 1)",
+   "osm": "way/23486864"
+  },
+  {
+   "no": 1570,
+   "address": "Rua de Santa Teresa 9",
+   "at": [
+    807,
+    251
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.4,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 3",
+   "osm": "way/313774387"
+  },
+  {
+   "no": 778,
+   "name": "Centro de Diagnóstico e Tratamento Integrado",
+   "address": "Rua Miguel Torga 361",
+   "at": [
+    974,
+    284
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.2,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+   "osm": "way/1115383108"
+  },
+  {
+   "no": 762,
+   "address": "Rua Infanta Dona Maria 426",
+   "at": [
+    1067,
+    398
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/1115383116"
+  },
+  {
+   "no": 793,
+   "address": "Rua Infanta Dona Maria 436",
+   "at": [
+    1067,
+    424
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.7,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/1115383117"
+  },
+  {
+   "no": 832,
+   "address": "Rua Infanta Dona Maria 446",
+   "at": [
+    1067,
+    448
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/1103055020"
+  },
+  {
+   "no": 1133,
+   "address": "Rua Miguel Torga 304",
+   "at": [
+    1098,
+    204
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.5,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3; 1981-1990: 1",
+   "osm": "way/312613898"
+  },
+  {
+   "no": 220,
+   "address": "Rua Infanta Dona Maria",
+   "at": [
+    1198,
+    271
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.8,
+   "years": [
+    1981,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+   "osm": "way/312868272"
+  },
+  {
+   "no": 654,
+   "address": "Rua Fernão Lopes Lote 5",
+   "at": [
+    1372,
+    177
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.9,
+   "years": [
+    1971,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2",
+   "osm": "way/912994967"
+  },
+  {
+   "no": 956,
+   "address": "Rua Fernão Lopes A",
+   "at": [
+    1374,
+    218
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.9,
+   "years": [
+    1982,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/912994968"
+  },
+  {
+   "no": 2314,
+   "at": [
+    1375,
+    237
+   ],
+   "floors": 8,
+   "floorsFrom": "city height, floors = (h-4.6)/3",
+   "floorsByHeight": 8,
+   "height": 29.8,
+   "years": [
+    1982,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/912994970"
+  },
+  {
+   "no": 1499,
+   "address": "Rua Fernão Lopes Lote 3",
+   "at": [
+    1380,
+    254
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1982,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/912994971"
+  },
+  {
+   "no": 1888,
+   "address": "Rua Fernão Lopes Lote 2",
+   "at": [
+    1383,
+    272
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.6,
+   "years": [
+    1982,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 4; 1991-1995: 2; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+   "osm": "way/912994972"
+  },
+  {
+   "no": 352,
+   "address": "Rua Miguel Torga 150",
+   "at": [
+    1461,
+    111
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.2,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 4; 1981-1990: 5; 1991-1995: 5",
+   "osm": "way/776903662"
+  },
+  {
+   "no": 353,
+   "address": "Rua Miguel Torga 140",
+   "at": [
+    1490,
+    119
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.6,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 4; 1981-1990: 5; 1991-1995: 5",
+   "osm": "way/474320219"
+  },
+  {
+   "no": 338,
+   "address": "Rua Miguel Torga 120",
+   "at": [
+    1530,
+    125
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.0,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 4; 1981-1990: 5; 1991-1995: 5",
+   "osm": "way/474320220"
+  },
+  {
+   "no": 334,
+   "address": "Rua Miguel Torga 110",
+   "at": [
+    1560,
+    125
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 28.6,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 4; 1981-1990: 5; 1991-1995: 5",
+   "osm": "way/776903660"
+  },
+  {
+   "no": 892,
+   "address": "Rua Miguel Torga 80",
+   "at": [
+    1601,
+    99
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.1,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 20; 1981-1990: 8",
+   "osm": "way/474320234"
+  },
+  {
+   "no": 820,
+   "address": "Rua Miguel Torga 80",
+   "at": [
+    1625,
+    76
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.5,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 20; 1981-1990: 8",
+   "osm": "way/474320233"
+  },
+  {
+   "no": 803,
+   "address": "Rua Miguel Torga 80",
+   "at": [
+    1641,
+    123
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.0,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 20; 1981-1990: 8",
+   "osm": "way/776903683"
+  },
+  {
+   "no": 970,
+   "address": "80 LT3",
+   "at": [
+    1642,
+    100
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.4,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 20; 1981-1990: 8",
+   "osm": "way/474320235"
+  },
+  {
+   "no": 2549,
+   "address": "Avenida Emídio Navarro 87",
+   "at": [
+    -10,
+    496
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.8,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 3",
+   "osm": "way/340306919"
+  },
+  {
+   "no": 465,
+   "address": "Avenida Emídio Navarro 93",
+   "at": [
+    7,
+    513
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 24.9,
+   "years": [
+    1961,
+    1980
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 3",
+   "osm": "way/340306920"
+  },
+  {
+   "no": 79,
+   "name": "Edifício Atenas Parque",
+   "address": "31;7",
+   "at": [
+    164,
+    744
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 31.0,
+   "years": [
+    1971,
+    1990
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 2",
+   "osm": "way/165958470"
+  },
+  {
+   "no": 1575,
+   "address": "Travessa da Vila União 16",
+   "at": [
+    874,
+    902
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 27.0,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 3; 1981-1990: 2; 1991-1995: 2",
+   "osm": "way/1063250730"
+  },
+  {
+   "no": 742,
+   "address": "Rua General Humberto Delgado 428",
+   "at": [
+    1022,
+    577
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.2,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/912995006"
+  },
+  {
+   "no": 377,
+   "at": [
+    1067,
+    480
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 29.8,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1976,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+   "osm": "way/473541991"
+  },
+  {
+   "no": 800,
+   "name": "Altice",
+   "at": [
+    1111,
+    468
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 10,
+   "height": 33.7,
+   "years": [
+    1946,
+    1995
+   ],
+   "year": 1970,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011: its block has no housing counted",
+   "osm": "way/912995010"
+  },
+  {
+   "no": 1585,
+   "address": "Rua do Brasil 260",
+   "at": [
+    1124,
+    813
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/473541968"
+  },
+  {
+   "no": 1757,
+   "address": "Rua do Brasil 266",
+   "at": [
+    1140,
+    814
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.3,
+   "years": [
+    1971,
+    1980
+   ],
+   "year": 1976,
+   "sure": "fairly",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+   "osm": "way/1057964533"
+  },
+  {
+   "no": 873,
+   "address": "Rua da Fonte do Bispo",
+   "at": [
+    1283,
+    913
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.7,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 12; 1971-1980: 1; 1981-1990: 2",
+   "osm": "way/777166836"
+  },
+  {
+   "no": 589,
+   "address": "Rua do Brasil 310 A",
+   "at": [
+    1306,
+    859
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.9,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1981-1990: 4",
+   "osm": "way/777166837"
+  },
+  {
+   "no": 310,
+   "address": "316;328",
+   "at": [
+    1339,
+    870
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 8,
+   "height": 27.5,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1981-1990: 4",
+   "osm": "way/1110928555"
+  },
+  {
+   "no": 1501,
+   "address": "Rua do Brasil 338",
+   "at": [
+    1365,
+    879
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.9,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 5; 1981-1990: 4",
+   "osm": "way/1110928556"
+  },
+  {
+   "no": 1034,
+   "address": "Rua Helena Carrington Lote D",
+   "at": [
+    -526,
+    1018
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 26.2,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1981-1990: 8; 1991-1995: 2",
+   "osm": "way/1002273216"
+  },
+  {
+   "no": 1231,
+   "address": "Rua Helena Carrington Lote G",
+   "at": [
+    -484,
+    1002
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 7,
+   "height": 25.9,
+   "years": [
+    1961,
+    1995
+   ],
+   "year": 1986,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1981-1990: 8; 1991-1995: 2",
+   "osm": "way/955163422"
+  },
+  {
+   "no": 1506,
+   "address": "Rua Filipe Terzi Lote 1",
+   "at": [
+    653,
+    968
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.1,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 2; 1981-1990: 5",
+   "osm": "way/1063250679"
+  },
+  {
+   "no": 1462,
+   "address": "Rua Filipe Terzi Lote 2",
+   "at": [
+    666,
+    982
+   ],
+   "floors": 8,
+   "floorsFrom": "map (OSM building:levels)",
+   "floorsByHeight": 9,
+   "height": 30.4,
+   "years": [
+    1961,
+    1990
+   ],
+   "year": 1966,
+   "sure": "rough",
+   "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 2; 1981-1990: 5",
+   "osm": "way/1063250680"
+  }
+ ],
+ "nearly": {
+  "what": "map says fewer than 8 floors, but the roof is 26 m or more above the lowest ground: 7 floors with a tall base, or 8 on the low side",
+  "houses": [
+   {
+    "no": 8,
+    "name": "Departamento de Física e Química, University",
+    "at": [
+     140,
+     192
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 10,
+    "height": 35.2,
+    "years": [
+     1966,
+     1975
+    ],
+    "year": 1970,
+    "sure": "sure",
+    "how": "monuments.json, physics: 1966-75 (UNESCO nomination dossier of the University, 2012, book 1)",
+    "osm": "way/486785850"
+   },
+   {
+    "no": 231,
+    "address": "LT4;LT5;LT6",
+    "at": [
+     1103,
+     244
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 31.9,
+    "years": [
+     1981,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+    "osm": "way/312868270"
+   },
+   {
+    "no": 971,
+    "address": "Rua do Brasil 22A",
+    "at": [
+     296,
+     979
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 31.4,
+    "years": [
+     1971,
+     1990
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 2",
+    "osm": "way/929328990"
+   },
+   {
+    "no": 283,
+    "address": "Avenida Afonso Henriques 45",
+    "at": [
+     936,
+     -38
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 31.3,
+    "years": [
+     1971,
+     1995
+    ],
+    "year": 1993,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 1; 1991-1995: 6",
+    "osm": "way/312613903"
+   },
+   {
+    "no": 286,
+    "address": "Rua Volta das Calçadas de Baixo 18",
+    "at": [
+     -911,
+     1058
+    ],
+    "floors": 4,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 31.0,
+    "years": [
+     1961,
+     1995
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 11; 1981-1990: 11; 1991-1995: 2",
+    "osm": "way/1247471072"
+   },
+   {
+    "no": 291,
+    "address": "Avenida Afonso Henriques 65",
+    "at": [
+     966,
+     -120
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 30.6,
+    "years": [
+     1971,
+     1995
+    ],
+    "year": 1993,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 1; 1991-1995: 6",
+    "osm": "way/312613906"
+   },
+   {
+    "no": 1738,
+    "address": "Rua da Figueira da Foz 9",
+    "at": [
+     -692,
+     -695
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 9,
+    "height": 30.1,
+    "years": [
+     1961,
+     1980
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 7",
+    "osm": "way/862178445"
+   },
+   {
+    "no": 141,
+    "address": "Rua André Gouveia 35",
+    "at": [
+     940,
+     -760
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 30.0,
+    "years": [
+     2016,
+     2018
+    ],
+    "year": 2017,
+    "sure": "fairly",
+    "how": "air photos of DGT: absent or in building before, standing after, 2016-2018; the census block has none of that age",
+    "osm": "way/778173568"
+   },
+   {
+    "no": 215,
+    "address": "Avenida Fernão de Magalhães 429",
+    "at": [
+     -770,
+     -534
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 29.7,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 5; 1981-1990: 1",
+    "osm": "way/778985528"
+   },
+   {
+    "no": 414,
+    "parts": [
+     2202
+    ],
+    "address": "Rua dos Combatentes da Grande Guerra 113",
+    "at": [
+     906,
+     652
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 29.3,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 5; 1981-1990: 3",
+    "osm": "way/372064063"
+   },
+   {
+    "no": 1081,
+    "address": "Avenida Afonso Henriques 145",
+    "at": [
+     1089,
+     -418
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 29.1,
+    "years": [
+     1971,
+     1990
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 3",
+    "osm": "way/312792878"
+   },
+   {
+    "no": 326,
+    "address": "155",
+    "at": [
+     700,
+     685
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 29.1,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 5; 1981-1990: 3",
+    "osm": "way/1098969433"
+   },
+   {
+    "no": 1669,
+    "address": "Rua da Figueira da Foz 7",
+    "at": [
+     -678,
+     -690
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.8,
+    "years": [
+     1961,
+     1980
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 7",
+    "osm": "way/862178446"
+   },
+   {
+    "no": 1633,
+    "address": "Rua de São Teotónio 17",
+    "at": [
+     1259,
+     -895
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.7,
+    "years": [
+     2006,
+     2010
+    ],
+    "year": 2008,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 2006-2010; census 2011, buildings of its block by age (all heights together): 2006-2011: 5",
+    "osm": "way/778173566"
+   },
+   {
+    "no": 150,
+    "name": "Segurança Social de Coimbra",
+    "address": "Rua Abel Dias Urbano 4",
+    "at": [
+     -950,
+     -632
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.6,
+    "years": [
+     1981,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 1; 1991-1995: 1",
+    "osm": "way/787281905"
+   },
+   {
+    "no": 219,
+    "address": "Avenida Fernão de Magalhães 495 C",
+    "at": [
+     -842,
+     -630
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.5,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 5; 1981-1990: 1",
+    "osm": "way/380028665"
+   },
+   {
+    "no": 1116,
+    "address": "Rua de São Teotónio 19",
+    "at": [
+     1255,
+     -875
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.5,
+    "years": [
+     2006,
+     2010
+    ],
+    "year": 2008,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 2006-2010; census 2011, buildings of its block by age (all heights together): 2006-2011: 5",
+    "osm": "way/1228979072"
+   },
+   {
+    "no": 69,
+    "name": "Hotel Dona Inês",
+    "address": "Rua Abel Dias Urbano 12",
+    "at": [
+     -912,
+     -602
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.4,
+    "years": [
+     1981,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 1; 1991-1995: 1",
+    "osm": "way/787281901"
+   },
+   {
+    "no": 1010,
+    "address": "Rua de São Teotónio",
+    "at": [
+     1187,
+     -875
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.4,
+    "years": [
+     1996,
+     2000
+    ],
+    "year": 1998,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 2",
+    "osm": "way/778173561"
+   },
+   {
+    "no": 491,
+    "address": "Avenida Afonso Henriques 55",
+    "at": [
+     952,
+     -78
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.4,
+    "years": [
+     1971,
+     1995
+    ],
+    "year": 1993,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 1; 1991-1995: 6",
+    "osm": "way/312613905"
+   },
+   {
+    "no": 958,
+    "address": "Avenida Afonso Henriques 149",
+    "at": [
+     1096,
+     -438
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.4,
+    "years": [
+     1971,
+     1990
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 1; 1981-1990: 3",
+    "osm": "way/312792877"
+   },
+   {
+    "no": 1325,
+    "address": "Rua da Figueira da Foz 5",
+    "at": [
+     -663,
+     -684
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.2,
+    "years": [
+     1961,
+     1980
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 7",
+    "osm": "way/862178444"
+   },
+   {
+    "no": 995,
+    "address": "Rua de São Teotónio",
+    "at": [
+     1154,
+     -879
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 28.1,
+    "years": [
+     1996,
+     2000
+    ],
+    "year": 1998,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 2",
+    "osm": "way/778173559"
+   },
+   {
+    "no": 1192,
+    "address": "Rua de São Teotónio 61",
+    "at": [
+     1191,
+     -898
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.8,
+    "years": [
+     1996,
+     2000
+    ],
+    "year": 1998,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 1996-2005; census 2011, buildings of its block by age (all heights together): 1996-2000: 2",
+    "osm": "way/778173562"
+   },
+   {
+    "no": 903,
+    "address": "Rua de São Teotónio 7",
+    "at": [
+     1278,
+     -895
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.6,
+    "years": [
+     2006,
+     2010
+    ],
+    "year": 2008,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 2006-2010; census 2011, buildings of its block by age (all heights together): 2006-2011: 5",
+    "osm": "way/1228979073"
+   },
+   {
+    "no": 2061,
+    "address": "Rua Padre António Vieira 28 A",
+    "at": [
+     217,
+     -173
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.6,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/780250264"
+   },
+   {
+    "no": 957,
+    "address": "Travessa da Fonte do Bispo 33",
+    "at": [
+     1207,
+     910
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.3,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1966,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 12; 1971-1980: 1; 1981-1990: 2",
+    "osm": "way/777166832"
+   },
+   {
+    "no": 230,
+    "address": "LT1;LT2;LT3",
+    "at": [
+     1167,
+     221
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.2,
+    "years": [
+     1981,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 7; 1991-1995: 6",
+    "osm": "way/312868271"
+   },
+   {
+    "no": 427,
+    "address": "Rua Padre Manuel da Nóbrega 235",
+    "at": [
+     223,
+     -782
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 27.1,
+    "years": [
+     1982,
+     1990
+    ],
+    "year": 1986,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+    "osm": "way/224022538"
+   },
+   {
+    "no": 2914,
+    "address": "Rua Padre António Vieira 20",
+    "at": [
+     262,
+     -138
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 8,
+    "height": 27.1,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/780250260"
+   },
+   {
+    "no": 656,
+    "address": "Ladeira das Alpenduradas 115",
+    "at": [
+     718,
+     744
+    ],
+    "floors": 4,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 27.0,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 4; 1981-1990: 1",
+    "osm": "way/473309733"
+   },
+   {
+    "no": 384,
+    "address": "Rua do Brasil 126",
+    "at": [
+     653,
+     939
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 27.0,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1966,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 2; 1981-1990: 5",
+    "osm": "way/1056252241"
+   },
+   {
+    "no": 3430,
+    "name": "Residência Universitária Padre António Vieira",
+    "address": "Rua Padre António Vieira 38",
+    "at": [
+     190,
+     -185
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.9,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/473305552"
+   },
+   {
+    "no": 796,
+    "address": "Rua Mendes dos Remédios 96",
+    "at": [
+     -914,
+     1092
+    ],
+    "floors": 4,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.9,
+    "years": [
+     1961,
+     1995
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 6; 1971-1980: 11; 1981-1990: 11; 1991-1995: 2",
+    "osm": "way/1247471068"
+   },
+   {
+    "no": 723,
+    "address": "Praça Infante Dom Henrique BL A",
+    "at": [
+     1264,
+     1104
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.9,
+    "years": [
+     1950,
+     1965
+    ],
+    "year": 1958,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011: its block has 3 buildings of 1946-1960 and none later",
+    "osm": "way/777321787"
+   },
+   {
+    "no": 437,
+    "address": "Rua Padre Manuel da Nóbrega 159",
+    "at": [
+     406,
+     -758
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.8,
+    "years": [
+     1982,
+     1990
+    ],
+    "year": 1986,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 6; the municipal map of built-up areas has the spot free in 1982 and built in 1999",
+    "osm": "way/224022517"
+   },
+   {
+    "no": 874,
+    "address": "Rua General Humberto Delgado 402",
+    "at": [
+     1065,
+     507
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.8,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 7; 1971-1980: 9; 1981-1990: 9",
+    "osm": "way/912995008"
+   },
+   {
+    "no": 1137,
+    "address": "Rua da Figueira da Foz 29",
+    "at": [
+     -813,
+     -770
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.7,
+    "years": [
+     1981,
+     1990
+    ],
+    "year": 1986,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3",
+    "osm": "way/473527354"
+   },
+   {
+    "no": 2064,
+    "address": "Rua Padre António Vieira 26 A",
+    "at": [
+     230,
+     -163
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.7,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/780250263"
+   },
+   {
+    "no": 4070,
+    "address": "Rua Padre António Vieira 36",
+    "at": [
+     198,
+     -182
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.6,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/473305553"
+   },
+   {
+    "no": 356,
+    "address": "Praceta Padre José Anchieta 5",
+    "at": [
+     154,
+     -826
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.5,
+    "years": [
+     1971,
+     1980
+    ],
+    "year": 1976,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5",
+    "osm": "way/224022544"
+   },
+   {
+    "no": 15,
+    "name": "Unidade de Saúde de Coimbra",
+    "address": "227;229;233",
+    "at": [
+     -662,
+     -321
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.5,
+    "years": [
+     1961,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1971-1980: 2; 1981-1990: 3; 1991-1995: 1"
+   },
+   {
+    "no": 55,
+    "address": "7",
+    "at": [
+     1102,
+     333
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.5,
+    "years": [
+     2006,
+     2007
+    ],
+    "year": 2006,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 2005-2007; census 2011, buildings of its block by age (all heights together): 2006-2011: 7",
+    "osm": "way/912995011"
+   },
+   {
+    "no": 2045,
+    "address": "Rua Padre António Vieira 24",
+    "at": [
+     243,
+     -153
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.4,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/780250262"
+   },
+   {
+    "no": 1694,
+    "address": "Rua Helena Carrington Lote E",
+    "at": [
+     -528,
+     1000
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.4,
+    "years": [
+     1961,
+     1995
+    ],
+    "year": 1986,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 1; 1981-1990: 8; 1991-1995: 2",
+    "osm": "way/1002273124"
+   },
+   {
+    "no": 713,
+    "address": "Praça Infante Dom Henrique BL B",
+    "at": [
+     1238,
+     1104
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.3,
+    "years": [
+     1950,
+     1965
+    ],
+    "year": 1958,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011: its block has 3 buildings of 1946-1960 and none later",
+    "osm": "way/406674349"
+   },
+   {
+    "no": 66,
+    "name": "Vila Galé Coimbra",
+    "address": "Rua Abel Dias Urbano 20",
+    "at": [
+     -875,
+     -542
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.2,
+    "years": [
+     2006,
+     2010
+    ],
+    "year": 2008,
+    "sure": "sure",
+    "how": "air photos of DGT: absent or in building before, standing after, 2006-2010; census 2011, buildings of its block by age (all heights together): 2006-2011: 1",
+    "osm": "way/118723203"
+   },
+   {
+    "no": 754,
+    "address": "Avenida Fernão de Magalhães 508",
+    "at": [
+     -789,
+     -687
+    ],
+    "floors": 6,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.2,
+    "years": [
+     1961,
+     1980
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 4; 1971-1980: 7",
+    "osm": "way/1380574785"
+   },
+   {
+    "no": 3675,
+    "address": "Rua Padre António Vieira 34",
+    "at": [
+     207,
+     -179
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.2,
+    "years": [
+     1961,
+     1990
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1961-1970: 2; 1971-1980: 20; 1981-1990: 9",
+    "osm": "way/473305554"
+   },
+   {
+    "no": 2318,
+    "address": "Rua da Figueira da Foz 39",
+    "at": [
+     -834,
+     -797
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.1,
+    "years": [
+     1981,
+     1990
+    ],
+    "year": 1986,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3",
+    "osm": "way/862178440"
+   },
+   {
+    "no": 1011,
+    "address": "Rua Gomes Freire 16",
+    "at": [
+     1190,
+     -409
+    ],
+    "floors": 5,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.1,
+    "years": [
+     1971,
+     1995
+    ],
+    "year": 1976,
+    "sure": "rough",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 5; 1991-1995: 1",
+    "osm": "way/313509702"
+   },
+   {
+    "no": 2343,
+    "address": "Rua do Brasil 300",
+    "at": [
+     1269,
+     846
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.1,
+    "years": [
+     1971,
+     1980
+    ],
+    "year": 1976,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+    "osm": "way/1103997999"
+   },
+   {
+    "no": 760,
+    "address": "Rua Bispo Dom Lucêncio 31",
+    "at": [
+     1092,
+     -1045
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.0,
+    "years": [
+     1981,
+     1990
+    ],
+    "year": 1986,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1981-1990: 3",
+    "osm": "way/777822057"
+   },
+   {
+    "no": 2498,
+    "address": "Rua do Brasil 302",
+    "at": [
+     1277,
+     847
+    ],
+    "floors": 7,
+    "floorsFrom": "map (OSM building:levels)",
+    "floorsByHeight": 7,
+    "height": 26.0,
+    "years": [
+     1971,
+     1980
+    ],
+    "year": 1976,
+    "sure": "fairly",
+    "how": "stands on the air photo of 1995; census 2011, buildings of its block by age (all heights together): 1971-1980: 3",
+    "osm": "way/1115131606"
+   }
+  ]
+ }
+}

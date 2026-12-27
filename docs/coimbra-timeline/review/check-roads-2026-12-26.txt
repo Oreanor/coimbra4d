@@ -1,0 +1,74 @@
+aeminium
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 0
+qulumriya
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 1
+    outline -210,-82 on rua-de-sobre-ribas-900 by 0.4
+kingdom
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 1
+    outline -339,-219 on caminho-da-runa by 0.5
+y1500
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 2
+    outline -275,-46 on rua-do-corpo-de-deus-1400 by 0.5
+    outline -182,208 on palacios-confusos-1400 by 0.4
+y1660
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 5
+    outline -382,6 on travessa-das-canivetas-1400 by 0.9
+    outline -357,114 on beco-do-forno-1400 by 0.8
+    outline -391,7 on travessa-das-canivetas-1400 by 0.7
+    outline -182,213 on palacios-confusos-1400 by 0.4
+    outline -943,678 on calcada-de-santa-isabel-1649 by 0.4
+y1777
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 5
+    outline -382,6 on travessa-das-canivetas by 0.9
+    outline -357,114 on beco-do-forno by 0.8
+    outline -391,7 on travessa-das-canivetas by 0.7
+    outline -182,213 on palacios-confusos by 0.4
+    outline -943,678 on calcada-de-santa-isabel-1649 by 0.4
+y1873
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 3
+    outline -382,6 on travessa-das-canivetas by 0.9
+    outline -357,114 on beco-do-forno by 0.8
+    outline -182,213 on palacios-confusos by 0.4
+y1934
+  stop short: 0
+  stand out: 0
+  houses on a roadway: 4
+    outline -382,6 on travessa-das-canivetas by 0.9
+    outline -357,114 on beco-do-forno by 0.8
+    outline -182,213 on palacios-confusos by 0.4
+    outline 438,223 on rua-castro-matoso by 0.4
+today
+  stop short: 0
+  stand out: 1
+    rua-nicolau-chanterenne beyond rua-machado-de-castro by 0.9 at 663,-596
+  houses on a roadway: 16
+    outline 120,-793 on praceta-padre-jose-anchieta by 1.3
+    outline 208,-382 on rua-antero-de-quental by 1.1
+    outline -265,-1289 on rua-rego-do-bonfim by 1.0
+    outline -382,6 on travessa-das-canivetas by 0.9
+    outline 100,-798 on praceta-padre-jose-anchieta by 0.9
+    outline -260,-1292 on rua-rego-do-bonfim by 0.8
+    outline -357,114 on beco-do-forno by 0.8
+    outline 631,690 on bairro-de-sao-jose by 0.7
+    outline 1169,229 on quinta-dos-alpoes by 0.7
+    outline -1110,324 on rua-da-coutada by 0.6
+    outline 1107,252 on quinta-dos-alpoes by 0.5
+    outline 155,-814 on praceta-padre-jose-anchieta by 0.5
+    outline -182,213 on palacios-confusos by 0.4
+    outline 445,-348 on rua-dom-manuel-de-bastos-pina by 0.4
+    outline -998,913 on calcada-de-santa-isabel by 0.4
+    outline 438,223 on rua-castro-matoso by 0.4

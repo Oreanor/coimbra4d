@@ -1,0 +1,716 @@
+{
+ "id": "sao-francisco",
+ "kind": "convent",
+ "name": {
+  "en": "Convent of São Francisco",
+  "pt": "Convento de São Francisco",
+  "ru": "Монастырь Сан-Франсишку"
+ },
+ "also": [
+  "São Francisco da Ponte (novo)",
+  "Convento São Francisco"
+ ],
+ "at": [
+  -8.436171,
+  40.203405
+ ],
+ "atSure": "sure",
+ "of": [
+  "congress-hall"
+ ],
+ "stands": "altered",
+ "from": 1602,
+ "short": {
+  "en": "A Franciscan convent of 1602 at the foot of the Santa Clara hill, built after the river had buried the older one by the bridge. In turn a parish church, a pasta factory and for a century a wool mill, it is now the city's hall for concerts and congresses.",
+  "pt": "Convento franciscano de 1602, no sopé da colina de Santa Clara, erguido depois de o rio ter soterrado o mais antigo, junto à ponte. Foi igreja paroquial, fábrica de massas e, durante um século, fábrica de lanifícios; hoje é a sala de concertos e congressos da cidade.",
+  "ru": "Францисканский монастырь 1602 года у подножия холма Санта-Клара: его построили, когда река занесла песком прежний, у моста. Был приходской церковью, макаронной фабрикой, сто лет — шерстяной фабрикой; теперь это городской зал для концертов и конгрессов."
+ },
+ "life": [
+  {
+   "year": 1602,
+   "what": "founded",
+   "patron": "Franciscanos de Coimbra; D. Afonso de Castelo Branco (primeira pedra)",
+   "master": "Francisco Fernandes ou Vicenzo Casale (nenhum provado)",
+   "sure": "document",
+   "src": [
+    "guia",
+    "sipa",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "On 2 May the bishop-count Afonso de Castelo Branco laid the first stone, at the foot of the hill and well away from the water. The convent by the bridge was sinking in river sand.",
+    "pt": "A 2 de maio, o bispo-conde D. Afonso de Castelo Branco lançou a primeira pedra, no sopé da colina e longe da água. O convento junto à ponte afundava-se na areia do rio.",
+    "ru": "2 мая епископ-граф Афонсу де Каштелу-Бранку заложил первый камень у подножия холма, подальше от воды. Прежний монастырь у моста уходил в речной песок."
+   }
+  },
+  {
+   "year": 1602,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 28 October the king let the friars beg alms in the country to pay for the building. The licence was renewed later, for the work went slowly.",
+    "pt": "A 28 de outubro, o rei autorizou os frades a pedir esmola pelo reino para pagar a obra. A licença foi depois renovada, pois a construção ia devagar.",
+    "ru": "28 октября король позволил монахам собирать по стране милостыню на стройку. Позже разрешение продлевали: работа шла медленно."
+   }
+  },
+  {
+   "year": 1609,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "guia",
+    "fio0",
+    "costa"
+   ],
+   "text": {
+    "en": "On 29 November the friars left the old house in procession and moved in. The new one was far from finished; work went on through much of the century.",
+    "pt": "A 29 de novembro, os frades deixaram em procissão a casa velha e instalaram-se na nova. Faltava ainda muito para a acabar; as obras seguiram por boa parte do século.",
+    "ru": "29 ноября монахи крестным ходом перешли из старого дома в новый. Он был далеко не готов: строили ещё большую часть столетия."
+   }
+  },
+  {
+   "year": 1624,
+   "what": "added",
+   "sure": "document",
+   "src": [
+    "fio0"
+   ],
+   "text": {
+    "en": "The date 1624 is cut over the door of a small hermitage in the grounds, probably that of Saint John the Baptist.",
+    "pt": "A data de 1624 está gravada sobre a porta de uma pequena ermida da cerca, provavelmente a de São João Batista.",
+    "ru": "Дата «1624» вырезана над дверью маленькой часовни в монастырском саду — вероятно, Иоанна Крестителя."
+   }
+  },
+  {
+   "year": 1659,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "terceira"
+   ],
+   "text": {
+    "en": "On 5 January the lay brothers of the Third Order of Saint Francis held their first election here. Their life with the friars was not always peaceful.",
+    "pt": "A 5 de janeiro, os irmãos leigos da Ordem Terceira de São Francisco fizeram aqui a primeira eleição. A convivência com os frades nem sempre foi pacífica.",
+    "ru": "5 января миряне Третьего ордена святого Франциска провели здесь свои первые выборы. Жить рядом с монахами им не всегда удавалось мирно."
+   }
+  },
+  {
+   "year": 1694,
+   "what": "added",
+   "master": "João de Azevedo",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 14 April João de Azevedo signed for a new altarpiece for the high altar, at 110,000 réis.",
+    "pt": "A 14 de abril, João de Azevedo contratou um novo retábulo para o altar-mor, por 110 000 réis.",
+    "ru": "14 апреля Жуан де Азеведу подрядился сделать новый алтарь для главной капеллы за 110 000 рейсов."
+   }
+  },
+  {
+   "year": 1740,
+   "what": "added",
+   "patron": "Venerável Ordem Terceira de São Francisco",
+   "sure": "document",
+   "src": [
+    "terceira"
+   ],
+   "text": {
+    "en": "Next to the convent the Third Order began its own chapel, Our Lady of the Conception, and a meeting house. In 1784 it was turned out of both, but the chapel later came back to it.",
+    "pt": "Junto ao convento, a Ordem Terceira começou a sua capela, de Nossa Senhora da Conceição, e a Casa do Despacho. Em 1784 foi expulsa de ambas, mas a capela voltou depois a ser sua.",
+    "ru": "Рядом с монастырём Третий орден начал строить свою часовню Богоматери Зачатия и дом собраний. В 1784 году орден выгнали из обоих, но часовня потом к нему вернулась."
+   }
+  },
+  {
+   "year": 1810,
+   "about": true,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "convento",
+    "fio0"
+   ],
+   "text": {
+    "en": "In the French invasions the house was taken for soldiers and the sick, and was plundered.",
+    "pt": "Nas invasões francesas, a casa serviu de quartel e hospital e foi saqueada.",
+    "ru": "Во время французских вторжений здесь стояли солдаты, лежали больные; дом разграбили."
+   }
+  },
+  {
+   "year": 1834,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "ginja"
+   ],
+   "text": {
+    "en": "On 30 May all houses of friars in Portugal were closed, this one too, and it passed to the State.",
+    "pt": "A 30 de maio foram extintas todas as casas de frades em Portugal, e também esta, que passou para o Estado.",
+    "ru": "30 мая в Португалии закрыли все мужские монастыри, и этот тоже; он отошёл государству."
+   }
+  },
+  {
+   "year": 1842,
+   "what": "sold",
+   "sure": "document",
+   "src": [
+    "convento",
+    "ginja"
+   ],
+   "text": {
+    "en": "The State sold the living quarters and the grounds at auction to José Melo Soares Albergaria.",
+    "pt": "O Estado vendeu em hasta pública as dependências e a cerca a José Melo Soares Albergaria.",
+    "ru": "Государство продало с торгов жилые корпуса и землю Жозе Мелу Суарешу Албергарии."
+   }
+  },
+  {
+   "year": 1850,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "A private school, the Colégio de São Bento, opened in the empty convent. In 1854 it moved across the river to the college whose name it bore.",
+    "pt": "Abriu no convento vazio um colégio particular, o Colégio de São Bento. Em 1854 passou para o outro lado do rio, para o edifício de que tinha o nome.",
+    "ru": "В пустом монастыре открылась частная школа — колледж Сан-Бенту. В 1854 году она перебралась за реку, в здание, чьё имя носила."
+   }
+  },
+  {
+   "year": 1854,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "convento",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 20 November the friars' church became the parish church of the new parish of Santa Clara.",
+    "pt": "A 20 de novembro, a igreja dos frades passou a ser a paroquial da nova freguesia de Santa Clara.",
+    "ru": "20 ноября монастырская церковь стала приходской в новом приходе Санта-Клара."
+   }
+  },
+  {
+   "year": 1875,
+   "what": "sold",
+   "patron": "Companhia de Fiação e Tecidos de Coimbra",
+   "sure": "press",
+   "src": [
+    "fio1",
+    "convento"
+   ],
+   "text": {
+    "en": "A company with 150 contos of capital bought the convent for 30 contos to spin and weave cotton, wool and silk. The price was thought absurd, subscribers fell away and the mill soon closed. It left a tall chimney.",
+    "pt": "Uma companhia com 150 contos de capital comprou o convento por 30 contos, para fiar e tecer algodão, lã e seda. O preço foi achado absurdo, os subscritores fugiram e a fábrica fechou em pouco tempo. Ficou uma alta chaminé.",
+    "ru": "Компания с капиталом в 150 конту купила монастырь за 30 конту, чтобы прясть и ткать хлопок, шерсть и шёлк. Цену сочли нелепой, пайщики разбежались, и фабрика вскоре закрылась. Осталась высокая труба."
+   }
+  },
+  {
+   "year": 1875,
+   "about": true,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "convento"
+   ],
+   "text": {
+    "en": "The church was taken out of worship and its altars and furniture were sold. José Vitorino Botelho de Miranda made pasta in it.",
+    "pt": "A igreja foi retirada ao culto e venderam-se os retábulos e o recheio. José Vitorino Botelho de Miranda fabricou nela massas alimentícias.",
+    "ru": "Церковь закрыли для богослужений, алтари и утварь распродали. Жозе Виторину Ботелью де Миранда делал в ней макароны."
+   }
+  },
+  {
+   "year": 1884,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "convento",
+    "ginja"
+   ],
+   "text": {
+    "en": "The convent belonged to José Lopes Guimarães, who kept large stores of wine in it.",
+    "pt": "O convento pertencia a José Lopes Guimarães, que nele tinha grandes armazéns de vinho.",
+    "ru": "Монастырь принадлежал Жозе Лопешу Гимарайншу, который держал в нём большие винные склады."
+   }
+  },
+  {
+   "year": 1888,
+   "what": "changed",
+   "patron": "Peig, Planas & C.ª",
+   "sure": "document",
+   "src": [
+    "fio1",
+    "convento"
+   ],
+   "text": {
+    "en": "Peig, Planas & C.ª, wool men from Sabadell in Catalonia, rented the convent and filled it with looms. On 7 December the mill was working in full.",
+    "pt": "A Peig, Planas & C.ª, industriais de lanifícios vindos de Sabadell, na Catalunha, arrendou o convento e encheu-o de teares. A 7 de dezembro a fábrica laborava em pleno.",
+    "ru": "Фирма «Печ, Планас и Ко», суконщики из каталонского Сабаделя, сняла монастырь и заставила его станками. 7 декабря фабрика заработала в полную силу."
+   }
+  },
+  {
+   "year": 1986,
+   "what": "sold",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "convento",
+    "ginja",
+    "costa"
+   ],
+   "text": {
+    "en": "In July the town council bought the building. The mill's workers, by then a cooperative, wove on in it until the end of 1994. The state register gives 1995 as the year of the purchase.",
+    "pt": "Em julho, a Câmara Municipal comprou o edifício. Os trabalhadores da fábrica, já em cooperativa, teceram nele até ao fim de 1994. O inventário do Estado dá a compra em 1995.",
+    "ru": "В июле здание купила городская палата. Рабочие фабрики, уже объединённые в кооператив, ткали здесь до конца 1994 года. Государственная опись относит покупку к 1995 году."
+   }
+  },
+  {
+   "year": 1996,
+   "until": 1998,
+   "what": "event",
+   "master": "João Luís Carrilho da Graça",
+   "sure": "scholar",
+   "src": [
+    "costa",
+    "sipa",
+    "convento"
+   ],
+   "text": {
+    "en": "Architects were invited to compete for a hall of culture and congresses here; João Luís Carrilho da Graça won. The same year the church went back to the diocese.",
+    "pt": "Abriu-se concurso de arquitetura para um centro cultural e de congressos; ganhou João Luís Carrilho da Graça. No mesmo ano, a igreja voltou à diocese.",
+    "ru": "Объявили конкурс на проект культурного центра; победил Жуан Луиш Каррилью да Граса. В том же году церковь вернулась епархии."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "convento"
+   ],
+   "text": {
+    "en": "In January the diocese handed the church over to the town council.",
+    "pt": "Em janeiro, a diocese entregou a igreja à Câmara Municipal.",
+    "ru": "В январе епархия передала церковь городской палате."
+   }
+  },
+  {
+   "year": 2010,
+   "until": 2013,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "convento",
+    "fio0"
+   ],
+   "text": {
+    "en": "Digs in the grounds found common graves with about 600 dead, and with them buttons, buckles and medals. They are thought to be soldiers of the time of Napoleon.",
+    "pt": "As escavações na cerca encontraram valas comuns com cerca de 600 mortos e, com eles, botões, fivelas e medalhas. Pensa-se que seriam soldados do tempo de Napoleão.",
+    "ru": "Раскопки в бывшем саду открыли общие могилы: около 600 умерших, а при них пуговицы, пряжки, медали. Думают, что это солдаты наполеоновских войн."
+   }
+  },
+  {
+   "year": 2016,
+   "what": "restored",
+   "patron": "Câmara Municipal de Coimbra",
+   "master": "João Luís Carrilho da Graça; Gonçalo Byrne (igreja)",
+   "sure": "document",
+   "src": [
+    "convento",
+    "sipa"
+   ],
+   "text": {
+    "en": "In April, on the 6th or the 8th, the convent opened again as a centre for concerts and congresses, with a new hall for 1,125 people beside the old walls. Gonçalo Byrne restored the church.",
+    "pt": "Em abril, no dia 6 ou no dia 8, o convento reabriu como centro de cultura e congressos, com um auditório novo de 1125 lugares junto às paredes antigas. Gonçalo Byrne recuperou a igreja.",
+    "ru": "В апреле, 6-го или 8-го числа, монастырь открылся вновь как центр концертов и конгрессов: рядом со старыми стенами построили зал на 1125 мест. Церковь восстановил Гонсалу Бирне."
+   }
+  },
+  {
+   "year": 2020,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "On 19 October the State listed the convent as a monument of public interest.",
+    "pt": "A 19 de outubro, o Estado classificou o convento como monumento de interesse público.",
+    "ru": "19 октября государство внесло монастырь в список памятников общественного значения."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1602,
+   "to": 1834,
+   "who": {
+    "en": "The Franciscan friars",
+    "pt": "Os frades franciscanos",
+    "ru": "Монахи-францисканцы"
+   },
+   "how": {
+    "en": "Built with alms.",
+    "pt": "Construído com esmolas.",
+    "ru": "Построен на милостыню."
+   },
+   "sure": "document",
+   "src": [
+    "guia",
+    "sipa"
+   ]
+  },
+  {
+   "from": 1834,
+   "to": 1842,
+   "who": {
+    "en": "The State",
+    "pt": "O Estado",
+    "ru": "Государство"
+   },
+   "how": {
+    "en": "Seized when the houses of friars were closed.",
+    "pt": "Incorporado com a extinção das casas de frades.",
+    "ru": "Забрало, когда закрыли мужские монастыри."
+   },
+   "sure": "document",
+   "src": [
+    "sipa",
+    "ginja"
+   ]
+  },
+  {
+   "from": 1842,
+   "to": 1875,
+   "who": {
+    "en": "José Melo Soares Albergaria",
+    "pt": "José Melo Soares Albergaria",
+    "ru": "Жозе Мелу Суареш Албергария"
+   },
+   "how": {
+    "en": "Bought the living quarters and grounds at auction. It is not known if he kept them to the end of this time.",
+    "pt": "Comprou em hasta pública as dependências e a cerca. Não se sabe se as conservou até ao fim deste período.",
+    "ru": "Купил с торгов жилые корпуса и землю. Держал ли он их до конца этого срока, неизвестно."
+   },
+   "sure": "document",
+   "src": [
+    "convento"
+   ]
+  },
+  {
+   "from": 1875,
+   "to": 1884,
+   "about": true,
+   "who": {
+    "en": "Companhia de Fiação e Tecidos de Coimbra",
+    "pt": "Companhia de Fiação e Tecidos de Coimbra",
+    "ru": "Прядильно-ткацкая компания Коимбры"
+   },
+   "how": {
+    "en": "Bought it for 30 contos; when it gave the house up is not known exactly.",
+    "pt": "Comprou-o por 30 contos; não se sabe ao certo quando o deixou.",
+    "ru": "Купила за 30 конту; когда именно рассталась с домом, неизвестно."
+   },
+   "sure": "press",
+   "src": [
+    "fio1",
+    "convento"
+   ]
+  },
+  {
+   "from": 1884,
+   "to": 1888,
+   "about": true,
+   "who": {
+    "en": "José Lopes Guimarães, wine merchant",
+    "pt": "José Lopes Guimarães, negociante de vinhos",
+    "ru": "Жозе Лопеш Гимарайнш, виноторговец"
+   },
+   "how": {
+    "en": "How it came to him is not known.",
+    "pt": "Não se sabe como lhe chegou.",
+    "ru": "Как он его получил, неизвестно."
+   },
+   "sure": "scholar",
+   "src": [
+    "convento"
+   ]
+  },
+  {
+   "from": 1888,
+   "who": {
+    "en": "Emídio Júlio Navarro",
+    "pt": "Emídio Júlio Navarro",
+    "ru": "Эмидиу Жулиу Навару"
+   },
+   "how": {
+    "en": "He let it to the wool mill of Peig, Planas & C.ª. When the mill bought it is not known.",
+    "pt": "Arrendou-o à fábrica de Peig, Planas & C.ª. Não se sabe quando a fábrica o comprou.",
+    "ru": "Сдавал его шерстяной фабрике «Печ, Планас и Ко». Когда фабрика его выкупила, неизвестно."
+   },
+   "sure": "scholar",
+   "src": [
+    "convento"
+   ]
+  },
+  {
+   "from": 1986,
+   "who": {
+    "en": "The town council of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Городская палата Коимбры"
+   },
+   "how": {
+    "en": "Bought in July 1986, after the mill's firm had failed (1995 in the state register). The church has been in its hands since 2009, given over by the diocese.",
+    "pt": "Comprado em julho de 1986, depois da falência da empresa (1995 no inventário do Estado). A igreja está nas suas mãos desde 2009, entregue pela diocese.",
+    "ru": "Купила в июле 1986 года, после разорения фирмы (по государственной описи — в 1995-м). Церковь у неё с 2009 года: её передала епархия."
+   },
+   "sure": "scholar",
+   "src": [
+    "convento",
+    "ginja"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1888,
+  "to": 1960,
+  "sure": "document",
+  "src": [
+   "fio1",
+   "convento",
+   "presumivel"
+  ],
+  "text": {
+   "en": "The busiest years were those of the wool mill. Machines, boilers and looms came from abroad; in time the mill filled the whole convent and the church, with hand looms and power looms side by side, and in the 1940s it had a power house of its own. It wove wool and worsted cloth.",
+   "pt": "Os anos de mais movimento foram os da fábrica de lanifícios. Máquinas, caldeiras e teares vieram do estrangeiro; com o tempo, a fábrica encheu todo o convento e a igreja, com teares manuais ao lado dos mecânicos, e nos anos 40 tinha central elétrica própria. Fazia tecidos de lã e de estambre.",
+   "ru": "Больше всего жизни здесь было при шерстяной фабрике. Машины, котлы и станки привезли из-за границы; со временем фабрика заняла весь монастырь и церковь, ручные станки стояли рядом с механическими, а в 1940-х у неё была своя электростанция. Ткали шерсть и камвольное сукно."
+  }
+ },
+ "today": {
+  "sure": "document",
+  "src": [
+   "agenda",
+   "convento"
+  ],
+  "text": {
+   "en": "A municipal centre for concerts, plays, exhibitions and congresses, called Convento São Francisco. One can go in; the former church is one of its stages.",
+   "pt": "Centro municipal de concertos, teatro, exposições e congressos, com o nome de Convento São Francisco. Pode-se entrar; a antiga igreja é uma das suas salas.",
+   "ru": "Городской центр концертов, спектаклей, выставок и конгрессов «Конвенту Сан-Франсишку». Войти можно; бывшая церковь — одна из его сцен."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "press",
+   "src": [
+    "fio0"
+   ],
+   "text": {
+    "en": "People used to tell that the dead under the convent were wounded men left behind by the French after Buçaco in 1810 and killed by the townsfolk. Nobody has cleared up whether this is so.",
+    "pt": "Contava-se que os mortos debaixo do convento eram feridos deixados pelos franceses depois do Buçaco, em 1810, e mortos pela gente da cidade. Ninguém esclareceu se foi assim.",
+    "ru": "Рассказывали, что под монастырём лежат раненые, брошенные французами после Бусаку в 1810 году и убитые горожанами. Так ли это, никто не выяснил."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "convento"
+   ],
+   "text": {
+    "en": "When the convent opened in 2016, the painter Samina painted on walls round the town and its villages the faces of people who had owned the mill or worked in it.",
+    "pt": "Quando o convento reabriu, em 2016, o artista Samina pintou, em muros da cidade e das aldeias, rostos de antigos donos e trabalhadores da fábrica.",
+    "ru": "Когда в 2016 году монастырь открылся вновь, художник Самина написал на стенах в городе и сёлах лица бывших хозяев и рабочих фабрики."
+   }
+  }
+ ],
+ "told": {
+  "en": "The Franciscans of Coimbra once lived by the bridge, and the river slowly buried their house in sand. On 2 May 1602 the bishop laid the first stone of a new one, higher up, at the foot of the hill. It was paid for with alms, so it grew slowly. The friars moved in on 29 November 1609, with much still to build. In 1834 the State closed the convent and in 1842 sold it at auction. The church served the parish of Santa Clara; then its altars were sold and pasta was made in it. In 1888 wool men from Catalonia filled the house with looms, and for 106 years Coimbra knew it as a mill. The council bought it in 1986. When the ground was dug, common graves came to light with some 600 dead, probably soldiers of the time of Napoleon. In April 2016 the convent opened again, with a new hall for 1,125 people, and music is played in the friars' church.",
+  "pt": "Os franciscanos de Coimbra viviam junto à ponte, e o rio foi-lhes enterrando a casa em areia. A 2 de maio de 1602, o bispo lançou a primeira pedra de outra, mais acima, no sopé da colina. Pagou-se com esmolas, e por isso cresceu devagar. Os frades entraram a 29 de novembro de 1609, com muito ainda por fazer. Em 1834, o Estado fechou o convento e, em 1842, vendeu-o em hasta pública. A igreja serviu a paróquia de Santa Clara; depois venderam-se os altares e fez-se nela massa. Em 1888, industriais da Catalunha encheram a casa de teares, e durante 106 anos Coimbra conheceu-a como fábrica. A Câmara comprou-a em 1986. Ao escavar o terreno, surgiram valas comuns com uns 600 mortos, provavelmente soldados do tempo de Napoleão. Em abril de 2016, o convento reabriu com um auditório novo de 1125 lugares, e há música na igreja dos frades.",
+  "ru": "Когда-то францисканцы Коимбры жили у моста, и река понемногу заносила их дом песком. 2 мая 1602 года епископ заложил новый, выше, у подножия холма. Строили на милостыню, поэтому медленно. Монахи въехали 29 ноября 1609 года, когда многое ещё не было готово. В 1834 году государство закрыло монастырь, а в 1842-м продало с торгов. Церковь служила приходу Санта-Клара; потом её алтари распродали и делали в ней макароны. В 1888 году суконщики из Каталонии заставили дом станками, и 106 лет Коимбра знала его как фабрику. В 1986 году его купила городская палата. Когда раскопали землю, нашли общие могилы, около 600 умерших, — вероятно, солдаты времён Наполеона. В апреле 2016 года монастырь открылся снова, с новым залом на 1125 мест, а в церкви монахов звучит музыка."
+ },
+ "looks": [
+  {
+   "from": 1609,
+   "to": 1834,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "costa",
+    "ginja"
+   ],
+   "text": "White limewashed walls with stone frames, stepped up the slope. The church front faces the bridge: five bays between pilasters, a porch of five arches (the middle one wider), five windows above, a pediment with a niche of Our Lady, Saint Francis to the left and Saint Anthony to the right, two solid turrets with obelisks. A low bellcote with two openings stands back from the front. A double flight of steps leads up to it."
+  },
+  {
+   "from": 1609,
+   "to": 1834,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "costa",
+    "ginja"
+   ],
+   "text": "North of the church one cloister, seven flat arches a side below and a loggia of Tuscan columns above; a second one was planned but never built. A long dormitory wing of three floors, fourteen cells a floor, looks on the river; two long roofs of red tile. The refectory is two floors high, with blue and white chequered tiles."
+  },
+  {
+   "from": 1609,
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": "Inside the church: one nave under a barrel vault, three linked chapels on each side."
+  },
+  {
+   "from": 1888,
+   "to": 1994,
+   "sure": "document",
+   "src": [
+    "ginja",
+    "fio1"
+   ],
+   "text": "As a mill: the same white walls, many windows widened or splayed, inner walls of the cells knocked out for the looms, a boiler and a fuel tank in the cloister, sheds beside it and a tall brick chimney to the north."
+  },
+  {
+   "from": 2016,
+   "sure": "document",
+   "src": [
+    "convento",
+    "sipa"
+   ],
+   "text": "The old white convent restored, with plain new volumes sunk into the slope behind and beside it for the hall of 1,125 seats."
+  }
+ ],
+ "pictures": [
+  "gaps2/c1955-1975-marburg-sao-francisco-front-gaps2-82.jpg",
+  "world/1869-laurent-old-bridge-santa-clara-sao-francisco-world-208.jpg",
+  "commons/c1830-mondego-old-bridge-and-convents-lemos-commons-167.jpg",
+  "coimbra/c1900-1910-santa-clara-and-sands-coimbra-207.jpg",
+  "books/c1864-archivo-santa-clara-sao-francisco-books-40.jpg",
+  "gaps2/c1955-1975-marburg-sao-francisco-and-the-square-with-cars-gaps2-81.jpg"
+ ],
+ "open": [
+  "Who drew it: the state register thinks of Francisco Fernandes of Coimbra, with Isidro Manuel as master; the convent's own site names Vicenzo Casale. Neither is proved by a contract.",
+  "The opening day is given as 6 April 2016 (state register) and 8 April 2016 (the convent's site); the purchase by the council as 1986 (the site and two studies) and 1995, for 30,000 contos (state register).",
+  "Owners between 1842 and 1888 are known only by single mentions; how the house passed from one to the next, and when the mill came to own it, is not found.",
+  "One study doubts how sure one can be about who the dead in the common graves were; theses on the bones lie in Estudo Geral (handles 10316/87880, 10316/98002), whose site stops automated visits.",
+  "A page we could not open is quoted by a search engine as saying that the church was open for worship until 1910; the state register and the convent's site say 1875.",
+  "An article on the convent by Carmen Pereira is on the council's site, which refuses automated visits: https://www.cm-coimbra.pt/wp-content/uploads/2012/12/coimbra.old_joomlatools-files_docman-files_Artigo-Igreja-Convento-S.-Francisco-Carmen-Pereira.pdf"
+ ],
+ "sources": [
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 225-230",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 95-96",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Convento de São Francisco, IPA.00004240",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=4240",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-a43bca/original.html"
+  },
+  {
+   "id": "costa",
+   "author": "Ângela Dias Costa",
+   "title": "Convento de São Francisco de Coimbra (thesis, FAUP)",
+   "year": 2018,
+   "page": "pp. 49-69, 87",
+   "url": "https://repositorio-aberto.up.pt/bitstreams/da6a61ad-5313-493a-ad5e-7784bf399b7b/download",
+   "read": "pages",
+   "file": "library/costa-2018/1932-1938-2018-planta-de-coimbra-em-concreto-santa-clara-figure-6-costa-2018.pdf"
+  },
+  {
+   "id": "ginja",
+   "author": "Mónica Ginja; António Ginja",
+   "title": "Convento de São Francisco da Ponte (Coimbra): novas perspectivas arquitectónicas, in Velhos e Novos Mundos",
+   "page": "whole article",
+   "url": "https://livros.fcsh.unl.pt/cham/catalog/download/96/374/1380?inline=1",
+   "read": "whole",
+   "file": "library/cham-96-1380/ginja-convento-de-sao-francisco-da-ponte-coimbra-novas-perspectivas-cham-96-1380.pdf"
+  },
+  {
+   "id": "fio0",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 66-70",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171747/https://acercadecoimbra.blogs.sapo.pt/coimbra-o-convento-de-s-francisco-182144",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-o-convento-de-s-francisco-182144.html"
+  },
+  {
+   "id": "fio1",
+   "author": "D. M. Freitas; P. P. Meunier; J. Amado Mendes",
+   "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara de Coimbra, 1888-1994 (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 27-29",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171421/https://acercadecoimbra.blogs.sapo.pt/coimbra-fabrica-de-lanificios-de-santa-180489",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-fabrica-de-lanificios-de-santa-180489.html"
+  },
+  {
+   "id": "terceira",
+   "author": "A. M. Dias da Silva",
+   "title": "Ordem Terceira de São Francisco de Coimbra (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2013,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171818/https://acercadecoimbra.blogs.sapo.pt/coimbra-ordem-terceira-de-s-francisco-394313",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-ordem-terceira-de-s-francisco-394313.html"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "p. 208, note 331",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "presumivel",
+   "author": "Carlos Ferrão",
+   "title": "the small building in the square before the convent and the mill's power supply (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171958/https://acercadecoimbra.blogs.sapo.pt/coimbra-presumivel-capela-junto-ao-181989",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-presumivel-capela-junto-ao-181989.html"
+  },
+  {
+   "id": "convento",
+   "author": "Câmara Municipal de Coimbra, Convento São Francisco",
+   "title": "Convento São Francisco: História",
+   "url": "https://coimbraconvento.pt/pt/convento-sao-francisco/historia/",
+   "read": "whole",
+   "file": "library/web/coimbraconvento-pt-pt-convento-sao-francisco-historia-be8ea9/original.html"
+  },
+  {
+   "id": "agenda",
+   "author": "Câmara Municipal de Coimbra, Convento São Francisco",
+   "title": "Coimbra Cultura e Congressos, Convento São Francisco: programme on the front page",
+   "year": 2026,
+   "url": "https://coimbraconvento.pt/pt/",
+   "read": "pages",
+   "file": "library/web/coimbraconvento-pt-pt-f75f83/original.html"
+  }
+ ]
+}

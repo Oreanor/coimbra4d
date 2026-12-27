@@ -1,0 +1,11 @@
+--- a/lib/town/city.ts
++++ b/lib/town/city.ts
+@@ -144,6 +144,8 @@
+   /** the year it was built, or the likeliest one; none: a house of before the oldest plan */
+   built?: number;
+   age?: Age;
++  /** its front is still the one of the 15th or 16th century (scripts/town/bake.mjs) */
++  old?: true;
+ };
+ /** public/<snapshot>/town.json.gz */
+ export type Town = { year: number; streets: Street[]; walls: Wall[]; monuments: (Monument & { floor: number })[]; houses: House[]; /** what the ground between them goes by (yards.ts); none in a file of before 25.12.2026 */ quarters?: Pick<Quarter, 'id' | 'outline' | 'kind' | 'built'>[] };

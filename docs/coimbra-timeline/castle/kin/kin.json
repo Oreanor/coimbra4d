@@ -1,0 +1,247 @@
+{
+ "note": "Castles like Coimbra's, about 950-1375, with a few of 1505-1510 for the houses inside. Metres. how: D written source or survey, R a scholar's opinion, M my measure on a published plan (error about 3 %), W weak (guide, blog or a search extract only). 1 vara = 1.10, 1 palmo = 0.22, 1 braca = 2.20.",
+ "castles": [
+  {
+   "name": "Tomar (Templars)",
+   "date": "begun 1 March 1160, walls to 1169-70",
+   "keep": "10 x 7, three floors, door on the first floor by the SW corner, top rebuilt later, Roman stones reused",
+   "gate": "Porta do Sangue between two square towers, counted in the 1160-69 work",
+   "turrets": "25, most half round, 2 five-sided",
+   "batter": "yes, the first dated one in Portugal",
+   "cistern": "in the yard, two tanks 11.30 x 3.12 and 7.90 x 3.00, 6.10 high, about 300 m3",
+   "how": "D",
+   "source": "Barroca, Enciclopedia del Romanico en Portugal, Tomar, pp. 1879-1882 (https://www.romanicodigital.com/sites/default/files/pdfs/files/); Barroca 2001, pp. 220-221"
+  },
+  {
+   "name": "Pombal (Templars)",
+   "date": "castle 1156, keep 1171",
+   "keep": "8.7 x 9.7 at the battered foot, room 2.9 x 3.0, walls about 3, two buttresses, three floors in 1508",
+   "curtain": "1.6-1.8 thick, turrets 3-5 wide and 2 out",
+   "forewall": "0.7 thick, 3-5 from the curtain, later",
+   "inside": "paved court with a great cistern, small church of S. Miguel, the Master's house (1508)",
+   "how": "M",
+   "source": "plan by H. Almeida, Enciclopedia, Leiria e Meda-Guarda, p. 130; SIPA id=3279 (search extract)"
+  },
+  {
+   "name": "Longroiva (Templars)",
+   "date": "1174 (inscription)",
+   "keep": "6.1 x 8.3, walls 1.5, 15.9 from the rock to the merlon tops, door sill 5.8 up, holes of a wooden gallery 12.95 up and 0.85 apart, merlons 1.05 high, 1.4-2.0 wide, gaps 0.5; three floors, the lowest a cistern",
+   "curtain": "5.6-8.0 high outside, 0.8-1.5 thick",
+   "yard": "about 18.8 x 17-19, gate 2.5 wide",
+   "how": "M",
+   "source": "plans and west front by H. Almeida, Enciclopedia, Leiria e Meda-Guarda, pp. 136-137; the cistern: Noe 2016, SIPA"
+  },
+  {
+   "name": "Almourol (Templars)",
+   "date": "1171",
+   "keep": "about 20 high, door about 3 up",
+   "how": "W",
+   "source": "date Barroca 1998, p. 24; sizes from guides"
+  },
+  {
+   "name": "Penas Roias (Templars)",
+   "date": "1172",
+   "keep": "3.85 a side, 18 high, walls 1.5",
+   "how": "W",
+   "source": "SIPA id=1073 (search extract); date Barroca 1998, p. 24"
+  },
+  {
+   "name": "Mogadouro (Templars)",
+   "date": "about 1172-74",
+   "keep": "7 x 5, three floors",
+   "turrets": "one five-sided, 3 varas = 3.3 a side in 1509 (search extract)",
+   "inside": "1507-10 governor's house of two storeys or more round four wings, timber balconies, five chimneys; a one-storey house about 5 x 5 and a stable",
+   "how": "D",
+   "source": "Enciclopedia, Mogadouro, pp. 1361-1367; SIPA id=1075"
+  },
+  {
+   "name": "Monsanto (Templars)",
+   "date": "1169-71",
+   "keep": "6.70 square",
+   "how": "D",
+   "source": "Barroca 2000, p. 222"
+  },
+  {
+   "name": "Marialva (royal)",
+   "date": "late 12th - early 13th c.",
+   "keep": "about 9 x 10, three floors, door on the first floor",
+   "yard": "redoubt 35 x 22, 587 m2",
+   "cistern": "small, lined with plaster, opened from the top",
+   "how": "D",
+   "source": "Enciclopedia, Meda (Marialva), p. 1310"
+  },
+  {
+   "name": "Ansiaes (royal)",
+   "date": "keep 12th c., gate towers late 13th - early 14th c.",
+   "keep": "8.1 square, ground floor blind",
+   "gate": "two towers set against an older gate, not bonded to it",
+   "how": "D",
+   "source": "Enciclopedia, Carrazeda de Ansiaes (Selores), p. 559"
+  },
+  {
+   "name": "Sortelha (royal)",
+   "date": "about 1228",
+   "keep": "7.5 x 6.3, about 11 high on 7 of rock",
+   "curtain": "up to 11.5 high, 1.80-2.65 thick, no turrets; the castle 55 x 20, 670 m2",
+   "town wall": "11.5 high where best kept, 2.5-2.7 thick",
+   "cistern": "5.50 x 2.60",
+   "how": "D",
+   "source": "Enciclopedia, Sabugal (Sortelha), pp. 1768-1774"
+  },
+  {
+   "name": "Germanelo (royal, near Coimbra)",
+   "date": "1142",
+   "keep": "none",
+   "yard": "21.5 x 32 at most, one gate, no turret, small shaft cistern, a few dwellings",
+   "how": "D",
+   "source": "Barroca 2017, pp. 146-147"
+  },
+  {
+   "name": "Castro Laboreiro (royal)",
+   "date": "before 1141",
+   "turrets": "none at first",
+   "curtain": "1.65 thick in 1509",
+   "how": "D",
+   "source": "Barroca 2017, pp. 144-146; SIPA id=2273 (search extract)"
+  },
+  {
+   "name": "Guimaraes",
+   "date": "curtain 12th c. without turrets, turrets and keep about 1300",
+   "keep": "12.12-12.95 a side, 27 high, walls 2.0 at the foot and 1.8 at the top, one door at the level of the wall-walk, reached by a wooden bridge 6.25 long",
+   "curtain": "walk 6 above the yard, 8 beside two towers",
+   "turrets": "12-20 high, 5-8 above the walk; gate towers about 15 and 12",
+   "merlons": "1.5 high, 0.38-0.40 thick",
+   "how": "D",
+   "source": "Azevedo 2011, Universidade do Minho, pp. 53-57. My own measure on the DGEMN plan gave 10.1: its scale is doubtful, prefer Azevedo"
+  },
+  {
+   "name": "Lousa (near Coimbra)",
+   "date": "castle 11th-12th c., keep 14th c. by SIPA",
+   "keep": "door at the level of the walk",
+   "gate": "two half-round turrets",
+   "yard": "about 130 m2",
+   "how": "W",
+   "source": "SIPA id=4260 (search extract)"
+  },
+  {
+   "name": "Leiria",
+   "date": "keep 1324",
+   "keep": "rectangular, 17 high, no stone brackets",
+   "how": "D",
+   "source": "Ginja 2017, doi 10.3989/arq.arqt.2017.020"
+  },
+  {
+   "name": "Santa Maria da Feira, alcacova",
+   "date": "mid 10th c., raised in the 12th",
+   "yard": "19.8 x 14 outside, 126 m2, four turrets, open yard, no keep",
+   "curtain": "2.50 thick, about 4 high kept; the raising 1.60 thick",
+   "ditch": "7 wide, 2 deep (12th c.)",
+   "cistern": "4.47 x 2.26 x 2.46",
+   "how": "D",
+   "source": "Barroca 2017, p. 139; Enciclopedia, Santa Maria da Feira, pp. 1779-1780"
+  },
+  {
+   "name": "Penela (Sesnando)",
+   "date": "about 1080-87",
+   "yard": "about 25 x 14 (+-1), cistern, no keep",
+   "how": "M",
+   "source": "DGEMN plan in Barroca 1990-91, fig. 2, pp. 107-108"
+  },
+  {
+   "name": "Lanhoso",
+   "date": "1071-91",
+   "yard": "about 270 m2",
+   "gate": "between two turrets",
+   "how": "D",
+   "source": "Barroca 2017, p. 140"
+  },
+  {
+   "name": "Troubadour Tower, Aljaferia, Zaragoza",
+   "date": "ground floor 2nd half of the 10th c., first floor 1039-1081, the four above Christian",
+   "keep": "south side 16.43; six vaulted bays round two piers; stair and passage inside the wall; passage to a round shaft 5.60 across and 15.70 deep down to water",
+   "how": "D",
+   "source": "Cabanero, Lasa, Mateo 2006, Artigrama 21, p. 252 (size); Cabanero 2007, Artigrama 22, pp. 104-105"
+  },
+  {
+   "name": "Covarrubias",
+   "date": "10th c.",
+   "keep": "10 x 14 at the foot, about 7.5 x 11 at the top, 22 high, walls nearly 4 to 2, door high up",
+   "how": "W",
+   "source": "tourist and heritage pages, patrimonioactivocyl.es and others"
+  },
+  {
+   "name": "Villalpando (Fernando II of Leon)",
+   "date": "1170-80",
+   "yard": "40 x 50, about 180 round",
+   "curtain": "2.40-2.80 thick, up to 8.40 high and the walk above it",
+   "stuff": "lime concrete with river stones, cast in lifts of 1.30-1.40",
+   "how": "D",
+   "source": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, Junta de Castilla y Leon 2012, pp. 58, 116"
+  },
+  {
+   "name": "San Pedro de Latarce (Leon)",
+   "date": "1203",
+   "yard": "oval, 350 round",
+   "curtain": "2.40 thick, 10-12 high with a plain parapet without merlons",
+   "how": "D",
+   "source": "same, pp. 142-143"
+  },
+  {
+   "name": "Belver de los Montes (Leon)",
+   "date": "1211-14",
+   "curtain": "2.40 thick, up to 8 high as it stands",
+   "how": "D",
+   "source": "same, p. 139"
+  },
+  {
+   "name": "Mansilla de las Mulas and Laguna de Negrillos (Leon)",
+   "date": "1181; about 1205",
+   "curtain": "2.40-2.50 thick, 12.5 high where whole; at Mansilla 3 at the foot and 2 at the top, pointed merlons with slits",
+   "how": "D",
+   "source": "same, pp. 58, 103"
+  },
+  {
+   "name": "Ciudad Rodrigo, town wall (Fernando II)",
+   "date": "1160",
+   "curtain": "8.36 high with merlons, 2.10 thick",
+   "how": "R",
+   "source": "E. Martin Serna, Las murallas de C. Rodrigo, p. 1, quoting without naming the work"
+  },
+  {
+   "name": "Arraiolos (Dinis)",
+   "date": "contract of 26 December 1305",
+   "curtain": "207 bracas long, 6.6 high, 2.2 thick",
+   "gate": "two arched gates, two square turrets at each",
+   "how": "D",
+   "source": "Espanca 1975 in SIPA id=2719; Monteiro 1999, pp. 24-25"
+  },
+  {
+   "name": "Porto, royal town wall",
+   "date": "1336-76",
+   "curtain": "6-10 high, about 2.5 thick, towers 14-21",
+   "how": "R",
+   "source": "Oliveira 2013, Universidade do Porto"
+  },
+  {
+   "name": "Montalegre",
+   "date": "drawn 1509",
+   "keep": "24.2 high, 11 a side",
+   "curtain": "7.9 high, 2.2 thick",
+   "turrets": "15.4, 14.3 and 11.0; gate turrets 7.0; gate 2 wide, 4 high",
+   "forewall": "5.9 high, 1.1 thick",
+   "inside": "rooms leaned on the wall, well 28.6 deep",
+   "how": "D",
+   "source": "Duarte de Armas in the study at projetos.dhlab.fcsh.unl.pt (c81c12d1...pdf), pp. 2-5"
+  },
+  {
+   "name": "Alpalhao (Order of Christ)",
+   "date": "1505 and 1509",
+   "keep": "4.95 x 6.6, 13.2 high",
+   "curtain": "5.0 without merlons",
+   "turrets": "three, 8.8 high",
+   "inside": "hall 8.3 x 6.1 on the upper floor with a stone stair outside, chimney, chestnut ceiling, tile roof in four slopes; kitchen 6.1 x 3.9 with a big chimney; stable 19.8 x 4.4 with mangers, tiled; granary 9.4 x 3.3, paved; men's lodging of the same size; yard 19.3 x 14.9",
+   "how": "D",
+   "source": "inventory of 1505 printed in pt.wikipedia, Castelo de Alpalhao"
+  }
+ ]
+}

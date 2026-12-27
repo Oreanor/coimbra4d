@@ -1,0 +1,444 @@
+{
+ "id": "rossio-de-santa-clara",
+ "kind": "square",
+ "name": {
+  "en": "Rossio of Santa Clara",
+  "pt": "Rossio de Santa Clara",
+  "ru": "Росиу Санта-Клары, луг у моста"
+ },
+ "also": [
+  "Praça das Cortes de Coimbra",
+  "Feira dos 23"
+ ],
+ "at": [
+  -8.4346,
+  40.2032
+ ],
+ "atSure": "about",
+ "of": ["rossio-inn"],
+ "stands": "altered",
+ "from": 1642,
+ "short": {
+  "en": "The common at the far end of the bridge, where the road to Lisbon began. Travellers slept at its inns, farmers sold oxen on the twenty-third of every month, soldiers paraded here and the river came in when it liked.",
+  "pt": "O largo comum do outro lado da ponte, onde começava a estrada de Lisboa. Os viajantes dormiam nas estalagens, os lavradores vendiam bois no dia 23 de cada mês, a tropa formava aqui e o rio entrava quando queria.",
+  "ru": "Общий луг по ту сторону моста, откуда начиналась дорога на Лиссабон. Путники ночевали на постоялых дворах, крестьяне двадцать третьего числа продавали волов, здесь строились солдаты, и река приходила когда хотела."
+ },
+ "life": [
+  {
+   "year": 1642,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "carneiro"
+   ],
+   "text": {
+    "en": "The town council argued over the innkeeper of Santa Clara. He had been forbidden to sell and to lodge people, because the house had a bad name. He went on doing both.",
+    "pt": "A Câmara discutiu o estalajadeiro de Santa Clara. Estava proibido de vender e de dar pousada, por a casa ter mau nome. Continuou a fazer as duas coisas.",
+    "ru": "Городской совет обсуждал трактирщика Санта-Клары. Ему запретили торговать и пускать на ночлег: дом пользовался дурной славой. Он продолжал делать и то и другое."
+   }
+  },
+  {
+   "year": 1660,
+   "to": 1662,
+   "what": "built",
+   "patron": {
+    "en": "the Crown and the town",
+    "pt": "a Coroa e a cidade",
+    "ru": "корона и город"
+   },
+   "text": {
+    "en": "A house for the royal hemp works was built on the Rossio and finished in 1662. A tax of the town paid for it. Hemp that the farmers round Coimbra were bound to sow was made into yarn here, for the ropes and gun matches of the ships to India. Over the gate were the arms of Portugal and the year.",
+    "pt": "Fez-se no Rossio a casa da feitoria do linho cânhamo, acabada em 1662 e paga por um imposto da cidade. O cânhamo, que os lavradores do termo eram obrigados a semear, fiava-se aqui para as cordas e murrões das naus da Índia. Sobre o portal ficaram as armas do reino e a data.",
+    "ru": "На Росиу построили дом королевской пеньковой мануфактуры; закончили в 1662 году на деньги от городского налога. Из конопли, которую обязаны были сеять окрестные крестьяне, здесь делали пряжу для канатов и фитилей индийских кораблей. Над воротами поставили герб королевства и год."
+   },
+   "sure": "document",
+   "src": [
+    "cordoaria"
+   ]
+  },
+  {
+   "year": 1674,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "carneiro"
+   ],
+   "text": {
+    "en": "A new inn stood on the Rossio by now, built because floods had ruined the older ones near the bridge. Cosme Francisco Guimarães held it for 200 réis a year.",
+    "pt": "Já havia no Rossio uma estalagem nova, feita porque as cheias tinham arruinado as antigas, junto à ponte. Tinha-a Cosme Francisco Guimarães, por 200 réis de foro.",
+    "ru": "На Росиу уже стоял новый постоялый двор: старые, у моста, разрушили паводки. Держал его Кошме Франсишку Гимарайнш за 200 рейсов в год."
+   }
+  },
+  {
+   "year": 1694,
+   "what": "rebuilt",
+   "sure": "document",
+   "src": [
+    "expo"
+   ],
+   "text": {
+    "en": "On 17 March the mason Francisco Rodrigues undertook to rebuild the houses of the inn. The ground was the nuns', and the lime kiln was next to it.",
+    "pt": "A 17 de março o mestre pedreiro Francisco Rodrigues obrigou-se a reedificar as casas da estalagem. O chão era das freiras, e o forno da cal ficava ao lado.",
+    "ru": "17 марта каменных дел мастер Франсишку Родригеш взялся отстроить дома постоялого двора. Земля принадлежала монахиням, а рядом стояла печь для извести."
+   }
+  },
+  {
+   "year": 1771,
+   "what": "closed",
+   "text": {
+    "en": "The crown closed all its hemp works by a charter of 25 February. The house then seems to have passed to the town: soldiers lived in it from 1818 to 1830, then it was let. In 1870 nobody would buy it for four contos, and in 1871 it was let again.",
+    "pt": "A Coroa extinguiu todas as feitorias do cânhamo, por alvará de 25 de fevereiro. A casa terá passado então para a Câmara: foi quartel de 1818 a 1830 e depois arrendou-se. Em 1870 ninguém a quis por quatro contos, e em 1871 foi outra vez arrendada.",
+    "ru": "Грамотой от 25 февраля корона закрыла все пеньковые мануфактуры. Дом, видимо, перешёл тогда к городу: с 1818 по 1830 год в нём жили солдаты, потом его сдавали. В 1870 году его никто не купил за четыре конту, и в 1871-м его сдали снова."
+   },
+   "sure": "scholar",
+   "src": [
+    "cordoaria"
+   ]
+  },
+  {
+   "year": 1801,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 25 March the militia of Coimbra, 690 men, formed up here to march to the border fort of Almeida. Students mocked them and knocked down their stacked muskets. An officer ordered a bayonet charge. A friar died of his wounds.",
+    "pt": "A 25 de março a milícia de Coimbra, 690 homens, formou aqui para marchar para a praça de Almeida. Estudantes fizeram troça e deitaram abaixo armas ensarilhadas. Um oficial mandou carregar à baioneta. Um frade morreu dos ferimentos.",
+    "ru": "25 марта здесь построилось ополчение Коимбры, 690 человек, чтобы идти в пограничную крепость Алмейду. Студенты насмехались над ними и повалили составленные в козлы ружья. Офицер приказал ударить в штыки. Один монах умер от ран."
+   }
+  },
+  {
+   "year": 1811,
+   "what": "event",
+   "text": {
+    "en": "On the evening of 12 March some two thousand French came down to the Rossio and the head of the bridge. The second arch from the town had been cut, and that night the defenders left. All next day the French stood here, sure that the town was full of soldiers. Towards evening they marched away.",
+    "pt": "Na tarde de 12 de março uns dois mil franceses desceram ao Rossio e à testa da ponte. O segundo arco do lado da cidade estava cortado, e nessa noite os defensores retiraram. Todo o dia seguinte os franceses ficaram aqui, certos de que a cidade estava cheia de tropa. Pela tarde foram-se embora.",
+    "ru": "Вечером 12 марта около двух тысяч французов спустились на Росиу, к началу моста. Второй от города пролёт был разрушен, а ночью защитники ушли. Весь следующий день французы простояли здесь в уверенности, что в городе полно солдат. Под вечер они ушли."
+   },
+   "sure": "scholar",
+   "src": [
+    "seco"
+   ]
+  },
+  {
+   "year": 1835,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "feira",
+    "calmeiro",
+    "archivo"
+   ],
+   "text": {
+    "en": "The council announced a free monthly fair for cattle, farm tools and grain. The first was set for 22 March, with a guard at the gate of São Francisco. In April the day was moved to the 23rd. There was a pig market too, every Tuesday.",
+    "pt": "A Câmara anunciou um mercado mensal e franco de gado, alfaias e cereais. O primeiro ficou marcado para 22 de março, com guarda à porta de São Francisco. Em abril mudou-se para o dia 23. Às terças-feiras havia também mercado de porcos.",
+    "ru": "Город объявил о ежемесячной беспошлинной ярмарке: скот, орудия, зерно. Первую назначили на 22 марта, со стражей у ворот Сан-Франсишку. В апреле день перенесли на 23-е число. А по вторникам торговали свиньями."
+   }
+  },
+  {
+   "year": 1864,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "On 21 October the mayor, José Maria de Vasconcelos Carvajal, put the raising of the Rossio on his list of works for the town. Most of it was done only from 1896 to 1905.",
+    "pt": "A 21 de outubro o presidente da Câmara, José Maria de Vasconcelos Carvajal, pôs o alteamento do Rossio no seu plano de obras. A maior parte só se fez de 1896 a 1905.",
+    "ru": "21 октября глава города Жозе Мария де Вашконселуш Карважал включил подсыпку Росиу в план работ. Большую её часть сделали только в 1896–1905 годах."
+   }
+  },
+  {"year": 1896, "until": 1905, "what": "changed", "sure": "document", "src": ["toponimia"], "text": {"en": "The council began to lift the low ground out of the reach of the floods. In November 1900 it still lay level with the Mondego. Most was filled in 1902 to 1904, trees were planted in March 1904, and the work went on in 1905.", "pt": "A Câmara começou a levantar o terreno baixo acima das cheias. Em novembro de 1900 ainda estava ao nível do Mondego. A maior parte do aterro fez-se de 1902 a 1904, em março de 1904 plantaram-se árvores, e as obras seguiram em 1905.", "ru": "Город начал поднимать низкий луг выше паводков. В ноябре 1900 года он ещё лежал вровень с Мондегу. Больше всего земли насыпали в 1902–1904 годах, в марте 1904-го посадили деревья, работы шли и в 1905-м."}},
+  {
+   "year": 1910,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "pimenta"
+   ],
+   "text": {
+    "en": "In the first nights of the Republic armed townsmen hid behind the trees here and stopped every carriage, looking for runaway Jesuits. One night they stopped the new governor and his chief of police.",
+    "pt": "Nas primeiras noites da República, populares armados escondiam-se atrás das árvores e mandavam parar os carros, à procura de jesuítas fugidos. Uma noite pararam o novo governador civil e o comissário da polícia.",
+    "ru": "В первые ночи республики вооружённые горожане прятались здесь за деревьями и останавливали экипажи: искали беглых иезуитов. Однажды ночью они остановили нового губернатора и начальника полиции."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1622,
+   "about": true,
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "Câmara de Coimbra",
+    "ru": "Городской совет Коимбры"
+   },
+   "how": {
+    "en": "An audit of 1622 told how the common became the town's; the text has not been read by us. In 1788 the crown let the council lease out a plot of it",
+    "pt": "Uma correição de 1622 tratava de como o Rossio veio à Câmara; não lemos o texto. Em 1788 a Coroa autorizou-a a aforar um chão dele",
+    "ru": "О том, как луг стал городским, говорилось в ревизии 1622 года; её текста мы не читали. В 1788 году корона разрешила совету сдать участок"
+   },
+   "sure": "scholar",
+   "src": [
+    "ayres"
+   ]
+  },
+  {
+   "from": 1694,
+   "about": true,
+   "who": {
+    "en": "The nuns of Santa Clara, for the ground of the inn",
+    "pt": "As freiras de Santa Clara, quanto ao chão da estalagem",
+    "ru": "Монахини Санта-Клары, но только участок постоялого двора"
+   },
+   "how": {
+    "en": "How the nuns got the ground is not known to us",
+    "pt": "Não sabemos como o chão veio às freiras",
+    "ru": "Как участок достался монахиням, мы не знаем"
+   },
+   "sure": "document",
+   "src": [
+    "expo"
+   ]
+  }
+ ],
+ "today": {
+  "sure": "scholar",
+  "src": [
+   "capela",
+   "planta"
+  ],
+  "text": {
+   "en": "The common is now streets and a roundabout, called Praça das Cortes de Coimbra. The name Rossio lives on in the address of Portugal dos Pequenitos.",
+   "pt": "O largo é hoje ruas e uma rotunda, a Praça das Cortes de Coimbra. O nome Rossio ficou na morada do Portugal dos Pequenitos.",
+   "ru": "Теперь на месте луга улицы и круговой перекрёсток, площадь Кортесов Коимбры. Имя Росиу осталось в адресе парка Португал-душ-Пекенитуш."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "After the bayonets of 1801 the students wanted revenge. They waited for the regiment on Gallows Hill, on the other bank. Then word went round that the soldiers' guns were loaded, and nobody threw anything.",
+    "pt": "Depois das baionetas de 1801 os estudantes quiseram desforra. Esperaram o regimento na Ladeira da Forca, na outra margem. Correu então que as armas iam carregadas, e ninguém se mexeu.",
+    "ru": "После штыков 1801 года студенты хотели отомстить. Они ждали полк на Висельном склоне, на другом берегу. Но прошёл слух, что ружья заряжены, и никто не двинулся."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "carvalho"
+   ],
+   "text": {
+    "en": "A man called Modesto kept a plank bridge near the fair in summer, when the river was only a thread, and a boat in winter. His helper had one arm. He pushed the pole with his shoulder.",
+    "pt": "No verão, quando o rio era um fio de água, um homem a quem chamavam Modesto tinha junto à feira uma ponte de madeira. No inverno tinha um barco. O ajudante só tinha um braço e empurrava a vara com o ombro.",
+    "ru": "Летом, когда от реки оставался ручеёк, человек по прозвищу Модешту держал возле ярмарки дощатый мостик, а зимой лодку. У его помощника была одна рука, и шест он толкал плечом."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "archivo"
+   ],
+   "text": {
+    "en": "On the Tuesday after the feast of Queen Isabel the town market moved up to the yard of her convent. In old times nothing could be sold there before the abbess had set the price.",
+    "pt": "Na terça-feira a seguir à festa da Rainha Santa, o mercado da cidade subia ao terreiro do convento. Antigamente nada se vendia ali sem a abadessa marcar primeiro o preço.",
+    "ru": "Во вторник после праздника святой королевы городской рынок перебирался наверх, во двор её монастыря. В старину там ничего нельзя было продать, пока цену не назначит настоятельница."
+   }
+  },
+  {
+   "text": {
+    "en": "On 13 March 1811 the French sent a man to the broken bridge to demand the town. There was no garrison left to answer him. Correia Leal, who knew French, put on an officer's sash that was not his and went to talk: the governor was away, he said, and all was ready for defence. Meanwhile fifty militiamen marched up and down the quay, and soldiers' caps from the hospital were set on stakes along the walls.",
+    "pt": "A 13 de março de 1811 os franceses mandaram um parlamentário à ponte cortada, a exigir a cidade. Já não havia guarnição. Correia Leal, que sabia francês, pôs uma banda de oficial que não era sua e foi falar: o governador estava fora, disse, e tudo pronto para a defesa. Entretanto uns cinquenta milicianos passavam e repassavam no cais, e nos parapeitos puseram-se em estacas barretinas trazidas do hospital.",
+    "ru": "13 марта 1811 года французы послали к разрушенному мосту парламентёра: сдавайте город. Гарнизона в нём уже не было. Коррейя Леал, знавший французский, надел чужой офицерский шарф и вышел говорить: губернатор в отъезде, а к обороне всё готово. Тем временем полсотни ополченцев ходили взад и вперёд по набережной, а на парапетах торчали на кольях солдатские шапки из больницы."
+   },
+   "sure": "scholar",
+   "src": [
+    "seco"
+   ]
+  }
+ ],
+ "told": {
+  "en": "Whoever came to Coimbra from Lisbon saw this field first. It lay between two convents and the bridge. There was an inn with a bad name in 1642, and a newer one by 1674, for floods had ruined the old. From 1662 the king's hemp works stood here, with his arms over the gate. In 1784 a professor from Padua made fine white dishes in a pottery here. On a March day in 1801 students came to laugh at the militia, and it ended with bayonets. Ten years later the French stood here for a day before a town with no garrison, and did not know it. From 1835 the oxen came, on the twenty-third of each month. The town called it simply the Fair of the 23rd. Later the fair stood nearer the river, under big trees. After 1888 the woollen mill filled one side of the field, and in 1925 a bullring took another. In the end the roads took the rest.",
+  "pt": "Quem vinha de Lisboa via primeiro este campo. Ficava entre dois conventos e a ponte. Em 1642 havia uma estalagem com mau nome, e em 1674 já outra mais nova, porque as cheias tinham arruinado a antiga. Desde 1662 havia a feitoria do cânhamo, com as armas do rei sobre o portal. Em 1784 um professor de Pádua fazia aqui louça branca e fina. Num dia de março de 1801 os estudantes vieram rir-se da milícia, e acabou à baioneta. Dez anos depois os franceses pararam aqui um dia, diante de uma cidade sem guarnição, e não o souberam. Desde 1835 vinham os bois, no dia 23 de cada mês. A cidade chamava-lhe só a Feira dos 23. Mais tarde a feira passou para mais perto do rio, debaixo de grandes árvores. Depois de 1888 a fábrica de lanifícios encheu um lado do campo, e em 1925 uma praça de touros ocupou outro. Por fim as estradas levaram o resto.",
+  "ru": "Кто ехал из Лиссабона, первым видел этот луг. Он лежал между двумя монастырями и мостом. В 1642 году тут стоял постоялый двор с дурной славой, а к 1674 году уже другой, поновее: старый разрушили паводки. С 1662 года здесь стояла пеньковая мануфактура с королевским гербом над воротами. В 1784 году профессор из Падуи делал здесь тонкую белую посуду. В мартовский день 1801 года студенты пришли посмеяться над ополченцами, и дело кончилось штыками. Через десять лет французы простояли здесь день перед городом без гарнизона и не узнали об этом. С 1835 года двадцать третьего числа приводили волов. Город звал это просто Ярмаркой двадцать третьего. Позже ярмарка перешла ближе к реке, под большие деревья. После 1888 года одну сторону луга заняла суконная фабрика, в 1925-м другую арена для боя быков. Остальное в конце концов забрали дороги."
+ },
+ "looks": [
+  {
+   "from": 1866,
+   "sure": "press",
+   "src": [
+    "archivo"
+   ],
+   "text": "An open level common at the foot of the hill of the great convent: cattle and pigs, no market building mentioned."
+  },
+  {
+   "from": 1930,
+   "sure": "guess",
+   "src": [
+    "onosso"
+   ],
+   "text": "Photograph of the Fair of the 23rd on its later ground, where the University Stadium is: a wide beaten field under tall broad trees, a crowd of several hundred, oxen led by a rope, women in long dark skirts and shawls, men in hats with staffs."
+  },
+  {
+   "from": 1934,
+   "sure": "document",
+   "src": [
+    "planta"
+   ],
+   "text": "On the plan: the road from the bridge, planted with big trees, bends to a small widened crossing where four roads meet; a curved row of houses on the north side; the woollen mill in the old Franciscan church to the west; south of the crossing a tree nursery and the round bullring."
+  }
+ ],
+ "pictures": [
+  "alta/c1915-1955-cattle-fair-by-the-mondego-alta-416.jpg",
+  "gaps1/c1932-1938-groer-town-plan-santa-clara-side-gaps1-523.jpg",
+  "gaps1/c1927-1929-santa-clara-velha-dwelling-walls-pulled-down-b-gaps1-479.png"
+ ],
+ "open": [
+  "The limits of the old common. We put the point at the crossing in front of São Francisco, where the state's sheet of that convent and the blog of old Coimbra place the Rossio; the list had it 150 m nearer the river.",
+  "When the fair moved to the ground of the later University Stadium, and where it is held today.",
+  "A small square building with a round window stood before the mill until late in the twentieth century. Nelson Correia Borges puts it in the second half of the eighteenth and thinks that it sheltered a wayside cross; nothing proves it.",
+  "By how much the ground was raised in 1896-1905. Loureiro gives the years, but no height (Toponímia de Coimbra, II, pp. 409-411). He has the Rossio named already on 16 October 1517, when the king ordered it mended with what was left of the money for the bridge (p. 405), so it is older than the first year of this card.",
+  "The first inn is only named in the council books of 1642 and 1644, as Carneiro da Silva reports them; its exact place is unknown.",
+  "The hemp works (casa da feitoria do linho cânhamo, 1662) deserve a card of their own. The street Rua da Feitoria dos Linhos runs along the west side of Portugal dos Pequenitos (about 40.2019-40.2030, -8.4346 to -8.4350). In 1867 the arms and the year were still over the gate. Whether they are now, nobody we have read says; C. Gaspar (2013, p. 96) prints a photograph of old sheds and houses in that street and a wrong year, 1622, for the works. Somebody should look.",
+  "How the common came to the town: the inventory of 1867 (p. 40, note) sends one to the audit of 1622 in the book Posturas e Correições of the town archive.",
+  "In 1835 the council asked António Maria Osório to settle with it about public land at the edge of the Rossio, and in April 1841 it wished to inspect a wall he had raised there. How it ended is not said."
+ ],
+ "sources": [
+  {"id": "toponimia", "author": "José Pinto Loureiro", "title": "Toponímia de Coimbra, volumes I and II", "year": 1964, "page": "II, pp. 405-411", "read": "pages", "file": "newdocs/loureiro.md"},
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Coimbra no Século XIX, Arquivo Coimbrão XXIII (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1967,
+   "page": "pp. 24-26",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171540/https://acercadecoimbra.blogs.sapo.pt/coimbra-incidente-com-a-milicia-de-64844",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-incidente-com-a-milicia-de-64844.html"
+  },
+  {
+   "id": "carneiro",
+   "author": "A. Carneiro da Silva",
+   "title": "As Estalagens Coimbrãs e do seu termo, Munda (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 1988,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171358/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-149911",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-estalagens-coimbras-e-do-seu-149911.html"
+  },
+  {
+   "id": "pimenta",
+   "author": "(book on Belisário Pimenta, commissioner of police in 1910)",
+   "title": "Coimbra: a Implantação da República 2 (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20241031093539/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-implantacao-da-republica-2-77265",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-a-implantacao-da-republica-2-77265.html"
+  },
+  {
+   "id": "expo",
+   "author": "Ana Maria Leitão Bandeira (Arquivo da Universidade de Coimbra)",
+   "title": "Catálogo da Exposição, workshop Entrelaçando a História da Arquitetura com História Jurídica",
+   "page": "p. 8, deed of 17 March 1694",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/bandeira-catalogo-da-exposicao-workshop-entrelacando-a-historia-auc-expo.pdf"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "pp. 91 and 115, note 189",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "archivo",
+   "author": "Archivo Pittoresco, vol. IX, no. 50",
+   "title": "Coimbra (corrections on markets and fairs)",
+   "year": 1866,
+   "url": "https://hemerotecadigital.cm-lisboa.pt/OBRAS/ArquivoPitoresco/ArquivoPitoresco.htm",
+   "read": "pages",
+   "file": "library/found/pics-books/cache/arquivo-pitoresco-1866-n-11__ArquivoPitoresco1866N50.txt"
+  },
+  {
+   "id": "carvalho",
+   "author": "A. Carvalho, who grew up at Guarda Inglesa (comment of 2 July 2013)",
+   "title": "As pontes de madeira em Coimbra, blog Meio Século de Aprendizagens",
+   "year": 2013,
+   "url": "http://meioseculodeaprendizagens.blogspot.com/2009/08/as-pontes-de-madeira-em-coimbra.html",
+   "read": "pages",
+   "file": "library/web/meioseculodeaprendizagens-blogspot-com-2009-08-as-pontes-de-madeira-em-83e906/original.html"
+  },
+  {
+   "id": "onosso",
+   "author": "blog O Nosso Ser",
+   "title": "Coimbra de outros tempos (captions of old photographs)",
+   "year": 2012,
+   "url": "https://onossoser.blogspot.com/2012/06/coimbra-de-outros-tempos.html",
+   "read": "pages",
+   "file": "library/web/onossoser-blogspot-com-2012-06-coimbra-de-outros-tempos-html-69a47e/original.html"
+  },
+  {
+   "id": "planta",
+   "author": "Coloured town plan of 1932-1938, given to Étienne de Gröer; in the thesis of Ângela Dias Costa, 2018",
+   "title": "Planta de Coimbra, em concreto Santa Clara, figure 6",
+   "page": "figure 6",
+   "url": "https://repositorio-aberto.up.pt/bitstreams/da6a61ad-5313-493a-ad5e-7784bf399b7b/download",
+   "read": "whole",
+   "file": "library/costa-2018/1932-1938-2018-planta-de-coimbra-em-concreto-santa-clara-figure-6-costa-2018.pdf"
+  },
+  {
+   "id": "capela",
+   "author": "Rodrigues Costa, with Nelson Correia Borges, Regina Anacleto and Carlos Ferrão",
+   "title": "Coimbra: Presumível capela junto ao Convento de S. Francisco (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2020,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171958/https://acercadecoimbra.blogs.sapo.pt/coimbra-presumivel-capela-junto-ao-181989",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-presumivel-capela-junto-ao-181989.html"
+  },
+  {
+   "id": "ayres",
+   "author": "João Correia Ayres de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do Archivo da Camara Municipal de Coimbra",
+   "year": 1867,
+   "page": "p. 81, provision of 20 February 1788",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/inventario.txt"
+  },
+  {
+   "id": "cordoaria",
+   "author": "João Correia Ayres de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do Archivo da Camara Municipal de Coimbra (note on the royal hemp works)",
+   "year": 1867,
+   "page": "pp. 210-212, note",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/ayres-campos-1867-p211/ayres-campos-1867-p211.jpg"
+  },
+  {
+   "id": "feira",
+   "author": "João Correia Ayres de Campos",
+   "title": "Indices e summarios dos livros e documentos mais antigos e importantes do Archivo da Camara Municipal de Coimbra (letters of the council, 1835)",
+   "year": 1867,
+   "page": "p. 295",
+   "url": "https://archive.org/details/inventriodoarc00coimuoft",
+   "read": "pages",
+   "file": "library/ayres-campos-1867-p295/ayres-campos-1867-p295.jpg"
+  },
+  {
+   "id": "seco",
+   "author": "António Luiz de Sousa Henriques Secco",
+   "title": "Memorias do tempo passado e presente, vol. I",
+   "year": 1880,
+   "page": "pp. 7-10",
+   "url": "https://archive.org/details/memoriasdotempop01henr",
+   "read": "pages",
+   "file": "library/seco-1880/original.txt"
+  }
+ ]
+}

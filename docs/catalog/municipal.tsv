@@ -1,0 +1,409 @@
+﻿inventory	map_no	pdf_page	freguesia	place_and_object	type	codes	possible_ids	original
+180079	4	14	Almalaguês	Almalaguês Capela de São Pedro	B	B EVC 1		Almalaguês Capela de São Pedro B EVC 1 180079 4
+180025	15	14	Almalaguês	Cruzeiro	C	C EVC 1		Cruzeiro C EVC 1 180025 15
+180026	10	14	Almalaguês	Almalaguês Capela de Santo Cristo	C	C 3		Almalaguês Capela de Santo Cristo C 3 180026 10
+180027	12	14	Almalaguês	Almalaguês Capela de São Sebastião	B	B 0	capela-de-sao-sebastiao-olivais	Almalaguês Capela de São Sebastião B 0 180027 12
+180080	2	14	Almalaguês	Almalaguês Igreja Paroquial de S. Tiago	B	B 2	sao-tiago	Almalaguês Igreja Paroquial de S. Tiago B 2 180080 2
+180333	3	14	Almalaguês	Anaguéis Casa da Quinta do Vale do Forno	E	E 3	casa-do-vale-do-forno	Anaguéis Casa da Quinta do Vale do Forno E 3 180333 3
+180249	17	14	Almalaguês	Anaguéis Igreja Matriz de Anaguéis	B	B 0		Anaguéis Igreja Matriz de Anaguéis B 0 180249 17
+180246	13	14	Almalaguês	Bera Capela de Nossa Senhora da Conceição	B	B 2		Bera Capela de Nossa Senhora da Conceição B 2 180246 13
+180248	6	14	Almalaguês	Flor da Rosa Capela da Nossa Senhora da Saúde	B	B 0		Flor da Rosa Capela da Nossa Senhora da Saúde B 0 180248 6
+180247	1	14	Almalaguês	Monforte Capela de Nossa Senhora de Fátima	B	B 0		Monforte Capela de Nossa Senhora de Fátima B 0 180247 1
+180245	9	14	Almalaguês	Monte de Bera Capela de São Frutuoso	B	B 2		Monte de Bera Capela de São Frutuoso B 2 180245 9
+180250	14	14	Almalaguês	Quinta do Colaço Capela de Santo António	B	B 0	quinta-do-colaco	Quinta do Colaço Capela de Santo António B 0 180250 14
+180358	7	14	Almalaguês	Rio de Galinhas Alminha do Senhor dos Aflitos	C	C 0		Rio de Galinhas Alminha do Senhor dos Aflitos C 0 180358 7
+180316	8	14	Almalaguês	Rio de Galinhas Capela de Santa Ana	B	B 0	santa-ana	Rio de Galinhas Capela de Santa Ana B 0 180316 8
+180078	5	14	Almalaguês	Senhora da Alegria Capela de Nossa Senhora da Alegria	B	B EVC 1		Senhora da Alegria Capela de Nossa Senhora da Alegria B EVC 1 180078 5
+180218	23	17	Almedina	Almedina Antigo Colégio de São Bento	B	B IIP 1	colegio-de-sao-bento | sao-bento	Almedina Antigo Colégio de São Bento B IIP 1 180218 23
+180048		17	Almedina	Igreja de São Bento	B	B 1	igreja-de-sao-bento | sao-bento | sao-bento-church	Igreja de São Bento B 1 180048
+180425	41	17	Almedina	Almedina Biblioteca Geral e Arquivo da Universidade de Coimbra	B	B 1	arquivo-da-universidade | biblioteca-geral	Almedina Biblioteca Geral e Arquivo da Universidade de Coimbra B 1 180425 41
+180429	30	17	Almedina	Almedina Capela de Santo Antoninho ou Santo António dos Porcos	B	B 0	santo-antoninho-dos-porcos	Almedina Capela de Santo Antoninho ou Santo António dos Porcos B 0 180429 30
+180042	19	17	Almedina	Almedina Casa da Nau	E	E IIP 1	casa-da-nau	Almedina Casa da Nau E IIP 1 180042 19
+180325	42	17	Almedina	Almedina Casa dos Alpoins	B	B 1	casa-dos-alpoins	Almedina Casa dos Alpoins B 1 180325 42
+180326	21	17	Almedina	Almedina Casa dos Melos	E	E 1	casa-dos-melos | melos	Almedina Casa dos Melos E 1 180326 21
+180215	44	17	Almedina	Almedina Casa dos Sás	E	E 1	casa-dos-sas	Almedina Casa dos Sás E 1 180215 44
+180438	39	17	Almedina	Almedina Colégio da Rainha Santa Isabel	B	B 3		Almedina Colégio da Rainha Santa Isabel B 3 180438 39
+180439	34	17	Almedina	Almedina Colégio São Teotónio	B	B 3		Almedina Colégio São Teotónio B 3 180439 34
+180336	46	17	Almedina	Almedina Coreto do Parque Dr. Manuel Braga	H	H 3	insua-dos-bentos | parque-manuel-braga	Almedina Coreto do Parque Dr. Manuel Braga H 3 180336 46
+180204	31	17	Almedina	Almedina Cruzeiro do Santo Cristo do Arnado	C	C 1	capela-do-arnado	Almedina Cruzeiro do Santo Cristo do Arnado C 1 180204 31
+180401	25	17	Almedina	Almedina Edificio do Governo Civil/Antigo Colégio de Santo António da Estrela	B	B 1	colegio-de-santo-antonio-da-estrela | colegio-dos-loios | estrela	Almedina Edificio do Governo Civil/Antigo Colégio de Santo António da Estrela B 1 180401 25
+180424	35	17	Almedina	Almedina Faculdade de Letras da Universidade de Coimbra / Colégio de São Paulo Apóstolo	B	B 1	colegio-de-sao-paulo-apostolo | faculdade-de-letras | letters	Almedina Faculdade de Letras da Universidade de Coimbra / Colégio de São Paulo Apóstolo B 1 180424 35
+180005	36	17	Almedina	Almedina Igreja da Sé Velha	B	B MN 1	se-velha	Almedina Igreja da Sé Velha B MN 1 180005 36
+180047	22	17	Almedina	Almedina Igreja do Antigo Colégio de Santo António da Estrela	B	B IIP 1	colegio-de-santo-antonio-da-estrela | estrela	Almedina Igreja do Antigo Colégio de Santo António da Estrela B IIP 1 180047 22
+180217	20	17	Almedina	Almedina Igreja e Colégio da Santissima Trindade	B	B 1	colegio-da-trindade	Almedina Igreja e Colégio da Santissima Trindade B 1 180217 20
+180203	37	17	Almedina	Almedina Igreja e Colégio de Santo António da Pedreira	B	B 1	colegio-de-santo-antonio-da-pedreira | pedreira	Almedina Igreja e Colégio de Santo António da Pedreira B 1 180203 37
+180220	24	17	Almedina	Almedina Igreja e Colégio de São José dos Marianos	B	B 1	colegio-de-sao-jose-dos-marianos | marianos	Almedina Igreja e Colégio de São José dos Marianos B 1 180220 24
+180426	27	17	Almedina	Almedina Jardim-Escola João de Deus	H	H 1	jardim-escola-joao-de-deus	Almedina Jardim-Escola João de Deus H 1 180426 27
+180050	40	17	Almedina	Almedina Jardim Botânico da Universidade de Coimbra e respectiva cerca	G	G IIP 1	botanic-garden | jardim-botanico	Almedina Jardim Botânico da Universidade de Coimbra e respectiva cerca G IIP 1 180050 40
+180011	28	17	Almedina	Almedina Misericórdia de Coimbra/Colégio Novo, Igreja e claustro	B	B MN 1	colegio-novo	Almedina Misericórdia de Coimbra/Colégio Novo, Igreja e claustro B MN 1 180011 28
+180037	43	17	Almedina	Almedina Paço de Sub-Ripas	D	D MN 1	paco-de-sub-ripas | sub-ripas	Almedina Paço de Sub-Ripas D MN 1 180037 43
+180034	33	17	Almedina	Almedina Paços da Universidade de Coimbra	B	B MN 1	paco-das-escolas	Almedina Paços da Universidade de Coimbra B MN 1 180034 33
+180323	18	17	Almedina	Almedina Palácio dos Grilos/Colégio Santa Rita	B	B 1	palacio-dos-grilos | santa-rita	Almedina Palácio dos Grilos/Colégio Santa Rita B 1 180323 18
+180219	29	17	Almedina	Almedina Seminário Maior	B	B 1	seminario-maior	Almedina Seminário Maior B 1 180219 29
+180038	26	17	Almedina	Almedina Torre de Anto	E	E MN 1	anto | torre-de-anto	Almedina Torre de Anto E MN 1 180038 26
+180305	47	20	Ameal	Ameal Capela da Senhora da Alegria	B	B 0		Ameal Capela da Senhora da Alegria B 0 180305 47
+180057	52	20	Ameal	Ameal Capela Santo António	B	B 3		Ameal Capela Santo António B 3 180057 52
+180030	53	20	Ameal	Palácio dos Condes do Ameal	D	D 3	palacio-dos-condes-do-ameal	Palácio dos Condes do Ameal D 3 180030 53
+180059	48	20	Ameal	Ameal Cruzeiro da Igreja Matriz de São Justo e Santo Sacramento	C	C 2		Ameal Cruzeiro da Igreja Matriz de São Justo e Santo Sacramento C 2 180059 48
+180058	51	20	Ameal	Igreja Matriz de São Justo e Santo Sacramento	B	B 2		Igreja Matriz de São Justo e Santo Sacramento B 2 180058 51
+180232	49	20	Ameal	Vila Pouca do Campo Capela do Mártir de São Sebastião	B	B 3		Vila Pouca do Campo Capela do Mártir de São Sebastião B 3 180232 49
+180029	50	20	Ameal	Vila Pouca do Campo Palacete da Quinta de Vila Pouca do Campo	D	D 3	quinta-de-vila-pouca-do-campo	Vila Pouca do Campo Palacete da Quinta de Vila Pouca do Campo D 3 180029 50
+180359	54	23	Antanhol	Albergaria Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Albergaria Capela de Santo António B 0 180359 54
+180063	55	23	Antanhol	Albergaria Capela de São Miguel	B	B 0	capela-de-sao-miguel | sao-miguel	Albergaria Capela de São Miguel B 0 180063 55
+180061	62	23	Antanhol	Antanhol Cruzeiro	C	C 0		Antanhol Cruzeiro C 0 180061 62
+180060	59	23	Antanhol	Antanhol Igreja Matriz de Nossa Senhora da Alegria	B	B 2		Antanhol Igreja Matriz de Nossa Senhora da Alegria B 2 180060 59
+180235	56	23	Antanhol	Cegonheira Capela de São Domingos	B	B 0	sao-domingos	Cegonheira Capela de São Domingos B 0 180235 56
+180234	61	23	Antanhol	Valongo Capela de Nossa Senhora da Conceição	B	B 0		Valongo Capela de Nossa Senhora da Conceição B 0 180234 61
+180236	58	23	Antanhol	Valongo Cruzeiro da Capela de Nossa Senhora da Conceição	C	C 0		Valongo Cruzeiro da Capela de Nossa Senhora da Conceição C 0 180236 58
+180178	67	26	Antuzede	Antuzede Capela de Nossa Senhora da Piedade	B	B 2		Antuzede Capela de Nossa Senhora da Piedade B 2 180178 67
+180065	75	26	Antuzede	Antuzede Igreja Matriz de Santo Agostinho	B	B 2		Antuzede Igreja Matriz de Santo Agostinho B 2 180065 75
+180435	63	26	Antuzede	Campos do Bolão Marco do Bolão	H	H 3		Campos do Bolão Marco do Bolão H 3 180435 63
+180283	66	26	Antuzede	Cidreira Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Cidreira Capela de Santo António B 0 180283 66
+180066	77	26	Antuzede	Geria Capela de Santo Adriano	B	B 2		Geria Capela de Santo Adriano B 2 180066 77
+180069	65	26	Antuzede	Geria Quinta das Janelas	E	E 0	quinta-das-janelas	Geria Quinta das Janelas E 0 180069 65
+180282	71	26	Antuzede	Póvoa do Pinheiro Capela de São Gonçalo	B	B 0		Póvoa do Pinheiro Capela de São Gonçalo B 0 180282 71
+180361	69	26	Antuzede	São Facundo Alminha	C	C 0		São Facundo Alminha C 0 180361 69
+180086	72	26	Antuzede	São Facundo Capela do Senhor do Outeiro	B	B 0		São Facundo Capela do Senhor do Outeiro B 0 180086 72
+180085	76	26	Antuzede	São Facundo Casa antiga	D	D 3		São Facundo Casa antiga D 3 180085 76
+180071	68	26	Antuzede	São Facundo Cruzeiro	C	C 0		São Facundo Cruzeiro C 0 180071 68
+180322	73	26	Antuzede	São Facundo Cruzeiro	C	C 0		São Facundo Cruzeiro C 0 180322 73
+180402	78	26	Antuzede	São Facundo Cruzeiro da Igreja Matriz Mártir São Sebastião	C	C 2		São Facundo Cruzeiro da Igreja Matriz Mártir São Sebastião C 2 180402 78
+180070	74	26	Antuzede	Igreja Matriz Mártir São Sebastião	B	B 2		Igreja Matriz Mártir São Sebastião B 2 180070 74
+180360	70	26	Antuzede	São Facundo Quinta de São Facundo	D	D 3	quinta-de-sao-facundo	São Facundo Quinta de São Facundo D 3 180360 70
+180067	79	26	Antuzede	São Facundo Quinta do Meio (Casa do Regalo)	D	D 3	quinta-do-regalo	São Facundo Quinta do Meio (Casa do Regalo) D 3 180067 79
+180097	84	29	Arzila	Arzila Igreja Matriz de Nossa Senhora da Conceição	B	B 2		Arzila Igreja Matriz de Nossa Senhora da Conceição B 2 180097 84
+180368	83	29	Arzila	Outeiro Igreja dos Mouros	B	B 2		Outeiro Igreja dos Mouros B 2 180368 83
+180095	97	32	Assafarge	Abrunheira Capela de Nossa Senhora da Ajuda	B	B 0		Abrunheira Capela de Nossa Senhora da Ajuda B 0 180095 97
+180096	98	32	Assafarge	Abrunheira Cruzeiro do Santo Cristo	C	C 0		Abrunheira Cruzeiro do Santo Cristo C 0 180096 98
+180309	87	32	Assafarge	Assafarge Capela de Santo Cristo	C	C 0		Assafarge Capela de Santo Cristo C 0 180309 87
+180310	88	32	Assafarge	Assafarge Cruzeiro	C	C 0		Assafarge Cruzeiro C 0 180310 88
+180090	93	32	Assafarge	Assafarge Cruzeiro	C	C 0		Assafarge Cruzeiro C 0 180090 93
+180089	92	32	Assafarge	Assafarge Igreja Matriz de Nossa Senhora da Conceição	B	B 2		Assafarge Igreja Matriz de Nossa Senhora da Conceição B 2 180089 92
+180091	94	32	Assafarge	Carvalhais de Baixo Capela de Santo Amaro	B	B 3		Carvalhais de Baixo Capela de Santo Amaro B 3 180091 94
+180237	86	32	Assafarge	Carvalhais de Cima Capela de São Simão	B	B 3		Carvalhais de Cima Capela de São Simão B 3 180237 86
+180370	99	32	Assafarge	Palheira Alminha do Pinhal Borges	C	C 3		Palheira Alminha do Pinhal Borges C 3 180370 99
+180088	91	32	Assafarge	Palheira Capela de São Silvestre	B	B 3		Palheira Capela de São Silvestre B 3 180088 91
+180087	90	32	Assafarge	Palheira Capela Nossa Senhora da Piedade	B	B 0		Palheira Capela Nossa Senhora da Piedade B 0 180087 90
+180371	85	32	Assafarge	Vale de Cântaro Capela de Nossa Senhora da Paz	B	B 0		Vale de Cântaro Capela de Nossa Senhora da Paz B 0 180371 85
+180367	114	35	Botão	Botão Capela de São Sebastião	B	B 0	capela-de-sao-sebastiao-olivais	Botão Capela de São Sebastião B 0 180367 114
+180099	106	35	Botão	Botão Cruzeiro de Santo Cristo	C	C 0		Botão Cruzeiro de Santo Cristo C 0 180099 106
+180100	107	35	Botão	Botão Fontanário do Botão	F	F 0		Botão Fontanário do Botão F 0 180100 107
+180098	105	35	Botão	Botão Igreja Matriz de São Mateus	B	B 2		Botão Igreja Matriz de São Mateus B 2 180098 105
+180102	100	35	Botão	Botão Paço Abacial do Botão	D	D 3	paco-de-botao	Botão Paço Abacial do Botão D 3 180102 100
+180268	113	35	Botão	Larçã Capela de São Sebastião	B	B 0	capela-de-sao-sebastiao-olivais	Larçã Capela de São Sebastião B 0 180268 113
+180366	111	35	Botão	Larçã Capela do Senhor dos Aflitos	B	B 0	quinta-da-lamarosa	Larçã Capela do Senhor dos Aflitos B 0 180366 111
+180285	116	35	Botão	Mata de São Pedro Capela de São Pedro	B	B 0		Mata de São Pedro Capela de São Pedro B 0 180285 116
+180267	115	35	Botão	Outeiro do Botão Capela de São Miguel	B	B 0	capela-de-sao-miguel | sao-miguel	Outeiro do Botão Capela de São Miguel B 0 180267 115
+180365	109	35	Botão	Outeiro do Botão Cruzeiro	C	C 0		Outeiro do Botão Cruzeiro C 0 180365 109
+180403	101	35	Botão	Paço Capela da Nossa Senhora da Conceição	B	B 3		Paço Capela da Nossa Senhora da Conceição B 3 180403 101
+180364	103	35	Botão	Paço Capela da Senhora da Vida	B	B 0		Paço Capela da Senhora da Vida B 0 180364 103
+180269	112	35	Botão	Paço Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Paço Capela de Santo António B 0 180269 112
+180362	104	35	Botão	Paul Capela da Senhora da Lapa	B	B 0		Paul Capela da Senhora da Lapa B 0 180362 104
+180363	102	35	Botão	Paul Igreja de Santa Catarina	B	B 0		Paul Igreja de Santa Catarina B 0 180363 102
+180270	110	35	Botão	Póvoa do Loureiro Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Póvoa do Loureiro Capela de Santo António B 0 180270 110
+180440	123	38	Brasfemes	Brasfemes Alminha do Purgatório	C	C 0		Brasfemes Alminha do Purgatório C 0 180440 123
+180404	122	38	Brasfemes	Brasfemes Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Brasfemes Capela de Santo António B 0 180404 122
+180104	124	38	Brasfemes	Brasfemes Cruzeiro	C	C 0		Brasfemes Cruzeiro C 0 180104 124
+180103	121	38	Brasfemes	Brasfemes Igreja Matriz de São João Baptista	B	B 2		Brasfemes Igreja Matriz de São João Baptista B 2 180103 121
+180265	119	38	Brasfemes	Sinceira Capela de Nossa Senhora do Parto	B	B 3		Sinceira Capela de Nossa Senhora do Parto B 3 180265 119
+180369	118	38	Brasfemes	Vilarinho Chafariz de Santo António	F	F 0		Vilarinho Chafariz de Santo António F 0 180369 118
+180315	125	38	Brasfemes	Vilarinho de Baixo Capela Nossa Senhora da Piedade (Antiga)	B	B 3		Vilarinho de Baixo Capela Nossa Senhora da Piedade (Antiga) B 3 180315 125
+180264	117	38	Brasfemes	Vilarinho de Cima Capela de Nossa Senhora da Piedade (Nova)	B	B 0		Vilarinho de Cima Capela de Nossa Senhora da Piedade (Nova) B 0 180264 117
+180238	127	41	Castelo Viegas	Casal de São João Capela de São João	B	B 0		Casal de São João Capela de São João B 0 180238 127
+180107	133	41	Castelo Viegas	Castelo de Viegas Capela de São Pedro	B	B 3		Castelo de Viegas Capela de São Pedro B 3 180107 133
+180335	130	41	Castelo Viegas	Castelo de Viegas Cruzeiro	C	C 0		Castelo de Viegas Cruzeiro C 0 180335 130
+180106	132	41	Castelo Viegas	Castelo de Viegas Cruzeiro de Santo Cristo	C	C 0		Castelo de Viegas Cruzeiro de Santo Cristo C 0 180106 132
+180083	128	41	Castelo Viegas	Castelo de Viegas Igreja Matriz de Santo Estêvão	B	B IIP 1		Castelo de Viegas Igreja Matriz de Santo Estêvão B IIP 1 180083 128
+180109	135	41	Castelo Viegas	Conraria Capela de Nossa Senhora da Natividade	D	D 0		Conraria Capela de Nossa Senhora da Natividade D 0 180109 135
+180105	131	41	Castelo Viegas	Quinta da Conraria	D	D 0	quinta-da-conraria	Quinta da Conraria D 0 180105 131
+180108	134	41	Castelo Viegas	Pereiros Capela de Santa Luzia	B	B 3		Pereiros Capela de Santa Luzia B 3 180108 134
+180018	126	41	Castelo Viegas	Quinta de São Jorge Convento de São Jorge de Milreus	B	B IIP 1	mosteiro-de-sao-jorge-de-milreus	Quinta de São Jorge Convento de São Jorge de Milreus B IIP 1 180018 126
+180252	145	44	Ceira	Boiça Capela de São Simão	B	B 0		Boiça Capela de São Simão B 0 180252 145
+180255	146	44	Ceira	Cabouco Capela da Nossa Senhora da Saúde	B	B 0		Cabouco Capela da Nossa Senhora da Saúde B 0 180255 146
+180373	143	44	Ceira	Cabouco Capela de Santa Luzia	B	B 3		Cabouco Capela de Santa Luzia B 3 180373 143
+180356	136	44	Ceira	Carvalho Capela de Nossa Senhora das Preces	B	B 2		Carvalho Capela de Nossa Senhora das Preces B 2 180356 136
+180112	139	44	Ceira	Ceira Capela do Santo Cristo	C	C 0		Ceira Capela do Santo Cristo C 0 180112 139
+180111	138	44	Ceira	Ceira Igreja Matriz de Nossa Senhora da Assunção	B	B 3		Ceira Igreja Matriz de Nossa Senhora da Assunção B 3 180111 138
+180254	141	44	Ceira	Lagoas Capela de Nossa Senhora de Lurdes	B	B 0		Lagoas Capela de Nossa Senhora de Lurdes B 0 180254 141
+180406	149	44	Ceira	São Frutuoso Alminha e Nascente	C	C 0		São Frutuoso Alminha e Nascente C 0 180406 149
+180256	144	44	Ceira	São Frutuoso Capela de Nossa Senhora dos Milagres ou de São Frutuoso	B	B 0		São Frutuoso Capela de Nossa Senhora dos Milagres ou de São Frutuoso B 0 180256 144
+180372	142	44	Ceira	São Frutuoso Igreja de São Frutuoso	B	B 0		São Frutuoso Igreja de São Frutuoso B 0 180372 142
+180251	147	44	Ceira	Sobral de Ceira Capela de Nossa Senhora da Conceição	B	B 3		Sobral de Ceira Capela de Nossa Senhora da Conceição B 3 180251 147
+180464	446	44	Ceira	Tapada Capela de São Gonçalo	B	B 0		Tapada Capela de São Gonçalo B 0 180464 446
+180405	148	44	Ceira	Vendas de Ceira Capela Nossa Senhora da Graça	B	B 0		Vendas de Ceira Capela Nossa Senhora da Graça B 0 180405 148
+180244	150	47	Cernache	Casa Telhada Capela de São Martinho	B	B 0	capela-de-sao-martinho-perdida | sao-martinho-do-bispo	Casa Telhada Capela de São Martinho B 0 180244 150
+180307	161	47	Cernache	Casconha Capela de São Tomé	B	B 0		Casconha Capela de São Tomé B 0 180307 161
+180306	163	47	Cernache	Cernache Capela de São Lourenço	B	B 0		Cernache Capela de São Lourenço B 0 180306 163
+180020	158	47	Cernache	Cernache Igreja de Nossa Senhora da Assunção	B	B EVC 1	se-velha	Cernache Igreja de Nossa Senhora da Assunção B EVC 1 180020 158
+180289	159	47	Cernache	Cernache Quinta dos Padres	D	D 0	quinta-dos-condes-da-esperanca	Cernache Quinta dos Padres D 0 180289 159
+180308	160	47	Cernache	Feteira Capela de Nossa Senhora da Conceição	B	B 0		Feteira Capela de Nossa Senhora da Conceição B 0 180308 160
+180114	155	47	Cernache	Loureiro Capela de Nossa Senhora das Neves	B	B 3		Loureiro Capela de Nossa Senhora das Neves B 3 180114 155
+180240	153	47	Cernache	Orelhudo Capela de São Vicente	B	B 0		Orelhudo Capela de São Vicente B 0 180240 153
+180442	162	47	Cernache	Picoto Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Picoto Capela de Santo António B 0 180442 162
+180242	152	47	Cernache	Pousada Capela de São Pedro	B	B 0		Pousada Capela de São Pedro B 0 180242 152
+180243	154	47	Cernache	Telhadela Capela de São Domingos	B	B 0	sao-domingos	Telhadela Capela de São Domingos B 0 180243 154
+180241	157	47	Cernache	Vila Nova Capela de São João	B	B 0		Vila Nova Capela de São João B 0 180241 157
+180239	151	47	Cernache	Vila Pouca Capela de Santa Luzia e Santo António	B	B 3		Vila Pouca Capela de Santa Luzia e Santo António B 3 180239 151
+180407	169	50	Eiras	Eiras Aro em pedra – Quinta do Paço	E	E 3	quinta-do-paco-de-eiras	Eiras Aro em pedra – Quinta do Paço E 3 180407 169
+180121	174	50	Eiras	Eiras Capela de Nossa Senhora do Loreto	B	B 2	capela-do-loreto | quinta-do-loreto	Eiras Capela de Nossa Senhora do Loreto B 2 180121 174
+180119	172	50	Eiras	Eiras Capela de Santo Cristo	B	B 3		Eiras Capela de Santo Cristo B 3 180119 172
+180055	165	50	Eiras	Eiras Capela do Espirito Santo	B	B IIM 1	ermida-do-espirito-santo | espirito-santo	Eiras Capela do Espirito Santo B IIM 1 180055 165
+180182	167	50	Eiras	Eiras Casa antiga	E	E 3		Eiras Casa antiga E 3 180182 167
+180120	173	50	Eiras	Eiras Casa antiga	E	E 3		Eiras Casa antiga E 3 180120 173
+180124	176	50	Eiras	Eiras Casa antiga – Quinta do Carmo	E	E 0	quinta-do-carmo-de-eiras	Eiras Casa antiga – Quinta do Carmo E 0 180124 176
+180123	175	50	Eiras	Eiras Casas antigas no Arco Pintado	E	E 3		Eiras Casas antigas no Arco Pintado E 3 180123 175
+180118	177	50	Eiras	Eiras Chafariz de São João	F	F 3	chafariz-de-sao-joao	Eiras Chafariz de São João F 3 180118 177
+180375	164	50	Eiras	Eiras Cruzeiro	C	C 0		Eiras Cruzeiro C 0 180375 164
+180117	170	50	Eiras	Eiras Igreja Matriz de São Tiago	B	B 2	sao-tiago	Eiras Igreja Matriz de São Tiago B 2 180117 170
+180125	171	50	Eiras	Loreto Ponte	H	H 3		Loreto Ponte H 3 180125 171
+180430	166	50	Eiras	Loreto Quinta dos Jesuítas	D	D 0	quinta-dos-jesuitas-do-loreto	Loreto Quinta dos Jesuítas D 0 180430 166
+180288	181	53	Lamarosa	Andorinha Capela de São Sebastião	B	B 3	capela-de-sao-sebastiao-olivais	Andorinha Capela de São Sebastião B 3 180288 181
+180409	183	53	Lamarosa	Andorinha Fonte	F	F 0		Andorinha Fonte F 0 180409 183
+180312	192	53	Lamarosa	Ardezubre Cruzeiro	C	C 0		Ardezubre Cruzeiro C 0 180312 192
+180180	187	53	Lamarosa	Casa da Lamarosa Capela do Nosso Senhor dos Aflitos	B	B 0		Casa da Lamarosa Capela do Nosso Senhor dos Aflitos B 0 180180 187
+180129	180	53	Lamarosa	Quinta da Lamarosa	D	D 0	quinta-da-lamarosa	Quinta da Lamarosa D 0 180129 180
+180410	184	53	Lamarosa	Casais de Figueira Forno	H	H 0		Casais de Figueira Forno H 0 180410 184
+180311	193	53	Lamarosa	Casais de Vera Cruz Alminha	C	C 0		Casais de Vera Cruz Alminha C 0 180311 193
+180287	190	53	Lamarosa	Casais de Vera Cruz Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Casais de Vera Cruz Capela de Santo António B 0 180287 190
+180130	179	53	Lamarosa	Casais de Vera Cruz Cruzeiro	C	C 0		Casais de Vera Cruz Cruzeiro C 0 180130 179
+180127	189	53	Lamarosa	Ermida Casal Figueira Capela de Nossa Senhora do Bom Despacho	B	B 0		Ermida Casal Figueira Capela de Nossa Senhora do Bom Despacho B 0 180127 189
+180357	188	53	Lamarosa	Lamarosa Capela da Senhora do Carmo	B	B 3		Lamarosa Capela da Senhora do Carmo B 3 180357 188
+180408	182	53	Lamarosa	Lamarosa Fontanário da Lamarosa	F	F 0		Lamarosa Fontanário da Lamarosa F 0 180408 182
+180128	185	53	Lamarosa	Lamarosa Igreja Matriz de Santo Varão	B	B 2		Lamarosa Igreja Matriz de Santo Varão B 2 180128 185
+180286	191	53	Lamarosa	Vila Verde Capela de São João Baptista	B	B 0		Vila Verde Capela de São João Baptista B 0 180286 191
+180134	194	56	Ribeira de Frades	Largo da Ribeira Pelourinho de Santo Cristo	C	C 0		Largo da Ribeira Pelourinho de Santo Cristo C 0 180134 194
+180303	197	56	Ribeira de Frades	Ribeira de Frades Capela Antiga de Santo Amaro	B	B 0		Ribeira de Frades Capela Antiga de Santo Amaro B 0 180303 197
+180135	198	56	Ribeira de Frades	Cruzeiro Ribeira de Frades Capela de Nossa Senhora da Nazaré	B	B 3		Cruzeiro Ribeira de Frades Capela de Nossa Senhora da Nazaré B 3 180135 198
+180376	200	56	Ribeira de Frades	Ribeira de Frades Capela de Santa Ana	B	B 0	santa-ana	Ribeira de Frades Capela de Santa Ana B 0 180376 200
+180133	195	56	Ribeira de Frades	Ribeira de Frades Igreja Matriz de São Miguel		2	sao-miguel	Ribeira de Frades Igreja Matriz de São Miguel 2 180133 195
+180355	217	59	Santa Clara	Almegue Capela da Quinta do Nogueira	B	B 0	quinta-do-nogueira	Almegue Capela da Quinta do Nogueira B 0 180355 217
+180185	212	59	Santa Clara	Banhos Secos Imóvel em Banhos Secos/Quinta da Bica	E	E 3	quinta-da-bica	Banhos Secos Imóvel em Banhos Secos/Quinta da Bica E 3 180185 212
+180320	219	59	Santa Clara	Bordalo Capela do Bordalo	B	B 0		Bordalo Capela do Bordalo B 0 180320 219
+180233	223	59	Santa Clara	Cruz dos Morouços Capela de Nossa Senhora da Graça	B	B 0		Cruz dos Morouços Capela de Nossa Senhora da Graça B 0 180233 223
+180294	208	59	Santa Clara	Cruzeiro	C	C 0		Cruzeiro C 0 180294 208
+180291	221	59	Santa Clara	Cruz dos Morouços Capela do Senhor dos Aflitos	B	B 0	quinta-da-lamarosa	Cruz dos Morouços Capela do Senhor dos Aflitos B 0 180291 221
+180292	206	59	Santa Clara	Lages Capela das Lages	B	B 0		Lages Capela das Lages B 0 180292 206
+180021	203	59	Santa Clara	Lages Quinta das Canas (Lapa dos Esteios)	D	D EVC 1	quinta-das-canas	Lages Quinta das Canas (Lapa dos Esteios) D EVC 1 180021 203
+180019	205	59	Santa Clara	Santa Clara Aqueduto de Santa Clara	H	H IIP 1	aqueduto-de-santa-clara	Santa Clara Aqueduto de Santa Clara H IIP 1 180019 205
+180377	202	59	Santa Clara	Santa Clara Capela da Quinta do Correio-Mor	D	D 3	quinta-do-correio-mor	Santa Clara Capela da Quinta do Correio-Mor D 3 180377 202
+180186	213	59	Santa Clara	Santa Clara Capela de Nossa Senhora da Conceição e Capela de Santa Catarina	B	B 1	conceicao-e-santa-catarina | quinta-do-paco-de-eiras	Santa Clara Capela de Nossa Senhora da Conceição e Capela de Santa Catarina B 1 180186 213
+180181	209	59	Santa Clara	Santa Clara Capela de Nossa Senhora da Esperança	B	B 1	capela-da-esperanca	Santa Clara Capela de Nossa Senhora da Esperança B 1 180181 209
+180293	204	59	Santa Clara	Cruzeiro	C	C 1		Cruzeiro C 1 180293 204
+180184	211	59	Santa Clara	Santa Clara Capelas dos Passos da Calçada de Santa Isabel	C	C 1	passos-de-santa-isabel	Santa Clara Capelas dos Passos da Calçada de Santa Isabel C 1 180184 211
+180076	214	59	Santa Clara	Santa Clara Casa do Forno	E	E 3	casa-do-forno | casa-do-forno-santa-clara	Santa Clara Casa do Forno E 3 180076 214
+180183	210	59	Santa Clara	Santa Clara Convento de São Francisco	B	B 1	convento-de-sao-francisco | sao-francisco	Santa Clara Convento de São Francisco B 1 180183 210
+180013	222	59	Santa Clara	Santa Clara Mosteiro de Santa Clara-a-Nova	B	B MN 1	santa-clara-a-nova | santa-clara-nova	Santa Clara Mosteiro de Santa Clara-a-Nova B MN 1 180013 222
+180014	216	59	Santa Clara	Santa Clara Mosteiro de Santa Clara-a-Velha	B	B MN 1	santa-clara-a-velha | santa-clara-velha	Santa Clara Mosteiro de Santa Clara-a-Velha B MN 1 180014 216
+180349	220	59	Santa Clara	Santa Clara Portugal dos Pequenitos	H	H 1	portugal-dos-pequenitos	Santa Clara Portugal dos Pequenitos H 1 180349 220
+180077	215	59	Santa Clara	Santa Clara Quinta da Copeira	D	D EVC 1	quinta-da-copeira	Santa Clara Quinta da Copeira D EVC 1 180077 215
+180045	207	59	Santa Clara	Santa Clara Quinta das Lágrimas	D	D IIP 1	quinta-das-lagrimas	Santa Clara Quinta das Lágrimas D IIP 1 180045 207
+180435	63	64	Santa Cruz	Campos do Bolão Marco do Bolão	H	H 3		Campos do Bolão Marco do Bolão H 3 180435 63
+180122	243	64	Santa Cruz	Loreto Quinta do Loreto	E	E 3	quinta-do-loreto	Loreto Quinta do Loreto E 3 180122 243
+180463	445	64	Santa Cruz	Pedrulha Capela de São Simão	B	B 0		Pedrulha Capela de São Simão B 0 180463 445
+180230	238	64	Santa Cruz	Pedrulha Igreja Matriz de Nossa Senhora da Visitação	B	B 3		Pedrulha Igreja Matriz de Nossa Senhora da Visitação B 3 180230 238
+180411	240	64	Santa Cruz	Pedrulha Portal antigo com inscrição	E	E 0		Pedrulha Portal antigo com inscrição E 0 180411 240
+180231	245	64	Santa Cruz	Santa Cruz Antigo Colégio de São Boaventura	B	B 1	colegio-de-sao-boaventura-alta | colegio-de-sao-boaventura-sofia | sao-boaventura-sofia	Santa Cruz Antigo Colégio de São Boaventura B 1 180231 245
+180008	230	64	Santa Cruz	Santa Cruz Claustro da Manga do Mosteiro de Santa Cruz/Jardim da Manga	B	B MN 1	jardim-da-manga | mosteiro-de-santa-cruz	Santa Cruz Claustro da Manga do Mosteiro de Santa Cruz/Jardim da Manga B MN 1 180008 230
+180191	227	64	Santa Cruz	Santa Cruz Colégio/Igreja de São Pedro dos Religiosos Terceiros	B	B 1	igreja-de-sao-pedro | sao-pedro	Santa Cruz Colégio/Igreja de São Pedro dos Religiosos Terceiros B 1 180191 227
+180039	242	64	Santa Cruz	Santa Cruz Colégio/Igreja Nossa Senhora da Graça	B	B MN 1	colegio-da-graca	Santa Cruz Colégio/Igreja Nossa Senhora da Graça B MN 1 180039 242
+180434	246	64	Santa Cruz	Santa Cruz Colégio das Artes/Tribunal da Inquisição	B	B 1	artes | colegio-das-artes	Santa Cruz Colégio das Artes/Tribunal da Inquisição B 1 180434 246
+180192	228	64	Santa Cruz	Santa Cruz Colégio de São Bernardo/Colégio do Espirito Santo	B	B 1	colegio-de-sao-bernardo | espirito-santo	Santa Cruz Colégio de São Bernardo/Colégio do Espirito Santo B 1 180192 228
+180443	234	64	Santa Cruz	Santa Cruz Escola Secundária Jaime Cortesão	H	H 1	enfermaria-de-santa-cruz	Santa Cruz Escola Secundária Jaime Cortesão H 1 180443 234
+180188	224	64	Santa Cruz	Santa Cruz Fonte da Madelena	F	F 2		Santa Cruz Fonte da Madelena F 2 180188 224
+180189	225	64	Santa Cruz	Santa Cruz Fonte Nova/Fonte dos Judeus	F	F 1	fonte-nova	Santa Cruz Fonte Nova/Fonte dos Judeus F 1 180189 225
+180334	231	64	Santa Cruz	Santa Cruz Hospital dos Lázaros	B	B 2	colegio-dos-militares	Santa Cruz Hospital dos Lázaros B 2 180334 231
+180006	237	64	Santa Cruz	Santa Cruz Igreja/Mosteiro de Santa Cruz	B	B MN 1	mosteiro-de-santa-cruz	Santa Cruz Igreja/Mosteiro de Santa Cruz B MN 1 180006 237
+180379	236	64	Santa Cruz	Santa Cruz Igreja de Santa Justa (a antiga)	B	B 1	old-santa-justa | santa-justa | santa-justa-nova | santa-justa-velha	Santa Cruz Igreja de Santa Justa (a antiga) B 1 180379 236
+180016	244	64	Santa Cruz	Santa Cruz Igreja de São Domingos (Capela Mor)	B	B MN 1	igreja-de-sao-domingos | sao-domingos	Santa Cruz Igreja de São Domingos (Capela Mor) B MN 1 180016 244
+180074	226	64	Santa Cruz	Santa Cruz Igreja do Carmo e respectivo claustro	B	B EVC 1	carmo | colegio-do-carmo	Santa Cruz Igreja do Carmo e respectivo claustro B EVC 1 180074 226
+180187	235	64	Santa Cruz	Santa Cruz Igreja e Cruzeiro de Santa Justa	B	B 1	santa-justa | santa-justa-nova	Santa Cruz Igreja e Cruzeiro de Santa Justa B 1 180187 235
+180007	232	64	Santa Cruz	Santa Cruz Igreja São João de Santa Cruz/Café Santa Cruz	B	B MN 1	sao-joao-das-donas	Santa Cruz Igreja São João de Santa Cruz/Café Santa Cruz B MN 1 180007 232
+180352	239	64	Santa Cruz	Santa Cruz Mercado Municipal D. Pedro	V	V H 2	mercado-d-pedro-v	Santa Cruz Mercado Municipal D. Pedro V H 2 180352 239
+180324	229	64	Santa Cruz	Santa Cruz Palácio da Justiça / Antigo Colégio São Tomás	B	B 1	palacio-da-justica | sao-tomas	Santa Cruz Palácio da Justiça / Antigo Colégio São Tomás B 1 180324 229
+180041	241	64	Santa Cruz	Santa Cruz Rua da Sofia	A	A IIP 1	rua-da-sofia	Santa Cruz Rua da Sofia A IIP 1 180041 241
+180449	267	69	Santo António dos Olivais	Areeiro Capela de Nossa Senhora dos Remédios	B	B 3		Areeiro Capela de Nossa Senhora dos Remédios B 3 180449 267
+180441	137	69	Santo António dos Olivais	Areeiro Seminário e Capela dos Combonianos	B	B 0		Areeiro Seminário e Capela dos Combonianos B 0 180441 137
+180196	269	69	Santo António dos Olivais	Arregaça Fonte do Castanheiro	F	F 3	fonte-do-castanheiro	Arregaça Fonte do Castanheiro F 3 180196 269
+180445	250	69	Santo António dos Olivais	Arregaça Quinta da Saudade	E	E 3	quinta-da-saudade	Arregaça Quinta da Saudade E 3 180445 250
+180447	254	69	Santo António dos Olivais	Arregaça Quinta das Varandas	D	D 3	quinta-das-varandas | quinta-das-varandas-e-malavada	Arregaça Quinta das Varandas D 3 180447 254
+180448	276	69	Santo António dos Olivais	Arregaça Quinta do Lobo/Quinta do Castanheiro	E	E 3	quinta-do-castanheiro	Arregaça Quinta do Lobo/Quinta do Castanheiro E 3 180448 276
+180446	278	69	Santo António dos Olivais	Calhabé Quinta Vila Marini	D	D 3	vila-marini	Calhabé Quinta Vila Marini D 3 180446 278
+180259	256	69	Santo António dos Olivais	Casal do Lobo Capelinha dos Heróis do Ultramar (Santa Filomena)	B	B 0		Casal do Lobo Capelinha dos Heróis do Ultramar (Santa Filomena) B 0 180259 256
+180198	271	69	Santo António dos Olivais	Celas Capela Senhora dos Remédios	B	B 1		Celas Capela Senhora dos Remédios B 1 180198 271
+180199	272	69	Santo António dos Olivais	Celas Cruzeiro de Celas	C	C 1	cruzeiro-de-celas	Celas Cruzeiro de Celas C 1 180199 272
+180195	268	69	Santo António dos Olivais	Celas Fonte de Celas/Fonte de El-Rei	F	F 1	fonte-de-celas	Celas Fonte de Celas/Fonte de El-Rei F 1 180195 268
+180012	264	69	Santo António dos Olivais	Celas Mosteiro de Celas	B	B MN 1	celas | mosteiro-de-celas	Celas Mosteiro de Celas B MN 1 180012 264
+180331	263	69	Santo António dos Olivais	Celas Quinta das Sete Fontes	D	D EVC 1	quinta-das-sete-fontes	Celas Quinta das Sete Fontes D EVC 1 180331 263
+180381	266	69	Santo António dos Olivais	Celas Seminário/Instituto Missionário do Sagrado Coração	B	B 0		Celas Seminário/Instituto Missionário do Sagrado Coração B 0 180381 266
+180414	259	69	Santo António dos Olivais	Chão do Bispo Capela de Nossa Senhora de Guadalupe	B	B 0	capela-de-guadalupe	Chão do Bispo Capela de Nossa Senhora de Guadalupe B 0 180414 259
+180197	270	69	Santo António dos Olivais	Olivais Capela de São Sebastião	B	B 0	capela-de-sao-sebastiao-olivais	Olivais Capela de São Sebastião B 0 180197 270
+180421	257	69	Santo António dos Olivais	Olivais Capela de São Romão	B	B 0	capela-de-sao-romao	Olivais Capela de São Romão B 0 180421 257
+180229	260	69	Santo António dos Olivais	Olivais Capela de Santo António	B	B IIP 1	quinta-do-colaco | santo-antoninho-dos-porcos	Olivais Capela de Santo António B IIP 1 180229 260
+180043	248	69	Santo António dos Olivais	Igreja de Santo António dos Olivais	B	B IIP 1	santo-antonio-dos-olivais	Igreja de Santo António dos Olivais B IIP 1 180043 248
+180200	273	69	Santo António dos Olivais	Olivais Cruzeiro dos Olivais	C	C 1	cruzeiro-dos-olivais	Olivais Cruzeiro dos Olivais C 1 180200 273
+180193	249	69	Santo António dos Olivais	Olivais Fonte da Calçada do Gato	F	F 3	fonte-do-gato	Olivais Fonte da Calçada do Gato F 3 180193 249
+180391	277	69	Santo António dos Olivais	Picoto Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Picoto Capela de Santo António B 0 180391 277
+180433	275	69	Santo António dos Olivais	Pinhal de Marrocos Quinta da Boavista	D	D 3	quinta-da-boavista | quinta-de-marrocos	Pinhal de Marrocos Quinta da Boavista D 3 180433 275
+180374	261	69	Santo António dos Olivais	Portela do Mondego Capela de Santo António	B	B 0	quinta-da-portela | quinta-do-colaco | santo-antoninho-dos-porcos	Portela do Mondego Capela de Santo António B 0 180374 261
+180228	251	69	Santo António dos Olivais	Portela do Mondego Quinta da Portela	D	D 3	quinta-da-portela	Portela do Mondego Quinta da Portela D 3 180228 251
+180444	280	69	Santo António dos Olivais	Quinta da Romeira Capela da Quinta da Romeira	B	B 0	quinta-da-romeira	Quinta da Romeira Capela da Quinta da Romeira B 0 180444 280
+180072	247	69	Santo António dos Olivais	Quinta de Santa Comba Capela de Santa Comba	B	B EVC 1	ermida-de-santa-comba | quinta-de-santa-comba | quinta-de-vila-franca	Quinta de Santa Comba Capela de Santa Comba B EVC 1 180072 247
+180321	265	69	Santo António dos Olivais	Fonte de Santa Comba	F	F EVC 1	ermida-de-santa-comba	Fonte de Santa Comba F EVC 1 180321 265
+180450	274	69	Santo António dos Olivais	Quinta de São Jerónimo Capela de São Jerónimo	B	B 3	quinta-de-sao-jeronimo | sao-jeronimo	Quinta de São Jerónimo Capela de São Jerónimo B 3 180450 274
+180260	255	69	Santo António dos Olivais	Rocha Nova Igreja de Nossa Senhora da Rocha	B	B 0		Rocha Nova Igreja de Nossa Senhora da Rocha B 0 180260 255
+180194	252	69	Santo António dos Olivais	Rua do Brasil Fonte da Cheira	F	F 0	fonte-da-cheira	Rua do Brasil Fonte da Cheira F 0 180194 252
+180380	258	69	Santo António dos Olivais	São José Igreja Paroquial de São José	B	B 3		São José Igreja Paroquial de São José B 3 180380 258
+180318	279	69	Santo António dos Olivais	Tovim Capela de Nossa Senhora da Conceição	B	B 0		Tovim Capela de Nossa Senhora da Conceição B 0 180318 279
+180227	281	69	Santo António dos Olivais	Vale de Coselhas Quinta do Rangel	D	D 3	quinta-do-rangel	Vale de Coselhas Quinta do Rangel D 3 180227 281
+180225	294	72	São Bartolomeu	São Bartolomeu Antigo Hospital Real	B	B 1	hospital-real | praca-velha | royal-hospital | sao-bartolomeu	São Bartolomeu Antigo Hospital Real B 1 180225 294
+180226	289	72	São Bartolomeu	São Bartolomeu Antigo Paço do Conde (recolhimento)	H	H 2	paco-do-conde | sao-bartolomeu	São Bartolomeu Antigo Paço do Conde (recolhimento) H 2 180226 289
+180004	286	72	São Bartolomeu	São Bartolomeu Arco pequeno de Almedina	A	A MN 1	arco-da-barbaca | sao-bartolomeu	São Bartolomeu Arco pequeno de Almedina A MN 1 180004 286
+180003	285	72	São Bartolomeu	Cerca de Coimbra (Arcos de Almedina)	A	A MN 1	cerca-de-coimbra	Cerca de Coimbra (Arcos de Almedina) A MN 1 180003 285
+180416	291	72	São Bartolomeu	São Bartolomeu Banco de Portugal	H	H 2	banco-de-portugal | sao-bartolomeu	São Bartolomeu Banco de Portugal H 2 180416 291
+180190	293	72	São Bartolomeu	São Bartolomeu Capela de Nossa Senhora da Vitória	B	B 1	capela-do-corpo-de-deus | sao-bartolomeu	São Bartolomeu Capela de Nossa Senhora da Vitória B 1 180190 293
+180465	447	72	São Bartolomeu	São Bartolomeu Casa Medieval Rua Sargento-Mor n.º 4-6	E	E 1	casa-medieval | sao-bartolomeu	São Bartolomeu Casa Medieval Rua Sargento-Mor n.º 4-6 E 1 180465 447
+180417	292	72	São Bartolomeu	São Bartolomeu Edificio de Passageiros da Estação Ferroviária de Coimbra -	A	A H 2	sao-bartolomeu	São Bartolomeu Edificio de Passageiros da Estação Ferroviária de Coimbra - A H 2 180417 292
+180084	282	72	São Bartolomeu	São Bartolomeu Edificio do Chiado	H	H IIP 1	edificio-do-chiado | sao-bartolomeu	São Bartolomeu Edificio do Chiado H IIP 1 180084 282
+180415	290	72	São Bartolomeu	São Bartolomeu Hotel Astória	H	H 2	hotel-astoria | sao-bartolomeu	São Bartolomeu Hotel Astória H 2 180415 290
+180022	284	72	São Bartolomeu	São Bartolomeu Igreja de São Bartolomeu	B	B EVC 1	igreja-de-sao-bartolomeu | sao-bartolomeu	São Bartolomeu Igreja de São Bartolomeu B EVC 1 180022 284
+180033	287	72	São Bartolomeu	São Bartolomeu Igreja de São Tiago	B	B MN 1	igreja-de-sao-tiago | sao-bartolomeu | sao-tiago	São Bartolomeu Igreja de São Tiago B MN 1 180033 287
+180201	288	72	São Bartolomeu	São Bartolomeu Praça do Comércio/Praça Velha	A	A 1	praca-do-comercio | praca-velha | sao-bartolomeu	São Bartolomeu Praça do Comércio/Praça Velha A 1 180201 288
+180023	283	72	São Bartolomeu	São Bartolomeu Prédio de casas de habitação n.º 2 do Largo do Romal	E	E EVC 1	sao-bartolomeu	São Bartolomeu Prédio de casas de habitação n.º 2 do Largo do Romal E EVC 1 180023 283
+180141	297	75	São João do Campo	Cioga do Campo Igreja da Imaculada Conceição	B	B 2		Cioga do Campo Igreja da Imaculada Conceição B 2 180141 297
+180142	299	75	São João do Campo	Cruzeiro	C	C 2		Cruzeiro C 2 180142 299
+180140	296	75	São João do Campo	São João do Campo Cruzeiro	C	C 0		São João do Campo Cruzeiro C 0 180140 296
+180139	295	75	São João do Campo	São João do Campo Igreja Matriz de São João Baptista	B	B 3		São João do Campo Igreja Matriz de São João Baptista B 3 180139 295
+180131	301	80	São Martinho de Árvore	Sandelgas Convento de Nossa Senhora dos Campos	B	B 2	mosteiro-de-sandelgas	Sandelgas Convento de Nossa Senhora dos Campos B 2 180131 301
+180418	305	80	São Martinho de Árvore	Alminha	C	C 2		Alminha C 2 180418 305
+180132	302	80	São Martinho de Árvore	Sandelgas Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Sandelgas Capela de Santo António B 0 180132 302
+180144	303	80	São Martinho de Árvore	São Martinho de Árvore Capela de São Sebastião	B	B 0	capela-de-sao-sebastiao-olivais | sao-martinho-do-bispo	São Martinho de Árvore Capela de São Sebastião B 0 180144 303
+180145	300	80	São Martinho de Árvore	São Martinho de Árvore Casa da Familia Moura	E	E 3	sao-martinho-do-bispo	São Martinho de Árvore Casa da Familia Moura E 3 180145 300
+180329	304	80	São Martinho de Árvore	São Martinho de Árvore Casa de Buenos Aires	E	E 3	sao-martinho-do-bispo	São Martinho de Árvore Casa de Buenos Aires E 3 180329 304
+180143	306	80	São Martinho de Árvore	São Martinho de Árvore Igreja Matriz de São Martinho	B	B 2	sao-martinho-do-bispo	São Martinho de Árvore Igreja Matriz de São Martinho B 2 180143 306
+180382	319	83	São Martinho do Bispo	Bencanta Capela (Casa do Juiz)	B	B 0		Bencanta Capela (Casa do Juiz) B 0 180382 319
+180044	325	83	São Martinho do Bispo	Bencanta Casa do Bispo	D	D IIP 1	casa-do-bispo-bencanta | quinta-de-sao-martinho-do-bispo	Bencanta Casa do Bispo D IIP 1 180044 325
+180206	312	83	São Martinho do Bispo	Bencanta Cruzeiro	C	C 0		Bencanta Cruzeiro C 0 180206 312
+180207	308	83	São Martinho do Bispo	Casais Capela São Frutuoso (Antiga)	B	B 3		Casais Capela São Frutuoso (Antiga) B 3 180207 308
+180297	323	83	São Martinho do Bispo	Casais Igreja de São Frutuoso (Nova)	B	B 0		Casais Igreja de São Frutuoso (Nova) B 0 180297 323
+180208	307	83	São Martinho do Bispo	Casais Quinta do Seminário	D	D 2	quinta-do-seminario-maior | quinta-do-seminario-sao-martinho | seminary	Casais Quinta do Seminário D 2 180208 307
+180209	309	83	São Martinho do Bispo	Casas Novas Capela de Nossa Senhora das Necessidades	B	B 0		Casas Novas Capela de Nossa Senhora das Necessidades B 0 180209 309
+180296	324	83	São Martinho do Bispo	Espadaneira Cruzeiro	C	C 0		Espadaneira Cruzeiro C 0 180296 324
+180299	318	83	São Martinho do Bispo	Espirito Santo Touregas Capela de Nossa Senhora da Memória	B	B 3	espirito-santo	Espirito Santo Touregas Capela de Nossa Senhora da Memória B 3 180299 318
+180298	322	83	São Martinho do Bispo	Fala Capela de Nossa Senhora dos Remédios	B	B 0		Fala Capela de Nossa Senhora dos Remédios B 0 180298 322
+180210	328	83	São Martinho do Bispo	Montesão Capela de Nossa Senhora da Tocha	B	B 3		Montesão Capela de Nossa Senhora da Tocha B 3 180210 328
+180302	316	83	São Martinho do Bispo	Cruzeiro	C	C 3		Cruzeiro C 3 180302 316
+180295	327	83	São Martinho do Bispo	Parreiras Capela Nossa Senhora Conceição/Aldeia Graça de São Filipe	B	B 0		Parreiras Capela Nossa Senhora Conceição/Aldeia Graça de São Filipe B 0 180295 327
+180211	310	83	São Martinho do Bispo	Pé de Cão Capela de São João Baptista	B	B 0		Pé de Cão Capela de São João Baptista B 0 180211 310
+180212	326	83	São Martinho do Bispo	Pé de Cão Cruzeiro	C	C 0		Pé de Cão Cruzeiro C 0 180212 326
+180378	317	83	São Martinho do Bispo	Póvoa Capela de Nossa Senhora da Glória	B	B 0		Póvoa Capela de Nossa Senhora da Glória B 0 180378 317
+180301	321	83	São Martinho do Bispo	Póvoa de São Martinho Almas de Nossa Senhora do Carmo	C	C 0	sao-martinho-do-bispo	Póvoa de São Martinho Almas de Nossa Senhora do Carmo C 0 180301 321
+180205	313	83	São Martinho do Bispo	São Martinho do Bispo Igreja Matriz de São Martinho do Bispo	B	B 2	sao-martinho-do-bispo	São Martinho do Bispo Igreja Matriz de São Martinho do Bispo B 2 180205 313
+180300	320	83	São Martinho do Bispo	São Martinho do Bispo Cruzeiro	C	C 0	sao-martinho-do-bispo	São Martinho do Bispo Cruzeiro C 0 180300 320
+180262	333	86	São Paulo de Frades	Carapinheira da Serra Capela de Nossa Senhora das Necessidades	B	B 0		Carapinheira da Serra Capela de Nossa Senhora das Necessidades B 0 180262 333
+180384	338	86	São Paulo de Frades	Carapinheira da Serra Cruzeiro	C	C 0		Carapinheira da Serra Cruzeiro C 0 180384 338
+180319	329	86	São Paulo de Frades	Coselhas Igreja de Nossa Senhora de Fátima	B	B 0		Coselhas Igreja de Nossa Senhora de Fátima B 0 180319 329
+180263	332	86	São Paulo de Frades	Golpe Capela de Nossa Senhora da Assunção	B	B 0	capela-do-tesoureiro	Golpe Capela de Nossa Senhora da Assunção B 0 180263 332
+180279	334	86	São Paulo de Frades	Logo de Deus Capela de São Frutuoso	B	B 0		Logo de Deus Capela de São Frutuoso B 0 180279 334
+180422	339	86	São Paulo de Frades	Lordemão Capela da Nossa Senhora do Desterro	B	B 0		Lordemão Capela da Nossa Senhora do Desterro B 0 180422 339
+180420	336	86	São Paulo de Frades	Lordemão Cruzeiro	C	C 0		Lordemão Cruzeiro C 0 180420 336
+180383	331	86	São Paulo de Frades	Santa Apolónia Capela de Santa Apolónia	B	B 0		Santa Apolónia Capela de Santa Apolónia B 0 180383 331
+180082	340	86	São Paulo de Frades	São Paulo de Frades Igreja Paroquial de São Paulo de Frades	B	B IIP 1	mosteiro-de-sao-paulo-de-almaziva	São Paulo de Frades Igreja Paroquial de São Paulo de Frades B IIP 1 180082 340
+180147	335	86	São Paulo de Frades	Mosteiro de São Paulo de Frades	B	B	mosteiro-de-sao-paulo-de-almaziva	Mosteiro de São Paulo de Frades B 180147 335
+180419	330	86	São Paulo de Frades	Cruzeiro	C	C		Cruzeiro C 180419 330
+180150	351	89	São Silvestre	Castanheira Capela de Nossa Senhora da Ajuda (Nova)	B	B 0		Castanheira Capela de Nossa Senhora da Ajuda (Nova) B 0 180150 351
+180385	348	89	São Silvestre	Castanheira Capela Nossa Senhora da Ajuda (particular) Quinta das Valas	D	D 3		Castanheira Capela Nossa Senhora da Ajuda (particular) Quinta das Valas D 3 180385 348
+180151	341	89	São Silvestre	Castanheira Cruzeiro	C	C 0		Castanheira Cruzeiro C 0 180151 341
+180152	346	89	São Silvestre	Quimbres Capela do Bom Jesus	B	B 0		Quimbres Capela do Bom Jesus B 0 180152 346
+180153	342	89	São Silvestre	Quimbres Quinta de Quimbres	E	E 3		Quimbres Quinta de Quimbres E 3 180153 342
+180001	350	89	São Silvestre	São Marcos Capela dos Reis Magos	B	B MN 1		São Marcos Capela dos Reis Magos B MN 1 180001 350
+180036	344	89	São Silvestre	Cruzeiro de São Marcos	C	C MN 1		Cruzeiro de São Marcos C MN 1 180036 344
+180035	345	89	São Silvestre	Igreja de São Marcos	B	B MN 1		Igreja de São Marcos B MN 1 180035 345
+180149	347	89	São Silvestre	São Silvestre Cruzeiro	C	C 0		São Silvestre Cruzeiro C 0 180149 347
+180148	349	89	São Silvestre	São Silvestre Igreja Matriz de São Silvestre	B	B 3		São Silvestre Igreja Matriz de São Silvestre B 3 180148 349
+180056	343	89	São Silvestre	São Silvestre Quinta do Paço	D	D IIM 1	palacio-de-sao-silvestre	São Silvestre Quinta do Paço D IIM 1 180056 343
+180428	362	92	Sé Nova	Sé Nova Administração Regional de Saúde	H	H 2	se-nova	Sé Nova Administração Regional de Saúde H 2 180428 362
+180010	368	92	Sé Nova	Sé Nova Aqueduto de São Sebastião ou “Arcos do Jardim”	H	H MN 1	aqueduct | aqueduto-de-sao-sebastiao | se-nova	Sé Nova Aqueduto de São Sebastião ou “Arcos do Jardim” H MN 1 180010 368
+180290	373	92	Sé Nova	Sé Nova Cadeia Penitenciária de Coimbra	B	B EVC 1	penitenciaria | se-nova	Sé Nova Cadeia Penitenciária de Coimbra B EVC 1 180290 373
+180432	360	92	Sé Nova	Sé Nova Capela da Quinta de São João	D	D 0	se-nova	Sé Nova Capela da Quinta de São João D 0 180432 360
+180400	358	92	Sé Nova	Sé Nova Capela de Santo Agostinho	B	B 2	capela-de-santo-agostinho-cerca | se-nova	Sé Nova Capela de Santo Agostinho B 2 180400 358
+180413	361	92	Sé Nova	Sé Nova CEFA	E	E 0	se-nova	Sé Nova CEFA E 0 180413 361
+180081	369	92	Sé Nova	Sé Nova Colégio de São Jerónimo	B	B MN 1	colegio-de-sao-jeronimo | sao-jeronimo | se-nova	Sé Nova Colégio de São Jerónimo B MN 1 180081 369
+180399	365	92	Sé Nova	Necrópole Colégio São Jerónimo	B	B MN 1	sao-jeronimo	Necrópole Colégio São Jerónimo B MN 1 180399 365
+180354	366	92	Sé Nova	Sé Nova Conjunto de edificios da Associação Académica de Coimbra, Teatro Académico Gil Vicente e Cantinas da Universidade de Coimbra	H	H EVC 1	associacao-academica | se-nova | teatro-academico	Sé Nova Conjunto de edificios da Associação Académica de Coimbra, Teatro Académico Gil Vicente e Cantinas da Universidade de Coimbra H EVC 1 180354 366
+180223	377	92	Sé Nova	Sé Nova Convento de Santa Teresa	B	B 2	carmelo-de-santa-teresa | santa-teresa | se-nova	Sé Nova Convento de Santa Teresa B 2 180223 377
+180454	352	92	Sé Nova	Sé Nova Cruzeiro das Maleitas	C	C 1	se-nova	Sé Nova Cruzeiro das Maleitas C 1 180454 352
+180353	364	92	Sé Nova	Sé Nova Escola Secundária José Falcão	H	H EVC 1	liceu-jose-falcao | se-nova	Sé Nova Escola Secundária José Falcão H EVC 1 180353 364
+180451	357	92	Sé Nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Fisica e Quimica	H	H 1	faculdade-de-ciencias | se-nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Fisica e Quimica H 1 180451 357
+180452	356	92	Sé Nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Matemática	H	H 1	faculdade-de-ciencias | se-nova	Sé Nova Faculdade de Ciências e Tecnologia Instituto de Matemática H 1 180452 356
+180453	355	92	Sé Nova	Sé Nova Faculdade de Medicina da Universidade de Coimbra	H	H 1	faculdade-de-medicina | medicine | se-nova	Sé Nova Faculdade de Medicina da Universidade de Coimbra H 1 180453 355
+180009	370	92	Sé Nova	Sé Nova Igreja de São Salvador	B	B MN 1	sao-salvador | se-nova	Sé Nova Igreja de São Salvador B MN 1 180009 370
+180423	382	92	Sé Nova	Sé Nova Laboratório Chimico	B	B 1	laboratorio-quimico | se-nova	Sé Nova Laboratório Chimico B 1 180423 382
+180412	359	92	Sé Nova	Sé Nova Monumento a Luís de Camões	H	H 0	se-nova	Sé Nova Monumento a Luís de Camões H 0 180412 359
+180202	375	92	Sé Nova	Sé Nova Museu de Historia Natural	B	B 1	colegio-de-jesus | se-nova	Sé Nova Museu de Historia Natural B 1 180202 375
+180015	372	92	Sé Nova	Sé Nova Museu Nacional Machado Castro (antigo Paço Episcopal)	B	B MN 1	paco-episcopal | se-nova	Sé Nova Museu Nacional Machado Castro (antigo Paço Episcopal) B MN 1 180015 372
+180040	383	92	Sé Nova	Capela do Tesoureiro/Capela da Assunção	B	B MN 1	capela-do-tesoureiro	Capela do Tesoureiro/Capela da Assunção B MN 1 180040 383
+180330	367	92	Sé Nova	Igreja de São João de Almedina	B	B MN 1	sao-joao | sao-joao-de-almedina	Igreja de São João de Almedina B MN 1 180330 367
+180017	371	92	Sé Nova	Portais da Extinta Igreja e Convento de Santa Ana	B	B MN 1	santa-ana	Portais da Extinta Igreja e Convento de Santa Ana B MN 1 180017 371
+180031	363	92	Sé Nova	Portal do Colégio de São Tomás	B	B MN 1	palacio-da-justica | sao-tomas	Portal do Colégio de São Tomás B MN 1 180031 363
+180049	353	92	Sé Nova	Sé Nova Parque de Santa Cruz - Jardim da Sereia	G	G IIP 1	parque-de-santa-cruz | quinta-de-santa-cruz | se-nova | sereia	Sé Nova Parque de Santa Cruz - Jardim da Sereia G IIP 1 180049 353
+180046	381	92	Sé Nova	Sé Nova Pelourinho de Coimbra	H	H IIP 1	pelourinho | se-nova	Sé Nova Pelourinho de Coimbra H IIP 1 180046 381
+180343	354	92	Sé Nova	Sé Nova Penedo da Saudade	G	G 2	penedo-da-saudade | se-nova	Sé Nova Penedo da Saudade G 2 180343 354
+180221	380	92	Sé Nova	Sé Nova Quinta dos Lóios	D	D 3	quinta-dos-loios | se-nova	Sé Nova Quinta dos Lóios D 3 180221 380
+180222	378	92	Sé Nova	Sé Nova Quartel Militar — Antigo Convento dos Eremitas de Santo Agostinho e de Santa Ana	B	B 1	santa-ana | se-nova	Sé Nova Quartel Militar — Antigo Convento dos Eremitas de Santo Agostinho e de Santa Ana B 1 180222 378
+180224	376	92	Sé Nova	Sé Nova Real Colégio das Artes	B	B 1	artes | colegio-das-artes | se-nova	Sé Nova Real Colégio das Artes B 1 180224 376
+180032	379	92	Sé Nova	Sé Nova Sé de Coimbra (Sé Nova)	B	B MN 1	se-nova | se-velha	Sé Nova Sé de Coimbra (Sé Nova) B MN 1 180032 379
+180388	390	97	Souselas	Marmeleira Alminha	C	C 0		Marmeleira Alminha C 0 180388 390
+180389	389	97	Souselas	Marmeleira Capela de São João	B	B 3		Marmeleira Capela de São João B 3 180389 389
+180271	391	97	Souselas	Marmeleira Capela da Senhora da Agonia	B	B 0		Marmeleira Capela da Senhora da Agonia B 0 180271 391
+180272	394	97	Souselas	São Martinho do Pinheiro Capela de Nossa Senhora da Nazaré	B	B 0	sao-martinho-do-bispo	São Martinho do Pinheiro Capela de Nossa Senhora da Nazaré B 0 180272 394
+180386	392	97	Souselas	Sargento-Mor Alminha de São Romão	C	C 0		Sargento-Mor Alminha de São Romão C 0 180386 392
+180387	385	97	Souselas	Sargento-Mor Capela de Nossa Senhora da Boa Morte	B	B 0		Sargento-Mor Capela de Nossa Senhora da Boa Morte B 0 180387 385
+180273	393	97	Souselas	Sargento-Mor Capela Nossa Senhora das Preces	B	B 0		Sargento-Mor Capela Nossa Senhora das Preces B 0 180273 393
+180327	386	97	Souselas	Souselas Capela do Senhor do Terreiro	C	C 0		Souselas Capela do Senhor do Terreiro C 0 180327 386
+180390	388	97	Souselas	Souselas Chafariz	F	F 0		Souselas Chafariz F 0 180390 388
+180154	387	97	Souselas	Souselas Cruzeiro	C	C 0		Souselas Cruzeiro C 0 180154 387
+180075	395	97	Souselas	Souselas Igreja Matriz de Souselas	B	B EVC 1		Souselas Igreja Matriz de Souselas B EVC 1 180075 395
+180274	384	97	Souselas	Zouparria do Monte Capela de São Martinho	B	B 0	capela-de-sao-martinho-perdida | sao-martinho-do-bispo	Zouparria do Monte Capela de São Martinho B 0 180274 384
+180160	398	100	Taveiro	Taveiro Capela antiga, pertencente aos Marqueses de Reriz	D	D 3		Taveiro Capela antiga, pertencente aos Marqueses de Reriz D 3 180160 398
+180158	399	100	Taveiro	Taveiro Capela da Nossa Senhora da Piedade	B	B 0		Taveiro Capela da Nossa Senhora da Piedade B 0 180158 399
+180159	400	100	Taveiro	Taveiro Capela Mártir de São Sebastião	B	B 3		Taveiro Capela Mártir de São Sebastião B 3 180159 400
+180304	401	100	Taveiro	Cruzeiro	C	C 3		Cruzeiro C 3 180304 401
+180156	397	100	Taveiro	Taveiro Igreja Matriz de São Lourenço	B	B 2		Taveiro Igreja Matriz de São Lourenço B 2 180156 397
+180157	402	100	Taveiro	Capela do Santíssimo	B	B 2		Capela do Santíssimo B 2 180157 402
+180161	403	100	Taveiro	Taveiro Quinta do Eirado (Barbosa Ribeiro)	E	E 0		Taveiro Quinta do Eirado (Barbosa Ribeiro) E 0 180161 403
+180275	406	105	Torre de Vilela	Ribeira de Vilela Capela de São Bartolomeu	B	B 0	sao-bartolomeu	Ribeira de Vilela Capela de São Bartolomeu B 0 180275 406
+180164	408	105	Torre de Vilela	Torre de Vilela Casa das Colunas	E	E 3	casa-das-colunas	Torre de Vilela Casa das Colunas E 3 180164 408
+180163	409	105	Torre de Vilela	Torre de Vilela Cruzeiro	C	C 0		Torre de Vilela Cruzeiro C 0 180163 409
+180162	407	105	Torre de Vilela	Torre de Vilela Igreja Matriz de São Martinho	B	B 2	sao-martinho-do-bispo	Torre de Vilela Igreja Matriz de São Martinho B 2 180162 407
+180278	405	105	Torre de Vilela	Vilela Capela de São Domingos	B	B 0	sao-domingos	Vilela Capela de São Domingos B 0 180278 405
+180455	404	105	Torre de Vilela	Vilela Casa antiga	E	E 3		Vilela Casa antiga E 3 180455 404
+180253	419	108	Torres do Mondego	Carvalhosas Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Carvalhosas Capela de Santo António B 0 180253 419
+180258	418	108	Torres do Mondego	Casal da Misarela Capela de São Bento	B	B 0	sao-bento	Casal da Misarela Capela de São Bento B 0 180258 418
+180261	415	108	Torres do Mondego	Dianteiro Igreja de Nossa Senhora da Lapa	B	B 3		Dianteiro Igreja de Nossa Senhora da Lapa B 3 180261 415
+180392	417	108	Torres do Mondego	Palheiros Capela de São João Baptista	B	B 0		Palheiros Capela de São João Baptista B 0 180392 417
+180393	416	108	Torres do Mondego	Torres do Mondego Chafariz de Santo António	F	F 0		Torres do Mondego Chafariz de Santo António F 0 180393 416
+180165	412	108	Torres do Mondego	Torres do Mondego Igreja Matriz de São Sebastião	B	B 2		Torres do Mondego Igreja Matriz de São Sebastião B 2 180165 412
+180257	413	108	Torres do Mondego	Zorro Capela de São Francisco	B	B 2	sao-francisco	Zorro Capela de São Francisco B 2 180257 413
+180280	427	111	Trouxemil	Adémia de Baixo Capela de São João Baptista e Santa Cruz	B	B 2		Adémia de Baixo Capela de São João Baptista e Santa Cruz B 2 180280 427
+180396	434	111	Trouxemil	Adémia de Baixo Casa de Habitação	E	E 3		Adémia de Baixo Casa de Habitação E 3 180396 434
+180317	424	111	Trouxemil	Adémia de Cima Capela de Nossa Senhora da Luz e da Paz	B	B 3		Adémia de Cima Capela de Nossa Senhora da Luz e da Paz B 3 180317 424
+180172	421	111	Trouxemil	Alcarraques Capela de São Miguel Arcanjo	B	B 0	capela-de-sao-miguel | sao-miguel	Alcarraques Capela de São Miguel Arcanjo B 0 180172 421
+180174	422	111	Trouxemil	Alcarraques Quinta da Espertina	E	E 0	quinta-da-espertina	Alcarraques Quinta da Espertina E 0 180174 422
+180435	63	111	Trouxemil	Campos do Bolão Marco do Bolão	H	H 3		Campos do Bolão Marco do Bolão H 3 180435 63
+180276	425	111	Trouxemil	Cioga do Monte Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Cioga do Monte Capela de Santo António B 0 180276 425
+180395	435	111	Trouxemil	Cioga do Monte Capela de Santo António (Quinta das Senhoras)	D	D 0		Cioga do Monte Capela de Santo António (Quinta das Senhoras) D 0 180395 435
+180277	426	111	Trouxemil	Fornos Capela de Nossa Senhora da Esperança	B	B 0	capela-da-esperanca	Fornos Capela de Nossa Senhora da Esperança B 0 180277 426
+180394	436	111	Trouxemil	Travessas Capela de Nossa Senhora dos Milagres	B	B 0		Travessas Capela de Nossa Senhora dos Milagres B 0 180394 436
+180169	432	111	Trouxemil	Trouxemil Alminha do Senhor dos Aflitos	C	C 0		Trouxemil Alminha do Senhor dos Aflitos C 0 180169 432
+180170	433	111	Trouxemil	Trouxemil Capela de Nossa Senhora das Neves	B	B 3		Trouxemil Capela de Nossa Senhora das Neves B 3 180170 433
+180314	428	111	Trouxemil	Trouxemil Cruzeiro	C	C 0		Trouxemil Cruzeiro C 0 180314 428
+180168	431	111	Trouxemil	Trouxemil Cruzeiro	C	C 0		Trouxemil Cruzeiro C 0 180168 431
+180167	430	111	Trouxemil	Trouxemil Igreja Matriz de São Tiago	B	B 2	sao-tiago	Trouxemil Igreja Matriz de São Tiago B 2 180167 430
+180456	420	111	Trouxemil	Trouxemil Quinta do Coito	D	D 0		Trouxemil Quinta do Coito D 0 180456 420
+180398	438	114	Vil de Matos	Mourelos Capela de Santo António	B	B 0	quinta-do-colaco | santo-antoninho-dos-porcos	Mourelos Capela de Santo António B 0 180398 438
+180281	439	114	Vil de Matos	Rios Frios Capela de São Tomé	B	B 0		Rios Frios Capela de São Tomé B 0 180281 439
+180177	443	114	Vil de Matos	Vendas de Santana Capela de Santa Ana	B	B 2	santa-ana	Vendas de Santana Capela de Santa Ana B 2 180177 443
+180313	440	114	Vil de Matos	Vendas de Santana Cruzeiro	C	C 0		Vendas de Santana Cruzeiro C 0 180313 440
+180176	442	114	Vil de Matos	Vil de Matos Cruzeiro	C	C 0		Vil de Matos Cruzeiro C 0 180176 442
+180175	441	114	Vil de Matos	Vil de Matos Igreja Matriz de São Sebastião (São João Evangelista)	B	B 3	sao-joao	Vil de Matos Igreja Matriz de São Sebastião (São João Evangelista) B 3 180175 441
+180431	444	114	Vil de Matos	Vil de Matos Quinta da Zombaria	D	D 3	quinta-da-zombaria	Vil de Matos Quinta da Zombaria D 3 180431 444

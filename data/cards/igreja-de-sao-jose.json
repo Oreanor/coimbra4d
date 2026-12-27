@@ -1,0 +1,286 @@
+{
+ "id": "igreja-de-sao-jose",
+ "kind": "church",
+  "of": ["sao-jose", "sao-jose-first"],
+ "name": {
+  "en": "Church of São José",
+  "pt": "Igreja de São José",
+  "ru": "Церковь Сан-Жозе"
+ },
+ "also": [
+  "Igreja de São José do Calhabé"
+ ],
+ "at": [
+  -8.409722,
+  40.202727
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1932,
+ "short": {
+  "en": "The parish of the new quarters by the stadium, made in 1932. It opened with a small church, outgrew it in seven years, and waited twenty-three for a big one, because a minister turned down the first modern design.",
+  "pt": "A paróquia dos bairros novos junto ao estádio, criada em 1932. Abriu com uma igreja pequena, que em sete anos já não chegava, e esperou vinte e três pela grande, porque um ministro recusou o primeiro projeto moderno.",
+  "ru": "Приход новых кварталов у стадиона, созданный в 1932 году. Начал с маленькой церкви, через семь лет она стала тесна, а большую ждали двадцать три года: первый современный проект отклонил министр."
+ },
+ "life": [
+  {
+   "year": 1932,
+   "what": "founded",
+   "patron": "D. Manuel Luís Coelho da Silva",
+   "sure": "scholar",
+   "src": [
+    "cunha1"
+   ],
+   "text": {
+    "en": "Bishop Manuel Luís Coelho da Silva made the parish of São José do Calhabé on 16 July. Three months later, on 16 October, he blessed its first church: narrow and small, with an Art Deco front and a bell tower in the middle of it.",
+    "pt": "O bispo D. Manuel Luís Coelho da Silva criou a paróquia de São José do Calhabé a 16 de julho. Três meses depois, a 16 de outubro, benzeu a primeira igreja: estreita e pequena, com fachada art déco e torre sineira ao meio.",
+    "ru": "Епископ Мануэл Луиш Коэлью да Силва учредил приход Сан-Жозе-ду-Кальябе 16 июля. Через три месяца, 16 октября, он освятил первую церковь: узкую, маленькую, с фасадом ар-деко и колокольней посередине."
+   }
+  },
+  {
+   "year": 1940,
+   "what": "event",
+   "master": "Alfredo Duarte Leal Machado",
+   "sure": "document",
+   "src": [
+    "cunha1"
+   ],
+   "text": {
+    "en": "The parish had decided the year before to build something larger. On 14 December Alfredo Duarte Leal Machado handed in a study: three naves, saints' stories in tile and relief, and a tower of 30 metres, since the parish lies in a valley and wanted to be seen.",
+    "pt": "A paróquia decidira no ano anterior fazer uma maior. A 14 de dezembro Alfredo Duarte Leal Machado entregou um estudo: três naves, histórias de santos em azulejo e relevo, e uma torre de 30 metros, porque a freguesia fica num vale e queria ver-se de longe.",
+    "ru": "Годом раньше приход решил строить церковь побольше. 14 декабря Алфреду Дуарте Леал Машаду подал эскиз: три нефа, истории святых в изразцах и рельефах и башня в 30 метров, потому что приход лежит в низине, а её должно быть видно."
+   }
+  },
+  {
+   "year": 1947,
+   "until": 1950,
+   "what": "event",
+   "master": "Januário Godinho",
+   "sure": "document",
+   "src": [
+    "cunha1",
+    "cunha2"
+   ],
+   "text": {
+    "en": "The architect Januário Godinho studied the place, between the stadium and the first church. He spent more than three years on a modern basilica with parabolic doors, a round baptistery and side walls made of a ready-cast grille filled with coloured glass.",
+    "pt": "O arquiteto Januário Godinho estudou o local, entre o estádio e a primeira igreja. Trabalhou mais de três anos numa basílica moderna, com portas em arco parabólico, batistério redondo e paredes laterais em grelha com vidro de cor.",
+    "ru": "Архитектор Жануариу Годинью изучил место между стадионом и первой церковью. Больше трёх лет он работал над современной базиликой: параболические порталы, круглый баптистерий, боковые стены из решётки с цветным стеклом."
+   }
+  },
+  {
+   "year": 1951,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "cunha2"
+   ],
+   "text": {
+    "en": "The minister of public works refused the design. In August the order came that the new one be drawn by another man, Álvaro da Fonseca.",
+    "pt": "O ministro das Obras Públicas recusou o projeto. Em agosto veio ordem para que o novo fosse feito por outro arquiteto, Álvaro da Fonseca.",
+    "ru": "Министр общественных работ отклонил проект. В августе пришло распоряжение, чтобы новый чертил другой архитектор, Алвару да Фонсека."
+   }
+  },
+  {
+   "year": 1954,
+   "until": 1960,
+   "what": "built",
+   "master": "Álvaro da Fonseca",
+   "sure": "document",
+   "src": [
+    "cunha3"
+   ],
+   "text": {
+    "en": "The first stone was blessed on 19 March, Saint Joseph's day. Álvaro da Fonseca's church has one nave, a round chancel full of light, galleries like an open cloister along the sides, and a bell tower that stands apart, with the mortuary chapel at its foot.",
+    "pt": "A primeira pedra foi benzida a 19 de março, dia de São José. A igreja de Álvaro da Fonseca tem uma só nave, capela-mor redonda cheia de luz, galerias como um claustro aberto aos lados e uma torre sineira à parte, com a casa mortuária na base.",
+    "ru": "Первый камень освятили 19 марта, в день святого Иосифа. У церкви Алвару да Фонсеки один неф, круглый светлый алтарь, галереи по бокам, как открытый клуатр, и отдельная колокольня с покойницкой внизу."
+   }
+  },
+  {
+   "year": 1962,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "cunha3"
+   ],
+   "text": {
+    "en": "Again on 19 March the auxiliary bishop Manuel de Jesus Pereira consecrated the church. The works had been handed over in April 1960. Over the front stand two big groups by the Azorean sculptor Numídico Bessone.",
+    "pt": "De novo a 19 de março, o bispo auxiliar D. Manuel de Jesus Pereira sagrou a igreja. A obra fora entregue em abril de 1960. Na fachada estão dois grandes grupos do escultor açoriano Numídico Bessone.",
+    "ru": "И снова 19 марта епископ-помощник Мануэл де Жезуш Перейра освятил церковь. Работы сдали в апреле 1960 года. На фасаде две большие скульптурные группы азорца Нумидику Бессоне."
+   }
+  },
+  {
+   "year": 2001,
+   "what": "added",
+   "master": "Vasco Berardo; Augusto Nunes Pereira",
+   "sure": "document",
+   "src": [
+    "cunha3"
+   ],
+   "text": {
+    "en": "Two large tile pictures by Vasco Berardo were put in the outer galleries in January, Christ to the east and Mary to the west. In June a window of the Resurrection by the priest and artist Augusto Nunes Pereira was set in the middle of the chancel.",
+    "pt": "Em janeiro puseram-se nas galerias exteriores dois grandes painéis de azulejo de Vasco Berardo, Cristo a nascente e Maria a poente. Em junho colocou-se ao centro da capela-mor o vitral da Ressurreição, do padre e artista Augusto Nunes Pereira.",
+    "ru": "В январе в наружных галереях поместили два больших изразцовых панно Вашку Берарду: Христос на востоке, Мария на западе. В июне в середине алтаря поставили витраж Воскресения работы священника и художника Аугушту Нунеша Перейры."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1932,
+   "sure": "scholar",
+   "src": [
+    "cunha1"
+   ],
+   "who": {
+    "en": "The parish of São José, diocese of Coimbra",
+    "pt": "Paróquia de São José, Diocese de Coimbra",
+    "ru": "Приход Сан-Жозе, епархия Коимбры"
+   },
+   "how": {
+    "en": "Built for the parish; the state helped with public works money and had to approve the plans",
+    "pt": "Feita para a paróquia; o Estado comparticipou a obra e tinha de aprovar os projetos",
+    "ru": "Построена для прихода; государство помогало деньгами и утверждало проекты"
+   }
+  }
+ ],
+ "best": {
+  "from": 1961,
+  "to": 1970,
+  "about": true,
+  "sure": "document",
+  "src": [
+   "cunha3",
+   "estatuaria",
+   "photo"
+  ],
+  "text": {
+   "en": "The sixties gave it its character. One walks in under a dark wooden roof, along bare walls with tall pillars, towards a pointed arch and a round chancel that glows like a lamp. In 1961 the sculptor Maria Amélia Carvalheira carved Our Lady, Saint Joseph with the child, and the fourteen Stations of the Cross in plain stone. The light was much praised from the first.",
+   "pt": "Foram os anos sessenta que lhe deram o carácter. Entra-se sob um teto de madeira escura, entre paredes nuas com pilares altos, em direção a um arco apontado e a uma capela-mor redonda que brilha como uma lâmpada. Em 1961 a escultora Maria Amélia Carvalheira fez Nossa Senhora, São José com o Menino e as catorze estações da Via Sacra, em pedra lisa. A luz foi muito elogiada desde o princípio.",
+   "ru": "Лицо ей дали шестидесятые. Входишь под тёмную деревянную крышу и идёшь вдоль голых стен с высокими пилонами к стрельчатой арке и круглому алтарю, который светится, как лампа. В 1961 году скульптор Мария Амелия Карвальейра вырезала Богоматерь, Иосифа с младенцем и четырнадцать остановок крестного пути в гладком камне. Свет в ней хвалили с самого начала."
+  }
+ },
+ "today": {
+  "year": 2024,
+  "sure": "press",
+  "src": [
+   "cunha3",
+   "photo"
+  ],
+  "text": {
+   "en": "It is the parish church, beside the city stadium and one can go in. The first little church is gone: the uphill lane of Rua dos Combatentes runs over the spot.",
+   "pt": "É a igreja paroquial, ao lado do estádio da cidade, e pode-se entrar. A primeira igrejinha desapareceu: por cima dela passa a faixa ascendente da Rua dos Combatentes.",
+   "ru": "Это действующая приходская церковь рядом с городским стадионом, войти можно. Первой маленькой церкви нет: на её месте идёт полоса улицы Комбатентеш, ведущая в гору."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "cunha3"
+   ],
+   "text": {
+    "en": "For a while the two churches stood side by side. A photograph of about 1962 shows the little one of 1932 next to the great one that was to replace it.",
+    "pt": "Durante algum tempo as duas igrejas estiveram lado a lado. Uma fotografia de cerca de 1962 mostra a pequena, de 1932, junto da grande que a ia substituir.",
+    "ru": "Какое-то время обе церкви стояли рядом. На фотографии примерно 1962 года маленькая, 1932 года, видна возле большой, которая должна была её сменить."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "window"
+   ],
+   "text": {
+    "en": "The window of the Resurrection was the last work of Augusto Nunes Pereira, a priest who had drawn, cut wood and made glass all his life.",
+    "pt": "O vitral da Ressurreição foi a última obra de Augusto Nunes Pereira, um padre que toda a vida desenhou, gravou madeira e fez vitrais.",
+    "ru": "Витраж Воскресения стал последней работой Аугушту Нунеша Перейры, священника, который всю жизнь рисовал, резал по дереву и делал витражи."
+   }
+  }
+ ],
+ "told": {
+  "en": "In 1932 the town was growing out along the road to Beira. The bishop drew a new parish on the map and in three months it had a church, small and smart, with a tower in the middle of its front. In seven years it was full. So they planned a big one. The first architect promised a tower thirty metres high. The second, Januário Godinho, worked for more than three years on a church of his own century, with walls of coloured glass. In 1951 the minister said no and named another man. Álvaro da Fonseca drew something calmer: one long nave, galleries like a cloister, a tower on its own. The first stone was laid on Saint Joseph's day in 1954 and the church was hallowed on Saint Joseph's day in 1962. The old one stood beside it for a while. Then the road took its place. Inside, look towards the altar. The nave is dim and the round chancel is full of light, as the architect meant it to be.",
+  "pt": "Em 1932 a cidade crescia ao longo da estrada da Beira. O bispo desenhou uma paróquia nova e em três meses ela tinha igreja, pequena e à moda, com a torre no meio da fachada. Em sete anos já não chegava. Pensou-se numa grande. O primeiro arquiteto prometia uma torre de trinta metros. O segundo, Januário Godinho, trabalhou mais de três anos numa igreja do seu século, com paredes de vidro de cor. Em 1951 o ministro disse que não e indicou outro. Álvaro da Fonseca desenhou coisa mais calma: uma nave comprida, galerias como um claustro, a torre à parte. A primeira pedra pôs-se no dia de São José de 1954 e a igreja foi sagrada no dia de São José de 1962. A velha ficou algum tempo ao lado. Depois a estrada tomou-lhe o lugar. Lá dentro, olhe-se para o altar. A nave é sombria e a capela-mor redonda está cheia de luz, como o arquiteto quis.",
+  "ru": "В 1932 году город рос вдоль дороги на Бейру. Епископ начертил новый приход, и через три месяца у него была церковь, маленькая и модная, с башней посреди фасада. Через семь лет она стала тесна. Задумали большую. Первый архитектор обещал башню в тридцать метров. Второй, Жануариу Годинью, больше трёх лет работал над церковью своего века, со стенами из цветного стекла. В 1951 году министр сказал «нет» и назвал другого. Алвару да Фонсека начертил вещь поспокойнее: один длинный неф, галереи, как в клуатре, башня отдельно. Первый камень заложили в день святого Иосифа в 1954 году, а освятили церковь в день святого Иосифа в 1962-м. Старая какое-то время стояла рядом. Потом её место заняла дорога. Войдя, посмотрите на алтарь. В нефе полумрак, а круглый алтарь полон света: так архитектор и задумал."
+ },
+ "looks": [
+  {
+   "from": 1932,
+   "to": 1962,
+   "sure": "scholar",
+   "src": [
+    "cunha1"
+   ],
+   "text": "The first church, some way north-west of the present one, on what is now the uphill lane of Rua dos Combatentes: small, narrow, lying south to north, plastered, with an Art Deco front rising into a central bell tower."
+  },
+  {
+   "from": 1960,
+   "sure": "document",
+   "src": [
+    "cunha3",
+    "photo"
+   ],
+   "text": "A long tall single nave running south to north, front to the south; footprint with galleries and annexes about 45 by 60 m on the map. Front with two oversized stone groups (Saint Joseph with the child; two angels with a cross). Low arcaded galleries along both sides like an open cloister. Round apse, windows all round it. Slim square bell tower standing apart, joined by the gallery. Inside: white walls, grey stone piers, dark timber roof on trusses, wrought-iron lamps, blue tiles along the lower walls, a tall pointed (parabolic) chancel arch, a half-round chancel of tall narrow windows, the coloured Resurrection window in the middle since 2001."
+  }
+ ],
+ "open": [
+  "When exactly the first church was pulled down; the photograph of about 1962 shows both.",
+  "The study of João Alves da Cunha (Lusitania Sacra 39, 2019, pp. 269-302) was read only in the long extracts printed by the blog A' Cerca de Coimbra: the university's repository refuses automated visits. What the minister disliked in Godinho's design is therefore not told here.",
+  "The builder of 1954-60 and the cost.",
+  "Changes to the chancel in the 1980s (tiles, a lower ceiling over the chapels, the font moved) are mentioned without a sure year."
+ ],
+ "sources": [
+  {
+   "id": "cunha1",
+   "author": "João Alves da Cunha",
+   "title": "Igreja de São José, Coimbra: história da sua construção, Lusitania Sacra 39, extracts, part 1 (printed in the blog A' Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 269-279",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171527/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-jose-1-384893",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-s-jose-1-384893.html"
+  },
+  {
+   "id": "cunha2",
+   "author": "João Alves da Cunha",
+   "title": "Igreja de São José, Coimbra: história da sua construção, extracts, part 2 (printed in the blog A' Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 280-289",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171530/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-jose-2-385315",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-s-jose-2-385315.html"
+  },
+  {
+   "id": "cunha3",
+   "author": "João Alves da Cunha",
+   "title": "Igreja de São José, Coimbra: história da sua construção, extracts, part 3 (printed in the blog A' Cerca de Coimbra)",
+   "year": 2019,
+   "page": "pp. 290-302",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171531/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-jose-3-385901",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-s-jose-3-385901.html"
+  },
+  {
+   "id": "estatuaria",
+   "author": "Paróquia de São José",
+   "title": "N.ª Senhora, S. José e o Menino e Via Sacra (parish leaflet) (printed in the blog A' Cerca de Coimbra)",
+   "year": 2012,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171532/https://acercadecoimbra.blogs.sapo.pt/coimbra-igreja-de-s-jose-estatuaria-267216",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-igreja-de-s-jose-estatuaria-267216.html"
+  },
+  {
+   "id": "window",
+   "author": "Rodrigues Costa (blogue)",
+   "title": "Monsenhor Nunes Pereira 5 (names M. D. Duarte, O vitral de Ressurreição, 2004) (printed in the blog A' Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171646/https://acercadecoimbra.blogs.sapo.pt/coimbra-monsenhor-nunes-pereira-5-258307",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-monsenhor-nunes-pereira-5-258307.html"
+  },
+  {
+   "id": "photo",
+   "author": "Vitor Oliveira",
+   "title": "Igreja de São José, Coimbra (three photographs at Wikimedia Commons, CC BY-SA 2.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Jos%C3%A9_-_Coimbra_-_Portugal_(23953895232).jpg",
+   "read": "whole",
+   "file": "library/photo-sao-jose-oliveira/photo-sao-jose-oliveira.jpg"
+  }
+ ]
+}

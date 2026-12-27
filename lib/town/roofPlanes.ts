@@ -1,0 +1,157 @@
+import { ShapeUtils, Vector2 } from 'three';
+import type { P, RoofPlane, CompoundRoof } from './city.ts';
+
+/** Use a local origin so the slope coefficients can be rounded without
+ * tilting an entire neighbourhood about the origin of the town. */
+export function elevation(plane: RoofPlane, origin: P, p: P) {
+  return plane[2] + plane[0]*(p[0]-origin[0]) + plane[1]*(p[1]-origin[1]);
+}
+
+export function roofHeight(planes: readonly RoofPlane[], origin: P, p: P, groups?: number[][]) {
+  if (groups) {
+    let top = -Infinity;
+    for (const group of groups) {
+      let level = Infinity;
+      for (const i of group) level = Math.min(level, elevation(planes[i],origin,p));
+      top = Math.max(top,level);
+    }
+    return top;
+  }
+  let h = Infinity;
+  for (const plane of planes) h = Math.min(h, elevation(plane, origin, p));
+  return h;
+}
+
+// Clip to the half-plane where this face is below its neighbour. Both
+// faces meet on the same line, even with an offset ridge or unequal pitch.
+function below(polygon: P[], origin: P, plane: RoofPlane, other: RoofPlane) {
+  return clip(polygon, p => elevation(plane, origin, p) - elevation(other, origin, p));
+}
+
+function clip(polygon: P[], d: (p: P)=>number) {
+  const clipped: P[] = [];
+  for (let i=0; i<polygon.length; i++) {
+    const p = polygon[i], q = polygon[(i+1)%polygon.length];
+    const a = d(p), b = d(q);
+    if (a<=0) clipped.push(p);
+    if (a*b<0) {
+      const t = a/(a-b);
+      clipped.push([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]);
+    }
+  }
+  return clipped;
+}
+
+/** One convex face can cut a re-entrant outline in two disjoint pieces.
+ * Triangulate such outlines first to avoid bridging the gap. */
+export function roofFaces(ring: P[], planes: readonly RoofPlane[]) {
+  const convex = ring.every(([x,z],i) => {
+    const [u,v] = ring[(i+1)%ring.length], [a,b] = ring[(i+2)%ring.length];
+    return (u-x)*(b-v)-(v-z)*(a-u) <= 1e-8;
+  });
+  const bases = convex ? [ring] : ShapeUtils.triangulateShape(ring.map(p => new Vector2(...p)), [])
+    .map(tri => tri.map(i => ring[i]));
+  return pitched(bases,ring[0],planes);
+}
+
+function pitched(bases: P[][], origin: P, planes: readonly RoofPlane[]) {
+  const faces: { plane: RoofPlane; outline: P[] }[] = [];
+  for (const plane of planes) for (const base of bases) {
+    let outline = base;
+    for (const other of planes) {
+      if (plane !== other) outline = below(outline, origin, plane, other);
+      if (outline.length<3) break;
+    }
+    if (outline.length>=3) faces.push({ plane, outline });
+  }
+  return faces;
+}
+
+/** Where the actual planes meet the wall. Include a break only if the
+ * intersection is on the roof, not above it under an extrapolated plane. */
+export function wallProfile(planes: readonly RoofPlane[], origin: P, p: P, q: P, groups?: number[][]) {
+  const at = (t: number): P => [p[0]+t*(q[0]-p[0]), p[1]+t*(q[1]-p[1])];
+  const cuts = [0,1];
+  for (let i=0; i<planes.length; i++) for (let j=i+1; j<planes.length; j++) {
+    const a = elevation(planes[i], origin, p)-elevation(planes[j], origin, p);
+    const b = elevation(planes[i], origin, q)-elevation(planes[j], origin, q);
+    if (a*b>=0) continue;
+    const t = a/(a-b), w = at(t);
+    if (Math.abs(elevation(planes[i],origin,w)-roofHeight(planes,origin,w,groups))<1e-7) cuts.push(t);
+  }
+  return cuts.sort((a,b)=>a-b).filter((t,i,v)=>!i || t-v[i-1]>1e-9)
+    .map(t => [t,roofHeight(planes,origin,at(t),groups)] as const);
+}
+
+/** Add a branch by keeping the old face wherever ANY new pitch lies
+ * below it. On the remainder the new branch wins. The pieces are convex
+ * and disjoint, including at a valley or a crossing of several ridges. */
+export function compoundFaces(ring: P[], model: CompoundRoof) {
+  const { slopes, groups, caps } = model;
+  const branch = (indices: number[]) => indices.map(i=>slopes[i]);
+  const origin=ring[0];
+  let pieces=roofFaces(ring,branch(groups[0]));
+  for (const indices of groups.slice(1)) {
+    const next=branch(indices);
+    const out: typeof pieces=[];
+    for (const piece of pieces) {
+      const {plane}=piece;
+      if (next.includes(plane)) {
+        out.push(piece);
+        continue;
+      }
+      let rest=piece.outline;
+      for (const q of next) {
+        const keep=below(rest,origin,q,plane);
+        if (keep.length>=3) out.push({plane,outline:keep});
+        rest=below(rest,origin,plane,q);
+        if (rest.length<3) break;
+      }
+      if (rest.length>=3) out.push(...pitched([rest],origin,next));
+    }
+    pieces=out;
+  }
+
+  // Cut the actual footprint out of the pitched roof. The vertical
+  // reveals are built separately from the roof profile along each edge.
+  for (const cap of caps ?? []) {
+    const out: typeof pieces=[];
+    for (const {plane,outline} of pieces) {
+      // Avoid slicing distant faces on every successive dormer of a row.
+      if (cap.ring.some(([x,z],i)=>{
+        const [u,v]=cap.ring[(i+1)%cap.ring.length];
+        return outline.every(p=>(u-x)*(p[1]-z)-(v-z)*(p[0]-x)>=0);
+      })) {
+        out.push({plane,outline});
+        continue;
+      }
+      let rest=outline;
+      for (const [i,[x,z]] of cap.ring.entries()) {
+        const [u,v]=cap.ring[(i+1)%cap.ring.length];
+        const side=([a,b]:P)=>(u-x)*(b-z)-(v-z)*(a-x);
+        const keep=clip(rest,p=>-side(p));
+        if (keep.length>=3) out.push({plane,outline:keep});
+        rest=clip(rest,side);
+        if (rest.length<3) break;
+      }
+    }
+    if (cap.gable && cap.ring.length===4) {
+      // The first edge climbs the main roof. Each lateral lip meets
+      // the little ridge halfway across the width of the dormer.
+      const [a,b,c,d]=cap.ring;
+      const front:P=[(a[0]+d[0])/2,(a[1]+d[1])/2];
+      const back:P=[(b[0]+c[0])/2,(b[1]+c[1])/2];
+      const rise=cap.gable;
+      const face=(p:P,q:P):RoofPlane=>{
+        const x=q[1]-p[1],z=p[0]-q[0];
+        const f=rise/(x*(front[0]-p[0])+z*(front[1]-p[1]));
+        return [cap.plane[0]+x*f,cap.plane[1]+z*f,
+          cap.plane[2]+f*(x*(origin[0]-p[0])+z*(origin[1]-p[1]))];
+      };
+      out.push({plane:face(a,b),outline:[a,b,back,front]},
+        {plane:face(c,d),outline:[front,back,c,d]});
+    } else out.push({plane:cap.plane,outline:cap.ring});
+    pieces=out;
+  }
+  return pieces;
+}

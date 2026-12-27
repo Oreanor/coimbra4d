@@ -1,0 +1,135 @@
+{
+ "id": "alma-shopping",
+ "kind": "market",
+ "name": {
+  "en": "Alma shopping centre",
+  "pt": "Alma Shopping",
+  "ru": "Торговый центр Alma"
+ },
+ "also": [
+  "Dolce Vita Coimbra"
+ ],
+ "at": [
+  -8.407632,
+  40.204878
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "of": [
+  "alma-footbridge"
+ ],
+ "from": 2005,
+ "short": {
+  "en": "A shopping centre built against the north stand of the stadium. Its back bends with the running track, its front has a round drum of glass, and a footbridge leads from it to the sports halls.",
+  "pt": "Um centro comercial encostado à bancada norte do estádio. As traseiras curvam com a pista de atletismo, a frente tem um tambor redondo de vidro, e uma ponte pedonal liga-o aos pavilhões.",
+  "ru": "Торговый центр, пристроенный к северной трибуне стадиона. Его спина изгибается вместе с беговой дорожкой, спереди круглый стеклянный барабан, а пешеходный мост ведёт к спортзалам."
+ },
+ "life": [
+  {
+   "year": 2005,
+   "what": "built",
+   "sure": "press",
+   "src": [
+    "mota"
+   ],
+   "text": {
+    "en": "The centre opened as Dolce Vita Coimbra, the last large piece of the works round the new stadium. The builder’s page counts 115 shops and ten cinema halls.",
+    "pt": "O centro abriu como Dolce Vita Coimbra, a última grande peça das obras à volta do novo estádio. A página do construtor conta 115 lojas e dez salas de cinema.",
+    "ru": "Центр открылся под именем Dolce Vita Coimbra, последней большой частью работ вокруг нового стадиона. На странице строителя указано 115 магазинов и десять кинозалов."
+   }
+  },
+  {
+   "year": 2026,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "echo"
+   ],
+   "text": {
+    "en": "The cinema company NOS Lusomundo said it would leave the ten halls. Another, Castello Lopes, takes them over; films are to be shown again in the spring of 2027.",
+    "pt": "A empresa de cinema NOS Lusomundo anunciou que deixa as dez salas. Outra, a Castello Lopes, fica com elas; os filmes devem voltar na primavera de 2027.",
+    "ru": "Компания NOS Lusomundo объявила, что уходит из десяти залов кинотеатра. Их берёт Castello Lopes; кино должно вернуться весной 2027 года."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "echo",
+   "map"
+  ],
+  "text": {
+   "en": "It is open every day, with shops, places to eat and a car park below. The cinema closes on 3 January 2027 and is to open again after works.",
+   "pt": "Está aberto todos os dias, com lojas, restaurantes e estacionamento por baixo. O cinema fecha a 3 de janeiro de 2027 e deve reabrir depois de obras.",
+   "ru": "Он открыт каждый день: магазины, еда, внизу стоянка. Кинотеатр закрывается 3 января 2027 года и должен открыться снова после работ."
+  }
+ },
+ "told": {
+  "en": "Look at this building from above and you will see that it is not a box. Its back is bent like a bow. Why? Because behind it lies the running track of the stadium, and the track was there first. The centre was fitted into the narrow ground between the street and the north stand. On the street side the corner is a round tower of glass, like a drum. From the first floor of the drum a footbridge goes over the road to the sports halls and the pools. It opened in 2005 and was called Dolce Vita then. The name was changed later. The cars stay out of sight, below the ground.",
+  "pt": "Veja este edifício de cima e perceberá que não é uma caixa. As traseiras são curvas como um arco. Porquê? Porque atrás está a pista de atletismo do estádio, e a pista chegou primeiro. O centro foi encaixado no terreno estreito entre a rua e a bancada norte. Do lado da rua há uma torre redonda de vidro, como um tambor. Do primeiro andar do tambor sai uma ponte pedonal por cima da rua, até aos pavilhões e às piscinas. Abriu em 2005 e chamava-se então Dolce Vita. O nome mudou mais tarde. Os carros não se veem: ficam debaixo do chão.",
+  "ru": "Посмотрите на это здание сверху: это не коробка. Спина у него выгнута, как лук. Почему? Потому что за ней беговая дорожка стадиона, а дорожка была здесь раньше. Центр втиснули в узкое место между улицей и северной трибуной. Со стороны улицы стоит круглая стеклянная башня, похожая на барабан. Со второго этажа барабана через дорогу перекинут мостик к спортзалам и бассейнам. Открылся центр в 2005 году и назывался тогда Dolce Vita. Имя сменили позже. Машин не видно: они под землёй."
+ },
+ "looks": [
+  {
+   "from": 2005,
+   "sure": "document",
+   "src": [
+    "map",
+    "air",
+    "photos"
+   ],
+   "text": "Outline by the map, 186 by 102 m. Two blocks at the ends about 15 m over the street, a lower deck between them, a glass drum 36 m across and about 18 m high, a curved block for the cinemas along the arc of the stadium, lower flat roofs in the inner corners at both ends, grey-white panels, wavy glass front of two floors to the west."
+  }
+ ],
+ "open": [
+  "The architect: the map names Sua Kay, no other source was read.",
+  "When it was renamed.",
+  "The number of floors: four in one description, five in another."
+ ],
+ "sources": [
+  {
+   "id": "mota",
+   "author": "Mota-Engil",
+   "title": "Dolce Vita Coimbra (portfolio)",
+   "url": "https://www.mota-engil.com/en/portfolio/dolce-vita-coimbra/",
+   "read": "quoted",
+   "closed": "the site did not answer the program (504); read as a search engine quotes it"
+  },
+  {
+   "id": "echo",
+   "author": "Echo Boomer",
+   "title": "Alma Shopping em Coimbra vai continuar a ter cinema",
+   "year": 2026,
+   "url": "https://echoboomer.pt/alma-shopping-mantem-cinema-em-2027/",
+   "read": "whole",
+   "file": "library/today26-alma-cinema/original.html"
+  },
+  {
+   "id": "map",
+   "author": "OpenStreetMap contributors",
+   "title": "OpenStreetMap, extract of the east of Coimbra, 26 December 2026 (ODbL)",
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/step5-osm-2026-12-26"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of Portugal, 2025 (CC BY 4.0)",
+   "year": 2025,
+   "url": "https://ortos.dgterritorio.gov.pt",
+   "read": "pages",
+   "closed": "read from the open service as it stands; the pieces are not kept in the library"
+  },
+  {
+   "id": "photos",
+   "author": "Wikimedia Commons, several authors",
+   "title": "Photographs of Solum, 2005 to 2025 (credits.json: author and licence of each)",
+   "url": "https://commons.wikimedia.org/wiki/Category:Santo_Ant%C3%B3nio_dos_Olivais_%28Coimbra%29",
+   "read": "whole",
+   "file": "library/today26-commons-solum/credits.json"
+  }
+ ]
+}

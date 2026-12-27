@@ -1,0 +1,215 @@
+{
+ "id": "palacete-bandeira-de-neiva",
+ "kind": "palace",
+ "name": {
+  "en": "Palace of Professor Bandeira de Neiva",
+  "pt": "Palacete Bandeira de Neiva",
+  "ru": "Особняк профессора Бандейры де Нейвы"
+ },
+ "also": [
+  "Palacete da Rua Fernandes Tomás, 76",
+  "Antiga sede do IPPAR em Coimbra"
+ ],
+ "at": [
+  -8.428813,
+  40.20755
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1840,
+ "short": {
+  "en": "A palace squeezed into a narrow street: three floors, long iron balconies and a coat of arms in the gable. António Bandeira de Neiva, professor of law, had it built between 1840 and 1859.",
+  "pt": "Um palacete metido numa rua estreita: três pisos, longas varandas de ferro e um brasão no frontão. Mandou-o construir, entre 1840 e 1859, António Bandeira de Neiva, lente de Direito.",
+  "ru": "Дворец, втиснутый в узкую улицу: три этажа, длинные железные балконы и герб на фронтоне. Его построил между 1840 и 1859 годами Антониу Бандейра де Нейва, профессор права."
+ },
+ "life": [
+  {
+   "year": 1840,
+   "until": 1859,
+   "patron": "António da Cunha Pereira Bandeira de Neiva",
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "anjinho",
+    "franca"
+   ],
+   "text": {
+    "en": "The law professor António da Cunha Pereira Bandeira de Neiva bought the plot just north of the closed college of Estrela and began to build a rich palace on it. The works lasted until 1859.",
+    "pt": "O lente de Direito António da Cunha Pereira Bandeira de Neiva comprou o terreno logo a norte do extinto Colégio da Estrela e começou nele um sumptuoso palacete. As obras duraram até 1859.",
+    "ru": "Профессор права Антониу да Кунья Перейра Бандейра де Нейва купил участок к северу от закрытой коллегии Эштрела и начал строить богатый особняк. Работы шли до 1859 года."
+   }
+  },
+  {
+   "year": 1843,
+   "until": 1844,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "His mother came to own the old college next door, no later than the summer of 1844. She died that August. Living near her son may have been one of her reasons.",
+    "pt": "A mãe tornou-se dona do antigo colégio, mesmo ao lado, o mais tardar no verão de 1844. Morreu nesse agosto. Morar perto do filho pode ter sido uma das razões da compra.",
+    "ru": "Его мать стала хозяйкой старой коллегии по соседству, самое позднее летом 1844 года. В августе она умерла. Возможно, она хотела жить рядом с сыном."
+   }
+  },
+  {
+   "year": 1859,
+   "patron": "António da Cunha Pereira Bandeira de Neiva",
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "The professor asked the town to widen the little square by the church of Estrela, beside his palace, and offered to pay half of what it cost to buy out the owners. It was done.",
+    "pt": "O professor propôs à Câmara alargar o largo defronte da igreja da Estrela, junto ao palacete, e ofereceu-se para pagar metade das expropriações. Assim se fez.",
+    "ru": "Профессор предложил городу расширить площадь у церкви Эштрела, рядом с особняком, и взялся оплатить половину выкупа. Так и сделали."
+   }
+  },
+  {
+   "year": 1872,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "anjinho"
+   ],
+   "text": {
+    "en": "Bandeira de Neiva died in Coimbra. He had been born in Ançã in 1804 and taught law at the University from 1836 to 1868.",
+    "pt": "Bandeira de Neiva morreu em Coimbra. Nascera em Ançã em 1804 e ensinara Leis e Direito na Universidade de 1836 a 1868.",
+    "ru": "Бандейра де Нейва умер в Коимбре. Он родился в Ансане в 1804 году и с 1836 по 1868 год преподавал право в университете."
+   }
+  },
+  {
+   "year": 2004,
+   "about": true,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "franca",
+    "ippar"
+   ],
+   "text": {
+    "en": "By this time the house was the Coimbra office of IPPAR, the state institute that looked after the country’s old buildings.",
+    "pt": "Por esta altura, a casa era a sede em Coimbra do IPPAR, o instituto do Estado que cuidava do património arquitetónico.",
+    "ru": "В это время в доме работало коимбрское отделение IPPAR, государственного института охраны памятников."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1840,
+   "sure": "scholar",
+   "src": [
+    "anjinho",
+    "franca"
+   ],
+   "who": {
+    "en": "António da Cunha Pereira Bandeira de Neiva, then his heirs",
+    "pt": "António da Cunha Pereira Bandeira de Neiva, depois os herdeiros",
+    "ru": "Антониу да Кунья Перейра Бандейра де Нейва, затем наследники"
+   },
+   "how": {
+    "en": "He bought the land in 1840 and built the house. Later deeds of the college next door still name his heirs as the neighbours",
+    "pt": "Comprou o terreno em 1840 e fez a casa. Escrituras posteriores do colégio vizinho dão ainda os herdeiros como confinantes",
+    "ru": "Купил землю в 1840 году и построил дом. В более поздних бумагах соседней коллегии соседями ещё названы его наследники"
+   }
+  }
+ ],
+ "best": {
+  "from": 1859,
+  "to": 1872,
+  "sure": "scholar",
+  "src": [
+   "anjinho",
+   "mata"
+  ],
+  "text": {
+   "en": "Neiva was one of the known men of the town: a professor of law for more than thirty years and a nobleman of the king’s household. He could pay for a new square from his own purse. From his grandfather, who died in London, he had inherited English pounds. In his will he remembered the Misericórdia, which cared for the poor.",
+   "pt": "Neiva era uma das figuras da cidade: lente de Direito durante mais de trinta anos e fidalgo da Casa Real. Podia ajudar a pagar um largo do seu bolso. Do avô, falecido em Londres, herdara libras esterlinas. No testamento lembrou-se da Misericórdia, que cuidava dos pobres.",
+   "ru": "Нейва был в городе человеком известным: больше тридцати лет профессор права и дворянин королевского дома. Он мог из своего кармана помочь с новой площадью. От деда, умершего в Лондоне, ему достались английские фунты. В завещании он не забыл Мизерикордию, братство помощи бедным."
+  }
+ },
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "photo01"
+  ],
+  "text": {
+   "en": "In August 2025 the house was closed and a sign on the balcony offered it for rent. The front, the iron and the coat of arms look whole in the photograph and are seen from the street.",
+   "pt": "Em agosto de 2025 a casa estava fechada, com um cartaz de «arrenda-se» na varanda. A frontaria, os ferros e o brasão parecem inteiros na fotografia e veem-se da rua.",
+   "ru": "В августе 2025 года дом был закрыт, на балконе висело объявление о сдаче. На снимке фасад, решётки и герб целы, их видно с улицы."
+  }
+ },
+ "told": {
+  "en": "You have to lean back to see it whole, because the street is so narrow. Three floors, iron balconies as fine as lace, and high up in the gable a coat of arms between stone garlands. This was the house of a professor. António Bandeira de Neiva was born in Ançã in 1804 and taught law at the University for more than thirty years. In 1840 he bought this plot, next to the old college of Estrela, which had been closed with all the monasteries. Then he built, and he was in no hurry: the work took nineteen years. While it went on, his mother became the owner of the college next door. When the house was ready, he still lacked one thing, room in front of it. So he went to the town council. Widen the square, he said, and I will pay half. And the square was widened. He died in 1872. In our time the state office that looked after old buildings worked here. It could hardly have found a better place.",
+  "pt": "É preciso inclinar a cabeça para trás para a ver toda, tão estreita é a rua. Três pisos, varandas de ferro finas como renda e, no alto do frontão, um brasão entre grinaldas de pedra. Era a casa de um professor. António Bandeira de Neiva nasceu em Ançã em 1804 e ensinou Direito na Universidade durante mais de trinta anos. Em 1840 comprou este terreno, ao lado do Colégio da Estrela, encerrado com todos os conventos. Depois construiu, e sem pressa: as obras levaram dezanove anos. Entretanto a mãe tornou-se dona do colégio vizinho. Pronta a casa, faltava-lhe ainda uma coisa: espaço à frente. Foi então à Câmara. Alarguem o largo, disse, e eu pago metade. E o largo alargou-se. Morreu em 1872. No nosso tempo trabalhou aqui o instituto do Estado que cuidava dos edifícios antigos. Dificilmente acharia melhor casa.",
+  "ru": "Чтобы увидеть его целиком, надо запрокинуть голову, так узка улица. Три этажа, железные балконы, тонкие, как кружево, а высоко на фронтоне герб между каменными гирляндами. Это был дом профессора. Антониу Бандейра де Нейва родился в Ансане в 1804 году и больше тридцати лет преподавал в университете право. В 1840 году он купил этот участок рядом со старой коллегией Эштрела, закрытой вместе со всеми монастырями. И стал строить, не торопясь: работы заняли девятнадцать лет. За это время его мать стала хозяйкой соседней коллегии. Когда дом был готов, не хватало одного: места перед ним. Профессор пошёл в городской совет. Расширьте площадь, сказал он, а я заплачу половину. И площадь расширили. Он умер в 1872 году. В наше время здесь работало государственное ведомство, которое берегло старые здания. Лучшего дома ему было не найти."
+ },
+ "looks": [
+  {
+   "from": 1859,
+   "sure": "document",
+   "src": [
+    "photo01"
+   ],
+   "text": "Street front (east) of ground floor and two upper floors, in at least three parts between rusticated and flat limestone pilasters, walls white. Middle part three windows wide under a triangular pediment with an oval coat of arms, a crest and hanging garlands; ground floor there: arched door between two segment-headed windows with red scrolled iron grilles; on each upper floor three balcony windows with fan-shaped glazing bars and straight cornices on one long balcony with red cast or wrought iron lacework. Side parts about two windows wide: sash windows on the first floor, balcony windows with their own iron balcony on the second, a further door on the north side; string course over the ground floor, parapet cornice with stone urns. In the street the house is three floors high; towards the town wall and the lower town (west) the ground falls, and the back must show more: not seen by us."
+  }
+ ],
+ "open": [
+  "The number of the house. Pedro França (2004) says outright that Neiva’s residence in Rua Fernandes Tomás, with quartered arms, is the house where IPPAR worked; that IPPAR had n.º 76 comes only from a line of a business directory. It agrees with the plot «north of the college» (Anjinho), with the church next door (n.º 82) and with the arms in the photograph. The outline is 1154.",
+  "When his mother bought the college: Anjinho did not find the deed; it lies between January 1843 and the summer of 1844.",
+  "Isabel Anjinho gives the arms no reading. Pedro França (2004) calls them quartered, with the arms of Cunha, Pereira, Bandeira and Neiva; Sanches de Baena, quoted there, speaks of new arms given by King Luís.",
+  "A note of 2011 in the same forum says that the family’s stone of arms is «disfigured»; in the photograph of 2025 the shield in the gable looks whole. It may be another stone, in Ançã.",
+  "Who designed the house; who owned it between the heirs and the State; whose it is now.",
+  "Our file of house ages gives this outline 1700 to 1995, likeliest 1808; the documents say 1840 to 1859."
+ ],
+ "sources": [
+  {
+   "id": "anjinho",
+   "title": "Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (master thesis, Universidade de Coimbra)",
+   "author": "Isabel Anjinho",
+   "year": 2008,
+   "page": "pp. 12, 26-28, 48-50 and note 243",
+   "url": "https://estudogeral.uc.pt/handle/10316/31085",
+   "read": "pages",
+   "file": "library/anjinho-2008/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-anjinho-2008.pdf"
+  },
+  {
+   "id": "franca",
+   "title": "Família Cunha Pereira Bandeira de Neiva (forum of geneall.net)",
+   "author": "Pedro França",
+   "year": 2004,
+   "url": "https://geneall.net/pt/forum/61741/familia-cunha-pereira-bandeira-de-neiva/",
+   "read": "whole",
+   "file": "library/web/geneall-net-pt-forum-61741-familia-cunha-pereira-bandeira-de-neiva-385c9f/text.txt"
+  },
+  {
+   "id": "ippar",
+   "title": "Address of the regional office of IPPAR in Coimbra, Rua Fernandes Tomás 76",
+   "url": "https://www.tuugo.pt/Companies/ippar-inst.-portugues-do-patrimonio-arquitectonico/0240003609351",
+   "read": "quoted",
+   "closed": "A line of a business directory, seen in a web search."
+  },
+  {
+   "id": "mata",
+   "title": "A Misericórdia de Coimbra: benfeitores e assistidos (1668-1910)",
+   "author": "Cristóvão da Mata",
+   "year": 2012,
+   "page": "note 23 (will of 2 August 1871)",
+   "url": "https://dl.uc.pt/bitstream/10316.2/39433/1/a_misericordia_de_coimbra_benfeitores.pdf",
+   "read": "pages",
+   "file": "library/web/dl-uc-pt-bitstream-10316-2-39433-1-a-misericordia-de-coimbra-benfeitor-0c8dbf/text.txt"
+  },
+  {
+   "id": "photo01",
+   "title": "Rua Fernandes Tomás, Coimbra, em Agosto 2025 - Foto 01 (Wikimedia Commons, CC BY-SA 4.0)",
+   "author": "Threeohsix",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Rua_Fernandes_Tom%C3%A1s,_Coimbra,_em_Agosto_2025_-_Foto_01.jpg",
+   "read": "whole",
+   "file": "library/web/commons-wikimedia-org-wiki-file-rua-fernandes-tom-s-coimbra-em-agosto-4cfb09/original.html"
+  }
+ ]
+}

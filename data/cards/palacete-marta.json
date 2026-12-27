@@ -1,0 +1,291 @@
+{
+ "id": "palacete-marta",
+ "kind": "villa",
+ "name": {
+  "en": "Palacete Marta",
+  "pt": "Palacete Marta",
+  "ru": "Особняк Марта"
+ },
+ "also": [
+  "Casa dos Martas",
+  "Casa da Família Marta",
+  "Antiga sede da Académica (AAC/OAF)"
+ ],
+ "at": [
+  -8.420042,
+  40.207175
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1905,
+ "short": {
+  "en": "A pale blue corner house by the aqueduct with a front of stone carved like lace. The Marta family built it; for years it was the home of Académica, the students' football club, bought with gifts from its members.",
+  "pt": "Uma casa de esquina azul-clara junto ao aqueduto, com uma frente de pedra lavrada como renda. Foi da família Marta; durante anos foi a sede da Académica, comprada com donativos dos sócios.",
+  "ru": "Бледно-голубой угловой дом у акведука, с каменным фасадом, резным, как кружево. Его построила семья Марта, а потом здесь много лет была штаб-квартира студенческого футбольного клуба «Академика», купленная на пожертвования."
+ },
+ "life": [
+  {
+   "year": 1905,
+   "about": true,
+   "what": "built",
+   "patron": "família Marta",
+   "master": "Augusto de Carvalho da Silva Pinto (attributed); João Machado",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "The house rose in the new quarter laid out over the gardens of the monks of Santa Cruz. The drawing is ascribed to the architect Silva Pinto; the year and the name of the first Marta are not recorded in what we read. He came to Coimbra in 1895, so it is later than that.",
+    "pt": "A casa ergueu-se no bairro novo, traçado sobre a quinta dos frades de Santa Cruz. O desenho é atribuído ao arquiteto Silva Pinto; o ano e o nome do primeiro Marta não constam do que lemos. O arquiteto veio para Coimbra em 1895, por isso é posterior.",
+    "ru": "Дом появился в новом квартале на месте садов монахов Санта-Круш. Рисунок приписывают архитектору Силве Пинту. Ни года, ни имени первого Марты в прочитанном нет. Архитектор приехал в Коимбру в 1895 году, значит, дом моложе."
+   }
+  },
+  {
+   "year": 1905,
+   "about": true,
+   "what": "added",
+   "master": "João Machado (1862-1925)",
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "João Machado's workshop carved the door and the balcony over it: pillars with leaves and small musicians, medallions, garlands of flowers. He borrowed from the Renaissance masters whose work stood all round him in Coimbra.",
+    "pt": "A oficina de João Machado lavrou a porta e a varanda que a encima: pilastras com folhagens e pequenos músicos, medalhões, grinaldas de flores. Inspirou-se nos mestres do Renascimento, cuja obra tinha à volta, em Coimbra.",
+    "ru": "Мастерская Жуана Машаду вырезала дверь и балкон над ней: пилястры с листвой и маленькими музыкантами, медальоны, гирлянды цветов. Образцы были рядом: работы мастеров Возрождения стоят в Коимбре повсюду."
+   }
+  },
+  {
+   "year": 1974,
+   "about": true,
+   "what": "sold",
+   "patron": "sócios do Clube Académico de Coimbra",
+   "sure": "press",
+   "src": [
+    "coolectiva"
+   ],
+   "text": {
+    "en": "That year the students' association gave up its football section, and a new club took over the players. Almost a hundred members gave money so that the club could buy this house for its seat.",
+    "pt": "Nesse ano a Associação Académica extinguiu a secção de futebol e um clube novo ficou com a equipa. Quase cem sócios deram dinheiro para comprar esta casa para sede.",
+    "ru": "В тот год студенческая ассоциация закрыла футбольную секцию, и команду принял новый клуб. Почти сто человек дали деньги, чтобы купить этот дом под штаб-квартиру."
+   }
+  },
+  {
+   "year": 2010,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "cavalo",
+    "move"
+   ],
+   "text": {
+    "en": "After years of standing empty the house opened on 19 May as a restaurant and bar, Still Is. The walls were papered with pages from the club's history; Eusébio came to the opening.",
+    "pt": "Depois de anos ao abandono, a casa abriu a 19 de maio como restaurante e bar, o Still Is. As paredes foram forradas com páginas da história do clube; Eusébio veio à inauguração.",
+    "ru": "Дом годами стоял пустым, а 19 мая открылся как ресторан и бар «Still Is». Стены оклеили страницами из истории клуба, на открытие приехал Эузебиу."
+   }
+  },
+  {
+   "year": 2016,
+   "what": "sold",
+   "sure": "press",
+   "src": [
+    "ndc"
+   ],
+   "text": {
+    "en": "The club was deep in debt and wanted a million euros for the house. A plan to have the members buy it together failed. On 16 December a local paper wrote that one single member, unnamed, had offered to take it, if the meeting that night agreed.",
+    "pt": "O clube, muito endividado, pedia um milhão de euros pela casa. Falhou o plano de os sócios a comprarem em conjunto. A 16 de dezembro, um jornal local noticiou que um só sócio, sem nome divulgado, se oferecera para ficar com ela, se a assembleia dessa noite aceitasse.",
+    "ru": "Клуб был в долгах и просил за дом миллион евро. План выкупить его вскладчину провалился. 16 декабря местная газета написала, что дом готов взять один-единственный член клуба, имени не назвали; решать должно было собрание в тот же вечер."
+   }
+  },
+  {
+   "year": 2020,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "coolectiva"
+   ],
+   "text": {
+    "en": "In October a new grill restaurant, Papa, took over the house and its yard, after the bars Still Is and Steel. The name comes from the roundabout outside, where there is a monument to Pope John Paul II.",
+    "pt": "Em outubro, um restaurante novo, o Papa, ficou com a casa e o pátio, depois dos bares Still Is e Steel. O nome vem da rotunda em frente, onde há um monumento ao papa João Paulo II.",
+    "ru": "В октябре дом и двор занял новый ресторан «Папа», до него здесь были бары «Still Is» и «Steel». Название от круглой площади у входа, где стоит памятник папе Иоанну Павлу II."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1905,
+   "to": 1974,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "who": {
+    "en": "The Marta family",
+    "pt": "Família Marta",
+    "ru": "Семья Марта"
+   },
+   "how": {
+    "en": "Built it for themselves",
+    "pt": "Mandou-a construir",
+    "ru": "Построила для себя"
+   }
+  },
+  {
+   "from": 1974,
+   "to": 2016,
+   "about": true,
+   "sure": "press",
+   "src": [
+    "coolectiva",
+    "ndc"
+   ],
+   "who": {
+    "en": "Clube Académico de Coimbra, later Académica (AAC/OAF)",
+    "pt": "Clube Académico de Coimbra, depois Académica (AAC/OAF)",
+    "ru": "Клуб «Академику де Коимбра», позже «Академика»"
+   },
+   "how": {
+    "en": "Bought with the gifts of almost a hundred members",
+    "pt": "Comprada com donativos de quase cem sócios",
+    "ru": "Купил на пожертвования почти ста человек"
+   }
+  },
+  {
+   "from": 2016,
+   "about": true,
+   "sure": "press",
+   "src": [
+    "ndc"
+   ],
+   "who": {
+    "en": "A member of the club, not named",
+    "pt": "Um sócio do clube, não nomeado",
+    "ru": "Член клуба, имя не названо"
+   },
+   "how": {
+    "en": "Offered to buy it in December 2016. Whether the club agreed, and whether a deed was signed, we have not seen",
+    "pt": "Propôs comprá-la em dezembro de 2016. Se o clube aceitou e se houve escritura, não vimos",
+    "ru": "Предложил купить в декабре 2016 года. Согласился ли клуб и был ли договор, мы не видели"
+   }
+  }
+ ],
+ "best": {
+  "from": 1974,
+  "to": 2009,
+  "sure": "press",
+  "src": [
+   "coolectiva",
+   "cavalo"
+  ],
+  "text": {
+   "en": "The years of the club. The house was the seat of Académica's football, and students who came in then still remember the pork sandwiches of its bar. Almost a hundred members had paid for it out of their own pockets.",
+   "pt": "Os anos do clube. A casa era a sede do futebol da Académica, e quem por lá passou em estudante ainda recorda as bifanas do bar. Quase cem sócios tinham-na pago do seu bolso.",
+   "ru": "Клубные годы. Здесь была штаб-квартира футбольной «Академики», и те, кто заходил сюда студентом, до сих пор вспоминают бутерброды с мясом в баре. Почти сто членов клуба заплатили за дом из своего кармана."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "coolectiva",
+   "osm"
+  ],
+  "text": {
+   "en": "A restaurant, Papa, Rua Alexandre Herculano 37. The house stands and is cared for, so one can sit down behind the carved door.",
+   "pt": "É um restaurante, o Papa, na Rua Alexandre Herculano, 37. A casa está de pé e tratada, e pode comer-se por trás da porta lavrada.",
+   "ru": "Здесь ресторан «Папа», улица Алешандре Эркулану, 37. Дом цел и ухожен, и за резной дверью можно поесть."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "anacleto"
+   ],
+   "text": {
+    "en": "Look at the tops of the pillars beside the door. Among the leaves the carver hid little cupids, and every one of them is playing music.",
+    "pt": "Olhe para o alto das pilastras, ao lado da porta. No meio da folhagem o canteiro escondeu pequenos cupidos, e todos tocam música.",
+    "ru": "Посмотрите на верх пилястр у двери. Среди листвы резчик спрятал маленьких амуров, и все они играют на музыкальных инструментах."
+   }
+  }
+ ],
+ "told": {
+  "en": "Stop at the corner and look at the door. The stone round it is cut so fine that it seems soft. The carver was João Machado, one of the best-known craftsmen of the Escola Livre, the town's free school of drawing. He put in leaves, medallions, garlands and, on top of the pillars, small cupids with musical instruments. The house was built for the Marta family some time after 1895; the drawing is ascribed to the architect Silva Pinto. Then came football. In 1974 the students' association gave up its team, and a new club had to begin again. Almost a hundred people put money together and bought this house for it. For years it was the seat of Académica. Later it stood empty, became a bar with the club's history on the walls, and in 2016, when the club was in debt, it was put up for sale at a million euros. In 2020 a restaurant called Papa opened here, named for the square outside, which is the Pope's.",
+  "pt": "Pare na esquina e olhe para a porta. A pedra à volta está tão finamente cortada que parece mole. O canteiro foi João Machado, um dos artífices mais conhecidos da Escola Livre das Artes do Desenho. Pôs folhas, medalhões, grinaldas e, no alto das pilastras, pequenos cupidos com instrumentos de música. A casa foi feita para a família Marta, algum tempo depois de 1895; o desenho é atribuído ao arquiteto Silva Pinto. Depois veio o futebol. Em 1974 a Associação Académica deixou a equipa, e um clube novo teve de recomeçar. Quase cem pessoas juntaram dinheiro e compraram-lhe esta casa. Durante anos foi a sede da Académica. Mais tarde esteve vazia, foi um bar com a história do clube nas paredes e, em 2016, com o clube endividado, foi posta à venda por um milhão de euros. Em 2020 abriu aqui um restaurante chamado Papa, por causa da praça em frente, que é a do papa.",
+  "ru": "Остановитесь на углу и посмотрите на дверь. Камень вокруг неё вырезан так тонко, что кажется мягким. Резал его Жуан Машаду, один из самых известных мастеров «Вольной школы» рисования в Коимбре. Здесь листья, медальоны, гирлянды, а наверху пилястр маленькие амуры с музыкальными инструментами. Дом построили для семьи Марта где-то после 1895 года; рисунок приписывают архитектору Силве Пинту. Потом пришёл футбол. В 1974 году студенческая ассоциация отказалась от команды, и новому клубу пришлось начинать заново. Почти сто человек сложились и купили для него этот дом. Много лет здесь была штаб-квартира «Академики». Позже дом пустовал, потом был баром с историей клуба на стенах, а в 2016 году, когда клуб увяз в долгах, его выставили за миллион евро. В 2020 году здесь открылся ресторан «Папа»: площадь у входа носит имя папы римского."
+ },
+ "looks": [
+  {
+   "from": 1905,
+   "sure": "document",
+   "src": [
+    "anacleto"
+   ],
+   "text": "Corner house of two floors on a low base, with attic: the corner itself is rounded and faced from top to bottom in pale limestone, with an arched door below, a twin arched window behind a small balcony above and a stone balustrade on top. Walls either side pale blue, stone frames and string courses, white sashes, hipped orange tile roof with a tall stone-framed dormer. Two carved pilasters each side of the door with leafy capitals; between them flat panels with medallions and urns with stems; a frieze of garlands with a medallion in the middle. Seen in colour photographs of about 2010; the first colour of the walls is not known."
+  }
+ ],
+ "open": [
+  "The year of building and the first owner's name. Anacleto gives neither; our 1905 stands only for between 1895 and 1925.",
+  "Silva Pinto's authorship is an attribution; the drawings were not found.",
+  "Whether the club bought the house in 1974 or a little after, and from whom.",
+  "Who has owned it since 2016. The press says only that a member of the club made an offer."
+ ],
+ "sources": [
+  {
+   "id": "anacleto",
+   "author": "Regina Anacleto",
+   "title": "Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, in Belas-Artes, Revista e Boletim da Academia Nacional de Belas-Artes, 32-34 (2013-2016), pp. 127-186",
+   "year": 2016,
+   "url": "https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf",
+   "read": "pages",
+   "file": "library/web/academiabelasartes-pt-wp-content-uploads-2020-02-revista-boletim-n-32-fb71cf/anacleto-2016-coimbra-alargamento-do-espaco-urbano-no-cotovelo-dos-seculos-xix-web-fb71cf.pdf",
+   "page": "pp. 164-166, 180, 184, figs. 33-35, 52 (with photographs)"
+  },
+  {
+   "id": "coolectiva",
+   "author": "Coimbra Coolectiva",
+   "title": "Preparem os estômagos que o Papa chegou (8 October 2020), archived copy",
+   "url": "https://web.archive.org/web/20260519062605id_/https://coimbracoolectiva.pt/historias/comes-bebes/preparem-os-estomagos-que-o-papa-esta-a-chegar/",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-2024id-https-coimbracoolectiva-pt-historias-comes-d54ba7/original.html",
+   "year": 2020
+  },
+  {
+   "id": "ndc",
+   "author": "Notícias de Coimbra",
+   "title": "Antiga sede da Académica nas mãos de «brioso missionário»",
+   "url": "https://www.noticiasdecoimbra.pt/missionario-compra-sede-da-academica/",
+   "read": "whole",
+   "file": "library/web/noticiasdecoimbra-pt-missionario-compra-sede-da-academica-462a4b/original.html",
+   "year": 2016
+  },
+  {
+   "id": "cavalo",
+   "author": "Blog Cavalo Selvagem, with a local newspaper's report",
+   "title": "Antiga sede da AAC/OAF, Arcos do Jardim",
+   "url": "http://cavalinhoselvagem.blogspot.com/2010/05/antiga-sede-da-aacoaf-arcos-do-jardim.html",
+   "read": "whole",
+   "file": "library/web/cavalinhoselvagem-blogspot-com-2010-05-antiga-sede-da-aacoaf-arcos-do-cbe180/original.html",
+   "year": 2010
+  },
+  {
+   "id": "move",
+   "author": "Move Notícias",
+   "title": "Roteiro: Still Is",
+   "url": "https://www.movenoticias.com/2013/03/roteiro-still-is/",
+   "read": "whole",
+   "file": "library/web/movenoticias-com-2013-03-roteiro-still-is-96e5ea/original.html",
+   "year": 2013
+  },
+  {
+   "id": "osm",
+   "author": "OpenStreetMap contributors",
+   "title": "Restaurant Papa, Rua Alexandre Herculano 37 (node 2136254390), looked up December 2026",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/node/2136254390",
+   "read": "whole",
+   "closed": "a record of the open map, read through its interface; not a page to keep"
+  }
+ ]
+}

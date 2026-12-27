@@ -1,0 +1,78 @@
+--- a/lib/town/houses.ts
++++ b/lib/town/houses.ts
+@@ -3,6 +3,8 @@
+ import { archCurve, facade, turned, type Facade } from '../../src/world3d/landmarks/parts.ts';
+ import type { Detail, MeshKit } from './build.ts';
+ import type { Ground, House, P } from './city.ts';
++import { dressed } from './fronts.ts';
++import { isPavilion, pavilion } from './pavilion.ts';
+ import { SHOP_DEEP, shopShut, shopWares, type Trade } from './wares.ts';
+ 
+ // The ordinary houses of every time, each made up from its seed: what is under the roof (floors, walls, jetty), the openings of every
+@@ -18,11 +20,11 @@
+ 
+ type Pane = 'sash' | 'casement' | 'shutter' | 'half' | 'dark' | 'door' | 'halfdoor' | 'shop' | 'stall' | 'taberna' | 'loggia' | 'plain' | 'inner' | 'lattice';
+ /** An opening: its middle along the face, half its width, from y0 to y1 over its floor (springing line, when `rise` makes an arch over it). */
+-type Hole = { u: number; half: number; y0: number; y1: number; rise?: number; pane: Pane; colour?: string; balcony?: 'iron' | 'solid' | 'timber'; sill?: boolean; awning?: string; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string };
++export type Hole = { u: number; half: number; y0: number; y1: number; rise?: number; pane: Pane; colour?: string; balcony?: 'iron' | 'solid' | 'timber'; sill?: boolean; awning?: string; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
+ type Face = 'front' | 'back' | 'left' | 'right';
+-type Side = { f: Facade; l: number; face: Face; party: boolean; first: boolean };
++export type Side = { f: Facade; l: number; face: Face; party: boolean; first: boolean };
+ type Roof = { form: 'eaves' | 'gable' | 'hip' | 'flat'; tile: string; /** rise over run */ pitch: number; over: number; under?: string };
+-type Look = {
++export type Look = {
+   wall: string; /** the ground floor, where it is of something else */ low?: string; /** a band along the foot of the walls: of what, how high */ base?: readonly [string, number];
+   /** round the openings: of what, how wide (0: none); how deep they lie */ band: string; wide: number; deep: number;
+   /** each floor's height, the ground floor first */ floors: number[]; roof: Roof;
+@@ -38,10 +40,10 @@
+ export type Style = 'roman' | 'andalusi' | 'medieval' | 'modest' | 'iron' | 'villa' | 'block' | 'farm';
+ /** The year a house's front is of: what is known of it, else the time of the town it stands in. */
+ export const madeIn = (h: Pick<House, 'built' | 'seed'>, year: number) => h.built ?? (year < 1800 ? year : year < 1900 ? (dice(h.seed, 90) < 0.96 ? 1800 : 1868) : year < 2000 ? (dice(h.seed, 90) < 0.55 ? 1810 : 1905) : 1960);
+-export function styleOf(h: Pick<House, 'built' | 'seed' | 'floors' | 'kind'>, year: number): Style {
++export function styleOf(h: Pick<House, 'built' | 'seed' | 'floors' | 'kind' | 'old'>, year: number): Style {
+   if (year < 600) return 'roman';
+   if (year < 1100) return 'andalusi';
+-  if (year < 1560) return 'medieval';
++  if (year < 1560 || h.old) return 'medieval';
+   const y = madeIn(h, year);
+   if (h.kind === 'farm' && y < 1922) return 'farm';
+   return y < 1862 ? 'modest' : y < 1922 ? 'iron' : y < 1950 ? 'villa' : h.floors <= 2 ? 'villa' : 'block';
+@@ -54,7 +56,7 @@
+ }
+ const bayAt = (l: number, n: number, k: number) => ((k + 0.5) / n - 0.5) * (l - 0.5);
+ /** Where along its front a house has its door (m to the right of the middle, seen from the street): scripts/town/plots.mjs puts the floor at the street's level there. */
+-export function doorOf(h: Pick<House, 'seed' | 'kind' | 'built' | 'floors'>, year: number, l: number) { const b = bays(h, styleOf(h, year), l); return bayAt(l, b.n, b.door); }
++export function doorOf(h: Pick<House, 'seed' | 'kind' | 'built' | 'floors' | 'old'>, year: number, l: number) { const b = bays(h, styleOf(h, year), l); return bayAt(l, b.n, b.door); }
+ 
+ // ---- the parts ----
+ 
+@@ -122,7 +124,7 @@
+       if (look.wide && holes.length < 7) { kit.material = look.band; panel(o.u - o.half - look.wide, o.u + o.half + look.wide, y + (o.apron ? APRON : o.y0 - (o.y0 > 0.3 ? look.wide : 0)), y + o.y1 + (o.rise ?? 0) * 0.8 + look.wide, 0.045); }
+       kit.material = o.pane === 'shutter' ? o.colour ?? 'shutter' : o.pane === 'door' ? o.colour ?? 'door' : o.pane === 'half' || o.pane === 'halfdoor' || o.pane === 'stall' || o.pane === 'dark' ? 'dark' : o.pane === 'taberna' ? o.trade === 'shut' ? 'timber' : 'dark' : 'glass';
+       panel(o.u - o.half, o.u + o.half, y + o.y0, y + o.y1 + (o.rise ?? 0) * 0.8, 0.08);
+-      if (o.balcony) balcony(f, o.u - o.half - 0.3, o.u + o.half + 0.3, y + 0.02, o.balcony === 'solid' ? 1.1 : 0.55, o.balcony, wall, look.band, detail);
++      if (o.balcony) balcony(f, o.rail?.[0] ?? o.u - o.half - 0.3, o.rail?.[1] ?? o.u + o.half + 0.3, y + 0.02, o.balcony === 'solid' ? 1.1 : 0.55, o.balcony, wall, look.band, detail);
+     }
+     return;
+   }
+@@ -148,7 +150,9 @@
+     kit.quad(at(a, y + o.y0, 0), at(b, y + o.y0, 0), at(b, y + o.y0, -d), at(a, y + o.y0, -d), UP);
+     for (let i = 0; i < inner.length - 1; i++) { const p = inner[i], q = inner[i + 1]; kit.quad(at(o.u + p[0], spring + p[1], 0), at(o.u + q[0], spring + q[1], 0), at(o.u + q[0], spring + q[1], -d), at(o.u + p[0], spring + p[1], -d), v3(0, -1, 0).addScaledVector(side(1), -(p[0] + q[0]) * 0.6)); }
+     pane(f, o, y, -d, look, detail, plain);
+-    if (o.balcony && o.pane !== 'loggia') balcony(f, L - 0.18, R + 0.18, y + 0.02, o.balcony === 'solid' ? 1.1 : 0.55, o.balcony, wall, look.band, detail);
++    if (o.board) { const low = spring + rise + s + 0.32; if (low + 0.3 < y1) { kit.material = o.board[0]; f.block(o.board[1], o.board[2], low, Math.min(low + 0.5, y1 - 0.06), 0, 0.09); } }
++    if (o.hood) { const low = spring + rise + s + 0.02, tip = low + 0.42; kit.material = look.band; for (const e of [L - 0.08, R + 0.08]) { const k = e < o.u ? 1 : -1, q = [at(e, low, 0.12), at(e, low + 0.13, 0.12), at(o.u, tip, 0.12), at(o.u, tip - 0.13, 0.12)] as const; kit.quad(...q, out); kit.quad(at(e, low + 0.13, 0), at(o.u, tip, 0), at(o.u, tip, 0.12), at(e, low + 0.13, 0.12), UP); kit.quad(at(e, low, 0), at(o.u, tip - 0.13, 0), at(o.u, tip - 0.13, 0.12), at(e, low, 0.12), v3(0, -1, 0).addScaledVector(side(1), k * 0.4)); } }
++    if (o.balcony && o.pane !== 'loggia') balcony(f, o.rail?.[0] ?? L - 0.18, o.rail?.[1] ?? R + 0.18, y + 0.02, o.balcony === 'solid' ? 1.1 : 0.55, o.balcony, wall, look.band, detail);
+     if (o.pane === 'loggia') { kit.material = o.colour ?? wall; f.block(a, b, y + 0.02, y + 1, -0.12, 0.06); }
+     from = R;
+   }
+@@ -593,7 +597,8 @@
+ function plan(h: House, year: number, ground?: Ground) {
+   const a = h.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), at = (u: number, v: number): P => [h.at[0] + oz * u - ox * v, h.at[1] - ox * u - oz * v];
+   const ring = h.outline ? h.outline.slice() as P[] : [at(-h.w / 2, 0), at(h.w / 2, 0), at(h.w / 2, h.d), at(-h.w / 2, h.d)], style = styleOf(h, year), four = ring.length === 4;
+-  const look = style === 'roman' ? roman(h, ground) : style === 'andalusi' ? andalusi(h) : style === 'medieval' ? medieval(h, year) : style === 'farm' ? farm(h, year) : style === 'modest' ? aproned(modest(h, year), h, year < 1800 ? 0 : 0.16) : style === 'iron' ? aproned(iron(h, year), h, 0.4) : style === 'villa' ? villa(h, year) : block(h, year);
++  let look = isPavilion(h, year) ? pavilion(h) : style === 'roman' ? roman(h, ground) : style === 'andalusi' ? andalusi(h) : style === 'medieval' ? medieval(h, year) : style === 'farm' ? farm(h, year) : style === 'modest' ? aproned(modest(h, year), h, year < 1800 ? 0 : 0.16) : style === 'iron' ? aproned(iron(h, year), h, 0.4) : style === 'villa' ? villa(h, year) : block(h, year);
++  look = dressed(look, h, year, doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w));
+   if (h.land) { look.land = landBy(h); look.door = doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w); look.room = h.room; }
+   return { ring, style, look, court: four && Math.min(h.w, h.d) >= 7.5 && (h.kind === 'domus' || h.kind === 'court'), cut: four && h.d > 10.5 && style !== 'block' && h.floors > 1 && dice(h.seed, 95) < 0.45 ? mix(0.58, 0.72, dice(h.seed, 96)) : 1 };
+ }

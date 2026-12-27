@@ -1,0 +1,335 @@
+{
+ "id": "observatorio-de-santa-clara",
+ "kind": "other",
+ "name": {
+  "en": "Observatory of Santa Clara",
+  "pt": "Observatório Astronómico de Santa Clara",
+  "ru": "Обсерватория Санта-Клары"
+ },
+ "also": [
+  "Observatório Geofísico e Astronómico da Universidade de Coimbra",
+  "Observatório de Almas de Freire"
+ ],
+ "at": [
+  -8.444087,
+  40.199014
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1947,
+ "short": {
+  "en": "A white building with a clock tower and small domes among olive trees. It was built in 1947–1951, when Salazar's builders pulled down the old observatory in the University court. The sun is photographed here nearly every clear day.",
+  "pt": "Um edifício branco com torre do relógio e pequenas cúpulas entre oliveiras. Fez-se em 1947-1951, quando as obras de Salazar deitaram abaixo o velho observatório do Pátio da Universidade. Aqui fotografa-se o Sol quase todos os dias claros.",
+  "ru": "Белое здание с часовой башней и маленькие купола среди олив. Построено в 1947–1951 годах, когда строители Салазара снесли старую обсерваторию в университетском дворе. Почти каждый ясный день здесь снимают Солнце."
+ },
+ "life": [
+  {
+   "year": 1925,
+   "what": "event",
+   "patron": "Francisco Miranda da Costa Lobo",
+   "sure": "scholar",
+   "src": [
+    "ciencia",
+    "carrasco",
+    "klvana"
+   ],
+   "text": {
+    "en": "The story of the instrument begins elsewhere. Professor Francisco da Costa Lobo got a machine that takes pictures of the sun in one colour of light, a near copy of the one at Meudon near Paris. It stood on the Cumeada hill, across the river, and worked from 1926.",
+    "pt": "A história do instrumento começa noutro lado. O professor Francisco da Costa Lobo obteve uma máquina que retrata o Sol numa só cor de luz, quase igual à de Meudon, junto a Paris. Ficou na Cumeada, do outro lado do rio, e trabalhou desde 1926.",
+    "ru": "История прибора началась в другом месте. Профессор Франсишку да Кошта Лобу добыл машину, которая снимает Солнце в свете одного цвета, почти копию прибора из Мёдона под Парижем. Она стояла за рекой, на Кумеаде, и работала с 1926 года."
+   }
+  },
+  {
+   "year": 1947,
+   "what": "founded",
+   "patron": "Portuguese state (CAPOCUC)",
+   "master": "Edgard Duarte de Almeida",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "On 3 October work began on the main building, among the olives of Almas de Freire. The architect was Edgard Duarte de Almeida. The state's commission for the new University city paid: it wanted the old observatory out of the University court.",
+    "pt": "A 3 de outubro começou o edifício central, entre as oliveiras de Almas de Freire. O arquiteto era Edgard Duarte de Almeida. Pagava a comissão do Estado para a Cidade Universitária, que queria tirar o velho observatório do Pátio.",
+    "ru": "3 октября среди олив Алмаш-де-Фрейре начали строить главное здание. Архитектором был Эдгар Дуарте де Алмейда. Платила государственная комиссия университетского городка: ей надо было убрать старую обсерваторию из двора."
+   }
+  },
+  {
+   "year": 1950,
+   "what": "built",
+   "master": "Álvaro da Fonseca",
+   "sure": "document",
+   "src": [
+    "rosmaninho",
+    "sipa"
+   ],
+   "text": {
+    "en": "The main building was ready on 9 January. Álvaro da Fonseca drew the rest: the six houses for the instruments, five dwellings, the director's among them, a workshop and a garage.",
+    "pt": "O edifício central ficou pronto a 9 de janeiro. Álvaro da Fonseca desenhou o resto: os seis pavilhões dos instrumentos, cinco moradias, entre elas a do diretor, uma oficina e uma garagem.",
+    "ru": "9 января главное здание было готово. Остальное начертил Алвару да Фонсека: шесть домиков для приборов, пять жилых домов, в том числе директорский, мастерскую и гараж."
+   }
+  },
+  {
+   "year": 1951,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "It was opened on 22 November, on the same day as the new Faculty of Letters. The old observatory had been pulled down that spring.",
+    "pt": "Abriu a 22 de novembro, no mesmo dia que a nova Faculdade de Letras. O velho observatório fora demolido nessa primavera.",
+    "ru": "Открыли её 22 ноября, в один день с новым филологическим факультетом. Старую обсерваторию снесли той же весной."
+   }
+  },
+  {
+   "year": 1969,
+   "about": true,
+   "what": "moved",
+   "sure": "scholar",
+   "src": [
+    "ciencia"
+   ],
+   "text": {
+    "en": "The mathematician Alberto Simões da Silva wrote this year how he had moved the sun machine over from the Cumeada and set it up again here.",
+    "pt": "O matemático Alberto Simões da Silva contou neste ano como trouxera da Cumeada a máquina do Sol e a montara aqui de novo.",
+    "ru": "Математик Алберту Симойнш да Силва описал в этом году, как перевёз сюда с Кумеады солнечную машину и собрал её заново."
+   }
+  },
+  {
+   "year": 2007,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "klvana"
+   ],
+   "text": {
+    "en": "Astronomers from Ondřejov near Prague helped to put an electronic camera in place of the photographic plates. The old way of working was kept too, and not a season was lost.",
+    "pt": "Astrónomos de Ondřejov, perto de Praga, ajudaram a pôr uma câmara eletrónica em vez das chapas fotográficas. O modo antigo também se conservou, e as observações não pararam.",
+    "ru": "Астрономы из Ондржеёва под Прагой помогли поставить вместо фотопластинок электронную камеру. Старый способ тоже сохранили, и наблюдения не прерывались."
+   }
+  },
+  {
+   "year": 2013,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "ogauc"
+   ],
+   "text": {
+    "en": "The observatory was joined with the Geophysical Institute of 1864. Its name since then is Observatório Geofísico e Astronómico.",
+    "pt": "O observatório juntou-se ao Instituto Geofísico, de 1864. Desde então chama-se Observatório Geofísico e Astronómico.",
+    "ru": "Обсерваторию соединили с Геофизическим институтом 1864 года. С тех пор она зовётся геофизической и астрономической."
+   }
+  },
+  {
+   "year": 2016,
+   "what": "added",
+   "sure": "press",
+   "src": [
+    "ogauc"
+   ],
+   "text": {
+    "en": "In January a new dome with a telescope was opened, named after the Gulbenkian Foundation, and one of the old domes became a small planetarium.",
+    "pt": "Em janeiro abriu uma cúpula nova com telescópio, com o nome da Fundação Gulbenkian, e uma das cúpulas antigas passou a planetário.",
+    "ru": "В январе открыли новый купол с телескопом, названный в честь фонда Гульбенкяна, а в одном из старых куполов устроили маленький планетарий."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1951,
+   "who": {
+    "en": "University of Coimbra",
+    "pt": "Universidade de Coimbra",
+    "ru": "Коимбрский университет"
+   },
+   "how": {
+    "en": "Built for it by the state commission of the University city",
+    "pt": "Construído para ela pela comissão do Estado para a Cidade Universitária",
+    "ru": "Построен для него государственной комиссией университетского городка"
+   },
+   "sure": "document",
+   "src": [
+    "rosmaninho",
+    "ogauc"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1951,
+  "to": 2026,
+  "sure": "scholar",
+  "src": [
+   "ciencia",
+   "carrasco",
+   "klvana"
+  ],
+  "text": {
+   "en": "The long row of days. The sun has been photographed at Coimbra since 1926, and its spots and storms were printed in thirteen volumes. Astronomers still measure old sunspots from them.",
+   "pt": "A longa fila dos dias. O Sol é fotografado em Coimbra desde 1926, e as suas manchas e tempestades encheram treze volumes. Ainda hoje há astrónomos que neles medem manchas antigas.",
+   "ru": "Длинная череда дней. Солнце в Коимбре снимают с 1926 года, его пятна и бури заняли тринадцать томов. Астрономы до сих пор измеряют по ним старые пятна."
+  }
+ },
+ "today": {
+  "sure": "press",
+  "src": [
+   "ogauc",
+   "mapa",
+   "klvana"
+  ],
+  "text": {
+   "en": "It works. The University studies the sun here and teaches astronomy. Schools and groups are shown round by appointment: the museum of old instruments, the sun machine, the dome and the planetarium. The grounds are fenced.",
+   "pt": "Funciona. A Universidade estuda aqui o Sol e ensina astronomia. Escolas e grupos visitam com marcação: o museu dos instrumentos antigos, a máquina do Sol, a cúpula e o planetário. O terreno é vedado.",
+   "ru": "Она работает. Университет изучает здесь Солнце и учит астрономии. Школы и группы водят по записи: музей старых приборов, солнечная машина, купол и планетарий. Участок огорожен."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The new Faculty of Letters wanted plain modern chairs. The director of the observatory, Manuel dos Reis, asked for furniture with some dignity, and a detail here and there to soften it.",
+    "pt": "A nova Faculdade de Letras queria cadeiras simples e modernas. O diretor do observatório, Manuel dos Reis, pediu móveis com alguma dignidade e um pormenor aqui e ali que os amaciasse.",
+    "ru": "Новому филологическому факультету нужны были простые современные стулья. А директор обсерватории Мануэл душ Рейш попросил мебель с достоинством и чтобы кое-где была украшена."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The architect wrote that the director's house had to be finer than the other homes, because of the rank of the man who would live in it.",
+    "pt": "O arquiteto escreveu que a casa do diretor tinha de ser melhor do que as outras, pela categoria de quem lá ia morar.",
+    "ru": "Архитектор написал, что дом директора должен быть лучше остальных: этого требует чин того, кто будет в нём жить."
+   }
+  }
+ ],
+ "told": {
+  "en": "For a hundred and fifty years the stars of Coimbra were watched from the University court, in a house at the edge of the hill. Then Salazar's planners said that it spoiled the view. A new place was found on the other bank, among olive trees, nearly two kilometres from the old one. First came a long white building with a clock tower, then small round-roofed houses, one for each instrument, and homes for those who worked here. It was opened on 22 November 1951. In his speech the rector spoke of the houses that had been pulled down for the new University, his own among them. The most precious thing here is a machine for the sun. It splits the light and keeps one narrow colour, and the clouds and storms of the sun appear. It has worked since 1926, first on another hill. The pictures of Coimbra and Meudon fill each other's gaps: when Paris has rain, Coimbra may have sun.",
+  "pt": "Durante cento e cinquenta anos as estrelas de Coimbra foram vistas do Pátio da Universidade, numa casa à beira do monte. Depois os planeadores de Salazar acharam que estragava a vista. Encontrou-se lugar na outra margem, entre oliveiras, a quase dois quilómetros do antigo. Primeiro veio um comprido edifício branco com torre do relógio, depois casinhas de cúpula, uma para cada instrumento, e moradias para quem ali trabalhava. Abriu a 22 de novembro de 1951. No discurso, o reitor falou das casas deitadas abaixo para a nova Universidade, entre elas a sua. O mais precioso aqui é uma máquina para o Sol. Reparte a luz e guarda uma cor estreita, e aparecem as nuvens e as tempestades do Sol. Trabalha desde 1926, primeiro noutro monte. As imagens de Coimbra e de Meudon tapam as falhas umas das outras: quando chove em Paris, em Coimbra pode haver sol.",
+  "ru": "Полтораста лет за звёздами Коимбры следили с университетского двора, из дома на краю холма. Потом градостроители Салазара решили, что он портит вид. Место нашли на другом берегу, среди олив, почти в двух километрах от старого. Сначала поставили длинное белое здание с часовой башней, потом домики под куполами, по одному на прибор, и жильё для тех, кто здесь работал. Открыли всё 22 ноября 1951 года. В речи ректор говорил о домах, снесённых ради нового университета, и о своём тоже. Главное сокровище здесь солнечная машина. Она раскладывает свет и оставляет одну узкую полоску цвета, и тогда видны облака и бури на Солнце. Работает она с 1926 года, сперва на другом холме. Снимки Коимбры и Мёдона заполняют пропуски друг у друга: когда в Париже дождь, в Коимбре может быть солнце."
+ },
+ "looks": [
+  {
+   "from": 1951,
+   "sure": "document",
+   "src": [
+    "novais",
+    "mapa"
+   ],
+   "text": "Main building about 1,030 sq m at 40.19889, -8.44329 by the map: two long wings of two storeys meeting in an L, smooth white walls, rows of close-set square windows in white frames, low tiled roofs with a thin eave; at the corner a square tower of about four storeys, a clock with bars for figures on two faces, a stepped flat top; beside the tower an entrance with tall narrow window slits and stone surround. Paved yard of irregular slabs."
+  },
+  {
+   "from": 1951,
+   "sure": "document",
+   "src": [
+    "novais",
+    "mapa"
+   ],
+   "text": "Instrument houses spread over the hill among old olives: round or square white drums with metal-plated domes 5-7 m across and a low tiled annex with a small arched door and a round window (domes at 40.20023, -8.44484; 40.20008, -8.44548; 40.19908, -8.44467). House of the sun machine at 40.19957, -8.44528, about 340 sq m: one low storey, hipped tile roof, a porch on pillars and a sliding shed for the mirrors."
+  },
+  {
+   "from": 1934,
+   "sure": "guess",
+   "src": [
+    "novais"
+   ],
+   "text": "Before 1947: most likely an olive grove, since old thick olive trees stand between the new houses in the first photographs."
+  }
+ ],
+ "pictures": [
+  "makers/c1951-1975-novais-observatorio-geofisico-e-astronomico-da-universidade-de-2-makers-217.jpg",
+  "makers/c1951-1975-novais-observatorio-geofisico-e-astronomico-da-universidade-de-3-makers-218.jpg",
+  "portugal/c1951-1970-observatory-dome-portugal-128.jpg",
+  "makers/c1951-1975-novais-observatorio-geofisico-e-astronomico-da-universidade-makers-216.jpg"
+ ],
+ "open": [
+  "When exactly the sun machine was moved here from the Cumeada: the article of 1969 (O Instituto CXXXI) was not read.",
+  "Whose olive grove it was before the state took it: not found.",
+  "The University's own pages and the press cuttings on its site (uc.pt/en/ogauc, uc.pt/media_uc) refuse machines; the years 2013 and 2016 rest on lines shown by a search engine.",
+  "The thesis of Fábio Monteiro on the observatory's collections (estudogeral.uc.pt, 2023) asks for a robot check.",
+  "The archive dates the photographs of Horácio Novais \"1930-1980\"; they show the finished building, so they are of 1951 or later.",
+  "Rosmaninho lists five dwellings; for whom, apart from the director, he does not say."
+ ],
+ "sources": [
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra",
+   "year": 2006,
+   "page": "PDF pp. 102, 199-200, 243, 259, 326-328, 337, 340, 346",
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"
+  },
+  {
+   "id": "ciencia",
+   "author": "A. J. Leonardo; D. R. Martins; C. Fiolhais",
+   "title": "chapter on the Instituto de Coimbra and the astronomers, in História da ciência na Universidade de Coimbra: 1772-1933",
+   "year": 2013,
+   "page": "PDF pp. 229-230",
+   "url": "https://dl.uc.pt/bitstream/10316.2/38511/1/historia_da_ciencia_na_uc.pdf",
+   "read": "pages",
+   "file": "library/web/dl-uc-pt-bitstream-10316-2-38511-1-historia-da-ciencia-na-uc-pdf-a91e82/fiolhais-2013-historia-da-ciencia-na-universidade-de-coimbra-1772-1933-web-a91e82.pdf"
+  },
+  {
+   "id": "carrasco",
+   "author": "V. M. S. Carrasco and others",
+   "title": "Sunspot Catalogue of the Observatory of the University of Coimbra (1929-1941)",
+   "year": 2021,
+   "page": "pp. 1-3",
+   "url": "https://arxiv.org/pdf/2103.09275",
+   "read": "pages",
+   "file": "library/web/arxiv-org-pdf-2103-09275-ef885f/carrasco-2021-sunspot-catalogue-of-the-observatory-of-the-university-of-coimbra-web-ef885f.pdf"
+  },
+  {
+   "id": "klvana",
+   "author": "Astronomical Institute, Ondřejov (working group on the structure and dynamics of the solar atmosphere)",
+   "title": "Reconstruction of the Coimbra spectroheliograph",
+   "year": 2008,
+   "url": "https://asu.cas.cz/~sdsa/coimb_en.html",
+   "read": "whole",
+   "file": "library/web/asu-cas-cz-sdsa-coimb-en-html-d79274/original.html"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Observatório Astronómico de Santa Clara, IPA.00020443",
+   "url": "https://web.archive.org/web/20250126215101id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=20443",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-dff65b/original.html"
+  },
+  {
+   "id": "novais",
+   "author": "Horácio Novais (Estúdio)",
+   "title": "Observatório Geofísico e Astronómico da Universidade de Coimbra: five photographs, about 1951 (Biblioteca de Arte, Fundação Calouste Gulbenkian)",
+   "url": "https://www.flickr.com/photos/biblarte/",
+   "read": "whole",
+   "file": "images/makers/c1951-1975-novais-observatorio-geofisico-e-astronomico-da-universidade-de-2-makers-217.jpg"
+  },
+  {
+   "id": "ogauc",
+   "author": "Universidade de Coimbra, Observatório Geofísico e Astronómico",
+   "title": "About; guided tours; press cuttings of 2017",
+   "year": 2026,
+   "url": "https://www.uc.pt/en/ogauc/about",
+   "read": "quoted",
+   "closed": "The University's site refuses automated visits; only the lines shown by a search engine were read"
+  },
+  {
+   "id": "mapa",
+   "author": "OpenStreetMap contributors",
+   "title": "Map of the observatory grounds",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/#map=18/40.1997/-8.4445",
+   "read": "whole",
+   "closed": "A live map; looked at on 25 December 2026, no copy kept"
+  }
+ ]
+}

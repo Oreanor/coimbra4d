@@ -1,0 +1,207 @@
+{
+ "id": "capela-do-senhor-dos-remedios",
+ "kind": "chapel",
+ "name": {
+  "en": "Chapel of Our Lord of the Remedies, Celas",
+  "pt": "Capela do Senhor dos Remédios, Celas",
+  "ru": "Часовня Спаса Исцелителя в Селаше"
+ },
+ "also": [
+  "Senhor dos Remédios de Celas"
+ ],
+ "of": [
+  "capela-remedios-first"
+ ],
+ "at": [
+  -8.411757,
+  40.214522
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1550,
+ "short": {
+  "en": "A white chapel hardly bigger than a room, set on a bend of the road by the nunnery of Celas. It grew out of a stone cross that stood under a little roof at the roadside, and it still keeps the pillars of that roof.",
+  "pt": "Uma capela branca pouco maior do que um quarto, numa curva da rua, junto ao mosteiro de Celas. Nasceu de um cruzeiro de pedra que estava à beira do caminho debaixo de um telheiro, e guarda ainda os pilares desse telheiro.",
+  "ru": "Белая часовня чуть больше комнаты на повороте улицы у женского монастыря Селаш. Она выросла из каменного креста, стоявшего у дороги под навесом, и до сих пор хранит столбы того навеса."
+ },
+ "life": [
+  {
+   "year": 1550,
+   "about": true,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "A stone cross was set up by the road at Celas, with a small roof over it on pillars. The signs of the Passion of Christ are carved on them. The century is known, the year is not.",
+    "pt": "Ergueu-se um cruzeiro de pedra à beira do caminho em Celas, com uma cobertura pequena sobre pilares. Neles estão lavrados os símbolos da Paixão de Cristo. Sabe-se o século, não o ano.",
+    "ru": "У дороги в Селаше поставили каменный крест под маленькой крышей на столбах. На столбах вырезаны знаки Страстей Христовых. Известен век, но не год."
+   }
+  },
+  {
+   "year": 1690,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The gilded and painted altar was made at the end of the seventeenth century. Whether for this place or for another church, is not told.",
+    "pt": "O retábulo dourado e pintado é do fim do século XVII. Se foi feito para aqui ou para outra igreja, não se diz.",
+    "ru": "Золочёный расписной алтарь сделали в конце XVII века. Для этого места или для другой церкви, не сказано."
+   }
+  },
+  {
+   "year": 1770,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The open shelter was turned into a chapel with walls, a door to the north and a curled gable. The old pillars were moved inside and frame the opening to the altar.",
+    "pt": "O alpendre aberto passou a capela com paredes, porta a norte e frontão de volutas. Os pilares antigos foram para dentro e fazem a moldura da entrada do altar.",
+    "ru": "Открытый навес превратили в часовню со стенами, дверью на север и фигурным щипцом. Старые столбы перенесли внутрь, и теперь они обрамляют проход к алтарю."
+   }
+  },
+  {
+   "year": 1988,
+   "what": "restored",
+   "patron": "GAAC",
+   "master": "Nelson Correia Borges (acompanhamento)",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "GAAC, an archaeology and art group, had the altar cleaned and gave the chapel a new roof and a wooden ceiling. The art historian Nelson Correia Borges watched over the work.",
+    "pt": "O GAAC, grupo de arqueologia e arte, mandou limpar o retábulo e pôr telhado e forro de madeira novos. O historiador de arte Nelson Correia Borges acompanhou a obra.",
+    "ru": "GAAC, общество археологии и искусства, очистило алтарь, сделало новую крышу и деревянный потолок. За работами следил историк искусства Нелсон Коррейя Боржеш."
+   }
+  },
+  {
+   "year": 2024,
+   "about": true,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "photo25",
+    "photo24"
+   ],
+   "text": {
+    "en": "A photograph put on the net in October 2024 shows the walls black with damp and scrawled over. In one of 27 July 2025 they are freshly white, with a grey line round the gable. Who paid for the work, we did not find.",
+    "pt": "Uma fotografia posta na rede em outubro de 2024 mostra as paredes negras de humidade e riscadas. Noutra, de 27 de julho de 2025, estão de novo brancas, com um filete cinzento a contornar o frontão. Quem pagou a obra, não o encontrámos.",
+    "ru": "На снимке, выложенном в сеть в октябре 2024 года, стены чёрные от сырости и исписаны. На другом, от 27 июля 2025 года, они снова белые, с серой линией по щипцу. Кто оплатил работу, мы не нашли."
+   },
+   "until": 2025
+  }
+ ],
+ "owners": [
+  {
+   "from": 1999,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "The Catholic Church, diocese of Coimbra",
+    "pt": "Igreja Católica, diocese de Coimbra",
+    "ru": "Католическая церковь, епархия Коимбры"
+   },
+   "how": {
+    "en": "So the state sheet of 1999 has it. Who set up the cross and who kept it before, is not told",
+    "pt": "É o que diz a ficha do Estado, de 1999. Quem ergueu o cruzeiro e quem o guardou antes, não se diz",
+    "ru": "Так записано в государственной карточке 1999 года. Кто поставил крест и кто берёг его раньше, не сказано"
+   }
+  }
+ ],
+ "best": {
+  "from": 1770,
+  "to": 1833,
+  "about": true,
+  "sure": "scholar",
+  "src": [
+   "sipa"
+  ],
+  "text": {
+   "en": "From the reform of the later eighteenth century it was a small roadside chapel of Celas, then a village outside the town that had grown up round the house of the nuns. Inside there was one small nave, a stone pulpit with the cross on it, a gilded altar and two slits of light in the east wall.",
+   "pt": "Desde a reforma da segunda metade do século XVIII foi uma pequena capela de beira de caminho em Celas, então um lugar fora da cidade, crescido à volta da casa das freiras. Lá dentro havia uma nave pequena, um púlpito de pedra com a cruz, um retábulo dourado e duas frestas de luz na parede nascente.",
+   "ru": "После перестройки второй половины XVIII века это была маленькая придорожная часовня в Селаше, тогда посёлке за городом, выросшем вокруг обители монахинь. Внутри один маленький неф, каменная кафедра с крестом, золочёный алтарь и две щели света в восточной стене."
+  }
+ },
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "sipa",
+   "photo25"
+  ],
+  "text": {
+   "en": "It stands in the Rua Bernardo de Albuquerque, white with a red door, above the pavement on its own terrace. It is still a chapel. We found no opening hours; the door was shut in the photographs of July 2025.",
+   "pt": "Está na Rua Bernardo de Albuquerque, branca, de porta vermelha, acima do passeio no seu próprio patamar. Continua a ser capela. Não encontrámos horário; nas fotografias de julho de 2025 a porta estava fechada.",
+   "ru": "Она стоит на улице Бернарду де Албукерке, белая с красной дверью, выше тротуара на своей площадке. Это по-прежнему часовня. Часов посещения мы не нашли; на снимках июля 2025 года дверь закрыта."
+  }
+ },
+ "told": {
+  "en": "You may take this for a toy church. It is about eight metres each way. But look how it began. There was a road here, and beside the road a stone cross, and over the cross a little roof on pillars, so that a traveller could pray out of the rain. Behind it lived the nuns of Celas. Two hundred years later the people closed the shelter in with walls and gave it a door and a gable with stone curls. They did not throw the old pillars away. They carried them inside and set them before the altar. Someone had cut the signs of the Passion on them. The street outside was lowered or the chapel was set high, we do not know which, but today you must climb a few side steps to reach the red door. In 1988 it had a new roof from people who love old things. In 2025 it was white again.",
+  "pt": "Pode parecer uma igreja de brincar. Tem uns oito metros de cada lado. Mas veja como começou. Havia aqui um caminho, à beira do caminho um cruzeiro de pedra, e sobre o cruzeiro uma pequena cobertura assente em pilares, para se rezar ao abrigo da chuva. Atrás viviam as freiras de Celas. Duzentos anos depois fecharam o alpendre com paredes, deram-lhe uma porta e um frontão com volutas. Os pilares antigos não os deitaram fora. Levaram-nos para dentro e puseram-nos diante do altar. Alguém gravara neles os sinais da Paixão. Ou desceram a rua, ou fizeram alta a capela, não sabemos, mas hoje é preciso subir uns degraus de lado para chegar à porta vermelha. Em 1988 recebeu um telhado novo de quem gosta de coisas antigas. Em 2025 estava outra vez branca.",
+  "ru": "Её можно принять за игрушечную церковь: метров восемь в каждую сторону. Но посмотрите, как она началась. Здесь шла дорога, у дороги стоял каменный крест, а над крестом маленькая крыша на столбах, чтобы молиться не под дождём. Позади жили монахини Селаша. Через двести лет навес обнесли стенами, сделали дверь и щипец с каменными завитками. Старые столбы не выбросили. Их перенесли внутрь и поставили перед алтарём. Кто-то вырезал на них знаки Страстей. То ли улицу понизили, то ли часовню поставили высоко, мы не знаем, но сегодня к красной двери надо подняться сбоку по нескольким ступеням. В 1988 году люди, которые любят старину, дали ей новую крышу. В 2025 году она снова стала белой."
+ },
+ "looks": [
+  {
+   "from": 1550,
+   "to": 1770,
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": "A stone wayside cross under a small roof on carved stone pillars, open to the road. Only the pillars and a lintel are left; the number of pillars and the shape of the roof are our guess. The cross of the Olivais church (1536), on a square of four pillars with a hipped roof, is the nearest likeness."
+  },
+  {
+   "from": 1770,
+   "sure": "document",
+   "src": [
+    "sipa",
+    "photo25"
+   ],
+   "text": "About 7.8 by 7.1 m (our measure on the map). White rendered walls. North front narrow, tall and flat, ending in two scrolls that rise to a stone pedestal with a cross; a small stone obelisk on each shoulder. One door with a stone frame under a small curved gable; between them a carved stone label with signs of the Passion; a round-headed double leaf, red in 2025. The chapel stands a floor above the street on a terrace with an iron railing; steps climb from the side. A lower part to the west with a hipped tile roof has a red door at street level and a barred window above it. Tile roofs of two and three slopes."
+  }
+ ],
+ "open": [
+  "Nobody we read gives a year or a founder for the cross, nor the name of whoever paid for the change into a chapel.",
+  "What the \"remedies\" were, and whether there was a feast or a pilgrimage, was not found.",
+  "A council report on digs in the Rua Bernardo de Albuquerque (2022) is said to describe this corner of Celas and to call the chapel 18th-century; the council site refuses automated reading (cm-coimbra.pt, 403).",
+  "No old picture of the chapel is in the project; those seen are of 2024 and 2025."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Capela do Senhor dos Remédios, IPA.00005210",
+   "url": "https://arquivo.pt/noFrame/replay/20251119031415/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5210",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-82fd1e/original.html"
+  },
+  {
+   "id": "photo25",
+   "author": "Wikimedia Commons",
+   "title": "Capela do Senhor dos Remédios, em 2025, Foto 02 (photograph, 27 July 2025, CC BY-SA 4.0)",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Capela_do_Senhor_dos_Rem%C3%A9dios,_pr%C3%B3xima_da_Cruz_de_Celas_e_do_Mosteiro_de_Celas,_em_2025_-_Foto_02.jpg",
+   "read": "whole",
+   "file": "library/photo-remedios-2025/photo-remedios-2025.jpg"
+  },
+  {
+   "id": "photo24",
+   "author": "Wikimedia Commons",
+   "title": "Santo António dos Olivais - Capela do Senhor dos Remédios (photograph, uploaded 31 October 2024, CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Santo_Ant%C3%B3nio_dos_Olivais_-_Capela_do_Senhor_dos_Rem%C3%A9dios_-_20241031231839.jpg",
+   "read": "whole",
+   "file": "library/photo-remedios-2024/photo-remedios-2024.jpg",
+   "year": 2024
+  }
+ ]
+}

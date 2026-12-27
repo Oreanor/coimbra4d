@@ -1,0 +1,258 @@
+{
+ "id": "casa-da-nau",
+ "kind": "manor",
+ "name": {
+  "en": "House of the Ship",
+  "pt": "Casa da Nau",
+  "ru": "Дом-корабль"
+ },
+ "also": [
+  "Casa do Navio",
+  "República Prá-Kys-Tão"
+ ],
+ "at": [
+  -8.428464,
+  40.207584
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1530,
+ "short": {
+  "en": "A corner house of about 1530, sharp as a ship's bow, on the way up to the old cathedral. A nobleman lived in it first; since 1951 students have lived in it and kept house together.",
+  "pt": "Uma casa de esquina, de cerca de 1530, afiada como a proa de um navio, no caminho para a Sé Velha. Viveu nela primeiro um fidalgo; desde 1951 vivem lá estudantes, que governam a casa em comum.",
+  "ru": "Угловой дом примерно 1530 года, острый, как нос корабля, по дороге к старому собору. Первым в нём жил дворянин, а с 1951 года живут студенты и сами ведут общее хозяйство."
+ },
+ "life": [
+  {
+   "year": 1530,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "alarcao",
+    "lusa",
+    "sipa"
+   ],
+   "text": {
+    "en": "The house was built on the point between two streets, in the first years of the Renaissance in Coimbra. Its windows have thin columns, and a small covered balcony with one column sits on the very corner. Who ordered it is not known.",
+    "pt": "A casa foi feita no bico entre duas ruas, nos primeiros anos da Renascença em Coimbra. As janelas têm colunelos, e mesmo na esquina há uma pequena varanda coberta com uma só coluna. Não se sabe quem a mandou fazer.",
+    "ru": "Дом построили на остром углу двух улиц, когда Возрождение в Коимбре только начиналось. В окнах тонкие колонки, а на самом углу крытый балкончик с одной колонкой. Кто его заказал, неизвестно."
+   }
+  },
+  {
+   "year": 1951,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "shops",
+    "list"
+   ],
+   "text": {
+    "en": "On 27 January students founded here the republic Prá-Kys-Tão. A republic in Coimbra is a house that students rent and run together. The name is a joke: read aloud, it sounds like «here they are».",
+    "pt": "A 27 de janeiro, estudantes fundaram aqui a república Prá-Kys-Tão. Em Coimbra, uma república é uma casa que os estudantes arrendam e governam em comum. O nome é uma graça: lido em voz alta, soa a «p'r'aqui 'stão».",
+    "ru": "27 января студенты основали здесь «республику» Пра-Киш-Тау. В Коимбре республикой зовут дом, который студенты снимают и ведут сообща. Название шуточное: если прочесть вслух, выходит «вот они тут»."
+   }
+  },
+  {
+   "year": 1960,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "rosmaninho",
+    "sipa"
+   ],
+   "text": {
+    "en": "A decree of 14 July put the house under protection as a building of public interest. The historian Nuno Rosmaninho sees in it a sign of change: the state was beginning to care for plain town houses too.",
+    "pt": "Um decreto de 14 de julho protegeu a casa como imóvel de interesse público. O historiador Nuno Rosmaninho vê nisso um sinal de mudança: o Estado começava a olhar também para as simples casas da cidade.",
+    "ru": "Указом от 14 июля дом взяли под охрану как здание общественного значения. Историк Нуну Розманинью видит в этом признак перемен: государство стало беречь и простые городские дома."
+   }
+  },
+  {
+   "year": 1969,
+   "about": true,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "rosmaninho"
+   ],
+   "text": {
+    "en": "The University, looking for rooms for its medical service, thought of buying the house, and in the end bought others.",
+    "pt": "A Universidade, à procura de instalações para os serviços médico-sociais, pensou em comprar a casa e acabou por comprar outras.",
+    "ru": "Университет искал помещение для своей медицинской службы и думал купить этот дом, но купил другие."
+   }
+  },
+  {
+   "year": 1987,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "The state's office for monuments mended the roof, the ceilings and the floors.",
+    "pt": "A Direção-Geral dos Edifícios e Monumentos Nacionais reparou o telhado, os forros e os pavimentos.",
+    "ru": "Государственная служба памятников починила крышу, потолки и полы."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1530,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "lusa"
+   ],
+   "who": {
+    "en": "Dom Lopo de Almeida, its first known dweller",
+    "pt": "D. Lopo de Almeida, primeiro morador conhecido",
+    "ru": "Дон Лопу де Алмейда, первый известный жилец"
+   },
+   "how": {
+    "en": "Found by the historian Jorge de Alarcão; nephew of the rector Dom Garcia and great-nephew of Bishop Jorge de Almeida. Whether he owned it, and who had it after him, is not said",
+    "pt": "Identificado pelo historiador Jorge de Alarcão; sobrinho do reitor D. Garcia e sobrinho-neto do bispo D. Jorge de Almeida. Se era o dono, e de quem foi depois, não se diz",
+    "ru": "Установил историк Жорже де Аларкан; племянник ректора дона Гарсии и внучатый племянник епископа Жорже де Алмейда. Был ли он хозяином и чей дом был потом, не сказано"
+   },
+   "to": 1550
+  },
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "who": {
+    "en": "A private owner",
+    "pt": "Proprietário particular",
+    "ru": "Частный владелец"
+   },
+   "how": {
+    "en": "The state's sheet of 2004 says only that it is private property; since when is not said",
+    "pt": "A ficha do Estado, de 2004, diz apenas que é propriedade privada; não diz desde quando",
+    "ru": "В государственной описи 2004 года сказано лишь, что дом в частных руках; с каких пор, не сказано"
+   },
+   "from": 2004,
+   "about": true
+  }
+ ],
+ "best": {
+  "from": 1530,
+  "to": 1550,
+  "sure": "scholar",
+  "src": [
+   "lusa",
+   "alarcao"
+  ],
+  "text": {
+   "en": "Three houses of one family stood within a few minutes' walk. The bishop, Jorge de Almeida, had his palace on the hill, his nephew Garcia, the first rector, lived by the gate of Belcouce, and Lopo had this new house half way between them.",
+   "pt": "Três casas de uma só família ficavam a poucos minutos umas das outras. O bispo D. Jorge de Almeida tinha o paço no alto, o sobrinho D. Garcia, primeiro reitor, vivia junto à porta de Belcouce, e D. Lopo tinha esta casa nova a meio caminho.",
+   "ru": "Три дома одной семьи стояли в нескольких минутах друг от друга. У епископа Жорже де Алмейда был дворец на холме, его племянник Гарсия, первый ректор, жил у ворот Белкоуси, а у Лопу был этот новый дом на полпути между ними."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "lusa",
+   "shops"
+  ],
+  "text": {
+   "en": "The student republic is still here, on Rua das Esteirinhas, number 2. The house is a home and not a museum. In 2023 Jorge de Alarcão said publicly that it was in very bad repair.",
+   "pt": "A república de estudantes continua aqui, na Rua das Esteirinhas, n.º 2. É uma casa habitada, não um museu. Em 2023 Jorge de Alarcão lamentou em público o seu estado de grande degradação.",
+   "ru": "Студенческая республика по-прежнему здесь, на улице Эштейриньяш, 2. Это жилой дом, а не музей. В 2023 году Жорже де Аларкан публично посетовал, что дом в очень плохом состоянии."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "From the street you see a narrow corner. The ship is seen from above: on the plan the house runs out to a point, like a hull. That is where the name comes from.",
+    "pt": "Da rua vê-se uma esquina estreita. O navio vê-se de cima: na planta, a casa acaba em bico, como um casco. É daí que vem o nome.",
+    "ru": "С улицы видно узкий угол. А корабль виден сверху: на плане дом сходится в острый нос, как корпус судна. Отсюда и имя."
+   }
+  }
+ ],
+ "told": {
+  "en": "Where two narrow streets meet on the way up to the old cathedral, a house pushes its corner out like the bow of a ship. Seen from above it is a ship altogether, and people call it the House of the Ship. It was built about 1530. For a long time nobody could say for whom. The historian Jorge de Alarcão looked into it and in 2023 gave an answer: a nobleman, Dom Lopo de Almeida, lived here at the start. His uncle was the first rector of the University in Coimbra, and his great-uncle was the bishop. The Renaissance was then new in the town, and this house has it in small things: thin columns in the windows, stone brackets under the eaves, a covered balcony on the very corner. In 1951 students moved in and founded a republic. In Coimbra that means a house which students rent and run together. They gave it a joking name, Prá-Kys-Tão. In 1960 the house was taken under protection. The students live in it still.",
+  "pt": "Onde duas ruas estreitas se juntam, a caminho da Sé Velha, uma casa avança a esquina como a proa de um navio. Vista de cima é um navio inteiro, e chamam-lhe Casa da Nau. Fez-se por volta de 1530. Durante muito tempo ninguém soube dizer para quem. O historiador Jorge de Alarcão estudou o caso e em 2023 deu uma resposta: no início viveu aqui um fidalgo, D. Lopo de Almeida. O tio foi o primeiro reitor da Universidade em Coimbra, e o tio-avô era o bispo. A Renascença era então nova na cidade, e esta casa tem-na em coisas pequenas: colunelos nas janelas, cachorros de pedra sob o beiral, uma varanda coberta mesmo na esquina. Em 1951 entraram estudantes e fundaram uma república. Em Coimbra isso quer dizer uma casa que os estudantes arrendam e governam em comum. Deram-lhe um nome a brincar, Prá-Kys-Tão. Em 1960 a casa passou a ser protegida. Os estudantes ainda lá vivem.",
+  "ru": "Там, где по дороге к старому собору сходятся две узкие улицы, дом выставил вперёд угол, как нос корабля. А сверху это и вовсе корабль, поэтому его зовут Дом-корабль. Построили его около 1530 года. Долго никто не мог сказать, для кого. Историк Жорже де Аларкан занялся этим и в 2023 году дал ответ: сначала здесь жил дворянин, дон Лопу де Алмейда. Его дядя был первым ректором университета в Коимбре, а двоюродный дед епископом. Возрождение тогда было в городе внове, и в этом доме оно видно в мелочах: тонкие колонки в окнах, каменные кронштейны под карнизом, крытый балкончик на самом углу. В 1951 году сюда въехали студенты и основали республику. В Коимбре это значит дом, который студенты снимают и ведут сообща. Название придумали шуточное, Пра-Киш-Тау. В 1960 году дом взяли под охрану. Студенты живут в нём до сих пор."
+ },
+ "looks": [
+  {
+   "from": 1530,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "Three floors on a wedge-shaped plan, masonry walls, tile roof with Moorish and channel tiles; on the side of Rua das Esteirinhas the top floor leans out in a double projecting bay. Ground-floor openings with chamfered edges; upper windows divided by colonnettes; eaves on stone modillions with gargoyles; at the corner a small three-sided covered veranda with one colonnette. Seen from above it narrows like a hull. The state's sheet warns that later works have changed the house."
+  }
+ ],
+ "pictures": [
+  "portugal/1934-casa-da-nau-portugal-201.jpg"
+ ],
+ "open": [
+  "Who had the house built. Alarcão names the first dweller, not a building contract; his book Memórias de Coimbra (Lápis de Memórias, 2023) is on paper only, and we have his answer through the news agency Lusa.",
+  "The age: the state's sheet gives the 15th century in one field and the first Renaissance in its text; Pedro Dias (1982) and Alarcão the 1530s.",
+  "Every owner between Dom Lopo and today. The state's sheet on imovel.patrimoniocultural.gov.pt refuses automatic visits.",
+  "The sense of the name Prá-Kys-Tão («p'r'aqui 'stão») is our own reading of the joke by its sound, not a source's.",
+  "Whether Dom Lopo de Almeida owned the house or lived in another man's: the report speaks only of his living there."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00004199, archived copy",
+   "url": "https://arquivo.pt/noFrame/replay/20231028030722/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=4199",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-61e226/original.html"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537 (Imprensa da Universidade de Coimbra)",
+   "year": 2022,
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf",
+   "page": "p. 166, fig. 70"
+  },
+  {
+   "id": "lusa",
+   "author": "Lusa, on RTP Madeira",
+   "title": "Report on Jorge de Alarcão's book Memórias de Coimbra",
+   "year": 2023,
+   "url": "https://madeira.rtp.pt/?p=110041",
+   "read": "whole",
+   "file": "library/web/madeira-rtp-pt-p-110041-791dec/original.html"
+  },
+  {
+   "id": "rosmaninho",
+   "author": "Nuno Rosmaninho",
+   "title": "O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra (Imprensa da Universidade de Coimbra)",
+   "year": 2006,
+   "url": "https://dl.uc.pt/handle/10316.2/2822",
+   "read": "pages",
+   "file": "library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf",
+   "page": "pp. 97, 166 (PDF)"
+  },
+  {
+   "id": "shops",
+   "author": "Direção-Geral das Atividades Económicas",
+   "title": "Comércio com História: Associação Real República Prá-Kys-Tão",
+   "year": 2025,
+   "url": "https://www.comerciocomhistoria.gov.pt/en/?p=22599",
+   "read": "whole",
+   "file": "library/web/comerciocomhistoria-gov-pt-en-p-22599-b15bae/original.html"
+  },
+  {
+   "id": "list",
+   "title": "Repúblicas de Coimbra (list with years and streets)",
+   "author": "Lifecooler",
+   "url": "https://lifecooler.com/artigo/atividades/repblicas-de-coimbra/411705",
+   "read": "whole",
+   "file": "library/web/lifecooler-com-artigo-atividades-repblicas-de-coimbra-411705-35f5a4/original.html"
+  }
+ ]
+}

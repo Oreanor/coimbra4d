@@ -1,0 +1,218 @@
+{
+ "id": "vila-marini",
+ "kind": "villa",
+ "name": {
+  "en": "Vila Marini",
+  "pt": "Vila Marini",
+  "ru": "Вилла Марини"
+ },
+ "also": [
+  "Palacete Garcia",
+  "Quinta Marini"
+ ],
+ "at": [
+  -8.409357,
+  40.201858
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1916,
+ "short": {
+  "en": "A white villa behind an ornate gate in Rua do Brasil. In its garden stands a stone fountain of 1916 by the carver José Barata. A tower block looks down on it, and much of the land around was once its own.",
+  "pt": "Uma vivenda branca atrás de um portão trabalhado, na Rua do Brasil. No jardim há uma fonte de pedra de 1916, do escultor José Barata. Um prédio alto olha-a de cima, e muito do terreno em volta foi seu.",
+  "ru": "Белая вилла за узорными воротами на улице Бразил. В саду каменный фонтан 1916 года работы резчика Жозе Барата. Сверху на неё смотрит многоэтажка, а немалая часть земли вокруг когда-то была её."
+ },
+ "life": [
+  {
+   "year": 1916,
+   "what": "built",
+   "master": "José Barata",
+   "sure": "press",
+   "src": [
+    "barata"
+   ],
+   "text": {
+    "en": "José Barata, a carver of the Coimbra school who had worked at the palace of Regaleira in Sintra, made the fountain for the garden of what was then the Garcia house. It is the one sure date of the place.",
+    "pt": "José Barata, escultor da escola de Coimbra que trabalhara no palácio da Regaleira, em Sintra, fez a fonte do jardim do então palacete Garcia. É a única data segura do lugar.",
+    "ru": "Жозе Барата, резчик коимбрской школы, работавший во дворце Регалейра в Синтре, сделал фонтан для сада дома, который тогда звался особняком Гарсия. Это единственная твёрдая дата."
+   }
+  },
+  {
+   "year": 1950,
+   "about": true,
+   "what": "changed",
+   "sure": "press",
+   "src": [
+    "bnm17",
+    "bnm19"
+   ],
+   "text": {
+    "en": "In the neighbours' memory the house is always Vila Marini. A wide stretch of ground north of Calhabé had belonged to it. It is said that there was a chapel within, lent to the parish of São José when its own could not be used.",
+    "pt": "Na memória dos vizinhos a casa é sempre a Vila Marini. Um grande espaço a norte do Calhabé tinha sido dela. Diz-se que havia lá dentro uma capela, que servia a paróquia de São José quando a dela não podia.",
+    "ru": "В памяти соседей этот дом всегда Вила-Марини. Ему когда-то принадлежал большой кусок земли к северу от Калабе. Говорят, внутри была часовня, которая выручала приход Сан-Жозе, когда его собственная была занята."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "council2009"
+   ],
+   "text": {
+    "en": "The council put the Quinta Vila Marini on its list of buildings of cultural interest, among the quintas of Calhabé.",
+    "pt": "A Câmara pôs a Quinta Vila Marini na lista do património edificado com interesse cultural, entre as quintas do Calhabé.",
+    "ru": "Город внёс Кинту Вила-Марини в список зданий, ценных для культуры, среди усадеб Калабе."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1916,
+   "about": true,
+   "sure": "press",
+   "src": [
+    "barata"
+   ],
+   "who": {
+    "en": "The Garcia family",
+    "pt": "Família Garcia",
+    "ru": "Семья Гарсия"
+   },
+   "how": {
+    "en": "Known only by the old name of the house",
+    "pt": "Conhecida só pelo antigo nome da casa",
+    "ru": "Известна только по старому имени дома"
+   }
+  },
+  {
+   "from": 1950,
+   "about": true,
+   "sure": "press",
+   "src": [
+    "bnm19"
+   ],
+   "who": {
+    "en": "The Marini family",
+    "pt": "Família Marini",
+    "ru": "Семья Марини"
+   },
+   "how": {
+    "en": "How and when it came to them is not known to us",
+    "pt": "Não sabemos como nem quando lhes chegou",
+    "ru": "Как и когда он им достался, нам не известно"
+   }
+  }
+ ],
+ "best": {
+  "from": 1916,
+  "to": 1960,
+  "sure": "press",
+  "src": [
+   "bnm17",
+   "bnm19",
+   "barata"
+  ],
+  "text": {
+   "en": "In those years there were fields round it and the road to the Beira ran past the gate. The family had a garden with a stone fountain in the middle of a round pebbled court, and, it is said, a chapel. A woman of the quarter still remembered carrying their new dresses in at the gate.",
+   "pt": "Nesses anos havia campos em redor e a Estrada da Beira passava-lhe à porta. A família tinha um jardim com uma fonte de pedra no meio de um terreiro redondo de seixos e, diz-se, uma capela. Uma mulher do bairro ainda lembrava os vestidos novos que lá ia entregar.",
+   "ru": "В те годы вокруг были поля, мимо ворот шла дорога в Бейру. У семьи был сад с каменным фонтаном посреди круглого двора, выложенного галькой, и, говорят, часовня. Одна жительница квартала и потом помнила, как носила сюда новые платья."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "bnm19",
+   "osm"
+  ],
+  "text": {
+   "en": "It stands at Rua do Brasil 309, private and shut. In July 2019 the house was whole, the lawn was cut and flowers stood in the bed, though neighbours found the place poorly kept. In May 2026 someone wrote under the same photographs that it is private property. The gate and the upper floor can be seen from the street.",
+   "pt": "Fica na Rua do Brasil, 309, é particular e está fechada. Em julho de 2019 a casa estava inteira, a relva cortada e havia flores no canteiro, embora os vizinhos a achassem mal cuidada. Em maio de 2026 alguém escreveu, por baixo das mesmas fotografias, que é propriedade privada. Da rua veem-se o portão e o andar de cima.",
+   "ru": "Дом стоит на улице Бразил, 309, он частный и закрыт. В июле 2019 года он был цел, трава подстрижена, на клумбе цветы, хотя соседи считали, что за ним плохо следят. В мае 2026 года кто-то написал под теми же снимками, что это частная собственность. С улицы видны ворота и верхний этаж."
+  }
+ },
+ "tales": [
+  {
+   "sure": "press",
+   "src": [
+    "bnm19"
+   ],
+   "text": {
+    "en": "In 1969, in Lourenço Marques in Mozambique, a man from Coimbra met a certain Marini who told him that this house had once been his. So he wrote himself, many years later, under a photograph of the gate.",
+    "pt": "Em 1969, em Lourenço Marques, Moçambique, um homem de Coimbra conheceu um Marini que lhe disse ter sido dono desta casa. Contou-o ele próprio, muitos anos depois, por baixo de uma fotografia do portão.",
+    "ru": "В 1969 году в Лоренсу-Маркише, в Мозамбике, житель Коимбры встретил некоего Марини, и тот сказал, что этот дом когда-то был его. Так он сам написал много лет спустя под фотографией ворот."
+   }
+  }
+ ],
+ "told": {
+  "en": "There are houses about which a town knows almost nothing, though everyone has walked past them. This is one. A high gate with curled stone posts, palms behind it, a white villa with a double stair. We know for sure only one year, 1916. That year José Barata carved the fountain in the garden, and the house was called the Garcia palace. Barata was one of the men who had cut stone lace for the Regaleira at Sintra. Later the name changed to Marini. The quarter grew up to the walls, and the fields of the villa went under houses. People of Calhabé speak of a chapel that helped out when the parish needed one. They remember dresses carried in at the gate. One of them met a Marini far away in Mozambique, who said that the house had been his. Who sold it, and when, and to whom, we have not found. The gate is shut. If you know more, the town would like to hear it.",
+  "pt": "Há casas de que uma cidade quase nada sabe, embora toda a gente tenha passado por elas. Esta é uma. Um portão alto com pilares de pedra encaracolada, palmeiras por trás, uma vivenda branca com escada dupla. De certo sabemos só um ano, 1916. Nesse ano José Barata lavrou a fonte do jardim, e a casa chamava-se palacete Garcia. Barata foi um dos homens que fizeram a renda de pedra da Regaleira, em Sintra. Mais tarde o nome mudou para Marini. O bairro cresceu até aos muros, e os campos da vivenda encheram-se de casas. A gente do Calhabé fala de uma capela que valia à paróquia quando era preciso. Lembra vestidos levados ao portão. Alguém conheceu um Marini longe, em Moçambique, que dizia ter sido dono da casa. Quem a vendeu, quando e a quem, não apurámos. O portão está fechado. Se souber mais, a cidade gostava de ouvir.",
+  "ru": "Есть дома, о которых город почти ничего не знает, хотя мимо проходил каждый. Этот из таких. Высокие ворота с завитыми каменными столбами, за ними пальмы и белая вилла с двойной лестницей. Твёрдо мы знаем только один год, 1916-й. Тогда Жозе Барата вырезал фонтан в саду, а дом назывался особняком Гарсия. Барата был одним из тех, кто резал каменное кружево Регалейры в Синтре. Позже имя сменилось на Марини. Квартал дорос до самых стен, поля виллы застроили. Жители Калабе рассказывают о часовне, которая выручала приход, когда было нужно. Помнят платья, которые носили к воротам. Один из них встретил в далёком Мозамбике некоего Марини, и тот сказал, что дом был его. Кто продал дом, когда и кому, мы не нашли. Ворота закрыты. Если вы знаете больше, город был бы рад услышать."
+ },
+ "looks": [
+  {
+   "from": 1916,
+   "sure": "press",
+   "src": [
+    "bnm19"
+   ],
+   "text": "White villa of two floors under a hipped roof of orange tiles with small dormers, standing back in its garden. The walls are white with flat pilasters and a stucco frieze under the eaves; a red door at ground level under the porch. In the middle of the front a double outer stair climbs to a porch on columns; above the eaves rises a small curled stone gable with a window. Stone frames round all openings. To the street a high wall and a wide gate: curved, rusticated stone piers with volutes and wrought-iron leaves. In the garden a round court paved with pebbles and in it a stone fountain: a low basin of many lobes, in it a stem with small child figures carrying a wide bowl, a second stem with figures and a smaller bowl, and a carved group on top; the stone is grey and stained, the figures paler. Tall palms, firs, bougainvillea over the side gate. A tower block of the late 20th century stands close behind (photographs of 2019)."
+  }
+ ],
+ "open": [
+  "Who the Garcias and the Marinis were; when the house was sold; who owns it today.",
+  "Who designed the house, and whether the house is as old as its fountain.",
+  "Whether the chapel still stands inside the walls.",
+  "The council's inventory sheet no. 180446 was not found on the net; the council's archive should have it, with the building licence.",
+  "Much here rests on what neighbours wrote under a photograph.",
+  "When the house took the name Marini. Our 1950 stands only for the middle of the century, the time the neighbours remember."
+ ],
+ "sources": [
+  {
+   "id": "barata",
+   "author": "Rodrigues Costa (A' Cerca de Coimbra)",
+   "title": "Coimbra e as suas personalidades: José Barata",
+   "url": "https://arquivo.pt/noFrame/replay/20260625202514/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-personalidades-jose-97273",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-e-as-suas-personalidades-jose-97273.html"
+  },
+  {
+   "id": "bnm19",
+   "author": "Encontro de Gerações do Bairro Norton de Matos (blog)",
+   "title": "Quinta Marini, Calhabé, Coimbra (photographs, with neighbours' remarks)",
+   "url": "http://encontrogeracoesbnm.blogspot.com/2019/07/quinta-marini-calhabe-coimbra.html",
+   "read": "whole",
+   "file": "library/web/encontrogeracoesbnm-blogspot-com-2019-07-quinta-marini-calhabe-coimbra-ee373d/original.html",
+   "year": 2019
+  },
+  {
+   "id": "bnm17",
+   "author": "Encontro de Gerações do Bairro Norton de Matos (blog)",
+   "title": "Coimbra, Calhabé: origem deste nome",
+   "url": "http://encontrogeracoesbnm.blogspot.com/2017/01/coimbra-calhabe-origem-deste-nome.html",
+   "read": "whole",
+   "file": "library/web/encontrogeracoesbnm-blogspot-com-2017-01-coimbra-calhabe-origem-deste-5ad5d7/original.html",
+   "year": 2017
+  },
+  {
+   "id": "council2009",
+   "author": "Câmara Municipal de Coimbra, Gabinete de Arqueologia, Arte e História",
+   "title": "Património Edificado com Interesse Cultural: Concelho de Coimbra",
+   "year": 2009,
+   "url": "https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra",
+   "read": "pages",
+   "file": "library/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html",
+   "page": "no. 276 of the key, inventory 180446"
+  },
+  {
+   "id": "osm",
+   "author": "OpenStreetMap contributors",
+   "title": "Building at Rua do Brasil 309 (way 1093003300), looked up December 2026",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/way/1093003300",
+   "read": "whole",
+   "closed": "a record of the open map, read through its interface; not a page to keep"
+  }
+ ]
+}

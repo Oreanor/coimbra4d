@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "name": "Coimbra CMC 180400 · Santo Agostinho · WGS84",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Capela de Santo Agostinho",
+        "inventory": "180400",
+        "type": "municipal location",
+        "source": "CMC · PDM · Confrontacao 18 · OBJECTID 283",
+        "x_m": 39.563,
+        "z_m": -209.833,
+        "url": "https://sig.cm-coimbra.pt/arcgis/rest/services/IGT/Confrontacao/MapServer/18/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.425234631423898,
+          40.210984932396705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Santo Agostinho · candidate footprint",
+        "type": "project geometry · not surveyed",
+        "inventory": "180400",
+        "outline_index": 6405,
+        "seed": 206211023,
+        "area_m2_approx": 45.9,
+        "source": "data/outlines.json.gz · OpenStreetMap contributors via OpenMapTiles",
+        "attribution": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL · footprint only",
+        "project_xz_m": "[[37.1, -207.7], [43.5, -208.6], [42.1, -215.9], [36.2, -215.0]]",
+        "entrance_normal_deg_approx": 263
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -8.425263601,
+              40.210965775
+            ],
+            [
+              -8.425188319,
+              40.21097386
+            ],
+            [
+              -8.425204787,
+              40.211039435
+            ],
+            [
+              -8.425274188,
+              40.21103135
+            ],
+            [
+              -8.425263601,
+              40.210965775
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

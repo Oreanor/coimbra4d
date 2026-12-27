@@ -1,0 +1,465 @@
+{
+ "id": "sao-joao",
+ "kind": "church",
+ "name": {
+  "en": "Church of São João de Almedina",
+  "pt": "Igreja de São João de Almedina",
+  "ru": "Церковь Сан-Жуан-де-Алмедина"
+ },
+ "also": [
+  "São João Evangelista",
+  "Capela do Paço Episcopal"
+ ],
+ "at": [
+  -8.425167,
+  40.209122
+ ],
+ "atSure": "sure",
+ "of": [
+  "sao-joao-first",
+  "sao-joao-old",
+  "sao-joao-building",
+  "sao-joao-cloister"
+ ],
+ "stands": "altered",
+ "from": 1083,
+ "short": {
+  "en": "The bishops' own church, on the floor of the Roman forum. The one that stands was begun in 1684 and lies across the old one, whose pillars can be seen in the museum. The museum means to make a hall of it.",
+  "pt": "A igreja dos bispos, sobre o chão do fórum romano. A que está de pé começou em 1684 e ficou atravessada sobre a antiga, cujos pilares se veem no museu. O museu quer fazer dela um auditório.",
+  "ru": "Собственная церковь епископов на месте римского форума. Нынешнюю начали в 1684 году и поставили поперёк старой, чьи столбы видны в музее. Музей хочет устроить в ней зал."
+ },
+ "life": [
+  {
+   "year": 1083,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "A deed for a kitchen garden names the church of Saint John inside the walls. It is the first mention of it.",
+    "pt": "Uma venda de uma horta nomeia a igreja de São João, dentro dos muros. É a primeira notícia dela.",
+    "ru": "Купчая на огород называет церковь Святого Иоанна внутри стен. Это первое упоминание о ней."
+   }
+  },
+  {
+   "year": 1087,
+   "what": "rebuilt",
+   "patron": "D. Sesnando",
+   "sure": "document",
+   "src": [
+    "alarcao21",
+    "silva"
+   ],
+   "text": {
+    "en": "Count Sesnando, who governed the town for the king of León, was building the church anew and left it goods in his will. Part of a cloister of that time stands in the museum, put together again in the 1930s.",
+    "pt": "O conde D. Sesnando, que governava a cidade pelo rei de Leão, andava a reconstruir a igreja e dotou-a no testamento. Parte de um claustro desse tempo está no museu, recomposta na década de 1930.",
+    "ru": "Граф Сеснанду, правивший городом от имени короля Леона, строил церковь заново и оставил ей имущество по завещанию. Часть клуатра тех времён стоит в музее, её заново собрали в 1930-х годах."
+   }
+  },
+  {
+   "year": 1117,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "barroca",
+    "silva"
+   ],
+   "text": {
+    "en": "After the Almoravid attack of this year the bishop lived in the houses beside the church. His successors bought more houses round them and stayed for almost eight hundred years. Some scholars think that a bishop's house stood here before.",
+    "pt": "Depois do ataque almorávida deste ano o bispo passou a viver nas casas junto da igreja. Os seguintes compraram outras à volta e ficaram ali quase oitocentos anos. Há quem pense que a casa do bispo já ali estava antes.",
+    "ru": "После набега Альморавидов в этом году епископ поселился в домах возле церкви. Его преемники покупали соседние дома и прожили здесь почти восемьсот лет. Некоторые учёные думают, что дом епископа стоял тут и раньше."
+   }
+  },
+  {
+   "year": 1140,
+   "about": true,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "João Peculiar, archbishop of Braga, quarrelled with bishop Bernardo and came with armed men. They broke the church doors, stripped the altars and emptied the granaries of the chapter.",
+    "pt": "D. João Peculiar, arcebispo de Braga, desavindo com o bispo D. Bernardo, veio com gente armada. Partiram as portas da igreja, despojaram os altares e esvaziaram os celeiros do cabido.",
+    "ru": "Архиепископ Браги Жуан Пекулиар, поссорившись с епископом Бернарду, пришёл с вооружёнными людьми. Они выломали двери церкви, обобрали алтари и опустошили амбары капитула."
+   }
+  },
+  {
+   "year": 1170,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "silva",
+    "barroca"
+   ],
+   "text": {
+    "en": "The old church came down and a large one of three aisles went up, its door to the west. Pottery found in 2008 in the footings of a pillar puts the work at the end of the 12th century, later than most books say.",
+    "pt": "Demoliu-se a igreja velha e fez-se outra grande, de três naves, com a porta a poente. A cerâmica achada em 2008 nos alicerces de um pilar aponta para o fim do século XII, mais tarde do que diz a maioria dos livros.",
+    "ru": "Старую церковь снесли и построили большую, о трёх нефах, с дверью на запад. Черепки, найденные в 2008 году в основании столба, указывают на конец XII века, позже, чем пишут в большинстве книг."
+   },
+   "until": 1206
+  },
+  {
+   "year": 1206,
+   "what": "event",
+   "patron": "Miguel Peres",
+   "sure": "document",
+   "src": [
+    "barroca"
+   ],
+   "text": {
+    "en": "Miguel Peres died on 24 April. His stone tells that he had the church hallowed by bishop Pedro at his own cost. The stone was over the door to the bishop's yard, was lost, and came to light again in the 1920s. It is in the museum.",
+    "pt": "Morreu a 24 de abril Miguel Peres. A sua lápide conta que fez sagrar a igreja pelo bispo D. Pedro, à sua custa. A pedra estava sobre a porta do pátio do bispo, perdeu-se e reapareceu na década de 1920. Está no museu.",
+    "ru": "24 апреля умер Мигел Переш. Его надгробие сообщает, что по его желанию и на его деньги епископ Педру освятил церковь. Плита была над дверью в епископский двор, потерялась и вновь нашлась в 1920-х годах. Она в музее."
+   }
+  },
+  {
+   "year": 1520,
+   "until": 1537,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "alarcao22"
+   ],
+   "text": {
+    "en": "The priests wrote down the children they baptised. Their notebook for these years was found in the University's archive and printed in 1994.",
+    "pt": "Os padres anotavam as crianças que batizavam. O caderno destes anos apareceu no Arquivo da Universidade e foi publicado em 1994.",
+    "ru": "Священники записывали крещёных детей. Их тетрадь за эти годы нашли в университетском архиве и издали в 1994 году."
+   }
+  },
+  {
+   "year": 1520,
+   "until": 1540,
+   "about": true,
+   "what": "added",
+   "sure": "press",
+   "master": "Diogo Pires-o-Moço (atribuída)",
+   "src": [
+    "wiki",
+    "seroes"
+   ],
+   "text": {
+    "en": "A stone font was carved for the church, half Gothic and half Renaissance. It is now in the crossing of the Old Cathedral.",
+    "pt": "Fez-se para a igreja uma pia batismal de pedra, meio gótica e meio renascentista. Está hoje no transepto da Sé Velha.",
+    "ru": "Для церкви вырезали каменную купель, наполовину готическую, наполовину ренессансную. Теперь она стоит в трансепте Старого собора."
+   }
+  },
+  {
+   "year": 1684,
+   "until": 1704,
+   "what": "rebuilt",
+   "patron": "D. João de Melo",
+   "sure": "document",
+   "src": [
+    "silva",
+    "rtp",
+    "sipa"
+   ],
+   "text": {
+    "en": "Bishop João de Melo pulled the medieval church down. The new one was set across it, with its door to the street. It took twenty years. The bones that the builders dug up went into three pits. In one of them were at least 67 people, a third of them children.",
+    "pt": "O bispo D. João de Melo demoliu a igreja medieval. A nova ficou atravessada sobre ela, com a porta para a rua. Levou vinte anos. Os ossos que a obra desenterrou foram para três fossas. Numa delas havia pelo menos 67 pessoas, um terço crianças.",
+    "ru": "Епископ Жуан де Мелу снёс средневековую церковь. Новую поставили поперёк, дверью на улицу. Строили двадцать лет. Кости, поднятые при работах, сложили в три ямы. В одной из них лежали останки не меньше 67 человек, треть из них дети."
+   }
+  },
+  {
+   "year": 1914,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "rtp"
+   ],
+   "text": {
+    "en": "The bishop's palace had become the Machado de Castro museum. The church was joined to it, and there was no more worship in it.",
+    "pt": "O paço do bispo tornara-se Museu Machado de Castro. A igreja foi-lhe integrada e deixou de ter culto.",
+    "ru": "Епископский дворец стал музеем Машаду де Каштру. К нему присоединили и церковь, службы в ней прекратились."
+   }
+  },
+  {
+   "year": 1930,
+   "until": 1939,
+   "what": "dug-up",
+   "master": "Vergílio Correia",
+   "sure": "document",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Vergílio Correia, director of the museum, laid bare what was left of the medieval church and a corner of the older cloister. Most of the arcade that one sees was put together at that time.",
+    "pt": "Vergílio Correia, diretor do museu, pôs a descoberto o que restava da igreja medieval e um canto do claustro, mais antigo. A maior parte da arcada que se vê foi então recomposta.",
+    "ru": "Директор музея Вержилиу Коррейа раскрыл остатки средневековой церкви и угол клуатра, который ещё старше. Большую часть аркады, которую видят посетители, собрали тогда же."
+   },
+   "about": true
+  },
+  {
+   "year": 2008,
+   "what": "dug-up",
+   "sure": "document",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Archaeologists found seventeen graves under the old floor. In the first year there were three: a man over 45, a youth not yet twenty and a child of about three. They were laid there when the medieval church was new, or soon after. Under them lay the paving bed of the Roman forum.",
+    "pt": "Os arqueólogos acharam dezassete sepulturas sob o chão antigo. No primeiro ano foram três: um homem de mais de 45 anos, um rapaz de menos de vinte e uma criança de uns três. Foram ali postos quando a igreja medieval era nova, ou pouco depois. Por baixo estava o assento da calçada do fórum romano.",
+    "ru": "Археологи нашли под старым полом семнадцать могил. В первый год их было три: мужчина старше 45 лет, юноша младше двадцати и ребёнок лет трёх. Их похоронили, когда средневековая церковь была новой, или чуть позже. Под ними лежало основание мостовой римского форума."
+   },
+   "until": 2011
+  },
+  {
+   "year": 2023,
+   "what": "restored",
+   "patron": "Estado português (DGPC)",
+   "sure": "press",
+   "src": [
+    "rtp"
+   ],
+   "text": {
+    "en": "The state set aside about one and a half million euros to mend the church and make it a hall for the museum. The work was meant to end in 2024.",
+    "pt": "O Estado destinou cerca de um milhão e meio de euros a recuperar a igreja e a fazer dela auditório do museu. A obra devia acabar em 2024.",
+    "ru": "Государство выделило около полутора миллионов евро на ремонт церкви и устройство в ней зала для музея. Закончить собирались в 2024 году."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1087,
+   "to": 1910,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "alarcao21",
+    "barroca",
+    "silva"
+   ],
+   "who": {
+    "en": "The bishops of Coimbra; also a parish church",
+    "pt": "Os bispos de Coimbra; foi também paróquia",
+    "ru": "Епископы Коимбры; также приходская церковь"
+   },
+   "how": {
+    "en": "Endowed by Count Sesnando in 1087; from about 1117 it served the bishop's house beside it.",
+    "pt": "Dotada por D. Sesnando em 1087; desde cerca de 1117 servia o paço do bispo, ao lado.",
+    "ru": "Одарена графом Сеснанду в 1087 году; примерно с 1117 года служила дворцу епископа по соседству."
+   }
+  },
+  {
+   "from": 1914,
+   "sure": "document",
+   "src": [
+    "rtp",
+    "sipa"
+   ],
+   "who": {
+    "en": "The Portuguese state: Machado de Castro National Museum",
+    "pt": "O Estado português: Museu Nacional de Machado de Castro",
+    "ru": "Португальское государство: Национальный музей Машаду де Каштру"
+   },
+   "how": {
+    "en": "Came to the state with the bishop's palace after the Republic.",
+    "pt": "Veio ao Estado com o paço episcopal, depois da República.",
+    "ru": "Перешла государству вместе с дворцом епископа после установления Республики."
+   }
+  }
+ ],
+ "best": {
+  "from": 1117,
+  "to": 1300,
+  "sure": "scholar",
+  "src": [
+   "silva",
+   "barroca"
+  ],
+  "text": {
+   "en": "About the year 1200 the hill had here a small town of the bishop. The church stood on the east side of the old forum, with its older cloister beside it; the bishop's house lay to the north. One came in under a double horseshoe arch, which still stands by the museum. A bishop of Coimbra, Cresconius, had been buried in that cloister in 1098.",
+   "pt": "Por volta de 1200 havia aqui, no alto, uma pequena cidade do bispo. A igreja ficava a nascente do antigo fórum, com o claustro, mais velho, ao lado; a norte estava a casa do bispo. Entrava-se por um arco duplo em ferradura, que ainda existe junto ao museu. No claustro sepultara-se em 1098 um bispo de Coimbra, D. Crescónio.",
+   "ru": "Около 1200 года здесь, на холме, стоял маленький епископский городок. Церковь занимала восточную сторону бывшего форума, рядом был клуатр, старше самой церкви, а к северу дом епископа. Входили через двойную подковообразную арку, она и сейчас цела возле музея. В клуатре в 1098 году похоронили епископа Коимбры Кресконию."
+  }
+ },
+ "today": {
+  "year": 2023,
+  "sure": "press",
+  "src": [
+   "rtp",
+   "rota"
+  ],
+  "text": {
+   "en": "Part of the Machado de Castro museum, which belongs to the state. No worship is held in it. In 2023 the museum's director called it an idle space in need of repair; whether the new hall has opened was not found. The remains of the medieval church and cloister can be seen on the museum's round.",
+   "pt": "Faz parte do Museu Machado de Castro, que é do Estado. Não tem culto. Em 2023 a diretora do museu dizia-a um espaço parado e a precisar de obras; não se achou se o auditório já abriu. Os restos da igreja e do claustro medievais veem-se na visita ao museu.",
+   "ru": "Часть музея Машаду де Каштру, принадлежащего государству. Служб нет. В 2023 году директор музея называла церковь простаивающей и нуждающейся в ремонте; открылся ли новый зал, выяснить не удалось. Остатки средневековой церкви и клуатра входят в осмотр музея."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "When the pope tried to make peace in the quarrel of the two prelates, the archbishop of Braga laughed. In his own lands, he said, he was as much as the pope.",
+    "pt": "Quando o papa quis pôr paz entre os dois prelados, o arcebispo de Braga riu-se. Nas suas terras, disse, ele era tanto como o papa.",
+    "ru": "Когда папа попробовал помирить прелатов, архиепископ Браги рассмеялся. В своих землях, сказал он, я значу не меньше папы."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Across the way stood the prison, the aljube. In the civil war, in 1828, a man was locked up there. By the charge against him, his worst crime was to keep the devil at home in the shape of a black monkey and to worship it. He was the father of the historian Borges de Figueiredo, who put it in his book of 1886.",
+    "pt": "Em frente ficava a cadeia, o aljube. Na guerra civil, em 1828, prenderam ali um homem. Segundo a denúncia, o seu maior crime era ter em casa o diabo, em figura de mono preto, e adorá-lo. Era o pai do historiador Borges de Figueiredo, que o contou no seu livro de 1886.",
+    "ru": "Напротив стояла тюрьма, алжубе. В 1828 году, во время гражданской войны, туда посадили человека. По доносу, главная его вина была в том, что он держал дома дьявола в образе чёрной обезьяны и молился ему. Это был отец историка Боржеша де Фигейреду, который и рассказал об этом в книге 1886 года."
+   }
+  }
+ ],
+ "told": {
+  "en": "At least three churches of Saint John have stood here, one on another, and perhaps four. Below them all lies the forum of the Romans. The first is known from a deed for a kitchen garden, in 1083. Four years later Count Sesnando was building it anew; its cloister is still there, in part. The bishop lived next door, and an angry archbishop once broke down the doors. At the end of the 12th century a large church with three aisles took its place. A man called Miguel Peres paid for the day it was hallowed; his gravestone says so. In 1684 bishop João de Melo had it pulled down and set a new one across the old, facing the street. That is the one with the curved gable. Since 1914 it has belonged to the museum. In 2008 diggers found a man, a youth and a small child under the medieval floor, and later fourteen more. The museum would like to make the church a hall for talks.",
+  "pt": "Pelo menos três igrejas de São João houve aqui, umas sobre as outras, e talvez quatro. Por baixo de todas está o fórum dos romanos. A primeira conhece-se por uma venda de uma horta, em 1083. Quatro anos depois o conde D. Sesnando andava a refazê-la; o claustro ainda lá está, em parte. O bispo morava ao lado, e um arcebispo zangado partiu uma vez as portas. No fim do século XII tomou-lhe o lugar uma grande igreja de três naves. Um homem chamado Miguel Peres pagou o dia da sagração; di-lo a sua lápide. Em 1684 o bispo D. João de Melo mandou-a demolir e pôs uma nova atravessada sobre a velha, de frente para a rua. É a da empena curva. Desde 1914 é do museu. Em 2008 os arqueólogos acharam sob o chão medieval um homem, um rapaz e uma criança pequena, e mais tarde outros catorze. O museu gostava de fazer da igreja uma sala de conferências.",
+  "ru": "Здесь одна на другой стояли по меньшей мере три церкви Святого Иоанна, а может быть, и четыре. Под всеми лежит римский форум. Первую мы знаем по купчей на огород 1083 года. Через четыре года граф Сеснанду строил её заново, и часть того клуатра цела до сих пор. Рядом жил епископ, и однажды разгневанный архиепископ выломал двери. В конце XII века на том же месте поднялась большая церковь о трёх нефах. Человек по имени Мигел Переш заплатил за день освящения: так сказано на его надгробии. В 1684 году епископ Жуан де Мелу велел её снести и поставил новую поперёк старой, лицом к улице. Это та, что с изогнутым фронтоном. С 1914 года она принадлежит музею. В 2008 году археологи нашли под средневековым полом мужчину, юношу и маленького ребёнка, а потом ещё четырнадцать человек. Музей хотел бы устроить в церкви лекционный зал."
+ },
+ "looks": [
+  {
+   "from": 1170,
+   "to": 1206,
+   "sure": "guess",
+   "src": [
+    "silva",
+    "barroca"
+   ],
+   "text": "A building site, by guess: the old church is down (second half of the 12th century), the new one not yet hallowed (1192-1206, bishop Pedro). Drawn in 1185 with walls and pillars half up, higher towards the altars, a scaffold there; the little cloister on the north stands."
+  },
+  {
+   "from": 1206,
+   "to": 1684,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": "Romanesque church of three aisles, about 20 m wide by the digs, some 30 m long by guess, front to the west onto the forum platform, pillars with half columns on square bases, floor of rectangular bricks; a small older cloister (11th century) on the north side, its end not known; the bishop's house to the north and a double horseshoe arch closing the yard to the south-east."
+  },
+  {
+   "from": 1704,
+   "sure": "document",
+   "src": [
+    "picture"
+   ],
+   "text": "Front to the street all of dressed limestone, with stone pilasters: a curved gable with scrolls and a cross, two low square bell towers with small domed caps, large window over the door. The altar end reaches towards the museum yard. Drawn volume 18.3 by 22.9 m, 19 m high."
+  }
+ ],
+ "pictures": [
+  "alta/c1933-1937-sao-joao-de-almedina-and-arco-do-bispo-alta-46.jpg",
+  "coimbra/c1890-1945-sao-joao-de-almedina-church-and-cleared-ground-coimbra-51.jpg",
+  "books/c1895-1903-seroes-font-of-sao-joao-de-almedina-books-176.jpg"
+ ],
+ "open": [
+  "The great medieval church is dated about 1128-1131 by some (the regional tourist page, after older books), and near Santa Justa, finished in 1155, by Botelho (2013, p. 483, as quoted in Campos and Botelho 2017, library/campos-botelho-2017). Against both speak the digs of 2008 and 2011, with finds of the end of the 12th century in the footings of a pillar, and the stone of Miguel Peres: the church was hallowed by bishop Pedro, between 1192 and 1206 (Silva 2015, Costeira da Silva 2019, Barroca 2000).",
+  "The year of the archbishop's raid is not given by Figueiredo; bishop Bernardo held the see from 1128 to 1146.",
+  "The founder of the first church is unknown; it may be older than the Christian conquest of 1064.",
+  "Whether the restoration announced in 2023 is finished and the hall open, was not found.",
+  "SIPA says that works to turn the church into a hall began in 2016; the ministry's order of 2023 says it had not been touched.",
+  "Whether the church of 1083 and the one that Sesnando was building in 1087 are one or two buildings. The digs found no wall of either; a low dry-stone wall under the graves is of some time between the 5th and the 12th century.",
+  "Figueiredo says that some paintings in the church were by Pascoal Parente (18th century); where they are now was not looked up.",
+  "Who carved the font: Diogo Pires-o-Moço by the Portuguese Wikipedia, which names no document. When it went to the Old Cathedral was not found; in 1903 it was still printed as the font of São João de Almedina."
+ ],
+ "sources": [
+  {
+   "id": "silva",
+   "author": "Ricardo Costeira da Silva",
+   "title": "O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese)",
+   "year": 2015,
+   "page": "pp. 81-88, 323-326",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/29447",
+   "read": "pages",
+   "file": "library/silva-museum/silva-2015-museu-nacional-de-machado-de-castro-um-ensaio-de-arqueologia-vol1.pdf"
+  },
+  {
+   "id": "barroca",
+   "author": "Mário Jorge Barroca",
+   "title": "Epigrafia Medieval Portuguesa (862-1422), vol. II, tomo 1",
+   "year": 2000,
+   "page": "633-634",
+   "url": "https://hdl.handle.net/10216/55736",
+   "read": "pages",
+   "file": "library/found/castle-words/epi/barroca-2000-epigrafia-medieval-portuguesa-862-1422-vol-ii-tomo-1-v21.pdf"
+  },
+  {
+   "id": "alarcao21",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra e a sua região no tempo de D. Sesnando, Portvgalia 42",
+   "year": 2021,
+   "page": "163",
+   "url": "https://doi.org/10.21747/09714290/port42a8",
+   "read": "pages",
+   "file": "library/alarcao-2021/alarcao-2021-coimbra-e-a-sua-regiao-no-tempo-de-d-sesnando-portvgalia-42.pdf"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "158-162",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Paço Episcopal de Coimbra / Museu Nacional de Machado de Castro (IPA.00005683)",
+   "url": "http://web.archive.org/web/20250917175453id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5683",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20250917175453id-http-www-monumentos-gov-pt-site-a-69f734/original.html"
+  },
+  {
+   "id": "rtp",
+   "author": "RTP / Lusa",
+   "title": "Estado investe 1,5 ME na recuperação da igreja de São João de Almedina em Coimbra",
+   "year": 2023,
+   "url": "https://www.rtp.pt/noticias/cultura/estado-investe-15-me-na-recuperacao-da-igreja-de-sao-joao-de-almedina-em-coimbra_n1510806",
+   "read": "whole",
+   "file": "library/web/rtp-pt-noticias-cultura-estado-investe-15-me-na-recuperacao-da-igreja-ccf552/original.html"
+  },
+  {
+   "id": "rota",
+   "author": "Rota da Bairrada",
+   "title": "Igreja de S. João de Almedina",
+   "url": "https://rotadabairrada.pt/en/where-to-go/igreja-de-s-joao-de-almedina",
+   "read": "whole",
+   "file": "library/web/rotadabairrada-pt-en-where-to-go-igreja-de-s-joao-de-almedina-7d1655/original.html"
+  },
+  {
+   "id": "picture",
+   "title": "Fotografias de cerca de 1900 e 1935",
+   "page": "as imagens indicadas nesta ficha",
+   "read": "whole",
+   "file": "images/alta/catalogue.json"
+  },
+  {
+   "id": "alarcao22",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra: o ressurgimento da cidade em 1537",
+   "year": 2022,
+   "page": "list of works: A. M. L. Bandeira, 1993-1994",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  },
+  {
+   "id": "wiki",
+   "title": "Sé Velha de Coimbra (Portuguese Wikipedia, on the font)",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A9_Velha_de_Coimbra",
+   "read": "pages",
+   "file": "library/web/pt-wikipedia-org-wiki-s-velha-de-coimbra-e3baee/original.html"
+  },
+  {
+   "id": "seroes",
+   "author": "Serões",
+   "title": "Pias baptismaes portuguezas (photograph of the font)",
+   "year": 1903,
+   "url": "https://archive.org/details/gri_33125006177071/page/leaf405",
+   "read": "pages",
+   "file": "images/books/c1895-1903-seroes-font-of-sao-joao-de-almedina-books-176.jpg"
+  }
+ ]
+}

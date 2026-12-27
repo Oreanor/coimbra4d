@@ -1,0 +1,496 @@
+{
+ "id": "paco-da-rainha-santa",
+ "kind": "palace",
+ "name": {
+  "en": "The Holy Queen's palace and hospital",
+  "pt": "Paço da Rainha Santa e hospital de Santa Isabel",
+  "ru": "Дворец Святой королевы и её приют"
+ },
+ "also": [
+  "Paço de Santa Clara",
+  "Paços da Rainha",
+  "Hospital de Santa Isabel",
+  "o Culgo"
+ ],
+ "at": [
+  -8.431683,
+  40.201674
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1322,
+ "to": 1559,
+ "short": {
+  "en": "The widowed queen's house beside her convent, with a hospice for thirty poor old people joined to it. Inês de Castro was killed here in 1355. It fell in 1559, and two small windows are thought to be all that is left.",
+  "pt": "A casa da rainha viúva ao lado do seu convento, com um hospício para trinta velhos pobres ligado a ela. Aqui foi morta Inês de Castro em 1355. Caiu em 1559 e julga-se que dela só restam duas pequenas janelas.",
+  "ru": "Дом овдовевшей королевы рядом с её монастырём, а при нём приют на тридцать бедных стариков. Здесь в 1355 году убили Инеш де Каштру. Дворец рухнул в 1559 году; считают, что от него остались только два небольших окна."
+ },
+ "life": [
+  {
+   "year": 1322,
+   "about": true,
+   "what": "built",
+   "patron": "Rainha D. Isabel",
+   "sure": "document",
+   "src": [
+    "cruz",
+    "sipa"
+   ],
+   "text": {
+    "en": "The queen wanted to follow the building of her convent from close by and had a house of her own set against its wall. A bull of Pope John XXII of 27 October already speaks of it. The same bull let her found a hospice beside it for fifteen men and fifteen women.",
+    "pt": "A rainha queria acompanhar de perto as obras do convento e mandou fazer casa própria encostada ao muro. Uma bula de João XXII, de 27 de outubro, já fala dela. A mesma bula deixou-a fundar ao lado um hospício para quinze homens e quinze mulheres.",
+    "ru": "Королева хотела следить за стройкой монастыря вблизи и поставила у его стены собственный дом. О нём уже говорит булла папы Иоанна XXII от 27 октября. Та же булла разрешила ей основать рядом приют на пятнадцать мужчин и пятнадцать женщин."
+   }
+  },
+  {
+   "year": 1325,
+   "about": true,
+   "what": "added",
+   "patron": "Rainha D. Isabel",
+   "master": "Estêvão Domingues",
+   "sure": "document",
+   "src": [
+    "cruz",
+    "guedes"
+   ],
+   "text": {
+    "en": "King Dinis died in January, and Isabel came to live here. From the nuns of Santa Ana she bought a noble house and a vineyard next to the wall, for 150 pounds a year or land that would yield as much. Whether that house became the palace or was rebuilt is not known.",
+    "pt": "D. Dinis morreu em janeiro e D. Isabel veio viver para aqui. Comprou às freiras de Santa Ana uma casa nobre e uma vinha junto ao muro, por 150 libras por ano ou terras que rendessem o mesmo. Não se sabe se essa casa passou a ser o paço ou se foi refeita.",
+    "ru": "В январе умер король Диниш, и Изабел переехала сюда. У монахинь Санта-Аны она купила знатный дом и виноградник у стены за 150 ливров в год или землю с таким же доходом. Стал ли этот дом дворцом или его перестроили, неизвестно."
+   }
+  },
+  {
+   "year": 1326,
+   "what": "added",
+   "patron": "Rainha D. Isabel",
+   "sure": "document",
+   "src": [
+    "cruz"
+   ],
+   "text": {
+    "en": "The queen asked the canons of Santa Cruz for the water of two springs on their Quinta do Pombal, west of the convent. A pipe brought it to the wall, where it was parted between the nuns and her own house.",
+    "pt": "A rainha pediu aos cónegos de Santa Cruz a água de duas fontes da Quinta do Pombal, que era deles, a poente do convento. Um cano trazia-a até à cerca, onde se repartia entre as freiras e a casa da rainha.",
+    "ru": "Королева попросила у каноников Санта-Круш воду двух родников в их поместье Помбал к западу от монастыря. По трубе она шла к ограде, а там её делили между монахинями и домом королевы."
+   }
+  },
+  {
+   "year": 1327,
+   "what": "added",
+   "patron": "Rainha D. Isabel",
+   "sure": "document",
+   "src": [
+    "cruz",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 8 December the altar of the hospice chapel was hallowed; the heritage sheet says May 1329. In her will of 22 December the queen put the hospice in the care of the abbess of Santa Clara.",
+    "pt": "A 8 de dezembro foi sagrado o altar da capela do hospício; a ficha do património diz maio de 1329. No testamento de 22 de dezembro, a rainha confiou o hospício à abadessa de Santa Clara.",
+    "ru": "8 декабря освятили алтарь приютской часовни; в государственной описи указан май 1329 года. В завещании от 22 декабря королева поручила приют аббатисе Санта-Клары."
+   }
+  },
+  {
+   "year": 1328,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "cruz",
+    "guedes"
+   ],
+   "text": {
+    "en": "On 12 March she gave the palace to the nuns on one condition: only the royal family might live in it. The hospice opened about then. Those taken in had to be poor and over fifty.",
+    "pt": "A 12 de março doou o paço às freiras com uma condição: só a família real lá poderia viver. Por essa altura abriu o hospício. Quem lá entrava tinha de ser pobre e ter mais de cinquenta anos.",
+    "ru": "12 марта она подарила дворец монахиням с одним условием: жить в нём может только королевская семья. Примерно тогда же открылся приют. Принимали туда бедных и только старше пятидесяти."
+   }
+  },
+  {
+   "year": 1355,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "trindade",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "On 7 January Inês de Castro, whom Prince Pedro loved, was put to death in this palace by order of his father, King Afonso IV. She was buried next door, in the nuns' church.",
+    "pt": "A 7 de janeiro, Inês de Castro, amada do infante D. Pedro, foi morta neste paço por ordem do pai dele, D. Afonso IV. Sepultaram-na ao lado, na igreja das freiras.",
+    "ru": "7 января в этом дворце по приказу короля Афонсу IV казнили Инеш де Каштру, возлюбленную его сына, инфанта Педру. Похоронили её рядом, в церкви монахинь."
+   }
+  },
+  {
+   "year": 1373,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "In February King Enrique II of Castile marched past Coimbra with his army. His brother, Count Sancho, lodged in this palace. The town was not besieged; there was only a skirmish on the bridge. Queen Leonor was inside the walls, and in those days she bore her daughter Beatriz.",
+    "pt": "Em fevereiro Henrique II de Castela passou por Coimbra com o seu exército. O irmão, o conde D. Sancho, pousou neste paço. Não houve cerco, só uma escaramuça na ponte. A rainha D. Leonor estava dentro da cidade, e nesses dias deu à luz a filha, D. Beatriz.",
+    "ru": "В феврале мимо Коимбры прошёл с войском кастильский король Энрике II. Его брат, граф Санчо, остановился в этом дворце. Осады не было, лишь стычка на мосту. Королева Леонор была в городе и в те дни родила дочь Беатриш."
+   }
+  },
+  {
+   "year": 1428,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "trindade"
+   ],
+   "text": {
+    "en": "Prince Duarte and Leonor of Aragon were married in the convent church on 22 September and slept here that night.",
+    "pt": "O infante D. Duarte e D. Leonor de Aragão casaram a 22 de setembro na igreja do convento e passaram aqui a noite.",
+    "ru": "22 сентября инфант Дуарте и Леонор Арагонская обвенчались в монастырской церкви и провели ночь здесь."
+   }
+  },
+  {
+   "year": 1444,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "cruz"
+   ],
+   "text": {
+    "en": "The bishop of Coimbra swore obedience to the archbishop of Braga on the terrace of the palace. The paper calls it a 'balcom', and so we know that the house had one.",
+    "pt": "O bispo de Coimbra prestou obediência ao arcebispo de Braga no eirado do paço. O documento chama-lhe «balcom», e é por ele que sabemos que a casa tinha varanda.",
+    "ru": "Епископ Коимбры присягнул архиепископу Браги на террасе дворца. В бумаге её называют «балком»: только поэтому мы знаем, что у дома был балкон."
+   }
+  },
+  {
+   "year": 1559,
+   "what": "fell",
+   "sure": "document",
+   "src": [
+    "cruz",
+    "sipa"
+   ],
+   "text": {
+    "en": "The river had been washing at the foundations for two hundred years. In February an earthquake threw the palace down. The hospice fell into ruin with it; only its small church stayed up.",
+    "pt": "Havia duzentos anos que o rio minava os alicerces. Em fevereiro, um terramoto deitou o paço por terra. O hospício arruinou-se com ele; só a sua pequena igreja ficou de pé.",
+    "ru": "Двести лет река подмывала фундамент. В феврале землетрясение обрушило дворец. Вместе с ним пришёл в негодность и приют; устояла только его маленькая церковь."
+   }
+  },
+  {
+   "year": 1598,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "cruz"
+   ],
+   "text": {
+    "en": "On 25 May the nuns leased the ruins to their gardener.",
+    "pt": "A 25 de maio, as freiras aforaram as ruínas ao hortelão do convento.",
+    "ru": "25 мая монахини сдали развалины своему огороднику."
+   }
+  },
+  {
+   "year": 1640,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "In the first half of the 17th century António Coelho Gasco saw only ruins here, and poor people living in them. The townsfolk called the place 'o Culgo'.",
+    "pt": "Na primeira metade do século XVII, António Coelho Gasco já só viu aqui ruínas, habitadas por gente pobre. O povo chamava ao sítio «o Culgo».",
+    "ru": "В первой половине XVII века Антониу Коэлью Гашку видел здесь одни развалины, где жила беднота. В народе это место звали «Кулгу»."
+   }
+  },
+  {
+   "year": 1995,
+   "until": 2000,
+   "about": true,
+   "what": "dug-up",
+   "sure": "scholar",
+   "src": [
+    "cruz"
+   ],
+   "text": {
+    "en": "When the convent was dug out, two plain pointed windows with bevelled edges were found in its boundary wall. They are thought to be all that is left of the palace.",
+    "pt": "Quando se escavou o convento, apareceram no muro da cerca duas janelas simples, de arco apontado e arestas chanfradas. Julga-se que é tudo o que resta do paço.",
+    "ru": "Когда откапывали монастырь, в стене ограды нашли два простых стрельчатых окна со скошенными краями. Думают, что это всё, что осталось от дворца."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1322,
+   "to": 1328,
+   "about": true,
+   "who": {
+    "en": "Queen Isabel of Aragon",
+    "pt": "Rainha D. Isabel de Aragão",
+    "ru": "Королева Изабел Арагонская"
+   },
+   "how": {
+    "en": "Built for herself; a noble house and a vineyard were bought from the convent of Santa Ana.",
+    "pt": "Construído para si; uma casa nobre e uma vinha foram compradas ao convento de Santa Ana.",
+    "ru": "Построила для себя; знатный дом и виноградник купила у монастыря Санта-Ана."
+   },
+   "sure": "document",
+   "src": [
+    "cruz",
+    "guedes"
+   ]
+  },
+  {
+   "from": 1328,
+   "to": 1677,
+   "who": {
+    "en": "Nuns of Santa Clara; only the royal family might live in it",
+    "pt": "Freiras de Santa Clara, com uso reservado à família real",
+    "ru": "Монахини Санта-Клары; жить могла только королевская семья"
+   },
+   "how": {
+    "en": "Given by the queen in the codicil of 12 March 1328. The hospice, with its lands, was in the abbess's care.",
+    "pt": "Doado pela rainha no codicilo de 12 de março de 1328. O hospício, com as suas terras, ficou a cargo da abadessa.",
+    "ru": "Подарен королевой, дополнение к завещанию от 12 марта 1328 года. Приютом с его землями ведала аббатиса."
+   },
+   "sure": "document",
+   "src": [
+    "cruz"
+   ]
+  },
+  {
+   "from": 1598,
+   "who": {
+    "en": "The gardener of the convent, as tenant of the nuns",
+    "pt": "O hortelão do convento, foreiro das freiras",
+    "ru": "Монастырский огородник, арендатор монахинь"
+   },
+   "how": {
+    "en": "The ruins were leased to him on 25 May 1598.",
+    "pt": "As ruínas foram-lhe aforadas a 25 de maio de 1598.",
+    "ru": "Развалины сданы ему 25 мая 1598 года."
+   },
+   "sure": "document",
+   "src": [
+    "cruz"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1325,
+  "to": 1428,
+  "sure": "document",
+  "src": [
+   "cruz",
+   "guedes",
+   "trindade"
+  ],
+  "text": {
+   "en": "From 1325 to 1336 the queen lived here with the convent at her door, bought land to keep the hospice and settled quarrels from this house. A small township grew up round it; kings gave its people freedoms, and it was called Paços da Rainha, the Queen's Palace. For a century more the royal family stayed here. In 1428 Prince Duarte spent his wedding night in the house.",
+   "pt": "De 1325 a 1336 a rainha viveu aqui com o convento à porta, comprou terras para sustentar o hospício e daqui apaziguou contendas. À volta nasceu um pequeno burgo, os Paços da Rainha, a cujos moradores os reis deram isenções. Durante mais um século foi casa da família real. Em 1428, o infante D. Duarte passou aqui a noite de núpcias.",
+   "ru": "С 1325 по 1336 год королева жила здесь, у самых ворот монастыря, покупала земли на содержание приюта и мирила спорщиков. Вокруг вырос посёлок, его так и звали: Пасуш-да-Раинья, «дворец королевы»; короли давали его жителям льготы. Ещё сто лет дом служил королевской семье. В 1428 году инфант Дуарте провёл здесь брачную ночь."
+  }
+ },
+ "today": {
+  "sure": "press",
+  "src": [
+   "cruz",
+   "lusa2026"
+  ],
+  "text": {
+   "en": "Nothing stands above the ground. The place is on the east side of the old convent, by the lane and the deep wall that keeps the water out. The two windows in the boundary wall are on the convent's ground, which is the state's; it was flooded in 2026, so ask whether it is open.",
+   "pt": "Nada resta acima do chão. O lugar fica a nascente do convento velho, junto da azinhaga e da cortina que trava a água. As duas janelas do muro estão no recinto do convento, que é do Estado; foi inundado em 2026, por isso convém perguntar se está aberto.",
+   "ru": "Над землёй ничего не сохранилось. Это место к востоку от старого монастыря, у проулка и глубокой стены, которая держит воду. Два окна в ограде стоят на территории монастыря, она принадлежит государству. В 2026 году её затопило, так что спросите, открыто ли."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "bellezas"
+   ],
+   "text": {
+    "en": "The queen's water pipe had guards. In October 1360 the town's justices had it cried in public that whoever harmed the pipe from the Fonte dos Amores to the convent would lie thirty days in jail. So the spring already had its name of love, five years after the death of Inês.",
+    "pt": "O cano da água da rainha tinha quem o defendesse. Em outubro de 1360, as justiças da cidade mandaram apregoar que quem fizesse mal ao cano da Fonte dos Amores para o convento passaria trinta dias na cadeia. A fonte já tinha, pois, esse nome, cinco anos depois da morte de Inês.",
+    "ru": "Водопровод королевы охраняли. В октябре 1360 года городские судьи велели объявить: кто повредит трубу от Фонте-душ-Аморыш к монастырю, просидит тридцать дней в тюрьме. Значит, «источником любви» родник звали уже через пять лет после смерти Инеш."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "bellezas",
+    "guia"
+   ],
+   "text": {
+    "en": "Legend says that Pedro sent his letters to Inês down that pipe, in a little cork boat. The friar who wrote the convent's history in the 17th century did not believe it: the pipe had too little fall.",
+    "pt": "Diz a lenda que D. Pedro mandava as cartas a Inês por esse cano, num barquinho de cortiça. O frade que no século XVII escreveu a história do convento não acreditou: o cano tinha pouca inclinação.",
+    "ru": "По легенде, Педру отправлял Инеш письма по этой трубе в пробковой лодочке. Монах, писавший в XVII веке историю монастыря, не верил: у трубы слишком малый уклон."
+   }
+  },
+  {
+   "sure": "legend",
+   "src": [
+    "figueiredo",
+    "guia"
+   ],
+   "text": {
+    "en": "Legend sets the death of Inês at the spring of the Quinta das Lágrimas, where the reddened stones are said to be stained with her blood. Guides printed in 1867 and 1886 already told visitors that it was not so.",
+    "pt": "A lenda põe a morte de Inês na fonte da Quinta das Lágrimas, onde as pedras avermelhadas teriam manchas do seu sangue. Já em 1867 e em 1886 os guias impressos avisavam os visitantes de que não foi assim.",
+    "ru": "Легенда переносит смерть Инеш к роднику в Кинта-даш-Лагримаш: красноватые камни там будто бы в её крови. Путеводители 1867 и 1886 годов уже писали, что это не так."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "cruz"
+   ],
+   "text": {
+    "en": "The queen had asked that no one but the royal family should live in her house. The last tenant we know by his trade was the man who kept the nuns' kitchen garden.",
+    "pt": "A rainha pedira que na sua casa só vivesse a família real. O último inquilino de quem se sabe o ofício foi o homem que tratava da horta das freiras.",
+    "ru": "Королева просила, чтобы в её доме жила только королевская семья. Последним жильцом, о чьём ремесле мы знаем, был человек, который ухаживал за монастырским огородом."
+   }
+  }
+ ],
+ "told": {
+  "en": "The king had a palace high up in the town. His widow, Queen Isabel, chose the low bank, by the damp wall of her convent. Here she lived in the nuns' habit, but without taking their vows. Next to her gate she built a hospice for thirty poor old people, men in one wing and women in the other, with a chapel between. She gave the house to the nuns in her lifetime, on one condition: only the king's family might live in it. Her grandson Pedro loved Inês de Castro. On 7 January 1355 Inês was put to death in this palace by order of the king, Pedro's father. People are shown the place of the murder in the garden of the Quinta das Lágrimas, but the old writers say that it was here. Prince Duarte and his bride slept in the house in 1428. The river went on working at the foundations, and in 1559 an earthquake finished it. The nuns let the ruins to their gardener. Later, poor people lived in what was left. Now there is grass, and two small windows in a wall.",
+  "pt": "O rei tinha paço no alto da cidade. A viúva, a rainha Isabel, escolheu a margem baixa, junto ao muro húmido do seu convento. Aqui viveu com o hábito das freiras, mas sem fazer os votos. À porta construiu um hospício para trinta velhos pobres, homens numa ala, mulheres na outra, e uma capela no meio. Ainda em vida deu a casa às freiras, com uma condição: só a família do rei lá poderia viver. O neto, Pedro, amava Inês de Castro. A 7 de janeiro de 1355, Inês foi morta neste paço por ordem do rei, pai de Pedro. Mostra-se o lugar do crime no jardim da Quinta das Lágrimas, mas os escritores antigos dizem que foi aqui. Em 1428 dormiram na casa o infante D. Duarte e a noiva. O rio foi roendo os alicerces e, em 1559, um terramoto acabou com ela. As freiras aforaram as ruínas ao hortelão. Mais tarde viveu gente pobre no que sobrava. Hoje há relva e, num muro, duas janelas pequenas.",
+  "ru": "У короля был дворец наверху, в городе. Его вдова, королева Изабел, выбрала низкий берег, у сырой стены своего монастыря. Здесь она жила в монашеском платье, но обетов не давала. У ворот построила приют на тридцать бедных стариков: мужчины в одном крыле, женщины в другом, между ними часовня. Дом она ещё при жизни отдала монахиням с условием, что жить в нём будет только семья короля. Её внук Педру любил Инеш де Каштру. 7 января 1355 года Инеш убили в этом дворце по приказу короля, отца Педру. Место убийства показывают в саду Кинта-даш-Лагримаш, но старые авторы пишут, что это случилось здесь. В 1428 году в доме ночевали инфант Дуарте и его невеста. Река подтачивала фундамент, и в 1559 году дом добило землетрясение. Развалины монахини сдали огороднику. Потом в том, что уцелело, жила беднота. Теперь здесь трава и два маленьких окна в стене."
+ },
+ "looks": [
+  {
+   "from": 1325,
+   "to": 1559,
+   "sure": "scholar",
+   "src": [
+    "cruz",
+    "alarcao"
+   ],
+   "text": "A stone house against the east wall of the convent, at its south end, plain and probably of two floors. The front looks east to a yard called Terreiro dos Paços, with a terrace or balcony off the main room towards the river and the town. Pointed windows with bevelled edges. Perhaps a defensive tower on the north. A passage on an arch joins it to the hospice across the yard. On the plan of 1928 the house is about 44 m long and 19 m deep."
+  },
+  {
+   "from": 1328,
+   "to": 1559,
+   "sure": "scholar",
+   "src": [
+    "cruz",
+    "alarcao"
+   ],
+   "text": "The hospice: a long rectangle of two wings, one for men, one for women, with a smaller chapel between them; a small graveyard. Two lanes led off, one to Santa Ana past the vineyard, one to the church yard of Santa Clara. On the plan of 1928 it is about 43 by 31 m, with the front of the chapel standing out towards the convent."
+  },
+  {
+   "from": 1559,
+   "to": 1700,
+   "sure": "document",
+   "src": [
+    "cruz",
+    "figueiredo"
+   ],
+   "text": "Ruined walls with huts among them, sinking in the silt; the hospice church still up, its altar raised by twelve steps out of the floods."
+  }
+ ],
+ "open": [
+  "Its exact place and plan: they rest on a plan drawn by António de Vasconcelos and on the two windows found by the dig.",
+  "Who killed Inês and in which room; the names of the three courtiers come from chronicles we have not read for this card. Whether she and Pedro lived in the palace, and for how long, our sources do not say.",
+  "When the hospice was finished: the heritage sheet says 1333. The altar of its chapel: 8 December 1327 or May 1329; Cruz gives both.",
+  "How long the hospice chapel stood after 1559, and who owned the ground after the nuns left in 1677.",
+  "The word 'Culgo', the later name of the ruins, is not explained by Figueiredo, who has it from Coelho Gasco.",
+  "A note under a post of the blog A' Cerca de Coimbra (coimbra-descobertas-arqueologicas-no-383292) says that ruins of the palace were lost years ago when the petrol station beside Santa Clara-a-Velha was built. No report of it was found."
+ ],
+ "sources": [
+  {
+   "id": "cruz",
+   "author": "Rita Joana Ribeiro Simões Martins da Cruz",
+   "title": "O Mosteiro de Santa Clara-a-Velha de Coimbra: da fundação ao processo de valorização (thesis, FAUP)",
+   "year": 2011,
+   "page": "pp. 41-47, 71-75",
+   "url": "https://repositorio-aberto.up.pt/bitstream/10216/150403/2/631094.pdf",
+   "read": "pages",
+   "file": "library/up-150403/cruz-2011-mosteiro-de-santa-clara-a-velha-de-coimbra-da-fundacao-up-150403.pdf"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA, Sistema de Informação para o Património Arquitetónico",
+   "title": "Mosteiro de Santa Clara-a-Velha, IPA.00002807",
+   "url": "https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2807",
+   "read": "whole",
+   "file": "library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-de959d/original.html"
+  },
+  {
+   "id": "guedes",
+   "author": "Gracinda Guedes",
+   "title": "Convento de Santa Clara de Coimbra: inventário do acervo documental, Boletim do AUC XXV",
+   "year": 2012,
+   "page": "pp. 46-47",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/25_2/361/3067",
+   "read": "pages",
+   "file": "library/auc-santa-clara-2012/guedes-2012-convento-de-santa-clara-de-coimbra-inventario-do-acervo-auc-santa-clara-2012.pdf"
+  },
+  {
+   "id": "trindade",
+   "author": "S. D. Trindade; L. I. Gambini",
+   "title": "Mosteiro de Santa Clara-a-Velha (as quoted by the blog A'Cerca de Coimbra)",
+   "page": "pp. 27-28",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171649/https://acercadecoimbra.blogs.sapo.pt/coimbra-morte-de-ines-de-castro-e-28973",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-morte-de-ines-de-castro-e-28973.html"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 93, 105-107",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 236-240",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "bellezas",
+   "author": "Antonio Moniz Barreto Corte Real",
+   "title": "Bellezas de Coimbra (follows Manuel da Esperança, Historia Serafica, book 6)",
+   "year": 1831,
+   "page": "pp. 38, 48-49",
+   "url": "https://archive.org/download/bellezasdecoimbr00moni/bellezasdecoimbr00moni_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/bellezas.txt"
+  },
+  {
+   "id": "lusa2026",
+   "author": "Lusa",
+   "title": "Waters must recede to assess Coimbra monastery damage (10 February 2026)",
+   "year": 2026,
+   "url": "https://aman-alliance.org/Home/ContentDetail/100233",
+   "read": "whole",
+   "file": "library/web/aman-alliance-org-home-contentdetail-100233-23ef91/original.html"
+  },
+  {
+   "id": "lopes",
+   "author": "Fernão Lopes",
+   "title": "Chronica de el-rei D. Fernando, vol. 2 (ed. of 1895)",
+   "year": 1895,
+   "page": "39-40",
+   "url": "https://archive.org/details/chronicadeelfern00lope",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/fernando.txt"
+  },
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "Coimbra em 1537",
+   "year": 2022,
+   "page": "p. 23, fig. 3 (the plan by António de Vasconcelos, 1928)",
+   "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+   "read": "pages",
+   "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+  }
+ ],
+ "of": [
+  "paco-da-rainha",
+  "paco-da-rainha-tower",
+  "hospicio-da-rainha"
+ ]
+}

@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { gunzipSync } from 'node:zlib';
+import { FORUM, SNAPSHOTS } from '../lib/coimbra.ts';
+import { inReach, offReach } from '../lib/reach.ts';
+import { EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
+import { Flight, isThere, restBy, standOff, type Around, type Goal, type Pose } from '../lib/Flight.ts';
+import { marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
+import type { Town } from '../lib/town/city.ts';
+
+const short = (d: number) => ((d + 180) % 360 + 360) % 360 - 180, off = (a: Pose, b: Pose) => Math.hypot(...metresFrom(a.at, b.at));
+const open: Around = { floorAt: () => 20, topAt: () => null, behindHouses: () => false };
+const goal: Goal = { at: moved(FORUM, 300, 200), base: 20, top: 50, wide: 30, front: 180 }, from: Pose = { at: moved(FORUM, -500, -300), altitude: 40, heading: 300, tilt: 5 };
+
+test('it begins where the eye is, ends before the place looking at it, and nothing jerks on the way', () => {
+  const flight = new Flight(from, goal, open), start = flight.at(0), end = flight.at(1);
+  assert.ok(off(start, from) < 0.01 && Math.abs(start.altitude - 40) < 1e-6 && start.heading === 300 && start.tilt === 5);
+  assert.ok(Math.abs(Math.hypot(...metresFrom(end.at, goal.at)) - standOff(goal)) < 5);
+  const [e, n] = metresFrom(goal.at, end.at); assert.ok(Math.abs(short(Math.atan2(e, n) * 180 / Math.PI - end.heading)) < 0.5);
+  assert.ok(n > 0, 'it stops on the side of the front');
+  let was = start, pace = 0;
+  for (let t = 1 / 60; t <= flight.seconds + 1 / 60; t += 1 / 60) {
+    const now = flight.at(t / flight.seconds), v = off(now, was) * 60;
+    assert.ok(Math.abs(v - pace) < 12, `a jerk at ${t.toFixed(2)} s: ${pace.toFixed(0)} to ${v.toFixed(0)} m/s`); assert.ok(Math.abs(short(now.heading - was.heading)) < 3 && Math.abs(now.tilt - was.tilt) < 2);
+    was = now; pace = v;
+  }
+  assert.ok(pace < 2, 'it comes to rest');
+});
+test('a street among tall houses is left upwards, and no roof is flown through', () => {
+  const tall: Around = { ...open, topAt: (at) => { const [x, y] = metresFrom(at, from.at); return Math.hypot(x, y) > 5 && Math.hypot(...metresFrom(at, goal.at)) > 35 ? 60 : null; } };
+  const flight = new Flight(from, goal, tall);
+  for (let i = 0; i <= 200; i++) { const p = flight.at(i / 200), top = tall.topAt(p.at); assert.ok(top == null || p.altitude >= top, `through a roof at ${i / 200}`); }
+});
+test('before the place already one does not fly, and a key takes over', () => {
+  const flight = new Flight(from, goal, open); assert.ok(isThere(flight.to, goal, open)); assert.ok(!isThere(from, goal, open));
+  const eye = new FreeEye(); eye.at = from.at; eye.altitude = 40; eye.flight = flight; eye.glide(0.5); assert.ok(eye.flight); eye.glide(60); eye.glide(0.1); assert.equal(eye.flight, null); assert.ok(off({ ...from, at: eye.at }, flight.to) < 0.01);
+  eye.flight = flight; eye.go({ id: 'x', at: FORUM, height: 10, heading: 0, tilt: 0 }); assert.equal(eye.flight, null);
+});
+test('where every side is walled in it looks down from above', () => {
+  const rest = restBy(from, goal, { ...open, behindHouses: () => true }); assert.ok(rest.altitude > goal.top + 30 && rest.tilt < -40);
+  // (and by the edge of the town no farther out than the eye may go by itself)
+  for (const [x, z, heading] of [[2735, 1100, 270], [1300, 2995, 0], [-1695, 0, 90]]) {
+    const walled = restBy({ ...from, at: moved(FORUM, x + 300 * Math.sin((heading + 180) * Math.PI / 180), -z + 300 * Math.cos((heading + 180) * Math.PI / 180)) }, { ...goal, at: moved(FORUM, x, -z) }, { ...open, behindHouses: () => true }), [east, north] = metresFrom(walled.at, FORUM);
+    assert.ok(offReach(east, -north) < 0.5, `${x}, ${z}: ${offReach(east, -north)} m out`);
+  }
+});
+
+const list = JSON.parse(readFileSync(new URL('../public/cards/index.json', import.meta.url), 'utf8')) as CardList;
+for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands there has a mark, once, in three languages`, () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
+  const volumes = town.monuments.map((m): Volume => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: FORUM, base: m.floor!, top: m.floor! + m.size[2], wide: m.size[0], front: m.turn })), signed = new Set(town.monuments.filter((m) => m.sign != null).map((m) => m.id));
+  const marks = marksOf(volumes, signed, list, year, (at) => { const [east, north] = metresFrom(at, FORUM); return inReach(east, -north); }), ids = [...signed, ...marks.map((m) => m.id)], card = (v: Volume) => list.of[v.id] ?? list.of[v.site ?? ''];
+  assert.equal(new Set(ids).size, ids.length);
+  const has = new Set([...volumes.filter((v) => signed.has(v.id)).map(card), ...marks.map((m) => m.id)]);
+  for (const v of volumes) if (card(v)) assert.ok(has.has(card(v)), `${v.id} has a story but no mark`);
+  for (const m of marks) for (const l of ['en', 'pt', 'ru'] as const) assert.ok(m.name[l], `${m.id} ${l}`);
+});
+test('the eye never ends lower than it can stand', () => assert.ok(restBy(from, goal, open).altitude > 20 + EYE));

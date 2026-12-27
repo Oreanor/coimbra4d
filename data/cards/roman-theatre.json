@@ -1,0 +1,198 @@
+{
+ "id": "roman-theatre",
+ "kind": "theatre",
+ "name": {
+  "en": "Roman theatre (hypothesis)",
+  "pt": "Teatro romano (hipótese)",
+  "ru": "Римский театр (гипотеза)"
+ },
+ "at": [
+  -8.426356,
+  40.210187
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 90,
+ "to": 450,
+ "short": {
+  "en": "A theatre that Aeminium may have had. Nobody has dug up a stone of it. Only the bend of the streets on the edge of the slope speaks for it.",
+  "pt": "Um teatro que Aeminium talvez tenha tido. Ninguém escavou dele uma única pedra. A seu favor fala apenas a curva das ruas na quebra da encosta.",
+  "ru": "Театр, который в Аеминиуме, возможно, был. Ни одного его камня не раскопали. За него говорит только изгиб улиц на краю склона."
+ },
+ "life": [
+  {
+   "year": 90,
+   "until": 450,
+   "about": true,
+   "what": "built",
+   "sure": "guess",
+   "src": [
+    "s12",
+    "c20"
+   ],
+   "text": {
+    "en": "These years are ours, chosen so that it can be shown in the year 100. No find dates it, nor even proves that it was built.",
+    "pt": "Estes anos são nossos, escolhidos para o podermos mostrar no ano 100. Nenhum achado o data, nem sequer prova que foi construído.",
+    "ru": "Эти годы наши, они выбраны, чтобы показать его в 100 году. Нет находок, которые дали бы дату или хотя бы доказали, что его построили."
+   }
+  },
+  {
+   "year": 1992,
+   "what": "event",
+   "master": "Vasco Gil Mantas",
+   "sure": "scholar",
+   "src": [
+    "m92",
+    "s12"
+   ],
+   "text": {
+    "en": "Vasco Mantas proposes a theatre by Rua das Flores and Rua Dr. João Jacinto, where the slope breaks: a bank of seats can be made out there. The place is airy and does not face south, as Vitruvius advised.",
+    "pt": "Vasco Mantas propõe um teatro junto à Rua das Flores e à Rua Dr. João Jacinto, na quebra da encosta, onde se adivinha uma bancada. O sítio é arejado e não está virado a sul, como Vitrúvio aconselhava.",
+    "ru": "Вашку Мантас предлагает театр у Руа-даш-Флореш и Руа-Доутор-Жуан-Жасинту, на переломе склона: там угадываются ряды сидений. Место проветривается и не смотрит на юг, как и советовал Витрувий."
+   }
+  },
+  {
+   "year": 2008,
+   "what": "event",
+   "master": "Jorge de Alarcão",
+   "sure": "scholar",
+   "src": [
+    "a08",
+    "s12"
+   ],
+   "text": {
+    "en": "Jorge de Alarcão points to another place, the lower bend of Rua do Cabido, west of the forum. The spectators would have looked south, into the sun; he notes that such theatres did exist.",
+    "pt": "Jorge de Alarcão aponta outro sítio, a curva inferior da Rua do Cabido, a poente do fórum. Os espectadores ficariam virados a sul, contra o sol; ele nota que não faltam casos assim.",
+    "ru": "Жорже де Аларкан указывает другое место: нижний изгиб Руа-ду-Кабиду, к западу от форума. Зрители сидели бы лицом на юг, против солнца; он замечает, что такие театры бывали."
+   }
+  },
+  {
+   "year": 2018,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "al18",
+    "s12"
+   ],
+   "text": {
+    "en": "A thesis recalls the other explanation: the hollow may be an old quarry. One was indeed found in the north-east of the hill. No dig has settled the question.",
+    "pt": "Uma tese lembra a outra explicação: a cova pode ser uma antiga pedreira. No sector nordeste da colina identificou-se de facto uma. Nenhuma escavação decidiu a questão.",
+    "ru": "В одной диссертации напоминают другое объяснение: впадина может быть старой каменоломней. На северо-востоке холма её и правда нашли. Раскопок, которые решили бы спор, не было."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "guess",
+   "src": [
+    "s12"
+   ],
+   "who": {
+    "en": "Not known",
+    "pt": "Não se sabe",
+    "ru": "Неизвестно"
+   },
+   "how": {
+    "en": "No inscription and no text names it",
+    "pt": "Nenhuma inscrição nem texto o refere",
+    "ru": "Его не называет ни одна надпись и ни один текст"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "al18",
+   "m20"
+  ],
+  "text": {
+   "en": "Houses stand on the spot. In 2020 Mantas himself called the theatres and amphitheatres of Aeminium only vaguely identified.",
+   "pt": "No local há casas. Em 2020, o próprio Mantas escreveu que os edifícios de espetáculos de Aeminium estão apenas vagamente identificados.",
+   "ru": "На этом месте стоят дома. В 2020 году сам Мантас написал, что здания для зрелищ в Аеминиуме определены лишь очень приблизительно."
+  }
+ },
+ "told": {
+  "en": "Was there a theatre in Aeminium? Nobody knows. Not one stone of it has been found. But look at the map. Between Rua das Flores and Rua Dr. João Jacinto the plots bend in a half circle, just where the hill begins to fall. In 1992 Vasco Mantas saw in that bend the seats of a Roman theatre. It is a good place: airy, turned away from the south, with the slope to carry the rows. Others answer that people may simply have cut stone here. And Jorge de Alarcão thought of a different spot, by Rua do Cabido. So what you see is a guess set on a guess. The place and the width come from a plan drawn by scholars. The seats, the stage and the columns are ours, kept plain on purpose. Only a dig could tell who is right.",
+  "pt": "Houve um teatro em Aeminium? Ninguém sabe. Não se encontrou dele uma única pedra. Mas olhe para o mapa. Entre a Rua das Flores e a Rua Dr. João Jacinto, os lotes curvam em semicírculo, mesmo onde a colina começa a descer. Em 1992, Vasco Mantas viu nessa curva as bancadas de um teatro romano. O sítio é bom: arejado, voltado para longe do sul, com a encosta a sustentar as filas. Outros respondem que ali talvez só se cortasse pedra. E Jorge de Alarcão pensou noutro lugar, junto à Rua do Cabido. O que vê é, portanto, uma suposição sobre outra. O lugar e a largura vêm de uma planta feita por estudiosos. As bancadas, o palco e as colunas são nossos, simples de propósito. Só uma escavação pode dizer quem tem razão.",
+  "ru": "Был ли в Аеминиуме театр? Никто не знает. От него не нашли ни одного камня. Но посмотрите на карту. Между Руа-даш-Флореш и Руа-Доутор-Жуан-Жасинту участки изгибаются полукругом, как раз там, где холм начинает падать. В 1992 году Вашку Мантас увидел в этом изгибе ряды римского театра. Место хорошее: ветер продувает, солнце с юга не бьёт в глаза, а сиденья держит сам склон. Другие возражают: может быть, здесь просто добывали камень. А Жорже де Аларкан думал и о другом месте, у Руа-ду-Кабиду. Так что перед вами догадка на догадке. Место и ширина взяты с плана, который начертили учёные. Ряды, сцена и колонны наши, и они нарочно простые. Кто прав, покажут только раскопки."
+ },
+ "looks": [
+  {
+   "from": 90,
+   "to": 450,
+   "sure": "guess",
+   "src": [
+    "c20"
+   ],
+   "text": "Half round of 49.6 m open to the north-north-west, measured off the plan of 2020 (some metres off). All that rises is made up: rows cut into the slope at one to two, a stage building of 8 m behind a stage of boards with one row of columns, plain plaster over rubble."
+  }
+ ],
+ "open": [
+  "Whether there was a theatre at all.",
+  "Which place: Rua das Flores (Mantas) or the bend of Rua do Cabido (Alarcão 2008, p. 54). Only the first is drawn; never both.",
+  "Its size: about 50 m on the plan of 2020, 60 m or more on other prints of the same plan.",
+  "When it was built and given up.",
+  "Mantas 1992 and Alarcão 2008, pp. 51-57, have to be read in the original."
+ ],
+ "sources": [
+  {
+   "id": "m92",
+   "title": "Notas sobre a estrutura urbana de Aeminium, Biblos 68",
+   "author": "Vasco Gil Mantas",
+   "year": 1992,
+   "page": "p. 508",
+   "read": "quoted",
+   "closed": "We have not seen the article itself; told after Silva 2012 and Alves 2018."
+  },
+  {
+   "id": "a08",
+   "title": "Coimbra: a montagem do cenário urbano",
+   "author": "Jorge de Alarcão",
+   "year": 2008,
+   "page": "pp. 51-54, fig. 35",
+   "read": "quoted",
+   "closed": "We have not seen these pages of the book; told after Silva 2012 and Carvalho 2020, the plan after Catarino 2020."
+  },
+  {
+   "id": "s12",
+   "title": "Planeamento urbanístico e gestão do património arqueológico: a zona intra muros do centro histórico de Coimbra (master thesis, Universidade de Coimbra)",
+   "author": "Maria Antónia Lucas da Silva",
+   "year": 2012,
+   "page": "pp. 28-29",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/21423",
+   "read": "pages",
+   "file": "../architecture/Aeminium-theatres/aeminium-teatros-silva-2012-p033.jpg"
+  },
+  {
+   "id": "al18",
+   "title": "Master thesis on a house in Rua Dr. João Jacinto, Universidade de Coimbra",
+   "author": "Sérgio Daniel Tiago Alves",
+   "year": 2018,
+   "page": "p. 35",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/86764",
+   "read": "pages",
+   "file": "../architecture/Aeminium-theatres/aeminium-teatros-alves-2018-p035.jpg"
+  },
+  {
+   "id": "c20",
+   "title": "Aeminium (Coimbra, Portugal), in: La arquitectura doméstica urbana de la Lusitania romana, MYTRA 6",
+   "author": "Helena Catarino, Ricardo Costeira da Silva, Sónia Filipe, Pedro C. Carvalho",
+   "year": 2020,
+   "page": "p. 258, fig. 1",
+   "url": "https://igaedis.uc.pt/wp-content/uploads/2022/09/arquitetura.domestica.lusitania.IGAEDIS.pdf",
+   "read": "pages",
+   "file": "../architecture/Aeminium-theatres/aeminium-teatros-catarino-2020-p258.jpg"
+  },
+  {
+   "id": "m20",
+   "title": "Urbanismo e arquitetura na Lusitânia imperial",
+   "author": "Vasco Gil Mantas",
+   "year": 2020,
+   "page": "pp. 483-484",
+   "url": "https://dl.uc.pt/bitstream/10316.2/47856/1/urbanismo_e_arquitetura_na_lusitania_imperial.pdf",
+   "read": "pages",
+   "file": "../architecture/Aeminium-theatres/mantas-2020-urbanismo-e-arquitetura-na-lusitania-imperial.pdf"
+  }
+ ]
+}

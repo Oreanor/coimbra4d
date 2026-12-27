@@ -1,0 +1,433 @@
+{
+"what": "Ground line of the Rua Larga, the Largo do Castelo and the Ladeira do Castelo, metres over the sea, by metres east of the forum: old = 1934, new = 1966 (project, built in the main). The street runs from [0,143] by [100,128], [185,105], [216,90] to [247,94], then turns south-east to [277,127] and [288,154]; past x=250 the drawing is a projection and good to about 1 m",
+"source": "read by me off R. Vilas Boas, A Rua Larga de Coimbra (2010), pp. 82-83 and 88; palace yard taken as 99.8 m",
+"rows": [
+{
+"x": 0,
+"old_north": 99.9,
+"old_south": 99.8,
+"new_north": 99.9,
+"new_south": 99.7
+},
+{
+"x": 5,
+"old_north": 99.9,
+"old_south": 99.8,
+"new_north": 99.9,
+"new_south": 99.7
+},
+{
+"x": 10,
+"old_north": 99.9,
+"old_south": 99.8,
+"new_north": 99.9,
+"new_south": 100.0
+},
+{
+"x": 15,
+"old_north": 99.9,
+"old_south": 100.1,
+"new_north": 100.0,
+"new_south": 99.8
+},
+{
+"x": 20,
+"old_north": 100.0,
+"old_south": 100.0,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 25,
+"old_north": 100.1,
+"old_south": 100.1,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 30,
+"old_north": 100.2,
+"old_south": 100.5,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 35,
+"old_north": 100.4,
+"old_south": 100.3,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 40,
+"old_north": 100.6,
+"old_south": 100.5,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 45,
+"old_north": 100.7,
+"old_south": 100.6,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 50,
+"old_north": 100.8,
+"old_south": 100.7,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 55,
+"old_north": 101.0,
+"old_south": 100.9,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 60,
+"old_north": 101.5,
+"old_south": 101.1,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 65,
+"old_north": 101.4,
+"old_south": 101.2,
+"new_north": 100.0,
+"new_south": 99.5
+},
+{
+"x": 70,
+"old_north": 101.6,
+"old_south": 101.4,
+"new_north": 99.6,
+"new_south": 99.5
+},
+{
+"x": 75,
+"old_north": 101.7,
+"old_south": 101.6,
+"new_north": 99.6,
+"new_south": 99.5
+},
+{
+"x": 80,
+"old_north": 102.2,
+"old_south": 101.7,
+"new_north": 100.1,
+"new_south": 99.5
+},
+{
+"x": 85,
+"old_north": 102.1,
+"old_south": 102.0,
+"new_north": 100.1,
+"new_south": 99.6
+},
+{
+"x": 90,
+"old_north": 102.3,
+"old_south": 102.2,
+"new_north": 100.2,
+"new_south": 99.7
+},
+{
+"x": 95,
+"old_north": 102.5,
+"old_south": 102.7,
+"new_north": 100.3,
+"new_south": 99.8
+},
+{
+"x": 100,
+"old_north": 102.7,
+"old_south": 102.7,
+"new_north": 100.0,
+"new_south": 100.1
+},
+{
+"x": 105,
+"old_north": 102.9,
+"old_south": 102.8,
+"new_north": 100.1,
+"new_south": 100.0
+},
+{
+"x": 110,
+"old_north": 103.2,
+"old_south": 103.1,
+"new_north": 100.2,
+"new_south": 100.1
+},
+{
+"x": 115,
+"old_north": 103.4,
+"old_south": 103.2,
+"new_north": 100.6,
+"new_south": 100.1
+},
+{
+"x": 120,
+"old_north": 103.6,
+"old_south": 103.5,
+"new_north": 100.3,
+"new_south": 100.4
+},
+{
+"x": 125,
+"old_north": 103.8,
+"old_south": 103.7,
+"new_north": 100.3,
+"new_south": 100.2
+},
+{
+"x": 130,
+"old_north": 104.1,
+"old_south": 103.9,
+"new_north": 100.6,
+"new_south": 100.6
+},
+{
+"x": 135,
+"old_north": 104.3,
+"old_south": 104.1,
+"new_north": 100.4,
+"new_south": 100.3
+},
+{
+"x": 140,
+"old_north": 104.4,
+"old_south": 104.3,
+"new_north": 100.8,
+"new_south": 100.3
+},
+{
+"x": 145,
+"old_north": 104.5,
+"old_south": 104.6,
+"new_north": 100.5,
+"new_south": 100.8
+},
+{
+"x": 150,
+"old_north": 104.7,
+"old_south": 104.7,
+"new_north": 100.5,
+"new_south": 100.4
+},
+{
+"x": 155,
+"old_north": 104.8,
+"old_south": 104.8,
+"new_north": 100.9,
+"new_south": 100.8
+},
+{
+"x": 160,
+"old_north": 104.8,
+"old_south": 104.8,
+"new_north": 100.9,
+"new_south": 100.8
+},
+{
+"x": 165,
+"old_north": 105.0,
+"old_south": 104.9,
+"new_north": 103.6,
+"new_south": 100.6
+},
+{
+"x": 170,
+"old_north": 105.1,
+"old_south": 105.1,
+"new_north": 100.9,
+"new_south": 100.6
+},
+{
+"x": 175,
+"old_north": 105.3,
+"old_south": 105.2,
+"new_north": 100.9,
+"new_south": 100.6
+},
+{
+"x": 180,
+"old_north": 105.3,
+"old_south": 105.3,
+"new_north": 100.9,
+"new_south": 100.6
+},
+{
+"x": 185,
+"old_north": 105.3,
+"old_south": 105.3,
+"new_north": 100.6,
+"new_south": 100.6
+},
+{
+"x": 190,
+"old_north": 105.3,
+"old_south": 105.3,
+"new_north": 100.6,
+"new_south": 100.6
+},
+{
+"x": 195,
+"old_north": 104.9,
+"old_south": 105.0,
+"new_north": 100.9,
+"new_south": 100.6
+},
+{
+"x": 200,
+"old_north": 104.8,
+"old_south": 104.2,
+"new_north": 100.7,
+"new_south": 100.6
+},
+{
+"x": 205,
+"old_north": 104.7,
+"old_south": 103.8,
+"new_north": 100.5,
+"new_south": 100.6
+},
+{
+"x": 210,
+"old_north": 104.1,
+"old_south": 103.5,
+"new_north": 100.5,
+"new_south": 100.3
+},
+{
+"x": 215,
+"old_north": 103.7,
+"old_south": 103.2,
+"new_north": 100.0,
+"new_south": 100.1
+},
+{
+"x": 220,
+"old_north": 103.2,
+"old_south": 102.9,
+"new_north": 99.7,
+"new_south": 99.8
+},
+{
+"x": 225,
+"old_north": 102.6,
+"old_south": 102.5,
+"new_north": 99.5,
+"new_south": 99.5
+},
+{
+"x": 230,
+"old_north": 102.1,
+"old_south": 102.0,
+"new_north": 99.4,
+"new_south": 99.3
+},
+{
+"x": 235,
+"old_north": 101.5,
+"old_south": 101.6,
+"new_north": 98.9,
+"new_south": 99.0
+},
+{
+"x": 240,
+"old_north": 100.9,
+"old_south": 100.9,
+"new_north": 98.6,
+"new_south": 99.5
+},
+{
+"x": 245,
+"old_north": 100.4,
+"old_south": 100.3,
+"new_north": 98.4,
+"new_south": 98.5
+},
+{
+"x": 250,
+"old_north": 99.8,
+"old_south": 99.6,
+"new_north": 98.1,
+"new_south": 98.2
+},
+{
+"x": 255,
+"old_north": 99.0,
+"old_south": 98.8,
+"new_north": 98.1,
+"new_south": 97.8
+},
+{
+"x": 260,
+"old_north": 98.3,
+"old_south": 98.0,
+"new_north": 97.6,
+"new_south": 97.7
+},
+{
+"x": 265,
+"old_north": 98.0,
+"old_south": 97.1,
+"new_north": 97.9,
+"new_south": 97.9
+},
+{
+"x": 270,
+"old_north": 97.4,
+"old_south": 96.2,
+"new_north": 97.4,
+"new_south": 97.4
+},
+{
+"x": 275,
+"old_north": 96.7,
+"old_south": 95.3,
+"new_north": 97.4,
+"new_south": 97.4
+},
+{
+"x": 280,
+"old_north": 96.0,
+"old_south": 94.4,
+"new_north": 97.4,
+"new_south": 97.4
+},
+{
+"x": 285,
+"old_north": 95.3,
+"old_south": 93.6,
+"new_north": 95.8,
+"new_south": 97.4
+},
+{
+"x": 290,
+"old_north": 94.6,
+"old_south": 92.9,
+"new_north": 93.6,
+"new_south": 94.9
+},
+{
+"x": 295,
+"old_north": 93.8,
+"old_south": 92.3,
+"new_north": 92.7,
+"new_south": 93.4
+},
+{
+"x": 300,
+"old_north": 93.3,
+"old_south": 91.8,
+"new_north": 90.5,
+"new_south": 92.2
+}
+]
+}

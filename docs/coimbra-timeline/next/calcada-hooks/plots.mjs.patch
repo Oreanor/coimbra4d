@@ -1,0 +1,12 @@
+--- a/scripts/town/plots.mjs
++++ b/scripts/town/plots.mjs
+@@ -368,6 +368,9 @@
+   }
+   // how the land meets its walls: what the slope covers has no window there, and a door over it has steps (lib/town/houses.ts)
+   const tenth = (v) => Math.round(v * 10) / 10;
++  // a town is not rebuilt at once: some houses of the quarters that stood in 1500 (`before`) keep their old fronts. How many is a guess: a third in 1660; hardly any
++  // in 1777, when neither the profile of the Couraca de Lisboa (24 houses) nor the drawing of the Praca de Sansao (5) has one. Whoever has it in 1777 had it in 1660.
++  const old = (now.before ?? []).filter((q) => q.kind !== 'farms'); if (old.length) for (const h of houses) if (!h.built && (h.kind === 'house' || h.kind === 'shop') && throwOf(h.seed, 97) < (year < 1700 ? 0.35 : 0.05) && old.some((q) => inside(q.outline, ...h.at))) h.old = true;
+   for (const [i, h] of houses.entries()) {
+     const ring = rings[i], other = (x, z) => { const c = grid.at(x, z); return c === BUILDING || c === WALL || (c === HOUSE && grid.whose(x, z) !== i + 1); };
+     // at each corner; and where the land between two of them does not run straight, every two metres, half a metre before the wall

@@ -1,0 +1,152 @@
+{
+ "note": "Heights and thicknesses of walls of like castles, for judging what no source tells of Coimbra. 1 vara = 1.10 m, 1 palmo = 0.22 m, 1 braca = 2.20 m. h = height, t = thickness.",
+ "rows": [
+  {
+   "castle": "Sortelha, castle (royal, about 1228)",
+   "h": "11.5 at most",
+   "t": "1.80-2.65",
+   "src": "Enciclopedia del Romanico en Portugal, Sabugal (Sortelha), pp. 1768-1769"
+  },
+  {
+   "castle": "Sortelha, town wall (Sancho II or Dinis)",
+   "h": "11.5 where best kept",
+   "t": "2.50-2.70",
+   "src": "same, p. 1768"
+  },
+  {
+   "castle": "Arraiolos, contract of 26 Dec 1305",
+   "h": "3 bracas = 6.6",
+   "t": "1 braca = 2.2",
+   "gate": "two arched gates, two square turrets at each",
+   "src": "Espanca 1975 in SIPA id=2719; Monteiro 1999, pp. 24-25 in Revista Humus 11/31, 2021, p. 47"
+  },
+  {
+   "castle": "Vila Nova de Foz Coa, order of King Dinis",
+   "h": "about 6",
+   "src": "Revista Humus 11/31, 2021, p. 46"
+  },
+  {
+   "castle": "Montalegre, 1509",
+   "h": "7 v 1 p = 7.9",
+   "t": "2 v = 2.2",
+   "fore": "5 v 2 p = 5.9 high, 1 v = 1.1 thick",
+   "towers": "14, 13, 10 v = 15.4, 14.3, 11.0; gate turrets 6 v 2 p = 7.0",
+   "keep": "22 v = 24.2 high, 10 v = 11 a side",
+   "src": "Duarte de Armas, study at projetos.dhlab.fcsh.unl.pt (c81c12d1...pdf), pp. 2-3"
+  },
+  {
+   "castle": "Idanha-a-Nova, 1509",
+   "h": "10 v = 11.0",
+   "t": "2 v 2 p = 2.64",
+   "keep": "13 v = 14.3 high, 1.5 v = 1.65 thick",
+   "src": "SIPA id=35643 (search extract)"
+  },
+  {
+   "castle": "Segura, 1509",
+   "h": "7 v 4 p = 8.6",
+   "fore": "4 v = 4.4 high",
+   "keep": "13.5 v = 14.9",
+   "src": "SIPA id=3988 (search extract)"
+  },
+  {
+   "castle": "Salvaterra do Extremo, 1509",
+   "fore": "6 v = 6.6 high",
+   "keep": "12 v = 13.2",
+   "src": "SIPA id=8483 (search extract)"
+  },
+  {
+   "castle": "Alpalhao, 1509",
+   "h": "4.5 v = 5.0 without merlons",
+   "t": "1 v 1 foot",
+   "turrets": "8 v = 8.8",
+   "keep": "12 v = 13.2",
+   "src": "pt.wikipedia Castelo de Alpalhao after SIPA"
+  },
+  {
+   "castle": "Alcoutim, early 16th c.",
+   "h": "almost 6",
+   "src": "O castelo de Alcoutim, clavis.es, p. 3"
+  },
+  {
+   "castle": "Penamacor, 1509",
+   "t": "2.5 v = 2.75",
+   "src": "SIPA id=844 (search extract)"
+  },
+  {
+   "castle": "Castro Laboreiro, 1509",
+   "t": "1.5 v = 1.65",
+   "src": "SIPA id=2273 (search extract)"
+  },
+  {
+   "castle": "Soure, 1758",
+   "h": "30 palmos = 6.6 above the batter",
+   "src": "search extract, page not found again"
+  },
+  {
+   "castle": "Guimaraes (12th c. curtain, topped c. 1300)",
+   "h": "6 to the walk inside, 8 beside two towers; outside much more on rock",
+   "t": "1.7",
+   "towers": "12-20 high, 5-8 above the walk",
+   "merlons": "1.5 high, 0.38-0.40 thick",
+   "keep": "12.1-13.0 a side by Azevedo (10.1 by my measure on the DGEMN plan), 27 high, walls 2.0-1.8, door at the level of the walk by a wooden bridge 6.25 long",
+   "src": "Azevedo 2011, Universidade do Minho, pp. 53-57"
+  },
+  {
+   "castle": "Longroiva, 1174",
+   "h": "5.6-8.0 outside",
+   "t": "0.8-1.5",
+   "src": "my measure on the drawings of the Enciclopedia"
+  },
+  {
+   "castle": "Feira, alcacova, 10th c.",
+   "h": "about 4 kept, not much more at first",
+   "t": "2.50",
+   "later": "raised in the 12th c. 1.60 thick",
+   "src": "Enciclopedia, Santa Maria da Feira, pp. 1779-1780"
+  },
+  {
+   "castle": "Ciudad Rodrigo, town wall, 1160",
+   "h": "8.36 with merlons",
+   "t": "2.10",
+   "src": "Martin Serna, p. 1 (names no source)"
+  },
+  {
+   "castle": "Villalpando, 1170-80",
+   "h": "8.40 and the walk above",
+   "t": "2.40-2.80",
+   "src": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, 2012, p. 116"
+  },
+  {
+   "castle": "Mansilla, 1181",
+   "h": "12.5 where whole",
+   "t": "2.40-2.50; 3 at the foot, 2 at the top",
+   "src": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, 2012, pp. 58, 103"
+  },
+  {
+   "castle": "Laguna de Negrillos, about 1205",
+   "h": "12.5 where whole",
+   "t": "2.40-2.50",
+   "src": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, 2012, p. 58"
+  },
+  {
+   "castle": "San Pedro de Latarce, 1203",
+   "h": "10-12 with the parapet, no merlons",
+   "t": "2.40",
+   "src": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, 2012, p. 142"
+  },
+  {
+   "castle": "Belver de los Montes, 1211-14",
+   "h": "up to 8",
+   "t": "2.40",
+   "src": "Fortificaciones de los siglos XII y XIII en las fronteras del reino de Leon, 2012, p. 139"
+  },
+  {
+   "castle": "Porto, royal town wall, 1336-76",
+   "h": "6-10",
+   "t": "about 2.5",
+   "towers": "14-21",
+   "src": "Oliveira 2013, FLUP"
+  }
+ ],
+ "reckoning": "12 of these walls that are 2.1-2.6 thick: height over thickness 3.0-5.1, middle 4.1; height 6.6-12.5, middle 9.7. The seven of 1160-1228 alone: middle height 11.0, middle ratio 4.6. For a wall 2.3 thick that gives 9.4 whole (7.7-11.7), by the early ones 10.5; for 1.65 thick 6.7 (5.5-8.4); for 0.6 thick 2.4 (2.0-3.1)."
+}

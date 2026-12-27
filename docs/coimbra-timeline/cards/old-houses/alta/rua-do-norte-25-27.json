@@ -1,0 +1,109 @@
+{
+ "id": "rua-do-norte-25-27",
+ "kind": "other",
+ "name": {
+  "en": "House at Rua do Norte 25-27",
+  "pt": "Casa da Rua do Norte, 25-27",
+  "ru": "Дом на Руа-ду-Норте, 25-27"
+ },
+ "at": [
+  -8.426332,
+  40.208523
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1772,
+ "short": {
+  "en": "A house without a name of the old town, between the old cathedral and the University. A fire laid its walls bare, and an archaeologist could read how it was built: stone outside, timber frames between neighbours, and a floor added later.",
+  "pt": "Uma casa sem nome na Alta, entre a Sé Velha e a Universidade. Um incêndio deixou-lhe as paredes à vista, e um arqueólogo pôde ler como foi feita: pedra por fora, enxaimel entre vizinhos e um piso acrescentado mais tarde.",
+  "ru": "Безымянный дом старого города, между старым собором и университетом. Пожар обнажил его стены, и археолог смог прочесть, как он строился: снаружи камень, между соседями деревянный каркас, а верхний этаж добавлен позже."
+ },
+ "life": [
+  {
+   "year": 1772,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "The plan of the town of this year already has a building here. It is also on the plans of 1845 and 1934.",
+    "pt": "A planta da cidade deste ano já tem aqui um edifício. Está também nas plantas de 1845 e de 1934.",
+    "ru": "На плане города этого года здесь уже есть здание. Оно есть и на планах 1845 и 1934 годов."
+   }
+  },
+  {
+   "year": 1772,
+   "until": 2015,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "At a time not known the house was perhaps cut off from a longer one: a walled-up door still led to the neighbour’s. Later a floor was put on top. Its windows have frames of another size.",
+    "pt": "Em data desconhecida, a casa terá sido separada de outra mais comprida: uma porta emparedada dava ainda para o vizinho. Depois ganhou mais um piso, com janelas de moldura diferente.",
+    "ru": "Когда-то дом, возможно, отделили от более длинного: заложенная дверь вела к соседям. Позже сверху добавили этаж; рамы его окон другого размера."
+   }
+  },
+  {
+   "year": 2015,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": {
+    "en": "A fire had ruined the inside. From 3 August to 17 September archaeologists followed the works. New floors, stairs and roof of steel and concrete were set between the old outer walls, and two garage doors were opened at street level. The report was finished in June 2023.",
+    "pt": "Um incêndio arruinara o interior. De 3 de agosto a 17 de setembro, os arqueólogos acompanharam as obras. Entre as velhas paredes exteriores fizeram-se pisos, escadas e cobertura novos, de aço e betão, e abriram-se duas portas de garagem no rés do chão. O relatório ficou pronto em junho de 2023.",
+    "ru": "Пожар погубил дом внутри. С 3 августа по 17 сентября за работами следили археологи. Между старыми наружными стенами сделали новые полы, лестницы и крышу из стали и бетона, а внизу прорезали двое гаражных ворот. Отчёт закончили в июне 2023 года."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2023,
+  "sure": "document",
+  "src": [
+   "ginja"
+  ],
+  "text": {
+   "en": "Rebuilt inside, with its old stone fronts kept. It is a private house; one looks at it from the street.",
+   "pt": "Reconstruída por dentro, com as velhas fachadas de pedra conservadas. É casa particular; vê-se da rua.",
+   "ru": "Перестроен внутри, старые каменные фасады сохранены. Дом частный, смотреть можно с улицы."
+  }
+ },
+ "told": {
+  "en": "Not every old house belonged to somebody famous. This one has no coat of arms and no known owner. But we know how it was made. When a fire had burnt it out, the plaster came off and an archaeologist drew every wall. The street fronts are of rough stone. The walls towards the neighbours are lighter: a frame of timber, with crosses on one side and squares on the other, filled in between. That was cheaper and took less room. In one of these walls was a door that had been walled up. So the two houses were probably once used together, or were even one house. On the top floor the windows are different, because that floor was put on later. You could still see the line where the old roof ended. There was a building here already in 1772; whether these are its walls, nobody can say for sure.",
+  "pt": "Nem todas as casas antigas foram de gente famosa. Esta não tem brasão nem dono conhecido. Mas sabemos como foi feita. Depois de um incêndio a ter queimado por dentro, os rebocos caíram e um arqueólogo desenhou todas as paredes. As fachadas são de pedra irregular. As paredes para os vizinhos são mais leves: uma armação de madeira, com cruzes de um lado e quadrados do outro, preenchida nos vãos. Era mais barato e ocupava menos espaço. Numa delas havia uma porta emparedada. É provável, portanto, que as duas casas tenham sido usadas em conjunto, ou fossem mesmo uma só. No último piso as janelas são diferentes, porque esse piso foi acrescentado. Via-se ainda a linha onde acabava o telhado antigo. Em 1772 já aqui havia um edifício; se estas são as suas paredes, ninguém o pode garantir.",
+  "ru": "Не каждый старый дом принадлежал знаменитости. У этого нет герба, и хозяин неизвестен. Зато мы знаем, как он сделан. После пожара штукатурка осыпалась, и археолог зарисовал все стены. Фасады сложены из неровного камня. Стены к соседям легче: деревянный каркас, с одной стороны крестами, с другой квадратами, а промежутки заполнены. Так было дешевле и занимало меньше места. В одной из этих стен нашлась заложенная дверь. Значит, вероятно, когда-то двумя домами пользовались вместе, или это был один дом. Наверху окна другие, потому что этот этаж надстроили. Ещё была видна линия, где кончалась старая крыша. В 1772 году здание здесь уже стояло; его ли это стены, никто наверняка не скажет."
+ },
+ "looks": [
+  {
+   "from": 1772,
+   "sure": "document",
+   "src": [
+    "ginja"
+   ],
+   "text": "House between two others, fronts to the north and south in rough stone, ground floor and two floors at first; the eaves line of that time was visible under the added third floor, which has three windows to the south of other size and frames. East party wall of squared timber frame, west one of Saint Andrew’s crosses. A fireplace in the north wall. After 2015 two garage doors in the ground-floor fronts."
+  }
+ ],
+ "open": [
+  "The year it was built: the report says only «modern or contemporary period». Our file of house ages (outline 5840) says 1934 to 1980. A building is on the plan of 1772, but that its walls are the ones standing today is not proven; an older footing lies under the west wall.",
+  "Whether it was once part of a longer house: this is one of two readings in the report, and the one its author prefers.",
+  "The headings inside the report give the house as n.os 15-23, its title as n.os 25-27; we follow the title.",
+  "Who lived there, and the year of the fire."
+ ],
+ "sources": [
+  {
+   "id": "ginja",
+   "title": "Edifício na Rua do Norte, n.º 25 a 27, Coimbra: relatório final de trabalhos arqueológicos",
+   "author": "António Ginja",
+   "year": 2023,
+   "page": "pp. 13-19",
+   "read": "pages",
+   "file": "library/owner-2026-12-26/archaeology/ginja-2023-edificio-na-rua-do-norte-n-o-25-a-27-coimbra-relatorio-final.pdf"
+  }
+ ]
+}

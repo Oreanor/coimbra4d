@@ -1,0 +1,189 @@
+{
+ "id": "fonte-de-santa-ana",
+ "kind": "fountain",
+ "name": {
+  "en": "Fountain of Santana",
+  "pt": "Fonte de Santana",
+  "ru": "Фонтан Сантана"
+ },
+ "also": [
+  "Chafariz de Santana"
+ ],
+ "at": [
+  -8.418728,
+  40.20593
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1790,
+ "to": 1926,
+ "short": {
+  "en": "A big stone fountain on the road before the convent of Santana, close to the gate of the Botanic Garden. It looked like a fat stone pot with a small door in it. It is gone, but a fine print of 1839 shows it down to the cracks.",
+  "pt": "Uma grande fonte de pedra na estrada, diante do convento de Santana e perto do portão do Jardim Botânico. Parecia um pote bojudo com uma portinha. Desapareceu, mas uma bela gravura de 1839 mostra-a até às fendas.",
+  "ru": "Большой каменный фонтан на дороге перед монастырём Сантана, недалеко от ворот Ботанического сада. Он был похож на пузатый горшок с маленькой дверцей. Его больше нет, но прекрасная гравюра 1839 года показывает его вплоть до трещин."
+ },
+ "life": [
+  {
+   "year": 1790,
+   "what": "built",
+   "text": {
+    "en": "It is built in the Botanic Garden, not here.",
+    "pt": "É construída no Jardim Botânico, não aqui.",
+    "ru": "Его строят в Ботаническом саду, а не здесь."
+   },
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ]
+  },
+  {
+   "year": 1807,
+   "until": 1814,
+   "what": "moved",
+   "text": {
+    "en": "It has to leave the garden, perhaps for the great iron fence. It is set up across the road, almost facing the eastern gate, and stays there for more than a century.",
+    "pt": "Tem de sair do jardim, talvez por causa do grande gradeamento de ferro. Passa para o outro lado da alameda, quase em frente do portão nascente, e ali fica mais de um século.",
+    "ru": "Ему приходится покинуть сад, может быть, из-за большой железной ограды. Его ставят через дорогу, почти напротив восточных ворот, и там он стоит больше века."
+   },
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ]
+  },
+  {
+   "year": 1839,
+   "what": "visit",
+   "master": "George Vivian (desenho), Louis Haghe (litografia)",
+   "text": {
+    "en": "A print after the English traveller George Vivian came out in London. Women fill their jugs at the two spouts, students stand in their cloaks, and a coach passes behind.",
+    "pt": "Saiu em Londres uma gravura segundo o viajante inglês George Vivian. Mulheres enchem as bilhas nas duas bicas, há estudantes de capa e atrás passa um coche.",
+    "ru": "В Лондоне вышла гравюра по рисунку английского путешественника Джорджа Вивиана. Женщины наполняют кувшины у двух струй, стоят студенты в плащах, сзади проезжает карета."
+   },
+   "sure": "document",
+   "src": [
+    "vivian"
+   ]
+  },
+  {
+   "year": 1873,
+   "until": 1874,
+   "what": "event",
+   "text": {
+    "en": "The survey of the town shows it as a black square by the terrace of the convent.",
+    "pt": "O levantamento da cidade mostra-a como um quadrado negro junto ao terraço do convento.",
+    "ru": "На съёмке города он отмечен чёрным квадратом у террасы монастыря."
+   },
+   "sure": "document",
+   "src": [
+    "plan74"
+   ]
+  },
+  {
+   "year": 1906,
+   "what": "event",
+   "text": {
+    "en": "It is still on the plan the army drew when it was turning the convent into barracks.",
+    "pt": "Ainda está na planta que o exército fez quando transformava o convento em quartel.",
+    "ru": "Он ещё есть на плане, который армия начертила, когда превращала монастырь в казармы."
+   },
+   "sure": "document",
+   "src": [
+    "plan06"
+   ]
+  },
+  {
+   "year": 1926,
+   "what": "moved",
+   "text": {
+    "en": "It is moved again, to a place close by. Which place, and what became of it later, we have not found.",
+    "pt": "É mudada outra vez, para um ponto próximo. Que ponto era, e o que lhe aconteceu depois, não o descobrimos.",
+    "ru": "Его снова переносят, в место поблизости. Куда именно и что с ним стало потом, мы не нашли."
+   },
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ]
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "text": {
+   "en": "Nothing of it is known to be left. It stood in the road before the barracks of Santana. Whether its stones were used again, we did not find.",
+   "pt": "Não se conhece nada que reste dela. Ficava na estrada, diante do quartel de Santana. Se as pedras foram aproveitadas, não o descobrimos.",
+   "ru": "Насколько известно, от него ничего не осталось. Он стоял на дороге перед казармами Сантана. Пошли ли его камни в дело, мы не выяснили."
+  },
+  "sure": "guess",
+  "src": [
+   "plan06"
+  ]
+ },
+ "told": {
+  "en": "Look at this fat stone thing in the middle of the road. It is a fountain, though it looks more like a giant pot with a lid. The nuns of Santana lived just behind it. In front you see two spouts and a long stone tank. Women came here with clay jugs, and while the jugs filled they talked. Students came too, in their long black cloaks. A little door opened into the dark inside, where the water arrived. Stone stumps stood round it, so that no cart would run into the tank. On the very top somebody planted a spiky aloe. An English traveller drew it all, and in 1839 it was printed in London. Later the soldiers took the convent, and one day the fountain was gone. The drawing is how we know it.",
+  "pt": "Olhe para esta coisa bojuda de pedra no meio da estrada. É uma fonte, embora pareça mais um pote gigante com tampa. As freiras de Santana viviam logo atrás. À frente vê duas bicas e um tanque comprido de pedra. As mulheres vinham aqui com bilhas de barro e, enquanto elas enchiam, conversavam. Vinham também estudantes, de longas capas pretas. Uma portinha abria para o escuro lá dentro, onde chegava a água. À volta havia marcos de pedra, para que nenhum carro batesse no tanque. Mesmo no topo alguém plantou um aloé espinhoso. Um viajante inglês desenhou tudo isto, e em 1839 foi impresso em Londres. Mais tarde o convento ficou para os soldados, e um dia a fonte já não estava lá. É pelo desenho que a conhecemos.",
+  "ru": "Посмотрите на эту пузатую каменную штуку посреди дороги. Это фонтан, хотя он больше похож на огромный горшок с крышкой. Сразу за ним жили монахини Сантаны. Спереди видны две струи и длинное каменное корыто. Сюда приходили женщины с глиняными кувшинами и, пока кувшины наполнялись, разговаривали. Приходили и студенты в длинных чёрных плащах. Маленькая дверца вела в темноту, куда поступала вода. Вокруг стояли каменные тумбы, чтобы телеги не задели корыто. На самом верху кто-то посадил колючее алоэ. Всё это нарисовал английский путешественник, и в 1839 году рисунок напечатали в Лондоне. Потом монастырь заняли солдаты, и однажды фонтана не стало. Мы знаем его по рисунку."
+ },
+ "looks": [
+  {
+   "from": 1790,
+   "to": 1926,
+   "text": "A square body of rendered masonry, cracked, about 3.9 m across (by the people beside it, good to 15 %) and 7 m high without the pot: a plain plinth, a swelling part with a small plank door in a stone frame, a slab, a hollow neck, a heavy roll and a hollow under a four-sided cap, a stone pot with an aloe. Two spouts in shells on the front, a long low tank before them, seven stone stumps in a half ring. Light walls, darker stone on top; the coloured copies disagree on the door, green in one and red in the other. The front looks east, by where the artist stood. The sides not shown are our guess.",
+   "sure": "document",
+   "src": [
+    "vivian",
+    "plan74",
+    "plan06"
+   ]
+  }
+ ],
+ "pictures": [
+  "books/c1839-vivian-sao-bento-aqueduct-botanical-garden-books-1.jpg",
+  "coimbra/c1839-vivian-fonte-de-santana-coloured-coimbra-398.jpg",
+  "coimbra/1873-1874-convent-of-santa-ana-and-grounds-coimbra-304.jpg",
+  "portugal/1906-convento-de-santana-site-plan-portugal-1018.jpg"
+ ],
+ "open": [
+  "Where it was put in 1926 (Loureiro names the council’s decisions of 28 January and 11 March 1926) and when it was lost.",
+  "Loureiro’s years against its cracked and old look in 1839: a fountain of 1790, moved about 1810.",
+  "Where its water came from: the aqueduct passes close by, but no text we read says so.",
+  "The low terrace of the convent that it touched on both plans is not drawn."
+ ],
+ "sources": [
+  {
+   "id": "vivian",
+   "author": "George Vivian, Louis Haghe",
+   "title": "Coimbra, plate of Scenery of Portugal and Spain, London",
+   "year": 1839,
+   "url": "https://archive.org/details/SceneryOfPortugalAndSpain/page/leaf18",
+   "read": "whole",
+   "file": "images/books/c1839-vivian-sao-bento-aqueduct-botanical-garden-books-1.jpg"
+  },
+  {
+   "id": "plan74",
+   "title": "Planta do Convento de Sant’Ana e respetiva cerca, 1873-74, printed in Sant’Ana: três séculos de convento, um século de quartel, p. 61",
+   "year": 1874,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171651/https://acercadecoimbra.blogs.sapo.pt/coimbra-mosteiro-de-santa-ana-380399",
+   "read": "whole",
+   "file": "images/coimbra/1873-1874-convent-of-santa-ana-and-grounds-coimbra-304.jpg"
+  },
+  {
+   "id": "plan06",
+   "author": "Inácio Teixeira de Meneses",
+   "title": "Planta do edificio do Convento de Sant’Anna em Coimbra, que se está adaptando a quartel militar",
+   "year": 1906,
+   "url": "https://www.europeana.eu/item/10501/bib_rnod_269988",
+   "read": "whole",
+   "file": "images/portugal/1906-convento-de-santana-site-plan-portugal-1018.jpg"
+  },
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra",
+   "year": 1964,
+   "url": "",
+   "read": "pages",
+   "page": "I, pp. 43-44",
+   "file": "../architecture/toponimia/t1/loureiro-1960-1964-toponimia-de-coimbra-vol1-p42-43-alameda-do-jardim-botanico-20261226-181608.jpg"
+  }
+ ]
+}

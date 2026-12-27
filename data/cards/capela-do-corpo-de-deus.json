@@ -1,0 +1,359 @@
+{
+ "id": "capela-do-corpo-de-deus",
+ "kind": "chapel",
+ "name": {
+  "en": "Chapel of Corpo de Deus, or of Our Lady of Victory",
+  "pt": "Capela do Corpo de Deus, ou de Nossa Senhora da Vitória",
+  "ru": "Часовня Корпу-де-Деуш, или Богоматери Победы"
+ },
+ "also": [
+  "Ermida do Corpo de Deus",
+  "Capela de Nossa Senhora da Vitória",
+  "àCapella"
+ ],
+ "at": [
+  -8.428276,
+  40.210686
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "of": [
+  "corpo-de-deus",
+  "corpo-de-deus-first",
+  "corpo-de-deus-court",
+  "corpo-de-deus-court-first"
+ ],
+ "from": 1367,
+ "short": {
+  "en": "A small chapel in the old Jewish quarter, founded by a widow in the 1360s. It carries a cruel legend about a Jewish man. Since 2003 people come here to hear the fado of Coimbra.",
+  "pt": "Uma pequena capela na antiga judiaria, fundada por uma viúva na década de 1360. Traz consigo uma lenda cruel sobre um judeu. Desde 2003 vem-se aqui ouvir o fado de Coimbra.",
+  "ru": "Маленькая часовня в старом еврейском квартале, основанная вдовой в 1360-х годах. С ней связана жестокая легенда о еврее. С 2003 года сюда приходят слушать коимбрское фаду."
+ },
+ "life": [
+  {
+   "year": 1139,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "judiarias",
+    "trindade"
+   ],
+   "text": {
+    "en": "The Jews of Coimbra are first named in a paper that we have. Their quarter lay here, outside the wall, with its own graveyard. Jorge de Alarcão puts the synagogue on this spot or close to it.",
+    "pt": "Primeira menção conhecida dos judeus de Coimbra. O seu bairro ficava aqui, fora da muralha, com cemitério próprio. Jorge de Alarcão põe a sinagoga neste sítio ou perto dele.",
+    "ru": "Первое известное упоминание евреев Коимбры. Их квартал лежал здесь, за городской стеной, при нём было своё кладбище. Жорже де Аларкан помещает синагогу на этом месте или рядом."
+   }
+  },
+  {
+   "year": 1367,
+   "what": "founded",
+   "patron": "Ana Afonso",
+   "sure": "document",
+   "src": [
+    "castro",
+    "sipa"
+   ],
+   "text": {
+    "en": "Ana Afonso, twice a widow, paid for the chapel. In her will of 20 February she asked to be buried at its door, and left a third of her goods, with those of her husbands, to keep a hospital. Pope Boniface IX confirmed her gift some thirty years later.",
+    "pt": "Ana Afonso, duas vezes viúva, pagou a capela. No testamento de 20 de fevereiro pediu sepultura à porta dela e deixou a terça dos seus bens, com os dos maridos, para sustentar um hospital. O papa Bonifácio IX confirmou-lhe a vontade uns trinta anos depois.",
+    "ru": "Часовню оплатила Ана Афонсу, дважды овдовевшая. В завещании от 20 февраля она просила похоронить её у дверей и оставила треть своего имущества и имущества мужей на содержание больницы. Лет через тридцать её волю подтвердил папа Бонифаций IX."
+   }
+  },
+  {
+   "year": 1395,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "trindade",
+    "judiarias"
+   ],
+   "text": {
+    "en": "A survey of the king's houses uses the chapel as a landmark. The quarter round it was half empty. Many houses lay fallen, for most of the Jews had been moved to a new quarter by Santa Cruz.",
+    "pt": "Um tombo das casas do rei usa a capela como marco. O bairro em volta estava meio vazio. Muitas casas tinham caído, porque a maior parte dos judeus passara para um bairro novo, junto de Santa Cruz.",
+    "ru": "В описи королевских домов часовня служит ориентиром. Квартал вокруг наполовину опустел. Многие дома обрушились: большинство евреев перевели в новый квартал у Санта-Круш."
+   }
+  },
+  {
+   "year": 1443,
+   "what": "added",
+   "patron": "Álvaro Fernandes",
+   "sure": "document",
+   "src": [
+    "castro",
+    "sipa"
+   ],
+   "text": {
+    "en": "Álvaro Fernandes gave a small stone relief: two angels lift a cup with the host. It is now in the Machado de Castro museum.",
+    "pt": "Álvaro Fernandes fez pôr um pequeno relevo de pedra: dois anjos erguem um cálice com a hóstia. Está hoje no Museu Machado de Castro.",
+    "ru": "Алвару Фернандеш поставил небольшой каменный рельеф: два ангела поднимают чашу с гостией. Сейчас он в музее Машаду де Каштру."
+   }
+  },
+  {
+   "year": 1475,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "castro"
+   ],
+   "text": {
+    "en": "The priests of Santiago won a lawsuit on 7 September against people who were trying to take the chapel's income from them. By then, says the guide of 1867, the widow's wishes were no longer kept and the chapel stood neglected.",
+    "pt": "Os padres de Santiago ganharam a 7 de setembro uma demanda contra quem lhes queria tomar os rendimentos da capela. Nessa altura, diz o guia de 1867, já não se cumpria a vontade da viúva e a capela estava ao abandono.",
+    "ru": "7 сентября священники Сантьягу выиграли тяжбу с теми, кто хотел отнять у них доходы часовни. К тому времени, пишет путеводитель 1867 года, волю вдовы уже не исполняли и часовня стояла заброшенной."
+   }
+  },
+  {
+   "year": 1522,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "figueiredo",
+    "sipa"
+   ],
+   "text": {
+    "en": "Jorge Mendes de Vasconcelos, a knight of King Manuel's household, was buried under the floor. He died on 3 May. A gravestone could still be seen near the chancel arch in our time.",
+    "pt": "Jorge Mendes de Vasconcelos, cavaleiro fidalgo da casa de D. Manuel, foi sepultado no chão da capela. Morreu a 3 de maio. Junto ao arco cruzeiro ainda se via, há poucos anos, a pedra de uma campa.",
+    "ru": "Под полом похоронили Жорже Мендеша де Вашконселуша, рыцаря двора короля Мануэла. Он умер 3 мая. Надгробную плиту у алтарной арки видели ещё в наше время."
+   }
+  },
+  {
+   "year": 1666,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "sipa",
+    "castro"
+   ],
+   "text": {
+    "en": "The chapel was in ruins. In 1867 nobody could find even a trace of the widow's hospital.",
+    "pt": "A capela estava em ruína. Do hospital da viúva não havia em 1867 nem vestígios.",
+    "ru": "Часовня лежала в развалинах. От больницы вдовы в 1867 году не нашли и следа."
+   }
+  },
+  {
+   "year": 1780,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "It was made over: the front with its curving gable, the round window and the two stone urns are of this time.",
+    "pt": "Foi reformada: são desta época a frontaria de empena curva, o óculo e os dois fogaréus de pedra.",
+    "ru": "Её переделали: фасад с изогнутым фронтоном, круглое окно и две каменные вазы относятся к этому времени."
+   }
+  },
+  {
+   "year": 1867,
+   "about": true,
+   "what": "restored",
+   "patron": "Manuel Joaquim de Almeida",
+   "sure": "document",
+   "src": [
+    "castro"
+   ],
+   "text": {
+    "en": "A guidebook finds it mended and well hung with paintings by its new owner, Manuel Joaquim de Almeida. Mass was said on every feast day.",
+    "pt": "Um guia encontra-a restaurada e bem ornada de painéis pelo novo dono, Manuel Joaquim de Almeida. Havia missa todos os dias santos.",
+    "ru": "Путеводитель застал её отремонтированной и украшенной картинами. Это сделал новый владелец, Мануэл Жуакин де Алмейда. По праздникам служили мессу."
+   }
+  },
+  {
+   "year": 2003,
+   "what": "changed",
+   "master": "Ângelo Ramalhete, Maria Manuel Ataíde, Pedro Taborda",
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Long empty of worship, it was turned into a house of fado. The roof and plaster were renewed, a glazed room with a view was added on the north side, and a new gallery was built where the choir had been.",
+    "pt": "Há muito sem culto, passou a casa de fados. Renovaram-se o telhado e os rebocos, acrescentou-se a norte uma sala envidraçada com vista e refez-se o coro alto.",
+    "ru": "Богослужений здесь давно не было, и часовню превратили в дом фаду. Обновили кровлю и штукатурку, с севера пристроили застеклённый зал с видом, а на месте хоров сделали новую галерею."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1367,
+   "to": 1475,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "castro"
+   ],
+   "who": {
+    "en": "Endowed by Ana Afonso; its income went to the priests of Santiago",
+    "pt": "Dotada por Ana Afonso; os rendimentos cabiam aos padres de Santiago",
+    "ru": "На средства Аны Афонсу; доходы получали священники Сантьягу"
+   }
+  },
+  {
+   "from": 1867,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "castro",
+    "sipa"
+   ],
+   "who": {
+    "en": "Private owners",
+    "pt": "Donos particulares",
+    "ru": "Частные владельцы"
+   },
+   "how": {
+    "en": "In 1867 Manuel Joaquim de Almeida, called its new owner. How it left the Church was not found.",
+    "pt": "Em 1867 Manuel Joaquim de Almeida, dito o novo possuidor. Não se achou como saiu da Igreja.",
+    "ru": "В 1867 году новым владельцем назван Мануэл Жуакин де Алмейда. Как она ушла от церкви, выяснить не удалось."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "sipa",
+   "acapella"
+  ],
+  "text": {
+   "en": "Private property, let as a fado house under the name àCapella. The region's tourist board lists an evening show at 21:30. By day one can look at the front from the little terrace on Rua do Corpo de Deus.",
+   "pt": "Propriedade particular, arrendada como casa de fados com o nome àCapella. O turismo da região anuncia espetáculo às 21h30. De dia vê-se a frontaria do pequeno adro na Rua do Corpo de Deus.",
+   "ru": "Частная собственность, сдаётся под дом фаду «àCapella». Туристическая служба региона сообщает о вечернем концерте в 21:30. Днём фасад можно рассмотреть с маленькой площадки на улице Корпу-де-Деуш."
+  }
+ },
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "castro",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "Legend: in the 1360s a Jew named José got five hosts from a cathedral sacristan and threw them into boiling oil. They leapt out in the shape of a cross. The bishop carried them back in procession, and José, it says, was put to death. Such tales were told of Jews in many towns of Europe, and people died of them.",
+    "pt": "Lenda: na década de 1360 um judeu de nome José obteve cinco hóstias de um sacristão da Sé e deitou-as em azeite a ferver. Elas saltaram em forma de cruz. O bispo levou-as de volta em procissão, e José, diz-se, foi morto. Histórias assim contaram-se de judeus em muitas cidades da Europa, e houve quem morresse por elas.",
+    "ru": "Легенда: в 1360-х годах еврей по имени Жозе получил от соборного ризничего пять гостий и бросил их в кипящее масло. Они выпрыгнули, сложившись крестом. Епископ с процессией унёс их обратно, а Жозе, говорят, казнили. Такое рассказывали о евреях во многих городах Европы, и люди из-за этого гибли."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "alarcao09"
+   ],
+   "text": {
+    "en": "A letter of Pope Boniface IX, of 8 November 1397, tells it more quietly. A youth from the household of the cathedral's treasurer sold a silver box with three hosts to a Jew, who buried it in a dunghill. The bishop had them dug up, whole, and taken to the cathedral. There is no oil and no cross in it.",
+    "pt": "Uma bula do papa Bonifácio IX, de 8 de novembro de 1397, conta o caso com mais sobriedade. Um rapaz da casa do tesoureiro da Sé vendeu a um judeu um vaso de prata com três hóstias, e ele enterrou-o numa estrumeira. O bispo mandou tirá-las, intactas, e levou-as para a Sé. Não há azeite nem cruz.",
+    "ru": "Булла папы Бонифация IX от 8 ноября 1397 года рассказывает скромнее. Юноша из дома соборного казначея продал еврею серебряный сосуд с тремя гостиями, а тот закопал его в навозной куче. Епископ велел достать гостии, они были целы, и отнёс их в собор. Ни масла, ни креста там нет."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "A historian of 1886 noticed that the story never says what became of the sacristan. He belonged to the Church, the author remarks drily, so it was better to keep quiet.",
+    "pt": "Um historiador de 1886 reparou que a história nunca diz o que foi feito do sacristão. Era gente da Igreja, nota ele com ironia, e convinha guardar silêncio.",
+    "ru": "Историк в 1886 году заметил: в рассказе ни слова о том, что стало с ризничим. Он был человеком церкви, сухо добавляет автор, и лучше было промолчать."
+   }
+  }
+ ],
+ "told": {
+  "en": "This street was once the Jewish quarter, and its synagogue stood here or close by. The chapel has a hard story to tell. People said that a Jew named José had thrown holy bread into boiling oil, that it leapt out as a cross, and that he was put to death. A pope's letter of 1397 knows nothing of oil or cross: only of a stolen silver box, buried and found again. A widow, Ana Afonso, paid for a chapel on the spot and asked in 1367 to lie at its door. She also wished for a hospital; nothing of it remains. Soon the Jews were moved to another quarter and the houses round the chapel fell down. The chapel itself fell into ruin, was made over about 1780 and passed into private hands. The two stone angels of 1443 went to the museum. Since 2003 there has been singing here in the evenings, under the old vault.",
+  "pt": "Esta rua foi a judiaria, e a sinagoga ficava aqui ou muito perto. A capela tem uma história dura para contar. Dizia-se que um judeu de nome José deitara hóstias em azeite a ferver, que elas saltaram em cruz e que o mataram. Uma bula de 1397 não fala de azeite nem de cruz: só de um vaso de prata roubado, enterrado e achado. Uma viúva, Ana Afonso, pagou a capela naquele sítio e pediu em 1367 para ficar à porta. Queria também um hospital; dele não resta nada. Pouco depois os judeus foram mudados para outro bairro e as casas em volta caíram. A própria capela caiu em ruína, foi reformada por volta de 1780 e passou a mãos particulares. Os dois anjos de pedra de 1443 foram para o museu. Desde 2003 canta-se aqui à noite, debaixo da velha abóbada.",
+  "ru": "Когда-то на этой улице был еврейский квартал, и синагога стояла здесь или совсем рядом. У часовни тяжёлая история. Говорили, будто еврей по имени Жозе бросил гостии в кипящее масло, они выпрыгнули крестом, а его казнили. Папская булла 1397 года не знает ни масла, ни креста: только украденный серебряный сосуд, закопанный и найденный. Вдова Ана Афонсу оплатила часовню на этом месте и в 1367 году просила похоронить её у входа. Она хотела и больницу, но от неё ничего не осталось. Вскоре евреев перевели в другой квартал, и дома вокруг обрушились. Разрушилась и сама часовня, около 1780 года её переделали, потом она попала в частные руки. Два каменных ангела 1443 года ушли в музей. С 2003 года по вечерам здесь поют под старым сводом."
+ },
+ "looks": [
+  {
+   "from": 1780,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "Small whitewashed chapel, set a little below the street on a bank above Santa Cruz, with a tiny forecourt. Front to the west: door with a pediment, round window set in a square frame, curved gable with a trefoil cross, two stone urns at the corners. A rectangular nave with no windows on the street side; a lower, many-sided chancel with a row of corbels under the eaves; tiled gable roof."
+  },
+  {
+   "from": 2003,
+   "sure": "document",
+   "src": [
+    "sipa"
+   ],
+   "text": "A glazed modern annex on the north side, looking down on Santa Cruz."
+  }
+ ],
+ "open": [
+  "The year of the event: 1361 (Castro), 1364 (Figueiredo), late 1363 (Alarcão 2009, a guess). Whether anything of the kind happened at all cannot be shown. The fuller tale goes back, says Castro (1867), to a letter of Bishop Vasco (1364-1371), known because it was shown in the lawsuit of 1475; Castro retells it and does not print it.",
+  "How and when the chapel passed from the Church to private owners.",
+  "No old picture that shows the chapel itself was found in the project's folders.",
+  "F. A. Martins de Carvalho wrote a booklet on it in 1918 (Antiga Igreja ou Ermida do Corpo de Deus em Coimbra); not found online.",
+  "Where exactly the synagogue stood: Alarcão (2009) says on the place of the chapel or near it; the tourist page says on the place itself.",
+  "When the chapel fell into decay: by about 1475 (Castro) or by 1666 (SIPA). One of them may mean a second decay."
+ ],
+ "sources": [
+  {
+   "id": "sipa",
+   "author": "SIPA / Direção-Geral do Património Cultural",
+   "title": "Capela de Nossa Senhora da Vitória / Capela do Corpo de Deus (IPA.00005183)",
+   "url": "http://web.archive.org/web/20250126214641id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5183",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-20250126214641id-http-www-monumentos-gov-pt-site-a-3d172f/original.html"
+  },
+  {
+   "id": "castro",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia histórico do viajante em Coimbra",
+   "year": 1867,
+   "page": "76-79",
+   "url": "https://archive.org/details/gri_33125000191813",
+   "read": "pages",
+   "file": "library/castro-1867/original.txt"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "34-39",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "acapella",
+   "author": "Turismo Centro de Portugal",
+   "title": "àCapella",
+   "url": "https://centerofportugal.com/entity/acapella",
+   "read": "whole",
+   "file": "library/web/centerofportugal-com-entity-acapella-bcebc4/original.html"
+  },
+  {
+   "id": "judiarias",
+   "author": "Jorge de Alarcão (no blogue A' Cerca de Coimbra)",
+   "title": "As Judiarias de Coimbra, em Coimbra Judaica. Actas",
+   "year": 2009,
+   "page": "21-22",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171057/https://acercadecoimbra.blogs.sapo.pt/coimbra-comunidade-judaica-1-9817",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-comunidade-judaica-1-9817.html"
+  },
+  {
+   "id": "trindade",
+   "author": "Luísa Trindade (no blogue A' Cerca de Coimbra)",
+   "title": "A Casa Corrente em Coimbra. Dos finais da Idade Média aos inícios da Época Moderna",
+   "year": 2002,
+   "page": "122-123",
+   "url": "https://arquivo.pt/noFrame/replay/20251215191347/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-judiaria-velha-62254",
+   "read": "whole",
+   "file": "library/found/pics-alta/ac/coimbra-a-judiaria-velha-62254.html"
+  },
+  {
+   "id": "alarcao09",
+   "author": "Jorge de Alarcão",
+   "title": "A igreja românica de S. Bartolomeu de Coimbra, Conimbriga 48",
+   "year": 2009,
+   "page": "219-220",
+   "url": "https://dl.uc.pt/handle/10316.2/37852",
+   "read": "whole",
+   "file": "library/alarcao-2009-bartolomeu/alarcao-2009-igreja-romanica-de-s-bartolomeu-de-coimbra-conimbriga-48-alarcao-2009-bartolomeu.pdf"
+  }
+ ]
+}

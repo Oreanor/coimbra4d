@@ -1,0 +1,15 @@
+{
+ "about": "Rua de Sao Joao and the two blocks east of it, pulled down from 1943. Metres from the forum, x east, z south. Read off alta/c1942-1960-number-of-storeys-of-the-demolished-houses-alta-7.png, crop = fractions 0.05,0.27,0.6,0.56 of the sheet scaled to 1600 px",
+ "fit": "x = 100.1 + (0.9972*(px-1076) - 0.075*(py-104))/9.67 ; z = -27.5 + (0.075*(px-1076) + 0.9972*(py-104))/9.67 ; fixed on the front of Se Nova, checked on the front of Sao Joao de Almedina: 1.2 m off; good to 1-2 m",
+ "streetMiddle": [[60.9, -22], [63, -2], [65, 12], [66.5, 22]],
+ "streetWidth": {"at the arch": 6.4, "by the church": 8.8, "at the south end": 10},
+ "saoJoaoFront": [[37.5, 10.9], [58.8, 3.7]],
+ "forecourt": [[37.5, 10.9], [58.8, 3.7], [61.2, 24.3], [43.8, 30.4]],
+ "palaceCornerOnTheStreet": [[58.7, -1.8], [57.6, -25.9]],
+ "blocks": [
+  {"id": "between Rua de Sao Joao and Largo da Feira", "ring": [[64.1, -18.7], [77.8, -21.6], [97.5, 14.9], [70.9, 20.9]], "houseLinesOnTheStreet": [[66.2, -8.2], [69.2, 13.8]],
+   "levels": "ground floor counted, attics counted: north-west house 4, a very small one in the north-east corner 3, two on the north-east 5, the long middle 4, south strip 5 to the west and 3 to the east (colours of alta/c1942-1943-storeys-of-the-demolished-houses-coloured-alta-318.jpg)",
+   "southCornerHouse": "photographs of about 1935 (alta-46) and the pen drawing of 1988: shop doors; first floor two single balconies; second floor windows; third floor an iron balcony all round the corner; a set-back attic with a balcony"},
+  {"id": "south of the lane", "ring": [[72.3, 26.3], [98.7, 20.4], [103.7, 40.3], [76.0, 39.2]], "split": [[85.8, 23.2], [89.9, 40.0]], "levels": "west half two houses of 4 and two small ones of 5", "northWestCornerHouse": "white, three bays, 4 levels, round-headed shop doors, balconies on the first floor"}
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "id": "hotel-mondego",
+ "kind": "other",
+ "name": {
+  "en": "Hotel Mondego",
+  "pt": "Hotel Mondego",
+  "ru": "Гостиница «Мондегу»"
+ },
+ "also": [
+  "Hotel Central do Mondego",
+  "Hospedaria do Lopes",
+  "Hotel Continental"
+ ],
+ "at": [
+  -8.431346,
+  40.208736
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1800,
+ "short": {
+  "en": "In the 1860s this was the best hotel in Coimbra. It had three carriages for its guests and electric bells in the rooms, among the first in Portugal.",
+  "pt": "Na década de 1860 era o melhor hotel de Coimbra. Tinha três trens para os hóspedes e campainhas elétricas nos quartos, das primeiras de Portugal.",
+  "ru": "В 1860-е годы это была лучшая гостиница Коимбры. Для гостей держали три экипажа, а в номерах звонили электрические звонки, одни из первых в Португалии."
+ },
+ "life": [
+  {
+   "year": 1800,
+   "about": true,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "By Sara Silva’s study the hotel begins early in the 19th century. She gives no year and no founder. The first notices she cites are of 1861 and 1862.",
+    "pt": "Segundo o estudo de Sara Silva, o hotel nasce no início do século XIX. A autora não dá ano nem fundador. As primeiras notícias que cita são de 1861 e 1862.",
+    "ru": "По работе Сары Силвы, гостиница появилась в начале XIX века. Ни года, ни основателя она не называет. Первые газетные заметки, на которые она ссылается, относятся к 1861 и 1862 годам."
+   }
+  },
+  {
+   "year": 1861,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The hotel belongs to two partners, Domingos Maria Pereira and José Maria de Oliveira. In the next years it closes and opens again more than once, and changes hands and names.",
+    "pt": "O hotel é de dois sócios, Domingos Maria Pereira e José Maria de Oliveira. Nos anos seguintes fecha e reabre mais de uma vez, e muda de donos e de nome.",
+    "ru": "Гостиницей владеют два компаньона, Домингуш Мария Перейра и Жозе Мария де Оливейра. В следующие годы она не раз закрывается и открывается, меняет хозяев и имена."
+   }
+  },
+  {
+   "year": 1862,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "It keeps three fine carriages for its guests. The newspaper O Conimbricense writes about it on the 4th of October.",
+    "pt": "Passa a ter três ricos trens para os hóspedes. O jornal O Conimbricense dá a notícia a 4 de outubro.",
+    "ru": "У гостиницы появляются три богатых экипажа для постояльцев. Об этом 4 октября пишет газета «Конимбрисенсе»."
+   }
+  },
+  {
+   "year": 1863,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Electric bells are put in. From any room a guest can call the servants. By the study it was one of the first houses in the country to have them.",
+    "pt": "Instalam-se campainhas elétricas. De qualquer quarto o hóspede pode chamar os criados. Segundo o estudo, foi das primeiras casas do país a tê-las.",
+    "ru": "Проводят электрические звонки. Гость из любой комнаты может вызвать прислугу. По словам исследовательницы, это был один из первых таких домов в стране."
+   }
+  },
+  {
+   "year": 1866,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "Lopes moves his inn here from the bridge, where it had stood since 1848. He makes use of the Mondego’s money troubles. For about a year the names change, and one of them is Hotel Central do Mondego.",
+    "pt": "Lopes muda para aqui a sua hospedaria, que estava junto à ponte desde 1848. Aproveita os problemas de dinheiro do Mondego. Durante cerca de um ano os nomes variam, e um deles é Hotel Central do Mondego.",
+    "ru": "Лопеш переводит сюда свой постоялый двор, стоявший у моста с 1848 года. Он пользуется денежными трудностями «Мондегу». Около года имена меняются, одно из них «Сентрал-ду-Мондегу»."
+   }
+  },
+  {
+   "year": 1888,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The branch railway is carried on along the river, and a station opens close by. From now on the hotel has the best place for travellers.",
+    "pt": "O ramal do caminho de ferro é prolongado junto ao rio, e abre um apeadeiro aqui perto. O hotel passa a estar no melhor sítio para os viajantes.",
+    "ru": "Железнодорожную ветку продолжают вдоль реки, и рядом открывается станция. Теперь у гостиницы лучшее место для приезжих."
+   }
+  },
+  {
+   "year": 1900,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "For a short time it is called Hotel Continental. The study says 1900; the newspaper it cites is of 10 August 1901.",
+    "pt": "Durante algum tempo chama-se Hotel Continental. O estudo diz 1900; o jornal que cita é de 10 de agosto de 1901.",
+    "ru": "Недолгое время гостиница называется «Континентал». В работе стоит 1900 год; газета, на которую она ссылается, от 10 августа 1901 года."
+   }
+  },
+  {
+   "year": 1936,
+   "what": "changed",
+   "master": "Agostinho da Fonseca",
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": {
+    "en": "The owner has the house rebuilt, outside and in, to drawings of the architect Agostinho da Fonseca. His survey shows the old hotel: three floors and about eighteen rooms, with one bathroom on the top floor.",
+    "pt": "O proprietário manda remodelar a casa, por fora e por dentro, com desenhos do arquiteto Agostinho da Fonseca. O levantamento mostra o hotel antigo: três pisos e cerca de dezoito quartos, com uma só casa de banho no último.",
+    "ru": "Хозяин перестраивает дом снаружи и внутри по чертежам архитектора Агоштинью да Фонсеки. Его обмеры показывают старую гостиницу: три этажа, около восемнадцати комнат и одна ванная на верхнем."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "about": true,
+   "from": 1861,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "who": {
+    "en": "Domingos Maria Pereira and José Maria de Oliveira",
+    "pt": "Domingos Maria Pereira e José Maria de Oliveira",
+    "ru": "Домингуш Мария Перейра и Жозе Мария де Оливейра"
+   },
+   "how": {
+    "en": "Partners in the hotel. Whether the walls were theirs too is not said.",
+    "pt": "Sócios do hotel. Não se diz se as paredes também eram deles.",
+    "ru": "Компаньоны в гостинице. Принадлежали ли им и стены, не сказано."
+   }
+  }
+ ],
+ "best": {
+  "from": 1861,
+  "to": 1900,
+  "sure": "scholar",
+  "src": [
+   "silva"
+  ],
+  "text": {
+   "en": "In the 1860s and 1870s people compared it with the hotels of Lisbon. The English traveller Lady Jackson praised the shining silver, the china, the white napkins and the good food, but she found the front shabby and hardly different from the houses beside it. After the railway reached the river side, the station was close by.",
+   "pt": "Nas décadas de 1860 e 1870 comparavam-no aos hotéis de Lisboa. A viajante inglesa Lady Jackson elogiou a prata lustrosa, a louça da Índia, os guardanapos brancos e a boa comida, mas achou a fachada decrépita, pouco diferente das casas vizinhas. Depois de o comboio chegar à beira-rio, a estação ficava ali perto.",
+   "ru": "В 1860-е и 1870-е годы её сравнивали с гостиницами Лиссабона. Английская путешественница леди Джексон хвалила блестящее серебро, фарфор, белые салфетки и хорошую кухню, но фасад показался ей ветхим и почти не отличался от соседних домов. Когда железная дорога дошла до берега, станция оказалась рядом."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "document",
+  "src": [
+   "osm",
+   "silva"
+  ],
+  "text": {
+   "en": "Largo das Ameias 3 to 5, by the old station, much altered. The map still names it Hotel Mondego. The part behind it, in Rua da Sota 9, is the hotel and restaurant Vitória.",
+   "pt": "Largo das Ameias, 3 a 5, junto à antiga estação, muito alterado. O mapa ainda lhe chama Hotel Mondego. A parte de trás, na Rua da Sota, 9, é o hotel e restaurante Vitória.",
+   "ru": "Площадь Амеяш, 3–5, у старой станции; дом сильно изменён. На карте он до сих пор «Мондегу». Задняя часть, на улице Сота, 9, теперь гостиница и ресторан «Витория»."
+  }
+ },
+ "told": {
+  "en": "It does not look like much, and that is an old complaint. In the 19th century an English traveller, Lady Jackson, called this front shabby. Then she went in. She found shining silver, china, white napkins, good food and attentive servants. In the 1860s nothing in Coimbra came near the Hotel Mondego. Three carriages waited for its guests. In 1863 it got electric bells, and a guest could call the servants without leaving the room. Few houses in Portugal had them. But the business was hard. The hotel closed and opened again, and owners and names changed. In 1936 an architect redrew it, so the front that you see is not the one she saw. Behind, in Rua da Sota, travellers still find a bed.",
+  "pt": "Não parece grande coisa, e a queixa é antiga. No século XIX, uma viajante inglesa, Lady Jackson, achou esta fachada decrépita. Depois entrou. Encontrou prata lustrosa, louça fina, guardanapos brancos, boa comida e criados atenciosos. Na década de 1860 nada em Coimbra chegava ao Hotel Mondego. Três trens esperavam pelos hóspedes. Em 1863 teve campainhas elétricas, e o hóspede chamava os criados sem sair do quarto. Poucas casas em Portugal as tinham. Mas o negócio era difícil. O hotel fechou e reabriu, mudou de donos e de nome. Em 1936 um arquiteto redesenhou-o: a fachada que vê já não é a que ela viu. Atrás, na Rua da Sota, os viajantes ainda encontram cama.",
+  "ru": "Дом выглядит скромно, и это старая жалоба. В XIX веке английская путешественница леди Джексон назвала его фасад ветхим. Потом она вошла. Внутри были блестящее серебро, тонкий фарфор, белые салфетки, хорошая кухня и внимательные слуги. В 1860-е годы с гостиницей «Мондегу» в Коимбре не могло сравниться ничто. Постояльцев ждали три экипажа. В 1863 году провели электрические звонки: прислугу вызывали, не выходя из комнаты. В Португалии такое было мало где. Но дело шло трудно. Гостиница закрывалась и открывалась, меняла хозяев и имена. В 1936 году архитектор переделал её, так что фасад уже не тот, который видела англичанка. А позади, на улице Сота, путник и сегодня найдёт постель."
+ },
+ "looks": [
+  {
+   "from": 1861,
+   "to": 1936,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": "Ground floor and two floors, about 280 square metres, long front to Largo das Ameias. Ground floor with seven openings, four doors and three windows, the openings growing smaller up the slope, with segmental heads and small ears of stone. First floor with nine windows with segmental heads, three of them with balconies. Second floor with nine windows with straight frames. Keystones in the middle of all frames, plain wrought iron, six single balconies in all. A second wing ran back at a right angle along Rua da Sota, with a small yard between."
+  },
+  {
+   "from": 1937,
+   "sure": "scholar",
+   "src": [
+    "silva"
+   ],
+   "text": "Rebuilt front of 1936-37: four floors, plain, with long balconies. Our outline of today gives four floors."
+  }
+ ],
+ "open": [
+  "When and for whom the house was built: not found. Silva says only early 19th century.",
+  "Silva gives the date of Lady Jackson’s visit as early 19th century, but the book she cites for it is of 1872 and the electric bells are of 1863; Catherine Jackson travelled in Portugal in the 1870s. We give no year.",
+  "The inn of Lopes: the study says that it moved to Largo das Ameias in 1866 and was merged into the Hotel Mondego. The Hotel Central is also said to have begun that year in the old inn of Lopes. How the three shared the house is not clear.",
+  "How much of the old walls was left after 1937: not found.",
+  "The architect of 1936: Agostinho da Fonseca in the text of the study, António da Fonseca under its figures."
+ ],
+ "sources": [
+  {
+   "id": "silva",
+   "author": "Sara Silva",
+   "title": "A Hotelaria Coimbrã dos anos 20: dos pequenos hotéis à utopia do Grande Hotel",
+   "year": 2018,
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/82437",
+   "read": "pages",
+   "file": "library/silva-2018-hotelaria/text.txt",
+   "page": "pp. 51, 54-57, 60"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap, house numbers and shops of Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/today26-osm-2026-12-25/11.xml",
+   "page": "Largo das Ameias 3-5, Rua da Sota 9"
+  }
+ ]
+}

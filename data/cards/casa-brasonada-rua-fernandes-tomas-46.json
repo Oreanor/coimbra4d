@@ -1,0 +1,112 @@
+{
+ "id": "casa-brasonada-rua-fernandes-tomas-46",
+ "kind": "manor",
+ "name": {
+  "en": "House with a coat of arms, Rua Fernandes Tomás 46",
+  "pt": "Casa brasonada da Rua Fernandes Tomás, 46",
+  "ru": "Дом с гербом на улице Фернандеша Томаша, 46"
+ },
+ "at": [
+  -8.428723,
+  40.208237
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1550,
+ "short": {
+  "en": "Long white house with a carved coat of arms over the door. The frame of the shield is there, but nothing can be made out on it, and no source we read says whose it was.",
+  "pt": "Casa branca e comprida, com um brasão lavrado sobre a porta. A moldura do escudo está lá, mas no campo já nada se distingue, e nenhuma fonte que lemos diz de quem era.",
+  "ru": "Длинный белый дом с резным гербом над дверью. Рамка щита цела, но на самом поле ничего не разобрать, и ни один прочитанный нами источник не говорит, чей он."
+ },
+ "life": [
+  {
+   "year": 1550,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "The municipality’s survey dates the building to the 16th century and speaks of Manueline work in it.",
+    "pt": "O levantamento da Câmara data a construção do século XVI e fala de elementos manuelinos.",
+    "ru": "Городская опись относит постройку к XVI веку и упоминает мануэлинские детали."
+   }
+  },
+  {
+   "year": 2025,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "photo28"
+   ],
+   "text": {
+    "en": "A photograph of August shows the house in need of paint, with an estate agent’s sign on a balcony.",
+    "pt": "Uma fotografia de agosto mostra a casa a precisar de pintura, com a tabuleta de uma imobiliária numa varanda.",
+    "ru": "На августовском снимке дом требует покраски, а на балконе висит табличка агентства недвижимости."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "photo28"
+  ],
+  "text": {
+   "en": "A dwelling house with several doors on the street. The coat of arms over n.º 46 is seen from outside.",
+   "pt": "Casa de habitação, com várias portas para a rua. O brasão sobre o n.º 46 vê-se de fora.",
+   "ru": "Жилой дом с несколькими дверями на улицу. Герб над номером 46 виден снаружи."
+  }
+ },
+ "told": {
+  "en": "Look up over the door of number 46. There is a coat of arms in a rich stone frame, with scrolls on both sides. Now look into the middle of it. Nothing can be made out there, at least not from the street. Whether the weather did it, or a chisel, we do not know. The house stretches along the street. Its first floor has a row of balcony windows with curved stone brows, and below them are low doors with yellow frames. One small window has the shape of a rounded quatrefoil. The town’s own survey says that the building is of the 16th century, though the balconies look much younger than that. In this same street lived the family of the postmasters, right across from here, and we know their arms well. These we do not. If you know whose house this was, you know more than our books.",
+  "pt": "Olhe para cima da porta do número 46. Há ali um brasão numa rica moldura de pedra, com volutas dos dois lados. Agora olhe para o meio. Já nada se distingue, pelo menos da rua. Se foi o tempo ou um cinzel, não sabemos. A casa estende-se ao longo da rua. O primeiro andar tem uma fila de sacadas com vergas curvas de pedra e, por baixo, portas baixas de moldura amarela. Uma janelinha tem a forma de um quadrifólio arredondado. O levantamento da Câmara diz que a construção é do século XVI, embora as sacadas pareçam muito mais novas. Nesta mesma rua, mesmo em frente, morava a família dos correios-mores, e o brasão deles é bem conhecido. Este não. Se sabe de quem foi esta casa, sabe mais do que os nossos livros.",
+  "ru": "Посмотрите вверх, над дверью дома 46. Там герб в богатой каменной раме, с завитками по бокам. А теперь взгляните в середину. Там ничего не разобрать, по крайней мере с улицы. Время ли его стёрло или сбил резец, мы не знаем. Дом тянется вдоль улицы. На втором этаже ряд балконных окон с изогнутыми каменными бровями, под ними низкие двери в жёлтых рамах. Одно маленькое окошко похоже на округлый четырёхлистник. Городская опись считает постройку XVI века, хотя балконы выглядят намного моложе. На этой же улице, прямо напротив, жила семья почтмейстеров, и чей герб у них, известно. А чей этот, неизвестно. Если вы знаете, чей это был дом, вы знаете больше наших книг."
+ },
+ "looks": [
+  {
+   "from": 2006,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": "The municipality’s sheet calls it a building of Manueline style with a coat of arms to be seen on the front."
+  },
+  {
+   "from": 2025,
+   "sure": "document",
+   "src": [
+    "photo28"
+   ],
+   "text": "Long white front, three floors on the street: ground floor with a wide flat-headed door n.º 46 (stone frame, iron transom, stone step) under the carved coat of arms; to the left three or four smaller doors with yellow-painted frames, one with a shaped lintel, a small quatrefoil window over one door, one small barred square window. First floor: about five balcony windows with wavy stone brows on a continuous string course, iron rails, the longest balcony above the arms. Low second floor with sash windows under a tiled eave. Lantern on a bracket."
+  }
+ ],
+ "open": [
+  "Whose arms. Two traces, neither of them proof: the Sá Pessoa family had a house in this street, the old Rua das Fangas, and a family historian suspected in 2012 that a stone with their arms had been scraped (geneall.net 159147); the law professor Bandeira de Neiva had arms on his house in this street too, but that is the palace at n.º 76, a different building (see its card).",
+  "Why nothing can be made out on the shield: in the photograph of 2025 the field looks worn or smooth. The style of the frame and of the window brows looks like the 18th century; this is our own reading of a photograph.",
+  "The survey sheet of n.os 44-52 is known to us only from a web search: it mentions the arms but, as far as quoted, not whose they are."
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "title": "Levantamento Histórico e Artístico das fachadas da Alta de Coimbra (sheets of the municipality, 2003-2007)",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2006,
+   "page": "sheet of n.os 44-52",
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2008/05/coimbra.old_joomlatools-files_docman-files_rua_fernandes_tomas_-_par.pdf",
+   "read": "quoted",
+   "closed": "The municipality's site refuses automated reading (403); we saw only what a web search quotes of the sheet."
+  },
+  {
+   "id": "photo28",
+   "title": "Rua Fernandes Tomás, Coimbra, em Agosto 2025 - Foto 28 (Wikimedia Commons, CC BY-SA 4.0)",
+   "author": "Threeohsix",
+   "year": 2025,
+   "url": "https://commons.wikimedia.org/wiki/File:Rua_Fernandes_Tom%C3%A1s,_Coimbra,_em_Agosto_2025_-_Foto_28.jpg",
+   "read": "whole",
+   "file": "library/web/commons-wikimedia-org-wiki-file-rua-fernandes-tom-s-coimbra-em-agosto-2e403f/original.html"
+  }
+ ]
+}

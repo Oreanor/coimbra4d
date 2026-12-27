@@ -1,0 +1,250 @@
+{
+ "note": "What can be measured in the views of the castle. Pixels are of the file named, at its full size unless said. Heights over the castle's own ground or over the street, as said, in metres.",
+ "views": [
+  {
+   "view": "Hoefnagel (Braun and Hogenberg V, printed 1598)",
+   "witness": "eye-witness's, but stretched and the state is after 1570 (key D: aqueduct of King Sebastian); the drawing itself was not found",
+   "from": "SW, heights over Santa Clara",
+   "shows": "keep with an overhanging crown and a door half way up; lower second tower, same door; two round towers in front with a merloned wall between, ramps from their tops to the two doors; square gate tower; one round-arched gate between it and the keep; merloned walls; no roofs on the towers; gabled houses at their foot; aqueduct ending at the second tower"
+  },
+  {
+   "view": "Baldi 1669",
+   "witness": "eye-witness's, the most exact",
+   "from": "SW, hill of Santa Clara, 1.7-1.9 km (fit)",
+   "shows": "keep with merlons all along, second tower with three broken pieces of parapet, no roofs, no crown; a long tiled roof between them; walls and gate hidden by houses"
+  },
+  {
+   "view": "Meisner 1638, Valckenier/Zeiller 1656, van den Berge 1694, van der Aa 1707 and 1726",
+   "witness": "copies after Hoefnagel; van den Berge makes of the castle four like round turrets",
+   "from": "",
+   "shows": "nothing of their own"
+  },
+  {
+   "view": "Villamena c. 1600 after Tempesta",
+   "witness": "imagined: a Roman-looking gate with two round machicolated towers",
+   "from": "",
+   "shows": "nothing of Coimbra"
+  },
+  {
+   "view": "drawing of about 1791-1805 (BGUC Ms. 3497) and the unfinished one of 1808 (NC-960)",
+   "witness": "eye-witnesses, after the pulling down",
+   "from": "left bank",
+   "shows": "no castle on the skyline any more"
+  },
+  {
+   "view": "photographs 1920 and 1947",
+   "witness": "photographs",
+   "from": "E, the Ladeira",
+   "shows": "the Arco Grande and the rubble block it landed on"
+  }
+ ],
+ "hoefnagel_crop_px": {
+  "file": "images/castle/c1570-1598-hoefnagel-castle-detail-castle-3.jpg",
+  "keep": {
+   "top": 285,
+   "base": 720,
+   "width": [
+    935,
+    1110
+   ],
+   "crown": [
+    922,
+    1122
+   ]
+  },
+  "second_tower": {
+   "top": 372,
+   "base": 720,
+   "width": [
+    1215,
+    1395
+   ]
+  },
+  "gate_tower": {
+   "top": 392,
+   "base": 617,
+   "width": [
+    770,
+    858
+   ]
+  },
+  "gate_opening": {
+   "top": 540,
+   "base": 625
+  },
+  "wall_over_gate": {
+   "top": 470,
+   "base": 625
+  },
+  "town_wall_left": {
+   "top": 440,
+   "base": 610
+  },
+  "wall_between_towers_top": 518,
+  "front_round_towers": {
+   "top": 730,
+   "base": 1100,
+   "width": [
+    1005,
+    1160
+   ]
+  },
+  "front_wall": {
+   "top": 812,
+   "base": 1030
+  },
+  "read": "checked by drawing the boxes on the picture; +-5 px"
+ },
+ "hoefnagel_heights_if_keep_21_65": {
+  "second_tower": 17.3,
+  "gate_tower": 11.2,
+  "gate_opening": 4.2,
+  "wall_over_gate": 7.7,
+  "town_wall": 8.5,
+  "front_round_towers": 18.4,
+  "front_wall": 10.9,
+  "check": "the second tower is known to be 22.9 and the yard wall 13.9 (Elsden): he draws the lower things 25-40 % too low against the keep"
+ },
+ "baldi_px": {
+  "file": "images/castle/1669-baldi-view-of-coimbra-castle-1.jpg",
+  "keep": {
+   "x": [
+    4555,
+    4634
+   ],
+   "top": 634.5
+  },
+  "five": {
+   "x": [
+    4676,
+    4732
+   ],
+   "top": 630
+  },
+  "roof_between": 653,
+  "px_per_m_across": 3.56
+ },
+ "baldi_result": {
+  "standpoint_m_from_forum": [
+   -1380,
+   1140
+  ],
+  "error_m": 200,
+  "five_top_over_keep_top": [
+   1.2,
+   1.5
+  ],
+  "five_height_same_ground": [
+   22.8,
+   1.5
+  ],
+  "fits": "104 palms = 22.9 m; 120 palms = 26.4 m would show 12 px and more higher, unless counted from the lower ground outside"
+ },
+ "arch": {
+  "plan_1884": {
+   "clear": [
+    10.13,
+    10.46
+   ],
+   "thick": [
+    3.68,
+    3.74
+   ],
+   "block": "about 6.1 by 7.4, stairs inside"
+  },
+  "plan_1772": {
+   "clear": 10.0,
+   "thick": [
+    4.0,
+    5.3
+   ]
+  },
+  "photo_1920": {
+   "camera": "about 33 m SE of the arch",
+   "springing": 6.7,
+   "crown": 10.2,
+   "wall_top_over_crown": 14.5,
+   "wall_top_at_sao_jeronimo": 15.4,
+   "wall_top_at_far_end": 13.0,
+   "door_sill": 6.6,
+   "door_head": 10.3
+  },
+  "photo_1947": {
+   "camera": "about 36-42 m E of the arch, 5-7 m over the street",
+   "springing": 6.0,
+   "crown": 10.2,
+   "wall_top_over_crown": 14.7,
+   "wall_top_at_far_end": 12.1,
+   "door_sill": 5.8
+  },
+  "mean": {
+   "springing": [
+    6.2,
+    0.5
+   ],
+   "crown": [
+    10.2,
+    0.4
+   ],
+   "wall_top_over_crown": [
+    14.6,
+    0.4
+   ],
+   "wall_top_at_far_end": [
+    12.6,
+    0.7
+   ],
+   "door_sill_in_the_block": [
+    6.2,
+    0.7
+   ]
+  },
+  "vilas_boas_2010_elevation": {
+   "springing": 4.8,
+   "crown": [
+    7.8,
+    8.4
+   ],
+   "passage_floor": [
+    9.2,
+    9.8
+   ],
+   "wall_top": [
+    12.8,
+    13.3
+   ],
+   "thick": 4.1,
+   "passage_wide": 1.9,
+   "walls_of_passage": 1.1,
+   "note": "the street is drawn about 2 m too high at the arch, or the arch too low: both photographs say so"
+  }
+ },
+ "reconstructions": {
+  "madeira_2008": {
+   "town_and_yard_walls": [
+    10.5,
+    11
+   ],
+   "gate_tower": 22,
+   "small_tower_by_the_gate": 16,
+   "error": "10-15 %"
+  },
+  "anjinho_vilas_boas_2019": {
+   "yard_walls": [
+    8,
+    10.6
+   ],
+   "gate_towers": [
+    11,
+    12.5
+   ],
+   "town_wall": [
+    9,
+    10
+   ],
+   "outer_low_wall": 5,
+   "error": "20 %"
+  }
+ },
+ "hoefnagel_front_towers": "Two round towers with battered feet, joined by a merloned wall, stand in front (S and SW) of the two big ones; Baldi 1669 has a long tiled roof there and Elsden 1772 no such towers. Guess: the southern front of the castle went for the Colegio dos Militares, begun in 1615."
+}

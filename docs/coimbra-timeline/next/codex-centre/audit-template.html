@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коимбра · журнал осмотра домов</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3435;--dim:#516565;--bg:#f4f3ec;--line:#d6dbd3;--green:#00675e;--red:#ac462c;--paper:#fffefa}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.44 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.tools,main,footer{max-width:1760px;margin:auto;padding:0 clamp(12px,2.4vw,48px)}
+header,.tools,.row,.keys,.infohead,.switch,.counts,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-top:18px;padding-bottom:15px;justify-content:space-between}
+.small,small,footer,.keys{font-size:12px;color:var(--dim)}
+.eyebrow,h3{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1.55px;color:var(--green)}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(24px,2.3vw,34px)/1.2 Georgia,serif;letter-spacing:-.7px}h2{font:600 24px/1.18 Georgia,serif}
+p{margin-top:7px}h3{margin:17px 0 7px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--green);text-underline-offset:3px}
+.counts{gap:clamp(12px,2.4vw,32px)}.counts span{color:var(--dim);font-size:12px}.counts b{display:block;color:var(--ink);font:600 25px/1.14 'Segoe UI',sans-serif}
+button,select,input{font:inherit;border:1px solid #b9c5bd;border-radius:6px;color:var(--ink);background:var(--paper);min-height:38px;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{background:#e2ebe5}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ce8a45;outline-offset:1px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.tools{gap:8px;margin-bottom:12px}.tools input{flex:1;min-width:175px}.key{display:inline-flex;align-items:center;gap:6px}.key i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;flex-shrink:0;background:var(--c)}
+.switch{gap:0;flex-wrap:nowrap}.switch button{border-radius:0}.switch button:first-child{border-radius:6px 0 0 6px}.switch button:last-child{border-radius:0 6px 6px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,440px);gap:14px}
+.board,aside{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:12px;height:clamp(600px,calc(100dvh - 211px),1150px)}
+.board{display:flex;flex-direction:column}.map{position:relative;flex:1;min-height:290px;background:#eeede5}.map svg{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}.map svg:active{cursor:grabbing}
+.map polygon{stroke:#fffefa;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.map polygon:hover{stroke:#203d40;stroke-width:2}.map .off{opacity:.17;pointer-events:none}
+#outline{fill:none;stroke:#182f33;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
+#pin{stroke:#fff;stroke-width:2;fill:#162f32;pointer-events:none}
+.float{position:absolute;top:14px;left:14px;display:grid;gap:5px}.float button{box-shadow:0 1px 5px #14292310;font-weight:600;min-width:40px;padding:6px;font-size:18px}.float #home{font-size:12px}
+.north{position:absolute;right:13px;top:15px;font-weight:700;font-size:12px;pointer-events:none;text-align:center}.north:before{content:'▲';display:block}
+.keys{padding:10px 15px;gap:6px 15px;border-block:1px solid var(--line)}
+.row{justify-content:space-between;padding:8px 14px}.row button{padding:3px 9px;min-height:30px;font-size:13px}
+#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(204px,1fr));gap:4px;padding:0 12px 9px;overflow:auto;max-height:120px}
+#results button{display:flex;gap:7px;align-items:center;text-align:left;background:transparent;font-size:13px;padding:5px 8px;min-height:31px;border:1px solid transparent}
+#results button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#results button:hover,#results button[aria-current=true]{background:#edf3ee;border-color:#a1beb3}
+aside{padding:19px 21px;overflow:auto;font-size:14px}.infohead{justify-content:space-between;align-items:baseline;color:var(--green);font-size:12px;font-weight:650;margin-bottom:9px}
+dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 13px;margin:9px 0 0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere}
+.note{border-left:3px solid #da8950;background:#f9f0e2;padding:10px 13px;margin:14px 0}.note b{color:#874022}
+details{margin-top:13px}summary{cursor:pointer;color:var(--green);font-weight:600}.event{border-bottom:1px solid var(--line);padding:10px 0}
+footer{padding-top:10px;padding-bottom:15px;justify-content:space-between;gap:6px}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{height:auto;overflow:visible}.board{height:auto}.map{height:51vh;flex:none}.tools input,.tools select{width:100%}.tools{align-items:stretch}.tools input{flex:1 0 160px}.counts span{font-size:11px}.counts b{font-size:20px}.counts{width:100%;justify-content:space-between;gap:6px}#results{max-height:100px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+</style></head>
+<body><header>
+<div><div class="eyebrow">Коимбра · <span id="asof"></span></div><h1>Журнал осмотра домов</h1></div>
+<div class="counts" id="counts"></div></header>
+<div class="tools">
+<div class="switch" aria-label="Слой карты"><button id="face" aria-pressed="true">Фасады</button><button id="roof" aria-pressed="false">Крыши</button></div>
+<input id="search" type="search" placeholder="Улица или номер участка" aria-label="Улица или номер участка" autocomplete="off">
+<select id="filter" aria-label="Отбор участков"></select>
+<button id="clear">Сбросить</button>
+</div>
+<main><section class="board">
+<div class="map">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Участки в центре Коимбры и Санта-Кларе. Дом можно выбрать в списке ниже.">
+<g id="roads" fill="none" stroke="#fffefa" stroke-linejoin="round" stroke-linecap="round"></g>
+<g id="lots"></g><polygon id="outline"/><circle id="pin"/></svg>
+<div class="float"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="home">Весь город</button></div>
+<div class="north" aria-label="Север">С</div></div>
+<div id="legend" class="keys"></div>
+<div class="row"><strong class="small" id="total" aria-live="polite"></strong><button id="fit">Показать выборку</button></div>
+<div id="results"></div></section>
+<aside id="card" aria-live="polite"></aside></main>
+<footer><span>© <a href="https://www.openstreetmap.org/copyright">Участники OpenStreetMap</a> · ODbL &nbsp; / &nbsp; DGT · LiDAR 2024 &nbsp; / &nbsp; Панорамы Google Street View</span>
+<span><a href="report.md">Отчёт</a> · <a href="AUDIT.md">Правила проверки</a> · <a href="audit.json">Данные</a></span></footer>
+<script type="application/json" id="records"><!--DATA--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {houses,roads,rings,box,stats,generated}=JSON.parse($('records').textContent);
+const n=x=>Number(x).toLocaleString('ru-RU'), date=s=>s.split('-').reverse().join('.');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const face={
+  match:['Совпадало сразу','#106752'], adjusted:['Совпало после правок','#009982'],partial:['Частично','#df9142'],
+  recorded:['Ранняя запись','#3877a0'],lead:['У ведущей','#7974ac'],ask:['Особая модель','#987149'],
+  blocked:['Закрыт обзор','#a1637a'],stale:['Версия изменилась','#c63b2e'],todo:['Нет осмотра','#cbd1c8']};
+const roof={full:['Вся крыша сверена','#106752'],detail:['Видна деталь','#517f9c'],edge:['Виден край','#b88352'],
+ hidden:['Верх скрыт','#8e6778'],pending:['Нет сверки','#cbd1c8'],edit:['Записана правка','#009982'],design:['Детали в модели','#9077aa'],stale:face.stale};
+const changed=h=>h.roof.difference==='Изменилась геометрия покрытия';
+const stale=h=>h.status==='stale';
+const filters=[
+ ['all','Все участки',h=>true],['confirmed','Фасад подтверждён',h=>['match','adjusted'].includes(h.status)],
+ ['again','Есть вопросы для перепроверки',h=>stale(h)||!!h.history.length&&!!h.due||['blocked','ask'].includes(h.status)],
+ ['visit','Есть история сверок',h=>h.history.length],
+ ...Object.entries(face).map(([k,[title]])=>[k,title,h=>h.status===k]),
+ ['floor','Изменилась этажность',h=>h.changes?.floors],['wall','Стены вернулись к контуру',h=>h.changes?.outline],
+ ['front','Сменили сторону фасада',h=>h.changes?.orientation],['gaps','Изменены проёмы',h=>h.changes?.upper||h.changes?.ground],
+ ['two','Считали с двух сторон',h=>h.floors.other!=null],['stage','В пробной модели',h=>h.model],['app','Совпадают с приложением',h=>h.exact],
+ ['notlive','Ожидают общей сборки',h=>h.model&&!h.exact],
+ ['edits','Описаны правки крыши',h=>h.roof.change],['design','Заданы детали верха',h=>h.roof.design.length],
+ ['shape','Поменялось покрытие в модели',changed],['levels','Сохранены измеренные высоты',h=>h.roof.source==='Профиль из замеров проекта'],
+ ...['full','detail','edge','hidden','pending'].map(k=>['r'+k,roof[k][0],h=>h.roof.checked===k])];
+const opts=$('filter');
+for(const [k,name,pred] of filters)opts.add(new Option(name+' · '+n(houses.filter(pred).length),k));
+const fields=houses.map(h=>norm([h.street,h.viewStreet,h.part].join(' ')));
+const byNo=new Map(houses.map((h,i)=>[h.no,i]));
+$('asof').textContent=date(generated.slice(0,10))+' · '+generated.slice(11,16)+' UTC';
+$('counts').innerHTML=[[stats.total,'участков'],[stats.added,'в пробной модели'],[stats.confirmed,'фасады сверены'],[stats.roofEdits,'правки крыши¹']].map(([value,label])=>'<span><b>'+n(value)+'</b>'+label+'</span>').join('');
+const map=$('map'),ns=map.namespaceURI;
+function draw(type,parent,attrs){const el=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el}
+for(const [w,line] of roads)draw('polyline',$('roads'),{points:line.join(' '),'stroke-width':Math.max(w,2)});
+const areas=rings.map((ring,i)=>{const a=draw('polygon',$('lots'),{points:ring.join(' '),'data-index':i});
+ const h=houses[i];draw('title',a,{}).textContent=h.street+' · '+h.no+' · '+face[h.status][0];return a});
+let selected=byNo.get(Number(location.hash.slice(1)))??byNo.get(3951)??0,show=[],mode='face',bounds=box.slice(),drag;
+const dot=colour=>'<i class="dot" style="--c:'+colour+'"></i>';
+function styleFor(h){
+ if(mode==='face')return face[h.status];
+ return stale(h)?roof.stale:h.roof.change?roof.edit:h.roof.checked==='pending'&&h.roof.design.length?roof.design:roof[h.roof.checked];
+}
+function setBox(b){
+ bounds=b;
+ map.setAttribute('viewBox',bounds.join(' '));
+ $('pin').setAttribute('r',Math.max(0,bounds[2]/Math.max(map.clientWidth,1)*4.3));
+ if(bounds[2]<320)$('pin').setAttribute('r',0);
+}
+function fit(indices){
+ if(!indices.length||indices.length===houses.length){setBox(box.slice());return}
+ const a=indices.flatMap(i=>rings[i]),xx=a.map(p=>p[0]),yy=a.map(p=>p[1]),x=Math.min(...xx),y=Math.min(...yy),w=Math.max(...xx)-x,h=Math.max(...yy)-y;
+ const m=Math.max(22,Math.max(w,h)*.08);
+ setBox([x-m,y-m,w+2*m,h+2*m]);
+}
+function zoom(f,x=bounds[0]+bounds[2]/2,y=bounds[1]+bounds[3]/2){
+ const [x0,y0,w,h]=bounds;f=Math.max(18/w,Math.min(f,box[2]*1.6/w));
+ setBox([x+(x0-x)*f,y+(y0-y)*f,w*f,h*f])
+}
+const local=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
+map.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);zoom(e.deltaY>0?1.32:1/1.32,p.x,p.y)},{passive:false});
+map.onpointerdown=e=>{if(e.button!==0||drag)return;drag={p:local(e),x:e.clientX,y:e.clientY,id:e.pointerId,i:e.target.dataset.index,moved:false};map.setPointerCapture(e.pointerId)};
+map.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4&&!drag.moved)return;
+ drag.moved=true;const p=local(e),[x,y,w,h]=bounds;setBox([x+drag.p.x-p.x,y+drag.p.y-p.y,w,h])};
+map.onpointerup=e=>{if(drag?.id!==e.pointerId)return;if(!drag.moved&&drag.i!==undefined)pick(Number(drag.i),false);drag=undefined};
+map.onpointercancel=()=>{drag=undefined};
+$('plus').onclick=()=>zoom(.55);$('minus').onclick=()=>zoom(1/.55);$('fit').onclick=()=>fit(show);$('home').onclick=()=>setBox(box.slice());
+window.addEventListener('resize',()=>setBox(bounds));
+function pano(h){
+ const v=h.view&&/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(h.view)?h.view:h.lat+','+h.lng;
+ const [la,lo]=v.split(',').map(Number);
+ const angle=(Math.atan2((h.lng-lo)*Math.cos(la*Math.PI/180),h.lat-la)*180/Math.PI+360)%360;
+ return '<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint='+encodeURIComponent(v)+'&amp;heading='+Math.round(angle)+'&amp;pitch=12">'+(v===h.view?'Панорама у точки осмотра':'Искать панораму у дома')+' ↗</a>';
+}
+function details(rows){return '<dl>'+rows.filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'}
+function renderCard(h){
+ const v=h.history.at(-1),c=h.changes,r=h.roof,f=h.floors,arr=a=>a.join(' · '),val=x=>x??'—';
+ const edits=c?Object.entries({floors:'этажность',outline:'контур стен',orientation:'сторона фасада',upper:'верхние проёмы',ground:'нижние проёмы',finish:'отделка'}).filter(([k])=>c[k]).map(([,s])=>s).join(', '):'';
+ const badge='<span class="key">'+dot(face[h.status][1])+esc(face[h.status][0])+'</span>';
+ let html='<div class="infohead"><span>Участок '+h.no+'</span>'+badge+'</div><h2>'+esc(h.street)+'</h2>';
+ if(h.viewStreet!==h.street)html+='<p>Вид с '+esc(h.viewStreet)+'</p>';
+ html+='<p class="small">'+pano(h)+'</p>'+details([['Снимки',h.photos.map(date).join(' · ')||'Нет даты'],['Последняя сверка',v&&date(v.checked)],['Источник записи',h.who],['Сборка',h.published]]);
+ if(v)html+='<p>'+(stale(h)?'<b>Ранее. </b>':'')+esc(v.evidence)+'</p>';
+ if(h.due)html+='<div class="note"><b>'+(h.status==='todo'?'Очередь':'Проверить')+'</b><br>'+esc(h.due)+'</div>';
+ html+='<h3>Этажи и фасад</h3>'+details([['До → пробная версия',val(f.original)+' → '+val(f.preview)],['С главной стороны',f.street],['С другой стороны',f.other],['В приложении',f.app]]);
+ if(c)html+='<p>'+esc(edits?'Изменены '+edits+'.':'В этих полях разницы нет.')+'</p>'+details([['Проёмы по этажам',arr(c.openingsBefore)+' → '+arr(c.openingsAfter)],['Отклонение углов',c.cornerErrorBefore+' → '+c.cornerErrorAfter+' см']]);
+ html+='<h3>Крыша и верх стены</h3>'+details([['Осмотр',roof[r.checked][0]],['Пробная модель',r.source],['Приложение',r.live],['Форма в записи',[r.type,...r.special].filter(Boolean).join(', ')],
+ ['Карниз / конёк',r.heights?.eaves!=null&&r.heights?.ridge!=null?n(r.heights.eaves)+' / '+n(r.heights.ridge)+' м':null]]);
+ if(r.change)html+='<p><b>'+(r.editCurrent?'':'Прежняя версия · ')+date(r.editDate)+'</b><br>'+esc(r.change)+'</p>';
+ if(typeof r.observation==='string'&&!r.change)html+='<p class="small">'+esc(r.observation)+'</p>';
+ if(c)html+='<p class="small">'+esc(r.difference)+'. Сравнение с исходной моделью включает автоматическую перестройку.</p>';
+ if(h.sourceNote)html+='<details'+(!v?' open':'')+'><summary>Наблюдения на улице</summary><p>'+esc(h.sourceNote)+'</p></details>';
+ if(v)html+='<details><summary>История сверок · '+h.history.length+'</summary>'+h.history.slice().reverse().map(t=>'<div class="event"><b>'+date(t.checked)+' · '+esc(face[t.face][0])+'</b><br>Съёмка '+[t.seen,...(t.alsoSeen||[])].map(date).join(' · ')+'<p>'+esc(t.evidence)+'</p><p>'+esc(roof[t.roof][0])+(t.roofChange?'. '+esc(t.roofChange):'')+'</p>'+(t.next?'<p>'+esc(t.next)+'</p>':'')+'<small>'+esc(t.version)+'</small></div>').join('')+'</details>';
+ html+='<p class="small">¹ Учитываются правки крыши, описанные при сверке. Вид с улицы часто позволяет проверить только карниз.</p><p class="small">Версия '+esc(h.version)+' · '+esc(h.at.join(', '))+'</p>';
+ $('card').innerHTML=html;$('card').scrollTop=0
+}
+function pick(i,focus){
+ selected=i;
+ const h=houses[i],chosen=$('results').querySelector('[aria-current=true]');
+ chosen?.removeAttribute('aria-current');
+ const result=$('result'+i);
+ if(result)result.setAttribute('aria-current','true');
+ $('outline').setAttribute('points',h?rings[i].join(' '):'');
+ $('pin').style.display=h?'':'none';
+ if(!h){$('card').innerHTML='<h2>Нет совпадений</h2><p>Попробуйте другую улицу, номер или категорию.</p>';return}
+ $('pin').setAttribute('cx',h.at[0]);$('pin').setAttribute('cy',h.at[1]);
+ if(focus)fit([i]);
+ renderCard(h);
+ if(result&&result.parentNode.scrollHeight>result.parentNode.clientHeight){
+  const area=result.parentNode,a=area.getBoundingClientRect(),b=result.getBoundingClientRect();
+  if(b.top<a.top||b.bottom>a.bottom)area.scrollTop+=b.top-a.top-4
+ }
+ try{history.replaceState(null,'','#'+h.no)}catch{}
+}
+function refresh(focus=true){
+ const read=norm($('search').value).replace(/^№\s*/,'').replace(/^#/,'');
+ const filter=filters.find(([k])=>k===opts.value)[2],numeric=/^\d+$/.test(read);
+ show=[];
+ const list=document.createDocumentFragment(),leg=new Map();
+ areas.forEach((area,i)=>{
+  const h=houses[i],ok=!!filter(h)&&(numeric?String(h.no)===read:fields[i].includes(read)),[label,color]=styleFor(h);
+  area.classList.toggle('off',!ok);area.setAttribute('fill',ok?color:'#93a899');
+  if(!ok)return;
+  show.push(i);leg.set(label,(leg.get(label)||0)+1);
+  const el=document.createElement('button');el.id='result'+i;
+  el.innerHTML=dot(color)+'<b>'+h.no+'</b><span>'+esc(h.street)+'</span>';el.title=h.street+' · '+label;
+  el.onclick=()=>pick(i,true);list.appendChild(el);
+ });
+ $('results').replaceChildren(list);
+ $('total').textContent='Выбрано '+n(show.length)+' из '+n(houses.length);
+ $('legend').innerHTML=Object.values(mode==='face'?face:roof).filter(([name])=>leg.has(name)).map(([name,c])=>'<span class="key">'+dot(c)+name+' · '+n(leg.get(name))+'</span>').join('')||'Подходящих участков нет';
+ if(focus)fit(show);
+ pick(show.includes(selected)?selected:show[0],false)
+}
+function setMode(m){
+ mode=m;
+ for(const id of ['face','roof'])$(id).setAttribute('aria-pressed',String(m===id))
+}
+for(const id of ['face','roof'])$(id).onclick=()=>{setMode(id);refresh(false)};
+$('search').oninput=()=>refresh();
+opts.onchange=()=>{setMode(filters.findIndex(([k])=>k===opts.value)>=filters.findIndex(([k])=>k==='edits')?'roof':'face');refresh()};
+$('clear').onclick=()=>{opts.value='all';$('search').value='';setMode('face');refresh()};
+const linked=byNo.has(Number(location.hash.slice(1)));
+refresh();if(linked)fit([selected]);
+</script></body></html>

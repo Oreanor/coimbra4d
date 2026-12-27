@@ -1,0 +1,453 @@
+{
+  "id": "sao-joao-das-donas",
+  "kind": "church",
+  "name": {
+    "en": "Church of São João de Santa Cruz (Café Santa Cruz)",
+    "pt": "Igreja de São João de Santa Cruz (Café Santa Cruz)",
+    "ru": "Церковь Сан-Жуан-де-Санта-Круш (кафе «Санта-Круш»)"
+  },
+  "also": [
+    "Igreja de São João das Donas",
+    "Café Santa Cruz"
+  ],
+  "at": [
+    -8.42884,
+    40.2108
+  ],
+  "atSure": "sure",
+  "of": [
+    "sao-joao-santa-cruz-first",
+    "sao-joao-santa-cruz-baroque",
+    "sao-joao-santa-cruz-shops",
+    "sao-joao-santa-cruz"
+  ],
+  "stands": "altered",
+  "from": 1530,
+  "short": {
+    "en": "A small vaulted parish church, built beside the great one so that the canons could have theirs in peace. After 1834 it was a police station, a fire station and an undertaker's; since 1923 it has been one of the best-known cafés in Coimbra.",
+    "pt": "Pequena igreja paroquial abobadada, feita ao lado da grande para que os cónegos tivessem sossego na sua. Depois de 1834 foi esquadra, quartel de bombeiros e agência funerária; desde 1923 é um dos cafés mais conhecidos de Coimbra.",
+    "ru": "Маленькая приходская церковь со сводами. Её построили рядом с большой, чтобы каноникам в своей было спокойно. После 1834 года в ней были полицейский участок, пожарная часть и похоронная контора, а с 1923 года здесь одно из самых известных кафе Коимбры."
+  },
+  "life": [
+    {
+      "year": 1530,
+      "about": true,
+      "what": "built",
+      "patron": "Frei Brás de Barros",
+      "master": "Diogo de Castilho (atr.)",
+      "sure": "scholar",
+      "src": [
+        "lobo",
+        "sipa",
+        "alemao"
+      ],
+      "text": {
+        "en": "The convent of the canonesses north of the monastery had been closed, and its little church was cramped and dark among taller houses. The reformer Brás de Barros had a new church of Saint John built on the south side for the people of the parish. Diogo de Castilho is thought to have vaulted it.",
+        "pt": "O convento das Donas, a norte do mosteiro, fora extinto, e a sua igrejinha ficava apertada entre casas mais altas. O reformador Frei Brás de Barros mandou fazer do lado sul uma nova igreja de São João para a gente da freguesia. As abóbadas são atribuídas a Diogo de Castilho.",
+        "ru": "Обитель каноникесс к северу от монастыря закрыли, а её церквушка была зажата между высокими домами. Реформатор Браш де Барруш велел построить с южной стороны новую церковь Иоанна Крестителя для прихожан. Своды приписывают Диогу де Каштилью."
+      }
+    },
+    {
+      "year": 1535,
+      "what": "added",
+      "sure": "scholar",
+      "src": [
+        "lobo"
+      ],
+      "text": {
+        "en": "The college of Saint John the Baptist, one of two that the canons opened for their own men and for outsiders, was housed on the floor above the church.",
+        "pt": "No andar por cima da igreja instalou-se o colégio de São João Baptista, um dos dois que os cónegos abriram para os seus e para gente de fora.",
+        "ru": "На этаже над церковью разместили коллегию Иоанна Крестителя, одну из двух, которые каноники открыли для своих и для посторонних."
+      }
+    },
+    {
+      "year": 1700,
+      "about": true,
+      "what": "event",
+      "sure": "scholar",
+      "src": [
+        "sipamis"
+      ],
+      "text": {
+        "en": "While the church of the Misericórdia on the old square was being rebuilt, its brothers held their services here.",
+        "pt": "Enquanto se refazia a igreja da Misericórdia, na praça velha, os irmãos fizeram aqui os seus ofícios.",
+        "ru": "Пока перестраивали церковь Мизерикордии на старой площади, её братья служили здесь."
+      }
+    },
+    {
+      "year": 1834,
+      "what": "closed",
+      "sure": "scholar",
+      "src": [
+        "alemao"
+      ],
+      "text": {
+        "en": "The canons were gone, and the parish moved into the great church next door. The small one was left without a use. In the years that followed it held a police station, a fire station, a plumber, an undertaker, a furniture shop, a tavern and even a dwelling.",
+        "pt": "Saídos os cónegos, a paróquia passou para a igreja grande, ao lado. A pequena ficou sem função. Pelos anos fora foi esquadra de polícia, quartel de bombeiros, loja de canalizador, agência funerária, casa de móveis, tasca e até habitação.",
+        "ru": "Каноники ушли, и приход переехал в большую церковь рядом. Малая осталась без дела. Потом в ней были полицейский участок, пожарная часть, мастерская водопроводчика, похоронная контора, мебельная лавка, таверна и даже жильё."
+      }
+    },
+    {
+      "year": 1861,
+      "until": 1869,
+      "about": true,
+      "what": "changed",
+      "sure": "scholar",
+      "src": [
+        "poss",
+        "laurent",
+        "levy",
+        "lobo"
+      ],
+      "text": {
+        "en": "The baroque front was lost: a carved door, and over it a framed window with a cross on top. A photograph printed in 1861 still has it. In Laurent's of 1869 there is a bare wall with sash windows. Another of those years shows a sign over the door: a store of ironware.",
+        "pt": "Perdeu-se a fachada barroca: um portal lavrado e, por cima, uma janela emoldurada com uma cruz no topo. Uma fotografia publicada em 1861 ainda a mostra. Na de Laurent, de 1869, há uma parede lisa com janelas de guilhotina. Outra desses anos mostra um letreiro sobre a porta: um armazém de ferros.",
+        "ru": "Пропал барочный фасад: резной портал, а над ним окно в раме с крестом наверху. На фотографии, изданной в 1861 году, он ещё цел. На снимке Лорана 1869 года уже гладкая стена с подъёмными окнами. На другом снимке тех лет над дверью вывеска: склад железных товаров."
+      }
+    },
+    {
+      "year": 1921,
+      "what": "event",
+      "patron": "Adriano Lucas, Mário Pais, Adriano Cunha",
+      "master": "Jaime Inácio dos Santos",
+      "sure": "document",
+      "src": [
+        "alemao",
+        "decreto",
+        "comercio"
+      ],
+      "text": {
+        "en": "Three partners wanted a fine café here, and the architect Jaime Inácio dos Santos drew a front in the Manueline taste. The art council would not have such an imitation beside the real thing. In October the church was made a national monument, and in November the works were stopped.",
+        "pt": "Três sócios queriam fazer aqui um café de luxo, e o arquiteto Jaime Inácio dos Santos desenhou uma fachada ao gosto manuelino. O conselho de arte não aceitou a imitação ao lado do original. Em outubro a igreja foi declarada monumento nacional e em novembro a obra foi embargada.",
+        "ru": "Трое компаньонов задумали здесь роскошное кафе, и архитектор Жайме Инасиу душ Сантуш нарисовал фасад в мануэлинском вкусе. Совет по искусству не потерпел подделки рядом с подлинником. В октябре церковь объявили национальным памятником, а в ноябре стройку остановили."
+      }
+    },
+    {
+      "year": 1923,
+      "what": "changed",
+      "master": "Jaime Inácio dos Santos; Augusto Monteiro",
+      "sure": "press",
+      "src": [
+        "alemao",
+        "rota",
+        "comercio"
+      ],
+      "text": {
+        "en": "On 7 or 8 May the café opened, behind a plainer front of cement made to look like stone. The builders Augusto Monteiro and his son José had lined the walls with walnut and kept the vaults. The coloured glass came from no Belgian master, as a paper had said, but from the potters Almeida and a man called Pessoa, all of Coimbra.",
+        "pt": "A 7 ou 8 de maio abriu o café, com uma fachada mais sóbria, de cimento a imitar pedra. Os construtores Augusto Monteiro e filho, José, forraram as paredes de nogueira e conservaram as abóbadas. Os vitrais não vieram de um mestre belga, como dissera um jornal: fizeram-nos em Coimbra os irmãos Almeida, ceramistas, e um Pessoa.",
+        "ru": "7 или 8 мая кафе открылось за более скромным фасадом из цемента под камень. Строители Аугушту Монтейру и его сын Жозе обшили стены орехом и сохранили своды. Цветные стёкла сделал не бельгийский мастер, как писала газета, а керамисты братья Алмейда и некий Пессоа, все из Коимбры."
+      }
+    },
+    {
+      "year": 2013,
+      "what": "event",
+      "sure": "press",
+      "src": [
+        "rota"
+      ],
+      "text": {
+        "en": "The town gave the café its gold medal.",
+        "pt": "A cidade deu ao café a sua medalha de ouro.",
+        "ru": "Город наградил кафе своей золотой медалью."
+      }
+    }
+  ],
+  "owners": [
+    {
+      "from": 1530,
+      "to": 1834,
+      "sure": "scholar",
+      "src": [
+        "lobo",
+        "alemao"
+      ],
+      "who": {
+        "en": "The canons of Santa Cruz, for the parish of São João",
+        "pt": "Cónegos de Santa Cruz, para a freguesia de São João",
+        "ru": "Каноники Санта-Круш, для прихода Сан-Жуан"
+      },
+      "how": {
+        "en": "Built on their own ground",
+        "pt": "Construída em terreno seu",
+        "ru": "Построили на своей земле"
+      }
+    },
+    {
+      "from": 1834,
+      "sure": "document",
+      "src": [
+        "sipa"
+      ],
+      "who": {
+        "en": "The town (public property by the heritage sheet)",
+        "pt": "O município (propriedade pública, segundo a ficha do património)",
+        "ru": "Город (по листу наследия это общественная собственность)"
+      },
+      "how": {
+        "en": "It came with the monastery after the orders were abolished. The date on which this building passed we have not found",
+        "pt": "Veio com o mosteiro depois da extinção das ordens. Não encontrámos a data em que este edifício passou",
+        "ru": "Перешла вместе с монастырём после упразднения орденов. Когда именно перешло это здание, мы не нашли"
+      }
+    },
+    {
+      "from": 1921,
+      "to": 1924,
+      "about": true,
+      "sure": "press",
+      "src": [
+        "alemao",
+        "sipa"
+      ],
+      "who": {
+        "en": "The café firm of Adriano Lucas, Mário Pais and Adriano Cunha, its founders",
+        "pt": "A firma do café, de Adriano Lucas, Mário Pais e Adriano Cunha, os fundadores",
+        "ru": "Фирма кафе: основатели Адриану Лукаш, Мариу Паиш и Адриану Кунья"
+      },
+      "how": {
+        "en": "Tenants of the house: by the heritage sheet it had been let for a café in 1919. They are known for the opening years; when they left is not known to us",
+        "pt": "Inquilinos da casa: segundo a ficha do património, estava arrendada para café desde 1919. São conhecidos nos anos da abertura; não sabemos quando saíram",
+        "ru": "Наниматели здания: по листу наследия, его сдали под кафе в 1919 году. Известны по годам открытия, а когда ушли, мы не знаем"
+      }
+    },
+    {
+      "from": 1974,
+      "sure": "scholar",
+      "src": [
+        "sipa"
+      ],
+      "who": {
+        "en": "The later keepers of the café",
+        "pt": "Os exploradores seguintes do café",
+        "ru": "Позднейшие хозяева кафе"
+      },
+      "how": {
+        "en": "From 1974 to 1985 one man ran it alone, later with two partners. The house itself stays the town's",
+        "pt": "De 1974 a 1985 um só homem explorou o café; depois, com mais dois sócios. A casa continua a ser do município",
+        "ru": "С 1974 по 1985 год кафе вёл один человек, потом с двумя компаньонами. Само здание остаётся городским"
+      }
+    }
+  ],
+  "best": {
+    "from": 1923,
+    "to": 1974,
+    "sure": "press",
+    "src": [
+      "sipa",
+      "rota",
+      "comercio",
+      "alemao"
+    ],
+    "text": {
+      "en": "The café had its own people. The supporters of the football club União de Coimbra met here, the townsmen, while the students and their Académica had the Arcádia. Writers and journalists came too. One sat at six-sided marble tables on leather chairs, under vaults cut four hundred years before for another purpose.",
+      "pt": "O café tinha a sua gente. Juntavam-se aqui os adeptos do União de Coimbra, os futricas, enquanto os estudantes e a Académica tinham a Arcádia. Vinham também escritores e jornalistas. Sentavam-se a mesas de mármore de seis lados, em cadeiras de couro, debaixo de abóbadas talhadas quatro séculos antes para outra coisa.",
+      "ru": "У кафе была своя публика. Здесь собирались горожане, болельщики клуба «Униан де Коимбра», а студенты со своей «Академикой» сидели в «Аркадии». Приходили писатели и газетчики. Сидели на кожаных стульях за шестиугольными мраморными столами, под сводами, которые четыре века назад тесали совсем для другого."
+    }
+  },
+  "today": {
+    "year": 2026,
+    "sure": "press",
+    "src": [
+      "comercio",
+      "sipa"
+    ],
+    "text": {
+      "en": "A working café on Praça 8 de Maio, open to anyone. It holds fado evenings, book launches and exhibitions, and has its own cake, the crúzio, first sold in 2012. The nave and chancel vaults are over the tables.",
+      "pt": "Café em funcionamento na Praça 8 de Maio, aberto a todos. Tem noites de fado, lançamentos de livros e exposições, e um doce seu, o crúzio, criado em 2012. As abóbadas da nave e da capela-mor cobrem as mesas.",
+      "ru": "Действующее кафе на площади 8 Мая, открытое для всех. Здесь поют фаду, представляют книги, устраивают выставки. Есть и своё пирожное «крузиу», его придумали в 2012 году. Над столиками своды нефа и алтаря."
+    }
+  },
+  "tales": [
+    {
+      "sure": "press",
+      "src": [
+        "alemao"
+      ],
+      "text": {
+        "en": "The quarrel of 1921 was fought in the newspapers. Republican papers called the café progress. The Catholic Restauração thought it an insult to the kings asleep next door, and proposed a Renaissance urinal opposite the smart café. Nobody had minded the undertaker or the tavern. The lamps on the front are held by great birds, and some called it the café of the big birds.",
+        "pt": "A guerra de 1921 fez-se nos jornais. Os republicanos chamavam progresso ao café. A católica Restauração via nele uma ofensa aos reis que dormiam ao lado, e sugeriu um urinol renascença em frente do café fino. Com o cangalheiro e a tasca ninguém se tinha importado. Os candeeiros da fachada são seguros por grandes aves, e houve quem lhe chamasse o café dos passarões.",
+        "ru": "Спор 1921 года шёл в газетах. Республиканские называли кафе прогрессом. Католическая «Рештаурасан» видела в нём оскорбление королей, спящих по соседству, и предложила поставить напротив писсуар в стиле ренессанс. Гробовщик и таверна прежде никого не смущали. Фонари на фасаде держат большие птицы, и кое-кто звал его «кафе больших птиц»."
+      }
+    },
+    {
+      "sure": "scholar",
+      "src": [
+        "alemao"
+      ],
+      "text": {
+        "en": "The building was protected partly by mistake. Its opponents believed it was the old church of the canonesses. That had stood on the other side of the monastery, where the town hall is now.",
+        "pt": "O edifício foi classificado em parte por engano. Os adversários julgavam que era a antiga igreja das Donas. Essa ficava do outro lado do mosteiro, onde hoje está a câmara.",
+        "ru": "Здание взяли под охрану отчасти по ошибке. Противники кафе думали, что это старая церковь каноникесс. А та стояла по другую сторону монастыря, где теперь ратуша."
+      }
+    }
+  ],
+  "told": {
+    "en": "Look up from your coffee. The ribs over the tables were built about 1530 to cover a church. The great church next door belonged to the canons of Santa Cruz, and they wanted quiet. So the reformer Brás de Barros gave the people of the parish a small one of their own. For three hundred years it was the church of Saint John. In 1834 the canons were sent away, the parish moved next door, and the little church was let to whoever came: police, firemen, a plumber, an undertaker, a tavern. In 1921 three partners decided to make it a café. The architect drew a front in the style of King Manuel, the art council refused it, the church was made a monument, and the works were stopped. The papers quarrelled for months. In May 1923 the café opened all the same, with a plainer front and the old vaults safe. The town's football supporters made it theirs. It is a café still.",
+    "pt": "Levante os olhos do café. As nervuras por cima das mesas foram feitas por volta de 1530 para cobrir uma igreja. A igreja grande, ao lado, era dos cónegos de Santa Cruz, e eles queriam sossego. O reformador Frei Brás de Barros deu então à gente da freguesia uma pequena, só dela. Durante trezentos anos foi a igreja de São João. Em 1834 os cónegos foram mandados embora, a paróquia mudou-se para o lado, e a igrejinha serviu a quem veio: polícias, bombeiros, um canalizador, um cangalheiro, uma tasca. Em 1921 três sócios resolveram fazer dela um café. O arquiteto desenhou uma fachada à moda de D. Manuel, o conselho de arte recusou-a, a igreja foi declarada monumento e a obra parou. Os jornais discutiram durante meses. Em maio de 1923 o café abriu na mesma, com uma fachada mais simples e as velhas abóbadas a salvo. Os adeptos do União fizeram-no seu. Café continua a ser.",
+    "ru": "Поднимите глаза от чашки. Каменные рёбра над столиками сложили около 1530 года, чтобы накрыть церковь. Большая церковь рядом принадлежала каноникам Санта-Круш, и они хотели тишины. Поэтому реформатор Браш де Барруш дал прихожанам маленькую, их собственную. Триста лет это была церковь Иоанна Крестителя. В 1834 году каноников выслали, приход перебрался в соседнюю церковь, а в малой обосновались полицейские, пожарные, водопроводчик, гробовщик, таверна. В 1921 году трое компаньонов решили устроить здесь кафе. Архитектор нарисовал фасад в духе короля Мануэла, совет по искусству его отверг, церковь объявили памятником, стройку остановили. Газеты спорили месяцами. В мае 1923 года кафе всё-таки открылось, с фасадом попроще, но со старыми сводами. Его облюбовали городские футбольные болельщики. Кафе здесь и сегодня."
+  },
+  "looks": [
+    {
+      "from": 1530,
+      "sure": "document",
+      "src": [
+        "sipa",
+        "alemao"
+      ],
+      "text": "Oblong nave of two vaulted bays, square chancel. The nave ribs cross and curve into four-leaf figures; the chancel vault is a star whose bosses are joined by a ring of stone. Two low side chapels on each side with round Renaissance arches. By the plan (1:200) the nave is roughly 8 by 13 m, the chancel 4 by 4.5 m, if the sheet is A4 (our reading). The floor of today is about 1.5 m higher than that of the monastery church."
+    },
+    {
+      "from": 1550,
+      "to": 1700,
+      "sure": "document",
+      "src": [
+        "alarcao"
+      ],
+      "text": "The first front is known by words only, from a manuscript that Alarcão prints (p. 110): the main door, and over it three narrow windows. No picture of it is known."
+    },
+    {
+      "from": 1700,
+      "to": 1865,
+      "sure": "document",
+      "src": [
+        "poss",
+        "lobo"
+      ],
+      "text": "To the right of the monastery church, about half its height. Before 1861: a flat white front with stone quoins and a low tiled roof; a carved baroque door with a curved pediment, standing on it a window in a scrolled frame that ends in a cross, a small square window under the eaves, and a small door with a grille on each side (lithograph of about 1850; photograph of 1861)."
+    },
+    {
+      "from": 1865,
+      "to": 1921,
+      "sure": "document",
+      "src": [
+        "laurent",
+        "levy"
+      ],
+      "text": "A plain white wall under a tiled roof: two or three plain doors to the street, a row of sash windows with small panes over them, one more window high up; about 1870 the painted sign [ARMAZ]EM DE FERROS (its first letters are hidden in the picture) over the doors."
+    },
+    {
+      "from": 1923,
+      "sure": "scholar",
+      "src": [
+        "alemao"
+      ],
+      "text": "Front of cement imitating stone: one very wide low arch with three doors in it, and over them three half-round panes of coloured glass; dragons and birds holding two big wrought-iron lamps; two round panels with the letters C and S and a cross; on the upper floor three windows, the middle one double. Inside, walnut panelling, hexagonal marble tables, leather chairs. White upper wall, grey arch, the words CAFÉ RESTAURANTE over it (photograph of 1967)."
+    }
+  ],
+  "pictures": [
+    "coimbra/c1840-1870-santa-cruz-church-lithograph-coimbra-3.png",
+    "books/1861-possidonio-santa-cruz-front-books-49.jpg",
+    "coimbra/1869-laurent-santa-cruz-front-coimbra-146.jpg",
+    "commons/c1868-1890-santa-cruz-front-leon-levy-stereo-commons-58.jpg",
+    "commons/1967-santa-cruz-front-villafruela-commons-47.jpg",
+    "gaps1/c1930-1970-sao-joao-das-donas-plan-gaps1-137.jpg"
+  ],
+  "open": [
+    "When it was built is disputed. Lobo puts the start in 1528-1531. Alarcão (pp. 108-110) finds nothing that speaks of it before 1540, and it stood in 1554. The model shows it from 1550.",
+    "The day of the opening: 7 May 1923 in the study of the café quoted by the blog, 8 May in the café's own story. The heritage sheets give 1919, which seems to be the year of the lease.",
+    "The name: the heritage sheets call it São João das Donas and make it the rebuilt chapel of the canonesses. Lobo and the study of the café place that church to the north, under the town hall. We keep the id of the list and the correct name.",
+    "Who owned the house between 1834 and 1919 room by room, and by what act the town got it.",
+    "When the baroque front was made is not known. Lobo puts its loss after the building of the town hall (1876-1879); the photographs show that it was gone by 1869, seven years before that work began.",
+    "The visitportugal.com page of the café put a bot check before us and was not read.",
+    "The number and day of the decree that made it a monument: no. 7 733, printed on 11 October 1921 (heritage service), against no. 7 783 of 2 October (blog, after Alemão).",
+    "Old tiles were found under the floor in the works of 1921-1923. The council advised to put them on the walls and it was not done; where they went is not known."
+  ],
+  "sources": [
+    {
+      "id": "alarcao",
+      "author": "Jorge de Alarcão",
+      "title": "Coimbra: o ressurgimento da cidade em 1537 (Imprensa da Universidade de Coimbra)",
+      "year": 2022,
+      "page": "pp. 105-110",
+      "url": "http://books.uc.pt/download/book/1257/978-989-26-2265-1",
+      "read": "pages",
+      "file": "library/found/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf"
+    },
+    {
+      "id": "lobo",
+      "author": "Rui Lobo",
+      "title": "O Mosteiro de Santa Cruz de Coimbra: uma história arquitetónica",
+      "year": 2022,
+      "page": "pp. 15-22",
+      "url": "https://santacruz.ces.uc.pt/wp-content/uploads/2024/06/Rui-Lobo-O-Mosteiro-de-Santa-Cruz-de-Coimbra-uma-historia-arquitetonica.pdf",
+      "read": "whole",
+      "file": "library/lobo-2022/lobo-2022-mosteiro-de-santa-cruz-de-coimbra-uma-historia-arquitetonica.pdf"
+    },
+    {
+      "id": "sipa",
+      "author": "SIPA, Direção-Geral do Património Cultural",
+      "title": "Heritage sheet IPA.00002394, Igreja de São João das Donas / Café Santa Cruz",
+      "url": "https://web.archive.org/web/20241127220508id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2394",
+      "read": "whole",
+      "file": "library/web/web-archive-org-web-20241127220508id-http-www-monumentos-gov-pt-site-a-c348bf/original.html"
+    },
+    {
+      "id": "alemao",
+      "author": "G. C. Alemão",
+      "title": "Uma polémica acesa: o nascimento do Café de Santa Cruz, unpublished student paper, with the newspapers of 1921-1924 it cites (as quoted by the blog A'Cerca de Coimbra)",
+      "year": 2004,
+      "page": "three posts, nos. 128521, 129037, 129418",
+      "url": "https://arquivo.pt/noFrame/replay/20260614170908/https://acercadecoimbra.blogs.sapo.pt/coimbra-cafe-santa-cruz-um-cafe-com-129037",
+      "read": "quoted",
+      "file": "library/found/pics-alta/ac/coimbra-cafe-santa-cruz-um-cafe-com-129037.html"
+    },
+    {
+      "id": "decreto",
+      "author": "Património Cultural",
+      "title": "Heritage sheet Igreja de São João das Donas (Decreto 7 733 of 11 October 1921)",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=69812",
+      "read": "whole",
+      "file": "library/web/imovel-patrimoniocultural-gov-pt-detalhes-php-code-69812-cb06db/original.html"
+    },
+    {
+      "id": "rota",
+      "author": "Historic Cafés Route",
+      "title": "Café Santa Cruz (est. 1923)",
+      "url": "https://historiccafesroute.com/cafe-santa-cruz",
+      "read": "whole",
+      "file": "library/web/historiccafesroute-com-cafe-santa-cruz-42c6a4/original.html"
+    },
+    {
+      "id": "comercio",
+      "author": "Direção-Geral das Atividades Económicas",
+      "title": "Comércio com História: Café Santa Cruz",
+      "url": "https://www.comerciocomhistoria.gov.pt/en/?p=703087",
+      "read": "whole",
+      "file": "library/web/comerciocomhistoria-gov-pt-en-p-703087-d42197/original.html"
+    },
+    {
+      "id": "sipamis",
+      "author": "SIPA, Direção-Geral do Património Cultural",
+      "title": "Heritage sheet IPA.00001626, Igreja de Santiago (note 3, on the church of the Misericórdia)",
+      "page": "note 3",
+      "url": "http://web.archive.org/web/20251007213932id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=1626",
+      "read": "pages",
+      "file": "library/web/web-archive-org-web-20251007213932id-http-www-monumentos-gov-pt-site-a-0b3578/original.html"
+    },
+    {
+      "id": "poss",
+      "author": "Joaquim Possidónio Narciso da Silva",
+      "title": "Revista pittoresca e descriptiva de Portugal com vistas photographicas: the front of Santa Cruz",
+      "year": 1861,
+      "url": "https://archive.org/details/ea-6-r_0000_capa-capa_t24-C-R0150/page/leaf38",
+      "read": "pages",
+      "file": "images/books/1861-possidonio-santa-cruz-front-books-49.jpg"
+    },
+    {
+      "id": "laurent",
+      "author": "J. Laurent",
+      "title": "Fachada de Santa Cruz em Coimbra (photograph, 1869 by the page that shows it)",
+      "year": 1869,
+      "url": "https://monumentosdesaparecidos.blogspot.com/2010/04/torre-sineira-do-mosteiro-de-santa-cruz.html",
+      "read": "pages",
+      "file": "images/coimbra/1869-laurent-santa-cruz-front-coimbra-146.jpg"
+    },
+    {
+      "id": "levy",
+      "author": "Léon & Lévy, Paris",
+      "title": "Eglise Santa-Cruz, Coimbre (stereo card, Rijksmuseum RP-F-F12708)",
+      "url": "https://commons.wikimedia.org/wiki/File:De_fa%C3%A7ade_van_de_Igreja_de_Santa_Cruz,_Coimbra_Eglise_Santa-Cruz,_Coimbre_(titel_op_object)_Vues_du_Portugal_(serietitel_op_object),_RP-F-F12708.jpg",
+      "read": "pages",
+      "file": "images/commons/c1868-1890-santa-cruz-front-leon-levy-stereo-commons-58.jpg"
+    }
+  ]
+}

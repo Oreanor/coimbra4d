@@ -1,0 +1,14 @@
+# Streets that data/streets.json gives the guessed year 1955 and that have at least three houses built before 1950 within 16 m (grades A and B only: old plans, air photographs, documents):
+# id, how many such houses, the likely year by which a quarter of them stood
+escadas-de-montarroio 11 1836
+beco-dos-esteireiros 6 1825
+bairro-de-sao-jose 5 1922
+escadas-do-liceu 4 1899
+rua-joao-de-deus 4 1860
+largo-doutor-jose-rodrigues 3 1704
+rua-joao-porto 3 1937
+
+# Settled 26 December 2026 (data/streets.json has the sources):
+# escadas-de-montarroio: built in 1986, so later, not earlier. beco-dos-esteireiros: on the plan of 1873; from 1400 as its neighbours, a guess. escadas-do-liceu: a walled way on the plan of 1873.
+# rua-joao-de-deus, rua-eca-de-queiroz and -2, rua-doze-de-outubro (new, now Trindade Coelho): on the plans of 1929 and 1934. rua-joao-porto: not yet there in 1934, stays.
+# largo-doutor-jose-rodrigues: the houses are those of rua-de-sao-joao-velha, which runs there till 1945. bairro-de-sao-jose: rua-de-sao-jose runs there 1910-1955; no plan held shows the side street: open.

@@ -1,0 +1,237 @@
+{
+ "id": "casa-do-capc",
+ "kind": "villa",
+ "name": {
+  "en": "House of the Circle of Plastic Arts (CAPC)",
+  "pt": "Casa do Círculo de Artes Plásticas (CAPC)",
+  "ru": "Дом Кружка пластических искусств (CAPC)"
+ },
+ "also": [
+  "Edifício-sede do Círculo de Artes Plásticas de Coimbra",
+  "Rua Castro Matoso, 18"
+ ],
+ "at": [
+  -8.421172,
+  40.207994
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1935,
+ "short": {
+  "en": "A narrow white house in a row, built in the 1930s to be let to a family. Students who wanted to paint rented it in 1960. What they did inside has made it a protected monument, though its walls are quite plain.",
+  "pt": "Uma casa branca e estreita, numa correnteza, feita nos anos 30 para arrendar a uma família. Em 1960 alugaram-na estudantes que queriam pintar. O que lá dentro fizeram tornou-a monumento protegido, embora as paredes sejam simples.",
+  "ru": "Узкий белый дом в ряду других, построенный в 1930-х, чтобы сдавать его семье. В 1960 году его сняли студенты, которым хотелось рисовать. То, что они делали внутри, сделало дом памятником, хотя стены у него самые простые."
+ },
+ "life": [
+  {
+   "year": 1935,
+   "about": true,
+   "what": "built",
+   "patron": "Família Quadros",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "A row of like houses of one height was put up in the 1930s in Rua Castro Matoso, to be let. The street had been laid out from 1889 on the old farm of the Santa Cruz monks.",
+    "pt": "Nos anos 30 levantou-se na Rua Castro Matoso uma correnteza de casas parecidas e da mesma altura, para arrendar. A rua fora aberta a partir de 1889 na antiga quinta dos frades de Santa Cruz.",
+    "ru": "В 1930-х на улице Каштру Матозу поставили ряд похожих домов одной высоты, чтобы сдавать. Саму улицу прокладывали с 1889 года на бывшей ферме монахов Санта-Круш."
+   }
+  },
+  {
+   "year": 1958,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "After an exhibition at the students' May feast some of them founded a circle to learn drawing and painting. The town had no school of fine arts. They began on one floor in Rua de Montarroio, then had two rooms in the Machado de Castro museum.",
+    "pt": "Depois de uma exposição na Queima das Fitas, em maio, alguns estudantes fundaram um círculo para aprender desenho e pintura. A cidade não tinha escola de belas-artes. Começaram num andar da Rua de Montarroio e passaram a duas salas do Museu Machado de Castro.",
+    "ru": "После выставки на майском студенческом празднике несколько студентов основали кружок, чтобы учиться рисунку и живописи. Художественной школы в городе не было. Начали на одном этаже на улице Монтаррою, потом получили две комнаты в музее Машаду де Каштру."
+   }
+  },
+  {
+   "year": 1960,
+   "what": "changed",
+   "patron": "António Ferrer Correia",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "The circle rented this house. António Ferrer Correia, a professor of law who dealt with art at the Gulbenkian Foundation, thought it right for its place and its rooms. The Foundation helped with the rent, the teachers and the paint.",
+    "pt": "O círculo alugou esta casa. António Ferrer Correia, professor de Direito ligado à Fundação Gulbenkian, achou-a certa pelo sítio e pelas salas. A Fundação ajudou a pagar a renda, os professores e as tintas.",
+    "ru": "Кружок снял этот дом. Антониу Феррер Коррейя, профессор права, ведавший искусством в Фонде Гульбенкяна, счёл его подходящим и по месту, и по комнатам. Фонд помогал платить за аренду, учителей и краски."
+   }
+  },
+  {
+   "year": 1967,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "A room for exhibitions was opened in the house and called the Black Room. In the same year the circle showed work of Picasso.",
+    "pt": "Abriu-se na casa uma sala de exposições, a Sala Negra. No mesmo ano, o círculo mostrou obra de Picasso.",
+    "ru": "В доме открыли выставочную комнату, её назвали Чёрным залом. В том же году кружок показал работы Пикассо."
+   }
+  },
+  {
+   "year": 1973,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "Painting was no longer enough. The group made whole rooms and actions instead: a forest, and a piece that laughed at student life, A Nossa Coimbra Deles. In 1974 and 1976 they took art out into the street.",
+    "pt": "A pintura já não bastava. O grupo passou a fazer instalações e ações: uma floresta, e uma peça que se ria da vida académica, A Nossa Coimbra Deles. Em 1974 e 1976 levou a arte para a rua.",
+    "ru": "Одной живописи стало мало. Группа перешла к инсталляциям и акциям: был лес и была работа, которая смеялась над студенческой жизнью, «Наша их Коимбра». В 1974 и 1976 годах искусство вынесли на улицу."
+   }
+  },
+  {
+   "year": 2015,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "text": {
+    "en": "The circle, the town and the University founded Anozero, the Coimbra biennial of contemporary art. In 2028 the town is to be host of the European exhibition Manifesta, together with it.",
+    "pt": "O círculo, a Câmara e a Universidade criaram o Anozero, a bienal de arte contemporânea de Coimbra. Em 2028 a cidade deverá receber, em conjunto com ela, a exposição europeia Manifesta.",
+    "ru": "Кружок, город и университет основали «Анозеро», биеннале современного искусства в Коимбре. В 2028 году город вместе с ней должен принять европейскую выставку «Манифеста»."
+   }
+  },
+  {
+   "year": 2016,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "policarpo",
+    "sipa"
+   ],
+   "text": {
+    "en": "On 20 September the state named the house a monument of public interest. The officer who prepared the case says openly that it was not for the walls but for what had happened between them.",
+    "pt": "A 20 de setembro, o Estado classificou a casa como monumento de interesse público. A técnica que preparou o processo diz abertamente que não foi pelas paredes, mas pelo que se passou entre elas.",
+    "ru": "20 сентября государство объявило дом памятником общественного значения. Сотрудница, готовившая дело, прямо пишет: не за стены, а за то, что происходило между ними."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1935,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "who": {
+    "en": "The Quadros family",
+    "pt": "Família Quadros",
+    "ru": "Семья Куадруш"
+   },
+   "how": {
+    "en": "Owned the row; one of them also gave the land for Rua Augusta, named after his mother",
+    "pt": "Dona da correnteza; um deles deu também o terreno da Rua Augusta, com o nome da mãe",
+    "ru": "Владела всем рядом; один из них отдал и землю под улицу Аугушта, названную именем его матери"
+   }
+  },
+  {
+   "from": 1960,
+   "sure": "scholar",
+   "src": [
+    "policarpo"
+   ],
+   "who": {
+    "en": "The Circle of Plastic Arts, as tenant",
+    "pt": "Círculo de Artes Plásticas, como inquilino",
+    "ru": "Кружок пластических искусств, арендатор"
+   },
+   "how": {
+    "en": "Rents the house since 1960",
+    "pt": "Arrenda a casa desde 1960",
+    "ru": "Снимает дом с 1960 года"
+   }
+  }
+ ],
+ "best": {
+  "from": 1960,
+  "to": 1980,
+  "sure": "scholar",
+  "src": [
+   "policarpo"
+  ],
+  "text": {
+   "en": "Everything was under one roof: studios, lessons, a darkroom for photographs, exhibitions. In the years of the dictatorship it was one of the few places in town where one could speak and try things. Ângelo de Sousa, Alberto Carneiro, Túlia Saldanha worked here, and guests such as Robert Filliou and Wolf Vostell.",
+   "pt": "Estava tudo debaixo do mesmo teto: ateliers, aulas, laboratório de fotografia, exposições. Nos anos da ditadura foi um dos lugares da cidade onde se podia falar e experimentar. Trabalharam aqui Ângelo de Sousa, Alberto Carneiro, Túlia Saldanha, e convidados como Robert Filliou e Wolf Vostell.",
+   "ru": "Всё было под одной крышей: мастерские, уроки, фотолаборатория, выставки. В годы диктатуры это было одно из мест в городе, где можно было говорить и пробовать новое. Здесь работали Анжелу де Соуза, Алберту Карнейру, Тулия Салданья и гости вроде Робера Филью и Вольфа Фостеля."
+  }
+ },
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "policarpo",
+   "foto"
+  ],
+  "text": {
+   "en": "The circle is still here and calls the house Círculo Sede; it has a second room for shows in the Sereia garden. Exhibitions are open to visitors; the attic holds the library. The wooden windows and the roof need repair, says the state's officer.",
+   "pt": "O círculo continua aqui e chama à casa Círculo Sede; tem outro espaço no Jardim da Sereia. As exposições estão abertas ao público; no sótão está a biblioteca. As janelas de madeira e o telhado pedem obras, diz a técnica do Estado.",
+   "ru": "Кружок по-прежнему здесь и зовёт дом «Сиркулу Седе»; второй зал у него в саду Серейя. Выставки открыты для посетителей, на чердаке библиотека. Деревянные окна и крыша просят ремонта, пишет сотрудница ведомства."
+  }
+ },
+ "told": {
+  "en": "Most monuments are kept for their stones. This one is kept for its noise. It is a plain white town house, one of a row built in the 1930s for families who paid rent. In 1958 some students of Coimbra wanted to learn to paint, and there was no school for it. They founded a circle. For two years they moved from room to room, and in 1960 they rented number 18. A foundation helped with the money. Inside people drew, printed photographs, argued. The country was under a dictatorship, and here one could still try things. A black room was made for exhibitions. One of the works was a whole forest. Later they carried their art out to the square and set up a labyrinth there. Many well-known artists of Portugal began here or taught here. In 2016 the state put the house under its protection, and wrote down why: for what was done in it. The circle is still the tenant, and its shows are open to all.",
+  "pt": "A maior parte dos monumentos guarda-se pelas pedras. Este guarda-se pelo barulho. É uma casa branca e simples, uma de uma correnteza feita nos anos 30 para famílias que pagavam renda. Em 1958, alguns estudantes de Coimbra queriam aprender a pintar, e não havia escola para isso. Fundaram um círculo. Andaram dois anos de sala em sala e em 1960 alugaram o número 18. Uma fundação ajudou com o dinheiro. Lá dentro desenhava-se, revelavam-se fotografias, discutia-se. O país vivia em ditadura, e aqui ainda se podia experimentar. Fez-se uma sala negra para exposições. Uma das obras foi uma floresta inteira. Mais tarde levaram a arte para a praça e montaram lá um labirinto. Muitos artistas conhecidos de Portugal começaram ou ensinaram aqui. Em 2016 o Estado pôs a casa sob a sua proteção e escreveu porquê: pelo que nela se fez. O círculo continua inquilino, e as exposições estão abertas a todos.",
+  "ru": "Большинство памятников хранят ради камней. Этот хранят ради шума. Это простой белый дом, один из ряда, построенного в 1930-х для семей, плативших за жильё. В 1958 году несколько студентов Коимбры захотели научиться рисовать, а школы для этого не было. Они основали кружок. Два года кочевали из комнаты в комнату и в 1960-м сняли дом номер 18. Деньгами помог фонд. Здесь рисовали, печатали фотографии, спорили. В стране была диктатура, а тут ещё можно было пробовать новое. Для выставок сделали чёрный зал. Одной из работ был целый лес. Позже искусство вынесли на площадь и поставили там лабиринт. Многие известные художники Португалии здесь начинали или преподавали. В 2016 году государство взяло дом под защиту и записало почему: за то, что в нём делали. Кружок и теперь снимает этот дом, а его выставки открыты для всех."
+ },
+ "looks": [
+  {
+   "from": 1935,
+   "sure": "document",
+   "src": [
+    "policarpo",
+    "foto"
+   ],
+   "text": "Narrow terraced house, joined to its neighbours on both sides under one cornice: cellar, ground floor, first floor and attic. White plaster, stained, over a base of pale stone with two small barred cellar openings. Ground floor: a grey-white panelled double door with a fanlight, to the left; beside it a pair of joined windows in one limestone frame. First floor: over the paired windows a paired French window with a balcony of curled wrought iron on stone brackets; tall single windows with small iron rails on the sides. Under the cornice a frieze of blue-and-white tiles; red-tiled two-slope roof with one or two tall white gabled dormers. Old wooden window frames, painted white. Street trees and trolley wires in front (photograph of recent years)."
+  }
+ ],
+ "open": [
+  "Who owns the house now: the state's sheet says only that it belongs to a private body.",
+  "Who designed the row and the exact year; the 1930s come from the circle's own paper to the state.",
+  "The article counts windows and doors from another side than the photograph shows them: which of the two like doors of the row is number 18 should be checked on the spot.",
+  "Hilda Moreira de Frias, 50 anos do CAPC (2010), the fullest story of the circle, was not found on the net."
+ ],
+ "sources": [
+  {
+   "id": "policarpo",
+   "author": "Isabel Ponce de Leão Policarpo (CCDR Centro)",
+   "title": "A classificação do edifício-sede do Círculo de Artes Plásticas de Coimbra (CAPC)",
+   "url": "https://www.ccdrc.pt/wp-content/uploads/2026/09/01.Circulo-de-Artes-Plasticas-de-Coimbra.pdf",
+   "read": "pages",
+   "file": "library/web/ccdrc-pt-wp-content-uploads-2026-09-01-circulo-de-artes-plasticas-de-c-d1a6c6/policarpo-2026-classificacao-do-edificio-sede-do-circulo-de-artes-plasticas-web-d1a6c6.pdf",
+   "year": 2026,
+   "page": "pp. 1-7"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00035190, archived copy",
+   "url": "https://web.archive.org/web/20250126214639id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=35190",
+   "read": "whole",
+   "file": "library/web/web-archive-org-web-2024id-http-www-monumentos-gov-pt-site-app-pagesus-445259/original.html",
+   "year": 2014
+  },
+  {
+   "id": "foto",
+   "author": "Wikimedia Commons",
+   "title": "Edifício-sede do Círculo de Artes Plásticas de Coimbra (CAPC), photograph 01",
+   "url": "https://commons.wikimedia.org/wiki/File:Edifício-sede_do_Círculo_de_Artes_Plásticas_de_Coimbra_(CAPC)_-_Foto_01.jpg",
+   "read": "whole",
+   "file": "library/web/commons-wikimedia-org-wiki-file-edif-cio-sede-do-c-rculo-de-artes-pl-s-cd4e63/file-edificio-sede-do-circulo-de-artes-plasticas-de-cd4e63-img-03.jpg"
+  }
+ ]
+}

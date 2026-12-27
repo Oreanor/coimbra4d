@@ -1,0 +1,7 @@
+# Plates photographed by the owner, 25.12.2026
+Files 231248 to 232224: plates of J. Pinto Loureiro, Toponimia de Coimbra (their own copy). Files 232553, 232616, 232645, 232709: another album, of numbered postcards (title not known yet; nos. 532, 542, 520 and the tower with the Manga garden). For measuring; ask the owner before showing any in the app.
+
+In the order of the file names: 1 plan of 1873-74, a piece; 2 Estrela chapel, Rua Fernandes Tomas; 3 Loios, north and west; 4 Santiago about 1900; 5 Rua Borges Carneiro, two views; 6 tower of Almedina, after 1930 (sign of the Diario de Coimbra); 7 engraving after Hoefnagel, about 1700; 8 Parque de Santa Cruz, a drawing; 9 Praca 8 de Maio with mule trams; 10 Largo da Feira; 11 Prospecto da Praca de Sansao; 12 Jogo da bola; 13 tower of Santa Cruz; 14 gate of the park; 15 Praca do Comercio, 1950s; 16 a street with arcaded shops, not named; 17 Arcos do Jardim; 18 tower and Manga garden; 19 Seminary (542); 20 bishops' court, 18.1.1907 (532); 21 Santiago (520).
+
+USED: 6 -> walls.ts, the top of the tower before 1950. 5, 9, 15, 16 -> houses.ts, panels under upper windows (`aproned`; which houses is a guess). 19 -> seminary.ts. 8, 12, 14 -> sereia.ts.
+STILL TO USE: 20: the outside stair with its canopied landing and the fountain in the bishops' court are not in the app. 11: Praca de Sansao before 1858, for 1777. 16: dark painted ground floors with light stone arches. 2: door and windows of the Estrela chapel.

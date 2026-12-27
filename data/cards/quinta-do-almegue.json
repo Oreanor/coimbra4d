@@ -1,0 +1,531 @@
+{
+ "id": "quinta-do-almegue",
+ "kind": "quinta",
+ "name": {
+  "en": "The farms of Almegue",
+  "pt": "Quintas do Almegue",
+  "ru": "Усадьбы Алмегё"
+ },
+ "also": [
+  "Casa do Almegue das Armas",
+  "Casa de José Bonifácio",
+  "Casarão do Almegue",
+  "Quinta de Santo António do Almegue",
+  "Quinta do Nogueira"
+ ],
+ "at": [
+  -8.4423,
+  40.2142
+ ],
+ "atSure": "about",
+ "stands": "part",
+ "from": 1778,
+ "short": {
+  "en": "A handful of farms on the slope across the river from the Choupal, with chapels, walls and orange groves. A plaque says that José Bonifácio, who led Brazil to independence, lived in one of them. Two are in ruins; a shopping centre stands behind.",
+  "pt": "Um punhado de quintas na encosta em frente ao Choupal, com capelas, muros e laranjais. Uma placa diz que numa delas viveu José Bonifácio, o homem da independência do Brasil. Duas estão em ruínas; atrás há um centro comercial.",
+  "ru": "Несколько усадеб на склоне напротив рощи Шоупал, с часовнями, оградами и апельсиновыми садами. Табличка говорит, что в одной жил Жозе Бонифасиу, отец независимости Бразилии. Две лежат в руинах, позади торговый центр."
+ },
+ "life": [
+  {
+   "year": 1510,
+   "to": 1530,
+   "what": "event",
+   "patron": "Hospital Real de Coimbra",
+   "text": {
+    "en": "The Royal Hospital of Coimbra let out land and olive groves at the Almegue on long leases. Its books enter rents from here from 1557 to 1743.",
+    "pt": "O Hospital Real de Coimbra dava de aforamento terras e olivais no Almegue. Os seus livros registam foros daqui de 1557 a 1743.",
+    "ru": "Королевская больница Коимбры сдавала у Алмегё землю и оливковые рощи в долгую аренду. По её книгам, плату отсюда брали с 1557 по 1743 год."
+   },
+   "sure": "scholar",
+   "src": [
+    "bandeira"
+   ]
+  },
+  {
+   "year": 1778,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "mota"
+   ],
+   "text": {
+    "en": "The parish list of this year finds a citizen of Coimbra, Bernardo António de Andrade, living at his farm at the Almegue with two maids and three men.",
+    "pt": "O rol da paróquia deste ano dá um cidadão de Coimbra, Bernardo António de Andrade, a morar na sua quinta ao Almegue com duas criadas e três criados.",
+    "ru": "В приходском списке этого года горожанин Бернарду Антониу де Андраде живёт в своей усадьбе у Алмегё с двумя служанками и тремя слугами."
+   }
+  },
+  {
+   "year": 1791,
+   "what": "changed",
+   "master": "Estêvão Cabral",
+   "sure": "document",
+   "src": [
+    "instituto"
+   ],
+   "text": {
+    "en": "The river had begun to cut itself a new way beside the Almegue. A decree of 23 March ordered that it be helped: the great new channel of the Mondego was dug from here down to the sea by the hydraulic engineer Estêvão Cabral.",
+    "pt": "O rio começara a abrir caminho novo junto ao Almegue. Um decreto de 23 de março mandou ajudá-lo: o grande canal novo do Mondego seguiu por aqui até ao mar, obra do hidráulico Estêvão Cabral.",
+    "ru": "Река сама начала пробивать новое русло у Алмегё. Указ от 23 марта велел ей помочь: отсюда к морю повели большой новый канал Мондегу. Работами ведал гидравлик Эштеван Кабрал."
+   }
+  },
+  {
+   "year": 1801,
+   "until": 1819,
+   "about": true,
+   "what": "event",
+   "sure": "legend",
+   "src": [
+    "placa",
+    "santos",
+    "wikipedia"
+   ],
+   "text": {
+    "en": "José Bonifácio de Andrada e Silva came from Brazil to study at Coimbra in 1783 and taught metallurgy here from 1801; in 1808 he was an officer of the students' battalion. The plaque and his descendants say that he lived in a house of the Almegue. He sailed home in 1819 and led his country to independence.",
+    "pt": "José Bonifácio de Andrada e Silva veio do Brasil estudar para Coimbra em 1783 e ensinou aqui metalurgia a partir de 1801; em 1808 foi oficial do batalhão académico. A placa e os descendentes dizem que morou numa casa do Almegue. Voltou em 1819 e guiou o seu país à independência.",
+    "ru": "Жозе Бонифасиу де Андрада-и-Силва приехал из Бразилии учиться в 1783 году, а с 1801 года преподавал в Коимбре металлургию; в 1808 году был офицером студенческого батальона. Табличка и потомки говорят, что он жил в доме на Алмегё. В 1819 году он уплыл домой и привёл свою страну к независимости."
+   }
+  },
+  {
+   "year": 1831,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "bellezas"
+   ],
+   "text": {
+    "en": "Students walked out here on summer afternoons, as they did to the Quinta das Lágrimas and the hill of Esperança. In the evening they sat on the walls of the bridge and watched the town.",
+    "pt": "Os estudantes vinham passear para aqui nas tardes de verão, como para a Quinta das Lágrimas e o monte da Esperança. À noitinha sentavam-se nos muros da ponte a olhar a cidade.",
+    "ru": "Летними днями студенты гуляли сюда, как и в Кинта-даш-Лагримаш и на холм Эшперанса. Вечером они садились на ограду моста и смотрели на город."
+   }
+  },
+  {
+   "year": 1846,
+   "what": "event",
+   "text": {
+    "en": "On 13 May some students left the town and met townsmen at a farm of the Almegue. From here they went to raise the country against the government: first Montemor-o-Velho, then Figueira, where they took the fort.",
+    "pt": "A 13 de maio saíram da cidade alguns estudantes e juntaram-se com gente de Coimbra numa quinta do Almegue. Daqui foram levantar o país contra o governo: primeiro Montemor-o-Velho, depois a Figueira, onde tomaram o forte.",
+    "ru": "13 мая несколько студентов вышли из города и встретились с горожанами в одной из усадеб Алмегё. Отсюда они пошли поднимать страну против правительства: сначала в Монтемор-у-Велью, потом в Фигейру, где взяли форт."
+   },
+   "sure": "scholar",
+   "src": [
+    "carvalho1868"
+   ]
+  },
+  {
+   "year": 1907,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "resistencia"
+   ],
+   "text": {
+    "en": "In December the town let out its ferries for a year. The Almegue boat brought 300,000 réis, nearly four times as much as the one at Carvalhosas: many people crossed here.",
+    "pt": "Em dezembro arrendaram-se as barcas de passagem. A do Almegue rendeu 300 000 réis, quase quatro vezes mais do que a das Carvalhosas: passava aqui muita gente.",
+    "ru": "В декабре сдали в аренду паромы. Лодка у Алмегё принесла 300 000 рейсов, почти вчетверо больше, чем в Карвальозаше: здесь переправлялось много народу."
+   }
+  },
+  {
+   "year": 1958,
+   "about": true,
+   "what": "sold",
+   "sure": "press",
+   "src": [
+    "geneall"
+   ],
+   "text": {
+    "en": "The neighbour, the Quinta de Santo António, was bought by the lay sisters called Servas do Apostolado. They ran a school there for young women who would teach housekeeping in the villages.",
+    "pt": "A vizinha Quinta de Santo António foi comprada pelo instituto das Servas do Apostolado, que lá teve uma escola de educadoras familiares rurais.",
+    "ru": "Соседнюю усадьбу Санту-Антониу купила женская община «Служительницы апостольства». Там открыли школу, где девушек готовили учить домоводству в деревнях."
+   }
+  },
+  {
+   "year": 1960,
+   "about": true,
+   "what": "event",
+   "sure": "press",
+   "src": [
+    "pontes",
+    "historias",
+    "geneall"
+   ],
+   "text": {
+    "en": "In summer a wooden footbridge led across the sand from the Choupal side; the toll was two tostões, and in winter it was taken down. People came to the farm for milk. There was a grocer's shop at the road and a chapel beneath the house.",
+    "pt": "No verão, uma ponte de madeira vinha do lado da cidade por cima do areal; pagavam-se dois tostões, e no inverno desmontava-se. Vinha-se à quinta buscar leite. Havia uma mercearia junto à estrada e uma capela por baixo da casa.",
+    "ru": "Летом с городского берега над песком шёл деревянный мостик; за проход брали два тоштана, зимой его разбирали. В усадьбу ходили за молоком. У дороги была лавка, а под домом часовня."
+   }
+  },
+  {
+   "year": 1981,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "acude",
+    "pontes",
+    "historias"
+   ],
+   "text": {
+    "en": "The dam bridge was finished. The famous pool of the river below the farm was filled with earth, and a fast road later cut the farm off from the water.",
+    "pt": "Ficou pronto o açude-ponte. O célebre poço do rio, por baixo da quinta, foi aterrado, e depois uma via rápida separou a quinta da água.",
+    "ru": "Достроили мост-плотину. Знаменитый омут под усадьбой засыпали, а потом скоростная дорога отрезала её от воды."
+   }
+  },
+  {
+   "year": 2006,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "placa",
+    "santos"
+   ],
+   "text": {
+    "en": "On 28 April a plaque to José Bonifácio was put on the house beside the gate. The new avenue behind the hill got his name.",
+    "pt": "A 28 de abril pôs-se na casa, junto ao portão, uma placa a José Bonifácio. A avenida nova, por trás, recebeu o seu nome.",
+    "ru": "28 апреля на доме у ворот повесили доску в честь Жозе Бонифасиу. Новый проспект за холмом назвали его именем."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "closed",
+   "sure": "press",
+   "src": [
+    "pontes",
+    "geneall"
+   ],
+   "text": {
+    "en": "A cyclist who came to look for the farm of his youth found ruined buildings and a hill of earth for a new road. The old owner had died a few days before. By 2012, wrote a woman who grew up there, brambles and wild boar had it.",
+    "pt": "Um ciclista que veio procurar a quinta da sua juventude achou edifícios em ruínas e um monte de terra para uma estrada nova. O dono, muito velho, morrera dias antes. Em 2012, escreveu uma mulher que lá cresceu, já era das silvas e dos javalis.",
+    "ru": "Велосипедист, приехавший искать усадьбу своей юности, нашёл развалины и гору земли для новой дороги. Старый хозяин умер за несколько дней до того. К 2012 году, писала женщина, которая тут выросла, здесь хозяйничали ежевика и кабаны."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1510,
+   "to": 1743,
+   "about": true,
+   "who": {
+    "en": "The Royal Hospital of Coimbra (some land and olive groves; the ground landlord)",
+    "pt": "Hospital Real de Coimbra (algumas terras e olivais; senhorio direto)",
+    "ru": "Королевская больница Коимбры (часть земли и оливковых рощ, верховный владелец)"
+   },
+   "how": {
+    "en": "Its leases and rent books are in the University Archive. Which of the later farms stood on this land is not known",
+    "pt": "Os prazos e livros de foros estão no Arquivo da Universidade. Não se sabe quais das quintas ficavam nestas terras",
+    "ru": "Договоры и книги аренды хранятся в архиве университета. Какие из усадеб стояли на этой земле, неизвестно"
+   },
+   "sure": "scholar",
+   "src": [
+    "bandeira"
+   ]
+  },
+  {
+   "from": 1699,
+   "about": true,
+   "who": {
+    "en": "António Luís de Melo (the Quinta do Almegue)",
+    "pt": "António Luís de Melo (a Quinta do Almegue)",
+    "ru": "Антониу Луиш де Мелу (Кинта-ду-Алмегё)"
+   },
+   "how": {
+    "en": "Known from the burial of his servant on 2 October 1699, as a reader of the parish book gives it",
+    "pt": "Conhecido pelo enterro de um criado seu, a 2 de outubro de 1699, segundo um leitor do livro da paróquia",
+    "ru": "Известен по похоронам его слуги 2 октября 1699 года: так передаёт читатель приходской книги"
+   },
+   "sure": "press",
+   "src": [
+    "geneall"
+   ]
+  },
+  {
+   "from": 1778,
+   "who": {
+    "en": "Bernardo António de Andrade, citizen of Coimbra (one of the farms; which one is not known)",
+    "pt": "Bernardo António de Andrade, cidadão de Coimbra (uma das quintas; não se sabe qual)",
+    "ru": "Бернарду Антониу де Андраде, горожанин Коимбры (одна из усадеб, какая, неизвестно)"
+   },
+   "sure": "document",
+   "src": [
+    "mota"
+   ]
+  },
+  {
+   "from": 1900,
+   "about": true,
+   "who": {
+    "en": "The Machado family, last the sisters Leocádia and Luzia Machado (the farm by the pool)",
+    "pt": "Família Machado, por fim as irmãs D. Leocádia e D. Luzia Machado (a quinta junto ao poço)",
+    "ru": "Семья Машаду, последними сёстры Леокадия и Лузия Машаду (усадьба у омута)"
+   },
+   "how": {
+    "en": "So readers of a family-history forum remember; the years are not known",
+    "pt": "Assim o lembram leitores de um fórum de genealogia; os anos não se sabem",
+    "ru": "Так вспоминают участники форума о родословных; годы неизвестны"
+   },
+   "sure": "press",
+   "src": [
+    "geneall"
+   ]
+  },
+  {
+   "from": 1958,
+   "about": true,
+   "who": {
+    "en": "Servas do Apostolado, a religious institute (Quinta de Santo António)",
+    "pt": "Instituto das Servas do Apostolado (Quinta de Santo António)",
+    "ru": "Община «Служительницы апостольства» (усадьба Санту-Антониу)"
+   },
+   "how": {
+    "en": "Bought",
+    "pt": "Comprada",
+    "ru": "Купили"
+   },
+   "sure": "press",
+   "src": [
+    "geneall"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1940,
+  "to": 1975,
+  "sure": "press",
+  "src": [
+   "pontes",
+   "geneall",
+   "historias"
+  ],
+  "text": {
+   "en": "The middle of the twentieth century, as those who were children then remember it: milk from the farm, a fountain that was a joy to see, fishing in the deep pool, and the walk home over a bridge that shook.",
+   "pt": "Os meados do século XX, como os lembram os que então eram crianças: o leite da quinta, uma fonte que era um gosto ver, a pesca no poço fundo e o regresso por uma ponte que abanava.",
+   "ru": "Середина двадцатого века, какой её помнят тогдашние дети: молоко из усадьбы, фонтан, на который приятно смотреть, рыбалка в глубоком омуте и дорога домой по шаткому мостику."
+  }
+ },
+ "today": {
+  "sure": "document",
+  "src": [
+   "mapa",
+   "placa",
+   "geneall"
+  ],
+  "text": {
+   "en": "One walks along the old Estrada do Almegue, a lane between walls beside a fast road. The house with the plaque stands at its gate, not open to visitors. The Quinta de Santo António is a roofless ruin of three floors; the little chapel of the Quinta do Nogueira stands alone. Above is the Forum Coimbra shopping centre.",
+   "pt": "Anda-se pela antiga Estrada do Almegue, um caminho entre muros ao lado da via rápida. A casa da placa está junto ao portão e não se visita. A Quinta de Santo António é uma ruína de três pisos; a capelinha da Quinta do Nogueira ficou sozinha. Por cima está o Forum Coimbra.",
+   "ru": "Сюда ведёт старая улочка Эштрада-ду-Алмегё между оградами, рядом шумит скоростная дорога. Дом с табличкой стоит у ворот, внутрь не пускают. Усадьба Санту-Антониу лежит в руинах в три этажа; часовенка усадьбы Ногейра осталась одна. Выше торговый центр «Форум»."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "historias",
+    "pontes"
+   ],
+   "text": {
+    "en": "The pool of the Almegue had no bottom. Every boy knew it. When the dam was built the pool was filled with earth, and it turned out that the bottom had been there all the time.",
+    "pt": "O poço do Almegue não tinha fundo. Todos os rapazes o sabiam. Quando se fez o açude o poço foi aterrado, e viu-se que o fundo lá estivera sempre.",
+    "ru": "У омута Алмегё не было дна. Это знал каждый мальчишка. Когда строили плотину, омут засыпали, и оказалось, что дно всё это время было на месте."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "geneall"
+   ],
+   "text": {
+    "en": "The lane bent so sharply round the pool that drivers could not see each other. A man sat there in a wooden hut and pulled a string, and up went a green board or a red one. That was the traffic light of the Almegue.",
+    "pt": "O caminho dobrava tão apertado junto ao poço que os carros não se viam. Um homem sentava-se numa casota de madeira e puxava um cordel, e subia uma tabuinha verde ou uma vermelha. Era o semáforo do Almegue.",
+    "ru": "Дорога у омута поворачивала так круто, что встречных не было видно. В деревянной будке сидел человек и дёргал за верёвочку, и поднималась зелёная дощечка или красная. Это был светофор Алмегё."
+   }
+  }
+ ],
+ "told": {
+  "en": "Across the river from the poplar wood the land climbs in steps, and the steps were full of farms. In 1778 a citizen of the town lived in one of them all year with five servants. Students walked out here in summer, and the ferry at the foot of the slope was one of the busiest of the river. Later there was a wooden footbridge in the dry months. Below it the Mondego had a pool so deep, people said, that it had no bottom. One of these houses has a plaque. It says that José Bonifácio lived here, a boy from Santos who became professor of metals, served in the students' battalion against the French, and went home in 1819 to lead Brazil to independence. No old paper that we know proves the house was his. Nobody has shown the contrary. In the last century a dam was built and the bottomless pool was filled in: it had a bottom. Then came the fast road and the shopping centre. The last people of the farm moved out, and today the wall, the gate and the ruins are what is left.",
+  "pt": "Em frente ao Choupal a terra sobe em degraus, e os degraus estavam cheios de quintas. Em 1778 um cidadão vivia numa delas todo o ano, com cinco criados. Os estudantes vinham passear no verão, e a barca ao fundo da encosta era das mais concorridas do rio. Mais tarde houve uma ponte de madeira nos meses secos. Por baixo, o Mondego tinha um poço tão fundo que, dizia-se, não tinha fundo. Uma destas casas tem uma placa. Diz que aqui viveu José Bonifácio, um rapaz de Santos que foi professor de metalurgia, serviu no batalhão dos estudantes contra os franceses e voltou em 1819 para guiar o Brasil à independência. Nenhum papel antigo que conheçamos prova que a casa era a sua. Também ninguém mostrou o contrário. No século passado fez-se o açude e aterrou-se o poço sem fundo: tinha fundo. Vieram depois a via rápida e o centro comercial. Os últimos moradores saíram, e hoje ficam o muro, o portão e as ruínas.",
+  "ru": "Напротив тополиной рощи берег поднимается ступенями, и на ступенях стояли усадьбы. В 1778 году один горожанин жил в такой круглый год с пятью слугами. Летом сюда гуляли студенты, а паром под склоном был одним из самых людных на реке. Позже в сухие месяцы ставили деревянный мостик. Под ним в Мондегу был омут, такой глубокий, что, говорили, дна у него нет. На одном из домов висит табличка. Она говорит, что здесь жил Жозе Бонифасиу, юноша из Сантуса, который стал профессором металлургии, служил в студенческом батальоне, когда пришли французы и в 1819 году вернулся вести Бразилию к независимости. Ни одной старой бумаги о том, что дом был его, мы не знаем. Но и обратного никто не показал. В прошлом веке построили плотину и засыпали бездонный омут: дно у него было. Потом пришли скоростная дорога и торговый центр. Последние жители уехали, и сегодня остались ограда, ворота и руины."
+ },
+ "looks": [
+  {
+   "from": 1930,
+   "sure": "document",
+   "src": [
+    "foto"
+   ],
+   "text": "The \"casarão\" of the photograph: a tall narrow house of four storeys on a steep terraced slope above the road, light walls with toothed stone corners, a gable end with a steep tiled roof and a weather vane, a square lookout tower with a row of windows and a low hipped roof, a tall arched window with a balcony in the front. Retaining walls and flower beds in steps below it. Which of the farms it belonged to is not known."
+  },
+  {
+   "from": 1778,
+   "sure": "press",
+   "src": [
+    "geneall",
+    "pontes"
+   ],
+   "text": "By the memory of those who lived there: a main house with a chapel on the ground floor, a separate house for the servants, a wall and a gate on the lane, a garden with a fountain. Below, vegetable plots and maize on the river flats, boats, washing on the sand."
+  },
+  {
+   "from": 2006,
+   "sure": "document",
+   "src": [
+    "mapa"
+   ],
+   "text": "House with the plaque: two joined buildings of about 270 and 150 sq m, two storeys, right on the lane beside a gate; Quinta de Santo António 110 m to the west, about 450 sq m, three storeys, without a roof."
+  }
+ ],
+ "pictures": [
+  "portugal/c1930-1975-jose-joaquim-casarao-do-almegue-portugal-533.jpg"
+ ],
+ "open": [
+  "Whether the \"Quinta do Almegue\" with its chapel, the house with a coat of arms in wrought iron, and the house with the plaque are one house or two or three. The readers of the forum place the farm next to the Quinta de Santo António, where the plaque is; one of them puts the house of José Bonifácio by the shopping centre instead. The arms were said to be of the Figueiredo Dinis family, canons of the cathedral. Somebody must look at the gate and at the land register.",
+  "José Bonifácio at the Almegue: no letter or deed was found. G. Braga da Cruz, Coimbra e José Bonifácio de Andrada e Silva (Academia das Ciências, Lisbon 1979), may settle it; we could not read it.",
+  "Who built the farms, and when: not found. The Royal Hospital had land and olive groves here from 1510; its leases (Arquivo da Universidade, Hospital Real) would name the tenants. An António Luís de Melo had the Quinta do Almegue in 1699; a man of that name lived at the Quinta da Várzea in 1735 (card quinta-da-varzea).",
+  "That the Machado sisters received members of the royal family here is told by one reader and by nobody else.",
+  "Whether the Quinta de Santo António passed from the Servas do Apostolado to another community (a reader named the missionary family Verbum Dei in 2011), and to whom it belongs today: not found.",
+  "The council's list of places of heritage interest (https://www.cm-coimbra.pt/wp-content/uploads/2022/02/1_3_Sitios_potencial_arqueologico_imoveis_interesse_patrimonial.pdf) names the Quinta do Nogueira as no. 203; the page refuses machines.",
+  "Belisário Pimenta, the historian, had a family house near here, says a reader. His diaries in the university library may speak of it.",
+  "The toll of the footbridge: one memory says two tostões (20 centavos), another about 50 centavos.",
+  "The readers of the forum mention the death record of a D. Maria José de Castro at one of these farms, and a last owner who died in 2009; neither is tied to a house."
+ ],
+ "sources": [
+  {
+   "id": "geneall",
+   "author": "Geneall forum",
+   "title": "Quinta do Almegue - Coimbra (thread; letters from readers, 2011-2021)",
+   "year": 2021,
+   "url": "https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+   "read": "pages",
+   "file": "library/web/geneall-net-pt-forum-159147-quinta-do-almegue-coimbra-3f34e0/original.html"
+  },
+  {
+   "id": "mota",
+   "author": "Guilhermina Mota",
+   "title": "Famílias em Coimbra nos séculos XVIII e XIX, Revista de História da Sociedade e da Cultura 10 (2)",
+   "year": 2010,
+   "page": "PDF pp. 3, 11-12",
+   "url": "https://impactum-journals.uc.pt/rhsc/article/download/15208/10317/67810",
+   "read": "pages",
+   "file": "library/web/impactum-journals-uc-pt-rhsc-article-download-15208-10317-67810-183865/mota-2010-familias-em-coimbra-nos-seculos-xviii-e-xix-revista-de-historia-web-183865.pdf"
+  },
+  {
+   "id": "instituto",
+   "author": "O Instituto, Jornal Scientifico e Litterario",
+   "title": "on the works of the Mondego, vol. I",
+   "year": 1853,
+   "page": "p. 188",
+   "url": "https://archive.org/details/oinstitutovolum00coimgoog",
+   "read": "pages",
+   "file": "library/instituto-1853-oinstitutovolum00/original.txt"
+  },
+  {
+   "id": "resistencia",
+   "author": "Resistencia (newspaper of the republicans of Coimbra)",
+   "title": "December issue, column of the town",
+   "year": 1907,
+   "page": "PDF p. 35",
+   "url": "https://almamater.uc.pt/republica/",
+   "read": "pages",
+   "file": "library/web/almamater-uc-pt-republica-download-wqndickmw5jdhmonw47cl8krxwxnbwzclck-61c486/resistencia-1907-december-issue-column-of-the-town-web-61c486.pdf"
+  },
+  {
+   "id": "placa",
+   "author": "OpenStreetMap contributors",
+   "title": "Plaque on the house in Estrada do Almegue (node 10538053148, the words copied on the spot)",
+   "year": 2023,
+   "url": "https://www.openstreetmap.org/node/10538053148",
+   "read": "whole",
+   "file": "library/web/openstreetmap-org-api-0-6-node-10538053148-d384f8/original.html"
+  },
+  {
+   "id": "santos",
+   "author": "A Tribuna (Santos)",
+   "title": "April 2013, page on the houses of José Bonifácio (press cutting kept by Universidade Santa Cecília)",
+   "year": 2013,
+   "url": "https://sites.unisanta.br/hemeroteca/arquivos/a476.pdf",
+   "read": "whole",
+   "file": "library/web/sites-unisanta-br-hemeroteca-arquivos-a476-pdf-9442ed/tribuna-2013-april-2013-page-on-the-houses-of-jose-bonifacio-press-cutting-web-9442ed.pdf"
+  },
+  {
+   "id": "wikipedia",
+   "author": "Wikipedia",
+   "title": "José Bonifácio de Andrada e Silva",
+   "year": 2026,
+   "url": "https://pt.wikipedia.org/wiki/Jos%C3%A9_Bonif%C3%A1cio_de_Andrada_e_Silva",
+   "read": "pages",
+   "file": "library/web/pt-wikipedia-org-wiki-jos-bonif-cio-de-andrada-e-silva-3c62bc/original.html"
+  },
+  {
+   "id": "pontes",
+   "author": "Joalex Henry (blog Meio século de aprendizagens)",
+   "title": "As pontes de madeira em Coimbra",
+   "year": 2009,
+   "url": "http://meioseculodeaprendizagens.blogspot.com/2009/08/as-pontes-de-madeira-em-coimbra.html",
+   "read": "whole",
+   "file": "library/web/meioseculodeaprendizagens-blogspot-com-2009-08-as-pontes-de-madeira-em-83e906/original.html"
+  },
+  {
+   "id": "historias",
+   "author": "Blog Histórias e Sabores",
+   "title": "Pontes de Coimbra: as pontes de madeira",
+   "year": 2007,
+   "url": "http://historiasesabores.blogspot.com/2007/03/pontes-de-coimbra-as-pontes-de-madeira.html",
+   "read": "whole",
+   "file": "library/web/historiasesabores-blogspot-com-2007-03-pontes-de-coimbra-as-pontes-de-6dfd13/original.html"
+  },
+  {
+   "id": "mapa",
+   "author": "OpenStreetMap contributors",
+   "title": "Map of the Almegue: Quinta de Santo António (ruins), chapel of the Quinta do Nogueira, Forum Coimbra",
+   "year": 2026,
+   "url": "https://www.openstreetmap.org/#map=18/40.2142/-8.4430",
+   "read": "whole",
+   "closed": "A live map; looked at on 25 December 2026, no copy kept"
+  },
+  {
+   "id": "foto",
+   "author": "José Joaquim (collection), Centro Português de Fotografia",
+   "title": "Casarão do Almegue, Coimbra, PT/CPF/JJ/001/001000 (1930-1989)",
+   "url": "https://digitarq.arquivos.pt/documentDetails/2625ca2efb6c4a788365234c7c5f9c17",
+   "read": "whole",
+   "file": "images/portugal/c1930-1975-jose-joaquim-casarao-do-almegue-portugal-533.jpg"
+  },
+  {
+   "id": "acude",
+   "author": "J. Alfeu Sá Marques; P. Amado Mendes; F. J. Seabra Santos",
+   "title": "Cheias em áreas urbanas: a zona de intervenção do Programa Polis em Coimbra, Territorium 12",
+   "year": 2005,
+   "page": "PDF p. 3",
+   "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=5773066",
+   "read": "pages",
+   "file": "library/dialnet-5773066/marques-2005-cheias-em-areas-urbanas-a-zona-de-intervencao-do-programa-polis-dialnet-5773066.pdf"
+  },
+  {
+   "id": "bellezas",
+   "author": "Antonio Moniz Barreto Corte Real",
+   "title": "Bellezas de Coimbra",
+   "year": 1831,
+   "page": "Floresta I, note 75",
+   "url": "https://archive.org/download/bellezasdecoimbr00moni/bellezasdecoimbr00moni_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/bellezas.txt"
+  },
+  {
+   "id": "bandeira",
+   "author": "Ana Maria Leitão Bandeira",
+   "title": "O Hospital Real de Coimbra: acervo documental de uma instituição assistencial (1504-1772), Boletim do AUC XXVIII",
+   "year": 2015,
+   "page": "pp. 27, 39",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/28_1/1731/8641",
+   "read": "pages",
+   "file": "library/bandeira-2015/bandeira-2015-hospital-real-de-coimbra-acervo-documental-de-uma-instituicao.pdf"
+  },
+  {
+   "id": "carvalho1868",
+   "author": "Joaquim Martins de Carvalho",
+   "title": "Apontamentos para a historia contemporanea",
+   "year": 1868,
+   "page": "p. 186",
+   "url": "https://archive.org/details/apontamentospara00mart",
+   "read": "pages",
+   "file": "library/martins-carvalho-1868/original.txt"
+  }
+ ]
+}

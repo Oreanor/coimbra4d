@@ -1,0 +1,158 @@
+{
+ "id": "piscinas-e-pavilhao-da-solum",
+ "kind": "other",
+ "name": {
+  "en": "Olympic pools and Mário Mexia sports hall",
+  "pt": "Centro Olímpico de Piscinas e Pavilhão Mário Mexia",
+  "ru": "Олимпийские бассейны и спортзал Мариу Мешии"
+ },
+ "also": [
+  "Pavilhão Multiusos de Coimbra",
+  "Complexo Olímpico de Piscinas Municipais"
+ ],
+ "at": [
+  -8.407597,
+  40.205435
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "of": [
+  "piscinas-municipais",
+  "pavilhao-mario-mexia"
+ ],
+ "from": 2003,
+ "short": {
+  "en": "Two halls like twins under one pale roof, with an open court between them. In one the town swims, in the other the students’ club plays basketball and volleyball.",
+  "pt": "Dois pavilhões gémeos sob um só telhado claro, com um pátio aberto no meio. Num a cidade nada, no outro a Académica joga basquetebol e voleibol.",
+  "ru": "Два зала-близнеца под одной светлой крышей, между ними открытый двор. В одном город плавает, в другом студенческий клуб играет в баскетбол и волейбол."
+ },
+ "life": [
+  {
+   "year": 2003,
+   "what": "built",
+   "sure": "press",
+   "src": [
+    "wikihall",
+    "flash"
+   ],
+   "text": {
+    "en": "The sports hall was opened under the name Pavilhão Multiusos, one of the works that came with the new stadium. Later it was given the name of Mário Mexia. The pools belong to the same works; the day they opened we did not find.",
+    "pt": "O pavilhão abriu com o nome de Pavilhão Multiusos, uma das obras que vieram com o novo estádio. Mais tarde recebeu o nome de Mário Mexia. As piscinas são das mesmas obras; o dia em que abriram não o encontrámos.",
+    "ru": "Спортзал открыли под именем Pavilhão Multiusos, это одна из строек вокруг нового стадиона. Позже его назвали в честь Мариу Мешии. Бассейны строили тогда же; дня их открытия мы не нашли."
+   }
+  },
+  {
+   "year": 2025,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "city"
+   ],
+   "text": {
+    "en": "In February the city handed both buildings over to a firm to change the lights. After more than nineteen years the old lamps were worn out, those over the pools by the chemicals in the air as well.",
+    "pt": "Em fevereiro a câmara entregou os dois edifícios a uma empresa para mudar a iluminação. Em mais de dezanove anos as lâmpadas antigas tinham-se gasto, e as das piscinas também por causa dos químicos no ar.",
+    "ru": "В феврале город передал оба здания фирме, чтобы сменить освещение. Больше чем за девятнадцать лет старые лампы износились, а те, что над бассейнами, ещё и от химии в воздухе."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "sure": "document",
+   "src": [
+    "city"
+   ],
+   "who": {
+    "en": "The city of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   }
+  }
+ ],
+ "today": {
+  "year": 2025,
+  "sure": "document",
+  "src": [
+   "city",
+   "photos"
+  ],
+  "text": {
+   "en": "The large pool is 50 by 25 metres, the small one 25 by 12.5; the arena has a wooden floor and 2239 seats. Both are for the clubs and for anyone who comes to swim.",
+   "pt": "A piscina grande tem 50 por 25 metros, a pequena 25 por 12,5; a arena tem piso de madeira e 2239 lugares. Servem os clubes e quem vier nadar.",
+   "ru": "Большой бассейн 50 на 25 метров, малый 25 на 12,5; в зале деревянный пол и 2239 мест. Здесь занимаются клубы и все, кто приходит плавать."
+  }
+ },
+ "told": {
+  "en": "From the street you see a wall of glass that leans out towards you. Behind the left half there is a basketball floor, behind the right half there is water. Each half has its own door, and between them you can walk up into an open court. The roof runs over all of it without a break, 169 metres long. In the big pool the water is at least two metres deep from one end to the other, so nobody stands on the bottom there. Children begin next door, in the small one. The hill behind is almost as high as the first floor. That is why people coming from the square in the north walk in at the top, and people from the street below walk in at the bottom.",
+  "pt": "Da rua vê-se uma parede de vidro que se inclina para nós. Atrás de uma metade há um campo de basquetebol, atrás da outra há água. Cada metade tem a sua porta, e entre elas sobe-se a um pátio aberto. O telhado passa por cima de tudo sem parar, com 169 metros. Na piscina grande há pelo menos dois metros de água de uma ponta à outra, por isso ninguém tem lá pé. As crianças começam ao lado, na pequena. O terreno por trás fica quase à altura do primeiro andar. É por isso que quem vem da praça, a norte, entra por cima, e quem vem da rua entra por baixo.",
+  "ru": "С улицы видна стеклянная стена, которая наклоняется к вам. За одной половиной баскетбольная площадка, за другой вода. У каждой половины своя дверь, а между ними можно подняться в открытый двор. Крыша идёт надо всем без разрыва, 169 метров. В большом бассейне не меньше двух метров глубины от края до края, до дна там никто не достаёт. Дети начинают рядом, в маленьком. Земля позади почти вровень со вторым этажом. Поэтому кто идёт с площади на севере, входит сверху, а кто с улицы, входит снизу."
+ },
+ "looks": [
+  {
+   "from": 2003,
+   "sure": "document",
+   "src": [
+    "map",
+    "air",
+    "photos"
+   ],
+   "text": "Two halls 72 by 60 m each with a court of 24 m between, one flat pale green-white roof about 15 m over the street, the south side all blue glass leaning outward, end walls of pale panels, a gallery with stairs in the court at 6 m, a row of slanting posts under the roof to the north where the square lies 6 m higher than the street."
+  }
+ ],
+ "open": [
+  "The architect.",
+  "The day the pools opened."
+ ],
+ "sources": [
+  {
+   "id": "wikihall",
+   "author": "Wikipedia",
+   "title": "Pavilhão Multidesportos Dr. Mário Mexia",
+   "url": "https://en.wikipedia.org/wiki/Pavilh%C3%A3o_Multidesportos_Dr._M%C3%A1rio_Mexia",
+   "read": "whole",
+   "file": "library/today26-pavilhao-wikipedia-en/original.html"
+  },
+  {
+   "id": "flash",
+   "author": "Lusa, in Flashscore",
+   "title": "Euro 2004: Estádio Cidade de Coimbra é muito mais do que um palco de futebol",
+   "year": 2024,
+   "url": "https://www.flashscore.pt/noticias/euro-2004-estadio-cidade-de-coimbra-e-muito-mais-do-que-um-palco-de-futebol/S0UY09hf/",
+   "read": "whole",
+   "file": "library/today26-stadium-flashscore/original.html"
+  },
+  {
+   "id": "city",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Apresentação da obra no Centro Olímpico de Piscinas Municipais e no Pavilhão Mário Mexia",
+   "year": 2025,
+   "url": "https://www.coimbra.pt/wp-content/uploads/2025/02/Apresentacao_PMMM.pdf",
+   "read": "whole",
+   "file": "library/today26-cmc-pavilhao-mario-mexia-2025/camara-municipal-de-2025-apresentacao-da-obra-no-centro-olimpico-de-piscinas-today26-cmc-pavilhao-mario-mexia.pdf"
+  },
+  {
+   "id": "photos",
+   "author": "Wikimedia Commons, several authors",
+   "title": "Photographs of Solum, 2005 to 2025 (credits.json: author and licence of each)",
+   "url": "https://commons.wikimedia.org/wiki/Category:Santo_Ant%C3%B3nio_dos_Olivais_%28Coimbra%29",
+   "read": "whole",
+   "file": "library/today26-commons-solum/credits.json"
+  },
+  {
+   "id": "map",
+   "author": "OpenStreetMap contributors",
+   "title": "OpenStreetMap, extract of the east of Coimbra, 26 December 2026 (ODbL)",
+   "url": "https://www.openstreetmap.org",
+   "read": "pages",
+   "file": "library/step5-osm-2026-12-26"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of Portugal, 2025 (CC BY 4.0)",
+   "year": 2025,
+   "url": "https://ortos.dgterritorio.gov.pt",
+   "read": "pages",
+   "closed": "read from the open service as it stands; the pieces are not kept in the library"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+# Pages of J. Pinto Loureiro, Toponímia de Coimbra (1960-1964) photographed by the owner on 26.12.2026, in this folder.
+# One folder for all sessions: names go to the register, facts about buildings are in docs/coimbra-timeline/newdocs/loureiro.md.
+# The files were renamed on 26.12.2026: the time below (20261226_HHMMSS) now stands at the end of the file name (20261226-HHMMSS).
+# What they say about names is in data/street-names.json (src "loureiro"); the index of names is in indice.txt.
+20261226_122407 | I 45      | Rua do Dr. Alberto Costa (Rua do Guedes)
+20261226_122418 | I 46      | the same; Rua Alberto de Oliveira
+20261226_122445 | I 203     | Rua Câmara Pestana (Lájea Quente, Penedos)
+20261226_122454 | I 204-205 | the same
+20261226_122529 | I 260-261 | Beco das Cortesias; Rua do Corvo (Pintores)
+20261226_122546 | I 262-263 | Rua do Corvo (Pedro Serrão)
+20261226_122604 | I 322-323 | end of Rua Eça de Queirós; Rua Eduardo Coelho (Pintadores)
+20261226_122616 | I 324-325 | the same (Mompilher)
+20261226_122630 | I 326-327 | the same (Saboaria, Sapateiros)
+20261226_122643 | I 328-329 | the same (Sapateiros)
+20261226_122651 | I 330-331 | the same; Arco da Rua dos Sapateiros
+20261226_122702 | I 332-333 | the same; Largo da Freiria
+20261226_122717 | I 401     | Rua Guerra Junqueiro; Rua Guilherme Gomes Fernandes
+20261226_122730 | I 402-403 | Rua das Colchas; Rua Dr. Guilherme Alves Moreira (Pedreira)
+20261226_122816 | II 68     | Rua da Lameira
+20261226_122849 | II 145    | Rua dos Militares
+20261226_122858 | II 146-147 | the same
+20261226_122913 | II 148-149 | the same; Rua dos Moimentos; Rua de Mompiler (Borralho)
+20261226_122943 | II 209    | Terreiro da Pela; Rua de Peliteiros
+20261226_122953 | II 210-211 | the same; Rua do Penedo
+20261226_123012 | II 260-261 | Rua do Rego de Água; Rego de Benfins; Rua da Saboaria
+20261226_123027 | II 262-263 | the same; Rua de Santa Comba; Beco de Santa Maria
+20261226_123813 | II 404-405 | Romal; Rua Rosa Falcão; Rossio de Santa Clara
+20261226_123850 | II 406-407 | Rossio de Santa Clara
+20261226_123900 | II 408-409 | the same
+20261226_123909 | II 410-411 | the same
+20261226_123918 | II 412-413 | the same; Avenida Sá da Bandeira
+20261226_123929 | II 414-415 | Avenida Sá da Bandeira
+20261226_123936 | II 416-417 | the same; Avenida de Santa Cruz
+20261226_123944 | II 418-419 | the same; Rua de Saragoça
+20261226_124021 | II 380    | Largo da Portagem
+20261226_124037 | II 381    | the same
+20261226_124052 | II 382-383 | the same (pillory, chapel)
+20261226_124111 | II 384    | the same; photo
+20261226_124119 | II 385    | the same (Rua Nova da Rainha)
+20261226_124128 | II 386-387 | the same
+20261226_124139 | II 388-389 | the same (Príncipe D. Carlos)
+20261226_124152 | II 390-391 | the same (Miguel Bombarda)
+20261226_124159 | II 392-393 | the same (chapel, prison)
+20261226_124207 | II 394-395 | prison; Quinta de Santa Cruz
+20261226_124218 | II 396-397 | Quinta de Santa Cruz
+20261226_124227 | II 398-399 | the same; Praça da República
+20261226_124237 | II 400-401 | the same; Ribeira
+20261226_124314 | II 280-281 | Rua de Tomar; Torre de D. Joana; Rua da Traição (start)
+20261226_124422 | I 400     | Guarda Inglesa; Rua Guerra Junqueiro; photo
+20261226_124446 | I 266-267 | Rua do Cotovelo; Couraça da Estrela
+20261226_124452 | I 268-269 | Couraça da Estrela
+20261226_124458 | I 270-271 | the same; Rua dos Coutinhos
+20261226_124506 | I 272     | Rua dos Coutinhos; photos (Cozinhas, Condeixeiras)
+20261226_124529 | I 273     | Rua dos Coutinhos
+20261226_124536 | I 274-275 | the same
+20261226_124542 | I 276-277 | the same; Arco do Deão Velho, Arco de D. Filipa
+20261226_124550 | I 278-279 | the same; Rua das Cozinhas; Beco de Cristóvão Monteiro; Rua do Crucifixo
+20261226_124558 | I 280-281 | Rua da Cruz; Beco das Cruzes
+20261226_124632 | I 112-113 | Arco das Pedras; Arco de Almedina
+20261226_124639 | I 114-115 | Arco de Almedina (gate)
+20261226_124654 | I 116-117 | the same (tower); photo
+20261226_124702 | I 118-119 | the same
+20261226_124709 | I 120-121 | the same
+20261226_124715 | I 122-123 | the same (Arco da Constituição)
+20261226_124722 | I 124-125 | the same; photo
+20261226_124737 | I 126-127 | the same; Arco Pequeno
+20261226_124743 | I 128-129 | Arco Pequeno
+20261226_124749 | I 130-131 | the same; Arco de Santiago; Largo de Almedina
+20261226_124757 | I 132-133 | Largo and Arco de Almedina
+20261226_124804 | I 134-135 | the same; Arco de Jorge Vaz
+20261226_124812 | I 136-137 | Arco de Jorge Vaz; Arco do Figueiredo; Rua do Arco do Ivo
+20261226_124820 | I 138-139 | Rua do Arco do Ivo; Arco do Monte; Arco Pintado
+20261226_124831 | I 140-141 | Arco Pintado; Arco Romano; Arcos do Jardim
+20261226_124837 | I 142-143 | Arcos do Jardim (aqueduct)
+20261226_124845 | I 144     | the same; portrait of António Nobre
+20261226_124853 | I 145     | the same (inscription)
+20261226_124902 | I 146-147 | the same
+20261226_124909 | I 148-149 | the same
+20261226_124918 | I 150-151 | the same; Areal; Caminho do Areeiro; Arrabalde (start)
+20261226_130355 | I 368     | Travessa de José António de Oliveira; Figueiral; Rua das Figueiras; Rua da Figueira Velha; photo of the Colégio de Santo António da Pedreira, Rua Dr. Guilherme Moreira
+20261226_130826 | I 64-65   | Rua da Alegria; Arco da Alegria (Nossa Senhora da Alegria)
+20261226_130831 | I 66-67   | the same (pulled down 1842; both inscriptions of 1720); Via Longa, Genicoca
+20261226_130837 | I 68-69   | Rua da Alegria (plan of 1845, Porto dos Bentos); Rua Alexandre Herculano
+20261226_130841 | I 70-71   | the same; Alfur; Algeara (vineyards, olives); Algezaria (start)
+20261226_130907 | II 172-173 | Rua Nova; Travessa da Rua Nova; Rua Nova da Rainha
+20261226_130918 | II 174-175 | Rua Nova da Rainha; Rua Nova de El-Rei (São Sebastião); Beco do Observatório
+20261226_130932 | II 270-271 | Largo de São Sebastião (end); Rua de São Tomé; Rua do Sargento-Mor; Seguim
+20261226_130946 | II 272     | Largo da Sé Velha; old drawing of Praça de Sansão with Rua de Coruche and Rua dos Sapateiros
+20261226_130955 | II 273     | Largo da Sé Velha (council's house of audience, 1498)
+20261226_131007 | II 274-275 | the same; Avenida Sidónio Pais; Rua Simão de Évora; Rua de Simão Rangel
+20261226_131024 | II 282-283 | Rua do Arco da Traição; Rua da Travessa; Largo do Trovão; Vacariça; Vale Cabreira
+20261226_131034 | II 402-403 | Ribeira; Romal
+20261226_131043 | II 404-405 | Romal; Rua Rosa Falcão; Rossio de Santa Clara (again, as 123813)

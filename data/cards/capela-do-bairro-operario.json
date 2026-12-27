@@ -1,0 +1,286 @@
+{
+ "id": "capela-do-bairro-operario",
+ "kind": "chapel",
+ "name": {
+  "en": "Chapel of the bishop's workers' quarter",
+  "pt": "Capela do bairro operário do Bispo-Conde",
+  "ru": "Часовня рабочего посёлка епископа"
+ },
+ "also": [
+  "Capela de Nossa Senhora de Lurdes do Bairro Operário",
+  "Capela do Bairro Manuel de Bastos Pina"
+ ],
+ "at": [
+  -8.4192,
+  40.21225
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1901,
+ "to": 1960,
+ "short": {
+  "en": "A bishop was to be given a costly cross for his jubilee. He asked for houses instead. Fifteen small ones were built here for poor workmen. Then the queen offered to pay for a chapel, and it stood in the middle of the row.",
+  "pt": "Iam oferecer a um bispo uma cruz de muito valor pelo seu jubileu. Ele pediu antes casas. Fizeram-se aqui quinze, pequenas, para operários pobres. Depois a rainha ofereceu-se para pagar uma capela, e ela ficou a meio da fila.",
+  "ru": "Епископу к юбилею хотели подарить дорогой крест. Он попросил вместо него дома. Здесь построили пятнадцать маленьких домов для бедных рабочих. Потом королева вызвалась оплатить часовню, и она встала посреди ряда."
+ },
+ "life": [
+  {
+   "year": 1897,
+   "what": "founded",
+   "patron": "D. Manuel Correia de Bastos Pina, bispo-conde",
+   "sure": "document",
+   "src": [
+    "calmeiro",
+    "bairro",
+    "ramos"
+   ],
+   "text": {
+    "en": "Bishop Manuel Correia de Bastos Pina had led the diocese for twenty-five years. The chapter and clergy wanted to give him a cross to wear on his breast. He asked for its price instead, to build homes for workmen, and added what was left of a collection for the flood of 1881. On 20 May he asked the town for ground. By law it could not give land away, so it lent the plot for nineteen years.",
+    "pt": "O bispo D. Manuel Correia de Bastos Pina fazia vinte e cinco anos à frente da diocese. O cabido e o clero queriam dar-lhe uma cruz peitoral. Ele pediu antes o valor dela, para fazer casas de operários, e juntou-lhe o que sobrara de uma coleta para as vítimas da cheia de 1881. A 20 de maio pediu terreno à câmara. Por lei ela não podia dar chão, e cedeu-o por dezanove anos.",
+    "ru": "Епископ Мануэл Коррейя де Баштуш Пина управлял епархией двадцать пять лет. Капитул и духовенство хотели подарить ему наперсный крест. Он попросил вместо него деньги на дома для рабочих и добавил остаток сбора для пострадавших от наводнения 1881 года. 20 мая он попросил у города землю. Дарить её по закону город не мог и уступил участок на девятнадцать лет."
+   }
+  },
+  {
+   "year": 1898,
+   "what": "built",
+   "sure": "document",
+   "src": [
+    "calmeiro",
+    "bairro",
+    "ramos"
+   ],
+   "text": {
+    "en": "The plan of September 1897 had fifteen houses and a chapel; work began the next month. In November 1898 the houses were ready, and on Christmas Day the first families moved in. By February all were lived in. The chapel was still to come.",
+    "pt": "O projeto, de setembro de 1897, tinha quinze casas e uma capela; as obras começaram no mês seguinte. Em novembro de 1898 as casas estavam prontas, e no dia de Natal entraram as primeiras famílias. Em fevereiro estavam todas ocupadas. A capela ainda faltava.",
+    "ru": "По плану сентября 1897 года было пятнадцать домов и часовня; работы начались через месяц. В ноябре 1898 года дома были готовы, а на Рождество въехали первые семьи. К февралю заселили все. Часовни ещё не было."
+   },
+   "patron": "D. Manuel Correia de Bastos Pina"
+  },
+  {
+   "year": 1901,
+   "what": "built",
+   "patron": "Rainha D. Amélia",
+   "sure": "scholar",
+   "src": [
+    "ramos",
+    "monteiro"
+   ],
+   "text": {
+    "en": "Queen Amélia had heard of the quarter and wrote to the bishop: she would gladly take the building of the chapel on herself, if he would accept. On 10 November it was solemnly opened, under the name of Our Lady of Lourdes.",
+    "pt": "A rainha D. Amélia soube do bairro e escreveu ao bispo: teria gosto em tomar a seu cargo a construção da capela, se ele aceitasse. A 10 de novembro abriu solenemente, com a invocação de Nossa Senhora de Lurdes.",
+    "ru": "Королева Амелия узнала о посёлке и написала епископу: она охотно возьмёт постройку часовни на себя, если он согласится. 10 ноября часовню торжественно открыли, посвятив её Лурдской Богоматери."
+   }
+  },
+  {
+   "year": 1911,
+   "what": "moved",
+   "patron": "D. Manuel Correia de Bastos Pina",
+   "sure": "document",
+   "src": [
+    "calmeiro",
+    "bairro"
+   ],
+   "text": {
+    "en": "On 12 November the bishop handed the quarter to the town, five years early. He wrote that government and council had hurt him; what hurt most was the pulling down of the old house by the arch of his palace.",
+    "pt": "A 12 de novembro o bispo entregou o bairro à câmara, cinco anos antes do prazo. Explicou que o Governo e o município o tinham magoado, e apontou a demolição da velha residência da Casa do Arco do paço episcopal.",
+    "ru": "12 ноября епископ отдал посёлок городу, на пять лет раньше срока. Он объяснил это обидами от правительства и города и назвал снос старого дома у арки епископского дворца."
+   }
+  },
+  {
+   "year": 1955,
+   "until": 1960,
+   "about": true,
+   "what": "pulled-down",
+   "patron": "Câmara Municipal de Coimbra",
+   "sure": "document",
+   "src": [
+    "calmeiro",
+    "monteiro"
+   ],
+   "text": {
+    "en": "Repairs had slowly eaten up the small rents, and still the houses were in a bad state. In October the town began to pull them down. The chapel went last of all; the year is not given in what we read.",
+    "pt": "As reparações foram comendo as magras rendas, e mesmo assim as casas estavam em mau estado. Em outubro a câmara começou a demoli-las. A capela foi a última a cair; o ano não vem no que lemos.",
+    "ru": "Ремонт понемногу съедал скудную квартирную плату, а дома всё равно были плохи. В октябре город начал их сносить. Часовня пала последней; год в прочитанном нами не указан."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1897,
+   "to": 1911,
+   "sure": "document",
+   "src": [
+    "calmeiro"
+   ],
+   "who": {
+    "en": "The bishop of Coimbra",
+    "pt": "Bispo de Coimbra",
+    "ru": "Епископ Коимбры"
+   },
+   "how": {
+    "en": "He built the quarter on town land lent for nineteen years",
+    "pt": "Fez o bairro em chão da câmara, cedido por dezanove anos",
+    "ru": "Построил посёлок на городской земле, уступленной на девятнадцать лет"
+   }
+  },
+  {
+   "from": 1911,
+   "to": 1955,
+   "sure": "document",
+   "src": [
+    "calmeiro"
+   ],
+   "who": {
+    "en": "The town of Coimbra",
+    "pt": "Câmara Municipal de Coimbra",
+    "ru": "Город Коимбра"
+   },
+   "how": {
+    "en": "Handed over by the bishop on 12 November 1911, five years before the term",
+    "pt": "Entregue pelo bispo a 12 de novembro de 1911, cinco anos antes do prazo",
+    "ru": "Епископ передал 12 ноября 1911 года, за пять лет до срока"
+   }
+  }
+ ],
+ "best": {
+  "from": 1901,
+  "to": 1911,
+  "sure": "document",
+  "src": [
+   "calmeiro",
+   "photo"
+  ],
+  "text": {
+   "en": "In its first years this was a small quarter of its own on the edge of the new town, the first in Coimbra built for workmen. The houses had one floor and, behind each, a strip of garden for vegetables. From 1901 it had its own chapel. In front of the chapel the row opened into a little square, where a palm tree grew tall in time.",
+   "pt": "Nos primeiros anos foi um pequeno bairro à parte, na orla da cidade nova, o primeiro de Coimbra feito para operários. As casas eram térreas e tinham atrás um pedaço de quintal para a horta. Desde 1901 havia ali capela. Diante dela a fila abria-se num largozinho, onde com o tempo cresceu uma palmeira alta.",
+   "ru": "В первые годы это был отдельный маленький посёлок на краю нового города, первый в Коимбре, построенный для рабочих. Дома в один этаж, сзади у каждого полоска огорода. С 1901 года была и своя часовня. Перед ней ряд расступался, и на площадке со временем выросла высокая пальма."
+  }
+ },
+ "today": {
+  "year": 2021,
+  "sure": "document",
+  "src": [
+   "calmeiro",
+   "bairro",
+   "monteiro"
+  ],
+  "text": {
+   "en": "A public garden with a playground lies where the houses were; it was made only a few years before 2014. Next to it stands the parish church of Our Lady of Lourdes, which took over the name and the work of the chapel.",
+   "pt": "No lugar das casas há um jardim público com parque infantil, feito só poucos anos antes de 2014. Ao lado está a igreja paroquial de Nossa Senhora de Lurdes, que herdou o nome e o serviço da capela.",
+   "ru": "На месте домов общественный сад с детской площадкой; его устроили лишь незадолго до 2014 года. Рядом приходская церковь Лурдской Богоматери: к ней перешли имя и служба часовни."
+  }
+ },
+ "told": {
+  "en": "In 1897 the bishop of Coimbra had been bishop for twenty-five years. His clergy were collecting for a present: a cross to wear on his breast. He said no. Let the cross become houses, he answered, houses for workmen. In the lower town many of them lived in unhealthy rooms. The council lent this slope, and by Christmas of the next year the first families were in. There were fifteen houses in two rows, white, with one floor, and a garden behind each. The queen heard of it and wrote that she would like to pay for the chapel. It was opened in November 1901 and broke the front row in the middle. It had a small bell on top, and in time a tall palm tree by the door. In 1911, a year after the king was driven out, the old bishop gave the quarter to the town, five years before he had to. He was hurt, and he said so. The rents were small, and the houses wore out. In 1955 they began to come down, and the chapel went last. Children play there now.",
+  "pt": "Em 1897 o bispo de Coimbra fazia vinte e cinco anos de bispo. O clero juntava dinheiro para um presente: uma cruz para trazer ao peito. Ele disse que não. Que a cruz se fizesse casas, respondeu, casas para operários. Na Baixa muitos viviam em casas insalubres. A câmara cedeu esta encosta, e pelo Natal do ano seguinte entraram as primeiras famílias. Eram quinze casas em duas filas, brancas, térreas, cada uma com o seu quintal. A rainha soube e escreveu que gostaria de pagar a capela. Abriu em novembro de 1901 e cortava a fila da frente ao meio. Tinha um sino pequeno no alto e, com o tempo, uma palmeira alta à porta. Em 1911, um ano depois de o rei ser deposto, o velho bispo entregou o bairro à câmara, cinco anos antes do prazo. Estava magoado, e disse-o. As rendas eram pequenas, e as casas gastaram-se. Em 1955 começaram a vir abaixo, e a capela foi a última. Agora brincam ali crianças.",
+  "ru": "В 1897 году епископ Коимбры отмечал двадцать пять лет служения. Духовенство собирало на подарок: нагрудный крест. Он отказался. Пусть крест станет домами, ответил он, домами для рабочих. В нижнем городе многие из них жили в нездоровых комнатах. Город уступил этот склон, и к следующему Рождеству въехали первые семьи. Пятнадцать домов в два ряда, белые, в один этаж, за каждым огород. Королева узнала об этом и написала, что хочет оплатить часовню. Её открыли в ноябре 1901 года, она стояла посреди переднего ряда. Наверху маленький колокол, у двери со временем выросла высокая пальма. В 1911 году, через год после свержения короля, старый епископ отдал посёлок городу, на пять лет раньше срока. Он был обижен и не скрывал этого. Плата за жильё была мала, дома ветшали. В 1955 году их начали сносить, и часовня ушла последней. Теперь там играют дети."
+ },
+ "looks": [
+  {
+   "from": 1901,
+   "to": 1955,
+   "sure": "document",
+   "src": [
+    "photo",
+    "photo17",
+    "calmeiro"
+   ],
+   "text": "Chapel: a small whitewashed front, about as wide as a house, with a corner pilaster at each side, a moulded cornice with scroll steps rising to a single open bell arch, small stone finials at the corners. A round-headed double door in a stone frame, a small oval-topped window each side. Tiled roof. It stands in the row, set back behind a small open space with a tall palm. Houses to the right: one floor, whitewashed, a door between two windows repeated, low tiled roof running on in one line, bare gable end; the street slopes. Another photograph of about 1950 shows tram rails in it."
+  },
+  {
+   "from": 1898,
+   "to": 1955,
+   "sure": "document",
+   "src": [
+    "calmeiro"
+   ],
+   "text": "The quarter: nine houses along the old Montarroio road and six along today's Rua Trindade Coelho, those six broken by the chapel and its small square; gardens between the rows."
+  }
+ ],
+ "pictures": [
+  "coimbra/c1900-1955-workers-quarter-chapel-and-houses-coimbra-274.jpg",
+  "gaps1/c1945-1955-workers-quarter-and-slaughterhouse-sn-17-gaps1-315.jpg"
+ ],
+ "open": [
+  "The architect of the houses and the chapel is not named in what we read; the plans of 1897 are in the town archive (AHMC, Bairro Operário do Bispo-Conde).",
+  "The queen's letter is quoted by A. J. Ramos (1995) without its date, and we read him only as the blog prints him. How much she paid is not told.",
+  "The year the chapel itself was pulled down is not given; only that it was the last to go after 1955 and that a new church stood near by in the 1960s or 1970s. Our 1960 is a guess.",
+  "First in the country or first in the town? The title of the blog's page on Ramos says the country; Calmeiro says only that it was the first workers' quarter of Coimbra.",
+  "The thesis of 2014 as printed by the blog counts seven and six houses, the book of 2021 nine and six; fifteen fits the second.",
+  "The image outside the church: the main text of the thesis of 2013 calls it the one from the chapel; its talk with the parish priest says a parishioner of the quarter made it and calls it the Immaculate Heart of Mary.",
+  "J. B. Carvalho, História do Bairro Operário Bispo-Conde, in Arquivo Coimbrão XVIII (1963), pp. 139-170, is on paper only. It should answer most of these questions.",
+  "The place of the chapel on the map is ours, from the street and the garden of today; it may be 30 m off."
+ ],
+ "sources": [
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "194-198",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "bairro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos Planos: Coimbra 1834-1924 (tese) (printed in the blog A' Cerca de Coimbra)",
+   "year": 2014,
+   "page": "353-356",
+   "url": "https://arquivo.pt/noFrame/replay/20230824121908/https://acercadecoimbra.blogs.sapo.pt/coimbra-bairro-operario-144683",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-bairro-operario-144683.html"
+  },
+  {
+   "id": "monteiro",
+   "author": "João Monteiro",
+   "title": "Arquitetura religiosa contemporânea em Portugal (dissertação, Universidade de Coimbra; partly after a talk with the parish priest, 19 April 2013)",
+   "year": 2013,
+   "page": "59; conversation with the parish priest, 19 April 2013, near p. 131",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24412",
+   "read": "pages",
+   "file": "library/monteiro-igrejas/monteiro-2013-arquitetura-religiosa-contemporanea-em-portugal-dissertacao-monteiro-igrejas.pdf"
+  },
+  {
+   "id": "photo",
+   "author": "Câmara Municipal de Coimbra (Imagoteca), AG-0211",
+   "title": "Bairro Manuel de Bastos Pina (photograph)",
+   "page": "the chapel, the palm and the row of houses; the book of 2021 dates it to the early 20th century, the tall palm speaks for later",
+   "read": "whole",
+   "file": "images/coimbra/c1900-1955-workers-quarter-chapel-and-houses-coimbra-274.jpg"
+  },
+  {
+   "id": "ramos",
+   "author": "A. J. Ramos",
+   "title": "O Bispo de Coimbra D. Manuel Correia de Bastos Pina (printed in the blog A' Cerca de Coimbra)",
+   "year": 1995,
+   "page": "183-184",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171332/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-o-primeiro-bairro-operario-do-4315",
+   "read": "pages",
+   "file": "library/found/pics-alta/ac/coimbra-e-o-primeiro-bairro-operario-do-4315.html"
+  },
+  {
+   "id": "photo17",
+   "author": "Câmara Municipal de Coimbra (Imagoteca), SN-17",
+   "title": "Bairro operário and slaughterhouse (photograph, about 1950)",
+   "year": 1950,
+   "page": "the street with tram rails",
+   "read": "whole",
+   "file": "images/gaps1/c1945-1955-workers-quarter-and-slaughterhouse-sn-17-gaps1-315.jpg"
+  }
+ ],
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "monteiro"
+   ],
+   "text": {
+    "en": "Outside the new church stands an image of the Virgin from the old days. The parish says a man of the workers' quarter made it with his own hands. The Italian fathers who later had the parish ordered a finer one to take its place. The people would not have it, and the home-made one stayed.",
+    "pt": "No exterior da igreja nova está uma imagem da Virgem do tempo antigo. Na paróquia diz-se que a fez por suas mãos um homem do bairro operário. Os padres italianos que mais tarde tiveram a paróquia encomendaram outra, melhor, para a substituir. O povo não a quis, e ficou a feita em casa.",
+    "ru": "У новой церкви стоит на улице статуя Девы из прежних времён. В приходе говорят, что её своими руками сделал житель рабочего посёлка. Итальянские священники, которым потом достался приход, заказали другую, лучше сделанную, ей на замену. Люди её не приняли, и осталась самодельная."
+   }
+  }
+ ]
+}

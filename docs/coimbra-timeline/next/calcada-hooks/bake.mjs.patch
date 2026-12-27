@@ -1,0 +1,11 @@
+--- a/scripts/town/bake.mjs
++++ b/scripts/town/bake.mjs
+@@ -24,7 +24,7 @@
+ }
+ export function townOf(city, year, ground, after = laterTown(year)) {
+   const all = cityIn(city, year), now = { ...all, streets: joined(all.streets, year) }, monuments = now.monuments.map((m) => settled(m, ground));
+-  const houses = setHouses({ ...now, monuments }, year, ground, undefined, undefined, after);
++  const houses = setHouses({ ...now, monuments, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, undefined, undefined, after);
+   return { year, streets: fitted(now.streets, houses, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
+ }
+ /** The relief of a snapshot (RELIEF: this one for all of them; LANDS: a folder of lands not yet in public/); one that has none of its own yet stands on Aeminium's. */

@@ -1,0 +1,9 @@
+19.4 ["1.000",17,5629]
+errors []
+bus: Rua da Sofia          fps 55 median 18.2 p95 18.5 p99 18.8 worst 19.2 over 34 ms 0.0%
+bus: Couraca de Lisboa     fps 55 median 18.2 p95 18.6 p99 18.8 worst 18.9 over 34 ms 0.0%
+bus: Avenida Navarro       fps 55 median 18.3 p95 18.6 p99 18.7 worst 19.0 over 34 ms 0.0%
+round: se-velha            fps 55 median 18.2 p95 18.5 p99 18.8 worst 19.0 over 34 ms 0.0%
+round: santa-cruz          fps 55 median 18.3 p95 18.5 p99 18.8 worst 19.0 over 34 ms 0.0%
+fps over all 55.2
+[]

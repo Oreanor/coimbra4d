@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
+import { existsSync, readFileSync } from 'node:fs';
+import type { House, Street, Town } from '../lib/town/city.ts';
+import { GROWS, REACH, handedYards, inLand, yardsOf, type Yards } from '../lib/town/yards.ts';
+import { YEARS } from '../lib/town/years.ts';
+
+// The ground between the houses (lib/town/yards.ts): what the rule must keep to in any year.
+
+const at = (y: Yards, x: number, z: number) => { const i = Math.floor((x - y.x0) / y.cell), j = Math.floor((z - y.z0) / y.cell), k = (j * y.wide + i) * 4; assert.ok(i >= 0 && j >= 0 && i < y.wide && j < y.high, `${x}, ${z} is off the chart`); return { bare: y.data[k] / 255, what: y.data[k + 1] / 255, edge: (y.data[k + 2] - 128) / 16, rows: y.data[k + 3] >> 2, grows: GROWS[y.data[k + 3] & 3] }; };
+const house = (id: number, x: number, z: number, turn = 180): House => ({ id, at: [x, z], turn, w: 7, d: 9, floors: 2, kind: 'house', wall: 'limewash', roof: 'gable', seed: id * 7919 + 13, level: 0 }) as unknown as House;
+const lane: Street = { id: 'lane', kind: 'lane', width: 5, line: [[-60, 0], [60, 0]] } as unknown as Street;
+/** a row of houses on both sides of a lane, and one far from any */
+const row = (year: number, more: Partial<Town> = {}): Town => ({ year, streets: [lane], walls: [], monuments: [], houses: [...Array.from({ length: 12 }, (_, i) => [house(i + 1, -48 + i * 8, 3.2, 0), house(i + 40, -48 + i * 8, -3.2, 180)]).flat(), house(99, 20, 160)], ...more }) as Town;
+
+test('a way of earth is bare all along, a house stands on bare ground, and the meadow comes back softly', () => {
+  const y = yardsOf(row(1500));
+  for (let x = -58; x < 58; x += 1.5) { const on = at(y, x, 0.3); assert.equal(on.bare, 1); assert.ok(on.edge < -0.8, `${on.edge}`); assert.ok(on.what > 0.2 && on.what < 0.6); }
+  // by the walls the ground is trodden
+  for (let i = 0; i < 12; i++) assert.ok(at(y, -48 + i * 8, 13.4).bare > 0.5);
+  // out from the town: bare ground, then less, then none, with no step on the way
+  for (const x of [-40, 0, 24]) { let last = 1; for (let z = 13; z < 45; z += y.cell) { const { bare } = at(y, x, z); assert.ok(Math.abs(bare - last) < 0.6, `a step at ${x}, ${z}`); last = bare; } assert.equal(last, 0); }
+});
+test('it is the same each time, and no larger than it is let be', () => {
+  const town = row(1660), a = yardsOf(town), b = yardsOf(structuredClone(town));
+  assert.deepEqual(a, b);
+  const small = yardsOf(town, 9000);
+  assert.ok(small.wide * small.high < 9600); assert.ok(small.cell > 1); assert.equal(small.data.length, small.wide * small.high * 4);
+  assert.equal(handedYards(a)[0], a.data.buffer);
+  assert.deepEqual([...yardsOf({ ...town, houses: [], streets: [], monuments: [] }).data], [0, 128, 255, 0]);
+});
+test('gardens keep off the walls and the ways', () => {
+  for (const year of [1000, 1500, 1777, 1934]) {
+    const y = yardsOf(row(year)); let gardens = 0;
+    for (let k = 0; k < y.data.length; k += 4) if (y.data[k + 1] > 215) { gardens++; assert.ok(y.data[k + 2] > 128 + 12, `${year}: a bed against a wall or on a way`); }
+    assert.ok(gardens > 60, `${year}: ${gardens} places of gardens`);
+  }
+});
+test('today the yards by the blocks are paved, and before the 19th century hardly any', () => {
+  const share = (year: number) => { const y = yardsOf(row(year)); let laid = 0, all = 0; for (let k = 0; k < y.data.length; k += 4) if (y.data[k + 2] > 128 && y.data[k + 2] < 160 && y.data[k] > 200) { all++; if (y.data[k + 1] < 40) laid++; } return laid / all; };
+  assert.ok(share(2026) > 0.35, `${share(2026)}`); assert.ok(share(1500) < 0.2, `${share(1500)}`);
+});
+test('only ways of the bare ground itself are left to it', () => {
+  assert.equal(inLand(lane, 1500), true); assert.equal(inLand(lane, 2026), false);
+  assert.equal(inLand({ ...lane, kind: 'bridge' }, 1500), false); assert.equal(inLand({ ...lane, kind: 'steps' }, 1500), false);
+  assert.equal(inLand({ ...lane, line: [[0, 0], [REACH + 10, 0]] }, 1500), false, 'one that goes on past the chart is built');
+});
+test('the towns there are: all on their charts, their ways bare, their edges off the chart’s own', () => {
+  for (const { id, year } of YEARS) {
+    const file = new URL(`../public/${id}/town.json.gz`, import.meta.url);
+    if (!existsSync(file)) continue;
+    const town = JSON.parse(gunzipSync(readFileSync(file)).toString()) as Town, y = yardsOf(town, 700_000);
+    for (const s of town.streets) if (inLand(s, year) && s.kind !== 'square' && s.width > y.cell * 2.5) for (const [x, z] of s.line) assert.equal(at(y, x, z).bare, 1, `${year} ${s.id}`);
+    for (let i = 0; i < y.wide; i++) for (const j of [0, y.high - 1]) assert.ok(y.data[(j * y.wide + i) * 4] < 40, `${year}: the chart ends in a yard`);
+  }
+});

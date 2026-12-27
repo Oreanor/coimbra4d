@@ -1,0 +1,429 @@
+{
+ "id": "santa-ana",
+ "kind": "convent",
+ "name": {
+  "en": "Convent of Santa Ana, now barracks",
+  "pt": "Convento de Santa Ana, hoje quartel",
+  "ru": "Монастырь Санта-Ана, ныне казармы"
+ },
+ "also": [
+  "Convento de Sant'Ana",
+  "Quartel de Santana"
+ ],
+ "at": [
+  -8.418468,
+  40.2054
+ ],
+ "atSure": "sure",
+ "of": [
+  "santa-ana-barracks"
+ ],
+ "stands": "altered",
+ "from": 1600,
+ "short": {
+  "en": "A convent on the hill beyond the aqueduct, built in 1600-1610 for nuns whom the river had driven from its bank. The last of them left in 1885. Since then it has been a barracks, much rebuilt, and the army is still in it.",
+  "pt": "Convento na colina para lá do aqueduto, construído em 1600-1610 para freiras que o rio expulsara da margem. A última saiu em 1885. Desde então é quartel, muito transformado, e o exército ainda lá está.",
+  "ru": "Монастырь на холме за акведуком, построенный в 1600–1610 годах для монахинь, которых река согнала с берега. Последняя ушла в 1885 году. С тех пор здесь казармы, сильно перестроенные, и армия в них до сих пор."
+ },
+ "life": [
+  {
+   "year": 1600,
+   "what": "founded",
+   "patron": "D. Afonso de Castelo Branco, bispo-conde",
+   "sure": "document",
+   "src": [
+    "capelo",
+    "guia",
+    "ferreira"
+   ],
+   "text": {
+    "en": "On 23 June the bishop-count Afonso de Castelo Branco laid the first stone on a threshing floor called Eira das Patas. A bishop before him had the ground bought and a spring piped to it; another had left money for the wall.",
+    "pt": "A 23 de junho, o bispo-conde D. Afonso de Castelo Branco lançou a primeira pedra no sítio da Eira das Patas. Um bispo anterior fizera comprar o terreno e encanar para lá uma nascente; outro deixara dinheiro para o muro.",
+    "ru": "23 июня епископ-граф Афонсу де Каштелу-Бранку заложил первый камень на месте, которое звали Эйра-даш-Паташ. Один из прежних епископов велел купить землю и провести к ней родник, другой оставил деньги на ограду."
+   }
+  },
+  {
+   "year": 1610,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "capelo",
+    "guia",
+    "dina1"
+   ],
+   "text": {
+    "en": "On 13 February, after nine and a half years of work, the nuns came up from the farm at São Martinho. They took the habit of the hermits of Saint Augustine, and a nun from Lisbon, Hierónima, became prioress.",
+    "pt": "A 13 de fevereiro, após nove anos e meio de obras, as freiras vieram da quinta de São Martinho. Tomaram o hábito das eremitas de Santo Agostinho, e uma freira de Lisboa, D. Hierónima, foi a prioresa.",
+    "ru": "13 февраля, после девяти с половиной лет стройки, монахини перебрались сюда из имения Сан-Мартинью. Они приняли облачение отшельниц святого Августина, а настоятельницей стала монахиня из Лиссабона, Иеронима."
+   }
+  },
+  {
+   "year": 1610,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "guia"
+   ],
+   "text": {
+    "en": "The bishop tried to join the nuns of Semide to this house. On 5 April he was ordered to send nearly all of them back.",
+    "pt": "O bispo tentou juntar a esta casa as freiras de Semide. A 5 de abril mandaram-lhe devolver quase todas.",
+    "ru": "Епископ попробовал присоединить к этой обители монахинь из Семиде. 5 апреля ему велели вернуть почти всех."
+   }
+  },
+  {
+   "year": 1644,
+   "what": "visit",
+   "sure": "scholar",
+   "src": [
+    "dina1"
+   ],
+   "text": {
+    "en": "The young Josefa de Óbidos lived here and had lessons in painting. Prints of Saint Catherine and Saint Joseph, thought her earliest work, are of 1644. In 1653 she went home to Óbidos and became a well-known painter.",
+    "pt": "A jovem Josefa de Óbidos viveu aqui e teve lições de pintura. As gravuras de Santa Catarina e São José, tidas como a sua obra mais antiga, são de 1644. Em 1653 voltou para Óbidos e tornou-se pintora conhecida.",
+    "ru": "Здесь жила юная Жозефа де Обидуш и училась живописи. Гравюры со святой Екатериной и святым Иосифом, которые считают её самой ранней работой, сделаны в 1644 году. В 1653-м она вернулась в Обидуш и стала известной художницей."
+   }
+  },
+  {
+   "year": 1810,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "capelo"
+   ],
+   "text": {
+    "en": "The nuns fled before the French, who came on 1 October. What they had buried was found and taken; doors, windows and the chapels of the cloister were broken. The nuns put the loss at 60,000 cruzados.",
+    "pt": "As freiras fugiram antes da chegada dos franceses, a 1 de outubro. O que tinham enterrado foi descoberto e levado; portas, janelas e as capelas do claustro foram partidas. As freiras avaliaram a perda em 60 000 cruzados.",
+    "ru": "Монахини бежали от французов, вошедших 1 октября. Всё, что они закопали, нашли и унесли; двери, окна и часовни клуатра разбили. Убыток монахини оценили в 60 000 крузаду."
+   }
+  },
+  {
+   "year": 1834,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "capelo",
+    "dina1"
+   ],
+   "text": {
+    "en": "No more novices could be taken. The nuns who were there might stay until the last of them died.",
+    "pt": "Deixou de se poder receber noviças. As freiras que lá estavam podiam ficar até morrer a última.",
+    "ru": "Принимать послушниц запретили. Тем, кто уже жил здесь, позволили остаться до смерти последней."
+   }
+  },
+  {
+   "year": 1885,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "capelo",
+    "ferreira",
+    "dina1"
+   ],
+   "text": {
+    "en": "On 6 June the last prioress, Maria José de Carvalho, left for the college of the Ursulines. She had come here at the age of seven. On 6 July the State took the house, and on 13 August gave it to the army.",
+    "pt": "A 6 de junho, a última prelada, D. Maria José de Carvalho, saiu para o colégio das Ursulinas. Tinha entrado aqui aos sete anos. A 6 de julho, o Estado tomou posse da casa e, a 13 de agosto, entregou-a ao exército.",
+    "ru": "6 июня последняя настоятельница, Мария Жозе де Карвалью, уехала в колледж урсулинок. Сюда она пришла семилетней. 6 июля дом взяло государство, а 13 августа передало армии."
+   }
+  },
+  {
+   "year": 1905,
+   "until": 1911,
+   "what": "rebuilt",
+   "patron": "Ministério da Guerra",
+   "sure": "document",
+   "src": [
+    "ferreira2",
+    "calmeiro"
+   ],
+   "text": {
+    "en": "The army began to make the convent into barracks. Two cloisters became one yard, the front was built anew and the belfry went. Work stopped after a few weeks and went on again only in April 1911.",
+    "pt": "O exército começou a transformar o convento em quartel. Dois claustros deram lugar a uma só parada, a frente fez-se de novo e o campanário desapareceu. As obras pararam ao fim de poucas semanas e só recomeçaram em abril de 1911.",
+    "ru": "Армия начала превращать монастырь в казармы. Два клуатра стали одним двором, фасад построили заново, колокольня исчезла. Через несколько недель работы встали и возобновились только в апреле 1911 года."
+   }
+  },
+  {
+   "year": 1911,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "ferreira2",
+    "calmeiro"
+   ],
+   "text": {
+    "en": "On 3 October the 23rd Infantry Regiment moved in from the Colégio da Graça in Rua da Sofia, where it had been since 1884.",
+    "pt": "A 3 de outubro, o Regimento de Infantaria 23 mudou-se para aqui, vindo do Colégio da Graça, na Rua da Sofia, onde estava desde 1884.",
+    "ru": "3 октября сюда из колледжа Граса на улице Софии перешёл 23-й пехотный полк, стоявший там с 1884 года."
+   }
+  },
+  {
+   "year": 1926,
+   "until": 1965,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "ferreira2"
+   ],
+   "text": {
+    "en": "The 23rd left for Funchal. Light infantry and machine-gunners followed one another here; then the 12th Infantry Regiment had the house for 26 years, until it was disbanded in 1965.",
+    "pt": "O 23 partiu para o Funchal. Sucederam-se aqui caçadores e metralhadoras; depois, o Regimento de Infantaria 12 teve a casa durante 26 anos, até ser extinto em 1965.",
+    "ru": "23-й полк ушёл в Фуншал. Сменяли друг друга егеря и пулемётчики, а потом 26 лет здесь стоял 12-й пехотный полк, распущенный в 1965 году."
+   }
+  },
+  {
+   "year": 1993,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "ferreira2",
+    "brigade"
+   ],
+   "text": {
+    "en": "On 7 June the house became the headquarters of the army's Light Intervention Brigade, which since 2006 is called simply the Intervention Brigade.",
+    "pt": "A 7 de junho, a casa passou a ser o quartel-general da Brigada Ligeira de Intervenção, que desde 2006 se chama só Brigada de Intervenção.",
+    "ru": "7 июня здесь разместился штаб лёгкой бригады вмешательства; с 2006 года она зовётся просто бригадой вмешательства."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1600,
+   "to": 1885,
+   "who": {
+    "en": "The nuns of Santa Ana, hermits of Saint Augustine",
+    "pt": "As freiras de Santa Ana, eremitas de Santo Agostinho",
+    "ru": "Монахини Санта-Аны, отшельницы святого Августина"
+   },
+   "how": {
+    "en": "Built for them by the bishop-count Afonso de Castelo Branco, who chose to be buried in their church.",
+    "pt": "Construído para elas pelo bispo-conde D. Afonso de Castelo Branco, que quis ser sepultado na sua igreja.",
+    "ru": "Построен для них епископом-графом Афонсу де Каштелу-Бранку, который пожелал быть похороненным в их церкви."
+   },
+   "sure": "document",
+   "src": [
+    "capelo",
+    "guia"
+   ]
+  },
+  {
+   "from": 1885,
+   "who": {
+    "en": "The State: the army",
+    "pt": "O Estado: o exército",
+    "ru": "Государство: армия"
+   },
+   "how": {
+    "en": "Taken over by the Treasury when the last nun left, on 6 July 1885, and given to the Ministry of War on 13 August; the church and the grounds were first left out.",
+    "pt": "Passou para a Fazenda quando saiu a última freira, a 6 de julho de 1885, e para o Ministério da Guerra a 13 de agosto; a igreja e a cerca ficaram de início de fora.",
+    "ru": "Перешёл казне, когда ушла последняя монахиня, 6 июля 1885 года, а 13 августа — военному министерству; церковь и землю сначала не отдали."
+   },
+   "sure": "document",
+   "src": [
+    "capelo",
+    "ferreira",
+    "brigade"
+   ]
+  }
+ ],
+ "best": {
+  "from": 1610,
+  "to": 1810,
+  "sure": "document",
+  "src": [
+   "dina1",
+   "dina3",
+   "guia"
+  ],
+  "text": {
+   "en": "In its first two centuries the house had land as far as the Penedo da Saudade and water of its own, piped from the Cidral spring. Its kitchen, as later account books show, made rice pudding, almonds, quince paste, fruit sweets, buns called arrufadas and cakes named after Saint Anne. Girls could be brought up here without taking the veil, as the painter Josefa de Óbidos was.",
+   "pt": "Nos dois primeiros séculos, a casa tinha terras até ao Penedo da Saudade e água própria, encanada da nascente do Cidral. Da cozinha, dizem contas mais tardias, saíam arroz-doce, amêndoas, marmelada, doces de fruta, arrufadas e os bolos de Sant'Ana. Aqui podiam educar-se raparigas sem tomar o véu, como a pintora Josefa de Óbidos.",
+   "ru": "В первые два века земли обители доходили до Пенеду-да-Саудаде, и была своя вода из родника Сидрал. На кухне, судя по более поздним счетам, делали рисовый пудинг, миндаль, айвовый мармелад, фруктовые сладости, булочки-арруфадаш и пирожные святой Анны. Девочек здесь растили и без пострига, как художницу Жозефу де Обидуш."
+  }
+ },
+ "today": {
+  "sure": "document",
+  "src": [
+   "chaimite",
+   "coloquio",
+   "brigade"
+  ],
+  "text": {
+   "en": "A working barracks, the Quartel de Santana, seat of the army's Intervention Brigade. It is a military site; we found no visiting hours.",
+   "pt": "Quartel em serviço, o Quartel de Santana, sede da Brigada de Intervenção do exército. É um espaço militar; não encontrámos horário de visita.",
+   "ru": "Действующие казармы Сантана, штаб бригады вмешательства. Это военный объект; часов посещения мы не нашли."
+  },
+  "year": 2026
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "dina2",
+    "dina3"
+   ],
+   "text": {
+    "en": "The house kept books for its sick room. From 1859 to 1871 two things cost most, and almost the same: leeches, 36,980 réis, and sweets, above all squash jam, 36,910 réis. Third came milk, often asses' milk.",
+    "pt": "A casa tinha contas da enfermaria. De 1859 a 1871, duas coisas custaram mais, e quase o mesmo: sanguessugas, 36 980 réis, e doces, sobretudo de chila, 36 910 réis. Em terceiro vinha o leite, muitas vezes de burra.",
+    "ru": "Обитель вела счета своей больницы. С 1859 по 1871 год дороже всего обошлись две вещи, и почти одинаково: пиявки — 36 980 рейсов и сладкое, прежде всего варенье из тыквы шила, — 36 910. На третьем месте было молоко, часто ослиное."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "dina1"
+   ],
+   "text": {
+    "en": "The convent is gone from sight, but its two stone doorways are not: one now leads into the church of São João de Almedina, the other into the Machado de Castro museum.",
+    "pt": "O convento perdeu a sua cara antiga, mas os dois portais de pedra não se perderam: um dá hoje entrada à igreja de São João de Almedina, o outro ao Museu Machado de Castro.",
+    "ru": "Прежнего облика у монастыря нет, но два его каменных портала целы: один ведёт теперь в церковь Сан-Жуан-де-Алмедина, другой — в музей Машаду де Каштру."
+   }
+  }
+ ],
+ "told": {
+  "en": "For almost fifty years the nuns of Santa Ana lived on a borrowed farm, because the river had taken their first house. On 23 June 1600 Bishop Afonso de Castelo Branco laid the first stone of a new one, on a hill where no flood could come. They moved in on 13 February 1610. The house was large and plain: two cloisters, a church, a wall round wide grounds. In the 1640s a girl called Josefa had her lessons here; she became the painter Josefa de Óbidos. The nuns were known for their buns. In 1810 they fled from the French, and all they had buried was dug up and carried off. After 1834 no one new could enter. The last prioress had come as a child of seven; on 6 June 1885 she left, taking a few things to remember it by. The army moved in, joined the two cloisters into one yard and built a new front. Soldiers are there still.",
+  "pt": "Durante quase cinquenta anos, as freiras de Santa Ana viveram numa quinta emprestada, porque o rio lhes levara a primeira casa. A 23 de junho de 1600, o bispo D. Afonso de Castelo Branco lançou a primeira pedra de outra, numa colina onde nenhuma cheia chegava. Mudaram-se a 13 de fevereiro de 1610. A casa era grande e simples: dois claustros, uma igreja, um muro à volta de uma cerca larga. Nos anos 1640 aprendeu aqui uma rapariga chamada Josefa; foi a pintora Josefa de Óbidos. As freiras eram conhecidas pelas arrufadas. Em 1810 fugiram dos franceses, e tudo o que tinham enterrado foi descoberto e levado. Depois de 1834, ninguém mais pôde entrar. A última prelada viera em criança, aos sete anos; a 6 de junho de 1885 saiu, com algumas lembranças. O exército instalou-se, juntou os dois claustros numa parada e fez uma frente nova. Os soldados ainda lá estão.",
+  "ru": "Почти пятьдесят лет монахини Санта-Аны жили в чужом имении, потому что первый дом забрала река. 23 июня 1600 года епископ Афонсу де Каштелу-Бранку заложил новый, на холме, куда не доходил ни один разлив. Въехали 13 февраля 1610 года. Дом был большой и простой: два клуатра, церковь, широкая земля за оградой. В 1640-х здесь училась девочка Жозефа — будущая художница Жозефа де Обидуш. Монахини славились своими булочками. В 1810 году они бежали от французов, и всё, что закопали, нашли и унесли. После 1834 года никого нового принимать было нельзя. Последняя настоятельница пришла сюда ребёнком, семи лет; 6 июня 1885 года она ушла, взяв кое-что на память. Въехала армия, соединила два клуатра в один двор и построила новый фасад. Солдаты здесь до сих пор."
+ },
+ "looks": [
+  {
+   "from": 1610,
+   "to": 1905,
+   "sure": "document",
+   "src": [
+    "dina1",
+    "capelo"
+   ],
+   "text": "A large plain square of white two-storey wings round two cloisters and two service yards. Below: church, guests' entry, turning box and grilles, refectory, kitchen, pharmacy. Above: dormitories, novices' house, sick rooms. Outside: servants' houses, barn, oven, stores and a walled ground reaching to the Penedo da Saudade."
+  },
+  {
+   "from": 1610,
+   "to": 1905,
+   "sure": "document",
+   "src": [
+    "dina1",
+    "guia"
+   ],
+   "text": "The church lies along the north front; its long wall has a row of arched windows and two rich stone doorways with columns, the chief one up a few steps. A small belfry stands on the roof at one end. Inside, a vault with the bishop's arms, a lion; a gilded nuns' choir hung with oil paintings; the bishop's tomb a slab on four lions."
+  },
+  {
+   "from": 1911,
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": "A barracks of two floors round one great yard, with a long new front of even windows to the west and no bell tower."
+  }
+ ],
+ "pictures": [
+  "coimbra/c1860-1910-convent-of-santa-ana-and-colegio-de-tomar-coimbra-286.jpg",
+  "coimbra/c1600-1910-convent-of-santa-ana-north-front-coimbra-285.jpg",
+  "coimbra/1873-1874-convent-of-santa-ana-and-grounds-coimbra-304.jpg",
+  "alta/c1945-1960-santana-convent-and-prison-alta-78.jpg",
+  "coimbra/1905-santa-ana-barracks-plan-coimbra-305.jpg",
+  "alta/c1900-1920-postcard-aqueduct-and-santa-anna-alta-176.jpg"
+ ],
+ "open": [
+  "Who drew the convent is not named by the books read.",
+  "When exactly the church lost its worship and its altars: an altarpiece and the choir stalls are said to be in the parish church of Oiã; the year was not found.",
+  "Two books on the house could not be read: Catarina Carvalho, Sant'Ana de Coimbra das eremitas descalças (2002), and Ferreira and Caldeira, Sant'Anna. Três séculos de Convento, um século de Quartel (2006), known here only in extracts."
+ ],
+ "sources": [
+  {
+   "id": "capelo",
+   "author": "Ludovina Cartaxo Capelo, Arquivo da Universidade de Coimbra",
+   "title": "Convento de Santa Ana de Coimbra (inventory)",
+   "year": 2006,
+   "url": "https://www.uc.pt/site/assets/files/1180791/conv_santaana_coimbra.pdf",
+   "read": "whole",
+   "file": "library/web/uc-pt-site-assets-files-1180791-conv-santaana-coimbra-pdf-36f457/ludovina-cartaxo-capelo-2006-convento-de-santa-ana-de-coimbra-inventory-web-36f457.pdf"
+  },
+  {
+   "id": "guia",
+   "author": "Augusto Mendes Simões de Castro",
+   "title": "Guia historico do viajante em Coimbra e arredores",
+   "year": 1867,
+   "page": "pp. 142-145 and notes",
+   "url": "https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt",
+   "read": "pages",
+   "file": "library/found/castle-words/ia/guia1867.txt"
+  },
+  {
+   "id": "ferreira",
+   "author": "J. M. V. A. Ferreira; J. R. M. Caldeira",
+   "title": "Sant'Anna. Três séculos de Convento, um século de Quartel (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2006,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171115/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santana-evolucao-ao-381940",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-de-santana-evolucao-ao-381940.html"
+  },
+  {
+   "id": "ferreira2",
+   "author": "J. M. V. A. Ferreira; J. R. M. Caldeira",
+   "title": "Sant'Anna. Três séculos de Convento, um século de Quartel: the barracks years (as quoted by the blog A'Cerca de Coimbra)",
+   "year": 2006,
+   "page": "p. 112 and before",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171116/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santana-o-tempo-de-382255",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-de-santana-o-tempo-de-382255.html"
+  },
+  {
+   "id": "dina1",
+   "author": "Dina de Sousa",
+   "title": "Comer e curar no Convento de Santa Ana de Coimbra (1859 a 1871) (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171110/https://acercadecoimbra.blogs.sapo.pt/coimbra-convento-de-santa-ana-379286",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-convento-de-santa-ana-379286.html"
+  },
+  {
+   "id": "dina2",
+   "author": "Dina de Sousa",
+   "title": "Comer e curar no Convento de Santa Ana de Coimbra: tratamento das doentes 1 (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171651/https://acercadecoimbra.blogs.sapo.pt/coimbra-mosteiro-de-santa-ana-380399",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-mosteiro-de-santa-ana-380399.html"
+  },
+  {
+   "id": "dina3",
+   "author": "Dina de Sousa",
+   "title": "Comer e curar no Convento de Santa Ana de Coimbra: tratamento das doentes 2 (as quoted by the blog A'Cerca de Coimbra)",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171651/https://acercadecoimbra.blogs.sapo.pt/coimbra-mosteiro-de-santa-ana-380816",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-mosteiro-de-santa-ana-380816.html"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "pp. 212-214",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "brigade",
+   "author": "Wikipedia",
+   "title": "Intervention Brigade (Portugal)",
+   "url": "https://en.wikipedia.org/wiki/Intervention_Brigade_(Portugal)",
+   "read": "whole",
+   "file": "library/web/en-wikipedia-org-wiki-intervention-brigade-portugal-bb530e/original.html"
+  },
+  {
+   "id": "chaimite",
+   "author": "Lusa / Executive Digest",
+   "title": "25 Abril. Chaimite da Revolução dos Cravos percorre Coimbra este sábado",
+   "year": 2024,
+   "url": "https://executivedigest.sapo.pt/25-abril-chaimite-da-revolucao-dos-cravos-percorre-coimbra-este-sabado/",
+   "read": "whole",
+   "file": "library/web/executivedigest-sapo-pt-25-abril-chaimite-da-revolucao-dos-cravos-perc-772c5d/original.html"
+  },
+  {
+   "id": "coloquio",
+   "author": "Revista de História da Sociedade e da Cultura 18",
+   "title": "Colóquio Portugal / Novas Museologias: Museus Militares. Comando da Brigada de Intervenção, Convento de Sant'Ana (Coimbra)",
+   "year": 2018,
+   "page": "p. 1",
+   "url": "https://impactum-journals.uc.pt/rhsc/article/download/1645-2259_18_33/5325",
+   "read": "pages",
+   "file": "library/web/impactum-journals-uc-pt-rhsc-article-download-1645-2259-18-33-5325-c5ec7c/revista-de-historia-da-2018-coloquio-portugal-novas-museologias-museus-militares-web-c5ec7c.pdf"
+  }
+ ]
+}

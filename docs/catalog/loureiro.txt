@@ -1,0 +1,162 @@
+# ÍNDICE DAS GRAVURAS — том, страница указателя, лист, краткий предмет, возможная копия (снимки владельца)
+I|425|XVI–XVII|Panorama de Coimbra, fins do século XVI|231646?
+I|425|XXXII–XXXIII|Vista da cidade do Mosteiro Novo de Santa Clara
+I|425|7|Adelino Veiga
+I|425|15|Adolfo Coelho
+I|425|21|Adolfo Loureiro
+I|425|25|D. Afonso Castelo Branco
+I|425|33|D. Afonso Henriques
+I|425|41|D. Afonso Henriques, túmulo, Santa Cruz
+I|425|51|João Correia Aires de Campos
+I|425|57|Alameda de Camões vista da Porta-Férrea
+I|425|85|Antero de Quental
+I|425|95|Dr. António Henriques Seco
+I|425|101|Dr. António José Teixeira
+I|425|109|Torre de Almedina, norte|231542?
+I|425|117|Torre de Almedina, sul|231542?
+I|425|125|Arco de Almedina
+I|425|144–145|António Nobre, estudante
+I|425|160–161|António Nobre, inauguração do monumento
+I|425|176–177|Dr. António Henriques Seco, vereador
+I|425|192–193|Rua Costa Simões, escada do Colégio de S. Jerónimo
+I|425|208–209|Rua Costa Simões, fachada ocidental do Colégio de S. Jerónimo
+I|425|224–225|Rua Borges Carneiro, 1|231503?
+I|425|224–225|Rua Borges Carneiro, 2|231503?
+I|425|240–241|Rua Borges Carneiro, 3
+I|425|240–241|Rua do Cabido
+I|426|256–257|Praça do Comércio, Igreja de Santiago|231425
+I|426|272–273|Beco das Condeixeiras
+I|426|272–273|Rua das Cozinhas
+I|426|288–289|Rua Dr. Daniel de Matos, Colégio de S. Boaventura, nascente
+I|426|304–305|Rua Dr. Daniel de Matos, Colégio dos Lóios, poente|231347
+I|426|304–305|Eça de Queirós
+I|426|320–321|Rua Fernandes Tomás, Capela do Colégio da Estrela|231320
+I|426|352–353|Fragmento da planta geral de 1873–1874|231248
+I|426|368–369|Rua Dr. Guilherme Moreira, Colégio de Santo António da Pedreira
+I|426|384–385|Colégio de Santo António da Pedreira, claustrim
+I|426|400–401|Colégio de Santa Rita (Grilos), fachada ocidental
+# ÍNDICE DE ESTAMPAS
+II|433|2–3|Rua da Ilha
+II|433|16–17|Largo da Portagem e ponte de pedra de Santa Clara
+II|433|32–33|Sé Velha
+II|433|48–49|Arcos do Jardim|232224
+II|433|52–53|Rua José Falcão
+II|433|52–53|Rua Luís da Costa e Almeida
+II|433|64–65|Mosteiro e Igreja de Santa Cruz
+II|433|66–59 (?)|Rua Larga
+II|433|80–81|Paços do Concelho
+II|433|96–97|Fonte de Celas
+II|433|112–113|Penedo da Saudade, monumento a António Nobre
+II|433|118–119|D. Manuel Correia de Bastos Pina
+II|433|128–129|José Ferreira Marnoco e Sousa
+II|433|130–131|Augusto Filipe Simões
+II|433|136–137|Joaquim Martins de Carvalho
+II|433|144–145|António Augusto Gonçalves
+II|433|160–161|Praça do Comércio|232122
+II|433|176–177|Rua Nicolau Rui Fernandes, Mosteiro de Santa Cruz, norte
+II|433|192–193|Parque de Santa Cruz, entrada principal, Sereia|232055
+II|433|208–209|Torre de Santa Cruz|232029
+II|433|224–225|Ponte de Santa Clara, lado poente do Largo da Portagem
+II|433|226–227|Porta-Férrea
+II|433|240–241|Jogo da bola, Parque de Santa Cruz, Sereia|232004
+II|433|256–257|Raimundo Venâncio Rodrigues
+II|433|272–273|Praça de Sansão, Coruche, Sapateiros, Praça 8 de Maio, Visconde da Luz, Corvo|231928
+II|433|304–305|Rua Visconde da Luz e Praça 8 de Maio
+II|433|312–313|António de Vasconcelos
+II|433|322–323|Largo da Feira|231850
+II|433|358–359|Antigo Mosteiro de Santa Cruz
+II|434|360–361|Praça 8 de Maio, carros americanos de tração animal|231820
+II|434|376–377|Parque de Santa Cruz, Sereia|231746
+II|434|380–381|Memória da reconstrução manuelina da ponte
+II|434|384–385|Largo da Portagem antes do monumento a Joaquim António de Aguiar
+# Отдельные снимки статей, том, файл, страницы, ключи для поиска
+I|122407|45|Alberto Costa, Guedes, Penedos
+I|122418|46|Alberto Costa, Militares, Alberto de Oliveira
+I|122445|203|Câmara Pestana, Lájea Quente
+I|122454|204–205|Câmara Pestana, Penedos, Lájea Quente
+I|122529|260–261|Cortesias, Corvo, Pintores, Olarias
+I|122546|262–263|Corvo, Pedro Serrão, Olarias
+I|122604|322–323|Eça de Queirós, Eduardo Coelho, Pintadores
+I|122616|324–325|Mompilher, Sapateiros, Almoxarife
+I|122630|326–327|Saboaria, Sapateiros, Pintadores
+I|122643|328–329|Sapateiros, Sansão, Freiria
+I|122651|330–331|Eduardo Coelho, Arco da Rua dos Sapateiros
+I|122702|332–333|Arco da Rua dos Sapateiros, Largo da Freiria
+I|122717|401|Guerra Junqueiro, Guilherme Gomes Fernandes
+I|122730|402–403|Colchas, Guilherme Gomes Fernandes, Guilherme Alves Moreira, Pedreira
+II|122816|68|Lameira, Peliteiros
+II|122849|145|Militares
+II|122858|146–147|Militares, Mompilher, Colégio dos Militares
+II|122913|148–149|Militares, Moimentos, Mompiler, Borralho
+II|122943|209|Pela, Peliteiros
+II|122953|210–211|Peliteiros, Penedo
+II|123012|260–261|Rego de Água, Rego de Benfins, Saboaria
+II|123027|262–263|Saboaria, Santa Comba, Santa Maria
+# Остальные снимки статей 26.12.2026, 12:38-13:10; слова из architecture/toponimia/paginas.txt
+II|123813|404–405|Romal, Rosa Falcão, Rossio de Santa Clara
+II|123850|406–407|Rossio de Santa Clara
+II|123900|408–409|Rossio de Santa Clara
+II|123909|410–411|Rossio de Santa Clara
+II|123918|412–413|Rossio de Santa Clara, Avenida Sá da Bandeira
+II|123929|414–415|Avenida Sá da Bandeira
+II|123936|416–417|Avenida Sá da Bandeira, Avenida de Santa Cruz
+II|123944|418–419|Avenida Sá da Bandeira, Rua de Saragoça
+II|124021|380|Largo da Portagem
+II|124037|381|Largo da Portagem
+II|124052|382–383|Largo da Portagem (pillory, chapel)
+II|124111|384|Largo da Portagem
+II|124119|385|Largo da Portagem (Rua Nova da Rainha)
+II|124128|386–387|Largo da Portagem
+II|124139|388–389|Largo da Portagem (Príncipe D. Carlos)
+II|124152|390–391|Largo da Portagem (Miguel Bombarda)
+II|124159|392–393|Largo da Portagem (chapel, prison)
+II|124207|394–395|prison, Quinta de Santa Cruz
+II|124218|396–397|Quinta de Santa Cruz
+II|124227|398–399|Quinta de Santa Cruz, Praça da República
+II|124237|400–401|Quinta de Santa Cruz, Ribeira
+II|124314|280–281|Rua de Tomar, Torre de D. Joana, Rua da Traição
+I|124422|400|Guarda Inglesa, Rua Guerra Junqueiro
+I|124446|266–267|Rua do Cotovelo, Couraça da Estrela
+I|124452|268–269|Couraça da Estrela
+I|124458|270–271|Couraça da Estrela, Rua dos Coutinhos
+I|124506|272|Rua dos Coutinhos, photos (Cozinhas, Condeixeiras)
+I|124529|273|Rua dos Coutinhos
+I|124536|274–275|Rua dos Coutinhos
+I|124542|276–277|Rua dos Coutinhos, Arco do Deão Velho, Arco de D. Filipa
+I|124550|278–279|Rua dos Coutinhos, Rua das Cozinhas, Beco de Cristóvão Monteiro, Rua do Crucifixo
+I|124558|280–281|Rua da Cruz, Beco das Cruzes
+I|124632|112–113|Arco das Pedras, Arco de Almedina
+I|124639|114–115|Arco de Almedina (gate)
+I|124654|116–117|Arco de Almedina (tower)
+I|124702|118–119|Arco de Almedina
+I|124709|120–121|Arco de Almedina
+I|124715|122–123|Arco de Almedina (Arco da Constituição)
+I|124722|124–125|Arco de Almedina
+I|124737|126–127|Arco de Almedina, Arco Pequeno
+I|124743|128–129|Arco Pequeno
+I|124749|130–131|Arco Pequeno, Arco de Santiago, Largo de Almedina
+I|124757|132–133|Largo and Arco de Almedina
+I|124804|134–135|Largo and Arco de Almedina, Arco de Jorge Vaz
+I|124812|136–137|Arco de Jorge Vaz, Arco do Figueiredo, Rua do Arco do Ivo
+I|124820|138–139|Rua do Arco do Ivo, Arco do Monte, Arco Pintado
+I|124831|140–141|Arco Pintado, Arco Romano, Arcos do Jardim
+I|124837|142–143|Arcos do Jardim (aqueduct)
+I|124845|144|Arcos do Jardim, portrait of António Nobre
+I|124853|145|Arcos do Jardim (inscription)
+I|124902|146–147|Arcos do Jardim
+I|124909|148–149|Arcos do Jardim
+I|124918|150–151|Arcos do Jardim, Areal, Caminho do Areeiro, Arrabalde
+I|130355|368|Travessa de José António de Oliveira, Figueiral, Rua das Figueiras, Rua da Figueira Velha, Colégio de Santo António da Pedreira, Rua Dr. Guilherme Moreira
+I|130826|64–65|Rua da Alegria, Arco da Alegria (Nossa Senhora da Alegria)
+I|130831|66–67|Arco da Alegria (pulled down 1842, both inscriptions of 1720), Via Longa, Genicoca
+I|130837|68–69|Rua da Alegria (plan of 1845, Porto dos Bentos), Rua Alexandre Herculano
+I|130841|70–71|Rua Alexandre Herculano, Alfur, Algeara (vineyards, olives), Algezaria
+II|130907|172–173|Rua Nova, Travessa da Rua Nova, Rua Nova da Rainha
+II|130918|174–175|Rua Nova da Rainha, Rua Nova de El-Rei (São Sebastião), Beco do Observatório
+II|130932|270–271|Largo de São Sebastião, Rua de São Tomé, Rua do Sargento-Mor, Seguim
+II|130946|272|Largo da Sé Velha, old drawing of Praça de Sansão with Rua de Coruche and Rua dos Sapateiros
+II|130955|273|Largo da Sé Velha (council's house of audience, 1498)
+II|131007|274–275|Largo da Sé Velha, Avenida Sidónio Pais, Rua Simão de Évora, Rua de Simão Rangel
+II|131024|282–283|Rua do Arco da Traição, Rua da Travessa, Largo do Trovão, Vacariça, Vale Cabreira
+II|131034|402–403|Ribeira, Romal
+II|131043|404–405|Romal, Rosa Falcão, Rossio de Santa Clara

@@ -1,0 +1,49 @@
+{
+  "id": "fabrica-miranda",
+  "kind": "factory",
+  "name": {
+    "en": "Miranda pasta works",
+    "pt": "Fábrica Miranda",
+    "ru": "Макаронная фабрика Миранды"
+  },
+  "at": [-8.438398, 40.215461],
+  "atSure": "about",
+  "of": [],
+  "stands": "altered",
+  "from": 1901,
+  "short": {
+    "en": "José Vitorino Botelho de Miranda made pasta first in an old college, then in an old convent. In 1900-01 he moved to a mill of his own by the river, at Porto da Pedra.",
+    "pt": "José Vitorino Botelho de Miranda fez massas primeiro num antigo colégio, depois num antigo convento. Em 1900-01 mudou-se para uma fábrica sua, junto ao rio, no Porto da Pedra.",
+    "ru": "Жозе Виторину Ботелью де Миранда делал макароны сначала в бывшей коллегии, потом в бывшем монастыре. В 1900-01 годах он переехал на собственную фабрику у реки, в Порту-да-Педра."
+  },
+  "life": [
+    {"year": 1883, "about": true, "what": "event", "sure": "scholar", "src": ["anjinho"], "text": {"en": "Miranda is by now a partner of his brother-in-law José Marques Manso. Their pasta works is in the old college of Santo António da Estrela, above the Portagem.", "pt": "Miranda já é sócio do cunhado, José Marques Manso. A fábrica de massas deles está no antigo colégio da Estrela, por cima da Portagem.", "ru": "Миранда уже компаньон своего шурина Жозе Маркеша Мансу. Их макаронная мастерская работает в бывшей коллегии Эштрела, над площадью Портажень."}},
+    {"year": 1887, "what": "founded", "patron": "José Vitorino Botelho de Miranda", "sure": "scholar", "src": ["fio", "costa"], "text": {"en": "He opens a works of his own in part of the empty convent of São Francisco, across the bridge. A year later a woollen mill takes the rest of the building.", "pt": "Abre uma fábrica sua em parte do convento de São Francisco, do outro lado da ponte. Um ano depois, uma fábrica de lanifícios ocupa o resto.", "ru": "Он открывает собственное дело в части опустевшего монастыря Сан-Франсишку за мостом. Через год остальное здание занимает шерстяная фабрика."}},
+    {"year": 1901, "about": true, "what": "built", "patron": "José Vitorino Botelho de Miranda", "sure": "scholar", "src": ["fio", "costa", "gaspar"], "text": {"en": "The works crosses the river to Porto da Pedra. The licence of 1901 is for grinding grain and making pasta, with steam. The danger named in it is smoke and the bursting of boilers.", "pt": "A fábrica passa o rio, para o Porto da Pedra. A licença de 1901 é para moagem de cereais e massas, a vapor. Os perigos que aponta são o fumo e a explosão das caldeiras.", "ru": "Фабрика переезжает через реку, в Порту-да-Педра. Разрешение 1901 года выдано на помол зерна и макароны, на паровой тяге. Опасности в нём названы две: дым и взрыв котлов."}}
+  ],
+  "owners": [
+    {"from": 1901, "sure": "scholar", "src": ["gaspar", "costa"], "who": {"en": "José Vitorino Botelho de Miranda, later the firm Miranda, Lda.", "pt": "José Vitorino Botelho de Miranda, depois a firma Miranda, Lda.", "ru": "Жозе Виторину Ботелью де Миранда, позже фирма «Миранда»"}, "how": {"en": "He built it for his own trade. We have not found when the firm ended or who owns the building now.", "pt": "Fê-la para o seu próprio negócio. Não achámos quando acabou a firma nem de quem é hoje o edifício.", "ru": "Он построил её для своего дела. Когда фирма закрылась и чьё здание теперь, мы не нашли."}}
+  ],
+  "today": {"year": 2026, "sure": "scholar", "src": ["costa"], "text": {"en": "The building by the weir bridge has been restored. We do not know its present use.", "pt": "O edifício, junto à Ponte-Açude, foi recuperado. Não sabemos que uso tem agora.", "ru": "Здание у моста-плотины отремонтировано. Для чего оно служит сейчас, мы не знаем."}},
+  "tales": [],
+  "told": {
+    "en": "When the monks and friars were sent away in 1834, their big empty houses stood waiting. The small makers of Coimbra moved in.\n\nMiranda’s pasta went that way. He began with his brother-in-law in the college of the Estrela. In 1887 he had his own works in the convent of São Francisco, across the bridge. A woollen mill came to share the building with him.\n\nAfter thirteen years he left the convent and crossed the river again, to Porto da Pedra. There he had a house built for the work, with the water of the Mondego beside it. The mill ground the grain and made the pasta under one roof.\n\nIn the 1950s a plan for the town named it among the works worth keeping. The building has been restored.",
+    "pt": "Quando os frades foram mandados embora, em 1834, as suas grandes casas ficaram vazias. Os pequenos fabricantes de Coimbra foram-se instalando nelas.\n\nFoi esse o caminho das massas de Miranda. Começou com o cunhado, no colégio da Estrela. Em 1887 tinha fábrica sua no convento de São Francisco, do outro lado da ponte. Uma fábrica de lanifícios veio partilhar a casa com ele.\n\nTreze anos depois deixou o convento e voltou a passar o rio, para o Porto da Pedra. Aí tinha uma casa feita para o ofício, com a água do Mondego ao lado. Moía-se o grão e faziam-se as massas debaixo do mesmo telhado.\n\nNos anos 50 um plano da cidade contou-a entre as fábricas a guardar. O edifício foi recuperado.",
+    "ru": "Когда в 1834 году монахов отослали, их большие дома опустели. Мелкие фабриканты Коимбры стали в них въезжать.\n\nТак вышло и с макаронами Миранды. Начал он вместе с шурином в коллегии Эштрела. В 1887 году у него было уже своё дело в монастыре Сан-Франсишку за мостом. Рядом, в том же здании, поселилась шерстяная фабрика.\n\nЧерез тринадцать лет он оставил монастырь и снова перебрался через реку, в Порту-да-Педра. Здесь у него был дом, построенный для дела, и вода Мондегу рядом. Зерно мололи и макароны делали под одной крышей.\n\nВ 1950-е план города назвал фабрику среди тех, что стоит сохранить. Здание отремонтировано."
+  },
+  "looks": [],
+  "pictures": [],
+  "open": [
+    "When the works closed, who owned it after Miranda, and what is in the building today.",
+    "The sheet of SIPA on it, IPA.00022704, is not in the web archive; the live site was not asked.",
+    "Pedro José Graveto, Contexto e reutilização da fábrica Mirandas (University of Coimbra, 1997, 2 vols.), would answer most of this. It is on paper only.",
+    "Two old photographs of the works, one of 1901, are printed in the thesis of Gaspar (sheets 117 and 119) and are the ones to draw from. We have not checked them against the building.",
+    "The same thesis speaks of a mill near the Choupal that closed in 1982 and went to the river service. It names José Clemente Pinto as its owner; it may mean this one."
+  ],
+  "sources": [
+    {"id": "anjinho", "author": "Isabel Anjinho", "title": "Memórias do sítio da Estrela: um encontro de caminhos, vol. 1", "year": 2008, "page": "sheet 45", "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085", "read": "the page on the pasta works in the college", "file": "library/anjinho-2008/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-anjinho-2008.pdf"},
+    {"id": "fio", "author": "Duarte Manuel Freitas; Pedro Planas Meunier", "title": "O Fio da Memória: Fábrica de Lanifícios de Santa Clara, Coimbra, 1888-1994", "year": 2019, "page": "sheets 26, 72, 76-77", "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/94864", "read": "the pages on Miranda in the convent", "file": "library/freitas-meunier-2019-fio/freitas-2019-fio-da-memoria-fabrica-de-lanificios-de-santa-clara-coimbra-1888-freitas-meunier-2019-fio.pdf"},
+    {"id": "gaspar", "author": "Christopher Gaspar", "title": "O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos, vol. I", "year": 2013, "page": "sheets 53, 96, 112-119", "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313", "read": "the pages on the food trades", "file": "library/gaspar-2013-industrial/gaspar-2013-patrimonio-industrial-na-baixa-de-coimbra-3-casos-de-edificios-gaspar-2013-industrial.pdf"},
+    {"id": "costa", "author": "José Amado Mendes, shown by Rodrigues Costa", "title": "Coimbra na Revolução Industrial 2 (as quoted by the blog A'Cerca de Coimbra)", "year": 2015, "page": "the whole post", "url": "https://arquivo.pt/noFrame/replay/20260614171723/https://acercadecoimbra.blogs.sapo.pt/coimbra-na-revolucao-industrial-2-34330", "read": "quoted", "file": "library/found/pics-alta/ac/coimbra-na-revolucao-industrial-2-34330.html"}
+  ]
+}
