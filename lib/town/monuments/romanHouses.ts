@@ -1,6 +1,6 @@
 // Houses of Aeminium, about the year 100, at the places where something of them was dug up. The list of the places, their plans and photographs:
 // H. Catarino, R. C. da Silva, S. Filipe, P. C. Carvalho, "Aeminium", in Arquitectura doméstica urbana de la Lusitania romana, MYTRA 6, 2020, pp. 257-266 (below: C).
-// What each dig found, what is taken from Conimbriga and what is made up: docs/coimbra-timeline/dossiers/roman-houses-aeminium.md.
+// What each dig found, what is taken from Conimbriga and what is made up: sites/coimbra-timeline/dossiers/roman-houses-aeminium.md.
 //   aeminiumDomus: under the Pátio das Escolas. DUG UP, in the order of figs. 2 and 3 of C: a cistern with an apse and an open floor with a small basin over it, a press
 //     on its north, a floor of mosaic, an open court in which a kitchen was made, a bath of three rooms. The front on the street, the garden and all heights: guesses.
 //   paintedDomus: in the college of the Trinity. DUG UP: one room partly cut into the rock, red walls with yellow bands and a thin white line, a floor of lime and crushed tile.

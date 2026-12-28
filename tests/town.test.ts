@@ -41,7 +41,7 @@ test('a volume is there in its own years and in no others', () => {
 test('the river only ever rises, and stays under its plain', () => {
   let last = -1;
   for (let year = 100; year <= 2026; year += 7) { const w = waterIn(year); assert.ok(w >= last && plainIn(year) > w + 0.4, `${year}`); last = w; }
-  assert.deepEqual(YEARS.map(({ year }) => year), [100, 650, 1000, 1185, 1500, 1570, 1660, 1777, 1873, 1934, 2026]);
+  assert.deepEqual(YEARS.map(({ year }) => year), [100, 650, 1000, 1185, 1395, 1500, 1570, 1660, 1777, 1873, 1934, 2026]);
 });
 
 test('wherever the eye is, every house is drawn once: no hole and no two on one place', () => {

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- VERSION -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Состояние проекта · Коимбра сквозь время</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#overview" aria-label="Коимбра сквозь время">
+<svg width="51" height="43" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M2 39h52M4 35h46M6 35V22h27v13M3 22l6-6h22l2 6M8 26h23M10 35v-4a2 2 0 0 1 4 0v4m4 0v-4a2 2 0 0 1 4 0v4m4 0v-4a2 2 0 0 1 4 0v4M34 35V13h12v22m-13-17h14M32 13h16l-3-3H35zm4-3c0-6 8-6 8 0M40 5V2m-2 2h4M38 31v-5h4v5M46 24l6 3v8M6 43h37"/><circle cx="40" cy="21.5" r="1.6"/>
+</svg><span>Коимбра<small>сквозь время</small></span></a>
+<nav><a href="#overview">Обзор</a><a href="#plan">План</a><a href="#objects">Объекты</a><a href="#sources">Источники</a><a href="#gaps">Пробелы</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section id="overview">
+<div class="title"><h1>Состояние проекта</h1><div class="sync"><span class="date" id="date"></span><span id="sync" role="status"></span></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="title mapTitle"><div class="switch"><button id="surveyMode" aria-pressed="true">Обход улиц</button><button id="historyMode" aria-pressed="false">Достоверность домов</button></div><div class="legend" id="streetKey">
+<span><i class="line checked"></i>Сверено</span><span><i class="line seen"></i>Есть наблюдения</span>
+<span><i class="line blocked"></i>Не удалось сверить</span><span><i class="line todo"></i>Без отметок</span>
+</div><div class="legend" id="trustKey" hidden><span><i class="cell known"></i>Надёжно</span><span><i class="cell restored"></i>Косвенные данные</span><span><i class="cell guess"></i>Предположение</span><span id="possibleKey" hidden><i class="cell" style="background:#ffda36"></i>Возможно, тот же дом · фасад не сверён</span></div></div>
+<div id="timeline" role="group" aria-label="Год реконструкции" hidden></div>
+<div class="survey panel">
+<div class="map">
+<canvas id="canvas" tabindex="0" aria-label="Карта осмотров. Стрелки перемещают карту, плюс и минус меняют масштаб. Выбор улицы также доступен в списке."></canvas>
+<div class="mapButtons"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button>
+<button id="reset" title="Вернуться к центру" aria-label="Вернуться к центру"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button></div>
+<button class="extent" id="extent">Весь район <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<div id="tip" hidden></div><a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+</div>
+<aside id="surveyAside">
+<div class="streetTools"><div class="tabs"><button id="views" aria-pressed="true">Осмотры</button><button id="pending" aria-pressed="false">Не начаты</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="street" type="search" placeholder="Улица или № участка" aria-label="Улица или номер участка"></label></div>
+<div id="streetList"></div>
+</aside>
+<aside id="historyAside" hidden><div id="distribution"></div><div id="picked" aria-live="polite"></div></aside>
+</div>
+<div class="sub" id="surveySummary"><span id="mapSummary"></span><a class="local" href="../coimbra-timeline/next/codex-centre/audit.html">Реестр домов ↗</a></div>
+<details hidden id="historyHelp"><summary>Как определяется достоверность</summary>
+<p>Цвет показывает, насколько обосновано присутствие дома на этом месте в выбранном году. Этажность, фасад и отделка требуют отдельной проверки. Для именных объектов и утраченных домов берём оценку из проекта. Крупные объекты показаны по контуру или по габаритам, отдельные части могут перекрываться.</p>
+<p>У рядовых домов надёжным основанием считаем современную карту для 2026 года, застройку на плане или снимке к выбранной дате (допуск 7 лет), оценки возраста A и B. Косвенные данные — оценки C и D, участок более позднего дома или расположение внутри застройки на плане около 1880 года для сцен 1570–1934 годов. Оценка E и размещение по общим правилам относятся к предположениям. Считаем дома всей сцены независимо от масштаба.</p>
+<a class="local" href="../coimbra-timeline/reliability.md">Методика и прежние подсчёты ↗</a></details>
+<details id="surveyHelp"><summary>Как читать карту</summary>
+<p>Цвет показывает, откуда смотрели на фасад. Если у осмотра есть координаты панорамы, берём их. Для старых записей используем ближайшее к дому место на указанной улице. Закрашено до 16 м в каждую сторону от этой точки. Короткие линии без привязки отмечены точками. Это приблизительные участки обзора, GPS-трек поездки не записывался.</p>
+<p>Тёмно-зелёным обозначены совпадения и исправления при последней сверке. Бирюзовым показаны прежние и частичные наблюдения, в том числе требующие повторной проверки. Охрой отмечены закрытые виды, вопросы и снесённые дома. При наложении отметок первым виден результат сверки. Серая линия означает, что осмотр здесь не отмечен.</p>
+<p>В «Осмотрах» дома сгруппированы по месту обзора. В «Не начаты» показаны участки без первой записи по адресной улице. Поэтому одна улица может быть в обоих списках. В число участков центра и Санта-Клары не входят дополнительные наблюдения за границами реестра.</p>
+</details>
+</section>
+<section id="plan">
+<div class="title"><h2>План работ</h2><a href="../coimbra-timeline/plan.md" class="local">Полный план ↗</a></div>
+<div class="stages panel">
+<article><small>01 &nbsp; Основа</small><h3>Город во времени</h3><p>Собраны рельеф, река, улицы и застройка. Между <span id="yearCount"></span> эпохами можно переключаться с одной точки.</p></article>
+<article class="now"><small>02 &nbsp; Сейчас</small><h3>Сверка вблизи</h3><p>Проверяем проёмы и этажность с улицы, крыши сверху и изменения памятников от эпохи к эпохе. <a href="#objects">Смотреть по годам ↓</a></p></article>
+<article><small>03 &nbsp; Дальше</small><h3>Спорные участки</h3><p>Повторить закрытые ракурсы, сопоставить виды до сноса и проверить соседние здания в разных сценах. После детализации — ролики об изменениях города.</p></article>
+</div>
+<div id="progress"></div>
+<article class="panel" id="facades">
+<h3>Сколько объектов подлежит проверке</h3>
+<p>В каждой сцене считаем рядовые дома и именные места отдельно. У места может быть несколько частей. Каждое место учитываем один раз, даже если его модель уже подробно проработана. Числа показывают объём проверки, включая выполненную работу.</p>
+<div class="tableBox"><table>
+<thead><tr><th>Год</th><th>Рядовые дома</th><th>Именные места</th><th>Всего к проверке</th><th>Места с подробными деталями</th></tr></thead>
+<tbody id="scopeRows"></tbody></table></div>
+<p>Ноль в графе домов означает, что пока не удалось выделить отдельные дома по данным сцены. Для ранних эпох остаётся проверка кварталов, улиц и укреплений.</p>
+<h3>Сверка фасадов по эпохам</h3>
+<p>В расчёт входят отдельные дома с привязкой к карте, плану, описи или датировкой A–D. Это оценка проверяемой части города. Снимки есть не для каждого дома.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums">
+<thead><tr><th>Год</th><th>Проверяемые</th><th>Сверены</th><th>Доля сверенных</th><th>В работе</th><th>Всего охвачено</th><th style="background:#ffe5a0;color:#624500">Вероятны, но не проверены до конца</th></tr></thead>
+<tbody id="facadeRows"></tbody></table></div>
+<p>Жёлтым отмечены возможные совпадения с домами, сверенными в 2026 году. Участок должен совпадать, а год сцены — быть не раньше года постройки в модели. Эта дата может быть оценочной. Облик фасада в прошлом требует отдельной проверки. В работе — частичные сверки, записи осмотра, открытые вопросы, повторные проверки и правки у Praça da República. Охват складывает сверенные участки и участки в работе без повторов. Прочерк означает, что данных нет. Для прошлых эпох отдельного реестра сверки фасадов пока нет.</p>
+</article>
+<details><summary>Все 11 партий из плана моделей</summary>
+<p>Партии идут параллельно. Поиск по объектам ниже показывает части, вошедшие в сборку. В строках приведены ближайшие задачи по плану.</p>
+<ol class="batches">
+<li><b>Sé Velha и Santa Cruz.</b> Подробные модели в приложении. Проверить место ранней звонницы.</li>
+<li><b>Большие коллегии.</b> São Bento, Lóios, Colégio Novo и инквизиция вошли в сборку. Сверить дворы.</li>
+<li><b>Иезуиты и Помбал.</b> Уточнить восточное крыло, ризницу, музей, типографию и лабораторию.</li>
+<li><b>Приходские церкви.</b> Сопоставить ранние состояния Santa Justa, São João, São Salvador и São Cristóvão.</li>
+<li><b>Площадь и вода.</b> Проверить торговые ряды, Casa dos 24, больницы и фонтаны.</li>
+<li><b>XIX и XX века.</b> Сверить вокзал, театры, газгольдер и памятники до и после переносов.</li>
+<li><b>Остальные коллегии.</b> Уточнить церкви Tomar и Marianos, планы Militares и корпусов Софии.</li>
+<li><b>Стены и река.</b> Проверить барбакан, башню моста и старые высоты берега.</li>
+<li><b>Левый берег.</b> Уточнить São Francisco, Santa Clara-a-Nova, Esperança и Conceição.</li>
+<li><b>Римские дома.</b> Сверить реконструкции на местах раскопок, отделить находки от аналогий.</li>
+<li><b>Современный город.</b> Продолжить обход центра и Санта-Клары. Проверить корпуса университета и больницу.</li>
+</ol><a class="local" href="../coimbra-timeline/MODEL-PLAN.md">Исходный порядок работ ↗</a></details>
+</section>
+<section id="objects">
+<div class="title"><h2>Объекты по эпохам</h2><span id="found" aria-live="polite"></span></div>
+<div class="filters">
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="object" aria-label="Объект" placeholder="Название места или части здания"></label>
+<select id="year" aria-label="Год"><option value="">Все эпохи</option></select>
+<select id="level" aria-label="Детализация"><option value="">Все места в сценах</option><option value="fine">Есть детализация</option><option value="early">Есть детали до 2026 года</option><option value="rough">Только эскиз или объём</option><option value="queue">Без карточки и привязки</option></select>
+</div>
+<div class="legend" id="key"><span><i class="cell fine"></i>Подробно</span><span><i class="cell mix"></i>Часть подробно</span><span><i class="cell rough"></i>Эскиз</span><span><i class="cell block"></i>Объём</span><span>— &nbsp; Нет в сцене</span></div>
+<div class="panel tableBox" id="matrix"></div>
+<div class="sub"><span id="objectNote"></span><button class="more" id="more">Показать ещё</button></div>
+<details><summary>Как определён уровень детализации</summary>
+<p>Строка объединяет части в одном месте. Например, на месте Старого собора в ранней сцене может быть другой объект. Раскройте строку для точного состава. Каждый год взят из собранного города, уровни fine, rough и block — из поля model. Если есть эскиз и простой объём, показан эскиз.</p>
+<p>Детализация описывает геометрию. Достоверность указана для каждой части отдельно. Даже подробная модель требует проверки с разных сторон. Рядовые дома, стены и мосты, собранные отдельно от списка памятников, в число мест не входят.</p>
+<p>В очереди — кандидаты атласа без карточки и сопоставления по коду после исключения известных других названий. У них могут быть исходные материалы или часть общей модели. Перед началом работы следует сверить название и место.</p></details>
+</section>
+<section id="sources">
+<div class="title"><h2>Использование источников</h2><a href="usage.html" class="local">Журнал источников ↗</a></div>
+<div class="sources panel"><div id="ratio"></div><div id="groups"></div></div>
+<details><summary>Что входит в процент</summary><p id="method"></p><p>Запись с выпиской и ссылкой из карточки учтена один раз. Одинаковые файлы объединены в журнале. Разные сканы одного вида могут остаться разными записями. Доля отражает работу с материалами, а не процент прочитанных страниц или завершённость моделей.</p></details>
+</section>
+<section id="gaps">
+<div class="title"><h2>Пробелы в источниках</h2>
+<div class="buttons" id="orders"><button id="copy" title="На португальском">Скопировать запрос в библиотеку</button><button id="print">Печать</button></div></div>
+<p id="copyResult" role="status"></p>
+<div lang="pt" id="request">Bom dia! Gostaria de consultar estas obras sobre Coimbra. Podem indicar-me as cotas e dizer-me se posso fotografar as ilustrações com as legendas?</div>
+<div class="gapTools"><input id="gapQuery" type="search" aria-label="Поиск по пробелам" placeholder="Место, вопрос или источник"><span id="gapCount"></span></div>
+<div id="gapsList"></div>
+<button id="gapMore" class="back"></button>
+<a href="REQUESTS.md" class="local">История поиска ↗</a>
+</section>
+</main>
+<footer class="wrap"><span>Коимбра сквозь время</span><a class="local" href="index.html">Атлас источников ↗</a><a class="web" href="/">Открыть город ↗</a><a href="#overview">Наверх ↑</a></footer>
+<script id="data" type="application/json">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body></html>

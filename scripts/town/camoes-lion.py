@@ -1,5 +1,5 @@
 """Sculpt the Camões lion in mm. Run from repository root with numpy and fast-simplification.
-The browser reads only the reduced cast. See docs/coimbra-timeline/dossiers/camoes.md.
+The browser reads only the reduced cast. See sites/coimbra-timeline/dossiers/camoes.md.
 X from rump to head, Z out from the column, Y up. Standing on a sloping bronze rock.
 """
 import base64

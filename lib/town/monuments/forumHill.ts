@@ -35,12 +35,25 @@ const bishopsHouse: Builder = (own, _it, land, detail) => within(own, HILL_PARTS
   kit.material = 'earth'; flat(kit, [0.4, -21.6, 43.6, 14.3], 0.05); flat(kit, [2.1, -24.6, 23.1, -21.6], 0.05);
   // the breast wall round the edge, with the hill's side open to the view
   if (!T) for (const [a, b] of [[[x0, z1], [x1, z1]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]] as [P2, P2][]) { kit.material = 'stoneOld'; rampart(kit, a, b, 0.6, () => 1.5, ground, MID, detail, { teeth: null, breast: 0, piece: 80, ends: true }); }
-  // the house: one long hall with its rooms, the door to the yard in the middle of its south side (two stones of it stand)
+  // the house: one long hall with its rooms, the door to the yard in the middle of its south side (one recorded jamb)
   const row = [[2.6, 3.9, 0.3]] as const;
   wing(kit, [-17, -21.4, 0.4, 11.3], 5.4, 9.4, ground, detail, { wall: 'plaster', long: 'z', ends: ['hip', 'hip'], rows: row, arched: true, bay: 4.4, foot: -1, trim: 'stoneOld' });
   const f = facade(kit, 0.4, -2.3, 1, 0), door = hole(0, 1.5, 0, 2.6); kit.material = 'door'; f.fill(door, 0.1, 8); hood(f, door, 0.3, 0.16, detail, 'stoneOld', true);
+  // Fig. 2 and the facing text (photos 250–251) document one
+  // jamb of the palace doorway. The opposite support is inferred.
+  if (!detail) {
+    kit.material = 'stoneOld';
+    for (const s of [-1, 1]) {
+      const u = s * 0.88;
+      f.block(u - 0.135, u + 0.135, 0, 1.86, 0, 0.2);
+      for (let k = 0; k < 3; k++) {
+        const v = u - s * (0.05 + k * 0.055);
+        f.block(v - 0.15, v + 0.15, 1.58 + k * 0.09, 1.67 + k * 0.09, 0.1, 0.265);
+      }
+    }
+  }
   // the small houses along the south, their backs to the street
-  for (const [a, b, e, wall] of [[2.4, 11.6, 3.6, 'plaster'], [-10.4, -0.8, 4, 'rough'], [-20.9, -10.7, 3.6, 'plaster']] as const) {
+  for (const [a, b, e, wall] of [[2.4, 11.6, 3.6, 'plaster'], [-10.55, -0.8, 4, 'rough'], [-20.9, -10.55, 3.6, 'plaster']] as const) {
     wing(kit, [37.5, a, 43.9, b], e, e + 2.1, ground, detail, { wall, long: 'z', rows: [[2, 2.7, 0.18]], bay: 3.4, foot: -1.2, trim: 'stoneOld', windows: 'r' });
     const g = facade(kit, 37.5, (a + b) / 2, -1, 0), o = hole(0, 1.3, 0, 2.2, 0); if (T) continue;
     kit.material = 'stoneOld'; g.fill({ ...o, half: 0.85, spring: 2.4 }, 0.04, 2); kit.material = 'door'; g.fill(o, 0.08, 2);
@@ -63,11 +76,18 @@ const horseshoeGate: Builder = (kit, it, ground, detail) => {
   const [w, t, h] = it.size, x = w / 2, top = h - 1, foot = under(ground, [-x, -t, x, 0]), back = String(it.look?.back ?? 'door');
   for (const [z, s] of [[0, 1], [-t, -1]]) {
     const f = facade(kit, 0, z, 0, s);
-    kit.material = 'stoneOld'; f.panel(-x, x, foot, top, 0);
-    horseshoe(f, 0, 1.02, 0, 2.05, detail, { back, plate: 'stone', ring: ['stone', 'stoneOld'], frame: 'stone' });
+    const open=it.id==='bishops-gate' && back==='door';
+    kit.material = 'stoneOld';
+    if(open) f.wall(-x,x,foot,top,[{u:0,half:1.02,y0:0,spring:2.05,rise:1.5}],10,
+      s>0 ? {depth:t,reveal:'stoneOld'} : {});
+    else f.panel(-x,x,foot,top,0);
+    horseshoe(f, 0, 1.02, 0, 2.05, detail, { back:open ? null : back, plate: 'stone', ring: ['stone', 'stoneOld'], frame: 'stone' });
     if (s > 0) { teeth(f, -x, x, top, detail, { w: 0.58, gap: 0.42, h: 0.95, thick: 0.5 }); flight(f, 0, 1.3, 0, ground, detail, { landing: 0.45 }); }
   }
   for (const s of [-1, 1]) kit.quad(v3(s * x, foot, 0), v3(s * x, foot, -t), v3(s * x, top, -t), v3(s * x, top, 0), v3(s, 0, 0));
+  if(it.id==='bishops-gate' && back==='door'){
+    kit.material='paving'; flat(kit,[-1.02,-t,1.02,0],.02);
+  }
   kit.material = 'stoneOld'; flat(kit, [-x, -t, x, 0], top);
 };
 
@@ -88,7 +108,9 @@ const canonsCloister: Builder = (kit, it, _ground, detail) => {
     const p = f.at(0, 0, -thick), g = facade(kit, p.x, p.z, -f.out.x, -f.out.z);
     f.wall(-half, half, imp, top, hs, 6, { depth: thick, reveal: 'stoneDark' }); kit.material = 'stoneOld'; g.wall(-half, half, imp, top, hs.map((q) => ({ ...q, u: -q.u })).reverse(), 6, {});
     kit.quad(f.at(-half, imp, 0), f.at(half, imp, 0), f.at(half, imp, -thick), f.at(-half, imp, -thick), DOWN);
-    kit.material = 'stone'; for (let k = 0; k <= n; k++) { const q = f.at(Math.max(-half + 0.16, Math.min(half - 0.16, -half + k * s)), 0, -thick / 2); turned(kit, q.x, q.z, [[0.17, sill], [0.11, sill + 0.16], [0.1, imp - 0.34], [0.2, imp - 0.02]], 6); }
+    kit.material = 'stone'; for (let k = 0; k <= n; k++) { const q = f.at(Math.max(-half + 0.16, Math.min(half - 0.16, -half + k * s)), 0, -thick / 2); turned(kit, q.x, q.z, [[0.17, sill], [0.17, sill + 0.09], [0.11, sill + 0.16], [0.1, imp - 0.41], [0.125, imp - 0.37], [0.185, imp - 0.14]], 8);
+      kit.box(q.x, q.z, imp - 0.14, imp, 0.225, 0.22);
+    }
   }
   // one roof leaning in over the walks
   const e = 0.3, i: Box = [open[0] + e, open[1] + e, open[2] - e, open[3] - e], c = ([a, b, x, z]: Box, y: number) => [v3(a, y, b), v3(x, y, b), v3(x, y, z), v3(a, y, z)], low = c(i, top - 0.1), up = detail < 2 ? c([-X + 0.4, -d + 0.4, X - 0.4, -0.4], high) : c([-X, -d, X, 0], h);

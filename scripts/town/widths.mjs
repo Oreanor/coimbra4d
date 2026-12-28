@@ -1,6 +1,6 @@
 // Fits the streets between the houses they run through: the outlines of the houses are known to half a metre, the widths of the streets are mostly read off a plan by eye.
 // A lane is drawn from wall to wall, narrower and wider as it goes (`room`, lib/town/paving.ts); a broad street with pavements keeps one width, a little less where houses stand in it.
-import { courseOf, pavingOf } from '../../lib/town/paving.ts';
+import { courseOf, pavingOf, roomOf } from '../../lib/town/paving.ts';
 
 /** what a lane keeps at the least, m: less, and it goes under a house or through it, and nothing is changed; how far to each side a tight place is felt, m */
 const LEAST = 0.8, AROUND = 2; // (the becos of the low town are a metre wide in places)
@@ -9,6 +9,46 @@ const MOST = 0.25;
 /** where that is not enough it goes round the house: how far aside, m, and how many metres along for one aside */
 const ASIDE = 2.6, BEND = 14;
 export const footOf = (h) => { if (h.outline) return h.outline; const a = h.turn * Math.PI / 180, nx = Math.sin(a), nz = -Math.cos(a), t = [-nz, nx], w = h.w / 2, [x, z] = h.at; return [[x + t[0] * w, z + t[1] * w], [x - t[0] * w, z - t[1] * w], [x - t[0] * w - nx * h.d, z - t[1] * w - nz * h.d], [x + t[0] * w - nx * h.d, z + t[1] * w - nz * h.d]]; };
+
+// The Calçada passes below the room. Its piers alone occupy the street.
+export function monumentFeet(m) {
+  const [w, d] = m.size;
+  if (m.kind !== 'archHouse') return [footOf({ ...m, w, d })];
+  const opening = Number(m.look.way), a = m.turn * Math.PI / 180;
+  const ux = -Math.cos(a), uz = -Math.sin(a);
+  return [-1, 1].map(side => {
+    const x = side * (w + opening) / 4;
+    return footOf({ at: [m.at[0] + x * ux, m.at[1] + x * uz], turn: m.turn, w: (w - opening) / 2, d });
+  });
+}
+
+// The surveyed Calçada profile describes the open street. At its foot,
+// fit the last few metres between the two piers after restoring that profile.
+export function throughPortagem(streets, monuments) {
+  const gate = monuments.find(m => m.kind === 'archHouse');
+  if (!gate) return streets;
+  return streets.map(way => {
+    if (way.id !== 'rua-ferreira-borges-1392') return way;
+    const path = courseOf(way), read = roomOf(way), front = path.nearest(gate.at).s;
+    const a = gate.turn * Math.PI / 180, ux = -Math.cos(a), uz = -Math.sin(a);
+    const half = Number(gate.look.way) / 2 - .16;
+    const start = Math.floor(front - gate.size[1] - .5), end = Math.ceil(front + .6);
+    const cuts = new Set(way.room?.filter((_, i) => i % 3 === 0) ?? [0, path.length]);
+    for (const s of [start - 3, start, end, end + 3]) cuts.add(s);
+    const cm = n => Math.round(n * 100) / 100;
+    const room = [...cuts].sort((a, b) => a - b).flatMap(s => {
+      const { mid, share } = read?.(s) ?? { mid: 0, share: 1 };
+      const w = share * way.width / 2;
+      const blend = 1 - Math.max(start - s, s - end, 0) / 3;
+      if (blend <= 0) return [s, cm(mid - w), cm(mid + w)];
+      const p = path.spot(s), dot = ux * p.nx + uz * p.nz;
+      const axis = ((gate.at[0] - p.x) * ux + (gate.at[1] - p.z) * uz) / dot;
+      const left = mid - w, right = mid + w;
+      return [s, cm(left + blend * Math.max(0, axis - half - left)), cm(right + blend * Math.min(0, axis + half - right))];
+    });
+    return { ...way, room };
+  });
+}
 
 /** The stretches between the houses on a line across a way, from -half to half. */
 function gapsAt(rings, p, half) {

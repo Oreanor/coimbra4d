@@ -6,7 +6,7 @@ import type { Builder } from '../build.ts';
 
 // The first Faculty of Letters, by Augusto da Silva Pinto: designed in 1911, built 1912-29 on the walls begun for a students' theatre; its walls went into the General Library after 1951.
 //   KNOWN: the plan, the front and the roofs, off the drawings of 1934 by L. Vilas Boas (A Rua Larga de Coimbra, 2010; images/alta, alta-231, 232, 233), read to some 0.2 m; the east side, off the
-//   survey of the works' commission at 1:100 (alta-49); the look of the front (alta-116), of the back (alta-342), of the lawns and the way before it (P154 in docs/architecture/photos, seen from the
+//   survey of the works' commission at 1:100 (alta-49); the look of the front (alta-116), of the back (alta-342), of the lawns and the way before it (P154 in sites/architecture/photos, seen from the
 //   University's tower: the same picture as gaps1-548).
 //   RESTORED: how high the floor lies over the street: the drawing has the street 0.5 m under the doors on the east and 1.9 m on the west; the back windows, off a slanting photograph.
 //   GUESSED: the west side, drawn like the east one; the second lamp. The words round the arch over the middle and those on the back are not drawn; of the relief there is only its mass.

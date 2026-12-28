@@ -1,4 +1,4 @@
-// Small things of the years 100 and 1000 that digs or inscriptions speak of (docs/coimbra-timeline/newdocs/antiquity.md, qulumriya.md).
+// Small things of the years 100 and 1000 that digs or inscriptions speak of (sites/coimbra-timeline/newdocs/antiquity.md, qulumriya.md).
 //   romanBlock: the house with a portico along the decumanus west of the forum (R. C. da Silva, Conimbriga 50, 2011, pp. 82-84). DUG UP: a wall 2.36 m
 //     from the great drain with four bases of pillars at even steps, and the front of the house, 0.52 m thick, 2.48 m behind it. The rest is a guess.
 //   castellum: the house where the aqueduct's water was shared out. Only an opinion (Alarcão 2008, p. 55): nothing of it is known.

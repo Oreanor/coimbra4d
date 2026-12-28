@@ -8,9 +8,9 @@ import { facade, finial, footOf, front, pilaster, shaped, steps, v3, window, typ
 // All that belongs to the Seminary round its house (seminary.ts): the gate and the wall along the street, the garden before the front with its round of four basins,
 // the fountain wall, the two houses of Bishop Bastos Pina, the terrace behind. Metres from the forum, z south; the land here falls evenly and is drawn as it is.
 //   MEASURED: lines of walls, drives and basins off OpenStreetMap (26.12.2026) and the air photographs of DGT (2004-2025).
-//   YEARS: survey of 1873-74 (docs/coimbra-timeline/fit/goullart.json): the street wall, the wedge of the forecourt, the close east of it, the walls of the terrace, no garden; SIPA 16406: the gate
+//   YEARS: survey of 1873-74 (sites/coimbra-timeline/fit/goullart.json): the street wall, the wedge of the forecourt, the close east of it, the walls of the terrace, no garden; SIPA 16406: the gate
 //   bears the arms of Bishop Bastos Pina (1872-1913), the garden is of the 19th century; plan of 1934, sheet 16: west half of the garden, west wall, the western house. One row each in data/monuments.json.
-//   BY EYE, off photographs: heights (to some 0.3 m), the look of the gate, of the basins and of the fountain (postcard of 1930-60, two plates of 1930-75: docs/coimbra-timeline/images).
+//   BY EYE, off photographs: heights (to some 0.3 m), the look of the gate, of the basins and of the fountain (postcard of 1930-60, two plates of 1930-75: sites/coimbra-timeline/images).
 //   GUESSED: how the houses look behind; the figures in the basins; what the ground was strewn with before asphalt.
 
 const UP = v3(0, 1, 0), STONE = 'stone', OLD = 'stoneOld', DARK = 'stoneDark', IRON = 'iron';

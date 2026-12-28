@@ -3,7 +3,7 @@
 // THE THEATRE was proposed by V. G. Mantas (Biblos 68, 1992, p. 508) from the half round of plots by Rua das Flores and Rua Dr. João Jacinto;
 // J. de Alarcão (2008, p. 54) also thought of the bend of Rua do Cabido. THE AMPHITHEATRE by J. de Alarcão (Coimbra: a montagem do cenário urbano,
 // 2008, pp. 51-53) from the plots between Rua da Matemática and Couraça dos Apóstolos; he himself doubted it for the steepness of the hill.
-// Who says what, page by page: docs/architecture/Aeminium-theatres/README.md.
+// Who says what, page by page: sites/architecture/Aeminium-theatres/README.md.
 //
 //   OFF THE PLAN (Alarcão's fig. 35 as redrawn by Catarino et al. 2020, MYTRA 6, p. 258; 0.427 m to a pixel, some metres off): the places, the half
 //   round of 49.6 m open to the north-north-west, the oval of 66 x 51 m with its arena of 38 x 27, its long axis from south-west to north-east. On other

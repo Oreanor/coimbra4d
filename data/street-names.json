@@ -11,7 +11,7 @@
       "book": "volume and pages in J. Pinto Loureiro, Toponímia de Coimbra, by its index; the text itself was not seen there, so the same name may be another street. Where src is loureiro the page was read"
     },
     "pages": "pages of the printed book; of silva2018, cunha and vilasboas: of the file",
-    "unplaced": "names of streets, lanes, yards and arches from Loureiro’s index that are not among the rows above: renamed, gone or only written otherwise, the index does not say. under: the street on whose pages it is told, which does not yet make it an older name of that street. When one is settled, move it to streets. Farms, springs, fields and other places are only in docs/architecture/toponimia/indice.txt",
+    "unplaced": "names of streets, lanes, yards and arches from Loureiro’s index that are not among the rows above: renamed, gone or only written otherwise, the index does not say. under: the street on whose pages it is told, which does not yet make it an older name of that street. When one is settled, move it to streets. Farms, springs, fields and other places are only in sites/architecture/toponimia/indice.txt",
     "next": "pinho, aru, augusto and freitas mostly repeat J. Pinto Loureiro, Toponímia de Coimbra (1960-1964). The owner has the paper book and photographed its index on 26.12.2026; pages are photographed on request: check open and unplaced against them."
   },
   "sources": {
@@ -19,7 +19,7 @@
     "pinho": {"author":"João Carlos Santos Pinho","title":"Freguesia de Santa Cruz: História, Memória e Monumentalidade","year":2011,"file":"library/owner-2026-12-25/santa-cruz/freguesia-santa-cruz-historia-memoria-monumentalidade-doc-43c22a2.pdf.txt"},
     "aru": {"author":"Câmara Municipal de Coimbra","title":"Proposta de delimitação da ARU Coimbra-Universidade/Sereia","file":"library/owner-2026-12-25/sereia/coimbra-sereia-area-de-reabilitacao-urbana-doc-dc4e77a.pdf.txt"},
     "augusto": {"author":"Octávio Augusto","title":"A Praça de Coimbra e a afirmação da Baixa","year":2012,"file":"library/augusto-2012/text.txt"},
-    "fichas": {"author":"Câmara Municipal de Coimbra, Gabinete para o Centro Histórico (Luísa Maria Silva and others)","title":"Fichas de inventário dos imóveis da Alta, street by street","year":2008,"file":"library/research-26/town/cmc-2008-fichas-inventario-*.pdf"},
+    "fichas": {"author":"Câmara Municipal de Coimbra, Gabinete para o Centro Histórico (Luísa Maria Silva and others)","title":"Fichas de inventário dos imóveis da Alta, street by street","year":2008,"file":"library/collections/town/cmc-2008-fichas-inventario-*.pdf"},
     "freitas": {"author":"Duarte Manuel Roque de Freitas","title":"Memorial de um complexo arquitectónico enquanto espaço museológico","year":2014,"file":"library/freitas-2014/text.txt"},
     "fonseca": {"author":"Augusto d’Oliveira Cardoso Fonseca","title":"Outros tempos ou Velharias de Coimbra","year":1911,"file":"library/fonseca-1911-velharias/text.txt"},
     "silva2018": {"author":"Sara Silva","title":"A Hotelaria Coimbrã dos anos 20","year":2018,"file":"library/silva-2018-hotelaria/text.txt"},
@@ -30,7 +30,7 @@
     "uc": {"author":"Universidade de Coimbra","title":"Other buildings, inventory sheets of the World Heritage file","file":"library/web/uc-pt-site-assets-files-685079-otherbuildings-pdf-84b2e4/text.txt"},
     "filatelica": {"author":"J. Cura, Secção Filatélica da AAC","title":"Toponímia (web page)","year":2012,"file":"library/web/arquivo-pt-noframe-replay-2017-http-filatelica-aac-uc-pt-toponimia-php-17cccc/text.txt"},
     "guitarra": {"author":"A. M. Nunes, in the blog Guitarra de Coimbra","title":"A Alta no final do século XVIII; Rua do Borralho; Rua dos Militares; Rua dos Penedos","year":2006,"file":"library/web/guitarradecoimbra-blogspot-com-2006-*/text.txt"},
-    "loureiro": {"author":"José Pinto Loureiro","title":"Toponímia de Coimbra, 2 volumes; its index of names, and the pages photographed so far (list: paginas.txt)","year":1964,"file":"docs/architecture/toponimia/indice.txt"},
+    "loureiro": {"author":"José Pinto Loureiro","title":"Toponímia de Coimbra, 2 volumes; its index of names, and the pages photographed so far (list: paginas.txt)","year":1964,"file":"sites/architecture/toponimia/indice.txt"},
     "rosmaninho": {"author":"Nuno Rosmaninho","title":"O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra","year":2006,"file":"library/found/pics-alta/txt/poder.txt"},
     "sipa7013":{"author":"SIPA, Sistema de Informação para o Património Arquitetónico","title":"Jardim da Quinta das Lágrimas, IPA.00007013","file":"library/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-1e332c/original.html"},
     "seroes":{"author":"Serões","title":"Estrada da Várzea, Quinta das Lágrimas (photograph printed about 1900-1907)","file":"images/books/c1900-1907-seroes-estrada-da-varzea-quinta-das-lagrimas-books-155.jpg"},

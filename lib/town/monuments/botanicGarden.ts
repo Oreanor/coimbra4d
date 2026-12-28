@@ -8,7 +8,7 @@ import { facade, fan, MeshKit, v3, walling, wing, type Detail, type Facade } fro
 // The Botanical Garden of the University, from 1774. The hill is too steep and the drawn land too coarse for its terraces, so the garden brings its own ground:
 // every level (gardenPlan.ts) is drawn at its measured height, with its retaining walls down to the next, and the land is kept under it (scripts/land.mjs).
 // Each part has its own entry and its own years in data/monuments.json. What is measured, what is read off photographs and what is a guess is said there and in
-// docs/coimbra-timeline/dossiers/jardim-botanico.md.
+// sites/coimbra-timeline/dossiers/jardim-botanico.md.
 
 type Scene = { kit: MeshKit; ground: (x: number, z: number) => number; detail: Detail; year: number; it: Monument };
 const UP = v3(0, 1, 0), WALL = 'rough', STONE = 'stone', SAND = 'pathSand', EARTH = 'bedEarth', GREEN = 'leaf', GRASS = 'lawn', IRON = 'iron';

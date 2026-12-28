@@ -15,7 +15,7 @@ export type Plot = { key: string; detail: Detail; i: number; j: number; items: n
  * a triangle. The triangles lie part by part (PARTS), and in a part paint by paint: `runs` says which of them have which paint, [paint, the first, how many], and
  * `parts` where each part begins and ends, and its box, PART numbers a part. All those are told in places of the index. And the room it all takes up.
  */
-export type Built = { at: Float32Array; out: Int8Array; index: Uint16Array | Uint32Array; runs: [number, number, number][]; parts: Float32Array; box: number[]; ball: number[]; flows?: Flow[] };
+export type Built = { at: Float32Array; out: Int8Array; trust: Uint8Array; index: Uint16Array | Uint32Array; runs: [number, number, number][]; parts: Float32Array; box: number[]; ball: number[]; flows?: Flow[] };
 /**
  * A square is cut in so many parts a side. They follow one another along a line that never leaps (Hilbert's), so those in view mostly lie together:
  * one draw from the first of them to the last (Town.narrow) leaves out nearly as much as one to each would.

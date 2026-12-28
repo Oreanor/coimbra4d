@@ -5,6 +5,7 @@ import { aqueduct } from './aqueduct.ts';
 import type { Detail } from './build.ts';
 import type { Gate, Ground, P, Tower, Wall } from './city.ts';
 import { block, teeth as teethOf, wedge } from './quoins.ts';
+import { MANUELINE_GATE } from './monuments/mondego.ts';
 import { waterIn } from './years.ts';
 
 // Walls of every kind along a line on the hill: the town's, with a walk behind its teeth, towers and gates one can walk through;
@@ -31,8 +32,12 @@ export function pathOf(line: readonly P[], closed = false): Path {
   const length = at.at(-1)!, n = dir.length;
   const spot = (s0: number): Spot => {
     const s = loop ? ((s0 % length) + length) % length : clamp(s0, 0, length);
-    let i = 0;
-    while (i < n - 1 && s > at[i + 1]) i++;
+    // At a bend the incoming segment owns the endpoint.
+    let i = 0, end = n - 1;
+    while (i < end) {
+      const mid = (i + end) >> 1;
+      if (s > at[mid + 1]) i = mid + 1; else end = mid;
+    }
     const k = s - at[i], [tx, tz] = dir[i], x = points[i][0] + tx * k, z = points[i][1] + tz * k;
     const near = k < 0.02 ? (i ? i - 1 : loop ? n - 1 : -1) : at[i + 1] - s < 0.02 ? (i < n - 1 ? i + 1 : loop ? 0 : -1) : -1;
     if (near < 0) return { x, z, tx, tz, nx: -tz, nz: tx };
@@ -44,9 +49,54 @@ export function pathOf(line: readonly P[], closed = false): Path {
     for (let i = 1; i < marks.length; i++) { const m = Math.max(1, Math.ceil((marks[i] - marks[i - 1]) / step - 0.01)); for (let k = 1; k <= m; k++) out.push(marks[i - 1] + (marks[i] - marks[i - 1]) * k / m); }
     return out;
   };
+  // Long routes are queried at thousands of junction knots. Bounds include
+  // the actual rounded projection at the segment end, not just its input.
+  const stride = 8;
+  let bounds: Float64Array | undefined;
+  function sections() {
+    const b = new Float64Array(4 * Math.ceil(n / stride));
+    for (let i = 0, j = 0; i < n; j += 4) {
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+      const end = Math.min(n, i + stride);
+      for (; i < end; i++) {
+        const [x,z] = points[i], l = at[i + 1] - at[i];
+        const a = x + dir[i][0] * l, c = z + dir[i][1] * l;
+        x0 = Math.min(x0,x,a); x1 = Math.max(x1,x,a);
+        z0 = Math.min(z0,z,c); z1 = Math.max(z1,z,c);
+      }
+      b[j] = x0; b[j+1] = z0; b[j+2] = x1; b[j+3] = z1;
+    }
+    return b;
+  }
+  // Successive junction knots normally lie near the same segment.
+  // Test it first to give the section bounds a useful radius straight away.
+  let hint = 0;
   const nearest = (p: P) => {
-    let s = 0, away = Infinity;
-    for (let i = 0; i < n; i++) { const l = at[i + 1] - at[i], k = clamp((p[0] - points[i][0]) * dir[i][0] + (p[1] - points[i][1]) * dir[i][1], 0, l), d = Math.hypot(points[i][0] + dir[i][0] * k - p[0], points[i][1] + dir[i][1] * k - p[1]); if (d < away) { away = d; s = at[i] + k; } }
+    const x = p[0], z = p[1];
+    let s = 0, away = Infinity, limit = Infinity, best = 0;
+    const boxes = n >= stride * 2 ? bounds ??= sections() : undefined;
+    for (let scan = boxes && hint ? -1 : 0; scan < n; scan++) {
+      const i = scan < 0 ? hint : scan;
+      if (boxes && scan % stride === 0) {
+        const j = i / stride * 4;
+        if (boxes[j] - x > away || boxes[j+1] - z > away || x - boxes[j+2] > away || z - boxes[j+3] > away) {
+          scan += stride - 1;
+          continue;
+        }
+      }
+      const a = points[i], d = dir[i];
+      const k = clamp((x - a[0]) * d[0] + (z - a[1]) * d[1], 0, at[i+1] - at[i]);
+      const dx = a[0] + d[0] * k - x, dz = a[1] + d[1] * k - z;
+      // Only reject clear misses. For close calls keep the exact hypot
+      // comparison and the original first-in-path tie break.
+      if (dx * dx + dz * dz > limit) continue;
+      const distance = Math.hypot(dx, dz);
+      if (distance < away || (distance === away && i < best)) {
+        away = distance; s = at[i] + k; best = i;
+        limit = distance * distance * (1 + 1e-12);
+      }
+    }
+    hint = best;
     return { s, away };
   };
   return { points, at, length, loop, spot, cuts, nearest };
@@ -98,15 +148,23 @@ export function reveal(f: Facade, hole: Plan, d0: number, d1: number) {
 /** The dressed stones round an opening's head, `w` wide, `d` out of the face, in turn in the materials given. */
 export function voussoirs(f: Facade, hole: Plan, w: number, d: number, tones: readonly string[], legs = false) {
   const { kit, at, out } = f, keep = kit.material, line = legs ? hole : hole.slice(1, -1), way = (i: number): [number, number] => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+  const bevel = STONE.laid ? Math.min(.025,d/2) : 0;
   const outer = line.map((p, i): [number, number] => { const [a, b] = way(i); return [p[0] + a * w, p[1] + b * w]; }), o = at(0, 0, 0);
   for (let i = 0; i + 1 < line.length; i++) {
     kit.material = tones[i % tones.length];
-    if (STONE.laid) wedge(kit, at, out, line[i], line[i + 1], outer[i + 1], outer[i], d);
-    else kit.quad(at(...line[i], d), at(...line[i + 1], d), at(...outer[i + 1], d), at(...outer[i], d), out);
-    const [a, b] = way(i);
-    kit.quad(at(...outer[i], d), at(...outer[i + 1], d), at(...outer[i + 1], 0), at(...outer[i], 0), at(a, b, 0).sub(o));
+    const a=line[i], b=line[i+1], c=outer[i+1], p=outer[i];
+    if (STONE.laid) wedge(kit,at,out,a,b,c,p,d,bevel);
+    else {
+      kit.quad(at(...a,d),at(...b,d),at(...c,d),at(...p,d),out);
+      kit.quad(at(...a,0),at(...b,0),at(...b,d),at(...a,d),at(b[1]-a[1],a[0]-b[0],0).sub(o));
+      kit.quad(at(...p,d),at(...c,d),at(...c,0),at(...p,0),at(p[1]-c[1],c[0]-p[0],0).sub(o));
+    }
   }
-  for (const i of [0, line.length - 1]) { const [a, b] = [line[i], outer[i]]; kit.quad(at(...a, d), at(...b, d), at(...b, 0), at(...a, 0), DOWN); }
+  const endDepth = d-bevel;
+  for (const i of [0,line.length-1]) {
+    const [a,b]=[line[i],outer[i]];
+    kit.quad(at(...a,endDepth),at(...b,endDepth),at(...b,0),at(...a,0),DOWN);
+  }
   kit.material = keep;
 }
 /** Posts and rails along a line of points, standing on them. */
@@ -124,32 +182,51 @@ export function railing(kit: MeshKit, line: readonly V3[], h: number, detail: De
 
 /** Its stone: the face in rubble, bigger stones at its foot, dressed ones at the corners and round the openings. */
 const PLAIN = { face: 'rough', low: 'foot', dressed: 'stone', /** an opening's sides, a pier: many stones */ side: 'stone', crest: 'stoneOld', walk: 'paving', odd: ['stoneOld', 'stoneDark'] as const, /** its stones are drawn one by one (lib/looks/masonry.ts) */ laid: false, /** its courses run on round the corner: no corner stones of their own */ turns: false };
-/** The town's own wall, and its towers from the 12th century on (docs/coimbra-timeline/dossiers/walls-masonry.md). */
+/** The town's own wall, and its towers from the 12th century on (sites/coimbra-timeline/dossiers/walls-masonry.md). */
 const LAID = { ...PLAIN, face: 'wallRough', low: 'wallFoot', dressed: 'wallQuoin', side: 'wallDressed', crest: 'wallCrest', laid: true }, SQUARED = { ...LAID, face: 'wallDressed', crest: 'wallDressed', turns: true };
 /** what is being drawn now is of this */
 let STONE = PLAIN;
 /** Draws a tower of the wall in the stone of its time. */
-const asTower = (year: number, draw: () => void) => { const keep = STONE; if (STONE.laid && year >= 1100) STONE = SQUARED; try { draw(); } finally { STONE = keep; } };
+function asTower(year: number, draw: () => void, id?: string) {
+  const keep = STONE;
+  // Gonçalves, Colaboração I, p. 307: the pentagon at Belcouce had dressed
+  // corners and rubble faces. Keep the adjoining square tower independent.
+  if (STONE.laid && year >= 1100) STONE = id === 'belcouce' || id === 'anto' ? LAID : SQUARED;
+  try { draw(); } finally { STONE = keep; }
+}
 /** the parapet: its thickness, the breast of it, the teeth over that, their width and spacing */
-const PARAPET = 0.55, BREAST = 0.6, TOOTH = 0.95, WIDE = 0.95, PITCH = 1.7;
+const PARAPET = 0.55, BREAST = 0.6;
+const ordinary = { breast: BREAST, thick: PARAPET, height: 0.95, width: 0.95, pitch: 1.7, inner: 0 };
+// Elsden VII, read by Anjinho III pp. 1016–17. The south wall joins the keep at its door.
+// Continue this profile on the return to the inner gate by analogy (survey.json 7–9).
+const southWalk = { breast: 1.44, thick: 0.35, height: 0.63, width: 0.63, pitch: 1.17, inner: 0.72 };
+const crossWalk = { ...southWalk, thick: 0.45, inner: 0 };
+const profileOf = (wall: Wall) => wall.id === 'castle-yard-south' ? southWalk : wall.id === 'castle-yard-west' ? crossWalk : ordinary;
+const crestHeight = (profile: typeof ordinary, detail: Detail) =>
+  detail < 2 ? profile.breast : profile === ordinary ? 1.25 : profile.breast + 0.6 * profile.height;
 type Level = { a: number; b: number; y: number; /** a gate's place: drawn by gateBlock */ gate?: Gate };
 type Course = { wall: Wall; path: Path; side: number; off: (s: number, d: number) => P; land: (s: number, d: number) => number; levels: Level[]; top: (s: number) => number; out: (s: number) => V3; /** its top is a line of its own, not cut into level lengths */ even: boolean };
 /** The share of a wall's teeth that are broken: those of the castle once nobody held it any more. */
 const wornOf = (wall: Wall, year: number) => wall.worn ?? (wall.kind === 'castle' && year >= 1600 ? 0.3 : 0);
 /** Merlons along an edge at the height `crest`; `worn`: the share of them broken off, half or whole, always the same ones. */
-function battlements(kit: MeshKit, p: P, q: P, out: V3, crest: number, detail: Detail, year: number, worn: number) {
-  if (STONE.laid) return teethOf(kit, [...p], [...q], out, crest, PARAPET, detail, year, worn);
-  const round = year < 1100 && detail === 0, w = detail ? WIDE * 1.7 : WIDE, pitch = detail ? PITCH * 2 : PITCH;
-  if (!worn) return merlonRow(kit, [...p], [...q], out, () => crest, TOOTH, w, pitch, PARAPET, null, round);
+function battlements(kit: MeshKit, p: P, q: P, out: V3, crest: number, detail: Detail, year: number, worn: number, profile = ordinary) {
+  const { thick, width, height, pitch: step } = profile;
+  if (STONE.laid) return teethOf(kit, [...p], [...q], out, crest, thick, detail, year, worn);
+  // Keep the narrow merlons readable at middle distance on these two short walls.
+  const round = year < 1100 && detail === 0, coarse = detail && profile === ordinary;
+  const w = coarse ? width * 1.7 : width, pitch = coarse ? step * 2 : step;
+  // The surveyed parapet is level. Sinking the teeth into its face causes coplanar stripes.
+  const overlap = profile === ordinary ? undefined : 0;
+  if (!worn) return merlonRow(kit, [...p], [...q], out, () => crest, height, w, pitch, thick, null, round, overlap);
   const len = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(len / pitch)), at = (k: number): [number, number] => [p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n];
-  for (let k = 0; k < n; k++) { const [a, b] = [at(k), at(k + 1)], lost = chance(Math.round(a[0] * 10), Math.round(a[1] * 10)); if (lost > worn * 0.65) merlonRow(kit, a, b, out, () => crest, lost < worn ? TOOTH * 0.45 : TOOTH, w, pitch, PARAPET, null, round); }
+  for (let k = 0; k < n; k++) { const [a, b] = [at(k), at(k + 1)], lost = chance(Math.round(a[0] * 10), Math.round(a[1] * 10)); if (lost > worn * 0.65) merlonRow(kit, a, b, out, () => crest, lost < worn ? height * 0.45 : height, w, pitch, thick, null, round, overlap); }
 }
 
 const isAlmedina = (g: Gate, year: number) => /almedina/i.test(g.id) && year >= 1370;
 /** The tower of Almedina on today's map (OpenStreetMap): its middle, where its front looks. The wall's line, good to 8 m, does not decide where a thing stands that still stands. */
 const TOWER = { x: -258.2, z: 27.5, out: v3(-0.39, 0, -0.921) }, stands = (x: number, z: number) => Math.hypot(x - TOWER.x, z - TOWER.z) < 12;
 /** half a gate's block, m; the wall on either side runs a little way into it */
-const reach = (g: Gate, year: number) => isAlmedina(g, year) ? 5 : g.width / 2 + 1.3;
+const reach = (g: Gate, year: number) => isAlmedina(g, year) ? 5 : g.gatehouse ? 2.9 : g.width / 2 + 1.3;
 
 /** The wall as it lies on the land: its line, its outer side, its level lengths. `d`: out of its outer face (the line runs in the middle of it). */
 function courseOf(wall: Wall, ground: Ground, detail: Detail, year: number): Course {
@@ -164,7 +241,16 @@ function courseOf(wall: Wall, ground: Ground, detail: Detail, year: number): Cou
   // a length of the town's wall that ends at its neighbour's beginning runs a little into it, so that no wedge stays open at a bend
   else if (wall.kind === 'town' || wall.kind === 'castle') { const on = (a: P, b: P): P => { const l = Math.hypot(a[0] - b[0], a[1] - b[1]) / 0.6; return [a[0] + (a[0] - b[0]) / l, a[1] + (a[1] - b[1]) / l]; }, p = first.points; line = [on(p[0], p[1]), ...p.slice(1, -1), on(p.at(-1)!, p.at(-2)!)]; }
   const path = pathOf(line, first.loop), side = wall.side ?? outside(path, ground, wall.kind === 'town'), t = wall.thick, quay = wall.kind === 'quay';
-  const off = (s: number, d: number): P => { const p = path.spot(s), k = side * (d + t / 2); return [p.x + p.nx * k, p.z + p.nz * k]; };
+  // The inner face, outer face and coping use the same cross-sections.
+  let last = NaN, previous = NaN, here: Spot, before: Spot;
+  const off = (s: number, d: number): P => {
+    if (s !== last) {
+      const next = s === previous ? before : path.spot(s);
+      previous = last; before = here; last = s; here = next;
+    }
+    const k = side * (d + t / 2);
+    return [here.x + here.nx * k, here.z + here.nz * k];
+  };
   const land = (s: number, d: number) => ground(...off(s, d)), out = (s: number) => { const p = path.spot(s), l = Math.hypot(p.nx, p.nz) / side; return v3(p.nx / l, 0, p.nz / l); };
   // the walk where the entry has it over the sea
   const { level } = wall, given = level === undefined ? null : typeof level === 'number' ? () => level : (s: number) => { let i = 0; while (i < path.at.length - 2 && s > path.at[i + 1]) i++; const [a, b] = [i, i + 1].map((k) => level[Math.min(k, level.length - 1)]); return a + (b - a) * clamp((s - path.at[i]) / (path.at[i + 1] - path.at[i]), 0, 1); };
@@ -215,28 +301,76 @@ function quoins(kit: MeshKit, sides: { at: (u: number, y: number) => V3; out: V3
   }
 }
 
+// Elsden, Ms. 3377-41, castle/survey.json. The snapshot keeps the survey
+// order (from the east on the south wall, from the south on the west).
+function splays(c: Course) {
+  const { wall, path, land } = c, west = wall.id === 'castle-court-west';
+  const widths = west ? [1.2, 1.4] : [1.4, 1.35, 1.25, 1.2];
+  return (wall.loops ?? []).map((p, i) => {
+    const { s } = path.nearest(p), y = Math.max(land(s, 0), land(s, -wall.thick)) + 1.15;
+    return { s, y, inner: (widths[i] ?? 1.3) / 2, outer: west ? .225 : .275 };
+  });
+}
+
 /** One level length of the town's wall; `prev`, `next`: the levels beside it (none: the wall ends there). */
 function stretch(kit: MeshKit, c: Course, it: Level, prev: number, next: number, detail: Detail, year: number) {
   const { wall, off, land, path, out, even } = c, t = wall.thick, y = it.y, teeth = wall.teeth, ruin = !teeth && !even && wall.kind === 'town', Y = (s: number) => even ? c.top(s) : y, at = (s: number, h: number, d: number) => { const [x, z] = off(s, d); return v3(x, h, z); };
-  const crest = teeth ? y + (detail === 2 ? 1.25 : BREAST) : y, ss = path.cuts(it.a, it.b, ruin && detail < 2 ? 2.6 : [7, 14, 60][detail]);
+  const profile = profileOf(wall), { thick } = profile;
+  const crest = teeth ? y + crestHeight(profile, detail) : y, ss = path.cuts(it.a, it.b, ruin && detail < 2 ? 2.6 : [7, 14, 60][detail]);
+  // Split the two skins independently. A loophole can straddle a bend
+  // or a mesh subdivision. Keep the original cuts for the battlements.
+  const loops = !detail && wall.loops?.length ? splays(c).sort((a, b) => a.s - b.s) : [];
   // a ruin's top crumbles, the same at every detail
   const worn = (s: number) => ruin && detail < 2 ? (chance(Math.round(s / 4), 7) + chance(Math.round(s), 9)) * 0.7 : 0;
   for (let i = 0; i + 1 < ss.length; i++) {
     const [a, b] = [ss[i], ss[i + 1]], m = (a + b) / 2, o = out(m), back = o.clone().negate(), foot = (s: number, d: number) => Math.min(land(s, d), land(s, d + Math.sign(d + t / 2) * 1.5), y - 0.5) - 1, low = (s: number) => Math.min(land(s, 0) + 0.9, y - 0.6);
     const [fa, fb, la, lb, ya, yb] = [foot(a, 0), foot(b, 0), low(a), low(b), Y(a) + crest - y - worn(a), Y(b) + crest - y - worn(b)];
+    const openings = loops.length ? loops.filter(l => l.s + l.inner > a && l.s - l.inner < b) : loops;
+    const skin = (d: number, l: number, r: number, u: number, v: number) => {
+      if (!openings.length) return kit.quad(at(a, l, d), at(b, r, d), at(b, v, d), at(a, u, d), d ? back : o);
+      const strip = (p: number, q: number, bottom?: number, top?: number) => {
+        if (q <= p) return;
+        const along = (s: number, y0: number, y1: number) => y0 + (y1 - y0) * (s - a) / (b - a);
+        kit.quad(at(p, bottom ?? along(p, l, r), d), at(q, bottom ?? along(q, l, r), d),
+          at(q, top ?? along(q, u, v), d), at(p, top ?? along(p, u, v), d), d ? back : o);
+      };
+      let end = a;
+      for (const { s, y, inner, outer } of openings) {
+        const w = d ? inner : outer, p = Math.max(a, s - w), q = Math.min(b, s + w);
+        if (q <= p) continue;
+        strip(end, p); strip(p, q, undefined, y); strip(p, q, y + (d ? 1.9 : 1.35));
+        end = q;
+      }
+      strip(end, b);
+    };
     if (detail === 2) { kit.material = STONE.face; kit.quad(at(a, fa, 0), at(b, fb, 0), at(b, yb, 0), at(a, ya, 0), o); }
     else {
       kit.material = STONE.low; kit.quad(at(a, fa, 0.16), at(b, fb, 0.16), at(b, lb, 0.16), at(a, la, 0.16), o); kit.quad(at(a, la, 0.16), at(b, lb, 0.16), at(b, lb + 0.16, 0), at(a, la + 0.16, 0), UP);
-      kit.material = STONE.face; kit.quad(at(a, la, 0), at(b, lb, 0), at(b, yb, 0), at(a, ya, 0), o);
+      kit.material = STONE.face; skin(0, la, lb, ya, yb);
     }
-    kit.material = STONE.face; kit.quad(at(a, foot(a, -t), -t), at(b, foot(b, -t), -t), at(b, Y(b) - worn(b), -t), at(a, Y(a) - worn(a), -t), back);
+    kit.material = STONE.face; skin(-t, foot(a, -t), foot(b, -t), Y(a) - worn(a), Y(b) - worn(b));
     if (teeth) {
-      kit.material = STONE.walk; kit.quad(at(a, y, -t), at(b, y, -t), at(b, y, -PARAPET), at(a, y, -PARAPET), UP);
-      kit.material = STONE.crest; kit.quad(at(a, y, -PARAPET), at(b, y, -PARAPET), at(b, crest, -PARAPET), at(a, crest, -PARAPET), back);
-      kit.quad(at(a, crest, -PARAPET), at(b, crest, -PARAPET), at(b, crest, 0), at(a, crest, 0), UP);
-      if (detail < 2) battlements(kit, off(a, 0), off(b, 0), o, crest, detail, year, wornOf(wall, year));
+      kit.material = STONE.walk; kit.quad(at(a, y, -t), at(b, y, -t), at(b, y, -thick), at(a, y, -thick), UP);
+      kit.material = STONE.crest; kit.quad(at(a, y, -thick), at(b, y, -thick), at(b, crest, -thick), at(a, crest, -thick), back);
+      kit.quad(at(a, crest, -thick), at(b, crest, -thick), at(b, crest, 0), at(a, crest, 0), UP);
+      if (detail < 2) battlements(kit, off(a, 0), off(b, 0), o, crest, detail, year, wornOf(wall, year), profile);
+      if (profile.inner && detail < 2) {
+        // Low parapet on the yard side. Its thickness is inferred. Leave the corner by the door open.
+        const start = Math.max(a, 1.8), end = Math.min(b, path.length - 1.8);
+        if (end > start) {
+          const inside = -t + 0.22, h = y + profile.inner;
+          kit.quad(at(start, y, -t), at(end, y, -t), at(end, h, -t), at(start, h, -t), back);
+          kit.quad(at(start, y, inside), at(end, y, inside), at(end, h, inside), at(start, h, inside), o);
+          kit.quad(at(start, h, -t), at(end, h, -t), at(end, h, inside), at(start, h, inside), UP);
+          for (const [s, sign] of [[start, -1], [end, 1]]) {
+            if (s !== 1.8 && s !== path.length - 1.8) continue;
+            const p = path.spot(s);
+            kit.quad(at(s, y, -t), at(s, y, inside), at(s, h, inside), at(s, h, -t), v3(sign*p.tx, 0, sign*p.tz));
+          }
+        }
+      }
     } else { kit.material = ruin ? STONE.low : even ? STONE.crest : STONE.dressed; kit.quad(at(a, Y(a) - worn(a), -t), at(b, Y(b) - worn(b), -t), at(b, yb, 0), at(a, ya, 0), UP); }
-    if (detail === 0) {
+    if (detail === 0 && !openings.length) {
       const len = b - a, face = (u: number, h: number, d: number) => at(a + u, h, d);
       oddStones(kit, face, len, Math.max(la, lb) + 0.25, Math.min(ya, yb) - 0.2, o, Math.round(a * 7) + wall.line.length * 131);
       oddStones(kit, (u, h, d) => at(a + u, h, -t - d), len, Math.max(land(a, -t), land(b, -t)) + 0.2, y - worn(a) - worn(b) - 0.2, back, Math.round(a * 7) + 911, 0.03);
@@ -248,11 +382,11 @@ function stretch(kit: MeshKit, c: Course, it: Level, prev: number, next: number,
     const p = path.spot(clamp(s, 0.03, path.length - 0.03)), o = v3(p.tx * way, 0, p.tz * way), low = beside === -Infinity ? Math.min(land(s, 0), land(s, -t)) - 1 : beside;
     kit.material = STONE.face; kit.quad(at(s, low, -t), at(s, low, 0), at(s, Y(s) - worn(s), 0), at(s, Y(s) - worn(s), -t), o);
     if (!teeth) continue;
-    kit.material = STONE.crest; kit.quad(at(s, y, -PARAPET), at(s, y, 0), at(s, crest, 0), at(s, crest, -PARAPET), o);
+    kit.material = STONE.crest; kit.quad(at(s, y, -thick), at(s, y, 0), at(s, crest, 0), at(s, crest, -thick), o);
     const rise = y - low, n = Math.ceil(rise / 0.27) - 1;
     if (detail || beside === -Infinity || rise > 3.2) continue;
     kit.material = STONE.walk;
-    for (let k = 0; k < n; k++) { const h = low + rise * (n - k) / (n + 1), s0 = s + way * k * 0.29, s1 = s + way * (k + 1) * 0.29, e = -PARAPET; kit.quad(at(s0, h, -t), at(s1, h, -t), at(s1, h, e), at(s0, h, e), UP); kit.quad(at(s1, h - rise / (n + 1), -t), at(s1, h - rise / (n + 1), e), at(s1, h, e), at(s1, h, -t), o); kit.quad(at(s0, low, -t), at(s1, low, -t), at(s1, h, -t), at(s0, h, -t), out(s).negate()); }
+    for (let k = 0; k < n; k++) { const h = low + rise * (n - k) / (n + 1), s0 = s + way * k * 0.29, s1 = s + way * (k + 1) * 0.29, e = -thick; kit.quad(at(s0, h, -t), at(s1, h, -t), at(s1, h, e), at(s0, h, e), UP); kit.quad(at(s1, h - rise / (n + 1), -t), at(s1, h - rise / (n + 1), e), at(s1, h, e), at(s1, h, -t), o); kit.quad(at(s0, low, -t), at(s1, low, -t), at(s1, h, -t), at(s0, h, -t), out(s).negate()); }
   }
   if (detail === 0) for (const v of path.at) {
     if (v < it.a - 0.01 || v >= it.b - 0.01 || (v === 0 && !path.loop) || v > path.length - 0.01) continue;
@@ -274,20 +408,49 @@ function towerPlan(t: Tower, thick: number, onWall: boolean, detail: Detail): Pl
   return [[-h, move - h], [h, move - h], [h, move + h], [-h, move + h]];
 }
 /** A tower from its foot to its teeth, round any convex plan on the land; `top`: its platform. */
-export function standTower(kit: MeshKit, plan: Plan, top: number, ground: Ground, detail: Detail, year: number, o: { front?: V3; teeth?: boolean; door?: number; round?: boolean; walk?: string; worn?: number } = {}) {
-  const { front, teeth = true, door, round = false } = o, land = plan.map(([x, z]) => ground(x, z)), low = Math.min(...land), high = Math.max(...land), crest = top + (teeth ? detail === 2 ? 1.25 : BREAST : 0.25), spread = detail === 2 ? 0 : 0.28;
+export function standTower(kit: MeshKit, plan: Plan, top: number, ground: Ground, detail: Detail, year: number, o: { anto?: boolean; finish?: Tower['finish']; front?: V3; teeth?: boolean; door?: number; round?: boolean; walk?: string; worn?: number; profile?: typeof ordinary } = {}) {
+  const { front, teeth = true, door, round = false, profile = ordinary } = o, land = plan.map(([x, z]) => ground(x, z)), low = Math.min(...land), high = Math.max(...land), crest = top + (teeth ? crestHeight(profile, detail) : 0.25), spread = detail === 2 || o.finish || o.anto ? 0 : 0.28;
   const knee = Math.min(Math.max(low + 1, Math.min(high + 0.5, low + 2.6)), top - 1);
   if (spread) { kit.material = STONE.low; swept(kit, plan, [[spread, low - 1.6], [spread, knee], [0, knee + 0.4]], false); }
-  kit.material = STONE.face; swept(kit, plan, [[0, spread ? knee : low - 1.6], [0, crest]], false);
-  kit.material = STONE.crest; swept(kit, plan, [[0, crest], [-PARAPET, crest], [-PARAPET, top]], false);
-  kit.material = o.walk ?? STONE.walk; swept(kit, plan, [[-PARAPET, top]] as Profile);
+  // Anto has reused blocks at its foot and pale quoins above them (Temudo & Silva, figs. 6, 9).
+  if (o.anto) { kit.material = STONE.low; swept(kit, plan, [[0, low - 1.6], [0, knee]], false); }
+  kit.material = STONE.face; swept(kit, plan, [[0, spread || o.anto ? knee : low - 1.6], [0, crest]], false);
+  // The two visible tops at the laboratory have different silhouettes. Only the rim is measured.
+  const deck = o.finish === 'open' ? crest - 1.3 : top;
+  if (o.finish === 'cap') {
+    kit.material = STONE.crest; swept(kit, plan, [[0, crest]] as Profile);
+  } else {
+    kit.material = STONE.crest; swept(kit, plan, [[0, crest], [-profile.thick, crest], [-profile.thick, deck]], false);
+    kit.material = o.walk ?? STONE.walk; swept(kit, plan, [[-profile.thick, deck]] as Profile);
+  }
   if (detail === 2) return;
   edges(plan, (p, q, out, i) => {
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]), ux = (q[0] - p[0]) / len, uz = (q[1] - p[1]) / len, at = (u: number, y: number, d: number) => v3(p[0] + ux * u + out.x * d, y, p[1] + uz * u + out.z * d);
-    if (teeth) { kit.material = STONE.crest; battlements(kit, p, q, out, crest, detail, year, o.worn ?? 0); }
+    if (teeth) { kit.material = STONE.crest; battlements(kit, p, q, out, crest, detail, year, o.worn ?? 0, profile); }
     if (detail) return;
     oddStones(kit, at, len, knee + 0.6, crest - 0.2, out, i * 37 + Math.round(p[0] * 3 + p[1] * 5));
     const f = facade(kit, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, out.x, out.z), facing = front ? out.dot(front) : 1;
+    if (o.finish) return;
+    if (o.anto) {
+      // The positions of the two tiers are approximate. The broad upper windows belong to the house.
+      const west = out.x < -0.8;
+      if (west || Math.abs(out.z) > 0.8) {
+        for (const [y, h] of [[top - 5.2, 1.25], [top - 2.45, 0.82]]) {
+          if (y < high + 0.25) continue;
+          for (const u of west ? [-1.12, 1.12] : [0]) {
+            kit.material = STONE.dressed; f.panel(u - 0.26, u + 0.26, y - 0.18, y + h + 0.18, 0.025);
+            kit.material = 'dark'; f.panel(u - 0.065, u + 0.065, y, y + h, 0.045);
+          }
+        }
+      }
+      if (year >= 1450 && out.x > 0.8) {
+        // The prior was living here before the 1514 deed. Keep the nineteenth-century pair for later.
+        const window = { u: 0, half: 0.43, y0: top - 3.6, spring: top - 2.4, rise: 0.63 };
+        kit.material = STONE.dressed; f.surround(window, 0.18, 0.09, 8);
+        kit.material = 'dark'; f.fill(window, 0.025, 8);
+      }
+      return;
+    }
     // slits to the field and along the wall; the door on to the walk
     if (top - high > 5 && facing > (round ? 0.94 : -0.1)) for (const k of round || len < 7 ? [0] : [-0.22, 0.22]) { const y = high + (top - high) * (facing > 0.9 ? 0.55 : 0.7); kit.material = STONE.dressed; f.panel(k * len - 0.3, k * len + 0.3, y - 0.25, y + 1.35, 0.03); kit.material = 'dark'; f.panel(k * len - 0.07, k * len + 0.07, y, y + 1.1, 0.05); }
     if (!round && door !== undefined && Math.abs(facing) < 0.3 && top - door > 2.4) { kit.material = STONE.dressed; const u = f.at(1, 0, 0).sub(f.at(0, 0, 0)).dot(front!) * -(len / 2 - 1.3); f.panel(u - 0.62, u + 0.62, door, door + 2.2, 0.05); kit.material = 'door'; f.panel(u - 0.42, u + 0.42, door, door + 1.95, 0.08); }
@@ -301,7 +464,23 @@ function towerOn(kit: MeshKit, c: Course, t: Tower, ground: Ground, detail: Deta
   const { s, away } = c.path.nearest(t.at), o = c.out(s), onWall = away < c.wall.thick + 1, q = c.path.spot(s);
   const [x, z] = onWall && t.shape !== 'round' ? [q.x, q.z] : t.at, plan = t.outline?.map(([a, b]): [number, number] => [a, b]) ?? towerPlan(t, c.wall.thick, onWall, detail).map(([u, d]): [number, number] => [x + o.z * u + o.x * d, z - o.x * u + o.z * d]);
   const wall = c.top(s), top = t.level ?? Math.max(wall + t.up, Math.max(...plan.map((p) => ground(...p))) + 3), teeth = t.teeth ?? (c.wall.teeth && !t.roof);
-  asTower(year, () => standTower(kit, plan, top, ground, detail, year, { front: o, teeth, door: away < c.wall.thick + 4 ? c.levels.find((l) => s <= l.b)?.y ?? wall : undefined, round: t.shape === 'round' || t.shape === 'half', worn: wornOf(c.wall, year) }));
+  asTower(year, () => standTower(kit, plan, top, ground, detail, year, { anto: t.id === 'anto', finish: t.id === 'mirante' && t.roof ? 'solid' : t.finish, front: o, teeth, door: away < c.wall.thick + 4 ? c.levels.find((l) => s <= l.b)?.y ?? wall : undefined, round: t.shape === 'round' || t.shape === 'half', profile: profileOf(c.wall), worn: wornOf(c.wall, year) }), t.id);
+  if (t.id === 'mirante' && t.roof) {
+    // Municipal trail no. 3 and the DGT roof cluster. The lookout has a small tiled cap.
+    if (!detail) edges(plan, (p, q, normal) => {
+      const f = facade(kit, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, normal.x, normal.z);
+      const light = { u: 0, half: 0.37, y0: top - 2.22, spring: top - 1.05, rise: 0.4 };
+      kit.material = 'stone'; f.surround(light, 0.14, 0.11, 8);
+      kit.material = 'dark'; f.fill(light, 0.03, 8);
+      kit.material = 'iron';
+      for (const u of [-0.22, 0, 0.22]) f.block(u - 0.022, u + 0.022, light.y0, light.spring + 0.27, 0.045, 0.085);
+    });
+    kit.material = 'tileOld';
+    swept(kit, plan, [[0, top + 0.22], [0.16, top + 0.22], [0.16, top + 0.34], [0, top + 0.39]], false);
+    const apex = v3(t.at[0], top + 1.78, t.at[1]);
+    edges(plan, (p, q) => kit.tri(v3(p[0], top + 0.39, p[1]), v3(q[0], top + 0.39, q[1]), apex, UP));
+    return;
+  }
   if (t.roof) { kit.material = 'tileOld'; const r = t.size / 2, y = top + 0.25; swept(kit, plan, [[0, y - 0.05], [0.35, y - 0.05], [0.35, y + 0.06], [-r * 0.94, y + r * 0.5]]); }
 }
 
@@ -315,7 +494,7 @@ function almedinaFace(c: Course, it: Level) {
   return { o, x, z, T };
 }
 function gateFace(c: Course, it: Level) {
-  const { o, ...mid } = gateSpot(c, it), t = c.wall.thick, garden = c.wall.kind === 'garden', out = garden ? 0.12 : c.even ? 0.03 : 0.35, T = garden ? t + 0.24 : c.even ? t + 0.06 : Math.max(t, 2.2) + out + 0.15, x = mid.x + o.x * (t / 2 + out), z = mid.z + o.z * (t / 2 + out);
+  const { o, ...mid } = gateSpot(c, it), t = c.wall.thick, garden = c.wall.kind === 'garden', out = it.gate?.gatehouse ? 1 : garden ? 0.12 : c.even ? 0.03 : 0.35, T = it.gate?.gatehouse ? t + 2 * out : garden ? t + 0.24 : c.even ? t + 0.06 : Math.max(t, 2.2) + out + 0.15, x = mid.x + o.x * (t / 2 + out), z = mid.z + o.z * (t / 2 + out);
   return { o, x, z, T, out, t, garden };
 }
 
@@ -342,32 +521,74 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
     }
     return;
   }
-  const W = reach(g, year), face = garden && year >= 1500 ? 'white' : STONE.face, n = [14, 8, 4][detail], here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-g.width / 2, 0, g.width / 2].map((u) => here(u, d)));
-  const floor = Math.max(...lands), foot = Math.min(...lands, here(-W, 0), here(W, 0)) - 1.5, top = Math.max(it.y + (garden || c.wall.level !== undefined ? 0 : 0.6), floor + g.height + (garden ? 0.55 : c.even ? 0.4 : 1.5)), crest = top + (c.wall.teeth ? detail === 2 ? 1.25 : BREAST : 0);
+  const horta = g.id === 'horta-velha-norte' || g.id.startsWith('horta-ribela-');
+  const W = reach(g, year), face = horta ? 'wallDressed' : garden && year >= 1500 ? 'white' : STONE.face, n = [14, 8, 4][detail], here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-g.width / 2, 0, g.width / 2].map((u) => here(u, d)));
+  const profile = profileOf(c.wall);
+  const floor = Math.max(...lands), foot = Math.min(...lands, here(-W, 0), here(W, 0)) - 1.5, top = Math.max(it.y + (g.gatehouse ? 2.7 : garden || c.wall.level !== undefined ? 0 : 0.6), floor + g.height + (garden ? 0.55 : c.even ? 0.4 : 1.5)), crest = top + (c.wall.teeth ? crestHeight(profile, detail) : 0);
   // the top of a wall with a line of its own runs on over its gate
   const over = [-W, W].map((u) => { if (!c.even || garden) return top; const p = front.at(u, 0, -T / 2); return Math.max(floor + g.height * 0.6, c.top(c.path.nearest([p.x, p.z]).s)); });
   const hole = archHole(g.arch, g.width / 2, g.height, floor, foot, n, 0, g.rise), rear = hole.map(([u, y]): [number, number] => [-u, y]).reverse();
   kit.material = face; pierced(front, -W, W, over[0] + crest - top, over[1] + crest - top, hole); pierced(back, -W, W, over[1], over[0], rear);
   kit.material = STONE.side; reveal(front, hole, 0, -T);
   kit.material = face;
-  for (const k of [-1, 1]) { const w = v3(o.z * k, 0, -o.x * k); const h = over[k < 0 ? 0 : 1]; kit.quad(front.at(k * W, foot, 0), front.at(k * W, foot, -T), front.at(k * W, h, -T), front.at(k * W, h, 0), w); if (crest > top) kit.quad(front.at(k * W, top, 0), front.at(k * W, top, -PARAPET), front.at(k * W, crest, -PARAPET), front.at(k * W, crest, 0), w); }
+  for (const k of [-1, 1]) { const w = v3(o.z * k, 0, -o.x * k); const h = over[k < 0 ? 0 : 1]; kit.quad(front.at(k * W, foot, 0), front.at(k * W, foot, -T), front.at(k * W, h, -T), front.at(k * W, h, 0), w); if (crest > top) kit.quad(front.at(k * W, top, 0), front.at(k * W, top, -profile.thick), front.at(k * W, crest, -profile.thick), front.at(k * W, crest, 0), w); }
   const flat = (y: number, d0: number, d1: number) => kit.quad(front.at(-W, y, d0), front.at(W, y, d0), front.at(W, y, d1), front.at(-W, y, d1), UP);
-  kit.material = garden ? STONE.dressed : c.even ? STONE.crest : STONE.walk; if (c.even) kit.quad(front.at(-W, over[0], -T), front.at(W, over[1], -T), front.at(W, over[1], 0), front.at(-W, over[0], 0), UP); else flat(top, -T, crest > top ? -PARAPET : 0);
+  kit.material = garden ? STONE.dressed : c.even ? STONE.crest : STONE.walk; if (c.even) kit.quad(front.at(-W, over[0], -T), front.at(W, over[1], -T), front.at(W, over[1], 0), front.at(-W, over[0], 0), UP); else flat(top, -T, crest > top ? -profile.thick : 0);
   if (crest > top) {
-    kit.material = STONE.crest; flat(crest, -PARAPET, 0); kit.quad(front.at(-W, top, -PARAPET), front.at(W, top, -PARAPET), front.at(W, crest, -PARAPET), front.at(-W, crest, -PARAPET), o.clone().negate());
+    kit.material = STONE.crest; flat(crest, -profile.thick, 0); kit.quad(front.at(-W, top, -profile.thick), front.at(W, top, -profile.thick), front.at(W, crest, -profile.thick), front.at(-W, crest, -profile.thick), o.clone().negate());
     const [p, q] = [front.at(-W, 0, 0), front.at(W, 0, 0)];
-    if (detail < 2) battlements(kit, [p.x, p.z], [q.x, q.z], o, crest, detail, year, wornOf(c.wall, year));
+    if (detail < 2) battlements(kit, [p.x, p.z], [q.x, q.z], o, crest, detail, year, wornOf(c.wall, year), profile);
   }
   if (detail < 2) {
-    // about 1000 the stones of an arch go light and dark in turn, as in al-Andalus
-    const tones = g.arch === 'horseshoe' ? [STONE.dressed, 'stoneDark'] : [STONE.dressed];
-    for (const [f, h] of [[front, hole], [back, rear]] as const) voussoirs(f, h, garden ? 0.3 : 0.55, 0.07, tones);
-    if (detail === 0 && g.arch === 'horseshoe') { const a = g.width / 2 + 0.95, y = floor + g.height + 0.8; kit.material = STONE.dressed; front.block(-a, a, y, y + 0.2, 0, 0.1); for (const k of [-1, 1]) front.block(Math.min(k * a, k * (a - 0.2)), Math.max(k * a, k * (a - 0.2)), floor + g.height * 0.55, y, 0, 0.1); }
+    const postern = g.id === 'porta-da-traicao';
+    if (horta) {
+      kit.material = 'wallCrest';
+      front.block(-W - .08, W + .08, top, top + .14, -T - .07, .07);
+    }
+    const tones = horta ? ['wallQuoin','stoneOld'] : g.arch === 'horseshoe' && !postern ? [STONE.dressed, 'stoneDark'] : [STONE.dressed];
+    for (const [f, h] of [[front, hole], [back, rear]] as const) voussoirs(f, h, postern ? 0.27 : garden ? 0.3 : 0.55, 0.07, tones, postern || horta);
+    if (postern && year >= 1625) {
+      // Magne, reproduced by Alarcão 2021 fig. 3. A single light in the plain head of the postern.
+      const window = { u: 0, half: 0.205, y0: floor + 3.95, spring: floor + 4.57, rise: 0.24 };
+      for (const f of [front, back]) {
+        kit.material = STONE.dressed; f.surround(window, 0.12, 0.085, 8);
+        kit.material = 'dark'; f.fill(window, 0.025, 8);
+      }
+    }
+    if (detail === 0 && !postern && g.arch === 'horseshoe') { const a = g.width / 2 + 0.95, y = floor + g.height + 0.8; kit.material = STONE.dressed; front.block(-a, a, y, y + 0.2, 0, 0.1); for (const k of [-1, 1]) front.block(Math.min(k * a, k * (a - 0.2)), Math.max(k * a, k * (a - 0.2)), floor + g.height * 0.55, y, 0, 0.1); }
+  }
+  if (g.gatehouse) {
+    // Belcouce, lease of 1520. Return the parapet around the elevated platform.
+    // The width, depth and two slits are conjectural. Keep the whole vault open.
+    const corners = [[-W, 0], [-W, -T], [W, -T], [W, 0]];
+    for (let i = 1; i < corners.length; i++) {
+      const [a, b] = [corners[i - 1], corners[i]].map(([u, d]) => front.at(u, 0, d));
+      const normal = i === 2 ? back.out : v3(o.z * (i - 2), 0, -o.x * (i - 2));
+      const edge = facade(kit, (a.x + b.x) / 2, (a.z + b.z) / 2, normal.x, normal.z);
+      const half = a.distanceTo(b) / 2 - (i === 2 ? 0 : profile.thick);
+      kit.material = STONE.crest; edge.block(-half, half, top, crest, -profile.thick, 0);
+      if (detail < 2) battlements(kit, [a.x, a.z], [b.x, b.z], normal, crest, detail, year, 0);
+    }
+    if (!detail) for (const f of [front, back]) {
+      for (const u of [-1.22, 1.22]) {
+        kit.material = STONE.dressed; f.panel(u - 0.25, u + 0.25, top - 2.5, top - 1.03, 0.03);
+        kit.material = 'dark'; f.panel(u - 0.07, u + 0.07, top - 2.35, top - 1.18, 0.05);
+      }
+      for (const sign of [-1, 1]) quoins(kit, [{ at: (u, y) => f.at(sign * (W - u), y, 0.05), out: f.out }], floor - 1, top);
+    }
   }
   if (detail === 0 && !garden && g.leaves !== false) {
     kit.material = 'door';
     const w = g.width / 2 - 0.04, high = floor + g.height * (g.arch === 'flat' as string ? 0.98 : 0.62);
-    for (const k of [-1, 1]) { const d0 = -T * 0.42, d1 = Math.max(d0 - g.width / 2, -T + 0.1), u = k * (w - 0.12); kit.quad(front.at(u, floor - 0.4, d0), front.at(u, floor - 0.4, d1), front.at(u, high, d1), front.at(u, high, d0), v3(-o.z * k, 0, o.x * k)); kit.quad(front.at(u, floor - 0.4, d0), front.at(k * w, floor - 0.4, d0), front.at(k * w, high, d0), front.at(u, high, d0), o); }
+    for (const k of [-1, 1]) {
+      const d0 = -T * .42, d1 = Math.max(d0 - g.width / 2, -T + .1), u = k * (w - .12);
+      // The northern approaches fall away sharply within the reveals.
+      // Keep the leaves against the jambs down to the actual ground.
+      const bottom = g.id === 'porta-nova' || g.id === 'porta-dos-cruzios'
+        ? Math.min(floor - .4, here(u,d0) - .04, here(u,d1) - .04) : floor - .4;
+      kit.quad(front.at(u,bottom,d0),front.at(u,bottom,d1),front.at(u,high,d1),front.at(u,high,d0),v3(-o.z*k,0,o.x*k));
+      kit.quad(front.at(u,bottom,d0),front.at(k*w,bottom,d0),front.at(k*w,high,d0),front.at(u,high,d0),o);
+    }
   }
   if (g.towers) for (const k of [-1, 1]) {
     const round = g.arch === 'horseshoe' || year < 1150, u = k * (g.width / 2 + g.towers / 2 + 0.55), p = front.at(u, 0, -out - t / 2), plan = towerPlan({ at: [0, 0], shape: round ? 'half' : 'square', size: g.towers, up: 0 }, t, true, detail).map(([a, d]): [number, number] => [p.x + o.z * a + o.x * d, p.z - o.x * a + o.z * d]);
@@ -435,7 +656,14 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
 function gardenWall(kit: MeshKit, c: Course, detail: Detail, year: number, from: number, to: number, street = false) {
   const { wall, path, off, land, out } = c, t = wall.thick, at = (s: number, y: number, d: number) => { const [x, z] = off(s, d); return v3(x, y, z); }, face = wall.face ?? (street || wall.holds || wall.thick >= 0.8 ? STONE.face : year < 1500 ? 'rough' : 'white');
   const zones = wall.gates.map((g) => { const s = path.nearest(g.at).s; return [s - reach(g, year), s + reach(g, year)]; }), ss = path.cuts(0, path.length, [4, 8, 24][detail]), marks = [...new Set([...ss.filter((s) => !zones.some(([a, b]) => s > a - 0.4 && s < b + 0.4)), ...zones.flat().filter((s) => s >= 0 && s <= path.length)])].sort((a, b) => a - b);
-  const high = (s: number) => wall.level !== undefined ? Math.max(c.top(s), land(s, 0) + 0.3) : street ? Math.max(land(s, 0) + wall.height, land(s, -t) + 1) : Math.max(land(s, 0), land(s, -t)) + wall.height;
+  const heights = new Map<number, number>();
+  const high = (s: number) => {
+    const known = heights.get(s);
+    if (known !== undefined) return known;
+    const y = wall.level !== undefined ? Math.max(c.top(s), land(s, 0) + 0.3) : street ? Math.max(land(s, 0) + wall.height, land(s, -t) + 1) : Math.max(land(s, 0), land(s, -t)) + wall.height;
+    heights.set(s, y);
+    return y;
+  };
   for (let i = 0; i + 1 < marks.length; i++) {
     const [a, b] = [marks[i], marks[i + 1]], m = (a + b) / 2, o = out(m);
     if (m < from || m >= to || zones.some(([p, q]) => m > p && m < q)) continue;
@@ -474,16 +702,53 @@ function buttresses(kit: MeshKit, c: Course, ground: Ground, detail: Detail, fro
 /** Loopholes: narrow slits outside, wide splays inside, breast-high over the ground behind the wall. */
 function loopholes(kit: MeshKit, c: Course, detail: Detail, from: number, to: number) {
   if (detail === 2) return;
-  for (const p of c.wall.loops ?? []) {
-    const { s } = c.path.nearest(p), t = c.wall.thick; if (s < from || s >= to) continue;
-    const y = Math.max(c.land(s, -t), c.land(s, 0)) + 1.1, o = c.out(s);
-    for (const [d, w, h, way] of [[0, 0.26, 1.5, 1], [-t, 0.65, 1.9, -1]] as const) { const [x, z] = c.off(s, d), f = facade(kit, x, z, o.x * way, o.z * way); kit.material = STONE.dressed; f.fill({ u: 0, half: w + 0.22, y0: y - 0.2, spring: y + h - 0.1, rise: way < 0 ? w : 0 }, 0.05, 6); kit.material = 'dark'; f.fill({ u: 0, half: w, y0: y, spring: y + h - 0.2, rise: way < 0 ? w * 0.9 : 0 }, 0.09, 6); }
+  for (const { s, y, outer, inner } of splays(c)) {
+    const t = c.wall.thick; if (s < from || s >= to) continue;
+    const o = c.out(s);
+    if (!detail) {
+      const point = (side: number, d: number, high: boolean) => {
+        const [x, z] = c.off(s + side * (d ? inner : outer), d);
+        return v3(x, y + (high ? (d ? 1.9 : 1.35) : 0), z);
+      };
+      kit.material = STONE.side;
+      for (const side of [-1, 1]) {
+        const a = point(side, 0, false), b = point(side, -t, false);
+        kit.quad(a, b, point(side, -t, true), point(side, 0, true), point(-side, 0, false).sub(a));
+      }
+      for (const top of [true, false]) kit.quad(point(-1, 0, top), point(1, 0, top),
+        point(1, -t, top), point(-1, -t, top), top ? DOWN : UP);
+      continue;
+    }
+    for (const [d, w, h, way] of [[0, outer, 1.35, 1], [-t, inner, 1.9, -1]] as const) {
+      const [x, z] = c.off(s, d), f = facade(kit, x, z, o.x * way, o.z * way);
+      kit.material = 'dark'; f.panel(-w, w, y, y + h, .09);
+    }
   }
 }
 
 /** A quay, its height over the river of its year and never under the ground behind it: a dressed face down into the water, a coping, stairs down it (at its `gates`, else every ninety metres), from the 1880s an iron rail. */
 function quay(kit: MeshKit, c: Course, detail: Detail, year: number, from: number, to: number) {
-  const { wall, path, off, land, out, levels } = c, t = Math.max(0.8, wall.thick), at = (s: number, y: number, d: number) => { const [x, z] = off(s, d); return v3(x, y, z); };
+  const { wall, path, off, land, out } = c;
+  // In 1777 the maximum bank height over a whole run puts the coping
+  // across the roadway. Step down *inside* the two parapets, keeping
+  // the retaining face underneath the archway at every distance.
+  let levels = c.levels;
+  if (wall.id === 'quay-portagem') {
+    const { x, z, deck, width, wall: parapet } = MANUELINE_GATE;
+    const crossing = path.nearest([x, z]);
+    if (crossing.away < wall.thick) {
+      const r = (width - parapet) / 2, l = crossing.s - r, h = crossing.s + r;
+      levels = levels.flatMap(it => {
+        if (it.b <= l || it.a >= h || it.y <= deck) return [it];
+        return [
+          { ...it, b: l },
+          { a: Math.max(l, it.a), b: Math.min(h, it.b), y: deck },
+          { ...it, a: h },
+        ].filter(v => v.b > v.a);
+      });
+    }
+  }
+  const t = Math.max(0.8, wall.thick), at = (s: number, y: number, d: number) => { const [x, z] = off(s, d); return v3(x, y, z); };
   const stairs = wall.gates.length ? wall.gates.map((g) => path.nearest(g.at).s) : Array.from({ length: Math.floor(path.length / 90) }, (_, i) => 45 + i * 90);
   for (const [k, it] of levels.entries()) {
     const y = it.y;
@@ -529,6 +794,15 @@ function drawWall(kit: MeshKit, wall: Wall, ground: Ground, detail: Detail, year
   if (wall.kind === 'aqueduct') return aqueduct(kit, wall, ground, detail, year, from, to);
   if (wall.kind === 'quay') return quay(kit, c, detail, year, from, to);
   if (wall.holds) bank(kit, c, detail, from, to);
+  // Only a short remnant is visible in alta-60, beside the houses west of the loggia.
+  if (wall.id === 'wall-militares' && year >= 1873 && detail < 2) {
+    const s = c.path.nearest([163, 235.4]).s;
+    if (within(s)) {
+      const a = s - 3.25, b = s + 3.25;
+      kit.material = STONE.crest;
+      battlements(kit, c.off(a, 0), c.off(b, 0), c.out(s), Math.min(c.top(a), c.top(b)) - 0.04, detail, year, 0);
+    }
+  }
   loopholes(kit, c, detail, from, to);
   buttresses(kit, c, ground, detail, from, to);
   if (wall.kind === 'garden') gardenWall(kit, c, detail, year, from, to);

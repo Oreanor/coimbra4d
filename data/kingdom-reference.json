@@ -1,7 +1,7 @@
 {
   "year": 1500,
   "trust": "guess",
-  "source": "Input for the 1185 study only. The 637 candidate plans used in the original backward projection, before the 1570 revision. Includes ten sites left free. See docs/catalog/facts/coimbra-1185-1500.md.",
+  "source": "Input for the 1185 study only. The 637 candidate plans used in the original backward projection, before the 1570 revision. Includes ten sites left free. See sites/catalog/facts/coimbra-1185-1500.md.",
   "houses": [
     {"at":[-150.37,226.54],"turn":65.7,"w":4.75,"d":14.13,"floors":2,"seed":856956727,"kind":"house","outline":[[-149.4,228.7],[-151.35,224.38],[-164.15,230.02],[-162.2,234.7]],"floor":76.57},
     {"at":[-152.32,222.21],"turn":65.7,"w":4.75,"d":14.13,"floors":2,"seed":1274195436,"kind":"house","outline":[[-151.35,224.38],[-153.3,220.05],[-166.1,225.35],[-164.15,230.02]],"floor":76.57},

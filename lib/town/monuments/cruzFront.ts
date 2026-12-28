@@ -2,7 +2,7 @@ import type { Detail, MeshKit } from '../build.ts';
 import { along, archLine, body, boss, budded, canopy, course, crocket, disc, drum, knob, leafCorbel, mould, ovalRing, palm, roll, rope, saint, shield, type Hat, type P2 } from './cruzCarving.ts';
 import { archCurve, boxFaces, DOWN, facade, swept, turned, UP, v3, type Facade, type Hole } from './cruzKit.ts';
 
-// The west front of Santa Cruz, 1507-31, in the frame and with the numbers of docs/coimbra-timeline/dossiers/santa-cruz-brief.md, parts 2 to 5:
+// The west front of Santa Cruz, 1507-31, in the frame and with the numbers of sites/coimbra-timeline/dossiers/santa-cruz-brief.md, parts 2 to 5:
 // two towers that turn from square to octagon under stone spires, a middle body with its crown, and before the yellow wall a portal of white
 // stone. Measured on the scan of the front, the drawing of 1997 and the photograph of 1 April 2026; its state in 1873 by the photograph of 1869.
 
@@ -228,7 +228,7 @@ function door(kit: MeshKit, G: Facade, foot: number, detail: Detail, m: ReturnTy
     const [a, b] = [o.u - o.half, o.u + o.half], d = -1.7;
     kit.material = m.white; kit.quad(G.at(a, 0, 0), G.at(b, 0, 0), G.at(b, 0, d), G.at(a, 0, d), UP);
     for (const s of [-1, 1]) { const u = o.u + s * o.half; kit.quad(G.at(u, 0, 0), G.at(u, head, 0), G.at(u, head, -0.45), G.at(u, 0, -0.45), v3(-s, 0, 0)); }
-    kit.quad(G.at(a, head, 0), G.at(b, head, 0), G.at(b, head, -0.45), G.at(a, head, -0.45), DOWN);
+    kit.quad(G.at(a, head, 0), G.at(b, head, 0), G.at(b, head, d), G.at(a, head, d), DOWN);
     kit.material = 'dark'; G.panel(a - 0.1, b + 0.1, -0.05, head + 0.1, d);
     // its leaves stand open within
     kit.material = 'door'; for (const s of [-1, 1]) { const u = o.u + s * o.half; kit.quad(G.at(u, 0, -0.45), G.at(u, head, -0.45), G.at(u - s * 0.12, head, d), G.at(u - s * 0.12, 0, d), v3(-s, 0, 0)); if (near) for (const [y0, y1] of [[0.4, 1.3], [1.6, 3], [3.3, head - 0.3]]) kit.beam(G.at(u - s * 0.08, (y0 + y1) / 2, -0.7), G.at(u - s * 0.13, (y0 + y1) / 2, d + 0.2), y1 - y0, 0.06, v3(1, 0, 0), [true, false]); }
@@ -359,9 +359,13 @@ export function cruzArch(kit: MeshKit, detail: Detail, year: number) {
   }
   if (year > 1990) return;
   // the doors of the photographs: two leaves of three panels, stepped pyramids in the middle ones, a half round of two panels over a rail
-  for (const { f } of faces) {
-    kit.material = 'timber'; f.panel(-1.79, 1.79, -0.14, 4.92, -0.34); f.fill({ u: 0, half: 1.79, y0: 4.92, spring: 4.92, rise: 1.72 }, -0.34, n); f.block(-1.78, 1.78, 4.82, 5.02, -0.34, -0.22); f.block(-0.05, 0.05, -0.1, 4.82, -0.34, -0.27);
-    for (const s of [-1, 1]) { for (const [a, b] of [[0.1, 0.95], [1.2, 3.55], [3.8, 4.65]]) { const [l, r] = [s < 0 ? -1.6 : 0.2, s < 0 ? -0.2 : 1.6]; f.block(l, r, a, b, -0.34, -0.29); if (near) for (const [q, d] of [[0.14, -0.25], [0.28, -0.21], [0.42, -0.17]]) if (b - a > 1 ? q < 0.5 : q < 0.2) f.block(l + q, r - q, a + q, b - q, -0.34, d); } if (near) roll(f, [[s * 0.15, 5.15], [s * 0.15, 6.3], [s * 0.85, 6.0], [s * 1.4, 5.5], [s * 1.55, 5.15], [s * 0.15, 5.15]], 0.09, -0.34, -0.28); }
+  // One leaf swung inwards during visiting hours after the town hall took
+  // the place of the old entrance. The historic photographs show it shut.
+  const visiting = year >= 1876;
+  if (visiting) { kit.material='timber'; kit.box(1.72,GATE-.88,-.14,4.82,.065,.88); }
+  for (const { f,k } of faces) {
+    kit.material = 'timber'; f.panel(visiting && k < 0 ? 0 : -1.79, visiting && k > 0 ? 0 : 1.79, -0.14, 4.92, -0.34); f.fill({ u: 0, half: 1.79, y0: 4.92, spring: 4.92, rise: 1.72 }, -0.34, n); f.block(-1.78, 1.78, 4.82, 5.02, -0.34, -0.22); f.block(-0.05, 0.05, -0.1, 4.82, -0.34, -0.27);
+    for (const s of [-1, 1]) { if (!(visiting && s*k > 0)) for (const [a, b] of [[0.1, 0.95], [1.2, 3.55], [3.8, 4.65]]) { const [l, r] = [s < 0 ? -1.6 : 0.2, s < 0 ? -0.2 : 1.6]; f.block(l, r, a, b, -0.34, -0.29); if (near) for (const [q, d] of [[0.14, -0.25], [0.28, -0.21], [0.42, -0.17]]) if (b - a > 1 ? q < 0.5 : q < 0.2) f.block(l + q, r - q, a + q, b - q, -0.34, d); } if (near) roll(f, [[s * 0.15, 5.15], [s * 0.15, 6.3], [s * 0.85, 6.0], [s * 1.4, 5.5], [s * 1.55, 5.15], [s * 0.15, 5.15]], 0.09, -0.34, -0.28); }
   }
   // boards from the gate to the portal: slats on the north, one painted white on the south
   if (year < 1900) for (const s of [-1, 1]) { const f = facade(kit, s * 3.05, 1.5, s, 0), g = facade(kit, s * 2.98, 1.5, -s, 0); kit.material = s < 0 ? 'timber' : 'white'; f.panel(-0.9, 1.0, -0.3, 2.6, 0); g.panel(-1.0, 0.9, -0.3, 2.6, 0); kit.quad(f.at(-0.9, 2.6, 0), f.at(1.0, 2.6, 0), f.at(1.0, 2.6, -0.07), f.at(-0.9, 2.6, -0.07), UP); if (near && s < 0) for (let i = 0; i < 9; i++) f.panel(-0.88 + i * 0.21, -0.85 + i * 0.21, -0.3, 2.6, 0.012 + (kit.material = 'dark', 0)); }

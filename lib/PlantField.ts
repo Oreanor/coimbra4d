@@ -356,6 +356,19 @@ export class PlantField {
   private readonly seen = new THREE.Matrix4();
   private origin: [number, number, number] | null = null;
   private table: THREE.DataTexture | null = null;
+  private rootLevel?: (x: number, z: number) => number | null;
+
+  /** Relief and the plant table arrive independently. Keep the two in sync
+   * without changing the saved heights of plants on terraces elsewhere. */
+  placeRoots(level: (x: number, z: number) => number | null) {
+    if (!this.table) { this.rootLevel = level; return; }
+    const data = this.table.image.data as unknown as Float32Array;
+    for (let i = 0; i < data.length; i += 8) {
+      const y = level(data[i], data[i + 2]);
+      if (y != null) data[i + 1] = y;
+    }
+    this.table.needsUpdate = true;
+  }
   private leaves: THREE.Texture | null = null;
   private sheet = '';
   private readonly uniforms: BaseUniforms;
@@ -391,12 +404,17 @@ export class PlantField {
   private async build(plants: Plants) {
     const breath = breather();
     await breath();
+    if (this.rootLevel) {
+      for (let i = 0; i < plants.count; i++) plants.h[i] = this.rootLevel(plants.x[i], plants.y[i]) ?? plants.h[i];
+      this.rootLevel = undefined;
+    }
     this.squares = squaresOf(plants, (kind) => SPECIES[kind >> 3].height * TALLEST);
     for (const { top } of this.squares) this.highest = Math.max(this.highest, top);
     await breath();
     const rows = Math.ceil(plants.count / ROW), texels = new Float32Array(ROW * 2 * rows * 4);
     for (let i = 0; i < plants.count; i++) texels.set([plants.x[i], plants.h[i], plants.y[i], plants.size[i], plants.turn[i], plants.tone[i], 0.9 + 0.2 * (plants.turn[i] * 7.3 % 1), plants.tone[i] * 5.7 % 1], i * 8);
     const table = this.table = new THREE.DataTexture(texels, ROW * 2, rows, THREE.RGBAFormat, THREE.FloatType);
+    if (this.rootLevel) { this.placeRoots(this.rootLevel); this.rootLevel = undefined; }
     table.needsUpdate = true;
 
     // ---- the shapes: at each level, and for the shadows ----

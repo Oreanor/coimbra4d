@@ -19,14 +19,14 @@ const between = (a: Station, b: Station): Between => {
 };
 
 /** A row of merlons from p to q (their outer foot), `up` high and `thick` inwards; `lift` at a place along it. */
-export function merlonRow(kit: MeshKit, p: P2, q: P2, out: V3, y: (f: number) => number, up: number, w: number, pitch: number, thick: number, lift: ((f: number) => number) | null, round = false) {
+export function merlonRow(kit: MeshKit, p: P2, q: P2, out: V3, y: (f: number) => number, up: number, w: number, pitch: number, thick: number, lift: ((f: number) => number) | null, round = false, overlap = 0.35) {
   const len = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(len / pitch)), dx = (q[0] - p[0]) / len, dz = (q[1] - p[1]) / len, wide = Math.min(w, len / n * 0.7);
   for (let i = 0; i < n; i++) {
     const f = (i + 0.5) / n, x = p[0] + (q[0] - p[0]) * f - out.x * thick / 2, z = p[1] + (q[1] - p[1]) * f - out.z * thick / 2, y0 = y(f);
     if (lift) kit.lift = lift(f);
     const ring = (h: number, k = 1) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => v3(x + dx * a * k * wide / 2 + out.x * b * thick / 2, h, z + dz * a * k * wide / 2 + out.z * b * thick / 2));
-    if (round) { kit.loft(ring(y0 - 0.35), ring(y0 + up * 0.6)); kit.loft(ring(y0 + up * 0.6), ring(y0 + up, 0.45), [false, true]); }
-    else kit.loft(ring(y0 - 0.35), ring(y0 + up), [false, true]);
+    if (round) { kit.loft(ring(y0 - overlap), ring(y0 + up * 0.6)); kit.loft(ring(y0 + up * 0.6), ring(y0 + up, 0.45), [false, true]); }
+    else kit.loft(ring(y0 - overlap), ring(y0 + up), [false, true]);
   }
 }
 

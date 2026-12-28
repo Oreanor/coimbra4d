@@ -4,15 +4,20 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { cityIn } from '../../lib/town/city.ts';
 import { YEARS } from '../../lib/town/years.ts';
+import { baixa1395, besideSantiago1395, gateWalls1395, marketPlots1395 } from './baixa1395.mjs';
 import { PUBLIC, groundOf } from './ground.mjs';
 import { joined } from './ends.mjs';
 import { setHouses } from './plots.mjs';
 import { readBlocks } from './outlines.mjs';
+import { evidenceIndex } from './evidence.mjs';
 import { seenOutlines } from './seen.mjs';
 import { bakeOrder } from './earlyPlots.mjs';
 import { detailHouses, detailStreets } from './details1500.mjs';
 import { fitMedievalWalls, originalHouse, sampleWalls } from './medievalWalls.mjs';
-import { fitted } from './widths.mjs';
+import { fitted, throughPortagem } from './widths.mjs';
+import { ribelaRoad } from './ribelaRoad.mjs';
+import { figueirinhas } from './figueirinhas.mjs';
+import { calcadaStreets, marketHouses, priorMarketRow } from './calcada.mjs';
 import { withCourts } from './courts.mjs';
 import { withLidar } from './lidar.mjs';
 import { present } from './present.mjs';
@@ -22,6 +27,7 @@ export const readCity = () => Object.fromEntries(['streets', 'quarters', 'walls'
   return [name, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []];
 }));
 const GONE = JSON.parse(readFileSync(new URL('../../data/gone-houses.json', import.meta.url), 'utf8'));
+let evidence;
 /** Where a building's ground floor is: as given, or the ground in the middle of its front. */
 export const settled = (m, ground) => ({ ...m, floor: m.floor ?? Math.round(ground(...m.at) * 10) / 10 });
 
@@ -42,19 +48,32 @@ export function referenceTown(year) {
   if (year < 1000) return null;
   if (year === 1000) return readSnapshot(YEARS.find(y => y.year === 650), year);
   if (year === 1185) return kingdomReference;
-  return readSnapshot(YEARS.find(y => y.year > year), year === 1500 ? year : undefined);
+  return readSnapshot(YEARS.find(y => y.year > year), year === 1500 || year === 1395 ? year : undefined);
 }
 /** About 1570 too the plots are those of the plan of about 1880 and of the houses that still stand, as setHouses has it from 1600 on: streets and blocks keep their lines while houses are replaced one by one. */
 const plan = (year) => year >= 1560 && year < 1600 ? [seenOutlines(), readBlocks()] : [undefined, undefined];
 export function townOf(city, year, ground, after = referenceTown(year), fitCompound = true, fitPhoto = true, fine = true, local = true, repeated = true, neighbours = true, shadows = true, silhouettes = true, multi = true) {
   const all = cityIn(city, year), now = { ...all, streets: joined(all.streets, year) }, monuments = now.monuments.map((m) => settled(m, ground));
   const previous = year === 1185 ? readSnapshot(YEARS.find(y => y.year === 1000), year)
-    : year === 1500 ? readSnapshot(YEARS.find(y => y.year === 1185), year) : undefined;
+    : year === 1500 || year === 1395 ? readSnapshot(YEARS.find(y => y.year === 1185), year) : undefined;
   if (year === 1500) previous.houses = previous.houses.map(h => originalHouse(h, 1185));
+  if (year === 1500) after = priorMarketRow(after);
   const lots = setHouses({ ...now, monuments, previous, reference1500: kingdomReference, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
-  const houses = detailHouses(fitMedievalWalls(lots, year, ground), year, ground, sampleWalls);
-  const town = { year, streets: detailStreets(fitted(now.streets, houses, year), year, houses), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
-  return present(withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours, shadows, silhouettes, multi));
+  const plots = detailHouses(fitMedievalWalls(lots, year, ground), year, ground, sampleWalls);
+  const houses = year === 1395 ? marketPlots1395(plots, ground) : marketHouses(plots, year, ground);
+  const town = { year, streets: ribelaRoad(figueirinhas(calcadaStreets(throughPortagem(detailStreets(fitted(now.streets, houses, year), year, houses), monuments), year), year), now.walls, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
+  if (year === 1395) {
+    town.streets = baixa1395(town.streets, houses);
+    town.walls = gateWalls1395(town.walls);
+    // Fit the conjectural north landing half a metre farther up the bank.
+    const bridge = town.streets.find(s => s.id === 'caminho-de-celas-baixo-ponte');
+    if (bridge) bridge.line = [[288.5, -228.9], ...bridge.line.slice(1)];
+  }
+  const result = present(withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours, shadows, silhouettes, multi));
+  const lookup = (evidence ??= evidenceIndex(GONE))(year);
+  if (year === 1395) result.houses = result.houses.map(besideSantiago1395);
+  result.houseEvidence = result.houses.map(h => lookup(h).code);
+  return result;
 }
 /** The relief of a snapshot (RELIEF: this one for all of them; LANDS: a folder of lands not yet in public/); one that has none of its own yet stands on Aeminium's. */
 export const reliefOf = (id) => { if (process.env.RELIEF) return process.env.RELIEF; const lands = `${process.env.LANDS}/${id}/dem/14`; if (process.env.LANDS && existsSync(lands)) return lands; const own = `${PUBLIC}/${id}/dem/14`; return existsSync(own) ? own : `${PUBLIC}/aeminium/dem/14`; };
@@ -75,5 +94,5 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('scripts/town/bake.mjs')) {
     writeFileSync(`${folder}/town.json.gz`, file);
     console.log(id, `${town.houses.length} houses, ${town.streets.length} streets, ${town.walls.length} walls, ${town.monuments.length} buildings, ${Math.round(file.length / 1024)} KB`);
   }
-  if (!option('to')) (await import('../../docs/catalog/status/refresh.mjs')).refreshStatus();
+  if (!option('to')) (await import('../../sites/catalog/status/refresh.mjs')).refreshStatus();
 }

@@ -1,6 +1,6 @@
 // Final surface only, downstream of plot placement, house heights and the
 // earlier corner survey. The evidence and limits of each inference are in
-// docs/catalog/facts/coimbra-1185-1500-32.md. Nothing here dates a doorstep.
+// sites/catalog/facts/coimbra-1185-1500-32.md. Nothing here dates a doorstep.
 import { courseOf, roomOf } from '../../lib/town/paving.ts';
 import { fitted } from './widths.mjs';
 
@@ -17,7 +17,7 @@ function section(s, rows) {
 
 // Alarcão 2009, figs. 2–3. Reserve the entire rectangle of the church,
 // including the unexcavated parts. Round the turn outside it at no. 1.
-function adro(s) {
+export function adro(s) {
   return section(s,[
     [0,-.25,2.4],[3.1,-.25,2.4],[5.225,-.12,2.4],[7.262,.38,2.45],
     [9.059,1.38,2.45],[10.855,.09,2.45],[12.892,-.68,2.45],
@@ -36,7 +36,11 @@ function coruche(s) {
   // Keep the entire inherited frontage of 1820029157 on the southern tangent.
   const line=[...s.line.slice(0,3),[-282.23529,-76],[-288.8,-95],[-288.8,-101],
     [-286.25,-108],[-287.375,-114],...s.line.slice(4)];
-  return {...s,line,room:[...s.room.slice(0,-3),
+  // The revised alignment replaces the whole profile from station 16.
+  // Additional fitted stations at the new houses on the bend must not
+  // precede station 16 or the offsets will run backwards along the road.
+  const approach = s.room.filter((_,i)=>s.room[i-i%3]<16);
+  return {...s,line,room:[...approach,
     16,-2.25,2.25,17.4,-2.17,2.17,39.2,-2.17,2.17,44.35,-2.25,2.25,
     62.189,-1.55,1.55,69.789,-1.55,1.55,78.639,-2.25,2.25,84.739,-2.25,2.25,
     85.739,-2.16,2.16,97.939,-2.12,2.12,155.319,-2.12,2.12]};
@@ -54,7 +58,7 @@ function francos(s) {
   ]);
 }
 
-function calcada(s,houses) {
+export function calcada(s,houses) {
   // Rossa p. 439 places the average just below 9 m. Use 8.8 m as an
   // envelope, fit it between the existing walls, reserve 12 cm per side
   // for interpolation between samples and retain the neck at Santiago.

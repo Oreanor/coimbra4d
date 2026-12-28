@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { readOutlines } from './outlines.mjs';
 
-// What was SEEN of the houses of today, laid over what the map says of them: docs/coimbra-timeline/data-in/seen-2026.json, one row a house, by the
+// What was SEEN of the houses of today, laid over what the map says of them: sites/coimbra-timeline/data-in/seen-2026.json, one row a house, by the
 // number of its outline (`no`). Written by eye from the street (nothing measured, nothing copied). Of a row the bake reads
 //   floors  { up, down }: storeys over the street on its upper and on its lower side; one of the two is enough
 //   kind    house, shop, hall, school, garages, church: what it is, where the map's word for it is wrong; any other word is a note only
@@ -9,7 +9,7 @@ import { readOutlines } from './outlines.mjs';
 //   front   { bays, up, wall, … }: its face as lib/town/city.ts says (HouseFront); the years go by lib/town/fronts.ts
 // and all else in it is for the reader. Before that a guess of the map's that stands too high alone is taken down (`lowered`). A row whose place (`at`) is not that of its outline any more counts for nothing: the outlines may be numbered anew.
 
-const FILE = new URL('../../docs/coimbra-timeline/data-in/seen-2026.json', import.meta.url), KINDS = ['house', 'shop', 'hall', 'school', 'garages', 'church'];
+const FILE = new URL('../../sites/coimbra-timeline/data-in/seen-2026.json', import.meta.url), KINDS = ['house', 'shop', 'hall', 'school', 'garages', 'church'];
 /** How far off its outline's middle the place of a row may be, m. */
 const NEAR = 6;
 /** From how much on the land behind a house puts its front on the lower of its two streets, m. */
@@ -18,7 +18,7 @@ const SLOPE = 1.4;
 export const readSeen = (file = FILE) => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).houses : [];
 
 // Keep the two notebooks separate. The street checklist uses readSeen() for the earlier pass.
-const CENTRE = new URL('../../docs/coimbra-timeline/next/codex-centre/seen/', import.meta.url);
+const CENTRE = new URL('../../sites/coimbra-timeline/next/codex-centre/seen/', import.meta.url);
 export const clearedSite = row => row.cleared === true && row.skip === 'not there' &&
   row.wrong === 'not there' && !!row.view && !!row.sideView && row.view !== row.sideView;
 
@@ -62,7 +62,13 @@ function leaveLane(ring, {edge, start, end}) {
 
 /** Apply observations after estimating the neighbours, only for the present day. */
 export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ includeCleared: true })) {
-  const result = outlines.slice();
+  // An early notebook entry may also have a later, more detailed street
+  // survey. Keep its original bay rhythm for the historical slices.
+  const result = outlines.map(o => {
+    if (!o?.front?.today) return o;
+    const {today, ...front} = o.front;
+    return {...o, front:{...front, ...today, from:2026}};
+  });
   for (const row of rows) {
     const { no, at, floors, street, front, kind, shop, edge } = row;
     const o = outlines[no];

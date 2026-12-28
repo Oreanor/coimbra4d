@@ -165,7 +165,12 @@ export function setHouses(now, year, ground, outlines = year === 2026 ? todayOut
 }
 /** `fill`: of the plots still free, the share that is built on, quarter by quarter; `keep`: of the plots made up for the later year, the share that has its house already. */
 function layOut(now, year, ground, outlines, blocks, after = null, fill = null, keep = null) {
-  const { streets, quarters, walls, monuments } = now, houses = [], rings = [], drawn = drawnGround(ground);
+  const { quarters, walls, monuments } = now, houses = [], rings = [], drawn = drawnGround(ground);
+  // The short dogleg through the portal is paving inside the gate reserve.
+  // Retain the frontage between the foot of the Couraça and the ramp for
+  // lot subdivision. The same plots are carried back into the 1500 study.
+  const streets = now.streets.map(s => s.id === 'couraca-da-estrela-1517'
+    ? { ...s, line: [s.line[0], [-254.9, 241], ...s.line.slice(4)] } : s);
   /** The land to stand on, m: as it is, but no more than a step off the land that is drawn. */
   const stands = (x, z) => { const h = ground(x, z), d = drawn(x, z); return Math.min(d + 0.3, Math.max(d - 0.3, h)); };
   if (!quarters.length) return { houses, kept: [], all: [] };
@@ -174,15 +179,32 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   for (const s of streets) if (s.kind !== 'square' && s.kind !== 'bridge') grid.stroke(s.line, 0.5, MIDWAY);
   for (const s of streets) if (s.kind === 'square') { grid.fill(s.line, STREET); } else grid.stroke(s.line, s.width / 2, STREET);
   // (a bridge goes on over the land at its ends on a causeway: no house stands in that)
-  for (const s of streets) if (s.kind === 'bridge') { const deck = deckOf(s, ground, streets), [p, q] = [s.line[0], s.line.at(-1)]; for (const [wide, as] of [[1.6, STREET], [0.8, MIDWAY]]) for (const [x, z] of [p, q]) for (let i = -95; i <= 95; i += 1) for (let j = -95; j <= 95; j += 1) { const h = deck(x + i, z + j); if (h !== null && h > ground(x + i, z + j) + 0.45) grid.stroke([[x + i, z + j]], wide, as); } }
+  for (const s of streets) if (s.kind === 'bridge') { const deck = deckOf(s, ground, streets, year), [p, q] = [s.line[0], s.line.at(-1)]; for (const [wide, as] of [[1.6, STREET], [0.8, MIDWAY]]) for (const [x, z] of [p, q]) for (let i = -95; i <= 95; i += 1) for (let j = -95; j <= 95; j += 1) { const h = deck(x + i, z + j); if (h !== null && h > ground(x + i, z + j) + 0.45) grid.stroke([[x + i, z + j]], wide, as); } }
   for (const w of walls) {
+    // At the Calçada houses already stood against the barbican in 1496.
+    // Both returns of the toll yard meet the rear corners of these same
+    // plots. An extra strip of unbuilt land would erase the whole row.
+    // Garden partitions follow the plots, so they cannot reserve a buffer around them.
+    if (w.id.startsWith('calcada-yard-')) continue;
+    if (w.id.startsWith('barbican-') || w.id === 'portagem-west' || w.id === 'portagem-east') continue;
     if (w.shut) grid.fill(w.line, BUILDING); // (what stands in a prison's or a convent's walls is its own)
     // (what is left of the town's wall from 1873 on holds up streets, and houses stand on it: only no plot is made up there)
-    grid.stroke(w.line, w.thick / 2 + { town: 2.6, castle: 2.6, aqueduct: 1, quay: 1.5, garden: 0.2 }[w.kind], w.kind === 'town' && year >= 1873 ? LOW : WALL, w.closed);
+    // At Belcouce the reviewed early parcels follow the edge of the approach.
+    // The short returns of the portal are inside this reserve. Using their
+    // corners as a street frontage would move the house facing the gate.
+    const belcouce = w.id === 'porta-de-belcouce';
+    const frontage = belcouce ? [w.line[0], [-255, 241], ...w.line.slice(-3)] : w.line;
+    grid.stroke(frontage, w.thick / 2 + { town: 2.6, castle: 2.6, aqueduct: 1, quay: 1.5, garden: 0.2 }[w.kind], w.kind === 'town' && year >= 1873 ? LOW : WALL, w.closed);
     for (const t of w.towers) grid.stroke([t.at], t.size / 2 + 1.2, WALL);
-    for (const g of w.gates) grid.stroke([g.at], g.width / 2 + (g.towers ?? 0) + 2, WALL);
+    for (const g of w.gates) {
+      if (belcouce) grid.stroke([[-254.9, 241]], 3.5, WALL);
+      else grid.stroke([g.at], g.width / 2 + (g.towers ?? 0) + 2, WALL);
+    }
   }
   for (const m of monuments) {
+    // The early Calçada arch spans a street already reserved above.
+    // The piers abut the houses. Do not clear the neighbouring lots.
+    if (m.id === 'portagem-door') continue;
     if (m.look?.snug && m.outline) { grid.fill(m.outline, BUILDING); continue; } // (look.snug: wedged in between its neighbours, whose walls it leans on: nothing more than its own plot is kept free)
     const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), [w, d] = m.size, at = (u, v) => [m.at[0] + oz * u - ox * v, m.at[1] - ox * u - oz * v], e = 1.2, free = Number(m.look?.clear ?? 2.5); // (look.clear: how far no house may stand before its front, m)
     grid.fill([at(-w / 2 - e, -free), at(w / 2 + e, -free), at(w / 2 + e, d + e), at(-w / 2 - e, d + e)], BUILDING);
@@ -228,6 +250,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
 
   // ---- the houses of the next later year, as far as they can have stood already ----
   const ringOf = (h) => { if (h.outline) return h.outline.map((p) => [...p]); const a = h.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), at = (u, v) => [h.at[0] - oz * u - ox * v, h.at[1] + ox * u - oz * v]; return [at(-h.w / 2, 0), at(h.w / 2, 0), at(h.w / 2, h.d), at(-h.w / 2, h.d)]; };
+  const builtTowers = walls.filter(w => w.id === 'wall-chimico' || w.id === 'wall-couraca').flatMap(w => w.towers);
   const later = year >= PLOTS_LAST && after ? after.houses : [], byOutline = new Map(later.map((h) => [h.seed, h])), known = new Set(outlines.map((o) => seedAt(...o.m, 7)));
   /** Whether nothing else lies on a house's ground (`most`: the share that may be taken), and a street runs before it as it did. */
   function stillFree(h, ring, most = 0.04) {
@@ -315,6 +338,8 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // from 1873: a plan or a photo of the time has a house here, today's was built later in its place (the oldest plan of 'about 1880' is good for 1873)
     const before = o.built > year && year >= 1873 && o.since > 0 && o.since <= year + 7 && !(o.age?.[0] > year) || o.built > year && year >= o.stood, other = plot || before;
     if ((o.built > year && !other) || (year < 1873 && o.size > 420)) continue;
+    // The two projections behind the laboratory and the Mirante also occur in the building inventory.
+    if (builtTowers.some(t => t.outline && inside(t.outline, ...o.m))) continue;
     const was = byOutline.get(seedAt(...o.m, 7));
     if (was && (year >= 1873 || was.w * was.d < 520)) {
       const ring = ringOf(was);
@@ -413,13 +438,19 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   }
   // the plots that were made up for the later year; where the town was built less closely then (`keep`), some of them were gardens still, and stay free of houses
   const assumedGardens = [];
+  // A footprint shared by both bounding models is a better candidate for
+  // 1395 than a random garden or a speculative subdivision. Still check
+  // street access, clearance and grade on the actual 1395 terrain.
+  const earlier = year === 1395 && now.previous ? new Map(now.previous.houses.map(h => [h.seed, h])) : null;
   for (const was of later) {
     if (known.has(was.seed) || (was.built && was.built > year)) continue;
     const ring = ringOf(was), m = middle(ring), q = quarterOf(...m), quarter = quarters[q]; if (!quarter || !quarter.built) continue;
     // The town's register of 1532 has fronts of 3.85 m in the middle: the broader ones of later years stand on two or three of the old narrow plots.
-    const parts = year < 1560 && quarter.kind === 'town' && ring.length === 4 ? Math.max(1, Math.round(was.w / (quarter.plot[0] * 1.08))) : 1, along = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    const old = earlier?.get(was.seed);
+    const shared = old && old.at[0] === was.at[0] && old.at[1] === was.at[1] && old.w === was.w && old.d === was.d && old.turn === was.turn;
+    const parts = !shared && year < 1560 && quarter.kind === 'town' && ring.length === 4 ? Math.max(1, Math.round(was.w / (quarter.plot[0] * 1.08))) : 1, along = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     const farm = quarter.kind === 'farms', size = Math.abs(area(ring)) / parts; if ((farm && was.kind !== 'farm') || size > quarter.plot[0] * quarter.plot[1] * 3.2 || !stillFree(was, ring) || !facing(was, farm ? 12 : 5)) continue;
-    if (throwOf(was.seed, 63) > (keep?.[q] ?? 1)) {
+    if (!shared && throwOf(was.seed, 63) > (keep?.[q] ?? 1)) {
       grid.each(ring, k => {
         if (what[k] !== FREE) return;
         if (year === 1500) assumedGardens.push(k);
@@ -476,7 +507,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   // The 650 study follows the same sequence of plots as 100, allowing for changes in contours and reserved land.
   // Leave some plots unoccupied after sizing them, without moving the following frontages to fill each gap.
   const layoutYear = year === 650 ? 100 : year;
-  const rank = (s) => (s.kind === 'square' ? 100 : { road: 6, street: 4, lane: 1, steps: 0, bridge: -99 }[s.kind]) + s.width, order = streets.filter((s) => s.kind !== 'bridge').map((s, i) => [s, i]).sort((p, q) => rank(q[0]) - rank(p[0]) || p[1] - q[1]);
+  const rank = (s) => (s.kind === 'square' ? 100 : { road: 6, street: 4, lane: 1, steps: 0, bridge: -99 }[s.kind]) + s.width, order = streets.filter((s) => s.kind !== 'bridge' && s.id !== 'couraca-water-path').map((s, i) => [s, i]).sort((p, q) => rank(q[0]) - rank(p[0]) || p[1] - q[1]);
   for (const [street] of order) for (const line of fronts(street)) {
     const row = samples(line), n = row.length;
     // how far back it is free at every sample, and what ends it

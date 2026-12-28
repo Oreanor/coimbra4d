@@ -4,7 +4,7 @@ import { carver, type P2 } from './carving.ts';
 
 /**
  * The great door of Sub-Ripas and the niche over it, about 1514. Its parts and their places off the photographs of 1872, 1899, about 1930 and 1955
- * (docs/coimbra-timeline/images: portugal/1872-door-of-the-house-of-sub-ripas, makers/1930-novais-porta-principal…, makers/1955-conway-hurlimann…), to about 0.1 m:
+ * (sites/coimbra-timeline/images: portugal/1872-door-of-the-house-of-sub-ripas, makers/1930-novais-porta-principal…, makers/1955-conway-hurlimann…), to about 0.1 m:
  * a door of panels between thin beaded columns; a lintel hung like a cloth from two scrolls with roses; round it a chain of rings;
  * outside that two bundles of stems with knots, bent inwards over the door, with an oval shield under a mask where they meet; a niche on two
  * corbels within a band of openwork, in it an upright cross of lopped boughs on a mound, and a waving stem round it; on the top a knob of leaves.

@@ -8,7 +8,7 @@ import type { Monument } from '../lib/town/city.ts';
 import { BAYS, HOME, LANE, LOIOS_KINDS, LOW_PART, PIERS, PLAN, STREET } from '../lib/town/monuments/loios.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 
-// Colégio dos Lóios: docs/coimbra-timeline/dossiers/loios-brief.md
+// Colégio dos Lóios: sites/coimbra-timeline/dossiers/loios-brief.md
 const rows = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')) as Monument[]).filter((m) => m.kind === 'loios'), row = (part: string) => rows.find((m) => m.look?.part === part)!;
 /** The corners of its triangles in metres of the town, by material. */
 function drawn(it: Monument, detail: 0 | 1 | 2, year: number) {

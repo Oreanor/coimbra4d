@@ -50,7 +50,7 @@ export type Inside = {
   skyEdge: { step: (dt: number, far: number, land: number | null) => void };
   hazeFar: (dt: number, asked: number) => number;
   meshWarming: (mesh: THREE.Mesh) => boolean;
-  warmGpu: () => void;
+  warmGpu: (covered?: boolean) => void;
   nightGlow: number;
   cityGlow: { at: (at: LngLat) => number };
   origin: { x01: number; y01: number; lat: number };
@@ -448,9 +448,8 @@ export class PlaceMap extends ThreeMap {
   /** Its tiles come a step nearer, without a picture. */
   bringIn() {
     this.world.update(this.camera.state.center, 0, true, undefined, false, undefined, undefined, 0, false, false);
-    // The normal frame drains this queue too. During loading there can be
-    // many ticks between frames. Keep the same upload budget and GPU fence.
-    if (this.startupUploadsPending()) (this as unknown as Inside).warmGpu();
+    // Keep the fence. Only the initial, fully covered map gets a larger batch.
+    if (this.startupUploadsPending()) (this as unknown as Inside).warmGpu(!this.isAside && !this.allIn);
   }
   /** One picture from here, at once, into `to` (null: only for the card to have seen it all once, and very small). */
   drawAside(view: Parameters<ThreeMap['jumpTo']>[0], to: THREE.WebGLRenderTarget | null, scale: number) {
@@ -540,9 +539,17 @@ export class PlaceMap extends ThreeMap {
     if (this.opened && this.pace.tick(tick(), inside.ahead.sent.length, [lng, lat, zoom, pitch, bearing])) inside.renderScale = this.pace.scale;
     if (behind) return this;
     if (inside.frame) { cancelAnimationFrame(inside.frame); inside.frame = 0; }
+    // The loading plate covers expensive scene draws. Drain uploads in
+    // between, still rendering regularly for sky, culling and shadow updates.
+    if (!this.allIn && this.pictures && this.startupUploadsPending() && performance.now() - this.lastPicture < 125) {
+      this.bringIn();
+      return this;
+    }
+    this.lastPicture = performance.now();
     inside.render();
     return this;
   }
+  private lastPicture = -Infinity;
   private removedNow = false;
   /** what is still on its way to a year that is dropped is not wanted any more */
   protected readonly leaving = new AbortController();

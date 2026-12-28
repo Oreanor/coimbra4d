@@ -1,3 +1,4 @@
+import { castleFlight } from './alcacovaWalk.ts';
 import { ShapeUtils, Vector2 } from 'three';
 import { UP, boxFaces, courtFaces, facade, v3, type Facade } from './medievalKit.ts';
 import { flat, hole, parapet, pierced, string, tiled, under, type Box, type Hole, type P2, type Teeth } from './medievalParts.ts';
@@ -6,10 +7,13 @@ import type { Ground, Monument } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 
 /*
- * The castle at the eastern corner of the walls and what came after it: the volumes of docs/coimbra-timeline/castle (volumes.json, README.md), each in a frame
+ * The castle at the eastern corner of the walls and what came after it: the volumes of sites/coimbra-timeline/castle (volumes.json, README.md), each in a frame
  * of its own, its true outline in the entry's `outline`. PLAN: Elsden's survey of November 1772, right to about half a metre. HEIGHTS: the keep's by its section
  * of the same year; the five-sided tower's by the 22.9 m on record; those of the rest are guesses, and their entries say so. The walls between them: walls.ts.
  */
+// Elsden VII. Keep the surveyed roof walk and overall height (the separate
+// dimensions in Anjinho III pp. 1016–17 fall 0.27 m short when added).
+const KEEP_TEETH: Teeth = { w: 1.06, gap: 0.62, h: 1.06, thick: 0.5 };
 const BIG: Teeth = { w: 1.02, gap: 0.64, h: 1.05, thick: 0.5 }, SMALL: Teeth = { w: 0.9, gap: 0.7, h: 0.95, thick: 0.5 };
 /** The share of the teeth already broken: none while the castle was held, then what the entry says (look.worn). */
 const wornIn = (year: number, it: Monument, or = 0.3) => year < 1600 ? 0 : Number(it.look?.worn ?? or);
@@ -58,7 +62,7 @@ export const castleKeep: Builder = (kit, it, ground, detail, year) => {
   for (const [i, { f, half }] of boxFaces(kit, ...b).entries()) {
     kit.material = 'stone';
     pierced(f, -half, half, foot, walk, i === 2 ? [[hole(0, 1.35, sill, sill + 2.64)]] : [], detail, { trim: 'stoneOld', depth: 1, back: 'dark' });
-    kit.material = 'stone'; parapet(f, -half, half, walk, 1.3, detail, BIG, worn);
+    kit.material = 'stone'; parapet(f, -half, half, walk, h - walk - KEEP_TEETH.h, detail, KEEP_TEETH, worn);
     // before the high wall came up to the door (1376), a wooden stair went to it from the lower walk beside it
     if (i === 2 && year < 1376 && detail < 2) {
       const low = 8, n = detail ? 5 : 15, run = 5.2; kit.material = 'timber';
@@ -107,12 +111,15 @@ export const castleRoof: Builder = (kit, it, _ground, _detail) => {
 
 // ── what is known by its outline alone ─────────────────────────────────────────────────────────────────────────────────────
 
-/** A lesser tower: plain walls, a window a storey, teeth, a tiled roof within them. */
+/** The repairs of 1573 mention one light looking towards S. Martinho.
+ * The location and the floor of that window remain conjectural. */
 export const castleTower: Builder = (kit, it, ground, detail, year) => {
-  const ring = ringOf(it), h = it.size[2], foot = footOf(ring, ground), walk = h - 1.65, floors = Number(it.look?.floors ?? 2), wall = it.look?.plaster ? 'plaster' : 'rough';
-  for (const [i, { f, half }] of sidesOf(kit, ring).entries()) {
+  const ring = ringOf(it), h = it.size[2], foot = footOf(ring, ground), walk = h - 1.65, wall = it.look?.plaster ? 'plaster' : 'rough';
+  const sides = sidesOf(kit, ring), light = towards(sides, it, 116);
+  for (const [i, side] of sides.entries()) {
+    const { f, half } = side;
     kit.material = wall;
-    const rows = Array.from({ length: floors }, (_, k) => [hole(0, 0.7, walk - 3.2 * (floors - k) + 0.9, walk - 3.2 * (floors - k) + 2.2)]);
+    const rows = side === light ? [[hole(0, .7, walk - 2.3, walk - 1)]] : [];
     pierced(f, -half, half, foot, walk, [...(i === 0 ? [[hole(0, 1, 0, 2.1)]] : []), ...rows], detail, { trim: 'stoneOld', depth: 0.6 });
     kit.material = wall; parapet(f, -half, half, walk, 0.7, detail, SMALL, wornIn(year, it));
   }
@@ -170,8 +177,12 @@ export const madeGround: Builder = (kit, it, ground, detail) => {
   kit.material = 'foot'; for (const { f, half } of sides) f.panel(-half, half, foot, 0, 0);
   kit.material = 'earth'; lid(kit, ring, 0.02);
   if (!it.look?.steps || detail === 2) return;
-  const { f, half } = towards(sides, it, COMPASS[String(it.look.steps)] ?? 0), p = f.at(0, 0, 0.8), drop = -ground(p.x, p.z), n = Math.min(24, Math.ceil(drop / 0.26)); kit.material = 'stoneOld';
-  if (drop > 0.3) f.block(half - 1.2, half, foot, -0.02, 0, 1.1); for (let k = 1; k < n; k++) { const run = Math.min(0.34, (half * 2 - 1.2) / n); f.block(half - 1.2 - k * run, half - 1.2 - (k - 1) * run, foot, -k * drop / n, 0, 1.1); }
+  const { f, half } = towards(sides, it, COMPASS[String(it.look.steps)] ?? 0), p = it.id==='castle-yard' ? f.at(.12-half,0,.65) : f.at(0,0,.8), drop = -ground(p.x, p.z);
+  const oldCount = Math.min(24, Math.ceil(drop / .26));
+  const {count:n,run} = it.id==='castle-yard' ? castleFlight(half*2,drop) :
+    {count:oldCount,run:Math.min(.34,(half*2-1.2)/Math.max(oldCount,1))};
+  kit.material = 'stoneOld';
+  if (drop > 0.3) f.block(half - 1.2, half, foot, -0.02, 0, 1.1); for (let k = 1; k < n; k++) { f.block(half - 1.2 - k * run, half - 1.2 - (k - 1) * run, foot, -k * drop / n, 0, 1.1); }
 };
 /** A stair of stone along the inner side of a wall up to its walk: `size` its length, width and height; it climbs to the right of one who stands before it. */
 export const wallStair: Builder = (kit, it, ground, detail) => {

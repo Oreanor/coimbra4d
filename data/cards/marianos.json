@@ -70,6 +70,6 @@
     {"id":"publico","author":"Público / Lusa","title":"Hospital Militar de Coimbra passa a centro de saúde","year":2008,"url":"https://www.publico.pt/2008/02/13/jornal/hospital-militar-de-coimbra-passa-a-centro-de-saude-248948","read":"whole","file":"library/web/publico-pt-2008-02-13-jornal-hospital-militar-de-coimbra-passa-a-centr-459bf1/original.html"},
     {"id":"omcentro","author":"Ordem dos Médicos, Secção Regional do Centro","title":"Dia festivo do Centro de Saúde Militar de Coimbra","year":2025,"url":"https://www.omcentro.com/2025/03/dia-festivo-do-centro-de-saude-militar-de-coimbra/","read":"whole","file":"library/web/omcentro-com-2025-03-dia-festivo-do-centro-de-saude-militar-de-coimbra-d30228/original.html"},
     {"id":"wiki","title":"Wikipédia, \"Centro de Saúde Militar de Coimbra\"","url":"https://pt.wikipedia.org/wiki/Centro_de_Sa%C3%BAde_Militar_de_Coimbra","read":"whole","file":"library/web/pt-wikipedia-org-wiki-centro-de-sa-de-militar-de-coimbra-41aa37/original.html"},
-    {"id":"pics","title":"Pictures and plans kept in docs/coimbra-timeline/images (alta, coimbra, castle)","page":"the pictures named in this card","read":"whole","file":"images/alta/catalogue.json"}
+    {"id":"pics","title":"Pictures and plans kept in sites/coimbra-timeline/images (alta, coimbra, castle)","page":"the pictures named in this card","read":"whole","file":"images/alta/catalogue.json"}
   ]
 }

@@ -5,7 +5,7 @@ import { footOf } from './modernParts.ts';
 import type { Builder } from '../build.ts';
 
 // The Fonte Nova, the fountain of the Jews: the stone front of 1725, on the three places where the years of the app find it.
-//   KNOWN: its form, off three photographs of 1958 (docs/coimbra-timeline/images/gaps1, gaps1-117 to 119) and one in colour (A' Cerca de Coimbra, 12 May 2022); SIPA describes it part by part.
+//   KNOWN: its form, off three photographs of 1958 (sites/coimbra-timeline/images/gaps1, gaps1-117 to 119) and one in colour (A' Cerca de Coimbra, 12 May 2022); SIPA describes it part by part.
 //   RESTORED: its measures, by the bicycle beside it in the photograph gaps1-117, good to about 10 %; the water chamber behind it, a square of some 4.5 m on the survey of 1873-74.
 //   GUESSED: how the chamber looked and how high it was; that the trough of 1958 is like the older one; the size and the pattern of the wall of tiles behind it today (blue and white, set in a geometrical way: Lemos 2004).
 //   LEFT OUT: two half rings before it on the plans of the 1870s, for nothing says what they were.
@@ -129,4 +129,36 @@ const maskFountain: Builder = (kit, it, ground, detail, year) => {
   }
 };
 
-export const FONTE_NOVA_KINDS: Record<string, Builder> = { maskFountain };
+/** The medieval spring is documented only as a boundary. A low stone
+ * catchment is conjectural, independent of the later armorial facade. */
+const ribelaSpring: Builder = (kit, _it, ground, detail) => {
+  const foot = footOf(ground, [-1.75, -2.1, 1.75, 0]);
+  // The rendered valley cuts across the DEM samples used to settle the
+  // monument. Keep the water plane above the high edge, the foot below it.
+  const base = Math.max(...[-1.4,0,1.4].flatMap(x => [-1.5,-.75,0].map(z => ground(x,z)))) - .26;
+  kit.material = 'wallRough';
+  kit.box(0, -1.78, foot, base + 1.61, 1.67, 0.28);
+  kit.material = 'limeGrey';
+  kit.box(0, -1.78, base + 1.61, base + 1.76, 1.75, 0.32);
+  kit.box(0, -0.75, foot, base + 0.18, 1.4, 0.75);
+  // Return the lip around the open basin, including the inside face.
+  kit.material = 'limeAsh';
+  const rim: Plan = detail ? [[0,0.17],[0,0.64],[-0.18,0.64],[-0.18,0.39]]
+      : [[0,0.17],[0,0.55],[0.02,0.59],[-0.01,0.64],[-0.16,0.64],[-0.18,0.61],[-0.18,0.39]];
+  swept(kit, [[-1.36,-1.5],[-1.36,-0.19],[-1.21,-0.04],[1.21,-0.04],[1.36,-0.19],[1.36,-1.5]],
+    rim.map(([x,y]) => [x,base + y]), false);
+  kit.material = 'water';
+  flat(kit, [-1.19, -1.5, 1.19, -0.21], base + 0.51);
+  if (detail === 2) return;
+  kit.material = 'limeOld';
+  kit.box(0, -1.475, base + 0.87, base + 1.31, 0.28, 0.055);
+  kit.box(0, -1.27, base + 0.96, base + 1.045, 0.125, 0.165);
+  for (const side of [-1, 1]) kit.box(side * 0.1, -1.27, base + 1.045, base + 1.12, 0.025, 0.165);
+  kit.material = 'dark';
+  kit.box(0, -1.418, base + 1.045, base + 1.14, 0.07, 0.006);
+  kit.material = 'water';
+  flat(kit, [-0.075, -1.42, 0.075, -1.105], base + 1.065);
+  if (!detail) jet(kit, v3(0, base + 1.065, -1.11), v3(0, base + 0.51, -0.72), 0.23);
+};
+
+export const FONTE_NOVA_KINDS: Record<string, Builder> = { ribelaSpring, maskFountain };

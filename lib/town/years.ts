@@ -6,6 +6,7 @@ export const YEARS = [
   { id: 'y650', year: 650 },
   { id: 'qulumriya', year: 1000 },
   { id: 'kingdom', year: 1185 },
+  { id: 'y1395', year: 1395 },
   { id: 'y1500', year: 1500 },
   { id: 'y1570', year: 1570 },
   { id: 'y1660', year: 1660 },

@@ -4,7 +4,7 @@ type Text = Record<Lang, string>;
 /**
  * Of a building with a sign, by its id (data/monuments.json): what it is called, what it was, what is left of it today and where to see it.
  * The same words serve every year the volume stands in, so they tell of it as a whole. What is made up says so here, for the mark under the
- * name speaks of its place alone. Facts: the sources of monuments.json and docs/coimbra-timeline (library, castle/annals.json).
+ * name speaks of its place alone. Facts: the sources of monuments.json and sites/coimbra-timeline (library, castle/annals.json).
  */
 export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text }> = {
   'papa-joao-paulo-ii': {
@@ -502,9 +502,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'castle-gatehouse': {
     name: { en: 'Castle', pt: 'Castelo', ru: 'Замок' },
     about: {
-      en: 'The castle stood over the eastern gate of the town: two yards, a gate between square turrets, an outer wall lower down. The plan was surveyed in 1772. The ages of the yards and most heights are guesses. In the view of 1500 the southern court with two round towers is a guess too: only one old engraving shows it, and that is out of scale.',
-      pt: 'O castelo dominava a porta nascente da cidade: dois pátios, uma porta entre torreões quadrados e, mais abaixo, uma muralha exterior. A planta foi levantada em 1772. A idade dos pátios e quase todas as alturas são suposições. Na vista de 1500, também o pátio sul com duas torres redondas é uma suposição: só uma gravura antiga o mostra, e fora de escala.',
-      ru: 'Замок стоял над восточными воротами города: два двора, ворота между квадратными башенками, ниже по склону внешняя стена. План сняли в 1772 году. Возраст дворов и почти вся высота предположены. На виде 1500 года предположен и южный двор с двумя круглыми башнями: его показывает лишь одна старая гравюра, и та не в масштабе.',
+      en: 'Two turrets flank the castle gate. Their sides differ slightly in length on the survey of 1772. The opening narrows from about four metres between the turrets to 2.3 at the jambs. Their height and their earlier appearance are estimates.',
+      pt: 'Dois torreões ladeiam a porta do castelo. Na planta de 1772 os seus lados têm comprimentos ligeiramente diferentes. A passagem estreita de cerca de quatro metros entre os torreões para 2,3 junto às ombreiras. A altura e o aspeto medieval são conjeturais.',
+      ru: 'У ворот замка стоят две башенки. На плане 1772 года длина их сторон немного различается. Между башнями около четырёх метров, у косяков проход сужается до 2,3 м. Высоту башен и их средневековый облик мы восстановили предположительно.',
     },
     today: {
       en: 'It was pulled down from 1773 on for an observatory, and in the 1940s the hill itself was cut lower. The Largo de Dom Dinis lies in its place, with a statue of the king who founded the University.',
@@ -541,9 +541,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'castle-tower-women': {
     name: { en: 'Tower of the Women', pt: 'Torre das Mulheres', ru: 'Башня Женщин' },
     about: {
-      en: 'A guess. A third tower of the castle, with this name, is on record only once: in 1573 its plaster, its tiled roof and a barred window were to be mended, and a stair led to it from the keep. Where it leaned on the keep, how large and how high it was, nobody wrote down.',
-      pt: 'Uma suposição. Uma terceira torre do castelo, com este nome, só aparece uma vez nos documentos: em 1573 era preciso consertar-lhe o reboco, o telhado e uma janela gradeada, e uma escada ligava-a à torre de menagem. Onde se encostava, que largura e que altura tinha, ninguém escreveu.',
-      ru: 'Предположение. Третья башня замка с таким именем упомянута один раз: в 1573 году у неё собирались чинить штукатурку, черепичную крышу и окно с решёткой, а от главной башни к ней вела лестница. Где именно она стояла, какой была ширины и высоты, никто не записал.',
+      en: 'A repair estimate of 1573 mentions the Tower of the Women, plaster, roof tiles and a barred window. The name may refer to part of another building. The separate tower beside the keep is one possible interpretation.',
+      pt: 'Um orçamento de obras de 1573 menciona a Torre das Mulheres, reboco, telhas e uma janela gradeada. O nome pode designar parte de outro edifício. A torre independente junto à de menagem é uma interpretação possível.',
+      ru: 'В смете 1573 года упомянуты Башня Женщин, штукатурка, черепица и окно с решёткой. Так могли называть часть другой постройки. Отдельная башня рядом с донжоном здесь показана как одна из версий.',
     },
     today: {
       en: 'Baldi’s drawing of 1669 shows only two towers here, so in this app it is gone by then. Nothing is left of it above the ground.',
@@ -1170,12 +1170,25 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'К 1786 году её уже не было, и увидеть от неё ничего нельзя; часто называют 1778 год, но он может относиться к другой арке. Она стояла у нынешней улицы Кораса-да-Эштрела.',
     },
   },
-  'portagem-arch': {
-    name: { en: 'Gate of the Portagem', pt: 'Porta da Portagem', ru: 'Ворота Портажень' },
+  'portagem-door': {
+    name: { en: 'Gate at the foot of the Calçada', pt: 'Porta ao fundo da Calçada', ru: 'Ворота у начала Калсады' },
     about: {
-      en: 'An arch at the mouth of the Calçada, the main street of the lower town. It is named in 1522 as the gate of the Portagem. In 1570 King Sebastião was received here, by the Arco dos Contos. Later an arch here bore the name of Jorge Vaz. Its look is made up.',
-      pt: 'Um arco à entrada da Calçada, a rua principal da Baixa. Em 1522 chamam-lhe Porta da Portagem. Em 1570 o rei D. Sebastião foi recebido aqui, junto do Arco dos Contos. Mais tarde houve neste sítio um arco com o nome de Jorge Vaz. O aspeto é inventado.',
-      ru: 'Арка в начале Калсады, главной улицы нижнего города. В 1522 году её называют воротами Портажень. В 1570 году здесь, у арки Контуш, встречали короля Себастьяна. Позже арка на этом месте носила имя Жорже Ваша. Её вид придуман.',
+      en: 'The toll yard may already have had a gate towards the Calçada. A lease of 1522 distinguishes it from the bridge gate. Its earlier date, outline and height are conjectural.',
+      pt: 'O recinto da Portagem talvez já tivesse uma porta para a Calçada. Um aforamento de 1522 distingue-a da porta da ponte. A data mais antiga, a forma e a altura são hipóteses.',
+      ru: 'Из ограждённого двора Портажен на Калсаду могли вести ворота. В договоре 1522 года их отличают от мостовых ворот. Существование ворот до этой даты, их форма и высота предположительны.',
+    },
+    today: {
+      en: 'The Calçada is now Rua Ferreira Borges. The gate has disappeared.',
+      pt: 'A Calçada é hoje a Rua Ferreira Borges. A porta desapareceu.',
+      ru: 'Калсада теперь называется Руа Феррейра Боржеш. Ворота не сохранились.',
+    },
+  },
+  'portagem-arch': {
+    name: { en: 'Arch of the Calçada', pt: 'Arco da Calçada', ru: 'Арка Калсады' },
+    about: {
+      en: 'A passage joined two houses over the entrance to the Calçada. The turrets in the 1570 view follow Hoefnagel and may be artistic licence. Whether this was the Arco dos Contos where the king was welcomed in 1570 is uncertain.',
+      pt: 'Um passadiço unia duas casas sobre a entrada da Calçada. Os torreões na vista de 1570 seguem a gravura de Hoefnagel e podem ser fantasia. É incerta a identificação com o Arco dos Contos onde o rei foi recebido em 1570.',
+      ru: 'В начале Калсады переход над улицей соединял два дома. Башенки в сцене 1570 года взяты с гравюры Хуфнагеля и могут быть вымыслом. Неясно, та ли это арка Контуш, у которой встречали короля в 1570 году.',
     },
     today: {
       en: 'The last arch here, a passage from house to house, was pulled down in January 1859 to stop a fire. The Calçada is now the Rua Ferreira Borges.',
@@ -1186,9 +1199,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'alegria-arch': {
     name: { en: 'Arch of Alegria', pt: 'Arco da Alegria', ru: 'Арка Алегрия' },
     about: {
-      en: 'The Arch of Joy at the start of the road up the river. A survey of the street of about 1775 draws it: one tall opening, a row of stone urns along the top and a little domed temple in the middle. When it was built is not known; about 1700 is a guess.',
-      pt: 'O arco no começo do caminho que segue rio acima. Um levantamento da rua, de cerca de 1775, desenha-o: um só vão alto, uma fila de urnas de pedra no topo e, ao meio, um pequeno templete com cúpula. Não se sabe quando foi feito; cerca de 1700 é uma suposição.',
-      ru: '«Арка радости» в начале дороги вверх по реке. Она начерчена на обмере улицы около 1775 года: один высокий проём, ряд каменных ваз наверху и маленький храм с куполом посередине. Когда её построили, неизвестно; 1700 год предположен.',
+      en: 'The Arch of Joy at the start of the road up the river. A survey of the street of about 1775 draws it: one tall opening, a row of stone urns along the top and a little domed temple in the middle. This version dates from the work of 1720. The position of an earlier opening is uncertain.',
+      pt: 'O arco no começo do caminho que segue rio acima. Um levantamento da rua, de cerca de 1775, desenha-o: um só vão alto, uma fila de urnas de pedra no topo e, ao meio, um pequeno templete com cúpula. Esta configuração data das obras de 1720. A posição de uma passagem anterior é incerta.',
+      ru: '«Арка радости» в начале дороги вверх по реке. Она начерчена на обмере улицы около 1775 года: один высокий проём, ряд каменных ваз наверху и маленький храм с куполом посередине. Здесь показана арка после работ 1720 года. Место более раннего прохода неизвестно.',
     },
     today: {
       en: 'It was pulled down on 19 November 1842. Its name lives on in the Rua da Alegria, which began here.',
@@ -2668,17 +2681,30 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Вода течёт до сих пор. Стрельчатые дверь и окно рядом похожи на средневековые, но это садовая руина примерно 1890 года. Последние 400 метров жёлоба, до монастыря, не нарисованы: точный путь мы не знаем.',
     },
   },
+  'fonte-dos-judeus': {
+    name: { en: 'Fountain of the Jews', pt: 'Fonte dos Judeus', ru: 'Фонте-душ-Жудеуш' },
+    about: {
+      en: 'A spring marked a parish boundary in the Ribela valley by 1139. One reading places it here by the road above the garden of Santa Cruz. Another puts it farther upstream.',
+      pt: 'Em 1139 uma fonte marcava um limite paroquial no vale da Ribela. Uma leitura situa-a aqui junto ao caminho acima da horta de Santa Cruz. Outra coloca-a mais a montante.',
+      ru: 'В 1139 году по источнику в долине Рибелы определяли границу прихода. По одной версии, он был здесь, у верхней дороги над садом Санта-Круш. По другой, выше по течению.',
+    },
+    today: {
+      en: 'The low stone trough is conjectural. The carved front of Fonte Nova dates from 1725 and has moved several times.',
+      pt: 'O tanque baixo de pedra é hipotético. A frente lavrada da Fonte Nova data de 1725 e mudou várias vezes de lugar.',
+      ru: 'Низкий каменный водоём показан условно. Резной фасад Фонте-Нова появился в 1725 году, его несколько раз переносили.',
+    },
+  },
   'fonte-nova': {
     name: { en: 'Fonte Nova, the New Fountain', pt: 'Fonte Nova', ru: 'Фонте-Нова' },
     about: {
-      en: 'Two stone masks pour water into a trough as wide as the whole front. Above them are a long inscription, the arms of the town and the arms of the king under a crown. The spring is far older than its stone face of 1725. It was the fountain of the Jews in 1137, when their quarter ended here. The low building behind keeps the water.',
-      pt: 'Duas carrancas de pedra deitam água num tanque da largura de toda a frente. Por cima há uma longa inscrição, as armas da cidade e as do rei, com coroa. A nascente é muito mais antiga do que a frente de 1725. Era a fonte dos Judeus em 1137, quando o bairro deles acabava aqui. A casinha baixa atrás guarda a água.',
-      ru: 'Две каменные маски льют воду в жёлоб во всю ширину стенки. Над ними длинная надпись, герб города и герб короля под короной. Источник намного старше своего каменного лица 1725 года. В 1137 году он был источником евреев, их квартал кончался здесь. Низкая постройка сзади хранит воду.',
+      en: 'Two stone masks pour water into a trough as wide as the whole front. Above them are a long inscription, the arms of the town and the arms of the king under a crown. The front dates from 1725. The precise site of the medieval Fountain of the Jews is disputed. The low building behind keeps the water.',
+      pt: 'Duas carrancas de pedra deitam água num tanque da largura de toda a frente. Por cima há uma longa inscrição, as armas da cidade e as do rei, com coroa. A frente data de 1725. Discute-se o local exato da fonte medieval dos Judeus. A casinha baixa atrás guarda a água.',
+      ru: 'Две каменные маски льют воду в жёлоб во всю ширину стенки. Над ними длинная надпись, герб города и герб короля под короной. Фасад датирован 1725 годом. О месте средневекового Фонте-душ-Жудеуш идут споры. Низкая постройка сзади хранит воду.',
     },
     today: {
-      en: 'The front has been moved and is now on the Montarroio steps, facing the Manga garden. This first place is known to within 5 metres, from a survey of 1873 and another old plan. How the building behind looked is our guess.',
-      pt: 'A frente mudou de sítio e está agora nas escadas de Montarroio, virada para o Jardim da Manga. Este primeiro lugar conhece-se com erro até 5 metros, por um levantamento de 1873 e outra planta antiga. O aspeto da casinha atrás é suposição nossa.',
-      ru: 'Стенку перенесли, теперь она на лестнице Монтаррою, лицом к саду Манга. Это первое место известно с точностью до 5 метров, по съёмке 1873 года и ещё одному старому плану. Как выглядела постройка сзади, это наша догадка.',
+      en: 'The front has been moved and is now on the Montarroio steps, facing the Manga garden. The site of the 1725 front is estimated to within 5 metres, from a survey of 1873 and another old plan. How the building behind looked is our guess.',
+      pt: 'A frente mudou de sítio e está agora nas escadas de Montarroio, virada para o Jardim da Manga. O local da frente de 1725 estima-se com erro até 5 metros, por um levantamento de 1873 e outra planta antiga. O aspeto da casinha atrás é suposição nossa.',
+      ru: 'Стенку перенесли, теперь она на лестнице Монтаррою, лицом к саду Манга. Место фасада 1725 года определено с точностью около 5 метров, по съёмке 1873 года и ещё одному старому плану. Как выглядела постройка сзади, это наша догадка.',
     },
   },
   'fonte-nova-avenue': {

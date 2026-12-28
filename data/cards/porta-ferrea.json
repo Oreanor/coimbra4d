@@ -50,6 +50,6 @@
     {"id":"giria","author":"Amílcar Ferreira de Castro","title":"A Gíria dos Estudantes de Coimbra (1947), as excerpted in the blog A' Cerca de Coimbra","year":1947,"page":"the entries Barca, Cabra, Cabrão","url":"https://arquivo.pt/noFrame/replay/20260614171451/https://acercadecoimbra.blogs.sapo.pt/coimbra-giria-dos-estudantes-2-154093","read":"quoted","file":"library/found/pics-alta/ac/coimbra-giria-dos-estudantes-2-154093.html"},
     {"id":"dn","author":"Diário de Notícias","title":"Biblioteca Joanina gasta fortuna para não deixar os livros morrer","year":2015,"url":"https://www.dn.pt/arquivo/diario-de-noticias/biblioteca-joanina-gasta-fortuna-para-nao-deixar-os-livros-morrer.html","read":"whole","file":"library/web/dn-pt-arquivo-diario-de-noticias-biblioteca-joanina-gasta-fortuna-para-a9e871/original.html"},
     {"id":"occidente","author":"O Occidente (photographs by Joshua Benoliel)","title":"A parede dos estudantes da Universidade de Coimbra","year":1907,"page":"the page of pictures","read":"pages","file":"images/books/1907-occidente-students-strike-books-87.jpg"},
-    {"id":"pictures","title":"Pictures and plans kept in docs/coimbra-timeline/images (books, coimbra, alta)","page":"the pictures named in this card","read":"whole","file":"images/books/catalogue.json"}
+    {"id":"pictures","title":"Pictures and plans kept in sites/coimbra-timeline/images (books, coimbra, alta)","page":"the pictures named in this card","read":"whole","file":"images/books/catalogue.json"}
   ]
 }

@@ -6,7 +6,7 @@ import type { Monument } from '../lib/town/city.ts';
 import { BENTO_KINDS } from '../lib/town/monuments/saoBento.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 
-// Facts of docs/coimbra-timeline/dossiers/bento-brief.md
+// Facts of sites/coimbra-timeline/dossiers/bento-brief.md
 const rows = (JSON.parse(readFileSync('data/monuments.json', 'utf8')) as Monument[]).filter((it) => it.id.startsWith('sao-bento'));
 const row = (id: string) => rows.find((it) => it.id === id)!, home = frameOf([256.2, 207.5], 320.4, 90.5).invert();
 type Detail = 0 | 1 | 2;

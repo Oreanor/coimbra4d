@@ -41,7 +41,7 @@
   ],
   "sources": [
     {"id":"poder","author":"Nuno Rosmaninho","title":"O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra","year":2006,"page":"pp. 70, 111, 168-169, 273-275, 291, 299, 302, 324, 346, 402","url":"https://dl.uc.pt/handle/10316.2/2822","read":"pages","file":"library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"},
-    {"id":"pics","title":"Photographs of about 1950-1952 in docs/coimbra-timeline/images/alta","page":"the four pictures named in this card","read":"whole","file":"images/alta/catalogue.json"},
+    {"id":"pics","title":"Photographs of about 1950-1952 in sites/coimbra-timeline/images/alta","page":"the four pictures named in this card","read":"whole","file":"images/alta/catalogue.json"},
     {"id":"visit","author":"Universidade de Coimbra","title":"Visit UC: what there is to visit","year":2026,"url":"https://visit.uc.pt/","read":"whole","file":"library/web/visit-uc-pt-b68583/original.html"}
   ]
 }

@@ -16,10 +16,10 @@ const lots = new Map(town.houses.map(h=>[h.seed,h]));
 const changes: {seed:number; n:number; cleared?:boolean; volumes:House['streetWalls']}[] =
   JSON.parse(read('data/reviewed-facades.json').toString());
 const visits: {n:number; seed:number; no:number; status:string; change:string; views:{date:string|null}[]}[] =
-  JSON.parse(read('docs/coimbra-timeline/dossiers/today/facades.json').toString());
+  JSON.parse(read('sites/coimbra-timeline/dossiers/today/facades.json').toString());
 
 test('street visits cover the original 76 once, without certifying a blocked view',()=>{
-  const seeds = read('docs/coimbra-timeline/dossiers/today/heights.tsv').toString().trim().split('\n').slice(1).map(l=>+l.split('\t')[1]);
+  const seeds = read('sites/coimbra-timeline/dossiers/today/heights.tsv').toString().trim().split('\n').slice(1).map(l=>+l.split('\t')[1]);
   assert.equal(new Set(visits.map(v=>v.no)).size,76);
   assert.deepEqual(visits.slice().sort((a,b)=>a.n-b.n).map(v=>v.seed),seeds);
   for(const v of visits) {

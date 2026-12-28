@@ -4,7 +4,7 @@ import { figure } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 
 // The lower garden chapel of the Augustinian canons in the Cerca de Santo Agostinho, above the market, and the walk between columns that leads to its door
-// (docs/architecture/Santo-Agostinho/README.md; municipal inventory no. 180400).
+// (sites/architecture/Santo-Agostinho/README.md; municipal inventory no. 180400).
 //   KNOWN: the front, the north side with its one window, the vases, the high foot, the hipped back of the roof: photographs of 2012 (Almeida and others, figs. 2 and 3)
 //   and of February and April 2026. No survey of it is at hand: heights are taken off the photograph of February 2026 by the outline of the map, good to some 0.4 m.
 //   RESTORED: the walk, by Almeida's figs. 6 and 7 and an undated family photograph; three blind arches in the foot, by the same figs. and p. 493.

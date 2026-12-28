@@ -6,7 +6,7 @@ const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'ut
 // the frontages. A bus lane shares their surface, it doesn't create new lots.
 export function present(town) {
   if (town.year !== 2026) return town;
-  const { busway } = read('../../docs/coimbra-timeline/data-in/metrobus-2026.json');
+  const { busway } = read('../../sites/coimbra-timeline/data-in/metrobus-2026.json');
   // Already traced in wingOld.mjs, including the two joined at Parque.
   const traced = new Set(['1379011132', '1547568560', '155716681', '14489825']);
   const ids = new Set(town.streets.map(s => s.id));
@@ -67,6 +67,37 @@ export function present(town) {
     }
     if (floors) h.floors = floors;
     h.streetWalls = volumes;
+  }
+  // See dossiers/today/republica. The view and any local roof coordinates
+  // are tied to the exact first edge, including its direction and datum.
+  for (const {seed, outline, floor, floors, podium, streetWalls, lidar, front, open} of read('../../data/republica-2026.json')) {
+    const h = lots.get(seed);
+    if (!h || h.floor !== floor || h.front || h.streetWalls || h.courts || h.podium != null ||
+        JSON.stringify(h.outline) !== JSON.stringify(outline)) continue;
+    if (front) {
+      // Move the existing survey into the dated facade, as for the centre.
+      // Keep every registered plane and cap in its original reference frame.
+      const old = h.lidar;
+      if (old?.parapets || (old && front.profile)) continue;
+      if (old) {
+        const {eaves, ridge, compound, planes} = old;
+        const roof = compound ?? (planes && {slopes:planes, groups:[planes.map((_,i)=>i)]});
+        front.profile = {eaves, ridge};
+        if (old.parts) front.profile.parts = old.parts;
+        if (roof) front.profile.measured = {outline, roof};
+        if (ridge === eaves) front.roof = 'flat';
+        delete h.lidar;
+      }
+      if (front.profile) front.profile.fullDepth = true;
+      h.front = {...front, from:2026};
+      if (open) h.open = open;
+    } else if (h.lidar) continue;
+    else if (podium != null && podium > h.foot) {
+      h.podium = podium;
+      h.streetWalls = streetWalls;
+    } else if (lidar && lidar.eaves >= floor + 2.45 * floors) h.lidar = lidar;
+    else continue;
+    if (floors) h.floors = floors;
   }
   return town;
 }

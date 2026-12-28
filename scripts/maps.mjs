@@ -1,10 +1,10 @@
-// npm run maps -- [100 1500 today ...] [--level=medium] [--check]
+// npm run maps -- [100 1500 today ...] [--level=medium] [--check|--files]
 // Only reads the snapshots already used in development. No land or town bake.
 import { SNAPSHOTS } from '../lib/coimbra.ts';
 import { GRID } from '../lib/maps/format.ts';
-import { currentMaps } from './maps/inputs.mjs';
+import { assetFile, cache, currentMaps, readState } from './maps/inputs.mjs';
 
-const args = new Set(process.argv.slice(2)), check = args.delete('--check');
+const args = new Set(process.argv.slice(2)), files = args.delete('--files'), check = args.delete('--check') || files;
 const option = [...args].find(a => a.startsWith('--level='));
 const level = option?.slice(8) ?? 'medium';
 args.delete(option);
@@ -16,17 +16,28 @@ const chosen = args.size ? [...args].map(a => {
 }) : SNAPSHOTS;
 
 const ready = currentMaps();
+const manifest = new Set();
 let built = 0;
 for (const snapshot of new Set(chosen)) {
   const key = snapshot.year + '-' + level;
-  if (ready[key]) { console.log(key, 'current'); continue; }
-  if (check) { console.log(key, 'needs build'); process.exitCode = 1; continue; }
+  if (ready[key]) {
+    if (files) {
+      const state = readState(cache + '/' + key + '.json');
+      if (state.index !== ready[key]) throw new Error('Map changed while listing ' + key);
+      for (const id of Object.keys(state.files)) manifest.add(assetFile(id));
+    } else console.log(key, 'current');
+    continue;
+  }
+  if (check) { console.error(key, 'needs build'); process.exitCode = 1; continue; }
   const { compile } = await import('./maps/compile.mjs');
   const start = performance.now();
-  const report = await compile(snapshot, key, GRID[level]);
+  const { tiles, totalTiles, rebuilt, total, reuse, size } = await compile(snapshot, key, GRID[level]);
+  const report = [tiles + '/' + totalTiles + ' tiles', rebuilt + '/' + total + ' squares',
+    'yards ' + (reuse ? 'reused' : 'made'), size].join(', ');
   console.log(key, report, ((performance.now() - start) / 1000).toFixed(1) + 's');
   built++;
 }
+if (files && !process.exitCode) console.log([...manifest].sort().join('\n'));
 if (built) {
   const current = currentMaps();
   for (const snapshot of chosen) if (!current[snapshot.year + '-' + level])

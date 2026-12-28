@@ -1,10 +1,11 @@
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from './build.ts';
 import type { Ground, P, Street } from './city.ts';
-import { pavingRank, courseOf, liftOf, pavingOf, type Paving } from './paving.ts';
+import { pavingRank, courseOf, liftOf, pavingsOf, type Paving, type Pavings } from './paving.ts';
 import type { Path } from './walls.ts';
 import { waterIn } from './years.ts';
-import { streetGrade } from './streetGrade.ts';
+import { STREET_SKIRT, streetGrade } from './streetGrade.ts';
+import { StreetIndex, boxOf, meet, type Box } from './streetIndex.ts';
 
 // Where ways with pavements meet. Along its length such a street is a ribbon (ways.ts); a ribbon each, though, leaves scraps of kerb and holes between them
 // where three ways come together at a sharp angle, or two run side by side. So near another way the ribbons stop, and one surface is
@@ -23,52 +24,158 @@ const FILL = 2.2, PAVE = 1.6;
 const EARLY = 3;
 /** within so much of a way's outer edge it has a say in how high the surface lies, m */
 const NEAR = 3.3;
-/** a kerb: its breadth and height, m, and how far down the outer side of a pavement goes */
-const KERB = 0.2, KERB_HIGH = 0.13, SKIRT = 0.8;
+/** a kerb: its breadth and height, m */
+const KERB = 0.2, KERB_HIGH = 0.13;
 /** a pavement goes under the edge of a square so far, m */
 const UNDER = 0.15;
 
-type Way = { way: Street; path: Path; /** half the roadway, and half of all of it */ road: number; half: number; paving: Paving; /** it has pavements */ paved: boolean; lift: number; rank: number; box: Box };
-type Box = readonly [number, number, number, number];
-/** A way with the lengths of its line that come by a block, [first point, last point]. */
-type Passing = Way & { n: number; runs: [number, number][] };
+type Way = { n: number; way: Street; path: Path; /** half the roadway, and half of all of it */ road: number; half: number; paving: Paving; /** it has pavements */ paved: boolean; lift: number; rank: number; box: Box };
+/** Only segments touching the block. Each stores x, z, dx, dz and squared length. */
+type Passing = Way & { segments: Float64Array };
 /** Of a block's knots: how far to the roadway's edge, less than 0 on it, and to the outer edge of the pavement; which paved way is the nearest (its number, −1: none), and where along it; and the ways that come by. */
-type Block = { road: Float32Array; out: Float32Array; whose: Int16Array; along: Float32Array; near: Passing[] };
+type Block = { road: Float32Array; out: Float32Array; whose: Int16Array; along: Float64Array; near: Passing[] };
 /** A corner of a piece: its place on the plan, its height, and the two distances. */
-type Knot = { x: number; z: number; y: number; road: number; out: number };
+type Knot = { x: number; z: number; y: number; road: number; out: number; off?: number };
 
-const boxOf = (line: readonly P[], by: number): Box => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, z] of line) { a = Math.min(a, x); b = Math.min(b, z); c = Math.max(c, x); d = Math.max(d, z); } return [a - by, b - by, c + by, d + by]; };
 const within = (b: Box, x: number, z: number, by = 0) => x > b[0] - by && x < b[2] + by && z > b[1] - by && z < b[3] + by;
-const meet = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 const toLine = (points: readonly P[], from: number, to: number, x: number, z: number) => {
   let least = Infinity;
   for (let i = from; i < to; i++) { const [ax, az] = points[i], dx = points[i + 1][0] - ax, dz = points[i + 1][1] - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), px = ax + dx * t - x, pz = az + dz * t - z, l = px * px + pz * pz; if (l < least) least = l; }
   return Math.sqrt(least);
 };
-const toWay = (w: Passing, x: number, z: number) => { let least = Infinity; for (const [a, b] of w.runs) least = Math.min(least, toLine(w.path.points, a, b, x, z)); return least; };
+// The along value is only needed for knots actually visited by an approach.
+// Preserve the full projection for grading. Membership uses the original
+// float32 station, including on the last centimetre of a shared interval.
+function station(block: Block, k: number, way: Way, x: number, z: number) {
+  const cached = block.along[k];
+  if (!Number.isNaN(cached)) return cached;
+  return block.along[k] = way.path.nearest([x, z]).s;
+}
+
+function shared(parts: readonly [number, number][], s: number) {
+  for (let i = 0; i < parts.length; i++) {
+    if (s >= parts[i][0] - 0.01 && s <= parts[i][1] + 0.01) return true;
+  }
+  return false;
+}
+
+function toWay(w: Passing, x: number, z: number) {
+  const a = w.segments;
+  let least = Infinity;
+  for (let i = 0; i < a.length; i += 5) {
+    const ax = a[i], az = a[i+1], dx = a[i+2], dz = a[i+3];
+    const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / a[i+4]));
+    const px = ax + dx * t - x, pz = az + dz * t - z, d = px * px + pz * pz;
+    if (d < least) least = d;
+  }
+  return Math.sqrt(least);
+}
+// Rasterise each segment only where its way can affect the net. A seam
+// needs both ends of a crossing edge. A drawn cell has at least one knot
+// inside PAVE, so its other knots are at most a diagonal farther away.
+// Account for the full pavement width when comparing roadway distances.
+function distances(near: readonly Passing[], x0: number, z0: number, cell: number, n: number, rim: number) {
+  const size = n * n, road = new Float64Array(size).fill(99), out = new Float64Array(size).fill(99);
+  const whose = new Int16Array((BLOCK + 1) ** 2).fill(-1);
+  const closest = new Float64Array(size).fill(Infinity), touched = new Uint16Array(size);
+  const pavement = near.reduce((width, w) => Math.max(width, w.half - w.road), 0);
+  // Ownership is needed to 6 m. Leave another metre for rounding and ties.
+  const margin = Math.max(6, Math.max(FILL, PAVE) + cell * Math.SQRT2) + 1;
+  for (const w of near) {
+    const a = w.segments, radius = w.road + pavement + margin;
+    let count = 0;
+    for (let s = 0; s < a.length; s += 5) {
+      const ax = a[s], az = a[s+1], dx = a[s+2], dz = a[s+3], length2 = a[s+4];
+      const left = Math.max(0, Math.ceil((Math.min(ax, ax + dx) - radius - x0) / cell));
+      const right = Math.min(n - 1, Math.floor((Math.max(ax, ax + dx) + radius - x0) / cell));
+      const top = Math.max(0, Math.ceil((Math.min(az, az + dz) - radius - z0) / cell));
+      const bottom = Math.min(n - 1, Math.floor((Math.max(az, az + dz) + radius - z0) / cell));
+      for (let j = top; j <= bottom; j++) {
+        const z = z0 + j * cell, alongZ = (z - az) * dz;
+        for (let i = left, k = j * n + left; i <= right; i++, k++) {
+          const x = x0 + i * cell;
+          const t = Math.min(1, Math.max(0, ((x - ax) * dx + alongZ) / length2));
+          const px = ax + dx * t - x, pz = az + dz * t - z, d = px * px + pz * pz;
+          if (d >= closest[k]) continue;
+          if (closest[k] === Infinity) touched[count++] = k;
+          closest[k] = d;
+        }
+      }
+    }
+    // Apply each way once, in snapshot order. Preserve double precision
+    // through the tie break, then round the finished fields as before.
+    for (let p = 0; p < count; p++) {
+      const k = touched[p], off = Math.sqrt(closest[k]);
+      closest[k] = Infinity;
+      if (off - w.road < road[k]) road[k] = off - w.road;
+      if (!w.paved || off - w.half >= out[k] - 1e-6) continue;
+      out[k] = off - w.half;
+      if (out[k] >= 6) continue;
+      const i = k % n - rim, j = Math.floor(k / n) - rim;
+      if (i >= 0 && j >= 0 && i <= BLOCK && j <= BLOCK) whose[j * (BLOCK + 1) + i] = w.n;
+    }
+  }
+  return { road: new Float32Array(road), out: new Float32Array(out), whose };
+}
+
 const isIn = (ring: readonly P[], x: number, z: number) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = [ring[i], ring[j]]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd; } return odd; };
+
+// A compiler supplies a different height sampler for each street. Share only
+// the horizontal net. Grades and heights must record their own DEM dependencies.
+type Plan = {
+  ways: Way[];
+  index: StreetIndex<Way>;
+  widest: number;
+  squares: { ring: P[]; box: Box }[];
+  blocks: Map<number, Block>;
+  found: Map<string, [number, number][]>;
+  paved: Map<number, Way[]>;
+};
+const plans = new WeakMap<Pavings, Map<string, Plan>>();
+const bin = (v: number) => Math.floor(v / 64);
 
 export class Junctions {
   private readonly ways: Way[];
+  private readonly index: StreetIndex<Way>;
+  private readonly widest: number;
   private readonly squares: { ring: P[]; box: Box }[];
   private readonly ground: Ground;
-  private readonly modern: boolean;
   private readonly cell: number;
   private readonly kerb: number;
   private readonly dry: number;
-  private readonly blocks = new Map<string, Block>();
+  private readonly blocks: Plan['blocks'];
+  private readonly paved: Plan['paved'];
   private readonly heights = new Map<number, number>();
-  private readonly found = new Map<string, [number, number][]>();
+  private readonly found: Plan['found'];
   private readonly grades = new Map<Street, ReturnType<typeof streetGrade>>();
 
-  constructor(streets: readonly Street[], ground: Ground, detail: Detail, year: number) {
-    this.modern = year === 2026;
+  constructor(streets: readonly Street[], ground: Ground, detail: Detail, year: number, plan = pavingsOf(streets, year)) {
     this.ground = ground; this.cell = CELL[detail] ?? CELL[1]; this.kerb = detail ? 0 : KERB; this.dry = waterIn(year) + 0.4;
-    this.ways = streets.filter((s) => s.kind !== 'bridge' && s.kind !== 'square' && s.line.length > 1).map((way) => {
-      const paving = pavingOf(way, year), path = courseOf(way), half = way.width / 2;
-      return { way, path, half, road: half - (paving.side ?? 0), paving, paved: !!paving.side, lift: liftOf(way, detail), rank: pavingRank(way), box: boxOf(path.points, half) };
+    let by = plans.get(plan);
+    if (!by) plans.set(plan, by = new Map());
+    const key = `${detail}/${year}`, known = by.get(key);
+    if (known) {
+      this.ways = known.ways; this.squares = known.squares; this.blocks = known.blocks;
+      this.index = known.index; this.widest = known.widest;
+      this.found = known.found; this.paved = known.paved;
+      return;
+    }
+    this.blocks = new Map(); this.found = new Map(); this.paved = new Map();
+    this.ways = streets.filter((s) => s.kind !== 'bridge' && s.kind !== 'square' && s.line.length > 1).map((way, n) => {
+      const paving = plan.get(way)!, path = courseOf(way), half = way.width / 2;
+      return { n, way, path, half, road: half - (paving.side ?? 0), paving, paved: !!paving.side, lift: liftOf(way, detail), rank: pavingRank(way), box: boxOf(path.points, half) };
     });
+    this.index = new StreetIndex(this.ways);
+    this.widest = this.ways.reduce((max, w) => Math.max(max, w.half, w.road), 0);
     this.squares = streets.filter((s) => s.kind === 'square' && s.line.length > 2).map((s) => ({ ring: [...s.line, s.line[0]], box: boxOf(s.line, 0) }));
+    for (const w of this.ways) if (w.paved) {
+      const [a,b,c,d] = grown(w.box, PAVE);
+      for (let i = bin(a); i <= bin(c); i++) for (let j = bin(b); j <= bin(d); j++) {
+        const k = i * 65536 + j, group = this.paved.get(k);
+        if (group) group.push(w); else this.paved.set(k, [w]);
+      }
+    }
+    by.set(key, { ways: this.ways, index: this.index, widest: this.widest, squares: this.squares, blocks: this.blocks, found: this.found, paved: this.paved });
   }
 
   /** The lengths of a way that are laid together with others. */
@@ -78,7 +185,10 @@ export class Junctions {
     if (me?.paved) {
       const { path, half } = me, L = path.length, n = Math.max(1, Math.ceil(L)),
         // so near that what is between them is filled up (FILL, PAVE): roadways with a pavement between, or two pavements
-        reach = (w: Way) => Math.max(me.road + w.road + FILL * 2, w.paved ? half + w.half + PAVE * 2 : 0, half + w.half) + EARLY, others = this.ways.filter((w) => w !== me && meet(grown(w.box, reach(w)), me.box)).map((w) => {
+        reach = (w: Way) => Math.max(me.road + w.road + FILL * 2, w.paved ? half + w.half + PAVE * 2 : 0, half + w.half) + EARLY,
+        // A conservative search box, followed by the exact per-way reach.
+        search = grown(me.box, Math.max(me.road, half) + this.widest + 2 * Math.max(FILL, PAVE) + EARLY + 1),
+        others = this.index.query(search).filter((w) => w !== me && meet(grown(w.box, reach(w)), me.box)).map((w) => {
           // (only the lengths of it that come by, each with the room it takes)
           const { points } = w.path, by = reach(w), runs: { box: Box; i: number }[] = []; for (let i = 0; i + 1 < points.length; i++) { const box = boxOf([points[i], points[i + 1]], by); if (meet(box, me.box)) runs.push({ box, i }); }
           return { points, by, runs };
@@ -103,52 +213,118 @@ export class Junctions {
   }
 
   private block(bi: number, bj: number): Block {
-    const key = `${bi}/${bj}`; let block = this.blocks.get(key); if (block) return block;
+    const key = bi * 65536 + bj; let block = this.blocks.get(key); if (block) return block;
     // a rim as wide as what is looked for in it
     const { cell } = this, reach = FILL + cell * 1.5, rim = Math.ceil(reach / cell) + 1, n = BLOCK + 1 + 2 * rim, x0 = (bi * BLOCK - rim) * cell, z0 = (bj * BLOCK - rim) * cell, size = (n - 1) * cell, here: Box = [x0 - 8, z0 - 8, x0 + size + 8, z0 + size + 8];
-    const near: Passing[] = this.ways.map((w, n) => ({ ...w, n })).filter((w) => meet(w.box, here)).map((w) => {
-      // only the lengths of it that come by here
-      const { points } = w.path, runs: [number, number][] = [];
-      for (let i = 0; i + 1 < points.length; i++) if (meet(boxOf([points[i], points[i + 1]], w.half), here)) { const last = runs.at(-1); if (last && last[1] === i) last[1] = i + 1; else runs.push([i, i + 1]); }
-      return { ...w, runs };
-    }).filter((w) => w.runs.length);
-    const road = new Float32Array(n * n), out = new Float32Array(n * n), whose = new Int16Array((BLOCK + 1) ** 2).fill(-1), along = new Float32Array((BLOCK + 1) ** 2);
-    for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++, k++) {
-      const x = x0 + i * cell, z = z0 + j * cell; let r = 99, o = 99, own: Passing | null = null;
-      for (const w of near) { const off = toWay(w, x, z); if (off - w.road < r) r = off - w.road; if (w.paved && off - w.half < o - 1e-6) { o = off - w.half; own = w; } }
-      road[k] = r; out[k] = o;
-      if (own && o < 6 && i >= rim && j >= rim && i <= rim + BLOCK && j <= rim + BLOCK) { const m = (j - rim) * (BLOCK + 1) + i - rim; whose[m] = own.n; along[m] = own.path.nearest([x, z]).s; }
+    const near: Passing[] = [];
+    for (const w of this.index.query(here)) {
+      const { points } = w.path, segments: number[] = [];
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i-1], b = points[i], h = w.half;
+        if (Math.min(a[0], b[0]) - h >= here[2] || Math.max(a[0], b[0]) + h <= here[0]
+          || Math.min(a[1], b[1]) - h >= here[3] || Math.max(a[1], b[1]) + h <= here[1]) continue;
+        const dx = b[0] - a[0], dz = b[1] - a[1];
+        segments.push(a[0], a[1], dx, dz, dx * dx + dz * dz || 1);
+      }
+      if (segments.length) near.push({ ...w, segments: new Float64Array(segments) });
     }
+    const { road, out, whose } = distances(near, x0, z0, cell, n, rim);
+    const along = new Float64Array(whose.length).fill(NaN);
     const inner = (field: Float32Array, by: number) => {
       // everything nearer than `by` to a place that is `by` away from all of them is left out: so gaps fill up and corners are rounded
-      const seams: number[] = [], done = new Float32Array((BLOCK + 1) ** 2), mark = (p: number, q: number, r: number) => { const ends: number[] = []; for (const [a, b] of [[p, q], [q, r], [r, p]]) if ((field[a] < by) !== (field[b] < by)) { const t = (by - field[a]) / (field[b] - field[a]), ax = a % n, az = (a - ax) / n, bx = b % n, bz = (b - bx) / n; ends.push(x0 + (ax + (bx - ax) * t) * cell, z0 + (az + (bz - az) * t) * cell); } if (ends.length === 4) seams.push(ends[0], ends[1], ends[2] - ends[0], ends[3] - ends[1]); };
-      for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) { const k = j * n + i; mark(k, k + 1, k + n + 1); mark(k, k + n + 1, k + n); }
+      const done = new Float32Array((BLOCK + 1) ** 2), limit = reach * reach * 1.4;
+      const least = new Float64Array(done.length);
       for (let j = 0, m = 0; j <= BLOCK; j++) for (let i = 0; i <= BLOCK; i++, m++) {
-        const v = field[(j + rim) * n + i + rim]; if (v >= by) { done[m] = v; continue; }
-        const x = x0 + (i + rim) * cell, z = z0 + (j + rim) * cell; let least = reach * reach * 1.4;
-        for (let s = 0; s < seams.length; s += 4) { const dx = seams[s + 2], dz = seams[s + 3], px = x - seams[s], pz = z - seams[s + 1], t = Math.min(1, Math.max(0, (px * dx + pz * dz) / (dx * dx + dz * dz || 1))), qx = px - dx * t, qz = pz - dz * t, l = qx * qx + qz * qz; if (l < least) least = l; }
-        done[m] = by - Math.sqrt(least);
+        const v = field[(j + rim) * n + i + rim];
+        if (v >= by) done[m] = v;
+        else least[m] = limit;
+      }
+      // Only knots inside the seam's expanded bounds can improve the
+      // capped distance. Keep both directed edges in winding order.
+      const radius = Math.sqrt(limit);
+      const mark = (p: number, q: number, r: number, a: boolean, b: boolean, c: boolean) => {
+        const u = a === b ? q : p, v = a === b ? r : q;
+        const w = b === c || a === b ? r : q, h = w === r ? p : r;
+        const t = (by - field[u]) / (field[v] - field[u]), f = (by - field[w]) / (field[h] - field[w]);
+        const ux = u % n, uz = (u - ux) / n, vx = v % n, vz = (v - vx) / n;
+        const wx = w % n, wz = (w - wx) / n, hx = h % n, hz = (h - hx) / n;
+        const ax = x0 + (ux + (vx - ux) * t) * cell, az = z0 + (uz + (vz - uz) * t) * cell;
+        const bx = x0 + (wx + (hx - wx) * f) * cell, bz = z0 + (wz + (hz - wz) * f) * cell;
+        const dx = bx - ax, dz = bz - az, length2 = dx * dx + dz * dz || 1;
+        const left = Math.max(0, Math.ceil((Math.min(ax, bx) - radius - x0) / cell) - rim);
+        const right = Math.min(BLOCK, Math.floor((Math.max(ax, bx) + radius - x0) / cell) - rim);
+        const top = Math.max(0, Math.ceil((Math.min(az, bz) - radius - z0) / cell) - rim);
+        const bottom = Math.min(BLOCK, Math.floor((Math.max(az, bz) + radius - z0) / cell) - rim);
+        for (let y = top; y <= bottom; y++) {
+          const pz = z0 + (y + rim) * cell - az;
+          for (let x = left, m = y * (BLOCK + 1) + left; x <= right; x++, m++) {
+            if (least[m] === 0) continue;
+            const px = x0 + (x + rim) * cell - ax;
+            const along = Math.min(1, Math.max(0, (px * dx + pz * dz) / length2));
+            const qx = px - dx * along, qz = pz - dz * along, d = qx * qx + qz * qz;
+            if (d < least[m]) least[m] = d;
+          }
+        }
+      };
+      for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) {
+        const k = j * n + i, a = field[k] < by, b = field[k + 1] < by;
+        const c = field[k + n + 1] < by, d = field[k + n] < by;
+        if (a !== b || b !== c) mark(k, k + 1, k + n + 1, a, b, c);
+        if (a !== c || c !== d) mark(k, k + n + 1, k + n, a, c, d);
+      }
+      for (let m = 0; m < done.length; m++) {
+        if (done[m] === 0) done[m] = by - Math.sqrt(least[m]);
       }
       return done;
     };
     block = { road: inner(road, FILL), out: inner(out, PAVE), whose, along, near };
-    if (this.squares.length) for (let j = 0, m = 0; j <= BLOCK; j++) for (let i = 0; i <= BLOCK; i++, m++) if (block.out[m] < 3) block.out[m] = Math.max(block.out[m], -this.toSquare(x0 + (i + rim) * cell, z0 + (j + rim) * cell) - UNDER);
+    const squares = this.squares.filter(q => meet(grown(q.box, 12), here));
+    if (squares.length) for (let j = 0, m = 0; j <= BLOCK; j++) for (let i = 0; i <= BLOCK; i++, m++) if (block.out[m] < 3) block.out[m] = Math.max(block.out[m], -this.toSquare(x0 + (i + rim) * cell, z0 + (j + rim) * cell, squares) - UNDER);
     this.blocks.set(key, block);
     return block;
   }
 
+  // An outer knot can be outside every approach but still support a cut
+  // triangle. Prefer the block that actually lays pavement at that knot.
+  // When both sides do, use a fixed order independent of the worker.
+  private edgeLift(i: number, j: number) {
+    for (let z = j; z >= j - 1; z--) for (let x = i; x >= i - 1; x--) {
+      const bi = Math.floor(x / BLOCK), bj = Math.floor(z / BLOCK);
+      const { out, near } = this.block(bi, bj);
+      const k = (z - bj * BLOCK) * (BLOCK + 1) + x - bi * BLOCK;
+      if (out[k] < 0 || out[k+1] < 0 || out[k+BLOCK+1] < 0 || out[k+BLOCK+2] < 0) return near[0]?.lift ?? 0.08;
+    }
+    return this.block(Math.floor(i / BLOCK), Math.floor(j / BLOCK)).near[0]?.lift ?? 0.08;
+  }
+
   /** The surface's height at a knot of the net: over the land, or as steep a pavement as one can walk where a bank rises beside it. */
-  private height(i: number, j: number, near: readonly Passing[]) {
+  private height(i: number, j: number, block: Block, knot: number) {
+    const { near } = block;
     const key = (i + 32768) * 65536 + j + 32768, known = this.heights.get(key); if (known !== undefined) return known;
     const { ground, cell: c } = this, x = i * c, z = j * c; let lift = 0, sum = 0, most = -Infinity, free = false;
-    const beside: { w: Way; off: number }[] = [];
-    for (const w of near) { if (!within(w.box, x, z, NEAR)) continue; const off = toWay(w, x, z), k = w.half + NEAR - off; if (k <= 0) continue; sum += k; lift += w.lift * k; if (w.paved) beside.push({ w, off }); else if (off < w.road) free = true; }
-    const up = sum ? lift / sum : near[0]?.lift ?? 0.08, g = ground(x, z); let more = 0;
+    const beside: { w: Way; off: number; s: number; p: ReturnType<Path['spot']> }[] = [];
+    for (const w of near) {
+      if (!within(w.box, x, z, NEAR)) continue;
+      const off = toWay(w, x, z), k = w.half + NEAR - off;
+      if (k <= 0) continue;
+      sum += k; lift += w.lift * k;
+      if (w.paved) {
+        const s = block.whose[knot] === w.n ? station(block, knot, w, x, z) : w.path.nearest([x, z]).s;
+        beside.push({ w, off, s, p: w.path.spot(s) });
+      } else if (off < w.road) free = true;
+    }
+    const up = sum ? lift / sum : i % BLOCK === 0 || j % BLOCK === 0 ? this.edgeLift(i, j) : near[0]?.lift ?? 0.08;
+    const g = ground(x, z); let more = 0;
     // (lifted where a ridge of the land would come through between two knots)
-    for (const [a, b] of [[c, 0], [0, c], [c, c]]) for (const k of [-1, 1]) more = Math.max(more, (ground(x + a * k / 2, z + b * k / 2) - (g + ground(x + a * k, z + b * k)) / 2) * 1.5 - up * 0.6);
-    for (const { w, off } of beside) {
+    for (let d = -c; d <= c; d += 2 * c) {
+      more = Math.max(more,
+        (ground(x + d / 2, z) - (g + ground(x + d, z)) / 2) * 1.5 - up * 0.6,
+        (ground(x, z + d / 2) - (g + ground(x, z + d)) / 2) * 1.5 - up * 0.6,
+        (ground(x + d / 2, z + d / 2) - (g + ground(x + d, z + d)) / 2) * 1.5 - up * 0.6);
+    }
+    for (const { w, off, p } of beside) {
       if (off < w.road + 0.3) { free = true; break; }
-      const p = w.path.spot(w.path.nearest([x, z]).s), d = Math.hypot(x - p.x, z - p.z) || 1, t = w.road / d;
+      const d = Math.hypot(x - p.x, z - p.z) || 1, t = w.road / d;
       most = Math.max(most, Math.max(ground(p.x + (x - p.x) * t, p.z + (z - p.z) * t) + up, this.dry) + (d - w.road) * 0.3);
     }
     const bed = Math.max(g + up + more, this.dry);
@@ -156,35 +332,54 @@ export class Junctions {
     // Sample the same transverse sections as the ribbons at their ends.
     // At a fork blend all approaches, regardless of which one draws this cell.
     let weight = 0, target = 0;
-    if (this.modern) for (const { w, off } of beside) {
-      if (w.paving.way !== 'asphalt') continue;
+    for (const { w, off, s, p } of beside) {
       let grade = this.grades.get(w.way);
       if (!grade) this.grades.set(w.way, grade = streetGrade(w.way, ground, w.road));
-      const { s } = w.path.nearest([x, z]), p = w.path.spot(s);
       const k = Math.min(1, (w.half + NEAR - off) / NEAR) ** 2;
       target += k * grade(s, (x - p.x) * p.nx + (z - p.z) * p.nz);
       weight += k;
     }
     if (weight) y = Math.max(free ? y : y - 0.04, target / weight + up, this.dry);
+    // At the Portagem fork the Metrobus reservation leaves the shared
+    // mesh between the upper street and the lower quay. The uphill road
+    // must not lift half a lane above the independent transit ribbon.
+    const fork = Math.hypot(x + 304, z - 254);
+    if (fork < 32) for (const w of near) {
+      if (w.way.id !== 'metrobus-cais') continue;
+      const { s, away } = w.path.nearest([x, z]);
+      if (away >= w.road + NEAR) continue;
+      let grade = this.grades.get(w.way);
+      if (!grade) this.grades.set(w.way, grade = streetGrade(w.way, ground, w.road));
+      const p = w.path.spot(s), u = (x - p.x) * p.nx + (z - p.z) * p.nz;
+      const level = Math.max(bed, grade(s, u, x, z) + w.lift);
+      const blend = Math.min(1, (32 - fork) / 12, (w.road + NEAR - away) / 2);
+      y += (level - y) * blend;
+      break;
+    }
     this.heights.set(key, y);
     return y;
   }
 
   /** How high the surface laid here together lies at a place. */
   top(x: number, z: number) {
-    const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell), { near } = this.block(Math.floor(i / BLOCK), Math.floor(j / BLOCK)), u = x / cell - i, v = z / cell - j, [a, b, c, d] = [this.height(i, j, near), this.height(i + 1, j, near), this.height(i + 1, j + 1, near), this.height(i, j + 1, near)];
+    const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell);
+    const bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), block = this.block(bi, bj);
+    const k = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, u = x / cell - i, v = z / cell - j;
+    const a = this.height(i, j, block, k), b = this.height(i + 1, j, block, k + 1);
+    const c = this.height(i + 1, j + 1, block, k + BLOCK + 2), d = this.height(i, j + 1, block, k + BLOCK + 1);
     return u >= v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
   }
 
   /** Whether a place is laid here together, a hand's breadth inside its edge: a lane without pavements that comes in is not to be drawn over it a second time. */
   covers(x: number, z: number) {
-    if (!this.ways.some((w) => w.paved && within(w.box, x, z, PAVE))) return false;
+    if (!this.paved.get(bin(x) * 65536 + bin(z))?.some((w) => within(w.box, x, z, PAVE))) return false;
     const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell), bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), { out, near } = this.block(bi, bj), k = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, u = x / cell - i, v = z / cell - j;
     const [a, b, c, d] = [out[k], out[k + 1], out[k + BLOCK + 2], out[k + BLOCK + 1]];
     if ((u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v) > -0.2) return false;
     let best: Passing | null = null, least = Infinity; for (const w of near) if (w.paved) { const off = toWay(w, x, z) - w.half; if (off < least - 1e-6) { least = off; best = w; } }
     if (!best) return false;
-    const { s } = best.path.nearest([x, z]); return this.parts(best.way).some(([from, to]) => s >= from - 0.01 && s <= to + 0.01);
+    const parts = this.parts(best.way);
+    return parts.length > 0 && shared(parts, best.path.nearest([x, z]).s);
   }
 
   /** Lays what belongs to this way of the places it shares: every triangle is the nearest way's. `skip`: something else lies here, a bridge. */
@@ -197,31 +392,53 @@ export class Junctions {
       if (s >= b) break;
     }
     // (everybody who asks must come to the same answer, or a triangle is laid twice or by nobody)
-    const mine = (block: Block, ks: readonly number[], x: number, z: number) => {
-      const { whose, along, near } = block, first = whose[ks[0]];
-      if (first >= 0 && ks.every((k) => whose[k] === first)) return first === number && ks.some((k) => parts.some(([a, b]) => along[k] >= a - 0.01 && along[k] <= b + 0.01));
-      let best = -1, least = Infinity; for (const w of near) if (w.paved) { const off = toWay(w, x, z) - w.half; if (off < least - 1e-6) { least = off; best = w.n; } }
-      if (best !== number) return false;
-      const { s } = me.path.nearest([x, z]); return ks.some((k) => whose[k] === number && parts.some(([a, b]) => along[k] >= a - 0.01 && along[k] <= b + 0.01)) || parts.some(([a, b]) => s >= a - 0.01 && s <= b + 0.01);
+    const onPart = (block: Block, k: number, x: number, z: number) =>
+      block.whose[k] === number && shared(parts, Math.fround(station(block, k, me, x, z)));
+    const mine = (block: Block, k: number, x: number, z: number, lower: boolean) => {
+      const { whose, near } = block;
+      const b = k + (lower ? 1 : BLOCK + 1), c = k + BLOCK + 2;
+      const first = whose[k], same = first >= 0 && first === whose[b] && first === whose[c];
+      if (same) {
+        if (first !== number) return false;
+      } else {
+        const cx = x + cell * (lower ? 2 : 1) / 3, cz = z + cell * (lower ? 1 : 2) / 3;
+        let best = -1, least = Infinity;
+        for (const w of near) if (w.paved) {
+          const off = toWay(w, cx, cz) - w.half;
+          if (off < least - 1e-6) { least = off; best = w.n; }
+        }
+        if (best !== number) return false;
+      }
+      if (onPart(block, k, x, z) || onPart(block, b, lower ? x + cell : x, lower ? z : z + cell)
+        || onPart(block, c, x + cell, z + cell)) return true;
+      if (same) return false;
+      return shared(parts, me.path.nearest([x + cell * (lower ? 2 : 1) / 3, z + cell * (lower ? 1 : 2) / 3]).s);
     };
     /** whole cells of plain roadway, to be laid in larger pieces */
     const plain = new Set<number>();
     for (const key of cells) {
-      const i = Math.floor(key / 65536) - 32768, j = key % 65536 - 32768, bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), block = this.block(bi, bj), { road, out, near } = block, k0 = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, ks = [k0, k0 + 1, k0 + BLOCK + 2, k0 + BLOCK + 1], x = i * cell, z = j * cell;
-      if (ks.every((k) => out[k] >= 0)) continue;
-      const both = [[0, 1, 2], [0, 2, 3]].map((t) => mine(block, t.map((n) => ks[n]), x + cell * (t[1] === 1 ? 2 : 1) / 3, z + cell * (t[1] === 1 ? 1 : 2) / 3));
-      if (!both[0] && !both[1]) continue;
-      const knots = ks.map((k, n): Knot => ({ x: x + (n === 1 || n === 2 ? cell : 0), z: z + (n > 1 ? cell : 0), y: 0, road: road[k], out: out[k] }));
-      if (knots.every((k) => skip(k.x, k.z))) continue;
-      knots.forEach((k, n) => { k.y = this.height(i + (n === 1 || n === 2 ? 1 : 0), j + (n > 1 ? 1 : 0), near); });
+      const i = Math.floor(key / 65536) - 32768, j = key % 65536 - 32768;
+      const bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), block = this.block(bi, bj), { road, out, near } = block;
+      const a = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, b = a + 1, c = a + BLOCK + 2, d = a + BLOCK + 1;
+      if (out[a] >= 0 && out[b] >= 0 && out[c] >= 0 && out[d] >= 0) continue;
+      const x = i * cell, z = j * cell;
+      const lower = mine(block, a, x, z, true), upper = mine(block, a, x, z, false);
+      if (!lower && !upper) continue;
+      if (skip(x, z) && skip(x + cell, z) && skip(x + cell, z + cell) && skip(x, z + cell)) continue;
+      const knots: Knot[] = [
+        { x, z, y: this.height(i, j, block, a), road: road[a], out: out[a] },
+        { x: x + cell, z, y: this.height(i + 1, j, block, b), road: road[b], out: out[b] },
+        { x: x + cell, z: z + cell, y: this.height(i + 1, j + 1, block, c), road: road[c], out: out[c] },
+        { x, z: z + cell, y: this.height(i, j + 1, block, d), road: road[d], out: out[d] },
+      ];
       // A one-way Metrobus lane can pass between all four corners of a
       // 4 m cell. Split only cells along its course, on the same two planes.
       const step = near.reduce((by, w) => w.paving.way === 'busAsphalt' &&
         toWay(w, x + cell / 2, z + cell / 2) <= w.road + cell * Math.SQRT1_2
         ? Math.min(by, w.road < 3 ? 1 : 2) : by, cell);
-      if (step === cell && both[0] && both[1] && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => w.paving.way === me.paving.way || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
-      if (both[0]) this.lay(kit, [knots[0], knots[1], knots[2]], near, me, cell / step);
-      if (both[1]) this.lay(kit, [knots[0], knots[2], knots[3]], near, me, cell / step);
+      if (step === cell && lower && upper && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => w.paving.way === me.paving.way || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
+      if (lower) this.lay(kit, [knots[0], knots[1], knots[2]], near, me, cell / step);
+      if (upper) this.lay(kit, [knots[0], knots[2], knots[3]], near, me, cell / step);
     }
     // as large as they go without leaving the land by more than a finger's breadth
     const high = (i: number, j: number) => this.heights.get(keyOf(i, j))!;
@@ -256,22 +473,45 @@ export class Junctions {
     const { kerb } = this, whole = cut(three, 'out', 0, -1); if (whole.length < 3) return;
     const flat = (ring: readonly Knot[], h: number, m: string) => { if (ring.length < 3) return; kit.material = m; kit.fan(ring.map((k) => v3(k.x, k.y + h, k.z)), UP); };
     // the sides: of the kerb towards the roadway, of all of it outwards
-    const side = (ring: readonly Knot[], of: 'road' | 'out', low: number, high: number) => { for (let n = 0; n < ring.length; n++) { const a = ring[n], b = ring[(n + 1) % ring.length]; if (a[of] !== 0 || b[of] !== 0) continue; const c = ring.find((k) => k[of] !== 0); if (!c) continue; const ux = b.x - a.x, uz = b.z - a.z, k = ux * (c.z - a.z) - uz * (c.x - a.x) > 0 ? 1 : -1; kit.material = 'stone'; kit.quad(v3(a.x, a.y + low, a.z), v3(b.x, b.y + low, b.z), v3(b.x, b.y + high, b.z), v3(a.x, a.y + high, a.z), v3(uz * k, 0, -ux * k)); } };
+    const side = (ring: readonly Knot[], of: 'road' | 'out', low: number, high: number) => {
+      for (let n = 0; n < ring.length; n++) {
+        const a = ring[n], b = ring[(n + 1) % ring.length];
+        if (a[of] !== 0 || b[of] !== 0) continue;
+        const c = ring.find(k => k[of] !== 0);
+        if (!c) continue;
+        const ux = b.x - a.x, uz = b.z - a.z;
+        const k = ux * (c.z - a.z) - uz * (c.x - a.x) > 0 ? 1 : -1;
+        // A reserved lane continues onto its own slightly recessed
+        // ribbon. Carry its surfacing over that joint, clear of the kerbs.
+        const x = (a.x + b.x) / 2, z = (a.z + b.z) / 2;
+        const transit = !high && near.some(w => w.way.id === 'metrobus-cais' &&
+          within(w.box, x, z, 0) && toWay(w, x, z) < w.road);
+        kit.material = transit ? 'busAsphalt' : 'stone';
+        kit.quad(v3(a.x, a.y + low, a.z), v3(b.x, b.y + low, b.z),
+          v3(b.x, b.y + high, b.z), v3(a.x, a.y + high, a.z), v3(uz * k, 0, -ux * k));
+      }
+    };
     const road = cut(whole, 'road', 0, -1), walk = cut(whole, 'road', 0, 1), HIGH = me.paving.high ?? KERB_HIGH;
-    const skirt = this.modern && me.paving.way === 'asphalt' ? 5 : SKIRT;
-    if (road.length > 2) { this.pave(kit, road, near, me); side(road, 'out', -skirt, 0); }
+    if (road.length > 2) { this.pave(kit, road, near, me); side(road, 'out', -STREET_SKIRT, 0); }
     if (walk.length < 3) return;
-    side(walk, 'road', 0, HIGH); side(walk, 'out', -skirt, HIGH);
+    side(walk, 'road', 0, HIGH); side(walk, 'out', -STREET_SKIRT, HIGH);
     if (kerb) { flat(cut(walk, 'road', kerb, -1), HIGH, me.paving.kerb!); flat(cut(walk, 'road', kerb, 1), HIGH, me.paving.walk!); } else flat(walk, HIGH, me.paving.walk!);
   }
 
   /** The roadway: of the greatest way that runs here, and where none does, of the nearest. */
-  private pave(kit: MeshKit, ring: Knot[], near: readonly Passing[], me: Way) {
+  private pave(kit: MeshKit, ring: readonly Knot[], near: readonly Passing[], me: Way) {
     const flat = (r: readonly Knot[], m: string) => { if (r.length < 3) return; kit.material = m; kit.fan(r.map((k) => v3(k.x, k.y, k.z)), UP); };
-    const here = near.filter((w) => w.way.kind !== 'steps').map((w) => ({ w, off: ring.map((k) => within(w.box, k.x, k.z, 3) ? toWay(w, k.x, k.z) - w.road : 9) })).filter(({ off }) => off.some((v) => v < 0)).sort((a, b) => b.w.rank - a.w.rank || (a.w.way.id < b.w.way.id ? -1 : 1));
-    if (here.every(({ w }) => w.paving.way === me.paving.way)) return flat(ring, me.paving.way);
-    let rest: Knot[] = ring;
-    for (const { w } of here) {
+    // At a minor lane the kerbs turn out from the main street. Lay that
+    // whole mouth with the street, up to the outside of its footway.
+    // Otherwise an isolated tongue of lane paving cuts across the turn.
+    // Most pieces only meet their own paving. Do the more expensive
+    // ranking and clipping only when a different surface actually reaches it.
+    const reaches = (w: Passing) => w.way.kind !== 'steps' && (w.paved || w.rank > me.rank)
+      && ring.some(k => within(w.box, k.x, k.z, 3) && toWay(w, k.x, k.z) < w.road);
+    if (!near.some(w => w.paving.way !== me.paving.way && reaches(w))) return flat(ring, me.paving.way);
+    const here = near.filter(reaches).sort((a, b) => b.rank - a.rank || (a.way.id < b.way.id ? -1 : 1));
+    let rest = ring;
+    for (const w of here) {
       const told = rest.map((k) => ({ ...k, off: toWay(w, k.x, k.z) - w.road }));
       flat(cut(told, 'off', 0, -1), w.paving.way); rest = cut(told, 'off', 0, 1);
       if (rest.length < 3) return;
@@ -281,27 +521,36 @@ export class Junctions {
 }
 const grown = (b: Box, by: number): Box => [b[0] - by, b[1] - by, b[2] + by, b[3] + by];
 /** What of a convex ring has a value below (`keep` −1) or above (1) a mark; on the cut the value is the mark itself. */
-function cut<T extends Knot, K extends keyof T>(ring: readonly T[], of: K, mark: number, keep: 1 | -1): T[] {
-  const out: T[] = [];
+function cut(ring: readonly Knot[], of: 'road' | 'out' | 'off', mark: number, keep: 1 | -1): readonly Knot[] {
+  let count = 0;
+  for (let i = 0; i < ring.length; i++) if ((ring[i][of]! - mark) * keep >= 0) count++;
+  if (count === ring.length) return ring;
+  if (!count) return [];
+  const out: Knot[] = [];
   for (let i = 0; i < ring.length; i++) {
-    const p = ring[i], q = ring[(i + 1) % ring.length], a = ((p[of] as number) - mark) * keep, b = ((q[of] as number) - mark) * keep;
+    const p = ring[i], q = ring[(i + 1) % ring.length], a = (p[of]! - mark) * keep, b = (q[of]! - mark) * keep;
     if (a >= 0) out.push(p);
     if ((a > 0 && b < 0) || (a < 0 && b > 0)) {
-      // (from the same end whichever way round, so that neighbours cut at the same place)
-      const [e, f] = p.x < q.x || (p.x === q.x && p.z < q.z) ? [p, q] : [q, p], t = (mark - (e[of] as number)) / ((f[of] as number) - (e[of] as number)), it = { ...e };
-      for (const name of Object.keys(e) as K[]) (it as Record<K, number>)[name] = (e[name] as number) + ((f[name] as number) - (e[name] as number)) * t;
-      // (an edge both ends of which lie on another cut stays on it)
-      (it as Record<K, number>)[of] = mark; out.push(it);
+      // Always start at the same end, so neighbours agree down to the last bit.
+      const forward = p.x < q.x || (p.x === q.x && p.z < q.z);
+      const e = forward ? p : q, f = forward ? q : p, t = (mark - e[of]!) / (f[of]! - e[of]!);
+      const it: Knot = {
+        x: e.x + (f.x - e.x) * t, z: e.z + (f.z - e.z) * t, y: e.y + (f.y - e.y) * t,
+        road: of === 'road' ? mark : e.road + (f.road - e.road) * t,
+        out: of === 'out' ? mark : e.out + (f.out - e.out) * t,
+      };
+      if (of === 'off') it.off = mark;
+      out.push(it);
     }
   }
   return out;
 }
 
-const KNOWN = new WeakMap<readonly Street[], WeakMap<Ground, Map<string, Junctions>>>();
+const KNOWN = new WeakMap<Pavings, WeakMap<Ground, Map<string, Junctions>>>();
 /** The meetings of a town's ways; worked out once for all who draw one of them. */
-export function junctionsOf(streets: readonly Street[], ground: Ground, detail: Detail, year: number): Junctions {
-  let by = KNOWN.get(streets); if (!by) KNOWN.set(streets, by = new WeakMap());
+export function junctionsOf(streets: readonly Street[], ground: Ground, detail: Detail, year: number, plan = pavingsOf(streets, year)): Junctions {
+  let by = KNOWN.get(plan); if (!by) KNOWN.set(plan, by = new WeakMap());
   let all = by.get(ground); if (!all) by.set(ground, all = new Map());
-  const key = `${detail}/${year}`; let it = all.get(key); if (!it) all.set(key, it = new Junctions(streets, ground, detail, year));
+  const key = `${detail}/${year}`; let it = all.get(key); if (!it) all.set(key, it = new Junctions(streets, ground, detail, year, plan));
   return it;
 }

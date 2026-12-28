@@ -33,20 +33,79 @@ const estrelaBay: Builder = (kit, it, ground, detail) => {
   if (detail < 2) { kit.material = 'timber'; for (let i = 0; i < 4; i++) kit.quad(v3(e[i][0], eaves, e[i][1]), v3(e[i + 1][0], eaves, e[i + 1][1]), v3(up[i + 1][0], eaves, up[i + 1][1]), v3(up[i][0], eaves, up[i][1]), DOWN); }
 };
 
-/** A passage under a house across a street: two piers, one low arch, a room over it with windows to both sides, a tiled roof. look.way: the opening, m. */
-const archHouse: Builder = (kit, it, ground, detail) => {
-  const [w, d, h] = it.size, W = w / 2, half = Number(it.look?.way ?? w * 0.54) / 2, eaves = h - 1.7, foot = under(ground, [-W, -d, W, 0]), spring = 2.7, rise = Math.min(half, 2), top = spring + rise, floor = top + 0.7;
+/** At the foot of the Calçada. The two turret roofs belong to the reading of R
+ * on Hoefnagel alone. The lease describes a gate, the later inventories a house. */
+const archHouse: Builder = (kit, it, ground, detail, year) => {
+  const [w, d, h] = it.size, W = w / 2, half = Number(it.look?.way) / 2, top = Number(it.look?.high);
+  const low = it.id === 'portagem-door', turrets = !low && year === 1570;
+  const foot = under(ground, [-W, -d, W, 0]), spring = top - half, floor = low ? h - .24 : top + .68;
+  const eaves = low ? floor : h - 1.65, way = { u: 0, half, y0: foot, spring, rise: half };
   for (const s of [1, -1]) {
-    const f = facade(kit, 0, s > 0 ? 0 : -d, 0, s), way = { u: 0, half, y0: foot, spring, rise };
+    const f = facade(kit, 0, s > 0 ? 0 : -d, 0, s);
     kit.material = 'rough';
-    if (detail === 0) f.wall(-W, W, foot, floor, [way], 10, { depth: s > 0 ? d : 0.02, reveal: 'stoneDark' }); else { f.panel(-W, -half, foot, floor, 0); f.panel(half, W, foot, floor, 0); f.panel(-half, half, top - rise * 0.35, floor, 0); if (s > 0) for (const k of [-1, 1]) facade(kit, k * half, -d / 2, -k, 0).panel(-d / 2, d / 2, foot, top - rise * 0.35, 0); if (s > 0) { kit.material = 'stoneDark'; flat(kit, [-half, -d, half, 0], top - rise * 0.35, DOWN); } }
-    hood(f, way, 0.45, 0.1, detail, 'stone', true);
+    f.wall(-W, W, foot, floor, [way], [16, 8, 4][detail], { depth: s > 0 ? d : 0, reveal: 'stoneDark' });
+    if (detail < 2) { kit.material = 'stoneOld'; f.surround(way, .42, .11, detail === 0 ? 16 : 8, true); }
+    if (detail === 0) {
+      // Slightly recessed joints between the facing stones on both sides of the arch.
+      for (let i = 0; i < 17; i++) {
+        const a = i * Math.PI / 17 + .004, b = (i + 1) * Math.PI / 17 - .004;
+        const p = (t: number, r: number) => f.at(r * Math.cos(t), spring + r * Math.sin(t), .122);
+        kit.material = i % 4 === 1 ? 'stoneOld' : 'stone';
+        kit.quad(p(a, half), p(b, half), p(b, half + .42), p(a, half + .42), v3(0, 0, s));
+      }
+      for (const k of [-1, 1]) {
+        const x = k * (half + .21);
+        kit.material = 'stone';
+        for (let y = spring - .43; y > foot; y -= .43) f.block(x - .21, x + .21, y, y + .41, .105, .13);
+        f.block(x - .29, x + .29, spring - .15, spring + .04, 0, .23);
+      }
+    }
+    if (low) continue;
     kit.material = 'plaster';
-    pierced(f, -W, W, floor, eaves, [[-1, 1].map((k) => hole(k * W * 0.45, 0.95, floor + 0.75, floor + 2.05, 0))], detail, { back: 'glass', trim: 'stone', w: 0.16 });
-    string(f, -W, W, floor - 0.12, detail, { m: 'stone' });
+    if (turrets && s > 0) {
+      // A short covered gallery between the two shafts.
+      f.panel(-W, W, floor, eaves, 0);
+      kit.material = 'timber';
+      if (detail < 2) for (let i = -4; i <= 4; i++) f.block(i * .68 - .065, i * .68 + .065, floor, eaves, 0, .15);
+      if (detail < 2) for (const y of [floor, eaves - .2]) f.block(-W, W, y, y + .2, 0, .19);
+    } else {
+      const centres = [-W * .42, W * .42];
+      pierced(f, -W, W, floor, eaves, [centres.map(x => hole(x, 1, floor + .68, floor + 2.12, 0))], detail,
+        { back: turrets ? 'timber' : 'glass', trim: 'stone', w: .16 });
+      if (detail === 0) for (const x of centres) {
+        kit.material = 'stoneOld';
+        f.block(x - .7, x + .7, floor + .46, floor + .63, 0, .24);
+        kit.material = 'timber';
+        f.block(x - .035, x + .035, floor + .68, floor + 2.12, -.16, .01);
+        f.block(x - .5, x + .5, floor + 1.6, floor + 1.66, -.16, .01);
+      }
+    }
+    string(f, -W, W, floor - .14, detail, { m: 'stone' });
   }
-  kit.material = 'plaster'; for (const s of [-1, 1]) facade(kit, s * W, -d / 2, s, 0).panel(-d / 2, d / 2, foot, eaves, 0);
+  kit.material = low ? 'rough' : 'plaster';
+  for (const s of [-1, 1]) facade(kit, s * W, -d / 2, s, 0).panel(-d / 2, d / 2, foot, eaves, 0);
+  if (low) {
+    kit.material = 'stoneOld';
+    facade(kit, 0, 0, 0, 1).block(-W - .09, W + .09, h - .24, h, -d - .11, .11);
+    facade(kit, 0, -d, 0, -1).panel(-W - .09, W + .09, h - .24, h, .11);
+    return;
+  }
   tiled(kit, [-W, -d, W, 0], eaves, h, 'x', detail, { wall: 'plaster' });
+  if (turrets) for (const x of [-3.96, 3.96]) {
+    const z = .35, n = [16, 10, 6][detail], lip = h - .33;
+    kit.material = 'rough';
+    turned(kit, x, z, [[1.12, foot], [1.12, lip]], n);
+    if (detail < 2) {
+      kit.material = 'stoneOld';
+      turned(kit, x, z, [[1.13, lip - .35], [1.25, lip - .17], [1.25, lip]], n);
+      for (const y of [3.7, 7.6]) {
+        kit.material = 'stoneDark';
+        facade(kit, x, z + 1.12, 0, 1).block(-.085, .085, y, y + .61, -.08, .015);
+      }
+    }
+    kit.material = 'tile';
+    turned(kit, x, z, [[1.33, lip], [0, h + 1.42]], n);
+  }
 };
 
 /**

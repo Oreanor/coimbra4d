@@ -2,10 +2,10 @@ import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { inputStamp } from '../../docs/catalog/status/inputs.mjs';
+import { inputStamp } from '../../sites/catalog/status/inputs.mjs';
 
 export const dynamic = 'force-dynamic';
-const dir = join(process.cwd(), 'docs/catalog');
+const dir = join(process.cwd(), 'sites/catalog');
 const headers = { 'Cache-Control': 'no-store' };
 let published = '';
 let running: Promise<void> | undefined;

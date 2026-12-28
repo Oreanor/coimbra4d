@@ -7,7 +7,7 @@ import { balcony, facade, finial, footOf, front, ledge, pilaster, portal, rail, 
 /**
  * What meets the eye at the Portagem and along the avenue from the bridge: the bank, the low pink house of the tourist office, the long pale yellow one beside it and the orange one with
  * round windows on the corner after that. Their plans are today's outlines (OpenStreetMap). Floors, axes, doors, colours and heights to about half a metre by eye off the street in 2026,
- * the bank off a photograph of 1909-13 as well (docs/coimbra-timeline/images/portugal/c1909-1913-brandao-portagem-monument-and-bank-portugal-645.jpg). GUESSED: every side that is not seen from the street.
+ * the bank off a photograph of 1909-13 as well (sites/coimbra-timeline/images/portugal/c1909-1913-brandao-portagem-monument-and-bank-portugal-645.jpg). GUESSED: every side that is not seen from the street.
  * No names of firms, no advertising.
  */
 type P = readonly [number, number];

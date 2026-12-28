@@ -20,9 +20,9 @@ const street: Street = { id: 'roman-loureiro', from: 50, source: 'guess: test', 
 
 test('only the early town goes forward, including partial builds', () => {
   const order = bakeOrder(YEARS).map(y => y.year);
-  assert.deepEqual(order.slice(-5), [100, 650, 1000, 1185, 1500]);
-  assert.deepEqual(order.slice(0, -5), YEARS.slice(5).reverse().map(y => y.year));
-  assert.deepEqual(bakeOrder(YEARS.slice(2, 5)).map(y => y.year), [1000, 1185, 1500]);
+  assert.deepEqual(order.slice(-6), [100, 650, 1000, 1185, 1500, 1395]);
+  assert.deepEqual(order.slice(0, -6), YEARS.slice(6).reverse().map(y => y.year));
+  assert.deepEqual(bakeOrder(YEARS.slice(2, 6)).map(y => y.year), [1000, 1185, 1500, 1395]);
   assert.deepEqual(bakeOrder(YEARS.slice(1, 3)), YEARS.slice(1, 3));
 });
 
@@ -75,9 +75,9 @@ test('published inheritances have a real predecessor and a free plot, with match
   const first = new Map(a.houses.map(h => [h.seed, h]));
   const marked = q.houses.filter(h => h.plot650);
   const lots: P[][] = q.houses.map(h => footOf(h));
-  const table = readFileSync(new URL('../docs/catalog/facts/coimbra-100-650-1000-plots.tsv', import.meta.url), 'utf8');
+  const table = readFileSync(new URL('../sites/catalog/facts/coimbra-100-650-1000-plots.tsv', import.meta.url), 'utf8');
   const records = table.trim().split(/\r?\n/).slice(1).map(row => row.split('\t'));
-  const published = readFileSync(new URL('../docs/catalog/early-coimbra/plans.js', import.meta.url), 'utf8');
+  const published = readFileSync(new URL('../sites/catalog/early-coimbra/plans.js', import.meta.url), 'utf8');
   const sheet = JSON.parse(published.slice(published.indexOf('{'), published.lastIndexOf('}') + 1));
   assert.equal(records.length, marked.length);
   assert.deepEqual(sheet.marks.map((p: House) => p.seed), records.map(r => Number(r[1])));

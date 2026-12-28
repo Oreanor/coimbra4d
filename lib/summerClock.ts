@@ -14,3 +14,8 @@ export function roll(from: number, to: number, k: number) {
   return ((from + on * e) % 24 + 24) % 24;
 }
 export const clock = (hour: number) => `${Math.floor(hour)}:00`;
+/** The hour as the dial shows it while it goes over: 16:00 at rest, 16:30 halfway to the next. */
+export const clockAt = (hour: number) => {
+  const h = ((hour % 24) + 24) % 24, whole = Math.floor(h + 1e-9);
+  return `${whole}:${String(Math.min(59, Math.floor((h - whole) * 60 + 1e-6))).padStart(2, '0')}`;
+};

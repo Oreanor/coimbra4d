@@ -16,7 +16,7 @@ const file = (name: string) => new URL('../' + name, import.meta.url);
 const data = (id: string) => file('public/' + id + '/town.json.gz');
 const town = (id: string): Town => JSON.parse(gunzipSync(readFileSync(data(id))).toString());
 const built = ['qulumriya', 'kingdom'].every(id => existsSync(data(id)));
-const table = (name: string) => readFileSync(file('docs/catalog/facts/coimbra-1000-1185-' + name + '.tsv'), 'utf8')
+const table = (name: string) => readFileSync(file('sites/catalog/facts/coimbra-1000-1185-' + name + '.tsv'), 'utf8')
   .trimEnd().split(/\r?\n/).slice(1).map(s => s.split('\t'));
 
 test('a bend does not open a crack or duplicate land between two new frontages', () => {
@@ -89,14 +89,14 @@ test('every 1185 link retains exactly the stated ground and a clear street front
     group.push(h);
     groups.set(seed, group);
   }
-  const sheet = readFileSync(file('docs/catalog/early-coimbra/kingdom-plans.js'), 'utf8');
+  const sheet = readFileSync(file('sites/catalog/early-coimbra/kingdom-plans.js'), 'utf8');
   const { marks, plans } = JSON.parse(sheet.slice(sheet.indexOf('{'), sheet.lastIndexOf('}') + 1));
   assert.deepEqual(plans.map((p: Town) => p.houses.length), [before.houses.length, now.houses.length]);
   assert.equal(marks.length, groups.size);
-  const forward = readFileSync(file('docs/catalog/early-coimbra/to-1185.js'), 'utf8');
+  const forward = readFileSync(file('sites/catalog/early-coimbra/to-1185.js'), 'utf8');
   const keys: number[] = JSON.parse(forward.slice(forward.indexOf('['), forward.lastIndexOf(']') + 1));
   assert.deepEqual(keys, marks.filter((m: { from650: boolean }) => m.from650).map((m: House) => m.seed));
-  const earlier = readFileSync(file('docs/catalog/facts/coimbra-100-650-1000-plots.tsv'), 'utf8')
+  const earlier = readFileSync(file('sites/catalog/facts/coimbra-100-650-1000-plots.tsv'), 'utf8')
     .trimEnd().split(/\r?\n/).slice(1).map(row => Number(row.split('\t')[1]));
   assert.deepEqual(new Set(keys), new Set(earlier.filter(seed => groups.has(seed))));
   assert.deepEqual(new Set(marks.map((p: {how: string}) => p.how)), new Set(['whole', 'yard', 'both', 'half']));

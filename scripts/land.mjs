@@ -29,6 +29,7 @@ import { SPECIES } from '../lib/species.ts';
 import { groundsOf, roadway, sown } from '../lib/town/greens.ts';
 import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
 import { oldLand } from './oldLand.mjs';
+import { bentoGround } from './town/bentoGround.mjs';
 import { forumLand } from '../lib/town/monuments/roman.ts';
 import { courtFall, courtPlantLevel } from '../lib/town/monuments/modernUniversity.ts';
 import { NOVA_STEPS } from '../lib/town/monuments/modernChurches.ts';
@@ -37,6 +38,7 @@ import { layStreets } from './streetLand.mjs';
 import { courseOf } from '../lib/town/paving.ts';
 import { surveyedGrade } from '../lib/town/streetGrade.ts';
 import { pressUnder } from './underDecks.mjs';
+import { cruzSubsoil } from '../lib/town/monuments/cruzLevels.ts';
 import { showLand } from '../lib/town/monuments/romanShows.ts';
 import { pavedOf } from '../lib/town/yards.ts';
 
@@ -129,7 +131,7 @@ const awayAt = (() => {
   const of = (x, y) => Math.min(Math.hypot(x, y), ROUND + offReach(x, y));
   return (x, y) => { const i = Math.floor((x + GREENS) / cell), j = Math.floor((y + GREENS) / cell); if (i < 0 || j < 0 || i >= n || j >= n) return of(x, y); return all[j * n + i] ||= Math.max(1, Math.round(of((i + 0.5) * cell - GREENS, (j + 0.5) * cell - GREENS))); };
 })();
-/** Between the town and Portela the army's map of 1951, 1:25 000, has no wood, only fields, orchards and olives (docs/coimbra-timeline/images/portugal): how long before that it was so is A GUESS. */
+/** Between the town and Portela the army's map of 1951, 1:25 000, has no wood, only fields, orchards and olives (sites/coimbra-timeline/images/portugal): how long before that it was so is A GUESS. */
 const BARE = year < 1955 ? 0.2 * smooth(1750, 1934, year) : 0;
 function woodAt(x, y, h, slope, plain) {
   const away = Math.hypot(x, y);
@@ -501,6 +503,25 @@ if (year >= 1774) {
   const [x0, y0, x1, y1] = GARDEN_BOX, by = piecesBy(cityIn(city, year).streets.filter((way) => way.kind !== 'square'), (way) => way.width / 2);
   const { up, moved } = pressUnder(dem, { dw, px: PX, at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX], box: [x0 - 16, y0 - 16, x1 + 16, y1 + 16], floor: floorAt, street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
   console.log(`land under the garden: at most ${up.toFixed(2)} m through a terrace, a street beside it moved by ${moved.toFixed(2)} m at most`);
+}
+if (year >= 1507) {
+  const u = (forum[0] - X0) * PX, v = (forum[1] - Y0) * PX;
+  for (let j = Math.floor(v - 293 / fall); j <= v - 155 / fall; j++) {
+    for (let i = Math.floor(u - 318 / fall); i <= u - 124 / fall; i++) {
+      const k = j * dw + i;
+      dem[k] = cruzSubsoil((i + 0.5 - u) * fall, (j + 0.5 - v) * fall, year, dem[k]);
+    }
+  }
+}
+// Keep the lane below the last arch of the aqueduct clear of terrace fill.
+if (year >= 1570 && year < 1945) {
+  const u = (forum[0] - X0) * PX, v = (forum[1] - Y0) * PX;
+  for (let j = Math.floor(v + 146 / fall); j <= v + 180 / fall; j++) {
+    for (let i = Math.floor(u + 271 / fall); i <= u + 303 / fall; i++) {
+      const k = j * dw + i;
+      dem[k] = bentoGround((i + .5 - u) * fall, (j + .5 - v) * fall, year, dem[k]);
+    }
+  }
 }
 // These measured surfaces, like the garden terraces, cut through the coarse
 // terrain mesh. Keep surrounding streets fixed as far as the grid permits.

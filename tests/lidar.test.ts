@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
-import { buildHouse } from '../lib/town/houses.ts';
+import { buildHouse, openings } from '../lib/town/houses.ts';
+import { roofHeight } from '../lib/town/roofPlanes.ts';
+import { inside } from '../scripts/town/outlines.mjs';
 import { Solids } from '../lib/town/solids.ts';
 import type { House, Town } from '../lib/town/city.ts';
 import { photographed } from '../lib/town/crowns.ts';
@@ -84,6 +86,52 @@ test('heights of individual trees are tied to the photo and to today only', () =
   assert.equal(evidence(1,1,0,-1), 0);
   assert.equal(evidence(1,-1,0,1), 0);
   assert.equal(evidence(1,1,0,0), 1);
+});
+
+test('Corpo de Deus and Visconde da Luz keep street openings under the surveyed roofs', () => {
+  const [corner, luz, narrow] = [438787965, 1593775664, 613635885].map(seed =>
+    town.houses.find(h => h.seed === seed)!);
+  for (const [h, counts] of [[corner, [0,4,4,4]], [luz, [2,1,3,3,3]], [narrow, [3,2,2,2]]] as const) {
+    assert.equal(h.lidar, undefined);
+    assert.equal(h.floors, counts.length);
+    const front = openings(new MeshKit(), h, 2026)[0];
+    assert.deepEqual(front.floors.map(row => row.length), counts);
+  }
+  assert.equal(corner.front?.profile?.measured?.roof.slopes.length, 3);
+  assert.equal(corner.front?.yardGate?.corner, 1);
+  assert.ok(!openings(new MeshKit(), corner, 2026)[1].floors[0].some(o => o.pane === 'shop'));
+  const doors = openings(new MeshKit(), narrow, 2026)[0].floors[0];
+  assert.deepEqual(doors.map(o => !!o.fanlight), [true, false, false]);
+  const glass = openings(new MeshKit(), luz, 2026)[0].floors[1][0];
+  assert.equal(glass.curtain?.panes, 3);
+  assert.ok(glass.y1 - glass.y0 < 2.65);
+  assert.equal(corner.front?.profile?.measured?.roof.panels?.[0].count, 6);
+  assert.equal(narrow.front?.profile?.measured?.roof.slopes.length, 2);
+  const parts = luz.front!.profile!.parts!;
+  assert.equal(parts[1].panels?.[0].kind, 'skylight');
+  assert.deepEqual(parts.map(p => [p.eaves, p.ridge]), [
+    [38.95,40.09], [41.63,43.4], [35.23,35.76], [32.51,33.36], [40.09,40.85]
+  ]);
+  // DGT returns on opposite sides of the rear edge are only 6 cm apart in plan.
+  // Check both surfaces, including two lower returns from the denser survey level.
+  for (const [x,z,y] of [
+    [-302.022,-97.875,33.32], [-301.972,-97.915,41.77],
+    [-302.151,-97.644,33.26], [-301.970,-97.384,33.23],
+    [-301.941,-97.474,41.75], [-302.838,-100.027,40.13]
+  ]) {
+    const wings = parts.filter(p => inside(p.ring,x,z));
+    assert.equal(wings.length,1);
+    const { planes, ring } = wings[0];
+    assert.ok(Math.abs(roofHeight(planes!,ring[0],[x,z])-y) < .1);
+  }
+  // Each annex closes the original footprint, with no courtyard overlap.
+  const area = (ring: readonly (readonly [number, number])[]) =>
+    ring.reduce((sum,[x,z],i) => {
+      const [u,v] = ring[(i+1)%ring.length];
+      return sum + (u*z-x*v)/2;
+    },0);
+  assert.ok(parts.every(p => area(p.ring)>0 && p.ring.length === p.edges.length));
+  assert.ok(Math.abs(parts.reduce((sum,p) => sum+area(p.ring),0)-area(luz.outline!)) < .001);
 });
 
 test('the baked survey preserves documented floor counts and bespoke houses', () => {

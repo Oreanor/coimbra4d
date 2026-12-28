@@ -1,0 +1,60 @@
+body[data-section] { --ink:#173834; --green:#164b42; --paper:#f7f5ef; --teal:#164b42; --dark:#143d36; color:var(--ink); background:var(--paper) }
+body:is([data-section=study],[data-section=cards],[data-section=cmc]) { padding-top:0 }
+.site-head { background:linear-gradient(112deg,#123732,#194b42); color:#fffaf0; grid-column:1/-1; position:relative; z-index:4 }
+.site-head .topbar { display:flex; flex-wrap:wrap; align-items:center; width:min(1240px,92%); margin:auto; padding:0; gap:26px; min-height:70px; font:15px/1.35 system-ui,sans-serif; color:inherit; border-bottom:1px solid #e6d3a636; background:none; position:static }
+.site-head .topbar a { text-decoration:none; color:inherit; padding:0; background:none; border:none; font:inherit }
+.site-head .topbar a:hover,.site-head .topbar button:hover { color:#e8cf9d }
+.site-head .topbar .home { display:flex; gap:10px; align-items:center; font:25px/1 Georgia,serif; margin-right:auto }
+.site-head .home svg { width:39px; height:39px; color:#dcbc81 }
+.site-head .languages { display:flex; padding:2px; border:1px solid #e6d3a64a; border-radius:7px }
+.site-head .languages button { color:inherit; font:600 12px system-ui; cursor:pointer; padding:0; min-height:31px; min-width:0; width:35px; margin:0; border:0; background:none; border-radius:4px }
+.site-head .languages button[aria-pressed=true] { background:#e8cf9d; color:#173834 }
+.site-head :focus-visible { outline:2px solid #e8cf9d; outline-offset:3px }
+[data-section=reader] header,[data-section=photos] header { background:#143d36 }
+[data-section=reader] header { padding-block:9px; gap:5px }
+[data-section=reader] header h1 span { white-space:nowrap }
+[data-section=reader] .result { overflow-wrap:anywhere }
+[data-section=reader] .result > span:first-child { max-width:110px }
+[data-section=images] fieldset, [data-section=images] aside, [data-section=images] .years input { min-width:0 }
+[data-section=images] .top, [data-section=images] .yr { flex-wrap:wrap; gap:6px }
+[data-section=images] .top select { max-width:100% }
+[data-section=images] .grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr)) }
+[data-section=images] label.row input + span { margin-left:0 }
+[data-section=reader] .book,[data-section=reader] aside { min-width:0 }
+[data-section=study] .site-head,[data-section=cmc] .site-head { margin:0 -4vw }
+[data-section=cards] .site-head,[data-section=forum] .site-head { margin:0 -3vw }
+[data-section=study] header { margin:0 -4vw 24px; padding:15px 4vw 20px; color:#fffaf0; background:#143d36 }
+[data-section=study] header p { color:#d9ebe7; margin-bottom:0 }
+[data-section=study] header a { color:#e8cf9d }
+[data-section=study] section,[data-section=study] aside,[data-section=study] .pick { min-width:0 }
+[data-section=study] .pick { flex-wrap:nowrap }
+[data-section=study] select { min-width:0; max-width:100% }
+[data-section=study] .drawing,[data-section=photos] article { border-radius:10px }
+[data-section=forum] header { height:auto; padding:14px 0; flex-wrap:wrap }
+[data-section=forum] main { min-height:max(600px,100svh - 185px) }
+[data-section=images] { grid-template-columns:292px minmax(0,1fr); grid-template-rows:auto 1fr }
+[data-section=cards] header,[data-section=cmc] .site-head { margin-bottom:18px }
+[data-section=cards] header { flex-wrap:wrap }
+[data-section=status] .bar { flex-wrap:wrap }
+[data-section=status] .bar nav { flex-wrap:wrap }
+[data-section=status] .bar .brand { display:none }
+[data-section=status] .bar { justify-content:center; min-height:44px }
+[data-section=status] header { background:#143d36 }
+[data-section=status] header nav a { color:#fffaf0 }
+[data-section=status] header nav a:is(:hover,.active,[aria-current]) { color:#e8cf9d; border-color:#e8cf9d; background:transparent }
+@media(max-width:800px) {
+  .site-head .topbar { gap:14px; font-size:14px }
+  [data-section=images] { grid-template-columns:1fr }
+}
+@media(max-width:700px) {
+  .site-head .topbar { display:grid; grid-template-columns:repeat(3,auto); gap:13px 5px; padding:12px 0 16px; justify-content:space-between }
+  .site-head .topbar .home { grid-column:1/3; font-size:21px }
+  .site-head .topbar .languages { grid-column:3; grid-row:1; justify-self:end }
+  .site-head .topbar .languages button { width:32px }
+  .site-head .topbar a:last-of-type { justify-self:end }
+  [data-section=forum] .site-head { margin:0 -4vw }
+  [data-section=status] header { position:static }
+  [data-section=status] .bar nav { padding:8px 0; gap:5px 15px; justify-content:center }
+  [data-section=photos] #filters > *, [data-section=photos] select { min-width:0; max-width:100% }
+}
+@media print { .site-head { display:none } }

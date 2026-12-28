@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { FORUM } from '../lib/coimbra.ts';
 import { CRUISE, EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
 import { Solids } from '../lib/town/solids.ts';
+import { toLngLat } from '../lib/town/coordinates.ts';
 import type { Town } from '../lib/town/city.ts';
 import { Vector3 } from 'three';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
@@ -44,7 +45,8 @@ test('the eye can descend into the open keep and onto both stairs beside the wal
     const m = town.monuments.find(m => m.id === id)!;
     const p = new Vector3((fraction - 0.5) * m.size[0], 0, -m.size[1] / 2).applyMatrix4(frameOf(m.at, m.turn, m.floor));
     const eye = new FreeEye();
-    eye.at = moved(FORUM, p.x, -p.z);
+    // Locate the narrow treads in the same projected metres as Solids.
+    eye.at = toLngLat(p.x, p.z);
     eye.altitude = 140;
     for (let i = 0; i < 160; i++) {
       const before = eye.altitude;
@@ -70,7 +72,7 @@ test('descent in the castle yard stops on the paving, not on the adjacent curtai
   assert.equal(solids.raisedFloor(240, 125, 107), 107);
   for (const [x, z] of [[240, 125], [245, 125], [233.77, 125.33]]) {
     const eye = new FreeEye();
-    eye.at = moved(FORUM, x, -z);
+    eye.at = toLngLat(x, z);
     eye.altitude = 140;
     const map = {
       floorAt: () => solids.raisedFloor(x, z, ground()), setNear() {}, jumpTo() {},
@@ -86,7 +88,7 @@ test('descent in the castle yard stops on the paving, not on the adjacent curtai
     assert.ok(Math.abs(eye.altitude - (106.12 + EYE)) < 0.001);
     assert.equal(map.blocked(eye.at, eye.altitude), false);
   }
-  assert.equal(solids.blocked(moved(FORUM, 233.15, -125.01), 107.82, ground), true);
+  assert.equal(solids.blocked(toLngLat(233.15, 125.01), 107.82, ground), true);
 });
 
 test('a Shift frame cannot skip the 60 cm castle forewall, but can fly over it', () => {

@@ -1,6 +1,6 @@
 // How each old plan lies on the ground: pairs of a point on the picture (pixels, y down) and the same corner today, in metres from the
 // forum (x east, z SOUTH). A similarity (one scale, one turn) laid through them; `off` says how far the pairs miss it, m.
-// The pairs are those of docs/coimbra-timeline/fit (baed3.py, alarcao.py) and of magne2.py, measured there against points left out.
+// The pairs are those of sites/coimbra-timeline/fit (baed3.py, alarcao.py) and of magne2.py, measured there against points left out.
 const P = (list) => list.map(([a, b, x, z]) => ({ from: [a, b], to: [x, z] }));
 export const SHEETS = {
   // J. C. Magne, "Mapa da Alta de Coimbra", after 1777 (Museu Nacional Machado de Castro): the corners of 8 buildings, 3–4 m off

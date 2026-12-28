@@ -64,7 +64,7 @@
     "After 1915 the ground has its own card: palacete-angelo-da-fonseca. Before 1707: casas-de-d-garcia-de-almeida."
   ],
   "sources": [
-    {"id":"anjinho-plates","author":"Isabel Anjinho","title":"Memórias do sítio da Estrela, um encontro de caminhos, vol. 2 (Universidade de Coimbra)","year":2008,"url":"https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085","read":"pages","page":"figs. 3.37–41, 3.54, 3.66–70, 3.85–91","file":"library/research-26/uc/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-uc-31085-2.pdf"},
+    {"id":"anjinho-plates","author":"Isabel Anjinho","title":"Memórias do sítio da Estrela, um encontro de caminhos, vol. 2 (Universidade de Coimbra)","year":2008,"url":"https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085","read":"pages","page":"figs. 3.37–41, 3.54, 3.66–70, 3.85–91","file":"library/books/uc/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-uc-31085-2.pdf"},
     {"id": "toponimia", "author": "José Pinto Loureiro", "title": "Toponímia de Coimbra, volumes I and II", "year": 1964, "page": "I, pp. 140, 268-270", "read": "pages", "file": "newdocs/loureiro.md"},
     {"id":"anjinho","author":"Isabel Anjinho","title":"Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (master thesis, Universidade de Coimbra)","year":2008,"page":"pp. 8-9, 26-78, 103","url":"https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085","read":"pages","file":"library/anjinho-2008/carvalhos-2008-memorias-do-sitio-da-estrela-um-encontro-de-caminhos-anjinho-2008.pdf"},
     {"id":"sipa","author":"SIPA","title":"Sistema de Informação para o Património Arquitetónico, ficha 991","page":"whole sheet","url":"https://web.archive.org/web/20230804003700id_/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=991","read":"whole","file":"library/sipa-coimbra/991/original.html"},
@@ -72,6 +72,6 @@
     {"id":"figueiredo","author":"António Coelho Borges de Figueiredo","title":"Coimbra antiga e moderna","year":1886,"page":"pp. 225-226","url":"https://archive.org/details/coimbraantigaemo00figu","read":"pages","file":"library/figueiredo-1886/original.txt"},
     {"id":"parish","author":"Freguesia de Coimbra","title":"Contactos da freguesia","year":2026,"url":"https://www.ufcoimbra.pt/informacoes/contactos-freguesia","read":"whole","file":"library/web/ufcoimbra-pt-informacoes-contactos-freguesia-93a50e/original.html"},
     {"id":"magne","author":"José Carlos Magne","title":"Plan and profiles of the streets from the Portagem to the Estrela (Museu Nacional Machado de Castro)","year":1780,"page":"two sheets","url":"https://arquivo.pt/noFrame/replay/20260614171558/https://acercadecoimbra.blogs.sapo.pt/coimbra-largo-da-portagem-e-cais-do-141658","read":"whole","file":"images/coimbra/c1775-1800-magne-portagem-to-estrela-coimbra-260.jpg"},
-    {"id":"pics","title":"Pictures and plans kept in docs/coimbra-timeline/images (coimbra, alta, gaps1, portugal)","page":"the pictures named in this card","read":"whole","file":"images/coimbra/catalogue.json"}
+    {"id":"pics","title":"Pictures and plans kept in sites/coimbra-timeline/images (coimbra, alta, gaps1, portugal)","page":"the pictures named in this card","read":"whole","file":"images/coimbra/catalogue.json"}
   ]
 }

@@ -1,35 +1,65 @@
 import type { Relief } from './relief.ts';
+import type { Plot } from './plots.ts';
+import { RoadPlan } from './roadPlan.ts';
 import type { Built } from './squares.ts';
 import type { Yards } from './yards.ts';
 
-// The workers that build the town's squares (town.worker.ts), as Town.ts sees them: each builds one square at a time and is given the next as soon
-// as it has done, so that nothing that is no longer wanted waits in a line.
+// Each worker builds one square at a time. While the page is starting up it
+// can also hold one more job, so a busy main thread needn't stall the worker.
 
-export type ToWorker = { town: Uint8Array } | { yards: 'wanted' } | { land: Relief } | { build: string } | { far: 'done' };
-export type FromWorker = { key: string; built: Built; troubles: string[] } | { yards: Yards } | { failed: string };
-export type Hand = { readonly n: number; busy: boolean };
+export type ToWorker = { town: Uint8Array } | { yards: 'wanted' } | { land: Relief } | { far: 'done' }
+  | { peer: number; port: MessagePort }
+  | { send: string; to: number; lines: number[]; job: number }
+  | { build: string; roads?: { job: number; lines: number[]; order: number[]; wait: number } };
+export type FromWorker = { key: string; built: Built; troubles: string[] } | { waiting: string } | { yards: Yards } | { failed: string };
+export type Hand = { readonly n: number; busy: boolean; pending: number };
 
 /** How many: the page, the card's own process and whatever else the machine is at keep two cores and more to themselves. */
-const COUNT = () => (navigator.hardwareConcurrency || 4) >= 6 ? 2 : 1;
+function count() {
+  const cores = navigator.hardwareConcurrency || 4;
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return cores >= 12 && (memory ?? 0) >= 8 ? 3 : cores >= 6 ? 2 : 1;
+}
 
 export class Crew {
   readonly hands: Hand[] = [];
   /** a square has come */
   onBuilt: (key: string, built: Built, troubles: string[]) => void = () => {};
+  /** A worker can take another square while its peers return road fragments. */
+  onAvailable: () => void = () => {};
   /** they cannot do it: the page has to */
   onFail: (why: string) => void = () => {};
   /** … and why, if that was before anybody asked */
   failed: string | null = null;
   private workers: Worker[] = [];
+  private roads?: RoadPlan;
+  private job = 0;
   private charted: { done: (yards: Yards) => void; fail: (why: string) => void } | null = null;
 
   /** `file`: the snapshot's town.json.gz: each unpacks it for itself, which takes the page nothing. */
-  constructor(file: Uint8Array) {
+  constructor(file: Uint8Array, hands = count()) {
     try {
-      for (let n = 0; n < COUNT(); n++) {
-        const worker = new Worker(new URL('./town.worker.ts', import.meta.url), { type: 'module' }), hand: Hand = { n, busy: false };
+      for (let n = 0; n < hands; n++) {
+        const worker = new Worker(new URL('./town.worker.ts', import.meta.url), { type: 'module' }), hand: Hand = { n, busy: false, pending: 0 };
         this.workers.push(worker); this.hands.push(hand);
-        worker.onmessage = ({ data }: MessageEvent<FromWorker>) => { if ('failed' in data) this.fail(data.failed); else if ('yards' in data) this.charted?.done(data.yards); else { hand.busy = false; this.onBuilt(data.key, data.built, data.troubles); } };
+        const waiting = new Set<string>();
+        // A pending packet holds only the local road pieces. Cap this
+        // backlog separately from the one active construction job.
+        const occupied = () => hand.pending > waiting.size || hand.pending >= 2 * hands;
+        worker.onmessage = ({ data }: MessageEvent<FromWorker>) => {
+          if ('failed' in data) this.fail(data.failed);
+          else if ('yards' in data) this.charted?.done(data.yards);
+          else if ('waiting' in data) {
+            waiting.add(data.waiting);
+            hand.busy = occupied();
+            if (!hand.busy) this.onAvailable();
+          } else {
+            waiting.delete(data.key);
+            hand.pending--;
+            hand.busy = occupied();
+            this.onBuilt(data.key, data.built, data.troubles);
+          }
+        };
         worker.onerror = (event) => { event.preventDefault(); this.fail(event.message || 'the worker did not start'); };
         worker.onmessageerror = () => this.fail('an unreadable message');
         this.tell(n, { town: file });
@@ -41,10 +71,37 @@ export class Crew {
 
   /** The ground between the houses: asked for once, before the land is there. */
   yards() { return new Promise<Yards>((done, fail) => { if (this.failed != null) { fail(this.failed); return; } this.charted = { done, fail }; this.tell(0, { yards: 'wanted' }); }); }
-  land(relief: Relief) { this.workers.forEach((_, n) => this.tell(n, { land: relief })); }
-  build(hand: Hand, key: string) { hand.busy = true; this.tell(hand.n, { build: key }); }
-  farDone() { this.workers.forEach((_, n) => this.tell(n, { far: 'done' })); }
+  land(relief: Relief, plots?: ReadonlyMap<string, Plot>) {
+    try {
+      if (plots && this.workers.length > 1 && typeof MessageChannel !== 'undefined') {
+        this.roads = new RoadPlan(plots, this.workers.length);
+        for (let i = 0; i < this.workers.length; i++) for (let j = 0; j < i; j++) {
+          const { port1, port2 } = new MessageChannel();
+          this.workers[i].postMessage({ peer: j, port: port1 } satisfies ToWorker, [port1]);
+          this.workers[j].postMessage({ peer: i, port: port2 } satisfies ToWorker, [port2]);
+        }
+      }
+      this.workers.forEach((_, n) => this.tell(n, { land: relief }));
+    } catch (error) { this.fail(String(error)); }
+  }
+  build(hand: Hand, key: string) {
+    hand.pending++; hand.busy = true;
+    const split = this.roads?.split(key, hand.n);
+    if (!split) return this.tell(hand.n, { build: key });
+    const { groups, order } = split, job = ++this.job;
+    let wait = 0;
+    for (let i = 0; i < groups.length; i++) {
+      if (i === hand.n || !groups[i].length) continue;
+      this.tell(i, { send: key, to: hand.n, lines: groups[i], job });
+      wait++;
+    }
+    this.tell(hand.n, { build: key, roads: { job, lines: groups[hand.n], order, wait } });
+  }
+  farDone() {
+    this.roads?.farDone();
+    this.workers.forEach((_, n) => this.tell(n, { far: 'done' }));
+  }
 
   /** Nothing is heard of them after this. */
-  end() { for (const worker of this.workers) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); } this.workers = []; this.hands.length = 0; }
+  end() { for (const worker of this.workers) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); } this.workers = []; this.hands.length = 0; this.roads = undefined; }
 }

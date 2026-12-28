@@ -26,3 +26,23 @@ test('known materials, whole numbers, feet in the ground, within the size asked,
     assert.ok(points.length / 9 <= [6000, 3000, 300][detail], `${at}: ${points.length / 9} triangles`);
   }
 });
+
+test('Calçada keeps the passage open in every view, with the two pointed roofs confined to 1570', () => {
+  for (const year of [1500, 1570, 1660, 1777]) for (const detail of [0, 1, 2] as const) {
+    const m = all.find(o => o.kind === 'archHouse' && o.from <= year && (o.to ?? Infinity) > year)!;
+    const kit = new MeshKit();
+    COURACA[m.kind](kit, m, slope, detail, year);
+    let peaks = 0, crown = 0;
+    for (const [material, geometry] of kit.finish()) {
+      const p = geometry.getAttribute('position');
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+        if (material === 'tile' && y > m.size[2] + 1) peaks |= x > 0 ? 1 : 2;
+        if (Math.abs(x) < 1.8) assert.ok(y > 3.8, year + ' opening ' + detail);
+        if (Math.abs(x) < .05 && Math.abs(y - Number(m.look?.high)) < .02) crown |= z < -1 ? 1 : 2;
+      }
+    }
+    assert.equal(peaks, year === 1570 ? 3 : 0);
+    assert.equal(crown, 3, year + ' crown ' + detail);
+  }
+});

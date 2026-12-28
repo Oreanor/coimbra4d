@@ -1,0 +1,2574 @@
+[
+ {
+  "part": "whole",
+  "name_on_plan": "PLANTA do Castelo e Cazas a elle contiguas em a Univercidade de Coimbra",
+  "note": "Guilherme Elsden's survey of November 1772, read on three copies: University library Ms. 3377-41 (outlines), Museu Machado de Castro, Livro de Provisoes f. 54 (fine parts), Rio de Janeiro no. VI (check). Metres from the forum -8.4257, 40.2091; x east, z south. The corners of the three copies agree within 0.15 m on average, 0.5 at worst. Laid on today's front of Sao Jeronimo's church (35.4 m); this makes the plan 2 per cent larger than its own bar of 100 palms does, and gives the keep 16.1 m a side (16.19 published). error_m is the error of a part against its neighbours; all parts together may be off by 2 m on the ground. Checks that did not go into the laying: the old keep inside the unfinished observatory by three later sources (1884 plan, plan of 1934 by Vilas Boas, air photograph of about 1935), each 3 to 6 m off, falls on average 1.1 m from here; the wall's corner at the aqueduct on the plan of 1934, 1.8 m; the plan's needle points 0.7 degrees from true north",
+  "thick": null,
+  "error_m": 2.0,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "keep",
+  "name_on_plan": "Castello Novo",
+  "ring": [
+   [
+    224.6,
+    136.2
+   ],
+   [
+    210.5,
+    128.5
+   ],
+   [
+    217.9,
+    114.3
+   ],
+   [
+    232.3,
+    121.9
+   ]
+  ],
+  "thick": "about 5.1 round a room 6.0 square",
+  "note": "solid pink; 16.1 m a side here, 73.1 to 73.9 palms on the sheets of 1772 and 1773 (16.1 to 16.25); no door, stair or window on the plan; stands touching the cross wall and the south wall of the yard",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "keep",
+  "name_on_plan": "(line round the Castello Novo)",
+  "ring": [
+   [
+    224.7,
+    136.7
+   ],
+   [
+    209.9,
+    128.6
+   ],
+   [
+    217.8,
+    113.5
+   ],
+   [
+    232.6,
+    121.6
+   ]
+  ],
+  "thick": 0.4,
+  "note": "plinth: 0.35 to 0.5 out of the wall by the plan, 0.4 by the section, 0.85 high; not drawn where the cross wall stands",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "cistern",
+  "name_on_plan": "Sisterna",
+  "ring": [
+   [
+    222.5,
+    129.2
+   ],
+   [
+    217.2,
+    126.4
+   ],
+   [
+    219.9,
+    121.2
+   ],
+   [
+    225.3,
+    124.0
+   ]
+  ],
+  "thick": null,
+  "note": "6.0 m square, coloured as water; the section no. VII shows that this is the size of the open room above (5.8), the vaulted cistern under it is 5.0 wide, its floor 2.7 and its crown 10.7 above the foot of the keep",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "five-sided tower",
+  "name_on_plan": "Castello Velho",
+  "ring": [
+   [
+    255.3,
+    149.4
+   ],
+   [
+    248.0,
+    141.1
+   ],
+   [
+    259.2,
+    130.0
+   ],
+   [
+    267.4,
+    137.6
+   ],
+   [
+    265.0,
+    147.3
+   ]
+  ],
+  "thick": "solid on the plan",
+  "note": "sides from the corner nearest the college round by the yard: 11.1, 15.7 (flat side, to the yard), 11.2, 9.95, 9.9; angles 120, 93, 93, 119, 116 degrees; about 225 square metres. The sheet of 1773 gives the same shape 2 to 4 per cent smaller (10.6, 15.05, 10.95, 9.6, 9.6). No room, door or stair in it is drawn",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "five-sided tower",
+  "name_on_plan": "(line round the Castello Velho)",
+  "line": [
+   [
+    250.8,
+    145.0
+   ],
+   [
+    255.1,
+    149.9
+   ],
+   [
+    265.5,
+    147.6
+   ],
+   [
+    268.0,
+    137.5
+   ],
+   [
+    262.6,
+    132.5
+   ]
+  ],
+  "thick": 0.45,
+  "note": "plinth on the four outer sides, not towards the yard",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "Picadeiro",
+  "ring": [
+   [
+    247.5,
+    143.8
+   ],
+   [
+    231.2,
+    128.5
+   ],
+   [
+    238.8,
+    116.0
+   ],
+   [
+    242.4,
+    118.2
+   ],
+   [
+    242.7,
+    119.1
+   ],
+   [
+    247.2,
+    119.7
+   ],
+   [
+    248.4,
+    119.9
+   ],
+   [
+    252.3,
+    124.2
+   ],
+   [
+    255.0,
+    129.6
+   ],
+   [
+    258.4,
+    130.6
+   ],
+   [
+    248.0,
+    141.1
+   ],
+   [
+    249.0,
+    142.2
+   ]
+  ],
+  "thick": null,
+  "note": "the riding ground: open, no building in it; about 22 by 15 m",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(south wall of the Picadeiro)",
+  "ring": [
+   [
+    247.9,
+    146.4
+   ],
+   [
+    241.3,
+    140.4
+   ],
+   [
+    232.6,
+    132.4
+   ],
+   [
+    229.0,
+    128.9
+   ],
+   [
+    231.2,
+    128.5
+   ],
+   [
+    233.5,
+    130.7
+   ],
+   [
+    247.5,
+    143.8
+   ],
+   [
+    249.0,
+    142.2
+   ],
+   [
+    251.1,
+    144.6
+   ],
+   [
+    248.7,
+    146.8
+   ]
+  ],
+  "thick": 1.7,
+  "note": "from the middle of the keep to the five-sided tower, with a thin inner line (parapet) on its south side; its end meets the keep where the section shows the door, 11.9 m up",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(wall between the two courts)",
+  "ring": [
+   [
+    231.2,
+    128.5
+   ],
+   [
+    229.0,
+    128.9
+   ],
+   [
+    232.7,
+    121.6
+   ],
+   [
+    235.8,
+    116.0
+   ],
+   [
+    238.8,
+    116.0
+   ]
+  ],
+  "thick": "1.8 at the south, 2.7 at the north",
+  "note": "cross wall touching the keep and going 6.5 m past it to the inner gate; a parapet line 0.45 in on its west side. By the section no. VII the wall that joins the keep has its walk 11.9 and its merlon tops 13.9 above the foot of the keep; merlons 0.7 wide, gaps 0.55",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(half-round turret)",
+  "ring": [
+   [
+    235.8,
+    116.0
+   ],
+   [
+    234.9,
+    115.5
+   ],
+   [
+    234.4,
+    114.7
+   ],
+   [
+    234.3,
+    113.7
+   ],
+   [
+    235.0,
+    113.1
+   ],
+   [
+    235.9,
+    113.2
+   ],
+   [
+    236.6,
+    113.6
+   ],
+   [
+    236.5,
+    114.8
+   ]
+  ],
+  "thick": "solid",
+  "note": "half-round turret at the north end of the cross wall, 2.5 across, looking west into the outer court, right beside the inner gate",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(north wall of the Picadeiro)",
+  "ring": [
+   [
+    258.4,
+    130.6
+   ],
+   [
+    257.0,
+    129.2
+   ],
+   [
+    256.6,
+    129.3
+   ],
+   [
+    256.6,
+    128.8
+   ],
+   [
+    256.1,
+    127.9
+   ],
+   [
+    253.3,
+    123.7
+   ],
+   [
+    252.3,
+    124.3
+   ],
+   [
+    249.2,
+    120.5
+   ],
+   [
+    248.3,
+    120.1
+   ],
+   [
+    248.3,
+    119.5
+   ],
+   [
+    249.0,
+    118.8
+   ],
+   [
+    245.0,
+    114.7
+   ],
+   [
+    246.7,
+    111.7
+   ],
+   [
+    247.9,
+    112.3
+   ],
+   [
+    247.7,
+    114.1
+   ],
+   [
+    248.7,
+    115.3
+   ],
+   [
+    249.3,
+    116.7
+   ],
+   [
+    249.9,
+    117.6
+   ],
+   [
+    251.4,
+    118.6
+   ],
+   [
+    252.5,
+    119.0
+   ],
+   [
+    252.9,
+    118.6
+   ],
+   [
+    254.3,
+    119.8
+   ],
+   [
+    255.2,
+    121.0
+   ],
+   [
+    256.9,
+    123.5
+   ],
+   [
+    258.6,
+    126.2
+   ],
+   [
+    259.4,
+    127.8
+   ],
+   [
+    260.0,
+    129.3
+   ],
+   [
+    262.9,
+    131.9
+   ],
+   [
+    262.2,
+    132.8
+   ],
+   [
+    259.1,
+    130.0
+   ]
+  ],
+  "thick": "2.3 to 4.3",
+  "note": "the thickest wall of all, 4.3 m in the middle, 2.3 to 3 at the ends; outer face bent and ragged where the hatched rock comes up to it; parapet line about 0.9 in from the outer face in its west half",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(stair)",
+  "line": [
+   [
+    252.8,
+    135.5
+   ],
+   [
+    256.7,
+    130.2
+   ],
+   [
+    256.1,
+    129.1
+   ],
+   [
+    253.0,
+    124.0
+   ]
+  ],
+  "thick": 1.5,
+  "note": "two flights with a landing between: along the flat side of the five-sided tower, then in a recess of the north wall, up to the walk of that wall; treads drawn 0.31 to 0.34 m apart, about 16 and 15 of them, so the walk may have been about 6 to 7 m over the yard (guess, if the treads were drawn true and rose 0.2 each)",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "yard",
+  "name_on_plan": "(small wall and steps before the inner gate)",
+  "ring": [
+   [
+    247.2,
+    119.7
+   ],
+   [
+    242.7,
+    119.1
+   ],
+   [
+    242.4,
+    118.2
+   ],
+   [
+    238.8,
+    116.0
+   ],
+   [
+    239.0,
+    115.7
+   ],
+   [
+    243.3,
+    118.2
+   ],
+   [
+    247.1,
+    119.0
+   ]
+  ],
+  "thick": 0.7,
+  "note": "a low screen that separates the yard from the way between the two gates; a flight of steps 1.0 wide and 4 m long runs along it to a landing beside the cross wall; gap of 1.2 to the north wall",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(inner gate, between the Picadeiro and the outer court)",
+  "ring": [
+   [
+    240.8,
+    114.7
+   ],
+   [
+    236.8,
+    112.3
+   ],
+   [
+    237.5,
+    111.0
+   ],
+   [
+    241.6,
+    113.2
+   ]
+  ],
+  "thick": null,
+  "note": "passage 5.0 m long and 2.0 wide with three pairs of jambs that leave 1.4 to 1.5: the gate of the older, eastern castle; it opens west, beside the half-round turret",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "Porta do Castello",
+  "ring": [
+   [
+    212.9,
+    109.6
+   ],
+   [
+    210.8,
+    108.1
+   ],
+   [
+    210.4,
+    108.6
+   ],
+   [
+    206.5,
+    106.3
+   ],
+   [
+    208.8,
+    103.0
+   ],
+   [
+    212.5,
+    105.4
+   ],
+   [
+    212.2,
+    106.2
+   ],
+   [
+    212.7,
+    106.2
+   ],
+   [
+    214.4,
+    107.3
+   ]
+  ],
+  "thick": null,
+  "note": "the gate to the town side, through the west wall: 2.8 clear inside, 2.3 at the jambs, 2.6 deep; then 4.0 between the two turrets",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(south turret)",
+  "ring": [
+   [
+    208.3,
+    112.0
+   ],
+   [
+    204.6,
+    109.6
+   ],
+   [
+    206.5,
+    106.3
+   ],
+   [
+    210.4,
+    108.6
+   ]
+  ],
+  "thick": "solid",
+  "note": "4.5 out from the wall, 3.8 wide; parapet line 0.45 in on three sides",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(north turret)",
+  "ring": [
+   [
+    212.8,
+    105.6
+   ],
+   [
+    208.8,
+    103.0
+   ],
+   [
+    210.6,
+    100.0
+   ],
+   [
+    214.5,
+    102.2
+   ]
+  ],
+  "thick": "solid",
+  "note": "4.6 out from the wall, 3.6 to 3.8 wide",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(south wall of the outer court)",
+  "ring": [
+   [
+    233.3,
+    149.9
+   ],
+   [
+    228.8,
+    147.4
+   ],
+   [
+    227.4,
+    149.1
+   ],
+   [
+    209.4,
+    138.3
+   ],
+   [
+    196.6,
+    130.7
+   ],
+   [
+    200.0,
+    130.1
+   ],
+   [
+    210.4,
+    136.4
+   ],
+   [
+    226.6,
+    146.1
+   ],
+   [
+    229.3,
+    143.7
+   ],
+   [
+    234.4,
+    148.3
+   ]
+  ],
+  "thick": 2.2,
+  "note": "parapet line 0.45 in from the outer face; four loopholes; at its east end a jog of 2.2 outwards and a piece turned towards the five-sided tower, cut off by the houses of the college. This wall, 38.8 m of it, still stood in 1799 (Antiga Muralha)",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(west wall of the outer court)",
+  "ring": [
+   [
+    196.6,
+    130.7
+   ],
+   [
+    208.3,
+    112.0
+   ],
+   [
+    210.4,
+    108.6
+   ],
+   [
+    210.8,
+    108.1
+   ],
+   [
+    212.9,
+    109.6
+   ],
+   [
+    200.0,
+    130.1
+   ]
+  ],
+  "thick": 2.5,
+  "note": "two loopholes, one near each end; houses lean on its outer face",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(north wall of the outer court)",
+  "ring": [
+   [
+    214.4,
+    107.3
+   ],
+   [
+    212.7,
+    106.2
+   ],
+   [
+    212.2,
+    106.2
+   ],
+   [
+    212.5,
+    105.4
+   ],
+   [
+    214.5,
+    102.2
+   ],
+   [
+    215.1,
+    101.2
+   ],
+   [
+    229.6,
+    109.6
+   ],
+   [
+    228.6,
+    111.6
+   ],
+   [
+    216.2,
+    104.4
+   ]
+  ],
+  "thick": 2.2,
+  "note": "from the gate turret to the east wall of the court; houses lean on its outer face",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(east wall of the outer court)",
+  "ring": [
+   [
+    229.1,
+    114.0
+   ],
+   [
+    227.8,
+    113.3
+   ],
+   [
+    228.6,
+    111.6
+   ],
+   [
+    229.6,
+    109.6
+   ],
+   [
+    233.6,
+    101.5
+   ],
+   [
+    234.7,
+    102.5
+   ]
+  ],
+  "thick": 1.4,
+  "note": "thinner than the others; ends free at the south, 5 m short of the keep, so the court is open there towards the inner gate",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(wall over the street)",
+  "ring": [
+   [
+    239.5,
+    103.4
+   ],
+   [
+    234.8,
+    102.7
+   ],
+   [
+    233.8,
+    101.4
+   ],
+   [
+    242.7,
+    102.3
+   ]
+  ],
+  "thick": 1.3,
+  "note": "closes the room of the sacristy towards the street",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "Jardim (three times)",
+  "ring": [
+   [
+    200.0,
+    130.1
+   ],
+   [
+    212.9,
+    109.6
+   ],
+   [
+    214.4,
+    107.3
+   ],
+   [
+    216.2,
+    104.4
+   ],
+   [
+    228.6,
+    111.6
+   ],
+   [
+    227.8,
+    113.3
+   ],
+   [
+    229.1,
+    114.0
+   ],
+   [
+    236.7,
+    112.0
+   ],
+   [
+    235.9,
+    113.2
+   ],
+   [
+    234.3,
+    113.7
+   ],
+   [
+    235.7,
+    115.9
+   ],
+   [
+    232.6,
+    121.6
+   ],
+   [
+    217.8,
+    113.5
+   ],
+   [
+    209.9,
+    128.6
+   ],
+   [
+    224.7,
+    136.7
+   ],
+   [
+    229.0,
+    128.9
+   ],
+   [
+    240.9,
+    140.0
+   ],
+   [
+    237.2,
+    144.7
+   ],
+   [
+    234.4,
+    148.3
+   ],
+   [
+    229.3,
+    143.7
+   ],
+   [
+    226.6,
+    146.1
+   ]
+  ],
+  "thick": null,
+  "note": "the outer court round the keep, laid out as gardens; on the Rio copy in planted beds with small trees",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 1 of the south wall, counted from the east)",
+  "line": [
+   [
+    220.4,
+    142.4
+   ],
+   [
+    219.4,
+    144.4
+   ]
+  ],
+  "thick": 1.4,
+  "note": "splayed: 1.40 wide inside, about 0.5 to 0.6 outside; drawn at the level of the court",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 2 of the south wall, counted from the east)",
+  "line": [
+   [
+    215.1,
+    139.2
+   ],
+   [
+    214.1,
+    141.2
+   ]
+  ],
+  "thick": 1.35,
+  "note": "splayed: 1.35 wide inside, about 0.5 to 0.6 outside; drawn at the level of the court",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 3 of the south wall, counted from the east)",
+  "line": [
+   [
+    210.3,
+    136.3
+   ],
+   [
+    209.2,
+    138.2
+   ]
+  ],
+  "thick": 1.25,
+  "note": "splayed: 1.25 wide inside, about 0.5 to 0.6 outside; drawn at the level of the court",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 4 of the south wall, counted from the east)",
+  "line": [
+   [
+    205.0,
+    133.2
+   ],
+   [
+    203.9,
+    135.0
+   ]
+  ],
+  "thick": 1.2,
+  "note": "splayed: 1.20 wide inside, about 0.5 to 0.6 outside; drawn at the level of the court",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 1 of the west wall, counted from the south)",
+  "line": [
+   [
+    201.1,
+    128.0
+   ],
+   [
+    199.5,
+    127.1
+   ]
+  ],
+  "thick": 1.2,
+  "note": "splayed: 1.2 wide inside, about 0.4 to 0.5 outside",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(loophole 2 of the west wall, counted from the south)",
+  "line": [
+   [
+    209.6,
+    114.9
+   ],
+   [
+    207.7,
+    113.6
+   ]
+  ],
+  "thick": 1.4,
+  "note": "splayed: 1.4 wide inside, about 0.4 to 0.5 outside",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(stair on the south wall, west end)",
+  "ring": [
+   [
+    207.1,
+    134.2
+   ],
+   [
+    200.3,
+    130.2
+   ],
+   [
+    200.6,
+    129.7
+   ],
+   [
+    207.3,
+    133.7
+   ]
+  ],
+  "thick": 0.6,
+  "note": "7.7 long, treads 0.27 apart, about 28",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(stair on the west wall)",
+  "ring": [
+   [
+    201.8,
+    127.3
+   ],
+   [
+    202.4,
+    127.6
+   ],
+   [
+    207.9,
+    118.9
+   ],
+   [
+    207.3,
+    118.4
+   ]
+  ],
+  "thick": 0.75,
+  "note": "10.2 long with a landing at the end by the gate; as the wall walk is reached by it, that walk was perhaps 6 to 8 over the court (guess)",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "(stair at the east end of the south wall)",
+  "ring": [
+   [
+    234.3,
+    148.4
+   ],
+   [
+    231.0,
+    145.3
+   ],
+   [
+    231.7,
+    144.5
+   ],
+   [
+    234.9,
+    147.6
+   ]
+  ],
+  "thick": 1.0,
+  "note": "about 12 treads and a landing against the houses of the college of the Militares",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Sacretia (Sacristia on the Rio copy)",
+  "ring": [
+   [
+    238.5,
+    108.6
+   ],
+   [
+    232.9,
+    106.6
+   ],
+   [
+    234.8,
+    102.7
+   ],
+   [
+    239.5,
+    103.4
+   ]
+  ],
+  "thick": null,
+  "note": "the sacristy of the chapel, a room in the corner of the outer court behind the wall over the street; its south side is a single line, a thin wall",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(gatehouse block between the inner gate and the street)",
+  "ring": [
+   [
+    241.6,
+    113.2
+   ],
+   [
+    241.2,
+    112.8
+   ],
+   [
+    239.7,
+    112.1
+   ],
+   [
+    239.3,
+    112.2
+   ],
+   [
+    239.1,
+    111.7
+   ],
+   [
+    238.1,
+    111.1
+   ],
+   [
+    237.5,
+    111.0
+   ],
+   [
+    238.4,
+    108.9
+   ],
+   [
+    239.5,
+    103.4
+   ],
+   [
+    234.8,
+    102.7
+   ],
+   [
+    233.8,
+    101.4
+   ],
+   [
+    242.7,
+    102.3
+   ],
+   [
+    243.5,
+    100.1
+   ],
+   [
+    252.4,
+    101.9
+   ],
+   [
+    251.9,
+    104.2
+   ],
+   [
+    250.9,
+    108.7
+   ],
+   [
+    249.4,
+    108.5
+   ],
+   [
+    248.4,
+    111.2
+   ],
+   [
+    247.7,
+    110.8
+   ],
+   [
+    248.8,
+    105.7
+   ],
+   [
+    246.2,
+    105.0
+   ],
+   [
+    245.7,
+    106.9
+   ],
+   [
+    243.5,
+    106.3
+   ],
+   [
+    243.8,
+    104.1
+   ],
+   [
+    240.7,
+    103.5
+   ],
+   [
+    239.8,
+    107.1
+   ],
+   [
+    242.9,
+    107.9
+   ],
+   [
+    243.2,
+    107.5
+   ],
+   [
+    245.4,
+    108.0
+   ],
+   [
+    244.8,
+    110.0
+   ],
+   [
+    245.5,
+    110.4
+   ],
+   [
+    244.2,
+    113.3
+   ],
+   [
+    244.1,
+    113.9
+   ],
+   [
+    242.5,
+    112.0
+   ]
+  ],
+  "thick": "1.0 to 4.5",
+  "note": "a big block of masonry, about 13.5 (north to south) by 12 m over all, with a lane, a small room and a stair inside it; north side straight, along the street to the town gate; a part of the old gate defences turned to houses",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(room in the gatehouse)",
+  "ring": [
+   [
+    242.9,
+    107.9
+   ],
+   [
+    239.8,
+    107.1
+   ],
+   [
+    240.7,
+    103.5
+   ],
+   [
+    243.8,
+    104.1
+   ]
+  ],
+  "thick": null,
+  "note": "3.2 by 3.7, left blank; reached from the lane by a passage 1.2 wide",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(lane in the gatehouse)",
+  "ring": [
+   [
+    245.8,
+    113.3
+   ],
+   [
+    245.0,
+    114.7
+   ],
+   [
+    244.1,
+    113.9
+   ],
+   [
+    244.2,
+    113.3
+   ],
+   [
+    245.5,
+    110.4
+   ],
+   [
+    244.8,
+    110.0
+   ],
+   [
+    245.4,
+    108.0
+   ],
+   [
+    245.7,
+    106.9
+   ],
+   [
+    246.2,
+    105.0
+   ],
+   [
+    248.8,
+    105.7
+   ],
+   [
+    247.7,
+    110.8
+   ]
+  ],
+  "thick": null,
+  "note": "from the way before the inner gate, 1.2 to 1.6 wide, then 2.8; a dead end at the north; the postern opens from it",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "castle gate",
+  "name_on_plan": "(stair in the gatehouse)",
+  "line": [
+   [
+    244.6,
+    106.6
+   ],
+   [
+    245.2,
+    104.0
+   ],
+   [
+    248.1,
+    104.7
+   ]
+  ],
+  "thick": 0.85,
+  "note": "two flights in the thickness of the masonry, up from the passage beside the room; it shows that the block had an upper floor or a walk",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "(postern in the gatehouse)",
+  "ring": [
+   [
+    247.9,
+    112.3
+   ],
+   [
+    246.7,
+    111.7
+   ],
+   [
+    247.7,
+    110.8
+   ],
+   [
+    248.4,
+    111.2
+   ]
+  ],
+  "thick": null,
+  "note": "1.25 clear, opening east on the slope, with about 5 steps outside down to the ground between the castle and the outer wall; not in the older notes",
+  "error_m": 0.3,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "(outer wall, thick part)",
+  "ring": [
+   [
+    290.5,
+    156.0
+   ],
+   [
+    290.2,
+    155.9
+   ],
+   [
+    290.4,
+    154.8
+   ],
+   [
+    285.1,
+    138.1
+   ],
+   [
+    273.7,
+    123.3
+   ],
+   [
+    262.5,
+    113.8
+   ],
+   [
+    252.2,
+    104.3
+   ],
+   [
+    252.3,
+    103.8
+   ],
+   [
+    255.8,
+    105.6
+   ],
+   [
+    263.3,
+    112.1
+   ],
+   [
+    275.8,
+    122.9
+   ],
+   [
+    286.9,
+    137.6
+   ],
+   [
+    291.7,
+    153.8
+   ],
+   [
+    290.8,
+    154.8
+   ]
+  ],
+  "thick": 1.65,
+  "note": "from the aqueduct's end to the gatehouse, 66 m; the aqueduct's two lines run up to its end, and a water tank stands at its other end, so it carried the channel. The eastern 35 m, from the aqueduct to the second bend, are still drawn on the street survey made after 1773 (museum, DA16)",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "(outer wall, thin part)",
+  "ring": [
+   [
+    261.7,
+    173.9
+   ],
+   [
+    277.2,
+    169.2
+   ],
+   [
+    283.4,
+    166.8
+   ],
+   [
+    288.0,
+    162.3
+   ],
+   [
+    290.4,
+    158.9
+   ],
+   [
+    290.5,
+    156.9
+   ],
+   [
+    290.0,
+    156.9
+   ],
+   [
+    289.9,
+    158.5
+   ],
+   [
+    287.1,
+    162.2
+   ],
+   [
+    282.8,
+    166.2
+   ],
+   [
+    276.6,
+    168.7
+   ],
+   [
+    261.2,
+    173.5
+   ]
+  ],
+  "thick": 0.63,
+  "note": "35 m from the garden wall of the college to the aqueduct; as thin as a garden wall, not a town wall",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "(gap in the outer wall by the aqueduct)",
+  "line": [
+   [
+    290.1,
+    156.9
+   ],
+   [
+    290.4,
+    156.0
+   ]
+  ],
+  "thick": null,
+  "note": "an opening of 1.0 m under the end of the aqueduct, from the road to the slope",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "(wall along the road)",
+  "ring": [
+   [
+    298.4,
+    156.7
+   ],
+   [
+    297.9,
+    156.3
+   ],
+   [
+    305.3,
+    149.5
+   ],
+   [
+    285.7,
+    126.4
+   ],
+   [
+    264.0,
+    108.3
+   ],
+   [
+    264.1,
+    107.8
+   ],
+   [
+    286.0,
+    125.9
+   ],
+   [
+    306.3,
+    149.6
+   ]
+  ],
+  "thick": 0.65,
+  "note": "holds up a way 3 to 6 m wide between it and the outer wall; 69 m long; open at the west end near the tank; perhaps the older road (guess)",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "outer wall",
+  "name_on_plan": "Estrada do Castello",
+  "line": [
+   [
+    308.3,
+    145.6
+   ],
+   [
+    287.3,
+    123.7
+   ],
+   [
+    268.9,
+    107.1
+   ],
+   [
+    258.9,
+    100.2
+   ],
+   [
+    247.9,
+    94.1
+   ]
+  ],
+  "thick": "8.7 at the east, 4.7 in the middle",
+  "note": "the road up to the town gate, between the road wall and the garden wall of Sao Jeronimo",
+  "error_m": 0.6,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "forewall",
+  "name_on_plan": "(low wall round the foot of the five-sided tower)",
+  "ring": [
+   [
+    256.3,
+    153.4
+   ],
+   [
+    265.5,
+    153.0
+   ],
+   [
+    268.7,
+    152.8
+   ],
+   [
+    270.4,
+    151.7
+   ],
+   [
+    271.5,
+    150.0
+   ],
+   [
+    272.0,
+    147.8
+   ],
+   [
+    274.2,
+    140.1
+   ],
+   [
+    273.7,
+    140.0
+   ],
+   [
+    271.9,
+    146.5
+   ],
+   [
+    270.8,
+    149.7
+   ],
+   [
+    269.7,
+    151.2
+   ],
+   [
+    268.3,
+    152.0
+   ],
+   [
+    265.5,
+    152.3
+   ],
+   [
+    256.3,
+    152.9
+   ]
+  ],
+  "thick": 0.55,
+  "note": "holds a terrace 5 to 8 m wide round the tower; planted on the Rio copy; both ends free",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "forewall",
+  "name_on_plan": "(same, north piece)",
+  "ring": [
+   [
+    271.4,
+    134.7
+   ],
+   [
+    264.8,
+    126.7
+   ],
+   [
+    265.7,
+    126.6
+   ],
+   [
+    271.7,
+    134.2
+   ]
+  ],
+  "thick": 0.55,
+  "note": "second piece beyond a gap where the hatched rock breaks through; on the Rio copy the two pieces nearly meet",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "ground",
+  "name_on_plan": "(brown strokes)",
+  "line": [
+   [
+    250.8,
+    155.8
+   ],
+   [
+    256.7,
+    155.8
+   ],
+   [
+    264.1,
+    156.3
+   ],
+   [
+    267.4,
+    155.9
+   ],
+   [
+    272.0,
+    155.4
+   ],
+   [
+    274.2,
+    155.2
+   ],
+   [
+    273.3,
+    152.9
+   ],
+   [
+    273.8,
+    150.2
+   ],
+   [
+    275.8,
+    148.2
+   ],
+   [
+    275.8,
+    142.9
+   ],
+   [
+    274.8,
+    139.0
+   ],
+   [
+    272.4,
+    135.0
+   ],
+   [
+    269.1,
+    129.0
+   ],
+   [
+    265.7,
+    125.8
+   ],
+   [
+    262.5,
+    125.9
+   ],
+   [
+    258.8,
+    120.0
+   ],
+   [
+    253.4,
+    118.5
+   ],
+   [
+    249.7,
+    115.3
+   ],
+   [
+    248.5,
+    113.8
+   ]
+  ],
+  "thick": null,
+  "note": "edge of the steep rock under the terrace of the five-sided tower and under the north wall of the yard; the ground between it and the outer wall is hatched as a slope down to the east and north-east",
+  "error_m": 1.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "arch",
+  "name_on_plan": "(aqueduct)",
+  "line": [
+   [
+    296.4,
+    172.3
+   ],
+   [
+    291.1,
+    155.1
+   ]
+  ],
+  "thick": 2.0,
+  "note": "two faint lines 2.0 apart, no name: the aqueduct comes in over the way to the postern and ends on the thick outer wall",
+  "error_m": 0.6,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "cistern",
+  "name_on_plan": "(tank by the town gate)",
+  "ring": [
+   [
+    255.4,
+    105.1
+   ],
+   [
+    252.4,
+    103.4
+   ],
+   [
+    253.3,
+    100.0
+   ],
+   [
+    256.5,
+    101.9
+   ]
+  ],
+  "thick": 0.35,
+  "note": "3.6 by 3.4 outside, coloured like the cistern in the keep, with a small basin 1.4 by 1.7 beside it on the east; two words in it on the Rio copy, not legible at 800 px. Taken for the water house at the end of the aqueduct",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas do Senhor do Castelo (Cazas e Capella do Senhor do Castelo on the Rio copy)",
+  "ring": [
+   [
+    252.4,
+    101.7
+   ],
+   [
+    243.3,
+    100.0
+   ],
+   [
+    242.6,
+    102.6
+   ],
+   [
+    235.7,
+    101.4
+   ],
+   [
+    236.9,
+    93.7
+   ],
+   [
+    242.9,
+    94.5
+   ],
+   [
+    243.5,
+    94.4
+   ],
+   [
+    243.7,
+    94.8
+   ],
+   [
+    245.2,
+    94.8
+   ],
+   [
+    246.1,
+    94.8
+   ],
+   [
+    246.2,
+    95.5
+   ],
+   [
+    253.3,
+    100.0
+   ]
+  ],
+  "thick": null,
+  "note": "houses with the chapel, between the castle and the street of the town gate; 18 m long, 3 to 6.5 deep",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Para ser Desmanchado",
+  "ring": [
+   [
+    253.2,
+    99.9
+   ],
+   [
+    236.1,
+    97.2
+   ],
+   [
+    236.9,
+    93.7
+   ],
+   [
+    242.9,
+    94.5
+   ],
+   [
+    243.5,
+    94.4
+   ],
+   [
+    243.7,
+    94.8
+   ],
+   [
+    245.2,
+    94.8
+   ],
+   [
+    246.1,
+    94.8
+   ],
+   [
+    246.2,
+    95.5
+   ]
+  ],
+  "thick": null,
+  "note": "yellow: the strip of these houses along the street, 0 to 3.7 deep, to be pulled down; it takes in the southern jambs of the town gate",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "(outside stair of these houses)",
+  "ring": [
+   [
+    235.7,
+    101.4
+   ],
+   [
+    233.9,
+    99.4
+   ],
+   [
+    234.8,
+    94.1
+   ],
+   [
+    236.6,
+    94.2
+   ]
+  ],
+  "thick": 2.6,
+  "note": "climbs from the street southwards to a landing against the castle wall; its lower half in the part to be pulled down",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "town gate",
+  "name_on_plan": "Portas da Cidade",
+  "line": [
+   [
+    246.0,
+    95.1
+   ],
+   [
+    246.8,
+    91.7
+   ]
+  ],
+  "thick": 3.35,
+  "note": "first (outer, eastern) pair of jambs: 3.35 clear; 2 m west of the east corner of the church",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "town gate",
+  "name_on_plan": "Portas da Cidade",
+  "line": [
+   [
+    243.3,
+    94.5
+   ],
+   [
+    243.6,
+    91.2
+   ]
+  ],
+  "thick": 3.3,
+  "note": "second pair of jambs, 3 m further in: 3.3 clear",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "town gate",
+  "name_on_plan": "(third pair of jambs)",
+  "line": [
+   [
+    237.2,
+    94.1
+   ],
+   [
+    237.7,
+    90.1
+   ]
+  ],
+  "thick": 3.95,
+  "note": "6 m further in, at the west end of the houses: 3.95 clear; an arch from the houses to the church",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "arch",
+  "name_on_plan": "Arco Grande",
+  "ring": [
+   [
+    217.2,
+    94.5
+   ],
+   [
+    213.0,
+    93.1
+   ],
+   [
+    216.1,
+    83.6
+   ],
+   [
+    219.9,
+    84.6
+   ]
+  ],
+  "thick": null,
+  "note": "drawn crossed, as a vault: 10 m span over the street from the church front to a block by the castle gate, 4.0 to 4.4 deep; its west face 1.3 from the west corner of the church. The arch of the 1884 plan and of the photographs (Arco do Castelo, pulled down in 1947) stands on the same place within 1.5 m",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "arch",
+  "name_on_plan": "(plot without a name by the north turret)",
+  "ring": [
+   [
+    214.7,
+    100.9
+   ],
+   [
+    214.5,
+    102.2
+   ],
+   [
+    210.6,
+    100.0
+   ],
+   [
+    212.9,
+    93.1
+   ],
+   [
+    217.0,
+    94.4
+   ]
+  ],
+  "thick": null,
+  "note": "as wide as the arch and in line with it: its southern pier, 4.4 by 7, built against the north turret of the castle gate; the block with a stair on the plan of 1884",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas de Antonio Barreto Dancan (last word not sure)",
+  "ring": [
+   [
+    229.6,
+    109.6
+   ],
+   [
+    219.1,
+    103.5
+   ],
+   [
+    222.2,
+    96.6
+   ],
+   [
+    233.6,
+    101.5
+   ]
+  ],
+  "thick": null,
+  "note": "on the outer side of the north wall of the outer court; 12.3 by 7.6 to 9",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas de Joao Martins Mansao (last word not sure)",
+  "ring": [
+   [
+    219.1,
+    103.5
+   ],
+   [
+    215.1,
+    101.2
+   ],
+   [
+    214.7,
+    100.9
+   ],
+   [
+    217.0,
+    94.4
+   ],
+   [
+    222.2,
+    96.6
+   ]
+  ],
+  "thick": null,
+  "note": "next to the west; 5.1 by 7",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas de Joze Rodrigues Napoles",
+  "ring": [
+   [
+    204.2,
+    110.4
+   ],
+   [
+    195.7,
+    105.5
+   ],
+   [
+    198.0,
+    101.4
+   ],
+   [
+    206.5,
+    106.3
+   ]
+  ],
+  "thick": null,
+  "note": "in front of the south turret of the castle gate; 9.8 by 4.7",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas do Padre Joze Telles",
+  "ring": [
+   [
+    205.0,
+    117.5
+   ],
+   [
+    193.5,
+    111.6
+   ],
+   [
+    195.7,
+    105.5
+   ],
+   [
+    204.2,
+    110.4
+   ],
+   [
+    204.6,
+    109.6
+   ],
+   [
+    208.3,
+    112.0
+   ]
+  ],
+  "thick": null,
+  "note": "on the outer side of the west wall",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Quintais e Cazas que sao do Colegio",
+  "ring": [
+   [
+    196.4,
+    130.5
+   ],
+   [
+    196.1,
+    129.4
+   ],
+   [
+    188.3,
+    125.9
+   ],
+   [
+    193.5,
+    111.6
+   ],
+   [
+    205.0,
+    117.5
+   ]
+  ],
+  "thick": null,
+  "note": "yards and houses of the college of the Militares, on the outer side of the west wall",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas do Colegio dos Militares",
+  "ring": [
+   [
+    234.9,
+    166.0
+   ],
+   [
+    246.0,
+    151.9
+   ],
+   [
+    237.2,
+    144.7
+   ],
+   [
+    232.6,
+    150.8
+   ],
+   [
+    228.5,
+    148.5
+   ],
+   [
+    221.8,
+    159.2
+   ]
+  ],
+  "thick": null,
+  "note": "stand in the gap between the south wall of the outer court and the wall of the yard, where an older wall of the castle must have run (guess)",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Cazas do Colegio dos Militares (written a second time)",
+  "ring": [
+   [
+    193.4,
+    144.4
+   ],
+   [
+    199.7,
+    132.5
+   ],
+   [
+    196.4,
+    130.5
+   ],
+   [
+    196.1,
+    129.4
+   ],
+   [
+    188.3,
+    125.9
+   ],
+   [
+    183.3,
+    139.1
+   ]
+  ],
+  "thick": null,
+  "note": "south-west of the outer court; the sheet cuts them off at the top",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "Pateo do Colegio",
+  "ring": [
+   [
+    221.8,
+    159.2
+   ],
+   [
+    228.5,
+    148.5
+   ],
+   [
+    227.4,
+    149.1
+   ],
+   [
+    209.4,
+    138.3
+   ],
+   [
+    199.7,
+    132.5
+   ],
+   [
+    193.4,
+    144.4
+   ]
+  ],
+  "thick": null,
+  "note": "the yard of the college of the Militares right under the south wall of the outer court; the loopholes look on it",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "ground",
+  "name_on_plan": "Cerca do Colegio",
+  "line": [
+   [
+    261.2,
+    173.5
+   ],
+   [
+    246.1,
+    151.8
+   ]
+  ],
+  "thick": 0.6,
+  "note": "the wall of the college garden, from the outer wall to the college houses; the slope of the castle ends at it",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "houses",
+  "name_on_plan": "(blank strip between these houses and the south wall of the yard)",
+  "ring": [
+   [
+    244.2,
+    150.6
+   ],
+   [
+    237.3,
+    144.8
+   ],
+   [
+    240.9,
+    140.0
+   ],
+   [
+    247.9,
+    146.4
+   ]
+  ],
+  "thick": "0.6 to 0.8",
+  "note": "8 by 6 m, shut by two thin walls",
+  "error_m": 0.4,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "whole",
+  "name_on_plan": "Igreja dos Jeronimos",
+  "ring": [
+   [
+    248.7,
+    92.2
+   ],
+   [
+    214.8,
+    83.3
+   ],
+   [
+    222.4,
+    55.2
+   ],
+   [
+    253.8,
+    71.7
+   ]
+  ],
+  "thick": null,
+  "note": "the church used to lay the plan: its south front is today's; the two far corners are only where the sheet ends",
+  "error_m": 0.5,
+  "how": "M",
+  "years": "1772"
+ },
+ {
+  "part": "observatory",
+  "name_on_plan": "(the unfinished observatory, M. A. Macomboa, 17 August 1799)",
+  "ring": [
+   [
+    203.3,
+    99.3
+   ],
+   [
+    252.7,
+    125.6
+   ],
+   [
+    241.4,
+    146.6
+   ],
+   [
+    192.2,
+    120.5
+   ]
+  ],
+  "thick": null,
+  "note": "laid on the keep: 56.1 by 23.9 m; arcade of 13 openings on the long side to the north-east; the old keep is a solid square in it, marked by four crosses, 2.5 m nearer the back than the middle",
+  "error_m": 0.8,
+  "how": "M",
+  "years": "1773-1947"
+ },
+ {
+  "part": "west court",
+  "name_on_plan": "Antiga Muralha (1799)",
+  "ring": [
+   [
+    198.8,
+    128.6
+   ],
+   [
+    226.6,
+    145.4
+   ],
+   [
+    228.8,
+    142.9
+   ],
+   [
+    231.4,
+    145.0
+   ],
+   [
+    231.7,
+    144.7
+   ],
+   [
+    233.9,
+    146.6
+   ],
+   [
+    230.6,
+    150.6
+   ],
+   [
+    197.6,
+    130.4
+   ]
+  ],
+  "thick": 2.2,
+  "note": "the south wall of the outer court still standing in 1799, 38.8 m long; laid on the keep it falls on Elsden's wall within 1 m, 1.8 at its east end",
+  "error_m": 0.8,
+  "how": "M",
+  "years": "1772-1799 and after"
+ },
+ {
+  "part": "observatory",
+  "name_on_plan": "OBSERVATORIO N.o 3, PLATAFORMA (second project, 1773, not built)",
+  "ring": [
+   [
+    264.0,
+    154.4
+   ],
+   [
+    211.1,
+    126.6
+   ],
+   [
+    220.7,
+    108.0
+   ],
+   [
+    273.7,
+    135.8
+   ]
+  ],
+  "thick": null,
+  "note": "58 by 20 m by its own bar (60 by 21 here); it took in both towers, the five-sided one at one end and the keep at the other",
+  "error_m": 0.8,
+  "how": "M",
+  "years": "1773"
+ }
+]

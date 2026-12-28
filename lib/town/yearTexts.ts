@@ -3,7 +3,7 @@ import type { Lang } from '../../src/i18n/messages.ts';
 type Text = Record<Lang, string>;
 /**
  * Of a point in time, by its id (years.ts): its name; the note, how much of the scene is known and how much is made up; the story, what has
- * changed since the point before. Facts: docs/coimbra-timeline (plan.md, sources.md, castle/annals.json) and the sources in data/.
+ * changed since the point before. Facts: sites/coimbra-timeline (plan.md, sources.md, castle/annals.json) and the sources in data/.
  */
 export const YEAR_TEXT: Record<string, { name: Text; note: Text; story: { when: Text; text: Text } }> = {
   aeminium: {
@@ -67,6 +67,22 @@ export const YEAR_TEXT: Record<string, { name: Text; note: Text; story: { when: 
         en: 'King Fernando of León took the town in 1064. From 1131 Afonso Henriques, the first king of Portugal, lived here. In his time the monastery of Santa Cruz was founded, the old bridge was mended, and a new cathedral and, most likely, the castle keep were built. He died in 1185.',
         pt: 'O rei Fernando de Leão tomou a cidade em 1064. A partir de 1131 viveu aqui D. Afonso Henriques, o primeiro rei de Portugal. No seu tempo fundou-se o Mosteiro de Santa Cruz, reparou-se a velha ponte e construíram-se uma nova catedral e, muito provavelmente, a torre de menagem do castelo. Morreu em 1185.',
         ru: 'В 1064 году город взял король Леона Фернанду. С 1131 года здесь жил Афонсу Энрикеш, первый король Португалии. При нём основали монастырь Санта-Круш, починили старый мост, построили новый собор и, скорее всего, главную башню замка. В 1185 году он умер.',
+      },
+    },
+  },
+  y1395: {
+    name: { en: 'Coimbra, 1395', pt: 'Coimbra, 1395', ru: 'Коимбра, 1395 год' },
+    note: {
+      en: 'The royal survey of 1395 records houses packed against the inside of the wall between Almedina and Belcouce. The boundaries of individual plots and the façades are conjectural.',
+      pt: 'O tombo régio de 1395 regista uma ocupação densa junto à face interior da muralha entre Almedina e Belcouce. Os limites dos lotes e as fachadas são conjeturais.',
+      ru: 'По королевской описи 1395 года дома тесно стояли вдоль внутренней стороны стены между Алмединой и Белкоусе. Границы отдельных участков и облик фасадов предположительны.',
+    },
+    story: {
+      when: { en: '1185 to 1395', pt: '1185 a 1395', ru: '1185–1395 годы' },
+      text: {
+        en: 'Across the river, the new church of Santa Clara was consecrated in 1330. A flood reached it the following year. On the town side, a document of 1392 mentions a new paved road to Portagem.',
+        pt: 'Na outra margem do Mondego, a nova igreja de Santa Clara foi sagrada em 1330. No ano seguinte, uma cheia atingiu a igreja. Do lado da cidade, um documento de 1392 menciona uma nova calçada para a Portagem.',
+        ru: 'На другом берегу Мондегу в 1330 году освятили новую церковь Санта-Клары. Уже через год её затопило. На городском берегу документ 1392 года упоминает новую мощёную дорогу к Порта́жен.',
       },
     },
   },
@@ -217,6 +233,14 @@ export const SHEET_NOTE: Record<string, { name: Text; made: Text }> = {
       en: 'This plan uses the scene data. The wall, gates and churches follow Jorge de Alarcão. Some house plots follow the model of 1500, others that of 1000. Their boundaries and the divisions between neighbours are hypothetical.',
       pt: 'A planta usa os dados da cena. A muralha, as portas e as igrejas seguem Jorge de Alarcão. Alguns lotes seguem o modelo de 1500, outros o do ano 1000. Os limites e as divisões entre vizinhos são hipotéticos.',
       ru: 'План построен по данным сцены. Стена, ворота и церкви показаны по работам Жорже де Аларкана. Часть участков связана с моделью 1500 года, часть с моделью 1000 года. Границы и разделы владений предположительны.',
+    },
+  },
+  y1395: {
+    name: OWN,
+    made: {
+      en: 'This map was drawn from the scene. Medieval records help locate streets and buildings. The layout of houses is hypothetical and draws in part on the model of 1500.',
+      pt: 'A planta foi desenhada a partir da cena. Os documentos medievais ajudam a localizar ruas e edifícios. A disposição das casas é hipotética e baseia-se em parte no modelo de 1500.',
+      ru: 'Карта построена по данным сцены. Улицы и здания помогли расположить средневековые документы. Размещение домов условно и частично опирается на модель 1500 года.',
     },
   },
   y1500: {

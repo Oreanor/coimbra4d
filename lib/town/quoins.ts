@@ -18,6 +18,15 @@ export function wedge(kit: MeshKit, at: (u: number, y: number, d: number) => V3,
   const mix = (p: readonly number[], q: readonly number[]): [number, number] => { const t = Math.min(0.3, worn / Math.max(0.01, Math.hypot(q[0] - p[0], q[1] - p[1]))); return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
   const e = mix(a, b), f = mix(b, a), g = mix(c, d), h = mix(d, c), low = proud - worn, o = at(0, 0, 0), on = (p: readonly number[], y: number) => at(p[0], p[1], y);
   kit.quad(on(e, proud), on(f, proud), on(g, proud), on(h, proud), out);
+  // Return both edges along the bevels as well as the flat stone face.
+  const side = (p: readonly number[], q: readonly number[], r: readonly number[], s: readonly number[]) => {
+    const normal = at(s[1]-p[1],p[0]-s[0],0).sub(o);
+    kit.quad(on(p,0),on(q,0),on(q,proud),on(p,low),normal);
+    kit.quad(on(q,0),on(r,0),on(r,proud),on(q,proud),normal);
+    kit.quad(on(r,0),on(s,0),on(s,low),on(r,proud),normal);
+  };
+  side(a,e,f,b);
+  side(c,g,h,d);
   kit.quad(on(a, low), on(e, proud), on(h, proud), on(d, low), at(a[0] - b[0], a[1] - b[1], 0.1).sub(o));
   kit.quad(on(f, proud), on(b, low), on(c, low), on(g, proud), at(b[0] - a[0], b[1] - a[1], 0.1).sub(o));
 }

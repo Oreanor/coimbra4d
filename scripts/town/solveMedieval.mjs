@@ -9,7 +9,7 @@ import { footOf } from './widths.mjs';
 import { footprint, sharedArea, samePlan } from './plotCheck1500.mjs';
 import { originalHouse } from './medievalWalls.mjs';
 
-const seeds = new Set(readFileSync('docs/catalog/facts/coimbra-1185-1500-315-before.tsv', 'utf8')
+const seeds = new Set(readFileSync('sites/catalog/facts/coimbra-1185-1500-315-before.tsv', 'utf8')
   .trimEnd().split(/\r?\n/).slice(1).filter(r => r.includes('контакт соседей')).map(r => +r.split('\t')[2]));
 const snapshots = ['kingdom', 'y1500'].map(id => {
   const town = readTown(id);

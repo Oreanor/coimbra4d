@@ -1,12 +1,12 @@
 // The stories of the places on one page, to read and to check them (data/cards/*.json, lib/town/cards.ts): what happened when, by whom and for whom,
-// whose it was, its best years, what is left, and how each of it is known. Opens from the disk; pictures are those of docs/coimbra-timeline/images.
-// Writes docs/coimbra-timeline/cards/index.html.     node --experimental-strip-types scripts/town/cards.mjs [--check: only say what is amiss] [id …]
+// whose it was, its best years, what is left, and how each of it is known. Opens from the disk; pictures are those of sites/coimbra-timeline/images.
+// Writes sites/coimbra-timeline/cards/index.html.     node --experimental-strip-types scripts/town/cards.mjs [--check: only say what is amiss] [id …]
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { amiss, tellIn } from '../../lib/town/cards.ts';
 import { YEARS } from '../../lib/town/years.ts';
 
-const folder = new URL('../../data/cards/', import.meta.url), docs = new URL('../../docs/coimbra-timeline/', import.meta.url), asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const folder = new URL('../../data/cards/', import.meta.url), docs = new URL('../../sites/coimbra-timeline/', import.meta.url), asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const cards = readdirSync(folder).filter((f) => f.endsWith('.json') && (!asked.length || asked.includes(f.slice(0, -5)))).map((f) => {
   try { return [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, folder), 'utf8'))]; } catch (e) { console.log(`${f}: cannot be read: ${e.message}`); return null; }
 }).filter(Boolean);

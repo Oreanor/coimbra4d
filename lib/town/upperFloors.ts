@@ -4,8 +4,11 @@ import { facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House, P, RoofPlane } from './city.ts';
 import { elevation, roofFaces, wallProfile } from './roofPlanes.ts';
+import { candleShare } from './palette.ts';
 import { missionChapel } from './missionChapel.ts';
 import { streetWall } from './streetWalls.ts';
+
+const dice = (seed: number, n: number) => { let h = Math.imul(seed ^ Math.imul(n + 1, 0x9e3779b1), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
 // For a tiled upper storey derive the hips in the axes of its longest edge.
 // Clip the four slopes to the surveyed plan, including re-entrant corners.
@@ -123,8 +126,10 @@ export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Gro
         const bays = Math.max(1,Math.round(w/1.48));
         for (let j=0;j<storeys;j++) {
           const y = bottom+j*rise;
-          kit.material = 'glass';
-          f.panel(.13,w-.13,y+.88,y+rise-.48,.04);
+          for (let k=0;k<bays;k++) {
+            kit.material = dice(h.seed, 40 + j * 17 + k) < candleShare(2026, false) ? 'glassCandle' : 'glass';
+            f.panel(.13+(w-.26)*k/bays,.13+(w-.26)*(k+1)/bays,y+.88,y+rise-.48,.04);
+          }
           kit.material = 'limeAsh';
           f.block(0,w,y+.68,y+.9,-.04,.23);
           if (!detail) for (let k=1;k<bays;k++)
@@ -167,7 +172,8 @@ export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Gro
         for (let k=0; k<n; k++) {
           const margin = (base ? 0.05 : studios ? 0.19 : 0.12)*w/n;
           const u = k*w/n+margin, v = (k+1)*w/n-margin, sill = y+(base || balcony ? 0.12 : 0.76);
-          kit.material = base || studios || h.kind === 'school' ? 'glass' : 'hotelSpandrel';
+          const glass = base || studios || h.kind === 'school' ? 'glass' : 'hotelSpandrel';
+          kit.material = glass === 'glass' && dice(h.seed, 80 + j * 19 + k) < candleShare(2026, false) * (h.kind === 'school' ? 0.28 : 1) ? 'glassCandle' : glass;
           f.panel(u,v,sill,y+rise-0.52,0.04);
           if (detail) continue;
           kit.material = base ? 'iron' : 'limeAsh';

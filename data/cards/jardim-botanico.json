@@ -511,7 +511,7 @@
     "henriques",
     "goullart"
    ],
-   "text": "Seven levels from 73 to 88 m: square, parterres, glasshouse terrace, middle walk, terraces C, B, A, upper walk inside the railing. Straight strips in the square, on the terraces (north of z 457) and in the medicinal school, which had 463 kinds of plants and a dark magnolia 17 m high. Pool without a fountain. Main gate on the east: slanting pairs of Doric columns, broken pediments, obelisks to about 11 m, dark iron leaves dated 1844. Glass house 71.6 m long, middle 12.7 m high, wings 8.4 m, white iron, colourless glass. The full table of sizes and the brief are in docs/coimbra-timeline/dossiers/jardim-botanico.md. Young trees in even rows fill the ground between the street and the roads east of the railing (survey of 1873-74). Below São Bento lie an orchard, vines, conifers, gum trees and oaks along the new drives (plate 2 of 1876). Rails of upright bars under one iron rail between stone pillars."
+   "text": "Seven levels from 73 to 88 m: square, parterres, glasshouse terrace, middle walk, terraces C, B, A, upper walk inside the railing. Straight strips in the square, on the terraces (north of z 457) and in the medicinal school, which had 463 kinds of plants and a dark magnolia 17 m high. Pool without a fountain. Main gate on the east: slanting pairs of Doric columns, broken pediments, obelisks to about 11 m, dark iron leaves dated 1844. Glass house 71.6 m long, middle 12.7 m high, wings 8.4 m, white iron, colourless glass. The full table of sizes and the brief are in sites/coimbra-timeline/dossiers/jardim-botanico.md. Young trees in even rows fill the ground between the street and the roads east of the railing (survey of 1873-74). Below São Bento lie an orchard, vines, conifers, gum trees and oaks along the new drives (plate 2 of 1876). Rails of upright bars under one iron rail between stone pillars."
   },
   {
    "from": 1891,
@@ -740,7 +740,7 @@
   },
   {
    "id": "pics",
-   "title": "Pictures and plans kept in docs/coimbra-timeline/images (coimbra, books)",
+   "title": "Pictures and plans kept in sites/coimbra-timeline/images (coimbra, books)",
    "page": "the pictures named in this card",
    "read": "whole",
    "file": "images/coimbra/catalogue.json"

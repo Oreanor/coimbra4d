@@ -7,7 +7,7 @@ export const readTown = id => JSON.parse(gunzipSync(readFileSync('public/' + id 
 export const ring = h => footOf(h).map(p => p.map(n => Math.round(n * 100) / 100));
 export const writeTable = (file, head, data) => {
   assert.ok(data.every(row => row.length === head.length));
-  writeFileSync('docs/catalog/facts/' + file + '.tsv', '\uFEFF' + [head, ...data].map(row => row.join('\t') + '\n').join(''));
+  writeFileSync('sites/catalog/facts/' + file + '.tsv', '\uFEFF' + [head, ...data].map(row => row.join('\t') + '\n').join(''));
 };
 
 // Compact local drawing data for the comparison sheet, usable without a server.

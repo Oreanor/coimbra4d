@@ -4,7 +4,7 @@ import { doorways, openings } from './houses.ts';
 import { houseRing, type Solids } from './solids.ts';
 import { chance, gateJambs, pathOf } from './walls.ts';
 
-// Positions are estimates. See docs/coimbra-timeline/dossiers/night-lamps.md for
+// Positions are estimates. See sites/coimbra-timeline/dossiers/night-lamps.md for
 // the later survey, the photograph and the limits of both.
 export const reach = { watch: 0.46, niche: 0.23, oil: 0.44, gas: 1.38, short: 0.78, post: 0 } as const;
 export type Mount = keyof typeof reach;

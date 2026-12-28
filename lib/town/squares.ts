@@ -6,6 +6,8 @@ import { frameOf, groundFrom } from './build.ts';
 import { collectFlows, type Flow } from './flow.ts';
 import { buildHouse } from './houses.ts';
 import { MONUMENTS } from './monuments/index.ts';
+import { isStreet } from './streetGrade.ts';
+import { grade, LEVELS } from './trust.ts';
 import { buildWall } from './walls.ts';
 import { buildWay } from './ways.ts';
 import { inLand } from './yards.ts';
@@ -29,22 +31,159 @@ const NUMBER = new Map(PAINTS.map((name, n) => [name, n]));
 type Lists = Map<string, number[]>;
 /** The triangles of a kit so far: 6 numbers a corner. Taken as they are: `finish` would copy each house's by itself and measure it, a quarter of the whole time. */
 const listsOf = (kit: MeshKit): Lists => kit['parts'];
-// Smooth adjacent faces of the road before cutting it into display tiles.
-// Keep the vertical faces of kerbs and retaining walls sharp.
-function smoothStreet(list: number[]) {
-  const normals = new Map<string, THREE.Vector3>(), at: THREE.Vector3[] = [];
-  for (let i = 0; i < list.length; i += 6) {
-    if (list[i+4] < 0.65) continue;
-    const key = Math.round(list[i]*1000) + '/' + Math.round(list[i+1]*1000) + '/' + Math.round(list[i+2]*1000);
-    let n = normals.get(key);
-    if (!n) normals.set(key, n = new THREE.Vector3());
-    n.x += list[i+3]; n.y += list[i+4]; n.z += list[i+5];
-    at[i/6] = n;
-  }
-  for (const n of normals.values()) n.normalize();
-  at.forEach((n, i) => n.toArray(list, i*6+3));
+
+// One synchronous pass at a time per worker. Keep the table for ordinary
+// streets, but let unusually large structures release their scratch space.
+function normalTable(size: number) {
+  return {
+    slots: new Uint32Array(2 * size), corners: new Uint32Array(size),
+    coords: new Float64Array(3 * size), sums: new Float64Array(3 * size),
+  };
 }
-type Piece = { line: number; paint: number; at: Float32Array; out: Int8Array };
+
+// Walls and stairs don't need surface smoothing. Decide the square from
+// the original double-precision triangle before packing its corners.
+class LineKit extends MeshKit {
+  readonly groups = new Map<string, Map<number, Corners>>();
+  private readonly side: number;
+  private readonly colour: (name: string) => number;
+  constructor(side: number, colour: (name: string) => number) {
+    super();
+    this.side = side; this.colour = colour;
+  }
+  protected override emitTriangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3,
+    na: THREE.Vector3, nb: THREE.Vector3, nc: THREE.Vector3) {
+    const i = Math.floor((a.x + b.x + c.x) / 3 / this.side);
+    const j = Math.floor((a.z + b.z + c.z) / 3 / this.side), key = i * 65536 + j;
+    let group = this.groups.get(this.material);
+    if (!group) this.groups.set(this.material, group = new Map());
+    let list = group.get(key);
+    if (!list) group.set(key, list = new Corners(this.colour(this.material)));
+    list.triangle(a, b, c, na, nb, nc);
+  }
+}
+let scratch = normalTable(0);
+// A change of stone (even at every Roman slab) doesn't break the surface.
+// Share normals before cutting into tiles, keeping kerb faces and walls sharp.
+function smoothStreet(lists: Lists, road: boolean) {
+  // On bridges the same stone is also used for arches and parapets.
+  const surface = [...lists].filter(([name]) => /^(asphalt|busAsphalt|marble|setts|settsDark|paving|slabPale|slabWorn)$/.test(name)
+    || road && /^(stone|stoneOld|stoneDark|cobbles|earth|gravel)$/.test(name));
+  const count = surface.reduce((sum, [, list]) => sum + list.length / 6, 0);
+  if (!count) return;
+  const size = 2 ** Math.ceil(Math.log2(count)), mask = 2 * size - 1;
+  const table = size <= scratch.corners.length ? scratch : normalTable(size);
+  if (size <= 65536) scratch = table;
+  const { slots, corners, coords, sums } = table;
+  slots.fill(0, 0, mask + 1);
+  let used = 0, next = 0;
+  for (const [, list] of surface) for (let i = 0; i < list.length; i += 6) {
+    if (list[i+4] < 0.65) continue;
+    const x = Math.round(list[i]*1000), y = Math.round(list[i+1]*1000), z = Math.round(list[i+2]*1000);
+    // Hash only to locate a slot. Equality still uses all three millimetre coordinates.
+    const hash = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
+    let slot = (hash ^ (hash >>> 16)) & mask, k = slots[slot] - 1;
+    while (k >= 0 && (coords[k] !== x || coords[k+1] !== y || coords[k+2] !== z)) {
+      slot = (slot + 1) & mask;
+      k = slots[slot] - 1;
+    }
+    if (k < 0) {
+      k = used; used += 3; slots[slot] = k + 1;
+      coords[k] = x; coords[k+1] = y; coords[k+2] = z;
+      sums[k] = sums[k+1] = sums[k+2] = 0;
+    }
+    corners[next++] = k;
+    sums[k] += list[i+3]; sums[k+1] += list[i+4]; sums[k+2] += list[i+5];
+  }
+  const normal = new THREE.Vector3();
+  for (let k = 0; k < used; k += 3) normal.fromArray(sums, k).normalize().toArray(sums, k);
+  next = 0;
+  for (const [, list] of surface) for (let i = 0; i < list.length; i += 6) {
+    if (list[i+4] < 0.65) continue;
+    const k = corners[next++];
+    list[i+3] = sums[k]; list[i+4] = sums[k+1]; list[i+5] = sums[k+2];
+  }
+}
+export type Piece = { line: number; paint: number; at: Float32Array; out: Int8Array };
+
+// Building coordinates are final town metres. Store them just once at the
+// precision used by the renderer. Street smoothing still works in doubles.
+class Corners {
+  count = 0;
+  at = new Float32Array(3 * 96);
+  out = new Int8Array(4 * 96);
+  readonly paint: number;
+  constructor(paint: number) { this.paint = paint; }
+
+  reserve(extra: number) {
+    const needed = this.count + extra;
+    if (needed * 4 <= this.out.length) return;
+    const size = Math.max(needed, this.out.length / 2);
+    const at = new Float32Array(3 * size), out = new Int8Array(4 * size);
+    at.set(this.at); out.set(this.out);
+    this.at = at; this.out = out;
+  }
+  add(p: THREE.Vector3, normal: THREE.Vector3) {
+    const { at, out } = this, n = this.count++, i = n * 3, j = n * 4;
+    at[i] = p.x; at[i + 1] = p.y; at[i + 2] = p.z;
+    out[j] = Math.round(normal.x * 127); out[j + 1] = Math.round(normal.y * 127);
+    out[j + 2] = Math.round(normal.z * 127); out[j + 3] = this.paint;
+  }
+  flat(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, normal: THREE.Vector3) {
+    const { at, out, count } = this, i = count * 3, j = count * 4;
+    this.count += 3;
+    at[i] = a.x; at[i+1] = a.y; at[i+2] = a.z;
+    at[i+3] = b.x; at[i+4] = b.y; at[i+5] = b.z;
+    at[i+6] = c.x; at[i+7] = c.y; at[i+8] = c.z;
+    out[j] = out[j+4] = out[j+8] = Math.round(normal.x * 127);
+    out[j+1] = out[j+5] = out[j+9] = Math.round(normal.y * 127);
+    out[j+2] = out[j+6] = out[j+10] = Math.round(normal.z * 127);
+    out[j+3] = out[j+7] = out[j+11] = this.paint;
+  }
+  triangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3,
+    na: THREE.Vector3, nb: THREE.Vector3, nc: THREE.Vector3) {
+    this.reserve(3);
+    if (na === nb && na === nc) return this.flat(a, b, c, na);
+    this.add(a, na); this.add(b, nb); this.add(c, nc);
+  }
+}
+
+class BuildingKit extends MeshKit {
+  readonly byPaint = new Map<number, Corners>();
+  private readonly spare = new Map<number, Corners>();
+  private last?: Corners;
+  private name?: string;
+  private readonly colour: (name: string) => number;
+
+  constructor(colour: (name: string) => number) {
+    super();
+    this.colour = colour;
+  }
+  vertices(name: string) {
+    if (this.name === name) return this.last!;
+    const paint = this.colour(name);
+    let list = this.byPaint.get(paint);
+    if (!list) this.byPaint.set(paint, list = this.spare.get(paint) ?? new Corners(paint));
+    this.name = name;
+    return this.last = list;
+  }
+  protected override emitTriangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3,
+    na: THREE.Vector3, nb: THREE.Vector3, nc: THREE.Vector3) {
+    this.vertices(this.material).triangle(a, b, c, na, nb, nc);
+  }
+
+  /** Reuse frequent paint buffers. A very large monument must not set the
+   * memory footprint of this worker for the rest of the session. */
+  reset() {
+    for (const [paint, list] of this.byPaint) {
+      list.count = 0;
+      if (list.at.byteLength + list.out.byteLength <= 64 * 1024) this.spare.set(paint, list);
+      else this.spare.delete(paint);
+    }
+    this.byPaint.clear();
+    this.name = this.last = undefined;
+  }
+}
 /** Corners `from` … `to` of a list into the arrays of a square, from corner `n` on. */
 function pack(list: readonly number[], from: number, to: number, paint: number, at: Float32Array, out: Int8Array, n: number) {
   for (let k = from * 6, a = n * 3, b = n * 4; k < to * 6; k += 6, a += 3, b += 4) {
@@ -65,7 +204,7 @@ function room(at: Float32Array) {
 /** which corner of those kept so far is found under a number made of its own: one more than its own, 0 for none (used again and again) */
 let known = new Int32Array(0);
 /** The triangles of a square, three corners each and paint by paint, laid part by part and each corner kept once. */
-function weave(at: Float32Array, out: Int8Array, { i, j, detail }: { i: number; j: number; detail: Detail }): Built {
+function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detail }: { i: number; j: number; detail: Detail }): Built {
   const corners = at.length / 3, triangles = corners / 3, side = SIDE[detail], count = PARTS * PARTS, turn = new Uint8Array(triangles), begin = new Uint32Array(count + 1);
   // (what stands on the edge of a square reaches out of it)
   const cell = (sum: number, o: number) => Math.min(PARTS - 1, Math.max(0, Math.floor((sum / 3 / side - o) * PARTS)));
@@ -76,32 +215,42 @@ function weave(at: Float32Array, out: Int8Array, { i, j, detail }: { i: number; 
   // two corners are one if the card could not tell them apart: every bit the same, so what is drawn is the same
   const bits = new Uint32Array(at.buffer, at.byteOffset, corners * 3), faces = new Uint32Array(out.buffer, out.byteOffset, corners), size = 2 ** Math.ceil(Math.log2(corners * 1.5 + 2));
   if (known.length < size) known = new Int32Array(size); else known.fill(0, 0, size);
-  const all = new Uint32Array(corners), kept = new Uint32Array(corners), runs: Built['runs'] = [], parts = new Float32Array(count * PART); let n = 0;
+  const all = corners < 65535 ? new Uint16Array(corners) : new Uint32Array(corners);
+  const kept = new Uint32Array(corners), runs: Built['runs'] = [], parts = new Float32Array(count * PART); let n = 0;
   for (let p = 0, place = 0; p < count; p++) {
-    const box = parts.subarray(p * PART, (p + 1) * PART); box.set([place, place, Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]);
+    const from = place;
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
     let run: Built['runs'][number] | null = null;
-    for (let o = begin[p]; o < begin[p + 1]; o++) for (let c = order[o] * 3, to = c + 3; c < to; c++) {
-      const x = bits[c * 3], y = bits[c * 3 + 1], z = bits[c * 3 + 2], face = faces[c];
-      let h = Math.imul(x, 0x9e3779b1) ^ Math.imul(y, 0x85ebca77) ^ Math.imul(z, 0xc2b2ae3d) ^ Math.imul(face, 0x27d4eb2f); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 13;
-      let at0 = h & (size - 1), one = known[at0];
-      for (; one; one = known[at0 = (at0 + 1) & (size - 1)]) { const k = kept[one - 1]; if (bits[k * 3] === x && bits[k * 3 + 1] === y && bits[k * 3 + 2] === z && faces[k] === face) break; }
-      if (!one) { kept[n++] = c; one = known[at0] = n; }
-      all[place] = one - 1;
-      const paint = out[c * 4 + 3];
-      if (run?.[0] === paint) run[2]++; else runs.push(run = [paint, place, 1]);
-      place++;
-      for (let a = 0; a < 3; a++) { const v = at[c * 3 + a]; if (v < box[2 + a]) box[2 + a] = v; if (v > box[5 + a]) box[5 + a] = v; }
+    for (let o = begin[p]; o < begin[p + 1]; o++) {
+      // A triangle always comes from one material list.
+      const first = order[o] * 3, paint = out[first * 4 + 3];
+      if (run?.[0] === paint) run[2] += 3; else runs.push(run = [paint, place, 3]);
+      for (let c = first; c < first + 3; c++) {
+        const x = bits[c * 3], y = bits[c * 3 + 1], z = bits[c * 3 + 2], face = faces[c];
+        let h = Math.imul(x, 0x9e3779b1) ^ Math.imul(y, 0x85ebca77) ^ Math.imul(z, 0xc2b2ae3d) ^ Math.imul(face, 0x27d4eb2f); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 13;
+        let at0 = h & (size - 1), one = known[at0];
+        for (; one; one = known[at0 = (at0 + 1) & (size - 1)]) { const k = kept[one - 1]; if (bits[k * 3] === x && bits[k * 3 + 1] === y && bits[k * 3 + 2] === z && faces[k] === face && tags[k] === tags[c]) break; }
+        if (!one) { kept[n++] = c; one = known[at0] = n; }
+        all[place++] = one - 1;
+        const a = at[c * 3], b = at[c * 3 + 1], d = at[c * 3 + 2];
+        if (a < x0) x0 = a; if (a > x1) x1 = a;
+        if (b < y0) y0 = b; if (b > y1) y1 = b;
+        if (d < z0) z0 = d; if (d > z1) z1 = d;
+      }
     }
-    box[1] = place;
+    parts.set([from, place, x0, y0, z0, x1, y1, z1], p * PART);
   }
   const own = new Float32Array(n * 3), looks = new Int8Array(n * 4), to = new Uint32Array(own.buffer), as = new Uint32Array(looks.buffer);
-  for (let k = 0; k < n; k++) { const c = kept[k]; to[k * 3] = bits[c * 3]; to[k * 3 + 1] = bits[c * 3 + 1]; to[k * 3 + 2] = bits[c * 3 + 2]; as[k] = faces[c]; }
+  const trust = new Uint8Array(n);
+  for (let k = 0; k < n; k++) { const c = kept[k]; to[k * 3] = bits[c * 3]; to[k * 3 + 1] = bits[c * 3 + 1]; to[k * 3 + 2] = bits[c * 3 + 2]; as[k] = faces[c]; trust[k] = tags[c]; }
   // (the last number of the short ones means something else to the card)
-  return { at: own, out: looks, index: n < 65535 ? Uint16Array.from(all) : all, runs, parts, ...room(own) };
+  const index = n < 65535 && all instanceof Uint32Array ? new Uint16Array(all) : all;
+  return { at: own, out: looks, trust, index, runs, parts, ...room(own) };
 }
 
-/** Whether a way is built, or is only the bare ground (yards.ts); by the river it is banked up out of the water, whatever it is of. */
-export const isBuilt = (way: TownData['streets'][number], year: number, ground: Ground) => !inLand(way, year) || way.line.some(([x, z]) => ground(x, z) < waterIn(year) + 0.35);
+/** Even an earth road needs its own grade. The yard map still supplies the worn margins and unpaved squares. */
+export const isBuilt = (way: TownData['streets'][number], year: number, ground: Ground) =>
+  isStreet(way) || !inLand(way, year) || way.line.some(([x, z]) => ground(x, z) < waterIn(year) + 0.35);
 
 export class Builder {
   /** what could not be drawn, once each */
@@ -109,6 +258,7 @@ export class Builder {
   private readonly town: TownData;
   private readonly ground: Ground;
   private readonly plots: Map<string, Plot>;
+  private spareKits?: BuildingKit[];
   /** walls and streets run through many squares: each is drawn whole and then cut up. By detail: those that are, and the pieces by square */
   private readonly cut = [0, 1, 2].map(() => ({ done: new Set<number>(), pieces: new Map<string, Piece[]>() }));
 
@@ -124,79 +274,126 @@ export class Builder {
   private paintOf(name: string) { const n = NUMBER.get(name); if (n === undefined) this.troubles.add(`no colour ${name}`); return n ?? 0; }
   private attempt(draw: () => void) { try { draw(); } catch (error) { this.troubles.add(String(error)); } }
 
+  /** Cut only the lines assigned to this worker. Other squares keep their
+   * pieces here until requested, including when a neighbouring worker asks. */
+  roads(key: string, lines: readonly number[]) {
+    const detail = this.plots.get(key)!.detail, { done, pieces } = this.cut[detail];
+    for (const line of lines) if (!done.has(line)) {
+      done.add(line);
+      this.cutLine(line, detail);
+    }
+    const mine = pieces.get(key) ?? [];
+    if (detail) pieces.delete(key);
+    return mine;
+  }
+
   /** The triangles of a square; it can be left off after each house and each street. */
-  *build(key: string): Generator<void, Built> {
+  *build(key: string, roads?: readonly Piece[]): Generator<void, Built> {
     const plot = this.plots.get(key), detail = plot?.detail ?? 0, { done, pieces } = this.cut[detail];
-    for (const line of plot?.lines ?? []) if (!done.has(line)) { done.add(line); this.cutLine(line, detail); yield; }
-    const kit = new MeshKit();
+    if (!roads) for (const line of plot?.lines ?? []) if (!done.has(line)) { done.add(line); this.cutLine(line, detail); yield; }
+    // Keep each building's evidence on its actual triangles, including
+    // balconies and eaves. A footprint lookup would also colour the street.
+    const kits = this.spareKits ?? Array.from({ length: LEVELS.length + 1 }, () => new BuildingKit(name => this.paintOf(name)));
+    // A caller can suspend this generator and start another square.
+    this.spareKits = undefined;
     const flows: Flow[] = [];
-    for (const item of plot?.items ?? []) { this.item(kit, item, detail, flows); yield; }
-    const lists = new Map([...listsOf(kit)].map(([name, list]) => [this.paintOf(name), list])), mine = pieces.get(key) ?? [];
+    const { houses, houseEvidence, monuments } = this.town;
+    for (const item of plot?.items ?? []) {
+      const code = item < houses.length ? houseEvidence?.[item] : monuments[item - houses.length].trust;
+      this.item(kits[code ? LEVELS.indexOf(grade[code]) + 1 : 0], item, detail, flows);
+      yield;
+    }
+    const lists = kits.map(kit => kit.byPaint);
+    const local = pieces.get(key) ?? [], mine = roads ?? local;
     // A neighbouring square may have cut a street first. A partial rebuild
     // must emit exactly the same triangles in the same order as a clean one.
-    if (this.lineGround) mine.sort((a, b) => a.line - b.line);
+    if (this.lineGround) local.sort((a, b) => a.line - b.line);
     let n = 0;
-    for (const list of lists.values()) n += list.length / 6;
+    for (const group of lists) for (const list of group.values()) n += list.count;
     for (const p of mine) n += p.at.length / 3;
-    const at = new Float32Array(n * 3), out = new Int8Array(n * 4);
+    const at = new Float32Array(n * 3), out = new Int8Array(n * 4), tags = new Uint8Array(n);
     n = 0;
-    for (const paint of [...new Set([...lists.keys(), ...mine.map((p) => p.paint)])].sort((a, b) => a - b)) {
-      const list = lists.get(paint) ?? [];
-      pack(list, 0, list.length / 6, paint, at, out, n); n += list.length / 6;
+    for (const paint of [...new Set([...lists.flatMap(group => [...group.keys()]), ...mine.map((p) => p.paint)])].sort((a, b) => a - b)) {
+      for (const [tag, group] of lists.entries()) {
+        const list = group.get(paint);
+        if (!list) continue;
+        const { count } = list;
+        at.set(list.at.subarray(0, count * 3), n * 3);
+        out.set(list.out.subarray(0, count * 4), n * 4);
+        tags.fill(tag, n, n + count);
+        n += count;
+      }
       for (const p of mine) if (p.paint === paint) { at.set(p.at, n * 3); out.set(p.out, n * 4); n += p.at.length / 3; }
     }
+    for (const kit of kits) kit.reset();
+    this.spareKits = kits;
     // (the larger ones are kept for good by whoever asked; near ones are let go and asked for again)
-    if (detail) pieces.delete(key);
+    if (detail || this.lineGround) pieces.delete(key);
     yield;
-    const built = weave(at, out, plot ?? { i: 0, j: 0, detail });
+    const built = weave(at, out, tags, plot ?? { i: 0, j: 0, detail });
     if (flows.length) built.flows = flows;
     return built;
   }
 
-  private item(kit: MeshKit, n: number, detail: Detail, flows: Flow[]) {
+  private item(kit: BuildingKit, n: number, detail: Detail, flows: Flow[]) {
     const { town, ground } = this;
     // (as if each had a kit of its own)
     kit.material = 'default'; kit.lift = null;
     if (n < town.houses.length) return this.attempt(() => buildHouse(kit, town.houses[n], town.year, detail, ground));
     const it = town.monuments[n - town.houses.length], draw = MONUMENTS[it.kind];
     if (!draw) return void this.troubles.add(`no drawing for ${it.kind}`);
-    const own = new MeshKit(), to = frameOf(it.at, it.turn, it.floor), turn = new THREE.Matrix3().setFromMatrix4(to), v = new THREE.Vector3(), lists = listsOf(kit);
+    const own = new MeshKit(), to = frameOf(it.at, it.turn, it.floor), turn = new THREE.Matrix3().setFromMatrix4(to);
+    const v = new THREE.Vector3(), normal = new THREE.Vector3();
     if (!detail) collectFlows(own, flows, to);
     this.attempt(() => draw(own, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year));
     for (const [name, list] of listsOf(own)) {
-      let all = lists.get(name);
-      if (!all) lists.set(name, all = []);
+      const all = kit.vertices(name);
+      all.reserve(list.length / 6);
       for (let k = 0; k < list.length; k += 6) {
-        v.fromArray(list, k).applyMatrix4(to); all.push(v.x, v.y, v.z);
-        v.fromArray(list, k + 3).applyMatrix3(turn); all.push(v.x, v.y, v.z);
+        all.add(v.fromArray(list, k).applyMatrix4(to), normal.fromArray(list, k + 3).applyMatrix3(turn));
       }
     }
   }
 
   /** A wall or a street of one detail, each triangle to the square its middle is in. */
   private cutLine(n: number, detail: Detail) {
-    const { town } = this, ground = this.lineGround?.(n, detail) ?? this.ground, kit = new MeshKit(), side = SIDE[detail], { pieces } = this.cut[detail];
-    this.attempt(() => { if (n < town.walls.length) buildWall(kit, town.walls[n], ground, detail, town.year); else { const way = town.streets[n - town.walls.length]; if (isBuilt(way, town.year, ground)) buildWay(kit, way, ground, detail, town.year, town.streets); } });
+    const { town } = this, ground = this.lineGround?.(n, detail) ?? this.ground, side = SIDE[detail], { pieces } = this.cut[detail];
     const mine: Plot[] = [];
+    const save = (k: number, paint: number, at: Float32Array, out: Int8Array) => {
+      const j = (k & 65535) << 16 >> 16, i = Math.round((k - j) / 65536); let key = keyOf(detail, i, j);
+      if (!this.plots.get(key)?.lines.includes(n)) {
+        // it reaches further than was thought (ASIDE, ONWARD): drawn with the nearest of its squares, or it would be a hole
+        if (!mine.length) for (const plot of this.plots.values()) if (plot.detail === detail && plot.lines.includes(n)) mine.push(plot);
+        key = mine.reduce((a, b) => Math.hypot(b.i - i, b.j - j) < Math.hypot(a.i - i, a.j - j) ? b : a).key;
+        this.troubles.add(`${n < town.walls.length ? town.walls[n].id : town.streets[n - town.walls.length].id} reaches out of its squares`);
+      }
+      const here = pieces.get(key), piece = { line: n, paint, at, out };
+      if (here) here.push(piece); else pieces.set(key, [piece]);
+    };
+    const wall = n < town.walls.length, way = town.streets[n - town.walls.length];
+    const kit = wall || way.kind === 'steps' ? new LineKit(side, name => this.paintOf(name)) : new MeshKit();
+    this.attempt(() => {
+      if (wall) return buildWall(kit, town.walls[n], ground, detail, town.year);
+      if (!isBuilt(way, town.year, ground)) return;
+      buildWay(kit, way, ground, detail, town.year, town.streets, town.quarters);
+      if (way.kind !== 'steps') smoothStreet(listsOf(kit), isStreet(way));
+    });
+    if (kit instanceof LineKit) {
+      for (const group of kit.groups.values()) for (const [k, list] of group) {
+        save(k, list.paint, list.at.slice(0, list.count * 3), list.out.slice(0, list.count * 4));
+      }
+      return;
+    }
     for (const [name, list] of listsOf(kit)) {
-      if (town.year === 2026 && n >= town.walls.length && /^(asphalt|busAsphalt|marble|setts|stone)$/.test(name)) smoothStreet(list);
       const paint = this.paintOf(name), by = new Map<number, number[]>();
       for (let t = 0; t < list.length; t += 18) {
         const i = Math.floor((list[t] + list[t + 6] + list[t + 12]) / 3 / side), j = Math.floor((list[t + 2] + list[t + 8] + list[t + 14]) / 3 / side), k = i * 65536 + j, those = by.get(k);
         if (those) those.push(t); else by.set(k, [t]);
       }
       for (const [k, those] of by) {
-        const j = (k & 65535) << 16 >> 16, i = Math.round((k - j) / 65536); let key = keyOf(detail, i, j);
-        if (!this.plots.get(key)?.lines.includes(n)) {
-          // it reaches further than was thought (ASIDE, ONWARD): drawn with the nearest of its squares, or it would be a hole
-          if (!mine.length) for (const plot of this.plots.values()) if (plot.detail === detail && plot.lines.includes(n)) mine.push(plot);
-          key = mine.reduce((a, b) => Math.hypot(b.i - i, b.j - j) < Math.hypot(a.i - i, a.j - j) ? b : a).key;
-          this.troubles.add(`${n < town.walls.length ? town.walls[n].id : town.streets[n - town.walls.length].id} reaches out of its squares`);
-        }
         const at = new Float32Array(those.length * 9), out = new Int8Array(those.length * 12);
         those.forEach((t, m) => pack(list, t / 6, t / 6 + 3, paint, at, out, m * 3));
-        const here = pieces.get(key), piece = { line: n, paint, at, out };
-        if (here) here.push(piece); else pieces.set(key, [piece]);
+        save(k, paint, at, out);
       }
     }
   }
@@ -205,4 +402,4 @@ export class Builder {
 /** All of it at once. */
 export function whole(run: Generator<void, Built>): Built { for (;;) { const step = run.next(); if (step.done) return step.value; } }
 /** The memory of a square's triangles, to be handed over instead of copied. */
-export const handed = ({ at, out, index, parts }: Built) => [at.buffer, out.buffer, index.buffer, parts.buffer];
+export const handed = ({ at, out, trust, index, parts }: Built) => [at.buffer, out.buffer, trust.buffer, index.buffer, parts.buffer];

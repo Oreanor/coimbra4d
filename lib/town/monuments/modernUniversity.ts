@@ -1,16 +1,17 @@
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { buildCoimbraTower } from '../../../src/world3d/landmarks/coimbraTower.ts';
 import { rect, swept, turned } from '../../../src/world3d/landmarks/parts.ts';
-import { quadOf, shell } from '../../../src/world3d/landmarks/wingParts.ts';
 import type { Builder } from '../build.ts';
 import { library } from './joanina.ts';
+import { saoPedro } from './saoPedro.ts';
+import { ironGate, gateVault } from './portaFerrea.ts';
 import { escolas } from './escolas.ts';
 import { balcony, belfry, boxFaces, crossOn, facade, fan, finial, footOf, front, ledge, pilaster, placeOf, portal, rail, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type MeshKit, type Part, type Row, type Skin } from './modernParts.ts';
 
 // Paco das Escolas, the palace the university has had since 1537: eight volumes, each with its own years, drawn in one frame off today's
 // outline on the map, in metres, looked at from the open south side: the origin is in the middle of the court's south edge and the front
 // looks to 168.2 degrees. So `size` does not stretch them. Heights are off photographs beside the tower, 34 m to its rail (Frith 2627;
-// Novais 1930s; air views c. 1935 and 1964 in docs/coimbra-timeline/images).
+// Novais 1930s; air views c. 1935 and 1964 in sites/coimbra-timeline/images).
 
 export const PALACE: Complex = { at: [-18, 234], turn: 168.2, floor: 99.4 };
 /**
@@ -78,13 +79,16 @@ function passage(kit: MeshKit, a: readonly [number, number], b: readonly [number
   kit.material = 'white'; for (const s of [-1, 1]) kit.quad(f.at(s * half, foot, 0), f.at(s * half, top, 0), f.at(s * half, top, -out - 0.6), f.at(s * half, foot, -out - 0.6), f.at(s, 0, 0).sub(f.at(0, 0, 0)));
   kit.material = 'stone'; kit.quad(f.at(-half, top, 0), f.at(half, top, 0), f.at(half, top, -out - 0.6), f.at(-half, top, -out - 0.6), UP);
   ledge(f, -half, half, sill - 0.28, sill, 0.18, detail); ledge(f, -half, half, top - 0.5, top, 0.2, detail);
-  for (const k of [-0.5, 0.5]) f.block(k * bay - 0.6, k * bay + 0.6, arches[0].spring - 0.3, arches[0].spring, 0, 0.14);
+  for (const k of [-0.5, 0.5]) {
+    kit.material = 'stoneDark'; f.block(k * bay - .5, k * bay + .5, foot, arches[0].spring, 0, .08);
+    kit.material = 'stone'; f.block(k * bay - .63, k * bay + .63, arches[0].spring - .3, arches[0].spring, 0, .2);
+  }
   teeth(f, -half, half, top, detail);
 }
 
 /** university: the palace's ranges round its court: great hall, rectory, law school, S. Pedro; the court with its walls over the river. */
 export const university: Builder = (own, it, land, detail, year) => within(own, PALACE_PARTS.university, land, (kit, ground) => {
-  const two: Row[] = [window(1.3, 1.5, 0.55), window(6.4, 2.5, 0.7, { head: 'ledge' })], T = detail === 2, far = 3;
+  const T = detail === 2, far = 3;
   // the court: gravel, with a stone walk along its sides, held up by a wall over the river and one over the lane under the library
   escolas(kit, yard, detail, year);
   walling(kit, [-31.6, 2.6], [32.4, 2.6], 0.7, ground, 'white', detail, { top: [yard(-31.6, 2.6) + 0.95, yard(32.4, 2.6) + 0.95], cope: 'stone' });
@@ -92,35 +96,72 @@ export const university: Builder = (own, it, land, detail, year) => within(own, 
   const west: [number, number, number][] = T ? [[-38.8, 2.6, 0]] : [[-38.8, -16.2, 0.95], [-16.2, -7, year >= 1691 ? -0.02 : 0.95], [-7, 2.6, 0.95]];
   for (const [a, b, top] of west) walling(kit, [-31.4, a], [-31.4, b], 0.7, ground, 'white', detail, { top: [yard(-31.4, a) + top, yard(-31.4, b) + top], cope: 'stone' });
   // the great hall under its high roof, and the range to the corner; their fronts look on the gallery of the Via Latina
-  const court: Row[] = [{ y: 3.62, t: 6.1, w: 0.62, back: 'door', only: (i) => i % 2 === 0 }, window(7.75, 2.2, 0.62, { bars: [2, 3], head: 'ledge', rail: false })], arched = year >= ARCHES, behind = (mid: number) => (face: string, u: number) => face === 'f' && (u + mid < -25.5 || Math.abs(u + mid - 1) < 6);
-  wing(kit, { box: [-34, -119, 1, -100.4], eaves: 12.2, rise: 8.2, skin: WHITE, step: 4.4, faces: { b: T && arched ? [] : arched ? [window(-1, 1.6, 0.5, { minor: true }), window(2.5, 1.9, 0.6)] : [window(1.4, 1.2, 0.45, { minor: true }), window(6.4, 2.2)], f: court, r: [], l: [] }, bands: [[11.2, 0.35, 0.12]], hide: 'l', cellar: false, far, leave: behind(-16.5) }, ground, detail);
-  wing(kit, { box: [1, -116.6, 36, -100.4], eaves: 11.6, rise: 6.2, skin: WHITE, step: 4.4, faces: { b: T && arched ? [] : [window(-1.2, 1.5, 0.5, { minor: true }), window(2.3, 2.1, 0.6), window(6.35, 2.8, 0.65, { rail: true, head: 'ledge' })], f: court, l: [] }, bands: [[10.7, 0.35, 0.12]], hide: 'lr', cellar: false, far, leave: (face, u, y) => behind(18.5)(face, u) || arched && face === 'b' && y > 6 && 18.5 - u < 17 }, ground, detail);
+  const arched = year >= ARCHES;
+  wing(kit, { box: [-34, -119, 1, -100.4], eaves: 12.2, rise: 8.2, skin: WHITE, step: 4.4, faces: { b: arched ? [] : [window(1.4, 1.2, .45, { minor: true }), window(6.4, 2.2)] }, bands: [[11.2, .35, .12]], hide: 'lf', cellar: false, far }, ground, detail);
+  wing(kit, { box: [1, -116.6, 36, -100.4], eaves: 11.6, rise: 6.2, skin: WHITE, step: 4.4, faces: { b: [window(-1.2, 1.5, .5, { minor: true }), window(2.3, 2.1), window(6.35, 2.8, .65, { rail: true, head: 'ledge' })] },
+    bands: [[10.7, .35, .12]], hide: 'lrf', cellar: false, far: 2, leave: (_, u) => arched && 18.5 - u < 17 }, ground, detail);
+  // DES.00041363. Only the east half repeats the upper axes on the
+  // gallery itself. West of the portico the wall is blind past the door.
+  const hall = facade(kit, 0, -100.4, 0, 1), foot = footOf(ground, [-34, -101, 36, -100.4]);
+  const upper = window(7.75, 2.22, .71, { bars: [4, 5], head: 'ledge' });
+  for (const [a, b, h, east] of [[-26, -5, 12.2, 0], [7, 32, 11.6, 1]]) {
+    const lower = window(3.66, 2.49, .69, east ? { bars: [4, 5] } : { back: 'door', only: i => i === 0 });
+    front(hall, a, b, foot, h, [lower, upper], WHITE, detail, { n: 5, cellar: false, far: 2 });
+  }
+  kit.material = 'white';
+  for (const [a, b, h] of [[-34, -26, 12.2], [-5, 1, 12.2], [1, 7, 11.6], [32, 36, 11.6]]) hall.panel(a, b, foot, h, 0);
+  if (!T) {
+    kit.material = 'stone';
+    ledge(hall, -34, 1, 11.78, 12.2, .25, detail);
+    ledge(hall, 1, 36, 11.18, 11.6, .25, detail);
+  }
   // its end stands 2.6 m past the corner pavilion, over the easternmost tower
   { const f = facade(kit, 36, -115.3, 1, 0); kit.material = 'white'; f.panel(-1.3, 1.3, footOf(ground, [35, -116.6, 36, -114]), 11.6, 0); kit.material = 'stone'; if (!T) { ledge(f, -1.3, 1.3, 10.7, 11.05, 0.12, detail); ledge(f, -1.3, 1.3, 11.18, 11.6, 0.25, detail); } }
   // the ranges round the small court in the north-west: rectory, then the law school
   ring(kit, {
-    box: [-71, -121.2, -31, -62.4], court: [-55, -105, -43.4, -89.6], eaves: 12.2, rise: 6, step: 4.2, skin: WHITE, rows: [window(1.5, 1.1, 0.5, { minor: true }), window(6.2, 2.5, 0.7)], inner: T ? [] : two, bands: [[4.6, 0.3, 0.12], [11.2, 0.35, 0.12]], quoins: 0.9,
-    faces: { r: two.map((r) => ({ ...r, w: 0.62 })), b: [window(-3.4, 2.1, 0.7, { bars: [4, 4] }), window(2.7, 3.1, 0.75, { bars: [4, 4] })] }, leave: (face, u) => face === 'r' && u < -9, far: T ? 2 : far,
+    box: [-71, -121.2, -31, -62.4], court: [-55, -105, -43.4, -89.6], eaves: 12.2, rise: 6, step: 5.85, skin: WHITE, rows: [], cellar: false, hide: 'r',
+    // Five by four openings on DES.00041334. Portugal-174 shows the
+    // proposal for the windows above the cloister, not a second arcade.
+    arcades: T ? [] : [{ step: 3, spring: 2.35, rise: 1.22, top: 4.1, w: 1.28, deep: 2.3 }],
+    innerStep: 3.8, inner: T ? [] : [window(4.85, 2.1, .6, { head: 'ledge' }), window(8.67, 1.74, .6)],
+    bands: [[4.6, 0.3, 0.12], [11.2, 0.35, 0.12]], quoins: 0.9,
+    faces: {
+      l: [window(-3.2, 1.95, .53, { only: i => i < 6, minor: true }), window(1.5, 1.86, .65, { only: i => i > 1 }), window(6.2, 2.94, .74)],
+      b: [window(-3.4, 1.92, .63), window(1.1, 1.85, .62), window(5.8, 3.1, .78, { bars: [4, 4] })],
+    }, leave: (face, u) => face === 'b' && u < -6, far: T ? 2 : far,
   }, ground, detail);
+  // DES.00041357. The only four paired axes on the court return are
+  // between the ornate door and the clock tower. Keep both ends blank.
+  const westFace = facade(kit, -31, 0, 1, 0), base = footOf(ground, [-32, -121.2, -31, -62.4]);
+  kit.material = 'white';
+  westFace.panel(62.4, 80.75, base, 12.2, 0); westFace.panel(96.75, 121.2, base, 12.2, 0);
+  front(westFace, 80.75, 96.75, base, 12.2, [window(1, 1.6, .56), window(4.14, 3.04, .74, { head: 'ledge', bars: [3, 5] })],
+    WHITE, detail, { n: 4, far: 1, cellar: false });
+  if (!T) { kit.material = 'stone'; ledge(westFace, 62.4, 100.4, 11.76, 12.2, .24, detail); }
   if (!T) { const f = facade(kit, -31, -78.6, 1, 0); portal(f, { half: 1.1, top: 2.9, beam: 4.2, gable: 'none' }, 'stone', detail); if (detail === 0) balcony(f, 0, 2.2, 4.36, 'stone', 1); portal(f, { half: 0.8, top: 6.9, beam: 7.7, y0: 4.36, gable: 'round', columns: 0 }, 'stone', detail); kit.material = 'stone'; steps(f, 0, 1.4, 0, yard, detail, { landing: 0.9 }); }
-  // S. Pedro along the east (from 1574), its doorway of 1713 carried round from the street to the court about 1860 (before that: sao-pedro-college), the corner pavilion with its two steeples; the gate stands between them
-  const three = [window(0.9, 1.5, 0.55), window(4.1, 1.6, 0.6), window(7.7, 1.9, 0.62)];
-  wing(kit, { box: [32.4, -77.4, 45.9, 2.6], eaves: 11.2, rise: 3.6, skin: WHITE, step: 3.35, rows: three, faces: { b: [] }, bands: [[10.3, 0.3, 0.12]], quoins: 0.8, far, leave: (face, u) => (year < 1860 ? face === 'r' && Math.abs(u - 32.6) < 2.6 : face === 'l' && Math.abs(u + 8) < 2.6) }, ground, detail);
-  if (year >= 1860) { const f = facade(kit, 32.4, -45.4, -1, 0); portal(f, { half: 1.2, top: 3.3, beam: 5, gable: 'none' }, 'stone', detail); portal(f, { half: 0.7, top: 7, beam: 8, y0: 5, gable: 'round', columns: detail === 0 ? 1 : 0, r: 0.16, out: 0.4 }, 'stone', detail); kit.material = 'stone'; steps(f, 0, 1.5, 0, yard, detail, { landing: 0.9 }); }
-  wing(kit, { box: [32.4, -114, 47.4, -87.6], eaves: 12.8, rise: 4.4, skin: WHITE, step: 3.8, rows: [window(0.9, 1.7, 0.6), window(4.5, 1.8, 0.6), window(8.4, 2.6, 0.7, { rail: detail === 0 })], faces: { f: [] }, bands: [[3.7, 0.3, 0.12], [7.6, 0.35, 0.15]], quoins: 0.9, far: 2 }, ground, detail);
-  for (const z of [-111.6, -90]) {
-    kit.material = 'white'; kit.box(45, z, 12.6, 14, 2.4, 2.4);
-    if (!T) { kit.material = 'stone'; turned(kit, 45, z, [[3.35, 13.75], [3.7, 14]], 4, Math.PI / 4); }
-    kit.material = 'tile'; turned(kit, 45, z, [[3.7, 14], [0, 18.6]], 4, Math.PI / 4);
-    kit.material = 'stone'; finial(kit, 45, z, 18.2, 1.6, detail);
-  }
+  saoPedro(kit, ground, yard, detail, year);
   teeth(facade(kit, -15.5, -100.4, 0, 1), -10.5, 10.4, 12.2, detail); teeth(facade(kit, 20, -100.4, 0, 1), -12.8, 12, 11.6, detail); teeth(facade(kit, -31, -88, 1, 0), -11.6, 11.8, 12.2, detail); teeth(facade(kit, 32.4, -102, -1, 0), -1.4, 11.6, 12.8, detail);
   // the north: merlons along the eaves; between the round towers (older than all this: a volume of their own, alcacova 'towers') a passage built out on nine arches
   const N = [-43.1, -22.5, -2.8, 16.5], Z = [-121.5, -119.8, -118, -116.6];
   teeth(facade(kit, 27, -116.6, 0, -1), -5.2, 7.8, 11.6, detail); teeth(facade(kit, -58, -121.2, 0, -1), -11.8, 12.8, 12.2, detail);
   if (!arched) { teeth(facade(kit, -16.5, -119, 0, -1), -17.3, 14, 12.2, detail); teeth(facade(kit, 9, -116.6, 0, -1), -5.4, 7.8, 11.6, detail); }
-  for (let i = 0; i < 3 && arched; i++) passage(kit, [N[i], Z[i]], [N[i + 1], Z[i + 1]], ground, detail, [6, 5, 6][i]);
-  if (!T) { const f = facade(kit, -58, -121.2, 0, -1); kit.material = 'stone'; f.block(-11.8, 12.9, 6.95, 7.2, 0, 0.7); rail(f, -11.8, 12.9, 7.2, 0.95, 0.6, 'iron', detail, false); }
+  for (let i = 0; i < 3 && arched; i++) {
+    passage(kit, [N[i], Z[i]], [N[i + 1], Z[i + 1]], ground, detail, [6, 5, 6][i]);
+    // Narrow lights recessed behind the arcade. Place them within
+    // each clear span, not on the axes of a different range behind it.
+    if (!T) for (let k = -1; k <= 1; k++) {
+      const x = (N[i] + N[i + 1]) / 2 + k * (N[i + 1] - N[i] - 3.2) / 3;
+      const z = x < -31 ? -121.2 : x < 1 ? -119 : -116.6;
+      const f = facade(kit, x, z, 0, -1);
+      for (const y of [-1, 2.35]) {
+        if (ground(x, z - .4) > y || (y < 0 && k === 0 && i === 1)) continue;
+        kit.material = 'stone'; f.panel(-.75, .75, y - .15, y + 1.68, .06);
+        kit.material = 'glass'; f.panel(-.57, .57, y, y + 1.52, .09);
+        kit.material = 'white'; f.panel(-.03, .03, y, y + 1.52, .12); f.panel(-.57, .57, y + .73, y + .79, .12);
+      }
+    }
+  }
+  if (!T) { const f = facade(kit, -58, -121.2, 0, -1); kit.material = 'stone'; f.block(-11.8, 12.9, 9.55, 9.8, 0, 0.7); rail(f, -11.8, 12.9, 9.8, 0.95, 0.6, 'iron', detail, false); }
 });
 
 /** An iron rail from one height to another along a face. */
@@ -129,6 +170,26 @@ function slant(f: Facade, u0: number, y0: number, u1: number, y1: number, h: num
   const { kit, at, out } = f, n = detail ? 1 : Math.max(1, Math.round(Math.abs(u1 - u0) / 0.32)), y = (t: number) => y0 + (y1 - y0) * t, u = (t: number) => u0 + (u1 - u0) * t, both = (a: number, b: number, lo: number, hi: number) => { for (const s of [1, -1]) kit.quad(at(u(a), y(a) + lo, d + s * 0.02), at(u(b), y(b) + lo, d + s * 0.02), at(u(b), y(b) + hi, d + s * 0.02), at(u(a), y(a) + hi, d + s * 0.02), out.clone().multiplyScalar(s)); };
   kit.material = 'iron'; both(0, 1, h - 0.07, h); if (!detail) both(0, 1, 0.12, 0.17);
   if (!detail) for (let i = 0; i <= n; i++) { const t = i / n, w = 0.016 / Math.abs(u1 - u0); both(Math.max(0, t - w), Math.min(1, t + w), 0, h); }
+}
+
+/** Curved lozenges between two rails, visible on world-82 and heritage at 00:16. */
+function galleryRail(f: Facade, a: number, b: number, y: number, d: number, detail: Detail) {
+  if (detail) return rail(f, a, b, y, .95, d, 'iron', detail, false);
+  const { kit, at } = f, n = Math.round((b - a) / .56), pitch = (b - a) / n;
+  kit.material = 'iron';
+  for (const h of [.07, .91]) f.block(a, b, y + h - .036, y + h + .036, d - .045, d + .045);
+  for (let i = 0; i < n; i++) {
+    const u = a + (i + .5) * pitch;
+    for (const s of [-1, 1]) {
+      const line = [[0, .08], [.39, .37], [.43, .52], [.37, .65], [0, .91]];
+      for (let j = 1; j < line.length; j++) {
+        const point = (k: number, side: number) => at(u + s * line[k][0] * pitch + side * .026, y + line[k][1], d);
+        const q = [point(j - 1, -1), point(j - 1, 1), point(j, 1), point(j, -1)] as const;
+        kit.quad(...q, f.out);
+        kit.quad(...q, f.out.clone().negate());
+      }
+    }
+  }
 }
 
 /**
@@ -140,12 +201,27 @@ export const viaLatina: Builder = (own, it, land, detail) => within(own, PALACE_
   const from = -26, to = 32, cx = 1, deck = 3.6, T = detail === 2, face = facade(kit, 0, -97.2, 0, 1), old = it.look?.state === 'old', gap: [number, number] = old ? [cx - 3, cx + 3] : [cx - 8.6, cx + 8.6];
   const slab = (y: number, matter: string, down = false) => { kit.material = matter; kit.quad(v3(from, y, -100.7), v3(to, y, -100.7), v3(to, y, -97), v3(from, y, -97), down ? v3(0, -1, 0) : UP); };
   if (old) front(face, from, to, -1.5, deck, [{ y: 0.05, t: 1.7, w: 1.35, rise: 0.8, back: 'stoneDark', frame: 0.25 }], WHITE, detail, { step: 4.1, cellar: false, inset: 0.7, hide: (u) => Math.abs(u - cx) < 4 });
-  else front(face, from, to, -1.5, deck, [window(0.9, 1.2, 0.5, { bars: [2, 2] })], WHITE, detail, { step: 4.1, cellar: false, hide: (u) => Math.abs(u - cx) < 9.4 });
+  else {
+    // The two flights against the end walls flank the low barred lights.
+    // DES.00041363 and 40837, Chiado 596 and Novais (makers-107).
+    for (const [a, b, count, door] of [[from, -7.6, 4, 0], [9.6, to, 5, 4]]) {
+      front(face, a, b, -1.5, deck, [window(.62, 1.79, .76, { rise: .24, bars: [4, 5], only: i => i !== door })], WHITE, detail, { n: count, cellar: false, far: 2 });
+      portal(face, { u: a + (b - a) * (door + .5) / count, half: .76, top: 2.22, beam: 2.82, columns: 0, gable: 'none' }, 'stone', detail);
+    }
+    kit.material = 'white'; face.panel(-7.6, 9.6, -1.5, deck, 0);
+  }
   kit.material = 'white';
   for (const [u, s] of [[from, -1], [to, 1]]) kit.quad(v3(u, -1.5, -100.7), v3(u, deck, -100.7), v3(u, deck, -97.2), v3(u, -1.5, -97.2), v3(s, 0, 0));
   slab(deck, 'paving');
   const posts = (each: (u: number) => void) => { for (const [a, b] of [[from, gap[0]], [gap[1], to]]) for (let i = 0, n = Math.round((b - a) / 3.3); i <= n; i++) each(a + 0.25 + (b - a - 0.5) * i / n); };
-  for (const [a, b] of [[from, gap[0]], [gap[1], to]]) rail(face, a, b, deck, 0.95, -0.12, old ? 'timber' : 'iron', detail, false);
+  for (const [a, b] of [[from, gap[0]], [gap[1], to]]) {
+    if (old) rail(face, a, b, deck, .95, -.12, 'timber', detail, false);
+    else {
+      const centre = a===from ? -23.6 : 29.4;
+      galleryRail(face, a, centre-1.4, deck, -.12, detail);
+      galleryRail(face, centre+1.4, b, deck, -.12, detail);
+    }
+  }
   if (old) {
     // posts under a lean-to roof, one straight stair in the middle
     kit.material = 'timber'; if (!T) posts((u) => { if (detail) face.panel(u - 0.1, u + 0.1, deck, 6.9, -0.12); else kit.box(u, -97.4, deck, 6.9, 0.1, 0.1, [false, false]); });
@@ -157,7 +233,7 @@ export const viaLatina: Builder = (own, it, land, detail) => within(own, PALACE_
   slab(7.5, 'stone'); if (!T) slab(7.15, 'plaster', true);
   kit.material = 'stone'; face.block(from, to, 7.15, 7.5, -0.3, 0.25);
   for (const [u, s] of [[from, -1], [to, 1]]) kit.quad(v3(u, 7.15, -100.7), v3(u, 7.5, -100.7), v3(u, 7.5, -97), v3(u, 7.15, -97), v3(s, 0, 0));
-  for (const [a, b] of [[from, gap[0] + 2.3], [gap[1] - 2.3, to]]) rail(face, a, b, 7.5, 0.95, 0.1, 'iron', detail, false);
+  for (const [a, b] of [[from, gap[0] + 2.3], [gap[1] - 2.3, to]]) galleryRail(face, a, b, 7.5, .1, detail);
   if (!T) posts((u) => { kit.material = 'stone'; if (detail) { face.panel(u - 0.13, u + 0.13, deck, 7.15, -0.12); return; } face.block(u - 0.22, u + 0.22, deck, deck + 0.95, -0.34, 0.1); turned(kit, u, -97.32, [[0.18, 4.55], [0.14, 6.85], [0.24, 7.15]], 8); });
   // three arches under a gable before the doors of the great hall
   const z0 = -96.3, p = facade(kit, cx, z0, 0, 1), h = 6.1, D = 4.4;
@@ -206,36 +282,60 @@ export const viaLatina: Builder = (own, it, land, detail) => within(own, PALACE_
   // a flight at either end of the gallery
   for (const x of [-23.6, 29.4]) {
     const g = facade(kit, x, -97.2, 0, 1);
-    steps(g, 0, 1.4, deck, () => 0, detail, { landing: 0.3, run: 0.3, rise: 0.18, spread: false });
+    // Straight between the two existing parapets, even for this 3.6 m rise.
+    // The generic high-door fallback would turn it across the facade.
+    kit.material = 'stone';
+    for (let i=0;i<20;i++) g.block(-1.4,1.4,-.6,deck-i*.18,0,.3+i*.3375);
     for (const s of [-1, 1]) walling(kit, [x + s * 1.5, -97.2], [x + s * 1.5, -90.4], 0.22, () => 0, 'stone', detail, { top: [deck + 0.75, 0.75] });
   }
 });
 
-/** Two orders of a gate, the upper with its saint between scrolls: Porta Ferrea. */
-function ironGate(kit: MeshKit, x: number, z: number, nx: number, half: number, detail: Detail) {
-  const f = facade(kit, x, z, nx, 0);
-  kit.material = 'stone';
-  if (detail === 2) { shaped(f, 0, [[half * 0.7, 6.8], [half * 0.55, 11.6], [0, 13.2]], 0, 0.6, true); return; }
-  for (const s of [-1, 1]) {
-    f.block(Math.min(s * 2, s * half), Math.max(s * 2, s * half), -1, 1.1, 0, 1);
-    for (const u of [2.45, half - 0.5]) { const p = f.at(s * u, 0, 0.6); if (detail === 0) turned(kit, p.x, p.z, [[0.36, 1.1], [0.36, 1.5], [0.3, 1.6], [0.26, 6.5], [0.4, 6.8], [0.4, 7]], 8); else f.block(s * u - 0.3, s * u + 0.3, 1.1, 7, 0, 0.9); }
-    const p = f.at(s * (half - 0.7), 0, 0.5); finial(kit, p.x, p.z, 8.6, 2.2, detail);
-  }
-  f.block(-half, half, 7, 8.2, 0, 1); f.block(-half - 0.2, half + 0.2, 8.2, 8.6, 0, 1.25);
-  f.block(-2, 2, 6.2, 7, -0.2, 0.55);
-  shaped(f, 0, [...scroll(half * 0.72, 1.55, 8.6, 10.2, detail ? 2 : 5), [1.55, 12], [1.85, 12.05], [1.85, 12.35]], 0, 0.55, true);
-  shaped(f, 0, round(1.85, 12.35, 1.1, detail ? 3 : 6), 0, 0.6, true);
-  kit.material = 'stoneDark'; f.fill({ u: 0, half: 0.5, y0: 8.9, spring: 11, rise: 0.5 }, 0.57, 5);
-  kit.material = 'stoneOld'; const p = f.at(0, 0, 0.75); robed(kit, p.x, p.z, 9, 1.9, detail);
-}
 /** portaFerrea: the gate with its passage, 1633-34, after Antonio Tavares's design, by Isidro Manuel (Pimentel, A Morada da Sabedoria). */
-export const portaFerrea: Builder = (own, _it, land, detail) => within(own, PALACE_PARTS.portaFerrea, land, (kit) => {
-  // face 0 to the town, face 2 to the court
-  const q = quadOf(32.4, -87.7, 45.4, -77.3), turnedQ = [q[1], q[2], q[3], q[0]] as const;
-  kit.material = 'white'; shell(kit, turnedQ, -1.5, 9.4, detail, { ways: [{ a: 0, b: 0, half: 1.9, spring: 4.6 }], head: 7, reveal: 'stone' });
+export const portaFerrea: Builder = (own, _it, land, detail, year) => within(own, PALACE_PARTS.portaFerrea, land, (kit) => {
+  // The roof continues from São Pedro. The sculptures stand against
+  // white masonry, not silhouetted against the sky (Bonney, world-308).
+  for (const [x, nx] of [[32.4, -1], [45.4, 1]]) {
+    const f = facade(kit, x, -82.5, nx, 0);
+    kit.material = 'white';
+    f.panel(-5.2, -1.9, -1.5, 6.2, 0);
+    f.panel(1.9, 5.2, -1.5, 6.2, 0);
+    f.panel(-5.2, 5.2, 6.2, 11.6, 0);
+    if (nx < 0 && detail < 2) for (const u of [-2.7, 2.7]) {
+      kit.material = 'stone'; f.panel(u - .48, u + .48, 9.968, 11.023, .05);
+      kit.material = 'glass'; f.panel(u - .34, u + .34, 10.101, 10.89, .08);
+      kit.material = 'white'; f.panel(u - .34, u + .34, 10.454, 10.516, .093);
+    }
+  }
+  for (const s of [-1, 1]) {
+    kit.material = 'white'; facade(kit, 38.9, -82.5 + s * 5.2, 0, s).panel(-6.5, 6.5, -1.5, 11.6, 0);
+    kit.material = 'stone'; facade(kit, 38.9, -82.5 + s * 1.9, 0, -s).panel(-6.5, 6.5, -1.5, 6.2, 0);
+  }
+  gateVault(kit, detail);
   kit.material = 'tile';
-  for (const s of [-1, 1]) kit.quad(v3(38.9 + s * 6.9, 9.4, -88), v3(38.9, 11.6, -88), v3(38.9, 11.6, -77), v3(38.9 + s * 6.9, 9.4, -77), v3(s * 0.3, 1, 0));
-  kit.material = 'white'; for (const [z, s] of [[-87.7, -1], [-77.3, 1]]) kit.tri(v3(32.4, 9.4, z), v3(45.4, 9.4, z), v3(38.9, 11.5, z), v3(0, 0, s));
+  const joined = year >= 1698, end = joined ? -77.4 : -77, ridge = joined ? 39.15 : 38.9;
+  // Set the eaves back behind the carved frieze. With a continuous
+  // overhang the tiles pierced the head above the king's niche.
+  for (const s of [-1, 1]) for (const [a, b, setback] of [[-88, -84.18, 0], [-84.18, -80.82, .099], [-80.82, end, 0]]) {
+    const r = (z: number) => 38.9 + (ridge - 38.9) * (z + 88) / (end + 88);
+    const lip = (z: number) => {
+      const eave = r(z) + s * (6.9 + (joined ? .3 * (z + 88) / (end + 88) : 0));
+      return v3(eave + (r(z) - eave) * setback, 11.6 + 3 * setback, z);
+    };
+    kit.quad(lip(a), v3(r(a), 14.6, a), v3(r(b), 14.6, b), lip(b), v3(s * .3, 1, 0));
+    kit.material = 'white';
+    kit.quad(lip(a), lip(b), v3(38.9, 11.6, b), v3(38.9, 11.6, a), v3(0, -1, 0));
+    kit.material = 'tile';
+  }
+  kit.material = 'white';
+  if (detail < 2) for (const [x, nx] of [[32.4, -1], [45.4, 1]]) {
+    const f = facade(kit, x, -82.5, nx, 0);
+    kit.material = 'stone'; ledge(f, -5.2, 5.2, 11.28, 11.611, .414, detail);
+  }
+  kit.material = 'white';
+  kit.tri(v3(32.4, 11.6, -87.7), v3(45.4, 11.6, -87.7), v3(38.9, 14.6, -87.7), v3(0, 0, -1));
+  // The adjoining wing can be culled or drawn at another level.
+  const cap = joined ? end : -77.3;
+  kit.tri(v3(32.4, 11.6, cap), v3(45.4, 11.6, cap), v3(ridge, 14.6, cap), v3(0, 0, 1));
   kit.material = 'paving'; kit.quad(v3(32.4, 0.02, -84.6), v3(45.6, 0.02, -84.6), v3(45.6, 0.02, -80.4), v3(32.4, 0.02, -80.4), UP);
   ironGate(kit, 45.4, -82.5, 1, 4.4, detail); ironGate(kit, 32.4, -82.5, -1, 4, detail);
 });

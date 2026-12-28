@@ -13,7 +13,7 @@ import { footOf, front, window, wing, within, type Part, type Row, type Skin } f
  *   GUESSED: heights, to about a metre off those photographs; the sides that look to the slope and to the gardens; how it looked before 1547.
  * Drawn along the lane: u to the north, v to the east, both from the middle of the Lower House's front.
  */
-const STONE: Skin = { wall: 'stoneOld', trim: 'stone', roof: 'tileOld' }, LIME: Skin = { wall: 'plaster', trim: 'stone', roof: 'tileOld' }, RUBBLE: Skin = { wall: 'rough', trim: 'stone', roof: 'tileOld' };
+const STONE: Skin = { wall: 'stoneOld', trim: 'stone', roof: 'tileOld' }, LIME: Skin = { wall: 'plaster', trim: 'stone', roof: 'tileOld' };
 /**
  * Sashes of small panes, as all photographs show them, came in with the 18th century. Before that: shutters of boards, as in the other houses
  * of 1660 (houses.ts); no picture shows this house then. `win`: a window as the year closes it.
@@ -33,7 +33,32 @@ export const subRipasLower: Builder = (kit, it, ground, detail, year) => {
   // (`within` goes from a complex to its part: here the other way round, from the middle of the part's front to the house)
   const NX = 0.894, NZ = -0.448, slope = (u: number, v: number): Part => ({ u: -(u + U) * NZ + (v + V) * NX, v: -(u + U) * NX - (v + V) * NZ, nx: -NX, nz: NZ, size: it.size });
   const few = { f: [SLIT, UP5], b: [SLIT, UP5], l: [], r: [SLIT, UP5] };
-  within(kit, slope(8.2, -13.4), ground, (own, land) => wing(own, { box: [-4.8, -7.4, 4.8, 0], eaves: 13.6, rise: 2.1, roof: 'hip', skin: RUBBLE, step: 4.6, quoins: 0.5, cellar: false, bands: [[9.4, 0.2, 0.14]], faces: { f: [win(6, 1.4, 0.45), win(10.4, 1.5, 0.5)], l: [win(10.4, 1.5, 0.5)], r: [win(10.4, 1.5, 0.5)], b: [] } }, land, detail));
+  // The footprint here is also the Contenda outline in data/walls.json. Trindade 2006,
+  // p. 411, pl. II and photo 4: a solid foot, ashlar, then a thinner limewashed storey.
+  within(kit, slope(8.2, -13.4), ground, (own, land) => {
+    const box = [-4.8, -7.4, 4.8, 0] as const;
+    const faces = boxFaces(own, ...box), foot = footOf(land, box);
+    own.material = 'wallDressed';
+    for (const { f, half } of faces) f.panel(-half, half, foot, 9.4, 0);
+    const upper = [win(10.4, 1.5, 0.51, { rise: 0.34 })];
+    wing(own, { box, foot: 9.4, eaves: 13.6, rise: 2.1, roof: 'hip', skin: LIME, step: 4.6, quoins: 0.5, cellar: false,
+      faces: { f: upper, l: upper, r: upper, b: [] } }, land, detail);
+    // Enclosed projection on the north face. Only its present form is visible.
+    if (year >= 1850 && detail < 2) {
+      const { f } = faces[0];
+      own.material = 'stone';
+      for (const u of [-0.66, 0, 0.66]) {
+        f.block(u - 0.15, u + 0.15, 5.14, 5.78, 0, 0.5);
+        f.block(u - 0.18, u + 0.18, 5.56, 5.98, 0, 0.89);
+      }
+      f.block(-1.04, 1.04, 5.98, 6.24, 0, 1.04);
+      wing(own, { box: [-0.96, -0.04, 0.96, 0.98], foot: 6.24, eaves: 9.05, rise: 0.49, roof: 'hip',
+        skin: LIME, hide: 'bf', cellar: false, over: 0.14 }, land, detail);
+      own.material = 'plaster';
+      pierced(facade(own, 0, 0.98, 0, 1), -0.96, 0.96, 6.24, 9.05, [[hole(0, 0.66, 7.08, 8.16, 0)]], detail,
+        { depth: 0.2, trim: 'stone', w: 0.14, back: 'glass' });
+    }
+  });
   within(kit, slope(-0.25, -15.15), ground, (own, land) => wing(own, { box: [-6.2, -9.6, 4.5, 0], eaves: 8.4, rise: 2.3, roof: 'hip', skin: LIME, step: 4, faces: few }, land, detail));
   // a gallery with a terrace on it
   within(kit, slope(-5, -23.2), ground, (own, land) => wing(own, { box: [-4.8, -3.2, 4.8, 0], eaves: 3.6, rise: 0, roof: 'flat', parapet: 0.9, skin: LIME, step: 2.4, faces: { f: [win(0.5, 1.6, 0.6, { rise: 0.6 })], l: [], b: [win(0.5, 1.6, 0.6, { rise: 0.6 })], r: [SLIT] } }, land, detail));

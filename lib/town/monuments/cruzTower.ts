@@ -1,33 +1,27 @@
+import type { Ground } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 import { DOWN, UP, archCurve, boxFaces, facade, rect, swept, turned, v3, type Facade, type Opening } from './medievalKit.ts';
 import { flight, belfry as bellStage, flat, hole, parapet, pyramid, string, towerBox, under, type Teeth } from './medievalParts.ts';
+import { ALL, BODIES, CASTLE, SKEW, X, Z, type Body } from './cruzTowerPlan.ts';
 import { within } from './medievalVolumes.ts';
 
 // The bell tower of Santa Cruz, or of Montarroio: a small castle on the slope over the monastery that grew for five hundred years, a belfry
 // set on it by Prior Brás de Braga and built anew in 1758; brought down on 3 January 1935.
 //   KNOWN: plan, place and heights of what fell: J. L. Madeira's plans and elevations in J. de Alarcão 2013, by F. Almeida 2023, pp. 43-49,
-//   read off to a hand or two (docs/coimbra-timeline/refs/tower-santa-cruz); photographs of about 1870 to 1935.
+//   read off to a hand or two (sites/coimbra-timeline/refs/tower-santa-cruz); photographs of about 1870 to 1935.
 //   AN OPINION (Alarcão's): which body is of which century. RESTORED: the belfry of the 1530s, by Baldi's view of 1669 (the clock, five small
 //   arches in a row, a hipped roof with a curled gable). GUESSED: how high the first body stood, the tower's windows to the north and the east.
 // Frame: the middle of the south front of the south body, on the street of 1935 (25 m over the sea); in the plan u runs east, v north from its corner.
 
-type P4 = readonly [number, number, number, number];
 type Side = 'f' | 'r' | 'b' | 'l';
-/** u0, v0, u1, v1 of each body, and the year it is there from (data/monuments.json has the same) */
-const BODIES = {
-  first: { box: [4, 8.5, 12.5, 20], from: 1160 }, east: { box: [12.5, 8.5, 17.3, 15.5], from: 1300 },
-  south: { box: [0, 0, 17.5, 8.5], from: 1300 }, corner: { box: [12.5, 15.5, 17.5, 20], from: 1300 }, north: { box: [-2.5, 13.5, 4, 20], from: 1300 },
-  west: { box: [-2.5, 8.5, 4, 13.5], from: 1640 },
-} as const satisfies Record<string, { box: P4; from: number }>;
-type Body = keyof typeof BODIES;
-const ALL = Object.keys(BODIES) as Body[], CASTLE = ALL.filter((name) => name !== 'west');
-const TOP = 19.1, X = (u: number) => u - 8.75, Z = (v: number) => -v, WALL: Record<Body, string> = { first: 'rough', east: 'rough', south: 'stoneOld', corner: 'rough', north: 'rough', west: 'stone' };
+const TOP = 19.1, WALL: Record<Body, string> = { first: 'wallRough', east: 'wallRough', south: 'wallDressed', corner: 'wallRough', north: 'wallRough', west: 'stone' };
 const MERLONS: Teeth = { w: 0.7, gap: 0.6, h: 1.15, thick: 0.5, peak: 0.4 };
 
 /** Openings of a body's side: how far along it (u or v), and the opening itself. */
 const OPENINGS: Partial<Record<Body, Partial<Record<Side, readonly (readonly [along: number, w: number, y0: number, top: number, rise: number, back?: string])[]>>>> = {
   south: {
-    f: [[12.2, 1.4, 1.9, 5.65, 0.7, 'dark'], [14.4, 0.35, 7.3, 7.7, 0], [15.7, 0.35, 7.3, 7.7, 0], [17, 0.35, 7.3, 7.7, 0], [8.75, 1.05, 11.3, 13.2, 0.52]],
+    f: [[12.2, 1.4, 1.9, 5.65, 0.7, 'door'], [14.4, 0.35, 7.3, 7.7, 0], [15.7, 0.35, 7.3, 7.7, 0], [17, 0.35, 7.3, 7.7, 0], [8.75, 1.05, 11.3, 13.2, 0.52]],
+    r: [[2.65, 2, 13.6, 17.6, 1.6, 'brick']],
     l: [[5.1, 0.85, 1.8, 4.9, 0, 'door'], [5, 1.1, 7, 9.15, 0.5], [4.1, 1, 11.3, 13.6, 0.75], [3, 1.15, 15.5, 17.9, 0.55]],
   },
   north: { l: [[16.4, 0.75, 15.3, 17.3, 0.6]], b: [[0.8, 0.5, 14, 15.4, 0.25]] },
@@ -51,9 +45,9 @@ function bare(body: Body, side: Side, others: Body[]) {
 function stretch(kit: MeshKit, body: Body, side: Side, [p, q]: [number, number]) {
   const [u0, v0, u1, v1] = BODIES[body].box, m = (p + q) / 2, h = (q - p) / 2;
   // the north-western corner is cut askew: its outer wall runs from [-2.5, 19.2] to [4, 20]
-  if (body === 'north' && side === 'b') { const l = Math.hypot(6.5, 0.8); return { f: facade(kit, X(0.75), Z(19.6), -0.8 / l, -6.5 / l), a: -l / 2, b: l / 2, to: (u: number) => 0.75 - u }; }
+  if (body === 'north' && side === 'b') { const l = Math.hypot(6.5, SKEW); return { f: facade(kit, X(0.75), Z(20 - SKEW / 2), -SKEW / l, -6.5 / l), a: -l / 2, b: l / 2, to: (u: number) => 0.75 - u }; }
   const f = side === 'f' ? facade(kit, X(m), Z(v0), 0, 1) : side === 'b' ? facade(kit, X(m), Z(v1), 0, -1) : side === 'r' ? facade(kit, X(u1), Z(m), 1, 0) : facade(kit, X(u0), Z(m), -1, 0);
-  return { f, a: body === 'north' && side === 'l' ? 0.8 - h : -h, b: h, to: (at: number) => side === 'f' || side === 'r' ? at - m : m - at };
+  return { f, a: body === 'north' && side === 'l' ? SKEW - h : -h, b: h, to: (at: number) => side === 'f' || side === 'r' ? at - m : m - at };
 }
 
 /** look.body: 'first', the first tower alone | 'castle', it and all that grew round it before 1500 | 'west', the last body; look.bells, the belfry on them: '1530' | '1758'. */
@@ -67,9 +61,15 @@ export const santaCruzTower: Builder = (own, it, land, detail, year) => {
       for (const part of bare(name, side, mine)) {
         const { f, a, b, to } = stretch(kit, name, side, part), buried = (o: Opening) => { const c = f.at(o.u, 0, 0.5); return ground(c.x, c.z) > o.y0 + 0.5; };
         const list = (OPENINGS[name]?.[side] ?? []).filter(([at]) => at > part[0] + 0.3 && at < part[1] - 0.2).map(([at, w, y0, top, rise, back]) => ({ o: hole(to(at), w, y0, top, rise), back: back ?? 'dark' })).filter(({ o }) => !buried(o));
+        // The eastern arch is known from the late views. Its blocking is undated.
+        // Leave the earlier elevation plain rather than infer an exit high over the slope.
+        if (!late && name === 'south' && side === 'r') list.length = 0;
         kit.material = WALL[name]; wall(f, a, b, foot, TOP, list, detail);
         // (its western door stood at the head of a straight flight between two walls: Alarcão 2013)
-        for (const { o, back } of list) if (back === 'door') flight(f, o.u, o.half + 0.2, o.y0, ground, detail, { landing: 0.5, side: 0 });
+        for (const { o, back } of list) if (back === 'door') {
+          if (side === 'f') southSteps(f, o, ground, detail);
+          else flight(f, o.u, o.half + 0.2, o.y0, ground, detail, { landing: 0.5, side: 0 });
+        }
       }
       // the edge of the terrace: merlons all round at first; once the bells hung there a plain breast to the south and west, and an iron rail by the time of the photographs
       for (const part of bare(name, side, stand)) {
@@ -82,16 +82,44 @@ export const santaCruzTower: Builder = (own, it, land, detail, year) => {
       }
     }
     kit.material = 'paving';
-    if (name === 'north') kit.quad(v3(X(u0), TOP, Z(v0)), v3(X(u1), TOP, Z(v0)), v3(X(u1), TOP, Z(20)), v3(X(u0), TOP, Z(19.2)), UP); else flat(kit, [X(u0), Z(v1), X(u1), Z(v0)], TOP);
+    if (name === 'north') kit.quad(v3(X(u0), TOP, Z(v0)), v3(X(u1), TOP, Z(v0)), v3(X(u1), TOP, Z(20)), v3(X(u0), TOP, Z(20 - SKEW)), UP); else flat(kit, [X(u0), Z(v1), X(u1), Z(v0)], TOP);
+    // Gregório Lourenço (19 March 1522) reports existing timber and tiles
+    // above three occupied floors. Two low hipped roofs inside the parapet
+    // are a conjecture for the priors' lodging, not a measured roof plan.
+    if (!bells && what === 'castle' && (name === 'first' || name === 'south')) {
+      kit.material = 'tileOld';
+      pyramid(kit, [X(u0 + .86), Z(v1 - .86), X(u1 - .86), Z(v0 + .86)], TOP + .025, TOP + 1.55, .08, detail);
+    }
     if (name !== 'south' || detail === 2) continue;
-    // a footing of smoother stone, the clock in its square frame, and the great arch walled up with brick in the eastern side
-    const s = facade(kit, 0, 0, 0, 1), e = facade(kit, X(17.5), Z(4.25), 1, 0), n = detail ? 4 : 8;
+    // A smooth footing and, after the rebuilding, the clock in its stone frame.
+    const s = facade(kit, 0, 0, 0, 1);
     if (foot < 1.2) { kit.material = 'stone'; for (const [a, b] of [[-8.75, 2.7], [4.2, 8.75]]) s.block(a, b, foot, 1.2, -0.05, 0.12); s.block(2.7, 4.2, foot, 0.9, -0.05, 0.12); }
     if (late) clock(s, 0, 17.3, detail);
-    kit.material = 'stone'; e.fill(hole(-1.6, 2.6, 13.6, 18, 2), 0.03, n); kit.material = 'brick'; e.fill(hole(-1.6, 2, 13.6, 17.6, 1.6), 0.06, n);
-    if (detail === 0) { kit.material = 'stoneOld'; for (let k = 0; k < 5; k++) s.block(2.75, 4.15, 0.9 + k * 0.2, 1.1 + k * 0.2, 0, 1.6 - k * 0.32); }
   }
 };
+// The elevation gives the sill and the short upper steps, not the approach from
+// the older, lower valley floor. Continue down on the same axis to meet it.
+function southSteps(f: Facade, o: Opening, ground: Ground, detail: Detail) {
+  if (detail === 2) return;
+  const { kit } = f, w = o.half + .18, keep = kit.material;
+  const low = (d: number) => Math.min(...[-w, 0, w].map(du => {
+    const p = f.at(o.u + du, 0, d);
+    return ground(p.x, p.z);
+  }));
+  const run = .28, rise = .19, depth = (i: number) => .86 + i * run;
+  let n = 0;
+  while (n < 48 && o.y0 - (n + 1) * rise > low(depth(n)) + .025) n++;
+  const base = Math.min(low(0), low(depth(n)), o.y0 - n * rise) - .55;
+  const stride = detail ? 3 : 1;
+  for (let i = 0; i <= n; i += stride) {
+    const end = depth(Math.min(n, i + stride - 1)), y = o.y0 - i * rise;
+    kit.material = 'wallFoot';
+    f.block(o.u - w, o.u + w, base, y - .12, i ? depth(i - 1) : 0, end);
+    kit.material = 'wallQuoin';
+    f.block(o.u - w - .03, o.u + w + .03, y - .12, y, i ? depth(i - 1) : 0, end + .025);
+  }
+  kit.material = keep;
+}
 /** A white dial with twelve marks and two hands in a frame of stone. */
 function clock(f: Facade, u: number, y: number, detail: Detail) {
   const { kit } = f; kit.material = 'stone'; f.panel(u - 1.6, u + 1.6, y - 1.5, y + 1.5, 0.05); kit.material = 'white'; disc(f, u, y, 1.2, 0.09, detail); kit.material = 'iron';

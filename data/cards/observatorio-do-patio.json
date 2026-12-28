@@ -45,6 +45,6 @@
   "sources": [
     {"id":"figueiredo","author":"Fernando B. Figueiredo","title":"O Observatório Astronómico (1772-1837), in História da ciência na Universidade de Coimbra: 1772-1933","year":2013,"page":"pp. 43-65 (PDF pp. 46-66)","url":"https://dl.uc.pt/bitstream/10316.2/38511/1/historia_da_ciencia_na_uc.pdf","read":"pages","file":"library/web/dl-uc-pt-bitstream-10316-2-38511-1-historia-da-ciencia-na-uc-pdf-a91e82/fiolhais-2013-historia-da-ciencia-na-universidade-de-coimbra-1772-1933-web-a91e82.pdf"},
     {"id":"rosmaninho","author":"Nuno Rosmaninho","title":"O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra","year":2006,"page":"PDF pp. 125, 328","url":"https://dl.uc.pt/handle/10316.2/2822","read":"pages","file":"library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"},
-    {"id":"pictures","title":"Pictures and plans kept in docs/coimbra-timeline/images (alta, coimbra, books)","page":"the pictures named in this card","read":"whole","file":"images/alta/catalogue.json"}
+    {"id":"pictures","title":"Pictures and plans kept in sites/coimbra-timeline/images (alta, coimbra, books)","page":"the pictures named in this card","read":"whole","file":"images/alta/catalogue.json"}
   ]
 }

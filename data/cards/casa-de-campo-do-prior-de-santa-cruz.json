@@ -371,7 +371,7 @@
    "page": "PDF pp. 164–167, figs. 85 and 86",
    "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/30110",
    "read": "pages",
-   "file": "library/research-26/uc/parreira-2015-vale-de-santa-cruz-analise-reconstituicao-uc-30110-1.pdf"
+   "file": "library/books/uc/parreira-2015-vale-de-santa-cruz-analise-reconstituicao-uc-30110-1.pdf"
   },
   {
    "id": "constantino",
@@ -445,7 +445,7 @@
   },
   {
    "id": "pictures",
-   "title": "Pictures and plans kept in docs/coimbra-timeline/images",
+   "title": "Pictures and plans kept in sites/coimbra-timeline/images",
    "page": "the pictures named in this card",
    "read": "whole",
    "file": "images/catalogue.json"

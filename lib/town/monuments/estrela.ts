@@ -629,7 +629,7 @@ function terraces(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   }
 }
 
-/** estrelaCourtChapel: the chapel of about 1925 with the friars' gate of the 18th century, and the court it stands in, raised over the slope. After a photograph of about 1930 (docs/coimbra-timeline/images/alta/c1900-1938-door-of-the-estrela-college-on-a-newer-chapel-alta-305.jpg). */
+/** estrelaCourtChapel: the chapel of about 1925 with the friars' gate of the 18th century, and the court it stands in, raised over the slope. After a photograph of about 1930 (sites/coimbra-timeline/images/alta/c1900-1938-door-of-the-estrela-college-on-a-newer-chapel-alta-305.jpg). */
 export const estrelaCourtChapel: Builder = (kit, it, ground, detail) => {
   const [w, d] = it.size, W = w / 2, E = 4.2, TOP = 6.6, near = detail === 0, f = facade(kit, 0, 0, 0, 1), foot = footOf(ground, [-W, -d, W, 0]);
   wing(kit, { box: [-W, -d, W, 0], eaves: E, rise: TOP - E, roof: 'gable', along: 'z', skin: SKIN, step: 4, cellar: false, foot, rows: [], faces: { l: [window(2.2, 1, 0.4)] } }, ground, detail);

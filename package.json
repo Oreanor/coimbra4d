@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3100",
-    "status": "node --experimental-strip-types docs/catalog/status/build.mjs",
+    "status": "node --experimental-strip-types sites/catalog/status/build.mjs",
     "prebuild": "npm run status",
     "build": "next build",
     "build:fast": "npm run maps && npm run build",

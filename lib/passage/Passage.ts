@@ -3,6 +3,7 @@ import { lngFrom01, latFrom01 } from '../../src/world3d/map/camera.ts';
 import { EYE, type cameraFor } from '../FreeEye.ts';
 import { SNAPSHOTS } from '../coimbra.ts';
 import type { TownMap } from '../TownMap.ts';
+import type { HouseLayer } from '../town/trust.ts';
 import { Patience } from './patience.ts';
 import { Ripple } from './Ripple.ts';
 import { AGE, WAVE, freshAt, stirFrom, swayAt } from './water.ts';
@@ -83,6 +84,8 @@ export class Passage {
   /** the years that are there at once */
   get atHand() { return [...this.kept.keys()]; }
   get preparing() { return !!(this.making || this.wave); }
+  /** The legend and house picking change with the year label, halfway through the wave. */
+  get visibleMap() { return this.wave && this.passed() >= TELL ? this.wave.map : this.front; }
 
   // ---- what the eye needs of a map ----
 
@@ -131,10 +134,10 @@ export class Passage {
     else if (now - this.rested > RESTED) this.foresee(view, now);
     else this.front.sparing = false;
   }
-  private get all() { return [this.front, (this.wave ?? this.making)?.map, ...[...this.kept.values()].map((it) => it.map)]; }
+  private get all() { return [this.front, this.gone?.map, (this.wave ?? this.making)?.map, ...[...this.kept.values()].map((it) => it.map)]; }
   setHour(hour: number) { for (const map of this.all) map?.setHour(hour); }
-  /** The houses in the colours of their age in every year that is there; the years still to be made are told as they are made (Timeline.tsx). */
-  showAges(shown: readonly boolean[] | null) { for (const map of this.all) map?.showAges(shown); }
+  /** New maps also receive this layer when they are created in Timeline. */
+  showHouses(layer: HouseLayer) { for (const map of this.all) map?.showHouses(layer); }
 
   // ---- the years beside this one ----
 

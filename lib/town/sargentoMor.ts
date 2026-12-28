@@ -5,7 +5,7 @@ import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
 // Rua do Sargento-Mor 8, the white house on the left of the Casa Medieval, off photograph 01 of 2025 (Threeohsix, Wikimedia Commons, CC BY-SA 4.0;
-// docs/coimbra-timeline/library/casa-medieval-commons-2025). Its sizes were worked out from the timber house beside it, which had been measured before:
+// sites/coimbra-timeline/library/casa-medieval-commons-2025). Its sizes were worked out from the timber house beside it, which had been measured before:
 // the openings are good to about 5 cm, the heights of the upper floors to about 15. On the photograph the front is some 4.3 m wide, on the map the plot
 // is 5.5: the openings keep their own size, and the wall between them is as much wider.
 //

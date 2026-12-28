@@ -3,16 +3,19 @@ import * as THREE from 'three';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
 import { SHADOW_LAYER } from '../../src/world3d/map/sunShadow.ts';
+import { WARM_BATCH_SIZE } from '../../src/world3d/map/WarmBatch.ts';
 import { EPOCHS, SIDE as AGE_SIDE, ageMap } from './ages.ts';
+import type { HouseLayer } from './trust.ts';
 import type { Level } from '../looks/level.ts';
 import type { Ground, Town as TownData } from './city.ts';
 import type { Crew, Hand } from './crew.ts';
 import type { MapReader } from '../maps/reader.ts';
-import { blockOf } from '../maps/format.ts';
+import { blockOf, geometryBytes } from '../maps/format.ts';
 import { fountainGeometry, fountainMaterial } from './fountainWater.ts';
 import type { Flow } from './flow.ts';
 import { lightsFor } from './lamps.ts';
 import { streetLights } from './streetLights.ts';
+import { streetFloor } from './streetGrade.ts';
 import type { Solids } from './solids.ts';
 import { paintBox } from './paint.ts';
 import type { Relief } from './relief.ts';
@@ -31,6 +34,7 @@ export const FROM = [0, 260, 900] as const;
 const SOONER = 60;
 /** triangles kept of the nearest detail; past it, those longest out of use go */
 const KEPT = 2_600_000;
+const KEPT_BYTES = 80 * 1024 ** 2, QUEUE_BYTES = 24 * 1024 ** 2, QUEUE_COUNT = 48;
 /** what a frame may hand to the graphics card for each millisecond it is given, bytes */
 const RATE = 500_000;
 /** what lies less than this past the edge of a view is drawn with it, m: the shadows are drawn piece by piece, and their edges are a texel wide */
@@ -43,6 +47,7 @@ type Node = Plot & { under: Node[]; state: State; built: Built | null; meshes: T
 /** What the page lends the town. */
 export type Help = {
   reader?: MapReader;
+  backup?: () => Crew;
   builder?: typeof Builder;
   failed?: (error: unknown) => void;
   solids?: Solids | null;
@@ -71,8 +76,15 @@ export class TownView {
   private reader?: MapReader;
   private readonly blocks = new Map<string, Node[]>();
   private reading = 0;
+  private reserved = 0;
+  private inFlight = 0;
+  private waiting = 0;
+  private readonly local = new Set<Node>();
+  private nearBytes = 0;
+  private readonly bytes = new Map<Node, number>();
   private crew: Crew | null;
   private readonly plots: Map<string, Plot>;
+  readonly streetFloor: ReturnType<typeof streetFloor>;
   private readonly nodes = new Map<string, Node>();
   private readonly roots: Node[] = [];
   private readonly lamps?: ReturnType<typeof streetLights>;
@@ -104,6 +116,7 @@ export class TownView {
 
   constructor(town: TownData, uniforms: SimpleLitUniforms, ground: Ground, help: Help = {}) {
     this.paint = paintBox(uniforms, help.level); this.data = town; this.ground = ground; this.help = help;
+    if (!Array.isArray(this.paint)) this.paint.uniforms.uModern.value = town.year >= 1900 ? 1 : 0;
     this.water = fountainMaterial(uniforms);
     const lights = lightsFor(town, ground, help.solids);
     if (lights.length && !Array.isArray(this.paint)) {
@@ -113,6 +126,7 @@ export class TownView {
     this.group.name = 'town';
     this.group.matrixAutoUpdate = false;
     this.plots = plotsOf(town);
+    this.streetFloor = streetFloor(town, ground, this.plots);
     for (const plot of this.plots.values()) this.nodes.set(plot.key, { ...plot, under: [], state: 'none', built: null, meshes: [], triangles: 0, used: 0, shown: 0, low: Infinity, high: -Infinity, rank: 0, hand: 0 });
     for (const node of this.nodes.values()) if (node.detail === 2) this.roots.push(node); else this.nodes.get(`${node.detail + 1}/${node.i >> 1}/${node.j >> 1}`)!.under.push(node);
     this.farLeft = [...this.nodes.values()].filter((n) => n.detail === 1).length;
@@ -131,13 +145,14 @@ export class TownView {
   // ---- who makes them ----
 
   private employ(crew: Crew, relief: Relief) {
-    // each worker its own side of the town: a long street is cut up once by each of them that needs it
+    // Keep neighbouring plots together to minimise transfers between workers.
     const all = this.roots.reduce((sum, n) => sum + n.items.length + n.lines.length, 0); let sum = 0;
     for (const root of [...this.roots].sort((a, b) => a.i - b.i || a.j - b.j)) {
       const hand = Math.min(crew.hands.length - 1, Math.floor(sum / all * crew.hands.length));
       sum += root.items.length + root.lines.length;
       root.hand = hand; for (const n of root.under) { n.hand = hand; for (const m of n.under) m.hand = hand; }
     }
+    crew.onAvailable = () => this.ask();
     crew.onBuilt = (key, built, troubles) => {
       for (const it of troubles) this.troubles.add(it);
       const node = this.nodes.get(key);
@@ -146,41 +161,56 @@ export class TownView {
     };
     crew.onFail = (why) => {
       this.crew = null; this.troubles.add(why);
-      for (const node of this.nodes.values()) if (node.state === 'asked') node.state = 'none';
+      for (const node of this.nodes.values()) if (node.state === 'asked' && (!this.reader || this.local.has(node))) node.state = 'none';
       this.look(); this.help.wake?.();
     };
-    crew.land(relief);
+    crew.land(relief, this.plots);
   }
   private ask() {
     if (this.reader) {
       // One request per block, even when several of its squares are wanted.
       // Bound the bytes waiting on the graphics card as well as requests in flight.
-      while (this.reading < 6 && this.arrived.length < 36) {
-        const next = this.wanted.find(n => n.state === 'none');
+      while (this.reading < 6) {
+        const next = this.wanted.find(n => n.state === 'none' && !this.local.has(n));
         if (!next || next.detail !== 2 && Number.isNaN(this.eye.x)) break;
         const key = blockOf(next.key), block = this.blocks.get(key)!;
         const asked = block.filter(n => n.state === 'none');
+        const bytes = this.reader.blockBytes?.(key) ?? asked.length * 512 * 1024;
+        const queued = this.inFlight + this.arrived.length;
+        // Even a single exceptionally large monument must be allowed through.
+        if (queued && (queued + asked.length > QUEUE_COUNT || this.waiting + this.reserved + bytes > QUEUE_BYTES)) break;
+        this.inFlight += asked.length;
+        this.reserved += bytes;
         for (const node of asked) node.state = 'asked';
         this.reading++;
-        void this.reader.block(key).then(built => {
-          if (this.over || !this.reader) return;
+        const request = async () => {
+          const built = await this.reader!.block(key);
           if (asked.some(n => !built[n.key])) throw new Error('Incomplete map block ' + key);
+          return built;
+        };
+        void request().catch(error => {
+          if (this.over) throw error;
+          return request();
+        }).then(built => {
+          if (this.over) return;
           for (const node of asked) if (node.state === 'asked') this.come(node, built[node.key]);
         }).catch(error => {
-          if (this.over || !this.reader) return;
-          // Keep the uploaded meshes. The existing time-sliced builder can
-          // finish a partially available release, including a lost context.
-          console.warn('[maps] drawing missing squares locally', error);
-          this.reader = undefined;
-          for (const node of this.nodes.values()) if (node.state === 'asked') node.state = 'none';
+          if (this.over) return;
+          if (!this.local.size) {
+            console.warn('[maps] drawing missing squares locally', error);
+            const crew = this.help.backup?.();
+            if (crew && !crew.failed && this.help.relief) this.employ(this.crew = crew, this.help.relief);
+          }
+          for (const node of asked) { this.local.add(node); if (node.state === 'asked') node.state = 'none'; }
         }).finally(() => {
           this.reading--;
+          this.inFlight -= asked.length;
+          this.reserved -= bytes;
           if (!this.over) { this.ask(); this.help.wake?.(); }
         });
       }
-      return;
     }
-    if (!this.crew) return;
+    if (!this.crew || this.waiting >= QUEUE_BYTES || this.arrived.length >= QUEUE_COUNT) return;
     for (const hand of this.crew.hands) {
       if (hand.busy) continue;
       const next = this.next(hand);
@@ -189,15 +219,41 @@ export class TownView {
       next.state = 'asked';
       this.crew.build(hand, next.key);
     }
+    // At startup every root is required. Keep a second job on its own
+    // worker while the page links shaders or prepares land. Never enqueue
+    // speculative near squares that a moving camera could leave behind.
+    if (!this.ready && !this.reader && this.waiting < QUEUE_BYTES / 2 && this.arrived.length < QUEUE_COUNT / 2) {
+      for (const hand of this.crew.hands) {
+        if (hand.pending !== 1) continue;
+        const next = this.next(hand);
+        if (!next || next.rank >= 2e6 || next.hand !== hand.n) continue;
+        next.state = 'asked';
+        this.crew.build(hand, next.key);
+      }
+    }
   }
   /** The most wanted square nobody is at. A worker sooner takes one on its own side, and leaves the others to who has their streets while they are few. */
   private next(hand?: Hand) {
-    const free = this.wanted.filter((n) => n.state === 'none'), first = free[0], how = (n: Node) => Math.floor(n.rank / 1e6);
-    if (!first || !hand || first.hand === hand.n) return first;
-    return free.find((n) => n.hand === hand.n && how(n) === how(first)) ?? (how(first) !== 2 || free.length > 3 ? first : free.find((n) => n.hand === hand.n));
+    // Stop at the first square on this hand in the leading priority tier.
+    // Avoid allocating a filtered copy of the queue on every peer reply.
+    let first: Node | undefined, own: Node | undefined, free = 0;
+    for (const n of this.wanted) {
+      if (n.state !== 'none' || (this.reader && !this.local.has(n))) continue;
+      first ??= n;
+      if (!hand || first.hand === hand.n) return first;
+      const tier = Math.floor(first.rank / 1e6);
+      if (n.hand === hand.n) {
+        if (Math.floor(n.rank / 1e6) === tier) return n;
+        own ??= n;
+      }
+      free++;
+      if (Math.floor(n.rank / 1e6) !== tier && (tier !== 2 || free > 3)) return first;
+    }
+    return first && Math.floor(first.rank / 1e6) === 2 && free <= 3 ? own : first;
   }
   private come(node: Node, built: Built) {
     node.built = built; node.state = 'come';
+    this.waiting += geometryBytes(built);
     this.arrived.push(node);
   }
 
@@ -208,27 +264,36 @@ export class TownView {
     const { prepare } = this.help;
     if (!prepare) { this.painted = true; return; }
     this.painted = false;
-    const all = new THREE.Group(), one = this.shape({ at: new Float32Array(9), out: new Int8Array(12), index: new Uint16Array([0, 1, 2]), runs: [[0, 0, 3]], parts: new Float32Array(0), box: [0, 0, 0, 0, 0, 0], ball: [0, 0, 0, 0] });
+    const all = new THREE.Group(), one = this.shape({ at: new Float32Array(9), out: new Int8Array(12), trust: new Uint8Array(3), index: new Uint16Array([0, 1, 2]), runs: [[0, 0, 3]], parts: new Float32Array(0), box: [0, 0, 0, 0, 0, 0], ball: [0, 0, 0, 0] });
     for (const material of [this.paint].flat()) all.add(new THREE.Mesh(one, material));
     void prepare(all).catch(() => {}).then(() => { one.dispose(); if (this.over) return; this.painted = true; this.help.wake?.(); });
   }
-  private shape({ at, out, index, runs, box: [x0, y0, z0, x1, y1, z1], ball: [x, y, z, r] }: Built) {
+  private shape({ at, out, trust, index, runs, box: [x0, y0, z0, x1, y1, z1], ball: [x, y, z, r] }: Built) {
     const geometry = new THREE.BufferGeometry(), corners = new THREE.BufferAttribute(at, 3), faces = new THREE.InterleavedBuffer(out, 4), order = new THREE.BufferAttribute(index, 1);
+    const tags = new THREE.BufferAttribute(trust, 1);
     // (once the card has them the page needs them no more: they would be held twice)
     if (this.help.upload) { corners.onUpload(() => { corners.array = new Float32Array(0); }); faces.onUpload(() => { faces.array = new Int8Array(0); }); order.onUpload(() => { order.array = new Uint16Array(0); }); }
     geometry.setAttribute('position', corners);
     geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(faces, 4, 0, true));
     geometry.setAttribute('aPaint', new THREE.InterleavedBufferAttribute(faces, 1, 3, true));
+    if (this.help.upload) tags.onUpload(() => { tags.array = new Uint8Array(0); });
+    geometry.setAttribute('aTrust', tags);
     geometry.setIndex(order);
     if (Array.isArray(this.paint)) for (const [paint, from, count] of runs) geometry.addGroup(from, count, paint);
     geometry.boundingBox = new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1));
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(x, y, z), r);
     return geometry;
   }
+  private readonly uploads: THREE.Mesh[] = [];
+  private flushUploads() {
+    if (!this.uploads.length) return;
+    try { this.help.upload!(this.uploads); }
+    finally { this.uploads.length = 0; }
+  }
   /** A square that has come goes into the scene, not to be seen yet. How many bytes that were. */
   private put(node: Node) {
     const built = node.built!;
-    let triangles = built.index.length / 3, bytes = built.at.byteLength + built.out.byteLength + built.index.byteLength;
+    let triangles = built.index.length / 3, bytes = geometryBytes(built) - built.parts.byteLength;
     node.built = null; node.state = 'up';
     if (!triangles) return 0;
     const mesh = new THREE.Mesh(this.shape(built), this.paint);
@@ -246,13 +311,16 @@ export class TownView {
       for (const attr of Object.values(geometry.attributes)) bytes += attr.array.byteLength;
     }
     node.low = built.box[1]; node.high = built.box[4];
+    if (!node.detail) { this.nearBytes += bytes; this.bytes.set(node, bytes); }
     node.triangles = triangles; this.triangles += triangles; if (!node.detail) this.near += triangles;
-    this.help.upload?.(node.meshes);
-    // (from now on: the upload draws one triangle of it, whatever is in view)
+    if (this.help.upload) this.uploads.push(...node.meshes);
     const { geometry } = mesh, { parts } = built;
     let pending = false;
     const runs = built.index.BYTES_PER_ELEMENT === 2 ? this.shortRuns : this.intRuns;
     mesh.onBeforeRender = (renderer, _scene, camera, drawn, material) => {
+      // WarmBatch borrows this callback to submit exactly one triangle.
+      // Visibility and multi-draw only apply to the real scene.
+      if (this.uploads.length) return;
       const split = camera !== this.lamp && drawn === geometry && material === this.paint &&
         renderer.extensions.has('WEBGL_multi_draw');
       this.narrow(geometry, parts, camera, renderer.info.render.frame, runs, split);
@@ -307,15 +375,18 @@ export class TownView {
   private drop(node: Node) {
     for (const mesh of node.meshes) { this.fountains.delete(mesh); mesh.removeFromParent(); mesh.geometry.dispose(); }
     this.triangles -= node.triangles; if (!node.detail) this.near -= node.triangles;
+    this.nearBytes -= this.bytes.get(node) ?? 0; this.bytes.delete(node);
     if (node.detail === 1 && node.state === 'up') this.farLeft++;
     node.meshes = []; node.built = null; node.triangles = 0; node.state = 'none'; node.shown = 0;
   }
 
   private ages: THREE.DataTexture | null = null;
-  /** The houses in the colours of their age, those of the epochs that are `shown`, the rest pale; null: as they are. */
-  age(shown: readonly boolean[] | null) {
+  /** One overlay at a time. Only the age filter needs a texture. */
+  showHouses(layer: HouseLayer) {
     if (Array.isArray(this.paint)) return;
-    const { uAgeOn, uAges, uAgeTints } = this.paint.uniforms;
+    const { uAgeOn, uAges, uAgeTints, uTrustOn } = this.paint.uniforms;
+    uTrustOn.value = layer === 'trust';
+    const shown = layer === 'trust' ? null : layer;
     uAgeOn.value = shown ? 1 : 0;
     if (this.lamps) this.lamps.group.visible = !shown;
     if (!shown) { this.ages?.dispose(); this.ages = uAges.value = null; return; }
@@ -342,11 +413,15 @@ export class TownView {
       const node = this.painted ? this.arrived[0] : undefined;
       if (node) {
         this.arrived.shift();
+        this.waiting -= geometryBytes(node.built!);
         // (the eye has gone by before it was here)
         if (!node.detail && node.used !== this.clock) { this.drop(node); continue; }
         room -= this.put(node); made = true;
+        // Share the render target and lights, but still check the clock
+        // between batches and send a large square without waiting for more.
+        if (this.uploads.length >= WARM_BATCH_SIZE || !this.arrived.length || room <= 0) this.flushUploads();
         if (node.detail === 1 && !--this.farLeft) { this.crew?.farDone(); this.builder?.farDone(); }
-      } else if (!this.crew && !this.reader) {
+      } else if (!this.crew && (!this.reader || this.local.size)) {
         if (!this.work) {
           const next = this.next();
           if (!next) break;
@@ -365,7 +440,10 @@ export class TownView {
         if (done) { for (const it of this.builder!.troubles) this.troubles.add(it); this.come(this.work.node, value); this.work = null; }
       } else break;
     } while (performance.now() < until && room > 0);
-    return made && this.look();
+    this.flushUploads();
+    if (made) return this.look();
+    this.ask();
+    return false;
   }
   /** A missing block or a failed worker is the only reason a viewer needs the
    * drawings. Keep them out of the initial script, even for the largest town. */
@@ -381,8 +459,13 @@ export class TownView {
   }
   /** Something the eye wants is still to be made … */
   get busy() { return !!this.work || this.arrived.length > 0 || this.wanted.some((n) => n.state !== 'up'); }
+  /** All near replacements for this camera. Background middle squares can keep streaming. */
+  get detailed() {
+    return this.ready && Number.isFinite(this.eye.x) && !this.wanted.some(n => !n.detail && n.state !== 'up');
+  }
   /** … and `step` can go on with it now. */
-  get due() { return this.arrived.length > 0 && this.painted || !this.crew && !this.reader && !this.loadingBuilder && this.busy; }
+  get due() { return this.arrived.length > 0 && this.painted || !this.crew && !this.loadingBuilder &&
+    (!!this.work || this.wanted.some(n => n.state === 'none' && (!this.reader || this.local.has(n)))); }
 
   /** Active squares, including those behind the listener. Cached squares stay silent. */
   *fountainFlows() {
@@ -401,10 +484,20 @@ export class TownView {
   }
 
   /** What the eye sees of it, and what must be made next. True if what is seen has changed. */
-  choose(eyeInScene: THREE.Vector3, hour = 21) {
-    if (this.lamps && !Array.isArray(this.paint)) this.paint.uniforms.uLate.value = hour < 12 ? hour + 24 : hour;
+  private readonly view = new THREE.Frustum();
+  private readonly looking = new THREE.Vector3();
+  private readonly direction = new THREE.Vector3();
+  private readonly bounds = new THREE.Box3();
+  choose(eyeInScene: THREE.Vector3, hour = 21, clip?: THREE.Matrix4) {
+    if (!Array.isArray(this.paint)) this.paint.uniforms.uLate.value = hour < 12 ? hour + 24 : hour;
     const eye = this.spot.copy(eyeInScene).applyMatrix4(this.back);
-    if (eye.distanceToSquared(this.eye) < 4) return false;
+    if (clip) {
+      const m = this.clip.multiplyMatrices(clip, this.at);
+      this.direction.set(m.elements[3], m.elements[7], m.elements[11]).normalize();
+      this.view.setFromProjectionMatrix(m);
+    }
+    if (eye.distanceToSquared(this.eye) < 4 && this.direction.distanceToSquared(this.looking) < 0.02) return false;
+    this.looking.copy(this.direction);
     this.eye.copy(eye);
     this.lamps?.choose(eye);
     return this.look();
@@ -418,7 +511,19 @@ export class TownView {
   /** True if what is seen has changed. */
   private look() {
     const clock = ++this.clock, somewhere = !Number.isNaN(this.eye.x), seen: Node[] = [], wanted: Node[] = []; let lacking = 0, there = 0;
-    const show = (n: Node) => { if (n.state === 'up') seen.push(n); }, want = (n: Node, how: number, away: number) => { n.used = clock; if (n.state === 'up') return true; n.rank = how * 1e6 + away; wanted.push(n); return false; };
+    const show = (n: Node) => { if (n.state === 'up') seen.push(n); };
+    const want = (n: Node, how: number, away: number) => {
+      n.used = clock;
+      if (n.state === 'up') return true;
+      // Prioritise the current view, with a margin for shadow casters and
+      // turns. The very same squares still gate readiness and LOD changes.
+      const side = SIDE[n.detail], margin = 120;
+      this.bounds.min.set(n.i * side - margin, -100, n.j * side - margin);
+      this.bounds.max.set((n.i + 1) * side + margin, 500, (n.j + 1) * side + margin);
+      const behind = somewhere && this.looking.lengthSq() > 0 && !this.view.intersectsBox(this.bounds);
+      n.rank = how * 1e6 + (behind ? 1e5 : 0) + away;
+      wanted.push(n); return false;
+    };
     for (const root of this.roots) {
       // (as long as nobody has said where the eye is, everything is near, and nothing so near that all of it must be seen)
       const far = this.away(root);
@@ -448,15 +553,18 @@ export class TownView {
     return changed;
   }
   private forget() {
-    if (this.near <= KEPT) return;
-    for (const n of [...this.nodes.values()].filter((it) => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a, b) => a.used - b.used)) { if (this.near <= KEPT) break; this.drop(n); }
+    if (this.near <= KEPT && this.nearBytes <= KEPT_BYTES) return;
+    for (const n of [...this.nodes.values()].filter(it => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a,b) => a.used - b.used)) {
+      if (this.near <= KEPT && this.nearBytes <= KEPT_BYTES) break;
+      this.drop(n);
+    }
   }
 
   /** The graphics card has lost everything, and the page no longer has it: all of it is made again. */
   lost() {
     for (const node of this.nodes.values()) if (node.state !== 'none') this.drop(node);
     this.fountains.clear();
-    this.arrived = []; this.shown = []; this.work = null; this.builder = null; this.near = this.triangles = 0;
+    this.arrived = []; this.shown = []; this.work = null; this.builder = null; this.waiting = this.near = this.triangles = 0;
     this.farLeft = [...this.nodes.values()].filter((n) => n.detail === 1).length;
     this.crew?.farDone();
     this.prepare(); this.look();

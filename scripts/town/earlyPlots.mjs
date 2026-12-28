@@ -1,7 +1,8 @@
 // The two sequences meet in 1500. Its later reference and the 1185 plots must both be ready.
 export const bakeOrder = years => [
   ...years.filter(y => y.year > 1500).reverse(),
-  ...years.filter(y => y.year <= 1500),
+  ...years.filter(y => y.year <= 1500 && y.year !== 1395),
+  ...years.filter(y => y.year === 1395), // uses the finished 1500 plots
 ];
 
 // Working correspondences between short stretches of two reconstructed street networks.

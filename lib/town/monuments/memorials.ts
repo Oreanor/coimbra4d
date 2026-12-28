@@ -198,7 +198,7 @@ function landing(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
 }
 
 /** Coimbra, Avenida Sá da Bandeira. Dimensions, sources and views in
- * docs/coimbra-timeline/dossiers/great-war.md. Each section is in metres. */
+ * sites/coimbra-timeline/dossiers/great-war.md. Each section is in metres. */
 export const greatWarMemorial: Builder = (kit, _it, ground, detail, year) => {
   const { block, shape } = carving(kit, face(0));
   if (detail < 2) landing(kit, ground, detail, year);

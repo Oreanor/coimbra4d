@@ -4,7 +4,7 @@ import { flightSurvey as flight } from './flightSurvey.ts';
 import { boxFaces, courtFaces, facade, rail, rim, v3, type Box, type Detail, type Facade, type MeshKit } from './modernParts.ts';
 
 // Present survey only. Source frames, point support, uncertainties and
-// camera controls are in docs/coimbra-timeline/review/oblique.md.
+// camera controls are in sites/coimbra-timeline/review/oblique.md.
 // Dimensions relative to the physics floor at altitude 100 m.
 function outlets(kit: MeshKit, x: number, z: number, square: boolean, detail: Detail) {
   const hx = square ? 1.65 : 3.35, hz = square ? 1.65 : 1.04;

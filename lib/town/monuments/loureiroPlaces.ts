@@ -24,7 +24,7 @@ function virgin(f: Facade, y: number, box: boolean, detail: Detail) {
  * look: way, the opening, and high, how high its crown is, m (more than half as high again as wide from the springing: a pointed one); floors on it; end: 'roof', 'teeth'
  * or 'flat'; arms: the Virgin over the king's arms on its front, 'stone' or in a wooden 'case'; cut: the edges of the arch cut off; wall: what the floors are of.
  */
-const houseArch: Builder = (kit, it, ground, detail) => {
+const houseArch: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, W = w / 2, look = it.look ?? {}, half = Number(look.way) / 2, crown = Number(look.high), rise = Number(look.rise ?? half), n = Number(look.floors ?? 1), end = look.end ?? 'roof', wall = String(look.wall ?? 'plaster');
   const foot = under(ground, [-W, -d, W, 0]), way: Hole = { u: 0, half, y0: foot, spring: crown - rise, rise }, low = crown + 0.55, top = end === 'roof' ? h - Math.min(1.7, d * 0.3) : end === 'teeth' ? h - 0.95 : h, tall = (top - low) / Math.max(1, n);
   for (const s of [1, -1]) {
@@ -36,7 +36,25 @@ const houseArch: Builder = (kit, it, ground, detail) => {
     if (n) {
       kit.material = wall;
       const rows = Array.from({ length: n }, (_, k) => { const y = low + tall * k + 0.75, t = Math.min(y + 1.35, low + tall * (k + 1) - 0.35), at = k === 0 && look.arms && s > 0 ? [-W * 0.62, W * 0.62] : w > 6 ? [-W * 0.6, 0, W * 0.6] : [-W * 0.45, W * 0.45]; return at.map((u) => hole(u, 0.85, y, t, 0)); });
-      pierced(f, -W, W, low, top, rows, detail, { back: 'glass', trim: 'stone', w: 0.14 });
+      // The room over the arch is inferred from the medieval references.
+      // Show plain board shutters, without the later sculpture or glazing.
+      const early = year === 1395 && it.id === 'arco-pequeno-1227';
+      pierced(f, -W, W, low, top, rows, detail, { back: early ? 'dark' : 'glass', trim: 'stone', w: 0.14 });
+      if (early && !detail) for (const row of rows) for (const o of row) {
+        const l = o.u - o.half, r = o.u + o.half;
+        kit.material = 'stone';
+        f.block(l - .17, r + .17, o.y0 - .14, o.y0, -.14, .16);
+        kit.material = 'timber';
+        for (let j = 0; j < (o.u < 0 ? 2 : 4); j++) {
+          const x = l + j * o.half / 2;
+          f.block(x + .008, x + o.half / 2 - .008, o.y0, o.spring, -.12, -.065);
+        }
+        kit.material = 'iron';
+        for (const y of [o.y0 + .22, o.spring - .22]) {
+          f.block(l, o.u - .09, y, y + .045, -.066, -.045);
+          if (o.u > 0) f.block(o.u + .09, r, y, y + .045, -.066, -.045);
+        }
+      }
       string(f, -W, W, low - 0.1, detail, { m: 'stone' });
     }
     if (look.arms && s > 0) virgin(f, low + 1.15, look.arms === 'case', detail);

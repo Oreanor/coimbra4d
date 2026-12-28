@@ -4,7 +4,7 @@ import { courseOf, eased, roomOf } from '../../lib/town/paving.ts';
 import { pathOf } from '../../lib/town/walls.ts';
 import { MeshKit } from '../../lib/town/build.ts';
 import { doorways } from '../../lib/town/houses.ts';
-import { footOf } from './widths.mjs';
+import { footOf, monumentFeet } from './widths.mjs';
 import { inside } from './outlines.mjs';
 import { medievalRoute } from './earlyPlots.mjs';
 import { drawnGround } from './ground.mjs';
@@ -123,7 +123,7 @@ export function approach(town, ground) {
   const drawn=drawnGround(ground);
   const block=(ring,seed)=>({ring,seed,box:bbox(ring)});
   const obstacles=[...town.houses.map(h=>block(footOf(h),h.seed)),
-    ...town.monuments.map(m=>block(footOf({...m,w:m.size[0],d:m.size[1]}),m.id))];
+    ...town.monuments.flatMap(m=>monumentFeet(m).map(ring=>block(ring,m.id)))];
   for(const w of town.walls) if (['town','castle'].includes(w.kind)) {
     for(const [a,b] of edges(w.line).slice(0,w.closed?undefined:-1)) {
       const [x,z]=minus(b,a), n=[-z,x], half=w.thick/(2*Math.hypot(x,z));
@@ -133,7 +133,9 @@ export function approach(town, ground) {
   return (h,levelPlot=h,detailWay,angle)=>{
     const [p,q]=footOf(h), [dx,dz]=minus(q,p), l=Math.hypot(dx,dz), out=[-dz/l,dx/l];
     const probes=[.1,.5,.9].map(t=>step(p,[dx,dz],t));
-    const doors=doorways(new MeshKit(),h,town.year,ground).filter(d=>d.front && d.steps).map(d=>({
+    // Entrances that follow the surface must be sampled on the same
+    // terrain triangles used by the rise and walking checks below.
+    const doors=doorways(new MeshKit(),h,town.year,h.fitEntry ? drawn : ground).filter(d=>d.front && d.steps).map(d=>({
       point:step([d.x,d.z],d.out,-.5), rise:d.y-drawn(d.x,d.z), rest:d.steps.rest}));
     const usable=doors.filter(d=>d.rise>=-.20 && d.rise<=.95 && d.rest<=.45);
     const local=obstacles.filter(o=>o.seed!==h.seed && near(h.at,o.box,l*.5+(detailWay?9:5)));

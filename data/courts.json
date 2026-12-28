@@ -1,5 +1,5 @@
 {
-  "source": "Inner rings of building relations, © OpenStreetMap contributors (ODbL), local extracts 25–26 Dec 2026. Interpreted on OrtoSat 2023, orthophotos 2021 and 2025 and classified LiDAR 2024. Fonte: Direção-Geral do Território (DGT), CC BY 4.0. Crown centres and radii estimated from canopy returns and images, in metres. Only for 2026. See docs/coimbra-timeline/review/lidar.md.",
+  "source": "Inner rings of building relations, © OpenStreetMap contributors (ODbL), local extracts 25–26 Dec 2026. Interpreted on OrtoSat 2023, orthophotos 2021 and 2025 and classified LiDAR 2024. Fonte: Direção-Geral do Território (DGT), CC BY 4.0. Crown centres and radii estimated from canopy returns and images, in metres. Only for 2026. See sites/coimbra-timeline/review/lidar.md.",
   "houses": [
     { "no": 12, "seed": 1239120296, "relation": 15594070, "roof": "tile", "ground": "paved",
       "rings": [[[416.9,975.8],[416.9,952.7],[440.3,952.9],[440.4,976]],[[451.4,975.4],[451.1,953],[451.1,948.8],[457.7,948.8],[478.8,948.8],[478.8,975.5]]],

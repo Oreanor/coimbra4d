@@ -7,7 +7,7 @@ import { footOf, front, wing } from './modernParts.ts';
 import { samson } from './samson.ts';
 
 // Fronts in metres. The uncertainty of the early views, dates and positions is
-// recorded in the cards and docs/coimbra-timeline/dossiers/fountains.md.
+// recorded in the cards and sites/coimbra-timeline/dossiers/fountains.md.
 function bica(f: Facade, level: number, water: number, detail: Detail, reach: number, radius: number) {
   if (detail === 2) return;
   const { kit, at } = f;

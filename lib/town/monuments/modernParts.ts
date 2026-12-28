@@ -77,26 +77,61 @@ export function highOf(ground: Ground, [x0, z0, x1, z1]: Box, most = 2) {
   return Math.min(high, most);
 }
 
-export type Dress = { step?: number; n?: number; lite?: boolean; hide?: (u: number, y: number) => boolean; land?: Ground; inset?: number; /** windows down the wall where the ground falls away under the floor */ cellar?: boolean; /** at the far detail, dark patches to a row */ far?: number };
+export type Dress = { step?: number; n?: number; lite?: boolean; hide?: (u: number, y: number) => boolean; land?: Ground; inset?: number; quoins?: number; /** windows down the wall where the ground falls away under the floor */ cellar?: boolean; /** at the far detail, dark patches to a row */ far?: number };
+
+// Keep the same axes on every floor. The stone surround, hood and rail
+// need wall too. A measured count takes precedence over the nominal pitch.
+function rowLayout(length: number, rows: readonly Row[], o: Dress) {
+  const trim = (r: Row) => {
+    const stone = o.lite ? 0 : r.frame ?? 0.18;
+    return Math.max(stone + (stone && r.head ? 0.1 : 0), r.rail ? 0.37 : 0);
+  };
+  const half = rows.reduce((w, r) => Math.max(w, r.w + trim(r)), 0);
+  const endPier = o.n ? Math.max(0.45, length / (2 * o.n) - half) : Infinity;
+  const edge = Math.max((o.quoins ?? 0) + 0.15, Math.min(0.85, 0.35 + half * 0.4, endPier));
+  const gap = 0.28, available = length - 2 * edge;
+  const wanted = Math.max(1, Math.round(length / (o.step ?? 3.6)));
+  const n = o.n ?? Math.max(1, Math.min(wanted, Math.floor((available + gap) / (2 * half + gap))));
+  const radius = n ? Math.min(half, (available - (n - 1) * gap) / n / 2) : 0;
+  const pitch = n > 1 ? Math.min(length / n, (available - 2 * radius) / (n - 1)) : 0;
+  return { n, edge, pitch, trim, radius };
+}
 /** One face of a building from u0 to u1 and y0 to y1 with its rows of openings, `rows` from the bottom up. */
 export function front(f: Facade, u0: number, u1: number, y0: number, y1: number, rows: readonly Row[], skin: Skin, detail: Detail, o: Dress = {}) {
-  const { kit, panel } = f, n = o.n ?? Math.max(1, Math.round((u1 - u0) / (o.step ?? 3.6))), s = (u1 - u0) / n, inset = o.inset ?? 0.24, glass = skin.glass ?? 'glass';
+  const { kit, panel } = f, inset = o.inset ?? 0.24, glass = skin.glass ?? 'glass';
   const under = (u: number) => { const p = f.at(u, 0, 0.6); return o.land ? o.land(p.x, p.z) : 0; };
   const all: Row[] = [];
   if (o.cellar !== false && o.land && y0 < -3.6) for (let y = -3; y > y0 + 1; y -= 3.4) if (!rows.some((r) => r.y < y + 1.6 && r.t + (r.rise ?? 0) > y - 0.3)) all.unshift({ y, t: y + 1.3, w: 0.42, minor: true, frame: 0.12, bars: [2, 2] }); // (none where the face has a row of its own at that height)
-  all.push(...rows);
-  const kept = all.map((r) => {
+  all.push(...rows.filter(r => r.y >= y0 && r.t > r.y && r.t + (r.rise ?? 0) <= y1));
+  const { n, edge, pitch, trim, radius } = rowLayout(u1 - u0, all, o);
+  const kept = all.map((row) => {
+    const extra = trim(row), width = Math.min(row.w, radius - extra);
+    const r = width < row.w ? { ...row, w: width } : row;
     const us: number[] = [];
-    if (r.y < y0 || r.t > y1) return { r, us };
-    for (let i = 0; i < n; i++) { const u = u0 + (i + 0.5) * s; if ((!r.only || r.only(i, n)) && !o.hide?.(u, r.y) && under(u) < r.y + (r.t - r.y) * 0.3 + (r.back ? 0.6 : 0)) us.push(u); }
+    if (width < Math.min(row.w, 0.25)) return { r, us };
+    for (let i = 0; i < n; i++) {
+      if (r.only && !r.only(i, n)) continue;
+      const u = (u0 + u1) / 2 + (i - (n - 1) / 2) * pitch;
+      const extent = width + extra;
+      if (o.hide && [u - extent, u, u + extent].some(x => o.hide!(x, r.y))) continue;
+      if (o.land && !r.back && Math.max(under(u - width), under(u + width)) > r.y + 0.03) continue;
+      if (under(u) < r.y + (r.t - r.y) * 0.3 + (r.back ? 0.6 : 0)) us.push(u);
+    }
     return { r, us };
   }).filter((k) => k.us.length);
   if (detail > 0) { kit.material = skin.wall; panel(u0, u1, y0, y1, 0); }
   if (detail === 2) {
     for (const { r, us } of kept.filter((k) => !k.r.minor).slice(-2)) {
-      const m = Math.min(us.length, o.far ?? Math.max(1, Math.min(5, Math.round((u1 - u0) / 13)))), w = Math.min(r.w * 2.2, r.w * us.length / m);
+      const m = Math.min(us.length, o.far ?? Math.max(1, Math.min(5, Math.round((u1 - u0) / 13))));
       kit.material = r.back ?? glass;
-      for (let i = 0; i < m; i++) { const u = us[Math.floor((i + 0.5) * us.length / m)]; panel(u - w, u + w, r.y + 0.2, r.t + (r.rise ?? 0) * 0.6, 0.12); }
+      for (let i = 0; i < m; i++) {
+        // A distant dark patch may occupy only consecutive visible bays.
+        const a = Math.floor(i * us.length / m), b = Math.floor((i + 1) * us.length / m) - 1;
+        const continuous = us[b] - us[a] <= (b - a) * pitch + 1e-5;
+        const u = continuous ? (us[a] + us[b]) / 2 : us[(a + b) >> 1];
+        const w = Math.min(r.w * (continuous ? Math.min(2.2, b - a + 1) : 1), u - u0 - edge, u1 - edge - u);
+        panel(u - w, u + w, r.y + 0.2, r.t + (r.rise ?? 0) * 0.6, 0.12);
+      }
     }
     return;
   }
@@ -193,7 +228,7 @@ export function wing(kit: MeshKit, o: Wing, ground: Ground, detail: Detail) {
   for (const [i, { f, half }] of boxFaces(kit, x0, z0, x1, z1).entries()) {
     const name = 'frbl'[i] as 'f' | 'r' | 'b' | 'l';
     if (o.hide?.includes(name)) continue;
-    front(f, -half, half, foot, top, o.faces?.[name] ?? o.rows ?? [], skin, detail, { step: o.step, lite: o.lite, far: o.far, cellar: o.cellar, land: ground, hide: o.leave && ((u, y) => o.leave!(name, u, y)) });
+    front(f, -half, half, foot, top, o.faces?.[name] ?? o.rows ?? [], skin, detail, { step: o.step, lite: o.lite, far: o.far, cellar: o.cellar, land: ground, quoins: o.quoins, hide: o.leave && ((u, y) => o.leave!(name, u, y)) });
     kit.material = skin.trim;
     if (detail < 2) {
       for (const [y, h, d] of o.bands ?? []) ledge(f, -half, half, y, y + h, d, detail);
@@ -228,7 +263,13 @@ export function flatTop(kit: MeshKit, [x0, z0, x1, z1]: Box, top: number, high: 
 /** What lies between two boxes, one in the other: a wall's top, the pavement of a gallery, a slope of a roof. */
 export function rim(kit: MeshKit, [x0, z0, x1, z1]: Box, [a0, b0, a1, b1]: Box, y0: number, y1: number, out = UP) {
   const o = [v3(x0, y0, z0), v3(x1, y0, z0), v3(x1, y0, z1), v3(x0, y0, z1)], i = [v3(a0, y1, b0), v3(a1, y1, b0), v3(a1, y1, b1), v3(a0, y1, b1)];
-  for (let k = 0; k < 4; k++) kit.quad(o[k], o[(k + 1) % 4], i[(k + 1) % 4], i[k], out);
+  for (let k = 0; k < 4; k++) {
+    const next = (k + 1) % 4, a = o[k], b = o[next];
+    // At a vertical mansard end (São Jerónimo), UP cannot tell which
+    // face is outside. Use the outward normal of the eaves there.
+    const vertical = y1 > y0 && (k % 2 ? a.x === i[k].x : a.z === i[k].z);
+    kit.quad(a, b, i[next], i[k], vertical && out === UP ? v3(b.z - a.z, 0, a.x - b.x) : out);
+  }
 }
 
 /** The four sides of an open court, each looking into it, with half its length: back, right, front, left of the whole. */
@@ -236,7 +277,7 @@ export function courtFaces(kit: MeshKit, [x0, z0, x1, z1]: Box) {
   const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
   return [{ f: facade(kit, mx, z0, 0, 1), half: hx }, { f: facade(kit, x1, mz, -1, 0), half: hz }, { f: facade(kit, mx, z1, 0, -1), half: hx }, { f: facade(kit, x0, mz, 1, 0), half: hz }];
 }
-export type Arcade = { step: number; spring: number; rise: number; /** half an opening */ w: number; /** up to the next floor */ top: number; deep: number; /** columns before its piers, up to the top */ columns?: number };
+export type Arcade = { step: number; spring: number; rise: number; /** half an opening */ w: number; /** up to the next floor */ top: number; deep: number; /** close view supported by separately modelled shafts */ freeStanding?: boolean; /** columns before its piers, up to the top */ columns?: number };
 /** A gallery behind arches on a face, `deep` metres to its own back wall, from y0. */
 export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Skin, detail: Detail, foot = y0) {
   const { kit, panel, at } = f, n = Math.max(1, Math.round(half * 2 / a.step)), s = half * 2 / n;
@@ -250,7 +291,8 @@ export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Ski
   }
   kit.material = skin.trim;
   if (foot < y0) panel(-half, half, foot, y0, 0);
-  f.wall(-half, half, y0, y0 + a.top, holes, 8, { depth: 0.45, reveal: skin.trim });
+  const base = a.freeStanding ? y0 + a.spring : y0;
+  f.wall(-half, half, base, y0 + a.top, a.freeStanding ? holes.map(o => ({ ...o, y0: base })) : holes, 8, { depth: 0.45, reveal: skin.trim });
   const w = half + a.deep, D = -a.deep, high = y0 + Math.min(a.top - 0.1, a.spring + a.rise + 0.3);
   // the back of the arches, the ceiling, the wall behind with a door or two
   kit.material = skin.wall;
@@ -267,18 +309,18 @@ export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Ski
 export type Ring = {
   box: Box; court: Box; eaves: number; rise: number; skin?: Skin; step?: number; rows: readonly Row[]; faces?: Wing['faces']; hide?: string; lite?: boolean;
   /** the court's own rows, and its galleries from the ground up */
-  inner?: readonly Row[]; arcades?: readonly Arcade[]; innerSkin?: Skin;
+  courtFloor?: number; inner?: readonly Row[]; innerStep?: number; arcades?: readonly Arcade[]; innerSkin?: Skin;
   bands?: Wing['bands']; quoins?: number; leave?: Wing['leave']; paving?: string; well?: boolean; cellar?: boolean; far?: number;
 };
 /** Four ranges round an open court, under one roof running round. */
 export function ring(kit: MeshKit, o: Ring, ground: Ground, detail: Detail) {
   const skin = o.skin ?? PLAIN, inside = o.innerSkin ?? skin, [x0, z0, x1, z1] = o.box, [a0, b0, a1, b1] = o.court, e = 0.45;
   wing(kit, { box: o.box, eaves: o.eaves, rise: 0, roof: 'none', skin, rows: o.rows, faces: o.faces, hide: o.hide, step: o.step, lite: o.lite, bands: o.bands, quoins: o.quoins, leave: o.leave, cellar: o.cellar, far: o.far }, ground, detail);
-  const floor = highOf(ground, o.court, 1.5), high = (o.arcades ?? []).reduce((s, a) => s + a.top, 0);
+  const floor = o.courtFloor ?? highOf(ground, o.court, 1.5), high = (o.arcades ?? []).reduce((s, a) => s + a.top, 0);
   for (const { f, half } of courtFaces(kit, o.court)) {
     let y = 0;
     for (const a of o.arcades ?? []) { arcade(f, half, y, a, inside, detail, y ? y : -1); y += a.top; if (detail === 0) { kit.material = inside.trim; f.block(-half, half, y - 0.12, y + 0.1, 0, 0.1); } }
-    front(f, -half, half, high || -1, o.eaves, (o.inner ?? o.rows).filter((r) => r.y > high || !high), inside, detail, { step: o.step, lite: o.lite, cellar: false, far: Math.min(3, o.far ?? 3) });
+    front(f, -half, half, high || -1, o.eaves, (o.inner ?? o.rows).filter((r) => r.y > high || !high), inside, detail, { step: o.innerStep ?? o.step, lite: o.lite, cellar: false, far: Math.min(3, o.far ?? 3) });
     kit.material = inside.trim;
     if (detail === 0) ledge(f, -half, half, o.eaves - 0.35, o.eaves, 0.2, detail, false);
   }

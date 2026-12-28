@@ -1,10 +1,10 @@
 'use client';
 
-// Coimbra through time (docs/coimbra-timeline/plan.md): the game's own map with a land of its own, without the game.
+// Coimbra through time (sites/coimbra-timeline/plan.md): the game's own map with a land of its own, without the game.
 // Ten years to choose from, each with its own land and town. The eye stays where it is when the year changes: the new one is made ready beside
 // the old, and then comes up through it as in water that was nudged (lib/passage/Passage.ts).
 // A touch on a name or a mark over a place flies there (lib/Flight.ts) and tells its story; any key of flight, the wheel or a drag takes over on the way.
-// W and S fly where it looks, A and D turn, while W is held the mouse steers, dragging with the left or middle button looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys. A story stays until one moves on.
+// W and S fly where it looks, A and D turn, while W is held the mouse steers, dragging with the left or middle button looks round, the wheel or E and Q rise and sink, Shift hurries, T goes on by an hour, Shift+T an hour back, 1 … 9, 0 or [ and ] change the year, K or Esc shows the keys. A story stays until one moves on. While T is down the dial of the hour stays at the top; a tap leaves it there about a second.
 //
 // Not a part of the game: only the engine's libraries are shared, and nothing in them is made for this page (lib/PlaceMap.ts).
 //
@@ -15,6 +15,7 @@
 //   &hour=0 … 23     by the sun; the day is always the same one in July
 //   &town=1     with the houses (while they are being drawn)
 //   &ages=1     the houses in the colours of their age
+//   &trust=1    evidence for buildings at this location in this year
 //
 // window.__coimbra: { map, eye, passage }; passage.hold = 0 … 1 stops the wave there, to be looked at (null: on)
 
@@ -22,16 +23,20 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { TownMap, type Sign } from '../lib/TownMap';
 import { asset } from '@/config/basePath';
 import { graphicsQuality } from '@/game/graphicsQuality';
-import { FORUM, NEAR_AT, NEAR_REACH, PLACES, SNAPSHOTS, VIEWS, nearTiles, type Trust } from '../lib/coimbra';
+import { FORUM, NEAR_AT, NEAR_REACH, PLACES, SNAPSHOTS, VIEWS, type Trust } from '../lib/coimbra';
 import { MapSheet } from './MapSheet';
 import AgePanel from './AgePanel';
+import TrustPanel from './TrustPanel';
 import KeysPanel from './KeysPanel';
+import ClockFace from './ClockFace';
 import Settings, { type Theme } from './Settings';
+import Loading from './Loading';
 import { Narration } from './Narration';
 import type { VoiceChoice } from '../lib/narration';
 import { PANEL_STYLE, Panel, SURENESS } from './Panel';
 import PlaceCard from './PlaceCard';
 import { EPOCHS, type HouseAge } from '../lib/town/ages';
+import { LEVELS, TRUST_COLOURS, type Evidence, type HouseLayer, type TrustCounts } from '../lib/town/trust';
 import { FountainSound } from '../lib/town/fountainSound';
 import type { Card } from '../lib/town/cards';
 import { FreeEye, hiddenByLand, metresFrom } from '../lib/FreeEye';
@@ -116,13 +121,17 @@ const STYLE = `
   .cb-sheet { bottom: 16px; width: 224px; }
   .cb-tools { flex: none; display: flex; flex-wrap: wrap; gap: 10px; }
   .cb-tools button { pointer-events: auto; }
+  .cb-clock { position: absolute; left: 50%; top: 16px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translateX(-50%); pointer-events: none; transition: opacity ${FADE_MS}ms ease, transform ${FADE_MS}ms ease; }
+  .cb-clock[data-out] { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  .cb-clock svg { display: block; filter: drop-shadow(0 6px 16px rgba(38, 30, 18, 0.28)); }
+  .cb-clock-time { padding: 2px 10px; border-radius: 10px; background: var(--cb-paper); color: var(--cb-ink); font: 15px/1.3 Georgia, serif; box-shadow: 0 0 0 1px var(--cb-rule); }
   @media (max-width: 640px) {
     .cb-timeline { right: 16px; }
     .cb-timeline nav { overflow-x: auto; }
     .cb-tools { margin-right: 136px; }
     .cb-sheet { bottom: 80px; width: 120px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name, .cb-overlay { transition: none; } }`;
+  @media (prefers-reduced-motion: reduce) { .cb-come, .cb-wait { animation: none; } .cb-name, .cb-overlay, .cb-clock { transition: none; } }`;
 
 /** The plate over a place; where it is and how clearly it is seen is set from outside, picture by picture. */
 const Name = memo(function Name({ id, its, trust, lang, signs, onOpen, approximate, needsModel }: { approximate?: boolean; needsModel?: boolean; id: string; its?: Record<Lang, string>; trust: Trust; lang: Lang; signs: { current: Map<string, HTMLButtonElement> }; onOpen: { current: (id: string) => void } }) {
@@ -160,9 +169,17 @@ export default function Timeline() {
     setVoice(recall('voice') === 'male' ? 'male' : 'female');
   }, []);
   const [hour, setHour] = useState(START), [keysShown, setKeysShown] = useState(false);
-  // the houses by their age: which epochs are shown (null: the houses are as they are), how many of each this year has (null: not known), and the house that was touched
-  const [ages, setAges] = useState<readonly boolean[] | null>(null), agesRef = useRef(ages), [counts, setCounts] = useState<number[] | null>(null), [house, setHouse] = useState<HouseAge | null>(null);
-  const showAges = useCallback((shown: readonly boolean[] | null) => { agesRef.current = shown; setAges(shown); if (!shown) setHouse(null); passage.current?.showAges(shown); }, []);
+  const [face, setFace] = useState<{ from: number; to: number; out: boolean } | null>(null);
+  const [layer, setLayer] = useState<HouseLayer>(null), layerRef = useRef(layer);
+  const [counts, setCounts] = useState<number[] | null>(null), [trustCounts, setTrustCounts] = useState<TrustCounts | null>(null);
+  const [house, setHouse] = useState<HouseAge | Evidence | null>(null);
+  const ages = layer === 'trust' ? null : layer;
+  const showHouses = useCallback((next: HouseLayer) => {
+    if (!next || next === 'trust' || layerRef.current === 'trust') setHouse(null);
+    layerRef.current = next;
+    setLayer(next);
+    passage.current?.showHouses(next);
+  }, []);
   // the stories of the places (public/cards): one stays open while the years change, for it is told of each of them
   const [card, setCard] = useState<Card | null>(null), cards = useRef<CardList>({ of: {} });
   useEffect(() => { void fetch(asset('/cards/index.json')).then((r) => r.ok ? r.json() : null).then((list) => { if (list) cards.current = list; }).catch(() => {}); }, []);
@@ -186,13 +203,14 @@ export default function Timeline() {
     if (place?.length === 2 && place.every(Number.isFinite)) eye.at = [place[0], place[1]];
     eye.height = number('height', eye.height); eye.heading = number('heading', eye.heading); eye.tilt = number('tilt', eye.tilt);
     hourRef.current = Math.floor(number('hour', START)) % 24;
-    if (p.get('ages') === '1') showAges(EPOCHS.map(() => true));
+    if (p.get('trust') === '1') showHouses('trust');
+    else if (p.get('ages') === '1') showHouses(EPOCHS.map(() => true));
     const year = SNAPSHOTS.findIndex((it) => it.id === p.get('year') || String(it.year) === p.get('year'));
     if (year > 0) { first.current = year; setPoint(year); }
     // (nothing here can be shown without it: said in words, not with the framework's own page)
     if (!document.createElement('canvas').getContext('webgl2')) { setBlind(true); return; }
     setAsked(true);
-  }, [showAges]);
+  }, [showHouses]);
 
   useEffect(() => {
     if (!asked) return;
@@ -204,16 +222,20 @@ export default function Timeline() {
     const compiled: Record<string, MapStart> = prepared
       ? JSON.parse(process.env.NEXT_PUBLIC_COIMBRA_MAPS || '{}') : {};
     const pack = (year: number) => compiled[year + '-' + level];
+    const reliefFiles: Record<string, string> = network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType ?? '')
+      ? {} : JSON.parse(process.env.NEXT_PUBLIC_COIMBRA_RELIEF || '{}');
     const make = (point: number, beside?: TownMap) => {
       const snapshot = SNAPSHOTS[point];
       const start = pack(snapshot.year);
+      const relief = reliefFiles[snapshot.year + '-' + level];
       const map = new TownMap({ beside, container, center: FORUM, zoom: 16, pitch: 80, bearing: 0, maxPitch: 175, region: 'Portugal', level, town: town ? here(snapshot.town) : undefined,
         reader: start ? new MapReader(start, snapshot.year, GRID[level], here, town) : undefined,
+        reliefUrl: !start && relief ? here('/maps/' + relief + '.bin') : undefined,
         place: { year: snapshot.year, tiles: here(snapshot.tiles), dem: here(snapshot.dem), plants: here(snapshot.plants), leaves: here('/plants/leaves.webp'), at: NEAR_AT, reach: NEAR_REACH, far: here(snapshot.far), plain: plainIn(snapshot.year) } });
       map.setRelief(true);
       map.setInteractive({ pan: false, rotate: false });
       map.setHour(hour, true);
-      map.showAges(agesRef.current);
+      map.showHouses(layerRef.current);
       map.applyLook(graphicsQuality('ultra', window.devicePixelRatio || 1));
       return map;
     };
@@ -232,12 +254,13 @@ export default function Timeline() {
       },
       year: (year) => {
         point = year; first.current = year;
+        setCounts(years.visibleMap.ages); setTrustCounts(years.visibleMap.trustCounts);
         setPoint(year); setOpen(null); setHouse(null); setFolded(false); keep('folded', '0');
         const url = new URL(location.href);
         url.searchParams.set('year', String(SNAPSHOTS[year].year));
         history.replaceState(history.state, '', url);
       },
-      ended: (year) => { shown = namesOf(years.front, year, cards.current); heights.clear(); setNames(shown); setCounts(years.front.ages); },
+      ended: (year) => { shown = namesOf(years.front, year, cards.current); heights.clear(); setNames(shown); },
     }, preload);
     setHour(hour);
     window.__coimbra = { get map() { return years.front; }, eye, passage: years };
@@ -369,35 +392,37 @@ export default function Timeline() {
         try { next = map.placeShare(); } catch (error) { console.warn('[timeline]', error); lost = true; }
         if (Math.floor(next * 100) !== Math.floor(told * 100)) { told = next; setShare(next); }
         if (lost || map.farError || map.townError || patience.over(next, now, map.loadSteps, map.building)) setFailed(true);
-        if (next >= 1) { ready = true; shown = namesOf(map, point, cards.current); setNames(shown); setCounts(map.ages); setShare(1); setTimeout(() => void ahead(), 1500); }
+        if (next >= 1) { ready = true; shown = namesOf(map, point, cards.current); setNames(shown); setCounts(map.ages); setTrustCounts(map.trustCounts); setShare(1); }
       }
     };
     frame = requestAnimationFrame(step);
-    /** The files of the other years come into the browser's store once the page is open, the nearest years first, a few at a time: then a year asked for has only to be built. */
-    const stop = new AbortController();
-    const ahead = async () => {
-      if (!preload || pack(SNAPSHOTS[point].year)) return;
-      const urls = SNAPSHOTS.map((it, i) => ({ it, away: Math.abs(i - point) })).filter(({ away, it }) => away && !pack(it.year)).sort((a, b) => a.away - b.away)
-        .flatMap(({ it }) => [it.town, it.plants, it.far, ...nearTiles().flatMap(({ tile: { x, y, z } }) => [it.tiles, it.dem].map((path) => path.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))))]);
-      const one = async () => {
-        while (urls.length && !stop.signal.aborted) {
-          // Leave the browser's connections to the year being built, even on a slow server.
-          if (years.preparing) { await new Promise(resolve => setTimeout(resolve, 350)); continue; }
-          const url = urls.shift()!;
-          if ([point, ...years.atHand].some(i => url.startsWith('/' + SNAPSHOTS[i].id + '/'))) continue;
-          await fetch(here(url), { priority: 'low', signal: stop.signal }).then(r => r.arrayBuffer()).catch(() => {});
-        }
-      };
-      await Promise.all([one(), one(), one()]);
-    };
+    // Passage.foresee warms one adjacent year while the camera rests.
 
+    let faceTimer = 0, faceGone = 0, timeHeld = false;
+    const showFace = (from: number, to: number) => {
+      timeHeld = true;
+      clearTimeout(faceTimer); clearTimeout(faceGone);
+      setFace({ from, to, out: false });
+    };
+    const hideFaceSoon = () => {
+      timeHeld = false;
+      clearTimeout(faceTimer); clearTimeout(faceGone);
+      faceTimer = window.setTimeout(() => {
+        setFace((it) => it && { ...it, out: true });
+        faceGone = window.setTimeout(() => setFace(null), FADE_MS);
+      }, 1000);
+    };
     const later = (e: KeyboardEvent) => {
       if (e.code !== 'KeyT' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
       e.preventDefault();
+      const from = hour;
       hour = hourRef.current = (hour + (e.shiftKey ? 23 : 1)) % 24;
       years.setHour(hour);
       setHour(hour);
+      showFace(from, hour);
     };
+    const laterUp = (e: KeyboardEvent) => { if (e.code === 'KeyT' && timeHeld) hideFaceSoon(); };
     const away = () => { pending = null; drop(); setOpen(null); setHouse(null); setFolded(true); keep('folded', '1'); };
     const key = (e: KeyboardEvent) => {
       if (e.type === 'keyup') { down.delete(e.code); return; }
@@ -455,15 +480,20 @@ export default function Timeline() {
       const click = !press.overUi && !press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) <= 5 && e.timeStamp - press.at <= 500;
       release();
       if (!click || ui.hidden || ui.inert) return;
-      const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const, its = agesRef.current ? years.front.yearsAt(...at) : null;
-      if (its) { setHouse(its); return; }
+      const box = container.getBoundingClientRect(), at = [e.clientX - box.left, e.clientY - box.top] as const;
+      if (layerRef.current) {
+        const its = layerRef.current === 'trust' ? years.visibleMap.evidenceAt(...at) : years.visibleMap.yearsAt(...at);
+        setHouse(its);
+        if (its) return;
+      }
       const it = years.front.pick(...at);
       if (it) show(it.id, it.site, shown.find((p) => p.id === it.id));
     };
     const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; away(); const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
-    const rest = () => { down.clear(); release(); };
+    const rest = () => { down.clear(); release(); if (timeHeld) hideFaceSoon(); };
     const hush = (e: Event) => { if ((e as MouseEvent).button === 1) e.preventDefault(); };
     window.addEventListener('keydown', later);
+    window.addEventListener('keyup', laterUp);
     window.addEventListener('keydown', key);
     window.addEventListener('keyup', key);
     window.addEventListener('blur', rest);
@@ -481,8 +511,9 @@ export default function Timeline() {
     container.addEventListener('wheel', wheel, { passive: false });
     return () => {
       cancelAnimationFrame(frame);
-      stop.abort();
+      clearTimeout(faceTimer); clearTimeout(faceGone);
       window.removeEventListener('keydown', later);
+      window.removeEventListener('keyup', laterUp);
       window.removeEventListener('keydown', key);
       window.removeEventListener('keyup', key);
       window.removeEventListener('blur', rest);
@@ -531,12 +562,19 @@ export default function Timeline() {
               <div style={{ marginTop: 10, fontSize: 13, opacity: 0.8 }}><b>{say(UI.certain, lang)}.</b> {say(town.note, lang)}</div>
             </div>}
           </Panel>
-        {ages && counts && <AgePanel counts={counts} shown={ages} house={house} lang={lang} onShow={showAges} onClose={() => showAges(null)} />}
+        {ages && counts && <AgePanel counts={counts} shown={ages} house={typeof house === 'string' ? null : house} lang={lang} onShow={showHouses} onClose={() => showHouses(null)} />}
+        {layer === 'trust' && trustCounts && <TrustPanel counts={trustCounts} year={snapshot.year} selected={typeof house === 'string' ? house : null} lang={lang} onClose={() => showHouses(null)} />}
         {lost && <div role="status" className="cb-paper cb-come" style={{ flex: 'none', padding: '7px 14px' }}>{say(UI.lost, lang)}</div>}
       </div>
       <div className="cb-tools" style={detail ? { marginRight: 0 } : undefined}>
+        {trustCounts && <button type="button" className="cb-paper cb-button" aria-pressed={layer === 'trust'}
+          onClick={(e) => { showHouses(layer === 'trust' ? null : 'trust'); e.currentTarget.blur(); }}>
+          <span aria-hidden="true" style={{ display: 'inline-flex', gap: 3, marginRight: 7 }}>
+            {LEVELS.map(level => <span key={level} style={{ width: 8, height: 8, borderRadius: '50%', background: TRUST_COLOURS[level] }} />)}
+          </span>{say(UI.reliability, lang)}
+        </button>}
         {counts && <button type="button" className="cb-paper cb-button" aria-pressed={!!ages}
-          onClick={(e) => { showAges(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
+          onClick={(e) => { showHouses(ages ? null : EPOCHS.map(() => true)); e.currentTarget.blur(); }}>{say(UI.ages, lang)}</button>}
         <button type="button" className="cb-paper cb-button"
           onClick={() => { setMarkersShown(!markersShown); keep('markers', markersShown ? '0' : '1'); }}>
           {say(markersShown ? UI.hideMarkers : UI.showMarkers, lang)}
@@ -555,6 +593,7 @@ export default function Timeline() {
         </button>)}
       </nav>
     </div>
+    {face && <ClockFace year={snapshot.year} from={face.from} to={face.to} leaving={face.out} lang={lang} />}
     {ready && keysShown && <KeysPanel hour={clock(hour)} lang={lang} onClose={() => setKeysShown(false)} />}
     {card && <PlaceCard card={card} needsModel={names.some((it) => it.id === card.id && it.needsModel && !it.gone)} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
     {open && about && <Panel of={open.id} name={say(about.name, lang)} under={say(TRUST[open.trust], lang)} underColor={TRUST_COLOR[open.trust]} lang={lang} onClose={() => setOpen(null)} style={third}
@@ -571,8 +610,6 @@ export default function Timeline() {
     </Narration>
     <MapSheet sheet={snapshot.sheet} lang={lang} hidden={detail || uiHidden} />
     </div>
-    {!ready && <div role="status" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'var(--cb-ground)', color: 'var(--cb-ink)', font: '20px Georgia, serif' }}>
-      {say(blind ? UI.blind : failed ? UI.failed : UI.loading, lang, { share: Math.floor(share * 100) })}
-    </div>}
+    {!ready && <Loading lang={lang} share={share} blind={blind} failed={failed} />}
   </main>;
 }

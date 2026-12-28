@@ -5,7 +5,7 @@ import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { arc } from './sargentoMor.ts';
 
-// Two more houses by the Casa Medieval, off the photographs of 2025 (Threeohsix, Wikimedia Commons, CC BY-SA 4.0; docs/coimbra-timeline/library/
+// Two more houses by the Casa Medieval, off the photographs of 2025 (Threeohsix, Wikimedia Commons, CC BY-SA 4.0; sites/coimbra-timeline/library/
 // casa-medieval-commons-2025): the ochre one on the left of Rua do Sargento-Mor 8 (photographs 01 and 03) and the white one behind, Adro de Cima 14 (06 and 07).
 // Sizes: worked out from the houses beside them that had been measured before; openings good to about 5 cm, heights to about 15. The eye of the photographer comes
 // out at 1.7 m over the street, so the scale is right. On the map both plots are a fifth broader than on the photographs: the openings keep their own size, the wall

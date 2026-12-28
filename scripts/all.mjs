@@ -25,4 +25,4 @@ for (const { id } of bakeOrder(years)) {
   console.log(`== ${id}: ${Math.round((Date.now() - start) / 1000)} s`);
 }
 rmSync(fresh, { recursive: true, force: true });
-if (to===here('../public')) (await import('../docs/catalog/status/refresh.mjs')).refreshStatus();
+if (to===here('../public')) (await import('../sites/catalog/status/refresh.mjs')).refreshStatus();

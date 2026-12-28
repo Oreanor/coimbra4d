@@ -1,6 +1,8 @@
+import { pierce, returnStair } from './cruzPassages.ts';
+import { stair } from './cruzAccess.ts';
 import { portico, swept, turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import { balcony, boxFaces, crossOn, facade, finial, footOf, front, ledge, pilaster, portal, rail, round, shaped, steps, v3, window, wing, type Box, type Detail, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { balcony, boxFaces, crossOn, facade, finial, footOf, front, ledge, pilaster, portal, rail, round, scroll, shaped, steps, v3, window, wing, type Box, type Detail, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The town's own buildings from the Marquis of Pombal's reform to the 1930s, the garden, and what stands on squares.
 
@@ -10,28 +12,88 @@ const ringOf = (x: number, z: number, r: number, n: number, y: number, a0 = 0, a
 
 /**
  * laboratory: the Laboratorio Chimico (1773-77), off Guilherme Elsden's own drawings (1772-77): one high storey of arched windows between
- * pairs of piers, 9.6 m to the cornice, a balustrade with urns; nine bays on the long front with a porch of four columns, an arm of
+ * pairs of piers, 9.6 m to the cornice, a balustrade with urns; four windows either side of a four-column porch, an arm of
  * 33.7 m back along its right end.
  */
-export const laboratory: Builder = (kit, it, ground, detail) => {
+export const laboratory: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, k = w / 56, T = detail === 2, e = h * 0.73, deep = Math.min(d, 14 * k), arm = Math.min(w, 23.4 * k), foot = footOf(ground, [-w / 2, -d, w / 2, 0]);
   const rows: Row[] = [{ y: 1.5, t: e * 0.55, w: 1.2 * k, rise: 1.2 * k, bars: [4, 6], frame: 0.3 }], bands = [[0, 0.5, 0.14], [e - 1.5, 0.3, 0.14]] as const, step = 5.9 * k;
   const parts: [Box, string][] = [[[-w / 2, -deep, w / 2, 0], ''], ...(d > deep + 6 ? [[[w / 2 - arm, -d, w / 2, -deep + 0.3], 'f'] as [Box, string]] : [])];
   for (const [box, hide] of parts) {
     const [x0, z0, x1, z1] = box, i: Box = [x0 + 1.4, z0 + 1.4, x1 - 1.4, hide ? z1 + 4 : z1 - 1.4];
-    wing(kit, { box, eaves: e, rise: 0, roof: 'none', skin: WHITE, rows, step, bands, foot, cellar: false, hide, leave: (face, u) => !hide && (face === 'f' && Math.abs(u) < 2.4 * k || face === 'b' && u < -w / 2 + arm) }, ground, detail);
+    wing(kit, { box, eaves: e, rise: 0, roof: 'none', skin: WHITE, rows, step, bands, foot, cellar: false, hide: hide + 'fr', leave: (face, u) => !hide && face === 'b' && u < -w / 2 + arm }, ground, detail);
     kit.material = 'stone'; kit.quad(v3(x0, e, z0), v3(x1, e, z0), v3(x1, e, z1), v3(x0, e, z1), UP);
     wing(kit, { box: i, eaves: e, rise: h - e, over: 0, skin: WHITE, hide: 'frbl' }, ground, 2);
     if (T) continue;
     for (const [n, { f, half }] of boxFaces(kit, x0, z0, x1, z1).entries()) {
-      if (hide && n === 0) continue;
+      if (n === 1 || n === 0) continue;
       const m = Math.max(1, Math.round(half * 2 / step)), s = half * 2 / m;
       rail(f, -half, half, e, 1.1, -0.25, 'stone', detail);
       for (let j = 0; j <= m; j++) { const u = -half + j * s, both = j === 0 ? [0.55] : j === m ? [-0.55] : [-0.75, 0.75]; for (const o of both) { kit.material = 'stone'; pilaster(f, u + o, 0.42, 0.5, e - 1.5, 0.16, detail); } const p = f.at(Math.max(-half + 0.3, Math.min(half - 0.3, u)), 0, -0.25); kit.material = 'stone'; finial(kit, p.x, p.z, e + 1.1, 1.5, detail, true); }
     }
   }
   const f = facade(kit, 0, 0, 0, 1);
-  portico(f, { half: 5.4 * k, out: 3.2, count: 4, y0: 0.6, y1: e - 1.4, y2: e, rise: 2.4, r: 0.5, back: Math.min(4, deep / 2), steps: 3 }, { shaft: 'stone', stone: 'stone', trim: 'stone', field: 'stoneOld', roof: 'tile' }, detail);
+  for (const s of [-1, 1]) {
+    const a = s < 0 ? -w / 2 : 5.4 * k, b = s < 0 ? -5.4 * k : w / 2;
+    front(f, a, b, foot, e, rows, WHITE, detail, { n: 4, land: ground, cellar: false });
+    if (!T) {
+      kit.material = 'stone';
+      rail(f, a, b, e, 1.1, -0.24, 'stone', detail);
+      for (let j = 0; j <= 4; j++) {
+        const u = a + j * (b - a) / 4;
+        for (const dx of j === 0 ? [0.53] : j === 4 ? [-0.53] : [-0.56, 0.56]) pilaster(f, u + dx, 0.38, 0.5, e - 1.5, 0.16, detail);
+        finial(kit, u, -0.24, e + 1.1, 1.24, detail, true);
+      }
+    }
+  }
+  kit.material = 'white'; f.panel(-5.4 * k, 5.4 * k, foot, e, 0);
+  kit.material = 'stone';
+  if (!T) ledge(f, -w / 2, w / 2, e - 0.46, e, 0.32, detail);
+  // Elsden's triangular temple front (Lobo 96, fig. 95) stayed on paper.
+  // Photos 99–100 show the later, much smaller crest above an attic.
+  const reach = T ? 0.55 : 1.65, edge = 5.4 * k + reach;
+  f.block(-edge, edge, footOf(ground, [-edge, 0, edge, 3.2 + reach]), 0, 0, 3.2 + reach);
+  const cornice = portico(f, { half: 5.4 * k, out: 3.2, count: 4, y0: 0.6, y1: e - 1.4, y2: e, rise: 0, r: 0.5, steps: 3 }, { shaft: 'stone', stone: 'stone', trim: 'stone', field: 'stoneOld', roof: 'tile' }, detail);
+  kit.material = 'stone';
+  if (!T) {
+    for (const u of [-3.18, 3.18]) {
+      const o = { u, y0: 1.65, half: 0.74, spring: 4.25, rise: 0.74 };
+      f.surround(o, 0.18, 0.2, detail ? 4 : 9);
+      f.block(u - 1.01, u + 1.01, 1.43, 1.66, 0, 0.28);
+      kit.material = 'stoneOld'; f.fill(o, 0.08, 8); kit.material = 'stone';
+    }
+    for (let j = -5; j <= 5; j++) {
+      const u = j * 1.02;
+      f.block(u - 0.2, u + 0.2, e - 1.25, e - 0.33, 3.2, 3.34);
+      if (!detail) for (const dx of [-0.105, 0, 0.105]) f.block(u + dx - 0.026, u + dx + 0.026, e - 1.15, e - 0.4, 3.34, 3.38);
+    }
+  }
+  if (year >= 1873) {
+    f.block(-4.9, 4.9, cornice, cornice + 1.25, 0, 3.15);
+    f.block(-5.08, 5.08, cornice + 1.12, cornice + 1.4, -0.12, 3.36);
+    shaped(f, 0, scroll(3.55, 0.65, cornice + 1.36, cornice + 2.64), 1.95, 3.1, true);
+    for (const u of [-4.6, -1.7, 0, 1.7, 4.6]) {
+      const p = f.at(u, 0, 2.76);
+      finial(kit, p.x, p.z, cornice + (u === 0 ? 2.62 : Math.abs(u) < 2 ? 1.75 : 1.4), u === 0 ? 1.35 : 1.05, detail, true);
+    }
+  }
+  // The five bays facing Artes run across both parts of the L.
+  const south = facade(kit, w / 2, -d / 2, 1, 0);
+  front(south, -d / 2, d / 2, foot, e, rows, WHITE, detail, { n: 5, cellar: false, hide: u => Math.abs(u) < 2.8 });
+  portal(south, { half: 1.25, top: 4.08, rise: 1.25, beam: 6.26, y0: 0.3, columns: 0, gable: 'none' }, 'stone', detail);
+  kit.material = 'stone';
+  for (const s of [-1, 1]) for (const dx of [2.4, 3.55]) pilaster(south, s * dx, 0.39, 0.32, e - 1.5, 0.2, detail);
+  if (!T) {
+    ledge(south, -d / 2, d / 2, e - 0.46, e, 0.32, detail);
+    rail(south, -d / 2, d / 2, e, 1.1, -0.25, 'stone', detail);
+    for (let j = 0; j <= 5; j++) {
+      const u = -d / 2 + j * d / 5;
+      if (j !== 2 && j !== 3) pilaster(south, u + (j === 0 ? 0.45 : j === 5 ? -0.45 : 0), 0.38, 0.32, e - 1.5, 0.18, detail);
+      const p = south.at(u, 0, -0.25);
+      finial(kit, p.x, p.z, e + 1.1, 1.18, detail, true);
+    }
+  }
+  steps(south, 0, 1.72, 0.3, ground, detail);
   portal(f, { half: 1.25, top: 4.4, rise: 1.25, beam: 6.3, y0: 0.6, columns: 0, out: 0.2, gable: 'none' }, 'stone', detail);
 };
 
@@ -39,8 +101,13 @@ export const laboratory: Builder = (kit, it, ground, detail) => {
 export const hospital: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, modern = it.look?.dress ? it.look.dress === 'modern' : (it.from > 1000 ? it.from : year) >= 1950, n = Number(it.look?.floors ?? Math.max(1, Math.round(h * (modern ? 1 : 0.8) / (modern ? 3.8 : 4.6))));
   if (modern) {
-    const skin: Skin = { wall: 'white', trim: 'concrete', roof: 'gravel' }, s = h / n, rows = Array.from({ length: n }, (_, i): Row => ({ y: i * s + 1, t: i * s + s - 0.7, w: 1.45, frame: 0, bars: [2, 1] })), deep = Math.min(d, 18);
-    wing(kit, { box: [-w / 2, -deep, w / 2, 0], eaves: h, rise: 0, roof: 'flat', parapet: 0.8, skin, step: detail === 1 && w * n > 900 ? 5 : 3.4, lite: true, rows, faces: { l: [], r: [] }, bands: n < 9 ? rows.slice(1).map((r) => [r.y - 1.1, 0.3, 0.12] as const) : [], far: 5 }, ground, detail);
+    const skin: Skin = { wall: 'white', trim: 'concrete', roof: 'gravel' }, s = h / n, deep = d > 26 ? 18 : d;
+    const rows = Array.from({ length: n }, (_, i): Row => ({
+      y: i * s + Math.min(1, s * 0.3), t: (i + 1) * s - Math.min(0.7, s * 0.22), w: 1.45, frame: 0, bars: [2, 1],
+    }));
+    wing(kit, { box: [-w / 2, -deep, w / 2, 0], eaves: h, rise: 0, roof: 'flat', parapet: 0.8, skin, step: detail === 1 && w * n > 900 ? 5 : 3.4, lite: true, rows, faces: { l: [], r: [] },
+      leave: (face, u, y) => face === 'f' && y < 4.1 && Math.abs(u) < 5.3,
+      bands: n < 9 ? rows.slice(1).map((_, i) => [(i + 1) * s - 0.1, 0.3, 0.12] as const) : [], far: 5 }, ground, detail);
     if (d > 26) { wing(kit, { box: [-w * 0.12, -d, w * 0.12, -deep], eaves: h * 0.86, rise: 0, roof: 'flat', skin, step: 3.4, lite: true, rows: rows.filter((r) => r.t < h * 0.84), hide: 'f' }, ground, detail); wing(kit, { box: [-w * 0.46, -d, w * 0.46, -deep - (d - deep) * 0.45], eaves: Math.min(8, h * 0.4), rise: 0, roof: 'flat', skin, step: 3.4, lite: true, rows: rows.filter((r) => r.t < Math.min(8, h * 0.4) - 0.3) }, ground, detail); }
     if (detail < 2) { const f = facade(kit, 0, 0, 0, 1); kit.material = 'concrete'; f.block(-8, 8, 3.6, 4.1, 0, 5); for (const u of [-7.4, 7.4]) { const p = f.at(u, 0, 4.6); kit.box(p.x, p.z, -1, 3.6, 0.2, 0.2); } kit.material = 'glass'; f.panel(-5, 5, 0.2, 3.2, 0.08); }
     return;
@@ -57,7 +124,13 @@ export const hospital: Builder = (kit, it, ground, detail, year) => {
 };
 
 /** cityHall: Pacos do Concelho beside Santa Cruz (1876-79), off a card of about 1905: ashlar, two storeys, three in its middle, arms over them. */
-export const cityHall: Builder = (kit, it, ground, detail) => {
+export const cityHall: Builder = (kit, it, ground, detail, year) => {
+  // The town hall includes the old passage. Its grid is rotated 1.25°
+  // from the monastery. Match the back of the range at the landing.
+  if (it.id === 'town-hall' && detail < 2) {
+    returnStair(kit,20.8,detail,-32.29,-3.14);
+    pierce(kit,year,20.8,-32.29,-3.14,[stair]);
+  }
   const [w, d, h] = it.size, mid = Math.min(12, w * 0.27), e = h * 0.68, s = e * 0.5, skin: Skin = { ...STONE, wall: 'plaster', trim: 'stone' };
   const rows: Row[] = [{ y: 1.5, t: s - 1.2, w: 0.7, rise: 0.35, bars: [2, 3], frame: 0.26 }, { y: s + 1.1, t: e - 1.7, w: 0.72, bars: [2, 3], frame: 0.24, head: 'ledge' }];
   wing(kit, { box: [-w / 2, -d, w / 2, 0], eaves: e, rise: 2.8, skin, step: 3.7, rows, bands: [[0, 0.8, 0.12], [s - 0.1, 0.45, 0.22]], quoins: 0.9, leave: (face, u) => face === 'f' && Math.abs(u) < mid / 2 + 0.3 }, ground, detail);
@@ -135,8 +208,47 @@ export const bank: Builder = (kit, it, ground, detail) => {
   const f = facade(kit, 0, 0, 0, 1); portal(f, { u: -w * 0.05, half: 1, top: 3, rise: 0.9, beam: s - 0.2, y0: 0.4, gable: 'none' }, 'stone', detail); if (detail === 0) for (const u of [-w * 0.05]) balcony(f, u, 1.6, s + 0.35, 'stone', 0.8);
 };
 
+// Martins 2019, figs. 80–85, 88–90 and the architect's plans on
+// pp.196–197. Former HUC boiler hall, preserved in the 2006–08 works.
+const boilerHall: Builder = (kit, it, ground, detail) => {
+  const [w, d] = it.size, x = w / 2, h = 8.45, length = 15.9;
+  const foot = footOf(ground, [-x, -d, x, 0]);
+  const hall: Box = [-x, -length, x, 0];
+  const plaster = WHITE;
+  wing(kit, { box: hall, eaves: h, rise: 2.55, skin: plaster, hide: 'fl', rows: [], cellar: false, over: 0.2 }, ground, detail);
+  for (const [face, half] of [[facade(kit, 0, 0, 0, 1), x], [facade(kit, -x, -length / 2, -1, 0), length / 2]] as const) {
+    // The north landing climbs across the slope, unlike the long
+    // terrace on the east. Keep a common spring line on both faces.
+    let landing = 0.16;
+    for (let j = -8; j <= 8; j++) {
+      const p = face.at((half - 1.07) * j / 8, 0, 0.2);
+      landing = Math.max(landing, ground(p.x, p.z) + 0.12);
+    }
+    landing = Math.min(landing, 2.15);
+    const openings = [window(landing + 0.02, 5.09 - landing, 1.48, { rise: 1.48, frame: 0.26, bars: [1, 1] })];
+    front(face, -half, half, foot, h, openings, plaster, detail, { n: 3, cellar: false });
+    if (detail === 2) continue;
+    kit.material = 'stone';
+    for (const s of [-1, 1]) face.block(s * (half - 0.36) - 0.38, s * (half - 0.36) + 0.38, foot, h, 0, 0.09);
+    ledge(face, -half, half, h - 0.34, h, 0.25, detail);
+    steps(face, 0, half, landing, ground, detail, { landing: 0.95, run: 0.28, spread: false });
+  }
+  // Detached concrete teaching block behind the tiled roof.
+  const block: Box = [-x, -d, x - 3.1, -17.45];
+  const bands = [window(3.9, 2.35, 1.08, { frame: 0.06, bars: [1, 1] }), window(10.2, 2.42, 1.08, { frame: 0.06, bars: [1, 1] }), window(14.86, 2.28, 1.08, { frame: 0.06, bars: [1, 1] })];
+  wing(kit, { box: block, eaves: 17.45, rise: 0, roof: 'flat', parapet: 0.22, skin: { wall: 'concrete', trim: 'iron', roof: 'concrete' }, step: 2.4, rows: bands, faces: { r: [], l: [] }, cellar: false }, ground, detail);
+  const a = x + 1.91, z = -16.8;
+  kit.material = 'brick';
+  turned(kit, a, z, [[1.52, foot], [1.52, 7.6], [1.25, 7.83], [1.1, 17.42], [1.18, 17.55], [1.18, 17.74], [0.85, 17.74]], detail === 2 ? 6 : 16);
+  if (!detail) for (let i = 0; i < 6; i++) {
+    const y = 8 + i * 1.72, r = 1.29 - i * 0.026;
+    kit.material = 'iron'; turned(kit, a, z, [[r, y], [r, y + 0.115]], 16);
+  }
+};
+
 /** factory: sheds of one storey under toothed roofs behind a front of brick or plaster, a boiler's chimney. look.wall, look.chimney. */
 export const factory: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'caldeiras') return boilerHall(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, wall = String(look.wall ?? (year >= 1950 ? 'concrete' : 'plaster')), skin: Skin = { wall, trim: wall === 'brick' ? 'stone' : 'brick', roof: 'tilePale' }, e = h * 0.6, fd = Math.min(9, d * 0.3), n = Math.max(2, Math.round(w / 9)), s = w / n, floors = Math.max(1, Math.round(h / 4.6)), k = h * 0.82 / floors;
   wing(kit, { box: [-w / 2, -fd, w / 2, 0], eaves: h * 0.82, rise: h * 0.18, skin, step: 3.8, rows: Array.from({ length: floors }, (_, i): Row => ({ y: i * k + 1.1, t: i * k + k - 1.3, w: 1.05, rise: 0.3, bars: [4, 4], frame: 0.2 })), leave: (face, u, y) => face === 'f' && Math.abs(u) < 2.4 && y < 3 }, ground, detail);
   kit.material = 'door'; facade(kit, 0, 0, 0, 1).panel(-1.8, 1.8, 0, 3.4, 0.08);

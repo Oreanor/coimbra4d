@@ -1,5 +1,5 @@
 import type { P, Street, Town } from './city.ts';
-import { pavingOf } from './ways.ts';
+import { pavingOf, pavingsOf } from './paving.ts';
 
 // What lies between the houses. Outside the observed courtyards of 2026 it is a rule. By the doors and along the ways the ground is trodden bare; behind a house is its yard,
 // earth or stones by its time, and further back, where the block is deep enough, a kitchen garden or a few vines, as wide as the house or a little wider and set square to it; what nobody uses
@@ -7,8 +7,8 @@ import { pavingOf } from './ways.ts';
 // lay walled plots with trees, cortinhais, and ruined ones: papers of the 14th and 15th centuries in Campos 2020.) Which house has what is made up, and is the same each time.
 //
 // It is one chart over the town, worked out from its houses, ways and walls as it comes in (town.worker.ts), and read by the shader of the land
-// (lib/looks/yards.ts, ground.ts) and by the meadow, which leaves the yards bare. Ways of earth and gravel are in it too and are not
-// built at all: the ground itself is their paving, so they have no edge but a worn one.
+// (lib/looks/yards.ts, ground.ts) and by the meadow, which leaves the yards bare. The chart also supplies the worn
+// verges of the roads and covers the unpaved squares.
 
 /** Four bytes a place, `wide` × `high` of them, `cell` m apart, the first one's middle half a cell in from (`x0`, `z0`), m from the forum:
  *  how bare the ground is trodden; what it is: 0 paved, 64 gravel, 128 earth, 255 a garden; how far to the next wall or way, 1/16 m, 128 at its edge, less on a way;
@@ -35,7 +35,7 @@ export function habitsOf(year: number) {
   return { paved: 0.9, garden: 0.34, vines: 0.06, lawn: 0.6 };
 }
 
-/** Whether the land itself is a way's paving: earth and gravel are, unless it has pavements or kerbs of its own. */
+/** Paint earth and gravel into the ground up to and around the graded roadway, unless it has pavements or kerbs. */
 export function inLand(way: Pick<Street, 'kind' | 'width' | 'line'>, year: number) {
   if (way.kind === 'bridge' || way.kind === 'steps') return false;
   const { way: of, side, rims } = pavingOf(way, year);
@@ -62,6 +62,7 @@ const GROUNDS = /^(college|loios|saoBento|colegioNovo|inquisition|artesCollege|j
 /** The ground of a town. */
 export function yardsOf(town: Town, most = MOST): Yards {
   const { year, houses, monuments, streets, walls } = town, quarters = town.quarters ?? [], habit = habitsOf(year), /** today asphalt ends at a kerb, and what is not paved is green */ laid = year >= 1950, loose = laid ? 0.2 : 1, rim = laid ? 0.35 : 1;
+  const plan = pavingsOf(streets, year, town.quarters);
   const ways = streets.filter((s) => s.kind !== 'bridge'), soft = ways.filter((s) => inLand(s, year)), all: P[] = [...houses.map((h) => h.at), ...monuments.map((m) => m.at), ...soft.flatMap((s) => s.line)].filter((p) => Math.max(Math.abs(p[0]), Math.abs(p[1])) < REACH);
   if (!all.length) return { x0: 0, z0: 0, cell: 1, wide: 1, high: 1, data: new Uint8Array([0, 128, 255, 0]) };
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -98,7 +99,9 @@ export function yardsOf(town: Town, most = MOST): Yards {
   const growsIn = (seed: number) => { const t = lot(seed, 4); return t < habit.lawn ? 3 : t < habit.lawn + habit.vines ? 1 : t < habit.lawn + habit.vines + 0.14 ? 2 : 0; };
   for (const h of houses) {
     const farm = h.kind === 'farm', apart = quarterAt(...h.at)?.kind !== 'town', s = h.seed;
-    lots.push({ at: h.at, turn: h.turn, w: h.w, d: h.d, ring: h.outline, yard: (farm ? 5 : apart ? 2.6 : 2) + lot(s, 1) * (farm ? 5 : 4.5), paved: lot(s, 2) < habit.paved * (farm ? 0.3 : 1) ? 1 : 0, grows: lot(s, 5) < habit.garden * (apart || farm ? 1.2 : 1) ? 1 : 0, rows: rowsOf(h.turn, s, growsIn(s)), deep: 13 + lot(s, 12) * 9, side: lot(s, 11) * (farm || apart ? 6 : 1.5) });
+    const domestic = farm || h.kind === 'house' && (!laid || h.floors <= 2);
+    const garden = (!laid || domestic) && lot(s, 5) < habit.garden * (apart || farm ? 1.2 : 1);
+    lots.push({ at: h.at, turn: h.turn, w: h.w, d: h.d, ring: h.outline, yard: (farm ? 5 : apart ? 2.6 : 2) + lot(s, 1) * (farm ? 5 : 4.5), paved: lot(s, 2) < habit.paved * (farm ? 0.3 : 1) ? 1 : 0, grows: garden ? 1 : 0, rows: rowsOf(h.turn, s, growsIn(s)), deep: 13 + lot(s, 12) * 9, side: lot(s, 11) * (farm || apart ? 6 : 1.5) });
   }
   // (a great house's court is larger, and sooner paved; what lies on the land without cutting it is a garden or a yard itself)
   for (const m of monuments) { if (m.look?.pad === false) continue; const s = Math.round(m.at[0] * 7 + m.at[1] * 131) + 99991; lots.push({ at: m.at, turn: m.turn, w: m.size[0], d: m.size[1], ring: m.outline, yard: 5 + lot(s, 1) * 5, paved: lot(s, 2) < 0.15 + habit.paved ? 1 : 0, grows: GROUNDS.test(m.kind) ? 1 : 0, rows: rowsOf(m.turn, s, growsIn(s)), deep: 20, side: 2, great: true }); }
@@ -138,7 +141,7 @@ export function yardsOf(town: Town, most = MOST): Yards {
     for (const [k, off] of rim) see(k, off);
   };
   for (const s of ways) {
-    const { way: of, middle, worn = 0 } = pavingOf(s, year), half = s.width / 2, gravel = of !== 'earth';
+    const { way: of, middle, worn = 0 } = plan.get(s)!, half = s.width / 2, gravel = of !== 'earth';
     const take = (k: number, off: number, mid: number) => { if (off < way[k]) { way[k] = off; if (off < 0) stones[k] = gravel || middle === 'gravel' && mid < worn ? 1 : 0; } };
     if (s.kind !== 'square') { along(s.line, false, half + 7, (k, off) => take(k, off - half, off / half)); continue; }
     if (s.line.length >= 3) within(s.line, (k, off) => take(k, off, 1));
@@ -171,7 +174,7 @@ export function yardsOf(town: Town, most = MOST): Yards {
         worked = lot(seed, 5) < 0.9 ? smooth(0.6, 1.8, path + small * 0.8) : 0; rows = rowsOf(close.turn, seed, t < 0.42 ? 2 : t < 0.42 + habit.vines ? 1 : growsIn(seed));
       } else if (own?.grows) {
         const { s, c } = looks[whose[k]], px = x - own.at[0], pz = z - own.at[1], u = Math.abs(px * c + pz * s), back = pz * c - px * s;
-        worked = smooth(0, 1.9 * rim, Math.min(own.w / 2 + own.side - u, back - own.d * 0.6, own.d + own.deep - back) + (small * 1.8 + wide01 * 1.2) * loose);
+        worked = smooth(0, 1.4 * rim, Math.min(own.w / 2 + own.side - u, back - own.d, own.d + own.deep - back) + (small * 0.45 + wide01 * 0.65) * loose);
       }
       const door = own ? 1 - smooth(yard - 1.3 * rim, yard + 1.6 * rim, off + (small * 3.4 + wide01 * 2) * loose) : 0;
       if (worked > 0 && lived > 0.3) {
@@ -187,7 +190,6 @@ export function yardsOf(town: Town, most = MOST): Yards {
     if (to < 0.8 && what < 0.6) what = Math.min(what, 0.42);
     put(k, bare, what, Math.min(to, off, foot[k]), rows);
   }
-  tidy(data, wide, high, cell);
   if (year === 2026) {
     // The DGT cells are sampled in world coordinates. Never project a patch
     // onto a street, named building, wall or a recently changed footprint.
@@ -223,6 +225,8 @@ export function yardsOf(town: Town, most = MOST): Yards {
       }
     });
   }
+  // Observed ground and courtyards can split a previously usable plot.
+  tidy(data, wide, high, cell);
   // (a built road goes on past the chart: its dusty verge thins out before that)
   const thin = Math.ceil(14 / cell);
   for (let j = 0; j < high; j++) for (let i = 0; i < wide; i++) { const d = Math.min(i, j, wide - 1 - i, high - 1 - j); if (d < thin) data[(j * wide + i) * 4] *= d / thin; else if (i === thin && wide > 2 * thin) i = wide - 1 - thin; }
@@ -238,14 +242,44 @@ export function pavedOf({ at, turn, look }: Pick<Town['monuments'][number], 'at'
 const SCRAP = 45;
 /** Between two gardens one walks; and what other yards and ways have left of a garden, too small to dig, is grass. */
 function tidy(data: Uint8Array, wide: number, high: number, cell: number) {
-  const is = (k: number) => data[k * 4 + 1] > 200, n = wide * high, seen = new Uint8Array(n), queue: number[] = [], edge: number[] = [];
-  for (let j = 0, k = 0; j < high; j++) for (let i = 0; i < wide; i++, k++) if (is(k) && (i + 1 < wide && is(k + 1) && data[k * 4 + 3] !== data[k * 4 + 7] || j + 1 < high && is(k + wide) && data[k * 4 + 3] !== data[(k + wide) * 4 + 3])) edge.push(k);
-  for (const k of edge) { data[k * 4] = 150; data[k * 4 + 1] = 128; }
+  const is = (k: number) => data[k * 4 + 1] > 200, n = wide * high, kept = new Uint8Array(n), queue: number[] = [];
+  const clear = (k: number, bare: number) => {
+    data[k * 4] = Math.min(data[k * 4], bare);
+    data[k * 4 + 1] = 128; data[k * 4 + 3] = 0;
+  };
+  // A filtered sample used to retain the fringe even after the centre
+  // had been erased. Only solid plots contribute to the filtered mask.
+  for (let k = 0; k < n; k++) {
+    if (!is(k)) { if (data[k * 4 + 1] > 128) clear(k, 90); continue; }
+    const different = (other: number) => is(other) && data[k * 4 + 3] !== data[other * 4 + 3];
+    if ((k % wide < wide - 1 && different(k + 1)) || (k < n - wide && different(k + wide))) clear(k, 150);
+  }
+  // Opening the mask with a small square removes thin tails and necks
+  // before counting areas. Never expand across a path or surveyed cell.
+  const span = Math.max(2, Math.ceil(3 / cell));
+  for (let j = 0; j <= high - span; j++) for (let i = 0; i <= wide - span; i++) {
+    const k = j * wide + i;
+    if (!is(k)) continue;
+    let fits = true;
+    for (let z = 0; fits && z < span; z++) for (let x = 0; x < span; x++) {
+      if (!is(k + z * wide + x)) { fits = false; break; }
+    }
+    if (fits) for (let z = 0; z < span; z++) kept.fill(1, k + z * wide, k + z * wide + span);
+  }
+  for (let k = 0; k < n; k++) if (!kept[k] && is(k)) clear(k, 60);
+  const visit = (k: number) => { if (kept[k]) { kept[k] = 0; queue.push(k); } };
   for (let from = 0; from < n; from++) {
-    if (seen[from] || !is(from)) continue;
-    queue.length = 0; queue.push(from); seen[from] = 1;
-    for (let m = 0; m < queue.length; m++) { const k = queue[m], i = k % wide; for (const [ok, o] of [[i > 0, k - 1], [i < wide - 1, k + 1], [k >= wide, k - wide], [k < n - wide, k + wide]] as const) if (ok && !seen[o] && is(o)) { seen[o] = 1; queue.push(o); } }
-    if (queue.length * cell * cell < SCRAP) for (const k of queue) { data[k * 4] = 60; data[k * 4 + 1] = 128; }
+    if (!kept[from]) continue;
+    queue.length = 0; visit(from);
+    for (let m = 0; m < queue.length; m++) {
+      const k = queue[m], i = k % wide;
+      if (i > 0) visit(k - 1);
+      if (i + 1 < wide) visit(k + 1);
+      if (k >= wide) visit(k - wide);
+      if (k < n - wide) visit(k + wide);
+    }
+    if (queue.length * cell * cell >= SCRAP) for (const k of queue) data[k * 4 + 1] = 255;
+    else for (const k of queue) clear(k, 60);
   }
 }
 /** The chart's memory, to be handed over instead of copied. */

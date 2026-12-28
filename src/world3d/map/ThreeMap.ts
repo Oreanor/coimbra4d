@@ -2385,7 +2385,7 @@ export class ThreeMap {
   }
 
   /** Upload hidden geometry in small slices; a first camera turn must not upload a city. */
-  private warmGpu() {
+  private warmGpu(covered = this.starting) {
     const renderer = this.renderer;
     const gl = renderer.getContext() as WebGL2RenderingContext;
     // The browser can invalidate the context before it dispatches the event.
@@ -2457,19 +2457,19 @@ export class ThreeMap {
     const warmTarget = this.compileTarget();
     // driving: several small uploads a frame (one a frame left a 10 000 mesh backlog)
     // (the open map stands still: twice the uploads a frame there, as for the tile installs)
-    const deadline = performance.now() + (this.starting ? 5 : this.streamBurst ? 4 : mapOrder ? 3 : this.fastTurn ? 0.5 : 1.25);
+    const deadline = performance.now() + (covered ? 5 : this.streamBurst ? 4 : mapOrder ? 3 : this.fastTurn ? 0.5 : 1.25);
     // slots: a big upload takes one, a small batch of plants or props a quarter (most of the
     // queue is those, and the draw call round them cost more than their bytes); the deadline
     // is what bounds the frame
     const limited = this.busyFrame || this.fastTurn;
-    let remaining = this.starting ? 12 : this.streamBurst ? 6 : mapOrder ? 10 : limited ? 1 : 6;
+    let remaining = covered ? 12 : this.streamBurst ? 6 : mapOrder ? 10 : limited ? 1 : 6;
     // The driver can defer the cost of buffer uploads until the scene draw.
     // During travel, don't submit several multi-MiB chunks together.
     // A visible frame must not hand the driver several multi-MiB uploads: it pays
     // them on the scene draw, which was the hitch at the end of the fly-in.
     // The loader is covered, so it may move more per frame; the map, standing
     // still, a little more than a drive.
-    const byteBudget = this.starting ? 6 * 1048576 : mapOrder ? 4 * 1048576 : limited ? 524288 : 2 * 1048576;
+    const byteBudget = covered ? 6 * 1048576 : mapOrder ? 4 * 1048576 : limited ? 524288 : 2 * 1048576;
     let uploaded = 0;
     let consumed = 0;
     const deferred: THREE.Mesh[] = [];

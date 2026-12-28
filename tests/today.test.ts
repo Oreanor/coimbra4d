@@ -60,7 +60,7 @@ test('Celas has the hotel curtain wall and the stepped Plaza slab even at a dist
 
 test('reviewed roofs match their plots, survive a second bake and render at all distances', () => {
   const rows = JSON.parse(readFileSync(new URL('../data/reviewed-roofs.json',import.meta.url),'utf8'));
-  const survey = readFileSync(new URL('../docs/coimbra-timeline/dossiers/today/heights.tsv',import.meta.url),'utf8');
+  const survey = readFileSync(new URL('../sites/coimbra-timeline/dossiers/today/heights.tsv',import.meta.url),'utf8');
   const ids = new Set(survey.trim().split('\n').slice(1).map(l => +l.split('\t')[1]));
   assert.equal(ids.size,76);
   const houses = town.houses.filter(h=>ids.has(h.seed));

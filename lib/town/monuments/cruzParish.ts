@@ -53,7 +53,7 @@ const FRONTS: Record<string, (f: Facade, foot: number, ground: (x: number, z: nu
     if (detail === 0) for (const [us, y, t, w] of [[row, 5.34, 6.74, 0.56], [[0.8], 10.04, 11.74, 0.35]] as const) for (const u of us) { f.kit.material = 'white'; f.panel(u - 0.03, u + 0.03, y, t, -0.22); for (const k of [1, 2, 3]) f.panel(u - w, u + w, y + (t - y) * k / 4 - 0.025, y + (t - y) * k / 4 + 0.025, -0.22); }
   },
   cafe(f, foot, _ground, detail) {
-    // measured on photographs of 2012 and 2018 (docs/coimbra-timeline/dossiers/santa-cruz-brief.md, part 9), heights here from the floor, 0.76 over the church's sill
+    // measured on photographs of 2012 and 2018 (sites/coimbra-timeline/dossiers/santa-cruz-brief.md, part 9), heights here from the floor, 0.76 over the church's sill
     const { kit } = f, near = detail === 0, A = 1.05, SILL = 0.84, BEAM = 5.04, LINE = 8.42, WALL = 'white', arch: Hole = { u: A, half: 3.8, y0: SILL, spring: BEAM, rise: 1.9 }, twins = [[-1.6, 1], [0.6, 1], [1.9, 1], [4.1, 1]].map(([u]) => [-0.31, 0.31].map((q) => hole(u + q, 0.48, 9.44, 11.54)));
     if (detail === 2) { kit.material = WALL; f.panel(-OUT, OUT, foot, EAVES, 0); kit.material = 'glass'; f.panel(A - 3.5, A + 3.5, SILL, 6.3, 0.05); for (const g of twins) f.panel(g[0].u - 0.24, g[1].u + 0.24, 9.44, 11.4, 0.05); return; }
     const n = near ? 16 : 8;
@@ -128,7 +128,7 @@ export const donasConvent: Builder = (kit, _it, ground, detail) => {
 
 /**
  * The "Arco do Correio": a covered way on an arch, two rooms high, from the end of the monks' dormitory to the infirmary where the prior lived. Its two
- * faces by A. A. Gonçalves's drawings of them (docs/coimbra-timeline/images/coimbra/c1890-arco-do-correio-*.png): one low round arch, a square window over it on each
+ * faces by A. A. Gonçalves's drawings of them (sites/coimbra-timeline/images/coimbra/c1890-arco-do-correio-*.png): one low round arch, a square window over it on each
  * floor. It was pulled down in 1888 (Lobo 2022, pp. 20-21). How long it was follows from the two houses it joined.
  */
 export const archWay: Builder = (kit, it, ground, detail) => {

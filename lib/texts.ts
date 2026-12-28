@@ -1,5 +1,6 @@
 import type { Lang } from '../src/i18n/messages.ts';
 import type { Trust } from './coimbra.ts';
+import type { Evidence } from './town/trust.ts';
 import { SHEET_NOTE, YEAR_TEXT } from './town/yearTexts.ts';
 import { PLACES_TEXT } from './town/placeTexts.ts';
 
@@ -46,8 +47,10 @@ export const UI = {
   certain: { en: 'What is certain here', pt: 'O que aqui é certo', ru: 'Что здесь достоверно' },
   language: { en: 'Language', pt: 'Idioma', ru: 'Язык' },
   ages: { en: 'Age of the houses', pt: 'Idade das casas', ru: 'Возраст домов' },
+  reliability: { en: 'Reliability', pt: 'Fiabilidade', ru: 'Надёжность' },
   hideMarkers: { en: 'Hide markers', pt: 'Ocultar marcadores', ru: 'Скрыть метки' },
   showMarkers: { en: 'Show markers', pt: 'Mostrar marcadores', ru: 'Показать метки' },
+  hourFace: { en: 'Time {hour}', pt: 'Hora {hour}', ru: 'Время {hour}' },
 } satisfies Record<string, Text>;
 
 /** What the keys and the mouse do (app/KeysPanel.tsx). */
@@ -102,6 +105,30 @@ export const CARD = {
     legend: { en: 'A legend', pt: 'Lenda', ru: 'Предание' }, guess: { en: 'Our guess', pt: 'Suposição nossa', ru: 'Наша догадка' },
   },
 } satisfies Record<string, Text | Record<string, Text>>;
+
+export const RELIABILITY = {
+  houses: { en: 'Ordinary houses', pt: 'Casas comuns', ru: 'Рядовые дома' },
+  known: { en: 'Confirmed', pt: 'Confirmadas', ru: 'Подтверждённые' },
+  restored: { en: 'Indirect evidence', pt: 'Indícios indiretos', ru: 'По косвенным данным' },
+  guess: { en: 'Imagined', pt: 'Imaginadas', ru: 'Воображаемые' },
+  note: {
+    en: 'Did a building stand here that year? Click a house to see the evidence. Its appearance may have differed.',
+    pt: 'Existia aqui um edifício nesse ano? Clique numa casa para ver os indícios. O aspeto podia ser diferente.',
+    ru: 'Стояло ли здесь здание в этом году? Нажмите на дом, чтобы узнать, на чём основана оценка. Облик мог быть другим.',
+  },
+} satisfies Record<string, Text>;
+
+export const EVIDENCE = {
+  ...AGES.grades,
+  known: { en: 'The site is confirmed in the inventory.', pt: 'O inventário confirma o local.', ru: 'Место подтверждено в описи дома.' },
+  restored: { en: 'The site was inferred from the inventory.', pt: 'O local foi reconstituído a partir do inventário.', ru: 'Место восстановлено по материалам описи.' },
+  guess: { en: 'The inventory marks the site or building type as hypothetical.', pt: 'O inventário indica uma hipótese para o local ou o tipo de edifício.', ru: 'В описи место или тип дома отмечены как гипотеза.' },
+  map: { en: 'The house appears on the modern map.', pt: 'A casa consta do mapa atual.', ru: 'Дом есть на современной карте.' },
+  plan: { en: 'A plan or photograph from this period or earlier shows a building here.', pt: 'Uma planta ou fotografia desta época ou anterior mostra uma construção aqui.', ru: 'Застройка участка видна на плане или снимке этого времени либо более раннем.' },
+  later: { en: 'The plot comes from a later house.', pt: 'Usou-se o lote de uma casa posterior.', ru: 'За основу взят участок более позднего дома.' },
+  block: { en: 'A plan from around 1880 shows a built-up block here. The individual house is uncertain.', pt: 'Uma planta de cerca de 1880 mostra o quarteirão edificado. A casa individual é incerta.', ru: 'На плане около 1880 года здесь застроенный квартал. Отдельный дом предположителен.' },
+  rule: { en: 'The house follows local building patterns. We have no direct evidence for it here.', pt: 'A casa segue o padrão da época. Não há confirmação da sua presença aqui.', ru: 'Дом размещён по правилам застройки эпохи. Отдельного подтверждения для него нет.' },
+} satisfies Record<Evidence, Text>;
 
 /** How well the place of a thing is known. */
 export const TRUST: Record<Trust, Text> = {

@@ -5,7 +5,7 @@ import { balcony, boxFaces, facade, ledge, rail, shaped, v3, type Detail, type F
 
 /**
  * Colégio Novo (Santo Agostinho, Sapiência), from 1593, lived in from 1604, stands; and the arch of the Porta Nova beside it, down about 1887.
- * Sizes, sources and what is guessed: docs/coimbra-timeline/dossiers/novo-brief.md. Plans: the University's book of sheets (2012), p. 462;
+ * Sizes, sources and what is guessed: sites/coimbra-timeline/dossiers/novo-brief.md. Plans: the University's book of sheets (2012), p. 462;
  * fronts measured in 1971 and 1977 (SIPA); roofs by the laser survey of 2024.
  *
  * One building in one frame: `u` runs north along the street front from the south-east corner, `v` inward to the west, y over 61.5 m.

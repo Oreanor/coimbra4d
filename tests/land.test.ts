@@ -10,7 +10,7 @@ import type { Town } from '../lib/town/city.ts';
 import { readPlants, rangeOf, spanOf, squaresOf, Picked } from '../lib/plantData.ts';
 import { LEVELS, growPlant } from '../lib/plantShapes.ts';
 import { SPECIES } from '../lib/species.ts';
-import { momentOf, roll, clock } from '../lib/summerClock.ts';
+import { momentOf, roll, clock, clockAt } from '../lib/summerClock.ts';
 import * as texts from '../lib/texts.ts';
 import { calmEvening, eveningOf } from '../lib/evening.ts';
 import { computeLighting } from '../src/world3d/map/lighting.ts';
@@ -209,6 +209,7 @@ test('the hour goes the short way, and noon is noon', () => {
   assert.equal(roll(23, 0, 1), 0); assert.ok(Math.abs(roll(23, 0, 0.5) - 23.5) < 1e-9); assert.equal(roll(16, 17, 0), 16);
   assert.equal(roll(0, 23, 1), 23); assert.ok(Math.abs(roll(0, 23, 0.5) - 23.5) < 1e-9); assert.ok(Math.abs(roll(16, 15, 0.5) - 15.5) < 1e-9);
   assert.equal(momentOf(12, 0).toISOString(), '2026-07-28T12:00:00.000Z'); assert.equal(momentOf(12, -15).getUTCHours(), 13); assert.equal(clock(7), '7:00');
+  assert.equal(clockAt(16), '16:00'); assert.equal(clockAt(16.5), '16:30'); assert.equal(clockAt(23.999), '23:59'); assert.equal(clockAt(24), '0:00');
 });
 test('everything is said in three languages', () => {
   let lines = 0;

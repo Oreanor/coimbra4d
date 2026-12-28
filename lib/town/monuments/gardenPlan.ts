@@ -1,7 +1,7 @@
 // The Botanical Garden on its slope: where its levels lie and how high, as numbers only. The builders (botanicGarden.ts) draw them, scripts/land.mjs keeps the
 // land under them and stands the plants on them. Metres from the forum, z south; heights over the sea.
 // Lines and levels: the laser survey of 2024 (DGT, 0.5 m), good to some 0.3 m; the drawing of 1857 has the same levels, so they serve for every year since.
-// The plans they were compared with are in docs/coimbra-timeline/dossiers/jardim-botanico.md.
+// The plans they were compared with are in sites/coimbra-timeline/dossiers/jardim-botanico.md.
 
 export type P2 = readonly [number, number];
 /** [z, value] with z rising; between two of them it runs straight. */

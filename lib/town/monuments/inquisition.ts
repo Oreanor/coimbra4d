@@ -8,7 +8,7 @@ import { balcony, fan, front, MeshKit, paved, rail, walling, type Ground, type R
  * The colleges of São Miguel and Todos-os-Santos, the first Colégio das Artes (1548), from 1566 the Inquisition.
  * Before 1826: the four plans of Mateus do Couto, 1634, laid on today's outlines at 0.313 m to a pixel, and J. C. Magne's view of 1796.
  * After it: the west wing and the court by its measured fronts and photographs (Martins 2019, figs 8-35), the corner by today's outline.
- * Table of sizes: docs/coimbra-timeline/dossiers/inquisition-brief.md
+ * Table of sizes: sites/coimbra-timeline/dossiers/inquisition-brief.md
  *
  * All is measured in the frame of the row `inquisition-north`: x along Rua da Sofia to the south-east, z out to the street.
  * Heights are over the inner court (COURT) or, for what stands on the street, over the street (STREET), both over the sea. The court lies at 29 m:

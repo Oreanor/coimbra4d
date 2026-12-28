@@ -9,11 +9,13 @@ import { elevation, roofFaces } from '../../lib/town/roofPlanes.ts';
 import { drawnGround } from './ground.mjs';
 import { outlineSeed } from './plots.mjs';
 import { todayOutlines } from './seen.mjs';
+import { ruaVelha, joinVelha } from './trace/rua-velha.mjs';
 import { compoundFit, photoFit, municipalFit, registeredFit, repeatedFit, neighbourSurvey, shadowFit, silhouetteFit, multiFit } from './compound.mjs';
 
 const survey = JSON.parse(gunzipSync(readFileSync(new URL('../../data/roof-parts.json.gz', import.meta.url))));
 export const openings = survey.openings;
 const buildings = new Map(survey.buildings.map(b => [b.seed, b]));
+buildings.set(ruaVelha.seed, ruaVelha);
 
 export function canSurvey(h) {
   return h.outline && !h.front && !frontOf(h, 2026) && !isOchre(h, 2026) && !isAdro14(h, 2026) && !isNumberEight(h, 2026);
@@ -145,12 +147,18 @@ export function withVolumes(town, ground, fitPlanes = true, plots, fitCompound =
   const land = drawnGround(ground);
   for (const h of town.houses) {
     const row = buildings.get(h.seed);
-    if (!row || h.courts || isPavilion(h, 2026) || !matches(h, row)) continue;
+    if (!row || h.courts || isPavilion(h, 2026)) continue;
+    if (!matches(h,row) && !(row === ruaVelha && matches(h,{outline:ruaVelha.rim}))) continue;
+    if (row === ruaVelha && (h.open || h.streetWalls || h.land?.some(v => typeof v !== 'number'))) continue;
     const { parts } = row, { eaves, ridge } = parts[0];
     const storey = (eaves-h.floor)/h.floors;
     if (storey < 2.48 || storey > (h.floors === 1 ? 10 : 5)) continue;
     if (!parts.every(p => p.eaves > h.foot + .6 && clearsTerrain(p, land))) continue;
     h.lidar = { ...h.lidar, eaves, ridge, parts };
+    if (row === ruaVelha) {
+      joinVelha(h);
+      h.lidar.openingEaves = row.openingEaves;
+    }
   }
   return fitPlanes ? withRoofPlanes(town, ground, plots, fitCompound) : town;
 }

@@ -4,7 +4,7 @@ import { boxFaces, facade, finial, footOf, front, ledge, pilaster, steps, v3, wi
 
 /**
  * Colégio de São Bento (begun before 1568, stands) and its church (hallowed 1634, pulled down 1932).
- * Sizes, sources and what is guessed: docs/coimbra-timeline/dossiers/bento-brief.md. Mostly S. A. de Castro's thesis of 2012 (its plans are
+ * Sizes, sources and what is guessed: sites/coimbra-timeline/dossiers/bento-brief.md. Mostly S. A. de Castro's thesis of 2012 (its plans are
  * vectors: PDF 42, 125-143), Haupt's plan and front, and the photographs alta-43, 221, 298.
  *
  * `saoBento` is the whole college, by its outline on today's map (OpenStreetMap), which agrees with Castro's plans. `saoBentoWing` is the low

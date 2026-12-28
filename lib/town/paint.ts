@@ -7,6 +7,7 @@ import { MIDDLE, REACH, UNDATED } from './ages.ts';
 import { AS, CANDLE, MIRRORS, PALETTE, TILE } from './palette.ts';
 import { spillGLSL } from './lamplight.ts';
 import { PAINTS } from './plots.ts';
+import { LEVELS, TRUST_COLOURS } from './trust.ts';
 
 // One material for the whole town, with all its colours in it: which of them a triangle has, its corners say (squares.ts). With a material to each colour a square
 // was some twenty-five meshes, the town in view two and a half thousand, and each had to be looked at, sorted and called for in every frame, and again for the shadows:
@@ -37,13 +38,35 @@ export function painted(vertex: string, fragment: string): [string, string] | nu
           float phase = dot(vPlan.xz, vec2(0.73, 1.23)) + vPlan.y * 0.91;
           float flicker = 1.0 + 0.056 * sin(uTime * 6.3 + phase) + 0.037 * sin(uTime * 10.1 - phase);
           float pool = 0.5 + 0.5 * sin(phase * 2.1) * cos(vPlan.y * 2.5);
-          float lighted = smoothstep(0.04, 0.87, uNight) * vFire * flicker;
+          // Same room, same hour: the pane and the stone beside it light and go out together.
+          // Cheap hash only; the hour is already in uLate, so the town is not rebuilt.
+          vec3 room = floor(vPlan * vec3(0.5, 0.35, 0.5) + vec3(0.17, 0.09, 0.23));
+          vec3 n = fract(room * 0.1031);
+          n += dot(n, n.yzx + 33.33);
+          float seed = fract((n.x + n.y) * n.z);
+          float kindle = mix(19.85, 19.7, uModern) + mix(1.7, 1.55, uModern) * fract(seed * 7.31);
+          float stay = step(mix(0.962, 0.978, uModern), fract(seed * 13.7));
+          float bed = mix(21.65 + 1.95 * seed, 25.05 + 2.35 * seed, uModern);
+          float awake = smoothstep(kindle, kindle + 0.2, uLate) * max(stay, 1.0 - smoothstep(bed, bed + 0.24, uLate));
+          float lighted = smoothstep(0.04, 0.87, uNight) * vFire * mix(flicker, 1.0 + (flicker - 1.0) * 0.25, uModern) * awake;
           color += vec3(1.0, 0.25 + 0.15 * pool, 0.055) * (0.36 + 1.2 * pool * pool) * lighted;
+        }
+        // Keep the relief and shadows, but make the three hues legible
+        // even on dark tile roofs, behind glass and at night.
+        if (uTrustOn && vTrust > 0.5) {
+          float lightness = dot(color, vec3(0.3, 0.59, 0.11));
+          vec3 tint = uTrustTints[int(vTrust) - 1];
+          float shade = 0.14 + 1.05 * pow(clamp(lightness, 0.0, 1.0), 0.7);
+          color = mix(color, tint * (shade + 0.12 * uNight), 0.91);
         }
         float fog =`;
   fragment = `${fragment.slice(0, own)}
       uniform float uTime;
+      uniform float uModern;
       flat varying float vFire;
+      flat varying float vTrust;
+      uniform bool uTrustOn;
+      uniform vec3 uTrustTints[${LEVELS.length}];
       uniform float uAgeOn;
       ${spillGLSL}
       uniform sampler2D uAges;
@@ -66,11 +89,14 @@ export function painted(vertex: string, fragment: string): [string, string] | nu
   const head = vertex.slice(0, main).replace(/attribute\s+(float|vec[234])\s+(\w+)\s*;/g, 'const $1 $2 = $1(0.0);');
   return [`${head}
       attribute float aPaint;
+      attribute float aTrust;
+      flat varying float vTrust;
       flat varying float vFire;
       uniform vec4 uPaints[${PAINTS.length * 3}];
       ${given}
       varying vec2 vAgeAt;
       void main() {
+        vTrust = aTrust;
         vAgeAt = (position.xz - normal.xz * 0.7 - vec2(${MIDDLE.map((v) => v.toFixed(1)).join(', ')})) / ${(2 * REACH).toFixed(1)} + 0.5;
         int paint = int(aPaint * 127.0 + 0.5) * 3;
         vFire = uPaints[paint + 2].w;
@@ -88,10 +114,13 @@ export function paintBox(uniforms: SimpleLitUniforms, level: Level = 'medium'): 
   for (const name of PAINTS) { const { r, g, b } = new THREE.Color(colourOf(name)), m = madeOf(name); list.push(new THREE.Vector4(r, g, b, m.turf ?? 0), new THREE.Vector4(m.m, m.tile, m.strength, m.weather), new THREE.Vector4(m.glass * (MIRRORS[name] ?? 1), m.metal, 0, CANDLE[name] ?? 0)); }
   layStones(one, list, PAINTS, level);
   one.uniforms.uPaints = { value: list };
+  one.uniforms.uTrustOn = { value: false };
+  one.uniforms.uTrustTints = { value: LEVELS.map(level => new THREE.Color(TRUST_COLOURS[level])) };
   one.uniforms.uAgeOn = { value: 0 };
   one.uniforms.uLamps = { value: null };
   one.uniforms.uLampBounds = { value: new THREE.Vector4() };
   one.uniforms.uLate = { value: 0 };
+  one.uniforms.uModern = { value: 0 };
   one.uniforms.uAges = { value: null };
   one.uniforms.uAgeTints = { value: Array.from({ length: UNDATED + 1 }, () => new THREE.Vector4(0, 0, 0, 0)) };
   return one;

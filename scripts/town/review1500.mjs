@@ -7,7 +7,7 @@ import { manual, describeReview, saveManual } from './manual1500.mjs';
 import { revisit, pavingChecks, checkPassage } from './revisit1500.mjs';
 import { ring, writeTable } from './studyPlans.mjs';
 
-export const previousCases=()=>readFileSync('docs/catalog/facts/coimbra-1185-1500-315-before.tsv','utf8')
+export const previousCases=()=>readFileSync('sites/catalog/facts/coimbra-1185-1500-315-before.tsv','utf8')
   .trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const cm=v=>Math.round(v*100)/100;
 const display=(n)=>n.toFixed(2).replace('.',',');

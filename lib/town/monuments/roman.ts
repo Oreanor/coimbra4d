@@ -28,7 +28,7 @@ import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { facade, swept, turned, type Facade, type Opening, type Plan } from '../../../src/world3d/landmarks/parts.ts';
 import type { Ground } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
-import { AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS, XS, ZE, ZW } from './forumPlan.ts';
+import { AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS, XS, ZE, ZW, PORTICO_LEVEL as LOW, ruinTreads } from './forumPlan.ts';
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 const dice = (n: number) => { let k = Math.imul(n + 7, 0x2c1b3c6d); k = Math.imul(k ^ (k >>> 15), 0x297a2d39); return ((k ^ (k >>> 13)) >>> 0) / 2 ** 32; };
@@ -133,7 +133,7 @@ const W = 31.1, D = 34.5, T = 0.85, TOP = 16.6;
 /** the twelve half columns of the west front; the square's own columns stand in line with them */
 const ARCH = AXIS.slice(0, 11).map(x => x + BAY / 2);
 /** floors: of the west portico, of the basilica, of the upper storey; the heads of the two orders; the ceiling over the upper one */
-const LOW = -1.3, NAVE = -0.25, UPPER = 7, HEAD = [5.76, 11.7], CEIL = [6.4, 12.3];
+const NAVE = -0.25, UPPER = 7, HEAD = [5.76, 11.7], CEIL = [6.4, 12.3];
 /** the colonnades: west, east (z), south (x), and the columns on the short side, as on the front of the basilica */
 const SHORT = [-10.4, -15, -19.6, -24.1];
 /** the rooms' walls: north and south ends of the porticoes, the basilica's front */
@@ -229,13 +229,52 @@ export function forumLane(kit: MeshKit, ground: Ground, detail: Detail) {
  * The fountain at the foot of the west front, a vault of 1.92 m over a square basin fed by a spring under the galleries (Silva vol. 1, pp. 100-101,
  * figs. 142 and 219). The basin's floor lies 0.9 m below the paving; the land has no hole in it, so the water is drawn at the brim.
  */
+// Silva I pp.100–101, II fig.142. The narrow gallery is a second,
+// recessed opening. Its lower part is under water or late fill.
+export function springFeed(kit: MeshKit, detail: Detail, late: boolean) {
+  const f = facade(kit, -8.3, 4.76 - 1.92, 0, 1);
+  const lip = -12.86, o = { u: 0, half: 0.3, y0: lip, spring: lip + 1.16, rise: 0.3 };
+  kit.material = late ? 'stoneOld' : 'dressed';
+  f.wall(-0.96, 0.96, -13.4, -10.73, [o], detail ? 4 : 8, { depth: 0.66, back: 'dark', reveal: 'stoneDark' });
+  if (!detail) {
+    kit.material = 'stoneDark';
+    f.surround(o, 0.12, 0.025, 8);
+    if (!late) f.block(-0.14, 0.14, -12.24, -12.13, -0.07, 0.26);
+  }
+}
+
+// Fig. 53, photo 311. Narrow lights below broad relieving arches.
+// The middle cell steps back under the stair. The two end heads were
+// reworked. Their dates and the amount choked with soil are uncertain.
+export function porticoLights(kit: MeshKit, detail: Detail, year: number) {
+  if (detail === 2) return;
+  const f = facade(kit, 0, -4.85, 0, 1);
+  for (const [i, u] of ARCH.slice(2, 9).entries()) {
+    if (i === 3 && year === 100) continue; // mouth hidden by the stair
+    const end = i === 0 || i === 6;
+    const o = { u, half: 0.27, y0: year === 100 ? LOW : year === 650 ? -1.11 : -0.92, spring: -0.78, rise: end ? 0.23 : 0.12 };
+    kit.material = 'dark';
+    f.fill(o, 0.035, 5);
+    if (detail || end && year > 100) continue;
+    kit.material = year === 100 ? 'dressed' : 'stoneOld';
+    for (let k = 0; k < 11; k++) {
+      const p = (t: number, r: number) => f.at(u + r * Math.cos(t), -1.58 + r * Math.sin(t), 0.022);
+      const a = 0.47 + k * 0.2, b = a + 0.19;
+      kit.quad(p(a, 0.96), p(a, 1.42), p(b, 1.42), p(b, 0.96), f.out);
+    }
+  }
+  kit.material = 'stone';
+}
+
 function forumFountain(kit: MeshKit, ground: Ground, detail: Detail) {
   const x = -8.24, half = 1.62, front = 4.76, low = Math.min(footOf(ground, x - half, x + half, 1.4, front), -14), f = facade(kit, x, front, 0, 1), arch: Opening = { u: -0.06, half: 0.96, y0: -12.3, spring: -11.85, rise: 0.96 };
   kit.material = 'stone';
-  f.wall(-half, half, low, -10.16, [arch], detail === 0 ? 8 : 4, { depth: 2.7, back: 'dark' });
+  f.wall(-half, half, low, -10.16, [arch], detail === 0 ? 8 : 4, { depth: 1.92 });
+  springFeed(kit, detail, false);
+  kit.material = 'stone';
   crate(kit, x - half, x + half, low, -10.16, 0, front, 'lrt');
   if (detail === 0) { f.surround(arch, 0.28, 0.05, 8); f.block(-half - 0.1, half + 0.1, -10.42, -10.16, 0, 0.12); f.block(-1.3, 1.3, low, -12.28, 0, 0.35); }
-  kit.material = 'water'; crate(kit, x - 1.02, x + 0.9, -12.27, -12.27, front - 2.7, front - 0.3, 't');
+  kit.material = 'water'; crate(kit, x - 1.02, x + 0.9, -12.27, -12.27, front - 1.92, front, 't');
   if (!detail) ripple(kit, v3(x, -12.27, front - 1.6), 0.84);
 }
 
@@ -281,7 +320,8 @@ function forumSquare(kit: MeshKit, detail: Detail) {
   kit.material = 'stone'; for (const { f, half } of sides(kit, sx0, sx1, hz0, hz1, true)) f.panel(-half, half, -0.2, 0, 0);
   floor(kit, 'rose', XN, XR, -D + T, ZE, 0); floor(kit, 'rose', XS, XR, ZE, -4.85, 0); floor(kit, 'rose', XN, XR, -4.85, -T, LOW);
   kit.material = 'stone'; crate(kit, XB, XR, LOW, 0, -4.85, -4.85, 'f'); crate(kit, AXIS[0], AXIS[11], 0, 0, -T, 0, 't');
-  for (const [x0, x1] of [[-23.4, -15], [-1.5, 1.5], [15.1, 18], [19.6, 22.7]]) flight(kit, x0, x1, -4.85, LOW, 0, 5, 0.3, detail);
+  for (const [x0, x1] of [[-23.4, -15], [-1.5, 1.5], [15.1, 18], [19.6, 22.7]]) flight(kit, x0, x1, -4.85, LOW, 0, x0 === -1.5 ? 4 : 5, 0.3, detail);
+  porticoLights(kit, detail, 100);
   // the walls round the porticoes
   const E = facade(kit, 0, -D + T, 0, 1), S = facade(kit, XR, mz, -1, 0), Nw = facade(kit, XN, -2.85, 1, 0), Ne = facade(kit, XN, -31.65, 1, 0);
   for (const s of [0, 1]) {
@@ -404,10 +444,12 @@ function forumRoof(kit: MeshKit, detail: Detail) {
  * open, 1.2 m down: it was filled up to the level of the square in the 11th century, it seems after 1064 (pp. 48, 324).
  */
 function forumRuin(kit: MeshKit, ground: Ground, detail: Detail) {
-  const y = -0.06, low = LOW + 0.1, g = facade(kit, 0, 0, 0, 1), n = detail === 2 ? 3 : 1, stump = (seed: number, most: number) => 0.2 + dice(seed) * most;
+  const y = -0.06, low = LOW, g = facade(kit, 0, 0, 0, 1), n = detail === 2 ? 3 : 1, stump = (seed: number, most: number) => 0.2 + dice(seed) * most;
   forumRoots(kit, ground, detail);
+  porticoLights(kit, detail, 1000);
   floor(kit, 'earth', -W, W, -D, -4.85, y); floor(kit, 'earth', -W, XN, -4.85, 0, y); floor(kit, 'earth', XR, W, -4.85, 0, y); floor(kit, 'earth', XN, XR, -4.85, 0, low);
   kit.material = 'stoneOld'; crate(kit, XN, XR, low, y, -4.85, -4.85, 'f'); crate(kit, XN, XN, low, y, -4.85, 0, 'r'); crate(kit, XR, XR, low, y, -4.85, 0, 'l'); crate(kit, XN, XR, low, -0.03, -0.01, -0.01, 'b');
+  for (const {a,b,level} of ruinTreads) crate(kit,-1.45,1.45,low,level,a,b,'flrt');
   // the piers of the arcade, and the pedestals of its half columns
   for (const [k, u] of AXIS.entries()) {
     const h = Math.min(stump(k, 1.3), WEST_PIERS[k] * 0.8);

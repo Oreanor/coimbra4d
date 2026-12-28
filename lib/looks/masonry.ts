@@ -2,7 +2,7 @@ import type * as THREE from 'three';
 import type { Level } from './level.ts';
 
 // The masonry of the town's walls: stones of unequal size in courses, their edges worn round, joints with depth that the sun throws the shade of the stones into.
-// Which masonry stood where, and off what it was measured: docs/coimbra-timeline/dossiers/walls-masonry.md. Drawn for each point of the picture, in the town's own
+// Which masonry stood where, and off what it was measured: sites/coimbra-timeline/dossiers/walls-masonry.md. Drawn for each point of the picture, in the town's own
 // shader (lib/town/paint.ts), with no picture and no corner more. A stone is found by its place alone (metres from the forum, metres over the sea): a wall that did not
 // change has the same stones in every year. What is smaller than a point of the picture is not drawn but reckoned into the colour round it, so nothing shimmers far
 // off, and there is no line where the relief ends.

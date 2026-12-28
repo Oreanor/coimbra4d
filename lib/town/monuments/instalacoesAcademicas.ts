@@ -480,7 +480,9 @@ const academicDining: Builder = (kit, _it, ground, detail) => {
   box(kit, 'concrete', -5.93, 0, -5.04, -3.61, 5.22, 5.61);
   const court = facade(kit, 0.08, 0, -1, 0);
   if (!detail) {
-    ashlar(court, -0.5, 10.37, 3.2, 8.98, 0.1);
+    // Leave the entire glazed band free of stone joints.
+    ashlar(court, -0.5, 10.37, 3.2, 7.82, 0.1);
+    ashlar(court, -0.5, 10.37, 8.53, 8.98, 0.1);
     panes(court, 1.25, 8.83, 7.82, 8.53, 8, detail, 0.12);
   }
   // The small lift head and the tall stone pier belong to the portal.

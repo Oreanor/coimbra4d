@@ -121,12 +121,35 @@ function piece(kit: MeshKit, path: Path, A: End, B: End, t: number, land: (s: nu
   };
   const L = edge(A, 1), R = edge(B, -1), high = top - (year !== null ? BAND : 0.3);
   const marks = [foot, high, ...ledges.flatMap((l) => lip ? [l - 0.15, l] : [l])];
-  for (const e of [A, B]) if (e.arch) { const { a, b, crown, foot: f } = e.arch, rise = Math.min((b - a) / 2, f - crown); marks.push(top - impost); for (let k = 0; k <= quarter; k++) marks.push(top - crown - rise + rise * Math.sin(k / quarter * Math.PI / 2)); }
+  for (const e of [A, B]) if (e.arch) { const { a, b, crown, foot: f } = e.arch, rise = Math.min((b - a) / 2, f - crown); marks.push(top - impost);
+    if (detail < 2) marks.push(top - crown + .36);
+    for (let k = 0; k <= quarter; k++) marks.push(top - crown - rise + rise * Math.sin(k / quarter * Math.PI / 2)); }
   const ys = marks.filter((y) => y >= foot && y <= high).sort((a, b) => a - b).filter((y, i, all) => !i || y - all[i - 1] > 0.012), warm = [impost, A.arch && B.arch && chance(Math.round(mid), 4) < 0.5 ? LEDGES[2] : impost].map((d) => top - d - (year === null ? 9 : 0));
+  // Lay the band in the masonry. Use the actual opening edge of each row,
+  // including changes in pier depth. An independent arc misses the soffit
+  // at the ledges and leaves daylight behind a thin projecting ring.
+  const band = (end: End, sign: number, y: number, row: number, inner: number) => {
+    if (!end.arch || detail === 2 || row <= top-impost) return inner;
+    const { a,b,crown,foot } = end.arch, half=(b-a)/2, rise=Math.min(half,foot-crown);
+    const h = Math.max(0, y-(top-crown-rise));
+    const dx = (half+.36) * Math.sqrt(Math.max(0,1-(h/(rise+.36))**2));
+    return (a+b)/2 + sign*dx;
+  };
   const face = (y: number, south: boolean) => y < warm[south ? 0 : 1] ? look.low : south ? look.high : look.north;
   for (let i = 0; i + 1 < ys.length; i++) {
     const [y0, y1] = [ys[i], ys[i + 1]], r = (y0 + y1) / 2, D = deep(r), edgy = lipped(r) > 0;
-    for (const s of [1, -1]) { kit.material = edgy ? look.ledge : face(r, s > 0); kit.quad(at(L(y0, s * D, r), y0, s * D), at(R(y0, s * D, r), y0, s * D), at(R(y1, s * D, r), y1, s * D), at(L(y1, s * D, r), y1, s * D), way(0, 0, s)); }
+    for (const s of [1,-1]) {
+      const row = (y: number) => {
+        const left=L(y,s*D,r), right=R(y,s*D,r);
+        return [left,band(A,1,y,r,left),band(B,-1,y,r,right),right];
+      };
+      const a=row(y0), b=row(y1);
+      for (let k=0;k<3;k++) {
+        if (a[k]===a[k+1] && b[k]===b[k+1]) continue;
+        kit.material = edgy ? look.ledge : k===1 ? face(r,s>0) : look.ring;
+        kit.quad(at(a[k],y0,s*D),at(a[k+1],y0,s*D),at(b[k+1],y1,s*D),at(b[k],y1,s*D),way(0,0,s));
+      }
+    }
     for (const [e, f, s] of [[A, L, -1], [B, R, 1]] as const) if (e.arch || e.free) {
       kit.material = edgy ? look.ledge : e.arch && r > top - impost ? look.soffit : look.low;
       const [p, q] = [f(y0, 0, r), f(y1, 0, r)]; kit.quad(at(p, y0, D), at(p, y0, -D), at(q, y1, -D), at(q, y1, D), way(s * (y1 - y0), -s * (q - p), 0));
@@ -137,11 +160,6 @@ function piece(kit: MeshKit, path: Path, A: End, B: End, t: number, land: (s: nu
       if (Math.abs(D - E) > 0.01) { kit.material = look.ledge; for (const s of [1, -1]) kit.quad(at(L(Y, s * D, r), Y, s * D), at(R(Y, s * D, r), Y, s * D), at(R(Y, s * E, r2), Y, s * E), at(L(Y, s * E, r2), Y, s * E), n); }
       for (const [e, f] of [[A, L], [B, R]] as const) if (e.arch && Math.abs(f(Y, 0, r) - f(Y, 0, r2)) > 0.02) { kit.material = look.ledge; kit.quad(at(f(Y, 0, r), Y, D), at(f(Y, 0, r), Y, -D), at(f(Y, 0, r2), Y, -E), at(f(Y, 0, r2), Y, E), n); }
     }
-  }
-  // the ring: thin rough stones on edge
-  if (detail < 2) for (const [e, sign] of [[A, 1], [B, -1]] as const) if (e.arch) {
-    const { a, b, crown, foot: f } = e.arch, half = (b - a) / 2, m = (a + b) / 2, rise = Math.min(half, f - crown), y0 = top - crown - rise, n = quarter * (detail ? 1 : 2), ring = (r: number, k: number): [number, number] => { const g = k / n * Math.PI / 2; return [m + sign * Math.cos(g) * (half + r), y0 + Math.sin(g) * (rise + r)]; };
-    for (let k = 0; k < n; k++) { kit.material = look.ring; const q = [ring(0, k), ring(0, k + 1), ring(0.36, k + 1), ring(0.36, k)], D = deep((q[0][1] + q[2][1]) / 2) + 0.03; for (const s of [1, -1]) kit.quad(...q.map(([u, y]) => at(u, y, s * D)) as [V3, V3, V3, V3], way(0, 0, s)); }
   }
   // the channel: a band of plaster with a rounded back, no two metres of it quite level
   const bare = mid > BARE && year !== null, a0 = L(top, 0), b0 = R(top, 0), n = detail || year === null ? 1 : Math.max(1, Math.round((b0 - a0) / 2.4)), soft = year === null || detail === 2 ? 0 : bare ? 0.36 : 0.16, crest = (s: number) => top + noise(s) * soft;

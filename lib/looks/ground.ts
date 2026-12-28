@@ -1,3 +1,4 @@
+import { collegeClip } from '../town/monuments/collegeLevels.ts';
 import * as THREE from 'three';
 import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
 import { FORUM, HOME, NEAR_ZOOM, nearTiles } from '../coimbra.ts';
@@ -5,6 +6,7 @@ import { SOWN } from '../reach.ts';
 import { LINES, dried, plainUniform } from '../dryGrass.ts';
 import { by, type Level } from './level.ts';
 import { YARDS_GLSL, YARD_LOOK, YARD_READ, YardLook } from './yards.ts';
+import { cruzGroundClip } from '../town/monuments/cruzLevels.ts';
 
 // The land seen from close by, by any light. The engine paints each kind of land in one colour with a little noise; here
 // that colour only says what the land is (grass, wood, marsh, field, sand), and what is to be seen there comes from
@@ -410,6 +412,7 @@ const GRASS = 'vec3(0.577, 0.761, 0.447)';
 
 const HEAD = /* glsl */ `
   uniform highp sampler2DArray uGrain;
+  uniform float uCourtYear;
   uniform sampler2D uLie;
   uniform sampler2D uKind;
   uniform vec3 uHome;    // the forum tile's corner in the scene, ground metres to one of the scene's
@@ -435,6 +438,8 @@ const HEAD = /* glsl */ `
 const LIE = /* glsl */ `
     // the lie of the land here: smooth, where the mesh is in flat faces
     vec2 place = (vWorld.xz - uHome.xy) * uHome.z, onChart = place * uChart.zw + uChart.xy;
+    ${cruzGroundClip}
+    ${collegeClip}
     vec4 lie = texture2D(uLie, onChart), kind = texture2D(uKind, onChart);
     // (a step no higher than a foot at the water's edge is a part of the strand, not a cut bank)
     float stepped = cutFace;
@@ -607,10 +612,11 @@ const COLOUR = /* glsl */ `
         look = mix(look, mix(sedge, vec3(0.40, 0.36, 0.27) * (0.7 + 0.6 * crumbs.r), smoothstep(0.38, 0.26, tufts.a * 0.35 + mid.b * 0.65) * 0.65), marsh * smoothstep(-0.2, 0.25, 0.3 + (wide.a - 0.5) + (mid.r - 0.5) * 1.2));
       }
       if (field > 0.0) {
-        // furrows, in lands of some metres that lean two ways
-        vec2 way = wide.r + (mid.r - 0.5) * 0.06 > 0.5 ? vec2(0.93, 0.37) : vec2(-0.29, 0.957);
+        // Furrows follow one continuous line across the field. The
+        // broad displacement bends it without flipping direction in spots.
+        vec2 way = vec2(0.93, 0.37);
         float line = dot(place, way) + (wide.b - 0.5) * 9.0, furrow = line / 0.62, wave = fract(furrow) - 0.5, near = 1.0 - smoothstep(0.2, 0.6, length(vec2(dot(dx, way), dot(dy, way))) / 0.62);
-        float land = hash1(floor(line / 7.4)), tilled = 0.5 + 0.5 * cos(6.283 * wave);
+        float land = wide.r, tilled = 0.5 + 0.5 * cos(6.283 * wave);
         vec3 clods = soil * mix(0.93, 1.05, land) * (1.0 + (crumbs.r - 0.5) * 1.1 + (tilled - 0.5) * 0.3 * near);
         clods = mix(clods, stone * (0.5 + 0.9 * crumbs.r), pebbles * 0.6);
         // last year's straw and weeds

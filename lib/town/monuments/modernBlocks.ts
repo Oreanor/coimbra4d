@@ -2,6 +2,7 @@ import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { libraryRoof, physicsRoof } from './altaRoofs.ts';
+import { mathematics } from './mathematics.ts';
 import { boxFaces, facade, flatTop, footOf, front, ledge, rim, ring, steps, v3, window, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The university town of 1942-1975 and the blocks of our own day.
@@ -34,20 +35,28 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
 /**
  * faculty: the Estado Novo's blocks at the top of the stairs (Letras 1951, Biblioteca Geral 1956, Medicina 1956, Fisica e Quimica,
  * Matematica 1969), off Novais's photographs: a front of bare stone with tall lights between piers, a row of small windows over them, a
- * thin slab of a cornice; behind it lower ranges round a court. look.slab: the narrow high block of Mathematics; look.statues.
+ * thin slab of a cornice; behind it lower ranges round a court. look.slab: a narrow high block, look.podium: roof height beneath it; look.statues.
  * look.roof: 'tile', a low hipped roof behind the cornice, look.eaves up (then `size` counts to the ridge); 'rim': tiles only along the edge, a flat
  * middle with a skylight, one deep block (the Library). look.front 'rows': the front of Medicine, four rows of windows in a plain wall, a stair behind a tall
  * light over a door near each end. Heights and fronts of those three: the survey of 1966 in Vilas Boas 2010 (alta/1966-rua-larga-elevations-…), roofs by the
  * air views of about 1957 and 1962. Physics and Mathematics have tiles too on the air view of 1974 (alta/1974-air-view-…), Physics all its ranges at one height: look.level.
  */
 export const faculty: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'mathematics' || it.id === 'mathematics-low') return mathematics(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
   if (look.slab) {
     // its long sides all windows, its ends bare
-    const n = Number(look.floors ?? Math.max(3, Math.round(h / 3.7))), s = h / n, rows = Array.from({ length: n }, (_, i): Row => ({ y: i * s + 1, t: i * s + s - 0.5, w: 1.25, bars: [2, 1], frame: 0 })), low: Box = [-w / 2, -d, w / 2, 0], along = w >= d;
-    wing(kit, { box: low, eaves: h, rise: 0, roof: 'flat', parapet: 0.8, skin: PALE, step: 3, lite: true, faces: along ? { l: [], r: [{ y: 2, t: h - 2, w: 0.5, frame: 0, bars: [1, n * 2] }], f: rows, b: rows } : { f: [{ y: 5, t: h - 2, w: 0.5, frame: 0, bars: [1, n * 2], only: (i, m) => i === Math.floor(m / 2) }], b: [], l: rows, r: rows }, far: 5 }, ground, detail);
+    const n = Number(look.floors ?? Math.max(3, Math.round(h / 3.7))), s = h / n, podium = Number(look.podium ?? 0);
+    const rows = Array.from({ length: n }, (_, i): Row => ({
+      y: Math.max(i * s + 1, podium + 0.9), t: (i + 1) * s - 0.5, w: 1.25, bars: [2, 1], frame: 0,
+    })).filter(r => r.t - r.y >= 0.9);
+    const low: Box = [-w / 2, -d, w / 2, 0], along = w >= d;
+    const slit: Row = { y: Math.max(2, podium + 0.9), t: h - 2, w: 0.5, frame: 0, bars: [1, rows.length * 2] };
+    wing(kit, { box: low, eaves: h, rise: 0, roof: 'flat', parapet: 0.8, skin: PALE, step: 3, lite: true,
+      leave: (face, u, y) => face === 'f' && y < 3.6 && Math.abs(u) < w * 0.24 + 0.25,
+      faces: along ? { l: [], r: [slit], f: rows, b: rows } : { f: [{ ...slit, y: Math.max(5, slit.y), only: (i, m) => i === Math.floor(m / 2) }], b: [], l: rows, r: rows }, far: 5 }, ground, detail);
     if (look.roof === 'tile') wing(kit, { box: [low[0] + 1, low[1] + 1, low[2] - 1, low[3] - 1], eaves: h + 0.15, rise: 1.7, skin: { ...PALE, roof: 'tile' }, hide: 'frbl', over: 0.1 }, ground, detail); // (behind the parapet)
-    if (!T) { const f = facade(kit, 0, 0, 0, 1); kit.material = 'concrete'; f.block(-w * 0.3, w * 0.3, 3.2, 3.6, 0, 3); kit.material = 'glass'; f.panel(-w * 0.24, w * 0.24, 0.1, 3.1, 0.06); steps(f, 0, w * 0.3, 0.1, ground, detail); }
+    if (!T && !podium) { const f = facade(kit, 0, 0, 0, 1); kit.material = 'concrete'; f.block(-w * 0.3, w * 0.3, 3.2, 3.6, 0, 3); kit.material = 'glass'; f.panel(-w * 0.24, w * 0.24, 0.1, 3.1, 0.06); steps(f, 0, w * 0.3, 0.1, ground, detail); }
     return;
   }
   const surveyed = year === 2026 && it.id === 'physics';

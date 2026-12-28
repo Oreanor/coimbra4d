@@ -6,7 +6,7 @@ import type { Monument } from '../lib/town/city.ts';
 import { MEDIEVAL } from '../lib/town/monuments/medieval.ts';
 import { placed, type VolumeName } from '../lib/town/monuments/medievalVolumes.ts';
 
-// Facts of the old cathedral, off docs/coimbra-timeline/dossiers/se-velha-brief.md. Heights are over the sill of the west door, 64.5 m over the sea.
+// Facts of the old cathedral, off sites/coimbra-timeline/dossiers/se-velha-brief.md. Heights are over the sill of the west door, 64.5 m over the sea.
 
 const SILL = 64.5 - 64.2;
 /** Where the corners of everything of one colour lie in the church's frame (or of all colours): x, up, z. */

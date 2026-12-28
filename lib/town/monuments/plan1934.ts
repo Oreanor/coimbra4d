@@ -8,7 +8,7 @@ import { facade, ledge, MeshKit, window, wing, type Box, type Row, type Skin } f
 /**
  * Large buildings that we know from the town plan of 1934 (1:1000, José Baptista Lopes; laid on our metres, some 2 m off).
  *   KNOWN: where they stood, their outlines, which way the roofs ran; of the workers' quarter also its houses (Calmeiro 2021, pp. 194-197).
- *   KNOWN of the workers' quarter besides: fronts, doors and windows, by two photographs (docs/coimbra-timeline/images/gaps1/c1900-1955-workers-quarter-chapel-and-palm-ag-0211-gaps1-314.jpg and
+ *   KNOWN of the workers' quarter besides: fronts, doors and windows, by two photographs (sites/coimbra-timeline/images/gaps1/c1900-1955-workers-quarter-chapel-and-palm-ag-0211-gaps1-314.jpg and
  *   c1945-1955-workers-quarter-and-slaughterhouse-sn-17-gaps1-315.jpg): every house a door between two windows, and each of them on the ground before it, so that the roofs go down the street in steps.
  *   GUESSED: heights; elsewhere doors and windows too, kept plain.
  * A part: [left, back, right, front, eaves, rise, ridge along x or z, openings], metres in the building's own frame;

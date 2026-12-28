@@ -75,7 +75,7 @@ export function cover(r, g, b) {
 async function observe(year, cells) {
   const result = new Int8Array(WIDTH ** 2);
   for (const [tile, points] of cells) {
-    const file = new URL(`docs/coimbra-timeline/library/today26-dgt-ortos/${year}-${tile}.img`, root);
+    const file = new URL(`sites/coimbra-timeline/library/today26-dgt-ortos/${year}-${tile}.img`, root);
     const { data, info } = await sharp(fileURLToPath(file)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     if (info.width !== 2 * TILE || info.height !== 2 * TILE || info.channels !== 3) throw new Error(file.href);
     for (const i of points) {

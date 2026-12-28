@@ -2,7 +2,7 @@ import type { Age, House, Town } from './city.ts';
 import { houseRing } from './solids.ts';
 
 // How old the houses are, to be seen on the houses themselves: a map of the ground on which every house has the number of its epoch, for the town's shader to look
-// into (paint.ts). It is only made when somebody asks for it. The years are those of docs/coimbra-timeline/data-in/AGES.md: good for a quarter as a whole, for a
+// into (paint.ts). It is only made when somebody asks for it. The years are those of sites/coimbra-timeline/data-in/AGES.md: good for a quarter as a whole, for a
 // single house as good as its grade says. Buildings with a name keep their own colours: their years are told on their cards.
 
 /** From old and warm to new and cool; the steps stay apart for the colour-blind too. `to`: the last year of it. */

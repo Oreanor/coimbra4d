@@ -1,17 +1,22 @@
 import * as THREE from 'three';
 import type { LngLat } from '../src/world3d/mercator.ts';
-import { lngFrom01, latFrom01, mercatorPerMeter, mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
-import { FORUM, NEAR_AT, NEAR_REACH, NEAR_ZOOM } from './coimbra.ts';
-import { DECK_DEPTH, deckStop, metresFrom } from './FreeEye.ts';
+import { mercatorPerMeter } from '../src/world3d/map/camera.ts';
+import { METERS_PER_DEGREE } from '../src/game/meters.ts';
+import { NEAR_AT, NEAR_REACH } from './coimbra.ts';
+import { DECK_DEPTH, deckStop } from './FreeEye.ts';
+import { HOME01, TOWN_SPAN, toLngLat, townAt } from './town/coordinates.ts';
 import { PlaceMap, type Inside, type PlaceOptions } from './PlaceMap.ts';
 import type { Volume } from './town/markers.ts';
 import { ageOf, aged, countAges, type HouseAge } from './town/ages.ts';
-import type { Monument, Town as TownData } from './town/city.ts';
+import type { Ground, House, Monument, Town as TownData } from './town/city.ts';
+import { countTrust, type Evidence, type HouseLayer, type TrustCounts } from './town/trust.ts';
 import { gardenLevel } from './town/monuments/gardenPlan.ts';
+import { cruzGallery, cruzInterior, cruzLevel } from './town/monuments/cruzLevels.ts';
 import { Solids } from './town/solids.ts';
 import { Crew } from './town/crew.ts';
 import { groundOn, reliefOf, type LandTile, type Relief } from './town/relief.ts';
 import { GRID } from './maps/format.ts';
+import { readRelief } from './maps/reader.ts';
 import type { TownView as Town } from './town/TownView.ts';
 import { unpack } from './town/unpack.ts';
 import type { deckOf } from './town/ways.ts';
@@ -24,9 +29,7 @@ const LOADING = 24, RESTING = 5, MOVING = 2;
 /** … and while another year is on the page and this one is made ready beside it */
 const BESIDE = 3;
 
-const SIDE01 = 1 / 2 ** NEAR_ZOOM, TILE = 40_075_016.7 * Math.cos(FORUM[1] * Math.PI / 180) * SIDE01, HOME01 = [mercatorX01(FORUM[0]), mercatorY01(FORUM[1])] as const;
-/** From metres east and south of the forum to a place on the map (as scripts/town/ground.mjs has it). */
-export const toLngLat = (x: number, z: number): LngLat => [lngFrom01(HOME01[0] + x / TILE * SIDE01), latFrom01(HOME01[1] + z / TILE * SIDE01)];
+export { toLngLat };
 
 /** A building with a name: where the name hangs, m over the sea. */
 export type Sign = Pick<Monument, 'id' | 'trust' | 'source' | 'site'> & { at: LngLat; top: number };
@@ -43,11 +46,13 @@ export class TownMap extends PlaceMap {
   private data: TownData | null = null;
   /** how many houses of each epoch (ages.ts); null: the ages are not known in this year */
   ages: number[] | null = null;
-  private agesShown: readonly boolean[] | null = null;
+  trustCounts: TrustCounts | null = null;
+  private houseLayer: HouseLayer = null;
   private solids: Solids | null = null;
   private readonly quiet: boolean;
   /** the ground between the houses is known */
   private charted = false;
+  private firstView = false;
   override get loadSteps() { return super.loadSteps + Number(!!this.data) + Number(this.charted); }
   override get building() {
     return super.building || !!(this.crew && ((!this.charted && this.data) || this.crew.hands.some(hand => hand.busy)));
@@ -66,15 +71,15 @@ export class TownMap extends PlaceMap {
   private last = 0;
   private readonly was = new THREE.Matrix4();
 
-  constructor(options: PlaceOptions & { town?: string }) {
-    const { town, ...rest } = options;
+  constructor(options: PlaceOptions & { town?: string; reliefUrl?: string }) {
+    const { town, reliefUrl, ...rest } = options;
     super(rest);
     this.wantsTown = !!town;
     this.quiet = !!rest.beside;
     const { world } = this, inside = this as unknown as Inside;
     world.options.grid = GRID[rest.level ?? 'medium'];
     const origin = world.setOrigin.bind(world), follow = (x01: number, y01: number, metres: number) => {
-      const scale = metres * SIDE01 / TILE;
+      const scale = metres / TOWN_SPAN;
       this.matrix.makeScale(scale, 1, scale).setPosition((HOME01[0] - x01) * metres, 0, (HOME01[1] - y01) * metres);
       this.town?.place(this.matrix);
     };
@@ -86,7 +91,7 @@ export class TownMap extends PlaceMap {
       if (!this.town) return;
       // (before it is shown too: what is round the eye is made first)
       // (far off, where a square takes the place of a plainer one, its shadows are nearly the same)
-      if (this.town.choose(eye, this.hourNow())) this.rebuilt(this.town.fresh, 130);
+      if (this.town.choose(eye, this.hourNow(), clip)) this.rebuilt(this.town.fresh, 130);
       const still = this.was.equals(clip);
       this.was.copy(clip);
       if (!this.town.ready) return;
@@ -94,11 +99,18 @@ export class TownMap extends PlaceMap {
       if (this.town.due || this.town.flowing(clip)) this.triggerRepaint();
     };
     this.on('webglcontextlost', () => this.town?.lost());
-    if (town) void this.fetchTown(town);
+    // Let the initial loading plate go only after drawing the full near set.
+    // Once open, normal streaming and Passage handle movement and other years.
+    if (!this.quiet) this.on('render', () => { this.firstView ||= !!this.town?.detailed; });
+    if (town) void this.fetchTown(town, reliefUrl);
   }
 
-  private async fetchTown(url: string) {
+  private backup?: () => Crew;
+  private async fetchTown(url: string, reliefUrl?: string) {
     try {
+      if (reliefUrl) void readRelief(reliefUrl, this.world.options.grid, this.leaving.signal).then(ground => {
+        if (ground && !this.over && !this.town) { this.savedGround = ground; this.triggerRepaint(); }
+      });
       // (the drawings of all the buildings are a good part of the page: they come by themselves)
       const file = async () => {
         const response = await fetch(url, { signal: this.leaving.signal });
@@ -109,13 +121,16 @@ export class TownMap extends PlaceMap {
         if (this.reader) {
           const [data, ground] = await Promise.all([unpack(packed), this.reader.ground]);
           this.savedGround = ground;
-          if (!this.over && !ground) this.crew = new Crew(packed);
+          if (!this.over) {
+            if (ground) this.backup = () => this.crew ??= new Crew(packed, 1);
+            else this.crew = new Crew(packed);
+          }
           return data;
         }
         this.crew = new Crew(packed);
         return unpack(packed);
       };
-      const drawing = this.reader ? import('./town/TownView.ts').then(m => m.TownView) : import('./town/Town.ts').then(m => m.Town);
+      const drawing = import('./town/TownView.ts').then(m => m.TownView);
       const [data, drawn, ways] = await Promise.all([file(), drawing, import('./town/ways.ts')]);
       if (this.over) return;
       const middle = (m: (typeof data.monuments)[number]) => { const a = m.turn * Math.PI / 180, back = m.size[1] / 2; return toLngLat(m.at[0] - Math.sin(a) * back, m.at[1] + Math.cos(a) * back); };
@@ -125,6 +140,7 @@ export class TownMap extends PlaceMap {
       this.deckOf = ways.deckOf;
       this.data = data;
       this.ages = aged(data) ? countAges(data) : null;
+      if (data.houseEvidence?.length === data.houses.length) this.trustCounts = countTrust(data.houseEvidence);
       this.solids = new Solids(data);
       this.triggerRepaint();
       const chart = (await this.reader?.chart) ?? await (this.crew?.yards() ?? Promise.reject(new Error('no workers'))).catch(async () => (await import('./town/yards.ts')).yardsOf(data)).catch((why) => { console.warn('[town] its yards:', why); return null; });
@@ -139,9 +155,15 @@ export class TownMap extends PlaceMap {
   override floorAt(at: LngLat, from: number | null) {
     let land = super.floorAt(at, from);
     if (!this.decks.length && !this.solids) return land;
-    const [east, north] = metresFrom(at, FORUM);
-    if (this.solids) land = this.solids.raisedFloor(east, -north, land);
-    for (const deck of this.decks) { const h = deck(east, -north); if (h != null && (land == null || h > land) && (from == null || from > h - DECK_DEPTH)) return h; }
+    const [east, south] = townAt(at);
+    if (this.data && cruzInterior(east, south, this.data.year)) {
+      const paving = cruzGallery(east, south, this.data.year, from) ?? cruzLevel(east, south, this.data.year);
+      if (paving != null) land = paving;
+    }
+    if (this.solids) land = this.solids.raisedFloor(east, south, land, this.entryGround);
+    for (const deck of this.decks) { const h = deck(east, south); if (h != null && (land == null || h > land) && (from == null || from > h - DECK_DEPTH)) return h; }
+    const street = this.town?.streetFloor(east, south);
+    if (street != null && (land == null || street > land)) return street;
     return land;
   }
 
@@ -152,52 +174,60 @@ export class TownMap extends PlaceMap {
   verticalStop(at: LngLat, from: number, to: number) {
     let stop = this.solids?.verticalStop(at, from, to, this.landAt) ?? to;
     if (!this.bridges.length) return stop;
-    const [east, north] = metresFrom(at, FORUM);
+    const [east, south] = townAt(at);
     for (const deck of this.bridges) {
-      const h = deck(east, -north);
+      const h = deck(east, south);
       if (h != null) stop = deckStop(h, from, stop);
     }
     return stop;
   }
+  private readonly entryGround = (x:number, z:number) => this.groundAt(toLngLat(x,z), null);
   private readonly landAt = (at: LngLat) => this.groundAt(at, null);
   /** The highest roof or wall over this place, or none. */
   topAt(at: LngLat) {
     return this.solids?.top(at, this.landAt) ?? null;
   }
 
-  /** The houses in the colours of their age, those of the epochs that are `shown`; null: as they are. In a year without known ages nothing changes. */
-  showAges(shown: readonly boolean[] | null) {
-    this.agesShown = this.data && !this.ages ? null : shown;
-    this.town?.age(this.agesShown);
+  /** Remember the request while this year is loading, then check its own data. */
+  showHouses(layer: HouseLayer) {
+    this.houseLayer = layer;
+    this.town?.showHouses((layer === 'trust' ? this.trustCounts : this.ages) ? layer : null);
     this.triggerRepaint();
   }
   /** Whether a house or a building stands between the eye and a point over the town. */
   behindHouses(eye: LngLat, altitude: number, at: LngLat, height: number) {
     if (!this.solids) return false;
-    const [e, n] = metresFrom(eye, FORUM), [east, north] = metresFrom(at, FORUM);
-    return this.solids.hides([e, -n, altitude], [east, -north, height]);
+    return this.solids.hides([...townAt(eye), altitude], [...townAt(at), height]);
   }
   private rayAt(x: number, y: number) {
     type Ray = { from: LngLat; fromAlt: number; cos: number; de: number; dn: number; du: number; span: number };
-    const { from, fromAlt, cos, de, dn, du, span } = (this as unknown as { screenRay(x: number, y: number): Ray }).screenRay(x, y), [east, north] = metresFrom(from, FORUM);
-    return { from, fromAlt, cos, e: de / span, n: dn / span, u: du / span, east, north };
+    const { from, fromAlt, cos, de, dn, du, span } = (this as unknown as { screenRay(x: number, y: number): Ray }).screenRay(x, y);
+    const [east, south] = townAt(from);
+    const [endX, endZ] = townAt([from[0] + de / (METERS_PER_DEGREE * cos), from[1] + dn / METERS_PER_DEGREE]);
+    return { from, fromAlt, e: (endX - east) / span, n: (south - endZ) / span, u: du / span, east, north: -south };
   }
-  /** The years of the house under a point of the screen, if a house is what the look meets first. */
-  yearsAt(x: number, y: number): HouseAge | null {
+  /** The ordinary house under a point of the screen, if it is what the look meets first. */
+  private pickHouse(x: number, y: number): House | null {
     if (!this.solids) return null;
-    const { from, fromAlt, cos, e, n, u, east, north } = this.rayAt(x, y), k = 111_320;
+    const { from, fromAlt, e, n, u, east, north } = this.rayAt(x, y);
     for (let far = 0.5; far < 3000; far += Math.max(0.4, Math.min(1.2, far * 0.01))) {
       const met = this.solids.met(east + e * far, -(north + n * far), fromAlt + u * far);
       if (met === undefined) continue;
       const short = Math.max(0, far - 6);
-      return met && !this.pickGround([from[0], from[1]], fromAlt, [from[0] + e * short / (k * cos), from[1] + n * short / k], fromAlt + u * short) ? ageOf(met) : null;
+      return met && !this.pickGround([from[0], from[1]], fromAlt, [...toLngLat(east + e * short, -north - n * short)], fromAlt + u * short) ? met : null;
     }
     return null;
   }
 
+  yearsAt(x: number, y: number): HouseAge | null { return ageOf(this.pickHouse(x, y)); }
+  evidenceAt(x: number, y: number): Evidence | null {
+    const house = this.pickHouse(x, y);
+    return house && this.data ? this.data.houseEvidence?.[this.data.houses.indexOf(house)] ?? null : null;
+  }
+
   /** The building under a point of the screen: the first one the look meets, if no hill lies in front of it. */
   pick(x: number, y: number): Pick<Monument, 'id' | 'site'> | null {
-    const { from, fromAlt, cos, e, n, u, east, north } = this.rayAt(x, y);
+    const { from, fromAlt, e, n, u, east, north } = this.rayAt(x, y);
     let near = 4000, found: Monument | null = null;
     for (const m of this.data?.monuments ?? []) {
       // in the building's own frame: along its front, and out of it (it lies behind its front)
@@ -210,7 +240,7 @@ export class TownMap extends PlaceMap {
       if (t0 < t1 && t0 < near) { near = t0; found = m; }
     }
     if (!found) return null;
-    const far = Math.max(0, near - 6), k = 111_320, end: [number, number] = [from[0] + e * far / (k * cos), from[1] + n * far / k];
+    const far = Math.max(0, near - 6), end: [number, number] = [...toLngLat(east + e * far, -north - n * far)];
     return this.pickGround([from[0], from[1]], fromAlt, end, fromAlt + u * far) ? null : found;
   }
 
@@ -222,17 +252,32 @@ export class TownMap extends PlaceMap {
     if (this.data && this.Town && !this.town && (this.savedGround ||
         (this.charted || !this.quiet) && this.world.loadShare(NEAR_AT, NEAR_REACH, 0, () => false) >= 1)) {
       const relief = this.savedGround ?? reliefOf((this.world as unknown as { tiles: Map<string, LandTile> }).tiles.values(), this.world.options.grid);
-      const heights = relief ? groundOn(relief) : (x: number, z: number) => { const at = toLngLat(x, z); return this.world.drawnGroundAt(at[0], at[1]) ?? 0; };
+      const heights: Ground = relief ? groundOn(relief) : (x, z, use) => {
+        const at = toLngLat(x, z), land = this.world.drawnGroundAt(at[0], at[1]) ?? 0;
+        return use === 'foundation' ? Math.min(land, this.waterLevelAt(at) ?? Infinity) : land;
+      };
       this.town = new this.Town(this.data, inside.uniforms, heights, { solids: this.solids, level: this.level, crew: this.crew, relief,
-        reader: this.savedGround ? this.reader : undefined,
+        reader: this.savedGround ? this.reader : undefined, backup: this.backup,
         failed: error => { this.townError = error; this.triggerRepaint(); },
         prepare: (it) => this.prepareObject(it), upload: (meshes) => this.uploadMeshes(meshes), wake: () => this.triggerRepaint() });
       const { streets, year } = this.data;
+      // On the bank above Manga the source DEM differs from the display
+      // triangles by up to 3.5 m. Neither tree stands on a garden deck.
+      if (year === 2026) this.plants.placeRoots((x, z) =>
+        x > -186 && x < -166 && z > -207 && z < -192 ? heights(x, z) - .08 : null);
       // (and the terraces of the Botanical Garden, which bring their own ground: the land lies metres under them)
-      this.bridges = streets.filter(s => s.kind === 'bridge').map(s => this.deckOf!(s, heights, streets));
-      this.decks = [...this.bridges, (x, z) => gardenLevel(x, z, year)];
-      if (this.agesShown) this.town.age(this.agesShown);
+      this.bridges = streets.filter(s => s.kind === 'bridge').map(s => this.deckOf!(s, heights, streets, year));
+      this.decks = [...this.bridges, (x, z) => gardenLevel(x, z, year), (x, z) => cruzLevel(x, z, year)];
+      if (this.houseLayer) this.showHouses(this.houseLayer);
       this.town.place(this.matrix);
+      // jumpTo has already set the camera. Do not wait for shader linking
+      // and the first culling pass to request the middle and near blocks.
+      if (this.reader && this.savedGround && !this.quiet) {
+        this.camera.update();
+        const { x, y, z } = this.camera.cameraMercator;
+        const { x01, y01, lat } = inside.origin, perMeter = mercatorPerMeter(lat);
+        this.town.choose(new THREE.Vector3(x - x01, z, y - y01).divideScalar(perMeter), this.hourNow());
+      }
       inside.scene.add(this.town.group);
       if (relief) void this.plants.hideBehind(relief, this.data.houses);
     }
@@ -243,7 +288,8 @@ export class TownMap extends PlaceMap {
       if (this.town.ready) inside.shadowTouched();
       this.triggerRepaint();
     }
-    return this.town?.ready && this.charted ? land : Math.min(0.99, land * 0.6 + (this.town?.share ?? 0) * 0.39);
+    return this.town?.ready && this.charted && (this.firstView || this.quiet)
+      ? land : Math.min(0.99, land * 0.6 + (this.town?.share ?? 0) * 0.39);
   }
 
   protected override lit(clip: THREE.Matrix4, camera: THREE.Camera) { this.town?.light(clip, camera); }

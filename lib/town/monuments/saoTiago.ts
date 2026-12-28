@@ -1,6 +1,7 @@
+import { plankDoor, roundLight, tiagoOrders } from './pracaPortals.ts';
 import type { Builder } from '../build.ts';
 import { apse, corbels, flat, hole, hood, leanTo, orders, pierced, rose, string, tiled, under, type Box, type Hole } from './medievalParts.ts';
-import { boxFaces, edge, facade, v3, type Detail, type Facade, type MeshKit } from './medievalKit.ts';
+import { boxFaces, edge, facade, turned, v3, type Detail, type Facade, type MeshKit } from './medievalKit.ts';
 import { balcony, finial, front, portal, shaped, wing, window, type Ground, type Row, type Skin } from './modernParts.ts';
 
 /**
@@ -35,6 +36,7 @@ function westSteps(f: Facade, half: number, ground: Ground, detail: Detail, run:
 
 /** saoTiago: nothing in `look`; what stands of it goes by the year. */
 export const saoTiago: Builder = (kit, _it, ground, detail, year) => {
+  const early = year === 1395, bart = early && _it.kind === 'saoBartolomeuOld';
   const X = -OFF.church[0], bare = year < 1546 || year >= 1909, cut = year >= 1861, W = facade(kit, X, 0, 0, 1), foot = under(ground, [X + N, -E, X + S, 0]), low = Math.min(foot, -3.4);
   // ---- the west front: a doorway between two tall recesses, all in one thick wall ----
   const top = bare ? 8.7 : 7.4, door: Hole = arch(0, 2.75, 0, 3.1), deep = 0.75, niches = [-4.7, 4.55].map((u) => arch(u, 0.95, Math.max(low + 0.4, -2.4), 6.35));
@@ -48,12 +50,27 @@ export const saoTiago: Builder = (kit, _it, ground, detail, year) => {
     for (const q of niches) {
       const back = facade(kit, X + q.u, -deep, 0, 1), light = arch(0, 0.45, 4.1, 6.65 - 0.35); kit.material = STONE;
       if (detail === 0) { back.wall(-q.half, q.half, q.y0, q.spring + q.rise, [light], 6, { depth: 0.35, reveal: 'stoneDark', back: 'glass' }); hood(back, light, 0.2, 0.1, detail, 'stone', true); } else { back.panel(-q.half, q.half, q.y0, q.spring + q.rise, 0); kit.material = 'glass'; back.fill(light, 0.03, 3); }
+      if (early && !bart && !detail) {
+        // Paired colonnettes to the recessed side lights (Botelho & Lencart 785).
+        kit.material = 'stone';
+        for (const s of [-1,1]) {
+          const p = back.at(s*.555,0,.115);
+          turned(kit,p.x,p.z,[[.12,4.1],[.12,4.21],[.076,4.27],[.076,6.1],[.13,6.25],[.13,6.3]],8);
+        }
+        back.block(-.76,.76,4.01,4.12,-.05,.26);
+      }
       hood(W, q, 0.18, 0.08, detail);
     }
     // the foot of the wall: a splayed plinth with its moulding
     kit.material = STONE; for (const [a, b] of [[-7.9, -5.65], [-3.75, -2.9], [2.9, 3.6], [5.5, 7.9]]) { W.block(a - 0.12, b + 0.12, low, -1.2, -0.1, 0.16); W.block(a - 0.06, b + 0.06, -1.2, -0.35, -0.1, 0.08); }
   }
-  orders(W, door, 4, 0.42, 0.42, detail, { ring: 'stone', shaft: 'stone', back: 'door' });
+  // Alarcão compares the plans, not the carved details of the two churches.
+  const rings = bart ? 3 : 4, inset = bart ? .53 : .42;
+  orders(W, door, rings, .42, inset, detail, { ring: 'stone', shaft: early && !bart ? null : 'stone', back: 'door' });
+  if (early && !detail) {
+    if (!bart) tiagoOrders(W,door,true);
+    plankDoor(W,door.half-rings*inset,door.spring,-.42*(rings+1)+.022);
+  }
   hood(W, door, 0.32, 0.12, detail, 'stone');
   if (detail === 0) string(W, -3.75, -2.75, 2.95, detail, { h: 0.2, d: 0.14, m: 'stone' }), string(W, 2.75, 3.6, 2.95, detail, { h: 0.2, d: 0.14, m: 'stone' });
   // ---- the side walls ----
@@ -61,18 +78,32 @@ export const saoTiago: Builder = (kit, _it, ground, detail, year) => {
   // (seen from the north the front is on the right, from the south on the left)
   const onN = (v: number) => H - v, onS = (v: number) => v - H, side: Hole = arch(0, 2.05, 0, 3.3);
   kit.material = STONE; pierced(north, -H, H, foot, eaves, [[slit(onN(17)), slit(onN(4.6))]], detail, { back: 'glass' });
+  // The earlier sacristy and the probable side entrance in the first
+  // bay from the east, Alarcão figs. 3–4 and p. 222.
+  const sideCentre = bart ? 13.45 : 14.95, bodyHalf = bart ? 2.45 : 2.95;
   // (the wall is open behind the south door, whose rings step back through it)
-  kit.material = STONE; pierced(south, -H, onS(12), foot, eaves, [[slit(onS(5)), slit(onS(10.3))]], detail, { back: 'glass' });
-  kit.material = STONE; south.panel(onS(17.9), H, foot, eaves, 0); if (detail === 2) south.panel(onS(12), onS(17.9), foot, eaves, 0); else south.wall(onS(12), onS(17.9), foot, eaves, [{ ...side, u: onS(14.95) }], detail === 0 ? 10 : 5, {});
+  kit.material = STONE; pierced(south, -H, onS(sideCentre - bodyHalf), foot, eaves, [[slit(onS(5)), slit(onS(10.3))]], detail, { back: 'glass' });
+  kit.material = STONE; south.panel(onS(sideCentre + bodyHalf), H, foot, eaves, 0); if (detail === 2) south.panel(onS(sideCentre - bodyHalf), onS(sideCentre + bodyHalf), foot, eaves, 0); else south.wall(onS(sideCentre - bodyHalf), onS(sideCentre + bodyHalf), foot, eaves, [{ ...side, u: onS(sideCentre) }], detail === 0 ? 10 : 5, {});
   if (bare) for (const f of [north, south]) corbels(f, -H + 1, H, eaves - 0.26, detail, { step: 0.95 });
   if (detail < 2) {
     kit.material = STONE;
     for (const [f, a, b, d] of [[south, onS(0), onS(2.4), 0.2], [south, onS(6.75), onS(7.7), 0.55], [north, onN(2.5), onN(0), 0.4], [north, onN(17.9), onN(17.1), 0.35]] as const) f.block(Math.min(a, b), Math.max(a, b), foot, eaves - 0.5, 0, d);
     // the south door in a shallow body of its own
-    const body = facade(kit, X + S + 0.35, -14.95, 1, 0); kit.material = STONE;
-    body.wall(-2.95, 2.95, foot, 6.15, [side], detail === 0 ? 10 : 5, {}); for (const k of [-1, 1]) kit.quad(body.at(k * 2.95, foot, 0), body.at(k * 2.95, foot, -0.35), body.at(k * 2.95, 6.15, -0.35), body.at(k * 2.95, 6.15, 0), v3(0, 0, -k));
-    flat(kit, [X + S, -17.9, X + S + 0.35, -12], 6.15); corbels(body, -2.95, 2.95, 5.9, detail, { step: 0.75 });
-    orders(body, side, 3, 0.36, 0.4, detail, { ring: 'stone', shaft: 'stone' }); hood(body, side, 0.28, 0.1, detail, 'stone');
+    const body = facade(kit, X + S + 0.35, -sideCentre, 1, 0); kit.material = STONE;
+    body.wall(-bodyHalf, bodyHalf, foot, 6.15, [side], detail === 0 ? 10 : 5, {}); for (const k of [-1, 1]) kit.quad(body.at(k * bodyHalf, foot, 0), body.at(k * bodyHalf, foot, -0.35), body.at(k * bodyHalf, 6.15, -0.35), body.at(k * bodyHalf, 6.15, 0), v3(0, 0, -k));
+    flat(kit, [X + S, -sideCentre - bodyHalf, X + S + 0.35, -sideCentre + bodyHalf], 6.15); corbels(body, -bodyHalf, bodyHalf, 5.9, detail, { step: 0.75 });
+    orders(body, side, 3, 0.36, 0.4, detail, { ring: 'stone', shaft: early && !bart ? null : 'stone' });
+    if (early) {
+      if (!detail) {
+        if (!bart) tiagoOrders(body,side,false);
+        plankDoor(body,.85,side.spring,-1.42);
+      }
+      // A local stair at the sill, before the modern full-width stairs.
+      const down = Math.max(0,-ground(X + S + 1.65,-sideCentre)), n = Math.ceil(down/.18);
+      kit.material = 'stone';
+      for (let i=0;i<n;i++) body.block(-1.28,1.28,-down-.65,-down*i/n,0,.65+i*.28);
+    }
+    hood(body, side, 0.28, 0.1, detail, 'stone');
   }
   // ---- the chapel on the north, of the 15th century ----
   if (year >= 1450) {
@@ -89,8 +120,9 @@ export const saoTiago: Builder = (kit, _it, ground, detail, year) => {
     kit.material = STONE; for (const s of [-1, 1]) { const f = facade(kit, X + s * 7.9, -0.58, s, 0); f.panel(-0.58, 0.58, eaves - 0.5, 8.7, 0); }
     // (and its back over the lower roof)
     kit.material = STONE; facade(kit, X, -1.15, 0, -1).panel(-7.9, 7.9, eaves - 0.6, 8.7, 0);
-    rose(W, 0, 8.6, 1.52, detail, 'glass');
-    if (detail === 0) wheelCross(kit, X, -0.5, 12.8);
+    if (early && detail < 2) roundLight(W,8.6,bart ? .92 : 1.36);
+    else rose(W, 0, 8.6, 1.52, detail, 'glass');
+    if (detail === 0 && !bart) wheelCross(kit, X, -0.5, 12.8);
     const back = facade(kit, X, -E, 0, -1); kit.material = STONE; back.panel(-S, -N, foot, 8.4, 0); shaped(back, -0.1, [[7.7, 8.4], [0, 12.4]], -0.6, 0, true);
     if (detail === 0) { kit.material = 'stone'; finial(kit, X, -E + 0.3, 12.4, 0.9, detail); }
   } else { kit.material = STONE; facade(kit, X, -E, 0, -1).panel(-S, -N, foot, eaves, 0); kit.material = 'tileOld'; flat(kit, [X + N, -E, X + S, 0], eaves); }
@@ -112,7 +144,27 @@ export const saoTiago: Builder = (kit, _it, ground, detail, year) => {
     kit.quad(v3(b[0], 7.9, b[1]), v3(c[0] + 0.3, 7.15, c[1]), v3(c[0] + 0.3, 7.15, -E), v3(b[0], 7.9, -E), v3(0.4, 1, 0));
   }
   // ---- the steps ----
-  if (year >= 1909) westSteps(W, 2.92, ground, detail, 0.26, 1.1, 0, 0, 99);
+  if (early) {
+    // Alarcão fig. 4 superposes Santiago's stair on the excavated plan.
+    // The width at Bartolomeu is inferred. Fit both to the local slope.
+    const run = bart ? .29 : .31, landing = bart ? .76 : 1;
+    const rise = (z: number) => -ground(X,z);
+    let n=2;
+    while (n<36 && .175*n < rise(landing+n*run)) n++;
+    const h = Math.max(.05,rise(landing+n*run)/n);
+    const count = detail === 0 ? n : Math.min(n,6);
+    for (let j=0; j<count; j++) {
+      const i = Math.floor(j*n/count), to = Math.floor((j+1)*n/count);
+      const half = bart ? 1.72 + Math.min(i,5)*.17 : 2.75 + Math.min(i,10)*.22;
+      const end = landing + (to-1)*run, topY = -h*i;
+      kit.material=STONE;
+      W.block(-half,half, -n*h-1,topY,0,end);
+      if (!detail) {
+        kit.material='stone';
+        W.block(-half-.02,half+.02,topY-.047,topY+.004,end-.12,end+.025);
+      }
+    }
+  } else if (year >= 1909) westSteps(W, 2.92, ground, detail, 0.26, 1.1, 0, 0, 99);
   else westSteps(W, 3.3, ground, detail, 0.34, 1.2, 0.9, 0.9, year >= 1549 ? 5.4 : 99);
 };
 /** The cross in a ring on the gable's top. */

@@ -20,7 +20,7 @@ const data: City = Object.fromEntries(['monuments', 'walls', 'quarters', 'street
   [key, JSON.parse(readFileSync(at('data/' + key + '.json'), 'utf8'))])) as City;
 const late = cityIn(data, 650), roman = cityIn(data, 100), islamic = cityIn(data, 1000);
 
-test('the timeline moves from 100 through 650, 1000 and 1185 to 1500 and back with matching town files', () => {
+test('the timeline moves from 100 through 650, 1000 and 1185 and 1395 to 1500 and back with matching town files', () => {
   const visited: number[] = [];
   const wish = new Wishes<number>(0, {
     make: i => {
@@ -33,13 +33,13 @@ test('the timeline moves from 100 through 650, 1000 and 1185 to 1500 and back wi
     drop: () => assert.fail('an uncancelled request was dropped'),
     run: i => { visited.push(SNAPSHOTS[i].year); },
   });
-  for (const i of [1, 2, 3, 4, 3, 2, 1, 0]) {
+  for (const i of [1, 2, 3, 4, 5, 4, 3, 2, 1, 0]) {
     wish.ask(i);
     wish.ready(i);
     wish.passed();
     assert.equal(wish.shown, i);
   }
-  assert.deepEqual(visited, [650, 1000, 1185, 1500, 1185, 1000, 650, 100]);
+  assert.deepEqual(visited, [650, 1000, 1185, 1395, 1500, 1395, 1185, 1000, 650, 100]);
 });
 
 test('the 650 study occupies one point and keeps the Roman ways and platform', () => {

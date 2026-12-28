@@ -8,7 +8,7 @@ import { footOf } from './widths.mjs';
 import { doorOf,doorways } from '../../lib/town/houses.ts';
 import { MeshKit } from '../../lib/town/build.ts';
 
-const cases=readFileSync('docs/catalog/facts/coimbra-1185-1500-315-before.tsv','utf8').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const cases=readFileSync('sites/catalog/facts/coimbra-1185-1500-315-before.tsv','utf8').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const result=[];
 const cm=v=>Math.round(v*100)/100;
 for (const [j,id] of ['kingdom','y1500'].entries()) {

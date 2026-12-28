@@ -6,7 +6,7 @@ import { boxFaces, facade, footOf, ledge, MeshKit, placeOf, ring, shaped, v3, wi
 /*
  * Santo António dos Olivais: the church on its hill, the stair with the gate and the six chapels of the Passion, the churchyard, and what stood there before.
  * Everything is measured in ONE frame, the church's: x to the right as one looks at its front (south), z out of the front (down the stair, west), y over the floor of its porch.
- * Measured drawings of the monuments office, 1962 (SIPA DES.00008307-08313: site plan 1:200, fronts 1:100; docs/coimbra-timeline/images/gaps1), the site plan laid on today's map by 24
+ * Measured drawings of the monuments office, 1962 (SIPA DES.00008307-08313: site plan 1:200, fronts 1:100; sites/coimbra-timeline/images/gaps1), the site plan laid on today's map by 24
  * corners (0.44 m); what they lack (gate, chapels, side arches) by two photographs, Novais about 1930 and Marques Abreu (makers/, portugal/), whose cameras were found from the drawn front and tower
  * and from the levels of the state's laser survey of 2024: 0.15 m. The bell-cote before the tower and the chapel on the saint's cell: engraving of 1879 (its standpoint found the same way); the tower's first roof: photograph of January 1884.
  */

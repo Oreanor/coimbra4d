@@ -37,7 +37,7 @@ const inside = (x: number, z: number, rings: Water['rings']) => {
 export function groundOn({ grid, tiles }: Relief, sample?: (i: number, j: number) => void): Ground {
   const by = new Map(tiles.map((t) => [t.x * N + t.y, t]));
   let last = tiles[0];
-  return (x, z) => {
+  return (x, z, use) => {
     const u = MIDDLE[0] + x / TILE, v = MIDDLE[1] + z / TILE, i = Math.floor(u), j = Math.floor(v);
     sample?.(i, j);
     if (last.x !== i || last.y !== j) { const tile = by.get(i * N + j); if (!tile) return 0; last = tile; }
@@ -47,9 +47,11 @@ export function groundOn({ grid, tiles }: Relief, sample?: (i: number, j: number
       const { box } = it, a = (u - i) * SPAN, b = (v - j) * SPAN;
       if (a < box[0] || a > box[2] || b < box[1] || b > box[3]) continue;
       const level = it.profile ? gridGround(it.profile.heights as unknown as Float32Array, 8, a / it.profile.span, b / it.profile.span) : it.level;
-      // (the outline of a river is long: it is asked only where the answer matters)
-      if (level > water && land < level - 0.1 && inside(a, b, it.rings)) water = level;
+      // The driving grid extends the high bank into the first wet cells. A pier
+      // there must reach the river drawn inside the outline, even below that grid.
+      if (level > water && (use === 'foundation' || land < level - 0.1) && inside(a, b, it.rings)) water = level;
     }
+    if (use === 'foundation' && water > -Infinity) return Math.min(land, water);
     return water > -Infinity ? water - 0.12 : land;
   };
 }

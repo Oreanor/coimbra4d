@@ -34,9 +34,17 @@ export class MeshKit {
     if (nn.lengthSq() < 1e-12) return;
     if (out && nn.dot(out) < 0) { const t = b; b = c; c = t; nn.negate(); }
     nn.normalize();
+    this.emitTriangle(a, b, c, nn, nn, nn);
+  }
+
+  /** Already wound and normalised. A streaming builder can consume the three
+   * corners here without first allocating a second copy of the whole model. */
+  protected emitTriangle(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3) {
     const list = this.out();
     const before = list.length / 6;
-    for (const p of [a, b, c]) list.push(p.x, p.y, p.z, nn.x, nn.y, nn.z);
+    list.push(a.x, a.y, a.z, na.x, na.y, na.z);
+    list.push(b.x, b.y, b.z, nb.x, nb.y, nb.z);
+    list.push(c.x, c.y, c.z, nc.x, nc.y, nc.z);
     const lift = this.lift;
     let lifts = this.lifts.get(this.material);
     if (lift === null && !lifts) return;
@@ -60,9 +68,8 @@ export class MeshKit {
       }
     }
     for (const v of normals) v.normalize();
-    const list = this.out(), lift = this.lift;
-    let lifts = this.lifts.get(this.material);
-    if (!lifts && lift !== null) this.lifts.set(this.material, lifts = new Array<number>(list.length/6).fill(0));
+    // A sharp return can cancel the average or point it through the face.
+    const dir = (k: number) => normals[k].dot(n) > .05 ? normals[k] : n;
     for (let i=0; i<indices.length; i+=3) {
       const start = points[indices[i]];
       a.subVectors(points[indices[i+1]],start);
@@ -70,13 +77,8 @@ export class MeshKit {
       n.crossVectors(a,b);
       if (n.lengthSq() < 1e-16) continue;
       n.normalize();
-      for (let j=0; j<3; j++) {
-        const k = indices[i+j], p = points[k];
-        // A sharp return can cancel the average or point it through the face.
-        const dir = normals[k].dot(n) > .05 ? normals[k] : n;
-        list.push(p.x,p.y,p.z,dir.x,dir.y,dir.z);
-        if (lifts) lifts.push(typeof lift === 'function' ? lift(p.x,p.z) : lift ?? 0);
-      }
+      const ia = indices[i], ib = indices[i+1], ic = indices[i+2];
+      this.emitTriangle(start, points[ib], points[ic], dir(ia), dir(ib), dir(ic));
     }
   }
 

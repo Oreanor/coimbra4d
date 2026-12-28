@@ -6,11 +6,11 @@ import { gunzipSync } from 'node:zlib';
 import type { Street, Town } from '../lib/town/city.ts';
 import { readOutlines } from '../scripts/town/outlines.mjs';
 
-// What the coloured plan of 1932-34 shows in Santa Clara (docs/coimbra-timeline/data-in/plan-santa-clara-1934.json) is drawn in 1934. Two things once kept 31 of its houses out of the
+// What the coloured plan of 1932-34 shows in Santa Clara (sites/coimbra-timeline/data-in/plan-santa-clara-1934.json) is drawn in 1934. Two things once kept 31 of its houses out of the
 // town, though the data had them: they lay between the quarters, where nothing was set, or a street was drawn through their row.
 type P = readonly [number, number];
 const read = (path: string) => readFileSync(new URL(path, import.meta.url)), outlines = readOutlines();
-const shown = (JSON.parse(read('../docs/coimbra-timeline/data-in/plan-santa-clara-1934.json').toString()).houses as [number, number][]).filter(([, share]) => share >= 0.5).map(([n]) => outlines[n]);
+const shown = (JSON.parse(read('../sites/coimbra-timeline/data-in/plan-santa-clara-1934.json').toString()).houses as [number, number][]).filter(([, share]) => share >= 0.5).map(([n]) => outlines[n]);
 const inside = (r: readonly P[], [x, z]: P) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 
 test('no street of 1934 runs through a house of the plan', () => {

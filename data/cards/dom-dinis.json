@@ -43,6 +43,6 @@
   "sources": [
     {"id":"poder","author":"Nuno Rosmaninho","title":"O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra","year":2006,"page":"pp. 76-77, 144, 231, 262, 268, 270, 292, 302, 306, 325, 340, 346, 369, 402","url":"https://dl.uc.pt/handle/10316.2/2822","read":"pages","file":"library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"},
     {"id":"hill","author":"Universidade de Coimbra","title":"Universidade de Coimbra - Alta e Sofia: execução (book of works of the World Heritage nomination)","year":2012,"page":"PDF p. 371","url":"https://ucpages.uc.pt/site/assets/files/2252590/6_execucao.pdf","read":"pages","file":"library/found/pics-alta/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-execucao-book-of-execucao6.pdf"},
-    {"id":"pics","title":"Photograph of about 1955 and the pictures of the works, docs/coimbra-timeline/images/coimbra and alta","page":"the pictures named in this card","read":"whole","file":"images/coimbra/catalogue.json"}
+    {"id":"pics","title":"Photograph of about 1955 and the pictures of the works, sites/coimbra-timeline/images/coimbra and alta","page":"the pictures named in this card","read":"whole","file":"images/coimbra/catalogue.json"}
   ]
 }

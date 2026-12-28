@@ -4,7 +4,7 @@ import type { Ground, Monument } from '../city.ts';
 import { facade, front, v3, type Row, type Skin } from './modernParts.ts';
 
 // Terraced flats: a tall house whose floors run out all round into terraces with a wavy brick parapet, under one thin sloping sheet of a roof on slanting
-// posts. Made for the two blocks west of the Alma centre (docs/coimbra-timeline/refs/alma-twins/README.md), which are mirror images of each other.
+// posts. Made for the two blocks west of the Alma centre (sites/coimbra-timeline/refs/alma-twins/README.md), which are mirror images of each other.
 //   KNOWN: the edge of the terraces (the outline on today's map), the number of floors and what stands before the front (a picture of 2026).
 //   GUESS: the back, which no picture shows: it is given the front's terraces, without the recess with the stair.
 // The entry's `outline` is the edge of the terraces; without one it is a rounded box of `size`. size[2]: the roof's edge at its high end.

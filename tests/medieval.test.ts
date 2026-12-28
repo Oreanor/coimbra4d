@@ -9,9 +9,35 @@ import { MEDIEVAL } from '../lib/town/monuments/medieval.ts';
 import { VOLUMES, placed, type VolumeName } from '../lib/town/monuments/medievalVolumes.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { readCity } from '../scripts/town/bake.mjs';
+import { groundOf, drawnGround } from '../scripts/town/ground.mjs';
+import { cruzLevel } from '../lib/town/monuments/cruzLevels.ts';
+import { YEARS } from '../lib/town/years.ts';
 import { bounds, holes } from './solid.ts';
 
 type Size = [number, number, number];
+test('Santa Cruz: walk the cloisters and check the eight Manga channels against the published relief', async () => {
+  const matrix = frameOf([-277.1, -201.8], 261.25, 0);
+  const at = (x: number, z: number) => new Vector3(x, 0, z).applyMatrix4(matrix);
+  for (const { id, year } of YEARS) {
+    const level = (x: number, z: number) => { const p = at(x, z); return cruzLevel(p.x, p.z, year); };
+    assert.equal(level(-24, -54), year < 1160 ? null : year < 1517 ? 20.23 : 20.22);
+    assert.equal(level(-23.6, -101.3), year < 1533 ? null : 25.17);
+    if (year >= 1535) assert.equal(level(-30, -84), year < 1935 ? 24.075 : 24.1);
+    assert.equal(level(0, 18), null);
+    if (year < 1533) continue;
+    const ground = await groundOf('public/' + id + '/dem/14', 400);
+    for (const grid of [96, 128, 192]) {
+      const land = drawnGround(ground, grid);
+      for (const s of [-1, 1]) for (const t of [-1, 1]) for (const across of [true, false]) {
+        const end = year < 1957 ? (across ? 15.25 : 16.5) : (across ? 11.3 : 13.5);
+        for (let d = 3.1; d <= end - 0.35; d += 0.25) for (const w of [1.46, 2.75, 4.04]) {
+          const p = at(-23.6 + s * (across ? d : w), -101.3 + t * (across ? w : d));
+          assert.ok(land(p.x, p.z) < 24.2, `terrain in water, ${year} grid ${grid} at ${p.x},${p.z}`);
+        }
+      }
+    }
+  }
+});
 type Look = Monument['look'];
 /** Every state a volume is seen in: its name in the table of volumes (or a size of its own), its kind, look, and a year. */
 const STATES: [VolumeName | Size, string, Look, number][] = [
@@ -23,6 +49,7 @@ const STATES: [VolumeName | Size, string, Look, number][] = [
   ['santaCruzTower', 'santaCruzTower', { body: 'castle' }, 1777], ['santaCruzTowerWest', 'santaCruzTower', { body: 'west' }, 1660], ['santaCruzBellsFirst', 'santaCruzTower', { bells: '1530' }, 1660], ['santaCruzBells', 'santaCruzTower', { bells: '1758' }, 1934],
   ['mangaGarden', 'mangaGarden', {}, 1660], ['mangaRanges', 'mangaRanges', {}, 1660], ['mangaNorth', 'mangaRanges', { wing: 'north' }, 1660],
   ['santaClaraVelha', 'santaClaraVelha', {}, 1500], ['santaClaraVelhaCloister', 'santaClaraVelhaCloister', {}, 1500], ['santaClaraVelhaCloister', 'santaClaraVelhaCloister', {}, 1660], ['santaClaraVelhaSmall', 'santaClaraVelhaSmall', {}, 1500], ['santaClaraVelhaDig', 'santaClaraVelhaCloister', { state: 'ruin' }, 2026],
+  [[8.9, 14, 8], 'corpoDeDeus', undefined, 1500], [[13.2, 4.8, 1], 'corpoApron', undefined, 1500],
   [[9, 18, 8], 'parishChurch', { dress: 'romanesque', tower: 'none', apses: 1 }, 1000], [[15, 29, 13], 'parishChurch', { dress: 'romanesque', tower: 'left', apses: 3 }, 1185], [[14, 38, 11.5], 'parishChurch', { dress: 'romanesque', tower: 'left', apses: 1, aisles: true }, 1500],
   [[13.5, 23.5, 15], 'parishChurch', { dress: 'gothic', tower: 'none', apses: 1 }, 1660], [[24.1, 32.5, 16], 'parishChurch', { dress: 'baroque', tower: 'twin', apses: 1 }, 1777],
   [[60, 55, 13], 'monastery', { dress: 'gothic' }, 1500], [[44, 46, 12], 'monastery', { dress: 'baroque', church: 'right' }, 1777], [[40, 34, 10], 'monastery', { church: 'back' }, 1500], [[40, 34, 10], 'monastery', { church: 'front' }, 1500],
@@ -63,7 +90,7 @@ test('whole numbers, known materials, feet in the ground, no more triangles than
 
 test('a volume keeps to its outline and its height', () => {
   // what may stand out of it, metres: [left, right, back, front], where that is more than eaves, props and steps
-  const more: Record<string, number[]> = { /* its steps in the street */ portaEspeciosa: [2.8, 2.8, 2.9, 3.4], seVelha: [2.8, 2.8, 2.9, 6], seVelhaCloister: [5, 1, 1, 5.5], seVelhaTerrace: [2.8, 2.8, 2.9, 3.8], /* the sacristy on the right, the chapter house behind until 1731, the first church's chapels */ santaCruz: [3.2, 11.2, 9, 1.5], windmill: [4, 4, 4, 4], watermill: [2, 2, 5.5, 1], towerHouse: [1, 1, 1, 8.5], /* the eight pools round it */ mangaGarden: [6.9, 6.9, 7.4, 7.4] };
+  const more: Record<string, number[]> = { /* its steps in the street */ portaEspeciosa: [2.8, 2.8, 2.9, 3.4], seVelha: [2.8, 2.8, 2.9, 6], seVelhaCloister: [5, 1, 1, 5.5], seVelhaTerrace: [2.8, 2.8, 2.9, 3.8], /* the sacristy on the right, the chapter house behind until 1731, the first church's chapels */ santaCruz: [3.2, 11.2, 9, 1.5], windmill: [4, 4, 4, 4], watermill: [2, 2, 5.5, 1], towerHouse: [1, 1, 1, 8.5], /* the stair of the south range down to the valley floor */ santaCruzTower: [2.8, 2.8, 2.9, 3.5], /* the eight pools round it */ mangaGarden: [6.9, 6.9, 7.4, 7.4] };
   each(([volume, kind, look, year], detail, amiss) => {
     const it = entry(volume, kind, look), { all } = drawn(it, detail, year, flat); if (!all.length) return;
     const [w, d, h] = it.size, [l, r, b, f] = more[kind] ?? [2.8, 2.8, 2.9, 2.6], [x0, x1] = bounds(all, 0), [z0, z1] = bounds(all, 2), top = bounds(all, 1)[1];
@@ -149,4 +176,25 @@ test('Santa Cruz by its measured brief: heights, and what stands before its door
   // the little cross on the gate's crown is gone in 2026; the monastery's front lost its porch and columns before the photograph of 1869; its tall block had its eaves near the church's fourth string course
   assert.ok(Math.abs(top('santaCruzArch', undefined, 1873) - 9.56) < 0.1 && top('santaCruzArch', undefined, 2026) < 9.4);
   const shafts = (year: number) => drawn(entry('santaCruzRanges', 'santaCruzRanges', undefined), 0, year, flat).all.length; assert.ok(shafts(1873) < shafts(1777)); assert.ok(top('santaCruzRanges', undefined, 1873) > 19.5);
+});
+
+test('Santa Cruz: the cut corner faces the church and Manga, and the later wings rise above the garden', () => {
+  const court = entry('santaCruzCloister', 'santaCruzCloister', undefined);
+  // The rim centre in volume coordinates, from the church-level plan.
+  for (const year of [1660, 1777, 1873, 1934, 2026]) {
+    const { all } = drawn(court, 0, year, flat);
+    // placed() rounds the map position and bearing. Allow 5 cm in plan.
+    const rim = new Set<string>();
+    for (let i = 0; i < all.length; i += 3) {
+      const x = all[i] - 8.19, z = all[i + 2] + 28.475;
+      if (Math.abs(all[i + 1] - 0.78) < 0.001 && Math.abs(Math.hypot(x, z) - 0.67) < 0.05) rim.add(`${x},${z}`);
+    }
+    assert.equal(rim.size, 16, `missing south-east basin in ${year}`);
+    assert.ok(all.length / 9 <= 15000);
+  }
+  for (const [v, look] of [['mangaNorth', { wing: 'north' }], ['mangaRanges', undefined]] as const) {
+    const it = entry(v, 'mangaRanges', look);
+    const height = (y: number) => bounds(drawn(it, 0, y, flat).all, 1)[1];
+    assert.ok(height(1873) > height(1777) + 2);
+  }
 });

@@ -1,4 +1,4 @@
-// The heavy point cloud is needed only for offline work in docs/coimbra-timeline/data-in.
+// The heavy point cloud is needed only for offline work in sites/coimbra-timeline/data-in.
 // All elevations are metres above sea level, in the same datum as the DGT terrain.
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';

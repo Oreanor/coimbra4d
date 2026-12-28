@@ -1,5 +1,5 @@
 // The land about Aeminium as it was near AD 100, out of today's heights and what the books say of the old ones
-// (docs/coimbra-timeline/plan.md, stage 2). Everything is in metres east and SOUTH of the forum, heights over the sea.
+// (sites/coimbra-timeline/plan.md, stage 2). Everything is in metres east and SOUTH of the forum, heights over the sea.
 //
 // Three things have changed the shape of the land since:
 // - The Mondego has laid down some fifteen metres of sand and mud. Its water at Coimbra stood 2–3 m over the sea at the
@@ -122,7 +122,7 @@ export function oldLand(forum, year = 100) {
   const tenths = (packed, wide, count) => { const bytes = gunzipSync(Buffer.from(packed, 'base64')), out = new Int32Array(count); for (let k = 0; k < count; k++) out[k] = (k ? out[k % wide ? k - 1 : k - wide] : 0) + ((bytes[k] | bytes[count + k] << 8) << 16 >> 16); return out; };
   const cells = laser.wide * laser.high, spots = Float32Array.from(tenths(laser.heights, laser.wide, cells), (h) => h / 10);
   // Out in the wing (lib/reach.ts) the roads, cuttings, platforms and quarters are all of the time after 1945: what the ground lay higher or lower before them, reckoned from
-  // what is still open round each (`laser.before`, docs/coimbra-timeline/fit/before.py): A GUESS.
+  // what is still open round each (`laser.before`, sites/coimbra-timeline/fit/before.py): A GUESS.
   const { before } = laser;
   if (before && year < before.until) { const i = (before.x - laser.x) / laser.cell, j = (before.z - laser.z) / laser.cell; tenths(before.more, before.wide, before.wide * before.high).forEach((h, k) => { spots[(j + Math.floor(k / before.wide)) * laser.wide + i + k % before.wide] += h / 10; }); }
   /** m from a place to an outline, 0 inside it */

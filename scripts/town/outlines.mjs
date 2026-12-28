@@ -2,13 +2,13 @@
 // their outlines in metres from the forum, how many floors where the map says, and the year each was built;
 // and what of the town was built over about 1880, off a plan of that time that has every block of houses in black.
 // THE FILE IN data/ HAS BEEN CORRECTED SINCE (25.12.2026): years and floors by census, plans and air photos, houses gone and new, and `ages` beside them:
-// docs/coimbra-timeline/data-in/AGES.md, apply_outlines_changes.py. What this program makes anew has only the guess of `builtIn` and goes through those again,
+// sites/coimbra-timeline/data-in/AGES.md, apply_outlines_changes.py. What this program makes anew has only the guess of `builtIn` and goes through those again,
 // so it does not write over a file that has `ages` (--anew: do it all the same).
 // FROM No. 8491 ON (26.12.2026) come the houses of the wing to the east and south (lib/reach.ts), off OpenStreetMap itself and not the tiles, which cut a house at their edge:
-// docs/coimbra-timeline/data-in/wing-fetch-osm.py, wing-outlines.mjs, wing-ages.py, wing-apply.mjs; how: wing-AGES.md. This program still makes the round town only.
+// sites/coimbra-timeline/data-in/wing-fetch-osm.py, wing-outlines.mjs, wing-ages.py, wing-apply.mjs; how: wing-AGES.md. This program still makes the round town only.
 //   node --experimental-strip-types scripts/town/outlines.mjs <folder with v-14-x-y.pbf> <picture of the plan>   ->   data/outlines.json.gz
 // { note, zones: [name, …], houses: [[built, floors, zone, x0, z0, x1, z1, …], …], ages: [[from, to, grade, since, made], …], parts: { no: no of its house }, use: { no: what it is },
-// stood: { no: [year, why] }: on this plot a house stood in that year, though the likeliest year of today's walls is later (docs/coimbra-timeline/data-in/join-1934.mjs),
+// stood: { no: [year, why] }: on this plot a house stood in that year, though the likeliest year of today's walls is later (sites/coimbra-timeline/data-in/join-1934.mjs),
 // blocks: { x0, z0, w, h, bits } }: places in decimetres; floors below 0
 // are a guess after the neighbours; every ring runs from the left to the right of a face as one stands before it (as the engine's facade does);
 // blocks: a bit for every square metre, row by row from the north, set where a house stood.

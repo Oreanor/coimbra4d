@@ -3,7 +3,7 @@ import type { P2 } from './medievalParts.ts';
 import type { Detail } from '../build.ts';
 
 // What the old cathedral's builders share: mouldings that break forward with the wall, stepped arches with their rolls and balls, shafts, merlons
-// with caps. All sizes come from docs/coimbra-timeline/dossiers/se-velha-brief.md. Frame: the west door's sill is 0, x < 0 the north, z out of the front.
+// with caps. All sizes come from sites/coimbra-timeline/dossiers/se-velha-brief.md. Frame: the west door's sill is 0, x < 0 the north, z out of the front.
 
 /** What the church is built of in a year: its wall, the upper third (grey with age), the foot, mended places, carved stone (dossier, 11). */
 export const stones = (year: number) => year < 1400 ? { wall: 'stoneSeFresh', high: 'stoneSeFresh', foot: 'stoneSeFresh', mend: 'stoneSeFresh', trim: 'stoneSeFresh' }

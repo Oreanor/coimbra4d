@@ -1,7 +1,11 @@
+import { collegeLevels } from './collegeLevels.ts';
+import { trindadeBack, trindadeCourtEdge } from './altaCourts.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { upright } from '../glazing.ts';
+import { jesusCollege, receptionCourt, eastRange, sacristyRange } from './jesusCollege.ts';
+import { militares, militaresSide } from './militares.ts';
 import { belfry, crossOn, facade, fan, finial, footOf, front, ledge, paved, pilaster, placeOf, portal, rail, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type Ground, type MeshKit, type Part, type Place, type Row, type Skin } from './modernParts.ts';
 
 // The new cathedral, the colleges and the convents from the 16th to the 18th century.
@@ -201,6 +205,12 @@ function crest(kit: MeshKit, [x0, , x1, z1]: Box, eaves: number, detail: Detail)
  * urns on a single long range; look.church: 'left' | 'right' | 'middle' while it has no entry of its own: drawn inside the college's outline.
  */
 export const college: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'jesus-college') return jesusCollege(kit, it, ground, detail, year);
+  if (it.id === 'se-nova-sacristy') return sacristyRange(kit, it, ground, detail, year);
+  if (it.id === 'se-nova-cloister') return receptionCourt(kit, it, ground, detail, year);
+  if (it.id === 'natural-history' || it.id === 'jesuits-east-old') return eastRange(kit, it, ground, detail, year);
+  if (it.id === 'militares') return militares(kit, it, ground, detail, year);
+  if (it.id === 'militares-side') return militaresSide(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, T = detail === 2, dress = String(look.dress ?? 'renaissance'), skin: Skin = look.stone ? { ...STONE, wall: 'stone' } : WHITE;
   if (look.church) {
     const mid = look.church === 'middle', cw = Math.max(10, Math.min(18, w * 0.25)), x = mid ? 0 : (w - cw) / 2 * (look.church === 'left' ? -1 : 1), { church: _, dome, ...rest } = look;
@@ -214,11 +224,12 @@ export const college: Builder = (kit, it, ground, detail, year) => {
   const rows = Array.from({ length: n }, (_, i): Row => { const y = i * s + (i ? s * 0.26 : Math.min(1.5, s * 0.34)), t = i * s + s * (i ? 0.76 : 0.68); return look.arches && i === 0 ? { y: 0.5, t: s * 0.56, w: 0.95, rise: 0.95, bars: [2, 3] } : { y, t, w: i ? 0.62 : 0.55, bars: [2, 3], head: i === 1 && dress !== 'plain' ? 'ledge' : undefined }; });
   const bands = n > 1 ? [[s - 0.1, 0.3, 0.12]] as const : [], step = Math.max(3.8, Math.min(5.2, w / 14));
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
-    const box: Box = [-w / 2 + i * cx, -d + (nz - 1 - j) * cz, -w / 2 + (i + 1) * cx, -d + (nz - j) * cz], main = i === Math.floor(nx / 2) && j === 0;
+    const shared = it.id === 'trindade' && i === 1;
+    const box: Box = [-w / 2 + i * cx, shared ? trindadeBack : -d + (nz - 1 - j) * cz, -w / 2 + (i + 1) * cx, -d + (nz - j) * cz], main = i === Math.floor(nx / 2) && j === 0;
     const hide = (i > 0 ? 'l' : '') + (i < nx - 1 ? 'r' : '') + (j > 0 ? 'f' : '') + (j < nz - 1 ? 'b' : ''), leave = (face: string, u: number, y: number) => main && face === 'f' && look.door !== false && y < s && Math.abs(u - (nx % 2 ? 0 : -cx / 2)) < 2.6;
     if (Math.min(cx, cz) < 17) { wing(kit, { box, eaves, rise, skin, rows, hide, step, bands, quoins: 0.8, leave }, ground, detail); if (look.crest) crest(kit, box, eaves, detail); continue; }
     const gallery = { step: 3.9, w: 1.35, spring: Math.min(3, s * 0.52), rise: 1.35, top: s, deep: Math.min(3.8, deep * 0.55) }, open = look.cloister === 'plain' || n < 2;
-    ring(kit, { box, court: [box[0] + deep, box[1] + deep, box[2] - deep, box[3] - deep], eaves, rise, skin, step, rows, inner: T ? [] : rows, hide, well: !open, arcades: open || (T && nx * nz > 2) ? [] : [gallery], bands, quoins: 0.8, far: T && nx * nz > 1 ? 2 : 3, leave }, ground, detail);
+    ring(kit, { box, courtFloor: collegeLevels.some(c=>c.id===it.id) ? 0 : undefined, court: [box[0] + deep, shared ? trindadeCourtEdge : box[1] + deep, box[2] - deep, box[3] - deep], eaves, rise, skin, step, rows, inner: T ? [] : rows, hide, well: !open, arcades: open || (T && nx * nz > 2) ? [] : [gallery], bands, quoins: 0.8, far: T && nx * nz > 1 ? 2 : 3, leave }, ground, detail);
   }
   if (look.door === false) return;
   const f = facade(kit, 0, 0, 0, 1), y0 = 0.3;

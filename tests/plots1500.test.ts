@@ -7,8 +7,9 @@ import type { House, Town } from '../lib/town/city.ts';
 import { buildHouse } from '../lib/town/houses.ts';
 import { MeshKit } from '../lib/town/build.ts';
 import { groundOf } from '../scripts/town/ground.mjs';
+import { priorCalcadaPlots, priorCalcadaTown } from '../scripts/town/calcada.mjs';
 import { overlapsPlot } from '../scripts/town/earlyPlots.mjs';
-import { footOf } from '../scripts/town/widths.mjs';
+import { footOf, monumentFeet } from '../scripts/town/widths.mjs';
 import { originalHouse, wallChanges } from '../scripts/town/medievalWalls.mjs';
 import { manual } from '../scripts/town/manual1500.mjs';
 import { revisit, pavingChecks } from '../scripts/town/revisit1500.mjs';
@@ -22,7 +23,7 @@ const read = (s: string) => readFileSync(file(s), 'utf8');
 const data = (id: string) => file('public/' + id + '/town.json.gz');
 const town = (id: string): Town => JSON.parse(gunzipSync(readFileSync(data(id))).toString());
 const built = ['kingdom', 'y1500'].every(id => existsSync(data(id)));
-const table = (id: string) => read('docs/catalog/facts/coimbra-1185-1500-' + id + '.tsv')
+const table = (id: string) => read('sites/catalog/facts/coimbra-1185-1500-' + id + '.tsv')
   .trimEnd().split(/\r?\n/).slice(1).map(s => s.split('\t'));
 
 test('a contact on the edge of a concave lot is different from an overlap', () => {
@@ -41,7 +42,7 @@ test('reviewing the original 315 retains every link, frontage, doorway and resid
   const a=mapOf(before), b=mapOf(now);
   const approaches=await Promise.all([before,now].map(async (t,i)=>approach(t,await groundOf(
     fileURLToPath(file('public/'+(i?'y1500':'kingdom')+'/dem/14')),1100))));
-  const doc=read('docs/catalog/early-coimbra/medieval-plans.js');
+  const doc=read('sites/catalog/early-coimbra/medieval-plans.js');
   const map=JSON.parse(doc.slice(doc.indexOf('{'),doc.lastIndexOf('}')+1));
   const ids=new Set(first.map(r=>+r[2]));
   assert.equal(ids.size,315);
@@ -75,6 +76,9 @@ test('reviewing the original 315 retains every link, frontage, doorway and resid
 test('adjusting shared walls does not grow the plots or push them into a third house', {skip:!built}, async () => {
   for (const id of ['kingdom','y1500']) {
     const scene=town(id);
+    // Compare the shared-wall intervention in isolation. Calçada rear cuts
+    // are a later operation and have their own live geometry tests.
+    scene.houses=priorCalcadaPlots(scene.houses,scene.year);
     const ground=await groundOf(fileURLToPath(file('public/'+id+'/dem/14')));
     const originals=scene.houses.map(h=>originalHouse(h,scene.year));
     const old=originals.map(footprint), updated=scene.houses.map(footprint);
@@ -115,7 +119,7 @@ test('manual cases keep their original keys, sources, measurements and unresolve
   assert.equal(prior.length,56);
   assert.equal(reviews.length,56);
   const a=town('kingdom'),b=town('y1500');
-  const dossier=read('docs/catalog/facts/coimbra-1185-1500-56.md');
+  const dossier=read('sites/catalog/facts/coimbra-1185-1500-56.md');
   const approaches=await Promise.all([a,b].map(async (scene,k)=>approach(scene,await groundOf(
     fileURLToPath(file('public/'+(k?'y1500':'kingdom')+'/dem/14')),1100))));
   const groups=[a,b].map(t=>t.houses.map(footprint));
@@ -160,7 +164,7 @@ test('36 source reviews retain the old numbers and independently trace the whole
   assert.deepEqual(review.map(r=>r.slice(0,2)),prior.map(r=>r.slice(0,2)));
   // Four at first, seven in each of the next two surveys, then three and two.
   assert.deepEqual(review.filter(r=>!r[5]).map(r=>+r[0]),[5,7,10,14,22,27,28,33,34,35,36,37,39,40,41,43,45,48,50,51,52,54,55]);
-  const dossier=read('docs/catalog/facts/coimbra-1185-1500-36.md');
+  const dossier=read('sites/catalog/facts/coimbra-1185-1500-36.md');
   const late=town('y1500'), early=town('kingdom');
   const changes=new Set<number>();
   for (const [phase,scene] of [early,late].entries()) {
@@ -209,7 +213,7 @@ test('36 source reviews retain the old numbers and independently trace the whole
 });
 
 test('the 32 map comparisons retain their initial measurements and evidence in both years', {skip:!built}, async () => {
-  const prior=table('32-before'), rows=table('32'), doc=read('docs/catalog/facts/coimbra-1185-1500-32.md');
+  const prior=table('32-before'), rows=table('32'), doc=read('sites/catalog/facts/coimbra-1185-1500-32.md');
   assert.equal(prior.length,32);
   assert.ok(prior.every(r=>r[4]==='нужна проверка'));
   assert.deepEqual(rows.map(r=>r.slice(0,2)),prior.map(r=>r.slice(0,2)));
@@ -217,7 +221,8 @@ test('the 32 map comparisons retain their initial measurements and evidence in b
   assert.deepEqual(rows.filter(r=>r[4]==='согласуется с рельефом').map(r=>+r[0]),[1]);
   const trio=(values:(number|null)[])=>values.map(v=>v==null?'—':v.toFixed(2).replace('.',',')).join(' / ');
   for (const [phase,folder] of ['kingdom','y1500'].entries()) {
-    const city=town(folder),ground=await groundOf(fileURLToPath(file('public/'+folder+'/dem/14')),1100);
+    // The archived rays refer to the former edge of the Calçada.
+    const city: Town=priorCalcadaTown(town(folder)),ground=await groundOf(fileURLToPath(file('public/'+folder+'/dem/14')),1100);
     const check=approach(city,ground);
     for(const [j,row] of rows.entries()) {
       const n=+row[0], k=+row[1], h=city.houses.find(o=>o.seed===k)!;
@@ -252,7 +257,7 @@ test('no. 17: copying the first span of the later Rua da Louça would cut throug
 
 test('archive comparisons preserve the 24 prior cases and both sets of measured distances', {skip:!built}, () => {
   const prior=table('24-before'), current=table('24'), survey=table('32');
-  const doc=read('docs/catalog/facts/coimbra-1185-1500-24.md');
+  const doc=read('sites/catalog/facts/coimbra-1185-1500-24.md');
   assert.equal(prior.length,24);
   assert.deepEqual(current.map(r=>r.slice(0,2)),prior.map(r=>r.slice(0,2)));
   assert.deepEqual(current.filter(r=>!r[5]).map(r=>+r[0]),[10,14,27,28,34,35,36,37,39,40,41,48]);
@@ -275,7 +280,7 @@ test('archive comparisons preserve the 24 prior cases and both sets of measured 
 
 test('the 17 manuscript reviews retain their original distances across later corrections', {skip:!built}, () => {
   const prior=table('17-before'), current=table('17'), archived=table('24');
-  const doc=read('docs/catalog/facts/coimbra-1185-1500-17.md');
+  const doc=read('sites/catalog/facts/coimbra-1185-1500-17.md');
   assert.equal(prior.length,17);
   assert.deepEqual(current.map(r=>+r[0]),[2,8,9,10,12,14,16,17,23,30,38,40,41,46,47,48,49]);
   assert.deepEqual(current.filter(r=>!r[5]).map(r=>+r[0]),[10,14,40,41,48]);
@@ -301,7 +306,7 @@ test('the 17 manuscript reviews retain their original distances across later cor
 
 test('1857 review keeps the 14 prior records, two new matches and the adjacent detour', {skip:!built}, () => {
   const prior=table('14-before'), current=table('14'), earlier=table('17');
-  const doc=read('docs/catalog/facts/coimbra-1185-1500-14.md');
+  const doc=read('sites/catalog/facts/coimbra-1185-1500-14.md');
   assert.equal(prior.length,14);
   assert.deepEqual(current.map(r=>+r[0]),[2,8,9,10,12,14,16,17,23,30,38,46,47,49]);
   assert.deepEqual(current.filter(r=>!r[5]).map(r=>+r[0]),[10,14]);
@@ -337,7 +342,7 @@ test('both reconstructions keep the surveyed street polygons clear of houses and
     assert.equal(deeds.length,city.year===1185?2:1);
     const changes=new Set([...survey,...archive,...deeds]);
     assert.equal(changes.size,10);
-    const blocks=[...city.houses.map(footprint),...city.monuments.map(m=>footprint({outline:footOf({...m,w:m.size[0],d:m.size[1]})}))];
+    const blocks=[...city.houses.map(footprint),...city.monuments.flatMap(m=>monumentFeet(m).map(outline=>footprint({outline,seed:m.id})))];
     for(const s of changes) {
       const poly=streetBand(s,true)!;
       const street=footprint({outline:poly});
@@ -390,6 +395,8 @@ test('manual corners only trim existing land and the four transferred entrances 
 
 test('each of the initial 627 keys has an outcome, and both halves are accounted for', { skip: !built }, () => {
   const a = town('kingdom'), b = town('y1500');
+  // The archived comparison sheet predates the 1532 Tombo interpretation.
+  b.houses = priorCalcadaPlots(b.houses,b.year);
   const first = new Map(a.houses.map(h => [h.seed, h]));
   const last = new Map(b.houses.map(h => [h.seed, h]));
   const source: House[] = JSON.parse(read('data/kingdom-reference.json')).houses;
@@ -400,7 +407,7 @@ test('each of the initial 627 keys has an outcome, and both halves are accounted
   assert.deepEqual(new Set(review.map(r => +r[1])), new Set(first.keys()));
   assert.equal(audit.length, baseline.length);
   assert.deepEqual(new Set(audit.map(r => +r[1])), new Set(baseline.map(h => h.seed)));
-  const doc = read('docs/catalog/early-coimbra/medieval-plans.js');
+  const doc = read('sites/catalog/early-coimbra/medieval-plans.js');
   const sheet = JSON.parse(doc.slice(doc.indexOf('{'), doc.lastIndexOf('}') + 1));
   assert.deepEqual(sheet.plans.map((t: Town) => t.houses.length), [a.houses.length, b.houses.length]);
   const missing = audit.filter(row => !row[5]);
@@ -474,4 +481,19 @@ test('additional 1500 houses fit the earlier lot and the new street and render a
   }
   assert.ok(parts.size > 0);
   for (const q of parts.values()) assert.deepEqual(q, q[0] === 0 ? [0] : [1, 2]);
+});
+
+test('the Calçada paving runs between the Portagem piers and the attached houses remain', {skip:!built}, () => {
+  for (const id of ['y1500', 'y1570', 'y1660', 'y1777']) {
+    const city = town(id), gate = city.monuments.find(m => m.kind === 'archHouse')!;
+    const street = city.streets.find(s => s.id === 'rua-ferreira-borges-1392')!;
+    const band = footprint({outline:streetBand(street,true)!});
+    const jambs = monumentFeet(gate);
+    assert.equal(jambs.length, 2);
+    for (const outline of jambs) assert.ok(sharedArea(band, footprint({outline})) < 1e-7, id);
+    if (city.year === 1500) {
+      const row = city.houses.filter(h => h.at[0] > -310 && h.at[0] < -297 && h.at[1] > 172 && h.at[1] < 190);
+      assert.equal(row.length, 6);
+    }
+  }
 });

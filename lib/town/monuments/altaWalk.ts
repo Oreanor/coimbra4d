@@ -1,0 +1,186 @@
+import { COURT_COLUMNS, PORTICO_LEVEL } from './forumPlan.ts';
+import type { Monument } from '../city.ts';
+import { altaCourts, aroundCourts, reception, trindadeCourtEdge } from './altaCourts.ts';
+
+type Box = readonly [number, number, number, number];
+type Opening = { box: Box; ceiling: number; level: number; inside?: number };
+type Plan = {
+  courts: Opening[];
+  galleries: Opening[];
+  entrances: Opening[];
+  piers: Box[];
+};
+const grow = ([l, t, r, b]: Box, d: number): Box => [l - d, t - d, r + d, b + d];
+const basic = new Set(['sao-paulo', 'sao-boaventura', 'sao-paulo-eremita', 'trindade', 'pedreira', 'santa-rita', 'jesuits-refectory']);
+const bishops = new Set(['bishops-palace-1592', 'bishops-palace', 'bishops-palace-1945']);
+
+/** At pedestrian height. Local axes and levels are the same as in the builders.
+ * A gallery has a ceiling. It is not a hole all the way up to the sky.
+ * Inner door reveals at modelled portals are inferred, not measurements. */
+export function altaWalk(m: Monument, year: number): Plan | undefined {
+  const { id, size: [w, depth] } = m;
+  const courts: Opening[] = [], galleries: Opening[] = [], entrances: Opening[] = [], piers: Box[] = [];
+  const court = (box: Box, level: number) => courts.push({ box, level, ceiling: Infinity });
+  const door = (box: Box, ceiling: number, level: number, inside?: number) => entrances.push({ box, ceiling, level, inside });
+  function walk(box: Box, width: number, level: number, ceiling: number, step: number, offset: number, radius: number) {
+    for (const strip of aroundCourts(grow(box, width), [{ box, level }])) galleries.push({ box: strip, level, ceiling });
+    const [l,t,r,b] = box;
+    // The lines of supports run on the inside edge of the covered walk.
+    for (const side of [0,1]) {
+      const along = side ? b - t : r - l;
+      const n = step ? Math.max(1, Math.round(along / step)) : 6;
+      for (const sign of [-1,1]) for (let k = 0; k <= n; k++) {
+        const x = side ? sign < 0 ? l - offset : r + offset : l + along * k / n;
+        const z = side ? t + along * k / n : sign < 0 ? t - offset : b + offset;
+        piers.push([x-radius,z-radius,x+radius,z+radius]);
+      }
+    }
+  }
+  function sill([l,t,r,b]: Box, thick: number) {
+    piers.push([l,t-thick,r,t],[l,b,r,b+thick],[l-thick,t,l,b],[r,t,r+thick,b]);
+  }
+  if (id === 'via-latina') {
+    // modernUniversity draws in palace coordinates, origin (3,-94).
+    // Only the upper walk has a soffit. The outer stairs are uncovered.
+    galleries.push({box:[-29,-6.5,29,-3.2],level:3.6,ceiling:7.15});
+    const cx=-2;
+    court([cx-3,-2.3,cx+3,-.2],1.7);
+    piers.push([cx-6.1,-3.2,cx+6.1,-2.3]);
+    const span=(sign:number,a:number,b:number,t:number,z:number):Box =>
+      [cx+(sign<0?-b:a),t,cx+(sign<0?-a:b),z];
+    for (const sign of [-1,1]) {
+      for(let j=0;j<11;j++)court(span(sign,3+j*3.6/11,3+(j+1)*3.6/11,-2.3,-.2),1.7+1.9*(j+1)/11);
+      court(span(sign,6.6,8.6,-2.3,-.2),3.6);
+      court(span(sign,6.1,8.6,-3.2,-2.3),3.6);
+      piers.push(span(sign,3,8.6,-.38,-.1),span(sign,8.45,8.6,-3.15,-.2),
+        span(sign,5.5,6.1,-6.5,-5.95),span(sign,5.5,6.1,-3.65,-2.3));
+    }
+    for (const x of [-26.6,26.4]) {
+      for(let i=0;i<20;i++)court([x-1.4,-3.2,x+1.4,-2.9+i*.3375],3.6-i*.18);
+      for (const sign of [-1,1]) piers.push([x+sign*1.5-.11,-3.2,x+sign*1.5+.11,3.6]);
+    }
+    for (const [a,b] of [[-29,-28],[-25.2,-10.6],[6.6,25],[27.8,29]])piers.push([a,-3.5,b,-3.16]);
+  } else if (id === 'forum-yard') {
+    // The cardo gate, open yard, three shallow rises to each shop portico
+    // and the four existing steps up to the forum are separate surfaces.
+    court([-20.8,-26.9,20.8,0],0);
+    galleries.push({box:[-1.5,-27.5,1.5,-26.9],level:0,ceiling:3.1});
+    for (const sign of [-1,1]) {
+      const strip = (a:number,b:number): Box => [sign<0?-b:a,-26.9,sign<0?-a:b,-3.3];
+      court(strip(20.8,21.1),.8/3);
+      court(strip(21.1,21.4),1.6/3);
+      galleries.push({box:strip(21.4,24.6),level:.8,ceiling:3.25});
+      for(let j=0;j<9;j++) {
+        const x=sign*21.75,z=-3.65-j*2.82;
+        piers.push([x-.24,z-.24,x+.24,z+.24]);
+      }
+    }
+    for (let i=0;i<4;i++) court([-1.7,-1.3-.35*i,1.7,i ? -.95-.35*i : 0], .8-.2*i);
+  } else if (id === 'forum' || id === 'forum-late') {
+    const late = id === 'forum-late';
+    const center: Box = [-10.3,-24.1,14.36,-10.4];
+    court(center,late?0:-.2);
+    for(const box of aroundCourts([-14.35,-29.1,18.87,-4.85],[{box:center,level:0}])) court(box,0);
+    const cover = (box: Box, level=0) => {
+      if(late) court(box,level);
+      else galleries.push({box,level,ceiling:5.7});
+    };
+    cover([-23.5,-33.65,23.2,-29.1]);
+    cover([18.87,-29.1,23.2,-4.85]);
+    cover([-23.5,-4.85,23.2,-.94],PORTICO_LEVEL);
+    if(late) for(let i=0;i<6;i++) court([-1.48,-35.7-.41*i,1.48,i ? -35.7-.41*(i-1) : -34.5],-.2*i);
+    cover(late ? [-3.11,-34.5,3.11,-33.65] : [-1.02,-34.5,1.02,-33.65]);
+    for(const {x,z,height} of COURT_COLUMNS) if(!late || height)
+      piers.push([x-.43,z-.43,x+.43,z+.43]);
+    if(late) for(let i=0;i<4;i++) court([-1.5,-4.85+i*.3,1.5,-4.85+(i+1)*.3],PORTICO_LEVEL*i/4);
+    if(!late) {
+      for(const z of [-10.4,-15,-19.6,-24.1]) piers.push([18.44,z-.43,19.3,z+.43]);
+      for(const [x,X,n] of [[-23.4,-15,5],[-1.5,1.5,4],[15.1,18,5],[19.6,22.7,5]]) {
+        for(let i=0;i<n;i++) court([x,-4.85+i*.3,X,-4.85+(i+1)*.3],PORTICO_LEVEL*i/n);
+      }
+    }
+  } else if (id === 'artes' || id === 'artes-1911') {
+    const box = altaCourts(id)![0].box;
+    const early = id === 'artes';
+    court(box, .04);
+    walk(box, 4.1, early ? .14 : .08, early ? 4.55 : 5, 2.95, .24, early ? .35 : .47);
+    door([-1.22,-12.78,1.22,.43], 3.26, .35, early ? .14 : .08);
+  } else if (id === 'se-nova-cloister') {
+    court(reception, .045);
+    const gallery = year >= 1777 && year < 2026;
+    if (gallery) walk(reception, 2.8, .125, 5.28, 0, .24, .52);
+    door([-1.18, gallery ? -11.2 : -14, 1.18, .38], 3.5, .42, gallery ? .125 : .045);
+  } else if (id === 'sao-jeronimo' || id === 'sao-jeronimo-1720') {
+    const box = altaCourts(id)![0].box;
+    court(box, .04);
+    walk(box, 2.9, .04, 4.35, 3.3, .22, .53);
+    // The front door opens into the stair hall, beside the south walk.
+    door([-.95,-3.45,.95,.32], 2.84, .2);
+  } else if (id === 'sao-joao-cloister') {
+    const box = altaCourts(id)![0].box;
+    court(box, .03);
+    walk(box, 2.52, .1, 3.3, 1.18, .18, .19);
+    sill(box, .36);
+  } else if (m.kind === 'seVelhaCloister') {
+    const box: Box = [-9.35,-25.45,10.75,-5.35];
+    court(box, .04);
+    walk(box, 5.35, .12, 5.3, 4.02, .38, .4);
+    sill(grow(box,.8),.25);
+    // On the west the inner walk reaches the plane of the exterior
+    // wall. It is not a street entrance in the cathedral builder.
+    piers.push([-16.7,-.4,16.7,0]);
+    if (year >= 1900) piers.push([-1.2,-17.3,2.6,-13.5]);
+  } else if (basic.has(id)) {
+    // Same division of the facade as the college builder in modernChurches.
+    const count = id === 'trindade' ? 2 : 1, span = w / count;
+    const d = Number(m.look?.deep ?? Math.max(4.5, Math.min(17, Math.min(span, depth) * .24)));
+    const gallery = m.look?.cloister !== 'plain';
+    const width = gallery ? Math.min(3.8, d * .55) : 0;
+    for (let j = 0; j < count; j++) {
+      const x = -w / 2 + span * j;
+      const box: Box = [x+d, j === 1 ? trindadeCourtEdge : -depth+d, x+span-d, -d];
+      court(box, .04);
+      if (gallery) {
+        walk(box, width, .04, 4.1, 3.9, .23, .6);
+        const mid = x + span / 2;
+        const z=(box[1]+box[3])/2;
+        piers.push([mid-1.6,z-1.6,mid+1.6,z+1.6]);
+      }
+    }
+    if (count === 1) door([-1.16,-d+width-.17,1.16,.33], 3.1, .3, .04);
+    else {
+      // Trindade. Modelled central portal, inferred turn into each walk.
+      door([-1.16,-4.75,1.16,.33], 3.1, .3, .04);
+      door([-d+width-.15,-6.85,d-width+.15,-4.75],3.1,.04);
+    }
+  } else if (id === 'bishops-palace-old') {
+    // The thin north lip of the bounding rectangle spans the entrance
+    // yard in the other frame. The actual wall stops at the return.
+    court([-12,-36.1,25.1,-.3],.05);
+    court([10.75,-36.22,25.1,-36.1],.05);
+  } else if (id==='bishops-yard') {
+    // forumHill.bishopsYard, facing east. u=-(z+26.65), v=x-43.9.
+    court([-5.1,-20.8,4.45,-6.5],.05);
+    court([-5.1,-6.5,.45,-.5],.05);
+    for(let i=0;i<10;i++)court([.45,-6.5+ .47*i,4.45,-6.5+.47*(i+1)],.05-.16*i);
+    court([.45,-1.8,4.45,.1],-1.568);
+    piers.push([-5.1,-.45,.55,.3],[.43,-6.5,.47,-.5],[4.7,-20.8,5.4,-1.6]);
+  } else if (id==='bishops-gate' && m.look?.back==='door') {
+    galleries.push({box:[-1.02,-depth,1.02,0],level:.02,ceiling:2.6});
+  } else if (bishops.has(id)) {
+    // Two offset gates at x = 30.45 and 28.2 in the forum frame.
+    court([-8.6,-39.65,15.4,-10.5], .04);
+    // Fourth side is the separate loggia, not another occupied range.
+    court([-8.6,-43.9,15.4,-39.6], -Infinity);
+    // The portal is set back 4.2 m from the max extent of the flanking range.
+    court([-14.9,-4.2,-1.4,0], -Infinity);
+    door([-9.47,-6.32,-6.83,-4.01], 3.39, .04);
+    door([-7.22,-10.68,-4.58,-9.6], 3.39, .04);
+    door([-9.47,-9.6,-4.58,-6.32], 3.39, .04);
+    if (id !== 'bishops-palace-1592') piers.push([7.7,-12.3,15.4,-10.5]);
+  } else if (id === 'bishops-loggia') {
+    galleries.push({box:[-12,-4.4,12,-.4],level:.05,ceiling:4.3});
+    piers.push([-12.3,-4.4,.28,-3.98],[2.79,-4.4,12.3,-3.98],[-12.3,-.4,12.3,0]);
+  } else return;
+  return { courts, galleries, entrances, piers };
+}

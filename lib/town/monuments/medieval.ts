@@ -1,5 +1,6 @@
 import type { Builder } from '../build.ts';
 import { bellTower, santaCruzTower } from './cruzTower.ts';
+import { corpoApron, corpoDeDeus } from './corpoDeDeus.ts';
 import { monastery, parishChurch } from './medievalChurches.ts';
 import { santaClaraVelha, santaClaraVelhaCloister, santaClaraVelhaSmall } from './medievalClara.ts';
 import { mangaGarden, mangaRanges, santaCruz, santaCruzArch, santaCruzCloister, santaCruzRanges, santaCruzRelics } from './medievalCruz.ts';
@@ -14,5 +15,5 @@ export const MEDIEVAL: Record<string, Builder> = {
   seVelha, seVelhaCloister, portaEspeciosa, seVelhaSacristy, seVelhaSpire, seVelhaTerrace, seVelhaTower, seVelhaWaxHouse,
   santaCruz, santaCruzCloister, santaCruzTower, santaCruzRanges, santaCruzRelics, santaCruzArch, mangaGarden, mangaRanges,
   santaClaraVelha, santaClaraVelhaCloister, santaClaraVelhaSmall,
-  parishChurch, monastery, bellTower, mosque, synagogue, towerHouse, subRipasLower, subRipasUpper, baths, windmill, watermill,
+  corpoApron, corpoDeDeus, parishChurch, monastery, bellTower, mosque, synagogue, towerHouse, subRipasLower, subRipasUpper, baths, windmill, watermill,
 };

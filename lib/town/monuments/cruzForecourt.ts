@@ -1,10 +1,11 @@
+import { SITE } from './cruzClosePlan.ts';
 import { projectFlows, ripple } from '../flow.ts';
 import { frameOf, type Builder, type Detail, type MeshKit } from '../build.ts';
 import type { Ground } from '../city.ts';
 import { roll, type P2 } from './cruzCarving.ts';
 import { ORIGIN, swept, turned, UP, v3, facade } from './cruzKit.ts';
 
-// The ground before the door of Santa Cruz in its three states (docs/coimbra-timeline/dossiers/santa-cruz-brief.md, part 10): flags level with
+// The ground before the door of Santa Cruz in its three states (sites/coimbra-timeline/dossiers/santa-cruz-brief.md, part 10): flags level with
 // the door until the square was raised in 1858; then a pit cut into the raised square, with a railing, posts and steps down; since 1997 the
 // paved hollow of F. Távora. The land under it is coarse: where it still lies higher than the stones were, the stones lie on it.
 
@@ -60,17 +61,33 @@ function pit(kit: MeshKit, land: Land, detail: Detail, year: number) {
     kit.material = 'paving'; kit.quad(v3(a[0], y(a), a[1]), v3(b[0], y(b), b[1]), v3(c[0], Math.max(land(...c) + LIE, y(b) - 0.12), c[1]), v3(d[0], Math.max(land(...d) + LIE, y(a) - 0.12), d[1]), UP);
     kit.material = 'stoneOld'; kit.quad(v3(d[0], land(...d) - 0.3, d[1]), v3(c[0], land(...c) - 0.3, c[1]), v3(c[0], Math.max(land(...c) + LIE, y(b) - 0.12), c[1]), v3(d[0], Math.max(land(...d) + LIE, y(a) - 0.12), d[1]), mid.clone().negate());
     const gate = i === 0 || i === 11 || i === 5 || i === 6;
-    kit.quad(v3(a[0], -0.4, a[1]), v3(b[0], -0.4, b[1]), v3(b[0], y(b), b[1]), v3(a[0], y(a), a[1]), mid);
+    if (i !== 5 && i !== 6) kit.quad(v3(a[0], -0.4, a[1]), v3(b[0], -0.4, b[1]), v3(b[0], y(b), b[1]), v3(a[0], y(a), a[1]), mid);
     if (!gate) rail(kit, a, b, y(a), y(b), detail);
   }
   // its two ends, at the front's wall
   for (const i of [0, EDGE.length - 1]) { const a = EDGE[i], d = far[i], y = rim(...a); kit.material = 'stoneOld'; kit.quad(v3(a[0], -0.4, a[1]), v3(d[0], -0.4, d[1]), v3(d[0], Math.max(land(...d) + LIE, y - 0.12), d[1]), v3(a[0], y, a[1]), v3(0, 0, -1)); }
   // the flight in the middle: seven steps as flat half rings going down towards the door
-  const steps = near ? 7 : 3, ry = rim(-0.2, 6.2);
+  // Concentric half ellipses pinched every tread to zero at both ends.
+  // Keep the full width between the posts and bow the nosings instead.
+  const steps = near ? 7 : 3, k = near ? 8 : detail === 1 ? 4 : 2;
+  const edge = (j: number, t: number): P2 => {
+    const u = 2 * j / k - 1;
+    return [-0.2 + u * (2.1 + t * 0.22), 6.2 - 0.03 * u * u - t * (2.45 - 0.34 * u * u)];
+  };
+  const top = Math.max(...[-2.3, -0.2, 1.9].map(x => rim(x, 6.2)));
+  const bottom = Math.max(...Array.from({ length: k + 1 }, (_, j) => floor(...edge(j, 1))));
+  const height = (i: number) => mix(top, bottom, i / (steps + 1));
   kit.material = 'stoneOld';
   for (let i = 0; i < steps; i++) {
-    const h = ry - (ry + 0.14) * (i + 1) / (steps + 1), k = near ? 8 : 4, ring = (d: number) => Array.from({ length: k + 1 }, (_, j): P2 => { const t = Math.PI * j / k; return [-0.2 - Math.cos(t) * (2.1 + d * 0.12), 6.15 - Math.sin(t) * (0.02 + d)]; }), run = 2.45 / steps, A = ring(i * run), B = ring((i + 1) * run), y = Math.max(h, land(-0.2, 6.15 - (i + 0.5) * run) + 0.12 - i * 0.004);
-    for (let j = 0; j < k; j++) { kit.quad(v3(A[j][0], y, A[j][1]), v3(A[j + 1][0], y, A[j + 1][1]), v3(B[j + 1][0], y, B[j + 1][1]), v3(B[j][0], y, B[j][1]), UP); kit.quad(v3(B[j][0], y - 0.35, B[j][1]), v3(B[j + 1][0], y - 0.35, B[j + 1][1]), v3(B[j + 1][0], y, B[j + 1][1]), v3(B[j][0], y, B[j][1]), v3((B[j][0] + B[j + 1][0]) / 2 + 0.2, 0, (B[j][1] + B[j + 1][1]) / 2 - 6.15)); }
+    const point = (j: number, row: number, h: number) => { const [x, z] = edge(j, row / steps); return v3(x, h, z); };
+    const h = height(i + 1);
+    for (let j = 0; j < k; j++) {
+      const a = point(j, i, h), b = point(j + 1, i, h);
+      kit.quad(a, b, point(j + 1, i + 1, h), point(j, i + 1, h), UP);
+      kit.quad(a, b, point(j + 1, i, height(i)), point(j, i, height(i)), v3(0, 0, -1));
+      if (i === steps - 1) kit.quad(point(j, steps, h), point(j + 1, steps, h), point(j + 1, steps, -0.35), point(j, steps, -0.35), v3(0, 0, -1));
+    }
+    for (const j of [0, k]) kit.quad(point(j, i, h), point(j, i + 1, h), point(j, i + 1, -0.35), point(j, i, -0.35), v3(j ? 1 : -1, 0, 0));
   }
   // by the towers: seven steps in from the side
   for (const s of [-1, 1]) for (let i = 0; i < steps; i++) { const run = 2.45 / steps, q = rim(s * 9.4, 1), y = Math.max(q - (q + 0.14) * (i + 1) / (steps + 1), land(s * (9.3 - (i + 0.5) * run), 1) + 0.12 - i * 0.004), x = (d: number, z: number) => s * ((z > 1 ? 9.12 : 9.68) - d * (z > 1 ? 0.8 : 1)), [a, b] = [i * run, (i + 1) * run]; kit.quad(v3(x(a, -0.1), y, 0.02), v3(x(a, 2.2), y, 2.2), v3(x(b, 2.2), y, 2.2 - b * 0.1), v3(x(b, -0.1), y, 0.02), UP); kit.quad(v3(x(b, -0.1), y - 0.35, 0.02), v3(x(b, 2.2), y - 0.35, 2.2 - b * 0.1), v3(x(b, 2.2), y, 2.2 - b * 0.1), v3(x(b, -0.1), y, 0.02), v3(-s, 0, 0)); kit.quad(v3(x(a, 2.2), y - 0.35, 2.2), v3(x(b, 2.2), y - 0.35, 2.2 - b * 0.1), v3(x(b, 2.2), y, 2.2 - b * 0.1), v3(x(a, 2.2), y, 2.2), v3(0, 0, 1)); }
@@ -83,11 +100,17 @@ function pit(kit: MeshKit, land: Land, detail: Detail, year: number) {
   }
   if (near) for (const [x, z, dx, dz] of [[-2.3, 6.17, -0.35, -1.5], [1.9, 6.17, 0.35, -1.5], [9.1, 2.2, -1.5, -0.3], [-9.1, 2.2, 1.5, -0.3]]) {
     const y = rim(x, z), l = Math.hypot(dx, dz), f = facade(kit, x + dx * 0.55, z + dz * 0.55, -dz / l, dx / l), w = l * 0.42; kit.material = 'iron';
-    for (const h of [0.08, 0.6, 1.1]) kit.beam(f.at(-w, y + h, 0), f.at(w, y + h, 0), 0.035, 0.035, UP); for (let i = 0; i <= 8; i++) kit.beam(f.at(-w + i * w / 4, y + 0.08, 0), f.at(-w + i * w / 4, y + 0.6, 0), 0.02, 0.02, f.out);
-    for (let i = 0; i < 5; i++) { const t = Math.PI * (i + 0.5) / 5; kit.beam(f.at(0, y + 0.6, 0), f.at(-Math.cos(t) * w * 0.9, y + 0.62 + Math.sin(t) * 0.5, 0), 0.025, 0.02, f.out); } roll(f, [[-w, y + 1.12], [-w * 0.4, y + 1.3], [0, y + 1.48], [w * 0.4, y + 1.3], [w, y + 1.12]], 0.05, -0.02, 0.03);
+    for (const h of [0.08, 0.6, 1.1]) kit.beam(f.at(-w, y + h, 0), f.at(w, y + h, 0), 0.035, 0.035, UP);
+    for (let i = 0; i <= 8; i++) {
+      const u = -w + i * w / 4;
+      kit.beam(f.at(u, y + 0.08, 0), f.at(u, y + (i === 0 || i === 8 ? 1.12 : 0.6), 0), 0.02, 0.02, f.out);
+    }
+    // Terminate each spoke on the head rail, including the two outer ones.
+    for (let i = -2; i <= 2; i++) kit.beam(f.at(0, y + 0.6, 0), f.at(i * w * 0.45, y + 1.1, 0), 0.025, 0.02, f.out);
+    roll(f, [[-w, y + 1.12], [-w * 0.4, y + 1.3], [0, y + 1.48], [w * 0.4, y + 1.3], [w, y + 1.12]], 0.05, -0.02, 0.03);
   }
-  // a lamp with a white globe, about 1930
-  if (year > 1900 && detail < 2) { const y = land(4, 13) - 0.1; kit.material = 'iron'; turned(kit, 4, 13, [[0.2, y], [0.2, y + 0.4], [0.09, y + 0.6], [0.06, y + 3.4], [0.12, y + 3.5]], near ? 8 : 5); kit.material = 'white'; turned(kit, 4, 13, [[0.08, y + 3.5], [0.21, y + 3.62], [0.23, y + 3.76], [0.16, y + 3.92], [0, y + 3.98]], near ? 10 : 6); }
+  // Keep the globe lamp on the church side of the double tram tracks.
+  if (year > 1900 && detail < 2) { const y = land(4, 9.5) - 0.19; kit.material = 'iron'; turned(kit, 4, 9.5, [[0.2, y], [0.2, y + 0.4], [0.09, y + 0.6], [0.06, y + 3.4], [0.12, y + 3.5]], near ? 8 : 5); kit.material = 'white'; turned(kit, 4, 9.5, [[0.08, y + 3.5], [0.21, y + 3.62], [0.23, y + 3.76], [0.16, y + 3.92], [0, y + 3.98]], near ? 10 : 6); }
 }
 /** Plain round bars on a kerb, one rail low and one on top. */
 function rail(kit: MeshKit, a: P2, b: P2, ya: number, yb: number, detail: Detail) {
@@ -106,7 +129,6 @@ function flags(kit: MeshKit, land: Land, detail: Detail) {
 
 /** (the land is taken at its highest within a step, so that none of it comes up through a slab) */
 export function cruzForecourt(kit: MeshKit, own: Land, detail: Detail, year: number) { const land: Land = (x, z) => Math.max(own(x, z), own(x + 0.8, z), own(x - 0.8, z), own(x, z + 0.8), own(x, z - 0.8)); if (year < 1858) flags(kit, land, detail); else if (year < 1993) pit(kit, land, detail, year); else hollow(kit, land, detail); }
-const SITE = { at: [-277.1, -201.8] as const, turn: 261.25, sill: 19.34 };
 /** The kit and the land in the church's own frame, for an entry that stands anywhere about it: what is drawn stays where it was measured, wherever the entry's middle is. */
 export function churchFrame(own: MeshKit, it: Parameters<Builder>[1], ground: Ground) {
   const floor = it.floor ?? SITE.sill, move = frameOf(it.at, it.turn, floor).invert().multiply(frameOf(SITE.at, SITE.turn, floor)), draw = own.tri.bind(own), o = v3(ORIGIN.x, SITE.sill - floor, ORIGIN.z);

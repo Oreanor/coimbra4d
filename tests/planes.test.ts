@@ -10,7 +10,7 @@ import { elevation, roofFaces, roofHeight, wallProfile } from '../lib/town/roofP
 import { area } from '../scripts/town/outlines.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { withRoofPlanes } from '../scripts/town/volumes.mjs';
-import { crestCollector, referenceRidge, compareRidge } from '../docs/coimbra-timeline/review/ridges.mjs';
+import { crestCollector, referenceRidge, compareRidge } from '../sites/coimbra-timeline/review/ridges.mjs';
 
 const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
 const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());

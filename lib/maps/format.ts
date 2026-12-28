@@ -8,9 +8,15 @@ export type MapIndex = {
   year: number;
   land: Record<string, string>;
   blocks: Record<string, string>;
+  /** Total typed array bytes per block, before upload. */
+  blockBytes?: Record<string, number>;
   relief: string;
   yards: string;
 };
+
+export function geometryBytes({ at, out, trust, index, parts }: { at: Float32Array; out: Int8Array; trust: Uint8Array; index: Uint16Array | Uint32Array; parts: Float32Array }) {
+  return at.byteLength + out.byteLength + trust.byteLength + index.byteLength + parts.byteLength;
+}
 
 export function blockOf(key: string) {
   const [detail, i, j] = key.split('/').map(Number);

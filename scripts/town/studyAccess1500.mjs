@@ -7,7 +7,7 @@ import { streetBand } from './entrances1500.mjs';
 import { readTown } from './studyPlans.mjs';
 
 sharp.concurrency(1);
-const base='docs/catalog/early-coimbra/medieval-plans.js';
+const base='sites/catalog/early-coimbra/medieval-plans.js';
 const source=readFileSync(base,'utf8');
 const {marks,plans}=JSON.parse(source.slice(source.indexOf('{'),source.lastIndexOf('}')+1));
 const cases=marks.map(p=>p.inspected?.individual).filter(m=>m?.revisit).sort((a,b)=>a.n-b.n);
@@ -58,5 +58,5 @@ for(const sheet of [0,1]) {
   }
   svg+=label(46,2180,23,'Числа под планом — длина линии и максимальный продольный уклон от площадки перед дверью. Границы показаны по модели.');
   svg+=label(46,2213,21,'Условная реконструкция. Номера соответствуют ведомости 56 домов. Крутой склон может потребовать ступеней.',rust);
-  await sharp(Buffer.from(svg+'</svg>')).png().toFile('docs/coimbra-timeline/dossiers/coimbra-1185-1500-36-'+(sheet+1)+'.png');
+  await sharp(Buffer.from(svg+'</svg>')).png().toFile('sites/coimbra-timeline/dossiers/coimbra-1185-1500-36-'+(sheet+1)+'.png');
 }

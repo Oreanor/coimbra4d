@@ -1,4 +1,4 @@
-// Coimbra through time: a place of its own on the game's engine (docs/coimbra-timeline/plan.md).
+// Coimbra through time: a place of its own on the game's engine (sites/coimbra-timeline/plan.md).
 // Each snapshot has its own vector tiles over today's relief; round them the land goes on, coarser and
 // coarser, to the horizon. scripts/land.mjs bakes both, the page is app/Timeline.tsx.
 

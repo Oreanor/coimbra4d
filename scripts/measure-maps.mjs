@@ -85,7 +85,7 @@ try {
     performance.setResourceTimingBufferSize(4000);
     return [navigator.userAgent, navigator.hardwareConcurrency,info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)];
   })()`));
-  function measure(index, start, timings) {
+  function measure(index, start, timings, detail) {
     const {passage:p}=window.__coimbra, since=start ? 0 : performance.now();
     const result={prepared:p.atHand.includes(index) || p.making?.year===index};
     if (!start) p.ask(index);
@@ -106,6 +106,12 @@ try {
           if (m.whole) result.whole ??= ms;
           if (m.farError || m.townError) return reject(new Error(String(m.farError || m.townError)));
         }
+        if (m?.town) {
+          result.maxQueue=Math.max(result.maxQueue??0,m.town.arrived.length);
+          result.maxQueuedBytes=Math.max(result.maxQueuedBytes??0,(m.town.reserved??0)+(m.town.waiting??0));
+          result.maxNearBytes=Math.max(result.maxNearBytes??0,m.town.nearBytes??0);
+          if (m.town.ready && Number.isFinite(m.town.eye.x) && !m.town.wanted.some(n=>n.detail===0 && n.state!=='up')) result.detailed ??= ms;
+        }
         if (p.wishes.failed!=null || ms>130000) return reject(new Error(JSON.stringify({ms,result,error:p.wishes.failed})));
         if (p.running) result.wave ??= ms;
         if (p.passed()>=.5) result.half ??= ms;
@@ -113,6 +119,12 @@ try {
           const files=performance.getEntriesByType('resource').filter(r=>r.startTime>=since);
           const bytes=files.reduce((s,r)=>s+r.transferSize,0);
           const nodes=[...p.front.town.nodes.values()];
+          if (!result.opened) {
+            result.opened=ms;
+            result.nearAtOpen=nodes.filter(n=>!n.detail&&n.state==='up').length;
+          }
+          if (detail && !result.detailed) return requestAnimationFrame(frame);
+          result.nearTriangles=nodes.filter(n=>!n.detail).reduce((sum,n)=>sum+n.triangles,0);
           const packs=files.filter(r=>r.name.includes('/maps/'));
           if (timings) {
             const timing=r=>[new URL(r.name).pathname.split('/').at(-1),Math.round(r.startTime-since),Math.round(r.responseEnd-since)];
@@ -133,7 +145,7 @@ try {
     });
   }
   for (const [i,index] of ids.entries()) {
-    const result = await evaluate('(' + measure.toString() + ')(' + index + ',' + (i===0) + ',' + argv.includes('--timings') + ')');
+    const result = await evaluate('(' + measure.toString() + ')(' + index + ',' + (i===0) + ',' + argv.includes('--timings') + ',' + argv.includes('--detail') + ')');
     console.log(JSON.stringify({year:years[i],...result}));
     if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers)) throw new Error('Map fell back to generators');
     if ((argv.includes('--live') || argv.includes('--no-packs')) && result.compiled) throw new Error('Expected live mode');

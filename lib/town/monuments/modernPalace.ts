@@ -21,7 +21,7 @@ const WHITE: Skin = { wall: 'white', trim: 'stone', roof: 'tile' }, UP = v3(0, 1
 /**
  * bishopsPalace: ranges on three sides of a court, open to the slope; the gate to the square is of the early 17th century. look.state 'old-church':
  * as it was until 1704, when the west front of the old São João closed the court on the east, where the range with the stair is now; '1945': with the
- * south front the state monuments service gave it (cutaway of 1973 and drawings of the 1940s: docs/coimbra-timeline/images/gaps1). What stood here
+ * south front the state monuments service gave it (cutaway of 1973 and drawings of the 1940s: sites/coimbra-timeline/images/gaps1). What stood here
  * before 1592 is in forumHill.ts.
  */
 export const bishopsPalace: Builder = (own, it, land, detail) => palace(own, land, detail, String(it.look?.state ?? ''));
@@ -79,7 +79,12 @@ export const loggia: Builder = (own, _it, land, detail) => within(own, FORUM_PAR
     // the inside of this wall is seen through the arches over against it
     const back = f.out.clone().negate();
     for (const o of holes) { const a = o.u - s / 2, b = o.u + s / 2; for (const [p, q] of [[a, o.u - o.half], [o.u + o.half, b]]) kit.quad(f.at(p, 0.04, -0.42), f.at(q, 0.04, -0.42), f.at(q, t1, -0.42), f.at(p, t1, -0.42), back); const m = detail ? 3 : 7; for (let k = 0; k < m; k++) { const c = (j: number) => { const w = Math.PI * j / m; return [o.u - Math.cos(w) * o.half, o.spring + Math.sin(w) * o.half] as const; }, [x0, y0] = c(k), [x1, y1] = c(k + 1); kit.quad(f.at(x0, y0, -0.42), f.at(x1, y1, -0.42), f.at(x1, t1, -0.42), f.at(x0, t1, -0.42), back); } }
-    rail(f, -half, half, 0.04, 0.9, -0.2, 'stone', detail);
+    // The river side stays railed. Access through a courtyard bay
+    // is inferred. Keep both stone supports and their arch.
+    if (f===east) {
+      rail(f, -half, -s+.24, .04,.9,-.2,'stone',detail);
+      rail(f, -.24, half, .04,.9,-.2,'stone',detail);
+    } else rail(f, -half, half, 0.04, 0.9, -0.2, 'stone', detail);
     kit.material = 'stone'; ledge(f, -half, half, t1 - 0.35, t1, 0.25, detail);
     rail(f, -half, half, t1, 0.9, -0.2, 'iron', detail, false);
     // two posts to an arch, a beam under the eaves

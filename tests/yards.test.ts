@@ -37,6 +37,19 @@ test('gardens keep off the walls and the ways', () => {
     assert.ok(gardens > 60, `${year}: ${gardens} places of gardens`);
   }
 });
+test('even after the last overlays, beds have breadth and leave no partial mask around a cleared plot', () => {
+  for (const year of [1570, 1934, 2026]) {
+    const { data, wide } = yardsOf(row(year));
+    const bed = (i: number) => data[i * 4 + 1] === 255;
+    for (let i = 0; i < data.length / 4; i++) {
+      if (!bed(i)) { assert.ok(data[i * 4 + 1] <= 128); continue; }
+      assert.ok([1, -1].some(a => [wide, -wide].some(b => bed(i + a) && bed(i + b) && bed(i + a + b))));
+    }
+  }
+  const blocks = row(2026);
+  const { data } = yardsOf({ ...blocks, houses: blocks.houses.map(h => ({ ...h, floors: 6 })) });
+  assert.equal(data.some((x, i) => i % 4 === 1 && x > 128), false);
+});
 test('today the yards by the blocks are paved, and before the 19th century hardly any', () => {
   const share = (year: number) => { const y = yardsOf(row(year)); let laid = 0, all = 0; for (let k = 0; k < y.data.length; k += 4) if (y.data[k + 2] > 128 && y.data[k + 2] < 160 && y.data[k] > 200) { all++; if (y.data[k + 1] < 40) laid++; } return laid / all; };
   assert.ok(share(2026) > 0.35, `${share(2026)}`); assert.ok(share(1500) < 0.2, `${share(1500)}`);

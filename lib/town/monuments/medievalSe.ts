@@ -1,3 +1,4 @@
+import { STEPS_1934, terraceSteps } from './seVelhaWalk.ts';
 import { jet, ringJets } from '../flow.ts';
 import { DOWN, UP, boxFaces, courtFaces, edge, facade, rect, swept, turned, v3, type Facade } from './medievalKit.ts';
 import { apse, belfry, cloister, corbels, flat, flight, hole, leanTo, parapet, pierced, props, pyramid, string, tiled, under, type Box, type Hole, type P2 } from './medievalParts.ts';
@@ -13,7 +14,7 @@ import type { Ground } from '../city.ts';
 // The old cathedral, begun in the 1160s, and what was built on to it, each a volume of its own. It still stands, so all of it is drawn at
 // its own size, in one frame: the west door on the church's floor, x < 0 the north side, the apses at the back (medievalVolumes).
 //   The church itself is drawn by seVelhaFront.ts (west front), seVelhaBody.ts (walls, transept, apses) and seVelhaDome.ts (tower, dome, needle), the
-//   north door by portaEspeciosa.ts; here are the volumes round it. MEASURED: docs/coimbra-timeline/dossiers/se-velha-brief.md, whose zero, the sill of
+//   north door by portaEspeciosa.ts; here are the volumes round it. MEASURED: sites/coimbra-timeline/dossiers/se-velha-brief.md, whose zero, the sill of
 //   the west door, is the frame's.
 //   RESTORED: the terrace before the door, the sacristy behind the chancel, the belfry on the porch: Elsden's plan, Craveiro 2011 and photographs of
 //   1860-1933; the sacristy went in 1912-18, the belfry and the terrace in 1933. The University's press over the cloister: its plan of 1772-77 (Museum
@@ -70,7 +71,7 @@ function sacristyEnd(kit: MeshKit, ground: Ground, detail: Detail, year: number)
 /** How far the terrace lies under the church's floor. */
 const TERRACE = -1.1;
 /** The steps of 1934: how far out each one ends, and its top (the heritage board's drawings, photographs of 2026: dossiers/se-velha-brief.md). */
-const STEPS_1934: readonly (readonly [number, number])[] = [[0.13, 0], [0.5, -0.22], [0.87, -0.45], [1.24, -0.67], [1.61, -0.88], [1.98, -1.1], [2.35, -1.32], [2.72, -1.55], [3.65, -1.75], [4.02, -1.95], [4.39, -2.17], [4.76, -2.38], [5.13, -2.6], [5.5, -2.83], [5.87, -3.05]];
+
 
 /** Steps straight out from a wall, each a slab reaching back to it, so that their open ends show as steps from the side; the last goes down into the ground. */
 function straight(f: Facade, list: readonly { half: number; out: number; y: number }[], ground: Ground, detail: Detail, m = 'stoneOld') {
@@ -97,7 +98,7 @@ function westSteps(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   const f = facade(kit, 0, 0, 0, 1);
   if (year >= 1933) straight(f, STEPS_1934.map(([out, y]) => ({ half: 2.35, out, y })), ground, detail, 'stoneSeStep');
   else if (year >= 1498) {
-    const list = Array.from({ length: 7 }, (_, i) => ({ half: 2.65 + 0.35 * i, out: 0.35 + 0.35 * i, y: TERRACE / 7 * i })); straight(f, list, () => TERRACE, detail);
+    const list = terraceSteps; straight(f, list, () => TERRACE, detail);
     // the outer ones run back beside the porch to the wall of the bays (Elsden's plan)
     if (detail === 0) for (const s of list) if (s.half > PORCH + 0.1) for (const k of [-1, 1]) f.block(k < 0 ? -s.half : PORCH - 0.05, k < 0 ? 0.05 - PORCH : s.half, TERRACE - 0.5, s.y, W, 0);
   }

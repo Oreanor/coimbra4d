@@ -14,7 +14,7 @@ import { driveTerrainHeight } from '../src/world3d/tiles/worldTile.ts';
 import { FORUM, HOME, NEAR_ZOOM } from '../lib/coimbra.ts';
 import { frameOf, groundFrom } from '../lib/town/build.ts';
 import type { Ground, House, Monument, P, Street, Town as TownData, Wall } from '../lib/town/city.ts';
-import type { FromWorker, ToWorker } from '../lib/town/crew.ts';
+import { Crew, type FromWorker, type ToWorker } from '../lib/town/crew.ts';
 import { buildHouse } from '../lib/town/houses.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { groundOn, reliefOf, TILE, type LandTile, type Water } from '../lib/town/relief.ts';
@@ -23,6 +23,7 @@ import { Builder, isBuilt, keyOf, PAINTS, PART, PARTS, plotsOf, SIDE, whole, typ
 import { collectFlows, type Flow } from '../lib/town/flow.ts';
 import { buildWall } from '../lib/town/walls.ts';
 import { buildWay } from '../lib/town/ways.ts';
+import { streetFloor } from '../lib/town/streetGrade.ts';
 import { yardsOf } from '../lib/town/yards.ts';
 import { YEARS } from '../lib/town/years.ts';
 
@@ -83,6 +84,7 @@ const made: TownData = { year: 1873, streets: [way('road', 'road', 9, bend), way
 /** Reference drawing with one kit per object. Count static triangles and record the jets independently. */
 function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<string, Flow[]>) {
   const out = new Map<string, Map<string, number>>(), side = SIDE[detail], v = new THREE.Vector3();
+  const curved = new Map<string, THREE.Vector3>();
   const put = (kit: MeshKit, to: THREE.Matrix4 | null, where: ((x: number, z: number) => string) | string) => {
     for (const [name, geometry] of kit.finish()) {
       const p = geometry.getAttribute('position');
@@ -97,8 +99,21 @@ function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<s
   const at = (x: number, z: number) => keyOf(detail, Math.floor(x / side), Math.floor(z / side));
   for (const house of town.houses) { const kit = new MeshKit(); buildHouse(kit, house, town.year, detail, ground); put(kit, null, at(...house.at as [number, number])); }
   for (const it of town.monuments) {
-    const kit = new MeshKit(), a = it.turn * Math.PI / 180, back = it.size[1] / 2;
+    const a = it.turn * Math.PI / 180, back = it.size[1] / 2;
     const key = at(it.at[0] - Math.sin(a) * back, it.at[1] + Math.cos(a) * back), frame = frameOf(it.at, it.turn, it.floor);
+    // Sculpted surfaces have their own corner normals. Keep the model's
+    // first normal by ordered face, so a sharp edge at the same point
+    // cannot borrow it. Flat faces still use the geometric cross product.
+    const point = (p: THREE.Vector3) => p.clone().applyMatrix4(frame).toArray().map(Math.fround).join();
+    const kit = new class extends MeshKit {
+      protected override emitTriangle(p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3,
+        np: THREE.Vector3, nq: THREE.Vector3, nr: THREE.Vector3) {
+        super.emitTriangle(p, q, r, np, nq, nr);
+        if (np !== nq || np !== nr) {
+          curved.set([this.material, point(p), point(q), point(r)].join('|'), np.clone().transformDirection(frame));
+        }
+      }
+    }();
     if (!detail) {
       if (!flows.has(key)) flows.set(key, []);
       collectFlows(kit, flows.get(key)!, frame);
@@ -107,11 +122,67 @@ function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<s
     put(kit, frame, key);
   }
   for (const it of town.walls) { const kit = new MeshKit(); buildWall(kit, it, ground, detail, town.year); put(kit, null, at); }
-  // (a way of earth is the land itself: the chart of the yards has it)
-  for (const it of town.streets) if (isBuilt(it, town.year, ground)) { const kit = new MeshKit(); buildWay(kit, it, ground, detail, town.year, town.streets); put(kit, null, at); }
-  return out;
+  // The top faces of a street share their normals across all its tiles.
+  const streetNormals = new Map<string, THREE.Vector3>();
+  for (const it of town.streets) if (isBuilt(it, town.year, ground)) {
+    const kit = new MeshKit();
+    buildWay(kit, it, ground, detail, town.year, town.streets, town.quarters);
+    put(kit, null, at);
+    if (it.kind === 'steps') continue;
+    for (const [material, g] of kit.finish()) {
+      // The deck and the approaches share the paving's slope. The bridge
+      // masonry (including the tops of the parapets) keeps its own faces.
+      if ((it.kind === 'bridge' || it.kind === 'square') &&
+          !['asphalt', 'busAsphalt', 'marble', 'setts', 'settsDark', 'paving', 'slabPale', 'slabWorn'].includes(material)) continue;
+      const p = g.getAttribute('position'), normal = g.getAttribute('normal');
+      for (let i = 0; i < p.count; i++) if (normal.getY(i) >= 0.65) {
+        const key = v.fromBufferAttribute(p, i).toArray().join();
+        const sum = streetNormals.get(key) ?? new THREE.Vector3();
+        streetNormals.set(key, sum.add(v.fromBufferAttribute(normal, i)));
+      }
+    }
+  }
+  return { counts: out, streetNormals, curved };
 }
 const counted = (built: Built) => { const all = new Map<string, number>(); for (const [paint, , count] of built.runs) all.set(PAINTS[paint], (all.get(PAINTS[paint]) ?? 0) + count / 3); return all; };
+
+test('earth roads get a graded surface and adjoining Roman slabs share normals across colours', () => {
+  const street = way('cardo-maximus', 'street', 6, [[10, 30], [100, 30]]);
+  const ground: Ground = (x, z) => 40 + (z - 30) * 0.1 + Math.cos(x / 8);
+  for (const { year } of YEARS) {
+    const builder = new Builder({ year, streets: [street], walls: [], houses: [], monuments: [] }, ground);
+    const { at, out } = whole(builder.build(keyOf(0, 0, 0)));
+    assert.ok(at.length, String(year));
+    const normals = new Map<string, { normal: string; paint: number }>();
+    let shared = 0;
+    for (let i = 0; i < at.length / 3; i++) {
+      if (out[i * 4 + 1] < 80) continue;
+      const key = at.subarray(i * 3, i * 3 + 3).join(), normal = out.subarray(i * 4, i * 4 + 3).join(), paint = out[i * 4 + 3];
+      const other = normals.get(key);
+      if (other && other.paint !== paint) {
+        assert.equal(normal, other.normal, `${year} at ${key}`);
+        shared++;
+      }
+      normals.set(key, { normal, paint });
+    }
+    if (year === 100 || year === 650) assert.ok(shared > 50, `${shared} shared corners`);
+  }
+});
+
+test('the walking floor follows the graded street on the downhill side, leaving the hillside and stairs alone', () => {
+  const street = way('cardo-maximus', 'street', 6, [[-50, 0], [50, 0]]);
+  const stair = way('steps', 'steps', 4, [[0, 10], [0, 35]]);
+  const ground: Ground = (x, z) => 50 + x * 0.06 + z * 0.5;
+  for (const year of [100, 1000, 1660, 2026]) {
+    const data = { year, streets: [street, stair], walls: [], houses: [], monuments: [] };
+    const floor = streetFloor(data, ground, plotsOf(data));
+    const left = floor(0, -1.5)!, right = floor(0, 1.5)!;
+    assert.ok(left > ground(0, -1.5) + 1.4 && Math.abs(right - left) <= 0.091);
+    assert.ok(Math.abs(floor(15, -1.5)! - left - 0.9) < 1e-6);
+    assert.equal(floor(10, -3.1), null);
+    assert.equal(floor(0, 22), null);
+  }
+});
 
 test('the engine keeps its tiles where the town looks for them', () => {
   const engine = readFileSync(new URL('../src/world3d/map/WorldTiles.ts', import.meta.url), 'utf8');
@@ -122,7 +193,7 @@ test('the engine keeps its tiles where the town looks for them', () => {
 test('the squares hold the very triangles the town was drawn with thing by thing', () => {
   const plots = plotsOf(made), builder = new Builder(made, hill, plots);
   for (const d of [2, 1, 0] as const) {
-    const flows = new Map<string, Flow[]>(), want = plainly(made, hill, d, flows); let sum = 0;
+    const flows = new Map<string, Flow[]>(), { counts: want, streetNormals, curved } = plainly(made, hill, d, flows); let sum = 0;
     for (const plot of plots.values()) {
       if (plot.detail !== d) continue;
       const built = whole(builder.build(plot.key)), mine = counted(built), other = want.get(plot.key) ?? new Map();
@@ -146,7 +217,17 @@ test('the squares hold the very triangles the town was drawn with thing by thing
       assert.equal(place, p.index.length);
       // the way a face looks, off its corners
       const t = new THREE.Triangle(), n = new THREE.Vector3(), m = new THREE.Vector3();
-      for (let i = 0; i < p.index.length; i += 3 * 17) { t.a.fromArray(p.at, p.index[i] * 3); t.b.fromArray(p.at, p.index[i + 1] * 3); t.c.fromArray(p.at, p.index[i + 2] * 3); if (t.getArea() < 0.02) continue; t.getNormal(n); m.fromArray(p.out, p.index[i] * 4).divideScalar(127); assert.ok(n.distanceTo(m) < 0.02, `${plot.key} ${i}: ${n.toArray()} for ${m.toArray()}`); }
+      for (let i = 0; i < p.index.length; i += 3 * 17) {
+        t.a.fromArray(p.at, p.index[i] * 3); t.b.fromArray(p.at, p.index[i + 1] * 3); t.c.fromArray(p.at, p.index[i + 2] * 3);
+        if (t.getArea() < 0.02) continue;
+        t.getNormal(n);
+        const paint = PAINTS[p.out[p.index[i] * 4 + 3]];
+        const smooth = curved.get([paint, t.a.toArray(), t.b.toArray(), t.c.toArray()].join('|')) ??
+          (n.y >= 0.65 && streetNormals.get(t.a.toArray().join()));
+        if (smooth) n.copy(smooth).normalize();
+        m.fromArray(p.out, p.index[i] * 4).divideScalar(127);
+        assert.ok(n.distanceTo(m) < 0.02, `${plot.key} ${i}: ${n.toArray()} for ${m.toArray()}`);
+      }
     }
     assert.equal(sum, [...want.values()].reduce((s, bag) => s + [...bag.values()].reduce((a, b) => a + b, 0), 0), `detail ${d}`);
   }
@@ -180,6 +261,87 @@ test('a worker sends the same squares as the builder makes here, and tells what 
   const chart = sent.at(-1)!; assert.ok('yards' in chart); assert.deepEqual(chart.yards, yardsOf(made));
   await tell({ town: new Uint8Array([123, 34]) });
   assert.ok('failed' in sent.at(-1)!);
+});
+
+test('three workers cut a shared street once per detail and keep serial triangle order', { timeout: 90000 }, async () => {
+  // Isolate the worker module state while letting the test runner use real
+  // MessagePorts, structured clone and transferable mesh buffers.
+  const scopes: { onmessage?: (e: { data: ToWorker }) => Promise<void>; postMessage?: (data: FromWorker, transfer: ArrayBuffer[]) => void }[] = [];
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'self');
+  const ports: MessagePort[] = [];
+  const host = Object.getOwnPropertyDescriptor(globalThis, 'Worker');
+  const restore = (name: string, value?: PropertyDescriptor) => {
+    if (value) Object.defineProperty(globalThis, name, value);
+    else Reflect.deleteProperty(globalThis, name);
+  };
+  let crew: Crew | undefined;
+  try {
+    for (let i = 0; i < 3; i++) {
+      const scope = {};
+      scopes.push(scope);
+      Object.defineProperty(globalThis, 'self', { configurable: true, value: scope });
+      await import(new URL('../lib/town/town.worker.ts?roads=' + i, import.meta.url).href);
+    }
+    const assignments = new Map<string, number>();
+    let worker = 0;
+    class Hand {
+      readonly id = worker++;
+      onmessage?: (e: { data: FromWorker }) => void;
+      constructor() {
+        scopes[this.id].postMessage = (data, transfer) => this.onmessage?.({ data: structuredClone(data, { transfer }) });
+      }
+      postMessage(data: ToWorker, transfer: Transferable[] = []) {
+        const msg = structuredClone(data, { transfer });
+        if ('peer' in msg) ports.push(msg.port);
+        const key = 'send' in msg ? msg.send : 'build' in msg ? msg.build : '';
+        const lines = 'send' in msg ? msg.lines : 'build' in msg ? msg.roads?.lines : undefined;
+        for (const n of lines ?? []) {
+          const id = key[0] + '/' + n;
+          assert.equal(assignments.get(id) ?? this.id, this.id);
+          assignments.set(id, this.id);
+        }
+        void scopes[this.id].onmessage!({ data: msg });
+      }
+      terminate() {}
+    }
+    Object.defineProperty(globalThis, 'Worker', { configurable: true, value: Hand });
+    const data: TownData = { ...made, streets: Array.from({ length: 51 }, (_, i) =>
+      way('shared-' + i, 'lane', 3, [[-85, 2 * i], [150, 2 * i]])) };
+    const plots = plotsOf(data), relief = reliefOf(lands, GRID)!;
+    const serial = new Builder(data, groundOn(relief), plots);
+    const pool = crew = new Crew(new Uint8Array(gzipSync(JSON.stringify(data))), 3);
+    const queue = new Map<string, (b: Built) => void>();
+    const fail = new Promise<never>((_, reject) => {
+      pool.onFail = reject;
+      pool.onBuilt = (key, b, troubles) => {
+        if (troubles.length) reject(new Error(troubles.join(', ')));
+        queue.get(key)!(b);
+      };
+    });
+    pool.land(relief, plots);
+    const build = (key: string, n: number) => {
+      const expected = whole(serial.build(key));
+      const received = new Promise<Built>(resolve => {
+        queue.set(key, resolve);
+        pool.build(pool.hands[n], key);
+      });
+      return Promise.race([received, fail]).then(b => assert.deepEqual(b, expected, key));
+    };
+    await Promise.all([build('0/0/0', 0), build('0/-1/0', 1), build('0/1/0', 2)]);
+    assert.equal(new Set(assignments.values()).size, 3);
+    await build('0/0/0', 2);
+    await build('1/0/0', 1);
+    pool.farDone(); serial.farDone();
+    for (const key of assignments.keys()) if (key.startsWith('1/')) assignments.delete(key);
+    await build('1/0/0', 0);
+    await build('0/1/0', 0);
+    assert.ok(pool.hands.every(h => !h.busy && !h.pending));
+  } finally {
+    crew?.end();
+    for (const port of ports) port.close();
+    restore('Worker', host);
+    restore('self', previous);
+  }
 });
 
 test('in every year the walls and bridges stay in the squares they are asked for in', () => {

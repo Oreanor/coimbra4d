@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { FORUM } from '../lib/coimbra.ts';
-import { FreeEye, moved } from '../lib/FreeEye.ts';
+import { FreeEye } from '../lib/FreeEye.ts';
+import { toLngLat } from '../lib/town/coordinates.ts';
 import { AXIS, HONOUR, SLANT, SPANS, aqueduct, spansOf } from '../lib/town/aqueduct.ts';
 import { stands, type Monument, type Street, type Wall } from '../lib/town/city.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
@@ -41,17 +41,17 @@ test('no pier stands on a roadway', () => {
 
 test('one walks through the openings and not through the piers or the closed wall', () => {
   const town = { houses: [], monuments: [], walls: rows(2026) }, solids = new Solids(town), path = pathOf(AXIS), ground = () => 86.5;
-  const at = (s: number, up: number) => { const p = path.spot(s); return solids.blocked(moved(FORUM, p.x, -p.z), 86.5 + up, ground); };
+  const at = (s: number, up: number) => { const p = path.spot(s); return solids.blocked(toLngLat(p.x, p.z), 86.5 + up, ground); };
   for (const o of [...SPANS, { a: HONOUR[0], b: HONOUR[1] }]) assert.equal(at((o.a + o.b) / 2, 1.7), false, `the opening at ${o.a}`);
   for (let i = 0; i + 1 < SPANS.length; i++) assert.equal(at((SPANS[i].b + SPANS[i + 1].a) / 2, 1.7), true, `the pier after ${SPANS[i].b}`);
   for (const s of [262, 280, 320]) assert.equal(at(s, 1.7), true, `the closed wall at ${s}`);
   assert.equal(at(250, 12), true, 'the wall over the arch of honour'); assert.equal(at(250, 16), false);
-  assert.equal(solids.top(moved(FORUM, path.spot(250).x, -path.spot(250).z), ground), null, 'one stands under the arch'); assert.ok(solids.top(moved(FORUM, path.spot(290).x, -path.spot(290).z), ground)! > 99);
+  assert.equal(solids.top(toLngLat(path.spot(250).x, path.spot(250).z), ground), null, 'one stands under the arch'); assert.ok(solids.top(toLngLat(path.spot(290).x, path.spot(290).z), ground)! > 99);
 });
 
 test('a fast vertical move cannot cross the masonry over the arch of honour', () => {
   const solids = new Solids({ houses: [], monuments: [], walls: rows(2026) });
-  const p = pathOf(AXIS).spot(250), at = moved(FORUM, p.x, -p.z), ground = () => 86.5;
+  const p = pathOf(AXIS).spot(250), at = toLngLat(p.x, p.z), ground = () => 86.5;
   const map = {
     blocked: (where: typeof at, y: number) => solids.blocked(where, y, ground),
     verticalStop: (where: typeof at, from: number, to: number) => solids.verticalStop(where, from, to, ground),
@@ -90,7 +90,8 @@ test('the walls beside it leave the roadways free', () => {
 test('the street goes under the arch of honour slantwise, due north, as the photographs have it', () => {
   const solids = new Solids({ houses: [], monuments: [], walls: rows(2026) }), path = pathOf(AXIS), ground = () => 86.5;
   // `d`: metres to the south of the wall's middle
-  const at = (s: number, d: number) => { const p = path.spot(s); return solids.blocked(moved(FORUM, p.x + p.nx * d, -(p.z + p.nz * d)), 88.2, ground); };
+  // The ten-centimetre jamb probes use the same planar scale as the street mesh.
+  const at = (s: number, d: number) => { const p = path.spot(s); return solids.blocked(toLngLat(p.x + p.nx * d, p.z + p.nz * d), 88.2, ground); };
   assert.equal(at(HONOUR[1] - 0.1, 1.2), false, 'the east jamb stands farther east before'); assert.equal(at(HONOUR[1] - 0.1, -1.2), true, 'and farther west behind');
   assert.equal(at(HONOUR[0] + 0.1, 1.2), true); assert.equal(at(HONOUR[0] + 0.1, -1.2), false);
   const m = VOLUMES.find((v) => v.id === 'arch-of-honour')!, box = drawn((kit) => { MONUMENTS[m.kind](kit, m as never, () => 0, 0, 2026); }), wide = (behind: boolean) => { const xs = box.filter((p) => p.name === 'limeGrey').flatMap((p) => Array.from({ length: p.at.length / 3 }, (_, i) => p.at.slice(i * 3, i * 3 + 3))).filter(([, , z]) => behind ? z < -2.9 : z > -0.1).map(([x]) => x); return (Math.min(...xs) + Math.max(...xs)) / 2; };

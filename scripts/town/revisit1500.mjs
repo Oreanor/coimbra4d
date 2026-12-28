@@ -5,7 +5,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { cityIn } from '../../lib/town/city.ts';
 import { joined } from './ends.mjs';
-import { fitted } from './widths.mjs';
+import { fitted, throughPortagem } from './widths.mjs';
 import { atCorner } from './details1500.mjs';
 import { historicStreet } from './historicStreets1500.mjs';
 import { streetBand } from './entrances1500.mjs';
@@ -14,29 +14,29 @@ import { writeTable } from './studyPlans.mjs';
 
 const read=file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8');
 export const revisit=new Map(JSON.parse(read('data/medieval-access.json')).map(m=>[m.seed,m]));
-const previous=read('docs/catalog/facts/coimbra-1185-1500-36-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const previous=read('sites/catalog/facts/coimbra-1185-1500-36-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 assert.equal(revisit.size,36);
 assert.deepEqual([...revisit].map(([seed,m])=>[m.n,seed]),previous.map(r=>[+r[0],+r[1]]));
 
-const first32=read('docs/catalog/facts/coimbra-1185-1500-32-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const first32=read('sites/catalog/facts/coimbra-1185-1500-32-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const surveyed=[...revisit.values()].filter(r=>r.survey);
 assert.equal(surveyed.length,32);
 assert.deepEqual(surveyed.map(r=>[r.n,r.seed]),first32.map(r=>[+r[0],+r[1]]));
 assert.ok(first32.every(r=>r[4]==='нужна проверка'));
 
-const prior24=read('docs/catalog/facts/coimbra-1185-1500-24-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const prior24=read('sites/catalog/facts/coimbra-1185-1500-24-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const archive=surveyed.filter(r=>r.archive);
 assert.equal(archive.length,24);
 assert.deepEqual(archive.map(r=>[r.n,r.seed]),prior24.map(r=>[+r[0],+r[1]]));
 assert.ok(prior24.every(r=>r[4]==='нужна проверка'));
 
-const prior17=read('docs/catalog/facts/coimbra-1185-1500-17-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const prior17=read('sites/catalog/facts/coimbra-1185-1500-17-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const deeds=archive.filter(r=>r.deeds);
 assert.equal(deeds.length,17);
 assert.deepEqual(deeds.map(r=>[r.n,r.seed]),prior17.map(r=>[+r[0],+r[1]]));
 assert.ok(prior17.every(r=>r[4]==='нужна проверка'));
 
-const prior14=read('docs/catalog/facts/coimbra-1185-1500-14-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+const prior14=read('sites/catalog/facts/coimbra-1185-1500-14-before.tsv').trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 const plan1857=deeds.filter(r=>r.plan1857);
 assert.equal(plan1857.length,14);
 assert.deepEqual(plan1857.map(r=>[r.n,r.seed]),prior14.map(r=>[+r[0],+r[1]]));
@@ -50,7 +50,7 @@ export function pavingChecks(scene) {
   const changes=new Map();
   for(const way of fitted(roads,houses,year)){
     const after=atCorner(way);
-    const current=historicStreet(after,year,houses);
+    const [current]=throughPortagem([historicStreet(after,year,houses)],scene.monuments);
     if(after===way && current===way) continue;
     assert.deepEqual(current,streets.find(s=>s.id===way.id),way.id);
     // At Sansão the square already includes the fountains and part of

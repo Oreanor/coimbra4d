@@ -1,5 +1,5 @@
 // The non-forum parts of the 650 study. All the upper work and the uses of the surviving plots are conjectural.
-// Local axes of the Roman buildings are retained. The church is an independent hypothesis. See docs/catalog/facts/coimbra-650.md.
+// Local axes of the Roman buildings are retained. The church is an independent hypothesis. See sites/catalog/facts/coimbra-650.md.
 import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { facade, turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';

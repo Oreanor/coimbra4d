@@ -27,8 +27,10 @@ export function hall(h: House): Look {
     return {
       wall, base: ['concrete', 0.5], band: 'white', wide: 0, deep: 0.14, floors: Array.from({ length: h.floors }, () => 3.4), belts: r(2) < 0.5 ? 'concrete' : undefined, roof: tiled ? { form: 'hip', tile: 'tile', pitch: 0.4, over: 0.4, under: 'white' } : { ...flat, over: 0.35 },
       holes(s: Side, i: number, l: number): Hole[] {
-        if (s.party || l < 3) return []; const n = Math.max(1, Math.round(l / bay)), half = clamp(l / n / 2 - 0.3, 0.5, 5), door = s.first && i === 0 ? n >> 1 : -1;
-        return along(l, n, (k, u) => k === door ? { u, half: Math.min(half, 1.6), y0: 0, y1: 2.5, pane: 'shop', colour: 'iron' } : { u, half, y0: 0.95, y1: 2.6, pane: 'plain' });
+        if (s.party || l < 3) return [];
+        // Half a metre of uninterrupted wall beyond the ordinary half pier.
+        const span = l - 1, n = Math.max(1, Math.round(span / bay)), half = clamp(span / n / 2 - 0.3, 0.5, 5), door = s.first && i === 0 ? n >> 1 : -1;
+        return along(span, n, (k, u) => k === door ? { u, half: Math.min(half, 1.6), y0: 0, y1: 2.5, pane: 'shop', colour: 'iron' } : { u, half, y0: 0.95, y1: 2.6, pane: 'plain' });
       },
     };
   }
@@ -36,7 +38,9 @@ export function hall(h: House): Look {
   return {
     wall: pick(['concrete', 'white', 'plaster', 'white', 'concrete'], h.seed), band: 'concrete', wide: 0, deep: 0.12, floors: Array.from({ length: h.floors }, () => high), roof: flat,
     holes(s: Side, i: number, l: number): Hole[] {
-      if (s.party || l < 5) return []; const strip = i === h.floors - 1 && s.face !== 'front' && r(3) < 0.7 ? along(l, clamp(Math.round(l / 9), 1, 14), (_, u) => ({ u, half: Math.min(3.6, l / 2 - 0.5), y0: high - 1.3, y1: high - 0.5, pane: 'plain' as const })) : [];
+      if (s.party || l < 5) return [];
+      const count = clamp(Math.round(l / 9), 1, 14);
+      const strip = i === h.floors - 1 && s.face !== 'front' && r(3) < 0.7 ? along(l, count, (_, u) => ({ u, half: Math.min(3.6, l / count / 2 - 0.5), y0: high - 1.3, y1: high - 0.5, pane: 'plain' as const })) : [];
       return s.first && i === 0 ? [{ u: (r(4) - 0.5) * l * 0.4, half: Math.min(clamp(l / 9, 1.4, 5), l * 0.28), y0: 0, y1: 2.9, pane: 'shop', colour: 'iron' }] : strip;
     },
   };

@@ -1,6 +1,6 @@
 // What stood where in every century, on one sheet: a row for each volume of each place, a bar for its years (data/sites.json, monuments.json,
 // walls.json). It shows what came of what, what is known and what is guessed, and what is still to be drawn: the list to work down from.
-// Writes docs/coimbra-timeline/places.html.     node --experimental-strip-types scripts/town/sites.mjs [--check: only say what is amiss]
+// Writes sites/coimbra-timeline/places.html.     node --experimental-strip-types scripts/town/sites.mjs [--check: only say what is amiss]
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { stands } from '../../lib/town/city.ts';
@@ -38,7 +38,7 @@ if (process.argv.includes('--check')) {
   };
   const body = sites.map((s) => ({ s, own: parts.filter((p) => p.site === s.id).sort((a, b) => a.from - b.from || (a.to ?? 9999) - (b.to ?? 9999)) })).sort((a, b) => b.own.length - a.own.length)
     .map(({ s, own }) => `<tbody><tr class="site"><th colspan="${YEARS.length + 2}"><h2>${esc(s.name.ru)}</h2><p>${esc(s.story)}</p>${s.todo?.length ? `<ul>${s.todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</th></tr>${own.map(row).join('')}</tbody>`).join('\n');
-  const file = fileURLToPath(new URL('../../docs/coimbra-timeline/places.html', import.meta.url));
+  const file = fileURLToPath(new URL('../../sites/coimbra-timeline/places.html', import.meta.url));
   writeFileSync(file, `<!doctype html><html lang="ru"><meta charset="utf-8"><title>Коимбра: места и их объёмы по векам</title><style>
   body { margin: 32px auto; max-width: 1180px; padding: 0 20px; background: #fbf7ec; color: #342f28; font: 15px/1.45 Georgia, serif }
   h1 { font-size: 28px; margin: 0 0 6px } h2 { font-size: 19px; margin: 0 } p { margin: 2px 0 } ul { margin: 4px 0 0; padding-left: 20px; font-weight: 400 }

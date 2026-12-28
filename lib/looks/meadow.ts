@@ -68,6 +68,9 @@ const LAND = /* glsl */ `
     #else
       vec3 n = cross(dFdx(vWorld), dFdy(vWorld));
       n /= abs(n.y) < 1e-6 ? 1e-6 : n.y;
+      // Below the bare-ground range (-4 to -1), reserve -8 for a
+      // potential vegetable bed. Roads and buildings still cover it.
+      if (yard.y > 0.93 && yard.x > 0.62 && length(n.xz) < 0.39) kind.x = -8.0;
       gl_FragColor = vec4(vWorld.y, BARE < 0 ? -4.0 : kind.x, -clamp(n.xz, -4.0, 4.0));
     #endif
   }
@@ -141,6 +144,9 @@ const PLACE = /* glsl */ `
 
 const VERTEX = /* glsl */ `
   ${COMMON}
+  #ifdef BLADES
+    ${YARDS_GLSL}
+  #endif
   uniform float uTime;
   uniform float uPixel;    // half a pixel, a metre away
   uniform float uReach;    // how far off all of it ends
@@ -153,6 +159,21 @@ const VERTEX = /* glsl */ `
   void main() {
     vTone = vec3(0.0); vAcross = 0.0;
     spot();
+    #ifdef BLADES
+      // Reuse the near grass meshes as short, broad leaves. Sample the
+      // same planting centres as the soil shader, never the paths.
+      bool vegetable = land.y < -6.0;
+      if (vegetable) {
+        vec4 cell = texelFetch(uYards, ivec2((fixedAt - uYardsAt.xy) * uYardsHow.x), 0);
+        int kept = int(cell.a * 255.0 + 0.5);
+        if (cell.g < 0.9 || (kept & 3) != 0) { gone(); return; }
+        float way = float(kept >> 2) * 0.0490874;
+        vec2 run = gardenRun(fixedAt, vec2(sin(way), -cos(way)));
+        vec4 head = gardenPlant(run);
+        if (gardenPath(run) > 5.57 || length(head.xy) > 0.135 + 0.07 * head.z + 0.05 * head.w) { gone(); return; }
+        land.y = 1.0; grass = 1.0; earth = 0.0; dry = 0.0;
+      }
+    #endif
     float grow = grown();
     if (grow <= 0.0) { gone(); return; }
     float slope = length(land.zw), patchy = vnoise(fixedAt * 0.23), broad = vnoise(fixedAt * 0.043 + 9.7);
@@ -164,11 +185,19 @@ const VERTEX = /* glsl */ `
       if (hashed(fixedAt * 5.1 + 2.0) > thick) { gone(); return; }
       tall = mix(mix(mix(0.27, 0.19, dry), 0.17, wood), 0.62, marsh) * mix(0.5, 1.0, grass);
       tall = tall * (0.55 + 0.85 * patchy) * (0.7 + 0.6 * own) + 0.15 * smoothstep(0.62, 0.86, broad) * grass * (1.0 - wood);
+      if (vegetable) tall = 0.13 + 0.12 * own;
     #else
       tall = 0.78 + 0.44 * own;
     #endif
     tall *= grow;
     vec3 root = vec3(at.x, land.x, at.y), p = aSpine.xyz * 2.0 * tall;
+    #ifdef BLADES
+      if (vegetable) {
+        // A rosette grows from one heart and spreads at the tips.
+        p.xz *= 0.22 + 1.12 * aTint.r;
+        p.y *= 1.0 - 0.28 * aTint.r * aTint.r;
+      }
+    #endif
     p.xz = turned(p.xz);
     vec3 side = aSide.xyz;
     side.xz = turned(side.xz);
@@ -188,6 +217,7 @@ const VERTEX = /* glsl */ `
     float wide = aSide.w * aSide.w * 0.08 * (0.35 + 0.65 * grow), least = away * uPixel;
     #ifdef BLADES
       float facing = mix(0.4, 1.0, smoothstep(5.0, 26.0, away));
+      if (vegetable) wide = min(0.047, wide * (2.1 + 28.0 * aTint.r * (1.0 - aTint.r)));
     #else
       float facing = smoothstep(0.0036, 0.0022, wide);
     #endif
@@ -205,6 +235,7 @@ const VERTEX = /* glsl */ `
       float straw = smoothstep(0.24, 0.76, dry + (aTint.g - 0.5) * 0.6 + (own - 0.5) * 0.35 + (up - 0.6) * 0.2 - marsh * 0.3 - wood * 0.12);
       vec3 blade = mix(mix(vec3(0.35, 0.41, 0.20), vec3(0.54, 0.56, 0.29), aTint.b), mix(vec3(0.70, 0.58, 0.35), vec3(0.89, 0.79, 0.54), aTint.b), straw);
       vec3 ground = colour * mix(0.62, 1.25, up);
+      if (vegetable) blade = mix(vec3(0.20, 0.30, 0.145), vec3(0.50, 0.595, 0.32), 0.72 * up + 0.28 * own);
       pigment = mix(ground, toLinear(blade) * mix(mix(0.36, 0.62, straw), 1.14, up), mix(0.62, 0.2, melt) * mix(0.4, 1.0, seen));
       pigment = mix(pigment, colour, melt * 0.75);
     #else
@@ -444,7 +475,7 @@ export class Meadow {
     };
     this.front = picture(); this.back = picture();
     this.shared = {
-      ...uniforms, uTileFade: { value: 1 }, uTime: worldTime, uLand: { value: this.front.land.texture }, uColour: { value: this.front.colour.texture }, uMapAt: { value: new THREE.Vector3(0, 0, 1) },
+      ...uniforms, ...yards.uniforms, uTileFade: { value: 1 }, uTime: worldTime, uLand: { value: this.front.land.texture }, uColour: { value: this.front.colour.texture }, uMapAt: { value: new THREE.Vector3(0, 0, 1) },
       uForum: { value: new THREE.Vector3(0, 0, 1) }, uPixel: { value: 0.0005 }, uReach: { value: half },
     };
     for (const plan of plans) {

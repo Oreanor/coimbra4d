@@ -21,6 +21,7 @@ export const PALETTE: Record<string, string> = {
   plasterDark: '#5a5552',
   // underfoot
   paving: '#a89c84', cobbles: '#9a9080', earth: '#a68d68', sand: '#c9b78f', gravel: '#b8ab90', asphalt: '#6c6a68', busAsphalt: '#aa4939', concrete: '#c3beb2',
+  slabPale: '#b0a48c', slabWorn: '#a0947d',
   hotelGlass: '#447582', hotelSpandrel: '#315665',
   setts: '#cdc6b8', settsDark: '#77726b',
   marble: '#ddd6c8', brick: '#a8664a', gold: '#c9a24a', water: '#5d7f86', hedge: '#6d8350', leaf: '#7c9455',
@@ -41,8 +42,16 @@ export const PALETTE: Record<string, string> = {
   // pots and jars: the red clay of the place, pale clay from the south
   clay: '#a5735a', clayPale: '#c9b08c',
   bronze: '#4b4a4b', bronzeShadow: '#242326', bronzeWorn: '#5d5956', bronzePatina: '#4b685f',
+  bridgeTeal: '#258298',
   pitch: '#486f52',
 };
+/** Older snapshots keep fewer rooms lit: tallow and oil were dear, and not spent for show. */
+export function candleShare(year: number, rich: boolean) {
+  if (year >= 2020) return rich ? 0.2 : 0.11;
+  if (year >= 1900) return rich ? 0.16 : 0.08;
+  const spare = year >= 1870 ? 1 : year >= 1770 ? 0.7 : year >= 1660 ? 0.48 : year >= 1500 ? 0.34 : year >= 1185 ? 0.24 : year >= 1000 ? 0.18 : 0.14;
+  return (rich ? 0.09 : 0.032) * spare;
+}
 /** Night emission. By day these paints have exactly their ordinary colour and surface. */
 export const CANDLE: Record<string, number> = {
   darkCandle: 0.46, glassCandle: 0.46, darkCandles: 1.24, glassCandles: 1.24,
@@ -53,10 +62,11 @@ export const MIRRORS: Record<string, number> = { glassClear: 0.22, glassRoof: 0.
 /** (tileOld, tilePale: rows of tiles too, whatever the engine makes of their names) */
 /** Metres to a tile of the pattern, where it is not the engine's: small stones underfoot, not the long blocks of a wall. */
 export const TILE: Record<string, number> = { rubbleSe: 1.7, cobbles: 0.9, setts: 0.7, settsDark: 0.7, rubbleWarm: 1.7, rubbleGrey: 1.7, rubbleDark: 1.7, dressed: 2.5, dressedPale: 2.5 };
-export const AS: Record<string, string> = { busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
+export const AS: Record<string, string> = { bridgeTeal: 'iron', busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
 
 AS.bronzePatina = 'bronze';
 AS.pitch = 'leaf';
+AS.slabPale = AS.slabWorn = 'paving';
 AS.plasterDark = 'white';
 for (const name of Object.keys(CANDLE)) {
   const base = name.replace(/Candles?$/, '');

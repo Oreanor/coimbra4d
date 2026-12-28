@@ -10,7 +10,7 @@ import { facade, ledge, shaped, round, v3, type Detail, type Facade } from './mo
 // MEASURED. Plan: the outline on today's map (OpenStreetMap), split from the house of the 1940s to its left by the municipal air photograph of
 // 2024. Heights: the laser survey of 2024 (cornice of the drum 21.0 m over the avenue, ridge 23.4, foot of the lantern 27) and, for what lies
 // between, Street View of 9.2026 (the river side, the tower) and 5.2014 (Rua da Sota), reckoned back through the camera's place: good to 0.2 m.
-// SEEN. The forms: the same pictures, and docs/coimbra-timeline/images: portugal-269 (1925-27), coimbra-105, commons-102, portugal-1076 and
+// SEEN. The forms: the same pictures, and sites/coimbra-timeline/images: portugal-269 (1925-27), coimbra-105, commons-102, portugal-1076 and
 // 1008 (1937, mirrored), portugal-905 (1958), makers-51 (1954-70).
 // GUESSED. The two upper storeys on Rua da Sota away from the middle; the face of the winged figure and what it holds; the wall to the left,
 // blank over the lower house that stood there; the terrace of 1934 behind its first pillars; the colours of 1934 (all its pictures are grey).

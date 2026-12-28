@@ -197,7 +197,9 @@ export const LURDES_KINDS: Record<string, Builder> = {
     // ── the south edge of the yard: a low wall, under it a walk before the great hall ─────
     const terrace = down([[5, -34], [-7, -34], [WING, -34]], -3.5);
     face(kit, 'white', 'S', -33.1, WING, 6, -0.6, 0.78); face(kit, 'white', 'N', -32.75, WING, 5.9, 0, 0.78); level(kit, 'white', WING, 5.9, -33.1, -32.75, 0.78); level(kit, 'concrete', WING, 6, -33.1, -29.7, -0.6, true);
-    face(kit, far ? 'dark' : 'glass', 'S', -29.7, WING, 6, terrace, -0.6); face(kit, 'white', 'W', WING, -33.1, -29.7, terrace, -0.6); face(kit, 'white', 'E', 6, -33.1, -29.7, terrace, -0.6);
+    // The glazing and its bars both stop at the terrace slab.
+    face(kit, 'concrete', 'S', -29.7, WING, 6, terrace, -3.42);
+    face(kit, far ? 'dark' : 'glass', 'S', -29.7, WING, 6, -3.42, -0.6); face(kit, 'white', 'W', WING, -33.1, -29.7, terrace, -0.6); face(kit, 'white', 'E', 6, -33.1, -29.7, terrace, -0.6);
     level(kit, 'concrete', WING, 6, -34.6, -29.7, -3.42); face(kit, 'concrete', 'S', -34.6, WING, 6, terrace, -3.42);
     if (!far) { for (const x of [-14.4, -9.27, -4.15, 0.98]) block(kit, 'white', x - 0.25, x + 0.25, -30, -29.7, -3.42, -0.6, [false, false]); const { f } = looking(kit, 'S', -29.7); kit.material = 'iron'; if (near) for (let u = -5; u < 19; u += 1.28) f.panel(u - 0.03, u + 0.03, -3.42, -0.6, 0.05); }
 

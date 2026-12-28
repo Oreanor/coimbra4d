@@ -8,7 +8,7 @@ import type { Monument } from '../lib/town/city.ts';
 import { COURT, EAST, HIGH, HOME, LOW, NOVO_KINDS, PLAN, state, WEST } from '../lib/town/monuments/colegioNovo.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 
-// Colégio Novo: docs/coimbra-timeline/dossiers/novo-brief.md
+// Colégio Novo: sites/coimbra-timeline/dossiers/novo-brief.md
 const rows = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')) as Monument[]).filter((m) => m.id.startsWith('colegio-novo')), row = (id: string) => rows.find((m) => m.id === id)!;
 const college = rows.filter((m) => m.kind === 'colegioNovo'), back = frameOf([...HOME.at], HOME.turn, HOME.floor).invert();
 /** The corners of its triangles as [u, v, y] of the college, by material. */

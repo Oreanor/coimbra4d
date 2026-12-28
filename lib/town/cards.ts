@@ -19,7 +19,7 @@ export type Moment = Fact & {
 /** Whose it was, `from` a year `to` another (none: not known when, or to this day), and how it came to them. */
 export type Owner = Fact & { from?: number; to?: number; about?: boolean; who: Text; how?: Text };
 export type Source = { id: string; author?: string; title: string; year?: number; /** pages or figures the facts stand on */ page?: string; url?: string; /** what of it we have read: all, the pages named, or only what another quotes */ read: 'whole' | 'pages' | 'quoted';
-  /** our own copy, a path from docs/coimbra-timeline (library/keep.py makes it); if there is none, why */ file?: string; closed?: string };
+  /** our own copy, a path from sites/coimbra-timeline (library/keep.py makes it); if there is none, why */ file?: string; closed?: string };
 export type Kind = 'palace' | 'manor' | 'quinta' | 'monastery' | 'convent' | 'college' | 'church' | 'chapel' | 'tower' | 'castle' | 'gate' | 'bridge' | 'aqueduct' | 'fountain' | 'hospital' | 'theatre' | 'market' | 'station' | 'factory' | 'villa' | 'garden' | 'square' | 'other';
 export type Card = {
   id: string; kind: Kind;
@@ -48,7 +48,7 @@ export type Card = {
   told: Text;
   /** for those who draw it: how it looked from a year to another; size, floors, roofs, colours, what stood where. English */
   looks: (Fact & { from: number; to?: number; text: string })[];
-  /** pictures of docs/coimbra-timeline/images, the best first: folder/file */
+  /** pictures of sites/coimbra-timeline/images, the best first: folder/file */
   pictures?: string[];
   /** what nobody knows, or where the books disagree. English */
   open: string[];

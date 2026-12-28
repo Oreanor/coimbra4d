@@ -3,7 +3,7 @@ import { archCurve, DOWN, facade, UP, v3, type Facade, type Hole, type V3 } from
 
 // The carved pieces the front of Santa Cruz repeats: mouldings run along an arch, leaf balusters, budded crosses, crockets, canopies, robed
 // figures. Each a few faces, for they are many: what is carved shows by its shape in the light. Shapes by the photograph of 1 April 2026
-// (K. Wang, docs/coimbra-timeline/library/commons-santa-cruz/front-wang-2026); sizes by docs/coimbra-timeline/dossiers/santa-cruz-brief.md.
+// (K. Wang, sites/coimbra-timeline/library/commons-santa-cruz/front-wang-2026); sizes by sites/coimbra-timeline/dossiers/santa-cruz-brief.md.
 
 export type P2 = [number, number];
 const TAU = Math.PI * 2;

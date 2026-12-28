@@ -249,7 +249,7 @@ export function coping(f: Facade, u0: number, u1: number, low: number, top: numb
 }
 export type CloisterLook = { bays: readonly [number, number]; walk: number; floor?: number; arch?: 'round' | 'pointed' | 'twin'; top?: number; roofTop?: number; upper?: number; stone?: string; yard?: string; well?: boolean; /** what lies on the walks: tiles, or the floor of a terrace */ roof?: string; /** walls round it too, of this, where no range stands: b, r, f, l */ outside?: readonly [string, string] };
 /** A cloister: the open court, arches on its four sides one can walk behind, a lean-to roof (or an upper gallery) over the walks. */
-export function cloister(kit: MeshKit, open: Box, detail: Detail, o: CloisterLook) {
+export function cloister(kit: MeshKit, open: Box, detail: Detail, o: CloisterLook & { westAccessX?: number }) {
   const [x0, z0, x1, z1] = open, { bays, walk, floor = 0, arch = 'round', top = 4.6, roofTop = top + 1.6, upper = 0, stone = 'stone', yard = 'earth', well = true, roof = 'tile', outside } = o, Y = (y: number) => floor + y;
   const outer: Box = [x0 - walk, z0 - walk, x1 + walk, z1 + walk];
   kit.material = yard; flat(kit, open, Y(0.03));
@@ -261,6 +261,11 @@ export function cloister(kit: MeshKit, open: Box, detail: Detail, o: CloisterLoo
   for (const [i, { f, half }] of courtFaces(kit, open).entries()) {
     const n = bays[i % 2], w = half * 2 / n, pointed = arch !== 'round', r = w / 2 - 0.42, spring = pointed ? top * 0.42 : top * 0.5, rise = pointed ? Math.min(r * 1.35, top * 0.42) : Math.min(r, top * 0.36);
     const holes = Array.from({ length: n }, (_, k): Hole => ({ u: -half + (k + 0.5) * w, half: r, y0: Y(0.7), spring: Y(spring), rise }));
+    if (i === 2 && o.westAccessX != null) {
+      const access = o.westAccessX;
+      const k = holes.findIndex(q => Math.abs(f.at(q.u, 0, 0).x - access) < r);
+      if (k >= 0) holes[k] = { ...holes[k], y0: Y(.12) };
+    }
     kit.material = stone;
     if (detail > 0) { f.panel(-half, half, Y(-0.5), Y(top), 0); kit.material = 'dark'; for (const q of holes) if (detail === 1) f.fill(q, 0.05, 4); if (detail === 2) f.panel(-half + 0.6, half - 0.6, Y(0.9), Y(spring + rise * 0.6), 0.05); }
     else if (arch !== 'twin') { f.wall(-half, half, Y(-0.5), Y(top), holes, 8, { depth: 0.6, reveal: 'stoneDark' }); back(f, half, holes, Y(-0.5), Y(top)); }

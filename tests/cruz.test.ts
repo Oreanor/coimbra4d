@@ -44,9 +44,9 @@ test('nobody looks into a building from outside', () => {
 test('what a building is, year by year', () => {
   const at = (ids: string[], year: number) => ids.filter((id) => by(id) && stands(by(id), year));
   const saints = ['sao-domingos-begun', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos', 'sao-domingos-friary'];
-  assert.deepEqual(YEARS.map(({ year }) => at(saints, year).join('+')), ['', '', '', '', '', 'sao-domingos-begun+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos']);
-  const sick = ['enfermaria-de-santa-cruz-first', 'enfermaria-de-santa-cruz']; assert.deepEqual(YEARS.map(({ year }) => at(sick, year).length), [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]);
-  for (const [id, years] of [['paco-da-rainha', [1500]], ['hospicio-da-rainha', [1500]], ['sao-francisco-ponte-church', [1500, 1570]]] as const) assert.deepEqual(YEARS.filter(({ year }) => stands(by(id), year)).map(({ year }) => year), years, id);
+  assert.deepEqual(YEARS.map(({ year }) => at(saints, year).join('+')), ['', '', '', '', '', '', 'sao-domingos-begun+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos']);
+  const sick = ['enfermaria-de-santa-cruz-first', 'enfermaria-de-santa-cruz']; assert.deepEqual(YEARS.map(({ year }) => at(sick, year).length), [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]);
+  for (const [id, years] of [['paco-da-rainha', [1395, 1500]], ['hospicio-da-rainha', [1395, 1500]], ['sao-francisco-ponte-church', [1395, 1500, 1570]]] as const) assert.deepEqual(YEARS.filter(({ year }) => stands(by(id), year)).map(({ year }) => year), years, id);
 });
 test('one building keeps its place and its floor through its looks', () => {
   // (the street before São Domingos rose by 1.1 m in the 19th century, and the doors broken through its wall later are laid on that)

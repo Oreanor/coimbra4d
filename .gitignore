@@ -37,50 +37,53 @@ __pycache__/
 /public/.new/
 
 # public/ и data/ НЕ исключены: без них приложение не запустится,
-# а перепечь public/ без исходников из docs/ нельзя.
+# а перепечь public/ без исходников из sites/ нельзя.
 
 # ── Доки: в репозитории только своё ───────────────────────────
 # Тексты, таблицы, скрипты и JSON остаются. Книги, сканы, фото,
 # ортофото и базы (около 24 ГБ, в основном чужое) живут только на диске.
-/docs/**/*.pdf
-/docs/**/*.jpg
-/docs/**/*.jpeg
-/docs/**/*.png
-/docs/**/*.webp
-/docs/**/*.gif
-/docs/**/*.tif
-/docs/**/*.tiff
-/docs/**/*.img
-/docs/**/*.npz
-/docs/**/*.gpkg
-/docs/**/*.zip
-/docs/**/*.sqlite
+/sites/**/*.pdf
+/sites/**/*.jpg
+/sites/**/*.jpeg
+/sites/**/*.png
+/sites/**/*.webp
+/sites/**/*.gif
+/sites/**/*.tif
+/sites/**/*.tiff
+/sites/**/*.img
+/sites/**/*.npz
+/sites/**/*.gpkg
+/sites/**/*.zip
+/sites/**/*.sqlite
 
 # картинки досье нужны самим текстам, их около 10 МБ
-!/docs/coimbra-timeline/dossiers/**/*.jpg
-!/docs/coimbra-timeline/dossiers/**/*.png
-!/docs/coimbra-timeline/dossiers/**/*.webp
+!/sites/coimbra-timeline/dossiers/**/*.jpg
+!/sites/coimbra-timeline/dossiers/**/*.png
+!/sites/coimbra-timeline/dossiers/**/*.webp
 
 # кэш каталога: поисковая база, OCR, пробы
-/docs/catalog/.cache/
+/sites/catalog/.cache/
 
 # Библиотека: скачанные книги и страницы вместе с их текстом.
 # Остаются список источников, свои скрипты и заметки.
-/docs/coimbra-timeline/library/**
-!/docs/coimbra-timeline/library/**/
-!/docs/coimbra-timeline/library/sources.json
-!/docs/coimbra-timeline/library/*.sh
-!/docs/coimbra-timeline/library/**/*.py
-!/docs/coimbra-timeline/library/**/README.md
-!/docs/coimbra-timeline/library/research-*/LIST.md
-!/docs/coimbra-timeline/library/**/facts.md
-/docs/coimbra-timeline/library/found/
-/docs/coimbra-timeline/library/web/
+/sites/coimbra-timeline/library/**
+!/sites/coimbra-timeline/library/**/
+!/sites/coimbra-timeline/library/sources.json
+!/sites/coimbra-timeline/library/*.sh
+!/sites/coimbra-timeline/library/**/*.py
+!/sites/coimbra-timeline/library/**/README.md
+!/sites/coimbra-timeline/library/research-*/LIST.md
+!/sites/coimbra-timeline/library/**/facts.md
+/sites/coimbra-timeline/library/found/
+/sites/coimbra-timeline/library/web/
 
 # полные распознанные тексты чужих книг: Loureiro 1960, Rossa 2001
-/docs/catalog/loureiro-*-ocr.js
-/docs/catalog/rossa-ocr.json
+/sites/catalog/loureiro-*-ocr.js
+/sites/catalog/rossa-ocr.json
 
 # Local compiler state and immutable production map assets
 /.map-cache/
 /public/maps/
+
+/library/
+/docs/

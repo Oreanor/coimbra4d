@@ -48,7 +48,13 @@ test('the street of every arch goes through its opening, in every year it stands
     const m = town.find((it) => it.id === id)!, a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), years = seen(id); assert.ok(years.length, `${id} is seen in no year`);
     for (const year of years) {
       const way = streets.filter((s) => name.test(s.id) && (s.from ?? -Infinity) <= year && year < (s.to ?? Infinity)); assert.equal(way.length, 1, `${id}, ${year}: ${way.map((s) => s.id)}`);
-      let line = way[0].line; if (id === 'bridge-gate') { const [p, q] = line, l = Math.hypot(p[0] - q[0], p[1] - q[1]); line = [[p[0] + (p[0] - q[0]) / l * 30, p[1] + (p[1] - q[1]) / l * 30], ...line]; } // (the bridge goes on over the land)
+      let line = way[0].line;
+      if (id === 'bridge-gate') {
+        // The second arch straddles the lateral exit onto the Rossio, after the turn inside the tower.
+        const [p, q] = line, l = Math.hypot(p[0] - q[0], p[1] - q[1]);
+        const x = (q[0] - p[0]) / l, z = (q[1] - p[1]) / l;
+        line = [0, 13].map(d => [p[0] - 9.49 * x + d * z, p[1] - 9.49 * z - d * x] as [number, number]);
+      }
       const own = line.map(([x, z]) => [(x - m.at[0]) * oz - (z - m.at[1]) * ox, (x - m.at[0]) * ox + (z - m.at[1]) * oz]);
       for (const v of [0, -m.size[1]]) {
         const u = own.slice(1).flatMap((q, i) => { const p = own[i]; return (p[1] - v) * (q[1] - v) <= 0 && p[1] !== q[1] ? [p[0] + (q[0] - p[0]) * (v - p[1]) / (q[1] - p[1])] : []; });

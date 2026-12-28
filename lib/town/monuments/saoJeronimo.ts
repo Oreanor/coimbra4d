@@ -1,3 +1,5 @@
+import { dormitoryOverlap } from './altaCourts.ts';
+import { pierce } from './cruzPassages.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { jeronimoRoof } from './altaRoofs.ts';
@@ -10,7 +12,7 @@ import { belfry, crossOn, facade, footOf, front, ledge, portal, rail, rim, ring,
  *   jeronimoChurch: look.state 'church' (to 1871; the outside after Lobo 1999, p. 63: gables, corner piers with balls, a bell tower over the stair on
  *     the left), 'wards' (three rows of windows and a low roof), 'mansard' (one storey more in the roof, about 1920).
  *   jeronimoHouse: the entrance side with the cloister. look.state 'plain' (before the works of João V's time: a guess) or 'baroque'.
- *   jeronimoDormitory: look.floors 2, or 3 since about 1920.
+ *   jeronimoDormitory: look.floors 2, or 3 after the phased replacement of the attic in 1928–32.
  */
 const SKIN: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
 
@@ -106,9 +108,36 @@ const jeronimoHouse: Builder = (kit, it, ground, detail) => {
 };
 
 const jeronimoDormitory: Builder = (kit, it, ground, detail, year) => {
-  const [w, d] = it.size, X = w / 2, three = it.look?.floors === 3, E = three ? 15.6 : 11.4, rise = 3.3, T = detail === 2, foot = footOf(ground, [-X, -d, X, 0]);
+  const restore=pierce(kit,year,0,0,0,[[...dormitoryOverlap,4.55]]);
+  try { drawDormitory(kit,it,ground,detail,year); } finally { restore?.(); }
+};
+const drawDormitory: Builder = (kit, it, ground, detail, year) => {
+  const [w, d] = it.size, X = w / 2, hospital = year >= 1886, three = year >= 1931 && it.look?.floors === 3, E = three ? 15.6 : 11.4, rise = 3.3, T = detail === 2, foot = footOf(ground, [-X, -d, X, 0]);
   const rows: Row[] = [window(0.7, 2.9, 0.6, { bars: [2, 4], head: 'ledge' }), window(6.1, 2.9, 0.6, { bars: [2, 4], head: 'ledge' }), ...(three ? [window(10.9, 2.7, 0.6, { bars: [2, 4], head: 'ledge' })] : [])];
-  wing(kit, { box: [-X, -d, X, 0], eaves: E, rise, skin: SKIN, rows, step: 5.2, bands: [[5.1, 0.28, 0.12]], quoins: 0.9, cellar: false, far: 5 }, ground, detail);
+  wing(kit, { box: [-X, -d, X, 0], eaves: E, rise, skin: SKIN, rows, hide: hospital ? 'fl' : '', step: 5.2, bands: [[5.1, 0.28, 0.12]], quoins: 0.9, cellar: false, far: 5 }, ground, detail);
+  // Costa Simões's 55 m, 5 + 3 + 5 front (coimbra-464, Lobo pp.146–147)
+  // faces the common yard, not the public street. A later operating room
+  // obscures the south end of this run. Keep the historic footprint.
+  if (hospital) {
+    const f = facade(kit, 0, 0, 0, 1), end = -X + 55;
+    front(f, -X, end, foot, E, [{ y: 0.28, t: 3.48, w: 0.8, back: 'door' }, ...rows.slice(1)], SKIN, detail, { n: 13, land: ground, cellar: false });
+    front(f, end, X, foot, E, rows, SKIN, detail, { step: 5.2, land: ground, cellar: false });
+    kit.material = 'stone';
+    if (!T) for (const j of [5, 8]) {
+      const u = -X + 55 * j / 13;
+      f.block(u - 0.29, u + 0.29, foot, E, 0, 0.21);
+    }
+    // Three windows and the terrace at the north end, 8.80 by 3.60 m.
+    const north = facade(kit, -X, -d / 2, -1, 0);
+    front(north, -d / 2, d / 2, foot, E, rows, SKIN, detail, { n: 3, land: ground, cellar: false });
+    kit.material = 'stone';
+    north.block(-4.4, 4.4, 4.73, 5.08, 0, 3.6);
+    for (const u of [-4, 0, 4]) north.block(u - 0.32, u + 0.32, foot, 4.73, 2.85, 3.49);
+    if (!T) {
+      rail(north, -4.4, 4.4, 5.08, 0.98, 3.49, 'iron', detail, false);
+      for (const s of [-1, 1]) rail(facade(kit, -X - 1.8, -d / 2 + s * 4.3, 0, s), -1.8, 1.8, 5.08, 0.98, 0, 'iron', detail, false);
+    }
+  }
   // the stone wall under it on the east, with five towers up to a terrace each; the middle two are a hollow one with an arch and a round one
   const b = facade(kit, 0, -d, 0, -1); kit.material = 'stoneOld'; b.panel(-X, X, foot, -0.2, 0.12);
   for (const [u, half, out, how] of [[-31.3, 1.8, 3.5, ''], [-20.7, 2.75, 2.8, 'arch'], [-8.6, 1.6, 4.3, ''], [7.8, 2.5, 3, 'round'], [23.8, 2.2, 4.4, '']] as const) {
@@ -120,7 +149,7 @@ const jeronimoDormitory: Builder = (kit, it, ground, detail, year) => {
     if (T) continue;
     for (const [e, a, c] of [[b.at(u, 0, out - 0.1), half, 0], [b.at(u - half + 0.1, 0, out / 2), out / 2, -1], [b.at(u + half - 0.1, 0, out / 2), out / 2, 1]] as const) { const g = c ? facade(kit, e.x, e.z, -c, 0) : facade(kit, e.x, e.z, 0, -1); rail(g, -a + 0.05, a - 0.05, top, 0.95, 0, 'iron', detail, false); }
   }
-  if (detail < 2 && year >= 1871) for (let i = 0; i < 8; i++) { const u = -X + 7 + i * (w - 14) / 7, y = E + 0.5; dormer(b, u, y, 1.15, 0.42, 3.2, -1, detail); }
+  if (detail < 2 && hospital && !three) for (let i = 0; i < 8; i++) { const u = -X + 7 + i * (w - 14) / 7, y = E + 0.5; dormer(b, u, y, 1.15, 0.42, 3.2, -1, detail); }
 };
 
 export const JERONIMO_KINDS: Record<string, Builder> = { jeronimoChurch, jeronimoHouse, jeronimoDormitory };

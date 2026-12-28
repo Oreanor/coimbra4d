@@ -504,7 +504,7 @@
    "page": "roofs and ground round the chapel, on a grid of one metre",
    "url": "https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/",
    "read": "pages",
-   "closed": "the point cloud is too large to keep here; its grids are made anew by docs/coimbra-timeline/data-in/lidar_grid.py"
+   "closed": "the point cloud is too large to keep here; its grids are made anew by sites/coimbra-timeline/data-in/lidar_grid.py"
   },
   {
    "id": "plan34",

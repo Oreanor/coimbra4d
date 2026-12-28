@@ -8,7 +8,7 @@ import type { Monument } from '../lib/town/city.ts';
 import { BALCONIES, BAY, EAST_BAYS, EAST_DOORS, FIRST, GATE, HOME, INQUISITION_KINDS, NORTH_ARCHES, NORTH_EAVES, PASSAGE, SHOPS, SOUTH_EAVES, STEP, WING_ARCHES, WING_WINDOWS } from '../lib/town/monuments/inquisition.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 
-// The Inquisition: docs/coimbra-timeline/dossiers/inquisition-brief.md
+// The Inquisition: sites/coimbra-timeline/dossiers/inquisition-brief.md
 const rows = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')) as Monument[]).filter((m) => m.kind === 'inquisition'), row = (part: string) => rows.find((m) => m.look?.part === part)!;
 const stands = (year: number) => rows.filter((m) => m.from <= year && (m.to ?? Infinity) > year), home = frameOf(HOME.at, HOME.turn, 0).invert();
 /** The corners of its triangles, along the street, over the sea and out to the street, by material. */

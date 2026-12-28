@@ -4,7 +4,7 @@ import { stands } from './city.ts';
 import { groundsOf, roadway, type Green } from './greens.ts';
 
 // The trees of today's town, one by one, as the air photographs of 2023 and 2025 have them (data/crowns.json.gz, made by
-// docs/coimbra-timeline/data-in/crowns.py). Within their reach nothing else that is a tree is planted by rule: where the
+// sites/coimbra-timeline/data-in/crowns.py). Within their reach nothing else that is a tree is planted by rule: where the
 // photograph has none there is none. What kind a tree is no photograph tells: it is taken from the list of the park or the
 // avenue it stands in (data/greens.json), else from what is common there, and must be able to have so broad a crown.
 

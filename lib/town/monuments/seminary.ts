@@ -5,7 +5,7 @@ import { belfry, crossOn, facade, finial, footOf, front, ledge, pilaster, portal
 
 /**
  * The Seminary on its hill, 1748-65. Its front off a postcard of about 1905 (Godinho de Mattos; no. 542 of the owner's album), set square by
- * today's outline of 57.7 m; the same in O Occidente of 1889 and on Alvao's plate (docs/coimbra-timeline/images). Heights to about half a metre.
+ * today's outline of 57.7 m; the same in O Occidente of 1889 and on Alvao's plate (sites/coimbra-timeline/images). Heights to about half a metre.
  *   KNOWN: a long front of two floors and an attic, cut by flat piers; two bell towers over it, 15.4 m from its middle, a clock under each; in the
  *   middle a gable on a great arch over the door, a balcony, the arms. Behind it the church's many-sided roof with a lantern and a ball.
  *   GUESSED: how deep the church stands, its walls in the court; the wings' windows to the back.

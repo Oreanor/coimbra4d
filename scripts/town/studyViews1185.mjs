@@ -153,12 +153,12 @@ const out = manual ? 'output/coimbra-1500/coimbra-1185-1500-56-views.png' : revi
 mkdirSync(later ? 'output/coimbra-1500' : 'output/coimbra-1185', { recursive: true });
 await sharp(Buffer.from(svg)).composite(art).png().toFile(out);
 // The shared dossier should work on a checkout without the local output/ directory.
-if (later) copyFileSync(out, 'docs/coimbra-timeline/dossiers/'+out.split('/').at(-1));
+if (later) copyFileSync(out, 'sites/coimbra-timeline/dossiers/'+out.split('/').at(-1));
 
 // For visual inspection of individual houses, fit the same camera to the
 // visible mesh in BOTH years. Do not frame each year independently.
 async function closeUps() {
-  const cases=readFileSync('docs/catalog/facts/coimbra-1185-1500-56.tsv','utf8')
+  const cases=readFileSync('sites/catalog/facts/coimbra-1185-1500-56.tsv','utf8')
     .trimEnd().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
   if (cases.length!==56) throw Error('Run study1500.mjs first');
   const W=448,H=264,stride=H+60,width=4*(W+14)+58,height=150+14*stride+40;
@@ -210,7 +210,7 @@ async function closeUps() {
     }
     caption(36,height-33,19,'Показаны только выбранные дома. Со стороны улицы передний план отсечён в 1,55 м от фасада. Масштаб одинаков внутри каждой пары.','#705438');
     const page='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><rect width="100%" height="100%" fill="#fbf8ef"/><g font-family="Arial">'+text.join('')+'</g></svg>';
-    const path='docs/coimbra-timeline/dossiers/coimbra-1185-1500-56-'+(first/14+1)+'.png';
+    const path='sites/coimbra-timeline/dossiers/coimbra-1185-1500-56-'+(first/14+1)+'.png';
     await sharp(Buffer.from(page)).composite(tiles).png().toFile(path);
   }
 }

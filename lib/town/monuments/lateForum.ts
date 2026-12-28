@@ -1,10 +1,10 @@
 // Local frame and metres of roman.ts. Study of a single possible state, not the date of the collapse.
 // Silva 2015 I pp.100–101, 146–150, 324, II fig.142. Everything above the platform is a guess.
-// See docs/catalog/facts/coimbra-650.md and docs/catalog/forum-650/README.md.
+// See sites/catalog/facts/coimbra-650.md and sites/catalog/forum-650/README.md.
 import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { facade, turned } from '../../../src/world3d/landmarks/parts.ts';
-import { crate, forumLane } from './roman.ts';
-import { AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS } from './forumPlan.ts';
+import { crate, forumLane, porticoLights, springFeed } from './roman.ts';
+import { AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS, PORTICO_LEVEL } from './forumPlan.ts';
 import type { Builder, MeshKit, Detail } from '../build.ts';
 import type { Ground } from '../city.ts';
 
@@ -18,7 +18,9 @@ function spring(kit: MeshKit, ground: Ground, detail: Detail) {
   const f = facade(kit, x, front, 0, 1);
   const hole = { u: 0, half: 0.96, y0: floor, spring: sill, rise: 0.96 };
   kit.material = 'wallRough';
-  f.wall(-1.59, 1.71, -14, -10.16, [hole], detail ? 6 : 16, { depth: 2, reveal: 'stoneOld', back: 'dark' });
+  f.wall(-1.59, 1.71, -14, -10.16, [hole], detail ? 6 : 16, { depth: 1.92, reveal: 'stoneOld' });
+  springFeed(kit, detail, true);
+  kit.material = 'wallRough';
   crate(kit, x - 1.59, x + 1.71, -14, -10.16, 1.4, front, 'lrt');
   kit.material = 'stoneDark';
   f.surround(hole, 0.26, 0.033, detail ? 6 : 16);
@@ -72,8 +74,13 @@ export const lateForum: Builder = (kit, _it, ground, detail) => {
   wall(-31.1, 31.1, -34.5, -4.85, 0, -1.59, 'paving');
   wall(-31.1, -23.5, -4.85, 0, 0, -1.59, 'stoneOld');
   wall(23.2, 31.1, -4.85, 0, 0, -1.59, 'stoneOld');
-  wall(-23.5, 23.2, -4.85, 0, -1.3, -1.59, 'gravel');
-  wall(-23.5, 23.2, -0.08, 0, 0, -1.3, 'stoneOld');
+  porticoLights(kit, detail, 650);
+  wall(-23.5, 23.2, -4.85, 0, PORTICO_LEVEL, -1.59, 'gravel');
+  // Inferred survival of the central treads at both breaks of level.
+  // Limit the exposed steps to the gap in the surviving eastern wall.
+  for (let i=0;i<6;i++) wall(-1.48,1.48,-35.7-.41*i,i ? -35.7-.41*(i-1) : -34.5,-.2*i,-1.62,'stoneOld');
+  for (let i=0;i<4;i++) wall(-1.5,1.5,-4.85+i*.3,-4.85+(i+1)*.3,PORTICO_LEVEL*i/4,-1.21,'stoneOld');
+  wall(-23.5, 23.2, -0.08, 0, 0, PORTICO_LEVEL, 'stoneOld');
 
   const face = facade(kit, 0, 0, 0, 1);
   const holes = [0, 1, 2].map(i => ({ u: axis(i) + BAY / 2, half: 1.47, y0: 0, spring: 3.63, rise: 1.47 }));
@@ -87,7 +94,7 @@ export const lateForum: Builder = (kit, _it, ground, detail) => {
   wall(axis(0) - 0.7, axis(3) + 0.7, -0.94, 0.09, 6.14, 5.91, 'stoneOld');
   for (const [i, h] of WEST_PIERS.entries()) {
     const x = axis(i);
-    wall(x - 0.61, x + 0.61, -0.85, 0, i < 4 ? 0 : h, -1.3);
+    wall(x - 0.61, x + 0.61, -0.85, 0, i < 4 ? 0 : h, PORTICO_LEVEL);
     if (detail === 2) continue;
     wall(x - 0.46, x + 0.46, 0, 0.49, Math.min(1.07, h), 0, 'stoneOld');
     if (h > 1.22) {

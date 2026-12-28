@@ -5,7 +5,7 @@ import { v3, type V3 } from './medievalKit.ts';
 // The "Casa Medieval", Rua do Sargento-Mor 4-6, and the later house that fills up the tip of its block. How it is built: A. Ginja, The Medieval House of
 // Coimbra, 2019: a triangular plot, a ground floor of stone, door jambs of single blocks, a strong wooden lintel on corbels over two doors, three storeys of
 // timber filled with brick, each jettied over the street before its front only, all of it limed but for the beams.
-//   MEASURED: the front, off six photographs of 2017 and 2025 (docs/coimbra-timeline/dossiers/casa-medieval.md): to about 5 cm within itself, its size as
+//   MEASURED: the front, off six photographs of 2017 and 2025 (sites/coimbra-timeline/dossiers/casa-medieval.md): to about 5 cm within itself, its size as
 //   a whole to 7 %. The front is no plane: it follows the bend of the lane, and every storey bends in its own way; that, more than sagging, is why it looks awry.
 //   LIKELY: the plan behind the front (the outline on today's map), the roofs (after Ginja's model and what of them the photographs show).
 //   GUESS: its colours and windows before the photographs; the house at the tip before the plan of about 1880.

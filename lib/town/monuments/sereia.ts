@@ -61,7 +61,7 @@ export const sereiaGate: Builder = (kit, _it, ground, detail, year) => {
     kit.material = 'stone'; turned(kit, x, 0, [[0.2, 11.7], [0.12, 11.9], [0.2, 12.1], [0, 12.4]], 6);
   }
   // the arches, 0.8 m thick, seen from both sides
-  const spans = [{ u: -2.6, half: 0.62, spring: 2.9 }, { u: 0, half: 1.45, spring: 3.35 }, { u: 2.6, half: 0.62, spring: 2.9 }], m = [10, 6, 3][detail], W = 3.6, high = 4.3;
+  const spans = [{ u: -2.6, half: 0.62, spring: 2.9 }, { u: 0, half: 1.45, spring: 3.35 }, { u: 2.6, half: 0.62, spring: 2.9 }], m = [24, 12, 6][detail], W = 3.6, high = 4.3, impost = 2.98;
   for (const nz of [1, -1]) {
     const f = facade(kit, 0, nz * 0.4, 0, nz);
     kit.material = 'foot'; let from = -W;
@@ -72,15 +72,30 @@ export const sereiaGate: Builder = (kit, _it, ground, detail, year) => {
     f.panel(from, W, 0, high, 0);
     if (T) continue;
     kit.material = 'stone';
-    for (const o of spans) f.surround({ u: o.u, half: o.half, y0: o.spring, spring: o.spring, rise: o.half }, 0.2, 0.08, m);
-    for (const u of [-3.42, -1.72, 1.72, 3.42]) { f.block(u - 0.27, u + 0.27, 0, 0.45, 0, 0.12); f.block(u - 0.27, u + 0.27, 2.75, 2.98, 0, 0.12); if (near) { kit.material = 'limeGrey'; f.panel(u - 0.13, u + 0.13, 0.7, 2.5, 0.03); kit.material = 'stone'; } }
+    for (const o of spans) f.surround({ u: o.u, half: o.half, y0: impost, spring: o.spring, rise: o.half }, 0.2, 0.08, m, o.spring > impost);
+    for (const u of [-3.42, -1.72, 1.72, 3.42]) { f.block(u - 0.27, u + 0.27, 0, 0.45, 0, 0.12); f.block(u - 0.27, u + 0.27, 2.75, impost, 0, 0.12); if (near) { kit.material = 'limeGrey'; f.panel(u - 0.13, u + 0.13, 0.7, 2.5, 0.03); kit.material = 'stone'; } }
     if (near) { kit.material = 'limeGrey'; f.panel(-0.95, 0.95, 5.15, 5.7, 0.06); }
   }
   for (const o of spans) for (let i = 0; i < m; i++) { const [a, b] = [Math.PI * i / m, Math.PI * (i + 1) / m], at = (t: number, z: number) => v3(o.u + Math.cos(t) * o.half, o.spring + Math.sin(t) * o.half, z); kit.material = 'foot'; kit.quad(at(a, -0.4), at(b, -0.4), at(b, 0.4), at(a, 0.4), v3(-Math.cos((a + b) / 2), -Math.sin((a + b) / 2), 0)); }
   kit.material = 'foot'; for (const o of spans) for (const s of [-1, 1]) kit.quad(v3(o.u + s * o.half, 0, -0.4), v3(o.u + s * o.half, 0, 0.4), v3(o.u + s * o.half, o.spring, 0.4), v3(o.u + s * o.half, o.spring, -0.4), v3(-s, 0, 0));
   const c = facade(kit, 0, 0, 0, 1);
-  kit.material = 'limeGrey'; shaped(c, 0, [[1.95, 4.75], [1.75, 5], [1.75, 5.5], ...round(1.75, 5.5, 0.5, near ? 6 : 3)], -0.42, 0.42, true);
-  kit.material = 'stone'; for (const s of [-1, 1]) c.block(s * 2.65 - 0.98, s * 2.65 + 0.98, high, high + 0.25, -0.55, 0.55);
+  // facade.block is open at the back. Both faces are visible from the path.
+  const rear = facade(kit, 0, 0, 0, -1);
+  const slab = (a: number, b: number, low: number, top: number, depth: number) => {
+    c.block(a, b, low, top, -depth, depth);
+    rear.panel(-b, -a, low, top, depth);
+  };
+  const centre = spans[1], seat = centre.spring + centre.half + 0.05;
+  const cornice = 2.65 - 0.98;
+  for (const s of [-1, 1]) {
+    const a = s * centre.half, b = s * cornice;
+    slab(Math.min(a, b), Math.max(a, b), high, seat, 0.4);
+    slab(Math.min(b, s * 1.95), Math.max(b, s * 1.95), high + 0.25, seat, 0.4);
+  }
+  kit.material = 'limeGrey';
+  kit.quad(c.at(-1.95, seat, -0.42), c.at(1.95, seat, -0.42), c.at(1.95, seat, 0.42), c.at(-1.95, seat, 0.42), v3(0, -1, 0));
+  shaped(c, 0, [[1.95, seat], [1.75, 5], [1.75, 5.5], ...round(1.75, 5.5, 0.5, near ? 6 : 3)], -0.42, 0.42, true);
+  kit.material = 'stone'; for (const s of [-1, 1]) slab(s * 2.65 - 0.98, s * 2.65 + 0.98, high, high + 0.25, 0.55);
   if (!T) for (const s of [-1, 0, 1]) {
     // Charity, Faith, Hope
     const x = s * 2.65, y = s ? high + 0.25 : 5.95; kit.material = 'stone'; kit.box(x, 0, y, y + 0.5, 0.36, 0.36); robed(kit, x, 0, y + 0.5, s ? 1.75 : 2, detail);

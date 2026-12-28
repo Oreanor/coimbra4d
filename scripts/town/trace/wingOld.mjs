@@ -23,7 +23,7 @@ export const WIDE = {};
 const OSM = 'line: © OpenStreetMap contributors';
 // The two plans that show the wing before it was built over; only facts are read off them.
 //   C34: "Planta de reconstituição de Coimbra, c. 1934", drawn after the plan of 1934 (Calmeiro 2021, drawing 13); laid on our metres by the houses that stood then, good to some 5 m; it reaches x 2100, z 1050.
-//   P50: "Plano Regulador de Coimbra, Zonamento", 195?: what stood is in black; laid on our metres (docs/coimbra-timeline/data-in/wing_plan.py), good to some 10 to 30 m.
+//   P50: "Plano Regulador de Coimbra, Zonamento", 195?: what stood is in black; laid on our metres (sites/coimbra-timeline/data-in/wing_plan.py), good to some 10 to 30 m.
 const C34 = 'plan of the town about 1934 in Calmeiro 2021', P50 = 'plan of zones of the 1950s, in black what there was', TODAY = 'today’s road on its line, © OpenStreetMap contributors';
 /** An old way that nobody drew before the 1930s. */
 const before = (why) => `guess: ${why}; ${TODAY}`;
@@ -91,7 +91,7 @@ export const OLD = [
   { id: 'linha-da-lousa-portela', osm: [-58043417], spans: [[1906, 1945, 'known', 'road', 5, `the same railway beyond Alto de São João, which it goes through in a tunnel; ${OSM}`]] },
 ];
 /** Rows of today by hand: the Metrobus (Sistema de Mobilidade do Mondego), on the bed of the railway. Its two short underpasses are drawn on the land, as crossings; the tunnel under Alto de São João is not drawn. */
-const BUS = (opened) => `Metrobus, ${opened}; red asphalt, one or two lanes of 3.5 m (docs/coimbra-timeline/data-in/metrobus-2026.json); ${OSM}`;
+const BUS = (opened) => `Metrobus, ${opened}; red asphalt, one or two lanes of 3.5 m (sites/coimbra-timeline/data-in/metrobus-2026.json); ${OSM}`;
 export const BY_HAND = [
   { id: 'cemiterio-dos-olivais', from: 1925, trust: 'known', kind: 'lane', width: 2.5, osm: [-1545645542], source: `the way from the head of the stair into the cemetery of Santo António dos Olivais; ${OSM}; the year is a guess, that of the stair` },
   { id: 'metrobus-cais', from: 2026, trust: 'known', kind: 'road', width: 7, osm: [1379011132], source: BUS('to Portagem since 10 September 2026, from there on since 29 August 2025') },

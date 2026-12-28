@@ -1,12 +1,32 @@
 import type { WorldTileData } from '../../src/world3d/tiles/worldTile.ts';
-import { NEAR_ZOOM } from '../coimbra.ts';
+import { NEAR_ZOOM, nearTiles } from '../coimbra.ts';
 import type { Built } from '../town/squares.ts';
 import type { Relief } from '../town/relief.ts';
 import type { Yards } from '../town/yards.ts';
-import { type MapIndex } from './format.ts';
+import { decode, type MapIndex } from './format.ts';
 
 type Job = { resolve: (value: unknown) => void; reject: (error: Error) => void };
 export type MapStart = Pick<MapIndex, 'land' | 'relief' | 'yards'> & { index: string };
+
+function checked(relief: Relief, grid: number) {
+  const expected = nearTiles();
+  if (relief.grid !== grid || relief.tiles.length !== expected.length ||
+    !expected.every(({ tile }) => relief.tiles.some(t => t.x === tile.x && t.y === tile.y &&
+      t.heights instanceof Float32Array && t.heights.length === (grid + 1) ** 2 && Array.isArray(t.waters))))
+    throw new Error('Wrong relief grid');
+  return relief;
+}
+
+// Heights and water have no meshopt columns. Live editing needs neither the
+// map index nor a second pool of decoder workers for this single small file.
+export async function readRelief(url: string, grid: number, signal: AbortSignal) {
+  try {
+    const response = await fetch(url, { signal });
+    if (!response.ok || !response.body) return null;
+    const bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    return checked(decode<Relief>(new Uint8Array(bytes)), grid);
+  } catch { return null; }
+}
 
 /** A single snapshot. The main thread owns fetch/cancellation and the workers
  * only inflate and restore columns. Never keep a second copy of uploaded meshes. */
@@ -20,6 +40,8 @@ export class MapReader {
   private readonly land: MapStart['land'];
   private readonly first = new Map<string, Promise<WorldTileData | null>>();
   private missing = false;
+  private sizes?: Record<string, number>;
+  blockBytes(key: string) { return this.sizes?.[key]; }
   readonly ground: Promise<Relief | null>;
   readonly chart: Promise<Yards | null>;
 
@@ -28,10 +50,11 @@ export class MapReader {
     this.land = start.land;
     this.index = town ? this.read<MapIndex>(start.index).then(index => {
       if (index.year !== year || index.grid !== grid) throw new Error('Wrong map index');
+      this.sizes = index.blockBytes;
       return index;
     }).catch(error => { this.missing = true; this.failed(error); return null; }) : Promise.resolve(null);
     this.ground = town ? Promise.all([this.index, this.read<Relief>(start.relief)])
-      .then(([index, relief]) => index && relief).catch(error => { this.failed(error); return null; }) : Promise.resolve(null);
+      .then(([index, relief]) => index && checked(relief, grid)).catch(error => { this.failed(error); return null; }) : Promise.resolve(null);
     this.chart = town ? this.read<Yards>(start.yards).catch(error => { this.failed(error); return null; }) : Promise.resolve(null);
     // Begin transfers before the renderer occupies the main thread. The engine
     // will claim each result once, then control concurrency for the rest.

@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { inReach, ROUND } from '../lib/reach.ts';
-import { split } from '../docs/coimbra-timeline/data-in/wing-split.mjs';
+import { split } from '../sites/coimbra-timeline/data-in/wing-split.mjs';
 import { readOutlines } from '../scripts/town/outlines.mjs';
 import { setHouses } from '../scripts/town/plots.mjs';
 import type { City, P } from '../lib/town/city.ts';
 
-// The houses of the wing to the east and south (docs/coimbra-timeline/data-in/wing-AGES.md): the last rows of data/outlines.json.gz, off OpenStreetMap.
+// The houses of the wing to the east and south (sites/coimbra-timeline/data-in/wing-AGES.md): the last rows of data/outlines.json.gz, off OpenStreetMap.
 type Outline = ReturnType<typeof readOutlines>[number];
 /** the old wing of the Quinta da Boavista, a manor (data/cards/quinta-da-boavista.json) */
 const BOAVISTA = (o: Outline) => Math.hypot(o.m[0] - 547, o.m[1] - 2154) < 5;
@@ -52,7 +52,7 @@ test('the years of the wing: few old houses, along the old roads, no estate befo
 });
 
 test('what was looked at one by one is in the file: no garage before the motor car, nothing that is gone, no neighbour swallowed', () => {
-  const data = (f: string) => JSON.parse(readFileSync(new URL(`../docs/coimbra-timeline/data-in/${f}`, import.meta.url), 'utf8')), ways: string[] = data('wing-osm.json').houses.map((h: { way: string }) => h.way), checked = data('wing-checked.json').houses as Record<string, [number, number, number, string, number, number | null, string, string]>;
+  const data = (f: string) => JSON.parse(readFileSync(new URL(`../sites/coimbra-timeline/data-in/${f}`, import.meta.url), 'utf8')), ways: string[] = data('wing-osm.json').houses.map((h: { way: string }) => h.way), checked = data('wing-checked.json').houses as Record<string, [number, number, number, string, number, number | null, string, string]>;
   assert.equal(ways.length, whole.length); assert.equal(new Set(ways).size, ways.length);
   for (const [no, kind] of Object.entries(file.use as Record<string, string>)) if (kind === 'garages') assert.ok(file.houses[+no][0] >= 1946, `garages ${no} of ${file.houses[+no][0]}`);
   for (const way of Object.keys(data('wing-dates.json').out)) assert.ok(!ways.includes(way), `${way} is gone`);

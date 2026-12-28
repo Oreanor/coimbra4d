@@ -11,10 +11,13 @@ import { measured, ORIGIN } from './cruzKit.ts';
 import { UP, boxFaces, facade, turned, v3 } from './medievalKit.ts';
 import { apse, bellGable, cloister, coping, corbels, flat, flight, hole, leanTo, orders, parapet, pierced, pyramid, string, tiled, under, wing, type Box, type Hole } from './medievalParts.ts';
 import { standing, within } from './medievalVolumes.ts';
+import { passages, pierce, returnStair } from './cruzPassages.ts';
+import { gardenSteps, nave as naveFloor, parlour, porch, portal, rise, side, west } from './cruzAccess.ts';
+import { gateWalks, mangaWalks, openBay, REVEAL, WALK_DEPTH, type Arcade } from './cruzArcades.ts';
 
 // The Augustinian monastery of Santa Cruz, founded in 1131, its chancel hallowed about 1150: every part a volume of its own, all in one frame:
 // the west door on the church's floor, looking to the square (W); north is on the left (x < 0), the Cloister of Silence and the ranges there.
-//   KNOWN: the church as rebuilt from 1507 (front 1513-18, portal 1522-31: cruzFront.ts), by the measured brief docs/coimbra-timeline/dossiers/santa-cruz-brief.md;
+//   KNOWN: the church as rebuilt from 1507 (front 1513-18, portal 1522-31: cruzFront.ts), by the measured brief sites/coimbra-timeline/dossiers/santa-cruz-brief.md;
 //   the Cloister of Silence (1517-22): cruzCloister.ts, its ranges by the engine's plan; the Manga fountain (1533).
 //   RESTORED: the ranges on the square and round the Manga garden (plan of 1874, Magne's view of 1796, photographs of about 1890), the bell
 //   tower (photographs before it was brought down on 3 January 1935; 45 m in all).
@@ -38,6 +41,15 @@ export const santaCruz: Builder = (own, it, land, detail, year) => {
   const { kit, ground } = measured('santaCruz', own, it, land);
   if (it.look?.state === 'romanesque') { firstChurch(kit, ground, detail, year); return; }
   const foot = under(ground, [-9.3, -55.9, 19.8, 1.2]);
+  if (year >= 1876) {
+    pierce(kit,year,19.34,ORIGIN.x,ORIGIN.z);
+    const interior = within('santaCruz',own,it,land).kit;
+    passages(interior,19.3,detail,[portal,naveFloor,side]);
+    if (year < 1993) {
+      interior.material='stone';
+      for(let i=0;i<3;i++) interior.box(.49,-.55+i*.4,0,.18+i*.14,1.45,.2);
+    }
+  }
   cruzFront(kit, foot, detail, year); nave(kit, foot, detail, year); eastEnd(kit, foot, detail);
   // the rooms along the north side, seen since the monastery's front gave way to the town hall; before the reliquary hall (1731) the low roof of the chapter house
   if (year >= 1876) { const f = facade(kit, -9.9, -2.9, 0, 1), l = facade(kit, -10.55, -19.45, -1, 0); kit.material = stones(year).wall; f.panel(-0.65, 0.7, foot, 13, 0); kit.material = 'white'; l.panel(-16.55, 16.55, foot, 12.6, 0); facade(kit, -8.8, -36, 0, -1).panel(-1.75, 1.75, foot, 12.6, 0); kit.material = 'tile'; kit.quad(v3(-10.8, 12.5, -36.2), v3(-10.8, 12.5, -2.85), v3(-7.1, 13.9, -2.85), v3(-7.1, 13.9, -36.2), v3(-0.3, 1, 0)); kit.material = 'white'; for (const [z, k] of [[-2.9, 1], [-36, -1]]) kit.tri(v3(-10.55, 12.6, z), v3(-7.1, 12.6, z), v3(-7.1, 13.9, z), v3(0, 0, k)); }
@@ -145,27 +157,89 @@ const COAT = { wall: 'plaster', trim: 'trim', roof: 'tile' };
 /** The Cloister of Silence with the old refectory, dormitory and chapter house round it, as they stand. look.state 'romanesque': the first cloister, until 1517. */
 export const santaCruzCloister: Builder = (own, it, land, detail, year) => {
   const { kit, ground } = within('santaCruzCloister', own, it, land), C = CRUZ.court, floor = C.floor - Y;
+  if (detail < 2) pierce(kit,year,18.3);
+  const routeKit = within('santaCruzCloister',own,it,land).kit;
+  if (detail < 2 && year >= 1535 && year < 1876) passages(routeKit,18.3,detail,[rise]);
   if (it.look?.state === 'romanesque') {
+    passages(routeKit,18.3,detail,[west]);
     // a guess, small enough for the walled close of cruzWalls.ts: walks round a court beside the church, a range on the north and one on the east
-    cloister(kit, [-31.8, -61.3, -10.4, -40.4], detail, { bays: [6, 6], walk: 3.2, floor, arch: 'round', top: 3.9, roofTop: 5.3, outside: ['stoneOld', 'rf'] });
+    // Conjectural access to the well through one existing west bay.
+    cloister(kit, [-31.8, -61.3, -10.4, -40.4], detail, { bays: [6, 6], westAccessX: -26.45, walk: 3.2, floor, arch: 'round', top: 3.9, roofTop: 5.3, outside: ['stoneOld', 'rf'] });
     for (const [b, faces] of [[[-42.4, -68.1, -35, -36.65], 'frl'], [[-42.55, -71.8, -6.65, -64.45], 'frbl']] as [Box, string][]) wing(kit, b, floor + 6.6, floor + 8.8, ground, detail, { wall: 'plaster', tile: 'tileOld', level: floor, faces, rows: [[1.6, 2.6, 0.25], [4.4, 5.7, 0.4]], arched: true });
     return;
   }
   const model = new MeshKit();
   const frame = measured('santaCruzCloister', own, it, land), brief = frame.kit; // (the roof of the walks ends 10.13 over its floor)
+  if (detail < 2) pierce(brief,year,18.34,ORIGIN.x,ORIGIN.z);
   silenceCourt(brief, floor - ORIGIN.y, [-43 - X - ORIGIN.x, -51.2 - Z - ORIGIN.z, -5.6 - X - ORIGIN.x, -18.3 - Z - ORIGIN.z], floor + 10.1, detail, year);
   // the walks' own back walls where no range of theirs stands: to the church, and to the ranges on the square
   model.lift = C.floor; model.material = 'plaster';
   facade(model, -5.6, -34.75, 1, 0).panel(-16.45, 16.45, -3, 10.4, 0); facade(model, -24.3, -18.3, 0, 1).panel(-18.7, 18.7, -3, 10.4, 0);
   for (const f of [facade(model, -5.6, -34.75, 1, 0), facade(model, -24.3, -18.3, 0, 1)]) coping(f, f.out.x ? -16.45 : -18.7, f.out.x ? 16.45 : 18.7, 9.6, 10.4, 0.5, detail < 2);
   refectory(brief, frame.ground, detail);
+  // The garden is higher than Silêncio. Close the strip from the back of
+  // the surviving range to the shortened pools after the east wing went.
+  if (year >= 1935) {
+    kit.material = 'stoneOld';
+    const end = year < 1957 ? -84.8 : -87.8;
+    kit.box(-23.6, (end - 83.5) / 2, -1, floor + 3.9, year < 1957 ? 15.25 : 11.3, (Math.abs(end) - 83.5) / 2 + 0.06);
+  }
   // (the refectory's outer wall and eaves by the sheet of about 1935; its windows there are drawn by hand)
   const inner: Range[] = CLOISTER_RANGES.map((r, i) => ({ ...r, ...(i ? {} : { box: [-56.2, r.box[1], r.box[2], r.box[3]] as Range['box'], eaves: 12.35, ridge: 16.2, dress: 'f' }), ends: (['gable gable', 'gable gable', 'gable hip'][i].split(' ')) as unknown as Range['ends'], hide: '' }));
-  for (const r of inner) range(model, r, detail === 0 ? 1 : detail, COAT);
+  for (const [i,r] of inner.entries()) {
+    // The lower lights were set from the range datum. Keep their sills
+    // above the higher Manga paving without raising the eaves or upper rows.
+    const sill = 24.075 + .8 - 18.3 + Y - r.lift;
+    const rows = i && year >= 1533 ? r.rows?.map(([lo, hi, width], row) => {
+      const up = row ? 0 : Math.max(0, sill - lo);
+      return [lo + up, hi + up, width] as const;
+    }) : r.rows;
+    range(model, { ...r, rows }, detail === 0 ? 1 : detail, COAT);
+  }
   borrow(kit, model);
 };
 
-/** The monastery's front on the square: the dormitory's gable, five bays, the tall block over an open porch, and the court of the gate behind them; from about 1600 until the town hall took its place in 1876. */
+/** The upper lights are blind. Ground-floor arches have a reverse face,
+ * a paved walk and a wall at the back, without opening up the entire wing. */
+function gallery(f: ReturnType<typeof facade>, half: number, foot: number, eaves: number,
+  floor: number, height: number, plan: Arcade, windows: Hole[][], detail: Detail, year: number) {
+  const { kit } = f, bay = 2 * half / plan.bays, ceiling = floor + height + .42;
+  const doors = Array.from({ length: plan.bays }, (_, k) =>
+    hole(-half + (k + .5) * bay, plan.opening, floor, floor + height, height < 3.4 ? 1.1 : 1.5))
+    .filter((_,k) => openBay(plan, plan.axis === 'x' && plan.outward === -1 ? plan.bays - 1 - k : k, year));
+  kit.material = 'plaster';
+  if (detail === 2) {
+    pierced(f, -half, half, foot, eaves, [doors, ...windows], detail);
+    return;
+  }
+  const p = f.at(0, 0, -REVEAL), reverse = facade(kit, p.x, p.z, -f.out.x, -f.out.z);
+  const segments = detail === 0 ? 8 : 4;
+  f.wall(-half, half, foot, ceiling, doors, segments, { depth: REVEAL, reveal: 'stone' });
+  reverse.wall(-half, half, floor - .1, ceiling, doors.map(o => ({ ...o, u: -o.u })).reverse(), segments, {});
+  kit.material = 'stone';
+  if (!detail) for (const door of doors) f.surround(door, .14, .08, 8);
+  kit.material = 'plaster';
+  pierced(f, -half, half, ceiling, eaves, windows, detail, { trim: 'stone', w: .14, depth: .5 });
+  f.panel(-half, half, floor - .25, ceiling, -WALK_DEPTH);
+  kit.material = 'stoneOld';
+  f.block(-half, half, floor - .2, floor + .3, -WALK_DEPTH, -WALK_DEPTH + .07);
+  for (const sign of [-1, 1]) {
+    // Keep the return clear of the adjacent range's gable.
+    const u = sign * (half - .035);
+    kit.quad(f.at(u, floor, -REVEAL), f.at(u, floor, -WALK_DEPTH),
+      f.at(u, ceiling, -WALK_DEPTH), f.at(u, ceiling, -REVEAL), v3(-sign * f.out.z, 0, sign * f.out.x));
+  }
+  kit.material = 'paving';
+  f.block(-half, half, floor - .38, floor, -WALK_DEPTH, -REVEAL);
+  kit.material = 'timber';
+  f.block(-half, half, ceiling, ceiling + .1, -WALK_DEPTH, -REVEAL);
+  for (let k = 1; !detail && k < plan.bays; k++) {
+    const u = -half + k * bay;
+    f.block(u - .09, u + .09, ceiling - .18, ceiling, -WALK_DEPTH, -REVEAL);
+  }
+}
+
+/** The monastery's front on the square: the dormitory's gable, five bays, the tall block over an open porch, and the court of the gate behind them; from about 1530 until the town hall took its place in 1876. */
 /** The porch before the monastery's door: half round, fluted columns under a straight entablature and a dome with a lantern, about 3.6 m wide and 5 m high (told by Mendanha in 1540; drawn by Magne in 1796: Alarcão 2022, Coimbra em 1537, pp. 91-93, figs 37-38). x, z: its middle on the wall. */
 function domedPorch(kit: MeshKit, x: number, z: number, y: number, ground: Ground, detail: Detail) {
   const n = detail ? 9 : 18, low = Math.min(...[-2, 0, 2].map((u) => ground(x + u, z + 2.4)));
@@ -178,6 +252,9 @@ export const santaCruzRanges: Builder = (own, it, land, detail, year) => {
   // its heights by the photographs of 1869 and about 1880 (the brief, part 9): eaves at 18.9 m over the church's sill beside it (the brief says 17.7: both photographs give more), 14.2 m beyond. By then the porch and the columns were gone
   const TALL = 18.9, LOW = 14.24, late = year >= 1860;
   const { kit, ground } = within('santaCruzRanges', own, it, land), R = MONASTERY.ranges, G = MONASTERY.gate, level = (l: number) => l - Y, back = -18.6 - Z;
+  if (detail < 2) returnStair(within('santaCruzRanges',own,it,land).kit,20,detail);
+  pierce(kit,year,20);
+  passages(within('santaCruzRanges',own,it,land).kit,20,detail,[porch,parlour]);
   type W = { box: readonly [number, number, number, number]; lift: number; eaves: number; ridge: number };
   const put = (r: W, long: 'x' | 'z', windows: string, rows: readonly (readonly [number, number, number])[], bay: number, ends: readonly ['gable' | 'hip', 'gable' | 'hip'] = ['gable', 'gable'], z0?: number, faces = 'frbl', x1?: number) => {
     const b = mine(r.box), q: Box = [b[0], z0 ?? b[1], x1 ?? b[2], b[3]];
@@ -186,9 +263,35 @@ export const santaCruzRanges: Builder = (own, it, land, detail, year) => {
   };
   put(R.dormitory, 'z', 'fl', [[1.5, 2.5, 0.5], [4.4, 5.3, 0.5], [6.8, 9, 0.62], [10.4, 12.7, 0.62]], 4, ['gable', 'gable'], back);
   // (their walls towards the court of the gate are the court's own, with its arches)
-  { const b = mine(R.square.box), rows = [[6.4, 7.3, 0.4], [8.3, 10.4, 0.55], [11.3, 13.3, 0.55]] as const, half = (b[2] - b[0]) / 2, n = Math.round((half * 2 - 1.2) / 3.4), w = (half * 2 - 1.2) / n;
-    wing(kit, b, LOW, LOW + 2.7, ground, detail, { wall: 'plaster', long: 'x', windows: 'f', faces: 'frl', rows, bay: 3.4, trim: 'stone', back: 'door' });
+  { const b = mine(R.square.box), bay = late ? 3.4 : 4.5, rows = [[6.4, 7.3, 0.4], [8.3, 10.4, 0.6], [11.3, 13.3, 0.6]] as const, half = (b[2] - b[0]) / 2, n = Math.round((half * 2 - 1.2) / bay), w = (half * 2 - 1.2) / n;
+    wing(kit, b, LOW, LOW + 2.7, ground, detail, { wall: 'plaster', long: 'x', windows: 'f', faces: 'frl', rows: late ? rows : rows.slice(1), bay, trim: 'stone', back: 'door' });
     const f = facade(kit, (b[0] + b[2]) / 2, b[3], 0, 1); if (detail < 2) for (const y of [7.9, 10.95, LOW - 0.36]) string(f, -half, half, y, detail, { h: 0.2, d: 0.1, m: 'stone' });
+    // Magne, 1796. Five axes above six low lights. Keep the cross and
+    // the small pedimented door to the nearest pre-demolition snapshot.
+    if (!late && detail < 2) {
+      for (let j = 0; j < 6; j++) {
+        const a = (j - 2.5) * 3.75;
+        kit.material = 'stone'; f.panel(a - 0.72, a + 0.72, 6.18, 7.32, 0.04);
+        kit.material = 'dark'; f.panel(a - 0.57, a + 0.57, 6.32, 7.18, 0.08);
+      }
+      if (!detail) for (const [bottom, top] of rows.slice(1)) for (let j = 0; j < n; j++) {
+        const a = (j - 2) * w;
+        kit.material = 'iron';
+        for (let i = -2; i <= 2; i++) f.panel(a + i * 0.2 - 0.023, a + i * 0.2 + 0.023, bottom, top, 0.105);
+        for (let y = bottom + 0.32; y < top; y += 0.34) f.panel(a - 0.6, a + 0.6, y, y + 0.04, 0.11);
+      }
+      if (year >= 1777) {
+        const a = -w / 2, t = -half + 1.12;
+        kit.material = 'stone';
+        for (const [r, low, high] of [[0.59, -1, 0.56], [0.44, 0.56, 2.36], [0.63, 2.36, 2.58], [0.49, 2.58, 2.85], [0.13, 2.85, 7.55]]) f.block(a - r, a + r, low, high, 0.8 - r, 0.8 + r);
+        f.block(a - 0.83, a + 0.83, 6.58, 6.82, 0.67, 0.94);
+        f.block(t - 0.96, t + 0.96, -0.5, 2.65, 0, 0.22);
+        kit.material = 'door'; f.panel(t - 0.68, t + 0.68, 0, 2.37, 0.23);
+        kit.material = 'iron'; f.panel(t - 0.025, t + 0.025, 0, 2.37, 0.24);
+        kit.material = 'stone';
+        for (const s of [-1, 1]) kit.beam(f.at(t + s * 1.05, 2.63, 0.19), f.at(t, 3.43, 0.19), 0.18, 0.34, f.out);
+      }
+    }
     // small iron balconies before its tall windows, as in 1869
     if (late && detail < 2) for (const y of [8.3, 11.3]) for (let k = 0; k < n; k++) { const u = -half + 0.6 + (k + 0.5) * w; kit.material = 'stone'; f.block(u - 0.72, u + 0.72, y - 0.14, y, 0.08, 0.5); if (detail) continue; kit.material = 'iron'; f.block(u - 0.7, u + 0.7, y + 0.9, y + 0.95, 0.43, 0.48); for (let i = 0; i <= 8; i++) f.panel(u - 0.7 + i * 0.172, u - 0.676 + i * 0.172, y, y + 0.9, 0.46); } }
   put(R.gateNorth, 'z', '', [], 4, ['gable', 'gable'], back, 'bl'); put(R.gateEast, 'x', '', [], 4, ['gable', 'gable'], back, 'rb');
@@ -201,29 +304,81 @@ export const santaCruzRanges: Builder = (own, it, land, detail, year) => {
   const u: Box = [p[0], p[3] - deep, p[2], p[3]];
   for (const [i, { f, half }] of boxFaces(kit, ...u).entries()) { if (i === 2) continue; kit.material = 'plaster'; /* three windows close together on every floor, the lowest narrow and round-headed: Magne 1796 */ const at = (k: number, w: number, a: number, b: number, rise: number) => hole(k * 2.65 + (p[2] - p[0]) / 2 - 6.45, w, a, b, rise), three = [-1, 0, 1], out = i ? [] : [three.map((k) => at(k, 1.35, 11.8, 14.3, 0)), three.map((k) => at(k, 1.35, 15.05, 17.3, 0))], o = { back: 'door', trim: 'stone', w: 0.2, depth: 0.25 } as const;
     if (late) { /* a plain wall to the ground: two doors and small barred windows over them were seen */ const low = under(ground, p), y = Math.max(0.6, ...[-1, 1].map((k) => ground(u[2] - 6.45 + k * 2.65, u[3] + 0.5))); pierced(f, -half, half, low, top, i ? [] : [[-1, 1].map((k) => at(k, 1.15, y, y + 2.7, 0)), [-1, 1].map((k) => at(k, 1.1, 6, 7.5, 0)), ...out], detail, o); if (detail < 2) for (const y of [11.45, 14.75, top - 0.36]) string(f, -half, half, y, detail, { h: 0.2, d: 0.1, m: 'stone' }); continue; }
-    kit.material = 'plaster'; pierced(f, -half, half, loft, top, i ? [] : [three.map((k) => at(k, 0.6, k ? 5.5 : 5.8, k ? 7.5 : 7.8, 0.3)), ...out], detail, o); if (detail < 2) for (const y of [loft, 11.45, 14.75]) string(f, -half, half, y, detail, { h: 0.3, d: 0.12, m: 'stone' }); }
+    kit.material = 'plaster'; pierced(f, -half, half, loft, top, i ? [] : [[...three.map((k) => at(k, 0.6, k ? 6.2 : 7.1, k ? 9.6 : 8.95, 0.3)), at(2, 0.96, 7, 8.54, 0)], ...out], detail, o); if (detail < 2) for (const y of [loft, 11.45, 14.75]) string(f, -half, half, y, detail, { h: 0.3, d: 0.12, m: 'stone' }); }
   if (!late) { kit.material = 'timber'; flat(kit, u, loft, v3(0, -1, 0)); }
   if (late) { /* nothing stands open below */ } else if (detail < 2) for (let k = 0; k < 5; k++) { kit.material = 'stone'; const x = u[0] + 0.55 + k * (u[2] - u[0] - 1.1) / 4; turned(kit, x, u[3] - 0.42, [[0.42, -1.2], [0.42, 0.3], [0.3, 0.45], [0.27, loft - 0.4], [0.42, loft]], detail ? 5 : 8); }
   else { kit.material = 'plaster'; facade(kit, (u[0] + u[2]) / 2, u[3] - 0.4, 0, 1).block(-0.4, 0.4, -1, loft, -0.4, 0); }
+  if (!late && detail < 2) {
+    const f = facade(kit, (u[0] + u[2]) / 2, u[1], 0, 1);
+    for (const a of [hole(-1.6, 1.38, 0, 2.64), hole(5.58, 1.05, 0, 2.28, 0), hole(-5.4, 1.25, 0.86, 2.83, 0), hole(2.42, 0.92, 1.16, 2.86, 0)]) {
+      kit.material = a.y0 ? 'dark' : 'door'; f.fill(a, 0.04, 8);
+      kit.material = 'stone'; f.surround(a, 0.14, 0.09, 8, !!a.y0);
+      if (!detail && a.y0) {
+        kit.material = 'iron';
+        for (let x = a.u - a.half + 0.14; x < a.u + a.half; x += 0.16) f.panel(x, x + 0.04, a.y0, a.spring, 0.07);
+      }
+    }
+  }
   // arches round the court of the gate
   const court = mine([G.x0, G.z0, G.x1, G.z1]), y = level(G.floor);
   kit.material = 'paving'; flat(kit, court, y + 0.05);
-  for (const [i, { f, half }] of courtSides(kit, ...court).entries()) { kit.material = 'plaster'; const w = half * 2 / 4, t = i === 1 ? TALL : i === 2 ? LOW : y + G.tops[i]; pierced(f, -half, half, y - 0.5, t, [Array.from({ length: 4 }, (_, k) => hole(-half + (k + 0.5) * w, Math.min(3, w - 0.9), y, y + 3.6)), Array.from({ length: 4 }, (_, k) => hole(-half + (k + 0.5) * w, 1.1, y + 5.6, y + 7.6, 0))], detail, { trim: 'stone', w: 0.14, depth: 0.5 }); }
+  // Mendanha, 1540: well at the centre of the open court. Shape estimated.
+  if (!late && !detail) {
+    kit.material='stoneOld';
+    turned(kit,-29.85,-18.3,[[.8,.44],[.8,.58],[.72,.63],[.72,1.21],[.79,1.24],[.79,1.37],[.54,1.37],[.54,.48]],12);
+    kit.material='dark'; turned(kit,-29.85,-18.3,[[.54,.49],[0,.49]],12);
+  }
+  for (const [i, { f, half }] of courtSides(kit, ...court).entries()) {
+    const w = half * 2 / 4, t = i === 1 ? TALL : i === 2 ? LOW : y + G.tops[i];
+    gallery(f, half, y - .5, t, y + .05, 3.55, gateWalks[i],
+      [Array.from({ length: 4 }, (_, k) => hole(-half + (k + .5) * w, 1.1, y + 5.6, y + 7.6, 0))], detail, year);
+  }
   if (detail === 2) return;
   // the door from the square, under its domed porch, close to the tall block; and the dormitory's round light
   const g = facade(kit, 0, mine(R.square.box)[3], 0, 1), door = hole(mine(R.popes.box)[0] - 2.05, 1.7, level(R.square.lift), level(R.square.lift) + 3.1, 0);
-  kit.material = 'stone'; g.fill({ ...door, half: 1.35, spring: door.spring + 0.4 }, 0.06, 2); kit.material = 'door'; g.fill(door, 0.1, 2); if (!late) domedPorch(kit, door.u, mine(R.square.box)[3], door.y0, ground, detail);
+  kit.material = 'stone'; g.fill({ ...door, half: 1.35, spring: door.spring + 0.4 }, 0.06, 2); kit.material = 'door'; g.fill(door, 0.1, 2); if (!late) domedPorch(kit, door.u, mine(R.square.box)[3], 0.62, ground, detail);
   const D = mine(R.dormitory.box), e = facade(kit, (D[0] + D[2]) / 2, D[3], 0, 1), ey = level(R.dormitory.lift + R.dormitory.eaves) + 1.9;
+  // The mapped edge of Largo de Sansão stops short of the recessed front.
+  // Return the pavement up to each wall, including the doors behind the columns.
+  kit.material = 'paving';
+  for (const [left, right, wall] of [[D[0], D[2], D[3]], [D[2], p[0], mine(R.square.box)[3]], [p[0], p[2], late ? p[3] : u[1]]]) {
+    const n = Math.ceil((right - left) / 2);
+    const point = (i: number, d: number) => {
+      const x = left + (right - left) * i / n, z = wall + d;
+      return v3(x, ground(x, z) + 0.045, z);
+    };
+    for (let i = 0; i < n; i++) for (let j = 0; j < (wall === u[1] ? 4 : 3); j++)
+      kit.quad(point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1), UP);
+  }
+  if (!late) {
+    kit.material = 'stone';
+    for (const s of [-1, 1]) {
+      const t = s * 3.7;
+      e.block(s * 5.65 - 0.44, s * 5.65 + 0.44, -0.6, ey - 2, 0, 0.22);
+      e.block(s * 5.65 - 0.5, s * 5.65 + 0.5, ey - 2.42, ey - 2, 0, 0.34);
+      for (const k of [-1, 1]) kit.beam(e.at(t + k * 0.93, 14.19, 0.12), e.at(t, 14.76, 0.12), 0.16, 0.24, e.out);
+    }
+    e.block(-1.32, 1.32, 11.55, 14.78, 0, 0.12);
+    kit.material = 'door'; e.panel(-1.07, 1.07, 11.7, 14.55, 0.14);
+    kit.material = 'iron';
+    for (let k = -4; k <= 4; k++) e.panel(k * 0.23 - 0.025, k * 0.23 + 0.025, 11.7, 14.55, 0.16);
+  }
   for (const [m, r, d] of [['stone', 0.95, 0.05], ['glass', 0.66, 0.09]] as const) { kit.material = m; kit.fan(Array.from({ length: 10 }, (_, k) => e.at(Math.cos(k * Math.PI / 5) * r, ey + Math.sin(k * Math.PI / 5) * r, d)), e.out); }
 };
 
 /**
  * The fountain of the Manga garden: a domed temple on eight columns, four round chapels joined to it by flying arches, eight pools beside four paths.
- * Measured: the sections, plan and fronts of 1957 (docs/coimbra-timeline/images/gaps1, SIPA DES.00011151, 11154); profile points are radius, height over the
+ * Measured: the sections, plan and fronts of 1957 (sites/coimbra-timeline/images/gaps1, SIPA DES.00011151, 11154); profile points are radius, height over the
  * beds. The pools reached 30.5 by 33 m until 1957, 22.6 by 27 since. Its own frame: the temple is 9.7 m behind the front.
  */
 export const mangaGarden: Builder = (own, it, land, detail, year) => {
   const { kit, ground } = standing('mangaGarden', own, it, land), z = -9.7, arm = 4.8, near = detail === 0, T = detail === 2, FLOOR = 1.07, wall = year > 1990 ? 'ochre' : 'white', n = [24, 12, 8][detail];
+  if (year >= 1888 && !T) {
+    for (const [a,b,h] of gardenSteps(year)) {
+      kit.material = 'stoneOld';
+      kit.box((a+b)/2+23.6,z,-2.5,h-24.1,(b-a)/2+.002,1.02);
+    }
+  }
   // the temple
   kit.material = 'stone';
   turned(kit, 0, z, T ? [[3, -1], [3, FLOOR], [2.3, FLOOR], [2.3, 5.2]] : [[3, -1.2], [3, FLOOR - 0.12], [3.08, FLOOR - 0.12], [3.08, FLOOR], [0, FLOOR + 0.01]], n);
@@ -235,9 +390,16 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
   }
   if (!T) { turned(kit, 0, z, [[0.5, FLOOR], [0.5, 1.5], [0.3, 1.6], [0.3, 1.9], [0.85, 2.15], [0.85, 2.25], [0, 2.26]], near ? 12 : 6); turned(kit, 0, z, [[0, 5.23], [2.55, 5.24], [2.55, 5.72], [2.65, 5.8], [2.9, 6.0], [2.9, 6.08], [2.6, 6.12]], n); }
   kit.material = 'stoneOld'; turned(kit, 0, z, T ? [[2.9, 5.2], [2.6, 6.3], [1.9, 7.7], [0.8, 8.35]] : near ? [[2.6, 6.1], [2.62, 6.6], [2.42, 7.05], [2.1, 7.45], [1.82, 7.75], [1.5, 8], [1.15, 8.2], [0.82, 8.33]] : [[2.6, 6.1], [2.6, 6.6], [2.1, 7.45], [1.5, 8], [0.8, 8.33]], n);
-  kit.material = wall; turned(kit, 0, z, [[0.79, 8.3], [0.79, 10.1]], 8, Math.PI / 8);
+  kit.material = wall;
+  if (!near) turned(kit, 0, z, [[0.79, 8.3], [0.79, 10.1]], 8, Math.PI / 8);
+  else for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 4, r = 0.79 * Math.cos(Math.PI / 8), w = 0.79 * Math.sin(Math.PI / 8);
+    const f = facade(kit, Math.sin(a) * r, z + Math.cos(a) * r, Math.sin(a), Math.cos(a));
+    kit.material = wall;
+    f.wall(-w, w, 8.27, 10.1, [hole(0, 0.34, 8.65, 9.72)], 6, { depth: 0.16, reveal: 'stone', back: 'dark' });
+    kit.material = 'stone'; f.block(-0.22, 0.22, 8.57, 8.65, 0, 0.06);
+  }
   kit.material = 'stone'; turned(kit, 0, z, T ? [[0.9, 10.1], [0, 12]] : [[0.79, 10.05], [0.93, 10.13], [0.72, 10.35], [0.5, 10.7], [0.2, 11.4], [0.07, 11.8], [0.13, 11.95], [0, 12.15]], 8, Math.PI / 8);
-  if (near) { kit.material = 'dark'; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, f = facade(kit, Math.sin(a) * 0.735, z + Math.cos(a) * 0.735, Math.sin(a), Math.cos(a)); f.fill({ u: 0, half: 0.17, y0: 8.65, spring: 9.55, rise: 0.17 }, 0.02, 4); } }
   if (near) { kit.material = 'stone'; for (let k = 0; k < 4; k++) { const a = (k + 0.5) * Math.PI / 2; for (const s of [-0.31, 0.31]) turned(kit, Math.cos(a + s) * 2.67, z + Math.sin(a + s) * 2.67, [[0.1, 6.08], [0.07, 6.2], [0.15, 6.38], [0.06, 6.55], [0, 6.65]], 6); } }
   for (const a of [-1, 1]) for (const b of [-1, 1]) {
     // a chapel: its wall, bell-shaped cap and lantern
@@ -250,10 +412,13 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     if (near) { kit.material = 'dark'; for (let k = 0; k < 4; k++) { const e = (k + 0.5) * Math.PI / 4 * 2 - Math.PI / 8, f = facade(kit, tx + Math.cos(e) * 0.44, tz + Math.sin(e) * 0.44, Math.cos(e), Math.sin(e)); f.panel(-0.09, 0.09, 6.95, 7.6, 0.02); } }
     const f = facade(kit, tx + Math.cos(q) * 1.63, tz + Math.sin(q) * 1.63, Math.cos(q), Math.sin(q));
     kit.material = 'door'; f.fill({ u: 0, half: 0.4, y0: FLOOR, spring: 2.75, rise: 0.02 }, 0.06, 2);
-    if (near) for (const e of [q + Math.PI * 0.72, q - Math.PI * 0.72]) { const g = facade(kit, tx + Math.cos(e) * 1.63, tz + Math.sin(e) * 1.63, Math.cos(e), Math.sin(e)); kit.material = 'stone'; g.panel(-0.38, 0.38, 2.83, 4.55, 0.04); kit.material = 'dark'; g.panel(-0.2, 0.2, 2.95, 4.43, 0.07); }
+    if (near) for (const e of [q + Math.PI * 0.72, q - Math.PI * 0.72]) { const g = facade(kit, tx + Math.cos(e) * 1.63, tz + Math.sin(e) * 1.63, Math.cos(e), Math.sin(e)); kit.material = 'stone';
+      g.block(-0.4, 0.4, 2.81, 4.58, -0.12, 0.035);
+      for (const s of [-1, 1]) kit.quad(g.at(s * 0.2, 2.95, 0.04), g.at(s * 0.2, 4.43, 0.04), g.at(s * 0.34, 4.55, 0.14), g.at(s * 0.34, 2.83, 0.14), g.out);
+      kit.material = 'dark'; g.panel(-0.2, 0.2, 2.95, 4.43, 0.04); }
     // the bridge over the water, and the flying arch: straight above, a quarter round below
     kit.material = 'stone'; kit.beam(at(2.9, FLOOR - 0.16), at(5.3, FLOOR - 0.16), 1.1, 0.3, UP);
-    const m = near ? 8 : 3, half = 0.42, sx = -b * Math.SQRT1_2 * half, sz = a * Math.SQRT1_2 * half, up = (t: number) => at(2.75 + 2.45 * t, 6 - 1.4 * t), low = (t: number) => at(2.75 + 2.2 * Math.sin(t * Math.PI / 2), 3.2 + 2.1 * Math.cos(t * Math.PI / 2)), side = v3(sx, 0, sz), off = (p: ReturnType<typeof v3>, k: number) => p.clone().addScaledVector(side, k);
+    const m = near ? 8 : 3, half = 0.42, sx = -b * Math.SQRT1_2 * half, sz = a * Math.SQRT1_2 * half, up = (t: number) => at(2.75 + 2.65 * t, 6 - 1.4 * t), low = (t: number) => at(2.75 + 2.58 * Math.sin(t * Math.PI / 2), 3.2 + 2.1 * Math.cos(t * Math.PI / 2)), side = v3(sx, 0, sz), off = (p: ReturnType<typeof v3>, k: number) => p.clone().addScaledVector(side, k);
     kit.material = wall;
     for (let i = 0; i < m; i++) {
       const [s, t] = [i / m, (i + 1) / m], [A, B, C, D] = [low(s), low(t), up(t), up(s)];
@@ -263,6 +428,31 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
   }
   // the pools, two by two beside the paths, in their stone kerbs
   const [LX, LZ] = year < 1957 ? [15.25, 16.5] : [11.3, 13.5], K = 0.35;
+  // The former bed of the Runa falls away beneath the west end. Give the
+  // pools and paths a continuous garden terrace with a closed retaining face.
+  const terrace: Box = [-LX, z - LZ, LX, z + LZ];
+  kit.material = 'lawn'; flat(kit, terrace, 0);
+  // Close the heads of the channels beneath the four diagonal bridges.
+  if (!T) {
+    kit.material = 'water';
+    for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      const at = (u: number, v: number) => v3(a * u, 0.1, z + b * v);
+      kit.quad(at(1.4, 1.4), at(3.05, 1.4), at(3.05, 3.05), at(1.4, 3.05), UP);
+      kit.tri(at(3.05, 3.05), at(4.1, 3.05), at(3.05, 4.1), UP);
+    }
+  }
+  kit.material = 'stoneOld';
+  for (const { f, half } of boxFaces(kit, ...terrace)) {
+    const n = near ? 12 : 1;
+    for (let i = 0; i < n; i++) {
+      const l = half * (2 * i / n - 1), r = l + 2 * half / n;
+      const bottom = (u: number) => {
+        const q = f.at(u, 0, 0);
+        return f.at(u, Math.min(-0.3, ground(q.x, q.z) - 0.65), 0);
+      };
+      kit.quad(bottom(l), bottom(r), f.at(r, 0, 0), f.at(l, 0, 0), f.out);
+    }
+  }
   for (const a of [-1, 1]) for (const b of [-1, 1]) for (const turn of [0, 1]) {
     const L = turn ? LX : LZ, at = (u: number, v: number, h: number) => turn ? v3(b * v, h, z + a * u) : v3(a * u, h, z + b * v), kerb = (u0: number, v0: number, u1: number, v1: number) => { const [p, r] = [at(u0, v0, 0), at(u1, v1, 0)], [x0, x1] = [Math.min(p.x, r.x), Math.max(p.x, r.x)], [z0, z1] = [Math.min(p.z, r.z), Math.max(p.z, r.z)]; kit.box((x0 + x1) / 2, (z0 + z1) / 2, -0.8, 0.22, (x1 - x0) / 2, (z1 - z0) / 2); };
     kit.material = 'water'; kit.quad(at(1.4, 3.05, 0.1), at(4.1, 3.05, 0.1), at(4.1, L - K, 0.1), at(1.4, L - K, 0.1), UP);
@@ -275,22 +465,49 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
   for (const [ox, oz] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) {
     const f = facade(kit, ox * 2.9, z + oz * 2.9, ox, oz), m = near ? 7 : 3, run = 2.1;
     kit.material = 'stone'; for (let i = 0; i < m; i++) f.block(-0.9, 0.9, -0.8, FLOOR * (m - i) / m, 0, run * (i + 1) / m);
-    for (const s of [-1, 1]) f.block(s * 1.02 - 0.12, s * 1.02 + 0.12, -0.8, 0.5, 0, run + 0.1);
+    for (const s of [-1, 1]) {
+      const a = s * 1.02 - 0.12, b = a + 0.24, high = FLOOR + 0.18, end = run + 0.1;
+      f.block(a, b, -0.8, 0.36, 0, end);
+      kit.quad(f.at(a, high, 0), f.at(b, high, 0), f.at(b, 0.36, end), f.at(a, 0.36, end), UP);
+      for (const t of [-1, 1]) {
+        const x = t > 0 ? b : a;
+        kit.tri(f.at(x, 0.36, 0), f.at(x, high, 0), f.at(x, 0.36, end), v3(t * oz, 0, -t * ox));
+      }
+    }
   }
-  kit.material = 'paving'; const g = Math.max(ground(-6, z), ground(6, z), ground(0, -2), ground(0, -17));
-  if (g < 0.2) for (const q of [[-1.1, z - LZ, 1.1, z - 3], [-1.1, z + 3, 1.1, z + LZ], [-LX, z - 1.1, -3, z + 1.1], [3, z - 1.1, LX, z + 1.1]] as Box[]) flat(kit, q, 0.06);
+  kit.material = 'paving';
+  for (const q of [[-1.1, z - LZ, 1.1, z - 3], [-1.1, z + 3, 1.1, z + LZ], [-LX, z - 1.1, -3, z + 1.1], [3, z - 1.1, LX, z + 1.1]] as Box[]) flat(kit, q, 0.06);
 };
-/** The two-storeyed ranges round the Manga garden, from the 1530s: the wings to the south and east (pulled down in the 1930s); look.wing 'north': the one that went for a street in 1888. */
-export const mangaRanges: Builder = (own, it, land, detail) => {
-  const north = it.look?.wing === 'north', { kit, ground } = within(north ? 'mangaNorth' : 'mangaRanges', own, it, land), M = MONASTERY.manga, floor = M.floor - Y, y = floor + 0.7, eaves = floor + 6.9;
+/** The ranges round the Manga garden, from the 1530s: the wings to the south and east (pulled down in the 1930s); look.wing 'north': the one that went for a street in 1888. */
+export const mangaRanges: Builder = (own, it, land, detail, year) => {
+  const north = it.look?.wing === 'north', { kit, ground } = within(north ? 'mangaNorth' : 'mangaRanges', own, it, land), M = MONASTERY.manga, floor = M.floor - Y;
+  if (!north) {
+    // Keep a continuous walk from the end of each arm to its arcade.
+    // After 1888 the north edge is exposed to the new street.
+    const left = year < 1888 ? -43.1 : -38.85;
+    kit.material = 'paving';
+    kit.box((left - 4.05) / 2, -101.2, -1, floor - 0.025, (-4.05 - left) / 2, 17.76);
+    // The last full bay projects beyond the shortened garden after 1888.
+    if (year >= 1888) kit.box(-39.7, -117.85, -1, floor - .025, .85, 1.05);
+  }
   // each wing: its box, the side that looks into the garden, and from where to where the arches go
   const wings: [Box, 'f' | 'r' | 'b' | 'l'][] = north ? [[mine([-49.6, -100.3, -42.8, -64.3]), 'r'], [mine([-57, -80, -49, -64.3]), 'l']] : [[mine([-49.6, -111.8, -1.8, -100]), 'f'], [mine([-3.9, -100.3, 2, -64.4]), 'l']];
   for (const [b, inner] of wings) {
     const long = b[2] - b[0] > b[3] - b[1] ? 'x' : 'z', deep = Math.min(b[2] - b[0], b[3] - b[1]), garden = !(north && b[0] < mine([-56, 0, 0, 0])[0]);
-    wing(kit, b, eaves, eaves + deep * 0.27, ground, detail, { wall: 'plaster', long, windows: garden ? 'frbl'.replace(inner, '') : 'frbl', faces: garden ? 'frbl'.replace(inner, '') : 'frbl', rows: [[1.6, 2.9, 0.5], [4.3, 5.9, 0.55]], level: floor, bay: 4.4, back: 'door' });
+    // Barbosa Lima / Pedroso (books-115): small attic lights over the two
+    // flanks in the 19th century. East range raised after secularisation
+    // (Lobo, p. 21). The date of the transition and heights are estimates.
+    const raised = garden && year >= 1860, eaves = floor + (raised ? 9.55 : 6.9);
+    const rows = [[1.6, 2.9, 0.5], [4.3, 5.9, 0.55], [7.6, 8.44, 0.42]] as const;
+    const faces = garden ? 'frbl'.replace(inner, '') : 'frbl';
+    wing(kit, b, eaves, eaves + deep * 0.27, ground, detail, { wall: 'plaster', long, windows: faces, faces, rows: raised ? rows : rows.slice(0, 2), level: floor, bay: 4.4, back: 'door' });
     if (!garden) continue;
     const { f, half } = boxFaces(kit, ...b)['frbl'.indexOf(inner)], n = Math.round(half * 2 / 4.4), w = half * 2 / n, at = (k: number) => -half + (k + 0.5) * w;
-    kit.material = 'plaster'; pierced(f, -half, half, under(ground, b), eaves, [Array.from({ length: n }, (_, k) => hole(at(k), 2.9, y - 0.7, y + 2.5, 1.1)), Array.from({ length: n }, (_, k) => hole(at(k), 1.1, floor + 4.3, floor + 5.9, 0))], detail, { trim: 'stone', w: 0.14, depth: 0.6 });
+    const openings = [Array.from({ length: n }, (_, k) => hole(at(k), 1.1, floor + 4.3, floor + 5.9, 0))];
+    if (raised) openings.push(Array.from({ length: n }, (_, k) => hole(at(k), 0.84, floor + 7.6, floor + 8.44, 0)));
+    gallery(f, half, under(ground, b), eaves, floor - .025, 3.225,
+      mangaWalks[north ? 0 : inner === 'f' ? 1 : 2], openings, detail, year);
+    if (raised && detail < 2) for (const h of [3.7, 6.81, 9.28]) string(f, -half, half, floor + h, detail, { h: 0.15, d: 0.12, m: 'stone' });
   }
 };
 
@@ -298,6 +515,30 @@ export const mangaRanges: Builder = (own, it, land, detail) => {
  * The church of about 1150-1507: its place is known, its form a guess, so a plain mass. Its outline by J. de Alarcão 2022, Coimbra em 1537, fig. 22: a front 18.4 m wide,
  * a body of 14, a block of side chapels of 23.6, 49 m in all; one nave (A. Nogueira Gonçalves; other scholars have three) behind a porch tower with a low spire.
  */
+// The early adros met the level of Sansão (Praça Oito de Maio, p. 3).
+// Carry the sill to the square over the DEM. The slope and joints are
+// interpolation between two doors, before the C16 change of level.
+function earlyAdros(kit: MeshKit, ground: Ground, detail: Detail) {
+  const count = [22, 11, 6][detail], rows = detail === 0 ? 8 : 4;
+  const point = (i: number, j: number) => {
+    const x = -16.3 + i * 25.3/count, t = j/rows, z = 1.16 + 6.9*t;
+    const apron = Math.max(0, (t-.16)/.84);
+    const y = Math.max(-.035, ground(x,1.2)+.13) * (1-apron) + (ground(x,z)+.155) * apron;
+    return v3(x, Math.max(y,ground(x,z)+.125), z);
+  };
+  for (let i=0; i<count; i++) for (let j=0; j<rows; j++) {
+    const a=point(i,j), b=point(i+1,j), c=point(i+1,j+1), d=point(i,j+1);
+    kit.material = j===1 || j===rows-1 || i===0 || i===count-1 ? 'stoneOld' : 'paving';
+    kit.quad(a,b,c,d,UP);
+    const edge = (p: typeof a, q: typeof a, nx: number, nz: number) =>
+      kit.quad(p,q,v3(q.x,ground(q.x,q.z)-.3,q.z),v3(p.x,ground(p.x,p.z)-.3,p.z),v3(nx,0,nz));
+    if (!i) edge(a,d,-1,0);
+    if (!j) edge(a,b,0,-1);
+    if (i===count-1) edge(b,c,1,0);
+    if (j===rows-1) edge(c,d,0,1);
+  }
+}
+
 function firstChurch(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   const foot = under(ground, [-11.8, -49, 11.8, 0]), W = 11.8, N = 7, front = -3.7, cross = -19.6, back = -37.3, stone = 'stoneOld', small = (n: number, half: number, y0: number, y1: number) => Array.from({ length: n }, (_, k) => hole(-half + (k + 0.5) * half * 2 / n, 0.45, y0, y1));
   for (const s of [-1, 1]) {
@@ -320,10 +561,24 @@ function firstChurch(kit: MeshKit, ground: Ground, detail: Detail, year: number)
   for (const [i, { f, half }] of boxFaces(kit, ...T).entries()) {
     const door: Hole = { u: 0, half: 1.9, y0: 0, spring: 3.2, rise: 1.9 };
     kit.material = stone; if (i === 0 && detail === 0) { f.wall(-half, half, foot, 7, [door], 10); f.panel(-half, half, 7, 13.4, 0); } else f.panel(-half, half, i === 2 ? 11 : foot, 13.4, 0);
-    if (i === 0) orders(f, door, 2, 0.4, 0.3, detail);
+    if (i === 0) {
+      orders(f, door, 2, 0.4, 0.3, detail);
+      // Conjectural plain leaves within the two orders. No sculptural programme survives.
+      if (detail === 0) {
+        kit.material = 'timber';
+        for (let j = -5; j <= 5; j++) {
+          const u = j * 0.23, h = door.spring + Math.sqrt(1.3 ** 2 - (Math.abs(u) + 0.02) ** 2);
+          f.block(u - 0.016, u + 0.016, 0.01, h, -1.2, -1.172);
+        }
+        kit.material = 'iron';
+        for (const s of [-1, 1]) for (const y of [0.55, 2.76]) f.block(s * 0.8 - 0.47, s * 0.8 + 0.47, y, y + 0.075, -1.17, -1.14);
+      }
+    }
     kit.material = stone; pierced(f, -half, half, 13.4, top, [[-1.4, 1.4].map((u) => hole(u, 1.0, 14.2, 16.3))], detail, { depth: 0.6 });
     if (i === 0 && detail < 2) { kit.material = 'dark'; f.fill(hole(0, 0.7, 8.6, 10.6), 0.05, 5); }
     corbels(f, -half, half, top - 0.25, detail);
   }
-  kit.material = 'tileOld'; pyramid(kit, T, top, 20.3, 0.4, detail); flight(facade(kit, 0, T[3], 0, 1), 0, 2.4, 0, ground, detail, { landing: 1.2 });
+  kit.material = 'tileOld'; pyramid(kit, T, top, 20.3, 0.4, detail);
+  if (year >= 1395) earlyAdros(kit, ground, detail);
+  else flight(facade(kit, 0, T[3], 0, 1), 0, 2.4, 0, ground, detail, { landing: 1.2 });
 }

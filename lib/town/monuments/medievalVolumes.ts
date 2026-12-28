@@ -1,3 +1,4 @@
+import { TOWER_SITE } from './cruzTowerPlan.ts';
 import { projectFlows } from '../flow.ts';
 import { MeshKit } from '../build.ts';
 import type { Ground, Monument } from '../city.ts';
@@ -19,7 +20,7 @@ const FRAMES = {
   // the west door of Santa Cruz, looking to the square, on its sill of 19.34 m (Távora's levels of 1992-97): today's map
   cruz: { at: [-277.1, -201.8], turn: 261.25, level: 19.3 },
   // the middle of the south front of the bell tower's south body, over the street of 1935: Alarcão's plan (2013) laid on the stairs that stand where it stood, to about 1 m
-  tower: { at: [-195.15, -283.4], turn: 186.6, level: 25 },
+  tower: TOWER_SITE,
   // the west gable of Santa Clara-a-Velha: today's map; on the floor of 1330: the photographs of 1930 have some 6 m of it under the ground of their year (19.1)
   clara: { at: [-682.6, 720.4], turn: 240.2, level: 13 },
 } as const satisfies Record<string, { at: P2; turn: number; level?: number }>;
@@ -58,7 +59,7 @@ export const VOLUMES = {
   seVelhaTerrace: square('se', [-16.9, -21, 6.2, 9.8], 1, 63.2),
   /** the little wax house by the south turret and the passage behind it */
   seVelhaWaxHouse: square('se', [9.3, -11.3, 14.9, 0.3], 8.2, 64.2),
-  /** (measured in docs/coimbra-timeline/dossiers/santa-cruz-brief.md: its own origin lies 0.49, 0.125 from this frame's) */
+  /** (measured in sites/coimbra-timeline/dossiers/santa-cruz-brief.md: its own origin lies 0.49, 0.125 from this frame's) */
   santaCruz: square('cruz', [-8.75, -55.8, 9.75, 1.2], 28, 19.3),
   santaCruzRelics: square('cruz', [-8.2, -71.8, 8.5, -55.2], 27, 19.3),
   santaCruzArch: square('cruz', [-2.8, 2.2, 3.8, 3.8], 9.5, 19.3),

@@ -7,7 +7,7 @@ import { wallFace } from '../../../src/world3d/landmarks/gothic.ts';
 // Hospital da Praça. Dias, Trazer vida à Baixa (UC, 2020), graphic appendix, sheets 2–4 and 6–9.
 // Local +x points north along the shops. The two present frontages (30.4 m together) are one
 // building. The 1779 survey is MNMC portugal-149/146/148. Sheets 145 and 147 show a proposal.
-// See docs/coimbra-timeline/dossiers/hospital-real.md for the fitting and uncertain dates.
+// See sites/coimbra-timeline/dossiers/hospital-real.md for the fitting and uncertain dates.
 const W = 15.2, CHAPEL = -4.25, BACK = -22.8, COURT = -10, SIDE = 5.15, PASSAGE = -7;
 const old: Skin = { wall: 'limeOld', trim: 'stoneOld', roof: 'tileOld' };
 const late: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };

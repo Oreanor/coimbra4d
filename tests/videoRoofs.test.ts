@@ -9,11 +9,11 @@ import { flightRoof } from '../lib/town/flightRoofs.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const town: Town = JSON.parse(gunzipSync(readFileSync(new URL('../public/today/town.json.gz',import.meta.url))).toString());
-const review = JSON.parse(readFileSync(new URL('../docs/coimbra-timeline/review/video-roofs.json',import.meta.url),'utf8'));
-const input = JSON.parse(readFileSync(new URL('../docs/coimbra-timeline/review/centre-flights.json',import.meta.url),'utf8'));
+const review = JSON.parse(readFileSync(new URL('../sites/coimbra-timeline/review/video-roofs.json',import.meta.url),'utf8'));
+const input = JSON.parse(readFileSync(new URL('../sites/coimbra-timeline/review/centre-flights.json',import.meta.url),'utf8'));
 
 test('the Comércio gable has an opposite view and stays on the measured front slope',()=>{
-  const reverse=JSON.parse(readFileSync(new URL('../docs/coimbra-timeline/review/reverse-flights.json',import.meta.url),'utf8'));
+  const reverse=JSON.parse(readFileSync(new URL('../sites/coimbra-timeline/review/reverse-flights.json',import.meta.url),'utf8'));
   const row=review.find((r:{seed:number})=>r.seed===1625375914);
   const flight=reverse[row.reverseReview];
   const views=flight.roofs.find((r:{seed:number})=>r.seed===row.seed).views;

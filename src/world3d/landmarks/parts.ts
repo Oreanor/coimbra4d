@@ -47,11 +47,15 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
     kit.quad(at(u0, y0, d), at(u1, y0, d), at(u1, y1, d), at(u0, y1, d), out);
   /** A box set on the face; its back is left open. */
   const block = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number) => {
-    panel(u0, u1, y0, y1, d1);
-    kit.quad(at(u0, y0, d0), at(u0, y0, d1), at(u0, y1, d1), at(u0, y1, d0), side(-1));
-    kit.quad(at(u1, y0, d0), at(u1, y0, d1), at(u1, y1, d1), at(u1, y1, d0), side(1));
-    kit.quad(at(u0, y1, d0), at(u1, y1, d0), at(u1, y1, d1), at(u0, y1, d1), UP);
-    if (y0 > 0) kit.quad(at(u0, y0, d0), at(u1, y0, d0), at(u1, y0, d1), at(u0, y0, d1), DOWN);
+    // The five faces use the same eight points. Keep the order and the
+    // diagonal of each quad, including boxes with a reversed depth.
+    const a = at(u0, y0, d1), b = at(u1, y0, d1), c = at(u1, y1, d1), d = at(u0, y1, d1);
+    const e = at(u0, y0, d0), f = at(u1, y0, d0), g = at(u1, y1, d0), h = at(u0, y1, d0);
+    kit.quad(a, b, c, d, out);
+    kit.quad(e, a, d, h, side(-1));
+    kit.quad(f, b, c, g, side(1));
+    kit.quad(h, g, c, d, UP);
+    if (y0 > 0) kit.quad(e, f, b, a, DOWN);
   };
   const curve = (o: Opening, n: number, grow = 0) =>
     archCurve(o.half + grow, o.rise > 0 ? o.rise + grow : 0, n).map(([u, y]): [number, number] => [o.u + u, o.spring + y + (o.rise > 0 ? 0 : grow)]);
@@ -104,6 +108,10 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
     }
     for (let i = 0; i < inner.length - 1; i++) {
       kit.quad(at(...inner[i], d), at(...inner[i + 1], d), at(...outer[i + 1], d), at(...outer[i], d), out);
+      // Continue the reveal from the wall plane to the face of the frame.
+      const [a,b] = [inner[i], inner[i+1]];
+      const inward = at(b[1]-a[1],a[0]-b[0],0).sub(at(0,0,0));
+      if (d>0) kit.quad(at(...a,0),at(...b,0),at(...b,d),at(...a,d),inward);
       const up = at((outer[i][0] + outer[i + 1][0]) / 2, (outer[i][1] + outer[i + 1][1]) / 2, 0).sub(at(o.u, o.spring - 0.01, 0));
       kit.quad(at(...outer[i], d), at(...outer[i + 1], d), at(...outer[i + 1], 0), at(...outer[i], 0), up);
     }

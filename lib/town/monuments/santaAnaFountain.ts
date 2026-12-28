@@ -5,7 +5,7 @@ import { footOf } from './modernParts.ts';
 import type { Builder } from '../build.ts';
 
 // The fountain of Santana, on the road before the terrace of the convent: a square body of masonry with swelling sides, a hollow neck and a stone cap with a pot on it.
-//   KNOWN: its form and every part of its front, off the print of 1839 after George Vivian (docs/coimbra-timeline/images/books/c1839-vivian-sao-bento-aqueduct-botanical-garden-books-1.jpg);
+//   KNOWN: its form and every part of its front, off the print of 1839 after George Vivian (sites/coimbra-timeline/images/books/c1839-vivian-sao-bento-aqueduct-botanical-garden-books-1.jpg);
 //   that it was square, stood along the terrace and close to it: the plans of 1873-74 and 1906 (coimbra-304, portugal-1018), some 2 m sure.
 //   RESTORED: its measures, by the people beside it in the print, good to about 15 %; which way the front looks, from where the artist stood (found by the garden's gate,
 //   São Bento, the observatory and Santa Clara: some 108 degrees from it), so the face to the east.

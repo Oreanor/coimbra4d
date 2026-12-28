@@ -3,7 +3,7 @@ import type { Builder } from '../build.ts';
 import { boxFaces, facade, front, ledge, v3, walling, window, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The Penitenciaria (1876-1901), a prison of single cells after Ricardo Julio Ferraz. Its outline and that of all that stands in its walls are today's map's; what each part
-// was, and the round yards, are on its general plan of 1898 (docs/coimbra-timeline/images/gaps1/1898-goes-penitentiary-general-plan-gaps1-331.jpg); the office is on a card of about 1910, the lantern
+// was, and the round yards, are on its general plan of 1898 (sites/coimbra-timeline/images/gaps1/1898-goes-penitentiary-general-plan-gaps1-331.jpg); the office is on a card of about 1910, the lantern
 // and the end of a wing on a photograph of 1915. The walls, 170 m and 450 m round, are in data/walls.json: they go up and down with the land.
 
 const WHITE: Skin = { wall: 'white', trim: 'stone', roof: 'tile' }, UP = v3(0, 1, 0);

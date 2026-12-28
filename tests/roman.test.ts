@@ -95,7 +95,7 @@ test('eleven arches in each storey of the west front let the eye into the portic
 });
 test('floors lie where they were measured, and the lane on the north climbs to them by 32 steps', () => {
   const { all } = drawn('romanForum', FORUM, 0, hill), at = (x: number, z: number, roof = 3) => ground(all, x, z, roof);
-  for (const [what, x, z, y] of [['west portico', 5, -3, -1.3], ['east portico', 6, -32, 0], ['open square', 2, -17, -0.2], ['basilica', -20.5, -15.5, -0.25]] as const) assert.ok(Math.abs(at(x, z) - y) < 0.03, `${what}: ${at(x, z)}`);
+  for (const [what, x, z, y] of [['west portico', 5, -3, -1.2], ['east portico', 6, -32, 0], ['open square', 2, -17, -0.2], ['basilica', -20.5, -15.5, -0.25]] as const) assert.ok(Math.abs(at(x, z) - y) < 0.03, `${what}: ${at(x, z)}`);
   assert.ok(at(-34.5, -5, 0.5) === -Infinity && Math.abs(at(-34.5, -11.3) + 4.52) < 0.02 && Math.abs(at(-34.5, -20) + 0.03) < 0.01, 'the lane: its foot, its landing, its head');
   const steps = new Set(Array.from({ length: 222 }, (_, i) => at(-34.5, -6.06 - i * 0.05).toFixed(2)));
   assert.equal(steps.size, 32);

@@ -9,7 +9,7 @@ import { calmNight, glowIn } from '../lib/looks/night.ts';
 import { fillStars, precession, sidereal, summerStars } from '../lib/looks/stars.ts';
 import { momentOf, roll } from '../lib/summerClock.ts';
 import { buildHouse } from '../lib/town/houses.ts';
-import { CANDLE, PALETTE } from '../lib/town/palette.ts';
+import { CANDLE, PALETTE, candleShare } from '../lib/town/palette.ts';
 import { paintBox } from '../lib/town/paint.ts';
 import { PAINTS } from '../lib/town/squares.ts';
 
@@ -70,7 +70,7 @@ test('only electric snapshots have skyglow, and only at night', () => {
 test('candlelight follows the snapshot, including its new houses, at street and middle detail', () => {
   function count(kind: string, year: number, built: number, detail: 0 | 1) {
     const kit = new MeshKit();
-    for (let seed = 0; seed < 40; seed++) buildHouse(kit, { kind, seed, built, turn: 0, floor: 12, foot: 12, w: 10, d: 9, floors: 2, at: [seed * 12, 0] }, year, detail);
+    for (let seed = 0; seed < (year <= 1000 ? 120 : 40); seed++) buildHouse(kit, { kind, seed, built, turn: 0, floor: 12, foot: 12, w: 10, d: 9, floors: 2, at: [seed * 12, 0] }, year, detail);
     let light = 0;
     for (const [name, geometry] of kit.finish()) {
       if (CANDLE[name] && !name.startsWith('stone')) light += geometry.getAttribute('position').count * CANDLE[name];
@@ -82,8 +82,15 @@ test('candlelight follows the snapshot, including its new houses, at street and 
     assert.ok(common > 0);
     assert.ok(count('palace', 1873, 1873, detail) > 2 * common);
     assert.ok(count('house', 1500, 1500, detail) > 0);
-    for (const year of [1934, 2026]) assert.equal(count('palace', year, 1777, detail), 0);
+    assert.ok(count('house', 1000, 1000, detail) > 0);
+    assert.ok(count('house', 650, 650, detail) > 0);
+    assert.ok(count('house', 2026, 1960, detail) > common);
+    assert.ok(count('house', 1934, 1905, detail) > common);
   }
+  assert.ok(candleShare(2026, false) > candleShare(1934, false) && candleShare(1934, false) > candleShare(1873, false));
+  assert.ok(candleShare(1873, false) > candleShare(1777, false) && candleShare(1777, false) > candleShare(1500, false));
+  assert.ok(candleShare(1500, false) > candleShare(1185, false) && candleShare(1185, false) > candleShare(1000, false) && candleShare(1000, false) > candleShare(650, false));
+  assert.ok(candleShare(100, true) < candleShare(1873, false));
   const paint = paintBox(standaloneUniforms());
   assert.ok(!Array.isArray(paint));
   for (const name of Object.keys(CANDLE)) {
@@ -91,4 +98,68 @@ test('candlelight follows the snapshot, including its new houses, at street and 
     assert.equal(paint.uniforms.uPaints.value[PAINTS.indexOf(name) * 3 + 2].w, CANDLE[name]);
   }
   assert.match(paint.fragmentShader, /vFire > 0.0 && uNight > 0.0 && uAgeOn < 0.5/);
+  assert.match(paint.fragmentShader, /uniform float uModern/);
+  assert.match(paint.fragmentShader, /float bed = mix\(21\.65 \+ 1\.95 \* seed, 25\.05 \+ 2\.35 \* seed, uModern\)/);
+  assert.match(paint.fragmentShader, /vFire \* mix\(flicker, 1\.0 \+ \(flicker - 1\.0\) \* 0\.25, uModern\) \* awake/);
+});
+
+test('modern rooms stay lit until after midnight, then thin to a few by early morning', () => {
+  const fract = (v: number) => v - Math.floor(v);
+  const rise = (edge0: number, edge1: number, x: number) => {
+    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  };
+  const seedOf = (x: number, y: number, z: number) => {
+    const room = [Math.floor(x * 0.5 + 0.17), Math.floor(y * 0.35 + 0.09), Math.floor(z * 0.5 + 0.23)];
+    const n = room.map(v => fract(v * 0.1031));
+    const d = n[0] * (n[1] + 33.33) + n[1] * (n[2] + 33.33) + n[2] * (n[0] + 33.33);
+    return fract((n[0] + d + n[1] + d) * (n[2] + d));
+  };
+  const awake = (seed: number, hour: number) => {
+    const late = hour < 12 ? hour + 24 : hour;
+    const kindle = 19.7 + 1.55 * fract(seed * 7.31), stay = fract(seed * 13.7) >= 0.978 ? 1 : 0;
+    const bed = 25.05 + 2.35 * seed;
+    return rise(kindle, kindle + 0.2, late) * Math.max(stay, 1 - rise(bed, bed + 0.24, late));
+  };
+  let evening = 0, midnight = 0, later = 0, morning = 0, n = 0;
+  for (let x = -80; x <= 80; x += 2) for (let z = -80; z <= 80; z += 2) for (const y of [14, 17, 20]) {
+    const seed = seedOf(x, y, z); n++;
+    evening += awake(seed, 22); midnight += awake(seed, 0); later += awake(seed, 2); morning += awake(seed, 5);
+  }
+  assert.ok(evening / n > 0.9, evening / n + ' lit at 22:00');
+  assert.ok(midnight / n > 0.85, midnight / n + ' still lit at midnight');
+  assert.ok(later / n < 0.7 && later / n > 0.2, later / n + ' still lit at 2:00');
+  assert.ok(morning / n < 0.05 && morning / n > 0.01, morning / n + ' stay until early morning');
+  assert.ok(evening >= midnight && midnight > later && later > morning);
+});
+
+test('candle rooms light gradually at dusk, thin toward midnight, and a few stay until morning', () => {
+  const fract = (v: number) => v - Math.floor(v);
+  const rise = (edge0: number, edge1: number, x: number) => {
+    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  };
+  const seedOf = (x: number, y: number, z: number) => {
+    const room = [Math.floor(x * 0.5 + 0.17), Math.floor(y * 0.35 + 0.09), Math.floor(z * 0.5 + 0.23)];
+    const n = room.map(v => fract(v * 0.1031));
+    const d = n[0] * (n[1] + 33.33) + n[1] * (n[2] + 33.33) + n[2] * (n[0] + 33.33);
+    return fract((n[0] + d + n[1] + d) * (n[2] + d));
+  };
+  const awake = (seed: number, hour: number) => {
+    const late = hour < 12 ? hour + 24 : hour;
+    const kindle = 19.85 + 1.7 * fract(seed * 7.31), stay = fract(seed * 13.7) >= 0.962 ? 1 : 0;
+    const bed = 21.65 + 1.95 * seed;
+    return rise(kindle, kindle + 0.2, late) * Math.max(stay, 1 - rise(bed, bed + 0.24, late));
+  };
+  let dusk = 0, evening = 0, later = 0, midnight = 0, morning = 0, n = 0;
+  for (let x = -80; x <= 80; x += 2) for (let z = -80; z <= 80; z += 2) for (const y of [14, 17, 20]) {
+    const seed = seedOf(x, y, z); n++;
+    dusk += awake(seed, 20); evening += awake(seed, 21); later += awake(seed, 23); midnight += awake(seed, 0); morning += awake(seed, 4);
+  }
+  assert.ok(dusk / n > 0.02 && dusk / n < 0.2, dusk / n + ' lit at 20:00');
+  assert.ok(evening / n > 0.55 && evening / n < 0.85, evening / n + ' lit at 21:00');
+  assert.ok(later / n < 0.45 && later / n > 0.15, later / n + ' still lit at 23:00');
+  assert.ok(midnight / n < 0.1, midnight / n + ' still lit at midnight');
+  assert.ok(morning / n < 0.06 && morning / n > 0.02, morning / n + ' stay until morning');
+  assert.ok(evening > dusk && evening > later && later > midnight && midnight >= morning);
 });

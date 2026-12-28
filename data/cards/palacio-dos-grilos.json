@@ -408,7 +408,7 @@
   },
   {
    "id": "pictures",
-   "title": "Pictures and plans kept in docs/coimbra-timeline/images (alta)",
+   "title": "Pictures and plans kept in sites/coimbra-timeline/images (alta)",
    "page": "the pictures named in this card",
    "read": "whole",
    "file": "images/alta/catalogue.json"

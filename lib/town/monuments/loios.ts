@@ -7,7 +7,7 @@ import { figure } from '../../../src/world3d/landmarks/parts.ts';
 
 /**
  * Colégio dos Lóios (São João Evangelista), 1631-38, burnt in November 1943, pulled down in 1944. One model in four rows of data/monuments.json
- * (look.part: feira, wing, cloister, street), all drawn in the frame of the row `loios`. Sizes and what is guess: docs/coimbra-timeline/dossiers/loios-brief.md.
+ * (look.part: feira, wing, cloister, street), all drawn in the frame of the row `loios`. Sizes and what is guess: sites/coimbra-timeline/dossiers/loios-brief.md.
  *   PLAN: L. Vilas Boas, A Rua Larga de Coimbra (2010), ground floors of 1934; the court and the low street part: drawing of 1864.
  *   FRONT to the Largo da Feira: plate of the 1860s (Rosmaninho 2006, fig. 87) and photographs before 1943; before 1860 a guess, drawn the same.
  *   1934: the works for the Civil Governor: windows to both streets, a second storey to the Rua Larga, a new door to the Largo.

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 test('medieval map switches both dates and preserves links and review details across filters',()=>{
-  const read=file=>fs.readFileSync(new URL('../docs/catalog/early-coimbra/'+file,import.meta.url),'utf8');
+  const read=file=>fs.readFileSync(new URL('../sites/catalog/early-coimbra/'+file,import.meta.url),'utf8');
   const page=read('medieval.html');
   const item=()=>({dataset:{},style:{},setAttribute(name,value){this[name]=value;},options:[],add(opt){this.options.push(opt);}});
   const els=Object.fromEntries([...page.matchAll(/ id="(.*?)"/g)].map(m=>[m[1],item()]));
@@ -32,7 +32,7 @@ test('medieval map switches both dates and preserves links and review details ac
         assert.ok(els.recheck.innerHTML.includes(m.note));
         const sheet='../../coimbra-timeline/dossiers/coimbra-1185-1500-56-'+Math.ceil(m.n/14)+'.png';
         assert.ok(els.recheck.innerHTML.includes(sheet));
-        assert.ok(fs.existsSync(new URL('../docs/catalog/early-coimbra/'+sheet,import.meta.url)));
+        assert.ok(fs.existsSync(new URL('../sites/catalog/early-coimbra/'+sheet,import.meta.url)));
         assert.ok(els.recheck.innerHTML.includes('coimbra-1185-1500-56.md#'+m.ref));
         if(m.revisit) {
           if(m.revisit.plan1857) {

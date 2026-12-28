@@ -6,7 +6,7 @@ import { revisit, saveRevisit } from './revisit1500.mjs';
 
 // Fixed selection, including the previous measurements. Never select by the
 // current warnings. Two ends of the same joint have separate case numbers.
-const file = new URL('../../docs/catalog/facts/coimbra-1185-1500-56-before.tsv',import.meta.url);
+const file = new URL('../../sites/catalog/facts/coimbra-1185-1500-56-before.tsv',import.meta.url);
 export const manual = new Map(readFileSync(file,'utf8').trimEnd().split(/\r?\n/).slice(1).map(l=>{
   const [n,seed,flags,from,to,a,b,u,v,ref,place,pages,note]=l.split('\t');
   assert.ok(note && pages);
