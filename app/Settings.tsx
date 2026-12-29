@@ -55,6 +55,9 @@ export default function Settings({ lang, theme, onTheme, waterSound, onWaterSoun
       <button type="button" className="cb-choice" style={{ display: 'flex', justifyContent: 'space-between', width: '100%', padding: '5px 10px' }} onClick={(e) => done(e, () => { setOpen(false); onKeys(); })}>
         <span>{say(UI.keys, lang)}</span><b>K</b>
       </button>
+      <a href={`/catalog?lang=${lang}`} target="_blank" rel="noreferrer" style={{ display: 'block', marginTop: 12, color: 'inherit' }}>
+        {{ pt: 'Catálogo da biblioteca', en: 'Library catalogue', ru: 'Каталог библиотеки' }[lang]} ↗
+      </a>
     </div>}
   </div>;
 }

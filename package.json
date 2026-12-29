@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "catalog": "node scripts/catalog.mjs",
     "dev": "next dev --port 3100",
     "status": "node --experimental-strip-types sites/catalog/status/build.mjs",
     "prebuild": "npm run status",
