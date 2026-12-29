@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Conimbricense · поиск по газетам</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3539;background:#f6f4ee;font:16px/1.48 system-ui,sans-serif}
+header{background:#183c43;color:white;padding:18px 3vw}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem}header a{color:#ddf0eb}h1,h2{font:normal 2.25rem/1.18 Georgia,serif;margin:.45em 0 .22em}
+h2{font-size:1.55rem}header p{font-size:.92rem;margin:0;color:#daece8}a{color:#006358}a:hover{text-decoration-thickness:2px}
+main{width:94%;margin:auto}#filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px 0 8px}label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;font-weight:600;flex:1;min-width:145px}label:first-child{flex:2;min-width:205px}
+input,select,button{padding:.52em .6em;border:1px solid #9db4b1;border-radius:5px;background:white;color:inherit;font:normal .95rem system-ui;min-width:0}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ce8b32}button:hover,button[aria-pressed=true]{background:#e2eee8;border-color:#1a6757}
+#count{font-weight:600;margin:12px 0}.note{font-size:.87rem;color:#57686a}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:minmax(255px,29%) minmax(0,1fr);gap:1.25rem;margin-bottom:24px}
+#results{height:73vh;overflow:auto;scrollbar-gutter:stable}#results button{display:block;width:100%;text-align:left;border-radius:0;border-bottom:0;padding:13px;font-size:.95rem}#results button[aria-pressed=true]{box-shadow:inset 4px 0 #09635a}small{display:block;margin-top:3px;color:#516467;font-size:.84rem;overflow-wrap:anywhere}
+article{min-width:0}article h2{margin-top:0}#tags{display:flex;flex-wrap:wrap;gap:4px;padding:.6em 0;max-height:135px;overflow:auto}#tags button{font-size:.82rem;padding:.23em .5em;background:#f7fbf9}#tags button[data-type="1"],#tags button[data-type="3"]{color:#873b18;border-color:#cfab8f}
+#panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:9px 0}#reader,#view{height:64vh;overflow:auto;background:white;border:1px solid #c5d0c9;border-radius:5px}#reader{padding:.8rem}#paper{position:relative}#paper img{display:block;width:100%;cursor:zoom-in}#focus{position:absolute;background:#ffd63855;outline:2px solid #c6691f;pointer-events:none}
+#reader button{display:block;text-align:left;width:100%;border:0;border-radius:0;font:1rem/1.43 Georgia,serif;padding:.05em .26em;overflow-wrap:anywhere}#reader .para{margin-top:.7rem}#reader .heading{font-weight:bold}#reader .hit{background:#fff1b2}#reader button.active{background:#b4e8d8}#reader .dim{color:#7a6252}#reader .dim:before{content:'≈ ';font-size:.8rem}
+#reader button:hover{outline:1px solid #006358}#notice{margin:8px 0 14px}#number{font-variant-numeric:tabular-nums}button:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){#grid{display:block}#results{height:26vh;margin-bottom:20px}#panes{grid-template-columns:1fr}#reader,#view{height:47vh}h1{font-size:1.9rem}}
+</style></head>
+<body><header><nav><a href="news/findings.html">Сверено по сканам</a><a href="usage.html">Журнал</a><a href="index.html">Атлас</a><a href="news/contents.tsv">Содержание по страницам</a><a href="news/evidence.tsv.gz">Метки и строки OCR · GZIP</a><a href="NEWS.md">Методика и дубль 1879 года</a></nav>
+<h1>O Conimbricense · 1854–1899</h1>
+<p><span id="total"></span> уникальных сканов. Португальский текст распознан автоматически. Выберите строку, чтобы увидеть её на оригинале.</p></header>
+<main><div id="filters">
+<label>Текст, теги и выписки<input type="search" id="q" placeholder="Conchada, Конимбрига, Sé Velha…"></label>
+<label>Подшивка<select id="year"><option value="">Все годы</option></select></label>
+<label>Упомянутая территория<select id="scope"><option value="">Все территории</option></select></label>
+<label>Тема<select id="topic"><option value="">Все темы</option></select></label>
+<label>Объект или место<select id="object"><option value="">Все объекты</option></select></label>
+<label>Близость совпадений<select id="near"><option value="">Вся страница</option><option value="1">В пределах 5 строк</option></select></label>
+<button id="clear">Сбросить</button></div>
+<div class="note" id="notice">Фильтры ищут на одной стороне листа. Два совпадения могут относиться к разным статьям. Год относится к подшивке. Упоминание места не определяет охват всех материалов. При поиске в OCR диакритика необязательна.</div>
+<div id="count" aria-live="polite">Загрузка распознанных страниц…</div>
+<div id="grid"><aside id="results"></aside><article hidden>
+<h2 id="title"></h2><div class="row"><a id="open" target="_blank" rel="noopener">Скан целиком</a><a id="orig" target="_blank" rel="noopener">Муниципальный архив</a><a id="evidence">Метки за год</a><a id="txt">Текст листа</a><button id="copy">Ссылка на страницу</button></div>
+<div id="notes"></div><div id="tags" aria-label="Все метки страницы"></div>
+<div id="local" aria-live="polite" style="border-left:3px solid #09635a;background:#e8f2ed;padding:.55rem .8rem;margin:6px 0;font-size:.92rem"></div>
+<div class="row"><button id="prev">←</button><span id="number"></span><button id="next">→</button><button id="zoom">Увеличить</button><span class="note" id="info"></span></div>
+<div id="panes"><div id="view"><div id="paper"><img id="img" alt="Архивный скан"><div hidden id="focus"></div></div></div><div id="reader"></div></div>
+<p class="note">Жёлтым отмечены совпадения, зелёным — выбранная строка. Знак ≈ означает низкую оценку OCR. Жирным отмечены возможные заголовки. Проверяйте даты, имена и адреса по изображению.</p>
+</article></div></main>
+<script src="../../sites/catalog/news/catalog.js"></script><script src="../../sites/catalog/news.js"></script></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал источников · Коимбра</title>
+<style>
+:root{color-scheme:light;--ink:#1d343b;--green:#006454;--clay:#8b4416;--line:#d6dfdb;--dim:#51666b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f5f0;font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,93%);margin:auto}
+header{background:#183c43;color:white;padding:22px 0 28px}
+nav,.line,.filters,.actions{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+nav{font-size:.875rem}
+nav strong{margin-right:auto;letter-spacing:.1em}
+header a{color:#dfefec}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.16}
+h1{font-size:clamp(2rem,4vw,2.9rem);margin:23px 0 8px}
+header p{max-width:780px;color:#d9ebe7;margin:0}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;border:1px solid #acbfba;border-radius:6px;padding:.55rem .8rem;color:var(--ink);background:white;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #d37a20;outline-offset:3px}
+.filters{margin:22px 0 12px;gap:8px}
+.appearance{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;border-block:1px solid var(--line);padding:12px 0}
+.appearance small{flex:1 1 270px}
+.appearance strong{font-family:Georgia,serif;font-size:1.18rem;font-weight:normal}
+.finding{background:#edf5ee;border-left:3px solid var(--green);padding:10px 12px;margin:0 0 10px}
+.finding.context{background:#f6f3eb;border-color:#a48b56}
+.finding p{margin:6px 0}
+.hint{padding:9px 0;margin-top:8px;border-top:1px solid var(--line)}
+.hint summary{overflow-wrap:anywhere}
+.references ul{max-height:17rem;overflow:auto;padding-left:1.2em}
+.references li{margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+.filters select{max-width:min(100%,300px)}
+input{flex:1 1 270px}
+select{max-width:100%}
+.actions{gap:7px;margin:12px 0}
+.actions button{font-size:.9rem;border-radius:22px}
+button[aria-pressed=true],#more{background:var(--green);color:white;border-color:var(--green)}
+.line{justify-content:space-between;font-size:.9rem;color:var(--dim);margin:14px 0}
+.line button{color:var(--green);border:0;background:transparent;text-decoration:underline}
+article{background:white;border:1px solid var(--line);border-radius:8px;margin:12px 0;display:grid;grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);overflow-wrap:anywhere}
+article>div{padding:19px 22px;display:flow-root}
+.thumb{float:right;margin:10px 0 8px 13px;width:min(42%,160px)}
+.thumb img{display:block;width:100%;max-height:160px;object-fit:contain;background:#f6f5f0}
+article .links{clear:both}
+article>div+div{border-left:1px solid var(--line)}
+h2{font-size:1.32rem;margin:10px 0}
+small,.meta{font-size:.86rem;color:var(--dim)}
+.badge{font-size:.8rem;font-weight:600;display:inline-block;margin:0 6px 4px 0;border-radius:4px;padding:3px 8px;background:#edf0ef;color:var(--dim)}
+.done{color:#005d50;background:#e1f3eb}
+.next{color:var(--clay);background:#fff0d9}
+p{margin:5px 0 10px}
+article .links{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:12px;font-size:.9rem}
+article summary{font-size:.9rem;color:var(--green);padding:6px 0}
+details a{display:block;margin:4px 0}
+.entry+.entry,.question{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.entry p{margin-bottom:4px}
+.question{color:var(--clay);font-size:.95rem}
+.question:first-child{margin:0;padding:0;border:0}
+code{user-select:all;font-size:.85rem}
+#more{display:block;margin:24px auto}
+[hidden]{display:none!important}
+footer{margin:22px auto 50px;color:var(--dim);font-size:.9rem}
+@media(max-width:750px){article{display:block}article>div+div{border-left:0;border-top:1px solid var(--line)}article>div{padding:16px}.filters select{flex:auto}nav strong{width:100%}}
+</style>
+<link rel="stylesheet" href="../../sites/catalog/archive.css">
+</head>
+<body>
+<header><div class="wrap">
+<a href="news.html">O Conimbricense · поиск по OCR</a> ·
+<a href="instituto-28.html">O Instituto · поиск по оглавлениям</a>
+<nav><strong>КОИМБРА · 4D</strong><a href="index.html">Атлас</a><a href="status.html">Состояние проекта</a><a href="../architecture/photos/index.html">Фотографии</a><a href="../../sites/coimbra-timeline/literature/literature.md">Литература</a><a href="../../sites/catalog/USAGE.md">Как вести журнал</a><a href="../architecture/sevelha/tomo-i.html">Се-Велья · I</a></nav>
+<h1>Журнал источников</h1>
+<p>Где искать вид улицы, детали фасада и сведения о здании. В выписках указаны ракурс или страница и границы того, что можно установить.</p>
+</div></header>
+<main class="wrap">
+<div class="filters" role="search">
+<input id="q" type="search" aria-label="Поиск по источникам и результатам" placeholder="Место, автор, деталь, код или имя файла">
+<select id="group" aria-label="Вид материала"><option value="">Все материалы</option></select>
+<select id="state" aria-label="Степень разбора"><option value="">Все статусы</option></select>
+<select id="scope" aria-label="Охват источника"><option value="">Любой охват</option></select>
+<select id="subject" aria-label="Тема"><option value="">Все темы</option></select>
+<select id="toc" aria-label="Поиск по оглавлению"><option value="">Везде, включая оглавления</option><option value="yes">Есть оглавление</option><option value="title">Только в заголовке раздела</option></select>
+<select id="chapter" aria-label="Место в заголовке раздела"><option value="">Любое место в оглавлении</option></select>
+<input type="search" id="object" list="objects" aria-label="Объект" placeholder="Объект по названию или ID">
+<datalist id="objects"></datalist>
+<select id="links" aria-label="Связь с объектом"><option value="">Объект и сравнения</option><option value="direct">Только метки объекта</option><option value="mentions">Включая имена на страницах PDF</option></select>
+<button id="clear">Сбросить</button>
+</div>
+<div class="appearance">
+<strong>Облик города</strong>
+<select id="view" aria-label="Польза для реконструкции">
+<option value="">Все источники</option>
+<option value="checked">Просмотрено вручную</option>
+<option value="closer">Фотоархив · рассмотрено крупнее</option>
+<option value="received">Скачанные снимки и превью</option>
+<option value="extras11">Ещё 11 · видео, панорама и публикации</option>
+<option value="flickr">Flickr · просмотр в альбоме</option>
+<option value="related">Местные варианты</option>
+<option value="previous">Панорамы · по прежним выпискам</option>
+<option value="leads">Из 397 ссылок · без осмотра</option>
+<option value="overview">Фотоархив · обзорный лист</option>
+<option value="direct">Виды и описания</option>
+<option value="Вид">Вид или чертёж</option>
+<option value="Описание">Словесное описание</option>
+<option value="Реконструкция или проект">Реконструкция или проект</option>
+<option value="Привязка">Место или дата</option>
+<option value="Справка">Для справки</option>
+<option value="Другой скан">Другой скан или отпечаток</option>
+<option value="hint">Подсказки для поиска</option>
+<option value="pending">Без оценки облика</option>
+</select>
+<select id="detail" aria-label="Деталь облика"><option value="">Все детали</option></select>
+<small>Оценка относится к указанным страницам или кадрам. Автоматические подсказки по описи и тексту требуют проверки. <a href="../../sites/catalog/USAGE.md">Что значат метки</a></small>
+</div>
+<div class="actions">
+<a href="?q=archives%2Fus&amp;view=checked">Книги из открытых библиотек</a>
+<a href="?q=architecture%2Fphotos&amp;view=checked">Фототека P001–P182</a>
+<a href="?view=closer">Фотоархив крупнее</a>
+<a href="?view=received">Полученные снимки</a>
+<a href="?view=flickr">Трамвайный альбом</a>
+<a href="?view=flickr&amp;detail=остановки">Остановки на Flickr</a>
+<a href="../../sites/catalog/photo-links.tsv">Опись 397 ссылок</a>
+<a href="?view=extras11">Ещё 11 источников · видео, панорама и две публикации</a>
+<a href="?view=leads">Без осмотра</a>
+<a href="?view=Вид&amp;detail=тумбы">Тумбы</a>
+<a href="?view=Вид&amp;detail=знаки">Знаки</a>
+<a href="?view=Вид&amp;detail=остановки">Остановки</a>
+<a href="?view=Вид&amp;detail=водоотвод">Водоотвод</a>
+<a href="?view=Вид&amp;detail=ограды">Ограды</a>
+<a href="?view=Вид&amp;detail=будки%20и%20посты">Будки и посты</a>
+<a href="?view=Вид&amp;detail=киоски">Киоски</a>
+<a href="?view=Вид&amp;detail=объявления">Афиши</a>
+<a href="?view=Вид&amp;detail=реклама">Реклама</a>
+<a href="?view=Вид&amp;detail=скамьи">Скамьи</a>
+<a href="?view=Вид&amp;detail=фонари">Фонари</a>
+<a href="?view=Вид&amp;detail=мощение">Мощение</a>
+</div>
+<div class="actions" id="modes" aria-label="Выборка"></div>
+<div class="line"><span id="status" role="status">Загружаю записи…</span><a href="?q=archives">Поступления 27 декабря</a><button id="save">Скачать выборку TSV</button></div>
+<small>«Нет записи» означает, что в проверенных реестрах не найден разбор. Общая ссылка в карточке не подтверждает каждую деталь перечисленными источниками по отдельности.</small>
+<p id="translation-info" lang="pt-PT" hidden>As notas assinaladas com «Tradução automática» podem conter erros nos nomes, nas datas e nos termos de arquitetura. Consulte o original em russo para confirmar a leitura. A tradução está em curso.</p>
+<div id="items"></div>
+<button id="more" hidden>Показать ещё</button>
+<footer>Совпадающие по SHA-256 копии собраны вместе. Разные издания, отпечатки и страницы книг могут иметь отдельные записи. <a href="../../sites/catalog/USAGE.md">Охват и ограничения</a></footer>
+</main>
+<script src="locale.js"></script><script src="archive.js"></script>
+<script src="../../sites/catalog/tags.js"></script>
+<script src="../../sites/catalog/discovery.js"></script>
+<script src="../../sites/catalog/usage-data.js"></script>
+<script src="../../sites/architecture/photos/photos.js"></script>
+<script src="../../sites/catalog/picture-units.js"></script><script src="pictures.js"></script>
+<script src="news/bindings.js"></script><script src="notes-pt.js"></script><script src="usage.js"></script>
+</body></html>

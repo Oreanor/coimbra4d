@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коимбра • шесть книг</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#21332f;background:#f6f4ee;font:16px/1.48 system-ui,sans-serif}
+a{color:#106060;text-underline-offset:3px}header,.bar,nav,footer{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{padding:14px 3%;background:#173e38;color:white}header a{color:#e4e6d9}h1{font:normal 1.65rem Georgia;margin:0 auto 0 0}
+.bar{margin:1rem 3%}button,select,input{font:inherit;min-width:0;max-width:100%;border:1px solid #c1cbc3;border-radius:6px;color:inherit;background:white;padding:.45rem .7rem}button,select,summary{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+#q{flex:1 1 270px}#book{max-width:min(100%,310px)}#num{width:5.7em}#count{font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(255px,27%) minmax(0,1fr);gap:2%;margin:0 3%}
+aside{min-width:0}#list{max-height:calc(100vh - 185px);overflow:auto;border-top:1px solid #c1cbc3}
+#list button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #d6dcd5;border-radius:0;padding:12px 9px;font-size:.91rem}
+#list b{display:block;color:#12695d;margin-bottom:.3em}#list button:hover,button:hover:enabled{background:#e5ebe6}#list button[aria-current]{background:#d7e8df;border-left:4px solid #207261}
+#list span{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+article{min-width:0}nav{margin-bottom:10px}#source{margin-left:auto}#stage{min-height:290px;height:53vh;background:#212a28;position:relative;overflow:hidden;border-radius:5px}
+img{position:absolute;left:50%;top:50%;transform-origin:center}h2{font:normal 1.38rem/1.24 Georgia;margin:14px 0 4px}small,#count,footer{font-size:.87rem;color:#52655e}
+p{margin:.5em 0}#note{font-size:1.04rem}details{margin:.8rem 0;background:#fff;padding:.8rem 1rem;border-radius:6px}summary{color:#155a53}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 Georgia}
+#topics div{padding:.75rem 0;border-top:1px solid #c1cbc3}footer{margin:1rem 3%}#warn{color:#8f3919}#jump{max-width:100%}#empty{margin:2em}
+@media(max-width:780px){main{display:flex;flex-direction:column}#list{height:145px;margin-bottom:12px}#stage{height:46vh}#source{margin:0}header a{font-size:.85rem}h1{width:100%}.bar{margin:.55rem 3%}#book{flex:1}nav{gap:4px}button{padding:.35rem .5rem}}
+#uses section{background:#e5eee7;border-left:3px solid #197461;margin:.65rem 0;padding:.6rem .8rem;overflow-wrap:anywhere}#uses .checked{background:#f1eada;border-color:#976721}#uses small{color:#7a431d}#list small{display:block;color:#11594e;margin-top:.3rem;overflow-wrap:anywhere}#model{max-width:min(100%,248px)}
+</style>
+<header><h1>Коимбра · шесть книг</h1><a href="../../../sites/catalog/coimbra-676/README.md">Выводы по городу</a> · <a href="../../../sites/catalog/coimbra-676/pages.tsv">Опись</a> · <a href="../usage.html">Журнал</a></header>
+<div class="bar">
+<input type="search" id="q" placeholder="Улица, объект, год, португальский текст" aria-label="Поиск">
+<select id="book" aria-label="Книга"><option value="">Все книги</option></select>
+<select id="kind" aria-label="Тип"><option value="">Все снимки</option><option value="I">Сохранены без изменений</option><option value="T">Текстовые</option></select>
+<button id="clear">Сбросить</button>
+</div>
+<div class="bar"><select id="jump" aria-label="Переход к разделу"><option value="">Перейти к разделу…</option></select><select id="model" aria-label="Модель"><option value="">Все модели</option></select>
+<select id="status" aria-label="Применение"><option value="">Все отметки</option><option value="used">Использовано</option><option value="checked">Сверка</option><option value="open">Есть вопрос</option><option value="unused">Нет отметки об использовании</option></select><span id="count" aria-live="polite"></span></div>
+<main><aside><div id="list"></div></aside>
+<div id="empty" hidden>Совпадений нет. Попробуйте часть названия или сбросьте фильтры.</div>
+<article id="detail">
+<nav><button id="prev" title="Предыдущий снимок">←</button><button id="next" title="Следующий снимок">→</button>
+<label>№ <input id="num" min="1" max="676" type="number"></label><button id="go">К снимку</button>
+<button id="turn">Повернуть ↻</button><a id="source" target="_blank" rel="noopener">Открыть JPEG ↗</a></nav>
+<div id="stage"><img id="photo" alt=""></div>
+<h2 id="title"></h2><small id="meta"></small>
+<p id="note"></p><div id="uses"></div>
+<div id="topics"></div>
+<details id="ocr"><summary>Распознанный текст · возможны ошибки</summary><p id="warn"></p><pre id="text"></pre></details>
+</article></main>
+<footer>Нумерация общая для 676 снимков. Стрелки листают текущую выборку. Введите номер и нажмите Enter для перехода по всей серии. Поиск не различает диакритику. Числа и подписи сверяйте по фотографии.</footer>
+<script src="../../../sites/catalog/coimbra-676/data.js"></script>
+<script src="../../../sites/catalog/coimbra-676/uses.js"></script>
+<script>
+'use strict';
+const {books,groups,pages}=window.catalog676,$=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-\s*\n\s*/g,'').replace(/\s+/g,' ');
+const uses=p=>window.modelUses676?.[p.n]||[];
+const statusLabel=r=>r.status==='used'?'Использовано для ':'Сверка для ';
+const targets=[...new Set(pages.flatMap(p=>uses(p).map(r=>r.model)))].sort();
+targets.forEach(id=>$('model').add(new Option(id,id)));
+function matchesModel(p) {
+ const model=$('model').value, status=$('status').value;
+ const found=uses(p).filter(r=>!model||r.model===model);
+ if(status==='unused')return !found.some(r=>r.status==='used');
+ if(!status&&!model)return true;
+ return found.some(r=>!status||status===r.status||status==='open'&&r.question);
+}
+function detailsFor(p) {
+ const box=$('uses');box.replaceChildren();
+ for(const r of uses(p)){
+  const item=document.createElement('section'),title=document.createElement('b'),info=document.createElement('p'),question=document.createElement('small');
+  item.className=r.status;
+  title.textContent=statusLabel(r)+r.model+' · '+r.target;
+  info.textContent=r.goal+'. '+r.result;
+  if(r.question)question.textContent='Уточнить · '+r.question;
+  item.append(title,info,question);box.append(item);
+ }
+}
+const index=pages.map(p=>norm([p.n,books[p.b-1],p.path,p.note,...uses(p).map(r=>[r.model,r.target,r.goal,r.result,r.question].join(" ")),...p.groups.map(i=>groups[i].slice(1,3).join(' ')),p.text].join(' ')));
+books.forEach((s,i)=>$('book').add(new Option(s,i+1)));
+groups.forEach(([r,a])=>$('jump').add(new Option(r+' · '+a,r.split('-')[0])));
+let visible=[],active=0,angle=0;
+const photo=$('photo'),stage=$('stage'),list=$('list');
+function fit(){
+ const flip=angle%180!==0,w=photo.naturalWidth,h=photo.naturalHeight;if(!w||!h)return;
+ const scale=Math.min(stage.clientWidth/(flip?h:w),stage.clientHeight/(flip?w:h));
+ photo.style.width=w*scale+'px';photo.style.height=h*scale+'px';photo.style.transform='translate(-50%, -50%) rotate('+angle+'deg)'
+}
+new ResizeObserver(fit).observe(stage);photo.onload=()=>{fit();photo.style.visibility='visible'};
+function show(n){
+ const i=visible.findIndex(p=>p.n===n);if(i<0)return;
+ const p=visible[i];active=n;$('num').value=n;$('prev').disabled=i===0;$('next').disabled=i===visible.length-1;
+ list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ const btn=list.children[i];btn.setAttribute('aria-current','true');
+ const dy=btn.getBoundingClientRect().top-list.getBoundingClientRect().top;
+ if(dy<0||dy+btn.offsetHeight>list.clientHeight)list.scrollTop+=dy-list.clientHeight/3;
+ $('title').textContent=books[p.b-1];$('meta').textContent='№ '+p.n+'  ·  Снимок '+p.seq+' в книге  ·  '+(p.t==='I'?'Без изменений':'Текст, JPEG 79')+'  ·  '+p.path.split('/').pop();
+ $('note').textContent=p.note;detailsFor(p);$('text').textContent=p.text||'Текст не распознан.';
+ $('warn').textContent=p.confidence.some(v=>v<60)?'Низкая уверенность распознавания. Для чтения откройте снимок.':'Текст для поиска. Столбцы и части разворота могли поменяться местами.';
+ $('topics').replaceChildren();p.groups.forEach(k=>{
+ const [r,a,y,goal,find,check]=groups[k],box=document.createElement('div'),b=document.createElement('b'),f=document.createElement('p'),c=document.createElement('small');
+ b.textContent=a+' · '+y+' · № '+r;f.textContent=find;c.textContent=check;box.append(b,f,c);$('topics').append(box)
+ });
+ angle=p.rot;const url='../../'+p.path;$('source').href=url;photo.alt=p.note;
+ if(photo.getAttribute('src')!==url){photo.style.visibility='hidden';photo.src=url}else fit();
+ if(location.hash!=='#'+n)location.replace('#'+n);
+}
+function filter(target){
+ const terms=norm($('q').value.trim()).split(' '),book=$('book').value,kind=$('kind').value;
+ visible=pages.filter((p,i)=>(!book||p.b===+book)&&(!kind||kind===p.t)&&matchesModel(p)&&terms.every(s=>index[i].includes(s)));
+ $('count').textContent=visible.length+' из '+pages.length;list.replaceChildren();$('empty').hidden=!!visible.length;$('detail').hidden=!visible.length;
+ for(const p of visible){
+ const el=document.createElement('button'),b=document.createElement('b'),s=document.createElement('span');
+ b.textContent='№ '+p.n+' · '+groups[p.groups[0]][1];s.textContent=p.note;el.append(b,s);
+ for(const prefix of ['used','checked']){
+  const rows=uses(p).filter(r=>r.status===prefix);
+  if(!rows.length)continue;
+  const label=document.createElement('small');
+  label.textContent=statusLabel(rows[0])+[...new Set(rows.map(r=>r.model))].join(', ');
+  el.append(label)
+ }
+ el.onclick=()=>show(p.n);list.append(el)
+ }
+ if(visible.length)show(visible.some(p=>p.n===target)?target:visible[0].n)
+}
+function jump(n){if(!(Number.isInteger(n)&&n>=1&&n<=pages.length))return;$('q').value=$('book').value=$('kind').value=$('model').value=$('status').value=$('jump').value='';filter(n)}
+function step(d){const el=visible[visible.findIndex(p=>p.n===active)+d];if(el)show(el.n)}
+$('q').oninput=$('book').onchange=$('kind').onchange=$('model').onchange=$('status').onchange=()=>filter(active);
+$('clear').onclick=()=>jump(active||1);$('jump').onchange=()=>jump(+$('jump').value);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('go').onclick=()=>jump(+$('num').value);$('num').onkeydown=e=>{if(e.key==='Enter')jump(+$('num').value)};
+$('turn').onclick=()=>{angle+=90;fit()};
+document.onkeydown=e=>{if(!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!e.altKey&&!e.ctrlKey){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}};
+window.onhashchange=()=>{const n=+location.hash.slice(1);if(n!==active)jump(n)};
+filter(+location.hash.slice(1));
+</script></html>

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "dinis",
+    "title": "Диниш",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      2249,
+      2002,
+      403,
+      448
+    ],
+    "screen": [
+      381,
+      98,
+      513,
+      570
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42554813,40.20781660&heading=248.2&tilt=20&height=9.10856"
+  },
+  {
+    "id": "dinisFull",
+    "title": "Диниш в полный рост",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      2262,
+      1992,
+      374,
+      721
+    ],
+    "screen": [
+      459,
+      68,
+      352,
+      678
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42553437,40.20782081&heading=248.2&tilt=15&height=8.55180"
+  },
+  {
+    "id": "topStreet",
+    "title": "Венчающая фигура с Rua Larga",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      2291,
+      671,
+      352,
+      621
+    ],
+    "screen": [
+      514,
+      252,
+      261,
+      461
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42553437,40.20782081&heading=248.2&tilt=15&height=12.50680"
+  },
+  {
+    "id": "dinisFace",
+    "title": "Диниш · корона и борода",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      2331,
+      2010,
+      224,
+      224
+    ],
+    "screen": [
+      400,
+      137,
+      480,
+      480
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42556059,40.20781264&heading=249.2&tilt=16&height=10.02291"
+  },
+  {
+    "id": "dinisHip",
+    "title": "Диниш · край плаща и бедро",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      2384,
+      2200,
+      248,
+      340
+    ],
+    "screen": [
+      392,
+      201,
+      433,
+      594
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42555086,40.20781750&heading=248.2&tilt=18&height=9.07359"
+  },
+  {
+    "id": "law",
+    "title": "Закон",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      889,
+      4109,
+      433,
+      837
+    ],
+    "screen": [
+      457,
+      79,
+      361,
+      697
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42552886,40.20779488&heading=245.2&tilt=9&height=3.26633"
+  },
+  {
+    "id": "med",
+    "title": "Медицина",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      3586,
+      4049,
+      433,
+      837
+    ],
+    "screen": [
+      459,
+      65,
+      357,
+      690
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42554007,40.20783848&heading=265.2&tilt=9&height=3.29882"
+  },
+  {
+    "id": "drum",
+    "title": "Колонна у левой ниши",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      1188,
+      4901,
+      314,
+      613
+    ],
+    "screen": [
+      470,
+      56,
+      340,
+      663
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42554236,40.20779596&heading=250.2&tilt=2&height=2.23336"
+  },
+  {
+    "id": "mask",
+    "title": "Крылатая головка",
+    "source": "https://commons.wikimedia.org/wiki/File:20200203_CoimbraUni_5663_%2849654927043%29.jpg",
+    "author": "Ray Swi-hymn",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "photo": [
+      1214,
+      4983,
+      202,
+      194
+    ],
+    "screen": [
+      338,
+      47,
+      630,
+      607
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=11&at=-8.42555967,40.20779056&heading=251.2&tilt=1&height=2.55190"
+  },
+  {
+    "id": "joao",
+    "title": "Жуан III",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1752,
+      1798,
+      236,
+      308
+    ],
+    "screen": [
+      429,
+      125,
+      422,
+      550
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42577994,40.20777650&heading=80.2&tilt=19&height=9.52911"
+  },
+  {
+    "id": "joaoFull",
+    "title": "Жуан III в полный рост",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1743,
+      1781,
+      252,
+      492
+    ],
+    "screen": [
+      464,
+      68,
+      342,
+      667
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42579314,40.20777476&heading=80.2&tilt=13&height=9.16376"
+  },
+  {
+    "id": "topCourt",
+    "title": "Венчающая фигура со двора",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1698,
+      780,
+      274,
+      480
+    ],
+    "screen": [
+      508,
+      249,
+      260,
+      456
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42579314,40.20777476&heading=80.2&tilt=13&height=13.11876"
+  },
+  {
+    "id": "joaoFace",
+    "title": "Жуан III · лицо",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1807,
+      1788,
+      123,
+      123
+    ],
+    "screen": [
+      399,
+      139,
+      463,
+      463
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42576438,40.20777881&heading=81.2&tilt=12&height=10.56711"
+  },
+  {
+    "id": "hand",
+    "title": "Жуан III · кисти",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1770,
+      1916,
+      200,
+      134
+    ],
+    "screen": [
+      325,
+      196,
+      665,
+      443
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42576629,40.20777845&heading=78.2&tilt=13&height=10.06446"
+  },
+  {
+    "id": "joaoSword",
+    "title": "Жуан III · меч у пояса",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1856,
+      1926,
+      141,
+      161
+    ],
+    "screen": [
+      440,
+      247,
+      399,
+      456
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42576806,40.20777538&heading=78.2&tilt=13&height=9.96527"
+  },
+  {
+    "id": "theology",
+    "title": "Теология",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      894,
+      3286,
+      267,
+      313
+    ],
+    "screen": [
+      436,
+      127,
+      409,
+      480
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42578233,40.20779987&heading=72.2&tilt=8&height=4.26800"
+  },
+  {
+    "id": "canon",
+    "title": "Каноническое право",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      2713,
+      3275,
+      267,
+      313
+    ],
+    "screen": [
+      422,
+      147,
+      437,
+      513
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42576869,40.20775276&heading=84.2&tilt=9&height=4.21169"
+  },
+  {
+    "id": "frieze",
+    "title": "Фриз над Жуаном III",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_F%C3%A9rrea_%28Pa%C3%A7os_da_Universidade%29.jpg",
+    "author": "Joseolgon",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "photo": [
+      1516,
+      1405,
+      678,
+      180
+    ],
+    "screen": [
+      144,
+      269,
+      992,
+      263
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42577973,40.20777666&heading=80.2&tilt=21&height=10.65526"
+  },
+  {
+    "id": "caryL",
+    "title": "Левая кариатида",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      987,
+      1151,
+      280,
+      352
+    ],
+    "screen": [
+      393,
+      63,
+      509,
+      640
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42567003,40.20737600&heading=75.2&tilt=5&height=4.25732"
+  },
+  {
+    "id": "bracing",
+    "title": "Поднятая рука и край капители",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1130,
+      1178,
+      121,
+      162
+    ],
+    "screen": [
+      461,
+      108,
+      432,
+      578
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42565417,40.20737679&heading=76.2&tilt=4&height=4.76597"
+  },
+  {
+    "id": "caryR",
+    "title": "Правая кариатида",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1631,
+      1151,
+      280,
+      352
+    ],
+    "screen": [
+      373,
+      60,
+      509,
+      640
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566405,40.20735417&heading=81.2&tilt=5&height=4.41190"
+  },
+  {
+    "id": "caryFace",
+    "title": "Левая кариатида · лицо и кисть",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1023,
+      1175,
+      196,
+      184
+    ],
+    "screen": [
+      369,
+      82,
+      543,
+      510
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42565567,40.20737888&heading=76.2&tilt=4&height=4.75438"
+  },
+  {
+    "id": "caryHand",
+    "title": "Правая кариатида · пояс",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1695,
+      1359,
+      184,
+      184
+    ],
+    "screen": [
+      411,
+      147,
+      493,
+      493
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42564906,40.20735604&heading=81.2&tilt=2&height=4.19309"
+  },
+  {
+    "id": "fabric",
+    "title": "Правая кариатида · драпировка",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1681,
+      1371,
+      212,
+      408
+    ],
+    "screen": [
+      473,
+      79,
+      321,
+      617
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566635,40.20735379&heading=81.2&tilt=3&height=3.41426"
+  },
+  {
+    "id": "child",
+    "title": "Левая фигура на фронтоне",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      883,
+      498,
+      344,
+      396
+    ],
+    "screen": [
+      345,
+      82,
+      571,
+      657
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566718,40.20737688&heading=72.2&tilt=8&height=6.64866"
+  },
+  {
+    "id": "scepter",
+    "title": "Правая фигура на фронтоне",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1683,
+      498,
+      344,
+      396
+    ],
+    "screen": [
+      348,
+      85,
+      571,
+      657
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566084,40.20735336&heading=82.2&tilt=8&height=6.81482"
+  },
+  {
+    "id": "seal",
+    "title": "Корона и щит",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1295,
+      242,
+      320,
+      420
+    ],
+    "screen": [
+      426,
+      99,
+      429,
+      563
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566880,40.20736481&heading=78.2&tilt=10&height=7.11387"
+  },
+  {
+    "id": "relief",
+    "title": "Картуш над дверью",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1141,
+      947,
+      620,
+      176
+    ],
+    "screen": [
+      147,
+      263,
+      986,
+      280
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42566557,40.20736532&heading=78.2&tilt=6&height=5.45364"
+  },
+  {
+    "id": "pedestal",
+    "title": "Два постамента",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      975,
+      1815,
+      224,
+      256
+    ],
+    "screen": [
+      379,
+      94,
+      536,
+      613
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42565967,40.20738039&heading=76.2&tilt=1&height=2.01964"
+  },
+  {
+    "id": "medallion",
+    "title": "Медальон на постаменте",
+    "source": "https://commons.wikimedia.org/wiki/File:Colegio_de_San_Pedro%2C_Patio_de_las_Escuelas_%28Coimbra%29._Portada.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "photo": [
+      1067,
+      1859,
+      112,
+      160
+    ],
+    "screen": [
+      379,
+      39,
+      502,
+      717
+    ],
+    "camera": "http://localhost:3100/?year=2026&maps=0&prefetch=0&hour=15&at=-8.42565388,40.20737984&heading=77.2&tilt=1&height=2.04727"
+  }
+]

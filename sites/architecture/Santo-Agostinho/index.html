@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часовня над рынком · Коимбра 4D</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1640px;padding:22px clamp(14px,3.8vw,65px) 42px;color:#213b38;background:#f8f6ef;font:16px/1.48 system-ui,sans-serif}
+a{color:#145c63;text-underline-offset:3px}nav,footer,.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}nav{justify-content:space-between;border-bottom:1px solid #bec7bf;padding-bottom:14px}nav,footer{font-size:.92rem}
+h1{font:normal clamp(31px,4.4vw,65px)/1.08 Georgia,serif;margin:20px 0 10px;letter-spacing:-.03em}p{margin:.5em 0;max-width:85ch}
+header{margin-bottom:20px}.lead{font-size:clamp(16px,1.3vw,20px)}
+button{cursor:pointer;background:#fffefa;color:inherit;border:1px solid #acbdb4;border-radius:4px;padding:8px 13px;font:inherit;line-height:1.2}
+button:hover{border-color:#153e39}button[aria-pressed=true]{color:white;background:#185653;border-color:#185653}
+main{display:grid;grid-template-columns: minmax(0,1fr) clamp(285px,25vw,400px);gap:22px;align-items:start}
+aside{padding:0 0 0 12px;border-left:1px solid #cdcec3}
+h2{font:normal 28px/1.15 Georgia,serif;margin:10px 0 12px}h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin:12px 0 5px}
+aside h3:first-child{margin-top:0}aside button{display:block;width:100%;margin-bottom:3px;text-align:left;background:transparent;border-color:transparent;padding:6px 8px;font-size:15px}
+figure{margin:0}#stage{display:block;width:100%;height:clamp(380px,52vh,760px);background:#192927;border-radius:5px}
+#caption{font-size:1.04rem;min-height:3em}#meta{font-size:14px;color:#4f625c;margin-top:12px}
+.row{margin-top:13px;gap:6px}#open{margin-left:auto}.tag{font-weight:600;letter-spacing:.07em;color:#93411f;font-size:.81rem}footer{margin-top:24px;padding-top:16px;border-top:1px solid #bec7bf}
+@media(max-width:850px){main{grid-template-columns:1fr}#stage{height:clamp(255px,42vh,490px)}aside{border-left:none;padding:0}aside button{width:auto;display:inline-block;border-color:#cdd3c7}h2{font-size:24px}.row button{font-size:14px;padding:8px}#open{margin-left:4px}}
+</style></head>
+<body>
+<nav><strong>КОИМБРА 4D &nbsp; / &nbsp; CMC 180400</strong><a href="../../../library/coimbra/articles/Santo-Agostinho/Santo-Agostinho-180400.pdf">Всё на одном листе · PDF</a><a href="../../../sites/architecture/Santo-Agostinho/README.md">Выводы для Клода</a><a href="../../../sites/architecture/Santo-Agostinho/location.geojson">Точка и контур</a><a href="../../../sites/architecture/Santo-Agostinho/SOURCES.tsv">Источники и права</a></nav>
+<header><h1>Часовня над рынком</h1>
+<p class="lead">Capela de Santo Agostinho · В восточном конце сада Colégio Novo, над Rua da Fonte Nova. <a href="https://www.openstreetmap.org/?mlat=40.210985&amp;mlon=-8.425235#map=19/40.210985/-8.425235">40.210985, −8.425235</a></p></header>
+<main><figure>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Лист источника с переключаемой отметкой" role="img" preserveAspectRatio="xMidYMid meet">
+<image id="pic" x="0" y="0" preserveAspectRatio="none"/>
+<g id="mark" fill="none" stroke-width="3"><circle stroke="#fff9ef" vector-effect="non-scaling-stroke" stroke-width="5"/><circle stroke="#c44c1f" vector-effect="non-scaling-stroke"/></g>
+</svg>
+<div class="row"><button id="prev" aria-label="Предыдущий лист">←</button><button id="next" aria-label="Следующий лист">→</button><button id="zoom">Весь лист</button><button id="pin">Скрыть круг</button><a id="open" target="_blank" rel="noopener">Оригинал ↗</a></div>
+<figcaption><h2 id="title"></h2><p id="caption"></p><p id="meta"></p></figcaption>
+</figure><aside id="menu"></aside></main>
+<footer><span>Круг показывает место ориентировочно. Для смены листов работают стрелки клавиатуры.</span><a href="../../catalog/cmc/index.html">Муниципальная опись</a><a href="../../../library/coimbra/articles/cham-96-1379/almeida-2012-cerca-de-santo-agostinho-coimbra-estudo-preliminar-das-fases-cham-96-1379.pdf">Almeida и соавт. · PDF</a></footer>
+<script>
+const at=id=>document.getElementById(id);
+const local='../../coimbra-timeline/images/';
+const cham='S. Almeida, S. Temudo, J. Mendes, S. Ramos, A. Cunha, 2012. CHAM, CC BY 4.0. Фрагмент издания, ';
+const costa='Rodrigues Costa, A’ Cerca de Coimbra, 17.12.2019. Дата съёмки неизвестна.';
+const views=[
+['Сохранившееся здание','Апрель 2026 · фасад','plates/santo-agostinho-2026-04-13-cmc-fachada-escada.jpg',2736,1824,[1285,275,620,470],null,'Нижняя часовня со стороны подхода','Слева и справа от фронтона сохранились каменные украшения. В арочном проёме видно заполнение. Справа к фасаду поднимается лестница. Переключите на весь лист, чтобы увидеть мостик к лифту и место оползня.','Câmara Municipal de Coimbra, 13.04.2026, фото 2.'],
+['','Февраль 2026 · склон','plates/santo-agostinho-2026-02-12-diario-de-coimbra-encosta.webp',1200,800,[290,152,660,420],[469,373,56],'Где искать над рынком','Белая крыша рынка внизу, мостик к лифту слева. Восточный край сада здесь слева. После обрушения соседнего участка часовня остаётся на месте.','Diário de Coimbra, 12.02.2026.'],
+['','Арка и основание','plates/santo-agostinho-almeida-2012-fig03-portal.jpg',936,1518,[172,0,764,725],null,'Каменный портал на высоком основании','У арки читаются замок, пяты и угловая отделка. Разверните весь лист, чтобы увидеть кладку под часовней. Предположение о включении старой башни требует проверки.',cham+'с. 491, рис. 3.'],
+['','Окно со стороны рынка','plates/santo-agostinho-almeida-2012-fig02-janela-norte.jpg',2352,1246,[0,420,810,590],[266,813,95],'Северная стена и окно','Позади часовни поднимается трасса фуникулёра. На общем виде можно проследить ярусы стен и ряд опор. Над нижней террасой стоит второй садовый павильон.',cham+'с. 490, рис. 2.'],
+['Сад и его история','Старая фотография · статуя','plates/santo-agostinho-costa-2019-colunata.jpg',639,436,[285,0,354,295],[518,86,24],'В конце колоннады','Фигуру над крышей опознаёт в подписи Родригеш Кошта, выросший в этом саду. На фотографии видны пергола и каменные колонны вдоль дорожки к нижней часовне. Точная форма статуи неразличима.',costa],
+['','XVII век · ранние террасы','plates/santo-agostinho-almeida-2012-fig05-terracos-sec-17.jpg',2362,852,null,null,'До появления часовни','Гипотеза исследователей по ранней планировке. На срезе 1660 года достаточно показать террасы и лестницы. Все три объёмные схемы являются научными реконструкциями.',cham+'с. 492, рис. 5.'],
+['','XVIII век · часовня','plates/santo-agostinho-almeida-2012-fig06-capela-sec-18.jpg',2362,869,[0,172,1020,619],[292,473,89],'Павильон в восточном конце перголы','Слева внизу — часовня с боковым окном на высоком цоколе. Выше расположено отдельное укрытие. Для 1777 года эта фаза вероятна. Точный год постройки не установлен.',cham+'с. 493, рис. 6.'],
+['','XIX век · лестница','plates/santo-agostinho-almeida-2012-fig07-escada-sec-19.jpg',2362,838,[0,167,960,628],[267,469,92],'Изменения после секуляризации','У часовни появляется лестница с балюстрадой. Схема объединяет несколько изменений XIX века. Применительно к 1873 году даты отдельных работ нужно уточнять.',cham+'с. 495, рис. 7.'],
+['','Панорама · запад сада','plates/santo-agostinho-costa-2019-cerca.jpg',800,465,[0,139,446,284],null,'Где заканчивается старый снимок','В левой части кадра видны колоннада, стены и запад сада. Белый корпус с несколькими проёмами — Casa da Cerca. По этой панораме нельзя рисовать фасад нижней часовни.',costa],
+['','Взгляд сверху к рынку','plates/santo-agostinho-costa-2019-terraco-superior.jpg',800,600,null,null,'Как расположены сад и рынок','Вид с верхнего яруса. Полезен для рельефа, посадок и вида на противоположную сторону долины.',costa],
+['Планы и привязка','Положение в квартале','plates/santo-agostinho-almeida-2012-fig01-implantacao.png',2353,1408,[898,208,898,492],[1504,453,23],'К востоку от центрального резервуара','Север наверху. Участок сада закрашен серым. Маленький прямоугольник у правого края — место часовни по сопоставлению с городской точкой. Второй, более крупный квадрат в середине — резервуар.',cham+'с. 490, рис. 1.'],
+['','1873–1874 · цветной план',local+'coimbra/1873-1874-goullard-town-plan-upper-town-coimbra-46.png',1040,780,[454,17,342,216],[688,126,11],'На восточной границе сада','К востоку от голубого резервуара у стены виден маленький прямоугольный объём. Сравните с чёрно-белой копией того же плана. Индивидуальной подписи часовни нет.','F. и C. Goullard, 1873–1874. Копия из материала Ibercarto.'],
+['','1873–1874 · лист 6',local+'gaps1/1873-1874-goullard-survey-sheet-6-santa-cruz-gaps1-516.png',1049,597,[516,238,376,236],[766,377,12],'Cerca da Misericórdia','Справа от надписи на узкой террасе, у вертикального сгиба листа, различим тот же торец. Это вторая репродукция одной съёмки.','F. и C. Goullard. Репродукция в Fábio Almeida, 2023, рис. 26.'],
+['','Карта из фонда Alvão',local+'portugal/c1870-1930-plan-of-coimbra-photographed-portugal-591.jpg',1401,1056,[374,615,328,202],[494,708,13],'Городская точка на старом плане','Юг вверху. Координаты CMC перенесены по привязке проекта alvao. В круге на краю сада виден чёрный прямоугольник. Погрешность привязки сопоставима с половиной ширины часовни.','Centro Português de Fotografia, PT/CPF/ALV/002271. Негатив Fotografia Alvão, CC BY-SA 4.0.'],
+['','1934 · предел детализации',local+'alta/1934-town-plan-of-1934-1-1000-the-whole-alta-before-the-works-alta-1.png',771,624,[240,0,306,188],[444,55,14],'Зона поиска на плане 1934 года','Отметка расчётная, по матрице проекта для 1934-alta. В этой копии различимы зелёный склон и соседние корпуса, прочитать границы самого павильона уверенно не удаётся.','J. Baptista Lopes, 1934. Репродукция в J. A. M. Pereira, Anexo A, с. 66.']
+];
+let n=0,detail=true,mark=true;
+const buttons=views.map((v,i)=>{
+ if(v[0]){const h=document.createElement('h3');h.textContent=v[0];at('menu').appendChild(h)}
+ const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>pick(i);at('menu').appendChild(b);return b
+});
+function pick(i){n=(i+views.length)%views.length;detail=true;mark=true;render()}
+function render(){
+ const [,,src,w,h,rect,spot,title,caption,meta]=views[n],pic=at('pic');
+ pic.setAttribute('href',src);pic.setAttribute('width',w);pic.setAttribute('height',h);
+ at('stage').setAttribute('viewBox',(detail&&rect?rect:[0,0,w,h]).join(' '));
+ at('stage').setAttribute('aria-label',title);
+ at('open').href=src;
+ at('pin').hidden=!spot;at('zoom').hidden=!rect;
+ at('zoom').textContent=detail?'Весь лист':'Приблизить';
+ at('pin').textContent=mark?'Скрыть круг':'Показать круг';
+ at('mark').style.display=spot&&mark?'':'none';
+ if(spot)for(const c of at('mark').children)for(const [k,i] of [['cx',0],['cy',1],['r',2]])c.setAttribute(k,spot[i]);
+ at('title').textContent=title;at('caption').textContent=caption;at('meta').textContent=meta;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
+}
+at('prev').onclick=()=>pick(n-1);at('next').onclick=()=>pick(n+1);
+at('zoom').onclick=()=>{detail=!detail;render()};at('pin').onclick=()=>{mark=!mark;render()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pick(n+1);if(e.key==='ArrowLeft')pick(n-1)});
+pick(0)
+</script></body></html>

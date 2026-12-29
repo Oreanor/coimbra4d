@@ -1,0 +1,50 @@
+scan	side	x	y	scope	themes	places
+1882-p0114	0	157	112	coimbra	железные дороги | дороги и транспорт	Ramal de Coimbra | Largo da Portagem
+1882-p0120	0	651	623	coimbra	улицы и площади | река и берега | мосты	Rua das Fangas | Arco de Almedina | Calçada | Ponte do Mondego
+1883-p0101	1	1070	132	coimbra	археология | монастыри	Instituto de Coimbra | Celas
+1883-p0170	1	1850	969	conimbriga | centro	промышленность | археология	Condeixa-a-Velha | Rio dos Mouros
+1883-p0170	1	1850	1192	centro	промышленность	Condeixa-a-Velha | Traz das Eiras
+1884-p0120	0	932	502	coimbra	железные дороги | архитектура и строительство	Ramal de Coimbra | Cais das Ameias | Arnado
+1884-p0133	1	1071	452	coimbra	железные дороги | дороги и транспорт	Ramal de Coimbra
+1884-p0151	1	1521	437	coimbra	железные дороги | архитектура и строительство	Ramal de Coimbra
+1885-p0177	0	224	1298	coimbra	железные дороги | дороги и транспорт	Ramal de Coimbra | Praça 8 de Maio
+1888-p0208	0	607	1027	coimbra | centro	железные дороги | карты и планы	Arco Pintado | Tovim | Estação A | Estação B
+1888-p0211	1	1498	752	coimbra | centro	железные дороги | карты и планы	Caminho de ferro de Arganil | Arco Pintado | Arregaça
+1891-p0161	1	1310	1164	coimbra	археология | церкви и соборы | снос и перестройка	Rua do Coruche | São Tiago
+1891-p0161	1	1283	1278	conimbriga | centro	археология	Condeixa-a-Velha
+1894-p0113	0	96	772	coimbra	история города | улицы и площади | образование и наука	Rua da Sofia | Rua Direita | Rua da Figueira Velha | Arnado
+1883-p0132	1	1370	447	coimbra	книги и библиотеки | история города	Rua das Figueirinhas
+1884-p0019	1	1440	284	coimbra | centro	промышленность | книги и библиотеки	Exposição Districtal de Coimbra
+1889-p0170	1	1610	497	coimbra	торговля и ремёсла | промышленность	Rua das Solas | Antonio Veiga
+1884-p0010	1	1068	1294	other	археология | фотография	Braga | Campo das Carvalheiras
+1896-p0102	1	1200	221	coimbra	праздники и обряды	Festas da Rainha Santa Isabel
+1854-p0087	1	1067	526	portugal	политика и выборы	Portugal
+1855-p0095	0	518	260	portugal	политика и выборы | университет	Portugal
+1855-p0180	0	476	1038	centro	политика и выборы	Cêa | Seia
+1857-p0151	1	1672	654	centro	политика и выборы	Carregal | Carregal do Sal | Beira
+1859-p0046	1	1191	500	portugal	политика и выборы	Portugal
+1864-p0151	1	1050	387	centro	политика и выборы	Oliveira do Hospital
+1872-p0002	0	576	404	coimbra	управление городом | благотворительность и уход	Coimbra | Monte Pio Conimbricense
+1873-p0144	1	1740	329	portugal | coimbra	университет | образование и наука	Universidade de Coimbra
+1887-p0191	0	553	602	coimbra	университет | медицина и больницы	Faculdade de Medicina | Universidade de Coimbra
+1889-p0163	0	108	334	coimbra	вода и водоотвод | архитектура и строительство	Couraça de Lisboa
+1888-p0203	1	1764	504	coimbra	паводки | железные дороги | река и берега	Estação das Ameias | Cais das Ameias | Arnado
+1888-p0203	1	1759	305	coimbra	железные дороги | мосты | улицы и площади	Largo do Príncipe D. Carlos | Rua Ferreira Borges | Cais das Ameias
+1888-p0204	0	118	146	coimbra	железные дороги	Estação das Ameias | Estação B | Arco Pintado | Padrão
+1888-p0218	1	1085	481	coimbra	мосты | железные дороги | река и берега	Estação das Ameias | Portagem | Mondego
+1899-p0123	1	1300	672	coimbra	железные дороги | управление городом	Estação das Ameias
+1899-p0129	1	1750	722	coimbra	железные дороги | торговля и ремёсла	Estação das Ameias | Associação Commercial de Coimbra
+1899-p0017	0	114	776	coimbra	гостиницы | железные дороги	Grande Hotel Bragança | Rua do Visconde da Luz
+1899-p0050	1	1276	525	coimbra	гостиницы | архитектура и строительство	Novo Hotel Bragança | Rua do Visconde da Luz
+1894-p0091	0	338	142	coimbra	гостиницы | улицы и площади	Grande Hotel Bragança | Rua do Visconde da Luz | Rua de Sá de Miranda
+1879-p0067	0	119	542	coimbra	гостиницы | улицы и площади	Hotel Bragança | Rua da Sophia
+1892-p0154	1	1287	552	other	гостиницы	Lisboa | Cais do Sodré | Hotel de Bragança
+1899-p0130	0	92	711	coimbra	железные дороги | архитектура и строительство	Coimbra A | Estação das Ameias
+1899-p0130	0	101	897	coimbra	железные дороги | архитектура и строительство	Largo das Ameias | Hotel Bragança | Francisco Rodrigues da Cunha Lucas
+1899-p0130	0	113	347	coimbra	железные дороги | река и берега	Porto dos Oleiros | Azinhaga da Pitorra | Mondego
+1898-p0141	0	111	456	coimbra	архитектура и строительство | управление городом	Couraça de Lisboa | Couraça dos Apóstolos | Rua de Fernandes Thomaz | Rua de Joaquim António de Aguiar
+1895-p0081	0	366	188	coimbra	улицы и площади | быт и питание	Praça Velha | Praça do Commercio | Escadas de S. Thiago
+1854-p0134	1	1070	1058	coimbra	образование и наука | архитектура и строительство	São Francisco da Ponte | São Bento
+1854-p0099	0	401	731	coimbra	дома и жильё | торговля и ремёсла	Couraça de Lisboa
+1854-p0171	0	714	1412	coimbra	торговля и ремёсла | улицы и площади	Largo de Sansão
+1866-p0061	1	1272	1179	coimbra	железные дороги | управление городом	Ameias | Bairro Baixo

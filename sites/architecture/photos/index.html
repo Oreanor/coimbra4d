@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коимбра на фотографиях · Атлас источников</title>
+<link rel="stylesheet" href="../../../sites/architecture/photos/photos.css">
+<link rel="stylesheet" href="../../../sites/catalog/sections.css">
+<script defer src="../../catalog/locale.js"></script>
+<script defer src="../../../sites/catalog/section-labels.js"></script>
+<script defer src="../../../sites/catalog/sections.js" data-section="photos"></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><a href="../../catalog/index.html">← Атлас источников</a><a href="../cards/index.html">Открытки Chiado</a><a href="../../coimbra-timeline/images/index.html">Фототека</a><a href="../../../sites/architecture/photos/README.md">О разборе</a></nav>
+  <h1>Коимбра на фотографиях</h1>
+  <p>Откройте снимок, чтобы сравнить его с другим видом или старым планом. Красный круг на плане показывает объект или участок улицы. Положение камеры может отличаться.</p>
+ </div>
+</header>
+<main class="wrap">
+ <form id="filters" role="search">
+  <label class="find">Поиск<input type="search" id="query" placeholder="Например, Santa Cruz, трамвай, P079" autocomplete="off"></label>
+  <label>Место или тема<select id="area"><option value="">Весь город</option></select></label>
+  <label>Привязка<select id="place"><option value="">Любая</option><option>Опознано</option><option>Вероятно</option><option>Не установлено</option></select></label>
+  <label>Подборка<select id="batch"><option value="">Вся папка</option><option>Новые</option><option>Прежние</option></select></label>
+  <button type="reset">Сбросить</button>
+ </form>
+ <div id="shortcuts" aria-label="Быстрые фильтры"></div>
+ <div class="line"><strong id="count" aria-live="polite"></strong><button class="link" id="export">Скачать выборку в TSV</button></div>
+ <div id="grid"></div>
+ <p id="empty" hidden>Ничего не найдено. Проверьте написание или сбросьте фильтры.</p>
+ <footer>Привязка относится к месту, а дата указывает на событие, издание или оценку в источнике. Для просмотра нужны местные оригиналы. Права на публикацию проверяются отдельно.</footer>
+</main>
+<dialog id="viewer" aria-labelledby="heading">
+ <div class="toolbar">
+  <button id="prev" aria-label="Предыдущий кадр">←</button><button id="next" aria-label="Следующий кадр">→</button>
+  <strong id="position"></strong>
+  <button id="close" autofocus>Закрыть ×</button>
+ </div>
+ <div id="pictures"></div>
+ <div class="details">
+  <div id="flags"></div><h2 id="heading"></h2>
+  <p id="note"></p>
+  <div id="compare"></div>
+  <div id="refs"></div>
+  <p id="file"></p>
+ </div>
+</dialog>
+<script src="../../../sites/architecture/photos/photos.js"></script>
+<script src="../../../sites/catalog/picture-units.js"></script><script src="../../catalog/pictures.js"></script>
+<script src="../../../sites/architecture/photos/viewer.js"></script>
+</body>
+</html>

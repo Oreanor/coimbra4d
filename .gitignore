@@ -87,3 +87,11 @@ __pycache__/
 
 /library/
 /docs/
+
+# Локальные распознанные тексты и поисковые выгрузки
+/sites/catalog/facts/scans-20261229.html
+/sites/catalog/news/text/
+/sites/catalog/news/years/
+/sites/catalog/news/*.gz
+/sites/catalog/news/evidence.tsv
+!/sites/coimbra-timeline/library/research-*/LIST-archive.md

@@ -1,0 +1,512 @@
+# Coimbra ao longo do tempo: pedido de bibliografia
+
+<!-- Собрано из books.json и карточек: node sites/coimbra-timeline/literature/build.mjs. Руками не править. -->
+
+Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove momentos: cerca de 100, 1000, 1185, 1500, 1660, 1777, 1873, 1934 e hoje. Procuramos as obras seguintes e tudo o que houver sobre os temas indicados no fim.
+
+## Obras que não conseguimos consultar
+
+- [ ] António de Vasconcelos, Escritos Vários relativos à Universidade Dionisiana, vol. I — Os Colégios Universitários de Coimbra (fundados de 1539 a 1779), pp. 155–295 (reed. 1987), 1938, 1987
+- [ ] vários autores, Monumentos 25, 2006
+- [ ] Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal: Cidade de Coimbra, 1947
+- [ ] Planta do bairro das olarias, Coimbra, 1810-1820, 1810-1820
+- [ ] Pedro C. Carvalho, O Forum de Aeminium, 1998
+- [ ] Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology, 2026 (https://doi.org/10.1080/14614103.2026.2661427)
+- [ ] Helena Catarino, Notas sobre o período islâmico na Marca Inferior (Tagr al-Gharbí) e as escavações na Universidade de Coimbra. In: Muçulmanos e Cristãos entre o Tejo e o Douro, 195-214, 2005
+- [ ] Helena Catarino, Sónia Filipe, A «História tal qual se faz» no Pátio da Universidade de Coimbra: apresentação sumária dos vestígios de época romana, 49-63, 2003
+- [ ] Raquel Santos, Testemunhos Arqueológicos. Relatório do Gabinete de Arqueologia, Arte e História, Câmara Municipal de Coimbra, 2006
+- [ ] Ana Lima Revez, Nuno Santos, Escola de Almedina, Pátio do Castilho. Plantas e alçados das estruturas arqueológicas para o Gabinete de Arqueologia, Arte e História (descrição do conjunto), 2005–2006
+- [ ] José Costa dos Santos, Ana Revez, Intervenção arqueológica no edifício da Coimbra Editora – Centro Histórico de Coimbra. Relatório de progresso (dois relatórios, segundo R. C. da Silva), 2004
+- [ ] Octaviano de Sá, A Tricana no Folclore Coimbrão, 1942
+- [ ] Manuel de Macedo et al., Album de Costumes Portugueses, 1888
+- [ ] Henri L'Évêque, Costume of Portugal, 1812
+- [ ] Vasco de Souza, Corpus Signorum Imperii Romani. Portugal: Coimbra, 1990
+- [ ] António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640, 1971-1972
+- [ ] José Costa Santos, Ana Revez, Intervenção Arqueológica. Poster afixado na cave da Livraria LeYa, Coimbra, 2006 (https://arquivo.pt/noFrame/replay/20131109181535id_/https://cm-coimbra.pt/index.php?option=com_docman&task=doc_download&gid=5941&itemid=381)
+- [ ] Saul António Gomes, A comunidade judaica de Coimbra medieval, 2003 (https://www.academia.edu/43144119/Comunidade_judaica_de_coimbra_medieval_livro)
+- [ ] Vasco Gil Mantas, Notas sobre a estrutura urbana de Aeminium, Biblos, vol. LXVIII, pp. 487–513 (ISSN 0870-4112), 1992 (https://zdb-katalog.de/title.xhtml?zdbid=127346-2)
+- [ ] Helena Catarino, Sónia Filipe, Madinat Qulumbriya: arqueologia numa cidade de fronteira [índice: cidade da fronteira]. In Al-Ândalus, espaço de mudança, Mértola, pp. 73–85 (ISBN 972-9375-26-7), 2006 (https://camertola.pt/en/procedings/al-%C3%A2ndalus-espa%C3%A7o-de-mudan%C3%A7)
+- [ ] Carvalho, Silva, Lacerda, trabalho sobre Aeminium (título a confirmar), 2021
+- [ ] Jorge de Alarcão, A Judiaria Velha de Coimbra e as Torres Sineiras de Santa Cruz, 2013
+- [ ] Jorge de Alarcão, As Judiarias de Coimbra, em Coimbra Judaica. Actas, 2009
+- [ ] Maria de Lurdes Craveiro, Tese de doutoramento (10316/47825); O labirinto das formas (10316/44655) (https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/47825)
+- [ ] DGEMN, Boletim 109 (Sé Velha) e Boletim 89 (Jardim da Manga, 1957)
+- [ ] António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640, 2 vols., 1971-1972
+- [ ] José Pinto Loureiro, Coimbra no Passado (1964); Coimbra no século XIX, Arquivo Coimbrão 23 (1967); Relatório sobre o Mosteiro de Santa Cruz, Arquivo Coimbrão 15 (1958), 1958-1967
+- [ ] Gil, Catarino (org.), Os revestimentos e os acabamentos do Centro Histórico de Coimbra, 2017
+- [ ] Maria Helena da Cruz Coelho, João Cunha Matos, O Convento velho de S. Domingos de Coimbra, 1986
+- [ ] Barros, As Pontes de Santa Clara, 1996
+- [ ] Adília Alarcão, De Paço a Museu: um edifício singular, 2018
+- [ ] Milton Pedro Dias Pacheco, Por detrás de um Museu. O Paço Episcopal de Coimbra: história e memória (dissertação de mestrado, FLUC), 2009
+- [ ] Ilídio Silva, Princípio, fundação, união, reformação e progresso. O discurso dos Cónegos Regrantes de Santo Agostinho portugueses na arquitetura cenobítica (1128-1834) (tese, Universidade do Minho), 2021
+- [ ] Manuel Luís Real, A arte românica de Coimbra: novos dados, novas hipóteses (dissertação de licenciatura, FLUP), 1974
+- [ ] Berta Duarte, Um achado singular no Centro Histórico de Coimbra: relatório sucinto de uma intervenção arqueológica. Arquivo Coimbrão 42, pp. 49–58, 2012
+- [ ] Luís Jorge Rodrigues Gonçalves, catálogo de escultura do Museu Machado de Castro, 2007 (título a confirmar), 2007
+- [ ] Catarina Tente; Andreia Arezes, trabalhos sobre adornos dos séculos V–VIII no ocidente da Península Ibérica (títulos a confirmar)
+- [ ] Dolores Serrano-Niza, trabalhos sobre o vestuário andalusino (título a confirmar)
+- [ ] Maria Filomena Lopes de Barros, trabalhos sobre leis contra o vestuário mourisco, incluindo as cortes de 1472 (título a confirmar)
+- [ ] Pedro José Garcia do Nascimento Graveto, A Zona Histórica de Coimbra enquanto património: permanências e transformações (FAUP), 2005 (https://discovery.up.pt/discovery/fulldisplay?docid=alma990001042270108801&context=L&vid=351PUCS_INST:UPorto&lang=pt1)
+- [ ] Artur Côrte-Real (ed.), Mosteiro de Santa Clara de Coimbra: do convento à ruína, 2009
+- [ ] J. M. O. Lemos, Fontes e Chafarizes de Coimbra, 2004
+- [ ] Pedro Dias, obra de 1982 sobre Santa Cruz (título a confirmar); com J. E. Reis Coutinho, Memórias de Santa Cruz (2003), 1982, 2003
+- [ ] J. Brites, Jardim Botânico da Universidade de Coimbra: de Vandelli a Júlio Henriques, Arquivo Coimbrão 39, 2006
+- [ ] Murtinho (2018); Moreira (2006); Azevedo, Gouveia (2020), estudos sobre o Jardim Botânico, 2006-2020
+- [ ] Maria de Lurdes Craveiro, Manuel Alves Macomboa. Arquitecto da Universidade, 1990
+
+## Plantas e desenhos em tamanho original
+
+- [ ] Guilherme Elsden, plantas de 1772-1773 (BGUC, Ms. 3377): todas as folhas
+- [ ] J. C. Magne, planta da Alta, depois de 1777: as restantes folhas
+- [ ] Isidoro Emílio Baptista, planta de 1845, 1:4000
+- [ ] Francisque e César Goullard, planta de 1873-1874, 1:500, folha a folha
+- [ ] José Baptista Lopes, levantamento de 1934, 1:1000, e os dois álbuns de fotografia aérea
+- [ ] Sé Velha: desenhos de 1962 em tamanho original e levantamento por laser, se existir
+
+## Temas sobre os quais temos pouco
+
+- [ ] Casas correntes por volta de 1660: chaminés, vidros, varandas, cores
+- [ ] Coimbra islâmica: casas, ruas e banhos
+- [ ] Traçado e pavimento das ruas antes de 1772
+- [ ] Muralhas: altura, torres e portas
+- [ ] Rio Mondego: margens, cais e pontes antes de 1873
+- [ ] Vegetação antiga do vale: pólen, hortas, olivais
+- [ ] Alturas da capela-mor e da sacristia de Santa Cruz
+- [ ] Fotografias da cidade anteriores a 1870
+
+## Obras e plantas que já temos
+
+- François Nicolas Fririon, Journal historique de la campagne de Portugal, entreprise par les Français, sous les ordres du maréchal Masséna, 1841
+- Charles Oman, A History of the Peninsular War, vol. IV
+- Antonio Luiz de Sousa Henriques Secco, Memorias do tempo passado e presente para lição dos vindouros, 1880
+- Charles Leslie, Military Journal of Colonel Leslie, K.H., of Balquhain, 1808, 1809
+- Henry Neville, Letters and Journal of Captain Henry Neville, 14th Light Dragoons (1788–1809), 1809
+- William Tomkinson, The Diary of a Cavalry Officer in the Peninsular War and Waterloo Campaign, 1809–1815, 1809, 1810, 1811
+- George Simmons, A British Rifle Man, 1809, 1810
+- Charles Boutflower, The Journal of an Army Surgeon during the Peninsular War, 1810
+- William Warre, Letters from the Peninsula, 1808–1812, 1810
+- John Kincaid, Adventures in the Rifle Brigade, 1810
+- A Sergeant in the Forty-Third Light Infantry, The Story of a Peninsular Veteran, 1810
+- Charles Oman, A History of the Peninsular War, vol. III, 1810
+- John Edgecombe Daniel, Journal of an Officer in the Commissariat Department of the Army, 1811
+- André Delagrave, Campagne de l’armée française en Portugal, 1810
+- Henry Mackinnon, A Journal of the Campaign in Portugal and Spain, 1809
+- Heinrich Friedrich Link, Bemerkungen auf einer Reise durch Frankreich, Spanien und vorzüglich Portugal, Bd. 1
+- Heinrich Friedrich Link, Bemerkungen auf einer Reise durch Frankreich, Spanien und vorzüglich Portugal, Bd. 3
+- Magdalena Bąk, Lidia Romaniszyn-Ziomek, Gdzie ziemia się kończy, a morze zaczyna. Szkice polsko-portugalskie, 2016
+- Susana Varela Flor, Portraits by Feliciano de Almeida (1635–1694) in Cosimo III de’ Medici’s Gallery, 2016
+- Jardins Históricos, Jardins medievais · Quinta das Lágrimas
+- Hans Christian Andersen, Et Besøg i Portugal 1866
+- John Rennie, Autobiography of Sir John Rennie, F.R.S.
+- Miguel de Unamuno, Andanzas y visiones españolas
+- Jan Greshoff, In alle ernst, 1938
+- Aya Zikken, Wees nieuwsgierig en leef langer
+- William Francis Patrick Napier, History of the War in the Peninsula and in the South of France, vol. III
+- Marcellin de Marbot, Mémoires du général Bon de Marbot
+- Ángel Sánchez Rivero, Angela Mariutti de Sánchez Rivero (eds.), Viaje de Cosme de Médicis por España y Portugal (1668–1669). Láminas, 1933
+- Adolf Pawiński, Portugalia. Listy z podróży
+- Heinrich Friedrich Link, Bemerkungen auf einer Reise durch Frankreich, Spanien und vorzüglich Portugal
+- Mustafa Durdu, Osmanlı Devleti ile Portekiz Krallığı Arasında Ticari ve Diplomatik İlişkilerin Tesisine Yönelik Girişimler (1793-1843), 2024
+- Ali Şeref Paşa, Hafız Ali Eşref, İspanya ve Portekiz · Yeni coğrafya atlası, 1894
+- Ricardo Costeira da Silva, José Ruivo, Vítor Dias, A fachada norte da Casa dos Repuxos (Conímbriga). Resultados das campanhas de 2021 e 2022, 2023
+- Francisco Pinheiro, José Calado, Associação de Futebol de Coimbra | 100 anos de história – Volume I, 2022
+- Maria de Lurdes Craveiro, Luísa Trindade, A Porta Férrea da Universidade de Coimbra, 2019
+- Isabel Pereira, Teófilo Silva, António Pacheco, Ricardo Costeira da Silva, A Coleção Numismática do Museu Nacional de Machado de Castro, 2021
+- Exposição, Edifício Chiado, O Postal Ilustrado — Contributo para a Imagem de Coimbra, 1986
+- Maria de Lurdes Craveiro, A Sé Velha de Coimbra, 2011
+- Maria Leonor Cruz Pontes, A Sé Velha de Coimbra: uma proposta de interpretação museológica (dissertação, UC), 2009
+- António de Vasconcelos, A Sé-Velha de Coimbra (apontamentos para a sua história), vol. I, 1930
+- José Pinto Loureiro, Toponímia de Coimbra, 2 vols.
+- Jorge de Alarcão, Coimbra e a sua região no tempo de D. Sesnando, Portvgalia 42, 2021
+- Jorge de Alarcão, Coimbra: o ressurgimento da cidade em 1537, 2022
+- Jorge de Alarcão, Pedro Carvalho, Ricardo Costeira da Silva, The Forums of Conimbriga and Aeminium: comparison and summary of the state of the art, Zephyrus 80, 2017
+- Ricardo Costeira da Silva, O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. I (tese, UC), 2015
+- Ricardo Costeira da Silva, O Museu Nacional de Machado de Castro: um ensaio de arqueologia urbana em Coimbra, vol. II (tese, UC), 2015
+- Vasco Gil Mantas, População e mobilidade nas cidades romanas de Portugal (I Congresso Histórico Internacional, vol. 2)
+- Virgílio Hipólito Correia, A arquitectura doméstica de Conimbriga (tese 2010; livro, Anexos de Conimbriga 5, 2013), 2010-2013
+- Armando Redentor, Sobre a epigrafia romana de Aeminium, 2016
+- Virgílio Hipólito Correia, Conimbriga: a vida de uma cidade da Lusitânia, 2024
+- José Ruivo, Virgílio Hipólito Correia (eds.), Conimbriga Diripitur. Aspetos das ocupações tardias de uma antiga cidade romana, 2021
+- Virgílio Hipólito Correia, The Mosaics of Conimbriga (Prov. Lusitania, Portugal). New Observations on the Activity of their Workshops and on their Decorative Programs, 2017
+- Luís da Silva Fernandes, A presença da mulher na epigrafia do conventus Scallabitanus, 1998–1999
+- Museo Nazionale e zona archeologica di Luni, Statua maschile di togato (Luni)
+- Musei Vaticani, Augustus from Prima Porta (Braccio Nuovo)
+- British Museum, Marble bust of Trajan (1805,0703.93)
+- António Filipe Pimentel, A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade, 2005
+- Luísa Trindade, A Casa Corrente em Coimbra: dos finais da Idade Média aos inícios da Época Moderna, 2002
+- Luísa Trindade, O Paço de Sobre-a-Riba, em Coimbra (Conimbriga XLV), 2006
+- António Ginja, The Medieval House of Coimbra; La casa medieval de Coimbra, 2019
+- Vieira de Sousa, Um Guia de Arquitectura Civil Medieval na Cidade do Porto, 2017
+- Lília Basílio, Miguel Almeida, Baixinha de Coimbra (Arqueología de la Arquitectura 7), 2010
+- Octávio Augusto, A Praça de Coimbra e a afirmação da Baixa (2012); A Baixa de Coimbra em finais da Idade Média (2013), 2012-2013
+- Maria Amélia Álvaro de Campos, estudo sobre a freguesia de Santa Justa, 2020
+- Maria Amélia Álvaro de Campos, Maria Leonor Botelho, Criar e recriar o desaparecido: o Sítio e a Igreja Românica de Santa Justa de Coimbra, 2017
+- Maria Leonor Botelho, Joana Lencart, Enciclopédia do Românico em Portugal: Santiago, Salvador, Santa Justa, 2023
+- Jorge de Alarcão, A igreja românica de S. Bartolomeu de Coimbra, Conimbriga 48, 2009
+- Isabel Anjinho, Memórias do sítio da Estrela: um encontro de caminhos, vol. 1 (dissertação, FLUC), 2008
+- Mário Jorge Barroca, Epigrafia Medieval Portuguesa (862-1422), vol. II, 2000
+- Susana Temudo, Luísa Maria Silva, A Torre de Anto na história das muralhas da cidade de Coimbra, 2013
+- Sara Oliveira Almeida, A Porta de Almedina (Coimbra), 2017
+- Câmara Municipal de Coimbra, Coimbra Muralhada (roteiro)
+- Rui Lobo, O Mosteiro de Santa Cruz de Coimbra: uma história arquitetónica, 2022
+- Rui Lobo, Mauro Costa Couceiro e outros (CES), Projeto SANTACRUZ: reconstituição do mosteiro em 1834, 2018-2022
+- Fábio Almeida, A Torre-Museu de Santa Cruz, 2023
+- Maria de Lurdes Craveiro, O Mosteiro de Santa Cruz de Coimbra, 2011
+- Maria de Lurdes Craveiro, Património e musealização do espaço, 2022
+- Rita Cruz, O Mosteiro de Santa Clara-a-Velha de Coimbra: da fundação ao processo de valorização (FAUP), 2011
+- Rui Lobo, A construção dos novos estabelecimentos da Reforma Pombalina, dirigida por Guilherme Elsden, 2020
+- Rúben Vilas Boas, A Rua Larga de Coimbra, das origens à actualidade (dissertação, UC), 2010
+- Universidade de Coimbra, Alta e Sofia: candidatura a Património Mundial (livro 1, planos directores, execução), 2012
+- Nuno Rosmaninho, O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra, 2006
+- João Alexandre Mendes Pereira, SIG Temporal da Alta de Coimbra, 2014
+- Joaquim Magalhães Borges, Recriação Virtual da Alta de Coimbra pré-1942, 2013
+- Margarida Relvão Calmeiro, Urbanismo antes dos planos: Coimbra 1834-1934 (2014, 2021); Evolution and Permanence in Coimbra’s Urban Form (2024), 2014-2024
+- Margarida Relvão Calmeiro, From Boundary to New Centrality (IPHS); Da clausura à centralidade, 2022
+- A. C. Borges de Figueiredo, Coimbra antiga e moderna, 1886
+- Augusto Mendes Simões de Castro, Guia histórico do viajante em Coimbra, 1867
+- João Correia Ayres de Campos, Índices e summários dos livros e documentos do Archivo da Câmara Municipal, 1867
+- Walter Crum Watson, Portuguese Architecture, 1908
+- Guilherme Elsden, Plantas pombalinas: castelo, universidade, Sé Velha (BGUC, Ms. 3377), 1772-1773
+- J. C. Magne, Mapa da Alta de Coimbra
+- Isidoro Emílio Baptista, Planta de Coimbra, 1:4000, 1845
+- Francisque e César Goullard, Planta topographica de Coimbra, 1:500, 19 folhas, 1873-1874
+- J. Cecílio da Costa, Planta de Coimbra, 1893
+- José Baptista Lopes, Levantamento de Coimbra, 1:1000, 24 folhas, 1934
+- A. A. da Costa Simões, Planta dos Hospitais da Universidade, 1:500
+- Georg (Joris) Hoefnagel; Braun e Hogenberg, Illustris civitatis Conimbriae
+- Pier Maria Baldi, Vista de Coimbra, 1669
+- SIPA / DGEMN, Fichas e desenhos dos monumentos de Coimbra
+- Luís Paulo Martins de Sousa, Jardim Botânico da Universidade de Coimbra (prova final, FCTUC), 2001
+- Júlio Augusto Henriques, O Jardim Botânico da Universidade de Coimbra, 1876
+- Ana Margarida Dias da Silva, M. T. Silva Gonçalves, Catálogo dos desenhos do Jardim Botânico, 2022
+- Correia, Barraca, Detry, Tereso, Vaz, Oliveira, Trabalhos arqueológicos na casa de Andercus (Conimbriga), RPA 26-27
+- António Rochette Cordeiro, Morphological System and Urban Settlements. Coimbra: A City from the Roman Times to the Present (Cuadernos de Vivienda y Urbanismo 14), 2021
+- Rui Miguel Sousa Mota, Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, 2019
+- Ilda Lopes, Caracterização Geológica-Geotécnica dos Solos Aluvionares do Mondego em Coimbra, 2017
+- Sara Almeida, O lugar da torre dos sinos (Convento Velho de S. Domingos), Coimbra, 2013
+- Christopher Gaspar, O Património Industrial na Baixa de Coimbra, 2 vols., 2013
+- Francisco Albuquerque de Almeida, O caso do Mercado Municipal D. Pedro V, 2020
+- Luís Castro, A integração do Mikveh de Coimbra na Rota das Judiarias, 2023
+- Pedro Providência e Costa, Bases para um Plano de Ação... O Plano de Cor do Centro Histórico de Coimbra, vol. I (tese), 2014
+- Isabel Anjinho, Fortificação de Coimbra: das origens à modernidade (tese, UC, 3 vols.), 2016
+- Jorge de Alarcão, Coimbra: a montagem do cenário urbano, 2008
+- Walter Rossa, DiverCidade: urbanografia do espaço de Coimbra até ao estabelecimento definitivo da Universidade (tese), 2001
+- Jorge de Alarcão, Coimbra no século XVII. Figuras e factos memorandos, 2024
+- Rui Pedro Lobo, Os Colégios de Jesus, das Artes e de S. Jerónimo. Evolução e transformação no espaço urbano, 1999
+- Ricardo Costeira da Silva, artigo sobre o bairro de oficinas a poente do fórum de Aeminium, Conimbriga 50, 2011
+- Jorge de Alarcão, As Pontes de Coimbra que se afogaram no rio (Ordem dos Engenheiros, ISBN 978-989-8152-08-4), 2012
+- Maria de Lurdes Craveiro, A Porta Especiosa, 2005
+- Rebelo, trabalho sobre o Jardim da Manga em 1834
+- Câmara Municipal de Coimbra, Arqueologia: sondagens no Largo da Sé Velha, 2022
+- Ana Sofia Gervásio, Joana Garcia, Trabalhos arqueológicos: estabilização da margem direita do rio Mondego entre a Ponte de Santa Clara e o Açude Ponte, 2018
+- Lília Basílio, Miguel Almeida, The Baixinha de Coimbra Project (The Historic Environment 1/2, 185-202), 2010
+- Joana Garcia, Trabalhos arqueológicos: Ciclovia de Coimbra, troço Avenida de Conímbriga, 2020
+- José d'Encarnação, As pontes de Coimbra que se afogaram no rio (recensão do livro de J. de Alarcão), 2012
+- Autor e editor não identificados, Álbum de postais numerados de Coimbra (n.os 520, 532, 542 e outro), c. 1905-1907
+- O Panorama, Vista do edificio de Santa Cruz de Coimbra (O Panorama, vol. IV, n.º 190, pp. 401-402), 19.12.1840
+- George Vivian, Coimbra, looking over the Gardens of Santa Cruz (Scenery of Portugal and Spain), 1839
+- João Carlos Santos Pinho, Freguesia de Santa Cruz: História, Memória e Monumentalidade
+- vários autores, Cescontexto Debates VI, ano a verificar
+- Câmara Municipal de Coimbra, Relatório prévio: ARU Coimbra Universidade/Sereia, 2022
+- Câmara Municipal de Coimbra, Proposta de delimitação da ARU Coimbra-Universidade/Sereia, ano a verificar
+- Yann Loic Macedo Araújo, A Quinta de Santa Cruz: contributo para o estudo da sua história contemporânea, 2002
+- Nelson Correia Borges, Coimbra e Região, 1987
+- Ricardo Costeira da Silva, Do fórum augustano ao paço episcopal de Afonso de Castelo Branco: um ensaio de arqueologia urbana em Coimbra (Monografias AAP, 8), 2019
+- Ricardo Costeira da Silva, A Arqueologia de Salvaguarda no Museu Nacional de Machado de Castro. In: Arqueologia a Serviço da Cidade, Recife, UFPE, 2013
+- Sónia Filipe, Arqueologia urbana em Coimbra: um testemunho na Reitoria da Universidade, Conimbriga 45, pp. 337-357, 2006
+- Nuno Silveira, Dário Antunes, João Nuno Marques, Lília Basílio, Arqueologia preventiva na Baixinha de Coimbra, Revista Portuguesa de Arqueologia 22, pp. 227-234, 2019
+- António Ginja, Edifício na Rua Martins de Carvalho n.º 28 a 30, Coimbra: relatório final dos trabalhos arqueológicos, 2017
+- António Ginja, Edifício na Rua do Norte n.º 25 a 27, Coimbra: relatório dos trabalhos arqueológicos, 2023
+- Mónica Ginja, Edifício n.º 10 na Avenida Fernão de Magalhães, Coimbra: trabalhos arqueológicos, relatório final (MUNIS)
+- João Alves da Cunha, Igreja de São José, Coimbra: história da sua construção, Lusitania Sacra 39, pp. 269-302, 2019
+- Milton Pedro Dias Pacheco, «Nos Paaços que fforom de Dom Gil Bispo»: a residência episcopal de Coimbra nos inícios do século XV. Actas do 3.º Congresso Internacional Casa Nobre, pp. 864-880, 2013
+- Cyrille Aillet, El monasterio de Lorvão y los confines de la Beira (siglos IX-XII), Studia Historica. Historia Medieval 27, 71-95, 2009
+- Manuel Luís Real, A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022
+- António Rei, Cronologia do Gharb al-Andalus (711-1250), IEM
+- Jorge Pinho, Susana Henriques, Was There a Pre-Roman Occupation in Coimbra, Portugal? The Contribution of Rua Fernandes Thomaz, 72-74, Heritage 2(1), 184-206, 2019
+- Paulo Manuel Quintas de Almeida Fernandes, Matéria das Astúrias. Ritmos e realizações da expansão asturiano-leonesa no actual centro de Portugal, séculos VIII-X (tese, UC, 10316/32275), 2016
+- Adriaan De Man, Catarina Tente (coords.), Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014
+- Rui Morais, South Gaulish Terra Sigillata Found in Bracara Augusta (North Portugal), 2021
+- Paulo Almeida Fernandes, Velhos e novos materiais da expansão asturiana e leonesa no Ocidente peninsular entre os rios Douro e Mondego, 2017
+- Marco Liberato, Cerâmica, povoamento e formações sociais entre Tejo e Mondego, nos séculos VI a XIV, 2024
+- Mariana Castro Barreira, A vida e a morte das comunidades laicas e eclesiásticas da paróquia medieval de São Bartolomeu de Coimbra. Uma abordagem a partir do Timelink, 2023
+- André Evangelista Marques, La Alta Edad Media cristiana en Portugal (siglos VIII-XI). Fuentes, historiografía y problemas, 2023
+- Mário de Gouveia, O limiar da tradição no moçarabismo conimbricense. Os “Anais de Lorvão” e a memória monástica do território de fronteira (séc. IX-XII), 2010
+- J. M. Bairrão Oleiro, O criptopórtico de Aeminium, 1955–1956
+- J. M. Bairrão Oleiro, Trabalhos em Conimbriga e no criptopórtico de Aeminium, 1959
+- J. M. Bairrão Oleiro, Jorge de Alarcão, Le cryptoportique d’Aeminium (Portugal), 1973
+- Duarte Manuel Roque de Freitas, Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. I, 2014
+- Duarte Manuel Roque de Freitas, Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. II (Anexos), 2014
+- Pedro C. Carvalho, Ricardo Costeira da Silva, South Gaulish terra sigillata in the forum of Aeminium (Coimbra, Portugal). A decisive component of the dating process, 2021
+- José Adriano de Freitas Carvalho, Um Santo para a Jacobeia. Manuel José Soares de Brito, fidalgo da Lamarosa, morgado de Santa Bárbara (Baía) e cavalheiro cristão (1688–1760), 2024
+- Susana Gómez Martínez (coord.), Al-Ândalus, espaço de mudança. Balanço de 25 anos de história e arqueologia medievais (capa e início do índice), 2006
+- António Ginja, Towards a portrayal of the archaeology of architecture in Portugal: 15 years of custodial practice in the city of Coimbra (2001-2016), Arqueología de la Arquitectura 21, 378, 2024
+- Sofia Pereira Dias, Trazer vida à Baixa: reabilitação do antigo Hospital Real de Coimbra, 2020
+- Ricardo Costeira da Silva, Fragmentos de Coimbra Medieval: reflexões a propósito do alcance dos trabalhos arqueológicos preventivos em Coimbra. Trabalhos de Arqueologia 57, 323–339, 2024
+- Ana Lima Revez, Curriculum Vitae (desenho arqueológico em Coimbra e comunicações)
+- Câmara Municipal de Coimbra, Acta n.º 127 de 08/11/2004, VI.2, deliberação n.º 5435/2004, 2004
+- Câmara Municipal de Coimbra, Acta n.º 143 de 06/06/2005, VI.1, deliberação n.º 6628/2005, 2005
+- Câmara Municipal de Coimbra, Relatório de Atividades 2024, património arqueológico, 2024
+- Agência Lusa, RTP, Achados arqueológicos em livraria opõem entidades públicas (18 de dezembro), 2004
+- Agência Lusa, RTP, Achados em cave de livraria desvendam 12 séculos de Coimbra (9 de janeiro), 2005
+- Helena Maria Gomes Catarino, Relatório, FLUC (comunicações e publicações sobre Qulumbriya)
+- AECID, Repertorio Español de Bibliografía Árabe e Islámica 2005–2006, n.º 287
+- Zeitschriftendatenbank, Biblos (Coimbra). Registo da edição impressa e coleções das bibliotecas, ZDB-ID 127346-2
+- Manoel José Correa e Alvarenga, Relação dos estragos da tempestade de 1739 em Coimbra, 1740
+- T. Lino d’Assumpção, As freiras de Lorvão, 1899
+- Bigaglia, Pulpito di Santa Cruz di Coimbra, 1898
+- José Bonifácio de Andrada e Silva, Obras do Mondego e da ponte de Coimbra (instruções), 1813
+- Bernardo de Brito Botelho, Historia breve de Coimbra, 1873
+- Teófilo Braga, Historia da Universidade de Coimbra, IV (1801–1872), 1902
+- Teófilo Braga, Historia da Universidade de Coimbra, I (1289–1555), 1892
+- Teófilo Braga, Historia da Universidade de Coimbra, II, 1895
+- Teófilo Braga, Historia da Universidade de Coimbra, III (1700–1800), 1898
+- Teófilo Braga, Historia da Universidade de Coimbra, III (exemplar lisb-05), 1898
+- Teófilo Braga, Historia da Universidade de Coimbra, I (exemplar lisb-06), 1892
+- Teófilo Braga, Historia da Universidade de Coimbra, I (exemplar lisb-07), 1892
+- J. M. Teixeira de Carvalho, Ourives de Coimbra, 1922
+- J. M. Teixeira de Carvalho, A Universidade de Coimbra no século XVI (Guevara, notas e documentos), 1922
+- Augusto Mendes Simões de Castro, O brasão de Coimbra, 1877
+- A. Augusto Gonçalves e Eugenio de Castro, Notícia histórica e descriptiva dos principaes objectos de ourivesaria existentes no thesoiro da Sé de Coimbra, 1911
+- Vergílio Correia, Monumentos e esculturas (séculos III–XVI), 1919
+- Exposição Districtal de Coimbra, Revista illustrada da Exposição Districtal de Coimbra, 1884
+- António Coelho Gasco, Conquista, antiguidade e nobreza da cidade de Coimbra, 1807
+- Universidade de Coimbra, Compêndio histórico do estado da Universidade de Coimbra, 1771
+- Santa Casa da Misericórdia de Coimbra, Compromisso da Sancta Misericordia da cidade de Coimbra, 1747
+- F. de Almeida Moreira, Os quadros da Sé de Viseu e sua relação com os de Santa Cruz de Coimbra e de S. João de Tarouca, 1916
+- John Murray, A Handbook for Travellers in Portugal (1856), 1856
+- John Murray, A Handbook for Travellers in Portugal (1864), 1864
+- John Murray, A Handbook for Travellers in Portugal (1875), 1875
+- J. C. Robinson, A antiga escola portugueza de pintura, 1868
+- António dos Santos Rocha, Memórias sobre a antiguidade, 1897
+- Manuel Augusto Rodrigues e Avelino de Jesus da Costa (dir.), Livro Preto. Cartulário da Sé de Coimbra, 1999
+- Fr. António de Santa Clara, Relaçam do acto solemne no Real Convento de S. Crux de Coimbra, 1721
+- Pedro Manuel Pereira da Silva Tavares, O claustro do Mosteiro de Santa Clara-a-Nova de Coimbra e o seu contexto histórico, simbólico e arquitetónico, 2023
+- António Luiz de Sousa Henriques Secco, Memoria historico-chorographica dos diversos concelhos do districto administrativo de Coimbra, 1853
+- António José da Silva, Isenção da Real Capella da Universidade, 1885
+- Augusto Filippe Simões, Da architectura religiosa em Coimbra durante a edade media, 1875
+- Teixeira, Documentos para a historia dos jesuitas em Portugal, 1899
+- José Adolpho Troni, Questão ácerca da fonte dos Amores na Quinta das Lagrimas, 1869
+- Miguel Ribeiro de Vasconcellos, Noticia histórica do Mosteiro da Vacariça, segunda parte. Serie chronologica dos bispos de Coimbra, 1854
+- António de Vasconcellos, Real Capella da Universidade, 1908
+- Joaquim de Vasconcellos e Marques Abreu, Arte românica em Portugal, 1918
+- Visconde de Villa-Maior, Exposição succinta da organisação actual da Universidade de Coimbra, 1877
+- Sousa Viterbo, Diccionario historico e documental dos architectos, engenheiros e constructores, I, 1899
+- Sousa Viterbo, Diccionario historico e documental dos architectos, engenheiros e constructores, II, 1904
+- Sousa Viterbo, Diccionario historico e documental dos architectos, engenheiros e constructores, III, 1922
+- Luísa Trindade, A Praça e a Rua da Calçada segundo o Tombo Antigo da Câmara de Coimbra (1532), 2004–2005
+- Maria Amélia Álvaro de Campos, Santa Justa de Coimbra na Idade Média: o espaço urbano, religioso e socio-económico, 2012
+- Mariana Pascoal Campos, Baixa crúzia : contribuição para a reabilitação de uma área na Baixa de Coimbra, 2014
+- Maria Amélia Álvaro de Campos, La parroquia de São Bartolomeu de Coímbra en la Edad Media, 2021
+- Joaquim da Silva Pereira, Coimbra Glorioza, 1783
+- Vergílio Correia, Uma descrição quinhentista do Mosteiro de Santa Cruz, 1930
+- A. Cardoso Borges de Figueiredo, Coimbra antiga e moderna (cópia do Internet Archive), 1886
+- Eugénio de Castro, Guia de Coimbra
+- Ana Maria Leitão Bandeira, O Hospital Real de Coimbra: acervo documental de uma instituição assistencial (1504-1772), 2015
+- J. M. Teixeira de Carvalho, Taxas dos ofícios mecânicos da cidade de Coimbra no ano de MDL, 1922
+- Manuel Luís Real, Paulo Almeida Fernandes, A Construção e as Artes ao tempo de D. Sesnando. Parte 2: Coimbra e Montemor no século XI, 2021
+- Câmara Municipal de Coimbra, Um olhar sobre o passado. Gravuras antigas de Coimbra (séc. XVI-XIX), 1995
+- Sérgio Daniel Campos Namorado, O olhar de Minerva: para a história e musealização da fotografia em Coimbra, 2009
+- Câmara Municipal de Coimbra, Catálogo do Arquivo Histórico Municipal de Coimbra (2015), 2015
+- Câmara Municipal de Coimbra, Arquivo Digital de Coimbra · Arquivo Histórico (X-arq)
+- Maria Beatriz de Matos Ala Pinto da França, 1000 Anos de História: Da Igreja de São Cristóvão ao Cineteatro Sousa Bastos. Proposta de Requalificação como Fórum Cultural - Centro Interpretativo do Românico de Coimbra, 2015
+- Sofia Isabel Carneiro da Cunha, A casa corrente na Baixa de Coimbra : aproximação a uma estratégia de intervenção, 2012
+- Abílio Ferreira Marques de Queirós, Ana Maria Leitão Bandeira, Catálogo da Coleção de Pergaminhos do Hospital de São Lázaro de Coimbra (1197-1723), 2016
+- Octávio Cunha Gonçalves Simões Augusto, A Baixa de Coimbra em finais da Idade Média. Sociedade e cotidiano nas freguesias de S. Bartolomeu e Santiago, 2013
+- Paula Cristina Viana França, Almedina. A torre esquecida da cidade, 2001–2002
+- Sofia Isabel Carneiro da Cunha, A casa corrente na Baixa de Coimbra. Aproximação a uma estratégia de intervenção, 2012
+- António Ginja, Para uma Arqueologia Crítica da Arquitetura, vol. 1, 2023
+- Câmara Municipal de Coimbra, Acta n.º 78 de 16.09.2003 — Escola de Almedina, Pavilhão Multifuncional, 2003
+- Câmara Municipal de Coimbra, Acta n.º 98 de 25.02.2004 — Escola de Almedina, Pavilhão Multifuncional, 2004
+- Câmara Municipal de Coimbra, Acta n.º 121 de 16.08.2004 — Escola de Almedina, Pavilhão Multifuncional, 2004
+- Octávio Cunha Gonçalves Simões Augusto, A Baixa de Coimbra em finais da Idade Média. Sociedade e cotidiano nas freguesias de S. Bartolomeu e Santiago, 2013
+- Ricardo Costeira da Silva, Adolfo Fernández Fernández, Pedro C. Carvalho, La cerámica común de los contextos altoimperiales del fórum de Aeminium, 2018
+- Maria Amélia Álvaro de Campos, Alimentar a cidade de Coimbra na Baixa Idade Média, 2014
+- Luís Diogo Fareleira Simão Gomes, O Estudo dos Outros Materiais provenientes do Museu Nacional de Machado de Castro, 2014
+- Arquivo Histórico Municipal de Coimbra, Artes & Ofícios de Outras Eras, 1997
+- Património Cultural, I.P., Sítios Arqueológicos. Coimbra, Pavilhão da Escola Almedina e Coimbra Editora (CNS 20823 e 38076)
+- Património Cultural, I.P., Arquivo da Arqueologia Portuguesa. Condições de Acesso e Utilização
+- Câmara Municipal de Coimbra, Mapeamento dos Imóveis — Domínio Privado, 2022
+- Sérgio Madeira, Joana Garcia, Resumo dos trabalhos desenvolvidos no âmbito da recuperação do edifício municipal sito no Pátio do Castilho n.º 30, 2020–2021
+- IERU, VALUO. Evolução do mercado imobiliário em zonas de intervenção pública em centros históricos. Relatório final, 2006
+- Câmara Municipal de Coimbra, Relatório de Gestão de 2007, 2007
+- Câmara Municipal de Coimbra, Relatório de Gestão de 2012, 2012
+- Câmara Municipal de Coimbra, Edital 103/2021, XI.2. Projeto de alteração do edifício municipal sito no Pátio do Castilho, n.º 37 e 39, 2021
+- Câmara Municipal de Coimbra, Relatório de Atividades 2022, 2022
+- Câmara Municipal de Coimbra, Acta de 17.11.1997 — PRAUD, Largo de Almedina 25 e Pátio do Castilho, 1997
+- Câmara Municipal de Coimbra, Acta de 19.12.1997 — Reabilitação urbana do Pátio do Castilho e seus edifícios, 1997
+- Câmara Municipal de Coimbra, Acta de 22.05.2000 — Recuperação da Torre de Almedina e da Casa Anexa, 2000
+- Câmara Municipal de Coimbra, Acta de 17.06.2002 — Recuperação da Torre de Almedina e adaptação da Casa Anexa, 2002
+- Câmara Municipal de Coimbra, Acta de 24.05.2004 — Pavilhão Multifuncional da Escola de Almedina, 2004
+- Câmara Municipal de Coimbra, Acta de 28.02.2005 — Pavilhão Multifuncional da Escola de Almedina, 2005
+- Câmara Municipal de Coimbra, Acta de 30.03.2005 — Pavilhão Multifuncional da Escola de Almedina, 2005
+- Câmara Municipal de Coimbra, Acta de 16.08.2005 — Pavilhão Multifuncional da Escola de Almedina, 2005
+- Câmara Municipal de Coimbra, Acta de 31.10.2005 — Pavilhão Multifuncional da Escola de Almedina, 2005
+- Câmara Municipal de Coimbra, GCH, Berta Duarte, Ficha técnica da obra. Construção do Pavilhão Multifuncional e Balneário Anexo da Escola de Almedina, 2007
+- M.ª Antónia Silva, GCH, Ficha de inventário. Pátio do Castilho, n.º 9 a 10, 2003
+- Câmara Municipal de Coimbra, GCH, Subsídios para o levantamento arqueológico da freguesia de S. Bartolomeu, 2013
+- LeYa, Lista de livrarias LeYa com venda de manuais escolares — 2012, 2012
+- Câmara Municipal de Coimbra, Acta n.º 169 de 12.11.2001 — Coimbra Editora, Lda, remodelação de edifício, Rua Ferreira Borges, 2001
+- Património Cultural, I.P. · Portal do Arqueólogo, Coimbra – Pavilhão da Escola Almedina. Sítio 20823, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos Arqueológicos na área do Arco de Almedina – Coimbra. Projeto 171881, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Pavilhão da Escola Almedina. Acompanhamento 2483158, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Pavilhão da Escola Almedina. Acompanhamento 2373576, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Pavilhão da Escola Almedina. Sondagem 2373599, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Coimbra Editora – Rua Ferreira Borges, 71–73. Sítio 38076, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos arqueológicos na Rua Ferreira Borges, Coimbra. Projeto 2174064, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Coimbra Editora. Escavação 3538090, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Coimbra Editora. Acompanhamento 3538079, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Farmácia Vilaça. Acompanhamento 3178278, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos arqueológicos no Pátio do Castilho, Coimbra. Projeto 3066461, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos arqueológicos no Beco do Castilho, Coimbra. Projeto 3542675, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Recuperação da Torre d’Anto e Percurso Pedonal entre a Torre d’Anto e a Torre de Almedina. Projeto 3010773, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos Arqueológicos na Rua Sobre Ripas (Almedina). Projeto 2799451, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos arqueológicos na Rua do Arco de Almedina. Projeto 2863982, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Trabalhos arqueológicos no Largo do Arco de Almedina. Projeto 3074078, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Portal do Arqueólogo. Pesquisa de trabalhos arqueológicos, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Portal do Arqueólogo. Pesquisa de projetos arqueológicos, 2026
+- Património Cultural, I.P. · Portal do Arqueólogo, Portal do Arqueólogo. Pesquisa de imagens, 2026
+- Universidade de Coimbra, Rua Larga 14. Encontro do Livro Universitário, 2006
+- Câmara Municipal de Coimbra, Relatório de Gestão 2014. Trabalhos arqueológicos no Pátio do Castilho, 2014
+- Câmara Municipal de Coimbra, 20 anos de Arqueologia em Desenhos. Galeria Almedina, 2025
+- Câmara Municipal de Coimbra, 20 anos de Arqueologia em Desenhos. Cartaz, 2025
+- José António Bandeirinha, A Project with Many Dates. Fernando Távora, Santa Cruz and Sansão Square in Coimbra, 2022
+- Mário Gonçalves Fernandes, Morfogénese e intenções, planos e projetos de atravessamento da Baixa de Coimbra: outros contributos de um geógrafo, 2017
+- Universidade de Coimbra, Estudo Geral. Fortificação de Coimbra, ficheiros da tese (arquivo de 2021), 2021
+- Câmara Municipal de Coimbra, Relatório de Gestão 2017. Pátio do Castilho, projeto AVAC, 2017
+- Câmara Municipal de Coimbra, Relatório de Atividades de 2025. Galeria Almedina, exposições temporárias, 2025
+- Museu Municipal de Coimbra, Plataforma online do Museu Municipal de Coimbra. Exposições e pesquisa, 2026
+- Património Cultural, I.P., Endovélico. PATA, projeto 2174064, registo 2601515 (índice de pesquisa), 2026
+- Augusto Soares de Azevedo Barbosa de Pinho Leal, Portugal antigo e moderno, vol. II, 1874
+- Esteves Pereira e Guilherme Rodrigues, Portugal: diccionario historico, vol. II, 1906
+- António Nogueira Gonçalves, Colaboração em publicações periódicas, vols. I–II, 2019
+- Maria Leonor Botelho e Joana Lencart, Coimbra (Almedina): Sé Velha, Enciclopédia do Românico em Portugal, 2023
+- Helena Frade, José Carlos Caetano, Paulo Porta, Helena Madeira, O urbanismo de Bobadela e o seu anfiteatro, 1995
+- Rui Silva, Bobadela na época romana (dissertação de mestrado), 2014
+- João Miguel Cid Brito, O povoamento rural romano entre o Mondego e o Cobral (dissertação de mestrado), 2021
+- Maria Pilar Reis, Las termas y balnea romanos de Lusitania, 2004
+- Maria Pilar Reis, Lusitaniae Urbium Balneis. A água nas cidades da Lusitânia romana: balneários públicos e privados, vol. 1, 2014
+- Helena Frade, José Beleza Moreira, As termas romanas de São Pedro do Sul, 1992
+- Pedro Alarcão, O teatro de Conimbriga: entre a razão e a intuição, 2011
+- Pedro C. Carvalho, O forum de Igaedis, 2010
+- S. Lacerda, M. Osório, P. C. Carvalho, O povoamento rural da civitas Igaeditanorum, 2019
+- Ana Matias, O povoamento rural dos Igaeditanorum (dissertação de mestrado), 2017
+- Salete da Ponte, Achegas para a carta arqueológica — Tomar, Portugalia Nova Série XVI, 1995
+- Miguel Pessoa, Contributo para o estudo dos mosaicos romanos no território das civitates de Aeminium e de Conimbriga, Portugal, 2005
+- Marco Penajoia, Notícia da identificação do sítio arqueológico de Sevelha (Verride), Monte Mayor 10, 2011
+- Marco Penajoia, Elementos para o estudo da ocupação romana na foz do Mondego
+- Rui Silva, Bruno Almeida, Isabel Pereira, Santa Olaia na época romana, 2021
+- Fernanda Magalhães, Domus no noroeste peninsular, AAP monografias 13, 2023
+- Trinidad Nogales Basarrate (ed.), Ciudad y foro en Lusitania romana, Studia Lusitana 4, 2009
+- João Pedro Bernardes, Civitas Collipponensis (tese), 2002
+- Helena Frade, A villa de Centum Celas, 2002
+- Marco Penajoia, A questão portuária em torno de Montemor-o-Velho, 2012
+- Marco Penajoia, Montemor-o-Velho: enclaves portuários (dissertação de mestrado), 2011
+- Miguel Pessoa, A villa romana do Rabaçal (tese de doutoramento), 2011
+- Miguel Pessoa, A villa romana do Rabaçal (dissertação de mestrado), 2000
+- Vicente, Mendes, Simões, A villa romana de São Simão, Penela, 2019
+- Ficheiro Epigráfico 183, Mosaico com inscrição da villa de São Simão, Penela, 2019
+- Rodrigo Pereira, Os mosaicos da villa de Santiago da Guarda, 2017
+- Rodrigo Pereira, O sítio do Carvalhal, Santiago da Guarda, 2019
+- Sílvia Cravo, O território de Ansião e Dueça da época romana à alta Idade Média (dissertação de mestrado), 2010
+- Kremer, Os mosaicos geométricos da villa de Cardílio, 2008
+- Tomás Cordero Ruiz, Egitania y su territorio en la Lusitania tardoantigua, 2018
+- Cordero Ruiz e outros, Os batistérios de Egitania, Munibe, 2020
+- Isabel Sánchez Ramos, Arquitectura tardoantiga de Idanha-a-Velha, Pyrenae 51, 2020
+- Catarina Tente, Adriaan De Man, Um rio, dois territórios no centro de Portugal. A produção cerâmica no vale do Mondego – os casos do espaço rural do Alto Mondego e de Conimbriga, 2016
+- Lívia Vaqueira, O sítio de Torre Velha 3 entre a Antiguidade Tardia e a Alta Idade Média (dissertação de mestrado, UC), 2015
+- Antunes, Lorvão: um mosteiro e um lugar (dissertação de mestrado, FCTUC), 2013
+- Museu Nacional de Arqueologia, Portugal Islâmico. Os últimos sinais do Mediterrâneo, 1998
+- Montemor-o-Velho: o castelo e a fase muçulmana
+- Marco Penajoia, Grafitos e inscrição árabe do castelo de Montemor-o-Velho, RHSC 14, 2014
+- Casimiro, Ferreira, Silva, O núcleo habitacional do Alfange, Santarém, 2015
+- Marco Liberato, Santarém entre a Antiguidade Tardia e o período islâmico: a necrópole do Alporão, 2012
+- Marco Liberato, Helena Santos, Necrópoles de Santarém dos séculos VIII–XIII, 2017
+- Luísa Trindade, Banhos públicos nas cidades portuguesas, 2015
+- Santos e outros, Cerâmicas islâmicas do Gharb setentrional, 2020
+- CIGA, Arqueologia Medieval 12, 2012
+- Luísa Trindade, Urbanismo na composição de Portugal (tese), 2009
+- Museu Nacional de Arqueologia, De Ulisses a Viriato. O primeiro milénio a.C., 1996
+- Museu Nacional de Arqueologia, Lusitânia Romana. Origem de dois povos, 2016
+- Virgílio Hipólito Correia, Vivir y morir en Lusitania, 2015
+- Jorge Ruivo, Virgílio Hipólito Correia, Conimbriga: vinte e cinco anos de investigação, 2017
+- Trinidad Nogales Basarrate (ed.), Lusitania romana: pasado y presente de la investigación, IX Mesa, 2017
+- Museu Nacional de Arqueologia, Portugal Romano. A Exploração dos Recursos Naturais, 1997
+- Arquivo Histórico Municipal de Coimbra, Catálogo da Colecção Pergaminhos Avulsos, 1266–1883, 2017
+- Guilherme Elsden, Secção vertical da Torre Nova do Castello de Coimbra, n.º VII (BNRJ), 1772
+- Regina Anacleto, Universidade de Coimbra: primeiras propostas arquitectónicas da Reforma Pombalina, 2009
+- A. Adão da Fonseca, Renato Bastos, A. Adão da Fonseca Jr. e Nuno Neves, Concepção, dimensionamento e processo construtivo da ponte pedonal e de ciclovia sobre o rio Mondego, em Coimbra
+- Luís Oliveira Santos, Jorge Rodrigues, Xu Min e Paulo Silveira, Ensaios estáticos e dinâmicos da Ponte Rainha Santa Isabel (LNEC, 49P016), 2008
+- Tribunal de Contas, Relatório de Auditoria n.º 9/2009, 2.ª Secção, Ponte Rainha Santa Isabel, 2009
+- Bureau Greisch, Europe bridge in Coimbra
+- Comissão Nacional Portuguesa das Grandes Barragens, Açude-Ponte de Coimbra, ficha técnica
+- A. J. Reis, J. J. O. Pedro, The Europe Bridge in Portugal: concept and structural design, 2004
+- A. M. Simões de Castro, Ponte de ferro, sobre o Mondego. O Occidente, n.º 280, pp. 219, 221, 1886
+- O Occidente, gravura segundo fotografia de Santos, Ponte da Portella. O Occidente, n.º 364, pp. 27–28, 1889
+- Agostinho José Pinto de Almeida, Notícia sobre o encanamento do rio Mondego. Diário do Governo, n.os 96–98, 1822
+- Museu Nacional de Machado de Castro, RAIZ, Padrão da Ponte de Coimbra. Registo de coleção 157751, 1513
+- Câmara Municipal de Lisboa, Revista Municipal, n.º 82. Estampa de Coimbra e Torre da Portagem
+- Arquivo Histórico do Ministério das Obras Públicas, Transportes e Comunicações, Ponte sobre o rio Mondego à Portela na ER14 de Coimbra à Foz do Arelho. PT/AHMOP/DGOPM/RT/22/00042, 1868–1873
+- BETAR, Reabilitação e Reconversão da Ponte da Portela sobre o Rio Mondego, 2012–2014
+- REFER / Metro Mondego, Ramal da Lousã. Ponte da Portela, PK 5+512. RECAPE 217, relatório
+- Arquivo Central da Economia, Ponte sobre o rio Mondego à Portela na ER14. Registo 233265, caixa 195, 1868–1873
+- Luisa Cabello / PROCESL, FERBRITAS, Ramal da Lousã. RECAPE, Anexo V, Apêndice II, ficha 27. Ponte da Portela, 2009
+- Manuel da Cruz Pereira Coutinho, O Antiquario Conimbricense, nº 1, julho de 1841, 1841
+- Arquivo Histórico Municipal de Coimbra, Catálogo da Série Vereações, vols. 1–9, actualizado Junho 2017, 2017
+- Coimbra Medieval, Rua da Cruz · Coimbra Medieval
+- LNEC, Núcleo de Materiais Metálicos, Abordagem sobre a evolução na construção de pontes metálicas. Relatório 366/2010 – NMM, 2010
+- Arquivo Histórico do Ministério das Obras Públicas, Transportes e Comunicações, ER14 de Coimbra à Foz do Arouce. Ponte da Portela. Renovação da pintura da estrutura metálica. PT/AHMOP/DGOPM/RT/22/00774, 1880–1884
+- Arquivo Histórico do Ministério das Obras Públicas, Transportes e Comunicações, ER14 de Coimbra a Foz do Arouce. Grande reparação. PT/AHMOP/DGOPM/RT/22/00798, 1881
+- P. Collin, C. Rebelo, B. Pedrosa et al. · European Commission, Prolonging Life Time of Old Steel and Steel-Concrete Bridges (PROLIFE). EUR 30139 EN, 2020
+- B. Pedrosa, C. Rebelo, H. Gervásio, L. Simões da Silva, Modal Identification and Strengthening Techniques on Centenary Portela Bridge, 2019
+- Redacção do Archivo Historico de Portugal, Archivo Historico de Portugal, 2.ª série. Coimbra, p. 31, 1890
+- Arquivo Central da Economia, Ponte sobre o rio Douro na Régua. PT/AHMOP/DGOPM/RT/22/02296, 1864–1885
+- Santiago Macias, Houses and Daily Life in Islamic Portugal (12th–13th Century). Mértola in the Context of Gharb, 2018
+- Elena Martínez Cebrián, Tejido urbano islámico en la península ibérica. El caso de la ciudad de Coimbra, 2019
+- Jorge de Alarcão, Pierre André, Paulo Barrelas, Pedro C. Carvalho, Fernando Pereira dos Santos, Ricardo Costeira da Silva, O Forum de Aeminium. A busca do desenho original, 2009
+- Ibn Ḥabīb, الواضحة في السنن
+- Saḥnūn, المدونة الكبرى
+- Yaḥyā ibn ʿUmar, أحكام السوق
+- Ibn Abī Zayd al-Qayrawānī, النوادر والزيادات
+- Ibn Abī Zamanayn, منتخب الأحكام
+- Ibn ʿAbd al-Barr, الكافي في فقه أهل المدينة
+- Ibn Rushd al-Jadd, البيان والتحصيل
+- Ibn Rushd al-Jadd, مسائل أبي الوليد ابن رشد
+- Ibn Farḥūn, تبصرة الحكام
+- Ibn al-ʿAṭṭār, كتاب الوثائق والسجلات
+- Ibn al-Ḥājj al-Tujībī, نوازل ابن الحاج · vols. I–III
+- al-Wansharīsī, المعيار المعرب · vols. I–XIII, índices, 1981
+- Ibn Mughīth, المقنع في علم الشروط
+- Hermenegildo Fernandes, Ainda a Sé de Lisboa: em torno da questão da reversibilidade dos espaços sagrados, 2025
+- Câmara Municipal de Coimbra, Largo da Sé Velha, 30 · LSV30 / Bc3.14, 2018
+- Pedro Martins, A persistência das formas urbanas, 2013
+- Maria Alegria Fernandes Marques, O arcediagado de Penela na Idade Média, 2008
+- Maria de Lurdes Craveiro, A Sé Velha de Coimbra, 2011
+- Ibn Rushd al-Jadd, فتاوى ابن رشد
+- Ibn Sahl, ديوان الأحكام الكبرى
+- Maria do Rosário Barbosa Morujão, O Livro Preto da Sé de Coimbra. Estudo do Cartulário, 2008
+- Lúcia Maria Cardoso Rosas, O restauro da Sé Velha de Coimbra. António Augusto Gonçalves entre o rigor da História e o rigor do Desenho, 2007
+- Gérard Pradalié, Les faux de la Cathédrale et la crise à Coïmbre au début du XIIe siècle, 1974
+- Redacção da Resistência, Resistência, Coimbra, t. II, n.os 13–23, 1895
+- Redacção da Resistência, Resistência, Coimbra, t. II, n.os 23–34, 1895
+- Redacção da Resistência, Resistência, Coimbra, t. III, n.os 157–168, 1896
+- Meyer Kayserling, Geschichte der Juden in Portugal, 1867
+- Marcelo Módolo, Guilherme Aragão Cardoso, Sobrenomes não nascem em árvores, 2023
+- Isabel Anjinho, A história de uma grande propriedade judaica ao redor dos muros da Coimbra medieval. Atas do II Congresso Internacional Judaísmo e Interculturalidades, 2025
+- Tiago Moita, Manuscritos hebraicos em Portugal, 2017
+- Muḥammad ibn Zakarīyā al-Rāzī · Tobiel ben Samuel de Leiria (trad.), Liber Almansoris, Mscr.Dresd.Ea.140, 1550
+- Geraldo J. A. Coelho Dias, Origem Medieval do Compasso – Visita Pascal
+- Joaquim de Santa Rosa de Viterbo, Elucidario das palavras, termos e frases, tomo II, Judeos
+- Edgar Samuel, The Curiel family in 16th-century Portugal
+- Edgar Samuel, Further on the Curiel family in 16th-century Portugal
+- Lúcia Maria Cardoso Rosas, Monumentos Pátrios. A arquitectura religiosa medieval, património e restauro (1835–1928), vol. I, 1995
+- Lúcia Maria Cardoso Rosas, Monumentos Pátrios. Catálogo analítico e anexo documental, vol. II, 1995
+- Bispado de Coimbra, Os Mosteiros de Lorvão e de Santa Clara e o templo da Sé Velha, 1893
+- Arte Portugueza, Arte Portugueza, n.º 4, suplemento à exposição de 1895, 1895
+- Redacção da Resistência, Resistência, Coimbra, t. III, n.os 49–59, 1895
+- Redacção da Resistência, Resistência, Coimbra, 1896, n.os 144–156, 1896
+- Románico Digital · Hugo Almeida (desenho), Coimbra · Románico Digital, Igreja de Santiago e Sé de Coimbra, s.d.
+- Resistência, Bagatelas · Resistência, 102–112, 1896
+- Defensor do Povo, Commissão dos monumentos · Defensor do Povo, 29–38, 1895
+- Antonio Franco Frazão, Direcção das Obras Públicas · Defensor do Povo, 39–44, 1895
+- Resistência, Notícias diversas · Resistência, 220–230, 1897
+- Resistência, Direcção das obras públicas · Resistência, III, 1897

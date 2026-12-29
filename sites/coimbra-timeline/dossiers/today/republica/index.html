@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От Praça da República до акведука · Сверка домов</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1450px;background:#f7f6f1;color:#203638;font:16px/1.45 system-ui,sans-serif}
+header{margin-bottom:20px}h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal clamp(26px,3vw,42px)/1.2 Georgia,serif}h2{font-size:30px}
+a{color:#006458;text-underline-offset:3px}small,.dim{font-size:14px;color:#496365}nav,.tools,.legend,.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{font-size:14px;justify-content:space-between;margin-bottom:12px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c1ccca;border-radius:6px;padding:7px 10px;max-width:100%}button,select{cursor:pointer}
+button[aria-pressed=true]{color:white;background:#165952}button:hover,select:hover{border-color:#165952}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2672bd}input{width:125px}
+main{display:grid;grid-template-columns: minmax(0,1.52fr) minmax(340px,1fr);align-items:start;gap:24px}
+#plan{display:block;width:100%;margin:12px 0;border-radius:6px;background:#edece5}polygon{cursor:pointer;stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke}polygon:hover,polygon:focus,polygon.selected{stroke:#112323;stroke-width:2.5;fill:#ffde60;fill-opacity:.88;outline:none}
+text{font-family:Arial,sans-serif;pointer-events:none;fill:#16373c;paint-order:stroke;stroke:#f7f6f1;stroke-width:1.5;stroke-linejoin:round;font-size:5px;font-weight:bold}
+#plan.photo polygon.selected,#plan.photo polygon:hover{fill-opacity:.08;stroke:#ffde60;stroke-width:3}
+.legend{font-size:14px;gap:7px 15px}.key:before{content:'';display:inline-block;background:var(--ink);height:12px;width:12px;border-radius:2px;margin-right:5px}
+aside{background:white;border:1px solid #dfe3dd;border-radius:10px;padding:20px;max-height:calc(100vh - 45px);overflow:auto;position:sticky;top:15px}
+.stats{justify-content:space-between;background:#eff4f1;padding:12px;margin:12px 0;border-radius:6px}.stats b{font-size:21px;display:block;font-variant-numeric:tabular-nums}
+article{border-top:1px solid #dae2dc;padding-top:14px;margin-top:16px}article h3{font-size:17px}
+.preview{display:block;width:100%;aspect-ratio:8/5;background-image:url(model.webp);background-repeat:no-repeat;border-radius:5px;margin:8px 0;cursor:zoom-in}
+#queue{max-height:200px;overflow:auto;display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 16px}#queue button{font-size:14px;padding:4px 7px;border-left:5px solid var(--ink)}
+dialog{padding:10px;max-width:min(95vw,950px);border:0;border-radius:8px;width:95vw}dialog::backdrop{background:#102524b8}dialog .preview{cursor:zoom-out}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}footer{margin-top:18px;border-top:1px solid #d9dfdb;padding-top:14px}
+@media(max-width:850px){body{padding:14px}main{display:flex;flex-direction:column;gap:15px}aside{width:100%;position:static;max-height:none}section{width:100%}.tools{font-size:14px}#queue{max-height:90px}}
+</style>
+<header>
+<nav><a href="../../../../catalog/usage.html?q=Alexandre%20Herculano">Журнал источников</a><span>Коимбра · 2026 &nbsp; / &nbsp; 28 декабря</span></nav>
+<h1>От Praça da República до акведука</h1>
+<p id="summary"></p>
+</header>
+<main>
+<section>
+<div class="tools">
+<select id="layer" aria-label="Подложка">
+<option value="">Высоты сейчас</option><option value="before">Высоты до правок</option><option value="2023">Спутник · 2023</option><option value="2025">Аэрофото · 2025</option><option value="street">Осмотр с улицы</option></select>
+<button id="zoom">Приблизить дом</button>
+<select id="filter" aria-label="Отбор участков"><option value="">Все участки</option><option value="initial">Исходные расхождения</option><option value="facade">Правки фасадов</option><option value="review">Ещё выше порога</option><option value="weak">Мало данных</option><option value="missing">Нет модели</option><option value="seen">Есть ракурс</option><option value="pending">Без ракурса</option></select>
+<input id="search" type="search" aria-label="Номер участка" placeholder="№ участка">
+</div>
+<svg id="plan" viewBox="340 -30 340 300" role="group" aria-label="Карта участков, север вверху">
+<image id="base" x="340" y="-30" width="340" height="300"/>
+<g id="roads" stroke="#fff" stroke-width="4" fill="none">
+<path d="M356 106L474 -19 546 -13 663 107 526 251 464 256 356 106 M512 -5L494 234 M356 106L652 117"/>
+</g>
+<g id="patches"></g>
+<g id="labels">
+<text x="511" y="-20" text-anchor="middle">Praça da República</text>
+<text x="480" y="257" text-anchor="middle">João Paulo II</text>
+<text x="616" y="195" transform="rotate(-47 616 195)">Penitenciária</text>
+<text x="395" y="56" transform="rotate(-43 395 56)">Oliveira Matos</text>
+<text x="573" y="9" transform="rotate(46 573 9)">Almeida Garrett</text>
+<text x="378" y="154" transform="rotate(51 378 154)">Castro Matoso</text>
+<text x="560" y="222" transform="rotate(-46 560 222)">Rua de Tomar</text>
+<text x="511" y="22" transform="rotate(94 511 22)">Alexandre Herculano</text>
+<text x="422" y="110" transform="rotate(2 422 110)">Venâncio Rodrigues</text>
+</g>
+<g id="numbers"></g>
+</svg>
+<div class="legend" id="legend"></div>
+<p class="dim" id="hint"></p>
+<div id="queue"></div>
+<p><a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/comparison.webp" target="_blank" rel="noopener">Три ракурса до и после правок ↗</a> · <a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/before.tsv">Исходные высоты</a> · <a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/changes.tsv">Правки по ракурсам</a></p>
+<details><summary>Как читать измерения</summary>
+<p>Высоты в метрах над уровнем моря. Внутри контура с отступом 0,8 м взят максимум точек класса зданий в каждой метровой ячейке DGT. С ним сопоставлена верхняя поверхность модели в центре этой ячейки. Положительная разница означает, что модель ниже.</p>
+<p>На проверку отобраны дома с медианой абсолютных отклонений от 2 м. Нужно не меньше 12 пар и покрытие от 60%. Сама по себе разница не определяет число этажей. Часть крыш уже построена по той же съёмке, поэтому совпадение не является независимым подтверждением.</p>
+<p>Уличный ракурс может показывать только часть дома или препятствие. Контрольные виды построены из геометрии модели без соседей, зелени и уличных объектов. Высота камеры и ровная площадка приближённые. На снимках сверху возможны смещения высоких крыш.</p>
+</details>
+</section>
+<aside id="card" aria-live="polite"></aside>
+</main>
+<footer class="dim">Контуры © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a> · ODbL. Fonte: Direção-Geral do Território (DGT) · OrtoSat 2023, LiDAR 2024 и ортофото 2025. Для LiDAR и ортофото 2025 действует <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Фрагменты снимков обрезаны, высоты пересчитаны. <a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/survey.tsv">Измерения TSV</a> · <a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/views.tsv">Ракурсы TSV</a></footer>
+<dialog id="large"><button id="close">Закрыть</button><div class="preview"></div></dialog>
+<script src="../../../../../sites/coimbra-timeline/dossiers/today/republica/map-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const {results,views}=survey;
+const byNo=new Map(results.map(o=>[o.no,o]));
+const visits=no=>views.filter(v=>v.nos.includes(no));
+const n=f=>results.filter(f).length;
+const flag=o=>o.flag==='review'?(o.delta>0?'low':'high'):o.flag;
+const colours={low:'#c25726',high:'#594490',other:'#6da69a',weak:'#b2b4ac',missing:'#232c32',seen:'#006858',pending:'#bec9c9'};
+const titles={low:'Модель ниже',high:'Модель выше',other:'Ниже порога проверки',weak:'Мало данных',missing:'Нет отдельной модели',seen:'Есть уличный ракурс',pending:'Без ракурса'};
+const num=v=>v==null?'—':v.toFixed(2).replace('.',',');
+const signed=v=>v==null?'—':(v>0?'+':'')+num(v);
+let active=byNo.get(+location.hash.slice(1))||byNo.get(651), zoom=false;
+$('summary').textContent=results.length+' контуров · расхождения от 2 м до и после правок — '+n(o=>o.before.flag==='review')+' → '+n(o=>o.flag==='review')+' · участков с правками фасадов — '+n(o=>o.facade)+' · '+views.length+' ракурса Street View';
+function pick(no) {
+  active=byNo.get(no);
+  history.replaceState(null,'','#'+no);
+  draw();
+  $('card').scrollTop=0;
+}
+function draw(){
+  const o=active,mode=$('layer').value,photo=mode==='2023'||mode==='2025';
+  const metric=r=>mode==='before'?r.before:r;
+  const type=r=>mode==='street'?(visits(r.no).length?'seen':'pending'):flag(metric(r));
+  const test=r=>{
+    const f=$('filter').value;
+    return (f==='initial'?r.before.flag==='review':f==='facade'?r.facade:f==='seen'?visits(r.no).length:f==='pending'?!visits(r.no).length:!f||r.flag===f)
+      && String(r.no).includes($('search').value.trim());
+  };
+  const subset=results.filter(test).sort((a,b)=>(metric(b).mae??-1)-(metric(a).mae??-1));
+  $('plan').setAttribute('viewBox',zoom?[o.x-46,o.z-40,92,80].join(' '):'340 -30 340 300');
+  $('zoom').textContent=zoom?'Весь район':'Приблизить дом';
+  $('roads').style.display=photo?'none':'';
+  $('plan').classList.toggle('photo',photo);
+  $('base').setAttribute('href',photo?mode+'.webp':'');
+  $('labels').style.display=zoom?'none':'';
+  $('patches').innerHTML=results.map(r=>'<polygon data-no="'+r.no+'" points="'+r.ring.join(' ')+'" class="'+(o===r?'selected':'')+'" fill="'+colours[type(r)]+'" fill-opacity="'+(photo?.05:test(r)?1:.12)+'" opacity="'+(test(r)||o===r?1:.35)+'"><title>№'+r.no+' · '+titles[type(r)]+' · '+signed(metric(r).delta)+' м</title></polygon>').join('');
+  $('numbers').innerHTML=(photo?[]:zoom?subset:[o]).map(r=>'<text x="'+r.x+'" y="'+r.z+'" text-anchor="middle" dominant-baseline="central" style="font-size:'+(zoom?1.8:5)+'px;stroke-width:'+(zoom?.5:1.4)+'">'+r.no+'</text>').join('');
+  $('legend').innerHTML=photo?'Контур выбранного дома выделен жёлтым.':(mode==='street'?['seen','pending']:['low','high','other','weak','missing']).map(k=>'<span class="key" style="--ink:'+colours[k]+'">'+titles[k]+' · '+n(r=>type(r)===k)+'</span>').join('');
+  $('hint').textContent='В выборке '+subset.length+'. Участки отсортированы по медиане абсолютных отклонений. Номера относятся к проекту.';
+  $('queue').innerHTML=subset.map(r=>'<button data-no="'+r.no+'" style="--ink:'+colours[type(r)]+'" aria-pressed="'+(o===r)+'">'+r.no+'</button>').join('');
+  const list=visits(o.no);
+  $('card').innerHTML='<h2>Участок №'+o.no+'</h2><p><strong>'+titles[flag(o)]+'</strong> · '+(o.floors==null?'контур без корпуса':'этажей в модели '+o.floors)+'</p>'+
+    '<div class="stats"><span>LiDAR, м<b>'+num(o.dgt)+'</b></span><span>Модель, м<b>'+num(o.mesh)+'</b></span><span>Разница, м<b>'+signed(o.delta)+'</b></span></div>'+
+    '<p class="dim">Пар измерений '+o.pairs+' из '+o.cells+' ячеек. Разница рассчитана попарно.</p>'+
+    (o.edited?'<p><strong>'+(o.facade?'Фасад уточнён по уличному виду':'Дворовый объём уточнён по съёмке')+'</strong></p>':'')+
+    (o.before.mae!=null?'<p>Медиана абсолютных отклонений до и после правок<br><b>'+num(o.before.mae)+' → '+num(o.mae)+' м</b></p>':'')+
+    '<p><a target="_blank" rel="noopener" href="http://localhost:3100/?year=today&at='+o.at+'&heading=0&tilt=-37&height=55&hour=15">Район в локальной сцене ↗</a></p>'+
+    (list.length?list.map(v=>{
+      const i=views.indexOf(v),rows=Math.ceil(views.length/4);
+      const style='background-size:400% '+rows*100+'%;background-position:'+(i%4)*100/3+'% '+Math.floor(i/4)*100/(rows-1)+'%';
+      const url='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+v.camera+'&heading='+v.heading+'&pitch='+v.pitch+'&fov=90';
+      const archive=(v.revisits||[]).filter(r=>r.plots.split(' ').includes(String(o.no))).map(r=>{
+        const link='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+r.camera+'&heading='+r.heading+'&pitch='+r.pitch+'&fov='+r.fov+'&pano='+encodeURIComponent(r.pano);
+        return '<p><a target="_blank" rel="noopener" href="'+link+'">'+r.month+' · '+r.heading+'° ↗</a> '+r.result+'</p><p class="dim">'+r.next+'</p>';
+      }).join('');
+      const more=archive?'<details open><summary>Другие ракурсы и даты</summary>'+archive+'<a href="../../../../../sites/coimbra-timeline/dossiers/today/republica/revisit.webp">Восемь сравнений до и после ↗</a></details>':'';
+      return '<article><h3>'+v.street+'</h3><a href="'+url+'" target="_blank" rel="noopener">Street View · '+v.month+' · '+v.heading+'° ↗</a><p>'+v.result+'</p><button class="preview" style="'+style+'" aria-label="Увеличить вид модели"></button><p class="dim">Модель сейчас · №'+v.nos.join(', ')+'</p><p>'+v.update+'</p>'+more+'<details><summary>До правок · первый осмотр</summary><button class="preview" style="'+style+';background-image:url(before.webp)" aria-label="Увеличить исходный вид"></button><p>'+v.comparison+'</p><p class="dim">'+v.next+'</p></details></article>';
+    }).join(''):'<p>Прямой осмотр с улицы пока не записан.</p>');
+}
+for(const id of ['patches','queue']) $(id).onclick=e=>{const el=e.target.closest('[data-no]');if(el)pick(+el.dataset.no)};
+$('search').oninput=()=>{const no=+$('search').value;if(byNo.has(no))pick(no);else draw()};
+$('layer').onchange=$('filter').onchange=draw;
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+$('card').onclick=e=>{if(e.target.matches('.preview')){$('large').querySelector('.preview').style.cssText=e.target.style.cssText;$('large').showModal()}};
+$('large').onclick=()=>$('large').close();
+draw();
+</script>
+</html>

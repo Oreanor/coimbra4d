@@ -1,0 +1,3293 @@
+{
+ "about": "Parts of ordinary houses by our nine years and by kind of house, 25.12.2026. allowed: yes / no / seldom / by analogy / unknown. Grades: A proved for Coimbra, B well-founded local reconstruction, C analogy from central Portugal, D analogy from farther off, E guess. \"unknown\" means that nothing was found: it is not to be filled with invention. For the app no mark of doubt is needed on ordinary houses (the owner).",
+ "years": [
+  100,
+  1000,
+  1185,
+  1500,
+  1660,
+  1777,
+  1873,
+  1934,
+  2026
+ ],
+ "kinds": [
+  "poor",
+  "craftsman",
+  "merchant",
+  "common town house",
+  "well-to-do",
+  "mansion",
+  "village and farm"
+ ],
+ "sources": {
+  "T02": "Trindade 2002, A Casa Corrente em Coimbra (library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf; scan, printed page = picture number + 6 up to p. 91, + 8 from p. 126)",
+  "T02c": "Trindade 2002, A Praca e a Rua da Calcada segundo o Tombo Antigo (library/trindade-2002-calcada; printed pages)",
+  "C12": "Cunha 2012, A casa corrente na Baixa (library/cunha-2012-casa-corrente; printed pages, PDF page = printed + 8)",
+  "G19": "Ginja 2019, The Medieval House of Coimbra (library/medieval-house-coimbra; printed pages)",
+  "PCL": "Two profiles of Couraca de Lisboa, 1772-1800 (images/portugal/c1772-1800-profiles-couraca-de-lisboa-houses-portugal-142.jpg, MNMC inv. 2935); about 24 ordinary houses counted by eye on a small picture",
+  "MG96": "J. C. Magne 1796, the square of Samsao by Santa Cruz (images/coimbra/1796-magne-santa-cruz-square-panorama-coimbra-1.png), five ordinary houses at its right end",
+  "LSJ": "J. do Couto dos Santos Leal, 1772-1820, two dwellings of the University in Rua de Sao Jeronimo: front, plan, section (library/cunha-2012-casa-corrente image 30 = images/coimbra/c1772-1820-university-houses-in-rua-de-sao-jeronimo-coimbra-346.jpg), scale in palmos",
+  "L28": "J. do Couto dos Santos Leal 1828, houses at the top of Couraca dos Apostolos: front and section (images/coimbra/1828-leal-front-..., 1828-couraca-dos-apostolos-houses-section-coimbra-485.jpg), scale in palmos; a project of rebuilding",
+  "VA65": "Photograph before 1866, lower town from Santa Clara (images/world/c1858-1865-panorama-lower-town-from-santa-clara-world-44.jpg, V&A 46257)",
+  "HPA": "JOELHO 07, 2016, Fernandes ed., The History of Portuguese Architecture in student works (owner-2026-12-25/../library/coimbra/articles/joelho-7-history-of-portuguese-architecture.pdf): pp. 179-184 Ferrand Pimentel d'Almeida house, Coimbra; pp. 165-168 Quinta de Almiara, Verride",
+  "CE": "Cernache do Bonjardim, IOP 603 022064, 2019 (from-stone-masonry-to-emigrant-mansion.pdf)",
+  "AD": "Fernandes 2014, Adobe architecture in Portugal, pp. 111-116",
+  "M21": "Costa and Rosado 2021, houses of Mertola, A|Z 18-2, pp. 413-428",
+  "CH4": "Simoes et al. 2019, Vernacular Architecture in Portugal: Regional Variations, pp. 55-92",
+  "REL": "C. Relvas, Village, 1880-90, place not named (Architecture_et_photographie..., PDF p. 9 fig. 6)"
+ },
+ "parts": [
+  "plot and storeys",
+  "wall and masonry",
+  "plaster and colour",
+  "window opening",
+  "window surround",
+  "window frame and glazing",
+  "shutters",
+  "door opening",
+  "door leaf",
+  "portal",
+  "balcony",
+  "balcony rail",
+  "cornice",
+  "string course",
+  "corner stones",
+  "pilasters",
+  "pediment",
+  "roof",
+  "tiles",
+  "chimney",
+  "wall tiles",
+  "shop front",
+  "outer stair",
+  "gallery",
+  "courtyard and yard"
+ ],
+ "elements": [
+  {
+   "part": "plot and storeys",
+   "years": [
+    100,
+    1000
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share for Coimbra; Mertola (M21 p. 423, 12th-13th c.) has one storey round a court, grade D"
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "no figures before 1312; the hilltop was half empty by 1312 (T02 p. 127)"
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "1395: 60.9 % two storeys, 24.1 % one, the rest not told; 1504 (hospitals and brotherhoods): three storeys 6.45 %, none higher",
+   "size": "front 2.2-6 m, commonest about 4.5 m, median of the 26 houses in the table of 1532 3.85 m; depth 2-2.5 times the front; 61 % under 40 m2",
+   "grade": "A",
+   "source": "T02 pp. 126-129, 140-142; C12 p. 43 and note 19",
+   "note": ""
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "Rua da Calcada, 1532: mostly three storeys; three, four and five upper floors make 20 % of the whole sample, all of them in this street; a few of one storey among them",
+   "size": "fronts 3.3-11 m",
+   "grade": "A",
+   "source": "T02 pp. 140-143; T02c pp. 134, 138",
+   "note": "1532, but three storeys were asked for there already in 1451 (T02c p. 138)"
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1660
+   ],
+   "kinds": [
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "Rua da Sofia: two upper floors over the ground floor, ordered in the 1530s",
+   "size": "",
+   "grade": "A",
+   "source": "T02 p. 81 note 280; T02c p. 138",
+   "note": "for other streets nothing"
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "Couraca de Lisboa: about two thirds of two storeys, a quarter of three, one house of four",
+   "size": "fronts 4.4-4.6 m with one window, 6-10 m with two or three; one window per 3.5 m of front on the average",
+   "grade": "A",
+   "source": "PCL",
+   "note": ""
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1777,
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "storeys 2.8 / 2.75 / 3.1 m (LSJ), 3.15 / 3.0 / 3.1 m (L28); 9.0 and 9.75 m to the eaves; bays 3.3-3.4 m (LSJ), 2.56 m (L28); depth 7.9 and 7.3 m; outer walls 0.7 m",
+   "grade": "A",
+   "source": "LSJ; L28",
+   "note": ""
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1873,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "lower town: two to five storeys, mostly three or four with the attic",
+   "size": "7-17 m high, mostly 9-15; type A front 3-5 m with two openings a floor, B 7-9 m with three, C 7-9 m with four",
+   "grade": "A",
+   "source": "C12 pp. 77, 83, 89",
+   "note": "described as it stands now; for 1873 and 1934 an inference (B)"
+  },
+  {
+   "part": "plot and storeys",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "one house",
+   "size": "main block 14.7 x 18.5 m, walls 10.0 m, ridge 14.6 m; storeys 3.0 / 3.7 / 3.3 m",
+   "grade": "A",
+   "source": "HPA pp. 179-184, measured by its scale bar",
+   "note": ""
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    100
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share"
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1000
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "by analogy",
+   "how_common": "",
+   "size": "",
+   "grade": "D",
+   "source": "M21 p. 421: shale and rammed earth at Mertola",
+   "note": "not a proof for Coimbra"
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "oldest deeds read here: 1326 (stone, lime, timber) and 1373 (timber walls and tiles), T02 pp. 80-81; carrying them back is a guess (E)"
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "stone and lime below, timber, brick or adobe above; none of them alone; all-stone houses exist too",
+   "size": "stone up to a man's height or up to the first floor; rubble, not ashlar",
+   "grade": "A",
+   "source": "T02 pp. 80-81 (quadro IV, Coimbra; note 280), 88-90; T02c p. 139",
+   "note": ""
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1660
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "stone and lime fronts ordered for the Sofia; timber fronts lived on",
+   "size": "",
+   "grade": "B",
+   "source": "T02 p. 81; G19 pp. 1410-1412",
+   "note": "shares unknown"
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1777,
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman",
+    "poor"
+   ],
+   "allowed": "yes",
+   "how_common": "stone fronts; light timber walls filled with herringbone brick above and at the back, middle of the 18th to the 19th c.",
+   "size": "outer stone wall 0.7 m",
+   "grade": "A",
+   "source": "G19 p. 1413; LSJ, L28 sections; C12 p. 79",
+   "note": ""
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "ashlar basement, plaster above",
+   "size": "basement 3.0 m, four courses of 0.76 m, blocks about 1.37 m",
+   "grade": "A",
+   "source": "HPA p. 183 fig. 6",
+   "note": ""
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    1873,
+    1934
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy",
+   "how_common": "rubble left bare or half plastered; adobe in the river valleys, most of it in the first half of the 20th c.",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-5; AD pp. 111-114; REL",
+   "note": ""
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    100,
+    1000,
+    1185,
+    1500,
+    1660,
+    1777
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "only one order of the chapter for S. Martinho da Arvore (stone to a man's height, stone, adobe or mud above, timber and tiles: T02 p. 81), late Middle Ages"
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found; white is a guess"
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "walls were rendered: a house by the castle gate, 1503",
+   "size": "",
+   "grade": "A",
+   "source": "T02 p. 81 note 280",
+   "note": "colour not told"
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman"
+   ],
+   "allowed": "yes",
+   "how_common": "light and even on every house drawn",
+   "size": "",
+   "grade": "B",
+   "source": "PCL, MG96",
+   "note": "both drawings leave the walls the colour of the paper: a weak witness for colour"
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman",
+    "poor"
+   ],
+   "allowed": "yes",
+   "how_common": "most walls light, among them many plain gables; two or three houses in a dark even colour with light corner strips and window frames",
+   "size": "",
+   "grade": "A",
+   "source": "VA65",
+   "note": "a black and white photograph: the hue is not to be read"
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "light, sand to greyish; blue and white tile panels",
+   "size": "",
+   "grade": "B",
+   "source": "HPA p. 183 photographs",
+   "note": ""
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "plaster is the usual finish",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 87; library/colour-2014 (not read)",
+   "note": ""
+  },
+  {
+   "part": "plaster and colour",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy",
+   "how_common": "ochre above a red foot, white round the openings: one house at Corticeiro de Cima, Cantanhede, photograph of 2008",
+   "size": "",
+   "grade": "C",
+   "source": "AD p. 114 fig. 3",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    100,
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share"
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1000
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "no windows to the street",
+   "how_common": "the street wall has doors only",
+   "size": "",
+   "grade": "D",
+   "source": "M21 p. 423 fig. 9, no. 1",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes, few and small",
+   "how_common": "one on each upper floor is the usual thing, two are written of; none on the ground floor; often none at all in a one-storey house",
+   "size": "about square",
+   "grade": "B",
+   "source": "T02 pp. 51, 57-58; C12 pp. 47, 65",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing dated"
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman",
+    "poor"
+   ],
+   "allowed": "yes",
+   "how_common": "upper floors one to four; ground floor doors and low slits, seldom a window",
+   "size": "0.8-1.2 m wide, 1.45-1.57 m high (LSJ)",
+   "grade": "A",
+   "source": "PCL; LSJ",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "0.94 x 1.55 m, ground floor openings 0.94 x 2.26 m, all with a flat arch over the opening (L28)",
+   "grade": "A",
+   "source": "L28; VA65",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "1.08 x 2.02 m on the main floor, 1.08 x 1.82 m above, 1.1 x 1.16 m in the basement; axes 4.7 m apart on the street front, 3.8-4.5 m on the sides",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "two on a front of 3-5 m, three or four on 7-9 m",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 83 and image 40",
+   "note": ""
+  },
+  {
+   "part": "window opening",
+   "years": [
+    1873,
+    1934
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy",
+   "how_common": "small and few",
+   "size": "about 0.75 x 0.95 m, off a photograph by the door",
+   "grade": "C",
+   "source": "CE fig. 3; REL",
+   "note": ""
+  },
+  {
+   "part": "window surround",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "window surround",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "seldom",
+   "how_common": "now and then a small ornament at window or door; timber frames written of; stone jambs at the Casa Medieval",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 51, 86; G19 p. 1409",
+   "note": ""
+  },
+  {
+   "part": "window surround",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman",
+    "poor",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "every opening drawn",
+   "size": "0.19 m, 0.29 m at the ears of the corners, lintel 0.23 m (LSJ)",
+   "grade": "A",
+   "source": "PCL, MG96, LSJ",
+   "note": ""
+  },
+  {
+   "part": "window surround",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "0.19 m, straight moulded cornice over each opening",
+   "grade": "A",
+   "source": "L28; VA65",
+   "note": ""
+  },
+  {
+   "part": "window surround",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "0.18 m, straight cornice",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "window surround",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house",
+    "poor"
+   ],
+   "allowed": "yes",
+   "how_common": "plain stone of Coimbra; in humble houses timber or plaster painted like stone",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85",
+   "note": ""
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    100,
+    1000,
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share"
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "no glass",
+   "how_common": "boards; cloth, paper or parchment now and then; glass from the 16th c. for a few",
+   "size": "",
+   "grade": "B",
+   "source": "T02 p. 57 and notes 178-180; C12 p. 47",
+   "note": ""
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "when glass came into ordinary houses of Coimbra is written nowhere we have read"
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "merchant",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "close timber lattices, yellow, before the windows of two houses out of five on the square of Samsao, 1796",
+   "size": "",
+   "grade": "A",
+   "source": "MG96",
+   "note": "how the openings behind were closed is not to be seen"
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "common town house"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "dark openings on both drawings: glass neither shown nor excluded"
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "light bars of small panes at several riverside houses",
+   "size": "",
+   "grade": "A",
+   "source": "VA65",
+   "note": ""
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "casements of two leaves, small panes above and below a tall one, transom",
+   "size": "",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "window frame and glazing",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "sash or two-leaf casement",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85",
+   "note": ""
+  },
+  {
+   "part": "shutters",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "shutters",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "timber boards, the usual closing",
+   "size": "",
+   "grade": "B",
+   "source": "T02 p. 57",
+   "note": ""
+  },
+  {
+   "part": "shutters",
+   "years": [
+    1873,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes, INSIDE",
+   "how_common": "the traditional way to darken a room; no outer boards are named, none seen on the photograph before 1866",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85; VA65",
+   "note": "for 1873 and 1934 by inference (B)"
+  },
+  {
+   "part": "door opening",
+   "years": [
+    100,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "door opening",
+   "years": [
+    1000
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "one or two in a blank wall",
+   "size": "",
+   "grade": "D",
+   "source": "M21 fig. 9",
+   "note": ""
+  },
+  {
+   "part": "door opening",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "often the only opening of the ground floor; two or three doors side by side at shoemakers' and smiths' by the Almedina gate, 1395: shop and way up apart",
+   "size": "",
+   "grade": "A",
+   "source": "T02 pp. 51-53, 129",
+   "note": ""
+  },
+  {
+   "part": "door opening",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "craftsman",
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "one to eight in a row, more doors than windows below",
+   "size": "2.0 m high (LSJ)",
+   "grade": "A",
+   "source": "PCL, MG96, LSJ",
+   "note": ""
+  },
+  {
+   "part": "door opening",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "0.94 x 2.26 m under a flat arch, one or two steps",
+   "grade": "A",
+   "source": "L28",
+   "note": ""
+  },
+  {
+   "part": "door opening",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "the first door leads up, the others are shops",
+   "size": "",
+   "grade": "A",
+   "source": "C12 pp. 61, 85",
+   "note": ""
+  },
+  {
+   "part": "door leaf",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1777,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "no source read says how a leaf was made or painted"
+  },
+  {
+   "part": "door leaf",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "timber, with bolts, locks and latches",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 51-52",
+   "note": ""
+  },
+  {
+   "part": "door leaf",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "plain timber",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85",
+   "note": ""
+  },
+  {
+   "part": "door leaf",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "two leaves, six panels, light over them",
+   "size": "",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "portal",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "portal",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "seldom",
+   "how_common": "pointed or straight; at the Casa Medieval single-stone jambs and a timber lintel on corbels",
+   "size": "",
+   "grade": "B",
+   "source": "G19 p. 1409; T02 pp. 51-53 (pictures from other towns: D)",
+   "note": ""
+  },
+  {
+   "part": "portal",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "by analogy",
+   "how_common": "a door dated 1580 kept in an 18th c. house",
+   "size": "",
+   "grade": "C",
+   "source": "HPA p. 167, Quinta de Almiara",
+   "note": ""
+  },
+  {
+   "part": "portal",
+   "years": [
+    1873,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "not described apart from the plain surround"
+  },
+  {
+   "part": "balcony",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "balcony",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "craftsman",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "timber, on beams over the street: a shop with one above and a new upper floor over the street by the Almedina gate, 1395",
+   "size": "the law let it take up to a third of the street",
+   "grade": "A",
+   "source": "T02 pp. 59, 129",
+   "note": ""
+  },
+  {
+   "part": "balcony",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "one house in about 24 on Couraca de Lisboa (the only one of four storeys, three windows of its main floor); two in five on the square of Samsao, on two floors",
+   "size": "",
+   "grade": "A",
+   "source": "PCL; MG96",
+   "note": ""
+  },
+  {
+   "part": "balcony",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman"
+   ],
+   "allowed": "no",
+   "how_common": "none on any house of one to three storeys on Couraca de Lisboa",
+   "size": "",
+   "grade": "A",
+   "source": "PCL",
+   "note": ""
+  },
+  {
+   "part": "balcony",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "the bigger houses, single or running along the front; L28 puts one on the middle axis only",
+   "size": "",
+   "grade": "A",
+   "source": "VA65; L28",
+   "note": ""
+  },
+  {
+   "part": "balcony",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "a stone slab, little out",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85 and image 40",
+   "note": ""
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "craftsman",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "timber",
+   "size": "",
+   "grade": "B",
+   "source": "T02 p. 90",
+   "note": ""
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "thin upright bars, dark: metal by the look of it",
+   "size": "",
+   "grade": "A",
+   "source": "MG96; PCL",
+   "note": "the metal itself is not named"
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "thin dark bars",
+   "size": "",
+   "grade": "A",
+   "source": "VA65",
+   "note": ""
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "wrought iron",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85",
+   "note": ""
+  },
+  {
+   "part": "balcony rail",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "stone balusters on stair and veranda",
+   "size": "0.85 m",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "cornice",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "cornice",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "no",
+   "how_common": "eaves on timber, well out",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 63-64",
+   "note": ""
+  },
+  {
+   "part": "cornice",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "well-to-do",
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "moulded stone at the University houses and the best houses; a plain line on the rest",
+   "size": "",
+   "grade": "A",
+   "source": "LSJ, MG96, PCL",
+   "note": ""
+  },
+  {
+   "part": "cornice",
+   "years": [
+    1873,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "eaves on painted timber, mortar or stone",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 83; L28",
+   "note": ""
+  },
+  {
+   "part": "cornice",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "hollow moulding",
+   "size": "about 0.5 m high, eaves 0.5 m out",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "string course",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "string course",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "no",
+   "how_common": "",
+   "size": "",
+   "grade": "B",
+   "source": "T02 p. 51: a front without ornament",
+   "note": ""
+  },
+  {
+   "part": "string course",
+   "years": [
+    1777,
+    1873
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "at every floor on both drawings of University houses",
+   "size": "0.25-0.27 m high",
+   "grade": "A",
+   "source": "LSJ, L28",
+   "note": ""
+  },
+  {
+   "part": "string course",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "common town house"
+   ],
+   "allowed": "seldom",
+   "how_common": "one ordinary house on PCL",
+   "size": "",
+   "grade": "A",
+   "source": "PCL",
+   "note": ""
+  },
+  {
+   "part": "string course",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "6.4-6.7 m over the ground, a second band under the upper sills at 7.5 m",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "no",
+   "how_common": "",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 51, 88",
+   "note": ""
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "long and short blocks on the best house of the square",
+   "size": "",
+   "grade": "A",
+   "source": "MG96",
+   "note": ""
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "flat strips on pedestals",
+   "size": "0.61 m wide; pedestal 0.96 m wide, 1.3 m high",
+   "grade": "A",
+   "source": "L28; VA65",
+   "note": ""
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "",
+   "size": "0.62 m wide, joints 0.68 and 0.86 m apart",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "pilasters",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "none drawn on ordinary houses"
+  },
+  {
+   "part": "pilasters",
+   "years": [
+    1873,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "frame each front, of stone or of plaster made like it; two neighbours may share one",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 83",
+   "note": "stated for the houses standing now"
+  },
+  {
+   "part": "pediment",
+   "years": [
+    1500,
+    1777,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "no",
+   "how_common": "on none of about 30 houses drawn 1772-1800 nor on the photograph before 1866",
+   "size": "",
+   "grade": "A",
+   "source": "PCL, MG96, VA65",
+   "note": ""
+  },
+  {
+   "part": "pediment",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "by analogy",
+   "how_common": "over the middle of a long front, with a round window",
+   "size": "",
+   "grade": "C",
+   "source": "HPA p. 166, Quinta de Almiara",
+   "note": ""
+  },
+  {
+   "part": "pediment",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1934,
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "roof",
+   "years": [
+    100,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "roof",
+   "years": [
+    1000
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "by analogy",
+   "how_common": "slopes fall into the court",
+   "size": "",
+   "grade": "D",
+   "source": "M21 p. 423 fig. 9",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "one or two slopes",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 64-65",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman"
+   ],
+   "allowed": "yes",
+   "how_common": "two slopes in the row, hipped where an end stands free; NO dormers on about 24 houses of Couraca de Lisboa; two small ones on one house of five on the square of Samsao",
+   "size": "rise over run 0.5 (L28) and 0.6 (LSJ)",
+   "grade": "A",
+   "source": "PCL, MG96, LSJ, L28",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman"
+   ],
+   "allowed": "yes",
+   "how_common": "two slopes with plain light gables most of all, hipped ones among them; several dormers; no parapet to be seen",
+   "size": "",
+   "grade": "A",
+   "source": "VA65",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "hipped, two small dormers at the back",
+   "size": "rise over run 0.50, wing 0.62; dormers 1.48 m wide",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "one to four slopes; timber attics and mansards set back, added later",
+   "size": "",
+   "grade": "A",
+   "source": "C12 pp. 85, 91",
+   "note": ""
+  },
+  {
+   "part": "roof",
+   "years": [
+    1873,
+    1934
+   ],
+   "kinds": [
+    "well-to-do"
+   ],
+   "allowed": "parapet in doubt",
+   "how_common": "parapets before pitched roofs came into use from 1872, when a law asked for drains",
+   "size": "",
+   "grade": "D",
+   "source": "CH4 p. 84 (Algarve)",
+   "note": "for Coimbra no date"
+  },
+  {
+   "part": "tiles",
+   "years": [
+    100,
+    1000,
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share"
+  },
+  {
+   "part": "tiles",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "the common cover in every town; for Coimbra stone and lime, timber, brick, adobe and tiles are listed and NO thatch",
+   "size": "",
+   "grade": "A",
+   "source": "T02 pp. 64, 80-81",
+   "note": ""
+  },
+  {
+   "part": "tiles",
+   "years": [
+    1660,
+    1777,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yes",
+   "how_common": "half-round tiles",
+   "size": "",
+   "grade": "B",
+   "source": "MG96, VA65",
+   "note": "for 1660 by inference"
+  },
+  {
+   "part": "tiles",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "half-round or flat Marseille tiles",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 91",
+   "note": "when the flat ones came is not told"
+  },
+  {
+   "part": "tiles",
+   "years": [
+    1777,
+    1873
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy",
+   "how_common": "loose half-round tiles; thatch too in Beira Interior",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-5; CH4 pp. 68-70",
+   "note": ""
+  },
+  {
+   "part": "chimney",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "chimney",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "seldom",
+   "how_common": "smoke went out through lifted tiles; still scarce in ordinary houses in the early 16th c. (10 % of a list at Santarem, 1535; 30 % at Evora, 1509)",
+   "size": "",
+   "grade": "B",
+   "source": "T02 pp. 65-67; C12 p. 47",
+   "note": ""
+  },
+  {
+   "part": "chimney",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house",
+    "craftsman"
+   ],
+   "allowed": "yes",
+   "how_common": "about seven houses in 24; two in five on the square of Samsao",
+   "size": "broad slab, a row of small holes under a flat top",
+   "grade": "A",
+   "source": "PCL, MG96",
+   "note": ""
+  },
+  {
+   "part": "chimney",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "yes",
+   "how_common": "many, light, tall",
+   "size": "",
+   "grade": "A",
+   "source": "VA65",
+   "note": "not counted"
+  },
+  {
+   "part": "chimney",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "four",
+   "size": "shaft 0.62 m, cap 0.97 m, top 13.9 m over the ground",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "chimney",
+   "years": [
+    1777,
+    1873,
+    1934
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "mostly none",
+   "how_common": "smoke through the tiles; big ones only on big farms and in town",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-5; CH4 p. 69",
+   "note": ""
+  },
+  {
+   "part": "wall tiles",
+   "years": [
+    1500,
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "no",
+   "how_common": "none on houses drawn 1772-1800",
+   "size": "",
+   "grade": "B",
+   "source": "PCL, MG96",
+   "note": ""
+  },
+  {
+   "part": "wall tiles",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "when glazed tiles came onto fronts in Coimbra is not told; tz.md section 5 lists it as a gap"
+  },
+  {
+   "part": "wall tiles",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "blue and white panels under the cornices, on the veranda (dated 1933), flower boxes",
+   "size": "",
+   "grade": "A",
+   "source": "HPA pp. 181-184",
+   "note": ""
+  },
+  {
+   "part": "wall tiles",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "common town house",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "a few fronts wholly, others in part; at street level it was common",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 87",
+   "note": ""
+  },
+  {
+   "part": "shop front",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "shop front",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "craftsman",
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "a room with its own door beside the way up; roofed stalls and posts before it seldom",
+   "size": "",
+   "grade": "A",
+   "source": "T02 pp. 53-54, 129, 144",
+   "note": ""
+  },
+  {
+   "part": "shop front",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "merchant",
+    "craftsman"
+   ],
+   "allowed": "yes",
+   "how_common": "plain doors in a row; over them tiled lean-to roofs on struts; one wide opening closed by yellow joinery in small squares",
+   "size": "",
+   "grade": "A",
+   "source": "MG96 (1796)",
+   "note": ""
+  },
+  {
+   "part": "shop front",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "merchant"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "the photograph shows doors only; glass shop windows are not dated"
+  },
+  {
+   "part": "shop front",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "merchant"
+   ],
+   "allowed": "yes",
+   "how_common": "shop windows cut in place of doors, timber fronts of several shapes",
+   "size": "",
+   "grade": "A",
+   "source": "C12 p. 85 and image 40",
+   "note": "dates not told"
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "seldom",
+   "how_common": "drawn once on 57 views of towns in 1509, but more remains stand than that",
+   "size": "",
+   "grade": "D",
+   "source": "T02 pp. 53-54",
+   "note": "none written of in Coimbra"
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    1777
+   ],
+   "kinds": [
+    "common town house"
+   ],
+   "allowed": "seldom",
+   "how_common": "two houses of about 24 have a stone stair along the wall to a raised door",
+   "size": "",
+   "grade": "A",
+   "source": "PCL",
+   "note": ""
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "turning stair to the street door, stone balusters",
+   "size": "landing about 2.7 m up",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    1660,
+    1777,
+    1873,
+    1934
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy, common",
+   "how_common": "stone, along the front, with a landing at the upper door; store and beasts below",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-5; CH4 pp. 68-70",
+   "note": ""
+  },
+  {
+   "part": "gallery",
+   "years": [
+    100,
+    1000,
+    1185,
+    1660,
+    1777,
+    1873
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found"
+  },
+  {
+   "part": "gallery",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "merchant",
+    "common town house"
+   ],
+   "allowed": "seldom",
+   "how_common": "two porches in the whole register of 1532: a one-storey house at Madalena, the front of a three-storey house in the Calcada; arches on the square only under the town's own building of 1510",
+   "size": "",
+   "grade": "A",
+   "source": "T02 pp. 56, 144",
+   "note": ""
+  },
+  {
+   "part": "gallery",
+   "years": [
+    1660,
+    1777,
+    1873,
+    1934
+   ],
+   "kinds": [
+    "village and farm"
+   ],
+   "allowed": "by analogy, common",
+   "how_common": "the roof carried on over the stair on timber posts, plain timber rail; glazed only at the richest",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-5; CH4 p. 69 fig. 4.11; REL",
+   "note": ""
+  },
+  {
+   "part": "gallery",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "mansion"
+   ],
+   "allowed": "yes",
+   "how_common": "veranda at the back and one side",
+   "size": "2.06 m deep, columns 3.76 m apart, rail 0.85 m",
+   "grade": "A",
+   "source": "HPA fig. 6",
+   "note": ""
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    100,
+    1185
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing in this share"
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    1000
+   ],
+   "kinds": [
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "by analogy",
+   "how_common": "rooms round a small court with a basin",
+   "size": "",
+   "grade": "D",
+   "source": "M21 p. 423 fig. 9",
+   "note": ""
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "yard behind, no court",
+   "how_common": "28 houses with a yard are written of in 1532; also behind the dear houses of the Calcada",
+   "size": "",
+   "grade": "A",
+   "source": "T02 pp. 144-145",
+   "note": ""
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    1660,
+    1777
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "not in this share"
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    1873
+   ],
+   "kinds": [
+    "village and farm",
+    "mansion"
+   ],
+   "allowed": "by analogy",
+   "how_common": "walled yards, garden and fruit trees beside the house; palm trees at houses of men back from Brazil, late 19th c.",
+   "size": "",
+   "grade": "C",
+   "source": "CE pp. 3-10",
+   "note": ""
+  },
+  {
+   "part": "courtyard and yard",
+   "years": [
+    1934,
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "C12 p. 41: yards filled up after the 19th c.; no shares"
+  },
+  {
+   "part": "wall and masonry",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "door opening",
+   "years": [
+    1934
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "string course",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "corner stones",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "pilasters",
+   "years": [
+    1500
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "chimney",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "outer stair",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  },
+  {
+   "part": "gallery",
+   "years": [
+    2026
+   ],
+   "kinds": [
+    "poor",
+    "craftsman",
+    "merchant",
+    "common town house",
+    "well-to-do",
+    "mansion",
+    "village and farm"
+   ],
+   "allowed": "unknown",
+   "how_common": "",
+   "size": "",
+   "grade": "",
+   "source": "",
+   "note": "nothing found in this share"
+  }
+ ],
+ "anachronisms": [
+  {
+   "where": "lib/town/houses.ts:335",
+   "draws": "medieval(): thatch on 30 % of low houses in 1185 and 6 % in 1500, 2.2 times more on farms",
+   "fault": "unsupported in town",
+   "evidence": "list of materials for Coimbra has tiles and no thatch (T02 p. 80); tiles general in every town (p. 64)",
+   "change": "1500: town houses 0 %; 1185: unknown; farms may keep it (C)"
+  },
+  {
+   "where": "lib/town/houses.ts:340",
+   "draws": "medieval(): chimney on 18 % of all houses in 1500",
+   "fault": "too many",
+   "evidence": "T02 pp. 65-67",
+   "change": "2-3 %, only houses of three storeys and more"
+  },
+  {
+   "where": "lib/town/houses.ts:366",
+   "draws": "modest(): chimney on 55 % of houses already in 1660 and in 1777; drawn as a small square shaft (line 278)",
+   "fault": "too many",
+   "evidence": "PCL: about 7 of 24, MG96: 2 of 5",
+   "change": "1777: 30-35 %, broad flat stacks with a row of small holes; 1660: not known, not more than in 1777"
+  },
+  {
+   "where": "lib/town/houses.ts:366",
+   "draws": "modest(): dormer on 16 % of houses of two storeys and more from 1750 (306 houses in 1777)",
+   "fault": "too early",
+   "evidence": "PCL: 0 of about 24; MG96: one house of five",
+   "change": "1777: about 2 %, only large houses on squares; leave 1873"
+  },
+  {
+   "where": "lib/town/houses.ts:360",
+   "draws": "modest(): tall windows with a balcony on 20 % of houses in 1660 and 1777 (363 of 1745 in 1777), whatever the street and height",
+   "fault": "too many in lanes",
+   "evidence": "PCL: one of about 24, the tallest; MG96: two of five",
+   "change": "1777: 0 in lanes and on houses under three storeys, up to 40 % on squares and main streets; 1660: unknown"
+  },
+  {
+   "where": "lib/town/houses.ts:361",
+   "draws": "modest(): 12 % of windows shut with outer boards, green after 1800",
+   "fault": "wrong side",
+   "evidence": "inner shutters are the tradition (C12 p. 85)",
+   "change": "draw no outer boards in 1873, 1934, 2026 on old houses; a dark or light pane instead"
+  },
+  {
+   "where": "lib/town/houses.ts:358",
+   "draws": "modest(): glazed sashes in 88 % of windows from 1740 (all houses of 1777)",
+   "fault": "not proved",
+   "evidence": "no source dates glass in ordinary houses; MG96 shows lattices",
+   "change": "keep, but as a guess; add lattices on squares and main streets"
+  },
+  {
+   "where": "lib/town/houses.ts:18",
+   "draws": "no pane of timber lattice",
+   "fault": "missing",
+   "evidence": "MG96",
+   "change": "new pane: close lattice, yellow or brown, in 1777 (and 1660 by inference, B)"
+  },
+  {
+   "where": "lib/town/houses.ts:374",
+   "draws": "modest(): shop glass from 1861, cloth awnings from 1881; nothing over shop doors before",
+   "fault": "missing",
+   "evidence": "MG96: tiled lean-to roofs on struts over shop doors",
+   "change": "1777: tiled lean-to over part of the shop doors on squares"
+  },
+  {
+   "where": "lib/town/houses.ts:364",
+   "draws": "modest(): surround 0.12-0.17 m, no ears, no cornice over windows",
+   "fault": "a little thin",
+   "evidence": "LSJ 0.19 m (0.29 at the ears), L28 0.19 m with a cornice, HPA 0.18 m",
+   "change": "0.18-0.2 m; at better houses ears or a straight cornice over the window"
+  },
+  {
+   "where": "lib/town/houses.ts:265",
+   "draws": "corner strips 0.34 m wide",
+   "fault": "too thin",
+   "evidence": "L28 0.61 m, HPA 0.62 m",
+   "change": "0.6 m, on a pedestal in the better houses"
+  },
+  {
+   "where": "lib/town/houses.ts:366",
+   "draws": "modest(): corner strips only when nothing is joined on the left, no pilasters between joined houses",
+   "fault": "missing",
+   "evidence": "C12 p. 83",
+   "change": "1873-2026 lower town: a narrow strip between fronts, often shared"
+  },
+  {
+   "where": "lib/town/houses.ts:357",
+   "draws": "modest(): no string courses at all",
+   "fault": "missing",
+   "evidence": "LSJ, L28: at every floor",
+   "change": "on better houses of 1777 and 1873"
+  },
+  {
+   "where": "lib/town/houses.ts:34",
+   "draws": "madeIn(): in 1873 a quarter of houses of unknown age count as built in 1868 and get the iron style (215 of 278 such houses)",
+   "fault": "unsupported",
+   "evidence": "the photograph before 1866 is the town of 1873 but for eight years; streets of new building are known one by one",
+   "change": "drop the share to a few per cent, or give it only to streets laid out then"
+  },
+  {
+   "where": "lib/town/houses.ts:380-383",
+   "draws": "iron(): a parapet in 28 % of houses only pulls the eaves in to 0.1 m, no parapet is drawn",
+   "fault": "drawn wrong",
+   "evidence": "VA65 shows none; CH4 p. 84: general from 1872 (Algarve)",
+   "change": "1873: none; 1934: draw a real wall 0.6-1 m high or leave the eaves"
+  },
+  {
+   "where": "lib/town/houses.ts:378-382",
+   "draws": "the note promises glazed tiles; the code gives plain blue, green or yellow plaster on 20 % of houses",
+   "fault": "drawn wrong",
+   "evidence": "C12 p. 87",
+   "change": "tile pattern for part of fronts in 1934 and 2026; for 1873 no date known, leave white"
+  },
+  {
+   "where": "lib/town/houses.ts:396",
+   "draws": "villa(): walls take the colours of 2020 in the snapshot of 1934 too",
+   "fault": "anachronism",
+   "evidence": "PAINT itself (line 353) holds a lower share before 2000; HPA: light sand",
+   "change": "paint(h.seed, year)"
+  },
+  {
+   "where": "lib/town/houses.ts:393-405",
+   "draws": "villa(): no ashlar foot, string course, corner strips, tile panels or veranda",
+   "fault": "missing",
+   "evidence": "HPA pp. 179-184",
+   "change": "a richer variant for the avenues on the ridge in 1934"
+  },
+  {
+   "where": "lib/town/houses.ts:470",
+   "draws": "style farm is drawn by modest(): a farm looks like a town house",
+   "fault": "missing",
+   "evidence": "CE, CH4: outer stair, porch on posts, few windows, mostly no chimney",
+   "change": "own farm look for 1660-1934 (C)"
+  },
+  {
+   "where": "lib/town/houses.ts:320,323",
+   "draws": "andalusi(): flat earth roofs on 22 %, and over 70 % tiled roofs falling to the street",
+   "fault": "unsupported",
+   "evidence": "M21 fig. 9: tiled slopes into the court",
+   "change": "no local evidence either way; prefer slopes inward where there is a court"
+  },
+  {
+   "where": "lib/town/houses.ts:330",
+   "draws": "andalusi(): slits in 35 % of bays of the street wall",
+   "fault": "unsupported",
+   "evidence": "M21 fig. 9: doors only",
+   "change": "leave the wall blank"
+  },
+  {
+   "where": "lib/town/houses.ts:355",
+   "draws": "DOORS: green, red and iron-grey leaves in every year from 1560",
+   "fault": "not proved",
+   "evidence": "no source on door colours before our days",
+   "change": "for 1660 and 1777 plain timber; the rest a guess"
+  },
+  {
+   "where": "data/quarters.json:31",
+   "draws": "baixa-1400: two or three storeys, fronts about 5.6 m",
+   "fault": "wrong for the Calcada, too wide everywhere",
+   "evidence": "T02 pp. 140-143",
+   "change": "Calcada three to six storeys, mostly three; fronts 3.3-4.5 m, depth twice and more the front"
+  },
+  {
+   "where": "data/quarters.json:41",
+   "draws": "sofia-1540: two or three storeys (39 of 60 houses there have two in 1660)",
+   "fault": "wrong",
+   "evidence": "T02 p. 81 note 280",
+   "change": "three storeys"
+  },
+  {
+   "where": "scripts/town/plots.mjs:267",
+   "draws": "front = plot x 0.74-1.36: median front in 1500 6.0 m, depth 1.33 of it, 41 % under 40 m2",
+   "fault": "too wide and shallow",
+   "evidence": "T02 pp. 140-141: median 3.85 m, 2.5 to 1, 61 % under 40 m2",
+   "change": "see quarters.json"
+  }
+ ],
+ "measured": {
+  "ferrand": {
+   "source": "HPA",
+   "scale": "81.2 px = 5 m on the published drawing (16.24 px per metre), good to 1 %; the same on all four fronts",
+   "files": [
+    "houses-ferrand-west-street-rulers-px.png",
+    "houses-ferrand-south-rulers-px.png",
+    "houses-ferrand-east-rulers-px.png",
+    "houses-ferrand-north-rulers-px.png"
+   ],
+   "metres": {
+    "main_block": [
+     14.7,
+     18.5
+    ],
+    "street_front_with_north_wing": 16.6,
+    "side_front": 20.4,
+    "veranda_depth": 2.06,
+    "basement": 3.0,
+    "string_course": [
+     6.4,
+     6.7
+    ],
+    "upper_sill_band": 7.5,
+    "wall_top": 10.0,
+    "eaves_edge": 10.7,
+    "ridge": 14.6,
+    "wing_ridge": 13.2,
+    "main_window": [
+     1.08,
+     2.02
+    ],
+    "main_sill": 4.0,
+    "upper_window": [
+     1.08,
+     1.82
+    ],
+    "basement_window": [
+     1.1,
+     1.16
+    ],
+    "surround": 0.18,
+    "axes_street": 4.7,
+    "axes_south": 4.1,
+    "axes_north": [
+     3.8,
+     4.5
+    ],
+    "corner_strip": 0.62,
+    "cornice_height": 0.5,
+    "eaves_out": 0.5,
+    "roof_rise_over_run": 0.5,
+    "wing_roof": 0.62,
+    "chimneys": 4,
+    "chimney_shaft": 0.62,
+    "chimney_cap": 0.97,
+    "chimney_top": 13.9,
+    "back_dormers": 2,
+    "back_dormer_width": 1.48,
+    "veranda_floor": 2.85,
+    "veranda_columns_apart": 3.76,
+    "balustrade": 0.85
+   },
+   "unknown": "street, exact place and which way it is turned; the article names neither"
+  },
+  "couraca_dos_apostolos_1828": {
+   "source": "L28",
+   "scale": "11.5 px per palmo of 0.22 m on the picture enlarged to 1600 px",
+   "metres": {
+    "front": 20.2,
+    "bays": 7,
+    "bay": 2.56,
+    "storeys": [
+     3.15,
+     3.0,
+     3.1
+    ],
+    "eaves": 9.75,
+    "opening": 0.94,
+    "window_height": 1.55,
+    "ground_opening_height": 2.26,
+    "surround": 0.19,
+    "string_course": 0.27,
+    "corner_strip": 0.61,
+    "pedestal": [
+     0.96,
+     1.3
+    ],
+    "depth": 7.3,
+    "outer_wall": 0.7,
+    "roof_rise_over_run": 0.5
+   }
+  },
+  "rua_de_sao_jeronimo": {
+   "source": "LSJ",
+   "scale": "10.55 px per palmo of 0.22 m on the picture 1334 px wide",
+   "metres": {
+    "front": 11.6,
+    "dwellings": [
+     7.3,
+     4.4
+    ],
+    "windows_in_each": [
+     2,
+     1
+    ],
+    "axes": [
+     3.3,
+     3.4
+    ],
+    "storeys": [
+     2.8,
+     2.75,
+     3.1
+    ],
+    "eaves": 9.0,
+    "windows": [
+     [
+      1.17,
+      1.57
+     ],
+     [
+      0.81,
+      1.46
+     ]
+    ],
+    "door_height": 2.0,
+    "surround": 0.19,
+    "surround_at_ears": 0.29,
+    "string_course": 0.25,
+    "depth": 7.9,
+    "outer_wall": 0.7,
+    "roof_rise_over_run": 0.6
+   }
+  },
+  "couraca_de_lisboa_1772_1800": {
+   "source": "PCL",
+   "scale": "about 7.1 px per metre on the picture enlarged to 1600 px: widths good to 0.3 m; heights look stretched and are not given",
+   "houses_counted": 24,
+   "with_balcony": 1,
+   "with_dormer": 0,
+   "with_chimney": 7,
+   "with_outer_stair": 2,
+   "widths_and_upper_windows": [
+    [
+     8.8,
+     4
+    ],
+    [
+     4.4,
+     1
+    ],
+    [
+     11.8,
+     4
+    ],
+    [
+     8.5,
+     2
+    ],
+    [
+     9.4,
+     3
+    ],
+    [
+     4.6,
+     1
+    ],
+    [
+     8.6,
+     2
+    ],
+    [
+     6.0,
+     2
+    ],
+    [
+     15.5,
+     3
+    ],
+    [
+     10.3,
+     2
+    ]
+   ]
+  },
+  "tombo_1532": {
+   "source": "T02 pp. 140-141",
+   "front_depth_upperfloors": [
+    [
+     4.95,
+     5.86,
+     3
+    ],
+    [
+     9.35,
+     14.3,
+     0
+    ],
+    [
+     6.22,
+     16.5,
+     2
+    ],
+    [
+     9.9,
+     12.93,
+     2
+    ],
+    [
+     11,
+     12.8,
+     0
+    ],
+    [
+     3.3,
+     9.16,
+     0
+    ],
+    [
+     4.4,
+     11,
+     2
+    ],
+    [
+     3.3,
+     14.03,
+     2
+    ],
+    [
+     3.85,
+     16.5,
+     2
+    ],
+    [
+     3.3,
+     6.6,
+     2
+    ],
+    [
+     5.12,
+     3.57,
+     2
+    ],
+    [
+     4.4,
+     25.6,
+     1
+    ],
+    [
+     3.3,
+     11.27,
+     2
+    ],
+    [
+     3.85,
+     8.8,
+     2
+    ],
+    [
+     3.85,
+     9.9,
+     0
+    ],
+    [
+     3.01,
+     4.67,
+     1
+    ],
+    [
+     2.75,
+     3.66,
+     1
+    ],
+    [
+     2.75,
+     5.5,
+     1
+    ],
+    [
+     4.11,
+     8.06,
+     2
+    ],
+    [
+     2.92,
+     3.3,
+     1
+    ],
+    [
+     4.02,
+     10.62,
+     1
+    ],
+    [
+     2.2,
+     15.02,
+     0.5
+    ],
+    [
+     3.3,
+     6.6,
+     1
+    ],
+    [
+     4.4,
+     5.5,
+     2
+    ],
+    [
+     5.77,
+     9.52,
+     0
+    ],
+    [
+     3.66,
+     10.17,
+     0
+    ]
+   ],
+   "storeys_percent": {
+    "1": 27,
+    "2": 17,
+    "3": 36,
+    "4": 10,
+    "5": 8,
+    "6": 2
+   }
+  },
+  "our_town": {
+   "note": "counted from public/<year>/town.json.gz with styleOf and the dice of houses.ts",
+   "y1500": {
+    "front_median": 5.99,
+    "depth_over_front": 1.33,
+    "under_40_m2_percent": 41,
+    "calcada_storeys": {
+     "2": 16,
+     "3": 21,
+     "4": 1
+    }
+   },
+   "y1660": {
+    "sofia_storeys": {
+     "2": 39,
+     "3": 21
+    }
+   },
+   "y1777": {
+    "modest": 1974,
+    "dormer": 306,
+    "chimney": 1048,
+    "first_floor_balcony": [
+     363,
+     1745
+    ],
+    "bays_on_3_5_m": {
+     "1": 324,
+     "2": 148
+    },
+    "bays_on_7_9_m": {
+     "2": 94,
+     "3": 319,
+     "4": 10
+    }
+   },
+   "y1873": {
+    "iron_by_chance": 215,
+    "iron_known": 63
+   }
+  }
+ }
+}

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коимбра · Атлас источников</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e31;--bg:#f4f2eb;--rust:#963f28;--green:#235b55;--line:#d3d5ca;--muted:#586965}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.49 system-ui,sans-serif}
+header{background:#173c3d;color:#faf7ed}
+.wrap{width:min(1480px,93%);margin:auto}header .wrap{padding:26px 0 25px;display:flex;align-items:end;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.small, .kind{font:bold 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.small{color:#d7c9a4}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:4px 0;line-height:1.12}
+h1{font-size:clamp(34px,4vw,55px)} a{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:14px}nav a{color:#eff1e8}
+input,select,button{font:inherit;color:inherit;background:#fffefa;border:1px solid #aeb9af;padding:10px 12px;border-radius:4px;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}input:focus,button:focus,a:focus,select:focus{outline:3px solid #ca863b;outline-offset:3px}
+#filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:24px}#q{flex:1 1 270px}input[type=number]{width:94px}.check{font-size:14px;display:flex;align-items:center;gap:4px}
+#themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}#themes button{font-size:14px;padding:5px 11px;border-radius:30px}
+#status{font-size:16px;color:var(--green);font-weight:bold}.line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}.help{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+article{min-width:0;background:#fffef9;display:flex;flex-direction:column;border:1px solid #deded5;border-radius:6px;overflow:hidden}
+article .preview{height:228px;display:grid;place-items:center;background:#e6e5dc;overflow:hidden}
+.preview img{display:block;width:100%;height:228px;object-fit:contain;transition:opacity .15s}.preview:hover img{opacity:.87}
+article .body{padding:17px 18px 12px;flex:1;overflow-wrap:anywhere}
+.kind{color:var(--rust);display:flex;justify-content:space-between;gap:5px;font-size:11px}
+h2{font-size:22px;margin:9px 0 10px}h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
+p{margin:6px 0 9px}article p{font-size:14px;color:#425451}
+.links{display:flex;align-items:center;gap:13px;border-top:1px solid #e6e4da;padding:12px 18px;font-size:14px;flex-wrap:wrap}
+.references{padding:9px 18px;border-top:1px solid #e6e4da}
+.references summary{color:var(--green);font-weight:600}
+.references ul{list-style:none;padding:0 6px 0 0;margin:6px 0 0;max-height:17rem;overflow:auto}
+.references li{padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+.references li+li{border-top:1px dotted var(--line)}
+.references .pages{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:5px;color:var(--muted)}
+.references .pages a{font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:9px 0 6px}
+.chip,.when{font-size:12px;line-height:1.35;padding:3px 9px;border-radius:20px;background:#edf1e9;border:1px solid #cdd6c9;text-align:left}
+.when{background:#f6ecd9;border-color:#e2d2b2}
+.tags .look{color:var(--green)}
+#object{margin-top:12px}
+.geo{font-weight:600;color:var(--green);font-size:14px;display:block;margin:7px 0}
+.geo small{font-weight:400;color:var(--muted)}
+#focus{flex:1 1 270px}#filters select{max-width:min(100%,290px)}
+.references li{overflow-wrap:anywhere}
+code{font:12px/1.3 Consolas,monospace;overflow-wrap:anywhere;color:var(--muted)}
+footer{padding:30px 0 45px}#more{margin-bottom:25px}summary{cursor:pointer}details{font-size:14px;color:#415854}
+</style>
+<link rel="stylesheet" href="../../sites/catalog/archive.css"></head>
+<body><header><div class="wrap"><div><div class="small">Coimbra · 4D &nbsp; / &nbsp; Архив проекта</div><h1>Атлас источников</h1></div>
+<nav><a href="#books20">Топ-20 книг</a><a href="status.html">Состояние проекта</a><a href="usage.html">Журнал источников</a><a href="coins/index.html">Монеты Коимбры</a><a href="usage.html?q=archives">Поступления 27 декабря</a><a href="../architecture/photos/index.html">Фотографии города</a><a href="../../sites/CATALOG.md">Путеводитель</a><a href="../../sites/architecture/AEMINIUM-THEATRES.md">Театры</a><a href="../../sites/catalog/facts/coimbra-650.md">Город · 650</a><a href="early-coimbra/index.html">Участки · 100 / 650 / 1000</a><a href="early-coimbra/kingdom.html">Участки · 1000 / 1185</a><a href="early-coimbra/medieval.html">Участки · 1185 / 1500</a><a href="../../sites/catalog/facts/coimbra-1185-1500-315.md">Сверка 315 домов</a><a href="../../sites/catalog/facts/coimbra-1185-1500-56.md">56 домов и источники</a><a href="../../sites/catalog/facts/coimbra-1185-1500-36.md">36 домов и выходы к улицам</a><a href="../../sites/catalog/facts/coimbra-1185-1500-32.md">32 дома, планы и раскопки</a><a href="../../sites/catalog/facts/coimbra-1185-1500-24.md">24 дома и поиск в AHMC</a><a href="../../sites/catalog/facts/coimbra-1185-1500-14.md">14 домов и план 1857 года</a><a href="../../sites/catalog/facts/coimbra-1185-1500-17.md">17 домов и рукописи 1859 года</a><a href="forum-650/index.html">Форум · 650</a><a href="../../sites/catalog/BRIDGE.md">Мост</a><a href="../../sites/catalog/ESTATES.md">Усадьбы</a><a href="../architecture/sevelha/tomo-i.html">Се-Велья · I</a><a href="../../sites/catalog/LOUREIRO.md">Лоурейру</a><a href="loureiro-i.html">Том I</a><a href="loureiro-ii.html">Том II</a><a href="../../sites/catalog/HYPOTHESES.md">Гипотезы</a><a href="../../sites/catalog/REQUESTS.md">Что искать</a><a href="../../sites/catalog/ACQUIRED.md">Поступления</a><a href="../../sites/catalog/TAGS.md">Метки</a><a href="../../sites/catalog/HOUSES.md">Дома Альты</a><a href="../../sites/catalog/EXTERNAL.md">Проверка ссылок</a></nav></div></header>
+<div class="wrap">
+<details id="books20">
+<summary>Топ-20 · Какие книги ищем в первую очередь</summary>
+<p>Полных изданий не нашли в описи проекта. Выше стоят работы, которые помогут проверить сразу несколько мест или эпох. Далее идут исследования отдельных зданий и городской жизни. Номер означает приоритет поиска.</p>
+<ol><li><strong lang="pt">Inventário Artístico de Portugal, II · Cidade de Coimbra</strong><br><small>Vergílio Correia, A. Nogueira Gonçalves · 1947</small><p><b>Альта до сноса.</b> По подписям к старым снимкам сверить дворы, боковые фасады и утраченные церкви вокруг Rua Larga. Нужен том о городе с иллюстрациями.</p></li>
+<li><strong lang="pt">A Zona Histórica de Coimbra enquanto património: permanências e transformações</strong><br><small>Pedro Graveto · 2005</small><p><b>Альта и Байша.</b> Сопоставить исторические планы и выяснить, где при перестройке улиц исчезли целые участки, а где сохранились границы домов.</p></li>
+<li><strong lang="pt">Coimbra no passado</strong><br><small>José Pinto Loureiro · 1964</small><p><b>Улицы и площади.</b> Связать старые названия с ориентирами до сноса и проверить, какие дома стояли рядом на старых видах.</p></li>
+<li><strong lang="pt">A vida económica e social de Coimbra de 1537 a 1640</strong><br><small>António de Oliveira · 1971–1972, 2 тома</small><p><b>Ремёсла и торговля.</b> Уточнить, где размещались мастерские, лавки и рынки. Для сцены 1660 года отдельно проверить, какие из них сохранились.</p></li>
+<li><strong lang="pt">O Forum de Aeminium</strong><br><small>Pedro C. Carvalho · 1998</small><p><b>Римский форум.</b> Сопоставить планы раскопок с криптопортиком и проверить уровни площади и выходы к соседним улицам.</p></li>
+<li><strong lang="pt">Escritos Vários relativos à Universidade Dionisiana, I</strong><br><small>António de Vasconcelos · 1938, переиздание 1987</small><p><b>Коллегии Rua da Sofia.</b> По разделу о коллегиях на с. 155–295 уточнить даты основания и переездов, чтобы различить корпуса 1570 и 1777 годов.</p></li>
+<li><strong lang="pt">Manuel Alves Macomboa. Arquitecto da Universidade</strong><br><small>Maria de Lurdes Craveiro · 1990</small><p><b>Университет и обсерватория.</b> Сверить имеющиеся чертежи с датами работ и отделить проекты обсерватории от построенных частей.</p></li>
+<li><strong lang="pt">De Paço a Museu: um edifício singular</strong><br><small>Adília Alarcão · 2018</small><p><b>Епископский дворец.</b> Есть рецензия. В полном издании нужны планы для сравнения дворов и входов до и после превращения дворца в музей.</p></li>
+<li><strong lang="pt">A arte românica de Coimbra: novos dados, novas hipóteses</strong><br><small>Manuel Luís Real · 1974</small><p><b>Романская Коимбра.</b> Проверить, какие порталы и детали храмов можно показывать в 1185 году, а какие появились при поздних переделках.</p></li>
+<li><strong lang="pt">Coimbra Judaica – Actas</strong><br><small>Câmara Municipal de Coimbra · 2009</small><p><b>Еврейские кварталы.</b> По работе Жорже де Аларкана сопоставить варианты границ кварталов и привязать упомянутые улицы к средневековой сетке.</p></li>
+<li><strong lang="pt">A comunidade judaica de Coimbra medieval</strong><br><small>Saul António Gomes · 2003</small><p><b>Жилая застройка XIV–XV веков.</b> Искать упоминания домов, соседей и проходов, чтобы проверить спорные границы участков внутри кварталов.</p></li>
+<li><strong lang="pt">Mosteiro de Santa Clara de Coimbra: do convento à ruína</strong><br><small>Artur Côrte-Real, ред. · 2009</small><p><b>Санта-Клара-а-Велья.</b> Сопоставить уровни полов и следы наводнений с этапами перестройки монастыря на левом берегу.</p></li>
+<li><strong lang="pt">O Convento velho de S. Domingos de Coimbra</strong><br><small>Maria Helena da Cruz Coelho, João Cunha Matos · 1986</small><p><b>Старый Сан-Домингуш.</b> Проверить положение прежнего монастыря относительно русла и улиц Байши до переселения общины.</p></li>
+<li><strong lang="pt">Por detrás de um Museu. O Paço Episcopal de Coimbra: história e memória</strong><br><small>Milton Pedro Dias Pacheco · 2009</small><p><b>Дворец до музея.</b> Найти архивные описания помещений и переходов, чтобы проверить назначение комнат на разных этажах.</p></li>
+<li><strong lang="pt">Fontes e Chafarizes de Coimbra</strong><br><small>J. M. O. Lemos · 2004</small><p><b>Фонтаны и водоснабжение.</b> Есть выписка со с. 65. По полному альбому проверить прежние места фонтанов и форму чаш до переноса.</p></li>
+<li><strong lang="pt">Os revestimentos e os acabamentos do Centro Histórico de Coimbra</strong><br><small>Gil, Catarino (ред.) · 2017</small><p><b>Фасады исторического центра.</b> Сопоставить отделку стен, цоколи и окраску по адресам. Для утраченных домов искать аналоги на той же улице.</p></li>
+<li><strong lang="pt">Princípio, fundação, união, reformação e progresso. O discurso dos Cónegos Regrantes de Santo Agostinho portugueses na arquitetura cenobítica (1128–1834)</strong><br><small>Ilídio Silva · 2021</small><p><b>Санта-Круш.</b> Проверить последовательность перестроек клуатров и связей между церковью и жилыми корпусами.</p></li>
+<li><strong lang="pt">Corpus Signorum Imperii Romani. Portugal: Coimbra</strong><br><small>Vasco de Souza · 1990</small><p><b>Римская скульптура.</b> Сверить размеры и места находок статуй. Отделить находки из города от музейных предметов из других мест.</p></li>
+<li><strong lang="pt">Album de Costumes Portugueses</strong><br><small>Manuel de Macedo и др. · 1888</small><p><b>Уличные сцены XIX века.</b> Искать изображения торговцев и носильщиков, проверить крой одежды и способы переноски товаров для сцены 1873 года.</p></li>
+<li><strong lang="pt">A Tricana no Folclore Coimbrão</strong><br><small>Octaviano de Sá · 1942</small><p><b>Коимбра 1930-х.</b> Сверить местные варианты женского костюма с фотографиями 1934 года и отличить праздничные детали от повседневных.</p></li></ol>
+</details>
+<style>
+#books20{margin:18px 0;border:1px solid #afc5ba;border-radius:10px;background:#fff;padding:16px;color:#213e38;scroll-margin-top:90px}
+#books20 summary{font-size:18px;font-weight:600;color:var(--green)}
+#books20 ol{padding-left:2.4em;margin:0}
+#books20 li{padding:14px 8px;border-top:1px solid #dde4de;line-height:1.55;overflow-wrap:anywhere}
+#books20 li::marker{font-weight:bold;color:var(--green)}
+#books20 strong{font-size:16px}
+#books20 p{max-width:85ch;margin:8px 0}
+</style>
+<script>
+function showBookPriorities(){
+  if(location.hash==='#books20'){
+    const panel=document.getElementById('books20');
+    panel.open=true;
+    panel.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',showBookPriorities);
+window.addEventListener('load',showBookPriorities);
+</script>
+<details open style="margin:18px 0"><summary style="cursor:pointer;font-weight:600">Библиотека по территориям и видам материалов · 31490 файлов</summary>
+<div style="overflow:auto;max-height:45vh"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums"><thead style="position:sticky;top:0;background:var(--bg)"><tr><th>Вид материала</th>
+<th>Коимбра</th>
+<th>Конимбрига</th>
+<th>Центр Португалии</th>
+<th>Португалия</th>
+<th>Другие территории</th>
+<th>Несколько территорий</th>
+<th>Территория не уточнена</th>
+<th>Всего</th></tr></thead><tbody>
+<tr><th style="text-align:left">Альбом</th>
+<td><a href="../../library/coimbra/albums/">5</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>5</td></tr>
+<tr><th style="text-align:left">Архивная опись</th>
+<td><a href="../../library/coimbra/archival-inventories/">12</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>12</td></tr>
+<tr><th style="text-align:left">Архивы</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/archives/">20</a></td>
+<td>20</td></tr>
+<tr><th style="text-align:left">Веб-страницы</th>
+<td><a href="../../library/coimbra/web/">2223</a></td>
+<td>·</td>
+<td><a href="../../library/centro/web/">3</a></td>
+<td><a href="../../library/portugal/web/">20</a></td>
+<td><a href="../../library/other/web/">1</a></td>
+<td><a href="../../library/mixed/web/">3</a></td>
+<td><a href="../../library/unknown/web/">319</a></td>
+<td>2569</td></tr>
+<tr><th style="text-align:left">Векторная графика</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/vector-graphics/">9</a></td>
+<td>9</td></tr>
+<tr><th style="text-align:left">Видео</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/videos/">5</a></td>
+<td>5</td></tr>
+<tr><th style="text-align:left">Газеты</th>
+<td><a href="../../library/coimbra/newspapers/">2972</a></td>
+<td>·</td>
+<td><a href="../../library/centro/newspapers/">2</a></td>
+<td><a href="../../library/portugal/newspapers/">6</a></td>
+<td><a href="../../library/other/newspapers/">31</a></td>
+<td><a href="../../library/mixed/newspapers/">6845</a></td>
+<td><a href="../../library/unknown/newspapers/">6</a></td>
+<td>9862</td></tr>
+<tr><th style="text-align:left">Геоданные</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/geodata/">3</a></td>
+<td>3</td></tr>
+<tr><th style="text-align:left">Глава</th>
+<td><a href="../../library/coimbra/chapters/">5</a></td>
+<td><a href="../../library/conimbriga/chapters/">1</a></td>
+<td><a href="../../library/centro/chapters/">2</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/mixed/chapters/">2</a></td>
+<td>·</td>
+<td>10</td></tr>
+<tr><th style="text-align:left">Гравюры</th>
+<td><a href="../../library/coimbra/engravings/">162</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/mixed/engravings/">2</a></td>
+<td>·</td>
+<td>164</td></tr>
+<tr><th style="text-align:left">Данные</th>
+<td><a href="../../library/coimbra/data/">3</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/data/">1551</a></td>
+<td>1554</td></tr>
+<tr><th style="text-align:left">Диссертации</th>
+<td><a href="../../library/coimbra/dissertations/">184</a></td>
+<td><a href="../../library/conimbriga/dissertations/">10</a></td>
+<td><a href="../../library/centro/dissertations/">14</a></td>
+<td><a href="../../library/portugal/dissertations/">1</a></td>
+<td><a href="../../library/other/dissertations/">7</a></td>
+<td><a href="../../library/mixed/dissertations/">14</a></td>
+<td>·</td>
+<td>230</td></tr>
+<tr><th style="text-align:left">Документ</th>
+<td><a href="../../library/coimbra/documents/">21</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/portugal/documents/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>22</td></tr>
+<tr><th style="text-align:left">Живопись</th>
+<td><a href="../../library/coimbra/paintings/">53</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>53</td></tr>
+<tr><th style="text-align:left">Журналы</th>
+<td><a href="../../library/coimbra/journals/">4</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/portugal/journals/">3</a></td>
+<td>·</td>
+<td><a href="../../library/mixed/journals/">1982</a></td>
+<td>·</td>
+<td>1989</td></tr>
+<tr><th style="text-align:left">Изображения</th>
+<td><a href="../../library/coimbra/images/">666</a></td>
+<td>·</td>
+<td><a href="../../library/centro/images/">2</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/images/">4679</a></td>
+<td>5347</td></tr>
+<tr><th style="text-align:left">Иллюстрация</th>
+<td><a href="../../library/coimbra/illustrations/">112</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/illustrations/">1</a></td>
+<td>113</td></tr>
+<tr><th style="text-align:left">Карты</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/maps/">1</a></td>
+<td>1</td></tr>
+<tr><th style="text-align:left">Каталог</th>
+<td><a href="../../library/coimbra/catalogs/">14</a></td>
+<td>·</td>
+<td><a href="../../library/centro/catalogs/">1</a></td>
+<td><a href="../../library/portugal/catalogs/">3</a></td>
+<td>·</td>
+<td><a href="../../library/mixed/catalogs/">1</a></td>
+<td>·</td>
+<td>19</td></tr>
+<tr><th style="text-align:left">Книги</th>
+<td><a href="../../library/coimbra/books/">223</a></td>
+<td><a href="../../library/conimbriga/books/">6</a></td>
+<td><a href="../../library/centro/books/">6</a></td>
+<td><a href="../../library/portugal/books/">37</a></td>
+<td><a href="../../library/other/books/">9</a></td>
+<td><a href="../../library/mixed/books/">19</a></td>
+<td><a href="../../library/unknown/books/">43</a></td>
+<td>343</td></tr>
+<tr><th style="text-align:left">Литография</th>
+<td><a href="../../library/coimbra/lithographs/">60</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>60</td></tr>
+<tr><th style="text-align:left">Опись домов</th>
+<td><a href="../../library/coimbra/house-inventories/">49</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>49</td></tr>
+<tr><th style="text-align:left">Ортофото</th>
+<td><a href="../../library/coimbra/orthophotos/">195</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>195</td></tr>
+<tr><th style="text-align:left">Открытки</th>
+<td><a href="../../library/coimbra/postcards/">333</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>333</td></tr>
+<tr><th style="text-align:left">Отчёт</th>
+<td><a href="../../library/coimbra/reports/">61</a></td>
+<td><a href="../../library/conimbriga/reports/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/mixed/reports/">1</a></td>
+<td>·</td>
+<td>63</td></tr>
+<tr><th style="text-align:left">Ошибка веб-страницы</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/web-errors/">6</a></td>
+<td>6</td></tr>
+<tr><th style="text-align:left">Ошибка загрузки</th>
+<td>·</td>
+<td><a href="../../library/conimbriga/download-errors/">4</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/other/download-errors/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>5</td></tr>
+<tr><th style="text-align:left">Паспорт ремонта</th>
+<td><a href="../../library/coimbra/repair-records/">43</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>43</td></tr>
+<tr><th style="text-align:left">Планы</th>
+<td><a href="../../library/coimbra/plans/">579</a></td>
+<td><a href="../../library/conimbriga/plans/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>580</td></tr>
+<tr><th style="text-align:left">Предмет</th>
+<td><a href="../../library/coimbra/objects/">29</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>29</td></tr>
+<tr><th style="text-align:left">Прочее</th>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/other/">2</a></td>
+<td>2</td></tr>
+<tr><th style="text-align:left">Публикации</th>
+<td><a href="../../library/coimbra/publications/">6</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>6</td></tr>
+<tr><th style="text-align:left">Публикация</th>
+<td><a href="../../library/coimbra/individual-publications/">6</a></td>
+<td><a href="../../library/conimbriga/individual-publications/">1</a></td>
+<td><a href="../../library/centro/individual-publications/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>8</td></tr>
+<tr><th style="text-align:left">Путеводитель</th>
+<td><a href="../../library/coimbra/guidebooks/">9</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/portugal/guidebooks/">4</a></td>
+<td><a href="../../library/other/guidebooks/">1</a></td>
+<td>·</td>
+<td>·</td>
+<td>14</td></tr>
+<tr><th style="text-align:left">Рисунки</th>
+<td><a href="../../library/coimbra/drawings/">294</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>294</td></tr>
+<tr><th style="text-align:left">Скан</th>
+<td><a href="../../library/coimbra/scans/">19</a></td>
+<td><a href="../../library/conimbriga/scans/">2</a></td>
+<td><a href="../../library/centro/scans/">10</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/mixed/scans/">2</a></td>
+<td><a href="../../library/unknown/scans/">1</a></td>
+<td>34</td></tr>
+<tr><th style="text-align:left">Справка</th>
+<td><a href="../../library/coimbra/references/">6</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/unknown/references/">1</a></td>
+<td>7</td></tr>
+<tr><th style="text-align:left">Статьи</th>
+<td><a href="../../library/coimbra/articles/">446</a></td>
+<td><a href="../../library/conimbriga/articles/">32</a></td>
+<td><a href="../../library/centro/articles/">51</a></td>
+<td><a href="../../library/portugal/articles/">24</a></td>
+<td><a href="../../library/other/articles/">20</a></td>
+<td><a href="../../library/mixed/articles/">34</a></td>
+<td><a href="../../library/unknown/articles/">14</a></td>
+<td>621</td></tr>
+<tr><th style="text-align:left">Тексты</th>
+<td><a href="../../library/coimbra/texts/">720</a></td>
+<td><a href="../../library/conimbriga/texts/">6</a></td>
+<td><a href="../../library/centro/texts/">19</a></td>
+<td><a href="../../library/portugal/texts/">24</a></td>
+<td><a href="../../library/other/texts/">19</a></td>
+<td><a href="../../library/mixed/texts/">1378</a></td>
+<td><a href="../../library/unknown/texts/">857</a></td>
+<td>3023</td></tr>
+<tr><th style="text-align:left">Указатель иллюстраций</th>
+<td><a href="../../library/coimbra/illustration-indexes/">4</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>4</td></tr>
+<tr><th style="text-align:left">Указатель названий</th>
+<td><a href="../../library/coimbra/name-indexes/">14</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>14</td></tr>
+<tr><th style="text-align:left">Фото книги</th>
+<td><a href="../../library/coimbra/book-photos/">852</a></td>
+<td>·</td>
+<td><a href="../../library/centro/book-photos/">2</a></td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>854</td></tr>
+<tr><th style="text-align:left">Фотографии</th>
+<td><a href="../../library/coimbra/photos/">2884</a></td>
+<td><a href="../../library/conimbriga/photos/">27</a></td>
+<td>·</td>
+<td>·</td>
+<td><a href="../../library/other/photos/">2</a></td>
+<td>·</td>
+<td><a href="../../library/unknown/photos/">3</a></td>
+<td>2916</td></tr>
+<tr><th>Итого</th>
+<th>13268</th>
+<th>91</th>
+<th>113</th>
+<th>123</th>
+<th>91</th>
+<th>10283</th>
+<th>7521</th>
+<th>31490</th></tr></tbody></table></div><small>Сканы страниц и сопроводительные файлы учтены отдельно. Числа открывают папки локальной библиотеки.</small></details>
+<div id="filters" role="search">
+<input type="search" id="q" aria-label="Поиск" placeholder="Поиск по описи · Aeminium, мост, Серея, хозяин, ID…">
+<select id="type" aria-label="Вид материала"><option value="">Все виды</option></select>
+<select id="what" aria-label="Что это за источник"><option value="">Что это: всё</option></select>
+<select id="scope" aria-label="Охват источника"><option value="">Любой охват</option></select>
+<select id="subject" aria-label="Тема"><option value="">Все темы</option></select>
+<select id="toc" aria-label="Поиск по оглавлению"><option value="">Везде, включая оглавления</option><option value="yes">Есть оглавление</option><option value="title">Только в заголовке раздела</option></select>
+<select id="chapter" aria-label="Место в заголовке раздела"><option value="">Любое место в оглавлении</option></select>
+<input type="search" id="focus" list="objects" aria-label="Объект" placeholder="Объект по названию или ID">
+<datalist id="objects"></datalist>
+<select id="links" aria-label="Связь с объектом"><option value="">Объект и сравнения</option><option value="direct">Только метки объекта</option><option value="mentions">Включая имена на страницах PDF</option></select>
+<input type="number" id="from" aria-label="С года" placeholder="С года">
+<input type="number" id="to" aria-label="По год" placeholder="По год">
+<label class="check"><input type="checkbox" id="inside">Интерьеры</label>
+<button id="clear">Сбросить</button>
+</div>
+<button id="object" hidden></button>
+<div id="themes" aria-label="Темы"></div>
+<div class="line"><div id="status" role="status">Загружаю опись…</div><span class="help">Охват относится к источнику. Место главы определяется по её заголовку. Знак ≈ означает поиск страницы по тексту.</span></div>
+<main id="grid"></main>
+<footer><button id="more" hidden>Ещё 36</button>
+<details><summary>Как читать атлас</summary>
+<p>Все слова запроса должны встретиться в описании, названии, пути или тегах. Диакритика не обязательна. Кнопки тем дают выборку по ключевым словам. Фильтр интерьеров скрывает только явно отмеченные изображения. Без выбранных лет видны также материалы без даты и PDF. Интервал объекта относится к его существованию, дата изображения может означать год создания поздней реконструкции.</p>
+<p>Кнопки под описанием показывают вид источника, период, тему и объекты. Нажмите на объект, чтобы увидеть всё о нём. Строка «Зачем» написана вручную после просмотра. В строке «Что искать» даны страницы PDF с планами, размерами и старыми названиями улиц. Их нашла программа, поэтому проверяйте глазами.</p>
+<p>Миниатюры выбранных страниц открывают PDF на нужном листе, если просмотрщик поддерживает #page. Отсчёт от первой физической страницы файла. <a href="?q=selectedplate%20macedo%20png">Чертежи Санта-Клара-а-Велья</a> можно открыть и в PNG с исходной масштабной линейкой. Для поиска по старым именам есть <a href="../../sites/catalog/renames.tsv">таблица путей</a> и <a href="../../sites/catalog/file-links.tsv">обратные ссылки</a>.</p>
+<p>«Где упоминается» открывает список досье, карточек и описей, которые ссылаются на файл. Для листа с PNG показаны упоминания изображения, для других листов — ссылки на эту страницу PDF. В «Ссылках на файлы» можно перейти из заметки или карточки к её источникам. Цифры рядом с PDF открывают указанные в тексте страницы. Техническая запись в описи сама по себе не подтверждает исторический факт.</p>
+<p>Указатель объектов ведёт к данным проекта, в общем файле ищите идентификатор карточки. Изображения могут быть защищены. Сверяйте поле paid_use, права и подписи прежде чем включать в продукт.</p>
+</details></footer></div>
+<script src="locale.js"></script><script src="archive.js"></script>
+<script src="../../sites/catalog/data.js"></script><script src="../../sites/catalog/file-links.js"></script><script src="../../sites/catalog/tags.js"></script>
+<script src="../../sites/architecture/photos/photos.js"></script><script src="../../sites/catalog/discovery.js"></script><script src="../../sites/catalog/picture-units.js"></script><script src="pictures.js"></script>
+<script src="catalog.js"></script></body></html>

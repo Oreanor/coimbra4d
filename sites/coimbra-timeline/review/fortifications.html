@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коимбра · Сверка укреплений</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1220px;padding:26px 4%;background:#f5f3ed;color:#1c342f;font:16px/1.48 system-ui,sans-serif}
+header,nav,footer,.bar,.key{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header,footer,.key,figcaption,.note{font-size:14px}
+header{border-bottom:1px solid #c6ccc2;padding-bottom:14px}
+header strong{letter-spacing:.1em;font-size:12px}
+h1,h2{font:normal clamp(30px,4.5vw,52px)/1.08 Georgia,serif;margin:26px 0 18px}
+h2{font-size:30px}
+a{color:#185954;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;padding:.45em .82em;border:1px solid #98aca0;background:transparent;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#164d46;border-color:#164d46}
+button:hover,select:hover{outline:2px solid #7d9992}
+input{accent-color:#164d46}
+nav{gap:5px}
+.bar{margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:24px}
+#plot{background:#fffcf4;border:1px solid #c6ccc2;align-self:start}
+svg{display:block;width:100%;max-height:70vh;touch-action:manipulation}
+svg text{font-family:system-ui,sans-serif;fill:#2c453e;text-anchor:middle;paint-order:stroke;stroke:#fffcf4;stroke-width:.2em;stroke-linejoin:round}
+svg [data-id]{cursor:pointer}
+svg [data-id]:hover{filter:brightness(.7)}
+.key{border-top:1px solid #dfe1d9;padding:12px 15px;gap:6px 16px}
+.key i{display:inline-block;width:19px;border-top:4px solid;vertical-align:middle;margin-right:6px}
+aside h2{margin-top:5px}
+#summary p{margin:0 0 13px}
+#selection{margin-top:18px;border-left:3px solid #22726b;padding:12px 16px;background:#e6ebe3;font-size:15px}
+#detail{width:100%;max-width:100%;background:#fffcf4;font-size:15px;margin-top:8px}
+#numbers{margin:10px 0 0}
+.note{color:#465f56}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.profiles svg{background:#fffcf4;max-height:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+figure{margin:0}
+figure img{width:100%;display:block;aspect-ratio:7/5}
+figcaption{padding:7px 1px}
+footer{padding-top:18px;margin-top:30px;border-top:1px solid #bdc5ba}
+@media(max-width:800px){.grid{grid-template-columns:100%;gap:16px}body{padding:14px 3%}nav button{padding:.4em .65em}}
+#sources details {border-top:1px solid #d6d1c5;padding:.75em 0;overflow-wrap:anywhere}
+#sources summary {cursor:pointer;color:#17554d;font-weight:600}
+#sources details p {max-width:85ch;margin:.4em 0}
+#sources .source {color:#625c53;font-size:.95em}
+.riverPlans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.riverPlans svg{background:#fffcf4;border:1px solid #d6d1c5;width:100%}
+@media(max-width:740px){.riverPlans{grid-template-columns:1fr}}
+</style>
+<header><strong>КОИМБРА &nbsp; / &nbsp; 28.12.2026</strong><nav><a href="#fourteenth">Ограда кинты</a> · <a href="#thirteenth">Сан-Бенту и акведук</a> · <a href="#twelfth">Арка и Энтре-Муруш</a> · <a href="#eleventh">Рибела</a> · <a href="#tenth">Монтарройу</a> · <a href="#ninth">Сансан</a> · <a href="#eighth">Коруше</a> · <a href="#seventh">Калсада</a> · <a href="#sixth">Портажен</a> · <a href="../../../sites/coimbra-timeline/review/fortifications-fixes.md">Исправления</a> · <a href="../../../sites/coimbra-timeline/review/fortifications.md">Первичный разбор</a> · <a href="../../../sites/coimbra-timeline/review/fortifications.tsv" download>Промеры TSV</a> · <a href="#profile">Зубцы</a> · <a href="#fifth">К реке и мосту</a> · <a href="#views">Виды модели</a></nav></header>
+<h1>Где проходили стены</h1>
+<div class="bar">
+<nav aria-label="Область"><button data-mode="city" aria-pressed="true">Город</button><button data-mode="castle" aria-pressed="false">Замок</button><button data-mode="palace" aria-pressed="false">Алкасова</button></nav>
+<label for="year">Год <select id="year"></select></label>
+<label id="layer"><input type="checkbox" id="show" checked> <span id="layerName"></span></label>
+<label id="frameLabel">Участок <select id="frame"><option value="all">Весь город</option><option value="east">У лаборатории</option><option value="ripas">Анту — Алмедина</option><option value="west">Кальсада</option><option value="bel">У Белкоуси</option><option value="estrela">Белкоуси — Миранте</option><option value="south">Под Алкасовой</option><option value="gate">Трайсан — замок</option></select></label>
+<label id="previous"><input type="checkbox" id="old"> Прежняя версия</label>
+<label id="typical"><input type="checkbox" id="dots" checked> Типовые башни</label>
+</div>
+<main class="grid">
+<div id="plot">
+<svg id="map" role="img" aria-label="План укреплений. Сведения об участках доступны в списке рядом."></svg>
+<div class="key" id="legend"></div>
+</div>
+<aside>
+<div id="summary" aria-live="polite"></div>
+<div id="selection"><label for="detail">Участок на карте</label><select id="detail"></select><p id="numbers"></p></div>
+<p class="note" id="method"></p>
+</aside>
+</main>
+<section id="profile">
+<h2>Зубцы стены у донжона</h2>
+<p>В сцене 1500 года верх южной стены поднялся на <b>52 см</b>. Новый профиль совпадает с чтением разреза VII в пределах 2 см. Разница остаётся у порога двери, к которой подходит боевой ход.</p>
+<div class="profiles">
+<figure>
+<svg viewBox="0 0 510 268" role="img" aria-label="До правки. Парапет 60 сантиметров, зубец 95 сантиметров.">
+ <path fill="#936444" d="M25 242v-60h20v-95h95v95h75v-95h95v95h75v-95h95v95h5v60Z"/>
+ <path stroke="#936444" stroke-dasharray="4 3" d="M25 87H485"/>
+ <path stroke="#314fa8" stroke-dasharray="4 3" d="M25 37H485"/>
+ <text x="255" y="77">Верх 13,45 м</text>
+ <text x="255" y="261">Боевой ход 11,90 м</text>
+</svg>
+<figcaption><b>До правки · 1500</b> · Вблизи зубец 0,95 × 0,95 м, расчётный просвет 0,75 м. Парапет 0,60 м.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 510 268" role="img" aria-label="После правки. Наружный парапет 144 сантиметра, зубец 63 сантиметра.">
+ <path fill="#165d54" d="M25 242v-144h20v-63h63v63h54v-63h63v63h54v-63h63v63h54v-63h63v63h26v144Z"/>
+ <path stroke="#165d54" stroke-dasharray="4 3" d="M25 35H485"/>
+ <text x="255" y="25">Верх 13,97 м</text>
+ <text x="255" y="261">Боевой ход 11,90 м</text>
+</svg>
+<figcaption><b>После правки · 1500</b> · Зубец 0,63 × 0,63 м, расчётный просвет 0,54 м. Парапеты 1,44 м снаружи и 0,72 м со двора.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 510 268" role="img" aria-label="Чтение разреза VII. Парапет 144 сантиметра, зубец 63 сантиметра.">
+ <path fill="#314fa8" d="M25 244v-144h20v-63h63v63h54v-63h63v63h54v-63h63v63h54v-63h63v63h26v144Z"/>
+ <path stroke="#314fa8" stroke-dasharray="4 3" d="M25 37H485"/>
+ <text x="255" y="27">Верх 13,95 м</text>
+ <text x="255" y="261">Боевой ход 11,88 м</text>
+</svg>
+<figcaption><b>Разрез VII, 1772 год</b> · Зубец 0,63 × 0,63 м, просвет 0,54 м. Наружный парапет 1,44 м.</figcaption>
+</figure>
+</div>
+<p class="note">Все три профиля построены в одном масштабе по числам для южной стены двора. Высоты отсчитаны от основания донжона. <a href="../../../sites/coimbra-timeline/castle/survey/castelo-coimbra-1772-keep-section-no-vii-rio-800px.jpg">Разрез VII</a> показан в <a href="https://www.academia.edu/181410433/Fortifica%C3%A7%C3%A3o_de_Coimbra_das_origens_%C3%A0_modernidade">прочтении И. Анжинью, с. 1016–1017</a>. Автор допускает перспективное уменьшение зубцов на чертеже. Шаг в модели подгоняется под длину участка.</p>
+</section>
+<section id="views">
+<h2 id="fourteenth">Ограда Санта-Круш и южная граница леса иезуитов</h2>
+<p class="note">Зелёным показан предполагаемый ход ограды Санта-Круш. Коричневым — граница леса, жёлтым — въезд в кинту, синим — акведук. Точки обозначают ориентиры. Южный край леса проверен отдельно по плану Баптишты. <a href="../../../sites/coimbra-timeline/review/fortifications-fourteenth.md">Привязка, источники и открытые вопросы</a></p>
+<div class="bar"><label>Год <select id="quintaYear"><option>1777</option><option>1660</option><option>1873</option></select></label>
+<label>Участок <select id="quintaArea"><option value="full">От дома до Сан-Таны</option><option value="entry">Въезд и поворот</option><option value="south">Край у Томара</option></select></label>
+<label><input id="quintaOld" type="checkbox"> Показать исключённую стену</label></div>
+<svg id="quintaPlan" viewBox="245 -83 535 501" style="background:#fffcf4;max-height:680px" role="img" aria-label="Энтре-Муруш, проезд в кинту, южный поворот к Сан-Жерониму и граница Томара"></svg>
+<p id="quintaNote" class="note" aria-live="polite"></p>
+<div class="gallery" id="fourteenthViews"></div>
+<h2 id="thirteenth">От Энтре-Муруш к Сан-Бенту и Аркош-ду-Жардин</h2>
+<p class="note">Зелёным показана предполагаемая ограда на краю леса, синим — надземный акведук и его утраченный крайний пролёт. Между ними проходит улица Сан-Бенту. Коричневые квадраты обозначают центры домов, синие точки — ориентиры. <a href="../../../sites/coimbra-timeline/review/fortifications-thirteenth.md">Основания реконструкции и проверка арок</a></p>
+<div class="bar"><label>Год <select id="bentoYear"><option>1777</option><option>1660</option><option>1873</option></select></label>
+<label><input id="bentoFence" type="checkbox" checked> Предполагаемая ограда леса</label>
+<label><input id="bentoWater" type="checkbox" checked> Акведук</label></div>
+<svg id="bentoPlan" viewBox="210 78 328 249" style="background:#fffcf4" role="img" aria-label="Подход к Сан-Бенту, дороги, дома и аркада"></svg>
+<p id="bentoNote" class="note" aria-live="polite"></p>
+<p class="note">На старых видах ниже ограда леса ещё продолжается до Сан-Бенту. На схеме выше она уже исправлена. <a href="#fourteenth">Сравнить с новой моделью</a></p>
+<div class="gallery" id="thirteenthViews"></div>
+<h2 id="twelfth">Южная арка Санта-Круш и дорога Энтре-Муруш</h2>
+<p class="note">На первом кадре тот же проём после исправления стыка. У каждого камня теперь есть нижняя и наружная грани. Рисунок швов, число клиньев и створки реконструированы условно. <a href="../../../sites/coimbra-timeline/review/fortifications-twelfth.md">Проверка арки и источники по долине</a></p>
+<div class="gallery" id="archViews"></div>
+<div class="bar"><label>Энтре-Муруш <select id="entreYear"><option>1777</option><option>1570</option><option>1660</option><option>1873</option></select></label>
+<label><input id="entreEdges" type="checkbox" checked> Показать предполагаемые ограды</label>
+<label><input id="entreEast" type="checkbox"> Включить сад Серейя</label></div>
+<svg id="entrePlan" viewBox="77 -298 388 362" style="background:#fffcf4" role="img" aria-label="Развилка на Селаш, владения Санта-Круш и лес иезуитов"></svg>
+<p id="entreNote" class="note" aria-live="polite"></p>
+<div class="gallery" id="twelfthViews"></div>
+<h2 id="eleventh">Долина Рибелы от башни до источника</h2>
+<p class="note">Зелёным показана ограда сада, синей линией ось ручья в модели. Пути 4 и 5 подписаны по реконструкции соглашения 1520 года. На плане можно сравнить две версии места источника и проверить, куда попадает гипотетическая стена через долину. <a href="../../../sites/coimbra-timeline/review/fortifications-eleventh.md">Планы, привязки и степень уверенности</a></p>
+<div class="bar"><label>Год <select id="valleyYear"><option>1500</option><option>1570</option><option>1777</option><option>1873</option></select></label>
+<label><input id="springAlt" type="checkbox" checked> Версия выше по долине</label>
+<label><input id="marketPlan" type="checkbox" checked> Контур рынка 1873 года</label>
+<label><input id="valleyWall" type="checkbox" checked> Стена по пунктиру 1845 года</label></div>
+<svg id="valleyPlan" viewBox="-269 -340 603 240" style="background:#fffcf4" role="img" aria-label="Две дороги, ограда, рынок и варианты положения источника"></svg>
+<p class="note">На видах с земли показаны постройки и дорожное полотно. Вода ручья и растительность относятся к отдельным слоям карты и здесь не видны.</p>
+<p id="valleyNote" class="note" aria-live="polite"></p>
+<div class="gallery" id="eleventhViews"></div>
+<h2 id="tenth">Большая башня, сад и подъём с Фигейриньяш</h2>
+<p class="note">1500 год · север вверху. Укреплённая резиденция стоит на склоне Монтарройу. Ниже неё зелёным показана хозяйственная ограда, охрой выделены тропа и подходы к воротам. Синий зигзаг показывает один из возможных подъёмов. <a href="../../../sites/coimbra-timeline/review/fortifications-tenth.md">Письмо 1522 года, планы и привязка ворот</a></p>
+<div class="bar"><label><input id="cruzSouth" type="checkbox" checked> Южный корпус по Аларкану</label><label><input id="cruzEast" type="checkbox" checked> Условный восточный край сада</label><label><input id="cruzStairLink" type="checkbox" checked> Гипотеза лестницы</label><label><input id="cruzTie" type="checkbox"> Проверка привязки ворот</label></div>
+<svg id="montarroio" viewBox="-289 -318 267 171" style="background:#fffcf4" role="img" aria-label="Берега Рибелы и подходы к двум воротам"></svg>
+<p id="ribelaNote" class="note" aria-live="polite"></p>
+<div class="riverPlans">
+<svg id="towerCourt" viewBox="-215 -309 39 32" role="img" aria-label="Корпуса башни и место западной пристройки"></svg>
+<svg id="figSection" viewBox="-6 -57 52 24" role="img" aria-label="Продольный разрез подъёма по ступеням"></svg>
+</div>
+<p class="note">На плане башни пунктиром очерчено заполнение выреза в XVII веке. На профиле по горизонтали отложен путь с поворотами, по вертикали высота в метрах. Коричневая линия показывает грунт, синяя — ступени между краями улиц. Две засечки слева и справа показывают отметки улиц у Аларкана.</p>
+<div class="gallery" id="tenthViews"></div>
+<h2 id="ninth">Сансан, Санта-Круш и склон Корпу-де-Деуш</h2>
+<p class="note">1500 год · север вверху. Тёмная линия показывает городскую стену, коричневая — предполагаемый барбакан, зелёная — монастырскую ограду. Голубые круги на площади обозначают фонтаны. Белые метки на стене показывают два прохода по версии И. Анжинью. <a href="../../../sites/coimbra-timeline/review/fortifications-ninth.md">Сопоставление с планами и гравюрой</a></p>
+<div class="bar"><label><input id="oldCruz" type="checkbox" checked> Гипотеза стены через Рибелу</label>
+<label><input id="cutCruz" type="checkbox"> Показать линию разреза</label>
+<label><input id="gatesCruz" type="checkbox"> Название по Аларкану</label></div>
+<svg id="sansaoPlan" style="background:#fffcf4" viewBox="-321 -317 306 213" role="img" aria-label="Сансан, ранняя ограда, барбакан и два прохода в городской стене"></svg>
+<p id="sansaoNote" class="note" aria-live="polite"></p>
+<div class="riverPlans">
+<svg id="sansaoDetail" viewBox="-306 -275 113 95" role="img" aria-label="Дворы, церковь и четыре проёма ограды"></svg>
+<svg id="sansaoSection" viewBox="-16 -67 168 78" role="img" aria-label="Сечение рельефа к северу от улицы Корпу-де-Деуш"></svg>
+</div>
+<p class="note">Слева проёмы ранней ограды по реконструкции Аларкана. Справа разрез с юга на север в метрах без вертикального преувеличения. Высоты взяты из рельефа сцены. Известно упоминание спускающегося водовода, его трасса и уровень воды неизвестны.</p>
+<div class="gallery" id="ninthViews"></div>
+<h2 id="eighth">От Алмедины к Санта-Круш</h2>
+<p class="note">Север слева. От арки улица идёт мимо Сантьягу и спускается по Коруше к Сансану перед монастырём. В 1500 году зелёным отмечены новые или подогнанные участки. За домами два коричневых участка барбакана. У арки известен порядок владений. Светлый отрезок к воротам у Корпу-де-Деуш гораздо менее определён. Уточнение названий см. в разделе о Сансане. <a href="../../../sites/coimbra-timeline/review/fortifications-eighth.md">Какие места удалось проверить по документам</a></p>
+<div class="bar"><label>Сцена <select id="corYear"><option selected>1500</option><option>1570</option></select></label>
+<label><input type="checkbox" id="corOld"> Прежние контуры домов пунктиром</label></div>
+<svg style="background:#fffcf4" id="corRow" viewBox="-211 155 246 178" role="img" aria-label="Дорога к монастырю и продолжение барбакана к проходу напротив Корпу-де-Деуш"></svg>
+<p class="note" id="corNote" aria-live="polite"></p>
+<div class="riverPlans">
+<svg id="corWall" viewBox="-34 242 61 61" role="img" aria-label="Выступ барбакана и дома на северной стороне арки"></svg>
+<svg id="corSteps" viewBox="1 265 48 48" role="img" aria-label="Два самостоятельных спуска от Калсады к рынку"></svg>
+</div>
+<p class="note">Слева увеличен участок по рис. 14 Аларкана. Справа видны два выхода. Бирюзовая полоса перед аркой ведёт к лестнице на рынок. Южнее идёт наклонная дорога к Сан-Бартоломеу. Точные отметки и ширина исторических спусков неизвестны.</p>
+<div class="gallery" id="eighthViews"></div>
+<h2 id="seventh">Калсада от Портажен до Алмедины</h2>
+<p class="note">На плане север слева. От ворот Портажен идём справа налево. Зелёным показаны предполагаемые дома по описи 1532 года, охрой выделены два укороченных дворовых крыла. Серые дома уже были в сцене. За восточным рядом идут межи дворов и мощная линия барбакана. <a href="../../../sites/coimbra-timeline/review/fortifications-seventh.md">Планы, опись и границы достоверности</a></p>
+<div class="bar"><label>Застройка <select id="calYear"><option selected>1500</option><option>1570</option></select></label>
+<label><input type="checkbox" checked id="calOld"> Показать прежние задние стены красным пунктиром</label></div>
+<svg style="background:#fffcf4" id="calRow" viewBox="10 251 181 72" role="img" aria-label="Два ряда домов, переулок к рынку и дворы перед барбаканом"></svg>
+<p class="note" id="calNote" aria-live="polite"></p>
+<div class="riverPlans">
+<svg id="calCorner" viewBox="12 263 49 49" role="img" aria-label="Угол у арки и спуск к рынку"></svg>
+<svg id="calSection" viewBox="0 0 46 31" role="img" aria-label="Поперечный разрез участка у Алмедины в 1500 году"></svg>
+</div>
+<p class="note">Разрез справа всегда относится к 1500 году. Он проходит через дом напротив арки. Земля взята из рельефа модели, отметки в метрах. Деление на этажи условно. Тонкая зелёная линия на плане отмечает разрез.</p>
+<h3>Почему пропадали пороги</h3>
+<p class="note">На 334 сечениях через полметра проверен западный край улицы. Прежнее выравнивание добавляло до 2 м над рельефом, у арки около 1,07 м. Теперь добавка ограничена 4 см. Небольшой технический подъём для отображения камня считается отдельно. Переключатель меняет и профиль, и дома.</p>
+<div class="bar"><label><input id="calBefore" type="checkbox"> Показать вид до исправлений</label></div>
+<div class="gallery" id="calCompare"></div>
+<h3>Обход квартала</h3>
+<div class="gallery" id="seventhViews"></div>
+<h2 id="sixth">Площадь Портажен и вход на Калсаду</h2>
+<p class="note">Слева двор в 1500 году, справа выбранная эпоха. На обеих схемах север вверху. Коричневые линии показывают предполагаемую ограду и барбакан, зелёный проём ведёт на Калсаду. Серым выделены соседние дома с известным в модели контуром. <a href="../../../sites/coimbra-timeline/review/fortifications-sixth.md">Планы, изображения и спорные места</a></p>
+<div class="bar"><label>Сравнить с 1500 годом <select id="portYear"><option selected>1570</option><option>1660</option><option>1777</option><option>1873</option></select></label>
+<label><input type="checkbox" id="portOld"> Показать прежнюю модель пунктиром</label></div>
+<div class="riverPlans">
+<svg id="portEarly" viewBox="-360 154 97 70" role="img" aria-label="Двор до застройки, 1500 год"></svg>
+<svg id="portLate" viewBox="-360 154 97 70" role="img" aria-label="Изменения площади и входа на Калсаду"></svg>
+</div>
+<p class="note" id="portNote" aria-live="polite"></p>
+<div class="gallery" id="sixthViews"></div>
+<h2 id="fifth">Кураса, ворота у воды и мост</h2>
+<p class="note">Слева виден спуск от городской стены, справа в большем масштабе показан въезд в Портажен. Обе схемы ориентированы на север. <a href="../../../sites/coimbra-timeline/review/fortifications-fifth.md">Основания и спорные места</a></p>
+<div class="bar"><label>Год <select id="bankYear"><option>1500</option><option selected>1570</option><option>1660</option><option>1777</option><option>1873</option></select></label>
+<label><input type="checkbox" id="bankOld" checked> Прежняя версия</label></div>
+<div class="riverPlans">
+<svg id="bankWest" viewBox="-264 232 252 211" role="img" aria-label="Спуск к воде и путь через ограду"></svg>
+<svg id="bankEast" viewBox="-388 151 110 92" role="img" aria-label="Выход с моста на площадь Портажен"></svg>
+</div>
+<p class="note" id="bankNote" aria-live="polite"></p>
+<div class="gallery" id="fifthViews"></div>
+<h2 id="fourth">Южная стена от Белкоуси до замка</h2>
+<p class="note">Сравните подъём к воротам в 1500, 1570 и 1660 годах. В увеличениях «Белкоуси — Миранте», «Под Алкасовой» и «Трайсан — замок» можно включить прежнее положение. Виды показывают геометрию модели, часть соседней застройки, упрощённые швы и свет. <a href="../../../sites/coimbra-timeline/review/fortifications-fourth.md">Планы и основания решений</a></p>
+<div class="gallery" id="fourthViews"></div>
+<h2 id="third">Анту, Контенда и поворот барбакана</h2>
+<p class="note">На карте выберите «Анту — Алмедина» или «У Белкоуси». На контрольных видах показана часть застройки, освещение и швы кладки упрощены. <a href="../../../sites/coimbra-timeline/review/fortifications-third.md">Сверка с планами</a> · <a href="#sources">Выписки</a></p>
+<div class="gallery" id="latest"></div>
+<h2>У лаборатории, на Кальсаде и у ворот замка</h2>
+<p class="note">Контрольные виды с рельефом и частью соседних зданий. Освещение и швы кладки упрощены. На карте выберите участок для увеличения. <a href="../../../sites/coimbra-timeline/review/fortifications-second.md">Сверка с планами и съёмкой</a> · <a href="#sources">Все выписки</a></p>
+<div class="gallery" id="second"></div>
+<h2>Зубцы, Белкоуси и Алкасова</h2>
+<p class="note">Контрольные виды геометрии с рельефом и частью соседних построек. Освещение и швы кладки упрощены. Нажмите на кадр для увеличения. <a href="../../../sites/coimbra-timeline/review/fortifications-fixes.md">Основания и открытые вопросы</a></p>
+<div class="gallery" id="corrected"></div>
+<h2>До правки</h2>
+<p class="note">Отдельные виды геометрии, год указан под каждым кадром. Без окружающей застройки и шейдеров кладки. Нажмите на кадр для увеличения.</p>
+<div class="gallery" id="pictures"></div>
+</section>
+<section id="sources"><h2>Выписки по участкам укреплений</h2>
+<p class="note">Раскройте запись, чтобы увидеть лист или ракурс, результат проверки и открытые вопросы. Выписки взяты из <a href="../../../sites/catalog/usage-log.tsv">общего журнала</a>.</p>
+<div id="sourceList"></div></section>
+<footer><a href="../../../sites/coimbra-timeline/castle/survey/castelo-coimbra-1772-castle-plan-bguc-ms3377-41-800px.jpg">План 1772 года</a><a href="../../../sites/coimbra-timeline/castle/survey/castelo-coimbra-1772-keep-section-no-vii-rio-800px.jpg">Разрез VII</a><a href="../../../library/coimbra/books/pimentel-paco/pimentel-2005-morada-da-sabedoria-i-o-paco-real-de-coimbra-das-origens.pdf#page=150">План Алкасовы</a><a href="../../catalog/usage.html">Журнал источников</a></footer>
+<script src="../../../sites/coimbra-timeline/review/fortifications-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const {snapshots,line,survey,fit,before}=fortifications;
+const year=$('year'), detail=$('detail'), map=$('map');
+const colors={known:'#165d54',restored:'#ae6819',guess:'#bd3d37',plan:'#314fa8',typical:'#85336b'};
+const names={known:'По данным проекта подтверждено',restored:'Реконструкция',guess:'Гипотеза'};
+const polygon=(ring,attrs)=>'<polygon points="'+ring.join(' ')+'" '+attrs+'/>';
+const circle=([x,z],r,attrs)=>'<circle cx="'+x+'" cy="'+z+'" r="'+r+'" '+attrs+'/>';
+const label=(x,z,title,size)=>'<text x="'+x+'" y="'+z+'" font-size="'+size+'">'+title+'</text>';
+const avg=ring=>[0,1].map(i=>ring.reduce((s,p)=>s+p[i],0)/ring.length);
+const decimal=n=>String(n).replace('.',',');
+const key=(color,text,dashed=false)=>'<span><i style="border-color:'+color+';border-top-style:'+(dashed?'dashed':'solid')+'"></i>'+text+'</span>';
+const typical=t=>!t.id&&t.size===5&&t.up===1.6;
+const points=(x,y,r)=>[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]];
+let mode='city', choices=[];
+for(const y of Object.keys(snapshots)) year.add(new Option(y,y));
+year.value=1500;
+const notes={
+ 'wall-north-east':'Поворот совмещён с двумя выступами у лаборатории. Средневековая линия у цистерны остаётся спорной.',
+ 'wall-chimico':'По ортофото 2021 и 2024 годов. Отметки верха по лазерной съёмке около 105 и 103 м. Датировка этих габаритов открыта.',
+ 'barbican-almedina-north':'Направление у арки по Алмейде, рис. 1. Высота условна.',
+ 'barbican-almedina-south':'К арке в 1496 году примыкал дом. Высота условна.',
+ 'barbican-calcada':'Уступ за дворами по рис. 12 Аларкана. Принятая толщина 2,5 м предположительна.',
+ 'wall-west':'Барбакан между Engenho и Алмединой упомянут в документе 1498/1502 годов. Он показан ниже по склону в 1500 году.',
+ 'barbican-belcouce':'Рис. 9 Аларкана. Стена расходится с главной линией у Rossio do Trabuquete. Конец в модели показывает границу реконструкции.',
+ 'wall-ripas':'Контуры Анту и Контенды совмещены с сохранившимися зданиями. Выступ у домов Соузы в 1500 году предположителен.',
+ 'wall-anto':'Уцелевшая часть между жилыми зданиями. Уровень верха оценён по улице.',
+ 'wall-ripas-sousa':'Нижний участок при владениях Соузы, по рис. 60. Высота условна.',
+ 'wall-south-west':'Выступ у участков 15–16 по развёртке MNMC 2937. Ранняя дата условна.',
+ 'wall-south-east':'Излом между Трайсан и замком, без двух гипотетических башен.',
+ 'wall-militares':'Верх между замком и садами снижается примерно на 11 м.',
+ 'wall-couraca':'Частный бельведер с маленькой черепичной кровлей. Отметки по съёмке DGT.',
+ 'porta-da-traicao':'Узкий запасной ход. Связь с воротами Ибн Бодрона в акте 1094 года предположительна.',
+ 'porta-da-traicao-late':'Подковообразная арка и одиночное окно по чертежу Магне.',
+ 'porta-de-belcouce':'У пятиугольной башни на гранях показана бутовая кладка, по углам тёсаные блоки. Размеры камней условны.',
+ 'castle-yard-south':'Верх в 1500 году теперь на 13,97 м над основанием донжона. По разрезу VII около 13,95 м.',
+ 'castle-outer-south':'Упоминание барбакана есть, точная линия на плане 1772 года отсутствует.',
+ 'castle-court-south':'На обмере четыре бойницы. Вблизи в сцене 1500 года видны сквозные отверстия, расширяющиеся со стороны двора.',
+ 'castle-court-west':'Башни обмерены по отдельности. Вынос около 4,5 и 4,6 м. Высота и стрельчатая арка предположительны.',
+ 'castle-outer':'Восточная стена видна на позднем обмере. Средневековая высота предположительна.'
+};
+function select(id){
+ detail.value=id;
+ const w=choices.find(w=>w.id===id);
+ map.querySelectorAll('[data-id]').forEach(node=>node.setAttribute('opacity',node.dataset.id===id?1:.76));
+ if(!w)return;
+ const [mean,max]=w.delta;
+ const text=[names[w.trust]+'. Толщина '+decimal(w.thick)+' м. Башен в записи '+w.towers.length+', ворот '+w.gates.length+'.'];
+ if(mean!=='')text.push('До рис. 5 в среднем '+decimal(mean)+' м, максимум '+decimal(max)+' м.');
+ if(notes[id])text.push(notes[id]);
+ $('numbers').textContent=text.join(' ');
+}
+function draw(){
+ const y=+year.value, {walls,monuments}=snapshots[y];
+ const city=mode==='city', palace=mode==='palace', castle=mode==='castle';
+ const east=city&&$('frame').value==='east', west=city&&$('frame').value==='west';
+ const ripas=city&&$('frame').value==='ripas', bel=city&&$('frame').value==='bel', estrela=city&&$('frame').value==='estrela', south=city&&$('frame').value==='south', gate=city&&$('frame').value==='gate';
+ const southern=estrela||south||gate, zoom=ripas||bel||east||west||southern;
+ const show=$('show').checked, size=southern?4.65:zoom?3.5:city?15:3;
+ const [x0,z0,s]=estrela?[-290,162,210]:south?[-137,93,282]:gate?[78,72,223]:ripas?[-322,-108,158]:bel?[-351,100,155]:east?[120,-204,156]:west?[-340,-10,145]:city?[-343,-237,699]:castle?[176,70,133]:[-95,100,122];
+ $('frameLabel').hidden=!city;
+ const archived=Object.entries(before).filter(([id,w])=>!palace&&(!castle||id.startsWith('castle-'))&&y>=w.from&&(!w.to||y<w.to)&&(!zoom||(east&&id.startsWith('wall-north-e')||east&&id==='wall-chimico'||ripas&&['wall-ripas','wall-anto'].includes(id)||west&&id==='barbican-calcada'||(southern||bel)&&/^(wall-(south|couraca|militares|estrela)|porta-da-traicao|porta-de-belcouce)/.test(id))));
+ $('previous').hidden=!archived.length;
+ map.setAttribute('viewBox',[x0,z0,s,s].join(' '));
+ $('layer').hidden=palace;
+ $('typical').hidden=!city;
+ $('layerName').textContent=city?'Схема Сеснанду · рис. 5':'Обмер 1772 года';
+ let svg='',symbols='',labels='',outline='',keyHtml='';
+ const unit=city&&!zoom?100:20;
+ const x=x0+s*(south ? .78 : .07),z=z0+s*.932;
+ svg+='<path stroke="#53655a" fill="none" stroke-width="'+s*.0028+'" d="M'+x+' '+z+'v'+s*.009+'h'+unit+'v-'+s*.009+'"/>';
+ labels+=label(x+unit/2,z-size*.5,unit+' м',size)+label(x0+s*.932,z0+s*.066,'↑ С',size);
+ const seen=city?walls:castle?walls.filter(w=>w.id.startsWith('castle-')):[];
+ for(const w of seen){
+   const c=colors[w.trust];
+   const width=city&&!zoom?Math.max(w.thick,4.8):w.thick;
+   svg+='<g data-id="'+w.id+'"><title>'+w.id+'</title><polyline fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+width+'" points="'+w.line.join(' ')+'"/><polyline stroke="transparent" stroke-width="'+Math.max(width,size)+'" points="'+w.line.join(' ')+'" fill="none"/></g>';
+   for(const t of w.towers){
+     if(city&&typical(t)&&!$('dots').checked)continue;
+     const r=city&&!zoom?5.4:t.size/2;
+     const attr='data-id="'+w.id+'" stroke="#fffcf4" stroke-width="'+s*.0019+'" fill="'+(t.id==='sousa'?colors.guess:typical(t)?colors.typical:c)+'"';
+     symbols+=t.outline?polygon(t.outline,attr):t.shape==='square'?polygon(points(...t.at,r),attr):circle(t.at,r,attr);
+   }
+   for(const [x,z] of w.gates)symbols+=polygon(points(x,z,size*.32),'data-id="'+w.id+'" fill="#fffcf4" stroke="#1b342c" stroke-width="'+size*.12+'" transform="rotate(45 '+x+' '+z+')"');
+   if(castle)for(const p of w.loops??[])symbols+=circle(p,.43,'fill="#202823"');
+ }
+ for(const m of monuments){
+   if(m.id==='alcacova'&&!castle){
+     svg+=polygon(m.ring,'fill="#efdfc2" stroke="'+colors.restored+'" stroke-width="2.5"');
+     for(const [i,p] of m.rounds.entries())symbols+=circle(p,p[2],'fill="'+(i<5?colors.known:i===11?colors.guess:colors.restored)+'"');
+     for(const [i,r] of m.squares.entries())symbols+=polygon(r,'fill="'+(i===0?colors.restored:colors.guess)+'"');
+     if(palace)labels+=label(-35,155,'Алкасова',4.6)+label(-36,162,'двор',3.3)+label(-38,111,'Пять северных башен',3.3)+label(-19,211,y===1000?'Две полукруглые башни':'Две прямоугольные башни',3.1)+label(15,145,'Вход',3.3);
+     else if(!zoom||south)labels+=label(-32,164,'Алкасова',south?7:14);
+   }
+   if(!palace&&m.id.startsWith('castle-')){
+     svg+=polygon(m.ring,'fill="'+(colors[m.trust]||colors.restored)+'" fill-opacity=".72" stroke="#233d34" stroke-width=".34"');
+     if(castle&&['castle-keep','castle-five','castle-keep-stump'].includes(m.id))labels+=label(...avg(m.ring),m.id==='castle-five'?'II':'I',4);
+   }
+   if(city&&m.id.startsWith('arco-pequeno'))symbols+=zoom
+     ?polygon(m.ring,'fill="#fffcf4" stroke="#1b342c" stroke-width=".5"')
+     :circle(avg(m.ring),4,'fill="#fff" stroke="#233d34" stroke-width="2"');
+ }
+ if(!palace&&show){
+   if(city)outline+='<polyline stroke="'+colors.plan+'" stroke-width="'+(zoom ? .75 : 2.5)+'" stroke-dasharray="'+(zoom?'2 1.2':'7 4')+'" fill="none" points="'+line.join(' ')+'"/>';
+   else{
+     for(const ring of survey)outline+=polygon(ring,'stroke="'+colors.plan+'" stroke-width=".47" stroke-dasharray="1.25 .54" fill="none"');
+     outline+=polygon(fit,'stroke="#312039" stroke-width=".52" stroke-dasharray=".46 .58" fill="none"');
+   }
+ }
+ if($('old').checked&&archived.length){
+   const style='stroke="#695388" fill="none" stroke-width="'+size*.22+'" stroke-dasharray="'+size*.44+' '+size*.26+'"';
+   for(const [,w] of archived){
+     outline+='<polyline '+style+' points="'+w.line.join(' ')+'"/>';
+     for(const t of w.towers)if((!t.from||t.from<=y)&&(!t.to||y<t.to))outline+=t.outline?polygon(t.outline,style):t.shape==='round'?circle(t.at,t.size/2,style):polygon(points(...t.at,t.size/2),style);
+     for(const g of w.gates||[])if(!g.from||g.from<=y)outline+=circle(g.at,g.width/2,style);
+   }
+   keyHtml+=key('#695388','Прежняя версия',true);
+ }
+ if(estrela&&y>=1000){
+   if(y<1715)labels+=label(-249,228,'Белкоуси',size);
+   if(y<1790)labels+=label(-161,269,'Участок 15',size);
+   if(y===1777)labels+=label(-134,301,'Разрыв ≈ 14 м',size);
+   if(y>=1884)labels+=label(-139,302,'Киншорру',size);
+   labels+=label(-107,282,'Миранте',size);
+   if(y===1500){
+     svg='<polyline stroke="#dbcdb4" stroke-width="4.5" points="'+snapshots[y].road.join(' ')+'" fill="none"/>'+svg;
+     symbols=polygon(points(-255.1,240.35,2.9),'data-id="porta-de-belcouce" fill="#b73e32" transform="rotate(69.46 -255.1 240.35)"')+symbols;
+     keyHtml+=key('#b89c6e','Подход от моста');
+   }
+ }
+ if(south&&y>=1000){
+   labels+=label(-104,280,'Миранте',size);
+   if(y<1837)labels+=label(112,245,'Трайсан',size);
+   if(y===1500||y===1570)labels+=label(-10,334,'Спуск к реке',size);
+ }
+ if(gate&&y>=1000){
+   if(y<1837)labels+=label(117,273,'Трайсан',size);
+   if(y<=1777)labels+=label(265,89,'Замок',size);
+   if(y>=1625&&y<1955)labels+=label(157,188,'Милитареш',size);
+ }
+ if(ripas&&y>=1000){
+   const ant=monuments.find(m=>m.id==='anto'||m.id==='anto-old');
+   const oldTower=snapshots[1500].walls.find(w=>w.id==='wall-ripas').towers.find(t=>t.id==='contenda');
+   if(ant)symbols+=polygon(ant.ring,'fill="#165d54" stroke="#fffcf4" stroke-width=".27"');
+   if(monuments.some(m=>m.id==='sub-ripas'))symbols+=polygon(oldTower.outline,'fill="#165d54" stroke="#fffcf4" stroke-width=".27"');
+   labels+=label(-205,-85,'Анту',size)+label(-213,-40,'Контенда',size)+label(-238,30,'Алмедина',size);
+   if(y===1500||y===1570)labels+=label(-232,-12,'У домов Соузы ?',size);
+   if(y===1500){
+     const [a,b]=snapshots[1500].intervals;
+     labels+=label(-242,-65,decimal(a)+' м',size)+label(-276,-1,decimal(b)+' м',size);
+   }
+ }
+ if(bel&&y===1500){
+   const road=snapshots[y].road;
+   svg='<polyline stroke="#dbcdb4" stroke-width="4.5" points="'+road.join(' ')+'" fill="none"/>'+svg;
+   labels+=label(-325,203,'К мосту',size)+label(-248,209,'Белкоуси',size)+label(-300,156,'Барбакан',size)+label(-237,147,'Главная стена',size);
+   if(show){
+     outline+='<polyline points="-289.8,206.9 -290.66,219.52 -262.03,236.16" stroke="#7e4330" stroke-width=".85" stroke-dasharray="2 1.4" fill="none"/>';
+     keyHtml+=key('#7e4330','Возврат по рис. 9, вне сцены',true);
+   }
+   keyHtml+=key('#b89c6e','Дорога к мосту в модели');
+ }
+ if(west&&y===1500){
+   labels+=label(-292,21,'Малая арка',size)+label(-297,71,'Барбакан',size)+label(-230,74,'Городская стена',size)+label(-238,114,'Энженью ?',size);
+ }
+ if(east&&y>=1000){
+   labels+=label(153,-141,'Западный выступ',size)+label(183,-117,'Восточный',size);
+ }
+ if(city&&!zoom){
+   if([1000,1185,1500].includes(y))labels+=label(107,-189,'Северо-восток',size)+label(-184,-66,'Анту',size)+label(-181,-22,'Контенда',size)+label(-195,36,'Алмедина',size)+label(-192,209,'Белкоуси',size);
+   if(y===1500||y===1570)labels+=label(-145,336,'К реке',size);
+   if(y>=1185&&y<=1934)labels+=label(188,82,'Замок',size);
+ }
+ const ne=walls.find(w=>w.id==='wall-north-east');
+ if(city&&(!zoom||east)&&show&&ne){
+   const [,max,far]=ne.delta, point=far.split(' ').map(Number);
+   labels+=circle(point,size*.73,'stroke="#a32b28" stroke-width="'+size*.15+'" fill="none"')+label(point[0]+size*2.7,point[1]-size,decimal(max)+' м',size);
+ }
+ if(castle&&monuments.some(m=>m.id.startsWith('castle-keep')))labels+=label(213,80,'I   Донжон',size);
+ if(castle&&monuments.some(m=>m.id==='castle-five'))labels+=label(238,85,'II   Геркулесова башня',size);
+ map.innerHTML=svg+'<g pointer-events="none">'+outline+'</g>'+symbols+'<g pointer-events="none">'+labels+'</g>';
+ keyHtml+=key(colors.known,palace?'Северные башни':'Подтверждено в проекте')+key(colors.restored,'Реконструкция')+key(colors.guess,palace?'Восточная по аналогии':'Гипотеза');
+ if(city&&$('dots').checked&&seen.some(w=>w.towers.some(typical)))keyHtml+='<span style="color:#85336b">■ Шаблон 5 м / +1,6 м</span>';
+ if(!palace)keyHtml+='<span>◇ Ворота</span>';
+ if(!palace&&show)keyHtml+=key(colors.plan,city?'Alarcão, рис. 5':'Эльсден, 1772',true)+(castle?key('#312039','Донжон с учётом раскопок',true):'');
+ $('legend').innerHTML=keyHtml;
+ const title=estrela?'Белкоуси — Миранте':south?'Под Алкасовой':gate?'Трайсан — замок':ripas?'Анту — Алмедина':bel?'У Белкоуси':east?'У лаборатории':west?'Кальсада и Алмедина':city?'Городская ограда':castle?'Замок у Porta do Sol':'Дворцовая ограда';
+ const early=[1000,1185,1500].includes(y);
+ const info=southern&&y<1000?['Для этой эпохи привязка южной стены условна.']:estrela?[
+   y===1500?'Предполагаемая надвратная башня отмечена красным. Договор 1520 года говорит о башне над воротами. Её форма спорна.':y===1570?'Показан разобранный проезд. О восстановлении ворот просили в 1542 году.':y===1777?'По развёртке MNMC 2937 зубцы сохраняются не по всей длине. За башней виден разрыв.':y>=1884?'Лестница открыта в 1884 году. У Миранте видна современная привязка крыши.':'Изломы и выступ у участка 15 перенесены с плана XVIII века.',
+   'Подпорные стены подъёма идут ниже городской ограды.'
+ ]:south?[
+   'Алкасова и городская стена разделены склоном. Регулярные башни под дворцом не подтверждаются планом участков.',
+   y>=1625?'После застройки у Триндаде высота остатков приблизительна.':'Примыкание спуска к реке восстановлено предположительно.'
+ ]:gate?[
+   y<1837?'Узкая подкова показана по чертежу Магне. Время её появления неизвестно.':'Ворота Трайсан снесены в 1837 году.',
+   y<1625?'Две типовые башни сняты. Данных о месте и числе ранних башен мало.':y<1955?'У коллегии остаётся ограда сада. Положение фрагмента с зубцами оценено по фото.':'Участок у коллегии разобран в ходе строительства факультетов.'
+ ]:ripas?[
+   y===1500?'По центрам площадок от Анту до Контенды <b>'+decimal(snapshots[y].intervals[0])+' м</b>, от Контенды до Алмедины <b>'+decimal(snapshots[y].intervals[1])+' м</b>. В статье приведены около 47 и 53 м. Второй интервал остаётся спорным.':y<1500?'Контуры двух башен раннего Средневековья перенесены с более поздних обмеров.':'Анту и Контенда вошли в жилые здания. Здесь показаны их основания и сохранившаяся линия между ними.',
+   y===1500||y===1570?'Красный выступ у владений Соузы восстановлен по рисунку 60 Аларкана. Датировка открыта.':''
+ ]:bel?[
+   y===1500?'Добавлены <b>98,40 м</b> по реконструкции 1537 года. Место проезда от моста неизвестно. В модели оставлен проход.':'Открытая линия показана в 1500 году. Выберите этот год для сравнения с направлением дороги.',
+   y===1500&&show?'Коричневый пунктир показывает предполагаемый возврат к основной стене. Он пересекает дорогу.':''
+ ]:west?[
+   y===1500?'У Малой арки показаны оба фланга по плану Алмейды. Проход остаётся открытым. Уступ за домами показан по реконструкции 1537 года. Южное продолжение видно на участке «У Белкоуси».':'Низкая линия барбакана показана только в 1500 году. В XVI веке её включали в дома.',
+   show?'Синий пунктир относится к главной стене времён Сеснанду.':''
+ ]:city?[
+   early?'У лаборатории расстояние от оси модели до схемы достигает <b>'+decimal(ne.delta[1])+' м</b>. Принадлежность видимых выступов к главной ограде спорна.':y===650?'Позднеантичный контур, шесть башен и четыре прохода условны.':'Часть оборонительных сооружений вошла в дома. На карте показаны сохранившиеся в данных участки стен.',
+   early?'Безымянных башен на главной линии — '+snapshots[y].anonymous+'. По одному шаблону построено <b>'+snapshots[y].templates+'</b> из них.':show?'Синий пунктир всегда относится к реконструкции времени Сеснанду. Используйте его только для сравнения эпох.':'',
+   y===1500?'Барбакан засвидетельствован между Алмединой и Энженью. За домами Кальсады ось восстановлена предположительно.':''
+ ]:castle?[
+   y===1185?'Донжон уже показан. Ранний двор и примыкания условны.':y<1185?'Замок позднейшего вида здесь ещё не показан.':y<=1660?'План донжона и пять вершин Геркулесовой башни воспроизводят обмер 1772 года. Перенос в более ранние годы требует допущений.':'После начавшегося в 1773 году разбора комплекс сохранился фрагментами.',
+   y===1500||y===1570?'Башни у западных ворот повторяют два контура обмера. Спорная круглая пара на южном склоне доступна в слое «Прежняя версия».':'',
+   show?'Чёрный пунктир смещён к западу почти на 2 м. Эта привязка учитывает тот же план и раскопы 2008 года.':''
+ ]:[
+   'Северная пятёрка служит опорой для привязки. Интервалы и радиусы на остальных сторонах восстановлены.',
+   y===1000?'Раннее состояние по Пиментелу, с. 149–151. Западная башня слева подкреплена находкой выпуклых камней. Восточная восстановлена по аналогии. Радиус около 2 м взят по масштабу плана.':'В планах Пиментела на с. 262 и 282 обе башни четырёхугольные. Зондаж F относится к западной. Для восточной данных меньше. Точный год смены формы неизвестен.',
+   'Толщина в модели 2,50 м. По раскопам около 2,40–2,50 м.'
+ ];
+ $('summary').innerHTML='<h2>'+title+' · '+y+'</h2>'+info.filter(Boolean).map(t=>'<p>'+t+'</p>').join('');
+ $('method').textContent=palace?'Периметр привязан к воротам в системе координат модели. Фланги входа опущены. Для сравнения доступны три эпохи до перестройки дворца.':'Цвет передаёт оценку участка в проекте. Она не распространяется автоматически на каждую деталь. Башни отмечены в точках привязки. Надвратные объёмы и дома отдельно не нанесены. '+(city?'Средняя погрешность привязки рисунка 8 м.':'Показаны только выбранные части замка. Положение всего плана на местности может отличаться на 2 м.');
+ choices=seen;
+ const last=detail.value;
+ detail.replaceChildren(...seen.map(w=>new Option(w.id,w.id)));
+ $('selection').hidden=!seen.length;
+ const target=estrela?(y<1715?'porta-de-belcouce':y<1790?'wall-south-west-low':'wall-estrela'):gate?(y<1625?'porta-da-traicao':y<1837?'porta-da-traicao-late':'wall-militares'):south?(y<1625?'wall-south':y<1715?'wall-trindade-early':y<1790?'wall-trindade':'wall-couraca'):ripas?(early?'wall-ripas':'wall-anto'):bel?(y===1500?'barbican-belcouce':'porta-de-belcouce'):west?(y===1500?'barbican-calcada':'wall-west'):city?(ne?'wall-north-east':'wall-chimico'):'castle-court-west';
+ if(seen.length)select(seen.find(w=>w.id===last)?.id||seen.find(w=>w.id===target)?.id||seen[0].id);
+}
+for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
+ mode=button.dataset.mode;
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b===button));
+ for(const o of year.options)o.disabled=mode==='palace'&&!snapshots[o.value].monuments.some(m=>m.id==='alcacova');
+ if(year.selectedOptions[0].disabled)year.value=1500;
+ draw();
+};
+for(const el of [year,$('show'),$('dots'),$('old')])el.onchange=draw;
+$('frame').onchange=()=>{detail.value='';draw()};
+detail.onchange=()=>select(detail.value);
+map.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el)select(el.dataset.id)});
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+$('sourceList').innerHTML=fortifications.notes.slice().sort((a,b)=>b.ref.localeCompare(a.ref)).map(n=>{
+ const source=escapeText(n.source);
+ const link=source.startsWith('coimbra-timeline/library/')?'../../'+source:source.startsWith('https://')?source:'';
+ const ref=link?'<a href="'+link+'">'+source.split('/').pop()+'</a>':'<a href="../../catalog/usage.html?q='+encodeURIComponent(n.source)+'">'+source+'</a>';
+ return '<details><summary>'+escapeText(n.object)+' · '+escapeText(n.purpose)+'</summary>'+
+   '<p class="source">'+ref+' · '+escapeText(n.where)+'</p><p>'+escapeText(n.result)+'</p>'+
+   (n.question?'<p><b>Осталось проверить</b> · '+escapeText(n.question)+'</p>':'')+'</details>';
+}).join('');
+
+function bankPlans(){
+ const y=Number($('bankYear').value)||1570, scene=snapshots[y], {streets,gates,quay}=scene.river, old=$('bankOld').checked;
+ const path=(p,c,w,dash='')=>'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>';
+ const shape=(p,c)=>'<polygon points="'+p.join(' ')+'" fill="'+c+'"/>';
+ const name=(x,z,title,size=5.8)=>'<text x="'+x+'" y="'+z+'" font-size="'+size+'">'+title+'</text>';
+ const mark=([x,z])=>'<circle cx="'+x+'" cy="'+z+'" r="2.85" fill="#fffdf4" stroke="#14685c" stroke-width="1.25"/>';
+ const prior='#885788', brick='#aa5e2a', walk='#14776d';
+ let trace='',land='',west='',east='';
+ for(const street of streets){
+   if(street.id.startsWith('largo-'))land+=shape(street.line,'#f1e5d1');
+   else if(street.id.startsWith('ponte-'))land+=path(street.line,'#adbdc0',street.width);
+   else trace+=path(street.line,street.id==='couraca-water-path'?walk:'#c3a978',street.width);
+ }
+ for(const p of quay)land+=path(p,'#628b9d',1.25);
+ for(const w of scene.walls.filter(w=>/^(wall-(south|trindade|ramp|couraca)|couraca-river)/.test(w.id))){
+   west+=path(w.line,brick,Math.max(1.7,w.thick));
+   for(const t of w.towers)if(t.outline)west+=shape(t.outline,'#774225');
+   for(const p of w.gates)west+=mark(p);
+ }
+ if(old && y<=1570)for(const w of Object.values(fortifications.riverBefore)){
+   west+=path(w.line,prior,1.15,'3 1.6');
+   for(const t of w.towers)west+='<circle cx="'+t.at[0]+'" cy="'+t.at[1]+'" r="2.6" stroke="'+prior+'" fill="none" stroke-width=".8"/>';
+ }
+ for(const g of gates){
+   if(g.id==='alegria-arch')west+=shape(g.ring,'#365954');
+   else east+=shape(g.ring,g.id==='bridge-gate'?walk:'#946649');
+ }
+ if(scene.river.approach){
+   const {deck,tower,walk:route}=scene.river.approach;
+   east+=shape(deck,'#9bafb4')+shape(tower,'#886247')+path(route,walk,1.3);
+ }
+ if(y>=1570&&y<1837){
+   // Same axes as the turn in ways.ts. Coordinates here are in metres.
+   const bank=(d,h)=>[-359-.588*d+.809*h,213+.809*d+.588*h];
+   const plan=[[0,-4.28],[0,7.38],[-14.08,7.38],[-14.08,-4.28]].map(([d,h])=>bank(d,h));
+   east+=shape(plan,'#bb7743')+path([bank(22,0),bank(-9.49,0),bank(-9.49,19)],walk,1.5);
+   if(y===1777&&old)east+=path([[-354.47,200.37],[-348.33,204.83]],prior,1.25,'1 .65');
+   east+=name(-363,202,'Башня',2.55);
+ }
+ if(y<=1570)west+=name(-177,311,'Кураса')+name(-134,405,'Ворота у воды')+name(-75,341,'Калитка');
+ if(y===1777)west+=name(-179,267,'Арка Алегрии');
+ west+=name(-80,250,'Южная стена')+name(-203,255,'К Белкоуси');
+ east+=name(-325,200,'Портажен',3.3)+name(-366,236,'Мост',3.1);
+ const scale=(x,z,m,s)=>path([[x,z-s],[x,z],[x+m,z],[x+m,z-s]],'#344f4b',s*.34)+name(x+m/2,z-s*1.6,m+' м',s*1.7);
+ $('bankWest').innerHTML=land+trace+west+scale(-72,433,40,3);
+ $('bankEast').innerHTML=land+trace+east+scale(-308,236,20,1.5);
+ $('bankNote').textContent=({
+  1500:'Путь Алегрии проходит через обе стены. Зелёным показан предполагаемый спуск за водой. Линия моста до перестройки условна.',
+  1570:'Верхняя дорога уже приходит к повороту подъёма. Зелёным показаны спуск через нижние ворота и поворот к площади внутри башни.',
+  1660:'Цельный спуск уже снят в модели. Сохраняются подпорные стены подъёма и боковой выход с моста.',
+  1777:'На левом плане видна арка Алегрии. На правом зелёная линия проходит через выход под балюстрадой.',
+  1873:'Арки Алегрии и мостовой башни уже нет. Показан старый каменный мост перед разборкой.'
+ })[y]+(old&&[1500,1570,1777].includes(y)?' Фиолетовым отмечено прежнее положение в модели.':'');
+}
+$('bankYear').onchange=bankPlans;
+$('bankOld').onchange=bankPlans;
+bankPlans();
+function portPlans(){
+ const y=Number($('portYear').value)||1570, compare=$('portOld').checked;
+ function plan(year){
+   const {river:{streets,gates,plots},walls}=snapshots[year];
+   const stroke=(p,c,w,pattern='none')=>'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+pattern+'"/>';
+   const patch=(p,c)=>'<polygon points="'+p.join(' ')+'" fill="'+c+'"/>';
+   const label=(x,z,title,size=2.6)=>'<text x="'+x+'" y="'+z+'" font-size="'+size+'">'+title+'</text>';
+   let drawing='';
+   for(const s of streets){
+     if(s.id.startsWith('largo-'))drawing+=patch(s.line,'#f1deb8');
+     else drawing+=stroke(s.line,s.id.startsWith('ponte-')?'#8ca5ab':'#e6d3ac',s.width);
+   }
+   const approach=snapshots[year].river.approach;
+   if(approach)drawing+=patch(approach.deck,'#9bafb4')+patch(approach.tower,'#886247')+stroke(approach.walk,'#fffcf4',1.8);
+   for(const p of plots)drawing+=patch(p,'#d7d4cb')+stroke([...p,p[0]],'#fffcf4',.23);
+   for(const w of walls.filter(w=>/^(barbican-belcouce|portagem-)/.test(w.id)))drawing+=stroke(w.line,'#995327',w.thick);
+   for(const g of gates){
+     if(/^portagem-(arch|door)$/.test(g.id)){
+       drawing+=patch(g.ring,'#1d6c61');
+       // Through the opening, from the square to the street.
+       const [a,b,c,d]=g.ring, at=(p,q,u)=>p.map((x,i)=>x+u*(q[i]-x)), t=(1-g.opening)/2;
+       drawing+=patch([at(a,b,t),at(b,a,t),at(c,d,t),at(d,c,t)],'#b8ded3');
+     }else drawing+=patch(g.ring,'#8e8073');
+   }
+   if(compare && year<1859){
+     const old=[[-346.5,199.9],[-318,190.6],[-307.4,190.4],[-302.5,190.4],[-302,194],[-301,207],[-318,213],[-338,212],[-345,209],[-350,203]];
+     drawing+=stroke([...old,old[0]],'#885788',.5,'1.6 .8');
+     if(year>1500)drawing+=stroke([[-308.97,175.14],[-301.43,176.06],[-301.01,172.69],[-308.56,171.76],[-308.97,175.14]],'#885788',.52,'1 .6');
+   }
+   drawing+=label(-349,161,year,3.8)+label(-303,161,'Калсада')+label(-322,201,'Портажен',3.3);
+   if(year===1500)drawing+=label(-327,176,'Ограда')+label(-281,170,'Барбакан')+label(-306,174,'Ворота',2.2);
+   else if(year<1859)drawing+=label(-304,169,'Переход',2.2);
+   if(year===1660||year===1777)drawing+=label(-295.6,196,'Тюрьма',2.2);
+   drawing+=stroke([[-290,219],[-290,220],[-270,220],[-270,219]],'#344f4b',.5)+label(-280,218,'20 м',2.2);
+   return drawing;
+ }
+ $('portEarly').innerHTML=plan(1500);
+ $('portLate').innerHTML=plan(y);
+ $('portNote').textContent=({
+  1570:'Западный край занят домами. Вид ворот с башенками следует гравюре Хуфнагеля. Аларкан считал эти башенки возможным вымыслом.',
+  1660:'С востока площадь стеснена тюрьмой. Над проездом показан обитаемый переход. Его появление к 1660 году вероятно, точная дата неизвестна.',
+  1777:'На стороне моста видны часовня и навес. Арка между домами стоит у противоположного конца площади.',
+  1873:'К этому времени переход снесён. После пожара 1859 года вход на Калсаду открыт.'
+ })[y];
+}
+$('portYear').addEventListener('change',portPlans);
+$('portOld').addEventListener('change',portPlans);
+portPlans();
+// Superseded model geometry for comparison only.
+const discardedMata=[[[[345.1,107],[352,141],[363.5,167.5],[389,192],[425,211],[440.5,224.8],[450.1,250.7],[440.9,252],[420.4,245],[395.5,233.5],[358.3,207.5],[324,178.5],[318.7,158],[310.6,141.9]]],[[[347.6,118.6],[352,141],[363.5,167.5],[373,176.6]],[[385.5,188.7],[389,192],[425,211],[440.5,224.8],[447.2,243]]]];
+function quintaPlan(){
+ const y=+($('quintaYear').value||1777), {roads,walls,places,houses}=snapshots[y].quinta;
+ const mode=$('quintaArea').value||'full', old=$('quintaOld').checked;
+ const [box,font,barX,barZ]={full:['245 -83 535 501',9,277,370],entry:['285 -32 211 221',4.4,423,162],south:['370 66 390 260',7,656,289]}[mode];
+ const label=(x,z,t)=>'<text x="'+x+'" y="'+z+'" font-size="'+font+'">'+t+'</text>';
+ const pts=p=>p.map(q=>q.join(',')).join(' ');
+ const line=(p,c,w,dash=false)=>'<polyline points="'+pts(p)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>';
+ let svg='';
+ for(const p of houses)svg+='<polygon points="'+pts(p)+'" fill="#c6a691"/>';
+ for(const [id,p,w] of roads)svg+=line(p,id.startsWith('quinta-entrada')?'#dca62d':'#d6c6ab',w);
+ for(const [id,p] of walls)svg+=line(p,id.startsWith('quinta-')?'#126750':id.startsWith('mata-')?'#854320':id==='aqueduct'?'#305e82':'#666155',mode==='entry'?1.35:2.1);
+ if(old)for(const p of discardedMata[+(y===1873)])svg+=line(p,'#bd3166',1.8,true);
+ for(const [,p] of places)svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+font*.42+'" fill="#21455a"/>';
+ svg+=label(393,-20,'Дом приора')+label(315,38,'Въезд →')+label(mode==='full'?302:316,mode==='full'?6:72,'Лес иезуитов')+label(408,109,'Энтре-Муруш')+label(522,58,'Санта-Круш')
+    +label(mode==='entry'?310:294,mode==='entry'?108:y===1873?120:95,y===1873?'Лестница Лицея':'Сан-Жерониму')+label(698,207,'Томар')+label(606,404,'Сан-Тана')+label(549,289,'Парадная арка')
+    +line([[barX,barZ-4],[barX,barZ],[barX+50,barZ],[barX+50,barZ-4]],'#38473a',1)+label(barX+25,barZ+font*1.6,'50 м');
+ if(y>=1736)svg+=label(565,-58,'Ворота Серейи')+label(719,-34,'Озеро');
+ $('quintaPlan').setAttribute('viewBox',box);
+ $('quintaPlan').innerHTML=svg;
+ $('quintaNote').textContent=(old?'Розовым пунктиром показана исключённая линия предыдущей модели. ':'')+
+ (mode==='south'?'У Сан-Таны ограда отходит от дороги и огибает владение Томара. Продолжение к востоку за пределами этого разбора. ':y===1660?'На раннем срезе показан только подъезд к дому. Направление восстановлено по более поздним планам. ':'Проезд к саду проходит южнее дома приора. Внешний въезд и ворота Серейи разделены. ')+
+ (y===1873?'У лестницы сохранён проход.':'Угол ограды леса привязан к окончанию стены сада Сан-Жерониму.');
+}
+for(const id of ['quintaYear','quintaArea','quintaOld'])$(id).addEventListener('change',quintaPlan);
+quintaPlan();
+const fourteenth=[[1,1660,"Взгляд из кинты на Энтре-Муруш. За дорогой видна ограда леса."],[2,1777,"Въезд с дороги. Слева от проезда видна крыша приорского дома."],[7,1873,"Северный край проёма и поворот к дому со стороны улицы."],[8,1873,"Южный край того же проёма изнутри кинты."],[10,1777,"Ограда бывшего леса иезуитов поворачивает в сторону Сан-Жерониму."],[11,1777,"Стык со стеной сада Сан-Жерониму. Обработка поверхностей предположительная."],[14,1873,"Выход лестницы Лицея. Ограда идёт вдоль её верхней стороны."],[16,1873,"От дороги к лестнице. Кинта и бывший лес лежат по разные стороны дороги."],[19,1777,"На юг к Сан-Тане. Слева ограда кинты, справа акведук."],[21,1777,"Южный изгиб ограды со стороны дороги. Точная форма выступа неизвестна."],[22,1777,"Ограда отходит от дороги и поднимается по склону."],[25,1873,"Между застройкой и оградой кинты, в сторону Лицея."],[26,1873,"Застройка за оградой со стороны владения Санта-Круш."],[28,1777,"Вдоль западной границы владения Томара."],[31,1777,"Обратный взгляд вдоль его северной границы."],[33,1873,"Поворот у Томара изнутри кинты."],[34,1777,"Подъезд к павильонам Серейи. Последний изгиб пути условный."],[35,1777,"Лестница к площадке для игры в мяч."],[37,1873,"Три арки со стороны подъезда до перепланировки площади."],[38,1777,"Средняя арка со стороны сада. Проверка примыкания к карнизам."],[39,1777,"Под сводом со стороны лестницы. Щит больше не выступает в проём."]];
+$('fourteenthViews').innerHTML=fourteenth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round14-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function bentoPlan(){
+ const y=+($('bentoYear').value||1777), {roads,walls,places,houses}=snapshots[y].bento;
+ const label=(x,z,t)=>'<text x="'+x+'" y="'+z+'" font-size="6">'+t+'</text>';
+ const line=(p,c,w)=>'<polyline points="'+p.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ let svg='';
+ for(const [p,w] of roads)svg+=line(p,'#caab7b',w);
+ for(const [x,z] of houses)svg+='<rect x="'+(x-2)+'" y="'+(z-2)+'" width="4" height="4" fill="#85432b"/>';
+ for(const [id,p,w] of walls){
+   if(id.startsWith('aqueduct')){if($('bentoWater').checked)svg+=line(p,'#204965',w+1)}
+   else if(id.startsWith('castle'))svg+=line(p,'#695341',1.5);
+   else if($('bentoFence').checked)svg+=line(p,'#197353',1.8);
+ }
+ for(const [x,z] of places)svg+='<circle cx="'+x+'" cy="'+z+'" r="2.7" fill="#204965"/>';
+ svg+=label(256,218,'Колледж Сан-Бенту')+label(392,125,'Энтре-Муруш')+label(353,226,'Руа-де-Сан-Бенту')
+    +label(480,249,'К Сан-Тане')+label(499,305,'Парадная арка')+label(427,297,'Бейра-Велья')
+    +label(280,142,'К Арку-да-Трайсан')+label(317,103,y===1873?'Лестница Лицея':'Сан-Жерониму')
+    +line([[229,284],[229,288],[279,288],[279,284]],'#38473a',1)+label(254,298,'50 м');
+ $('bentoPlan').innerHTML=svg;
+ $('bentoNote').textContent=y===1873?'Стена заканчивается у лестницы Лицея. Ниже неё проходит отдельная улица с домами.':'Поворот перенесён к старому саду Сан-Жерониму. Два пути на юг проходят под разными арками.';
+}
+for(const id of ['bentoYear','bentoFence','bentoWater'])$(id).addEventListener('change',bentoPlan);
+bentoPlan();
+const thirteenth=[[0,1777,"По Энтре-Муруш в сторону акведука"],[1,1777,"Обратная сторона ограды. Кладка и навершие условны"],[26,1660,"Перед выходом к улице Сан-Бенту"],[13,1777,"Предполагаемый южный угол со стороны развилки"],[22,1777,"По улице к колледжу. Слева аркада, справа ограда"],[27,1660,"Тот же участок в обратном направлении"],[8,1873,"Оставленный проход к лестнице Лицея"],[9,1873,"Вдоль края застроенного склона"],[10,1873,"Разрыв ограды у дома на повороте"],[23,1873,"У южного конца поздней ограды"],[5,1777,"Пролёт перед Сан-Бенту со стороны улицы"],[6,1777,"Обратная сторона того же свода"],[14,1777,"Дорога Бейра-Велья под обычной аркой"],[19,1777,"Стык кладки со сводом снизу"],[20,1777,"Тот же пролёт с юга"],[15,1777,"Другой путь, через парадную арку к Сан-Тане"],[16,1777,"Косой свод с северной стороны"],[17,1777,"Обратный фасад и откос арки"],[28,1777,"Утраченная арка со стороны переулка после исправления грунта"],[30,1777,"Вид навстречу от улицы Сан-Бенту"],[33,1873,"Проход у подпорной стены в XIX веке"]];
+$('thirteenthViews').innerHTML=thirteenth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round13-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function entrePlan(){
+ const y=+($('entreYear').value||1777), {roads,walls,places,brook}=snapshots[y].entre;
+ const east=$('entreEast').checked, edges=$('entreEdges').checked;
+ const label=(x,z,t,k=east?10:7)=>'<text x="'+x+'" y="'+z+'" font-size="'+k+'">'+t+'</text>';
+ const line=(p,c,w)=>'<polyline points="'+p.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ const dot=([x,z])=>'<circle cx="'+x+'" cy="'+z+'" r="3" fill="#204965"/>';
+ let svg='';
+ if(brook.length)svg+=line(brook,'#478eb2',2)+label(165,-278,'Рибела');
+ for(const [id,kind,p,w] of roads)svg+=line(p,kind==='bridge'?'#674328':'#caab7b',w);
+ if(edges)for(const [site,p] of walls)svg+=line(p,site==='santa-cruz'?'#186650':'#994221',1.65);
+ for(const [,p] of places)svg+=dot(p);
+ svg+=label(133,-236,y<1725?'Источник?':'Фонте-Нова')+label(331,-245,'К Селаш ↑')
+   +label(247,-166,'Развилка')+label(298,-24,y<1600?'':'Энтре-Муруш')+label(399,5,'Дом приора')
+   +label(393,-121,'Санта-Круш')+label(225,-108,y<1600?'':'Лес иезуитов')
+   +line([[110,30],[110,34],[160,34],[160,30]],'#38473a',1)+label(135,46,'50 м');
+ if(east && y>=1736)svg+=label(565,-66,'Вход в Серейю')+label(655,-22,'Каскад')+label(693,26,'Лестница')+label(721,-41,'Озеро');
+ $('entrePlan').setAttribute('viewBox',east?'77 -298 695 362':'77 -298 388 362');
+ $('entrePlan').innerHTML=svg;
+ $('entreNote').textContent=(!edges&&walls.length?'Слой оград выключен. ':walls.length?'Коричневая линия обозначает границу леса, зелёная — ограду Санта-Круш. Между ними проходит дорога. ':'На раннем срезе показан путь на Селаш. Трасса обеих оград для этого времени не установлена. ')+(y<1867?'Тёмный короткий отрезок на пути к Селаш обозначает условную переправу. ':'Русло в этой части модели уже скрыто. ')+(east?'Точки показывают положение сооружений. Направление подземных галерей не прорисовано.':'');
+}
+for(const id of ['entreYear','entreEdges','entreEast'])$(id).addEventListener('change',entrePlan);
+entrePlan();
+const twelfth=[[8,1660,"От развилки у источника к Селаш"],[9,1777,"Слева ограда Санта-Круш, справа лес иезуитов"],[11,1777,"Южная граница у дороги. Кладка предположительна"],[12,1873,"После изменения ширины дороги"],[13,1777,"Ответвление через долину на Селаш. Переправа условна"],[14,1660,"С северной стороны к развилке"],[15,1777,"Вниз по долине между двумя оградами"],[16,1777,"Подъём к дому приора"],[18,1777,"Галерея над верхним концом ограды"]];
+$('twelfthViews').innerHTML=twelfth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round12-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const archShots=[[0,1500,"Южная арка. Тот же ракурс после исправления"],[2,1500,"Клинья опираются на общий свод"],[3,1500,"Слева у пяты арки"],[4,1500,"Справа от проёма"],[5,1500,"Взгляд снизу под замковый камень"],[6,1500,"Малый проём у башни"]];
+$('archViews').innerHTML=archShots.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round12-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function valleyPlan(){
+ const year=+($('valleyYear').value||1500), chosen=snapshots[year].valley;
+ const old=snapshots[1500], alt=$('springAlt').checked, cut=$('valleyWall').checked;
+ const pts=p=>p.map(q=>q.join(',')).join(' ');
+ const label=(x,y,t,k=7)=>'<text x="'+x+'" y="'+y+'" font-size="'+k+'">'+t+'</text>';
+ const line=(p,c,w,d='none')=>'<polyline points="'+pts(p)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+d+'"/>';
+ const poly=(p,c)=>'<polygon points="'+pts(p)+'" fill="'+c+'" stroke="#796a53" stroke-width=".4"/>';
+ const mark=([x,z],r,c,fill='#fffcf4')=>'<circle cx="'+x+'" cy="'+z+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="1.25"/>';
+ const green='#1b6955',blue='#116e9e',purple='#a74165',ink='#344441';
+ let svg='';
+ if(year===1500){
+   for(const p of [...old.sansao.church,...old.sansao.ranges,...old.sansao.precinct])svg+=poly(p,'#c7ab91');
+   for(const p of old.ribela.tower)svg+=poly(p,ink);
+   for(const w of old.walls.filter(w=>/^(wall-north|porta-nova)/.test(w.id)))svg+=line(w.line,ink,w.thick);
+   for(const [,x,z] of old.sansao.gates)svg+=mark([x,z],3,ink);
+   svg+=label(-168,-153,'У дома 126')+label(-54,-158,'Порта-Нова?')+label(-208,-314,'Большая башня');
+ }
+ if(chosen.brook.length)svg+=line(chosen.brook,blue,2.4)+label(16,-305,'Рибела');
+ $('valleyWall').disabled=year!==1500;
+ if($('marketPlan').checked){
+   for(const m of snapshots[1873].valley.market)svg+=line([...m,m[0]],'#765390',1.45,'4 2');
+   svg+=label(-86,year===1873?-262:-311,'Рынок 1873');
+ }
+ for(const [p,gates] of chosen.fences){
+   svg+=line(p,green,2);
+   for(const g of gates)svg+=mark(g,2,green);
+ }
+ for(const [id,p,w] of chosen.roads)svg+=line(p,id==='estrada-baixa-da-ribela'?'#a95a22':'#c49255',w);
+ if(year!==1873)svg+=label(-100,-252,'Сад')+label(-18,-270,'4 · нижняя дорога')+label(-29,-208,'5 · верхняя дорога');
+ if(cut && year===1500)svg+=line(old.valley.cross,purple,1.9,'4 3')+mark(old.valley.cut,3,purple)+label(-222,-267,'Пересечение',6);
+ svg+=mark(chosen.spring,3.8,blue,'#a4d6eb')+label(105,-235,year<1725?'Фонте-душ-Жудеуш?':'Фонте-Нова');
+ if(alt)svg+=mark([282,-159],25,blue,'#b7ddeb55')+label(271,-121,'Версия Анжинью');
+ svg+=label(275,-315,'↑ СЕВЕР')+line([[249,-305],[249,-301],[299,-301],[299,-305]],ink,1)+label(274,-290,'50 м');
+ $('valleyPlan').innerHTML=svg;
+ const a=chosen.levels[0],b=chosen.levels.at(-1),m=n=>n.toFixed(1).replace('.',',');
+ $('valleyNote').textContent=(a?'По грунту модели от садового прохода до развилки '+m(b[0])+' м, подъём '+m(b[1]-a[1])+' м. ':'На месте сада уже рынок, ручей убран под землю. ')+(year===1500?(cut?'Малиновый пунктир проходит через корпуса монастыря. В 3D такой преграды нет. ':''):'Сопоставление стены и клуатра доступно в 1500 году. ')+(alt?'Круг в верховье отмечает область поиска по поздней карте. Это альтернативная привязка раннего источника.':'');
+}
+for(const id of ['valleyYear','springAlt','marketPlan','valleyWall'])$(id).addEventListener('change',valleyPlan);
+valleyPlan();
+const eleventh=[[7,1500,"Нижняя дорога у северной стороны сада"],[6,1500,"Предполагаемый проход с берега"],[25,1500,"Та же калитка изнутри"],[11,1500,"Возможный проход из старого сада"],[8,1500,"Поворот от воды вверх по склону"],[9,1500,"Обратный вид вдоль восточной ограды"],[18,1500,"Кладка и навершие изнутри"],[14,1570,"Северный край после перестройки у Манги"],[26,1570,"Поворот к верхней дороге"],[20,1570,"Примыкание к корпусу Манги из сада"],[21,1570,"Тот же стык с дороги"],[22,1570,"Северное примыкание у фасада"],[1,1500,"Ранняя чаша у развилки. Форма условна"],[23,1500,"Гипотетический каменный водослив вблизи"],[2,1500,"С тыльной стороны по склону"],[24,1500,"С западного подхода"],[4,1660,"Перед перестройкой начала XVIII века"],[5,1777,"Поздний фасад с двумя масками и гербами"]];
+$('eleventhViews').innerHTML=eleventh.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round11-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function ribelaPlans(){
+ const {walls,sansao:s,ribela:r}=snapshots[1500];
+ const south=$('cruzSouth').checked,east=$('cruzEast').checked,stair=$('cruzStairLink').checked;
+ const pts=p=>p.map(q=>q.join(',')).join(' ');
+ const label=(x,y,t,k=3.45)=>'<text x="'+x+'" y="'+y+'" font-size="'+k+'">'+t+'</text>';
+ const line=(p,c,w,d='none')=>'<polyline points="'+pts(p)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+d+'"/>';
+ const poly=(p,c,b='#917f6d')=>'<polygon points="'+pts(p)+'" fill="'+c+'" stroke="'+b+'" stroke-width=".19"/>';
+ const point=([x,z],c)=>'<circle cx="'+x+'" cy="'+z+'" r="1.6" fill="#fffcf4" stroke="'+c+'" stroke-width=".55"/>';
+ const ink='#293e41', green='#256452', blue='#146993', ochre='#b46d2e';
+ let svg=s.houses.map(p=>poly(p,'#e6dccd')).join('')+s.roads.map(p=>poly(p,'#f1e7d2','#cfbd9d')).join('');
+ for(const p of [...s.church,...s.ranges,...s.buildings.slice(r.tower.length)])svg+=poly(p,'#c7ab91');
+ for(const p of s.precinct)svg+=poly(p,'#738e82');
+ const tower=r.tower.map((p,i)=>i===2&&!south?'':poly(p,i===0?ink:i===2?'#b77242':'#52736d',ink)).join('');
+ svg+=tower;
+ for(const [p,w,id] of r.garden){
+   if(!east && id==='horta-velha-santa-cruz')svg+=line(p.slice(0,4),green,w)+line(p.slice(6),green,w);
+   else if(east || id!=='horta-da-ribela-primeira')svg+=line(p,green,w);
+ }
+ svg+=point(r.gate,green);
+ for(const w of walls.filter(w=>/^(wall-|porta-nova|barbican-)/.test(w.id)))svg+=line(w.line,w.id.startsWith('barbican')?'#8a6d4a':ink,w.thick);
+ for(const p of r.links)svg+=line(p,ochre,1.2);
+ for(const [,x,z] of s.gates)svg+=point([x,z],ink);
+ if(stair)svg+=line(r.stair,blue,1.24);
+ svg+=label(-195,-310,'Монтарройу')+label(-232,-232,'Санта-Круш')+label(-176,-232,'Старый сад')+label(-225,-275,'Хозяйственные ворота',3)
+   +label(-244,-185,'Фигейриньяш')+label(-185,-152,'Крузиуш?')+label(-47,-185,'Порта-Нова?')+label(-103,-200,'Корпу-де-Деуш')+label(-113,-220,'Тропа');
+ svg+=line([[-182,-155],[-173,-169]],ink,.33);
+ const tie=$('cruzTie').checked;
+ if(tie){
+   for(const [a,b] of [[r.links[0][3],[-166,-167]],[r.links[1][1],[-42.3,-165.8]]]){
+     svg+=line([a,b],'#9c3938',.5,'1 .8')+point(b,'#9c3938');
+   }
+   const [opening,projection]=snapshots[1500].valley.controls;
+   svg+=point(opening,blue)+point(projection,blue)+label(-151,-171,'рис. 19',3.3);
+   svg+=label(-150,-160,'рис. 46',3.3)+label(-48,-156,'Жуан-Жасинту',3.3);
+ }
+ svg+=line([[-72,-297],[-72,-295],[-52,-295],[-52,-297]],ink,.5)+label(-62,-299,'20 м');
+ $('montarroio').innerHTML=svg;
+ const corner=r.tower[4],core=r.tower[0];
+ const dx=corner[1].map((v,i)=>v-corner[0][i]);
+ const ext=[corner[0],corner[1],core[0],core[0].map((v,i)=>v-dx[i])];
+ $('towerCourt').innerHTML=tower+line([...ext,ext[0]],ochre,.2,'.55 .42')
+   +label(-210,-291,'XVII в.',1.22)+label(-194,-297,'Ядро',1.22)+label(-195,-280,south?'Южный корпус':'Южная граница неизвестна',1.24)
+   +line([[-212,-306],[-207,-306]],ink,.12)+label(-209.5,-306.9,'5 м',1);
+ let chart='';
+ for(let y=35;y<=50;y+=5)chart+=line([[0,-y],[41,-y]],'#d2c8b7',.085)+label(-2,-y+.44,y,1.1);
+ for(let x=0;x<=40;x+=10)chart+=label(x,-33.5,x+' м',1);
+ chart+=line(r.levels.map(([x,y])=>[x,-y]),'#996643',.21);
+ if(stair)chart+=line(r.steps.flatMap(([a,b,y])=>[[a,-y],[b,-y]]),blue,.19);
+ chart+=label(8,-53,'Фигейриньяш',1.45)+label(34,-53,'Корпу-де-Деуш',1.45);
+ for(const [x,y] of [[0,34.4],[r.levels.at(-1)[0],47.9]])chart+=line([[x-1,-y],[x+1,-y]],ink,.26);
+ $('figSection').innerHTML=chart;
+ $('ribelaNote').textContent=(south?'Южный корпус охристый. ':'Анжинью допускает позднюю перестройку южных помещений. Их прежняя форма неизвестна. ')+(east?'Положение обеих восточных стен условно. ':'Открыта сторона сада, обращённая к рынку. ')+(stair?'Два поворота подобраны по склону. В модели между осями улиц '+(r.levels.at(-1)[1]-r.levels[0][1]).toFixed(2).replace('.',',')+' м перепада.':'Существование лестницы документально не установлено.')+(tie?' Красные круги показывают ориентиры для сверки. Слева примерное совмещение рис. 46 по центрам двух клуатров, справа перекрёсток у Жуан-Жасинту. В обоих случаях до оси проёма около 8 м. Синим слева показана повторная привязка по рис. 19 (около 6 м от прохода), справа проекция перекрёстка на стену (4,4 м от ворот).':'');
+}
+for(const id of ['cruzSouth','cruzEast','cruzStairLink','cruzTie'])$(id).addEventListener('change',ribelaPlans);
+ribelaPlans();
+const tenth=[[31,1500,"Большая башня над долиной. Расположение двух кровель условно"],[6,1500,"Северо-западный скос и открытая ниша"],[1,1500,"Западный вход и подход с юга"],[5,1500,"Подъём к смещённому южному порталу"],[29,1500,"Сопряжение марша со склоном"],[30,1500,"Малый вход с запада"],[2,1500,"Восточная стена без поздней закладки арки"],[55,1570,"Реконструкция первого яруса колоколов по более позднему виду"],[56,1660,"Вставка в западной части после условного рубежа 1640 года"],[53,1873,"Часы и барочная надстройка со стороны долины"],[34,1500,"Слева монастырь, справа ограда старого сада"],[35,1500,"Северный вход в хозяйственный двор. Форма арки условна"],[66,1500,"Те же ворота изнутри в сторону башни"],[37,1500,"Проход между садом и оградой клуатра"],[40,1500,"От верхнего края ограды в сторону Сансана"],[70,1500,"Продолжение к кладбищу у церкви"],[41,1500,"Узкая тропа над садом до мощения"],[18,1570,"Расширенная дорога на том же склоне"],[60,1500,"Пробная лестница с двумя поворотами между улицами"],[61,1500,"Нижний марш от Фигейриньяш"],[62,1500,"Поворот и промежуточный проход вдоль склона"],[64,1500,"Обратный взгляд с верхнего марша"],[44,1500,"Ступени у края насыпи Корпу-де-Деуш"],[71,1500,"От верхнего выхода в сторону западных ворот"],[72,1500,"Проход у предполагаемой Порта-душ-Крузиуш"],[25,1500,"Ось восточной башни относительно верхней улицы"],[48,1500,"Подход со стороны Жуан-Жасинту"],[49,1500,"Восточные ворота со стороны склона"]];
+$('tenthViews').innerHTML=tenth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round10-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function sansaoPlans(){
+ const {walls,sansao:s}=snapshots[1500];
+ const pts=ring=>ring.map(p=>p.join(',')).join(' ');
+ const label=(x,y,t,size=3.9)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>';
+ const poly=(ring,c,stroke='#746958')=>'<polygon points="'+pts(ring)+'" fill="'+c+'" stroke="'+stroke+'" stroke-width=".28"/>';
+ const line=(ring,c,w,dash='none')=>'<polyline points="'+pts(ring)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+ const dot=(x,z,r,fill,stroke)=>'<circle cx="'+x+'" cy="'+z+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".6"/>';
+ let svg=s.roads.map(r=>poly(r,'#efe5cf','#cdbfa8')).join('')+s.houses.map(r=>poly(r,'#d7cdbf')).join('');
+ for(const r of [...s.buildings,...s.church,...s.ranges])svg+=poly(r,'#ba9b82');
+ svg+=poly(s.apron,'#dfcfbc');
+ for(const [x,z,r] of s.basins)svg+=dot(x,z,r,'#a0d4df','#346389');
+ for(const [p,w] of snapshots[1500].ribela.garden)svg+=line(p,'#427361',w);
+ for(const r of s.precinct)svg+=poly(r,'#427361','#345845');
+ for(const r of s.doors)svg+=line(r,'#fffae5',1.45);
+ for(const w of walls.filter(w=>/^(barbican-|wall-|porta-nova|contenda)/.test(w.id))){
+   const color=w.id.startsWith('barbican')?'#ad6535':'#303e44';
+   svg+=line(w.line,color,w.thick);
+   for(const t of w.towers)svg+=t.outline?poly(t.outline,color):dot(...t.at,t.size*.45,color,color);
+ }
+ for(const [,x,z] of s.gates)svg+=dot(x,z,2.1,'#fffcf4','#263538');
+ $('sansaoDetail').innerHTML=svg+label(-291,-213,'Сансан',2.45)+label(-258,-205,'Церковь',2.35)+label(-267,-245,'Донаш',2.4)+label(-228,-236,'Двор',2.65)+label(-222,-209,'2,70 м',2.3)+label(-207,-211,'Малая?',2.3)+label(-252,-218,'В галерею',2.1)+line([[-303,-197],[-303,-195],[-293,-195],[-293,-197]],'#263538',.46)+label(-298,-192,'10 м',2.25);
+ const old=$('oldCruz').checked, cut=$('cutCruz').checked, alt=$('gatesCruz').checked;
+ if(old)svg+=line(snapshots[1500].valley.cross,'#a74165',1.5,'3 2');
+ if(cut)svg+=line([[-220,-157],[-220,-301]],'#2466a5',1.2,'1 1');
+ $('sansaoPlan').innerHTML=svg+label(-292,-208,'Сансан')+label(-228,-233,'Санта-Круш')+label(-193,-276,'Большая башня')+label(-241,-189,'Фигейриньяш')+label(-237,-168,'Часовня')+label(-157,-185,'Корпу-де-Деуш')+label(-176,-160,alt?'Порта-Нова?':'К Санта-Круш?')+label(-50,-181,alt?'Восточный проход':'Порта-Нова?')+label(-78,-154,'Жуан-Жасинту')+label(-306,-302,'↑ СЕВЕР')+line([[-311,-121],[-311,-118],[-291,-118],[-291,-121]],'#263538',.72)+label(-301,-112,'20 м');
+ $('sansaoNote').textContent=(old?'Малиновый пунктир передаёт направление по рис. 17 к западной грани раннего ядра по ил. 87. Пересечение корпусов показывает ограниченность этой привязки. В 3D такой преграды нет. ':'')+(cut?'Синий пунктир показывает разрез рельефа. ':'')+(alt?'У Аларкана название Порта-Нова относится к выходу напротив предполагаемой лестницы. Переключатель меняет подпись, геометрия остаётся прежней.':'По Анжинью западный проход мог служить крушиям, а восточные ворота вели к дороге на Эйра-де-Паташ.');
+ let plot='';
+ for(const y of [0,20,40,60])plot+=line([[0,-y],[144,-y]],'#cdc5ae',.29)+label(-7,1-y,y);
+ const profile=s.profile.map(([z,h])=>[-157-z,-h]);
+ plot+=poly([[0,0],...profile,[144,0]],'#e4ccae')+line(profile,'#855237',.8);
+ for(const i of [0,40,80,120,144])plot+=label(i,6,i+' м');
+ for(const [i,t] of [[5,'Корпу-де-Деуш'],[37,'Фигейриньяш'],[79,'Клуатр'],[120,'Долина']]){
+   const [x,y]=profile[i];
+   plot+=dot(x,y,1.1,'#fff','#23678b')+label(Math.max(x,11),y-4,-y+' м',3.9)+label(Math.max(x,11),y-10,t,3.8);
+ }
+ $('sansaoSection').innerHTML=plot;
+}
+for(const id of ['oldCruz','cutCruz','gatesCruz'])$(id).addEventListener('change',sansaoPlans);
+sansaoPlans();
+const ninth=[[0,1500,"Сансан со стороны Коруше. На ближнем плане фонтан Сан-Жуан"],[1,1500,"С северной стороны. Чаша без статуи Самсона"],[34,1500,"Подход к церкви с общей площадки"],[4,1570,"Тот же вход на площадь после перестройки церкви"],[18,1500,"Двор за церковью и контрфорсы ограды"],[8,1500,"Северо-восточный угол. Квадратная башня условна"],[20,1500,"Южный проём по следам арки. Рисунок кладки и створок условный"],[6,1500,"Малая дверь у башни. Возможное место Эшпада-Синта"],[19,1500,"Из западного прохода клуатра к церкви"],[14,1500,"Корпу-де-Деуш над Фигейриньяш. Опорная кладка условна"],[22,1500,"Подход с верхней улицы, нижняя алтарная часть справа"],[25,1500,"Площадка вдоль западного входа. Фасад предположителен"],[21,1500,"Реконструкция утраченного портала"],[23,1500,"Консоли под карнизом, вид со стороны улицы"],[37,1500,"Алтарная часть с востока"],[29,1500,"Между стеной и барбаканом. Западный проход у изгиба"],[27,1500,"Западная арка со стороны бывшего еврейского квартала"],[28,1500,"Обратный взгляд из города к долине"],[42,1500,"Жуан-Жасинту. Восточные ворота в одной башне"],[38,1500,"Из города. Бойницы и зубцы над аркой предположительны"],[44,1500,"Внешняя сторона на крутом склоне"],[45,1570,"Тот же участок с условным разрывом после известия 1542 года"]];
+$('ninthViews').innerHTML=ninth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round9-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function coruchePlans(){
+ const y=Number($('corYear').value)||1500, {coruche:{plots,streets,old},walls}=snapshots[y];
+ const pts=ring=>ring.map(([x,z])=>z+','+(-x)).join(' ');
+ const label=(x,y,t,size=1.55)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>';
+ const poly=(ring,fill,stroke,width=.15,dash='none')=>'<polygon points="'+pts(ring)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+ const line=(p,c,w)=>'<polyline points="'+p+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>';
+ let svg=streets.map(s=>poly(s.ring,s.id.startsWith('azinhaga')?'#8accce':'#ebdfc6','#b6a681')).join('');
+ for(const p of plots)svg+=poly(p.ring,p.changed?'#87b6a1':'#d6d3c7','#736d63');
+ for(const w of walls){
+   if(!/^(barbican-|wall-|contenda|porta-nova|almedina)/.test(w.id))continue;
+   const color=w.id==='barbican-judiaria'?'#bc8b62':w.id.startsWith('barbican-')?'#794535':'#4b5659';
+   svg+=line(pts(w.line),color,w.thick);
+   for(const t of w.towers)if(t.outline)svg+=poly(t.outline,color,'#fff7e6',.18);
+   for(const [x,z]of w.gates)svg+='<circle cx="'+z+'" cy="'+(-x)+'" r="1.7" fill="#fffcf4" stroke="'+color+'" stroke-width=".3"/>';
+ }
+ $('corOld').disabled=y!==1500;
+ if($('corOld').checked)for(const ring of old)svg+=poly(ring,'none','#a33933',.26,'.7 .44');
+ $('corRow').innerHTML=svg+label(-187,165,'К Санта-Круш?',3.3)+label(16,166,'← СЕВЕР',3.1)+label(-187,267,'Санта-Круш',3.25)+label(-193,293,'Сансан',3.15)+label(-126,289,'Коруше',3.3)+label(-35,314,'Сантьягу',3.2)+label(15,252,'Алмедина',3.2)+label(-72,260,'Корпу-де-Деуш',3.1)+(y===1500?label(-110,232,'Барбакан?',3.1):'')+line('-166,318 -166,320 -146,320 -146,318','#304d44',.58)+label(-156,316,'20 м',3.2);
+ $('corWall').innerHTML=svg+label(20.8,274,'Арка')+label(-28,286,'← К Коруше')+(y===1500?label(-9,264,'Выступ?')+label(12,276.8,'15')+label(16,276,'16')+label(-18,274,'25')+label(-23,274,'29')+label(-28,274,'30'):'');
+ $('corSteps').innerHTML=svg+label(20.95,274,'Арка')+label(20.95,297,'К рынку')+label(37,305,'К Сан-Бартоломеу')+label(8.7,286,'Калсада');
+ $('corNote').textContent=y===1500?'Полукруг выступа у владений 22–24 и размеры домов предположительны. Включите пунктир, чтобы увидеть место прохода напротив арки.':'В 1570 году проход напротив арки ещё открыт. Видимость барбакана между домами к этому времени установить не удалось.';
+}
+$('corYear').addEventListener('change',coruchePlans);
+$('corOld').addEventListener('change',coruchePlans);
+coruchePlans();
+const eighth=[[0,1500,"Два тыльных фасада над двором Портажен"],[66,1500,"Дом и устой у ворот Портажен"],[65,1500,"Две двери со стороны площади"],[64,1500,"Порог рядом с устоем"],[3,1500,"Пара входов у Гатуш"],[35,1500,"Входная плита и мощение вблизи"],[40,1500,"Южный спуск к Сан-Бартоломеу"],[55,1500,"От переулка Сан-Бартоломеу к Калсаде"],[37,1500,"От арки к проходу на рынок"],[39,1500,"Вниз по лестнице"],[38,1500,"Обратно от рынка к арке"],[46,1500,"Со ступеней к Алмедине"],[41,1570,"Тот же выход ещё открыт"],[42,1660,"После закрытия в 1611 году"],[36,1500,"Подъём в Алмедину"],[6,1500,"Угловая лавка на подъёме"],[53,1500,"От угла на север к Сантьягу"],[5,1500,"Обратно к воротам"],[10,1500,"Нижние фасады со стороны Прасы"],[52,1500,"Фасады от северной части рынка"],[13,1500,"Два ряда на разных отметках"],[54,1500,"Кровли домов между рынком и улицей"],[7,1500,"Рядовой дом перед выступом"],[8,1500,"За домами у владений 22–24"],[48,1500,"Выступ со стороны основной стены"],[49,1500,"Вид с севера вдоль ограды"],[50,1500,"Верх выступа и кровля соседнего дома"],[30,1500,"Из промежутка между стенами"],[11,1500,"Выход к церкви Сантьягу"],[12,1500,"Восточная сторона на спуске"],[14,1500,"У начала Корпу-де-Деуш"],[15,1500,"Изгиб Руа-де-Коруше"],[58,1500,"Лавки у поворота"],[16,1500,"На уровне порогов"],[19,1500,"Обратный вид вверх по Коруше"],[20,1500,"Положение домов на повороте"],[56,1500,"Барбакан под основной стеной"],[57,1500,"Расстояние между стенами на склоне"],[21,1500,"Вниз по улице к Сансану"],[60,1500,"Последние лавки у площади"],[61,1500,"Из Сансана обратно на улицу"],[25,1500,"Переход от переулка к площади"],[26,1500,"С площади к устью Коруше"],[62,1500,"Западный фасад Санта-Круш"],[44,1500,"Предполагаемое примыкание у Порта-Нова"],[27,1570,"Тот же поворот позднее"],[28,1570,"Фасад Санта-Круш в следующей сцене"]];
+$('eighthViews').innerHTML=eighth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round8-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+function calcadaPlans(){
+ const y=Number($('calYear').value)||1500, old=$('calOld').checked, {calcada:{plots,streets,yards},walls}=snapshots[y];
+ const {level,backs,now,before,floor,land}=snapshots[1500].calcada.section;
+ const tag=(x,y,t,size=1.5)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+t+'</text>';
+ const pts=ring=>ring.map(([x,z])=>z+','+(-x)).join(' ');
+ const polygon=(ring,fill,stroke,width=.15,dash='')=>'<polygon points="'+pts(ring)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'"/>';
+ const path=(p,c,w)=>'<polyline points="'+p+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+ let svg=streets.map(s=>polygon(s.ring,'#ece0c6','#a79879')).join('');
+ for(const p of plots){
+   const added=p.id>=1532000000&&p.id<=1532000012, cut=y===1500&&[1675513216,2072014029].includes(p.id);
+   svg+=polygon(p.ring,added?'#81b5a1':cut?'#e1a266':'#dbd8cb','#706b5f');
+ }
+ for(const ring of yards)svg+=path(pts(ring),'#99794f',.36);
+ for(const w of walls.filter(w=>/^barbican-/.test(w.id)))svg+=path(pts(w.line),'#794d3c',w.thick);
+ if(old && y===1500)for(const ring of backs)svg+=polygon(ring,'none','#a33933',.35,'.8 .5');
+ if(y===1500)svg+=path('25.55,311 25.55,269','#19665b',.26);
+ $('calOld').disabled=y!==1500;
+ $('calRow').innerHTML=svg+tag(28,258,'← СЕВЕР',2.45)+tag(29,280,'Алмедина',2.6)+tag(54,318,'Рынок',2.6)+tag(100,294.5,'Калсада',2.65)+tag(171,315,'Портажен',2.6)+
+   (y===1500?tag(115,262,'Западный барбакан',2.6)+tag(135,277,'Дворы',2.5):'')+
+   path('92,315 92,316 112,316 112,315','#304d44',.46)+tag(102,314,'20 м',2.2);
+ $('calCorner').innerHTML=svg+tag(21,273,'Арка')+tag(45,299,'Переулок')+tag(21,297,'Лестница')+tag(35,288,'Калсада')+tag(30,309,'К рынку')+(y===1500?tag(51.2,281,'47',1.25):'');
+ $('calNote').textContent=y===1500?'У Алмедины лестница ведёт к рынку напротив арки. № 47 отмечает пример лавки из описи. Её место приблизительно.':'Для сравнения показана отдельная сцена 1570 года. Исчезновение ограды из модели не датирует разборку кладки.';
+ const xx=x=>x+313, yy=y=>49-y, span=([a,b])=>decimal((b-a).toFixed(2));
+ let sec=tag(23,2.4,'1500  ·  от рынка к барбакану',1.48);
+ const px=xx(-303.35), bx=xx(-290.8);
+ sec+=path(level.map(([x,h])=>[xx(x),yy(h)]).join(' '),'#806449',.27);
+ sec+='<rect x="'+px+'" y="'+yy(floor+10.2)+'" width="'+(bx-px)+'" height="10.2" fill="#a2c6b5" stroke="#416655" stroke-width=".13"/>';
+ for(const offset of [2.6,5.1,7.6])sec+=path([[px,yy(floor+offset)],[bx,yy(floor+offset)]].join(' '),'#416655',.13);
+ sec+=tag(px+6.25,12.2,'4 / 3 этажа',1.3)+tag(px+6.25,27.8,'Δ ≈ '+decimal(((land[2]+land[3]-land[0]-land[1])/2).toFixed(2))+' м',1.22);
+ sec+=tag(5.2,24.5,'Рынок',1.15)+tag(26.9,19.5,'Калсада',1.22);
+ const [left,right]=now.map(xx);
+ sec+=path(left+',21 '+left+',20.4 '+right+',20.4 '+right+',21','#267164',.18);
+ sec+=tag(27,17.8,span(now)+' м',1.18)+tag(36.8,15.7,'Угловой дом',1.12);
+ sec+=path('31.8,21.6 31.8,16.3 40.4,16.3 40.4,20.2','#ac682f',.28)+path('41,20.4 41,12.3','#794d3c',1.45);
+ sec+=tag(38,11.3,'Барбакан',1.16)+tag(23,5,'Полоса мощения у сечения, м',1.17)+tag(23,7,span(before)+' до правки  →  '+span(now)+' после',1.24);
+ sec+=tag(4.3,27.5,decimal(level[14][1]),1.13)+tag(26.5,25,decimal(level[49][1]),1.13);
+ $('calSection').innerHTML=sec;
+}
+$('calYear').addEventListener('change',calcadaPlans);
+$('calOld').addEventListener('change',calcadaPlans);
+calcadaPlans();
+function compareCalcada(){
+ const old=$('calBefore').checked;
+ $('calCompare').innerHTML=[[1,'На север от Портажен'],[13,'Из-под арки к западным фасадам']].map(([id,title])=>{
+   const src='../../../sites/coimbra-timeline/dossiers/fort-views/round7-'+(old?'before-':'')+id+'.jpg';
+   return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+title+'"></a><figcaption><b>'+(old?'До':'После')+'</b> · '+title+'</figcaption></figure>';
+ }).join('');
+}
+$('calBefore').addEventListener('change',compareCalcada);
+compareCalcada();
+const seventh=[[0,1500,"От Портажен на север"],[5,1500,"Обратно к воротам Портажен"],[4,1500,"Дворы за южным рядом"],[46,1500,"Дворовые границы у Белкоуси"],[47,1500,"Тыльный фасад над склоном"],[50,1500,"К барбакану из того же двора"],[6,1500,"К повороту улицы"],[8,1500,"Торговый ряд перед лестницей"],[27,1500,"Предполагаемая лавка № 47"],[33,1500,"Навес сбоку и порог"],[34,1500,"Крепление со стороны улицы"],[31,1500,"Дом с тыла из маленького двора"],[28,1500,"Межи за восточным рядом"],[51,1500,"Соседние дворовые кровли"],[49,1500,"Внутренняя сторона стены вблизи"],[38,1500,"Уступ западного барбакана"],[7,1500,"Спуск к рынку"],[39,1500,"Обратно с лестницы к Калсаде"],[43,1500,"Поворот в Алмедину"],[40,1500,"Высокая сторона дома на двух улицах"],[15,1500,"Тот же дом с рынка"],[42,1500,"Вдоль нижних фасадов"],[41,1500,"Угол у арки"],[30,1500,"Два дворовых крыла у барбакана"],[32,1500,"Изнутри ограды"],[21,1570,"Тот же участок позже"],[22,1570,"Со стороны Портажен"],[23,1570,"Застройка со стороны рынка"]];
+$('seventhViews').innerHTML=seventh.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round7-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const sixth=[[31,1500,"Двор от моста до Калсады"],[42,1500,"Поворот ограды у каменного подъезда"],[38,1500,"Выход с моста во двор"],[41,1500,"Обратный вид к воротам моста"],[26,1500,"Примыкание к барбакану за домами"],[4,1500,"Ранние ворота с площади"],[5,1500,"Со стороны Калсады"],[34,1500,"Кладка обрамления проезда"],[35,1570,"Вариант по Хуфнагелю"],[23,1570,"Боковая башенка и переход"],[8,1570,"Обратная сторона арки"],[10,1660,"Жилой переход"],[36,1660,"Под сводом на выходе с площади"],[14,1777,"Обратная сторона перехода"],[18,1777,"Площадь у тюрьмы"],[19,1873,"После сноса арки"]];
+$('sixthViews').innerHTML=sixth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round6-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const fifth=[[3,1500,"Обе ветви Курасы"],[29,1570,"Примыкание к главной стене"],[9,1500,"Повороты восточной стены"],[7,1500,"Боковая калитка со стороны города"],[8,1570,"Со стороны Аррегасы"],[4,1570,"Со стороны берега"],[30,1570,"Створ ворот с гребня берега"],[5,1570,"Подход к воде"],[6,1570,"Между башнями изнутри"],[35,1570,"Выход к воде из-под свода"],[22,1570,"Башня на повороте западной стены"],[10,1570,"Западная стена и дорога на склоне"],[34,1500,"Привязка западных ворот"],[0,1500,"Дорога к воротам на западной стене"],[1,1500,"В сторону Портажен"],[2,1570,"Стык с подъёмом к Белкоуси"],[19,1777,"Под аркой Алегрии"],[20,1777,"Арка Алегрии со стороны дороги"],[11,1500,"Старые ворота над настилом"],[12,1570,"Мостовая башня от Санта-Клары"],[18,1570,"У арки на мосту"],[24,1570,"Поворот внутри башни"],[13,1570,"Боковой выход на площадь"],[33,1570,"Вход на мост с площади"],[14,1660,"Крыша и примыкание к набережной"],[32,1660,"В сторону площади"],[16,1777,"Выход из башни рядом с часовней"],[23,1777,"Балюстрада со стороны площади"],[31,1777,"Ниша над выходом с моста"],[37,1777,"Со стороны реки"],[26,1873,"Въезд после разборки башни"]];
+$('fifthViews').innerHTML=fifth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round5-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const fourth=[[2,1500,"Надвратная башня и соседняя римская арка"],[37,1500,"По оси проезда с подъёма"],[1,1500,"Обратный вид со стороны города"],[3,1570,"Разобранный проезд после обращения 1542 года"],[4,1660,"Возможное восстановление к виду Бальди"],[5,1500,"Над подъёмом к Белкоуси"],[6,1500,"Выступ у участка 15 со склона"],[7,1500,"Улица за стеной"],[8,1777,"Зубцы над Эштрелой"],[10,1777,"Уступ у разрыва"],[11,1934,"Проём лестницы Киншорру"],[13,1500,"Миранте до жилой перестройки"],[14,2026,"Башня со стороны улицы"],[16,2026,"Вид со склона"],[42,1500,"Стена ниже Алкасовы"],[28,1500,"Примыкание спуска к реке"],[29,1777,"Террасы у Триндаде"],[17,1500,"Узкий проход со стороны склона"],[18,1500,"Со стороны Курасы"],[19,1777,"Над проходом оставлено одно окно"],[20,1777,"Подход из города"],[21,1500,"От Трайсан к замку"],[22,1500,"За поворотом со склона"],[23,1500,"Смыкание у замкового двора"],[24,1660,"После постройки коллегии"],[26,1934,"Перед галереей коллегии"],[35,1934,"Уцелевшие зубцы к западу от коллегии"]];
+$('fourthViews').innerHTML=fourth.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round4-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const latest=[[0,1500,"От Анту слева до Контенды, вид со склона"],[1,1500,"Анту с запада. Два ряда щелей"],[26,1500,"Окно со стороны улицы, до поздней переделки"],[4,1500,"Основание Контенды со стороны сада"],[5,1570,"Стена между жилыми зданиями"],[36,1570,"Проход под соединительным корпусом Суб-Рипаш"],[6,2026,"Современный участок с западного склона"],[24,2026,"Анту. Парные окна со стороны улицы"],[9,2026,"Анту. Лестница у южной стены"],[8,2026,"Анту. Два уровня проёмов над склоном"],[25,2026,"Контенда. Поздний этаж и выступ на консолях"],[37,2026,"Вдоль уцелевшего участка у арки Суб-Рипаш"],[14,1500,"Контенда, выступ у домов Соузы и Алмедина"],[30,1500,"За домами у стены, вид на предполагаемую башню"],[29,1500,"Тот же участок с внутренней стороны"],[17,1500,"Спуск к Алмедине со стороны ворот"],[18,1500,"Две линии вдоль Кальсады"],[31,1500,"Поворот перед площадкой у Белкоуси"],[21,1500,"С улицы у подхода от моста"],[33,1500,"За торцом низкой стены остаётся проход"]];
+$('latest').innerHTML=latest.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round3-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const second=[[0,1500,"Северо-восток со склона. Два выступа у поворота"],[1,1500,"Западная башня с земли"],[2,1500,"Восточная башня и примыкание стены"],[3,2026,"Сохранившийся участок за лабораторией. Вид с северо-востока"],[22,2026,"Северный угол западного выступа с земли"],[5,2026,"Склон под восточным выступом"],[9,1500,"Городская стена и низкая линия барбакана за домами"],[7,1500,"Малая арка с Кальсады"],[8,1500,"Проход изнутри в сторону Кальсады"],[17,1500,"Северный фланг у домов"],[10,1500,"Вдоль барбакана между стенами"],[20,1500,"Тыльная сторона домов с юга"],[11,1500,"Западные ворота замка. Два контура по обмеру"],[21,1500,"Подход к воротам с земли"],[13,1500,"Боковые грани привратных башен"],[12,1500,"Сужение у косяков"],[14,1500,"Вид из двора сквозь арку"],[15,1500,"Южная стена двора и склон под бойницами"]];
+$('second').innerHTML=second.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/round2-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const corrected=[[1,1500,"Южная стена двора снаружи, у донжона"],
+ [0,1500,"На боевом ходу. Низкий парапет слева, высокий справа"],
+ [3,1500,"Площадка донжона. У башни свой размер зубцов"],
+ [19,1500,"Внутри двора, с земли над кровлей"],
+ [22,1500,"Под стеной. Ряд зубцов между постройками"],
+ [4,1500,"Белкоуси. Остриё и перевязка углов"],
+ [15,1500,"Белкоуси со стороны склона, с земли"],
+ [6,1660,"Белкоуси после снижения. Позади видна квадратная башня"],
+ [7,1000,"Две полукруглые башни на южной стене Алкасовы"],
+ [8,1185,"Первый дворец. Западная башня слева"],
+ [9,1500,"Дворец до новой перестройки. Тот же ракурс"],
+ [24,1000,"Южные башни и боевой ход сверху"],
+ [13,1000,"У подножия западной башни"],
+ [11,1185,"Западная башня после перестройки, крупно"],
+ [14,1500,"Восточная башня и угол стены с земли"]];
+$('corrected').innerHTML=corrected.map(([id,y,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views/fix-'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+y+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+const shots=[
+ ['1500-north','Северная стена. Повторяемая квадратная башня'],
+ ['1500-almedina','Подход к Алмедине без соседних домов'],
+ ['1500-bel','Белкоуси. Остриё пятиугольной башни и квадратная позади'],
+ ['1500-city','Запад. Пространство перед стеной'],
+ ['1777-estrela','Эштрела. Ритм зубцов на спуске'],
+ ['1500-alc','Алкасова. Периметр без дворцовых зданий'],
+ ['1500-alcgate','Вход Алкасовы. Условные полосы арки'],
+ ['1185-south','Замок до строительства пятиугольной башни'],
+ ['1500-south','Замок с юга. Гипотетический двор на первом плане'],
+ ['1660-south','Тот же ракурс после исчезновения третьей башни в модели'],
+ ['1500-gate','Западные ворота с уровня подхода'],
+ ['1500-keep','Донжон. Высокий вход и крупные зубцы'],
+ ['1500-east','Подход с востока и внешняя стена'],
+ ['1500-yard','Внутри двора. Обзор ограничен застройкой']
+];
+$('pictures').innerHTML=shots.map(([id,text])=>{
+ const src='../../../sites/coimbra-timeline/dossiers/fort-views'+id+'.jpg';
+ return '<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+text+'"></a><figcaption><b>'+id.slice(0,4)+'</b> · '+text+'</figcaption></figure>';
+}).join('');
+draw();
+</script>
+</html>

@@ -1,0 +1,49 @@
+x	y	w	h	label	scope	object	topic	place
+1079	154	630	236	Festas da Rainha Santa Isabel em Coimbra · 3–12 de Julho de 1896 · Appenso ao Conimbricense n.º 5088	coimbra	feasts	праздники и обряды	
+1079	465	303	29	3–9 de Julho · novena · Real Mosteiro de Santa Clara	coimbra	santa-clara-a-nova	праздники и обряды	
+1075	614	305	39	9 de Julho · procissão para a igreja de Santa Cruz	coimbra	mosteiro-de-santa-cruz	праздники и обряды	
+1074	682	308	46	Largo do Principe D. Carlos · Sargento Mór · Adro de Cima · Praça do Commercio · Sapateiros · Corvo · Praça 8 de Maio · Santa Cruz	coimbra	praca-do-comercio | praca-8-de-maio | mosteiro-de-santa-cruz	праздники и обряды | улицы и площади	Largo do Príncipe D. Carlos | Rua do Sargento Mor | Adro de Cima | Rua dos Sapateiros | улица Корву
+1074	727	310	40	Ferreira Borges (calçada) · Visconde da Luz · iluminação	coimbra	rua-ferreira-borges	праздники и обряды | улицы и площади | освещение	улица Висконде да Луш
+1078	910	298	58	10 de Julho · Serenata · Porto da Lages · Mondego · Caes	coimbra	river	праздники и обряды | река и берега	Porto da Lages
+1074	997	300	30	Pavilhões · S. Francisco da Ponte · Arco de Almedina · Romal · Largo do Poço · Fora de Portas	coimbra	porta-e-torre-de-almedina	праздники и обряды | улицы и площади	S. Francisco da Ponte | Romal | Largo do Poço | Fora de Portas
+1405	550	316	79	Kermesse · estrada da Beira	coimbra		праздники и обряды	Estrada da Beira
+1429	643	265	30	Principaes monumentos e curiosidades de Coimbra e arredores	coimbra		история города	
+1421	692	300	11	Arco de Almedina	coimbra	porta-e-torre-de-almedina	история города	
+1421	701	300	11	Bibliotheca e capella da Universidade, sala dos capellos	coimbra	university | capela-de-sao-miguel	образование и наука	
+1421	710	300	11	Santa Cruz e Claustro do Silencio	coimbra	mosteiro-de-santa-cruz	история города	
+1421	719	300	11	Sé Velha em importantes obras de restauração	coimbra	se-velha	архитектура и строительство	
+1421	729	300	11	Collegios dos Orphãos e das Ursulinas	coimbra	colegio-dos-orfaos	образование и наука	
+1421	738	300	11	Convento de Santa Thereza	coimbra		история города	Convento de Santa Thereza
+1421	747	300	11	Igreja de S. Marcos · S. Silvestre	coimbra		церкви и соборы	Igreja de S. Marcos · S. Silvestre
+1421	756	300	11	Igreja do Salvador	coimbra		церкви и соборы	Igreja do Salvador
+1421	765	300	11	S. João de Almedina	coimbra	sao-joao-de-almedina	церкви и соборы	
+1421	774	300	11	S. Thiago	coimbra	igreja-de-sao-tiago	церкви и соборы	
+1421	784	300	11	Santo Antonio dos Olivaes	coimbra		церкви и соборы	Santo Antonio dos Olivaes
+1421	793	300	11	Santa Justa	coimbra	santa-justa	церкви и соборы	
+1421	802	300	11	Sé Nova	coimbra	se-nova	церкви и соборы	
+1421	811	300	11	Escola Brotero	coimbra	escola-brotero	образование и наука	
+1421	820	300	11	Escola Prática de Agricultura · S. Martinho do Bispo	coimbra	escola-agricola	образование и наука	
+1421	829	300	11	Estatua Brotero, Jardim Botanico	coimbra	jardim-botanico	история города	
+1421	838	300	11	Fonte dos Amores · Quinta das Lagrimas	coimbra	fonte-dos-amores | quinta-das-lagrimas	история города	
+1421	848	300	11	Hospitaes da Universidade	coimbra	university-hospital	история города	
+1421	857	300	11	Lapa dos Esteios	coimbra		история города	Lapa dos Esteios
+1421	866	300	11	Ponte da Portella	coimbra		мосты	Ponte da Portella
+1421	875	300	11	Matta do Choupal	coimbra	choupal	история города	
+1421	884	300	11	Margens do Mondego	coimbra	river	река и берега	
+1421	893	300	11	Monumento a Camões	coimbra	monumento-a-camoes	история города	
+1421	902	300	11	Mosteiro de Cellas	coimbra	mosteiro-de-celas	монастыри	
+1421	912	300	11	Mosteiro de Lorvão	centro	mosteiro-de-lorvao	монастыри	
+1421	921	300	11	Mosteiro de Sant’Anna	coimbra		монастыри	Mosteiro de Sant’Anna
+1421	930	300	11	Santa Clara (antigo)	coimbra	santa-clara-a-velha	монастыри	
+1421	939	300	11	Santa Clara (moderno)	coimbra	santa-clara-a-nova	монастыри	
+1421	948	300	11	Museu do Jardim Botanico	coimbra	jardim-botanico	образование и наука	
+1421	957	300	11	Museu de Historia Natural	coimbra		образование и наука	Museu de Historia Natural
+1421	966	300	11	Museu da Sé Nova	coimbra	se-nova	образование и наука	
+1421	976	300	11	Observatorio Meteorologico e magnetico	coimbra	observatorio-meteorologico	образование и наука	
+1421	985	300	11	Quinta de Santa Cruz	coimbra	quinta-de-santa-cruz	история города	
+1421	994	300	11	Penedo da Saudade	coimbra	penedo-da-saudade	история города	
+1421	1003	300	11	Penedo da Meditação	coimbra	penedo-da-meditacao	история города	
+1421	1012	300	11	Penitenciaria	coimbra	penitenciaria	история города	
+1421	1021	300	11	Sanctuario de Santa Cruz	coimbra	mosteiro-de-santa-cruz	история города	
+1421	1031	300	11	Seminario Episcopal	coimbra	seminario-maior	история города	
+1421	1040	300	11	Torre da Universidade	coimbra	torre-da-universidade	образование и наука	

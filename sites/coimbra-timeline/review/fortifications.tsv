@@ -1,0 +1,190 @@
+год	участок	длина_оси_м	толщина_м	число_башен	без_id	типовые_5м_подъём_1.6м	ворота	отступ_от_рис5_средний_м	отступ_от_рис5_максимум_м	максимум_в_x_z	trust_участка
+650	circuit-late	1687.31	2.25	6	6	0	4				guess
+1000	wall-north	193.45	2.2	2	2	2	0	0.33	0.54	25.71 -161.97	restored
+1000	wall-north-east	329.86	2.2	2	0	0	0	19.91	40.32	177.66 -149.67	restored
+1000	wall-east	103.47	2.2	1	1	1	0	1.12	2.38	250.31 86.22	restored
+1000	castle-sun-gate	14.14	2.2	0	0	0	1				guess
+1000	castle-old-wall-gate	12.01	2.2	0	0	0	0				restored
+1000	castle-old-wall	40.29	2.2	0	0	0	0				restored
+1000	wall-south-east	164.5	2.2	0	0	0	0	0.92	3.5	247.27 144.54	restored
+1000	wall-south	229.66	2.2	1	0	0	0	0.61	3.27	-101.99 293.72	restored
+1000	wall-south-west	154.06	2.2	1	0	0	0	0.95	3.21	-103.85 293	restored
+1000	wall-west	178.5	2.2	4	2	0	0	10.35	13.26	-251.38 84.37	restored
+1000	wall-ripas	124.56	2.2	2	0	0	0	3.09	7.4	-250.91 21.62	restored
+1000	wall-north-west	95.45	2.2	1	1	1	0	0.17	0.4	-220.51 -89.19	restored
+1000	wall-porta-nova	16.02	2.2	0	0	0	0	0.13	0.26	-165.13 -175.11	restored
+1000	porta-da-traicao	16.01	2.2	0	0	0	1	0.28	0.29	128.68 253.52	restored
+1000	almedina	15.93	2.2	1	0	0	1	2.56	7.4	-250.89 22.21	known
+1000	porta-de-belcouce	50.72	2.2	1	0	0	1	5.87	11.49	-266.66 218.43	restored
+1185	wall-north	193.45	2.2	1	1	1	1	0.33	0.54	25.71 -161.97	restored
+1185	wall-north-east	329.86	2.2	2	0	0	0	19.91	40.32	177.66 -149.67	restored
+1185	wall-east	103.47	2.2	1	1	1	0	1.12	2.38	250.31 86.22	restored
+1185	castle-old-wall-gate	12.01	2.2	0	0	0	0				restored
+1185	castle-yard-north	23.62	3.2	0	0	0	0				restored
+1185	castle-yard-east	20.25	2.2	0	0	0	0				guess
+1185	castle-yard-south-early	22.95	1.7	0	0	0	0				guess
+1185	castle-yard-west-early	17.42	2.2	0	0	0	1				guess
+1185	castle-town-gate	14.14	2.2	0	0	0	1				restored
+1185	wall-south-east	164.5	2.2	0	0	0	0	0.92	3.5	247.27 144.54	restored
+1185	wall-south	229.66	2.2	1	0	0	0	0.61	3.27	-101.99 293.72	restored
+1185	wall-south-west	154.06	2.2	1	0	0	0	0.95	3.21	-103.85 293	restored
+1185	wall-west	178.5	2.2	4	2	0	0	10.35	13.26	-251.38 84.37	restored
+1185	wall-ripas	124.56	2.2	2	0	0	0	3.09	7.4	-250.91 21.62	restored
+1185	wall-north-west	95.45	2.2	1	1	1	0	0.17	0.4	-220.51 -89.19	restored
+1185	porta-nova	16.02	2.2	0	0	0	1	0.13	0.26	-165.13 -175.11	restored
+1185	porta-da-traicao	16.01	2.2	0	0	0	1	0.28	0.29	128.68 253.52	restored
+1185	almedina	15.93	2.2	0	0	0	1	2.56	7.4	-250.89 22.21	known
+1185	porta-de-belcouce	50.72	2.2	1	0	0	1	5.87	11.49	-266.66 218.43	restored
+1500	wall-north	193.45	2.2	1	1	1	1	0.33	0.54	25.71 -161.97	restored
+1500	wall-north-east	329.86	2.2	2	0	0	0	19.91	40.32	177.66 -149.67	restored
+1500	wall-east	103.47	2.2	1	1	1	0	1.12	2.38	250.31 86.22	restored
+1500	castle-yard-north	23.62	3.2	0	0	0	0				restored
+1500	castle-yard-south	27.15	1.7	0	0	0	0				known
+1500	castle-yard-west	19.66	2.2	1	1	0	1				known
+1500	castle-stub-east	5.6	0.7	0	0	0	0				restored
+1500	castle-stub-west	6	0.7	0	0	0	0				restored
+1500	castle-court-south	33.7	2.2	0	0	0	0				known
+1500	castle-court-west	48.28	2.4	2	0	0	1				known
+1500	castle-court-east	20.02	1.4	0	0	0	0				restored
+1500	castle-town-gate	14.14	2.2	0	0	0	1				restored
+1500	castle-forewall	26.07	0.6	0	0	0	0				restored
+1500	castle-forewall-north	10.03	0.6	0	0	0	0				restored
+1500	castle-outer	64.46	1.7	0	0	0	0				restored
+1500	castle-outer-south	85.24	1.7	0	0	0	0				guess
+1500	wall-south-east	164.5	2.2	0	0	0	0	0.92	3.5	247.27 144.54	restored
+1500	wall-south	229.66	2.2	1	0	0	0	0.61	3.27	-101.99 293.72	restored
+1500	wall-south-west	154.06	2.2	1	0	0	0	0.95	3.21	-103.85 293	restored
+1500	wall-west	178.5	2.2	4	2	0	0	10.35	13.26	-251.38 84.37	restored
+1500	barbican-almedina-north	9.68	1.5	0	0	0	0				restored
+1500	barbican-coruche	44.58	2.5	1	0	0	0				guess
+1500	barbican-judiaria	171.31	1.75	0	0	0	0				guess
+1500	barbican-almedina-south	9.64	1.5	0	0	0	0				restored
+1500	barbican-calcada	89.31	2.5	0	0	0	0				guess
+1500	barbican-belcouce	98.4	2.5	0	0	0	0				guess
+1500	portagem-west	15.16	1.45	0	0	0	0				guess
+1500	portagem-east	5.7	1.32	0	0	0	0				guess
+1500	wall-ripas	124.56	2.2	3	0	0	0	3.09	7.4	-250.91 21.62	restored
+1500	wall-north-west	95.45	2.2	1	1	1	0	0.17	0.4	-220.51 -89.19	restored
+1500	porta-nova	16.02	2.2	0	0	0	1	0.13	0.26	-165.13 -175.11	restored
+1500	porta-da-traicao	16.01	2.2	0	0	0	1	0.28	0.29	128.68 253.52	restored
+1500	almedina	15.93	2.2	0	0	0	1	2.56	7.4	-250.89 22.21	known
+1500	porta-de-belcouce	50.72	2.2	2	0	0	1	5.87	11.49	-266.66 218.43	restored
+1500	couraca-river	147.73	2	3	0	0	1				guess
+1500	couraca-river-gate	17.89	2.2	2	0	0	1				guess
+1500	couraca-river-west	129.59	2	1	0	0	1				guess
+1570	wall-north	193.45	2.2	1	1	1	1				restored
+1570	wall-chimico	62.85	1.2	2	0	0	0				restored
+1570	castle-yard-north	23.62	3.2	0	0	0	0				restored
+1570	castle-yard-south	27.15	1.7	0	0	0	0				known
+1570	castle-yard-west	19.66	2.2	1	1	0	1				known
+1570	castle-stub-east	5.6	0.7	0	0	0	0				restored
+1570	castle-stub-west	6	0.7	0	0	0	0				restored
+1570	castle-court-south	33.7	2.2	0	0	0	0				known
+1570	castle-court-west	48.28	2.4	2	0	0	1				known
+1570	castle-court-east	20.02	1.4	0	0	0	0				restored
+1570	castle-town-gate-late	9.59	2.2	0	0	0	1				known
+1570	castle-forewall	26.07	0.6	0	0	0	0				restored
+1570	castle-forewall-north	10.03	0.6	0	0	0	0				restored
+1570	castle-outer	64.46	1.7	0	0	0	0				restored
+1570	castle-outer-south	85.24	1.7	0	0	0	0				guess
+1570	castle-jeronimos-wall	109.9	0.7	0	0	0	0				restored
+1570	castle-road-wall	69.46	0.7	0	0	0	0				restored
+1570	wall-south-east	164.5	2.2	0	0	0	0				restored
+1570	wall-south	229.66	2.2	1	0	0	0				restored
+1570	wall-south-west	154.06	2.2	1	0	0	0				restored
+1570	wall-west	178.5	2.2	4	2	0	0				restored
+1570	wall-ripas-sousa	66.51	2.2	1	0	0	0				guess
+1570	wall-anto	33.21	2.2	0	0	0	0				restored
+1570	wall-north-west	95.45	2.2	1	1	1	0				restored
+1570	porta-nova	16.02	2.2	0	0	0	1				restored
+1570	porta-da-traicao	16.01	2.2	0	0	0	1				restored
+1570	almedina	15.93	2.2	0	0	0	1				known
+1570	porta-de-belcouce	50.72	2.2	2	0	0	1				restored
+1570	wall-ramp-low	100.68	1	0	0	0	0				known
+1570	wall-ramp-high	32.11	1	0	0	0	0				known
+1570	couraca-river	147.73	2	3	0	0	1				guess
+1570	couraca-river-gate	17.89	2.2	2	0	0	1				guess
+1570	couraca-river-west	129.59	2	1	0	0	1				guess
+1660	wall-apostolos	82.97	2.2	0	0	0	0				known
+1660	wall-chimico	62.85	1.2	2	0	0	0				restored
+1660	castle-yard-north	23.62	3.2	0	0	0	0				restored
+1660	castle-yard-south	27.15	1.7	0	0	0	0				known
+1660	castle-yard-west	19.66	2.2	1	1	0	1				known
+1660	castle-stub-east	5.6	0.7	0	0	0	0				restored
+1660	castle-stub-west	6	0.7	0	0	0	0				restored
+1660	castle-court-south	33.7	2.2	0	0	0	0				known
+1660	castle-court-west	48.28	2.4	2	0	0	1				known
+1660	castle-court-east	20.02	1.4	0	0	0	0				restored
+1660	castle-town-gate-late	9.59	2.2	0	0	0	1				known
+1660	castle-town-gate-inner	8.6	1	0	0	0	1				restored
+1660	castle-forewall	26.07	0.6	0	0	0	0				restored
+1660	castle-forewall-north	10.03	0.6	0	0	0	0				restored
+1660	castle-outer	64.46	1.7	0	0	0	0				restored
+1660	castle-outer-south	85.24	1.7	0	0	0	0				guess
+1660	castle-garden-wall	28.51	0.6	0	0	0	0				known
+1660	castle-college-wall	26.44	0.6	0	0	0	0				known
+1660	castle-jeronimos-wall	109.9	0.7	0	0	0	0				restored
+1660	castle-road-wall	69.46	0.7	0	0	0	0				restored
+1660	wall-militares-early	164.5	2.2	0	0	0	0				restored
+1660	wall-trindade-early	229.66	2.2	1	0	0	0				restored
+1660	wall-south-west	154.06	2.2	1	0	0	0				restored
+1660	wall-anto	33.21	2.2	0	0	0	0				restored
+1660	porta-da-traicao-late	16.01	2.2	0	0	0	1				restored
+1660	almedina	15.93	2.2	0	0	0	1				known
+1660	porta-de-belcouce	50.72	2.2	2	0	0	1				restored
+1660	wall-ramp-low	100.68	1	0	0	0	0				known
+1660	wall-ramp-high	32.11	1	0	0	0	0				known
+1660	arco-da-traicao	81.21	1.2	0	0	0	0				known
+1777	wall-apostolos	82.97	2.2	0	0	0	0				known
+1777	wall-chimico	62.85	1.2	2	0	0	0				restored
+1777	castle-court-south	33.7	2.2	0	0	0	0				known
+1777	castle-arch-low	9.22	4.1	0	0	0	1				restored
+1777	castle-garden-wall	28.51	0.6	0	0	0	0				known
+1777	castle-jeronimos-wall	109.9	0.7	0	0	0	0				restored
+1777	castle-ladeira-wall	96.98	1.2	0	0	0	0				known
+1777	castle-arch-great	12.65	4	0	0	0	1				known
+1777	wall-militares	164.5	2.2	0	0	0	0				restored
+1777	wall-trindade	216.67	2.2	0	0	0	0				restored
+1777	wall-south-west-low	84.4	2.2	1	0	0	0				known
+1777	wall-south-west-broken	20.11	2.2	0	0	0	0				known
+1777	wall-south-west-broken-high	32.92	2.2	1	0	0	0				known
+1777	wall-anto	33.21	2.2	0	0	0	0				restored
+1777	porta-da-traicao-late	16.01	2.2	0	0	0	1				restored
+1777	almedina	15.93	2.2	0	0	0	1				known
+1777	wall-ramp-low	100.68	1	0	0	0	0				known
+1777	wall-ramp-high	32.11	1	0	0	0	0				known
+1777	arco-da-traicao	81.21	1.2	0	0	0	0				known
+1873	wall-apostolos	82.97	2.2	0	0	0	1				known
+1873	wall-chimico	62.85	1.2	2	0	0	0				restored
+1873	castle-court-south	33.7	2.2	0	0	0	0				known
+1873	castle-garden-wall	28.51	0.6	0	0	0	0				known
+1873	castle-ladeira-wall	96.98	1.2	0	0	0	0				known
+1873	castle-arch-great	12.65	4	0	0	0	1				known
+1873	wall-militares	164.5	2.2	0	0	0	0				restored
+1873	wall-couraca	229.66	2.2	1	0	0	0				known
+1873	wall-estrela	140.72	2.2	0	0	0	0				known
+1873	wall-anto	33.21	2.2	0	0	0	0				restored
+1873	almedina	15.93	2.2	0	0	0	1				known
+1873	wall-ramp-low	100.68	1	0	0	0	0				known
+1873	wall-ramp-high	32.11	1	0	0	0	0				known
+1873	arco-da-traicao	81.21	1.2	0	0	0	0				known
+1934	wall-apostolos	82.97	2.2	0	0	0	1				known
+1934	wall-chimico	62.85	1.2	2	0	0	0				restored
+1934	castle-court-south	33.7	2.2	0	0	0	0				known
+1934	castle-garden-wall	28.51	0.6	0	0	0	0				known
+1934	castle-ladeira-wall	96.98	1.2	0	0	0	0				known
+1934	castle-arch-great	12.65	4	0	0	0	1				known
+1934	wall-militares	164.5	2.2	0	0	0	0				restored
+1934	wall-couraca	229.66	2.2	1	0	0	0				known
+1934	wall-estrela	140.72	2.2	0	0	0	1				known
+1934	wall-anto	33.21	2.2	0	0	0	0				restored
+1934	almedina	15.93	2.2	0	0	0	1				known
+1934	wall-ramp-high	32.11	1	0	0	0	0				known
+1934	arco-da-traicao	81.21	1.2	0	0	0	0				known
+2026	wall-apostolos	82.97	2.2	0	0	0	1				known
+2026	wall-chimico	62.85	1.2	2	0	0	0				restored
+2026	wall-couraca	229.66	2.2	1	0	0	0				known
+2026	wall-estrela	140.72	2.2	0	0	0	1				known
+2026	wall-anto	33.21	2.2	0	0	0	0				restored
+2026	almedina	15.93	2.2	0	0	0	1				known
+2026	wall-ramp-high	32.11	1	0	0	0	0				known

@@ -1,0 +1,40 @@
+scan	side	x	y	w	h	label	scope	object	topic	place
+1888-p0208	0	293	145	1060	107	Appenso ao Nº 4:308 do Conimbricense	coimbra		газетные приложения	
+1888-p0208	0	550	250	510	78	Esboço chorographico	coimbra		карты и планы | железные дороги	
+1888-p0208	0	580	555	163	58	Tovim	coimbra			Tovim
+1888-p0208	0	800	598	208	60	Chão do Bispo	coimbra			Chão do Bispo
+1888-p0208	0	972	685	181	86	Portella	coimbra			Portela
+1888-p0208	0	555	706	304	96	S.to Antonio dos Olivaes	coimbra			Santo António dos Olivais
+1888-p0208	0	1030	855	232	69	Villa Franca	coimbra			Vila Franca
+1888-p0208	0	672	882	132	51	Cellas	coimbra			Celas
+1888-p0208	0	957	921	184	63	Boa Vista	coimbra			Boa Vista
+1888-p0208	0	411	940	140	60	Coselhas	coimbra			Coselhas
+1888-p0208	0	647	985	194	71	Coimbra	coimbra			Coimbra
+1888-p0208	0	821	997	182	56	Arregaça	coimbra			Arregaça
+1888-p0208	0	800	1100	180	69	S.ta Clara	coimbra			Санта-Клара
+1888-p0208	0	455	1120	188	61	Arco Pintado	coimbra			Arco Pintado
+1888-p0208	0	744	1067	177	62	Estação A	coimbra	estacao-nova	железные дороги	Estação A
+1888-p0208	0	364	1204	157	63	Estação B	coimbra	estacao-velha	железные дороги	Estação B
+1888-p0208	0	248	1249	420	121	Linha do Norte	centro		железные дороги	Linha do Norte
+1888-p0208	0	523	1325	104	181	R. Mondego	coimbra | centro	river	река и берега	Rio Mondego
+1888-p0208	0	874	1180	774	108	Directriz que mais tarde terá de se fazer, afastando todo o movimento da cidade	coimbra		железные дороги	
+1888-p0211	1	1150	400	430	54	Appenso ao nº 4:309 do Conimbricense	coimbra		газетные приложения	
+1888-p0211	1	1234	446	240	41	Caminho de ferro de Arganil	coimbra | centro		железные дороги | карты и планы	Arganil
+1888-p0211	1	1268	528	45	26	Tovim	coimbra			Tovim
+1888-p0211	1	1368	543	80	26	Chão do Bispo	coimbra			Chão do Bispo
+1888-p0211	1	1465	595	67	26	Portella	coimbra			Portela
+1888-p0211	1	1270	615	78	26	S.to Antonio	coimbra			Santo António dos Olivais
+1888-p0211	1	1304	646	55	26	Cellas	coimbra			Celas
+1888-p0211	1	1459	650	80	26	Villa Franca	coimbra			Vila Franca
+1888-p0211	1	1430	676	62	26	Boa Vista	coimbra			Boa Vista
+1888-p0211	1	1225	722	61	26	Coselhas	coimbra			Coselhas
+1888-p0211	1	1323	711	70	26	Coimbra	coimbra			Coimbra
+1888-p0211	1	1386	701	71	26	Arregaça	coimbra			Arregaça
+1888-p0211	1	1362	773	61	26	S.ta Clara	coimbra			Санта-Клара
+1888-p0211	1	1243	777	67	26	Arco Pintado	coimbra			Arco Pintado
+1888-p0211	1	1314	743	48	28	Est. A	coimbra	estacao-nova	железные дороги	Estação A
+1888-p0211	1	1217	809	77	30	Estação B	coimbra	estacao-velha	железные дороги	Estação B
+1888-p0211	1	1159	843	106	58	Linha do Norte	centro		железные дороги	Linha do Norte
+1888-p0211	1	1375	728	68	34	R. Mondego	coimbra | centro	river	река и берега	Rio Mondego
+1888-p0211	1	1444	737	332	66	Directriz ao Arco Pintado que posteriormente terá de se fazer, afastando o movimento da cidade	coimbra		железные дороги	Arco Pintado
+1888-p0211	1	1446	805	332	33	Directriz pedida, actualmente em estudos	coimbra		железные дороги	

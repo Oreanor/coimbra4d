@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коимбра · Участки трёх эпох</title>
+<link rel="stylesheet" href="../../../sites/catalog/early-coimbra/study.css">
+<link rel="stylesheet" href="../../../sites/catalog/sections.css">
+<script defer src="../locale.js"></script>
+<script defer src="../../../sites/catalog/section-labels.js"></script>
+<script defer src="../../../sites/catalog/sections.js" data-section="study"></script>
+</head>
+<body>
+<header>
+  <div class="top"><a href="../index.html">← Каталог</a><a href="kingdom.html">Следующий переход · 1000 → 1185</a></div>
+  <h1>Город на старых участках</h1>
+  <p>Выберите цветной участок и смените год. Границы домов можно сравнить в одном масштабе. Все совпадения относятся к модели и имеют статус «догадка».</p>
+</header>
+<main>
+<section>
+  <div class="tools">
+    <div class="years" role="group" aria-label="Год модели">
+      <button data-year="0">100</button><button data-year="1">650</button><button data-year="2">1000</button>
+    </div>
+    <button id="zoom">Приблизить участок</button>
+  </div>
+  <div class="drawing">
+    <svg id="map" viewBox="-430 -225 724 534" role="group" aria-label="Схема холма и нижнего города. Север сверху"></svg>
+    <div class="compass" aria-hidden="true">↑ С</div>
+    <div id="scale"></div>
+  </div>
+  <div class="legend">
+    <span><i class="three"></i>Один план во всех трёх срезах <b id="n3"></b></span>
+    <span><i class="two"></i>Один план в 650 и 1000 <b id="n2"></b></span>
+    <span><i class="large"></i>Памятники</span>
+    <span><i class="wall"></i>Ограда</span>
+  </div>
+  <p class="small" id="caption"></p>
+</section>
+<aside>
+  <label for="plot">Участок на плане</label>
+  <div class="pick"><button id="prev" aria-label="Предыдущий участок">‹</button><select id="plot"></select><button id="next" aria-label="Следующий участок">›</button></div>
+  <div aria-live="polite">
+    <h2 id="name"></h2>
+    <p id="status"></p>
+    <dl id="values"></dl>
+    <table><thead><tr><th>Год</th><th>Тип</th><th>Этажи</th><th>Пол, м</th></tr></thead><tbody id="levels"></tbody></table>
+    <p class="small" id="later"></p>
+  </div>
+  <p class="small">Название помогает найти улицу сегодня. Ключ участка связывает две таблицы. Отметки пола заданы в системе высот модели.</p>
+  <nav>
+    <a href="../../../sites/catalog/facts/early-continuity.md">Источники и все допущения</a>
+    <a href="../../../output/coimbra-650/coimbra-100-650-1000-views.png">Сравнить виды с улицы</a>
+    <a href="../../../sites/catalog/facts/coimbra-100-650-1000-plots.tsv">Участки трёх эпох · TSV</a>
+    <a href="../../../sites/catalog/facts/coimbra-650-plots.tsv">Все дома 650 года · TSV</a>
+  </nav>
+</aside>
+</main>
+<footer>Клавиши 1, 2, 3 меняют год. Север сверху. Линии показывают оси улиц и условную ширину. Для памятников даны общие контуры занимаемых площадок. Рельеф, растительность и вода скрыты.</footer>
+<noscript>Для смены планов нужен JavaScript. <a href="../../../sites/catalog/facts/early-continuity.md">Сверка в текстовом виде</a></noscript>
+<script src="../../../sites/catalog/early-coimbra/plans.js"></script>
+<script src="../../../sites/catalog/early-coimbra/to-1185.js"></script>
+<script src="../../../sites/catalog/early-coimbra/study.js"></script>
+</body>
+</html>
