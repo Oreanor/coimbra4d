@@ -11,6 +11,21 @@ import { LINES, withLine } from '../lib/dryGrass.ts';
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const engine = read('../src/world3d/map/materials.ts'), shader = engine.slice(engine.indexOf('const GROUND_FRAGMENT'), engine.indexOf('/** Reset missing attributes'));
 
+test('only snapshots before the first court omit all later terrain cuts', () => {
+  const body = shader.slice(shader.indexOf('`') + 1, shader.lastIndexOf('`'));
+  for (const level of ['low', 'medium', 'high'] as const) {
+    const full = dressedGround(body, level)!;
+    const early = dressedGround(body, level, 100)!;
+    assert.ok(full.includes('uCourtYear >= 1160.0'));
+    assert.ok(full.includes('uCourtYear >= 1600.0'));
+    assert.equal(early.split('uCourtYear').length, 2, 'only the declaration remains');
+    assert.equal(early, dressedGround(body, level, 1000));
+    for (const year of [1090, 1185, 1660, 2026]) assert.equal(full, dressedGround(body, level, year));
+    const tail = 'vec4 lie = texture2D';
+    assert.equal(early.slice(early.indexOf(tail)), full.slice(full.indexOf(tail)));
+  }
+});
+
 test('the ground shader still has every place the land is put into', () => {
   for (const [name, anchor] of Object.entries(ANCHORS)) assert.equal(shader.split(anchor).length, 2, name);
   // … and what the new lines use of it

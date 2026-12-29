@@ -81,6 +81,19 @@ const PLAIN_LIGHT = {
   uFogNear: { value: 1e8 }, uFogFar: { value: 2e8 }, uHeadOn: { value: 0 }, uGlowCount: { value: 0 }, uLampOn: { value: 0 }, uClouds: { value: 0 }, uFlightDetail: { value: 0 },
   uShadowParams: { value: new THREE.Vector4(0, 0.2, 0, 0) }, uNearParams: { value: new THREE.Vector4(0, 0.05, 0, 0) }, uMoveParams: { value: new THREE.Vector4(0, 0.07, 0, 0) }, uContactArea: { value: new THREE.Vector3() },
 };
+// In the overhead colour map these lights are always off. Supply their
+// actual uniform values as constants so the driver can omit the shadow,
+// headlight and lamp calculations. Keep the scene material untouched.
+function plainGround(source: string) {
+  const fixed = new Map<string, number[]>(Object.entries(PLAIN_LIGHT).map(([name, { value }]) =>
+    [name, typeof value === 'number' ? [value] : value.toArray()]));
+  return source.replace(/uniform (vec[34]|int|float) (u\w+);/g, (line, type: string, name: string) => {
+    const values = fixed.get(name);
+    if (!values) return line;
+    return `const ${type} ${name} = ${type}(${values.join(', ')});`;
+  });
+}
+
 type Surface = 'land' | 'cover' | 'water' | 'street' | 'bare';
 type Picture = { land: THREE.WebGLRenderTarget; colour: THREE.WebGLRenderTarget; /** its middle, m from the forum */ x: number; z: number };
 
@@ -726,6 +739,8 @@ export class Meadow {
     }
   }
 
+  get overheadPasses() { return Object.values(this.plain); }
+
   /** The first overhead colour pass uses this even before the other surfaces arrive. */
   groundColour(ground: THREE.ShaderMaterial) { return this.twinOf(ground); }
 
@@ -738,6 +753,7 @@ export class Meadow {
         blending: material.blending, blendEquation: material.blendEquation, blendSrc: material.blendSrc, blendDst: material.blendDst, blendSrcAlpha: material.blendSrcAlpha, blendDstAlpha: material.blendDstAlpha,
       });
       twin.defaultAttributeValues = material.defaultAttributeValues;
+      if (material.uniforms.uGrain) twin.fragmentShader = plainGround(material.fragmentShader);
       twin.glslVersion = material.glslVersion;
       twin.onBeforeCompile = material.onBeforeCompile;
       const key = material.customProgramCacheKey.bind(material);

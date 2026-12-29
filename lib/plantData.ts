@@ -8,11 +8,14 @@ export type Run = { kind: number; first: number; count: number };
 export type Square = { x0: number; y0: number; x1: number; y1: number; low: number; high: number; /** no crown reaches higher, m over the sea */ top: number; /** so many pictures more it is drawn without asking whether it is hidden (PlantField) */ seen: number; runs: Run[] };
 
 export function readPlants(data: Uint8Array): Plants {
-  const bytes = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer, head = new Uint32Array(bytes, 0, 1)[0], count = head & 0xffffff, per = head >>> 24 || 10;
-  if (bytes.byteLength !== 4 + count * 10) throw new Error(`plants: ${bytes.byteLength} bytes for ${count}`);
+  const head = new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(0, true), count = head & 0xffffff, per = head >>> 24 || 10;
+  if (data.byteLength !== 4 + count * 10) throw new Error(`plants: ${data.byteLength} bytes for ${count}`);
+  // Network responses are aligned. A byte slice from another container need not be.
+  const aligned = data.byteOffset % 2 ? new Uint8Array(data) : data;
+  const bytes = aligned.buffer, start = aligned.byteOffset + 4;
   // (a plain loop: `from` with a function takes ten times as long, and the page stands still for it)
   const plane = (a: ArrayLike<number>, of: (v: number) => number) => { const out = new Float32Array(count); for (let i = 0; i < count; i++) out[i] = of(a[i]); return out; };
-  const x = new Int16Array(bytes.slice(4, 4 + count * 2)), y = new Int16Array(bytes.slice(4 + count * 2, 4 + count * 4)), h = new Uint16Array(bytes.slice(4 + count * 4, 4 + count * 6)), small = (n: number) => new Uint8Array(bytes, 4 + count * (6 + n), count);
+  const x = new Int16Array(bytes, start, count), y = new Int16Array(bytes, start + count * 2, count), h = new Uint16Array(bytes, start + count * 4, count), small = (n: number) => new Uint8Array(bytes, start + count * (6 + n), count);
   return { count, x: plane(x, (v) => v / per), y: plane(y, (v) => v / per), h: plane(h, (v) => v / 50 - 50), kind: small(0).slice(), size: plane(small(1), (v) => v / 127), turn: plane(small(2), (v) => v / 255 * Math.PI * 2), tone: plane(small(3), (v) => v / 255) };
 }
 
@@ -68,7 +71,7 @@ export class Picked {
   constructor(range: readonly [number, number, number, number], height = 0) { this.range = range; this.height = height; }
   private room(n: number) { if (this.count + n > this.list.length) { const next = new Uint32Array(Math.max(this.count + n, this.list.length * 2)); next.set(this.list); this.list = next; } }
   /** Those of a run that are in range, and in the view, if one is given. */
-  add(run: Run, { x, y, h, size }: Plants, ex: number, ey: number, eh: number, nearest: number, furthest: number, view: Planes | null = null) {
+  add(run: Run, { x, y, h, size }: Pick<Plants, 'x' | 'y' | 'h' | 'size'>, ex: number, ey: number, eh: number, nearest: number, furthest: number, view: Planes | null = null) {
     const from = this.range[0], to = this.range[3];
     if (furthest <= from || nearest >= to) return;
     this.room(run.count);

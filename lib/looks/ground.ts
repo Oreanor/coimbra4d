@@ -36,15 +36,33 @@ const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / 
 function dice(seed: number) {
   return () => { seed = seed + 0x6d2b79f5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
+// Only the packed bytes survive each layer. Reuse the float planes across
+// the five painting tasks, keeping each concurrent painter independent.
+function planesFor(n: number) {
+  const planes: Float32Array[] = [];
+  let used = 0;
+  return {
+    reset() { used = 0; },
+    clear() { planes.length = 0; used = 0; },
+    plane() {
+      const i = used++;
+      if (planes[i]) return planes[i].fill(0);
+      return planes[i] = new Float32Array(n * n);
+    },
+  };
+}
+type Scratch = ReturnType<typeof planesFor>;
+
 /** Value noise that meets itself at the edges: octaves from `cells` across, each finer one `keep` as strong; 0 … 1. */
-function cloud(n: number, random: () => number, cells: number, octaves: number, keep: number) {
-  const out = new Float32Array(n * n);
+function cloud(pool: Scratch, n: number, random: () => number, cells: number, octaves: number, keep: number) {
+  const out = pool.plane();
+  const largest = cells * 2 ** (octaves - 1);
+  const lines = new Float32Array(largest * n), knot = new Float32Array(largest);
   let all = 0, strong = 1;
   for (let o = 0; o < octaves; o++, cells *= 2, strong *= keep) {
     // along the rows of knots first, then from row to row
-    const lines = new Float32Array(cells * n);
     for (let r = 0; r < cells; r++) {
-      const knot = Float32Array.from({ length: cells }, random);
+      for (let i = 0; i < cells; i++) knot[i] = random();
       for (let x = 0; x < n; x++) { const u = x * cells / n, i = u | 0, f = u - i, s = f * f * f * (f * (f * 6 - 15) + 10); lines[r * n + x] = knot[i] + (knot[(i + 1) % cells] - knot[i]) * s; }
     }
     for (let y = 0; y < n; y++) {
@@ -57,9 +75,9 @@ function cloud(n: number, random: () => number, cells: number, octaves: number, 
   return out;
 }
 /** The mean of three by three, over the edges. */
-function softened(from: Float32Array, n: number, times = 1) {
+function softened(pool: Scratch, from: Float32Array, n: number, times = 1) {
   for (; times > 0; times--) {
-    const to = new Float32Array(from.length);
+    const to = pool.plane();
     for (let y = 0; y < n; y++) {
       const up = (y + n - 1) % n * n, here = y * n, down = (y + 1) % n * n;
       for (let x = 0; x < n; x++) {
@@ -73,7 +91,8 @@ function softened(from: Float32Array, n: number, times = 1) {
 }
 /** Moved and stretched so its mean is 0.5 and its usual swing `swing`. */
 function evened(a: Float32Array, swing: number) {
-  const out = new Float32Array(a.length);
+  // Both normalization passes consume their input after computing statistics.
+  const out = a;
   let mean = 0, square = 0;
   for (let i = 0; i < a.length; i++) mean += a[i];
   mean /= a.length;
@@ -84,7 +103,7 @@ function evened(a: Float32Array, swing: number) {
 }
 /** Without its broad lights and darks: those would show as a weave where a pattern is laid many times over. */
 function flattened(a: Float32Array, n: number, blocks = 12) {
-  const mean = new Float32Array(blocks * blocks), many = new Float32Array(blocks * blocks), out = new Float32Array(a.length);
+  const mean = new Float32Array(blocks * blocks), many = new Float32Array(blocks * blocks), out = a;
   for (let y = 0; y < n; y++) { const j = Math.floor(y * blocks / n) * blocks; for (let x = 0; x < n; x++) { const m = j + Math.floor(x * blocks / n); mean[m] += a[y * n + x]; many[m]++; } }
   for (let i = 0; i < mean.length; i++) mean[i] /= many[i];
   for (let y = 0; y < n; y++) {
@@ -110,8 +129,8 @@ function packed(n: number, tone: Float32Array, height: Float32Array, steep: numb
 }
 
 /** Grass from above: tufts whose blades lie outward from their middle, straws lying anyhow between them. */
-function turf(n: number, random: () => number) {
-  const height = new Float32Array(n * n), tone = new Float32Array(n * n).fill(0.16), k = n / 512;
+function turf(n: number, random: () => number, pool: Scratch) {
+  const height = pool.plane(), tone = pool.plane().fill(0.16), k = n / 512;
   const blade = (x: number, y: number, way: number, long: number, bend: number, from: number, to: number, dark: number, light: number, wide: number) => {
     const steps = Math.ceil(long * 1.3), pace = long / steps;
     for (let i = 0; i <= steps; i++) {
@@ -133,13 +152,17 @@ function turf(n: number, random: () => number) {
       blade(x + Math.cos(way) * off, y + Math.sin(way) * off, way + (random() - 0.5) * 0.9, r * (0.55 + random() * 0.7) * (1 + 0.35 * Math.cos(way - lean)), (random() - 0.5) * 1.5, tall * (0.75 + random() * 0.4), 0.2 + random() * 0.2, 0.2 + own + random() * 0.12, 0.5 + own + random() * 0.32, 0.6 * k);
     }
   }
-  return packed(n, evened(flattened(tone, n), 0.18), softened(height, n), 2.6, evened(flattened(softened(height, n, 3), n, 7), 0.2));
+  return packed(n, evened(flattened(tone, n), 0.18), softened(pool, height, n), 2.6, evened(flattened(softened(pool, height, n, 3), n, 7), 0.2));
 }
 
 /** Bare earth: crumbs, and stones lying in it. Its height says where the stones are: over 0.6. */
-function earth(n: number, random: () => number) {
-  const crumbs = cloud(n, random, 32, 4, 0.95), broad = cloud(n, random, 6, 3, 0.5), k = n / 512;
-  const height = crumbs.map((v, i) => 0.1 + v * 0.22 + broad[i] * 0.14), tone = crumbs.map((v) => 0.18 + v * 0.62), stone = new Float32Array(n * n);
+function earth(n: number, random: () => number, pool: Scratch) {
+  const crumbs = cloud(pool, n, random, 32, 4, 0.95), broad = cloud(pool, n, random, 6, 3, 0.5), k = n / 512;
+  const height = pool.plane(), tone = pool.plane(), stone = pool.plane();
+  for (let i = 0; i < crumbs.length; i++) {
+    height[i] = 0.1 + crumbs[i] * 0.22 + broad[i] * 0.14;
+    tone[i] = 0.18 + crumbs[i] * 0.62;
+  }
   for (let i = 0; i < 1300; i++) {
     const r = (1.5 + 12 * random() ** 7 + 2.2 * random()) * k, x = random() * n, y = random() * n, own = 0.42 + random() * 0.42, up = 0.5 + random() * 0.3, turn = random() * 6.283, flat = 0.6 + random() * 0.4;
     // a stone is what lies within five to seven edges, rounded where they meet
@@ -156,15 +179,16 @@ function earth(n: number, random: () => number) {
       if (h > height[m]) { height[m] = h; tone[m] = own + (crumbs[m] - 0.5) * 0.18 + (1 - d) * 0.06; stone[m] = 1; }
     }
   }
-  const soft = softened(stone, n);
-  return packed(n, evened(flattened(tone, n, 8), 0.16), softened(height, n), 3.6, soft.map((v) => 0.25 + v * 0.7));
+  const soft = softened(pool, stone, n);
+  for (let i = 0; i < soft.length; i++) soft[i] = 0.25 + soft[i] * 0.7;
+  return packed(n, evened(flattened(tone, n, 8), 0.16), softened(pool, height, n), 3.6, soft);
 }
 
 /** Broken rock: slabs with joints between them, some wide, some closed, each slab a little higher or lower and leaning its own way, pitted by rain. */
-function rock(n: number, random: () => number) {
-  const cells = 9, warp = cloud(n, random, 4, 2, 0.35), warp2 = cloud(n, random, 4, 2, 0.35), pits = cloud(n, random, 24, 4, 0.7), broad = cloud(n, random, 4, 4, 0.55), wideness = cloud(n, random, 7, 2, 0.5);
+function rock(n: number, random: () => number, pool: Scratch) {
+  const cells = 9, warp = cloud(pool, n, random, 4, 2, 0.35), warp2 = cloud(pool, n, random, 4, 2, 0.35), pits = cloud(pool, n, random, 24, 4, 0.7), broad = cloud(pool, n, random, 4, 4, 0.55), wideness = cloud(pool, n, random, 7, 2, 0.5);
   const slab = Array.from({ length: cells * cells }, () => [random(), random(), random(), random() - 0.5, random() - 0.5, random()]);
-  const height = new Float32Array(n * n), tone = new Float32Array(n * n);
+  const height = pool.plane(), tone = pool.plane();
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const m = y * n + x, u = x / n * cells + (warp[m] - 0.5) * 1.1, v = y / n * cells + (warp2[m] - 0.5) * 1.1, i = Math.floor(u), j = Math.floor(v);
     let one = 99, two = 99, own = slab[0], ox = 0, oy = 0;
@@ -178,7 +202,7 @@ function rock(n: number, random: () => number) {
     const lichen = Math.min(1, Math.max(0, (broad[m] * 0.6 + pits[m] * 0.4 - 0.5) * 9));
     tone[m] = (0.6 + own[5] * 0.2 + (pits[m] - 0.5) * 0.4 - lichen * 0.18 - pit * 0.3) * (0.4 + 0.6 * edge);
   }
-  return packed(n, evened(flattened(tone, n, 5), 0.17), softened(height, n), 3.6, evened(flattened(height, n, 5), 0.18));
+  return packed(n, evened(flattened(tone, n, 5), 0.17), softened(pool, height, n), 3.6, evened(flattened(height, n, 5), 0.18));
 }
 
 /** so many metres of land are one pattern of scrub */
@@ -187,9 +211,10 @@ export const HEATH = 61;
  * The small rise and fall of a slope, and low scrub on it, heath, thyme and rockrose in cushions of a foot to a yard. The last plane
  * says where they stand: cut at a height, a cushion is what lies over it, and the lower the cut, the more of them there are and the wider (heathShare).
  */
-function heath(n: number, random: () => number) {
-  const swell = evened(flattened(cloud(n, random, 9, 5, 0.42), n, 4), 0.18), cushion = new Float32Array(n * n), across = 50, metre = n / HEATH;
-  const height = swell.map((v) => v * 4);
+function heath(n: number, random: () => number, pool: Scratch) {
+  const swell = evened(flattened(cloud(pool, n, random, 9, 5, 0.42), n, 4), 0.18), cushion = pool.plane(), across = 50, metre = n / HEATH;
+  const height = pool.plane();
+  for (let i = 0; i < swell.length; i++) height[i] = swell[i] * 4;
   for (let i = 0; i < across * across; i++) {
     const x = (i % across + random()) * n / across, y = (Math.floor(i / across) + random()) * n / across, r = (0.2 + 0.75 * random() ** 2.4) * metre, own = random(), turn = random() * 6.283, p = 0.17 * Math.cos(turn), q = 0.17 * Math.sin(turn), reach = Math.ceil(r * 1.17);
     for (let v = -reach; v <= reach; v++) for (let u = -reach; u <= reach; u++) {
@@ -201,21 +226,21 @@ function heath(n: number, random: () => number) {
       height[m] = Math.max(height[m], swell[m] * 4 + dome * r / metre * 0.6);
     }
   }
-  return packed(n, swell, softened(height, n), metre / 2, cushion);
+  return packed(n, swell, softened(pool, height, n), metre / 2, cushion);
 }
 /** The share of the land that is under cushions where the pattern is cut at a height: for the shader, where they are too small to be seen one by one. */
 export const heathShare = (cut: number) => 0.47 * smooth(0, 0.85, 1 - cut);
 
-function broad(n: number, random: () => number) {
+function broad(n: number, random: () => number, pool: Scratch) {
   const out = new Uint8Array(n * n * 4);
-  for (let c = 0; c < 4; c++) evened(cloud(n, random, 4, 7, 0.56), 0.17).forEach((v, i) => { out[i * 4 + c] = v * 255 + 0.5; });
+  for (let c = 0; c < 4; c++) evened(cloud(pool, n, random, 4, 7, 0.56), 0.17).forEach((v, i) => { out[i * 4 + c] = v * 255 + 0.5; });
   return out;
 }
 
 const SEEDS = { turf: 1100, earth: 1101, rock: 1102, broad: 1103, heath: 1104 };
 const PAINT = { turf, earth, rock, heath, broad };
 /** One of the patterns, `n` texels a side: always the same. */
-export const paintLayer = (name: typeof LAYERS[number], n = GRAIN) => PAINT[name](n, dice(SEEDS[name]));
+export const paintLayer = (name: typeof LAYERS[number], n = GRAIN) => PAINT[name](n, dice(SEEDS[name]), planesFor(n));
 
 // ---- the chart of the land --------------------------------------------------------
 /** squares of the chart along a near tile */
@@ -435,11 +460,13 @@ const HEAD = /* glsl */ `
   float bedOf(float v) { return (hash1(v) - 0.5) * 0.9 + (hash1(floor(v * 0.29) + 17.0) - 0.5) * 0.9; }
 `;
 
-const LIE = /* glsl */ `
+// The early snapshots share one program. All later ones keep the dynamic
+// year checks so travelling between them does not compile a shader per year.
+const firstCourt = 1090;
+const lieFor = (year?: number) => /* glsl */ `
     // the lie of the land here: smooth, where the mesh is in flat faces
     vec2 place = (vWorld.xz - uHome.xy) * uHome.z, onChart = place * uChart.zw + uChart.xy;
-    ${cruzGroundClip}
-    ${collegeClip}
+    ${year != null && year < firstCourt ? '' : [cruzGroundClip, collegeClip].join('\n')}
     vec4 lie = texture2D(uLie, onChart), kind = texture2D(uKind, onChart);
     // (a step no higher than a foot at the water's edge is a part of the strand, not a cut bank)
     float stepped = cutFace;
@@ -669,14 +696,14 @@ const COLOUR = /* glsl */ `
 `;
 
 /** The engine's ground shader with the land in it, or null if it is not that shader any more. */
-export function dressedGround(source: string, level: Level = 'medium') {
+export function dressedGround(source: string, level: Level = 'medium', year?: number) {
   for (const anchor of Object.values(ANCHORS)) if (source.split(anchor).length !== 2) return null;
   const main = source.lastIndexOf('void main()'), added = source.includes(LINES.ground.add) ? LINES.ground.add : '';
   const grain = source.indexOf(ANCHORS.grain) + ANCHORS.grain.length, colour = source.indexOf(ANCHORS.colour);
   if (!(main > 0 && grain > main && colour > grain)) return null;
   const look = `\n  #define LAND_LOOK ${by(level, 0, 1, 2)}\n  #define CLOSE ${CLOSE[level].toFixed(3)}\n  #define FORUM_AT vec2(${forum.map((v) => v.toFixed(1)).join(', ')})\n  #define PAST_LAST_TREE ${SOWN.map(([x, z, far]) => `length(place - vec2(${(forum[0] + x).toFixed(1)}, ${(forum[1] + z).toFixed(1)})) - ${far.toFixed(1)}`).reduce((a, b) => `min(${a}, ${b})`)}\n  #define GRAIN ${GRAIN.toFixed(1)}\n  #define HEATH ${HEATH.toFixed(1)}\n  #define HEATH_SHARE ${heathShare(0).toFixed(2)}`;
   return (source.slice(0, main) + (source.includes('float drySlope(') ? '' : dried()) + look + HEAD + source.slice(main, grain) + '\n    ' + source.slice(colour))
-    .replace(ANCHORS.normal, (it) => it + LIE)
+    .replace(ANCHORS.normal, (it) => it + lieFor(year))
     .replace(ANCHORS.colour + added, (it) => it + COLOUR)
     .replace(ANCHORS.bumps, 'sunNormal = mix(normalize(vec3(-landTilt.x, 1.0, -landTilt.y)), sunNormal, cutFace);')
     .replace(ANCHORS.light, 'vec3 light = uAmbient * 0.9 * landSky * shadeSky(sunSeen) + uSunColor * 0.55 * landSun * sunOn;');
@@ -694,10 +721,14 @@ function patternsFor(level: Level) {
   grain.anisotropy = by(level, 2, 4, 8);
   grain.generateMipmaps = true;
   const its = painted = { level, users: 1, uniform: { value: none }, done() { if (--its.users) return; none.dispose(); grain.dispose(); if (painted === its) painted = null; } };
+  const pool = planesFor(GRAIN);
   const paint = (i: number) => {
-    if (!its.users) return;
-    grain.image.data!.set(paintLayer(LAYERS[i]), i * GRAIN * GRAIN * 4);
+    if (!its.users) { pool.clear(); return; }
+    pool.reset();
+    const name = LAYERS[i];
+    grain.image.data!.set(PAINT[name](GRAIN, dice(SEEDS[name]), pool), i * GRAIN * GRAIN * 4);
     if (i + 1 < LAYERS.length) { setTimeout(paint, 0, i + 1); return; }
+    pool.clear();
     grain.needsUpdate = true;
     its.uniform.value = grain;
   };
@@ -706,7 +737,7 @@ function patternsFor(level: Level) {
 }
 
 /** The land seen from close by. `ground` is the engine's own material of this map, before it is first compiled; `yards`: the ground of the town on it; `unseen`: nobody looks while the tiles come in. */
-export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms, level: Level, yards = new YardLook(), unseen = false, overlays: THREE.ShaderMaterial[] = []): { dispose(): void } {
+export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms, level: Level, yards = new YardLook(), unseen = false, overlays: THREE.ShaderMaterial[] = [], year?: number): { dispose(): void } {
   // the patterns are painted one by one while the tiles come in, not all at a stroke; till then the land is plain
   const patterns = patternsFor(level), uGrain = patterns.uniform;
   const chart = new LandChart();
@@ -724,7 +755,7 @@ export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms
   const dress = (material: THREE.ShaderMaterial) => {
     if (dressed.has(material)) return;
     dressed.add(material);
-    const source = dressedGround(material.fragmentShader, level);
+    const source = dressedGround(material.fragmentShader, level, year);
     if (!source) return;
     Object.assign(material.uniforms, own);
     material.fragmentShader = source;

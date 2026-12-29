@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mapBytes } from './maps/stream.ts';
 import { FAR_PLANES, FAR_STEP, HOME, NEAR_ZOOM, RINGS, nearTiles, ringSide } from './coimbra.ts';
 import type { BaseUniforms } from '../src/world3d/map/materials.ts';
 import { COMMON } from '../src/world3d/map/shaders/common.ts';
@@ -185,11 +186,7 @@ export class FarLand {
   private async load(url: string) {
     try {
       const response = await fetch(url, { signal: this.leaving.signal });
-      if (!response.ok || !response.body) throw new Error(`far land: ${response.status}`);
-      const packed = new Uint8Array(await response.arrayBuffer());
-      // (a server may have unpacked it on the way: the name ends in .gz)
-      const data = packed[0] === 0x1f && packed[1] === 0x8b
-        ? new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : packed;
+      const data = await mapBytes(response, 'far land');
       if (this.gone) return;
       await this.build(readFarLand(data));
       if (this.gone) return;

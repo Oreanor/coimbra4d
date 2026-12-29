@@ -11,6 +11,27 @@ import { plotsOf } from '../lib/town/squares.ts';
 import type { Town } from '../lib/town/city.ts';
 import { plotInputs, yardInput } from '../scripts/maps/compile.mjs';
 
+test('repeated coordinates preserve every float bit and reject invalid references', () => {
+  const words = new Uint32Array(601);
+  const pattern = [0, 0x80000000, 0x7fc00003, 0xff800000, 0x40490fdb];
+  for (let i = 1; i < words.length; i++) words[i] = pattern[i % pattern.length];
+  const at = new Float32Array(words.buffer, 4);
+  const packed = encode({ at });
+  assert.ok(packed.length < at.byteLength);
+  const bytes = new Uint8Array(packed.length + 3);
+  bytes.set(packed, 3);
+  const copy = decode<{ at: Float32Array }>(bytes.subarray(3));
+  assert.deepEqual(new Uint32Array(copy.at.buffer), words.subarray(1));
+  const first = 8 + new DataView(packed.buffer).getUint32(4, true);
+  packed[first] = 1;
+  assert.throws(() => decode(packed), /reference/);
+  packed[first] = 0;
+  packed[first + 10] = 0;
+  assert.throws(() => decode(packed), /coordinate/);
+  const unique = Float32Array.from({ length: 300 }, (_, i) => i);
+  assert.deepEqual(decode(encode({ at: unique })), { at: unique });
+});
+
 test('map columns survive exactly, including mixed widths, offsets and empty geometry', () => {
   const values = {
     at: new Float32Array([0, -0, 3.14, 1e-14, -4.5, 6]),

@@ -117,6 +117,20 @@ function look(eye: THREE.Vector3, heading: number, tilt = -5) {
 /** where its beds lie, m from the forum */
 const places = (beds: Laid[], east = 0, south = 0) => beds.map(({ plan, count, list }) => Array.from({ length: count }, (_, i) => `${plan.of} ${(list[i * 4] + east).toFixed(1)} ${(list[i * 4 + 1] + south).toFixed(1)} ${list[i * 4 + 2]}`).sort());
 
+test('the overhead pass fixes only its own lighting and keeps terrain inputs dynamic', () => {
+  const { it } = meadow();
+  const source = 'uniform vec3 uSunColor; uniform int uGlowCount; uniform float uCourtYear; uniform vec4 uShadowParams;';
+  const ground = new THREE.ShaderMaterial({ uniforms: { uGrain: { value: null } }, fragmentShader: source });
+  const pass = it.groundColour(ground);
+  assert.ok(pass.fragmentShader.includes('const vec3 uSunColor = vec3(0, 0, 0);'));
+  assert.ok(pass.fragmentShader.includes('const int uGlowCount = int(0);'));
+  assert.ok(pass.fragmentShader.includes('const vec4 uShadowParams = vec4(0, 0.2, 0, 0);'));
+  assert.ok(pass.fragmentShader.includes('uniform float uCourtYear;'));
+  assert.equal(ground.fragmentShader, source);
+  it.dispose();
+  ground.dispose();
+});
+
 test('the first overhead pass reuses the prepared ground colour with the selected look', () => {
   const { it } = meadow();
   const ground = new THREE.ShaderMaterial({ blending: THREE.NoBlending, defines: { SCREEN_MIRROR: 1 } });

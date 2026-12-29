@@ -316,15 +316,15 @@ export default function Timeline() {
       if (!look && map.pictures === hung && !years.running) return;
       hung = map.pictures;
       if (look) looked = now;
-      const { clientWidth, clientHeight } = container, taken: [number, number, number, number][] = [], seenNow: { place: Named; top: number; x: number; y: number; far: number }[] = [];
+      const { clientWidth, clientHeight } = container, taken: [number, number, number, number][] = [], seenNow: { place: Named; top: number; x: number; y: number; far: number; opacity: number }[] = [];
+      const share = years.passed();
       for (const it of shown) {
         const sign = signs.current.get(it.id);
         if (!sign) continue;
         // the wave takes the old names with it and leaves the new ones lit
-        const share = it.gone || it.fresh || it.then ? years.passed() : 0, place = it.then && share > 0.5 ? it.then : it, there = it.gone ? 1 - share : it.fresh ? share : 1;
+        const place = it.then && share > 0.5 ? it.then : it, there = it.gone ? 1 - share : it.fresh ? share : 1;
         if (it.fresh && share > 0.4 && !lit.has(it.id)) { lit.set(it.id, now); sign.dataset.lit = ''; }
         else if (lit.has(it.id) && now - lit.get(it.id)! > LIT) { lit.delete(it.id); delete sign.dataset.lit; }
-        sign.dataset.there = there.toFixed(2);
         if (there < 0.02) { sign.style.visibility = 'hidden'; continue; }
         if (look && place.top == null) {
           const land = map.groundAt(place.at, null);
@@ -333,7 +333,7 @@ export default function Timeline() {
         const top = place.top ?? heights.get(place.id), at = top == null ? null : map.project(place.at, top);
         const seen = !!at && at.x > -200 && at.y > -60 && at.x < clientWidth + 200 && at.y < clientHeight + 60;
         if (look && seen && eye.altitude != null) hidden[hiddenByLand((q) => map.groundAt(q, null), eye.at, eye.altitude, place.at, top!) ? 'add' : 'delete'](place.id);
-        if (seen) seenNow.push({ place, top: top!, x: at.x, y: at.y, far: Math.hypot(...metresFrom(place.at, eye.at)) });
+        if (seen) seenNow.push({ place, top: top!, x: at.x, y: at.y, far: Math.hypot(...metresFrom(place.at, eye.at)), opacity: there === 1 ? 1 : Number(there.toFixed(2)) });
         else sign.style.visibility = 'hidden';
       }
       // whether houses stand before them: a few at a time, by turns, as many as a picture has time for
@@ -348,21 +348,29 @@ export default function Timeline() {
         // (what has just come goes before what one has seen already)
         const order = (it: { place: Named; far: number }) => it.far + (hidden.has(it.place.id) || covered.has(it.place.id) ? 1e5 : 0) - (lit.has(it.place.id) ? 2e5 : 0) + (it.place.name ? GIVES_WAY : 0);
         const over = (box: readonly number[]) => taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]), small: { place: Named; x: number; y: number }[] = [];
+        // Changing data-dot affects layout. Finish all width reads before switching modes.
+        const expand: HTMLButtonElement[] = [];
         for (const it of [...seenNow].sort((a, b) => order(a) - order(b))) {
           if (away(it)) continue;
+          if (it.place.name && it.far > WRITTEN && !lit.has(it.place.id)) { small.push(it); continue; }
           const { place, x, y } = it, sign = signs.current.get(place.id)!, w = (sign.firstElementChild as HTMLElement).offsetWidth / 2 + 3, box: [number, number, number, number] = [x - w, y - (place.approximate || place.needsModel ? 74 : 58), x + w, y - 24];
-          if (place.name && it.far > WRITTEN && !lit.has(place.id) || over(box)) small.push(it); else { taken.push(box); delete sign.dataset.dot; }
+          if (over(box)) small.push(it);
+          else {
+            taken.push(box);
+            if (sign.hasAttribute('data-dot')) expand.push(sign);
+          }
         }
+        for (const sign of expand) sign.removeAttribute('data-dot');
         // those there is no room for are dots, and of two dots on one another the nearer one
         for (const { place, x, y } of small) {
-          signs.current.get(place.id)!.dataset.dot = '';
+          signs.current.get(place.id)!.toggleAttribute('data-dot', true);
           if (over([x - 8, y - 20, x + 8, y - 4]) || dots.some(([u, v]) => Math.hypot(u - x, v - y) < 17)) crowded.add(place.id); else dots.push([x, y]);
         }
       }
       for (const it of seenNow) {
         const { place, x, y } = it, sign = signs.current.get(place.id)!;
         sign.style.visibility = crowded.has(place.id) || away(it) ? 'hidden' : 'visible';
-        sign.style.opacity = String(((hidden.has(place.id) || covered.has(place.id)) && !lit.has(place.id) ? 0.45 : 1) * Number(sign.dataset.there ?? 1));
+        sign.style.opacity = String(((hidden.has(place.id) || covered.has(place.id)) && !lit.has(place.id) ? 0.45 : 1) * it.opacity);
         sign.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
       }
     };

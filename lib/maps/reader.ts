@@ -4,6 +4,7 @@ import type { Built } from '../town/squares.ts';
 import type { Relief } from '../town/relief.ts';
 import type { Yards } from '../town/yards.ts';
 import { decode, type MapIndex } from './format.ts';
+import { mapBytes } from './stream.ts';
 
 type Job = { resolve: (value: unknown) => void; reject: (error: Error) => void };
 export type MapStart = Pick<MapIndex, 'land' | 'relief' | 'yards'> & { index: string };
@@ -22,9 +23,8 @@ function checked(relief: Relief, grid: number) {
 export async function readRelief(url: string, grid: number, signal: AbortSignal) {
   try {
     const response = await fetch(url, { signal });
-    if (!response.ok || !response.body) return null;
-    const bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    return checked(decode<Relief>(new Uint8Array(bytes)), grid);
+    const bytes = await mapBytes(response, 'relief');
+    return checked(decode<Relief>(bytes), grid);
   } catch { return null; }
 }
 

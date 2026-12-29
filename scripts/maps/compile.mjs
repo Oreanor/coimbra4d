@@ -89,8 +89,8 @@ function storage(key) {
     sizes[id] = bytes.length;
     return id;
   }
-  const write = value => save(gzipSync(encode(value, meshopt.MeshoptEncoder), { level: 4 }));
-  const writeBlock = value => compress(encode(value, meshopt.MeshoptEncoder), { level: 4 }).then(save);
+  const write = value => save(gzipSync(encode(value, meshopt.MeshoptEncoder), { level: 6 }));
+  const writeBlock = value => compress(encode(value, meshopt.MeshoptEncoder), { level: 6 }).then(save);
   function finish(state, index) {
     const ids = new Set([index, state.yards.file, state.relief, ...Object.values(state.blocks), ...Object.values(state.land).map(it => it.file)]);
     const files = Object.fromEntries([...ids].map(id => [id, sizes[id]]));

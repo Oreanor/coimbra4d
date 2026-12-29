@@ -40,7 +40,30 @@ const offset = 8;
 
 // Preserve the index sequence, including the first corner of every triangle.
 // The ordinary triangle codec may rotate a face. No mesh reordering or quantisation.
-type Coding = 'sequence' | 'vertex' | 'rgba' | 'bytes';
+type Coding = 'sequence' | 'vertex' | 'rgba' | 'bytes' | 'repeat';
+
+// Facades repeat individual coordinates much more often than whole vertices.
+// One byte per component: distance to an equal word, or zero and a literal
+// in the trailing stream. Compare bits so signed zero and NaN payloads survive.
+function repeatedCoordinates(a: Float32Array) {
+  const words = new Uint32Array(a.buffer, a.byteOffset, a.length);
+  const previous = new Uint32Array(4096);
+  const packed = new Uint8Array(a.byteLength);
+  const view = new DataView(packed.buffer);
+  let end = words.length;
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i], slot = Math.imul(word ^ (word >>> 16), 0x9e3779b1) >>> 20;
+    const last = previous[slot] - 1;
+    previous[slot] = i + 1;
+    if (last >= 0 && i - last <= 255 && words[last] === word) packed[i] = i - last;
+    else {
+      if (end + 4 >= packed.length) return null;
+      view.setUint32(end, word, true);
+      end += 4;
+    }
+  }
+  return packed.subarray(0, end);
+}
 export function encode(value: unknown, encoder?: typeof MeshoptEncoder) {
   const columns: [Column, number, Coding?][] = [];
   let size = 0;
@@ -64,6 +87,10 @@ export function encode(value: unknown, encoder?: typeof MeshoptEncoder) {
       packed = encoder.encodeVertexBuffer(bytes, a.length / 3, 12);
     } else if (name === 'data' && a instanceof Uint8Array && a.length % 4 === 0) {
       coding = 'rgba';
+    } else if (name === 'at' && a instanceof Float32Array && a.length >= 96) {
+      const compact = repeatedCoordinates(a);
+      coding = compact ? 'repeat' : 'bytes';
+      packed = compact ?? bytes;
     } else if (raw || name === 'at' || name === 'out') {
       coding = 'bytes';
     }
@@ -130,6 +157,20 @@ export function decode<T>(bytes: Uint8Array, transfers?: ArrayBuffer[], decoder?
       else if (coding === 'rgba' && length === raw && length % 4 === 0) {
         const n = length / 4;
         for (let c = 0; c < 4; c++) for (let i = 0; i < n; i++) dest[4*i + c] = source[c*n + i];
+      } else if (coding === 'repeat' && kind === 'Float32Array' && length >= count) {
+        const words = new Uint32Array(a.buffer);
+        let literal = p + count;
+        for (let i = 0; i < count; i++) {
+          const back = source[i];
+          if (back > i) throw new Error('Invalid map coordinate reference');
+          if (back) words[i] = words[i - back];
+          else {
+            if (literal + 4 > p + length) throw new Error('Missing map coordinate');
+            words[i] = view.getUint32(literal, true);
+            literal += 4;
+          }
+        }
+        if (literal !== p + length) throw new Error('Extra map coordinates');
       } else if (coding === 'bytes' && length === raw) dest.set(source);
       else throw new Error('Unsupported map encoding');
       p += length;

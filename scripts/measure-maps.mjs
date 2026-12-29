@@ -1,5 +1,7 @@
 // Run against a local production build. Each invocation gets its own empty browser profile.
-// node scripts/measure-maps.mjs 100 1500 2026 1934 [--port=3100] [--live|--expect-packs] [--shots=tmp/run]
+// node scripts/measure-maps.mjs 100 1500 2026 1934 [--port=3100] [--live|--expect-packs] [--shots=tmp/run] [--memory]
+// --memory samples the page at frame boundaries and forces GC after each timed run.
+// Reported MB are decimal. Worker heaps and GPU allocations are outside this sample.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,7 +30,8 @@ if (option('level')) url.searchParams.set('level', option('level'));
 if (option('view')) url.searchParams.set('view', option('view'));
 if (option('shots')) mkdirSync(option('shots'), { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'coimbra-perf-'));
-const child = spawn(chrome, ['--headless=new','--remote-debugging-port=0','--user-data-dir=' + profile,
+const memory = argv.includes('--memory');
+const child = spawn(chrome, [...(memory ? ['--enable-precise-memory-info'] : []),'--headless=new','--remote-debugging-port=0','--user-data-dir=' + profile,
   '--no-first-run','--disable-background-networking','--enable-gpu','--mute-audio','--window-size=1280,800',
   '--force-device-scale-factor=1','about:blank'], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
 const closed = once(child, 'close');
@@ -69,12 +72,30 @@ try {
   };
   await send('Runtime.enable');
   await send('Page.enable');
+  if (argv.includes('--trace-gl')) {
+    function traceGL() {
+      const prototype = WebGL2RenderingContext.prototype, names = new WeakMap();
+      const log = window.glTimings = [];
+      for (const method of ['shaderSource','attachShader','linkProgram','getProgramParameter','getUniformLocation','getActiveUniform','getShaderInfoLog','getProgramInfoLog','useProgram','drawElements','drawArrays','texImage2D','texSubImage2D','bufferData','getParameter','checkFramebufferStatus','readPixels','clientWaitSync']) {
+        const call = prototype[method];
+        prototype[method] = function(...args) {
+          if (method === 'shaderSource') names.set(args[0],args[1].match(/#define SHADER_NAME (.*)/)?.[1] ?? '?');
+          if (method === 'attachShader') names.set(args[0],names.get(args[1]));
+          const start = performance.now(), value = call.apply(this,args), ms = performance.now()-start;
+          if (ms > 40 || method === 'linkProgram') log.push([Math.round(start),method,names.get(args[0]),Math.round(ms)]);
+          return value;
+        };
+      }
+    }
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+traceGL.toString()+')()'});
+  }
   if (argv.includes('--no-packs')) {
     await send('Network.enable');
     await send('Network.setBlockedURLs', { urls: ['*/maps/*.bin'] });
   }
   await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
-  await send('Page.navigate',{url:url.href});
+  const navigation = await send('Page.navigate',{url:url.href});
+  if (navigation.errorText) throw new Error(url.href + ' ' + navigation.errorText);
   for (let n=0; n<900; n++) {
     if (await evaluate('!!window.__coimbra').catch(()=>false)) break;
     if (n===899) throw new Error(await evaluate('document.body.innerText.slice(0,400)'));
@@ -85,15 +106,28 @@ try {
     performance.setResourceTimingBufferSize(4000);
     return [navigator.userAgent, navigator.hardwareConcurrency,info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)];
   })()`));
-  function measure(index, start, timings, detail) {
+  function measure(index, start, timings, detail, memory, trace) {
     const {passage:p}=window.__coimbra, since=start ? 0 : performance.now();
     const result={prepared:p.atHand.includes(index) || p.making?.year===index};
     if (!start) p.ask(index);
     return new Promise((resolve,reject)=>{
       function frame(){
         const ms=Math.round(performance.now()-since);
+        if (memory && performance.memory) {
+          result.pageHeapMB = +(performance.memory.usedJSHeapSize / 1e6).toFixed(1);
+          result.sampledPeakMB = Math.max(result.sampledPeakMB ?? 0, result.pageHeapMB);
+          if (timings) {
+            const samples = result.memoryTrace ??= [];
+            if (!samples.length || ms - samples.at(-1)[0] >= 500) samples.push([ms, result.pageHeapMB]);
+          }
+        }
         const m=start ? p.front : p.making?.map ?? p.wave?.map ?? (p.wishes.shown===index?p.front:null);
         if (m) {
+          if (trace && !result.cloudsReady) {
+            const samples = result.skyTrace ??= [];
+            const state = [m.pictures, +!!m.linking, m.clouds?.slices, m.clouds?.tile, m.gpuWarmQueue?.length];
+            if (!samples.length || ms - samples.at(-1)[0] >= 500) samples.push([ms, ...state]);
+          }
           result.created ??= ms;
           if (!start && p.making?.year === index) {
             if (p.making.ready) result.linking ??= ms;
@@ -102,6 +136,10 @@ try {
           }
           if (m.town) result.townStarted ??= ms;
           if (m.town?.ready) result.townReady ??= ms;
+          if (m.far?.ready) result.farReady ??= ms;
+          if (m.plants?.ready) result.plantsReady ??= ms;
+          if (m.clouds?.ready) result.cloudsReady ??= ms;
+          if (m.meadow?.ready) result.meadowReady ??= ms;
           if (m.allIn) result.landReady ??= ms;
           if (m.whole) result.whole ??= ms;
           if (m.farError || m.townError) return reject(new Error(String(m.farError || m.townError)));
@@ -129,6 +167,7 @@ try {
           if (timings) {
             const timing=r=>[new URL(r.name).pathname.split('/').at(-1),Math.round(r.startTime-since),Math.round(r.responseEnd-since)];
             result.firstPacks=packs.slice(0,4).map(timing);
+            result.mapFiles=packs.map(r=>new URL(r.name).pathname.split('/').at(-1).split('.')[0]);
             result.scripts=files.filter(r=>r.name.includes('/_next/static/chunks/') && r.transferSize>30000).map(timing);
             result.assets=files.filter(r=>/\.gz$/.test(r.name)).map(timing);
           }
@@ -145,7 +184,15 @@ try {
     });
   }
   for (const [i,index] of ids.entries()) {
-    const result = await evaluate('(' + measure.toString() + ')(' + index + ',' + (i===0) + ',' + argv.includes('--timings') + ',' + argv.includes('--detail') + ')');
+    const result = await evaluate('(' + measure.toString() + ')(' + index + ',' + (i===0) + ',' + argv.includes('--timings') + ',' + argv.includes('--detail') + ',' + memory + ',' + argv.includes('--trace-sky') + ')');
+    if (memory) {
+      // Only after timing the opening. V8's backing stores include typed-array buffers.
+      await send('HeapProfiler.collectGarbage');
+      const heap = await send('Runtime.getHeapUsage');
+      result.retainedHeapMB = +(heap.usedSize / 1e6).toFixed(1);
+      if (heap.backingStorageSize != null) result.retainedBuffersMB = +(heap.backingStorageSize / 1e6).toFixed(1);
+    }
+    if (argv.includes('--trace-gl')) result.gl = await evaluate('window.glTimings');
     console.log(JSON.stringify({year:years[i],...result}));
     if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers)) throw new Error('Map fell back to generators');
     if ((argv.includes('--live') || argv.includes('--no-packs')) && result.compiled) throw new Error('Expected live mode');

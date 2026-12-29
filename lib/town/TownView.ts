@@ -40,6 +40,15 @@ const RATE = 500_000;
 /** what lies less than this past the edge of a view is drawn with it, m: the shadows are drawn piece by piece, and their edges are a texel wide */
 const SPARE = 2;
 
+// Each decoded map column owns its buffer. After WebGL has copied a static
+// attribute, release large backing stores without waiting for the next GC.
+// The bounding volumes and draw ranges live in separate arrays.
+function releaseColumn(array: ArrayBufferView) {
+  const buffer = array.buffer;
+  if (buffer instanceof ArrayBuffer && buffer.byteLength === array.byteLength && buffer.byteLength >= 65536)
+    buffer.transfer?.(0);
+}
+
 /** none: not made; asked: somebody is at it; come: its triangles are here, not yet on the card; up: it can be shown */
 type State = 'none' | 'asked' | 'come' | 'up';
 type Node = Plot & { under: Node[]; state: State; built: Built | null; meshes: THREE.Mesh[]; triangles: number; /** when it was last wanted, and last shown (Town.clock) */ used: number; shown: number; low: number; high: number; /** the lower the sooner it is made */ rank: number; /** the worker that has cut most of its streets already */ hand: number };
@@ -272,11 +281,16 @@ export class TownView {
     const geometry = new THREE.BufferGeometry(), corners = new THREE.BufferAttribute(at, 3), faces = new THREE.InterleavedBuffer(out, 4), order = new THREE.BufferAttribute(index, 1);
     const tags = new THREE.BufferAttribute(trust, 1);
     // (once the card has them the page needs them no more: they would be held twice)
-    if (this.help.upload) { corners.onUpload(() => { corners.array = new Float32Array(0); }); faces.onUpload(() => { faces.array = new Int8Array(0); }); order.onUpload(() => { order.array = new Uint16Array(0); }); }
+    if (this.help.upload) {
+      const packed = !!this.reader;
+      corners.onUpload(() => { if (packed) releaseColumn(corners.array); corners.array = new Float32Array(0); });
+      faces.onUpload(() => { if (packed) releaseColumn(faces.array); faces.array = new Int8Array(0); });
+      order.onUpload(() => { if (packed) releaseColumn(order.array); order.array = new Uint16Array(0); });
+      tags.onUpload(() => { if (packed) releaseColumn(tags.array); tags.array = new Uint8Array(0); });
+    }
     geometry.setAttribute('position', corners);
     geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(faces, 4, 0, true));
     geometry.setAttribute('aPaint', new THREE.InterleavedBufferAttribute(faces, 1, 3, true));
-    if (this.help.upload) tags.onUpload(() => { tags.array = new Uint8Array(0); });
     geometry.setAttribute('aTrust', tags);
     geometry.setIndex(order);
     if (Array.isArray(this.paint)) for (const [paint, from, count] of runs) geometry.addGroup(from, count, paint);

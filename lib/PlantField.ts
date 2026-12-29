@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mapBytes } from './maps/stream.ts';
 import { atEase, breather } from './breath.ts';
 import { FORUM, NEAR_ZOOM } from './coimbra.ts';
 import { Picked, boxIn, rangeOf, readPlants, spanOf, squaresOf, type Planes, type Plants, type Square } from './plantData.ts';
@@ -336,7 +337,7 @@ export class PlantField {
   readonly group = new THREE.Group();
   ready = false;
   private gone = false;
-  private plants: Plants | null = null;
+  private plants: Pick<Plants, 'x' | 'y' | 'h' | 'size'> | null = null;
   private squares: Square[] = [];
   /** no crown reaches higher, m over the sea */
   private highest = 0;
@@ -385,20 +386,24 @@ export class PlantField {
     void this.load(urls);
   }
 
+  private readonly leaving = new AbortController();
   private async load(urls: { plants: string; leaves: string }) {
     this.sheet = urls.leaves;
     try {
-      const [response, leaves] = await Promise.all([fetch(urls.plants), leavesFrom(urls.leaves)]);
-      if (!response.ok) throw new Error(`plants: ${response.status}`);
-      const packed = new Uint8Array(await response.arrayBuffer());
-      const data = packed[0] === 0x1f && packed[1] === 0x8b ? new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : packed;
+      const [data, leaves] = await Promise.all([
+        fetch(urls.plants, { signal: this.leaving.signal }).then(response => mapBytes(response, 'plants')),
+        leavesFrom(urls.leaves),
+      ]);
       if (this.gone) return;
       this.leaves = leaves;
       await this.build(readPlants(data));
       if (this.gone) return;
       this.ready = true;
       this.onLoad();
-    } catch (error) { if (!this.gone) this.onLoad(error); }
+    } catch (error) {
+      this.leaving.abort();
+      if (!this.gone) this.onLoad(error);
+    }
   }
 
   private async build(plants: Plants) {
@@ -412,7 +417,12 @@ export class PlantField {
     for (const { top } of this.squares) this.highest = Math.max(this.highest, top);
     await breath();
     const rows = Math.ceil(plants.count / ROW), texels = new Float32Array(ROW * 2 * rows * 4);
-    for (let i = 0; i < plants.count; i++) texels.set([plants.x[i], plants.h[i], plants.y[i], plants.size[i], plants.turn[i], plants.tone[i], 0.9 + 0.2 * (plants.turn[i] * 7.3 % 1), plants.tone[i] * 5.7 % 1], i * 8);
+    for (let i = 0; i < plants.count; i++) {
+      const j = i * 8, turn = plants.turn[i], tone = plants.tone[i];
+      texels[j] = plants.x[i]; texels[j + 1] = plants.h[i]; texels[j + 2] = plants.y[i]; texels[j + 3] = plants.size[i];
+      texels[j + 4] = turn; texels[j + 5] = tone;
+      texels[j + 6] = 0.9 + 0.2 * (turn * 7.3 % 1); texels[j + 7] = tone * 5.7 % 1;
+    }
     const table = this.table = new THREE.DataTexture(texels, ROW * 2, rows, THREE.RGBAFormat, THREE.FloatType);
     if (this.rootLevel) { this.placeRoots(this.rootLevel); this.rootLevel = undefined; }
     table.needsUpdate = true;
@@ -426,7 +436,14 @@ export class PlantField {
         if (!kinds.has(id)) continue;
         await breath();
         if (this.gone) return;
-        const grown = (level: number, lean = 1) => shapes.push(growPlant(s, shape, level, lean)) - 1;
+        // Distant shadows use exactly the same shape as the visible level 3.
+        let distant: number | undefined;
+        const grown = (level: number, lean = 1) => {
+          if (level === 3 && distant != null) return distant;
+          const index = shapes.push(growPlant(s, shape, level, lean)) - 1;
+          if (level === 3) distant = index;
+          return index;
+        };
         for (let level = 0; level < LEVELS; level++) {
           const range = rangeOf(s.height, level, LEVELS);
           if (range[0] >= range[3]) continue;
@@ -445,7 +462,8 @@ export class PlantField {
     }
     await breath();
     if (this.gone) return;
-    this.plants = plants;
+    const { x, y, h, size } = plants;
+    this.plants = { x, y, h, size };
     const { geometry, starts } = joined(shapes);
     for (const part of [...drawn, ...casting]) { part.count = shapes[part.start].index.length; part.start = starts[part.start]; }
     // the near ones first, to hide what stands behind them
@@ -521,6 +539,7 @@ export class PlantField {
 
   dispose() {
     this.gone = true;
+    this.leaving.abort();
     for (const flock of [this.drawn, this.casting]) if (flock) { (flock.meshes[0].material as THREE.Material).dispose(); flock.dispose(); }
     this.table?.dispose();
     leavesDone(this.sheet);

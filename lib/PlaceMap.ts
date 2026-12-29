@@ -282,7 +282,7 @@ export class PlaceMap extends ThreeMap {
     // Three omits the unused OPAQUE define and reuses the overlay program.
     // The overlay itself keeps its custom edge blending.
     tiles.groundMat.blending = THREE.NoBlending;
-    const landLook = dressGround(tiles.groundMat, inside.uniforms, level, this.yards, !!beside, tiles.overlayMats);
+    const landLook = dressGround(tiles.groundMat, inside.uniforms, level, this.yards, !!beside, tiles.overlayMats, place.year);
     this.river = dressWater(tiles.waterMat, inside.uniforms, level, !!beside);
     this.looks = [landLook, this.yards, this.river];
     pin(inside, 'seasonMode', 'summer');
@@ -363,7 +363,21 @@ export class PlaceMap extends ThreeMap {
     const sky = this.prepareShaders(sample);
     sample.material = [tiles.groundMat, this.meadow.groundColour(tiles.groundMat), tiles.waterMat, this.river.edgeMaterial()];
     const programs = new Set(this.prepareShaders(sample));
+    sample.material = this.meadow.overheadPasses;
+    this.prepareShaders(sample);
     sample.geometry.dispose();
+    this.prepareShaders(this.heaven);
+    // The final pass targets the canvas. Its program key differs from the
+    // offscreen passes, so submit it with the same target as the first frame.
+    const { postFx } = inside, bound = renderer.getRenderTarget(), previous = postFx.quad.material;
+    try {
+      renderer.setRenderTarget(null);
+      postFx.quad.material = this.level === 'high' ? postFx.final : postFx.finalSmooth;
+      renderer.compile(postFx.scene, postFx.camera);
+    } finally {
+      postFx.quad.material = previous;
+      renderer.setRenderTarget(bound);
+    }
     this.prepareShaders(this.meadow.group);
     this.prepareShaders(inside.sky.dome);
     const lighting = () => {
