@@ -6,7 +6,8 @@ import { FORUM, SNAPSHOTS } from '../lib/coimbra.ts';
 import { offReach } from '../lib/reach.ts';
 import { EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
 import { Flight, isThere, restBy, standOff, type Around, type Goal, type Pose } from '../lib/Flight.ts';
-import { marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
+import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
+import { cardOf, marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const short = (d: number) => ((d + 180) % 360 + 360) % 360 - 180, off = (a: Pose, b: Pose) => Math.hypot(...metresFrom(a.at, b.at));
@@ -50,7 +51,7 @@ const list = JSON.parse(readFileSync(new URL('../public/cards/index.json', impor
 for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands there has a mark, once, in three languages`, () => {
   const town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
   const volumes = town.monuments.map((m): Volume => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: FORUM, base: m.floor!, top: m.floor! + m.size[2], wide: m.size[0], front: m.turn })), signed = new Set(town.monuments.filter((m) => m.sign != null).map((m) => m.id));
-  const marks = marksOf(volumes, signed, list, year), ids = [...signed, ...marks.map((m) => m.id)], card = (v: Volume) => list.of[v.id] ?? list.of[v.site ?? ''];
+  const marks = marksOf(volumes, signed, list, year), ids = [...signed, ...marks.map((m) => m.id)], card = (v: Volume) => cardOf(list, v, year)!;
   assert.equal(new Set(ids).size, ids.length);
   const has = new Set([...volumes.filter((v) => signed.has(v.id)).map(card), ...marks.map((m) => m.id)]);
   for (const v of volumes) if (card(v)) assert.ok(has.has(card(v)), `${v.id} has a story but no mark`);
@@ -63,5 +64,17 @@ for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands
     if (expected) assert.deepEqual(pin?.at, p.at);
   }
   for (const m of marks) for (const l of ['en', 'pt', 'ru'] as const) assert.ok(m.name[l], `${m.id} ${l}`);
+});
+for (const { id, year } of SNAPSHOTS) test(`${year}: no building opens a card of other years, and each such one has its own words`, () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
+  const volumes = town.monuments.map((m): Volume => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: FORUM, base: m.floor!, top: m.floor! + m.size[2], wide: m.size[0], front: m.turn })), signed = new Set(town.monuments.filter((m) => m.sign != null).map((m) => m.id));
+  const marks = new Set(marksOf(volumes, signed, list, year, PLACES_TEXT).map((m) => m.id));
+  for (const v of volumes) {
+    const its = cardOf(list, v, year), p = its ? list.places![its] : undefined;
+    if (p) assert.ok(p.from <= year && year < (p.to ?? Infinity), `${v.id} opens ${its}`);
+    if (its || !(list.of[v.id] ?? list.of[v.site ?? ''])) continue;
+    assert.ok(PLACES_TEXT[v.id], `${v.id} stands outside the years of its card and has no words`);
+    assert.ok(signed.has(v.id) || marks.has(v.id), `${v.id} has words and no mark`);
+  }
 });
 test('the eye never ends lower than it can stand', () => assert.ok(restBy(from, goal, open).altitude > 20 + EYE));

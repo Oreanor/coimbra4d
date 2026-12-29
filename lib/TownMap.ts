@@ -136,6 +136,13 @@ export class TownMap extends PlaceMap {
       const middle = (m: (typeof data.monuments)[number]) => { const a = m.turn * Math.PI / 180, back = m.size[1] / 2; return toLngLat(m.at[0] - Math.sin(a) * back, m.at[1] + Math.cos(a) * back); };
       this.signs = data.monuments.filter((m) => m.sign != null).map((m) => ({ id: m.id, trust: m.trust, source: m.source, site: m.site, at: middle(m), top: m.floor + m.sign! }));
       this.volumes = data.monuments.map((m) => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: middle(m), base: m.floor, top: m.floor + Math.max(LEAST, m.size[2]), wide: Math.max(m.size[0], m.size[1]), front: m.turn }));
+      // (the old aqueduct is a wall, not a building: its name hangs over the middle of its arches; the later one has its sign on the arch of honour)
+      const old = data.walls.find((w) => w.id === 'aqueduct-old');
+      if (typeof old?.level === 'number' && typeof old.height === 'number') {
+        const a = old.line[1], b = old.line[2], at = toLngLat((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), its = { id: old.id, trust: old.trust, source: old.source, site: old.site, at };
+        this.signs.push({ ...its, top: old.level + 3 });
+        this.volumes.push({ ...its, base: old.level - old.height, top: old.level, wide: 60, front: 199.7 });
+      }
       this.Town = drawn;
       this.deckOf = ways.deckOf;
       this.data = data;

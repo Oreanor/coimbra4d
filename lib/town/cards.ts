@@ -32,6 +32,8 @@ export type Card = {
   stands: 'whole' | 'altered' | 'part' | 'ruin' | 'gone';
   /** the volumes and places of data/monuments.json and data/sites.json it tells of, besides those that bear its own id */
   of?: string[];
+  /** it tells of several buildings at once: the words of the one that was touched (placeTexts.ts) go before the story of them all */
+  group?: boolean;
   /** its first year and, if it is gone, its last */
   from: number; to?: number;
   /** two sentences: what it was, and why one should care */

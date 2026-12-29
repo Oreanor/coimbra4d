@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import type { Lang } from '@/i18n/messages';
 import { CARD, UI, say } from '../lib/texts';
 import { Panel, SURENESS } from './Panel';
-import { tellIn, type Card, type Fact, type Moment, type Sure } from '../lib/town/cards';
+import { tellIn, type Card, type Fact, type Moment, type Sure, type Text } from '../lib/town/cards';
 
 // The story of a place, told as of the year one stands in (lib/town/cards.ts): what has been by then, whose it is, what is still to come.
 
@@ -19,7 +19,7 @@ const estateView: Record<string, number> = {
   'quinta-do-loreto': 1750, 'quinta-do-seminario-sao-martinho': 1763,
 };
 
-export default function PlaceCard({ card, needsModel, year, now, lang, onClose, style }: { card: Card; needsModel: boolean; year: number; now: boolean; lang: Lang; onClose: () => void; style?: CSSProperties }) {
+export default function PlaceCard({ card, own, needsModel, year, now, lang, onClose, style }: { card: Card; /** what is told of the very building that was touched, if the card is of several */ own?: { name: Text; about: Text; today: Text }; needsModel: boolean; year: number; now: boolean; lang: Lang; onClose: () => void; style?: CSSProperties }) {
   const [whole, setWhole] = useState(false), told = tellIn(card, year), head = { fontWeight: 600, margin: '14px 0 4px' } as const;
   useEffect(() => setWhole(false), [card.id]);
   const sign = (f: Fact) => <span title={`${say(CARD.sure[f.sure], lang)}: ${f.src.map((id) => card.sources.find((s) => s.id === id)?.title ?? id).join('; ')}`} style={{ display: 'inline-block', width: 8, height: 8, marginLeft: 6, borderRadius: 4, background: SURE_COLOR[f.sure] }} />;
@@ -38,6 +38,7 @@ export default function PlaceCard({ card, needsModel, year, now, lang, onClose, 
     under={say(CARD.state[now && told.state === 'stands' ? card.stands === 'gone' ? 'gone' : card.stands : told.state], lang)}>
       {card.atSure === 'about' && <div>≈ {say(UI.approximateSite, lang)}</div>}
       {needsModel && told.state === 'stands' && <div>◇ {say(UI.needsModel, lang)}</div>}
+      {own && <><div style={{ ...head, marginTop: 0 }}>{say(own.name, lang)}</div><div>{say(own.about, lang)}</div><div style={{ margin: '8px 0 16px' }}><b>{say(UI.today, lang)}.</b> {say(own.today, lang)}</div></>}
       <div>{say(card.short, lang)}</div>
       {estate && comparison}
       {!now && told.owner && <div style={{ marginTop: 10 }}><b>{say(CARD.owner, lang, { year })}.</b> {say(told.owner.who, lang)}{sign(told.owner)}</div>}

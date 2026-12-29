@@ -10,8 +10,8 @@ type Words = Record<'en' | 'pt' | 'ru', string>;
 interface Signed { id: string; from: number; to?: number; sign?: unknown }
 const VOLUMES: Signed[] = JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8'));
 const SIGNED = VOLUMES.filter((m) => m.sign != null);
-/** What has words and no volume of its own: the river, which has a sign in every year. */
-const NO_VOLUME = ['mondego'];
+/** What has words and no volume of its own: the river, which has a sign in every year, and the old aqueduct, which is a wall. */
+const NO_VOLUME = ['mondego', 'aqueduct-old'];
 /** Portuguese names that are the English ones too. Any other name alike in both has been left untranslated. */
 const SAME_NAME = ['mondego', 'sao-joao-old', 'astoria'];
 
@@ -40,8 +40,9 @@ const agree = (where: string, text: Words) => { for (const lang of ['pt', 'ru'] 
 test('every sign in the town has its words', () => {
   assert.ok(SIGNED.length > 50);
   for (const { id } of SIGNED) assert.ok(PLACES_TEXT[id], `${id} has a sign and no words`);
-  const known = new Set([...SIGNED.map((m) => m.id), ...NO_VOLUME]);
-  for (const id of Object.keys(PLACES_TEXT)) assert.ok(known.has(id), `${id} has words and no sign`);
+  // (a building without a sign may have words too: it gets a mark when no card tells of its year, lib/town/markers.ts)
+  const known = new Set([...VOLUMES.map((m) => m.id), ...NO_VOLUME]);
+  for (const id of Object.keys(PLACES_TEXT)) assert.ok(known.has(id), `${id} has words and is not there`);
 });
 
 test('the words of a place are whole in three languages', () => {

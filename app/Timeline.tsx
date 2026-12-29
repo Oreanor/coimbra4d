@@ -42,7 +42,8 @@ import type { Card } from '../lib/town/cards';
 import { FreeEye, hiddenByLand, metresFrom } from '../lib/FreeEye';
 import { dragLook } from '../lib/mouseLook';
 import { Flight, isThere, type Goal } from '../lib/Flight';
-import { marksOf, type CardList } from '../lib/town/markers';
+import { cardOf, marksOf, type CardList } from '../lib/town/markers';
+import { PLACES_TEXT } from '../lib/town/placeTexts';
 import { Passage } from '../lib/passage/Passage';
 import { Patience } from '../lib/passage/patience';
 import { TRUST, UI, placeText, say, townAndTime, yearText } from '../lib/texts';
@@ -87,8 +88,8 @@ const namesOf = (map: TownMap, year: number, list: CardList): Named[] => {
   const bodies = new Map(map.volumes.map((v) => [v.id, v])), signed = new Set(map.signs.map((s) => s.id));
   const then = SNAPSHOTS[year].year;
   const signs = map.signs.filter((sign) => !givesWay(sign.id, signed))
-    .map((sign) => { const v = bodies.get(sign.id); return {  ...named(sign), approximate: list.places?.[list.of[sign.id] ?? list.of[sign.site ?? '']]?.sure === false, called: nameThen(sign.id, then), base: v?.base, wide: v?.wide, front: v?.front }; });
-  const marks = marksOf(map.volumes, signed, list, then).map((it) => ({ ...it, source: { text: it.source } }));
+    .map((sign) => { const v = bodies.get(sign.id); return {  ...named(sign), approximate: list.places?.[cardOf(list, sign, then) ?? '']?.sure === false, called: nameThen(sign.id, then), base: v?.base, wide: v?.wide, front: v?.front }; });
+  const marks = marksOf(map.volumes, signed, list, then, PLACES_TEXT).map((it) => ({ ...it, source: { text: it.source } }));
   return [...signs, ...marks, ...(map.signs.length ? RIVER_NAME : year ? [] : PLACES).map((it) => it.id === 'mondego' ? { ...it, trust: riverTrust(then) } : it)];
 };
 /** a mark farther off than this stays a dot, m: only the great names are written out from afar; and a near mark gives way to a name so much farther */
@@ -181,15 +182,15 @@ export default function Timeline() {
     passage.current?.showHouses(next);
   }, []);
   // the stories of the places (public/cards): one stays open while the years change, for it is told of each of them
-  const [card, setCard] = useState<Card | null>(null), cards = useRef<CardList>({ of: {} });
+  const [card, setCard] = useState<Card | null>(null), [touched, setTouched] = useState(''), cards = useRef<CardList>({ of: {} });
   useEffect(() => { void fetch(asset('/cards/index.json')).then((r) => r.ok ? r.json() : null).then((list) => { if (list) cards.current = list; }).catch(() => {}); }, []);
   // (only the last one asked for is shown, however late the answer to an earlier one comes)
   const wanted = useRef(0), [lost, setLost] = useState(false), drop = useCallback(() => { wanted.current++; setLost(false); setCard(null); }, []);
-  const show = useCallback((id: string, site?: string, place?: Named) => {
-    const turn = ++wanted.current, its = cards.current.of[id] ?? (site ? cards.current.of[site] : undefined);
+  const show = useCallback((id: string, site: string | undefined, year: number, place?: Named) => {
+    const turn = ++wanted.current, its = cardOf(cards.current, { id, site }, year);
     setLost(false);
     if (!its) { if (place) { setCard(null); setOpen(place); } return; }
-    void fetch(asset(`/cards/${its}.json`)).then((r) => { if (!r.ok) throw new Error(`card ${its}: ${r.status}`); return r.json() as Promise<Card>; }).then((it) => { if (turn === wanted.current) { setOpen(null); setCard(it); } })
+    void fetch(asset(`/cards/${its}.json`)).then((r) => { if (!r.ok) throw new Error(`card ${its}: ${r.status}`); return r.json() as Promise<Card>; }).then((it) => { if (turn === wanted.current) { setOpen(null); setTouched(id); setCard(it); } })
       .catch((error) => { console.warn('[timeline]', error); if (turn !== wanted.current) return; setCard(null); if (place) setOpen(place); setLost(true); });
   }, []);
   const signs = useRef(new Map<string, HTMLButtonElement>()), onName = useRef<(id: string) => void>(() => {});
@@ -282,7 +283,7 @@ export default function Timeline() {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     // Keep the old panels in place while they fade, then load the new story during the flight.
     let pending: { place: Named; after: number } | null = null;
-    const story = (it: Named) => show(it.id, it.site, it.name ? undefined : it);
+    const story = (it: Named) => show(it.id, it.site, SNAPSHOTS[point].year, it.name && !Object.hasOwn(PLACES_TEXT, it.id) ? undefined : it);
     onName.current = (id) => {
       const it = shown.find((p) => p.id === id);
       if (!it) return;
@@ -495,7 +496,7 @@ export default function Timeline() {
         if (its) return;
       }
       const it = years.front.pick(...at);
-      if (it) show(it.id, it.site, shown.find((p) => p.id === it.id));
+      if (it) show(it.id, it.site, SNAPSHOTS[point].year, shown.find((p) => p.id === it.id));
     };
     const wheel = (e: WheelEvent) => { e.preventDefault(); eye.flight = null; away(); const was = eye.at, wasAlt = eye.altitude; eye.rise(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) * Math.max(0.01, eye.height * 0.0012)); eye.hold(years, was, wasAlt); };
     const rest = () => { down.clear(); release(); if (timeHeld) hideFaceSoon(); };
@@ -603,7 +604,7 @@ export default function Timeline() {
     </div>
     {face && <ClockFace year={snapshot.year} from={face.from} to={face.to} leaving={face.out} lang={lang} />}
     {ready && keysShown && <KeysPanel hour={clock(hour)} lang={lang} onClose={() => setKeysShown(false)} />}
-    {card && <PlaceCard card={card} needsModel={names.some((it) => it.id === card.id && it.needsModel && !it.gone)} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
+    {card && <PlaceCard card={card} own={card.group ? PLACES_TEXT[touched] : undefined} needsModel={names.some((it) => it.id === card.id && it.needsModel && !it.gone)} year={snapshot.year} now={point === SNAPSHOTS.length - 1} lang={lang} onClose={drop} style={third} />}
     {open && about && <Panel of={open.id} name={say(about.name, lang)} under={say(TRUST[open.trust], lang)} underColor={TRUST_COLOR[open.trust]} lang={lang} onClose={() => setOpen(null)} style={third}
       story={`${say(about.name, lang)}. ${say(about.about, lang)} ${say(UI.today, lang)}. ${say(about.today, lang)}`}>
       <div>{say(about.about, lang)}</div>

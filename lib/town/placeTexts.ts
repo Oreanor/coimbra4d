@@ -2824,4 +2824,175 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Она стоит над рынком. В начале 2026 года склон рядом сполз, часовня устояла. Мы рисовали её по фотографиям того года; высоты измерены по ним и могут отличаться на 40 см.',
     },
   },
+
+  // ---- what stood on a spot before or after the place its card tells of ----------------
+  'aqueduct-old': {
+    name: { en: 'Old aqueduct', pt: 'Aqueduto antigo', ru: 'Старый акведук' },
+    about: {
+      en: 'The Romans brought spring water along the ridge to the top of the hill. The aqueduct served for many centuries: water still came by it in 1528 and 1537. A view drawn in 1566 or 1567 shows its row of arches whole. That its piers stood just where the later ones stand is a guess.',
+      pt: 'Os Romanos trouxeram água das nascentes pela cumeada até ao alto da colina. O aqueduto serviu muitos séculos: em 1528 e 1537 ainda trazia água. Uma vista desenhada em 1566 ou 1567 mostra a fila de arcos inteira. Que os pilares estivessem no lugar exato dos posteriores é uma suposição.',
+      ru: 'Римляне провели родниковую воду по гребню на вершину холма. Акведук служил много веков: вода шла по нему ещё в 1528 и 1537 годах. На виде, нарисованном в 1566 или 1567 году, ряд арок цел. Что опоры стояли точно на месте нынешних, предположено.',
+    },
+    today: {
+      en: 'King Sebastião had it renewed in 1568–70. The tablets speak of a new work on old traces; the historian Jorge de Alarcão thinks it was a repair. Those arches still stand by the Botanic Garden.',
+      pt: 'D. Sebastião mandou renová-lo em 1568–70. As lápides falam de obra nova sobre vestígios antigos; o historiador Jorge de Alarcão pensa que foi uma reparação. Esses arcos ainda estão de pé junto ao Jardim Botânico.',
+      ru: 'Король Себаштиан велел обновить его в 1568–70 годах. Плиты говорят о новой постройке на старых следах, а историк Жорже де Аларкан считает, что это был ремонт. Те арки и теперь стоят у Ботанического сада.',
+    },
+  },
+  'castellum-aquae': {
+    name: { en: 'Water house', pt: 'Casa da água', ru: 'Водораспределитель' },
+    about: {
+      en: 'Here the water of the aqueduct may have been shared out among the pipes of the town. The historian Jorge de Alarcão looks for such a house near this spot. Nothing of it was dug up: its place, size and look are a guess.',
+      pt: 'Aqui a água do aqueduto talvez se repartisse pelos canos da cidade. O historiador Jorge de Alarcão procura uma casa destas perto deste sítio. Nada dela se escavou: o lugar, o tamanho e o aspeto são uma suposição.',
+      ru: 'Здесь воду из акведука могли распределять по трубам города. Историк Жорже де Аларкан ищет такую постройку поблизости. Её не раскопали: место, размер и вид предположены.',
+    },
+    today: {
+      en: 'Nothing of it is to be seen. The spot is by today’s Largo D. Dinis.',
+      pt: 'Nada se vê dela. O sítio fica junto ao atual Largo D. Dinis.',
+      ru: 'От неё ничего не видно. Это место у нынешней площади Ларгу-Дон-Диниш.',
+    },
+  },
+  'water-late': {
+    name: { en: 'Remains of the water house', pt: 'Restos da casa da água', ru: 'Остатки водораспределителя' },
+    about: {
+      en: 'If a Roman house for sharing out the water stood here, its low walls may have outlived it. Whether water still came in these years is not known. The place, the size and the state of the walls are a guess.',
+      pt: 'Se aqui houve uma casa romana para repartir a água, os muros baixos podem ter-lhe sobrevivido. Não se sabe se nestes anos a água ainda chegava. O lugar, o tamanho e o estado dos muros são uma suposição.',
+      ru: 'Если здесь стоял римский водораспределитель, от него могли остаться низкие стены. Шла ли в эти годы вода, неизвестно. Место, размер и состояние стен предположены.',
+    },
+    today: {
+      en: 'Nothing of it was dug up. The spot is by today’s Largo D. Dinis.',
+      pt: 'Nada dela se escavou. O sítio fica junto ao atual Largo D. Dinis.',
+      ru: 'При раскопках её не нашли. Это место у нынешней площади Ларгу-Дон-Диниш.',
+    },
+  },
+  'roadside-late': {
+    name: { en: 'Old stones by the road', pt: 'Pedras antigas junto à estrada', ru: 'Старые камни у дороги' },
+    about: {
+      en: 'Roman gravestones were later built into walls near the castle, so some may still have stood by the road in these years. These few worn stones are a guess. No burial ground was dug up here.',
+      pt: 'Lápides romanas foram mais tarde metidas em muros perto do castelo, por isso algumas podiam ainda estar junto à estrada nestes anos. Estas poucas pedras gastas são uma suposição. Não se escavou aqui nenhuma necrópole.',
+      ru: 'Римские надгробия позже вложили в стены возле замка, так что в эти годы часть их могла ещё стоять у дороги. Эти несколько стёртых камней предположены. Кладбища здесь не раскопали.',
+    },
+    today: {
+      en: 'Nothing of them is to be seen here.',
+      pt: 'Aqui não se vê nada delas.',
+      ru: 'Здесь от них ничего не видно.',
+    },
+  },
+  'baths-late': {
+    name: { en: 'Remains of the baths', pt: 'Restos das termas', ru: 'Остатки бань' },
+    about: {
+      en: 'Baths in this valley are on record in the 11th century. They may have been Roman ones, and then low walls and the brick posts of a heated floor could have been left here. Both their age and what was left of them are a guess.',
+      pt: 'Há notícia de banhos neste vale no século XI. Podiam ser romanos, e então teriam ficado aqui muros baixos e os pilares de tijolo de um chão aquecido. Tanto a idade como o que restava são uma suposição.',
+      ru: 'Бани в этой долине упоминаются в XI веке. Они могли быть римскими, и тогда здесь оставались бы низкие стены и кирпичные столбики тёплого пола. И возраст бань, и их сохранность предположены.',
+    },
+    today: {
+      en: 'The monastery of Santa Cruz was founded here in the 12th century.',
+      pt: 'O mosteiro de Santa Cruz foi fundado aqui no século XII.',
+      ru: 'В XII веке здесь основали монастырь Санта-Круш.',
+    },
+  },
+  'botanic-old-chapel': {
+    name: { en: 'Old chapel of the monks', pt: 'Capela velha dos monges', ru: 'Старая часовня монахов' },
+    about: {
+      en: 'A small chapel in the shape of a cross, on the land of the Benedictine college. It is drawn on a map of 1772–73, when it already served as a hothouse. When it was built is not known: that it stood in 1660, its walls and its roof are a guess.',
+      pt: 'Uma pequena capela em cruz, nas terras do colégio dos Beneditinos. Está desenhada numa planta de 1772–73, quando já servia de estufa. Não se sabe quando foi construída: que existisse em 1660, as paredes e o telhado são uma suposição.',
+      ru: 'Маленькая часовня в форме креста на земле бенедиктинской коллегии. Она есть на плане 1772–73 годов, когда уже служила теплицей. Когда её построили, неизвестно: что она стояла в 1660 году, её стены и крыша предположены.',
+    },
+    today: {
+      en: 'It is gone. The Botanic Garden was laid out here from 1774.',
+      pt: 'Desapareceu. O Jardim Botânico foi traçado aqui a partir de 1774.',
+      ru: 'Её больше нет. С 1774 года здесь разбивали Ботанический сад.',
+    },
+  },
+  'botanic-old-yard': {
+    name: { en: 'Yard of the old chapel', pt: 'Pátio da capela velha', ru: 'Двор старой часовни' },
+    about: {
+      en: 'A wall with two gaps closed the yard round the chapel. It is on the map of 1772–73. That it stood in 1660 is likely; its height is a guess.',
+      pt: 'Um muro com duas aberturas fechava o pátio em volta da capela. Está na planta de 1772–73. É provável que existisse em 1660; a altura é uma suposição.',
+      ru: 'Двор вокруг часовни окружала стена с двумя проходами. Она есть на плане 1772–73 годов. В 1660 году она, вероятно, уже стояла, высота предположена.',
+    },
+    today: {
+      en: 'It is gone. The Botanic Garden lies here.',
+      pt: 'Desapareceu. Aqui fica o Jardim Botânico.',
+      ru: 'Её больше нет, здесь Ботанический сад.',
+    },
+  },
+  'botanic-old-bounds': {
+    name: { en: 'Wall of the monks’ land', pt: 'Muro das terras dos monges', ru: 'Ограда монастырской земли' },
+    about: {
+      en: 'It closed the ground on the north and east, as the map of 1772–73 shows. That it stood in 1660 is likely; its height is a guess.',
+      pt: 'Fechava o terreno a norte e a nascente, como mostra a planta de 1772–73. É provável que existisse em 1660; a altura é uma suposição.',
+      ru: 'Она закрывала участок с севера и востока, как показывает план 1772–73 годов. В 1660 году она, вероятно, уже стояла, высота предположена.',
+    },
+    today: {
+      en: 'It is gone. The terraces of the Botanic Garden lie here.',
+      pt: 'Desapareceu. Aqui ficam os terraços do Jardim Botânico.',
+      ru: 'Её больше нет, здесь террасы Ботанического сада.',
+    },
+  },
+  'botanic-old-house': {
+    name: { en: 'House by the threshing floor', pt: 'Casa junto à eira', ru: 'Дом у тока' },
+    about: {
+      en: 'A house of two rooms by the floor where grain was threshed. It is on the map of 1772–73. That it stood in 1660 is likely; its walls, door and roof are a guess.',
+      pt: 'Uma casa de duas divisões junto à eira onde se debulhava o cereal. Está na planta de 1772–73. É provável que existisse em 1660; as paredes, a porta e o telhado são uma suposição.',
+      ru: 'Дом из двух комнат у площадки, где молотили зерно. Он есть на плане 1772–73 годов. В 1660 году он, вероятно, уже стоял; стены, дверь и крыша предположены.',
+    },
+    today: {
+      en: 'It is gone. The Botanic Garden lies here.',
+      pt: 'Desapareceu. Aqui fica o Jardim Botânico.',
+      ru: 'Его больше нет, здесь Ботанический сад.',
+    },
+  },
+  'botanic-cool-house': {
+    name: { en: 'Cool house of the monks', pt: 'Casa fresca dos monges', ru: 'Прохладный домик монахов' },
+    about: {
+      en: 'A small vaulted house over a spring, where the Benedictines could sit in the cool. It is of the 17th century. Its size and its vault follow descriptions and are partly a guess.',
+      pt: 'Uma pequena casa abobadada sobre uma nascente, onde os Beneditinos podiam estar à fresca. É do século XVII. O tamanho e a abóbada seguem descrições e são em parte uma suposição.',
+      ru: 'Маленький сводчатый домик над родником, где бенедиктинцы могли посидеть в прохладе. Он построен в XVII веке. Размер и свод показаны по описаниям и отчасти предположены.',
+    },
+    today: {
+      en: 'It stands in the wood of the Botanic Garden and is called the chapel of São Bento.',
+      pt: 'Está na mata do Jardim Botânico e chama-se capela de São Bento.',
+      ru: 'Он стоит в лесу Ботанического сада и зовётся часовней Сан-Бенту.',
+    },
+  },
+  'porcos-building-low': {
+    name: { en: 'House between the roads', pt: 'Casa entre as estradas', ru: 'Дом между дорогами' },
+    about: {
+      en: 'A small building between two roads, on the maps from about 1845 to 1919. No map says what it was. Its look is a guess.',
+      pt: 'Um pequeno edifício entre duas estradas, nas plantas de cerca de 1845 a 1919. Nenhuma diz o que era. O aspeto é uma suposição.',
+      ru: 'Небольшое здание между двумя дорогами, есть на картах примерно с 1845 по 1919 год. Чем оно было, карты не говорят. Вид предположен.',
+    },
+    today: {
+      en: 'It is gone. A later house stands on the plot.',
+      pt: 'Desapareceu. No terreno está uma casa posterior.',
+      ru: 'Его больше нет, на участке стоит более поздний дом.',
+    },
+  },
+  'beira-road-long-house': {
+    name: { en: 'Long house by the Beira road', pt: 'Casa comprida da estrada da Beira', ru: 'Длинный дом у дороги на Бейру' },
+    about: {
+      en: 'A building some 35 metres long by the old road to Beira. It is on the maps from about 1845 to 1934. No map says what it was. Its height, door and roof are a guess.',
+      pt: 'Um edifício de uns 35 metros junto à velha estrada da Beira. Está nas plantas de cerca de 1845 a 1934. Nenhuma diz o que era. A altura, a porta e o telhado são uma suposição.',
+      ru: 'Здание длиной около 35 метров у старой дороги на Бейру. Оно есть на картах примерно с 1845 по 1934 год. Чем оно было, карты не говорят. Высота, дверь и крыша предположены.',
+    },
+    today: {
+      en: 'It is gone. When it was pulled down is not known.',
+      pt: 'Desapareceu. Não se sabe quando foi demolida.',
+      ru: 'Его больше нет. Когда его снесли, неизвестно.',
+    },
+  },
+  'theatre-sousa-bastos': {
+    name: { en: 'Sousa Bastos Theatre', pt: 'Teatro Sousa Bastos', ru: 'Театр Соза Баштуш' },
+    about: {
+      en: 'It opened on 15 June 1914 in place of the Dom Luís theatre, and that one had taken the place of the church of São Cristóvão. It closed in 1978 and fell to ruin.',
+      pt: 'Abriu a 15 de junho de 1914 no lugar do Teatro D. Luís, que por sua vez ocupara o da igreja de São Cristóvão. Fechou em 1978 e ficou em ruína.',
+      ru: 'Он открылся 15 июня 1914 года на месте театра Дона Луиша, а тот стоял на месте церкви Сан-Криштован. В 1978 году театр закрылся и пришёл в упадок.',
+    },
+    today: {
+      en: 'Its empty shell stands. In October 2026 the town council said that a design was being tendered to turn it into homes at fair rents.',
+      pt: 'Resta a carcaça vazia. Em outubro de 2026 a Câmara disse que estava em concurso o projeto para o transformar em habitação a custos acessíveis.',
+      ru: 'Осталась пустая коробка. В октябре 2026 года город сообщил, что идёт конкурс на проект: здесь хотят устроить доступное жильё.',
+    },
+  },
 };
