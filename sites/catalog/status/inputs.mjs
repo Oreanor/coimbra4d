@@ -17,7 +17,7 @@ const files = [
   ...['locale.js','section-labels.js','sections.js','sections.css'].map(f=>'sites/catalog/'+f),
   'lib/coimbra.ts', 'lib/town/years.ts', 'lib/town/placeTexts.ts',
   'scripts/town/outlines.mjs', 'scripts/town/plots.mjs', 'scripts/town/evidence.mjs',
-  ...[...scripts,'template.html','style.css','parts.tsv','build.mjs','inputs.mjs','data.mjs','gaps.mjs'].map(f=>'sites/catalog/status/'+f),
+  ...[...scripts,'labels.js','template.html','style.css','parts.tsv','build.mjs','inputs.mjs','data.mjs','gaps.mjs'].map(f=>'sites/catalog/status/'+f),
   ...YEARS.map(({id})=>'public/'+id+'/town.json.gz'),
 ];
 

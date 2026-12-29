@@ -134,3 +134,23 @@ test('Check only metadata, skip unchanged or unfinished reports, remember view b
   assert.equal(saved.view.scale,2);
   assert.equal(saved.view.fields.object,'Sofia');
 });
+
+test('Status UI switches Russian, English and Portuguese using the embedded dictionaries',()=>{
+  const html=readFileSync('sites/catalog/status.html','utf8');
+  const data=JSON.parse(html.split('<script id="data" type="application/json">')[1].split('</script>')[0]);
+  const ui=html.split('<script data-section="status">')[1].split('</script>')[0];
+  const context={window:{},places:data.places,locale:{lang:'ru'}};
+  runInNewContext(ui.slice(ui.indexOf('window.sectionLabels ='),ui.lastIndexOf('(() => {'))+
+    'const labels=window.sectionLabels;'+ui.slice(ui.indexOf('const clean ='),ui.indexOf('function update(node,attr)')),context);
+  const samples=['Сколько объектов подлежит проверке','В работе','133 сверено · 436 в работе',
+    'Достоверность · 1934 год','Участок № 42','Сканы периодики','Возможно, тот же дом · фасад не сверён'];
+  for(const lang of ['en','pt','ru']){
+    context.locale.lang=lang;
+    for(const text of samples){
+      const result=context.translate(text);
+      if(lang==='ru') assert.equal(result,text);
+      else assert.doesNotMatch(result,/[а-яё]/i);
+    }
+    assert.equal(context.translate('В работе'),{ru:'В работе',en:'In progress',pt:'Em curso'}[lang]);
+  }
+});

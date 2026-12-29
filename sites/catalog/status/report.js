@@ -75,7 +75,7 @@ function renderObjects(reset=true) {
   const columns=year?[year]:years;
   const found=(waiting?queue:places).filter(s=>{
     const parts=waiting?[]:partsIn(s,year);
-    if(query&&!norm([s.ru,s.pt,s.id,...parts.flatMap(p=>[p.name,p.id,p.pt])].join(' ')).includes(query))return false;
+    if(query&&!norm([s.ru,s.en,s.pt,s.id,...parts.flatMap(p=>[p.name,p.id,p.pt,p.en])].join(' ')).includes(query))return false;
     if(waiting)return true;
     if(!parts.length)return false;
     if(level==='early')return parts.some(p=>detailed(p)&&(year?year<2026:p.years.some(y=>y<2026)));

@@ -26,7 +26,7 @@ const preview = exported && process.argv.includes('--live') && existsSync('sites
   journalInputs.every(f=>existsSync(f)) && journalInputs.some(f=>statSync(f).mtimeMs>exported);
 const data = snapshot(preview ? JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',
   ['-X','utf8','sites/catalog/usage.py','--status'],{windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024})) : undefined);
-const ui = ['locale.js', 'section-labels.js', 'sections.js'].map(file=>read('../'+file)).join('\n');
+const ui = ['locale.js', 'section-labels.js', 'status/labels.js', 'sections.js'].map(file=>read('../'+file)).join('\n');
 new Script(ui);
 const html = read('template.html')
   .replace('</head>',()=>'<style>'+read('../sections.css')+'</style></head>')

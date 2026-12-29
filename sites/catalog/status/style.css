@@ -54,6 +54,9 @@ h3{font-size:23px}
 .switch [aria-pressed=true]{color:white;background:var(--green);box-shadow:0 1px 3px #003d3122}
 .legend{gap:10px 21px;flex-wrap:wrap;font-size:13px;color:#47534d}
 .legend span{gap:7px}
+.legend .workKey{display:flex;align-items:center;gap:6px;color:#174eae;background:#eaf1ff;border-radius:6px;padding:5px 8px;font-size:inherit}
+.legend .workKey:hover{background:#d7e6ff}
+.legend .workKey[hidden]{display:none}
 .line{width:20px;height:4px;border-radius:6px}
 .checked{background:#006447}
 .seen{background:#249f98}
@@ -133,6 +136,7 @@ select{max-width:100%;height:41px}
 #key{margin-bottom:13px}
 .cell{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px}
 .cell:not(.legend i):not(td i){margin-right:9px}
+html:not([lang=ru]) .candidate span,html[lang=pt-PT] #matrix button small{display:none}
 .tableBox{overflow:auto}
 #facades{padding:18px;margin:20px 0}
 #facades td{color:inherit}
@@ -234,3 +238,4 @@ main.wrap{width:100%}#gaps{margin:0}
 .ask [lang=pt]{padding:0;margin:0;background:white}
 #gapsList .ask [lang=pt] p{font:11pt/1.36 Arial;margin-top:6px}
 }
+.workStatus{color:#174eae;font-weight:700}

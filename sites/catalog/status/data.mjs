@@ -172,7 +172,7 @@ export function snapshot(rows = exportedJournal()) {
       if (!parts.has(key)) {
         const name = PLACES_TEXT[m.id]?.name;
         parts.set(key,{ id:m.id, site:m.site, name:name?.ru || evidence.get(m.id) || labels.get(m.id) || m.id,
-          pt:name?.pt, level:m.model, trust:m.trust, years:[] });
+          en:name?.en, pt:name?.pt, level:m.model, trust:m.trust, years:[] });
       }
       parts.get(key).years.push(year);
     }

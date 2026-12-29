@@ -50,10 +50,11 @@ $('street').oninput=()=>{selected=hover='';streetList();draw()};
 $('street').onkeydown=e=>{if(e.key==='Enter')$('streetList').querySelector('.streetRow')?.click()};
 function hit(x,y){
   const at=world(x,y);
-  if(historical){
+  if(historical||scene.working.length){
     ctx.save();ctx.resetTransform();
-    const house=scene.buildings.findLast(b=>Math.abs(b.x-at[0])<240&&Math.abs(b.y-at[1])<240&&ctx.isPointInPath(b.shape,...at,'evenodd'));
-    ctx.restore();return house;
+    const house=(historical?scene.buildings:scene.working).findLast(b=>Math.abs(b.x-at[0])<240&&Math.abs(b.y-at[1])<240&&ctx.isPointInPath(b.shape,...at,'evenodd'));
+    ctx.restore();
+    if(historical||house)return house;
   }
   let best=10/scale,name='';
   for(const r of roads){
@@ -79,11 +80,11 @@ canvas.onpointermove=e=>{
   if(drag){
     cx=drag.cx+(drag.x-x)/scale;cy=drag.cy+(drag.y-y)/scale;draw();return;
   }
-  const item=hit(x,y),name=historical?'':item;
+  const item=hit(x,y),name=typeof item==='string'?item:'';
   if(hover!==name){hover=name;draw()}
   tip.hidden=!item;
   if(item){
-    tip.textContent=historical?item.title+' · '+grades[item.grade]:item;
+    tip.textContent=item.working?item.title+' · В работе':historical?item.title+' · '+grades[item.grade]:item;
     tip.style.left=Math.max(6,Math.min(x+15,width-tip.offsetWidth-6))+'px';
     tip.style.top=Math.max(5,y-tip.offsetHeight-9)+'px';
   }
@@ -96,7 +97,13 @@ canvas.onpointerup=e=>{
   drag=null;tip.hidden=true;
   if(!click)return;
   const item=hit(e.offsetX,e.offsetY);
-  if(historical){pick=item;describe();draw()}
+  if(!historical&&item?.working){
+    $('timeline').dataset.year='2026';
+    showMode(true);
+    pick=scene.working.find(b=>b.title===item.title);
+    describe();draw();
+  }
+  else if(historical){pick=item;describe();draw()}
   else if(item)openStreet(item);
 };
 canvas.addEventListener('wheel',e=>{

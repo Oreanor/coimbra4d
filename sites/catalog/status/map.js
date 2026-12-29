@@ -73,6 +73,16 @@ for(const view of map.views){
   if(segment && segment.dist<=(view.camera?35:65)) view.shape=interval(segment.line,segment.along);
   sectionsByMark[mark(view.status)].push(view);
 }
+const workPlots=new Set(map.inProgress);
+const workColor='#2866d1';
+for(const legend of [$('streetKey'),$('trustKey')]){
+  const button=document.createElement('button');
+  button.className='workKey';
+  button.innerHTML=`<i class="cell" style="background:${workColor}"></i>В работе <b>${fmt(workPlots.size)}</b>`;
+  button.disabled=!workPlots.size;
+  button.onclick=()=>fit(scene.working.map(b=>[b.x,b.y]));
+  legend.prepend(button);
+}
 function setScene(){
   const data=layers[year];
   const probable=new Set(data.facades.probable);
@@ -80,9 +90,10 @@ function setScene(){
     const [grade,reason]=codes[code];
     const title=typeof id==='string'?placeName.get(id)||id:id!=null?'Участок № '+id:'Рядовой дом';
     const possible=probable.has(id);
-    return {grade,title,possible,reason:reason+(possible?' Возможно, тот же дом, что в 2026 году. Фасад этой эпохи ещё не сверён.':''),shape:polygons([ring,...holes]),x:ring[0],y:ring[1]};
+    const working=year===2026&&workPlots.has(id);
+    return {grade,title,possible,working,reason,shape:polygons([ring,...holes]),x:ring[0],y:ring[1]};
   });
-  scene={buildings, water:data.water.map(polygons), green:data.green.map(polygons),
+  scene={buildings, working:buildings.filter(b=>b.working), water:data.water.map(polygons), green:data.green.map(polygons),
     roads:year===2026?roads.map(r=>r.shape):data.roads.map(r=>area(r))};
   pick=null;
   const n=data.houses.length;
@@ -95,7 +106,7 @@ function setScene(){
   describe();
 }
 function describe(){
-  $('picked').innerHTML=pick?`<h3>${esc(pick.title)}</h3><b><i class="cell ${pick.grade}"></i>${grades[pick.grade]}</b><p>${esc(pick.reason)}</p>`:
+  $('picked').innerHTML=pick?`<h3>${esc(pick.title)}</h3>${pick.working?'<p class="workStatus">В работе</p>':''}<b><i class="cell ${pick.grade}"></i>${grades[pick.grade]}</b><p>${esc(pick.reason)}</p>${pick.possible?'<p>Возможно, тот же дом, что в 2026 году. Фасад этой эпохи ещё не сверён.</p>':''}`:
     '<b>Выберите дом на карте</b><p>Цвет показывает, насколько надёжно известно, что в этом году здесь стоял дом. Окна и этажность проверяются отдельно.</p>';
 }
 function world(x,y){return [cx+(x-width/2)/scale,cy+(y-height/2)/scale]}
@@ -115,7 +126,7 @@ function draw(){
   for(const shape of scene.roads)stroke(shape,'#fffcf3',Math.max(1.7,scale*5));
   for(const b of scene.buildings){
     if(Math.abs(b.x-cx)>width/(2*scale)+240||Math.abs(b.y-cy)>height/(2*scale)+240)continue;
-    ctx.fillStyle=historical?(b.possible?'#ffda36':colors[b.grade]):'#d6cdbb';
+    ctx.fillStyle=b.working?workColor:historical?(b.possible?'#ffda36':colors[b.grade]):'#d6cdbb';
     ctx.fill(b.shape,'evenodd');stroke(b.shape,historical?'#fff9ee':'#eee9df',Math.min(1.1,scale*.86));
   }
   if(historical){
@@ -199,6 +210,7 @@ function showMode(isHistory){
   draw();
 }
 function selectYear(y){
+  $('trustKey').querySelector('.workKey').hidden=y!==2026;
   $('possibleKey').hidden=!layers[y].facades.probable.length;
   year=y;$('timeline').dataset.year=y;
   for(const b of $('timeline').children)b.setAttribute('aria-current',Number(b.value)===year?'date':'false');
