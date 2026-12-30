@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile, rename, open, unlink, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, rename, open, unlink, mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -35,6 +35,24 @@ export async function writeTicket(row:Ticket) {
   await rename(/* turbopackIgnore: true */ path+'.tmp',path);
 }
 
+// A save takes well under a second. An older lock was left by a server that stopped in the middle.
+const abandoned = 60_000;
+const old = (path:string) => stat(/* turbopackIgnore: true */ path).then(s => Date.now()-s.mtimeMs > abandoned,() => false);
+
+async function dropAbandoned(path:string) {
+  if (!await old(path)) return;
+  // One chat at a time, and it looks again: the lock may already be a fresh one.
+  const guard = path+'.old';
+  const handle = await open(/* turbopackIgnore: true */ guard,'wx').catch(() => null);
+  if (!handle) return;
+  try {
+    if (await old(path)) await unlink(/* turbopackIgnore: true */ path);
+  } finally {
+    await handle.close();
+    await unlink(/* turbopackIgnore: true */ guard);
+  }
+}
+
 // 'all' guards new numbers and the opening of control. Take it before any ticket lock.
 // Returns the release, or null if another chat still holds the lock after the wait.
 export async function lock(id:number|'all',wait=3000) {
@@ -50,6 +68,7 @@ export async function lock(id:number|'all',wait=3000) {
       // Windows reports EPERM while a lock is being removed.
       const code = (error as NodeJS.ErrnoException).code;
       if (code !== 'EEXIST' && code !== 'EPERM') throw error;
+      await dropAbandoned(path);
       if (Date.now() >= end) return null;
       await sleep(20);
     }

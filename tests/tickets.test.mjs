@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync, utimesSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { isJson, saveTicket } from '../app/tickets/save.ts';
@@ -123,7 +123,17 @@ test('Chats saving at once lose nothing and get different new numbers',async()=>
     assert.equal(await lock(5,50),null);
     assert.equal((await send((await readTickets())[5],{comment:'Free'})).status,200);
     await release();
-    assert.ok(readdirSync('data/tickets',{recursive:true}).every(path=>!/\.(lock|tmp)$/.test(path)));
+    // A lock left by a stopped server gives way after a minute, a younger one does not.
+    const left=join(dir,'data/tickets/0000/0005.json.lock');
+    const age=seconds=>{const at=new Date(Date.now()-seconds*1000);writeFileSync(left,'');utimesSync(left,at,at)};
+    age(50);
+    assert.equal(await lock(5,50),null);
+    age(70);
+    const five=(await readTickets())[4];
+    const rush=await Promise.all([1,2,3,4].map(n=>send(five,{comment:'After stop '+n})));
+    assert.deepEqual(rush.map(res=>res.status).sort(),[200,409,409,409]);
+    assert.equal((await readTickets())[4].comments.length,(five.comments?.length||0)+1);
+    assert.ok(readdirSync('data/tickets',{recursive:true}).every(path=>!/\.(lock|tmp|old)$/.test(path)));
   }finally{
     process.chdir(cwd);
     if(env===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=env;
