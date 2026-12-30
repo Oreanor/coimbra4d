@@ -1,13 +1,13 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gunzipSync, gzip, gzipSync } from 'node:zlib';
-import { promisify } from 'node:util';
+import { gunzipSync } from 'node:zlib';
+import { pack, packAsync } from './pack.mjs';
 import { availableParallelism, totalmem } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import ts from 'typescript';
 import meshopt from 'meshoptimizer';
-import { blockOf, decode, encode, geometryBytes } from '../../lib/maps/format.ts';
+import { blockOf, decode, geometryBytes } from '../../lib/maps/format.ts';
 import { isHall } from '../../lib/town/halls.ts';
 import { isPavilion } from '../../lib/town/pavilion.ts';
 import { streetInputs } from './streets.mjs';
@@ -20,7 +20,6 @@ import { assetFile, cache, hash, output, readState, signature } from './inputs.m
 import { landscape } from './land.mjs';
 
 const townPath = 'lib/town/', registry = townPath + 'monuments/index.ts';
-const compress = promisify(gzip);
 const local = (file, name) => posix.join(posix.dirname(file), name);
 function atomic(path, bytes) {
   const part = path + '.' + process.pid + '.tmp';
@@ -62,7 +61,7 @@ function storage(key) {
     return bytes;
   };
   const digest = path => { if (!sources[path]) source(path); return sources[path]; };
-  const base = ['package-lock.json','lib/maps/format.ts','scripts/maps/compile.mjs','scripts/maps/inputs.mjs']
+  const base = ['package-lock.json','lib/maps/format.ts','scripts/maps/compile.mjs','scripts/maps/inputs.mjs','scripts/maps/pack.mjs']
     .map(file => { checkCode(file); return digest(file); });
   const graph = (file, skip = []) => {
     const seen = new Set();
@@ -89,8 +88,8 @@ function storage(key) {
     sizes[id] = bytes.length;
     return id;
   }
-  const write = value => save(gzipSync(encode(value, meshopt.MeshoptEncoder), { level: 6 }));
-  const writeBlock = value => compress(encode(value, meshopt.MeshoptEncoder), { level: 6 }).then(save);
+  const write = value => save(pack(value));
+  const writeBlock = value => packAsync(value).then(save);
   function finish(state, index) {
     const ids = new Set([index, state.yards.file, state.relief, ...Object.values(state.blocks), ...Object.values(state.land).map(it => it.file)]);
     const files = Object.fromEntries([...ids].map(id => [id, sizes[id]]));

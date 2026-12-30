@@ -7,7 +7,7 @@ import { ROUND, WING, inReach, isSown, keptIn, offReach } from '../lib/reach.ts'
 import { CRUISE, FreeEye, cameraFor, metresFrom, moved, nearFor } from '../lib/FreeEye.ts';
 import { clearanceOf } from '../lib/town/solids.ts';
 import type { Town } from '../lib/town/city.ts';
-import { readPlants, rangeOf, spanOf, squaresOf, Picked } from '../lib/plantData.ts';
+import { plantTable, readPlants, refitRoots, rangeOf, spanOf, squaresOf, Picked } from '../lib/plantData.ts';
 import { LEVELS, growPlant } from '../lib/plantShapes.ts';
 import { SPECIES } from '../lib/species.ts';
 import { momentOf, roll, clock, clockAt } from '../lib/summerClock.ts';
@@ -42,6 +42,29 @@ test('the plants stand in the near land, on it, and by squares', () => {
   const squares = squaresOf(plants);
   assert.equal(squares.reduce((n, s) => n + s.runs.reduce((m, r) => m + r.count, 0), 0), plants.count);
   for (const s of squares) { assert.ok(s.x1 - s.x0 <= 160 && s.y1 - s.y0 <= 160); assert.equal(new Set(s.runs.map((r) => r.kind)).size, s.runs.length); }
+});
+test('late terrain updates the rendered roots, visibility and picking together', () => {
+  const sample = {
+    count: 3, x: Float32Array.of(1, 2, 400), y: Float32Array.of(3, 4, 5), h: Float32Array.of(10, 20, 90),
+    kind: Uint8Array.of(0, 1, 0), size: Float32Array.of(2, 1, 3), turn: new Float32Array(3), tone: new Float32Array(3),
+  };
+  const tall = (kind: number) => kind ? 15 : 10;
+  const squares = squaresOf(sample, tall), { texels, positions } = plantTable(sample, 2);
+  for (const column of [positions.x, positions.y, positions.h, positions.size]) assert.equal(column.buffer, texels.buffer);
+  squares[0].seen = 4;
+  const visits: number[] = [];
+  const highest = refitRoots(squares, positions, (x, z) => {
+    visits.push(x, z);
+    return x === 1 ? 50.1 : x === 400 ? 5 : null;
+  }, tall);
+  assert.deepEqual(visits, [1, 3, 2, 4, 400, 5]);
+  const early = { ...sample, h: Float32Array.of(50.1, 20, 5) };
+  assert.deepEqual(squares, squaresOf(early, tall));
+  assert.equal(highest, early.h[0] + 20);
+  assert.deepEqual([texels[1], texels[9], texels[17]], [...early.h]);
+  const picked = new Picked([-2, -1, 25, 30]);
+  for (const run of squares[0].runs) picked.add(run, positions, 0, 0, 0, 0, 100);
+  assert.deepEqual([...picked.list.subarray(0, picked.count)], [1]);
 });
 test('at any distance a tree is drawn, and by no more than two levels', () => {
   for (const s of SPECIES) for (let d = 0.5; d < 3000; d *= 1.07) {

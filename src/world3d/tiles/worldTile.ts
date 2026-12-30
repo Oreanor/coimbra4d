@@ -80,6 +80,8 @@ export type WorldTileData = {
   corner: [number, number];
   metersScale: number;
   dem: Float32Array | null;
+  /** A fixed tile with real elevation can omit its source DEM after construction. */
+  bakedElevation?: true;
   /** terrain, land-use overlays and water, all vector */
   ground: GroundData;
   /** bridge decks: x0, z0, x1, z1, half width, deck height at 0 and at 1 (tile-local mercator meters, m) */

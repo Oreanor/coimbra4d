@@ -5,6 +5,44 @@ export const SQUARE = 160;
 export type Plants = { count: number; /** m east and south of the forum, and over the sea */ x: Float32Array; y: Float32Array; h: Float32Array; kind: Uint8Array; size: Float32Array; turn: Float32Array; tone: Float32Array };
 /** Plants of one kind and shape that stand in one square: they follow one another in the file. */
 export type Run = { kind: number; first: number; count: number };
+type Positions = Pick<Plants, 'x' | 'y' | 'h' | 'size'> & { stride?: number };
+
+/** Two RGBA texels per plant. Picking reads the same buffer as the shader. */
+export function plantTable(plants: Plants, row: number) {
+  const rows = Math.ceil(plants.count / row), stride = 8;
+  const texels = new Float32Array(row * rows * stride);
+  for (let i = 0; i < plants.count; i++) {
+    const j = i * stride, turn = plants.turn[i], tone = plants.tone[i];
+    texels[j] = plants.x[i]; texels[j + 1] = plants.h[i]; texels[j + 2] = plants.y[i]; texels[j + 3] = plants.size[i];
+    texels[j + 4] = turn; texels[j + 5] = tone;
+    texels[j + 6] = 0.9 + 0.2 * (turn * 7.3 % 1); texels[j + 7] = tone * 5.7 % 1;
+  }
+  const positions = { x: texels, h: texels.subarray(1), y: texels.subarray(2), size: texels.subarray(3), stride };
+  return { texels, rows, positions };
+}
+
+/** Relief can arrive after the table. Refit the visibility bounds using the
+ * rounded heights actually drawn, visiting only real plants in the last row. */
+export function refitRoots(squares: Square[], { x, h, y, size, stride = 1 }: Positions,
+  level: (x: number, z: number) => number | null, tall: (kind: number) => number) {
+  let highest = 0;
+  for (const square of squares) {
+    let low = Infinity, high = -Infinity, top = -Infinity;
+    for (const run of square.runs) {
+      const height = tall(run.kind);
+      for (let i = run.first; i < run.first + run.count; i++) {
+        const j = i * stride, root = level(x[j], y[j]);
+        if (root != null) h[j] = root;
+        low = Math.min(low, h[j]); high = Math.max(high, h[j]);
+        top = Math.max(top, h[j] + height * size[j]);
+      }
+    }
+    square.low = low; square.high = high; square.top = top; square.seen = 0;
+    highest = Math.max(highest, top);
+  }
+  return highest;
+}
+
 export type Square = { x0: number; y0: number; x1: number; y1: number; low: number; high: number; /** no crown reaches higher, m over the sea */ top: number; /** so many pictures more it is drawn without asking whether it is hidden (PlantField) */ seen: number; runs: Run[] };
 
 export function readPlants(data: Uint8Array): Plants {
@@ -71,7 +109,7 @@ export class Picked {
   constructor(range: readonly [number, number, number, number], height = 0) { this.range = range; this.height = height; }
   private room(n: number) { if (this.count + n > this.list.length) { const next = new Uint32Array(Math.max(this.count + n, this.list.length * 2)); next.set(this.list); this.list = next; } }
   /** Those of a run that are in range, and in the view, if one is given. */
-  add(run: Run, { x, y, h, size }: Pick<Plants, 'x' | 'y' | 'h' | 'size'>, ex: number, ey: number, eh: number, nearest: number, furthest: number, view: Planes | null = null) {
+  add(run: Run, { x, y, h, size, stride = 1 }: Positions, ex: number, ey: number, eh: number, nearest: number, furthest: number, view: Planes | null = null) {
     const from = this.range[0], to = this.range[3];
     if (furthest <= from || nearest >= to) return;
     this.room(run.count);
@@ -80,11 +118,11 @@ export class Picked {
     if (all && !view) { for (let i = run.first; i < end; i++) list[n++] = i; this.count = n; return; }
     const a = Math.max(0, from) ** 2, b = to ** 2;
     for (let i = run.first; i < end; i++) {
-      const px = x[i], py = y[i], ph = h[i];
+      const j = i * stride, px = x[j], py = y[j], ph = h[j];
       if (!all) { const dx = px - ex, dy = py - ey, dh = ph - eh, d = dx * dx + dy * dy + dh * dh; if (d < a || d >= b) continue; }
       if (view) {
         // a ball round the whole plant
-        const tall = height * size[i], up = ph + tall * 0.5, r = -0.5 - tall * 0.85;
+        const tall = height * size[j], up = ph + tall * 0.5, r = -0.5 - tall * 0.85;
         if (view[0] * px + view[1] * up + view[2] * py + view[3] < r || view[4] * px + view[5] * up + view[6] * py + view[7] < r
           || view[8] * px + view[9] * up + view[10] * py + view[11] < r || view[12] * px + view[13] * up + view[14] * py + view[15] < r
           || view[16] * px + view[17] * up + view[18] * py + view[19] < r || view[20] * px + view[21] * up + view[22] * py + view[23] < r) continue;

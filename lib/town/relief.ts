@@ -18,12 +18,12 @@ export type Water = { rings: [number, number][][]; box: readonly [number, number
 export type Relief = { grid: number; tiles: { x: number; y: number; heights: Float32Array; waters: Water[] }[] };
 
 /** What is used of a tile of the engine's (WorldTiles.tiles). */
-export type LandTile = { tile: { x: number; y: number }; data: { dem: unknown; ground: { driveHeights: Float32Array; waterAreas: Water[] }; roadSurface: { triangles: ArrayLike<number> } } };
+export type LandTile = { tile: { x: number; y: number }; data: { dem: unknown; bakedElevation?: true; ground: { driveHeights: Float32Array; waterAreas: Water[] }; roadSurface: { triangles: ArrayLike<number> } } };
 /** The land of these tiles; none if there is something on it that would have to be sent as well: then the town is built where the tiles are. */
 export function reliefOf(tiles: Iterable<LandTile>, grid: number): Relief | null {
   const out: Relief = { grid, tiles: [] };
   for (const { tile, data } of tiles) {
-    if (!data.dem || data.roadSurface.triangles.length || data.ground.driveHeights.length !== (grid + 1) ** 2) return null;
+    if ((!data.dem && !data.bakedElevation) || data.roadSurface.triangles.length || data.ground.driveHeights.length !== (grid + 1) ** 2) return null;
     out.tiles.push({ x: tile.x, y: tile.y, heights: data.ground.driveHeights, waters: data.ground.waterAreas.map(({ rings, box, level, profile }) => ({ rings, box, level, profile })) });
   }
   return out.tiles.length ? out : null;

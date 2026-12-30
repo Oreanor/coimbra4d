@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mapBytes } from './maps/stream.ts';
 import { atEase, breather } from './breath.ts';
 import { FORUM, NEAR_ZOOM } from './coimbra.ts';
-import { Picked, boxIn, rangeOf, readPlants, spanOf, squaresOf, type Planes, type Plants, type Square } from './plantData.ts';
+import { Picked, boxIn, plantTable, rangeOf, readPlants, refitRoots, spanOf, squaresOf, type Planes, type Plants, type Square } from './plantData.ts';
 import { PlantScreen } from './plantScreen.ts';
 import { growPlant, LEVELS, type Shape } from './plantShapes.ts';
 import { LEAF_SHEET, SPECIES } from './species.ts';
@@ -307,6 +307,7 @@ class Flock {
 
 /** The widest crown reaches so far from its foot, m; and the tallest so many times the height of its kind, with the wind in it. */
 const CROWN = 15, TALLEST = 1.45;
+const crownHeight = (kind: number) => SPECIES[kind >> 3].height * TALLEST;
 /** a square of plants that is seen is asked after so many pictures whether it still is */
 const AGAIN = 12;
 
@@ -337,7 +338,7 @@ export class PlantField {
   readonly group = new THREE.Group();
   ready = false;
   private gone = false;
-  private plants: Pick<Plants, 'x' | 'y' | 'h' | 'size'> | null = null;
+  private plants: ReturnType<typeof plantTable>['positions'] | null = null;
   private squares: Square[] = [];
   /** no crown reaches higher, m over the sea */
   private highest = 0;
@@ -363,11 +364,8 @@ export class PlantField {
    * without changing the saved heights of plants on terraces elsewhere. */
   placeRoots(level: (x: number, z: number) => number | null) {
     if (!this.table) { this.rootLevel = level; return; }
-    const data = this.table.image.data as unknown as Float32Array;
-    for (let i = 0; i < data.length; i += 8) {
-      const y = level(data[i], data[i + 2]);
-      if (y != null) data[i + 1] = y;
-    }
+    this.highest = refitRoots(this.squares, this.plants!, level, crownHeight);
+    this.seen.elements[0] = NaN;
     this.table.needsUpdate = true;
   }
   private leaves: THREE.Texture | null = null;
@@ -413,16 +411,11 @@ export class PlantField {
       for (let i = 0; i < plants.count; i++) plants.h[i] = this.rootLevel(plants.x[i], plants.y[i]) ?? plants.h[i];
       this.rootLevel = undefined;
     }
-    this.squares = squaresOf(plants, (kind) => SPECIES[kind >> 3].height * TALLEST);
+    this.squares = squaresOf(plants, crownHeight);
     for (const { top } of this.squares) this.highest = Math.max(this.highest, top);
     await breath();
-    const rows = Math.ceil(plants.count / ROW), texels = new Float32Array(ROW * 2 * rows * 4);
-    for (let i = 0; i < plants.count; i++) {
-      const j = i * 8, turn = plants.turn[i], tone = plants.tone[i];
-      texels[j] = plants.x[i]; texels[j + 1] = plants.h[i]; texels[j + 2] = plants.y[i]; texels[j + 3] = plants.size[i];
-      texels[j + 4] = turn; texels[j + 5] = tone;
-      texels[j + 6] = 0.9 + 0.2 * (turn * 7.3 % 1); texels[j + 7] = tone * 5.7 % 1;
-    }
+    const { rows, texels, positions } = plantTable(plants, ROW);
+    this.plants = positions;
     const table = this.table = new THREE.DataTexture(texels, ROW * 2, rows, THREE.RGBAFormat, THREE.FloatType);
     if (this.rootLevel) { this.placeRoots(this.rootLevel); this.rootLevel = undefined; }
     table.needsUpdate = true;
@@ -462,8 +455,6 @@ export class PlantField {
     }
     await breath();
     if (this.gone) return;
-    const { x, y, h, size } = plants;
-    this.plants = { x, y, h, size };
     const { geometry, starts } = joined(shapes);
     for (const part of [...drawn, ...casting]) { part.count = shapes[part.start].index.length; part.start = starts[part.start]; }
     // the near ones first, to hide what stands behind them

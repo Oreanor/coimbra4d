@@ -2175,7 +2175,7 @@ export class WorldTiles {
   private groundLevel(lng: number, lat: number, atAltitude: number | 'top' | undefined, roadTop: number): number | null {
     const live = this.liveAt(lng, lat);
     if (!live) return null;
-    if (!live.data.dem) return 0;
+    if (!live.data.dem && !live.data.bakedElevation) return 0;
     // Hash only selects a slot. Never round a query across a kerb, shore
     // or bridge, and keep the driving and drawn surface offsets distinct.
     const samples = live.groundSamples ??= new Array(256);

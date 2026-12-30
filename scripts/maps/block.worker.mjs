@@ -1,7 +1,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
-import { gzipSync } from 'node:zlib';
 import meshopt from 'meshoptimizer';
-import { encode, geometryBytes } from '../../lib/maps/format.ts';
+import { geometryBytes } from '../../lib/maps/format.ts';
+import { pack } from './pack.mjs';
 import { drawing } from './draw.mjs';
 
 await meshopt.MeshoptEncoder.ready;
@@ -16,6 +16,6 @@ for (const { id, keys } of jobs) {
     samples[key] = land;
     bytes += geometryBytes(built);
   }
-  const file = gzipSync(encode(group, meshopt.MeshoptEncoder), { level: 4 });
+  const file = pack(group);
   parentPort.postMessage({ id, bytes, samples, file });
 }

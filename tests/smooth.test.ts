@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import * as THREE from 'three';
-import { Picked, boxIn, rangeOf, spanOf, squaresOf, type Plants } from '../lib/plantData.ts';
+import { Picked, boxIn, plantTable, rangeOf, spanOf, squaresOf, type Plants } from '../lib/plantData.ts';
 import { PlantField, StillShade, depthFor, grainsOf, piecesUnder } from '../lib/PlantField.ts';
 import { PlantScreen } from '../lib/plantScreen.ts';
 import type { House } from '../lib/town/city.ts';
@@ -304,6 +304,29 @@ test('a stationary view picks plants once more when the occlusion map arrives', 
   field.choose(clip, eye);
   field.choose(clip, eye);
   assert.equal(picks, 2);
+});
+
+test('a late root correction invalidates a stationary view and uploads the shared heights', () => {
+  const sample = {
+    count: 1, x: Float32Array.of(10), y: Float32Array.of(20), h: Float32Array.of(30),
+    kind: Uint8Array.of(0), size: Float32Array.of(1), turn: Float32Array.of(0), tone: Float32Array.of(0),
+  };
+  const { texels, positions } = plantTable(sample, 1);
+  const table = new THREE.DataTexture(texels, 2, 1, THREE.RGBAFormat, THREE.FloatType);
+  const clip = new THREE.Matrix4().makeScale(2, 2, 2), eye = new THREE.Vector3();
+  let picks = 0;
+  const field: PlantField = Object.assign(Object.create(PlantField.prototype), {
+    seen: new THREE.Matrix4(), eye: new THREE.Vector3(), back: new THREE.Matrix4(),
+    table, plants: positions, squares: squaresOf(sample), drawn: { show() {} }, pick() { picks++; },
+  });
+  field.choose(clip, eye);
+  const version = table.version;
+  field.placeRoots(() => 42);
+  field.choose(clip, eye);
+  field.choose(clip, eye);
+  assert.equal(picks, 2);
+  assert.equal(table.version, version + 1);
+  assert.equal(texels[1], 42);
 });
 
 test('plants are left out only where houses hide all of them', () => {

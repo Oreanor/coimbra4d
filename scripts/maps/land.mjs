@@ -55,7 +55,9 @@ export async function landscape(snapshot, grid, io) {
       data.buildings.stats.decodeMs = 0; // the worker's stopwatch is not part of the landscape
       sample = reliefOf([{ tile, data }], grid)?.tiles[0];
       if (!sample) throw new Error('Unsupported terrain in ' + key);
-      land[key] = { input, file: write(data) };
+      // The fixed tile already has its final ground grids. Only tile construction
+      // needs the padded source DEM, including samples from all eight neighbours.
+      land[key] = { input, file: write({ ...data, dem: null, bakedElevation: true }) };
       rebuilt++;
     }
     tiles.push(sample);

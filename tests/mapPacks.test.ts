@@ -10,6 +10,14 @@ import { blockOf, decode, encode } from '../lib/maps/format.ts';
 import { plotsOf } from '../lib/town/squares.ts';
 import type { Town } from '../lib/town/city.ts';
 import { plotInputs, yardInput } from '../scripts/maps/compile.mjs';
+import { pack, packAsync } from '../scripts/maps/pack.mjs';
+
+test('a block keeps its exact bytes across worker and incremental builds', async () => {
+  await MeshoptEncoder.ready;
+  const parts = Float32Array.from({ length: 16384 }, (_, i) => (i % 173) * (i % 11) + (i >> 7));
+  const block = { '0/1/2': { parts } };
+  assert.deepEqual(pack(block), await packAsync(block));
+});
 
 test('repeated coordinates preserve every float bit and reject invalid references', () => {
   const words = new Uint32Array(601);

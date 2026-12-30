@@ -64,6 +64,11 @@ test('the land a worker is given is the land that is drawn, to a tenth of a mill
   assert.ok(worst < 1e-4, `${worst} m`); assert.ok(wet > 100, `${wet} in the pond`);
   assert.equal(land(west - 5, north + 5), 0);
 });
+test('fixed tiles can discard the source DEM without changing relief or water', () => {
+  const baked = lands.map(({ tile, data }) => ({ tile, data: { ...data, dem: null, bakedElevation: true as const } }));
+  assert.deepEqual(reliefOf(baked, GRID), reliefOf(lands, GRID));
+  assert.equal(reliefOf(baked, GRID * 2), null);
+});
 test('what a worker could not know of the land, it is not asked about', () => {
   const [a] = lands;
   assert.equal(reliefOf([{ ...a, data: { ...a.data, roadSurface: { triangles: [1] } } }], GRID), null);
