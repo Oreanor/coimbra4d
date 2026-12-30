@@ -1,0 +1,34 @@
+{
+  "id": 148,
+  "title": "Adro de Cima",
+  "houses": [
+    332,
+    7197
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "Первый проход обоих ID завершён. №332 проверен с соседями, у №7197 уточнён скат чердака, ошибка 0,89 → 0,08 м. Оба условны до съёмки боков церкви и переднего карниза, см. sites/coimbra-timeline/dossiers/today/adro-de-cima/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "previousOwner": "Codex · переулки Алты",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T02:18:34.601Z",
+      "text": "№332 сверены портал и башня, нужен современный обход боковых фасадов в ряду. У №7197 проверить высоту чердака у №6054, медиана LiDAR выше на 0,88 м. См. sites/coimbra-timeline/dossiers/today/adro-de-cima/README.md."
+    },
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T02:40:22.240Z",
+      "text": "Первый проход обоих ID завершён. №332 проверен с соседями, у №7197 уточнён скат чердака, ошибка 0,89 → 0,08 м. Оба условны до съёмки боков церкви и переднего карниза, см. sites/coimbra-timeline/dossiers/today/adro-de-cima/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "Первый проход обоих ID завершён. №332 проверен с соседями, у №7197 уточнён скат чердака, ошибка 0,89 → 0,08 м. Оба условны до съёмки боков церкви и переднего карниза, см. sites/coimbra-timeline/dossiers/today/adro-de-cima/README.md.",
+    "date": "2026-12-30T02:40:22.245Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

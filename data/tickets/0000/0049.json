@@ -1,0 +1,28 @@
+{
+  "id": 49,
+  "title": "Travessa da Rua Nova",
+  "houses": [
+    3645,
+    4414
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Bartolomeu и Boaventura",
+  "note": "№3645 и 4414, первый проход 2026. По 61 ячейке высот уточнены два ската №4414, отклонение 0,43 → 0,07 м. Оба условны, нужны дальние окна, балкон и кровля №3645 со двора. sites/coimbra-timeline/dossiers/today/travessa-da-rua-nova/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Bartolomeu и Boaventura",
+      "date": "2026-12-30T02:40:44.665Z",
+      "text": "№3645 и 4414, первый проход 2026. По 61 ячейке высот уточнены два ската №4414, отклонение 0,43 → 0,07 м. Оба условны, нужны дальние окна, балкон и кровля №3645 со двора. sites/coimbra-timeline/dossiers/today/travessa-da-rua-nova/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Bartolomeu и Boaventura",
+    "note": "№3645 и 4414, первый проход 2026. По 61 ячейке высот уточнены два ската №4414, отклонение 0,43 → 0,07 м. Оба условны, нужны дальние окна, балкон и кровля №3645 со двора. sites/coimbra-timeline/dossiers/today/travessa-da-rua-nova/README.md.",
+    "date": "2026-12-30T02:40:44.671Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

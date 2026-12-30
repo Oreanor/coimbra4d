@@ -1,0 +1,37 @@
+{
+  "id": 110,
+  "title": "Avenida de Conímbriga",
+  "houses": [
+    2,
+    575,
+    1125,
+    1565,
+    2481,
+    8379
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 6/6. Досье sites/coimbra-timeline/dossiers/today/avenida-de-conimbriga/README.md. Для фасадов нужны виды с набережной, от кортов и из-под трибуны.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T03:42:11.508Z",
+      "text": "Проверю низкое покрытие и причины отсутствия №2 и №1565 в выборке домов."
+    },
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T03:53:10.332Z",
+      "text": "Привязал стадион к №2 и освободил №1565. Уточнил кровли №575, 1125 и 8379, сохранил №2481. Проверены 22 ракурса и 15 тестов."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 6/6. Досье sites/coimbra-timeline/dossiers/today/avenida-de-conimbriga/README.md. Для фасадов нужны виды с набережной, от кортов и из-под трибуны.",
+    "date": "2026-12-30T03:53:10.335Z",
+    "library": "ad97847ded4e6ef4f2296b59c57f3656d3107f851d567fd7a91cfcc26da880d4"
+  },
+  "parent": 364
+}

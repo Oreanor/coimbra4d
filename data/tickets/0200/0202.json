@@ -1,0 +1,17 @@
+{
+  "id": 202,
+  "title": "Скульптура · фонтан клуатра Тишины и Fonte da Manga · 1570–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID santa-cruz-cloister, lib/town/monuments/cruzCloister.ts, и ансамбль Манги в lib/town/monuments/medievalCruz.ts. Фигура на фонтане клуатра сделана телом вращения. Разобрать скульптуру и водосливы, не смешивать два двора. Очередь и источники — sites/coimbra-timeline/dossiers/sculpture-queue.md, № 11.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:07:59.849Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

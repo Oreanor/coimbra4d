@@ -1,0 +1,27 @@
+{
+  "id": 50,
+  "title": "Beco de São Boaventura",
+  "houses": [
+    1405
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Bartolomeu и Boaventura",
+  "note": "№1405 · первый проход 2026. Снято шесть проёмов в общей стене с №2945. Остальные 34 без пересечений. Дом условный, нужны вид с подъёма и уточнение скатов. См. sites/coimbra-timeline/dossiers/today/beco-de-sao-boaventura/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Bartolomeu и Boaventura",
+      "date": "2026-12-30T02:36:12.963Z",
+      "text": "№1405 · первый проход 2026. Снято шесть проёмов в общей стене с №2945. Остальные 34 без пересечений. Дом условный, нужны вид с подъёма и уточнение скатов. См. sites/coimbra-timeline/dossiers/today/beco-de-sao-boaventura/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Bartolomeu и Boaventura",
+    "note": "№1405 · первый проход 2026. Снято шесть проёмов в общей стене с №2945. Остальные 34 без пересечений. Дом условный, нужны вид с подъёма и уточнение скатов. См. sites/coimbra-timeline/dossiers/today/beco-de-sao-boaventura/README.md.",
+    "date": "2026-12-30T02:36:13.168Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

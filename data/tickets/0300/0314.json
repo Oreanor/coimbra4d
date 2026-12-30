@@ -1,0 +1,18 @@
+{
+  "id": 314,
+  "priority": "high",
+  "title": "Сан-Салвадор: прямые восточные стены, без угловой башни · 1185–1934",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "sao-salvador. Своя модель включена только в 2026, раньше стоит общая церковь с угловой башней и тремя круглыми апсидами. На плане все восточные стены прямые, башни на углу фасада нет. saoSalvadorChurch включить с 1777. Для 1185–1570: портал в выступе, прямая голова, без угловой башни. Глубокий алтарь появился в XVIII в. и доводит длину до ~29–30 м, раньше короче. 1660 спорный: белый верх фасада датируют XVII в. или 1743. Источники: library/coimbra/plans/images/gaps1/c1950-1977-1960s-sao-salvador-plan-gaps1-134.jpg (просмотрен), gaps1-520; Botelho 2023, library/coimbra/articles/botelho-lencart-2023-salvador/botelho-2023-coimbra-se-nova-igreja-do-salvador-enciclopedia-do-romanico-botelho-lencart-2023-salvador.pdf, PDF 3–4. Модель: lib/town/monuments/medievalChurches.ts.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:25.754Z",
+      "text": "sao-salvador. Своя модель включена только в 2026, раньше стоит общая церковь с угловой башней и тремя круглыми апсидами. На плане все восточные стены прямые, башни на углу фасада нет. saoSalvadorChurch включить с 1777. Для 1185–1570: портал в выступе, прямая голова, без угловой башни. Глубокий алтарь появился в XVIII в. и доводит длину до ~29–30 м, раньше короче. 1660 спорный: белый верх фасада датируют XVII в. или 1743. Источники: library/coimbra/plans/images/gaps1/c1950-1977-1960s-sao-salvador-plan-gaps1-134.jpg (просмотрен), gaps1-520; Botelho 2023, library/coimbra/articles/botelho-lencart-2023-salvador/botelho-2023-coimbra-se-nova-igreja-do-salvador-enciclopedia-do-romanico-botelho-lencart-2023-salvador.pdf, PDF 3–4. Модель: lib/town/monuments/medievalChurches.ts."
+    }
+  ],
+  "phase": "model"
+}

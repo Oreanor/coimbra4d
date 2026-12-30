@@ -1,0 +1,35 @@
+{
+  "id": 39,
+  "title": "Travessa Adelino Veiga",
+  "houses": [
+    1297,
+    2124,
+    2753,
+    2913,
+    3511,
+    4164,
+    5415,
+    6695,
+    7252
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Adelino Veiga",
+  "note": "Первый обход 9/9. Исправлены шесть кровель, включая №2753 и 4164. Все дома условны, нужны дворовые снимки, особенно у №2124 и 6695. Виды и замеры в sites/coimbra-timeline/dossiers/today/adelino-veiga/travessa.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Adelino Veiga",
+      "date": "2026-12-30T03:43:16.722Z",
+      "text": "Первый обход 9/9. Исправлены шесть кровель, включая №2753 и 4164. Все дома условны, нужны дворовые снимки, особенно у №2124 и 6695. Виды и замеры в sites/coimbra-timeline/dossiers/today/adelino-veiga/travessa.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Adelino Veiga",
+    "note": "Первый обход 9/9. Исправлены шесть кровель, включая №2753 и 4164. Все дома условны, нужны дворовые снимки, особенно у №2124 и 6695. Виды и замеры в sites/coimbra-timeline/dossiers/today/adelino-veiga/travessa.md.",
+    "date": "2026-12-30T03:43:16.726Z",
+    "library": "ad97847ded4e6ef4f2296b59c57f3656d3107f851d567fd7a91cfcc26da880d4"
+  },
+  "parent": 364
+}

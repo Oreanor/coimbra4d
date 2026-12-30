@@ -1,0 +1,22 @@
+{
+  "id": 263,
+  "priority": "medium",
+  "title": "2026 · высота окон под измеренными скатами в переулках Adelino Veiga и Gatos",
+  "type": "fix",
+  "state": 2,
+  "owner": "Codex · Библиотека и улицы",
+  "note": "В becos-2026.json исправлена привязка высот для 15 домов. Проверены 297 проёмов с соседями, зазор от верха до ската не менее 0,36 м. Виды в sites/coimbra-timeline/dossiers/today/adelino-veiga/travessa.md и sites/coimbra-timeline/dossiers/today/travessa-dos-gatos/README.md. Статусы домов сохранены.",
+  "phase": "model",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T04:33:57.151Z",
+      "text": "До правки у шести из пятнадцати домов верх окон превышал нижнюю отметку карниза. Учтён свес соседа у №6695, окно сохранено в просвете."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T04:35:47.470Z",
+      "text": "В becos-2026.json исправлена привязка высот для 15 домов. Проверены 297 проёмов с соседями, зазор от верха до ската не менее 0,36 м. Виды в sites/coimbra-timeline/dossiers/today/adelino-veiga/travessa.md и sites/coimbra-timeline/dossiers/today/travessa-dos-gatos/README.md. Статусы домов сохранены."
+    }
+  ]
+}

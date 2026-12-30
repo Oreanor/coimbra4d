@@ -1,0 +1,17 @@
+{
+  "id": 215,
+  "title": "Скульптура · фигура у церкви Лурдской Богоматери · 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID igreja-de-lurdes, lib/town/monuments/lurdes.ts. Фигура 1,1 м под навесом сделана общей заготовкой figure и видна только вблизи. Сделать отдельно по фото. sites/coimbra-timeline/dossiers/igreja-de-lurdes.md.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:01.287Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

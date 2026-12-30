@@ -1,0 +1,30 @@
+{
+  "id": 47,
+  "title": "Adro de Santa Justa",
+  "houses": [
+    4061,
+    6116,
+    6272,
+    6828
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Olivença и João de Ruão",
+  "note": "Первый проход 2026 по №4061, 6116, 6272, 6828. На №6828 уточнены скаты, добавлены две трубы и четыре окна. Все условны, нужны высоты рам у свесов и вид со двора. sites/coimbra-timeline/dossiers/today/adro-de-santa-justa/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Olivença и João de Ruão",
+      "date": "2026-12-30T03:30:10.499Z",
+      "text": "Первый проход 2026 по №4061, 6116, 6272, 6828. На №6828 уточнены скаты, добавлены две трубы и четыре окна. Все условны, нужны высоты рам у свесов и вид со двора. sites/coimbra-timeline/dossiers/today/adro-de-santa-justa/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Olivença и João de Ruão",
+    "note": "Первый проход 2026 по №4061, 6116, 6272, 6828. На №6828 уточнены скаты, добавлены две трубы и четыре окна. Все условны, нужны высоты рам у свесов и вид со двора. sites/coimbra-timeline/dossiers/today/adro-de-santa-justa/README.md",
+    "date": "2026-12-30T03:30:10.505Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

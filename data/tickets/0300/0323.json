@@ -1,0 +1,18 @@
+{
+  "id": 323,
+  "priority": "high",
+  "title": "Дворец правосудия: замкнутое каре, три ряда окон, парапет · 1934 и 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "law-courts. В модели П-образный дом в два этажа, открытый сзади, под черепицей. На фото 1940 года (просмотрено) сзади полноценный фасад: три ряда окон, выступ с тремя арками, парапет, черепицы с улицы не видно. Внутри сохранён клуатр (SIPA 16282). Нужен свой построитель, высоту снять по LiDAR. Источники: library/coimbra/photos/images/gaps1/1940-palacio-da-justica-rear-gaps1-125.jpg, 1940-palacio-da-justica-south-side-gaps1-124.jpg, план gaps1-227, общий вид portugal-25. Модель: lib/town/monuments/modernBlocks.ts, school. Уверенность высокая.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:28.565Z",
+      "text": "law-courts. В модели П-образный дом в два этажа, открытый сзади, под черепицей. На фото 1940 года (просмотрено) сзади полноценный фасад: три ряда окон, выступ с тремя арками, парапет, черепицы с улицы не видно. Внутри сохранён клуатр (SIPA 16282). Нужен свой построитель, высоту снять по LiDAR. Источники: library/coimbra/photos/images/gaps1/1940-palacio-da-justica-rear-gaps1-125.jpg, 1940-palacio-da-justica-south-side-gaps1-124.jpg, план gaps1-227, общий вид portugal-25. Модель: lib/town/monuments/modernBlocks.ts, school. Уверенность высокая."
+    }
+  ],
+  "phase": "model"
+}

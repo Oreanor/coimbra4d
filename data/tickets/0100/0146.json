@@ -1,0 +1,28 @@
+{
+  "id": 146,
+  "title": "Rua José Falcão",
+  "houses": [
+    58,
+    5120
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 2/2. У №5120 уточнить фасады и западную трубу, у Trindade отдельно проверить современные перекрытия. sites/coimbra-timeline/dossiers/today/rua-jose-falcao/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:45:09.354Z",
+      "text": "№5120 сохранил обмеренные скаты и добавил две вставки и две трубы. Проверил стыки, 17 проёмов без конфликтов. №58 относится к Trindade."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 2/2. У №5120 уточнить фасады и западную трубу, у Trindade отдельно проверить современные перекрытия. sites/coimbra-timeline/dossiers/today/rua-jose-falcao/README.md.",
+    "date": "2026-12-30T02:45:09.379Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

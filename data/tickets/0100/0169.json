@@ -1,0 +1,27 @@
+{
+  "id": 169,
+  "title": "Beco das Condeixeiras",
+  "houses": [
+    3983
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "Первый проход №3983 завершён, восстановлены два выступа и труба, кровельное окно предположительно. Дом условный до видов от музея и со двора, см. sites/coimbra-timeline/dossiers/today/beco-das-condeixeiras/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T02:52:51.561Z",
+      "text": "Первый проход №3983 завершён, восстановлены два выступа и труба, кровельное окно предположительно. Дом условный до видов от музея и со двора, см. sites/coimbra-timeline/dossiers/today/beco-das-condeixeiras/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "Первый проход №3983 завершён, восстановлены два выступа и труба, кровельное окно предположительно. Дом условный до видов от музея и со двора, см. sites/coimbra-timeline/dossiers/today/beco-das-condeixeiras/README.md.",
+    "date": "2026-12-30T02:52:51.571Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

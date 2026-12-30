@@ -1,0 +1,46 @@
+{
+  "id": 118,
+  "title": "Travessa da Rua do Norte",
+  "houses": [
+    37,
+    3443,
+    5228,
+    6361,
+    6607
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · Norte 118 · правила v4. sites/coimbra-timeline/dossiers/today/travessa-da-rua-do-norte/pass-118.md, node sites/coimbra-timeline/dossiers/today/travessa-da-rua-do-norte/check-118.mjs. Проверить 5 домов, особенно пороги №3443, террасу №6607 и зал Letras. Скульптура отдельно Клоду.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Norte 118",
+      "date": "2026-12-30T06:45:35.338Z",
+      "text": "Беру первый проход 2026 по готовым данным, правила v4. Проверю привязку описи №2 к повороту и углу с Borges."
+    },
+    {
+      "author": "Codex · Santa Isabel · Norte 118",
+      "date": "2026-12-30T06:51:08.986Z",
+      "text": "Связал описи 2 и 60–68 через общую примету на двух фото и плоскую террасу №6607. Записал расхождения ряда, №37 относится к отдельной модели letters."
+    },
+    {
+      "author": "Codex · Santa Isabel · Norte 118",
+      "date": "2026-12-30T07:00:24.586Z",
+      "text": "№37 сопоставлен с памятником letters. По двум планам, фото и облаку проверил округлый торец, два гребня фасадного крыла и зал во дворе."
+    },
+    {
+      "author": "Codex · Santa Isabel · Norte 118",
+      "date": "2026-12-30T07:06:54.215Z",
+      "text": "Собрал ветку 2026 для Letras. Проверил проёмы, уровни детализации и стыки, медиана по облаку факультета уменьшилась до 0,14 м."
+    },
+    {
+      "author": "Codex · Santa Isabel · Norte 118",
+      "date": "2026-12-30T07:08:40.714Z",
+      "text": "Проверил 24 записи журнала, 4 теста Norte и typecheck. 5/5 условны, две исходные коллизии на соседнем №1972 передаю в №78."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Norte 118",
+  "parent": 364
+}

@@ -1,0 +1,17 @@
+{
+  "id": 218,
+  "title": "Скульптура · маски Fonte Nova · 1777–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID fonte-nova, fonte-nova-avenue, fonte-nova-steps, lib/town/monuments/fonteNova.ts. Пересмотреть две маски с раковинами и раму. Источники — ранний вид и детали 1958 года. Очередь и источники — sites/coimbra-timeline/dossiers/sculpture-queue.md, № 15.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:01.535Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

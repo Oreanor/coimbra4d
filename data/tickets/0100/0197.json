@@ -1,0 +1,17 @@
+{
+  "id": 197,
+  "title": "Скульптура · Porta Férrea и портал São Pedro · с 1634 по 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID porta-ferrea, sao-pedro-college-first (1574–1698), sao-pedro-college (1698–1860) и нынешнее положение портала. lib/town/monuments/portalFigures.ts, portalPortraits.ts, portalPose.ts, portalCarving.ts. Аллегории, короли и опорные фигуры есть, пересмотреть. Код общий, поэтому вести одним тикетом. sites/coimbra-timeline/dossiers/portal-closeups.md и portal-sculpture.md.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:07:59.322Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

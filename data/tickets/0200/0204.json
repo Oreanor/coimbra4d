@@ -1,0 +1,17 @@
+{
+  "id": 204,
+  "title": "Скульптура · Porta Especiosa, Старый собор · 1570–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID porta-especiosa, lib/town/monuments/portaEspeciosa.ts. Пророки, святые, фигуры тимпана и верха — одна упрощённая функция saint. Сделать отдельно, учесть износ камня и вид 1873 года. Заодно пересмотреть изношенные фигуры и зверя в lib/town/monuments/seVelhaBody.ts. sites/coimbra-timeline/dossiers/se-velha.md.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:00.229Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

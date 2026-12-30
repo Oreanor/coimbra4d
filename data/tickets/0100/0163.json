@@ -1,0 +1,27 @@
+{
+  "id": 163,
+  "title": "Estrada da Beira",
+  "houses": [
+    67
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. №67 условный, в detail163 проверены крылья и 78 слуховых окон. Медиана 0,87 → 0,13 м. sites/coimbra-timeline/dossiers/today/estrada-da-beira/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:14:45.626Z",
+      "text": "По двум съёмкам и 5313 точкам DGT разделил три участка кровли и оба крыла №67. Проверяю высоту слуховых окон."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:17:57.274Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. №67 условный, в detail163 проверены крылья и 78 слуховых окон. Медиана 0,87 → 0,13 м. sites/coimbra-timeline/dossiers/today/estrada-da-beira/README.md"
+    }
+  ],
+  "previousOwner": "Codex · Библиотека и улицы",
+  "parent": 364
+}

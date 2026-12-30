@@ -1,0 +1,27 @@
+{
+  "id": 162,
+  "title": "Rua de Entre-Colégios",
+  "houses": [
+    44
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 1/1, без отдельного жилого здания. Уточнение кровли относится к general-library. sites/coimbra-timeline/dossiers/today/rua-de-entre-colegios/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:18:33.988Z",
+      "text": "Проверил проекцию №44 по CMC и четырём видам. Точка внутри Biblioteca Geral, самостоятельного дома нет."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 1/1, без отдельного жилого здания. Уточнение кровли относится к general-library. sites/coimbra-timeline/dossiers/today/rua-de-entre-colegios/README.md.",
+    "date": "2026-12-30T02:18:33.992Z",
+    "library": "c6266315715419c0b4b97508fbf870d868f33debf3272c83dbe59bcff62f8841"
+  },
+  "parent": 364
+}

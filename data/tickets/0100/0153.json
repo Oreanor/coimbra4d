@@ -1,0 +1,28 @@
+{
+  "id": 153,
+  "title": "Rua João de Ruão",
+  "houses": [
+    1637,
+    3659
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Olivença и João de Ruão",
+  "note": "№1637 и 3659 · первый проход 2026. Сверена плоская крыша №1637 по 184 ячейкам, №3659 — крыло São Domingos. Оба условны, нужны прямой фасад и вид сверху. sites/coimbra-timeline/dossiers/today/rua-da-sofia/ruao.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Olivença и João de Ruão",
+      "date": "2026-12-30T03:02:26.199Z",
+      "text": "№1637 и 3659 · первый проход 2026. Сверена плоская крыша №1637 по 184 ячейкам, №3659 — крыло São Domingos. Оба условны, нужны прямой фасад и вид сверху. sites/coimbra-timeline/dossiers/today/rua-da-sofia/ruao.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Olivença и João de Ruão",
+    "note": "№1637 и 3659 · первый проход 2026. Сверена плоская крыша №1637 по 184 ячейкам, №3659 — крыло São Domingos. Оба условны, нужны прямой фасад и вид сверху. sites/coimbra-timeline/dossiers/today/rua-da-sofia/ruao.md",
+    "date": "2026-12-30T03:02:26.204Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

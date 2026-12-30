@@ -1,0 +1,23 @@
+{
+  "id": 11,
+  "title": "Rua do Loureiro · дворы",
+  "note": "Нужны виды из Matemática 30 и встречный вид пятого этажа из Loureiro 56–58.",
+  "houses": [
+    7583,
+    5657
+  ],
+  "owner": "",
+  "state": 0,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Фасады и модель · Rua do Loureiro",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Уточнили точку съёмки Matemática 30. Дворовые окна №7583 и №5657 пока не подтверждены.",
+      "source": "codex://threads/01a2c14d-1f25-7ed3-8a44-f8ac9e84b07a"
+    }
+  ],
+  "parent": 364
+}

@@ -1,0 +1,27 @@
+{
+  "id": 161,
+  "title": "Largo da Feira dos Estudantes",
+  "houses": [
+    7
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 1/1. Для восточного выступа факультета нужен вид из двора. sites/coimbra-timeline/dossiers/today/largo-da-feira-dos-estudantes/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:20:21.566Z",
+      "text": "Точка №7 в открытом дворе Faculdade de Medicina. Сверил по ортофото и четырём видам модели, отдельного дома нет."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 1/1. Для восточного выступа факультета нужен вид из двора. sites/coimbra-timeline/dossiers/today/largo-da-feira-dos-estudantes/README.md.",
+    "date": "2026-12-30T02:20:21.576Z",
+    "library": "c6266315715419c0b4b97508fbf870d868f33debf3272c83dbe59bcff62f8841"
+  },
+  "parent": 364
+}

@@ -1,0 +1,18 @@
+{
+  "id": 327,
+  "priority": "high",
+  "title": "Старая Санта-Клара: звонница, роза и порталы на южной стороне · 1395–1934",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "santa-clara-velha. В старых срезах башня стоит над северной стеной в 5-й травее, 2026 уже исправлен. По досье звонница на южной стороне над 3-й травеей от запада, верх 38,91 м абс.; южный портал под розой в 4-й травее, главный северный во 2-й от алтаря. Перенести во всех срезах по схеме 2026. Источники: sites/coimbra-timeline/dossiers/today/rua-de-baixo/README.md; library/coimbra/books/uc/macedo-2006-santa-clara-a-velha-uc-646-1.pdf, PDF 326–333, 357, 427–428, 547; фото gaps1-474, gaps1-475. Модель: lib/town/monuments/medievalClara.ts, образец claraVelhaToday.ts. Уверенность высокая.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:08:21.200Z",
+      "text": "santa-clara-velha. В старых срезах башня стоит над северной стеной в 5-й травее, 2026 уже исправлен. По досье звонница на южной стороне над 3-й травеей от запада, верх 38,91 м абс.; южный портал под розой в 4-й травее, главный северный во 2-й от алтаря. Перенести во всех срезах по схеме 2026. Источники: sites/coimbra-timeline/dossiers/today/rua-de-baixo/README.md; library/coimbra/books/uc/macedo-2006-santa-clara-a-velha-uc-646-1.pdf, PDF 326–333, 357, 427–428, 547; фото gaps1-474, gaps1-475. Модель: lib/town/monuments/medievalClara.ts, образец claraVelhaToday.ts. Уверенность высокая."
+    }
+  ],
+  "phase": "model"
+}

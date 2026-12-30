@@ -1,0 +1,38 @@
+{
+  "id": 159,
+  "title": "Ladeira de Santa Justa",
+  "houses": [
+    5606,
+    6402
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Коимбра · здания и обмеры",
+  "note": "Первый проход 2/2. №5606 два ската, труба, вставки. 0,62 → 0,13 м. №6402 сохранён. Нужны фото фасадов и двора. sites/coimbra-timeline/dossiers/today/ladeira-de-santa-justa/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T03:29:50.996Z",
+      "text": "Проверяю расхождение №5606 и примыкание №6402."
+    },
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T03:30:55.895Z",
+      "text": "Сопоставил два ортофото с профилем. Сохраняю №6402, у №5606 есть выступ над задним скатом."
+    },
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T03:32:31.476Z",
+      "text": "Первый проход 2/2. №5606 два ската, труба, вставки. 0,62 → 0,13 м. №6402 сохранён. Нужны фото фасадов и двора. sites/coimbra-timeline/dossiers/today/ladeira-de-santa-justa/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · Коимбра · здания и обмеры",
+    "note": "Первый проход 2/2. №5606 два ската, труба, вставки. 0,62 → 0,13 м. №6402 сохранён. Нужны фото фасадов и двора. sites/coimbra-timeline/dossiers/today/ladeira-de-santa-justa/README.md",
+    "date": "2026-12-30T03:32:31.478Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

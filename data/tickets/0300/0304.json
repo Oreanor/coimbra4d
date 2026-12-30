@@ -1,0 +1,18 @@
+{
+  "id": 304,
+  "priority": "high",
+  "title": "Типография университета: ровный фасад и полный задний корпус · 1777–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "university-press. Фасад ровный: убрать выступ и высокую крышу по центру. Сохранить портал с простым треугольным фронтоном. По тексту UC: внизу по 5 окон с каждой стороны портала, на втором этаже 11, наверху 12 овальных, по верху урны, крайние крупнее. Задний корпус замыкает малый внутренний двор. LiDAR 2026 (замер повторён): карниз ~12, конёк ~13,5, тыл 12–14 м; в модели тыл 9,5 или пусто. Источники: library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 180–181 (план 1868 по J. R. Bandeira); evidence.md, запись об Imprensa; alta-39. Модель: data/monuments.json, lib/town/monuments/modernBlocks.ts. Уверенность высокая.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:22.469Z",
+      "text": "university-press. Фасад ровный: убрать выступ и высокую крышу по центру. Сохранить портал с простым треугольным фронтоном. По тексту UC: внизу по 5 окон с каждой стороны портала, на втором этаже 11, наверху 12 овальных, по верху урны, крайние крупнее. Задний корпус замыкает малый внутренний двор. LiDAR 2026 (замер повторён): карниз ~12, конёк ~13,5, тыл 12–14 м; в модели тыл 9,5 или пусто. Источники: library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 180–181 (план 1868 по J. R. Bandeira); evidence.md, запись об Imprensa; alta-39. Модель: data/monuments.json, lib/town/monuments/modernBlocks.ts. Уверенность высокая."
+    }
+  ],
+  "phase": "model"
+}

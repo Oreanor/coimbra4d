@@ -1,0 +1,28 @@
+{
+  "id": 17,
+  "title": "Rua dos Coutinhos · ворота сада",
+  "note": "№1119, дом 27. Среди 10 записей каталога современный вид не найден, статус дома сохранён. Нужен кадр от домов 29–37 с обоими столбами и примыканием к фасаду для ширины и рисунка створок, см. sites/coimbra-timeline/dossiers/today/rua-dos-coutinhos/README.md.",
+  "houses": [
+    1119
+  ],
+  "owner": "",
+  "state": 0,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Codex · стыки Loureiro и Coutinhos",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Опись подтверждает ворота №1119, но вход закрыт на фото. Нужен вид вдоль Coutinhos.",
+      "source": "codex://threads/01a2c14d-063a-79d0-9e9b-3b894924ab14"
+    },
+    {
+      "author": "Codex · стыки Loureiro и Coutinhos",
+      "date": "2026-12-30T02:06:59.306Z",
+      "text": "№1119, дом 27. Среди 10 записей каталога современный вид не найден, статус дома сохранён. Нужен кадр от домов 29–37 с обоими столбами и примыканием к фасаду для ширины и рисунка створок, см. sites/coimbra-timeline/dossiers/today/rua-dos-coutinhos/README.md."
+    }
+  ],
+  "priority": "medium",
+  "parent": 364
+}

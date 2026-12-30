@@ -1,0 +1,18 @@
+{
+  "id": 318,
+  "priority": "high",
+  "title": "Коллегия Espírito Santo: два двора рядом вместо одного · 1570–1934",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "espirito-santo. В модели один двор по центру. По плану c.1880 и SIPA 5213 два клуатра рядом: южный ≈19,6×17,8 м, северный ≈15,7×15,7 м, к улице три яруса. Сзади узкий двор ≈44×10 м с корпусом XVIII в. — только с 1777. На плане Costa 1893 (просмотрен) тоже несколько дворов. Источники: library/coimbra/plans/images/portugal/c1870-1930-plan-of-coimbra-photographed-portugal-591.jpg; library/coimbra/plans/images/coimbra/1893-cecilio-da-costa-town-plan-coimbra-27.jpg; SIPA 5213. Причина общая для пяти зданий Софии: college в lib/town/monuments/modernChurches.ts без look.courts делает один двор. 2026 уже сделан отдельно. Уверенность высокая.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:27.047Z",
+      "text": "espirito-santo. В модели один двор по центру. По плану c.1880 и SIPA 5213 два клуатра рядом: южный ≈19,6×17,8 м, северный ≈15,7×15,7 м, к улице три яруса. Сзади узкий двор ≈44×10 м с корпусом XVIII в. — только с 1777. На плане Costa 1893 (просмотрен) тоже несколько дворов. Источники: library/coimbra/plans/images/portugal/c1870-1930-plan-of-coimbra-photographed-portugal-591.jpg; library/coimbra/plans/images/coimbra/1893-cecilio-da-costa-town-plan-coimbra-27.jpg; SIPA 5213. Причина общая для пяти зданий Софии: college в lib/town/monuments/modernChurches.ts без look.courts делает один двор. 2026 уже сделан отдельно. Уверенность высокая."
+    }
+  ],
+  "phase": "model"
+}

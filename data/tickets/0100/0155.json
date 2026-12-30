@@ -1,0 +1,27 @@
+{
+  "id": 155,
+  "title": "Travessa de São Salvador",
+  "houses": [
+    4201
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "Первый проход №4201 завершён, 64 пары LiDAR, оснований менять общую высоту нет. Дом условный до видов от площади и со двора, см. sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T02:14:48.529Z",
+      "text": "Первый проход №4201 завершён, 64 пары LiDAR, оснований менять общую высоту нет. Дом условный до видов от площади и со двора, см. sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "Первый проход №4201 завершён, 64 пары LiDAR, оснований менять общую высоту нет. Дом условный до видов от площади и со двора, см. sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md.",
+    "date": "2026-12-30T02:14:48.541Z",
+    "library": "c6266315715419c0b4b97508fbf870d868f33debf3272c83dbe59bcff62f8841"
+  },
+  "parent": 364
+}

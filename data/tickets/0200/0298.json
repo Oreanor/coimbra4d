@@ -1,0 +1,18 @@
+{
+  "id": 298,
+  "priority": "high",
+  "title": "Церковь Trindade: выше, шире и без низкого алтаря · 1660–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "trindade-church. По LiDAR 2026 (замер повторён) конёк ~18,1 м, в модели ~14,9; карниз южной галереи ~14,6, ширина с ней ~17 м против 13; восточная часть не ниже нефа, ~17,7–18,5, а в модели 10–11,7. На плане верхнего этажа вдоль южной стороны веранда под крышей. Источники: library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 138 (план по Lobo 1999, №17 Varanda); фото alta-208, alta-209, portugal-715; evidence.md, запись о Trindade. Для 2026 уверенность высокая, для 1660–1934 средняя: проверить, когда алтарная часть получила нынешнюю высоту.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:20.569Z",
+      "text": "trindade-church. По LiDAR 2026 (замер повторён) конёк ~18,1 м, в модели ~14,9; карниз южной галереи ~14,6, ширина с ней ~17 м против 13; восточная часть не ниже нефа, ~17,7–18,5, а в модели 10–11,7. На плане верхнего этажа вдоль южной стороны веранда под крышей. Источники: library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 138 (план по Lobo 1999, №17 Varanda); фото alta-208, alta-209, portugal-715; evidence.md, запись о Trindade. Для 2026 уверенность высокая, для 1660–1934 средняя: проверить, когда алтарная часть получила нынешнюю высоту."
+    }
+  ],
+  "phase": "model"
+}

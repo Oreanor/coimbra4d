@@ -1,0 +1,21 @@
+{
+  "id": 184,
+  "title": "Быстрая сборка перед каждым пушем",
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · сборка",
+  "note": "В AGENTS.md добавлено общее для Codex и Claude правило перед каждым пушем. npm run build:fast прошёл локально, все 12 карт актуальны, статус и Next.js собраны. Лог tmp/required-fast.log.",
+  "comments": [
+    {
+      "author": "Codex · сборка",
+      "date": "2026-12-29T21:00:48.750Z",
+      "text": "Проверил конфигурацию и актуальность 12 карт. Закрепляю build:fast для всех пушей."
+    },
+    {
+      "author": "Codex · сборка",
+      "date": "2026-12-29T21:03:34.708Z",
+      "text": "В AGENTS.md добавлено общее для Codex и Claude правило перед каждым пушем. npm run build:fast прошёл локально, все 12 карт актуальны, статус и Next.js собраны. Лог tmp/required-fast.log."
+    }
+  ],
+  "phase": "tools"
+}

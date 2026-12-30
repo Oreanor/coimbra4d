@@ -1,0 +1,18 @@
+{
+  "id": 290,
+  "priority": "medium",
+  "title": "Метки-двойники · две подписи у одного здания · 1570–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Метки · к №282. Табличка здания и пустая метка карточки стоят рядом, потому что в карточке не указан id модели или здание занято другой карточкой. Пары: astoria и hotel-astoria (1934, 2026); sao-bento-church и igreja-de-sao-bento (1660–1873); portagem-gaol и cadeia-da-portagem (1660, 1777); sao-pedro-college и colegio-de-sao-pedro (1660, 1777); santa-cruz-bells-first и torre-dos-sinos-de-santa-cruz (1570, 1660). ПРАВКА: добавить id в поле of нужной карточки; для pillory и portagem-gaol убрать их из portagem, карточка места важнее карточки площади. Две карточки церкви Сан-Бенту свести. После правки пересобрать public/cards/index.json. ПРОВЕРИТЬ: tmp/sources282/labels.ts, у каждой пары одна подпись. Столб разобран отдельным тикетом.",
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T11:49:19.415Z",
+      "text": "Метки · к №282. Табличка здания и пустая метка карточки стоят рядом, потому что в карточке не указан id модели или здание занято другой карточкой. Пары: astoria и hotel-astoria (1934, 2026); sao-bento-church и igreja-de-sao-bento (1660–1873); portagem-gaol и cadeia-da-portagem (1660, 1777); sao-pedro-college и colegio-de-sao-pedro (1660, 1777); santa-cruz-bells-first и torre-dos-sinos-de-santa-cruz (1570, 1660). ПРАВКА: добавить id в поле of нужной карточки; для pillory и portagem-gaol убрать их из portagem, карточка места важнее карточки площади. Две карточки церкви Сан-Бенту свести. После правки пересобрать public/cards/index.json. ПРОВЕРИТЬ: tmp/sources282/labels.ts, у каждой пары одна подпись. Столб разобран отдельным тикетом."
+    }
+  ],
+  "phase": "model",
+  "parent": 295
+}

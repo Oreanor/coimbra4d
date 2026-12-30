@@ -1,0 +1,36 @@
+{
+  "id": 125,
+  "title": "Travessa do Marmeleiro",
+  "houses": [
+    5123,
+    6546,
+    6771,
+    6851,
+    7400
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · №125 · правила v4. sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/pass-125.md · node sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/check-125.mjs · Все пять условные, проверить надстройки и стыки с №4163 и №6546.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Marmeleiro 125",
+      "date": "2026-12-30T08:38:11.707Z",
+      "text": "Проверяю 5 ID Travessa do Marmeleiro на 2026 по готовым данным, правила v4. Начинаю с досье и привязки."
+    },
+    {
+      "author": "Codex · Santa Isabel · Marmeleiro 125",
+      "date": "2026-12-30T08:44:54.399Z",
+      "text": "На 53 проёмах подтвердил шесть пересечений стенами №4163, 6851 и 6546. В досье свёл CMC и облако по пяти крышам, исправляю стыки, высоты и надстройки."
+    },
+    {
+      "author": "Codex · Santa Isabel · Marmeleiro 125",
+      "date": "2026-12-30T08:53:13.782Z",
+      "text": "Пять домов проверены после правок по трём уровням детализации. Шесть пересечений устранены, 47 проёмов без касаний, 62 вида и 12 выписок сохранены."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Marmeleiro 125",
+  "parent": 364
+}

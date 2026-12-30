@@ -1,0 +1,23 @@
+{
+  "id": 15,
+  "title": "Palácios Confusos · перепад 2,10 м",
+  "note": "Установить по боковому виду тип перехода у навеса. Контуры сохранить.",
+  "houses": [
+    5238,
+    4623
+  ],
+  "owner": "",
+  "state": 0,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Фасады и модель · Palácios Confusos",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "LiDAR подтвердил перепад 2,10 м, но не тип конструкции. До бокового снимка сохранить оба контура.",
+      "source": "codex://threads/01a2c14c-e74e-7183-830f-7862f4b7ff48"
+    }
+  ],
+  "parent": 364
+}

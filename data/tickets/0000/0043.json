@@ -1,0 +1,32 @@
+{
+  "id": 43,
+  "title": "Beco do Castilho",
+  "houses": [
+    560,
+    3822,
+    4171,
+    4923,
+    6020,
+    6765
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Все 6 ID, №6765 снят, пять условны. Проверить стык №560 с №6904 на 5,30 м и опоры №3822 по joins43 и close43. sites/coimbra-timeline/dossiers/today/beco-do-castilho/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:07:04.011Z",
+      "text": "Проверил обновлённый стык №560 с №6904, полосы двора №6765 и отсутствующие в модели опоры балкона №3822. Записал основания в beco-do-castilho."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:12:09.419Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Все 6 ID, №6765 снят, пять условны. Проверить стык №560 с №6904 на 5,30 м и опоры №3822 по joins43 и close43. sites/coimbra-timeline/dossiers/today/beco-do-castilho/README.md"
+    }
+  ],
+  "previousOwner": "Codex · Библиотека и улицы",
+  "parent": 364
+}

@@ -1,0 +1,18 @@
+{
+  "id": 311,
+  "priority": "high",
+  "title": "Старый Сан-Домингуш: поворот монастыря, место церкви и руина башни · 1395–1777",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "old-sao-domingos, old-sao-domingos-church. По плану раскопа стены идут почти по сторонам света: turn ≈ 274–276, в модели 252. Восточный корпус шириной ~8,5 м, стены у x ≈ −620 и −611,5. Церковь вероятнее к югу от клуатра, а не к северу; на плане 1521 года пять капелл с прямой восточной стеной, круглых апсид нет. После 1547 в модели пусто, а на плане Baptista 1845 отмечена развалина башни: показать руину в 1570–1777, в 1873 уже пусто. Место башни спорное: (−652, −299) в модели или (−607…−588, −290) по наложению 1845 года. Источники: library/coimbra/dissertations/domingos-2013/almeida-2013-lugar-da-torre-dos-sinos-convento-velho-de-s-domingos-coimbra.pdf, PDF 3–4; library/portugal/books/town/marado-arquitetura-conventual-e-cidade-medieval-a-formacao-e-os-impactos-town-marado.pdf, PDF 148; план coimbra-40. В fit/baptista1845.py проверить пиксель башни. Уверенность: поворот высокая, сторона церкви средняя, размеры низкая.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:24.930Z",
+      "text": "old-sao-domingos, old-sao-domingos-church. По плану раскопа стены идут почти по сторонам света: turn ≈ 274–276, в модели 252. Восточный корпус шириной ~8,5 м, стены у x ≈ −620 и −611,5. Церковь вероятнее к югу от клуатра, а не к северу; на плане 1521 года пять капелл с прямой восточной стеной, круглых апсид нет. После 1547 в модели пусто, а на плане Baptista 1845 отмечена развалина башни: показать руину в 1570–1777, в 1873 уже пусто. Место башни спорное: (−652, −299) в модели или (−607…−588, −290) по наложению 1845 года. Источники: library/coimbra/dissertations/domingos-2013/almeida-2013-lugar-da-torre-dos-sinos-convento-velho-de-s-domingos-coimbra.pdf, PDF 3–4; library/portugal/books/town/marado-arquitetura-conventual-e-cidade-medieval-a-formacao-e-os-impactos-town-marado.pdf, PDF 148; план coimbra-40. В fit/baptista1845.py проверить пиксель башни. Уверенность: поворот высокая, сторона церкви средняя, размеры низкая."
+    }
+  ],
+  "phase": "model"
+}

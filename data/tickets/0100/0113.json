@@ -1,0 +1,37 @@
+{
+  "id": 113,
+  "title": "Travessa da Matemática",
+  "houses": [
+    2887,
+    5102,
+    5173,
+    5590,
+    6694,
+    6901
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · №113 · правила v4. Первый обход 6/6. sites/coimbra-timeline/dossiers/today/matematica-apostolos/pass-113.md, node sites/coimbra-timeline/dossiers/today/matematica-apostolos/check-113.mjs. Проверить угловые фасады, низкий двор и стык панелей №5590 с №6901.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Matemática 113",
+      "date": "2026-12-30T07:46:06.205Z",
+      "text": "Беру первый проход 2026 по готовым материалам, правила v4. Конфликтов по шести ID нет."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 113",
+      "date": "2026-12-30T07:53:41.538Z",
+      "text": "Проверил 13 местных фото августа 2025 и описи CMC, сохранил копии и источники. У №5173 четыре контакта с №5102, у №6901 и №2887 видны полностью другие боковые фасады."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 113",
+      "date": "2026-12-30T08:04:37.836Z",
+      "text": "Проверил 78 проёмов и стыки, 66 видов, свёл 23 записи журнала. После исправления №5173 пересечений нет, все шесть пока условны."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Matemática 113",
+  "parent": 364
+}

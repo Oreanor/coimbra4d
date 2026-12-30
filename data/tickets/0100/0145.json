@@ -1,0 +1,28 @@
+{
+  "id": 145,
+  "title": "Largo do Marquês de Pombal",
+  "houses": [
+    6,
+    11
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 2/2. Уточнить покрытие западного двора Jesus и восточное примыкание Artes в именных объектах. sites/coimbra-timeline/dossiers/today/largo-do-marques-de-pombal/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:29:23.516Z",
+      "text": "Сверил №6 у стыка Jesus и Sé Nova и №11 во дворе Artes. Сохранил восемь видов, отдельного дома по этим ID нет."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 2/2. Уточнить покрытие западного двора Jesus и восточное примыкание Artes в именных объектах. sites/coimbra-timeline/dossiers/today/largo-do-marques-de-pombal/README.md.",
+    "date": "2026-12-30T02:29:23.560Z",
+    "library": "eeb49aaa71c04e716da99d776cd4b4475dfc0fc5dd4657634cec653c073ef797"
+  },
+  "parent": 364
+}

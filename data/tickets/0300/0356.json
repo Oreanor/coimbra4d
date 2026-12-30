@@ -1,0 +1,18 @@
+{
+  "id": 356,
+  "priority": "medium",
+  "title": "Casa dos Vinte e Quatro и мясные ряды на площади · добавить в 1500–1777",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Мясные ряды: «новые» в 1398, северный конец восточной стороны площади у Escadas de Santiago, ≈(−303, −20), низкий ряд в 1500. Casa dos Vinte e Quatro: 1511–32, ≈(−310, 17), 13,7 м внутри, арки 3,7 м, глубина ≈8 м, сверху два этажа, сожжена 03.10.1810: срезы 1570, 1660, 1777, в 1873 нет. Сейчас там рядовые дома, в 1777 seeds 1509763218, 1261539261. Сначала сверить с №75. Источники: Alarcão 2022, с. 137–143; Augusto 2012, library/coimbra/dissertations/augusto-2012/augusto-2013-praca-de-coimbra-e-a-afirmacao-da-baixa-origens-evolucao-augusto-2012.pdf, PDF 126–127. Место среднее, вид рядов условный.",
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:09:11.000Z",
+      "text": "Мясные ряды: «новые» в 1398, северный конец восточной стороны площади у Escadas de Santiago, ≈(−303, −20), низкий ряд в 1500. Casa dos Vinte e Quatro: 1511–32, ≈(−310, 17), 13,7 м внутри, арки 3,7 м, глубина ≈8 м, сверху два этажа, сожжена 03.10.1810: срезы 1570, 1660, 1777, в 1873 нет. Сейчас там рядовые дома, в 1777 seeds 1509763218, 1261539261. Сначала сверить с №75. Источники: Alarcão 2022, с. 137–143; Augusto 2012, library/coimbra/dissertations/augusto-2012/augusto-2013-praca-de-coimbra-e-a-afirmacao-da-baixa-origens-evolucao-augusto-2012.pdf, PDF 126–127. Место среднее, вид рядов условный."
+    }
+  ],
+  "phase": "model"
+}

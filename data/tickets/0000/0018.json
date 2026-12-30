@@ -1,0 +1,34 @@
+{
+  "id": 18,
+  "title": "Rua do Loureiro · девять домов",
+  "note": "Первый проход завершён. Ожидает общего контроля.",
+  "houses": [
+    3825,
+    4013,
+    4599,
+    5281,
+    6256,
+    6488,
+    6898,
+    7265,
+    7581
+  ],
+  "owner": "Фасады и модель · Rua do Loureiro",
+  "state": 2,
+  "type": "feature",
+  "first": {
+    "owner": "Фасады и модель · Rua do Loureiro",
+    "note": "Девять домов переданы на вторую проверку. См. review-2026-12-29/loureiro-model.md.",
+    "date": "2026-12-29"
+  },
+  "phase": "check",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Девять домов переданы на контроль. Вернуться после первого обхода карты, см. review-2026-12-29/loureiro-model.md.",
+      "source": "codex://threads/01a2c14d-1f25-7ed3-8a44-f8ac9e84b07a"
+    }
+  ],
+  "parent": 364
+}

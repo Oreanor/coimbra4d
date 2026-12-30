@@ -1,0 +1,41 @@
+{
+  "id": 108,
+  "title": "Beco do Loureiro",
+  "houses": [
+    3114,
+    5023,
+    5860,
+    7884,
+    8412
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · №108 · правила v4. sites/coimbra-timeline/dossiers/today/beco-do-loureiro/pass-108.md. Проверить 3114, 5023, 5860, 7884, 8412 и проход с соседями. node sites/coimbra-timeline/dossiers/today/beco-do-loureiro/check-108.mjs",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Beco 108",
+      "date": "2026-12-30T05:30:27.249Z",
+      "text": "Правила v3. Начинаю первый обход 2026 на готовых локальных данных с исправлением подтверждённых расхождений, включая стык №3114 у площади."
+    },
+    {
+      "author": "Codex · Santa Isabel · Beco 108",
+      "date": "2026-12-30T05:36:04.040Z",
+      "text": "Правила v4. По с. 2 и 13–17 CMC подтвердил №8412 с двумя входами и дворовые балконы №5860, сверил пять крыш и стык с площадью."
+    },
+    {
+      "author": "Codex · Santa Isabel · Beco 108",
+      "date": "2026-12-30T05:41:23.280Z",
+      "text": "№8412 вернулся, №3114 снижен до двух этажей, крыши пяти ID уточнены. На пробных видах обнаружил потерю окраски у балконов №5860 и сдвиг соседей у входа в переулок."
+    },
+    {
+      "author": "Codex · Santa Isabel · Beco 108",
+      "date": "2026-12-30T05:50:36.709Z",
+      "text": "В собранном ряду проверены 167 проёмов, верх балконов и два ската с трубами, добавлены 42 вида. Пять домов условны, сосед №6500 требует уточнения по №70."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Beco 108",
+  "parent": 364
+}

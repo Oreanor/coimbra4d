@@ -1,0 +1,28 @@
+{
+  "id": 154,
+  "title": "Beco de Cima",
+  "houses": [
+    1897,
+    5891
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "Первый проход №1897 и №5891 завершён. Исправлены кровли и пересечение у №7725, 59 проёмов без сигналов. Оба условны до съёмки от лестницы и двора, см. sites/coimbra-timeline/dossiers/today/beco-de-cima/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T02:48:35.867Z",
+      "text": "Первый проход №1897 и №5891 завершён. Исправлены кровли и пересечение у №7725, 59 проёмов без сигналов. Оба условны до съёмки от лестницы и двора, см. sites/coimbra-timeline/dossiers/today/beco-de-cima/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "Первый проход №1897 и №5891 завершён. Исправлены кровли и пересечение у №7725, 59 проёмов без сигналов. Оба условны до съёмки от лестницы и двора, см. sites/coimbra-timeline/dossiers/today/beco-de-cima/README.md.",
+    "date": "2026-12-30T02:48:35.917Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

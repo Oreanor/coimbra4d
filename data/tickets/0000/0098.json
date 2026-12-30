@@ -1,0 +1,40 @@
+{
+  "id": 98,
+  "title": "Rua do Almoxarife",
+  "houses": [
+    3762,
+    4210,
+    4496,
+    6088,
+    6226,
+    6241,
+    6646,
+    7121,
+    7232
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "9/9 условны. Нужен вид из середины улицы, крыши №3762 с двух сторон и двор №6226. sites/coimbra-timeline/dossiers/today/rua-do-almoxarife/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T04:28:49.757Z",
+      "text": "Сверяю библиотеку, исходные профили и стыки ряда."
+    },
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T04:34:32.746Z",
+      "text": "Проверил 40 видов, скорректировал 8 профилей и 3 стыка. У №6241 и №7121 медиана расхождения с DGT снизилась до 0,06 и 0,07 м."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "9/9 условны. Нужен вид из середины улицы, крыши №3762 с двух сторон и двор №6226. sites/coimbra-timeline/dossiers/today/rua-do-almoxarife/README.md",
+    "date": "2026-12-30T04:34:32.750Z",
+    "library": "b17f7aa72d13cb9632dbcc0444614c42eef89052d995ccf1b0b73ed0b12c9c01"
+  },
+  "parent": 364
+}

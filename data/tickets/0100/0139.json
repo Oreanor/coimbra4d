@@ -1,0 +1,29 @@
+{
+  "id": 139,
+  "title": "Largo Dom Dinis",
+  "houses": [
+    72,
+    85,
+    3314
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 3/3. №3314 условно до фото фасадов и косого вида с севера. Профиль, проверка и виды в sites/coimbra-timeline/dossiers/today/largo-dom-dinis/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:39:18.980Z",
+      "text": "№3314 уточнил по двум ортофото и LiDAR. Медиана абсолютного отклонения 0,51 → 0,15 м. №72 и №85 соответствуют именным корпусам."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 3/3. №3314 условно до фото фасадов и косого вида с севера. Профиль, проверка и виды в sites/coimbra-timeline/dossiers/today/largo-dom-dinis/README.md.",
+    "date": "2026-12-30T02:39:19.480Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

@@ -1,0 +1,23 @@
+{
+  "id": 16,
+  "title": "Couraça de Lisboa · теплица и №107",
+  "note": "Найти виды двери и окон теплицы с дорожки, уточнить верхний этаж №107.",
+  "houses": [
+    3856,
+    3358
+  ],
+  "owner": "",
+  "state": 0,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Дома · Rua Ferreira Borges",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Исправили рельеф у теплицы №3856. Дверь и окна проверить с садовой дорожки.",
+      "source": "codex://threads/01a2bfa5-ff2a-7340-bc1c-0609e3086c7e"
+    }
+  ],
+  "parent": 364
+}

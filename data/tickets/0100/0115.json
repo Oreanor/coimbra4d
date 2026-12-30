@@ -1,0 +1,37 @@
+{
+  "id": 115,
+  "title": "Escadas da Carqueja",
+  "houses": [
+    4519,
+    5671,
+    5807,
+    6822,
+    7224,
+    7485
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Библиотека и улицы. Дополнение к первому проходу 2026, правила v4. Все 6 условны. По карточке CMC с. 2 на №7485 восстановлена боковая рама. Смотреть window-color и window115 вместе с №105, tests/carqueja 9/9. sites/coimbra-timeline/dossiers/today/escadas-da-carqueja/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:20:55.781Z",
+      "text": "Отделил высокий южный выступ №7485 у №4237 и возврат ската №5807. Привязка для №105 записана в досье."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:23:24.790Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Шесть условных. У №7485 p90 8,34 → 0,20 м, у №5807 0,94 → 0,37 м. Обратная сторона стыка с №4237 остаётся за №105. sites/coimbra-timeline/dossiers/today/escadas-da-carqueja/README.md"
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:34:59.970Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Дополнение к первому проходу 2026, правила v4. Все 6 условны. По карточке CMC с. 2 на №7485 восстановлена боковая рама. Смотреть window-color и window115 вместе с №105, tests/carqueja 9/9. sites/coimbra-timeline/dossiers/today/escadas-da-carqueja/README.md"
+    }
+  ],
+  "previousOwner": "Codex · Библиотека и улицы",
+  "parent": 364
+}

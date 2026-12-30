@@ -1,0 +1,27 @@
+{
+  "id": 168,
+  "title": "Rua Pedro Rocha",
+  "houses": [
+    3842
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 1/1. Дом условный до фото уличного угла и косого вида с юга. sites/coimbra-timeline/dossiers/today/rua-pedro-rocha/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T03:03:46.210Z",
+      "text": "№3842 уточнил скаты, поднятое покрытие и трубу. Медиана абсолютного отклонения 0,39 → 0,14 м, 22 проёма без конфликтов."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 1/1. Дом условный до фото уличного угла и косого вида с юга. sites/coimbra-timeline/dossiers/today/rua-pedro-rocha/README.md.",
+    "date": "2026-12-30T03:03:46.215Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

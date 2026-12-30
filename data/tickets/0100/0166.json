@@ -1,0 +1,27 @@
+{
+  "id": 166,
+  "title": "Rua de Olivença",
+  "houses": [
+    1758
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Olivença и João de Ruão",
+  "note": "№1758 · первый проход 2026. Снято окно в общей стене с №266. Остальные 24 проёма без пересечений. Дом условный, нужны виды с улицы и торца. sites/coimbra-timeline/dossiers/today/rua-de-olivenca/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Olivença и João de Ruão",
+      "date": "2026-12-30T03:00:48.069Z",
+      "text": "№1758 · первый проход 2026. Снято окно в общей стене с №266. Остальные 24 проёма без пересечений. Дом условный, нужны виды с улицы и торца. sites/coimbra-timeline/dossiers/today/rua-de-olivenca/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Olivença и João de Ruão",
+    "note": "№1758 · первый проход 2026. Снято окно в общей стене с №266. Остальные 24 проёма без пересечений. Дом условный, нужны виды с улицы и торца. sites/coimbra-timeline/dossiers/today/rua-de-olivenca/README.md",
+    "date": "2026-12-30T03:00:48.076Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

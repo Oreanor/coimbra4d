@@ -1,0 +1,21 @@
+{
+  "id": 225,
+  "title": "Экран загрузки и руление мышью в полёте",
+  "type": "fix",
+  "state": 2,
+  "owner": "Claude · загрузка и руление мышью",
+  "note": "Язык определяется до показа текста, рассказу отдано до 52% высоты, после загрузки ждём клика (&enter=1 и автоматизация входят сразу), руление при W идёт за мышью. Проверено в браузере, tests/mouseLook.test.ts. Файлы: app/Loading.tsx, app/Loading.module.css, app/Timeline.tsx, lib/mouseLook.ts.",
+  "comments": [
+    {
+      "author": "Claude · загрузка и руление мышью",
+      "date": "2026-12-29T22:09:26.503Z",
+      "text": "Начал: app/Loading.tsx, app/Timeline.tsx, lib/mouseLook.ts."
+    },
+    {
+      "author": "Claude · загрузка и руление мышью",
+      "date": "2026-12-29T22:19:01.397Z",
+      "text": "Готово, проверено в браузере. Не закоммичено."
+    }
+  ],
+  "phase": "tools"
+}

@@ -1,0 +1,43 @@
+{
+  "id": 32,
+  "title": "Rua de Simões de Castro",
+  "houses": [
+    263,
+    464,
+    573,
+    792,
+    863,
+    881,
+    918,
+    1241,
+    1475,
+    3143,
+    4160,
+    5455
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Коимбра · здания и обмеры. codex://threads/01a2c4ae-ce78-7912-aa86-86603fe4f923 · №32 частично, правила v4. lib/town/houses.ts surveyedPlot и coverMeasured, lib/town/city.ts, sites/coimbra-timeline/dossiers/today/rua-de-simoes-de-castro/README.md и before32.png, after32.png. Проверки node tmp/fullcheck96.mjs 792 573, tmp/seproof180.mjs и tmp/ajoin96.mjs на тех же ID, tsc -p tmp/cn-tsconfig.json --noEmit, usage.py. Проверить встречные стыки объёмов №1241, уточнить вставки пристройки, продолжить 10 остальных ID. Улицу не закрывать.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T07:04:52.161Z",
+      "text": "Правила v4. Проверяю площадь и профиль №792, медиана 1,64 м по 299 парам."
+    },
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T07:06:43.332Z",
+      "text": "В досье rua-de-simoes-de-castro зафиксированы измерения корпуса, террасы и пристройки. Контуры выявили также глухие стыки №573."
+    },
+    {
+      "author": "Codex · Коимбра · здания и обмеры",
+      "date": "2026-12-30T07:09:35.413Z",
+      "text": "№792 медиана 1,64 → 0,04 м, уточнил пристройку, террасу и трубы. На №792 и №573 исключил генерацию наружных проёмов внутри соседних корпусов. Журнал +5, оба условны."
+    }
+  ],
+  "previousOwner": "Codex · Коимбра · здания и обмеры",
+  "parent": 364
+}

@@ -1,0 +1,44 @@
+{
+  "id": 150,
+  "title": "Largo Doutor José Rodrigues",
+  "houses": [
+    630,
+    6864
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Rodrigues 150",
+  "note": "Оба ID пройдены. №630 ждёт контроля архитектуры, резьба и фигура оставлены Клоду. №6864 условный, нужен прямой снимок с востока. sites/coimbra-timeline/dossiers/today/largo-doutor-jose-rodrigues/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "previousOwner": "Codex · улицы Pedreira и Sota",
+  "comments": [
+    {
+      "author": "Codex · улицы Pedreira и Sota",
+      "date": "2026-12-30T02:21:59.589Z",
+      "text": "№630 связан с отдельной церковью sao-joao, нужен осмотр с дворцом. У №6864 расхождение 9,45 м, прежде корректировки нужны граница скатов по облаку, уличный вид и проверка окна к №4020. Виды и расчёт в sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/README.md."
+    },
+    {
+      "author": "Codex · Santa Isabel · Rodrigues 150",
+      "date": "2026-12-30T03:50:26.602Z",
+      "text": "Сверяю связь №630 с отдельной церковью и границы скатов №6864 по готовым данным, включая стык с №4020."
+    },
+    {
+      "author": "Codex · Santa Isabel · Rodrigues 150",
+      "date": "2026-12-30T03:57:03.111Z",
+      "text": "Разделил точки №6864 и северного соседа. Для №630 нашёл три местных вида 2017–2025 годов, уточнил главный фасад и высоту конька по 364 возвратам с двух скатов."
+    },
+    {
+      "author": "Codex · Santa Isabel · Rodrigues 150",
+      "date": "2026-12-30T04:04:53.399Z",
+      "text": "Проверил 20 видов. Исправленная архитектура №630 прошла тесты во всех детализациях, по №6864 ошибка 9,45 → 0,12 м, пересечений в 38 проёмах вместе с соседями нет."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Santa Isabel · Rodrigues 150",
+    "note": "Оба ID пройдены. №630 ждёт контроля архитектуры, резьба и фигура оставлены Клоду. №6864 условный, нужен прямой снимок с востока. sites/coimbra-timeline/dossiers/today/largo-doutor-jose-rodrigues/README.md",
+    "date": "2026-12-30T04:04:53.401Z",
+    "library": "ad97847ded4e6ef4f2296b59c57f3656d3107f851d567fd7a91cfcc26da880d4"
+  },
+  "parent": 364
+}

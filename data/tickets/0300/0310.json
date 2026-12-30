@@ -1,0 +1,18 @@
+{
+  "id": 310,
+  "priority": "low",
+  "title": "Десять памятников: перепроверить высоты по LiDAR · 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Грубое сравнение LiDAR 2026 с моделью (медиана разницы, м): se-velha-bell-tower-foot −7,9; sao-boaventura-sofia +5,2; seminary-church −3,7; santa-cruz-barn +3,4; santa-cruz-cloister +2,9; seminary −2,6; town-hall +2,6; santa-ana-barracks +2,5; inquisition-south +2,4; marianos +2,0. Это не доказательство ошибки: медиана смешивает дворы, крыши и соседние здания. По каждому снять сетку высот, сравнить с фото и править только подтверждённое. Marianos и семинарию смотреть вместе с их отдельными тикетами.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:24.566Z",
+      "text": "Грубое сравнение LiDAR 2026 с моделью (медиана разницы, м): se-velha-bell-tower-foot −7,9; sao-boaventura-sofia +5,2; seminary-church −3,7; santa-cruz-barn +3,4; santa-cruz-cloister +2,9; seminary −2,6; town-hall +2,6; santa-ana-barracks +2,5; inquisition-south +2,4; marianos +2,0. Это не доказательство ошибки: медиана смешивает дворы, крыши и соседние здания. По каждому снять сетку высот, сравнить с фото и править только подтверждённое. Marianos и семинарию смотреть вместе с их отдельными тикетами."
+    }
+  ],
+  "phase": "check"
+}

@@ -1,0 +1,32 @@
+{
+  "id": 111,
+  "title": "Largo de São Salvador",
+  "houses": [
+    1334,
+    2624,
+    3980,
+    4457,
+    5689,
+    5729
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Все 6 условны, 5 изменены. №1334 по 216 парам 2,74 → 0,11 м, виды church-final. Для №3980 смотреть row111 с опорами. Резьба отмечена Клоду. sites/coimbra-timeline/dossiers/today/largo-de-sao-salvador/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:39:40.531Z",
+      "text": "№1334 входит в границы площади. Проверил фасад 2025, план и 216 ячеек DGT. Выделил расхождения двух скатов и башни, сверил все пять жилых ID."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:50:20.059Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Все 6 условны, 5 изменены. №1334 по 216 парам 2,74 → 0,11 м, виды church-final. Для №3980 смотреть row111 с опорами. Резьба отмечена Клоду. sites/coimbra-timeline/dossiers/today/largo-de-sao-salvador/README.md"
+    }
+  ],
+  "previousOwner": "Codex · Библиотека и улицы",
+  "parent": 364
+}

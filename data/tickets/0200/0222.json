@@ -1,0 +1,17 @@
+{
+  "id": 222,
+  "title": "Скульптура · фасады Couraça de Lisboa №5884 и №5514 · 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "№5884, house-1791255036 — рельефы портала, капители и опоры балкона. №5514, house-580649868 — герб, два креста и орнамент под карнизом. Не сделаны. Нужны крупные косые виды. sites/coimbra-timeline/dossiers/today/couraca-de-lisboa/portagem/README.md и couraca-de-lisboa/README.md.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:01.881Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "materials",
+  "parent": 365
+}

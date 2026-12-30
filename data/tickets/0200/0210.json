@@ -1,0 +1,17 @@
+{
+  "id": 210,
+  "title": "Скульптура · фигура в нише Инквизиции",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID inquisition-court, lib/town/monuments/inquisition.ts, ниша между завитками. Фигура сделана телом вращения. Установить, кто это и в каких эпохах стоит. sites/coimbra-timeline/dossiers/inquisition-brief.md. Нужен крупный вид ниши.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:00.869Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

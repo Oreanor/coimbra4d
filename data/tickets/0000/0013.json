@@ -1,0 +1,49 @@
+{
+  "id": 13,
+  "title": "Couraça de Lisboa · до Portagem",
+  "note": "Первый обход 6/6, все условные. См. sites/coimbra-timeline/dossiers/today/couraca-de-lisboa/portagem/README.md, 34 вида, 31 тест. Обратный стык №3881 продолжить в №79. После исправления источника Padeiras повторить usage.py.",
+  "houses": [
+    4685,
+    4711,
+    5884,
+    7258,
+    3808,
+    1939
+  ],
+  "owner": "Codex · Cabido · Portagem 13",
+  "state": 2,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Дома · Rua Alexandre Herculano",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Исправлены шесть домов до Portagem. Начать со стыка №3881 и №4711, затем сверить дворы.",
+      "source": "codex://threads/01a2bfa5-ac0f-7aa3-aac7-59d63a6c3a1b"
+    },
+    {
+      "author": "Codex · Cabido · Portagem 13",
+      "date": "2026-12-30T03:56:41.952Z",
+      "text": "Начинаю с примыкания №4711 к №3881. Пройду шесть домов до Portagem с текущими обмерами 2026 и сверю дворовые фасады."
+    },
+    {
+      "author": "Codex · Cabido · Portagem 13",
+      "date": "2026-12-30T04:02:56.718Z",
+      "text": "Подтвердил пересечение со стороны №3881, ребро 2, этаж 4. Сам №4711 свободен от пересечений. По фото 02 и DGT уточняю западный торец №1939 и перелом крыши №3808."
+    },
+    {
+      "author": "Codex · Cabido · Portagem 13",
+      "date": "2026-12-30T04:13:21.299Z",
+      "text": "Исправлены шесть домов и проверены 90 проёмов. Из 12 добавленных строк журнала все сохранены, пересборка пока блокируется чужой строкой 20930 Rua das Padeiras."
+    }
+  ],
+  "priority": "medium",
+  "first": {
+    "owner": "Codex · Cabido · Portagem 13",
+    "note": "Первый обход 6/6, все условные. См. sites/coimbra-timeline/dossiers/today/couraca-de-lisboa/portagem/README.md, 34 вида, 31 тест. Обратный стык №3881 продолжить в №79. После исправления источника Padeiras повторить usage.py.",
+    "date": "2026-12-30T04:13:21.301Z",
+    "library": "e00544011af79d194a02abbce44b93342239a51f91ea9ee10e89389a90f59120"
+  },
+  "parent": 364
+}

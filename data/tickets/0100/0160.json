@@ -1,0 +1,33 @@
+{
+  "id": 160,
+  "title": "Rua dos Gatos",
+  "houses": [
+    5953,
+    6236
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "№5953 и №6236, первый проход завершён. Общий скат восстановлен, 42 проёма без сигналов пересечения, фасады условны до уличной съёмки, см. sites/coimbra-timeline/dossiers/today/rua-dos-gatos/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T03:06:01.703Z",
+      "text": "Сверил CMC 2021/2024 и LiDAR. У двух домов общий уличный скат, в модели стоят две отдельные надстройки."
+    },
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T03:30:24.393Z",
+      "text": "№5953 и №6236, первый проход завершён. Общий скат восстановлен, 42 проёма без сигналов пересечения, фасады условны до уличной съёмки, см. sites/coimbra-timeline/dossiers/today/rua-dos-gatos/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "№5953 и №6236, первый проход завершён. Общий скат восстановлен, 42 проёма без сигналов пересечения, фасады условны до уличной съёмки, см. sites/coimbra-timeline/dossiers/today/rua-dos-gatos/README.md.",
+    "date": "2026-12-30T03:30:24.399Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

@@ -1,0 +1,18 @@
+{
+  "id": 296,
+  "priority": "high",
+  "title": "Коллегия Santa Rita: план буквой U вместо замкнутого кольца · 1777–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "santa-rita. В модели замкнутое кольцо 56,1×34,9 м. По плану коллегия — U, двор с востока открыт к скале. Поправить план и высоты: западный корпус глубиной ~13,4 м, карниз 9,5, конёк 12,1; южное крыло x 16…28 и северное x −20…−8, до z −35, карниз 13,4, конёк 16; на северо-западе косой пристроенный объём 4,6–9 м. Источники: план UC (реконструкция XVII в.) library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 163, 164, 166; SIPA 17315 «planta em U»; LiDAR 2026 (замер повторён); фото alta-40, alta-42. Модель: data/monuments.json, lib/town/monuments/modernChurches.ts. Уверенность высокая. Высоты для 1777–1934 взяты по нынешнему зданию.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:19.954Z",
+      "text": "santa-rita. В модели замкнутое кольцо 56,1×34,9 м. По плану коллегия — U, двор с востока открыт к скале. Поправить план и высоты: западный корпус глубиной ~13,4 м, карниз 9,5, конёк 12,1; южное крыло x 16…28 и северное x −20…−8, до z −35, карниз 13,4, конёк 16; на северо-западе косой пристроенный объём 4,6–9 м. Источники: план UC (реконструкция XVII в.) library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 163, 164, 166; SIPA 17315 «planta em U»; LiDAR 2026 (замер повторён); фото alta-40, alta-42. Модель: data/monuments.json, lib/town/monuments/modernChurches.ts. Уверенность высокая. Высоты для 1777–1934 взяты по нынешнему зданию."
+    }
+  ],
+  "phase": "model"
+}

@@ -1,0 +1,17 @@
+{
+  "id": 189,
+  "title": "Скульптура · Дон Диниш, Escadas Monumentais · 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID dom-dinis. Сейчас в коде общая заготовка без лица, рук и складок (statue в lib/town/monuments/modernTown.ts). Сделать отдельную модель: кисти, драпировка, переход к высокому основанию. Очередь и источники — sites/coimbra-timeline/dossiers/sculpture-queue.md, № 7. Нужны профиль и спина.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:07:57.974Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

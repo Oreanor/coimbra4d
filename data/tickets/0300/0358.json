@@ -1,0 +1,18 @@
+{
+  "id": 358,
+  "priority": "medium",
+  "title": "Дома Рауля Лину · добавить в 1934 и 2026",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Первый у (518, 41), 1908, сейчас рядовой дом seed 1374033997; второй на Rua Venâncio Rodrigues 11, 1910, ID определить. Подробное описание в data/cards/casas-de-raul-lino.json. Сверить с фото и LiDAR. Уверенность средняя.",
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:09:11.834Z",
+      "text": "Первый у (518, 41), 1908, сейчас рядовой дом seed 1374033997; второй на Rua Venâncio Rodrigues 11, 1910, ID определить. Подробное описание в data/cards/casas-de-raul-lino.json. Сверить с фото и LiDAR. Уверенность средняя."
+    }
+  ],
+  "phase": "model"
+}

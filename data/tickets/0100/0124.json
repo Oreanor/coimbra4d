@@ -1,0 +1,41 @@
+{
+  "id": 124,
+  "title": "Rua Particular à Travessa de Montarroio",
+  "houses": [
+    4256,
+    6478,
+    7332,
+    8359,
+    8390
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · Particular 124 · правила v1. Первый проход 2026, без публикации. sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/pass-124.md, воспроизведение node sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/check-124.mjs. Проверить №8390 и проезд, надстройку №6478, варианты ракурсов в досье.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Particular 124",
+      "date": "2026-12-30T05:01:00.724Z",
+      "text": "Беру первый проход пяти ID. Сначала проверю старые замеры и актуальную модель со стороны Travessa de Montarroio."
+    },
+    {
+      "author": "Codex · Santa Isabel · Particular 124",
+      "date": "2026-12-30T05:06:46.438Z",
+      "text": "Сверил пять контуров с CMC и DGT. №8390 пропадает при полной расстановке у завышенной ширины прохода, у №6478 занижен скат."
+    },
+    {
+      "author": "Codex · Santa Isabel · Particular 124",
+      "date": "2026-12-30T05:10:57.919Z",
+      "text": "Правила v1. Уточнил проход и скаты, вернул №8390 без потери соседей, по двум наложениям обнаружил приподнятый участок №6478."
+    },
+    {
+      "author": "Codex · Santa Isabel · Particular 124",
+      "date": "2026-12-30T05:14:29.260Z",
+      "text": "Первый обход 5/5 по готовым данным, все фасады условны. Проверены две привязки CMC, три уровня детализации и 107 проёмов с соседями без пересечений или пропусков."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Particular 124",
+  "parent": 364
+}

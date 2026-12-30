@@ -1,0 +1,53 @@
+<section id="tickets">
+<header>
+  <a class="project" href="/status" title="Состояние проекта">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#155ada"/><path d="M6 24V12l10-6 10 6v12M6 14h20M10 24v-4a2 2 0 0 1 4 0v4m4 0v-4a2 2 0 0 1 4 0v4" stroke="white" fill="none" stroke-width="2"/></svg>Коимбра
+  </a>
+  <h1>Тикеты</h1>
+  <a class="docs-link" href="/tickets/docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Документация</a>
+  <details class="round">
+    <summary><span id="roundProgress"></span><progress id="progress"></progress></summary>
+    <p>Дома центра · 2026. Сначала сверить досье, затем идти по 3–5 соседних домов. Готовность дома требует двух проверок. <span id="roundHint"></span> Статусы обновляются вручную.</p>
+  </details>
+  <button id="ticketAdd" class="primary" hidden><span aria-hidden="true">+</span> Новый тикет</button>
+  <small id="ticketMode">Только просмотр</small>
+  <form method="post"><button name="logout" value="yes" title="Выйти" aria-label="Выйти"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg></button></form>
+</header>
+<div class="toolbar">
+  <div id="views">
+    <button id="treeView"><svg viewBox="0 0 24 24"><path d="M5 4v14h5M5 8h5"/><rect x="10" y="5" width="10" height="6" rx="1"/><rect x="10" y="15" width="10" height="6" rx="1"/></svg>Дерево</button>
+    <button id="listView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Канбан</button>
+  </div>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="ticketQuery" aria-label="Поиск по тикетам, домам, чатам" placeholder="Поиск по тикетам, домам, чатам"></label>
+  <select id="ticketState" aria-label="Статус"><option value="">Все статусы</option><option value="0">Не взятые</option><option value="1">В работе</option><option value="2">Готовые</option><option value="3">Отменённые</option></select>
+  <select id="ticketType" aria-label="Тип задачи"><option value="">Все типы</option><option value="feature">Фичи</option><option value="fix">Багфиксы</option></select>
+  <select id="ticketPriority" aria-label="Приоритет"><option value="">Все приоритеты</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option></select>
+  <button id="reset" hidden>Сбросить</button>
+</div>
+<div id="split">
+  <div id="sidebar">
+    <div class="treeHead"><b>Этапы</b><span id="resultCount"></span>
+      <button id="collapse" title="Свернуть все этапы" aria-label="Свернуть все этапы"><svg viewBox="0 0 24 24"><path d="m7 4 5 5 5-5m-10 16 5-5 5 5"/></svg></button>
+    </div>
+    <div id="tree"></div>
+  </div>
+  <article id="detail" aria-label="Выбранный тикет"></article>
+</div>
+<div id="lanes" hidden></div>
+<dialog id="drawer" aria-label="Карточка тикета"></dialog>
+<dialog id="ticketDialog"><form id="ticketForm">
+<h3 id="ticketHeading"></h3>
+<label>Задача<input name="title" required maxlength="160" pattern=".*\S.*"></label>
+<label>Этап<select name="phase"><option value="materials">Подготовка материалов</option><option value="model">Моделирование</option><option value="check">Первая проверка</option><option value="control" disabled>Вторая проверка</option><option value="tools">Инструменты проекта</option></select></label>
+<label>Тип<select name="type"><option value="feature">Фича</option><option value="fix">Багфикс</option></select></label>
+<label>Приоритет<select name="priority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
+<label>Статус<select name="state"><option value="0">Не взятые</option><option value="1">В работе</option><option value="2">Готовые</option><option value="3">Отменённые</option></select></label>
+<label>Ответственный чат<input name="owner" maxlength="160"></label>
+<label>Родительский тикет<input name="parent" inputmode="numeric" pattern="\s*#?\d*\s*" placeholder="Номер, если это подзадача"></label>
+<label>Следующий шаг или итог<textarea name="note" rows="4" maxlength="1500"></textarea></label>
+<label>Комментарий о ходе работы<textarea name="comment" rows="2" maxlength="600" placeholder="Что сделал, где остановился, с чего продолжить"></textarea></label>
+<p role="alert" id="ticketError"></p>
+<button type="button" id="ticketCancel">Отмена</button> <button class="primary" id="ticketSave">Сохранить</button>
+</form></dialog>
+</section>
+

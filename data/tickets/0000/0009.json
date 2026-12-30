@@ -1,0 +1,30 @@
+{
+  "id": 9,
+  "title": "Библиотека · следующая съёмка",
+  "note": "Сверил 337 JPEG и обновил лист досъёмки в sites/catalog/facts/scans-20261229.md и sites/coimbra-timeline/literature/pedido.md. С. 89 A Sé-Velha уже есть, раздел о коллегиях остаётся в заявке № 70.",
+  "owner": "Codex · библиотека и приложения",
+  "state": 2,
+  "type": "feature",
+  "phase": "materials",
+  "previousOwner": "железочка, полторы книги тебе отсканил успел и оглавление,…",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Разобраны 337 кадров. Досъёмку начать со с. 116 по списку sites/catalog/facts/scans-20261229.md.",
+      "source": "codex://threads/01a2c2dd-6085-79f2-aea2-c68399f49e07"
+    },
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Перед походом сверить поступления с literature/pedido.md. Проверить Vasconcelos о коллегиях и с. 89 A Sé-Velha.",
+      "source": "codex://threads/01a2c24d-2375-7760-8383-d7abf0a857e0"
+    },
+    {
+      "author": "Codex · библиотека и приложения",
+      "date": "2026-12-30T02:06:33.880Z",
+      "text": "Сверил 337 JPEG и обновил лист досъёмки в sites/catalog/facts/scans-20261229.md и sites/coimbra-timeline/literature/pedido.md. С. 89 A Sé-Velha уже есть, раздел о коллегиях остаётся в заявке № 70."
+    }
+  ],
+  "priority": "medium"
+}

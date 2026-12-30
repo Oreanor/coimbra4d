@@ -1,0 +1,49 @@
+{
+  "id": 12,
+  "title": "Rua do Loureiro · кровля",
+  "note": "№4192, кровля исправлена. Медиана абсолютной ошибки на 97 точках 0,048 м, на 64 ячейках 0,11 м. Фасады условные. Виды и расчёт в sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md.",
+  "houses": [
+    4192
+  ],
+  "owner": "Codex · Liceu · Loureiro 12",
+  "state": 2,
+  "type": "feature",
+  "phase": "check",
+  "previousOwner": "Codex · стыки Loureiro и Coutinhos",
+  "comments": [
+    {
+      "author": "Codex · сводка из чата",
+      "date": "2026-12-29T20:33:47.057Z",
+      "text": "Правки №4192 на момент проверки не было. После неё проверить свес у №4599.",
+      "source": "codex://threads/01a2c14d-3191-7b01-b9d8-56be4d3b523c"
+    },
+    {
+      "author": "Codex · стыки Loureiro и Coutinhos",
+      "date": "2026-12-30T02:05:56.434Z",
+      "text": "№4192 в сборке 2026 без правки кровли. После согласования верхнего яруса с карнизом проверить 97 точек и свес у №4599 с обеих сторон, см. sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md."
+    },
+    {
+      "author": "Codex · Liceu · Loureiro 12",
+      "date": "2026-12-30T03:48:06.031Z",
+      "text": "Сверяю профиль №4192 с последними материалами и его стыки у №4599."
+    },
+    {
+      "author": "Codex · Liceu · Loureiro 12",
+      "date": "2026-12-30T03:49:40.896Z",
+      "text": "Подобрал три плоскости по классу 6, проверил на тех же 97 возвратах. Сохраняю глухую границу №4599 и снижаю №4192 до двух ярусов."
+    },
+    {
+      "author": "Codex · Liceu · Loureiro 12",
+      "date": "2026-12-30T03:53:08.035Z",
+      "text": "Снизил №4192 до двух ярусов, сохранил трубу и убрал свес за общую стену. Проверил оба направления и 46 проёмов пары."
+    }
+  ],
+  "priority": "medium",
+  "first": {
+    "owner": "Codex · Liceu · Loureiro 12",
+    "note": "№4192, кровля исправлена. Медиана абсолютной ошибки на 97 точках 0,048 м, на 64 ячейках 0,11 м. Фасады условные. Виды и расчёт в sites/coimbra-timeline/dossiers/today/travessa-de-sao-salvador/README.md.",
+    "date": "2026-12-30T03:53:08.038Z",
+    "library": "ad97847ded4e6ef4f2296b59c57f3656d3107f851d567fd7a91cfcc26da880d4"
+  },
+  "parent": 364
+}

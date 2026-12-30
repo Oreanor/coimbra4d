@@ -1,0 +1,17 @@
+{
+  "id": 208,
+  "title": "Скульптура · Августин и ниша Колежиу-Нову · 1660–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "ID colegio-novo и colegio-novo-point, lib/town/monuments/colegioNovo.ts. Августин на фронтоне и малая фигура во второй нише сделаны общей заготовкой figure. sites/coimbra-timeline/dossiers/novo-brief.md. Нужны крупные фото обеих ниш.",
+  "comments": [
+    {
+      "author": "Claude · тикеты на скульптуры",
+      "date": "2026-12-29T22:08:00.615Z",
+      "text": "Завёл по просьбе владельца: пересмотреть все скульптуры, много неудачных. Модель не менял."
+    }
+  ],
+  "phase": "model",
+  "parent": 365
+}

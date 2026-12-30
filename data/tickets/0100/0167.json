@@ -1,0 +1,27 @@
+{
+  "id": 167,
+  "title": "Travessa da Esperança",
+  "houses": [
+    2376
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · переулки Алты",
+  "note": "№2376, первый проход завершён. Исправлены кровля и пересечение с №7076, медиана 3,10 → 0,09 м. Три яруса предположительны, нужен уличный вид, см. sites/coimbra-timeline/dossiers/today/travessa-da-esperanca/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · переулки Алты",
+      "date": "2026-12-30T03:02:19.872Z",
+      "text": "№2376, первый проход завершён. Исправлены кровля и пересечение с №7076, медиана 3,10 → 0,09 м. Три яруса предположительны, нужен уличный вид, см. sites/coimbra-timeline/dossiers/today/travessa-da-esperanca/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · переулки Алты",
+    "note": "№2376, первый проход завершён. Исправлены кровля и пересечение с №7076, медиана 3,10 → 0,09 м. Три яруса предположительны, нужен уличный вид, см. sites/coimbra-timeline/dossiers/today/travessa-da-esperanca/README.md.",
+    "date": "2026-12-30T03:02:19.877Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

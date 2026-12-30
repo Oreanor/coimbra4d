@@ -1,0 +1,35 @@
+{
+  "id": 131,
+  "title": "Beco de Santa Maria",
+  "houses": [
+    1868,
+    3476,
+    5308,
+    6069
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · ответ Codex · Cabido · Santa Maria 131. Первый проход на готовых локальных данных с исправлением геометрии, 2026. sites/coimbra-timeline/dossiers/today/carqueja/README.md §131, /131/cameras.json и scripts/town/trace/carqueja.mjs A401CDCE4944. Сохранены стыки 1868 у Poço и открытые рамы, исправлены крыши 3476/5308/6069. Условных 4, 8/8 node --test tests/carqueja.test.ts.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Cabido · Santa Maria 131",
+      "date": "2026-12-30T05:31:14.707Z",
+      "text": "Правила v3. Проверяю четыре дома 2026 на готовых локальных данных с исправлением подтверждённых расхождений, контроль с соседями и отдельная сверка стыка 1868 у Poço."
+    },
+    {
+      "author": "Codex · Cabido · Santa Maria 131",
+      "date": "2026-12-30T05:36:40.357Z",
+      "text": "Правила v4. Профили 7802 и 2777 в локальной карте совпадают с текущими файлами, у 1868 нет пересечений. На 3476 подтверждён вытянутый выступ у поперечной стены, на 5308 и 6069 видны ступени скатов."
+    },
+    {
+      "author": "Codex · Cabido · Santa Maria 131",
+      "date": "2026-12-30T05:43:49.750Z",
+      "text": "Правила v4. На итоговых сетках проверены пороги, 113 проёмов и соседние крыши под верхними окнами. Передаю на ревью."
+    }
+  ],
+  "previousOwner": "Codex · Cabido · Santa Maria 131",
+  "parent": 364
+}

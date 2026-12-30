@@ -1,0 +1,39 @@
+{
+  "id": 143,
+  "title": "Travessa de Santa Isabel",
+  "houses": [
+    4321,
+    4380,
+    4454
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Santa Isabel 143",
+  "note": "Первый проход 3/3, медианы 0,08 / 0,10 / 0,08 м. Все три фасада условны, нужны виды с улицы и дворов. sites/coimbra-timeline/dossiers/today/travessa-de-santa-isabel/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel 143",
+      "date": "2026-12-30T03:40:26.764Z",
+      "text": "Проверяю по местным материалам три дома 2026 года, включая дворы и кровли."
+    },
+    {
+      "author": "Codex · Santa Isabel 143",
+      "date": "2026-12-30T03:45:40.601Z",
+      "text": "Проверил три карточки, CMC и DGT. Выявил пересечение входа и двух проёмов №4321 с №4380, неверную вальму №4380 и вынос крыши №4454 во двор."
+    },
+    {
+      "author": "Codex · Santa Isabel 143",
+      "date": "2026-12-30T03:49:53.554Z",
+      "text": "Исправлены крыши трёх домов, граница двора №4454 и проёмы №4321. На 16 видах и по 78 проёмам проверены стыки, зазор верхнего балкона над скатом от 0,36 м."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Santa Isabel 143",
+    "note": "Первый проход 3/3, медианы 0,08 / 0,10 / 0,08 м. Все три фасада условны, нужны виды с улицы и дворов. sites/coimbra-timeline/dossiers/today/travessa-de-santa-isabel/README.md",
+    "date": "2026-12-30T03:49:53.557Z",
+    "library": "ad97847ded4e6ef4f2296b59c57f3656d3107f851d567fd7a91cfcc26da880d4"
+  },
+  "parent": 364
+}

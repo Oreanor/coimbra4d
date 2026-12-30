@@ -1,0 +1,27 @@
+{
+  "id": 165,
+  "title": "Pátio da Inquisição",
+  "houses": [
+    698
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Улицы Alta и Инквизиция",
+  "note": "Первый проход 1/1, №698 условно. Виды и вопросы по фасадам и широкой вставке в sites/coimbra-timeline/dossiers/today/patio-da-inquisicao/README.md. Общий контроль не проводился.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Улицы Alta и Инквизиция",
+      "date": "2026-12-30T02:16:14.955Z",
+      "text": "Сверил №698 в шести ракурсах с соседями, ортофото и обмером. Подтверждённого пересечения проёмов нет, для фасадов нужны прямые фото."
+    }
+  ],
+  "first": {
+    "owner": "Codex · Улицы Alta и Инквизиция",
+    "note": "Первый проход 1/1, №698 условно. Виды и вопросы по фасадам и широкой вставке в sites/coimbra-timeline/dossiers/today/patio-da-inquisicao/README.md. Общий контроль не проводился.",
+    "date": "2026-12-30T02:16:14.958Z",
+    "library": "c6266315715419c0b4b97508fbf870d868f33debf3272c83dbe59bcff62f8841"
+  },
+  "parent": 364
+}

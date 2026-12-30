@@ -1,0 +1,18 @@
+{
+  "id": 363,
+  "priority": "low",
+  "title": "Вторая очередь известных объектов: проверить источники и разбить на подзадачи",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Есть карточки или записи описи, но источники ещё не сверены: Paço do Conde (с 1390), Mirleus, Judiaria Nova (1370–1497), дворец Garcia de Almeida, трапезная Санта-Круш 33,4×10,1 м (вдруг уже в santa-cruz-ranges), Correios-Mores (с 1701), фаянс Vandelli (1784–1889), Teatro Académico (1839–1888), Manutenção Militar (83, −291), Fábrica Ideal (−799, −412), Miranda, Chiado, Bandeira de Neiva, Palacete Marta (487, 212), Vila Marini (1390, 816), Casa dos Limas (1413, −634), Costa Lobo, Casa da Nau, Casa Torga, колледжи CMC 180438 и 180439. По каждому: место, годы, вид, есть ли уже дом в модели. Mirleus спорный: Alarcão 2008, PDF 105, ставит его там, где у нас estudos-velhos.",
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:09:13.653Z",
+      "text": "Есть карточки или записи описи, но источники ещё не сверены: Paço do Conde (с 1390), Mirleus, Judiaria Nova (1370–1497), дворец Garcia de Almeida, трапезная Санта-Круш 33,4×10,1 м (вдруг уже в santa-cruz-ranges), Correios-Mores (с 1701), фаянс Vandelli (1784–1889), Teatro Académico (1839–1888), Manutenção Militar (83, −291), Fábrica Ideal (−799, −412), Miranda, Chiado, Bandeira de Neiva, Palacete Marta (487, 212), Vila Marini (1390, 816), Casa dos Limas (1413, −634), Costa Lobo, Casa da Nau, Casa Torga, колледжи CMC 180438 и 180439. По каждому: место, годы, вид, есть ли уже дом в модели. Mirleus спорный: Alarcão 2008, PDF 105, ставит его там, где у нас estudos-velhos."
+    }
+  ],
+  "phase": "materials"
+}

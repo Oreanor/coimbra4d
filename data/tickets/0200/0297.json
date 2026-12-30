@@ -1,0 +1,18 @@
+{
+  "id": 297,
+  "priority": "high",
+  "title": "Коллегия Trindade: асимметричный план и высота крыш · 1660–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "trindade. В модели два одинаковых двора. По плану: слева церковь и малый клуатр ~12×12 м, затем толстый поперечный корпус ~14 м (x 1…16, до z −36), справа большой двор, закрытый с юга только стеной, и узкое восточное крыло 7–8×30 м. В 2026 карниз ~8,7 и конёк ~10,3 м от пола, модель выше на 2–2,5 м. Источники: план UC по Rui Lobo 1999 (реконструкция XVII в.) library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 138–140; LiDAR 2026 (замер повторён); фото alta-210. Модель: data/monuments.json, lib/town/monuments/altaCourts.ts. План — высокая уверенность, высота до 2026 — средняя. Сверить стык с церковью Trindade.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:07:20.305Z",
+      "text": "trindade. В модели два одинаковых двора. По плану: слева церковь и малый клуатр ~12×12 м, затем толстый поперечный корпус ~14 м (x 1…16, до z −36), справа большой двор, закрытый с юга только стеной, и узкое восточное крыло 7–8×30 м. В 2026 карниз ~8,7 и конёк ~10,3 м от пола, модель выше на 2–2,5 м. Источники: план UC по Rui Lobo 1999 (реконструкция XVII в.) library/coimbra/books/pics-coimbra/ucpdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-planos-directores-planos5a.pdf, PDF 138–140; LiDAR 2026 (замер повторён); фото alta-210. Модель: data/monuments.json, lib/town/monuments/altaCourts.ts. План — высокая уверенность, высота до 2026 — средняя. Сверить стык с церковью Trindade."
+    }
+  ],
+  "phase": "model"
+}

@@ -1,0 +1,177 @@
+*{box-sizing:border-box}
+:root{--ink:#172b4d;--muted:#546580;--line:#dfe3eb;--pale:#f6f7fa;--blue:#135bcc;--tint:#e5efff}
+body{margin:0;color:var(--ink);font:14px/1.45 'Segoe UI',Arial,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd,form{margin:0}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #cdd4df;border-radius:5px;padding:6px 9px;min-width:0}
+button,summary,select{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+button,header,.project,.toolbar,.search,#views,.treeHead,#tree summary,#tree a,.crumbs,.actions,dd,.discussion,.byline,.lane h3,.card>div,.total,.assignee{display:flex;align-items:center;gap:8px}
+button{justify-content:center;white-space:nowrap;font-size:13px;font-weight:600;line-height:18px}
+button:hover,summary:hover,#tree a:hover{background:#ebeff5}
+button.primary{color:white;background:var(--blue);border-color:transparent;padding-inline:14px}
+button.primary:hover{background:#094ab2}
+button:disabled{opacity:.6}
+:focus-visible,.search:focus-within{outline:2px solid #388bff;outline-offset:-1px}
+svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.folder{color:#5275ad;fill:#e2ebfb}
+.feature{color:#17835e;fill:currentColor}
+.fix,.high{color:#ca3d27}
+.medium{color:#b96b09}
+.low{color:var(--blue)}
+.high,.medium,.low{stroke-width:2.6}
+small,#resultCount{display:inline-block;background:#e8ecf2;color:#43546d;border-radius:5px;font:600 12px/19px 'Segoe UI',sans-serif;padding:0 6px}
+#tickets{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100dvh}
+header,.toolbar{border-bottom:1px solid var(--line);padding:10px 20px;gap:10px}
+.project,h1{color:var(--ink);font-size:18px;font-weight:650;letter-spacing:-.4px}
+.project svg{width:30px;height:30px;stroke:none}
+.docs-link{display:flex;align-items:center;gap:6px;border-radius:5px;padding:6px 9px;margin-left:6px;font-weight:600}
+.docs-link:hover{background:var(--tint)}
+h1:before{content:'/';margin:0 16px 0 6px;font-weight:400;color:#98a3b6}
+.round{position:relative;margin-left:auto;font-size:12px;color:var(--muted)}
+.round summary{display:flex;align-items:center;gap:10px;border-radius:4px;padding:6px 10px}
+.round summary:after,#tree summary:before{content:'';flex:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px}
+.round p{position:absolute;z-index:2;right:0;top:100%;width:min(330px,90vw);border:1px solid var(--line);padding:14px;background:white;box-shadow:0 5px 16px #13274821;border-radius:6px;font-size:13px}
+progress{width:92px;height:6px;border:0;border-radius:5px;overflow:hidden;accent-color:var(--blue)}
+progress::-webkit-progress-bar{background:#e2e7ef}
+progress::-webkit-progress-value{background:var(--blue)}
+#ticketAdd span{font-size:20px;font-weight:400}
+header form button,#collapse,#close,#back{border:none;background:none;color:var(--muted);padding:7px}
+header form button:hover,#collapse:hover,#close:hover,#back:hover{background:#e7ecf4}
+header form button svg{width:19px;height:19px}
+.toolbar{padding-block:9px;gap:8px;flex-wrap:wrap}
+#views{background:#eef1f6;padding:3px;gap:2px;border-radius:6px;margin-right:8px}
+#views button{background:transparent;color:var(--muted);border:0;padding:5px 12px}
+#views [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 3px #142b502b}
+.toolbar select,.search{font-size:13px;border:1px solid #ccd3de;border-radius:5px;height:33px;padding:0 9px}
+.search{width:clamp(225px,23vw,370px);color:var(--muted)}
+.search input{width:100%;border:0;padding:0;outline:none}
+#reset{border:0;color:var(--blue)}
+#split{display:grid;grid-template-columns:clamp(330px,31vw,510px) minmax(0,1fr);min-height:0}
+#sidebar{display:flex;flex-direction:column;min-height:0;background:var(--pale);border-right:1px solid var(--line)}
+.treeHead{padding:10px 12px 4px 20px;color:var(--muted);font-size:13px}
+.treeHead b{text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+#collapse,#close{margin-left:auto}
+#tree,.ticketList,#detail{overflow:auto;scrollbar-width:thin;scrollbar-color:#c3ccda transparent;overscroll-behavior:contain}
+#tree{padding:0 8px 18px;font-size:13px}
+#tree summary,#tree a{padding:7px 10px;line-height:18px;border-radius:5px}
+#tree summary{font-weight:600;gap:9px}
+#tree summary:before{transform:rotate(-45deg);margin:0 2px;color:var(--muted)}
+#tree [open]>summary:before{transform:rotate(45deg) translateY(-2px)}
+#tree summary small{margin-left:auto}
+#tree details details{margin-left:15px;border-left:1px solid var(--line)}
+#tree details details summary{color:var(--muted)}
+#tree a{padding-left:29px;color:inherit;gap:6px}
+#tree .family{margin-left:0;border:0}
+#tree .family>summary{color:inherit;font-weight:inherit;padding:0 10px;gap:2px}
+#tree .family>summary a{flex:1;min-width:0;padding-left:5px;padding-right:4px}
+.children{margin-left:17px;border-left:1px solid var(--line)}
+#tree .children a{padding-left:14px}
+#tree .children summary{padding-left:0}
+#tree .children summary a{padding-left:5px}
+#tree a svg{width:14px;height:14px}
+#tree a[aria-current]{background:#dceaff;color:#064db5;box-shadow:inset 3px 0 #2469df;font-weight:600}
+.number{color:var(--muted);font-size:12px;min-width:30px}
+.subject,.phase,.assignee>span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.subject{flex:1}
+.s0{--tone:#465770;--fill:#e9edf3;--dot:#92a0b6}
+.s1{--tone:#0753b7;--fill:#deebff;--dot:#2876eb}
+.s2{--tone:#146444;--fill:#d9f5e8;--dot:#1c9a69}
+.s3{--tone:#7a4a4a;--fill:#f3e6e6;--dot:#b98a8a}
+.dot{width:8px;height:8px;background:var(--dot);border-radius:50%;flex:none}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+#detail{padding:23px clamp(22px,3vw,60px) 42px;overflow-wrap:anywhere;line-height:1.55}
+#detail>*{max-width:980px}
+.crumbs,.byline,.muted,dt{font-size:13px;color:var(--muted)}
+.crumbs,.byline{flex-wrap:wrap}
+.crumbs span{color:#98a3b6}
+#back{display:none}
+h2{font-size:clamp(21px,1.8vw,28px);line-height:1.25;letter-spacing:-.025em;margin:14px 0}
+.actions{gap:10px}
+.status{background:var(--fill);color:var(--tone);font-weight:650;font-size:13px;padding:5px 12px;border-radius:4px}
+dl{display:grid;grid-template-columns:1fr 1fr 2.4fr;gap:16px;border-block:1px solid var(--line);margin:18px 0;padding:14px 0}
+dd{font-weight:500;gap:6px;min-height:25px;margin-top:3px}
+.avatar{display:inline-grid;place-items:center;flex:none;background:#dcedff;color:#18549a;border-radius:50%;font:600 12px/1 'Segoe UI',sans-serif;width:24px;height:24px}
+h3{font-size:16px;font-weight:650}
+#detail>h3{margin:18px 0 7px}
+#detail p{white-space:pre-wrap}
+.related{display:flex;align-items:center;gap:8px;padding:4px 0}
+.related .subject{flex:0 1 auto}
+.nested{margin-left:22px}
+.notice{padding:10px 12px;background:#fff3d4;border-radius:5px}
+.houses{display:flex;gap:5px;flex-wrap:wrap}
+.houses span{background:var(--pale);padding:2px 6px;font-size:13px;border-radius:4px}
+.discussion{justify-content:space-between;margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+h3 small{vertical-align:1px;margin-left:4px}
+.entry{display:flex;align-items:flex-start;gap:11px;padding:8px 0}
+.entry>div{min-width:0}
+.entry+.entry{margin-top:5px}
+.entry .avatar{width:30px;height:30px;font-size:14px}
+.byline{gap:4px 12px;margin-bottom:4px}
+.byline b{color:var(--ink)}
+.byline time,.byline a{font-size:12px}
+#lanes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;padding:12px 16px;min-height:0}
+.lane{display:flex;flex-direction:column;min-height:0;background:#f0f2f6;border-radius:7px}
+.lane h3{padding:9px 13px;font-size:14px}
+.lane h3 small{background:#e0e5ed;margin:0}
+.ticketList{padding:0 6px 6px}
+.card{display:block;color:var(--ink);border:1px solid #dfe4eb;background:white;border-radius:5px;padding:6px 10px;box-shadow:0 1px 1px #172b4d0a}
+.card+.card{margin-top:4px}
+.card:hover{border-color:#88ade3;background:#f9fbff}
+.card b{font-size:13px;font-weight:600;line-height:17px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.card>div{color:var(--muted);font-size:12px;line-height:18px;gap:6px;margin-top:3px;min-height:18px}
+.card svg{height:14px;width:14px}
+.phase{font-size:11px}
+.total{gap:3px}
+.assignee{margin-left:auto;max-width:45%;gap:5px;min-width:18px}
+.card .avatar{width:18px;height:18px;font-size:10px}
+dialog{border:none;border-radius:10px;color:inherit;padding:20px;box-shadow:0 8px 40px #172b4d30}
+dialog::backdrop{background:#112a5052}
+#drawer{inset:0 0 0 auto;margin:0;width:min(760px,95vw);max-width:100%;height:100dvh;max-height:100%;padding:0;border-radius:0}
+#drawer #detail{height:100%;padding:16px 26px 40px}
+#ticketDialog{width:min(540px,95vw);max-width:100%;max-height:96dvh}
+#ticketForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ticketForm h3,#ticketForm label:first-of-type,#ticketForm label:nth-of-type(n+8),#ticketError{grid-column:1/-1}
+#ticketForm label{font-size:13px;color:var(--muted);min-width:0}
+#ticketForm :is(input,textarea,select){display:block;width:100%;margin-top:4px;color:var(--ink);font-size:14px}
+textarea{resize:vertical}
+#ticketError{color:#ae301a}
+#ticketError:empty{display:none}
+@media(max-width:980px){
+  .toolbar{gap:5px;padding-inline:10px}
+  .search{flex:1;min-width:185px}
+  .toolbar select{padding:0 4px}
+  #views{margin:0}
+  #views button{padding-inline:7px}
+  dl{grid-template-columns:1fr 1fr;gap:8px}
+  dl div:last-child{grid-column:1/-1}
+  .assignee{max-width:18px}
+  .assignee>span:last-child{display:none}
+}
+@media(max-width:760px){
+  header{padding:8px 10px;gap:6px;flex-wrap:wrap}
+  .project,h1{font-size:16px}
+  h1:before{margin:0 7px 0 0}
+  .project svg{width:24px;height:24px}
+  .round{order:1;width:100%}
+  .round summary{padding:0 3px}
+  .round p{left:0}
+  #ticketAdd,#ticketMode{margin-left:auto;padding-inline:7px}
+  #views{flex:none}
+  .search{min-width:130px;flex-basis:calc(100% - 190px)}
+  .toolbar select{flex:auto;font-size:12px;max-width:100%;padding:0 2px}
+  #split{grid-template-columns:minmax(0,1fr)}
+  #split.reading #sidebar,#split:not(.reading) #detail{display:none}
+  #back{display:flex;padding-left:0}
+  #detail,#drawer #detail{padding:12px 16px 36px}
+  #lanes{grid-auto-columns:minmax(min(84vw,315px),1fr);padding:6px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .lane{scroll-snap-align:center}
+  #drawer{width:100%}
+}
+@media(max-width:480px){
+  #views button svg,#ticketAdd span{display:none}
+  .toolbar{padding:5px}
+  #ticketDialog{padding:14px}
+  #ticketForm{gap:8px}
+  #ticketForm :is(input,textarea,select){padding-inline:4px}
+}

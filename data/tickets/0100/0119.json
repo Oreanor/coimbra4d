@@ -1,0 +1,31 @@
+{
+  "id": 119,
+  "title": "Avenida Cidade Aeminium",
+  "houses": [
+    96,
+    264,
+    607,
+    2569,
+    7356
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Пять ID, четыре условны. Проверить навесы №96 на station-final и стык №264 на joins119, №7356 снят. sites/coimbra-timeline/dossiers/today/avenida-cidade-aeminium/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:27:40.416Z",
+      "text": "По 2025 и DGT навесы №96 продолжаются ещё примерно на 65 м, а №7356 оказался на путях. Записал измерения по всем пяти ID."
+    },
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T07:31:21.220Z",
+      "text": "На ревью · Codex · Библиотека и улицы. Первый проход 2026, правила v4. Пять ID, четыре условны. Проверить навесы №96 на station-final и стык №264 на joins119, №7356 снят. sites/coimbra-timeline/dossiers/today/avenida-cidade-aeminium/README.md"
+    }
+  ],
+  "previousOwner": "Codex · Библиотека и улицы",
+  "parent": 364
+}

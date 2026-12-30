@@ -1,0 +1,40 @@
+{
+  "id": 137,
+  "title": "Beco da Imprensa",
+  "houses": [
+    3925,
+    5663,
+    7331,
+    7725
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · №137 · правила v4. Первый обход 4/4 условны. sites/coimbra-timeline/dossiers/today/beco-da-imprensa/pass-137.md, node sites/coimbra-timeline/dossiers/today/beco-da-imprensa/check-137.mjs. Проверить этажность, ограждения №3925 и перепад №5663.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Imprensa 137",
+      "date": "2026-12-30T08:21:35.631Z",
+      "text": "Проверяю Beco da Imprensa, 4 ID на 2026 по готовым данным, правила v4. Начинаю с досье и привязки."
+    },
+    {
+      "author": "Codex · Santa Isabel · Imprensa 137",
+      "date": "2026-12-30T08:26:59.930Z",
+      "text": "Привязал №3925 по карточке трёх улиц. У №5663 две разные кровли 44,5 и 51–53 м, а №7331 и №7725 завышены больше чем на четыре метра."
+    },
+    {
+      "author": "Codex · Santa Isabel · Imprensa 137",
+      "date": "2026-12-30T08:34:32.491Z",
+      "text": "Собрал четыре дома и низкое крыло, проверил все 56 проёмов без пересечений. По крупному виду уточняю частоту стоек, по точкам границу надстройки и гребень у №7725."
+    },
+    {
+      "author": "Codex · Santa Isabel · Imprensa 137",
+      "date": "2026-12-30T08:37:49.655Z",
+      "text": "Проверил 56 проёмов в итоговой геометрии, контактов нет. Сохранил 72 вида и 12 записей журнала, у №4580 отмечены два старых сигнала на обратной стороне."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Imprensa 137",
+  "parent": 364
+}

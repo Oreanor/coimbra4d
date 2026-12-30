@@ -1,0 +1,28 @@
+{
+  "id": 48,
+  "title": "Escadas de São Tiago",
+  "houses": [
+    591,
+    3024
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы São Tiago и Santa Justa",
+  "note": "№591 и 3024, первый проход 2026 по обеим площадкам. Сверены отдельная церковь и поздняя модель №3024 с тремя входами вдоль марша. Оба условны, нужны пороги и ограды, см. sites/coimbra-timeline/dossiers/today/escadas-de-sao-tiago/README.md.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы São Tiago и Santa Justa",
+      "date": "2026-12-30T02:47:19.520Z",
+      "text": "№591 и 3024, первый проход 2026 по обеим площадкам. Сверены отдельная церковь и поздняя модель №3024 с тремя входами вдоль марша. Оба условны, нужны пороги и ограды, см. sites/coimbra-timeline/dossiers/today/escadas-de-sao-tiago/README.md."
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы São Tiago и Santa Justa",
+    "note": "№591 и 3024, первый проход 2026 по обеим площадкам. Сверены отдельная церковь и поздняя модель №3024 с тремя входами вдоль марша. Оба условны, нужны пороги и ограды, см. sites/coimbra-timeline/dossiers/today/escadas-de-sao-tiago/README.md.",
+    "date": "2026-12-30T02:47:19.526Z",
+    "library": "7c1ad42e82199bd0c5c1bed13b7417f36a68ce38d9625eb846ac9dae7aa852d0"
+  },
+  "parent": 364
+}

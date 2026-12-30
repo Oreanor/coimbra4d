@@ -1,0 +1,40 @@
+{
+  "id": 136,
+  "title": "Travessa da Trindade",
+  "houses": [
+    3528,
+    5276,
+    6193,
+    6407
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · №136 · правила v4. Первый обход 4/4, условны. sites/coimbra-timeline/dossiers/today/travessa-da-trindade/pass-136.md, node sites/coimbra-timeline/dossiers/today/travessa-da-trindade/check-136.mjs. Проверить три балкона и западный излом №3528, выступы крыш и входы.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Trindade 136",
+      "date": "2026-12-30T08:04:48.521Z",
+      "text": "Проверяю 4 ID на 2026 по готовым данным, правила v4. Начинаю с досье и библиотеки."
+    },
+    {
+      "author": "Codex · Santa Isabel · Trindade 136",
+      "date": "2026-12-30T08:09:21.661Z",
+      "text": "Нашёл фасады всех четырёх на общем виде Trindade 1, сверил с облаком и CMC. У №3528 оба проёма заходят в крышу №5266, измерил новую линию улицы."
+    },
+    {
+      "author": "Codex · Santa Isabel · Trindade 136",
+      "date": "2026-12-30T08:15:44.830Z",
+      "text": "По облаку и фото исправлены скаты, четыре слуховых надстройки и три балкона. Проверка сеток показала ещё три пересечения с соседями и заниженный порог у №3528."
+    },
+    {
+      "author": "Codex · Santa Isabel · Trindade 136",
+      "date": "2026-12-30T08:21:23.418Z",
+      "text": "Сохранил верхнее окно №3528 над №7805, проверил все 34 проёма и ещё 56 соседних, контактов нет. Сохранил 66 видов, свёл 11 записей журнала."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Trindade 136",
+  "parent": 364
+}

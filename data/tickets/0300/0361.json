@@ -1,0 +1,18 @@
+{
+  "id": 361,
+  "priority": "low",
+  "title": "Casa do Vodo, старый дом совета у собора · добавить в 1185 и 1395",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Угол Beco da Carqueja и Rua Joaquim António de Aguiar, ≈(−165, 28) ±5 м, клиновидный дом ≈9×6 м. Alarcão считает, что он перестроен незадолго до 1187, а договор 1498 года отдал его под снос: в 1500 не ставить, там площадка собора. Источник: library/coimbra/books/uc/alarcao-2008-coimbra-montagem-cenario-urbano-dl-2860.pdf, PDF 121–127 (проверено). Для 1185 дата на границе. Вид неизвестен, простой объём с пометкой.",
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T12:09:12.791Z",
+      "text": "Угол Beco da Carqueja и Rua Joaquim António de Aguiar, ≈(−165, 28) ±5 м, клиновидный дом ≈9×6 м. Alarcão считает, что он перестроен незадолго до 1187, а договор 1498 года отдал его под снос: в 1500 не ставить, там площадка собора. Источник: library/coimbra/books/uc/alarcao-2008-coimbra-montagem-cenario-urbano-dl-2860.pdf, PDF 121–127 (проверено). Для 1185 дата на границе. Вид неизвестен, простой объём с пометкой."
+    }
+  ],
+  "phase": "model"
+}

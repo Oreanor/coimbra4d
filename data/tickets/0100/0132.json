@@ -1,0 +1,40 @@
+{
+  "id": 132,
+  "title": "Largo da Matemática",
+  "houses": [
+    2120,
+    3720,
+    4738,
+    5180
+  ],
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "На ревью · Codex · Santa Isabel · Matemática 132 · правила v3. sites/coimbra-timeline/dossiers/today/matematica-apostolos/pass-132.md. Проверить особенно привязку №2120, №5180 и соседа №4738, фонарь и балконы, стык №3720. Из корня node sites/coimbra-timeline/dossiers/today/matematica-apostolos/check-132.mjs.",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Santa Isabel · Matemática 132",
+      "date": "2026-12-30T05:14:53.405Z",
+      "text": "Правила v1. Первый проход 2026 по готовым локальным данным, сверяю четыре ID и стыки, подтверждённые расхождения исправляю сразу."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 132",
+      "date": "2026-12-30T05:22:25.852Z",
+      "text": "Правила v3. Привязал по описям CMC и снимкам ремонта угол №2120 и пару №5180/4738, уточнил кровли LiDAR."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 132",
+      "date": "2026-12-30T05:25:03.370Z",
+      "text": "Повернул №2120 к площади и восстановил три уровня, люкарну, трубу и низкий конёк, исправил крышу №3720 и проёмы №5180/4738. P90 по сетке для первых двух уменьшился с 1,75 и 0,91 до 0,32 и 0,19 м."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 132",
+      "date": "2026-12-30T05:30:12.696Z",
+      "text": "Первый обход 4/4, фасады условны. Проверил в итоговой сетке три уровня детализации и 184 проёма без пересечений или пропусков, 18 записей журнала и typecheck прошли."
+    }
+  ],
+  "previousOwner": "Codex · Santa Isabel · Matemática 132",
+  "parent": 364
+}

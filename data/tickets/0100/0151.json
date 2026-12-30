@@ -1,0 +1,28 @@
+{
+  "id": 151,
+  "title": "Travessa da Sota",
+  "houses": [
+    691,
+    704
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Pedreira и Sota",
+  "note": "№691 и 704, 2026, первый проход. Исправлена длина примыкания к №2690, три пересечения устранены, верхние окна оставлены. Оба дома условны, нужны наземные виды Travessa и двор №704. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Pedreira и Sota",
+      "date": "2026-12-30T02:19:05.755Z",
+      "text": "№691 и 704, 2026, первый проход. Исправлена длина примыкания к №2690, три пересечения устранены, верхние окна оставлены. Оба дома условны, нужны наземные виды Travessa и двор №704. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Pedreira и Sota",
+    "note": "№691 и 704, 2026, первый проход. Исправлена длина примыкания к №2690, три пересечения устранены, верхние окна оставлены. Оба дома условны, нужны наземные виды Travessa и двор №704. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md",
+    "date": "2026-12-30T02:19:05.764Z",
+    "library": "c6266315715419c0b4b97508fbf870d868f33debf3272c83dbe59bcff62f8841"
+  },
+  "parent": 364
+}

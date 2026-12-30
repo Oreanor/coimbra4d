@@ -1,0 +1,28 @@
+{
+  "id": 157,
+  "title": "Escadas de São Bartolomeu",
+  "houses": [
+    4567,
+    5940
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · улицы Bartolomeu и Boaventura",
+  "note": "№4567 и 5940, первый проход 2026. Снижена крыша №4567, медиана отклонения 0,88 → 0,15 м, терраса №5940 сохранена. Оба условны, нужны тыл и стык ограды с лестницей. sites/coimbra-timeline/dossiers/today/escadas-de-sao-bartolomeu/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · улицы Bartolomeu и Boaventura",
+      "date": "2026-12-30T02:31:32.443Z",
+      "text": "№4567 и 5940, первый проход 2026. Снижена крыша №4567, медиана отклонения 0,88 → 0,15 м, терраса №5940 сохранена. Оба условны, нужны тыл и стык ограды с лестницей. sites/coimbra-timeline/dossiers/today/escadas-de-sao-bartolomeu/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · улицы Bartolomeu и Boaventura",
+    "note": "№4567 и 5940, первый проход 2026. Снижена крыша №4567, медиана отклонения 0,88 → 0,15 м, терраса №5940 сохранена. Оба условны, нужны тыл и стык ограды с лестницей. sites/coimbra-timeline/dossiers/today/escadas-de-sao-bartolomeu/README.md",
+    "date": "2026-12-30T02:31:32.455Z",
+    "library": "eeb49aaa71c04e716da99d776cd4b4475dfc0fc5dd4657634cec653c073ef797"
+  },
+  "parent": 364
+}

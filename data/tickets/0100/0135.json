@@ -1,0 +1,30 @@
+{
+  "id": 135,
+  "title": "Travessa das Canivetas",
+  "houses": [
+    2763,
+    3201,
+    4871,
+    6688
+  ],
+  "type": "feature",
+  "state": 2,
+  "owner": "Codex · Библиотека и улицы",
+  "note": "Первый обход 4/4. Исправлены крыши и примыкания, у №2763 расхождение снижено с 7,06 до 0,12 м. Проверены 46 проёмов. Все условны, нужны виды из сада и переулка. sites/coimbra-timeline/dossiers/today/travessa-das-canivetas/README.md",
+  "phase": "check",
+  "priority": "medium",
+  "comments": [
+    {
+      "author": "Codex · Библиотека и улицы",
+      "date": "2026-12-30T04:39:55.020Z",
+      "text": "Первый обход 4/4. Исправлены крыши и примыкания, у №2763 расхождение снижено с 7,06 до 0,12 м. Проверены 46 проёмов. Все условны, нужны виды из сада и переулка. sites/coimbra-timeline/dossiers/today/travessa-das-canivetas/README.md"
+    }
+  ],
+  "first": {
+    "owner": "Codex · Библиотека и улицы",
+    "note": "Первый обход 4/4. Исправлены крыши и примыкания, у №2763 расхождение снижено с 7,06 до 0,12 м. Проверены 46 проёмов. Все условны, нужны виды из сада и переулка. sites/coimbra-timeline/dossiers/today/travessa-das-canivetas/README.md",
+    "date": "2026-12-30T04:39:55.023Z",
+    "library": "b17f7aa72d13cb9632dbcc0444614c42eef89052d995ccf1b0b73ed0b12c9c01"
+  },
+  "parent": 364
+}
