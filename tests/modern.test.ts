@@ -34,12 +34,12 @@ const ONE: Record<string, readonly [Size, Look?, number?]> = {
   university: [P.university.size], universityTower: [P.universityTower.size, { state: '1733' }], joanina: [P.joanina.size], viaLatina: [P.viaLatina.size], portaFerrea: [P.portaFerrea.size], saoMiguel: [P.saoMiguel.size],
   minervaStair: [P.minervaStair.size], observatory: [P.observatory.size], bishopsPalace: [F.bishopsPalace.size], loggia: [F.loggia.size], museum: [F.museum.size, {}, 2026], seNova: [J.seNova.size],
   college: [[60, 50, 13]], collegeChurch: [[17, 40, 21]], santaClaraNova: [CLARA_PART.size], saoFrancisco: [[116, 58.6, 25]], santaAna: [[95.5, 103, 17]], celas: [[62, 52, 14]], terrace: [[12, 15, 0.05]], vitoriaChapel: [[8.9, 14, 9]], doorway: [[2.6, 0.5, 4.2]], laboratory: [J.laboratory.size], hospital: [[60, 20, 14]], cityHall: [[40, 30, 18]],
-  station: [[60, 18, 14]], bank: [[26, 22, 18]], market: [[43, 60, 6.4]], prison: [[90, 149, 28]], faculty: [[70, 40, 22]], school: [[50, 24, 12]], factory: [[50, 30, 9]], statue: [[4, 4, 7]], bandstand: [[8, 8, 7]],
+  station: [[44, 118, 14]], bank: [[26, 22, 18]], market: [[43, 60, 6.4]], prison: [[90, 149, 28]], faculty: [[70, 40, 22]], school: [[50, 24, 12]], factory: [[50, 30, 9]], statue: [[4, 4, 7]], bandstand: [[8, 8, 7]],
   seminary: [[57.7, 63.3, 18.6]], seminaryChurch: [[9.5, 28, 26.7]], carmoChapel: [[6.2, 7.9, 7]], saoJose: [[41, 60, 39.4]], saoJoseFirst: [[8.8, 25, 16.2]],
   stadium: [[180, 110, 8]], office: [[40, 18, 24]],
 };
 /** How far things may run out of an entry's outline: steps before a door, eaves, a terrace. */
-const OUT: Record<string, number> = { /* the round yards at the end of the long wing */ prison: 20, joanina: 4.5, viaLatina: 9, seNova: 12, celas: 9, market: 4, /* its many-sided roof over the wings */ seminaryChurch: 4, laboratory: 5, cityHall: 6, saoFrancisco: 7, santaClaraNova: 10, santaAna: 6, faculty: 8, observatory: 4 };
+const OUT: Record<string, number> = { /* the steps before its door; its platform roofs are in its outline */ station: 9, /* the round yards at the end of the long wing */ prison: 20, joanina: 4.5, viaLatina: 9, seNova: 12, celas: 9, market: 4, /* its many-sided roof over the wings */ seminaryChurch: 4, laboratory: 5, cityHall: 6, saoFrancisco: 7, santaClaraNova: 10, santaAna: 6, faculty: 8, observatory: 4 };
 /** What leans on an older house with one side and has no wall of its own there: the gallery before the great hall. */
 const LEANS: Record<string, string> = { viaLatina: 'z-' };
 

@@ -184,3 +184,7 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
   } else return;
   return { courts, galleries, entrances, piers };
 }
+
+// Additional courses below the sampled centre of a sloping entrance.
+export const APRON_COURSES = 5;
+export const collegeApron=(_id:string)=>APRON_COURSES;

@@ -1,3 +1,5 @@
+import { espiritoSantoToday } from './espiritoSantoToday.ts';
+import { sofiaCollege } from './sofiaColleges.ts';
 import { collegeLevels } from './collegeLevels.ts';
 import { trindadeBack, trindadeCourtEdge } from './altaCourts.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
@@ -211,6 +213,8 @@ export const college: Builder = (kit, it, ground, detail, year) => {
   if (it.id === 'natural-history' || it.id === 'jesuits-east-old') return eastRange(kit, it, ground, detail, year);
   if (it.id === 'militares') return militares(kit, it, ground, detail, year);
   if (it.id === 'militares-side') return militaresSide(kit, it, ground, detail, year);
+  if (it.id === 'espirito-santo' && year === 2026) return espiritoSantoToday(kit, it, ground, detail, year);
+  if (sofiaCollege(kit, it, ground, detail, year)) return;
   const look = it.look ?? {}, [w, d, h] = it.size, T = detail === 2, dress = String(look.dress ?? 'renaissance'), skin: Skin = look.stone ? { ...STONE, wall: 'stone' } : WHITE;
   if (look.church) {
     const mid = look.church === 'middle', cw = Math.max(10, Math.min(18, w * 0.25)), x = mid ? 0 : (w - cw) / 2 * (look.church === 'left' ? -1 : 1), { church: _, dome, ...rest } = look;

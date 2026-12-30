@@ -81,7 +81,7 @@ export type Dress = { step?: number; n?: number; lite?: boolean; hide?: (u: numb
 
 // Keep the same axes on every floor. The stone surround, hood and rail
 // need wall too. A measured count takes precedence over the nominal pitch.
-function rowLayout(length: number, rows: readonly Row[], o: Dress) {
+export function rowLayout(length: number, rows: readonly Row[], o: Dress) {
   const trim = (r: Row) => {
     const stone = o.lite ? 0 : r.frame ?? 0.18;
     return Math.max(stone + (stone && r.head ? 0.1 : 0), r.rail ? 0.37 : 0);
@@ -420,12 +420,14 @@ export function portal(f: Facade, o: Portal, stone: string, detail: Detail) {
   if (gable === 'round') shaped(f, u, round(span + 0.1, beam, span * 0.5, detail === 0 ? 6 : 3), 0, out + 0.05);
 }
 /** Steps up to a door: `half` at the top, down to the ground, spreading to three sides. */
-export function steps(f: Facade, u: number, half: number, top: number, ground: Ground, detail: Detail, o: { landing?: number; run?: number; rise?: number; spread?: boolean } = {}) {
+export function steps(f: Facade, u: number, half: number, top: number, ground: Ground, detail: Detail, o: { landing?: number; run?: number; rise?: number; spread?: boolean; apron?: number } = {}) {
   const { landing = 1.4, run = 0.34, spread = true } = o, p = f.at(u, 0, landing + 1.5), low = ground(p.x, p.z);
   if (detail === 2 || top - low < 0.05) return;
   if (top - low > TALL) return stairAlong(f, u, half + 0.4, top, ground, detail, f.kit.material);
   const n = Math.min(detail === 0 ? 24 : 4, Math.max(1, Math.round((top - low) / (o.rise ?? 0.16)))), rise = (top - low) / n, go = run * (top - low) / 0.16 / n;
-  for (let i = 0; i < n; i++) { const w = half + (spread ? i * go : 0); f.block(u - w, u + w, low - 0.6, top - i * rise, 0, landing + i * go); }
+  // Continue the last stones into the crossfall below the sampled centre.
+  const count=n+(detail ? 0 : o.apron ?? 0);
+  for (let i = 0; i < count; i++) { const w = half + (spread ? i * go : 0); f.block(u - w, u + w, Math.min(low,top-i*rise) - 0.6, top - i * rise, 0, landing + i * go); }
 }
 /** Half-round steps up to a face (or half a polygon, of `m` sides): `r1` across half at the foot, `r0` at the top. */
 export function fan(f: Facade, u: number, r0: number, r1: number, low: number, top: number, detail: Detail, m = [16, 6, 3][detail]) {

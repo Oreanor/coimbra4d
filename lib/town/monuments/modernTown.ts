@@ -1,3 +1,4 @@
+import { coimbraA } from './coimbraA.ts';
 import { pierce, returnStair } from './cruzPassages.ts';
 import { stair } from './cruzAccess.ts';
 import { portico, swept, turned } from '../../../src/world3d/landmarks/parts.ts';
@@ -149,32 +150,8 @@ function mansard(kit: MeshKit, [x0, z0, x1, z1]: Box, y0: number, y1: number, le
   kit.material = matter; kit.loft(a, b); kit.material = top; kit.quad(b[0], b[1], b[2], b[3], UP);
 }
 
-/** station: Coimbra-A (Cottinelli Telmo and Luis Cunha, 1925-31): a hall between two steep-roofed pavilions, the platforms' roofs behind. */
-export const station: Builder = (kit, it, ground, detail) => {
-  const [w, d, h] = it.size, p = w * 0.27, e = h * 0.66, head = Math.min(d, Math.max(14, w * 0.42)), skin: Skin = { wall: 'white', trim: 'stone', roof: 'tile' }, s = e * 0.52;
-  const rows: Row[] = [{ y: 0.4, t: s - 1.7, w: 0.85, rise: 0.85, bars: [3, 4], frame: 0.24 }, { y: s + 0.9, t: e - 1.1, w: 0.75, bars: [2, 3], frame: 0.22 }];
-  for (const q of [-1, 1]) {
-    const box: Box = [q > 0 ? w / 2 - p : -w / 2, -head, q > 0 ? w / 2 : -w / 2 + p, 0.8];
-    wing(kit, { box, eaves: e, rise: 0, roof: 'none', skin, step: 3.4, rows, bands: [[s - 0.1, 0.35, 0.18]], quoins: 0.8 }, ground, detail);
-    mansard(kit, [box[0] - 0.4, box[1] - 0.4, box[2] + 0.4, box[3] + 0.4], e, h, Math.min(p, head) * 0.27, 'tile');
-    if (detail < 2) for (const x of [box[0] + p * 0.27, box[2] - p * 0.27]) finial(kit, x, box[3] - p * 0.24, h, 1.6, detail);
-  }
-  // the hall with its three great lights and the clock
-  const mid = w / 2 - p, f = facade(kit, 0, 0, 0, 1), box: Box = [-mid, -head + 1, mid, 0];
-  wing(kit, { box, eaves: e - 0.8, rise: h * 0.2, along: 'x', roof: 'gable', skin, faces: { f: [{ y: 0.3, t: e * 0.56, w: mid / 3 - 0.75, rise: mid / 3 - 0.75, bars: [5, 6], frame: 0.4, deep: true }], b: [{ y: 0.3, t: e * 0.5, w: mid / 3 - 0.75, bars: [4, 4], frame: 0 }] }, step: mid * 2 / 3, hide: 'lr' }, ground, detail);
-  if (detail < 2) {
-    kit.material = 'stone'; f.block(-mid, mid, e - 0.9, e, 0, 0.4); shaped(f, 0, [[2.4, e], [2.4, e + 1.8], ...round(2.4, e + 1.8, 1.4, detail ? 3 : 6)], -0.6, 0.3, true);
-    kit.material = 'white'; kit.fan(ringOf(0, 0, 0.95, 16, 0).slice(0, 16).map((v) => f.at(v.x, e + 1.7 + v.z, 0.36)), f.out); kit.material = 'iron'; f.panel(-0.05, 0.05, e + 1.7, e + 2.4, 0.4); f.panel(0, 0.5, e + 1.66, e + 1.74, 0.4);
-    kit.material = 'iron'; f.block(-mid + 0.3, mid - 0.3, 3.5, 3.62, 0, 2.6); kit.material = 'stone'; steps(f, 0, mid - 0.6, 0.3, ground, detail);
-  }
-  // roofs over the platforms on iron posts, a train's length back
-  if (d > head + 10) for (const q of [-1, 1]) {
-    const x0 = q > 0 ? w / 2 - p * 0.95 : -w / 2 + 0.4, x1 = q > 0 ? w / 2 - 0.4 : -w / 2 + p * 0.95, m = (x0 + x1) / 2;
-    kit.material = 'concrete'; kit.box((x0 + x1) / 2, -(d + head) / 2, -1, 0.75, (x1 - x0) / 2, (d - head) / 2, [false, true]);
-    kit.material = 'tilePale'; for (const g of [-1, 1]) { kit.quad(v3(m, 5.6, -head), v3(m, 5.6, -d), v3(g > 0 ? x1 : x0, 4.5, -d), v3(g > 0 ? x1 : x0, 4.5, -head), v3(g, 4, 0)); if (detail < 2) { kit.material = 'timber'; kit.quad(v3(m, 5.5, -head), v3(m, 5.5, -d), v3(g > 0 ? x1 : x0, 4.4, -d), v3(g > 0 ? x1 : x0, 4.4, -head), v3(-g, -4, 0)); kit.material = 'tilePale'; } }
-    kit.material = 'iron'; if (detail < 2) for (let z = -head - 4; z > -d; z -= detail ? 16 : 7) { kit.box(m, z, 0.7, 5.5, 0.09, 0.09, [false, false]); if (!detail) kit.beam(v3(x0 + 0.3, 4.5, z), v3(x1 - 0.3, 4.5, z), 0.1, 0.12, UP); }
-  }
-};
+/** station: Coimbra-A (Cottinelli Telmo and Luís Cunha, 1925-31). The bulletin of 1933 and an air photograph of before 1945 show the building and both long canopies as they stand today. */
+export const station: Builder = coimbraA;
 
 /** A round corner with its floors and a cupola, `r` across half: a0 to a1 is the arc that is seen, radians from +x to +z. */
 function drumCorner(kit: MeshKit, x: number, z: number, r: number, foot: number, floors: readonly (readonly [number, number])[], top: number, dome: number, skin: Skin, detail: Detail, a0: number, a1: number, m: number) {

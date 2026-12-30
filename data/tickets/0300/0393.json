@@ -1,0 +1,18 @@
+{
+  "id": 393,
+  "priority": "low",
+  "title": "Коллегия Espírito Santo 2026: проверить полукруглый верх окон над арками",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "espirito-santo, 2026. На снимке alta-355 (1900–1938) у окон двух верхних рядов над арками полукруглый верх, в 1934 так и сделано (№387). В модели 2026 они прямоугольные, в уличной выписке июня 2026 форма не указана. Проверить по виду с улицы. Если верх полукруглый, передать round = true в espiritoArches из lib/town/monuments/espiritoSantoToday.ts. Досье: sites/coimbra-timeline/dossiers/today/rua-da-sofia/colleges.md.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T13:42:01.419Z",
+      "text": "espirito-santo, 2026. На снимке alta-355 (1900–1938) у окон двух верхних рядов над арками полукруглый верх, в 1934 так и сделано (№387). В модели 2026 они прямоугольные, в уличной выписке июня 2026 форма не указана. Проверить по виду с улицы. Если верх полукруглый, передать round = true в espiritoArches из lib/town/monuments/espiritoSantoToday.ts. Досье: sites/coimbra-timeline/dossiers/today/rua-da-sofia/colleges.md."
+    }
+  ],
+  "phase": "model"
+}

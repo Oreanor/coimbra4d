@@ -1,0 +1,18 @@
+{
+  "id": 392,
+  "priority": "medium",
+  "title": "Старая Санта-Клара: был ли пруд к северу от церкви в 1873 и 1934",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Модель рисует пруд у северной стены в 1690–1995 (poolOf в lib/town/monuments/medievalClara.ts). На рисунке около 1900 года library/coimbra/drawings/images/books/c1900-1904-valle-e-sousa-santa-clara-velha-east-side-books-177.jpg и снимке gaps2-27 (1900–1940) с этой стороны сад и деревья. На снимках после работ 1930-х вода стоит к югу и востоку: makers-169, coimbra-236. Проверить по планам и фото, где и в какие годы стояла вода, отдельно для 1777, 1873 и 1934. Найдено при работе над №328, досье sites/coimbra-timeline/dossiers/santa-clara-velha-ruin.md.",
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T13:39:22.300Z",
+      "text": "Модель рисует пруд у северной стены в 1690–1995 (poolOf в lib/town/monuments/medievalClara.ts). На рисунке около 1900 года library/coimbra/drawings/images/books/c1900-1904-valle-e-sousa-santa-clara-velha-east-side-books-177.jpg и снимке gaps2-27 (1900–1940) с этой стороны сад и деревья. На снимках после работ 1930-х вода стоит к югу и востоку: makers-169, coimbra-236. Проверить по планам и фото, где и в какие годы стояла вода, отдельно для 1777, 1873 и 1934. Найдено при работе над №328, досье sites/coimbra-timeline/dossiers/santa-clara-velha-ruin.md."
+    }
+  ],
+  "phase": "model"
+}
