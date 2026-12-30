@@ -1,3 +1,5 @@
+import { inRing } from '../../geometry/planar.ts';
+import { inTilePolygon, inTileRing } from './plane.ts';
 import { classifyRings, type VectorTile } from '@mapbox/vector-tile';
 import { segmentDistance } from './roadNetwork.ts';
 
@@ -29,39 +31,30 @@ export function industrialPoint(p: Tags): Use | undefined {
   }
 }
 
-function inside(x: number, y: number, ring: Ring) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if ((a.y > y) !== (b.y > y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y) + a.x) hit = !hit;
-  }
-  return hit;
-}
-
 /** Index only industrial land. The POI and building layers need not have
  * the same extent as the ground polygons. Keep courtyards and holes out. */
 function industrialLand(vt: VectorTile, extent: number) {
   const layer = vt.layers.landuse;
   if (!layer) return null;
   const scale = layer.extent / extent;
-  const areas: { outer: Ring; holes: Ring[]; x0: number; x1: number; y0: number; y1: number }[] = [];
+  const areas: { polygon: Ring[]; x0: number; x1: number; y0: number; y1: number }[] = [];
   for (let i = 0; i < layer.length; i++) {
     const f = layer.feature(i);
     if (f.type !== 3 || f.properties.class !== 'industrial') continue;
-    for (const [outer, ...holes] of classifyRings(f.loadGeometry())) {
+    for (const polygon of classifyRings(f.loadGeometry())) {
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      for (const { x, y } of outer) {
+      for (const { x, y } of polygon[0]) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x);
         y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
-      areas.push({ outer, holes, x0, x1, y0, y1 });
+      areas.push({ polygon, x0, x1, y0, y1 });
     }
   }
   if (!areas.length) return null;
   return (u: number, v: number) => {
     const x = u * scale, y = v * scale;
     return areas.some(a => x >= a.x0 && x <= a.x1 && y >= a.y0 && y <= a.y1
-      && inside(x, y, a.outer) && !a.holes.some(h => inside(x, y, h)));
+      && inTilePolygon(x, y, a.polygon));
   };
 }
 
@@ -96,7 +89,7 @@ export function industrialUse(vt: VectorTile, extent: number, m: number, points:
     const span = Math.max(width, depth), small = Math.min(width, depth);
     area *= m*m;
     const use = tag ?? points.find(q => Math.abs(q.x-x)*m <= width*.4 && Math.abs(q.y-y)*m <= depth*.4
-      && inside(q.x,q.y,ring))?.use;
+      && inTileRing(q.x, q.y, ring))?.use;
     if (use === 'shaft') return !whole && span <= 58 && small >= 5 && height <= 90 ? use : undefined;
     const sample = (a: number) => Math.max(.5,Math.min(extent-.5,a));
     if (!use && !land?.(sample(x),sample(y))) return;
@@ -138,7 +131,7 @@ export function shaftFrame(ring: Pt[], m: number, height: number) {
     if (length > len) { len = length; ux = (u-x)/len; uz = (v-z)/len; }
   }
   const x = (x0+x1)/2, z = (z0+z1)/2;
-  if (!inside(x,z,ring.map(([x,y]) => ({x,y})))) return;
+  if (!inRing(x, z, ring)) return;
   // Distance in the frame's aspect ratio: its long braces need more
   // room along the winding axis than across it.
   const local = ring.map(([a,b]): Pt => [((a-x)*ux+(b-z)*uz)*m/1.65, ((b-z)*ux-(a-x)*uz)*m]);

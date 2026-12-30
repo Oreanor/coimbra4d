@@ -1,0 +1,9 @@
+// from the root: node --experimental-strip-types fronts.mjs [root of other sources]: shares of walls, aprons and rails among fronts nobody has seen
+import { readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { pathToFileURL } from 'node:url';
+const R = process.argv[2] ?? process.cwd(), L = p => import(pathToFileURL(R + '/' + p)); const { houseLook } = await L('lib/architecture/builders.ts'), { profiles, featuresOf, styleOf } = await L('cities/coimbra/architecture.ts');
+const COL = /ochre|yellow|pink|rose|orange|green|blue|azulejo|red/;
+for (const id of ['y1570', 'y1660', 'y1777', 'y1873', 'y1934', 'today']) { let T; try { T = JSON.parse(gunzipSync(readFileSync(`public/${id}/town.json.gz`))); } catch { continue; }
+  const S = {}; for (const h of T.houses) { if (h.front) continue; const st = styleOf(h, T.year); if (!profiles[st]) continue; const f = featuresOf(h, T.year, st), k = houseLook(profiles[st], h, f), s = S[st + (f.timber ? ' timber' : '')] ??= { n: 0, col: 0, tile: 0, apron: 0, iron: 0, wood: 0, w: {} };
+    s.n++; s.col += COL.test(k.wall); s.tile += k.wall === 'azulejo'; s.w[k.wall] = (s.w[k.wall] ?? 0) + 1; let a = 0, b; for (let i = 1; i < h.floors; i++) for (const o of k.holes({ face: 'front', first: true, k: 0, l: h.w, f: {} }, i, h.w)) { a ||= !!o.apron; b ??= o.balcony; } s.apron += !!a; s.iron += b === 'iron'; s.wood += b === 'timber'; }
+  const p = (a, n) => (100 * a / n).toFixed(0) + '%', all = Object.values(S); console.log(id, 'all coloured', p(all.reduce((q, s) => q + s.col, 0), all.reduce((q, s) => q + s.n, 0)));
+  for (const [k, s] of Object.entries(S)) console.log('  ', k.padEnd(14), String(s.n).padStart(5), 'colour', p(s.col, s.n), 'azulejo', p(s.tile, s.n), 'apron', p(s.apron, s.n), 'iron', p(s.iron, s.n), 'wood', p(s.wood, s.n), Object.entries(s.w).sort((a, b) => b[1] - a[1]).slice(0, 6).map(v => v[0] + ' ' + p(v[1], s.n)).join(', ')); }

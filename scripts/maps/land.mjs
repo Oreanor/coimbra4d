@@ -1,15 +1,16 @@
 import sharp from 'sharp';
-import { nearTiles } from '../../lib/coimbra.ts';
+import { nearTiles } from '../../lib/cityGrid.ts';
 import { reliefOf } from '../../lib/town/relief.ts';
 import { buildWorldTile } from '../../src/world3d/tiles/worldTile.ts';
 import { decodeTerrarium, padDem } from '../../src/world3d/tiles/dem.ts';
 import { levelGround } from '../../src/world3d/tiles/levelGround.ts';
 import { bareGround } from '../../src/world3d/tiles/bareGround.ts';
 import { assembleBuildings } from '../../src/world3d/tiles/buildingAssembly.ts';
-import { signature } from './inputs.mjs';
+import { assets, signature } from './inputs.mjs';
+import { CITY } from '../../cities/active.ts';
 
 const around = [[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
-const pathOf = (path, {x,y,z}) => 'public' + path.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+const pathOf = (path, {x,y,z}) => assets + path.replace('{z}', z).replace('{x}', x).replace('{y}', y);
 
 // Mirrors world.worker for Coimbra's fixed lite tiles. All buildings are in
 // town.json.gz, never in the vector tiles of the land.
@@ -51,7 +52,7 @@ export async function landscape(snapshot, grid, io) {
       if (bare) sources.forEach((s,i) => { s.dem = bare[i]; });
       const [base,w,e,n,s,nw,ne,sw,se] = sources.map(a => a.dem);
       const dem = padDem(base, { w,e,n,s,nw,ne,sw,se });
-      const data = buildWorldTile(buffer.slice(0), tile, { chunks: 4, inset: 0, grid, lite: true, region: 'Portugal', dem, neighbours, buildingAssemblies });
+      const data = buildWorldTile(buffer.slice(0), tile, { chunks: 4, inset: 0, grid, lite: true, region: CITY.region, dem, neighbours, buildingAssemblies });
       data.buildings.stats.decodeMs = 0; // the worker's stopwatch is not part of the landscape
       sample = reliefOf([{ tile, data }], grid)?.tiles[0];
       if (!sample) throw new Error('Unsupported terrain in ' + key);

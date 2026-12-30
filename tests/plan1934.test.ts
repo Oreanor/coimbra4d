@@ -1,36 +1,39 @@
-import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import type { Street, Town } from '../lib/town/city.ts';
 import { readOutlines } from '../scripts/town/outlines.mjs';
+import { outlineSeed, setHouses } from '../scripts/town/plots.mjs';
+import type { City, P } from '../lib/town/city.ts';
 
-// What the coloured plan of 1932-34 shows in Santa Clara (sites/coimbra-timeline/data-in/plan-santa-clara-1934.json) is drawn in 1934. Two things once kept 31 of its houses out of the
-// town, though the data had them: they lay between the quarters, where nothing was set, or a street was drawn through their row.
-type P = readonly [number, number];
-const read = (path: string) => readFileSync(new URL(path, import.meta.url)), outlines = readOutlines();
-const shown = (JSON.parse(read('../sites/coimbra-timeline/data-in/plan-santa-clara-1934.json').toString()).houses as [number, number][]).filter(([, share]) => share >= 0.5).map(([n]) => outlines[n]);
-const inside = (r: readonly P[], [x, z]: P) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+// Which of today's later houses are drawn in 1934 (sites/coimbra-timeline/data-in/join-1934-vector.mjs, ticket 342).
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../sites/coimbra-timeline/data-in/${f}`, import.meta.url), 'utf8'));
+const file = JSON.parse(gunzipSync(readFileSync(new URL('../data/outlines.json.gz', import.meta.url))).toString()), stood = file.stood as Record<string, [number, string]>, shares = read('plan34-vector.json').shares as Record<string, number>, sheets = read('sheets-1934.json').houses as Record<string, number>;
+const all = readOutlines(), area = (r: P[]) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 
-test('no street of 1934 runs through a house of the plan', () => {
-  const bad = new Set<string>();
-  for (const s of (JSON.parse(read('../data/streets.json').toString()) as Street[]).filter((s) => s.from <= 1934 && (s.to ?? 9999) > 1934 && s.kind !== 'square' && s.kind !== 'bridge')) s.line.slice(1).forEach((q, i) => {
-    const p = s.line[i], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]));
-    for (let k = 0; k <= n; k++) { const at: P = [p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n]; for (const h of shown) if (h.size < 1000 && Math.hypot(h.m[0] - at[0], h.m[1] - at[1]) < 60 && inside(h.ring, at)) bad.add(`${s.id} through the house at ${h.m.map(Math.round)}`); }
-  });
-  assert.deepEqual([...bad], []);
+test('a house built later stands in 1934 only where the plan of that year has a house', () => {
+  // three houses of the Alta: that sheet was read too coarsely to tell a pale roof from a yard
+  const coarse = [4412, 5633, 5675];
+  const wrong = Object.entries(stood).filter(([n, [, why]]) => why === 'lines' && !(shares[n] >= 0.25 && (!(sheets[n] < 0.25) || coarse.includes(+n))) || (why === 'map' || why === 'neighbours')).map(([n]) => n);
+  assert.deepEqual(wrong, []);
+  // the houses of 1996-2000 on the ground of the soap works of Santa Clara, a strip of 2003 on the ground of a larger building, and two on open ground
+  for (const n of [1711, 1748, 1752, 2842, 2962, 3051, 3172, 3194, 767, 2030]) assert.ok(!stood[n] && all[n].built > 1934, `no. ${n} is not of 1934`);
+  // two narrow houses inside a closed row, cut back, and those three
+  for (const n of [5233, 5436, ...coarse]) assert.equal(stood[n]?.[1], 'lines', `no. ${n}`);
+  for (const n of [5233, 5436, 4412]) assert.ok(all[n].then, `no. ${n} is cut back`);
+  // three the ticket asked about: the plan has them
+  for (const n of [375, 631, 820]) assert.equal(stood[n]?.[0], 1934, `no. ${n}`);
 });
 
-const file = `${process.env.PUB ?? fileURLToPath(new URL('../public', import.meta.url))}/y1934/town.json.gz`;
-test('the houses of the plan stand in the town of 1934', { skip: !existsSync(file) }, () => {
-  const { houses, monuments } = JSON.parse(gunzipSync(readFileSync(file)).toString()) as Town, rings = houses.filter((h) => h.outline).map((h) => h.outline as P[]);
-  const boxes = monuments.map(({ at, turn, size: [w, d] }) => { const a = turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), p = (u: number, v: number): P => [at[0] + oz * u - ox * v, at[1] - ox * u - oz * v]; return [p(-w / 2, 0), p(w / 2, 0), p(w / 2, d), p(-w / 2, d)]; });
-  // (by points two metres apart: some have a yard in their middle)
-  const all = [...rings, ...boxes], gone = shown.filter((h) => {
-    const xs = h.ring.map((p) => p[0]), zs = h.ring.map((p) => p[1]), near = all.filter((r) => r.some((p) => Math.hypot(p[0] - h.m[0], p[1] - h.m[1]) < 150)); let n = 0, on = 0;
-    for (let x = Math.min(...xs) + 0.5; x < Math.max(...xs); x += 2) for (let z = Math.min(...zs) + 0.5; z < Math.max(...zs); z += 2) if (inside(h.ring, [x, z])) { n++; if (near.some((r) => inside(r, [x, z]))) on++; }
-    return n > 0 && on < n * 0.5;
-  }).map((h) => h.m.map(Math.round).join());
-  assert.deepEqual(gone, [], `${gone.length} of ${shown.length}; is the town of 1934 built after the last change of data/ and scripts/town?`);
+test('what was built on to a house later is not on its ring of 1934', () => {
+  const cut = all.filter((o) => o.then); assert.ok(cut.length > 150);
+  for (const o of cut) { assert.equal(o.then!.year, 1934); const a = area(o.then!.ring as P[]); assert.ok(a >= 24 && a < o.size, `${o.m}: ${a} of ${o.size}`); }
+});
+
+test('a year is laid out with the ring of its own plan, and other years with today\'s', () => {
+  const known = { from: -1000, trust: 'guess', source: 'a test' }, city = { streets: [{ ...known, id: 'high', kind: 'street', width: 6, line: [[-100, 0], [100, 0]] }], quarters: [{ ...known, id: 'all', outline: [[-120, -60], [120, -60], [120, 60], [-120, 60]], kind: 'town', built: 0.9, floors: [1, 2], plot: [6, 9] }], walls: [], monuments: [] } as unknown as City;
+  const at = (d: number): P[] => [[-20, 5], [-20, 5 + d], [-10, 5 + d], [-10, 5]], ground = (x: number, z: number) => 50 + x * 0.01 + z * 0.02;
+  const o = { built: 1960, since: 0, stood: 1934, floors: 2, sure: true, zone: 'outer', old: false, ring: at(20), m: [-15, 15] as P, size: 200, then: { year: 1934, ring: at(10) } } as unknown as ReturnType<typeof readOutlines>[number];
+  const depth = (year: number) => { const h = setHouses(city, year, ground, [o], null).find((h: { seed: number }) => h.seed === outlineSeed(o.m)); assert.ok(h, `it stands in ${year}`); return h.d; };
+  assert.equal(depth(2026) - depth(1934), 10); // (its front comes up to the street in both)
 });

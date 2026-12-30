@@ -44,14 +44,10 @@ export const PALETTE: Record<string, string> = {
   bronze: '#4b4a4b', bronzeShadow: '#242326', bronzeWorn: '#5d5956', bronzePatina: '#4b685f',
   bridgeTeal: '#258298',
   pitch: '#486f52',
+  // old tiles with lines of mortar down the slope: the mean of both; the near view draws the lines apart (lib/looks/surfaces.ts)
+  tileLimed: '#a97f68',
 };
-/** Older snapshots keep fewer rooms lit: tallow and oil were dear, and not spent for show. */
-export function candleShare(year: number, rich: boolean) {
-  if (year >= 2020) return rich ? 0.2 : 0.11;
-  if (year >= 1900) return rich ? 0.16 : 0.08;
-  const spare = year >= 1870 ? 1 : year >= 1770 ? 0.7 : year >= 1660 ? 0.48 : year >= 1500 ? 0.34 : year >= 1185 ? 0.24 : year >= 1000 ? 0.18 : 0.14;
-  return (rich ? 0.09 : 0.032) * spare;
-}
+export { candleShare } from '../../cities/coimbra/night.ts';
 /** Night emission. By day these paints have exactly their ordinary colour and surface. */
 export const CANDLE: Record<string, number> = {
   darkCandle: 0.46, glassCandle: 0.46, darkCandles: 1.24, glassCandles: 1.24,
@@ -62,7 +58,7 @@ export const MIRRORS: Record<string, number> = { glassClear: 0.22, glassRoof: 0.
 /** (tileOld, tilePale: rows of tiles too, whatever the engine makes of their names) */
 /** Metres to a tile of the pattern, where it is not the engine's: small stones underfoot, not the long blocks of a wall. */
 export const TILE: Record<string, number> = { rubbleSe: 1.7, cobbles: 0.9, setts: 0.7, settsDark: 0.7, rubbleWarm: 1.7, rubbleGrey: 1.7, rubbleDark: 1.7, dressed: 2.5, dressedPale: 2.5 };
-export const AS: Record<string, string> = { bridgeTeal: 'iron', busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
+export const AS: Record<string, string> = { bridgeTeal: 'iron', busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileLimed: 'tile', tileGlazed: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
 
 AS.bronzePatina = 'bronze';
 AS.pitch = 'leaf';

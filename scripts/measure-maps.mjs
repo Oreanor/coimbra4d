@@ -3,7 +3,8 @@
 // --memory samples the page at frame boundaries and forces GC after each timed run.
 // Reported MB are decimal. Worker heaps and GPU allocations are outside this sample.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { browserPath } from './browser.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
@@ -16,11 +17,9 @@ const years = argv.filter(a => !a.startsWith('--')).map(Number);
 if (!years.length) years.push(100, 1500, 2026, 1934);
 const ids = years.map(year => YEARS.findIndex(it => it.year === year));
 if (ids.includes(-1)) throw new Error('Unknown snapshot');
-const chrome = process.env.CHROME_PATH || [process.env.LOCALAPPDATA + '/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(existsSync);
-if (!chrome) throw new Error('Set CHROME_PATH to a Chromium browser executable');
+const chrome = browserPath();
 const url = new URL('http://127.0.0.1:' + Number(option('port') || 3100) + '/');
+url.searchParams.set('enter', '1');
 url.searchParams.set('year', years[0]);
 // Keep the next requested year cold even if taking a screenshot is slow.
 if (!argv.includes('--prefetch')) url.searchParams.set('prefetch', '0');

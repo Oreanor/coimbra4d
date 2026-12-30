@@ -3,7 +3,7 @@ import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
 import { COMMON } from '../../src/world3d/map/shaders/common.ts';
 import { worldTime } from '../../src/world3d/map/simpleLit.ts';
 import { latFrom01, lngFrom01, mercatorX01, mercatorY01 } from '../../src/world3d/map/camera.ts';
-import { FORUM, NEAR_ZOOM } from '../coimbra.ts';
+import { CITY_ORIGIN, NEAR_ZOOM } from '../../cities/active.ts';
 import { growSward, layStones, random, type Herb, type Stones, type Sward } from '../plantShapes.ts';
 import { by, type Level } from './level.ts';
 import { YARDS_GLSL, YardLook } from './yards.ts';
@@ -52,13 +52,13 @@ const LAND = /* glsl */ `
   varying vec3 vColor;
   varying vec3 vWorld;
   varying float vEdge;
-  uniform vec3 uForum;
+  uniform vec3 uCityOrigin;
   ${KINDS}
   ${YARDS_GLSL}
   float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
   void main() {
     if (vEdge > 0.25 + 0.5 * grain(gl_FragCoord.xy)) discard;
-    vec2 kind = kindOf(vColor), spot = (vWorld.xz - uForum.xy) * uForum.z;
+    vec2 kind = kindOf(vColor), spot = (vWorld.xz - uCityOrigin.xy) * uCityOrigin.z;
     // in the town the ground is bare, and where people walk nothing grows but a weed here and there at the foot of a wall
     vec3 yard = yardAt(spot, 0.4);
     float weed = step(0.74, grain(floor(spot * 1.7))) * step(0.12, yard.z) * step(yard.z, 0.9), bared = smoothstep(0.25, 0.7, yard.x) * (1.0 - 0.6 * weed);
@@ -95,7 +95,7 @@ function plainGround(source: string) {
 }
 
 type Surface = 'land' | 'cover' | 'water' | 'street' | 'bare';
-type Picture = { land: THREE.WebGLRenderTarget; colour: THREE.WebGLRenderTarget; /** its middle, m from the forum */ x: number; z: number };
+type Picture = { land: THREE.WebGLRenderTarget; colour: THREE.WebGLRenderTarget; /** its middle, m from the city origin */ x: number; z: number };
 
 /** What a mesh of the engine's tiles is, by its material's own uniforms and its place in the order the land is painted in. */
 export function surfaceOf(mesh: { renderOrder: number; material?: unknown; name?: string; userData?: Record<string, unknown> }): Surface | null {
@@ -111,7 +111,7 @@ const PLACE = /* glsl */ `
   uniform sampler2D uLand;
   uniform sampler2D uColour;
   uniform vec3 uMapAt;     // the pictures' middle in the scene, and half their side
-  uniform vec3 uForum;     // where the forum is in the scene, and the scene's metre
+  uniform vec3 uCityOrigin;     // where the city origin is in the scene, and the scene's metre
   uniform float uBed;      // a bed's side
   uniform vec4 uRing;      // comes in from x to y metres, goes out from z to w
   uniform vec3 uThin;      // from x to y metres its plants thin out to a share z
@@ -130,7 +130,7 @@ const PLACE = /* glsl */ `
   float shade, dry, grass, sand, earth, wood, marsh, own, away;
   void spot() {
     at = iBed.xy + (0.5 + turned(aRoot.xy - 0.5)) * uBed;
-    fixedAt = (at - uForum.xy) * uForum.z;
+    fixedAt = (at - uCityOrigin.xy) * uCityOrigin.z;
     vec2 m = (at - uMapAt.xy) / uMapAt.z * 0.5 + 0.5;
     land = texture2D(uLand, m);
     vec4 c = texture2D(uColour, m);
@@ -448,7 +448,7 @@ export class Meadow {
   private missingGround = false;
   private seenYards = -1;
   private readonly eye = new THREE.Vector3();
-  /** the scene's origin in metres from the forum, and the scene's metre */
+  /** the scene's origin in metres from the city origin, and the scene's metre */
   private at = { x: 0, z: 0, scale: 1 };
   /** the lowest and the highest ground of a square, by its size and place */
   private readonly grounds = new Map<number | string, [number, number] | null>();
@@ -489,7 +489,7 @@ export class Meadow {
     this.front = picture(); this.back = picture();
     this.shared = {
       ...uniforms, ...yards.uniforms, uTileFade: { value: 1 }, uTime: worldTime, uLand: { value: this.front.land.texture }, uColour: { value: this.front.colour.texture }, uMapAt: { value: new THREE.Vector3(0, 0, 1) },
-      uForum: { value: new THREE.Vector3(0, 0, 1) }, uPixel: { value: 0.0005 }, uReach: { value: half },
+      uCityOrigin: { value: new THREE.Vector3(0, 0, 1) }, uPixel: { value: 0.0005 }, uReach: { value: half },
     };
     for (const plan of plans) {
       const [, thinned, share] = plan.thin ?? [0, Infinity, 1];
@@ -506,7 +506,7 @@ export class Meadow {
       this.grids.set(side, grid);
     }
     const plain = (defines: Record<string, number | string>, only?: 'alpha') => new THREE.ShaderMaterial({
-      name: 'Meadow from above', uniforms: { uExag: uniforms.uExag, uMapAt: this.mapAt, uForum: this.shared.uForum, ...yards.uniforms }, vertexShader: ABOVE, fragmentShader: LAND, defines: { LIFT: '0.0', BARE: 1, ...defines }, side: THREE.DoubleSide,
+      name: 'Meadow from above', uniforms: { uExag: uniforms.uExag, uMapAt: this.mapAt, uCityOrigin: this.shared.uCityOrigin, ...yards.uniforms }, vertexShader: ABOVE, fragmentShader: LAND, defines: { LIFT: '0.0', BARE: 1, ...defines }, side: THREE.DoubleSide,
       depthTest: !only, depthWrite: !only, toneMapped: false, defaultAttributeValues: { aColor: [1, 1, 1], aEdge: [0] } as never,
       ...(only ? { blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.ZeroFactor } : { blending: THREE.NoBlending }),
     });
@@ -554,9 +554,9 @@ export class Meadow {
 
   /** The scene's floating origin, as PlantField has it. */
   setOrigin(x01: number, y01: number, metresPer01: number) {
-    const tile = 40_075_016.7 * Math.cos(FORUM[1] * Math.PI / 180) / 2 ** NEAR_ZOOM, scale = tile / (metresPer01 / 2 ** NEAR_ZOOM);
-    this.at = { x: (x01 - mercatorX01(FORUM[0])) * metresPer01 * scale, z: (y01 - mercatorY01(FORUM[1])) * metresPer01 * scale, scale };
-    (this.shared.uForum.value as THREE.Vector3).set(-this.at.x / scale, -this.at.z / scale, scale);
+    const tile = 40_075_016.7 * Math.cos(CITY_ORIGIN[1] * Math.PI / 180) / 2 ** NEAR_ZOOM, scale = tile / (metresPer01 / 2 ** NEAR_ZOOM);
+    this.at = { x: (x01 - mercatorX01(CITY_ORIGIN[0])) * metresPer01 * scale, z: (y01 - mercatorY01(CITY_ORIGIN[1])) * metresPer01 * scale, scale };
+    (this.shared.uCityOrigin.value as THREE.Vector3).set(-this.at.x / scale, -this.at.z / scale, scale);
     for (const { mesh, plan } of this.beds) mesh.material.uniforms.uBed.value = (plan.clump ?? plan.side) / scale;
     this.hang(this.front);
     this.seen.elements[0] = NaN;
@@ -642,7 +642,7 @@ export class Meadow {
   }
 
   private groundOf(i: number, j: number, side: number) {
-    // Integer bed sizes, two signed 16-bit grid coordinates around the forum.
+    // Integer bed sizes, two signed 16-bit grid coordinates around the city origin.
     const key = i >= -32768 && i < 32768 && j >= -32768 && j < 32768
       ? side * 0x100000000 + i * 65536 + j : `${side}/${i}/${j}`;
     let ground = this.grounds.get(key);
@@ -650,14 +650,14 @@ export class Meadow {
     if (this.grounds.size > 6000) this.grounds.clear();
     const low = [Infinity, -Infinity], metres01 = this.metres01();
     for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]]) {
-      const h = this.heightAt(lngFrom01(mercatorX01(FORUM[0]) + (i + a) * side / metres01), latFrom01(mercatorY01(FORUM[1]) + (j + b) * side / metres01));
+      const h = this.heightAt(lngFrom01(mercatorX01(CITY_ORIGIN[0]) + (i + a) * side / metres01), latFrom01(mercatorY01(CITY_ORIGIN[1]) + (j + b) * side / metres01));
       if (h == null) return null;
       low[0] = Math.min(low[0], h); low[1] = Math.max(low[1], h);
     }
     this.grounds.set(key, ground = [low[0], low[1]]);
     return ground;
   }
-  private metres01() { return 40_075_016.7 * Math.cos(FORUM[1] * Math.PI / 180); }
+  private metres01() { return 40_075_016.7 * Math.cos(CITY_ORIGIN[1] * Math.PI / 180); }
 
   // ---- the pictures from above ----------------------------------------------------
   private hang({ x, z, land, colour }: Picture) {

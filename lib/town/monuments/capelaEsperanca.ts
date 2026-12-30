@@ -70,6 +70,16 @@ const hopeChapel: Builder = (kit, it, ground, detail, year) => {
   kit.material = skin.wall;
   if (detail === 0) f.wall(-W, W, foot, HEAD, [low[0], door, low[1]], 1, { depth: 0.4, reveal: 'stone' }); else f.panel(-W, W, foot, HEAD, 0);
   const pane = detail === 0 ? -0.38 : 0.06; kit.material = 'door'; f.fill(door, pane, 1);
+  if (year===2026 && detail===0) {
+    // Two panelled leaves and the small stone above the carved lintel (Commons 02).
+    for (const x of [-.65,0,.65]) f.block(x-.04,x+.04,.16,2.87,pane,pane+.035);
+    for (const y of [.23,.86,1.46,2.07,2.81]) f.block(-.61,.61,y-.04,y+.04,pane,pane+.028);
+    kit.material='stoneOld';
+    f.block(-.102,.102,5.08,5.34,0,.049);
+    kit.material='iron';
+    for(const o of low) for(const offset of [-.22,0,.22])
+      f.block(o.u+offset-.013,o.u+offset+.013,o.y0,o.spring,-.12,-.096);
+  }
   if (detail < 2) { kit.material = 'dark'; for (const o of low) f.fill(o, pane, 1); }
   if (detail === 0) { kit.material = 'iron'; for (const o of low) for (let k = 1; k < 5; k++) f.block(o.u - o.half, o.u + o.half, o.y0 + k * 0.2 - 0.015, o.y0 + k * 0.2 + 0.015, -0.15, -0.12); }
   // the two long sides: high windows, and a door towards the town

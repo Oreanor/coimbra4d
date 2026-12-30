@@ -1,3 +1,4 @@
+import { APRON_COURSES } from './altaWalk.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import type { Ground } from '../city.ts';
@@ -41,7 +42,7 @@ const palace = (own: MeshKit, land: Ground, detail: Detail, state: string) => wi
   for (const [f, door] of [[g, 'door'], [h, 'iron']] as const) portal(f, { half: 1.5, top: 3.5, beam: 4.9, gable: 'none', door }, 'stone', detail);
   if (T) return;
   for (const f of [g, h]) { kit.material = 'stone'; shaped(f, 0, [[2.2, 4.9], [1.2, 5.5], [1, 6.4], [1.3, 6.5], [0, 7.3]], 0, 0.35); }
-  steps(g, 0, 2.4, 0, ground, detail, { spread: !church }); // (beside the old church they keep clear of the steps of its south door)
+  steps(g, 0, 2.4, 0, ground, detail, { spread: !church, apron: church ? 0 : APRON_COURSES }); // (beside the old church they keep clear of the steps of its south door)
   if (church) return;
   // the stair to the upper floor in the corner, with its little porch
   const f = facade(kit, 6.9, -24.4, 0, 1), n = detail ? 4 : 14;

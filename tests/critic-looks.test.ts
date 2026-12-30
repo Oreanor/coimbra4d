@@ -11,7 +11,7 @@ import { LEVELS, growPlant } from '../lib/plantShapes.ts';
 import { SPECIES } from '../lib/species.ts';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const at = (hour: number) => computeLighting(momentOf(hour, FORUM[0]), FORUM[1], FORUM[0]);
+const at = (hour: number) => computeLighting(momentOf(hour, FORUM[0], 2026, new Date('2026-07-28T12:00Z')), FORUM[1], FORUM[0]);
 const bright = (c: { r: number; g: number; b: number }) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 
 test('the engine still finishes a picture with a share of its night grade', () => {

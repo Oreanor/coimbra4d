@@ -1,3 +1,4 @@
+import { inEvenOdd } from '../../geometry/planar.ts';
 // Vector ground: terrain grid plus crisp land-use polygons and water, all
 // lying exactly on the terrain mesh. Every polygon is triangulated, then cut
 // along the terrain cells and their diagonals; each piece takes its heights from
@@ -122,15 +123,7 @@ function inside(x: number, z: number, rings: Pt[][]) {
     }
     return crossed;
   }
-  let hit = false;
-  for (let r = 0; r < rings.length; r++) {
-    const ring = rings[r];
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const a = ring[i], b = ring[j];
-      if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-    }
-  }
-  return hit;
+  return inEvenOdd(x, z, rings);
 }
 
 const AREA_CELLS_FROM = 6, AREA_GRID = 16;

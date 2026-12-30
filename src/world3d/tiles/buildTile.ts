@@ -1,3 +1,6 @@
+import { prepareRing } from './tileRing.ts';
+export { prepareRing, clipRing } from './tileRing.ts';
+import { inTilePolygon, inTileRing } from './plane.ts';
 // Turns one OpenFreeMap PBF tile into GPU-ready typed arrays.
 //
 // Pure and DOM-free: runs inside the tile worker and in node tests.
@@ -516,33 +519,6 @@ function trimRoll(seed: number, salt: number) {
 }
 const GLASS_VARIANTS = portuguesePastel.windowColors.length;
 
-/** Sutherland–Hodgman against the tile square [0, extent]². Keeps winding. */
-export function clipRing(ring: Pt[], extent: number): Pt[] {
-  let out = ring;
-  const edges: [(p: Pt) => boolean, (a: Pt, b: Pt) => Pt][] = [
-    [(p) => p[0] >= 0, (a, b) => [0, a[1] + (b[1] - a[1]) * (0 - a[0]) / (b[0] - a[0])]],
-    [(p) => p[0] <= extent, (a, b) => [extent, a[1] + (b[1] - a[1]) * (extent - a[0]) / (b[0] - a[0])]],
-    [(p) => p[1] >= 0, (a, b) => [a[0] + (b[0] - a[0]) * (0 - a[1]) / (b[1] - a[1]), 0]],
-    [(p) => p[1] <= extent, (a, b) => [a[0] + (b[0] - a[0]) * (extent - a[1]) / (b[1] - a[1]), extent]],
-  ];
-  for (const [inside, cross] of edges) {
-    if (out.length < 3) return [];
-    const next: Pt[] = [];
-    for (let i = 0; i < out.length; i++) {
-      const a = out[i];
-      const b = out[(i + 1) % out.length];
-      const ina = inside(a);
-      const inb = inside(b);
-      if (ina) {
-        next.push(a);
-        if (!inb) next.push(cross(a, b));
-      } else if (inb) next.push(cross(a, b));
-    }
-    out = next;
-  }
-  return out;
-}
-
 function signedArea(ring: Pt[]) {
   let sum = 0;
   for (let i = 0; i < ring.length; i++) {
@@ -566,28 +542,6 @@ export function omitBorderWall(a: Pt, b: Pt, extent: number) {
   const e = 0.5;
   return (a[0] >= extent - e && b[0] >= extent - e)
     || (a[1] >= extent - e && b[1] >= extent - e);
-}
-
-export function prepareRing(points: { x: number; y: number }[], extent: number): Pt[] {
-  const ring: Pt[] = points.map((p) => [p.x, p.y]);
-  const first = ring[0];
-  const last = ring[ring.length - 1];
-  if (ring.length > 1 && first[0] === last[0] && first[1] === last[1]) ring.pop();
-  let inside = true;
-  for (const p of ring) if (p[0] < 0 || p[1] < 0 || p[0] > extent || p[1] > extent) { inside = false; break; }
-  const clipped = inside ? ring : clipRing(ring, extent);
-  // drop duplicate consecutive points produced by clipping
-  const clean: Pt[] = [];
-  for (const p of clipped) {
-    const prev = clean[clean.length - 1];
-    if (!prev || Math.abs(prev[0] - p[0]) > 1e-6 || Math.abs(prev[1] - p[1]) > 1e-6) clean.push(p);
-  }
-  if (clean.length > 1) {
-    const a = clean[0];
-    const b = clean[clean.length - 1];
-    if (Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6) clean.pop();
-  }
-  return clean.length >= 3 ? clean : [];
 }
 
 /** Move every vertex inward by `d` (tile pixels) along the corner bisector. */
@@ -759,15 +713,7 @@ const RUIN_TOP: Pt3 = [184, 157, 113];
 
 /** Inside one of the polygons (outer ring in, holes out). */
 function insideAny(x: number, y: number, polygons: { x: number; y: number }[][][]) {
-  const inRing = (ring: { x: number; y: number }[]) => {
-    let hit = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const a = ring[i], b = ring[j];
-      if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) hit = !hit;
-    }
-    return hit;
-  };
-  return polygons.some(([outer, ...holes]) => outer && inRing(outer) && !holes.some(inRing));
+  return polygons.some(polygon => inTilePolygon(x, y, polygon));
 }
 
 /**
@@ -1278,7 +1224,7 @@ function buildingNeighbours(candidates: Candidate[], metresPerPixel: number, cou
     const z0 = Math.min(a[1], b[1])-pad, z1 = Math.max(a[1], b[1])+pad;
     for (const c of candidates) {
       if (c.base >= base || c.height < base - 0.5 || c.box[0] > x1 || c.box[2] < x0 || c.box[1] > z1 || c.box[3] < z0) continue;
-      if (insideAny(a[0], a[1], [[c.ring]])) return false;
+      if (inTileRing(a[0], a[1], c.ring)) return false;
       for (let i = 0; i < c.ring.length; i++) {
         const p = c.ring[i], q = c.ring[(i+1) % c.ring.length];
         if (segmentDistance(...a, ...b, p.x, p.y, q.x, q.y) <= pad) return false;
@@ -2577,7 +2523,7 @@ function visibleBays({ wall: face, t0, t1 }: WallSpan, { full, ceiling, near }: 
         for (const { x, z, r, ring, top } of plan.attached) {
           if (x < x0 - r || x > x1 + r || z < z0 - r || z > z1 + r) continue;
           // Check both jambs and the full span: even a sliver of overlap cuts a shutter.
-          if (insideAny(mx, mz, [[ring]]) || ring.some((a, i) => {
+          if (inTileRing(mx, mz, ring) || ring.some((a, i) => {
             const b = ring[(i + 1) % ring.length];
             return segmentDistance(px, pz, qx, qz, a.x, a.y, b.x, b.y) < WINDOW_CLEAR * toMerc;
           })) floor = Math.max(floor, top - face.crest);

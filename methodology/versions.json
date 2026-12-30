@@ -1,0 +1,105 @@
+{
+  "version": 12,
+  "files": {
+    "AGENTS.md": {
+      "version": 8,
+      "hash": "a0fa849afc12cd9b464cf08e52e50681bdadafbe2f1293e62de4e85e30100105"
+    },
+    "CLAUDE.md": {
+      "version": 9,
+      "hash": "f613b45c98da0a439787082861d1e06e93a62b5e035e7cfd0a82bb346ef71ff4"
+    },
+    "README.md": {
+      "version": 1,
+      "hash": "0653809ca172507cb904d3ebc0bc079fd7a757084cc1c3e34e48f6ab1c72bc2c"
+    },
+    "lib/architecture/README.md": {
+      "version": 1,
+      "hash": "1476b57ff3432ff5e72ba07b21487e0cbcbdc1a2055ad97d773e915ba5428f23"
+    },
+    "methodology/01-intake.md": {
+      "version": 1,
+      "hash": "28bf95730e258246dd19b1ee5fa179b3829a38dee6fbc1958a5ab591d8ad404b"
+    },
+    "methodology/02-source-analysis.md": {
+      "version": 1,
+      "hash": "c0d5d871fdf8a68ac86ca5236cad23749480239702ca9ec4c032348df73bb8bd"
+    },
+    "methodology/03-evidence.md": {
+      "version": 1,
+      "hash": "afa14966ef4ffa8f1354492c9ec7b7e9f0a540bcf5286f254a01aee4507b427f"
+    },
+    "methodology/04-georeferencing.md": {
+      "version": 1,
+      "hash": "343a0a539b9351132699a2aff29a54d7171e1255525d8d7cd26cd1bb94f6b8cf"
+    },
+    "methodology/05-building.md": {
+      "version": 10,
+      "hash": "f8665d5595f59296e32aa839d1326e881d069034729495ef3a3c813a71baba48"
+    },
+    "methodology/06-street.md": {
+      "version": 1,
+      "hash": "713dce62629343a46a0bbdda1c43e4714c89ab978c09e584422befa30ed8dd54"
+    },
+    "methodology/07-historical.md": {
+      "version": 1,
+      "hash": "f557d890bfcd85f04cf215d003c37393321a56ae32d7cbb5c4cbf8859b7ab3b5"
+    },
+    "methodology/08-verification.md": {
+      "version": 10,
+      "hash": "2adce339299d8ab637aebb302053e1298bd808742733a54638fc0494bae9c560"
+    },
+    "methodology/09-coordination.md": {
+      "version": 12,
+      "hash": "ce6ad67cd4d7e6ba5a8eb1158b9dd8946ff55085eb453c3525366e0d720ba658"
+    },
+    "methodology/10-examples.md": {
+      "version": 1,
+      "hash": "a35734fa9c6664ae5e2fb45eebefcc79368335b00db471364e5d192cac8c2989"
+    },
+    "methodology/11-tools.md": {
+      "version": 11,
+      "hash": "4a8e662e75da29ec66393121dda050173372eb6060560cb8027ea7f928dff744"
+    },
+    "methodology/README.md": {
+      "version": 1,
+      "hash": "8f88736972954dfeffbd0e53f7869dd21121a18434f9d5b20b80eb0493ff53a1"
+    },
+    "methodology/archives.md": {
+      "version": 1,
+      "hash": "8e5964be63eaafa216b090d8089baec1d32b611efb24cd0f5b5dc6a8098d2231"
+    },
+    "methodology/city-audit.md": {
+      "version": 1,
+      "hash": "5b79adfccde82ca2054100deb5eed938df9c8005d56920735a3908d3ebc67f48"
+    },
+    "methodology/city-generation.md": {
+      "version": 4,
+      "hash": "675a47d67d51ac22cf02da3e178b0f9ed50380badf3dec562f809dd7d2b22574"
+    },
+    "methodology/world-archives.md": {
+      "version": 1,
+      "hash": "1294536bc2102118cc1b928bd9b21a31a732fd1e550f893e6a8dd77db2b111c2"
+    },
+    "sites/CATALOG.md": {
+      "version": 1,
+      "hash": "d10203a626a34d45334e485057686f0826ee313ddff0cbc558901c8f88f20f07"
+    },
+    "sites/architecture/tz.md": {
+      "version": 1,
+      "hash": "ff77c5da3a67a9574c2706bbca5ee21511de3f5f0eea8e95a71f8951cb60756f"
+    },
+    "sites/catalog/USAGE.md": {
+      "version": 1,
+      "hash": "236d14a98c5afec755f8e47c644e95aa30cedbde1e5cb76846d01d71bcd73b29"
+    },
+    "sites/coimbra-timeline/MODEL-PLAN.md": {
+      "version": 1,
+      "hash": "9e3dc267187b4a8d820438b445bf5433d93f32d7349ff19371363725f61de25b"
+    },
+    "sites/coimbra-timeline/plan.md": {
+      "version": 1,
+      "hash": "caf33c029a761e0340a658992114c8ab2f75230fa5510bf447bbbee411ea2984"
+    }
+  }
+}

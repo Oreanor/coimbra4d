@@ -1,3 +1,4 @@
+import { inRing } from '../../geometry/planar.ts';
 import type { VectorTile } from '@mapbox/vector-tile';
 import { segmentDistance } from './roadNetwork.ts';
 import { civicKind } from './civicSites.ts';
@@ -54,19 +55,10 @@ export function venuePoints(tile: VectorTile) {
   return points;
 }
 
-function inside(x: number,y: number,ring: Pt[]) {
-  let hit = false;
-  for (let i=0,j=ring.length-1; i<ring.length; j=i++) {
-    const a=ring[i], b=ring[j];
-    if ((a[1]>y)!==(b[1]>y) && x < (b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) hit = !hit;
-  }
-  return hit;
-}
-
 export function venueAt(points: VenuePoint[], ring: Pt[]) {
   // Conflicting labels on the same outline are not a reliable match.
   let kind: Venue | undefined;
-  for (const p of points) if (inside(p.x,p.y,ring)) {
+  for (const p of points) if (inRing(p.x,p.y,ring)) {
     // A museum housed in a palace uses the palace's architecture.
     if (kind==='palace' && p.kind==='museum') continue;
     if (kind==='museum' && p.kind==='palace') { kind='palace'; continue; }
@@ -93,7 +85,7 @@ export function venueUse(props: Tags, kind: Venue | undefined, area: number, hei
 
 /** Interior clearance from all walls, including any courtyard. */
 export function clearance(x: number, z: number, rings: Pt[][]) {
-  if (!inside(x,z,rings[0]) || rings.slice(1).some(ring=>inside(x,z,ring))) return 0;
+  if (!inRing(x,z,rings[0]) || rings.slice(1).some(ring=>inRing(x,z,ring))) return 0;
   let d = Infinity;
   for (const ring of rings) for (let i=0; i<ring.length; i++)
     d = Math.min(d,segmentDistance(x,z,ring[i],ring[(i+1)%ring.length]));

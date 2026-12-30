@@ -1,7 +1,7 @@
 import type { LngLat } from '../../src/world3d/mercator.ts';
 import { lngFrom01, latFrom01 } from '../../src/world3d/map/camera.ts';
 import { EYE, type cameraFor } from '../FreeEye.ts';
-import { SNAPSHOTS } from '../coimbra.ts';
+import { SNAPSHOTS } from '../snapshots.ts';
 import type { TownMap } from '../TownMap.ts';
 import type { HouseLayer } from '../town/trust.ts';
 import { Patience } from './patience.ts';

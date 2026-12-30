@@ -1,0 +1,62 @@
+mode	id	repository	url	query	returned	top_links	assessment
+домен	1	Biblioteca Apostolica Vaticana · DigiVatLib	https://digi.vatlib.it/	"site:digi.vatlib.it ""Lorvão"" Coimbra"	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	2	Archivio Apostolico Vaticano	https://www.archivioapostolicovaticano.va/	"site:archivioapostolicovaticano.va ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	3	SBN · ICCU	https://opac.sbn.it/	"site:opac.sbn.it ""Aeminium"" Coimbra"	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	4	Sistema Archivistico Nazionale	https://archivi.cultura.gov.it/strumenti-di-ricerca-online/il-sistema-archivistico-nazionale-san	"site:archivi.cultura.gov.it ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	5	Archivio di Stato di Firenze	https://archiviodistatofirenze.cultura.gov.it/	"site:archiviodistatofirenze.cultura.gov.it ""Coimbra"" ""século X"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	6	Biblioteca Medicea Laurenziana	https://www.bmlonline.it/	"site:bmlonline.it ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	7	Biblioteca Nazionale Marciana	https://bibliotecanazionalemarciana.cultura.gov.it/	"site:bibliotecanazionalemarciana.cultura.gov.it ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	8	Biblioteca Nazionale Centrale di Firenze	https://bncf.cultura.gov.it/	"site:bncf.cultura.gov.it ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	9	Bibliotheca Hertziana	https://foto.biblhertz.it/	"site:foto.biblhertz.it ""Coimbra"" ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	10	Università di Bologna	https://amsdottorato.unibo.it/	"site:amsdottorato.unibo.it ""Coimbra"" ""ceramica islamica"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	11	Sapienza Università di Roma	https://iris.uniroma1.it/	"site:iris.uniroma1.it ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	12	Politecnico di Milano	https://www.politesi.polimi.it/	"site:politesi.polimi.it ""Coimbra"" ""romana"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	13	Εθνική Βιβλιοθήκη · Национальная библиотека	https://www.nlg.gr/	"site:nlg.gr ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	14	SearchCulture.gr	https://www.searchculture.gr/	"site:searchculture.gr ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	15	Deutsche Digitale Bibliothek	https://www.deutsche-digitale-bibliothek.de/	"site:deutsche-digitale-bibliothek.de ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	16	Archivportal-D	https://www.archivportal-d.de/	"site:archivportal-d.de ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	17	Bundesarchiv · Bildarchiv	https://www.bild.bundesarchiv.de/	"site:bild.bundesarchiv.de ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	18	Bayerische Staatsbibliothek · MDZ	https://www.digitale-sammlungen.de/	"site:digitale-sammlungen.de ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	19	Staatsbibliothek zu Berlin	https://digital.staatsbibliothek-berlin.de/	"site:digital.staatsbibliothek-berlin.de ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	20	Kalliope	https://kalliope-verbund.info/	"site:kalliope-verbund.info ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	21	Universität Heidelberg	https://digi.ub.uni-heidelberg.de/	"site:digi.ub.uni-heidelberg.de ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	22	Universität Göttingen	https://gdz.sub.uni-goettingen.de/	"site:gdz.sub.uni-goettingen.de ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	23	Universität Frankfurt	https://sammlungen.ub.uni-frankfurt.de/	"site:sammlungen.ub.uni-frankfurt.de ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	24	Universität Marburg · Bildindex	https://www.bildindex.de/	"site:bildindex.de ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	25	SLUB Dresden · Deutsche Fotothek	https://www.deutschefotothek.de/	"site:deutschefotothek.de ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	26	Universität Köln · prometheus	https://www.prometheus-bildarchiv.de/	"site:prometheus-bildarchiv.de ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	27	Österreichische Nationalbibliothek	https://www.onb.ac.at/	"site:onb.ac.at ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	28	ÖNB · ANNO	https://anno.onb.ac.at/	"site:anno.onb.ac.at ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	29	Österreichisches Staatsarchiv	https://www.archivinformationssystem.at/	"site:archivinformationssystem.at ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	30	Universität Wien · PHAIDRA	https://phaidra.univie.ac.at/	"site:phaidra.univie.ac.at ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	31	Albertina	https://sammlungenonline.albertina.at/	"site:sammlungenonline.albertina.at ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	32	swisscovery	https://swisscovery.slsp.ch/	"site:swisscovery.slsp.ch ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	33	ETH Zürich · E-Pics	https://ba.e-pics.ethz.ch/	"site:ba.e-pics.ethz.ch ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	34	ETH Zürich · Research Collection	https://www.research-collection.ethz.ch/	"site:research-collection.ethz.ch ""Aeminium"""	2	https://www.research-collection.ethz.ch/server/api/core/bitstreams/c26871d7-bf84-4c74-bb39-cc46753cb857/content#page=27 | https://www.research-collection.ethz.ch/server/api/core/bitstreams/c26871d7-bf84-4c74-bb39-cc46753cb857/content#page=23	ETH, два листа одной статьи о программировании. Омоним AEMinium.
+домен	35	e-rara	https://www.e-rara.ch/	"site:e-rara.ch ""Coimbra"" ""Lorvão"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	36	e-manuscripta	https://www.e-manuscripta.ch/	"site:e-manuscripta.ch ""Coimbra"" ""Almanzor"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+домен	37	EPFL · Infoscience	https://infoscience.epfl.ch/	"site:infoscience.epfl.ch ""Aeminium"""	0		Нет ссылок в проверенной выдаче. Это не опись фонда.
+каталог	cOpo	Porto	https://repositorio-aberto.up.pt/server/api/discover/search/objects?query=%22Coimbra%22%20%22mo%C3%A7%C3%A1rabe%22&size=100 | https://repositorio-aberto.up.pt/server/api/discover/search/objects?query=%22Coimbra%22%20%22mo%C3%A7%C3%A1rabe%22&size=100&page=1	"query=""Coimbra"" ""moçárabe""&size=100 | query=""Coimbra"" ""moçárabe""&size=100&page=1"	113		Coimbra moçárabe. Дополнена страница 2 с 13 карточками. В этой части прямых новых попаданий не выделено.
+каталог	dPort	Porto	https://repositorio-aberto.up.pt/server/api/discover/search/objects?query=%22Anais%20de%20Lorv%C3%A3o%22&size=100 | https://repositorio-aberto.up.pt/server/api/discover/search/objects?query=%22Condeixeiras%22&size=100	"query=""Anais de Lorvão""&size=100 | query=""Condeixeiras""&size=100"	0 / 0		Anais de Lorvão / Condeixeiras.
+каталог	dDspace	Lisboa	https://repositorio.ulisboa.pt/server/api/discover/search/objects?query=%22Anais%20de%20Lorv%C3%A3o%22&size=100	"query=""Anais de Lorvão""&size=100"	2		Anais de Lorvão. Furtado 2021 с шифром и листом.
+каталог	dDspace2	Lisboa	https://repositorio.ulisboa.pt/server/api/discover/search/objects?query=%22Qulumbriya%22%20OR%20%22Qulumriya%22&size=100 | https://repositorio.ulisboa.pt/server/api/discover/search/objects?query=%22Condeixeiras%22&size=100	"query=""Qulumbriya"" OR ""Qulumriya""&size=100 | query=""Condeixeiras""&size=100"	0 / 1		Qulumbriya или Qulumriya / Condeixeiras. Повтор Santos.
+каталог	dLis	Lisboa	https://repositorio.ulisboa.pt/server/api/discover/search/objects?query=%22Garb%22%20%22Coimbra%22&size=100	"query=""Garb"" ""Coimbra""&size=100"	10		Garb Coimbra. Три статьи, включая цветные фото и карту.
+каталог	dN4	NOVA	https://run.unl.pt/server/api/discover/search/objects?query=%22Anais%20de%20Lorv%C3%A3o%22&size=100 | https://run.unl.pt/server/api/discover/search/objects?query=%22Coimbra%20isl%C3%A2mica%22&size=100	"query=""Anais de Lorvão""&size=100 | query=""Coimbra islâmica""&size=100"	3 / 2		Anais de Lorvão и Coimbra islâmica. Диссертация 2008, Krus, Fernandes и Rei, Liberato.
+каталог	cNOVA	NOVA	https://run.unl.pt/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100 | https://run.unl.pt/server/api/discover/search/objects?query=%22Lorv%C3%A3o%22&size=100&page=1 | https://run.unl.pt/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100&page=2 | https://run.unl.pt/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100&page=3	"query=Lorvão&size=100 | query=""Lorvão""&size=100&page=1 | query=Lorvão&size=100&page=2 | query=Lorvão&size=100&page=3"	362 заявлено		Lorvão. Из запрошенных страниц по 100 приходило по 10 объектов. Дополнительные находки по Се и XIII в.
+каталог	dLC	NOVA	https://run.unl.pt/server/api/discover/search/objects?query=%22Qulumbriya%22&size=100 | https://run.unl.pt/server/api/discover/search/objects?query=%22Condeixeiras%22&size=100	"query=""Qulumbriya""&size=100 | query=""Condeixeiras""&size=100"	0 / 0		Qulumbriya и Condeixeiras.
+каталог	dEur	Europeana	https://www.europeana.eu/en/search?query=Aeminium | https://www.europeana.eu/en/search?query=Qulumbriya	query=Aeminium | query=Qulumbriya	113 / 0		Aeminium и Qulumbriya. В выборке EDH повторы, LSA 2434 фото, LSA 2015 отдельное расхождение размеров.
+каталог	dEL	Europeana	https://www.europeana.eu/en/search?query=%22Lorv%C3%A3o%22	"query=""Lorvão"""	31		Lorvão. Рисунок двора из Ганновера. У карточки Марбурга нет свободной загрузки.
+каталог	dUB	LMU München	https://edoc.ub.uni-muenchen.de/cgi/search/simple?q=Aeminium | https://edoc.ub.uni-muenchen.de/cgi/search/simple?q=Lorv%C3%A3o | https://edoc.ub.uni-muenchen.de/cgi/search/simple?q=Coimbra	q=Aeminium | q=Lorvão | q=Coimbra	0 / 0 / 104		Aeminium / Lorvão / Coimbra. В просмотренной части преобладают совпадения по современной тематике.
+каталог	dLoz	Bamberg	https://extern.fis.uni-bamberg.de/entities/publication/2675e54b-ad0e-426c-9d4f-678c7d5c545f/	https://extern.fis.uni-bamberg.de/entities/publication/2675e54b-ad0e-426c-9d4f-678c7d5c545f/	1		Heidenreich и Barceló, 2017. Только метаданные.
+каталог	dJp	Universidad de Jaén	https://revistaselectronicas.ujaen.es/index.php/ATM/article/view/7081	https://revistaselectronicas.ujaen.es/index.php/ATM/article/view/7081	1		Проверены Coi-1, Coi-2 и фотографии в открытом PDF Barceló 2023.
+доступ		Heidelberg	https://digi.ub.uni-heidelberg.de/	Aeminium либо Coimbra			проверка браузера. Внутренняя выдача не проверена.
+доступ		Deutsche Digitale Bibliothek	https://www.deutsche-digitale-bibliothek.de/	Aeminium либо Coimbra			403. Внутренняя выдача не проверена.
+доступ		DigiVatLib	https://digi.vatlib.it/	Aeminium либо Coimbra			404 на форме поиска. Внутренняя выдача не проверена.
+доступ		MDZ	https://www.digitale-sammlungen.de/	Aeminium либо Coimbra			проверка браузера. Внутренняя выдача не проверена.
+доступ		Bologna	https://cris.unibo.it/	Aeminium либо Coimbra			403. Внутренняя выдача не проверена.
+доступ		Sapienza	https://iris.uniroma1.it/	Aeminium либо Coimbra			403. Внутренняя выдача не проверена.
+доступ		Firenze	https://flore.unifi.it/	Aeminium либо Coimbra			403. Внутренняя выдача не проверена.
+доступ		e-rara	https://www.e-rara.ch/	Aeminium либо Coimbra			проверка браузера. Внутренняя выдача не проверена.
+доступ		ETH	https://www.research-collection.ethz.ch/	Aeminium либо Coimbra			403 на запрос API. Внутренняя выдача не проверена.
+доступ		PHAIDRA	https://phaidra.univie.ac.at/	Aeminium либо Coimbra			проверка браузера. Внутренняя выдача не проверена.
+доступ		Venezia	https://iris.unive.it/	Aeminium либо Coimbra			403. Внутренняя выдача не проверена.

@@ -58,7 +58,21 @@ export function compoundFit(h,old) {
     const data=JSON.parse(gunzipSync(readFileSync(file)));
     rows=new Map(data.roofs.map(([seed,ring,model])=>[seed,{ring,model}]));
   }
-  return validate(h,old,rows.get(h.seed));
+  return validate(h,old,settle(rows.get(h.seed),h.outline));
+}
+
+// The street pass can move the two corners of a frontage while the building
+// stays where it was surveyed. Keep its slopes at the same absolute heights:
+// only their common origin follows the first corner of the drawn outline.
+function settle(row,ring) {
+  if (!row || !ring || row.ring.length!==ring.length) return row;
+  const moves=ring.map(([x,z],i)=>Math.hypot(x-row.ring[i][0],z-row.ring[i][1]));
+  if (moves.every(d=>!d) || moves.some(d=>d>1.6) || moves.filter(d=>d).length>2) return row;
+  const dx=ring[0][0]-row.ring[0][0],dz=ring[0][1]-row.ring[0][1];
+  const shift=([x,z,y])=>[x,z,y+x*dx+z*dz];
+  const {slopes,caps}=row.model;
+  return {ring,model:{...row.model,slopes:slopes.map(shift),
+    ...(caps && {caps:caps.map(c=>({...c,plane:shift(c.plane)}))})}};
 }
 
 function validate(h,old,row) {
@@ -184,7 +198,9 @@ export function checkNeighbour(h,row) {
 // Snapshot eligible donors before changing any targets. In particular,
 // an inferred detail on a receiving roof can never become a new template.
 let neighbours;
-export function neighbourSurvey(houses) {
+// A later facade record or a traced roof takes over a donor's own survey.
+// The archived observation it supplied to other roofs still stands.
+export function neighbourSurvey(houses, replaced = h => !!h.front) {
   if (!neighbours) {
     neighbours=['roof-neighbours','roof-library-fits'].map(name=>{
       const file=new URL('../../data/'+name+'.json.gz',import.meta.url);
@@ -198,9 +214,9 @@ export function neighbourSurvey(houses) {
     const valid=new Set();
     for (const [seed,ring,base] of donors) {
       const h=current.get(seed);
-      if (h && !h.front && !h.courts && !h.lidar?.neighbour &&
+      if (h && !h.courts && (replaced(h) || (!h.lidar?.neighbour &&
           JSON.stringify(ring)===JSON.stringify(h.outline) &&
-          JSON.stringify(base)===JSON.stringify(h.lidar)) valid.add(seed);
+          JSON.stringify(base)===JSON.stringify(h.lidar)))) valid.add(seed);
     }
     for (const [seed,ring,base,model,,items] of roofs) {
       if (!eligible.has(seed) && items.every(c=>c.source!==seed && valid.has(c.source)))

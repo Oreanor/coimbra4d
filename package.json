@@ -3,24 +3,49 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#city-monuments": "./lib/town/monuments/index.ts",
+    "#city-flora": "./cities/coimbra/flora.ts",
+    "#city-texts": "./cities/coimbra/texts.ts",
+    "#city-cover": "./cities/coimbra/cover.ts",
+    "#city-defaults": "./cities/coimbra/defaults.ts",
+    "#world-entries": {
+      "portable": "./cities/worldEntries.ts",
+      "default": "./src/world3d/landmarks/worldEntries.ts"
+    },
+    "#world-history": "./src/world3d/landmarks/pastLooks.ts",
+    "#city-restore": "./cities/coimbra/restore.ts",
+    "#city-catalog": "./app/catalog/Catalogue.tsx"
+  },
   "scripts": {
     "catalog": "node scripts/catalog.mjs",
+    "city": "node scripts/city.ts",
     "dev": "next dev --port 3100",
     "status": "node --experimental-strip-types sites/catalog/status/build.mjs",
     "prebuild": "npm run status",
     "build": "next build",
-    "build:fast": "npm run maps && npm run build",
-    "maps": "node --experimental-strip-types scripts/maps.mjs",
+    "build:fast": "node scripts/heavy.mjs -- npm run build:raw",
+    "build:raw": "npm run maps && npm run build",
+    "maps": "node scripts/heavy.mjs --light=--check,--files -- node --experimental-strip-types scripts/maps.mjs",
     "measure:maps": "node --experimental-strip-types scripts/measure-maps.mjs",
+    "check:format": "prettier --check app/Timeline.tsx app/_viewer app/catalog/Catalogue.tsx app/catalog/search.ts app/catalog/search.worker.ts lib/viewer scripts/check-viewer.mjs scripts/measure-client.mjs scripts/browser.mjs",
+    "check:viewer": "node scripts/check-viewer.mjs",
+    "measure:client": "node scripts/measure-client.mjs",
     "start": "next start --port 3100",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "test": "node scripts/heavy.mjs --each=0.35 --most=6 -- node --experimental-strip-types --test --test-concurrency={jobs} \"tests/*.test.ts\" \"tests/*.test.mjs\"",
+    "test:coverage": "node scripts/heavy.mjs --each=0.35 --most=6 -- node node_modules/c8/bin/c8.js npm test",
+    "test:near": "node --experimental-strip-types scripts/testNear.mjs",
+    "queue": "node scripts/heavy.mjs --status",
+    "houses": "node scripts/heavy.mjs --need=1.5 -- node --experimental-strip-types scripts/town/houseChecks.mjs",
+    "house": "node --experimental-strip-types scripts/town/housePacket.mjs",
     "land": "node --experimental-strip-types scripts/all.mjs"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",
     "@photostructure/tz-lookup": "^11.7.0",
     "earcut": "^3.2.4",
+    "markdown-it": "^15.3.0",
     "meshoptimizer": "0.22.0",
     "next": "^16.4.6",
     "pbf": "^5.1.2",
@@ -34,6 +59,10 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.180.0",
+    "c8": "^12.0.0",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.0"
   }
 }

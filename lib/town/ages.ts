@@ -1,25 +1,26 @@
+import { boxOf } from '../../src/geometry/planar.ts';
 import type { Age, House, Town } from './city.ts';
-import { houseRing } from './solids.ts';
+import { houseRing } from './footprint.ts';
+import { project } from '../../cities/project.ts';
+import { ages as original } from '../../cities/coimbra/ages.ts';
 
 // How old the houses are, to be seen on the houses themselves: a map of the ground on which every house has the number of its epoch, for the town's shader to look
 // into (paint.ts). It is only made when somebody asks for it. The years are those of sites/coimbra-timeline/data-in/AGES.md: good for a quarter as a whole, for a
 // single house as good as its grade says. Buildings with a name keep their own colours: their years are told on their cards.
 
 /** From old and warm to new and cool; the steps stay apart for the colour-blind too. `to`: the last year of it. */
-export const EPOCHS = [
-  { to: 1880, colour: '#8e1b2f' }, { to: 1918, colour: '#d1482f' }, { to: 1945, colour: '#f08a3c' }, { to: 1960, colour: '#f7cb5e' },
-  { to: 1980, colour: '#a9d5e5' }, { to: 2000, colour: '#5a9fd0' }, { to: 9999, colour: '#2b4f9e' },
-] as const;
+const scale = project ? project.ages ?? { epochs: [], middle: [0, 0] as const, reach: 1, side: 1 } : original;
+export const EPOCHS = scale.epochs;
 export const epochOf = (year: number) => EPOCHS.findIndex(({ to }) => year <= to);
 /** the number of a house of which no year is known */
 export const UNDATED = EPOCHS.length + 1;
 
-/** the map: so many squares each way, over so many metres each way from its middle, which lies between the round town and the wing (lib/reach.ts), m east and south of the forum */
-export const SIDE = 4096, REACH = 2560, MIDDLE = [550, 500] as const;
+/** Map extent in metres, relative to the project's origin. */
+export const { side: SIDE, reach: REACH, middle: MIDDLE } = scale;
 const CELL = 2 * REACH / SIDE;
 
 /** Whether there is anything to show: the ages are known from the first measured plans on. */
-export const aged = (town: Pick<Town, 'houses'>) => town.houses.some((h) => h.age);
+export const aged = (town: Pick<Town, 'houses'>) => EPOCHS.length > 0 && town.houses.some(h => h.age && h.built != null);
 /** How many houses there are of each epoch, and at the end those without a year. */
 export function countAges(town: Pick<Town, 'houses'>) {
   const all = new Array<number>(EPOCHS.length + 1).fill(0);
@@ -42,9 +43,12 @@ export function ageMap(town: Pick<Town, 'houses'>, side = SIDE, cell = CELL, mid
   });
   for (const { n, ring, holes } of list) {
     const boundaries = [ring, ...(holes ?? [])];
-    const low = Math.max(0, Math.floor(Math.min(...ring.map((p) => p[1])))), high = Math.min(side - 1, Math.ceil(Math.max(...ring.map((p) => p[1]))));
+    const [, minZ, , maxZ] = boxOf(ring);
+    const low = Math.max(0, Math.floor(minZ)), high = Math.min(side - 1, Math.ceil(maxZ));
+    const cuts: number[] = [];
     for (let j = low; j <= high; j++) {
-      const z = j + 0.5, cuts: number[] = [];
+      const z = j + 0.5;
+      cuts.length = 0;
       for (const r of boundaries) r.forEach(([ax, az], i) => { const [bx, bz] = r[(i + 1) % r.length]; if ((az > z) !== (bz > z)) cuts.push(ax + (bx - ax) * (z - az) / (bz - az)); });
       cuts.sort((a, b) => a - b);
       for (let c = 0; c + 1 < cuts.length; c += 2) { const from = Math.max(0, Math.round(cuts[c])), end = Math.min(side, Math.round(cuts[c + 1])); if (end > from) map.fill(n, j * side + from, j * side + end); }

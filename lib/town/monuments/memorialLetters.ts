@@ -1,8 +1,8 @@
 import type { MeshKit, V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 
 // Letter strokes on a four-by-six grid. Each successive pair is an (x,y) point measured from the top left.
-const strokes: Record<string, string> = {
-  J: '00404536160504', F: '060040 0333',
+export const strokes: Record<string, string> = {
+  J: '00404536160504', F: '060040 0333', X: '0046 4006',
   '2': '0110304142030646', '3': '0010304142233344453606',
   '5': '400002324345361605', '6': '4030010516364544331304',
   L: '000646', V: '002640', P: '06003041423303', H: '0006 4046 0343',

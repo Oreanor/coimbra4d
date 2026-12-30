@@ -57,8 +57,8 @@ test('streets neither float nor sink', () => {
     for (const [x, z] of [[-40, 3.33], [-20, 6.67], [12, 30], [60, 60], [75, 61]]) { const over = topAt(d, x, z) - hill(x, z); assert.ok(over > 0.02 && over < 0.7, `${w.id} ${year} at ${x},${z}: ${over}`); }
   }
 });
-test('every era grades the road across a slope and eases a short hollow along it at every detail', () => {
-  const ground: Ground = (x, z) => 40 + x * 0.06 + z * 0.12 - 0.4 * Math.max(0, 1 - Math.abs(x) / 2);
+test('every era levels the road across a gentle slope and eases a short hollow along it at every detail', () => {
+  const ground: Ground = (x, z) => 40 + x * 0.06 + z * 0.04 - 0.4 * Math.max(0, 1 - Math.abs(x) / 2);
   for (const { year } of YEARS) for (const detail of [0, 1, 2] as const) {
     for (const w of [way('cardo-maximus', 'street', 8, [[-40, 0], [40, 0]]), way('small', 'lane', 3, [[-40, 0], [40, 0]])]) {
       const d = draw(kit => buildWay(kit, w, ground, detail, year, [w]));
@@ -67,6 +67,23 @@ test('every era grades the road across a slope and eases a short hollow along it
       assert.ok(Math.abs(cross) <= 0.061, `${year}/${detail} ${w.id} cross slope ${cross / 2}`);
       assert.ok(Math.abs(dip) < 0.1, `${year}/${detail} ${w.id} hollow ${dip}`);
     }
+  }
+});
+test('across a steep bank a road leans with it and stands on no wall, unless a house below hides one', () => {
+  const ground: Ground = (_x, z) => 40 + z * 0.8;
+  for (const [id, kind, width] of [['roman-belcouce', 'lane', 3.5], ['via-south', 'road', 6], ['rua-de-montarroio', 'lane', 4], ['avenida', 'street', 12]] as const) {
+    const w = way(id, kind, width, [[-400, 0], [-340, 0]]), half = width / 2, p = courseOf(w).spot(30);
+    const open = streetGrade(w, ground, half), down = p.nz > 0 ? -half : half;
+    for (const u of [-half, 0, half]) {
+      const over = open(30, u) - ground(p.x + p.nx * u, p.z + p.nz * u);
+      assert.ok(over > -0.05 && over < 0.36, `${id} at ${u}: ${over}`);
+    }
+    if (id === 'rua-de-montarroio') continue;
+    const level = streetGrade({ ...w, built: down < 0 ? '1' : '2' }, ground, half);
+    assert.ok(Math.abs(level(30, -half) - level(30, half)) <= 0.03 * width + 1e-9, id);
+    // (a house on the uphill side hides nothing)
+    const above = streetGrade({ ...w, built: down < 0 ? '2' : '1' }, ground, half);
+    assert.equal(above(30, down), open(30, down));
   }
 });
 test('a crest has smooth approaches and a loop meets its own grade', () => {
@@ -606,6 +623,30 @@ test('the uphill side of Portagem stays under the early paving without raising t
       assert.ok(Math.abs(topAt(mesh, x, z) - y) < 0.006);
     }
     assert.ok(Math.abs(floor(-3, 0)! - 14.72) < 0.002);
+  }
+});
+
+test('bank transitions keep the crown and walking height in the rendered mesh at every detail', () => {
+  const crossings: [Street, Ground, number][] = [
+    [way('ponte-afonsina', 'bridge', 6, [[0, 0], [260, 0]], { from: 1131 }),
+      (x, z) => 14.6 + Math.max(0, -z) * Math.max(0, Math.min(1, -x - 9)) * 0.1, 1395],
+    [way('brook', 'bridge', 4, [[0, 0], [20, 0]], { from: 1500 }),
+      x => 20 + Math.max(0, -x) * 0.22, 1660],
+  ];
+  for (const [bridge, land, year] of crossings) {
+    const floor = deckOf(bridge, land, [bridge], year);
+    const span = bridgeKind(bridge).span(bridge, land, [bridge]);
+    const start = span.path.spot(0).x;
+    for (const detail of [0, 1, 2] as const) {
+      const mesh = draw(kit => buildWay(kit, bridge, land, detail, year, [bridge]));
+      for (const offset of [-3.3, -0.5, 0.1, 0.7, 1.3, 2.4, 3.8, 4.7]) {
+        for (const z of [-0.6, 0, 0.6]) {
+          const x = start + offset, y = floor(x, z);
+          assert.ok(y !== null);
+          assert.ok(Math.abs(topAt(mesh, x, z, y + 0.3) - y) < 0.02, bridge.id + ' ' + detail);
+        }
+      }
+    }
   }
 });
 

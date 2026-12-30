@@ -18,13 +18,20 @@ function snapshot(id: string): Town {
 const land = (x: number, z: number) => 70 + 0.1*x - 0.02*z;
 
 test('private lamps are sparse, follow their entrances and never turn into a medieval street network', () => {
-  for (const id of ['y650', 'qulumriya', 'kingdom', 'y1500', 'y1660', 'y1777']) {
+  for (const id of ['y650', 'qulumriya', 'kingdom', 'y1395', 'y1500', 'y1570', 'y1660', 'y1777']) {
     const town = snapshot(id), lights = lightsFor(town,land);
     assert.deepEqual(lights,lightsFor(town,land));
     assert.ok(lights.length > 0 && lights.length < town.houses.length * 0.03);
     assert.ok(lights.some(l => l.mount === 'oil'));
     assert.ok(lights.every(l => burner[l.mount] < 4));
     assert.equal(lights.some(l => l.mount === 'niche'),town.year >= 1185);
+    const oils = lights.filter(l => l.mount === 'oil');
+    const houses = new Map(town.houses.map(h => ['house-' + h.seed, h.kind]));
+    if (town.year <= 1000) {
+      assert.ok(oils.some(light => houses.get(light.site) === (town.year === 650 ? 'domus' : 'court')));
+    } else {
+      assert.ok(oils.every(light => ['tower', 'palace'].includes(houses.get(light.site) ?? '')));
+    }
     if (town.year === 1185 || town.year === 1500) {
       assert.ok(lights.some(l => l.mount === 'watch' && l.site === 'almedina'));
       assert.ok(lights.some(l => l.mount === 'niche' && l.site === 'se-velha'));

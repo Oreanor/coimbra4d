@@ -8,6 +8,10 @@
 
 Найти именно приложения к исходящему письму Património Cultural и экземпляр у Gabinete de Arqueologia. Сначала сверить CNS, топоним, тип работ и координаты. Затем проверить в SIGArq связь с двумя отдельными отчётами Temudo 2012–2013 и их графическими приложениями. Наличие башни в переданном наборе не подтверждено.
 
+30 декабря 2026 года проверены имена файлов в library, docs и внутри всех 13 ZIP. Файлов XLS, XLSX, XLSM, SHP, DBF, SHX и имён с 18558 не найдено. Поиск по PCGT 977 вывел на [уже известное заключение](https://www.cm-coimbra.pt/wp-content/uploads/2018/11/03_Parecer_Patrimonio_Cultural_11_07_2024.pdf). Отдельную выгрузку обнаружить не удалось.
+
+Для запроса в Gabinete de Arqueologia — «Solicito, se o acesso for permitido, os anexos em Excel e Shapefile mencionados no ponto 5.1.4 do parecer de 11 de julho de 2024 (CS 18558, PCGT 977, Campus IPC), incluindo os códigos CNS e a indicação do sistema de coordenadas. Se a disponibilização integral não for possível, agradeço um extrato relativo à Almedina.»
+
 ## Сверка легенд
 
 | Карта | Где смотреть в исходном JPG, пиксели от левого верхнего угла | Результат |

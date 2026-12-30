@@ -101,7 +101,7 @@ export const artesCollege: Builder = (kit, it, ground, detail, year) => {
       const side = facade(kit, mid, z + s * 1.85, 0, s);
       front(side, -h, h, floor, top, [window(floor + 1.05, 1.52, 0.54, { bars: [2, 3] })], SKIN, detail, { n: 3, cellar: false, land: () => floor });
       kit.material = 'stone';
-      side.block(-h, h, top - 0.12, top + 0.04, -0.07, 0.23);
+      if (!T) side.block(-h, h, top - 0.12, top + 0.04, -0.07, 0.23);
       kit.material = 'tile';
       kit.quad(side.at(-h, top, 0.23), side.at(h, top, 0.23), side.at(h, top + 0.97, -1.85), side.at(-h, top + 0.97, -1.85), v3(0, 1, s * 0.47));
     }

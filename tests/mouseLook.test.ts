@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dragLook } from '../lib/mouseLook.ts';
+import { dragLook, steerLook } from '../lib/mouseLook.ts';
 import { FreeEye } from '../lib/FreeEye.ts';
 
 test('a collapsed viewport preserves the view until mouse input can resume', () => {
@@ -10,6 +10,15 @@ test('a collapsed viewport preserves the view until mouse input can resume', () 
   assert.deepEqual([eye.heading, eye.tilt], [90, -15]);
   dragLook(eye, 12, 0, 720);
   assert.deepEqual([eye.heading, eye.tilt], [89, -15]);
+});
+
+test('steering in flight turns the eye where the pointer goes', () => {
+  const eye = new FreeEye();
+  eye.heading = 90; eye.tilt = -15;
+  steerLook(eye, 120, 60, 720);
+  assert.deepEqual([eye.heading, eye.tilt], [100, -20]);
+  steerLook(eye, -120, -60, 720);
+  assert.deepEqual([eye.heading, eye.tilt], [90, -15]);
 });
 
 test('dragging pulls the view along with the pointer and turns the eye in place', () => {

@@ -6,7 +6,8 @@
 // function called once it compiles anew for every tile, for the inner loop alone, and drops
 // that on the way out. So what is done to each road, station or segment is a function of its own.
 
-import { PARAPET_WIDTH } from './parapets.ts';
+import { ONE_SURFACE, PARAPET_WIDTH } from './bridgeDimensions.ts';
+export { ONE_SURFACE } from './bridgeDimensions.ts';
 import { hypot } from './hypot.ts';
 import { PointIndex } from './plane.ts';
 
@@ -122,8 +123,6 @@ const APPROACH_LIFT = 0.03;
 const SHOULDER = 1.5;
 /** left between two squeezed decks (m) */
 const SQUEEZE_GAP = 0.3;
-/** decks within this of each other in height are one surface; from STOREY up, one clears the other */
-export const ONE_SURFACE = 0.45;
 const STOREY = 4.5;
 /** an axis this close to another road's (a share of the narrower half width) runs along over it, not beside it */
 const STACKED = 0.75;

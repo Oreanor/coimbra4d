@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { mapBytes } from './maps/stream.ts';
-import { FAR_PLANES, FAR_STEP, HOME, NEAR_ZOOM, RINGS, nearTiles, ringSide } from './coimbra.ts';
+import { NEAR_ZOOM, RINGS } from '../cities/active.ts';
+import { FAR_PLANES, FAR_STEP, HOME, nearTiles, ringSide } from './cityGrid.ts';
 import type { BaseUniforms } from '../src/world3d/map/materials.ts';
 import { COMMON } from '../src/world3d/map/shaders/common.ts';
 import { atEase, atOnce } from './breath.ts';
 import { dried, plainUniform } from './dryGrass.ts';
 
-// The land beyond the near tiles of a place that is looked at from anywhere (coimbra.ts): rings of a
+// The land beyond the near tiles of a place that is looked at from anywhere: rings of a
 // coarser and coarser grid out to the horizon, each with a hole where the finer one lies. All of it is
 // one file of heights and of what covers them (scripts/land.mjs), and it never changes.
 

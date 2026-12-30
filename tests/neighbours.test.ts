@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { beforeShadows } from './roofStages.ts';
+import { beforeShadows, replaced } from './roofStages.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -19,17 +19,25 @@ const nearby:Survey=json(new URL('../data/roof-neighbours.json.gz',import.meta.u
 const library:Survey=json(new URL('../data/roof-library-fits.json.gz',import.meta.url));
 const roofs=[...nearby.roofs,...library.roofs],donors=[...nearby.donors,...library.donors];
 const houses=new Map(town.houses.map(h=>[h.seed,beforeShadows(h)]));
-const original=donors.map(([seed,outline,lidar])=>({...houses.get(seed)!,outline,lidar}));
+// Reconstruct each survey as it was recorded. A new front can retire a
+// donor as well as a target, without invalidating the archived observation.
+const original=donors.map(([seed,outline,lidar])=>({...houses.get(seed)!,front:undefined,outline,lidar}));
+// Only a later survey of the target itself replaces what it received.
+const superseded = ([id]:Entry) => replaced(houses.get(id)!);
 
 test('only independent measured examples can supply a neighbour',()=>{
   let sparse=0,empty=0;
   assert.ok(roofs.length>0);
   // A dated facade can supersede an earlier survey between city builds.
-  const active=roofs.filter(([id])=>!houses.get(id)?.front).map(([id])=>id);
+  const active=roofs.filter(row=>!superseded(row)).map(([id])=>id);
   assert.deepEqual(new Set(town.houses.filter(h=>h.lidar?.neighbour).map(h=>h.seed)),new Set(active));
-  for(const [id,,prior,model,,items] of roofs){
+  for(const row of roofs){
+    const [id,,prior,model,,items]=row;
     const live=houses.get(id)!;
-    if(live.front)assert.ok(!live.lidar?.neighbour);
+    if(superseded(row)) {
+      assert.ok(!live.lidar?.neighbour);
+      assert.equal(neighbourSurvey([...houses.values()])(live),undefined);
+    }
     else assert.deepEqual(live.lidar?.compound,model);
     const old=prior.compound?.caps??[];
     assert.deepEqual(model.caps!.slice(0,old.length),old);
@@ -77,16 +85,14 @@ test('distant examples have a measured family and never replace a local match',(
 
 test('both ends of a match must still have their original outline and roof',()=>{
   for(const [id,ring,lidar,model,,items] of roofs){
-    const base={...houses.get(id)!,lidar};
+    const live=houses.get(id)!;
+    const base={...live,front:undefined,outline:ring,lidar};
     const fit=neighbourSurvey(original);
-    if(base.front){
-      assert.equal(fit(base),undefined);
-      continue;
-    }
+    assert.equal(fit({...base,front:{}}),undefined);
     assert.deepEqual(fit(base)?.compound,model);
     assert.equal(fit({...base,outline:ring.slice().reverse()}),undefined);
     assert.equal(fit({...base,lidar:{...lidar,eaves:lidar.eaves+.01}}),undefined);
-    assert.equal(fit(houses.get(id)),undefined);
+    assert.equal(neighbourSurvey([...houses.values()])(live),undefined);
     const source=items[0].source;
     const donor=original.find(h=>h.seed===source)!;
     const rest=original.filter(h=>h.seed!==source);

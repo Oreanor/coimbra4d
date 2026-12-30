@@ -1,8 +1,12 @@
+import { pressReturn } from './seUpper.ts';
+import { congressHall } from './congressHall.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { libraryRoof, physicsRoof } from './altaRoofs.ts';
 import { mathematics } from './mathematics.ts';
+import { letters } from './letters.ts';
+import { melos } from './melos.ts';
 import { boxFaces, facade, flatTop, footOf, front, ledge, rim, ring, steps, v3, window, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The university town of 1942-1975 and the blocks of our own day.
@@ -42,6 +46,7 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
  * air views of about 1957 and 1962. Physics and Mathematics have tiles too on the air view of 1974 (alta/1974-air-view-…), Physics all its ranges at one height: look.level.
  */
 export const faculty: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'letters' && year === 2026) return letters(kit, it, ground, detail, year);
   if (it.id === 'mathematics' || it.id === 'mathematics-low') return mathematics(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
   if (look.slab) {
@@ -125,7 +130,8 @@ const SHADES: readonly Skin[] = [
   { wall: 'ochre', trim: 'white', roof: 'gravel' }, { wall: 'brick', trim: 'concrete', roof: 'gravel' }, { wall: 'rose', trim: 'white', roof: 'gravel' },
 ];
 /** office: a block of our day of any size, flats or desks. look.floors; look.use: 'flats' | 'desks' | 'shops'; look.wall: a colour. */
-export const office: Builder = (kit, it, ground, detail) => {
+export const office: Builder = (kit, it, ground, detail, year) => {
+  if (it.id==='congress-hall' && year===2026) return congressHall(kit,it,ground,detail,year);
   const look = it.look ?? {}, [w, d, h] = it.size, seed = seedOf(it.id), skin: Skin = { ...SHADES[seed % SHADES.length], ...(look.wall ? { wall: String(look.wall) } : {}) }, use = String(look.use ?? (seed >> 4 & 3 ? 'flats' : 'desks'));
   const n = Number(look.floors ?? Math.max(1, Math.round(h / 3.1))), g = n > 1 ? Math.min(4.2, h / n * 1.25) : h, s = n > 1 ? (h - g) / (n - 1) : h, step = use === 'desks' ? 2.4 : 3.8, box: Box = [-w / 2, -d, w / 2, 0];
   const shop: Row = { y: 0.35, t: g - 0.9, w: step * 0.4, frame: 0, bars: [2, 1] }, rows: Row[] = [], side: Row[] = [];
@@ -153,12 +159,16 @@ export const office: Builder = (kit, it, ground, detail) => {
 };
 /** school. Before 1930 a plastered house with tiles and stone round its windows, after it a flat-roofed one with bands of glass; look.dress says otherwise. */
 export const school: Builder = (kit, it, ground, detail, year) => {
+  if(year===2026 && it.id==='casa-dos-melos-labs')return melos(kit,it,ground,detail,year);
   const look = it.look ?? {}, [w, d, h] = it.size, modern = look.dress ? look.dress === 'modern' : (it.from > 1000 ? it.from : year) >= 1930, skin: Skin = modern ? { wall: 'white', trim: 'stone', roof: 'gravel' } : { wall: 'plaster', trim: 'stone', roof: 'tile' };
   const deep = Math.min(d, Math.max(8, Math.min(12, d * 0.45))), rise = modern ? 0 : Math.min(4, deep * 0.36), eaves = h - rise, n = Number(look.floors ?? Math.max(1, Math.round(eaves / (modern ? 3.9 : 4.4)))), s = eaves / n, mid = Math.min(w * 0.3, 14);
   const rows = Array.from({ length: n }, (_, i): Row => modern ? { y: i * s + 1.1, t: i * s + s - 0.5, w: 1.35, frame: 0.1, bars: [3, 2] } : { y: i * s + 1.2, t: i * s + s - 1.1, w: 0.75, bars: [2, 4], head: i ? undefined : 'ledge' });
   const base = { skin, rows, step: modern ? 3.3 : 3.4, lite: modern, roof: modern ? 'flat' as const : 'hip' as const, bands: modern ? [] : [[s - 0.15, 0.3, 0.14] as const] };
   wing(kit, { ...base, box: [-w / 2, -deep, w / 2, 0], eaves, rise, leave: (face, u, y) => face === 'f' && Math.abs(u) < mid / 2 }, ground, detail);
-  if (d > deep + 6) for (const x of [-w / 2, w / 2 - deep]) wing(kit, { ...base, box: [x, -d, x + deep, -deep + 0.3], eaves: eaves - 0.3, rise, hide: 'f' }, ground, detail);
+  if (d > deep + 6) for (const x of [-w / 2, w / 2 - deep]) {
+    const back=it.id==='university-press' && x<0 ? pressReturn : d;
+    wing(kit, { ...base, box: [x, -back, x + deep, -deep + 0.3], eaves: eaves - 0.3, rise, hide: 'f' }, ground, detail);
+  }
   // the middle comes forward with the door
   const f = facade(kit, 0, 1.4, 0, 1), top = h + (modern ? 1.6 : 0.8);
   wing(kit, { box: [-mid / 2, -deep + 0.5, mid / 2, 1.4], eaves: modern ? top : eaves + 0.9, rise: modern ? 0 : Math.min(rise + 0.6, mid * 0.32), roof: modern ? 'flat' : 'gable', along: 'z', skin, step: mid / 3, rows: modern ? [{ y: 4.4, t: h - 1, w: mid / 9, frame: 0, bars: [2, n * 2] }] : rows.slice(1).map((r) => ({ ...r, w: 0.85, head: 'gable' })), quoins: modern ? 0 : 0.6, hide: 'b' }, ground, detail);

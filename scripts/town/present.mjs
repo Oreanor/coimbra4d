@@ -1,3 +1,8 @@
+import { caisSurvey } from '../../lib/town/cais.ts';
+import { adroJoins } from './adroSaragoca.mjs';
+import { pintoAbreuPodium } from './pintoAbreu.mjs';
+import { applyReviewedFacades } from './reviewedFacades.mjs';
+import { ownSurvey } from './volumes.mjs';
 import { readFileSync } from 'node:fs';
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
@@ -55,22 +60,10 @@ export function present(town) {
     if (kind) h.kind = kind;
     if (floors) h.floors = floors;
   }
-  // Street survey follows the roof pass. Edge indices are only meaningful for
-  // the exact footprint and upper volumes that were inspected.
-  for (const {seed, outline, rings, floors, volumes, cleared} of read('../../data/reviewed-facades.json')) {
-    const h = lots.get(seed);
-    if (!h?.outline || h.front || h.courts || JSON.stringify(h.outline)!==JSON.stringify(outline) ||
-        JSON.stringify(h.towers?.map(t=>t.ring) ?? [])!==JSON.stringify(rings)) continue;
-    if (cleared) {
-      town.houses = town.houses.filter(lot=>lot!==h);
-      continue;
-    }
-    if (floors) h.floors = floors;
-    h.streetWalls = volumes;
-  }
+  applyReviewedFacades(town, read('../../data/reviewed-facades.json'), lots);
   // See dossiers/today/republica. The view and any local roof coordinates
   // are tied to the exact first edge, including its direction and datum.
-  for (const {seed, outline, floor, floors, podium, streetWalls, lidar, front, open} of read('../../data/republica-2026.json')) {
+  for (const {seed, outline, floor, floors, podium, streetWalls, lidar, front, open, roofFit} of read('../../data/republica-2026.json')) {
     const h = lots.get(seed);
     if (!h || h.floor !== floor || h.front || h.streetWalls || h.courts || h.podium != null ||
         JSON.stringify(h.outline) !== JSON.stringify(outline)) continue;
@@ -85,6 +78,14 @@ export function present(town) {
         front.profile = {eaves, ridge};
         if (old.parts) front.profile.parts = old.parts;
         if (roof) front.profile.measured = {outline, roof};
+        // Keep surveyed planes, caps and panels. A local fit is tied to both
+        // original heights and the exact footprint checked above.
+        if (roofFit && !old.parts && roofFit.eaves === eaves && roofFit.ridge === ridge && ridge > eaves) {
+          if (!roof && roofFit.roof) front.profile.measured = {outline, roof: roofFit.roof};
+          if (roof && !roof.panels && roofFit.panels) {
+            front.profile.measured = {outline, roof: {...roof, panels: roofFit.panels}};
+          }
+        }
         if (ridge === eaves) front.roof = 'flat';
         delete h.lidar;
       }
@@ -99,5 +100,60 @@ export function present(town) {
     else continue;
     if (floors) h.floors = floors;
   }
+  // A new date of a house can move its floor by a centimetre. Its survey
+  // gives absolute heights and stays valid; a real change of ground does not.
+  const sameFloor = (h,floor) => Math.abs(h.floor-floor) <= .05;
+  // Only supersede the exact coarse fit used for the courtyard and uphill surveys.
+  const surveys = [
+    ...read('../../sites/coimbra-timeline/data-in/luz-court-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/couraca-da-estrela-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/corpo-rise-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/olimpio-matematica-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/matematica-apostolos-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/sota-esteireiros-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/azeiteiras-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/sargento-romal-poco-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/becos-2026.json'),
+  ];
+  for (const {seed,outline,floor,profile,baseline,sourceFloors,floors,facade} of surveys) {
+    const h=lots.get(seed);
+    // A roof detail taken from a similar house gives way to a survey of
+    // this one, whether or not it had arrived when the survey was made.
+    const roofs=h ? [h.lidar,...(ownSurvey.has(h) ? [ownSurvey.get(h)] : [])] : [];
+    if (!h || !sameFloor(h,floor) || h.front || h.courts || h.streetWalls || h.towers ||
+        (sourceFloors!=null && h.floors!==sourceFloors) ||
+        !roofs.some(roof=>JSON.stringify(roof)===JSON.stringify(baseline)) ||
+        JSON.stringify(h.outline)!==JSON.stringify(outline)) continue;
+    if (baseline) delete h.lidar;
+    if (floors) h.floors=floors;
+    h.front={...facade,profile};
+  }
+  // Keep the existing elevations and roof data on the other side of a shared wall.
+  const joins = [
+    ...read('../../sites/coimbra-timeline/data-in/sota-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/azeiteiras-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/romal-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/becos-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/padeiras-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/sobre-ribas-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/almoxarife-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/velha-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/adelino-veiga-joins-2026.json'),
+    ...read('../../sites/coimbra-timeline/data-in/direita-joins-2026.json'),
+  ];
+  for (const {seed, floor, outline, neighbors, adjoining} of joins) {
+    const h = lots.get(seed);
+    if (!h || !sameFloor(h,floor) || h.adjoining || JSON.stringify(h.outline)!==JSON.stringify(outline)) continue;
+    if (neighbors.every(n=>JSON.stringify(lots.get(n.seed)?.outline)===JSON.stringify(n.outline))) h.adjoining=adjoining;
+  }
+  // A re-surveyed gallery must have the same edges in the stored plan,
+  // collision volumes, and the final drawing. Simple roofs stay procedural.
+  for (const house of town.houses) {
+    if (!house.lidar?.parts) continue;
+    const updated = caisSurvey(house);
+    if (updated !== house) house.lidar = updated.lidar;
+  }
+  adroJoins(lots);
+  pintoAbreuPodium(lots);
   return town;
 }

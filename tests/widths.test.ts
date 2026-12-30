@@ -43,6 +43,18 @@ test('ends a step short or a step too long are set right, and a house past the e
   assert.deepEqual([left.gaps.length, left.stubs.length], [0, 0]); assert.equal(all[0], main);
   assert.equal(onRoads([box(-6, -14, 6, -2.2)], waysOf([way('dead', 'lane', 6, [[0, 40], [0, 0]])], 1777)).length, 0);
 });
+test('the present bend of Rua de Montarroio leaves plot 7530 outside the roadway', () => {
+  const roads = [
+    way('rua-de-montarroio','lane',7.5,[[-154.4,-304],[-168.8,-300.4],[-178,-302.3]]),
+    way('rua-de-montarroio-low-1935','lane',5.5,[[-178,-302.3],[-197.8,-303.5],[-262.5,-305.3]]),
+  ];
+  const house = box(-185.9,-309,-178.6,-302.1);
+  house.outline = [[-185.9,-304.4],[-178.6,-302.1],[-178.6,-305.3],[-184.1,-309]];
+  const today = joined(roads,2026) as Street[];
+  assert.deepEqual(today[0].line.at(-1),today[1].line[0]);
+  assert.deepEqual(onRoads([house],waysOf(fitted(today,[house],2026),2026),.1),[]);
+  assert.deepEqual(joined(roads,1950)[0].line.at(-1),[-178,-302.3]);
+});
 test('a broad street goes round a house in its way, and its ends stay', () => {
   const street = way('street', 'street', 12, [[0, 0], [200, 0]]), house = box(90, 1.6, 110, 14), [led] = fitted([street], [house], 2026) as Street[];
   assert.equal(onRoads([house], waysOf([led], 2026)).length, 0); assert.deepEqual([led.line[0], led.line.at(-1)], [[0, 0], [200, 0]]);

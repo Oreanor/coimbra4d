@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коимбра · Типовые дома</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:36px 4vw 56px;max-width:1450px;background:#faf9f5;color:#223a34;font:16px/1.5 system-ui,sans-serif}
+header{border-top:3px solid;padding-top:18px}small,.key{font:600 12px/1.6 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#975135}
+h1,h2{font:normal clamp(38px,5.5vw,76px)/1.07 Georgia,serif;margin:12px 0}h2{font-size:clamp(23px,2.4vw,32px);line-height:1.15}
+p{margin:8px 0;color:#52625b}header p{max-width:820px}nav,section,.bar,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;padding:18px 0;border-top:1px solid #d5dad3;border-bottom:1px solid #d5dad3;margin:24px 0 12px}
+button,select{background:transparent;color:inherit;font:inherit;border:1px solid #b1bdb5;padding:7px 12px;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#223a34}button[aria-pressed=true]{background:#223a34;color:#fff;border-color:#223a34}
+select{margin-left:8px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:36px 24px;margin-top:24px}
+article{min-width:0;border-bottom:1px solid #c8d1c9;padding-bottom:18px}img{width:100%;display:block;aspect-ratio:5/4;object-fit:cover}figure{position:relative;margin:0 0 14px}
+figure small{position:absolute;top:12px;left:16px;background:#faf9f5df;padding:2px 6px}
+.bar{justify-content:space-between;font-size:14px}code{color:#77533c;font-size:14px}article p{font-size:15px}footer{margin-top:32px;max-width:920px;font-size:14px}
+@media(max-width:620px){body{padding:18px}button{font-size:14px;padding:6px 9px}nav{gap:14px}}
+</style>
+<header><small>Коимбра &nbsp; / &nbsp; Библиотека архитектуры</small><h1>Типовые дома</h1>
+<p>Примеры восьми профилей из генератора. Переключайте ракурс для всех домов сразу. Выбор года показывает, сколько раз каждый профиль применён в этом срезе Коимбры.</p></header>
+<nav><section class="options" aria-label="Ракурс"></section><label>Срез <select id="year"><option value="">Все эпохи</option></select></label></nav>
+<div id="summary" aria-live="polite"></div><main></main>
+<footer><p>На иллюстрациях показаны условные дома с заданными размерами. Год меняет статистику применения и состав подборки. Размеры на рисунках приведены к рамке. Шаг осей указан в метрах до округления числа проёмов.</p>
+<p>Один дом в разных эпохах учитывается несколько раз. Слева в каждой паре кодов указан местный вариант, справа — общий профиль. Индивидуальные детали и фактические обмеры конкретного дома могут изменить фасад. Памятники в подсчёт не включены.</p></footer>
+<script>
+const {data,years,views,totals}=/*DATA*/;
+const select=document.querySelector('select'), group=document.querySelector('.options'), main=document.querySelector('main');
+const fmt=n=>n.toLocaleString('ru-RU');
+let view=0;
+for(const year of years)select.add(new Option(year,year));
+views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{view=i;show()};group.append(b)});
+function show(){
+  [...group.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
+  const year=select.value, count=uses=>year?uses[year]:Object.values(uses).reduce((a,b)=>a+b,0);
+  const total=count(totals), chosen=data.filter(d=>count(d.uses)>0), standard=chosen.reduce((n,d)=>n+count(d.uses),0);
+  document.querySelector('#summary').textContent='Профилей в выборке — '+chosen.length+'  ·  Типовых записей — '+fmt(standard)+'  ·  Отдельные построители — '+fmt(total-standard);
+  main.innerHTML=chosen.map(d=>'<article><figure><img alt="'+d.name+', '+views[view].toLowerCase()+'" src="'+d.images[view]+'"><small>'+d.w.toLocaleString('ru')+' × '+d.d+' м &nbsp; · &nbsp; эт. '+d.floors+'</small></figure><div class="bar"><span class="key">Применений &nbsp; '+fmt(count(d.uses))+'</span><span>Шаг '+d.pitch.map(v=>v.toLocaleString('ru')).join('–')+' м</span></div><h2>'+d.name+'</h2><code>'+d.styles.join(', ')+' → '+d.id+'</code><p>'+d.description+'</p></article>').join('');
+}
+select.onchange=show;show();
+</script></html>

@@ -11,14 +11,21 @@ const UP = v3(0, 1, 0);
 /** The inner walls have the same storeys as the street. The openings and
  * overall heights can be measured. Windows and slopes are estimates. */
 export function coverCourts(kit: MeshKit, ring: P[], courts: Courts, look: Look, foot: number, levels: number[], top: number, detail: Detail) {
+  courtLining(kit,courts,look,foot,levels,top,detail);
+  coverSurface(kit, ring, courts.rings, top, courts.roof === 'tile', look.roof.rise);
+}
+
+export function courtLining(kit: MeshKit, courts: Courts, look: Look, foot: number, levels: number[], top: number | number[], detail: Detail) {
   for (const hole of courts.rings) hole.forEach(([x, z], i) => {
+    const height=typeof top==='number' ? top : top[i];
     const [u, v] = hole[(i + 1) % hole.length], l = Math.hypot(u - x, v - z);
     const f = facade(kit, (u + x) / 2, (v + z) / 2, (z - v) / l, (u - x) / l);
     kit.material = look.wall;
-    f.panel(-l / 2, l / 2, foot - 1, top, 0);
+    f.panel(-l / 2, l / 2, foot - 1, height, 0);
     if (detail === 2 || l < 2.8) return;
     const n = Math.max(1, Math.round(l / 3.6));
     for (const y of levels) for (let k = 0; k < n; k++) {
+      if (Array.isArray(top) && y+2.24>height) continue;
       const a = l * ((k + 0.5) / n - 0.5);
       kit.material = look.band;
       f.panel(a - 0.58, a + 0.58, y + 0.87, y + 2.24, 0.03);
@@ -35,7 +42,6 @@ export function coverCourts(kit: MeshKit, ring: P[], courts: Courts, look: Look,
       for (const [a, b, c] of ShapeUtils.triangulateShape(flat(hole), [])) kit.tri(vertices[a], vertices[b], vertices[c], UP);
     }
   }
-  coverSurface(kit, ring, courts.rings, top, courts.roof === 'tile', look.roof.rise);
 }
 
 const flat = (r: P[]) => r.map(p => new Vector2(...p));

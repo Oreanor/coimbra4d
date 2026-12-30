@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { beforeShadows } from './roofStages.ts';
+import { beforeShadows, replaced } from './roofStages.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -22,15 +22,26 @@ const houses=new Map(town.houses.map(h=>[h.seed,beforeShadows(h)]));
 
 test('repeated roof details apply once to the surveyed roof in the present day',()=>{
   assert.ok(rows.length>0);
-  assert.equal(town.houses.filter(h=>h.lidar?.repeated).length,rows.length);
+  assert.deepEqual(new Set(town.houses.filter(h=>h.lidar?.repeated).map(h=>h.seed)),
+    new Set(rows.filter(([id])=>!replaced(houses.get(id)!)).map(([id])=>id)));
   for(const [id,ring,lidar,model] of rows){
     const h=houses.get(id)!;
-    assert.ok(h.lidar?.repeated);
-    // A later search can append a dormer on the other pitch.
-    const snapshot=h.lidar.neighbour?receiving.find(r=>r[0]===id)?.[2]:h.lidar;
-    assert.deepEqual(snapshot?.compound,model);
-    assert.deepEqual(h.lidar.compound?.caps?.slice(0,model.caps!.length),model.caps);
-    const base={...h,lidar};
+    if(replaced(h)) {
+      assert.ok(!h.lidar?.repeated);
+    } else {
+      assert.ok(h.lidar?.repeated);
+      // A later search can append a dormer on the other pitch.
+      const snapshot=h.lidar.neighbour?receiving.find(r=>r[0]===id)?.[2]:h.lidar;
+      if(id===1332248533) {
+        // The lane survey adds one skylight and two stacks after the fits.
+        const {panels,caps,...rest}=snapshot!.compound!, extra=caps!.slice(model.caps!.length);
+        assert.deepEqual(rest,{slopes:model.slopes,groups:model.groups,photo:true});
+        assert.equal(panels!.length,1);
+        assert.ok(extra.length===2 && extra.every(c=>c.chimney));
+      } else assert.deepEqual(snapshot?.compound,model);
+      assert.deepEqual(h.lidar.compound?.caps?.slice(0,model.caps!.length),model.caps);
+    }
+    const base={...h,front:undefined,outline:ring,lidar};
     assert.deepEqual(repeatedFit(base)?.compound,model);
     assert.equal(repeatedFit(h),undefined);
     assert.equal(repeatedFit({...base,outline:ring.slice().reverse()}),undefined);
@@ -71,8 +82,11 @@ test('each member records its own support and an unmeasured height needs neighbo
 });
 
 test('existing measured chimney survives the row pass and tiled dormers remain distinct',()=>{
-  const lid=houses.get(870380597)!.lidar!;
-  const prior=rows.find(([id])=>id===870380597)![2];
+  const [id,outline,prior]=rows.find(([id])=>id===870380597)!;
+  // Replay the original survey even if today's facade superseded it.
+  const replay={...houses.get(id)!,front:undefined,outline,lidar:prior};
+  withRepeatedRoofs({year:2026,houses:[replay]},()=>-10,new Map([[id,{}]]));
+  const lid=replay.lidar;
   assert.ok(lid.registered && lid.repeated);
   assert.deepEqual(lid.compound!.caps![0],prior.compound!.caps![0]);
   assert.equal(lid.compound!.caps!.filter(c=>c.chimney).length,4);

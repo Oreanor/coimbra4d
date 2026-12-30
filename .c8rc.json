@@ -1,0 +1,9 @@
+{
+  "all": true,
+  "check-coverage": true,
+  "lines": 85,
+  "src": ["app", "cities", "lib", "src"],
+  "include": ["{app,cities,lib,src}/**/*.{ts,tsx,js,mjs}"],
+  "reports-dir": "tmp/coverage",
+  "reporter": ["text-summary", "json-summary", "html"]
+}

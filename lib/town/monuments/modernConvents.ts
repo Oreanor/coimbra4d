@@ -1,10 +1,58 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import { belfry, crossOn, facade, finial, paved, pilaster, portal, ring, shaped, steps, v3, walling, window, wing, within, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { belfry, crossOn, facade, finial, footOf, front, ledge, paved, pilaster, portal, ring, shaped, steps, v3, walling, window, wing, within, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // Convents and barracks that no general kind would do for.
 
 const WHITE: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
+
+// DGEMN / MMC, Freitas II fig. 150 and SIPA 5683. Dimensions relative
+// to the 3.9 m church door. Reserve the niche and relief beds for sculpture.
+// SIPA gives the same scale and three registers for both portals.
+// The proportions of the courtyard niche (Castro 1867, n.190) are estimated.
+function santaAnaPortalCrown(face: ReturnType<typeof facade>, u: number, detail: Detail) {
+  const { kit, block, at } = face;
+  kit.material = 'stone';
+  block(u-1.85,u+1.85,4.27,4.68,0,0.22);
+  block(u-2.02,u+2.02,4.9,5.01,0,0.58);
+  block(u-1.85,u+1.85,5.2,6.35,0,0.29);
+  block(u-1.94,u+1.94,6.35,6.47,0,0.42);
+  const centre = at(u,0,0.43);
+  const inset = facade(kit, centre.x, centre.z, 0, 1);
+  inset.wall(-0.88,0.88,6.47,8.35,
+    [{ u: 0, half: 0.58, y0: 6.51, spring: 7.72, rise: 0.54 }],
+    detail ? 6 : 14, { depth: 0.39, reveal: 'stone', back: 'stoneDark' });
+  kit.material = 'stone';
+  block(u-0.65,u+0.65,6.42,6.53,0,0.55);
+  for (const sign of [-1,1]) {
+    const pier = u+sign*1.72, col = u+sign*0.72;
+    // Close the sides of the raised arched panel against the nave.
+    const edge = at(u+sign*0.88,0,0.215);
+    facade(kit,edge.x,edge.z,sign,0).panel(-0.215,0.215,6.47,8.35,0);
+    block(pier-0.31,pier+0.31,0.05,0.77,0,0.5);
+    block(pier-0.34,pier+0.34,0.77,0.89,0,0.57);
+    block(pier-0.26,pier+0.26,0.89,1.02,0,0.5);
+    block(pier-0.31,pier+0.31,4.56,4.7,0,0.59);
+    block(pier-0.245,pier+0.245,5.2,5.61,0,0.53);
+    block(pier-0.19,pier+0.19,5.61,6.35,0,0.45);
+    block(pier-0.23,pier+0.23,6.35,6.49,0,0.56);
+    const tip = at(pier,0,0.34);
+    finial(kit,tip.x,tip.z,6.49,1.04,detail);
+    block(col-0.18,col+0.18,5.62,6.43,0,0.49);
+    block(col-0.22,col+0.22,6.31,6.48,0,0.62);
+    const p = at(col,0,0.45);
+    turned(kit,p.x,p.z,[[0.18,6.48],[0.18,6.6],[0.132,6.65],
+      [0.12,8.08],[0.18,8.2],[0.18,8.35]],detail ? 6 : 12);
+    block(col-0.2,col+0.2,8.28,8.39,0,0.65);
+    const top = at(col,0,0.32);
+    finial(kit,top.x,top.z,8.78,0.66,detail);
+  }
+  block(u-0.92,u+0.92,8.35,8.66,0,0.52);
+  block(u-1.03,u+1.03,8.66,8.78,0,0.64);
+  shaped(face,u,[[1.04,8.78],[0,9.34]],0,0.46);
+  if (detail === 0) for (const sign of [-1,1])
+    kit.beam(at(u,9.34,0.49),at(u+sign*1.06,8.77,0.49),0.09,0.13,v3(0,0,1));
+}
 
 /**
  * santaAna: the nuns' house above the Botanic Garden, 1600-10. Its plan off the survey of 1874, laid on today's western front (which kept the place of the
@@ -14,15 +62,119 @@ const WHITE: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
  * look.state 'barracks': as the army made it over from about 1906: one yard for the two cloisters, a new front to the west with a gable (project
  * of 1909, photograph of 1978); its own front is then that western one.
  */
-export const santaAna: Builder = (kit, it, ground, detail) => {
+export const santaAna: Builder = (kit, it, ground, detail, year) => {
   if (it.look?.state === 'barracks') { barracks(kit, it.size[0], it.size[1], ground, detail); return; }
   const T = detail === 2, X = (u: number) => 47.75 - u, box = (u0: number, v0: number, u1: number, v1: number): Box => [X(u1), -v1, X(u0), -v0], blind = T ? { faces: { l: [], r: [], b: [] } } : {};
   const cells: Row[] = [window(1.3, 1.1, 0.42, { bars: [2, 2], minor: true }), window(6.3, 1.4, 0.5, { bars: [2, 2] })], walk = (n: number) => T ? [] : Array.from({ length: n }, () => ({ step: 4, w: 1.35, spring: 2.8, rise: 1.35, top: 5, deep: 3.4 }));
   // the two cloisters in one block, the choir's block at its corner; the two yards beside them
   ring(kit, { box: box(0, 14, 62, 53.5), court: box(18, 16.5, 47.3, 44), eaves: 9.6, rise: 3.4, skin: WHITE, step: 4.8, rows: cells, hide: 'fb', arcades: walk(1), inner: T ? [] : cells, far: 3, well: true }, ground, detail);
-  ring(kit, { box: box(0, 53.5, 62, 103), court: box(18.7, 63, 46.3, 91), eaves: 9.6, rise: 3.8, skin: WHITE, step: 4.8, rows: cells, hide: 'f', arcades: walk(1), inner: T ? [] : cells, far: 3 }, ground, detail);
+  const southRange = box(0, 53.5, 62, 103);
+  ring(kit, { box: southRange, court: box(18.7, 63, 46.3, 91), eaves: 9.6, rise: 3.8, skin: WHITE, step: 4.8, rows: cells, hide: year === 1873 ? 'fl' : 'f', arcades: walk(1), inner: T ? [] : cells, far: 3 }, ground, detail);
   const low = [window(1.4, 1.4, 0.5, { bars: [2, 2] }), window(4.6, 1.4, 0.5, { bars: [2, 2] })];
-  if (!T) for (const [b, d] of [[box(61.7, 31, 94, 43.5), 'x'], [box(87.5, 5, 95.5, 100), 'z'], [box(61.7, 78, 88, 88), 'x']] as const) wing(kit, { box: b, eaves: 6.8, rise: 2.6, along: d, skin: WHITE, step: 4.6, rows: low }, ground, detail);
+  if (year === 1873) {
+    // West side of the second guest court. DSE 6844, fig. 70 (960 px):
+    // x=182..552 runs from the south range to the dividing wing.
+    // The survey locates the ground openings only. Keep the upper bays.
+    const side = facade(kit, X(62), -78.25, -1, 0), foot = footOf(ground, southRange);
+    const pitch = (103 - 53.5) / 10;
+    // The transverse range meets both floors: its hip crosses the
+    // upper windows at 7.16 m (sills 6.3, heads 7.7).
+    const abuts = (u: number) => 78.25-u >= 78 && 78.25-u <= 88;
+    front(side, -5*pitch, 5*pitch, 3.5, 9.6, [cells[1]], WHITE, detail,
+      { n: 10, land: ground, far: 3, hide: abuts });
+    front(side, -5*pitch, 0, foot, 3.5, [cells[0]], WHITE, detail,
+      { n: 5, land: ground, hide: abuts });
+    let start = 0;
+    for (const pixel of [245, 290, 339, 370, 408]) {
+      const axis = 0.25 + (pixel - 182) * 34.5 / 370;
+      const row = pixel === 370 ? window(0.08, 2.2, 0.56, { back: 'door', frame: 0.15 }) : cells[0];
+      kit.material = 'white';
+      side.panel(start, axis-1.25, foot, 3.5, 0);
+      front(side, axis-1.25, axis+1.25, foot, 3.5, [row], WHITE, detail, { n: 1, land: ground });
+      start = axis+1.25;
+    }
+    kit.material = 'white';
+    side.panel(start, 5*pitch, foot, 3.5, 0);
+    if (!T) {
+      kit.material = 'stone';
+      ledge(side, -5*pitch, 5*pitch, 9.18, 9.6, 0.2475, detail);
+    }
+    // Goullart (coimbra-304) and the existing yard in Aguiar's 1892
+    // proposal, DSE 6844. No continuous dormitory along the east wall.
+    // The single through passage on pp. 63 and 96 (same plan). The
+    // two jambs lie about 42% and 50% across the court from the west.
+    // Keep the existing upper storey. The flat soffit is conjectural.
+    const sill = 3.25, west = 76, east = 78.6;
+    const door = window(0.08, 2.2, 0.56, { back: 'door', frame: 0.15 });
+    wing(kit, { box: box(61.7, 31, 88, 43.5), foot: sill, eaves: 6.8, rise: 2.6,
+      along: 'x', skin: WHITE, step: 4.6, rows: [low[1]], hide: 'rl' }, ground, detail);
+    for (const [a,b] of [[61.7,west],[east,88]]) {
+      for (const [v,n] of [[31,1],[43.5,-1]]) {
+        if (v === 43.5 && b === west) {
+          // DSE 6844, fig. 70: one window and two doorways facing the
+          // second court (image ordinates ~200, 255, 307). The closed
+          // leaves and their height are conjectural for the convent.
+          const face = facade(kit, X(62), -v, 0, -1);
+          front(face, -0.3, 4.5, -1, sill, [low[0]], WHITE, detail, { n: 1 });
+          front(face, 4.5, 13, -1, sill, [door], WHITE, detail, { n: 2, far: 2 });
+          kit.material = 'white';
+          face.panel(13, west-62, -1, sill, 0);
+          continue;
+        }
+        if (v === 43.5) continue; // One continuous face across the eastern junction below.
+        const face = facade(kit, X((a+b)/2), -v, 0, n);
+        front(face, -(b-a)/2, (b-a)/2, -1, sill, [low[0]], WHITE, detail, { step: 4.6 });
+      }
+    }
+    kit.material = 'white';
+    for (const [u,n] of [[west,-1],[east,1]])
+      facade(kit, X(u), -37.25, n, 0).panel(-6.25, 6.25, -1, sill, 0);
+    kit.quad(v3(X(west),sill,-31), v3(X(east),sill,-31), v3(X(east),sill,-43.5), v3(X(west),sill,-43.5), v3(0,-1,0));
+    paved(kit, box(west,31,east,43.5), ground, 'paving', detail, { level: true, over: 0.06 });
+    // Fig. 70, image ordinates 432, 473, 506 between jamb 369 and
+    // corner 565. The doorway straddles the former split at u=87.5.
+    // Project the 1892 rhythm back provisionally, without the military fit-out.
+    const end = facade(kit, X(0), -43.5, 0, -1);
+    kit.material = 'white';
+    end.panel(east, 80, -1, sill, 0);
+    front(end, 80, 86.2, -1, sill, [low[0]], WHITE, detail, { n: 1 });
+    front(end, 86.2, 88.8, -1, sill, [door], WHITE, detail, { n: 1 });
+    front(end, 88.8, 91.8, -1, sill, [low[0]], WHITE, detail, { n: 1 });
+    kit.material = 'white';
+    end.panel(91.8, 95.5, -1, sill, 0);
+    front(end, 88, 95.5, sill, 6.8, [low[1]], WHITE, detail, { n: 2 });
+    const northEast = box(87.5, 5, 95.5, 43.5);
+    wing(kit, { box: northEast, eaves: 6.8, rise: 2.6, along: 'z', skin: WHITE,
+      step: 4.6, rows: low, hide: 'rb' }, ground, detail);
+    const inner = facade(kit, X(87.5), 0, 1, 0);
+    front(inner, 5, 31, footOf(ground, northEast), 6.8, low, WHITE, detail, { step: 4.6, land: ground });
+    if (!T) {
+      kit.material = WHITE.trim;
+      ledge(inner, 5, 31, 6.38, 6.8, 0.2475, detail);
+      ledge(end, 88, 95.5, 6.38, 6.8, 0.2475, detail);
+    }
+    for (const [b, d] of [[box(61.7, 78, 88, 88), 'x'], [box(87.5, 78, 95.5, 100), 'z']] as const)
+      wing(kit, { box: b, eaves: 6.8, rise: 2.6, along: d, skin: WHITE, step: 4.6, rows: low,
+        // Both ends of the southern cross range are inside adjoining wings.
+        hide: d === 'x' ? 'rl' : undefined }, ground, detail);
+    walling(kit, [X(95), -43.4], [X(95), -78.1], 0.8, ground, 'white', detail, { top: 3.2, cope: 'stone' });
+    if (!T) {
+      paved(kit, box(87.5, 43.5, 94.6, 78), ground, 'earth', detail, { level: true, over: 0.06 });
+      // DSE 6844 fig. 70: (557 - 407)/(557 - 180) from the north.
+      // Goullart 1873–74 also puts the projection north of mid-court.
+      const x = X(93.2), z = -57.5;
+      kit.material = 'stoneOld';
+      kit.box(x, z, -0.5, 0.65, 1.4, 1.7);
+      kit.material = 'stone';
+      for (const sign of [-1, 1]) {
+        kit.box(x, z + sign * 1.55, 0.65, 0.91, 1.4, 0.15);
+        kit.box(x + sign * 1.25, z, 0.65, 0.91, 0.15, 1.4);
+      }
+      kit.material = 'water';
+      kit.quad(v3(x-1.1, 0.77, z-1.4), v3(x+1.1, 0.77, z-1.4), v3(x+1.1, 0.77, z+1.4), v3(x-1.1, 0.77, z+1.4), v3(0, 1, 0));
+    }
+  }
+  else if (!T) for (const [b, d] of [[box(61.7, 31, 94, 43.5), 'x'], [box(87.5, 5, 95.5, 100), 'z'], [box(61.7, 78, 88, 88), 'x']] as const) wing(kit, { box: b, eaves: 6.8, rise: 2.6, along: d, skin: WHITE, step: 4.6, rows: low }, ground, detail);
   else wing(kit, { box: box(61.7, 6, 95.5, 100), eaves: 6.8, rise: 5, skin: WHITE, rows: low, far: 3 }, ground, detail);
   if (!T) for (const b of [box(62, 6, 87.5, 31), box(62, 43.5, 87.5, 78)]) paved(kit, b, ground, 'earth', detail, { level: true, over: 0.06 });
   // the church with its row of windows, high over the falling street
@@ -32,12 +184,90 @@ export const santaAna: Builder = (kit, it, ground, detail) => {
   crossOn(f, at(17.6), 15.6, 1.6, -6.3, detail);
   // the low wing with the outer gate
   const gate = box(63.4, 0, 95.5, 6.4), g = facade(kit, (gate[0] + gate[2]) / 2, 0, 0, 1);
-  wing(kit, { box: gate, eaves: 11, rise: 2.2, skin: WHITE, step: 5.3, rows: [window(6.9, 1.7, 0.6, { bars: [2, 2] })], leave: (face, u, y) => face === 'f' && u > 4 && y < 5 }, ground, detail);
+  const gateAxis = X(75.7) - (gate[0] + gate[2]) / 2;
+  const gateRows = [window(6.9, 1.7, 0.6, { bars: [2, 2] })];
+  wing(kit, { box: gate, eaves: 11, rise: 2.2, skin: WHITE, step: 5.3, rows: gateRows,
+    hide: year === 1873 ? 'fb' : undefined,
+    leave: (face, u, y) => face === 'f' && u > 4 && y < 5 }, ground, detail);
+  if (year === 1873) {
+    // coimbra-285: four windows, about 63 and 26 px either side of the gate.
+    const base = footOf(ground, gate), half = (gate[2]-gate[0])/2;
+    let start = -half;
+    for (const offset of [-8.2, -3.4, 3.4, 8.2]) {
+      const axis = gateAxis + offset;
+      kit.material = 'white';
+      g.panel(start, axis-1.5, base, 11, 0);
+      front(g, axis-1.5, axis+1.5, base, 11, gateRows, WHITE, detail, { n: 1, land: ground });
+      start = axis+1.5;
+    }
+    kit.material = 'white';
+    g.panel(start, half, base, 11, 0);
+    // Castro (1867), p.144 n.190 and DSE 6844 fig.70: the 2.4 m
+    // gate opens into a wider covered entry, open on the courtyard side.
+    // Keep the street leaves closed. The soffit height is conjectural.
+    const rear = facade(kit, X(75.7), -6.4, 0, -1);
+    const left = 63.4-75.7, right = 95.5-75.7, head = 4.25;
+    // Fig.70: breaks in the courtyard walls of both flanking rooms.
+    // Approximate offsets, with conjectural closed leaves for 1873.
+    const roomDoor = window(0.08, 2.2, 0.5, { back: 'door', frame: 0.15 });
+    for (const [a, axis, b] of [[left,-7.5,-3],[3,8.5,right]]) {
+      kit.material = 'white';
+      rear.panel(a,axis-1.3,base,head,0);
+      rear.panel(axis+1.3,b,base,head,0);
+      front(rear,axis-1.3,axis+1.3,base,head,[roomDoor],WHITE,detail,{ n:1 });
+    }
+    front(rear, left, right, head, 11, gateRows, WHITE, detail, { step: 5.3 });
+    kit.material = 'white';
+    for (const sign of [-1,1]) {
+      facade(kit, X(75.7+3*sign), -3.2, sign, 0).panel(-3.2, 3.2, base, head, 0);
+    }
+    // Keep the interior finish clear of the backs of the street plinths.
+    const inside = facade(kit, X(75.7), -0.08, 0, -1);
+    inside.panel(-3,-1.2,base,head,0);
+    inside.panel(1.2,3,base,head,0);
+    inside.panel(-1.2,1.2,3.9,head,0);
+    kit.quad(v3(X(72.7),head,0),v3(X(78.7),head,0),
+      v3(X(78.7),head,-6.4),v3(X(72.7),head,-6.4),v3(0,-1,0));
+    kit.material = 'door';
+    inside.panel(-1.2,1.2,base,3.9,0.04);
+    paved(kit,box(72.7,0,78.7,6),ground,'paving',detail,{ level:true, over:0.06 });
+    if (!T) {
+      kit.material = 'stone';
+      ledge(g, -half, half, 10.58, 11, 0.2475, detail);
+      ledge(rear, left, right, 10.58, 11, 0.2475, detail);
+    }
+  }
   // both gates: a door between piers, a saint's niche under a peak over it
-  for (const [face, u, foot] of [[f, at(46.5), 0], [g, X(75.7) - (gate[0] + gate[2]) / 2, 0]] as const) {
+  for (const [face, u, foot] of [[f, at(46.5), 0], [g, gateAxis, 0]] as const) {
     if (T) { kit.material = 'door'; face.panel(u - 1.2, u + 1.2, foot, 3.8, 0.1); continue; }
     portal(face, { u, half: 1.2, top: 3.9, beam: 5.2, y0: foot, gable: 'none' }, 'stone', detail);
-    kit.material = 'stone'; shaped(face, u, [[1.5, 5.2], [1.3, 7.6], [1.7, 7.7], [1.7, 7.95], [0, 9.2]], 0, 0.35); kit.material = 'dark'; face.fill({ u, half: 0.55, y0: 5.7, spring: 6.8, rise: 0.55 }, 0.4, 4);
+    if (year === 1873 && face === f) {
+      // Freitas II, image 150, before removal. Seven alternating panels
+      // per leaf. The photograph does not establish the finish in 1873.
+      kit.material = 'dark';
+      face.panel(u-0.017, u+0.017, 0.02, 3.89, 0.07);
+      if (detail === 0) {
+        for (const sign of [-1, 1]) {
+          const x = u + sign * 0.6;
+          for (const [y,h] of [[0.24,0.28],[0.68,0.55],[1.23,0.28],[1.76,0.55],
+            [2.48,0.28],[3,0.56],[3.57,0.28]]) {
+            kit.material = 'timber';
+            face.block(x-0.39, x+0.39, y-h/2, y+h/2, 0.061, 0.095);
+            kit.material = 'door';
+            face.block(x-0.32, x+0.32, y-h/2+0.055, y+h/2-0.055, 0.095, 0.115);
+          }
+        }
+        kit.material = 'iron';
+        face.block(u-0.37, u+0.37, 1.39, 1.46, 0.07, 0.16);
+      }
+    }
+    if (year === 1873) santaAnaPortalCrown(face, u, detail);
+    else {
+      kit.material = 'stone';
+      shaped(face, u, [[1.5, 5.2], [1.3, 7.6], [1.7, 7.7], [1.7, 7.95], [0, 9.2]], 0, 0.35);
+      kit.material = 'dark';
+      face.fill({ u, half: 0.55, y0: 5.7, spring: 6.8, rise: 0.55 }, 0.4, 4);
+    }
     kit.material = 'paving'; steps(face, u, 1.7, 0.05, ground, detail, { spread: false });
   }
   // the block of the choirs and of the abbess, its lantern

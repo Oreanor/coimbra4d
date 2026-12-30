@@ -6,6 +6,7 @@ import type { Ground, House, P, RoofPlane } from './city.ts';
 import { elevation, roofFaces, wallProfile } from './roofPlanes.ts';
 import { candleShare } from './palette.ts';
 import { missionChapel } from './missionChapel.ts';
+import { abreuBlocks } from './abreuBlocks.ts';
 import { streetWall } from './streetWalls.ts';
 
 const dice = (seed: number, n: number) => { let h = Math.imul(seed ^ Math.imul(n + 1, 0x9e3779b1), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -29,6 +30,8 @@ function hips(ring: P[], eaves: number, ridge: number) {
 // their parent. A single pitched roof on the parent loses the entire tower.
 export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Ground) {
   const podium = h.podium!, towers = h.towers ?? [], first = towers[0]?.way;
+  if (h.seed===1417134467 && podium===49.7 && towers.length===4 && towers[2].eaves===69.14)
+    return abreuBlocks(kit,h,detail);
   if (first === 224022534) return missionChapel(kit,detail);
   const hotel = first === 58361075, plaza = first === 778190285;
   const studios = first === 778190293, arnado = first === 248170626;

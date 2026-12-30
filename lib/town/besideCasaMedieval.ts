@@ -32,7 +32,16 @@ export function besideCasaMedieval(look: Look, h: House, year: number): Look {
   };
   if (isAdro14(h, year)) return {
     ...look, ...BARE, wall: now ? 'white' : look.wall, deep: DEEP, floors: [3.4, 2.45, 2.4, 2.7], roof: { ...look.roof, form: 'eaves', over: 0.42 }, dormer: false, chimneys: year >= ATTIC ? 0 : look.chimneys,
-    holes: (s, i, l) => !s.first ? look.holes(s, i, l) : !i ? [own({ u: AXES[0], half: W_DOOR.half, y0: W_DOOR.y0, y1: W_DOOR.spring + W_DOOR.rise, pane: 'door', colour: 'doorRed' }), ...AXES.slice(1).map((u) => own({ u, half: W_SHOP.half, y0: now ? W_SHOP.sill : W_DOOR.y0 - 0.34, y1: W_SHOP.spring + W_SHOP.rise, pane: 'bare' }))] : AXES.map((u) => own({ u, half: W_LIGHT.half, ...W_LIGHT.at[i], pane: 'bare' })),
+    holes: (s, i, l) => {
+      if (!s.first) {
+        const row = look.holes(s, i, l);
+        // The generated door and three windows face 6054 across 0.18–0.24 m (upper7197.mjs).
+        if (year === 2026 && h.seed === 998603892 && s.edge === 2)
+          return row.filter(o => o.own || o.u >= 0);
+        return row;
+      }
+      return !i ? [own({ u: AXES[0], half: W_DOOR.half, y0: W_DOOR.y0, y1: W_DOOR.spring + W_DOOR.rise, pane: 'door', colour: 'doorRed' }), ...AXES.slice(1).map((u) => own({ u, half: W_SHOP.half, y0: now ? W_SHOP.sill : W_DOOR.y0 - 0.34, y1: W_SHOP.spring + W_SHOP.rise, pane: 'bare' }))] : AXES.map((u) => own({ u, half: W_LIGHT.half, ...W_LIGHT.at[i], pane: 'bare' }));
+    },
     front: (f, levels, top, detail) => white(f, levels, top, detail, year, h),
   };
   return look;
@@ -143,7 +152,7 @@ const W_LIGHT = { half: 0.37, at: { 1: { y0: 0.9, y1: 1.92 }, 2: { y0: 0.87, y1:
 
 function white(f: Facade, levels: readonly number[], top: number, detail: Detail, year: number, h: House) {
   const { kit, at, out, panel, block } = f, p = pen(f), now = year >= PAINTED, half = Math.min(2.84, h.w / 2 - 0.02), stone = 'limeSand', band = now ? 'limeOld' : 'limeSand';
-  if (year >= ATTIC) attic(f, h, top);
+  if (year >= ATTIC) attic(f, h, top, year);
   for (const [a, b, d] of [[0.52, 0.42, 0.05], [0.42, 0.27, 0.13], [0.27, 0.14, 0.24], [0.14, 0.01, 0.35]]) p.box(now ? 'limeAsh' : 'limeTan', -half, half, top - a, top - b, 0, d);
   if (detail > 0) return;
   if (year > 1880) p.box('limeGrey', -half, half, top - 0.15, top - 0.04, 0.44, 0.55); // the gutter
@@ -181,12 +190,37 @@ function white(f: Facade, levels: readonly number[], top: number, detail: Detail
   p.box('stoneOld', AXES[0] - 0.6, AXES[0] + 0.72, y - 0.6, y + 0.18, 0, 0.62); p.box('stoneOld', AXES[0] - 0.52, AXES[0] + 0.56, y - 0.6, y + W_DOOR.y0 - 0.02, 0, 0.32);
 }
 /** The storey behind the eaves: walls of boards, a row of windows, its own low roof. */
-function attic({ kit, at }: Facade, h: House, top: number) {
+function attic({ kit, at }: Facade, h: House, top: number, year: number) {
   const o = h.outline; if (!o || o.length !== 4) return;
   const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], where = (s: number, t: number, y: number, over = 0) => { const q = mix(mix(o[0] as P, o[1] as P, s), mix(o[3] as P, o[2] as P, s), t), c = at(0, 0, over).sub(at(0, 0, 0)); return v3(q[0] + c.x, y, q[1] + c.z); };
-  const [t0, t1, s0, s1] = [0.2, 0.94, 0.01, 0.99], foot = top + 0.1, head = top + 2.55, ridge = head + 0.5, front = at(0, 0, 1).sub(at(0, 0, 0)), right = at(1, 0, 0).sub(at(0, 0, 0)), mid = (t0 + t1) / 2;
+  // LO-174360, July 2024: one continuous pitch up to the party wall.
+  const measured = year === 2026 && h.seed === 998603892 && h.floor === 19.49 &&
+    o.every(([x,z],i) => x === [-333.2,-336,-341.4,-337.8][i] && z === [123.8,118.8,122,126.6][i]);
+  const [t0, t1, s0, s1] = [measured ? 0.3 : 0.2, measured ? 1 : 0.94, 0.01, 0.99], foot = top + 0.1, head = measured ? 33.65 : top + 2.55, ridge = head + 0.5, front = at(0, 0, 1).sub(at(0, 0, 0)), right = at(1, 0, 0).sub(at(0, 0, 0)), mid = (t0 + t1) / 2;
   const face = (a: number, b: number, y0: number, y1: number, d: number, m: string) => { kit.material = m; kit.quad(where(a, t0, y0, d), where(b, t0, y0, d), where(b, t0, y1, d), where(a, t0, y1, d), front); };
   face(s0, s1, foot, head, 0, 'plaster'); for (let k = 0; k < 4; k++) { const c = 0.14 + k * 0.24; face(c - 0.075, c + 0.075, head - 1.35, head - 0.25, 0.02, 'glass'); for (const [a, b] of [[c - 0.075, c - 0.066], [c - 0.005, c + 0.005], [c + 0.066, c + 0.075]]) face(a, b, head - 1.35, head - 0.25, 0.035, 'white'); for (const v of [head - 1.35, head - 0.31]) face(c - 0.075, c + 0.075, v, v + 0.06, 0.035, 'white'); }
+  if (measured) {
+    // The projected depth of the rear edge differs by 0.89 m between ends.
+    const surface = (s:number, t:number, over=0, drop=0) => {
+      const p=where(s,t,0,over), x=p.x+333.2, z=p.z-123.8;
+      const along=(-2.8*x-5*z)/h.w, depth=(-5*x+2.8*z)/h.w;
+      return p.setY(33.185-.011*along+.36845*depth-drop);
+    };
+    kit.material='white';
+    for (const [s, n] of [[s0,right.clone().negate()],[s1,right]] as const) {
+      kit.quad(where(s,t0,foot),where(s,t1,foot),surface(s,t1),surface(s,t0),n);
+    }
+    kit.quad(where(s0,t1,foot),where(s1,t1,foot),surface(s1,t1),surface(s0,t1),front.clone().negate());
+    kit.material='plaster';
+    kit.quad(where(s0,t0,head),where(s1,t0,head),surface(s1,t0),surface(s0,t0),front);
+    kit.material='tile';
+    kit.quad(surface(s0,t0,.38),surface(s1,t0,.38),surface(s1,t1),surface(s0,t1),UP);
+    kit.material='limeGrey';
+    kit.quad(surface(s0,t0,.38,.1),surface(s1,t0,.38,.1),surface(s1,t0,.38),surface(s0,t0,.38),front);
+    kit.material='plaster';
+    kit.quad(surface(s0,t0,.38,.1),surface(s1,t0,.38,.1),surface(s1,t0,0,.1),surface(s0,t0,0,.1),DOWN);
+    return;
+  }
   kit.material = 'white'; for (const [s, n] of [[s0, right.clone().negate()], [s1, right]] as const) { kit.quad(where(s, t0, foot), where(s, t1, foot), where(s, t1, head), where(s, t0, head), n); kit.tri(where(s, t0, head), where(s, t1, head), where(s, mid, ridge), n); }
   kit.quad(where(s0, t1, foot), where(s1, t1, foot), where(s1, t1, head), where(s0, t1, head), front.clone().negate());
   const drop = 0.07; kit.material = 'tile'; kit.quad(where(s0, t0, head - drop + 0.06, 0.38), where(s1, t0, head - drop + 0.06, 0.38), where(s1, mid, ridge + 0.06), where(s0, mid, ridge + 0.06), UP); kit.quad(where(s0, t1, head + 0.06), where(s1, t1, head + 0.06), where(s1, mid, ridge + 0.06), where(s0, mid, ridge + 0.06), UP);

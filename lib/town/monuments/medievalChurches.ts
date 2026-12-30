@@ -2,6 +2,9 @@ import { UP, boxFaces, domeProfile, facade, latin, rect, swept, turned, v3, type
 import { apse, belfry, bellGable, cloister, corbels, flat, flight, hole, hood, leanTo, orders, pierced, props, pyramid, rose, string, tiled, towerBox, twin, under, wing, type Box, type Hole, type P2 } from './medievalParts.ts';
 import type { Ground } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
+import { santaJusta } from './santaJusta.ts';
+import { saoJoaoAlmedina } from './saoJoaoAlmedina.ts';
+import { saoSalvadorChurch } from './saoSalvadorChurch.ts';
 
 // The parish churches and small monasteries of the Middle Ages, by one rule from their size and dress.
 // After what is known of those of Coimbra: S. Cristóvão (pulled down about 1860; plan and front in an old lithograph, MNMC inv. AG97:
@@ -143,7 +146,10 @@ const dressOf = (v: unknown): Dress => v === 'gothic' || v === 'baroque' ? v : '
 const towerOf = (v: unknown, or: string) => v === true ? 'left' : v === false ? 'none' : typeof v === 'string' ? v : or;
 
 /** look: dress, tower ('left' | 'right' | 'twin' | 'gable' | 'none'), apses (1 | 3), aisles, nave (half its middle aisle, m), wall and, of a baroque one, face (names of the palette: of the walls, of the front with its bell towers). */
-export const parishChurch: Builder = (kit, it, ground, detail) => {
+export const parishChurch: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'sao-salvador' && year === 2026) return saoSalvadorChurch(kit, it, ground, detail, year);
+  if (it.id === 'santa-justa') return santaJusta(kit, it, ground, detail, year);
+  if (it.id === 'sao-joao' && year === 2026) return saoJoaoAlmedina(kit, it, ground, detail, year);
   const [w, d, h] = it.size, l = it.look ?? {}, dress = dressOf(l.dress), apses = Number(l.apses ?? (w > 11 ? 3 : 1));
   drawChurch(kit, { x: 0, z: 0, w, d, h, dress, apses, aisles: Boolean(l.aisles ?? (apses >= 3 || w > 11)), tower: towerOf(l.tower, 'gable'), wall: String(l.wall ?? (dress === 'baroque' ? 'white' : 'stoneOld')), nave: l.nave === undefined ? undefined : Number(l.nave), face: l.face === undefined ? undefined : String(l.face) }, l.level ? (px, pz) => (pz > -0.5 ? Math.max(0, ground(px, pz)) : ground(px, pz)) : ground, detail);
 };

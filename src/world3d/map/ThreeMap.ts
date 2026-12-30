@@ -1,3 +1,4 @@
+import { WebGLUnavailableError } from './WebGLUnavailableError.ts';
 import { PostFx, type Grade } from './postFx.ts';
 import { FacadeTrim } from './facadeTrim.ts';
 import { GroundCover } from './groundCover.ts';
@@ -149,6 +150,8 @@ type CustomLayer = {
 };
 
 export type ThreeMapOptions = {
+  /** Draw successive maps on a single surface. The last map owns its disposal. */
+  sharedRenderer?: THREE.WebGLRenderer;
   container: HTMLElement;
   center: [number, number];
   /** Stable anchor of the selected city, even on a saved drive. */
@@ -265,7 +268,7 @@ export type FocusLamps = {
   narrow?: number;
 };
 
-export class WebGLUnavailableError extends Error {}
+export { WebGLUnavailableError };
 
 export class ThreeMap {
   perfMonitor: PerfMonitor | null = null;
@@ -434,26 +437,32 @@ export class ThreeMap {
     this.starting = options.starting ?? false;
     this.container = options.container;
     this.maxPitch = options.maxPitch ?? 85;
-    this.canvas = document.createElement('canvas');
-    this.canvas.className = 'maplibregl-canvas three-map-canvas';
-    this.canvas.style.position = 'absolute';
-    this.canvas.style.inset = '0';
-    this.canvas.style.width = '100%';
-    this.canvas.style.height = '100%';
-    this.canvas.style.display = 'block';
-    this.canvas.style.touchAction = 'none';
-    // A browser can refuse WebGL after a GPU reset. Don't mount anything or
-    // subscribe to texture completion until we have a working renderer.
-    // PostFx owns the depth and multisample buffers.
-    const context = this.canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'high-performance' });
-    if (!context || context.isContextLost()) throw new WebGLUnavailableError('WebGL 2 unavailable');
-    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, context, depth: false });
-    this.renderer.setOpaqueSort(opaqueOrder(this.renderer));
-    flatFromFirstVertex(context);
-    // a light grade over the whole picture (world, sky, cars): richer colour, a touch more
-    // contrast. In the post pass; a CSS filter only while that is off (see applyGrade)
+    if (options.sharedRenderer) {
+      this.renderer = options.sharedRenderer;
+      this.canvas = this.renderer.domElement;
+      this.pixelRatio = this.renderer.getPixelRatio();
+    } else {
+      this.canvas = document.createElement('canvas');
+      this.canvas.className = 'maplibregl-canvas three-map-canvas';
+      this.canvas.style.position = 'absolute';
+      this.canvas.style.inset = '0';
+      this.canvas.style.width = '100%';
+      this.canvas.style.height = '100%';
+      this.canvas.style.display = 'block';
+      this.canvas.style.touchAction = 'none';
+      // A browser can refuse WebGL after a GPU reset. Don't mount anything or
+      // subscribe to texture completion until we have a working renderer.
+      // PostFx owns the depth and multisample buffers.
+      const context = this.canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'high-performance' });
+      if (!context || context.isContextLost()) throw new WebGLUnavailableError('WebGL 2 unavailable');
+      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, context, depth: false });
+      this.renderer.setOpaqueSort(opaqueOrder(this.renderer));
+      flatFromFirstVertex(context);
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+      this.renderer.setPixelRatio(this.pixelRatio);
+      this.container.appendChild(this.canvas);
+    }
     this.applyGrade();
-    this.container.appendChild(this.canvas);
     this.markerLayer = document.createElement('div');
     this.markerLayer.className = 'map-marker-layer';
     this.markerLayer.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2';
@@ -468,8 +477,6 @@ export class ThreeMap {
     this.renderer.debug.checkShaderErrors = process.env.NODE_ENV !== 'production';
     // a dragon coming out of its portal is cut off at it (materials without planes are unaffected)
     this.renderer.localClippingEnabled = true;
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
-    this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.setClearColor(new THREE.Color(SKY));
     this.scene.matrixAutoUpdate = false;
     // The scene root is identity. Update its children explicitly once before
@@ -2457,19 +2464,19 @@ export class ThreeMap {
     const warmTarget = this.compileTarget();
     // driving: several small uploads a frame (one a frame left a 10 000 mesh backlog)
     // (the open map stands still: twice the uploads a frame there, as for the tile installs)
-    const deadline = performance.now() + (covered ? 5 : this.streamBurst ? 4 : mapOrder ? 3 : this.fastTurn ? 0.5 : 1.25);
+    const deadline = performance.now() + (covered ? 9 : this.streamBurst ? 4 : mapOrder ? 3 : this.fastTurn ? 0.5 : 1.25);
     // slots: a big upload takes one, a small batch of plants or props a quarter (most of the
     // queue is those, and the draw call round them cost more than their bytes); the deadline
     // is what bounds the frame
     const limited = this.busyFrame || this.fastTurn;
-    let remaining = covered ? 12 : this.streamBurst ? 6 : mapOrder ? 10 : limited ? 1 : 6;
+    let remaining = covered ? 24 : this.streamBurst ? 6 : mapOrder ? 10 : limited ? 1 : 6;
     // The driver can defer the cost of buffer uploads until the scene draw.
     // During travel, don't submit several multi-MiB chunks together.
     // A visible frame must not hand the driver several multi-MiB uploads: it pays
     // them on the scene draw, which was the hitch at the end of the fly-in.
     // The loader is covered, so it may move more per frame; the map, standing
     // still, a little more than a drive.
-    const byteBudget = covered ? 6 * 1048576 : mapOrder ? 4 * 1048576 : limited ? 524288 : 2 * 1048576;
+    const byteBudget = covered ? 12 * 1048576 : mapOrder ? 4 * 1048576 : limited ? 524288 : 2 * 1048576;
     let uploaded = 0;
     let consumed = 0;
     const deferred: THREE.Mesh[] = [];
@@ -3310,7 +3317,8 @@ export class ThreeMap {
     listen(window, 'blur', () => { if (this.timeHold?.last) this.timeKeyUp(); else this.timeHold = null; });
   }
 
-  remove() {
+  remove(keepRenderer = false) {
+    if (this.removed) return;
     const debug = globalThis as typeof globalThis & { __threeMap?: ThreeMap };
     if (debug.__threeMap === this) delete debug.__threeMap;
     if (this.bootFence) (this.renderer.getContext() as WebGL2RenderingContext).deleteSync(this.bootFence);
@@ -3336,8 +3344,10 @@ export class ThreeMap {
     for (const marker of [...this.markers]) marker.remove();
     this.world.dispose();
     this.sky.dispose();
-    this.renderer.dispose();
-    this.canvas.remove();
+    if (!keepRenderer) {
+      this.renderer.dispose();
+      this.canvas.remove();
+    }
     this.markerLayer.remove();
     this.spawnMarkerLayer.remove();
   }

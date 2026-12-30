@@ -1,3 +1,4 @@
+import { boxOf, inRing, scanRing } from '../../src/geometry/planar.ts';
 import { stands, type Known, type P, type Street, type Years } from './city.ts';
 import type { SpeciesId } from '../species.ts';
 
@@ -32,20 +33,25 @@ export type Green = Years & Known & {
 
 export type Sown = { id: SpeciesId; x: number; y: number; size: number; /** 0..1 of a whole turn, for what has a long side */ turn?: number; /** it may stand on a pavement, or in a court */ row: boolean; green: Green };
 
-const inRing = (x: number, y: number, r: readonly P[]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 const lot = (a: number, b: number, k: number) => { let n = Math.imul(Math.round(a * 10), 0x85ebca6b) ^ Math.imul(Math.round(b * 10), 0xc2b2ae35) ^ Math.imul(k, 0x27d4eb2f); n = Math.imul(n ^ (n >>> 15), 0x27d4eb2d); n = Math.imul(n ^ (n >>> 13), 0x165667b1); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 const pick = (r: number, of: Green['species']) => { let sum = 0; for (const [, n] of of) sum += n; r *= sum; for (const [id, n] of of) if ((r -= n) < 0) return id; return of[0][0]; };
 
 /** Whose ground a place is, `CELL` m fine: the areas of a year, a later one in the list lying over an earlier; undefined where nobody's is. */
 export function groundsOf(greens: readonly Green[], year: number, reach: number) {
   const CELL = 3, wide = Math.ceil(2 * reach / CELL), map = new Uint16Array(wide * wide), areas = greens.filter((g) => g.ring && stands(g, year));
+  const hits: number[] = [];
   areas.forEach(({ ring }, k) => {
-    const r = ring!, ys = r.map((p) => p[1]);
-    for (let j = Math.max(0, Math.floor((Math.min(...ys) + reach) / CELL)); j <= Math.min(wide - 1, (Math.max(...ys) + reach) / CELL); j++) {
-      const y = (j + 0.5) * CELL - reach, hits: number[] = [];
-      for (let i = 0, l = r.length - 1; i < r.length; l = i++) if ((r[i][1] > y) !== (r[l][1] > y)) hits.push((r[l][0] - r[i][0]) * (y - r[i][1]) / (r[l][1] - r[i][1]) + r[i][0]);
-      hits.sort((a, b) => a - b);
-      for (let h = 0; h + 1 < hits.length; h += 2) for (let i = Math.max(0, Math.ceil((hits[h] + reach) / CELL - 0.5)); i <= Math.min(wide - 1, Math.floor((hits[h + 1] + reach) / CELL - 0.5)); i++) map[j * wide + i] = k + 1;
+    const [, minY, , maxY] = boxOf(ring!);
+    const first = Math.max(0, Math.floor((minY + reach) / CELL));
+    const last = Math.min(wide - 1, (maxY + reach) / CELL);
+    for (let j = first; j <= last; j++) {
+      scanRing(ring!, (j + 0.5) * CELL - reach, hits);
+      for (let h = 0; h + 1 < hits.length; h += 2) {
+        // Both endpoints count when a cell centre falls exactly on the boundary.
+        const from = Math.max(0, Math.ceil((hits[h] + reach) / CELL - 0.5));
+        const to = Math.min(wide - 1, Math.floor((hits[h + 1] + reach) / CELL - 0.5));
+        if (from <= to) map.fill(k + 1, j * wide + from, j * wide + to + 1);
+      }
     }
   });
   return (x: number, y: number): Green | undefined => { const i = Math.floor((x + reach) / CELL), j = Math.floor((y + reach) / CELL); return i >= 0 && j >= 0 && i < wide && j < wide ? areas[map[j * wide + i] - 1] : undefined; };
@@ -69,15 +75,21 @@ export const roadway = (width: number) => { const side = Math.min(3.4, Math.max(
 /** Everything planted that stands in a year. Whether there is room for it (houses, streets, the river) is for the caller to say. */
 export function sown(greens: readonly Green[], streets: readonly Street[], year: number, reach: number): Sown[] {
   const out: Sown[] = [], whose = groundsOf(greens, year, reach);
+  const streetsById = new Map<string, Street[]>();
+  for (const street of streets) {
+    if (!stands(street, year)) continue;
+    const group = streetsById.get(street.id);
+    if (group) group.push(street); else streetsById.set(street.id, [street]);
+  }
   greens.forEach((g, nth) => {
     if (!stands(g, year) || !g.species.length) return;
     const { ring, species, spacing = 8, size = 1, share = 0.92 } = g, salt = nth * 16, put = (x: number, y: number, row = false, turn?: number) => out.push({ id: pick(lot(x, y, 91), species), x, y, size, turn, row, green: g });
     for (const [x, y] of g.at ?? []) put(x, y, g.onSquare);
     const lines: { line: readonly P[]; off: number }[] = g.line ? [{ line: g.line, off: 0 }] : [];
-    for (const id of g.streets ?? []) for (const s of streets) if (s.id === id && stands(s, year)) for (const side of g.sides ?? [1, -1]) lines.push({ line: s.line, off: side * (roadway(s.width).half + 0.75) });
+    for (const id of g.streets ?? []) for (const s of streetsById.get(id) ?? []) for (const side of g.sides ?? [1, -1]) lines.push({ line: s.line, off: side * (roadway(s.width).half + 0.75) });
     for (const { line, off } of lines) for (const p of along(line, spacing)) if (lot(p.x, p.y, salt + 5) < share) put(p.x - p.uy * off, p.y + p.ux * off, true, g.kind === 'hedge' ? (Math.atan2(p.uy, p.ux) / (2 * Math.PI) + 1) % 1 : undefined);
     if (!ring || g.kind === 'open' || g.kind === 'row' || g.kind === 'hedge') return;
-    const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const [x0, y0, x1, y1] = boxOf(ring);
     const place = (x: number, y: number, r: number) => { if (r < share && inRing(x, y, ring) && whose(x, y) === g) put(x, y); };
     if (g.kind === 'orchard') {
       const a = (g.turn ?? 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2 / spacing);

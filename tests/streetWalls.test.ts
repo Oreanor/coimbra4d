@@ -8,6 +8,7 @@ import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
 import type { House, Town } from '../lib/town/city.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { present } from '../scripts/town/present.mjs';
+import { applyReviewedFacades } from '../scripts/town/reviewedFacades.mjs';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 
 const read = (file:string) => readFileSync(new URL('../'+file,import.meta.url));
@@ -29,7 +30,26 @@ test('street visits cover the original 76 once, without certifying a blocked vie
     if (['blocked','todo','match'].includes(v.status)) assert.ok(!v.change);
     assert.equal(lots.has(v.seed),v.status!=='cleared');
   }
-  assert.equal(changes.length,visits.filter(v=>v.change).length);
+  // Later reviews continue the numbering beyond this original survey.
+  const original = new Set(visits.map(v=>v.n));
+  assert.equal(new Set(changes.map(c=>c.n)).size,changes.length);
+  assert.equal(changes.filter(c=>original.has(c.n)).length,visits.filter(v=>v.change).length);
+});
+
+test('a confirmed demolition removes only the matching present plot and its evidence',()=>{
+  const outline = [[0,0],[0,2],[2,2],[2,0]];
+  const removed = {seed:2,outline,rings:[],cleared:true};
+  const snapshot = (year:number) => ({year, houses:[1,2,3].map(seed=>({seed,outline})), houseEvidence:['plan','map','block']});
+  const earlier = snapshot(1934);
+  applyReviewedFacades(earlier,[removed]);
+  assert.deepEqual(earlier,snapshot(1934));
+  const now = snapshot(2026);
+  applyReviewedFacades(now,[{...removed,outline:[...outline].reverse()}]);
+  assert.deepEqual(now,snapshot(2026));
+  applyReviewedFacades(now,[removed]);
+  applyReviewedFacades(now,[removed]);
+  assert.deepEqual(now.houses.map(h=>h.seed),[1,3]);
+  assert.deepEqual(now.houseEvidence,['plan','block']);
 });
 
 test('street wall observations are guarded by exact rings and generate finite geometry',()=>{

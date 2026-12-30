@@ -5,8 +5,10 @@ import { Vector3 } from 'three';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { frameOf } from '../lib/town/build.ts';
 import { stands, type Monument } from '../lib/town/city.ts';
+import { gateBox, gateTreads } from '../lib/town/monuments/alcacovaWalk.ts';
+import { greatFoot, RETURN_LIMIT, RETURN_RUN } from '../lib/town/monuments/seVelhaWalk.ts';
 import { MEDIEVAL } from '../lib/town/monuments/medieval.ts';
-import { VOLUMES, placed, type VolumeName } from '../lib/town/monuments/medievalVolumes.ts';
+import { VOLUMES, placed, complexPoint, type VolumeName } from '../lib/town/monuments/medievalVolumes.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { readCity } from '../scripts/town/bake.mjs';
 import { groundOf, drawnGround } from '../scripts/town/ground.mjs';
@@ -63,7 +65,7 @@ function drawn(it: Monument, detail: 0 | 1 | 2, year: number, land: (x: number, 
   const kit = new MeshKit(); MEDIEVAL[it.kind](kit, it, land, detail, year);
   const parts = kit.finish(), all: number[] = [];
   for (const geometry of parts.values()) { const p = geometry.getAttribute('position'); for (let i = 0; i < p.count; i++) all.push(p.getX(i), p.getY(i), p.getZ(i)); }
-  return { all, names: [...parts.keys()] };
+  return { all, parts, names: [...parts.keys()] };
 }
 const named = ([volume, kind, look, year]: (typeof STATES)[number], detail: number) => `${typeof volume === 'string' ? volume : kind} ${JSON.stringify(look)} ${year}, detail ${detail}`;
 /** Runs a check over every state at every detail and names all that fail at once. */
@@ -88,13 +90,47 @@ test('whole numbers, known materials, feet in the ground, no more triangles than
   });
 });
 
+// The palace gate and the cathedral terrace bring their own approach
+// outside the walls. Verify those points against the walking surfaces.
+function onApproach(it: Monument, year: number, material: string, x: number, y: number, z: number) {
+  const { kind } = it;
+  if (kind === 'alcacova' && year === 1000 && material === 'stoneOld') {
+    const point = complexPoint(kind, it, x, y, z);
+    return gateTreads.some(
+      (step) =>
+        (Math.abs(point.y - step.y) < 0.001 || Math.abs(point.y + 3.6) < 0.001) &&
+        gateBox(-step.w, step.w, 0, step.d).some(([a, b]) => Math.hypot(point.x - a, point.z - b) < 0.001),
+    );
+  }
+  if (kind === 'seVelhaTerrace' && year >= 1600 && year < 1800 && material === 'paving') {
+    const { x: a, y: height, z: b } = complexPoint(kind, it, x, y, z);
+    return (
+      [0, 2, 7.5].some(
+        (d) =>
+          Math.min(Math.abs(a + 5.2 + d), Math.abs(a - 6.1 - d)) < 0.001 &&
+          Math.min(Math.abs(b - 9.8 + d), Math.abs(b - 13.43 - d)) < 0.001,
+      ) && Math.abs(height - greatFoot(a, b, -1.1)) < 0.001
+    );
+  }
+  return false;
+}
+
 test('a volume keeps to its outline and its height', () => {
   // what may stand out of it, metres: [left, right, back, front], where that is more than eaves, props and steps
   const more: Record<string, number[]> = { /* its steps in the street */ portaEspeciosa: [2.8, 2.8, 2.9, 3.4], seVelha: [2.8, 2.8, 2.9, 6], seVelhaCloister: [5, 1, 1, 5.5], seVelhaTerrace: [2.8, 2.8, 2.9, 3.8], /* the sacristy on the right, the chapter house behind until 1731, the first church's chapels */ santaCruz: [3.2, 11.2, 9, 1.5], windmill: [4, 4, 4, 4], watermill: [2, 2, 5.5, 1], towerHouse: [1, 1, 1, 8.5], /* the stair of the south range down to the valley floor */ santaCruzTower: [2.8, 2.8, 2.9, 3.5], /* the eight pools round it */ mangaGarden: [6.9, 6.9, 7.4, 7.4] };
   each(([volume, kind, look, year], detail, amiss) => {
-    const it = entry(volume, kind, look), { all } = drawn(it, detail, year, flat); if (!all.length) return;
+    const it = entry(volume, kind, look), { all, parts } = drawn(it, detail, year, flat); if (!all.length) return;
     const [w, d, h] = it.size, [l, r, b, f] = more[kind] ?? [2.8, 2.8, 2.9, 2.6], [x0, x1] = bounds(all, 0), [z0, z1] = bounds(all, 2), top = bounds(all, 1)[1];
-    if (!(x0 > -w / 2 - l && x1 < w / 2 + r && z0 > -d - b && z1 < f)) amiss(`x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`);
+    const inBounds = (x:number,z:number) => x > -w/2-l && x < w/2+r && z > -d-b && z < f;
+    const outside = !inBounds(x0,z0) || !inBounds(x1,z1);
+    if (outside && [...parts].some(([name,geometry])=>{
+      const p=geometry.getAttribute('position');
+      for(let i=0;i<p.count;i++) {
+        const x=p.getX(i),z=p.getZ(i);
+        if (!inBounds(x,z) && !onApproach(it,year,name,x,p.getY(i),z)) return true;
+      }
+      return false;
+    })) amiss(`x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`);
     // (the bells of the cloister's gable hang above it since 1900; earlier states of a volume may be lower than the last; the church had a needle for its dome, a volume of its own)
     if (typeof volume === 'string' && !(top < h + (volume === 'seVelhaCloister' ? 7.3 : 2.1) && (top > h - 5.5 || look?.state || volume === 'seVelhaTerrace' || (volume === 'seVelha' && year < 1711 && top > (year < 1230 ? 16 : 22))))) amiss(`${top.toFixed(1)} high of ${h}`);
   });
@@ -154,15 +190,67 @@ test('the entries of the town stand where the measured complexes have them', () 
 
 test("the steps of the old cathedral's west door run straight out from it, in every time", () => {
   const land = (x: number, z: number) => -2.2 + 0.12 * x - 0.13 * z;
-  const treads = (kind: string, year: number) => { // the tops of the steps out before the west wall: how wide and how far out
-    const kit = new MeshKit(), it = { id: kind, kind, at: [0, 0], turn: 0, size: placed(kind as VolumeName).size, from: 1000, trust: 'known', source: 'a test' } as unknown as Monument; MEDIEVAL[kind](kit, it, land, 0, year);
-    const list: { half: number; out: number; y: number }[] = [], all = kit.finish(), g = all.get(year >= 1933 ? 'stoneSeStep' : 'stoneOld'); if (!g) return list;
-    const p = g.getAttribute('position'); for (let i = 0; i + 2 < p.count; i += 3) { const ys = [0, 1, 2].map((k) => p.getY(i + k)), zs = [0, 1, 2].map((k) => p.getZ(i + k)), xs = [0, 1, 2].map((k) => p.getX(i + k)); if (Math.max(...ys) - Math.min(...ys) < 1e-6 && ys[0] < 0.01 && Math.min(...zs) > -0.1 && Math.max(...zs) > 0.1) list.push({ half: Math.max(...xs.map(Math.abs)), out: Math.max(...zs), y: ys[0] }); }
+  const treads = (kind: string, year: number) => {
+    // the tops of the steps out before the west wall: how wide and how far out
+    const kit = new MeshKit(),
+      it = {
+        id: kind,
+        kind,
+        at: [0, 0],
+        turn: 0,
+        size: placed(kind as VolumeName).size,
+        from: 1000,
+        trust: 'known',
+        source: 'a test',
+      } as unknown as Monument;
+    MEDIEVAL[kind](kit, it, land, 0, year);
+    const list: { half: number; out: number; y: number; central: boolean }[] = [],
+      all = kit.finish(),
+      g = all.get(year >= 1933 ? 'stoneSeStep' : 'stoneOld');
+    if (!g) return list;
+    const p = g.getAttribute('position');
+    for (let i = 0; i + 2 < p.count; i += 3) {
+      const ys = [0, 1, 2].map((k) => p.getY(i + k)),
+        zs = [0, 1, 2].map((k) => p.getZ(i + k)),
+        xs = [0, 1, 2].map((k) => p.getX(i + k));
+      if (
+        Math.max(...ys) - Math.min(...ys) < 1e-6 &&
+        ys[0] < 0.01 &&
+        Math.min(...zs) > -0.1 &&
+        Math.max(...zs) > 0.1
+      )
+        list.push({
+          half: Math.max(...xs.map(Math.abs)),
+          out: Math.max(...zs),
+          y: ys[0],
+          central: Math.min(...xs) < 0 && Math.max(...xs) > 0,
+        });
+    }
     return list;
   };
-  for (const [year, half, from, to] of [[1185, 3.4, 10, 25], [1660, 4.75, 7, 7], [1873, 4.75, 7, 7], [1934, 2.35, 14, 15], [2026, 2.35, 14, 15]] as const) {
-    const all = treads('seVelha', year), tops = new Set(all.map((s) => s.y.toFixed(2))); assert.ok(all.every((s) => s.half <= half + 0.01), `${year}: as wide as ${Math.max(...all.map((s) => s.half))}`); assert.ok(tops.size >= from && tops.size <= to, `${year}: ${tops.size} steps`);
-    const down = [...all].sort((a, b) => a.out - b.out); for (let i = 1; i < down.length; i++) assert.ok(down[i].y <= down[i - 1].y + 1e-6, `${year}: a step goes up again`);
+  for (const [year, half, from, to] of [
+    [1185, 3.4, 10, 25],
+    [1660, 4.75, 7, 7],
+    [1873, 4.75, 7, 7],
+    [1934, 2.35, 14, 15],
+    [2026, 2.35, 14, 15],
+  ] as const) {
+    const faces = treads('seVelha', year);
+    const all = faces.filter((s) => s.central),
+      tops = new Set(all.map((s) => s.y.toFixed(2)));
+    for (const s of faces)
+      if (!s.central) {
+        // The side returns wrap around the riser on the crossfall.
+        assert.ok(s.half <= half + (RETURN_LIMIT + 1) * RETURN_RUN + 0.01);
+      }
+    assert.ok(
+      all.every((s) => s.half <= half + 0.01),
+      `${year}: as wide as ${Math.max(...all.map((s) => s.half))}`,
+    );
+    assert.ok(tops.size >= from && tops.size <= to, `${year}: ${tops.size} steps`);
+    const down = [...all].sort((a, b) => a.out - b.out);
+    for (let i = 1; i < down.length; i++)
+      assert.ok(down[i].y <= down[i - 1].y + 1e-6, `${year}: a step goes up again`);
   }
 });
 

@@ -1,4 +1,5 @@
-import { polygonPenetrationDepth, type Polygon } from './BuildingCollisions.ts';
+import { inPolygon, inRing, polygonPenetrationDepth, segmentDistanceSquared } from '../geometry/planar.ts';
+import type { Polygon } from './BuildingCollisions.ts';
 import type { MapFeature } from './WaterCollisionController.ts';
 import { METERS_PER_DEGREE, type Position } from './VehicleController.ts';
 
@@ -45,19 +46,6 @@ export function limitVegetation(plants: Plant[], focusEast: number, focusNorth: 
   }
   return selected;
 }
-function inside(p: Position, ring: Position[]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
-}
-function segmentDistance(p: Position, a: Position, b: Position) {
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
-}
 /** A square cell as one number: a string for every place that is tried was much of the planting. */
 const cellKey = (x: number, y: number) => x * 65536 + y;
 /**
@@ -87,10 +75,16 @@ function near(area: Area, p: Position, margin: number) {
   const [a,b,c,d] = area.bounds;
   return p[0] >= a-margin && p[0] <= c+margin && p[1] >= b-margin && p[1] <= d+margin;
 }
-function containsRings(rings: Position[][], p: Position) { return inside(p, rings[0]) && !rings.slice(1).some(r => inside(p,r)); }
-function contains(area: Area, p: Position) { return containsRings(area.rings, p); }
+function contains(area: Area, p: Position) { return inPolygon(p, area.rings); }
 function edgeNear(area: Area, p: Position, margin: number) {
-  return area.rings.some(r => r.some((v,i) => segmentDistance(p,v,r[(i+1)%r.length]) < margin));
+  if (margin <= 0) return false;
+  const limit = margin * margin;
+  for (const ring of area.rings) {
+    for (let i = 0; i < ring.length; i++) {
+      if (segmentDistanceSquared(p, ring[i], ring[(i + 1) % ring.length]) < limit) return true;
+    }
+  }
+  return false;
 }
 type RoadPiece = {a: Position; b: Position; width: number};
 /** the widest `extra` any caller asks for (m): the grid pads each piece by it */
@@ -122,7 +116,7 @@ function onRoad(roads: RoadPiece[], p: Position, extra = 0) {
     const pad = r.width + extra;
     return p[0] >= Math.min(r.a[0], r.b[0]) - pad && p[0] <= Math.max(r.a[0], r.b[0]) + pad
       && p[1] >= Math.min(r.a[1], r.b[1]) - pad && p[1] <= Math.max(r.a[1], r.b[1]) + pad
-      && segmentDistance(p, r.a, r.b) < pad;
+      && pad > 0 && segmentDistanceSquared(p, r.a, r.b) < pad * pad;
   });
 }
 /** Dense planting band (still open lawn between trees). */
@@ -375,7 +369,7 @@ export function* planParkFences(input: VegetationInput, fits: (x: number, z: num
           if (Math.hypot(x - focus[0], y - focus[1]) <= reach) for (let d = 0; d <= FENCE_SETBACK; d += 0.5) {
             const px = x + nx * d, py = y + ny * d, fit = fits(px, -py);
             if (fit === null) break;
-            if (!fit || (d > 0 && !inside([px, py], ring))) continue;
+            if (!fit || (d > 0 && !inRing(px, py, ring))) continue;
             point = [px, py];
             break;
           }

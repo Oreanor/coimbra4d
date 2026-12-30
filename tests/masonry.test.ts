@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { PAINTS } from '../lib/town/plots.ts';
+import { naturalGrade } from '../lib/looks/surfaces.ts';
 import { MASONRY, masoned, stoneAt } from '../lib/looks/masonry.ts';
-import { painted } from '../lib/town/paint.ts';
+import { painted, paintBox } from '../lib/town/paint.ts';
 import { matterOf, noShut } from '../src/world3d/landmarks/surface.ts';
 import { simpleLit, standaloneUniforms } from '../src/world3d/map/simpleLit.ts';
 
@@ -45,4 +47,39 @@ test('the masonry still fits the shader of the engine, at every level', () => {
     for (const c of ['()', '{}']) assert.equal(both[1].split(c[0]).length, both[1].split(c[1]).length, `${level}: ${c}`);
   }
   assert.equal(masoned(town[0], town[1].replace('float open = openness(plan);', ''), 'medium'), null);
+});
+
+test('only high samples the clay atlas at the parallax offset and adds relief to ordinary walls', () => {
+  for (const level of ['low', 'medium', 'high'] as const) {
+    const mat = paintBox(standaloneUniforms(), level);
+    assert.ok(!Array.isArray(mat));
+    const high = level === 'high';
+    assert.equal(mat.fragmentShader.includes('surfaceRelief('), high);
+    assert.equal(mat.fragmentShader.includes('clayHeight('), high);
+    assert.equal(mat.fragmentShader.includes('textureGrad(uMatB, p / 3.4, gx, gy).g'), high);
+    const paint = (name: string, slot = 2) => {
+      const index = PAINTS.indexOf(name);
+      assert.ok(index >= 0, name);
+      return mat.uniforms.uPaints.value[index * 3 + slot].z;
+    };
+    for (const name of ['tile', 'tileOld', 'tilePale']) {
+      assert.equal(paint(name), high ? -1 : 0);
+      assert.equal(paint(name, 1) === 0, high);
+    }
+    assert.equal(paint('tileLimed'), high ? -1.25 : 0, 'tiles with lines of mortar');
+    assert.equal(paint('plaster'), high ? -3 : 0);
+    assert.equal(paint('stone'), high ? -2 : 0);
+    for (const name of ['glass', 'slate', 'tileGlazed']) assert.equal(paint(name), 0);
+    assert.ok(paint('wallRough') > 0);
+    mat.dispose();
+  }
+});
+
+test('natural daylight preserves brightness and moderates warm tones', () => {
+  const grade = naturalGrade({ saturate: 1.32, contrast: 1.11, sepia: 0.12, hue: 0, brightness: 1 });
+  assert.equal(grade.brightness, 1);
+  assert.ok(grade.saturate > 0.9 && grade.saturate < 1);
+  const day = naturalGrade({ ...grade, saturate: 1.2 });
+  assert.ok(day.saturate > 0.9 && day.saturate < grade.saturate);
+  assert.ok(grade.sepia > 0 && grade.sepia < 0.05);
 });

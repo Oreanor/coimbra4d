@@ -33,7 +33,7 @@ export function phrases(text: string) {
   while (rest.length > 150) {
     const part = rest.slice(0, 151);
     const end = Math.max(part.lastIndexOf('. '), part.lastIndexOf('! '), part.lastIndexOf('? '));
-    const clause = Math.max(part.lastIndexOf(', '), part.lastIndexOf('; '), part.lastIndexOf(': '));
+    const clause = Math.max(...[', ', '; ', ': ', '، ', '؛ '].map(mark => part.lastIndexOf(mark)));
     const at = end >= 0 ? end + 1 : clause > 60 ? clause + 1 : part.lastIndexOf(' ');
     if (at < 0) break;
     lines.push(rest.slice(0, at));

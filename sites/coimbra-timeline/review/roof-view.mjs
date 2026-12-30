@@ -32,7 +32,7 @@ export async function viewGeometry(geometry,frame,size=270) {
   for(const [name,mesh] of geometry){
     const p=mesh.getAttribute('position'),normal=mesh.getAttribute('normal');
     const rgb=name==='oxblood'?[167,49,68]:name.startsWith('tile')?[204,107,65]:name==='gravel'?[156,151,145]:name==='glass'?[35,73,81]:
-      /iron|dark|timber/.test(name)?[77,70,62]:/stone/.test(name)?[186,174,157]:[244,230,202];
+      name==='slate'?[89,85,91]:/iron|dark|timber/.test(name)?[77,70,62]:/stone/.test(name)?[186,174,157]:[244,230,202];
     const project=k=>{
       if(frame.project)return frame.project(p.getX(k),p.getZ(k),p.getY(k),W);
       const x=p.getX(k)-centre[0],z=p.getZ(k)-centre[1],y=p.getY(k)-level;

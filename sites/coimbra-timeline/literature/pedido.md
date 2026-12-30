@@ -7,8 +7,8 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 ## Obras que não conseguimos consultar
 
 - [ ] António de Vasconcelos, Escritos Vários relativos à Universidade Dionisiana, vol. I — Os Colégios Universitários de Coimbra (fundados de 1539 a 1779), pp. 155–295 (reed. 1987), 1938, 1987
-- [ ] vários autores, Monumentos 25, 2006
-- [ ] Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal: Cidade de Coimbra, 1947
+- [ ] vários autores, Monumentos 25 (temos o índice, faltam as pp. 10–185 e a bibliografia a partir da p. 186), 2006
+- [ ] Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal, II, Cidade de Coimbra (repetir a p. 116, continuar a partir da p. 124 e da estampa CLXI, incluir índices e mapas), 1947
 - [ ] Planta do bairro das olarias, Coimbra, 1810-1820, 1810-1820
 - [ ] Pedro C. Carvalho, O Forum de Aeminium, 1998
 - [ ] Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology, 2026 (https://doi.org/10.1080/14614103.2026.2661427)
@@ -510,3 +510,154 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Antonio Franco Frazão, Direcção das Obras Públicas · Defensor do Povo, 39–44, 1895
 - Resistência, Notícias diversas · Resistência, 220–230, 1897
 - Resistência, Direcção das obras públicas · Resistência, III, 1897
+- Mafalda Patrícia Figueiredo e Costa, A Sé Velha de Coimbra no longo século XVI. Dinâmicas artísticas e espaciais, 2021
+- Jorge Peixoto, Nótulas sôbre Aeminium (Coimbra) · Revista de História 5 (12), 269–310, 1952
+- ʿAlī Adham, منصور الأندلس · Manṣūr al-Andalus, 1944
+- Stanley Lane-Poole, trad. ʿAlī al-Jārim, قصة العرب في إسبانيا · Qiṣṣat al-ʿArab fī Isbāniyā
+- ʿAbd al-Salām Aḥmad al-Ṭawd, بنو عباد بإشبيلية · Banū ʿAbbād bi-Ishbīliyah, 1946
+- Vojtěch Kaše, Petra Heřmánková, Adéla Sobotková, Latin Inscriptions in Space and Time v1.2 · Aeminium (26 candidatos), 2024
+- Epigraphische Datenbank Heidelberg, Aeminium · Coimbra · G013115 (HD009163, HD009166, HD009169, HD009172, HD017109)
+- E. W. Haley et al., Pleiades 236321 · Aeminium
+- Maria Amélia Campos, Luís Miguel Rêpas, The Convent of Lorvão and its patronage of urban parishes in Coimbra during the Middle Ages: São Bartolomeu and São Pedro · Hispania Sacra 77 (156), 1069, 2025
+- Pierre David, Annales Portugalenses Veteres · Revista Portuguesa de História 3, 81–128, 1947
+- Aires A. Nascimento, O cartulário de Lorvão: problemas especiais? Nem só à gramática há que atender… · CODOLGA
+- Maria de Lurdes Rodrigues, Inscrições romanas do Museu Machado de Castro · Humanitas XI–XII, 112–132, 1959–1960
+- Instituto de Arqueologia da FLUC, J. de Alarcão, A. M. Alarcão, P. Le Roux, G. Fabre et al., Conimbriga 10 · Inscriptions latines du Musée de Coimbra, Terra sigillata do Museu Machado de Castro et al., 1971
+- Leonard A. Curchin, The Role of Civic Leaders in Late Antique Hispania · Studia Historica, Historia Antigua 32, 281–304, 2014
+- Hispania Epigraphica, España · Hispania Epigraphica 18, HEp 2009, 1–274, 2012
+- Adel Sidarus, Arabismo e traduções árabes em meios luso-moçárabes · Collectanea Christiana Orientalia 2, 207–223, 2005
+- O. Pereyra, C. Sancholuz, E. Reitano, S. Aguirre (eds.), Conflictos y resistencias: la construcción de la imagen del otro · UNLP, 2021
+- Redacção de 25 de Abril, 25 de Abril 31 · Coimbra, Lisboa, Outubro, 1978
+- Instituto de Estudos Medievais, NOVA FCSH, EMCITY 2022 · Programa · Aeminium no final do Império: o início de um novo tempo indecifrado, 2022
+- Jorge de Oliveira, Pedro C. Carvalho et al., Elementos para a História da Arqueologia Universitária · Scientia Antiquitatis 1, atas do colóquio, 2020
+- Teresa Medici, Vidro arqueológico do século XVI no Museu Nacional de Machado de Castro (Coimbra) · Conimbriga 57, 217–264, 2018
+- Isabel Cristina Fernandes, Terra, Pedras e Cacos do Garb al-Andalus. Jornadas Internacionais · Medievalista 28, 2020
+- Pedro Pisa Menéndez, La organización romana de Gallaecia y el mausoleo Locus Arcis Marmoricis, origen de Santiago de Compostela · NAILOS 6, 2019
+- University of Oxford · CHRE, Conimbriga 1969 e 1965 1 · CHRE 4239, 4405 · confronto dos campos
+- Javier Iglesia Aparicio (ed.), Chronicum Lusitanum · Era 1025 · entrada em latim e variantes, 2020
+- Iván Pérez Marinas, Tierra de nadie. Sociedad y poblamiento entre el Duero y el Sistema Central (siglos VIII-XI), 2016
+- Iván Pérez Marinas, Las obras de las crónicas de Alfonso III: Crónica de Alfonso II sobre el final de los reyes godos, Leyenda de Covadonga, Crónica de Sebastián de Salamanca y Crónica de Ordoño I, 2014
+- Mário de Gouveia, O limiar da tradição no moçarabismo conimbricense. Os Anais de Lorvão e a memória monástica do território de fronteira (séc. IX-XII). Apresentação de tese, 2010
+- Aires Augusto Nascimento, José Francisco Meirinhos, Catálogo dos Códices da Livraria de Mão do Mosteiro de Santa Cruz de Coimbra na Biblioteca Pública Municipal do Porto, 1997
+- Jesús Acero Pérez, O ciclo urbano da água no Portugal romano, 2019
+- Pedro Vasco de Melo Martins, A persistência das formas urbanas. Leitura das pré-existências romanas na morfologia da cidade portuguesa, 2013
+- Andreia Filipa Moreira da Silva, A Cidade Romana: Conceção de um Modelo Urbanístico no Atual Território Português, 2020
+- Carlos Fabião, Modelos forenses nas cidades da Lusitânia: balanço e perspectiva, 2010
+- Carmen Fernández Ochoa, Ángel Morillo Cerdán, Fortificaciones urbanas de época bajoimperial en Hispania: una aproximación crítica (segunda parte), 1992
+- Mário de Gouveia, Nós e os condes: a historiografia portuguesa sobre a nobreza condal dos séculos IX a XI, 2018
+- Isabel Inácio et al., A propósito da investigação sobre cerâmica islâmica em Portugal, 2015
+- Andreia Arezes, Formas cerâmicas e seu significado simbólico na Alta Idade Média (com índice das actas), 2015
+- Pedro Marques, Francisco António Rodrigues de Gusmão: a arqueologia, a epigrafia e o património, 2017
+- Rui Morais, Durius e Leça: dois percursos de um mesmo itinerário. Problemáticas em torno das ânforas Haltern 70, 2013
+- Pablo Paniego Díaz, Los túrdulos del occidente peninsular, 2014
+- Julio Martínez Maganto, Faros y luces de señalización en la navegación antigua, 1990
+- Luis Berrocal Rangel, El testimonio literario greco-romano, 1992
+- José Francisco Meirinhos, Agostinho Figueiredo Frias, Bibliografia de Santa Cruz de Coimbra, 2001
+- Maria Leonor Botelho, Joana Lencart, Coimbra (São Paulo de Frades): Igreja de São Paulo, 2023
+- Ana Cristina Sousa, Coimbra (Almedina): Museu Nacional de Machado de Castro. Caldeirinha de cristal da rocha do extinto Mosteiro de Lorvão, 2023
+- Saul António Gomes, O notariado medieval português. Algumas notas de investigação, 2000
+- José Cardim Ribeiro, O teónimo Vasegvs · CIL II 363 · HD017109 · nota de catálogo, 1989
+- Mário Nuno Campos de Gouveia, O limiar da tradição no moçarabismo conimbricense · RUN 10362/115840 · registo, 2008
+- HAL, Lorvão e Aeminium · halshs-00168754 e hal-04863350 · referências
+- Helena Catarino, Sónia Filipe, Constança Santos, Coimbra islâmica. Uma aproximação aos materiais cerâmicos, 2009
+- Ricardo Costeira da Silva, Medieval pottery from the forum of Aeminium (Coimbra, Portugal) – a proposal of chrono-typological evolution, 2015
+- Mário Nuno Campos de Gouveia, O limiar da tradição no moçarabismo conimbricense. Os Anais de Lorvão e a memória monástica do território de fronteira (séc. IX-XII), 2008
+- Carmen Barceló, Loza dorada de la taifa de Sevilla. Novedades epigráficas, 2023
+- Ana Sofia Gomes et al., Algunos apuntes sobre iconografía y ornamentación en la cerámica del Garb al-Andalus, 2016
+- Susana Gómez et al., El verde y morado en el extremo occidental de Al-Andalus (siglos X al XII), 2018
+- Susana Gómez Martínez et al., El servicio de mesa para líquidos en el Garb al-Andalus. Jarras e jarritas – jarras e bilhas, 2019
+- Marco Liberato, Aspetos formais, técnicos e culturais do universo cerâmico da Santarém medieval, 2013
+- Sandra Cavaco et al., E da noite se fez dia... Alumiar em período islâmico, 2022
+- Marco Liberato et al., Cerâmica de tradição islâmica em contexto português. Séculos XII-XIV, 2021
+- Rodrigo Furtado, Writing history in Portugal before 1200, 2021
+- Luís Krus, A Construção do Passado Medieval. Textos Inéditos e Publicados, 2011
+- Hermenegildo Fernandes, António Rei, Islam and Mozarabs, 2011
+- Isabel Cristina Ferreira Fernandes, Arqueologia medieval em Portugal. 25 anos de investigação, 2005
+- Câmara Municipal de Coimbra, Ficha de inventário. Beco das Condeixeiras, n.º 1
+- Saul António Gomes, Venda de uma almuinha, vinha e casas, na cidade de Coimbra, ao fundo da Figueira Velha (1252), 2022
+- Mário de Gouveia, Imagens de santos na Sé de Coimbra no episcopado de Miguel Salomão (séc. XII), 2009
+- João Pedro Inácio Costa, Doação de D. Afonso III ao bispo de Coimbra, D. Egas Fafes, das herdades que este comprara em S. Simão, termo de Penela e nas proximidades desse lugar (1260), 2022
+- Universidade de Coimbra, Raquel Vilaça, Sara Almeida, Rua Larga 48. Coimbra dum tempo ignoto, 2017
+- Marek Wilczyński, Królestwo Swebów – regnum in extremitate mundi, 2011
+- Oto Mestek, Provincie Gallaecia za vlády Suebů a Vizigótů. Transformace společnosti na přelomu antiky a středověku, 2023
+- Luis A. García Moreno, Prosopografía del Reino Visigodo de Toledo, 1974
+- Mário Jorge da Motta Bastos, A estruturação da Igreja na Península Ibérica. A Diocese de Coimbra (sécs. XI–XII), Mirabilia 26, 2018
+- Newton Ribeiro Machado Neto et al., Landscape in Motion. River, Roads and Settlement in the Lower Mondego (Portugal), № 2455. 32nd EAA Annual Meeting, Abstract Book, 2026
+- Amund Sørås, Conimbriga – en romersk by i Lusitania. Rolle, funksjon og samhandling med Lusitania og den romerske verden (27 f. Kr. – 468 e. Kr.), 2010
+- Valéria Uramová, Rímské záhrady na konci antiky a ich odkaz v záhradách stredoveku, 2013
+- Jiří Bedrníček, Vliv arabského jazyka na portugalštinu, 2017
+- Jagiellońska Biblioteka Cyfrowa, Diccion Clas. Aeminium, Coimbra. Manuscrito NDIGORP017966, JBC 362909
+- Newbery and Carnan, The World Displayed, or a Curious Collection of Voyages and Travels. Spain and Portugal, 2nd ed., 1768
+- Attila Bárány (ed.), Rui Pedro Neves, Mercenaries and Crusaders. The Epic Tale of Pedro Sanches, 2024
+- Adolf Stieler, Skol-Atlas öfver alla verldens delar. Stockholm, Adolf Bonnier, 1851
+- Nicolae Iorga, Țara latină cea mai depărtată în Europa. Portugalia. Note de drum și conferințe, 1928
+- Cultura Creștină, Cultura Creștină XVIII, nr. 3–4. Coimbra, 1938
+- Paulo Teodoro de Matos et al., Exploring Illegitimacy in Portugal during the 19th Century. Romanian Journal of Population Studies VIII, 1, 2014
+- Renáta Sobolevičová, Komentovaný překlad. Portugalské umění a architektura, 2010
+- Österreichisches Staatsarchiv, Kriegsarchiv, Coimbra. Illustris civitatis Conimbriae in Lusitania ad flumen Mundam effigies. G6/C, Box 50, 14072
+- Österreichisches Staatsarchiv, Kriegsarchiv, Coimbra – Universität. Universidade de Coimbra. G VII 16-850, 2006
+- A Hét, Coimbra. A Hét, 25.04.1975, 17, p. 9, 1975
+- Magyar Család, Coimbra. Magyar Család, 1966/2, p. 10, 1966
+- Márton Mészáros, Az utazás és a körülmények. Új Szó, Presszó, 24.11.2018, p. 14, 2018
+- Márton Mészáros, Az utazás és a körülmények. Új Szó, Presszó, 24.11.2018, p. 15, 2018
+- Hidrológiai Tájékoztató, Portugália. Hidrológiai Tájékoztató, 1995/1, p. 31, részlet, 1995
+- Békésmegyei Közlöny, Békésmegyei Közlöny, 11.12.1879, 134, Inez, 1879
+- Enikő Spekner, A „Prédikátorok Rendjének” európai kolostoralapításai. Monumenta Historica Budapestinensia 14, p. 164, részlet, 2004
+- Új Szó, Krónika. Új Szó, 12.03.1979, 1979
+- Péter Kovács, Bence Fehér, Feliratos tégla- és edénytöredékek a balácai római kori villából I. Balácai Közlemények 6, részlet, 2001
+- Hana Matyšťáková, Portugalsko jako destinace cestovního ruchu, 2007
+- Academia das Ciências de Lisboa · Alexandre Herculano, Portugaliae Monumenta Historica. Scriptores I, fasc. I, 1856
+- Academia das Ciências de Lisboa, Portugaliae Monumenta Historica. Scriptores I, fasc. II, 1860
+- Academia das Ciências de Lisboa, Portugaliae Monumenta Historica. Scriptores I, fasc. III, 1861
+- Theodor Mommsen (ed.), Chronica minora II. MGH Auctores antiquissimi XI, 1894
+- Idatius · Jacques Sirmond (ed.), Idatii episcopi Chronicon et fasti consulares, 1619
+- Idatius · Joannes Matthaeus Garzon (ed.), Idatii episcopi Chronicon correctionibus, scholiis et dissertationibus illustratum, 1845
+- García de Loaisa, Collectio conciliorum Hispaniae, 1593
+- Silvestre Pueyo · José Sáenz de Aguirre, Collectio maxima conciliorum Hispaniae. Status primigenius, pars I, 1784
+- José Sáenz de Aguirre, Collectio maxima conciliorum omnium Hispaniae et Novi Orbis II, 1694
+- José Sáenz de Aguirre, Collectio maxima conciliorum omnium Hispaniae et Novi Orbis III, 1753
+- José Sáenz de Aguirre, Collectio maxima conciliorum omnium Hispaniae et Novi Orbis IV, 1754
+- Juan Tejada y Ramiro, Colección de cánones y de todos los concilios de la Iglesia de España y de América II, 1861
+- Enrique Flórez, España Sagrada XIV. Segunda edición, 1786
+- Enrique Flórez, España Sagrada XIV. Madrid, Fortanet, 1905
+- Maria do Rosário Morujão, The Coimbra See and its Chancery in Medieval Times, 2006
+- Jason Urbanus, Settlement and Space in Northwest Iberia. Transition in the Territory of the Castros Culture during the Late Iron Age and Early Roman Period, 2013
+- Linda R. Gosner, Mining Matters. Rural Communities and Industrial Landscapes in Roman Iberia, 2016
+- Lia Dykstra, Exhibiting the Medieval. The Use of Historicist Architecture in Modern Iberian Expositions, 1929–1940, 2019
+- Société française de reproductions de manuscrits à peintures, Bulletin. Planches I à XL, 1930
+- Elisia Margarida Gomes Neves, Fertile Grounds. Cultivating an Identity Through Architecture, 2012
+- Valéria Uramová, Římské zahrady v antice, 2010
+- Žaneta Novotná, Vyhledávání a průzkum historického zdiva geofyzikálními metodami, 2014
+- Jiří Bedrníček, Vliv arabského jazyka na portugalštinu. Přílohy, 2017
+- Maria Antónia Lopes · Maria João Padez de Castro, António Ferrer Correia. Uma Fotobiografia, 2008
+- O Milénio, O Milénio, Toronto, n.º 10, 22 de janeiro, 1999
+- e-Journal of Portuguese History, Masters Courses and Dissertations in Medieval History at Portuguese Universities, 2003
+- e-Journal of Portuguese History, Ph.D. Dissertations in Medieval History, 2006
+- Maria Amélia Álvaro de Campos, História da Diocese de Viseu, 3 volumes. Recensão, 2018
+- Fernando Taveira da Fonseca, The Social and Cultural Roles of the University of Coimbra (1537–1820). Some Considerations, 2007
+- Álvaro Garrido, The Role Played by Joaquim Romero Magalhães in the Creation of the Course of Economic and Social History at the University of Coimbra, 2019
+- Ida Santos Buraca · César Oliveira · Gazmend Elezi · Jacques Connan · Rui Morais · Virgílio Hipólito Correia, In vino veritas. An assessment of current research of amphorae contents from Conimbriga (Portugal), 2025
+- Alosan da Goia, O período islâmico em Portugal e o seus vestígios na toponímia do país, 2011
+- Fernando Venâncio Peixoto da Fonseca, Chronicas Breves e Memórias Avulsas de Santa Cruz de Coimbra (P. M. H., Scriptores, pp. 23–32), 1995
+- Getty Research Institute, TGN 7010814 · Coimbra (Getty Thesaurus of Geographic Names, JSON)
+- Getty Research Institute, TGN 7031751 · Conimbriga, Ruínas de (Getty Thesaurus of Geographic Names, JSON)
+- Ibn Ḥayyān, ed. Maḥmūd ʿAlī Makkī, al-Muqtabis II-1, anos 180–232 da Hégira, 2003
+- Ibn Ḥayyān, ed. Maḥmūd ʿAlī Makkī, al-Muqtabis II-2, edição do Cairo, 1994
+- Ibn Ḥayyān, ed. Maḥmūd ʿAlī Makkī, al-Muqtabis III, emir ʿAbd Allāh, 2009
+- Ibn Ḥayyān, ed. Ismāʿīl al-ʿArabī, al-Muqtabis III, anos 275–300 da Hégira, 1990
+- Ibn Ḥayyān, ed. ʿAbd al-Raḥmān al-Ḥajjī, al-Muqtabis VII, anos 360–364 da Hégira, 1965
+- Ibn Ḥayyān, ʿĪsā al-Rāzī, trad. Emilio García Gómez, Anales palatinos del Califa de Córdoba al-Hakam II, 1967
+- Hadjer Boubaya, Universidade de Orão 1, Akhbār al-dawla al-ʿāmiriyya, recolha e estudo dos fragmentos, 2020
+- A. Elias Garcia, As moedas visigodas da Lusitânia, 1950
+- Jorge López Quiroga · Mónica Rodríguez Lovelle, Algunas notas sobre el monetario suevo-visigodo, 1997
+- Nestor R. Oliveira Fatia Vital, Panorama geo-histórico e numismático da Alta Idade Média Ibérica Ocidental (séculos V a XI), 1983
+- M. O. Figueiredo et al., Contribuição para o estudo da cerâmica cinzenta fina de Conimbriga e de Santa Olaia, 1986
+- Jorge de Alarcão, Percursos de Ibn Maruán, 2013
+- Ibn Khaldūn, ed. Khalīl Shihāda, Suhayl Zakkār, Taʾrīkh Ibn Khaldūn, vol. 4, edição Dār al-Fikr, 2000
+- Francisco Codera, Estudios críticos de historia árabe española, segunda serie, 1917
+- al-Maqqarī, trad. Pascual de Gayangos, The History of the Mohammedan Dynasties in Spain, vol. II, 1843
+- Felipe Mateu y Llopis, Los nombres de lugar en el numerario suevo y visigodo de Gallaecia y Lusitania, 1942
+- George C. Miles, The Coinage of the Visigoths of Spain, Leovigild to Achila II, 1952
+- Ibn ʿIdhārī, ed. Bashshār ʿAwwād Maʿrūf, Maḥmūd Bashshār ʿAwwād, al-Bayān al-mughrib, vol. 2, 2013
+- Ibn ʿIdhārī, ed. Bashshār ʿAwwād Maʿrūf, Maḥmūd Bashshār ʿAwwād, al-Bayān al-mughrib, vol. 3, 2013
+- Peter Bartlett, Andrew Oddy, Cécile Morrisson, The Byzantine gold coinage of Spania (Justinian I to Heraclius), 2011

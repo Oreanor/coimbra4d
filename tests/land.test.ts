@@ -231,7 +231,7 @@ test('the camera stands where the eye is', () => {
 test('the hour goes the short way, and noon is noon', () => {
   assert.equal(roll(23, 0, 1), 0); assert.ok(Math.abs(roll(23, 0, 0.5) - 23.5) < 1e-9); assert.equal(roll(16, 17, 0), 16);
   assert.equal(roll(0, 23, 1), 23); assert.ok(Math.abs(roll(0, 23, 0.5) - 23.5) < 1e-9); assert.ok(Math.abs(roll(16, 15, 0.5) - 15.5) < 1e-9);
-  assert.equal(momentOf(12, 0).toISOString(), '2026-07-28T12:00:00.000Z'); assert.equal(momentOf(12, -15).getUTCHours(), 13); assert.equal(clock(7), '7:00');
+  assert.equal(momentOf(12, 0, 2026, new Date('2026-07-28T12:00Z')).toISOString(), '2026-07-28T12:00:00.000Z'); assert.equal(momentOf(12, -15, 1873).getUTCHours(), 13); assert.equal(clock(7), '7:00');
   assert.equal(clockAt(16), '16:00'); assert.equal(clockAt(16.5), '16:30'); assert.equal(clockAt(23.999), '23:59'); assert.equal(clockAt(24), '0:00');
 });
 test('everything is said in three languages', () => {
@@ -253,7 +253,7 @@ test('everything is said in three languages', () => {
 });
 
 test('the evening is gold and blue, and the day, the night and the morning are left as they were', () => {
-  const light = (hour: number) => computeLighting(momentOf(hour, FORUM[0]), FORUM[1], FORUM[0]);
+  const light = (hour: number) => computeLighting(momentOf(hour, FORUM[0], 2026, new Date('2026-07-28T12:00Z')), FORUM[1], FORUM[0]);
   for (const hour of [0, 3, 7, 9, 12, 16, 22]) assert.equal(eveningOf(light(hour)), 0, `${hour}:00`);
   const before = light(19), after = calmEvening(light(19));
   assert.ok(eveningOf(before) > 0.9);

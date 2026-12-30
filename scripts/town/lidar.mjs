@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { canSurvey, withVolumes, withPhotoRoofs, withRegisteredRoofs, withRepeatedRoofs, withNeighbourRoofs, withShadowRoofs, withSilhouettes, withMultiRoofs } from './volumes.mjs';
 import { isPavilion } from '../../lib/town/pavilion.ts';
 import { outlineSeed } from './plots.mjs';
+import { montarroioLights } from './montarroio.mjs';
 import { todayOutlines } from './seen.mjs';
 
 let survey;
@@ -70,6 +71,7 @@ export function withLidar(town, ground, fitPlanes = true, fitCompound = true, fi
       }
     }
   }
+  if (fitPlanes && fitCompound && fitPhoto && fine && local && repeated) montarroioLights(town.houses);
   return town;
 }
 

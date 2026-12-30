@@ -1,48 +1,51 @@
+import { freitas, gradeRules, hillLane } from '../../cities/coimbra/streetGrades.ts';
+export { hillLane };
 import type { Ground, Street, Town } from './city.ts';
 import { isRailway } from './monuments/rails.ts';
 import { eased, courseOf, liftOf, pavingsOf, pavingRank, roomOf } from './paving.ts';
 import { keyOf, SIDE, type Plot } from './plots.ts';
-import { clamp, mix, pathOf, type Path } from './walls.ts';
+import { clamp, mix, pathOf, type Path } from './wallPath.ts';
 import { waterIn } from './years.ts';
 
 /** Below the downhill edge of a levelled road, down into the bank (m). */
 export const STREET_SKIRT = 5;
 
+/** How far the downhill edge may stand over the hillside (m): FILL is what a
+ * levelled cross section may add, MOST also covers easing along the road.
+ * On a steeper bank the road leans with it. The drawn land has cells of
+ * 10-20 m and cannot be cut for a lane, so a level one stood on a wall
+ * of up to 6.7 m that no source speaks of. Where a house below hides
+ * that wall the street stays level (streetSides.ts). */
+const FILL = 0.2, MOST = 0.35;
+
 export const isStreet = (way: Street) => (way.kind === 'road' || way.kind === 'street' || way.kind === 'lane') && !isRailway(way.id);
 
-// DGT ground returns through the trees on CalÃ§ada Martim de Freitas. Metres
-// above sea level every 10 m along the centre, interpolating the gaps from
-// the opposite kerb. The last station is on the approach to the roundabout.
-const FREITAS = [97.69, 97.19, 96.46, 95.64, 94.78, 93.79, 92.86, 91.94, 91.06, 90.26, 89.27, 88.37, 87.57, 86.58, 85.79, 85.08, 84.68, 84.48, 84.4, 84.39, 84.38, 84.34, 84.33, 84.46, 84.57];
 export function surveyedGrade(s: number) {
-  const u = clamp(s / 10, 0, FREITAS.length - 1), i = Math.min(FREITAS.length - 2, Math.floor(u)), t = u - i;
+  const { heights, step } = freitas;
+  const u = clamp(s / step, 0, heights.length - 1), i = Math.min(heights.length - 2, Math.floor(u)), t = u - i;
   // Reflect the penultimate station at the junction so the last metre
   // meets the level roundabout with zero grade.
-  const a = FREITAS[Math.max(0, i - 1)], b = FREITAS[i], c = FREITAS[i + 1], d = FREITAS[i + 2] ?? b;
+  const a = heights[Math.max(0, i - 1)], b = heights[i], c = heights[i + 1], d = heights[i + 2] ?? b;
   // Uniform cubic B-spline. No overshoot at the foot of the descent.
   return (a * (1 - t) ** 3 + b * (4 - 6*t*t + 3*t**3) + c * (1 + 3*t + 3*t*t - 3*t**3) + d*t**3) / 6;
-}
-
-// On the shoulder of the upper town the old lanes are cut into a bank.
-// The light paving follows it. A transverse levelling fill at the clipped
-// end of a lane creates a false riser across the adjoining street.
-export const hillLane = (way: Street) =>
-  (way.kind === 'lane' || way.kind === 'street') &&
-  (/^(rua-|travessa-|beco-|largo-|caminho-|couraca-|palacios-|arco-|roman-|decumanus-|mantas-)/.test(way.id) ||
-    (way.id === 'cardo-maximus' && way.line.some(([x,z])=>x>20 && z<0))) &&
-  way.line.some(([x,z]) => x > -282 && x < 280 && z > -175 && z < 317);
-
-// Short transition to the grades of the roads below the walls.
-function hillWeight(x: number, z: number) {
-  return clamp(Math.min(x+281, 282-x, z+175, 318-z, z+.6*x+305,
-    z-.51*x+199, 384-z-.79*x, 336-z+.35*x) / 12, 0, 1);
 }
 
 /** Grade of the road before the small rendering offset. Sample in metres,
  * independent of the spacing of the map vertices and the rendering detail. */
 export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
   const path = courseOf(way), L = path.length;
-  if (way.id === 'calcada-martim-de-freitas') return surveyedGrade;
+  if (way.id === freitas.id) {
+    // The survey starts at the centre of the first cross-section. The
+    // rounded cap behind it rests on the sloping Largo Dom Dinis.
+    const start = path.spot(0);
+    return (s:number, _u:number, x?:number, z?:number) => {
+      const h=surveyedGrade(s);
+      if (s>0 || x==null || z==null) return h;
+      const back=Math.abs((x-start.x)*start.nz-(z-start.z)*start.nx);
+      const land=ground(x,z);
+      return mix(h,clamp(h,land,land+.015),clamp(back/4,0,1));
+    };
+  }
   const room = halfRoad === way.width / 2 ? roomOf(way) : null;
   const n = Math.max(1, Math.ceil(L / 2)), step = L / n;
   const sample = Array.from({ length: n + 1 }, (_, i) => {
@@ -51,25 +54,29 @@ export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
     // doorstep beyond the narrowed edge must not lift the entire street.
     const r = room?.(i * step), mid = r?.mid ?? 0, half = halfRoad * (r?.share ?? 1);
     const left = at(mid - half), right = at(mid + half);
-    // A cross slope of up to 3%. Leave a high bank outside the kerb.
-    const fall = half > 0 ? clamp((right - left) / (2 * half), -0.03, 0.03) : 0;
+    // Level to within 3% as long as that takes little fill, else with the bank.
+    const slope = half > 0 ? (right - left) / (2 * half) : 0;
+    const held = !!(+(way.built?.[Math.round(i / n * (way.built.length - 1))] ?? 0) & (slope > 0 ? 1 : 2));
+    const lean = half > 0 && !held ? Math.max(0.03, Math.abs(slope) - FILL / (2 * half)) : 0.03;
+    const fall = clamp(slope, -lean, lean);
     const centre = at(mid);
     const height = (slope: number) => Math.max(centre, left + slope * half, right - slope * half) - mid * slope;
-    return { h: height(fall), fall, height };
+    return { h: height(fall), fall, height, held: +held };
   });
   // Extend the end gradients so a straight climb stays straight. On a
   // loop the first and last section have the same neighbours.
   const index = (i: number) => path.loop ? (i % n + n) % n : clamp(i, 0, n);
   const smooth = sample.map(({ height }, i) => {
-    let mid = 0, fall = 0;
+    let mid = 0, fall = 0, held = 0;
     for (let k = -4; k <= 4; k++) {
       const j = index(i + k), weight = (5 - Math.abs(k)) / 25;
       const v = sample[j], delta = path.loop ? 0 : i + k - j;
       const slope = delta ? (v.h - sample[j - Math.sign(delta)].h) * Math.sign(delta) : 0;
       mid += (v.h + delta * slope) * weight;
       fall += v.fall * weight;
+      held += v.held * weight;
     }
-    return { h: mid, fall, raise: height(fall) - 0.025 - mid };
+    return { h: mid, fall, held, raise: height(fall) - 0.025 - mid };
   });
   // Where a crest would break through, ease both approaches up to it.
   // Clipping just the one low section leaves a sharp hump in the road.
@@ -81,75 +88,30 @@ export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
     }
     smooth[i].h += raise;
   }
-  // Here the uphill edge of one lane crosses the low side of the next.
-  // Limit the fill towards the open edge, using the narrowed street width.
-  const cruz = way.kind === 'lane' && /^(rua-martins-de-carvalho|travessa-martins-de-carvalho|rua-do-corpo-de-deus|rua-de-montarroio|travessa-de-montarroio|rua-pedro-da-rocha|rua-do-colegio-novo|caminho-da-ribela|caminho-da-runa|caminho-de-montarroio|rua-da-porta-nova)/.test(way.id);
-  // The earlier single-file track has no paved junction to Travessa.
-  const fork = (way.id.startsWith('rua-martins-de-carvalho') && way.to !== 1530) || way.id === 'travessa-martins-de-carvalho';
-  const hill = (!cruz || way.id === 'rua-da-porta-nova') && hillLane(way);
-  const belcouce = way.id.startsWith('couraca-da-estrela');
-  const apostolos = way.id.startsWith('couraca-dos-apostolos');
-  const bento = way.id.startsWith('rua-de-sao-bento');
-  const landing = fork ? ground(-174, -197) + .27 : 0;
-  return (s: number, u: number, x?: number, z?: number) => {
+  const { fade: fadeAt, landing, hill, bed, exit } = gradeRules(way);
+  const landingHeight = landing ? ground(landing.x, landing.sampleZ) + landing.rise : 0;
+  const grade = (s: number, u: number, x?: number, z?: number) => {
     const q = clamp(s / step, 0, n), i = Math.min(n - 1, Math.floor(q));
     const a = smooth[i], b = smooth[i + 1];
     const level = mix(a.h + u * a.fall, b.h + u * b.fall, q - i);
-    // The old lane passes under the last São Bento vault. The high bank
-    // of the observatory beside it must not lift the road into the arch.
-    if (way.id.startsWith('rua-do-arco-da-traicao-')) {
+    if (bed) {
       const p = path.spot(s), east = x ?? p.x + p.nx*u, south = z ?? p.z + p.nz*u;
-      const weight = clamp((10 - Math.hypot(east-286.5,south-161.4))/6,0,1);
-      if (weight > 0) {
-        const bank = ground(east,south);
-        return mix(level,clamp(level,bank,bank+.025),weight);
+      const weight = bed.weight?.(east, south);
+      if (weight === undefined || weight > 0 || bed.exclusive) {
+        const bank = ground(east, south);
+        const fitted = clamp(level, bank + bed.low, bank + bed.high);
+        return weight === undefined ? fitted : mix(level, fitted, weight);
       }
     }
-    // Keep the estate drive and Entre-Muros on the bank, easing in
-    // from the valley crossing on the main road.
-    if (way.id.startsWith('quinta-entrada') || way.id === 'estrada-de-entre-muros' || /^estrada-de-entre-muros-(1600|1845)-alem$/.test(way.id)) {
-      const p = path.spot(s), east = x ?? p.x + p.nx*u, south = z ?? p.z + p.nz*u;
-      const weight = clamp((east-102)/12,0,1);
-      const bank = ground(east,south);
-      return mix(level,clamp(level,bank,bank+.055),weight);
-    }
-    // The lower path is an unpaved strip on the bank, with no raised
-    // carriageway at its garden gate or its turn towards the spring.
-    if (way.id === 'estrada-baixa-da-ribela') {
-      const p = path.spot(s);
-      const bank = ground(x ?? p.x + p.nx * u, z ?? p.z + p.nz * u);
-      return clamp(level, bank, bank + .035);
-    }
-    // On the old Calçada the two rows have different thresholds. Carrying
-    // the uphill grade across the full width buries the lower shops and
-    // leaves a ledge across the lane from the outer arch. Meet the existing
-    // hillside all the way from Sansão to Portagem.
-    // Use this same surface for the mesh, the steps and walking queries.
-    const coruche = way.id === 'rua-visconde-da-luz-1210';
-    if ((coruche || way.id === 'rua-ferreira-borges-1392') && way.room?.length) {
-      const p = path.spot(s), south = z ?? p.z + p.nz * u;
-      // Use the same bed on both sides of the Santiago steps. The old
-      // Coruche runs downhill past the turn to Corpo de Deus to Sansão.
-      const land = ground(x ?? p.x + p.nx * u, south);
-      // A sharp bend can put the smoothed edge below the rock even
-      // after the normal paving lift. Keep both edges on the ground.
-      return clamp(level, land - .02, land + .04);
-    }
-    // At the east exit onto the square the fill used to add another
-    // step on top of the historic marble kerb. Keep the carriageway intact.
-    if (way.id === 'rua-visconde-da-luz' && halfRoad < way.width / 2 && u > halfRoad && L - s < 9) {
+    if (exit && halfRoad < way.width / 2 && u > halfRoad && L - s < exit.length) {
       const p = path.spot(s);
       const land = ground(x ?? p.x + p.nx * u, z ?? p.z + p.nz * u);
-      const exit = clamp((s - L + 9) / 5, 0, 1) * clamp((u - halfRoad) / (way.width / 2 - halfRoad), 0, 1);
-      return mix(level, Math.min(level, land - .04), exit);
+      const weight = clamp((s - L + exit.length) / exit.blend, 0, 1) * clamp((u - halfRoad) / (way.width / 2 - halfRoad), 0, 1);
+      return mix(level, Math.min(level, land - exit.drop), weight);
     }
     if (hill) {
       const p = path.spot(s), east = x ?? p.x + p.nx*u, south = z ?? p.z + p.nz*u;
-      // The gate and approaches extend past the edge of the hill polygon.
-      const weight = Math.max(hillWeight(east, south),
-        belcouce ? clamp((23-Math.hypot(east+255,south-240))/9,0,1) : 0,
-        apostolos ? clamp((south+191)/12,0,1) : 0,
-        bento ? clamp((42-Math.hypot(east-286,south-161))/12,0,1) : 0);
+      const weight = hill(east, south);
       if (weight) {
         const bank = ground(east, south);
         // Keep a small bed under the stone. The existing material lift
@@ -157,9 +119,9 @@ export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
         return mix(level, clamp(level, bank-.015, bank+.04), weight);
       }
     }
-    if (!cruz) return level;
+    if (!fadeAt) return level;
     const p = path.spot(s), east = x ?? p.x + p.nx * u, south = z ?? p.z + p.nz * u;
-    const fade = clamp(Math.min(east + 342, -102 - east, south + 326, -138 - south) / 12, 0, 1);
+    const fade = fadeAt(east, south);
     if (!fade) return level;
     const fit = room?.(s), half = halfRoad * (fit?.share ?? 1);
     const edge = Math.max(0, Math.min(s, L - s, half - Math.abs(u - (fit?.mid ?? 0))));
@@ -171,12 +133,18 @@ export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
     const slope = Math.abs(side(mid + half) - side(mid - half)) / (2 * half || 1);
     const blend = clamp((.25 - slope) / .16, 0, 1);
     const fitted = mix(level, clamp(level, land, land + 0.035 + edge * 0.16), fade * blend);
-    if (!fork) return fitted;
+    if (!landing) return fitted;
     // Both branches cross a single sloping landing above the retaining wall.
     // Keep the branch descending to Manga from cutting into the upper street.
-    const dx = east + 174, dz = south + 200;
-    const t = clamp((12 - Math.hypot(dx, dz)) / 7, 0, 1);
-    return mix(fitted, Math.max(land, landing + .19 * dx + .08 * dz), t * t * (3 - 2 * t));
+    const dx = east - landing.x, dz = south - landing.z;
+    const t = clamp((landing.radius - Math.hypot(dx, dz)) / landing.blend, 0, 1);
+    return mix(fitted, Math.max(land, landingHeight + landing.dx * dx + landing.dz * dz), t * t * (3 - 2 * t));
+  };
+  return (s: number, u: number, x?: number, z?: number) => {
+    const p = path.spot(s), level = grade(s, u, x, z);
+    const q = clamp(s / step, 0, n), i = Math.min(n - 1, Math.floor(q));
+    const most = ground(x ?? p.x + p.nx * u, z ?? p.z + p.nz * u) + MOST;
+    return level > most ? mix(most, level, mix(smooth[i].held, smooth[i + 1].held, q - i)) : level;
   };
 }
 

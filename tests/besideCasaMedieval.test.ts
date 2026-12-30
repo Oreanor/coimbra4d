@@ -20,6 +20,21 @@ function drawn(h: House, year: number, detail: 0 | 1 | 2): Piece[] {
 /** How far a corner stands before the house's front, m. */
 const before = (h: House) => { const a = h.turn * Math.PI / 180; return (p: THREE.Vector3) => (p.x - h.at[0]) * Math.sin(a) - (p.z - h.at[1]) * Math.cos(a); };
 
+test('Adro de Cima 14: the attic rises to the shared wall without a reverse pitch', () => {
+  const h = read('today').find(it => it.seed === 998603892);
+  assert.ok(h);
+  // The custom facade (including the attic) is drawn at details 0 and 1.
+  for (const detail of [0, 1] as const) {
+    const roof = drawn(h, 2026, detail).filter(({ matter }) => matter === 'tile')
+      .flatMap(({ tri }) => [tri.a, tri.b, tri.c]).filter(p => p.y > 33.4);
+    assert.ok(roof.some(p => p.y < 33.8) && roof.some(p => p.y > 35.25));
+    for (const p of roof) {
+      const depth = -before(h)(p);
+      assert.ok(Math.abs(p.y - (33.15 + .368 * depth)) < .1);
+    }
+  }
+});
+
 test('the houses beside the Casa Medieval are each found once, and not before the 1870s', () => {
   for (const [id, year] of YEARS) {
     const all = read(id), ochre = all.filter((h) => isOchre(h, year)).length, white = all.filter((h) => isAdro14(h, year)).length;

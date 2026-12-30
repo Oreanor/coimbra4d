@@ -16,3 +16,13 @@ test('a card is told as of the year one stands in', () => {
   assert.ok(then.ahead.some((m) => m.year === 1935) && !then.been.some((m) => m.year === 1935));
   assert.equal(now.ahead.length, 0); assert.equal(then.been.length + then.ahead.length, tower.life.length);
 });
+test('a building belongs to one card, so that it is not named twice', () => {
+  const whose = new Map<string, string>(), twice: string[] = [];
+  // Whole places with parts of their own (the aqueduct within the convent's grounds, the press by the cathedral) and one garden kept under two names
+  const allowed = new Set(['santa-clara-a-nova', 'se-velha-press', 'botanic-garden']);
+  for (const [id, card] of cards) for (const it of new Set([id, ...(card.of ?? [])])) {
+    if (whose.has(it) && !allowed.has(it)) twice.push(`${it}: ${whose.get(it)} and ${id}`);
+    whose.set(it, id);
+  }
+  assert.deepEqual(twice, []);
+});

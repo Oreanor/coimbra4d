@@ -7,6 +7,7 @@
 //   'neighbours' between proved houses of its kind (teeth.py)
 //   'undated'    no plan speaks clearly; up to three floors, 30 to 400 m2, by a street that was there
 // WHAT COMES AFTER: wing-apply.mjs and apply_outlines_changes.py make the file anew without this: run this one after them.
+// THEN: join-1934-vector.mjs, which asks the same plan of 1934 in lines and takes back what the small map here marked wrongly (ticket 342).
 import { readFileSync, writeFileSync, renameSync } from 'node:fs'; import { gunzipSync, gzipSync } from 'node:zlib';
 const HERE = new URL('./', import.meta.url), FILE = new URL('../../../data/outlines.json.gz', HERE), R = (f) => JSON.parse(readFileSync(new URL(f, HERE), 'utf8')), raw = readFileSync(FILE), O = JSON.parse(gunzipSync(raw)), H = O.houses, A = O.ages, LOG = 'join-1934.json';
 const log = (() => { try { return R(LOG); } catch { return { note: 'By join-1934.mjs: houses of data/outlines.json.gz changed after the ages were reckoned. was, now: [built, floors, [from, to, grade, since, made]].', houses: {} }; } })();

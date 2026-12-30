@@ -1,0 +1,13 @@
+import { SPECIES as localSpecies } from '#city-flora';
+import type { Species } from '../lib/species.ts';
+export type SpeciesId = Species['id'];
+import { RIVER as levels } from './coimbra/hydrology.ts';
+import { project } from './project.ts';
+import { climate } from './coimbra/climate.ts';
+import { defaultWater } from './climate.ts';
+export const SPECIES: readonly Species[] = project ? project.species ?? [] : localSpecies;
+export const CLIMATE = project ? project.climate ?? {} : climate;
+export const WATER = CLIMATE.water ?? defaultWater;
+export const RIVER = project?.levels ?? levels;
+import { CONTACT as sandstone } from './coimbra/geology.ts';
+export const CONTACT = project ? [] : sandstone;

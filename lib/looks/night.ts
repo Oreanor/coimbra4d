@@ -1,8 +1,10 @@
 import type * as THREE from 'three';
 import type { Lighting } from '../../src/world3d/map/lighting.ts';
+import { project } from '../../cities/project.ts';
+import { glowIn as localGlow } from '../../cities/coimbra/night.ts';
 
 // The engine's night is that of the action films: a steel-blue moon, black shadows, all of the picture dyed blue. Over an old
-// valley in July it is a clear night with the moon all but full: silver on the straw and the water, and one still sees one's way.
+// valley we keep the sky light enough to see the way even at new moon.
 
 /** the moon's light and the sky's, linear, as they fall at full night */
 const MOON = { r: 0.155, g: 0.215, b: 0.36 }, SKY = { r: 0.062, g: 0.08, b: 0.12 };
@@ -10,8 +12,9 @@ const MOON = { r: 0.155, g: 0.215, b: 0.36 }, SKY = { r: 0.062, g: 0.08, b: 0.12
 const BRIGHTER = 1.3;
 /** Illustrative city light in units of dark-sky brightness. Only the snapshot counts. */
 export function glowIn(year: number) {
-  if (year < 1900) return 0;
-  return year < 2000 ? 2 : 13;
+  if (!project) return localGlow(year);
+  const period = project.settings.timeline.find(p => p.year === year);
+  return period ? project.periods[period.id].glow ?? 0 : 0;
 }
 /** how much of the engine's night grade (blue shadows, contrast, grain) is laid over the picture */
 export const FILM = 0.45;

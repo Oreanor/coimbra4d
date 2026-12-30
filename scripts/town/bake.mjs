@@ -1,9 +1,11 @@
 // Sets the town of a snapshot: picks what stands in its year from data/*.json, sets the houses along its streets on its own relief,
 // and writes public/<snapshot>/town.json.gz.   node --experimental-strip-types scripts/town/bake.mjs [id ...] [--relief=folder] [--to=folder]
+import { couracaBank } from './couracaBank.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { cityIn } from '../../lib/town/city.ts';
 import { YEARS } from '../../lib/town/years.ts';
+import { project } from '../../cities/project.ts';
 import { baixa1395, besideSantiago1395, gateWalls1395, marketPlots1395 } from './baixa1395.mjs';
 import { PUBLIC, groundOf } from './ground.mjs';
 import { joined } from './ends.mjs';
@@ -62,6 +64,7 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
   const plots = detailHouses(fitMedievalWalls(lots, year, ground), year, ground, sampleWalls);
   const houses = year === 1395 ? marketPlots1395(plots, ground) : marketHouses(plots, year, ground);
   const town = { year, streets: ribelaRoad(figueirinhas(calcadaStreets(throughPortagem(detailStreets(fitted(now.streets, houses, year), year, houses), monuments), year), year), now.walls, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
+  couracaBank(town);
   if (year === 1395) {
     town.streets = baixa1395(town.streets, houses);
     town.walls = gateWalls1395(town.walls);
@@ -75,10 +78,31 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
   result.houseEvidence = result.houses.map(h => lookup(h).code);
   return result;
 }
-/** The relief of a snapshot (RELIEF: this one for all of them; LANDS: a folder of lands not yet in public/); one that has none of its own yet stands on Aeminium's. */
-export const reliefOf = (id) => { if (process.env.RELIEF) return process.env.RELIEF; const lands = `${process.env.LANDS}/${id}/dem/14`; if (process.env.LANDS && existsSync(lands)) return lands; const own = `${PUBLIC}/${id}/dem/14`; return existsSync(own) ? own : `${PUBLIC}/aeminium/dem/14`; };
+/** Only known legacy snapshots may share Aeminium's relief. */
+export function reliefOf(id) {
+  if (project || process.env.CITY_BUILD) {
+    const root = project?.settings.assetRoot;
+    if (!root || !/^\/cities\/[a-z][a-z0-9-]*\/[a-f0-9]{16}$/.test(root) ||
+        !project.settings.timeline.some(s => s.id === id) || !/^[a-z][a-z0-9-]*$/.test(id))
+      throw new Error('Unknown city relief: ' + id);
+    const key = process.env.CITY_BUILD;
+    if (key && root !== '/cities/' + key) throw new Error('Wrong city relief');
+    const base = key ? '.city-cache/' + key + '/public' : PUBLIC;
+    const folder = base + root + '/' + id + '/dem/' + project.settings.geography.nearZoom;
+    if (!existsSync(folder)) throw new Error('Missing city relief: ' + folder);
+    return folder;
+  }
+  if (process.env.RELIEF) return process.env.RELIEF;
+  const lands = `${process.env.LANDS}/${id}/dem/14`;
+  if (process.env.LANDS && existsSync(lands)) return lands;
+  const own = `${PUBLIC}/${id}/dem/14`;
+  if (existsSync(own)) return own;
+  if (!YEARS.some(s => s.id === id)) throw new Error('Unknown legacy relief: ' + id);
+  return `${PUBLIC}/aeminium/dem/14`;
+}
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('scripts/town/bake.mjs')) {
+  if (project || process.env.CITY_BUILD) throw new Error('Use scripts/city.ts for a portable town');
   const option = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3), asked = process.argv.slice(2).filter((a) => !a.startsWith('--')), city = readCity();
   process.env.AFTER ??= option('to') ?? '';
   for (const { id, year } of bakeOrder(YEARS)) {

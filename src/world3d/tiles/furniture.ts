@@ -1,3 +1,4 @@
+import { inRing } from '../../geometry/planar.ts';
 // Street furniture from the map data, worked out per tile in the worker: statues
 // on pedestals, fountains, bus shelters, and the white lines and goals of sports
 // pitches. The data gives a kind, a name and a point (or a pitch's outline), not
@@ -188,15 +189,6 @@ function boundingRect(ring: [number, number][]): Rect | null {
   return best;
 }
 
-function inside(x: number, z: number, ring: [number, number][]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
-}
-
 /**
  * White lines on every pitch outline: football, tennis or a court for the rest,
  * by the sport of a pitch point inside it or else by its size; goals on football
@@ -226,11 +218,11 @@ function pitches(vt: VectorTile, span: number, metersScale: number, out: Furnitu
     if (!ring || ring.length < 4) continue;
     const rect = boundingRect(ring);
     if (rect && cls === 'pitch') rects.push(rect);
-    if (rect && cls === 'stadium' && (rect.length > 130 * toMerc || rect.width > 95 * toMerc || rects.some(r => inside(r.cx, r.cz, ring)))) continue;
+    if (rect && cls === 'stadium' && (rect.length > 130 * toMerc || rect.width > 95 * toMerc || rects.some(r => inRing(r.cx, r.cz, ring)))) continue;
     if (!rect || rect.cx < 0 || rect.cz < 0 || rect.cx >= span || rect.cz >= span) continue; // the tile holding the middle draws it
     const L = rect.length / toMerc, W = rect.width / toMerc; // meters
     if (L < 12 || W < 6) continue;
-    const sport = sports.find((s) => inside(s.x, s.z, ring))?.sport ?? '';
+    const sport = sports.find((s) => inRing(s.x, s.z, ring))?.sport ?? '';
     const kind = /soccer|football|rugby/.test(sport) || (cls === 'stadium') || (!sport && L >= 60) ? 'football'
       : /tennis|padel/.test(sport) || (!sport && L < 40 && W < 22) ? 'tennis' : 'court';
     markings(rect, L, W, kind, toMerc, out);

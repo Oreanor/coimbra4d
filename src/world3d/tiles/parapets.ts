@@ -1,5 +1,7 @@
 import earcut from 'earcut';
-import { ONE_SURFACE, type RoadPoint as Pt } from './roadNetwork.ts';
+import type { RoadPoint as Pt } from './roadNetwork.ts';
+import { ONE_SURFACE, PARAPET, PARAPET_WIDTH } from './bridgeDimensions.ts';
+export { PARAPET, PARAPET_WIDTH } from './bridgeDimensions.ts';
 
 type Color = [number, number, number];
 type Corner = [number, number, number, number];
@@ -13,8 +15,6 @@ type Mesh = {
   bridgeSolids: number[];
   parapets: Parapet[];
 };
-export const PARAPET = 0.75;
-export const PARAPET_WIDTH = 0.3;
 const BASE = 0.05;
 /** Ends of one wall can differ by a rounding or by the two cross sections that cut it. */
 const WELD = 0.35;

@@ -26,7 +26,7 @@ test('the land is still known by the engine’s own names', () => {
   for (const name of ['aGround', 'aColor', 'aEdge']) assert.ok(tiles.includes(`setAttribute('${name}'`), name);
   for (const word of ['uMown: { value: 0 }', 'uMown: { value: 1 }', 'uSand: { value:', '...lampMapUniform()']) assert.ok(materials.includes(word), word);
   // (its own lawns are left out)
-  assert.match(read('../lib/PlaceMap.ts'), /groundCover: \{ radius: 0, density: 0 \}/);
+  assert.match(read('../lib/looks/level.ts'), /groundCover: \{ radius: 0, density: 0 \}/);
   const common = read('../src/world3d/map/shaders/common.ts') + read('../src/world3d/map/shaders/skyLight.ts') + read('../src/world3d/map/shaders/headlights.ts') + read('../src/world3d/map/sunShadow.ts');
   for (const word of [/float vnoise\(vec2/, /float sunLight\(vec3 \w+, vec3 \w+\)/, /vec3 moonSurface\(vec3/, /vec3 fogged\(vec3 \w+, vec3 \w+\)/, /float shadeSky\(float/, /vec3 headlight\(vec3 \w+, vec3 \w+\)/, /vec3 toLinear\(vec3/]) assert.match(common, word);
 });

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { LngLat } from '../src/world3d/mercator.ts';
 import { mercatorPerMeter } from '../src/world3d/map/camera.ts';
 import { METERS_PER_DEGREE } from '../src/game/meters.ts';
-import { NEAR_AT, NEAR_REACH } from './coimbra.ts';
+import { NEAR_AT, NEAR_REACH } from '../cities/active.ts';
 import { DECK_DEPTH, deckStop } from './FreeEye.ts';
 import { HOME01, TOWN_SPAN, toLngLat, townAt } from './town/coordinates.ts';
 import { PlaceMap, type Inside, type PlaceOptions } from './PlaceMap.ts';
@@ -10,6 +10,7 @@ import type { Volume } from './town/markers.ts';
 import { ageOf, aged, countAges, type HouseAge } from './town/ages.ts';
 import type { Ground, House, Monument, Town as TownData } from './town/city.ts';
 import { countTrust, type Evidence, type HouseLayer, type TrustCounts } from './town/trust.ts';
+import { project } from '../cities/project.ts';
 import { gardenLevel } from './town/monuments/gardenPlan.ts';
 import { cruzGallery, cruzInterior, cruzLevel } from './town/monuments/cruzLevels.ts';
 import { Solids } from './town/solids.ts';
@@ -77,7 +78,7 @@ export class TownMap extends PlaceMap {
     this.wantsTown = !!town;
     this.quiet = !!rest.beside;
     const { world } = this, inside = this as unknown as Inside;
-    world.options.grid = GRID[rest.level ?? 'medium'];
+    world.options.grid = GRID.medium; // (on every level: looks/level.ts)
     const origin = world.setOrigin.bind(world), follow = (x01: number, y01: number, metres: number) => {
       const scale = metres / TOWN_SPAN;
       this.matrix.makeScale(scale, 1, scale).setPosition((HOME01[0] - x01) * metres, 0, (HOME01[1] - y01) * metres);
@@ -163,10 +164,12 @@ export class TownMap extends PlaceMap {
     let land = super.floorAt(at, from);
     if (!this.decks.length && !this.solids) return land;
     const [east, south] = townAt(at);
-    if (this.data && cruzInterior(east, south, this.data.year)) {
+    if (!project && this.data && cruzInterior(east, south, this.data.year)) {
       const paving = cruzGallery(east, south, this.data.year, from) ?? cruzLevel(east, south, this.data.year);
       if (paving != null) land = paving;
     }
+    const cloister=this.solids?.cloisterFloor(east,south,from);
+    if(cloister!=null)return cloister;
     if (this.solids) land = this.solids.raisedFloor(east, south, land, this.entryGround);
     for (const deck of this.decks) { const h = deck(east, south); if (h != null && (land == null || h > land) && (from == null || from > h - DECK_DEPTH)) return h; }
     const street = this.town?.streetFloor(east, south);
@@ -228,8 +231,12 @@ export class TownMap extends PlaceMap {
 
   yearsAt(x: number, y: number): HouseAge | null { return ageOf(this.pickHouse(x, y)); }
   evidenceAt(x: number, y: number): Evidence | null {
+    return this.houseEvidenceAt(x, y)?.location ?? null;
+  }
+  houseEvidenceAt(x: number, y: number) {
     const house = this.pickHouse(x, y);
-    return house && this.data ? this.data.houseEvidence?.[this.data.houses.indexOf(house)] ?? null : null;
+    const location = house && this.data && this.data.houseEvidence?.[this.data.houses.indexOf(house)];
+    return location && house ? { location, objectId: house.objectId } : null;
   }
 
   /** The building under a point of the screen: the first one the look meets, if no hill lies in front of it. */
@@ -270,11 +277,11 @@ export class TownMap extends PlaceMap {
       const { streets, year } = this.data;
       // On the bank above Manga the source DEM differs from the display
       // triangles by up to 3.5 m. Neither tree stands on a garden deck.
-      if (year === 2026) this.plants.placeRoots((x, z) =>
+      if (!project && year === 2026) this.plants.placeRoots((x, z) =>
         x > -186 && x < -166 && z > -207 && z < -192 ? heights(x, z) - .08 : null);
       // (and the terraces of the Botanical Garden, which bring their own ground: the land lies metres under them)
       this.bridges = streets.filter(s => s.kind === 'bridge').map(s => this.deckOf!(s, heights, streets, year));
-      this.decks = [...this.bridges, (x, z) => gardenLevel(x, z, year), (x, z) => cruzLevel(x, z, year)];
+      this.decks = project ? this.bridges : [...this.bridges, (x, z) => gardenLevel(x, z, year), (x, z) => cruzLevel(x, z, year)];
       if (this.houseLayer) this.showHouses(this.houseLayer);
       this.town.place(this.matrix);
       // jumpTo has already set the camera. Do not wait for shader linking

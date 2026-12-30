@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import catalogue from '../../data/stars.json' with { type: 'json' };
 import { GALACTIC, skyTurn } from '../../src/world3d/map/stars.ts';
-import { momentOf } from '../summerClock.ts';
 
 const DEG = Math.PI / 180;
 const ARCSEC = DEG / 3600;
@@ -25,7 +24,7 @@ export function sidereal(date: Date, longitude: number) {
   return ((280.46061837 + 360.98564736629 * days + t * t * (0.000387933 - t / 38710000) + longitude) % 360) * DEG;
 }
 
-/** Replace the engine's illustrative field once per map. HYG's east motion already includes cos(dec). */
+/** Replace the engine's illustrative field once per date. HYG's east motion already includes cos(dec). */
 export function fillStars(geometry: THREE.BufferGeometry, years: number) {
   const data = catalogue.stars, n = data.length / 6;
   const positions = new Float32Array(3 * n), magnitudes = new Float32Array(n), colours = new Float32Array(3 * n);
@@ -45,17 +44,23 @@ export function fillStars(geometry: THREE.BufferGeometry, years: number) {
   geometry.setAttribute('aTint', new THREE.BufferAttribute(colours, 3));
 }
 
-/** One turn for the stars and the Milky Way, independent of the shared summer sun and moon. */
-export function summerStars(stars: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>, dome: THREE.ShaderMaterial, year: number) {
-  const years = year + 0.57 - 2000; // late July
-  const epoch = precession(years);
-  fillStars(stars.geometry, years);
+const J2000 = Date.UTC(2000, 0, 1, 12);
+
+/** One turn for the stars and the Milky Way, on the same date as the sun and moon. */
+export function snapshotStars(stars: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>, dome: THREE.ShaderMaterial) {
+  let epochDay = NaN;
+  let epoch = new THREE.Matrix3();
   const turn: THREE.Matrix3 = stars.material.uniforms.uTurn.value;
   const galactic: THREE.Matrix3 = dome.uniforms.uGalactic.value;
   const inverse = new THREE.Matrix3();
-  return (hour: number, clockLongitude: number, [lng, lat]: readonly [number, number]) => {
-    if (!stars.visible) return;
-    const date = momentOf(hour, clockLongitude, year);
+  return (date: Date, [lng, lat]: readonly [number, number]) => {
+    const day = Math.floor(date.getTime() / 86400000);
+    if (day !== epochDay) {
+      epochDay = day;
+      const years = (day + 0.5 - J2000 / 86400000) / 365.25;
+      epoch = precession(years);
+      fillStars(stars.geometry, years);
+    }
     skyTurn(sidereal(date, lng), lat * DEG, turn).multiply(epoch);
     galactic.copy(GALACTIC).multiply(inverse.copy(turn).transpose());
   };

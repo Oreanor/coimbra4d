@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { LANGS, type Lang } from '@/i18n/messages';
+import { LANGS, type Lang } from '@/i18n/locale';
 import { readStory, voicesFor, type VoiceChoice } from '../lib/narration';
-import { say, UI } from '../lib/texts';
+import { say, UI } from '../lib/uiText';
 
 function useNarrator(lang: Lang, preference: VoiceChoice, year: number) {
   const locale = LANGS.find(it => it.id === lang)!.locale;

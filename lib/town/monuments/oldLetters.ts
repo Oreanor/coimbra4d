@@ -39,7 +39,15 @@ function joints(f: Facade, u0: number, u1: number, y0: number, y1: number, holes
   }
 }
 /** Ledges along a face: [bottom, top, how far out]. */
-const ledges = (f: Facade, u0: number, u1: number, list: readonly (readonly [number, number, number])[], d = 0) => { f.kit.material = 'stone'; for (const [a, b, o] of list) f.block(u0, u1, a, b, d, d + o); };
+const ledges = (f: Facade, u0: number, u1: number, list: readonly (readonly [number, number, number])[], d = 0) => { 
+  f.kit.material = 'stone';
+  for (const [a, b, projection] of list) {
+    // At a shared course only the wider stone has an exposed edge.
+    const top = !list.some(([base, , depth]) => base === b && depth >= projection);
+    const bottom = !list.some(([, end, depth]) => end === a && depth >= projection);
+    f.block(u0, u1, a, b, d, d + projection, top, bottom);
+  }
+};
 /** The great beam under the attic: beam, frieze and cornice. */
 const MAIN = [[10.9, 11.25, 0.16], [11.25, 11.85, 0.1], [11.85, CORNICE, 0.6]] as const;
 const farBeam = [[10.9, CORNICE, 0.45]] as const;
@@ -211,7 +219,8 @@ function garden(kit: MeshKit, ground: Ground, detail: Detail) {
   kit.material = 'paving'; flat(kit, [-WIDE, SET, WIDE, TERRACE], 0);
   const t = facade(kit, 0, TERRACE, 0, 1); kit.material = 'kerb'; t.panel(-WIDE, WIDE, foot, 0, 0);
   const patch = (x0: number, x1: number, z0: number, z1: number) => {
-    const n = detail === 0 ? 3 : 1; kit.material = 'lawn';
+    // The upper side strips are planes. Downhill, sample both ends and the midpoint.
+    const n = detail === 0 && z1 > TERRACE ? 2 : 1; kit.material = 'lawn';
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = x0 + (x1 - x0) * i / n, b = x0 + (x1 - x0) * (i + 1) / n, c = z0 + (z1 - z0) * j / n, d = z0 + (z1 - z0) * (j + 1) / n; kit.quad(v3(a, y(a, c), c), v3(b, y(b, c), c), v3(b, y(b, d), d), v3(a, y(a, d), d), UP); }
   };
   /** a white kerb along a lawn's edge, down into the ground */

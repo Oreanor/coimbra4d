@@ -1,6 +1,8 @@
+import { NEIVA_BAYS, NEIVA_ROOF } from './neiva.ts';
 import { v3 } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail, MeshKit } from './build.ts';
 import type { Ground, House, HouseFront, P } from './city.ts';
+import { CHIADO_SPAN, CHIADO_STOREYS } from './chiado.ts';
 import { PAINTED } from './frontColours.ts';
 import type { Hole, Look, Side } from './houses.ts';
 import { liftOf, pavingOf } from './paving.ts';
@@ -40,6 +42,47 @@ export const onCalcada = (h: Pick<House, 'at' | 'turn'>): boolean => looksOn(h.a
 
 type Front = HouseFront & { at: P; to?: number; /** its paint is known from then on only */ paint?: number };
 const FRONTS: readonly Front[] = [
+  // 1154, palace of Bandeira de Neiva, Rua Fernandes Tomás 76–80, built 1840–1859 (commons, Rua Fernandes Tomás 01 and Rua da Estrela 04, 2025).
+  // Its pediment, urns and pilasters are in neiva.ts. White paint in 1873 is taken over from 2025.
+  // From 2026 on the same front stands in olimpio-matematica-2026.json: an entry here would shut out the survey of its roof.
+  { at: [-256.05, 172.81], from:1860, to:2026, whole:true, paint:1860, profile:{ eaves:NEIVA_ROOF.eaves, ridge:NEIVA_ROOF.ridge }, bays:7, wall:'white', pane:'sash', railFinish:'wine', frontParapet:.62, roof:'eaves', storeyWeights:[4.35,4.2,4.4],
+    rows:['-ww-lll-ww-','-ll-lll-ll-'], upperWeights:NEIVA_BAYS, upperTop:2.75, balconyLights:[2,3],
+    balconyDetail:{2:{pattern:'scroll'},3:{pattern:'scroll'}},
+    ground:'-Gw-wdw-wd-', groundWeights:NEIVA_BAYS, entryHeads:'-aa-aoa-aa-', entryWidths:{2:2.05,6:1.3,10:1.15}, entryHeights:{2:3.05,3:2.7,5:2.7,6:3.1,7:2.7,9:2.7,10:3}, shop:'wine' },
+  // 3002 and 3699, either side of the Chiado, off the same pictures of 2025.
+  { at: [-284.2, 57], from:2026, to:2027, bays:4, wall:'yellow', bare:true, pane:'casement', railFinish:'ironWhite',
+    rows:['wwww','llll','wwww','wwww'], balconyDetail:{3:{corbels:4}}, ground:'dss', groundWeights:[.8,1,1], shop:'wine' },
+  { at: [-281.4, 37.2], from:2026, to:2027, bays:3, wall:'limeGrey', bare:true, pane:'casement', railFinish:'wine',
+    rows:['sss','j-j','j-j','w-w','sss','---'], ground:'dsds', groundWeights:[.6,1.2,.6,1.2], shop:'wine' },
+  // 6841, on the right of A Brasileira (commons-a-brasileira-219234d). Its open eaves are in borgesCorner.ts.
+  { at: [-298.96, 104.54], from:2026, to:2027, bays:2, wall:'plaster', pane:'casement', rise:.3, frame:'oxblood',
+    rows:['ww','ll','ww','ll'], balconyDetail:{3:{pattern:'rings',corbels:4}}, ground:'ds', groundWeights:[.7,1.6], shop:'oxblood' },
+  // 1373, seven bays with two balconies over the middle three (panoramio-1280, 2014, from in front of nº 138 northwards).
+  { at: [-292.2, 114.95], from:2026, to:2027, bays:7, wall:'pink', pane:'casement', rise:.28, rowRise:[0,.28,.28,.28,.28], belts:'stone',
+    rows:['wwwwwww','wwlllww','wwwwwww','wwlllww','wwwwwww'], storeyWeights:[4,2.5,3.35,3.3,3.3,3.05],
+    balconyDetail:{3:{corbels:4},5:{corbels:4}}, ground:'sdssds', groundWeights:[1.3,.7,1.3,1.3,.7,1.3], shop:'timber' },
+  // 2442, Edifício Chiado. Its ironwork is in chiado.ts.
+  { at: [-282.85, 47.61], from:2026, to:2027, bays:1, wall:'rose', bare:true, rows:['T','T','T','T'],
+    curtains:[{span:CHIADO_SPAN as [number,number],panes:3,frame:'wine',recess:.62}], storeyWeights:CHIADO_STOREYS,
+    ground:'dsdsd', groundWeights:[.95,2.75,1.25,2.75,.95], shop:'wine', shopfronts:{
+      1:{transom:true}, 2:{display:1,transom:true}, 3:{transom:true}, 4:{display:1,transom:true}, 5:{transom:true}} },
+  // Ferreira Borges, looking north towards São Tiago. Only the current
+  // elevation uses this photograph (dossiers/today/ferreira-borges).
+  { at: [-279, -12.4], from: 2026, to: 2027, bays: 1, wall: 'red', bare: true,
+    rows: ['T','T','T'], curtains: [{span:[.055,.945], panes:6, frame:'iron', transom:.74, height:[.24,.86]}] },
+  { at: [-279.8, -6.5], from: 2026, to: 2027, bays: 2, wall: 'plaster', bare: true, pane: 'casement',
+    rows: ['rr','rr','rr','rr'], upperHalf:.86, paneGrid:{2:[3,1],3:[3,1],4:[3,1],5:[3,1]} },
+  { at: [-280.4, -2], from: 2026, to: 2027, bays: 2, wall: 'rose', arches:true, ground:'ds',
+    groundWeights:[.39,.61], entryHeads:'aa', rows:['ww','ww','ww','ww'], rowRise:[.36,0,0,0], pane:'casement' },
+  { at: [-280.4, 1.9], from: 2026, to: 2027, bays: 2, wall: 'white', up:'lw' },
+  // 4689. The joinery survives the change of use. Keep the displays empty.
+  { at: [-290.1, 96.7], from:2026, to:2027, bays:3, up:'wlw', wall:'plaster', rise:.3, arches:true,
+    shop:'oxblood', panels:true, ground:'sds', entryHeads:'aaa', groundWeights:[1,.94,1],
+    entryHeights:{1:3.1,2:3.1,3:3.1}, shopfronts:{
+      1:{display:1,transom:true,apron:'oxblood',bottomRail:true},
+      2:{leaf:'panelPair',transom:true},
+      3:{display:1,transom:true,apron:'oxblood',bottomRail:true}
+    } },
   // the east side, from the gate of Almedina southwards
   { at: [-277.1, -23], from: 1905, bays: 5, up: 'wlww', wall: 'plaster', rise: 0.28, pane: 'casement' },
   { at: [-279, -12.4], from: 1955, bays: 1, up: 'r', wall: 'red', bare: true },

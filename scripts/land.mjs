@@ -1,4 +1,4 @@
-// The bare land of the Coimbra timeline (lib/coimbra.ts), first of all for Aeminium: relief, river, plants.
+// The bare land of the Coimbra timeline (cities/coimbra/settings.ts), first of all for Aeminium: relief, river, plants.
 // Writes public/<snapshot>/14/x/y.pbf (the near tiles and one round them, which the near ones look at),
 // their relief beside them (…/dem/14/x/y.png), and public/far.bin.gz (the land from there to the horizon).
 //
@@ -15,9 +15,14 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { VectorTile } from '@mapbox/vector-tile';
-import { PbfReader, PbfWriter } from 'pbf';
+import { PbfReader } from 'pbf';
+import { areaOf, clip, encode } from './city/mvt.mjs';
+import { project } from '../cities/project.ts';
+if (project || process.env.CITY_BUILD) throw new Error('Use scripts/city.ts for portable terrain');
 import sharp from 'sharp';
-import { FAR_PLANES, FAR_STEP, FORUM, HOME, NEAR_ZOOM, RINGS, nearTiles, ringSide } from '../lib/coimbra.ts';
+import { CITY_ORIGIN, NEAR_ZOOM, RINGS } from '../cities/active.ts';
+import { FAR_PLANES, FAR_STEP, HOME, nearTiles, ringSide } from '../lib/cityGrid.ts';
+import { TILES_PER_AXIS as N, TILE_METRES as TILE } from '../lib/town/coordinates.ts';
 import { ROUND, SOWN, isSown, offReach } from '../lib/reach.ts';
 import { cityIn } from '../lib/town/city.ts';
 import { YEARS } from '../lib/town/years.ts';
@@ -26,7 +31,9 @@ import { courtCrowns } from './town/courts.mjs';
 import { canopyHeights } from './town/lidar.mjs';
 import { informaticsGround } from './town/informatics.mjs';
 import { SPECIES } from '../lib/species.ts';
-import { groundsOf, roadway, sown } from '../lib/town/greens.ts';
+import { box, bySquares, inside2, offLine, piecesBy, planOf } from './town/landIndex.mjs';
+import { fileCoordinate, plantClearance, roadRadius } from './town/plantClearance.mjs';
+import { groundsOf, sown } from '../lib/town/greens.ts';
 import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
 import { oldLand } from './oldLand.mjs';
 import { bentoGround } from './town/bentoGround.mjs';
@@ -44,7 +51,7 @@ import { pavedOf } from '../lib/town/yards.ts';
 
 const said = process.argv.slice(2), cache = said.find((a) => !a.startsWith('--')) ?? fileURLToPath(new URL('../node_modules/.cache/coimbra-land', import.meta.url));
 const out = said.find((a) => a.startsWith('--to='))?.slice(5) ?? fileURLToPath(new URL('../public', import.meta.url)),
-  snapshot = YEARS.find((y) => y.id === (said.find((a) => a.startsWith('--snapshot='))?.slice(11) ?? YEARS[0].id)), { year } = snapshot, old = oldLand(FORUM, year);
+  snapshot = YEARS.find((y) => y.id === (said.find((a) => a.startsWith('--snapshot='))?.slice(11) ?? YEARS[0].id)), { year } = snapshot, old = oldLand(CITY_ORIGIN, year);
 mkdirSync(cache, { recursive: true });
 
 // ---- downloads ---------------------------------------------------------------
@@ -75,8 +82,8 @@ const vector = async (z, x, y) => {
 
 // ---- places ------------------------------------------------------------------
 // Everything below is in near tiles from the north-west corner of the world: u east, v south.
-const N = 2 ** NEAR_ZOOM, lat = FORUM[1] * Math.PI / 180, TILE = 40_075_016.7 * Math.cos(lat) / N;
-const forum = [(FORUM[0] + 180) / 360 * N, (1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * N];
+const lat = CITY_ORIGIN[1] * Math.PI / 180;
+const originTile = [(CITY_ORIGIN[0] + 180) / 360 * N, (1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * N];
 
 /** Heights of one zoom over the squares asked for: `ready` them first, then ask at any point. */
 function relief(z) {
@@ -117,8 +124,8 @@ function noise(x, y, cell, k) {
   const u = x / cell, v = y / cell, i = Math.floor(u), j = Math.floor(v), a = smooth(0, 1, u - i), b = smooth(0, 1, v - j);
   return (hash(i, j, k) * (1 - a) + hash(i + 1, j, k) * a) * (1 - b) + (hash(i, j + 1, k) * (1 - a) + hash(i + 1, j + 1, k) * a) * b;
 }
-/** Metres east and south of the forum. */
-const metres = (u, v) => [(u - forum[0]) * TILE, (v - forum[1]) * TILE];
+/** Metres east and south of the city origin. */
+const metres = (u, v) => [(u - originTile[0]) * TILE, (v - originTile[1]) * TILE];
 /** how far out the planted areas (data/greens.json) are asked for, m: over all the near tiles, for past the last tree a wood still has its colour there */
 const GREENS = 5400;
 /** How much of the wood has been cleared for fields and firewood by this year: A GUESS; today it has come back. */
@@ -263,7 +270,7 @@ const arms = (year < DUG_BED ? old.arms : []).map(({ width, points }) => ({ widt
 /** how wide an arm is at a place, m: it swells and narrows */
 const wideAt = (width, x, y) => width * (0.72 + 0.56 * noise(x, y, 330, 31));
 for (const { width, way } of arms) for (const [x, y] of way) {
-  const half = wideAt(width, x, y) / 2 / fstep, ci = (forum[0] + x / TILE - X0) * FS + FPAD, cj = (forum[1] + y / TILE - Y0) * FS + FPAD;
+  const half = wideAt(width, x, y) / 2 / fstep, ci = (originTile[0] + x / TILE - X0) * FS + FPAD, cj = (originTile[1] + y / TILE - Y0) * FS + FPAD;
   for (let j = Math.max(0, Math.ceil(cj - half)); j <= Math.min(frows - 1, cj + half); j++) for (let i = Math.max(0, Math.ceil(ci - half)); i <= Math.min(fcols - 1, ci + half); i++) if ((i - ci) ** 2 + (j - cj) ** 2 <= half * half) sheet[j * fcols + i] = 1;
 }
 // first every gap narrower than twice this is filled, so the weir's teeth and the bridges' heads go, then every spit
@@ -387,11 +394,11 @@ const smoothHeights = soften(bareGround(found), 2), plains = plainOnly(smoothHei
 const atPixel = (grid, u, v) => { const x = (u - X0) * PX - 0.5, y = (v - Y0) * PX - 0.5, i = Math.max(0, Math.min(dw - 2, Math.floor(x))), j = Math.max(0, Math.min(dh - 2, Math.floor(y))), a = x - i, b = y - j, m = j * dw + i; return (grid[m] * (1 - a) + grid[m + 1] * a) * (1 - b) + (grid[m + dw] * (1 - a) + grid[m + dw + 1] * a) * b; };
 /** Today's land without its works (on the plain the dykes, the railway and the avenues go; on the slopes the land's own ridges stay) and without what the river has laid down since. */
 const unworked = (h, broad, at) => h + (broad - h) * (1 - smooth(4, 13, broad - at.today)), bareAt = (x, y, h, broad, at) => old.unfilled(x, y, unworked(h, broad, at), at);
-old.carry((x, y) => { const u = forum[0] + x / TILE, v = forum[1] + y / TILE; return unworked(atPixel(smoothHeights, u, v), atPixel(plains, u, v), old.valley(x, y)); });
+old.carry((x, y) => { const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE; return unworked(atPixel(smoothHeights, u, v), atPixel(plains, u, v), old.valley(x, y)); });
 /** what the known levels of the year have to add to it */
-const missing = old.beyond((x, y) => { const u = forum[0] + x / TILE, v = forum[1] + y / TILE; return bareAt(x, y, atPixel(smoothHeights, u, v), atPixel(plains, u, v), old.valley(x, y)); });
+const missing = old.beyond((x, y) => { const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE; return bareAt(x, y, atPixel(smoothHeights, u, v), atPixel(plains, u, v), old.valley(x, y)); });
 for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) {
-  const m = j * dw + i, d = offShore[m], x = (X0 + (i + 0.5) / PX - forum[0]) * TILE, y = (Y0 + (j + 0.5) / PX - forum[1]) * TILE;
+  const m = j * dw + i, d = offShore[m], x = (X0 + (i + 0.5) / PX - originTile[0]) * TILE, y = (Y0 + (j + 0.5) / PX - originTile[1]) * TILE;
   const at = old.valley(x, y), town = old.onHill(x, y), level = at.water, spare = Math.min(1, (at.plain - level) / 5);
   let h = bareAt(x, y, smoothHeights[m], plains[m], at);
   h = Math.max(h + missing(x, y), Math.min(h, at.plain));
@@ -414,7 +421,7 @@ for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) {
 }
 // the brook in its little ravine
 for (const [x, y] of brook) {
-  const ci = (forum[0] + x / TILE - X0) * PX - 0.5, cj = (forum[1] + y / TILE - Y0) * PX - 0.5;
+  const ci = (originTile[0] + x / TILE - X0) * PX - 0.5, cj = (originTile[1] + y / TILE - Y0) * PX - 0.5;
   for (let j = Math.floor(cj) - 3; j <= cj + 3; j++) for (let i = Math.floor(ci) - 3; i <= ci + 3; i++) {
     const m = j * dw + i, d = Math.hypot(i - ci, j - cj) * fall;
     if (m >= 0 && m < dem.length && offShore[m] > 4) ravine.set(m, Math.max(ravine.get(m) ?? 0, 1.6 * Math.exp(-((d / 9) ** 2)) * smooth(4, 30, offShore[m])));
@@ -424,13 +431,13 @@ for (const [m, deep] of ravine) dem[m] -= deep;
 levels.sort((a, b) => a - b);
 
 // ---- the town on it --------------------------------------------------------------
-const city = readCity(), onLand = (x, y) => atPixel(dem, forum[0] + x / TILE, forum[1] + y / TILE);
+const city = readCity(), onLand = (x, y) => atPixel(dem, originTile[0] + x / TILE, originTile[1] + y / TILE);
 // first the floors, off the land as it is; then the land under each large building is cut down to its floor (lower ground is left: it stands on its walls)
 const buildings = cityIn(city, year).monuments.map((m) => settled(m, onLand));
 /** Every point of the land in and round a building: which, how far out from its walls, where in its own frame. */
 function about(m, each) {
   const [w, d] = m.size, a = m.turn * Math.PI / 180, ox = Math.sin(a), oy = -Math.cos(a), R = Math.hypot(w, d) + 20;
-  const [ci, cj] = [(forum[0] + m.at[0] / TILE - X0) * PX, (forum[1] + m.at[1] / TILE - Y0) * PX], n = Math.ceil(R / fall);
+  const [ci, cj] = [(originTile[0] + m.at[0] / TILE - X0) * PX, (originTile[1] + m.at[1] / TILE - Y0) * PX], n = Math.ceil(R / fall);
   for (let j = Math.max(0, Math.floor(cj - n)); j <= Math.min(dh - 1, cj + n); j++) for (let i = Math.max(0, Math.floor(ci - n)); i <= Math.min(dw - 1, ci + n); i++) {
     const x = (i + 0.5 - ci) * fall, y = (j + 0.5 - cj) * fall, out = x * ox + y * oy, along = Math.abs(x * oy - y * ox), off = Math.hypot(Math.max(0, along - w / 2), Math.max(0, out, -d - out));
     each(j * dw + i, off, x * oy - y * ox, out);
@@ -442,12 +449,12 @@ for (const m of buildings) if (!m.floorFrom) about(m, (k, off, x, z) => { const 
 // (a street or a square was there first: a church low on the slope has its back against the street above it, no pit in that street; and a neighbour keeps the ground it stands on, with a strip along its walls)
 const street = new Float32Array(dem.length), under = new Float32Array(dem.length).fill(-Infinity);
 for (const way of cityIn(city, year).streets) if (way.kind !== 'bridge') {
-  const square = way.kind === 'square', [half, soft] = square ? [1, 6] : [way.width / 2 + 3, way.width / 2 + 8], pixel = (v, c, o) => (forum[c] + v / TILE - o) * PX, ends = way.line.map(([x, y]) => [pixel(x, 0, X0), pixel(y, 1, Y0)]), more = soft / fall + 1;
+  const square = way.kind === 'square', [half, soft] = square ? [1, 6] : [way.width / 2 + 3, way.width / 2 + 8], pixel = (v, c, o) => (originTile[c] + v / TILE - o) * PX, ends = way.line.map(([x, y]) => [pixel(x, 0, X0), pixel(y, 1, Y0)]), more = soft / fall + 1;
   for (const [n, [a, b]] of ends.entries()) {
     const [c, d] = ends[(n + 1) % ends.length]; if (square ? n : n === ends.length - 1) continue;
     const [i0, i1, j0, j1] = square ? [Math.min(...ends.map((e) => e[0])), Math.max(...ends.map((e) => e[0])), Math.min(...ends.map((e) => e[1])), Math.max(...ends.map((e) => e[1]))] : [Math.min(a, c), Math.max(a, c), Math.min(b, d), Math.max(b, d)];
     for (let j = Math.max(0, Math.floor(j0 - more)); j <= Math.min(dh - 1, j1 + more); j++) for (let i = Math.max(0, Math.floor(i0 - more)); i <= Math.min(dw - 1, i1 + more); i++) {
-      const x = ((i + 0.5) / PX + X0 - forum[0]) * TILE, y = ((j + 0.5) / PX + Y0 - forum[1]) * TILE, k = j * dw + i;
+      const x = ((i + 0.5) / PX + X0 - originTile[0]) * TILE, y = ((j + 0.5) / PX + Y0 - originTile[1]) * TILE, k = j * dw + i;
       const off = !square ? offLine(x, y, way.line[n], way.line[n + 1]) : inside2(x, y, way.line) ? 0 : Math.min(...way.line.map((p, q) => offLine(x, y, p, way.line[(q + 1) % way.line.length])));
       street[k] = Math.max(street[k], 1 - smooth(half, soft, off));
     }
@@ -471,7 +478,7 @@ for (const m of buildings) if (m.look?.pad !== false && (m.size[1] >= 12 || sunk
 }
 // the slope the forum was built into, as the drawings of the digs have it: here the land is also raised, on the south, which the cut above never does
 for (const m of buildings) if (m.id === 'forum' || m.id === 'forum-late') {
-  const a = m.turn * Math.PI / 180, ox = Math.sin(a), oy = -Math.cos(a), [ci, cj] = [(forum[0] + m.at[0] / TILE - X0) * PX, (forum[1] + m.at[1] / TILE - Y0) * PX], n = Math.ceil(100 / fall);
+  const a = m.turn * Math.PI / 180, ox = Math.sin(a), oy = -Math.cos(a), [ci, cj] = [(originTile[0] + m.at[0] / TILE - X0) * PX, (originTile[1] + m.at[1] / TILE - Y0) * PX], n = Math.ceil(100 / fall);
   for (let j = Math.max(0, Math.floor(cj - n)); j <= Math.min(dh - 1, cj + n); j++) for (let i = Math.max(0, Math.floor(ci - n)); i <= Math.min(dw - 1, ci + n); i++) {
     const x = (i + 0.5 - ci) * fall, y = (j + 0.5 - cj) * fall, k = j * dw + i, [h, hold] = forumLand(x * oy - y * ox, x * ox + y * oy);
     dem[k] += (m.floor + h - dem[k]) * hold;
@@ -485,27 +492,27 @@ for (const m of buildings) if (m.kind === 'romanTheatre' || m.kind === 'romanAmp
   for (const m of buildings) if (m.look?.pad !== false || m.id === 'forum') about(m, (k, off, x, z) => { const [w, d] = m.size, before = Math.hypot(Math.max(0, Math.abs(x) - Math.min(w / 2, 6)), Math.max(0, z - 2, -1 - z)); free[k] = Math.min(free[k], smooth(0, 3.5, before), Math.max(0.35, smooth(0.5, 3.5, off))); });
   // (and the ground a building has paved itself, look.paved, keeps the levels it is drawn to: it is not raised to the street beside it)
   for (const m of buildings) { const ring = pavedOf(m), more = 4 + fall; if (ring.length < 3) continue;
-    const [i0, i1] = [Math.min, Math.max].map((most, s) => Math.round((forum[0] + (most(...ring.map((p) => p[0])) + (s ? more : -more)) / TILE - X0) * PX)), [j0, j1] = [Math.min, Math.max].map((most, s) => Math.round((forum[1] + (most(...ring.map((p) => p[1])) + (s ? more : -more)) / TILE - Y0) * PX));
-    for (let j = Math.max(0, j0); j <= Math.min(dh - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(dw - 1, i1); i++) { const x = ((i + 0.5) / PX + X0 - forum[0]) * TILE, y = ((j + 0.5) / PX + Y0 - forum[1]) * TILE, off = inside2(x, y, ring) ? 0 : Math.min(...ring.map((p, q) => offLine(x, y, p, ring[(q + 1) % ring.length]))); free[j * dw + i] = Math.min(free[j * dw + i], smooth(0, 4, off)); }
+    const [i0, i1] = [Math.min, Math.max].map((most, s) => Math.round((originTile[0] + (most(...ring.map((p) => p[0])) + (s ? more : -more)) / TILE - X0) * PX)), [j0, j1] = [Math.min, Math.max].map((most, s) => Math.round((originTile[1] + (most(...ring.map((p) => p[1])) + (s ? more : -more)) / TILE - Y0) * PX));
+    for (let j = Math.max(0, j0); j <= Math.min(dh - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(dw - 1, i1); i++) { const x = ((i + 0.5) / PX + X0 - originTile[0]) * TILE, y = ((j + 0.5) / PX + Y0 - originTile[1]) * TILE, off = inside2(x, y, ring) ? 0 : Math.min(...ring.map((p, q) => offLine(x, y, p, ring[(q + 1) % ring.length]))); free[j * dw + i] = Math.min(free[j * dw + i], smooth(0, 4, off)); }
   }
   for (let k = 0; k < free.length; k++) free[k] *= smooth(6, 26, offShore[k]);
   // (nor the bed of a brook under a small bridge)
   for (const { line } of ways.filter((way) => way.kind === 'bridge')) {
-    const p = line[0], q = line.at(-1), half = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, [ci, cj] = [(forum[0] + (p[0] + q[0]) / 2 / TILE - X0) * PX, (forum[1] + (p[1] + q[1]) / 2 / TILE - Y0) * PX], n = Math.ceil(half / fall);
+    const p = line[0], q = line.at(-1), half = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, [ci, cj] = [(originTile[0] + (p[0] + q[0]) / 2 / TILE - X0) * PX, (originTile[1] + (p[1] + q[1]) / 2 / TILE - Y0) * PX], n = Math.ceil(half / fall);
     for (let j = Math.max(0, Math.floor(cj - n)); j <= Math.min(dh - 1, cj + n); j++) for (let i = Math.max(0, Math.floor(ci - n)); i <= Math.min(dw - 1, ci + n); i++) free[j * dw + i] *= smooth(half * 0.5, half * 0.95, Math.hypot(i + 0.5 - ci, j + 0.5 - cj) * fall);
   }
-  const { off } = layStreets(dem, { dw, px: PX, at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX], metre: fall, ways, free });
+  const { off } = layStreets(dem, { dw, px: PX, at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX], metre: fall, ways, free });
   console.log(`streets: the drawn land off their middles by ${off.map((o) => `${o.mean.toFixed(2)} m, 2 % by over ${o.few.toFixed(1)}, at most ${o.most.toFixed(1)} (${o.grid})`).join('; ')}`);
 }
 // the terraces of the Botanical Garden bring their own ground: the land lies under them, and what grows there stands on them
 const floorAt = (x, y) => gardenLevel(x, y, year);
 if (year >= 1774) {
   const [x0, y0, x1, y1] = GARDEN_BOX, by = piecesBy(cityIn(city, year).streets.filter((way) => way.kind !== 'square'), (way) => way.width / 2);
-  const { up, moved } = pressUnder(dem, { dw, px: PX, at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX], box: [x0 - 16, y0 - 16, x1 + 16, y1 + 16], floor: floorAt, street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
+  const { up, moved } = pressUnder(dem, { dw, px: PX, at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX], box: [x0 - 16, y0 - 16, x1 + 16, y1 + 16], floor: floorAt, street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
   console.log(`land under the garden: at most ${up.toFixed(2)} m through a terrace, a street beside it moved by ${moved.toFixed(2)} m at most`);
 }
 if (year >= 1507) {
-  const u = (forum[0] - X0) * PX, v = (forum[1] - Y0) * PX;
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
   for (let j = Math.floor(v - 293 / fall); j <= v - 155 / fall; j++) {
     for (let i = Math.floor(u - 318 / fall); i <= u - 124 / fall; i++) {
       const k = j * dw + i;
@@ -515,7 +522,7 @@ if (year >= 1507) {
 }
 // Keep the lane below the last arch of the aqueduct clear of terrace fill.
 if (year >= 1570 && year < 1945) {
-  const u = (forum[0] - X0) * PX, v = (forum[1] - Y0) * PX;
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
   for (let j = Math.floor(v + 146 / fall); j <= v + 180 / fall; j++) {
     for (let i = Math.floor(u + 271 / fall); i <= u + 303 / fall; i++) {
       const k = j * dw + i;
@@ -530,7 +537,7 @@ if (year === 2026) {
   const path = courseOf(freitas), pitch = buildings.find(m => m.kind === 'sereiaPitch');
   const by = piecesBy(streets.filter(s => s.kind !== 'square' && s !== freitas), s => s.width / 2);
   const press = (box, floor) => pressUnder(dem, { dw, px: PX, box, floor, step: 1,
-    at: (x, y) => [(forum[0] + x / TILE - X0) * PX, (forum[1] + y / TILE - Y0) * PX],
+    at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX],
     street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
   press([246, 110, 482, 278], (x, z) => {
     const { s, away } = path.nearest([x, z]);
@@ -539,7 +546,7 @@ if (year === 2026) {
   press([672, -188, 831, -53], (x, z) => inside2(x, z, pitch.outline) ? pitch.floor : null);
   // The four south wings of Engenharia Informática meet on a lower terrace
   // (DGT 68.1 m). The coarse hill used to come up through the whole link.
-  const u = (forum[0]-X0)*PX, v = (forum[1]-Y0)*PX;
+  const u = (originTile[0]-X0)*PX, v = (originTile[1]-Y0)*PX;
   for (let j=Math.floor(v+2480/fall); j<=v+2541/fall; j++) {
     for (let i=Math.floor(u+780/fall); i<=u+914/fall; i++) {
       const k = j*dw+i;
@@ -552,7 +559,7 @@ if (year === 2026) {
 // threshold near Santa Justa moves between the two builds.
 function kingdomOnTiles() {
   const packed = dem.map(h => Math.round(h * 16) / 16);
-  return townOf(city, year, (x, y) => atPixel(packed, forum[0] + x / TILE, forum[1] + y / TILE));
+  return townOf(city, year, (x, y) => atPixel(packed, originTile[0] + x / TILE, originTile[1] + y / TILE));
 }
 const town = year === 1185 ? kingdomOnTiles() : townOf({ ...city, monuments: buildings }, year, onLand);
 {
@@ -570,9 +577,6 @@ const mark = (outline, more) => {
     if (inside2(x, y, outline) || outline.some((p, k) => offLine(x, y, p, outline[(k + 1) % outline.length]) < more)) taken[j * WIDE + i] = 1;
   }
 };
-const box = ({ at, turn, w, d }) => { const a = turn * Math.PI / 180, ox = Math.sin(a), oy = -Math.cos(a), p = (u, v) => [at[0] - oy * u - ox * v, at[1] + ox * u - oy * v]; return [p(-w / 2, 0), p(w / 2, 0), p(w / 2, d), p(-w / 2, d)]; };
-/** a building's true outline where it has one: a school round its yards, a bent wall and a stadium fill half their box or less, and trees stand in the rest of it */
-const planOf = (m) => m.outline ?? box({ ...m, w: m.size[0], d: m.size[1] });
 // Reserve the whole plot against procedural planting. Measured stems inside
 // courtyards are checked against the actual inner walls below.
 for (const h of town.houses) mark(h.outline ?? box(h), 2.2);
@@ -592,16 +596,6 @@ const quarters = cityIn(city, year).quarters.filter((q) => q.kind !== 'farms');
   if (mapped) for (const { at: [x, y] } of town.houses) for (let j = Math.floor((y + HALF - 20) / 12); j <= (y + HALF + 20) / 12; j++) for (let i = Math.floor((x + HALF - 20) / 12); i <= (x + HALF + 20) / 12; i++) if (i >= 0 && j >= 0 && i < n && j < n) inTown[j * n + i] = 0;
   spread(inTown, n, 12);
 }
-function inside2(x, y, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
-/** Things sorted into squares of 64 m, `of` giving the box of each: only those whose box comes into a place's square are to be asked there (the town has thousands of houses and streets). */
-function bySquares(things, of) {
-  const all = new Map(), at = (v) => Math.floor(v / 64);
-  for (const o of things) { const [x0, y0, x1, y1] = of(o); for (let j = at(y0); j <= at(y1); j++) for (let i = at(x0); i <= at(x1); i++) { const k = `${i},${j}`, list = all.get(k); if (list) list.push(o); else all.set(k, [o]); } }
-  return (x, y) => all.get(`${at(x)},${at(y)}`) ?? [];
-}
-/** … and the pieces of lines, [from, to, how far from it is still on it]. */
-function piecesBy(ways, far) { return bySquares(ways.flatMap((way) => { const f = far(way); return way.line.slice(1).map((q, i) => [way.line[i], q, f]); }), ([p, q, f]) => [Math.min(p[0], q[0]) - f, Math.min(p[1], q[1]) - f, Math.max(p[0], q[0]) + f, Math.max(p[1], q[1]) + f]); }
-function offLine(x, y, p, q) { const dx = q[0] - p[0], dy = q[1] - p[1], t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - p[0] - dx * t, y - p[1] - dy * t); }
 /** Whether a house, a street, a wall … is there. */
 const isTaken = (x, y) => { const i = Math.floor((x + HALF) / CELL), j = Math.floor((y + HALF) / CELL); return i >= 0 && j >= 0 && i < WIDE && j < WIDE && taken[j * WIDE + i] === 1; };
 /** Whether people live within `reach` m of a place. */
@@ -671,7 +665,7 @@ function outlines(grid, tx, ty, { side: S, pad: PAD, wide: cols, fine } = PLANTS
   }
   return withHoles(rings, 700);
 }
-const areaOf = (r) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1]; return a / 2; };
+
 /** Douglas and Peucker's thinning of a closed line. */
 function simplify(ring, most) {
   if (ring.length < 5) return ring;
@@ -697,26 +691,13 @@ function withHoles(rings, least) {
   return polygons.map((p) => [p.ring, ...p.holes]);
 }
 /** What of a convex shape lies in the tile and a little round it. */
-function clip(shape) {
-  for (const [axis, bound, sign] of [[0, -64, 1], [0, 4160, -1], [1, -64, 1], [1, 4160, -1]]) {
-    const kept = [];
-    shape.forEach((p, i) => {
-      const q = shape[(i + 1) % shape.length], a = (p[axis] - bound) * sign, b = (q[axis] - bound) * sign;
-      if (a >= 0) kept.push(p);
-      if (a * b < 0) kept.push([p[0] + (q[0] - p[0]) * a / (a - b), p[1] + (q[1] - p[1]) * a / (a - b)]);
-    });
-    shape = kept;
-    if (shape.length < 3) return null;
-  }
-  shape = shape.map((p) => p.map(Math.round));
-  return areaOf(shape) < 0 ? shape.reverse() : shape;
-}
+
 function fieldsOf(tx, ty) {
   const [x0, y0] = metres(tx, ty), found = { earth: [], olives: [] };
   for (let j = Math.floor(y0 / FIELD) - 1; j <= (y0 + TILE) / FIELD + 1; j++) for (let i = Math.floor(x0 / FIELD) - 1; i <= (x0 + TILE) / FIELD + 1; i++) {
     const [x, y] = fieldMiddle(i, j), use = fieldUse(i, j, x, y);
     if (use === 'grass') continue;
-    const u = forum[0] + x / TILE, v = forum[1] + y / TILE, c = Math.round(PAD + (u - X0) * S), r = Math.round(PAD + (v - Y0) * S), m = r * cols + c;
+    const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE, c = Math.round(PAD + (u - X0) * S), r = Math.round(PAD + (v - Y0) * S), m = r * cols + c;
     if (c < 0 || r < 0 || c >= cols || r >= rows || marsh[m] > -0.05 || river[m] < 60) continue;
     let shape = [[-FIELD * 2, -FIELD * 2], [FIELD * 2, -FIELD * 2], [FIELD * 2, FIELD * 2], [-FIELD * 2, FIELD * 2]];
     for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) {
@@ -735,25 +716,7 @@ function fieldsOf(tx, ty) {
   return found;
 }
 
-function encode(layers) {
-  const pbf = new PbfWriter(), zig = (v) => (v << 1) ^ (v >> 31);
-  for (const [name, features] of Object.entries(layers)) if (features.length) pbf.writeMessage(3, (_, layer) => {
-    layer.writeStringField(1, name); layer.writeVarintField(5, 4096); layer.writeVarintField(15, 2);
-    const keys = [], values = [], find = (list, value) => { const i = list.indexOf(value); return i < 0 ? list.push(value) - 1 : i; };
-    features.forEach(({ props, rings, lines }, id) => layer.writeMessage(2, (_, f) => {
-      const way = [], tags = []; let x = 0, y = 0;
-      for (const line of rings ?? lines) {
-        line.forEach(([a, b], i) => { if (i < 2) way.push(i ? (line.length - 1) << 3 | 2 : 9); way.push(zig(a - x), zig(b - y)); x = a; y = b; });
-        if (rings) way.push(15);
-      }
-      for (const [k, v] of Object.entries(props)) tags.push(find(keys, k), find(values, v));
-      f.writeVarintField(1, id + 1); f.writePackedVarint(2, tags); f.writeVarintField(3, rings ? 3 : 2); f.writePackedVarint(4, way);
-    }, undefined));
-    for (const k of keys) layer.writeStringField(3, k);
-    for (const v of values) layer.writeMessage(4, (_, w) => w.writeStringField(1, v), undefined);
-  }, undefined);
-  return Buffer.from(pbf.finish());
-}
+
 
 const folder = `${out}/${snapshot.id}/${NEAR_ZOOM}`; let written = 0; const share = { wood: 0, marsh: 0, earth: 0, olives: 0 };
 rmSync(folder, { recursive: true, force: true });
@@ -768,7 +731,7 @@ function apart(line, keep) {
 function piecesIn(way, tx, ty) {
   const pieces = []; let piece = null;
   way.forEach(([x, y], i) => {
-    const p = [Math.round((forum[0] + x / TILE - tx) * 4096), Math.round((forum[1] + y / TILE - ty) * 4096)], here = p.every((q) => q > -200 && q < 4296);
+    const p = [Math.round((originTile[0] + x / TILE - tx) * 4096), Math.round((originTile[1] + y / TILE - ty) * 4096)], here = p.every((q) => q > -200 && q < 4296);
     if (here) { piece ??= []; if (!piece.length || i === way.length - 1 || Math.hypot(p[0] - piece.at(-1)[0], p[1] - piece.at(-1)[1]) > 14) piece.push(p); } else if (piece) { pieces.push(piece); piece = null; }
   });
   if (piece) pieces.push(piece);
@@ -778,7 +741,7 @@ function piecesIn(way, tx, ty) {
 const brooks = [...wanted.values()].flatMap(([tx, ty]) => waters.get(`${tx}/${ty}`).lines.flatMap((l) => l.lines.map(pairs).flatMap((line) => apart(line, ([a, b]) => { const [mx, my] = metres(tx + a / 4096, ty + b / 4096); return !straight(mx, my) && !(l.cls === 'stream' && old.onHill(mx, my)); }))
   .map((line) => { const m = line.map(([a, b]) => metres(tx + a / 4096, ty + b / 4096)); return { tile: `${tx}/${ty}`, cls: l.cls, line, m, of: null, long: m.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - m[i][0], q[1] - m[i][1]), 0), x0: Math.min(...m.map((q) => q[0])), x1: Math.max(...m.map((q) => q[0])), y0: Math.min(...m.map((q) => q[1])), y1: Math.max(...m.map((q) => q[1])) }; }))), heads = [];
 {
-  const touches = ([x, y], b, reach) => x > b.x0 - reach && x < b.x1 + reach && y > b.y0 - reach && y < b.y1 + reach && b.m.slice(1).some((q, i) => offLine(x, y, b.m[i], q) < reach), root = (b) => { while (b.of) b = b.of; return b; }, ends = (b) => [b.m[0], b.m.at(-1)], wet = ([x, y]) => atPixel(offShore, forum[0] + x / TILE, forum[1] + y / TILE) < 15;
+  const touches = ([x, y], b, reach) => x > b.x0 - reach && x < b.x1 + reach && y > b.y0 - reach && y < b.y1 + reach && b.m.slice(1).some((q, i) => offLine(x, y, b.m[i], q) < reach), root = (b) => { while (b.of) b = b.of; return b; }, ends = (b) => [b.m[0], b.m.at(-1)], wet = ([x, y]) => atPixel(offShore, originTile[0] + x / TILE, originTile[1] + y / TILE) < 15;
   for (const a of brooks) for (const b of brooks) if (a !== b && ends(a).some((e) => touches(e, b, 14))) { const [p, q] = [root(a), root(b)]; if (p !== q) p.of = q; }
   const all = new Map(); for (const b of brooks) all.set(root(b), (all.get(root(b)) ?? 0) + b.long);
   for (const b of brooks) b.gone = b.cls === 'stream' && all.get(root(b)) < 160;
@@ -823,7 +786,7 @@ function fieldAt(x, y) {
 const nearKeys = new Set(near.map((t) => `${t.x}/${t.y}`)), onNear = (u, v) => nearKeys.has(`${Math.floor(u)}/${Math.floor(v)}`);
 const plants = [], PLANT_CELL = 160, kindOf = Object.fromEntries(SPECIES.map((s, i) => [s.id, i]));
 function plant(id, x, y, size, k, turn, there = isTaken(x, y), lidar = false) {
-  const u = forum[0] + x / TILE, v = forum[1] + y / TILE, shapes = SPECIES[kindOf[id]].shapes;
+  const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE, shapes = SPECIES[kindOf[id]].shapes;
   if (there || !isSown(x, y) || !onNear(u, v)) return;
   plants.push({ x, y, h: courtPlantLevel(x, y, year) ?? floorAt(x, y) ?? atPixel(dem, u, v), kind: kindOf[id], shape: Math.floor(hash(Math.round(x * 10), Math.round(y * 10), k + 1) * shapes), lidar, size: lidar ? size : size * (0.78 + 0.44 * hash(Math.round(x * 10), Math.round(y * 10), k + 2)),
     turn: turn ?? hash(Math.round(x * 10), Math.round(y * 10), k + 3), tone: hash(Math.round(x * 10), Math.round(y * 10), k + 4) });
@@ -836,7 +799,7 @@ const SIDES = [0, 1].map((k) => [Math.min(...SOWN.map((o) => o[k] - o[2])), Math
 const reachOf = (step, each, out = Infinity) => { const [[x0, x1], [y0, y1]] = SIDES; for (let j = Math.floor(y0 / step); j <= y1 / step; j++) for (let i = Math.floor(x0 / step); i <= x1 / step; i++) { const x = (i + 0.08 + hash(i, j, 41) * 0.84) * step, y = (j + 0.08 + hash(i, j, 42) * 0.84) * step; if (isSown(x, y) && (out === Infinity || awayAt(x, y) <= out)) each(x, y, hash(i, j, 43), hash(i, j, 44)); } };
 /** Woods stand thinner where nobody ever comes near, and their trees are the broader for it: from there on the crowns close over the ground anyway. */
 const THINNER = 0.6, BROADER = 0.3, far = (away) => smooth(1850, 2500, away);
-const placeOf = (x, y) => { const u = forum[0] + x / TILE, v = forum[1] + y / TILE; return { u, v, shore: atPixel(offShore, u, v), wood: at(wood, u, v), marsh: at(marsh, u, v), away: awayAt(x, y) }; };
+const placeOf = (x, y) => { const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE; return { u, v, shore: atPixel(offShore, u, v), wood: at(wood, u, v), marsh: at(marsh, u, v), away: awayAt(x, y) }; };
 /** 0..1: which side the slope faces, the south and the west being the dry ones */
 const dryAt = (u, v) => { const e = 40 / TILE, gx = atPixel(dem, u + e, v) - atPixel(dem, u - e, v), gy = atPixel(dem, u, v + e) - atPixel(dem, u, v - e); return smooth(-0.1, 0.25, (-gy * 0.8 - gx * 0.45) / 80); };
 /** how steep the ground is, metres a metre */
@@ -906,7 +869,7 @@ for (const id of groves) {
     ...town.monuments.filter((m) => !m.look?.open).map((m) => [planOf(m), true, Math.max(1.2, m.look?.clear ?? 0)])
   ].map(([r, great, off, courts]) => ({ r, great, off, courts, x0: Math.min(...r.map((p) => p[0])) - off, x1: Math.max(...r.map((p) => p[0])) + off, y0: Math.min(...r.map((p) => p[1])) - off, y1: Math.max(...r.map((p) => p[1])) + off }));
   const near = (line, x, y) => { let d = Infinity; for (let i = 1; i < line.length; i++) d = Math.min(d, offLine(x, y, line[i - 1], line[i])); return d; };
-  const paved = (way) => year >= 1850 && way.width >= 6 && (way.kind === 'street' || way.kind === 'road') && !way.id.startsWith('metrobus-') ? roadway(way.width).half + 0.5 : way.width / 2 + 0.4;
+  const paved = (way) => roadRadius(way, year, true);
   // (an aqueduct is a row of piers, broader than its wall, with ledges: no stem within 3 m of its middle)
   const roads = piecesBy(town.streets.filter((way) => way.kind !== 'square'), paved), barriers = piecesBy(town.walls, (w) => Math.max(w.thick / 2 + 0.5, w.kind === 'aqueduct' ? 3 : 0)), blocks = bySquares(solid, (o) => [o.x0, o.y0, o.x1, o.y1]), isBy = ([p, q, far], x, y) => offLine(x, y, p, q) < far;
   const inWay = (x, y) => roads(x, y).some((o) => isBy(o, x, y)) || barriers(x, y).some((o) => isBy(o, x, y))
@@ -928,7 +891,7 @@ for (const id of groves) {
   }
   if (photo) { const kept = plants.filter((p) => photo.rules(SPECIES[p.kind].id, p.size, p.x, p.y)); console.log(`photographed: ${plants.length - kept.length} trees by rule give way`); plants.length = 0; for (const p of kept) plants.push(p); }
   const before = plants.length; let no = 0;
-  for (const p of sown(greens, town.streets, year, GREENS).filter((p) => !photo || p.green.onSquare || photo.rules(p.id, p.size, p.x, p.y)).concat(photo?.trees ?? [])) if (isSown(p.x, p.y) && onNear(forum[0] + p.x / TILE, forum[1] + p.y / TILE)) { if (atPixel(offShore, forum[0] + p.x / TILE, forum[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else { const off = p.green && /^(wood|scrub)$/.test(p.green.kind) ? far(awayAt(p.x, p.y)) : 0; if (hash(Math.round(p.x * 10), Math.round(p.y * 10), 96) >= THINNER * off) plant(p.id, p.x, p.y, p.size * (1 + BROADER * off), 90, p.turn, false, p.lidar); } }
+  for (const p of sown(greens, town.streets, year, GREENS).filter((p) => !photo || p.green.onSquare || photo.rules(p.id, p.size, p.x, p.y)).concat(photo?.trees ?? [])) if (isSown(p.x, p.y) && onNear(originTile[0] + p.x / TILE, originTile[1] + p.y / TILE)) { if (atPixel(offShore, originTile[0] + p.x / TILE, originTile[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else { const off = p.green && /^(wood|scrub)$/.test(p.green.kind) ? far(awayAt(p.x, p.y)) : 0; if (hash(Math.round(p.x * 10), Math.round(p.y * 10), 96) >= THINNER * off) plant(p.id, p.x, p.y, p.size * (1 + BROADER * off), 90, p.turn, false, p.lidar); } }
   console.log(`planted: ${plants.length - before} of ${greens.length} entries, ${no} had no room`);
   // (what a rule or a photograph has put by the edge of a way was asked by squares of a metre: none stands on the roadway itself)
   const clear = plants.filter((p) => !roads(p.x, p.y).some(([a, b, far]) => offLine(p.x, p.y, a, b) < far - 0.3)); console.log(`on a roadway by a hand's breadth: ${plants.length - clear.length} go`); plants.length = 0; for (const p of clear) plants.push(p);
@@ -937,16 +900,14 @@ for (const id of groves) {
 // reach 4.6 km so; the head of the file says how many parts a metre has): one that is rounded over the edge would cut two squares in pieces
 const PER = 7, part = (v) => Math.round(v * PER) / PER, square = (p) => (Math.floor((part(p.y) + 4096) / PLANT_CELL) * 64 + Math.floor((part(p.x) + 4096) / PLANT_CELL)) * 256 + p.kind * 8 + p.shape;
 if (year === 2026) console.log('trees fitted to LiDAR:', plants.filter(p => p.lidar).length);
-// A metre-wide water channel can pass between the centres of the planting
-// grid. Check the actual footprint after rounding to the file coordinates.
-for (const m of town.monuments) if (m.kind === 'queensChannel' && m.outline) {
-  const xs = m.outline.map(p => p[0]), zs = m.outline.map(p => p[1]);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-  for (let i = plants.length - 1; i >= 0; i--) {
-    const x = part(plants[i].x), z = part(plants[i].y);
-    if (x >= x0 && x <= x1 && z >= z0 && z <= z1 && inside2(x, z, m.outline)) plants.splice(i, 1);
-  }
+// Check the decoded positions once, compacting in place without reordering runs.
+const obstacle = plantClearance(town, year);
+let keptCount = 0;
+for (const plant of plants) {
+  if (!obstacle(fileCoordinate(plant.x, PER), fileCoordinate(plant.y, PER))) plants[keptCount++] = plant;
 }
+console.log('stems in walls, buildings or roads:', plants.length - keptCount);
+plants.length = keptCount;
 plants.sort((a, b) => square(a) - square(b));
 {
   const n = plants.length, planes = [new Uint32Array([PER << 24 | n]), Int16Array.from(plants, (p) => Math.round(p.x * PER)), Int16Array.from(plants, (p) => Math.round(p.y * PER)), Uint16Array.from(plants, (p) => Math.round((p.h + 50) * 50)),

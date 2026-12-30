@@ -1,8 +1,12 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 
-export const cache = '.map-cache';
-export const output = 'public/maps';
+const build = process.env.CITY_BUILD;
+if (build && !/^[a-z][a-z0-9-]*\/[a-f0-9]{16}$/.test(build)) throw new Error('Invalid map build');
+const root = build ? '.city-cache/' + build + '/' : '';
+export const cache = root + '.map-cache';
+export const assets = root + 'public';
+export const output = assets + '/maps';
 export const hash = data => createHash('sha256').update(data).digest('hex').slice(0, 32);
 export const signature = data => hash(JSON.stringify(data));
 export const assetFile = id => output + '/' + id + '.bin';
@@ -13,7 +17,7 @@ export const readState = path => existsSync(path) ? JSON.parse(readFileSync(path
 export function currentMaps(terrainOnly = false) {
   const valid = {}, known = new Map();
   if (!existsSync(cache)) return valid;
-  for (const file of readdirSync(cache).filter(name => /^\d+-(low|medium|high)\.json$/.test(name))) {
+  for (const file of readdirSync(cache).filter(name => /^-?\d+-(low|medium|high)\.json$/.test(name))) {
     const state = readState(cache + '/' + file);
     if (!state?.sources || !state.index) continue;
     const sources = terrainOnly ? state.terrainSources : state.sources;

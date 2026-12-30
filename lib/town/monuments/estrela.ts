@@ -295,8 +295,9 @@ function loggia(kit: MeshKit, ground: Ground, detail: Detail) {
   }
 }
 
-export const estrelaPalace: Builder = (kit, _it, ground, detail) => {
+export const estrelaPalace: Builder = (kit, it, ground, detail, year) => {
   const near = detail === 0;
+  const today=year===2026 && it.id==='estrela-palace';
   askew(kit, WING, ground, (own, land) => streetWing(own, land, detail));
   wing(kit, { box: [-7.2, -22.8, 5.45, -13.14], eaves: EAVES, rise: 3.17, over: 0.54, roof: 'gable', along: 'x', skin: SKIN, cellar: false, hide: 'rl',
     step: 5.6, faces: { f: [UPSTAIRS], b: [window(0, 2.25, 1.09, { back: 'door', rise: 0.36 }), UPSTAIRS] } }, ground, detail);
@@ -323,10 +324,24 @@ export const estrelaPalace: Builder = (kit, _it, ground, detail) => {
       finial(kit, X + a * 4.24, Z + b * 4.92, E, 1.56, detail);
       if (near) for (const [x, z] of [[3.48, 4.92], [4.24, 4.16]]) finial(kit, X + a * x, Z + b * z, E, 1.08, 1);
     }
-    for (const [x, z, y] of [[-6.3, -15.1, 12.05], [11.4, -6.5, 11.88]]) {
-      kit.material = 'white'; kit.box(x, z, 8.3, y, 0.58, 0.4);
+    // Two tall stacks at the ends of the street wing, distinct from
+    // the two short tile caps on the pitch above the street.
+    const stacks=today ? [[-4.45,-15.05,12.54],[5.1,-22.55,11.91],[5.45,-4.36,10.24]]
+      : [[-6.3,-15.1,12.05],[11.4,-6.5,11.88]];
+    for (const [x, z, y] of stacks) {
+      kit.material = 'white'; kit.box(x, z, today?7.22:8.3, y, 0.58, 0.4, [!today,!today]);
       kit.material = 'stoneOld'; kit.box(x, z, y, y + 0.22, 0.72, 0.53);
-      kit.material = 'lead'; kit.box(x, z, y + 0.22, y + 0.36, 0.61, 0.42);
+      kit.material = 'lead'; kit.box(x, z, y + 0.22, y + 0.36, 0.61, 0.42, [!today,true]);
+    }
+    if(today) {
+      for(const [x,z,y] of [[10.61,-11.49,10.79],[12.18,-7,10.62]]) {
+        kit.material='stoneDark'; kit.box(x,z,9.4,y-.13,.25,.19,[false,false]);
+        kit.material='tile'; kit.box(x,z,y-.13,y,.36,.25);
+      }
+      kit.material='white';
+      turned(kit,9.75,-8.45,[[.25,9.66],[.25,10.82],[.14,10.82]],near?7:5);
+      kit.material='stoneDark';
+      turned(kit,9.75,-8.45,[[.14,10.82],[0,10.78]],near?7:5);
     }
   }
   // the balcony of three sides on the foot of the wall's old tower, and its pergola
@@ -337,10 +352,14 @@ export const estrelaPalace: Builder = (kit, _it, ground, detail) => {
     kit.material = 'stoneOld'; f.block(-half - 0.1, half + 0.1, y - 0.35, y, -0.1, 0.18);
     rail(f, -half, half, y, 1, -0.1, 'iron', detail, false);
     if (detail === 2) continue;
-    kit.material = 'stone'; for (const u of [-half + 0.25, 0, half - 0.25]) { const p = f.at(u, 0, -0.3); turned(kit, p.x, p.z, [[0.17, y], [0.13, y + 0.3], [0.12, y + 2.85], [0.2, y + 3]], near ? 8 : 4); }
+    kit.material = 'stone'; for (const u of [-half + 0.25, 0, half - 0.25]) { const p = f.at(u, 0, -0.3); turned(kit, p.x, p.z, [[0.17, y], [0.13, y + 0.3], [0.12, y + 2.85], [0.2, y + 3]], near ? (today?6:8) : 4); }
     kit.material = 'timber'; f.block(-half, half, y + 3, y + 3.2, -0.42, -0.2);
     // what lies on it, from the tower out
-    if (near) for (let u = -half + 0.3; u < half; u += 0.64) { const p = f.at(u, y + 3.27, 0.35), q = v3(-14, y + 3.27, Math.max(-21.7, Math.min(-12.7, p.z))); if (p.x < -14.2) kit.beam(p, q, 0.07, 0.14, UP, [true, true]); }
+    if (near) for (let u = -half + 0.3; u < half; u += 0.64) {
+      const p = f.at(u, y + 3.27, 0.35), q = v3(today?-13.91:-14, y + 3.27, Math.max(-21.7, Math.min(-12.7, p.z)));
+      // Only omit the end face embedded in the tower wall.
+      if (p.x < -14.2) kit.beam(p, q, 0.07, 0.14, UP, [true, !today || q.z>-13.2]);
+    }
   }
   deck(kit, B, y, 'paving');
   if (near) {

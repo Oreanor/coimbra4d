@@ -21,6 +21,9 @@ export function under(ground: Ground, [x0, z0, x1, z1]: Box) {
 export const hole = (u: number, w: number, y0: number, top: number, rise = w / 2): Hole => ({ u, half: w / 2, y0, spring: top - rise, rise });
 
 const SEG = [8, 4, 2] as const;
+export function archSegments(row: readonly Hole[], detail: Detail) {
+  return detail === 0 && row.every(o => o.half < 0.72) ? 4 : SEG[detail];
+}
 /** The line of an opening from sill to sill, drawn in by `by`. */
 const outline = (o: Hole, by: number, n: number): P2[] => {
   const h = o.half - by, r = o.rise * h / o.half;
@@ -43,7 +46,7 @@ export function pierced(f: Facade, u0: number, u1: number, y0: number, y1: numbe
   let y = y0;
   list.forEach((r, i) => {
     const top = Math.max(...r.map((q) => q.spring + q.rise)), next = i + 1 < list.length ? (top + Math.min(...list[i + 1].map((q) => q.y0))) / 2 : y1;
-    const n = r.every((q) => q.half < 0.72) ? 4 : SEG[0];
+    const n = archSegments(r, detail);
     f.wall(u0, u1, y, next, [...r].sort((a, b) => a.u - b.u), n, { depth, reveal, back });
     if (trim) { kit.material = trim; for (const q of r) f.surround(q, w, 0.08, n); }
     kit.material = wall; y = next;
@@ -203,15 +206,20 @@ export function apse(kit: MeshKit, x: number, z: number, r: number, foot: number
 const on = ([x, z]: P2, y: number): [number, number, number] => [x, y, z];
 
 /** Steps down from a door to the ground before it; nothing where the ground is already at the door. */
-export function flight(f: Facade, u: number, half: number, top: number, ground: Ground, detail: Detail, { landing = 0.9, m = 'stoneOld', run = 0.34, rise = 0.17, side = 0.32 } = {}) {
-  const { kit } = f, keep = kit.material, k = detail === 0 ? 1 : 3, land = (d: number) => Math.min(...[-half, 0, half].map((a) => { const p = f.at(u + a, 0, d); return ground(p.x, p.z); }));
+export function flight(f: Facade, u: number, half: number, top: number, ground: Ground, detail: Detail, { landing = 0.9, m = 'stoneOld', run = 0.34, rise = 0.17, side = 0.32, checkEdges = false } = {}) {
+  const { kit } = f, keep = kit.material, k = detail === 0 ? 1 : 3, land = (d: number, w=half) => Math.min(...[-w, 0, w].map((a) => { const p = f.at(u + a, 0, d); return ground(p.x, p.z); }));
   const list: { d: number; y: number }[] = [];
   if (top - land(landing + 1.5) > TALL) { stairAlong(f, u, half + 0.4, top, ground, detail, m); kit.material = keep; return; }
   let d = landing, y = top;
-  while (y > land(d) + 0.04 && list.length < 60) { list.push({ d, y }); d += run * k; y -= rise * k; }
+  const footing=(depth:number)=>{
+    if(!checkEdges)return land(depth);
+    const w=half+side*(depth-landing)/run;
+    return Math.min(land(depth,w),land((depth+landing)/2,w),land(landing,w));
+  };
+  while (y > footing(d) + 0.04 && list.length < 60) { list.push({ d, y }); d += run * k; y -= rise * k; }
   if (!list.length || detail === 2) return;
   kit.material = m;
-  list.forEach((s, i) => { const w = half + (s.d - landing) * side / run * (side ? 1 : 0), foot = i === list.length - 1 ? Math.min(s.y, land(s.d)) - 0.7 : s.y - rise * k; f.block(u - w, u + w, foot, s.y, -0.05, s.d); });
+  list.forEach((s, i) => { const w = half + (s.d - landing) * side / run * (side ? 1 : 0), foot = i === list.length - 1 ? Math.min(s.y, footing(s.d)) - 0.7 : s.y - rise * k; f.block(u - w, u + w, foot, s.y, -0.05, s.d); });
   kit.material = keep;
 }
 

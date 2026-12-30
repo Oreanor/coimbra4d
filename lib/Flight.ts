@@ -1,4 +1,4 @@
-import { CEILING, FORUM } from './coimbra.ts';
+import { CEILING, CITY_ORIGIN } from '../cities/active.ts';
 import { inReach, keptIn } from './reach.ts';
 import type { LngLat } from '../src/world3d/mercator.ts';
 import { EYE, metresFrom, moved } from './FreeEye.ts';
@@ -55,7 +55,7 @@ export function restBy(from: Pose, goal: Goal, around: Around): Pose {
     let cost = dear + Math.abs(short(side - came)) / 180 * 0.5 + (goal.front == null ? 0 : Math.abs(short(side - goal.front)) / 180 * 0.8);
     if (cost >= least) continue;
     const flat = off * Math.cos(down * RAD), at = moved(goal.at, Math.sin(side * RAD) * flat, Math.cos(side * RAD) * flat), altitude = aim + off * Math.sin(down * RAD);
-    const [east, north] = metresFrom(at, FORUM); if (!inReach(east, -north)) continue;
+    const [east, north] = metresFrom(at, CITY_ORIGIN); if (!inReach(east, -north)) continue;
     const under = Math.max(around.floorAt(at, null) ?? -Infinity, around.topAt(at) ?? -Infinity);
     if (altitude < under + 4 || around.behindHouses(at, altitude, goal.at, aim)) continue;
     const wing = goal.wide * 0.3, across = (by: number) => moved(goal.at, Math.cos(side * RAD) * by, -Math.sin(side * RAD) * by);
@@ -66,7 +66,7 @@ export function restBy(from: Pose, goal: Goal, around: Around): Pose {
   if (best) return best;
   // walled in on every side: from above, on the side one came from
   // (not past the edge of the town: with the first key the eye would jump back to it)
-  const flat = off * 0.5, there = moved(goal.at, Math.sin(came * RAD) * flat, Math.cos(came * RAD) * flat), [east, north] = metresFrom(there, FORUM), [x, z] = keptIn(east, -north), at = inReach(east, -north) ? there : moved(FORUM, x, -z), altitude = Math.max(goal.top, around.topAt(at) ?? -Infinity, around.floorAt(at, null) ?? -Infinity) + off;
+  const flat = off * 0.5, there = moved(goal.at, Math.sin(came * RAD) * flat, Math.cos(came * RAD) * flat), [east, north] = metresFrom(there, CITY_ORIGIN), [x, z] = keptIn(east, -north), at = inReach(east, -north) ? there : moved(CITY_ORIGIN, x, -z), altitude = Math.max(goal.top, around.topAt(at) ?? -Infinity, around.floorAt(at, null) ?? -Infinity) + off;
   return { at, altitude, ...lookAt(at, altitude, goal) };
 }
 

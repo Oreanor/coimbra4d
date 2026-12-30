@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "layer": "water", "class": "lake" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[10.01208,45.01005],[10.01246,45.01005],[10.01246,45.01028],[10.01208,45.01028],[10.01208,45.01005]]]
+      }
+    }
+  ]
+}

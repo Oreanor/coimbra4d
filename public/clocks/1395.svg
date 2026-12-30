@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Coimbra · 1395</title>
+  <defs>
+    <g id="quarter">
+      <path d="M0 -216L16 -192L0 -156L-16 -192Z" fill="#dbb469" stroke="#ffe8ac" stroke-width="3"/>
+      <path d="M0 -207V-169L-9 -192Z" fill="#75412d"/>
+      <path id="hour-mark" d="M0 -206L10 -186L0 -169L-10 -186Z" fill="#fff1bc" stroke="#b37c3a" stroke-width="3" transform="rotate(30)"/>
+      <use xlink:href="#hour-mark" transform="rotate(30)"/>
+    </g>
+    <g id="petal">
+      <path d="M0 -20Q-75 -95 0 -141Q75 -95 0 -20Z" fill="#e1c28d" stroke="#be995a" stroke-width="4"/>
+      <path d="M0 -34Q-49 -92 0 -128Q49 -92 0 -34Z" fill="#f3e5c7"/>
+    </g>
+  </defs>
+  <g id="face" transform="translate(256 256)">
+    <circle r="243" fill="#51352a" stroke="#e8c88b" stroke-width="8"/>
+    <circle r="225" fill="#263e46" stroke="#cda365" stroke-width="6"/>
+    <circle r="214" fill="none" stroke="#e4ca94" stroke-width="6" stroke-dasharray="3 19.4106"/>
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+    <circle r="149" fill="#f6ecd6" stroke="#cb995a" stroke-width="7"/>
+    <use xlink:href="#petal"/>
+    <use xlink:href="#petal" transform="rotate(45)"/>
+    <use xlink:href="#petal" transform="rotate(90)"/>
+    <use xlink:href="#petal" transform="rotate(135)"/>
+    <use xlink:href="#petal" transform="rotate(180)"/>
+    <use xlink:href="#petal" transform="rotate(225)"/>
+    <use xlink:href="#petal" transform="rotate(270)"/>
+    <use xlink:href="#petal" transform="rotate(315)"/>
+  </g>
+  <g transform="rotate(304 256 256)">
+    <path id="hour" d="M256 126L278 173L265 185V280L256 295L247 280V185L234 173Z" fill="#26343a" stroke="#ffeab9" stroke-width="3"/>
+  </g>
+  <g transform="rotate(48 256 256)">
+    <path id="minute" d="M256 66L267 105L262 119V282L256 301L250 282V119L245 105Z" fill="#672d26" stroke="#fff0bd" stroke-width="3"/>
+  </g>
+  <circle id="cap" cx="256" cy="256" r="15" fill="#dfb267" stroke="#423227" stroke-width="6"/>
+</svg>

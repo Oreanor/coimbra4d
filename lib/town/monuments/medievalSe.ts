@@ -1,4 +1,11 @@
-import { STEPS_1934, terraceSteps } from './seVelhaWalk.ts';
+import { hasBells, hasChoir } from './seStairs.ts';
+import { lineWaxPassage, towerEntry, waxOpening } from './sePassageLining.ts';
+import { drawStairs } from './seStairsMesh.ts';
+import { pierce } from './cruzPassages.ts';
+import { links, norteYear } from './seNorte.ts';
+import { aroundCourts } from './altaCourts.ts';
+import { seFlights, flightBox, guards, screens, station, tread, type SeFlight } from './seUpper.ts';
+import { returnDrop, backPolygon, returnPolygon, returnWidth, greatFoot, STEPS_1934, terraceSteps } from './seVelhaWalk.ts';
 import { jet, ringJets } from '../flow.ts';
 import { DOWN, UP, boxFaces, courtFaces, edge, facade, rect, swept, turned, v3, type Facade } from './medievalKit.ts';
 import { apse, belfry, cloister, corbels, flat, flight, hole, leanTo, parapet, pierced, props, pyramid, string, tiled, under, type Box, type Hole, type P2 } from './medievalParts.ts';
@@ -78,6 +85,30 @@ function straight(f: Facade, list: readonly { half: number; out: number; y: numb
   if (detail === 2) return;
   const kept = detail === 0 ? list : list.filter((_, i) => i % 3 === 0 || i === list.length - 1); f.kit.material = m;
   kept.forEach((s, i) => {
+    // Return the lowest stones around the exposed ends on the crossfall.
+    if (!detail && list!==terraceSteps && i>0) for(const side of [-1,1]){
+      const x=side*s.half;
+      const early=kept[0].out===1.2;
+      const count=returnWidth(s.y,offset=>{
+        const pt=f.at(x+side*offset,0,s.out);
+        return ground(pt.x,pt.z);
+      },early);
+      const from=i===1 && kept[0].out<=1.2?0:kept[i-1].out;
+      for(let j=0;count && j<=count;j++){
+        const ring=returnPolygon(j,from,s.out).map(([offset,v])=>{
+          const p=f.at(x+side*offset,0,v);
+          return [p.x,p.z] as const;
+        });
+        slab(f.kit,ring,s.y-4.9,s.y-returnDrop(j,early));
+        if(i===1 && (kept[0].out===1.2 || kept[0].out===.13)){
+          const back=backPolygon(j).map(([offset,v])=>{
+            const p=f.at(x+side*offset,0,v);
+            return [p.x,p.z] as const;
+          });
+          slab(f.kit,back,s.y-4.9,s.y-returnDrop(j,early));
+        }
+      }
+    }
     const next = kept[i + 1], low = Math.min(...[-s.half, 0, s.half].map((u) => { const p = f.at(u, 0, s.out); return ground(p.x, p.z); }));
     f.block(-s.half, s.half, next ? next.y - 0.02 : Math.min(s.y, low) - 0.7, s.y, -0.05, s.out);
   });
@@ -86,7 +117,7 @@ function straight(f: Facade, list: readonly { half: number; out: number; y: numb
 /** Straight steps from `top` at `from` out, down to the ground; `count` of them in the middle, as high as that needs. Where the street falls away to one side a few more run on and die into it. */
 function descent(f: Facade, half: number, top: number, from: number, ground: Ground, count = 0) {
   const RUN = 0.36, land = (u: number, d: number) => { const p = f.at(u, 0, d); return ground(p.x, p.z); }, list = [{ half, out: from, y: top }], rise = count ? (top - land(0, from + RUN * (count - 1))) / count : 0.21;
-  while (list.length < 40 && list.at(-1)!.y - rise * 0.5 > Math.min(...[-half, 0, half].map((u) => land(u, from + RUN * list.length)))) list.push({ half, out: from + RUN * list.length, y: top - rise * list.length });
+  while (list.length < 40 && list.at(-1)!.y > Math.min(...[-half, 0, half].map((u) => land(u, from + RUN * list.length)))) list.push({ half, out: from + RUN * list.length, y: top - rise * list.length });
   return list;
 }
 
@@ -120,7 +151,18 @@ function slab(kit: MeshKit, line: readonly (readonly [number, number])[], y0: nu
  */
 function greatStair(kit: MeshKit, wall: number, top: number, ground: Ground, detail: Detail) {
   if (detail === 2) return;
-  const N = 11, RUN = 0.33, low = Math.min(...[-2, 1, 4].map((x) => ground(x, wall + N * RUN))), rise = (top - low) / N; kit.material = 'stoneOld';
+  const N = 11, RUN = 0.33, low = Math.max(greatFoot(1,13.43,top), Math.min(...[-2, 1, 4].map((x) => ground(x, wall + N * RUN)))), rise = (top - low) / N;
+  kit.material = 'paving';
+  const p=(u:number,v:number)=>v3(u,greatFoot(u,v,top),v);
+  const ring=(d:number)=>[p(-5.2-d,9.8-d),p(6.1+d,9.8-d),p(6.1+d,13.43+d),p(-5.2-d,13.43+d)] as const;
+  kit.quad(...ring(0),UP);
+  for(const [inner,outer] of [[ring(0),ring(2)],[ring(2),ring(7.5)]]){
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4;
+      kit.quad(inner[i],inner[j],outer[j],outer[i],UP);
+    }
+  }
+  kit.material = 'stoneOld';
   for (let i = 0; i < N; i += detail ? 3 : 1) {
     const out = wall + (i + 1) * RUN, last = i + (detail ? 3 : 1) >= N, y = top - rise * i;
     slab(kit, [[-0.9 - 0.43 * i, wall - 0.05], [-0.3 - 0.2 * i, out], [Math.min(6.1, 4.7 + 0.2 * i), out], [Math.min(6.2, 5.1 + 0.25 * i), wall - 0.05]], last ? low - 1 : y - rise * (detail ? 3 : 1) - 0.4, y);
@@ -138,9 +180,12 @@ export const seVelhaWaxHouse: Builder = (own, it, land, detail) => {
   kit.material = 'white'; slab(kit, line, foot, top);
   const rings = detail === 2 ? [ring(1, top), ring(0.02, top + 1.2)] : [ring(1, top), ring(0.85, top + 0.6), ring(0.5, top + 1.05), ring(0.02, top + 1.2)];
   for (let k = 0; k + 1 < rings.length; k++) line.forEach((_, i) => { const j = (i + 1) % line.length, a = rings[k][i], b = rings[k][j]; kit.quad(a, b, rings[k + 1][j], rings[k + 1][i], v3((a.x + b.x) / 2 - cx, 1, (a.z + b.z) / 2 - cz)); });
+  const passage = pierce(kit, 0, 0, 0, 0, waxOpening.cuts, waxOpening.sill);
   const p: Box = [SIDE - 0.3, -11.3, 14.9, -4.1], low = Math.min(under(ground, p), -0.5);
   for (const [i, { f, half }] of boxFaces(kit, ...p).entries()) { kit.material = 'plaster'; pierced(f, -half, half, low, LIFT + (i === 3 ? 4.8 : 3.6), i === 1 ? [[hole(-1.85, 0.8, LIFT + 1.2, LIFT + 2.6, 0), hole(1.85, 0.8, LIFT + 1.2, LIFT + 2.6, 0)]] : i === 0 ? [[hole(1.2, 0.8, LIFT + 1.2, LIFT + 2.6, 0)]] : [], detail, { back: 'dark', trim: 'stone' }); }
   leanTo(kit, p, 'r', LIFT + 3.6, LIFT + 4.8, detail, { wall: 'plaster', over: 0.15 });
+  passage?.();
+  lineWaxPassage(kit, p, LIFT + 3.6, LIFT + 4.8);
   if (detail === 2) return;
   // the window looks to the terrace, the door to the street
   for (const [i, q, m] of [[0, { u: 0, half: 0.3, y0: 0.3, spring: 1.3, rise: 0 }, 'dark'], [1, { u: 0, half: 0.45, y0: -1, spring: 1.2, rise: 0 }, 'door']] as const) {
@@ -164,29 +209,129 @@ const ROOF = 6, BREAST = 6.7;
  * round arches and a round light in it, a terrace over the walks. Square to its own court, which today's map shows turned by six degrees from
  * the church. MEASURED: dossiers/se-velha-brief.md, section 10. look.state 'press': the storey of the University's press on those terraces, 1775 to
  * 1907; 'upper': the rooms that stood there before it, with sixteen barred windows (Craveiro 2011, after a description of the early 18th century;
- * four to a side is a guess, and so is their age). GUESSED: which bays were walled up in the press's time; the four trees of 1660.
+ * four to a side after Vasconcelos I, 146, chronology uncertain). GUESSED: which bays were walled up in the press's time; the four trees of 1660.
  */
 export const seVelhaCloister: Builder = (kit, it, ground, detail, year) => {
-  const upper = it.look?.state === 'upper', name = upper || it.look?.state === 'press' ? 'seVelhaPress' : 'seVelhaCloister', { kit: k, ground: land } = standing(name, kit, it, ground), b: Box = [-16.7, -31.8, 16.7, 0], open = COURT, foot = under(land, b);
-  if (name === 'seVelhaPress') {
+  const early=year>=1218 && year<1400;
+  const upper = early || it.look?.state === 'upper', name = it.look?.state === 'upper' || it.look?.state === 'press' ? 'seVelhaPress' : 'seVelhaCloister', { kit: k, ground: land } = standing(name, kit, it, ground), b: Box = [-16.7, -31.8, 16.7, 0], open = COURT, foot = under(land, b);
+  if (early || name === 'seVelhaPress') {
     // walls round the court and round it all, four roofs between
     // (a hand's breadth out over the terrace's own walls, so that no two faces lie in one plane)
     const o = 0.14, eaves = upper ? 9.5 : 9.6, ridge = eaves + 1.8, court = courtFaces(k, [open[0] + o, open[1] + o, open[2] - o, open[3] - o]);
-    for (const [i, { f, half }] of [...boxFaces(k, b[0] - o, b[1] - o, b[2] + o, b[3] + o), ...court].entries()) { const y0 = 5.9, n = upper ? (i < 4 ? 4 : 0) : Math.round(half * 2 / (i < 4 ? 4.4 : 5)), w = half * 2 / (n || 1); k.material = 'plaster'; pierced(f, -half, half, y0, eaves, [Array.from({ length: n }, (_, j) => hole(-half + (j + 0.5) * w, 1.15, 6.9, upper ? 8.4 : 8.7, 0))], detail, { back: upper ? 'dark' : 'glass', trim: 'stone', depth: 0.25, w: 0.16 }); string(f, -half, half, eaves - 0.25, detail, { d: 0.2, m: 'stone' }); }
+    for (const [i, { f, half }] of [...boxFaces(k, b[0] - o, b[1] - o, b[2] + o, b[3] + o), ...court].entries()) {
+      // Vasconcelos I, 146 and Nota III, 473. Four barred openings
+      // per side face the garth, including the windows of the chapter.
+      const n=upper?(i<4?0:4):Math.round(half*2/(i<4?4.4:5));
+      const w=half*2/(n||1), holes=Array.from({length:n},(_,j)=>hole(-half+(j+.5)*w,1.15,6.94,upper?8.4:8.7,0));
+      k.material='plaster';
+      const doors=year===norteYear && i===2?links.map(g=>hole(g.u,2,6,8.65,0)):
+        i===1&&hasBells(year)?[hole((year<1500?-18.35:-15.9)+15.9,1.8,6,8.65,0)]:
+        i===3&&hasChoir(year)&&hasBells(year)?[hole(-14.18,1.92,6,8.65,0)]:[];
+      // At city scale the windows read as panes. Keep the same axes and
+      // entrances without the reveals, interior lining and screens.
+      if (detail === 2) {
+        f.panel(-half, half, 5.9, eaves, 0);
+        k.material = 'dark';
+        if (doors.length) {
+          for (const d of doors) f.panel(-d.u - d.half, -d.u + d.half, d.y0, d.spring, .04);
+        } else {
+          for (const h of holes) f.panel(h.u - h.half, h.u + h.half, h.y0, h.spring, .04);
+        }
+        continue;
+      }
+      f.wall(-half,half,5.9,eaves,doors.length?doors.slice().reverse().map(h=>({...h,u:-h.u})):holes,4,{depth:.28,reveal:'stone'});
+      const p=f.at(0,0,-.28),inside=facade(k,p.x,p.z,-f.out.x,-f.out.z);
+      inside.wall(-half,half,6,eaves,doors.length?doors:holes,4,{});
+      if(doors.length){
+        k.material='stone';
+        for(const d of doors)inside.surround(d,.13,.06,4);
+        continue;
+      }
+      if(!detail)for(const h of holes){
+        k.material='stone'; f.surround(h,.13,.06,4);
+        k.material='iron';
+        if(upper){
+          // Facade.block has no back. Close the section facing the walk.
+          for(let j=-2;j<=2;j++){
+            const mid=h.u+j*.2;
+            f.block(mid-.014,mid+.014,6.94,8.4,-.14,-.11);
+            inside.panel(-mid-.014,-mid+.014,6.94,8.4,-.14);
+          }
+          f.block(h.u-.575,h.u+.575,7.64,7.68,-.145,-.105);
+          inside.panel(-h.u-.575,-h.u+.575,7.64,7.68,-.135);
+        }else{
+          k.material='glass';f.panel(h.u-.575,h.u+.575,6.94,8.7,-.14);
+          inside.panel(-h.u-.575,-h.u+.575,6.94,8.7,-.14);
+          k.material='timber';f.block(h.u-.032,h.u+.032,6.94,8.7,-.17,-.07);
+          inside.panel(-h.u-.032,-h.u+.032,6.94,8.7,-.11);
+        }
+      }
+      if(!detail){
+        if(upper && year>=1600){
+          // Nota III. Stop the tiled dado at the window reveals.
+          k.material='azulejo';
+          let left=-half;
+          for(const h of holes){
+            inside.panel(left,h.u-h.half,6.18,7.63,.012);
+            inside.panel(h.u-h.half,h.u+h.half,6.18,6.93,.012);
+            left=h.u+h.half;
+          }
+          inside.panel(left,half,6.18,7.63,.012);
+          k.material='azulejoBlue';inside.panel(-half,half,6.24,6.32,.014);
+        }
+        k.material='stoneOld';inside.block(-half,half,6.01,6.22,0,.045);
+        k.material='timber';inside.block(-half,half,9.24,9.36,0,.09);
+      }
+      string(f, -half, half, eaves - .25, detail, { d: .2, m: 'stone' });
+    }
+    k.material='plaster';
+    for(const q of aroundCourts(b,[{box:open,level:0}]))flat(k,q,9.43,DOWN);
+    if(upper && year>=1600 && detail<2){
+      // Plastered timber vault over each straight walk. Plain ceilings
+      // at the four junctions where the springing is undocumented.
+      for(let j=0;j<4;j++){
+        const along=j%2===0, lo=b[j],hi=open[j];
+        const point=(i:number,end:number)=>{
+          const a=Math.PI*i/12;
+          const t=(lo+hi)/2+(lo-hi)/2*Math.cos(a);
+          const y=8.74+.68*Math.sin(a);
+          return along?v3(t,y,end):v3(end,y,t);
+        };
+        const a=along?open[1]:open[0],c=along?open[3]:open[2];
+        for(let i=0;i<12;i++)k.quad(point(i,a),point(i,c),point(i+1,c),point(i+1,a),DOWN);
+      }
+    }
+    const frame=facade(k,0,0,0,1);
+    const rear=facade(k,0,0,0,-1);
+    if (detail < 2) for(const [x,z,X,Z] of screens(year)){
+      k.material='plaster';frame.block(x,X,6,9.45,z,Z);rear.panel(-X,-x,6,9.45,-z);
+      k.material='stone';if(x< -14){
+        frame.block(X,X+1.75,8.48,9.45,z,Z);rear.panel(-X-1.75,-X,8.48,9.45,-z);
+      }
+      const edge=x< -14?X:x;
+      frame.block(edge-.09,edge+.09,6,8.49,z-.05,Z+.05);
+    }
     k.material = 'tileOld'; const e = 0.4, m = [(b[0] + open[0]) / 2, (b[1] + open[1]) / 2, (b[2] + open[2]) / 2, (b[3] + open[3]) / 2] as const, ring = ([x0, z0, x1, z1]: readonly number[], y: number) => [v3(x0, y, z0), v3(x1, y, z0), v3(x1, y, z1), v3(x0, y, z1)], [A, B, C] = [ring([b[0] - e, b[1] - e, b[2] + e, b[3] + e], eaves), ring(m, ridge), ring([open[0] + e, open[1] + e, open[2] - e, open[3] - e], eaves)];
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, out = [v3(0, 1, -1), v3(1, 1, 0), v3(0, 1, 1), v3(-1, 1, 0)][i]; k.quad(A[i], A[j], B[j], B[i], out); k.quad(C[i], C[j], B[j], B[i], v3(-out.x, 1, -out.z)); }
-    return;
+    if(!early)return;
   }
   for (const [i, { f, half }] of boxFaces(k, ...b).entries()) {
-    k.material = 'stoneOld'; f.panel(-half, half, foot, BREAST, 0);
+    const top=(i===2&&year===norteYear)||(hasBells(year)&&(i===1||i===3&&hasChoir(year)))?ROOF:BREAST;
+    k.material = 'stoneOld'; f.panel(-half, half, foot, top, 0);
     // (the side by the church stands against it)
-    if (i !== 3) props(f, [-0.8, -0.4, 0, 0.4, 0.8].map((q) => q * half), 0.9, 0.5, foot, BREAST - 1.6, detail);
-    k.quad(f.at(-half, BREAST, 0), f.at(half, BREAST, 0), f.at(half, BREAST, -0.4), f.at(-half, BREAST, -0.4), UP); k.quad(f.at(-half, ROOF, -0.4), f.at(half, ROOF, -0.4), f.at(half, BREAST, -0.4), f.at(-half, BREAST, -0.4), f.out.clone().negate());
+    if (i !== 3) props(f, [-0.8, -0.4, 0, 0.4, 0.8].map((q) => q * half), 0.9, 0.5, foot, top - 1.6, detail);
+    k.quad(f.at(-half, top, 0), f.at(half, top, 0), f.at(half, top, -0.4), f.at(-half, top, -0.4), UP); k.quad(f.at(-half, ROOF, -0.4), f.at(half, ROOF, -0.4), f.at(half, top, -0.4), f.at(-half, top, -0.4), f.out.clone().negate());
   }
   // the terrace, the walks under it and their back walls
   const paved = year >= 1947 ? 'paving' : 'earth', IN: Box = [open[0] - REACH, open[1] - REACH, open[2] + REACH, open[3] + REACH], ringOf = (o: Box, i: Box, y: number, m: string, up = UP) => { k.material = m; for (const q of [[o[0], o[1], o[2], i[1]], [o[0], i[3], o[2], o[3]], [o[0], i[1], i[0], i[3]], [i[2], i[1], o[2], i[3]]] as Box[]) flat(k, q, y, up); };
-  ringOf(b, open, ROOF, paved);
-  if (detail < 2) { ringOf(IN, open, 0.12, 'paving'); ringOf(IN, open, 5.3, 'stoneOld', DOWN); for (const { f, half } of courtFaces(k, IN)) { k.material = 'plaster'; f.panel(-half, half, -0.5, 5.35, 0); } }
+  if (detail < 2 && hasBells(year)) drawStairs(k, it.id, year, detail);
+  const flights=seFlights(year), cuts=flights.map(f=>({box:flightBox(f),level:0}));
+  k.material=year<1907?'paving':paved;
+  for(const q of aroundCourts(b,[{box:open,level:0},...cuts]))flat(k,q,ROOF);
+  for(const f of flights)cloisterFlight(k,f,detail,year);
+
+  ringOf(IN, open, 0.12, 'paving');
+  if (detail < 2) { k.material='stoneOld'; for(const q of aroundCourts(IN,[{box:open,level:0},...cuts]))flat(k,q,5.3,DOWN); for (const { f, half } of courtFaces(k, IN)) { k.material = 'plaster'; f.panel(-half, half, -0.5, 5.35, 0); } }
   for (const [i, { f, half }] of courtFaces(k, open).entries()) side(f, half, i, detail, year);
   // the court: today a lawn with a stone path round it and an eight-sided basin; before, paved
   const X = (open[0] + open[2]) / 2, Z = (open[1] + open[3]) / 2, court: Box = [open[0] - NICHE, open[1] - NICHE, open[2] + NICHE, open[3] + NICHE]; k.material = 'paving'; flat(k, court, 0.04);
@@ -198,13 +343,69 @@ export const seVelhaCloister: Builder = (kit, it, ground, detail, year) => {
   for (const [i, { f, half }] of boxFaces(c.kit, ...p).entries()) { c.kit.material = 'stoneOld'; pierced(f, -half, half, low, LIFT + (i === 3 ? 4.8 : 3.6), i === 0 ? [[hole(0, 1.1, door, door + 2.2)]] : [], detail, { back: 'door', trim: 'stone' }); }
   leanTo(c.kit, p, 'r', LIFT + 3.6, LIFT + 4.8, detail, { wall: 'stoneOld', over: 0.1 });
 };
+function cloisterFlight(k:MeshKit,f:SeFlight,detail:Detail,year:number){
+  const front=facade(k,0,0,0,1);
+  const reverse=facade(k,0,0,0,-1);
+  // Facade.block omits the back. Both approaches to these free-standing
+  // flights and their kerbs are visible, including the uphill risers.
+  const solid=([l,t,r,b]:Box,low:number,high:number)=>{
+    front.block(l,r,low,high,t,b);
+    reverse.panel(-r,-l,low,high,-t);
+  };
+  // The solid guards hide both sides of the flight. Only the treads, the
+  // risers and the uphill end over the lower walk can be seen.
+  const across=(d:number,low:number,high:number,down=true)=>{
+    const [l,t,r,z]=flightBox(f,d,d);
+    k.quad(v3(l,low,t),v3(r,low,z),v3(r,high,z),v3(l,high,t),v3(down?-f.dx:f.dx,0,down?-f.dz:f.dz));
+  };
+  k.material='stoneOld';
+  if(detail<2)across(station(f,f.count),.08,tread(f,f.count),false);
+  if(detail===2){
+    // From afar the steps read as one slope between the guards.
+    const [l,t,r,z]=flightBox(f),low=tread(f,0),high=tread(f,f.count);
+    const y=(x:number,v:number)=>(f.dx?(x===l)===(f.dx>0):(v===t)===(f.dz>0))?low:high;
+    k.quad(v3(l,y(l,t),t),v3(r,y(r,t),t),v3(r,y(r,z),z),v3(l,y(l,z),z),UP);
+  }else for(let i=1;i<=f.count;i++){
+    const a=station(f,i-1),y=tread(f,i);
+    k.material='stoneOld';
+    flat(k,flightBox(f,a,station(f,i)),y);
+    across(a,i>1?tread(f,i-1):.08,y);
+    if(!detail){
+      k.material='stone';
+      flat(k,flightBox(f,a-.016,a+.046),y+.002);
+      across(a-.016,y-.057,y+.002);
+    }
+  }
+  k.material='stoneOld';
+  for(const wall of guards(f)){
+    if (detail === 2) { solid(wall,0,6.87); continue; }
+    solid(wall,.08,6.77);
+    k.material='stone';solid(wall,6.77,6.87);k.material='stoneOld';
+  }
+  const end=flightBox(f,-.11,0);
+  solid(end,2.72,6.87);
+  if(!detail){
+    k.material='stone';
+    for(const side of [-1,1])solid(flightBox(f,-.17,.03,side*.77-.09,side*.77+.09),.12,2.7);
+    solid(flightBox(f,-.19,.02,-.88,.88),2.58,2.79);
+  }
+  if(year<1907){k.material='plaster';solid(flightBox(f,0,station(f,12)),5.32,5.52);}
+}
+
 /** One side of the cloister, seen from the court. */
 function side(f: Facade, half: number, face: number, detail: Detail, year: number) {
-  const { kit } = f, N = 5, w = half * 2 / N, big = Array.from({ length: N }, (_, i): Hole => ({ u: -half + (i + 0.5) * w, half: (w - 0.55) / 2, y0: 0, spring: 3.2, rise: 2 })), S = 'stoneSe', walled = year >= 1775 && year < 1907, storey = year >= 1400 && year < 1907;
+  const { kit } = f, N = 5, w = half * 2 / N, big = Array.from({ length: N }, (_, i): Hole => ({ u: -half + (i + 0.5) * w, half: (w - 0.55) / 2, y0: 0, spring: 3.2, rise: 2 })), S = 'stoneSe', walled = year >= 1775 && year < 1907, storey = year >= 1218 && year < 1907;
   kit.material = S;
-  if (detail === 2) { f.panel(-half, half, 0, BREAST, 0); kit.material = 'dark'; for (const q of big) f.panel(q.u - q.half * 0.8, q.u + q.half * 0.8, 0.5, 4.6, 0.05); return; }
+  if (detail === 2) {
+    // The terrace looks onto the back of the parapet above the arcade.
+    f.panel(-half, half, 0, BREAST, 0);
+    const inner = -.25;
+    kit.quad(f.at(-half, ROOF, inner), f.at(half, ROOF, inner), f.at(half, BREAST, inner), f.at(-half, BREAST, inner), f.out.clone().negate());
+    kit.quad(f.at(-half, BREAST, inner), f.at(half, BREAST, inner), f.at(half, BREAST, 0), f.at(-half, BREAST, 0), UP);
+    kit.material = 'dark'; for (const q of big) f.panel(q.u - q.half * 0.8, q.u + q.half * 0.8, 0.5, 4.6, 0.05); return; }
   const back = f.out.clone().negate(), top = () => { kit.material = 'stoneSeHigh'; f.block(-half, half, ROOF + 0.02, BREAST, -0.3, 0.02); kit.quad(f.at(-half, ROOF, -0.3), f.at(half, ROOF, -0.3), f.at(half, BREAST, -0.3), f.at(-half, BREAST, -0.3), back); };
-  if (detail === 1) { f.panel(-half, half, 0, ROOF + 0.02, 0); kit.material = 'stoneDark'; for (const q of big) f.fill(q, 0.03, 4); kit.material = 'dark'; for (const q of big) for (const s of [-1, 1]) f.fill({ u: q.u + s * 0.86, half: 0.7, y0: 0.5, spring: 2.45, rise: 0.7 }, 0.06, 4); kit.material = 'stoneSeHigh'; f.block(-half, half, 5.8, ROOF + 0.05, 0, 0.18); top(); return; }
+  // The closed arcade needs a face towards the walk, seen through the church door.
+  if (detail === 1) { f.panel(-half, half, 0, ROOF + 0.02, 0); kit.quad(f.at(-half, 0, -NICHE), f.at(half, 0, -NICHE), f.at(half, ROOF, -NICHE), f.at(-half, ROOF, -NICHE), f.out.clone().negate()); kit.material = 'stoneDark'; for (const q of big) f.fill(q, 0.03, 4); kit.material = 'dark'; for (const q of big) for (const s of [-1, 1]) f.fill({ u: q.u + s * 0.86, half: 0.7, y0: 0.5, spring: 2.45, rise: 0.7 }, 0.06, 4); kit.material = 'stoneSeHigh'; f.block(-half, half, 5.8, ROOF + 0.05, 0, 0.18); top(); return; }
   f.wall(-half, half, -0.3, ROOF + 0.02, big, 10, { depth: NICHE, reveal: S });
   const planes = [[-NICHE, 1], [-NICHE - 0.25, -1]] as const;
   for (const [i, q] of big.entries()) {
@@ -220,7 +421,7 @@ function side(f: Facade, half: number, face: number, detail: Detail, year: numbe
       ring(0, C, R - 0.05, R, 14); for (let n = 0; n < count; n++) { const a = Math.PI / 2 + n / count * Math.PI * 2; ring(Math.cos(a) * at, C + Math.sin(a) * at, size, size + 0.05, 7); }
     }
     kit.quad(f.at(q.u - H, 0.45, -NICHE), f.at(q.u + H, 0.45, -NICHE), f.at(q.u + H, 0.45, -NICHE - 0.25), f.at(q.u - H, 0.45, -NICHE - 0.25), UP);
-    for (const [u, d] of [[0, -NICHE - 0.03], [0, -NICHE - 0.22], [-H + 0.1, -NICHE - 0.06], [H - 0.1, -NICHE - 0.06]]) { const p = f.at(q.u + u, 0, d); turned(kit, p.x, p.z, [[0.13, 0.45], [0.13, 0.55], [0.085, 0.65], [0.085, 1.8], [0.15, 2.06], [0.15, 2.1]], 6); }
+    for (const [u, d] of [[0, -NICHE - 0.03], [0, -NICHE - 0.22], [-H + 0.1, -NICHE - 0.06], [H - 0.1, -NICHE - 0.06]]) { const p = f.at(q.u + u, 0, d); turned(kit, p.x, p.z, [[0.13, 0.45], [0.13, 0.55], [0.085, 0.65], [0.085, 1.8], [0.15, 2.06], [0.15, 2.1]], 6, 0, 'open'); }
     f.block(q.u - 0.17, q.u + 0.17, 2.1, 2.35, -NICHE - 0.32, -NICHE + 0.07); for (const s of [-1, 1]) f.block(q.u + (s < 0 ? -H : H - 0.22), q.u + (s < 0 ? 0.22 - H : H), 2.1, 2.35, -NICHE - 0.25, -NICHE + 0.05);
     if (shut) { kit.material = 'plaster'; f.panel(q.u - H, q.u + H, 0.45, 3.3, -NICHE - 0.12); }
   }
@@ -267,6 +468,8 @@ const STAIR_GONE = 1800;
 export const seVelhaTerrace: Builder = (own, it, land, detail, year) => {
   const late = year >= 1600, { kit, ground } = within('seVelhaTerrace', own, it, land), b: Box = [-16.9, -21, 6.2, late ? 9.8 : 6.3], y = TERRACE, foot = under(ground, b), stair = 7.45, OPEN = 3.3;
   kit.material = 'paving'; flat(kit, b, y);
+  // A low return along the open end by the lateral doorway.
+  if(detail<2)facade(kit,0,-21,0,-1).block(10.3,16.55,y-.85,y-.16,0,.43);
   const rail = (g: Facade, u0: number, u1: number) => {
     const slab = (y0: number, y1: number, d: number) => {
       const c = (u: number, h: number, k: number) => g.at(u, h, k), back = g.out.clone().negate();
@@ -312,6 +515,14 @@ export const seVelhaTerrace: Builder = (own, it, land, detail, year) => {
   if (detail < 2) {
     const n = 5, reach = 2.6, z = (k: number) => W + 0.9 + (OPEN - W - 0.9) * k / n, end = (k: number) => Math.min(y - 0.02, ground(b[2] + reach, z(k)) + 0.03);
     kit.material = 'paving'; for (let k = 0; k < n; k++) kit.quad(v3(b[2] - 0.02, y, z(k)), v3(b[2] - 0.02, y, z(k + 1)), v3(b[2] + reach, end(k + 1), z(k + 1)), v3(b[2] + reach, end(k), z(k)), UP);
+    // Ease both ends of the side ramp into the rising street.
+    for(const dir of [-1,1]) for(let i=0;i<8;i++){
+      const point=(k:number,edge:boolean)=>{
+        const x=b[2]-.02+2.62*k/8, v=(dir>0?OPEN:z(0))+(edge?dir*1.6:0);
+        return v3(x,edge?ground(x,v)-.025:y+(end(dir>0?n:0)-y)*k/8,v);
+      };
+      kit.quad(point(i,false),point(i+1,false),point(i+1,true),point(i,true),UP);
+    }
     kit.material = 'stoneOld'; for (const [k, s] of [[0, -1], [n, 1]]) kit.quad(v3(b[2] - 0.02, foot, z(k)), v3(b[2] + reach, end(k) - 1.5, z(k)), v3(b[2] + reach, end(k), z(k)), v3(b[2] - 0.02, y, z(k)), v3(0, 0, s));
   }
   // the stair up to it: the great one of about 1600, before that a plain one before the door
@@ -329,18 +540,42 @@ export const seVelhaTerrace: Builder = (own, it, land, detail, year) => {
  * 1720s, and bishop João de Melo (1684-1704) may have had it built up anew in between.
  */
 export const seVelhaTower: Builder = (kit, it, ground, detail, year) => {
+  // The stair is wholly inside. From afar the lined entrance is enough.
+  if(!detail&&hasBells(year))drawStairs(kit,it.id,year);
   const [w, d] = it.size, b: Box = [-w / 2, -d, w / 2, 0], foot = under(ground, b), hall = 90.3 - (it.floor ?? 70), stage = hall + 18, rung = hall + 8.6;
   for (const [i, { f, half }] of boxFaces(kit, ...b).entries()) {
     const slit = f.out.z > 0.5 ? [[hole(-1.5, 1, hall - 5.2, hall - 3), hole(2.2, 1, hall - 5.2, hall - 3)]] : [];
+    const entrance = i === 3 && hasBells(year);
+    const restore = entrance ? pierce(kit, year, 0, 0, 0, [towerEntry.cut], towerEntry.sill) : undefined;
     kit.material = 'rough'; pierced(f, -half, half, foot, hall, slit, detail, { trim: 'stone' });
+    restore?.();
+    if (entrance && detail > 0) towerEntry.line(kit, -w / 2);
     if (detail === 0) for (const s of [-1, 1]) { kit.material = 'stone'; f.block(s < 0 ? -half - 0.02 : half - 0.7, s < 0 ? -half + 0.7 : half + 0.02, foot, hall, -0.1, 0.05 + i * 0.002); }
     string(f, -half, half, hall - 0.2, detail);
     if (year >= 1775) { kit.material = 'rough'; f.panel(-half, half, hall, hall + 0.9, 0); kit.quad(f.at(-half, hall + 0.9, 0), f.at(half, hall + 0.9, 0), f.at(half, hall + 0.9, -0.4), f.at(-half, hall + 0.9, -0.4), UP); kit.quad(f.at(-half, hall, -0.4), f.at(half, hall, -0.4), f.at(half, hall + 0.9, -0.4), f.at(-half, hall + 0.9, -0.4), f.out.clone().negate()); continue; }
     // (its front looks to the north, over the town; none to the south, behind it)
     const bells = f.out.z < -0.5 ? [] : [-3.4, 0, 3.4].map((u) => hole(u, 1.7, rung + 1.2, rung + 5.8)), clock = f.out.z > 0.5 ? [hole(0, 1.3, rung + 6.9, rung + 8.2)] : [];
-    kit.material = 'rough'; pierced(f, -half, half, hall, stage, [bells, clock], detail, { depth: 0.7, trim: 'stone' }); string(f, -half, half, rung, detail);
+    kit.material = 'rough';
+    if(detail===0){
+      const inner=f.at(0,0,-.7),g=facade(kit,inner.x,inner.z,-f.out.x,-f.out.z);
+      const entry=i===3?[hole(.31,1.9,10.38,13.15,0)]:[];
+      g.wall(-half+.62,half-.62,7,rung,entry,6,{depth:.7,reveal:'stoneOld'});
+      g.wall(-half+.62,half-.62,rung,stage,bells,10,{});
+      f.wall(-half,half,hall,rung+5.96,bells,10,{depth:.7,reveal:'rough'});
+      f.wall(-half,half,rung+5.96,stage,clock,10,{depth:.7,back:'dark'});
+      kit.material='stone';
+      for(const q of [...bells,...clock])f.surround(q,.2,.08,10);
+    }else pierced(f,-half,half,hall,stage,[bells,clock],detail,{depth:.7,trim:'stone'});
+    string(f, -half, half, rung, detail);
     if (detail === 0) for (const s of [-1, 1]) { kit.material = 'stone'; f.block(s < 0 ? -half - 0.02 : half - 0.7, s < 0 ? -half + 0.7 : half + 0.02, hall, stage, -0.1, 0.05 + i * 0.002); }
-    if (detail === 0) for (const q of bells) { const p = f.at(q.u, 0, -0.5); kit.material = 'iron'; turned(kit, p.x, p.z, [[q.half * 0.8, q.spring - 1.4], [q.half * 0.5, q.spring - 0.3], [0, q.spring]], 8); }
+    if (detail === 0) for (const q of bells) { const p = f.at(q.u, 0, -0.5);
+      kit.material='timber';
+      f.block(q.u-1.08,q.u+1.08,q.spring-.08,q.spring+.17,-.76,-.28);
+      const inside=f.at(q.u,0,-.76);
+      facade(kit,inside.x,inside.z,-f.out.x,-f.out.z).panel(-1.08,1.08,q.spring-.08,q.spring+.17,0);
+      kit.material='iron';
+      turned(kit,p.x,p.z,[[0,q.spring-1.31],[.59,q.spring-1.31],[.62,q.spring-1.43],[.69,q.spring-1.43],[.69,q.spring-1.32],[.55,q.spring-1.15],[.4,q.spring-.33],[.22,q.spring-.19],[.12,q.spring-.18],[.12,q.spring]],16);
+      turned(kit,p.x,p.z,[[0,q.spring-1.66],[.12,q.spring-1.54],[.06,q.spring-1.42],[.06,q.spring-.88]],10); }
   }
   if (year >= 1775) { kit.material = 'paving'; flat(kit, b, hall); return; }
   if (detail < 2) { kit.material = 'stoneOld'; swept(kit, rect(...b), [[0, stage - 0.4], [0.3, stage - 0.15], [0.3, stage]]); }

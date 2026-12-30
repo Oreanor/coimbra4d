@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { tracedRoof } from '../scripts/town/volumes.mjs';
 import type { House, CompoundRoof, P } from '../lib/town/city.ts';
 
 type Evidence={target:number,hits:number,height:number,prior?:number,bias?:number,
@@ -15,6 +16,21 @@ export const silhouettes:[number,P[],NonNullable<House['lidar']>,CompoundRoof,P,
 type MultiEvidence={target:number,added:number,hits:number,views:Record<string,{sun:P,before:number,after:number}>};
 export const multi:[number,P[],NonNullable<House['lidar']>,CompoundRoof,P,MultiEvidence[]][]=
   JSON.parse(gunzipSync(readFileSync(new URL('../data/roof-multi.json.gz',import.meta.url))).toString()).roofs;
+
+// A dated facade or a roof traced by hand is a later survey of the same
+// house. It takes the place of the automatic stages, never the reverse.
+export function replaced(h:House):boolean {
+  if (h.front) {
+    assert.equal(h.lidar,undefined);
+    return true;
+  }
+  const trace=tracedRoof(h.seed);
+  if (!trace) return false;
+  assert.deepEqual(h.outline,trace.outline);
+  assert.deepEqual(h.lidar?.compound?.slopes,trace.slopes);
+  assert.deepEqual(h.lidar?.compound?.caps,'caps' in trace ? trace.caps : undefined);
+  return true;
+}
 
 export function beforeMulti(h:House):House {
   if(!h.lidar?.multiShadow)return h;

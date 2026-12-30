@@ -9,20 +9,18 @@ import { gunzipSync } from 'node:zlib';
 import { VectorTile } from '@mapbox/vector-tile';
 import { PbfReader } from 'pbf';
 import sharp from 'sharp';
-import { FORUM, SNAPSHOTS } from '../lib/coimbra.ts';
-import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
+import { CITY_ORIGIN, NEAR_ZOOM as Z } from '../cities/active.ts';
+import { SNAPSHOTS } from '../lib/snapshots.ts';
+import { TILES_PER_AXIS as N, TILE_METRES as TILE } from '../lib/town/coordinates.ts';
+import { mapFrame, mapTitle, mapWaterLabels, mapPlaceName, mapHouseFill, highlightedStreet, mapMonument } from '../cities/cartography.ts';
 import { MeshKit } from '../lib/town/build.ts';
-import { LATE } from '../lib/town/monuments/late.ts';
 
 const out = process.argv.find((a) => a.startsWith('--to='))?.slice(5) ?? fileURLToPath(new URL('../public', import.meta.url));
 const asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const Z = 14, N = 2 ** Z, lat = FORUM[1] * Math.PI / 180, TILE = 40_075_016.7 * Math.cos(lat) / N;
 const tileOf = ([lng, la]) => { const p = la * Math.PI / 180; return [(lng + 180) / 360 * N, (1 - Math.log(Math.tan(p) + 1 / Math.cos(p)) / Math.PI) / 2 * N]; };
-/** the sheet: metres a pixel, its size (Snapshot.sheet) and its middle, m from the forum: a little west of it so the river is on it. Today's takes in the wing to Portela (lib/reach.ts) */
-const FRAMES = { today: { scale: 2.85, off: [505, 495] } }, USUAL = { scale: 1.5, off: [-187, 89] };
 let SCALE, W, H, middle, u0, v0, u1, v1;
 function frame({ id, sheet }) {
-  const { scale, off } = FRAMES[id] ?? USUAL, home = tileOf(FORUM);
+  const { scale, off } = mapFrame(id), home = tileOf(CITY_ORIGIN);
   SCALE = scale; W = sheet.width; H = sheet.height; middle = [home[0] + off[0] / TILE, home[1] + off[1] / TILE];
   [u0, v0] = at(-20, -20); [u1, v1] = at(W + 20, H + 20);
 }
@@ -61,16 +59,16 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 return ground;
 }
 
-/** A town's things, metres from the forum, in the sheet's own pixels. */
-const spot = ([x, z]) => { const [fx, fy] = px(...tileOf(FORUM)); return [fx + x / SCALE, fy + z / SCALE]; };
+/** A town's things, metres from the city origin, in the sheet's own pixels. */
+const spot = ([x, z]) => { const [fx, fy] = px(...tileOf(CITY_ORIGIN)); return [fx + x / SCALE, fy + z / SCALE]; };
 const path = (line, closed) => 'M' + line.map((p) => spot(p).map((n) => n.toFixed(1)).join(' ')).join('L') + (closed ? 'Z' : '');
 const block = ({ at: [x, z], turn, w, d }) => { const a = turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), p = (u, v) => [x + oz * u - ox * v, z - ox * u - oz * v]; return [p(-w / 2, 0), p(w / 2, 0), p(w / 2, d), p(-w / 2, d)]; };
 // A rectangle for a ruin would fill the entire arena or courtyard. Use the same walls
 // and roofs as the study, projected onto the local horizontal plane at medium detail.
-function latePlan(m) {
+function projectedPlan(m, build, year) {
   const kit = new MeshKit(), a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a);
   const local = (x, z) => [m.at[0] + oz * x + ox * z, m.at[1] - ox * x + oz * z];
-  LATE[m.kind](kit, m, () => 0, 1, 650);
+  build(kit, m, () => 0, 1, year);
   const faces = ['', ''];
   for (const [material, geo] of kit.finish()) {
     const p = geo.getAttribute('position'), n = geo.getAttribute('normal');
@@ -87,7 +85,7 @@ function latePlan(m) {
 function drawTown(file, year) {
   if (!existsSync(file)) return { map: '', names: '', any: false };
   const town = JSON.parse(gunzipSync(readFileSync(file)).toString()), taken = [];
-  const ways = town.streets.slice().sort((a,b) => Number(a.id.startsWith('metrobus-')) - Number(b.id.startsWith('metrobus-'))).map((s) => s.kind === 'square' ? `<path d="${path(s.line, true)}" fill="#f3e9d0"/>` : `<path d="${path(s.line)}" fill="none" stroke="${s.id.startsWith('metrobus-') ? '#b65341' : s.kind === 'bridge' ? '#7d6a50' : '#f3e9d0'}" stroke-width="${Math.max(1.6, s.width / SCALE).toFixed(1)}" stroke-linejoin="round" stroke-linecap="${s.kind === 'bridge' ? 'butt' : 'round'}"/>`).join('');
+  const ways = town.streets.slice().sort((a,b) => Number(highlightedStreet(a.id)) - Number(highlightedStreet(b.id))).map((s) => s.kind === 'square' ? `<path d="${path(s.line, true)}" fill="#f3e9d0"/>` : `<path d="${path(s.line)}" fill="none" stroke="${highlightedStreet(s.id) ? '#b65341' : s.kind === 'bridge' ? '#7d6a50' : '#f3e9d0'}" stroke-width="${Math.max(1.6, s.width / SCALE).toFixed(1)}" stroke-linejoin="round" stroke-linecap="${s.kind === 'bridge' ? 'butt' : 'round'}"/>`).join('');
   const houses = town.houses.map((h) => {
     const outline = path(h.outline ?? block(h), true);
     if (!h.courts) return `<path d="${outline}"/>`;
@@ -96,21 +94,22 @@ function drawTown(file, year) {
   const walls = town.walls.filter((w) => w.kind !== 'garden').map((w) => `<path d="${path(w.line, w.closed)}" stroke-width="${w.kind === 'aqueduct' ? 1.6 : (6 / SCALE).toFixed(1)}"${w.kind === 'aqueduct' ? ' stroke-dasharray="7 4"' : ''}/>`
     + w.towers.map((t) => { const [x, y] = spot(t.at), r = Math.max(2.5, t.size / SCALE / 2); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#5a4632"/>`; }).join('')).join('');
   const large = town.monuments.map((m) => {
-    if (m.kind === 'sereiaPitch') return `<path d="${path(m.outline, true)}" fill="#809768" stroke="#fcf5df"/>`;
-    if (year === 650 && m.kind in LATE) return latePlan(m);
-    const base = year === 650 && m.id === 'forum-platform' ? ' fill="#d2ad86"' : '';
+    const { outline, build, fill } = mapMonument(year, m.kind, m.id);
+    if (outline) return `<path d="${path(m.outline, true)}" fill="#809768" stroke="#fcf5df"/>`;
+    if (build) return projectedPlan(m, build, year);
+    const base = fill ? ` fill="${fill}"` : '';
     return `<path d="${path(block({ ...m, w: m.size[0], d: m.size[1] }), true)}"${base}/>`;
   }).join('');
   // names in the language of the land, the larger buildings first, none over another
-  const names = town.monuments.filter((m) => m.sign != null && PLACES_TEXT[m.id]).sort((a, b) => b.size[0] * b.size[1] - a.size[0] * a.size[1]).map((m) => {
-    const [x, y] = spot(block({ ...m, w: m.size[0], d: m.size[1] }).reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0])), word = PLACES_TEXT[m.id].name.pt, w = word.length * 8.2 + 12;
+  const names = town.monuments.filter((m) => m.sign != null && mapPlaceName(m.id)).sort((a, b) => b.size[0] * b.size[1] - a.size[0] * a.size[1]).map((m) => {
+    const [x, y] = spot(block({ ...m, w: m.size[0], d: m.size[1] }).reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0])), word = mapPlaceName(m.id), w = word.length * 8.2 + 12;
     const place = [[x + 12, y + 6], [x - w - 4, y + 6], [x - w / 2, y - 14], [x - w / 2, y + 26]].find(([l, b]) => l > 30 && l + w < W - 30 && !taken.some((t) => l < t[2] && l + w > t[0] && b - 17 < t[3] && b + 5 > t[1]));
     if (!place) return '';
     taken.push([place[0], place[1] - 17, place[0] + w, place[1] + 5]);
     return `<text x="${place[0].toFixed(1)}" y="${place[1].toFixed(1)}">${word.replace(/&/g, '&amp;')}</text>`;
   }).join('');
   const any = town.houses.length + town.monuments.length > 0;
-  return { any, names, map: `${ways}<g fill="${year < 1500 ? '#b5734f' : '#a8614a'}" stroke="#6e4330" stroke-width="0.6">${houses}</g><g fill="none" stroke="#5a4632" stroke-linejoin="round">${walls}</g><g fill="#7c2f24" stroke="#4b1f17" stroke-width="1">${large}</g>` };
+  return { any, names, map: `${ways}<g fill="${mapHouseFill(year)}" stroke="#6e4330" stroke-width="0.6">${houses}</g><g fill="none" stroke="#5a4632" stroke-linejoin="round">${walls}</g><g fill="#7c2f24" stroke="#4b1f17" stroke-width="1">${large}</g>` };
 }
 
 for (const snapshot of SNAPSHOTS) {
@@ -131,7 +130,7 @@ for (const snapshot of SNAPSHOTS) {
       shapes[kind] += `<path fill-rule="evenodd" d="${f.loadGeometry().map((ring) => 'M' + ring.map((p) => px(x + p.x / f.extent, y + p.y / f.extent).map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z').join('')}"/>`;
     }
   }
-  const [fx, fy] = px(...tileOf(FORUM)), round = SCALE > 2 ? 500 : 200, bar = round / SCALE;
+  const [fx, fy] = px(...tileOf(CITY_ORIGIN)), round = SCALE > 2 ? 500 : 200, bar = round / SCALE;
   const font = 'font-family="Georgia, serif" fill="#4b3420"';
   const sheet = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <defs><pattern id="t" width="17" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#5d7444"/><circle cx="13" cy="12" r="2.2" fill="#5d7444"/></pattern>
@@ -141,8 +140,8 @@ for (const snapshot of SNAPSHOTS) {
     <g fill="#8fb4bd">${shapes.water}</g>
     ${town.map}<g font-family="Georgia, serif" font-size="16" fill="#33221a" stroke="#fbf3df" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${town.names}</g>
     ${town.any ? '' : `<circle cx="${fx}" cy="${fy}" r="9" fill="#a33b26" stroke="#fff7e4" stroke-width="2.5"/>`}
-    <g ${font}><text x="60" y="92" font-size="50" letter-spacing="9" stroke="#fbf3df" stroke-width="6" paint-order="stroke">${year <= 650 ? 'AEMINIVM' : year === 1000 ? 'QVLVMRIYA' : 'COIMBRA'}</text><text x="62" y="126" font-size="27" letter-spacing="2">${year}</text>
-    <text font-size="30" font-style="italic" letter-spacing="7" fill="#2f5f6d" transform="translate(${px(...tileOf([-8.4366, 40.2113])).join(' ')}) rotate(47)">${year < 1000 ? 'MVNDA' : 'MONDEGO'}</text>
+    <g ${font}><text x="60" y="92" font-size="50" letter-spacing="9" stroke="#fbf3df" stroke-width="6" paint-order="stroke">${mapTitle(year)}</text><text x="62" y="126" font-size="27" letter-spacing="2">${year}</text>
+    ${mapWaterLabels(year).map(({ at, angle, text }) => `<text font-size="30" font-style="italic" letter-spacing="7" fill="#2f5f6d" transform="translate(${px(...tileOf(at)).join(' ')}) rotate(${angle})">${text}</text>`).join('')}
     <path d="M${W - 70} 118V52m-11 20l11-22l11 22" fill="none" stroke="#4b3420" stroke-width="3"/><text x="${W - 70}" y="146" font-size="24" text-anchor="middle">N</text>
     <path d="M56 ${H - 62}v10h${bar}v-10" fill="none" stroke="#4b3420" stroke-width="3"/><text x="${56 + bar / 2}" y="${H - 72}" font-size="24" text-anchor="middle">${round} m</text></g>
     <rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="#4b3420" stroke-width="2.5"/><rect x="21" y="21" width="${W - 42}" height="${H - 42}" fill="none" stroke="#4b3420"/></svg>`;

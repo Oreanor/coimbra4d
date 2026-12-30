@@ -1,41 +1,34 @@
-import { LANGS, setLang, type Lang } from '@/i18n';
-import { UI, say } from '../lib/texts';
-import Seal from './Seal';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { LANGS, setLang, type Lang } from '@/i18n/locale';
+import { UI, say } from '../lib/uiText';
+import { project } from '../cities/project';
+import { Seal, coverTitle, origins } from '#city-cover';
 import styles from './Loading.module.css';
 
-const origins = {
-  ru: `В римские времена город на холме над Мондегу назывался Эминием.
+const never = () => () => {};
 
-Неподалёку стоял другой город, Конимбрига. Когда он пришёл в упадок, многие его жители переселились в Эминий.
-
-Сюда перенесли и епископскую кафедру. Вместе с ней город унаследовал имя старой епархии. Со временем оно превратилось в знакомое нам «Коимбра».`,
-  pt: `No tempo dos Romanos, a cidade na colina sobre o Mondego chamava-se Emínio.
-
-Ali perto ficava outra cidade, Conímbriga. Quando esta entrou em declínio, muitos dos seus habitantes mudaram-se para Emínio.
-
-A sede episcopal também passou para Emínio. A cidade herdou o nome da antiga diocese, que com o tempo se transformou no que hoje conhecemos como Coimbra.`,
-  en: `In Roman times, the city on the hill above the Mondego was called Aeminium.
-
-Another city, Conimbriga, stood nearby. As it declined, many of its people moved to Aeminium.
-
-The bishop’s seat moved here too. The city inherited the name of the old diocese. Over time, that name became the one we know today as Coimbra.`,
-};
-
-export default function Loading({ lang, share, blind, failed }: {
-  lang: Lang; share: number; blind: boolean; failed: boolean;
+export default function Loading({ lang, share, blind, failed, onEnter }: {
+  lang: Lang; share: number; blind: boolean; failed: boolean; onEnter: () => void;
 }) {
-  const percent = Math.floor(share * 100);
-  return <div className={styles.screen} lang={lang}>
-    <Seal />
-    <div className={styles.title}>COIMBRA 4D</div>
+  const percent = Math.floor(share * 100), done = share >= 1;
+  // The server cannot know the language: its page keeps the words hidden until the browser has chosen one.
+  const known = useSyncExternalStore(never, () => true, () => false);
+  const go = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (done) go.current?.focus({ preventScroll: true }); }, [done]);
+  return <div className={styles.screen} lang={lang} data-known={known} data-done={done} onClick={done ? onEnter : undefined}>
+    {!project && <Seal />}
+    <div className={styles.title}>{project?.title[lang] ?? coverTitle}</div>
     <div className={styles.story} tabIndex={0}>
-      <p key={lang}>{origins[lang]}</p>
+      <p key={lang}>{(project?.intro ?? origins)[lang]}</p>
     </div>
     <div className={styles.status} role="status">
+      {done ? <button ref={go} type="button" className={styles.enter}>{say(UI.enter, lang)}</button> : <>
       {!blind && !failed && <div><span style={{ width: percent + '%' }} /></div>}
       {say(blind ? UI.blind : failed ? UI.failed : UI.loading, lang, { share: percent })}
+      </>}
     </div>
-    <div className={styles.languages} role="group" aria-label={say(UI.language, lang)}>
+    <div className={styles.languages} role="group" aria-label={say(UI.language, lang)}
+      onClick={(e) => e.stopPropagation()}>
       {LANGS.map(({ id, name }) => <button type="button" key={id} lang={id}
         aria-pressed={lang === id} onClick={() => setLang(id)}>{name}</button>)}
     </div>

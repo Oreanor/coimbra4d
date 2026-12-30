@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { stripTypeScriptTypes } from 'node:module';
 import * as THREE from 'three';
 import { Picked, boxIn, plantTable, rangeOf, spanOf, squaresOf, type Plants } from '../lib/plantData.ts';
 import { PlantField, StillShade, depthFor, grainsOf, piecesUnder } from '../lib/PlantField.ts';
@@ -13,7 +12,7 @@ import { mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
 import { growPlant } from '../lib/plantShapes.ts';
 import { SPECIES } from '../lib/species.ts';
 import { shadowUniforms } from '../src/world3d/map/sunShadow.ts';
-import type { Pace as PaceType } from '../lib/PlaceMap.ts';
+import { Pace } from '../lib/viewer/Pace.ts';
 
 // What keeps the picture even while the eye flies: the plants picked for a view, the shadows drawn a piece a frame,
 // the pace of the pictures. And the names of the engine's own workings that all this leans on.
@@ -238,9 +237,6 @@ test('the maps in use stay on the land when the scene takes another middle', () 
 });
 
 // ---- the pace ----
-// (the map itself needs a browser: its last part is taken out of the file)
-const source = read('../lib/PlaceMap.ts'), part = source.slice(source.indexOf('/** no picture is asked for sooner'));
-const { Pace } = await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(part))}`) as { Pace: typeof PaceType };
 
 /** A card that takes `cost` ms for a picture, of which the browser tells `told` ms after it is done, and a page that asks for one when it is due, the eye resting at times. Its times, and how many were as long after the last as most. */
 function run(cost: (scale: number, now: number) => number, seconds: number, beat = 1000 / 60, least = 0.72, rests = (_now: number) => false, told = 0) {

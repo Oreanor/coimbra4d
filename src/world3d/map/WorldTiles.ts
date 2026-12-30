@@ -1,3 +1,4 @@
+import { inPolygon, inRing } from '../../geometry/planar.ts';
 import * as THREE from 'three';
 import { liftSphere, plainSphere } from './cullSphere.ts';
 import { SurfaceSelection } from './surfaceCulling.ts';
@@ -32,7 +33,7 @@ import { kmhToMs } from '@/game/units';
 import { PROP_KIND } from '../tiles/propKind.ts';
 import { canFly, flightPose, FLY_KMH, heftOf, knockDirection, LIE_ANGLE, planFlight, shortenFlight, type Flight } from './propFlight.ts';
 import { crownRadius, cutLocalY, treeRayT, trunkTopMeters } from './treeBreak.ts';
-import { bakeLampLight, FELL_STRIDE, GLASS_STRIDE, LAMP_ARM, LAMP_MAP, lampRegion, SOLID_STRIDE } from '../tiles/vegetationTile.ts';
+import { bakeLampLight, FELL_STRIDE, GLASS_STRIDE, LAMP_ARM, lampRegion, SOLID_STRIDE } from '../tiles/vegetationTile.ts';
 import { hipClearance, roofClearanceAt, surfaceHeight as roofSurfaceHeight, type FaceScan, type RoofProfile } from '@/game/buildings/RoofGenerator';
 import { METERS_PER_DEGREE } from '@/game/meters';
 import { RAIL_MAST_KIND, roadStyle } from '../tiles/roadStyle.ts';
@@ -1815,6 +1816,21 @@ export class WorldTiles {
     do { this.disposeResource(this.doomed.pop()!); } while (this.doomed.length && (++n % 4 !== 0 || performance.now() < until));
   }
 
+  /** Retire a map over several frames. The caller owns the per-frame tile budget. */
+  releaseTiles(limit: number) {
+    for (const [key, live] of this.tiles) {
+      if (limit-- <= 0) break;
+      this.unload(key, live);
+    }
+    this.flushDisposals();
+    return this.tiles.size === 0;
+  }
+
+  private flushDisposals() {
+    for (const resource of this.doomed) this.disposeResource(resource);
+    this.doomed.length = 0;
+  }
+
   private unload(key: string, live: Live) {
     this.falls?.forget(live.group);
     this.walls?.forget(live.group);
@@ -2436,7 +2452,7 @@ export class WorldTiles {
       let x = 0, y = 0;
       for (const [lng, lat] of outer) { x += lng; y += lat; }
       const middle: LngLat = [x / outer.length, y / outer.length];
-      const inside = insideLngLat(point, outer);
+      const inside = inRing(point[0], point[1], outer);
       const d = inside ? 0 : Math.hypot((middle[0] - point[0]) * 111320 * cos, (middle[1] - point[1]) * 111320);
       if (d > radius || (best && d >= best.d)) return;
       let span = 0;
@@ -2484,7 +2500,7 @@ export class WorldTiles {
       const middle: LngLat = [x / outer.length, y / outer.length];
       const data = live.data.buildings;
       const d = whole ? wallDistance(data.footprints, b, mercatorX(street[0]) - data.corner[0], data.corner[1] - mercatorY(street[1])) * data.metersScale
-        : insideLngLat(street, outer) ? 0 : Math.hypot((middle[0] - street[0]) * 111320 * cos, (middle[1] - street[1]) * 111320);
+        : inRing(street[0], street[1], outer) ? 0 : Math.hypot((middle[0] - street[0]) * 111320 * cos, (middle[1] - street[1]) * 111320);
       if (d > radius || (best && d >= best.d)) return;
       best = { middle, height, crest, d, live, b };
     });
@@ -2511,7 +2527,7 @@ export class WorldTiles {
           list.push(outer);
         });
       }
-      for (const ring of neighbours) if (insideLngLat(point, ring)) return true;
+      for (const ring of neighbours) if (inRing(point[0], point[1], ring)) return true;
       return false;
     };
 
@@ -2760,7 +2776,7 @@ export class WorldTiles {
     const hold = (rings: () => [number, number][][], top: number) => {
       if (top <= floor) return;
       const list = rings();
-      const inside = insideLngLat(center, list[0]) && !list.slice(1).some(ring => insideLngLat(center, ring));
+      const inside = inPolygon(center, list);
       let nearest = inside ? 0 : radius * radius;
       let overlaps = inside;
       if (!inside) for (const ring of list) {
@@ -2779,8 +2795,8 @@ export class WorldTiles {
     };
     this.eachFootprint(center, radius, (rings, _height, roof, crest) => hold(rings, crest * exaggeration + roof.peak), undefined, exaggeration);
     // a face: held over it where the hull's middle is, over its foot where only the hull's edge reaches
-    for (const solid of landmarks) hold(() => solid.rings, solid.crest + (!solid.roof.hip ? insideLngLat(center, solid.rings[0]) ? solid.roof.drawn!(center) : solid.roof.peak
-      : insideLngLat(center, solid.rings[0]) ? hipAt(center, solid.rings, solid.roof.peak, solid.roof.hip) : solid.roof.eaves));
+    for (const solid of landmarks) hold(() => solid.rings, solid.crest + (!solid.roof.hip ? inRing(center[0], center[1], solid.rings[0]) ? solid.roof.drawn!(center) : solid.roof.peak
+      : inRing(center[0], center[1], solid.rings[0]) ? hipAt(center, solid.rings, solid.roof.peak, solid.roof.hip) : solid.roof.eaves));
     return floor;
   }
 
@@ -4219,7 +4235,7 @@ export class WorldTiles {
     for (const timer of this.restartTimers.values()) clearTimeout(timer);
     this.restartTimers.clear();
     for (const [key, live] of [...this.tiles, ...this.parked]) this.unload(key, live);
-    for (const d of this.doomed.splice(0)) this.disposeResource(d);
+    this.flushDisposals();
     for (const w of this.workers) w?.terminate();
     this.workers = [];
     for (const m of [this.roadMat, this.railMat, this.standMat, this.farMat, this.perBuildingMat, this.distantMat, this.groundMat, this.waterMat, ...this.overlayMats]) m.dispose();
@@ -4262,9 +4278,7 @@ function rayBuilding(rings: LngLat[][], crest: number, roof: RoofProfile, base: 
 }
 
 function inBuilding(c: RayBuilding, p: LngLat) {
-  if (!insideLngLat(p, c.rings[0])) return false;
-  for (let i = 1; i < c.rings.length; i++) if (insideLngLat(p, c.rings[i])) return false;
-  return true;
+  return inPolygon(p, c.rings);
 }
 
 function topAt(c: RayBuilding, p: LngLat) {
@@ -4354,15 +4368,6 @@ function traceBuildings(candidates: RayBuilding[], from: LngLat, fromAlt: number
   return { point:point(nearest), altitude, normal:[nx,ny,nz] as [number,number,number], building, shadowBoundary };
 }
 
-function insideLngLat(point: LngLat, ring: [number, number][]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if ((a[1] > point[1]) !== (b[1] > point[1]) && point[0] < (b[0] - a[0]) * (point[1] - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
-}
-
 /** A pyramid's height over its base at a point (rings in lng/lat). */
 function hipAt(point: LngLat, rings: [number, number][][], peak: number, scan: FaceScan) {
   const east = METERS_PER_DEGREE * Math.cos(point[1] * Math.PI / 180);
@@ -4411,4 +4416,3 @@ export function segmentInBox(ax: number, ay: number, bx: number, by: number, box
   }
   return t0 <= t1 ? [t0, t1] : null;
 }
-

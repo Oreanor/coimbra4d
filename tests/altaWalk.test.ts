@@ -1,8 +1,9 @@
+import { backCourse, backPolygon, returnCourse, returnDrop, returnPolygon } from '../lib/town/monuments/seVelhaWalk.ts';
 import { collegeLevels } from '../lib/town/monuments/collegeLevels.ts';
 import { unpack } from '../lib/town/unpack.ts';
-import { gateBox } from '../lib/town/monuments/alcacovaWalk.ts';
+import { castleSideLevel, gateBox } from '../lib/town/monuments/alcacovaWalk.ts';
 import { courseOf, liftOf } from '../lib/town/paving.ts';
-import { streetGrade } from '../lib/town/streetGrade.ts';
+import { streetGrade, surveyedGrade } from '../lib/town/streetGrade.ts';
 import type { Street } from '../lib/town/city.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -150,13 +151,6 @@ test('The Roman court, its east door, the four treads and the portico share the 
   assert.equal(forum.raisedFloor(0,-2,88),88.8);
 });
 
-test('The two Trindade courts share the portal but not the masonry beside it',()=>{
-  const s=scene('trindade',1777);
-  for(let i=0;i<60;i++)assert.equal(s.top(toLngLat(0,-i/10),level),null);
-  for(let i=-85;i<=85;i++)assert.equal(s.top(toLngLat(i/10,-5.7),level),null);
-  assert.ok(s.blocked(toLngLat(1.7,-1),92,level));
-});
-
 test('Via Latina fan, landing, both flights and covered deck are continuous',()=>{
   const s=scene('via-latina',1777);
   const height=(x:number,z:number)=>s.raisedFloor(x,z,90)!;
@@ -183,6 +177,10 @@ test('Packed maps keep two facades along Loureiro, with a way between',async()=>
     const t=await unpack(readFileSync(new URL('../public/'+folder+'/town.json.gz',import.meta.url)));
     const hs=t.houses.filter(h=>[1564685402,1564685403,1656294171].includes(h.seed));
     assert.equal(hs.length,3);
+    assert.equal(t.houseEvidence?.length,t.houses.length);
+    const evidence=(seed:number)=>t.houseEvidence?.[t.houses.findIndex(h=>h.seed===seed)];
+    assert.ok(evidence(1564685402));
+    assert.equal(evidence(1564685403),evidence(1564685402));
     for(const h of hs){
       assert.ok(h.d>1 && h.w>2);
       assert.equal(h.land?.length,h.outline?.length);
@@ -229,9 +227,7 @@ test('The late loggia has one unrailed courtyard bay, not an opening over the dr
   assert.ok(l.blocked(toLngLat(-5,-4.2),91.7,level));
 });
 
-test('No rear arcade in the church footprint and no gallery through the screened bays',()=>{
-  const tr=altaWalk(models.find(m=>m.id==='trindade')!,1777)!;
-  assert.ok(tr.galleries.slice(4).every(g=>g.box[1]>-20.49));
+test('No gallery through the screened bays of the Sé Nova cloister',()=>{
   const se=models.find(m=>m.id==='se-nova-cloister')!;
   assert.equal(altaWalk(se,1934)?.galleries.length,4);
   assert.equal(altaWalk(se,2026)?.galleries.length,0);
@@ -248,8 +244,9 @@ test('The outer episcopal stair meets the approach, including a lower street',()
 
 test('Pedreira keeps its arcade level and the exterior slope intact',()=>{
   const m=models.find(m=>m.id==='pedreira')!;
-  const yard=new Solids({year:1660,houses:[],walls:[],monuments:[{...m,floor:73.5}]});
-  assert.equal(yard.raisedFloor(-89.7,257,80),73.54);
+  assert.equal(m.floor,81.55);
+  const yard=new Solids({year:1660,houses:[],walls:[],monuments:[{...m,floor:m.floor!}]});
+  assert.ok(Math.abs(yard.raisedFloor(-86,264,84)!-81.59)<.001);
   assert.equal(yard.raisedFloor(-89.7,273,80),80);
   const old=new Solids({year:1500,houses:[],walls:[],monuments:[]});
   assert.equal(old.raisedFloor(-89.7,257,80),80);
@@ -293,12 +290,13 @@ test('The east gate has no invisible lip across either mouth of the arch',async(
 });
 
 test('The terrain cut follows each built court without crossing the street front',async()=>{
-  for (const folder of ['y1660','y1873']){
+  for (const folder of ['kingdom','y1395','y1570','y1660','y1873','today']){
     const t=await unpack(readFileSync(new URL('../public/'+folder+'/town.json.gz',import.meta.url)));
     for(const a of collegeLevels.filter(a=>t.year>=a.from && t.year<a.to)){
       const m=t.monuments.find(m=>m.id===a.id)!;
       assert.deepEqual([...m.at,m.turn,m.floor],[a.x,a.z,a.turn,a.floor],a.id);
-      const plan=altaWalk(m,t.year)!;
+      const plan=altaWalk(m,t.year);
+      if(!plan){assert.equal(a.id,'trindade');continue} // tests/trindade.test.ts
       for(const {box:[l,t,r,b]} of [...plan.courts,...plan.galleries]){
         const x=(l+r)/2,z=(t+b)/2;
         assert.ok(a.inside(a.x+a.c*x+a.s*z,a.z-a.s*x+a.c*z),a.id);
@@ -332,4 +330,171 @@ test('Quinchorro stays open where two sections of the wall meet',async()=>{
     const p=toLngLat(-127-i*.026,285.78+i*.1);
     assert.equal(s.top(p,()=>56),null,'section '+i);
   }
+});
+
+test('Almedina is open through both faces of the wall but solid at its jambs',async()=>{
+  const t=await unpack(readFileSync(new URL('../public/today/town.json.gz',import.meta.url)));
+  const s=new Solids(t);
+  const a=12.4/Math.hypot(12.4,10),b=10/Math.hypot(12.4,10);
+  const point=(d:number,u:number)=>toLngLat(-256.7+d*b+u*a,26.9+d*a-u*b);
+  for(let i=-21;i<=21;i++){
+    const p=point(i/10,0);
+    assert.equal(s.top(p,()=>36),null,'depth '+i);
+    assert.equal(s.blocked(p,37.7,()=>36),false);
+  }
+  for(const u of [-1.8,1.8])assert.ok(s.top(point(0,u),()=>36)!=null);
+});
+
+test('The southern route changes after 1939 and does not pierce the nave supports',()=>{
+  for(const year of [1395,1777,1873,1934,2026]){
+    const s=scene('se-velha',year);
+    const z=year<1939?-17.6:-30.8;
+    assert.equal(s.top(toLngLat(9,z),level),null);
+    assert.ok(s.top(toLngLat(9,year<1939?-30.8:-17.6),level)!=null);
+    assert.ok(s.blocked(toLngLat(3.6,-13.85),92,level));
+    let last=90.3;
+    for(let i=0;i<80;i++){
+      const x=7.6+i*.1, y=s.raisedFloor(x,z,88)!;
+      assert.ok(Math.abs(y-last)<.19);
+      assert.equal(s.blocked(toLngLat(x,z),y+1.7,level),false);
+      last=y;
+    }
+    assert.ok(Math.abs(last-93.52)<.001);
+  }
+});
+
+test('Pedreira opens to the upper street and the old downhill face stays closed',()=>{
+  const s=scene('pedreira',2026);
+  assert.ok(s.blocked(toLngLat(0,-.2),91.7,level));
+  for(const [x,z] of [[-16.5,-26.7],[-16.5,-20],[-16.5,-17.8],[0,-17.8],[2.4,-14],[2.4,-12],[2.4,-8]]){
+    assert.equal(s.top(toLngLat(x,z),level),null);
+    assert.equal(s.blocked(toLngLat(x,z),91.7,level),false);
+  }
+});
+
+test('Rua da Alegria meets the water path at the junction without a levelling lip',async()=>{
+  const t=await unpack(readFileSync(new URL('../public/y1570/town.json.gz',import.meta.url)));
+  const ground=(x:number,z:number)=>31+.17*(x+133.5)-.44*(z-328.1);
+  const road=t.streets.find(s=>s.id==='rua-da-alegria-1517')!;
+  const trail=t.streets.find(s=>s.id==='couraca-water-path')!;
+  assert.deepEqual(trail.line.slice(0,4),[[-133.5,328.1],[-142,333],[-135,340],[-143,352]]);
+  for(const way of [road,trail]){
+    const path=courseOf(way),grade=streetGrade(way,ground,way.width/2);
+    for(const [x,z] of [[-133.5,328.1],[-133.8,328.25],[-134,328.4]]){
+      const {s}=path.nearest([x,z]),p=path.spot(s),u=(x-p.x)*p.nx+(z-p.z)*p.nz;
+      assert.ok(Math.abs(grade(s,u,x,z)-ground(x,z))<.03,way.id);
+    }
+  }
+});
+
+test('Via Latina keeps a paving course below the fan and both side flights',()=>{
+  const solids=scene('via-latina',2026);
+  for(const [x,base] of [[-2,5.6],[-26.6,3.5125],[26.4,3.5125]]){
+    let h=89.8;
+    for(let i=50;i>=-10;i--){
+      const next=solids.raisedFloor(x,base+i/100,89.8)!;
+      assert.ok(Math.abs(next-h)<=.205,[x,i,h,next].join(','));
+      h=next;
+    }
+  }
+});
+
+test('Alta lane junctions and the upper cap of Freitas meet the bank',async()=>{
+  const t=await unpack(readFileSync(new URL('../public/today/town.json.gz',import.meta.url)));
+  for(const [id,x,z] of [['rua-do-colegio-novo',-171.79,-106.12],['rua-do-colegio-novo-low',-138.3,-175.4],
+    ['couraca-de-lisboa',-119.5,285.4],['couraca-de-lisboa',-171.86,270.5],['couraca-de-lisboa',-51.09,292.1],['calcada-martim-de-freitas',261.12,129.12]] as const){
+    const way=t.streets.find(s=>s.id===id)!;
+    const ground=(a:number,b:number)=>97+.1*(a-x)+.18*(b-z);
+    const path=courseOf(way),{s}=path.nearest([x,z]),p=path.spot(s),u=(x-p.x)*p.nx+(z-p.z)*p.nz;
+    const grade=streetGrade(way,ground,way.width/2);
+    assert.ok(Math.abs(grade(s,u,x,z)-ground(x,z))<.035,id);
+    if(id==='calcada-martim-de-freitas')assert.equal(grade(0,0,p.x,p.z),surveyedGrade(0));
+  }
+});
+
+test('The slope behind Sé Velha stops at the cloister back wall, including the eastern corners',async()=>{
+  for(const name of ['y1395','y1934','today']){
+    const t=await unpack(readFileSync(new URL('../public/'+name+'/town.json.gz',import.meta.url)));
+    const m=t.monuments.find(m=>m.id==='se-velha-cloister')!;
+    const clip=collegeLevels.find(c=>c.id===m.id)!;
+    assert.deepEqual([...m.at,m.turn,m.floor],[clip.x,clip.z,clip.turn,clip.floor]);
+    const solid=new Solids({year:t.year,houses:[],walls:[],monuments:[m]});
+    for(const [x,z] of [[-85.501,77],[-88.252,54.917],[-100,60]]){
+      assert.ok(clip.inside(x,z));
+      assert.ok(solid.raisedFloor(x,z,71.2)!<=m.floor+.121);
+    }
+    assert.equal(solid.raisedFloor(-80,77,71.2),71.2);
+  }
+});
+
+test('Ruin walls stop a walker without roofing the open court or sealing the breach',()=>{
+  const late=scene('court-late',650),ruin=scene('forum-ruin',1000);
+  for(const [s,x,z] of [[late,-26,-22],[late,21.75,-3.65],[late,30.6,-14],
+    [ruin,-27,-34.2],[ruin,-30.7,-30],[ruin,22.61,-.3]] as const){
+    const p=toLngLat(x,z);
+    assert.ok(s.blocked(p,91.7,level),[x,z].join(','));
+    assert.equal(s.top(p,level),null);
+  }
+  for(const [s,x,z] of [[late,0,-12],[ruin,0,-34.2],[ruin,0,-4.2]] as const)
+    assert.equal(s.blocked(toLngLat(x,z),91.7,level),false);
+});
+
+test('The broken east wall gives access to the forum in 1000 from the lower bank',()=>{
+  const s=scene('forum-ruin',1000);
+  let last=0;
+  for(let i=0;i<=150;i++){
+    const z=-41.5+.05*i,land=87.15+.086*(-z-34);
+    const floor=s.raisedFloor(0,z,land)!;
+    if(i)assert.ok(Math.abs(last-floor)<.201,[z,last,floor].join(','));
+    assert.equal(s.blocked(toLngLat(0,z),floor+1.7,()=>land),false);
+    last=floor;
+  }
+  assert.ok(Math.abs(last-89.94)<.001);
+  // Cross the last few stones sideways onto the 1000 street.
+  last=s.raisedFloor(0,-39.9,87.55)!;
+  for(let i=1;i<=52;i++){
+    const floor=s.raisedFloor(-.05*i,-39.9,87.55)!;
+    assert.ok(Math.abs(floor-last)<=.181);
+    last=floor;
+  }
+});
+
+test('The corner returns at Sé Velha have a single diagonal riser, matching their stone surfaces',()=>{
+  const level=(offset:number,v:number)=>v<=1.56?1+returnCourse(offset,v,0,1.56):2+returnCourse(offset,v,1.56,1.92);
+  assert.ok(Math.abs(level(2.011,1.525)-level(2.086,1.594))<=1);
+  for(let i=0;i<=20;i++){
+    assert.ok(returnDrop(i+1,true)-returnDrop(i,true)<.231);
+    const points=returnPolygon(i,1.56,1.92);
+    const mean=(j:number)=>points.reduce((s,p)=>s+p[j],0)/points.length;
+    assert.equal(returnCourse(mean(0),mean(1),1.56,1.92),i);
+  }
+});
+
+test('the early Sé porch has matching stone and collision levels behind the returns',()=>{
+  for(let i=0;i<=12;i++){
+    const ring=backPolygon(i);
+    const mean=(k:number)=>ring.reduce((sum,p)=>sum+p[k],0)/ring.length;
+    assert.equal(backCourse(mean(0),mean(1)),i);
+  }
+  assert.ok(Math.abs(backCourse(2.678,-.091)-returnCourse(2.601,.0035,0,1.56))<=1);
+});
+
+test('the north castle stair returns to ground at both ends of each lower course',()=>{
+  for(const n of [12,13,14]){
+    for(let j=1;j<=4;j++){
+      const row=Array.from({length:n},(_,k)=>castleSideLevel(k,n,j)).filter(v=>v!=null);
+      assert.equal(row[0],n);
+      assert.equal(row.at(-1),n);
+      assert.equal(Math.min(...row),n-4+j);
+      for(let k=1;k<row.length;k++)assert.equal(Math.abs(row[k]-row[k-1]),1);
+    }
+    assert.equal(castleSideLevel(n-4,n,5),null);
+  }
+});
+
+test('Rua da Ilha clears the projecting press entrance and follows its landing',()=>{
+  const s=scene('university-press',1934);
+  for(const [x,z] of [[0,1.49],[1.55,1.66],[4,1.28]])assert.ok(s.blocked(toLngLat(x,z),91.7,level));
+  assert.equal(s.blocked(toLngLat(0,2.3),91.7,level),false);
+  assert.equal(s.raisedFloor(0,2.3,90,level),90.3);
 });

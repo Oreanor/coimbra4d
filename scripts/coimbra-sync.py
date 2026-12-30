@@ -1,3 +1,4 @@
+from coimbra_remote import ssh_target
 import os,sys,hashlib,subprocess,csv,json,time,base64
 from pathlib import Path
 receiver=r"""
@@ -59,8 +60,9 @@ os.chdir(Path(__file__).resolve().parents[1])
 aliases={r['alias']:(r['target'],r['sha256_or_quality']) for r in csv.DictReader(open('sites/catalog/homeserver-links.tsv',encoding='utf8'),delimiter='\t')}
 files={}
 os.chdir(Path(__file__).resolve().parents[1])
-if sys.argv[1:] not in ([], ['--library-only']):
- raise SystemExit('Usage: coimbra-sync.py [--library-only]')
+resume = sys.argv[3] if len(sys.argv)==4 and sys.argv[1:3]==['--library-only','--resume-from'] else None
+if not resume and sys.argv[1:] not in ([], ['--library-only']):
+ raise SystemExit('Usage: coimbra-sync.py [--library-only [--resume-from PATH]]')
 roots = ('library',) if '--library-only' in sys.argv else ('sites/catalog','library')
 for root in roots:
  for d,dirs,names in os.walk(root,onerror=lambda e:sys.exit(str(e))):
@@ -72,12 +74,15 @@ for root in roots:
    assert not p.is_symlink()
    files[p.as_posix()]=p.stat().st_size
 print('Files',len(files),'GB',sum(files.values())/1e9,flush=True)
+if resume and resume not in files:raise SystemExit('Unknown resume path')
 cmd="python3 -u -c \"import base64;exec(base64.b64decode('"+base64.b64encode(receiver.encode()).decode()+"'))\""
-proc=subprocess.Popen(['ssh','-T','-o','BatchMode=yes','-o','ServerAliveInterval=20','oreanor@192.168.1.43',cmd],stdin=subprocess.PIPE,stdout=subprocess.PIPE,bufsize=1024*1024)
+proc=subprocess.Popen(['ssh','-T','-o','BatchMode=yes','-o','ServerAliveInterval=20',ssh_target(),cmd],stdin=subprocess.PIPE,stdout=subprocess.PIPE,bufsize=1024*1024)
 w=proc.stdin
 done=json.loads(proc.stdout.readline())
 t=time.monotonic();last=t;total=0;links=0
 for name in sorted(files,key=lambda k:k in aliases):
+ if name==resume:resume=None
+ if resume and name in done:continue
  if name in done:
   with open(name,'rb') as current:
    if hashlib.file_digest(current,'sha256').hexdigest()==done[name]:continue

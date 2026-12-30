@@ -1,3 +1,6 @@
+import { domDinis } from './domDinis.ts';
+import { joaoIII } from './joaoIII.ts';
+import { universityStadium } from './universityStadium.ts';
 import { coimbraA } from './coimbraA.ts';
 import { pierce, returnStair } from './cruzPassages.ts';
 import { stair } from './cruzAccess.ts';
@@ -134,12 +137,33 @@ export const cityHall: Builder = (kit, it, ground, detail, year) => {
   }
   const [w, d, h] = it.size, mid = Math.min(12, w * 0.27), e = h * 0.68, s = e * 0.5, skin: Skin = { ...STONE, wall: 'plaster', trim: 'stone' };
   const rows: Row[] = [{ y: 1.5, t: s - 1.2, w: 0.7, rise: 0.35, bars: [2, 3], frame: 0.26 }, { y: s + 1.1, t: e - 1.7, w: 0.72, bars: [2, 3], frame: 0.24, head: 'ledge' }];
-  wing(kit, { box: [-w / 2, -d, w / 2, 0], eaves: e, rise: 2.8, skin, step: 3.7, rows, bands: [[0, 0.8, 0.12], [s - 0.1, 0.45, 0.22]], quoins: 0.9, leave: (face, u) => face === 'f' && Math.abs(u) < mid / 2 + 0.3 }, ground, detail);
+  // Four axes on either side of the three-bay central pavilion (Alvão and June 2026).
+  const surveyed=it.id==='town-hall' && year===2026 && w===50;
+  wing(kit, { box: [-w / 2, -d, w / 2, 0], eaves: e, rise: 2.8, skin, step: 3.7, frontCount:surveyed ? 11 : undefined, rows, bands: [[0, 0.8, 0.12], [s - 0.1, 0.45, 0.22]], quoins: 0.9, leave: (face, u) => face === 'f' && Math.abs(u) < mid / 2 + 0.3 }, ground, detail);
   const b: Box = [-mid / 2, -Math.min(d, 13), mid / 2, 0.9], f = facade(kit, 0, b[3], 0, 1);
   wing(kit, { box: b, eaves: h - 1.2, rise: 0, roof: 'flat', parapet: 1.2, skin: { ...skin, wall: 'stone' }, step: mid / 3, bands: [[s - 0.1, 0.45, 0.25], [e - 0.1, 0.4, 0.25]], quoins: 0.7,
     faces: { f: [{ y: 0.25, t: s - 1.9, w: 0.95, rise: 0.95, back: 'door', frame: 0.3 }, { y: s + 0.5, t: e - 1.6, w: 0.75, bars: [2, 3], head: 'ledge' }, { y: e + 0.6, t: h - 2, w: 0.7, bars: [2, 3], head: 'ledge' }], l: [{ y: e + 0.9, t: h - 2, w: 0.65 }], r: [{ y: e + 0.9, t: h - 2, w: 0.65 }], b: [] } }, ground, detail);
   if (detail === 2) return;
-  if (detail === 0) { balcony(f, 0, mid / 2 - 0.3, s + 0.4, 'stone', 1.1); for (const u of [-1, 0, 1]) balcony(f, u * mid / 3, 1.1, e + 0.5, 'stone', 0.5); }
+  if (surveyed) {
+    const y=s+.4, half=mid/2-.3, bay=(2*half-.42)/3;
+    kit.material='stone';
+    f.block(-half,half,y-.24,y,0,1.1);
+    f.block(-half,half,y,y+.14,.77,1.08);
+    f.block(-half,half,y+.87,y+1.04,.76,1.09);
+    for (const sign of [-1,1]) {
+      const u=sign*(half-.21);
+      f.block(u-.16,u+.16,y,y+.14,0,.91);
+      f.block(u-.16,u+.16,y+.87,y+1.04,0,.91);
+    }
+    for (let i=0;i<4;i++) f.block(-half+i*bay,-half+i*bay+.42,y,y+1.05,.72,1.1);
+    if (!detail) {
+      const spindle=(u:number,d:number)=>turned(kit,u,b[3]+d,
+        [[.105,y+.14],[.105,y+.24],[.065,y+.32],[.125,y+.46],[.06,y+.72],[.1,y+.8],[.1,y+.87]],8);
+      for (let i=0;i<3;i++) for (let j=1;j<=7;j++) spindle(-half+.42+i*bay+j*(bay-.42)/8,.92);
+      for (const sign of [-1,1]) for (const d of [.23,.55]) spindle(sign*(half-.21),d);
+    } else f.block(-half,half,y+.14,y+.87,.84,1);
+  } else if (!detail) balcony(f,0,mid/2-.3,s+.4,'stone',1.1);
+  if (!detail) for (const u of [-1,0,1]) balcony(f,u*mid/3,1.1,e+.5,'stone',.5);
   const g = facade(kit, 0, 0, 0, 1); for (const q of [-1, 1]) rail(g, q > 0 ? mid / 2 : -w / 2, q > 0 ? w / 2 : -mid / 2, e, 1.05, -0.15, 'stone', detail);
   kit.material = 'stone'; shaped(f, 0, [[1.9, h], [1.6, h + 0.8], [1.1, h + 1.9], [0.5, h + 2.6], [0.3, h + 3.2]], -0.6, 0.1, true); steps(f, 0, mid / 2, 0.25, ground, detail);
 };
@@ -243,9 +267,11 @@ export const factory: Builder = (kit, it, ground, detail, year) => {
 
 /**
  * statue: a figure on its pedestal. look.who names it on the map only; look.matter: 'marble' (none said) or 'lead' for bronze; look.robe:
- * false for a man in a coat; look.base: 'high' stepped block as D. Dinis's (Francisco Franco, 1950: 14 m in all) or 'plain'.
+ * false for a man in a coat; look.base: 'high' stepped block or 'plain'.
  */
-export const statue: Builder = (kit, it, _ground, detail) => {
+export const statue: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'joao-iii') { joaoIII(kit, it, ground, detail, year); return; } // sculpted by themselves
+  if (it.id === 'dom-dinis') { domDinis(kit, it, ground, detail, year); return; }
   const look = it.look ?? {}, h = it.size[2], w = Math.max(1.2, it.size[0]), b = h * 0.5, half = Math.min(w / 2, h * 0.17), z = -it.size[1] / 2;
   kit.material = 'paving'; if (detail < 2) turned(kit, 0, z, [[half * 2.1, -0.8], [half * 2.1, 0.18]], detail ? 10 : 20);
   kit.material = 'stone';
@@ -275,7 +301,8 @@ export const bandstand: Builder = (kit, it, ground, detail) => {
 };
 
 /** stadium: a field with a running track in a ring of stepped stands; look.roof: a roof over the stand at the front; look.open: the stand on the front only. */
-export const stadium: Builder = (kit, it, ground, detail) => {
+export const stadium: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'university-stadium') return universityStadium(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, z = -d / 2, high = Math.max(2, h * (look.roof ? 0.6 : 0.9)), deep = Math.min(w, d) * 0.13, n = [40, 24, 12][detail], tiers = [Math.max(3, Math.min(9, Math.round(high / 1.1))), 3, 1][detail], base = 0.15;
   // a round-ended ring: half the length straight
   const at = (o: number, i: number): [number, number] => { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), rx = w / 2 - o, rz = d / 2 - o, p = 0.62; return [Math.sign(c) * Math.abs(c) ** p * rx, z + Math.sign(s) * Math.abs(s) ** p * rz]; };

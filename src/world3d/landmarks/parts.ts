@@ -46,7 +46,7 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
   const panel = (u0: number, u1: number, y0: number, y1: number, d: number) =>
     kit.quad(at(u0, y0, d), at(u1, y0, d), at(u1, y1, d), at(u0, y1, d), out);
   /** A box set on the face; its back is left open. */
-  const block = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number) => {
+  const block = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number, top = true, bottom = true) => {
     // The five faces use the same eight points. Keep the order and the
     // diagonal of each quad, including boxes with a reversed depth.
     const a = at(u0, y0, d1), b = at(u1, y0, d1), c = at(u1, y1, d1), d = at(u0, y1, d1);
@@ -54,8 +54,8 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
     kit.quad(a, b, c, d, out);
     kit.quad(e, a, d, h, side(-1));
     kit.quad(f, b, c, g, side(1));
-    kit.quad(h, g, c, d, UP);
-    if (y0 > 0) kit.quad(e, f, b, a, DOWN);
+    if (top) kit.quad(h, g, c, d, UP);
+    if (bottom && y0 > 0) kit.quad(e, f, b, a, DOWN);
   };
   const curve = (o: Opening, n: number, grow = 0) =>
     archCurve(o.half + grow, o.rise > 0 ? o.rise + grow : 0, n).map(([u, y]): [number, number] => [o.u + u, o.spring + y + (o.rise > 0 ? 0 : grow)]);
@@ -78,10 +78,14 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
       kit.material = stone;
       if (l > from) panel(from, l, y0, y1, 0);
       if (o.y0 > y0) panel(l, r, y0, o.y0, 0);
+      // Triangulate each shoulder from its upper corner. The two fans
+      // meet at the crown, with no subdivisions along the straight lintel.
+      const left = at(l, y1, 0), right = at(r, y1, 0);
+      const crown = Math.floor(top.length / 2);
       for (let i = 0; i < top.length - 1; i++) {
-        const [a, b] = [top[i], top[i + 1]];
-        kit.quad(at(...a, 0), at(...b, 0), at(b[0], y1, 0), at(a[0], y1, 0), out);
+        kit.tri(at(...top[i], 0), at(...top[i + 1], 0), i < crown ? left : right, out);
       }
+      kit.tri(left, at(...top[crown], 0), right, out);
       if (depth > 0) {
         if (reveal) kit.material = reveal;
         if (jambs) for (const s of [-1, 1]) kit.quad(at(o.u + s * o.half, o.y0, 0), at(o.u + s * o.half, o.spring, 0), at(o.u + s * o.half, o.spring, -depth), at(o.u + s * o.half, o.y0, -depth), side(-s));
@@ -103,8 +107,9 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
   const surround = (o: Opening, w: number, d: number, n: number, legs = true) => {
     const inner = curve(o, n), outer = curve(o, n, w);
     if (legs) {
-      block(o.u - o.half - w, o.u - o.half, o.y0, o.spring, 0, d);
-      block(o.u + o.half, o.u + o.half + w, o.y0, o.spring, 0, d);
+      // A curved head covers the full top face of each jamb.
+      block(o.u - o.half - w, o.u - o.half, o.y0, o.spring, 0, d, o.rise <= 0);
+      block(o.u + o.half, o.u + o.half + w, o.y0, o.spring, 0, d, o.rise <= 0);
     }
     for (let i = 0; i < inner.length - 1; i++) {
       kit.quad(at(...inner[i], d), at(...inner[i + 1], d), at(...outer[i + 1], d), at(...outer[i], d), out);
@@ -130,7 +135,7 @@ export function boxFaces(kit: MeshKit, x0: number, z0: number, x1: number, z1: n
 }
 
 /** A shape turned about the upright through (x, z): [radius, y] bottom to top. */
-export function turned(kit: MeshKit, x: number, z: number, profile: Profile, n: number, turn = 0) {
+export function turned(kit: MeshKit, x: number, z: number, profile: Profile, n: number, turn = 0, cap: 'closed' | 'open' = 'closed') {
   const dir = Array.from({ length: n }, (_, k) => { const a = turn + k / n * Math.PI * 2; return [Math.cos(a), Math.sin(a)]; });
   const p = (k: number, [r, y]: [number, number]) => v3(x + dir[k % n][0] * r, y, z + dir[k % n][1] * r);
   for (let i = 0; i < profile.length - 1; i++) {
@@ -142,7 +147,7 @@ export function turned(kit: MeshKit, x: number, z: number, profile: Profile, n: 
     }
   }
   const last = profile[profile.length - 1];
-  if (last[0] > 1e-3) kit.fan(dir.map((_, k) => p(k, last)), UP);
+  if (cap === 'closed' && last[0] > 1e-3) kit.fan(dir.map((_, k) => p(k, last)), UP);
 }
 
 /** Walls and mouldings round a convex plan: [out of the plan, y] bottom to top, closed on top. */

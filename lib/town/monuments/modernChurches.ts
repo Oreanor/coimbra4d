@@ -1,14 +1,25 @@
+import { santaRita } from './santaRita.ts';
+import { collegeApron } from './altaWalk.ts';
+import {courtRange, gardenRoof, rearZ, streetRange, upperRange} from './terceirosPlan.ts';
+import { melos } from './melos.ts';
+import { franciscoToday } from './franciscoToday.ts';
+import { claraNovaToday } from './claraNovaToday.ts';
+import { openStore } from '../claraStores.ts';
 import { espiritoSantoToday } from './espiritoSantoToday.ts';
+import { santaTeresa } from './santaTeresa.ts';
 import { sofiaCollege } from './sofiaColleges.ts';
+import { pedreiraLanding, pedreiraLevel } from './altaAccess.ts';
+import { pedreiraToday } from './pedreiraToday.ts';
 import { collegeLevels } from './collegeLevels.ts';
-import { trindadeBack, trindadeCourtEdge } from './altaCourts.ts';
+import { pedreiraCourt } from './altaCourts.ts';
+import { trindade } from './trindade.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { upright } from '../glazing.ts';
 import { jesusCollege, receptionCourt, eastRange, sacristyRange } from './jesusCollege.ts';
 import { militares, militaresSide } from './militares.ts';
-import { belfry, crossOn, facade, fan, finial, footOf, front, ledge, paved, pilaster, placeOf, portal, rail, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type Ground, type MeshKit, type Part, type Place, type Row, type Skin } from './modernParts.ts';
+import { belfry, crossOn, facade, fan, finial, footOf, front, ledge, paved, pilaster, placeOf, portal, rail, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type Ground, MeshKit, type Part, type Place, type Row, type Skin } from './modernParts.ts';
 
 // The new cathedral, the colleges and the convents from the 16th to the 18th century.
 
@@ -186,11 +197,20 @@ function church(kit: MeshKit, o: Church, ground: Ground, detail: Detail) {
  * 1890); look.dome: over a crossing; look.tower: 'left' | 'right' | 'both'; look.stone: bare stone, no plaster; look.light: a wide oval window in
  * a plain gable (the Estrela).
  */
-export const collegeChurch: Builder = (kit, it, ground, detail) => {
+export const collegeChurch: Builder = (kit, it, ground, detail, year) => {
   const { dress = 'renaissance', porch, dome, tower, stone } = it.look ?? {}, [w, d, h] = it.size;
   church(kit, { x0: -w / 2, x1: w / 2, face: 0, long: d, high: h, dress: String(dress), skin: stone ? STONE : WHITE, porch: Boolean(porch), dome: Boolean(dome), tower: String(tower ?? '') }, ground, detail);
   if (it.look?.light && detail < 2) { const half = w / 2, n = half > 8 ? half * 0.62 : half, y = h - n * 0.55 + half * 0.15, f = facade(kit, 0, 0.12, 0, 1), m = detail ? 8 : 20, oval = (r: number, out: number, matter: string) => { kit.material = matter; kit.fan(Array.from({ length: m }, (_, i) => f.at(Math.cos(i / m * Math.PI * 2) * r * 1.25, y + Math.sin(i / m * Math.PI * 2) * r, out)), f.out); }; oval(half * 0.24, 0.05, 'stone'); oval(half * 0.18, 0.1, 'glass'); }
   if (detail < 2) { kit.material = 'paving'; steps(facade(kit, 0, 0, 0, 1), 0, porch ? w * 0.4 : 2.4, porch ? 0.05 : 0.45, ground, detail); }
+  if(year===2026 && it.id==='estrela-church' && detail<2) {
+    // Two flues on the chapel side, CMC 2021/24 and the 56.9 m returns.
+    for(const z of [-7.33,-6.53]) {
+      kit.material='white';
+      turned(kit,-5.32,z,[[.27,10.84],[.27,12.78],[.33,12.81],[.33,13.07],[.2,13.07],[.2,12.83]],detail?6:12);
+      kit.material='stoneDark';
+      turned(kit,-5.32,z,[[.2,12.83],[0,12.83]],detail?6:12);
+    }
+  }
 };
 
 /** What the reform of 1772 put on a long front: a parapet with urns and a gable in its middle. */
@@ -207,14 +227,61 @@ function crest(kit: MeshKit, [x0, , x1, z1]: Box, eaves: number, detail: Detail)
  * urns on a single long range; look.church: 'left' | 'right' | 'middle' while it has no entry of its own: drawn inside the college's outline.
  */
 export const college: Builder = (kit, it, ground, detail, year) => {
+  if(year===2026 && (it.id==='casa-dos-melos'||it.id==='casa-dos-melos-east'))return melos(kit,it,ground,detail,year);
+  if (it.id === 'espirito-santo' && year === 2026) return espiritoSantoToday(kit, it, ground, detail, year);
+  if (it.id === 'santa-rita') return santaRita(kit, it, ground, detail, year);
+  if (it.id === 'trindade') return trindade(kit, it, ground, detail, year);
+  if (it.id === 'santa-teresa') return santaTeresa(kit, it, ground, detail, year);
+  if (sofiaCollege(kit, it, ground, detail, year)) return;
+  if (it.id==='pedreira') {
+    // The small lintelled cloister and the rising street, alta-295/296.
+    // The earlier footprint and the return to the gate are inferred.
+    const [w,d]=it.size;
+    if (year===2026) pedreiraToday(kit,ground,detail);
+    else ring(kit,{box:[-w/2,-d,w/2,0],court:pedreiraCourt,courtFloor:0,
+      eaves:10.45,rise:2.55,skin:WHITE,step:4.2,cellar:false,
+      rows:[window(1.7,1.3,.51),window(6.2,1.6,.56)],
+      faces:{b:[window(2.6,.62,.48),window(6.3,.75,.49)]},
+      leave:(side,u)=>side==='b'&&Math.abs(Math.abs(u)-16.5)<2,
+      arcades:[{step:2.35,w:1.04,spring:3,rise:0,top:3.6,deep:2.2}]},ground,detail);
+    const [l,t,r,b]=pedreiraLanding;
+    kit.material='stoneOld';
+    facade(kit,0,b,0,-1).block(-r,-l,Math.min(ground(l,b),ground(r,b),-1.6)-.2,pedreiraLevel,0,b-t);
+    const f=facade(kit,-16.5,-d,0,-1);
+    if (year===2026 && detail<2) {
+      // Alta-295. The projecting plinths flank the landing. The two
+      // imposts stop at the arch rather than crossing its crown.
+      kit.material='dark';
+      f.fill({u:0,half:1.17,y0:3.12,spring:3.13,rise:.87},.06,detail===0 ? 16 : 8);
+      kit.material='stoneOld';
+      f.surround({u:0,half:1.17,y0:pedreiraLevel,spring:3.13,rise:.87},.26,.19,detail===0 ? 16 : 8);
+      for (const u of [-1.46,1.46]) {
+        f.block(u-.285,u+.285,pedreiraLevel-.22,.58,0,.36);
+        f.block(u-.31,u+.31,.58,.68,0,.39);
+        pilaster(f,u,.21,.68,3.16,.27,detail);
+        f.block(u-.34,u+.34,3.16,3.32,0,.43);
+        const p=f.at(u,0,.21);
+        turned(kit,p.x,p.z,[[.16,3.32],[.11,3.43],[.225,3.65],[.07,3.82],
+          [.05,3.95],[.09,4.01],[0,4.13]],detail===0 ? 8 : 4);
+      }
+      f.block(-.19,.19,4.08,4.43,0,.26);
+      f.block(-.24,.24,4.43,4.54,0,.3);
+      return;
+    }
+    portal(f,{half:1.17,y0:-.47,top:3.13,rise:.87,beam:4.65,gable:'none',columns:0},'stoneOld',detail);
+    if(detail<2)for(const u of [-1.46,1.46]){
+      pilaster(f,u,.21,.24,3.16,.27,detail);
+      const p=f.at(u,0,.17);
+      finial(kit,p.x,p.z,3.38,1.06,detail);
+    }
+    return;
+  }
   if (it.id === 'jesus-college') return jesusCollege(kit, it, ground, detail, year);
   if (it.id === 'se-nova-sacristy') return sacristyRange(kit, it, ground, detail, year);
   if (it.id === 'se-nova-cloister') return receptionCourt(kit, it, ground, detail, year);
   if (it.id === 'natural-history' || it.id === 'jesuits-east-old') return eastRange(kit, it, ground, detail, year);
   if (it.id === 'militares') return militares(kit, it, ground, detail, year);
   if (it.id === 'militares-side') return militaresSide(kit, it, ground, detail, year);
-  if (it.id === 'espirito-santo' && year === 2026) return espiritoSantoToday(kit, it, ground, detail, year);
-  if (sofiaCollege(kit, it, ground, detail, year)) return;
   const look = it.look ?? {}, [w, d, h] = it.size, T = detail === 2, dress = String(look.dress ?? 'renaissance'), skin: Skin = look.stone ? { ...STONE, wall: 'stone' } : WHITE;
   if (look.church) {
     const mid = look.church === 'middle', cw = Math.max(10, Math.min(18, w * 0.25)), x = mid ? 0 : (w - cw) / 2 * (look.church === 'left' ? -1 : 1), { church: _, dome, ...rest } = look;
@@ -227,18 +294,50 @@ export const college: Builder = (kit, it, ground, detail, year) => {
   const cx = w / nx, cz = d / nz, deep = Number(look.deep ?? Math.max(4.5, Math.min(17, Math.min(cx, cz) * 0.24))), rise = Math.min(4.4, deep * 0.42), eaves = Math.max(4, h - rise), n = Number(look.floors ?? Math.max(1, Math.round(eaves / 4.7))), s = eaves / n;
   const rows = Array.from({ length: n }, (_, i): Row => { const y = i * s + (i ? s * 0.26 : Math.min(1.5, s * 0.34)), t = i * s + s * (i ? 0.76 : 0.68); return look.arches && i === 0 ? { y: 0.5, t: s * 0.56, w: 0.95, rise: 0.95, bars: [2, 3] } : { y, t, w: i ? 0.62 : 0.55, bars: [2, 3], head: i === 1 && dress !== 'plain' ? 'ledge' : undefined }; });
   const bands = n > 1 ? [[s - 0.1, 0.3, 0.12]] as const : [], step = Math.max(3.8, Math.min(5.2, w / 14));
+  const garden = year === 2026 && it.id === 'terceiros' && w === 91 && d === 49 && !it.outline;
+  if (garden) {
+    // The street front stops well before the garden. Keep the entrance at
+    // x=0, instead of centring it on the shorter front.
+    const centre = (streetRange[0] + streetRange[2]) / 2;
+    wing(kit, {box:streetRange, eaves:13.12, rise:1.62, skin, rows, step:4.15, bands,
+      hide:'r', leave:(face,u,y)=>face==='f' && y<s && Math.abs(centre+u)<2.6}, ground, detail);
+    const upper = new MeshKit();
+    wing(upper, {box:upperRange, eaves:17.2, rise:2.55, skin, step:4.5,
+      rows:rows.map(r=>({...r,y:r.y+5,t:r.t+5})), faces:{r:[]}}, (x,z)=>ground(x,rearZ(x,z)), detail);
+    if (detail < 2) {
+      // The paired dark lights on the upper range's rear slope.
+      const ridge = (upperRange[1]+upperRange[3])/2, run = ridge-upperRange[1]+.45;
+      const p = (x:number,z:number)=>v3(x,19.75-(ridge-z)*2.55/run+.045,z);
+      upper.material='glass';
+      for (const x of [-26.7,-25.1]) {
+        upper.quad(p(x-.24,-36.15),p(x-.24,-35.39),p(x+.24,-35.39),p(x+.24,-36.15),v3(0,1,0));
+      }
+    }
+    for (const [material, geometry] of upper.finish()) {
+      const p=geometry.getAttribute('position');
+      const at=(i:number)=>v3(p.getX(i),p.getY(i),rearZ(p.getX(i),p.getZ(i)));
+      kit.material=material;
+      for(let i=0;i<p.count;i+=3) kit.tri(at(i),at(i+1),at(i+2));
+    }
+    wing(kit, {box:gardenRoof,eaves:9.92,rise:.87,skin,over:.16,cellar:false}, ground, detail);
+  }
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
-    const shared = it.id === 'trindade' && i === 1;
-    const box: Box = [-w / 2 + i * cx, shared ? trindadeBack : -d + (nz - 1 - j) * cz, -w / 2 + (i + 1) * cx, -d + (nz - j) * cz], main = i === Math.floor(nx / 2) && j === 0;
-    const hide = (i > 0 ? 'l' : '') + (i < nx - 1 ? 'r' : '') + (j > 0 ? 'f' : '') + (j < nz - 1 ? 'b' : ''), leave = (face: string, u: number, y: number) => main && face === 'f' && look.door !== false && y < s && Math.abs(u - (nx % 2 ? 0 : -cx / 2)) < 2.6;
+    const box: Box = garden ? courtRange : [-w / 2 + i * cx, -d + (nz - 1 - j) * cz, -w / 2 + (i + 1) * cx, -d + (nz - j) * cz], main = i === Math.floor(nx / 2) && j === 0;
+    const hide = (i > 0 ? 'l' : '') + (i < nx - 1 ? 'r' : '') + (j > 0 ? 'f' : '') + (j < nz - 1 ? 'b' : ''), leave = (face: string, u: number, y: number) => {
+      if (garden) {
+        const z = u - d/2, rear = z - rearZ(box[0],0);
+        return face === 'l' && (z >= streetRange[1]-.5 || (rear >= upperRange[1]-.5 && rear <= upperRange[3]+.5));
+      }
+      return main && face === 'f' && look.door !== false && y < s && Math.abs(u - (nx % 2 ? 0 : -cx / 2)) < 2.6;
+    };
     if (Math.min(cx, cz) < 17) { wing(kit, { box, eaves, rise, skin, rows, hide, step, bands, quoins: 0.8, leave }, ground, detail); if (look.crest) crest(kit, box, eaves, detail); continue; }
     const gallery = { step: 3.9, w: 1.35, spring: Math.min(3, s * 0.52), rise: 1.35, top: s, deep: Math.min(3.8, deep * 0.55) }, open = look.cloister === 'plain' || n < 2;
-    ring(kit, { box, courtFloor: collegeLevels.some(c=>c.id===it.id) ? 0 : undefined, court: [box[0] + deep, shared ? trindadeCourtEdge : box[1] + deep, box[2] - deep, box[3] - deep], eaves, rise, skin, step, rows, inner: T ? [] : rows, hide, well: !open, arcades: open || (T && nx * nz > 2) ? [] : [gallery], bands, quoins: 0.8, far: T && nx * nz > 1 ? 2 : 3, leave }, ground, detail);
+    ring(kit, { box, courtFloor: collegeLevels.some(c=>c.id===it.id) ? 0 : undefined, court: [box[0] + deep, box[1] + deep, box[2] - deep, box[3] - deep], eaves, rise, skin, step, rows, inner: T ? [] : rows, hide, well: !open, arcades: open || (T && nx * nz > 2) ? [] : [gallery], bands, quoins: 0.8, far: T && nx * nz > 1 ? 2 : 3, leave }, ground, detail);
   }
   if (look.door === false) return;
   const f = facade(kit, 0, 0, 0, 1), y0 = 0.3;
   portal(f, { half: 1.25, top: Math.min(3.6, s * 0.72), beam: Math.min(4.6, s * 0.95), y0, gable: dress === 'baroque' ? 'round' : 'peak', columns: dress === 'plain' ? 0 : 1, out: 0.5 }, skin.trim, detail);
-  steps(f, 0, 1.9, y0, ground, detail, { landing: 1.1 });
+  steps(f, 0, 1.9, y0, ground, detail, { landing: 1.1, apron: collegeApron(it.id) });
 };
 
 /** Santa Clara-a-Nova in the frame of its dormitory's front, off today's outline on the map: one outline for all of it. */
@@ -249,7 +348,11 @@ export const CLARA_PART: Part = { u: 20, v: 1, nx: 0, nz: 1, size: [266, 113, 27
  * off today's map: the church set back behind its yard, 72 by 21 m; the gatehouse; a dormitory of 158 m with a belvedere at its end; the
  * cloister, its court 50 by 47 m. Heights and fronts off Laurent's photograph of 1869 and the air view of about 1960.
  */
-export const santaClaraNova: Builder = (own, _it, land, detail) => within(own, CLARA_PART, land, (kit, ground) => {
+export const santaClaraNova: Builder = (own, it, land, detail, year) => within(own, CLARA_PART, land, (kit, ground) => {
+  if(year===2026 && it.id==='santa-clara-nova') {
+    claraNovaToday(kit,ground,detail);
+    return openStore(kit);
+  }
   const church: Box = [-111, -45, -39, -23.5], T = detail === 2, H = 36, blind = T ? { faces: { b: [], l: [], r: [] } } : {};
   // church and choirs under one roof, stone piers the whole height, a balustrade
   wing(kit, { ...blind, box: church, eaves: 17.2, rise: 6.4, skin: WHITE, step: 7.2, far: 4, rows: [window(4.6, 1.9, 0.75, { bars: [2, 2], only: (i, n) => i > n * 0.45 }), window(11, 2.9, 1, { bars: [3, 3], deep: true })], bands: [[0, 0.7, 0.2], [15.4, 0.4, 0.2]], cellar: false }, ground, detail);
@@ -283,7 +386,8 @@ export const santaClaraNova: Builder = (own, _it, land, detail) => within(own, C
  * saoFrancisco: the friars' second house, by the bridge's foot (1602 on). Plan off today's map (116 x 60 m), its front off Laurent's
  * photograph of 1869: three arches, two orders over them, a belfry-like gable; then ninety metres of cells, three rows.
  */
-export const saoFrancisco: Builder = (kit, it, ground, detail) => {
+export const saoFrancisco: Builder = (kit, it, ground, detail, year) => {
+  if(year===2026 && it.id==='sao-francisco') return franciscoToday(kit,it,ground,detail,year);
   const [w, d] = it.size, k = w / 116, q = d / 60, X = (m: number) => (m - 58) * k, Z = (m: number) => -m * q, T = detail === 2;
   const cells = [window(1.6, 1.2, 0.5, { bars: [2, 2] }), window(6.2, 1.5, 0.55, { bars: [2, 2] }), window(10.8, 1.4, 0.55, { bars: [2, 2] })];
   church(kit, { x0: X(0), x1: X(25), face: 0, long: 58 * q, high: 15.6 + 12.5 * k * 0.62 * 0.55, dress: 'renaissance', skin: { ...WHITE, trim: 'stoneOld' }, porch: true }, ground, detail);

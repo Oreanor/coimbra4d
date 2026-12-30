@@ -39,6 +39,11 @@
   "exclude": [
     "node_modules",
     "docs",
-    "sites"
+    "sites",
+    "library",
+    "public",
+    "tmp",
+    "output",
+    ".city-cache"
   ]
 }

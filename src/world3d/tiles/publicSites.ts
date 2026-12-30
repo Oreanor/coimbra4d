@@ -1,3 +1,4 @@
+import { inTilePolygon, inTileRing } from './plane.ts';
 import { classifyRings, type VectorTile } from '@mapbox/vector-tile';
 import type { Candidate } from './buildTile.ts';
 import type { VenuePoint } from './venueSites.ts';
@@ -38,17 +39,8 @@ export function fitsPublic(kind: PublicUse, area: number, height: number) {
   }
 }
 
-function inside(x: number, y: number, ring: Point[]) {
-  let hit = false;
-  for (let i=0, j=ring.length-1; i<ring.length; j=i++) {
-    const a=ring[i], b=ring[j];
-    if ((a.y>y)!==(b.y>y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x) hit = !hit;
-  }
-  return hit;
-}
-
 function distance(p: Point, part: Candidate) {
-  if (inside(p.x,p.y,part.ring) && !part.polygon.slice(1).some(r=>inside(p.x,p.y,r))) return 0;
+  if (inTilePolygon(p.x, p.y, part.polygon)) return 0;
   let d=Infinity;
   for (const ring of part.polygon) for (let i=1;i<ring.length;i++) {
     const a=ring[i-1], b=ring[i];
@@ -86,11 +78,11 @@ export function publicSites(vt: VectorTile, parts: Candidate[], points: VenuePoi
     let best: Candidate | undefined;
     for (const part of eligible) {
       if (best && part.area<=best.area || !fitsPublic(kind,part.area*m*m,part.height)) continue;
-      if (!inside(part.cx,part.cy,polygon[0]) || polygon.slice(1).some(r=>inside(part.cx,part.cy,r))) continue;
-      if (!part.ring.every(p=>inside(p.x,p.y,polygon[0]))) continue;
+      if (!inTilePolygon(part.cx, part.cy, polygon)) continue;
+      if (!part.ring.every(p=>inTileRing(p.x, p.y, polygon[0]))) continue;
       best=part;
     }
-    if (best && !points.some(p=>p.kind===kind && inside(p.x,p.y,polygon[0]) && eligible.some(c=>distance(p,c)===0)))
+    if (best && !points.some(p=>p.kind===kind && inTileRing(p.x, p.y, polygon[0]) && eligible.some(c=>distance(p,c)===0)))
       hints.set(best.id,kind);
   }
   // Railway labels usually sit between platforms. For an offset label require
@@ -146,8 +138,7 @@ export function publicSites(vt: VectorTile, parts: Candidate[], points: VenuePoi
       const [l,t,r,b]=part.box;
       const count=(ps:Point[],reach:number)=>ps.filter(p=>p.x>=l-reach/m && p.x<=r+reach/m
         && p.y>=t-reach/m && p.y<=b+reach/m && distance(p,part)*m<=reach).length;
-      if (count(gates,38)>=2 || area>=5000 && fields.some(r=>inside(part.cx,part.cy,r[0])
-        && !r.slice(1).some(h=>inside(part.cx,part.cy,h))) && count(shops,0)>=4) hints.set(part.id,'terminal');
+      if (count(gates,38)>=2 || area>=5000 && fields.some(r => inTilePolygon(part.cx, part.cy, r)) && count(shops,0)>=4) hints.set(part.id,'terminal');
     }
   }
   return hints;

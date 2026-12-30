@@ -46,7 +46,13 @@ export const YARD_READ = /* glsl */ `
         // (its edges are worn: they wander by a foot or two)
         side = yard.z + (mid.g - 0.5) * 1.1 + (tufts.a - 0.5) * 0.45; track = 1.0 - smoothstep(-0.35, 0.3, side); firm = smoothstep(0.42, 0.85, trod);
         dug = smoothstep(0.72, 0.95, yard.y) * firm * (1.0 - smoothstep(0.26, 0.49, length(lie.xy)));
-        flagged = (1.0 - smoothstep(0.1, 0.2, yard.y + (tufts.a - 0.5) * 0.08 * (1.0 - uYardsHow.y))) * firm * (1.0 - track);
+        // A metre-wide cover cell on the bank behind Rua da Ilha is not
+        // a surveyed kerb. Feather inferred yard paving into the slope.
+        float bank = uYardsHow.y * (1.0 - smoothstep(12.0, 25.0, distance(inTown, vec2(-121.5,138.3))));
+        float fringe = bank * smoothstep(0.05, 0.32, length(lie.xy));
+        float border = yard.y + (tufts.a - 0.5) * (0.08 * (1.0 - uYardsHow.y) + 0.12 * bank);
+        flagged = (1.0 - smoothstep(0.1 - bank * 0.08, 0.2 + bank * 0.12, border)) * firm * (1.0 - track);
+        flagged *= 1.0 - fringe * smoothstep(0.35, 2.2, yard.z);
         // weeds stand at the foot of the walls and along the ways, where nobody treads
         weedy = smoothstep(0.5, 0.64, mid.b * 0.62 + tufts.a * 0.38) * (1.0 - track) * (1.0 - smoothstep(0.3, 1.5, abs(side - 0.25)));
         // gravel by the ways and the doors, straw in some corners

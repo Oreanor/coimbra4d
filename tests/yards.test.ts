@@ -76,3 +76,49 @@ test('nothing grows on the ground a building has paved itself, and the ring is t
   for (const [x, z] of [[27, 203], [20, 200], [8, 196]]) { const on = at(y, x, z); assert.equal(on.bare, 1); assert.ok(on.edge < 0); assert.ok(at(plain, x, z).bare < 0.5); }
   assert.ok(at(y, 38, 200).bare < 0.5 && at(y, 20, 212).bare < 0.5);
 });
+
+test('Portable yard rules select gardens by project rather than historical year', () => {
+  const yards = { garden: 1, vines: 1, paved: 0, lawn: 0, fallow: 0, laid: false };
+  const a = yardsOf(row(2026, { cityId: 'first', yards, streets: [] }));
+  const b = yardsOf(row(2026, { cityId: 'second', yards: { ...yards, garden: 0, paved: 1 }, streets: [] }));
+  const old = yardsOf(row(100, { cityId: 'first', yards, streets: [] }));
+  assert.deepEqual(a.data, old.data);
+  let vines = 0;
+  for (let k = 0; k < a.data.length; k += 4) {
+    if (a.data[k+1] > 215 && (a.data[k+3] & 3) === 1) vines++;
+    assert.ok(b.data[k+1] <= 215);
+  }
+  assert.ok(vines > 60);
+});
+
+test('Portable yards and bare lanes follow the quarter beyond the old city limits', () => {
+  const town = row(1500, { cityId: 'other' });
+  const base = yardsOf(town);
+  for (const [dx, dz] of [[2050, 0], [-2050, 0], [0, 2050], [0, -2050]]) {
+    const moved = structuredClone(town);
+    for (const h of moved.houses) h.at = [h.at[0] + dx, h.at[1] + dz];
+    for (const s of moved.streets) s.line = s.line.map(([x, z]) => [x + dx, z + dz]);
+    const chart = yardsOf(moved);
+    assert.deepEqual([chart.wide, chart.high], [base.wide, base.high]);
+    assert.deepEqual([chart.x0, chart.z0], [base.x0 + dx, base.z0 + dz]);
+    // Texture noise follows world coordinates. The distance to the road must follow the geometry.
+    for (let k = 2; k < chart.data.length; k += 4) assert.equal(chart.data[k], base.data[k]);
+    assert.equal(at(chart, dx, dz).bare, 1);
+    for (const { at: [x, z] } of moved.houses) assert.ok(at(chart, x, z).bare > 0.5);
+    assert.ok(inLand(moved.streets[0], moved.year, moved.cityId));
+    // The outlying lot at z=160 remains inside Coimbra's bounds on the northward shift.
+    const legacy = { ...moved, houses: moved.houses.slice(0, -1), cityId: undefined };
+    assert.equal(yardsOf(legacy).wide, 1);
+    assert.equal(yardsOf({ ...legacy, cityId: 'coimbra' }).wide, 1);
+  }
+});
+
+test('A portable city keeps distant lots in one bounded chart, including empty snapshots', () => {
+  const town = row(1500, { cityId: 'other', streets: [], houses: [] });
+  assert.deepEqual([...yardsOf(town).data], [0, 128, 255, 0]);
+  town.houses = [house(1, -2450, -1200), house(2, 2450, 1200)];
+  const chart = yardsOf(town, 90_000);
+  assert.ok(chart.wide * chart.high <= 90_000);
+  assert.ok(chart.cell > 1);
+  for (const h of town.houses) at(chart, ...h.at);
+});

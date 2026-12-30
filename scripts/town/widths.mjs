@@ -66,10 +66,15 @@ function gapsAt(rings, p, half) {
 /** The widest of them. */
 const gapAt = (rings, p, half) => gapsAt(rings, p, half).reduce((best, g) => (g[1] - g[0] > best[1] - best[0] ? g : best), [0, 0]);
 /** A street led round the houses that still stand on its roadway (`road`: half of that), where there is ground on the other side; its ends stay. */
-function roundHouses(way, path, about, road) {
+function roundHouses(way, path, about, road, isCurrentIsabel=false) {
+  // Keep the kerb clear at the Passos and the pointed plot at the fork.
+  const isabel=isCurrentIsabel && way.width===10.5 &&
+    JSON.stringify(way.line.slice(9,12))==='[[-939.8,669.7],[-877.8,744.1],[-872.7,751.8]]';
   const n = Math.max(2, Math.ceil(path.length)), step = path.length / n, seen = road + ASIDE, right = new Float64Array(n + 1), left = new Float64Array(n + 1); let any = false;
   for (let i = 1; i < n; i++) {
-    const p = path.spot(i * step), ways = gapsAt(about(p.x, p.z, seen + 1), p, seen).filter(([a, b]) => b - a > road).map(([a, b]) => (b - a < road * 2 ? (a + b) / 2 : Math.min(Math.max(0, a + road), b - road))).filter((u) => Math.abs(u) <= ASIDE).sort((a, b) => Math.abs(a) - Math.abs(b));
+    const p = path.spot(i * step);
+    const r = isabel && p.x>-928 && p.x<-843 && p.z>686 && p.z<745 ? road+.55 : road;
+    const ways = gapsAt(about(p.x, p.z, seen + 1), p, seen).filter(([a, b]) => b - a > road).map(([a, b]) => (b - a < r * 2 ? (a + b) / 2 : Math.min(Math.max(0, a + r), b - r))).filter((u) => Math.abs(u) <= ASIDE).sort((a, b) => Math.abs(a) - Math.abs(b));
     if (!ways.length || Math.abs(ways[0]) < 0.1) continue;
     const u = Math.sign(ways[0]) * Math.min(Math.abs(ways[0]), Math.min(i, n - i) * step / BEND * 2); (u > 0 ? right : left)[i] = Math.abs(u); any = true;
   }
@@ -87,14 +92,38 @@ export function fitted(streets, houses, year) {
   return streets.map((way) => {
     if (way.kind === 'square' || way.kind === 'bridge' || way.kind === 'steps' || way.line.length < 2) return way;
     const side = pavingOf(way, year).side ?? 0, half = way.width / 2, path = courseOf(way), n = Math.max(1, Math.ceil(path.length)), raw = Array.from({ length: n + 1 }, (_, i) => { const p = path.spot(path.length * i / n); return gapAt(about(p.x, p.z, half + 1), p, half); });
-    if (raw.every(([a, b]) => a < -half + 0.05 && b > half - 0.05)) return way;
+    // The upper court opens out beyond the narrow passage (see ends.mjs).
+    if (year===2026 && way.id==='rua-particular-a-travessa-de-montarroio' && way.width===3.2) {
+      const start = path.nearest(way.line.at(-2)).s;
+      for (let i=0;i<=n;i++) {
+        const s = path.length*i/n;
+        if (s<=start) continue;
+        const p=path.spot(s), w=Math.min(6.5,half+(s-start)*.9);
+        raw[i]=gapAt(about(p.x,p.z,w+1),p,w);
+      }
+    } else if (raw.every(([a, b]) => a < -half + 0.05 && b > half - 0.05)) return way;
     if (side) {
+      // The centre of the north block was traced west of the zebra
+      // crossing, leaving the western kerb in 8180 and 5057. Fit the
+      // surveyed eastward offset only after placing the street frontage.
+      if (year===2026 && way.id==='rua-carlos-alberto-pinto-de-abreu' && way.width===13 &&
+            JSON.stringify(way.line.slice(2,6))==='[[-837.2,709.4],[-853.1,830.3],[-863.6,892.7],[-866.8,942.4]]' &&
+          houses.some(h=>h.seed===1262083910 && h.outline?.[0]?.[0]===-850.4)) {
+        const offset=(z,by)=>[-837.2-(z-709.4)*15.9/120.9+by,z].map(v=>Math.round(v*100)/100);
+        const line=[...way.line.slice(0,2),offset(709.4,.74),offset(747,1.3),offset(768,1.7),
+          offset(778,2.52),offset(800,2.52),offset(812,1.75),offset(830.3,1.55),
+            // Return to the centre markings beyond the crossing at 3982.
+            [-855.52,850],way.line[4],[-865.5,906],[-866.7,920],...way.line.slice(5)];
+        return {...way,line,width:11.6};
+      }
       // (what the tightest twentieth of it leaves is left to the pavement)
-      const tight = raw.map(([a, b]) => Math.min(-a, b)).sort((a, b) => a - b)[Math.floor(raw.length * 0.02)], road = half - side, led = (w) => { const r = w.width / 2 - (pavingOf(w, year).side ?? 0); return path.loop || raw.every(([a, b]) => a <= 0.1 - r && b >= r - 0.1) ? w : roundHouses(w, path, about, r); }; if (tight >= road) return led(way);
+      const byPassos = year===2026 && way.id==='calcada-de-santa-isabel' &&
+        houses.some(h=>h.seed===622382077 && h.front?.profile?.eaves===43.82);
+      const tight = raw.map(([a, b]) => Math.min(-a, b)).sort((a, b) => a - b)[Math.floor(raw.length * 0.02)], road = half - side, led = (w) => { const r = w.width / 2 - (pavingOf(w, year).side ?? 0); return path.loop || raw.every(([a, b]) => a <= 0.1 - r && b >= r - 0.1) ? w : roundHouses(w, path, about, r, byPassos); }; if (tight >= road) return led(way);
       const width = Math.round(Math.max(way.width * (1 - MOST), tight * way.width / road) * 10) / 10; return pavingOf({ ...way, width }, year).side ? led({ ...way, width }) : led(way);
     }
     const near = Math.round(AROUND / (path.length / n)), kept = raw.map(([a, b]) => b - a < LEAST ? [-half, half] : [a, b]);
-    const even = kept.map((_, i) => { let a = -half, b = half; for (let k = Math.max(0, i - near); k <= Math.min(n, i + near); k++) { a = Math.max(a, kept[k][0]); b = Math.min(b, kept[k][1]); } return b - a < LEAST ? kept[i] : [a, b]; });
+    const even = kept.map(([a,b], i) => { for (let k = Math.max(0, i - near); k <= Math.min(n, i + near); k++) { a = Math.max(a, kept[k][0]); b = Math.min(b, kept[k][1]); } return b - a < LEAST ? kept[i] : [a, b]; });
     // only the places where it changes
     const room = [], put = (i) => room.push(Math.round(path.length * i / n * 10) / 10, Math.round(even[i][0] * 100) / 100, Math.round(even[i][1] * 100) / 100); put(0);
     for (let i = 0; i < n;) { let e = i + 1; while (e < n) { let good = true; for (let m = i + 1; m <= e && good; m++) for (const c of [0, 1]) if (Math.abs(even[i][c] + (even[e + 1][c] - even[i][c]) * (m - i) / (e + 1 - i) - even[m][c]) > 0.08) good = false; if (!good) break; e++; } put(e); i = e; }

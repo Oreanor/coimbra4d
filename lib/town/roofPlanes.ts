@@ -135,7 +135,23 @@ export function compoundFaces(ring: P[], model: CompoundRoof) {
         if (rest.length<3) break;
       }
     }
-    if (cap.gable && cap.ring.length===4) {
+    if (cap.hipRise && cap.ring.length===4) {
+      // Use the short sides as the two triangular ends. Retain the lower
+      // plane at every corner, even on an inclined long dormer.
+      const length=(p:P,q:P)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+      const r=cap.ring,rise=cap.hipRise;
+      const [a,b,c,d]=length(r[0],r[1])>=length(r[1],r[2])?r:[r[1],r[2],r[3],r[0]];
+      const cut=Math.min(.46,length(b,c)/2/length(a,b));
+      const ridge=(f:number):P=>[(a[0]+d[0])*(1-f)/2+(b[0]+c[0])*f/2,
+        (a[1]+d[1])*(1-f)/2+(b[1]+c[1])*f/2];
+      const front=ridge(cut),back=ridge(1-cut);
+      for (const outline of [[a,b,back,front],[b,c,back],[c,d,front,back],[d,a,front]]) {
+        const [p,q,t]=outline, x=q[1]-p[1], z=p[0]-q[0];
+        const f=rise/(x*(t[0]-p[0])+z*(t[1]-p[1]));
+        out.push({outline,plane:[cap.plane[0]+x*f,cap.plane[1]+z*f,
+          cap.plane[2]+f*(x*(origin[0]-p[0])+z*(origin[1]-p[1]))]});
+      }
+    } else if (cap.gable && cap.ring.length===4) {
       // The first edge climbs the main roof. Each lateral lip meets
       // the little ridge halfway across the width of the dormer.
       const [a,b,c,d]=cap.ring;

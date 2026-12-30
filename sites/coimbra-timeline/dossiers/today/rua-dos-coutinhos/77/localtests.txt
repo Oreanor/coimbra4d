@@ -1,0 +1,19 @@
+✔ Coutinhos 16–24 leaves the ten steps and the full four-sided court open (111.4128ms)
+✔ Coutinhos preserves the Sobre Ribas elevation and the three arches on the corner (13.8608ms)
+✔ Rear windows clear both the low stair roof and the tiles against 944 (5.0109ms)
+✔ Ilha retains the two terrace levels, stair and low annex below the DEM (41.6389ms)
+✔ Ilha keeps the raised basement, the two fronts at the bend and the measured dormers (9.6636ms)
+✔ Flores keeps the small upper light and closes both sides of the party wall (6.6923ms)
+✔ Flores 5238 keeps the photographed upper row clear of the measured roof of 4623 (6.7814ms)
+✔ Coutinhos keeps the high return over 944, closes the wall against 265 and clears 7027 (13.6411ms)
+✔ Flores 18 keeps three dormers on the street slope above a central door (43.1484ms)
+✔ Coutinhos and Flores glazing clears the tiles and the garden stacks belong to separate wings (31.6424ms)
+✔ modern roof additions and balcony covers produce finite triangles at every detail (74.3452ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.8397

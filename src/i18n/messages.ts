@@ -1,12 +1,10 @@
 // UI and game texts. English is the reference and the fallback; a missing key
 // in another language falls back to English, then to the key itself.
 
-export type Lang = 'en' | 'pt' | 'ru';
-export const LANGS: { id: Lang; name: string; locale: string }[] = [
-  { id: 'en', name: 'English', locale: 'en-GB' },
-  { id: 'pt', name: 'Português', locale: 'pt-PT' },
-  { id: 'ru', name: 'Русский', locale: 'ru-RU' },
-];
+export { LANGS } from './locale.ts';
+import type { Lang } from './languages.ts';
+import { signs } from './signs.ts';
+export type { Lang };
 
 const en = {
   'keys.photo': 'Photo',
@@ -463,11 +461,7 @@ const en = {
   'keys.second.what': 'the second move of the vehicle, mostly a second weapon: rockets (double click — a salvo), a machine gun, lightning, a web, the tail… Hold for the police helicopter’s water cannon and the saucer’s cloak',
   'map.labels': 'Map labels',
   'poi.fuel': '⛽ Fuel',
-  'sign.fuel': 'FUEL',
-  'sign.repair': 'SERVICE',
-  'sign.dealer': 'CAR SALES',
-  'sign.bank': 'BANK',
-  'sign.hotel': 'HOTEL',
+  ...signs.en,
   'poi.service': '🔧 Car service',
   'poi.dealer': '🚗 Dealer',
   'poi.bank': '🏦 Bank',
@@ -1361,11 +1355,7 @@ const pt: Record<MessageKey, string> = {
   'keys.second.what': 'o segundo golpe do veículo, quase sempre outra arma: mísseis (duplo clique — salva), metralhadora, relâmpago, teia, cauda… No helicóptero da polícia, mantenha premido para lançar água; no disco, para ficar invisível',
   'map.labels': 'Marcadores',
   'poi.fuel': '⛽ Posto',
-  'sign.fuel': 'POSTO',
-  'sign.repair': 'OFICINA',
-  'sign.dealer': 'STAND',
-  'sign.bank': 'BANCO',
-  'sign.hotel': 'HOTEL',
+  ...signs.pt,
   'poi.service': '🔧 Oficina',
   'poi.dealer': '🚗 Stand',
   'poi.bank': '🏦 Banco',
@@ -2249,11 +2239,7 @@ const ru: Record<MessageKey, string> = {
   'keys.second.what': 'второй приём транспорта, чаще всего второе оружие: ракеты (двойной клик — залп), пулемёт, молния, паутина, хвост… На полицейском вертолёте удерживай для подачи воды, на тарелке — для невидимости',
   'map.labels': 'Метки',
   'poi.fuel': '⛽ АЗС',
-  'sign.fuel': 'АЗС',
-  'sign.repair': 'СЕРВИС',
-  'sign.dealer': 'АВТОСАЛОН',
-  'sign.bank': 'БАНК',
-  'sign.hotel': 'ОТЕЛЬ',
+  ...signs.ru,
   'poi.service': '🔧 Автосервис',
   'poi.dealer': '🚗 Автосалон',
   'poi.bank': '🏦 Банк',
@@ -2683,5 +2669,5 @@ const ru: Record<MessageKey, string> = {
   'country.Japan': 'Япония',
 };
 
-export const MESSAGES: Record<Lang, Record<MessageKey, string>> = { en, pt, ru };
+export const MESSAGES: Partial<Record<Lang, Record<MessageKey, string>>> = { en, pt, ru };
 export const ENGLISH = en;

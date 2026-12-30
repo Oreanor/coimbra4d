@@ -1,3 +1,4 @@
+import { APRON_COURSES } from './altaWalk.ts';
 import { dormitoryOverlap } from './altaCourts.ts';
 import { pierce } from './cruzPassages.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
@@ -104,12 +105,23 @@ const jeronimoHouse: Builder = (kit, it, ground, detail) => {
     for (const s of [-1, 1]) oval(f, s * 3.4, 4.1, 0.75, 0.55, detail);
     if (!T) for (const u of [-3.02, 0, 3.02]) { kit.material = 'stone'; f.block(u - 1.15, u + 1.15, 6.02, 6.24, 0, 0.7); for (const s of [-1, 1]) f.block(u + s * 0.8 - 0.13, u + s * 0.8 + 0.13, 5.6, 6.02, 0, 0.4); rail(f, u - 1.15, u + 1.15, 6.24, 0.85, 0.58, 'stone', detail); for (const s of [-1, 1]) f.block(u + s * 1.07 - 0.08, u + s * 1.07 + 0.08, 6.24, 7.1, 0, 0.66); }
   } else portal(f, { half: 1.05, top: 2.9, beam: 3.9, y0: 0.2, gable: 'peak', columns: 0 }, 'stone', detail);
-  if (!T) { kit.material = 'paving'; steps(f, 0, 1.9, 0.2, ground, detail, { landing: 1 }); }
+  if (!T) { kit.material = 'paving'; steps(f, 0, 1.9, 0.2, ground, detail, { landing: 1, apron: APRON_COURSES }); }
 };
 
 const jeronimoDormitory: Builder = (kit, it, ground, detail, year) => {
-  const restore=pierce(kit,year,0,0,0,[[...dormitoryOverlap,4.55]]);
+  const soffit = 4.55;
+  const restore = pierce(kit, year, 0, 0, 0, [[...dormitoryOverlap, soffit]]);
   try { drawDormitory(kit,it,ground,detail,year); } finally { restore?.(); }
+
+  // The neighbouring cloister meets this range at an angle. Finish the
+  // exposed recess on the dormitory side without crossing the walk.
+  const [l, back, r] = dormitoryOverlap;
+  const low = footOf(ground, [l, back, r, 0]);
+  kit.material = SKIN.wall;
+  facade(kit, 0, back, 0, 1).panel(l, r, low, soffit, 0);
+  facade(kit, l, 0, 1, 0).panel(0, -back, low, soffit, 0);
+  facade(kit, r, 0, -1, 0).panel(back, 0, low, soffit, 0);
+  kit.quad(v3(l, soffit, back), v3(r, soffit, back), v3(r, soffit, 0), v3(l, soffit, 0), v3(0, -1, 0));
 };
 const drawDormitory: Builder = (kit, it, ground, detail, year) => {
   const [w, d] = it.size, X = w / 2, hospital = year >= 1886, three = year >= 1931 && it.look?.floors === 3, E = three ? 15.6 : 11.4, rise = 3.3, T = detail === 2, foot = footOf(ground, [-X, -d, X, 0]);

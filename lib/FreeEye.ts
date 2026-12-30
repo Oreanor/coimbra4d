@@ -1,4 +1,5 @@
-import { CEILING, FORUM, type View } from './coimbra.ts';
+import { CEILING, CITY_ORIGIN } from '../cities/active.ts';
+import type { View } from '../cities/places.ts';
 import { keptIn } from './reach.ts';
 import type { Flight } from './Flight.ts';
 import type { PlaceMap } from './PlaceMap.ts';
@@ -9,6 +10,7 @@ import type { LngLat } from '../src/world3d/mercator.ts';
 
 /** a person's eyes over the ground, m */
 export const EYE = 1.7;
+export const clampTilt = (degrees: number) => Math.max(-88, Math.min(85, degrees));
 /** Same boundary for choosing the floor and stopping a climb under a bridge. */
 export const DECK_DEPTH = 2.5;
 export function deckStop(deck: number, from: number, to: number) {
@@ -42,7 +44,7 @@ export function cameraFor(at: LngLat, altitude: number, height: number, heading:
 }
 
 export class FreeEye {
-  at: LngLat = FORUM;
+  at: LngLat = CITY_ORIGIN;
   /** over the sea, m; null until there is ground under it */
   altitude: number | null = null;
   height = EYE;
@@ -67,7 +69,7 @@ export class FreeEye {
 
   look(right: number, up: number) {
     this.heading = (this.heading + right + 360) % 360;
-    this.tilt = Math.max(-88, Math.min(85, this.tilt + up));
+    this.tilt = clampTilt(this.tilt + up);
   }
 
   /** A (−1) and D (+1), for `dt` seconds. */
@@ -85,10 +87,10 @@ export class FreeEye {
     if (wish) this.pace += (want - this.pace) * (1 - Math.exp(-GATHER * dt));
     if (this.pace) {
       const t = this.tilt * RAD, h = this.heading * RAD, dist = this.pace * dt, flat = Math.cos(t) * dist;
-      const [x, y] = metresFrom(moved(this.at, Math.sin(h) * flat, Math.cos(h) * flat), FORUM);
+      const [x, y] = metresFrom(moved(this.at, Math.sin(h) * flat, Math.cos(h) * flat), CITY_ORIGIN);
       // (at the edge of the town it slides along it; the same edge in every year, so that one can stay in one place and change the year)
       const [east, south] = keptIn(x, -y);
-      this.at = moved(FORUM, east, -south);
+      this.at = moved(CITY_ORIGIN, east, -south);
       const rise = Math.sin(t) * dist;
       if (this.altitude != null) this.altitude += rise;
       else this.rise(rise);

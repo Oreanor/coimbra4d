@@ -1,3 +1,9 @@
+import { coimbraYards } from '../../cities/coimbra/yards.ts';
+import { legacyId } from '#city-defaults';
+export { habitsOf } from '../../cities/coimbra/yards.ts';
+import { gridVisitor, plotGrid, quarterGrid, type Plot } from './yardGeometry.ts';
+import { boxOf, inRing } from '../../src/geometry/planar.ts';
+import { yardReach } from '../reach.ts';
 import type { P, Street, Town } from './city.ts';
 import { pavingOf, pavingsOf } from './paving.ts';
 
@@ -18,28 +24,16 @@ export const GROWS = ['beds', 'vines', 'fallow', 'lawn'] as const;
 
 /** places on the chart at most; the finest it is drawn, m */
 const MOST = 3_600_000, FINEST = 1;
-/** the town is charted this far from the forum, m, and so much round it */
-export const REACH = 1950;
+export const REACH = yardReach();
 const ROUND = 44;
 /** a house's own ground goes back from it so far at most, m */
 const DEEP = 24;
 
-/** How the yards of a year are kept: the share of them that is paved, those with a garden behind, and what of these is vines or, today, lawn. */
-export function habitsOf(year: number) {
-  if (year < 500) return { paved: 0.4, garden: 0.5, vines: 0.2, lawn: 0 };
-  if (year < 1400) return { paved: 0.03, garden: 0.55, vines: 0.25, lawn: 0 };
-  if (year < 1600) return { paved: 0.05, garden: 0.6, vines: 0.25, lawn: 0 };
-  if (year < 1850) return { paved: 0.14, garden: 0.62, vines: 0.25, lawn: 0 };
-  if (year < 1920) return { paved: 0.4, garden: 0.6, vines: 0.2, lawn: 0.04 };
-  if (year < 1960) return { paved: 0.55, garden: 0.55, vines: 0.12, lawn: 0.15 };
-  return { paved: 0.9, garden: 0.34, vines: 0.06, lawn: 0.6 };
-}
-
 /** Paint earth and gravel into the ground up to and around the graded roadway, unless it has pavements or kerbs. */
-export function inLand(way: Pick<Street, 'kind' | 'width' | 'line'>, year: number) {
+export function inLand(way: Pick<Street, 'kind' | 'width' | 'line'>, year: number, cityId?: string) {
   if (way.kind === 'bridge' || way.kind === 'steps') return false;
   const { way: of, side, rims } = pavingOf(way, year);
-  return (of === 'earth' || of === 'gravel') && !side && !rims && way.line.every(([x, z]) => Math.max(Math.abs(x), Math.abs(z)) < REACH);
+  return (of === 'earth' || of === 'gravel') && !side && !rims && way.line.every(([x, z]) => Math.max(Math.abs(x), Math.abs(z)) < yardReach(cityId));
 }
 
 const clamp = (v: number, a = 0, b = 1) => v < a ? a : v > b ? b : v;
@@ -51,117 +45,175 @@ function rough(x: number, z: number) {
   const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), p = i & 63, q = i + 1 & 63, r = (j & 63) << 6, s = (j + 1 & 63) << 6;
   return (KNOTS[p + r] * (1 - a) + KNOTS[q + r] * a) * (1 - b) + (KNOTS[p + s] * (1 - a) + KNOTS[q + s] * a) * b;
 }
-const inside = (x: number, z: number, ring: readonly P[]) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd; } return odd; };
 
 /** What stands on a plot: its outline (its front's middle, the way it looks, its width and depth, or a ring), and how its ground is kept. */
-type Lot = { at: P; turn: number; w: number; d: number; ring?: readonly P[]; /** trodden so far round it, m */ yard: number; paved: number; grows: number; /** its beds' direction and what they are, as the chart has it */ rows: number; /** its garden: so far behind the house, and past it to either side, m */ deep: number; side: number; /** a house with grounds */ great?: boolean };
+type Lot = Plot & {
+  yard: number;
+  paved: boolean;
+  grows: boolean;
+  /** Garden direction and crop, packed into one byte. */
+  rows: number;
+  deep: number;
+  side: number;
+  great?: boolean;
+};
 
-/** Great houses that had grounds of their own; a church, a palace or a school stands in the open. */
-const GROUNDS = /^(college|loios|saoBento|colegioNovo|inquisition|artesCollege|jeronimoHouse|jeronimoDormitory|monastery|celas|santaClaraVelha|santaClaraNova|santaAna|santaCruz|saoFrancisco|bishopsPalace|romanDomus|hospital|plainRange|donasConvent|queensPalace|queensHospice|santaClaraVelhaSmall)$/;
+function yardRules(town: Town) {
+  if (!town.yards && (!town.cityId || town.cityId === legacyId)) return coimbraYards(town.year);
+  const habit = town.yards ?? { paved: 0, garden: 0, vines: 0, lawn: 0, fallow: 0, laid: false };
+  return {
+    habit, gardenShare: () => habit.garden, pavingShare: () => habit.paved,
+    surveyed: !!town.yardCover, isClose: () => false, hasGrounds: () => false,
+  };
+}
+
+function lotsOf(town: Town, quarterAt: ReturnType<typeof quarterGrid>['quarterAt']) {
+  const lots: Lot[] = [];
+  const { habit, gardenShare, pavingShare, surveyed, isClose, hasGrounds } = yardRules(town);
+  const { laid } = habit;
+  function rowsOf(turn: number, seed: number, crop: number) {
+    const angle = turn + (lot(seed, 3) < 0.8 ? 0 : 90);
+    const direction = Math.round(((angle % 180 + 180) % 180) / 180 * 64) % 64;
+    return (direction << 2) | crop;
+  }
+  function growsIn(seed: number) {
+    const t = lot(seed, 4);
+    if (t < habit.lawn) return 3;
+    if (t < habit.lawn + habit.vines) return 1;
+    return t < habit.lawn + habit.vines + habit.fallow ? 2 : 0;
+  }
+
+  // House indices also identify the surveyed courtyards in the final overlay.
+  for (const h of town.houses) {
+    const farm = h.kind === 'farm', apart = quarterAt(...h.at)?.kind !== 'town', s = h.seed;
+    const garden = lot(s, 5) < gardenShare(h, apart);
+    lots.push({
+      at: h.at, turn: h.turn, w: h.w, d: h.d, ring: h.outline,
+      yard: (farm ? 5 : apart ? 2.6 : 2) + lot(s, 1) * (farm ? 5 : 4.5),
+      paved: lot(s, 2) < pavingShare(farm),
+      grows: garden, rows: rowsOf(h.turn, s, growsIn(s)),
+      deep: 13 + lot(s, 12) * 9, side: lot(s, 11) * (farm || apart ? 6 : 1.5),
+    });
+  }
+  for (const m of town.monuments) {
+    if (m.look?.pad === false) continue;
+    const s = Math.round(m.at[0] * 7 + m.at[1] * 131) + 99991;
+    lots.push({
+      at: m.at, turn: m.turn, w: m.size[0], d: m.size[1], ring: m.outline,
+      yard: 5 + lot(s, 1) * 5, paved: lot(s, 2) < 0.15 + habit.paved,
+      grows: hasGrounds(m.kind), rows: rowsOf(m.turn, s, growsIn(s)),
+      deep: 20, side: 2, great: true,
+    });
+  }
+  return { lots, habit, laid, rowsOf, growsIn, surveyed, isClose };
+}
+
+/** Signed distance to paving (negative on the road), surface and wall clearance. */
+function roadCoverage(town: Town, ways: Street[], n: number, over: ReturnType<typeof gridVisitor>) {
+  const plan = pavingsOf(town.streets, town.year, town.quarters);
+  const foot = new Float32Array(n).fill(9);
+  const way = new Float32Array(n).fill(9), stones = new Uint8Array(n);
+
+  type Visit = (k: number, distance: number) => void;
+  function along(line: readonly P[], closed: boolean, margin: number, visit: Visit) {
+    for (let i = 0; i < line.length - (closed ? 0 : 1); i++) {
+      const [x0, z0] = line[i], [x1, z1] = line[(i + 1) % line.length];
+      const dx = x1 - x0, dz = z1 - z0, inverse = 1 / (dx * dx + dz * dz || 1);
+      over(Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1), margin, (k, x, z) => {
+        const t = clamp(((x - x0) * dx + (z - z0) * dz) * inverse);
+        visit(k, Math.hypot(x - x0 - dx * t, z - z0 - dz * t));
+      });
+    }
+  }
+
+  function within(ring: readonly P[], visit: Visit) {
+    const rim = new Map<number, number>();
+    along(ring, true, 7, (k, off) => rim.set(k, Math.min(off, rim.get(k) ?? 9)));
+    over(...boxOf(ring), 0, (k, x, z) => {
+      if (inRing(x, z, ring)) rim.set(k, -(rim.get(k) ?? 7));
+    });
+    for (const [k, off] of rim) visit(k, off);
+  }
+
+  function take(k: number, off: number, paved: boolean) {
+    if (off < way[k]) {
+      way[k] = off;
+      if (off < 0) stones[k] = paved ? 1 : 0;
+    }
+  }
+
+  for (const w of town.walls) {
+    if (w.kind === 'aqueduct') continue;
+    const half = w.thick / 2;
+    along(w.line, !!w.closed, half + 7, (k, off) => {
+      foot[k] = Math.min(foot[k], Math.max(0, off - half));
+    });
+  }
+  for (const street of ways) {
+    const { way: surface, middle, worn = 0 } = plan.get(street)!;
+    const half = street.width / 2;
+    const paved = (mid: number) => surface !== 'earth' || (middle === 'gravel' && mid < worn);
+    if (street.kind !== 'square') {
+      along(street.line, false, half + 7, (k, off) => take(k, off - half, paved(off / half)));
+    } else if (street.line.length >= 3) {
+      within(street.line, (k, off) => take(k, off, paved(1)));
+    }
+  }
+  for (const monument of town.monuments) {
+    const ring = pavedOf(monument);
+    if (ring.length > 2) within(ring, (k, off) => take(k, off, true));
+  }
+  return { foot, way, stones };
+}
 
 /** The ground of a town. */
 export function yardsOf(town: Town, most = MOST): Yards {
-  const { year, houses, monuments, streets, walls } = town, quarters = town.quarters ?? [], habit = habitsOf(year), /** today asphalt ends at a kerb, and what is not paved is green */ laid = year >= 1950, loose = laid ? 0.2 : 1, rim = laid ? 0.35 : 1;
-  const plan = pavingsOf(streets, year, town.quarters);
-  const ways = streets.filter((s) => s.kind !== 'bridge'), soft = ways.filter((s) => inLand(s, year)), all: P[] = [...houses.map((h) => h.at), ...monuments.map((m) => m.at), ...soft.flatMap((s) => s.line)].filter((p) => Math.max(Math.abs(p[0]), Math.abs(p[1])) < REACH);
+  const { year, houses, monuments, streets, quarters = [] } = town;
+  const reach = yardReach(town.cityId);
+  const ways = streets.filter(s => s.kind !== 'bridge'), soft = ways.filter(s => inLand(s, year, town.cityId));
+  const all: P[] = [...houses.map(h => h.at), ...monuments.map(m => m.at), ...soft.flatMap(s => s.line)]
+    .filter(([x, z]) => Math.max(Math.abs(x), Math.abs(z)) < reach);
   if (!all.length) return { x0: 0, z0: 0, cell: 1, wide: 1, high: 1, data: new Uint8Array([0, 128, 255, 0]) };
-  let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
-  for (const [x, z] of all) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-  x0 -= ROUND; z0 -= ROUND; x1 += ROUND; z1 += ROUND;
-  const cell = Math.max(FINEST, Math.sqrt((x1 - x0) * (z1 - z0) / most)), wide = Math.ceil((x1 - x0) / cell), high = Math.ceil((z1 - z0) / cell), n = wide * high;
-  /** calls `at(place, x, z)` for the places of a box and so much round it */
-  const over = (ax: number, az: number, bx: number, bz: number, more: number, at: (k: number, x: number, z: number) => void) => {
-    const i0 = Math.max(0, Math.floor((ax - more - x0) / cell)), i1 = Math.min(wide - 1, Math.floor((bx + more - x0) / cell)), j0 = Math.max(0, Math.floor((az - more - z0) / cell)), j1 = Math.min(high - 1, Math.floor((bz + more - z0) / cell));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) at(j * wide + i, x0 + (i + 0.5) * cell, z0 + (j + 0.5) * cell);
-  };
-
-  // ---- how much of a town it is: whole in a close quarter, less where it is loosely built; it ends softly ----
-  const BIG = 8, gw = Math.ceil((x1 - x0) / BIG) + 2, gh = Math.ceil((z1 - z0) / BIG) + 2, kind = new Int16Array(gw * gh).fill(-1); let town01 = new Float32Array(gw * gh);
-  quarters.forEach((q, n) => {
-    if (q.kind === 'farms') return;
-    const xs = q.outline.map((p) => p[0]), zs = q.outline.map((p) => p[1]), a = (v: number, o: number) => Math.floor((v - o) / BIG);
-    for (let j = Math.max(0, a(Math.min(...zs), z0)); j <= Math.min(gh - 1, a(Math.max(...zs), z0) + 1); j++) for (let i = Math.max(0, a(Math.min(...xs), x0)); i <= Math.min(gw - 1, a(Math.max(...xs), x0) + 1); i++)
-      if (inside(x0 + i * BIG, z0 + j * BIG, q.outline)) { kind[j * gw + i] = n; town01[j * gw + i] = q.kind === 'town' ? 1 : 0.35 + 0.65 * Math.min(1, q.built / 0.6); }
-  });
-  for (let pass = 0; pass < 2; pass++) {
-    const next = new Float32Array(gw * gh);
-    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let sum = 0, m = 0; for (let b = Math.max(0, j - 1); b <= Math.min(gh - 1, j + 1); b++) for (let a = Math.max(0, i - 1); a <= Math.min(gw - 1, i + 1); a++) { sum += town01[b * gw + a]; m++; } next[j * gw + i] = sum / m; }
-    town01 = next;
+  const [x0, z0, x1, z1] = boxOf(all, ROUND);
+  const width = x1 - x0, height = z1 - z0;
+  let cell = Math.max(FINEST, Math.sqrt(width * height / most));
+  // Rounding both sides up can exceed the pixel budget. Preserve legacy sampling.
+  if (reach === Infinity && Math.ceil(width / cell) * Math.ceil(height / cell) > most) {
+    const cols = Math.max(1, Math.min(most, Math.round(width / cell)));
+    const rows = Math.max(1, Math.floor(most / cols));
+    cell = Math.max(width / cols, height / rows) * (1 + Number.EPSILON);
   }
-  const townAt = (x: number, z: number) => { const u = (x - x0) / BIG, v = (z - z0) / BIG, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * gw + i; return (town01[k] * (1 - a) + town01[k + 1] * a) * (1 - b) + (town01[k + gw] * (1 - a) + town01[k + gw + 1] * a) * b; };
-  // (most of the chart is open country: it is known for a whole square at once)
-  const some = new Uint8Array(gw * gh); for (let k = 0; k + gw + 1 < some.length; k++) some[k] = town01[k] + town01[k + 1] + town01[k + gw] + town01[k + gw + 1] > 0.02 ? 1 : 0;
-  const quarterAt = (x: number, z: number): (typeof quarters)[number] | undefined => { const i = Math.round((x - x0) / BIG), j = Math.round((z - z0) / BIG); return i < 0 || j < 0 || i >= gw || j >= gh ? undefined : quarters[kind[j * gw + i]]; };
+  const wide = Math.ceil(width / cell), high = Math.ceil(height / cell), n = wide * high;
+  const over = gridVisitor({ x0, z0, cell, wide, high });
+  const { townAt, quarterAt } = quarterGrid(quarters, x0, z0, width, height);
 
-  // ---- whose ground a place is, and how far it is to his wall ----
-  const wall = new Float32Array(n).fill(DEEP), whose = new Int32Array(n).fill(-1), lots: Lot[] = [];
-  const rowsOf = (turn: number, seed: number, what: number) => (Math.round((((turn + (lot(seed, 3) < 0.8 ? 0 : 90)) % 180 + 180) % 180) / 180 * 64) % 64) << 2 | what;
-  const growsIn = (seed: number) => { const t = lot(seed, 4); return t < habit.lawn ? 3 : t < habit.lawn + habit.vines ? 1 : t < habit.lawn + habit.vines + 0.14 ? 2 : 0; };
-  for (const h of houses) {
-    const farm = h.kind === 'farm', apart = quarterAt(...h.at)?.kind !== 'town', s = h.seed;
-    const domestic = farm || h.kind === 'house' && (!laid || h.floors <= 2);
-    const garden = (!laid || domestic) && lot(s, 5) < habit.garden * (apart || farm ? 1.2 : 1);
-    lots.push({ at: h.at, turn: h.turn, w: h.w, d: h.d, ring: h.outline, yard: (farm ? 5 : apart ? 2.6 : 2) + lot(s, 1) * (farm ? 5 : 4.5), paved: lot(s, 2) < habit.paved * (farm ? 0.3 : 1) ? 1 : 0, grows: garden ? 1 : 0, rows: rowsOf(h.turn, s, growsIn(s)), deep: 13 + lot(s, 12) * 9, side: lot(s, 11) * (farm || apart ? 6 : 1.5) });
-  }
-  // (a great house's court is larger, and sooner paved; what lies on the land without cutting it is a garden or a yard itself)
-  for (const m of monuments) { if (m.look?.pad === false) continue; const s = Math.round(m.at[0] * 7 + m.at[1] * 131) + 99991; lots.push({ at: m.at, turn: m.turn, w: m.size[0], d: m.size[1], ring: m.outline, yard: 5 + lot(s, 1) * 5, paved: lot(s, 2) < 0.15 + habit.paved ? 1 : 0, grows: GROUNDS.test(m.kind) ? 1 : 0, rows: rowsOf(m.turn, s, growsIn(s)), deep: 20, side: 2, great: true }); }
-  lots.forEach(({ at: [ax, az], turn, w, d, ring }, id) => {
-    const a = turn * Math.PI / 180, s = Math.sin(a), c = Math.cos(a), far = Math.hypot(w / 2, d) + 1, take = (k: number, off: number) => { if (off < wall[k]) { wall[k] = off; whose[k] = id; } };
-    if (ring && ring.length > 2) {
-      const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]), m = ring.length, e = new Float64Array(m * 5);
-      ring.forEach((p, i) => { const q = ring[(i + 1) % m], dx = q[0] - p[0], dz = q[1] - p[1]; e.set([p[0], p[1], dx, dz, 1 / (dx * dx + dz * dz || 1)], i * 5); });
-      over(Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), DEEP * 0.7, (k, x, z) => {
-        let least = Infinity;
-        for (let i = 0; i < m * 5; i += 5) { const px = x - e[i], pz = z - e[i + 1], t = clamp((px * e[i + 2] + pz * e[i + 3]) * e[i + 4]), qx = px - e[i + 2] * t, qz = pz - e[i + 3] * t; least = Math.min(least, qx * qx + qz * qz); }
-        least = Math.sqrt(least); if (least < wall[k]) take(k, inside(x, z, ring) ? 0 : least);
-      });
-    } else over(ax - far, az - far, ax + far, az + far, DEEP, (k, x, z) => { const px = x - ax, pz = z - az, u = Math.abs(px * c + pz * s) - w / 2, out = px * s - pz * c, v = Math.max(out, -out - d); take(k, u <= 0 && v <= 0 ? 0 : Math.hypot(Math.max(0, u), Math.max(0, v))); });
-  });
+  const { lots, habit, laid, rowsOf, growsIn, surveyed, isClose } = lotsOf(town, quarterAt);
+  const loose = laid ? 0.2 : 1, rim = laid ? 0.35 : 1;
+  const { wall, whose, looks } = plotGrid(lots, n, DEEP, over);
   // a convent's close: its plots lie along its longest side, some forty metres by thirty, vines, beds and grass under fruit trees
-  const closes = new Map(quarters.filter((q) => q.id.startsWith('cerca')).map((q) => {
+  const closes = new Map(quarters.filter((q) => isClose(q.id)).map((q) => {
     let long = 0, turn = 0; q.outline.forEach((a, i) => { const b = q.outline[(i + 1) % q.outline.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > long) { long = l; turn = Math.atan2(b[0] - a[0], a[1] - b[1]); } });
     return [q, { s: Math.sin(turn), c: Math.cos(turn), turn: turn * 180 / Math.PI }] as const;
   }));
-  // the foot of a town wall is walked along, not lived in
-  const foot = new Float32Array(n).fill(9);
-  const along = (line: readonly P[], closed: boolean, more: number, see: (k: number, off: number, x: number, z: number) => void) => {
-    for (let i = 0; i < line.length - (closed ? 0 : 1); i++) {
-      const p = line[i], q = line[(i + 1) % line.length], dx = q[0] - p[0], dz = q[1] - p[1], l = 1 / (dx * dx + dz * dz || 1);
-      over(Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1]), more, (k, x, z) => { const t = clamp(((x - p[0]) * dx + (z - p[1]) * dz) * l); see(k, Math.hypot(x - p[0] - dx * t, z - p[1] - dz * t), x, z); });
-    }
-  };
-  for (const w of walls) if (w.kind !== 'aqueduct') along(w.line, !!w.closed, w.thick / 2 + 7, (k, off) => { foot[k] = Math.min(foot[k], Math.max(0, off - w.thick / 2)); });
-
-  // ---- the ways: how far to their edge, less than 0 on them ----
-  const way = new Float32Array(n).fill(9), stones = new Uint8Array(n);
-  const within = (line: readonly P[], see: (k: number, off: number) => void) => {
-    const xs = line.map((p) => p[0]), zs = line.map((p) => p[1]), rim = new Map<number, number>();
-    along(line, true, 7, (k, off) => { rim.set(k, Math.min(off, rim.get(k) ?? 9)); });
-    over(Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), 0, (k, x, z) => { if (inside(x, z, line)) rim.set(k, -(rim.get(k) ?? 7)); });
-    for (const [k, off] of rim) see(k, off);
-  };
-  for (const s of ways) {
-    const { way: of, middle, worn = 0 } = plan.get(s)!, half = s.width / 2, gravel = of !== 'earth';
-    const take = (k: number, off: number, mid: number) => { if (off < way[k]) { way[k] = off; if (off < 0) stones[k] = gravel || middle === 'gravel' && mid < worn ? 1 : 0; } };
-    if (s.kind !== 'square') { along(s.line, false, half + 7, (k, off) => take(k, off - half, off / half)); continue; }
-    if (s.line.length >= 3) within(s.line, (k, off) => take(k, off, 1));
-  }
-  // (and what a building has paved round itself: nothing grows through its own steps, drives and courts)
-  for (const m of monuments) { const ring = pavedOf(m); if (ring.length > 2) within(ring, (k, off) => { if (off < way[k]) { way[k] = off; if (off < 0) stones[k] = 1; } }); }
+  const { foot, way, stones } = roadCoverage(town, ways, n, over);
 
   // ---- put together ----
-  const looks = lots.map(({ turn }) => ({ s: Math.sin(turn * Math.PI / 180), c: Math.cos(turn * Math.PI / 180) }));
-  const data = new Uint8Array(n * 4), put = (k: number, bare: number, what: number, edge: number, rows: number) => { data[k * 4] = bare * 255 + 0.5; data[k * 4 + 1] = what * 255 + 0.5; data[k * 4 + 2] = Math.max(0, Math.min(255, 128.5 + edge * 16)); data[k * 4 + 3] = rows; };
+  const data = new Uint8Array(n * 4);
+  function put(k: number, bare: number, what: number, edge: number, rows: number) {
+    data[k * 4] = bare * 255 + 0.5;
+    data[k * 4 + 1] = what * 255 + 0.5;
+    data[k * 4 + 2] = clamp(128.5 + edge * 16, 0, 255);
+    data[k * 4 + 3] = rows;
+  }
   for (let j = 0, k = 0; j < high; j++) for (let i = 0; i < wide; i++, k++) {
     const x = x0 + (i + 0.5) * cell, z = z0 + (j + 0.5) * cell, off = wall[k], to = way[k];
     if (to < 0) { put(k, 1, stones[k] ? 0.25 : 0.5, to, 0); continue; }
-    let own: Lot | undefined = whose[k] < 0 ? undefined : lots[whose[k]];
+    const own: Lot | undefined = whose[k] < 0 ? undefined : lots[whose[k]];
     // (under a roof, or in the court of a great house)
     if (own && off === 0) { put(k, 1, own.paved ? 0 : 0.42, 0, own.rows); continue; }
-    const known = some[Math.floor((z - z0) / BIG) * gw + Math.floor((x - x0) / BIG)];
-    if (!known && !own && to > 2 && foot[k] > 4) { put(k, 0, 0.5, 8, 0); continue; }
-    const town = known ? townAt(x, z) : 0;
-    const lived = Math.max(town, own ? 1 - smooth(9, 21, off) : 0), small = rough(x / 4.7, z / 4.7), wide01 = rough(x / 19, z / 19);
+    const density = townAt(x, z);
+    if (density === null && !own && to > 2 && foot[k] > 4) { put(k, 0, 0.5, 8, 0); continue; }
+    const lived = Math.max(density ?? 0, own ? 1 - smooth(9, 21, off) : 0), small = rough(x / 4.7, z / 4.7), wide01 = rough(x / 19, z / 19);
     let bare = 0, what = 0.5, rows = own ? own.rows : 0;
     if (lived > 0.02) {
       // nobody's: trodden bare by the walls and the ways, and grass further off; no patches of either for no reason. Today it is all grass
@@ -190,7 +242,7 @@ export function yardsOf(town: Town, most = MOST): Yards {
     if (to < 0.8 && what < 0.6) what = Math.min(what, 0.42);
     put(k, bare, what, Math.min(to, off, foot[k]), rows);
   }
-  if (year === 2026) {
+  if (surveyed) {
     // The DGT cells are sampled in world coordinates. Never project a patch
     // onto a street, named building, wall or a recently changed footprint.
     for (const [west, north, length] of town.yardCover ?? []) {
@@ -209,9 +261,8 @@ export function yardsOf(town: Town, most = MOST): Yards {
     houses.forEach(({ courts }, id) => {
       if (!courts) return;
       for (const ring of courts.rings) {
-        const xs = ring.map(p => p[0]), zs = ring.map(p => p[1]);
-        over(Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), 0, (k, x, z) => {
-          if (whose[k] !== id || way[k] <= 0 || !inside(x, z, ring)) return;
+        over(...boxOf(ring), 0, (k, x, z) => {
+          if (whose[k] !== id || way[k] <= 0 || !inRing(x, z, ring)) return;
           let edge = Math.min(way[k], foot[k]);
           ring.forEach(([a, b], i) => {
             const [u, v] = ring[(i + 1) % ring.length], dx = u - a, dz = v - b;

@@ -1,0 +1,400 @@
+card	street	number	cardFloors	no	seed	match	others	baked	model	diff	laser	perCard	perModel	verdict	text	facade	tickets	pdf	photo	seen
+2	Bairro Sousa Pinto	1	3	3632	1395101101	A*		2	2	-1	6.5	2.16	3.23	сначала границы	3	да	142	cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.1		
+3	Bairro Sousa Pinto	1A	3	3632	1395101101	A*		2	2	-1	6.5	2.16	3.23	сначала границы	3	да	142	cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.2		
+4	Bairro Sousa Pinto	3	2	4608	965058124	A		3	2	0	6.7	3.34	3.34	совпадает	2		158	cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.3		
+5	Bairro Sousa Pinto	4				номера нет в OSM									1			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.24		
+6	Bairro Sousa Pinto	5	2	4726	246350337	A		3	3	1	8.6	4.29	2.86	много высоты для карточки	2		158	cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.4	фото за карточку	видно 2 ряда
+7	Bairro Sousa Pinto	7	3	2890	1450850902	A*		3	3	0	4.3	1.43	1.43	совпадает	3			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.5		
+8	Bairro Sousa Pinto	7A	2	2890	1450850902	A*		3	3	1	4.3	2.15	1.43	сначала границы	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.6		
+9	Bairro Sousa Pinto	9	2	3966	1921701083	A		2	2	0	3.5	1.77	1.77	совпадает	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.7		
+10	Bairro Sousa Pinto	19	2	2631	1325394582	A		3	3	1	7.1	3.53	2.35	карточка подходит	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.8	по фото не решить	верх, низ или часть фасада вне кадра
+11	Bairro Sousa Pinto	21	2	3614	1587071128	A		2	2	0	6.9	3.44	3.44	совпадает	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.9		
+12	Bairro Sousa Pinto	23	2	3891	685514340	A		2	2	0	6.1	3.05	3.05	совпадает	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.10		
+13	Bairro Sousa Pinto	25 a 27	2	5885	1902314082	A		2	2	0	5.9	2.94	2.94	совпадает	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.11		
+14	Bairro Sousa Pinto	29	2			номера нет в OSM									2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.12		
+15	Bairro Sousa Pinto	33	2	3551	578446918	A		2	2	0	5.1	2.54	2.54	совпадает	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.13		
+16	Bairro Sousa Pinto	35	2	3409	1414359199	A		3	3	1	11.2	5.61	3.74	много высоты для карточки	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.15	фото за карточку	видно 2 ряда
+17	Bairro Sousa Pinto	37	3	3689	798095700	A		3	3	0	9.7	3.25	3.25	совпадает	3			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.16		
+18	Bairro Sousa Pinto	39 a 41	4	4898	1416250380	A		3	3	-1	11.3	2.81	3.75	проверить верх или низ	4			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.18	по фото не решить	верх, низ или часть фасада вне кадра
+19	Bairro Sousa Pinto	43 a 47	3	4883	724762912	A		3	3	0	10.9	3.63	3.63	совпадает	3			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.19		
+20	Bairro Sousa Pinto	49 a 53	2	6219	476089143	B		3	3	1	6.8	3.41	2.28	карточка подходит	2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.21	фото за карточку	видно 2 ряда
+21	Bairro Sousa Pinto	55 a 57	2			номера нет в OSM									2			cmc-2008-bairro-sousa-pinto-fichas-inventario-doc-0147a5e.pdf p.23		
+22	Largo da Matemática		3			нет номера									3			cmc-2008-fichas-inventario-largo-matematica-doc-7401b1c.pdf p.3		
+23	Largo da Matemática	16 e 18	2	5180	1555957835	A		2	2	0	5.3	2.66	2.66	совпадает	2	да	132	cmc-2008-fichas-inventario-largo-matematica-doc-7401b1c.pdf p.1		
+24	Largo da Sé Velha	1, 2 e 3	2	4119	1461287261	A*		2	2	0	4.7	2.35	2.35	совпадает	2	да	179	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.1		
+25	Largo da Sé Velha	4 a 8	3	2811	2098528241	A*		3	3	0	13.5	4.50	4.50	совпадает	3	да	77	cmc-2008-fichas-inventario-largo-se-velha-lado-par-doc-ec5c61f.pdf p.1		
+26	Largo da Sé Velha	9 a 12	3	944	215731754	A		3	3	0	8.5	2.84	2.84	совпадает	3	да	180	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.3		
+27	Largo da Sé Velha	13 e 14	4	2776	2036896486	A*		4	4	0	14.5	3.64	3.64	совпадает	4	да	72	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.5		
+28	Largo da Sé Velha	16 a 20	3	1040	1091680824	A		3	3	0	15.2	5.05	5.05	совпадает	3	да	180	cmc-2008-fichas-inventario-largo-se-velha-lado-par-doc-ec5c61f.pdf p.3		
+29	Largo da Sé Velha	22 a 24	3	1005	1094881539	B		3	3	0	11.4	3.81	3.81	совпадает	3		180	cmc-2008-fichas-inventario-largo-se-velha-lado-par-doc-ec5c61f.pdf p.5		
+30	Largo da Sé Velha	27 a 29	3	4211	913364332	A		3	3	0	11.3	3.78	3.78	совпадает	3		180	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.7		
+31	Largo da Sé Velha	30	4	2155	897522796	A		4	4	0	14.1	3.52	3.52	совпадает	4		133	cmc-2008-fichas-inventario-largo-se-velha-lado-par-doc-ec5c61f.pdf p.7		
+32	Largo da Sé Velha	31 e 32	3	6772	1114621251	A		3	3	0	8.7	2.89	2.89	совпадает	3		133	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.9		
+33	Largo da Sé Velha	33	3	4085	35725084	A*		3	3	0	12.3	4.10	4.10	совпадает	3	да	179	cmc-2008-fichas-inventario-largo-se-velha-lado-impar-doc-2d30958.pdf p.11		
+34	Largo de São Salvador	3 a 11	4			номера нет в OSM									4			cmc-2008-fichas-inventario-largo-sao-salvador-lado-impar-doc-9047f2f.pdf p.1		
+35	Largo de São Salvador	4	3	2624	1237373051	A*		3	3	0	9.0	3.02	3.02	совпадает	3		111	cmc-2008-fichas-inventario-largo-sao-salvador-lado-par-doc-d6c0cd6.pdf p.1		
+36	Largo de São Salvador	32 a 34	3			номера нет в OSM									3			cmc-2008-fichas-inventario-largo-sao-salvador-lado-par-doc-d6c0cd6.pdf p.2		
+37	Largo do Hilário	1	2			номера нет в OSM												cmc-2008-fichas-inventario-largo-hilario-lado-impar-doc-e3aeb44.pdf p.1		
+38	Largo do Hilário	2	4			номера нет в OSM									4			cmc-2008-fichas-inventario-largo-hilario-lado-par-doc-1018b57.pdf p.1		
+39	Largo do Hilário	3	3			номера нет в OSM												cmc-2008-fichas-inventario-largo-hilario-lado-impar-doc-e3aeb44.pdf p.4		
+40	Largo do Hilário	5	4			номера нет в OSM									4			cmc-2008-fichas-inventario-largo-hilario-lado-impar-doc-e3aeb44.pdf p.7		
+41	Largo do Hilário	6	3			номера нет в OSM									3			cmc-2008-fichas-inventario-largo-hilario-lado-par-doc-1018b57.pdf p.4		
+42	Palácios Confusos	2	3	6866	226270638	A*		3	3	0	8.9	2.97	2.97	совпадает	3		79	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.1		
+43	Palácios Confusos	4	3	6866	226270638	A*		3	3	0	8.9	2.97	2.97	совпадает	3		79	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.3		
+44	Palácios Confusos	6	3	7115	860607608	A		3	3	0	11.5	3.82	3.82	совпадает	3		79	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.6		
+45	Palácios Confusos	8 a 10	3	3824	1575182816	A		2	3	0	6.0	2.01	2.01	совпадает	3		79	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.8		
+46	Palácios Confusos	12 a 14	3	6967	29879086	A		4	4	1	10.6	3.55	2.66	карточка подходит	3		79	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.10	фото за модель	дверь и не меньше трёх рядов окон
+47	Palácios Confusos	16				номера нет в OSM												cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.12		
+48	Palácios Confusos	18 a 24	3	4043	2034347782	B		3	3	0	9.1	3.04	3.04	совпадает	3		130	cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.13		
+49	Palácios Confusos	26	3			номера нет в OSM									3			cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.15		
+50	Palácios Confusos	30	2			номера нет в OSM									2			cmc-2008-fichas-inventario-palacios-confusos-lado-par-doc-8b6a026.pdf p.17		
+51	Rua Arco de Almedina	2 a 8	5	4348	2072014029	A		5	5	0	20.8	4.16	4.16	совпадает	5		94	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.1		
+52	Rua Arco de Almedina	10 a 12	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.3		
+53	Rua Arco de Almedina	13	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.5		
+54	Rua Arco de Almedina	14 a 16	4	2644	376289484	A									4		94	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.6		
+55	Rua Arco de Almedina	15 a 17	4	4140	868588419	B		3	3	-1	9.5	2.37	3.16	карточка подходит	4		173	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.8	фото за карточку	видно 4 ряда
+56	Rua Arco de Almedina	20 a 22	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.9		
+57	Rua Arco de Almedina	21, 23 e 25	4	1820	1496646616	A		4	4	0	13.1	3.29	3.29	совпадает	4		94	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.11		
+58	Rua Arco de Almedina	24 a 28	4	6806	2145533484	A		4	4	0	14.1	3.52	3.52	совпадает	4		179	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.13		
+59	Rua Arco de Almedina	39	3	7303	1181445956	A									3		94	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.15		
+60	Rua Arco de Almedina	43 a 45	4	5551	1245142004	A		3	3	-1	9.6	2.40	3.20	карточка подходит	4		179	cmc-2008-fichas-inventario-rua-arco-almedina-doc-9a4a8f3.pdf p.17	по фото не решить	верх, низ или часть фасада вне кадра
+61	Rua Borges Carneiro	2 a 6	3	5825	1507063982	A		3	3	0	7.2	2.41	2.41	совпадает	3		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.1		
+62	Rua Borges Carneiro	8 a 10	4	7289	388850007	A		3	3	-1	7.4	1.86	2.48	мало высоты для карточки	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.3	по фото не решить	верх, низ или часть фасада вне кадра
+63	Rua Borges Carneiro	9 a 15	4	4997	1436117271	A		4	4	0	10.6	2.66	2.66	совпадает	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-impar-doc-628aac8.pdf p.1		
+64	Rua Borges Carneiro	12 a 16	4	5143	595338443	B		4	4	0	10.5	2.61	2.61	совпадает	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.5		
+65	Rua Borges Carneiro	17 a 21	4	3336	2052359638	A		3	3	-1	11.4	2.84	3.79	карточка подходит	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-impar-doc-628aac8.pdf p.3	по фото не решить	верх, низ или часть фасада вне кадра
+66	Rua Borges Carneiro	18 a 20	3	4970	1840765736	B		2	3	0	8.4	2.81	2.81	совпадает	3		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.7		
+67	Rua Borges Carneiro	24 a 26	4	4882	1525291817	A		2	2	-2	8.5	2.13	4.26	мало высоты для карточки	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.9	фото за карточку	4 ряда, верхний отступает
+68	Rua Borges Carneiro	28 a 32	4	5520	378681492	A		3	3	-1	9.1	2.28	3.04	карточка подходит	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.11	по фото не решить	верх, низ или часть фасада вне кадра
+69	Rua Borges Carneiro	34 a 36	4	5249	1548500741	A		3	3	-1	8.1	2.02	2.69	мало высоты для карточки	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.13	по фото не решить	верх, низ или часть фасада вне кадра
+70	Rua Borges Carneiro	40 a 44	4	5249	1548500741	C	7651	3	3	-1	8.1	2.02	2.69	сначала границы	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.15		
+71	Rua Borges Carneiro	46 a 50	4	5800	1496915840	A		4	4	0	13.8	3.45	3.45	совпадает	4		71	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.17		
+72	Rua Borges Carneiro	54 a 58	4	6361	1401697270	C	6607	4	4	0	11.1	2.78	2.78	совпадает	4	да	118	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.19		
+73	Rua Borges Carneiro	60 a 68	5	3443	546771624	B*		3	3	-2	11.9	2.38	3.96	сначала границы	5	да	118	cmc-2008-fichas-inventario-rua-borges-carneiro-lado-par-doc-ac0a2cf.pdf p.21		
+74	Rua Corpo de Deus	1 a 3	3	7037	25035612	A		6	6	3	17.1	5.70	2.85	много высоты для карточки		да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.1	по фото не решить	верх, низ или часть фасада вне кадра
+75	Rua Corpo de Deus	4, 6, 8 e 10	4	2865	1682433389	A		4	4	0	19.4	4.86	4.86	совпадает	4	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.1		
+76	Rua Corpo de Deus	5	5			номера нет в OSM									5			cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.3		
+77	Rua Corpo de Deus	7 a 7A	5	7054	1522268076	A		6	6	1	17.2	3.44	2.87	карточка подходит	5	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.5	по фото не решить	верх, низ или часть фасада вне кадра
+78	Rua Corpo de Deus	9 a 9A	4	3644	1676652802	A*		5	5	1	18.5	4.62	3.69	сначала границы	4	да	51	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.7		
+79	Rua Corpo de Deus	11	4	3644	1676652802	A*		5	5	1	18.5	4.62	3.69	сначала границы	4	да	51	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.9		
+80	Rua Corpo de Deus	12 a 16	3	4024	2033625814	B		5	5	2	15.9	5.30	3.18	много высоты для карточки	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.3	по фото не решить	верх, низ или часть фасада вне кадра
+81	Rua Corpo de Deus	13 a 15	5	7483	1059481058	A*		5	5	0	12.7	2.54	2.54	совпадает	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.11		
+82	Rua Corpo de Deus	17 a 21	4	7483	1059481058	B*		5	5	1	12.7	3.17	2.54	сначала границы	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.13		
+83	Rua Corpo de Deus	18 a 22	5	6090	1740545955	A		5	5	0	15.9	3.17	3.17	совпадает	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.5		
+84	Rua Corpo de Deus	23	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.14		
+85	Rua Corpo de Deus	24	3	6687	1761720097	A*		4	4	1	12.4	4.12	3.09	сначала границы		да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.7		
+86	Rua Corpo de Deus	24	5	6687	1761720097	A*		4	4	-1	12.4	2.47	3.09	сначала границы	5	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.9		
+87	Rua Corpo de Deus	25 a 33	3	5839	2022575369	C	2502	2	2	-1	7.2	2.39	3.59	сначала границы	3	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.16		
+88	Rua Corpo de Deus	30 a 32	5	7521	482657281	A		5	5	0	14.2	2.84	2.84	совпадает	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.11		
+89	Rua Corpo de Deus	34 a 36	3	7421	370180896	B		4	4	1	10.9	3.63	2.72	карточка подходит	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.13	по фото не решить	верх, низ или часть фасада вне кадра
+90	Rua Corpo de Deus	35	3	4523	1277384519	A		3	3	0	11.7	3.89	3.89	совпадает	3	да	51	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.18		
+91	Rua Corpo de Deus	37 a 41	3	6706	1174243958	B		3	3	0	8.2	2.74	2.74	совпадает	3	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.19		
+92	Rua Corpo de Deus	38 a 40	3	2798	438787965	A		4	4	1	14.1	4.71	3.53	много высоты для карточки	3	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.15	по фото не решить	верх, низ или часть фасада вне кадра
+93	Rua Corpo de Deus	42, 42A e 44	4	2911	1650629252	A		5	5	1	14.3	3.56	2.85	карточка подходит	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.17	по фото не решить	верх, низ или часть фасада вне кадра
+94	Rua Corpo de Deus	43 a 43A	2	7138	1134905159	A		3	3	1	7.9	3.97	2.64	карточка подходит	2		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.21	по фото не решить	верх, низ или часть фасада вне кадра
+95	Rua Corpo de Deus	45 a 45A	3	4245	819869066	A		4	4	1	12.4	4.14	3.11	карточка подходит	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.23	по фото не решить	верх, низ или часть фасада вне кадра
+96	Rua Corpo de Deus	46 a 48	3	5032	1718200145	A		5	5	2	14.4	4.80	2.88	много высоты для карточки	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.19	по фото не решить	верх, низ или часть фасада вне кадра
+97	Rua Corpo de Deus	47 a 49	3	2319	1799514705	A		3	3	0	9.9	3.30	3.30	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.25		
+98	Rua Corpo de Deus	50 a 54	3	4425	1759224969	A		3	3	0	9.9	3.29	3.29	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.23		
+99	Rua Corpo de Deus	51 a 53	3	1558	258531132	A		3	3	0	10.1	3.37	3.37	совпадает		да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.27		
+100	Rua Corpo de Deus	55	3	6021	1259701316	A		3	3	0	10.6	3.55	3.55	совпадает			19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.29		
+101	Rua Corpo de Deus	56 a 58	3	4363	1259656870	C	4425	3	3	0	8.0	2.65	2.65	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.21		
+102	Rua Corpo de Deus	57 a 63	3	5379	323116672	B		4	4	1	11.9	3.95	2.96	проверить верх или низ	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.31	фото за карточку	3 ряда, верхний за свесом отступает
+103	Rua Corpo de Deus	62 a 66	3	3244	58557166	B		3	3	0	10.9	3.64	3.64	совпадает	3	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.25		
+104	Rua Corpo de Deus	65		6330	1865085707	A		2	2		5.6		2.80				74	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.33		
+105	Rua Corpo de Deus	68	3	4037	1391064109	A		4	4	1	12.6	4.19	3.14	карточка подходит	3	да	19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.27	по фото не решить	верх, низ или часть фасада вне кадра
+106	Rua Corpo de Deus	75	3	3871	364133668	A		3	3	0	11.3	3.78	3.78	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.34		
+107	Rua Corpo de Deus	78 a 83	2	4751	469918691	C	3488 3678	3	3	1	10.2	5.11	3.41	сначала границы	2		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.36		
+108	Rua Corpo de Deus	79	3	4751	469918691	A		3	3	0	10.2	3.41	3.41	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.38		
+109	Rua Corpo de Deus	86 a 88	3	6378	1341510376	A		5	5	2	13.7	4.55	2.73	много высоты для карточки	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.29	по фото не решить	верх, низ или часть фасада вне кадра
+110	Rua Corpo de Deus	86 a 90	3	6378	1341510376	C	4978	5	5	2	13.7	4.55	2.73	сначала границы	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-impar-doc-f9eee09.pdf p.40		
+111	Rua Corpo de Deus	90 a 94	4	4978	316351106	A		5	5	1	12.9	3.24	2.59	карточка подходит	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.31	по фото не решить	верх, низ или часть фасада вне кадра
+112	Rua Corpo de Deus	96 a 100	4	5116	1577454227	A		4	4	0	11.3	2.83	2.83	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.33		
+113	Rua Corpo de Deus	102 a 106	4	5453	2078187001	B		4	4	0	12.1	3.03	3.03	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.35		
+114	Rua Corpo de Deus	108 a 110	4	7257	2115239115	A		4	4	0	11.8	2.95	2.95	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.37		
+115	Rua Corpo de Deus	112 a 114	4	6211	1515336427	A		4	4	0	11.8	2.95	2.95	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.39		
+116	Rua Corpo de Deus	116 a 120	4	6273	168345074	A		4	4	0	10.9	2.73	2.73	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.41		
+117	Rua Corpo de Deus	122	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.43		
+118	Rua Corpo de Deus	124 a 126	5	5298	477593200	C	7497 7502	3	3	-2	8.9	1.77	2.95	сначала границы	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.45		
+119	Rua Corpo de Deus	128 e 134 a 140	4	4703	1969196658	A		4	4	0	9.9	2.48	2.48	совпадает	4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.47		
+120	Rua Corpo de Deus	142 a 144 e 146 a 148	4	3533	796273797	A									4		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.49		
+121	Rua Corpo de Deus	152 a 154	3	3126	1615350967	A*		3	3	0	11.3	3.75	3.75	совпадает	3		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.51		
+122	Rua Corpo de Deus	156 a 158	5	6218	1145120561	B*		4	4	-1	13.1	2.63	3.28	сначала границы	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.53		
+123	Rua Corpo de Deus	160 a 162	5	4301	426341932	B*		3	3	-2	11.4	2.27	3.79	сначала границы	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.55		
+124	Rua Corpo de Deus	168 a 170	5	5434	1234500648	C		4	4	-1	14.4	2.88	3.60	сначала границы	5		19	cmc-2008-fichas-inventario-rua-corpo-deus-lado-par-doc-fa28445.pdf p.57		
+125	Rua Dr. João Jacinto	1	3	4013	797348563	A*		3	3	0	8.8	2.94	2.94	совпадает	3		18	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.1		
+126	Rua Dr. João Jacinto	3	2	3825	507091899	A		3	3	1	11.5	5.73	3.82	много высоты для карточки	2		18	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.3	фото за карточку	видно 2 ряда
+127	Rua Dr. João Jacinto	5	2	6256	1799486855	A		2	2	0	6.6	3.32	3.32	совпадает	2		18	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.5		
+128	Rua Dr. João Jacinto	7	2	6677	412799401	A		2	2	0	5.9	2.97	2.97	совпадает	2		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.7		
+129	Rua Dr. João Jacinto	9 a 11	2	6409	1562329972	A		2	2	0	6.6	3.28	3.28	совпадает	2		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.8		
+130	Rua Dr. João Jacinto	13	2	7262	362827854	A		2	2	0	5.5	2.76	2.76	совпадает	2		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.10		
+131	Rua Dr. João Jacinto	15 a21	2	3483	1228442328	A		3	3	1	10.6	5.28	3.52	много высоты для карточки	2		109	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.11	фото за карточку	видно 2 ряда
+132	Rua Dr. João Jacinto	16 a 18	3	5452	2011865761	A		3	3	0	8.2	2.73	2.73	совпадает	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.1		
+133	Rua Dr. João Jacinto	20 a 26	5	485	132911922	A		4	5	0	12.5	2.50	2.50	совпадает	5		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.3		
+134	Rua Dr. João Jacinto	23	2	3199	1191524619	A		2	2	0	7.0	3.48	3.48	совпадает	2		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.13		
+135	Rua Dr. João Jacinto	28 a 30	3	4975	124016907	A		3	3	0	8.5	2.82	2.82	совпадает	3	да	96	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.5		
+136	Rua Dr. João Jacinto	29	3	3992	794371769	A		3	3	0	13.2	4.41	4.41	совпадает	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.17		
+137	Rua Dr. João Jacinto	32 a 36	4	3062	618682508	A		4	4	0	10.5	2.64	2.64	совпадает	4		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.6		
+138	Rua Dr. João Jacinto	33	2	3191	497751054	A		3	3	1	7.3	3.64	2.42	карточка подходит	2		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.15	по фото не решить	верх, низ или часть фасада вне кадра
+139	Rua Dr. João Jacinto	35	3	6628	1425230928	A		4	3	0	6.7	2.22	2.22	совпадает	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.19		
+140	Rua Dr. João Jacinto	37	3	5198	128315077	A		4	4	1	14.7	4.89	3.67	много высоты для карточки	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.20	по фото не решить	верх, низ или часть фасада вне кадра
+141	Rua Dr. João Jacinto	38 a 40A	3	4929	2052146113	A		3	3	0	7.8	2.61	2.61	совпадает	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.8		
+142	Rua Dr. João Jacinto	41	3	7681	608310231	A		4	4	1	10.8	3.60	2.70	карточка подходит	3		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.22	по фото не решить	верх, низ или часть фасада вне кадра
+143	Rua Dr. João Jacinto	42 a 46	4	4755	847037014	B		4	4	0	11.1	2.78	2.78	совпадает	4		69	cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-par-doc-6b38ffc.pdf p.10		
+144	Rua Dr. João Jacinto	43	3			номера нет в OSM									3			cmc-2008-fichas-inventario-rua-dr-joao-jacinto-lado-impar-doc-2ceb001.pdf p.23		
+145	Rua Fernandes Tomás	1 a 9	4	3925	1641301041	C	4580	4	4	0	14.2	3.55	3.55	совпадает	4	да	137	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.1		
+146	Rua Fernandes Tomás	2 a 8		4580	1678531124	A		4	4		10.2		2.54				176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.1		
+147	Rua Fernandes Tomás	10 a 14		5218	471011652	A		3	3		10.5		3.49				176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.2		
+148	Rua Fernandes Tomás	13 a 15	4	7859	1627767130	A		4	4	0	13.3	3.31	3.31	совпадает	4		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.3		
+149	Rua Fernandes Tomás	16 a 20		5568	370369663	A		3	4		13.5		3.38			да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.4		
+150	Rua Fernandes Tomás	17 a 27	4	1996	1007020521	B		4	4	0	16.7	4.19	4.19	совпадает	4	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.4		
+151	Rua Fernandes Tomás	26 a 28	3	5841	1070902167	A		4	3	0	8.3	2.75	2.75	совпадает	3	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.6		
+152	Rua Fernandes Tomás	30 a 38	3	4182	1460446257	A		3	3	0	7.6	2.53	2.53	совпадает	3	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.7		
+153	Rua Fernandes Tomás	31 a 33	4	7507	1334352567	A		4	4	0	12.0	2.99	2.99	совпадает	4		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.7		
+154	Rua Fernandes Tomás	35 a 37	3	7571	456206461	B		3	3	0	8.9	2.96	2.96	совпадает	3		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.9		
+155	Rua Fernandes Tomás	39 a 41	4	7890	372345766	A		4	3	-1	9.3	2.32	3.09	карточка подходит	4	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.10	по фото не решить	верх, низ или часть фасада вне кадра
+156	Rua Fernandes Tomás	40 a 42	3	7439	883950853	A		3	3	0	9.4	3.13	3.13	совпадает	3	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.9		
+157	Rua Fernandes Tomás	43 a 49	4	779	1370393091	B		4	4	0	15.0	3.76	3.76	совпадает	4	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.6		
+158	Rua Fernandes Tomás	44 a 52	3	1598	1056776283	A		3	3	0	9.8	3.27	3.27	совпадает	3	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.10		
+159	Rua Fernandes Tomás	54 a 56	3	1884	819444358	A		3	3	0	8.5	2.82	2.82	совпадает		да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.12		
+160	Rua Fernandes Tomás	55 a 59	3	3318	1509237757	C	779 3162	4	4	1	14.2	4.73	3.54	сначала границы			176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.11		
+161	Rua Fernandes Tomás	58 a 66	3	1030	883246467	A		3	3	0	12.3	4.10	4.10	совпадает	3	да	176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.14		
+162	Rua Fernandes Tomás	61 a 67	4	3624	288923749	A		5	5	1	16.2	4.04	3.23	карточка подходит	4	да	114	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.14	по фото не решить	первый этаж вне кадра, счёт карточки вероятен
+163	Rua Fernandes Tomás	68 a 70	3	3351	1373691857	A		3	3	0	12.1	4.03	4.03	совпадает	3		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.16		
+164	Rua Fernandes Tomás	69 a 73	4	4705	958074699	A		4	4	0	15.3	3.84	3.84	совпадает	4		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.16		
+165	Rua Fernandes Tomás	72 a 74		3400	1896092507	A		3	3		12.4		4.12				176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-par-doc-43ee7bd.pdf p.18		
+166	Rua Fernandes Tomás	75 a 77	3	7312	1610029042	A		3	3	0	9.9	3.31	3.31	совпадает	3		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.18		
+167	Rua Fernandes Tomás	79 a 81	3	5896	1293422462	A		4	4	1	11.6	3.88	2.91	проверить верх или низ	3		176	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.20	по фото не решить	верх, низ или часть фасада вне кадра
+168	Rua Fernandes Tomás	83 a 85				номера нет в OSM												cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.21		
+169	Rua Fernandes Tomás	87 a 91	5	3145	1250306158	A*		2	2	-3	8.7	1.74	4.35	сначала границы	5	да	175	cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf p.23		
+170	Rua Guilherme Moreira	2	2	4777	1888784908	A		3	3	1	9.8	4.90	3.26	много высоты для карточки			80	cmc-2013-fichas-inventario-rua-guilherme-moreira-doc-35083f3.pdf p.1	фото за карточку	2 ряда и низкое подвальное окно
+171	Rua Guilherme Moreira	4	3	4762	317081466	A		3	3	0	9.1	3.04	3.04	совпадает			80	cmc-2013-fichas-inventario-rua-guilherme-moreira-doc-35083f3.pdf p.3		
+172	Rua Guilherme Moreira	10	2	5096	289070637	A		3	3	1	9.6	4.80	3.20	много высоты для карточки			80	cmc-2013-fichas-inventario-rua-guilherme-moreira-doc-35083f3.pdf p.7	по фото не решить	верх, низ или часть фасада вне кадра
+173	Rua Guilherme Moreira	12 a 16	3	1307	856956727	B		3	3	0	16.6	5.55	5.55	совпадает			80	cmc-2013-fichas-inventario-rua-guilherme-moreira-doc-35083f3.pdf p.9		
+174	Rua Guilherme Moreira	18	3	2940	638077276	A		3	3	0	10.7	3.56	3.56	совпадает			80	cmc-2013-fichas-inventario-rua-guilherme-moreira-doc-35083f3.pdf p.5		
+175	Rua Joaquim António de Aguiar	4 a 8	4	5991	2108567578	A		4	4	0	16.0	4.00	4.00	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.1		
+176	Rua Joaquim António de Aguiar	5 a 7	3	3145	1250306158	B*		2	2	-1	8.7	2.90	4.35	сначала границы	3	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.1		
+177	Rua Joaquim António de Aguiar	9 a 13	4	5072	521930977	B		4	4	0	10.9	2.72	2.72	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.3		
+178	Rua Joaquim António de Aguiar	10 a 12	4	7577	1373895067	A		3	3	-1	9.8	2.44	3.25	карточка подходит	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.7	по фото не решить	верх, низ или часть фасада вне кадра
+179	Rua Joaquim António de Aguiar	14 a 16	4	7758	1720148270	A		3	3	-1	10.9	2.72	3.63	карточка подходит	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.3	по фото не решить	верх, низ или часть фасада вне кадра
+180	Rua Joaquim António de Aguiar	15 a 19	3	6782	971070656	A		3	3	0	8.1	2.71	2.71	совпадает	3		114	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.5		
+181	Rua Joaquim António de Aguiar	23 a 25	3	6483	315684189	A		3	3	0	12.4	4.12	4.12	совпадает	3	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.7		
+182	Rua Joaquim António de Aguiar	26 a 28	4	6334	684814903	A									4		175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.9		
+183	Rua Joaquim António de Aguiar	27 a 35	2	3793	1561144332	A		2	2	0	6.8	3.38	3.38	совпадает	2	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.9		
+184	Rua Joaquim António de Aguiar	34 a 40	4	3836	1006449074	A		3	3	-1	11.1	2.78	3.71	карточка подходит	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.5	фото за карточку	видно 4 ряда
+185	Rua Joaquim António de Aguiar	37		7947	162058244	A		1	1		3.7		3.66			да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.11		
+186	Rua Joaquim António de Aguiar	42 a 46	5	5504	347553716	B		5	5	0	16.5	3.29	3.29	совпадает	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.11		
+187	Rua Joaquim António de Aguiar	43 a 53	3	4208	497187133	C	7566	3	3	0	9.4	3.12	3.12	совпадает	3	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.13		
+188	Rua Joaquim António de Aguiar	43ª a 53	2	4208	497187133	C	7566	3	3	1	9.4	4.69	3.12	сначала границы	2	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.15		
+189	Rua Joaquim António de Aguiar	48 a 52	4	4885	827427455	A		3	3	-1	14.4	3.59	4.79	проверить верх или низ	4		175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.42	по фото не решить	верх, низ или часть фасада вне кадра
+190	Rua Joaquim António de Aguiar	54 a 58	4	5192	1368118542	A		4	4	0	14.2	3.56	3.56	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.13		
+191	Rua Joaquim António de Aguiar	55 a 59		1620	1070412270	A		3	3		14.6		4.86			да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.17		
+192	Rua Joaquim António de Aguiar	60 a 62	4	5078	80830933	A		4	4	0	12.4	3.09	3.09	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.15		
+193	Rua Joaquim António de Aguiar	65 a 67	4	5350	984434150	A		4	4	0	11.4	2.86	2.86	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.19		
+194	Rua Joaquim António de Aguiar	66 a 68	5	3665	2029477993	A		5	5	0	14.6	2.92	2.92	совпадает	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.17		
+195	Rua Joaquim António de Aguiar	69 a 71	4	6649	458352737	A		4	4	0	10.5	2.61	2.61	совпадает	4		175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.21		
+196	Rua Joaquim António de Aguiar	72 a 76	4	4206	1674155433	A		4	4	0	2.8	0.69	0.69	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.19		
+197	Rua Joaquim António de Aguiar	73 a 75	4	5843	818214877	A*		4	4	0	14.7	3.68	3.68	совпадает	4		179	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf p.23		
+198	Rua Joaquim António de Aguiar	78 a 84	4	4135	52534648	A		5	5	1	12.1	3.03	2.43	карточка подходит	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.21	фото за карточку	видно 4 ряда
+199	Rua Joaquim António de Aguiar	86 a 88	5	5796	1448222429	A		5	5	0	12.7	2.54	2.54	совпадает	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.23		
+200	Rua Joaquim António de Aguiar	90 a 94	5	5754	956718567	A		5	5	0	13.6	2.72	2.72	совпадает	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.25		
+201	Rua Joaquim António de Aguiar	96	4	7224	358488148	A		3	3	-1	8.4	2.10	2.80	мало высоты для карточки	4		115	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.27	по фото не решить	верх, низ или часть фасада вне кадра
+202	Rua Joaquim António de Aguiar	100 a 104	5	2787	1906849799	A		4	4	-1	14.9	2.98	3.73	карточка подходит	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.30	по фото не решить	верх, низ или часть фасада вне кадра
+203	Rua Joaquim António de Aguiar	106 a 112	4	2787	1906849799	C	4222	4	4	0	14.9	3.73	3.73	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.32		
+204	Rua Joaquim António de Aguiar	114 a 116	3	6797	709910677	A		4	4	1	10.7	3.57	2.68	карточка подходит	3	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.34	по фото не решить	первый этаж вне кадра, счёт карточки вероятен
+205	Rua Joaquim António de Aguiar	118 122	4	5250	415173285	A		4	4	0	12.1	3.02	3.02	совпадает	4	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.36		
+206	Rua Joaquim António de Aguiar	124 128	5	4527	2092950117	A		4	4	-1	14.1	2.82	3.53	карточка подходит	5	да	175	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.38	по фото не решить	верх, низ или часть фасада вне кадра
+207	Rua Joaquim António de Aguiar	130 a 136	4	4085	35725084	A*		3	3	-1	12.3	3.07	4.10	сначала границы	4	да	179	cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf p.40		
+208	Rua José Falcão	4	3			номера нет в OSM									3			cmc-2008-fichas-inventario-rua-jose-falcao-doc-3b50379.pdf p.1		
+209	Rua da Boa Vista	1	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-boa-vista-lado-impar-doc-7815509.pdf p.1		
+210	Rua da Boa Vista	3 a 5	3			номера нет в OSM									3			cmc-2008-fichas-inventario-rua-boa-vista-lado-impar-doc-7815509.pdf p.3		
+211	Rua da Boa Vista	6	2	1595	1547111779	A		2	2	0	8.6	4.31	4.31	совпадает	2		106	cmc-2008-fichas-inventario-rua-boa-vista-lado-par-doc-47ee83b.pdf p.1		
+212	Rua da Boa Vista	7 a 9	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-boa-vista-lado-impar-doc-7815509.pdf p.5		
+213	Rua da Boa Vista	11				номера нет в OSM												cmc-2008-fichas-inventario-rua-boa-vista-lado-impar-doc-7815509.pdf p.6		
+214	Rua da Ilha	2 a 8	2	1022	1656294171	B		2	2	0	6.7	3.33	3.33	совпадает	2		84	cmc-2008-fichas-inventario-rua-ilha-doc-956aa03.pdf p.1		
+215	Rua da Ilha	10	3	1226	2052931109	A		2	3	0	9.0	3.01	3.01	совпадает	3		84	cmc-2008-fichas-inventario-rua-ilha-doc-956aa03.pdf p.3		
+216	Rua da Ilha	20	2	3384	61780326	A		1	2	0	7.5	3.75	3.75	совпадает	2		84	cmc-2008-fichas-inventario-rua-ilha-doc-956aa03.pdf p.5		
+217	Rua da Ilha	22	2	2084	1305844187	A		2	2	0	9.6	4.81	4.81	совпадает	2		130	cmc-2008-fichas-inventario-rua-ilha-doc-956aa03.pdf p.7		
+218	Rua da Matemática	1	4	4347	1571455871	A*		4	4	0	13.3	3.32	3.32	совпадает	4	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.1		
+219	Rua da Matemática	2 a 6	3	3103	1664367817	A		3	3	0	11.3	3.78	3.78	совпадает	3	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.1		
+220	Rua da Matemática	3 e 5	3	7153	1880058898	A		3	3	0	9.2	3.06	3.06	совпадает	3	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.3		
+221	Rua da Matemática	7	4	3860	827872273	A		4	4	0	9.0	2.25	2.25	совпадает	4	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.5		
+222	Rua da Matemática	8 a 12	5	3870	1030077627	A		5	5	0	16.2	3.24	3.24	совпадает	5	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.4		
+223	Rua da Matemática	11 a 13	2	5882	1322189206	A		2	2	0	6.1	3.05	3.05	совпадает	2	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.7		
+224	Rua da Matemática	14 a 16	3	4445	979818846	A		3	3	0	7.4	2.47	2.47	совпадает	3	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.6		
+225	Rua da Matemática	15 a 19	4	6083	1545164485	B		4	4	0	10.3	2.57	2.57	совпадает	4	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.9		
+226	Rua da Matemática	20 a 24	3	5102	468235331	B		3	3	0	11.2	3.73	3.73	совпадает	3	да	113	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.8		
+227	Rua da Matemática	21 a 25	4	5295	803837113	A		4	4	0	10.3	2.56	2.56	совпадает	4	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.11		
+228	Rua da Matemática	26 e 28	4	7064	825473963	A		4	4	0	12.1	3.02	3.02	совпадает	4	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.10		
+229	Rua da Matemática	27 a 33	3	5197	1855924648	A		4	4	1	12.2	4.06	3.05	карточка подходит	3	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.13	фото за модель	верхний этаж за свесом, см. №61
+230	Rua da Matemática	30	4	6779	1391936403	A		4	4	0	14.1	3.52	3.52	совпадает	4	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.12		
+231	Rua da Matemática	32 a 36	4	5108	2139768016	A		4	4	0	11.3	2.82	2.82	совпадает	4	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.14		
+232	Rua da Matemática	35 e 37	4	4605	783486336	A		4	4	0	12.8	3.20	3.20	совпадает	4	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.15		
+233	Rua da Matemática	38 e 40	4	5919	900169859	A		4	4	0	11.1	2.77	2.77	совпадает	4	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.16		
+234	Rua da Matemática	39 a 43	2	4724	1965428747	A		3	3	1	9.5	4.77	3.18	много высоты для карточки	2	да	61	cmc-2011-fichas-inventario-rua-matematica-lado-impar-doc-d25614e.pdf p.17	фото за модель	верхний этаж за свесом, см. №61
+235	Rua da Matemática	42 e 44	4	6630	1405632120	A		4	4	0	11.9	2.98	2.98	совпадает	4	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.18		
+236	Rua da Matemática	46 a 52	3	2520	563547266	B		3	3	0	10.1	3.38	3.38	совпадает	3	да	61	cmc-2008-fichas-inventario-rua-matematica-lado-par-doc-1ccfd8e.pdf p.20		
+237	Rua das Esteirinhas	1 a 5	3	2758	1058406124	A*		3	3	0	11.5	3.84	3.84	совпадает	3		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-impar-doc-4def1a0.pdf p.1		
+238	Rua das Esteirinhas	1 a 5	3	2758	1058406124	A*		3	3	0	11.5	3.84	3.84	совпадает	3		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-impar-doc-4def1a0.pdf p.5		
+239	Rua das Esteirinhas	4 a 8	3	3545	175176132	B		2	3	0	7.8	2.60	2.60	совпадает	3		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.1		
+240	Rua das Esteirinhas	7	4	4775	856931118	A		4	4	0	13.3	3.31	3.31	совпадает	4		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-impar-doc-4def1a0.pdf p.3		
+241	Rua das Esteirinhas	10 a 14	3	6825	788601148	B		3	3	0	10.7	3.57	3.57	совпадает	3		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.3		
+242	Rua das Esteirinhas	13 a 15	3	4239	269838659	B		2	2	-1				нет LiDAR			90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-impar-doc-4def1a0.pdf p.7	по фото не решить	верх, низ или часть фасада вне кадра
+243	Rua das Esteirinhas	16	2			номера нет в OSM												cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.4		
+244	Rua das Esteirinhas	17	2	6425	331640775	A		2	2	0	7.5	3.75	3.75	совпадает			90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-impar-doc-4def1a0.pdf p.9		
+245	Rua das Esteirinhas	18	3	2766	1420703648	A		3	2	-1	6.0	1.99	2.98	мало высоты для карточки			92	cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.6	по фото не решить	верх, низ или часть фасада вне кадра
+246	Rua das Esteirinhas	20	2	4939	1323034484	A		2	2	0	8.1	4.06	4.06	совпадает		да	87	cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.7		
+247	Rua das Esteirinhas	28	2	4843	1564747922	A		2	2	0	6.3	3.15	3.15	совпадает	2		90	cmc-2008-fichas-inventario-rua-esteirinhas-lado-par-doc-501be68.pdf p.9		
+248	Rua das Flores	2	2	7438	1326927791	A		2	2	0	6.8	3.38	3.38	совпадает	2	да	65	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.1		
+249	Rua das Flores	3	4	2497	1932331864	A		4	4	0	14.0	3.50	3.50	совпадает	4		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.1		
+250	Rua das Flores	4	2	5845	506490718	A		4	4	2	10.4	5.18	2.59	много высоты для карточки	2	да	65	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.3	фото за карточку	видно 2 ряда
+251	Rua das Flores	5 a 7		5396	1474665188	A		4	4		12.3		3.09				76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.3		
+252	Rua das Flores	6	3	5253	1439939617	A		5	5	2	14.6	4.88	2.93	много высоты для карточки	3	да	65	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.5	фото за карточку	3 ряда и низкие подвальные окна
+253	Rua das Flores	8 a 10	2	7653	30408455	C		2	2	0	7.4	3.72	3.72	совпадает	2		76	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.7		
+254	Rua das Flores	9 a 13	3	4253	149140567	A		3	3	0	13.1	4.36	4.36	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.5		
+255	Rua das Flores	12 a 16	3	2085	1520638127	A		3	3	0	10.3	3.42	3.42	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.9		
+256	Rua das Flores	15 a 19	3	6747	1166006668	A		3	3	0	10.6	3.55	3.55	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.7		
+257	Rua das Flores	18	3	5240	807750149	A		2	2	-1	11.5	3.84	5.77	проверить верх или низ	3		76	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.11	фото за модель	2 ряда, карточка считает и полуподвал
+258	Rua das Flores	20	3	5238	1883442242	A		2	2	-1	10.3	3.44	5.16	проверить верх или низ	3		15	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.13	фото за модель	2 ряда, карточка считает и полуподвал
+259	Rua das Flores	21 a 23	3	7876	78996869	A									3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.9		
+260	Rua das Flores	22		3720	562147656	A		2	2		7.2		3.58		1		132	cmc-2008-fichas-inventario-rua-flores-lado-par-doc-101d241.pdf p.15		
+261	Rua das Flores	25 e 27	3	7711	345984096	A		3	3	0	7.3	2.43	2.43	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.10		
+262	Rua das Flores	31	3	6796	2057555749	A		3	3	0	7.1	2.37	2.37	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.12		
+263	Rua das Flores	33	2	5890	1320225180	A		2	2	0	6.6	3.30	3.30	совпадает	2		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.13		
+264	Rua das Flores	35 a 37	4	5231	1687904243	A		4	4	0	10.7	2.68	2.68	совпадает	4		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.14		
+265	Rua das Flores	39 a 41	3	7057	409747940	A		3	3	0	10.9	3.65	3.65	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.16		
+266	Rua das Flores	43 a 45	3	7201	247671142	A		3	3	0	9.6	3.21	3.21	совпадает	3		76	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.17		
+267	Rua das Flores	47 a 49	5	4347	1571455871	B*		4	4	-1	13.3	2.65	3.32	сначала границы	5	да	61	cmc-2008-fichas-inventario-rua-flores-lado-impar-doc-430d0ae.pdf p.18		
+268	Rua de Quebra Costas	1 a 3	4	4418	674260577	A		4	4	0	13.6	3.39	3.39	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.1		
+269	Rua de Quebra Costas	4 a 8	4	1897	46531562	A		4	4	0	11.9	2.97	2.97	совпадает	4		154	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.1		
+270	Rua de Quebra Costas	7	3	4087	345193071	A		3	3	0	13.3	4.43	4.43	совпадает	3		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.3		
+271	Rua de Quebra Costas	10 a 12	4	5891	1317349432	A		4	4	0	13.1	3.28	3.28	совпадает	4		154	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.3		
+272	Rua de Quebra Costas	13	4	2977	1120210054	A		4	4	0	15.3	3.83	3.83	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.5		
+273	Rua de Quebra Costas	18 a 20	4	6567	790120876	A		4	4	0	12.8	3.19	3.19	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.5		
+274	Rua de Quebra Costas	21	4	6536	465911685	A		4	4	0	11.2	2.79	2.79	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.7		
+275	Rua de Quebra Costas	22 a 24	4	2951	1514760289	B		4	4	0	11.1	2.76	2.76	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.7		
+276	Rua de Quebra Costas	27 a 33	4	4578	1271049555	A		4	4	0	13.1	3.27	3.27	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.9		
+277	Rua de Quebra Costas	35	3	4768	172684788	A*		2	2	-1	8.1	2.70	4.04	сначала границы	3		178	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.11		
+278	Rua de Quebra Costas	40	4	6942	110977031	A		4	4	0	12.0	3.00	3.00	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.9		
+279	Rua de Quebra Costas	44 a 46	3	3929	1431296081	C		3	3	0	9.0	3.00	3.00	совпадает			179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.11		
+280	Rua de Quebra Costas	45 a 49	4	5592	1660822130	A		4	4	0	10.6	2.65	2.65	совпадает	4		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.13		
+281	Rua de Quebra Costas	50	2	7048	12623163	A		2	2	0	5.9	2.97	2.97	совпадает	2		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.13		
+282	Rua de Quebra Costas	53 a 55	2	7298	1480040701	A		2	2	0	6.0	3.00	3.00	совпадает	2		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.15		
+283	Rua de Quebra Costas	54 a 56	5	5843	818214877	A*		4	4	-1	14.7	2.95	3.68	сначала границы	5		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-par-doc-63a66c8.pdf p.14		
+284	Rua de Quebra Costas	57 a 59	2	5149	3449733	C		2	2	0	6.2	3.10	3.10	совпадает	2		179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.17		
+285	Rua de Quebra Costas	61	2	4119	1461287261	A*		2	2	0	4.7	2.35	2.35	совпадает	2	да	179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.19		
+286	Rua de Quebra Costas	63 a 65	3	4119	1461287261	B*		2	2	-1	4.7	1.57	2.35	сначала границы	3	да	179	cmc-2008-fichas-inventario-rua-quebra-costas-lado-impar-doc-79cff4a.pdf p.20		
+287	Rua de Sobre Ribas	2 a 10	4	3401	1102797438	C	5603 8197	4	4	0	11.9	2.98	2.98	совпадает	4		178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-par-doc-4136498.pdf p.1		
+288	Rua de Sobre Ribas	5	2	4768	172684788	A*		2	2	0	8.1	4.04	4.04	совпадает	2		178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.1		
+289	Rua de Sobre Ribas	7		4320	1166393953	A*		3	3		11.4		3.81			да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.2		
+290	Rua de Sobre Ribas	9 a 13	3	4320	1166393953	A*		3	3	0	11.4	3.81	3.81	совпадает	3	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.3		
+291	Rua de Sobre Ribas	12	4	7033	471490	A		4	4	0	13.0	3.26	3.26	совпадает	4	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-par-doc-4136498.pdf p.2		
+292	Rua de Sobre Ribas	14	4	6882	2120811901	A		4	4	0	10.9	2.73	2.73	совпадает	4	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-par-doc-4136498.pdf p.4		
+293	Rua de Sobre Ribas	16 a 20	3	3499	1703318040	A		3	3	0	11.4	3.80	3.80	совпадает		да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-par-doc-4136498.pdf p.5		
+294	Rua de Sobre Ribas	17 a 17A	2	4610	258512039	A		3	3	1	8.7	4.36	2.91	много высоты для карточки	2	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.5	фото за карточку	видно 2 ряда
+295	Rua de Sobre Ribas	21 a 25	2	5603	1705827398	A		2	2	0	6.2	3.09	3.09	совпадает	2	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.6		
+296	Rua de Sobre Ribas	27 a 29	2	5271	85445580	A*		2	2	0	6.2	3.09	3.09	совпадает	2	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.7		
+297	Rua de Sobre Ribas	31 a 33	3	5271	85445580	A*		2	2	-1	6.2	2.06	3.09	сначала границы	3	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.9		
+298	Rua de Sobre Ribas	35 a 37	2	5167	1023333097	A		3	3	1	8.9	4.43	2.95	много высоты для карточки	2	да	178	cmc-2008-fichas-inventario-rua-sobre-ribas-lado-impar-doc-cde8b93.pdf p.11	фото за карточку	видно 2 ряда
+299	Rua de São Cristóvão	2	2	4237	1753356569	A		2	2	0	9.4	4.68	4.68	совпадает	2		105	cmc-2008-fichas-inventario-rua-sao-cristovao-lado-par-doc-fea4559.pdf p.1		
+300	Rua de São Cristóvão	4	3	4369	561234542	A		2	2	-1	4.7	1.56	2.34	мало высоты для карточки	3		105	cmc-2008-fichas-inventario-rua-sao-cristovao-lado-par-doc-fea4559.pdf p.2	по фото не решить	низ закрыт садовой стеной, видны один ряд окон и мансарда
+301	Rua de São Cristóvão	6		5682	869596687	A		1	1		1.3		1.28		1		105	cmc-2008-fichas-inventario-rua-sao-cristovao-lado-par-doc-fea4559.pdf p.4		
+302	Rua de São Cristóvão	12 e 14	3			номера нет в OSM									3			cmc-2008-fichas-inventario-rua-sao-cristovao-lado-par-doc-fea4559.pdf p.5		
+303	Rua de São Salvador	1 a 3		3666	1689547320	A*		3	3		10.7		3.56			да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.1		
+304	Rua de São Salvador	2	2	5109	1188254911	A		2	2	0	7.2	3.58	3.58	совпадает	2	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.1		
+305	Rua de São Salvador	4	2	3817	1439645626	A		2	2	0	8.0	3.98	3.98	совпадает	2	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.2		
+306	Rua de São Salvador	5 a 7		2290	1862711136	C	2806	1	1		4.9		4.89			да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.3		
+307	Rua de São Salvador	6		2290	1862711136	A		1	1		4.9		4.89		1	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.3		
+308	Rua de São Salvador	8 a 10	3	6763	26336290	C	5187	2	2	-1	6.6	2.21	3.31	сначала границы	3	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.5		
+309	Rua de São Salvador	9 a 11	4	4391	1210229718	A		5	5	1	12.5	3.14	2.51	карточка подходит	4		156	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.4	по фото не решить	верх, низ или часть фасада вне кадра
+310	Rua de São Salvador	12, 14 e 16	3	4858	496675463	A		3	3	0	8.7	2.89	2.89	совпадает	3	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.7		
+311	Rua de São Salvador	13	3	6173	382291536	A*		2	2	-1	6.0	2.01	3.02	сначала границы	3		62	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.5		
+312	Rua de São Salvador	15	4	4115	1274129942	A*		4	4	0	8.6	2.15	2.15	совпадает	4	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.6		
+313	Rua de São Salvador	17	2	4115	1274129942	A*		4	4	2	8.6	4.30	2.15	сначала границы	2	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.7		
+314	Rua de São Salvador	18	3	6060	1592076845	A		3	3	0	11.0	3.67	3.67	совпадает	3	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.9		
+315	Rua de São Salvador	20	2	4514	323569732	A		2	2	0	5.6	2.82	2.82	совпадает	2	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.11		
+316	Rua de São Salvador	21	3			номера нет в OSM									3			cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.8		
+317	Rua de São Salvador	23	3	7512	81753878	A		3	3	0	6.2	2.08	2.08	совпадает	3	да	70	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.9		
+318	Rua de São Salvador	24	2	4192	1201857274	A		3	2	0	6.3	3.13	3.13	совпадает	2		12	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.12		
+319	Rua de São Salvador	25	5	4487	1290470720	A		3	3	-2	9.5	1.90	3.16	мало высоты для карточки	5		62	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.11	по фото не решить	верх, низ или часть фасада вне кадра
+320	Rua de São Salvador	26 a 28	3	4599	455590762	A		3	3	0	7.8	2.58	2.58	совпадает	3		18	cmc-2008-fichas-inventario-rua-sao-salvador-lado-par-doc-9d76a29.pdf p.13		
+321	Rua de São Salvador	27	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.12		
+322	Rua de São Salvador	31 a 35	3	5281	864662999	B		3	3	0	8.4	2.81	2.81	совпадает	3		18	cmc-2008-fichas-inventario-rua-sao-salvador-lado-impar-doc-4b59b86.pdf p.14		
+323	Rua do Cabido	1 a 7	4	2776	2036896486	A*		4	4	0	14.5	3.64	3.64	совпадает	4	да	72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.1		
+324	Rua do Cabido	2 a 4	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.1		
+325	Rua do Cabido	6	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.3		
+326	Rua do Cabido	8 a 10	5	6322	2098626515	C	3672	4	4	-1	13.0	2.60	3.25	сначала границы	5		72	cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.5		
+327	Rua do Cabido	9 a 13	3	3768	1609675423	A		3	3	0	13.1	4.37	4.37	совпадает	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.3		
+328	Rua do Cabido	12	3	6022	1127052002	A*		3	3	0	8.7	2.89	2.89	совпадает	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.8		
+329	Rua do Cabido	14	3	6022	1127052002	A*		3	3	0	8.7	2.89	2.89	совпадает	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.10		
+330	Rua do Cabido	15 a 17	3	4943	645422313	B		3	3	0	8.1	2.69	2.69	совпадает	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.5		
+331	Rua do Cabido	16 a 18	3	5545	896391294	A		3	3	0	8.5	2.82	2.82	совпадает	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.12		
+332	Rua do Cabido	19 a 21	4	3893	1314810155	B		4	4	0	12.1	3.04	3.04	совпадает	4		141	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.7		
+333	Rua do Cabido	20		2284	1326242341	A		2	2		5.5		2.74				72	cmc-2008-fichas-inventario-rua-cabido-lado-par-doc-944c938.pdf p.14		
+334	Rua do Cabido	23	3	4602	818815307	A		2	2	-1	5.7	1.90	2.85	мало высоты для карточки	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.9	по фото не решить	верх, низ или часть фасада вне кадра
+335	Rua do Cabido	27 a 31	4	5011	1949271232	A		3	3	-1	7.7	1.92	2.56	мало высоты для карточки	4		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.11	фото за модель	видно 3 ряда
+336	Rua do Cabido	33 a 35	3	5862	79127729	A		2	2	-1	6.5	2.16	3.25	мало высоты для карточки	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.12	фото за карточку	видно 3 ряда
+337	Rua do Cabido	37 a 39	3	6915	799354407	B		2	2	-1	6.4	2.14	3.21	мало высоты для карточки	3		72	cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.14	фото за карточку	видно 3 ряда
+338	Rua do Cabido	41				номера нет в OSM												cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.16		
+339	Rua do Cabido	41	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.17		
+340	Rua do Cabido	43	4			номера нет в OSM									4			cmc-2008-fichas-inventario-rua-cabido-lado-impar-doc-8676a7f.pdf p.18		
+341	Rua do Colégio Novo	1 a 7	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-colegio-novo-lado-impar-doc-64a2b7b.pdf p.1		
+342	Rua do Colégio Novo	2		5434	1234500648	A		4	4		14.4		3.60				19	cmc-2008-fichas-inventario-rua-colegio-novo-lado-par-doc-9240598.pdf p.1		
+343	Rua do Colégio Novo	4 a 4A		4301	426341932	A*		3	3		11.4		3.79				19	cmc-2008-fichas-inventario-rua-colegio-novo-lado-par-doc-9240598.pdf p.2		
+344	Rua do Colégio Novo	6	2	6218	1145120561	A*		4	4	2	13.1	6.56	3.28	сначала границы			19	cmc-2008-fichas-inventario-rua-colegio-novo-lado-par-doc-9240598.pdf p.3		
+345	Rua do Colégio Novo	8		3126	1615350967	A*		3	3		11.3		3.75				19	cmc-2008-fichas-inventario-rua-colegio-novo-lado-par-doc-9240598.pdf p.4		
+346	Rua do Colégio Novo	9	3	3746	1980124489	A		3	3	0	10.6	3.55	3.55	совпадает	3	да	127	cmc-2008-fichas-inventario-rua-colegio-novo-lado-impar-doc-64a2b7b.pdf p.3		
+347	Rua do Colégio Novo	10		3126	1615350967	A*		3	3		11.3		3.75				19	cmc-2008-fichas-inventario-rua-colegio-novo-lado-par-doc-9240598.pdf p.5		
+348	Rua do Loureiro	2	2	1883	92465087	A*		2	2	0	6.4	3.18	3.18	совпадает	2		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.1		
+349	Rua do Loureiro	3 a 5	3	4013	797348563	A*		3	3	0	8.8	2.94	2.94	совпадает	3		18	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.1		
+350	Rua do Loureiro	9A a 13	3	3270	2077691854	C	7685	2	2	-1	8.1	2.70	4.05	сначала границы	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.3		
+351	Rua do Loureiro	10	2	3189	736783326	C		3	3	1	9.7	4.87	3.24	сначала границы	2		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.3		
+352	Rua do Loureiro	12 a 16	3	3189	736783326	A		3	3	0	9.7	3.24	3.24	совпадает	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.5		
+353	Rua do Loureiro	15	3	943	806185313	A*		3	3	0	7.4	2.48	2.48	совпадает	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.5		
+354	Rua do Loureiro	17		943	806185313	A*		3	3		7.4		2.48				62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.7		
+355	Rua do Loureiro	18		3208	733584009	A		2	2		7.1		3.57				62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.7		
+356	Rua do Loureiro	20	3	6496	1667884079	A		2	2	-1	4.6	1.52	2.28	мало высоты для карточки	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.8	по фото не решить	верх, низ или часть фасада вне кадра
+357	Rua do Loureiro	21	2	6500	1075321655	A		2	2	0	6.4	3.21	3.21	совпадает	2	да	70	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.9		
+358	Rua do Loureiro	22 a 26	3	3666	1689547320	A*		3	3	0	10.7	3.56	3.56	совпадает	3	да	70	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.10		
+359	Rua do Loureiro	23	3	5023	1909643153	A*		2	2	-1	5.7	1.91	2.87	сначала границы	3	да	108	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.11		
+360	Rua do Loureiro	25	2	5023	1909643153	A*		2	2	0	5.7	2.87	2.87	совпадает	2	да	108	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.13		
+361	Rua do Loureiro	27 a 29	3	6224	892486345	B		2	2	-1	8.4	2.79	4.18	карточка подходит	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.15	по фото не решить	верх, низ или часть фасада вне кадра
+362	Rua do Loureiro	28 a 30	4	7265	706007128	A		3	3	-1	9.9	2.48	3.31	проверить верх или низ	4		18	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.12	по фото не решить	верх, низ или часть фасада вне кадра
+363	Rua do Loureiro	32 a 34	3	7581	41929119	B		3	3	0	7.7	2.57	2.57	совпадает	3		18	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.14		
+364	Rua do Loureiro	37	3	3534	1498452508	A		3	3	0	9.2	3.07	3.07	совпадает	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.16		
+365	Rua do Loureiro	38	2	7687	1506459208	C	7330	2	2	0	6.1	3.04	3.04	совпадает	2		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.16		
+366	Rua do Loureiro	39	3	6621	307964067	A		2	2	-1	8.2	2.73	4.10	карточка подходит	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.18	по фото не решить	верх, низ или часть фасада вне кадра
+367	Rua do Loureiro	42 a 44	2	6173	382291536	A*		2	2	0	6.0	3.02	3.02	совпадает	2		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.18		
+368	Rua do Loureiro	43	4	6901	1883852621	A		4	4	0	13.3	3.32	3.32	совпадает	4	да	113	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.20		
+369	Rua do Loureiro	45 a 49	3	6898	670556800	A		4	3	0	9.4	3.14	3.14	совпадает	3		18	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.22		
+370	Rua do Loureiro	46 a 50	2	4115	1274129942	C*		4	4	2	8.6	4.30	2.15	сначала границы	2	да	70	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.20		
+371	Rua do Loureiro	51 a 53	5	7583	495015184	A		3	5	0	12.6	2.52	2.52	совпадает	5		11	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.24		
+372	Rua do Loureiro	52 a 54	3	5521	244272766	A		2	3	0	9.6	3.21	3.21	совпадает	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.22		
+373	Rua do Loureiro	55 a 57	4	5657	1645710753	A		4	4	0	12.2	3.06	3.06	совпадает	4		11	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.26		
+374	Rua do Loureiro	56	3	3892	677454327	A		3	4	1	13.4	4.46	3.35	много высоты для карточки	3		62	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.23	фото за карточку	2 ряда окон и проём первого этажа
+375	Rua do Loureiro	58 a 60	4	3980	2102172576	A		3	4	0	9.0	2.25	2.25	совпадает	4		111	cmc-2008-fichas-inventario-rua-loureiro-lado-par-doc-084a195.pdf p.25		
+376	Rua do Loureiro	59 a 61	4	6488	1404589845	C	5729	4	4	0	13.0	3.25	3.25	совпадает	4		18	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.28		
+377	Rua do Loureiro	63 a 67	4	5729	991600730	B		4	4	0	12.5	3.12	3.12	совпадает	4		111	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.30		
+378	Rua do Loureiro	69 a 77	3	2624	1237373051	B*		3	3	0	9.0	3.02	3.02	совпадает	3		111	cmc-2008-fichas-inventario-rua-loureiro-lado-impar-doc-f84ebdd.pdf p.32		
+379	Rua do Norte	7	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.1		
+380	Rua do Norte	9	4	5505	1158706071	A		3	4	0	10.8	2.69	2.69	совпадает	4		71	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.3		
+381	Rua do Norte	11 a 13	3	3137	2089091983	A		3	3	0	9.4	3.14	3.14	совпадает	3		78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.5		
+382	Rua do Norte	15 a 23	5	1090	2019154875	A		5	5	0	16.7	3.34	3.34	совпадает	5		78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.7		
+383	Rua do Norte	25 a 27	4	5840	1119010070	A		4	4	0	10.7	2.68	2.68	совпадает	4	да	78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.9		
+384	Rua do Norte	29	3	5019	270997285	A		3	3	0	11.7	3.89	3.89	совпадает	3	да	78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.11		
+385	Rua do Norte	35		1972	2013709813	A		3	3		7.1		2.37			да	78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.13		
+386	Rua do Norte	37 e 39	2	5049	460232341	A		2	2	0	4.4	2.19	2.19	совпадает	2	да	78	cmc-2008-fichas-inventario-rua-norte-lado-impar-doc-e2410e8.pdf p.14		
+387	Rua dos Coutinhos	1 a 3	4	2556	2065856830	B		4	4	0	11.9	2.98	2.98	совпадает	4		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.1		
+388	Rua dos Coutinhos	2 a 6	3	2811	2098528241	B*		3	3	0	13.5	4.50	4.50	совпадает	3	да	77	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.1		
+389	Rua dos Coutinhos	5 a 9	3	4985	1088020762	B		3	3	0	9.5	3.18	3.18	совпадает	3		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.4		
+390	Rua dos Coutinhos	8 a 10	4	4097	1528653774	B		4	4	0	16.9	4.23	4.23	совпадает	4		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.3		
+391	Rua dos Coutinhos	11 a 13	3	7027	1393097964	A		3	3	0	9.3	3.09	3.09	совпадает	3		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.6		
+392	Rua dos Coutinhos	12 a 14	4	3781	1679373251	C	4097	3	4	0	12.7	3.18	3.18	совпадает	4		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.5		
+393	Rua dos Coutinhos	15 a 17	4	5404	1132582135	A		4	4	0	12.5	3.12	3.12	совпадает	4		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.7		
+394	Rua dos Coutinhos	16 a 24	4	265	1584936231	A		2	4	0	13.1	3.28	3.28	совпадает	4		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.7		
+395	Rua dos Coutinhos	21	3	7478	1624915039	A		3	3	0	8.2	2.73	2.73	совпадает	3		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.9		
+396	Rua dos Coutinhos	26 a 34	3	734	478527883	B		3	3	0	11.7	3.89	3.89	совпадает	3		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.9		
+397	Rua dos Coutinhos	27	2			номера нет в OSM									2			cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.11		
+398	Rua dos Coutinhos	29 a 37	3	473	1534861119	B		3	3	0	12.3	4.11	4.11	совпадает	3		77	cmc-2008-fichas-inventario-rua-coutinhos-lado-impar-doc-53a0d23.pdf p.13		
+399	Rua dos Coutinhos	36 a 38	2	1883	92465087	A*		2	2	0	6.4	3.18	3.18	совпадает	2		62	cmc-2008-fichas-inventario-rua-coutinhos-lado-par-doc-f6c64e3.pdf p.11		
+400	Travessa da Rua do Norte	2	3	3443	546771624	A*		3	3	0	11.9	3.96	3.96	совпадает	3	да	118	cmc-2008-fichas-inventario-travessa-rua-norte-doc-404ddcd.pdf p.1		

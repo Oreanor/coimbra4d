@@ -1,0 +1,79 @@
+year	id	detail	triangles	limit	worst_back_%	dir	amiss
+1185	se-velha	0	36721	50000	0.00		
+1185	se-velha	1	3922	8000	0.00		
+1185	se-velha	2	542	1500	0.07	1,0.7,-1	
+1395	se-velha	0	44493	50000	5.62	0,0,1	back
+1395	se-velha	1	5775	8000	5.06	0,0,1	back
+1395	se-velha	2	556	1500	0.00		
+1395	se-velha-cloister	0	18394	19000	0.23	0,0,-1	
+1395	se-velha-cloister	1	1960	3000	0.23	0,0,-1	
+1395	se-velha-cloister	2	294	300	0.00		
+1395	se-velha-bell-tower	0	12790	15000	0.00		
+1395	se-velha-bell-tower	1	274	3000	0.00		
+1395	se-velha-bell-tower	2	50	300	0.00		
+1500	se-velha	0	41262	50000	2.54	0,0,1	back
+1500	se-velha	1	6088	8000	2.32	0,0,1	back
+1500	se-velha	2	638	1500	0.00		
+1500	se-velha-cloister	0	15422	19000	0.36	0,0,-1	
+1500	se-velha-cloister	1	1032	3000	0.36	0,0,-1	
+1500	se-velha-cloister	2	114	300	0.11	-1,0.7,1	
+1500	se-velha-bell-tower	0	12790	15000	0.00		
+1500	se-velha-bell-tower	1	274	3000	0.00		
+1500	se-velha-bell-tower	2	50	300	0.00		
+1570	se-velha	0	41166	50000	2.33	0,0,1	back
+1570	se-velha	1	5929	8000	2.37	0,0,1	back
+1570	se-velha	2	601	1500	0.00		
+1570	se-velha-cloister	0	15422	19000	0.36	0,0,-1	
+1570	se-velha-cloister	1	1032	3000	0.36	0,0,-1	
+1570	se-velha-cloister	2	114	300	0.11	-1,0.7,1	
+1570	se-velha-bell-tower	0	12790	15000	0.00		
+1570	se-velha-bell-tower	1	274	3000	0.00		
+1570	se-velha-bell-tower	2	50	300	0.00		
+1660	se-velha	0	41166	50000	2.33	0,0,1	back
+1660	se-velha	1	5929	8000	2.37	0,0,1	back
+1660	se-velha	2	601	1500	0.00		
+1660	se-velha-cloister	0	15668	19000	0.36	0,0,-1	
+1660	se-velha-cloister	1	1278	3000	0.36	0,0,-1	
+1660	se-velha-cloister	2	112	300	0.00		
+1660	se-velha-bell-tower	0	12790	15000	0.00		
+1660	se-velha-bell-tower	1	274	3000	0.00		
+1660	se-velha-bell-tower	2	50	300	0.00		
+1777	se-velha	0	46702	50000	2.16	0,0,1	back
+1777	se-velha	1	7218	8000	2.21	0,0,1	back
+1777	se-velha	2	632	1500	0.07	1,0.7,-1	
+1777	se-velha-cloister	0	15368	19000	0.51	0,0,-1	
+1777	se-velha-cloister	1	970	3000	0.51	0,0,-1	
+1777	se-velha-cloister	2	170	300	0.00		
+1777	se-velha-wax-house	0	231	15000	0.00		
+1777	se-velha-wax-house	1	107	3000	0.00		
+1777	se-velha-wax-house	2	73	300	0.00		
+1873	se-velha	0	45743	50000	2.17	0,0,1	back
+1873	se-velha	1	7318	8000	2.19	0,0,1	back
+1873	se-velha	2	668	1500	0.00		
+1873	se-velha-cloister	0	15372	19000	0.45	0,0,-1	
+1873	se-velha-cloister	1	970	3000	0.45	0,0,-1	
+1873	se-velha-cloister	2	170	300	0.00		
+1873	se-velha-wax-house	0	231	15000	0.00		
+1873	se-velha-wax-house	1	107	3000	0.00		
+1873	se-velha-wax-house	2	73	300	0.00		
+1934	se-velha	0	49262	50000	5.36	0,0,1	back
+1934	se-velha	1	6990	8000	5.01	0,0,1	back
+1934	se-velha	2	574	1500	0.00		
+1934	se-velha-cloister	0	17782	19000	0.51	0,0,-1	
+1934	se-velha-cloister	1	1096	3000	0.51	0,0,-1	
+1934	se-velha-cloister	2	160	300	0.00		
+1934	navarro-corner-house	0	2818	15000	0.00		
+1934	navarro-corner-house	1	334	3000	0.00		
+1934	navarro-corner-house	2	40	300	0.21	1,0.7,1	
+2026	se-velha	0	49744	50000	2.15	0,0,1	back
+2026	se-velha	1	7054	8000	2.25	0,0,1	back
+2026	se-velha	2	608	1500	0.07	1,0.7,-1	
+2026	se-velha-cloister	0	17764	19000	0.53	-1,0,0	
+2026	se-velha-cloister	1	1078	3000	0.21	-1,0.7,1	
+2026	se-velha-cloister	2	160	300	0.00		
+2026	letters	0	14686	15000	0.75	1,0.7,1	
+2026	letters	1	2906	3000	0.78	1,0.7,1	
+2026	letters	2	300	300	2.44	1,0.7,1	
+2026	navarro-corner-house	0	3133	15000	0.00		
+2026	navarro-corner-house	1	461	3000	0.00		
+2026	navarro-corner-house	2	223	300	0.00		

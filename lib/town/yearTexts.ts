@@ -1,6 +1,5 @@
-import type { Lang } from '../../src/i18n/messages.ts';
 
-type Text = Record<Lang, string>;
+type Text = import('../../src/i18n/languages.ts').Localized;
 /**
  * Of a point in time, by its id (years.ts): its name; the note, how much of the scene is known and how much is made up; the story, what has
  * changed since the point before. Facts: sites/coimbra-timeline (plan.md, sources.md, castle/annals.json) and the sources in data/.

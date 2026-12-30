@@ -86,7 +86,10 @@ test('every square the eye wants is made, the last few too, whichever of the wor
   town.dispose();
 });
 
-test('when squares come in a flight the town tells where, in the scene, and of nowhere else but where plainer ones have come back', () => {
+test('when squares come in a flight the town tells where, in the scene, and of nowhere else but where plainer ones have come back', (t) => {
+  // Use the step's upload byte budget for repeatable batches. On a busy CPU
+  // the wall clock can otherwise expire before the first detailed square arrives.
+  t.mock.method(performance, 'now', () => 0);
   const houses: House[] = [];
   for (let i = -30; i < 30; i++) for (let j = -12; j < 12; j++) houses.push({ at: [i * 25 + 5, j * 25 + 3], turn: 0, w: 6, d: 9, floor: 20, foot: 19, floors: 2, seed: (i + 30) * 100 + j + 20 });
   const town = new Town({ year: 1500, streets: [], walls: [], monuments: [], houses }, standaloneUniforms(), () => 20), matrix = new THREE.Matrix4().makeScale(1.002, 1, 1.002).setPosition(700, 0, -300), eye = new THREE.Vector3(-60, 45, -290);

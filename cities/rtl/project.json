@@ -1,0 +1,307 @@
+{
+  "id": "rtl",
+  "prebuild": true,
+  "region": "Demo",
+  "timeZone": "UTC",
+  "origin": [
+    10.012,
+    45.01
+  ],
+  "radius": 110,
+  "ceiling": 180,
+  "languages": [
+    "he",
+    "ar",
+    "en"
+  ],
+  "primaryLanguage": "he",
+  "title": {
+    "en": "Model 4D",
+    "he": "דגם 4D",
+    "ar": "نموذج 4D"
+  },
+  "intro": {
+    "en": "A fictional test neighbourhood. Open the corner house and compare the two surveys.",
+    "he": "שכונה דמיונית. פתחו את הבית בפינה והשוו בין שתי המדידות.",
+    "ar": "حي خيالي. افتح منزل الزاوية وقارن بين المسحين."
+  },
+  "views": [
+    {
+      "id": "street",
+      "at": [
+        0,
+        52
+      ],
+      "height": 21,
+      "heading": 0,
+      "tilt": -18
+    },
+    {
+      "id": "above",
+      "at": [
+        0,
+        7
+      ],
+      "height": 95,
+      "heading": 0,
+      "tilt": -85
+    }
+  ],
+  "terrain": {
+    "source": "plan",
+    "step": 85,
+    "rows": [
+      [
+        33,
+        33,
+        33
+      ],
+      [
+        32,
+        32,
+        32
+      ],
+      [
+        31,
+        31,
+        31
+      ]
+    ]
+  },
+  "sources": [
+    { "id": "pond", "title": "בריכה · بركة · Pond", "note": "Synthetic water polygon for testing GIS import in 1500 only." },
+    {
+      "id": "plan",
+      "title": "A · План / Plan · 1500",
+      "note": "Синтетический план. Улицы шириной 8 и 7 м идут по осям квартала. Север выше юга на 2 м за 170 м. Северо-западный дом в точке (−13, −10) имеет план 12 × 10 м. Этажность условная.\nSynthetic plan. Roads follow the axes. The northwest outline measures 12 × 10 m. Its height is inferred."
+    },
+    {
+      "id": "survey",
+      "title": "B · Обмер / Survey · 2026",
+      "note": "Синтетический обмер. На прежнем пятне в точке (−13, −10) стоит трёхэтажный дом. Восточнее перекрёстка появился новый дом 15 × 11 м.\nSynthetic survey. Three storeys on the original corner footprint. A new 15 × 11 m house east of the crossing."
+    }
+  ],
+  "periods": [
+    {
+      "id": "y1500",
+      "vectors": { "format": "geojson", "id": "pond", "source": "pond" },
+      "year": 1500,
+      "water": 22,
+      "plain": 30,
+      "paving": {
+        "street": "cobbles"
+      },
+      "name": {
+        "en": "Model, 1500",
+        "he": "דגם, 1500",
+        "ar": "نموذج, 1500"
+      },
+      "text": {
+        "en": "Two houses stand north of the street. The corner house has one storey.",
+        "he": "מצפון לרחוב עומדים שני בתים. לבית בפינה קומה אחת.",
+        "ar": "يقع منزلان شمال الشارع. منزل الزاوية من طابق واحد."
+      },
+      "note": {
+        "en": "Test plan A records outlines. Heights are inferred.",
+        "he": "תוכנית A מתעדת את קווי המתאר. הגבהים משוערים.",
+        "ar": "يسجل المخطط A حدود المباني. الارتفاعات تقديرية."
+      },
+      "map": {
+        "en": "Diagram from test plan A",
+        "he": "תרשים לפי תוכנית A",
+        "ar": "رسم من المخطط A"
+      }
+    },
+    {
+      "id": "today",
+      "terrain": { "step": 85, "source": "survey", "rows": [[36,36,36],[35,35,35],[34,34,34]] },
+      "year": 2026,
+      "water": 23,
+      "plain": 30,
+      "paving": {
+        "street": "asphalt"
+      },
+      "name": {
+        "en": "Model, 2026",
+        "he": "דגם, 2026",
+        "ar": "نموذج, 2026"
+      },
+      "text": {
+        "en": "The corner house now has three storeys. A new house stands to the right.",
+        "he": "לבית בפינה יש כעת שלוש קומות. מימין נבנה בית חדש.",
+        "ar": "يتألف منزل الزاوية الآن من ثلاثة طوابق. بُني منزل جديد على اليمين."
+      },
+      "note": {
+        "en": "Survey B is fictional. Window positions are illustrative.",
+        "he": "מדידה B דמיונית. מיקום החלונות להמחשה.",
+        "ar": "المسح B خيالي. مواقع النوافذ للتوضيح."
+      },
+      "map": {
+        "en": "Diagram from test survey B",
+        "he": "תרשים לפי מדידה B",
+        "ar": "رسم من المسح B"
+      }
+    }
+  ],
+  "streets": [
+    {
+      "id": "east",
+      "from": 1500,
+      "kind": "street",
+      "width": 8,
+      "line": [
+        [
+          -92,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          92,
+          0
+        ]
+      ],
+      "trust": "known",
+      "source": "plan"
+    },
+    {
+      "id": "north",
+      "from": 1500,
+      "kind": "street",
+      "width": 7,
+      "line": [
+        [
+          0,
+          -75
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "trust": "known",
+      "source": "plan"
+    }
+  ],
+  "houses": [
+    {
+      "id": "mondego",
+      "from": 1500,
+      "to": 2026,
+      "at": [
+        -13,
+        -5
+      ],
+      "turn": 180,
+      "w": 12,
+      "d": 10,
+      "floors": 1,
+      "seed": 1758904567,
+      "profile": {
+        "layout": "lowRise"
+      },
+      "trust": "restored",
+      "source": "plan",
+      "label": {
+        "name": {
+          "en": "Corner house",
+          "he": "הבית בפינה",
+          "ar": "منزل الزاوية"
+        },
+        "up": 8,
+        "about": {
+          "en": "Plan A shows a 12 × 10 m footprint. One storey is inferred.",
+          "he": "לפי תוכנית A שטח הבית 12 × 10 מטרים. מספר הקומות משוער.",
+          "ar": "يظهر المخطط A مساحة 12 × 10 أمتار. عدد الطوابق تقديري."
+        },
+        "today": {
+          "en": "Three storeys now occupy the site.",
+          "he": "כיום יש כאן שלוש קומות.",
+          "ar": "يوجد الآن ثلاثة طوابق."
+        }
+      }
+    },
+    {
+      "id": "mondego",
+      "from": 2026,
+      "at": [
+        -13,
+        -5
+      ],
+      "turn": 180,
+      "w": 12,
+      "d": 10,
+      "floors": 3,
+      "seed": 1758904567,
+      "profile": {
+        "layout": "regularFront"
+      },
+      "trust": "known",
+      "source": "survey",
+      "label": {
+        "name": {
+          "en": "Corner residence",
+          "he": "בית הפינה",
+          "ar": "مسكن الزاوية"
+        },
+        "up": 15,
+        "about": {
+          "en": "Survey B records three storeys on the earlier footprint.",
+          "he": "מדידה B מתעדת שלוש קומות על אותו שטח.",
+          "ar": "يسجل المسح B ثلاثة طوابق على المساحة السابقة."
+        },
+        "today": {
+          "en": "The window spacing follows a generic facade.",
+          "he": "מרווחי החלונות מבוססים על חזית טיפוסית.",
+          "ar": "المسافات بين النوافذ مستوحاة من واجهة نموذجية."
+        }
+      }
+    },
+    {
+      "id": "west",
+      "from": 1500,
+      "at": [
+        -28,
+        -5
+      ],
+      "turn": 180,
+      "w": 11,
+      "d": 10,
+      "floors": 2,
+      "seed": 2,
+      "profile": {
+        "layout": "narrowFront"
+      },
+      "trust": "guess",
+      "source": "plan",
+      "appearance": {
+        "trust": "guess",
+        "source": "plan"
+      }
+    },
+    {
+      "id": "east-house",
+      "from": 2026,
+      "at": [
+        15,
+        -5
+      ],
+      "turn": 180,
+      "w": 15,
+      "d": 11,
+      "floors": 2,
+      "seed": 3,
+      "profile": {
+        "layout": "balconyFront"
+      },
+      "trust": "known",
+      "source": "survey"
+    }
+  ]
+}

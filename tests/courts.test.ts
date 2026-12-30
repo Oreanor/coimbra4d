@@ -8,6 +8,9 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { ageMap } from '../lib/town/ages.ts';
 import type { House, P, Town } from '../lib/town/city.ts';
 import { buildHouse } from '../lib/town/houses.ts';
+import { isBastosPina } from '../lib/town/bastosPina.ts';
+import { coutinhosParts } from '../lib/town/coutinhos.ts';
+import { ilhaParts } from '../lib/town/ilhaRoofs.ts';
 import { clearanceOf, Solids } from '../lib/town/solids.ts';
 import { yardsOf } from '../lib/town/yards.ts';
 import { courtCrowns, withCourts } from '../scripts/town/courts.mjs';
@@ -109,21 +112,85 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
   assert.ok(houses.flatMap(h => h.courts!.rings).length >= 19);
   for (const h of houses) {
     const { rings, roof } = h.courts!;
-    const expected = Math.abs(area(h.outline!)) - rings.reduce((s, r) => s + area(r), 0);
+    // At Rua da Ilha a solid chimney occupies 53 cm square of the tile field.
+    // The downstream lean-to is a separate roof below the courtyard landing.
+    const parts = ilhaParts(h);
+    const measured = coutinhosParts(h);
+    const expected = Math.abs(area(h.outline!)) - rings.reduce((s, r) => s + area(r), 0)
+      - (parts ? .53 ** 2 : 0);
     for (const r of rings) assert.ok(area(r) > 0 && inside(h.outline!, ...middle(r)));
+    // The palace draws its own roof: slopes up to 48 degrees, dormers, eaves
+    // beyond the wall. bastosPina.test.ts looks down both of its light wells.
+    if (isBastosPina(h, 2026)) {
+      for (const detail of [0, 1, 2] as const) {
+        const kit = new MeshKit();
+        buildHouse(kit, h, 2026, detail);
+        const mesh = kit.finish().get('tile')!;
+        const pos = mesh.getAttribute('position'), normals = mesh.getAttribute('normal');
+        let projected = 0;
+        for (let i = 0; i < pos.count; i += 3) {
+          assert.ok(normals.getY(i) > .66, 'no folded or near-vertical facets on the palace');
+          assert.ok(pos.getY(i) > h.courts!.high + 0.89, 'the palace roof clears its courts');
+          const triangle: P[] = [0, 1, 2].map(k => [pos.getX(i+k), pos.getZ(i+k)]);
+          assert.ok(!rings.some(r => inside(r, ...middle(triangle))), 'the palace roof leaves its courts open');
+          projected += Math.abs(area(triangle));
+        }
+        assert.ok(projected > expected && projected < Math.abs(area(h.outline!)) + 45, String(projected));
+      }
+      continue;
+    }
     for (const detail of [0, 1, 2] as const) {
       const kit = new MeshKit();
       buildHouse(kit, h, 2026, detail);
       const mesh = kit.finish().get(roof === 'flat' ? 'gravel' : 'tile')!;
       const pos = mesh.getAttribute('position'), normals = mesh.getAttribute('normal');
       let projected = 0;
+      const surfaces = new Map<number, number>();
       for (let i = 0; i < pos.count; i += 3) {
         const triangle: P[] = [0, 1, 2].map(k => [pos.getX(i+k), pos.getZ(i+k)]);
         const [x, z] = middle(triangle);
-        assert.ok(pos.getY(i) > h.courts!.high + 0.89, 'uphill courtyard clears its eaves');
-        assert.ok(normals.getY(i) >= (roof === 'flat' ? 0.999 : 0.92), 'no folded or near-vertical roof facets');
+        const wing = parts?.find(w => inside(w.ring,x,z));
+        if (parts) assert.ok(wing, 'each tile belongs to a surveyed volume');
+        if (wing && wing === parts?.[4]) {
+          assert.ok(triangle.every(([x,z]) => x < -170 && z >= 143 - .01));
+          assert.ok(pos.getY(i) >= 72.7 && pos.getY(i) < 74);
+        } else assert.ok(pos.getY(i) > h.courts!.high + 0.89, 'uphill courtyard clears its eaves');
+        if (wing) {
+          // Also constrain the measured steeper hips to the fitted plane,
+          // instead of applying the procedural roof's nominal pitch.
+          assert.ok(normals.getY(i) > .897 && wing.planes?.some(([u,v,y]) =>
+            triangle.every(([x,z],k) => Math.abs(pos.getY(i+k) - y -
+              u*(x-wing.ring[0][0]) - v*(z-wing.ring[0][1])) < .001)));
+        } else if (measured) {
+          // A surveyed hip has a specific plane and pitch. Check all three
+          // coordinates of its normal as well as every vertex of the slope.
+          const owners = measured.filter(part => inside(part.ring,x,z));
+          assert.equal(owners.length, 1, 'one measured wing per facet');
+          const { ring, planes } = owners[0];
+          assert.ok(planes?.some(([u,v,y]) => {
+            const length = Math.hypot(u, 1, v);
+            return triangle.every(([x,z],k) =>
+              Math.abs(pos.getY(i+k) - y - u*(x-ring[0][0]) - v*(z-ring[0][1])) < .001 &&
+              Math.abs(normals.getX(i+k) + u/length) < .0001 &&
+              Math.abs(normals.getY(i+k) - 1/length) < .0001 &&
+              Math.abs(normals.getZ(i+k) + v/length) < .0001);
+          }), 'facet must match the measured plane and point upwards');
+          const normal = Number(normals.getY(i).toFixed(4));
+          surfaces.set(normal, (surfaces.get(normal) ?? 0) + Math.abs(area(triangle)));
+        } else assert.ok(normals.getY(i) >= (roof === 'flat' ? 0.999 : 0.92), 'no folded or near-vertical roof facets');
         assert.ok(!rings.some(r => inside(r, x, z)), `roof over a court of ${h.seed}`);
         projected += Math.abs(area(triangle));
+      }
+      // Independent areas by pitch keep even the steepest surveyed return
+      // at Coutinhos 16–24 from being lost or flattened at a distance.
+      if (measured) {
+        assert.equal(h.seed, 1584936231);
+        assert.equal(surfaces.size, 11);
+        for (const [ny, expectedArea] of [
+          [.7761,94.82], [.8562,74.645], [.9187,26.251], [.922,5.235], [.9317,44.95],
+          [.9348,20.31], [.9379,45.788], [.9409,13.031], [.9502,204.323],
+          [.9582,195.563], [.9806,4.924],
+        ]) assert.ok(Math.abs(surfaces.get(ny)! - expectedArea) < .01, 'roof slope ' + ny);
       }
       assert.ok(Math.abs(projected - expected) < 0.1, `${h.seed} at ${detail}: roof ${projected}, expected ${expected}`);
     }

@@ -1,6 +1,6 @@
 import type { LandmarkSolid } from './registry.ts';
 import { ringOf, type Box, type P } from './peterhofPlan.ts';
-import { ringJets, type Jet } from './peterhofFountains.ts';
+import { ringJets, type Jet } from './fountainJets.ts';
 
 // The Lower Park and the Upper Garden of Peterhof: pavilions, basins and small cascades, each piece about its own middle in
 // the palace's frame (+z to the gulf, +x to the west). Outlines are the map's own; heights and dress by photographs.

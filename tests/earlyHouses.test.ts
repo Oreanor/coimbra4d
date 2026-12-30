@@ -54,3 +54,54 @@ test('early houses on the published plots have finite geometry, with distinct us
     else assert.equal(jars,0);
   }
 });
+
+// Each wall of the plot, party walls and backs included, carries the foot of the house up to the same height.
+test('the base of a Roman house goes round it at one level', () => {
+  for (const [id,year,paints] of [['aeminium',100,['red','rubbleGrey','rough']],['y650',650,['rough','stoneOld']]] as const) {
+    const town: Town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`,import.meta.url))).toString());
+    for (const h of town.houses) {
+      const faces: number[][] = [];
+      for (const [name,g] of mesh(h,year)) if ((paints as readonly string[]).includes(name)) {
+        const p = g.getAttribute('position');
+        for (let i=0;i<p.count;i+=3) faces.push([0,1,2].flatMap(k=>[p.getX(i+k),p.getY(i+k),p.getZ(i+k)]));
+      }
+      const a = h.turn*Math.PI/180, ox = Math.sin(a), oz = -Math.cos(a);
+      const ring = h.outline ?? [[-h.w/2,0],[h.w/2,0],[h.w/2,h.d],[-h.w/2,h.d]].map(([u,v])=>[h.at[0]+oz*u-ox*v,h.at[1]-ox*u-oz*v]);
+      const crowns = ring.flatMap((p,i)=>{
+        const q = ring[(i+1)%ring.length], dx = q[0]-p[0], dz = q[1]-p[1], l = Math.hypot(dx,dz);
+        if (l<.8) return [];
+        const tops = faces.filter(f=>[0,3,6].every(k=>{
+          const x = f[k]-p[0], z = f[k+2]-p[1], out = (z*dx-x*dz)/l, along = (x*dx+z*dz)/l;
+          return out>-.004 && out<.034 && along>-.05 && along<l+.05;
+        })).map(f=>Math.max(f[1],f[4],f[7])-h.floor).filter(y=>y<1.3);
+        return [Math.max(-9,...tops)];
+      });
+      assert.ok(Math.min(...crowns)>.3 && Math.max(...crowns)-Math.min(...crowns)<.01,`${year}, ${h.seed}: ${crowns.map(y=>y.toFixed(2))}`);
+    }
+  }
+});
+
+test('later houses have a base too, on every wall that no source describes', () => {
+  // (the share of generated houses with a base: none before 1570 but the rough ones)
+  for (const [id,year,share] of [['qulumriya',1000,.5],['kingdom',1185,.05],['y1570',1570,.08],['y1777',1777,.25],['y1873',1873,.3],['y1934',1934,.5],['today',2026,.4]] as const) {
+    const town: Town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`,import.meta.url))).toString());
+    const made = town.houses.filter(h=>!h.front && !h.streetWalls?.length && (year===2026 || (!h.lidar && !h.outline)))
+      .map((h): House=>year===2026 ? {...h,seed:h.seed^1,outline:undefined,lidar:undefined,land:undefined,open:undefined} : h).filter((_,i,all)=>i%Math.ceil(all.length/250)===0);
+    let based = 0;
+    for (const h of made) {
+      const a = h.turn*Math.PI/180, ox = Math.sin(a), oz = -Math.cos(a), sides = [0,0,0,0];
+      for (const [,g] of mesh(h,year)) {
+        const p = g.getAttribute('position');
+        for (let i=0;i<p.count;i+=3) {
+          const q = [0,1,2].map(k=>{ const x = p.getX(i+k)-h.at[0], z = p.getZ(i+k)-h.at[1]; return [x*oz-z*ox,-(x*ox+z*oz),p.getY(i+k)]; });
+          if (Math.min(...q.map(v=>v[2]))>h.foot-.9 || Math.max(...q.map(v=>v[2]))>h.floor+1.9) continue;
+          for (const [k,off] of [(v: number[])=>-v[1],(v: number[])=>v[0]-h.w/2,(v: number[])=>v[1]-h.d,(v: number[])=>-v[0]-h.w/2].entries())
+            if (q.every(v=>Math.abs(off(v)-.03)<.004)) sides[k] = 1;
+        }
+      }
+      if (!sides[0]) continue;
+      based++; assert.deepEqual(sides,[1,1,1,1],`${year}, ${h.seed}`);
+    }
+    assert.ok(based>made.length*share,`${year}: ${based} of ${made.length} houses have a base`);
+  }
+});

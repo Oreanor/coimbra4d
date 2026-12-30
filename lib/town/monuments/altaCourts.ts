@@ -1,8 +1,10 @@
-import { PORTICO_LEVEL, ruinTreads } from './forumPlan.ts';
+import { PORTICO_LEVEL, ruinApproach, ruinTreads } from './forumPlan.ts';
 
 // Local metres, relative to each monument's own entrance, not the
 // complex origin. Only the open-air part is cut out of the roof solid.
 type Box = readonly [number, number, number, number];
+// DGT one-metre grid. Ground between the southern roof returns.
+export const pedreiraCourt: Box = [-.8,-11.2,5.6,-4];
 export const jesusWest: Box = [-32.8, -42, -10.8, -8.7];
 export const jesusEast: Box = [2.4, -42, 31.7, -8.7];
 export const reception: Box = [-10.2, -42, 13.3, -13.8];
@@ -10,7 +12,8 @@ export const sacristy: Box = [-0.9, -26.9, 9.2, -10.6];
 export const artesYard = (w: number, d: number, inset: number): Box =>
   [-w / 2 + inset, -d + inset, w / 2 - inset, -inset];
 
-type Court = { box: Box; level: number };
+// At overlapping stair footings the exposed tread has its own centre.
+type Court = { box: Box; level: number; centre?: number };
 const layouts: Record<string, Court[]> = {
   'jesus-college': [{ box: jesusWest, level: 0.04 }, { box: jesusEast, level: 0.04 }],
   'se-nova-cloister': [{ box: reception, level: 0.045 }],
@@ -34,6 +37,7 @@ const layouts: Record<string, Court[]> = {
     { box: [-31.1, -4.85, -23.5, 0], level: -0.06 },
     { box: [23.2, -4.85, 31.1, 0], level: -0.06 },
     { box: [-23.5, -4.85, 23.2, 0], level: PORTICO_LEVEL },
+    ...ruinApproach,
     ...ruinTreads.map(({a,b,level})=>({box:[-1.45,a,1.45,b] as Box,level})),
   ],
 };
@@ -52,11 +56,6 @@ export function aroundCourts(outer: Box, courts: Court[]) {
   return parts;
 }
 
-// The church shares the rear of the second Trindade court. In the
-// college frame the long side runs from z=-20.73 to -20.49. Fit the
-// back of the 3.025 m walk to that face, leaving a masonry return.
-export const trindadeBack = -20.6;
-export const trindadeCourtEdge = -17.2;
 // EastRange closes only the stretches outside the six-bay walk.
 // Local x of the natural-history range, including both returns.
 export const receptionReturn = [-44.1,-10] as const;

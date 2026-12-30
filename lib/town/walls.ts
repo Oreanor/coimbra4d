@@ -1,10 +1,16 @@
 import { edges, merlonRow } from '../../src/world3d/landmarks/fortParts.ts';
 import { v3, type MeshKit, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
-import { archCurve, facade, ngon, swept, turned, type Facade, type Plan, type Profile } from '../../src/world3d/landmarks/parts.ts';
+import { facade, ngon, swept, turned, type Facade, type Plan, type Profile } from '../../src/world3d/landmarks/parts.ts';
+import { chance, clamp, pathOf, type Path, type Spot } from './wallPath.ts';
+import { apexOf, archHole, pierced, reveal, voussoirs } from './archOpenings.ts';
+export { chance, clamp, mix, pathOf, type Path, type Spot } from './wallPath.ts';
+export { archHole, pierced, reveal, voussoirs } from './archOpenings.ts';
 import { aqueduct } from './aqueduct.ts';
+import { almedinaEast, almedinaLanding, almedinaWindows } from './almedinaEast.ts';
+import { survivingCrest } from '../../cities/coimbra/walls.ts';
 import type { Detail } from './build.ts';
 import type { Gate, Ground, P, Tower, Wall } from './city.ts';
-import { block, teeth as teethOf, wedge } from './quoins.ts';
+import { block, teeth as teethOf } from './quoins.ts';
 import { MANUELINE_GATE } from './monuments/mondego.ts';
 import { waterIn } from './years.ts';
 
@@ -14,93 +20,7 @@ import { waterIn } from './years.ts';
 // What the arches and lines here share with the bridges and streets is used by ways.ts too.
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
-export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-/** From a to b. */
-export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-export const chance = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
-// ── lines ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-/** A place on a line: the way it runs, and its right hand, lengthened at a bend so that what runs beside it stays parallel. */
-export type Spot = { x: number; z: number; tx: number; tz: number; nx: number; nz: number };
-export type Path = { points: P[]; at: number[]; length: number; loop: boolean; spot: (s: number) => Spot; cuts: (a: number, b: number, step: number) => number[]; nearest: (p: P) => { s: number; away: number } };
-export function pathOf(line: readonly P[], closed = false): Path {
-  const far = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]), points = line.filter((p, i) => !i || far(p, line[i - 1]) > 0.05);
-  if (closed && far(points[0], points.at(-1)!) > 0.05) points.push(points[0]);
-  const loop = points.length > 3 && far(points[0], points.at(-1)!) < 0.06, at = [0], dir: P[] = [];
-  for (let i = 1; i < points.length; i++) { const l = far(points[i], points[i - 1]); at.push(at[i - 1] + l); dir.push([(points[i][0] - points[i - 1][0]) / l, (points[i][1] - points[i - 1][1]) / l]); }
-  const length = at.at(-1)!, n = dir.length;
-  const spot = (s0: number): Spot => {
-    const s = loop ? ((s0 % length) + length) % length : clamp(s0, 0, length);
-    // At a bend the incoming segment owns the endpoint.
-    let i = 0, end = n - 1;
-    while (i < end) {
-      const mid = (i + end) >> 1;
-      if (s > at[mid + 1]) i = mid + 1; else end = mid;
-    }
-    const k = s - at[i], [tx, tz] = dir[i], x = points[i][0] + tx * k, z = points[i][1] + tz * k;
-    const near = k < 0.02 ? (i ? i - 1 : loop ? n - 1 : -1) : at[i + 1] - s < 0.02 ? (i < n - 1 ? i + 1 : loop ? 0 : -1) : -1;
-    if (near < 0) return { x, z, tx, tz, nx: -tz, nz: tx };
-    const [bx, bz] = dir[near], mx = -tz - bz, mz = tx + bx, l = Math.hypot(mx, mz) || 1, long = Math.min(1.7, 2 / l);
-    return { x, z, tx: mz / l, tz: -mx / l, nx: mx / l * long, nz: mz / l * long };
-  };
-  const cuts = (a: number, b: number, step: number) => {
-    const marks = [a, ...at.filter((s) => s > a + 0.05 && s < b - 0.05), b], out = [a];
-    for (let i = 1; i < marks.length; i++) { const m = Math.max(1, Math.ceil((marks[i] - marks[i - 1]) / step - 0.01)); for (let k = 1; k <= m; k++) out.push(marks[i - 1] + (marks[i] - marks[i - 1]) * k / m); }
-    return out;
-  };
-  // Long routes are queried at thousands of junction knots. Bounds include
-  // the actual rounded projection at the segment end, not just its input.
-  const stride = 8;
-  let bounds: Float64Array | undefined;
-  function sections() {
-    const b = new Float64Array(4 * Math.ceil(n / stride));
-    for (let i = 0, j = 0; i < n; j += 4) {
-      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
-      const end = Math.min(n, i + stride);
-      for (; i < end; i++) {
-        const [x,z] = points[i], l = at[i + 1] - at[i];
-        const a = x + dir[i][0] * l, c = z + dir[i][1] * l;
-        x0 = Math.min(x0,x,a); x1 = Math.max(x1,x,a);
-        z0 = Math.min(z0,z,c); z1 = Math.max(z1,z,c);
-      }
-      b[j] = x0; b[j+1] = z0; b[j+2] = x1; b[j+3] = z1;
-    }
-    return b;
-  }
-  // Successive junction knots normally lie near the same segment.
-  // Test it first to give the section bounds a useful radius straight away.
-  let hint = 0;
-  const nearest = (p: P) => {
-    const x = p[0], z = p[1];
-    let s = 0, away = Infinity, limit = Infinity, best = 0;
-    const boxes = n >= stride * 2 ? bounds ??= sections() : undefined;
-    for (let scan = boxes && hint ? -1 : 0; scan < n; scan++) {
-      const i = scan < 0 ? hint : scan;
-      if (boxes && scan % stride === 0) {
-        const j = i / stride * 4;
-        if (boxes[j] - x > away || boxes[j+1] - z > away || x - boxes[j+2] > away || z - boxes[j+3] > away) {
-          scan += stride - 1;
-          continue;
-        }
-      }
-      const a = points[i], d = dir[i];
-      const k = clamp((x - a[0]) * d[0] + (z - a[1]) * d[1], 0, at[i+1] - at[i]);
-      const dx = a[0] + d[0] * k - x, dz = a[1] + d[1] * k - z;
-      // Only reject clear misses. For close calls keep the exact hypot
-      // comparison and the original first-in-path tie break.
-      if (dx * dx + dz * dz > limit) continue;
-      const distance = Math.hypot(dx, dz);
-      if (distance < away || (distance === away && i < best)) {
-        away = distance; s = at[i] + k; best = i;
-        limit = distance * distance * (1 + 1e-12);
-      }
-    }
-    hint = best;
-    return { s, away };
-  };
-  return { points, at, length, loop, spot, cuts, nearest };
-}
 /** Which hand of a line is the outside: away from what it goes round, for a length of the town's wall away from the forum, else down the hill. 1: the right one. */
 function outside(path: Path, ground: Ground, town: boolean) {
   const p = path.points;
@@ -115,58 +35,10 @@ function outside(path: Path, ground: Ground, town: boolean) {
   return fall >= 0 ? 1 : -1;
 }
 
-// ── arches ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+function drawVoussoirs(f: Facade, hole: Plan, w: number, d: number, tones: readonly string[], legs = false) {
+  voussoirs(f, hole, w, d, tones, legs, STONE.laid);
+}
 
-/** The outline of an arched opening, from its left foot up and over to its right one: [u, y]. `y0`: where its feet stand, `floor`: what its height is counted from. */
-export function archHole(arch: Gate['arch'] | 'flat', half: number, height: number, floor: number, y0: number, n: number, u = 0, curve?: number): Plan {
-  const legs = (top: Plan): Plan => [[u - half, y0], ...top.map(([a, b]): [number, number] => [u + a, floor + b]), [u + half, y0]];
-  if (arch === 'flat') return legs([[-half, height], [half, height]]);
-  if (arch === 'horseshoe') {
-    // the arch goes on round below its middle
-    const r = half * 1.13, low = Math.acos(half / r), c = Math.max(height - r, r * 0.6);
-    return legs(Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI + low - (Math.PI + 2 * low) * i / n; return [Math.cos(a) * r, c + Math.sin(a) * r]; }));
-  }
-  const rise = curve ?? (arch === 'pointed' ? Math.min(half * 1.35, height * 0.7) : Math.min(half, height * 0.8));
-  return legs(archCurve(half, rise, n).map(([a, b]) => [a, height - rise + b]));
-}
-const apexOf = (hole: Plan) => hole.reduce((m, p, i) => p[1] > hole[m][1] + 1e-6 ? i : m, 0);
-/** A face with an opening cut out of it, `u0` to `u1`, from the opening's feet to `y0`, `y1` at its two upper corners. */
-export function pierced(f: Facade, u0: number, u1: number, y0: number, y1: number, hole: Plan, d = 0) {
-  const { kit, at, out } = f, m = apexOf(hole), [um, ym] = hole[m], mid = y0 + (y1 - y0) * (um - u0) / (u1 - u0);
-  for (const [edge, line] of [[u0, hole.slice(0, m + 1)], [u1, hole.slice(m).reverse()]] as [number, Plan][])
-    for (let i = 0; i + 1 < line.length; i++) kit.quad(at(edge, line[i][1], d), at(line[i][0], line[i][1], d), at(line[i + 1][0], line[i + 1][1], d), at(edge, line[i + 1][1], d), out);
-  kit.quad(at(u0, ym, d), at(um, ym, d), at(um, mid, d), at(u0, y0, d), out);
-  kit.quad(at(um, ym, d), at(u1, ym, d), at(u1, y1, d), at(um, mid, d), out);
-}
-/** The sides and the underside of an opening, from depth `d0` back to `d1`. */
-export function reveal(f: Facade, hole: Plan, d0: number, d1: number) {
-  for (let i = 0; i + 1 < hole.length; i++) {
-    const [a, b] = [hole[i], hole[i + 1]], o = f.at(0, 0, 0);
-    f.kit.quad(f.at(...a, d0), f.at(...b, d0), f.at(...b, d1), f.at(...a, d1), f.at(b[1] - a[1], a[0] - b[0], 0).sub(o));
-  }
-}
-/** The dressed stones round an opening's head, `w` wide, `d` out of the face, in turn in the materials given. */
-export function voussoirs(f: Facade, hole: Plan, w: number, d: number, tones: readonly string[], legs = false) {
-  const { kit, at, out } = f, keep = kit.material, line = legs ? hole : hole.slice(1, -1), way = (i: number): [number, number] => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
-  const bevel = STONE.laid ? Math.min(.025,d/2) : 0;
-  const outer = line.map((p, i): [number, number] => { const [a, b] = way(i); return [p[0] + a * w, p[1] + b * w]; }), o = at(0, 0, 0);
-  for (let i = 0; i + 1 < line.length; i++) {
-    kit.material = tones[i % tones.length];
-    const a=line[i], b=line[i+1], c=outer[i+1], p=outer[i];
-    if (STONE.laid) wedge(kit,at,out,a,b,c,p,d,bevel);
-    else {
-      kit.quad(at(...a,d),at(...b,d),at(...c,d),at(...p,d),out);
-      kit.quad(at(...a,0),at(...b,0),at(...b,d),at(...a,d),at(b[1]-a[1],a[0]-b[0],0).sub(o));
-      kit.quad(at(...p,d),at(...c,d),at(...c,0),at(...p,0),at(p[1]-c[1],c[0]-p[0],0).sub(o));
-    }
-  }
-  const endDepth = d-bevel;
-  for (const i of [0,line.length-1]) {
-    const [a,b]=[line[i],outer[i]];
-    kit.quad(at(...a,endDepth),at(...b,endDepth),at(...b,0),at(...a,0),DOWN);
-  }
-  kit.material = keep;
-}
 /** Posts and rails along a line of points, standing on them. */
 export function railing(kit: MeshKit, line: readonly V3[], h: number, detail: Detail, o: { rails?: number[]; gap?: number; thick?: number } = {}) {
   if (detail === 2) return;
@@ -469,6 +341,23 @@ function towerOn(kit: MeshKit, c: Course, t: Tower, ground: Ground, detail: Deta
     // Municipal trail no. 3 and the DGT roof cluster. The lookout has a small tiled cap.
     if (!detail) edges(plan, (p, q, normal) => {
       const f = facade(kit, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, normal.x, normal.z);
+      // Couraça de Lisboa, August 2025, photo 09. Only the street
+      // face shows the tall square-headed light and projecting grille.
+      if (year===2026 && normal.z<-.9) {
+        const sill=top-2.37, head=top-.18;
+        kit.material='white';
+        f.block(-.96,.96,sill-.12,head+.13,0,.065);
+        kit.material='stoneAnca';
+        f.block(-1.02,1.02,head+.09,head+.17,.06,.14);
+        f.block(-.98,.98,sill-.11,sill,.06,.16);
+        kit.material='dark';
+        f.panel(-.78,.78,sill,head,.075);
+        kit.material='iron';
+        for(let i=-2;i<=2;i++) f.block(.32*i-.018,.32*i+.018,sill,head,.12,.16);
+        for(const y of [sill+.09,sill+.75,head-.62,head-.09])
+          f.block(-.81,.81,y-.018,y+.018,.10,.14);
+        return;
+      }
       const light = { u: 0, half: 0.37, y0: top - 2.22, spring: top - 1.05, rise: 0.4 };
       kit.material = 'stone'; f.surround(light, 0.14, 0.11, 8);
       kit.material = 'dark'; f.fill(light, 0.03, 8);
@@ -546,7 +435,7 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
       front.block(-W - .08, W + .08, top, top + .14, -T - .07, .07);
     }
     const tones = horta ? ['wallQuoin','stoneOld'] : g.arch === 'horseshoe' && !postern ? [STONE.dressed, 'stoneDark'] : [STONE.dressed];
-    for (const [f, h] of [[front, hole], [back, rear]] as const) voussoirs(f, h, postern ? 0.27 : garden ? 0.3 : 0.55, 0.07, tones, postern || horta);
+    for (const [f, h] of [[front, hole], [back, rear]] as const) drawVoussoirs(f, h, postern ? 0.27 : garden ? 0.3 : 0.55, 0.07, tones, postern || horta);
     if (postern && year >= 1625) {
       // Magne, reproduced by Alarcão 2021 fig. 3. A single light in the plain head of the postern.
       const window = { u: 0, half: 0.205, y0: floor + 3.95, spring: floor + 4.57, rise: 0.24 };
@@ -603,7 +492,8 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
  */
 function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: Detail, year: number) {
   const { o, x, z, T } = almedinaFace(c, it), front = facade(kit, x, z, o.x, o.z), back = facade(kit, x - o.x * T, z - o.z * T, -o.x, -o.z), W0 = -4.6, W1 = 5.4, n = [14, 8, 4][detail], askew = -2.2;
-  const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = F + (house ? 17.4 : 15.2);
+  const measured=year===2026 && it.gate?.id==='almedina' && stands(...it.gate.at);
+  const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = measured ? 52.56 : F + (house ? 17.4 : 15.2);
   const vault = archHole('pointed', 1.55, Math.max(9.5, inner - F + 6.5), F, foot, n), low = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = low.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = -T + 1.5;
   kit.material = STONE.face; pierced(front, W0, W1, eaves, eaves, vault); pierced(back, -W1, -W0, eaves, eaves, rear);
   for (const [u, k] of [[W0, -1], [W1, 1]]) kit.quad(front.at(u, foot, 0), front.at(u, foot, -T), front.at(u, eaves, -T), front.at(u, eaves, 0), v3(o.z * k, 0, -o.x * k));
@@ -621,7 +511,7 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
     if (!k && detail < 2 && year >= 1450) { kit.material = STONE.dressed; const y = F + 6; cross.block(-1.35, 1.35, y - 0.12, y, 0, 0.12); for (const [u, tone] of [[-0.9, 'ochre'], [0, 'stone'], [0.9, 'ochre']] as const) { kit.material = tone; cross.block(u - 0.36, u + 0.36, y + 0.05, y + 1.1, 0, 0.1); } kit.material = 'plaster'; }
   }
   kit.material = STONE.side; reveal(cross, low, 0, -1.5);
-  if (detail < 2) { voussoirs(front, vault, 0.5, 0.07, [STONE.dressed]); voussoirs(cross, low, 0.4, 0.05, year < 1850 ? [STONE.dressed, 'stoneOld'] : [STONE.dressed]); voussoirs(back, rear, 0.45, 0.06, [STONE.dressed]); }
+  if (detail < 2) { drawVoussoirs(front, vault, 0.5, 0.07, [STONE.dressed]); drawVoussoirs(cross, low, 0.4, 0.05, year < 1850 ? [STONE.dressed, 'stoneOld'] : [STONE.dressed]); drawVoussoirs(back, rear, 0.45, 0.06, [STONE.dressed]); }
   if (detail === 0) {
     for (const [u, k] of [[W0, 1], [W1, -1]]) for (const f of [front, back]) { const a = f === front ? u : -u, w = f === front ? k : -k; quoins(kit, [{ at: (e, y) => f.at(a + w * e, y, 0.04), out: f.out }], F + 0.3, eaves - 0.4); }
     oddStones(kit, (u, y, d) => front.at(1.9 + u, y, d), W1 - 2.1, F + 1, eaves - 3.4, o, 5); oddStones(kit, (u, y, d) => front.at(W0 + 0.9 + u, y, d), 2, F + 1, eaves - 3.4, o, 77);
@@ -638,6 +528,12 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
   kit.material = 'tile'; swept(kit, plan, [[0, eaves], [0.5, eaves], [0.5, eaves + 0.08], [-1.7, eaves + 0.95]], false);
   kit.material = 'plaster'; swept(kit, plan, [[-1.7, eaves + 0.4], [-1.7, eaves + 1.9]], false);
   kit.material = 'tile'; swept(kit, plan, [[-1.7, eaves + 1.85], [-1.25, eaves + 1.85], [-1.25, eaves + 1.93], [-4.85, eaves + 4.1]]);
+  if (measured) {
+    almedinaWindows(kit,front,back,eaves,detail);
+    almedinaEast(kit,back,detail);
+    almedinaLanding(kit,back,rear,detail);
+    return;
+  }
   // Until the restoration, off a plate of the 1930s in Loureiro's Toponimia de Coimbra: two windows in the ashlar under the belt, over it a broad double one half shut with
   // boards and an eight-sided one on either side; balls on the corners of both roofs. For the centuries before that plate, and for the back, it is a guess.
   const early = year < 1950;
@@ -794,9 +690,10 @@ function drawWall(kit: MeshKit, wall: Wall, ground: Ground, detail: Detail, year
   if (wall.kind === 'aqueduct') return aqueduct(kit, wall, ground, detail, year, from, to);
   if (wall.kind === 'quay') return quay(kit, c, detail, year, from, to);
   if (wall.holds) bank(kit, c, detail, from, to);
-  // Only a short remnant is visible in alta-60, beside the houses west of the loggia.
-  if (wall.id === 'wall-militares' && year >= 1873 && detail < 2) {
-    const s = c.path.nearest([163, 235.4]).s;
+  if (wall.id.startsWith('local/')) return gardenWall(kit, c, detail, year, from, to);
+  const remnant = survivingCrest(wall.id, year);
+  if (remnant && detail < 2) {
+    const s = c.path.nearest(remnant).s;
     if (within(s)) {
       const a = s - 3.25, b = s + 3.25;
       kit.material = STONE.crest;

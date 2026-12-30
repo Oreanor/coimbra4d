@@ -100,12 +100,13 @@ function asked({ x0, z0, w, h, bits }) { const on = Buffer.from(bits, 'base64');
 /**
  * The houses of data/outlines.json.gz with their rings in metres; `sure`: the map gives the floors; `old`: in a part of the town mostly older than 1873;
  * `since`: the year of the oldest plan or photo with a house on this ground, where that is older than the house; `age`: between which years it was built, and how surely.
+ * `then`: its ring in the year of a plan that shows it without what was built on later (data-in/join-1934-vector.mjs);
  * `use`: what a building is that is no dwelling (of the wing: hall, school, garages, church); `part`: the number of the house it is a piece of, tall or low.
- * @returns {{ built: number, since: number, age?: import('../../lib/town/city.ts').Age, floors: number, sure: boolean, zone: string, old: boolean, use?: string, part?: number, ring: [number, number][], m: [number, number], size: number }[]}
+ * @returns {{ built: number, since: number, stood?: number, then?: { year: number, ring: [number, number][] }, age?: import('../../lib/town/city.ts').Age, floors: number, sure: boolean, zone: string, old: boolean, use?: string, part?: number, ring: [number, number][], m: [number, number], size: number }[]}
  */
 export function readOutlines(file = FILE) {
-  const { zones, houses, ages, parts = {}, use = {}, stood = {} } = read(file);
-  return houses.map(([built, floors, zone, ...flat], n) => { const ring = []; for (let i = 0; i < flat.length; i += 2) ring.push([flat[i] / 10, flat[i + 1] / 10]); const [from, to, grade, since, made] = ages?.[n] ?? []; return { built, since: since || 0, ...(stood[n] ? { stood: stood[n][0] } : {}), ...(grade ? { age: made ? [from, to, grade, made] : [from, to, grade] } : {}), floors: Math.abs(floors), sure: floors > 0, zone: zones[zone], old: !!ZONES[zone].old, ...(use[n] ? { use: use[n] } : {}), ...(n in parts ? { part: parts[n] } : {}), ring, m: middle(ring), size: Math.abs(area(ring)) }; });
+  const { zones, houses, ages, parts = {}, use = {}, stood = {}, then = {} } = read(file), pairs = (flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i] / 10, flat[2 * i + 1] / 10]);
+  return houses.map(([built, floors, zone, ...flat], n) => { const ring = []; for (let i = 0; i < flat.length; i += 2) ring.push([flat[i] / 10, flat[i + 1] / 10]); const [from, to, grade, since, made] = ages?.[n] ?? []; return { built, since: since || 0, ...(stood[n] ? { stood: stood[n][0] } : {}), ...(then[n] ? { then: { year: then[n][0], ring: pairs(then[n].slice(1)) } } : {}), ...(grade ? { age: made ? [from, to, grade, made] : [from, to, grade] } : {}), floors: Math.abs(floors), sure: floors > 0, zone: zones[zone], old: !!ZONES[zone].old, ...(use[n] ? { use: use[n] } : {}), ...(n in parts ? { part: parts[n] } : {}), ring, m: middle(ring), size: Math.abs(area(ring)) }; });
 }
 
 /**

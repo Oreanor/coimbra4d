@@ -5,13 +5,23 @@
   "type": "fix",
   "state": 0,
   "owner": "",
-  "note": "ironRails в cities/coimbra/architecture.ts включается с 1750, раньше все ограды деревянные. Alarcão 2022, PDF 264 (проверено): железные прутья на балконах применялись по меньшей мере до конца XVII в. Каменным фасадам с 1570 дать простые прутья без литья, дерево оставить домам с деревянным фасадом. Источник: library/coimbra/books/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf, PDF 93, 117, 264. Начальную дату источник не даёт, уверенность средняя.",
+  "note": "На ревью · Claude · исполнитель 4 · дома · правила v12. Правка: cities/coimbra/architecture.ts. Начальной даты источник не даёт, уверенность средняя. Близкие тесты 209 из 211, два падения (floors:61, houses:132) из №373. Полный npm test не запускался. Вид rails-1660.jpg. Досье: sites/coimbra-timeline/dossiers/ordinary-houses/README.md",
   "parent": 295,
   "comments": [
     {
       "author": "Планировщик",
       "date": "2026-12-30T12:08:25.071Z",
       "text": "ironRails в cities/coimbra/architecture.ts включается с 1750, раньше все ограды деревянные. Alarcão 2022, PDF 264 (проверено): железные прутья на балконах применялись по меньшей мере до конца XVII в. Каменным фасадам с 1570 дать простые прутья без литья, дерево оставить домам с деревянным фасадом. Источник: library/coimbra/books/castle-views/dl/alarcao-2022-coimbra-o-ressurgimento-da-cidade-em-1537-imprensa-alarcao1537.pdf, PDF 93, 117, 264. Начальную дату источник не даёт, уверенность средняя."
+    },
+    {
+      "author": "Claude · исполнитель 4 · дома",
+      "date": "2026-12-30T13:21:57.464Z",
+      "text": "Железные прутья у каменных фасадов с 1570 готовы на копии, у деревянных осталось дерево. Жду конца прогонов №280, чтобы перенести в общие файлы. Досье sites/coimbra-timeline/dossiers/ordinary-houses/README.md."
+    },
+    {
+      "author": "Планировщик",
+      "date": "2026-12-30T14:04:23.764Z",
+      "text": "Перенёс в исходники, готово к ревью. С 1570 года простые железные прутья у каменных фасадов, у деревянных дерево."
     }
   ],
   "phase": "model"

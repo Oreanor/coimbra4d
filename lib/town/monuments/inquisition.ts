@@ -205,7 +205,10 @@ function court(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
     const c: Box = [27.9, -25.6, 29, -24.5]; kit.material = WHITE; for (const { f, half } of boxFaces(kit, ...c)) f.panel(-half, half, 7.8, 11.6, 0); flat(kit, c, 11.6); } // (its chimney: the same photographs)
   walls(kit, ground, R, 7.2, old ? 'r' : 'fr', detail);
   tiled(kit, R, 7.2, 8.8, 'z', detail, { ends: ['open', old ? 'open' : 'gable'], tile: TILE }); valley(kit, 25.5, 30.9, 7.2, 8.8, -31.6, -35.1);
-  paved(kit, [7.1, -31.6, 25.5, 0], ground, year > 2003 ? 'setts' : 'paving', detail, { level: true, over: 0.02 });
+  // The wall on the garden side stands behind Rua da Sofia plot 7208.
+  // CMC 2021/24, DGT LO-174361, dossiers/today/rua-da-sofia/courts-2026.md.
+  const end = year === 2026 ? -3.95 : -.4;
+  paved(kit, [7.1, -31.6, 25.5, year === 2026 ? end : 0], ground, year > 2003 ? 'setts' : 'paving', detail, { level: true, over: 0.02 });
   if (old) {
     // one row of cells in the middle of the court, made when the Inquisition came; on the plans of 1634, its foundations dug up; two floors by the count of cells of 1826
     const c: Box = [15.4, -28.2, 19.9, -3], C = facade(kit, 21.6, -15.6, 1, 0), I = facade(kit, 15.4, -15.6, -1, 0), pitch = 25.2 / 9;
@@ -214,7 +217,7 @@ function court(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
     if (detail === 0) { const D = facade(kit, 19.9, -15.6, 1, 0); holed(D, -12.6, 12.6, -0.3, 3.4, Array.from({ length: 9 }, (_, i) => hole(-12.6 + (i + 0.5) * pitch, 0.42, 0.06, 1.95, { back: 'timberDark' })), detail); kit.material = 'timber'; kit.quad(v3(19.9, 3.4, -28.2), v3(21.6, 3.4, -28.2), v3(21.6, 3.4, -3), v3(19.9, 3.4, -3), DOWN); kit.material = WHITE; for (const [z, s] of [[-28.17, 1], [-3.03, -1]] as const) kit.quad(v3(19.9, -0.3, z), v3(21.6, -0.3, z), v3(21.6, 3.4, z), v3(19.9, 3.4, z), v3(0, 0, s)); }
     walls(kit, ground, [c[0], c[1], 21.6, c[3]], 6.4, 'fb', detail);
     tiled(kit, [c[0], c[1], 21.6, c[3]], 6.4, 8.2, 'z', detail, { ends: ['hip', 'hip'], tile: TILE });
-  } else walling(kit, [7.1, -0.4], [25.5, -0.4], 0.35, ground, WHITE, detail, { top: 3.4 }); // (the white wall on the south side: photograph of about 2003; before that a guess)
+  } else walling(kit, [7.1, end], [25.5, end], 0.35, ground, WHITE, detail, { top: year === 2026 ? 4.1 : 3.4 }); // (the white wall on the south side: photograph of about 2003; before that a guess)
 }
 
 // ---- the front on Rua da Sofia, to 1826 -----------------------------------------------------------------------------------------------------

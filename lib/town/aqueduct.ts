@@ -1,8 +1,9 @@
 import { MeshKit, v3, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
-import { cornice, domeProfile, facade, ngon, rect, swept, turned, type Facade, type Plan } from '../../src/world3d/landmarks/parts.ts';
+import { cornice, domeProfile, facade, rect, swept, turned, type Facade, type Plan } from '../../src/world3d/landmarks/parts.ts';
 import type { Builder, Detail } from './build.ts';
 import type { Ground, P, Wall } from './city.ts';
-import { archHole, chance, clamp, pathOf, pierced, reveal, voussoirs, type Path } from './walls.ts';
+import { chance, clamp, pathOf, type Path } from './wallPath.ts';
+import { archHole, pierced, reveal, voussoirs } from './archOpenings.ts';
 
 // The aqueduct of Sao Sebastiao, the Arcos do Jardim. Its line and its openings are its own: every one was measured, none is a step of a pattern.
 // Where they are: the light that falls through the arches on the DGT's air photographs of 2007, 2018, 2021, 2023 and 2025 (five suns, one row of arches),

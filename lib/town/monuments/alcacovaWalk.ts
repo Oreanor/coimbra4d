@@ -58,3 +58,13 @@ export function castleFlight(length:number,drop:number) {
   const count=Math.min(24,Math.max(1,Math.ceil(drop/.21),Math.ceil((length-1.2)/.34)));
   return {count,run:(length-1.2)/count,rise:drop/count};
 }
+
+// The lower courses wrap the exposed outside of the north flight.
+// Keep the upper flight straight alongside the wall.
+export function castleSideLevel(k:number,count:number,j:number){
+  // Return both ends towards the bank. The outermost course sits at
+  // the measured foot, one riser below the last full-width tread.
+  if(k<=0 || j<1 || j>4)return null;
+  const level=count-4+Math.abs(k-(count-4))+j;
+  return level<=count ? level : null;
+}

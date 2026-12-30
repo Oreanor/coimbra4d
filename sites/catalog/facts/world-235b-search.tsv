@@ -1,0 +1,14 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+поиск	Internet Archive	Ибн Халдун, Гаянгос, Кодера, Дози, Miles		получены Ибн Халдун, Гаянгос и Кодера	Miles в каталоге не найден
+поиск	Internet Archive	https://archive.org/details/hm5525 · Ибн Халдун, Тунис 2007, книга II, т. 4		не взят	Том не об Андалусии
+поиск	Project Gutenberg	https://www.gutenberg.org/ebooks/43476 · Dozy, Histoire, т. II, Coïmbre		не взят	О Сурунбаки и Коимбре IX века не найдено
+поиск	ANS	http://numismatics.org/digitallibrary/ark:/53695/nnan12648 · Miles 1952		проверка от ботов	Не обходил, взят официальный текст из репозитория ANS
+поиск	GitHub ANS	https://github.com/AmericanNumismaticSociety/tei-ebooks · Miles 1952, TEI		получен	CC BY-NC 4.0
+поиск	Hemeroteca Digital de Lisboa	https://hemerotecadigital.cm-lisboa.pt/Periodicos/revistadearqueologia/1936-1938/T03/T03_item1/P3.html · Falcão Machado, Numismas de Eminio		403	Не обходил, открыть вручную
+поиск	cristoraul.org	https://cristoraul.org/SPANISH/sala-de-lectura/Historia-general-de-Espana/pdf/1-ALFONSO-III-EL-MAGNO.pdf · Cotarelo Valledor, 1933		прочитаны с. 256, 270–272	В библиотеку не внесён: источник копии неофициальный, права не ясны
+поиск	Dialnet	https://dialnet.unirioja.es/descarga/articulo/4849655.pdf · González García 2014		не взят	Коимбра в тексте не найдена
+поиск	Universidade de Évora	https://dspace.uevora.pt/rdpc/handle/10174/29402 · Cerâmicas islâmicas no Garb setentrional		точный повтор	../library/mixed/chapters/centro/islamic/santos-ceramicas-islamicas-garb-setentrional.pdf
+поиск	Camertola	http://camertola.pt/sites/default/files/ArqMed_12_Baixa.pdf · Arqueologia Medieval 12		точный повтор	arqueologia-medieval-12-ciga-ega-coimbra.pdf
+поиск	IEC	https://publicacions.iec.cat/repository/pdf/00000430%5C00000038.pdf · Chaves, La moneda visigoda		не взят	Eminio в тексте не найден
+поиск	Universidade de Coimbra	https://estudogeral.sib.uc.pt/bitstream/10316/12687/1/Helena%20Catarino.PDF · Catarino 2005, Алкотин		не взят	О керамике Коимбры не сообщает
+поиск	MAN Madrid	https://www.man.es/man/estudio/publicaciones/estudios-colecciones/numismatica/1936-mateu.html · Mateu y Llopis, каталог 1936		файл не найден	На странице только обложка

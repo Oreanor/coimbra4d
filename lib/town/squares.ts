@@ -4,8 +4,10 @@ import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { Ground, Town as TownData } from './city.ts';
 import { frameOf, groundFrom } from './build.ts';
 import { collectFlows, type Flow } from './flow.ts';
+import { buildTypicalHouse } from '../architecture/index.ts';
 import { buildHouse } from './houses.ts';
-import { MONUMENTS } from './monuments/index.ts';
+import { MONUMENTS } from '#city-monuments';
+import { drawStructure } from './structures.ts';
 import { isStreet } from './streetGrade.ts';
 import { grade, LEVELS } from './trust.ts';
 import { buildWall } from './walls.ts';
@@ -249,8 +251,8 @@ function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detai
 }
 
 /** Even an earth road needs its own grade. The yard map still supplies the worn margins and unpaved squares. */
-export const isBuilt = (way: TownData['streets'][number], year: number, ground: Ground) =>
-  isStreet(way) || !inLand(way, year) || way.line.some(([x, z]) => ground(x, z) < waterIn(year) + 0.35);
+export const isBuilt = (way: TownData['streets'][number], year: number, ground: Ground, cityId?: string) =>
+  isStreet(way) || !inLand(way, year, cityId) || way.line.some(([x, z]) => ground(x, z) < waterIn(year) + 0.35);
 
 export class Builder {
   /** what could not be drawn, once each */
@@ -339,8 +341,14 @@ export class Builder {
     const { town, ground } = this;
     // (as if each had a kit of its own)
     kit.material = 'default'; kit.lift = null;
-    if (n < town.houses.length) return this.attempt(() => buildHouse(kit, town.houses[n], town.year, detail, ground));
-    const it = town.monuments[n - town.houses.length], draw = MONUMENTS[it.kind];
+    if (n < town.houses.length) {
+      const house = town.houses[n];
+      return this.attempt(() => {
+        if (house.profile) buildTypicalHouse(kit, house.profile, house, detail, { litWindows: town.lighting?.windows }, ground);
+        else buildHouse(kit, house, town.year, detail, ground);
+      });
+    }
+    const it = town.monuments[n - town.houses.length], draw = it.blocks ? drawStructure : MONUMENTS[it.kind];
     if (!draw) return void this.troubles.add(`no drawing for ${it.kind}`);
     const own = new MeshKit(), to = frameOf(it.at, it.turn, it.floor), turn = new THREE.Matrix3().setFromMatrix4(to);
     const v = new THREE.Vector3(), normal = new THREE.Vector3();
@@ -374,7 +382,7 @@ export class Builder {
     const kit = wall || way.kind === 'steps' ? new LineKit(side, name => this.paintOf(name)) : new MeshKit();
     this.attempt(() => {
       if (wall) return buildWall(kit, town.walls[n], ground, detail, town.year);
-      if (!isBuilt(way, town.year, ground)) return;
+      if (!isBuilt(way, town.year, ground, town.cityId)) return;
       buildWay(kit, way, ground, detail, town.year, town.streets, town.quarters);
       if (way.kind !== 'steps') smoothStreet(listsOf(kit), isStreet(way));
     });

@@ -116,6 +116,13 @@ function lift(v: Volume, it: Monument) {
   const F: { level?: number; turn: number } = FRAMES[v.of], { level } = F;
   return (level === undefined ? v.floor ?? it.floor : v.drawn === undefined ? level : (v.floor ?? level) - v.drawn) - it.floor;
 }
+/** Recover the original complex coordinates of a vertex in a placed volume. */
+export function complexPoint(name: VolumeName, it: Monument, x: number, y: number, z: number) {
+  const volume = VOLUMES[name];
+  const { front, face } = seen(volume, it);
+  const { ex, ez } = axes(face);
+  return v3(front[0] + x * ex[0] + z * ez[0], y - lift(volume, it), front[1] + x * ex[1] + z * ez[1]);
+}
 /** The kit and the land for drawing a volume in its complex's frame, heights over the complex's own level whatever floor the entry has. */
 export function within(name: VolumeName, kit: MeshKit, it: Monument, ground: Ground): Drawing {
   const v: Volume = VOLUMES[name], { front: [X, Z], face } = seen(v, it), { ex, ez } = axes(face);

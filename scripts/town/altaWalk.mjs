@@ -88,8 +88,11 @@ export function altaStations({year,streets,monuments,houses}) {
 
 // Runs against the actual loaded map in the app. No writes to the pose,
 // no collision overrides. FreeEye uses the same forward control on foot.
-export function beginWalk({origin,scale,stations,res=2}) {
+export function beginWalk({origin,scale,stations,access=false,full=false,res=2}) {
   const {eye,map}=window.__coimbra;
+  // Same CSS height as Timeline. An assumed 400 px displaced the rendered
+  // eye when inspecting a larger viewport even though the track was correct.
+  const rows=window.innerHeight;
   const rad=Math.PI/180, base=Math.asinh(Math.tan(origin[1]*rad));
   const geo=(x,z)=>[origin[0]+x/scale,Math.atan(Math.sinh(base-z*rad/scale))/rad];
   const pos=()=>[(eye.at[0]-origin[0])*scale,(base-Math.asinh(Math.tan(eye.at[1]*rad)))*scale/rad];
@@ -113,8 +116,18 @@ export function beginWalk({origin,scale,stations,res=2}) {
   const castle=stations.some(s=>s.id==='castle-yard/yard');
   const palace=stations.some(s=>s.id.startsWith('bishops-palace-old'));
   const late=stations.some(s=>s.id==='escadas-do-quinchorro');
-  const X=axis(-318,316,[...(late?[[-141,-132],[-129,-124],[-145,-139],[-62,-58]]:[]),[-236,-232],[-219,-214],[-259,-256],...(castle?[[209,215],[236,249]]:[]),...(palace?[[34,44]]:[])]);
-  const Z=axis(-211,343,[...(late?[[29,41],[282,292],[241,245],[267,272]]:[]),[45,55],[180,186],[24,28],...(castle?[[90,96],[105,120]]:[]),...(palace?[[26,36]]:[])]);
+  const privateYards=stations.some(s=>s.id==='ilha/bank');
+  const check=stations.some(s=>s.id.startsWith('se-velha/front'));
+  const courtsOnly=privateYards && stations.every(s=>s.id.startsWith('house-')||s.id==='ilha/bank');
+  const ends=stations[0]?.id.startsWith('se-velha/ends');
+  const bank=stations[0]?.id.startsWith('couraca-water-path/');
+  const bounds = bank ? [-245,309,-110,439] :
+    ends ? [-164,6,-89,66] :
+    courtsOnly ? [-215,-98,-73,192] :
+    check ? [-201,privateYards?-163:-120,182,privateYards?195:130] :
+    access && !full ? [-201,-163,182,312] : [-318,-211,316,343];
+  const X=axis(bounds[0],bounds[2],[...(privateYards?[[-177,-161],[-144,-133]]:[]),...(access?[[15,26],[34,44],[-61,-58],[-147,-132],[-104,-100]]:[]),...(late?[[-141,-132],[-129,-124],[-145,-139],[-62,-58]]:[]),[-236,-232],[-219,-214],[-259,-256],...(castle?[[209,215],[236,249]]:[]),...(palace?[[34,44]]:[])]);
+  const Z=axis(bounds[1],bounds[3],[...(privateYards?[[-53,-35],[-9,7],[129,147]]:[]),...(access?[[-19,-9],[26,42],[234,246],[274,280]]:[]),...(late?[[29,41],[282,292],[241,245],[267,272]]:[]),[45,55],[180,186],[24,28],...(castle?[[90,96],[105,120]]:[]),...(palace?[[26,36]]:[])]);
   const W=X.points.length,H=Z.points.length,N=W*H;
   const ix=(x,z)=>X.at(x)+W*Z.at(z),xy=i=>[X.points[i%W],Z.points[Math.floor(i/W)]];
   const ok=new Int8Array(N),height=new Float32Array(N);
@@ -187,6 +200,17 @@ export function beginWalk({origin,scale,stations,res=2}) {
   };
   const all=new Map(targets);
   build();
+  if(courtsOnly){
+    // Visit the court, then climb back to the same street without resetting the eye.
+    for(const j of [2,1,0]){
+      const key='house-1833170678/turn'+j;
+      const goal=[...all].find(([,k])=>stations[k].id===key);
+      if(!goal)continue;
+      const [v,k]=goal;
+      const id=stations.push({...stations[k],id:key.replace('turn','out')})-1;
+      targets.set(v,id);build();
+    }
+  }
   const track=[],issues=[],contacts=[],stops=[],avoid=[],photos=new Set();
   const point=()=>{const [a,b]=pos(),f=map.floorAt(eye.at,eye.altitude);return [a,b,f,eye.height,map.groundAt(eye.at,null)]};
   const fixed=p=>p.map(x=>Math.round(x*1000)/1000);
@@ -209,7 +233,7 @@ export function beginWalk({origin,scale,stations,res=2}) {
         if(!stuck)avoid.push([track.length,a,b,nextFloor,id]);
         eye.fly(0,0,false,.01);
       }else eye.fly(.065,0,false,Math.min(.10,d/(downhill ? .92:1.34)));
-      eye.hold(map,was,alt);eye.show(map,400);
+      eye.hold(map,was,alt);eye.show(map,rows);
       const p=point(),[c,e,f,h,g]=p,move=Math.hypot(c-a,e-b),rise=f-track.at(-1)[2];
       const contact=map.blocked(eye.at,eye.altitude);
       if(contact)contacts.push(track.length);
@@ -243,14 +267,48 @@ export function beginWalk({origin,scale,stations,res=2}) {
         }
       }else stuck=0;
       const target=stations[id];
-      if((target.kind==='gallery'||target.id==='castle-yard/yard'||target.id==='bishops-palace-old/0'||target.id==='forum-ruin/0') && !photos.has(target.id.split('/')[0]) && Math.hypot(c-target.x,e-target.z)<.7){
-        photos.add(target.id.split('/')[0]);break;
+      // Look along the flight in both directions. The normal route back
+      // from the last courtyard to the street already climbs this stair.
+      if(privateYards && Math.hypot(c+166.6,e-139.65)<1.05){
+        const shot=photos.has('house-1833170678/turn3')?'up':'down';
+        if(!photos.has(shot)){photos.add(shot);break}
+      }
+      // Photograph the first large rise at each location without interrupting
+      // movement by changing position or height.
+      if(full && map.town.data.year>=1777){
+        const dx=c+135.7,dz=e-75.5,u=-.7716*dx+.6361*dz,v=-.6361*dx-.7716*dz;
+        if(v>1.3 && v<5 && Math.abs(u)<4.2){
+          const key='press/'+(u>2?'east':u< -2?'west':'centre');
+          if(!photos.has(key)){photos.add(key);break}
+        }
+        if(Math.hypot(c+170,e-162)<.5 && !photos.has('rita-foot')){
+          photos.add('rita-foot');break
+        }
+      }
+      if(full && Math.hypot(c+217.58,e-100.75)<.45 && !photos.has('stall')){
+        photos.add('stall');break
+      }
+      if(full && Math.abs(rise)>.245){
+        const key='rise/'+Math.round(c/3)+'/'+Math.round(e/3);
+        if(!photos.has(key)){photos.add(key);break}
+      }
+      if(access && target.kind==='passage' && !photos.has(target.id) && Math.hypot(c-target.x,e-target.z)<.55){
+        photos.add(target.id);break;
+      }
+      if((target.kind==='gallery'||target.id==='castle-yard/yard'||target.id==='bishops-palace-old/0'||target.id==='forum-ruin/0') && !photos.has(full?target.id:target.id.split('/')[0]) && Math.hypot(c-target.x,e-target.z)<.7){
+        photos.add(full?target.id:target.id.split('/')[0]);break;
       }
     }
     eye.fly(0,0,false,.01);
     const next=path[Math.min(idx+9,path.length-1)];
-    if(next){const [a,b]=pos();eye.look(Math.atan2(next[0]-a,b-next[1])/rad-eye.heading,-12-eye.tilt)}
-    eye.show(map,400);
+    if(next){
+      const [a,b]=pos(),id=stations[path[idx]?.[2]]?.id;
+      const pitch=privateYards&&Math.hypot(a+166.6,b-139.65)<1.06?(photos.has('up')?22:-29):id==='house-1833170678/turn1'?-28:id==='house-1833170678/out2'?12:id?.endsWith('/turn3')?22:-12;
+      const press=full && map.town.data.year>=1777 && Math.hypot(a+135.7,b-75.5)<5.4;
+      const aim=press?[-135.7,75.5]:next;
+      eye.look(Math.atan2(aim[0]-a,b-aim[1])/rad-eye.heading,pitch-eye.tilt)
+    }
+    eye.show(map,rows);
     return {idx,steps:track.length,total:+total.toFixed(2),at:fixed(pos()),id:stations[path[idx]?.[2]]?.id,issues:issues.length,reroutes,done:idx===path.length,remaining:targets.size,fail};
   };
   window.altaResult=()=>({track,issues,contacts,stops,avoid,troubles:Array.from(map.town.troubles??[]).slice(0,10)});

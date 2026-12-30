@@ -1,3 +1,7 @@
+import { hasChoir } from './seStairs.ts';
+import { drawStairs } from './seStairsMesh.ts';
+import { facade, turned } from './medievalKit.ts';
+import { access, sacristyApron, sacristyFoot, sacristyToe, sacristySill, naveSupports, treads } from './altaAccess.ts';
 import type { Builder } from '../build.ts';
 import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { pierce } from './cruzPassages.ts';
@@ -7,12 +11,127 @@ import { altaWalk } from './altaWalk.ts';
  * The short connection between the two is an inferred circulation space. */
 export function withCourtDoors(draw: Builder): Builder {
   return (kit, m, ground, detail, year) => {
+    if(m.id==='se-velha' && hasChoir(year)){
+      if(detail===2){
+        // The church walls stay whole. Only the stair enclosure shows outside.
+        withCourtDoorsInner(draw)(kit,m,ground,detail,year);
+        drawStairs(kit,m.id,year,detail);
+        return;
+      }
+      const restore=pierce(kit,year,0,0,0,[[7.94,-7.2,11.23,-5.38,10.48],...(year<1775?[[7.95,-18.48,11.45,-16.72,12.1] as const]:[])],6.78);
+      try { withCourtDoorsInner(draw)(kit,m,ground,detail,year); } finally {restore?.();}
+      drawStairs(kit,m.id,year,detail);
+      return;
+    }
+    withCourtDoorsInner(draw)(kit,m,ground,detail,year);
+  };
+}
+function withCourtDoorsInner(draw: Builder): Builder {
+  return (kit,m,ground,detail,year)=>{
     const plan = altaWalk(m, year);
-    if (!plan?.entrances.length) return draw(kit, m, ground, detail, year);
-    const entries = plan.entrances;
-    const restore = pierce(kit, year, 0, 0, 0, entries.map(({box,ceiling}) => [...box,ceiling]));
+    // Distant models keep their exterior envelope. Interior triangulation
+    // is only needed in the two closer levels.
+    const routes=detail===2||m.look?.state==='upper'||m.look?.state==='press'?[]:access(m.id,year);
+    if (!plan?.entrances.length && !routes.length) return draw(kit, m, ground, detail, year);
+    const entries = plan?.entrances ?? [];
+    const restore = pierce(kit, year, 0, 0, 0, [...entries,...routes].map(({box,ceiling}) => [...box,ceiling]));
     try { draw(kit, m, ground, detail, year); } finally { restore?.(); }
     const up = v3(0,1,0), down = v3(0,-1,0);
+    if(m.id==='se-nova-sacristy'){
+      const [l,t,r,b]=sacristyApron, top=sacristySill(year)-.16;
+      kit.material='stone';
+      const f=facade(kit,0,0,0,1);
+      f.block(l,r,top-.55,top,t,b);
+      const [a,c,d,e]=sacristyFoot;
+      f.block(a,d,top-.85,top-.16,c,e);
+      const [x,z,u,v]=sacristyToe;
+      f.block(x,u,top-1,top-.32,z,v);
+    }
+    // Close the exposed sides, except at junctions with other runs.
+    for(const room of routes){
+      const {axis,box:[l,t,r,end],ceiling,level}=room;
+      // The access envelope extends into the yard. Its lining ends at the facade.
+      const b = m.kind === 'canonsCloister' && axis === 'z' ? Math.min(0, end) : end;
+      if(axis==='cut')continue;
+      // Only remove the low breast wall between the existing shafts.
+      // No tunnel walls or lintel across the open arcade.
+      if(axis==='x' && (m.id==='se-velha-cloister'||m.id==='sao-joao-cloister')){
+        const se=m.id==='se-velha-cloister';
+        const [a,c,y]=se?[-10.4,-10.15,.45]:[6.1,6.46,.7];
+        kit.material='stoneOld';
+        for(const z of [t,b])kit.quad(v3(a,level,z),v3(c,level,z),v3(c,y,z),v3(a,y,z),v3(0,0,z===t?1:-1));
+        kit.material='paving';
+        kit.quad(v3(l,level,t),v3(r,level,t),v3(r,level,b),v3(l,level,b),up);
+        continue;
+      }
+      const nave=m.id==='se-velha' && l===-8;
+      kit.material=m.id==='se-velha'?'stoneOld':'plaster';
+      kit.quad(v3(l,ceiling,t),v3(r,ceiling,t),v3(r,ceiling,b),v3(l,ceiling,b),down);
+      if(nave){
+        const back=facade(kit,0,b,0,-1);
+        back.wall(-8,8,level,ceiling,[{u:0,half:1.23,y0:level,spring:4.7,rise:0}],4);
+        const side=facade(kit,8,0,-1,0);
+        const z=year<1939?-17.6:-30.8;
+        side.panel(z-1.3,z+1.3,6.35,ceiling,0);
+        // Keep the walk through the church legible as a nave. The
+        // section is schematic. The plan records centres, not heights.
+        for(const sign of [-1,1]){
+          const x=3.6*sign;
+          for(const z of naveSupports){
+            kit.material='stone';
+            turned(kit,x,z,[[.83,.3],[.83,.54],[.68,.7],[.64,5.55],[.8,5.82],[.8,6.05]],detail?8:12);
+          }
+          kit.material='stoneOld';
+          const bays=[-4.5,...naveSupports,-34.5];
+          const holes=bays.slice(1).map((v,i)=>({u:sign*(v+bays[i])/2,half:(bays[i]-v)/2-.56,
+            y0:6.05,spring:6.05,rise:(bays[i]-v)/2-.56})).sort((a,b)=>a.u-b.u);
+          const f=facade(kit,x-sign*.55,0,-sign,0);
+          f.wall(Math.min(sign*t,sign*b),Math.max(sign*t,sign*b),6.05,ceiling,holes,8,{depth:1.1,reveal:'stone'});
+          facade(kit,x+sign*.55,0,sign,0).wall(Math.min(-sign*t,-sign*b),Math.max(-sign*t,-sign*b),6.05,ceiling,
+            holes.map(o=>({...o,u:-o.u})).reverse(),8);
+        }
+        const curve=(a:number,z:number)=>v3(3.05*Math.cos(a),10.55+3.05*Math.sin(a),z);
+        for(let i=0;i<20;i++){
+          const a=Math.PI*i/20,c=a+Math.PI/20;
+          kit.quad(curve(a,t),curve(c,t),curve(c,b),curve(a,b),v3(-Math.cos((a+c)/2),-Math.sin((a+c)/2),0));
+        }
+      }
+      const along=axis==='x';
+      const foot=Math.min(level,room.end??level);
+      // A turn has a closed end beyond the branch.
+      if(along && ((m.id==='jesus-college' && l===-23.2)||m.id==='pedreira'))
+        for(const x of [l,r])kit.quad(v3(x,level,t),v3(x,level,b),v3(x,ceiling,b),v3(x,ceiling,t),v3(x===l?1:-1,0,0));
+      if(!along && (nave||(m.id==='se-nova-sacristy'&&t===-20)||(m.id==='jesus-college'&&t===-23)))
+        kit.quad(v3(l,level,t),v3(r,level,t),v3(r,ceiling,t),v3(l,ceiling,t),v3(0,0,1));
+      if(!along)for(const next of routes){
+        if(next.box[1]===b && next.box[0]===l && next.ceiling<ceiling)
+          kit.quad(v3(l,next.ceiling,b),v3(r,next.ceiling,b),v3(r,ceiling,b),v3(l,ceiling,b),v3(0,0,-1));
+      }
+      for(const sign of [-1,1]){
+        const side=along?(sign<0?b:t):(sign<0?r:l);
+        let spans=along?[[l,r]]:[[t,b]];
+        for(const other of routes){
+          if(other===room)continue;
+          const [a,c,d,e]=other.box;
+          if(along?side<c||side>e:side<a||side>d)continue;
+          const [lo,hi]=along?[a,d]:[c,e];
+          spans=spans.flatMap(([p,q])=>[[p,Math.min(q,lo)],[Math.max(p,hi),q]].filter(([u,v])=>v>u));
+        }
+        const point=(v:number,y:number)=>along?v3(v,y,side):v3(side,y,v);
+        for(const [p,q] of spans)kit.quad(point(p,foot-.32),point(q,foot-.32),point(q,ceiling),point(p,ceiling),along?v3(0,0,sign):v3(sign,0,0));
+      }
+      let prev=level;
+      for(const {box:[a,c,d,e],level:h} of treads(room)){
+        kit.material='paving';
+        kit.quad(v3(a,h,c),v3(d,h,c),v3(d,h,e),v3(a,h,e),up);
+        if(h!==prev){
+          kit.material='stone';
+          if(along)kit.quad(v3(a,prev,c),v3(a,prev,e),v3(a,h,e),v3(a,h,c),v3(-1,0,0));
+          else kit.quad(v3(a,prev,c),v3(d,prev,c),v3(d,h,c),v3(a,h,c),v3(0,0,Math.sign(prev-h)));
+        }
+        prev=h;
+      }
+    }
     for (const {box:[l,t,r,b],ceiling,level,inside=level} of entries) {
       kit.material = 'paving';
       kit.quad(v3(l,inside,t),v3(r,inside,t),v3(r,level,b),v3(l,level,b),up);
@@ -22,14 +141,8 @@ export function withCourtDoors(draw: Builder): Builder {
         const facing = x === l ? 1 : -1;
         const wall = (a: number, z: number) => kit.quad(v3(x,level-.42,a), v3(x,level-.42,z),
           v3(x,ceiling,z), v3(x,ceiling,a), v3(facing,0,0));
-        if (m.id === 'trindade' && t === -6.85) continue;
         if (m.kind === 'jeronimoHouse' && facing < 0) wall(-1.1, b);
         else wall(t, b);
-      }
-      if (m.id === 'trindade' && t === -6.85) {
-        const panel = (a:number,c:number,z:number,s:number) => kit.quad(v3(a,level-.2,z),v3(c,level-.2,z),
-          v3(c,ceiling,z),v3(a,ceiling,z),v3(0,0,s));
-        panel(l,r,t,1); panel(l,-1.16,b,-1); panel(1.16,r,b,-1);
       }
       if (m.kind === 'jeronimoHouse')
         kit.quad(v3(l,level-.2,t),v3(r,level-.2,t),v3(r,ceiling,t),v3(l,ceiling,t),v3(0,0,1));

@@ -9,7 +9,7 @@
   "also": ["Rossio da Portagem", "Largo Príncipe D. Carlos", "Largo Miguel Bombarda"],
   "at": [-8.4297, 40.20745],
   "atSure": "about",
-  "of": ["portagem-arch", "pillory", "portagem-chapel", "portagem-gaol", "portagem-gaol-plot", "portagem-toll-shed", "bridge-gate"],
+  "of": ["portagem-arch", "portagem-chapel", "portagem-gaol-plot", "portagem-toll-shed", "bridge-gate"],
   "stands": "altered",
   "from": 1132,
   "short": {

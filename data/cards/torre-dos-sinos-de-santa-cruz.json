@@ -4,7 +4,7 @@
   "name": { "en": "Bell tower of Santa Cruz", "pt": "Torre dos Sinos de Santa Cruz", "ru": "Колокольня Санта-Круш" },
   "also": ["Torre de Montarroio", "Torre Sineira de Santa Cruz", "Torre Velha"],
   "at": [-8.42799, 40.21174], "atSure": "sure",
-  "of": ["santa-cruz-tower"],
+  "of": ["santa-cruz-tower", "santa-cruz-bells-first", "santa-cruz-tower-foot", "santa-cruz-tower-west", "santa-cruz-tower-castle", "santa-cruz-tower-first"],
   "stands": "gone", "from": 1150, "to": 1935,
   "short": {
     "en": "A small castle on the edge of the monastery that became its bell tower and for four centuries was the landmark of the lower town. It was brought down on purpose in 1935.",

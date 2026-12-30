@@ -10,6 +10,7 @@ import { buildHouse } from '../../lib/town/houses.ts';
 import { MONUMENTS } from '../../lib/town/monuments/index.ts';
 import { PALETTE } from '../../lib/town/palette.ts';
 import { buildWall } from '../../lib/town/walls.ts';
+import { markSides } from '../../lib/town/streetSides.ts';
 import { buildWay } from '../../lib/town/ways.ts';
 import { YEARS } from '../../lib/town/years.ts';
 import { groundOf } from './ground.mjs';
@@ -46,7 +47,7 @@ if (one || kind) {
   for (const [x, y, z] of views) { const c = camera({ eye: [x * R, y * R + h * 0.2, z * R - d / 2], aim: [0, h * 0.42, -d / 2], fov: 42, width, height, haze: 1e6 }); c.see(flat, [150, 160, 112]); for (const [list, colour] of parts) c.see(list, colour); sheet.push(await sharp(Buffer.from(c.pixels.buffer), { raw: { width, height, channels: 3 } }).png().toBuffer()); }
   await sharp({ create: { width: width * 2 + 6, height: height * 2 + 6, channels: 3, background: '#fff' } }).composite(sheet.map((input, i) => ({ input, left: (i % 2) * (width + 6), top: Math.floor(i / 2) * (height + 6) }))).toFile(out);
 } else {
-  const id = [...YEARS].reverse().find((y) => y.year <= year)?.id ?? YEARS[0].id, ground = await groundOf(option('relief', reliefOf(id))), city = readCity(), town = townOf(process.argv.includes('--bare') ? { streets: [], quarters: [], walls: [], monuments: [] } : city, year, ground);
+  const id = [...YEARS].reverse().find((y) => y.year <= year)?.id ?? YEARS[0].id, ground = await groundOf(option('relief', reliefOf(id))), city = readCity(), town = townOf(process.argv.includes('--bare') ? { streets: [], quarters: [], walls: [], monuments: [] } : city, year, ground); markSides(town.streets, town);
   const [ex, ez, eh] = numbers(option('eye', '-700,700,260')), [ax, az, ah] = numbers(option('aim', '-60,40,10')), eye = [ex, ground(ex, ez) + eh, ez], aim = [ax, ground(ax, az) + ah, az], c = camera({ eye, aim, fov: Number(option('fov', 40)), width, height });
   const level = (x, z) => { const away = Math.hypot(x - eye[0], z - eye[2]); return away < 250 ? 0 : away < 900 ? 1 : 2; };
   // the land: finer by the eye

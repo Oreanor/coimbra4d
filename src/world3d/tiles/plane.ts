@@ -86,3 +86,22 @@ export class PointCounts {
     return found;
   }
 }
+
+// Vector tile decoding keeps Mapbox points as objects. Test them directly
+// so each probe avoids converting all vertices to coordinate pairs.
+type TileRing = readonly { x: number; y: number }[];
+
+export function inTileRing(x: number, y: number, ring: TileRing) {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i], b = ring[j];
+    if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) hit = !hit;
+  }
+  return hit;
+}
+
+export function inTilePolygon(x: number, y: number, polygon: readonly TileRing[]) {
+  if (!polygon.length || !inTileRing(x, y, polygon[0])) return false;
+  for (let i = 1; i < polygon.length; i++) if (inTileRing(x, y, polygon[i])) return false;
+  return true;
+}

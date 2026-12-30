@@ -7,3 +7,8 @@ export function dragLook(eye: Pick<FreeEye, 'look'>, dx: number, dy: number, hei
   const degrees = 60 / height;
   eye.look(-dx * degrees, dy * degrees);
 }
+
+/** Steer in flight: the eye turns where the pointer goes, opposite to dragging the picture. */
+export function steerLook(eye: Pick<FreeEye, 'look'>, dx: number, dy: number, height: number) {
+  dragLook(eye, -dx, -dy, height);
+}

@@ -28,10 +28,10 @@ import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { facade, swept, turned, type Facade, type Opening, type Plan } from '../../../src/world3d/landmarks/parts.ts';
 import type { Ground } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
-import { AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS, XS, ZE, ZW, PORTICO_LEVEL as LOW, ruinTreads } from './forumPlan.ts';
+import { forumDice as dice, AXIS, BACK_GAP, BAY, COURT_COLUMNS, WEST_PIERS, XS, ZE, ZW, PORTICO_LEVEL as LOW, ruinApproach, ruinTreads } from './forumPlan.ts';
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
-const dice = (n: number) => { let k = Math.imul(n + 7, 0x2c1b3c6d); k = Math.imul(k ^ (k >>> 15), 0x297a2d39); return ((k ^ (k >>> 13)) >>> 0) / 2 ** 32; };
+
 
 /** A box with only the faces named: f to z+, b to z-, r to x+, l to x-, t, d. */
 export function crate(kit: MeshKit, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, faces = 'fbrlt') {
@@ -63,7 +63,7 @@ export const sides = (kit: MeshKit, x0: number, x1: number, z0: number, z1: numb
 function pillar(kit: MeshKit, x: number, z: number, y0: number, y1: number, r: number, detail: Detail, bell = false) {
   if (detail) { crate(kit, x - r, x + r, y0, y1, z - r, z + r, 'fbrl'); return; }
   const c = y1 - r * (bell ? 0.35 : 0.5), a = r * 1.3, slim = r < 0.22;
-  turned(kit, x, z, [[r * 1.32, y0], ...(slim ? [] : [[r * 1.28, y0 + r * 0.5]] as [number, number][]), [r, y0 + r * 0.7], ...(bell ? [[r * 0.86, y1 - r * 2.2], [r * 1.25, c]] as [number, number][] : [[r * 0.86, c]] as [number, number][])], slim ? 6 : bell ? 10 : 8);
+  turned(kit, x, z, [[r * 1.32, y0], ...(slim ? [] : [[r * 1.28, y0 + r * 0.5]] as [number, number][]), [r, y0 + r * 0.7], ...(bell ? [[r * 0.86, y1 - r * 2.2], [r * 1.25, c]] as [number, number][] : [[r * 0.86, c]] as [number, number][])], slim ? 6 : bell ? 10 : 8, 0, 'open');
   crate(kit, x - a, x + a, c, y1, z - a * (bell ? 1 : 0.85), z + a * (bell ? 1 : 0.85), 'fbrld');
 }
 /** Its pedestal: a block under a flat cap. */
@@ -444,11 +444,22 @@ function forumRoof(kit: MeshKit, detail: Detail) {
  * open, 1.2 m down: it was filled up to the level of the square in the 11th century, it seems after 1064 (pp. 48, 324).
  */
 function forumRuin(kit: MeshKit, ground: Ground, detail: Detail) {
-  const y = -0.06, low = LOW, g = facade(kit, 0, 0, 0, 1), n = detail === 2 ? 3 : 1, stump = (seed: number, most: number) => 0.2 + dice(seed) * most;
+  const y = -0.06, low = LOW, g = facade(kit, 0, 0, 0, 1), n = [1, 2, 9][detail], stump = (seed: number, most: number) => 0.2 + dice(seed) * most;
   forumRoots(kit, ground, detail);
   porticoLights(kit, detail, 1000);
   floor(kit, 'earth', -W, W, -D, -4.85, y); floor(kit, 'earth', -W, XN, -4.85, 0, y); floor(kit, 'earth', XR, W, -4.85, 0, y); floor(kit, 'earth', XN, XR, -4.85, 0, low);
   kit.material = 'stoneOld'; crate(kit, XN, XR, low, y, -4.85, -4.85, 'f'); crate(kit, XN, XN, low, y, -4.85, 0, 'r'); crate(kit, XR, XR, low, y, -4.85, 0, 'l'); crate(kit, XN, XR, low, -0.03, -0.01, -0.01, 'b');
+  for (const { box: [l, t, r, b], level } of ruinApproach) {
+    // At distance keep every tread and riser. The buried tail widens under Rua do Loureiro.
+    crate(kit, l, r, -3.65, level, t, b, detail < 2 ? 'fbrlt' : 'bt');
+  }
+  if (detail === 2) {
+    const { box: [left, , right, start], level } = ruinApproach[0];
+    const { box: [l, end, r], level: bottom } = ruinApproach.at(-1)!;
+    for (const [x, u, sign] of [[left, l, -1], [right, r, 1]]) {
+      kit.quad(v3(x, level, start), v3(u, bottom, end), v3(u, -3.65, end), v3(x, -3.65, start), v3(sign, 0, 0));
+    }
+  }
   for (const {a,b,level} of ruinTreads) crate(kit,-1.45,1.45,low,level,a,b,'flrt');
   // the piers of the arcade, and the pedestals of its half columns
   for (const [k, u] of AXIS.entries()) {
@@ -749,9 +760,9 @@ const romanArch: Builder = (kit, it, ground, detail, year) => {
   const column = (x: number, z: number) => {
     kit.material = body;
     if (detail === 2) { crate(kit, x - 0.75, x + 0.75, foot, 1.5, z - 0.75, z + 0.75, 'fbrl'); crate(kit, x - r * 1.2, x + r * 1.2, 1.5, spring, z - r * 1.2, z + r * 1.2, 'fbrl'); return; }
-    crate(kit, x - 0.95, x + 0.95, foot, 0.3, z - 0.95, z + 0.95); crate(kit, x - 0.75, x + 0.75, 0.3, 1.5, z - 0.75, z + 0.75);
+    crate(kit, x - 0.95, x + 0.95, foot, 0.3, z - 0.95, z + 0.95); crate(kit, x - 0.75, x + 0.75, 0.3, 1.5, z - 0.75, z + 0.75, detail ? 'fbrlt' : 'fbrl');
     if (detail === 0) crate(kit, x - 0.83, x + 0.83, 1.32, 1.5, z - 0.83, z + 0.83, 'fbrltd');
-    turned(kit, x, z, [[r * 1.35, 1.5], [r * 1.35, 1.64], [r * 1.12, 1.78], [r, 1.86], [r * 0.88, spring - 1.15], [r * 1.05, spring - 1], [r * 1.3, spring - 0.5]].filter((_, i) => detail === 0 || i === 0 || i === 3 || i > 5) as [number, number][], detail === 0 ? 10 : 6);
+    turned(kit, x, z, [[r * 1.35, 1.5], [r * 1.35, 1.64], [r * 1.12, 1.78], [r, 1.86], [r * 0.88, spring - 1.15], [r * 1.05, spring - 1], [r * 1.3, spring - 0.5]].filter((_, i) => detail === 0 || i === 0 || i === 3 || i > 5) as [number, number][], detail === 0 ? 10 : 6, 0, 'open');
     crate(kit, x - t / 2 - 0.06, x + t / 2 + 0.06, spring - 0.5, spring, z - t / 2 - 0.06, z + t / 2 + 0.06, 'fbrltd');
   };
   /** one side with its arch, between two columns; both its faces, its ends and its top */

@@ -1,7 +1,10 @@
-import { collegeClip } from '../town/monuments/collegeLevels.ts';
+import { CONTACT } from '../../cities/environment.ts';
+import { collegeClip, terrainLevels } from '../town/monuments/collegeLevels.ts';
+import { court13Clip } from '../town/couracaLevels.ts';
 import * as THREE from 'three';
 import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
-import { FORUM, HOME, NEAR_ZOOM, nearTiles } from '../coimbra.ts';
+import { CITY_ORIGIN, NEAR_ZOOM } from '../../cities/active.ts';
+import { HOME, nearTiles } from '../cityGrid.ts';
 import { SOWN } from '../reach.ts';
 import { LINES, dried, plainUniform } from '../dryGrass.ts';
 import { by, type Level } from './level.ts';
@@ -15,7 +18,7 @@ import { cruzGroundClip } from '../town/monuments/cruzLevels.ts';
 //   banks: how far it is to the water's edge;
 // - a few patterns painted here once (turf, earth with stones, broken rock, low scrub on its swells, broad patches), most of them
 //   laid at two sizes that never meet again, with their slopes, so they take the light.
-// All of it hangs on ground metres from the forum's tile, not on the scene, so nothing moves when the scene's origin does.
+// All of it hangs on ground metres from the city origin's tile, not on the scene, so nothing moves when the scene's origin does.
 //
 // The rock under it (Soares et al. 1985 and 2007, as told by A. Mota and M. Alves in their theses): the hill of the town and Santa Clara over
 // the river are Lower Jurassic, yellowish dolomite and greyish dolomitic limestone in beds of 15-70 cm with grey marl between them;
@@ -247,17 +250,16 @@ export const paintLayer = (name: typeof LAYERS[number], n = GRAIN) => PAINT[name
 const FINE = 64;
 /** … and of the finer one of the river's banks, which knows the way to the water's edge up to so many metres */
 const EDGE = 256, BANK = 32;
-/** the forum from its tile's north-west corner, m */
-const forum = [((FORUM[0] + 180) / 360 * 2 ** NEAR_ZOOM - HOME.x) * TILE, ((1 - Math.asinh(Math.tan(FORUM[1] * Math.PI / 180)) / Math.PI) / 2 * 2 ** NEAR_ZOOM - HOME.y) * TILE];
-/** where the sandstone begins: so far south and so far east of the forum, m */
-const CONTACT = [[-2700, -760], [-1000, -150], [-500, 150], [0, 300], [420, 170], [1500, 500], [4000, 1000]];
-/** A point so far from the forum tile's corner, m → 0 limestone … 1 sandstone. */
+/** the city origin from its tile's north-west corner, m */
+const originOffset = [((CITY_ORIGIN[0] + 180) / 360 * 2 ** NEAR_ZOOM - HOME.x) * TILE, ((1 - Math.asinh(Math.tan(CITY_ORIGIN[1] * Math.PI / 180)) / Math.PI) / 2 * 2 ** NEAR_ZOOM - HOME.y) * TILE];
+/** A point so far from the city origin tile's corner, m → 0 limestone … 1 sandstone. */
 export function sandstoneAt(x: number, y: number) {
-  const s = y - forum[1];
+  if (!CONTACT.length) return 0;
+  const s = y - originOffset[1];
   let i = 0;
   while (i < CONTACT.length - 2 && s > CONTACT[i + 1][0]) i++;
   const [a, b] = [CONTACT[i], CONTACT[i + 1]];
-  return smooth(-90, 90, x - forum[0] - a[1] - (b[1] - a[1]) * clamp((s - a[0]) / (b[0] - a[0])));
+  return smooth(-90, 90, x - originOffset[0] - a[1] - (b[1] - a[1]) * clamp((s - a[0]) / (b[0] - a[0])));
 }
 
 /** What the ground is like all over the near tiles, a point every 29 m. */
@@ -440,7 +442,7 @@ const HEAD = /* glsl */ `
   uniform float uCourtYear;
   uniform sampler2D uLie;
   uniform sampler2D uKind;
-  uniform vec3 uHome;    // the forum tile's corner in the scene, ground metres to one of the scene's
+  uniform vec3 uHome;    // the city origin tile's corner in the scene, ground metres to one of the scene's
   uniform vec4 uChart;   // ground metres to a place on the charts
   uniform sampler2D uShore;
   uniform vec4 uBank;    // … and on the one of the banks
@@ -462,11 +464,11 @@ const HEAD = /* glsl */ `
 
 // The early snapshots share one program. All later ones keep the dynamic
 // year checks so travelling between them does not compile a shader per year.
-const firstCourt = 1090;
+const firstCourt = Math.min(1160, ...terrainLevels.map(level => level.from));
 const lieFor = (year?: number) => /* glsl */ `
     // the lie of the land here: smooth, where the mesh is in flat faces
     vec2 place = (vWorld.xz - uHome.xy) * uHome.z, onChart = place * uChart.zw + uChart.xy;
-    ${year != null && year < firstCourt ? '' : [cruzGroundClip, collegeClip].join('\n')}
+    ${year != null && year < firstCourt ? '' : [cruzGroundClip, collegeClip, court13Clip].join('\n')}
     vec4 lie = texture2D(uLie, onChart), kind = texture2D(uKind, onChart);
     // (a step no higher than a foot at the water's edge is a part of the strand, not a cut bank)
     float stepped = cutFace;
@@ -701,7 +703,7 @@ export function dressedGround(source: string, level: Level = 'medium', year?: nu
   const main = source.lastIndexOf('void main()'), added = source.includes(LINES.ground.add) ? LINES.ground.add : '';
   const grain = source.indexOf(ANCHORS.grain) + ANCHORS.grain.length, colour = source.indexOf(ANCHORS.colour);
   if (!(main > 0 && grain > main && colour > grain)) return null;
-  const look = `\n  #define LAND_LOOK ${by(level, 0, 1, 2)}\n  #define CLOSE ${CLOSE[level].toFixed(3)}\n  #define FORUM_AT vec2(${forum.map((v) => v.toFixed(1)).join(', ')})\n  #define PAST_LAST_TREE ${SOWN.map(([x, z, far]) => `length(place - vec2(${(forum[0] + x).toFixed(1)}, ${(forum[1] + z).toFixed(1)})) - ${far.toFixed(1)}`).reduce((a, b) => `min(${a}, ${b})`)}\n  #define GRAIN ${GRAIN.toFixed(1)}\n  #define HEATH ${HEATH.toFixed(1)}\n  #define HEATH_SHARE ${heathShare(0).toFixed(2)}`;
+  const look = `\n  #define LAND_LOOK ${by(level, 0, 1, 2)}\n  #define CLOSE ${CLOSE[level].toFixed(3)}\n  #define FORUM_AT vec2(${originOffset.map((v) => v.toFixed(1)).join(', ')})\n  #define PAST_LAST_TREE ${!SOWN.length ? '1e6' : SOWN.map(([x, z, far]) => `length(place - vec2(${(originOffset[0] + x).toFixed(1)}, ${(originOffset[1] + z).toFixed(1)})) - ${far.toFixed(1)}`).reduce((a, b) => `min(${a}, ${b})`)}\n  #define GRAIN ${GRAIN.toFixed(1)}\n  #define HEATH ${HEATH.toFixed(1)}\n  #define HEATH_SHARE ${heathShare(0).toFixed(2)}`;
   return (source.slice(0, main) + (source.includes('float drySlope(') ? '' : dried()) + look + HEAD + source.slice(main, grain) + '\n    ' + source.slice(colour))
     .replace(ANCHORS.normal, (it) => it + lieFor(year))
     .replace(ANCHORS.colour + added, (it) => it + COLOUR)
@@ -773,7 +775,7 @@ export function dressGround(ground: THREE.ShaderMaterial, uniforms: BaseUniforms
     const tile = object.parent, name = /^world (\d+)\/(\d+)\/(\d+)$/.exec(tile?.name ?? '');
     if (!tile?.parent || !name || Number(name[1]) !== NEAR_ZOOM || renderer.info.render.frame === frame) return;
     frame = renderer.info.render.frame;
-    // where the forum's tile is in the scene, which has an origin that moves
+    // where the city origin's tile is in the scene, which has an origin that moves
     const size = uniforms.uTileSpan.value * tile.scale.x;
     own.uHome.value.set(tile.position.x - (Number(name[2]) - HOME.x) * size, tile.position.z - (Number(name[3]) - HOME.y) * size, TILE / size);
     let news = false;

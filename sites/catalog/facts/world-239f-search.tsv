@@ -1,0 +1,484 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+домен	Library of Congress	"site:loc.gov (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	4	выборка поисковика	https://www.loc.gov/aba/publications/Archived-LCSH36/C.pdf#page=583 | https://www.loc.gov/aba/publications/Archived-LCSH43/C.pdf#page=622 | https://www.loc.gov/aba/publications/Archived-LCSH45/P.pdf#page=515 | https://www.loc.gov/aba/publications/Archived-LCSH41/E.pdf#page=308
+домен	National Archives · NARA	"site:catalog.archives.gov (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Digital Public Library of America	"site:dp.la (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Smithsonian	"site:collections.si.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	New York Public Library	"site:digitalcollections.nypl.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS	"site:hollis.harvard.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS Images	"site:images.hollis.harvard.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS for Archival Discovery	"site:hollisarchives.lib.harvard.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Yale University Library	"site:collections.library.yale.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Yale Center for British Art	"site:collections.britishart.yale.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Princeton University Library	"site:dpul.princeton.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Princeton · Index of Medieval Art	"site:theindex.princeton.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Stanford · SearchWorks	"site:searchworks.stanford.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Stanford · David Rumsey Map Collection	"site:davidrumsey.com (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	UC Berkeley · Bancroft Library	"site:digicoll.lib.berkeley.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	4	выборка поисковика	https://digicoll.lib.berkeley.edu/nanna/record/286011/files/991072829159706532_C046025521.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=4 | https://digicoll.lib.berkeley.edu/record/286011/files/991072829159706532_C046025521.pdf#page=4 | https://digicoll.lib.berkeley.edu/record/286011/files/991072829159706532_C046025521.pdf#page=5 | https://digicoll.lib.berkeley.edu/nanna/record/253600/files/991039504589706532_C082366571.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=23
+домен	UCLA Library Digital Collections	"site:digital.library.ucla.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of California · Calisphere	"site:calisphere.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	USC Digital Library	"site:digitallibrary.usc.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Getty Research Institute	"site:getty.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	4	выборка поисковика	https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7010814 | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7031751 | https://www.getty.edu/vow/TGNFullDisplay?english=N&find=tokyo&nation=japan&place=&subjectid=7010814 | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=7010814
+домен	Columbia University · Digital Collections	"site:dlc.library.columbia.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	NYU · Archival Collections	"site:findingaids.library.nyu.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Cornell University Library	"site:digital.library.cornell.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Pennsylvania · OPenn	"site:openn.library.upenn.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Brown University	"site:repository.library.brown.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Brown · John Carter Brown Library	"site:jcblibrary.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Chicago	"site:lib.uchicago.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Michigan	"site:quod.lib.umich.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Wisconsin–Milwaukee · AGSL	"site:collections.lib.uwm.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Wisconsin–Madison	"site:digital.library.wisc.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Washington	"site:content.lib.washington.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Texas at Austin · Perry-Castañeda	"site:maps.lib.utexas.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of North Texas · Portal to Texas History	"site:texashistory.unt.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Duke University	"site:repository.duke.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of North Carolina · Chapel Hill	"site:dc.lib.unc.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Notre Dame · Hesburgh Libraries	"site:rarebooks.library.nd.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	MIT · DSpace	"site:dspace.mit.edu (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Metropolitan Museum of Art	"site:metmuseum.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Frick · Digital Collections	"site:digitalcollections.frick.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Boston Public Library · Digital Commonwealth	"site:digitalcommonwealth.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Digital Antiquity · tDAR	"site:tdar.org (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Library and Archives Canada	"site:library-archives.canada.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Canadiana	"site:canadiana.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of Toronto · TSpace	"site:tspace.library.utoronto.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	McGill University	"site:digital.library.mcgill.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	University of British Columbia	"site:open.library.ubc.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Université de Montréal · Papyrus	"site:papyrus.bib.umontreal.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	0	пустая выборка поисковика	
+домен	Canadian Centre for Architecture	"site:cca.qc.ca (""Aeminium"" OR ""Eminio"" OR ""Lorvão"" OR ""Conimbriga"") Portugal"	1	выборка поисковика	https://www.cca.qc.ca/fr/recherche/details/library/publication/07306458
+домен	Library of Congress	"site:loc.gov ""Coimbra"" Portugal views"	3	выборка поисковика	https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/82/96/2020718296/2020718296.pdf#page=139 | https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/79/09/2020717909/2020717909.pdf#page=31 | https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/82/96/2020718296/2020718296.pdf#page=88
+домен	National Archives · NARA	"site:catalog.archives.gov ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Digital Public Library of America	"site:dp.la ""Coimbra"" Portugal views"	1	выборка поисковика	https://palace-bookshelf-downloads.dp.la/d80de454-7193-4f1a-972a-a9f5cb2d0420.pdf#page=11
+домен	Smithsonian	"site:collections.si.edu ""Coimbra"" Portugal views"	4	выборка поисковика	https://collections.si.edu/search/results.htm?date.slider=&dsort=&fq=data_source%3A%22Archives+Center%2C+National+Museum+of+American+History%22&fq=topic%3A%22Architecture%22&fq=topic%3A%22Streets%22&q=&view= | https://collections.si.edu/search/results.htm?fq=tax_order%3A%22Poales%22&q=%22Alluvium%22 | https://collections.si.edu/search/results.htm?q=%22Alluvium%22&start=80 | https://collections.si.edu/search/results.htm?q=%222349%22
+домен	New York Public Library	"site:digitalcollections.nypl.org ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS	"site:hollis.harvard.edu ""Coimbra"" Portugal medieval"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS Images	"site:images.hollis.harvard.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Harvard · HOLLIS for Archival Discovery	"site:hollisarchives.lib.harvard.edu ""Coimbra"" Portugal views"	3	выборка поисковика	https://hollisarchives.lib.harvard.edu/download_collection_pdf/hou03184.pdf#page=92 | https://hollisarchives.lib.harvard.edu/download_collection_pdf/hou03184.pdf#page=160 | https://hollisarchives.lib.harvard.edu/download_collection_pdf/hou03184.pdf#page=67
+домен	Yale University Library	"site:collections.library.yale.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Yale Center for British Art	"site:collections.britishart.yale.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Princeton University Library	"site:dpul.princeton.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Princeton · Index of Medieval Art	"site:theindex.princeton.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Stanford · SearchWorks	"site:searchworks.stanford.edu ""Coimbra"" Portugal medieval"	0	пустая выборка поисковика	
+домен	Stanford · David Rumsey Map Collection	"site:davidrumsey.com ""Coimbra"" Portugal map"	4	выборка поисковика	https://www.davidrumsey.com/luna/servlet/view/all/where/Coimbra%2B%28Portugal%29/ | https://www.davidrumsey.com/luna/servlet/view/all/what/View/where/Coimbra%2B%28Portugal%29/ | https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~292349~90066959%3A93--Mapa-General-Del-Reyno-De-Portu | https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~29848~1140583%3APortugal
+домен	UC Berkeley · Bancroft Library	"site:digicoll.lib.berkeley.edu ""Coimbra"" Portugal views"	3	выборка поисковика	https://digicoll.lib.berkeley.edu/nanna/record/91153/files/b142765958_C075771802.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=94 | https://digicoll.lib.berkeley.edu/record/91153/files/b142765958_C075771802.pdf#page=94 | https://digicoll.lib.berkeley.edu/nanna/record/91153/files/b142765958_C075771802.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=95
+домен	UCLA Library Digital Collections	"site:digital.library.ucla.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	University of California · Calisphere	"site:calisphere.org ""Coimbra"" Portugal views"	3	выборка поисковика	https://cdn.calisphere.org/data/13030/cm/c8wh2xcm/files/mssVolterra_checklist_Vol2.pdf#page=63 | https://cdn.calisphere.org/data/13030/cm/c8wh2xcm/files/mssVolterra_checklist_Vol2.pdf#page=38 | https://cdn.calisphere.org/data/13030/11/tf7b69n911/files/tf7b69n911.pdf#page=162
+домен	USC Digital Library	"site:digitallibrary.usc.edu ""Coimbra"" Portugal views"	1	выборка поисковика	https://digitallibrary.usc.edu/API/Download/v1_0/GetOriginalLimited?Identifier=UC11306719&SourceAction=API_VIEW_DETAILS_TRX&UsePreviewPdf=False#page=92
+домен	Getty Research Institute	"site:getty.edu ""Coimbra"" Portugal views"	4	выборка поисковика	https://www.getty.edu/vow/TGNFullDisplay?find=&logic=&nation=&note=&place=&role=&subjectid=7010814 | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=7010814 | https://www.getty.edu/research/vocabularies/tgn/7741763 | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7010814
+домен	Columbia University · Digital Collections	"site:dlc.library.columbia.edu ""Coimbra"" Portugal views"	4	выборка поисковика	https://dlc.library.columbia.edu/catalog/ldpd%3A504551/bytestreams/content/content?filename=Artigos+sobre+IFP+no+Brasil_.pdf#page=102 | https://dlc.library.columbia.edu/catalog/ldpd%3A504806/bytestreams/content/content?filename=Lazaro+Raimundo+dos+Pasos+Cunha+.pdf#page=76 | https://dlc.library.columbia.edu/catalog/ldpd%3A504855/bytestreams/content/content?filename=OSMAR+SOARES+DA+SILVA+FILHO.pdf#page=195 | https://dlc.library.columbia.edu/catalog/ldpd%3A504917/bytestreams/content/content?filename=Vilma+Maria+Santos+Francisco.pdf#page=74
+домен	NYU · Archival Collections	"site:findingaids.library.nyu.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Cornell University Library	"site:digital.library.cornell.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	University of Pennsylvania · OPenn	"site:openn.library.upenn.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Brown University	"site:repository.library.brown.edu ""Coimbra"" Portugal views"	2	выборка поисковика	https://repository.library.brown.edu/studio/item/bdr%3A11379/PDF/?embed=true#page=196 | https://repository.library.brown.edu/studio/item/bdr%3A841981/PDF/#page=12
+домен	Brown · John Carter Brown Library	"site:jcblibrary.org ""Coimbra"" Portugal views"	3	выборка поисковика	https://americana.jcblibrary.org/projects/portugal-and-renaissance-europe-147/annotations/ | https://jcblibrary.org/events/talking-statues-and-dancing-portraits-dirty-politics-early-modern-portuguese-india/ | https://jcblibrary.org/fellowships/fellows/?year=2008-2009
+домен	University of Chicago	"site:lib.uchicago.edu ""Coimbra"" Portugal medieval"	3	выборка поисковика	https://storage.lib.uchicago.edu/pres/2014/pres2014-0278.pdf#page=60 | https://www.lib.uchicago.edu/e/su/southasia/lach.html | https://storage.lib.uchicago.edu/pres/2011/pres2011-0052.pdf#page=19
+домен	University of Michigan	"site:quod.lib.umich.edu ""Coimbra"" Portugal medieval"	3	выборка поисковика	https://quod.lib.umich.edu/cgi/p/pod/dod-idx/spectral-spatialization-an-overview.pdf?c=icmc%3Bidno%3Dbbp2372.2008.086%3Bformat%3Dpdf#page=6 | https://quod.lib.umich.edu/cgi/p/pod/dod-idx/leibniz-s-conciliatory-account-of-substance.pdf?c=phimp%3Bidno%3D3521354.0013.006%3Bformat%3Dpdf#page=4 | https://quod.lib.umich.edu/cgi/p/pod/dod-idx/spectral-and-granular-spatialization-with-boids.pdf?c=icmc%3Bidno%3Dbbp2372.2006.031%3Bformat%3Dpdf#page=4
+домен	University of Wisconsin–Milwaukee · AGSL	"site:collections.lib.uwm.edu ""Coimbra"" Portugal map"	0	пустая выборка поисковика	
+домен	University of Wisconsin–Madison	"site:digital.library.wisc.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	University of Washington	"site:content.lib.washington.edu ""Coimbra"" Portugal map"	0	пустая выборка поисковика	
+домен	University of Texas at Austin · Perry-Castañeda	"site:maps.lib.utexas.edu ""Coimbra"" Portugal map"	3	выборка поисковика	https://maps.lib.utexas.edu/maps/europe/spain_pol_1982.pdf#page=1 | https://maps.lib.utexas.edu/maps/map_sites/cities_sites.html?p=print | https://maps.lib.utexas.edu/maps/europe/spain_rel_1982.pdf#page=1
+домен	University of North Texas · Portal to Texas History	"site:texashistory.unt.edu ""Coimbra"" Portugal views"	4	выборка поисковика	https://texashistory.unt.edu/explore/locations/p01494/ | https://texashistory.unt.edu/ark%3A/67531/metapth1786848/ | https://texashistory.unt.edu/explore/locations/p09721/ | https://texashistory.unt.edu/explore/locations/p12631/
+домен	Duke University	"site:repository.duke.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	University of North Carolina · Chapel Hill	"site:dc.lib.unc.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	University of Notre Dame · Hesburgh Libraries	"site:rarebooks.library.nd.edu ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	MIT · DSpace	"site:dspace.mit.edu ""Coimbra"" Portugal medieval"	4	выборка поисковика	https://dspace.mit.edu/entities/publication/b75a8d26-bb67-42d5-a26c-5ff49891744a | https://dspace.mit.edu/entities/publication/dddbbd02-05c7-4f34-b8ce-6472b88d701e | https://dspace.mit.edu/entities/publication/2f275409-a52a-4e2c-b238-7fb0df317ed4 | https://dspace.mit.edu/entities/publication/8f216233-b53b-4c34-832e-638ae2e29791
+домен	Metropolitan Museum of Art	"site:metmuseum.org ""Coimbra"" Portugal views"	2	выборка поисковика	https://resources.metmuseum.org/resources/metpublications/pdf/Spain_1000_1200_Art_at_the_Frontiers_of_Faith.pdf#page=12 | https://www.metmuseum.org/it/perspectives/lisbon-hebrew-bible
+домен	Frick · Digital Collections	"site:digitalcollections.frick.org ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Boston Public Library · Digital Commonwealth	"site:digitalcommonwealth.org ""Coimbra"" Portugal map"	0	пустая выборка поисковика	
+домен	Digital Antiquity · tDAR	"site:tdar.org ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Library and Archives Canada	"site:library-archives.canada.ca ""Coimbra"" Portugal views"	0	пустая выборка поисковика	
+домен	Canadiana	"site:canadiana.ca ""Coimbra"" Portugal views"	1	выборка поисковика	https://www.canadiana.ca/view/oocihm.36368
+домен	University of Toronto · TSpace	"site:tspace.library.utoronto.ca ""Coimbra"" Portugal medieval"	0	пустая выборка поисковика	
+домен	McGill University	"site:digital.library.mcgill.ca ""Coimbra"" Portugal map"	1	выборка поисковика	https://digital.library.mcgill.ca/napoleon/search/bookdetail.php?ID=7948&doctype=Books&sitelanguage=engl
+домен	University of British Columbia	"site:open.library.ubc.ca ""Coimbra"" Portugal medieval"	4	выборка поисковика	https://open.library.ubc.ca/media/stream/pdf/52383/1.0448183/4#page=17 | https://open.library.ubc.ca/media/stream/pdf/52383/1.0379310/3#page=7 | https://open.library.ubc.ca/media/download/pdf/52383/1.0378456/3#page=14 | https://open.library.ubc.ca/media/stream/pdf/52383/1.0380949/3#page=18
+домен	Université de Montréal · Papyrus	"site:papyrus.bib.umontreal.ca ""Coimbra"" Portugal medieval"	4	выборка поисковика	https://papyrus.bib.umontreal.ca/xmlui/bitstream/1866/20019/2/Crepin_Magali_2017_memoire.pdf#page=39 | https://papyrus.bib.umontreal.ca/xmlui/bitstream/handle/1866/4976/Kabani_Dorra_2010_memoire.pdf#page=30 | https://papyrus.bib.umontreal.ca/xmlui/bitstream/1866/20019/2/Crepin_Magali_2017_memoire.pdf#page=38 | https://papyrus.bib.umontreal.ca/xmlui/bitstream/1866/10832/4/MIHAI_Adrian_2013_These.pdf#page=120
+домен	Canadian Centre for Architecture	"site:cca.qc.ca ""Coimbra"" Portugal views"	4	выборка поисковика	https://www.cca.qc.ca/en/archives/447183/alvaro-siza-fonds/469692/architectural-projects/491370/pavilhao-de-portugal-na-expo-hannover-2000-portugal-pavillon-expo-hannover-2000-hannover-germany-1998 | https://www.cca.qc.ca/fr/recherche/details/collection/object/492601 | https://www.cca.qc.ca/fr/recherche/details/collection/object/530983 | https://www.cca.qc.ca/fr/recherche/details/collection/object/530989
+тема	ia600905.us.archive.org	site:archive.org Mommsen chronica minora II Hydatii chronicon 1894	3	выборка поисковика	https://ia600905.us.archive.org/1/items/ia_Armenian_Hsrces/ia_Armenian_Hsrces.pdf#page=1 | https://ia800804.us.archive.org/9/items/ancient-history-of-north-Africa-2/%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%B1%D9%8A%D9%8A%D9%86-%D9%81%D9%8A-%D8%A8%D9%84%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%A7%D9%81%D8%AF%D9%8A%D9%86-%D8%B1%D8%A4%D9%8A%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9.pdf#page=9 | https://ia803408.us.archive.org/11/items/the-mardians-a-note-anabasis-studia-clas/The_Mardians_a_Note_Anabasis_Studia_Clas.pdf#page=2
+тема	поиск	"site:numismatics.org ""Eminio"" Visigoths Miles coinage Spain 1952"	0	выборка поисковика	
+тема	ia801803.us.archive.org	"site:archive.org ""Concilios"" Toledo Concilia Hispaniae Loaisa Collectio hispana"	3	выборка поисковика	https://ia801803.us.archive.org/7/items/coleccion-completa-de-enciclicas-pontificias-tomo-1-de-1832-1939/Exsurge%20Domine%20-%20Le%C3%B3n%20X.pdf#page=4 | https://ia801803.us.archive.org/7/items/coleccion-completa-de-enciclicas-pontificias-tomo-1-de-1832-1939/Exsurge%20Domine%20-%20Le%C3%B3n%20X.pdf#page=2 | https://ia601301.us.archive.org/31/items/Meinvielle.LaEncarnacionEnRahner/Meinvielle.%20La%20encarnacion%20en%20Rahner.pdf#page=1
+тема	поиск	"site:archive.org ""Conimbriga"" Portugal ""Fouilles"""	0	выборка поисковика	
+тема	www.getty.edu	"site:edu ""Coimbra"" ""Aeminium"" -site:academia.edu portuguese roman forum digital archaeology"	6	выборка поисковика	https://www.getty.edu/vow/TGNFullDisplay?find=&logic=&nation=&note=&place=&role=&subjectid=7010814 | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7010814 | https://www.columbia.edu/acis/ets/Graesse/orblata.html | https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=7010814 | https://www.unav.edu/web/club-de-arqueologia/actividades | https://upcommons.upc.edu/server/api/core/bitstreams/8c50e83e-018e-473e-b6de-dc1d869dbcbf/content#page=3
+тема	drc.usask.ca	"site:ca ""Conimbriga"" ""Coimbra"" roman archaeology Canada research -site:academia.edu portugal"	5	выборка поисковика	https://drc.usask.ca/projects/ark/public/public_location.php?id=1888 | https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/63ea0764-02d7-4f1c-8903-329f24ef6c31/content#page=135 | https://dai.mun.ca/PDFs/classjour/ClassicalViewsvol35no011991.pdf#page=144 | https://www.mun.ca/classics/mouseion/media/production/memorial/other/mouseion/media-library/submissions/l_annee_sigles_fr.pdf#page=11 | https://uwlabyrinth.uwaterloo.ca/labyrinth_archives/roman_portugal/
+тема	philobiblon.upf.edu	"site:edu ""Lorvão"" Coimbra first millennium Portugal charters -site:academia.edu"	6	выборка поисковика	https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Frmode%3Dphilobitagap%26everyone%3D1067%26text-join%3Dand%26browseout%3Dperson%26sort%3Dauthor%26startDoc%3D1&source=%2Funified%2FDisplay%2F24307BITAGAP.Work.xml&style=Work.xsl | https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Fbrowseout%3Dperson%26everyone%3D%3Flvaro+de+Castro%26rmode%3Dphilo%26sort%3Dauthor%26startDoc%3D121%26text-join%3Dand&source=%2Funified%2FDisplay%2F6856BITAGAP.MsEd.xml&style=MsEd.xsl | https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Frmode%3Dphilo%26everyone%3D%3Flvaro+de+Castro%26text-join%3Dand%26browseout%3Dperson%26sort%3Didno%26startDoc%3D201&source=%2Funified%2FDisplay%2F24311BITAGAP.Work.xml&style=Work.xsl | https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Frmode%3Dphilobitagap%26everyone%3Dlatim%26text-join%3Dand%26browseout%3Dwork%26sort%3Didno%26startDoc%3D1181&source=%2Funified%2FDisplay%2F6860BITAGAP.MsEd.xml&style=MsEd.xsl | https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Frmode%3Dphilobitagap%3Beveryone%3Dlatim%3Btext-join%3Dand%3Bbrowseout%3Dwork%3Bsort%3Didno%26startDoc%3D281&source=%2Funified%2FDisplay%2F1026BITAGAP.Institution.xml&style=Institution.xsl | https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=http%3A%2F%2Fphilobiblon.upf.edu%2Fxtf%2Fsearch%3Fbrowseout%3Dperson%26everyone%3D%3Flvaro+de+Castro%26rmode%3Dphilo%26sort%3Dauthor%26startDoc%3D121%26text-join%3Dand&source=%2Funified%2FDisplay%2F16243BITAGAP.Work.xml&style=Work.xsl
+тема	www.nipissingu.ca	"site:ca ""Hydatius"" Chronicle 468 Burgess  thesis Canada full text -site:academia.edu"	6	выборка поисковика	https://www.nipissingu.ca/academics/faculty-arts-and-science/cradling-heart-anishnabek-creation-story/faculty-publications | https://uniweb.uottawa.ca/network/profile/members/453/reference | https://uts.nipissingu.ca/muhlberger/muhlberg.htm | https://uts.nipissingu.ca/muhlberger/ORB/claswork.htm | https://uniweb.uottawa.ca/network/profile/topic/2588/reference | https://uts.nipissingu.ca/muhlberger/mapub.htm
+каталог	Library of Congress	https://www.loc.gov/search/?fo=json&c=100&q=Coimbra		ответ не получен или отказ	
+каталог	Library of Congress	https://www.loc.gov/search/?fo=json&c=100&q=Aeminium		ответ не получен или отказ	
+каталог	National Archives · NARA	https://catalog.archives.gov/search?q=Coimbra		нет читаемой выдачи	
+каталог	National Archives · NARA	https://catalog.archives.gov/search?q=Aeminium		нет читаемой выдачи	
+каталог	Digital Public Library of America	https://dp.la/search?q=Coimbra		нет читаемой выдачи	
+каталог	Digital Public Library of America	https://dp.la/search?q=Aeminium		нет читаемой выдачи	
+каталог	Smithsonian	https://collections.si.edu/search/results.htm?q=Coimbra		ответ не получен или отказ	
+каталог	Smithsonian	https://collections.si.edu/search/results.htm?q=Aeminium		ответ не получен или отказ	
+каталог	New York Public Library	https://digitalcollections.nypl.org/search/index?keywords=Coimbra		нет читаемой выдачи	
+каталог	New York Public Library	https://digitalcollections.nypl.org/search/index?keywords=Aeminium		нет читаемой выдачи	
+каталог	Harvard · HOLLIS	https://hollis.harvard.edu/primo-explore/search?vid=HVD2&query=any,contains,Coimbra		нет читаемой выдачи	
+каталог	Harvard · HOLLIS	https://hollis.harvard.edu/primo-explore/search?vid=HVD2&query=any,contains,Aeminium		нет читаемой выдачи	
+каталог	Harvard · HOLLIS Images	https://images.hollis.harvard.edu/primo-explore/search?vid=HVD_IMAGES&query=any,contains,Coimbra		нет читаемой выдачи	
+каталог	Harvard · HOLLIS Images	https://images.hollis.harvard.edu/primo-explore/search?vid=HVD_IMAGES&query=any,contains,Aeminium		нет читаемой выдачи	
+каталог	Harvard · HOLLIS for Archival Discovery	https://hollisarchives.lib.harvard.edu/search?q[]=Coimbra		нет читаемой выдачи	
+каталог	Harvard · HOLLIS for Archival Discovery	https://hollisarchives.lib.harvard.edu/search?q[]=Aeminium		нет читаемой выдачи	
+каталог	Yale University Library	https://collections.library.yale.edu/catalog.json?search_field=all_fields&q=Coimbra		нет читаемой выдачи	
+каталог	Yale University Library	https://collections.library.yale.edu/catalog.json?search_field=all_fields&q=Aeminium		нет читаемой выдачи	
+каталог	Yale Center for British Art	https://collections.britishart.yale.edu/catalog.json?q=Coimbra		ответ не получен или отказ	
+каталог	Yale Center for British Art	https://collections.britishart.yale.edu/catalog.json?q=Aeminium		ответ не получен или отказ	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Coimbra	11	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Aeminium	0	счётчик выдачи	
+каталог	Princeton · Index of Medieval Art	https://theindex.princeton.edu/search?query=Coimbra		ответ не получен или отказ	
+каталог	Princeton · Index of Medieval Art	https://theindex.princeton.edu/search?query=Aeminium		ответ не получен или отказ	
+каталог	Stanford · SearchWorks	https://searchworks.stanford.edu/catalog.json?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	Stanford · SearchWorks	https://searchworks.stanford.edu/catalog.json?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Stanford · David Rumsey Map Collection	https://www.davidrumsey.com/luna/servlet/view/search?q=Coimbra		нет читаемой выдачи	
+каталог	Stanford · David Rumsey Map Collection	https://www.davidrumsey.com/luna/servlet/view/search?q=Aeminium		нет читаемой выдачи	
+каталог	UC Berkeley · Bancroft Library	https://digicoll.lib.berkeley.edu/search?ln=en&p=Coimbra		нет читаемой выдачи	
+каталог	UC Berkeley · Bancroft Library	https://digicoll.lib.berkeley.edu/search?ln=en&p=Aeminium		нет читаемой выдачи	
+каталог	UCLA Library Digital Collections	https://digital.library.ucla.edu/catalog.json?q=Coimbra		нет читаемой выдачи	
+каталог	UCLA Library Digital Collections	https://digital.library.ucla.edu/catalog.json?q=Aeminium		нет читаемой выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Coimbra	25	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Aeminium	0	счётчик выдачи	
+каталог	USC Digital Library	https://digitallibrary.usc.edu/CS.aspx?VP3=SearchResult&VBID=&PN=1&WS=Search&SearchQuery=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	USC Digital Library	https://digitallibrary.usc.edu/CS.aspx?VP3=SearchResult&VBID=&PN=1&WS=Search&SearchQuery=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Getty Research Institute	https://www.getty.edu/art/collection/search?query=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	Getty Research Institute	https://www.getty.edu/art/collection/search?query=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Columbia University · Digital Collections	https://dlc.library.columbia.edu/catalog.json?q=Coimbra		нет читаемой выдачи	
+каталог	Columbia University · Digital Collections	https://dlc.library.columbia.edu/catalog.json?q=Aeminium		нет читаемой выдачи	
+каталог	NYU · Archival Collections	https://findingaids.library.nyu.edu/search/?q=Coimbra		ответ не получен или отказ	
+каталог	NYU · Archival Collections	https://findingaids.library.nyu.edu/search/?q=Aeminium		ответ не получен или отказ	
+каталог	Cornell University Library	https://digital.library.cornell.edu/catalog.json?q=Coimbra		нет читаемой выдачи	
+каталог	Cornell University Library	https://digital.library.cornell.edu/catalog.json?q=Aeminium		нет читаемой выдачи	
+каталог	University of Pennsylvania · OPenn	https://openn.library.upenn.edu/Data/		ответ не получен или отказ	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Coimbra	182	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Aeminium	0	счётчик выдачи	
+каталог	Brown · John Carter Brown Library	https://www.jcblibrary.org/collection/search?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	Brown · John Carter Brown Library	https://www.jcblibrary.org/collection/search?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	University of Chicago	https://catalog.lib.uchicago.edu/vufind/Search/Results?lookfor=Coimbra		ответ не получен или отказ	
+каталог	University of Chicago	https://catalog.lib.uchicago.edu/vufind/Search/Results?lookfor=Aeminium		ответ не получен или отказ	
+каталог	University of Michigan	https://quod.lib.umich.edu/cgi/t/text/text-idx?c=moa&type=simple&rgn=full%20text&q1=Coimbra		ответ не получен или отказ	
+каталог	University of Michigan	https://quod.lib.umich.edu/cgi/t/text/text-idx?c=moa&type=simple&rgn=full%20text&q1=Aeminium		ответ не получен или отказ	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Coimbra	2	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Aeminium	0	счётчик выдачи	
+каталог	University of Wisconsin–Madison	https://search.library.wisc.edu/search/digital?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	University of Wisconsin–Madison	https://search.library.wisc.edu/search/digital?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Coimbra	1	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Aeminium	0	счётчик выдачи	
+каталог	University of Texas at Austin · Perry-Castañeda	https://maps.lib.utexas.edu/maps/portugal.html		нет читаемой выдачи	
+каталог	University of North Texas · Portal to Texas History	https://texashistory.unt.edu/search/?searchType=fulltext&fq=&q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	University of North Texas · Portal to Texas History	https://texashistory.unt.edu/search/?searchType=fulltext&fq=&q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Duke University	https://repository.duke.edu/dc/catalog.json?q=Coimbra		нет читаемой выдачи	
+каталог	Duke University	https://repository.duke.edu/dc/catalog.json?q=Aeminium		нет читаемой выдачи	
+каталог	University of North Carolina · Chapel Hill	https://dc.lib.unc.edu/digital/api/search/searchterm/Coimbra		ответ не получен или отказ	
+каталог	University of North Carolina · Chapel Hill	https://dc.lib.unc.edu/digital/api/search/searchterm/Aeminium		ответ не получен или отказ	
+каталог	University of Notre Dame · Hesburgh Libraries	https://rarebooks.library.nd.edu/search/?q=Coimbra		ответ не получен или отказ	
+каталог	University of Notre Dame · Hesburgh Libraries	https://rarebooks.library.nd.edu/search/?q=Aeminium		ответ не получен или отказ	
+каталог	MIT · DSpace	https://dspace.mit.edu/server/api/discover/search/objects?size=60&query=Coimbra		ответ не получен или отказ	
+каталог	MIT · DSpace	https://dspace.mit.edu/server/api/discover/search/objects?size=60&query=Aeminium		ответ не получен или отказ	
+каталог	Metropolitan Museum of Art	https://collectionapi.metmuseum.org/public/collection/v1/search?q=Coimbra		ответ не получен или отказ	
+каталог	Metropolitan Museum of Art	https://collectionapi.metmuseum.org/public/collection/v1/search?q=Aeminium		ответ не получен или отказ	
+каталог	Frick · Digital Collections	https://digitalcollections.frick.org/search/?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	Frick · Digital Collections	https://digitalcollections.frick.org/search/?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Coimbra	10	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Aeminium	0	счётчик выдачи	
+каталог	Digital Antiquity · tDAR	https://core.tdar.org/search/results?query=Coimbra		ответ не получен или отказ	
+каталог	Digital Antiquity · tDAR	https://core.tdar.org/search/results?query=Aeminium		ответ не получен или отказ	
+каталог	Library and Archives Canada	https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?q=Coimbra		ответ не получен или отказ	
+каталог	Library and Archives Canada	https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?q=Aeminium		ответ не получен или отказ	
+каталог	Canadiana	https://www.canadiana.ca/search/?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	Canadiana	https://www.canadiana.ca/search/?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	University of Toronto · TSpace	https://tspace.library.utoronto.ca/server/api/discover/search/objects?size=80&query=Coimbra		нет читаемой выдачи	
+каталог	University of Toronto · TSpace	https://tspace.library.utoronto.ca/server/api/discover/search/objects?size=80&query=Aeminium		нет читаемой выдачи	
+каталог	McGill University	https://digital.library.mcgill.ca/		ответ не получен или отказ	
+каталог	University of British Columbia	https://open.library.ubc.ca/search?q=Coimbra		получен ответ, без подтверждённого счётчика	
+каталог	University of British Columbia	https://open.library.ubc.ca/search?q=Aeminium		получен ответ, без подтверждённого счётчика	
+каталог	Université de Montréal · Papyrus	https://papyrus.bib.umontreal.ca/server/api/discover/search/objects?size=80&query=Coimbra		нет читаемой выдачи	
+каталог	Université de Montréal · Papyrus	https://papyrus.bib.umontreal.ca/server/api/discover/search/objects?size=80&query=Aeminium		нет читаемой выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Coimbra	100	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Aeminium	0	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Conimbriga	0	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Lorv%C3%A3o	0	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Eminio	0	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Conimbria	0	счётчик выдачи	
+каталог	Princeton University Library	https://dpul.princeton.edu/catalog.json?q=Coimbra%20Portugal	8	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Conimbriga	0	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Lorv%C3%A3o	0	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Eminio	0	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Conimbria	0	счётчик выдачи	
+каталог	University of California · Calisphere	https://calisphere.org/search/?q=Coimbra%20Portugal	11	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Conimbriga&rows=100	3	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Lorv%C3%A3o&rows=100	1	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Eminio&rows=100	0	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Conimbria&rows=100	0	счётчик выдачи	
+каталог	Brown University	https://repository.library.brown.edu/api/search/?q=Coimbra%20Portugal&rows=100	142	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Conimbriga	0	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Lorv%C3%A3o	0	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Eminio	0	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Conimbria	0	счётчик выдачи	
+каталог	University of Wisconsin–Milwaukee · AGSL	https://collections.lib.uwm.edu/digital/api/search/searchterm/Coimbra%20Portugal	1	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Conimbriga	0	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Lorv%C3%A3o	0	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Eminio	0	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Conimbria	0	счётчик выдачи	
+каталог	University of Washington	https://digitalcollections.lib.washington.edu/digital/api/search/searchterm/Coimbra%20Portugal	1	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Conimbriga	0	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Lorv%C3%A3o	0	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Eminio	0	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Conimbria	0	счётчик выдачи	
+каталог	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/search.json?q=Coimbra%20Portugal	5	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Conimbriga	5	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Lorv%C3%A3o	0	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Eminio	0	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Conimbria	0	счётчик выдачи	
+каталог	Canadian Centre for Architecture	https://www.cca.qc.ca/en/search?query=Coimbra%20Portugal	78	счётчик выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Coimbra&rows=250&fl=pid,title,label,primary_title,abstract	182	счётчик выдачи	
+переход	dpul.princeton.edu	https://dpul.princeton.edu/catalog.json?q=Coimbra&page=2	11	счётчик выдачи	
+переход	calisphere.org	https://calisphere.org/search/?q=Coimbra&start=25		нет читаемой выдачи	
+переход	www.cca.qc.ca	https://www.cca.qc.ca/en/search?query=Coimbra&filters=%7B%22collection%22%3A%22photos%22%7D		получен ответ, без подтверждённого счётчика	
+переход	www.canadiana.ca	https://www.canadiana.ca/search/?q1=Aeminium	0	счётчик выдачи	
+переход	www.canadiana.ca	https://www.canadiana.ca/search/?q1=Conimbriga	5	счётчик выдачи	
+переход	www.canadiana.ca	https://www.canadiana.ca/search/?q1=Coimbra	572	счётчик выдачи	
+переход	www.canadiana.ca	https://www.canadiana.ca/search/?q1=Lorv%C3%A3o	1	счётчик выдачи	
+переход	dspace.ut.ee	https://dspace.ut.ee/server/api/discover/search/objects?query=Aeminium&size=100		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/server/api/discover/search/objects?query=%22Coimbra%22%20%22Lusitania%22&size=100		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100		ответ не получен или отказ	
+переход	www.dlib.si	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF		страница или карточка, без полного текста	
+переход	repozitorij.uni-lj.si	https://repozitorij.uni-lj.si/Iskanje.php?type=napredno&lang=eng&stl0=Naslov&niz0=Chronicas+breves		ответ не получен или отказ	
+переход	is.muni.cz	https://is.muni.cz/th/t1oh1/		нет читаемой выдачи	
+переход	api.finna.fi	https://api.finna.fi/v1/search?lookfor=Aeminium&limit=100		ответ не получен или отказ	
+переход	digitalabiblioteka.lv	https://digitalabiblioteka.lv/?q=Coimbra		получен ответ, без подтверждённого счётчика	
+переход	www.epaveldas.lt	https://www.epaveldas.lt/search?query=Koimbra		нет читаемой выдачи	
+переход	www.dlib.si	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/0af839f4-49b9-4901-a065-430975e05c0d/TEXT		страница или карточка, без полного текста	
+переход	dspace.cuni.cz	https://dspace.cuni.cz/discover?query=%22Coimbra%22+%22Almanzor%22		получен ответ, без подтверждённого счётчика	
+переход	paperity.org	https://paperity.org/p/283211453/chronicas-breves-e-memorias-avulsas-de-santa-cruz-de-coimbra-p-m-h-scriptores-pp-23-32		ответ не получен или отказ	
+переход	paperity.org	https://paperity.org/p/235903933/chronicas-breves-e-memorias-avulsas-de-santa-cruz-de-coimbra-p-m-h-scriptores-pp-23-32		ответ не получен или отказ	
+переход	journals.uni-lj.si	https://journals.uni-lj.si/VerbaHispanica/article/download/6212/5933		ответ не получен или отказ	
+переход	is.muni.cz	https://is.muni.cz/th/t1oh1/O_periodo_islamico_em_Portugal_e_o_seus_vestigios_na_toponimia_do_pais.pdf		вместо PDF другой ответ	
+переход	is.muni.cz	https://is.muni.cz/th/t1oh1/?id=237514		нет читаемой выдачи	
+переход	api.finna.fi	https://api.finna.fi/v1/search?lookfor=Coimbra&type=AllFields&limit=50		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/server/api/discover/search/objects?query=Conimbriga		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/server/api/discover/search/objects?query=%22Coimbra%22%20%22Visigothic%22		ответ не получен или отказ	
+переход	www.epaveldas.lt	https://www.epaveldas.lt/search?query=Coimbra		нет читаемой выдачи	
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/38212/BPTX_2009_2_11210_ASZK00306_145745_0_91264.pdf?sequence=1&isAllowed=y		PDF в библиотеке	../library/conimbriga/dissertations/world-239f/uramova-2010-rimske-zahrady.pdf
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/72850/BPTX_2013_1_11310_0_351594_0_144594.pdf?sequence=1&isAllowed=y		PDF в библиотеке	../library/conimbriga/dissertations/world-239f/novotna-2014-zdivo.pdf
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/26024/140016135.pdf?sequence=1&isAllowed=y		PDF вне отбора	
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/176157/140093914.pdf?sequence=1&isAllowed=y		PDF вне отбора	
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/197326/120496668.pdf?sequence=1&isAllowed=y		PDF вне отбора	
+проверка файла	dspace.cuni.cz	https://dspace.cuni.cz/bitstream/handle/20.500.11956/95619/120289057.pdf?sequence=4&isAllowed=y		PDF в библиотеке	../library/coimbra/dissertations/world-239f/bedrnicek-2017-prilohy.pdf
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(chronica%20minora)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	13	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(chronicon)%20AND%20(Hydatii%20OR%20Idatii)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	3	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(visigothic%20coinage)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	0	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(conciliorum%20hispaniae)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	18	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Conimbriga)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	6	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Coimbra)%20AND%20(subject%3Aarchaeology%20OR%20subject%3Ahistory%20OR%20title%3Aantiga)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	30	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Portugaliae%20monumenta%20historica)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	25	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Concilios)%20AND%20title%3A(Espa%C3%B1a)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	16	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Hydatii)%20OR%20title%3A(Hydatios)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	0	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Historia%20de%20Portugal)%20AND%20creator%3A(Herculano)&fl[]=identifier&fl[]=title&fl[]=year&rows=80&output=json	54	счётчик выдачи	
+проверка файла	dspacemainprd01.lib.uwaterloo.ca	https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/63ea0764-02d7-4f1c-8903-329f24ef6c31/content		PDF в библиотеке	../library/conimbriga/dissertations/world-239f/neves-2012-fertile-grounds.pdf
+проверка файла	dai.mun.ca	https://dai.mun.ca/PDFs/classjour/ClassicalViewsvol35no011991.pdf		PDF вне отбора	
+проверка файла	www.mun.ca	https://www.mun.ca/classics/mouseion/media/production/memorial/other/mouseion/media-library/submissions/l_annee_sigles_fr.pdf		PDF вне отбора	
+переход	uwlabyrinth.uwaterloo.ca	https://uwlabyrinth.uwaterloo.ca/labyrinth_archives/roman_portugal/		вместо PDF другой ответ	
+переход	www.columbia.edu	https://www.columbia.edu/acis/ets/Graesse/orblata.html		ответ не получен или отказ	
+переход	vocab.getty.edu	https://vocab.getty.edu/tgn/7010814.json		получен ответ, без подтверждённого счётчика	
+переход	vocab.getty.edu	https://vocab.getty.edu/tgn/7031751.json		получен ответ, без подтверждённого счётчика	
+переход	numismatics.org	https://numismatics.org/search/results?q=eminio		нет читаемой выдачи	
+переход	numismatics.org	https://numismatics.org/collection/results?q=Eminio		нет читаемой выдачи	
+переход	numismatics.org	https://numismatics.org/collection/results?q=Conimbriga		нет читаемой выдачи	
+переход	numismatics.org	https://numismatics.org/collection/results?q=Aeminium		нет читаемой выдачи	
+переход	numismatics.org	https://numismatics.org/digitallibrary/ark:/53695/nnan47874		нет читаемой выдачи	
+переход	collectionapi.metmuseum.org	https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=Coimbra		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/collections		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/home		ответ не получен или отказ	
+переход	dspace.ut.ee	https://dspace.ut.ee/rest/search?query=Aeminium		ответ не получен или отказ	
+переход	www.ester.ee	https://www.ester.ee/search~S1*est/?searchtype=X&searcharg=Aeminium	0	счётчик выдачи	
+переход	www.ester.ee	https://www.ester.ee/search~S1*est/?searchtype=X&searcharg=Coimbra		получен ответ, без подтверждённого счётчика	
+переход	www.digar.ee	https://www.digar.ee/arhiiv/en/search?search_text=Coimbra		получен ответ, без подтверждённого счётчика	
+переход	www.finna.fi	https://www.finna.fi/Search/Results?lookfor=Aeminium&type=AllFields		ответ не получен или отказ	
+переход	www.finna.fi	https://www.finna.fi/Search/Results?lookfor=Coimbra&type=AllFields		ответ не получен или отказ	
+переход	digi.kansalliskirjasto.fi	https://digi.kansalliskirjasto.fi/rest/binding-search/search?query=Coimbra		ответ не получен или отказ	
+переход	dlib.si	https://dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF		страница или карточка, без полного текста	
+переход	www.dlib.si	https://www.dlib.si/details/URN:NBN:SI:DOC-6NVDXCH1?language=eng		страница или карточка, без полного текста	
+переход	journals.uni-lj.si	https://journals.uni-lj.si/VerbaHispanica/article/view/6212		ответ не получен или отказ	
+переход	doi.org	https://doi.org/10.4312/vh.5.1.67-77		ответ не получен или отказ	
+переход	www.dlib.si	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF?language=eng		страница или карточка, без полного текста	
+переход	dialnet.unirioja.es	https://dialnet.unirioja.es/servlet/articulo?codigo=900438		страница или карточка, без полного текста	
+переход	www.periodika.lv	https://www.periodika.lv/		ответ не получен или отказ	
+переход	dspace.lu.lv	https://dspace.lu.lv/server/api/discover/search/objects?query=Conimbriga		получен ответ, без подтверждённого счётчика	
+переход	dspace.lu.lv	https://dspace.lu.lv/server/api/discover/search/objects?query=Aeminium		получен ответ, без подтверждённого счётчика	
+переход	www.lituanistika.lt	https://www.lituanistika.lt/search?query=Coimbra		ответ не получен или отказ	
+переход	www.epaveldas.lt	https://www.epaveldas.lt/search?query=Konimbriga		нет читаемой выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:EE&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:EE&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:EE&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LV&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LV&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LV&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LT&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LT&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations	1	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:LT&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:FI&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:FI&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:FI&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:SI&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:SI&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:SI&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	3	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CZ&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations	1	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CZ&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations	3	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CZ&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	0	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:US&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:US&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations	34	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:US&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	15	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CA&search=%22Aeminium%22&per_page=50&select=id,title,publication_year,locations	6	счётчик выдачи	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CA&search=%22Conimbriga%22&per_page=50&select=id,title,publication_year,locations		ответ не получен или отказ	
+OpenAlex по аффилиации	api.openalex.org	https://api.openalex.org/works?filter=institutions.country_code:CA&search=%22Lorv%C3%A3o%22&per_page=50&select=id,title,publication_year,locations	1	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Visigothic)%20AND%20title%3A(coinage%20OR%20coins)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	1	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(monedas)%20AND%20title%3A(visigodas%20OR%20suevas%20OR%20visigodos)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	0	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(the%20coinage%20of%20the%20visigoths)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	2	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Espa%C3%B1a%20sagrada)%20AND%20(volume%3A14%20OR%20title%3A(Lusitania))&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	2	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Coimbra)%20AND%20(title%3A(episcopado%20OR%20diocese%20OR%20s%C3%A9%20OR%20mo%C3%A7%C3%A1rabe%20OR%20mozarabe%20OR%20episcopo%20OR%20muralha%20OR%20arqueologia%20OR%20bispos%20OR%20chronica%20OR%20antigo%20OR%20antiga))&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	36	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Lorv%C3%A3o%20OR%20Lorvao%20OR%20Lorv%C3%A3o)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	6	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Chronicon%20lusitanum%20OR%20Chronicon%20Conimbricense)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	0	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Idacio%20OR%20hydace%20OR%20hydatius%20OR%20hidacio)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	9	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Espa%C3%B1a%20sagrada)%20AND%20(Florez%20OR%20Fl%C3%B3rez)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	181	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Monumenta)%20AND%20title%3A(Lusitana%20OR%20Lusitanica)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	2	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Historia%20de%20Portugal)%20AND%20creator%3A(Fortunato)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	3	счётчик выдачи	
+поиск Internet Archive	archive.org	https://archive.org/advancedsearch.php?q=title%3A(Conquista%20de%20Coimbra)&fl[]=identifier&fl[]=creator&fl[]=title&fl[]=year&fl[]=volume&rows=140&output=json	4	счётчик выдачи	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/search?ln=en&f=&p=Coimbra&of=recjson&rg=100		получен ответ, без подтверждённого счётчика	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/search?ln=en&f=&p=Lorv%C3%A3o&of=recjson&rg=100		нет читаемой выдачи	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/search?ln=en&f=&p=Conimbriga&of=recjson&rg=100		нет читаемой выдачи	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/search?ln=en&f=&p=Aeminium&of=recjson&rg=100		нет читаемой выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Hydatius&rows=100	0	счётчик выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Visigothic%20Portugal&rows=100	5	счётчик выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Qulumbriya&rows=100	0	счётчик выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Colimbriam&rows=100	0	счётчик выдачи	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/search/?q=Almansor%20Coimbra&rows=100	0	счётчик выдачи	
+переход	archive.org	https://archive.org/metadata/ChronicaMinoraIi		описание издания	
+переход	archive.org	https://archive.org/metadata/chronicaminorasa11momm		описание издания	
+переход	archive.org	https://archive.org/metadata/gpl_5136690		описание издания	
+переход	archive.org	https://archive.org/metadata/idatiiepiscopic00ramgoog		описание издания	
+переход	archive.org	https://archive.org/metadata/IdatiiEpiscopiChroniconEtFastiConsu		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_tFZ0_9tW9S0C		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_w-NT2rGacWQC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_r6iEgvQdujoC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_KYuLvpcxEqgC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_iF5Y1aGkxgAC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_8XSEaJ4xXuYC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_9cvwrwfIYwMC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_8FDD_B9vV_EC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_ehTX46wjTPUC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_tAQo7aUwxhIC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_LIy1mZRvOHwC		описание издания	
+переход	archive.org	https://archive.org/metadata/historiabrevedec00brit		описание издания	
+переход	archive.org	https://archive.org/metadata/newdatafromhist98gasp		описание издания	
+переход	archive.org	https://archive.org/metadata/coimbra-antiga-ponte-do-ac-ude		описание издания	
+переход	archive.org	https://archive.org/metadata/coimbraantigaemo00figu		описание издания	
+переход	archive.org	https://archive.org/metadata/portugaliae-monumenta-historica-scriptores-v.-1-fasc.-2		описание издания	
+переход	archive.org	https://archive.org/metadata/portugaliae-monumenta-historica-scriptores-vol-1-fasc-2-text		описание издания	
+переход	archive.org	https://archive.org/metadata/portugaliae-monumenta-historica-scriptores-volume-1-fasc-1		описание издания	
+переход	archive.org	https://archive.org/metadata/portugaliae-monumenta-historica-scriptores-vol-1-fasc-3_202407		описание издания	
+переход	archive.org	https://archive.org/metadata/portugaliae-monumenta-historica-scriptores-vol-1-fasc-3		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_9pYsAAAAYAAJ		описание издания	
+переход	archive.org	https://archive.org/metadata/coleccindecnone00ramigoog		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_0Mj41Zl8U58C_2		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_P5wsAAAAYAAJ		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_G8EMAAAAIAAJ		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_JzCWo7ROKXoC		описание издания	
+переход	archive.org	https://archive.org/metadata/bub_gb_0Mj41Zl8U58C_3		описание издания	
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:320530/PDF/		PDF в библиотеке	../library/conimbriga/dissertations/world-239f/urbanus-2013-settlement.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:102/PDF/		PDF вне отбора	
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:674283/PDF/		PDF в библиотеке	../library/conimbriga/dissertations/world-239f/gosner-2016-mining.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:919077/PDF/		PDF в библиотеке	../library/coimbra/dissertations/world-239f/dykstra-2019-exhibiting.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:841974/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/morujao-2006-see-chancery.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:842177/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/fonseca-2007-university.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:811946/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/campos-2018-viseu.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:947074/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/garrido-2019-magalhaes.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:833712/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/ejph-2003-masters.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:841976/PDF/		PDF в библиотеке	../library/coimbra/articles/world-239f/ejph-2006-phd.pdf
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:11379/PDF/		PDF вне отбора	
+проверка файла	repository.library.brown.edu	https://repository.library.brown.edu/storage/bdr:841981/PDF/		PDF вне отбора	
+переход	collections.lib.uwm.edu	https://collections.lib.uwm.edu/digital/api/singleitem/collection/agdm/id/33263/size/full/!2800,2800/0/default.jpg		получен ответ, без подтверждённого счётчика	
+переход	collections.lib.uwm.edu	https://collections.lib.uwm.edu/digital/iiif/agdm/33263/info.json		получен ответ, без подтверждённого счётчика	
+переход	calisphere.org	https://calisphere.org/item/61601a697926ee7c5efeb77e3098d179/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/b6b98ab9d2e8cd6f280661a5fd524dde/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/fa19b3e76cd22a3b8120870db9194613/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/4fda15bf817ac7ec5f1ac7d3f443916f/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/dc93326601f3f3b118ceaba7c94e08f9/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/11cebbebcc6c778c982309fe5cfe71e5/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/56faa6a6c94f73d973153393647ada47/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/631432205b16eb7c0a09b46ca735899b/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/9298e322b2f35850e4f4f7ec8dbeefaf/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/ffd4545843fd7133bfdf4d3c2eebf58b/		нет читаемой выдачи	
+переход	calisphere.org	https://calisphere.org/item/8fdda04b35081962c9223bf2e336c4f7/		нет читаемой выдачи	
+переход	www.canadiana.ca	https://www.canadiana.ca/view/oocihm.47000		получен ответ, без подтверждённого счётчика	
+переход	www.canadiana.ca	https://www.canadiana.ca/view/oocihm.46818		получен ответ, без подтверждённого счётчика	
+переход	www.canadiana.ca	https://www.canadiana.ca/view/oocihm.49040		получен ответ, без подтверждённого счётчика	
+переход	www.canadiana.ca	https://www.canadiana.ca/view/oocihm.37441		получен ответ, без подтверждённого счётчика	
+переход	www.canadiana.ca	https://www.canadiana.ca/view/oocihm.47727		получен ответ, без подтверждённого счётчика	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:320530/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:102/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:674283/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:919077/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:841974/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:842177/PDF/		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr:811946/PDF/		вместо PDF другой ответ	
+переход	collections.lib.uwm.edu	https://collections.lib.uwm.edu/digital/api/singleitem/collection/agdm/id/33263		получен ответ, без подтверждённого счётчика	
+переход	www.cca.qc.ca	https://www.cca.qc.ca/en/search/details/collection/object/493686		получен ответ, без подтверждённого счётчика	
+переход	www.cca.qc.ca	https://www.cca.qc.ca/en/search/details/collection/object/524378		получен ответ, без подтверждённого счётчика	
+переход	www.cca.qc.ca	https://www.cca.qc.ca/en/search/details/library/publication/863553184		получен ответ, без подтверждённого счётчика	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/items/bdr:841974/		получен ответ, без подтверждённого счётчика	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/api/items/bdr:841974/datastreams/PDF/content/		ответ не получен или отказ	
+проверка файла	tile.loc.gov	https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/82/96/2020718296/2020718296.pdf		PDF в библиотеке	../library/portugal/books/town/marado-arquitetura-conventual-e-cidade-medieval-a-formacao-e-os-impactos-town-marado.pdf
+проверка файла	tile.loc.gov	https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/79/09/2020717909/2020717909.pdf		PDF в библиотеке	../library/coimbra/books/world-239f/lopes-castro-2008-ferrer.pdf
+проверка файла	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/record/286011/files/991072829159706532_C046025521.pdf		PDF в библиотеке	../library/coimbra/journals/world-239f/bulletin-1930-lorvao-planches.pdf
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr%3A11379/PDF/?embed=true		вместо PDF другой ответ	
+переход	repository.library.brown.edu	https://repository.library.brown.edu/studio/item/bdr%3A841981/PDF/		вместо PDF другой ответ	
+проверка файла	resources.metmuseum.org	https://resources.metmuseum.org/resources/metpublications/pdf/Spain_1000_1200_Art_at_the_Frontiers_of_Faith.pdf		PDF вне отбора	
+переход	papyrus.bib.umontreal.ca	https://papyrus.bib.umontreal.ca/xmlui/bitstream/1866/20019/2/Crepin_Magali_2017_memoire.pdf		вместо PDF другой ответ	
+переход	papyrus.bib.umontreal.ca	https://papyrus.bib.umontreal.ca/xmlui/bitstream/handle/1866/4976/Kabani_Dorra_2010_memoire.pdf		вместо PDF другой ответ	
+переход	papyrus.bib.umontreal.ca	https://papyrus.bib.umontreal.ca/xmlui/bitstream/1866/10832/4/MIHAI_Adrian_2013_These.pdf		вместо PDF другой ответ	
+переход	maps.lib.utexas.edu	https://maps.lib.utexas.edu/maps/europe/spain_pol_1982.pdf		вместо PDF другой ответ	
+переход	maps.lib.utexas.edu	https://maps.lib.utexas.edu/maps/europe/spain_rel_1982.pdf		вместо PDF другой ответ	
+переход	cmuntz.hosted.uark.edu	https://cmuntz.hosted.uark.edu/classes/late-antiquity/ewExternalFiles/Hydatius_Chronicle.pdf		ответ не получен или отказ	
+проверка файла	pioneersgallery.ca	https://pioneersgallery.ca/fdsrtefr/2017/07/O-Milenio_1999-01-22_Issue-10.pdf		PDF в библиотеке	../library/coimbra/journals/world-239f/o-milenio-1999-01-22.pdf
+переход	drc.usask.ca	https://drc.usask.ca/projects/ark/public/public_location.php?id=1888		ответ не получен или отказ	
+переход	www.davidrumsey.com	https://www.davidrumsey.com/luna/servlet/view/all/where/Coimbra%2B%28Portugal%29/		нет читаемой выдачи	
+переход	www.davidrumsey.com	https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~292349~90066959%3A93--Mapa-General-Del-Reyno-De-Portu		нет читаемой выдачи	
+переход	www.getty.edu	https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7010814		получен ответ, без подтверждённого счётчика	
+переход	www.getty.edu	https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=wien&nation=Austria&place=&subjectid=7031751		получен ответ, без подтверждённого счётчика	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/83db5c94c528af8acce05782aa2ef39c		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/90c158f66d02178aa5265589b802af9d		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/0c63b20c3ac4049b18b453511b7d2cbc		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/f3f6395370a0331a97063b8dac7d4131		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/0c40d6011c07336c0ec738bf4d2be7df		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/76651b43816f4a38997d0a081078c91c		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/6212b7968e07bcc2bff8c50138627bcb		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/dcd2ad7991aaff020354abe4453ee922		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/633f32c8066c4373f66500ca45b920c1		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/7be535dcf5af9cc120d77c926565d34e		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/crop/210x210/2515/e760127cae45021a135f067a8e1bedbd		JPEG, просмотр	
+переход	calisphere.org	https://calisphere.org/item/61601a697926ee7c5efeb77e3098d179/?format=json		нет читаемой выдачи	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/search?ln=en&f=&p=Coimbra&of=recjson		получен ответ, без подтверждённого счётчика	
+переход	digicoll.lib.berkeley.edu	https://digicoll.lib.berkeley.edu/api/records?q=coimbra		ответ не получен или отказ	
+переход	calisphere.org	https://calisphere.org/collections/2515/		нет читаемой выдачи	
+переход	oac.cdlib.org	https://oac.cdlib.org/search?query=Coimbra		нет читаемой выдачи	
+переход	www.canadiana.ca	https://www.canadiana.ca/manifest/oocihm.47000		ответ не получен или отказ	
+переход	www.canadiana.ca	https://www.canadiana.ca/search/?q1=Conimbriga&field1=fulltext&count=50	5	счётчик выдачи	
+скан или зеркало	is.muni.cz	https://is.muni.cz/th/t1oh1/O_periodo_islamico_em_Portugal_e_o_seus_vestigios_na_toponimia_do_pais.pdf		сверено SHA-256	../library/coimbra/dissertations/world-239f/goia-2011-toponimia.pdf
+скан или зеркало	www.dlib.si	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF		сверено SHA-256	../library/coimbra/articles/world-239f/fonseca-1995-chronicas.pdf
+скан или зеркало	archive.org	https://archive.org/download/espaasagradathea14flre/espaasagradathea14flre.pdf		сверено SHA-256	../library/coimbra/books/world-239f/florez-1786-espana-sagrada-xiv.pdf
+скан или зеркало	archive.org	https://archive.org/download/espaasagradate14madr/espaasagradate14madr.pdf		сверено SHA-256	../library/coimbra/books/world-239f/florez-1905-espana-sagrada-xiv.pdf
+скан или зеркало	impactum-journals.uc.pt	https://impactum-journals.uc.pt/diaita/article/download/14898/11020		сверено SHA-256	../library/conimbriga/articles/world-239f/buraca-2025-in-vino-veritas.pdf
+скан или зеркало	dspace.uevora.pt	https://dspace.uevora.pt/rdpc/bitstream/10174/40471/1/Artigo%20Publicado%20DIAITA.pdf		сверено SHA-256	../library/conimbriga/articles/world-239f/buraca-2025-in-vino-veritas.pdf
+скан или зеркало	repositorio-aberto.up.pt	https://repositorio-aberto.up.pt/bitstream/10216/173655/2/766556.pdf		сверено SHA-256	../library/conimbriga/articles/world-239f/buraca-2025-in-vino-veritas.pdf
+скан или зеркало	ia801009.us.archive.org	https://ia801009.us.archive.org/3/items/chronicaminorasa11momm/chronicaminorasa11momm.pdf		сверено SHA-256	../library/conimbriga/books/world-239f/mommsen-1894-chronica-minora-ii.pdf
+скан или зеркало	ia800902.us.archive.org	https://ia800902.us.archive.org/28/items/coimbraantigaemo00figu/coimbraantigaemo00figu.pdf		сверено SHA-256	../library/coimbra/books/us/figueiredo-1886-coimbra-antiga-e-moderna.pdf
+скан или зеркало	collections.lib.uwm.edu	https://collections.lib.uwm.edu/digital/iiif/agdm/33263/full/3000,/0/default.jpg		сверено SHA-256	../library/coimbra/maps/images/world-239f/foz-1943-carta-64.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273664		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-university-patio-and-porta-ferrea-world-308.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273669		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-via-latina-and-tower-world-310.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273668		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-via-latina-front-world-309.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273662		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-se-velha-high-altar-world-311.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273665		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-se-velha-west-door-with-boys-world-312.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273667		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-se-velha-west-front-with-boys-world-313.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273670		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-machado-de-castro-and-se-nova-with-garden-world-315.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273666		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-machado-de-castro-and-se-nova-from-the-west-world-314.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273672		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-mondego-and-santa-clara-side-from-the-hill-world-318.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273671		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-mondego-upstream-from-the-hill-world-317.jpg
+фотографии	Berkeley	https://digicoll.lib.berkeley.edu/record/273663		серия Bonney, совпадает размер, без сверки SHA	../library/coimbra/photos/images/world/1940-bonney-camoes-monument-world-316.jpg
+статья	Universidade de Coimbra	https://doi.org/10.14195/1647-8657_25_1		есть метаданные, полный текст не получен	Серая керамика Конимбриги и Санта-Олайи

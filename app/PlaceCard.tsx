@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Lang } from '@/i18n/messages';
+import { displayYear } from '@/i18n/languages';
 import { CARD, UI, say } from '../lib/texts';
 import { Panel, SURENESS } from './Panel';
 import { tellIn, type Card, type Fact, type Moment, type Sure, type Text } from '../lib/town/cards';
@@ -10,8 +11,8 @@ import { tellIn, type Card, type Fact, type Moment, type Sure, type Text } from 
 
 const SURE_COLOR: Record<Sure, string> = { document: SURENESS.known, scholar: SURENESS.restored, press: SURENESS.restored, legend: SURENESS.guess, guess: SURENESS.guess };
 const bare = { border: 0, background: 'none', color: 'inherit', padding: 0, cursor: 'pointer' } as const;
-const yearOf = (year: number, lang: Lang) => year < 0 ? say(CARD.bc, lang, { year: -year }) : String(year);
-const when = (m: { year: number; until?: number; about?: boolean }, lang: Lang) => `${m.about ? `${say(CARD.about, lang)} ` : ''}${yearOf(m.year, lang)}${m.until ? `–${m.until}` : ''}`;
+const yearOf = (year: number, lang: Lang) => year < 0 ? say(CARD.bc, lang, { year: -year }) : displayYear(year, lang);
+const when = (m: { year: number; until?: number; about?: boolean }, lang: Lang) => `${m.about ? `${say(CARD.about, lang)} ` : ''}${yearOf(m.year, lang)}${m.until ? `–${yearOf(m.until, lang)}` : ''}`;
 
 // Dated descriptions for estates with no documented period of prosperity.
 const estateView: Record<string, number> = {

@@ -1,4 +1,4 @@
-import type { Builder } from '../build.ts';
+import type { Builder, MeshKit } from '../build.ts';
 import { upright } from '../glazing.ts';
 import { santaCruzForecourt } from './cruzForecourt.ts';
 import { santaCruzWalls } from './cruzWalls.ts';
@@ -85,15 +85,77 @@ const FRONTS: Record<string, (f: Facade, foot: number, ground: (x: number, z: nu
     },
 };
 
+// Rua Martins de Carvalho, survey 74. The grey cover and the low aisle
+// against the south wall are visible in 2021–25, not on the old plans.
+function currentAisle(kit: MeshKit, ground: Parameters<Builder>[2], detail: Detail, foot: number) {
+  const outer=8.6, end=15.45, rad=outer-OUT;
+  const side=facade(kit,outer,0,1,0);
+  const lights=[6.45,12.05].map(u=>hole(u,2.52,ground(outer,-u)+.68,6.52));
+  kit.material='white';
+  pierced(side,rad,end,foot,8.12,[lights],detail,{trim:STONE,reveal:STONE,back:'glass',depth:.45,w:.21});
+  if(detail===0) for(const q of lights) {
+    kit.material='iron';
+    for(const a of [-.84,-.42,0,.42,.84]) side.block(q.u+a-.026,q.u+a+.026,q.y0,
+      q.spring+Math.sqrt(q.half*q.half-a*a),-.45,-.39);
+    for(const y of [q.y0+.65,q.spring]) side.block(q.u-q.half,q.u+q.half,y,y+.055,-.45,-.39);
+    kit.material=STONE;side.block(q.u-1.51,q.u+1.51,q.y0-.15,q.y0,0,.19);
+  }
+  kit.material='white';
+  side.block(rad,end,8.12,8.75,-.21,0);
+  kit.material=STONE;
+  side.block(rad,end,7.89,8.12,-.22,.13);
+  side.block(rad,end,8.75,8.86,-.25,.09);
+  if(detail===0) for(let j=0;j<20;j++){
+    kit.material='stoneDark';
+    side.fill(hole(rad+.35+j*.67,.47,8.16,8.69),.012,6);
+  }
+  kit.material='lead';flat(kit,[OUT,-end,outer,-rad],8.17);
+  kit.material='white';kit.box(7.84,-10.65,8.12,10.38,.29,.32);
+  kit.material=STONE;kit.box(7.84,-10.65,10.38,10.51,.39,.42);
+  // Quarter-round lead hood and glazed frames on the corner of the square.
+  const n=detail===2?4:9,step=Math.PI/2/n;
+  const p=(angle:number,y:number,r:number)=>v3(OUT+r*Math.sin(angle),y,-rad+r*Math.cos(angle));
+  for(let j=0;j<n;j++){
+    const a=step*j,b=a+step,t=(a+b)/2,c=p(t,0,rad*Math.cos(step/2)),w=rad*Math.sin(step/2);
+    const f=facade(kit,c.x,c.z,Math.sin(t),Math.cos(t));
+    kit.material=STONE;f.panel(-w,w,foot,2.02,0);
+    kit.material='glass';f.panel(-w,w,2.02,4.1,0);
+    kit.material='lead';
+    if(detail<2){
+      f.block(-w,-w+.068,2.02,4.12,-.04,.05);
+      f.block(-w,w,3.52,3.6,-.04,.05);
+    }
+    f.block(-w,w,4.1,4.29,-.06,.08);
+    kit.quad(p(a,4.29,rad),p(b,4.29,rad),p(b,5.04,.49),p(a,5.04,.49),v3(0,1,0));
+    kit.fan([p(a,5.04,.49),p(b,5.04,.49),p(0,5.04,0)],v3(0,1,0));
+  }
+  kit.material='white';facade(kit,OUT,-rad,0,1).panel(0,rad,4.29,8.75,0);
+  kit.material='lead';kit.box(0,-7.72,EAVES-.02,12.68,OUT+.05,7.73);
+  if(detail===0) for(let j=1;j<24;j++) kit.box(-OUT+j*.56,-7.72,12.68,12.715,.019,7.7);
+  wing(kit,[-4.3,-23.5,.9,-15.45],12.64,12.85,ground,detail,
+    {faces:'bl',tile:'lead',long:'z',ends:['open','open'],over:.07,foot});
+  wing(kit,[.9,-23.5,OUT,-15.45],12.8,14.23,ground,detail,
+    {faces:'bl',tile:'tileOld',long:'z',ends:['hip','hip'],over:.15,foot});
+  kit.material='white';
+  pierced(facade(kit,OUT,-19.475,1,0),-4.025,4.025,foot,12.8,
+    [[-2.6,.4,3.2].map(u=>hole(u,.9,5.58,6.98,0))],detail,{back:'glass',trim:STONE,w:.14,depth:.25});
+  kit.material='white';kit.box(8.35,-15.52,foot,8.75,.26,.07);
+  facade(kit,OUT,-15.45,0,-1).panel(-rad,0,foot,8.75,0);
+}
+
 /** look: front ('slits' | 'baroque' | 'shops' | 'cafe'). The front's left end stands behind the south tower of Santa Cruz. */
-export const saoJoaoCruz: Builder = (kit, it, ground, detail) => {
-  const state = String(it.look?.front ?? 'slits'), nave: Box = [-OUT, -14.4, OUT, 0], foot = under(ground, [-OUT, -23.5, OUT, 0]), old = state === 'slits', wall = 'white';
+export const saoJoaoCruz: Builder = (kit, it, ground, detail, year) => {
+  const state = String(it.look?.front ?? 'slits'), foot = under(ground, [-OUT, -23.5, OUT, 0]), old = state === 'slits', wall = 'white';
+  const present=year===2026 && state==='cafe';
+  const nave: Box = [-OUT, present ? -15.45 : -14.4, OUT, 0];
   for (const [i, { f, half }] of boxFaces(kit, ...nave).entries()) {
     kit.material = wall;
     if (i === 0) FRONTS[state](f, foot, ground, detail);
+    else if (present && i===1) f.panel(-half,half,foot,EAVES,0);
     else pierced(f, -half, half, foot, EAVES, i === 1 ? [[-3.6, 1.6].map((u) => old ? hole(u, 0.5, 7, 9) : hole(u, 1.1, 7.4, 9.4, 0))] : [], detail, { back: 'glass', trim: STONE, w: 0.16, depth: 0.3 });
     if (detail < 2) { kit.material = STONE; f.block(-half, half, EAVES - 0.32, EAVES - 0.02, 0, 0.26); if (i === 0) f.block(half - 0.75, half, foot, EAVES - 0.32, 0, 0.1); if (i === 1) f.block(-half, -half + 0.75, foot, EAVES - 0.32, 0, 0.1); }
   }
+  if (present) return currentAisle(kit,ground,detail,foot);
   // before the café its roof climbed from the street to the wall of the monastery's nave, its ridge square to it, some 17.7 m over that church's sill (photographs of 1869 and about 1880); how it ended on the south, a guess
   if (state === 'cafe') tiled(kit, nave, EAVES, 14.9, 'z', detail, { ends: ['hip', 'hip'], tile: 'tileOld', over: 0.42 }); else tiled(kit, nave, EAVES, 16.9, 'x', detail, { ends: ['gable', 'hip'], tile: 'tileOld', over: 0.42 });
   // the small chancel, the vestry and the low house behind them

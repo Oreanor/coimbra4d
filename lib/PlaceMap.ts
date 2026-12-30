@@ -1,7 +1,11 @@
+import { pin, bindFixedTiles } from './viewer/fixedTiles.ts';
+import { linkFirstFrame } from './viewer/firstFrame.ts';
+import { Pace } from './viewer/Pace.ts';
+export { Pace };
 import { LandRanges } from './visibleRanges.ts';
 import * as THREE from 'three';
 import { ThreeMap, type ThreeMapOptions } from '../src/world3d/map/ThreeMap.ts';
-import type { WorldTiles } from '../src/world3d/map/WorldTiles.ts';
+
 import type { MapReader } from './maps/reader.ts';
 import type { GraphicsLook } from '../src/game/graphicsQuality.ts';
 import type { SkyView } from '../src/world3d/map/sky.ts';
@@ -11,8 +15,7 @@ import type { SeasonMode } from '../src/world3d/seasons.ts';
 import { lngFrom01, latFrom01, mercatorPerMeter, mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
 import { skyUniforms } from '../src/world3d/map/shaders/skyLight.ts';
 import type { LngLat } from '../src/world3d/mercator.ts';
-import { NEAR_ZOOM } from './coimbra.ts';
-import { tilesAround } from '../src/world3d/tiles/tilePlan.ts';
+
 import { FarLand, OPEN_AIR, OPEN_SIGHT } from './FarLand.ts';
 import { PlantField, StillShade } from './PlantField.ts';
 import { CloudSky } from './CloudSky.ts';
@@ -24,15 +27,18 @@ import { dressGround } from './looks/ground.ts';
 import { dressWater } from './looks/water.ts';
 import { Meadow } from './looks/meadow.ts';
 import { FILM, calmNight, glowIn } from './looks/night.ts';
-import { summerStars } from './looks/stars.ts';
+import { naturalGrade } from './looks/surfaces.ts';
+import type { Grade } from '../src/world3d/map/postFx.ts';
+import { snapshotStars } from './looks/stars.ts';
 import { YardLook } from './looks/yards.ts';
-import { by, type Level } from './looks/level.ts';
+export { lookOf } from './looks/level.ts';
+import { SIGHT, lookOf, by, type Level } from './looks/level.ts';
 
 // The game's map with a land of its own instead of today's world: a small one, all of it there at once, and open to
 // the horizon. Everything it needs is settled from here on the map it makes for itself: the engine's files know nothing of it, and
 // the game is as it was. What it reaches into is named in `Inside`; tests/engine.test.ts says when the engine has renamed any of it.
 
-export type PlaceOptions = Omit<ThreeMapOptions, 'dem'> & {
+export type PlaceOptions = Omit<ThreeMapOptions, 'dem' | 'sharedRenderer'> & {
   reader?: MapReader;
   /** `tiles` and `dem` {z}/{x}/{y} within `reach` m of `at`, the `plants` on them and the sheet of their `leaves`, and `far` the land from there to the horizon */
   place: { year: number; tiles: string; dem: string; plants: string; leaves: string; at: LngLat; reach: number; far: string; /** how high the river's plain lies there, m over the sea */ plain?: number };
@@ -54,9 +60,6 @@ export type Inside = {
   nightGlow: number;
   cityGlow: { at: (at: LngLat) => number };
   origin: { x01: number; y01: number; lat: number };
-  renderer: THREE.WebGLRenderer;
-  canvas: HTMLCanvasElement;
-  cleanups: (() => void)[];
   sceneCamera: THREE.Camera;
   keepForMirror: () => void;
   streamBurst: boolean;
@@ -79,48 +82,12 @@ type Ahead = { sent: unknown[]; keepsUp: (since: number) => boolean; add: (gl: W
 /** … and of the tiles'. */
 export type InsideTiles = { request: (key: string, tile: unknown, lite?: boolean, past?: string) => void; receive: (worker: number, message: { data?: { lite?: boolean } }) => void; pending: { size: number }; load: number[]; workers: Worker[]; workerReady: boolean[]; startWorker: (index: number) => void; fetchBytes: (url: string, kind: 'vector' | 'dem', job: number) => Promise<ArrayBuffer | null>; template: string | null; speed: number; compactUntil: number; allHands: boolean; reachMore: number; densityMore: number; vegetation: { forests: (THREE.Object3D & { choose: () => void })[] }; tiles: Map<string, { surfaces: THREE.BufferGeometry[] }>; groundMat: THREE.ShaderMaterial; overlayMats: THREE.ShaderMaterial[]; waterMat: THREE.ShaderMaterial };
 
-/** The tiles are loaded round a point so far before a player who stands, m (WorldTiles.update): it is taken off again. */
-const AHEAD = 520, DEGREE = 111_320;
-
-/** The picture has about as many points as this however big the window is, by level: what the graphics chip has time for. */
-const POINTS = { low: 1366 * 768, medium: 1920 * 1080, high: Infinity } as const;
-/** … and no more than this many to a point of the page, nor fewer than the other */
-const FINEST = 1.5, COARSEST = 0.6;
-
-/**
- * What of the engine's richest look each level has. The shadows of what stands still are drawn by StillShade, so the engine draws
- * none. On the middle level the edges are smoothed in the last pass: four samples a point were a quarter of the laptop's whole frame.
- * The engine's lawns and what it hangs on its houses are not wanted at all: hidden behind the meadow, the lawns were still drawn from above
- * for every few metres the eye went.
- */
-export function lookOf(level: Level, most: GraphicsLook, width: number, height: number): GraphicsLook {
-  const ratio = Math.min(level === 'high' ? most.pixelRatio : FINEST, Math.max(COARSEST, Math.sqrt(POINTS[level] / Math.max(1, width * height))));
-  const rich = { ...most.rich, groundCover: { radius: 0, density: 0 }, trim: { reach: 0, parts: 0 } }, medium = level === 'medium';
-  const look: GraphicsLook = { ...most, pixelRatio: ratio, shadows: 'off', multisample: level === 'high', rich };
-  if (level === 'high') return look;
-  return { ...look, anisotropy: medium ? 8 : 4, bloomDivisor: medium ? 2 : 4, rich: { ...rich,
-    mirrorSteps: medium ? 12 : 0, occlusion: medium ? 8 : 0, shafts: medium, glowLevels: medium ? 5 : 0 } };
-}
-
 /** the card is waited for behind the plate no longer than this, ms */
 const PATIENCE = 2500;
 
 const none = () => {};
 /** for a map whose pictures are nobody's to wait for (but it is not open before its first shadows are drawn: `since` is never till then) */
 const NOT_WAITED: Ahead = { sent: [], keepsUp: (since) => since < Infinity, add: none, full: () => false, forget: none };
-
-/** The next map that asks a new canvas for its context gets this one: two maps on one card's context share its shaders, and one picture can be made of both. */
-function lend(gl: WebGL2RenderingContext) {
-  const kind = HTMLCanvasElement.prototype, own = kind.getContext, back = () => { if (kind.getContext === lent) kind.getContext = own; };
-  const lent = function (this: HTMLCanvasElement, id: string, ...more: unknown[]) {
-    if (id !== 'webgl2') return (own as (...all: unknown[]) => unknown).call(this, id, ...more);
-    back();
-    return gl;
-  } as typeof own;
-  kind.getContext = lent;
-  queueMicrotask(back);
-}
-const pin = (on: object, key: string, value: unknown) => Object.defineProperty(on, key, { configurable: true, enumerable: true, get: () => value, set: () => {} });
 
 export class PlaceMap extends ThreeMap {
   /** why the far land or the plants did not come */
@@ -151,8 +118,7 @@ export class PlaceMap extends ThreeMap {
   protected readonly reader?: MapReader;
   constructor(options: PlaceOptions) {
     const { place, level = 'medium', beside, reader, ...rest } = options;
-    if (beside) lend((beside as unknown as Inside).renderer.getContext() as WebGL2RenderingContext);
-    super({ ...rest, center: rest.center ?? place.at, dem: place.dem, ownTiles: true,
+    super({ ...rest, sharedRenderer: beside?.renderer, center: rest.center ?? place.at, dem: place.dem, ownTiles: true,
       prebuiltTile: reader ? ({ z, x, y }) => reader.tile([z, x, y].join('/')) : undefined });
     this.place = place;
     this.reader = reader;
@@ -160,46 +126,14 @@ export class PlaceMap extends ThreeMap {
     this.level = level;
     const inside = this as unknown as Inside, world = this.world, tiles = world as unknown as InsideTiles;
     PlaceMap.alive++;
-    if (beside) this.join(beside);
     this.clouds = beside?.clouds ?? new CloudSky();
     this.clouds.users++;
     this.heaven = beside ? this.clouds.twin() : this.clouds.mesh;
 
-    // ---- its own tiles, always the same ones, wherever the eye is ----
-    pin(tiles, 'template', place.tiles);
-    // Built as the engine builds its distant ones, with each corner of the ground's cover kept once: what those leave out (roads, houses, what stands in a street) these have not got.
-    // Each fixed map asks for a burst of adjacent files. Some spend more than
-    // the driving engine's usual 15 seconds in the browser's connection queue.
-    world.tileFetchTimeoutMs = 120_000;
-    const { request, receive } = tiles;
-    tiles.request = (key, tile, _lite, past) => request.call(world, key, tile, true, past);
-    tiles.receive = (worker, message) => {
-      if (message.data) message.data.lite = false;
-      receive.call(world, worker, message);
-      if (worker < 0 && message.data) { this.loadedTiles++; this.triggerRepaint(); }
-    };
-    // (nor are the lights of today's towns asked for)
     inside.cityGlow.at = () => 0;
-    // nothing is put off for a frame's sake: all of it comes in before anything is shown
-    pin(tiles, 'allHands', true);
-    for (const still of ['speed', 'compactUntil', 'reachMore', 'densityMore']) pin(tiles, still, 0);
-    world.options.loadRadius = place.reach;
-    world.options.unloadRadius = 0;
-    // (the engine takes a file that is not there for open sea; of these every one must be there, or the town would stand on a hole)
-    const files = new Set(tilesAround(place.at, place.reach, NEAR_ZOOM).flatMap(({ tile: { x, y, z } }) => [place.tiles, place.dem].map((path) => path.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y))))), fetchBytes = tiles.fetchBytes.bind(world);
-    tiles.fetchBytes = (url, kind, job) => {
-      const file = fetchBytes(url, kind, job);
-      file.then((bytes) => {
-        if (bytes?.byteLength) this.receivedFiles.add(url);
-        else if (files.has(url)) { this.farError ??= new Error(`not there: ${url}`); this.triggerRepaint(); }
-      }, none);
-      return file;
-    };
-    const update = world.update.bind(world), middle: LngLat = [place.at[0], place.at[1] - AHEAD / DEGREE], all = { at: place.at, radius: place.reach };
-    world.update = ((focus, _heading, burst, _screen, calm, _player, _destination, _flight, starting, busy) =>
-      update(burst ? place.at : middle, 0, burst, undefined, calm, focus, all, 0, starting, busy)) as WorldTiles['update'];
-    const cull = world.cullBeyond.bind(world);
-    world.cullBeyond = (at) => cull(at, OPEN_SIGHT);
+    bindFixedTiles(world, tiles, place, this.receivedFiles,
+      () => { this.loadedTiles++; this.triggerRepaint(); },
+      error => { this.farError ??= error; this.triggerRepaint(); });
 
     // ---- the land beyond ----
     this.far = new FarLand(inside.uniforms, place.far, (error) => {
@@ -211,12 +145,12 @@ export class PlaceMap extends ThreeMap {
     const origin = world.setOrigin.bind(world);
 
     // ---- its own plants in place of today's ----
-    this.plants = new PlantField(inside.uniforms, place, inside.renderer.extensions.has('WEBGL_multi_draw'), (error) => {
+    this.plants = new PlantField(inside.uniforms, place, this.renderer.extensions.has('WEBGL_multi_draw'), (error) => {
       if (!error && this.linking) this.prepareShaders(this.plants.group);
       this.farError ??= error ?? null;
       this.shade.touched();
       this.triggerRepaint();
-    });
+    }, SIGHT[level]);
     inside.scene.add(this.plants.group);
     this.shade = new StillShade(inside.uniforms, level, (clip, closeness, camera) => { this.lit(clip, camera); return this.plants.cast(clip, closeness); });
     inside.shadowTouched = () => this.shade.touched();
@@ -227,7 +161,7 @@ export class PlaceMap extends ThreeMap {
       const eye = inside.uniforms.uCameraPos.value, { cameraMercator: at } = this.camera;
       land = this.groundAt([lngFrom01(at.x), latFrom01(at.y)], null) ?? land;
       // from very high up they are too small to see
-      this.shade.update(inside.renderer, inside.scene, eye, land, sunny.value, this.shadowSun().share * (1 - THREE.MathUtils.smoothstep(above, 900, 1500)));
+      this.shade.update(this.renderer, inside.scene, eye, land, sunny.value, this.shadowSun().share * (1 - THREE.MathUtils.smoothstep(above, 900, 1500)));
     };
     this.meadow = new Meadow(inside.uniforms, level, (lng, lat) => this.groundAt([lng, lat], null), this.yards);
     inside.scene.add(this.meadow.group);
@@ -241,7 +175,7 @@ export class PlaceMap extends ThreeMap {
     follow(inside.origin.x01, inside.origin.y01, 1 / mercatorPerMeter(inside.origin.lat));
     world.setOrigin = (x01, y01, metres) => { origin(x01, y01, metres); follow(x01, y01, metres); };
     const landView = new THREE.Frustum(), upload = world.onMesh;
-    const split = inside.renderer.extensions.has('WEBGL_multi_draw');
+    const split = this.renderer.extensions.has('WEBGL_multi_draw');
     world.onMesh = mesh => {
       upload(mesh);
       const { geometry, material, onBeforeRender, onAfterRender } = mesh;
@@ -286,13 +220,16 @@ export class PlaceMap extends ThreeMap {
     this.river = dressWater(tiles.waterMat, inside.uniforms, level, !!beside);
     this.looks = [landLook, this.yards, this.river];
     pin(inside, 'seasonMode', 'summer');
-    inside.shownTime = () => momentOf(this.hourNow(), place.at[0]);
+    inside.shownTime = () => momentOf(this.hourNow(), place.at[0], place.year);
     // (the engine has a T of its own, for its presets, and hears it first)
     pin(inside, 'timeHold', null);
     inside.setTimeMode = (mode) => mode;
     const glow = glowIn(place.year);
     let light = inside.lighting;
     Object.defineProperty(inside, 'lighting', { configurable: true, get: () => light, set: (it: Lighting | null) => { light = it && calmNight(calmEvening(it), glow); } });
+    const fx = inside.postFx as Inside['postFx'] & { setGrade(g: Grade): void };
+    const setGrade = fx.setGrade.bind(fx);
+    fx.setGrade = grade => setGrade(naturalGrade(grade));
     const finish = inside.postFx.finish.bind(inside.postFx);
     inside.postFx.finish = (renderer, night, ...rest) => {
       if (this.out === 'page') finish(renderer, night * FILM, ...rest);
@@ -309,7 +246,7 @@ export class PlaceMap extends ThreeMap {
     inside.skyEdge.step = (dt) => step(dt, OPEN_SIGHT, 0);
     pin(this.camera.state, 'minFarMeters', OPEN_SIGHT);
     const sky = inside.sky.update.bind(inside.sky);
-    const stars = summerStars(inside.sky.stars, inside.sky.dome.material, place.year);
+    const stars = snapshotStars(inside.sky.stars, inside.sky.dome.material);
     // clouds that stand still, in place of the game's (which drift, and throw drifting shadows)
     pin(inside.sky.clouds.mesh, 'visible', false);
     pin(inside.sky.clouds, 'shade', 0);
@@ -320,7 +257,7 @@ export class PlaceMap extends ThreeMap {
     inside.sky.update = (frame, light) => {
       const reach = OPEN_SIGHT * 0.98;
       sky({ ...frame, reach }, light);
-      stars(this.hourNow(), place.at[0], frame.at);
+      if (inside.sky.stars.visible) stars(inside.shownTime(frame.at[1], frame.at[0]), frame.at);
       blueOverhead(skyUniforms.uSkyZenith.value, light);
       if (this.isAside && !this.leads) this.clouds.seenFrom(frame.eye); else this.clouds.update(frame.renderer, frame.eye, reach, light, this.pace.calm);
       this.heaven.visible = this.clouds.ready;
@@ -355,52 +292,6 @@ export class PlaceMap extends ThreeMap {
   }
 
   private linking: (() => boolean) | null = null;
-  // Link the expensive offscreen passes together while the map files arrive.
-  // Waiting for uniforms on the first draw would serialize the driver work.
-  private linkFirstFrame(tiles: InsideTiles, inside: Inside) {
-    const { renderer } = inside, properties = renderer.properties;
-    const sample = new THREE.Mesh(new THREE.BufferGeometry(), this.clouds.startupPasses);
-    const sky = this.prepareShaders(sample);
-    sample.material = [tiles.groundMat, this.meadow.groundColour(tiles.groundMat), tiles.waterMat, this.river.edgeMaterial()];
-    const programs = new Set(this.prepareShaders(sample));
-    sample.material = this.meadow.overheadPasses;
-    this.prepareShaders(sample);
-    sample.geometry.dispose();
-    this.prepareShaders(this.heaven);
-    // The final pass targets the canvas. Its program key differs from the
-    // offscreen passes, so submit it with the same target as the first frame.
-    const { postFx } = inside, bound = renderer.getRenderTarget(), previous = postFx.quad.material;
-    try {
-      renderer.setRenderTarget(null);
-      postFx.quad.material = this.level === 'high' ? postFx.final : postFx.finalSmooth;
-      renderer.compile(postFx.scene, postFx.camera);
-    } finally {
-      postFx.quad.material = previous;
-      renderer.setRenderTarget(bound);
-    }
-    this.prepareShaders(this.meadow.group);
-    this.prepareShaders(inside.sky.dome);
-    const lighting = () => {
-      const [lng, lat] = this.camera.state.center;
-      return computeLighting(inside.shownTime(lat, lng), lat, lng);
-    };
-    // A lost context or a driver that never signals completion must not block startup.
-    const until = performance.now() + 8000;
-    let last = -Infinity;
-    return () => {
-      if (!programs.size) return false;
-      const now = performance.now();
-      if (properties !== renderer.properties || now >= until) return false;
-      if (now - last < 8) return true;
-      last = now;
-      for (const program of programs) if (program.isReady()) programs.delete(program);
-      if (!programs.size) return false;
-      this.bringIn();
-      if (sky.length && sky.every(p => p.isReady())) this.clouds.prepareSky(renderer, lighting);
-      return true;
-    };
-  }
-
   // ---- two maps on one canvas ----
 
   /** where its pictures go: on the page, into a picture of its own, or, while it is only made ready, nowhere */
@@ -410,22 +301,6 @@ export class PlaceMap extends ThreeMap {
   /** … and is the one of two that sees to what both have */
   leads = false;
   private own: Ahead | null = null;
-
-  /** Takes the place of the map's own canvas and renderer, which it had to make, with those of the other. */
-  private join(beside: PlaceMap) {
-    const inside = this as unknown as Inside, { canvas, renderer } = beside as unknown as Inside, { canvas: spare, renderer: idle } = inside;
-    if (idle.getContext() !== renderer.getContext()) throw new Error('two maps, two contexts');
-    inside.renderer = renderer; inside.canvas = canvas;
-    spare.remove();
-    idle.dispose();
-    renderer.resetState();
-    // (the engine listens on the canvas it has made)
-    for (const type of ['webglcontextlost', 'webglcontextrestored']) {
-      const tell = () => { spare.dispatchEvent(new Event(type)); };
-      canvas.addEventListener(type, tell);
-      inside.cleanups.push(() => canvas.removeEventListener(type, tell));
-    }
-  }
 
   /** From now on it draws only when it is asked to, and never on the page. */
   setAside() {
@@ -477,7 +352,8 @@ export class PlaceMap extends ThreeMap {
   }
   /** All the shaders its pictures may ask for, of what is out of view as well, and those they end with when they go into `to` and not on the page; true when they are made. */
   shadersInto(to: THREE.WebGLRenderTarget) {
-    const { postFx, renderer, scene, sceneCamera } = this as unknown as Inside, material = this.level === 'high' ? postFx.final : postFx.finalSmooth, bound = renderer.getRenderTarget();
+    const { renderer } = this;
+    const { postFx, scene, sceneCamera } = this as unknown as Inside, material = this.level === 'high' ? postFx.final : postFx.finalSmooth, bound = renderer.getRenderTarget();
     // The renderer is shared. Only wait for the programs used by these passes,
     // not every program of every year still held by the renderer.
     type Program = { isReady(): boolean };
@@ -509,14 +385,14 @@ export class PlaceMap extends ThreeMap {
   look(view: Parameters<ThreeMap['jumpTo']>[0]) { super.jumpTo(view); }
   /** Whether the next picture's turn has come, for a map that is aside but keeps the pace: asked once a tick. */
   turnFor(view: Parameters<ThreeMap['jumpTo']>[0]) {
-    const inside = this as unknown as Inside, gl = inside.renderer.getContext() as WebGL2RenderingContext, own = this.own!, now = tick();
+    const gl = this.renderer.getContext() as WebGL2RenderingContext, own = this.own!, now = tick();
     super.jumpTo(view);
     const behind = own.full(gl, performance.now()), { center: [lng, lat], zoom, pitch, bearing } = this.camera.state;
     this.pace.tick(now, own.sent.length, [lng, lat, zoom, pitch, bearing]);
     return !behind && this.pace.due(now);
   }
   /** The picture is given to the card. */
-  given() { this.own!.add((this as unknown as Inside).renderer.getContext() as WebGL2RenderingContext, performance.now()); this.pace.drawn(tick()); }
+  given() { this.own!.add(this.renderer.getContext() as WebGL2RenderingContext, performance.now()); this.pace.drawn(tick()); }
   /** the share of each side's points the card can draw */
   get sharpness() { return this.pace.scale; }
   get atRest() { return this.pace.calm; }
@@ -524,7 +400,7 @@ export class PlaceMap extends ThreeMap {
   set sparing(on: boolean) { this.pace.sparing = on; }
   /** pictures drawn so far */
   pictures = 0;
-  get gl() { return (this as unknown as Inside).renderer; }
+  get gl() { return this.renderer; }
 
   private most: GraphicsLook | null = null;
   /** `look`: the richest the engine has; the level takes of it what the machine can draw (lookOf). */
@@ -537,8 +413,8 @@ export class PlaceMap extends ThreeMap {
     (this as unknown as Inside).postFx.setMultisample(fit.multisample);
     // The look sets SCREEN_MIRROR. The meadow copies these defines on first use.
     const inside = this as unknown as Inside;
-    if (first && inside.renderer.extensions.has('KHR_parallel_shader_compile'))
-      this.linking = this.linkFirstFrame(this.world as unknown as InsideTiles, inside);
+    if (first && this.renderer.extensions.has('KHR_parallel_shader_compile'))
+      this.linking = linkFirstFrame(this, this.world as unknown as InsideTiles, inside, this.clouds, this.meadow, this.river, this.heaven, this.level);
   }
   private fitPoints() { const { width, height } = this.viewSize(); this.setPixelRatio(lookOf(this.level, this.most!, width, height).pixelRatio); }
 
@@ -633,7 +509,7 @@ export class PlaceMap extends ThreeMap {
     this.from = atOnce ? hour : this.hourNow();
     this.hour = hour;
     this.since = performance.now();
-    this.clouds.foresee(computeLighting(momentOf((hour + 1) % 24, this.place.at[0]), this.place.at[1], this.place.at[0]));
+    this.clouds.foresee(computeLighting(momentOf((hour + 1) % 24, this.place.at[0], this.place.year), this.place.at[1], this.place.at[0]));
     (this as unknown as Inside).timeRoll = {}; // (the engine then works the light out every frame)
     this.triggerRepaint();
   }
@@ -643,15 +519,13 @@ export class PlaceMap extends ThreeMap {
     return roll(this.from, this.hour, k);
   }
 
-  /** `stays`: another map goes on drawing on the canvas. */
   /** Let go of a few of its tiles, before it is removed for good: all of them at once was one long frame. True when none is left. */
   thin(few: number) {
-    const tiles = this.world as unknown as { tiles: Map<string, unknown>; unload: (key: string, live: unknown) => void; doomed: unknown[]; disposeResource: (it: unknown) => void }, free = () => { for (const it of tiles.doomed.splice(0)) tiles.disposeResource(it); };
-    for (const [key, live] of tiles.tiles) { if (!few--) { free(); return false; } tiles.unload(key, live); }
-    free();
-    return true;
+    return this.world.releaseTiles(few);
   }
-  remove(stays = false) {
+  /** Keep the renderer when another map goes on drawing on its canvas. */
+  override remove(stays = false) {
+    if (this.removedNow) return;
     this.removedNow = true;
     this.leaving.abort();
     this.reader?.close();
@@ -664,9 +538,7 @@ export class PlaceMap extends ThreeMap {
     for (const look of this.looks) look.dispose();
     this.heaven.removeFromParent();
     if (!--this.clouds.users) this.clouds.dispose();
-    const inside = this as unknown as Inside, { renderer } = inside;
-    if (stays) { inside.canvas = document.createElement('canvas'); inside.renderer = { dispose: none, getContext: () => renderer.getContext() } as unknown as THREE.WebGLRenderer; }
-    super.remove();
+    super.remove(stays);
   }
 }
 
@@ -674,137 +546,3 @@ export class PlaceMap extends ThreeMap {
 
 /** the time of the screen's present tick, ms: the same for all that is done in it */
 const tick = () => Number(document.timeline.currentTime ?? performance.now());
-
-/** no picture is asked for sooner after the last than this, ms, nor later, if the machine can do it */
-const SOONEST = 12, LATEST = 34.5;
-/** … or than this, where even the fewest points are too many for that */
-const LAST = 40;
-/** the pace is looked at anew after so many pictures, or after a few late ones; and while the eye rests after so many */
-const LOOK = 30, FEW_LATE = 4, REST = 8;
-/** … and not at the first ones after it was given fewer points: they still wait behind those with more */
-const BEHIND = 8;
-
-/**
- * When the next picture is due. The eye minds uneven steps more than slow ones: pictures that come one tick of the screen after the
- * last, then three, jerk, though there are thirty of them a second. So each is drawn a set number of ticks after the last: at every
- * tick where the card is done long before, at every other one (thirty a second) where it is not; and where even that is too much for
- * it, the picture is drawn with somewhat fewer points, down to `least` of each side. While the eye rests nobody sees one come late: it is
- * then given as many as the card can do, and goes on with those it went with before.
- */
-export class Pace {
-  /** the share a map begins with: what the last one of the page came to, or a middling one, so that its first seconds are even too */
-  static usual = 0.86;
-  readonly least: number;
-  /** each side's share of its points the picture is drawn with */
-  scale: number;
-  /** ticks from picture to picture */
-  steps = 2;
-  /** the eye rests: time for what is only made ready */
-  calm = false;
-  /** there is work to be done in the ticks between */
-  sparing = false;
-  /** the screen's own beat, ms */
-  beat = 1000 / 60;
-  private last = NaN;
-  /** when the last picture was given to the card, and whether the next one's turn has been seen to come */
-  private at = -Infinity;
-  private met = true;
-  private gaps: number[] = [];
-  /** when the next one's turn was seen to come */
-  private turn = Infinity;
-  // of the pictures since the pace was last looked at: how many; drawn a tick or more after their turn, the card being full; two behind on the card at
-  // their turn (that alone is no lateness: the browser tells of a picture done a tick or two after it is); after a tick missed; done by the next one's turn; done a tick after they were given
-  private count = 0;
-  private late = 0;
-  private crowded = 0;
-  private missed = 0;
-  private done = 0;
-  private quick = 0;
-  /** no try at more before this time, and how long to wait after the next one that fails */
-  private notBefore = 3000;
-  private wait = 5000;
-  private tried = -Infinity;
-  private stood = 0;
-  private behind = 0;
-  /** the scale the eye came to rest with; the most it is tried with while it rests, and until when that holds */
-  private held = 1;
-  private top = 1;
-  private topUntil = 0;
-  private seen = [NaN, NaN, NaN, NaN, NaN];
-
-  constructor(least = 1) { this.least = least; this.scale = Math.max(least, Math.min(1, Pace.usual)); }
-
-  /** what the card holds while the eye moves (at rest it draws more) */
-  get moving() { return this.calm ? Math.min(this.scale, this.held) : this.scale; }
-  /** the fewest and the most ticks from picture to picture on this screen */
-  get few() { return Math.max(1, Math.ceil(SOONEST / this.beat - 0.1)); }
-  get many() { return Math.max(this.few, Math.floor(LATEST / this.beat)); }
-  get most() { return Math.max(this.many, Math.floor(LAST / this.beat)); }
-
-  /** Once a tick: `waiting` pictures the card has not done yet, `view` where the eye is. True if `scale` has changed. */
-  tick(now: number, waiting: number, view: readonly number[]) {
-    if (now === this.last) return false;
-    const gap = now - this.last;
-    this.last = now;
-    this.stood = view.every((v, i) => v === this.seen[i]) ? this.stood + 1 : 0;
-    view.forEach((v, i) => { this.seen[i] = v; });
-    const scale = this.scale, calm = this.stood > 20;
-    if (calm !== this.calm) {
-      this.calm = calm; this.start();
-      if (calm) { this.held = scale; this.top = 1; } else this.scale = Math.min(scale, this.held);
-    }
-    if (!(gap < 250)) { this.start(); return this.scale !== scale; } // (the page was away)
-    // the beat: the usual gap, not those where the page was held up
-    this.gaps.push(gap);
-    if (this.gaps.length === 40) {
-      this.beat = Math.max(4, this.gaps.sort((a, b) => a - b)[12]);
-      this.gaps = [];
-      this.steps = Math.min(this.scale > this.least ? this.many : this.most, Math.max(this.few, this.steps));
-    }
-    const since = (now - this.at) / this.beat;
-    if (since < 1.5 && waiting === 0) this.quick++;
-    if (this.met || !this.due(now)) return this.scale !== scale;
-    this.met = true; this.turn = now;
-    if (this.behind > 0) { this.behind--; return this.scale !== scale; }
-    this.count++;
-    if (waiting >= 2) this.crowded++;
-    if (waiting === 0) this.done++;
-    if (since > this.steps + 0.5) this.missed++;
-    if (this.count >= (this.calm ? REST : LOOK) || this.late >= FEW_LATE) this.judge(now);
-    return this.scale !== scale;
-  }
-
-  private judge(now: number) {
-    const [late, crowded, missed, done, quick] = [this.late, this.crowded, this.missed, this.done, this.quick].map((n) => n / this.count), { scale } = this, slower = this.steps < this.many;
-    this.start();
-    if (this.calm && !slower && !(scale === 1 && quick > 0.95)) {
-      if (now > this.topUntil) this.top = 1;
-      if (late) { this.top = this.scale = Math.max(this.least, scale - 0.05); this.topUntil = now + 30_000; this.behind = BEHIND; } else this.scale = Math.max(scale, Math.min(this.top, scale + 0.1));
-      return;
-    }
-    // (a card only a little too slow is late with one in many: then it always has two behind)
-    if (late > 0.15 || late > 0.02 && crowded > 0.5 || slower && missed > 0.2) {
-      // was it a try, and too much?
-      if (now - this.tried < 6000) { this.notBefore = now + this.wait; this.wait = Math.min(20_000, this.wait * 2); }
-      if (slower) this.steps++;
-      else if (scale > this.least) this.scale = Math.max(this.least, scale - 0.05);
-      else if (this.steps < this.most) this.steps++;
-      this.behind = BEHIND;
-      this.notBefore = Math.max(this.notBefore, now + 4000);
-      return;
-    }
-    if (now - this.tried > 30_000) this.wait = 5000;
-    if (now < this.notBefore || late || missed > 0.05) return;
-    // slower than thirty a second was only for need: that is given up first, before any point is asked back
-    if (this.steps > this.many) { this.steps--; this.tried = now; this.notBefore = now + 2500; return; }
-    // more points are tried for as soon as nothing is late: a card with little to do slows its clock, and what it takes for a picture says
-    // nothing of what it could do. That it was too much shows (two pictures behind) before the eye sees any of it
-    if (scale < 1) { this.scale = Math.min(1, quick > 0.95 ? scale * 1.3 : scale + 0.05); this.tried = now; this.notBefore = now + (done > 0.9 ? 1200 : 2500); }
-    else if (this.steps > this.few && quick > 0.95) { this.steps--; this.tried = now; }
-  }
-  private start() { this.count = this.late = this.crowded = this.missed = this.done = this.quick = 0; }
-
-  /** Whether a picture is to be drawn in this tick. */
-  due(now: number) { return now - this.at > ((this.sparing ? Math.max(this.steps, this.many) : this.steps) - 0.5) * this.beat; }
-  drawn(now: number) { if (this.met && this.behind === 0 && now - this.turn > this.beat * 0.5) this.late++; this.at = now; this.met = false; }
-}

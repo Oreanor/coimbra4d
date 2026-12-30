@@ -85,7 +85,7 @@ export function monumentalSteps(kit: MeshKit, way: Street, ground: Ground, detai
  * The two radii are estimated from the east and west street views. */
 export function dinisPaving(kit: MeshKit, bed: Ground) {
   const p = (i: number, r: number) => {
-    const t = i * Math.PI / 48, x = 212.9 + r * Math.cos(t), z = 119.2 + r * Math.sin(t);
+    const t = i * Math.PI / 48, x = 215.1 + r * Math.cos(t), z = 120.8 + r * Math.sin(t);
     return v3(x, bed(x, z) + 0.042, z);
   };
   kit.material = 'settsDark';

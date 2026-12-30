@@ -185,6 +185,125 @@ test('5683 has two separate court roof levels and meets the higher street edge o
   assert.deepEqual(openings(new MeshKit(),a,2026)[6].floors.map(row=>row.length),[1,2,1,2]);
 });
 
+test('Luz south court keeps the tile overhangs above the sheet and two skylights on the lower roof', () => {
+  const [main,shed,hall]=[390132710,1512334548,13522746].map(seed=>town.houses.find(o=>o.seed===seed)!);
+  const [street,wing]=main.front!.profile!.parts!;
+  const deck=shed.front!.profile!.parts![0];
+  for (const [part,x,z] of [[street,-301.45,-126.5],[wing,-305,-129.3],[deck,-305,-123.3]] as const) {
+    assert.ok(part.covers!.some(c=>inside(c.corners.map(([x,z]):P=>[x,z]),x,z)));
+  }
+  assert.ok(Math.abs(roofHeight(deck.planes!,deck.ring[0],[-305,-127])-31)<.05);
+  const parts=hall.front!.profile!.parts!;
+  assert.deepEqual(parts.map(p=>p.finish),['white','white','white','white','gravel']);
+  const westEnd=openings(new MeshKit(),hall,2026)[0].floors;
+  assert.equal(hall.floors,3);
+  assert.deepEqual(westEnd.map(row=>row.map(o=>o.pane)),[['door','sash'],['plain','plain'],['plain','plain']]);
+  assert.ok(westEnd.flat().every(o=>!o.balcony));
+  const [north,west]=[249141699,96633514].map(seed=>town.houses.find(o=>o.seed===seed)!.front!.profile!.parts![0]);
+  assert.ok(Math.abs(roofHeight(west.planes!,west.ring[0],[-326,-116])-31.45)<.04);
+  assert.ok(Math.abs(roofHeight(north.planes!,north.ring[0],[-324,-125.5])-36.11)<.06);
+  const lights=parts.flatMap(part=>part.panels??[]).filter(p=>p.kind==='skylight');
+  assert.equal(lights.length,2);
+  assert.ok(lights[1].corner[0]-lights[0].corner[0]>5);
+  for (const h of [hall,shed]) {
+    const kit=new MeshKit();
+    buildHouse(kit,h,2026,0);
+    const surfaces=kit.finish();
+    if(h===hall) assert.equal(surfaces.get('glassRoof')?.getAttribute('position').count,12);
+    const max=h===hall ? 28.69 : h.front!.profile!.ridge+.16;
+    for (const geometry of surfaces.values()) assert.ok(geometry.boundingBox!.max.y<=max);
+  }
+});
+
+test('Corpo de Deus keeps only the exposed upper window over the adjoining roof', () => {
+  const [narrow,fork]=[1059481058,1174243958].map(seed=>town.houses.find(o=>o.seed===seed)!);
+  const rear=openings(new MeshKit(),narrow,2026)[2];
+  assert.deepEqual(rear.floors.map(f=>f.length),[0,0,0,0,1]);
+  assert.ok(narrow.floor+rear.levels[4]+rear.floors[4][0].y0>45.55);
+  const walls=openings(new MeshKit(),fork,2026);
+  assert.deepEqual(walls[0].floors.map(f=>f.length),[1,1,1]);
+  assert.equal(walls[2].floors.flat().length,0);
+  const upper=town.houses.find(o=>o.seed===1799514705)!;
+  const yard=openings(new MeshKit(),upper,2026)[2];
+  assert.deepEqual(yard.floors.map(f=>f.length),[1,4,4]);
+  assert.ok(yard.floors[0][0].u+yard.l/2+yard.floors[0][0].half<8.67);
+});
+
+test('Corpo de Deus keeps the canopy below three window pairs and the rear windows clear of 7248', () => {
+  const [lower,awning,upper,court]=[2033625814,1761720097,482657281,1597255273]
+    .map(seed=>town.houses.find(o=>o.seed===seed)!);
+  const rear=openings(new MeshKit(),lower,2026)[2];
+  assert.deepEqual(rear.floors.map(f=>f.length),[0,0,0,2,1]);
+  for (const o of rear.floors.flat()) assert.ok(o.u+rear.l/2+o.half<3.12);
+  const front=openings(new MeshKit(),awning,2026)[0];
+  assert.deepEqual(front.floors.slice(1).map(f=>f.length),[2,2,2]);
+  const kit=new MeshKit();
+  buildHouse(kit,awning,2026,0);
+  const [a,b]=awning.outline!;
+  const facing=kit.finish().get('limeCream')!.getAttribute('position');
+  let lip=0;
+  for (let i=0;i<facing.count;i++) {
+    const depth=((facing.getZ(i)-a[1])*(b[0]-a[0])-(facing.getX(i)-a[0])*(b[1]-a[1]))/front.l;
+    if (Math.abs(depth-.93)<.01 && facing.getY(i)>37.5 && facing.getY(i)<38) lip++;
+  }
+  assert.ok(lip>=4);
+  const glass=new MeshKit();
+  buildHouse(glass,upper,2026,0);
+  assert.equal(glass.finish().get('glassRoof')?.getAttribute('position').count,6);
+  const wings=court.front!.profile!.parts!;
+  assert.equal(wings.length,2);
+  assert.deepEqual(wings[0].ring.slice(0,2),wings[1].ring.slice(0,2).reverse());
+  for(const p of wings[0].ring.slice(0,2)){
+    const [east,west]=wings.map(w=>roofHeight(w.planes!,w.ring[0],p));
+    assert.ok(Math.abs(east-west)<.001 && east<47);
+  }
+});
+
+test('Luz north court separates the terrace rim from both high roof edges', () => {
+  const [deck,high,next,opposite]=[2076597514,739473732,1575870266,242864365]
+    .map(seed=>town.houses.find(o=>o.seed===seed)!);
+  const [flat]=deck.front!.profile!.parts!;
+  const [street,upper,rear]=next.front!.profile!.parts!;
+  const rims=flat.masonry!.filter(b=>b.top>30.6);
+  assert.equal(rims.length,2);
+  for (const rim of rims) {
+    const level=roofHeight(flat.planes!,flat.ring[0],rim.ring[0]);
+    assert.ok(rim.bottom<=level && Math.abs(rim.top-level-1)<.05);
+  }
+  assert.equal(flat.ring[0][1],-141.50);
+  for (const [x,z,height] of [[-303.76,-141.75,21.73],[-302.2,-141.91,25.86],[-301.64,-141.89,28.06]]) {
+    assert.ok(flat.masonry!.some(m=>inside(m.ring,x,z)&&m.top===height));
+  }
+  assert.ok(high.front!.profile!.parts![0].masonry!.some(m=>inside(m.ring,-300.95,-138.69)&&m.top===35.44));
+  for(const [x,z,h] of [[-300.25,-141.73,41.80],[-300.66,-141.84,41.63]]) {
+    assert.ok(upper.covers!.some(c=>inside(c.corners.map(([x,z]):P=>[x,z]),x,z)));
+    assert.ok(Math.abs(roofHeight(upper.planes!,upper.ring[0],[x,z])-h)<.04);
+  }
+  assert.deepEqual(high.front!.profile!.parts![0].ring[3],flat.ring[3]);
+  assert.deepEqual(street.ring.slice(0,2),next.outline!.slice(0,2));
+  assert.ok(roofHeight(upper.planes!,upper.ring[0],[-296.7,-144])>42.6);
+  assert.ok(rear.covers!.some(c=>inside(c.corners.map(([x,z]):P=>[x,z]),-300.8,-141.8)));
+  assert.ok(opposite.front!.profile!.parts![0].covers![0].corners.every(p=>p[1]<-142));
+  assert.deepEqual(openings(new MeshKit(),next,2026)[0].floors.map(row=>row.length),[3,4,4,4,4]);
+});
+
+test('3438 keeps the courtyard return, flashing and terrace separate below 5617', () => {
+  const [main,north,flat,shed]=[390132710,739473732,2076597514,1512334548].map(seed=>town.houses.find(o=>o.seed===seed)!);
+  const [,wing]=main.front!.profile!.parts!, [high]=north.front!.profile!.parts!;
+  const [deck]=flat.front!.profile!.parts!;
+  assert.equal(deck.finish,'gravel');
+  assert.equal(shed.front!.profile!.parts![0].finish,'white');
+  assert.deepEqual(wing.ring[1],deck.ring[2]);
+  const [pitch,lip]=wing.covers!;
+  assert.ok(pitch.corners.every(c=>c[2]>36.75 && c[2]<37.3));
+  assert.ok(lip.corners.every(c=>c[2]>31.3 && c[2]<32.2));
+  assert.ok(Math.abs(roofHeight(deck.planes!,deck.ring[0],[-305,-134.6])-30.63)<.05);
+  assert.ok(high.covers!.some(c=>inside(c.corners.map(([x,z]):P=>[x,z]),-296.9,-133.5)));
+  assert.ok(Math.abs(roofHeight(high.planes!,high.ring[0],[-296.9,-133.5])-42.35)<.1);
+  assert.deepEqual(openings(new MeshKit(),main,2026)[8].floors.map(row=>row.length),[0,0,0,1]);
+  assert.deepEqual(openings(new MeshKit(),north,2026)[0].floors.map(row=>row.length),[2,2,2,2]);
+});
+
 test('Rua Velha 4716 keeps the windows on the original walls and meets the two low roofs of 5704', () => {
   const house = town.houses.find(h=>h.seed===603028815)!;
   const luz = town.houses.find(h=>h.seed===1593775664)!;
@@ -265,10 +384,12 @@ test('each stepped roof covers the whole plot once, with the original entrance a
       const kit = new MeshKit();
       buildHouse(kit,h,2026,detail);
       let projected = 0;
+      const caps = parts.flatMap(part => part.caps ?? []);
+      const capAreas = new Map<typeof caps[number],number>();
       for (const [material,mesh] of kit.finish()) {
         const p = mesh.getAttribute('position');
         assert.ok(p.array.every(Number.isFinite));
-        if (material !== 'tile' && material !== 'gravel') continue;
+        if (material !== 'tile' && material !== 'gravel' && material !== 'slate') continue;
         for (let k=0;k<p.count;k+=3) {
           const triangle: P[] = [k,k+1,k+2].map(i=>[p.getX(i),p.getZ(i)]);
           const a = Math.abs(area(triangle));
@@ -277,10 +398,25 @@ test('each stepped roof covers the whole plot once, with the original entrance a
           const [x,z] = middle(triangle);
           const owners = parts.filter(w=>inside(w.ring,x,z));
           assert.equal(owners.length,1, String(h.seed));
-          const { eaves, ridge } = owners[0];
+          const { eaves, ridge, caps: features } = owners[0];
+          const cap = features?.find(c => inside(c.ring,x,z));
+          if (cap) {
+            // The chimneys and slate hoods replace the tiles under them.
+            // Their horizontal tops have individual surveyed heights.
+            const [dx,dz,top] = cap.plane;
+            assert.equal(dx, 0);
+            assert.equal(dz, 0);
+            assert.equal(material, cap.finish ?? 'gravel');
+            for (let j=k;j<k+3;j++) assert.ok(Math.abs(p.getY(j)-top)<.001);
+            capAreas.set(cap,(capAreas.get(cap) ?? 0)+a);
+            continue;
+          }
+          assert.notEqual(material,'slate','unmapped slate surface');
           for (let j=k;j<k+3;j++) assert.ok(p.getY(j)>=eaves-.01 && p.getY(j)<=ridge+.01);
         }
       }
+      for (const cap of caps) assert.ok(Math.abs(capAreas.get(cap)!-Math.abs(area(cap.ring)))<.01);
+      if (h.seed===1944802978) assert.deepEqual(caps.map(c=>c.plane[2]),[36.76,34.42,37.05,37.05,37.05,38.52,37.24]);
       assert.ok(Math.abs(projected-expected)<.1, h.seed+' roof area '+projected+' versus '+expected);
     }
   }

@@ -1,11 +1,11 @@
 // Where the bare ground changes from one year to the next, outside the works that are told of (scripts/old/levels.json).
 import { readFileSync } from 'node:fs';
-import { FORUM } from '../../lib/coimbra.ts';
+import { CITY_ORIGIN } from '../../cities/active.ts';
 import { YEARS, plainIn } from '../../lib/town/years.ts';
 import { oldLand } from '../oldLand.mjs';
 const { works, levels } = JSON.parse(readFileSync(new URL('../old/levels.json', import.meta.url), 'utf8'));
 const within = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
-const L = YEARS.map(({ year }) => [year, oldLand(FORUM, year)]);
+const L = YEARS.map(({ year }) => [year, oldLand(CITY_ORIGIN, year)]);
 for (let i = 1; i < L.length; i++) {
   const [y0, a] = L[i - 1], [y1, b] = L[i], big = []; let n = 0, over = 0, sum = 0;
   for (let x = -480; x <= 480; x += 20) for (let z = -480; z <= 480; z += 20) {

@@ -13,6 +13,7 @@ import { photographed } from '../lib/town/crowns.ts';
 import { canopyHeights, fitRoof, withLidar } from '../scripts/town/lidar.mjs';
 import { toLngLat } from '../scripts/town/ground.mjs';
 import { evidence } from '../scripts/town/trace/yard-cover.mjs';
+import { tracedRoof } from '../scripts/town/volumes.mjs';
 import { todayOutlines } from '../scripts/town/seen.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 
@@ -135,13 +136,21 @@ test('Corpo de Deus and Visconde da Luz keep street openings under the surveyed 
 });
 
 test('the baked survey preserves documented floor counts and bespoke houses', () => {
-  const known = new Set(todayOutlines().filter(o => o.sure).map(o => outlineSeed(o.m)));
+  const known = new Map(todayOutlines().filter(o => o.sure).map(o => [outlineSeed(o.m), o.floors]));
   const fitted = town.houses.filter(h => h.lidar);
   assert.ok(fitted.length > 8000);
   for (const h of fitted) {
     const { eaves, ridge, previous } = h.lidar!;
     assert.ok(ridge >= eaves && eaves >= h.floor + 2.45 * h.floors);
-    if (previous != null) assert.ok(!known.has(h.seed));
+    if (previous != null && known.has(h.seed)) {
+      // Only a documented trace may supersede an earlier census count.
+      const trace = tracedRoof(h.seed);
+      assert.ok(trace && 'floors' in trace && trace.floors, String(h.seed));
+      assert.deepEqual(h.outline, trace.outline);
+      assert.deepEqual(h.lidar?.compound?.slopes, trace.slopes);
+      assert.equal(h.floors, trace.floors);
+      assert.equal(previous, known.get(h.seed));
+    }
     assert.equal(h.front, undefined);
   }
 });

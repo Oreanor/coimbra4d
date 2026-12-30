@@ -2,9 +2,8 @@
 // not one long text but facts one by one, each with its year, its people and its source (data/cards/<id>.json, a file for each place).
 // The land and the houses are drawn from other files (lib/town/city.ts); a card with the id of a Site or a Monument belongs to it.
 
-import type { Lang } from '../../src/i18n/messages.ts';
 
-export type Text = Record<Lang, string>;
+export type Text = import('../../src/i18n/languages.ts').Localized;
 /** document: a dated text, a survey, a dig, a photograph; scholar: an author's opinion; press: a newspaper or a local writer, not checked against documents; legend: told, not proven; guess: ours */
 export type Sure = 'document' | 'scholar' | 'press' | 'legend' | 'guess';
 export type Fact = { sure: Sure; /** Source.id, one at least */ src: string[] };

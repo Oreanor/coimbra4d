@@ -3,6 +3,7 @@ import { rim, upright } from '../glazing.ts';
 import { facade, turned, UP, v3, type Detail, type Facade, type MeshKit, type Opening } from './medievalKit.ts';
 import { footOf, front, ledge, rail, window, wing, type Ground, type Skin } from './modernParts.ts';
 import { wallFace } from '../../../src/world3d/landmarks/gothic.ts';
+import { romalRange } from './hospitalRomal.ts';
 
 // Hospital da Praça. Dias, Trazer vida à Baixa (UC, 2020), graphic appendix, sheets 2–4 and 6–9.
 // Local +x points north along the shops. The two present frontages (30.4 m together) are one
@@ -98,7 +99,7 @@ function throughWay(f: Facade, gate: Opening, foot: number, detail: Detail) {
 // Between the two larger balcony doors was a solid pier. The shop entrances changed often.
 function squareFront(kit: MeshKit, ground: Ground, foot: number, detail: Detail, year: number) {
   const early = year < 1750, shops = year >= 1790, high = year >= 1940, skin = shops ? late : old;
-  const f = facade(kit, 0, 0, 0, 1), eaves = early ? 6.15 : high ? 12.63 : 7.72;
+  const f = facade(kit, 0, 0, 0, 1), eaves = early ? 6.15 : year === 2026 ? 13.36 : high ? 12.63 : 7.72;
   const gate = opening(early ? 8.15 : shops ? 4.65 : 3.92, early ? 1.35 : high ? 1.25 : 1.06, 0.16, high ? 2.99 : 2.45, high ? 0 : early ? 0.33 : 0.27);
   const chapelDoors = early ? [-6.15] : high ? [-14.14, -12.21, -10.28, -7.76, -5.84] : [-12.1, -6.18];
   const shopDoors = early ? [-1.22, 3.83, 12.86] : !shops ? [-0.12, 6.58, 8.18, 10.02, 13.46]
@@ -218,7 +219,8 @@ function court(kit: MeshKit, skin: Skin, foot: number, gate: Opening, detail: De
     kit.material = 'plaster'; back.block(-8.42, 8.42, foot, 3.88, -0.2, 0.01);
     kit.material = 'stoneOld'; back.block(-8.5, 8.5, 3.88, 4.02, -0.25, 0.08);
   }
-  if (covered) {
+  if (year === 2026) hallCover(kit, detail);
+  else if (covered) {
     // The shop roof is below the upper windows (sheet 9). The old columns remain underneath it.
     kit.material = 'lead'; kit.box(0, mid, 3.43, 3.58, SIDE + 0.05, deep + 0.05);
     if (!detail) {
@@ -234,11 +236,11 @@ function court(kit: MeshKit, skin: Skin, foot: number, gate: Opening, detail: De
   kit.box(6.785, -8.5, ceiling - 0.02, ceiling + 0.12, 1.635, 1.5);
   for (const sign of [-1, 1]) {
     kit.box(sign * 8.44, -8.5, rise, Math.max(ceiling, frontTop), 0.06, 1.5);
-    kit.box(sign * 6.785, BACK + 0.08, rise, ceiling, 1.635, 0.08);
+    kit.box(sign * 6.785, BACK + 0.08, rise, year === 2026 && sign < 0 ? 5.9 : ceiling, 1.635, 0.08);
   }
   for (const sign of [-1, 1]) {
     const x = sign * 8.42, inner = facade(kit, x, mid, -sign, 0);
-    front(inner, -deep, deep, foot, ceiling, [window(0.18, 2.28, 0.5, { back: 'timber' }), window(4.32, 1.29, 0.47)], skin, detail, { n: 4 });
+    front(inner, -deep, deep, foot, year === 2026 && sign < 0 ? 6.9 : ceiling, [window(0.18, 2.28, 0.5, { back: 'timber' }), window(4.32, 1.29, 0.47)], skin, detail, { n: 4 });
     kit.material = 'stoneOld';
     kit.box(sign * (SIDE + 8.42) / 2, mid, rise - 0.18, rise, (8.42 - SIDE) / 2, deep);
   }
@@ -259,6 +261,17 @@ function court(kit: MeshKit, skin: Skin, foot: number, gate: Opening, detail: De
     front(r, -deep, deep, ceiling, 9.97, [window(7.92, 1.25, 0.43)], skin, detail, { n: 4 });
   }
   if (early) front(l, -deep, deep, rise, ceiling, [window(4.32, 1.56, 0.53, { bars: [3, 4] })], skin, detail, { n: 4 });
+  if (year === 2026) {
+    kit.material = skin.wall;
+    l.panel(-deep,deep,3.8,5.95,0);
+    r.panel(-deep,deep,3.43,ceiling,0);
+    face.panel(-SIDE,SIDE,rise,ceiling,0);
+    if (!detail) {
+      colonnade(l, deep, 4, .16, rise, detail, 'arches', true);
+      colonnade(face, SIDE, 3, .16, rise, detail, 'arches', false, true);
+    }
+    return;
+  }
   if (detail === 2) {
     kit.material = 'stoneDark'; face.panel(-SIDE, SIDE, 0.16, ceiling, 0);
     l.panel(-deep, deep, 0.16, early ? rise : ceiling, 0);
@@ -288,6 +301,127 @@ function court(kit: MeshKit, skin: Skin, foot: number, gate: Opening, detail: De
   }
 }
 
+// 2026. Street observations, Dias sheets 7–9 and the two CMC orthophotos.
+// Coordinates in the Praça frame, heights above its 20.90 m floor.
+function azeiteirasWing(kit: MeshKit, foot: number, eaves: number, detail: Detail) {
+  const turn = 8.15, end = 24.9, side = 14.82, cornice = 10.97;
+  const gable = facade(kit, W, 0, 1, 0), lane = facade(kit, side, 0, 1, 0);
+  kit.material = late.wall;
+  gable.panel(0, turn, foot, eaves, 0);
+  facade(kit, 0, -turn, 0, -1).panel(-W, -side, foot, eaves, 0);
+  // Five room axes beyond the blank return, not five including the return.
+  const axes = [9.42, 12.26, 15.18, 18.33, 21.55];
+  const basement = [18.33, 21.55].map(u => opening(u, .44, .12, .72));
+  const barred = axes.slice(0, 4).map(u => opening(u, .55, 1.33, 2.85));
+  course(lane, turn, end, foot, 1, basement, late, detail, 'window');
+  course(lane, turn, end, 1, 3.35, barred, late, detail, 'window');
+  for (const [a,b,xs] of [[turn, 13.6, axes.slice(0,2)], [16.74, end, axes.slice(3)]] as const) {
+    course(lane, a, b, 3.35, 7.08, xs.map(u => opening(u, .57, 3.85, 6.14)), late, detail, 'balcony');
+  }
+  course(lane, 13.6, 16.74, 3.35, 7.08, [opening(axes[2], .56, 4.44, 6.14)], late, detail, 'window');
+  course(lane, turn, end, 7.08, cornice, axes.map(u => opening(u, .56, 7.98, 9.56)), late, detail, 'window');
+  if (detail < 2) {
+    kit.material = late.trim;
+    ledge(gable, 0, turn, eaves - .32, eaves, .29, detail);
+    gable.block(0, .36, foot, eaves - .33, 0, .062);
+    ledge(lane, turn, end, cornice - .26, cornice, .27, detail);
+    kit.material = 'iron';
+    for (const {u,half,y0,spring} of [...basement,...barred]) {
+      for (let j = -3; j <= 3; j++) {
+        const x = u + j * half / 4;
+        lane.block(x - .016, x + .016, y0, spring, .012, .043);
+      }
+      for (const t of [.28,.72]) {
+        const y = y0 + (spring - y0) * t;
+        lane.block(u - half, u + half, y - .017, y + .017, .042, .068);
+      }
+    }
+  }
+  // The roof is hipped only to the rear. The two broad stacks stand on its court slope.
+  const inner = 3.95, edge = facade(kit, inner, 0, -1, 0);
+  kit.material = late.wall;
+  facade(kit, 0, -end, 0, -1).panel(-side, -inner, foot, cornice, 0);
+  edge.panel(-end, -turn, 3.45, cornice, 0);
+  const a = v3(inner, cornice, -turn), b = v3(side + .26, cornice, -turn);
+  const c = v3(side + .26, cornice, -end), d = v3(inner, cornice, -end);
+  const high = v3(9.18,12.88,-turn), low = v3(9.18,12.88,-19.58);
+  kit.material = 'tileOld';
+  kit.quad(a, high, low, d, UP); kit.quad(b, c, low, high, UP); kit.tri(d, low, c, UP);
+  kit.quad(a,d,v3(3.21,10.64,-end),v3(3.21,10.64,-turn),UP);
+  for (const [z,y] of [[-15.15,13.43], [-23.39,13.55]]) {
+    kit.material = late.wall; kit.box(5.12,z,10.94,y-.19,.65,.53);
+    kit.material = late.trim; kit.box(5.12,z,y-.19,y,.73,.61);
+    kit.material = 'iron'; kit.box(5.12,z,y,y+.01,.5,.34);
+  }
+}
+
+// The low roof continues across the seam between the two landmark origins.
+// Build it once. Its ridge and the glazed strip run along the old yard.
+function hallCover(kit: MeshKit, detail: Detail) {
+  const x = -1.99, y = 4.34, near = -11.42, far = -36.62;
+  const point = (u: number, z: number, lift = 0) => v3(u, y - Math.abs(u - x) * .153 + lift, z);
+  const bay = (l: number, r: number, a: number, b: number, lift = 0) =>
+    kit.quad(point(l,a,lift),point(r,a,lift),point(r,b,lift),point(l,b,lift),UP);
+  kit.material = 'lead';
+  bay(-5.2,x,near,far); bay(x,4,near,-25);
+  kit.tri(point(x,-25),point(4,-25),point(x,far),UP);
+  bay(-8.1,-5.2,BACK,-36.5);
+  kit.quad(point(-8.1,-36.5),point(x,-36.5),point(-3.67,-40.16),point(-8.1,-39.32),UP);
+  kit.material = 'limeCream';
+  facade(kit,0,near,0,1).panel(-5.15,3.95,0,3.43,0);
+  facade(kit,-8.1,0,-1,0).panel(-39.32,-36.5,-2,3.41,0);
+  // Lower tiled return joining the high street block to the covered hall.
+  kit.material = 'white';
+  facade(kit,0,near,0,-1).panel(-4,5.2,3.4,10.11,0);
+  kit.material = 'tileOld';
+  kit.quad(v3(-5.2,10.11,near),v3(4,10.11,near),v3(4,11.02,-8.15),v3(-5.2,11.02,-8.15),UP);
+  kit.material = 'white';
+  kit.box(2.81,-14.53,3.15,6.42,1.14,3.11);
+  kit.material = 'tile';
+  kit.quad(v3(1.59,6.48,near),v3(3.96,6.61,near),v3(3.96,6.61,-17.74),v3(1.59,6.48,-17.74),UP);
+  if (detail === 2) return;
+  kit.material = 'glassRoof';
+  for (const u of [-1,1]) bay(x, x+u*1.63,-14.53,-23.24,.08);
+  kit.material = 'stone';
+  for (const u of [x-1.63,x,x+1.63]) bay(u-.045,u+.045,-14.57,-23.2,.12);
+  for (let i=0; i<=9; i++) {
+    const z=-14.53-i*8.71/9;
+    for (const u of [-1,1]) bay(x, x+u*1.63,z-.038,z+.038,.12);
+  }
+}
+
+// Rear coordinates are offset by (-2.80, -22.80) in the main frame.
+// The long ridge reaches the party wall of 5907. The two small roof lights
+// visible on the new 2024 tiles are on the street slope at the high end.
+function rearLane(kit: MeshKit, foot: number, detail: Detail) {
+  const polygon: [number,number][] = [[15.92,-2.1],[8.32,-20.47],[-.87,-17.36],[6.75,-2.1]];
+  const eaves = 6.09, top = 7.59;
+  for (let i=0; i<4; i++) {
+    const { f, half } = wallFace(kit,polygon[i],polygon[(i+1)%4]);
+    if (i===0) {
+      front(f,-half,half,foot,eaves,[window(.69,1.64,.52),window(3.75,1.4,.51)],late,detail,{n:5});
+      kit.material = late.trim;
+      if (detail<2) ledge(f,-half,half,eaves-.22,eaves,.18,detail);
+    } else {
+      kit.material = late.wall;
+      f.panel(-half,half,foot,eaves,0);
+    }
+  }
+  const [a,b,c,d] = polygon.map(([x,z]) => v3(x,eaves,z));
+  const high = v3(10.98,7.89,-2.1), low = v3(3.72,top,-18.92);
+  kit.material = late.wall; kit.tri(b,c,low,v3(-.32,0,-.95));
+  kit.material = late.roof;
+  kit.quad(a,b,low,high,UP); kit.quad(d,c,low,high,UP);
+  if (detail===2) return;
+  for (const t of [.064,.203]) {
+    const panel = (u: number,v: number,dy: number) => high.clone().lerp(low,t+v).lerp(a.clone().lerp(b,t+v),.68+u).add(v3(0,dy,0));
+    for (const [w,h,lift,mat] of [[.084,.022,.085,'stone'],[.067,.018,.1,'glassRoof']] as const) {
+      kit.material = mat;
+      kit.quad(panel(-w,-h,lift),panel(w,-h,lift),panel(w,h,lift),panel(-w,h,lift),UP);
+    }
+  }
+}
+
 export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
   const foot = footOf(ground, [-W, BACK, W, 0]), early = year < 1750, high = year >= 1940;
   const { gate, eaves, skin } = squareFront(kit, ground, foot, detail, year);
@@ -302,19 +436,23 @@ export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
   facade(kit, -8.42, 0, 1, 0).panel(-PASSAGE, -COURT, foot, left, 0);
   front(facade(kit, 0, COURT, 0, -1), -CHAPEL, W, left, chapel,
     [window(9.43, 1.21, 0.41)], skin, detail, { n: 2 });
-  wing(kit, { box: [CHAPEL, COURT, W, 0], eaves, rise: high ? 1.67 : 2.05, skin, foot,
+  const returnZ = year === 2026 ? -8.15 : COURT;
+  wing(kit, { box: [CHAPEL, returnZ, W, 0], eaves, rise: year === 2026 ? 1.83 : high ? 1.67 : 2.05, skin, foot,
     hide: 'frbl', roof: 'hip', along: 'x', over: 0.25 }, ground, detail);
   // Azeiteiras, at the corner of the square. The tall north wing steps down to the shops before 1940.
-  const street = facade(kit, W, 0, 1, 0);
-  const lower = [window(1.63, 1.04, 0.36, { minor: true }), window(4.41, 1.45, 0.47)];
-  const sideRows = [...lower, window(7.84, 1.25, 0.49), window(10.49, 1.32, 0.5)];
-  front(street, 0, 7, foot, eaves, high ? sideRows : [window(4.42, 1.25, 0.4)], skin, detail, { n: 1 });
-  front(street, 7, -BACK, foot, right, early ? lower : sideRows, skin, detail, { n: 4 });
-  kit.material = skin.trim;
-  if (detail < 2) {
-    ledge(street, 0, 7, eaves - 0.32, eaves, 0.29, detail);
-    ledge(street, 7, -BACK, right - 0.26, right, 0.27, detail);
-    street.block(0, 0.36, foot, eaves - 0.33, 0, 0.062);
+  if (year === 2026) azeiteirasWing(kit, foot, eaves, detail);
+  else {
+    const street = facade(kit, W, 0, 1, 0);
+    const lower = [window(1.63, 1.04, 0.36, { minor: true }), window(4.41, 1.45, 0.47)];
+    const sideRows = [...lower, window(7.84, 1.25, 0.49), window(10.49, 1.32, 0.5)];
+    front(street, 0, 7, foot, eaves, high ? sideRows : [window(4.42, 1.25, 0.4)], skin, detail, { n: 1 });
+    front(street, 7, -BACK, foot, right, early ? lower : sideRows, skin, detail, { n: 4 });
+    kit.material = skin.trim;
+    if (detail < 2) {
+      ledge(street, 0, 7, eaves - 0.32, eaves, 0.29, detail);
+      ledge(street, 7, -BACK, right - 0.26, right, 0.27, detail);
+      street.block(0, 0.36, foot, eaves - 0.33, 0, 0.062);
+    }
   }
   // Returns behind the front. Roof joins cover the galleries, the rooms stand further back.
   const north = facade(kit, 0, PASSAGE, 0, 1);
@@ -324,13 +462,18 @@ export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
     facade(kit, SIDE, 0, -1, 0).panel(COURT, PASSAGE, eaves, right, 0);
   }
   if (high) {
-    const back = facade(kit, 0, COURT, 0, -1);
-    front(back, -W, -CHAPEL, 7.2, eaves, [window(8, 1.25), window(10.48, 1.2)], skin, detail, { n: 4 });
+    const back = facade(kit, 0, returnZ, 0, -1);
+    if (year === 2026) {
+      kit.material = skin.wall;
+      back.panel(-W, -CHAPEL, 7.2, eaves, 0);
+    } else front(back, -W, -CHAPEL, 7.2, eaves, [window(8, 1.25), window(10.48, 1.2)], skin, detail, { n: 4 });
     kit.material = skin.wall;
-    street.panel(7, -COURT, right, eaves, 0);
+    if (year !== 2026) facade(kit,W,0,1,0).panel(7, -COURT, right, eaves, 0);
     facade(kit, CHAPEL, 0, -1, 0).panel(COURT, 0, chapel, eaves, 0);
   }
   for (const sign of [-1, 1]) {
+    // 2026: the north side is part of Azeiteiras, the south side of romalRange.
+    if (year === 2026) continue;
     const x0 = sign < 0 ? -W : SIDE, x1 = sign < 0 ? -SIDE : W, y = sign < 0 ? left : right;
     wing(kit, { box: [x0, BACK, x1, sign < 0 ? COURT : PASSAGE], eaves: y, rise: 1.87, skin, foot,
       hide: sign < 0 ? 'fr' : 'frl', roof: 'hip', along: 'z', over: 0.24 }, ground, detail);
@@ -345,6 +488,13 @@ export const hospitalRear: Builder = (kit, it, ground, detail, year) => {
   // Use the hospital's common floor even as the lane behind falls towards the Mondego.
   const floor = Math.round(((it.floor ?? 0) + ground(2.8, 22.8)) * 10) / 10 - (it.floor ?? 0);
   const top = floor + 6.17;
+  if (year === 2026) {
+    rearLane(kit,foot,detail);
+    romalRange(kit,foot,detail);
+    kit.material = 'paving';
+    kit.box(.7,-6.68,foot,floor+.045,6,6.68);
+    return;
+  }
   wing(kit, { box: [-12.4, -13.7, -5.3, 0], eaves: top, rise: 1.68, skin, foot, along: 'z',
     faces: { f: [window(1.1 + floor, 1.43), window(floor + 4.14, 1.39)], b: [window(4.2 + floor, 1.26)] }, over: 0.17 }, ground, detail);
   wing(kit, { box: [-17.7, -13.7, -12.4, -5.4], eaves: top, rise: 1.38, skin, foot, along: 'z',

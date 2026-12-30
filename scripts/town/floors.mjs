@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { FORUM, NEAR_ZOOM } from '../../lib/coimbra.ts';
+import { CITY_ORIGIN, NEAR_ZOOM } from '../../cities/active.ts';
 import { YEARS, waterIn } from '../../lib/town/years.ts';
 import { oldLand } from '../oldLand.mjs';
 import { PUBLIC, groundOf } from './ground.mjs';
@@ -68,7 +68,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (asked.length && !asked.includes(year) || !existsSync(`${folder}/${id}/town.json.gz`)) continue;
     const { monuments, streets } = JSON.parse(gunzipSync(readFileSync(`${folder}/${id}/town.json.gz`)).toString()), ground = await groundOf(`${folder}/${id}/dem/${NEAR_ZOOM}`);
     const list = monuments.flatMap((m) => amiss({ ...m, floorFrom: why.get(m.id) }, ground, monuments.filter((o) => o.id !== m.id), true, streets).map((what) => `  ${m.id} (floor ${m.floor}): ${what}`));
-    const land = oldLand(FORUM, year), water = waterIn(year) + 0.5;
+    const land = oldLand(CITY_ORIGIN, year), water = waterIn(year) + 0.5;
     // (within 110 m of the river the land is its strand, whatever the hill was: scripts/land.mjs)
     const strand = (x, z) => [30, 70, 110].some((r) => Array.from({ length: 16 }, (_, i) => i * Math.PI / 8).some((a) => ground(x + Math.cos(a) * r, z + Math.sin(a) * r) < water));
     const bare = (x, z) => { const on = land.onHill(x, z); return on && on.counts >= 0.5 && !strand(x, z) ? land.laid(x, z, land.risen(on.h, land.valley(x, z))) : undefined; };

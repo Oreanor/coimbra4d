@@ -16,7 +16,8 @@ assert.deepEqual(old.parts,make(2026,{...hosp,id:'another-range'}).parts);
 const local=frameOf(hosp.at,hosp.turn,hosp.floor);
 const vertices=make(2026).parts.get('white');
 const tops=new Set();
-for(let j=0;j<vertices.length;j+=6)if(vertices[j+1]>15.97)tops.add(vertices[j].toFixed(1));
+// The rear wing (Montarroio 901) rises above the lanterns.
+for(let j=0;j<vertices.length;j+=6)if(vertices[j+1]>15.97 && vertices[j+1]<16)tops.add(vertices[j].toFixed(1));
 assert.equal(tops.size,5);
 for(const detail of [0,1,2])for(const a of make(2026,hosp,detail).parts.values())assert.ok(a.every(Number.isFinite));
 console.log([...tops],near.map(h=>h.seed));

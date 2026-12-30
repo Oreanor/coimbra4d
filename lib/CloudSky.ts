@@ -197,7 +197,7 @@ export class CloudSky {
   readonly mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   /** the first picture is there */
   ready = false;
-  private readonly noise = new THREE.WebGL3DRenderTarget(NOISE, NOISE, NOISE, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, wrapR: THREE.RepeatWrapping } as THREE.RenderTargetOptions);
+  private readonly noise = new THREE.WebGL3DRenderTarget(NOISE, NOISE, NOISE, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
   /** the one shown, the one it comes after, and the one for the hour to come */
   private readonly pictures = [picture(), picture(), picture()];
   /** the light each is of */
@@ -221,6 +221,7 @@ export class CloudSky {
   private last = 0;
 
   constructor() {
+    this.noise.texture.wrapR = THREE.RepeatWrapping;
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.noisePass);
     this.quad.frustumCulled = false;
     this.scene.add(this.quad);

@@ -1,0 +1,177 @@
+method	repository	query_or_key	links	status	url	assessment
+site	Det Kgl. Bibliotek	"site:kb.dk ""Aeminium"" Coimbra"	0	нет ссылок		The World Displayed 1768, печ. 31. Число арок сверено вручную.
+site	Kungliga biblioteket · Libris	"site:libris.kb.se ""Aeminium"" Coimbra"	0	нет ссылок		Сводный каталог, Fouilles и сборники о рукописях. Нового местного текста не выделено.
+site	Riksarkivet	"site:sok.riksarkivet.se ""Aeminium"" Coimbra"	0	нет ссылок		Поисковая страница требует JS.
+site	Uppsala · Alvin	"site:alvin-portal.org ""Aeminium"" Coimbra"	0	нет ссылок		Карточка недоступна, получен скан атласа 1851.
+site	DiVA Portal	"site:diva-portal.org ""Aeminium"" Coimbra"	0	нет ссылок		Релевантный полный текст не подтверждён.
+site	Nasjonalbiblioteket	"site:nb.no ""Aeminium"" Coimbra"	0	нет ссылок		Основная находка через внутренний API и IIIF. Таблицы XVI века, атласы Блау.
+site	Nasjonalt vitenarkiv · в том числе Universitetet i Oslo	"site:nva.sikt.no ""Aeminium"" Coimbra"	1	выдача	https://nva.sikt.no/research-profile/485931	Sørås 2010. Повтор по двум названиям.
+site	DigitaltMuseum	"site:digitaltmuseum.org ""Aeminium"" Coimbra"	0	нет ссылок		Новых видов не подтверждено.
+site	Finna	"site:finna.fi ""Aeminium"" Coimbra"	0	нет ссылок		Среди ссылок музыка и карточки. Внутренний запрос ограничен.
+site	Helsingin yliopisto · Helda	"site:helda.helsinki.fi ""Aeminium"" Coimbra"	0	нет ссылок		По двум узким сочетаниям сторонние дисциплины и вторичные ссылки.
+site	Handrit.is · собрания Исландии и Дании	"site:handrit.is ""Aeminium"" Coimbra"	0	нет ссылок		Материала для Коимбры не установлено.
+site	Biblioteka Narodowa · Polona	"site:polona.pl ""Aeminium"" Coimbra"	0	нет ссылок		Выдача не подтверждена. Дополнительно проверена польская BN.
+site	Szukaj w Archiwach	"site:szukajwarchiwach.gov.pl ""Aeminium"" Coimbra"	0	нет ссылок		Выдача не подтверждена.
+site	Uniwersytet Jagielloński	"site:jbc.bj.uj.edu.pl ""Aeminium"" Coimbra"	2	выдача	https://jbc.bj.uj.edu.pl/Content/362909/PDF/NDIGORP017966.pdf#page=144 | https://jbc.bj.uj.edu.pl/Content/362909/PDF/NDIGORP017966.pdf#page=15	Рукопись 362909, PDF 144. Нет подтверждённых метаданных по автору.
+site	Национальная библиотека · Manuscriptorium	"site:manuscriptorium.com ""Aeminium"" Coimbra"	0	нет ссылок		Выдача не подтверждена.
+site	Univerzita Karlova	"site:dspace.cuni.cz ""Aeminium"" Coimbra"	0	нет ссылок		Внутренний поиск полезнее. Mestek, Uramová и Bedrníček.
+site	Hungaricana	"site:hungaricana.hu ""Aeminium"" Coimbra"	0	нет ссылок		Внутренний поиск вывел на карточки Военного архива и периодику.
+site	Magyar Tudományos Akadémia · REAL	"site:real.mtak.hu ""Aeminium"" Coimbra"	1	выдача	https://real.mtak.hu/217732/1/HydeKDThe2024outline.pdf#page=46	Aeminium в микологии не относится к городу. В Debrecen найден Livro de Noa.
+site	Hrčak	"site:hrcak.srce.hr ""Aeminium"" Coimbra"	0	нет ссылок		Nova Lusitania относится к Бразилии, 443425 и 443426 совпадают по SHA-256.
+site	Digitalna knjižnica Slovenije	"site:dlib.si ""Aeminium"" Coimbra"	0	нет ссылок		Карточка Fonseca есть, PDF не получен.
+site	Tartu Ülikool	"site:dspace.ut.ee ""Aeminium"" Coimbra"	0	нет ссылок		Тайм-аут. Повторить DSpace.
+site	Национальная цифровая библиотека	"site:digitalabiblioteka.lv ""Aeminium"" Coimbra"	0	нет ссылок		Страница выдачи не доказана. Отдельно получен EAA из Латвийского университета.
+site	ePaveldas	"site:epaveldas.lt ""Aeminium"" Coimbra"	0	нет ссылок		Проверить выдачу с JS.
+site	НБУ имени Вернадского	"site:nbuv.gov.ua (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Перенос университета, поздние материалы.
+site	Российская государственная библиотека	"site:search.rsl.ru (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Музыка и одноимённые записи, раннего текста не выявлено.
+site	Российская национальная библиотека	"site:nlr.ru (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Поисковые службы, без нового полного текста.
+site	Президентская библиотека	"site:prlib.ru (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Проверка браузера. Повторить позднее.
+site	Государственный Эрмитаж	"site:hermitagemuseum.org (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Поздний придворный церемониал.
+site	Институт восточных рукописей РАН	"site:orientalstudies.ru (""Коимбра"" OR ""Эминий"" OR ""Кулумрия"") (""Лузитания"" OR ""аль-Мансур"" OR ""Конимбрига"")"	0	нет ссылок		Три текста об арабских источниках, Коимбры в поиске по тексту не найдено.
+site	Biblioteca Centrală Universitară Cluj	"site:dspace.bcucluj.ro ""Aeminium"" Coimbra"	0	нет ссылок		Внутренний поиск ограничен, получены прямые PDF. Iorga дважды ведёт к одному файлу.
+site	Det Kgl. Bibliotek	"site:kb.dk ""Coimbra"" Portugal album"	4	выдача	https://tekster.kb.dk/text/gv-registre-place-root.pdf#page=40 | https://www.kb.dk/e-mat/dod/130022084276-color.pdf#page=131 | https://www.kb.dk/e-mat/dod/11280800411F.pdf#page=77 | https://www.kb.dk/e-mat/dod/130020874024.pdf#page=48	The World Displayed 1768, печ. 31. Число арок сверено вручную.
+site	Kungliga biblioteket · Libris	"site:libris.kb.se ""Lorvão"""	0	нет ссылок		Сводный каталог, Fouilles и сборники о рукописях. Нового местного текста не выделено.
+site	Riksarkivet	"site:sok.riksarkivet.se ""Coimbra"" Portugal"	0	нет ссылок		Поисковая страница требует JS.
+site	Uppsala · Alvin	"site:alvin-portal.org ""Coimbra"" Portugal"	3	выдача	https://www.alvin-portal.org/alvin/attachment/document/alvin-record%3A269744/ATTACHMENT-0074.pdf#page=17 | https://www.alvin-portal.org/alvin/attachment/document/alvin-record%3A65155/ATTACHMENT-0001.pdf#page=20 | https://www.alvin-portal.org/alvin/attachment/document/alvin-record%3A65155/ATTACHMENT-0001.pdf#page=88	Карточка недоступна, получен скан атласа 1851.
+site	DiVA Portal	"site:diva-portal.org ""Coimbra"" ""Lusitania"" archaeology"	1	выдача	https://uu.diva-portal.org/smash/get/diva2%3A456446/FULLTEXT01.pdf#page=254	Релевантный полный текст не подтверждён.
+site	Nasjonalbiblioteket	"site:nb.no ""Coimbra"" Portugal"	4	выдача	https://nettarkivet.nb.no/search/20090601140336mp_/http%3A/hubro.uib.no/hubro3-2008/hubro3-2008.pdf#page=2 | https://nettarkivet.nb.no/search/20090601140336mp_/http%3A/hubro.uib.no/hubro4-2008/hubro4-2008.pdf#page=2 | https://nettarkivet.nb.no/search/20090601140336mp_/http%3A/hubro.uib.no/hubro2-2008/Hubro_2-2008_web.pdf#page=2 | https://nettarkivet.nb.no/search/nb/20090505185834mp_/http%3A/hubro.uib.no/hubro3-2007/Hubro_3_2007_web.pdf#page=2	Основная находка через внутренний API и IIIF. Таблицы XVI века, атласы Блау.
+site	Nasjonalt vitenarkiv · в том числе Universitetet i Oslo	"site:nva.sikt.no ""Coimbra"" ""al-Andalus"""	0	нет ссылок		Sørås 2010. Повтор по двум названиям.
+site	DigitaltMuseum	"site:digitaltmuseum.org ""Coimbra"" Portugal"	0	нет ссылок		Новых видов не подтверждено.
+site	Finna	"site:finna.fi ""Coimbra"" Portugal"	5	выдача	https://kansalliskirjasto.finna.fi/Record/vaari.3026325 | https://abo.finna.fi/BrowseRecord/abo_electronic_aa.9913453396705972?lng=en-gb | https://abo.finna.fi/BrowseRecord/abo_electronic_aa.9913453396705972 | https://kansalliskirjasto.finna.fi/Record/nelli06.3780000000096489 | https://www.finna.fi/Record/fikka.4993675	Среди ссылок музыка и карточки. Внутренний запрос ограничен.
+site	Helsingin yliopisto · Helda	"site:helda.helsinki.fi ""Coimbra"" ""Visigothic"""	0	нет ссылок		По двум узким сочетаниям сторонние дисциплины и вторичные ссылки.
+site	Handrit.is · собрания Исландии и Дании	"site:handrit.is ""Portugal"""	0	нет ссылок		Материала для Коимбры не установлено.
+site	Biblioteka Narodowa · Polona	"site:polona.pl ""Coimbra"" Portugalia"	0	нет ссылок		Выдача не подтверждена. Дополнительно проверена польская BN.
+site	Szukaj w Archiwach	"site:szukajwarchiwach.gov.pl ""Coimbra"" Portugalia"	0	нет ссылок		Выдача не подтверждена.
+site	Uniwersytet Jagielloński	"site:jbc.bj.uj.edu.pl ""Coimbra"" Portugalia"	3	выдача	https://jbc.bj.uj.edu.pl/Content/848400/NDIGOC076228_2020_002.pdf#page=131 | https://jbc.bj.uj.edu.pl/Content/362909/PDF/NDIGORP017966.pdf#page=15 | https://jbc.bj.uj.edu.pl/Content/963974/NDIGCZAS099665_1938_023_024.pdf?handler=pdf#page=6	Рукопись 362909, PDF 144. Нет подтверждённых метаданных по автору.
+site	Национальная библиотека · Manuscriptorium	"site:manuscriptorium.com ""Coimbra"""	0	нет ссылок		Выдача не подтверждена.
+site	Univerzita Karlova	"site:dspace.cuni.cz ""Coimbra"" ""al-Andalus"" Portugal"	0	нет ссылок		Внутренний поиск полезнее. Mestek, Uramová и Bedrníček.
+site	Hungaricana	"site:hungaricana.hu ""Coimbra"" Portugália"	0	нет ссылок		Внутренний поиск вывел на карточки Военного архива и периодику.
+site	Magyar Tudományos Akadémia · REAL	"site:real.mtak.hu ""Coimbra"" ""Lusitania"""	3	выдача	https://real.mtak.hu/196159/1/Mercenaries_0206_v%C3%A9gleges.pdf#page=147 | https://real.mtak.hu/210697/1/Az_Atlantisz-alom_a_modernizacios_es_a_nacionalizmus_koraban_OA_DOI.pdf#page=28 | https://real.mtak.hu/210697/7/Az%20Atlantisz-%C3%A1lom%20a%20moderniz%C3%A1ci%C3%B3s%20%C3%A9s%20a%20nacionalizmus%20kor%C3%A1ban_OA_jav.pdf#page=28	Aeminium в микологии не относится к городу. В Debrecen найден Livro de Noa.
+site	Hrčak	"site:hrcak.srce.hr ""Coimbra"" ""Lusitania"""	5	выдача	https://hrcak.srce.hr/en/260224 | https://hrcak.srce.hr/file/443426#page=5 | https://hrcak.srce.hr/file/443425#page=5 | https://hrcak.srce.hr/file/443425#page=7 | https://hrcak.srce.hr/index.php/clanak/443425	Nova Lusitania относится к Бразилии, 443425 и 443426 совпадают по SHA-256.
+site	Digitalna knjižnica Slovenije	"site:dlib.si ""Coimbra"" Portugalska"	2	выдача	https://dlib.si/details/URN%3ANBN%3ASI%3ADOC-39TO2L3I | https://www.dlib.si/stream/URN%3ANBN%3ASI%3ADOC-WA0UZENW/625a34de-c554-4328-997f-e5f25112f7e6/PDF#page=28	Карточка Fonseca есть, PDF не получен.
+site	Tartu Ülikool	"site:dspace.ut.ee ""Coimbra"" ""Lusitania"""	0	нет ссылок		Тайм-аут. Повторить DSpace.
+site	Национальная цифровая библиотека	"site:digitalabiblioteka.lv ""Koimbra"""	0	нет ссылок		Страница выдачи не доказана. Отдельно получен EAA из Латвийского университета.
+site	ePaveldas	"site:epaveldas.lt ""Koimbra"""	0	нет ссылок		Проверить выдачу с JS.
+site	НБУ имени Вернадского	"site:nbuv.gov.ua (""Коїмбра"" OR ""Коімбра"" OR ""Коїмбри"" OR ""Конімбрига"") Португалія"	2	выдача	https://www.nbuv.gov.ua/node/5583 | https://conference.nbuv.gov.ua/up/programs/Proceedings_Conference_VNLU_2025_Vol_1.pdf#page=67	Перенос университета, поздние материалы.
+site	Российская государственная библиотека	"site:search.rsl.ru ""Коимбра"" Португалия"	2	выдача	https://search.rsl.ru/ru/record/01001945282 | https://search.rsl.ru/ru/record/01001888098	Музыка и одноимённые записи, раннего текста не выявлено.
+site	Российская национальная библиотека	"site:nlr.ru ""Коимбра"" Португалия"	2	выдача	https://korunb.nlr.ru/queries_archive.php?p=1939 | https://korunb.nlr.ru/queries_archive.php?p=2003	Поисковые службы, без нового полного текста.
+site	Президентская библиотека	"site:prlib.ru ""Коимбра"" Португалия"	0	нет ссылок		Проверка браузера. Повторить позднее.
+site	Государственный Эрмитаж	"site:hermitagemuseum.org ""Коимбра"" монеты"	1	выдача	https://www.hermitagemuseum.org/uploads/files/pub_050325/book-full-herald-CXXIII-2025.pdf#page=55	Поздний придворный церемониал.
+site	Институт восточных рукописей РАН	"site:orientalstudies.ru ""Ибн Хайян"" Андалусия"	4	выдача	https://www.orientalstudies.ru/rus/images/pdf/journals/PPS_07_70_1962.pdf#page=112 | https://www.orientalstudies.ru/rus/images/pdf/journals/SNV_18_1976_15_mikhalevich.pdf#page=2 | https://www.orientalstudies.ru/rus/images/pdf/add1/TIVAN_29_1_1939_volin_romaskevich_yakubovsky.pdf#page=124 | https://www.orientalstudies.ru/rus/images/pdf/add1/TIVAN_29_1_1939_volin_romaskevich_yakubovsky.pdf#page=118	Три текста об арабских источниках, Коимбры в поиске по тексту не найдено.
+site	Biblioteca Centrală Universitară Cluj	"site:dspace.bcucluj.ro ""Coimbra"" Portugalia"	4	выдача	https://dspace.bcucluj.ro/bitstream/123456789/152036/1/BCUCLUJ_FG_BAL1526_1928.pdf#page=72 | https://dspace.bcucluj.ro/bitstream/123456789/1946/1/BCUCLUJ_FP_279432_1938_018_003_004.pdf#page=117 | https://dspace.bcucluj.ro/bitstream/123456789/152036/1/BCUCLUJ_FG_BAL1526_1928.pdf#page=114 | https://dspace.bcucluj.ro/bitstream/123456789/224880/1/RJPS_2014_1.pdf#page=17	Внутренний поиск ограничен, получены прямые PDF. Iorga дважды ведёт к одному файлу.
+каталог / карточка	www.kb.dk	eDK		нет файла	https://www.kb.dk/images/billed/2010/okt/billeder/subject23002/da/?q=Coimbra	Повторить, не считать пустой выдачей
+каталог / карточка	www.kb.dk	eDK2		ответ	https://www.kb.dk/find-materiale?query=Coimbra	Выдача по теме не подтверждена
+каталог / карточка	libris.kb.se	eSE		ответ	https://libris.kb.se/xsearch?query=Aeminium&format=json&n=50	0
+каталог / карточка	libris.kb.se	eSEl		ответ	https://libris.kb.se/xsearch?query=Lorv%C3%A3o&format=json&n=50	2 сборника, не анналы
+каталог / карточка	sok.riksarkivet.se	eRik		ответ	https://sok.riksarkivet.se/?Sokord=Coimbra	Выдача по теме не подтверждена
+каталог / карточка	www.alvin-portal.org	eAlv		ответ	https://www.alvin-portal.org/alvin/resultList.jsf?query=Coimbra&searchType=EXTENDED	Ограничение доступа
+каталог / карточка	www.diva-portal.org	eDiva		нет файла	https://www.diva-portal.org/smash/resultList.jsf?searchType=SIMPLE&query=Aeminium	Повторить, не считать пустой выдачей
+каталог / карточка	www.diva-portal.org	eDiva2		нет файла	https://www.diva-portal.org/smash/resultList.jsf?searchType=SIMPLE&query=Lorv%C3%A3o	Повторить, не считать пустой выдачей
+каталог / карточка	api.nb.no	eNB		ответ	https://api.nb.no/catalog/v1/items?q=%22Aeminium%22&size=50	40 записей, проверены четыре открытых совпадения
+каталог / карточка	api.nb.no	eNBp		ответ	https://api.nb.no/catalog/v1/items?q=Coimbra&filter=mediatype:bilder&size=50	0
+каталог / карточка	api.nva.unit.no	eNVA		ответ	https://api.nva.unit.no/search/resources?query=Aeminium	1, Sørås
+каталог / карточка	digitaltmuseum.org	eDM		нет файла	https://digitaltmuseum.org/search/?q=Coimbra	Повторить, не считать пустой выдачей
+каталог / карточка	api.finna.fi	eFi		нет файла	https://api.finna.fi/v1/search?lookfor=Coimbra&filter[]=format:0/Image/&limit=100	Повторить, не считать пустой выдачей
+каталог / карточка	api.finna.fi	eFiA		нет файла	https://api.finna.fi/v1/search?lookfor=Aeminium&limit=100	Повторить, не считать пустой выдачей
+каталог / карточка	handrit.is	eHand		нет файла	https://handrit.is/search?query=Coimbra	Повторить, не считать пустой выдачей
+каталог / карточка	polona.pl	ePol		нет файла	https://polona.pl/api/entities/?query=Coimbra&size=20	Повторить, не считать пустой выдачей
+каталог / карточка	data.bn.org.pl	ePol2		ответ	https://data.bn.org.pl/api/bibs.json?title=Coimbra&limit=100	12, включая визиты, университет и географию
+каталог / карточка	www.szukajwarchiwach.gov.pl	eSzu		ответ	https://www.szukajwarchiwach.gov.pl/wyszukiwarka?searchPhrase=Coimbra	Выдача по теме не подтверждена
+каталог / карточка	jbc.bj.uj.edu.pl	eUJ		ответ	https://jbc.bj.uj.edu.pl/dlibra/results?q=Coimbra	Выдача по теме не подтверждена
+каталог / карточка	library.hungaricana.hu	eHun		ответ	https://library.hungaricana.hu/en/search/results/?query=Aeminium	0
+каталог / карточка	real.mtak.hu	eReal		нет файла	https://real.mtak.hu/cgi/search/simple?q=Aeminium	Повторить, не считать пустой выдачей
+каталог / карточка	hrcak.srce.hr	eHr		нет файла	https://hrcak.srce.hr/pretraga?q=Aeminium	Повторить, не считать пустой выдачей
+каталог / карточка	www.dlib.si	eSi		ответ	https://www.dlib.si/results/?query=%27keywords%3dCoimbra%27	5, включая Fonseca
+каталог / карточка	digitalabiblioteka.lv	eLv		ответ	https://digitalabiblioteka.lv/?q=Koimbra	Выдача по теме не подтверждена
+каталог / карточка	www.epaveldas.lt	eLT		ответ	https://www.epaveldas.lt/search?query=Koimbra	Выдача по теме не подтверждена
+каталог / карточка	www.nbuv.gov.ua	eUA		ответ	https://www.nbuv.gov.ua/search/node/%D0%9A%D0%BE%D1%97%D0%BC%D0%B1%D1%80%D0%B0	Выдача по теме не подтверждена
+каталог / карточка	nlr.ru	eRu2		нет файла	https://nlr.ru/nlr_visit/RA4457/elektronnyie-katalogi	Повторить, не считать пустой выдачей
+каталог / карточка	www.prlib.ru	eRu3		ответ	https://www.prlib.ru/search?search_api_views_fulltext=%D0%9A%D0%BE%D0%B8%D0%BC%D0%B1%D1%80%D0%B0	Проверка браузера
+каталог / карточка	www.hermitagemuseum.org	eRu4		нет файла	https://www.hermitagemuseum.org/wps/portal/hermitage/explore/artworks?lng=ru&search=Coimbra	Повторить, не считать пустой выдачей
+каталог / карточка	www.orientalstudies.ru	eRu5		ответ	https://www.orientalstudies.ru/rus/index.php?option=com_search&searchword=%D0%9A%D0%BE%D0%B8%D0%BC%D0%B1%D1%80%D0%B0	0
+каталог / карточка	dspace.bcucluj.ro	eClu		нет файла	https://dspace.bcucluj.ro/simple-search?query=Coimbra	Повторить, не считать пустой выдачей
+каталог / карточка	helda.helsinki.fi	eFinA		ответ	https://helda.helsinki.fi/server/api/discover/search/objects?query=Aeminium&size=100	0
+каталог / карточка	helda.helsinki.fi	eFinL		ответ	https://helda.helsinki.fi/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100	0
+каталог / карточка	helda.helsinki.fi	eFinC		ответ	https://helda.helsinki.fi/server/api/discover/search/objects?query=%22Coimbra%22%20%22Lusitania%22&size=100	5
+каталог / карточка	dspace.cuni.cz	eCzA		нет файла	https://dspace.cuni.cz/server/api/discover/search/objects?query=Aeminium&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.cuni.cz	eCzL		нет файла	https://dspace.cuni.cz/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.cuni.cz	eCzC		нет файла	https://dspace.cuni.cz/server/api/discover/search/objects?query=%22Coimbra%22%20%22Lusitania%22&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.ut.ee	eEstA		нет файла	https://dspace.ut.ee/server/api/discover/search/objects?query=Aeminium&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.ut.ee	eEstL		нет файла	https://dspace.ut.ee/server/api/discover/search/objects?query=Lorv%C3%A3o&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.ut.ee	eEstC		нет файла	https://dspace.ut.ee/server/api/discover/search/objects?query=%22Coimbra%22%20%22Lusitania%22&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	www.dlib.si	eFonC		ответ	https://www.dlib.si/details/URN:NBN:SI:DOC-6NVDXCH1	Только метаданные
+каталог / карточка	dspace.cuni.cz	eCx		ответ	https://dspace.cuni.cz/discover?query=Aeminium	Туризм
+каталог / карточка	dspace.cuni.cz	eCxl		ответ	https://dspace.cuni.cz/discover?query=Lorv%C3%A3o	Минералогия
+каталог / карточка	dspace.cuni.cz	eCxm		ответ	https://dspace.cuni.cz/discover?query=%22Coimbra%22+%22al-Andalus%22	Mestek и Bedrníček
+каталог / карточка	api.nb.no	eNBL		ответ	https://api.nb.no/catalog/v1/items?q=%22Lorv%C3%A3o%22&size=100	0
+каталог / карточка	api.nb.no	eNBc		ответ	https://api.nb.no/catalog/v1/items?q=%22Coimbra%22&filter=mediatype:kart&size=100	133 по фильтру карт, включая книги
+каталог / карточка	api.nb.no	eNBs		ответ	https://api.nb.no/catalog/v1/items?q=%22Conimbria%22&size=100	15
+каталог / карточка	api.nva.unit.no	eNVA2		ответ	https://api.nva.unit.no/search/resources?query=%22Lorv%C3%A3o%22	0
+каталог / карточка	api.nva.unit.no	eNVAc		ответ	https://api.nva.unit.no/search/resources?query=%22Coimbra%22%20%22Visigothic%22	0
+каталог / карточка	library.hungaricana.hu	eHunC		ответ	https://library.hungaricana.hu/en/search/results/?query=%22Coimbra%22	1174, использованы верх выдачи и уточнения
+каталог / карточка	library.hungaricana.hu	eHuL		ответ	https://library.hungaricana.hu/en/search/results/?query=%22Lorv%C3%A3o%22	0
+каталог / карточка	www.dlib.si	eSL		ответ	https://www.dlib.si/results/?query=%27keywords%3dLorv%C3%A3o%27	Выдача по теме не подтверждена
+каталог / карточка	www.dlib.si	eSA		ответ	https://www.dlib.si/results/?query=%27keywords%3dAeminium%27	Выдача по теме не подтверждена
+каталог / карточка	helda.helsinki.fi	eFic2		ответ	https://helda.helsinki.fi/server/api/discover/search/objects?query=%22Coimbra%22%20%22al-Andalus%22&size=100	1, Vartija
+каталог / карточка	search.rsl.ru	eRS		ответ	https://search.rsl.ru/ru/search?query=%D0%9A%D0%BE%D0%B8%D0%BC%D0%B1%D1%80%D0%B0	Выдача по теме не подтверждена
+каталог / карточка	libris.kb.se	eSE2		ответ	https://libris.kb.se/xsearch?query=Coimbra%20Lusitania&format=json&n=100	2
+каталог / карточка	libris.kb.se	eSE3		ответ	https://libris.kb.se/xsearch?query=Conimbriga&format=json&n=100	31, в том числе Fouilles de Conimbriga
+каталог / карточка	libris.kb.se	eSE4		ответ	https://libris.kb.se/xsearch?query=Coimbra%20Portugal&format=json&n=200	1256, просмотрена начальная выдача
+каталог / карточка	data.bn.org.pl	ePol3		ответ	https://data.bn.org.pl/api/bibs.json?title=Aeminium&limit=100	0
+каталог / карточка	data.bn.org.pl	ePol4		ответ	https://data.bn.org.pl/api/bibs.json?title=Lorv%C3%A3o&limit=100	0
+каталог / карточка	journals.uni-lj.si	eFonZ		нет файла	https://journals.uni-lj.si/VerbaHispanica/search/search?query=Chronicas	Повторить, не считать пустой выдачей
+каталог / карточка	api.nb.no	eNBnext		ответ	https://api.nb.no/catalog/v1/items?q=%22Coimbra%22&filter=mediatype:kart&size=100&page=1	Выдача по теме не подтверждена
+каталог / карточка	api.nb.no	eNBaem		ответ	https://api.nb.no/catalog/v1/items?q=%22Aeminium%22%20OR%20%22Eminium%22&filter=mediatype:kart&size=100	Выдача по теме не подтверждена
+каталог / карточка	dspace.cuni.cz	eCzd		ответ	https://dspace.cuni.cz/discover?query=%22Conimbriga%22	Uramová и повтор Mestek
+каталог / карточка	dspace.cuni.cz	eCze		ответ	https://dspace.cuni.cz/discover?query=%22Coimbra%22+%22Almanzor%22	Выдача по теме не подтверждена
+каталог / карточка	dspace.ut.ee	eTart		нет файла	https://dspace.ut.ee/server/api/discover/search/objects?query=Aeminium&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.ut.ee	eTart2		нет файла	https://dspace.ut.ee/server/api/discover/search/objects?query=Coimbra%20Lusitania&size=100	Повторить, не считать пустой выдачей
+каталог / карточка	www.dlib.si	eFNT		ответ	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/0af839f4-49b9-4901-a065-430975e05c0d/TEXT	Вместо текста карточка
+каталог / карточка	journals.uni-lj.si	eFno		нет файла	https://journals.uni-lj.si/VerbaHispanica/article/view/6212	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.cuni.cz	eCuni5		ответ	https://dspace.cuni.cz/discover?query=%22Coimbra%22+%22Lusitania%22&rpp=50	Повтор Mestek
+каталог / карточка	libris.kb.se	eSeV		ответ	https://libris.kb.se/xsearch?query=Coimbra%20visigodos&format=json&n=50	1, лингвистика
+каталог / карточка	api.nva.unit.no	eNVA3		ответ	https://api.nva.unit.no/search/resources?query=Conimbriga	1, снова Sørås
+каталог / карточка	api.nva.unit.no	eNVA4		ответ	https://api.nva.unit.no/search/resources?query=Qulumbriya	0
+каталог / карточка	doi.org	eFonsD		нет файла	https://doi.org/10.4312/vh.5.1.67-77	Повторить, не считать пустой выдачей
+каталог / карточка	repozitorij.uni-lj.si	eFonsU		нет файла	https://repozitorij.uni-lj.si/Iskanje.php?type=napredno&lang=eng&stl0=Naslov&niz0=Chronicas+breves	Повторить, не считать пустой выдачей
+каталог / карточка	www.dlib.si	eFonsS		ответ	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF?language=eng	Выдача по теме не подтверждена
+каталог / карточка	www.dlib.si	eFonsO		ответ	https://www.dlib.si/stream/URN:NBN:SI:DOC-6NVDXCH1/9d229444-d738-47e3-a4cf-55619007a225/PDF	Выдача по теме не подтверждена
+каталог / карточка	is.muni.cz	eGoia		ответ	https://is.muni.cz/th/t1oh1/	Проверка браузера
+каталог / карточка	is.muni.cz	eGoiaB		ответ	https://is.muni.cz/th/t1oh1/?id=237514	Проверка браузера
+каталог / карточка	www.alvin-portal.org	eAlvR		ответ	https://www.alvin-portal.org/alvin/view.jsf?pid=alvin-record:269744	Выдача по теме не подтверждена
+каталог / карточка	theses.cz	eGoia3		ответ	https://theses.cz/id/t1oh1/	Проверка браузера
+каталог / карточка	rep.up.krakow.pl	eKrak		ответ	https://rep.up.krakow.pl/xmlui/handle/11716/2143	Открытая монография, 412 с. PDF
+каталог / карточка	rep.uken.krakow.pl	eKrak2		ответ	https://rep.uken.krakow.pl/xmlui/handle/11716/2143	Та же карточка
+каталог / карточка	rep.up.krakow.pl	eKrak3		ответ	https://rep.up.krakow.pl/xmlui/discover?query=Conimbriga	Выдача по теме не подтверждена
+каталог / карточка	rep.up.krakow.pl	eKrak4		ответ	https://rep.up.krakow.pl/xmlui/discover?query=Coimbra	Современное преподавание географии
+каталог / карточка	dspace.bcucluj.ro	eCuj1		нет файла	https://dspace.bcucluj.ro/simple-search?query=Aeminium	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.bcucluj.ro	eCuj2		нет файла	https://dspace.bcucluj.ro/simple-search?query=Conimbriga	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.bcucluj.ro	eCuj3		нет файла	https://dspace.bcucluj.ro/simple-search?query=Lorv%C3%A3o	Повторить, не считать пустой выдачей
+каталог / карточка	dspace.bcucluj.ro	eCuj4		нет файла	https://dspace.bcucluj.ro/simple-search?query=Coimbra&rpp=50	Повторить, не считать пустой выдачей
+каталог / карточка	digitalna.nb.rs	eSrb		ответ	https://digitalna.nb.rs/	Выдача по теме не подтверждена
+каталог / карточка	www.digar.ee	eDea		ответ	https://www.digar.ee/arhiiv/en/search?search_text=Aeminium	Выдача по теме не подтверждена
+каталог / карточка	library.hungaricana.hu	eHung0		ответ	https://library.hungaricana.hu/en/view/KriegsarchivMapsCatalogCards_G6_C_2141-2930_050box/?query=%22Coimbra%22&pg=328	Карточка 14072, панорама Брауна
+каталог / карточка	library.hungaricana.hu	eHung1		ответ	https://library.hungaricana.hu/en/view/KriegsarchivMapsCatalogCards_G7_C_0016-0018_054abox/?query=%22Coimbra%22&pg=118	Карточка G VII 16-850
+каталог / карточка	library.hungaricana.hu	eHuse0		ответ	https://library.hungaricana.hu/en/search/results/?query=Conimbriga	12, преимущественно керамические аналогии
+каталог / карточка	library.hungaricana.hu	eHuse1		ответ	https://library.hungaricana.hu/en/search/results/?query=Eminio%20Coimbra	0
+каталог / карточка	library.hungaricana.hu	eHuse2		ответ	https://library.hungaricana.hu/en/search/results/?query=Coimbra%20Kriegsarchiv	0
+каталог / карточка	library.hungaricana.hu	eHuse3		ответ	https://library.hungaricana.hu/en/search/results/?query=Conimbria	1, тот же A Hét
+каталог / карточка	library.hungaricana.hu	eHuse4		ответ	https://library.hungaricana.hu/en/search/results/?query=Coimbra%20Mondego	8, среди них A Hét и Magyar Család
+каталог / карточка	library.hungaricana.hu	eHuse5		ответ	https://library.hungaricana.hu/en/search/results/?query=Coimbra%20Portug%C3%A1lia	464, включая аффилиации
+каталог / карточка	library.hungaricana.hu	eHung4		ответ	https://library.hungaricana.hu/en/view/Ahet_1975_1/?query=%22Coimbra%22&pg=392	A Hét, с. 9
+контроль	hrcak.srce.hr	eHr.pdf		46ed996910b216d5e657fe740dd0d9ab50fda180c1940904fc2bff236f3edd62	https://hrcak.srce.hr/file/443425	Nova Lusitania, Бразилия
+контроль	hrcak.srce.hr	eHr2.pdf		46ed996910b216d5e657fe740dd0d9ab50fda180c1940904fc2bff236f3edd62	https://hrcak.srce.hr/file/443426	Nova Lusitania, Бразилия
+контроль	www.orientalstudies.ru	eRus0.pdf		90ff62e945d5dcda178fa47e1ca7d25131cd4878a97df4d9b2f6e63c8acd468f	https://www.orientalstudies.ru/rus/images/pdf/journals/PPS_07_70_1962.pdf	Совпадений с городом не выявлено в доступном текстовом слое
+контроль	www.orientalstudies.ru	eRus1.pdf		88aa92ebc9b5acd98cf696fb977fe9c4c5b92f8983c3e48cdd6fa70028b9e217	https://www.orientalstudies.ru/rus/images/pdf/journals/SNV_18_1976_15_mikhalevich.pdf	Совпадений с городом не выявлено в доступном текстовом слое
+контроль	www.orientalstudies.ru	eRus2.pdf		ea1191e4ac9ed2f8958194d85336e784b5653a0dadcf878ad3f21eb47ee28895	https://www.orientalstudies.ru/rus/images/pdf/add1/TIVAN_29_1_1939_volin_romaskevich_yakubovsky.pdf	Совпадений с городом не выявлено в доступном текстовом слое
+контроль	www.museuarqueologicodocarmo.pt	eCar2.pdf		a5fd9019df28c81c002210f6ad558b5e803ec0064a2e84ebcaf7d6f67fafd9a5	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol2.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar3.pdf		4a6a1ef8fb98892884a5de41f2b99c8fa54bd05c6f299b57b0992b5722e94ce9	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol3.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar4.pdf		5e335ed04f925ea0977067e9bfd136a072be04bcfbef1f9e368bb5f446466f9a	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol4.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar5.pdf		eeb06ede780ed1ccf5d4c8476f108d2192d3a1ae33b4ae6c0299c62aee60f170	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol5.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar6.pdf		613b65d8452eca4c910d44c05d0d5c72a14f97c962a39f725db854ce1eed5c08	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol6.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar7.pdf		c576aa5efe07bf3152b7674ce32adf31fd237e57366b7a15052b7d90155eaa1a	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol7.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar9.pdf		bddc26f35d6dc699eaa5a300ae08bf0c699484537f1a759466ccae081227767e	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol9.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar10.pdf		7445f86058ccbe665a57139275a51fe35301117e8e96187754f1a62f00de96f1	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol10.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar11.pdf		678e4da7c4d86d728eb1771940c9accb4016a1f233f942ce160a189ac8a1baa9	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol11.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCar12.pdf		efecc102ac30b74d1966dcb708acba6bf4c9314ff6f7b41d91e0863e4180a96e	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol12.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием
+контроль	www.museuarqueologicodocarmo.pt	eCarmo.pdf		23a6260dab53d60888443f5e2d911ae0b528f28e39b3fca09307e9ea523a5682	https://www.museuarqueologicodocarmo.pt/publicacoes/arqueologia_historia/serie_2/Tomo_I/s2_tomo_I_Bol8.pdf	Содержание есть в местном сводном томе Boletim, не считать новым изданием

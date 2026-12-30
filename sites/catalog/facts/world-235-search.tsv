@@ -1,0 +1,18 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+каталог	Internet Archive	"title:""المقتبس"" AND title:""مكي"""	4	проверено	https://archive.org/details/20240424_20240424_2207
+каталог	Internet Archive	"title:""المقتبس"" AND ""1973"""	0	пусто	
+каталог	Internet Archive	"title:""المقتبس"" AND ""دار الكتاب العربي"""	0	пусто	
+каталог	Internet Archive	https://archive.org/details/p.d.f4076		повтор каирского издания, не сохранён	../library/unknown/books/world-235/muqtabis-2-2-makki-cairo-1994.pdf
+каталог	Internet Archive	https://archive.org/details/ar118hist10		повтор каирского издания, не сохранён	../library/unknown/books/world-235/muqtabis-2-2-makki-cairo-1994.pdf
+каталог	Internet Archive	https://archive.org/details/ar103anda14		повтор каирского издания, не сохранён	../library/unknown/books/world-235/muqtabis-2-2-makki-cairo-1994.pdf
+страница	ADW Göttingen	López Alsina, Parrochiale Suevum · rep.adw-goe.de		ответ 403, не обходили	
+страница	Numista	Gundemaro, Eminio		ответ 403, данные только из выдачи поисковика	
+каталог	Internet Archive	Pierre David, Études historiques, 1947	0	не найдено	
+поисковик		Catarino 2005, Notas sobre o período islâmico na Marca Inferior		открытая копия не найдена	
+поисковик		Catarino, Filipe 2006, керамика исламской Коимбры		открытая копия не найдена	
+сверка SHA-256		De Man, Tente 2014	1	дубль, не сохранён	../library/mixed/books/pdf/de-man-tente-2014-estudos-ceramica-medieval.pdf
+поисковик		lower Mondego valley pollen record Holocene		работы о Мондегу не найдено	
+поисковик		análise polínica Baixo Mondego Holocénico Mateus Queiroz		разрез с пыльцой не найден, Мота уже в библиотеке	../library/coimbra/dissertations/mota-2019/mota-2019-estudo-sedimentologico-de-2-sondagens-executadas-em-2019-mota.pdf
+поисковик		Mondego estuary Holocene sediment core pollen Late Holocene		найдены только соседние реки	
+поисковик		Conimbriga Coimbra Byzantine importações séculos VI–VII		статья о форуме уже в библиотеке	../library/coimbra/dissertations/uc/carvalho-2015-contextos-e-ceramicas-tardo-antigas-do-forum-de-aeminium-coimbra-uc-44609-1.pdf
+каталог	CORE	https://core.ac.uk/download/61506909.pdf		ответ 403, не обходили	

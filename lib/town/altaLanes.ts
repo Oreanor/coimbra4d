@@ -15,7 +15,8 @@ export function fitAltaLanes(town: Town) {
     h.land=land;
   };
   if (town.year>=1873) {
-    const h=town.houses.find(o=>o.seed===1564685402);
+    const index=town.houses.findIndex(o=>o.seed===1564685402);
+    const h=town.houses[index];
     const r=h?.outline;
     if(h && r?.length===10 && r[0][0]===-146 && r[8][0]===-143.1 && !h.front && !h.lidar?.parts) {
       // Rua do Loureiro. A single block spanned both banks for 12 m.
@@ -27,6 +28,8 @@ export function fitAltaLanes(town: Town) {
       part(south,[[-144.4,-75.98],[-156.7,-78.2],r[4],r[5],r[6],r[7]],
         l && [1.65,l[3],l[4],l[5],l[6],l[7]]);
       town.houses.push(south);
+      // The two halves are still supported by the same source plot.
+      if (town.houseEvidence) town.houseEvidence.push(town.houseEvidence[index]);
     }
     const corner=town.houses.find(o=>o.seed===1656294171);
     const ring=corner?.outline;

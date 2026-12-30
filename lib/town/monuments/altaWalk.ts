@@ -1,6 +1,6 @@
 import { COURT_COLUMNS, PORTICO_LEVEL } from './forumPlan.ts';
 import type { Monument } from '../city.ts';
-import { altaCourts, aroundCourts, reception, trindadeCourtEdge } from './altaCourts.ts';
+import { altaCourts, aroundCourts, pedreiraCourt, reception } from './altaCourts.ts';
 
 type Box = readonly [number, number, number, number];
 type Opening = { box: Box; ceiling: number; level: number; inside?: number };
@@ -11,7 +11,7 @@ type Plan = {
   piers: Box[];
 };
 const grow = ([l, t, r, b]: Box, d: number): Box => [l - d, t - d, r + d, b + d];
-const basic = new Set(['sao-paulo', 'sao-boaventura', 'sao-paulo-eremita', 'trindade', 'pedreira', 'santa-rita', 'jesuits-refectory']);
+const basic = new Set(['sao-paulo', 'sao-boaventura', 'sao-paulo-eremita', 'jesuits-refectory']);
 const bishops = new Set(['bishops-palace-1592', 'bishops-palace', 'bishops-palace-1945']);
 
 /** At pedestrian height. Local axes and levels are the same as in the builders.
@@ -56,7 +56,7 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
         span(sign,5.5,6.1,-6.5,-5.95),span(sign,5.5,6.1,-3.65,-2.3));
     }
     for (const x of [-26.6,26.4]) {
-      for(let i=0;i<20;i++)court([x-1.4,-3.2,x+1.4,-2.9+i*.3375],3.6-i*.18);
+      for(let i=0;i<=20;i++)court([x-1.4,-3.2,x+1.4,-2.9+i*.3375],3.6-i*.18);
       for (const sign of [-1,1]) piers.push([x+sign*1.5-.11,-3.2,x+sign*1.5+.11,3.6]);
     }
     for (const [a,b] of [[-29,-28],[-25.2,-10.6],[6.6,25],[27.8,29]])piers.push([a,-3.5,b,-3.16]);
@@ -130,33 +130,26 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
     // wall. It is not a street entrance in the cathedral builder.
     piers.push([-16.7,-.4,16.7,0]);
     if (year >= 1900) piers.push([-1.2,-17.3,2.6,-13.5]);
+  } else if (id==='pedreira'){
+    court(pedreiraCourt,.04);
+    walk(pedreiraCourt,2.2,.04,3.2,2.35,.15,.23);
   } else if (basic.has(id)) {
-    // Same division of the facade as the college builder in modernChurches.
-    const count = id === 'trindade' ? 2 : 1, span = w / count;
-    const d = Number(m.look?.deep ?? Math.max(4.5, Math.min(17, Math.min(span, depth) * .24)));
-    const gallery = m.look?.cloister !== 'plain';
-    const width = gallery ? Math.min(3.8, d * .55) : 0;
-    for (let j = 0; j < count; j++) {
-      const x = -w / 2 + span * j;
-      const box: Box = [x+d, j === 1 ? trindadeCourtEdge : -depth+d, x+span-d, -d];
-      court(box, .04);
-      if (gallery) {
-        walk(box, width, .04, 4.1, 3.9, .23, .6);
-        const mid = x + span / 2;
-        const z=(box[1]+box[3])/2;
-        piers.push([mid-1.6,z-1.6,mid+1.6,z+1.6]);
-      }
+    // The court of the college builder in modernChurches.
+    const d = Number(m.look?.deep ?? Math.max(4.5, Math.min(17, Math.min(w, depth) * .24)));
+    const gallery = m.look?.cloister !== 'plain', width = gallery ? Math.min(3.8, d * .55) : 0;
+    const box: Box = [-w/2+d, -depth+d, w/2-d, -d];
+    court(box, .04);
+    if (gallery) {
+      walk(box, width, .04, 4.1, 3.9, .23, .6);
+      const z=(box[1]+box[3])/2;
+      piers.push([-1.6,z-1.6,1.6,z+1.6]);
     }
-    if (count === 1) door([-1.16,-d+width-.17,1.16,.33], 3.1, .3, .04);
-    else {
-      // Trindade. Modelled central portal, inferred turn into each walk.
-      door([-1.16,-4.75,1.16,.33], 3.1, .3, .04);
-      door([-d+width-.15,-6.85,d-width+.15,-4.75],3.1,.04);
-    }
+    door([-1.16,-d+width-.17,1.16,.33], 3.1, .3, .04);
   } else if (id === 'bishops-palace-old') {
     // The thin north lip of the bounding rectangle spans the entrance
     // yard in the other frame. The actual wall stops at the return.
     court([-12,-36.1,25.1,-.3],.05);
+    court([-12,-36.22,-10.36,-36.1],.05);
     court([10.75,-36.22,25.1,-36.1],.05);
   } else if (id==='bishops-yard') {
     // forumHill.bishopsYard, facing east. u=-(z+26.65), v=x-43.9.

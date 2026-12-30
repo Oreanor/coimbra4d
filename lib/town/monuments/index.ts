@@ -68,6 +68,6 @@ import { portalCarving, portalStatue } from './portalCarving.ts';
 export const MONUMENTS: Record<string, Builder> = { ...ROMAN, ...ROMAN_HOUSES, ...EARLY, ...LATE, ...SHOWS, ...AGOSTINHO_KINDS, ...SANTANA_KINDS, ...AVENIDA_KINDS, ...OLD_LETTERS, ...FONTE_NOVA_KINDS, ...ESPERANCA_KINDS, ...ASTORIA_KINDS, ...LAGRIMAS_PALACE, ...LAGRIMAS_OLD, ...LAGRIMAS_SPRING, ...LURDES_KINDS, ...MEDIEVAL, ...CASTLE, ...MODERN, ...CASA, ...PORCOS, ...PLAN_1934, ...GARDEN, ...SEMINARY_GROUNDS, ...TIAGO_KINDS, ...BARTOLOMEU_KINDS, ...BENTO_KINDS, ...LOGGIA, ...SEREIA_KINDS, ribelaHouse, ...ACADEMIC_KINDS, ...HILL_KINDS, hospitalReal, hospitalRear, marketObelisk, marketSpout, ...FOUNTAIN_KINDS, ...JERONIMO_KINDS, ...ARCH_KINDS, artesCollege, estrelaCollege, ...CRUZ_PARISH, ...SOFIA, ...LEFT_BANK, ...COURACA, ...LOUREIRO, ...ALMA_KINDS, ...POOLS_KINDS, ...STADIUM_KINDS, ...EAST_KINDS, ...OLIVAIS_KINDS, ...BISSAYA_KINDS, ...HONOUR_KINDS, ...ESTRELA_KINDS, ...RIVER_FRONT_KINDS, ...LOIOS_KINDS, ...NOVO_KINDS, ...INQUISITION_KINDS, greatWarMemorial, camoesColumn, aguiar, celasCross, joaoPauloII, terraced, portalCarving, portalStatue };
 
 // The portal and the walk use the same reveal, even at a change of detail.
-for (const kind of ['college', 'jeronimoHouse', 'artesCollege', 'bishopsPalace']) {
+for (const kind of ['college', 'jeronimoHouse', 'artesCollege', 'bishopsPalace', 'canonsCloister', 'seVelha', 'seVelhaCloister']) {
   MONUMENTS[kind] = withCourtDoors(MONUMENTS[kind]);
 }

@@ -1,9 +1,10 @@
-import { circleHitsPolygon, type Polygon } from './BuildingCollisions.ts';
+import { boxOf, circleHitsPolygon, inPolygon, polygonPenetrationDepth, segmentDistanceSquared } from '../geometry/planar.ts';
+import type { Polygon } from './BuildingCollisions.ts';
 import { type Position, metersBetween, METERS_PER_DEGREE } from './VehicleController.ts';
 
 type Point = [number, number];
 type LocalPolygon = { rings: Polygon; bounds: number[]; kind: string };
-type LocalBridge = { ax: number; ay: number; bx: number; by: number; half: number };
+type LocalBridge = { a: Point; b: Point; halfSquared: number };
 type BridgeSupport = boolean | ((at: Position, reach: number) => boolean);
 
 export type MapFeature = {
@@ -30,39 +31,12 @@ export function bedDepth(kind: string, shore: number) {
   return Math.min(10, shore * 0.15);
 }
 
-function inside(point: Point, ring: Point[]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i];
-    const b = ring[j];
-    if ((a[1] > point[1]) !== (b[1] > point[1]) && point[0] < ((b[0] - a[0]) * (point[1] - a[1])) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
-}
-
-function contained(point: Point, rings: Polygon) {
-  if (!rings[0] || !inside(point, rings[0])) return false;
-  return !rings.slice(1).some((ring) => inside(point, ring));
-}
-
-function distanceToSegment(point: Point, a: Point, b: Point) {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-  return Math.hypot(point[0] - a[0] - t * dx, point[1] - a[1] - t * dy);
+function nearPolygon([x, y]: Point, radius: number, { bounds }: LocalPolygon) {
+  return x + radius >= bounds[0] && x - radius <= bounds[2] && y + radius >= bounds[1] && y - radius <= bounds[3];
 }
 
 function bboxNear(origin: Position, ring: Point[], meters: number) {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const point of ring) {
-    minX = Math.min(minX, point[0]);
-    minY = Math.min(minY, point[1]);
-    maxX = Math.max(maxX, point[0]);
-    maxY = Math.max(maxY, point[1]);
-  }
+  const [minX, minY, maxX, maxY] = boxOf(ring);
   const x = Math.max(minX, Math.min(origin[0], maxX));
   const y = Math.max(minY, Math.min(origin[1], maxY));
   return metersBetween(origin, [x, y]) <= meters;
@@ -96,6 +70,7 @@ function isBridge(properties: Record<string, unknown> | null | undefined) {
 
 export class WaterCollisionController {
   private origin: Position = [0, 0];
+  private cos = 1;
   private anchor: Position = [0, 0];
   private ready = false;
   private polygons: LocalPolygon[] = [];
@@ -155,7 +130,7 @@ export class WaterCollisionController {
 
   private polygonAt(point: Point) {
     return this.polygons.find(({ rings, bounds }) => point[0] >= bounds[0] && point[0] <= bounds[2]
-      && point[1] >= bounds[1] && point[1] <= bounds[3] && contained(point, rings));
+      && point[1] >= bounds[1] && point[1] <= bounds[3] && inPolygon(point, rings));
   }
 
   /**
@@ -170,7 +145,7 @@ export class WaterCollisionController {
     const point = position as Point;
     for (const feature of water) {
       for (const shape of polygonsOf(feature.geometry)) {
-        if (contained(point, shape)) return true;
+        if (inPolygon(point, shape)) return true;
       }
     }
     return false;
@@ -248,12 +223,13 @@ export class WaterCollisionController {
       for (let i = 1; i < line.length; i++) {
         if (++count % 512 === 0) yield null;
         const b = project(line[i]);
-        if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= 0.2) nextBridges.push({ ax: a[0], ay: a[1], bx: b[0], by: b[1], half });
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= 0.2) nextBridges.push({ a, b, halfSquared: half * half });
         a = b;
       }
     }
     // Every query sees a complete set in one coordinate system, even if a job is cancelled.
     this.origin = [...origin];
+    this.cos = cos;
     this.anchor = [...origin];
     this.polygons = nextPolygons;
     this.bridges = nextBridges;
@@ -267,10 +243,10 @@ export class WaterCollisionController {
     const size = Math.max(0.35, scale);
     if (!this.hits(start, end, heading, size, elevated)) return { position: to, stopped: false, along: 1 };
     const startDepth = this.depth(start, heading, size, elevated);
-    if (startDepth > 0 && this.depth(end, heading, size, elevated) < startDepth - 1e-6 && !this.deepens(start, end, heading, size, elevated)) return { position: to, stopped: false, along: 1 };
+    if (startDepth > 0 && this.depth(end, heading, size, elevated) < startDepth - 1e-6 && !this.deepens(start, end, heading, size, elevated, startDepth)) return { position: to, stopped: false, along: 1 };
     const slid = this.slide(start, end, heading, size, elevated);
     if (slid && (!this.hits(start, slid.position, heading, size, elevated) ||
-      (this.hits(start, start, heading, size, elevated) && !this.deepens(start, slid.position, heading, size, elevated)))) {
+      (this.hits(start, start, heading, size, elevated) && !this.deepens(start, slid.position, heading, size, elevated, startDepth)))) {
       return { position: this.world(slid.position), stopped: false, along: slid.along };
     }
     const clamped = this.clamp(start, end, heading, size, elevated);
@@ -279,13 +255,11 @@ export class WaterCollisionController {
   }
 
   private local(point: Position): Point {
-    const cos = Math.cos(this.origin[1] * Math.PI / 180);
-    return [(point[0] - this.origin[0]) * METERS * cos, (point[1] - this.origin[1]) * METERS];
+    return [(point[0] - this.origin[0]) * METERS * this.cos, (point[1] - this.origin[1]) * METERS];
   }
 
   private world(point: Point): Position {
-    const cos = Math.cos(this.origin[1] * Math.PI / 180);
-    return [this.origin[0] + point[0] / (METERS * cos), this.origin[1] + point[1] / METERS];
+    return [this.origin[0] + point[0] / (METERS * this.cos), this.origin[1] + point[1] / METERS];
   }
 
   private steps(from: Point, to: Point) {
@@ -300,15 +274,14 @@ export class WaterCollisionController {
     if (typeof elevated === 'function') return elevated(this.world(point), reach);
     // XY ribbon alone is not enough — under-river traffic shares that footprint
     if (!elevated) return false;
-    return this.bridges.some((bridge) => distanceToSegment(point, [bridge.ax, bridge.ay], [bridge.bx, bridge.by]) <= bridge.half);
+    return this.bridges.some(({ a, b, halfSquared }) => segmentDistanceSquared(point, a, b) <= halfSquared);
   }
 
   private wet(point: Point, radius: number, elevated: BridgeSupport = false) {
     for (const polygon of this.polygons) {
-      const [x0, y0, x1, y1] = polygon.bounds;
-      if (point[0] + radius < x0 || point[0] - radius > x1 || point[1] + radius < y0 || point[1] - radius > y1) continue;
+      if (!nearPolygon(point, radius, polygon)) continue;
       if (!circleHitsPolygon(point, radius, polygon.rings)) continue;
-      const reach = typeof elevated === 'function' && !contained(point, polygon.rings) ? radius : 0;
+      const reach = typeof elevated === 'function' && !inPolygon(point, polygon.rings) ? radius : 0;
       if (!this.onBridge(point, elevated, reach)) return polygon;
     }
     return null;
@@ -326,22 +299,21 @@ export class WaterCollisionController {
   }
 
   private depth(center: Point, heading: number, scale: number, elevated: BridgeSupport = false) {
+    const radius = 1.1 * scale;
     let best = 0;
     for (const sample of this.footprint(center, heading, scale)) {
       for (const polygon of this.polygons) {
-        const within = contained(sample, polygon.rings);
-        let edge = Infinity;
-        for (const ring of polygon.rings) for (let i = 0; i < ring.length; i++) edge = Math.min(edge, distanceToSegment(sample, ring[i], ring[(i + 1) % ring.length]));
-        if (edge === Infinity) continue;
-        const depth = 1.1 * scale + (within ? edge : -edge);
-        if (depth > best && !this.onBridge(sample, elevated, within ? 0 : 1.1 * scale)) best = depth;
+        if (!nearPolygon(sample, radius, polygon)) continue;
+        const depth = polygonPenetrationDepth(sample, radius, polygon.rings);
+        if (depth <= best) continue;
+        const reach = typeof elevated === 'function' && !inPolygon(sample, polygon.rings) ? radius : 0;
+        if (!this.onBridge(sample, elevated, reach)) best = depth;
       }
     }
     return best;
   }
 
-  private deepens(from: Point, to: Point, heading: number, scale: number, elevated: BridgeSupport = false) {
-    const start = this.depth(from, heading, scale, elevated);
+  private deepens(from: Point, to: Point, heading: number, scale: number, elevated: BridgeSupport, start: number) {
     const count = this.steps(from, to);
     for (let step = 1; step <= count; step++) {
       const t = step / count;
@@ -361,7 +333,7 @@ export class WaterCollisionController {
       for (let i = 0; i < ring.length; i++) {
         const a = ring[i];
         const b = ring[(i + 1) % ring.length];
-        const distance = distanceToSegment(point, a, b);
+        const distance = segmentDistanceSquared(point, a, b);
         if (distance < best) {
           best = distance;
           ax = a[0];
@@ -386,11 +358,7 @@ export class WaterCollisionController {
       nx /= length;
       ny /= length;
     }
-    if (!contained(point, polygon.rings) && contained([closest[0] + nx * 0.4, closest[1] + ny * 0.4], polygon.rings)) {
-      nx = -nx;
-      ny = -ny;
-    }
-    if (contained(point, polygon.rings)) {
+    if (inPolygon(point, polygon.rings) || inPolygon([closest[0] + nx * 0.4, closest[1] + ny * 0.4], polygon.rings)) {
       nx = -nx;
       ny = -ny;
     }

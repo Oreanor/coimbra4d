@@ -1,8 +1,14 @@
 // npm run maps -- [100 1500 today ...] [--level=medium] [--check|--files]
 // Only reads the snapshots already used in development. No land or town bake.
-import { SNAPSHOTS } from '../lib/coimbra.ts';
+import { SNAPSHOTS } from '../lib/snapshots.ts';
 import { GRID } from '../lib/maps/format.ts';
 import { assetFile, cache, currentMaps, readState } from './maps/inputs.mjs';
+import { project } from '../cities/project.ts';
+
+if (process.env.CITY_BUILD || project) {
+  if (!process.env.CITY_BUILD || project?.settings.assetRoot !== '/cities/' + process.env.CITY_BUILD ||
+      !process.execArgv.includes('--conditions=portable')) throw new Error('Use city build to compile a portable project');
+}
 
 const args = new Set(process.argv.slice(2)), files = args.delete('--files'), check = args.delete('--check') || files;
 const option = [...args].find(a => a.startsWith('--level='));

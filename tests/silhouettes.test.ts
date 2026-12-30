@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { silhouetteFit } from '../scripts/town/compound.mjs';
 import { withSilhouettes } from '../scripts/town/volumes.mjs';
-import { silhouettes, beforeSilhouettes } from './roofStages.ts';
+import { silhouettes, beforeSilhouettes, replaced } from './roofStages.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const dir=process.env.PUB??fileURLToPath(new URL('../public/',import.meta.url));
@@ -14,11 +14,17 @@ const houses=new Map(town.houses.map(h=>[h.seed,h]));
 
 test('only reviewed contours improve the projected shadow across illumination variants',()=>{
   let stacks=0,windows=0,blocks=0;
-  assert.equal(town.houses.filter(h=>h.lidar?.silhouette).length,silhouettes.length);
-  for(const [id,,prior,model,,items] of silhouettes){
+  assert.deepEqual(new Set(town.houses.filter(h=>h.lidar?.silhouette).map(h=>h.seed)),
+    new Set(silhouettes.filter(([id])=>!replaced(houses.get(id)!)).map(([id])=>id)));
+  for(const [id,outline,prior,model,,items] of silhouettes){
     const live=houses.get(id)!;
-    assert.ok(live.lidar?.silhouette);
-    assert.deepEqual(silhouetteFit(beforeSilhouettes(live))?.compound,model);
+    if(replaced(live)) assert.ok(!live.lidar?.silhouette);
+    else {
+      assert.ok(live.lidar?.silhouette);
+      assert.deepEqual(silhouetteFit(beforeSilhouettes(live))?.compound,model);
+    }
+    // The archived contour still applies to the exact roof it was seen on.
+    assert.deepEqual(silhouetteFit({...live,front:undefined,outline,lidar:prior})?.compound,model);
     assert.equal(silhouetteFit(live),undefined);
     assert.deepEqual(prior.compound!.slopes,model.slopes);
     assert.deepEqual(prior.compound!.groups,model.groups);

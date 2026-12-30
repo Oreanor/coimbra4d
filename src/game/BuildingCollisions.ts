@@ -1,6 +1,8 @@
+import { circleHitsPolygon, inPolygon, inRing, polygonPenetrationDepth } from '../geometry/planar.ts';
 import { METERS_PER_DEGREE, type Position } from './VehicleController.ts';
 import { hipClearance, roofClearanceAt, smoothHipClearance, type RoofProfile } from './buildings/RoofGenerator.ts';
 
+export { circleHitsPolygon, polygonPenetrationDepth };
 
 type Point = [number, number];
 export type Polygon = Point[][];
@@ -84,53 +86,6 @@ function standing(polygon: CollisionPolygon) {
     polygon.base = 0;
   }
   return true;
-}
-
-function inside(point: Point, ring: Point[]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if (((a[1] > point[1]) !== (b[1] > point[1]))
-      && point[0] < (b[0] - a[0]) * (point[1] - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
-}
-
-function distanceSquared(point: Point, a: Point, b: Point) {
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-  return (point[0] - a[0] - t * dx) ** 2 + (point[1] - a[1] - t * dy) ** 2;
-}
-
-/** Inside the outer ring and in none of the holes (no copy of the rings: this runs per probe). */
-function insideSolid(point: Point, rings: Polygon) {
-  if (!inside(point, rings[0] ?? [])) return false;
-  for (let i = 1; i < rings.length; i++) if (inside(point, rings[i])) return false;
-  return true;
-}
-
-export function polygonPenetrationDepth(point: Point, radius: number, polygon: Polygon) {
-  let nearestSquared = Infinity;
-  for (const ring of polygon) {
-    for (let i = 0; i < ring.length; i++) {
-      nearestSquared = Math.min(nearestSquared, distanceSquared(point, ring[i], ring[(i + 1) % ring.length]));
-    }
-  }
-  if (!Number.isFinite(nearestSquared)) return 0;
-
-  const distance = Math.sqrt(nearestSquared);
-  if (insideSolid(point, polygon)) return radius + distance;
-  return distance < radius ? radius - distance : 0;
-}
-
-export function circleHitsPolygon(point: Point, radius: number, polygon: Polygon) {
-  if (insideSolid(point, polygon)) return true;
-  for (const ring of polygon) {
-    for (let i = 0; i < ring.length; i++) {
-      if (distanceSquared(point, ring[i], ring[(i + 1) % ring.length]) <= radius * radius) return true;
-    }
-  }
-  return false;
 }
 
 /** Flat infinite-height stand-in when only rings are known (tests / spawn search). */
@@ -308,7 +263,7 @@ export class BuildingCollisions {
       // a short step only if the wheel solver also selects this level there.
       if (!deck || !body?.driveHeight || surface - belly > 0.4) return false;
       let contact = point;
-      if (!across && !inside(point, polygon.rings[0])) {
+      if (!across && !inRing(point[0], point[1], polygon.rings[0])) {
         // The probe centre may still be on the adjoining lane. Query the
         // surface at the edge it actually touched, just inside the slab.
         const ring = polygon.rings[0];
@@ -356,7 +311,7 @@ export class BuildingCollisions {
   private rollsUp(point: Point, polygon: CollisionPolygon, y: number, shift: number, heading: number) {
     // where the probe's circle meets the solid, a little inside its edge
     let edge = point;
-    if (!insideSolid(point, polygon.rings)) {
+    if (!inPolygon(point, polygon.rings)) {
       let nearest = Infinity;
       for (const ring of polygon.rings) for (let i = 0; i < ring.length; i++) {
         const a = ring[i], b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dy = b[1] - a[1], span2 = dx * dx + dy * dy;
@@ -377,7 +332,7 @@ export class BuildingCollisions {
       for (let i = 0; i <= n; i++) {
         const at: Point = [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n];
         for (const other of this.near(at, 0)) {
-          if (other.bridge || !standing(other) || other.base > 0 && other.crest + other.base > y + UNDER_CLEARANCE || !insideSolid(at, other.rings)) continue;
+          if (other.bridge || !standing(other) || other.base > 0 && other.crest + other.base > y + UNDER_CLEARANCE || !inPolygon(at, other.rings)) continue;
           const next = this.wallAlt(at, other);
           if (next > y + ROLL) return false;
           if (next > y) y = next;
@@ -503,7 +458,7 @@ export class BuildingCollisions {
       if (!standing(polygon) || polygon.crest + polygon.roof.eaves > ceiling && !polygon.roof.drawn) continue;
       // a lintel or a vault well over whoever stands at `altitude` takes nothing from the floor under it
       if (polygon.base > 0 && polygon.crest + polygon.base > altitude + UNDER_CLEARANCE) continue;
-      const covered = insideSolid(point, polygon.rings);
+      const covered = inPolygon(point, polygon.rings);
       let contact = covered ? point : null;
       if (!contact && radius > 0) {
         let nearest = radius * radius;
@@ -593,7 +548,7 @@ export class BuildingCollisions {
     const point = this.local(position);
     const parts: { bottom: number; top: number }[] = [];
     for (const polygon of this.near(point, 0)) {
-      if (polygon.bridge || !standing(polygon) || !insideSolid(point, polygon.rings)) continue;
+      if (polygon.bridge || !standing(polygon) || !inPolygon(point, polygon.rings)) continue;
       const flat = this.roofAlt(point, polygon), drawn = this.drawnAlt(point, polygon);
       // (one drawn far over the solid is a roof over whoever stands on it)
       parts.push({ bottom: polygon.base > 0 ? polygon.crest + polygon.base : -Infinity, top: drawn != null && drawn < Math.max(flat, altitude) + UNDER_CLEARANCE ? drawn : flat });
@@ -630,7 +585,7 @@ export class BuildingCollisions {
         if (polygon.bridge) continue;
         const [x0, y0, x1, y1] = polygon.bounds;
         if (point[0] < x0 || point[0] > x1 || point[1] < y0 || point[1] > y1) continue;
-        if (standing(polygon) && insideSolid(point, polygon.rings)) return true;
+        if (standing(polygon) && inPolygon(point, polygon.rings)) return true;
       }
     }
     return false;
@@ -821,9 +776,9 @@ export class BuildingCollisions {
       // right on the outline: square to the edge, to the side that is open
       const span = Math.hypot(ex, ey);
       nx = ey / span; ny = -ex / span;
-      return insideSolid([point[0] + nx * 0.05, point[1] + ny * 0.05], polygon.rings) ? [-nx, -ny] : [nx, ny];
+      return inPolygon([point[0] + nx * 0.05, point[1] + ny * 0.05], polygon.rings) ? [-nx, -ny] : [nx, ny];
     }
-    const sign = insideSolid(point, polygon.rings) ? -1 : 1;
+    const sign = inPolygon(point, polygon.rings) ? -1 : 1;
     return [sign * nx / best, sign * ny / best];
   }
 

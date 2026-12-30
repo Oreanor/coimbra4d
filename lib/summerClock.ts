@@ -1,10 +1,20 @@
-// One day for everybody who looks: the 28th of July, with the moon all but full in the night after it.
-// Keep the night continuous across midnight. The shared summer light uses 2026,
-// the star field uses the same solar hour in the year of the snapshot.
+import { CITY } from '../cities/active.ts';
 
-/** The moment of that day when it is so late by the sun at a longitude: noon is when the sun stands highest. */
-export const momentOf = (hour: number, lng: number, year = 2026) =>
-  new Date(Date.UTC(year, 6, 28) + (hour + (hour < 12 ? 24 : 0) - lng / 15) * 3_600_000);
+const localDay = new Intl.DateTimeFormat('en-GB', {
+  timeZone: CITY.timeZone, day: 'numeric', month: 'numeric',
+});
+
+/** Today's calendar day in the city, at the selected local mean solar hour in the snapshot year. */
+export function momentOf(hour: number, lng: number, year: number, now = new Date()) {
+  const parts = localDay.formatToParts(now);
+  const month = Number(parts.find(p => p.type === 'month')!.value) - 1;
+  const day = Number(parts.find(p => p.type === 'day')!.value);
+  const date = new Date(0);
+  date.setUTCFullYear(year, month, day);
+  // February 29 in a non-leap snapshot falls back to February 28.
+  if (date.getUTCMonth() !== month) date.setUTCDate(0);
+  return new Date(date.getTime() + (hour - lng / 15) * 3_600_000);
+}
 
 /** Between two hours, the short way: from 23 to 0 is one hour onward, from 0 to 23 one hour back. `k` 0 … 1 */
 export function roll(from: number, to: number, k: number) {

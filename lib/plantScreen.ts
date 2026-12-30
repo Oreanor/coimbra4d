@@ -1,10 +1,9 @@
+import { boxOf } from '../src/geometry/planar.ts';
 import { mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
-import { FORUM, NEAR_ZOOM } from './coimbra.ts';
-import type { House } from './town/city.ts';
+import { CITY_ORIGIN, NEAR_ZOOM } from '../cities/active.ts';
+import type { House, P } from './town/city.ts';
 import { TILE, type Relief } from './town/relief.ts';
-import { houseRing } from './town/solids.ts';
-
-type P = readonly [number, number];
+import { houseRing } from './town/footprint.ts';
 
 // What stands before the plants: houses and hills. A square of plants that lies wholly behind them is not sent to the card (PlantField.pick).
 //
@@ -36,7 +35,7 @@ export class PlantScreen {
   private readonly tops = new Int16Array(SIDE * SIDE).fill(NONE);
   private land = new Int16Array(0);
   private wide = 0;
-  /** the land's cells to a metre, and where the forum lies among those that are kept */
+  /** the land's cells to a metre, and where the city origin lies among those that are kept */
   private readonly per: number;
   private at: [number, number] = [0, 0];
   /** for each direction and step the steepest look, up over so far, that ends by then; and for which place of the eye it was found */
@@ -57,7 +56,7 @@ export class PlantScreen {
 
   /** Laid out in steps, for it is a tenth of a second's work. */
   *lay({ grid, tiles }: Relief, houses: readonly House[]) {
-    const n = 2 ** NEAR_ZOOM, { per } = this, middle = [mercatorX01(FORUM[0]) * n * grid, mercatorY01(FORUM[1]) * n * grid], from = middle.map((m) => Math.floor(m - HALF * per)), wide = this.wide = Math.ceil(HALF * 2 * per) + 2;
+    const n = 2 ** NEAR_ZOOM, { per } = this, middle = [mercatorX01(CITY_ORIGIN[0]) * n * grid, mercatorY01(CITY_ORIGIN[1]) * n * grid], from = middle.map((m) => Math.floor(m - HALF * per)), wide = this.wide = Math.ceil(HALF * 2 * per) + 2;
     this.at = [middle[0] - from[0], middle[1] - from[1]];
     const land = this.land = new Int16Array(wide * wide).fill(NONE);
     // the lowest corner of each of the land's cells: between them it is flat
@@ -77,8 +76,7 @@ export class PlantScreen {
     // the houses, a row of cells at a time: a cell counts only if every point of it lies in one of them, and goes by the lowest
     const rows: { rings: P[][]; top: number; first: number; last: number }[][] = Array.from({ length: SIDE }, () => []), cellAt = (v: number) => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL)));
     const addHouse = (ring: P[], holes: P[][], top: number) => {
-      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-      for (const [x, z] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+      const [x0, z0, x1, z1] = boxOf(ring);
       const it = { rings: [ring, ...holes], top: Math.floor(top * TENTHS), first: cellAt(x0), last: cellAt(x1) };
       for (let j = cellAt(z0); j <= cellAt(z1); j++) rows[j].push(it);
     };
@@ -122,7 +120,7 @@ export class PlantScreen {
     return i < 0 || j < 0 || i >= SIDE || j >= SIDE ? NONE / TENTHS : this.tops[j * SIDE + i] / TENTHS;
   }
 
-  /** From here on it is asked for this place of the eye, m east and south of the forum and over the sea; no plant of the land reaches higher than `highest`. */
+  /** From here on it is asked for this place of the eye, m east and south of the city origin and over the sea; no plant of the land reaches higher than `highest`. */
   from(x: number, z: number, h: number, highest: number) {
     if (x === this.x && z === this.z && h === this.h) return;
     this.x = x; this.z = z; this.h = h; this.highest = highest;

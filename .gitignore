@@ -12,6 +12,7 @@ next-env.d.ts
 .env
 .env.*
 !.env.example
+/coimbra-ssh.local
 *.pem
 .claude/settings.local.json
 .claude/worktrees/
@@ -95,3 +96,8 @@ __pycache__/
 /sites/catalog/news/*.gz
 /sites/catalog/news/evidence.tsv
 !/sites/coimbra-timeline/library/research-*/LIST-archive.md
+
+# Generated city snapshots and independent Next build directories
+/public/cities/
+/.city-cache/
+/.tsconfig.*.json

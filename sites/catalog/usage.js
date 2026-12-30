@@ -158,7 +158,7 @@ function entry(rec,e,citation=false){
  const info=el('div','','meta');
  if(e.date)info.append(e.date+' · ');
  const page=!citation&&e.where?.match(/^PDF (\d+)/);
- if(page&&rec.source)info.append(link('sites/'+rec.source+'#page='+page[1],e.where));
+ if(page&&rec.source)info.append(link('sites/'+rec.source+'#page='+page[1],displayText(e.where)));
  else if(e.where)info.append(displayText(e.where));
  const frame=e.where?.match(/^Кадр · (\d+):(\d+,\d+)/);
  if(e.ref)info.append(' · ',link(e.ref,citation?'Карточка':frame?'Открыть кадр':e.ref.split('/').pop()));

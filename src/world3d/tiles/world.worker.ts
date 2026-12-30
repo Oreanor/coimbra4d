@@ -11,7 +11,7 @@ import { bareGround, type ReliefTile } from './bareGround.ts';
 import type { TileId } from '../mercator.ts';
 import { assembleBuildings, foundationHeight } from './buildingAssembly.ts';
 import { stand } from '../landmarks/registry.ts';
-import { looksOf } from '../landmarks/pastLooks.ts';
+import { looksOf } from '#world-history';
 
 type Job = {
   type: 'world';

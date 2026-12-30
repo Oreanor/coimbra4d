@@ -1,6 +1,5 @@
-import type { Lang } from '../../src/i18n/messages.ts';
 
-type Text = Record<Lang, string>;
+type Text = import('../../src/i18n/languages.ts').Localized;
 /**
  * Of a building with a sign, by its id (data/monuments.json): what it is called, what it was, what is left of it today and where to see it.
  * The same words serve every year the volume stands in, so they tell of it as a whole. What is made up says so here, for the mark under the

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mapBytes } from './maps/stream.ts';
 import { atEase, breather } from './breath.ts';
-import { FORUM, NEAR_ZOOM } from './coimbra.ts';
+import { HOME01, TILE_METRES, TILES_PER_AXIS } from './town/coordinates.ts';
 import { Picked, boxIn, plantTable, rangeOf, readPlants, refitRoots, spanOf, squaresOf, type Planes, type Plants, type Square } from './plantData.ts';
 import { PlantScreen } from './plantScreen.ts';
 import { growPlant, LEVELS, type Shape } from './plantShapes.ts';
@@ -13,7 +13,6 @@ import type { BaseUniforms } from '../src/world3d/map/materials.ts';
 import { COMMON } from '../src/world3d/map/shaders/common.ts';
 import { worldTime } from '../src/world3d/map/simpleLit.ts';
 import { NO_SHADOW_MAP, SHADOW_LAYER, SunShadow, shadowUniforms, type ShadowUniforms } from '../src/world3d/map/sunShadow.ts';
-import { mercatorX01, mercatorY01 } from '../src/world3d/map/camera.ts';
 
 // All the plants of the land, and the shade of all that stands still. Each plant stands in a table (a texture) from the start; a
 // frame only lists which of them are in view, by shape and by how closely each is seen, and all of them are one draw. They are lit,
@@ -340,6 +339,8 @@ export class PlantField {
   private gone = false;
   private plants: ReturnType<typeof plantTable>['positions'] | null = null;
   private squares: Square[] = [];
+  /** how many times as far the finer shapes are drawn */
+  private readonly sight: number;
   /** no crown reaches higher, m over the sea */
   private highest = 0;
   /** what stands before them, once it is known */
@@ -375,8 +376,9 @@ export class PlantField {
   private readonly onLoad: (error?: unknown) => void;
 
   /** `atOnce`: the browser draws many shapes in one call (WEBGL_multi_draw) */
-  constructor(uniforms: BaseUniforms, urls: { plants: string; leaves: string }, atOnce: boolean, onLoad: (error?: unknown) => void) {
+  constructor(uniforms: BaseUniforms, urls: { plants: string; leaves: string }, atOnce: boolean, onLoad: (error?: unknown) => void, sight = 1) {
     this.uniforms = uniforms;
+    this.sight = sight;
     this.atOnce = atOnce;
     this.onLoad = onLoad;
     this.group.name = 'plants';
@@ -386,6 +388,11 @@ export class PlantField {
 
   private readonly leaving = new AbortController();
   private async load(urls: { plants: string; leaves: string }) {
+    if (!urls.plants) {
+      await Promise.resolve();
+      if (!this.gone) { this.ready = true; this.onLoad(); }
+      return;
+    }
     this.sheet = urls.leaves;
     try {
       const [data, leaves] = await Promise.all([
@@ -423,7 +430,7 @@ export class PlantField {
     // ---- the shapes: at each level, and for the shadows ----
     const kinds = new Set(plants.kind), shapes: Shape[] = [], drawn: Part[] = [], casting: Part[] = [], ranges: number[] = [];
     for (const [species, s] of SPECIES.entries()) {
-      for (let level = 0; level < LEVELS; level++) ranges.push(...rangeOf(s.height, level, LEVELS));
+      for (let level = 0; level < LEVELS; level++) ranges.push(...rangeOf(s.height, level, LEVELS, this.sight));
       for (let shape = 0; shape < s.shapes; shape++) {
         const id = species * 8 + shape;
         if (!kinds.has(id)) continue;
@@ -438,7 +445,7 @@ export class PlantField {
           return index;
         };
         for (let level = 0; level < LEVELS; level++) {
-          const range = rangeOf(s.height, level, LEVELS);
+          const range = rangeOf(s.height, level, LEVELS, this.sight);
           if (range[0] >= range[3]) continue;
           const picked = new Picked(range, s.height);
           this.levels[id].push(picked);
@@ -476,8 +483,8 @@ export class PlantField {
   /** The scene's floating origin, as WorldTiles has it. */
   setOrigin(x01: number, y01: number, metresPer01: number) {
     this.origin = [x01, y01, metresPer01];
-    const tile = 40_075_016.7 * Math.cos(FORUM[1] * Math.PI / 180) / 2 ** NEAR_ZOOM, scale = metresPer01 / 2 ** NEAR_ZOOM / tile, { group } = this;
-    group.matrix.makeScale(scale, 1, scale).setPosition((mercatorX01(FORUM[0]) - x01) * metresPer01, 0, (mercatorY01(FORUM[1]) - y01) * metresPer01);
+    const scale = metresPer01 / TILES_PER_AXIS / TILE_METRES, { group } = this;
+    group.matrix.makeScale(scale, 1, scale).setPosition((HOME01[0] - x01) * metresPer01, 0, (HOME01[1] - y01) * metresPer01);
     group.matrixWorld.copy(group.matrix); // (the scene stands at nought)
     this.back.copy(group.matrix).invert();
     this.drawn?.place(group.matrix);
@@ -533,7 +540,7 @@ export class PlantField {
     this.leaving.abort();
     for (const flock of [this.drawn, this.casting]) if (flock) { (flock.meshes[0].material as THREE.Material).dispose(); flock.dispose(); }
     this.table?.dispose();
-    leavesDone(this.sheet);
+    if (this.sheet) leavesDone(this.sheet);
   }
 }
 
@@ -605,9 +612,9 @@ const RUSH = 0.3;
 /** for each of the two maps: texels a side; m from the middle to the edge on the ground, by how much more per metre of height, and at most; pieces a side it is drawn in */
 type Kind = { size: number; half: number; rise: number; most: number; cut: number; /** of a texel's depth: half the memory (none: 24, which take the room of 32) */ bits?: 16 };
 const KINDS: Record<Level, { near: Kind; wide: Kind; reads: 4 | 8 }> = {
-  low: { near: { size: 2048, half: 70, rise: 3, most: 700, cut: 2, bits: 16 }, wide: { size: 2048, half: 520, rise: 6, most: 1300, cut: 3, bits: 16 }, reads: 4 },
+  low: { near: { size: 1536, half: 60, rise: 3, most: 600, cut: 2, bits: 16 }, wide: { size: 1536, half: 420, rise: 5, most: 1000, cut: 3, bits: 16 }, reads: 4 },
   medium: { near: { size: 3072, half: 90, rise: 3.5, most: 900, cut: 3, bits: 16 }, wide: { size: 4096, half: 700, rise: 6, most: 1600, cut: 4, bits: 16 }, reads: 4 },
-  high: { near: { size: 4096, half: 110, rise: 3.5, most: 1000, cut: 3 }, wide: { size: 6144, half: 850, rise: 6, most: 1800, cut: 4 }, reads: 8 },
+  high: { near: { size: 4096, half: 110, rise: 3.5, most: 1000, cut: 3 }, wide: { size: 8192, half: 1000, rise: 6, most: 2000, cut: 5, bits: 16 }, reads: 8 },
 };
 
 /** Which pieces of a map cut in `cut` × `cut` the shadow of what stands in `box` can fall on, a bit each. `matrix`: from the scene to the map, 0 … 1; along the light all of a shadow is one spot of it. */

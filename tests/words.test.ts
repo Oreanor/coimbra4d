@@ -1,10 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { placeText, sheetText, yearText } from '../lib/texts.ts';
+import { placeText, sheetText, townAndTime, yearText } from '../lib/texts.ts';
 import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { SHEET_NOTE, YEAR_TEXT } from '../lib/town/yearTexts.ts';
+import * as portable from '../cities/texts.ts';
+
+test('portable dictionaries leave names to the project and legacy headings retain the town', () => {
+  for (const [key, words] of Object.entries(portable)) {
+    if (key !== 'fallbackHeading') assert.deepEqual(words, {}, key);
+  }
+  assert.equal(portable.fallbackHeading(1642), '1642');
+  assert.equal(yearText('unknown-period', 1642).name.en, 'Coimbra, 1642');
+});
 
 type Words = Record<'en' | 'pt' | 'ru', string>;
 interface Signed { id: string; from: number; to?: number; sign?: unknown }
@@ -86,5 +95,19 @@ test('every point in time has its words and its map', () => {
     if (id !== 'today') for (const lang of ['en', 'pt', 'ru'] as const) assert.ok(name[lang].includes(String(year)), `${id}, ${lang}: the name does not say ${year}`);
     assert.equal(yearText(id, year), YEAR_TEXT[id]);
     assert.equal(sheetText(id), SHEET_NOTE[id]);
+  }
+});
+
+test('Timeline preserves multi-word place names and all original city captions', () => {
+  assert.deepEqual(townAndTime('Нижний Новгород, 1500'), ['Нижний Новгород', '1500']);
+  assert.deepEqual(townAndTime('New York 1873'), ['New York', '1873']);
+  assert.deepEqual(townAndTime('Vila Nova de Gaia hoje'), ['Vila Nova de Gaia', 'hoje']);
+  assert.deepEqual(townAndTime('Нижний Новгород'), ['Нижний Новгород', '']);
+  assert.deepEqual(townAndTime('São João, cerca de 1570'), ['São João', 'cerca de 1570']);
+  for (const { id } of YEARS) {
+    for (const name of Object.values(YEAR_TEXT[id].name)) {
+      const expected = name.split(id === 'today' ? ' ' : ', ');
+      assert.deepEqual(townAndTime(name), expected, name);
+    }
   }
 });

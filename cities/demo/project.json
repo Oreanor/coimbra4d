@@ -1,0 +1,64 @@
+{
+  "id": "demo", "region": "Demo", "timeZone": "UTC",
+  "origin": [10.012, 45.01], "radius": 110, "ceiling": 180,
+  "languages": ["ru", "en"], "primaryLanguage": "ru",
+  "title": { "ru": "Макет 4D", "en": "Model 4D" },
+  "intro": {
+    "ru": "Вымышленный квартал для проверки движка. Откройте дом на углу и сравните два обмера.",
+    "en": "A fictional test neighbourhood. Open the corner house and compare the two surveys."
+  },
+  "views": [
+    { "id": "street", "at": [0, 52], "height": 21, "heading": 0, "tilt": -18 },
+    { "id": "above", "at": [0, 7], "height": 95, "heading": 0, "tilt": -85 }
+  ],
+  "terrain": { "source": "plan", "step": 85, "rows": [[33,33,33],[32,32,32],[31,31,31]] },
+  "sources": [
+    { "id": "plan", "title": "A · План / Plan · 1500", "note": "Синтетический план. Улицы шириной 8 и 7 м идут по осям квартала. Север выше юга на 2 м за 170 м. Северо-западный дом в точке (−13, −10) имеет план 12 × 10 м. Этажность условная.\nSynthetic plan. Roads follow the axes. The northwest outline measures 12 × 10 m. Its height is inferred." },
+    { "id": "survey", "title": "B · Обмер / Survey · 2026", "note": "Синтетический обмер. На прежнем пятне в точке (−13, −10) стоит трёхэтажный дом. Восточнее перекрёстка появился новый дом 15 × 11 м.\nSynthetic survey. Three storeys on the original corner footprint. A new 15 × 11 m house east of the crossing." }
+  ],
+  "periods": [
+    {
+      "id": "y1500", "year": 1500, "water": 22, "plain": 30,
+      "paving": { "street": "cobbles" },
+      "name": { "ru": "Макет, 1500", "en": "Model, 1500" },
+      "text": { "ru": "К северу от улицы стоят два дома. На углу показан небольшой одноэтажный дом.", "en": "Two houses stand north of the street. The corner house has one storey." },
+      "note": { "ru": "Учебный план A задаёт контуры. Высоты предположительны.", "en": "Test plan A records outlines. Heights are inferred." },
+      "map": { "ru": "Учебный чертёж по плану A", "en": "Diagram from test plan A" }
+    },
+    {
+      "id": "today", "year": 2026, "water": 23, "plain": 30,
+      "paving": { "street": "asphalt" },
+      "name": { "ru": "Макет, 2026", "en": "Model, 2026" },
+      "text": { "ru": "Угловой дом вырос до трёх этажей. Справа появился ещё один дом.", "en": "The corner house now has three storeys. A new house stands to the right." },
+      "note": { "ru": "Обмер B вымышлен. Расстановка окон условна.", "en": "Survey B is fictional. Window positions are illustrative." },
+      "map": { "ru": "Учебный чертёж по обмеру B", "en": "Diagram from test survey B" }
+    }
+  ],
+  "streets": [
+    { "id": "east", "from": 1500, "kind": "street", "width": 8, "line": [[-92,0],[0,0],[92,0]], "trust": "known", "source": "plan" },
+    { "id": "north", "from": 1500, "kind": "street", "width": 7, "line": [[0,-75],[0,0],[0,80]], "trust": "known", "source": "plan" }
+  ],
+  "houses": [
+    {
+      "id": "mondego", "from": 1500, "to": 2026, "at": [-13,-5], "turn": 180, "w": 12, "d": 10, "floors": 1, "seed": 1758904567,
+      "profile": { "layout": "lowRise" }, "trust": "restored", "source": "plan",
+      "label": {
+        "name": { "ru": "Дом на углу", "en": "Corner house" }, "up": 8,
+        "about": { "ru": "На плане A видны стены размером 12 × 10 м. Один этаж принят по аналогии.", "en": "Plan A shows a 12 × 10 m footprint. One storey is inferred." },
+        "today": { "ru": "На этом месте три этажа.", "en": "Three storeys now occupy the site." }
+      }
+    },
+    {
+      "id": "mondego", "from": 2026, "at": [-13,-5], "turn": 180, "w": 12, "d": 10, "floors": 3, "seed": 1758904567,
+      "profile": { "layout": "regularFront" }, "trust": "known", "source": "survey",
+      "label": {
+        "name": { "ru": "Угловой дом", "en": "Corner residence" }, "up": 15,
+        "about": { "ru": "Обмер B фиксирует три этажа в границах прежнего дома.", "en": "Survey B records three storeys on the earlier footprint." },
+        "today": { "ru": "Ритм окон восстановлен по типовому фасаду.", "en": "The window spacing follows a generic facade." }
+      }
+    },
+    { "id": "west", "from": 1500, "at": [-28,-5], "turn": 180, "w": 11, "d": 10, "floors": 2, "seed": 2, "profile": { "layout": "narrowFront" }, "trust": "guess", "source": "plan",
+      "appearance": { "trust": "guess", "source": "plan" } },
+    { "id": "east-house", "from": 2026, "at": [15,-5], "turn": 180, "w": 15, "d": 11, "floors": 2, "seed": 3, "profile": { "layout": "balconyFront" }, "trust": "known", "source": "survey" }
+  ]
+}

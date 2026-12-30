@@ -91,11 +91,14 @@ test('the walking level on Escadas de Montarroio follows the rendered treads', (
   }
 });
 
-test('Santa Cruz lanes meet low banks but keep the retaining wall on steep banks', () => {
+test('Santa Cruz lanes meet low banks, and on steep ones stay level only above a house', () => {
   const road: Street = { id: 'rua-martins-de-carvalho', from: 1400, trust: 'guess', source: 'test',
     kind: 'lane', width: 4, line: [[-240,-190],[-200,-190]] };
   const low = streetGrade(road, (_x,z) => 30 + .08 * (z + 190), 2);
   assert.ok(Math.min(low(20,-2),low(20,2)) <= 29.88);
   const high = streetGrade(road, (_x,z) => 30 + .5 * (z + 190), 2);
-  assert.ok(Math.abs(high(20,-2) - high(20,2)) <= .121);
+  for (const u of [-2,2]) assert.ok(high(20,u) - (30 + .5 * courseOf(road).spot(20).nz * u) < .36);
+  const below = courseOf(road).spot(20).nz > 0 ? '1' : '2';
+  const kept = streetGrade({ ...road, built: below }, (_x,z) => 30 + .5 * (z + 190), 2);
+  assert.ok(Math.abs(kept(20,-2) - kept(20,2)) <= .121);
 });

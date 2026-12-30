@@ -77,7 +77,7 @@ export function highOf(ground: Ground, [x0, z0, x1, z1]: Box, most = 2) {
   return Math.min(high, most);
 }
 
-export type Dress = { step?: number; n?: number; lite?: boolean; hide?: (u: number, y: number) => boolean; land?: Ground; inset?: number; quoins?: number; /** windows down the wall where the ground falls away under the floor */ cellar?: boolean; /** at the far detail, dark patches to a row */ far?: number };
+export type Dress = { step?: number; n?: number; lite?: boolean; hide?: (u: number, y: number) => boolean; land?: Ground; inset?: number; quoins?: number; /** windows down the wall where the ground falls away under the floor; 'plain': a bare reveal with one bar, no surround */ cellar?: boolean | 'plain'; /** at the far detail, dark patches to a row */ far?: number };
 
 // Keep the same axes on every floor. The stone surround, hood and rail
 // need wall too. A measured count takes precedence over the nominal pitch.
@@ -101,7 +101,7 @@ export function front(f: Facade, u0: number, u1: number, y0: number, y1: number,
   const { kit, panel } = f, inset = o.inset ?? 0.24, glass = skin.glass ?? 'glass';
   const under = (u: number) => { const p = f.at(u, 0, 0.6); return o.land ? o.land(p.x, p.z) : 0; };
   const all: Row[] = [];
-  if (o.cellar !== false && o.land && y0 < -3.6) for (let y = -3; y > y0 + 1; y -= 3.4) if (!rows.some((r) => r.y < y + 1.6 && r.t + (r.rise ?? 0) > y - 0.3)) all.unshift({ y, t: y + 1.3, w: 0.42, minor: true, frame: 0.12, bars: [2, 2] }); // (none where the face has a row of its own at that height)
+  if (o.cellar !== false && o.land && y0 < -3.6) for (let y = -3; y > y0 + 1; y -= 3.4) if (!rows.some((r) => r.y < y + 1.6 && r.t + (r.rise ?? 0) > y - 0.3)) all.unshift({ y, t: y + 1.3, w: 0.42, minor: true, ...(o.cellar === 'plain' ? { frame: 0, bars: [2, 1] } : { frame: 0.12, bars: [2, 2] }) }); // (none where the face has a row of its own at that height)
   all.push(...rows.filter(r => r.y >= y0 && r.t > r.y && r.t + (r.rise ?? 0) <= y1));
   const { n, edge, pitch, trim, radius } = rowLayout(u1 - u0, all, o);
   const kept = all.map((row) => {
@@ -211,7 +211,7 @@ export type Wing = {
   faces?: Partial<Record<'f' | 'r' | 'b' | 'l', readonly Row[]>>;
   /** faces that are not drawn, being against another building */
   hide?: string;
-  step?: number; lite?: boolean; far?: number; cellar?: boolean;
+  step?: number; frontCount?: number; lite?: boolean; far?: number; cellar?: boolean;
   /** string courses: y, height, out */
   bands?: readonly (readonly [number, number, number])[];
   /** dressed stone up the corners, m wide */
@@ -228,7 +228,7 @@ export function wing(kit: MeshKit, o: Wing, ground: Ground, detail: Detail) {
   for (const [i, { f, half }] of boxFaces(kit, x0, z0, x1, z1).entries()) {
     const name = 'frbl'[i] as 'f' | 'r' | 'b' | 'l';
     if (o.hide?.includes(name)) continue;
-    front(f, -half, half, foot, top, o.faces?.[name] ?? o.rows ?? [], skin, detail, { step: o.step, lite: o.lite, far: o.far, cellar: o.cellar, land: ground, quoins: o.quoins, hide: o.leave && ((u, y) => o.leave!(name, u, y)) });
+    front(f, -half, half, foot, top, o.faces?.[name] ?? o.rows ?? [], skin, detail, { step: o.step, n: name==='f' ? o.frontCount : undefined, lite: o.lite, far: o.far, cellar: o.cellar, land: ground, quoins: o.quoins, hide: o.leave && ((u, y) => o.leave!(name, u, y)) });
     kit.material = skin.trim;
     if (detail < 2) {
       for (const [y, h, d] of o.bands ?? []) ledge(f, -half, half, y, y + h, d, detail);

@@ -24,6 +24,21 @@ const each = (check: (m: Monument, year: number, detail: 0 | 1 | 2, tris: number
   assert.deepEqual(amiss, []);
 };
 
+test('São João in 2026 has a glazed street corner and two lights below the low parapet', () => {
+  const cafe=all.find(m=>m.kind==='saoJoaoCruz' && m.look?.front==='cafe')!;
+  for (const detail of [0,1,2] as const) {
+    const kit=new MeshKit();
+    CRUZ_PARISH.saoJoaoCruz(kit,cafe,()=>0,detail,2026);
+    const glass=kit.finish().get('glass')!.getAttribute('position');
+    const side=Array.from({length:glass.count},(_,i)=>[glass.getX(i),glass.getZ(i)])
+      .filter(([x])=>x>8).map(([,z])=>z);
+    for (const centre of [-1.1,-6.45,-12.05]) assert.ok(side.some(z=>Math.abs(z-centre)<1.4));
+    const result=drawn(cafe,detail,2026);
+    assert.ok(bounds(result,0)[1]<8.9);
+    assert.ok(bounds(drawn(cafe,detail,1934),0)[1]<7.3);
+    for (const view of [[1,0,0],[1,.7,1],[1,.7,-1]]) assert.ok(holes(result,view)<.012);
+  }
+});
 test('every kind is used, whole, and cheap enough', () => {
   assert.deepEqual(Object.keys(KINDS).filter((k) => !own.some((m) => m.kind === k)), []);
   each((m, year, detail, t) => !t.every(Number.isFinite) ? 'a number is missing' : t.length / 9 < 8 || t.length / 9 > [15000, 3000, 400][detail] ? `${t.length / 9} triangles` : undefined);

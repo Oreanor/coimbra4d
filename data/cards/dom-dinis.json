@@ -31,14 +31,13 @@
     "ru": "Король Диниш в 1290 году основал первый португальский университет. Когда в Коимбре строили для университета новый дом, ему отвели место у входа. Лестница, статуя и длинная улица за ней лежат на одной линии. Министр и архитектор провели её однажды вечером на чертеже. Чтобы освободить место, взорвали остатки замка, а замок этот при короле уже стоял. Статую хотели окружить высокими колоннами. Колонны остались на бумаге. Поэтому он стоит один на широкой площади, высокий человек в длинном плаще, и дома вокруг больше него. К университету он повёрнут спиной, лицом к склону, будто ждёт, когда поднимутся студенты."
   },
   "looks": [
-    {"from":1955,"sure":"scholar","src":["pics"],"text":"White limestone, about 14 m in all by the city’s model, the figure itself given as eight: a round step, a tall many-sided pedestal with the arms of the kingdom and the words D. DINIS, a wider block upon it, and the crowned, bearded king standing in a long robe and cloak. A wide paved square about it, the long new fronts of Medicine to one side and the stairs before him."}
+    {"from":1955,"sure":"scholar","src":["pics"],"text":"White limestone, about 11 m in all by the air survey of 2024 and by photographs, the king himself about six: a low round step, a smooth block with rounded corners, a wider eight-sided block upon it with the arms of the kingdom, D. DINIS and the years MCCLXI and MCCCXXV, and the crowned, bearded king in a long robe and a cloak that he holds at his breast, a sceptre with a cross in his other hand. A wide paved square about it, the long new fronts of Medicine to one side and the stairs before him."}
   ],
   "pictures": ["coimbra/c1950-1965-statue-d-dinis-in-the-new-university-coimbra-31.jpg","alta/c1964-1965-mathematics-building-ground-works-alta-19.jpg","alta/c1950-1965-paving-plan-of-praca-dom-dinis-alta-283.jpg"],
   "open": [
     "When it was set up is not certain. The town’s trail and travel guides say 1943, which is only the year of the order. Rosmaninho, who read the papers, says it took several years after 1945, and dates the whole work 1943-1960. A photograph of the middle 1950s shows it with the Faculty of Medicine behind.",
-    "Eight metres (a newspaper of 1947) and four metres (the plaster) are the only heights in the sources; nobody says whether eight is with the pedestal.",
-    "Whether the statue belongs to the University or to the town was not found.",
-    "Which way the king looks was read from the photograph and the city’s model."
+    "Eight metres (a newspaper of 1947) and four metres (the plaster) are the only heights in writing. The air survey of July 2024 gives about 11 m over the paving with the pedestal, so the king is about six.",
+    "Whether the statue belongs to the University or to the town was not found."
   ],
   "sources": [
     {"id":"poder","author":"Nuno Rosmaninho","title":"O Poder da Arte: o Estado Novo e a Cidade Universitária de Coimbra","year":2006,"page":"pp. 76-77, 144, 231, 262, 268, 270, 292, 302, 306, 325, 340, 346, 369, 402","url":"https://dl.uc.pt/handle/10316.2/2822","read":"pages","file":"library/found/pics-alta/pdf/rosmaninho-2006-poder-da-arte-o-estado-novo-e-a-cidade-universitaria-de-coimbra-poder.pdf"},

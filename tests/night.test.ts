@@ -6,7 +6,7 @@ import { computeLighting } from '../src/world3d/map/lighting.ts';
 import { GALACTIC } from '../src/world3d/map/stars.ts';
 import { standaloneUniforms } from '../src/world3d/map/simpleLit.ts';
 import { calmNight, glowIn } from '../lib/looks/night.ts';
-import { fillStars, precession, sidereal, summerStars } from '../lib/looks/stars.ts';
+import { fillStars, precession, sidereal, snapshotStars } from '../lib/looks/stars.ts';
 import { momentOf, roll } from '../lib/summerClock.ts';
 import { buildHouse } from '../lib/town/houses.ts';
 import { CANDLE, PALETTE, candleShare } from '../lib/town/palette.ts';
@@ -16,6 +16,26 @@ import { PAINTS } from '../lib/town/squares.ts';
 const deg = Math.PI / 180;
 const at = [-8.4257, 40.2091] as const;
 const near = (a: number, b: number, error: number) => assert.ok(Math.abs(a - b) < error, a + ' expected near ' + b);
+
+test('the snapshot follows midnight in Coimbra, including summer time and leap days', () => {
+  const date = (now: string, year: number, hour = 0) =>
+    momentOf(hour, 0, year, new Date(now)).toISOString().slice(0, 10);
+  assert.equal(date('2026-06-30T22:59Z', 100, 23), '0100-06-30');
+  assert.equal(date('2026-06-30T23:00Z', 100), '0100-07-01');
+  assert.equal(date('2026-12-31T23:59Z', 1777, 7), '1777-12-31');
+  assert.equal(date('2027-01-01T00:00Z', 1777), '1777-01-01');
+  assert.equal(date('2024-02-29T12:00Z', 1500), '1500-02-28');
+  assert.equal(date('2024-02-29T12:00Z', 2000), '2000-02-29');
+});
+
+test('sun and moon use the same historical day and solar hour', () => {
+  const today = new Date('2026-12-29T12:00Z');
+  const sky = (year: number) => computeLighting(momentOf(8, at[0], year, today), at[1], at[0]);
+  const old = sky(100), modern = sky(2026);
+  assert.ok(old.sunDir.angleTo(modern.sunDir) > 0);
+  assert.ok(old.moonDir.angleTo(modern.moonDir) > 0);
+  assert.notEqual(old.moonFraction, modern.moonFraction);
+});
 
 test('real naked-eye stars, including the summer triangle and proper motion', () => {
   const field = new THREE.BufferGeometry();
@@ -37,24 +57,26 @@ test('real naked-eye stars, including the summer triangle and proper motion', ()
   near(new THREE.Vector3().fromBufferAttribute(pos, arcturus).angleTo(new THREE.Vector3().fromBufferAttribute(field.getAttribute('position'), arcturus)) / deg, 1.2, 0.02);
 });
 
-test('T and Shift+T turn the stars and the Milky Way together across midnight in Coimbra', () => {
+test('T and Shift+T turn the stars and the Milky Way together during the evening in Coimbra', () => {
   near(sidereal(new Date('2000-01-01T12:00Z'), 0) / deg, 280.46061837, 1e-6);
   for (const year of [100, 1777, 2026]) {
     const turn = new THREE.Matrix3(), galaxy = new THREE.Matrix3();
     const points = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ uniforms: { uTurn: { value: turn } } }));
-    const update = summerStars(points, new THREE.ShaderMaterial({ uniforms: { uGalactic: { value: galaxy } } }), year);
-    const pole = new THREE.Vector3(0, 0, 1).applyMatrix3(precession(year + 0.57 - 2000).transpose());
-    const east = new THREE.Vector3(1, 0, 0).applyMatrix3(precession(year + 0.57 - 2000).transpose());
+    const update = snapshotStars(points, new THREE.ShaderMaterial({ uniforms: { uGalactic: { value: galaxy } } }));
+    const today = new Date('2026-07-28T12:00Z');
+    const years = (momentOf(12, 0, year, today).getTime() - Date.UTC(2000, 0, 1, 12)) / 31557600000;
+    const pole = new THREE.Vector3(0, 0, 1).applyMatrix3(precession(years).transpose());
+    const east = new THREE.Vector3(1, 0, 0).applyMatrix3(precession(years).transpose());
     const direction = (hour: number) => {
-      update(hour, at[0], at);
+      update(momentOf(hour, at[0], year, today), at);
       near(pole.clone().applyMatrix3(turn).angleTo(new THREE.Vector3(0, Math.sin(at[1] * deg), -Math.cos(at[1] * deg))), 0, 1e-7);
       const ray = east.clone().applyMatrix3(turn);
       near(ray.clone().applyMatrix3(galaxy).distanceTo(east.clone().applyMatrix3(GALACTIC)), 0, 1e-7);
       return ray;
     };
-    const start = direction(23), end = direction(0);
+    const start = direction(21), end = direction(22);
     near(start.angleTo(end) / deg, 15.04107, 0.0001);
-    near(direction(roll(0, 23, 0.5)).angleTo(end) / deg, 7.52053, 0.0001);
+    near(direction(roll(22, 21, 0.5)).angleTo(end) / deg, 7.52053, 0.0001);
     near(start.clone().cross(end).dot(pole.clone().applyMatrix3(turn)), -Math.sin(15.04107 * deg), 1e-5);
   }
 });
@@ -62,7 +84,7 @@ test('T and Shift+T turn the stars and the Milky Way together across midnight in
 test('only electric snapshots have skyglow, and only at night', () => {
   assert.equal(glowIn(1873), 0);
   assert.ok(glowIn(1934) > 0 && glowIn(1934) < glowIn(2026));
-  const sky = (hour: number, year: number) => calmNight(computeLighting(momentOf(hour, at[0]), at[1], at[0]), glowIn(year)).sky;
+  const sky = (hour: number, year: number) => calmNight(computeLighting(momentOf(hour, at[0], 2026, new Date('2026-07-28T12:00Z')), at[1], at[0]), glowIn(year)).sky;
   assert.deepEqual(sky(12, 1873), sky(12, 2026));
   assert.ok(sky(0, 1873).r < sky(0, 1934).r && sky(0, 1934).r < sky(0, 2026).r);
 });

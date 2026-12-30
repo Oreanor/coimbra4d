@@ -15,6 +15,7 @@ import { FORUM, HOME, NEAR_ZOOM } from '../lib/coimbra.ts';
 import { frameOf, groundFrom } from '../lib/town/build.ts';
 import type { Ground, House, Monument, P, Street, Town as TownData, Wall } from '../lib/town/city.ts';
 import { Crew, type FromWorker, type ToWorker } from '../lib/town/crew.ts';
+import { markSides } from '../lib/town/streetSides.ts';
 import { buildHouse } from '../lib/town/houses.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { groundOn, reliefOf, TILE, type LandTile, type Water } from '../lib/town/relief.ts';
@@ -85,6 +86,7 @@ const wall: Wall = { id: 'wall', kind: 'town', line: [[-200, -90], [60, -100], [
 const houses = Array.from({ length: 160 }, (_, k): House => { const x = (k % 20) * 34 - 330 + k % 7, z = Math.floor(k / 20) * 41 - 160 + k % 5; return { at: [x, z], turn: k * 37 % 360, w: 6 + k % 4, d: 9, floor: hill(x, z) + 0.4, foot: hill(x, z) - 0.5, floors: 1 + k % 3, seed: k * 7919 }; });
 const monuments = Object.keys(MONUMENTS).filter((_, k) => k % 9 === 0).slice(0, 6).map((kind, k): Monument & { floor: number } => ({ id: `m${k}`, kind, at: [k * 90 - 200, 130 - k * 45], turn: k * 53, size: [24, 30, 16], floor: 42, ...known }));
 const made: TownData = { year: 1873, streets: [way('road', 'road', 9, bend), way('lane', 'lane', 3, [[-60, -80], [-50, 30], [20, 140]]), way('steps', 'steps', 4, [[90, -60], [40, 20]]), way('square', 'square', 0, [[100, -120], [260, -110], [250, 30], [130, 10]]), way('ponte-ferro', 'bridge', 9, [[-290, 10], [-510, 30]])], walls: [wall], monuments, houses };
+markSides(made.streets, made); // (as unpack does)
 
 /** Reference drawing with one kit per object. Count static triangles and record the jets independently. */
 function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<string, Flow[]>) {
@@ -174,8 +176,8 @@ test('earth roads get a graded surface and adjoining Roman slabs share normals a
   }
 });
 
-test('the walking floor follows the graded street on the downhill side, leaving the hillside and stairs alone', () => {
-  const street = way('cardo-maximus', 'street', 6, [[-50, 0], [50, 0]]);
+test('the walking floor follows the street above a row of houses on the downhill side, leaving the hillside and stairs alone', () => {
+  const street = { ...way('cardo-maximus', 'street', 6, [[-50, 0], [50, 0]]), built: '3' };
   const stair = way('steps', 'steps', 4, [[0, 10], [0, 35]]);
   const ground: Ground = (x, z) => 50 + x * 0.06 + z * 0.5;
   for (const year of [100, 1000, 1660, 2026]) {
@@ -244,7 +246,7 @@ test('the engine still tells its material what it is made of in the words the to
   assert.ok(both, `simpleLit has no ${Object.keys(TOLD).join(', ')} of its own any more: every colour is a mesh again, and slow`);
   for (const name of Object.keys(TOLD)) { assert.ok(both[1].includes(`flat varying ${TOLD[name as keyof typeof TOLD]} ${name};`)); assert.doesNotMatch(both[1], new RegExp(`uniform \\w+ ${name}\\b`)); }
   assert.equal(painted(vertexShader, fragmentShader.replace('uniform vec4 uMatter;', '')), null);
-  assert.ok(PAINTS.length < 128, 'a paint is told by a byte');
+  assert.ok(PAINTS.length <= 128, 'a paint is told by a signed byte: 127 is the last of them');
 });
 
 test('a worker sends the same squares as the builder makes here, and tells what failed', async () => {
@@ -312,6 +314,7 @@ test('three workers cut a shared street once per detail and keep serial triangle
     Object.defineProperty(globalThis, 'Worker', { configurable: true, value: Hand });
     const data: TownData = { ...made, streets: Array.from({ length: 51 }, (_, i) =>
       way('shared-' + i, 'lane', 3, [[-85, 2 * i], [150, 2 * i]])) };
+    markSides(data.streets, data);
     const plots = plotsOf(data), relief = reliefOf(lands, GRID)!;
     const serial = new Builder(data, groundOn(relief), plots);
     const pool = crew = new Crew(new Uint8Array(gzipSync(JSON.stringify(data))), 3);

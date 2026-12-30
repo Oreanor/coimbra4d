@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { shadowFit } from '../scripts/town/compound.mjs';
 import { withShadowRoofs } from '../scripts/town/volumes.mjs';
-import { shadows, beforeShadows, beforeSilhouettes } from './roofStages.ts';
+import { shadows, beforeShadows, beforeSilhouettes, replaced } from './roofStages.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const dir=process.env.PUB??fileURLToPath(new URL('../public/',import.meta.url));
@@ -14,11 +14,21 @@ const houses=new Map(town.houses.map(h=>[h.seed,beforeSilhouettes(h)]));
 
 test('every reviewed height has a shadow endpoint in the calibrated direction',()=>{
   let chimneys=0,dormers=0,other=0;
-  assert.equal(town.houses.filter(h=>h.lidar?.shadow).length,shadows.length);
-  for(const [id,,prior,model,,items] of shadows){
+  const expected=new Set<number>();
+  for(const [id,outline,prior,model,,items] of shadows){
     const live=houses.get(id)!;
-    assert.ok(live.lidar?.shadow);
-    assert.deepEqual(shadowFit(beforeShadows(live))?.compound,model);
+    // A shadow needs the exact roof on which it was observed.
+    // A later survey of the house removes that prerequisite.
+    const base=beforeShadows(live);
+    if (replaced(live)) {
+      assert.equal(live.lidar?.shadow,undefined);
+      assert.equal(shadowFit(base),undefined);
+      assert.deepEqual(shadowFit({...base,front:undefined,outline,lidar:prior})?.compound,model);
+    } else {
+      expected.add(id);
+      assert.ok(live.lidar?.shadow);
+      assert.deepEqual(shadowFit(base)?.compound,model);
+    }
     assert.equal(shadowFit(live),undefined);
     assert.equal(new Set(items.map(f=>f.target)).size,items.length);
     const old=prior.compound?.caps??[];
@@ -45,6 +55,7 @@ test('every reviewed height has a shadow endpoint in the calibrated direction',(
       }
     }
   }
+  assert.deepEqual(new Set(town.houses.filter(h=>h.lidar?.shadow).map(h=>h.seed)),expected);
   assert.ok(chimneys && dormers && other);
 });
 

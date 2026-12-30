@@ -297571,5 +297571,37 @@
   "small": "small/cityplans/cityplan-2f53f2323656e6f0-0005-01.jpg.jpg",
   "label": "cityplans",
   "also": []
+ },
+ {
+  "id": "commons-224",
+  "file": "commons/2011-statue-of-joao-iii-university-courtyard-commons-224.jpg",
+  "title": "Dom João III (6814630281)",
+  "title_en": "The statue of King João III in the courtyard of the University",
+  "year_from": 2011,
+  "year_to": 2011,
+  "year_sure": true,
+  "author": "Inês Saraiva (Flickr: inessaraiva)",
+  "kind": "photograph",
+  "shows": [
+   "university",
+   "joao-iii"
+  ],
+  "view_from": "the courtyard, north-west of the statue",
+  "view_to": "the statue and its pedestal from its left front",
+  "lng": null,
+  "lat": null,
+  "heading": null,
+  "place_sure": "sure",
+  "holder": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Dom_Jo%C3%A3o_III_(6814630281).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Dom_Jo%C3%A3o_III_%286814630281%29.jpg",
+  "licence": "CC BY 2.0",
+  "paid_app": "yes",
+  "paid_why": "CC BY 2.0: name the author and the licence",
+  "width": 2210,
+  "height": 2061,
+  "sha1": "5839ca27007e2d4448dbf46e49122f7d675a962b",
+  "label": "commons",
+  "notes": "Taken 2011-12-28. Head, coat, shield, name plate and low base are clear; no round step any more. Added for ticket 188."
  }
 ]

@@ -1,3 +1,4 @@
+import { inRing } from '../../src/geometry/planar.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from './build.ts';
 import type { Ground, P, Street } from './city.ts';
@@ -118,7 +119,6 @@ function distances(near: readonly Passing[], x0: number, z0: number, cell: numbe
   return { road: new Float32Array(road), out: new Float32Array(out), whose };
 }
 
-const isIn = (ring: readonly P[], x: number, z: number) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = [ring[i], ring[j]]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd; } return odd; };
 
 // A compiler supplies a different height sampler for each street. Share only
 // the horizontal net. Grades and heights must record their own DEM dependencies.
@@ -208,7 +208,7 @@ export class Junctions {
   /** How far to the edge of the nearest square, less than 0 in it. */
   private toSquare(x: number, z: number, among = this.squares) {
     let least = Infinity;
-    for (const { ring, box } of among) if (within(box, x, z, 12)) { const off = toLine(ring, 0, ring.length - 1, x, z); least = Math.min(least, isIn(ring, x, z) ? -off : off); }
+    for (const { ring, box } of among) if (within(box, x, z, 12)) { const off = toLine(ring, 0, ring.length - 1, x, z); least = Math.min(least, inRing(x, z, ring) ? -off : off); }
     return least;
   }
 

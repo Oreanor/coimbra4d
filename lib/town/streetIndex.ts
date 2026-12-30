@@ -1,14 +1,6 @@
-import type { P } from './city.ts';
+import type { Box } from '../../src/geometry/planar.ts';
+export { boxOf, type Box } from '../../src/geometry/planar.ts';
 
-export type Box = readonly [number, number, number, number];
-export function boxOf(line: readonly P[], by: number): Box {
-  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-  for (const [x, z] of line) {
-    a = Math.min(a, x); b = Math.min(b, z);
-    c = Math.max(c, x); d = Math.max(d, z);
-  }
-  return [a - by, b - by, c + by, d + by];
-}
 export const meet = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
 const bin = (v: number) => Math.floor(v / 128);

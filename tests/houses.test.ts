@@ -6,6 +6,7 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from '../lib/town/build.ts';
 import type { City, House, P, Street, Town } from '../lib/town/city.ts';
 import { buildHouse, doorOf } from '../lib/town/houses.ts';
+import { houseRing } from '../lib/town/footprint.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { inside, middle, readOutlines } from '../scripts/town/outlines.mjs';
@@ -107,21 +108,49 @@ test('today\'s outlines: on the hill and in the low town, the low ones old, ever
   const low = all.filter((o) => o.zone === 'baixa'); assert.ok(low.length > 400 && low.filter((o) => o.built < 1873).length > low.length * 0.7);
 });
 
+// The same frontage may have a different back yard. A corner shop may also
+// face another street on the very same polygon. Check both parts of identity.
+function plotKey(h: Parameters<typeof houseRing>[0]) {
+  const frontage = [...h.at, h.turn, h.w, h.d].map(v => v.toFixed(1)).join(',');
+  const points = houseRing(h).map(([x, z]) => [Math.round(x * 10), Math.round(z * 10)].join(','));
+  const boundary = points.map((a, i) => {
+    const b = points[(i + 1) % points.length];
+    return a < b ? a + '/' + b : b + '/' + a;
+  }).sort().join(';');
+  return frontage + '|' + boundary;
+}
+
+test('a change at the back of a plot is distinct from reordering the same outline', () => {
+  const lot = { at: [0,0] as P, w: 4, d: 6, turn: 0 };
+  const ring = houseRing(lot);
+  assert.equal(plotKey(lot), plotKey({ ...lot, outline: [ring[2], ring[1], ring[0], ring[3]] }));
+  assert.notEqual(plotKey(lot), plotKey({ ...lot, turn: 90, outline: ring }));
+  ring[2] = [ring[2][0] + 1, ring[2][1]];
+  assert.notEqual(plotKey(lot), plotKey({ ...lot, outline: ring }));
+});
+
 test('from 1185 on a house keeps its plot from year to year', () => {
   // (the owner's wish: whoever stands on one spot and goes through the years shall see what was built and pulled down, not all the houses jump)
   const read = (id: string) => { const file = new URL(`../public/${id}/town.json.gz`, import.meta.url); return existsSync(file) ? JSON.parse(gunzipSync(readFileSync(file)).toString()) as Town : null; };
-  const key = (h: House) => [...h.at, h.turn, h.w, h.d].map((v) => v.toFixed(1)).join(), years = YEARS.filter((y) => y.year > 1100);
+  const years = YEARS.filter((y) => y.year > 1100);
   for (const [i, { id, year }] of years.slice(1).entries()) {
     const before = read(years[i].id), now = read(id); if (!before || !now) continue;
-    const stay = new Map(now.houses.map((h) => [key(h), h])), kept = before.houses.filter((h) => stay.has(key(h)));
+    const stay = new Map(now.houses.map((h) => [plotKey(h), h]));
+    const kept: [House, House][] = [];
+    const changed: House[] = [];
+    for (const h of before.houses) {
+      const next = stay.get(plotKey(h));
+      if (next) kept.push([h, next]);
+      else changed.push(h);
+    }
     // (a broad house of later years on two or three of the old narrow plots has moved nothing)
-    const joined = before.houses.filter((h) => !stay.has(key(h)) && now.houses.some((g) => {
+    const joined = changed.filter((h) => now.houses.some((g) => {
       const a = g.turn * Math.PI / 180, x = h.at[0] - g.at[0], z = h.at[1] - g.at[1], out = x * Math.sin(a) - z * Math.cos(a), along = x * Math.cos(a) + z * Math.sin(a);
       return Math.abs(out) < 0.4 && Math.abs(along) + h.w / 2 < g.w / 2 + 0.4 && Math.abs((g.turn - h.turn + 540) % 360 - 180) < 1.5;
     }));
     assert.ok(kept.length + joined.length > before.houses.length * 0.6, `${year}: only ${kept.length + joined.length} of ${before.houses.length} houses stand where they stood in ${years[i].year}`);
-    assert.ok(kept.every((h) => stay.get(key(h))!.seed === h.seed), `${year}: a house has another face on its old plot`);
-    const lower = kept.filter((h) => stay.get(key(h))!.floors < h.floors).length;
+    for (const [h, next] of kept) assert.equal(next.seed, h.seed, `${year}: changed identity on plot ${plotKey(h)}`);
+    const lower = kept.filter(([h, next]) => next.floors < h.floors).length;
     assert.ok(lower < kept.length * 0.05, `${year}: ${lower} houses have lost a storey`);
   }
 });

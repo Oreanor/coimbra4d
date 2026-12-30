@@ -2,7 +2,7 @@
 // sites/coimbra-timeline/review/alta-676.md. Heights relative to the floor of each part.
 import { jesusWest, jesusEast, reception, receptionReturn, sacristy } from './altaCourts.ts';
 import type { Builder } from '../build.ts';
-import { courtFaces, facade, finial, footOf, front, ledge, pilaster, portal, rail, ring, ringRoof, highOf, shaped, steps, v3, window, type Box, type Detail, type Facade, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { courtFaces, facade, finial, footOf, front, ledge, pilaster, portal, rail, ring, ringRoof, shaped, steps, v3, window, type Box, type Detail, type Facade, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 const skin: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
 const X = 48.15, north = -57.8, split = -4.4;
@@ -88,7 +88,7 @@ export const jesusCollege: Builder = (kit, _it, ground, detail, year) => {
     const a = east ? split : -X, b = east ? (year >= 1600 ? 39.9 : X) : split;
     const box: Box = [a, north, b, 0], court: Box = east ? jesusEast : jesusWest;
     const rows = raised ? museum : cells;
-    ring(kit, { box, court, eaves: E, rise: raised ? 3.65 : 3.12, skin, rows: [...basement, ...rows], inner: detail === 2 ? [] : rows,
+    ring(kit, { box, court, courtFloor: 0, eaves: E, rise: raised ? 3.65 : 3.12, skin, rows: [...basement, ...rows], inner: detail === 2 ? [] : rows,
       hide: !east || year >= 1600 ? 'r' : '',
       faces: { l: east ? [] : [...basement, ...rows], f: year >= 1640 ? [] : rows }, step: raised ? 3.85 : 4.44, cellar: false,
       paving: east ? 'earth' : 'paving', bands: raised ? [[4.65, 0.26, 0.16]] : [], quoins: 0.64, far: 5 }, ground, detail);
@@ -137,7 +137,7 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
   const box: Box = [-13.7, -53.15, 21.45, 0];
   const rows = later ? museum : cells;
   ringRoof(kit, box, court, E, later ? 3.65 : 3.12, skin, detail);
-  const paving = highOf(ground, court, 1.5) + 0.045;
+  const paving = 0.045;
   kit.material = later ? 'lawn' : 'earth';
   kit.quad(v3(court[0], paving, court[1]), v3(court[2], paving, court[1]), v3(court[2], paving, court[3]), v3(court[0], paving, court[3]), v3(0, 1, 0));
   kit.material = 'white';
@@ -209,7 +209,7 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
 export const sacristyRange: Builder = (kit, it, ground, detail) => {
   const [w, d] = it.size, x = w / 2;
   const box: Box = [-x, -d, x, 0], court = sacristy;
-  ring(kit, { box, court, eaves: 8.52, rise: 2.48, skin, rows: cells,
+  ring(kit, { box, court, courtFloor: 0, eaves: 8.52, rise: 2.48, skin, rows: cells,
     faces: { l: [...basement, ...cells], r: [], b: [] }, inner: detail === 2 ? [] : cells,
     step: 4.5, cellar: false, paving: 'paving', far: 3 }, ground, detail);
 };

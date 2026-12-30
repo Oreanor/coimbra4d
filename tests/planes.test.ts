@@ -5,8 +5,9 @@ import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import type { House, P, RoofPlane, Town } from '../lib/town/city.ts';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
+import { checkRoofMesh } from './roofMesh.ts';
 import { buildHouse } from '../lib/town/houses.ts';
-import { elevation, roofFaces, roofHeight, wallProfile } from '../lib/town/roofPlanes.ts';
+import { compoundFaces, elevation, roofFaces, roofHeight, wallProfile } from '../lib/town/roofPlanes.ts';
 import { area } from '../scripts/town/outlines.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { withRoofPlanes } from '../scripts/town/volumes.mjs';
@@ -84,26 +85,16 @@ test('every fitted face agrees with the exported mesh and stays between its wall
     const roof = h.lidar!;
     for (const w of roof.parts ?? [{...roof,ring:h.outline!}]) {
       if (!w.planes) continue;
-      const faces=roofFaces(w.ring,w.planes);
+      // A wing with branches is drawn by its groups. Lids over the slopes
+      // have their own exact heights in volumes.test.ts.
+      const faces='groups' in w && w.groups ?
+        compoundFaces(w.ring,{slopes:w.planes,groups:w.groups}) : roofFaces(w.ring,w.planes);
       const ys=faces.flatMap(f=>f.outline.map(p=>elevation(f.plane,w.ring[0],p)));
       assert.ok(Math.abs(Math.max(...ys)-w.ridge)<.011);
       assert.ok(Math.abs(Math.min(...ys)-w.eaves)<.011);
       assert.ok(Math.abs(faces.reduce((a,f)=>a+Math.abs(area(f.outline)),0)-Math.abs(area(w.ring)))<.01);
     }
     if (!roof.planes) continue; // Volumes have their own mesh coverage test.
-    const kit = new MeshKit();
-    buildHouse(kit,h,2026,2);
-    let sum=0;
-    for (const [name,geo] of kit.finish()) {
-      if (!/^(tile|tileOld|tilePale|thatch|gravel)$/.test(name)) continue;
-      const p = geo.getAttribute('position');
-      for (let k=0;k<p.count;k+=3) {
-        const tri: P[] = [k,k+1,k+2].map(i=>[p.getX(i),p.getZ(i)]);
-        sum += Math.abs(area(tri));
-        for (let j=0;j<3;j++)
-          assert.ok(Math.abs(p.getY(k+j)-roofHeight(roof.planes,h.outline![0],tri[j]))<.002,String(h.seed));
-      }
-    }
-    assert.ok(Math.abs(sum-Math.abs(area(h.outline!)))<.1,'coverage '+h.seed);
+    checkRoofMesh(h,[2]);
   }
 });

@@ -1,3 +1,4 @@
+from coimbra_remote import ssh_target
 import subprocess,pathlib,hashlib,base64,urllib.request as u,json
 root=pathlib.Path(__file__).resolve().parents[1]
 url,user,pw=(pathlib.Path.home()/'Documents/Coimbra-access.txt').read_text().splitlines()
@@ -19,7 +20,7 @@ chmod 600 NAME.ptupload
 mv NAME.ptupload NAME
 echo 'RECORD' >> verified.jsonl
 """.replace('RECORD',json.dumps([name,len(data),digest])).replace('PARENT',str(pathlib.PurePosixPath(name).parent)).replace('NAME',name).replace('DIGEST',digest)
- subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','oreanor@192.168.1.43',cmd],input=data,check=True)
+ subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10',ssh_target(),cmd],input=data,check=True,creationflags=subprocess.CREATE_NO_WINDOW)
  assert read('../../'+name)==data
  print(name,len(data))
 if __name__=='__main__':
@@ -27,5 +28,5 @@ if __name__=='__main__':
  if '--initial' in sys.argv:
   for f in ['sites/architecture/photos/photos.js','sites/catalog/notes-pt.js','sites/catalog/usage.js','sites/catalog/usage.html']:send(f)
  else:
-  subprocess.run([sys.executable,str(root/'scripts/build-notes-pt.py')],check=True)
+  subprocess.run([sys.executable,str(root/'scripts/build-notes-pt.py')],check=True,creationflags=subprocess.CREATE_NO_WINDOW)
   if read('notes-pt.js')!=(root/'sites/catalog/notes-pt.js').read_bytes():send('sites/catalog/notes-pt.js')

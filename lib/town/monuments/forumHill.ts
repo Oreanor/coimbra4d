@@ -82,7 +82,7 @@ const horseshoeGate: Builder = (kit, it, ground, detail) => {
       s>0 ? {depth:t,reveal:'stoneOld'} : {});
     else f.panel(-x,x,foot,top,0);
     horseshoe(f, 0, 1.02, 0, 2.05, detail, { back:open ? null : back, plate: 'stone', ring: ['stone', 'stoneOld'], frame: 'stone' });
-    if (s > 0) { teeth(f, -x, x, top, detail, { w: 0.58, gap: 0.42, h: 0.95, thick: 0.5 }); flight(f, 0, 1.3, 0, ground, detail, { landing: 0.45 }); }
+    if (s > 0) { teeth(f, -x, x, top, detail, { w: 0.58, gap: 0.42, h: 0.95, thick: 0.5 }); flight(f, 0, 1.3, 0, ground, detail, { landing: 0.45, checkEdges: true }); }
   }
   for (const s of [-1, 1]) kit.quad(v3(s * x, foot, 0), v3(s * x, foot, -t), v3(s * x, top, -t), v3(s * x, top, 0), v3(s, 0, 0));
   if(it.id==='bishops-gate' && back==='door'){

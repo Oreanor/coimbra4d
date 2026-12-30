@@ -25,6 +25,17 @@ function decode(encoded: string) {
   return { vertices, indices };
 }
 
+/** Multipart exports store one or more near meshes, followed by two complete
+ * distance levels. Each near mesh keeps its own index range and decode cache. */
+export function multipartCast(parts: readonly [string, ...string[], string, string]) {
+  const main = bronze([parts[0], ...parts.slice(-2)]);
+  const extra = parts.slice(1, -2).map(part => bronze([part]));
+  return (kit: MeshKit, origin: V3, detail: Detail, material: string) => {
+    main(kit, origin, detail, material);
+    if (detail === 0) for (const draw of extra) draw(kit, origin, detail, material);
+  };
+}
+
 export function bronze(cast: readonly string[]) {
   const moulds: ReturnType<typeof decode>[] = [];
   return (kit: MeshKit, origin: V3, detail: Detail, material = 'bronze') => {

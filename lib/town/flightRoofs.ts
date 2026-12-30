@@ -1,7 +1,7 @@
 /** Reviewed 2026 roof volumes. Keep the observations tied to the supporting roof. */
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
-import type { House, P } from './city.ts';
+import type { CompoundRoof, House, P, RoofPanel } from './city.ts';
 import { flights } from './flightRoofData.ts';
 
 export type Volume = {
@@ -67,4 +67,21 @@ export function addFlightVolumes(kit: MeshKit, row: Survey, eaves: number,
         f.at(w+.035,top+.015,-d-.035),f.at(-w-.035,top+.015,-d-.035),rear);
     }
   }
+}
+
+// Pátio da Inquisição 698. The matched flight already supplies both stacks
+// together with the original LiDAR cap. Decorate the render copy only.
+export function inquisitionLights(flight: Survey | undefined, roof: CompoundRoof | undefined) {
+  if (flight?.seed!==553184367 || !roof || roof.panels?.length) return roof;
+  const panel=(x:number,z:number,u:number,v:number,w=.96,d=.56):RoofPanel=>{
+    const across:P=[u*w,v*w], up:P=[-v*d,u*d];
+    return {kind:'skylight',corner:[x-(across[0]+up[0])/2,z-(across[1]+up[1])/2],across,up};
+  };
+  return {...roof,panels:[
+    panel(-248.1,-346.6,.82,-.57),panel(-246.4,-344.2,.82,-.57),
+    panel(-244.7,-340.4,.96,.28),panel(-245.8,-337.6,.96,.28),
+    panel(-246.3,-335.7,.96,.28),panel(-247,-333.1,.96,.28),
+    panel(-238.5,-335.1,.9,.43),panel(-239.4,-332.7,.9,.43),
+    panel(-240.9,-330.2,.9,.43),panel(-245.6,-347.7,.82,-.57,1.64,.98),
+  ]};
 }

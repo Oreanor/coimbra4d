@@ -11,7 +11,7 @@ test('medieval map switches both dates and preserves links and review details ac
   els.filter.value='all';
   const buttons=[...page.matchAll(/data-year="(.)"/g)].map(m=>({...item(),dataset:{year:m[1]}}));
   const key={},context={document:{getElementById:id=>els[id],querySelectorAll:()=>buttons},location:{hash:''},
-    window:{addEventListener:(k,v)=>key[k]=v}, Option:function(label,value){this.label=label;this.value=value}};
+    URLSearchParams, window:{addEventListener:(k,v)=>key[k]=v}, Option:function(label,value){this.label=label;this.value=value}};
   vm.runInNewContext([...page.matchAll(/<script src="(.*?)"/g)].map(m=>read(m[1])).join('\n'),context);
   const {marks}=vm.runInNewContext('medievalPlans',context);
   const run=vm.runInNewContext('(p,i)=>{phase=i; closeUp=true; medievalInfo(p); return reviewOverlay(p)}',context);

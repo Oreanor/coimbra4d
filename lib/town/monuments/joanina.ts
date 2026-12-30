@@ -236,7 +236,7 @@ export function library(kit: MeshKit, ground: Ground, detail: Detail) {
   entrance(facade(kit, -30, -25.3, 1, 0), foot, detail);
   // Narrow link to São Miguel behind its turret.
   wing(kit, { box: [-41, -38.6, -30.4, -34.4], eaves: 9.55, rise: 1.25, over: 0.05,
-    hide: 'fb', step: 2.1, faces: { r: [window(4.9, 1.35, 0.42, { bars: [3, 3] })] }, cellar: false }, ground, detail);
+    hide: 'fb', step: 4.2, faces: { r: [window(1.75, .8, 0.38, { bars: [2, 2] }), window(4.75, 1.65, 0.42, { bars: [2, 4] })] }, cellar: false }, ground, detail);
   if (detail === 2) return;
   for (const z of [-33.82, -16.78]) {
     for (let i = 0; i <= 6; i++) {

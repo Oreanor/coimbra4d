@@ -1,4 +1,4 @@
-import { castleFlight } from './alcacovaWalk.ts';
+import { castleFlight, castleSideLevel } from './alcacovaWalk.ts';
 import { ShapeUtils, Vector2 } from 'three';
 import { UP, boxFaces, courtFaces, facade, v3, type Facade } from './medievalKit.ts';
 import { flat, hole, parapet, pierced, string, tiled, under, type Box, type Hole, type P2, type Teeth } from './medievalParts.ts';
@@ -177,12 +177,21 @@ export const madeGround: Builder = (kit, it, ground, detail) => {
   kit.material = 'foot'; for (const { f, half } of sides) f.panel(-half, half, foot, 0, 0);
   kit.material = 'earth'; lid(kit, ring, 0.02);
   if (!it.look?.steps || detail === 2) return;
-  const { f, half } = towards(sides, it, COMPASS[String(it.look.steps)] ?? 0), p = it.id==='castle-yard' ? f.at(.12-half,0,.65) : f.at(0,0,.8), drop = -ground(p.x, p.z);
+  const { f, half } = towards(sides, it, COMPASS[String(it.look.steps)] ?? 0), p = it.id==='castle-yard' ? f.at(.12-half,0,1.05) : f.at(0,0,.8), drop = -ground(p.x, p.z);
   const oldCount = Math.min(24, Math.ceil(drop / .26));
   const {count:n,run} = it.id==='castle-yard' ? castleFlight(half*2,drop) :
     {count:oldCount,run:Math.min(.34,(half*2-1.2)/Math.max(oldCount,1))};
   kit.material = 'stoneOld';
-  if (drop > 0.3) f.block(half - 1.2, half, foot, -0.02, 0, 1.1); for (let k = 1; k < n; k++) { f.block(half - 1.2 - k * run, half - 1.2 - (k - 1) * run, foot, -k * drop / n, 0, 1.1); }
+  if (drop > 0.3) f.block(half - 1.2, half, foot, -0.02, 0, 1.1);
+  for (let k = 1; k < n; k++) {
+    const right=half-1.2-(k-1)*run;
+    f.block(right-run,right,foot,-k*drop/n,0,1.1);
+    // Continue the lower course past the diagonal approach from the lane.
+    if (it.id==='castle-yard') for(let j=1;j<=4;j++){
+      const level=castleSideLevel(k,n,j);
+      if(level!=null)f.block(right-run,right,foot,-level*drop/n,1.1+.33*(j-1),1.1+.33*j);
+    }
+  }
 };
 /** A stair of stone along the inner side of a wall up to its walk: `size` its length, width and height; it climbs to the right of one who stands before it. */
 export const wallStair: Builder = (kit, it, ground, detail) => {

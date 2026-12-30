@@ -1,3 +1,4 @@
+import { inRing } from '../../geometry/planar.ts';
 // Planted streets: avenue trees, hedges and street lamps along roads.
 // A street is planted, not grown: one species per street with an even spacing,
 // chosen per district and road class, so neighbouring streets match (a quarter
@@ -125,16 +126,7 @@ type Block = { ring: Pt[]; x0: number; z0: number; x1: number; z1: number };
 /** Inside a block. A cell has a dozen of them and the box alone rules nearly all out (a hair past
  * its east and west sides the outline still has the last word: rounding could decide there). */
 function insideBlock(x: number, z: number, { ring, x0, z0, x1, z1 }: Block) {
-  return x > x0 - 1e-6 && x < x1 + 1e-6 && z >= z0 && z <= z1 && insideRing(x, z, ring);
-}
-
-function insideRing(x: number, z: number, ring: Pt[]) {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i], b = ring[j];
-    if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) hit = !hit;
-  }
-  return hit;
+  return x > x0 - 1e-6 && x < x1 + 1e-6 && z >= z0 && z <= z1 && inRing(x, z, ring);
 }
 
 type Road = { line: Pt[]; half: number; cls: string; bridge: boolean; ramp: boolean; shoulder: number };
@@ -229,7 +221,7 @@ function bridgePosts({ surface, solids }: NonNullable<StreetContext['bridge']>, 
     const h = surfaceHeight(surface, p.x, p.z, undefined, 'deck');
     // Only walls and supports intersecting the foot of the lamp.
     return h != null && !walls.at(p.x, p.z).some(({ ring, low, high }) => low <= h + 1 && high >= h &&
-      (insideRing(p.x, p.z, ring) || ring.some((a, j) => segmentDistance(p.x, p.z, a, ring[(j+1) % 4]) < pad)));
+      (inRing(p.x, p.z, ring) || ring.some((a, j) => segmentDistance(p.x, p.z, a, ring[(j+1) % 4]) < pad)));
   };
 }
 
@@ -413,7 +405,7 @@ export function planStreets(
     if (requireFrontage && !frontage) return false;
     for (const { ring, x0, z0, x1, z1 } of blocks.at(x, z)) {
       if (x + radius < x0 || x - radius > x1 || z + radius < z0 || z - radius > z1 || mast && railAccess.has(ring)) continue;
-      if (insideRing(x, z, ring)) return false;
+      if (inRing(x, z, ring)) return false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
         const a = ring[j], b = ring[i];
         if (x + radius < Math.min(a[0], b[0]) || x - radius > Math.max(a[0], b[0])
@@ -462,7 +454,7 @@ export function planStreets(
       const holes = buildings.get(ring);
       if (!holes) continue;
       if (near(ring)) return false;
-      if (insideRing(p.x, p.z, ring) && !holes.some(h => insideRing(p.x, p.z, h) && !near(h))) return false;
+      if (inRing(p.x, p.z, ring) && !holes.some(h => inRing(p.x, p.z, h) && !near(h))) return false;
     }
     return fixed(p, radius);
   });

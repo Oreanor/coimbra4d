@@ -1,0 +1,1186 @@
+100	SIGN	forum	50-500	Форум Аеминиума	
+100	SIGN	roman-theatre	90-450	Театр (гипотеза)	roman-theatre
+100	SIGN	roman-amphitheatre	90-450	Амфитеатр (гипотеза)	roman-amphitheatre
+100	SIGN	domus-court	60-500	Дом с мозаикой	casas-romanas-de-aeminium
+100	SIGN	house-trindade	50-500	Дом с расписной комнатой	casas-romanas-de-aeminium
+100	SIGN	house-se-velha	50-500	Дом с подвалом	casas-romanas-de-aeminium
+100	SIGN	house-opposite-trindade	50-500	Дом с бетонным полом	casas-romanas-de-aeminium
+100	SIGN	house-talhas	50-500	Дом с водоёмом	casas-romanas-de-aeminium
+100	SIGN	house-fernandes-tomas	50-500	Дом с полом из гальки	casas-romanas-de-aeminium
+100	SIGN	house-rua-do-norte	50-500	Дом у Руа-ду-Норте	casas-romanas-de-aeminium
+100	SIGN	roman-baths	80-600	Римские термы	
+100	SIGN	tombs	60-400	Римские гробницы	
+100	SIGN	warehouse	60-400	Склады у реки	
+100	SIGN	roman-arch	90-500	Римская арка	
+100	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+100	MARK	castellum-aquae	-	Водораспределитель	Casa da água
+650	SIGN	forum-late	600-800	Бывший форум	
+650	SIGN	portico-late	600-800	У декумануса	
+650	SIGN	theatre-late	600-800	Предполагаемый театр	
+650	SIGN	arena-late	600-800	Возможное место арены	
+650	SIGN	domus-late	600-800	Дом с внутренним двором	
+650	SIGN	store-late	600-800	Склад у реки	
+650	SIGN	church-late	600-800	Возможное место церкви	
+650	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+650	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+650	EMPTY	torre-de-anto	350-	Башня городской стены	Torre da muralha
+650	MARK	baths-late	-	Остатки бань	Restos das termas
+650	MARK	roadside-late	-	Старые камни у дороги	Pedras antigas junto à estrada
+650	MARK	water-late	-	Остатки водораспределителя	Restos da casa da água
+1000	SIGN	forum-ruin	800-1090	Развалины форума	
+1000	SIGN	sao-joao-first	950-1170	Сан-Жуан	
+1000	SIGN	alcacova	994-1513	Алкасова (алькасар)	paco-das-escolas
+1000	SIGN	mosque	850-1064	Главная мечеть	
+1000	SIGN	sao-salvador-first	950-1165	Сан-Салвадор	
+1000	SIGN	sao-cucufate	950-1180	Церковь Сан-Кукуфате	
+1000	SIGN	sao-bartolomeu-first	957-1175	Сан-Бартоломеу	sao-bartolomeu
+1000	SIGN	banhos	900-1131	Общественные бани	
+1000	SIGN	synagogue	1000-1367	Синагога	
+1000	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1000	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1000	EMPTY	sao-pedro	980-1945	Церковь Сан-Педру	Igreja de São Pedro
+1000	EMPTY	torre-de-anto	350-	Башня городской стены	Torre da muralha
+1185	SIGN	bishops-palace-old	1090-1592	Дворец епископа	paco-episcopal
+1185	SIGN	sao-joao-building	1170-1206	Стройка церкви Сан-Жуан	sao-joao
+1185	SIGN	royal-palace-first	1131-1330	Королевский дворец	paco-das-escolas
+1185	SIGN	castle-keep	1150-1774	Главная башня замка	
+1185	SIGN	se-velha	1184-	Собор	se-velha
+1185	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1185	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1185	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1185	SIGN	sao-bartolomeu-old	1175-1755	Сан-Бартоломеу	sao-bartolomeu
+1185	SIGN	old-santa-justa	1120-1710	Санта-Жушта	old-santa-justa
+1185	SIGN	santa-cruz-first	1150-1507	Монастырь Санта-Круш	mosteiro-de-santa-cruz
+1185	SIGN	sao-joao-donas	1165-1530	Сан-Жуан у Санта-Круш	mosteiro-de-santa-cruz
+1185	SIGN	santa-cruz-bells-jewry	1165-1400	Колокольня Санта-Круш	torre-dos-sinos-velha
+1185	SIGN	santa-cruz-tower-first	1160-1300	Башня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1185	SIGN	synagogue	1000-1367	Синагога	synagogue
+1185	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1185	SIGN	santa-ana-velha	1184-1561	Монастырь Сантана	santa-ana-velha
+1185	SIGN	olivais-chapel-first	1150-1480	Часовня Антония Отшельника	
+1185	SIGN	fonte-dos-judeus	1139-1725	Фонте-душ-Жудеуш	fonte-nova
+1185	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1185	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1185	EMPTY	hospital-dos-mirleus	1150-1526	Приют Мирлеуш	Hospital dos Mirleus
+1185	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1185	EMPTY	portagem	1132-	Площадка у моста	Terreiro da ponte
+1185	EMPTY	praca-8-de-maio	1131-	Перед монастырём Санта-Круш	Em frente do Mosteiro de Santa Cruz
+1185	EMPTY	quinta-de-santa-cruz	1131-	Кинта-де-Санта-Круш	Quinta de Santa Cruz
+1185	EMPTY	rua-ferreira-borges	1150-	Главная улица под стеной	Rua principal, abaixo da muralha
+1185	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1185	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1185	EMPTY	torre-de-anto	350-	Башня городской стены	Torre da muralha
+1395	SIGN	bishops-palace-old	1090-1592	Дворец епископа	paco-episcopal
+1395	SIGN	sao-joao-old	1206-1684	Сан-Жуан-де-Алмедина	sao-joao
+1395	SIGN	royal-palace	1330-1513	Королевский дворец	paco-das-escolas
+1395	SIGN	castle-keep	1150-1774	Главная башня замка	
+1395	SIGN	castle-five	1198-1774	Башня Геркулеса	
+1395	SIGN	castle-tower-women	1376-1600	Башня Женщин	
+1395	SIGN	castle-gatehouse	1300-1773	Замок	
+1395	SIGN	castle-alcaide-house	1376-1672	Дом коменданта	
+1395	SIGN	se-velha	1184-	Собор	se-velha
+1395	SIGN	estudos-velhos	1309-1549	Первый университет	estudo-geral-velho
+1395	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1395	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1395	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1395	SIGN	sao-bartolomeu-old	1175-1755	Сан-Бартоломеу	sao-bartolomeu
+1395	SIGN	old-santa-justa	1120-1710	Санта-Жушта	old-santa-justa
+1395	SIGN	santa-cruz-first	1150-1507	Монастырь Санта-Круш	mosteiro-de-santa-cruz
+1395	SIGN	sao-joao-donas	1165-1530	Сан-Жуан у Санта-Круш	mosteiro-de-santa-cruz
+1395	SIGN	santa-cruz-bells-jewry	1165-1400	Колокольня Санта-Круш	torre-dos-sinos-velha
+1395	SIGN	santa-cruz-tower-castle	1300-1530	Башня Монтарройу	torre-dos-sinos-de-santa-cruz
+1395	SIGN	corpo-de-deus-first	1367-1780	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1395	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1395	SIGN	fonte-dos-judeus	1139-1725	Фонте-душ-Жудеуш	fonte-nova
+1395	SIGN	quinta-das-lagrimas-farm	1374-1730	Кинта-ду-Помбал	quinta-das-lagrimas
+1395	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1395	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1395	SIGN	santa-ana-velha	1184-1561	Монастырь Сантана	santa-ana-velha
+1395	SIGN	celas-first	1221-1529	Монастырь Селаш	
+1395	SIGN	old-sao-domingos-church	1240-1547	Монастырь Сан-Домингуш	convento-de-sao-domingos-velho
+1395	SIGN	santa-clara-velha	1330-	Монастырь Санта-Клара	santa-clara-a-velha
+1395	SIGN	paco-da-rainha	1325-1559	Дворец королевы Изабел	paco-da-rainha-santa
+1395	SIGN	sao-francisco-ponte	1247-1609	Сан-Франсишку у моста	sao-francisco-ponte
+1395	SIGN	olivais-chapel-first	1150-1480	Часовня Антония Отшельника	santo-antonio-dos-olivais
+1395	SIGN	arco-pequeno-1227	1227-1530	Малая арка Алмедины	
+1395	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1395	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1395	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1395	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1395	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1395	EMPTY	hospital-dos-mirleus	1150-1526	Приют Мирлеуш	Hospital dos Mirleus
+1395	EMPTY	judiaria-nova	1370-1497	Новый еврейский квартал	Judiaria Nova
+1395	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1395	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1395	EMPTY	paco-do-conde	1390-	Дома маршала	Casas do Marechal
+1395	EMPTY	palacio-da-portela	1364-	Господский дом Портела	Paço da Portela
+1395	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1395	EMPTY	portagem	1132-	Портажен	Portagem
+1395	EMPTY	praca-8-de-maio	1131-	Перед монастырём Санта-Круш	Em frente do Mosteiro de Santa Cruz
+1395	EMPTY	praca-do-comercio	1391-	Рыночная площадь у Сан-Бартоломеу	Praça da feira, junto a São Bartolomeu
+1395	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1395	EMPTY	quinta-de-santa-cruz	1131-	Кинта-де-Санта-Круш	Quinta de Santa Cruz
+1395	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Коруше	Calçada e Rua de Coruche
+1395	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1395	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1395	EMPTY	torre-de-anto	350-	Башня городской стены	Torre da muralha
+1500	SIGN	bishops-palace-old	1090-1592	Дворец епископа	paco-episcopal
+1500	SIGN	sao-joao-old	1206-1684	Сан-Жуан-де-Алмедина	sao-joao
+1500	SIGN	royal-palace	1330-1513	Королевский дворец	paco-das-escolas
+1500	SIGN	castle-keep	1150-1774	Главная башня замка	
+1500	SIGN	castle-five	1198-1774	Башня Геркулеса	
+1500	SIGN	castle-tower-women	1376-1600	Башня Женщин	
+1500	SIGN	castle-gatehouse	1300-1773	Замок	
+1500	SIGN	castle-alcaide-house	1376-1672	Дом коменданта	
+1500	SIGN	se-velha	1184-	Собор	se-velha
+1500	SIGN	estudos-velhos	1309-1549	Первый университет	estudo-geral-velho
+1500	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1500	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1500	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1500	SIGN	sao-bartolomeu-old	1175-1755	Сан-Бартоломеу	sao-bartolomeu
+1500	SIGN	old-santa-justa	1120-1710	Санта-Жушта	old-santa-justa
+1500	SIGN	santa-cruz-first	1150-1507	Монастырь Санта-Круш	mosteiro-de-santa-cruz
+1500	SIGN	sao-joao-donas	1165-1530	Сан-Жуан у Санта-Круш	mosteiro-de-santa-cruz
+1500	SIGN	donas-convent	1414-1530	Обитель Донаш	mosteiro-de-santa-cruz
+1500	SIGN	santa-cruz-tower-castle	1300-1530	Башня Монтарройу	torre-dos-sinos-de-santa-cruz
+1500	SIGN	corpo-de-deus-first	1367-1780	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1500	SIGN	chafariz-de-sansao	1400-1838	Фонтан Самсона	chafariz-de-sansao
+1500	SIGN	chafariz-de-sao-joao	1400-1571	Фонтан Святого Иоанна	chafariz-de-sansao
+1500	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1500	SIGN	portagem-door	1468-1532	Ворота у начала Калсады	portagem
+1500	SIGN	quinta-das-lagrimas-farm	1374-1730	Кинта-ду-Помбал	quinta-das-lagrimas
+1500	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1500	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1500	SIGN	santa-ana-velha	1184-1561	Монастырь Сантана	santa-ana-velha
+1500	SIGN	celas-first	1221-1529	Монастырь Селаш	
+1500	SIGN	old-sao-domingos-church	1240-1547	Монастырь Сан-Домингуш	convento-de-sao-domingos-velho
+1500	SIGN	santa-clara-velha	1330-	Монастырь Санта-Клара	santa-clara-a-velha
+1500	SIGN	paco-da-rainha	1325-1559	Дворец королевы Изабел	paco-da-rainha-santa
+1500	SIGN	sao-francisco-ponte	1247-1609	Сан-Франсишку у моста	sao-francisco-ponte
+1500	SIGN	olivais-chapel	1480-1725	Святой Антоний в Оливайше	santo-antonio-dos-olivais
+1500	SIGN	arco-pequeno-1227	1227-1530	Малая арка Алмедины	
+1500	SIGN	fonte-dos-judeus	1139-1725	Фонте-душ-Жудеуш	fonte-nova
+1500	EMPTY	ateneu-de-coimbra	1500-	Дом капитула у собора	Casa do Cabido, junto à Sé
+1500	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1500	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1500	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1500	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1500	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1500	EMPTY	hospital-dos-mirleus	1150-1526	Приют Мирлеуш	Hospital dos Mirleus
+1500	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1500	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1500	EMPTY	paco-do-conde	1390-	Дома маршала	Casas do Marechal
+1500	EMPTY	palacio-da-portela	1364-	Господский дом Портела	Paço da Portela
+1500	EMPTY	pelourinho	1419-	Позорный столб	Pelourinho de Coimbra
+1500	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1500	EMPTY	praca-8-de-maio	1131-	Перед монастырём Санта-Круш	Em frente do Mosteiro de Santa Cruz
+1500	EMPTY	praca-do-comercio	1391-	Площадь Сан-Бартоломеу	Praça de São Bartolomeu
+1500	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1500	EMPTY	quinta-de-santa-cruz	1131-	Кинта-де-Санта-Круш	Quinta de Santa Cruz
+1500	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1500	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Коруше	Calçada e Rua de Coruche
+1500	EMPTY	santo-cristo-das-maleitas	1500-1880	Христос от лихорадки и часовня Сан-Мартинью	Santo Cristo das Maleitas e capela de São Martinho
+1500	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1500	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1500	EMPTY	torre-de-anto	350-	Башня приора Амеала	Torre do Prior do Ameal
+1500	EMPTY	torre-dos-sinos-velha	1160-1593	Колокольня Санта-Круш	Torre dos sinos de Santa Cruz
+1570	SIGN	bishops-palace-old	1090-1592	Дворец епископа	paco-episcopal
+1570	SIGN	sao-joao-old	1206-1684	Сан-Жуан-де-Алмедина	sao-joao
+1570	SIGN	manuel-palace	1513-1698	Королевский дворец и университет	paco-das-escolas
+1570	SIGN	castle-keep	1150-1774	Главная башня замка	
+1570	SIGN	castle-five	1198-1774	Башня Геркулеса	
+1570	SIGN	castle-tower-women	1376-1600	Башня Женщин	
+1570	SIGN	castle-gatehouse	1300-1773	Замок	
+1570	SIGN	castle-alcaide-house	1376-1672	Дом коменданта	
+1570	SIGN	se-velha	1184-	Собор	se-velha
+1570	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1570	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1570	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1570	SIGN	misericordia	1549-1908	Церковь Мизерикордии	misericordia
+1570	SIGN	sao-bartolomeu-old	1175-1755	Сан-Бартоломеу	sao-bartolomeu
+1570	SIGN	old-santa-justa	1120-1710	Санта-Жушта	old-santa-justa
+1570	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+1570	SIGN	santa-cruz-bells-first	1530-1758	Колокольня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1570	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+1570	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+1570	SIGN	anto-old	1514-1850	Башня приора Амеала	torre-de-anto
+1570	SIGN	corpo-de-deus-first	1367-1780	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1570	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+1570	SIGN	chafariz-de-sansao	1400-1838	Фонтан Самсона	chafariz-de-sansao
+1570	SIGN	chafariz-de-sao-joao	1400-1571	Фонтан Святого Иоанна	chafariz-de-sansao
+1570	SIGN	chafariz-da-praca-first	1550-1612	Фонтан на рыночной площади	praca-do-comercio
+1570	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1570	SIGN	portagem-arch	1532-1859	Арка Калсады	portagem
+1570	SIGN	quinta-das-lagrimas-farm	1374-1730	Кинта-ду-Помбал	quinta-das-lagrimas
+1570	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1570	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1570	SIGN	santa-ana-velha-ruin	1561-1600	Руины первой Сантаны	
+1570	SIGN	celas	1529-	Монастырь Селаш	
+1570	SIGN	sao-domingos-begun	1560-1580	Строящийся Сан-Домингуш	sao-domingos
+1570	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+1570	SIGN	santa-clara-velha	1330-	Монастырь Санта-Клара	santa-clara-a-velha
+1570	SIGN	sao-francisco-ponte	1247-1609	Сан-Франсишку у моста	sao-francisco-ponte
+1570	SIGN	casa-de-campo-do-prior	1550-1930	Летний дом приора Санта-Круш	casa-de-campo-do-prior-de-santa-cruz
+1570	SIGN	capela-remedios-first	1550-1770	Придорожный крест Селаша	capela-do-senhor-dos-remedios
+1570	SIGN	olivais-chapel	1480-1725	Святой Антоний в Оливайше	santo-antonio-dos-olivais
+1570	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+1570	SIGN	arco-pequeno-houses	1530-1923	Малая арка Алмедины	
+1570	SIGN	sao-martinho-chapel	1520-1850	Часовня Сан-Мартинью	santo-cristo-das-maleitas
+1570	SIGN	fonte-dos-judeus	1139-1725	Фонте-душ-Жудеуш	fonte-nova
+1570	EMPTY	ateneu-de-coimbra	1500-	Дом капитула у собора	Casa do Cabido, junto à Sé
+1570	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+1570	EMPTY	capela-da-esperanca	1510-	Часовня Богоматери Надежды	Capela de Nossa Senhora da Esperança
+1570	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+1570	EMPTY	capela-do-arnado	1504-1930	Капелла Господа из Арнаду	Capela do Senhor do Arnado
+1570	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+1570	MARK	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+1570	MARK	carmo	1540-	Коллегия Богоматери Кармельской (Карму)	Colégio de Nossa Senhora do Carmo
+1570	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фангаш	Casa brasonada da Rua das Fangas
+1570	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+1570	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+1570	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+1570	EMPTY	casa-das-talhas	1510-	Дом с угловыми окнами	Casa das janelas de canto
+1570	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+1570	EMPTY	casa-do-arco	1550-	Дом с аркой	Casa do Arco
+1570	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1570	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+1570	EMPTY	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+1570	EMPTY	casa-dos-vinte-e-quatro	1511-1810	Городской дом и палата нотариусов	Casa da Cidade e Paço dos Tabeliães
+1570	EMPTY	casas-de-d-garcia-de-almeida	1510-1707	Дом сеньоров Помбейру, затем дона Гарсии де Алмейда	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida
+1570	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+1570	EMPTY	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+1570	EMPTY	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+1570	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+1570	EMPTY	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+1570	MARK	colegio-de-sao-paulo-apostolo	1549-1888	Коллегия Сан-Паулу Апоштолу	Colégio de São Paulo Apóstolo
+1570	EMPTY	colegio-de-tomar	1566-1876	Коллегия Томар	Colégio de Tomar
+1570	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1570	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1570	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+1570	EMPTY	estalagem-da-donata	1510-	Постоялый двор Художника	Estalagem do Pintor
+1570	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1570	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1570	EMPTY	largo-da-se-velha-30	1530-	Дом на соборной площади	Casa do Adro da Sé
+1570	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1570	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1570	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+1570	EMPTY	palacio-costa-lobo	1520-	Дом Коутинью	Casa dos Coutinhos
+1570	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш	Colégio de São Tomás
+1570	EMPTY	palacio-da-portela	1364-	Господский дом Портела	Paço da Portela
+1570	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+1570	EMPTY	pelourinho	1419-	Позорный столб	Pelourinho de Coimbra
+1570	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1570	EMPTY	porta-de-santa-margarida	1538-1826	Ворота Санта-Маргарида	Porta de Santa Margarida
+1570	EMPTY	praca-8-de-maio	1131-	Площадь Санта-Круш	Terreiro de Santa Cruz
+1570	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария	Quinta da Conraria
+1570	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+1570	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1570	EMPTY	quinta-de-santa-cruz	1131-	Кинта-де-Санта-Круш	Quinta de Santa Cruz
+1570	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1570	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш	Refeitório de Santa Cruz
+1570	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+1570	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Коруше	Calçada e Rua de Coruche
+1570	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+1570	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш	Igreja de São João de Santa Cruz
+1570	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1570	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+1570	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1570	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+1570	MARK	torre-da-universidade	1561-	Башня университета	Torre da Universidade
+1570	EMPTY	torre-dos-sinos-velha	1160-1593	Старая колокольня Санта-Круш	Torre velha dos sinos de Santa Cruz
+1660	SIGN	bishops-palace-1592	1592-1704	Дворец епископа	paco-episcopal
+1660	SIGN	sao-joao-old	1206-1684	Сан-Жуан-де-Алмедина	sao-joao
+1660	SIGN	manuel-palace	1513-1698	Королевский дворец и университет	paco-das-escolas
+1660	SIGN	sao-pedro-college-first	1574-1698	Коллегия Сан-Педру	colegio-de-sao-pedro
+1660	SIGN	castle-keep	1150-1774	Главная башня замка	
+1660	SIGN	castle-five	1198-1774	Башня Геркулеса	
+1660	SIGN	castle-gatehouse	1300-1773	Замок	
+1660	SIGN	castle-alcaide-house	1376-1672	Дом коменданта	
+1660	SIGN	se-velha	1184-	Собор	se-velha
+1660	SIGN	se-nova-nave	1640-1698	Церковь иезуитов	se-nova
+1660	SIGN	loios	1638-1944	Коллегия Лойуш	colegio-dos-loios
+1660	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1660	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1660	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1660	SIGN	misericordia	1549-1908	Церковь Мизерикордии	misericordia
+1660	SIGN	sao-bartolomeu-old	1175-1755	Сан-Бартоломеу	sao-bartolomeu
+1660	SIGN	old-santa-justa	1120-1710	Санта-Жушта	old-santa-justa
+1660	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+1660	SIGN	santa-cruz-bells-first	1530-1758	Колокольня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1660	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+1660	SIGN	enfermaria-de-santa-cruz-first	1656-1736	Новый лазарет Санта-Круш	enfermaria-de-santa-cruz
+1660	SIGN	loggia-rua-nova	1600-1770	Дом с лоджией на Rua Nova	
+1660	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+1660	SIGN	anto-old	1514-1850	Башня приора Амеала	torre-de-anto
+1660	SIGN	colegio-novo	1610-	Новая коллегия	colegio-novo
+1660	SIGN	corpo-de-deus-first	1367-1780	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1660	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+1660	SIGN	chafariz-de-sansao	1400-1838	Фонтан Самсона	chafariz-de-sansao
+1660	SIGN	chafariz-da-feira	1573-1949	Фонтан на Ларгу-да-Фейра	chafariz-da-feira
+1660	SIGN	chafariz-da-praca	1612-1859	Фонтан на рыночной площади	praca-do-comercio
+1660	SIGN	cruz-de-celas-old	1623-1956	Крест Селаша	cruz-de-celas
+1660	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1660	SIGN	portagem-arch	1532-1859	Арка Калсады	portagem
+1660	SIGN	pillory	1611-1836	Позорный столб	pelourinho
+1660	SIGN	sao-bento-church	1634-1932	Церковь Сан-Бенту	sao-bento-church
+1660	SIGN	tomar	1580-1876	Коллегия Томара	colegio-de-tomar
+1660	SIGN	santa-ana	1610-1906	Монастырь Сантана	santa-ana
+1660	SIGN	quinta-das-lagrimas-farm	1374-1730	Кинта-ду-Помбал	quinta-das-lagrimas
+1660	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1660	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1660	SIGN	celas	1529-	Монастырь Селаш	
+1660	SIGN	carmo-church	1597-	Церковь Карму	carmo
+1660	SIGN	sao-domingos-head	1580-1900	Недостроенный Сан-Домингуш	sao-domingos
+1660	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+1660	SIGN	santa-clara-velha	1330-	Монастырь Санта-Клара	santa-clara-a-velha
+1660	SIGN	sao-francisco	1609-	Монастырь Сан-Франсишку	sao-francisco
+1660	SIGN	casa-de-campo-do-prior	1550-1930	Летний дом приора Санта-Круш	casa-de-campo-do-prior-de-santa-cruz
+1660	SIGN	casa-medieval-early	1600-1772	Средневековый дом (гипотеза)	casa-medieval
+1660	SIGN	capela-remedios-first	1550-1770	Придорожный крест Селаша	capela-do-senhor-dos-remedios
+1660	SIGN	quinta-da-portela-first	1617-1800	Усадьба Портела	palacio-da-portela
+1660	SIGN	olivais-chapel	1480-1725	Святой Антоний в Оливайше	santo-antonio-dos-olivais
+1660	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+1660	SIGN	arco-pequeno-houses	1530-1923	Малая арка Алмедины	
+1660	SIGN	dona-filipa-arch	1584-1893	Арка доны Филипы	palacio-costa-lobo
+1660	SIGN	ivo-arch	1600-1955	Арка Иву	
+1660	SIGN	portagem-gaol	1592-1859	Тюрьма на Портажень	cadeia-da-portagem
+1660	SIGN	santo-cristo-chapel	1650-1845	Санту-Кришту-даш-Малейташ	santo-cristo-das-maleitas
+1660	SIGN	sao-martinho-chapel	1520-1850	Часовня Сан-Мартинью	santo-cristo-das-maleitas
+1660	SIGN	portagem-toll-shed	1611-1836	Навес для пошлины	portagem
+1660	SIGN	rossio-inn	1650-1835	Постоялый двор на Росиу	rossio-de-santa-clara
+1660	SIGN	fonte-dos-judeus	1139-1725	Фонте-душ-Жудеуш	fonte-nova
+1660	EMPTY	aqueduto-de-santa-clara	1650-	Два акведука Санта-Клары	Os dois aquedutos de Santa Clara
+1660	EMPTY	ateneu-de-coimbra	1500-	Дом капитула у собора	Casa do Cabido, junto à Sé
+1660	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+1660	EMPTY	capela-da-esperanca	1510-	Часовня Богоматери Надежды	Capela de Nossa Senhora da Esperança
+1660	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+1660	EMPTY	capela-do-arnado	1504-1930	Капелла Господа из Арнаду	Capela do Senhor do Arnado
+1660	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+1660	MARK	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+1660	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фангаш	Casa brasonada da Rua das Fangas
+1660	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+1660	EMPTY	casa-da-rua-da-moeda-44	1600-	Дом над погребёнными арками, улица Моэда	Casa dos arcos enterrados, Rua da Moeda
+1660	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+1660	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+1660	EMPTY	casa-das-talhas	1510-	Дом кувшинов	Casa das Talhas
+1660	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+1660	EMPTY	casa-do-arco	1550-	Дом с аркой	Casa do Arco
+1660	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1660	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+1660	EMPTY	casa-dos-contadores	1600-	Дом счетоводов	Casa dos Contadores
+1660	MARK	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+1660	EMPTY	casa-dos-vinte-e-quatro	1511-1810	Городской дом и палата нотариусов	Casa da Cidade e Paço dos Tabeliães
+1660	EMPTY	casas-de-d-garcia-de-almeida	1510-1707	Дом сеньоров Помбейру, затем дона Гарсии де Алмейда	Casa dos Cunhas de Pombeiro, depois de D. Garcia de Almeida
+1660	MARK	celeiro-de-santa-cruz	1600-	Амбар Санта-Круш	Celeiro de Santa Cruz
+1660	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+1660	MARK	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+1660	MARK	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+1660	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+1660	MARK	colegio-de-santo-antonio-da-pedreira	1602-	Коллегия Санту-Антониу-да-Педрейра	Colégio de Santo António da Pedreira
+1660	MARK	colegio-de-sao-bento	1576-	Коллегия Сан-Бенту	Colégio de São Bento
+1660	MARK	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+1660	MARK	colegio-de-sao-paulo-apostolo	1549-1888	Коллегия Сан-Паулу Апоштолу	Colégio de São Paulo Apóstolo
+1660	MARK	colegio-dos-militares	1615-1961	Коллегия военных орденов	Colégio dos Militares
+1660	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1660	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1660	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+1660	EMPTY	estalagem-da-donata	1510-	Постоялый двор Художника	Estalagem do Pintor
+1660	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1660	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1660	EMPTY	ladeira-da-forca	1620-1853	Склон Виселицы	Ladeira da Forca
+1660	EMPTY	largo-da-se-velha-30	1530-	Дом на соборной площади	Casa do Adro da Sé
+1660	MARK	marianos	1606-	Коллегия Сан-Жозе (Марьянуш)	Colégio de São José dos Marianos
+1660	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1660	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1660	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+1660	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш	Colégio de São Tomás
+1660	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+1660	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1660	EMPTY	porta-de-santa-margarida	1538-1826	Ворота Санта-Маргарида	Porta de Santa Margarida
+1660	MARK	porta-ferrea	1633-	Железные ворота	Porta Férrea
+1660	EMPTY	praca-8-de-maio	1131-	Площадь Санта-Круш	Terreiro de Santa Cruz
+1660	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария	Quinta da Conraria
+1660	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+1660	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1660	EMPTY	quinta-das-canas	1650-	Кинта-даш-Канаш	Quinta das Canas
+1660	EMPTY	quinta-das-sete-fontes	1660-	Дом Семи источников	Casa das Sete Fontes
+1660	EMPTY	quinta-de-santa-cruz	1131-	Кинта-де-Санта-Круш	Quinta de Santa Cruz
+1660	EMPTY	quinta-de-sao-jeronimo	1650-	Кинта-де-Сан-Жерониму	Quinta de São Jerónimo
+1660	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1660	EMPTY	quinta-do-loreto	1650-	Дом в Лорету	Casa do Loreto
+1660	EMPTY	quinta-do-regalo	1600-	Кинта-ду-Регалу	Solar da Quinta do Regalo
+1660	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш	Refeitório de Santa Cruz
+1660	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+1660	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Коруше	Calçada e Rua de Coruche
+1660	EMPTY	santa-clara-a-nova	1649-	Новая Санта-Клара	Santa Clara-a-Nova
+1660	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+1660	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш	Igreja de São João de Santa Cruz
+1660	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1660	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+1660	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1660	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+1660	MARK	torre-da-universidade	1561-	Башня университета	Torre da Universidade
+1660	MARK	botanic-old-chapel	-	Старая часовня монахов	Capela velha dos monges
+1660	MARK	botanic-old-yard	-	Двор старой часовни	Pátio da capela velha
+1660	MARK	botanic-old-bounds	-	Ограда монастырской земли	Muro das terras dos monges
+1660	MARK	botanic-old-house	-	Дом у тока	Casa junto à eira
+1660	MARK	botanic-cool-house	-	Прохладный домик монахов	Casa fresca dos monges
+1777	SIGN	bishops-palace	1704-1945	Дворец епископа	paco-episcopal
+1777	SIGN	sao-pedro-college	1698-1860	Коллегия Сан-Педру	colegio-de-sao-pedro
+1777	SIGN	university-ranges	1698-	Университет	paco-das-escolas
+1777	SIGN	joanina	1728-	Библиотека Жуанина	biblioteca-joanina
+1777	SIGN	university-tower	1733-	Башня университета	torre-da-universidade
+1777	SIGN	observatory-begun	1774-1944	Недостроенная обсерватория	observatorio-do-castelo
+1777	SIGN	castle-arch-block	1667-1947	Арка у замка	
+1777	SIGN	se-velha	1184-	Старый собор	se-velha
+1777	SIGN	se-nova	1698-	Новый собор	se-nova
+1777	SIGN	laboratorio-chimico	1777-	Химическая лаборатория	laboratorio-quimico
+1777	SIGN	loios	1638-1944	Коллегия Лойуш	colegio-dos-loios
+1777	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1777	SIGN	sao-cristovao	1150-1859	Церковь Сан-Криштован	sao-cristovao
+1777	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1777	SIGN	misericordia	1549-1908	Церковь Мизерикордии	misericordia
+1777	SIGN	sao-bartolomeu	1777-	Церковь Сан-Бартоломеу	sao-bartolomeu
+1777	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+1777	SIGN	santa-cruz-tower	1758-1935	Колокольня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1777	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+1777	SIGN	enfermaria-de-santa-cruz	1736-	Дормиториу-ду-Пилар	enfermaria-de-santa-cruz
+1777	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+1777	SIGN	anto-old	1514-1850	Башня приора Амеала	torre-de-anto
+1777	SIGN	colegio-novo	1610-	Новая коллегия	colegio-novo
+1777	SIGN	corpo-de-deus-first	1367-1780	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1777	SIGN	estrela	1725-1895	Коллегия Эштрела	estrela
+1777	SIGN	estrela-church	1725-	Церковь коллегии Эштрела	estrela
+1777	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+1777	SIGN	chafariz-de-sansao	1400-1838	Фонтан Самсона	chafariz-de-sansao
+1777	SIGN	chafariz-da-feira	1573-1949	Фонтан на Ларгу-да-Фейра	chafariz-da-feira
+1777	SIGN	chafariz-da-praca	1612-1859	Фонтан на рыночной площади	praca-do-comercio
+1777	SIGN	cruz-de-celas-old	1623-1956	Крест Селаша	cruz-de-celas
+1777	SIGN	roman-arch-ruin	500-1778	Руины римской арки	
+1777	SIGN	portagem-arch	1532-1859	Арка Калсады	portagem
+1777	SIGN	alegria-arch	1720-1842	Арка Алегрия	
+1777	SIGN	pillory	1611-1836	Позорный столб	pelourinho
+1777	SIGN	portagem-chapel	1661-1836	Часовня на Портажень	portagem
+1777	SIGN	sao-bento-church	1634-1932	Церковь Сан-Бенту	sao-bento-church
+1777	SIGN	botanic-garden-first	1774-1791	Место будущего сада	jardim-botanico
+1777	SIGN	tomar	1580-1876	Коллегия Томара	colegio-de-tomar
+1777	SIGN	santa-ana	1610-1906	Монастырь Сантана	santa-ana
+1777	SIGN	fonte-nova	1725-1915	Фонте-Нова	fonte-nova
+1777	SIGN	capela-da-esperanca	1702-	Часовня Богоматери Надежды	capela-da-esperanca
+1777	SIGN	quinta-das-lagrimas-old	1730-1880	Имение слёз, старый дом	quinta-das-lagrimas
+1777	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1777	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1777	SIGN	santa-teresa	1744-	Монастырь Санта-Тереза	
+1777	SIGN	sereia-gate	1736-	Сад Серейа	quinta-de-santa-cruz
+1777	SIGN	seminary-church	1765-	Семинария	seminary
+1777	SIGN	celas	1529-	Монастырь Селаш	
+1777	SIGN	carmo-church	1597-	Церковь Карму	carmo
+1777	SIGN	sao-domingos-head	1580-1900	Недостроенный Сан-Домингуш	sao-domingos
+1777	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+1777	SIGN	santa-clara-velha	1330-	Старая Санта-Клара	santa-clara-a-velha
+1777	SIGN	santa-clara-nova	1677-	Новая Санта-Клара	santa-clara-a-nova
+1777	SIGN	sao-francisco	1609-	Монастырь Сан-Франсишку	sao-francisco
+1777	SIGN	casa-de-campo-do-prior	1550-1930	Летний дом приора Санта-Круш	casa-de-campo-do-prior-de-santa-cruz
+1777	SIGN	casa-medieval	1772-	Средневековый дом	casa-medieval
+1777	SIGN	fonte-de-celas	1761-	Фонтан Селаш	fonte-de-celas
+1777	SIGN	quinta-da-portela-first	1617-1800	Усадьба Портела	palacio-da-portela
+1777	SIGN	quinta-das-sete-fontes	1750-	Усадьба Семи Источников	quinta-das-sete-fontes
+1777	SIGN	capela-do-senhor-dos-remedios	1770-	Часовня Ремедиуш в Селаше	capela-do-senhor-dos-remedios
+1777	SIGN	olivais-church-old	1725-1880	Церковь в Оливайше	santo-antonio-dos-olivais
+1777	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+1777	SIGN	arco-pequeno-houses	1530-1923	Малая арка Алмедины	
+1777	SIGN	dona-filipa-arch	1584-1893	Арка доны Филипы	palacio-costa-lobo
+1777	SIGN	deao-velho-arch	1700-1893	Арка Деан-Велью	palacio-costa-lobo
+1777	SIGN	ivo-arch	1600-1955	Арка Иву	
+1777	SIGN	cruzes-arch	1724-1830	Арка Крестов	sao-cristovao
+1777	SIGN	portagem-gaol	1592-1859	Тюрьма на Портажень	cadeia-da-portagem
+1777	SIGN	santo-cristo-chapel	1650-1845	Санту-Кришту-даш-Малейташ	santo-cristo-das-maleitas
+1777	SIGN	sao-martinho-chapel	1520-1850	Часовня Сан-Мартинью	santo-cristo-das-maleitas
+1777	SIGN	portagem-toll-shed	1611-1836	Навес для пошлины	portagem
+1777	SIGN	rossio-inn	1650-1835	Постоялый двор на Росиу	rossio-de-santa-clara
+1777	SIGN	capela-de-santo-agostinho-cerca-first	1750-1965	Часовня Святого Августина	capela-de-santo-agostinho-cerca
+1777	EMPTY	aqueduto-de-santa-clara	1650-	Два акведука Санта-Клары	Os dois aquedutos de Santa Clara
+1777	EMPTY	ateneu-de-coimbra	1500-	Дом капитула у Старого собора	Casa do Cabido, junto à Sé Velha
+1777	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+1777	EMPTY	capela-de-sao-romao	1750-	Часовня святого Романа (Сан-Роман)	Capela de São Romão
+1777	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+1777	EMPTY	capela-do-arnado	1504-1930	Капелла Господа из Арнаду	Capela do Senhor do Arnado
+1777	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+1777	MARK	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+1777	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фангаш	Casa brasonada da Rua das Fangas
+1777	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+1777	EMPTY	casa-da-rua-da-moeda-44	1600-	Дом над погребёнными арками, улица Моэда	Casa dos arcos enterrados, Rua da Moeda
+1777	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+1777	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+1777	EMPTY	casa-das-talhas	1510-	Дом кувшинов	Casa das Talhas
+1777	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+1777	EMPTY	casa-do-arco	1550-	Дом с аркой	Casa do Arco
+1777	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1777	EMPTY	casa-do-largo-do-romal	1750-	Дом с изразцовой Богородицей на Террейру-ду-Ромал	Casa do painel do Terreiro do Romal
+1777	EMPTY	casa-do-painel-das-almas	1750-	Дом с душой в огне, площадь Сан-Бартоломеу	Casa do painel das almas, Praça de São Bartolomeu
+1777	EMPTY	casa-do-registo-da-trindade	1700-	Угловой дом в начале улицы Софии	Casa da esquina da Rua da Sofia
+1777	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+1777	EMPTY	casa-dos-contadores	1600-	Дом счетоводов	Casa dos Contadores
+1777	MARK	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+1777	EMPTY	casa-dos-vinte-e-quatro	1511-1810	Городской дом и палата нотариусов	Casa da Cidade e Paço dos Tabeliães
+1777	MARK	celeiro-de-santa-cruz	1600-	Амбар Санта-Круш	Celeiro de Santa Cruz
+1777	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+1777	MARK	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+1777	MARK	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+1777	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+1777	MARK	colegio-de-santo-antonio-da-pedreira	1602-	Коллегия Санту-Антониу-да-Педрейра	Colégio de Santo António da Pedreira
+1777	MARK	colegio-de-sao-bento	1576-	Коллегия Сан-Бенту	Colégio de São Bento
+1777	MARK	colegio-de-sao-boaventura-alta	1665-1949	Коллегия Сан-Боавентура (верхний город)	Colégio de São Boaventura (Alta)
+1777	MARK	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+1777	MARK	colegio-de-sao-paulo-apostolo	1549-1888	Коллегия Сан-Паулу Апоштолу	Colégio de São Paulo Apóstolo
+1777	MARK	colegio-dos-militares	1615-1961	Коллегия военных орденов	Colégio dos Militares
+1777	EMPTY	conceicao-e-santa-catarina	1740-	Часовня Богоматери Непорочного Зачатия у моста	Capela de Nossa Senhora da Conceição da Ponte
+1777	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1777	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1777	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+1777	EMPTY	estalagem-da-donata	1510-	Постоялый двор Художника	Estalagem do Pintor
+1777	EMPTY	fonte-do-castanheiro	1701-	Источник Каштана	Fonte do Castanheiro
+1777	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1777	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1777	EMPTY	hotel-comercio	1700-	Угловой дом на площади	Casa da esquina da praça
+1777	MARK	imprensa-da-universidade	1773-	Университетская типография	Imprensa da Universidade
+1777	EMPTY	ladeira-da-forca	1620-1853	Склон Виселицы	Ladeira da Forca
+1777	EMPTY	largo-da-se-velha-30	1530-	Дом на площади Се-Велья, 30	Casa do Largo da Sé Velha, 30
+1777	MARK	marianos	1606-	Коллегия Сан-Жозе (Марьянуш)	Colégio de São José dos Marianos
+1777	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1777	MARK	minerva-stair	1724-	Лестница Минервы	Escadas de Minerva
+1777	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1777	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+1777	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш	Colégio de São Tomás
+1777	EMPTY	palacio-dos-correios-mores	1701-	Дворец почтмейстеров	Palácio dos Correios-Mores
+1777	MARK	palacio-dos-grilos	1755-	Коллегия «сверчков» (Санта-Рита)	Palácio dos Grilos (Colégio de Santa Rita)
+1777	EMPTY	palacio-sacadura-botte	1750-	Дом Перештрелу	Casa dos Perestrelos
+1777	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+1777	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1777	EMPTY	porta-de-santa-margarida	1538-1826	Ворота Санта-Маргарида	Porta de Santa Margarida
+1777	MARK	porta-ferrea	1633-	Железные ворота	Porta Férrea
+1777	EMPTY	praca-8-de-maio	1131-	Площадь Самсона	Praça de Sansão
+1777	EMPTY	quinta-da-boavista	1750-	Дом Боавишта	Solar da Quinta da Boavista
+1777	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария	Quinta da Conraria
+1777	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+1777	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1777	EMPTY	quinta-das-canas	1650-	Кинта-даш-Канаш	Quinta das Canas
+1777	EMPTY	quinta-de-sao-jeronimo	1650-	Кинта-де-Сан-Жерониму	Quinta de São Jerónimo
+1777	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1777	EMPTY	quinta-do-loreto	1650-	Дом в Лорету	Casa do Loreto
+1777	EMPTY	quinta-do-regalo	1600-	Кинта-ду-Регалу	Solar da Quinta do Regalo
+1777	EMPTY	quinta-do-seminario-sao-martinho	1743-	Семинарская усадьба в Казайш-ду-Кампу	Quinta do Seminário, em Casais do Campo
+1777	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш	Refeitório de Santa Cruz
+1777	EMPTY	roda-dos-expostos	1712-1863	Колесо для подкидышей в Монтаррою	Roda dos Expostos de Montarroio
+1777	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+1777	EMPTY	rua-do-norte-25-27	1772-	Дом на Руа-ду-Норте, 25-27	Casa da Rua do Norte, 25-27
+1777	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Коруше	Calçada e Rua de Coruche
+1777	MARK	santa-justa	1710-	Церковь Санта-Жушта	Igreja de Santa Justa
+1777	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+1777	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш	Igreja de São João de Santa Cruz
+1777	MARK	sao-joao	1083-	Церковь Сан-Жуан-де-Алмедина	Igreja de São João de Almedina
+1777	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1777	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+1777	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1777	EMPTY	solar-da-bencanta	1770-	Усадьба Бенканты	Solar da Bencanta
+1777	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+1873	SIGN	bishops-palace	1704-1945	Дворец епископа	paco-episcopal
+1873	SIGN	university-ranges	1698-	Университет	paco-das-escolas
+1873	SIGN	joanina	1728-	Библиотека Жуанина	biblioteca-joanina
+1873	SIGN	university-tower	1733-	Башня университета	torre-da-universidade
+1873	SIGN	court-observatory	1799-1951	Обсерватория во дворе	observatorio-do-patio
+1873	SIGN	observatory-begun	1774-1944	Недостроенная обсерватория	observatorio-do-castelo
+1873	SIGN	castle-arch-block	1667-1947	Арка у замка	
+1873	SIGN	se-velha	1184-	Старый собор	se-velha
+1873	SIGN	se-nova	1698-	Новый собор	se-nova
+1873	SIGN	laboratorio-chimico	1777-	Химическая лаборатория	laboratorio-quimico
+1873	SIGN	loios	1638-1944	Коллегия Лойуш	colegio-dos-loios
+1873	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1873	SIGN	theatre-dom-luis	1861-1913	Театр Дона Луиша	
+1873	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1873	SIGN	misericordia	1549-1908	Церковь Мизерикордии	misericordia
+1873	SIGN	sao-bartolomeu	1777-	Церковь Сан-Бартоломеу	sao-bartolomeu
+1873	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+1873	SIGN	santa-cruz-tower	1758-1935	Колокольня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1873	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+1873	SIGN	enfermaria-de-santa-cruz	1736-	Дормиториу-ду-Пилар	enfermaria-de-santa-cruz
+1873	SIGN	market-old	1867-2000	Рынок Дона Педру V	market
+1873	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+1873	SIGN	anto	1850-	Башня приора Амеала	torre-de-anto
+1873	SIGN	colegio-novo	1610-	Новая коллегия	colegio-novo
+1873	SIGN	corpo-de-deus	1780-	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1873	SIGN	estrela	1725-1895	Коллегия Эштрела	estrela
+1873	SIGN	estrela-church	1725-	Церковь коллегии Эштрела	estrela
+1873	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+1873	SIGN	chafariz-de-sansao-novo	1839-1876	Новый фонтан Самсона	chafariz-de-sansao-novo
+1873	SIGN	chafariz-da-feira	1573-1949	Фонтан на Ларгу-да-Фейра	chafariz-da-feira
+1873	SIGN	chafariz-da-praca-novo	1859-1914	Новый фонтан на площади	praca-do-comercio
+1873	SIGN	cruz-de-celas-old	1623-1956	Крест Селаша	cruz-de-celas
+1873	SIGN	sao-bento-church	1634-1932	Церковь Сан-Бенту	sao-bento-church
+1873	SIGN	botanic-garden	1791-	Ботанический сад	jardim-botanico
+1873	SIGN	tomar	1580-1876	Коллегия Томара	colegio-de-tomar
+1873	SIGN	santa-ana	1610-1906	Монастырь Сантана	santa-ana
+1873	SIGN	fonte-de-santa-ana	1810-1926	Фонтан Сантана	fonte-de-santa-ana
+1873	SIGN	fonte-nova	1725-1915	Фонте-Нова	fonte-nova
+1873	SIGN	capela-da-esperanca	1702-	Часовня Богоматери Надежды	capela-da-esperanca
+1873	SIGN	quinta-das-lagrimas-old	1730-1880	Имение слёз, старый дом	quinta-das-lagrimas
+1873	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1873	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1873	SIGN	santa-teresa	1744-	Монастырь Санта-Тереза	
+1873	SIGN	sereia-gate	1736-	Сад Серейа	quinta-de-santa-cruz
+1873	SIGN	seminary-church	1765-	Семинария	seminary
+1873	SIGN	celas	1529-	Монастырь Селаш	
+1873	SIGN	carmo-church	1597-	Церковь Карму	carmo
+1873	SIGN	sao-domingos-head	1580-1900	Недостроенный Сан-Домингуш	sao-domingos
+1873	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+1873	SIGN	santa-clara-velha	1330-	Старая Санта-Клара	santa-clara-a-velha
+1873	SIGN	santa-clara-nova	1677-	Новая Санта-Клара	santa-clara-a-nova
+1873	SIGN	sao-francisco	1609-	Монастырь Сан-Франсишку	sao-francisco
+1873	SIGN	casa-de-campo-do-prior	1550-1930	Летний дом приора Санта-Круш	casa-de-campo-do-prior-de-santa-cruz
+1873	SIGN	porcos-building	1845-1910	У первой часовни Санту-Антонинью	
+1873	SIGN	porcos-fair	1845-1910	Свиной рынок	
+1873	SIGN	casa-medieval	1772-	Средневековый дом	casa-medieval
+1873	SIGN	carmo-chapel	1784-1903	Часовня Носса-Сеньора-ду-Карму	
+1873	SIGN	observatorio-meteorologico	1864-1952	Метеорологическая обсерватория	observatorio-meteorologico
+1873	SIGN	fonte-de-celas	1761-	Фонтан Селаш	fonte-de-celas
+1873	SIGN	fonte-da-cheira	1860-	Фонтан Шейра	fonte-da-cheira
+1873	SIGN	palacio-da-portela	1800-	Дворец Портела	palacio-da-portela
+1873	SIGN	quinta-das-sete-fontes	1750-	Усадьба Семи Источников	quinta-das-sete-fontes
+1873	SIGN	capela-do-senhor-dos-remedios	1770-	Часовня Ремедиуш в Селаше	capela-do-senhor-dos-remedios
+1873	SIGN	olivais-church-old	1725-1880	Церковь в Оливайше	santo-antonio-dos-olivais
+1873	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+1873	SIGN	arco-pequeno-houses	1530-1923	Малая арка Алмедины	
+1873	SIGN	dona-filipa-arch	1584-1893	Арка доны Филипы	palacio-costa-lobo
+1873	SIGN	deao-velho-arch	1700-1893	Арка Деан-Велью	palacio-costa-lobo
+1873	SIGN	ivo-arch	1600-1955	Арка Иву	
+1873	SIGN	sao-martinho-chapel-ruin	1850-1880	Часовня Сан-Мартинью	santo-cristo-das-maleitas
+1873	SIGN	antoninho-estrela-chapel	1778-1928	Санту-Антонинью-да-Эштрела	estrela
+1873	SIGN	capela-de-santo-agostinho-cerca-first	1750-1965	Часовня Святого Августина	capela-de-santo-agostinho-cerca
+1873	EMPTY	aqueduto-de-santa-clara	1650-	Два акведука Санта-Клары	Os dois aquedutos de Santa Clara
+1873	EMPTY	ateneu-de-coimbra	1500-	Старинный дом у Старого собора	Casa antiga junto à Sé Velha
+1873	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+1873	EMPTY	capela-de-sao-romao	1750-	Часовня святого Романа (Сан-Роман)	Capela de São Romão
+1873	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+1873	EMPTY	capela-do-arnado	1504-1930	Капелла Господа из Арнаду	Capela do Senhor do Arnado
+1873	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+1873	MARK	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+1873	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фернандеша Томаша, 46	Casa brasonada da Rua Fernandes Tomás, 46
+1873	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+1873	EMPTY	casa-da-rua-da-moeda-44	1600-	Дом над погребёнными арками, улица Моэда	Casa dos arcos enterrados, Rua da Moeda
+1873	EMPTY	casa-da-rua-martins-de-carvalho-28	1850-	Домик в скале на улице Фигейриньяш	Casa na rocha, Rua das Figueirinhas
+1873	EMPTY	casa-da-rua-martins-de-carvalho-46	1870-	Длинный дом на улице Фигейриньяш	Casa comprida da Rua das Figueirinhas
+1873	EMPTY	casa-da-rua-pedro-rocha-27	1800-	Дом в пять окон у двора Инквизиции	Casa dos cinco vãos, Rua do Pátio da Inquisição
+1873	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+1873	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+1873	EMPTY	casa-das-talhas	1510-	Дом кувшинов	Casa das Talhas
+1873	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+1873	EMPTY	casa-de-eca-de-queiros	1861-	Дом семьи Дориа	Casa dos Dórias
+1873	EMPTY	casa-de-jose-falcao	1850-	Дом у университета	Casa junto à Universidade
+1873	EMPTY	casa-do-arco	1550-	Дом с аркой	Casa do Arco
+1873	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1873	EMPTY	casa-do-largo-do-romal	1750-	Дом с изразцовой Богородицей на площади Ромал	Casa do painel do Largo do Romal
+1873	EMPTY	casa-do-painel-das-almas	1750-	Дом с душой в огне, площадь Сан-Бартоломеу	Casa do painel das almas, Praça de São Bartolomeu
+1873	EMPTY	casa-do-patio-da-inquisicao-24	1825-	Особняк во дворе Инквизиции	Palacete do Pátio da Inquisição
+1873	EMPTY	casa-do-registo-da-trindade	1700-	Угловой дом в начале улицы Софии	Casa da esquina da Rua da Sofia
+1873	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+1873	EMPTY	casa-dos-contadores	1600-	Дом счетоводов	Casa dos Contadores
+1873	MARK	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+1873	EMPTY	casa-dos-sete-vaos	1780-	Дом в семь окон на площади Сан-Бартоломеу	Casa dos sete vãos, Praça de São Bartolomeu
+1873	MARK	celeiro-de-santa-cruz	1600-	Тюрьма Санта-Круш	Cadeia de Santa Cruz
+1873	EMPTY	cemiterio-da-conchada	1852-	Кладбище Коншада	Cemitério da Conchada
+1873	EMPTY	ceramica-antiga	1790-	Гончарная мастерская у давильни	Fábrica do Lagar
+1873	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+1873	MARK	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+1873	MARK	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+1873	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+1873	MARK	colegio-de-santo-antonio-da-pedreira	1602-	Коллегия Санту-Антониу-да-Педрейра	Colégio de Santo António da Pedreira
+1873	MARK	colegio-de-sao-bento	1576-	Коллегия Сан-Бенту	Colégio de São Bento
+1873	MARK	colegio-de-sao-boaventura-alta	1665-1949	Коллегия Сан-Боавентура (верхний город)	Colégio de São Boaventura (Alta)
+1873	MARK	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+1873	MARK	colegio-de-sao-paulo-apostolo	1549-1888	Коллегия Сан-Паулу Апоштолу	Colégio de São Paulo Apóstolo
+1873	MARK	colegio-de-sao-paulo-eremita	1779-1949	Коллегия святого Павла Пустынника	Colégio de São Paulo Eremita
+1873	EMPTY	colegio-de-sao-pedro	1572-	Коллегия Сан-Педру	Colégio de São Pedro
+1873	MARK	colegio-dos-militares	1615-1961	Коллегия военных орденов	Colégio dos Militares
+1873	EMPTY	colegio-dos-orfaos	1804-	Сиротская коллегия Сан-Каэтану	Colégio dos Órfãos de São Caetano
+1873	EMPTY	conceicao-e-santa-catarina	1740-	Часовня Богоматери Непорочного Зачатия у моста	Capela de Nossa Senhora da Conceição da Ponte
+1873	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1873	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1873	EMPTY	escola-do-moura	1865-	Дом у Старого собора	Casa junto à Sé Velha
+1873	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+1873	EMPTY	estacao-velha	1864-	Вокзал Коимбры	Estação de Coimbra
+1873	EMPTY	estalagem-da-donata	1510-	Постоялый двор Донаты	Estalagem da Donata
+1873	EMPTY	faianca-de-vandelli	1784-1889	Фаянсовая мастерская Ванделли	Fábrica de louça de Vandelli
+1873	EMPTY	fonte-do-castanheiro	1701-	Источник Каштана	Fonte do Castanheiro
+1873	MARK	gasworks	1854-1960	Газовый завод	Fábrica do Gás
+1873	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1873	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1873	EMPTY	hotel-central	1871-	Гостиница «Сентрал», дом виконтессы де Майорка	Hotel Central, casa da Viscondessa de Maiorca
+1873	EMPTY	hotel-comercio	1700-	Угловой дом на площади	Casa da esquina da praça
+1873	EMPTY	hotel-mondego	1800-	Гостиница «Мондегу»	Hotel Mondego
+1873	MARK	imprensa-da-universidade	1773-	Университетская типография	Imprensa da Universidade
+1873	EMPTY	largo-da-se-velha-30	1530-	Дом на площади Се-Велья, 30	Casa do Largo da Sé Velha, 30
+1873	MARK	marianos	1606-	Коллегия Сан-Жозе (Марьянуш)	Colégio de São José dos Marianos
+1873	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1873	MARK	minerva-stair	1724-	Лестница Минервы	Escadas de Minerva
+1873	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1873	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+1873	EMPTY	palacete-bandeira-de-neiva	1840-	Особняк профессора Бандейры де Нейвы	Palacete Bandeira de Neiva
+1873	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш	Colégio de São Tomás
+1873	EMPTY	palacio-dos-correios-mores	1701-	Дворец почтмейстеров	Palácio dos Correios-Mores
+1873	MARK	palacio-dos-grilos	1755-	Коллегия «сверчков» (Санта-Рита)	Palácio dos Grilos (Colégio de Santa Rita)
+1873	EMPTY	palacio-sacadura-botte	1750-	Дворец Сакадура Ботте	Palácio Sacadura Botte
+1873	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+1873	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1873	MARK	porta-ferrea	1633-	Железные ворота	Porta Férrea
+1873	MARK	portagem	1132-	Площадь Портажен	Largo da Portagem
+1873	EMPTY	praca-8-de-maio	1131-	Площадь Самсона	Largo de Sansão
+1873	EMPTY	quinta-da-boavista	1750-	Дом Боавишта	Solar da Quinta da Boavista
+1873	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария	Quinta da Conraria
+1873	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+1873	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1873	EMPTY	quinta-das-canas	1650-	Кинта-даш-Канаш и Лапа-душ-Эштейуш	Quinta das Canas e Lapa dos Esteios
+1873	EMPTY	quinta-de-sao-jeronimo	1650-	Кинта-де-Сан-Жерониму	Quinta de São Jerónimo
+1873	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1873	EMPTY	quinta-do-almegue	1778-	Усадьбы Алмегё	Quintas do Almegue
+1873	EMPTY	quinta-do-loreto	1650-	Дом в Лорету	Casa do Loreto
+1873	EMPTY	quinta-do-regalo	1600-	Кинта-ду-Регалу	Solar da Quinta do Regalo
+1873	EMPTY	quinta-do-seminario-sao-martinho	1743-	Семинарская усадьба в Казайш-ду-Кампу	Quinta do Seminário, em Casais do Campo
+1873	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш	Refeitório de Santa Cruz
+1873	EMPTY	republicas-de-coimbra	1838-	Студенческие республики	Repúblicas de estudantes
+1873	EMPTY	rossio-de-santa-clara	1642-	Росиу Санта-Клары, луг у моста	Rossio de Santa Clara
+1873	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+1873	EMPTY	rua-do-norte-25-27	1772-	Дом на Руа-ду-Норте, 25-27	Casa da Rua do Norte, 25-27
+1873	EMPTY	rua-ferreira-borges	1150-	Калсада и улица Висконде-да-Лус	Calçada e Rua Visconde da Luz
+1873	EMPTY	rua-joao-jacinto-23	1873-	Дом на улице Эшперанса	Casa da Rua da Esperança
+1873	MARK	santa-justa	1710-	Церковь Санта-Жушта	Igreja de Santa Justa
+1873	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+1873	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш	Igreja de São João de Santa Cruz
+1873	MARK	sao-joao	1083-	Церковь Сан-Жуан-де-Алмедина	Igreja de São João de Almedina
+1873	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1873	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+1873	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1873	EMPTY	solar-da-bencanta	1770-	Усадьба Бенканты	Solar da Bencanta
+1873	EMPTY	teatro-academico	1839-1888	Старый студенческий театр	Teatro Académico
+1873	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+1873	MARK	porcos-building-low	-	Дом между дорогами	Casa entre as estradas
+1873	MARK	beira-road-long-house	-	Длинный дом у дороги на Бейру	Casa comprida da estrada da Beira
+1934	SIGN	bishops-palace	1704-1945	Музей Машаду де Каштру	paco-episcopal
+1934	SIGN	university-ranges	1698-	Университет	paco-das-escolas
+1934	SIGN	joanina	1728-	Библиотека Жуанина	biblioteca-joanina
+1934	SIGN	university-tower	1733-	Башня университета	torre-da-universidade
+1934	SIGN	court-observatory	1799-1951	Обсерватория во дворе	observatorio-do-patio
+1934	SIGN	observatory-begun	1774-1944	Недостроенная обсерватория	observatorio-do-castelo
+1934	SIGN	castle-arch-block	1667-1947	Арка у замка	
+1934	SIGN	se-velha	1184-	Старый собор	se-velha
+1934	SIGN	se-nova	1698-	Новый собор	se-nova
+1934	SIGN	laboratorio-chimico	1777-	Химическая лаборатория	laboratorio-quimico
+1934	SIGN	loios	1638-1944	Коллегия Лойуш	colegio-dos-loios
+1934	SIGN	camoes	1881-1948	Памятник Камоэнсу	monumento-a-camoes
+1934	SIGN	old-letters	1911-1951	Факультет словесности	biblioteca-geral
+1934	SIGN	sao-pedro	1100-1944	Церковь Сан-Педру	sao-pedro
+1934	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+1934	SIGN	sao-bartolomeu	1777-	Церковь Сан-Бартоломеу	sao-bartolomeu
+1934	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+1934	SIGN	santa-cruz-tower	1758-1935	Колокольня Санта-Круш	torre-dos-sinos-de-santa-cruz
+1934	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+1934	SIGN	enfermaria-de-santa-cruz	1736-	Дормиториу-ду-Пилар	enfermaria-de-santa-cruz
+1934	SIGN	town-hall	1879-	Ратуша	town-hall
+1934	SIGN	market-old	1867-2000	Рынок Дона Педру V	market
+1934	SIGN	market-fish	1908-	Рыбный павильон	mosteiro-de-santa-cruz
+1934	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+1934	SIGN	anto	1850-	Башня Анту	torre-de-anto
+1934	SIGN	colegio-novo	1610-	Новая коллегия	colegio-novo
+1934	SIGN	corpo-de-deus	1780-	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+1934	SIGN	estrela-church	1725-	Церковь коллегии Эштрела	estrela
+1934	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+1934	SIGN	chafariz-da-feira	1573-1949	Фонтан на Ларгу-да-Фейра	chafariz-da-feira
+1934	SIGN	astoria	1926-	Гостиница «Астория»	hotel-astoria
+1934	SIGN	aguiar	1913-	Жоакин Антониу де Агиар	monumento-joaquim-antonio-de-aguiar
+1934	SIGN	cruz-de-celas-old	1623-1956	Крест Селаша	cruz-de-celas
+1934	SIGN	station	1931-	Новый вокзал	station
+1934	SIGN	botanic-garden	1791-	Ботанический сад	jardim-botanico
+1934	SIGN	prison	1890-	Тюрьма	
+1934	SIGN	grande-guerra	1932-	Павшим в Первой мировой войне	monumento-aos-mortos-da-grande-guerra
+1934	SIGN	fonte-nova-avenue	1915-1945	Фонте-Нова	fonte-nova
+1934	SIGN	capela-da-esperanca	1702-	Часовня Богоматери Надежды	capela-da-esperanca
+1934	SIGN	quinta-das-lagrimas	1880-	Дворец Кинта-даш-Лагримаш	quinta-das-lagrimas
+1934	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+1934	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+1934	SIGN	teatro-avenida	1892-1990	Театр «Авенида»	teatro-avenida
+1934	SIGN	santa-ana-barracks	1906-	Казармы Сантана	santa-ana
+1934	SIGN	santa-teresa	1744-	Монастырь Санта-Тереза	
+1934	SIGN	sereia-gate	1736-	Сад Серейа	quinta-de-santa-cruz
+1934	SIGN	seminary-church	1765-	Семинария	seminary
+1934	SIGN	celas	1529-	Монастырь Селаш	
+1934	SIGN	carmo-church	1597-	Церковь Карму	carmo
+1934	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+1934	SIGN	santa-clara-velha	1330-	Старая Санта-Клара	santa-clara-a-velha
+1934	SIGN	santa-clara-nova	1677-	Новая Санта-Клара	santa-clara-a-nova
+1934	SIGN	sao-francisco	1609-	Монастырь Сан-Франсишку	sao-francisco
+1934	SIGN	planas-factory	1888-2005	Шерстяная фабрика Санта-Клара	planas-factory
+1934	SIGN	ninho-dos-pequenitos	1930-1958	Приют «Гнездо малышей»	casa-de-campo-do-prior-de-santa-cruz
+1934	SIGN	porcos-chapel	1925-	Санту-Антонинью-душ-Поркуш	santo-antoninho-dos-porcos
+1934	SIGN	casa-medieval	1772-	Средневековый дом	casa-medieval
+1934	SIGN	sao-jose-first	1932-1960	Сан-Жозе	igreja-de-sao-jose
+1934	SIGN	slaughterhouse	1897-1960	Бойня	
+1934	SIGN	bishops-quarter	1898-1955	Рабочий квартал епископа	
+1934	SIGN	observatorio-meteorologico	1864-1952	Метеорологическая обсерватория	observatorio-meteorologico
+1934	SIGN	fonte-de-celas	1761-	Фонтан Селаш	fonte-de-celas
+1934	SIGN	fonte-da-cheira	1860-	Фонтан Шейра	fonte-da-cheira
+1934	SIGN	palacio-da-portela	1800-	Дворец Портела	palacio-da-portela
+1934	SIGN	quinta-das-sete-fontes	1750-	Усадьба Семи Источников	quinta-das-sete-fontes
+1934	SIGN	capela-do-senhor-dos-remedios	1770-	Часовня Ремедиуш в Селаше	capela-do-senhor-dos-remedios
+1934	SIGN	santo-antonio-dos-olivais	1895-	Санту-Антониу-душ-Оливайш	santo-antonio-dos-olivais
+1934	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+1934	SIGN	casa-museu-bissaya-barreto	1925-	Дом Бисайи Баррету	casa-museu-bissaya-barreto
+1934	SIGN	arco-pequeno-merlons	1923-1971	Малая арка Алмедины	
+1934	SIGN	ivo-arch	1600-1955	Арка Иву	
+1934	SIGN	estrela-palace	1928-	Особняк Анжелу да Фонсеки	palacete-angelo-da-fonseca
+1934	SIGN	capela-de-santo-agostinho-cerca-first	1750-1965	Часовня Святого Августина	capela-de-santo-agostinho-cerca
+1934	EMPTY	a-brasileira	1921-	Кафе «А Бразилейра»	Café A Brasileira
+1934	EMPTY	aqueduto-de-santa-clara	1650-	Два акведука Санта-Клары	Os dois aquedutos de Santa Clara
+1934	EMPTY	ateneu-de-coimbra	1500-	Старинный дом у Старого собора	Casa antiga junto à Sé Velha
+1934	EMPTY	bairro-de-santa-cruz	1885-	Квартал Санта-Круш и проспект Са-да-Бандейра	Bairro de Santa Cruz e Avenida Sá da Bandeira
+1934	MARK	banco-de-portugal	1909-	Банк Португалии	Banco de Portugal
+1934	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+1934	EMPTY	capela-de-sao-romao	1750-	Часовня святого Романа (Сан-Роман)	Capela de São Romão
+1934	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+1934	EMPTY	capela-do-bairro-operario	1901-1960	Часовня рабочего посёлка епископа	Capela do bairro operário do Bispo-Conde
+1934	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+1934	MARK	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+1934	EMPTY	casa-arte-nova-oliveira-matos	1914-	Дом с лилиями	Casa Arte Nova da Rua Oliveira Matos
+1934	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фернандеша Томаша, 46	Casa brasonada da Rua Fernandes Tomás, 46
+1934	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+1934	EMPTY	casa-da-rua-da-moeda-44	1600-	Дом над погребёнными арками, улица Моэда	Casa dos arcos enterrados, Rua da Moeda
+1934	EMPTY	casa-da-rua-martins-de-carvalho-28	1850-	Домик в скале на улице Мартинш-де-Карвалью	Casa na rocha, Rua Martins de Carvalho
+1934	EMPTY	casa-da-rua-martins-de-carvalho-46	1870-	Длинный дом на улице Мартинш-де-Карвалью	Casa comprida da Rua Martins de Carvalho
+1934	EMPTY	casa-da-rua-pedro-rocha-27	1800-	Дом в пять окон на улице Педру Роша	Casa dos cinco vãos, Rua Pedro Rocha
+1934	EMPTY	casa-da-se	1895-	Дом, похожий на собор	Casa da Sé
+1934	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+1934	EMPTY	casa-da-viscondessa-de-seabra	1892-	Дом виконтессы де Сеабра	Casa da Viscondessa de Seabra
+1934	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+1934	EMPTY	casa-das-talhas	1510-	Дом кувшинов	Casa das Talhas
+1934	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+1934	EMPTY	casa-de-eca-de-queiros	1861-	Дом Дориа, где жил Эса де Кейрош	Casa onde viveu Eça de Queirós (casa dos Dórias)
+1934	EMPTY	casa-de-joao-francisco-dos-santos	1897-	Дом камнереза Жуана Франсишку душ Сантуша	Casa de João Francisco dos Santos
+1934	EMPTY	casa-de-jose-falcao	1850-	Дом Жозе Фалкана	Casa de José Falcão
+1934	EMPTY	casa-do-arco	1550-	Дом с аркой	Casa do Arco
+1934	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+1934	EMPTY	casa-do-largo-do-romal	1750-	Дом с изразцовой Богородицей на площади Ромал	Casa do painel do Largo do Romal
+1934	EMPTY	casa-do-painel-das-almas	1750-	Дом с душой в огне, площадь Комерсиу	Casa do painel das almas, Praça do Comércio
+1934	EMPTY	casa-do-patio-da-inquisicao-24	1825-	Особняк во дворе Монтаррою	Palacete do Pátio de Montarroio
+1934	EMPTY	casa-do-registo-da-trindade	1700-	Угловой дом в начале улицы Софии	Casa da esquina da Rua da Sofia
+1934	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+1934	EMPTY	casa-dos-contadores	1600-	Дом счетоводов	Casa dos Contadores
+1934	EMPTY	casa-dos-limas	1915-	Дом семьи Лима	Casa dos Limas
+1934	MARK	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+1934	EMPTY	casa-dos-sete-vaos	1780-	Дом в семь окон на площади Комерсиу	Casa dos sete vãos, Praça do Comércio
+1934	EMPTY	casa-neoarabe	1913-	Мавританский дом	Casa neoárabe
+1934	EMPTY	casa-neomanuelina	1920-	Дом с канатами и сферами	Casa neomanuelina da Rua Alexandre Herculano
+1934	EMPTY	casas-de-raul-lino	1908-	Дома Раула Лину	Casas de Raul Lino
+1934	MARK	celeiro-de-santa-cruz	1600-	Тюрьма Санта-Круш	Cadeia de Santa Cruz
+1934	EMPTY	cemiterio-da-conchada	1852-	Кладбище Коншада	Cemitério da Conchada
+1934	EMPTY	ceramica-antiga	1790-	Гончарная мастерская на Террейру-да-Эрва	Olaria do Terreiro da Erva
+1934	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+1934	MARK	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+1934	MARK	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+1934	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+1934	MARK	colegio-de-santo-antonio-da-pedreira	1602-	Коллегия Санту-Антониу-да-Педрейра	Colégio de Santo António da Pedreira
+1934	MARK	colegio-de-sao-bento	1576-	Коллегия Сан-Бенту	Colégio de São Bento
+1934	MARK	colegio-de-sao-boaventura-alta	1665-1949	Коллегия Сан-Боавентура (верхний город)	Colégio de São Boaventura (Alta)
+1934	MARK	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+1934	MARK	colegio-de-sao-paulo-eremita	1779-1949	Коллегия святого Павла Пустынника, «Бастилия»	Colégio de São Paulo Eremita, a Bastilha
+1934	EMPTY	colegio-de-sao-pedro	1572-	Коллегия Сан-Педру	Colégio de São Pedro
+1934	MARK	colegio-dos-militares	1615-1961	Коллегия военных орденов	Colégio dos Militares
+1934	EMPTY	colegio-dos-orfaos	1804-	Сиротская коллегия Сан-Каэтану	Colégio dos Órfãos de São Caetano
+1934	EMPTY	coliseu-de-coimbra	1925-1935	Колизеу-ди-Коимбра, арена для боя быков	Coliseu de Coimbra, a praça de touros de Santa Clara
+1934	EMPTY	conceicao-e-santa-catarina	1740-	Часовня Богоматери Непорочного Зачатия у моста	Capela de Nossa Senhora da Conceição da Ponte
+1934	EMPTY	edificio-do-chiado	1909-	Здание «Шиаду»	Edifício Chiado
+1934	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+1934	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+1934	EMPTY	escola-do-moura	1865-	Школа Моуры	Escola do Moura
+1934	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+1934	EMPTY	estacao-velha	1864-	Старый вокзал (Коимбра-Б)	Estação Velha (Coimbra-B)
+1934	EMPTY	estalagem-da-donata	1510-	Постоялый двор Донаты	Estalagem da Donata
+1934	EMPTY	fabrica-de-cerveja	1922-1982	Коимбрская пивоварня	Companhia da Cerveja de Coimbra
+1934	EMPTY	fabrica-ideal	1917-	Трикотажная фабрика «А Идеал»	Fábrica de Malhas A Ideal
+1934	EMPTY	fabrica-miranda	1901-	Макаронная фабрика Миранды	Fábrica Miranda
+1934	EMPTY	fabrica-triunfo	1913-2004	Фабрика «Триунфу»	Fábrica Triunfo
+1934	EMPTY	fonte-do-castanheiro	1701-	Источник Каштана	Fonte do Castanheiro
+1934	MARK	gasworks	1854-1960	Газовый завод	Fábrica do Gás
+1934	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+1934	EMPTY	hospital-de-sao-lazaro	1210-2009	Лепрозорий Сан-Лазару	Hospital de São Lázaro
+1934	EMPTY	hospital-dos-covoes	1922-	Санаторий португальской колонии в Бразилии	Hospital-Sanatório da Colónia Portuguesa do Brasil
+1934	EMPTY	hotel-central	1871-	Гостиница «Сентрал», дом виконтессы де Майорка	Hotel Central, casa da Viscondessa de Maiorca
+1934	EMPTY	hotel-comercio	1700-	Гостиница «Комерсиу»	Hotel Comércio
+1934	EMPTY	hotel-dos-caminhos-de-ferro	1900-	Железнодорожная гостиница	Hotel dos Caminhos de Ferro
+1934	EMPTY	hotel-mondego	1800-	Гостиница «Мондегу»	Hotel Mondego
+1934	MARK	imprensa-da-universidade	1773-	Университетская типография	Imprensa da Universidade
+1934	EMPTY	largo-da-se-velha-30	1530-	Дом на площади Се-Велья, 30	Casa do Largo da Sé Velha, 30
+1934	EMPTY	manutencao-militar	1899-	Военное интендантство	Manutenção Militar
+1934	MARK	marianos	1606-	Коллегия Сан-Жозе (Марьянуш)	Colégio de São José dos Marianos
+1934	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+1934	MARK	minerva-stair	1724-	Лестница Минервы	Escadas de Minerva
+1934	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+1934	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+1934	EMPTY	paco-episcopal-de-bastos-pina	1878-	Дворец, от которого отказался епископ	Paço Novo de Bastos Pina
+1934	EMPTY	palacete-bandeira-de-neiva	1840-	Особняк профессора Бандейры де Нейвы	Palacete Bandeira de Neiva
+1934	EMPTY	palacete-marta	1905-	Особняк Марта	Palacete Marta
+1934	EMPTY	palacio-costa-lobo	1520-	Дворец Кошта-Лобу	Palácio Costa Lobo
+1934	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш, дворец Амеал, Дворец правосудия	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça
+1934	EMPTY	palacio-dos-correios-mores	1701-	Дворец почтмейстеров	Palácio dos Correios-Mores
+1934	MARK	palacio-dos-grilos	1755-	Коллегия «сверчков» (Санта-Рита)	Palácio dos Grilos (Colégio de Santa Rita)
+1934	EMPTY	palacio-sacadura-botte	1750-	Дворец Сакадура Ботте	Palácio Sacadura Botte
+1934	EMPTY	parque-manuel-braga	1888-	Городской парк	Parque da Cidade
+1934	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+1934	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+1934	MARK	porta-ferrea	1633-	Железные ворота	Porta Férrea
+1934	MARK	portagem	1132-	Площадь Мигела Бомбарды	Largo Miguel Bombarda
+1934	EMPTY	praca-8-de-maio	1131-	Площадь 8 Мая	Praça 8 de Maio
+1934	EMPTY	praca-da-republica	1889-	Площадь Республики	Praça da República
+1934	EMPTY	praca-do-comercio	1391-	Торговая площадь, Старая площадь	Praça do Comércio, Praça Velha
+1934	EMPTY	quinta-da-boavista	1750-	Дом Боавишта	Solar da Quinta da Boavista
+1934	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария	Quinta da Conraria
+1934	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+1934	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+1934	EMPTY	quinta-das-canas	1650-	Кинта-даш-Канаш и Лапа-душ-Эштейуш	Quinta das Canas e Lapa dos Esteios
+1934	EMPTY	quinta-de-sao-jeronimo	1650-	Кинта-де-Сан-Жерониму	Quinta de São Jerónimo
+1934	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+1934	EMPTY	quinta-do-almegue	1778-	Усадьбы Алмегё	Quintas do Almegue
+1934	EMPTY	quinta-do-loreto	1650-	Старый дом в Лорету	Casa antiga do Loreto
+1934	EMPTY	quinta-do-regalo	1600-	Кинта-ду-Регалу	Solar da Quinta do Regalo
+1934	EMPTY	quinta-do-seminario-sao-martinho	1743-	Семинарская усадьба в Казайш-ду-Кампу	Quinta do Seminário, em Casais do Campo
+1934	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш	Refeitório de Santa Cruz
+1934	EMPTY	remise-da-alegria	1910-	Трамвайное депо и электростанция на улице Алегрия	Remise e central elétrica da Rua da Alegria
+1934	EMPTY	republicas-de-coimbra	1838-	Студенческие республики	Repúblicas de estudantes
+1934	EMPTY	rossio-de-santa-clara	1642-	Росиу Санта-Клары, луг у моста	Rossio de Santa Clara
+1934	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+1934	EMPTY	rua-do-norte-25-27	1772-	Дом на Руа-ду-Норте, 25-27	Casa da Rua do Norte, 25-27
+1934	EMPTY	rua-ferreira-borges	1150-	Главная улица: Феррейра-Боржеш и Висконде-да-Лус	Rua Ferreira Borges e Rua Visconde da Luz
+1934	EMPTY	rua-joao-jacinto-23	1873-	Особнячок на улице Жуана Жасинту, 23	Palacete da Rua João Jacinto, 23
+1934	MARK	santa-justa	1710-	Церковь Санта-Жушта	Igreja de Santa Justa
+1934	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+1934	MARK	sao-domingos	1546-	Монастырь Сан-Домингуш на улице Софии	Convento de São Domingos, na Rua da Sofia
+1934	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш (кафе «Санта-Круш»)	Igreja de São João de Santa Cruz (Café Santa Cruz)
+1934	MARK	sao-joao	1083-	Церковь Сан-Жуан-де-Алмедина	Igreja de São João de Almedina
+1934	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+1934	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+1934	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+1934	EMPTY	sede-da-acm	1918-	Дом студентов-христиан	Sede da ACM
+1934	EMPTY	solar-da-bencanta	1770-	Усадьба Бенканты	Solar da Bencanta
+1934	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+1934	EMPTY	vila-marini	1916-	Вилла Марини	Vila Marini
+1934	MARK	theatre-sousa-bastos	-	Театр Соза Баштуш	Teatro Sousa Bastos
+2026	SIGN	bishops-palace-1945	1945-	Музей Машаду де Каштру	paco-episcopal
+2026	SIGN	university-ranges	1698-	Университет	paco-das-escolas
+2026	SIGN	joanina	1728-	Библиотека Жуанина	biblioteca-joanina
+2026	SIGN	university-tower	1733-	Башня университета	torre-da-universidade
+2026	SIGN	se-velha	1184-	Старый собор	se-velha
+2026	SIGN	se-nova	1698-	Новый собор	se-nova
+2026	SIGN	laboratorio-chimico	1777-	Химическая лаборатория	laboratorio-quimico
+2026	SIGN	medicine	1956-	Медицинский факультет	medicine
+2026	SIGN	camoes-avenue	2005-	Памятник Камоэнсу	monumento-a-camoes
+2026	SIGN	general-library	1956-	Главная библиотека	biblioteca-geral
+2026	SIGN	sao-tiago	1183-	Церковь Сан-Тьягу	sao-tiago
+2026	SIGN	sao-bartolomeu	1777-	Церковь Сан-Бартоломеу	sao-bartolomeu
+2026	SIGN	santa-cruz	1522-	Церковь Санта-Круш	mosteiro-de-santa-cruz
+2026	SIGN	manga	1533-	Фонтан Манга	jardim-da-manga
+2026	SIGN	enfermaria-de-santa-cruz	1736-	Дормиториу-ду-Пилар	enfermaria-de-santa-cruz
+2026	SIGN	town-hall	1879-	Ратуша	town-hall
+2026	SIGN	market-fish	1908-	Рыбный павильон	mosteiro-de-santa-cruz
+2026	SIGN	market	2001-	Городской рынок	market
+2026	SIGN	sub-ripas	1514-	Дворец Суб-Рипаш	paco-de-sub-ripas
+2026	SIGN	anto	1850-	Башня Анту	torre-de-anto
+2026	SIGN	colegio-novo	1610-	Новая коллегия	colegio-novo
+2026	SIGN	corpo-de-deus	1780-	Часовня Корпу-де-Деуш	capela-do-corpo-de-deus
+2026	SIGN	estrela-church	1725-	Церковь коллегии Эштрела	estrela
+2026	SIGN	royal-hospital	1508-	Королевский госпиталь	royal-hospital
+2026	SIGN	astoria	1926-	Гостиница «Астория»	hotel-astoria
+2026	SIGN	aguiar	1913-	Жоакин Антониу де Агиар	monumento-joaquim-antonio-de-aguiar
+2026	SIGN	papa-joao-paulo-ii	1985-	Папа Иоанн Павел II	papa-joao-paulo-ii
+2026	SIGN	cruz-de-celas	1956-	Крест Селаша	cruz-de-celas
+2026	SIGN	station	1931-	Новый вокзал	station
+2026	SIGN	botanic-garden	1791-	Ботанический сад	jardim-botanico
+2026	SIGN	prison	1890-	Тюрьма	
+2026	SIGN	grande-guerra	1932-	Павшим в Первой мировой войне	monumento-aos-mortos-da-grande-guerra
+2026	SIGN	fonte-nova-steps	1986-	Фонте-Нова	fonte-nova
+2026	SIGN	capela-da-esperanca	1702-	Часовня Богоматери Надежды	capela-da-esperanca
+2026	SIGN	igreja-de-lurdes	2011-	Церковь Лурдской Богоматери	igreja-de-lurdes
+2026	SIGN	quinta-das-lagrimas	1880-	Дворец Кинта-даш-Лагримаш	quinta-das-lagrimas
+2026	SIGN	fonte-das-lagrimas	1326-	Фонте-даш-Лагримаш, Родник слёз	fonte-dos-amores
+2026	SIGN	fonte-dos-amores	1326-	Фонте-душ-Аморыш, Родник любви	fonte-dos-amores
+2026	SIGN	santa-ana-barracks	1906-	Казармы Сантана	santa-ana
+2026	SIGN	santa-teresa	1744-	Монастырь Санта-Тереза	
+2026	SIGN	sereia-gate	1736-	Сад Серейа	quinta-de-santa-cruz
+2026	SIGN	seminary-church	1765-	Семинария	seminary
+2026	SIGN	celas	1529-	Монастырь Селаш	
+2026	SIGN	carmo-church	1597-	Церковь Карму	carmo
+2026	SIGN	inquisition-north	1548-	Двор Инквизиции	patio-da-inquisicao
+2026	SIGN	santa-clara-velha	1330-	Старая Санта-Клара	santa-clara-a-velha
+2026	SIGN	santa-clara-nova	1677-	Новая Санта-Клара	santa-clara-a-nova
+2026	SIGN	sao-francisco	1609-	Монастырь Сан-Франсишку	sao-francisco
+2026	SIGN	tagv	1961-	Академический театр Жила Висенте	associacao-academica
+2026	SIGN	aac	1962-	Студенческий союз Коимбры	associacao-academica
+2026	SIGN	aac-cantinas	1962-	Университетские столовые	associacao-academica
+2026	SIGN	city-stadium	2003-	Городской стадион Коимбры	estadio-cidade-de-coimbra
+2026	SIGN	porcos-chapel	1925-	Санту-Антонинью-душ-Поркуш	santo-antoninho-dos-porcos
+2026	SIGN	casa-medieval	1772-	Средневековый дом	casa-medieval
+2026	SIGN	sao-jose	1960-	Церковь Сан-Жозе	igreja-de-sao-jose
+2026	SIGN	alma-shopping	2005-	Торговый центр Alma	alma-shopping
+2026	SIGN	pavilhao-mario-mexia	2003-	Спортзал Мариу Мешии	piscinas-e-pavilhao-da-solum
+2026	SIGN	piscinas-municipais	2003-	Городские олимпийские бассейны	piscinas-e-pavilhao-da-solum
+2026	SIGN	instituto-geofisico	1952-	Геофизический институт	observatorio-meteorologico
+2026	SIGN	fonte-de-celas	1761-	Фонтан Селаш	fonte-de-celas
+2026	SIGN	fonte-da-cheira	1860-	Фонтан Шейра	fonte-da-cheira
+2026	SIGN	palacio-da-portela	1800-	Дворец Портела	palacio-da-portela
+2026	SIGN	quinta-das-sete-fontes	1750-	Усадьба Семи Источников	quinta-das-sete-fontes
+2026	SIGN	liceu-infanta-dona-maria	1948-	Лицей Инфанты Марии	
+2026	SIGN	escola-avelar-brotero	1958-	Школа Авелар Бротеру	
+2026	SIGN	magisterio-primario	1958-	Учительский институт	
+2026	SIGN	herois-do-ultramar	1971-	Памятник героям Заморья	
+2026	SIGN	capela-do-senhor-dos-remedios	1770-	Часовня Ремедиуш в Селаше	capela-do-senhor-dos-remedios
+2026	SIGN	santo-antonio-dos-olivais	1895-	Санту-Антониу-душ-Оливайш	santo-antonio-dos-olivais
+2026	SIGN	arch-of-honour	1570-	Акведук Сан-Себаштиан	aqueduto-de-sao-sebastiao
+2026	SIGN	casa-museu-bissaya-barreto	1925-	Дом Бисайи Баррету	casa-museu-bissaya-barreto
+2026	SIGN	arco-pequeno	1971-	Малая арка Алмедины	
+2026	SIGN	estrela-palace	1928-	Особняк Анжелу да Фонсеки	palacete-angelo-da-fonseca
+2026	SIGN	capela-de-santo-agostinho-cerca	1965-	Часовня Святого Августина	capela-de-santo-agostinho-cerca
+2026	EMPTY	a-brasileira	1921-	Кафе «А Бразилейра»	Café A Brasileira
+2026	EMPTY	aqueduto-de-santa-clara	1650-	Два акведука Санта-Клары	Os dois aquedutos de Santa Clara
+2026	EMPTY	arquivo-da-universidade	1943-	Архив университета	Arquivo da Universidade
+2026	EMPTY	ateneu-de-coimbra	1500-	Старый дом общества Атенеу	Antiga sede do Ateneu de Coimbra
+2026	EMPTY	bairro-de-santa-cruz	1885-	Квартал Санта-Круш и проспект Са-да-Бандейра	Bairro de Santa Cruz e Avenida Sá da Bandeira
+2026	MARK	banco-de-portugal	1909-	Банк Португалии	Banco de Portugal
+2026	MARK	boiler-house	1941-	Котельная старой больницы	Casa das Caldeiras
+2026	EMPTY	cadeia-da-universidade	1559-	Студенческая тюрьма	Cadeia da Universidade
+2026	EMPTY	capela-de-sao-romao	1750-	Часовня святого Романа (Сан-Роман)	Capela de São Romão
+2026	EMPTY	capela-de-sao-sebastiao-olivais	1550-	Часовня Святого Себастьяна, Оливайш	Capela de São Sebastião, Olivais
+2026	EMPTY	capela-do-loreto	1548-	Часовня Богоматери Лоретской	Capela de Nossa Senhora do Loreto
+2026	EMPTY	capela-do-tesoureiro	1558-	Капелла Казначея	Capela do Tesoureiro
+2026	EMPTY	casa-arte-nova-oliveira-matos	1914-	Дом с лилиями	Casa Arte Nova da Rua Oliveira Matos
+2026	EMPTY	casa-brasonada-rua-fernandes-tomas-46	1550-	Дом с гербом на улице Фернандеша Томаша, 46	Casa brasonada da Rua Fernandes Tomás, 46
+2026	EMPTY	casa-da-nau	1530-	Дом-корабль	Casa da Nau
+2026	EMPTY	casa-da-rua-da-moeda-44	1600-	Дом над погребёнными арками, улица Моэда	Casa dos arcos enterrados, Rua da Moeda
+2026	EMPTY	casa-da-rua-martins-de-carvalho-28	1850-	Домик в скале на улице Мартинш-де-Карвалью	Casa na rocha, Rua Martins de Carvalho
+2026	EMPTY	casa-da-rua-martins-de-carvalho-46	1870-	Длинный дом на улице Мартинш-де-Карвалью	Casa comprida da Rua Martins de Carvalho
+2026	EMPTY	casa-da-rua-pedro-rocha-27	1800-	Дом в пять окон на улице Педру Роша	Casa dos cinco vãos, Rua Pedro Rocha
+2026	EMPTY	casa-da-se	1895-	Дом, похожий на собор	Casa da Sé
+2026	EMPTY	casa-da-travessa-da-rua-velha	1510-	Дом с резной дверью на Травесса-да-Руа-Велья	Casa do portal da Travessa da Rua Velha
+2026	EMPTY	casa-da-viscondessa-de-seabra	1892-	Дом виконтессы де Сеабра	Casa da Viscondessa de Seabra
+2026	EMPTY	casa-das-cruzes	1550-	Дом крестов	Casa das Cruzes
+2026	EMPTY	casa-das-talhas	1510-	Дом кувшинов	Casa das Talhas
+2026	EMPTY	casa-de-d-filipe-de-sousa	1532-	Дом дона Филипе де Соузы	Casa de D. Filipe de Sousa
+2026	EMPTY	casa-de-eca-de-queiros	1861-	Дом Дориа, где жил Эса де Кейрош	Casa onde viveu Eça de Queirós (casa dos Dórias)
+2026	EMPTY	casa-de-joao-francisco-dos-santos	1897-	Дом камнереза Жуана Франсишку душ Сантуша	Casa de João Francisco dos Santos
+2026	EMPTY	casa-de-jose-falcao	1850-	Дом Жозе Фалкана	Casa de José Falcão
+2026	EMPTY	casa-do-arco	1550-	Дом с аркой, Дом письма	Casa do Arco, Casa da Escrita
+2026	EMPTY	casa-do-capc	1935-	Дом Кружка пластических искусств (CAPC)	Casa do Círculo de Artes Plásticas (CAPC)
+2026	EMPTY	casa-do-forno	1286-	Печь для извести в Санта-Кларе (Каза-ду-Форну)	Casa do Forno, o forno de cal de Santa Clara
+2026	EMPTY	casa-do-largo-do-romal	1750-	Дом с изразцовой Богородицей на площади Ромал	Casa do painel do Largo do Romal
+2026	EMPTY	casa-do-painel-das-almas	1750-	Дом с душой в огне, площадь Комерсиу	Casa do painel das almas, Praça do Comércio
+2026	EMPTY	casa-do-patio-da-inquisicao-24	1825-	Особняк во дворе Инквизиции	Palacete do Pátio da Inquisição
+2026	EMPTY	casa-do-registo-da-trindade	1700-	Угловой дом в начале улицы Софии	Casa da esquina da Rua da Sofia
+2026	EMPTY	casa-dos-alpoins	1517-	Дом Алпоинов	Casa dos Alpoins
+2026	EMPTY	casa-dos-contadores	1600-	Дом счетоводов	Casa dos Contadores
+2026	EMPTY	casa-dos-limas	1915-	Дом семьи Лима	Casa dos Limas
+2026	MARK	casa-dos-melos	1560-	Дом Мелу	Casa dos Melos
+2026	EMPTY	casa-dos-sete-vaos	1780-	Дом в семь окон на площади Комерсиу	Casa dos sete vãos, Praça do Comércio
+2026	EMPTY	casa-museu-miguel-torga	1952-	Дом-музей Мигела Торги	Casa-Museu Miguel Torga
+2026	EMPTY	casa-neoarabe	1913-	Мавританский дом	Casa neoárabe
+2026	EMPTY	casa-neomanuelina	1920-	Дом с канатами и сферами	Casa neomanuelina da Rua Alexandre Herculano
+2026	EMPTY	casas-de-raul-lino	1908-	Дома Раула Лину	Casas de Raul Lino
+2026	MARK	celeiro-de-santa-cruz	1600-	Амбар Санта-Круш (старая тюрьма)	Celeiro de Santa Cruz (antiga cadeia)
+2026	EMPTY	cemiterio-da-conchada	1852-	Кладбище Коншада	Cemitério da Conchada
+2026	EMPTY	ceramica-antiga	1790-	Старая гончарная мастерская на Террейру-да-Эрва	Sociedade de Cerâmica Antiga de Coimbra
+2026	MARK	colegio-da-graca	1543-	Коллегия и церковь да Граса	Colégio e Igreja da Graça
+2026	MARK	colegio-da-trindade	1562-	Коллегия Троицы	Colégio da Trindade
+2026	MARK	colegio-das-artes	1568-	Коллегия искусств	Colégio das Artes
+2026	MARK	colegio-de-jesus	1547-	Коллегия Иисуса	Colégio de Jesus
+2026	MARK	colegio-de-santo-antonio-da-pedreira	1602-	Коллегия Санту-Антониу-да-Педрейра	Colégio de Santo António da Pedreira
+2026	MARK	colegio-de-sao-bento	1576-	Коллегия Сан-Бенту	Colégio de São Bento
+2026	MARK	colegio-de-sao-jeronimo	1565-	Коллегия Сан-Жерониму	Colégio de São Jerónimo
+2026	EMPTY	colegio-de-sao-pedro	1572-	Коллегия Сан-Педру	Colégio de São Pedro
+2026	EMPTY	colegio-dos-orfaos	1804-	Сиротская коллегия Сан-Каэтану	Colégio dos Órfãos de São Caetano
+2026	EMPTY	conceicao-e-santa-catarina	1740-	Часовня Богоматери Непорочного Зачатия у моста	Capela de Nossa Senhora da Conceição da Ponte
+2026	MARK	dom-dinis	1950-	Памятник королю Динишу	Estátua de D. Dinis
+2026	EMPTY	edificio-do-chiado	1909-	Здание «Шиаду»	Edifício Chiado
+2026	EMPTY	ermida-de-santa-comba	1130-	Часовня и источник Санта-Комба	Ermida e Fonte de Santa Comba
+2026	EMPTY	ermida-do-espirito-santo	1372-	Часовня Святого Духа в Оливайше	Ermida do Espírito Santo dos Olivais
+2026	EMPTY	escadas-monumentais	1945-	Монументальная лестница	Escadas Monumentais
+2026	EMPTY	escola-do-moura	1865-	Школа Моуры	Escola do Moura
+2026	MARK	espirito-santo	1541-	Коллегия Сан-Бернарду, или Святого Духа	Colégio de São Bernardo ou do Espírito Santo
+2026	EMPTY	estacao-velha	1864-	Старый вокзал (Коимбра-Б)	Estação Velha (Coimbra-B)
+2026	EMPTY	estalagem-da-donata	1510-	Постоялый двор Донаты	Estalagem da Donata
+2026	EMPTY	fabrica-ideal	1917-	Трикотажная фабрика «А Идеал»	Fábrica de Malhas A Ideal
+2026	EMPTY	fabrica-miranda	1901-	Макаронная фабрика Миранды	Fábrica Miranda
+2026	EMPTY	fonte-do-castanheiro	1701-	Источник Каштана	Fonte do Castanheiro
+2026	EMPTY	gruta-dos-alqueves	-3000-	Пещера Алкевеш	Gruta dos Alqueves
+2026	EMPTY	hospital-dos-covoes	1922-	Больница Ковойнш в усадьбе Кинта-душ-Валеш	Hospital dos Covões, na Quinta dos Vales
+2026	EMPTY	hotel-central	1871-	Гостиница «Сентрал», дом виконтессы де Майорка	Hotel Central, casa da Viscondessa de Maiorca
+2026	EMPTY	hotel-comercio	1700-	Гостиница «Комерсиу»	Hotel Comércio
+2026	EMPTY	hotel-dos-caminhos-de-ferro	1900-	Железнодорожная гостиница	Hotel dos Caminhos de Ferro
+2026	EMPTY	hotel-mondego	1800-	Гостиница «Мондегу»	Hotel Mondego
+2026	MARK	imprensa-da-universidade	1773-	Университетская типография	Imprensa da Universidade
+2026	MARK	joao-iii	1950-	Памятник королю Жуану III	Estátua de D. João III
+2026	EMPTY	largo-da-se-velha-30	1530-	Дом на площади Се-Велья, 30	Casa do Largo da Sé Velha, 30
+2026	MARK	letters	1951-	Филологический факультет	Faculdade de Letras
+2026	EMPTY	manutencao-militar	1899-	Военное интендантство	Manutenção Militar
+2026	MARK	marianos	1606-	Коллегия Сан-Жозе (Марьянуш)	Colégio de São José dos Marianos
+2026	MARK	mathematics	1964-	Здание математики	Departamento de Matemática
+2026	EMPTY	mikveh-de-coimbra	1250-	Миква, ритуальная купальня	Mikveh de Coimbra
+2026	MARK	minerva-stair	1724-	Лестница Минервы	Escadas de Minerva
+2026	EMPTY	mosteiro-de-sao-jorge-de-milreus	1136-	Монастырь Сан-Жоржи-де-Милреуш	Mosteiro de São Jorge de Milreus
+2026	EMPTY	observatorio-de-santa-clara	1947-	Обсерватория Санта-Клары	Observatório Astronómico de Santa Clara
+2026	EMPTY	old-santa-justa	1098-	Остатки старой церкви Санта-Жушта	Restos da Igreja de Santa Justa, a Velha
+2026	EMPTY	paco-do-conde	1390-	Пасу-ду-Конде, дворец графа Кантаньеде	Paço do Conde de Cantanhede
+2026	EMPTY	paco-episcopal-de-bastos-pina	1878-	Дворец, от которого отказался епископ	Paço Novo de Bastos Pina
+2026	EMPTY	palacete-bandeira-de-neiva	1840-	Особняк профессора Бандейры де Нейвы	Palacete Bandeira de Neiva
+2026	EMPTY	palacete-marta	1905-	Особняк Марта	Palacete Marta
+2026	EMPTY	palacio-costa-lobo	1520-	Дворец Кошта-Лобу	Palácio Costa Lobo
+2026	MARK	palacio-da-justica	1549-	Коллегия Сан-Томаш, дворец Амеал, Дворец правосудия	Colégio de São Tomás, Palacete Ameal, Palácio da Justiça
+2026	EMPTY	palacio-dos-correios-mores	1701-	Дворец почтмейстеров	Palácio dos Correios-Mores
+2026	MARK	palacio-dos-grilos	1755-	Коллегия «сверчков» (Санта-Рита)	Palácio dos Grilos (Colégio de Santa Rita)
+2026	EMPTY	palacio-sacadura-botte	1750-	Дворец Сакадура Ботте	Palácio Sacadura Botte
+2026	EMPTY	parque-manuel-braga	1888-	Парк Мануэла Браги	Parque Dr. Manuel Braga
+2026	EMPTY	passos-de-santa-isabel	1550-	Часовни Страстей на подъёме к Санта-Кларе	Capelas dos Passos da Calçada de Santa Isabel
+2026	EMPTY	pelourinho	1419-	Позорный столб	Pelourinho de Coimbra
+2026	MARK	physics	1966-	Здание физики и химии	Departamentos de Física e de Química
+2026	EMPTY	ponte-de-agua-de-maias	1300-	Мост Агуа-де-Майаш	Ponte de Água de Maias
+2026	MARK	porta-ferrea	1633-	Железные ворота	Porta Férrea
+2026	MARK	portagem	1132-	Площадь Портажен	Largo da Portagem
+2026	EMPTY	portugal-dos-pequenitos	1938-	Португал-душ-Пекенитуш	Portugal dos Pequenitos
+2026	EMPTY	praca-8-de-maio	1131-	Площадь 8 Мая	Praça 8 de Maio
+2026	EMPTY	praca-da-republica	1889-	Площадь Республики	Praça da República
+2026	EMPTY	praca-do-comercio	1391-	Торговая площадь, Старая площадь	Praça do Comércio, Praça Velha
+2026	EMPTY	quinta-da-boavista	1750-	Дом Боавишта	Solar da Quinta da Boavista
+2026	EMPTY	quinta-da-conraria	1526-	Кинта-да-Конрария и больница Собрал-Сид	Quinta da Conraria e Hospital Sobral Cid
+2026	EMPTY	quinta-da-copeira	1569-	Кинта-да-Копейра	Quinta da Copeira
+2026	EMPTY	quinta-da-varzea	1285-	Усадьба Варзеа	Quinta da Várzea
+2026	EMPTY	quinta-das-canas	1650-	Кинта-даш-Канаш и Лапа-душ-Эштейуш	Quinta das Canas e Lapa dos Esteios
+2026	EMPTY	quinta-de-sao-jeronimo	1650-	Кинта-де-Сан-Жерониму	Quinta de São Jerónimo
+2026	EMPTY	quinta-de-sao-martinho-do-bispo	1500-	Загородная усадьба епископов в Сан-Мартинью	Quinta do Bispo, em São Martinho
+2026	EMPTY	quinta-do-almegue	1778-	Усадьбы Алмегё	Quintas do Almegue
+2026	EMPTY	quinta-do-loreto	1650-	Старый дом в Лорету	Casa antiga do Loreto
+2026	EMPTY	quinta-do-regalo	1600-	Кинта-ду-Регалу	Solar da Quinta do Regalo
+2026	EMPTY	quinta-do-seminario-sao-martinho	1743-	Семинарская усадьба в Казайш-ду-Кампу	Quinta do Seminário, em Casais do Campo
+2026	EMPTY	refeitorio-de-santa-cruz	1528-	Трапезная Санта-Круш (Городской зал)	Refeitório de Santa Cruz (Sala da Cidade)
+2026	EMPTY	remise-da-alegria	1910-	Трамвайное депо и электростанция на улице Алегрия	Remise e central elétrica da Rua da Alegria
+2026	EMPTY	republicas-de-coimbra	1838-	Студенческие республики	Repúblicas de estudantes
+2026	EMPTY	rossio-de-santa-clara	1642-	Росиу Санта-Клары, луг у моста	Rossio de Santa Clara
+2026	EMPTY	rua-da-sofia	1535-	Улица Софии, улица коллегий	Rua da Sofia, a rua dos colégios
+2026	EMPTY	rua-do-norte-25-27	1772-	Дом на Руа-ду-Норте, 25-27	Casa da Rua do Norte, 25-27
+2026	EMPTY	rua-ferreira-borges	1150-	Главная улица: Феррейра-Боржеш и Висконде-да-Лус	Rua Ferreira Borges e Rua Visconde da Luz
+2026	EMPTY	rua-joao-jacinto-23	1873-	Особнячок на улице Жуана Жасинту, 23	Palacete da Rua João Jacinto, 23
+2026	MARK	santa-justa	1710-	Церковь Санта-Жушта	Igreja de Santa Justa
+2026	MARK	sao-boaventura-sofia	1550-	Коллегия Сан-Боавентура на улице Софии, или «Пименташ»	Colégio de São Boaventura, na Rua da Sofia, dito dos Pimentas
+2026	MARK	sao-domingos	1546-	Монастырь Сан-Домингуш на улице Софии	Convento de São Domingos, na Rua da Sofia
+2026	MARK	sao-joao-das-donas	1530-	Церковь Сан-Жуан-де-Санта-Круш (кафе «Санта-Круш»)	Igreja de São João de Santa Cruz (Café Santa Cruz)
+2026	MARK	sao-joao	1083-	Церковь Сан-Жуан-де-Алмедина	Igreja de São João de Almedina
+2026	EMPTY	sao-martinho-do-bispo	1079-	Церковь Сан-Мартинью-ду-Бишпу	Igreja de São Martinho do Bispo
+2026	MARK	sao-miguel	1515-	Королевская капелла Сан-Мигел в университете	Real Capela de São Miguel, na Universidade
+2026	MARK	sao-salvador	1064-	Церковь Сан-Салвадор	Igreja de São Salvador
+2026	EMPTY	sede-da-acm	1918-	Дом студентов-христиан	Sede da ACM
+2026	EMPTY	solar-da-bencanta	1770-	Кинта-душ-Платануш, усадьба Бенканты	Quinta dos Plátanos, solar da Bencanta
+2026	MARK	terceiros	1540-	Коллегия Сан-Педру Третьего ордена, или «Борраш»	Colégio de São Pedro dos Terceiros, dito dos Borras
+2026	EMPTY	vila-marini	1916-	Вилла Марини	Vila Marini
+2026	MARK	theatre-sousa-bastos	-	Театр Соза Баштуш	Teatro Sousa Bastos

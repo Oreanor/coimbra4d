@@ -4,10 +4,9 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import type { CompoundRoof, P, Town } from '../lib/town/city.ts';
-import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
-import { buildHouse } from '../lib/town/houses.ts';
+import { checkRoofMesh } from './roofMesh.ts';
 import { compoundFaces, elevation, roofHeight, wallProfile } from '../lib/town/roofPlanes.ts';
-import { area, inside } from '../scripts/town/outlines.mjs';
+import { area } from '../scripts/town/outlines.mjs';
 import { features } from '../scripts/town/compound.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { withRoofPlanes } from '../scripts/town/volumes.mjs';
@@ -58,39 +57,7 @@ test('every measured compound roof closes on its actual outline at every detail'
   assert.ok(houses.length>0);
   for (const h of houses) {
     assert.ok(!h.front && !h.courts && !h.lidar?.parts && !h.lidar?.planes);
-    const roof=h.lidar!.compound!, origin=h.outline![0];
-    const expected=Math.abs(area(h.outline!));
-    for (const detail of [0,1,2] as const) {
-      const kit=new MeshKit();
-      buildHouse(kit,h,2026,detail);
-      let surface=0, top=-Infinity;
-      for(const [name,mesh] of kit.finish()) {
-        const pos=mesh.getAttribute('position');
-        assert.ok(pos.array.every(Number.isFinite),String(h.seed));
-        if(!/^(tile|tileOld|tilePale|thatch|gravel)$/.test(name)) continue;
-        for(let i=0;i<pos.count;i+=3) {
-          const points:P[]=[i,i+1,i+2].map(j=>[pos.getX(j),pos.getZ(j)]);
-          const extent=Math.abs(area(points));
-          surface+=extent;
-          if (extent<.00001) continue;
-          const x=points.reduce((s,p)=>s+p[0],0)/3, z=points.reduce((s,p)=>s+p[1],0)/3;
-          const cap=roof.caps?.find(c=>inside(c.ring,x,z));
-          for(const [k,v] of points.entries()){
-            const y=pos.getY(i+k);
-            top=Math.max(top,y);
-            let target=cap?elevation(cap.plane,origin,v):roofHeight(roof.slopes,origin,v,roof.groups);
-            if(cap?.gable){
-              const [a,,,b]=cap.ring,dx=b[0]-a[0],dz=b[1]-a[1];
-              const across=((v[0]-a[0])*dx+(v[1]-a[1])*dz)/(dx*dx+dz*dz);
-              target+=cap.gable*(1-Math.abs(2*across-1));
-            }
-            assert.ok(Math.abs(y-target)<.003,'face '+h.seed);
-          }
-        }
-      }
-      assert.ok(Math.abs(surface-expected)<.1,'area '+h.seed);
-      assert.ok(Math.abs(top-h.lidar!.ridge)<.011,'peak '+h.seed);
-    }
+    checkRoofMesh(h,[0,1,2]);
   }
 });
 

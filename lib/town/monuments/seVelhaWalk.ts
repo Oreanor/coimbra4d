@@ -4,3 +4,50 @@ export const STEPS_1934: readonly (readonly [number, number])[] = [[0.13, 0], [0
 export const terraceSteps = Array.from({length:7},(_,i)=>({
   half:2.65+.35*i, out:.35+.35*i, y:-1.1*i/7,
 }));
+
+// The plan records eleven steps, but no survey of the forecourt height.
+// Carry the remaining difference in the paving below the flight.
+export function greatFoot(u:number,v:number,top:number) {
+  const d=Math.max(0,-5.2-u,u-6.1,v-13.43,9.8-v);
+  return top-11*.21-.30*d-.30*Math.max(0,d-2);
+}
+
+// At the lower end of the apron the ground can be several risers
+// below the outer corner. Stop the return as soon as it meets the bank.
+export const RETURN_RISE=.21;
+export const RETURN_LIMIT=20;
+// At the lower end of the medieval porch use slightly taller risers
+// on the steep crossfall rather than projecting further into the square.
+export function returnDrop(j:number,early:boolean){
+  return RETURN_RISE*j+(early ? .02*Math.max(0,j-10):0);
+}
+export function returnWidth(height:number,ground:(offset:number)=>number,early=false){
+  const gap=height-ground(0);
+  if(gap<=.21||(!early && gap>=14*RETURN_RISE))return 0;
+  let steps=1;
+  while(steps<(early?RETURN_LIMIT:16) && height-returnDrop(steps,early)>ground(RETURN_RUN*steps)+.13)steps++;
+  return steps;
+}
+
+// Mitre the side returns. A square grid of blocks put two risers at
+// one corner and let a diagonal stride drop 42 cm in a single frame.
+export const RETURN_RUN=.34;
+export function returnCourse(offset:number,v:number,from:number,to:number){
+  return Math.max(0,Math.ceil(offset/RETURN_RUN-(to-v)/(to-from)));
+}
+export function returnPolygon(j:number,from:number,to:number):readonly (readonly [number,number])[]{
+  const a=j*RETURN_RUN,b=a+RETURN_RUN;
+  return j ? [[a,from],[b,from],[a,to],[a-RETURN_RUN,to]] : [[0,from],[b,from],[0,to]];
+}
+
+// The west stair projects beyond the recessed facade. Turn the
+// exposed courses back down towards the two recesses behind the porch.
+export const BACK_RUN=.18;
+export function backCourse(offset:number,v:number) {
+  return Math.floor(offset/RETURN_RUN-v/BACK_RUN);
+}
+export function backPolygon(j:number):readonly (readonly [number,number])[]{
+  const a=j*RETURN_RUN,b=(j+1)*RETURN_RUN;
+  return j===0 ? [[0,0],[0,-BACK_RUN],[b,0]] :
+    [[a,0],[0,-j*BACK_RUN],[0,-(j+1)*BACK_RUN],[b,0]];
+}

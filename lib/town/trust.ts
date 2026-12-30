@@ -1,8 +1,9 @@
-import type { Trust } from '../coimbra.ts';
+import type { Trust } from '../../cities/places.ts';
 import type { Age } from './city.ts';
 
 /** Evidence for the location of an ordinary house, as on the status map. */
 export type Evidence = Trust | Age[2] | 'map' | 'plan' | 'later' | 'block' | 'rule';
+export type HouseEvidence = { location: Evidence; objectId?: string };
 export const grade: Record<Evidence, Trust> = {
   known: 'known', restored: 'restored', guess: 'guess',
   map: 'known', plan: 'known', A: 'known', B: 'known',

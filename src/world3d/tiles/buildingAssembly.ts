@@ -1,4 +1,4 @@
-import { prepareRing } from './buildTile.ts';
+import { prepareRing } from './tileRing.ts';
 import { partTop } from './buildingForm.ts';
 import { venueAt, venuePoints, type Venue, type VenuePoint } from './venueSites.ts';
 import type { TileId } from '../mercator.ts';

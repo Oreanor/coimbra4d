@@ -18,6 +18,18 @@ function drawn(it: Monument, detail: 0 | 1 | 2, year: number) {
   assert.ok(all.every(({ p }) => [p.x, p.y, p.z].every(Number.isFinite))); return all;
 }
 
+test('the south wall clears the return of Rua da Sofia 7208 in 2026 only', () => {
+  for (const detail of [0,1,2] as const) {
+    for (const year of [1934,2026]) {
+      const z = year === 2026 ? -3.95 : -.4, y = year === 2026 ? 33.1 : 32.4;
+      const points = drawn(row('court'), detail, year).map(v => v.p);
+      for (const x of [7.1,25.5]) for (const sign of [-1,1]) {
+        assert.ok(points.some(p=>Math.abs(p.x-x)<.001 && Math.abs(p.z-z-sign*.175)<.001 && Math.abs(p.y-y)<.001));
+      }
+    }
+  }
+});
+
 test('the wing, the court and the corner stand in all years; the street front and its yard to the sale of 1826', () => {
   for (const year of [1660, 1777]) assert.deepEqual(stands(year).map((m) => m.look?.part).sort(), ['corner', 'court', 'gable', 'street', 'wing', 'yard']);
   for (const year of [1873, 1934, 2026]) assert.deepEqual(stands(year).map((m) => m.look?.part).sort(), ['corner', 'court', 'gable', 'wing']);

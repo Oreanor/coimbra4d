@@ -2,7 +2,7 @@
 
 <!-- Собрано из books.json и карточек: node sites/coimbra-timeline/literature/build.mjs. Руками не править. -->
 
-Мест: 251. Названия источников и вопросы оставлены на языке записи.
+Мест: 250. Названия источников и вопросы оставлены на языке записи.
 
 ## Акведук Сан-Себаштиан (Aqueduto de São Sebastião)
 
@@ -416,7 +416,7 @@
 
 Чего не знаем:
 
-- The year of the end given here, 1923, is that of the gas. The buildings stood longer: about 1930 they held the trams.
+- The gas ended in 1923. The buildings stood longer: about 1930 they held the trams. The year of the end given here, 1960, is a guess.
 - The power station: Gaspar puts it in the old gasworks after 1923, Calmeiro gives only the day, 4 June 1925. We have seen no plan.
 - When the trams left and the buildings were pulled down, and by what deed the ground went to the Ministry of Justice.
 - The width of the gas-holder: the number is spoilt in the scanned text of the guide of 1867.
@@ -5046,28 +5046,6 @@
 - The deed of 957 is given as of 927 by old writers (Brito, in Castro 1867). The second gift is 1 January 1109 in Borges and SIPA; Castro, after Viterbo, read 1109 as a year of the Spanish era, that is 1071.
 - Which of the two priests of 957 owned the church, and by what right, the summaries do not say.
 - Its first saint: the summaries say that in 957 the church had formerly been Saint Christopher's; Alarcão holds that it still was, and that Bartholomew came after 1064. He also thinks a church may have stood here already about 600; that is a guess.
-
-## Церковь Сан-Бенту (Igreja de São Bento)
-
-Прочитано:
-
-- Universidade de Coimbra. Universidade de Coimbra - Alta e Sofia: planos directores (book of building sheets of the World Heritage nomination), part 1, 2012, pp. 109-113 (PDF pp. 113-117)
-- O Occidente. A parede dos estudantes da Universidade de Coimbra, 1907, the page of pictures
-- Pictures and plans kept in sites/coimbra-timeline/images (alta), the pictures named in this card
-
-Только по чужим выдержкам:
-
-- António de Vasconcelos. Os Colégios Universitários de Coimbra (1938), in Escritos Vários I, as excerpted in the blog A' Cerca de Coimbra, 1987, p. 243
-- António de Vasconcelos. Igreja de S. Bento que já não há (Escritos Vários I, as given in the blog A’ Cerca de Coimbra), 1987, pp. 400-401
-
-Чего не знаем:
-
-- This is the same church as sao-bento-church, which is the fuller card: one of the two should go, and it should be this one.
-- The architect: the same book of sheets names Afonso Álvares on one page and Baltazar Álvares on another.
-- The year the church was begun is not given.
-- What became of the carved stones, altars and organ.
-- Who ordered the street; we have not read the council’s minutes.
-- The place on the map is drawn from the old plan and is good to a few metres.
 
 ## Церковь Сан-Жозе (Igreja de São José)
 

@@ -4,7 +4,7 @@ import { cuts, stair, nave, parlour, porch, portal, rise, side, west, type Cut }
 
 // Subtract the same doorway from each overlapping skin (exterior, lining,
 // plinth, etc.). Work in the monastery frame before the per-volume rotation.
-export function pierce(kit: MeshKit, year: number, datum: number, dx = 0, dz = 0, rooms = cuts(year)) {
+export function pierce(kit: MeshKit, year: number, datum: number, dx = 0, dz = 0, rooms = cuts(year), sill = -Infinity) {
   const raw = kit.tri.bind(kit);
   const boxes = rooms.map(([l,t,r,b,h]) => [l-dx,t-dz,r-dx,b-dz,h-datum] as const);
   if (!boxes.length) return;
@@ -33,7 +33,7 @@ export function pierce(kit: MeshKit, year: number, datum: number, dx = 0, dz = 0
         poly=inside;
       };
       // Cut at the lintel first to preserve large areas of the upper facade.
-      slice('y',top,-1); slice('x',l,1); slice('x',r,-1); slice('z',t,1); slice('z',w,-1);
+      slice('y',top,-1); if(Number.isFinite(sill))slice('y',sill,1); slice('x',l,1); slice('x',r,-1); slice('z',t,1); slice('z',w,-1);
     };
     clip([a,b,c],0);
   };

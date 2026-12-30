@@ -79,11 +79,12 @@ const BORDERS = [[85, 115], [220, 280], [450, 550], [1200, 1450]] as const;
 export const bordersFor = (height: number) => { const k = (0.3 + 0.7 * height / 12) * (height < 3 ? 0.55 : 1); return BORDERS.map(([a, b]) => [a * k, b * k] as const); };
 /** Undergrowth is not drawn at all from so far off, m. */
 export const smallEnd = (height: number) => height < 3 ? [330 + height * 170, 420 + height * 200] as const : null;
-/** [from, to, from, to]: where a level comes in and where it goes out */
-export function rangeOf(height: number, level: number, levels: number): [number, number, number, number] {
+/** [from, to, from, to]: where a level comes in and where it goes out. `sight`: all of it so many times as far (looks/level.ts) */
+export function rangeOf(height: number, level: number, levels: number, sight = 1): [number, number, number, number] {
   const borders = bordersFor(height), end = smallEnd(height), into = level ? borders[level - 1] : [-2, -1], out = level < levels - 1 ? borders[level] : [1e6, 2e6];
   const [a, b] = end && end[1] < out[1] ? end : out;
-  return [into[0], into[1], a, b];
+  const far = (d: number) => d > 0 && d < 1e6 ? d * sight : d;
+  return [far(into[0]), far(into[1]), far(a), far(b)];
 }
 
 /** What a view holds: its six planes one after another, `normal · place + constant` at least 0 on the inside. Places are as the plants': m east, up, south. */

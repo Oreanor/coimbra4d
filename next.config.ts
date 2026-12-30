@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
 import { cache, currentMaps, readState } from './scripts/maps/inputs.mjs';
 import type { MapStart } from './lib/maps/reader.ts';
@@ -18,12 +19,35 @@ function mapStarts() {
 }
 
 // An app of its own (sites/coimbra-timeline/plan.md). src/ is its own copy of the City Rider engine: changes there do not reach the game, nor the game's this.
+const city = process.env.CITY_BUILD;
+if (city && !/^[a-z][a-z0-9-]*\/[a-f0-9]{16}$/.test(city)) throw new Error('Invalid city build');
 const config: NextConfig = {
-  turbopack: { root: import.meta.dirname },
+  ...(city && {
+    // Portable releases expose only the viewer and source catalogue (page.tsx).
+    // The local planner and reports (route.ts) must not trace the research workspace.
+    pageExtensions: ['tsx'],
+    distDir: '.city-cache/' + city + '/next',
+    typescript: { tsconfigPath: '.tsconfig.' + city.split('/')[0] + '.json' },
+  }),
+  turbopack: {
+    root: import.meta.dirname,
+    ...(city && { resolveAlias: {
+      '#city-monuments': './cities/monuments.ts',
+      '#city-flora': './cities/flora.ts',
+      '#city-texts': './cities/texts.ts',
+      '#city-cover': './cities/cover.ts',
+      '#city-defaults': './cities/defaults.ts',
+      '#world-entries': './cities/worldEntries.ts',
+      '#world-history': './cities/worldEntries.ts',
+      '#city-restore': './cities/restore.ts',
+      '#city-catalog': './app/catalog/ProjectCatalogue.tsx',
+    } }),
+  },
   // Avoid reusing a dev cache that Windows may still have memory-mapped after a restart.
   experimental: { turbopackFileSystemCacheForDev: false },
   devIndicators: false,
   env: {
+    NEXT_PUBLIC_CITY_PROJECT: city ? readFileSync('.city-cache/' + city + '/project.json', 'utf8') : '',
     NEXT_PUBLIC_COIMBRA_MAPS: JSON.stringify(mapStarts()),
     NEXT_PUBLIC_COIMBRA_RELIEF: JSON.stringify(currentMaps(true)),
   },

@@ -1,3 +1,4 @@
+import { santaAnaCourt, santaAnaTrace } from './santaAnaTrace.ts';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { P, Town as TownData } from './city.ts';
 import type { Flow } from './flow.ts';
@@ -64,6 +65,11 @@ export function plotsOf(town: TownData): Map<string, Plot> {
     n++;
   };
   for (const wall of town.walls) along([...wall.line, ...(wall.closed ? [wall.line[0]] : []), ...wall.towers.map((t) => t.at), ...wall.gates.map((g) => g.at)], wall.thick + ASIDE, false);
-  for (const way of town.streets) along(way.line, way.kind === 'bridge' ? ONWARD : way.width / 2 + ASIDE, way.kind === 'square' || way.kind === 'bridge');
+  for (const way of town.streets) {
+    // The convent enclosure is drawn with the avenue, but extends into the next square.
+    const line = town.year === 1873 && way.id === 'alameda-do-jardim-botanico-1790'
+      ? [...way.line, ...santaAnaTrace.slice(2), ...santaAnaCourt] : way.line;
+    along(line, way.kind === 'bridge' ? ONWARD : way.width / 2 + ASIDE, way.kind === 'square' || way.kind === 'bridge');
+  }
   return plots;
 }

@@ -7,7 +7,7 @@ import { offReach } from '../lib/reach.ts';
 import { EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
 import { Flight, isThere, restBy, standOff, type Around, type Goal, type Pose } from '../lib/Flight.ts';
 import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
-import { cardOf, marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
+import { cardOf, elsewhere, marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const short = (d: number) => ((d + 180) % 360 + 360) % 360 - 180, off = (a: Pose, b: Pose) => Math.hypot(...metresFrom(a.at, b.at));
@@ -58,10 +58,12 @@ for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands
   const modeled = new Set(volumes.map(card));
   for (const [key, p] of Object.entries(list.places!)) {
     const expected = list.of[key] === key && !modeled.has(key) && !signed.has(key) && p.from <= year && year < (p.to ?? Infinity);
-    const pin = marks.find((m) => m.id === key);
-    assert.equal(!!pin?.needsModel, expected, key);
+    const pin = marks.find((m) => m.id === key), then = elsewhere(key, year);
+    // Gone and built over: no mark; a part of a church that stands: no model of its own is missing
+    if (expected && then && !then.at) { assert.equal(pin, undefined, key); continue; }
+    assert.equal(!!pin?.needsModel, expected && !(then?.in && volumes.some((v) => v.site === then.in)), key);
     if (pin) assert.equal(pin.approximate, !p.sure, key);
-    if (expected) assert.deepEqual(pin?.at, p.at);
+    if (expected) assert.deepEqual(pin?.at, then?.at ?? p.at);
   }
   for (const m of marks) for (const l of ['en', 'pt', 'ru'] as const) assert.ok(m.name[l], `${m.id} ${l}`);
 });

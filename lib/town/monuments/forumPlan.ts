@@ -21,3 +21,38 @@ export const COURT_COLUMNS = [
 export const ruinTreads=Array.from({length:5},(_,i)=>({
   a:-4.85+i*.42, b:-4.85+(i+1)*.42, level:-.06+(PORTICO_LEVEL+.06)*i/5,
 }));
+
+export const lateRooms = [[-25,-20.7],[-12.9,-8.8]] as const;
+export const lateBases = [-1,1].flatMap(s=>Array.from({length:9},(_,i)=>i)
+  .filter(i=>(i+s)%4!==0).map(i=>({x:s*21.75,z:-3.65-i*2.82,i})));
+export const forumDice = (n: number) => { let k = Math.imul(n + 7, 0x2c1b3c6d); k = Math.imul(k ^ (k >>> 15), 0x297a2d39); return ((k ^ (k >>> 13)) >>> 0) / 2 ** 32; };
+
+// Horizontal footprints of standing fragments in lateCourt and forumRuin.
+// Keep the break at the back, the steps down and the space between bases.
+type Footprint = readonly [number,number,number,number];
+export const lateFragments:Footprint[]=[
+  ...lateRooms.map(([a,b]):Footprint=>[-31,a-.3,-24.1,b+.3]),
+  [30.3,-24,30.9,-5],[20,-24.3,30.6,-23.7],
+  [-23,-27.4,-4.3,-26.8],[5.5,-27.4,16,-26.8],
+  ...lateBases.map(({x,z}):Footprint=>[x-.31,z-.31,x+.31,z+.31]),
+];
+export const ruinFragments:Footprint[]=[
+  [-31.1,-34.5,BACK_GAP[0],-33.65],[BACK_GAP[1],-34.5,31.1,-33.65],
+  [-31.1,-34.4,-30.2,-2],[30.2,-34.4,31.1,-2],
+  ...AXIS.map((x,i):Footprint=>[x-.61,-.85,x+.61,forumDice(i+40) > .5 ? .49 : 0]),
+  ...COURT_COLUMNS.flatMap(({x,z,height},i):Footprint[]=>
+    height && forumDice(i+5)>.5 ? [[x-.36,z-.36,x+.36,z+.36]] : []),
+  ...[[-14.97,-30.5,-24.5],[-14.97,-22.5,-18.5],[-14.97,-12.5,-6.5],
+      [23.2,-28.5,-24.5],[23.2,-10.5,-6.5]].map(([x,z,b]):Footprint=>[x,z,x+.6,b]),
+];
+
+// Conjectural survival of the east approach in 1000. Keep the 650 landing
+// and 41 cm run. The later bank reaches the stair at about 86.6 m.
+export const ruinApproach=Array.from({length:14},(_,i)=>({
+  // Fan the buried courses around the foot where Rua do Loureiro
+  // crosses the flight. Preserve the centre of each exposed tread.
+  box:[-1.48-.34*Math.max(0,i-10),-35.7-.41*i,1.48+.34*Math.max(0,i-10),
+    i ? -35.7-.41*Math.min(9,i-1) : -34.5] as Footprint,
+  centre:i ? -35.7-.41*(i-.5) : -35.1,
+  level:-.03-.18*i,
+}));

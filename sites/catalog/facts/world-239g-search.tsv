@@ -1,0 +1,22 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+поиск	WebSearch	Dhikr bilad al-Andalus, аль-Узри, Молина, походы 376–377		найдено	library/unknown/articles/arabic-primary/molina.pdf, копия совпала
+поиск	WebSearch	Ибн Изари, том III, قلمرية		найдено	https://archive.org/details/03-3_20200829
+страница	Universidad de Granada	https://digibug.ugr.es/bitstream/handle/10481/33616/Seco.65-66.pdf		проверка на робота	Seco de Lucena, даты взяты у Молины
+страница	Universidad de Granada	https://revistaseug.ugr.es/index.php/meaharabe/article/view/14842		файл не найден на странице	
+страница	UCM	https://revistas.ucm.es/index.php/ANQE/article/download/ANQE9393110025A/3944/4871		прочитано, не сохранено	Cañada Juste даёт 28 июня 987 по португальским анналам
+страница	Universidad de Sevilla	https://revistascientificas.us.es/index.php/HID/article/download/4180/3628		прочитано, не сохранено	пересказ походов 986–987, нового нет
+страница	CSIC	https://digital.csic.es/bitstream/10261/434236/1/Rethoric_destruction.pdf		вместо PDF пришла страница	
+файл	CODOLGA	https://corpus.cirp.es/codolga/files/cartulario_lorvao.pdf		повтор	library/centro/articles/world-239b/nascimento-cartulario-lorvao-codolga.pdf
+файл	UC Digitalis	https://dl.uc.pt/bitstream/10316.2/45607/1/contribuicao_para_o_estudo_da_ceramica_cinzenta.pdf		повтор	library/conimbriga/articles/world-235/figueiredo-1986-ceramica-cinzenta-fina.pdf
+поиск	Digitarq	Livro dos Testamentos, Lorvão, liv. 49, PT/TT/MSML		карточка не найдена	
+поиск	WebSearch	Eminio, British Museum, MAN, RAH, BnF		в этих музеях не найдено	найдена статья Бартлетта с MEC, HSA и частным собранием
+страница	Numista	https://numista.com/563566		не открывалась, видна в выдаче	Гундемар, IMINIO IVSTVS, Pliego 233
+страница	Numisquare	две страницы о Сисебуте из Eminio		404	
+страница	Taylor & Francis	https://www.tandfonline.com/doi/full/10.1080/14614103.2026.2661427		прочитано в браузере	открытый доступ, прямой запрос вернул 403, файл не сохранён
+каталог	Finna	Aeminium, Conimbriga, Coimbra, Lorvao		проверка на робота, 403	
+каталог	DSpace Tartu	Aeminium, Conimbriga, Coimbra		сервер не ответил	
+каталог	LNB, Латвия	Aeminium, Conimbriga, Coimbra		адрес gudra.lnb.lv не найден	
+домены	Финляндия, Эстония, Латвия, Литва	11 доменов, Coimbra, Aeminium, Conimbriga	10	по теме одна сноска	Helsinki, Naming Gods, надпись Конимбриги
+домены	Канада	12 доменов, Coimbra, Aeminium, Conimbriga, Lorvão	4	по теме ничего	
+поиск	WebSearch	пыльца, пойма и устье Мондегу		по Мондегу не найдено	есть диссертация о наносах, 10316/93556
+страница	Estudo Geral	https://estudogeral.uc.pt/handle/10316/93556		доступ не разрешён, не открывалась	

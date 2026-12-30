@@ -1,3 +1,4 @@
+import { lateBases, lateRooms } from './forumPlan.ts';
 // The non-forum parts of the 650 study. All the upper work and the uses of the surviving plots are conjectural.
 // Local axes of the Roman buildings are retained. The church is an independent hypothesis. See sites/catalog/facts/coimbra-650.md.
 import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
@@ -121,7 +122,7 @@ const lateChurch: Builder = (k, _it, ground, detail) => {
 // Inherited court. The north side follows the two rooms of Silva 2015 I pp. 76–80. Even the other Roman shops are conjectural.
 const lateCourt: Builder = (k, _it, ground, detail) => {
   const part = (a: P, b: P, h: number) => fragment(k, ground, detail, a, b, h);
-  for (const [a, b] of [[-25, -20.7], [-12.9, -8.8]]) {
+  for (const [a, b] of lateRooms) {
     k.material = 'rose';
     crate(k, -30.4, -24.6, -1.3, 0.8, a, b);
     for (const z of [a, b]) part([-30.7, z], [-24.3, z], 1.53);
@@ -133,9 +134,8 @@ const lateCourt: Builder = (k, _it, ground, detail) => {
   part([30.6, -24], [20, -24], 1.22);
   part([-23, -27.1], [-4.3, -27.1], 0.88);
   part([5.5, -27.1], [16, -27.1], 1.06);
-  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
-    if ((i + s) % 4 === 0) continue;
-    const x = s * 21.75, z = -3.65 - i * 2.82, y = ground(x, z);
+  for (const {x,z,i} of lateBases) {
+    const y = ground(x, z);
     k.material = 'stoneOld';
     crate(k, x - 0.31, x + 0.31, y - 1.4, y + 0.32, z - 0.31, z + 0.31);
     if (!detail) turned(k, x, z, [[0.24, y + 0.32], [0.2, y + 0.41], [0.19, y + 0.63 + i % 3 * 0.42], [0.001, y + 0.63 + i % 3 * 0.42]], 9);

@@ -242,7 +242,7 @@ export function cloisterSide(f: Facade, len: number, n: number, detail: Detail) 
   for (const u of pairs) {
     f.block(u - 0.44, u + 0.44, 3.62, 4.5, 0, 0.05); kit.material = STONE; f.block(u - 0.3, u + 0.3, 3.76, 4.36, 0.05, 0.1); kit.material = FINE;
     f.block(u - 1.38, u + 1.38, order, 5.7, 0, 0.42); f.block(u - 1.5, u + 1.5, 5.7, top, 0, 0.58);
-    for (const s of [-1, 1]) { const e = u + s * (PAIR + POST / 2), p = f.at(e, 0, 0.13); f.block(e - 0.4, e + 0.4, FLOOR, 1.28, 0, 0.5); turned(kit, p.x, p.z, [[0.34, 1.28], [0.34, 1.42], [0.27, 1.5], [0.225, 4.42], [0.34, 4.6], [0.34, order]], 7, Math.PI / 8); f.block(e - 0.2, e + 0.2, top, 8.74, 0, 0.1); f.block(e - 0.27, e + 0.27, 8.45, 8.7, 0, 0.17); }
+    for (const s of [-1, 1]) { const e = u + s * (PAIR + POST / 2), p = f.at(e, 0, 0.13); f.block(e - 0.4, e + 0.4, FLOOR, 1.28, 0, 0.5); turned(kit, p.x, p.z, [[0.34, 1.28], [0.34, 1.42], [0.27, 1.5], [0.225, 4.42], [0.34, 4.6], [0.34, order]], 7, Math.PI / 8, 'open'); f.block(e - 0.2, e + 0.2, top, 8.74, 0, 0.1); f.block(e - 0.27, e + 0.27, 8.45, 8.7, 0, 0.17); }
     kit.material = 'iron'; f.panel(u - 1.42, u + 1.42, top + 0.9, top + 0.95, 0.5); for (let i = 0; i <= 9; i++) { const e = u - 1.4 + i * 2.8 / 9; f.panel(e - 0.014, e + 0.014, top, top + 0.9, 0.5); } kit.material = FINE;
   }
 }

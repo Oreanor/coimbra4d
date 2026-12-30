@@ -1,5 +1,45 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { readOutlines } from './outlines.mjs';
+import { prazeresPlots } from './prazeres.mjs';
+import { adroSaragoca } from './adroSaragoca.mjs';
+import { colegioNovoFronts } from './colegioNovo.mjs';
+import { montarroioRoofs } from './montarroio.mjs';
+import { olimpioRoofs } from './olimpio.mjs';
+import { largoMatematica } from './largoMatematica.mjs';
+import { becoLoureiro } from './becoLoureiro.mjs';
+import { salvadorStreet } from './salvadorStreet.mjs';
+import { norteReturn } from './norteReturn.mjs';
+import { norteSurvey } from './norteSurvey.mjs';
+import { trindadeLane } from './trindadeLane.mjs';
+import { imprensaLane } from './imprensaLane.mjs';
+import { marmeleiro } from './marmeleiro.mjs';
+import { romalFronts } from './romalFronts.mjs';
+import { ruaoRoof } from './ruao.mjs';
+import { entreMurosRoofs } from './entreMuros.mjs';
+import { pintoAbreuRoofs } from './pintoAbreu.mjs';
+import { calcadaIsabelRoofs } from './calcadaIsabel.mjs';
+import { esperancaRoofs } from './esperanca.mjs';
+import { simoesCastro } from './simoesCastro.mjs';
+import { fornalhinhaRoofs } from './fornalhinha.mjs';
+import { padeirasRoofs } from './padeiras.mjs';
+import { sobreRibas } from './sobreRibas.mjs';
+import { almoxarifeRoofs } from './almoxarife.mjs';
+import { velhaRoofs } from './velha.mjs';
+import { adelinoVeigaRoofs } from './adelinoVeiga.mjs';
+import { direitaRoofs } from './direita.mjs';
+import { santaIsabelRoofs } from './santaIsabel.mjs';
+import { rodriguesRoof } from './rodrigues.mjs';
+import { liceuRoofs } from './liceu.mjs';
+import { pacoCondeRoofs } from './pacoConde.mjs';
+import { corvoRoofs } from './corvo.mjs';
+import { manutencaoRoofs } from './manutencao.mjs';
+import { alegriaRoofs } from './alegria.mjs';
+import { conimbrigaRoofs } from './conimbriga.mjs';
+import { navarroRoofs } from './navarro.mjs';
+import { nogueiraRoofs } from './nogueira.mjs';
+import { figueiraFoz } from './figueiraFoz.mjs';
+import { joaoMachado } from './joaoMachado.mjs';
+import { sofiaCourts } from './sofiaCourts.mjs';
 
 // What was SEEN of the houses of today, laid over what the map says of them: sites/coimbra-timeline/data-in/seen-2026.json, one row a house, by the
 // number of its outline (`no`). Written by eye from the street (nothing measured, nothing copied). Of a row the bake reads
@@ -85,6 +125,46 @@ export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ inc
       on: streetKey(street), edge, ...(KINDS.includes(use) ? { use } : {}),
       ...(front ? { front: { ...front, from: 2026 } } : {}) };
   }
+  montarroioRoofs(result);
+  olimpioRoofs(result);
+  largoMatematica(result);
+  becoLoureiro(result);
+  salvadorStreet(result);
+  norteReturn(result);
+  norteSurvey(result);
+  trindadeLane(result);
+  imprensaLane(result);
+  marmeleiro(result);
+  romalFronts(result);
+  colegioNovoFronts(result);
+  adroSaragoca(result);
+  prazeresPlots(result);
+  if (result[1637]) result[1637] = ruaoRoof(result[1637]);
+  entreMurosRoofs(result);
+  pintoAbreuRoofs(result);
+  calcadaIsabelRoofs(result);
+  esperancaRoofs(result);
+  simoesCastro(result);
+  fornalhinhaRoofs(result);
+  padeirasRoofs(result);
+  sobreRibas(result);
+  almoxarifeRoofs(result);
+  velhaRoofs(result);
+  adelinoVeigaRoofs(result);
+  direitaRoofs(result);
+  santaIsabelRoofs(result);
+  rodriguesRoof(result);
+  liceuRoofs(result);
+  pacoCondeRoofs(result);
+  corvoRoofs(result);
+  manutencaoRoofs(result);
+  alegriaRoofs(result);
+  conimbrigaRoofs(result);
+  navarroRoofs(result);
+  nogueiraRoofs(result);
+  figueiraFoz(result);
+  joaoMachado(result);
+  sofiaCourts(result);
   return result;
 }
 

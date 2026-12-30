@@ -3,6 +3,8 @@ import { atEase, atOnce } from '../breath.ts';
 import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
 import { COMMON } from '../../src/world3d/map/shaders/common.ts';
 import { by, type Level } from './level.ts';
+import { WATER } from '../../cities/environment.ts';
+import { rgb } from '../../cities/climate.ts';
 
 // The Mondego in a dry summer: wide, shallow and slow, over pale sand. The engine's water is a deep blue one in the comic way;
 // here its material gets a shader of its own. What is seen of a river is mostly not its own colour: from the bank it is the sky,
@@ -169,11 +171,12 @@ function* charting(parts: WaterFaces[]): Generator<void, Chart | null> {
   yield;
   for (let seed = 0; seed < all; seed++) {
     if (known[seed]) continue;
-    // one water: from end to end, and which end lies higher (or, level, further south and east: there the Mondego comes from)
+    // On level reaches prefer the upstream direction supplied by the city.
     const { order } = spread(near, [seed]), one = order.at(-1)!, two = spread(near, [one]).order.at(-1)!;
     yield;
     for (const c of order) known[c] = 1;
-    const p = place[one], q = place[two], rise = (height[p] - height[q]) * 1000 + Math.floor(p / wide) - Math.floor(q / wide) + p % wide - q % wide;
+    const p = place[one], q = place[two], rise = (height[p] - height[q]) * 1000 +
+      WATER.upstream[1] * (Math.floor(p / wide) - Math.floor(q / wide)) + WATER.upstream[0] * (p % wide - q % wide);
     const { d: s, order: down } = spread(near, [rise > 0 ? one : two]), long = s[down.at(-1)!], pond = long < 20;
     yield;
     if (!pond) even(near, s, down, long, 50);
@@ -363,8 +366,8 @@ const FRAGMENT = (level: Level, edge: boolean) => /* glsl */ `
     float out_ = vShore - (brook ? 0.42 + 0.25 * uneven : 0.55 + 0.2 * uneven + 0.04 * sin(uClock * 0.9 + 5.0 * uneven));
 
     // Breezes: patches where the water is ruffled, drawn out along the river and slowly going down it; calm between them
-    float broad = texture2D(uRipples, vec2(flow.x - uClock * 0.35, flow.y * 3.1) / 1450.0).a;
-    float patchy = texture2D(uRipples, vec2(flow.x - uClock * 0.3, flow.y * 2.3) / 390.0 + 0.37).a;
+    float broad = texture2D(uRipples, vec2(flow.x - uClock * ${WATER.speed.toFixed(6)}, flow.y * 3.1) / 1450.0).a;
+    float patchy = texture2D(uRipples, vec2(flow.x - uClock * ${(WATER.speed * 6 / 7).toFixed(6)}, flow.y * 2.3) / 390.0 + 0.37).a;
     float breeze = smoothstep(-0.9, 1.1, broad * 0.8 + patchy * 0.55);
     // by the bank and over the shoals it is stiller
     breeze *= 0.25 + 0.75 * smoothstep(1.0, 16.0, vShore);
@@ -390,7 +393,7 @@ const FRAGMENT = (level: Level, edge: boolean) => /* glsl */ `
     vec2 at = p + away * min(h, 2.0) * sqrt(1.0 - under * under) / under + slope * min(h, 1.5) * 1.6;
     float near = 1.0 - smoothstep(16.0, 90.0, dist);
     // the way down and up again: what is red goes first, then what is blue, as in water with a little of the hills' earth in it
-    const vec3 MURK = vec3(0.54, 0.39, 0.55);
+    const vec3 MURK = ${rgb(WATER.absorption)};
     vec3 clear = exp(-MURK * h * (1.0 / under + 1.0));
     // the sun drawn together by the ripples: a net of light over the shallows
     float net = 1.0;
@@ -400,7 +403,7 @@ const FRAGMENT = (level: Level, edge: boolean) => /* glsl */ `
       float line = (1.0 - min(abs(n1) * 0.5, 1.0)) * (1.0 - min(abs(n2) * 0.5, 1.0)); // (two nets, brightest where they cross)
       net += close * sunVis * smoothstep(0.03, 0.2, h) * exp(-h * 1.6) * (1.25 * line * line - 0.27) * min(uSunColor.g, 1.0);
     }`}
-    vec3 murk = moonSurface(vec3(0.042, 0.078, 0.058)) * light;
+    vec3 murk = moonSurface(${rgb(WATER.colour)}) * light;
     // the sand: its grain (looked up twice, once turned, or its pattern would show), the ridges the current leaves on it, and weed where it is deeper, combed down the current
     float grain = max(texture2D(uDetail, at / 9.0).g + texture2D(uDetail, vec2(at.x * 0.8 - at.y * 0.6, at.x * 0.6 + at.y * 0.8) / 12.7).g - 1.0, -0.3) * 0.75 * near;
     float ridge = ripples(at, vec2(0.40, 0.917), 11.0, vec2(0.0)).a * near;

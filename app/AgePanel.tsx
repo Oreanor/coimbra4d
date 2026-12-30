@@ -1,6 +1,7 @@
 'use client';
 
 import type { Lang } from '@/i18n/messages';
+import { localeOf } from '../src/i18n/languages';
 import { AGES, UI, say } from '../lib/texts';
 import { EPOCHS, UNDATED, epochOf, type HouseAge } from '../lib/town/ages';
 import { Panel } from './Panel';
@@ -8,7 +9,7 @@ import { Panel } from './Panel';
 // The houses by their age: a colour to each epoch, every one of them to be left out or looked at alone, and the years of the house that was touched.
 // The colours are on the houses themselves (lib/town/ages.ts).
 
-const number = (n: number, lang: Lang) => n.toLocaleString(lang === 'en' ? 'en-GB' : lang === 'pt' ? 'pt-PT' : 'ru-RU');
+const number = (n: number, lang: Lang) => n.toLocaleString(localeOf(lang));
 const nameOf = (i: number, lang: Lang) => i === 0 ? say(AGES.until, lang, { to: String(EPOCHS[0].to) }) : i === EPOCHS.length - 1 ? say(AGES.after, lang, { from: String(EPOCHS[i - 1].to + 1) }) : `${EPOCHS[i - 1].to + 1}–${EPOCHS[i].to}`;
 /** Touched while all are shown: this one alone; else it comes or goes, and with the last one gone all are there again. */
 export const touched = (shown: readonly boolean[], i: number) => {

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { SIGN_KINDS, type SignKind } from '../../game/poi.ts';
-import { onLangChange, t } from '../../i18n/index.ts';
+import { getLang, onLangChange } from '../../i18n/locale.ts';
+import { signs } from '../../i18n/signs.ts';
 
 /** Match the map chips. Shading and night illumination come from the facade material. */
 export const SIGN_COLORS: Record<SignKind, string> = {
@@ -22,7 +23,7 @@ export function businessSigns() {
       ctx.translate(0, i * h);
       ctx.fillStyle = SIGN_COLORS[kind];
       ctx.fillRect(0, 0, w, h);
-      const text = t(`sign.${kind}`);
+      const text = signs[getLang()][`sign.${kind}`];
       const icon = kind === 'fuel' || kind === 'repair';
       ctx.font = 'bold 84px "Segoe UI", Arial, sans-serif';
       ctx.letterSpacing = kind === 'bank' || kind === 'hotel' ? '11px' : '5px';

@@ -1,4 +1,6 @@
 import { VisibleRanges } from '../visibleRanges.ts';
+import { electricIn } from '../../cities/coimbra/night.ts';
+import { legacyId } from '#city-defaults';
 import * as THREE from 'three';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
@@ -6,7 +8,7 @@ import { SHADOW_LAYER } from '../../src/world3d/map/sunShadow.ts';
 import { WARM_BATCH_SIZE } from '../../src/world3d/map/WarmBatch.ts';
 import { EPOCHS, SIDE as AGE_SIDE, ageMap } from './ages.ts';
 import type { HouseLayer } from './trust.ts';
-import type { Level } from '../looks/level.ts';
+import { SIGHT, type Level } from '../looks/level.ts';
 import type { Ground, Town as TownData } from './city.ts';
 import type { Crew, Hand } from './crew.ts';
 import type { MapReader } from '../maps/reader.ts';
@@ -28,7 +30,7 @@ import { PART, SIDE, plotsOf, type Built, type Plot } from './plots.ts';
 // Workers build them (crew.ts) and the page only hands them to the graphics card, a little a frame; without workers it builds them too, a few milliseconds a frame.
 
 export { SIDE };
-/** from here on a square of the next detail does, m */
+/** from here on a square of the next detail does, m (on the middle level) */
 export const FROM = [0, 260, 900] as const;
 /** … and so much sooner it is made, so that it is there when its turn comes, m */
 const SOONER = 60;
@@ -122,10 +124,16 @@ export class TownView {
   private readonly eye = new THREE.Vector3(NaN);
   private readonly spot = new THREE.Vector3();
   private clock = 0;
+  /** FROM at this level … */
+  private readonly from: readonly number[];
+  /** … and how much more than KEPT there is to be kept for it: what lies round the eye grows by the square */
+  private readonly room: number;
 
   constructor(town: TownData, uniforms: SimpleLitUniforms, ground: Ground, help: Help = {}) {
     this.paint = paintBox(uniforms, help.level); this.data = town; this.ground = ground; this.help = help;
-    if (!Array.isArray(this.paint)) this.paint.uniforms.uModern.value = town.year >= 1900 ? 1 : 0;
+    const sight = SIGHT[help.level ?? 'medium']; this.from = FROM.map((d) => d * sight); this.room = Math.max(1, sight ** 2);
+    const electric = town.lighting?.electric ?? ((!town.cityId || town.cityId === legacyId) && electricIn(town.year));
+    if (!Array.isArray(this.paint)) this.paint.uniforms.uModern.value = electric ? 1 : 0;
     this.water = fountainMaterial(uniforms);
     const lights = lightsFor(town, ground, help.solids);
     if (lights.length && !Array.isArray(this.paint)) {
@@ -542,14 +550,14 @@ export class TownView {
       // (as long as nobody has said where the eye is, everything is near, and nothing so near that all of it must be seen)
       const far = this.away(root);
       if (want(root, 0, far)) there++; else lacking++;
-      if ((!this.farLeft || this.help.reader) && far > FROM[2]) { show(root); continue; }
+      if ((!this.farLeft || this.help.reader) && far > this.from[2]) { show(root); continue; }
       let whole = true;
-      for (const middle of root.under) if (!want(middle, far > FROM[2] ? 3 : 1, this.away(middle))) { whole = false; if (far <= FROM[2]) lacking++; } else if (far <= FROM[2]) there++;
-      if (far > FROM[2] || !whole) { show(root); if (far > FROM[2]) continue; }
+      for (const middle of root.under) if (!want(middle, far > this.from[2] ? 3 : 1, this.away(middle))) { whole = false; if (far <= this.from[2]) lacking++; } else if (far <= this.from[2]) there++;
+      if (far > this.from[2] || !whole) { show(root); if (far > this.from[2]) continue; }
       for (const middle of root.under) {
         const away = somewhere ? this.away(middle) : Infinity;
-        let all = away <= FROM[1];
-        if (away <= FROM[1] + SOONER) for (const n of middle.under) if (!want(n, 2, this.away(n))) all = false;
+        let all = away <= this.from[1];
+        if (away <= this.from[1] + SOONER) for (const n of middle.under) if (!want(n, 2, this.away(n))) all = false;
         if (whole) if (all) middle.under.forEach(show); else show(middle);
       }
     }
@@ -567,9 +575,9 @@ export class TownView {
     return changed;
   }
   private forget() {
-    if (this.near <= KEPT && this.nearBytes <= KEPT_BYTES) return;
+    if (this.near <= KEPT * this.room && this.nearBytes <= KEPT_BYTES * this.room) return;
     for (const n of [...this.nodes.values()].filter(it => !it.detail && it.state === 'up' && it.used !== this.clock).sort((a,b) => a.used - b.used)) {
-      if (this.near <= KEPT && this.nearBytes <= KEPT_BYTES) break;
+      if (this.near <= KEPT * this.room && this.nearBytes <= KEPT_BYTES * this.room) break;
       this.drop(n);
     }
   }

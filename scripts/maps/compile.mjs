@@ -3,7 +3,7 @@ import { posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { pack, packAsync } from './pack.mjs';
-import { availableParallelism, totalmem } from 'node:os';
+import { freemem } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import ts from 'typescript';
 import meshopt from 'meshoptimizer';
@@ -14,9 +14,10 @@ import { streetInputs } from './streets.mjs';
 import { MONUMENTS } from '../../lib/town/monuments/index.ts';
 import { PAINTS, plotsOf } from '../../lib/town/squares.ts';
 import { unpack } from '../../lib/town/unpack.ts';
+import { jobsFor } from '../heavy.mjs';
 import { drawing } from './draw.mjs';
 import { yardsOf } from '../../lib/town/yards.ts';
-import { assetFile, cache, hash, output, readState, signature } from './inputs.mjs';
+import { assetFile, assets, cache, hash, output, readState, signature } from './inputs.mjs';
 import { landscape } from './land.mjs';
 
 const townPath = 'lib/town/', registry = townPath + 'monuments/index.ts';
@@ -140,7 +141,7 @@ async function parallel(town, relief, jobs, plots, receive) {
     return n + (1 + items.length + lines.length) * [5,2,1][detail];
   }, 0);
   const x = job => { const p = plots.get(job.keys[0]); return p.i * (1 << p.detail); };
-  const count = Math.min(3, availableParallelism() - 1, Math.floor(totalmem() / (4 * 1024 ** 3)));
+  const count = Math.min(3, Number(process.env.COIMBRA_JOBS) || jobsFor(freemem()));
   if (count < 2 || jobs.length < 300) return false;
   const strips = Array.from({ length: count }, () => []);
   const total = jobs.reduce((n,job) => n + weight(job), 0);
@@ -173,11 +174,11 @@ async function squares(town, terrain, io) {
     house: graph(townPath + 'houses.ts', [townPath + 'halls.ts', townPath + 'pavilion.ts']),
     hall: graph(townPath + 'halls.ts'), pavilion: graph(townPath + 'pavilion.ts'),
     wall: graph(townPath + 'walls.ts'), way: [graph(townPath + 'ways.ts'), graph('scripts/maps/streets.mjs')],
-    draw: await drawings(graph),
+    draw: town.cityId && process.env.CITY_BUILD ? {} : await drawings(graph),
   };
   // unpack may adjust a monument's dimensions. Hash the resulting objects, not the
   // whole archive or list positions. Inserting a house must not renumber the cache.
-  graph(registry);
+  if (!process.env.CITY_BUILD) graph(registry);
   graph(townPath + 'palette.ts');
   graph(townPath + 'unpack.ts');
   const inputs = plotInputs(town, plots, versions);
@@ -248,7 +249,7 @@ export async function compile(snapshot, key, grid) {
   const io = storage(key);
   const terrain = await landscape(snapshot, grid, io);
   const terrainSources = { ...io.sources };
-  const town = await unpack(io.source('public' + snapshot.town));
+  const town = await unpack(io.source(assets + snapshot.town));
   if (town.year !== snapshot.year) throw new Error('Wrong snapshot ' + snapshot.id);
   const input = signature([io.graph(townPath + 'yards.ts'), yardInput(town)]), previous = io.previous.yards;
   const reuse = previous?.input === input && io.keep(previous.file);

@@ -55,7 +55,7 @@
 |---|---|---:|---:|---:|---|
 | [Igreja de Nossa Senhora de Lurdes, Montes Claros](../../data/cards/igreja-de-lurdes.json) (igreja-de-lurdes) | card | 4 | 0 | 3 | Paróquia de Nossa Senhora de Lurdes |
 | [Igreja de São Bartolomeu](../coimbra-timeline/cards/list-town.json) (igreja-de-sao-bartolomeu) | candidate | 0 | 2 | 70 | — |
-| [Igreja de São Bento](../../data/cards/igreja-de-sao-bento.json) (igreja-de-sao-bento) | card | 5 | 4 | 31 | Ordem de São Bento &#124; Universidade de Coimbra |
+| [Igreja de São Bento](../../data/cards/sao-bento-church.json) (igreja-de-sao-bento) | card | 5 | 4 | 31 | Ordem de São Bento &#124; Universidade de Coimbra |
 | [Igreja de São Cristóvão](../coimbra-timeline/cards/list-town.json) (igreja-de-sao-cristovao) | candidate | 0 | 0 | 59 | — |
 | [Igreja de São José](../../data/cards/igreja-de-sao-jose.json) (igreja-de-sao-jose) | card | 6 | 0 | 22 | Paróquia de São José, Diocese de Coimbra |
 | [Igreja de São Pedro](../coimbra-timeline/cards/list-town.json) (igreja-de-sao-pedro) | candidate | 0 | 0 | 156 | — |

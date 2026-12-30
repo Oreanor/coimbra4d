@@ -65,8 +65,9 @@ test('courts have a floor and no imaginary roof, while the adjacent range stays 
     if (!courts) continue;
     const floor = m.floor ?? 90;
     const solids = new Solids({ houses: [], walls: [], monuments: [{ ...m, at: [0, 0], turn: 180, floor }] });
-    for (const { box: [l, t, r, b], level } of courts) {
-      const x = (l + r) / 2, z = (t + b) / 2;
+    for (const { box: [l, t, r, b], level, centre } of courts) {
+      const x = (l + r) / 2, z = centre ?? (t + b) / 2;
+      assert.ok(z > t && z < b, m.id);
       assert.equal(solids.top(toLngLat(x, z), () => floor), null, m.id);
       assert.equal(solids.raisedFloor(x, z, null), floor + level, m.id);
     }

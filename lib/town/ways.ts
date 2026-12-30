@@ -1,3 +1,6 @@
+import { BANK_RUN, bankRise, fitBrookBanks } from './bridgeBanks.ts';
+import { inRing } from '../../src/geometry/planar.ts';
+import { coimbraBridge } from '../../cities/coimbra/bridges.ts';
 import { carriedOn, isViaduct, viaduct, viaductSpan } from './monuments/viaduct.ts';
 import { EARLY_TOWER, PARAPET_OVERHANG, PORTAGEM_WALL, portagemFork, portagemWalk, westSill } from './monuments/portagem.ts';
 import { earlyArches, MANUELINE_GATE, manuelineArches, type Arch } from './monuments/mondego.ts';
@@ -8,6 +11,7 @@ import { isRailway, rails } from './monuments/rails.ts';
 import { tramRails, tramSection } from './monuments/tram.ts';
 import { dinisPaving, monumentalSteps } from './monuments/dinis.ts';
 import { feira1395 } from './monuments/praca1395.ts';
+import { santaAnaClose } from './monuments/santaAnaClose.ts';
 import * as THREE from 'three';
 import { v3, type MeshKit, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
 import { edges, merlonRow } from '../../src/world3d/landmarks/fortParts.ts';
@@ -18,7 +22,7 @@ import { archHole, chance, clamp, mix, pathOf, pierced, railing, reveal, voussoi
 import { junctionsOf } from './junctions.ts';
 import { StreetIndex, boxOf, meet, type Box } from './streetIndex.ts';
 import { stairProfile, isStreet, STREET_SKIRT, streetGrade, hillLane } from './streetGrade.ts';
-import { pavingRank, courseOf, roomOf, eased, liftOf, pavingOf, pavingsOf, seedOf, type Paving, type Pavings, type Pattern } from './paving.ts';
+import { pavingRank, courseOf, roomOf, eased, LIFT, liftOf, pavingOf, pavingsOf, seedOf, type Paving, type Pavings, type Pattern } from './paving.ts';
 import { waterIn } from './years.ts';
 
 export { pavingOf };
@@ -61,11 +65,11 @@ function bedOf(ground: Ground, up: number, c: number, low = up * 0.4): Ground {
  * Strips laid along a path from `a` to `b`; `y(s, x, z)`: the bed's height; `skirt`: how far its sides go down. `on`: another way's roadway lies here;
  * `under`: another way lies over this one. `fit`: it goes with the land, lifted where a ridge would come through, one length where the land is flat.
  */
-function ribbon(kit: MeshKit, path: Path, strips: readonly Strip[], a: number, b: number, step: number, y: (s: number, x: number, z: number) => number, skirt: number, seed = 0, { on, under, base, fit = 0, room = null }: { /** how much of its width there is between the houses */ room?: ReturnType<typeof roomOf>; on?: (x: number, z: number) => boolean; under?: (x: number, z: number) => boolean; base?: Ground; /** how near the land may come, m */ fit?: number } = {}) {
+function ribbon(kit: MeshKit, path: Path, strips: readonly Strip[], a: number, b: number, step: number, y: (s: number, x: number, z: number, u: number) => number, skirt: number, seed = 0, { on, under, base, fit = 0, room = null }: { /** how much of its width there is between the houses */ room?: ReturnType<typeof roomOf>; on?: (x: number, z: number) => boolean; under?: (x: number, z: number) => boolean; base?: Ground; /** how near the land may come, m */ fit?: number } = {}) {
   const meets = (s: number, u: number) => { const p = path.spot(s); return on!(p.x + p.nx * u, p.z + p.nz * u); }, walks = on ? strips.filter((s) => s.low).map((s) => (s.u0 + s.u1) / 2) : [];
   // shorter lengths where a pavement leaves off, so that it does so in the right place
   let ss = path.cuts(a, b, step).flatMap((s, i, all) => { const e = all[i + 1]; return e !== undefined && walks.some((u) => meets(s, u) !== meets(e, u)) ? [0, 1, 2, 3].map((k) => s + (e - s) * k / 4) : [s]; });
-  const us = [strips[0].u0, ...strips.map((s) => s.u1)], place = (s: number, u0: number) => { const p = path.spot(s), r = room?.(s), u = r ? r.mid + u0 * r.share : u0, x = p.x + p.nx * u, z = p.z + p.nz * u; return v3(x, y(s, x, z), z); }, over = (p: V3, h: number) => v3(p.x, p.y + h, p.z);
+  const us = [strips[0].u0, ...strips.map((s) => s.u1)], place = (s: number, u0: number) => { const p = path.spot(s), r = room?.(s), u = r ? r.mid + u0 * r.share : u0, x = p.x + p.nx * u, z = p.z + p.nz * u; return v3(x, y(s, x, z, u), z); }, over = (p: V3, h: number) => v3(p.x, p.y + h, p.z);
   let bed = ss.map((s) => us.map((u) => place(s, u))), low = ss.slice(1).map((e, i) => { const m = path.spot((ss[i] + e) / 2); return strips.map((s) => { const u = (s.u0 + s.u1) / 2; return !!s.low && !!on?.(m.x + m.nx * u, m.z + m.nz * u); }); });
   if (fit) {
     // (half as much again: a ridge need not run through the very middle)
@@ -134,7 +138,6 @@ function ribbon(kit: MeshKit, path: Path, strips: readonly Strip[], a: number, b
 
 // ── streets ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const inside = ([x, z]: P, ring: readonly P[]) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = [ring[i], ring[j]]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) odd = !odd; } return odd; };
 /** What the ways near this one do to it: `on`: a place is on another's roadway, there a pavement and its kerb leave off; `under`: another, greater way lies over it there. */
 const SPANS = new WeakMap<Ground, WeakMap<Street, Span>>();
 type Neighbour = { o: Street; box: Box; square: boolean; path: Path; half: number };
@@ -165,22 +168,63 @@ function neighbours(way: Street, others: readonly Street[], plan: Pavings) {
   layout.found.set(way, result);
   return result;
 }
-function spanned(o: Street, ground: Ground, others: readonly Street[]): Span { let of = SPANS.get(ground); if (!of) SPANS.set(ground, of = new WeakMap()); let b = of.get(o); if (!b) of.set(o, b = bridgeKind(o).span(o, ground, others)); return b; }
+function spanned(way: Street, ground: Ground, others: readonly Street[]): Span {
+  let spans = SPANS.get(ground);
+  if (!spans) SPANS.set(ground, spans = new WeakMap());
+  let span = spans.get(way);
+  if (!span) {
+    span = bridgeKind(way).span(way, ground, others);
+    spans.set(way, span);
+  }
+  return span;
+}
+
+function nearWay({ box }: Neighbour, x: number, z: number, padding: number) {
+  return x > box[0] - padding && x < box[2] + padding &&
+    z > box[1] - padding && z < box[3] + padding;
+}
+
+function holds(n: Neighbour, x: number, z: number, padding: number) {
+  if (!nearWay(n, x, z, padding)) return false;
+  return n.square ? inRing(x, z, n.o.line) : n.path.nearest([x, z]).away < n.half + padding;
+}
+
+/** A causeway replaces the road below. A high modern deck leaves room for cross traffic. */
+function coveredByBridge(way: Street, bridges: Span[], ground: Ground) {
+  const path = way.kind === 'square' ? null : courseOf(way);
+  function across(bridge: Span, s: number, x: number, z: number) {
+    if (!path) return true;
+    const p = bridge.path.spot(s), q = path.spot(path.nearest([x, z]).s);
+    return Math.abs(p.tx * q.tx + p.tz * q.tz) < 0.88 * Math.hypot(p.tx, p.tz) * Math.hypot(q.tx, q.tz);
+  }
+  return (x: number, z: number) => {
+    for (const bridge of bridges) {
+      const { s, away } = bridge.path.nearest([x, z]);
+      if (away >= bridge.half(s) + 0.6) continue;
+      // The clamped endpoint includes the street behind the apron at Portagem.
+      if (bridge.way.id === 'ponte-de-santa-clara' && !s) continue;
+      const up = bridge.deck(s) - ground(x, z);
+      if (!(up > 0.12)) continue;
+      if (up > 2.6 && bridge.way.from >= 1950) {
+        if (up > 4.5 && isViaduct(bridge.way.id)) continue;
+        if (across(bridge, s, x, z)) continue;
+      }
+      return true;
+    }
+    return false;
+  };
+}
+
 function meeting(way: Street, others: readonly Street[], ground: Ground, plan: Pavings) {
   const { near, bridges } = neighbours(way, others, plan);
-  const at = ({ box: b }: (typeof near)[number], x: number, z: number, by: number) => x > b[0] - by && x < b[2] + by && z > b[1] - by && z < b[3] + by, rank = pavingRank;
-  const bus = way.id.startsWith('metrobus-');
-  const greater = near.filter(({ o }) => o.kind !== 'bridge' && o.kind !== 'steps' && (rank(o) > rank(way) || (!bus && rank(o) === rank(way) && o.id > way.id)));
-  // a bridge goes on over the land as a causeway: the street under it is not there
-  const over = bridges.map(o => spanned(o, ground, others));
-  // (but what runs across under a deck on piers, high enough to go through, is)
-  const mine = way.kind === 'square' ? null : courseOf(way), across = (b: Span, s: number, x: number, z: number) => { if (!mine) return true; const p = b.path.spot(s), q = mine.spot(mine.nearest([x, z]).s); return Math.abs(p.tx * q.tx + p.tz * q.tz) < 0.88 * Math.hypot(p.tx, p.tz) * Math.hypot(q.tx, q.tz); };
-  const bridged = (x: number, z: number) => over.some((b) => { const { s, away } = b.path.nearest([x, z]); if (away >= b.half(s) + 0.6) return false;
-    // A clamped endpoint also catches the street BEHIND the deck.
-    // Keep that surface continuous under the apron at Portagem.
-    if (b.way.id === 'ponte-de-santa-clara' && !s) return false;
-    const up = b.deck(s) - ground(x, z); return up > 0.12 && !(up > 2.6 && b.way.from >= 1950 && (up > 4.5 && isViaduct(b.way.id) || across(b, s, x, z))); });
-  const holds = (n: (typeof near)[number], x: number, z: number, by: number) => at(n, x, z, by) && (n.square ? inside([x, z], n.o.line) : n.path.nearest([x, z]).away < n.half + by), loose = new Map(near.map((n) => [n, bare(plan.get(n.o)!)]));
+  const bus = way.id.startsWith('metrobus-'), rank = pavingRank(way);
+  const greater = near.filter(({ o }) => {
+    if (o.kind === 'bridge' || o.kind === 'steps') return false;
+    const other = pavingRank(o);
+    return other > rank || (!bus && other === rank && o.id > way.id);
+  });
+  const bridged = coveredByBridge(way, bridges.map(o => spanned(o, ground, others)), ground);
+  const loose = new Map(near.map((n) => [n, bare(plan.get(n.o)!)]));
   // From afar, the separate ribbons take the place of the junction net.
   // Lay a reserved lane on the grade of the carriageway it shares.
   const roads = bus ? near.filter(n => plan.get(n.o)!.way === 'asphalt') : [];
@@ -188,7 +232,7 @@ function meeting(way: Street, others: readonly Street[], ground: Ground, plan: P
   function sharedGrade(x: number, z: number) {
     let high = ground(x,z);
     for (const n of roads) {
-      if (!at(n,x,z,1)) continue;
+      if (!nearWay(n, x, z, 1)) continue;
       const { s, away } = n.path.nearest([x,z]);
       if (away > n.o.width/2+1) continue;
       let grade = grades.get(n.o);
@@ -205,13 +249,22 @@ function meeting(way: Street, others: readonly Street[], ground: Ground, plan: P
   }
   return {
     /** the ground here is another way's bare earth or gravel: how high that lies over the land; null: it is paved, or no way at all */
-    soft: (x: number, z: number, by = 0) => { let up: number | null = null; for (const n of near) if (holds(n, x, z, by)) { if (!loose.get(n)) return null; up = Math.max(up ?? 0, liftOf(n.o, 0)); } return up; },
-    on: (x: number, z: number, by = 0) => near.some((n) => at(n, x, z, by) && (n.square ? inside([x, z], n.o.line) : n.path.nearest([x, z]).away < n.half + by)),
+    soft(x: number, z: number, by = 0) {
+      let up: number | null = null;
+      for (const n of near) {
+        if (!holds(n, x, z, by)) continue;
+        if (!loose.get(n)) return null;
+        up = Math.max(up ?? 0, liftOf(n.o, 0));
+      }
+      return up;
+    },
+    on: (x: number, z: number, by = 0) => near.some(n => holds(n, x, z, by)),
     bridged, sharedGrade,
     under: (x: number, z: number) => bridged(x, z) || greater.some((n) => {
-      if (!at(n, x, z, 0)) return false;
+      if (!nearWay(n, x, z, 0)) return false;
+      if (n.square && !inRing(x, z, n.o.line)) return false;
       const { s, away } = n.path.nearest([x, z]);
-      if (n.square) return inside([x, z], n.o.line) && away > .25;
+      if (n.square) return away > .25;
       // The rounded mouth of Travessa covers the cross street too. Leaving
       // both surfaces exposed there cuts triangular holes in the asphalt.
       const cap = way.id.startsWith('rua-martins-de-carvalho') && n.o.id === 'travessa-martins-de-carvalho';
@@ -228,7 +281,7 @@ const bare = (p: Paving) => !p.side && !p.slabs && (p.way === 'earth' || p.way =
 function frayed(kit: MeshKit, path: Path, k: 1 | -1, p: Paving, half: number, bed: Ground, up: number, detail: Detail, seed: number, soft: (x: number, z: number, by?: number) => number | null, room: ReturnType<typeof roomOf>) {
   const end = k > 0 ? path.length : 0, e = path.spot(end), place = (d: number, u0: number): P => { const r = room?.(end + Math.min(0, d) * k), u = r ? r.mid + u0 * r.share : u0; if (d > 0) return [e.x + e.nx * u + e.tx * d * k, e.z + e.nz * u + e.tz * d * k]; const q = path.spot(end + d * k); return [q.x + q.nx * u, q.z + q.nz * u]; };
   const far = clamp(half * 0.8, 1.4, 3.6), wide = [0.55, 1.1][detail] ?? 2, back = Math.min(path.length * 0.45, half + 14), wave = (n: number, u: number) => { const i = Math.floor(u), t = u - i, s = t * t * (3 - 2 * t); return chance(seed + n, i) * (1 - s) + chance(seed + n, i + 1) * s; };
-  const top = ([x, z]: P, over: number) => { const s = soft(x, z); return v3(x, bed(x, z) + (s === null ? 0 : Math.max(0, s * [1, 2.5, 6][detail] - up)) + over, z); };
+  const top = ([x, z]: P, over: number) => { const s = soft(x, z); return v3(x, bed(x, z) + (s === null ? 0 : Math.max(0, s * LIFT[detail] - up)) + over, z); };
   const lay = (material: string, u0: number, u1: number, from: number, long: number, over: number) => { kit.material = material; const n = Math.max(1, Math.ceil(long / 1.3)); for (let i = 0; i < n; i++) { const [a, b] = [from + long * i / n, from + long * (i + 1) / n]; kit.quad(top(place(a, u0), over), top(place(b, u0), over), top(place(b, u1), over), top(place(a, u1), over), UP); } };
   /** where, along a row of stones, the way itself leaves off: at the edge of what it runs into, or at its own end */
   const edge = (u: number) => { if (soft(...place(0, u)) === null) return 0; for (let d = -0.4; d > -back; d -= 0.4) if (soft(...place(d, u)) === null) return d; return null; };
@@ -453,7 +506,7 @@ function square(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
 // ── bridges ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** `from`, `to`: where the way's own line begins and ends on `path`, which goes on by the ways up to the bridge; `half`: half its breadth. */
-type Span = { way: Street; path: Path; W: number; L: number; from: number; to: number; half: (s: number) => number; deck: (s: number) => number; bed: ReturnType<typeof bedUnder> };
+type Span = { way: Street; path: Path; W: number; L: number; from: number; to: number; half: (s: number) => number; deck: (s: number, u?: number) => number; bed: ReturnType<typeof bedUnder> };
 /** A bridge's line and heights, from its way and the land; `others`: the ways round it. */
 type ToSpan = (way: Street, ground: Ground, others?: readonly Street[]) => Span;
 // A pier or tower can straddle the shoreline even with its centre on dry land.
@@ -486,6 +539,7 @@ function onward(line: readonly P[], others: readonly Pick<Street, 'kind' | 'line
   }
   return out;
 }
+const BANK_TRANSITION = 7;
 /**
  * A level bridge. At either end it goes on over the land until the land has come up to it (`slopes`: how steeply it comes down to meet it, first and last end).
  * `beyond`: how far it goes on at its last end, where that is known; `before`: how far at least at its first (a tower stands there).
@@ -505,17 +559,11 @@ function levelSpan(way: Street, ground: Ground, level: number, slopes: readonly 
   // the level roadway. Ease just the city end up to that bank, finishing
   // before the tower so the datum of every arch stays unchanged.
   const approach = way.id === 'ponte-afonsina' ? from - 2 * EARLY_TOWER : way.id === 'ponte-romana' ? from : 0;
-  const run = Math.min(7, approach);
-  let rise = 0;
-  if (run > 2 && first.y === D) {
-    const p = path.spot(0), rim = way.id === 'ponte-afonsina' ? PORTAGEM_WALL : 0.45;
-    for (const k of [-1, -0.5, 0, 0.5, 1]) {
-      const u = k * (wide(0) - rim);
-      rise = Math.max(rise, ground(p.x + u * p.nx, p.z + u * p.nz) + 0.06 - D);
-    }
-    rise = Math.min(rise, run * 0.1);
-  }
-  const deck = (s: number) => rise && s < run ? D + rise * (1 - s / run)
+  const run = Math.min(BANK_TRANSITION, approach);
+  const banked = way.id === 'ponte-afonsina';
+  const rise = run > 2 && first.y === D
+    ? bankRise(path, ground, D, run, wide(0) - (banked ? PORTAGEM_WALL : 0.45), banked) : null;
+  const deck = (s: number, u = 0) => rise && s < run ? D + rise(u) * (1 - s / run)
     : Math.min(D, first.y + first.slope * s, last.y + last.slope * (L - s));
   // A chord across the break of slope cuts into the road by several cm.
   // Keep the same stations for the roadway, kerbs and masonry.
@@ -531,16 +579,33 @@ function levelSpan(way: Street, ground: Ground, level: number, slopes: readonly 
   }
   return { way, path, W: way.width, L, from, to, half: wide, deck, bed: bedUnder(path, ground, wide) };
 }
+function deckPaving(way: Street, width: number, year: number) {
+  return pavingOf(way.id.startsWith('local/') ? { ...way, width } : { kind: 'bridge', width }, year);
+}
 /** The roadway on a bridge, with what it is paved with in its year. */
 function roadOn(kit: MeshKit, b: Span, detail: Detail, year: number, wide: number, step: number, from = 0, to = b.L) {
-  ribbon(kit, b.path, stripsOf(pavingOf({ kind: 'bridge', width: wide }, year), wide, detail), from, to, step, (s) => b.deck(s) + 0.02, 0.2, seedOf(b.way.id));
+  const strips = stripsOf(deckPaving(b.way, wide, year), wide, detail);
+  const surface = (s: number, _x: number, _z: number, u: number) => b.deck(s, u) + 0.02;
+  const seed = seedOf(b.way.id);
+  // Only the sloping entrance twists across the road. Subdivide its paving
+  // without adding joints to the parapets, arches or the rest of the deck.
+  if (!from && b.way.id === 'ponte-afonsina' && [-wide / 2, wide / 2].some(u => b.deck(0, u) !== b.deck(0))) {
+    const end = Math.min(to, BANK_TRANSITION, b.from - 2 * EARLY_TOWER);
+    if (end > 0) {
+      const bank = strips.flatMap(strip => strip.u0 < 0 && strip.u1 > 0
+        ? [{ ...strip, u1: 0 }, { ...strip, u0: 0 }] : [strip]);
+      ribbon(kit, b.path, bank, from, end, 0.25, surface, 0.2, seed);
+      from = end;
+    }
+  }
+  if (to > from) ribbon(kit, b.path, strips, from, to, step, surface, 0.2, seed);
 }
 /** A place beside the line: `d` to its right, at a height. */
 const beside = (b: Span, s: number, y: number, d: number) => { const p = b.path.spot(s); return v3(p.x + p.nx * d, y, p.z + p.nz * d); };
 /** The two faces of a length of a bridge, looking out, with the roadway's height at their two ends. */
 function facesOf(kit: MeshKit, b: Span, a: number, e: number, half: (s: number) => number = b.half) {
   // u runs with the line on its right-hand side, against it on the left
-  return [[a, e, 1], [e, a, -1]].map(([s, t, k]) => { const p = beside(b, s, 0, k * half(s)), q = beside(b, t, 0, k * half(t)), l = p.distanceTo(q), u = q.clone().sub(p).divideScalar(l); return { f: facade(kit, (p.x + q.x) / 2, (p.z + q.z) / 2, -u.z, u.x), y0: b.deck(s), y1: b.deck(t), h: l / 2 }; });
+  return [[a, e, 1], [e, a, -1]].map(([s, t, k]) => { const p = beside(b, s, 0, k * half(s)), q = beside(b, t, 0, k * half(t)), l = p.distanceTo(q), u = q.clone().sub(p).divideScalar(l); return { f: facade(kit, (p.x + q.x) / 2, (p.z + q.z) / 2, -u.z, u.x), y0: b.deck(s, k * half(s)), y1: b.deck(t, k * half(t)), h: l / 2 }; });
 }
 /** Plain walls under the roadway from `a` to `e`, down into the ground. */
 function solid(kit: MeshKit, b: Span, a: number, e: number, material: string, half?: (s: number) => number) {
@@ -558,7 +623,7 @@ function parapets(kit: MeshKit, b: Span, a: number, e: number, step: number, h: 
     const [s, t] = [ss[i], ss[i + 1]], m = b.path.spot((s + t) / 2);
     for (const k of sides) {
       const o = v3(m.nx * k, 0, m.nz * k);
-      const at = (q: number, y: number, d: number) => beside(b, q, b.deck(q) + y, k * (b.half(q) + PARAPET_OVERHANG - d));
+      const at = (q: number, y: number, d: number) => beside(b, q, b.deck(q, k * b.half(q)) + y, k * (b.half(q) + PARAPET_OVERHANG - d));
       // Coimbra Medieval, Ponte Real: splayed coping above coursed ashlar.
       const close = s < a + 7 || t > e - 7 || (s < b.from + 14 && t > b.from);
       const stone = afonsine ? 'wallDressed' : 'wallCrest';
@@ -1996,16 +2061,18 @@ function pedroInes(kit: MeshKit, b: Span, detail: Detail) {
     pier(kit, b, s, 1.4, 3.3, b.deck(s) - 0.9, 'round', detail, 0, offset);
   }
 }
-/** Any other bridge, over a brook or a road: stone arches till the 1870s, a flat deck after. */
+/** Only legacy bridges infer the structure from the construction date. */
+const concreteDeck = (way: Street) => way.bridgeStyle ? way.bridgeStyle === 'concrete-deck' : way.from >= 1875;
 const smallSpan: ToSpan = (way, ground, others) => {
-  if (way.from >= 1875) return spanOf(way, ground, null);
+  if (concreteDeck(way)) return spanOf(way, ground, null);
   // over a brook: a man's height over its bed and a step over the higher bank; carts went over it, so the way up is long and easy
   const path = pathOf(way.line), [a, m, b] = [0, 0.5, 1].map((t) => { const p = path.spot(path.length * t); return ground(p.x, p.z); });
-  return levelSpan(way, ground, Math.max(m + 2.6, Math.max(a, b) + 0.7), [0.1, 0.1], others);
+  const span = levelSpan(way, ground, Math.max(m + 2.6, Math.max(a, b) + 0.7), [0.1, 0.1], others);
+  return { ...span, ...fitBrookBanks(span.path, ground, span.deck) };
 };
 function small(kit: MeshKit, b: Span, detail: Detail, year: number) {
   const { L, W, way } = b;
-  if (way.from < 1875) {
+  if (!concreteDeck(way)) {
     const l = b.to - b.from, n = Math.max(1, Math.round(l / 9)), a = Math.min(2.5, l * 0.14), thick = n > 1 ? 1.8 : 0.6;
     arched(kit, b, alike(b, b.from + a, b.to - a, n, thick, 0.55), { face: way.from < 500 ? 'wallFoot' : 'wallRough', trim: 'stoneOld', nose: { thick } }, detail, year);
     parapets(kit, b, 0, L, 4, 0.8, 0.35, detail);
@@ -2019,23 +2086,31 @@ function small(kit: MeshKit, b: Span, detail: Detail, year: number) {
   haunched(kit, b, [0, L], [-W * 0.3, W * 0.3], 0.5, [0.95, 0.95], 'concrete', 2); underside(kit, b, W, -0.3, 'concrete', 10); slabEdge(kit, b, W, 0.3, 'concrete', 10); roadOn(kit, b, detail, year, W - 0.02, 6);
   kit.material = 'iron'; for (const k of [-1, 1]) bridgeRail(kit, b.path.cuts(0, L, 6).map((s) => beside(b, s, b.deck(s) + 0.13, k * (W / 2 - 0.15))), 1, detail);
 }
-/** Which bridge it is: by its name where its time alone does not tell, else by the year it was built in and its length. */
-export function bridgeKind({ id, from, line }: Pick<Street, 'id' | 'from' | 'line'>): { span: ToSpan; draw: (kit: MeshKit, b: Span, detail: Detail, year: number) => void } {
-  if (isViaduct(id)) return { span: viaductSpan, draw: viaduct };
-  if (isPortela(id)) return { span: viaductSpan, draw: portela };
-  if (/a[cç]ude|weir/i.test(id)) return { span: acudeSpan, draw: acude };
-  if (/pedro|ines|inês/i.test(id)) return { span: pedroInesSpan, draw: pedroInes };
-  if (/rainha|europa|isabel/i.test(id)) return { span: rainhaSpan, draw: rainha };
-  if (pathOf(line).length < 110 || from >= 1970) return { span: smallSpan, draw: small };
-  return from < 1000 ? { span: romanSpan, draw: roman } : from < 1400 ? { span: afonsineSpan, draw: afonsine } : from < 1800 ? { span: manuelineSpan, draw: manueline } : from < 1920 ? { span: ironSpan, draw: iron } : { span: santaClaraSpan, draw: santaClara };
+type BridgeBuilder = { span: ToSpan; draw: (kit: MeshKit, b: Span, detail: Detail, year: number) => void };
+const bridges: Record<ReturnType<typeof coimbraBridge>, BridgeBuilder> = {
+  viaduct: { span: viaductSpan, draw: viaduct },
+  portela: { span: viaductSpan, draw: portela },
+  acude: { span: acudeSpan, draw: acude },
+  pedroInes: { span: pedroInesSpan, draw: pedroInes },
+  rainha: { span: rainhaSpan, draw: rainha },
+  small: { span: smallSpan, draw: small },
+  roman: { span: romanSpan, draw: roman },
+  afonsine: { span: afonsineSpan, draw: afonsine },
+  manueline: { span: manuelineSpan, draw: manueline },
+  iron: { span: ironSpan, draw: iron },
+  santaClara: { span: santaClaraSpan, draw: santaClara },
+};
+
+export function bridgeKind(way: Pick<Street, 'id' | 'from' | 'line'>): BridgeBuilder {
+  return bridges[way.id.startsWith('local/') ? 'small' : coimbraBridge(way)];
 }
 /** Width from the deck edge to the kerb, including the slab margin. */
 function bridgeWalk(b: Span, year: number) {
   const { draw } = bridgeKind(b.way);
   if (draw === santaClara) return Math.min(3, b.W / 6) + 0.01;
   if (draw === rainha) return 1.86;
-  if (draw === acude || (draw === small && b.way.from >= 1875)) {
-    const side = pavingOf({ kind: 'bridge', width: b.W - 0.02 }, year).side;
+  if (draw === acude || (draw === small && concreteDeck(b.way))) {
+    const side = deckPaving(b.way, b.W - 0.02, year).side;
     if (side) return side + 0.01;
   }
   return 0;
@@ -2055,7 +2130,7 @@ function approaches(b: Span, ground: Ground, year: number, others?: readonly Str
     const raised = (id === 'ponte-acude' || id === 'ponte-rainha-santa-isabel') && carriedOn([p.x, p.z], others, ground) !== null;
     const length = raised ? (!s && id === 'ponte-acude' ? 10 : 2)
       : s && id === 'ponte-ferroviaria-da-portela' ? 56
-      : s && id === 'ponte-de-santa-clara' ? 38 : 5;
+      : s && id === 'ponte-de-santa-clara' ? 38 : BANK_RUN;
     const at = (d: number, u: number, y: number) => v3(p.x + k * d * p.tx + (offset + u) * p.nx, y, p.z + k * d * p.tz + (offset + u) * p.nz);
     const top = b.deck(turn ? b.from : s) + (foot ? 0 : 0.02);
     // At Santa Clara the street finishes above the bare terrain. Match
@@ -2083,7 +2158,8 @@ function approaches(b: Span, ground: Ground, year: number, others?: readonly Str
       return { centre: (shift + skew * (d - length)) * t, edge, kerb: edge - mix(walk, pavement, t) };
     };
     const height = (d: number, u: number) => {
-      if (raised || d <= 0) return top;
+      const lip = !s && id === 'ponte-afonsina' ? b.deck(0, u) + 0.02 : top;
+      if (raised || d <= 0) return lip;
       // Follow each longitudinal strip to the corresponding point on
       // the final cross-section, including the outer edge of the walk.
       const strip = section(d);
@@ -2100,7 +2176,7 @@ function approaches(b: Span, ground: Ground, year: number, others?: readonly Str
         const fade = clamp((street.width / 2 + 3 - away) / 3, 0, 1);
         return mix(top, mix(bank, Math.max(level - 0.012, bank), fade), t);
       }
-      const ramp = top + (bank - top) * t;
+      const ramp = lip + (bank - lip) * t;
       if (!s && (id === 'ponte-romana' || id === 'ponte-afonsina')) {
         const q = at(d, u, 0);
         return Math.max(ramp, ground(q.x, q.z) + 0.055 * (1 - t));
@@ -2135,7 +2211,7 @@ function drawApproaches(kit: MeshKit, b: Span, ground: Ground, detail: Detail, y
     }
     const { id } = b.way;
     const paving = pavingOf(b.way, year);
-    const stone = b.way.from < 1950 || isPortela(id);
+    const stone = b.way.bridgeStyle ? !concreteDeck(b.way) : b.way.from < 1950 || isPortela(id);
     const surface = foot ? 'timber' : id === 'ponte-ferroviaria-da-portela' && year < 2010 ? 'gravel'
       : id === 'ponte-da-portela-1873' || id === 'ponte-de-ferro' || (id === 'ponte-manuelina' && year === 1570) ? 'gravel'
       : isPortela(id) ? 'asphalt' : paving.way;
@@ -2238,6 +2314,10 @@ export function deckOf(way: Street, ground: Ground, others?: readonly Street[], 
       if (year < 500 && romanWall && away >= b.half(s) - (romanWall - PARAPET_OVERHANG) - 0.32) {
         return b.deck(s) + 0.02 + romanKerb(b, s);
       }
+      if (way.id === 'ponte-afonsina' && s < b.from) {
+        const p = b.path.spot(s);
+        return b.deck(s, (x - p.x) * p.nx + (z - p.z) * p.nz) + 0.02;
+      }
       const walk = ends[0]?.walk;
       return b.deck(s) + 0.02 + (walk && away >= b.half(s) - walk ? 0.13 : 0);
     }
@@ -2259,6 +2339,7 @@ export function deckOf(way: Street, ground: Ground, others?: readonly Street[], 
 export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number, others?: readonly Street[], quarters?: Town['quarters']) {
   const plan = others && pavingsOf(others, year, quarters);
   if (way.line.length < 2) return;
+  if (year === 1873 && way.id === 'alameda-do-jardim-botanico-1790') santaAnaClose(kit, ground, detail);
   if (way.kind === 'bridge') { const { span, draw } = bridgeKind(way); const b = span(way, ground, others); draw(kit, b, detail, year); drawApproaches(kit, b, ground, detail, year, others); }
   else if (way.kind === 'square') {
     square(kit, way, ground, detail, year);

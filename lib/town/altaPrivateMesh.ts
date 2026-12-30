@@ -1,0 +1,60 @@
+import type {MeshKit} from './build.ts';
+import {DOWN,UP,v3,type V3} from './monuments/medievalKit.ts';
+import {pierce} from './monuments/cruzPassages.ts';
+import type {PrivatePlan} from './altaPrivate.ts';
+
+// Work in the house frame while cutting the door, plinth and inner lining.
+// All uncut points and their lighting normals stay in the town frame.
+export function privateEntry(kit:MeshKit,p:PrivatePlan,draw:()=>void){
+  const {door,exit,half,turn,level,entry,dir,point,local,end}=p;
+  const raw=kit.tri;
+  const toLocal=(q:V3)=>{const [u,v]=local(q.x,q.z);return v3(u,q.y,v)};
+  const at=(u:number,v:number,y:number)=>{const [x,z]=point(u,v);return v3(x,y,z)};
+  const world=(q:V3)=>at(q.x,q.z,q.y);
+  kit.tri=(a,b,c,n)=>raw.call(kit,world(a),world(b),world(c),n);
+  pierce(kit,2026,0,0,0,[
+    [door-half,-.9,door+half,1,entry+2.65],
+    [exit-half,end-1.25,exit+half,end+.32,level+2.65]
+  ]);
+  const clip=kit.tri;
+  kit.tri=(a,b,c,n)=>clip(toLocal(a),toLocal(b),toLocal(c),n);
+  try{draw()}finally{kit.tri=raw}
+  const wall=(a:number,b:number,x:number,z:number,low:number,high:number)=>{
+    if(high<=low)return;
+    const A=at(a,b,low),B=at(x,z,low);
+    kit.quad(A,B,at(x,z,high),at(a,b,high),v3(A.z-B.z,0,B.x-A.x));
+  };
+  for(const {box:[l,t,r,b],axis,y,before} of p.cells){
+    kit.material='stone';
+    const flat=(h:number,n:V3)=>kit.quad(at(l,t,h),at(r,t,h),at(r,b,h),at(l,b,h),n);
+    flat(y,UP);
+    if(axis==='x'){
+      const u=dir>0?l:r;
+      // In the reflected house frame an increasing v faces positive u.
+      // Reverse both riser and soffit on the downhill run at Rua da Ilha.
+      const forward=(y-before)*dir<0;
+      wall(u,forward?t:b,u,forward?b:t,Math.min(y,before),Math.max(y,before));
+      kit.material='plaster';
+      wall(r,t,l,t,y-.1,y+2.65);wall(l,b,r,b,y-.1,y+2.65);
+      wall(u,forward?b:t,u,forward?t:b,Math.min(y,before)+2.65,Math.max(y,before)+2.65);
+    }else{
+      const first=t<0, front=first?0:t, rear=first?b:end-.28;
+      const left=(dir>0)===first;
+      kit.material='plaster';
+      const from=first?front:turn+half, to=first?turn-half:rear;
+      wall(l,left?front:from,l,left?rear:to,y-.2,y+2.65);
+      wall(r,left?to:rear,r,left?from:front,y-.2,y+2.65);
+      if(!first){
+        wall(r,t,l,t,y-.2,y+2.65);
+      }else{
+        wall(l,b,r,b,y-.2,y+2.65);
+        kit.material='stone';
+        wall(l,t,r,t,y-.6,y);
+      }
+    }
+    kit.material='plaster';flat(y+2.65,DOWN);
+  }
+  kit.material='stone';
+  const [a,b,c,d]=p.court.map(([x,z])=>v3(x,level-.005,z));
+  kit.quad(a,b,c,d,UP);
+}

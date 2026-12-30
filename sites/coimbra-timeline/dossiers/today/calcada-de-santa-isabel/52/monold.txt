@@ -1,0 +1,12 @@
+santaClaraNova 1900 0 41088 3f8e29e58c88
+santaClaraNova 1900 1 6897 a8f2f9821e46
+santaClaraNova 1900 2 660 7821bac46d58
+santaClaraNova 2026 0 41088 3f8e29e58c88
+santaClaraNova 2026 1 6897 a8f2f9821e46
+santaClaraNova 2026 2 660 7821bac46d58
+saoFrancisco 1900 0 20298 1304bd691875
+saoFrancisco 1900 1 5742 5f74fb373c72
+saoFrancisco 1900 2 792 5fc87bdbec9e
+saoFrancisco 2026 0 20298 1304bd691875
+saoFrancisco 2026 1 5742 5f74fb373c72
+saoFrancisco 2026 2 792 5fc87bdbec9e

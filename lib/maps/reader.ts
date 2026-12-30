@@ -1,5 +1,6 @@
 import type { WorldTileData } from '../../src/world3d/tiles/worldTile.ts';
-import { NEAR_ZOOM, nearTiles } from '../coimbra.ts';
+import { NEAR_ZOOM } from '../../cities/active.ts';
+import { nearTiles } from '../cityGrid.ts';
 import type { Built } from '../town/squares.ts';
 import type { Relief } from '../town/relief.ts';
 import type { Yards } from '../town/yards.ts';

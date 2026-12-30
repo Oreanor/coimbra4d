@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import type { Level } from './level.ts';
+import { finishOf, SURFACES } from './surfaces.ts';
 
 // The masonry of the town's walls: stones of unequal size in courses, their edges worn round, joints with depth that the sun throws the shade of the stones into.
 // Which masonry stood where, and off what it was measured: sites/coimbra-timeline/dossiers/walls-masonry.md. Drawn for each point of the picture, in the town's own
@@ -180,10 +181,11 @@ const swap = (text: string | null, from: string, to: string) => text && text.spl
 export function masoned(vertex: string, fragment: string, level: Level): [string, string] | null {
   let v = swap(vertex, 'uGloss = uPaints[paint + 2].xy;', 'uGloss = uPaints[paint + 2].xy; vMason = uPaints[paint + 2].z;');
   v = swap(v, 'attribute float aPaint;', 'attribute float aPaint;\n      flat varying float vMason;');
-  let f = swap(fragment, 'void main() {', `${GLSL(level)}void main() {`);
+  let f = swap(fragment, 'void main() {', `${GLSL(level)}${level === 'high' ? SURFACES : ''}void main() {`);
   f = swap(f, 'vec3 light = uAmbient * (0.69 + 0.25 * n.y)', `vec3 mdx = dFdx(vPlan), mdy = dFdy(vPlan);
           Laid laid = Laid(n, vec3(1.0), 0.0, 1.0);
-          if (vMason > 0.5) { laid = masonry(n, normalize(vPlanN), mdx, mdy); n = laid.n; sunSeen *= laid.lit; }
+          if (vMason > 0.5) { laid = masonry(n, normalize(vPlanN), mdx, mdy); n = laid.n; sunSeen *= laid.lit; }${level === 'high' ? `
+          else if (vMason < -0.5) { laid = surfaceRelief(n, mdx, mdy); n = laid.n; sunSeen *= laid.lit; }` : ''}
           vec3 light = uAmbient * (0.69 + 0.25 * n.y)`);
   f = swap(f, 'float open = openness(plan);', 'float open = openness(plan) * (1.0 - laid.shut);');
   f = swap(f, 'vec3 color = sunk(', 'tone *= laid.tone;\n            vec3 color = sunk(');
@@ -197,6 +199,11 @@ export function layStones(material: THREE.ShaderMaterial, list: THREE.Vector4[],
   [material.vertexShader, material.fragmentShader] = both;
   // (the engine's picture of ashlar is not laid over them)
   names.forEach((name, i) => { const kind = NAMES.indexOf(name); if (kind >= 0) { list[i * 3 + 1].z = 0; list[i * 3 + 2].z = kind + 1; } });
+  if (level === 'high') names.forEach((name, i) => {
+    const finish = finishOf(name);
+    if (finish) list[i * 3 + 2].z = finish;
+    if (finish === -1) list[i * 3 + 1].z = 0; // avoid a second set of tile rows from the atlas
+  });
   const four = (x: number, y: number, z: number, w: number) => list[0].clone().set(x, y, z, w);
   material.uniforms.uMasonry = { value: Object.values(MASONRY).flatMap((m) => [four(m.course, m.uneven, m.long, m.ragged), four(m.small, m.joint, m.wear, m.deep), four(m.tones, m.wander, m.swell, m.mortar)]) };
   return true;

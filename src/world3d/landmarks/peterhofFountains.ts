@@ -4,11 +4,8 @@ import { parkJets } from './peterhofParkPlan.ts';
 // Where the water plays at Peterhof when the fountains are on: each jet from its nozzle, in the frame of its piece.
 // Between times the basins lie still; a click on a fountain starts them (rendering/FountainPlay).
 
-/** `up`: how high it rises over the nozzle; `out`: how far it leans or throws, `dir` where to (0 is +z, a quarter +x); `wide`: its thickness. */
-export type Jet = { x: number; y: number; z: number; up: number; out?: number; dir?: number; wide?: number };
-
-export const ringJets = (x: number, y: number, z: number, r: number, n: number, jet: { up: number; out: number; wide?: number }, inward = false): Jet[] =>
-  Array.from({ length: n }, (_, i) => { const a = (i + 0.5) / n * Math.PI * 2; return { x: x + Math.sin(a) * r, y, z: z + Math.cos(a) * r, dir: inward ? a + Math.PI : a, ...jet }; });
+import { ringJets, type Jet } from './fountainJets.ts';
+export { ringJets, type Jet } from './fountainJets.ts';
 
 export function cascadeJets(): Jet[] {
   const z = (v: number) => v - CASCADE_Z, out: Jet[] = [

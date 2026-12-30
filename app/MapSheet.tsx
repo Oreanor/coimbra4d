@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from 'react';
 import { asset } from '@/config/basePath';
 import type { Lang } from '@/i18n/messages';
-import type { Sheet } from '../lib/coimbra';
+import type { Sheet } from '../lib/snapshots';
 import { UI, say, sheetText } from '../lib/texts';
 import { Close } from './Panel';
 
@@ -12,6 +12,7 @@ import { Close } from './Panel';
 const MOST = 8;
 
 export function MapSheet({ sheet, lang, hidden }: { sheet: Sheet; lang: Lang; hidden?: boolean }) {
+  const dialog = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false), [view, setView] = useState({ x: 0, y: 0, by: 1 });
   const frame = useRef<HTMLDivElement>(null), small = useRef<HTMLButtonElement>(null), text = sheetText(sheet.id), src = asset(sheet.src);
   const close = () => { setOpen(false); small.current?.focus(); };
@@ -22,7 +23,9 @@ export function MapSheet({ sheet, lang, hidden }: { sheet: Sheet; lang: Lang; hi
     const key = (e: KeyboardEvent) => {
       if (e.code === 'KeyH') return;
       if (e.code === 'Escape') close();
-      if (e.code !== 'Tab' && e.code !== 'Enter' && e.code !== 'Space') { e.stopPropagation(); e.preventDefault(); }
+      // The close button is the only focusable control in this modal.
+      if (e.code === 'Tab') dialog.current?.querySelector('button')?.focus();
+      if (e.code !== 'Enter' && e.code !== 'Space') { e.stopPropagation(); e.preventDefault(); }
     };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
@@ -45,7 +48,7 @@ export function MapSheet({ sheet, lang, hidden }: { sheet: Sheet; lang: Lang; hi
       <img src={src} alt="" width={sheet.width} height={sheet.height} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6 }} />
       <span style={{ display: 'block', padding: '5px 4px 1px', fontSize: 13, lineHeight: 1.35 }}>{say(text.name, lang)}<span style={{ display: 'block', fontSize: 11, opacity: 0.7 }}>© OpenStreetMap</span></span>
     </button>
-    {open && <div role="dialog" aria-modal="true" aria-label={say(text.name, lang)} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+    {open && <div ref={dialog} role="dialog" aria-modal="true" aria-label={say(text.name, lang)} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       style={{ position: 'absolute', inset: 0, zIndex: 5, display: 'grid', gridTemplateRows: 'minmax(0, 1fr) auto', gap: 12, padding: 24, background: 'rgba(38, 32, 25, 0.82)' }}>
       <div ref={frame} onWheel={zoom} onPointerMove={drag} onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
         style={{ overflow: 'hidden', display: 'grid', placeItems: 'center', cursor: view.by > 1 ? 'grab' : 'zoom-in', touchAction: 'none' }}>

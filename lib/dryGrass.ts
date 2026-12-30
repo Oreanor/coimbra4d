@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 
-// High summer on the Mondego: the hills go gold, the river's own meadows stay green. The engine's grass is green all over, so
-// the shaders of this map's own materials get a line more before they are first compiled; the engine's files stay as they are.
+import { CLIMATE } from '../cities/environment.ts';
+import { rgb } from '../cities/climate.ts';
 
 /** how high the river's plain lies in the year a map is of, m over the sea: said before the map's materials are made */
 let plain = 8.6;
@@ -9,12 +9,16 @@ export const setPlain = (height: number) => { plain = height; };
 /** … and for those materials: a value of theirs and not a number in the shader, or every year would have shaders of its own to be made */
 export const plainUniform = () => ({ uDryPlain: { value: plain } });
 /** where the grass begins to go gold and where it is all gold, m over the plain */
-export const DRY = { from: -1, to: 15.5 };
+export const DRY = CLIMATE.grass;
 /** dried(colour of grass, how much) */
-export const dried = () => /* glsl */ `
+export const dried = () => DRY ? /* glsl */ `
 uniform float uDryPlain;
-vec3 dried(vec3 grass, float k) { return mix(grass, vec3(0.81, 0.71, 0.43) * (0.35 + 0.65 * grass.g / 0.761), k); }
-float drySlope(float y) { return smoothstep(uDryPlain + ${DRY.from.toFixed(1)}, uDryPlain + ${DRY.to.toFixed(1)}, y); }
+vec3 dried(vec3 grass, float k) { return mix(grass, ${rgb(DRY.colour)} * (0.35 + 0.65 * grass.g / 0.761), k); }
+float drySlope(float y) { return smoothstep(uDryPlain + ${DRY.from.toFixed(6)}, uDryPlain + ${DRY.to.toFixed(6)}, y); }
+` : /* glsl */ `
+uniform float uDryPlain;
+vec3 dried(vec3 grass, float k) { return grass; }
+float drySlope(float y) { return 0.0; }
 `;
 
 /** What is looked for in the engine's shaders, and what comes after it (tests/engine.test.ts: it is all still there). */
