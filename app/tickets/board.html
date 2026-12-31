@@ -17,9 +17,10 @@
   <div id="views">
     <button id="treeView"><svg viewBox="0 0 24 24"><path d="M5 4v14h5M5 8h5"/><rect x="10" y="5" width="10" height="6" rx="1"/><rect x="10" y="15" width="10" height="6" rx="1"/></svg>Дерево</button>
     <button id="listView"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Канбан</button>
+    <button id="statsView"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V9"/></svg>Статистика</button>
   </div>
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="ticketQuery" aria-label="Поиск по тикетам, домам, чатам" placeholder="Поиск по тикетам, домам, чатам"></label>
-  <select id="ticketState" aria-label="Статус"><option value="">Все статусы</option><option value="0">Не взятые</option><option value="1">В работе</option><option value="2">Готовые</option><option value="3">Отменённые</option></select>
+  <select id="ticketState" aria-label="Статус"><option value="">Все статусы</option><option value="0">Не взятые</option><option value="1">В работе</option><option value="4">Ждёт ревью</option><option value="5">На доработке</option><option value="2">Готовые</option><option value="3">Отменённые</option></select>
   <select id="ticketType" aria-label="Тип задачи"><option value="">Все типы</option><option value="feature">Фичи</option><option value="fix">Багфиксы</option></select>
   <select id="ticketPriority" aria-label="Приоритет"><option value="">Все приоритеты</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option></select>
   <button id="reset" hidden>Сбросить</button>
@@ -34,6 +35,34 @@
   <article id="detail" aria-label="Выбранный тикет"></article>
 </div>
 <div id="lanes" hidden></div>
+<div id="stats" hidden>
+  <div class="dayBar">
+    <button id="dayBack" aria-label="Предыдущий день">‹</button>
+    <h2 id="dayName" aria-live="polite"></h2>
+    <button id="dayNext" aria-label="Следующий день">›</button>
+    <input type="range" id="dayRange" min="0" step="1" aria-label="День">
+    <button id="dayPlay">▶ Показать по дням</button>
+  </div>
+  <div id="tiles"></div>
+  <div class="figures">
+    <section>
+      <div class="figureHead"><h3>Закрытые задачи по дням</h3>
+        <div id="splits"><button data-split="stage">Этапы</button><button data-split="type">Типы</button></div></div>
+      <div id="columns"></div>
+      <div id="groups"></div>
+      <p id="dayAbout" class="muted"></p>
+    </section>
+    <section>
+      <div class="figureHead"><h3>Дома центра · 2026</h3>
+        <div class="zoom"><button id="planOut" aria-label="Отдалить">−</button><button id="planIn" aria-label="Приблизить">+</button><button id="planAll">Весь план</button></div></div>
+      <div id="planKey"></div>
+      <canvas id="planCanvas" role="img"></canvas>
+      <p id="planNote" class="muted">Загружаю план…</p>
+    </section>
+  </div>
+  <details class="table"><summary>Прогресс по улицам <small id="streetCount"></small></summary><table><tbody id="streetRows"></tbody></table></details>
+  <details class="table"><summary>Таблица по дням</summary><table><thead><tr><th>День</th><th>Закрыто задач</th><th>Домов за день</th><th>Домов всего</th><th>Ревью принято</th><th>На доработку</th></tr></thead><tbody id="dayRows"></tbody></table></details>
+</div>
 <dialog id="drawer" aria-label="Карточка тикета"></dialog>
 <dialog id="ticketDialog"><form id="ticketForm">
 <h3 id="ticketHeading"></h3>
@@ -41,8 +70,8 @@
 <label>Этап<select name="phase"><option value="materials">Подготовка материалов</option><option value="model">Моделирование</option><option value="check">Первая проверка</option><option value="control" disabled>Вторая проверка</option><option value="tools">Инструменты проекта</option></select></label>
 <label>Тип<select name="type"><option value="feature">Фича</option><option value="fix">Багфикс</option></select></label>
 <label>Приоритет<select name="priority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
-<label>Статус<select name="state"><option value="0">Не взятые</option><option value="1">В работе</option><option value="2">Готовые</option><option value="3">Отменённые</option></select></label>
-<label>Ответственный чат<input name="owner" maxlength="160"></label>
+<label>Статус<select name="state"><option value="0">Не взятые</option><option value="1">В работе</option><option value="4">Ждёт ревью</option><option value="5">На доработке</option><option value="2">Готовые</option><option value="3">Отменённые</option></select></label>
+<label><span id="ownerLabel">Ответственный чат</span><input name="owner" maxlength="160"></label>
 <label>Родительский тикет<input name="parent" inputmode="numeric" pattern="\s*#?\d*\s*" placeholder="Номер, если это подзадача"></label>
 <label>Следующий шаг или итог<textarea name="note" rows="4" maxlength="1500"></textarea></label>
 <label>Комментарий о ходе работы<textarea name="comment" rows="2" maxlength="600" placeholder="Что сделал, где остановился, с чего продолжить"></textarea></label>

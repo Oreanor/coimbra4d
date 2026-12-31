@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { jobsFor, queue } from '../scripts/heavy.mjs';
+import { SPECIAL, common, jobsFor, near, queue } from '../scripts/heavy.mjs';
 import { reach } from '../scripts/imports.mjs';
 import { newerThanTown, townWarning } from '../scripts/town/houseStamp.mjs';
 import { ridgeTurn, roofShape } from '../scripts/town/roofShape.mjs';
@@ -65,6 +65,111 @@ test('a waiting job passes a left file and waits for a long live one', async () 
     await Promise.all([long, job('next', 0)]);
     assert.deepEqual(log, ['long started', 'long ended', 'next started', 'next ended']);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('one type check answers all who asked before it began, a later one runs anew', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'types-')), bin = join(dir, 'node_modules/typescript/bin'), tsc = ['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', '.'];
+  mkdirSync(bin, { recursive: true });
+  // in place of the compiler: it counts its runs, finds an error and takes its time
+  writeFileSync(join(bin, 'tsc'), "require('fs').appendFileSync('runs','x');console.log('a.ts(1,1): error TS1');setTimeout(()=>process.exit(2),900)");
+  const heavy = join(process.cwd(), 'scripts/heavy.mjs'), pause = (ms: number) => new Promise(done => setTimeout(done, ms));
+  const job = (...command: string[]) => new Promise<{ code: number | null, out: string }>(done => {
+    const child = spawn(process.execPath, [heavy, '--need=0', '--', ...command], { cwd: dir, env: { ...process.env, COIMBRA_QUEUE: join(dir, 'queue'), COIMBRA_QUEUE_BEAT: '100', COIMBRA_HEAVY: '', CI: '', VERCEL: '' } });
+    let out = '';
+    child.stdout.on('data', part => { out += part; });
+    child.once('close', code => done({ code, out }));
+  });
+  try {
+    const first = job('node', '-e', 'setTimeout(()=>{},2500)');
+    await pause(500);
+    const both = await Promise.all([job(...tsc), job(...tsc), first]);
+    for (const { code, out } of both.slice(0, 2)) { assert.equal(code, 2); assert.match(out, /error TS1/); }
+    assert.equal(readFileSync(join(dir, 'runs'), 'utf8'), 'x');
+    assert.equal((await job(...tsc)).code, 2);
+    assert.equal(readFileSync(join(dir, 'runs'), 'utf8'), 'xx');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  assert.equal(common(['npx', 'tsc', '--noEmit', '-p', '.']), 'types');
+  for (const other of [['npx', 'tsc', '-p', '.'], ['npx', 'tsc', '--noEmit', '-p', 'tests'], ['npm', 'test']]) assert.equal(common(other), '');
+});
+
+const NEAR = ['node', '--experimental-strip-types', '--test', '--test-concurrency={jobs}'];
+
+test('one run of near tests answers all who wait, each for its own files', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'near-')), pause = (ms: number) => new Promise(done => setTimeout(done, ms));
+  mkdirSync(join(dir, 'tests'));
+  const file = (name: string, body: string) => writeFileSync(join(dir, `tests/${name}.test.mjs`), `import test from 'node:test';import {appendFileSync,existsSync} from 'node:fs';appendFileSync('runs','${name}');test('${name} one',async()=>{${body}});`);
+  file('a', ''); file('b', "throw new Error('b is wrong')"); file('c', ''); file('s', "while(!existsSync('go'))await new Promise(done=>setTimeout(done,50))");
+  mkdirSync(join(dir, 'lib')); writeFileSync(join(dir, 'lib/x.mjs'), '');
+  writeFileSync(join(dir, 'tests/d.test.mjs'), "import '../lib/x.mjs';import test from 'node:test';import {appendFileSync} from 'node:fs';appendFileSync('runs','d');test('d',()=>{throw new Error('d is wrong')})");
+  // this one does not even start
+  writeFileSync(join(dir, 'tests/e.test.mjs'), "import '../lib/none.mjs'");
+  // it falls as one killed for want of memory does
+  file('m', "process.exit(134)");
+  // Nothing here goes by the clock: a loaded machine starts a process in its own time.
+  const until = async (ready: () => boolean) => { for (let i = 0; !ready(); i++) { assert.ok(i < 2400, 'waited in vain'); await pause(50); } };
+  const text = () => existsSync(join(dir, 'runs')) ? readFileSync(join(dir, 'runs'), 'utf8') : '';
+  let read = 0;
+  // and this one is cut off by its limit of time
+  writeFileSync(join(dir, 'tests/p.test.mjs'), "import test from 'node:test';import {appendFileSync} from 'node:fs';appendFileSync('runs','p');test('p',{timeout:100},()=>new Promise(done=>setTimeout(done,1000)))");
+  const runs = () => { const all = text().slice(read); read += all.length; return [...all].sort().join(''); };
+  const waiting = (n: number) => until(() => existsSync(join(dir, 'queue')) && readdirSync(join(dir, 'queue')).filter(f => /^\d/.test(f)).length === n);
+  const go = () => writeFileSync(join(dir, 'go'), ''), stay = () => rmSync(join(dir, 'go'), { force: true });
+  const heavy = join(process.cwd(), 'scripts/heavy.mjs'), clean = Object.fromEntries(SPECIAL.map(name => [name, '']));
+  const start = (command: string[], env = {}) => {
+    // Under this mark, even an empty one, node would skip the files of an inner run.
+    const { NODE_TEST_CONTEXT: _, ...outer } = process.env;
+    const child = spawn(process.execPath, [heavy, '--need=0', '--', ...command], { cwd: dir, env: { ...outer, ...clean, COIMBRA_QUEUE: join(dir, 'queue'), COIMBRA_QUEUE_BEAT: '500', COIMBRA_HEAVY: '', CI: '', VERCEL: '', ...env } });
+    let out = '';
+    child.stdout.on('data', part => { out += part; });
+    return new Promise<{ code: number | null, out: string }>(done => child.once('close', code => done({ code, out })));
+  };
+  const job = (names: string, env = {}) => start([...NEAR, ...[...names].map(n => `tests/${n}.test.mjs`)], env);
+  const hold = async () => { stay(); const held = start(['node', '-e', "setInterval(()=>{if(require('fs').existsSync('go'))process.exit(0)},50)"]); await waiting(1); return { held }; };
+  try {
+    let { held } = await hold();
+    const four = [job('ab'), job('bc'), job('c'), job('c', { TOWN: 'other' })];
+    await waiting(5); go();
+    const [ab, bc, c, own] = await Promise.all(four); await held;
+    assert.deepEqual([ab.code, bc.code, c.code, own.code], [1, 1, 0, 0], ab.out + bc.out + c.out);
+    for (const { out } of [ab, bc]) { assert.match(out, /b is wrong/); assert.doesNotMatch(out, /во время прогона/i); }
+    assert.match(c.out, /Свои файлы: 1 · тестов прошло 1 · упало 0/);
+    assert.equal(runs(), 'abcc', 'each file once, and once more for the one with its own setting');
+
+    // who comes after the start gets no answer from this run
+    stay();
+    const slow = job('sade'); await until(() => text().slice(read).includes('s'));
+    const late = job('a'); await waiting(2);
+    // put in place by one move, with an old time of writing
+    writeFileSync(join(dir, 'x.new'), '1'); utimesSync(join(dir, 'x.new'), 1000, 1000); renameSync(join(dir, 'x.new'), join(dir, 'lib/x.mjs')); go();
+    const [edited, plain] = await Promise.all([slow, late]);
+    assert.deepEqual([edited.code, plain.code], [1, 0], edited.out + plain.out);
+    assert.match(edited.out, /менялись: lib\/x\.mjs\n/);
+    assert.match(edited.out, /сначала повтори: tests\/d\.test\.mjs\n/);
+    assert.match(edited.out, /✖ tests\/e\.test\.mjs\n[^]*Cannot find module [^]*none\.mjs/);
+    assert.equal(runs(), 'aads');
+
+    ({ held } = await hold());
+    const first = job('mpa'); await waiting(2);
+    const rest = [job('m'), job('a')]; await waiting(4); go();
+    const [fallen, again, fine] = await Promise.all([first, ...rest]); await held;
+    assert.deepEqual([fallen.code, again.code, fine.code], [1, 1, 0]);
+    assert.equal(runs(), 'ammp', 'a fallen file answers nobody, the others do');
+    assert.deepEqual(readdirSync(join(dir, 'queue')), ['common-tests.json']);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('only plain near tests are shared', () => {
+  const one = 'tests/town.test.ts';
+  assert.deepEqual(near([...NEAR, one, one], {}), [one]);
+  assert.equal(near([...NEAR, one], { TOWN: 'x' }), null);
+  assert.equal(near([...NEAR, 'tests/*.test.ts', 'tests/*.test.mjs'], {}), null);
+  assert.equal(near([...NEAR, '--test-name-pattern=x', one], {}), null);
+  assert.equal(near(['npm', 'test'], {}), null);
+  // a new setting must be named here or there, otherwise its run would answer for others
+  const harmless = ['CI', 'VERCEL', 'npm_execpath', 'COIMBRA_HEAVY', 'COIMBRA_JOBS', 'COIMBRA_QUEUE', 'COIMBRA_QUEUE_BEAT', 'TICKET_PASSWORD', 'TICKET_SESSION', 'CITY_BUILD_ARGS', 'CITY_LIVE', 'CITY_SHOTS'];
+  const read = new Set<string>(['next.config.ts', ...['tests', 'lib', 'cities', 'app', 'scripts'].flatMap(dir => readdirSync(dir, { recursive: true }).map(name => `${dir}/${name}`))]
+    .filter(name => /\.(ts|tsx|mjs)$/.test(name)).flatMap(name => [...readFileSync(name, 'utf8').matchAll(/process\.env\.(\w+)/g)].map(m => m[1])));
+  assert.deepEqual([...read].filter(name => !SPECIAL.includes(name) && !harmless.includes(name)), []);
 });
 
 test('a build older than what it is made from is named', () => {

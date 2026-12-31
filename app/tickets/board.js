@@ -10,7 +10,8 @@ const form=$('ticketForm'), dialog=$('ticketDialog');
 const priorities={high:'Высокий',medium:'Средний',low:'Низкий'};
 const priority=t=>Object.hasOwn(priorities,t.priority)?t.priority:'medium';
 const rank={high:0,medium:1,low:2};
-const names=['Не взятые','В работе','Готовые','Отменённые'];
+const names=['Не взятые','В работе','Готовые','Отменённые','Ждёт ревью','На доработке'];
+const order=[0,1,4,5,2,3];
 const phases={materials:'Подготовка материалов',model:'Моделирование',check:'Первая проверка',control:'Вторая проверка',tools:'Инструменты проекта'};
 const phase=t=>t.phase||(t.houses?'check':'materials');
 const control='Заново проверить каталог, включая поступления после первого прохода. Сверить итоговые виды с источниками. Проверить, всё ли учтено по каждому ID, включая двор, кровлю, пристройки и стыки. Записать пропуски и вывод в досье.';
@@ -97,7 +98,7 @@ function showDetail(t,plan,board){
     (board?'<button id="close" aria-label="Закрыть">'+icon('close')+'</button>':'')+'</div>'+
     '<h2>'+esc(t.title)+'</h2>'+
     '<div class="actions"><span class="status s'+(plan?0:t.state)+'">'+status+'</span>'+
-    (action?'<button id="edit">'+icon('edit')+(t.state?'Изменить':'Взять')+'</button>':'')+
+    (action?'<button id="edit">'+icon('edit')+([0,5].includes(t.state)?'Взять':'Изменить')+'</button>':'')+
     (action?'<button id="subtask">+ Добавить подзадачу</button>':'')+'</div>'+
     '<dl><div><dt>Тип</dt><dd>'+typeIcon(t)+typeName(t)+'</dd></div>'+
     '<div><dt>Приоритет</dt><dd>'+priorityIcon(t)+priorities[priority(t)]+'</dd></div>'+
@@ -169,10 +170,10 @@ function drawTree(expand){
 
 function drawBoard(){
   const tops=Array.from(lanes.children,c=>c.lastElementChild.scrollTop);
-  lanes.innerHTML=names.map((name,i)=>{
+  lanes.innerHTML=order.map(i=>{
     const list=rows.filter(t=>t.state===i);
     if(i===3&&!list.length)return '';
-    return '<div class="lane"><h3>'+dot(i)+name+'<small>'+leaves(list).length+'</small></h3><div class="ticketList">'+
+    return '<div class="lane"><h3>'+dot(i)+names[i]+'<small>'+leaves(list).length+'</small></h3><div class="ticketList">'+
       (list.map(t=>'<a href="#board-'+t.id+'" class="card" title="'+esc(t.title)+'">'+
         '<b>'+esc(t.title)+'</b><div>'+typeIcon(t)+'<span>#'+t.id+'</span>'+priorityIcon(t)+
         '<span class="phase">'+phases[phase(t)]+'</span>'+
@@ -186,10 +187,14 @@ function drawBoard(){
 function view(){
   const hash=location.hash;
   const board=hash==='#board'||hash.startsWith('#board-');
+  const figures=hash==='#stats';
+  $('stats').hidden=!figures;
+  $('statsView').setAttribute('aria-pressed',String(figures));
+  if(!figures)stats.hide();
   if(board && renderedBoard!==rows) {
     drawBoard();
     renderedBoard=rows;
-  } else if(!board && renderedTree!==rows) {
+  } else if(!board && !figures && renderedTree!==rows) {
     drawTree(!$('reset').hidden);
     renderedTree=rows;
   }
@@ -197,10 +202,10 @@ function view(){
   const match=rows.find(t=>t.id===requested);
   const plan=hash.startsWith('#plan-')&&match?.houses&&!second;
   selected=match||(rows.includes(selected)?selected:null)||rows.find(t=>t.state===1)||rows[0];
-  $('split').hidden=board;
+  $('split').hidden=board||figures;
   lanes.hidden=!board;
   $('listView').setAttribute('aria-pressed',String(board));
-  $('treeView').setAttribute('aria-pressed',String(!board));
+  $('treeView').setAttribute('aria-pressed',String(!board&&!figures));
   if(board&&match){
     drawer.append(detail);
     showDetail(match,false,true);
@@ -208,7 +213,8 @@ function view(){
     return;
   }
   drawer.close();
-  if(board)return;
+  if(figures)stats.show();
+  if(board||figures)return;
   $('split').append(detail);
   $('split').classList.toggle('reading',!!match);
   tree.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -247,13 +253,16 @@ fields.forEach(field=>field.oninput=paint);
 $('reset').onclick=reset;
 $('treeView').onclick=()=>location.hash='tree';
 $('listView').onclick=()=>location.hash='board';
+$('statsView').onclick=()=>location.hash='stats';
 $('collapse').onclick=()=>tree.querySelectorAll('details').forEach(d=>d.open=false);
 drawer.onclose=()=>{if(location.hash.startsWith('#board-'))location.hash='board'};
 drawer.onclick=e=>{if(e.target===drawer)drawer.close()};
 addEventListener('hashchange',view);
+/*stats*/
 paint();
 
 let current=null;
+const stateOption=value=>form.querySelector('[name=state] option[value="'+value+'"]');
 function edit(row,comment=false,parent=row&&parentOf(row)){
   current=row;
   $('ticketHeading').textContent=row?'Тикет #'+row.id:parent?'Подзадача для #'+parent.id:'Новый тикет';
@@ -261,15 +270,18 @@ function edit(row,comment=false,parent=row&&parentOf(row)){
   const stage=form.elements.namedItem('phase');
   stage.disabled=!!row?.first;
   stage.options[4].disabled=!!row?.houses;
-  form.elements.namedItem('state').options[3].disabled=!!row?.houses;
+  stateOption(3).disabled=!!row?.houses;
   stage.value=row?phase(row):parent&&phase(parent)!=='control'?phase(parent):'materials';
   form.elements.namedItem('parent').value=parent?'#'+parent.id:'';
-  form.elements.namedItem('state').options[2].textContent=row?.houses&&!row.first?'Завершить первый проход':'Готовые';
+  stateOption(2).textContent=row?.houses&&!row.first?'Завершить первый проход':'Готовые';
   if(row){
     form.elements.namedItem('priority').value=priority(row);
     for(const key of ['title','owner','type','note'])form.elements.namedItem(key).value=row[key];
-    form.elements.namedItem('state').value=comment?row.state:row.state||1;
+    form.elements.namedItem('state').value=comment||![0,5].includes(row.state)?row.state:1;
+    // The one who changes a ticket under review or a closed one is usually the reviewer, not its executor.
+    if([2,4].includes(row.state))form.elements.namedItem('owner').value='';
   }
+  $('ownerLabel').textContent=[2,4].includes(row?.state)?'Ваш чат (исполнитель сохранится)':'Ответственный чат';
   $('ticketError').textContent='';
   dialog.showModal();
   form.elements.namedItem(comment?'comment':row&&!row.state?'owner':'title').focus();
@@ -283,8 +295,8 @@ if(editable){
   form.onsubmit=async e=>{
     e.preventDefault();
     const entry=Object.fromEntries(new FormData(form));
-    if(entry.state==='1'&&!entry.owner.trim()){
-      $('ticketError').textContent='Укажите ответственный чат.';
+    if(['1','4','5'].includes(entry.state)&&!entry.owner.trim()){
+      $('ticketError').textContent=current?.state===4?'Укажите свой чат.':'Укажите ответственный чат.';
       return;
     }
     entry.parent=Number(entry.parent.replace(/[#\s]/g,''))||null;

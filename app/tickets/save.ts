@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { lock, readTicket, readTickets, writeTicket, type Ticket } from './store.ts';
+import { closed, lock, readTicket, readTickets, writeTicket, type Ticket } from './store.ts';
 
 // Keep file paths literal so Turbopack does not include the entire catalog.
 const books=join(process.cwd(),'sites/coimbra-timeline/literature/books.json');
@@ -31,10 +31,10 @@ export async function saveTicket(request: Request) {
   if (!body || (body.comment!==undefined && (typeof body.comment!=='string'||body.comment.length>600)) ||
       (body.priority!==undefined && !['low','medium','high'].includes(body.priority)) ||
       (body.parent!==undefined && body.parent!==null && !(Number.isSafeInteger(body.parent) && body.parent>0)) ||
-      ![0,1,2,3].includes(body.state) || !['feature','fix'].includes(body.type) ||
+      ![0,1,2,3,4,5].includes(body.state) || !['feature','fix'].includes(body.type) ||
       ![body.title,body.owner,body.note].every(value => typeof value === 'string') ||
       !body.title.trim() || body.title.length > 160 || body.owner.length > 160 ||
-      body.note.length > 1500 || (body.state === 1 && !body.owner.trim())) {
+      body.note.length > 1500 || ([1,4,5].includes(body.state) && !body.owner.trim())) {
     return new Response(null,{status:400});
   }
   const id = body.before === null ? null : body.before?.id;
@@ -51,7 +51,7 @@ export async function saveTicket(request: Request) {
     return Boolean(release);
   };
   try {
-    const related = id === null || closing || moving || (was < 2) !== (body.state < 2);
+    const related = id === null || closing || moving || closed(was) !== closed(body.state);
     if (related && !await take('all')) return new Response(null,{status:423});
     const old = id === null ? null : await readTicket(id);
     if (id !== null && (!old || !await take(id))) return new Response(null,{status:old ? 423 : 409});
@@ -60,7 +60,11 @@ export async function saveTicket(request: Request) {
     const row:Ticket = {...current, id:id ?? 1+Math.max(0,...(await readTickets()).map(t=>t.id)),
       priority:body.priority ?? current?.priority ?? 'medium',
       title:body.title.trim(), type:body.type, state:body.state,
-      owner:body.state === 0 ? '' : body.owner.trim(), note:body.note.trim()};
+      // A reviewer signs the comment with own chat name, the ticket stays with its executor: under review, and when a closed one is checked again.
+      owner:body.state === 0 ? '' : was === 4 && [4,5].includes(body.state) || was === 2 && body.state === 2 ? current!.owner : body.owner.trim(), note:body.note.trim()};
+    const now = new Date().toISOString();
+    const moves = moved(current,row.state,now);
+    if (moves.length) row.moves = moves;
     if (moving) {
       if (body.parent) row.parent=body.parent;
       else delete row.parent;
@@ -79,16 +83,16 @@ export async function saveTicket(request: Request) {
         if (!parent) return refuse('Родительского тикета #'+row.parent+' нет.');
         if (parent.id === row.id || inside(parent)) return refuse('Тикет не может входить в себя или в свою подзадачу.');
       }
-      if (row.state < 2 && parent && parent.state >= 2 && (id === null || moving || was >= 2))
+      if (!closed(row.state) && parent && closed(parent.state) && (id === null || moving || closed(was)))
         return refuse('Родительский тикет #'+parent.id+' закрыт. Сначала открой его.');
-      const open = row.state < 2 ? [] : [...rows.values()].filter(t=>t.state < 2 && inside(t));
-      if (was < 2 && open.length) return refuse('Сначала закрой подзадачи: '+open.map(t=>'#'+t.id).join(', ')+'.');
+      const open = !closed(row.state) ? [] : [...rows.values()].filter(t=>!closed(t.state) && inside(t));
+      if (!closed(was) && open.length) return refuse('Сначала закрой подзадачи: '+open.map(t=>'#'+t.id).join(', ')+'.');
     }
     if (!row.state && current?.owner) row.previousOwner=current!.owner;
     const comment=body.comment?.trim() || (row.state!==1 && row.note!==current?.note ? row.note : '');
     if(comment) {
       const author=body.owner.trim() || current?.owner || 'Планировщик';
-      row.comments=[...(row.comments||[]),{author,date:new Date().toISOString(),text:comment}];
+      row.comments=[...(row.comments||[]),{author,date:now,text:comment}];
     }
     if (row.first && (await readTickets()).some(t=>t.houses && !t.first)) return new Response(null,{status:409});
     if (body.phase && !row.first) {
@@ -101,7 +105,7 @@ export async function saveTicket(request: Request) {
         return new Response(null,{status:422});
       if (!row.first) {
         row.phase='check';
-        row.first = {owner:row.owner,note:row.note,date:new Date().toISOString(),library:await libraryVersion()};
+        row.first = {owner:row.owner,note:row.note,date:now,library:await libraryVersion()};
       }
     }
     if (closing && row.first) {
@@ -111,15 +115,16 @@ export async function saveTicket(request: Request) {
         // Closed organisers of the streets open again together with them.
         const above = new Set<number>();
         for (const t of rows) if (t.houses) for (let up=t.parent; up; up=rows.find(r=>r.id===up)?.parent) above.add(up);
+        const date = now;
         const organisers = rows.filter(t=>above.has(t.id) && !t.houses);
         for (const t of [...others,...organisers]) if (!await take(t.id)) return new Response(null,{status:423});
         // This ticket goes last: until then a failed opening can be repeated.
-        for (const t of others) await writeTicket(openControl((await readTicket(t.id))!));
+        for (const t of others) await writeTicket(openControl((await readTicket(t.id))!,date));
         for (const t of organisers) {
           const now = (await readTicket(t.id))!;
-          if (now.state === 2) await writeTicket({...now,state:0,owner:'',previousOwner:now.owner || now.previousOwner});
+          if (now.state === 2) await writeTicket({...now,state:0,owner:'',previousOwner:now.owner || now.previousOwner,moves:moved(now,0,date)});
         }
-        openControl(row);
+        openControl(row,date);
       }
     }
     await writeTicket(row);
@@ -133,6 +138,14 @@ function refuse(reason:string) {
   return new Response(reason,{status:400});
 }
 
-function openControl(row:Ticket) {
-  return Object.assign(row,{state:0,phase:'control',owner:'',note:''});
+function openControl(row:Ticket,date:string) {
+  return Object.assign(row,{moves:moved(row,0,date),state:0,phase:'control',owner:'',note:''});
+}
+
+// Every change of status with its time, for the statistics. A ticket closed before the times were kept
+// gets the date of its last comment, so that a later comment does not move it to another day.
+function moved(before:Ticket|null,state:number,date:string) {
+  const last = before?.comments?.at(-1)?.date;
+  const earlier = before?.moves ?? (before && closed(before.state) && last ? [{state:before.state,date:last,about:true}] : []);
+  return before?.state === state ? earlier : [...earlier,{state,date}];
 }

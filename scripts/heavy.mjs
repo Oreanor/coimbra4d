@@ -5,10 +5,14 @@
 // goes on with one worker. {jobs} in the command becomes the number of workers, COIMBRA_JOBS tells it to the scripts.
 // --each: GB for one worker, --most: how many at most. Tests are small, a map is not.
 // --light: with one of these words in the command there is nothing heavy to do, so it does not queue.
+// The type check of the whole project is one for all: everybody who asked for it before it began gets its answer.
+// So are the near tests: the run whose turn has come takes the files of all who wait, each of them gets the answer for its own.
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { availableParallelism, constants, freemem, setPriority } from 'node:os';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { reach } from './imports.mjs';
 
 const GB = 1024 ** 3, WAIT = 10 * 60e3;
 const folder = process.env.COIMBRA_QUEUE ?? 'node_modules/.cache/coimbra-heavy';
@@ -20,6 +24,59 @@ const PLAIN = 1800;
 
 /** Workers for so much free memory: `each` GB for one, one gigabyte left alone, never more than `most`. */
 export const jobsFor = (free, cores = availableParallelism(), each = 1, most = 4) => Math.max(1, Math.min(most, cores - 1, Math.floor((free / GB - 1) / each)));
+
+/** The name of a check that is the same for everybody, or nothing. Only a check that writes no files may be shared. */
+export const common = command => /^(npx tsc|node node_modules\/typescript\/bin\/tsc)( --noEmit| -p \.){1,2}$/.test(command.join(' ')) && command.includes('--noEmit') ? 'types' : '';
+/** The answer of a common check that began after `since`, when the files of the one who asks were already saved. */
+export function answer(kind, since, dir = folder) {
+  try { const own = JSON.parse(readFileSync(`${dir}/common-${kind}.json`, 'utf8')); return own.began >= since ? own : null; } catch { return null; }
+}
+
+/** Settings that change what a test looks at. A run with one of them is nobody else's answer. */
+export const SPECIAL = ['TODAY', 'TOWN', 'TOWNS', 'SLICES', 'PUB', 'AFTER', 'LANDS', 'RELIEF', 'ALTA_GRID', 'TEST_ROOT', 'CITY_BUILD', 'NODE_ENV', 'NODE_OPTIONS',
+  'NEXT_PUBLIC_BASE_PATH', 'NEXT_PUBLIC_CITY_PROJECT', 'NEXT_PUBLIC_COIMBRA_MAPS', 'NEXT_PUBLIC_COIMBRA_RELIEF'];
+const REPORTER = new URL('testAnswers.mjs', import.meta.url).href;
+const TESTS = ['node', '--experimental-strip-types', '--test', '--test-concurrency={jobs}'];
+/** The files of a run of near tests that others may share, or nothing: the whole npm test names no single files.
+ * @param {string[]} command @param {Record<string, string | undefined>} env */
+export function near(command, env = process.env) {
+  const files = command.slice(TESTS.length);
+  return files.length && TESTS.every((word, i) => command[i] === word) && files.every(f => /^tests\/[\w.-]+\.test\.(ts|mjs)$/.test(f)) && !SPECIAL.some(name => env[name]) ? [...new Set(files)] : null;
+}
+const outcomes = () => { try { return JSON.parse(readFileSync(`${folder}/common-tests.json`, 'utf8')); } catch { return {}; } };
+/** What is known of these test files from runs that began after `since`. */
+function tested(files, since, all = outcomes()) {
+  return new Map(files.filter(f => all[f]?.began >= since).map(f => [f, all[f]]));
+}
+/** The answer for these files in words, and its code. */
+function verdict(files, known) {
+  const failed = files.filter(f => known.get(f).code), sum = key => files.reduce((n, f) => n + known.get(f)[key], 0);
+  const moved = new Set();
+  for (const f of failed) {
+    const { text, changed = [] } = known.get(f);
+    console.log(`\n✖ ${f}\n${text}` + (changed.length ? `  Во время прогона менялись: ${changed.slice(0, 8).join(' ')}${changed.length > 8 ? ` и ещё ${changed.length - 8}` : ''}\n` : ''));
+    if (changed.length) moved.add(f);
+  }
+  console.log(`\nСвои файлы: ${files.length} · тестов прошло ${sum('passed')} · упало ${sum('failed')}` + (failed.length ? `\nУпали: ${failed.join(' ')}` : '')
+    + (moved.size ? `\nИсходники правили во время прогона, сначала повтори: ${[...moved].join(' ')}` : ''));
+  return failed.length ? 1 : 0;
+}
+/** What this test leads to and somebody changed after `since`: it may have fallen on a half-made edit. */
+function changedSince(file, since) {
+  try {
+    // A file put in place of another keeps its old time of writing, the time of change tells it.
+    return [...reach(file)].filter(f => { try { const at = statSync(f); return Math.max(at.mtimeMs, at.ctimeMs) > since; } catch { return false; } }).sort();
+  } catch { return []; }
+}
+function keep(name, value) {
+  const place = `${folder}/common-${name}`, part = `${place}-${process.pid}.part`;
+  try { writeFileSync(part, JSON.stringify(value)); } catch { return; }
+  // Windows does not replace a file while a neighbour reads it.
+  for (let i = 0; i < 100; i++) {
+    try { renameSync(part, place + '.json'); return; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); }
+  }
+  drop(part);
+}
 
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === 'EPERM'; } };
 const drop = file => { try { unlinkSync(file); } catch {} };
@@ -34,30 +91,56 @@ export function queue(dir = folder, living = alive, seen) {
     if (!living(pid)) { drop(dir + '/' + name); continue; }
     let marked = 0;
     try { marked = statSync(dir + '/' + name).mtimeMs; } catch { continue; }
-    let what = '', quiet = PLAIN;
-    try { const own = JSON.parse(readFileSync(dir + '/' + name, 'utf8')); what = own.what; if (own.marks) quiet = QUIET; } catch {}
+    let what = '', quiet = PLAIN, began = 0, tests;
+    try { const own = JSON.parse(readFileSync(dir + '/' + name, 'utf8')); what = own.what; began = own.began ?? 0; tests = own.tests; if (own.marks) quiet = QUIET; } catch {}
     if (seen) {
       const last = seen.get(name), looks = last?.marked === marked ? last.looks + 1 : 0;
       seen.set(name, { marked, looks });
       if (looks >= quiet) { drop(dir + '/' + name); continue; }
     }
-    rows.push({ name, pid, what, silent: Date.now() - marked > quiet * LOOK });
+    rows.push({ name, pid, what, began, tests, silent: Date.now() - marked > quiet * LOOK });
   }
   return rows;
 }
 
-function run(command, jobs) {
+let stopped = false;
+function run(command, jobs, hear) {
   const args = command.map(a => a.replaceAll('{jobs}', String(jobs)));
   const program = args.shift();
-  // npm is a .cmd on Windows: run its script with node, so that no shell splits the arguments
-  const npm = program === 'npm' && process.env.npm_execpath;
+  // npm and npx are .cmd on Windows: run their script with node, so that no shell splits the arguments
+  const beside = join(dirname(process.execPath), 'node_modules/npm/bin', `${program}-cli.js`);
+  const npm = program === 'npm' && process.env.npm_execpath || (program === 'npm' || program === 'npx') && existsSync(beside) && beside;
   const child = spawn(program === 'node' || npm ? process.execPath : program, npm ? [npm, ...args] : args,
-    { stdio: 'inherit', env: { ...process.env, COIMBRA_HEAVY: '1', COIMBRA_JOBS: String(jobs) } });
-  for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));
+    { stdio: hear ? ['inherit', 'pipe', 'pipe'] : 'inherit', env: { ...process.env, COIMBRA_HEAVY: '1', COIMBRA_JOBS: String(jobs) } });
+  if (hear) for (const [from, to] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) from.on('data', part => { to.write(part); hear(part); });
+  for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { stopped = true; child.kill(signal); });
   return new Promise(done => {
     child.once('error', error => { console.error(error.message); done(1); });
-    child.once('exit', (code, signal) => done(signal ? 1 : code ?? 1));
+    child.once(hear ? 'close' : 'exit', (code, signal) => done(signal ? hear ? null : 1 : code ?? 1));
   });
+}
+
+/** One run for its own files and those of everybody who waits. Whoever came after `began` waits for the next one. */
+async function runNear(own, name, asked, began, jobs) {
+  const all = outcomes(), lacks = (files, since) => { const has = tested(files, since, all); return files.filter(f => !has.has(f)); };
+  const missing = lacks(own, asked);
+  const others = queue().filter(r => r.name !== name && r.tests && Number(r.name.slice(0, 15)) <= began);
+  const files = [...new Set([...missing, ...others.flatMap(r => lacks(r.tests, Number(r.name.slice(0, 15))))])].filter(f => missing.includes(f) || existsSync(f));
+  if (others.length) console.error(`Общий прогон: файлов ${files.length}, своих ${missing.length}, вместе с ним ждали ${others.length}`);
+  const report = `${folder}/tests-${process.pid}.part`;
+  const code = await run([...TESTS, '--test-reporter=spec', '--test-reporter-destination=stdout',
+    '--test-reporter=' + REPORTER, '--test-reporter-destination=' + report, ...files], jobs);
+  let got = null;
+  try { got = JSON.parse(readFileSync(report, 'utf8')); } catch {}
+  drop(report);
+  // Stopped halfway, or its parts do not add up to its code: no answer for anybody.
+  if (stopped || !got || (code !== 0) !== (got.unsure.length > 0 || Object.values(got.files).some(f => f.code))) return code || (stopped ? 1 : 0);
+  for (const [f, one] of Object.entries(got.files)) all[f] = { began, ...one, changed: one.code ? changedSince(f, began) : [] };
+  keep('tests', all);
+  const known = tested(own, asked, all);
+  if (known.size === own.length) return verdict(own, known);
+  console.error('Без ответа: ' + own.filter(f => !known.has(f)).join(' '));
+  return code || 1;
 }
 
 async function main() {
@@ -65,7 +148,7 @@ async function main() {
   const own = cut < 0 ? words : words.slice(0, cut), command = cut < 0 ? [] : words.slice(cut + 1);
   if (own.includes('--status')) {
     const rows = queue();
-    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : 'работает ') + r.what + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
+    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : 'работает ') + r.what + ` · ${i ? 'в очереди' : 'идёт'} ${Math.round((Date.now() - (!i && r.began || Number(r.name.slice(0, 15)))) / 60e3)} мин` + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
     return 0;
   }
   if (!command.length) throw new Error('Expected a command after --');
@@ -78,8 +161,9 @@ async function main() {
 
   const need = Number(value('need', 2)) * GB, what = command.join(' ').slice(0, 160);
   mkdirSync(folder, { recursive: true });
-  const name = String(Date.now()).padStart(15, '0') + '-' + process.pid + '.json';
-  const file = folder + '/' + name, enter = () => writeFileSync(file, JSON.stringify({ what, marks: true }));
+  const asked = Date.now(), name = String(asked).padStart(15, '0') + '-' + process.pid + '.json', kind = common(command), tests = near(command);
+  let began;
+  const file = folder + '/' + name, enter = () => writeFileSync(file, JSON.stringify({ what, marks: true, began, tests: tests ?? undefined }));
   enter();
   // Taken away by mistake, the job comes back to its own place.
   setInterval(() => { const now = new Date(); try { utimesSync(file, now, now); } catch { try { enter(); } catch {} } }, BEAT).unref();
@@ -90,6 +174,18 @@ async function main() {
   let told = '', first = 0;
   for (;;) {
     const ahead = queue(folder, alive, seen).filter(r => r.name < name);
+    // Asked after the look at the queue: the answer is written before its owner leaves it.
+    const ready = kind && answer(kind, asked);
+    if (ready) {
+      process.stdout.write(ready.text);
+      console.error(`Общая проверка, начата в ${new Date(ready.began).toLocaleTimeString('ru')}, код ${ready.code}`);
+      return ready.code;
+    }
+    const known = tests && tested(tests, asked);
+    if (known?.size === tests?.length && known) {
+      console.log(`Общий прогон, начат в ${new Date(Math.min(...[...known.values()].map(k => k.began))).toLocaleTimeString('ru')}`);
+      return verdict(tests, known);
+    }
     let message = '';
     if (ahead.length) { first = 0; message = 'В очереди за: ' + ahead.map(r => r.what).join(' | '); }
     else {
@@ -102,7 +198,16 @@ async function main() {
   }
   // The child takes this over: the editor and the browser stay quick.
   try { setPriority(constants.priority.PRIORITY_BELOW_NORMAL); } catch {}
-  return run(command, freemem() >= need ? jobs() : 1);
+  began = Date.now();
+  enter();
+  const workers = freemem() >= need ? jobs() : 1;
+  if (tests) return runNear(tests, name, asked, began, workers);
+  if (!kind) return run(command, workers);
+  let text = '';
+  const code = await run(command, workers, part => { text += part; });
+  // Stopped halfway or fallen for want of memory it has no answer for the others.
+  if (code === 0 || code !== null && code <= 2 && text.includes('error TS')) keep(kind, { began, code, text });
+  return code ?? 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = await main();

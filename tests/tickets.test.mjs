@@ -119,6 +119,22 @@ test('Chats saving at once lose nothing and get different new numbers',async()=>
     assert.equal((await change(13,{parent:10}))[0],400);
     assert.equal((await change(13,{state:2}))[0],200);
     assert.equal((await change(13,{parent:10}))[0],200);
+    // The executor stays on the ticket while others review it and send it back.
+    const step=async fields=>{assert.equal((await change(20,fields))[0],200);const t=await row(20);return [t.state,t.owner,t.comments?.at(-1).author]};
+    assert.equal((await change(20,{state:4,owner:''}))[0],400);
+    assert.deepEqual(await step({state:4,owner:'Maker',comment:'Look'}),[4,'Maker','Maker']);
+    assert.deepEqual(await step({owner:'Reviewer',comment:'Checking'}),[4,'Maker','Reviewer']);
+    assert.deepEqual(await step({state:5,owner:'Reviewer',comment:'Fix it'}),[5,'Maker','Reviewer']);
+    assert.deepEqual(await step({state:1,owner:'Other',comment:'Taken'}),[1,'Other','Other']);
+    // Neither new state counts as closed.
+    assert.equal((await change(21,{state:4,parent:20}))[0],200);
+    assert.match((await change(20,{state:2,note:'Done'}))[1],/#21\./);
+    assert.equal((await change(21,{state:5}))[0],200);
+    assert.match((await change(20,{state:2,note:'Done'}))[1],/#21\./);
+    // A closed ticket checked again keeps its executor too.
+    assert.equal((await change(21,{state:2,note:'Done'}))[0],200);
+    assert.equal((await change(20,{state:2,note:'Done'}))[0],200);
+    assert.deepEqual(await step({owner:'Reviewer',comment:'Checked again'}),[2,'Other','Reviewer']);
     const release=await lock(5);
     assert.equal(await lock(5,50),null);
     assert.equal((await send((await readTickets())[5],{comment:'Free'})).status,200);

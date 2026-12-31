@@ -18,16 +18,18 @@ async function page(req:Request, failed=false){
   let content = '<form method="post"><h2>'+(docs?'Документация проекта':'Планировщик задач')+'</h2><label>Слово для входа <input type="password" name="password" autocomplete="current-password" required autofocus></label> <button>Войти</button>'+
     (failed?'<p role="alert">Неверное слово для входа</p>':'')+'</form>';
   if(access){
-    const [tickets, version, board, script] = await Promise.all([
+    const [tickets, version, board, script, days, stats] = await Promise.all([
       readTickets(),
       libraryVersion(),
       readFile(join(process.cwd(),'app/tickets/board.html'),'utf8'),
       readFile(join(process.cwd(),'app/tickets/board.js'),'utf8'),
+      readFile(join(process.cwd(),'app/tickets/stats.js'),'utf8'),
+      readFile(join(process.cwd(),'app/tickets/statsView.js'),'utf8'),
     ]);
     const data = { tickets, libraryVersion: version };
     content=board+
       '<script id="data" type="application/json">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>'+
-      '<script>'+script+'</script>';
+      '<script>'+days+'</script><script>'+script.replace('/*stats*/',()=>stats)+'</script>';
   }
   return new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Тикеты · Коимбра</title><style>${css}</style>

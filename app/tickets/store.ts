@@ -2,10 +2,14 @@ import { readFile, readdir, writeFile, rename, open, unlink, mkdir, stat } from 
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+// state: 0 not taken, 1 in work, 2 done, 3 cancelled, 4 waits for review, 5 sent back for rework.
+export const closed = (state:number) => state === 2 || state === 3;
+
 // One file per ticket, comments included, a hundred to a folder: data/tickets/0200/0254.json.
 export type Ticket = {id:number,title:string,type:string,state:number,owner:string,note:string,
   priority?:'low'|'medium'|'high',phase?:string,parent?:number,previousOwner?:string,houses?:number[],
   comments?:{author:string,date:string,text:string}[],
+  moves?:{state:number,date:string,about?:boolean}[],
   first?:{owner:string,note:string,date:string,library:string}};
 
 const root = () => join(process.cwd(),'data/tickets');
