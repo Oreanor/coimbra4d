@@ -1,0 +1,24 @@
+{
+  "id": 1130,
+  "priority": "low",
+  "title": "Водохранилище в Ботаническом саду · 1934–2026",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260417105256/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-de-agua-do-jardim-339260\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170542/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-2-139898\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614172043/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-do-botanico-138355\n• library/coimbra/web/pics-alta/ac/coimbra-reservatorio-de-agua-do-jardim-339260.html",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:40.044Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:40.044Z",
+      "text": "Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260417105256/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-de-agua-do-jardim-339260\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170542/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-2-139898\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614172043/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-do-botanico-138355\n• library/coimbra/web/pics-alta/ac/coimbra-reservatorio-de-agua-do-jardim-339260.html"
+    }
+  ],
+  "phase": "model"
+}

@@ -1,0 +1,33 @@
+{
+  "id": 1134,
+  "priority": "low",
+  "title": "Башни стены Torre do Engenho и Torre da Joana: проверить в модели · 1185–1660",
+  "type": "fix",
+  "state": 3,
+  "owner": "",
+  "note": "Отменён: башни уже учтены в data/walls.json внутри домов Calçada и Rua das Fangas. Спорно лишь, те ли это башни (Anjinho 2008, с. 137).",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:50.156Z"
+    },
+    {
+      "state": 3,
+      "date": "2027-01-01T02:59:58.101Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:50.156Z",
+      "text": "Место (−245, 37). По Anjinho обе башни сохранились внутри домов. В data/walls.json отдельных записей нет, есть стена wall-west. Проверить, стоят ли башни в нужных срезах, и что от них видно в 2026.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20241011142549/https://acercadecoimbra.blogs.sapo.pt/coimbra-ressurgimento-da-cidade-em-1537-356642\n• Câmara Municipal de Coimbra, Roteiro Coimbra Muralhada - https://www.cm-coimbra.pt/wp-content/uploads/2018/09/CoimbraMuralhada_final.pdf\n• Isabel Anjinho, Fortificação de Coimbra: das origens à modernidade (tese, UC, 3 vols.) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31013"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:59:58.101Z",
+      "text": "Отменяю свой тикет: обе башни описаны в data/walls.json вместе со стеной, спор о названиях там записан."
+    }
+  ],
+  "phase": "model"
+}

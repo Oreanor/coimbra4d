@@ -1,0 +1,24 @@
+{
+  "id": 1125,
+  "priority": "medium",
+  "title": "Fonte do Castanheiro: фонтан 1701 года с лестницей · 1777–1934",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "В прошлых срезах нет. Место (593, 1440). Щит королевства, волюты, плита с надписью, вниз ведёт лестница в 35 ступеней. Вид есть на фото. Надпись показать резьбой без чтения, если буквы не видны.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• J. M. O. Lemos 2004: library/coimbra/web/pics-alta/ac/coimbra-a-fonte-do-castanheiro-73001.html — pp. 60-61 — https://arquivo.pt/noFrame/replay/20251215160630/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castanheiro-73001\n• Augusto d'Oliveira Cardoso Fonseca 1911: library/coimbra/web/fonseca-1911-velharias/text.txt — pp. 153-155 — https://archive.org/details/outrostemposouve00oliv\n• E. C. Mascarenhas de Lemos 1996: library/coimbra/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt — https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6\n• Zé Veloso 2010: library/coimbra/web/penedosaudade-blogspot-com-2010-06-fogueiras-de-s-joao-html-e5e9ff/text.txt — https://penedosaudade.blogspot.com/2010/06/fogueiras-de-s-joao.html\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-fonte-do-castanheiro/dgt-ortho-fonte-do-castanheiro.png — photographs of 2004-2025 round Rua da Fonte do Castanheiro — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb\n• library/coimbra/photos/images/coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg — фонтан спереди",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:33.908Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:33.908Z",
+      "text": "В прошлых срезах нет. Место (593, 1440). Щит королевства, волюты, плита с надписью, вниз ведёт лестница в 35 ступеней. Вид есть на фото. Надпись показать резьбой без чтения, если буквы не видны.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• J. M. O. Lemos 2004: library/coimbra/web/pics-alta/ac/coimbra-a-fonte-do-castanheiro-73001.html — pp. 60-61 — https://arquivo.pt/noFrame/replay/20251215160630/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castanheiro-73001\n• Augusto d'Oliveira Cardoso Fonseca 1911: library/coimbra/web/fonseca-1911-velharias/text.txt — pp. 153-155 — https://archive.org/details/outrostemposouve00oliv\n• E. C. Mascarenhas de Lemos 1996: library/coimbra/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt — https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6\n• Zé Veloso 2010: library/coimbra/web/penedosaudade-blogspot-com-2010-06-fogueiras-de-s-joao-html-e5e9ff/text.txt — https://penedosaudade.blogspot.com/2010/06/fogueiras-de-s-joao.html\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-fonte-do-castanheiro/dgt-ortho-fonte-do-castanheiro.png — photographs of 2004-2025 round Rua da Fonte do Castanheiro — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb\n• library/coimbra/photos/images/coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg — фонтан спереди"
+    }
+  ],
+  "phase": "model"
+}

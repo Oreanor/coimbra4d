@@ -7,9 +7,9 @@
     "ru": "Старый вокзал (Коимбра-Б)"
   },
   "also": ["Coimbra-B", "Estação do Padrão", "Estação do Caminho de Ferro do Norte"],
-  "at": [-8.440697, 40.225206],
+  "at": [-8.440462, 40.224621],
   "atSure": "sure",
-  "of": [],
+  "of": ["old-station", "old-station-1864"],
   "stands": "altered",
   "from": 1864,
   "short": {

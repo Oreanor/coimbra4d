@@ -1,0 +1,24 @@
+{
+  "id": 1138,
+  "priority": "medium",
+  "title": "Дома на арках и деревянных столбах у торговых мест · 1395–1660",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Пятый тип у Триндаде: верхние этажи опираются на арки, столбы или колонны, под ними крытый проход для торговли. Реже других, у богатых купцов, на площади и бойких улицах. В Коимбре подтверждены арки мясного ряда 1511 года (он в модели есть) и дом на аркаде на Rua Velha 7–13. Сейчас столбы в генераторе только украшают стену. Сделать проход у дома на Rua Velha и у нескольких домов Praça и Calçada, остальные пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 52, с. 56; PDF 67–72, с. 71–76\n• library/coimbra/reports/town/cmc-2016-rua-velha-7-9-travessa-rua-velha-11-19-arqueologia-doc-78691b8.pdf — PDF 3\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, с. 140: балконы, переходы, столбы\n• library/coimbra/dissertations/pics-alta/pdf/boas-2010-rua-larga-de-coimbra-das-origens-a-actualidade-rualarga.pdf — PDF 25: арки, столбы, наружные лестницы",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:53.873Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:53.873Z",
+      "text": "Пятый тип у Триндаде: верхние этажи опираются на арки, столбы или колонны, под ними крытый проход для торговли. Реже других, у богатых купцов, на площади и бойких улицах. В Коимбре подтверждены арки мясного ряда 1511 года (он в модели есть) и дом на аркаде на Rua Velha 7–13. Сейчас столбы в генераторе только украшают стену. Сделать проход у дома на Rua Velha и у нескольких домов Praça и Calçada, остальные пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 52, с. 56; PDF 67–72, с. 71–76\n• library/coimbra/reports/town/cmc-2016-rua-velha-7-9-travessa-rua-velha-11-19-arqueologia-doc-78691b8.pdf — PDF 3\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, с. 140: балконы, переходы, столбы\n• library/coimbra/dissertations/pics-alta/pdf/boas-2010-rua-larga-de-coimbra-das-origens-a-actualidade-rualarga.pdf — PDF 25: арки, столбы, наружные лестницы"
+    }
+  ],
+  "phase": "model"
+}

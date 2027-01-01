@@ -1,12 +1,14 @@
 import { pressReturn } from './seUpper.ts';
 import { congressHall } from './congressHall.ts';
+import { generalLibrary } from './generalLibrary.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import { libraryRoof, physicsRoof } from './altaRoofs.ts';
+import { physicsRoof } from './altaRoofs.ts';
 import { mathematics } from './mathematics.ts';
 import { letters } from './letters.ts';
 import { melos } from './melos.ts';
+import { sousaBastos, sousaBastos1914 } from './sousaBastos.ts';
 import { boxFaces, facade, flatTop, footOf, front, ledge, rim, ring, steps, v3, window, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The university town of 1942-1975 and the blocks of our own day.
@@ -47,6 +49,7 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
  */
 export const faculty: Builder = (kit, it, ground, detail, year) => {
   if (it.id === 'letters' && year === 2026) return letters(kit, it, ground, detail, year);
+  if (it.id === 'general-library' && year === 2026) return generalLibrary(kit, it, ground, detail, year);
   if (it.id === 'mathematics' || it.id === 'mathematics-low') return mathematics(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
   if (look.slab) {
@@ -66,8 +69,7 @@ export const faculty: Builder = (kit, it, ground, detail, year) => {
   }
   const surveyed = year === 2026 && it.id === 'physics';
   const tiles = look.roof === 'tile' || look.roof === 'rim', rim2 = look.roof === 'rim';
-  const library = year === 2026 && it.id === 'general-library';
-  const top = library ? 20.9 : surveyed ? Number(look.eaves) + 2.2 : h;
+  const top = surveyed ? Number(look.eaves) + 2.2 : h;
   h = tiles ? Number(look.eaves ?? h - 2.2) : h;
   if (look.front === 'rows') { rowed(kit, it, h, top, ground, detail); return; }
   const cut = rim2 ? d * 0.68 : Math.max(12, Math.min(18, d * 0.3)), fd = d > cut + 14 ? cut : d, low = d > fd && !look.level ? h - Math.min(4.4, h * 0.2) : h, base = 0.9, BACK: Skin = tiles ? { ...PALE, roof: 'tile' } : PALE;
@@ -108,11 +110,8 @@ export const faculty: Builder = (kit, it, ground, detail, year) => {
     const i = 1.6, y = h + 0.36, O: Box = [box[0] + i, box[1] + i, box[2] - i, box[3] - i], I: Box = [O[0] + 4, O[1] + 4, O[2] - 4, O[3] - 4];
     if (!rim2) wing(kit, { box: O, eaves: y, rise: top - y, skin: BACK, hide: 'frbl', over: 0.1 }, ground, detail);
     else {
-      kit.material = 'tile'; rim(kit, O, I, y, top); kit.material = library ? 'iron' : 'gravel'; kit.quad(v3(I[0], top, I[1]), v3(I[2], top, I[1]), v3(I[2], top, I[3]), v3(I[0], top, I[3]), v3(0, 1, 0));
-      if (library) libraryRoof(kit, detail);
-      else {
-        const z = (I[1] + I[3]) / 2; kit.material = 'stone'; turned(kit, 0, z, [[4.2, top], [4.2, top + 0.7]], 8, Math.PI / 8); kit.material = 'glass'; turned(kit, 0, z, [[4.1, top + 0.7], [0, top + 2]], 8, Math.PI / 8);
-      }
+      kit.material = 'tile'; rim(kit, O, I, y, top); kit.material = 'gravel'; kit.quad(v3(I[0], top, I[1]), v3(I[2], top, I[1]), v3(I[2], top, I[3]), v3(I[0], top, I[3]), v3(0, 1, 0));
+      const z = (I[1] + I[3]) / 2; kit.material = 'stone'; turned(kit, 0, z, [[4.2, top], [4.2, top + 0.7]], 8, Math.PI / 8); kit.material = 'glass'; turned(kit, 0, z, [[4.1, top + 0.7], [0, top + 2]], 8, Math.PI / 8);
     }
   }
   if (d <= fd) return;
@@ -160,6 +159,7 @@ export const office: Builder = (kit, it, ground, detail, year) => {
 /** school. Before 1930 a plastered house with tiles and stone round its windows, after it a flat-roofed one with bands of glass; look.dress says otherwise. */
 export const school: Builder = (kit, it, ground, detail, year) => {
   if(year===2026 && it.id==='casa-dos-melos-labs')return melos(kit,it,ground,detail,year);
+  if (it.id === 'theatre-sousa-bastos') return (year >= 1946 ? sousaBastos : sousaBastos1914)(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, modern = look.dress ? look.dress === 'modern' : (it.from > 1000 ? it.from : year) >= 1930, skin: Skin = modern ? { wall: 'white', trim: 'stone', roof: 'gravel' } : { wall: 'plaster', trim: 'stone', roof: 'tile' };
   const deep = Math.min(d, Math.max(8, Math.min(12, d * 0.45))), rise = modern ? 0 : Math.min(4, deep * 0.36), eaves = h - rise, n = Number(look.floors ?? Math.max(1, Math.round(eaves / (modern ? 3.9 : 4.4)))), s = eaves / n, mid = Math.min(w * 0.3, 14);
   const rows = Array.from({ length: n }, (_, i): Row => modern ? { y: i * s + 1.1, t: i * s + s - 0.5, w: 1.35, frame: 0.1, bars: [3, 2] } : { y: i * s + 1.2, t: i * s + s - 1.1, w: 0.75, bars: [2, 4], head: i ? undefined : 'ledge' });

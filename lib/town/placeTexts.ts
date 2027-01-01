@@ -1613,6 +1613,32 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Здание с круглой башней под куполом стоит на набережной, на проспекте Эмидиу Наварру.',
     },
   },
+  'old-station-1864': {
+    name: { en: 'Station', pt: 'Estação', ru: 'Вокзал' },
+    about: {
+      en: 'The railway from Lisbon to Porto reached Coimbra on 10 April 1864 and stopped here, more than a mile outside the town. The house is long and low, with a roof over the platform and a round tank for the engines.',
+      pt: 'O caminho de ferro de Lisboa ao Porto chegou a Coimbra a 10 de abril de 1864 e parou aqui, bem longe da cidade. A casa é comprida e baixa, com um alpendre sobre o cais e um depósito redondo para as máquinas.',
+      ru: 'Железная дорога из Лиссабона в Порту дошла до Коимбры 10 апреля 1864 года и остановилась здесь, далеко за городом. Дом длинный и низкий, с навесом над платформой и круглым баком для паровозов.',
+    },
+    today: {
+      en: 'The station is still here. In 1934 it was enlarged to the house of two floors that stands now.',
+      pt: 'A estação continua aqui. Em 1934 foi ampliada, e ficou a casa de dois andares que hoje se vê.',
+      ru: 'Вокзал по-прежнему здесь. В 1934 году его расширили, и получился двухэтажный дом, который стоит сейчас.',
+    },
+  },
+  'old-station': {
+    name: { en: 'Old Station', pt: 'Estação Velha (Coimbra-B)', ru: 'Старый вокзал' },
+    about: {
+      en: 'The station of 1864 on the line from Lisbon to Porto, outside the town. It has been called old since 1885, when a short branch took the trains to the centre. The house was enlarged in 1934.',
+      pt: 'A estação de 1864 na linha de Lisboa ao Porto, fora da cidade. Chamam-lhe velha desde 1885, quando um pequeno ramal levou os comboios ao centro. A casa foi ampliada em 1934.',
+      ru: 'Вокзал 1864 года на линии из Лиссабона в Порту, за городом. Старым его зовут с 1885 года, когда короткая ветка привела поезда в центр. Здание расширили в 1934 году.',
+    },
+    today: {
+      en: 'The branch to the centre was closed in January 2025, and this is again the main station of the town.',
+      pt: 'O ramal para o centro fechou em janeiro de 2025, e esta voltou a ser a estação principal da cidade.',
+      ru: 'Ветку в центр закрыли в январе 2025 года, и этот вокзал снова главный в городе.',
+    },
+  },
   station: {
     name: { en: 'New Station', pt: 'Estação Nova', ru: 'Новый вокзал' },
     about: {

@@ -1,0 +1,24 @@
+{
+  "id": 1129,
+  "priority": "low",
+  "title": "Casa do Forno: круглая печь в Санта-Кларе · 1395–1873",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "По преданию с 1286, место (−1025, 1027). Круглая печь с куполом, снаружи похожа на холм. В модели есть только дом 1934 и 2026 годов. До 1694 печь известна лишь по преданию: для старых срезов пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• SIPA: library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f770f5/original.html — https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2709\n• Ana Maria Leitão Bandeira (Arquivo da Un: library/coimbra/catalogs/pics-alta/pdf/bandeira-catalogo-da-exposicao-workshop-entrelacando-a-historia-auc-expo.pdf — p. 8, deed of 17 March 1694; p. 11, map of 28 June 1782\n• Câmara Municipal de Coimbra 2009: library/coimbra/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html — parish list of Santa Clara, no. 214 — https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• OpenStreetMap contributors:  — https://www.openstreetmap.org/way/303240654\n• U. Duarte 1983: library/coimbra/web/pics-alta/ac/coimbra-um-perfil-da-rainha-santa-27923.html — pp. 7-9 — https://arquivo.pt/noFrame/replay/20260614172212/https://acercadecoimbra.blogs.sapo.pt/coimbra-um-perfil-da-rainha-santa-27923",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:38.813Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:38.813Z",
+      "text": "По преданию с 1286, место (−1025, 1027). Круглая печь с куполом, снаружи похожа на холм. В модели есть только дом 1934 и 2026 годов. До 1694 печь известна лишь по преданию: для старых срезов пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• SIPA: library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f770f5/original.html — https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2709\n• Ana Maria Leitão Bandeira (Arquivo da Un: library/coimbra/catalogs/pics-alta/pdf/bandeira-catalogo-da-exposicao-workshop-entrelacando-a-historia-auc-expo.pdf — p. 8, deed of 17 March 1694; p. 11, map of 28 June 1782\n• Câmara Municipal de Coimbra 2009: library/coimbra/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html — parish list of Santa Clara, no. 214 — https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• OpenStreetMap contributors:  — https://www.openstreetmap.org/way/303240654\n• U. Duarte 1983: library/coimbra/web/pics-alta/ac/coimbra-um-perfil-da-rainha-santa-27923.html — pp. 7-9 — https://arquivo.pt/noFrame/replay/20260614172212/https://acercadecoimbra.blogs.sapo.pt/coimbra-um-perfil-da-rainha-santa-27923"
+    }
+  ],
+  "phase": "model"
+}

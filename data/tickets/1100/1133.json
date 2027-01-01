@@ -1,0 +1,54 @@
+{
+  "id": 1133,
+  "priority": "low",
+  "title": "Найти место: тюрьма Aljube, мясная лавка университета, постоялые дворы, приют, причалы, три фабрики",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Это поиск, без места не строить. Aljube: напротив епископского дворца, с XVI века до середины XIX. Постоялый двор 1610 года на Rua da Sofia, другие у Paço do Conde и на Arnado. Roda dos expostos: Travessa de Montarroio, 1712–1863. Причалы Ameias и Cerieiro у моста, стены найдены раскопками. Фабрики: трикотажная Lima 1907 у газгольдера, кожевенная, фарфоровая 1924.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170903/https://acercadecoimbra.blogs.sapo.pt/coimbra-cadeias-que-aqui-existiram-60665\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171231/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-prisoes-que-aqui-existiram-87135\n• Jorge de Alarcão, Coimbra no século XVII: figuras e factos memorandos (Lápis de Memórias, 2024)\n• Jorge de Alarcão, Coimbra, o ressurgimento da cidade em 1537 (IUC, 2022)\n• Universidade de Coimbra - Alta e Sofia, candidatura a Património Mundial, livro 1, pp. 40-45 - https://www.uc.pt/site/assets/files/2252590/l1_candidatura.pdf\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171238/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-estalagens-48892\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171358/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-149578",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:44.667Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:44.667Z",
+      "text": "Это поиск, без места не строить. Aljube: напротив епископского дворца, с XVI века до середины XIX. Постоялый двор 1610 года на Rua da Sofia, другие у Paço do Conde и на Arnado. Roda dos expostos: Travessa de Montarroio, 1712–1863. Причалы Ameias и Cerieiro у моста, стены найдены раскопками. Фабрики: трикотажная Lima 1907 у газгольдера, кожевенная, фарфоровая 1924.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170903/https://acercadecoimbra.blogs.sapo.pt/coimbra-cadeias-que-aqui-existiram-60665\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171231/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-prisoes-que-aqui-existiram-87135\n• Jorge de Alarcão, Coimbra no século XVII: figuras e factos memorandos (Lápis de Memórias, 2024)\n• Jorge de Alarcão, Coimbra, o ressurgimento da cidade em 1537 (IUC, 2022)\n• Universidade de Coimbra - Alta e Sofia, candidatura a Património Mundial, livro 1, pp. 40-45 - https://www.uc.pt/site/assets/files/2252590/l1_candidatura.pdf\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171238/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-estalagens-48892\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171358/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-149578"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:45.980Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171358/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-149911\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171359/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-150221\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20251011071743/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-roda-dos-expostos-82423"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:46.742Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171416/https://acercadecoimbra.blogs.sapo.pt/coimbra-execucoes-da-pena-ultima-277777\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260625202505/https://acercadecoimbra.blogs.sapo.pt/coimbra-extincao-da-roda-dos-expostos-353093\n• Maria Antónia Lopes, Pobreza, assistência e controlo social em Coimbra, 1750-1850 (2000)"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:47.507Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog), etiqueta \"cais das ameias\" - https://arquivo.pt/noFrame/replay/20260417144646/https://acercadecoimbra.blogs.sapo.pt/tag/cais+das+ameias\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170557/https://acercadecoimbra.blogs.sapo.pt/coimbra-achados-arqueologicos-no-largo-369780\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171558/https://acercadecoimbra.blogs.sapo.pt/coimbra-largo-da-portagem-e-cais-do-141658"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:48.234Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171601/https://acercadecoimbra.blogs.sapo.pt/coimbra-largo-da-portagem-e-cais-do-141882\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171722/https://acercadecoimbra.blogs.sapo.pt/coimbra-na-revolucao-industrial-1-34110"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:48.951Z",
+      "text": "Ещё источники:\n• Margarida Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934 (tese, 2014) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732 ; livro https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171723/https://acercadecoimbra.blogs.sapo.pt/coimbra-na-revolucao-industrial-2-34330"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:49.683Z",
+      "text": "Ещё источники:\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313\n• A Área Industrial Loreto-Pedrulha - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/36011"
+    }
+  ],
+  "phase": "model"
+}

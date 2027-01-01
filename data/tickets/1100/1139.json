@@ -1,0 +1,24 @@
+{
+  "id": 1139,
+  "priority": "medium",
+  "title": "Навесы и прилавки у лавок Praça · 1395, 1500",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Навесы (alpendres) у домов площади названы в документе 1455 года. Товар выкладывали на пороге, под навесом, на досках и каменных скамьях у стены. В модели навес есть только у дома №47 на Calçada по Tombo. Добавить навесы нескольким домам площади, каменные скамьи у лавок. Самих товаров не показывать. Число и место: предположение.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/articles/daily-life/augusto-2013-baixa-sociedade-cotidiano-rhsc.pdf — PDF 20, с. 150: 1455 год, сосед — цирюльник Álvaro Fernandes\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 67–72, с. 71–76\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, примечание 64: alpendre дома №47",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:55.070Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:55.070Z",
+      "text": "Навесы (alpendres) у домов площади названы в документе 1455 года. Товар выкладывали на пороге, под навесом, на досках и каменных скамьях у стены. В модели навес есть только у дома №47 на Calçada по Tombo. Добавить навесы нескольким домам площади, каменные скамьи у лавок. Самих товаров не показывать. Число и место: предположение.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/articles/daily-life/augusto-2013-baixa-sociedade-cotidiano-rhsc.pdf — PDF 20, с. 150: 1455 год, сосед — цирюльник Álvaro Fernandes\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 67–72, с. 71–76\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, примечание 64: alpendre дома №47"
+    }
+  ],
+  "phase": "model"
+}

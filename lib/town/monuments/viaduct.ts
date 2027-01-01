@@ -37,8 +37,13 @@ export const DECKS: Record<string, Deck> = {
   'viaduto-do-calhabe': { at: [[0, null], [42, 42.9], [75, 44.9], [109, null]] },
   'viaduto-urbano-duarte': { at: [[0, null], [67.6, null]] },
   'viaduto-do-areeiro': { at: [[0, null], [10, 79.4], [26, 78.6], [37.9, null]] },
-  // (the railway goes over the river higher than the road; how high is a guess)
-  'ponte-ferroviaria-da-portela': { at: [[0, null], [60, 31.5], [200, 31.5], [239, 30]] },
+  // (both banks of the river end there at these heights: the road's and, 11.6 m higher, the railway's)
+  'ponte-da-portela-1873': { at: [[0, 31.3], [197.6, 31.3]] },
+  'ponte-da-portela-velha': { at: [[0, 31.3], [197.6, 31.3]] },
+  'viaduto-da-ponte-da-portela': { at: [[0, 31.2], [200.6, 30.2]] },
+  'ponte-ferroviaria-da-portela': { at: [[0, 42.9], [239.4, 43]] },
+  // (the Metrobus, on the bank of the railway, over the road to Penacova, which lies there at 33 m)
+  'viaduto-metrobus-portela': { at: [[0, 43.2], [38.6, 42.8]] },
   'passagem-da-boavista': { foot: true, over: true, at: [[0, 0], [26.3, 3], [28.7, 3], [56.2, 6.1], [102.9, 6.1], [130.2, 3], [132.6, 3], [157.9, 0]] },
   'passagem-vale-das-flores': { foot: true, at: [[0, 38.6], [62, 38.4], [100, null]] },
   'passagem-elisio-de-moura': { foot: true, at: [[0, null], [7.4, 95.8], [61.5, 95.4], [101, null]] },

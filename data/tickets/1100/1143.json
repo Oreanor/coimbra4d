@@ -1,0 +1,24 @@
+{
+  "id": 1143,
+  "priority": "low",
+  "title": "Оконные решётки и ставни: проверить долю по годам · 1500–1777",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Что совпадает: до XVI века стекла нет, окна закрывают деревянные ставни, внизу окон мало. Вопрос по решёткам (adufas, gelosias, rótulas). В таксе 1550 года названы петли для окон и adufas, на Sub-Ripas остались следы решёток, у Санта-Клары они названы с 1630. В модели 1500 года решёток нет, в 1570 году 4 % верхних окон, в 1660 7 %, в 1777 16 %. Решить, поднять ли 1570 и 1660. Число решёток источники не дают.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/archive/carvalho-1922-taxas-oficios-mecanicos-cidade-coimbra-ano-mdl-archive-ia.pdf — PDF 84\n• library/coimbra/articles/uc/trindade-2006-paco-sobre-a-riba-torre-cerca-coimbra-uc-79518-1.pdf — PDF 21\n• library/coimbra/books/uc/macedo-2006-santa-clara-a-velha-uc-646-1.pdf — PDF 548\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 53, с. 57: ставни, редкость стекла",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:58:00.138Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:58:00.138Z",
+      "text": "Что совпадает: до XVI века стекла нет, окна закрывают деревянные ставни, внизу окон мало. Вопрос по решёткам (adufas, gelosias, rótulas). В таксе 1550 года названы петли для окон и adufas, на Sub-Ripas остались следы решёток, у Санта-Клары они названы с 1630. В модели 1500 года решёток нет, в 1570 году 4 % верхних окон, в 1660 7 %, в 1777 16 %. Решить, поднять ли 1570 и 1660. Число решёток источники не дают.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/archive/carvalho-1922-taxas-oficios-mecanicos-cidade-coimbra-ano-mdl-archive-ia.pdf — PDF 84\n• library/coimbra/articles/uc/trindade-2006-paco-sobre-a-riba-torre-cerca-coimbra-uc-79518-1.pdf — PDF 21\n• library/coimbra/books/uc/macedo-2006-santa-clara-a-velha-uc-646-1.pdf — PDF 548\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 53, с. 57: ставни, редкость стекла"
+    }
+  ],
+  "phase": "model"
+}

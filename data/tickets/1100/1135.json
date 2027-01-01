@@ -1,0 +1,24 @@
+{
+  "id": 1135,
+  "priority": "high",
+  "title": "Рядовые дома Rua da Sofia: два этажа над лавкой и каменный фасад · 1570, 1660",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "В 1530-х город предписал: «dous sobrados dalto do amdar da dita Rua para çima», весь фасад из камня на извести. Значит, 3 уровня. В модели 1570 года у улицы 14 двухэтажных домов и 16 трёхэтажных, в 1660 году 13 и 19. Поднять двухэтажные до трёх, убрать там деревянные фасады и выступы. Исключение: дома с источником на другую высоту. Это предписание, а не обмер каждого дома: так и записать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, с. 140\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 76, с. 80, примечание 280 (цитата по Dias 1982, с. 44)",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:50.984Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:50.984Z",
+      "text": "В 1530-х город предписал: «dous sobrados dalto do amdar da dita Rua para çima», весь фасад из камня на извести. Значит, 3 уровня. В модели 1570 года у улицы 14 двухэтажных домов и 16 трёхэтажных, в 1660 году 13 и 19. Поднять двухэтажные до трёх, убрать там деревянные фасады и выступы. Исключение: дома с источником на другую высоту. Это предписание, а не обмер каждого дома: так и записать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/articles/trindade-2002-calcada/trindade-2004-praca-e-a-rua-da-calcada-segundo-o-tombo-antigo-da-camara-trindade-2002-calcada.pdf — PDF 21, с. 140\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 76, с. 80, примечание 280 (цитата по Dias 1982, с. 44)"
+    }
+  ],
+  "phase": "model"
+}

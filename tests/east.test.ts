@@ -102,3 +102,17 @@ test('the glass bay on the west side of Alma looks out to the street', () => {
 });
 
 test('the same building twice is the same building', () => { for (const m of OURS.slice(0, 6)) assert.deepEqual(drawn(m, 1).at, drawn(m, 1).at, m.id); });
+
+test('the stadium and Alma are as high as the laser of 2024 has them', () => {
+  const { ok, end } = list(), tops = new Map(['city-stadium', 'alma-shopping'].map((id) => { const m = by(id); return [id, { m, at: drawn(m, 0).at }] as const; }));
+  // metres from the forum, and the height over the building's floor
+  for (const [id, x, z, y] of [
+    /* the roof's edges in the west, the east, the south */ ['city-stadium', 1448, 640, 21.7], ['city-stadium', 1475, 640, 27.4], ['city-stadium', 1614.5, 650, 21.8], ['city-stadium', 1588, 650, 27.2], ['city-stadium', 1525, 765, 22.9],
+    /* the two brows, a tower, the glass block, the walk, a tent's edge and its middle, the block by the stair */ ['city-stadium', 1443, 640, 15.6], ['city-stadium', 1439, 645, 11.2], ['city-stadium', 1625.3, 661.4, 14.2], ['city-stadium', 1531, 780, 17.7], ['city-stadium', 1535, 532.5, 7.05], ['city-stadium', 1460, 575, 10.2],
+    /* the drum towards the street and towards the stadium, the curved block, the shops, the decks */ ['alma-shopping', 1534, 470, 23.9], ['alma-shopping', 1534, 498, 21.8], ['alma-shopping', 1536, 519, 16.4], ['alma-shopping', 1454, 500.6, 15.2], ['alma-shopping', 1620, 500.6, 15.2], ['alma-shopping', 1505, 490, 15.7], ['alma-shopping', 1475, 510, 5.7]] as const) {
+    const { m, at } = tops.get(id)!; let top = -9;
+    for (let i = 0; i < at.length; i += 3) { const [a, b, c] = [at[i], at[i + 1], at[i + 2]].map((p) => [...out(m, p[0], p[2]), p[1]]), d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]); if (Math.abs(d) < 1e-9) continue; const u = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (z - a[1])) / d, v = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / d; if (u >= 0 && v >= 0 && u + v <= 1) top = Math.max(top, a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])); }
+    ok(Math.abs(top - y) < 0.4, `${id} at ${x}, ${z}: ${top.toFixed(2)}, laser ${y}`);
+  }
+  end();
+});

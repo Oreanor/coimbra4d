@@ -1,0 +1,53 @@
+{
+  "id": 1114,
+  "priority": "high",
+  "title": "Старый вокзал (Coimbra-B) · 1873, 1934, 1960, 2026",
+  "type": "feature",
+  "state": 1,
+  "owner": "Claude · сверка источников и модели",
+  "note": "Ни в одном срезе его нет, хотя стоит с 10.04.1864. Место (−1270, −1806). В 1873: длинный одноэтажный дом, светлые стены, черепица, навес на тонких столбах вдоль платформы, за торцом двухэтажный блок, водонапорный бак на каменном основании. С 1934: белый двухэтажный, вальмовая крыша, плоский козырёк на кронштейнах. Сначала уточнить место и длину по OSM, рельеф и пути у края сцены. Предположение: цвет, вид со двора.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• F. de Quadros Abragão (1956) 2024: library/coimbra/web/pics-alta/ac/coimbra-construcao-da-linha-do-norte-1-383970.html — the whole post — https://arquivo.pt/noFrame/replay/20260417091354/https://acercadecoimbra.blogs.sapo.pt/coimbra-construcao-da-linha-do-norte-1-383970\n• F. de Quadros Abragão (1956) 2024: library/coimbra/web/pics-alta/ac/coimbra-construcao-da-linha-do-norte-2-384434.html — the whole post — https://arquivo.pt/noFrame/replay/20260417091402/https://acercadecoimbra.blogs.sapo.pt/coimbra-construcao-da-linha-do-norte-2-384434\n• Margarida Relvão Calmeiro 2021: library/coimbra/publications/places/dl/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934-urban.pdf — p. 104 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:56:24.481Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T03:06:10.489Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:24.481Z",
+      "text": "Ни в одном срезе его нет, хотя стоит с 10.04.1864. Место (−1270, −1806). В 1873: длинный одноэтажный дом, светлые стены, черепица, навес на тонких столбах вдоль платформы, за торцом двухэтажный блок, водонапорный бак на каменном основании. С 1934: белый двухэтажный, вальмовая крыша, плоский козырёк на кронштейнах. Сначала уточнить место и длину по OSM, рельеф и пути у края сцены. Предположение: цвет, вид со двора.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• F. de Quadros Abragão (1956) 2024: library/coimbra/web/pics-alta/ac/coimbra-construcao-da-linha-do-norte-1-383970.html — the whole post — https://arquivo.pt/noFrame/replay/20260417091354/https://acercadecoimbra.blogs.sapo.pt/coimbra-construcao-da-linha-do-norte-1-383970\n• F. de Quadros Abragão (1956) 2024: library/coimbra/web/pics-alta/ac/coimbra-construcao-da-linha-do-norte-2-384434.html — the whole post — https://arquivo.pt/noFrame/replay/20260417091402/https://acercadecoimbra.blogs.sapo.pt/coimbra-construcao-da-linha-do-norte-2-384434\n• Margarida Relvão Calmeiro 2021: library/coimbra/publications/places/dl/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934-urban.pdf — p. 104 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:33.593Z",
+      "text": "Ещё источники:\n• Rodrigues Costa 2020: library/coimbra/web/pics-alta/ac/coimbra-museu-dos-transportes-urbanos-2-188031.html — on the horse trams of 1874 — https://arquivo.pt/noFrame/replay/20260614171707/https://acercadecoimbra.blogs.sapo.pt/coimbra-museu-dos-transportes-urbanos-2-188031\n• Manuel Monteiro (1907) 2018: library/coimbra/web/pics-alta/ac/coimbra-tipos-de-coimbra-9-134626.html — on França Rolié — https://arquivo.pt/noFrame/replay/20260614172203/https://acercadecoimbra.blogs.sapo.pt/coimbra-tipos-de-coimbra-9-134626"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:34.428Z",
+      "text": "Ещё источники:\n• Wikipédia 2026: library/coimbra/web/pt-wikipedia-org-wiki-esta-o-ferrovi-ria-de-coimbra-b-46d429/original.html — https://pt.wikipedia.org/wiki/Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Coimbra-B\n• Alexandre Ramires 1870: library/coimbra/photos/images/coimbra/c1864-1890-old-station-with-engine-coimbra-269.jpg — https://arquivo.pt/noFrame/replay/20260614171353/https://acercadecoimbra.blogs.sapo.pt/coimbra-estacao-nova-144114"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:35.287Z",
+      "text": "Ещё источники:\n• Arquivo Nacional da Torre do Tombo 1970: library/coimbra/photos/images/portugal/1970-funeral-train-of-salazar-at-the-station-portugal-333.jpg — https://digitarq.arquivos.pt/documentDetails/7a0764190c0c47d287c282f7e26f8891\n• карточка: data/cards/estacao-velha.json"
+    },
+    {
+      "author": "Claude · сверка источников и модели",
+      "date": "2027-01-01T03:06:10.489Z",
+      "text": "Правила v46. Взял. Сначала контур нынешнего здания, высоты по лазеру и пути, затем вид 1864 и вид после расширения 1934 по четырём снимкам."
+    },
+    {
+      "author": "Claude · сверка источников и модели",
+      "date": "2027-01-01T03:23:34.912Z",
+      "text": "Модель готова: вокзал 1864 года и дом с 1934 года с навесами трёх времён. С лазером 2024: кровля дома 271 ячейка, медиана +0,10 м; навесы 1817 ячеек, −0,06 м. Свои тесты 5/5, реестры мест, карточек и текстов проходят. Вокзал 1864 стоит по одному снимку, сторона к городу придумана. Близкие тесты в общей очереди, после них сдам. Земле нужна пересборка 1873 и 1934. Пути вынесены в №1146. Досье: sites/coimbra-timeline/dossiers/today/old-station/README.md"
+    }
+  ],
+  "phase": "model"
+}

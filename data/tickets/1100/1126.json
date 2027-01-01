@@ -1,0 +1,24 @@
+{
+  "id": 1126,
+  "priority": "medium",
+  "title": "Fonte da Madalena: фонтан 1729 года · 1777, 1873, 1934, 2026",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "В модели нет. Сейчас у рынка, место (−13, −304). До 1839 стоял в ограде Санта-Круш, точка неизвестна: для 1777 искать или оставить открытым. Верх XVIII века: две волюты, малый карниз, картуш с гирляндами и надписью. Чаша в виде раковины ниже тротуара, вокруг кованая решётка. Предположение: размеры. Сложную резьбу делает Claude.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170618/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-da-madalena-72492\n• J. M. O. Lemos, Fontes e Chafarizes de Coimbra (CMC, 2004)\n• Património Edificado com Interesse Cultural - Concelho de Coimbra (CMC, 2009), n.º 224 da legenda - https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• SIPA, IPA.00005185 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5185\n• library/coimbra/web/pics-alta/ac/coimbra-a-fonte-da-madalena-72492.html — Lemos 2004, с. 31",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:34.908Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:34.908Z",
+      "text": "В модели нет. Сейчас у рынка, место (−13, −304). До 1839 стоял в ограде Санта-Круш, точка неизвестна: для 1777 искать или оставить открытым. Верх XVIII века: две волюты, малый карниз, картуш с гирляндами и надписью. Чаша в виде раковины ниже тротуара, вокруг кованая решётка. Предположение: размеры. Сложную резьбу делает Claude.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170618/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-da-madalena-72492\n• J. M. O. Lemos, Fontes e Chafarizes de Coimbra (CMC, 2004)\n• Património Edificado com Interesse Cultural - Concelho de Coimbra (CMC, 2009), n.º 224 da legenda - https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• SIPA, IPA.00005185 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5185\n• library/coimbra/web/pics-alta/ac/coimbra-a-fonte-da-madalena-72492.html — Lemos 2004, с. 31"
+    }
+  ],
+  "phase": "model"
+}

@@ -1,0 +1,34 @@
+{
+  "id": 1131,
+  "priority": "medium",
+  "title": "Школа 1904, пожарная часть 1891 и дом торговцев 1909: сверить вид и год · 1934, 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "На их местах стоят рядовые дома с другими годами. Escola Central (131, −290): дом №1398894023, в модели 1989 год, в 1934 уже 3 этажа; должен быть фасад в романском духе с часами над изразцами. Пожарная часть (240, −212): №1546334709, 1900 год, 4 этажа. Associação Comercial (180, −257): рядом №1339042419, 1924 год, и №899635791, 1909 год. Точки приблизительные: сначала найти верные дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-205190\n• Margarida Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934 (tese, 2014) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732 ; livro https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675\n• Regina Anacleto, Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, Belas-Artes (ANBA) 32-34 (2013-16), pp. 127-186 - https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf\n• SIPA, IPA.00034729 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=34729\n• A' Cerca de Coimbra (blog), etiqueta \"hans dickel\" - https://arquivo.pt/noFrame/replay/20260430140641/https://acercadecoimbra.blogs.sapo.pt/tag/hans+dickel",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:41.052Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:41.052Z",
+      "text": "На их местах стоят рядовые дома с другими годами. Escola Central (131, −290): дом №1398894023, в модели 1989 год, в 1934 уже 3 этажа; должен быть фасад в романском духе с часами над изразцами. Пожарная часть (240, −212): №1546334709, 1900 год, 4 этажа. Associação Comercial (180, −257): рядом №1339042419, 1924 год, и №899635791, 1909 год. Точки приблизительные: сначала найти верные дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-205190\n• Margarida Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934 (tese, 2014) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732 ; livro https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675\n• Regina Anacleto, Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, Belas-Artes (ANBA) 32-34 (2013-16), pp. 127-186 - https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf\n• SIPA, IPA.00034729 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=34729\n• A' Cerca de Coimbra (blog), etiqueta \"hans dickel\" - https://arquivo.pt/noFrame/replay/20260430140641/https://acercadecoimbra.blogs.sapo.pt/tag/hans+dickel"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:42.322Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-203689\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170646/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-208279\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171909/https://acercadecoimbra.blogs.sapo.pt/coimbra-os-servicos-de-incendios-50524"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:43.204Z",
+      "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-207303"
+    }
+  ],
+  "phase": "model"
+}

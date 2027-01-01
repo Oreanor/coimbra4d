@@ -1,0 +1,34 @@
+{
+  "id": 1124,
+  "priority": "medium",
+  "title": "Мост Água de Maias · 1395–1934",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Известен с 1300, в прошлых срезах пусто. Низкая каменная дамба с несколькими круглыми арками. Место (−1210, −1727) спорное: Лоурейру ставит мост на 600 м южнее. Сначала сверить находки раскопок 2024–2025 у вокзала с дорогой. Предположение: число арок.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Rodrigues Costa 2025: library/coimbra/web/pics-alta/ac/coimbra-achados-arqueologicos-junto-a-400924.html — the whole post — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-achados-arqueologicos-junto-a-400924\n• Rodrigues Costa 2021: library/coimbra/web/pics-alta/ac/coimbra-visita-de-d-pedro-v-a-232313.html — the whole post — https://arquivo.pt/noFrame/replay/20241022053647/https://acercadecoimbra.blogs.sapo.pt/coimbra-visita-de-d-pedro-v-a-232313\n• António Filipe Simões (1870) 2024: library/coimbra/web/pics-alta/ac/coimbra-cristianizacao-de-coimbra-e-do-398876.html — on master Zacarias — https://arquivo.pt/noFrame/replay/20260614171143/https://acercadecoimbra.blogs.sapo.pt/coimbra-cristianizacao-de-coimbra-e-do-398876\n• António de Oliveira (1971) 2016: library/coimbra/web/pics-alta/ac/coimbra-abastecimento-de-peixe-no-59019.html — on the roads of the fish sellers — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-peixe-no-59019",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:30.978Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:30.978Z",
+      "text": "Известен с 1300, в прошлых срезах пусто. Низкая каменная дамба с несколькими круглыми арками. Место (−1210, −1727) спорное: Лоурейру ставит мост на 600 м южнее. Сначала сверить находки раскопок 2024–2025 у вокзала с дорогой. Предположение: число арок.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Rodrigues Costa 2025: library/coimbra/web/pics-alta/ac/coimbra-achados-arqueologicos-junto-a-400924.html — the whole post — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-achados-arqueologicos-junto-a-400924\n• Rodrigues Costa 2021: library/coimbra/web/pics-alta/ac/coimbra-visita-de-d-pedro-v-a-232313.html — the whole post — https://arquivo.pt/noFrame/replay/20241022053647/https://acercadecoimbra.blogs.sapo.pt/coimbra-visita-de-d-pedro-v-a-232313\n• António Filipe Simões (1870) 2024: library/coimbra/web/pics-alta/ac/coimbra-cristianizacao-de-coimbra-e-do-398876.html — on master Zacarias — https://arquivo.pt/noFrame/replay/20260614171143/https://acercadecoimbra.blogs.sapo.pt/coimbra-cristianizacao-de-coimbra-e-do-398876\n• António de Oliveira (1971) 2016: library/coimbra/web/pics-alta/ac/coimbra-abastecimento-de-peixe-no-59019.html — on the roads of the fish sellers — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-peixe-no-59019"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:32.388Z",
+      "text": "Ещё источники:\n• Lusa / Aman Alliance 2024: library/coimbra/web/aman-alliance-org-home-contentdetail-84289-f35ebb/original.html — https://www.aman-alliance.org/Home/ContentDetail/84289\n• Bernardo de Brito Botelho 1873: library/coimbra/web/castle-words/ia/botelho.txt — pp. 31-32 — https://archive.org/download/historiabrevedec00brit/historiabrevedec00brit_djvu.txt\n• António Moniz Barreto Corte-Real 1831: library/coimbra/web/castle-words/ia/bellezas.txt — chapter XVIII, pp. 121-124 — https://archive.org/download/bellezasdecoimbr00moni/bellezasdecoimbr00moni_djvu.txt"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:33.369Z",
+      "text": "Ещё источники:\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — pp. 255-256 — https://archive.org/details/gri_33125000191813\n• O Instituto 1853: library/coimbra/web/instituto-vol1-2-1853/original.txt — https://archive.org/details/institutojornals12coim"
+    }
+  ],
+  "phase": "model"
+}

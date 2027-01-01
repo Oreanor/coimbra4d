@@ -1,0 +1,29 @@
+{
+  "id": 1140,
+  "priority": "medium",
+  "title": "Стены рядовых домов: каменный низ, верх из дерева, кирпича или сырца · 1395–1570",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "В Коимбре названы камень на извести, дерево, кирпич, сырец и черепица. Низ из камня требовали договоры: 1390 и 1434 годы, Санта-Жушта. В деревне São Martinho da Árvore под городом камень шёл на высоту человека, выше сырец. Деревянный верх штукатурили, свес делали шире. В срезах 1395 и 1500 каменный низ у 62 % домов: поднять для домов в 2 этажа и выше. Солому в самом городе не показывать: источник её для Коимбры не называет. Точные доли: предположение.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 76–87, с. 80–91; Коимбра: с. 80–81, примечание 280; Rua do Sargento-Mor, фото на с. 87\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 338, примечания 132–133\n• library/coimbra/dissertations/pics-alta/pdf/boas-2010-rua-larga-de-coimbra-das-origens-a-actualidade-rualarga.pdf — PDF 25: фахверк",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:56.458Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:56.458Z",
+      "text": "В Коимбре названы камень на извести, дерево, кирпич, сырец и черепица. Низ из камня требовали договоры: 1390 и 1434 годы, Санта-Жушта. В деревне São Martinho da Árvore под городом камень шёл на высоту человека, выше сырец. Деревянный верх штукатурили, свес делали шире. В генераторе каменный низ у 62 % домов: поднять для домов в 2 этажа и выше. Солому в самом городе не показывать: источник её для Коимбры не называет. Точные доли: предположение.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 76–87, с. 80–91; Коимбра: с. 80–81, примечание 280; Rua do Sargento-Mor, фото на с. 87\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 338, примечания 132–133\n• library/coimbra/dissertations/pics-alta/pdf/boas-2010-rua-larga-de-coimbra-das-origens-a-actualidade-rualarga.pdf — PDF 25: фахверк"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T03:00:00.237Z",
+      "text": "В Коимбре названы камень на извести, дерево, кирпич, сырец и черепица. Низ из камня требовали договоры: 1390 и 1434 годы, Санта-Жушта. В деревне São Martinho da Árvore под городом камень шёл на высоту человека, выше сырец. Деревянный верх штукатурили, свес делали шире. В срезах 1395 и 1500 каменный низ у 62 % домов: поднять для домов в 2 этажа и выше. Солому в самом городе не показывать: источник её для Коимбры не называет. Точные доли: предположение.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 76–87, с. 80–91; Коимбра: с. 80–81, примечание 280; Rua do Sargento-Mor, фото на с. 87\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 338, примечания 132–133\n• library/coimbra/dissertations/pics-alta/pdf/boas-2010-rua-larga-de-coimbra-das-origens-a-actualidade-rualarga.pdf — PDF 25: фахверк"
+    }
+  ],
+  "phase": "model"
+}

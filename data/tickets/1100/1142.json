@@ -1,0 +1,24 @@
+{
+  "id": 1142,
+  "priority": "low",
+  "title": "Дворы за домами: каменная ограда, плодовые деревья, виноград, колодец · 1395–1570",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "За домом обычно обнесённый стеной cortinhal. У Санта-Жушты дома с ним 13 %, ещё 6 % дворов куплены отдельно. В них плодовые деревья, виноград, колодцы, ограда из камня. Двор посередине или спереди нетипичен. Виноград и сады в модели есть (cities/coimbra/yards.ts). Проверить каменные ограды и добавить колодцы.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 339 и следующая страница, примечания 141–145\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 67–72, с. 71–76",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:58.903Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:58.903Z",
+      "text": "За домом обычно обнесённый стеной cortinhal. У Санта-Жушты дома с ним 13 %, ещё 6 % дворов куплены отдельно. В них плодовые деревья, виноград, колодцы, ограда из камня. Двор посередине или спереди нетипичен. Виноград и сады в модели есть (cities/coimbra/yards.ts). Проверить каменные ограды и добавить колодцы.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 339 и следующая страница, примечания 141–145\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — PDF 67–72, с. 71–76"
+    }
+  ],
+  "phase": "model"
+}

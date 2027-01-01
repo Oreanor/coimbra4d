@@ -1,0 +1,24 @@
+{
+  "id": 1144,
+  "priority": "medium",
+  "title": "Годы постройки домов Алты: сверить с городскими карточками · 1660–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Карточки города называют век постройки. Надёжно связал 306 пар карточка–дом: 150 совпали, в 120 дом модели старше, в 36 моложе. Список 156 расхождений с файлами и страницами: sites/coimbra-timeline/review/past-eras/alta-years.tsv. Год в модели часто предположение по старым планам, а век в карточке часто оценка на глаз. Поэтому начать с 36 «моложе»: там дом может зря отсутствовать в 1660–1777. Менять год только если план или фото не спорит.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• sites/catalog/alta-houses.tsv — карточки с файлами и страницами\n• sites/coimbra-timeline/dossiers/today/alta-storeys-341/cards.tsv — связь карточек с домами\n• library/coimbra/house-inventories/town/ — сами карточки, PDF по улицам",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:58:01.197Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:58:01.197Z",
+      "text": "Карточки города называют век постройки. Надёжно связал 306 пар карточка–дом: 150 совпали, в 120 дом модели старше, в 36 моложе. Список 156 расхождений с файлами и страницами: sites/coimbra-timeline/review/past-eras/alta-years.tsv. Год в модели часто предположение по старым планам, а век в карточке часто оценка на глаз. Поэтому начать с 36 «моложе»: там дом может зря отсутствовать в 1660–1777. Менять год только если план или фото не спорит.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• sites/catalog/alta-houses.tsv — карточки с файлами и страницами\n• sites/coimbra-timeline/dossiers/today/alta-storeys-341/cards.tsv — связь карточек с домами\n• library/coimbra/house-inventories/town/ — сами карточки, PDF по улицам"
+    }
+  ],
+  "phase": "model"
+}

@@ -3,55 +3,10 @@ import { facade, type Facade, type Plan } from '../../src/world3d/landmarks/part
 import { pierced, reveal } from './archOpenings.ts';
 import type { P } from './city.ts';
 
-// Almeida 2017, fig. 2 (Artescan) and fig. 8. The central pair and
-// octagonal lights survive on both elevations. The two lower windows
-// face Arco Pequeno. Normalised to the extant gate model.
-export function almedinaWindows(kit:MeshKit,front:Facade,back:Facade,top:number,detail:number) {
-  for (const f of [front,back]) {
-    const c=f===front ? .4 : -.4;
-    kit.material='plaster';
-    f.panel(c-4.98,c+4.98,top-3.05,top-.35,.025);
-    if (detail===2) continue;
-    for (const side of [-1,1]) {
-      const u=c+side*2.99;
-      for (const [radius,depth,colour] of [[.62,.06,'stoneAnca'],[.47,.085,'glass']] as const) {
-        kit.material=colour;
-        kit.fan(Array.from({length:8},(_,i)=>{
-          const angle=(i+.5)*Math.PI/4;
-          return f.at(u+radius*Math.cos(angle),top-1.42+radius*Math.sin(angle),depth);
-        }),f.out);
-      }
-      if (f===front) {
-        kit.material='stoneAnca';
-        f.block(u-.51,u+.51,top-4.81,top-3.28,0,.085);
-        kit.material='glass';
-        f.panel(u-.39,u+.39,top-4.69,top-3.39,.09);
-        kit.material='white';
-        f.block(u-.03,u+.03,top-4.69,top-3.39,.08,.115);
-      }
-    }
-    kit.material='stoneAnca';
-    f.block(c-1.63,c+1.63,top-2.95,top-.38,.025,.085);
-    kit.material='glass';
-    f.panel(c-1.48,c+1.48,top-2.79,top-.51,.095);
-    kit.material='stone';
-    f.block(c-.086,c+.086,top-2.82,top-.5,.085,.16);
-    f.block(c-1.66,c+1.66,top-2.97,top-2.8,.075,.22);
-    kit.material='iron';
-    for (const dy of [1.79,2.67]) f.block(c-1.49,c+1.49,top-dy-.04,top-dy+.025,.125,.18);
-    if (!detail) for(let j=-9;j<=9;j++) {
-      const u=c+.158*j;
-      f.block(u-.014,u+.014,top-2.81,top-1.79,.138,.169);
-    }
-  }
-}
-
 // ID 7303 against the east flank of the gate. The four measured
-// corners and DGT roof are in map coordinates. Bridge only the narrow
-// discrepancy with the simplified tower footprint, away from the vault.
-export function almedinaEast(kit:MeshKit,back:Facade,detail:number) {
-  const point=(d:number):P=>{const p=back.at(4.55,0,d);return [p.x,p.z];};
-  const ring:P[]=[[-250.2,31.3],[-245.7,29.9],[-247.9,23.5],[-252.5,25.3],point(-4.68),point(.04)];
+// corners and DGT roof are in map coordinates.
+export function almedinaEast(kit:MeshKit,detail:number) {
+  const ring:P[]=[[-250.2,31.3],[-245.7,29.9],[-247.9,23.5],[-252.5,25.3]];
   const height=([x,z]:P)=>48.5204-.2545*(x+250.2)+.1018*(z-31.3);
   const roof=ring.map(p=>v3(p[0],height(p),p[1]));
   for (const [i,[x,z]] of ring.entries()) {
@@ -82,42 +37,58 @@ export function almedinaEast(kit:MeshKit,back:Facade,detail:number) {
   for(let i=1;i<roof.length-1;i++) kit.tri(roof[0],roof[i],roof[i+1],v3(.2545,1,-.1018));
 }
 
-// The back landing spans the existing round passage. Keep the same
-// intrados and spring line through its extension. Riser count estimated.
-export function almedinaLanding(kit:MeshKit,f:Facade,arch:Plan,detail:number) {
-  const y=Math.max(...arch.map(p=>p[1]))+.58,d=2.27;
+// The stairs to the hall and the white wall under them, with the arch of the way: the city's elevation of 2011, the plan and the
+// south side of 1943-50 (gaps1-129, 130) and the photographs of 2012 (cmc-2012-torre-almedina-recuperacao-fachadas, pp. 5, 39).
+// The number of steps is a reckoning.
+export function almedinaLanding(kit:MeshKit,f:Facade,arch:Plan,detail:number,rail:boolean,ring:(f:Facade)=>void) {
+  // Along the back, eastwards: the landing, the flight, a level end by the house 7303.
+  const deep=1.7, sill=43, up=.64, from=-2.8, start=.97, level=8.1, end=9.7, low=39.15;
+  const top=(u:number)=>u<start?sill+up:u>level?low:sill+up-(sill+up-low)*(u-start)/(level-start);
+  const hole=[1.1,4.9];
   kit.material='white';
-  pierced(f,.54,4.24,y,y,arch,d);
-  reveal(f,arch,d,0);
-  for (const [u,sign] of [[.54,-1],[4.24,1]]) {
-    kit.quad(f.at(u,31,0),f.at(u,31,d),f.at(u,y,d),f.at(u,y,0),
-      v3(sign*f.out.z,0,-sign*f.out.x));
-  }
-  kit.material='stone';
-  f.block(.53,4.26,y-.1,y+.01,0,d+.035);
-  const steps=19,to=35.67;
-  for (let i=0;i<steps;i++) {
-    const a=4.24+i*.31,b=a+.31,level=y-(y-to)*(i+1)/steps;
-    kit.material='stone';
-    f.block(a,b,32,level,1.52,3.54);
-    kit.material='white';
-    f.block(a,b,31.9,level+.78,3.5,3.75);
+  const face=(a:number,b:number)=>kit.quad(f.at(a,31,deep),f.at(b,31,deep),f.at(b,top(b),deep),f.at(a,top(a),deep),f.out);
+  face(from,start); face(start,hole[0]); face(hole[1],level); face(level,end);
+  pierced(f,hole[0],hole[1],top(hole[0]),top(hole[1]),arch,deep);
+  reveal(f,arch,deep,0);
+  for (const [u,sign] of [[from,-1],[end,1]]) kit.quad(f.at(u,31,0),f.at(u,31,deep),f.at(u,top(u),deep),f.at(u,top(u),0),v3(sign*f.out.z,0,-sign*f.out.x));
+  // the parapet's inner side and its coping
+  const cope=(a:number,b:number)=>{
+    kit.material='white'; kit.quad(f.at(a,top(a)-1.2,deep-.25),f.at(b,top(b)-1.2,deep-.25),f.at(b,top(b),deep-.25),f.at(a,top(a),deep-.25),f.out.clone().negate());
     kit.material='stoneAnca';
-    f.block(a,b,level+.77,level+.85,3.47,3.78);
-  }
+    const [p,q]=[deep-.29,deep+.05], h=.08, rise=v3(0,1,0);
+    kit.quad(f.at(a,top(a)+h,p),f.at(b,top(b)+h,p),f.at(b,top(b)+h,q),f.at(a,top(a)+h,q),rise);
+    kit.quad(f.at(a,top(a)-.03,q),f.at(b,top(b)-.03,q),f.at(b,top(b)+h,q),f.at(a,top(a)+h,q),f.out);
+    kit.quad(f.at(a,top(a),p),f.at(b,top(b),p),f.at(b,top(b)+h,p),f.at(a,top(a)+h,p),f.out.clone().negate());
+  };
+  cope(from,start); cope(start,level); cope(level,end);
   kit.material='stone';
-  f.block(3.82,4.24,31.9,y,d-.015,3.54);
+  f.block(from,start,sill-.2,sill,0,deep-.25);
+  const steps=30,foot=37.3,run=(end-start)/steps;
+  for (let i=0;i<steps;i++) {
+    const a=start+i*run,y=sill-(sill-foot)*(i+1)/(steps+1);
+    f.block(a,a+run,y-.45,y,0,deep-.25);
+  }
   if(detail===2) return;
-  const door={u:1.88,half:.52,y0:y,spring:y+1.54,rise:.52};
+  // the stone ring of the arch and the short strip of tiles over it
+  ring({...f,at:(u,y,d)=>f.at(u,y,d+deep)});
+  kit.material='tile';
+  const y=Math.max(...arch.map(p=>p[1]))+1.75, slope=v3(f.out.x*.35,1,f.out.z*.35);
+  kit.quad(f.at(1.74,y,deep+.5),f.at(4.6,y,deep+.5),f.at(4.6,y+.22,deep),f.at(1.74,y+.22,deep),slope);
+  kit.quad(f.at(1.74,y-.07,deep+.5),f.at(4.6,y-.07,deep+.5),f.at(4.6,y,deep+.5),f.at(1.74,y,deep+.5),f.out);
+  kit.quad(f.at(1.74,y-.07,deep+.5),f.at(4.6,y-.07,deep+.5),f.at(4.6,y-.07,deep),f.at(1.74,y-.07,deep),v3(0,-1,0));
+  const door={u:-.44,half:.72,y0:sill,spring:sill+1.75,rise:.72};
   kit.material='stoneAnca';
-  f.surround(door,.13,.09,14);
+  f.surround(door,.36,.06,14);
   kit.material='wine';
   f.fill(door,.025,14);
+  // the iron rail stands on the parapet along the landing and the first steps
+  if(rail) {
   kit.material='iron';
-  for(const height of [.09,.99]) f.block(.56,4.18,y+height,y+height+.05,d-.13,d-.06);
-  for(let i=0;i<=24;i++) {
-    const u=.58+i*.149;
-    f.block(u-.018,u+.018,y,y+1,d-.12,d-.08);
+  const bar=(u:number,d:number)=>f.block(u-.014,u+.014,top(u)+.08,top(u)+.98,d-.014,d+.014);
+  for(let u=from+.06;u<2.7;u+=detail?.42:.14) bar(u,deep-.12);
+  for(const [a,b] of [[from,start],[start,2.7]]) for(const h of [.14,.95])
+    kit.quad(f.at(a,top(a)+h,deep-.1),f.at(b,top(b)+h,deep-.1),f.at(b,top(b)+h+.045,deep-.1),f.at(a,top(a)+h+.045,deep-.1),f.out);
   }
-  for(const u of [-3.34,3.48]) f.fill({u,half:.105,y0:y+4.37,spring:y+5.14,rise:.105},.04,8);
+  // the one loophole, near the east corner: the city's elevation of 2011
+  f.fill({u:4.25,half:.12,y0:46.2,spring:46.75,rise:.12},.04,8);
 }

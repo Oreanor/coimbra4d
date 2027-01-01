@@ -1,0 +1,24 @@
+{
+  "id": 1127,
+  "priority": "low",
+  "title": "Azenhas da Ribela: три водяные мельницы монастыря · 1570, 1660",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Построены при приоре Жерониму да Круше, избран в 1557. Место (358, −189), нынешняя Avenida Sá da Bandeira. Большой резервуар, желоба на каменных арках, три колеса. Летом зерно мололи две мельницы на тягловой силе. Найти, когда их не стало, и место вдоль ручья. Предположение: размеры, точное место.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171854/https://acercadecoimbra.blogs.sapo.pt/coimbra-os-moinhos-e-azenhas-47056\n• library/coimbra/web/pics-alta/ac/coimbra-os-moinhos-e-azenhas-47056.html",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:36.306Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:36.306Z",
+      "text": "Построены при приоре Жерониму да Круше, избран в 1557. Место (358, −189), нынешняя Avenida Sá da Bandeira. Большой резервуар, желоба на каменных арках, три колеса. Летом зерно мололи две мельницы на тягловой силе. Найти, когда их не стало, и место вдоль ручья. Предположение: размеры, точное место.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171854/https://acercadecoimbra.blogs.sapo.pt/coimbra-os-moinhos-e-azenhas-47056\n• library/coimbra/web/pics-alta/ac/coimbra-os-moinhos-e-azenhas-47056.html"
+    }
+  ],
+  "phase": "model"
+}

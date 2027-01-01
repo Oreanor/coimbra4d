@@ -1,13 +1,14 @@
 # Today's bare ground round the town and in the wing to Portela, on a coarse grid, for scripts/oldLand.mjs (scripts/old/levels.json, `laser`).
-#   python -I laser.py show|write [cell] [sigma]      reads library/dgt-lidar-2024/z15.zip (1.8 m a point); `write` puts the grid into levels.json, nothing else of it is touched
-# Source: Direção-Geral do Território, LiDAR of Portugal, bare ground, 2024, through Mapterhorn (CC BY 4.0). Half a minute.
+#   python -I laser.py show|write [cell] [sigma]      reads library/unknown/archives/dgt-lidar-2024/z15.zip (1.8 m a point); `write` puts the grid into levels.json, nothing else of it is touched
+# Source: Direção-Geral do Território, LiDAR of Portugal, bare ground, 2024, through Mapterhorn (CC BY 4.0). Half a minute. The archive ends at z 2430: laser_south.py goes on from there,
+# and is to be run again after `write`, which leaves its rows and `before` out.
 import sys, os, io, json, gzip, base64, math, zipfile, re, numpy as np
 from PIL import Image
 sys.stdout.reconfigure(encoding='utf8'); HERE = os.path.dirname(os.path.abspath(__file__)); APP = HERE + '/../../..'
 F = (-8.4257, 40.2091); la = math.radians(F[1]); M = ((F[0] + 180) / 360, (1 - math.log(math.tan(la) + 1 / math.cos(la)) / math.pi) / 2); W = 40075016.7 * math.cos(la); N = 2 ** 15
 # the grid: from the old one's corner on, so its points stay where they are
 X0, Z0, X1, Z1 = -1716, -2232, 2724, 2412
-def tiles(path=HERE + '/../library/dgt-lidar-2024/z15.zip'):
+def tiles(path=APP + '/library/unknown/archives/dgt-lidar-2024/z15.zip'):
     z = zipfile.ZipFile(path); ks = {tuple(map(int, re.findall(r'\d+', n)[-2:])): n for n in z.namelist() if n.endswith('.webp')}
     I = min(k[0] for k in ks); J = min(k[1] for k in ks); w = max(k[0] for k in ks) - I + 1; h = max(k[1] for k in ks) - J + 1; A = np.full((h * 512, w * 512), np.nan, np.float32)
     for (i, j), n in ks.items():

@@ -1,0 +1,24 @@
+{
+  "id": 1123,
+  "priority": "low",
+  "title": "Виселица на Ladeira da Forca · 1660, 1777",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Стояла примерно с 1620 до 1839–1853, место (−896, −1256) над мостом Água de Maias. Каменный постамент, на нём деревянная виселица. Без фигур людей. Предположение: размеры и число столбов.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• António Luís de Sousa Henriques Seco 1880: library/coimbra/web/seco-1880/original.txt — pp. 240, 458-459, 633-635, 675-676 — https://archive.org/details/memoriasdotempop01henr\n• Mário Araújo Torres and Rodrigues Costa 2022: library/coimbra/web/pics-alta/ac/coimbra-execucoes-da-pena-ultima-277777.html — the whole post — https://arquivo.pt/noFrame/replay/20260614171416/https://acercadecoimbra.blogs.sapo.pt/coimbra-execucoes-da-pena-ultima-277777\n• O Instituto 1853: library/coimbra/web/instituto-1853-oinstitutovolum00/original.txt — note on the chapel of Santa Margarida — https://archive.org/details/oinstitutovolum00coimgoog\n• library/coimbra/books/travellers/memorias-ponte.pdf — PDF 238–242, 676",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:30.088Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:30.088Z",
+      "text": "Стояла примерно с 1620 до 1839–1853, место (−896, −1256) над мостом Água de Maias. Каменный постамент, на нём деревянная виселица. Без фигур людей. Предположение: размеры и число столбов.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• António Luís de Sousa Henriques Seco 1880: library/coimbra/web/seco-1880/original.txt — pp. 240, 458-459, 633-635, 675-676 — https://archive.org/details/memoriasdotempop01henr\n• Mário Araújo Torres and Rodrigues Costa 2022: library/coimbra/web/pics-alta/ac/coimbra-execucoes-da-pena-ultima-277777.html — the whole post — https://arquivo.pt/noFrame/replay/20260614171416/https://acercadecoimbra.blogs.sapo.pt/coimbra-execucoes-da-pena-ultima-277777\n• O Instituto 1853: library/coimbra/web/instituto-1853-oinstitutovolum00/original.txt — note on the chapel of Santa Margarida — https://archive.org/details/oinstitutovolum00coimgoog\n• library/coimbra/books/travellers/memorias-ponte.pdf — PDF 238–242, 676"
+    }
+  ],
+  "phase": "model"
+}

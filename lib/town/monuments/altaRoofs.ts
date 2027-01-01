@@ -33,6 +33,8 @@ export function physicsRoof(kit: MeshKit, detail: Detail) {
   for (const { f, half } of [...boxFaces(kit, ...outer), ...courtFaces(kit, inner)]) {
     kit.material = 'marble';
     f.panel(-half, half, 19, 23.65, 0);
+    // Its head stands above the edge of the tiles, so it has a back.
+    kit.quad(f.at(-half, 22.5, -.14), f.at(half, 22.5, -.14), f.at(half, 23.82, -.14), f.at(-half, 23.82, -.14), f.at(0, 0, -1).sub(f.at(0, 0, 0)));
     kit.material = 'stone';
     f.block(-half-.14, half+.14, 23.65, 23.82, -.14, .14);
     if (detail === 2) continue;
@@ -115,25 +117,32 @@ export function physicsRoof(kit: MeshKit, detail: Detail) {
 // The pull-back reveals a raised gabled hall and two flat shoulders.
 // The lower roof around it still uses the original building envelope.
 export function libraryRoof(kit: MeshKit, detail: Detail) {
-  const [x, ridge, south, north, side] = flight.library;
-  const edge = 20.94, w = 7.1, near = south - .45, far = north + 5.3;
-  const cap: Box = [x - w, near, x + w, far];
+  // Heights off the frames. Its place is that of the laser survey of 2024, in the library's own corrected frame (generalLibrary.ts).
+  const [, ridge, , , side] = flight.library, x = .8, south = -41.9, north = -26;
+  const edge = 20.94, w = 7.1, near = south - .45, up = v3(0,1,0), n = detail===2 ? 3 : 8;
+  // Its northern end is round, with a glazed covering inside a band of tiles (CMC orthophoto of 2024).
+  const ring = (r: number) => Array.from({ length: n + 1 }, (_, i): [number, number] => [x + Math.cos(Math.PI * i / n) * r, north + Math.sin(Math.PI * i / n) * r]);
+  const rise = (r: number) => ridge - (ridge - edge) * r / w, inner = 5.8, outer = ring(w), glazed = ring(inner), glass = -32.8, foot = 17;
+  const wall = (a: [number, number], b: [number, number]) => kit.quad(v3(a[0],foot,a[1]),v3(b[0],foot,b[1]),v3(b[0],edge,b[1]),v3(a[0],edge,a[1]),v3(a[1]-b[1],0,b[0]-a[0]).multiplyScalar(-1));
   kit.material = 'concrete';
-  kit.box(x, (near + far) / 2, 20.16, edge, w, (far - near) / 2);
-  kit.material = 'tile';
-  rim(kit, cap, [x - .08, near + .2, x + .08, north], edge, ridge);
-  kit.box(x, (near + .2 + north) / 2, ridge - .14, ridge, .08, (north - near - .2) / 2);
-  // The grey covering crosses the ridge. Its material is unresolved.
-  const up = v3(0,1,0);
+  wall([x + w, near],outer[0]); wall(outer[n],[x - w, near]);
+  for (let i = 0; i < n; i++) wall(outer[i],outer[i + 1]);
   for (const sign of [-1,1]) {
-    const at = (u:number, z:number) => v3(x + sign*u, ridge - (ridge-edge)*(u-.16)/(w-.08), z);
-    kit.material = 'gravel';
-    kit.quad(at(.16,-34.2),at(6.1,-34.2),at(6.1,north),at(.16,north),up);
+    const at = (r: number, z: number) => v3(x + sign*r, rise(r), z);
+    kit.material = 'tile';
+    kit.quad(at(0,near),at(w,near),at(w,glass),at(0,glass),up);
+    kit.quad(at(inner,glass),at(w,glass),at(w,north),at(inner,north),up);
+    kit.material = 'lead'; kit.quad(at(0,glass),at(inner,glass),at(inner,north),at(0,north),up);
+  }
+  for (let i = 0; i < n; i++) {
+    const p = (q: [number, number], r: number) => v3(q[0],rise(r),q[1]);
+    kit.material = 'tile'; kit.quad(p(outer[i],w),p(outer[i + 1],w),p(glazed[i + 1],inner),p(glazed[i],inner),up);
+    kit.material = 'lead'; kit.tri(p(glazed[i],inner),p(glazed[i + 1],inner),v3(x,ridge,north),up);
   }
   // Southern pediment seen just below the tiled gable in frame 270.
   const front = facade(kit,x,near,0,-1);
   kit.material = 'stone';
-  front.block(-w,w,19.5,edge,-.25,1.12);
+  front.block(-w,w,17.4,edge,-.25,1.12);
   for (const sign of [-1,1]) {
     const apex = front.at(0,ridge,1.12), end = front.at(sign*w,edge,1.12);
     kit.fan([front.at(0,edge,1.12),end,apex],front.out);
@@ -142,16 +151,16 @@ export function libraryRoof(kit: MeshKit, detail: Detail) {
   }
   if (detail!==2) front.block(-w-.2,w+.2,edge-.33,edge,-.24,1.35);
   for (const sign of [-1, 1]) {
-    const u = x + sign * 9.5;
+    const u = x + sign * 9.6;
     kit.material = 'stone';
-    kit.box(u, -32.3, 20.22, side - .12, 2.67, 3.2);
-    kit.material = 'gravel';
-    kit.box(u, -32.3, side - .12, side, 2.72, 3.25);
+    kit.box(u, -31.4, 19, side - .12, 2.67, 3.2);
+    kit.material = 'lead';
+    kit.box(u, -31.4, side - .12, side, 2.72, 3.25);
     if (detail === 2) continue;
     kit.material = 'concrete';
     for (const s of [-1,1]) {
-      kit.box(u + s * 2.65, -32.3, side, side + .14, .07, 3.25);
-      kit.box(u, -32.3 + s * 3.18, side, side + .14, 2.58, .07);
+      kit.box(u + s * 2.65, -31.4, side, side + .14, .07, 3.25);
+      kit.box(u, -31.4 + s * 3.18, side, side + .14, 2.58, .07);
     }
   }
 }

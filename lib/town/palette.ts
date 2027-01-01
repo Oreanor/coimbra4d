@@ -15,6 +15,9 @@ export const PALETTE: Record<string, string> = {
   // an old house in its last state (Casa Medieval, off photographs of 2017 and 2025): its lime gone grey, sandy, black; the render under it; beams, frames and doors, rust, a jamb of yellow stone
   limeOld: '#e2dfd6', limeFaint: '#e4dccb', limeCream: '#d9d2c4', limeSand: '#cfc5b1', limeTan: '#c5b79f', limeWarm: '#bba98c', limeAsh: '#d6d3ca', limeGrey: '#c8c4bb', limeSmoke: '#aeaaa1', limeDark: '#918d85', render: '#b8916a',
   timberDark: '#3a2e28', timberPale: '#80623f', timberWorn: '#54402c', oxblood: '#85624d', doorRed: '#764d3a', rust: '#8f6245', jamb: '#a8956b',
+  slabHoney: '#d0b795',
+  // the Alma centre (street views of June and September 2026): pale and golden panels, the dark granite along the street
+  panelPale: '#c5cdc8', panelGold: '#c4a466', graniteDark: '#66696b',
   // the frames and the door of Rua do Sargento-Mor 8 (off the photographs of 2025)
   wine: '#80434f',
   // the painted ground storey of the houses by the Porta Férrea (alta-249, alta-184: near black on the photographs, its hue unknown)
@@ -64,6 +67,8 @@ AS.bronzePatina = 'bronze';
 AS.pitch = 'leaf';
 AS.slabPale = AS.slabWorn = 'paving';
 AS.plasterDark = 'white';
+AS.slabHoney = 'white';
+AS.panelPale = AS.panelGold = AS.graniteDark = 'white';
 for (const name of Object.keys(CANDLE)) {
   const base = name.replace(/Candles?$/, '');
   PALETTE[name] = PALETTE[base];

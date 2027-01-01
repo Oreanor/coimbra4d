@@ -1,0 +1,43 @@
+{
+  "id": 1115,
+  "priority": "high",
+  "title": "Рабочий квартал епископа Баштуша Пины и его капелла · 1934",
+  "type": "feature",
+  "state": 3,
+  "owner": "",
+  "note": "Отменён: объект уже есть в модели. Это bishops-quarter, 1898–1955, у (524, −391): 15 домов в два ряда и капелла. Источники оставлены в комментариях.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:56:35.808Z"
+    },
+    {
+      "state": 3,
+      "date": "2027-01-01T02:59:56.383Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:35.808Z",
+      "text": "Стояли в 1897/98–1955, в срезе 1934 пусто. Место по карточке (554, −352). В каталоге objects.tsv другая точка (−39, −436): сначала проверить, верить карточке. 15 домов: 9 вдоль старой дороги Montarroio, 6 по нынешней Rua Trindade Coelho. Низкий белый ряд, капелла с одной звонничной аркой, рядом пальма. Предположение: задние стены, точные промежутки.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Margarida Relvão Calmeiro 2021: library/coimbra/books/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf — 194-198 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675\n• Margarida Relvão Calmeiro 2014: library/coimbra/web/pics-alta/ac/coimbra-bairro-operario-144683.html — 353-356 — https://arquivo.pt/noFrame/replay/20230824121908/https://acercadecoimbra.blogs.sapo.pt/coimbra-bairro-operario-144683\n• João Monteiro 2013: library/coimbra/dissertations/monteiro-igrejas/monteiro-2013-arquitetura-religiosa-contemporanea-em-portugal-dissertacao-monteiro-igrejas.pdf — 59; conversation with the parish priest, 19 April 2013, near p. 131 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24412\n• Câmara Municipal de Coimbra (Imagoteca): library/coimbra/photos/images/coimbra/c1900-1955-workers-quarter-chapel-and-houses-coimbra-274.jpg — the chapel, the palm and the row of houses; the book of 2021 dates it"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:37.300Z",
+      "text": "Ещё источники:\n• A. J. Ramos 1995: library/coimbra/web/pics-alta/ac/coimbra-e-o-primeiro-bairro-operario-do-4315.html — 183-184 — https://arquivo.pt/noFrame/replay/20260614171332/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-o-primeiro-bairro-operario-do-4315\n• Câmara Municipal de Coimbra (Imagoteca) 1950: library/coimbra/photos/images/gaps1/c1945-1955-workers-quarter-and-slaughterhouse-sn-17-gaps1-315.jpg — the street with tram rails\n• library/coimbra/photos/images/coimbra/c1900-1955-workers-quarter-chapel-and-houses-coimbra-274.jpg — капелла, пальма, ряд домов"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:38.321Z",
+      "text": "Ещё источники:\n• library/coimbra/postcards/images/coimbra/c1898-1955-bairro-operario-bispo-conde-coimbra-155.jpg — открытка"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:59:56.383Z",
+      "text": "Отменяю свой тикет: при повторной сверке нашёл квартал в модели под именем bishops-quarter. Ошибся, потому что мерил расстояние до центра, а не до края."
+    }
+  ],
+  "phase": "model"
+}

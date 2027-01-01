@@ -12,7 +12,7 @@ import { buildWall, wallParts } from '../lib/town/walls.ts';
 import { earlyArches, manuelineArches } from '../lib/town/monuments/mondego.ts';
 import { bridgeKind, buildWay, deckOf, pavingOf } from '../lib/town/ways.ts';
 import { streetGrade } from '../lib/town/streetGrade.ts';
-import { courseOf } from '../lib/town/paving.ts';
+import { courseOf, pavingsOf } from '../lib/town/paving.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { DECK_DEPTH, EYE, FreeEye, deckStop } from '../lib/FreeEye.ts';
 
@@ -126,6 +126,17 @@ test('each time has its paving', () => {
 
 const over: P[] = [[-290, 10], [-510, 30]];
 const bridges: [string, number, number, number][] = [['ponte-romana', 100, 100, 6], ['ponte-afonsina', 1132, 1185, 6], ['ponte-manuelina', 1513, 1660, 6.16], ['ponte-ferro', 1875, 1934, 9], ['ponte-santa-clara', 1954, 2026, 18], ['ponte-rainha-santa', 2004, 2026, 28], ['ponte-pedro-ines', 2006, 2026, 4], ['acude-ponte', 1981, 2026, 22]];
+test('in 1934 the asphalt of a country road stops at the town street, and no line is painted before 1960', () => {
+  const run = [
+    { id: 'estrada', kind: 'road', width: 8, from: 1845, line: [[-200, 0], [0, 0]] },
+    { id: 'rua', kind: 'street', width: 12.5, from: 1535, line: [[0, 0], [200, 0]] },
+  ] as unknown as Street[];
+  const then = pavingsOf(run, 1934);
+  assert.equal(then.get(run[0])!.way, 'asphalt');
+  assert.equal(then.get(run[1])!.way, 'cobbles');
+  for (const p of then.values()) assert.ok(!p.lines);
+  assert.ok(pavingsOf([...run], 2026).get(run[1])!.lines);
+});
 test('fast height changes keep the camera on its own side of the bridge', () => {
   for (const [id, from, , width] of bridges) {
     const deck = deckOf(way(id, 'bridge', width, over, { from }), hill)(-400, 20)!;
@@ -149,7 +160,7 @@ test('fast height changes keep the camera on its own side of the bridge', () => 
 test('the approach surface and walking height meet both the deck and the sloping bank', () => {
   for (const [id, from, width, length, reach, level] of [
     ['ponte-de-santa-clara', 1954, 18, 213, 38, 23.4],
-    ['ponte-ferroviaria-da-portela', 1906, 6, 239, 56, 30],
+    ['ponte-ferroviaria-da-portela', 1906, 6, 239, 56, 43], // the banks by the laser of 2024
   ] as const) {
     const w = way(id, 'bridge', width, [[0, 0], [length, 0]], { from });
     const bank: Ground = (x, z) => level - 4 + Math.max(0, x - length) * 0.06 + z * 0.05;
@@ -325,13 +336,28 @@ test('each Portela pier crosses the local waterline even where the driving grid 
           const ray = new THREE.Ray(new THREE.Vector3(px - 3, water - 0.1, z + side * 3.36), new THREE.Vector3(1, 0, 0));
           let found = false;
           mesh.each(t => {
-            if (ray.intersectTriangle(t.a, t.b, t.c, false, hit) && Math.abs(hit.x - px) < 2) found = true;
+            if (ray.intersectTriangle(t.a, t.b, t.c, false, hit) && Math.abs(hit.x - px) < 2.8) found = true; // half a pier along the bridge: 2.3 m of the road's, 2.7 of the railway's
           });
           assert.ok(found, `${id}/${detail} pier ${i} side ${side}`);
         }
       }
     }
   }
+});
+
+test('the masonry of the Portela bridges is as wide as Portugal 909 shows, and the parapets stand only on the abutments', () => {
+  const across = (mesh: Drawn, x: number, y: number) => {
+    const ray = new THREE.Ray(new THREE.Vector3(x, y, -20), new THREE.Vector3(0, 0, 1)), hit = new THREE.Vector3(), zs: number[] = [];
+    mesh.each((t, m) => { if (/^(wallDressed|stone)$/.test(m) && ray.intersectTriangle(t.a, t.b, t.c, false, hit)) zs.push(hit.z); });
+    return zs.length ? Math.max(...zs) - Math.min(...zs) : 0;
+  };
+  const road = draw(kit => buildWay(kit, way('ponte-da-portela-1873', 'bridge', 7, [[0, 0], [197.6, 0]], { from: 1873 }), (x) => x < 1 || x > 196 ? 31.2 : 20, 0, 1934));
+  assert.ok(Math.abs(across(road, 98.8, 25) - 11.2) < 0.4); // 11.5 m at the water, 11 at the head
+  const rail = draw(kit => buildWay(kit, way('ponte-ferroviaria-da-portela', 'bridge', 6, [[0, 0], [239.3, 0]], { from: 1906 }), (x) => x < 1 || x > 238 ? 43 : 20, 0, 1934));
+  assert.ok(Math.abs(across(rail, 119.65, 35) - 5.3) < 0.3); assert.ok(Math.abs(across(rail, 119.65, 24) - 7.6) < 0.4);
+  for (const [x, wide] of [[12, true], [227, true], [60, false], [119.65, false], [180, false]] as const) assert.equal(across(rail, x, 43.3) > 5.5, wide, `parapet at ${x}`);
+  // the block under the ends of the girders comes 1.8 m out of the wall
+  assert.ok(across(rail, 18.9 + 1.5, 36) > 7); assert.equal(across(rail, 18.9 + 3, 36), 0);
 });
 
 test('a rail pier reaches water even where just its outer toe crosses the shoreline', () => {
@@ -342,7 +368,7 @@ test('a rail pier reaches water even where just its outer toe crosses the shorel
     const hit = new THREE.Vector3();
     let wet = false;
     mesh.each((t, m) => {
-      if (m === 'wallFoot' && ray.intersectTriangle(t.a, t.b, t.c, false, hit) && hit.x > 68 && hit.x < 70) wet = true;
+      if (m === 'wallDressed' && ray.intersectTriangle(t.a, t.b, t.c, false, hit) && hit.x > 63 && hit.x < 70) wet = true;
     });
     assert.ok(wet);
   }
@@ -360,7 +386,7 @@ test('the two Portela crossings have three river piers each, at their own span b
       const ray = new THREE.Ray(new THREE.Vector3(0, 12, 0.13), new THREE.Vector3(1, 0, 0));
       const hit = new THREE.Vector3(), faces = new Set<number>();
       mesh.each((t, m) => {
-        if (m === 'wallFoot' && ray.intersectTriangle(t.a, t.b, t.c, false, hit) && Math.abs(hit.x - length / 2) < 90)
+        if (m === 'wallDressed' && ray.intersectTriangle(t.a, t.b, t.c, false, hit) && Math.abs(hit.x - length / 2) < 90)
           faces.add(Math.round(1000 * hit.x));
       });
       const xs = [...faces].sort((a, b) => a - b);
@@ -804,7 +830,7 @@ test('the approach walls of Portela stop before the rising chord on either bank'
     mesh.each((t, m) => {
       if (m !== material) return;
       for (const p of [t.a, t.b, t.c]) {
-        if (Math.abs(p.z) < 3.28 || p.y < 22.5) continue;
+        if (Math.abs(p.z) < 3.28 || p.y < 22.5 || Math.min(p.x, 197.6 - p.x) > 20) continue; // the approaches, not the river piers
         const end = p.x > 98.8 ? 1 : 0;
         tips[end] = Math.max(tips[end], end ? 197.6 - p.x : p.x);
       }

@@ -4,31 +4,32 @@ import { facade, v3, type Detail, type MeshKit } from './modernParts.ts';
 import { bar, glassDoor, glazed, mass, sheet, sideOf, UP, wound, type P2 } from './eastParts.ts';
 
 // The city's stadium of 2003 (António Monteiro and KSS): a horseshoe of two tiers under one roof, open to the north, where a low stand under white tents
-// lies against the arc of the Alma centre; outside four storeys of dark glass between round silver towers with the stairs, a thin brow over them, and the
-// roof on a truss of steel above that.
-//   KNOWN: both edges of the stands (OpenStreetMap, relation 2334826), roof, towers, tents, track and field (DGT air photographs of 2018 and 2025), the
-//     face to the street (photographs of 2008 to 2025), the level of the field (DGT laser of 2024). GUESS: the slope of the tiers, the storeys' heights.
+// lies against the arc of the Alma centre; outside a front of dark glass between round silver towers with the stairs, a brow over it, a second storey of
+// glass set back under a brow of its own, and over that the stepped underside of the upper tier and the frames that carry the roof.
+//   KNOWN: plan and heights of roof, both brows, towers, tents, walks and the lower rows (laser of DGT 2024); the order of the storeys (photographs of 2008
+//     to 2025); track and field (OpenStreetMap, air photographs of DGT 2018 and 2025). GUESS: the slope of the upper tier, which the roof hides.
 // Two entries: the stands (`cityStadium`) and the ground between them (`cityField`), so that the eye may come down inside.
 
 const AT = [1534.4, 530.2] as const, own = (x: number, z: number): P2 => [AT[0] - x, AT[1] - z];
-const Z0 = 579.6, Z1 = 696;
-/** heights over the field: the first row, the head of the lower tier, the foot and the head of the upper one, the brow, the roof's two edges */
-const LOW0 = 1.3, LOW1 = 8.4, UP0 = 11.4, UP1 = 20.6, BROW = 18.4, ROOF_IN = 29, ROOF_OUT = 24.4;
-const F = { low0: 0.025, low1: 0.36, up1: 0.74, back: 0.8, roofIn: 0.105, roofOut: 0.83 };
+/** the horseshoe's middle line, where its straight arms begin and where they bend */
+const CX = 1531.5, Z0 = 578, Z1 = 690;
+/** heights over the field: the first row, the head of the lower tier, the foot and the head of the upper one, the lower brow, the upper one, the roof's two edges */
+const LOW0 = 0.7, LOW1 = 5.4, UP0 = 8.3, UP1 = 18.3, SILL = 7.8, LEDGE = 11.2, BROW = 15.6, ROOF_IN = 27.7, ROOF_OUT = 21.4, TOWER = 14.2, WALK = 7.05;
+const F = { low0: 0.025, low1: 0.36, up1: 0.72, back: 0.76, roofIn: 0.035, roofOut: 0.788, upper: 0.87, brow: 0.906, wall: 0.985 };
 /** A place in the horseshoe: `s` from the north-west end round the south to the north-east one, `f` from the edge of the track to the street. */
-type Station = { z?: number; side: 1 | -1; a?: number };
-const spot = (st: Station, f: number): P2 => { const cx = 1532.9 + 1.5 * f, a = 50.9 + 41.1 * f, b = 43.5 + 42 * f; return st.a === undefined ? own(cx - st.side * a, st.z!) : own(cx - Math.cos(st.a) * a, Z1 + Math.sin(st.a) * b); };
+type Station = { t?: number; side: 1 | -1; a?: number };
+const spot = (st: Station, f: number): P2 => { const a = 52 + 42.5 * f, b = 50.6 + 42.5 * f, z0 = Z0 + Math.max(0, f - 0.8) * 22; return st.a === undefined ? own(CX - st.side * a, z0 + (Z1 - z0) * st.t!) : own(CX - Math.cos(st.a) * a, Z1 + Math.sin(st.a) * b); };
 const stations = (straight: number, bend: number): Station[] => [
-  ...Array.from({ length: straight }, (_, i): Station => ({ side: 1, z: Z0 + (Z1 - Z0) * i / straight })), ...Array.from({ length: bend + 1 }, (_, i): Station => ({ side: 1, a: Math.PI * i / bend })),
-  ...Array.from({ length: straight }, (_, i): Station => ({ side: -1, z: Z1 - (Z1 - Z0) * (i + 1) / straight }))];
+  ...Array.from({ length: straight }, (_, i): Station => ({ side: 1, t: i / straight })), ...Array.from({ length: bend + 1 }, (_, i): Station => ({ side: 1, a: Math.PI * i / bend })),
+  ...Array.from({ length: straight }, (_, i): Station => ({ side: -1, t: 1 - (i + 1) / straight }))];
 /** The north stand, against the arc of the Alma centre. */
-const [NX, NZ] = [1533, 607], north = (deg: number, f: number): P2 => {
+const [NX, NZ] = [1531.5, 608], north = (deg: number, f: number): P2 => {
   const a = deg * Math.PI / 180, dx = -Math.cos(a), dz = -Math.sin(a), ox = NX - 1536, oz = NZ - 613.7, b = ox * dx + oz * dz, out = -b + Math.sqrt(b * b - (ox * ox + oz * oz - 83.2 ** 2)), inn = 1 / Math.hypot(dx / 50, dz / 50.7), r = inn + (out - inn) * f; return own(NX + dx * r, NZ + dz * r);
 };
-const TOWERS: readonly P2[] = [[1441.7, 599], [1441.7, 630], [1441.7, 660], [1441.9, 696.6], [1450, 734], [1475.8, 764], [1511.6, 780], [1551.4, 780], [1587.5, 764.4], [1613.9, 735.5], [1626.6, 698.2], [1626.8, 661], [1626.8, 630.4], [1626.8, 600]];
+const TOWERS: readonly P2[] = [[1437.2, 599.7], [1437.2, 630.5], [1437.2, 661.2], [1438.1, 697.5], [1449.6, 734.8], [1475.7, 764.4], [1511.8, 780.8], [1551.2, 780.7], [1586.8, 764.7], [1613, 735.6], [1625.1, 698], [1625.8, 661.4], [1625.8, 630.6], [1625.8, 600.4]];
 
 export const cityStadium: Builder = (kit, _it, ground, detail) => {
-  const ring = stations([9, 4, 1][detail], [18, 10, 5][detail]), n = ring.length - 1, at = (i: number, f: number, y: number) => { const p = spot(ring[i], f); return v3(p[0], y, p[1]); };
+  const ring = stations([8, 4, 1][detail], [18, 10, 5][detail]), n = ring.length - 1, at = (i: number, f: number, y: number) => { const p = spot(ring[i], f); return v3(p[0], y, p[1]); };
   const street = Math.min(...[[1442, 600], [1442, 690], [1475, 764], [1531, 783], [1590, 764], [1626, 690], [1626, 600]].map(([x, z]) => { const p = own(x, z); return ground(...p); }), 0) - 1;
   /** one ring of the stands from edge to edge, facing `up` or towards the field (`inn`) or the street */
   const piece = (f0: number, y0: number, f1: number, y1: number, matter: string, face: 'up' | 'down' | 'in' | 'out') => {
@@ -41,55 +42,73 @@ export const cityStadium: Builder = (kit, _it, ground, detail) => {
     if (detail) { const parts = detail === 1 ? 3 : 1; for (let k = 0; k < parts; k++) piece(f0 + (f1 - f0) * k / parts, y0 + (y1 - y0) * k / parts, f0 + (f1 - f0) * (k + 1) / parts, y0 + (y1 - y0) * (k + 1) / parts, k % 2 ? 'limeAsh' : seats, 'up'); return; }
     const df = (f1 - f0) / rows, dy = (y1 - y0) / rows; for (let k = 0; k < rows; k++) { piece(f0 + df * k, y0 + dy * k, f0 + df * k, y0 + dy * (k + 1), k % 5 === 3 ? 'limeAsh' : seats, 'in'); piece(f0 + df * k, y0 + dy * (k + 1), f0 + df * (k + 1), y0 + dy * (k + 1), 'limeSmoke', 'up'); }
   };
-  tier(F.low0, LOW0, F.low1, LOW1, 8, 'azulejo'); piece(F.low1, LOW1, F.low1, UP0, 'glass', 'in'); if (detail < 2) piece(F.low1, UP0 - 0.6, F.low1 - 0.004, UP0, 'ironWhite', 'in');
-  tier(F.low1, UP0, F.up1, UP1, 8, 'azulejo'); piece(F.up1, UP1, F.back, UP1, 'limeSmoke', 'up'); piece(F.back, UP1, F.back, ROOF_OUT - 1.6, 'limeSmoke', 'in');
+  tier(F.low0, LOW0, F.low1, LOW1, 8, 'azulejo'); piece(F.low1, LOW1, F.low1, UP0, 'glass', 'in'); if (detail < 2) { piece(F.low1 - 0.004, UP0 - 0.6, F.low1 - 0.004, UP0, 'ironWhite', 'in'); piece(F.low1 - 0.004, UP0 - 0.6, F.low1, UP0 - 0.6, 'ironWhite', 'down'); piece(F.low1 - 0.004, UP0, F.low1, UP0, 'ironWhite', 'up'); for (const i of [0, n]) kit.quad(at(i, F.low1 - 0.004, UP0 - 0.6), at(i, F.low1, UP0 - 0.6), at(i, F.low1, UP0), at(i, F.low1 - 0.004, UP0), v3(0, 0, 1)); }
+  tier(F.low1, UP0, F.up1, UP1, 8, 'azulejo'); piece(F.up1, UP1, F.back, UP1, 'limeSmoke', 'up'); piece(F.back, UP1, F.back, UP1 + 1.1, 'limeSmoke', 'in');
+  // its underside, in steps as it is seen from the street over the upper brow
+  if (detail === 2) piece(F.back, BROW, F.back, UP1 + 1.1, 'limeSmoke', 'out');
+  else {
+    piece(F.back, UP1 - 0.8, F.back, UP1 + 1.1, 'limeSmoke', 'out'); const steps = detail ? 1 : 3, f0 = 0.67, df = (F.back - f0) / steps, dy = (UP1 - 0.8 - BROW) / steps;
+    if (detail) piece(f0, BROW, F.back, UP1 - 0.8, 'limeSmoke', 'out'); else for (let k = 0; k < steps; k++) { piece(f0 + df * k, BROW + dy * k, f0 + df * k, BROW + dy * (k + 1), 'limeSmoke', 'out'); piece(f0 + df * k, BROW + dy * (k + 1), f0 + df * (k + 1), BROW + dy * (k + 1), 'limeAsh', 'down'); }
+  }
   if (!detail) gangways();
   // ── the roof: a thin sheet that rises towards the field ──────────────────────
-  piece(F.roofOut, ROOF_OUT, F.roofIn, ROOF_IN, 'limeGrey', 'up'); piece(F.roofOut, ROOF_OUT - 0.7, F.roofIn, ROOF_IN - 0.7, 'limeSmoke', 'down'); piece(F.roofIn, ROOF_IN - 0.7, F.roofIn, ROOF_IN, 'ironWhite', 'in'); piece(F.roofOut, ROOF_OUT - 0.7, F.roofOut, ROOF_OUT, 'ironWhite', 'out');
+  piece(F.roofOut, ROOF_OUT, F.roofIn, ROOF_IN, 'lead', 'up'); piece(F.roofOut, ROOF_OUT - 0.7, F.roofIn, ROOF_IN - 0.7, 'limeSmoke', 'down'); piece(F.roofIn, ROOF_IN - 0.7, F.roofIn, ROOF_IN, 'ironWhite', 'in'); piece(F.roofOut, ROOF_OUT - 0.7, F.roofOut, ROOF_OUT, 'ironWhite', 'out');
   if (detail === 0) { // the joints of the roof, the row of lights along its edge
-    for (let i = 1; i < n; i += 2) { kit.material = 'lead'; bar(kit, at(i, F.roofOut, ROOF_OUT + 0.05), at(i, F.roofIn, ROOF_IN + 0.05), 0.12, 4); }
-    kit.material = 'white'; for (let i = 0; i < n; i++) { const a = at(i, F.roofIn, ROOF_IN + 0.35), b = at(i + 1, F.roofIn, ROOF_IN + 0.35), m = Math.max(1, Math.round(a.distanceTo(b) / 3.4)); for (let k = 0; k < m; k++) { const p = a.clone().lerp(b, (k + 0.5) / m); kit.box(p.x, p.z, p.y - 0.4, p.y + 0.35, 0.32, 0.32, [false, true]); } }
+    for (const i of [2, 4, 6, 8, n - 8, n - 6, n - 4, n - 2]) { kit.material = 'iron'; bar(kit, at(i, F.roofOut, ROOF_OUT + 0.05), at(i, F.roofIn, ROOF_IN + 0.05), 0.2, 4); }
+    kit.material = 'lead'; for (let i = 0; i < n; i++) { bar(kit, at(i, F.roofIn, ROOF_IN + 1.1), at(i + 1, F.roofIn, ROOF_IN + 1.1), 0.05, 3); bar(kit, at(i, F.roofIn, ROOF_IN), at(i, F.roofIn, ROOF_IN + 1.1), 0.05, 3); }
+    kit.material = 'white'; for (let i = 0; i < n; i++) { const a = at(i, F.roofIn, ROOF_IN + 1.25), b = at(i + 1, F.roofIn, ROOF_IN + 1.25), m = Math.max(1, Math.round(a.distanceTo(b) / 3.4)); for (let k = 0; k < m; k++) { const p = a.clone().lerp(b, (k + 0.5) / m); kit.box(p.x, p.z, p.y - 0.2, p.y + 0.35, 0.3, 0.3, [false, true]); } }
   }
   // ── the street side ────────────────────────────────────────────────
   for (let i = 0; i < n; i++) {
-    const [p, q] = [spot(ring[i], 1), spot(ring[i + 1], 1)], { f, half } = sideOf(kit, p, q);
-    if (detail === 2) { kit.material = 'glass'; f.panel(-half, half, street, BROW - 0.5, 0); continue; }
-    kit.material = 'limeSmoke'; f.panel(-half, half, street, 5.9, 0);
+    const [p, q] = [spot(ring[i], F.wall), spot(ring[i + 1], F.wall)], { f, half } = sideOf(kit, p, q);
+    if (detail === 2) { kit.material = 'glass'; f.panel(-half, half, street, LEDGE, 0); continue; }
+    kit.material = 'limeSmoke'; f.panel(-half, half, street, 2.9, 0);
     const low = Math.max(ground(f.at(-half, 0, 1).x, f.at(-half, 0, 1).z), ground(f.at(0, 0, 1).x, f.at(0, 0, 1).z), ground(f.at(half, 0, 1).x, f.at(half, 0, 1).z));
-    if (low < 2) { glazed(f, -half + 0.5, half - 0.5, low + 0.15, 4.2, { pane: [2.4, 2], back: -0.05, frame: 'lead' }, detail); if (i % 2 === 0) { const o = f.at(0, 0, 1); glassDoor(f, 0, 1.2, ground(o.x, o.z), 2.6, 0.12, detail); } }
-    kit.material = 'ironWhite'; f.panel(-half, half, 4.4, 5.7, 0.08);
-    glazed(f, -half, half, 5.9, 12.6, { pane: [2.4, 1.65], frame: 'lead' }, detail);
-    // over it a storey set back, behind pairs of slanting posts, under the brow
-    const g = facade(kit, f.at(0, 0, -1.8).x, f.at(0, 0, -1.8).z, f.out.x, f.out.z); glazed(g, -half, half, 12.6, BROW - 0.5, { pane: [2.4, 2.6], frame: 'lead' }, detail);
-    kit.material = 'ironWhite'; f.kit.quad(f.at(-half, 12.6, 0), f.at(half, 12.6, 0), f.at(half, 12.6, -1.8), f.at(-half, 12.6, -1.8), UP);
-    if (!detail) for (const u of [-half * 0.45, half * 0.45]) for (const s of [-1, 1]) bar(kit, f.at(u + s * 0.3, 12.6, -0.5), f.at(u + s * 1.1, BROW - 0.5, -0.2), 0.17, 6);
+    if (low < -0.6) { glazed(f, -half + 0.5, half - 0.5, low + 0.15, 1.4, { pane: [2.4, 2], back: -0.05, frame: 'lead' }, detail); if (i % 2 === 0) { const o = f.at(0, 0, 1); glassDoor(f, 0, 1.2, ground(o.x, o.z), 2.5, 0.12, detail); } }
+    kit.material = 'lead'; f.panel(-half, half, 1.5, 2.85, 0.08);
+    glazed(f, -half, half, 2.9, SILL, { pane: [2.4, 1.6], frame: 'lead' }, detail);
+    // over it the glass is set back behind pairs of slanting posts, under the lower brow
+    const g = facade(kit, f.at(0, 0, -1.8).x, f.at(0, 0, -1.8).z, f.out.x, f.out.z); glazed(g, -half, half, SILL, LEDGE - 0.4, { pane: [2.4, 1.5], frame: 'lead' }, detail);
+    kit.material = 'ironWhite'; f.kit.quad(f.at(-half, SILL, 0), f.at(half, SILL, 0), f.at(half, SILL, -1.8), f.at(-half, SILL, -1.8), UP);
+    if (!detail) for (const u of [-half * 0.45, half * 0.45]) for (const s of [-1, 1]) bar(kit, f.at(u + s * 0.25, SILL, -0.5), f.at(u + s * 0.75, LEDGE - 0.4, -0.2), 0.17, 6);
+    // the upper storey, farther back
+    const h = sideOf(kit, spot(ring[i], F.upper), spot(ring[i + 1], F.upper)); glazed(h.f, -h.half, h.half, LEDGE, BROW - 0.4, { pane: [2.4, 2], frame: 'lead' }, detail);
   }
-  piece(F.back, BROW, 1.025, BROW, 'limeGrey', 'up'); piece(1.025, BROW - 0.5, 1.025, BROW, 'ironWhite', 'out'); if (detail < 2) piece(0.94, BROW - 0.5, 1.025, BROW - 0.5, 'ironWhite', 'down');
-  piece(F.back, BROW, F.back, ROOF_OUT - 1.6, 'glass', 'out');
+  piece(F.upper, LEDGE, 1, LEDGE, 'limeGrey', 'up'); piece(F.back - 0.1, BROW, F.brow, BROW, 'limeGrey', 'up');
+  if (detail < 2) { piece(1, LEDGE - 0.4, 1, LEDGE, 'ironWhite', 'out'); piece(0.94, LEDGE - 0.4, 1, LEDGE - 0.4, 'ironWhite', 'down'); piece(F.brow, BROW - 0.4, F.brow, BROW, 'ironWhite', 'out'); piece(F.upper, BROW - 0.4, F.brow, BROW - 0.4, 'ironWhite', 'down'); }
+  else piece(F.upper, LEDGE, F.upper, BROW, 'glass', 'out');
   // the truss that carries the roof
   if (detail < 2) {
-    kit.material = 'lead'; const m = detail ? 1 : 2; for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) { const t = (k + 0.5) / m, on = (f: number, y: number, s: number) => at(i, f, y).lerp(at(i + 1, f, y), Math.min(1, Math.max(0, s))); bar(kit, on(0.9, BROW, t), on(F.roofOut - 0.02, ROOF_OUT - 0.7, t - 0.5 / m), 0.16, 4); bar(kit, on(0.9, BROW, t), on(F.roofOut - 0.02, ROOF_OUT - 0.7, t + 0.5 / m), 0.16, 4); }
-    piece(F.back + 0.005, ROOF_OUT - 1.7, F.back + 0.012, ROOF_OUT - 1.4, 'lead', 'out');
+    kit.material = 'lead'; const m = detail ? 1 : 2; for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) { const t = (k + 0.5) / m, on = (f: number, y: number, s: number) => at(i, f, y).lerp(at(i + 1, f, y), Math.min(1, Math.max(0, s))); bar(kit, on(0.83, BROW, t), on(F.roofOut - 0.02, ROOF_OUT - 0.7, t - 0.5 / m), 0.16, 4); bar(kit, on(0.83, BROW, t), on(F.roofOut - 0.02, ROOF_OUT - 0.7, t + 0.5 / m), 0.16, 4); }
   }
   // ── the two ends to the north ────────────────────────────────────────
+  // near by the wall follows the rows, or one looks in under each of them
+  const rise = (f0: number, y0: number, f1: number, y1: number): P2[] => detail ? [] : Array.from({ length: 8 }, (_, k): P2[] => { const y = y0 + (y1 - y0) * (k + 1) / 8; return [[f0 + (f1 - f0) * k / 8, y], ...(k < 7 ? [[f0 + (f1 - f0) * (k + 1) / 8, y] as P2] : [])]; }).flat();
   for (const i of [0, n]) {
-    const line: P2[] = [[F.low0, street], [F.low0, LOW0], [F.low1, LOW1], [F.low1, UP0], [F.up1, UP1], [F.back, UP1], [F.back, BROW], [1, BROW], [1, street]];
+    const line: P2[] = [[F.low0, street], [F.low0, LOW0], ...rise(F.low0, LOW0, F.low1, LOW1), [F.low1, LOW1], [F.low1, UP0], ...rise(F.low1, UP0, F.up1, UP1), [F.up1, UP1], [F.back, UP1], [F.back, UP1 - 0.8], [0.67, BROW], [F.upper, BROW], [F.upper, LEDGE], [F.wall, LEDGE], [F.wall, street]];
     kit.material = 'limeSmoke'; const flat = line.map(([f, y]) => new THREE.Vector2(f * 41, y)); for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, [])) kit.tri(...([a, b, c].map((k) => at(i, line[k][0], line[k][1])) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]), v3(0, 0, 1));
+    if (detail < 2) kit.quad(at(i, 0.943, SILL), at(i, F.wall, SILL), at(i, F.wall, LEDGE), at(i, 0.943, LEDGE), v3(0, 0, -1)); // (the end of the storey set back, from within)
     kit.material = 'ironWhite'; kit.quad(at(i, F.roofOut, ROOF_OUT - 0.7), at(i, F.roofOut, ROOF_OUT), at(i, F.roofIn, ROOF_IN), at(i, F.roofIn, ROOF_IN - 0.7), v3(0, 0, 1));
     if (detail < 2) { kit.material = 'lead'; for (const f of [0.42, 0.62]) bar(kit, at(i, f, UP0 + (UP1 - UP0) * (f - F.low1) / (F.up1 - F.low1)).setZ(at(i, 0, 0).z - 0.6), at(i, f - 0.02, ROOF_OUT - 0.8 + (ROOF_IN - ROOF_OUT) * (F.roofOut - f) / (F.roofOut - F.roofIn)).setZ(at(i, 0, 0).z - 0.6), 0.3, 6); }
   }
   // ── the round towers with the stairs ─────────────────────────────────
   for (const [x, z] of TOWERS) {
-    const [cx, cz] = own(x, z), m = [16, 8, 5][detail], r = 2.7, circle = (y: number, R = r) => Array.from({ length: m }, (_, i) => v3(cx + Math.cos(i / m * Math.PI * 2) * R, y, cz + Math.sin(i / m * Math.PI * 2) * R));
-    kit.material = 'limeAsh'; kit.loft(circle(street), circle(12.6)); kit.material = 'lead'; kit.loft(circle(12.6), circle(BROW + 1.4), [false, true]);
-    if (!detail) for (const y of [3.4, 6.5, 9.6, 12.6, 15.4]) { kit.material = 'iron'; kit.loft(circle(y - 0.05, r + 0.03), circle(y + 0.05, r + 0.03)); }
+    const [cx, cz] = own(x, z), m = [16, 8, 5][detail], r = 3.1, circle = (y: number, R = r) => Array.from({ length: m }, (_, i) => v3(cx + Math.cos(i / m * Math.PI * 2) * R, y, cz + Math.sin(i / m * Math.PI * 2) * R));
+    kit.material = 'lead'; kit.loft(circle(street), circle(TOWER), [false, true]);
+    if (!detail) for (const y of [2.7, 5.5, 8.3, 11.1]) { kit.material = 'iron'; kit.loft(circle(y - 0.05, r + 0.03), circle(y + 0.05, r + 0.03)); }
   }
   northStand(kit, detail, street);
-  // what joins the stands to the Alma centre: low blocks on both sides, with a walk over them, machines on the roof
-  for (const part of [[[1442.8, 566.6], [1467.4, 566.6], [1470.6, 562.2], [1482, 572], [1481, 579.5], [1442.6, 579.5]], [[1604.8, 565.8], [1630, 565.6], [1630, 571.4], [1626.5, 571.4], [1626.5, 579.5], [1585, 579.5], [1584, 571], [1601.6, 561.4]]] as [number, number][][]) mass(kit, { ring: part.map(([x, z]) => own(x, z)), foot: street, top: 9.6, wall: 'limeSmoke', roof: 'limeAsh', trim: 'limeDark', parapet: 0.9 }, detail);
-  if (detail < 2) for (const [x, z, a, b] of [[1456, 573, 6, 3.4], [1614, 574, 6, 3]]) { const p = own(x, z); kit.material = 'lead'; kit.box(p[0], p[1], 8.6, 11.8, a, b, [false, true]); }
-  // the machines behind the south end, between its two towers
-  mass(kit, { ring: [[1516.4, 781], [1546.3, 780.6], [1546.5, 783.9], [1531.3, 785], [1516.2, 783.8]].map(([x, z]) => own(x, z)), foot: street, top: 13.5, wall: 'limeSmoke', roof: 'lead', parapet: 0 }, detail);
+  // what joins the stands to the Alma centre: on the west a low block and a higher one, a stair up from the street before them; on the east a yard with a wall; the walk goes on
+  const flat = (ring: readonly P2[], y: number, matter: string) => { kit.material = matter; sheet(kit, wound(ring.map(([x, z]) => own(x, z))), y); }, block = (ring: readonly P2[], top: number, parapet: number) => mass(kit, { ring: ring.map(([x, z]) => own(x, z)), foot: street, top, wall: 'limeSmoke', roof: 'limeAsh', trim: 'limeDark', parapet }, detail);
+  block([[1443.6, 573], [1454.3, 573], [1454.3, 578], [1443.6, 578]], 2.9, 0); block([[1454.3, 573], [1467, 573], [1467, 578], [1454.3, 578]], 10.3, 0.1); block([[1606.5, 571.5], [1623, 571.5], [1623, 577.8], [1609, 577.8]], 14.7, 1.4);
+  flat([[1464, 567], [1468, 566.6], [1470.5, 562.5], [1478, 570], [1477, 578], [1467, 578], [1467, 573], [1464, 573]], WALK - 0.05, 'limeAsh'); flat([[1600.5, 560], [1604.8, 566], [1606.5, 571.5], [1609, 577.8], [1588, 577.8], [1590, 569]], WALK - 0.05, 'limeAsh');
+  if (detail < 2) {
+    const m = detail ? 6 : 20; for (let k = 0; k < m; k++) { const [bx, bz] = own(1451 + 13 * k / m, 567.3), [ax, az] = own(1464, 573); kit.material = 'limeAsh'; kit.box((ax + bx) / 2, (az + bz) / 2, k ? 0.1 + (WALK - 0.15) * k / m : street, 0.1 + (WALK - 0.15) * (k + 1) / m, (bx - ax) / 2, (bz - az) / 2, [false, true]); }
+  }
+  // the tall screen round the machines, between the yard and the hall of glass
+  { const p = own(1618.5, 568.6); kit.material = 'lead'; kit.box(p[0], p[1], street, 20.8, 10, 2.9, [false, true]); }
+  // the glass block in the middle of the south side, between its two towers
+  mass(kit, { ring: [[1515, 770], [1547.5, 770], [1547.5, 783.6], [1531.3, 785.4], [1515, 783.6]].map(([x, z]) => own(x, z)), foot: street, top: 17.7, wall: 'glass', roof: 'limeGrey', parapet: 0, side: (f, half) => { glazed(f, -half, half, street, 17.7, { pane: [2.4, 1.6], frame: 'lead', rim: 0.2 }, detail); return true; } }, detail);
 
   /** ways up between the seats */
   function gangways() {
@@ -100,19 +119,23 @@ export const cityStadium: Builder = (kit, _it, ground, detail) => {
 
 /** The open stand to the north: rows of seats up to a walk along the Alma centre, white tents over the upper ones. */
 function northStand(kit: MeshKit, detail: Detail, foot: number) {
-  const n = [20, 10, 5][detail], a0 = 27, a1 = 153, deg = (i: number) => a0 + (a1 - a0) * i / n, at = (i: number, f: number, y: number) => { const p = north(deg(i), f); return v3(p[0], y, p[1]); }, walk = 7.8, f1 = 0.66;
+  const n = [20, 10, 5][detail], a0 = 27, a1 = 153, deg = (i: number) => a0 + (a1 - a0) * i / n, at = (i: number, f: number, y: number) => { const p = north(deg(i), f); return v3(p[0], y, p[1]); }, walk = WALK, top = 6.1, f1 = 0.62;
   const piece = (f0: number, y0: number, g: number, y1: number, matter: string, up: boolean) => { kit.material = matter; for (let i = 0; i < n; i++) { const a = at(i, f0, y0), b = at(i + 1, f0, y0), c = at(i + 1, g, y1), d = at(i, g, y1); kit.quad(a, b, c, d, up ? UP : at(i, 0, 0).sub(at(i, 1, 0))); } };
   piece(0.03, -0.8, 0.03, LOW0, 'concrete', false); piece(0, 0.02, 0.03, 0.02, 'concrete', true);
-  const rows = detail ? 1 : 8; if (detail) piece(0.03, LOW0, f1, walk, 'azulejo', true); else for (let k = 0; k < rows; k++) { const [u, v, y, w] = [0.03 + (f1 - 0.03) * k / rows, 0.03 + (f1 - 0.03) * (k + 1) / rows, LOW0 + (walk - LOW0) * k / rows, LOW0 + (walk - LOW0) * (k + 1) / rows]; piece(u, y, u, w, k % 3 === 1 ? 'orange' : 'azulejo', false); piece(u, w, v, w, 'limeSmoke', true); }
-  piece(f1, walk, 1, walk, 'limeAsh', true);
+  const rows = detail ? 1 : 8; if (detail) piece(0.03, LOW0, f1, top, 'azulejo', true); else for (let k = 0; k < rows; k++) { const [u, v, y, w] = [0.03 + (f1 - 0.03) * k / rows, 0.03 + (f1 - 0.03) * (k + 1) / rows, LOW0 + (top - LOW0) * k / rows, LOW0 + (top - LOW0) * (k + 1) / rows]; piece(u, y, u, w, k % 3 === 1 ? 'orange' : 'azulejo', false); piece(u, w, v, w, 'limeSmoke', true); }
+  piece(f1, top, f1, walk, 'concrete', false); piece(f1, walk, 1, walk, 'limeAsh', true);
+  // the wall under the walk, towards the Alma centre
+  kit.material = 'limeSmoke'; for (let i = 0; i < n; i++) kit.quad(at(i, 1, foot), at(i + 1, 1, foot), at(i + 1, 1, walk), at(i, 1, walk), at(i, 1, 0).sub(at(i, 0, 0)));
   // its two ends stand on the ground
-  for (const i of [0, n]) { kit.material = 'limeSmoke'; const p = [at(i, 0.03, foot), at(i, 0.03, LOW0), at(i, f1, walk), at(i, 1, walk), at(i, 1, foot)], out = v3(i ? -1 : 1, 0, -0.4); kit.tri(p[0], p[1], p[2], out); kit.tri(p[0], p[2], p[3], out); kit.tri(p[0], p[3], p[4], out); }
-  for (const from of [48, 101]) for (let k = 0; k < 5; k++) {
-    const [d0, d1] = [from + k * 6.9, from + k * 6.9 + 6.6], q = (d: number, f: number, y: number) => { const p = north(d, f); return v3(p[0], y, p[1]); }, c = [q(d0, 0.34, 9.2), q(d1, 0.34, 9.2), q(d1, 0.74, 10.4), q(d0, 0.74, 10.4)], top = q((d0 + d1) / 2, 0.55, 12.4);
-    if (detail === 2) { kit.material = 'ironWhite'; if (k === 0) { const e = from + 5 * 6.9; kit.quad(c[0], q(e, 0.34, 9.2), q(e, 0.74, 10.4), c[3], UP); } continue; }
-    kit.material = 'ironWhite'; for (let j = 0; j < 4; j++) { const [a, b] = [c[j], c[(j + 1) % 4]]; kit.tri(a, b, top, UP); if (!detail) kit.tri(a.clone().setY(a.y - 0.05), b.clone().setY(b.y - 0.05), top.clone().setY(top.y - 0.05), v3(0, -1, 0)); }
-    if (!detail) { kit.material = 'lead'; for (const [j, f] of [[0, 0.34], [3, 0.74]] as const) bar(kit, c[j].clone().setY(f < 0.5 ? LOW0 + (walk - LOW0) * (f - 0.03) / (f1 - 0.03) - 0.3 : walk - 0.1), c[j], 0.09, 5); bar(kit, top.clone().setY(top.y - 0.2), top.clone().setY(top.y + 0.7), 0.06, 4); }
+  for (const i of [0, n]) { kit.material = 'limeSmoke'; const p = [at(i, 0.03, foot), at(i, 0.03, LOW0), at(i, f1, top), at(i, f1, walk), at(i, 1, walk), at(i, 1, foot)], out = v3(i ? -1 : 1, 0, -0.4); kit.tri(p[0], p[1], p[2], out); kit.tri(p[0], p[2], p[3], out); kit.tri(p[0], p[3], p[4], out); kit.tri(p[0], p[4], p[5], out); }
+  // ten tents, each drawn down to a point in its middle; a cabin between the two rows of five. Measured about the middle of the Alma centre's arc
+  const q = (d: number, r: number, y: number) => { const a = d * Math.PI / 180, p = own(1536 - Math.cos(a) * r, 613.7 - Math.sin(a) * r); return v3(p[0], y, p[1]); };
+  for (const from of [48, 97]) for (let k = 0; k < 5; k++) {
+    const [d0, d1] = [from + k * 7 + 0.1, from + k * 7 + 6.9], c = [q(d0, 64, 13), q(d1, 64, 13), q(d1, 78, 13.1), q(d0, 78, 13.1)], tip = q((d0 + d1) / 2, 71.5, 11.2);
+    kit.material = 'ironWhite'; for (let j = 0; j < 4; j++) { const [a, b] = [c[j], c[(j + 1) % 4]]; kit.tri(a, b, tip, UP); if (!detail) kit.tri(a.clone().setY(a.y - 0.05), b.clone().setY(b.y - 0.05), tip.clone().setY(tip.y - 0.05), v3(0, -1, 0)); }
+    if (!detail) { kit.material = 'lead'; bar(kit, c[0].clone().setY(2.6), c[0], 0.09, 5); bar(kit, c[3].clone().setY(walk - 0.1), c[3], 0.09, 5); if (k === 4) { bar(kit, c[1].clone().setY(2.6), c[1], 0.09, 5); bar(kit, c[2].clone().setY(walk - 0.1), c[2], 0.09, 5); } }
   }
+  if (detail < 2) for (const [x0, x1, top] of [[1531, 1542, 13.5], [1528.4, 1531, 10.1], [1542, 1544.6, 10.1]]) { const [bx, bz] = own(x0, 534.6), [ax, az] = own(x1, 543.6); kit.material = 'limeSmoke'; kit.box((ax + bx) / 2, (az + bz) / 2, 5, top, (bx - ax) / 2, (bz - az) / 2, [false, true]); if (top > 12 && !detail) glazed(facade(kit, (ax + bx) / 2, az - 0.02, 0, -1), -5, 5, 8.6, 12.4, { pane: [1.6, 2], frame: 'lead', back: -0.04 }, detail); }
 }
 
 /** cityField: the red track with its eight lanes, the grass, the marks; its box is the open ground between the stands. */

@@ -1,0 +1,14 @@
+// The watch posts of the prison from the points of the panoramas (ticket 1062). From the root of the project.
+import {readFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import sharp from 'sharp';
+import {MeshKit} from '../../../../src/world3d/landmarks/meshKit.ts';import {buildHouse} from '../../../../lib/town/houses.ts';import {PALETTE} from '../../../../lib/town/palette.ts';import {buildWall} from '../../../../lib/town/walls.ts';import {stands} from '../../../../lib/town/city.ts';
+import {camera,rgb} from '../../../../scripts/town/raster.mjs';import {groundOf,drawnGround} from '../../../../scripts/town/ground.mjs';
+import {prison} from '../../../../lib/town/monuments/prison.ts';
+const g=drawnGround(await groundOf('public/today/dem/14')),WALLS=JSON.parse(readFileSync('data/walls.json')).filter(w=>w.site==='prison');
+const built=(year,detail=0)=>{const parts=[];for(const w of WALLS.filter(w=>stands(w,year))){const k=new MeshKit();buildWall(k,{...w,towers:w.towers.filter(t=>stands(t,year)),gates:w.gates.filter(t=>stands(t,year))},g,detail,year);for(const [key,q] of k.finish()){const p=q.getAttribute('position'),l=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)l.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);if(!PALETTE[key])console.log('нет цвета',key);parts.push([l,rgb(PALETTE[key]??'#ff00ff')]);}}return parts;};
+const land=[];for(let x=560;x<830;x+=2)for(let z=95;z<360;z+=2){const q=(a,b)=>[x+a,g(x+a,z+b),z+b];land.push(...q(0,0),...q(0,2),...q(2,2),...q(0,0),...q(2,2),...q(2,0));}
+const R=Math.PI/180,V=(lat,lon,head,pitch,fov,year=2026,detail=0)=>{const x=(lon+8.427591)*85020-160.8,z=485.95-(lat-40.204734)*111050,y=g(x,z)+1.8,a=head*R,p=pitch*R;return{eye:[x,y,z],aim:[x+Math.sin(a)*Math.cos(p),y+Math.sin(p),z-Math.cos(a)*Math.cos(p)],fov,year,detail}};
+const C=[40.2061189,-8.4177389],G=[40.2081147,-8.4175249];
+const views=[V(...C,270,12,80),V(40.2059754,-8.4182918,0,10,70),V(40.2078479,-8.4182704,92,16,50),V(40.2073624,-8.4189139,110,12,60),V(...G,162,33,45),V(40.2081246,-8.417554,162,33,75,2019),V(40.2075199,-8.4165489,225,10,50),V(...C,270,12,80,2026,1),
+ {eye:[690,g(690,150)+30,150],aim:[760,g(760,175)+3,175],fov:60,year:2026,detail:0},{eye:[650,g(650,235)+14,235],aim:[641,g(641,210)+6,210],fov:60,year:2026,detail:0}];
+const made=new Map(),out=[];for(const v of views){const key=v.year+'/'+v.detail;if(!made.has(key))made.set(key,built(v.year,v.detail));const c=camera({...v,width:640,height:427,haze:1e6});c.see(land,[150,155,150]);for(const [l,col] of made.get(key))c.see(l,col,true);out.push(await sharp(Buffer.from(c.pixels.buffer),{raw:{width:640,height:427,channels:3}}).png().toBuffer());}
+await sharp({create:{width:1286,height:433*Math.ceil(views.length/2),channels:3,background:'#fff'}}).composite(out.map((input,i)=>({input,left:(i%2)*646,top:Math.floor(i/2)*433}))).jpeg({quality:86}).toFile(process.env.OUT??'sites/coimbra-timeline/review/prison-1062/posts.jpg');

@@ -1,0 +1,39 @@
+{
+  "id": 1119,
+  "priority": "medium",
+  "title": "Quinta da Várzea: усадьба на левом берегу · 1395–1934",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Упоминается с 1285, во всех прошлых срезах пусто. Место (−489, 1673), погрешность проверить по дороге на снимке. Вид есть только около 1907: длинный двухэтажный дом торцом к дороге, вверху около 10 окон, низкая вальмовая крыша. Для 1873 и 1934 брать этот вид. Для более ранних лет известна лишь сама усадьба: простой дом с пометкой «предположение».\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Soares da Graça 1943: library/coimbra/web/ww3-aeje-pt-avcultur-avcultur-arkivdta-vol09-vol09p254-htm-eb79fb/original.html — pp. 254-259, note 17 — http://ww3.aeje.pt/avcultur/AvCultur/ArkivDtA/Vol09/Vol09p254.htm\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — p. 143 and note 187 — https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt\n• Ana Maria Leitão Bandeira; Ana Margarida: library/coimbra/archival-inventories/uc-pt-site-assets-files-1180271-dio-mitraepiscopalcoimbra-pdf-bfc16e/bandeira-mitra-episcopal-de-coimbra-descricao-arquivistica-e-inventario-web-bfc16e.pdf — p. 30 — https://www.uc.pt/site/assets/files/1180271/dio_mitraepiscopalcoimbra.pdf\n• Guilhermina Mota 2010: library/coimbra/articles/impactum-journals-uc-pt-rhsc-article-download-15208-10317-67810-183865/mota-2010-familias-em-coimbra-nos-seculos-xviii-e-xix-revista-de-historia-web-183865.pdf — pp. 363-364 and note 44 — https://impactum-journals.uc.pt/rhsc/article/download/15208/10317/67810",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:03.765Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:03.765Z",
+      "text": "Упоминается с 1285, во всех прошлых срезах пусто. Место (−489, 1673), погрешность проверить по дороге на снимке. Вид есть только около 1907: длинный двухэтажный дом торцом к дороге, вверху около 10 окон, низкая вальмовая крыша. Для 1873 и 1934 брать этот вид. Для более ранних лет известна лишь сама усадьба: простой дом с пометкой «предположение».\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Soares da Graça 1943: library/coimbra/web/ww3-aeje-pt-avcultur-avcultur-arkivdta-vol09-vol09p254-htm-eb79fb/original.html — pp. 254-259, note 17 — http://ww3.aeje.pt/avcultur/AvCultur/ArkivDtA/Vol09/Vol09p254.htm\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — p. 143 and note 187 — https://archive.org/download/gri_33125000191813/gri_33125000191813_djvu.txt\n• Ana Maria Leitão Bandeira; Ana Margarida: library/coimbra/archival-inventories/uc-pt-site-assets-files-1180271-dio-mitraepiscopalcoimbra-pdf-bfc16e/bandeira-mitra-episcopal-de-coimbra-descricao-arquivistica-e-inventario-web-bfc16e.pdf — p. 30 — https://www.uc.pt/site/assets/files/1180271/dio_mitraepiscopalcoimbra.pdf\n• Guilhermina Mota 2010: library/coimbra/articles/impactum-journals-uc-pt-rhsc-article-download-15208-10317-67810-183865/mota-2010-familias-em-coimbra-nos-seculos-xviii-e-xix-revista-de-historia-web-183865.pdf — pp. 363-364 and note 44 — https://impactum-journals.uc.pt/rhsc/article/download/15208/10317/67810"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:05.334Z",
+      "text": "Ещё источники:\n• João Correia Ayres de Campos 1867: library/coimbra/web/castle-words/ia/inventario.txt — pp. 269-270, book LVI — https://archive.org/details/inventriodoarc00coimuoft\n• Luís Reis Torgal 2001: library/coimbra/articles/dl-uc-pt-rest-bitstreams-11345632-retrieve-060cf6/torgal-2001-contexto-politico-da-extincao-da-imprensa-da-universidade-pelo-web-060cf6.pdf — p. 103 (PDF p. 17) — https://dl.uc.pt/rest/bitstreams/11345632/retrieve"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:06.384Z",
+      "text": "Ещё источники:\n• Ana Catarina Vaz Martins 2018: library/coimbra/dissertations/pics-alta/pdf/martins-2018-alberto-jose-pessoa-obras-de-arquitetura-em-coimbra-1942-1965-martins91226.pdf — pp. 115-119 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/91226\n• OpenStreetMap contributors:  — https://www.openstreetmap.org/way/1086546282\n• Serões 1907: library/coimbra/photos/images/books/c1900-1907-seroes-estrada-da-varzea-quinta-das-lagrimas-books-155.jpg — https://archive.org/details/gri_33125006177212/page/leaf297"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:07.586Z",
+      "text": "Ещё источники:\n• Antonio Moniz Barreto Corte Real 1831: library/coimbra/web/castle-words/ia/bellezas.txt — pp. on the convent of Santa Ana — https://archive.org/download/bellezasdecoimbr00moni/bellezasdecoimbr00moni_djvu.txt\n• Wikipédia 2026: library/coimbra/web/pt-wikipedia-org-wiki-aires-de-s-e-melo-5037be/original.html — https://pt.wikipedia.org/wiki/Aires_de_S%C3%A1_e_Melo"
+    }
+  ],
+  "phase": "model"
+}

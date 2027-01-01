@@ -1,0 +1,24 @@
+{
+  "id": 1132,
+  "priority": "low",
+  "title": "Coimbra Editora: типография 1920 года · 1934, 1960",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Место около (−574, −268). В 1934 году в 40 м пусто. Найти здание на плане 1934 года и фото, затем поставить. Вывеску не показывать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171157/https://acercadecoimbra.blogs.sapo.pt/coimbra-descobertas-arqueologicas-no-383292\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:43.727Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:43.727Z",
+      "text": "Место около (−574, −268). В 1934 году в 40 м пусто. Найти здание на плане 1934 года и фото, затем поставить. Вывеску не показывать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171157/https://acercadecoimbra.blogs.sapo.pt/coimbra-descobertas-arqueologicas-no-383292\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313"
+    }
+  ],
+  "phase": "model"
+}

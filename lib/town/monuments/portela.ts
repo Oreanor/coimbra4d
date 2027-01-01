@@ -10,8 +10,8 @@ import { railHeads } from './rails.ts';
  * The two old bridges of Portela over the Mondego, at the edge of the town: rows of data/streets.json of the kind `bridge` whose id is in FORMS. The third one, of 2004, is a plain viaduct (viaduct.ts).
  *   KNOWN: where they stand (© OpenStreetMap contributors, 26.12.2026). The road bridge opened to traffic about 6 p.m. on 12 July 1873. Three masonry piers, two abutments and an iron and timber deck (O Conimbricense 2710, 15 July 1873, p. 2).
  *   Its polygonal girders are visible in O Occidente 364 (1889), pp. 27–28, after Santos. The same crossing seen later (two photographs of José Joaquim, between 1930 and 1975, images/portugal).
- *   The railway bridge (the line opened in 1906): a deck on crossed girders of iron on high piers of cut stone, higher than the road (the same photographs).
- *   GUESSED: section thicknesses, transferring the measured pitch to 1873, centring both bridges on the map lines; the depth of the girders and the heights, by eye off those photographs.
+ *   The railway bridge (the line opened in 1906): a deck on crossed girders of iron on high piers of cut stone, higher than the road (the same photographs); its piers, abutments, open timber deck and telegraph poles measured through the solved camera of Portugal 909.
+ *   GUESSED: section thicknesses, transferring the measured pitch to 1873, centring both bridges on the map lines; the depth of the road girders. MEASURED: both decks, by the banks that carry them on (LiDAR 2024), and the river before the weir, 21 m (two photographs, dossiers/portela-bridges.md).
  */
 export const FORMS: Record<string, 'polygonal' | 'pedestrian' | 'deck'> = { 'ponte-da-portela-1873': 'polygonal', 'ponte-da-portela-velha': 'pedestrian', 'ponte-ferroviaria-da-portela': 'deck' };
 export const isPortela = (id: string) => id in FORMS;
@@ -42,13 +42,20 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
   // the roadway
   for (let n = 1; n < cuts.length; n++) {
     const [s, t] = [cuts[n - 1], cuts[n]];
-    kit.material = form === 'polygonal' ? 'timberWorn' : form === 'deck' && year < 2010 ? 'gravel' : 'asphalt'; kit.quad(at(s, 0.02, -h), at(t, 0.02, -h), at(t, 0.02, h), at(s, 0.02, h), UP);
+    const plank = rail && year < 2010, edge = h - 0.5, over = rail && (t <= pad + 1e-6 || s >= L - pad - 1e-6);
+    // Portugal 909: the rails lie on open timbers between pale boards along both edges, with no ballast on the girders.
+    kit.material = plank ? over ? 'gravel' : 'timberDark' : form === 'polygonal' ? 'timberWorn' : 'asphalt';
+    if (plank && !over && detail < 2) {
+      kit.quad(at(s, 0.02, -edge), at(t, 0.02, -edge), at(t, 0.02, edge), at(s, 0.02, edge), UP);
+      kit.material = 'timberPale'; for (const [a, d] of [[-h, -edge], [edge, h]]) kit.quad(at(s, 0.02, a), at(t, 0.02, a), at(t, 0.02, d), at(s, 0.02, d), UP);
+    } else kit.quad(at(s, 0.02, -h), at(t, 0.02, -h), at(t, 0.02, h), at(s, 0.02, h), UP);
+    if (over) continue; // masonry to the top, below
     kit.material = 'iron'; kit.quad(at(s, -thick, -h), at(t, -thick, -h), at(t, -thick, h), at(s, -thick, h), DOWN);
     kit.material = iron; for (const k of [-1, 1]) kit.quad(at(s, -thick, k * h), at(t, -thick, k * h), at(t, 0.12, k * h), at(s, 0.12, k * h), side((s + t) / 2, k));
   }
   const fat = detail === 2 ? 0.4 : 0.24, bar = (a: V3, c: V3, w = fat, d = fat) => kit.beam(a, c, w, d, UP);
-  const railDepth = 4.6, chord = 0.36;
-  /** Railway deck trusses. The railway and its masonry abutments
+  const railDepth = 5.9, chord = 0.36;
+  /** Railway deck trusses. Their foot lies 6.2 m under the deck at all three piers of the postcard Delcampe 1182191335, scaled by the two decks. The railway and its masonry abutments
    * are taller than the adjacent road bridge in Portugal 909 and 979. */
   const girder = (k: number, d: number, low: number, high: number) => {
     for (let n = 0; n < SPANS; n++) {
@@ -124,15 +131,16 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
     if (detail === 2) return;
     kit.material = early || rail ? 'iron' : 'concrete';
     const d = k * (h - (rail ? 0.05 : early ? 0.62 : 0.75));
+    const first = rail ? pad : 0, run = L - 2 * first; // on the railway bridge between the stone parapets
     for (const y of detail ? [1.1] : rail ? [0.55, 1.1] : early ? [0.16, 0.94, 1.1] : [0.16, 1.1]) for (let i = 1; i < cuts.length; i++) {
-      bar(at(cuts[i - 1], y, d), at(cuts[i], y, d), 0.06, 0.06);
+      if (cuts[i] > first + 1e-6 && cuts[i - 1] < first + run - 1e-6) bar(at(cuts[i - 1], y, d), at(cuts[i], y, d), 0.06, 0.06);
     }
     // Attach the intermediate rail to the same deck. At close range
     // terminate even a fractional last bay with a full-height post.
-    const spacing = detail ? 4 : rail ? 2 : early ? 0.65 : 0.58;
-    const bays = Math.max(1, Math.round(L / spacing));
+    const spacing = detail ? 4 : rail ? 2.4 : early ? 0.65 : 0.58;
+    const bays = Math.max(1, Math.round(run / spacing));
     for (let j = 0; j <= bays; j++) {
-      const s = L * j / bays;
+      const s = first + run * j / bays;
       const p = path.spot(s);
       // Slim bars inside the road trusses, clear of the paired posts.
       if (!rail && !detail && j && j < bays) {
@@ -147,7 +155,7 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
   // The timber deck survived until the fire of 1945 (PROLIFE, p. 50).
   if (early && !detail) {
     kit.material = 'timberDark';
-    const boards = Math.ceil(L / 0.43);
+    const boards = Math.ceil(L / 0.45);
     for (let i = 1; i < boards; i++) {
       const s = i * L / boards;
       kit.quad(at(s - 0.009, 0.031, -h), at(s + 0.009, 0.031, -h), at(s + 0.009, 0.031, h), at(s - 0.009, 0.031, h), UP);
@@ -210,20 +218,22 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
     }
     if (form === 'deck') { girder(k, h * 0.62, -railDepth, -thick); railing(k); }
   }
-  // Multi-tier telegraph poles visible on the road bridge in Portugal
-  // 909. Their date is uncertain: keep them out of the opening year.
-  if (early && year === 1934 && detail < 2) for (const s of axes.slice(1, -1)) {
-    const d = h + 0.06, p = path.spot(s), along = v3(p.tx, 0, p.tz);
-    kit.material = 'timberDark';
-    kit.beam(at(s, -0.5, d), at(s, 6.32, d), 0.14, 0.14, along, [false, true]);
-    for (let j = 0; j < 5; j++) {
-      const y = 5.18 + j * 0.25;
-      kit.material = 'timberDark'; bar(at(s, y, d - 0.58), at(s, y, d + 0.58), 0.072, 0.08);
-      if (!detail) for (const u of [-0.48, -0.21, 0.21, 0.48]) {
-        kit.material = 'marble';
-        kit.beam(at(s, y, d + u), at(s, y + 0.14, d + u), 0.084, 0.084, along, [false, true]);
-      }
+  // Telegraph poles of Portugal 909, measured through its camera. Their date is uncertain: keep them out of the opening year. On the road
+  // bridge three tall ones with six tiers, on the caps of the piers towards the railway; on the railway bridge low ones about every 33 m.
+  const pole = (s: number, d: number, foot: number, top: number, tiers: number[], arms: number[], half: number) => {
+    const p = path.spot(s), along = v3(p.tx, 0, p.tz);
+    kit.material = 'timberDark'; kit.beam(at(s, foot, d), at(s, top, d), 0.14, 0.14, along, [false, true]);
+    for (const y of tiers) {
+      if (half) { kit.material = 'timberDark'; bar(at(s, y, d - half), at(s, y, d + half), 0.072, 0.08); }
+      if (!detail) for (const u of arms) { kit.material = 'marble'; kit.beam(at(s, y, d + u), at(s, y + 0.14, d + u), 0.084, 0.084, along, [false, true]); }
     }
+  };
+  if (early && year === 1934 && detail < 2) for (const s of axes.slice(1, -1))
+    pole(s, -h - 0.06, -thick, 9.32, [7.6, 7.91, 8.22, 8.53, 8.84, 9.15], [-0.48, -0.21, 0.21, 0.48], 0.58);
+  if (rail && year === 1934 && detail < 2) for (const f of [77.1, 111.5, 145.2, 178.1, 209.5]) {
+    const s = L * f / 239.3, d = h + 0.08;
+    pole(s, d, -0.4, 2.62, [2.14, 2.38], [-0.15, 0.15], 0);
+    kit.material = 'timberDark'; bar(at(s, 2, d - 0.4), at(s, 2, d + 0.4), 0.07, 0.08);
   }
   // Portugal 979: approach parapets with a projecting coping, broad
   // splice plates. The pedestrian route in PROLIFE fig. 2.30b is open overhead.
@@ -290,7 +300,10 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
       const lattice = form === 'pedestrian' && !detail && (i % bars === 1 || i % bars === bars - 1);
       const depth = form === 'pedestrian' ? 0.58 : 0.26;
       if (!lattice) {
-        bar(at(s, -thick - depth / 2, -h + 0.12), at(s, -thick - depth / 2, h - 0.12), 0.24, depth);
+        // three sides: the top lies against the deck
+        const p = path.spot(s), along = v3(p.tx, 0, p.tz), q = (x: number, y: number, d: number) => at(s + x, y, d), w = h - 0.12;
+        for (const x of [-0.12, 0.12]) kit.quad(q(x, -thick, -w), q(x, -thick, w), q(x, -thick - depth, w), q(x, -thick - depth, -w), along.clone().multiplyScalar(Math.sign(x)));
+        kit.quad(q(-0.12, -thick - depth, -w), q(0.12, -thick - depth, -w), q(0.12, -thick - depth, w), q(-0.12, -thick - depth, w), DOWN);
         continue;
       }
       const edge = h - 0.5, p = path.spot(s), along = v3(p.tx, 0, p.tz);
@@ -301,35 +314,49 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
         for (const sign of [-1, 1]) {
           const y = sign > 0 ? -thick : -thick - depth, z = y - sign * depth;
           const offset = s + sign * 0.029;
-          kit.beam(at(offset, y, a), at(offset, z, e), 0.058, 0.064, UP);
+          // flat bars, like the lacing of the posts
+          const q = [at(offset, y - 0.032, a), at(offset, z - 0.032, e), at(offset, z + 0.032, e), at(offset, y + 0.032, a)] as const;
+          kit.quad(...q); kit.quad(q[3], q[2], q[1], q[0]);
         }
       }
     }
   }
-  // Splayed masonry piers with semicircular ends and a stepped cap.
+  // Three masonry piers, measured off Portugal 909 through its solved camera and off two postcards (Delcampe 1182191335, 1698937381).
+  // Road: long, all but upright, with semicircular ends well outside the girders and a cap in two tiers, 11 by 4 m. Railway: a splayed
+  // shaft with flat faces, 5.2 by 4.2 m under the girders, on a longer block with round cutwaters that ends some 9.3 m under them.
   const under = rail ? railDepth + chord / 2 : thick;
   for (const s of axes.slice(1, -1)) {
-    const p = path.spot(s), y1 = deck(s) - under;
-    const wide = rail ? h * 0.85 : h + 0.25, segments = [6, 4, 2][detail];
-    const ring = (y: number, grow: number, steps: number) => {
-      const end = Array.from({ length: steps + 1 }, (_, i) => {
-        const a = Math.PI * i / steps, r = 1.2 + grow;
-        return [r * Math.cos(a), wide - 1.2 + r * Math.sin(a)];
-      });
-      return [...end, ...end.map(([a, d]) => [-a, -d])].map(([a, d]) => v3(p.x + p.tx * a + p.nx * d, y, p.z + p.tz * a + p.nz * d));
+    const p = path.spot(s), y1 = deck(s) - under, segments = [8, 4, 2][detail];
+    const put = (y: number, plan: number[][]) => plan.map(([a, d]) => v3(p.x + p.tx * a + p.nx * d, y, p.z + p.tz * a + p.nz * d));
+    const round = (y: number, long: number, r: number, steps = segments) => {
+      const end = Array.from({ length: steps + 1 }, (_, i) => { const a = Math.PI * i / steps; return [r * Math.cos(a), long - r + r * Math.sin(a)]; });
+      return put(y, [...end, ...end.map(([a, d]) => [-a, -d])]);
     };
+    const square = (y: number, long: number, half: number) => put(y, [[half, long], [-half, long], [-half, -long], [half, -long]]);
     // At the first rail pier the centre is dry, but the river cuts
     // across the toe. Sample the full possible footprint at every LOD.
-    const toe = ring(0, 1, 6);
+    const toe = rail ? round(0, 3.95, 2.72, 6) : round(0, 5.85, 2.25, 6);
     let low = Math.min(bed(s), y1 - 0.95);
     for (const [i, a] of toe.entries()) {
       const c = toe[(i + 1) % toe.length];
       low = Math.min(low, b.foundation(a.x, a.z), b.foundation((a.x + c.x) / 2, (a.z + c.z) / 2));
     }
-    const y0 = low - 1.5, grow = Math.max(0.12, Math.min(1, (y1 - y0) * 0.07));
-    kit.material = 'wallFoot'; kit.loft(ring(y0, grow, segments), ring(y1 - 0.49, 0, segments));
-    kit.material = 'stoneDark'; kit.loft(ring(y1 - 0.49, 0, segments), ring(y1 - 0.31, 0.23, segments));
-    kit.material = 'stone'; kit.loft(ring(y1 - 0.31, 0.23, segments), ring(y1, 0.26, segments), [false, true]);
+    const y0 = low - 1.5;
+    kit.material = 'wallDressed'; // courses of about 0.25 m on the railway piers of Portugal 909
+    if (rail) {
+      const ledge = y1 - 9.3, block = ledge > y0;
+      if (block) kit.loft(round(y0, 3.95, 2.72), round(ledge, 3.65, 2.55));
+      kit.loft(square(block ? ledge : y0, 3, 2.38), square(y1 - 0.45, 2.6, 2.1));
+      kit.material = 'stone';
+      if (block) kit.loft(round(ledge, 3.65, 2.55), round(ledge + 0.7, 2.95, 2.25)); // the weathered ledge dies into the shaft
+      kit.loft(square(y1 - 0.45, 2.6, 2.1), square(y1 - 0.4, 2.74, 2.24)); kit.loft(square(y1 - 0.4, 2.74, 2.24), square(y1, 2.74, 2.24), [false, true]);
+    } else {
+      const foot = Math.min(low + 0.7, y1 - 1.2), grow = Math.max(0, Math.min(0.2, (y1 - low) * 0.02)), far = detail === 2;
+      kit.loft(round(far ? y0 : foot, 5.5 + grow, 1.9 + grow), round(y1 - 0.8, 5.5, 1.9));
+      kit.material = 'stone'; if (!far) kit.loft(round(y0, 5.65 + grow, 2.05 + grow), round(foot, 5.65 + grow, 2.05 + grow), [false, true]);
+      kit.loft(round(y1 - 0.8, 5.75, 2.15), round(far ? y1 : y1 - 0.38, 5.75, 2.15), [true, true]);
+      if (!far) kit.loft(round(y1 - 0.38, 5.4, 1.8), round(y1, 5.4, 1.8), [false, true]);
+    }
     if (detail < 2) {
       kit.material = iron;
       const d = rail ? h * 0.62 : h - (early ? 0.29 : 0.25);
@@ -354,5 +381,23 @@ export function portela(kit: MeshKit, span: { way: Street }, detail: Detail, yea
     }
     const p = path.spot(e);
     kit.quad(corner(e, -1), corner(e, 1), at(e, -thick, h), at(e, -thick, -h), v3(dir * p.tx, 0, dir * p.tz));
+    // The railway's: a stone parapet half a metre over the rails with a coping, a round string course under it and, below the ends of the
+    // girders, a wider block that carries them 1.8 m out from the wall (Portugal 909, Delcampe 1698937381 and 1182191335).
+    if (!rail) continue;
+    const out = e + dir * Math.min(1.8, (axes[1] - axes[0]) / 4), top = -under;
+    const slab = (y0: number, y1: number, half: number, more: number, drop = false) => {
+      const ring = (y: number) => [at(a, y, -half), at(out + dir * more, y, -half), at(out + dir * more, y, half), at(a, y, half)], low = ring(y0);
+      if (drop) for (const v of low) v.y = bottom;
+      kit.loft(low, ring(y1), [!drop, true]);
+    };
+    kit.material = 'wallDressed'; slab(0, top - (detail === 2 ? 0 : 0.3), h + 0.62, 0, true);
+    kit.material = 'stone'; if (detail < 2) slab(top - 0.3, top, h + 0.74, 0.12);
+    for (const k of [-1, 1]) {
+      const along = (y: number, d: number, w: number, tall: number, more = 0) => kit.beam(at(a, y, k * d), at(e + dir * more, y, k * d), w, tall, UP, [true, true]);
+      kit.material = 'wallDressed'; along(-0.05, h - 0.25, 0.5, 0.9);
+      if (detail === 2) continue;
+      kit.material = 'stone'; along(0.46, h - 0.25, 0.62, 0.14, 0.06);
+      along(-0.66, h - 0.02, 0.36, 0.26, 0.1); along(-0.85, h - 0.05, 0.26, 0.12, 0.05);
+    }
   }
 }

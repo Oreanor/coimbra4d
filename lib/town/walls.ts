@@ -6,7 +6,8 @@ import { apexOf, archHole, pierced, reveal, voussoirs } from './archOpenings.ts'
 export { chance, clamp, mix, pathOf, type Path, type Spot } from './wallPath.ts';
 export { archHole, pierced, reveal, voussoirs } from './archOpenings.ts';
 import { aqueduct } from './aqueduct.ts';
-import { almedinaEast, almedinaLanding, almedinaWindows } from './almedinaEast.ts';
+import { almedinaEast, almedinaLanding } from './almedinaEast.ts';
+import { almedinaTop, BELT } from './almedinaTop.ts';
 import { survivingCrest } from '../../cities/coimbra/walls.ts';
 import type { Detail } from './build.ts';
 import type { Gate, Ground, P, Tower, Wall } from './city.ts';
@@ -95,10 +96,10 @@ function battlements(kit: MeshKit, p: P, q: P, out: V3, crest: number, detail: D
 }
 
 const isAlmedina = (g: Gate, year: number) => /almedina/i.test(g.id) && year >= 1370;
-/** The tower of Almedina on today's map (OpenStreetMap): its middle, where its front looks. The wall's line, good to 8 m, does not decide where a thing stands that still stands. */
-const TOWER = { x: -258.2, z: 27.5, out: v3(-0.39, 0, -0.921) }, stands = (x: number, z: number) => Math.hypot(x - TOWER.x, z - TOWER.z) < 12;
+/** The tower of Almedina on today's map (OpenStreetMap, 12.5 by 12.8 m; the plan of 1943 with its scale has 12.5): its middle, where its front looks. The wall's line, good to 8 m, does not decide where a thing stands that still stands. */
+const TOWER = { x: -258.3, z: 27.85, wide: 12.5, deep: 12.8, out: v3(-0.39, 0, -0.921) }, stands = (x: number, z: number) => Math.hypot(x - TOWER.x, z - TOWER.z) < 12;
 /** half a gate's block, m; the wall on either side runs a little way into it */
-const reach = (g: Gate, year: number) => isAlmedina(g, year) ? 5 : g.gatehouse ? 2.9 : g.width / 2 + 1.3;
+const reach = (g: Gate, year: number) => isAlmedina(g, year) ? 6.2 : g.gatehouse ? 2.9 : g.width / 2 + 1.3;
 
 /** The wall as it lies on the land: its line, its outer side, its level lengths. `d`: out of its outer face (the line runs in the middle of it). */
 function courseOf(wall: Wall, ground: Ground, detail: Detail, year: number): Course {
@@ -132,7 +133,7 @@ function courseOf(wall: Wall, ground: Ground, detail: Detail, year: number): Cou
   const zones = wall.kind === 'quay' ? [] : wall.gates.map((g) => {
     if (!isAlmedina(g, year) || !stands(...g.at)) return { g, s: path.nearest(g.at).s, r: reach(g, year) - 0.45 };
     // what of the line runs under the tower
-    const { x, z, out: o } = TOWER, under = path.cuts(0, L, 0.3).filter((s) => { const p = path.spot(s), a = p.x - x, b = p.z - z; return Math.abs(a * o.x + b * o.z) < 4.8 && Math.abs(a * o.z - b * o.x) < 4.8; }), [a, b] = under.length ? [under[0] < 1 ? -0.3 : under[0], under.at(-1)! > L - 1 ? L + 0.3 : under.at(-1)!] : [0, 1];
+    const { x, z, out: o } = TOWER, under = path.cuts(0, L, 0.3).filter((s) => { const p = path.spot(s), a = p.x - x, b = p.z - z; return Math.abs(a * o.x + b * o.z) < TOWER.deep / 2 - 0.1 && Math.abs(a * o.z - b * o.x) < TOWER.wide / 2 - 0.1; }), [a, b] = under.length ? [under[0] < 1 ? -0.3 : under[0], under.at(-1)! > L - 1 ? L + 0.3 : under.at(-1)!] : [0, 1];
     return { g, s: (a + b) / 2, r: (b - a) / 2 - 0.3 };
   }).sort((a, b) => a.s - b.s);
   const marks = [0, L, ...zones.flatMap(({ s, r }) => [s - r, s + r]), ...(quay ? [] : wall.towers.map((it) => path.nearest(it.at)).filter((it) => it.away < t + 4).map((it) => it.s).filter((s) => !zones.some((z) => Math.abs(z.s - s) < z.r + 0.5)))].filter((s) => s >= 0 && s <= L).sort((a, b) => a - b);
@@ -379,7 +380,7 @@ function gateSpot(c: Course, it: Level) {
   return { o: v3(-(b.z - a.z) / l * c.side, 0, (b.x - a.x) / l * c.side), x: (p.x + q.x) / 2, z: (p.z + q.z) / 2 };
 }
 function almedinaFace(c: Course, it: Level) {
-  const spot = gateSpot(c, it), t = c.wall.thick, out = 7.4, T = out + Math.max(t, 2.4), real = stands(...it.gate!.at), o = real ? TOWER.out : spot.o, x = real ? TOWER.x + o.x * T / 2 - o.z * 0.4 : spot.x + o.x * (t / 2 + out), z = real ? TOWER.z + o.z * T / 2 + o.x * 0.4 : spot.z + o.z * (t / 2 + out);
+  const spot = gateSpot(c, it), t = c.wall.thick, out = 7.4, real = stands(...it.gate!.at), T = real ? TOWER.deep : out + Math.max(t, 2.4), o = real ? TOWER.out : spot.o, x = real ? TOWER.x + o.x * T / 2 - o.z * 0.85 : spot.x + o.x * (t / 2 + out), z = real ? TOWER.z + o.z * T / 2 + o.x * 0.85 : spot.z + o.z * (t / 2 + out);
   return { o, x, z, T };
 }
 function gateFace(c: Course, it: Level) {
@@ -486,17 +487,18 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
 }
 
 /**
- * The Almedina gate from about 1370 on: a tower ten metres square set before the old gate, a tall pointed vault leading in under it and the lower
- * arch at its back, askew. Where it stands, how it is turned and how its way runs: today's map (OpenStreetMap: the tower's outline and the covered way). Measures off Almeida 2017 (Arqueologia em Portugal 2017, figs. 2, 6, 7): the vault 3.1 m wide, its point
- * 9.5 m up; the eaves at 17.4 m, the roof's top at 21.5. The windowed storey under a roof is of 1541; before it, teeth: a guess.
+ * The Almedina gate from about 1370 on: a tower 12.5 by 12.8 m set before the old gate, a tall pointed vault leading in under it and the lower
+ * arch at its back, askew. Where it stands, how it is turned and how its way runs: today's map (OpenStreetMap: the tower's outline and the covered way). Sizes: the plan and the
+ * north side of 1943 with their scale (gaps1-129, 131) and the city's elevations of 2011: the vault 3.8 m wide, its point 11.6 m up. Heights by the laser survey of 2024: the eaves
+ * at 52.4, the roof's top at 57.2. (Almeida 2017, figs. 2 and 6, had been read as ten metres wide.) The windowed storey under a roof is of 1541; before it, teeth: a guess.
  */
 function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: Detail, year: number) {
-  const { o, x, z, T } = almedinaFace(c, it), front = facade(kit, x, z, o.x, o.z), back = facade(kit, x - o.x * T, z - o.z * T, -o.x, -o.z), W0 = -4.6, W1 = 5.4, n = [14, 8, 4][detail], askew = -2.2;
-  const measured=year===2026 && it.gate?.id==='almedina' && stands(...it.gate.at);
-  const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = measured ? 52.56 : F + (house ? 17.4 : 15.2);
-  const vault = archHole('pointed', 1.55, Math.max(9.5, inner - F + 6.5), F, foot, n), low = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = low.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = -T + 1.5;
-  kit.material = STONE.face; pierced(front, W0, W1, eaves, eaves, vault); pierced(back, -W1, -W0, eaves, eaves, rear);
-  for (const [u, k] of [[W0, -1], [W1, 1]]) kit.quad(front.at(u, foot, 0), front.at(u, foot, -T), front.at(u, eaves, -T), front.at(u, eaves, 0), v3(o.z * k, 0, -o.x * k));
+  const { o, x, z, T } = almedinaFace(c, it), front = facade(kit, x, z, o.x, o.z), back = facade(kit, x - o.x * T, z - o.z * T, -o.x, -o.z), W0 = 0.85 - TOWER.wide / 2, W1 = 0.85 + TOWER.wide / 2, n = [14, 8, 4][detail], askew = -2.2 / 8.3 * (T - 1.5);
+  const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = house && stands(...it.gate!.at) ? 52.4 : F + (house ? 21.4 : 18.6);
+  const vault = archHole('pointed', 1.88, Math.max(11.6, inner - F + 6.5), F, foot, n), low = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = low.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = -T + 1.5;
+  const wallTop = house ? eaves - BELT : eaves;
+  kit.material = STONE.face; pierced(front, W0, W1, wallTop, wallTop, vault); pierced(back, -W1, -W0, wallTop, wallTop, rear);
+  for (const [u, k] of [[W0, -1], [W1, 1]]) kit.quad(front.at(u, foot, 0), front.at(u, foot, -T), front.at(u, wallTop, -T), front.at(u, wallTop, 0), v3(o.z * k, 0, -o.x * k));
   kit.material = STONE.side;
   for (let i = 0; i + 1 < vault.length; i++) { const [a, b] = [vault[i], vault[i + 1]]; kit.quad(front.at(...a, 0), front.at(...b, 0), front.at(b[0] + askew, b[1], door), front.at(a[0] + askew, a[1], door), front.at(b[1] - a[1], a[0] - b[0], 0).sub(front.at(0, 0, 0))); }
   // the wall across the vault's end, with the old door in it
@@ -508,14 +510,14 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
     for (let i = 0; i + 1 < line.length; i++) kit.quad(cross.at(side(line[i][1]), line[i][1], 0), cross.at(...line[i], 0), cross.at(...line[i + 1], 0), cross.at(side(line[i + 1][1]), line[i + 1][1], 0), o);
     const y0 = line.at(-1)![1], um = line.at(-1)![0], up = edge.filter((p) => p[1] > y0 + 0.01), ring: Plan = [[side(y0), y0], ...up];
     for (let i = 0; i + 1 < ring.length; i++) kit.tri(cross.at(um, y0, 0), cross.at(...ring[i], 0), cross.at(...ring[i + 1], 0), o);
-    if (!k && detail < 2 && year >= 1450) { kit.material = STONE.dressed; const y = F + 6; cross.block(-1.35, 1.35, y - 0.12, y, 0, 0.12); for (const [u, tone] of [[-0.9, 'ochre'], [0, 'stone'], [0.9, 'ochre']] as const) { kit.material = tone; cross.block(u - 0.36, u + 0.36, y + 0.05, y + 1.1, 0, 0.1); } kit.material = 'plaster'; }
+    if (!k && detail < 2 && year >= 1450) { kit.material = STONE.dressed; const y = F + 7.2; cross.block(-1.35, 1.35, y - 0.12, y, 0, 0.12); for (const [u, tone] of [[-0.9, 'ochre'], [0, 'stone'], [0.9, 'ochre']] as const) { kit.material = tone; cross.block(u - 0.36, u + 0.36, y + 0.05, y + 1.1, 0, 0.1); } kit.material = 'plaster'; }
   }
   kit.material = STONE.side; reveal(cross, low, 0, -1.5);
   if (detail < 2) { drawVoussoirs(front, vault, 0.5, 0.07, [STONE.dressed]); drawVoussoirs(cross, low, 0.4, 0.05, year < 1850 ? [STONE.dressed, 'stoneOld'] : [STONE.dressed]); drawVoussoirs(back, rear, 0.45, 0.06, [STONE.dressed]); }
   if (detail === 0) {
-    for (const [u, k] of [[W0, 1], [W1, -1]]) for (const f of [front, back]) { const a = f === front ? u : -u, w = f === front ? k : -k; quoins(kit, [{ at: (e, y) => f.at(a + w * e, y, 0.04), out: f.out }], F + 0.3, eaves - 0.4); }
+    for (const [u, k] of [[W0, 1], [W1, -1]]) for (const f of [front, back]) { const a = f === front ? u : -u, w = f === front ? k : -k; quoins(kit, [{ at: (e, y) => f.at(a + w * e, y, 0.04), out: f.out }], F + 0.3, house ? wallTop - 0.9 : eaves - 0.4); }
     oddStones(kit, (u, y, d) => front.at(1.9 + u, y, d), W1 - 2.1, F + 1, eaves - 3.4, o, 5); oddStones(kit, (u, y, d) => front.at(W0 + 0.9 + u, y, d), 2, F + 1, eaves - 3.4, o, 77);
-    kit.material = 'dark'; front.panel(3, 3.14, F + 8.4, F + 9.6, 0.04); front.panel(-3.1, -2.96, F + 10.4, F + 11.4, 0.04);
+    kit.material = 'dark'; front.panel(2.43, 2.57, F + 12.3, F + 13.1, 0.04); // the one loophole, right of the vault: the elevation of 2011 and the plate of the 1930s
   }
   const plan = [[W0, 0], [W1, 0], [W1, -T], [W0, -T]].map(([u, d]): [number, number] => { const p = front.at(u, 0, d); return [p.x, p.z]; });
   if (!house) {
@@ -524,28 +526,11 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
     kit.material = STONE.crest; if (detail < 2) edges(plan, (p, q, w) => battlements(kit, p, q, w, crest, detail, year, 0));
     return;
   }
-  kit.material = 'stone'; swept(kit, plan, [[0, eaves - 3.3], [0.12, eaves - 3.3], [0.12, eaves - 3.05], [0, eaves - 3.05]], false); swept(kit, plan, [[0, eaves - 0.35], [0.35, eaves - 0.1], [0.35, eaves]], false);
-  kit.material = 'tile'; swept(kit, plan, [[0, eaves], [0.5, eaves], [0.5, eaves + 0.08], [-1.7, eaves + 0.95]], false);
-  kit.material = 'plaster'; swept(kit, plan, [[-1.7, eaves + 0.4], [-1.7, eaves + 1.9]], false);
-  kit.material = 'tile'; swept(kit, plan, [[-1.7, eaves + 1.85], [-1.25, eaves + 1.85], [-1.25, eaves + 1.93], [-4.85, eaves + 4.1]]);
-  if (measured) {
-    almedinaWindows(kit,front,back,eaves,detail);
-    almedinaEast(kit,back,detail);
-    almedinaLanding(kit,back,rear,detail);
-    return;
-  }
-  // Until the restoration, off a plate of the 1930s in Loureiro's Toponimia de Coimbra: two windows in the ashlar under the belt, over it a broad double one half shut with
-  // boards and an eight-sided one on either side; balls on the corners of both roofs. For the centuries before that plate, and for the back, it is a guess.
-  const early = year < 1950;
-  if (early && detail < 2) {
-    kit.material = 'plaster'; front.panel(W0 + 0.05, W1 - 0.05, eaves - 3.05, eaves - 0.35, 0.02);
-    for (const u of [-2.8, 2.9]) { kit.material = 'white'; front.panel(u - 0.55, u + 0.55, eaves - 4.85, eaves - 3.3, 0.05); kit.material = 'glass'; front.panel(u - 0.4, u + 0.4, eaves - 4.7, eaves - 3.45, 0.08); if (!detail) { kit.material = 'white'; front.panel(u - 0.03, u + 0.03, eaves - 4.7, eaves - 3.45, 0.1); } }
-    kit.material = 'stoneOld'; front.panel(-1.45, 1.6, eaves - 2.75, eaves - 0.7, 0.04);
-    for (const u of [-0.62, 0.78]) { kit.material = 'glass'; front.panel(u - 0.6, u + 0.6, eaves - 1.75, eaves - 0.82, 0.07); kit.material = 'timberPale'; front.panel(u - 0.6, u + 0.6, eaves - 2.65, eaves - 1.75, 0.09); if (!detail) { kit.material = 'white'; for (const k of [-0.2, 0.2]) front.panel(u + k - 0.025, u + k + 0.025, eaves - 1.75, eaves - 0.82, 0.09); } }
-    for (const u of [-2.8, 3.1]) for (const [r, d, tone] of [[0.52, 0.04, 'stoneOld'], [0.38, 0.07, 'glass']] as const) { kit.material = tone; kit.fan(Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return front.at(u + Math.cos(a) * r, eaves - 1.5 + Math.sin(a) * r * 1.1, d); }), o); }
-    if (!detail) { kit.material = 'stone'; for (const [e, y] of [[-0.25, eaves + 0.1], [1.45, eaves + 1.95]]) for (const [u, d] of [[W0 + e, -e], [W1 - e, -e], [W1 - e, -T + e], [W0 + e, -T + e]]) { const p = front.at(u, 0, d); turned(kit, p.x, p.z, [[0.1, y - 0.05], [0.08, y + 0.2], [0.21, y + 0.42], [0.16, y + 0.6], [0, y + 0.68]], 6); } }
-  }
-  if (detail < 2) for (const f of early ? [back] : [front, back]) for (const u of [-2.7, -0.5, 1.7, 3.9]) { const a = f === front ? u - 0.2 : -u + 0.2, tall = Math.abs(u - 0.6) < 1.5; kit.material = 'stone'; f.panel(a - 0.62, a + 0.62, eaves - (tall ? 2.95 : 2.3), eaves - 0.6, 0.04); kit.material = 'glass'; f.panel(a - 0.42, a + 0.42, eaves - (tall ? 2.85 : 2.1), eaves - 0.8, 0.07); if (tall && detail === 0) { kit.material = 'iron'; railing(kit, [f.at(a - 0.7, eaves - 2.95, 0.3), f.at(a + 0.7, eaves - 2.95, 0.3)], 0.95, 0, { gap: 0.2, thick: 0.03 }); } }
+  // Open bays before 1870 are a guess, after what the front still showed in the 1930s; when the back was walled up is not known.
+  almedinaTop(kit, front, back, W0, W1, T, eaves, detail, year >= 1950 ? 'now' : year >= 1870 ? 'plates' : 'old');
+  // the stairs outside are of the first years of the 17th century (the city's leaflet of 2008, cmc-2008-torre-almedina); the house at the side is on the plate of the 1930s, before that a guess
+  if (stands(...it.gate!.at) && year >= 1605) almedinaLanding(kit, back, rear, detail, year >= 1870, (f) => drawVoussoirs(f, rear, 0.42, 0.05, ['stoneAnca']));
+  if (stands(...it.gate!.at) && year >= 1870) almedinaEast(kit, detail);
 }
 
 /** A plain wall that goes with the ground, with a coping: gardens, yards, closes; `street`: what is left of the town's wall under a street, breast-high over it. */

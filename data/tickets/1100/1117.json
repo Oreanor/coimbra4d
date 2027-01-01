@@ -1,0 +1,24 @@
+{
+  "id": 1117,
+  "priority": "low",
+  "title": "Quinta da Boavista: дом и ворота · 1777",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Дом №161055201 (543, 2166) появляется только в 1873 с годом 1850. Карточка ставит его около 1750. Спор: государственный реестр называет XIX век, потомки называют более раннее время. Сначала решить дату. Если верно 1750, показать в 1777 и исправить год дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Solares e Brasões (blog) 2012: library/coimbra/web/arquivo-pt-noframe-replay-2013-https-solaresebrasoes-blogspot-pt-searc-bebec4/text.txt — https://arquivo.pt/noFrame/replay/2013/https://solaresebrasoes.blogspot.pt/search/label/coimbra%20cidade\n•  2009: library/coimbra/web/geneall-net-pt-forum-153384-familia-tovar-de-coimbra-fb5027/text.txt — https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/\n• Threeohsix 2025: library/coimbra/images/commons-boavista-gate-2025/commons-boavista-gate-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_04.jpg\n• Threeohsix 2025: library/coimbra/images/commons-boavista-court-2025/commons-boavista-court-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_05.jpg\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png — photographs of 2018 and 2025 round the school — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:56:44.286Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:56:44.286Z",
+      "text": "Дом №161055201 (543, 2166) появляется только в 1873 с годом 1850. Карточка ставит его около 1750. Спор: государственный реестр называет XIX век, потомки называют более раннее время. Сначала решить дату. Если верно 1750, показать в 1777 и исправить год дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Solares e Brasões (blog) 2012: library/coimbra/web/arquivo-pt-noframe-replay-2013-https-solaresebrasoes-blogspot-pt-searc-bebec4/text.txt — https://arquivo.pt/noFrame/replay/2013/https://solaresebrasoes.blogspot.pt/search/label/coimbra%20cidade\n•  2009: library/coimbra/web/geneall-net-pt-forum-153384-familia-tovar-de-coimbra-fb5027/text.txt — https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/\n• Threeohsix 2025: library/coimbra/images/commons-boavista-gate-2025/commons-boavista-gate-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_04.jpg\n• Threeohsix 2025: library/coimbra/images/commons-boavista-court-2025/commons-boavista-court-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_05.jpg\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png — photographs of 2018 and 2025 round the school — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb"
+    }
+  ],
+  "phase": "model"
+}

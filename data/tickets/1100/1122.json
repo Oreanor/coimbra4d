@@ -1,0 +1,29 @@
+{
+  "id": 1122,
+  "priority": "medium",
+  "title": "Ermida do Espírito Santo: капелла в долине · 1395–1873",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Стояла в 1372–1912, в модели нет. Место (1801, −1503). Простая сельская капелла, портал с двумя щитами, внутри бил родник. Известна по описаниям. Предположение: размеры, звонница, окна. Щиты гладкие.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• António de Vasconcelos 1932: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Reader's comment of 12 June 2017 and the 2017: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Regina Anacleto 2005: library/coimbra/web/pics-alta/ac/coimbra-s-antonio-dos-olivais-de-103514.html — https://arquivo.pt/noFrame/replay/20260614172106/https://acercadecoimbra.blogs.sapo.pt/coimbra-s-antonio-dos-olivais-de-103514\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — pp. 139-141 — https://archive.org/details/gri_33125000191813\n• A. C. Borges de Figueiredo 1886: library/coimbra/web/figueiredo-1886/original.txt — pp. 329-331, 335-336 — https://archive.org/details/coimbraantigaemo00figu\n• António Coelho Gasco 1805: library/coimbra/web/castle-words/ia/gasco.txt — ch. XXIII — https://archive.org/details/conquistaantigui00coel",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:22.503Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:22.503Z",
+      "text": "Стояла в 1372–1912, в модели нет. Место (1801, −1503). Простая сельская капелла, портал с двумя щитами, внутри бил родник. Известна по описаниям. Предположение: размеры, звонница, окна. Щиты гладкие.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• António de Vasconcelos 1932: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Reader's comment of 12 June 2017 and the 2017: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Regina Anacleto 2005: library/coimbra/web/pics-alta/ac/coimbra-s-antonio-dos-olivais-de-103514.html — https://arquivo.pt/noFrame/replay/20260614172106/https://acercadecoimbra.blogs.sapo.pt/coimbra-s-antonio-dos-olivais-de-103514\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — pp. 139-141 — https://archive.org/details/gri_33125000191813\n• A. C. Borges de Figueiredo 1886: library/coimbra/web/figueiredo-1886/original.txt — pp. 329-331, 335-336 — https://archive.org/details/coimbraantigaemo00figu\n• António Coelho Gasco 1805: library/coimbra/web/castle-words/ia/gasco.txt — ch. XXIII — https://archive.org/details/conquistaantigui00coel"
+    },
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:29.598Z",
+      "text": "Ещё источники:\n• António Moniz Barreto Corte-Real 1831: library/coimbra/web/castle-words/ia/bellezas.txt — ch. XXVIII and before (the pilgrimages) — https://archive.org/details/bellezasdecoimbr00moni\n• António Manuel Ribeiro Rebelo 2019: library/coimbra/articles/espirito-santo-87479/rebelo-2019-celebracoes-do-espirito-santo-nas-dinamicas-historico-culturais-espirito-santo-87479.pdf — p. 3 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/87479"
+    }
+  ],
+  "phase": "model"
+}

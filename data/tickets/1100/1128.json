@@ -1,0 +1,24 @@
+{
+  "id": 1128,
+  "priority": "medium",
+  "title": "Mirante do Fidalgo: высокий дом Абреу у моста · 1777, 1873",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Стоял на Portagem точно по оси моста, по нему в 1852 году провели Rua da Sota. В модели на этом месте (−345, 202) рядовой дом №1671099135 в 2–3 этажа. Сверить с фото Portagem до перестройки: в Anais на с. 223 подписан «mirante dos Abreus». Установить высоту, верхний ярус и год сноса.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20251215184556/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-rua-da-sota-e-o-mirante-do-76647\n• library/coimbra/web/pics-alta/ac/coimbra-a-rua-da-sota-e-o-mirante-do-76647.html — Silva, Anais 1840–1869, с. 221, 223",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:37.306Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:37.306Z",
+      "text": "Стоял на Portagem точно по оси моста, по нему в 1852 году провели Rua da Sota. В модели на этом месте (−345, 202) рядовой дом №1671099135 в 2–3 этажа. Сверить с фото Portagem до перестройки: в Anais на с. 223 подписан «mirante dos Abreus». Установить высоту, верхний ярус и год сноса.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20251215184556/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-rua-da-sota-e-o-mirante-do-76647\n• library/coimbra/web/pics-alta/ac/coimbra-a-rua-da-sota-e-o-mirante-do-76647.html — Silva, Anais 1840–1869, с. 221, 223"
+    }
+  ],
+  "phase": "model"
+}

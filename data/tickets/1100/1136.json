@@ -1,0 +1,24 @@
+{
+  "id": 1136,
+  "priority": "high",
+  "title": "Санта-Жушта: меньше трёхэтажных домов, больше одноэтажных · 1570, 1660",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Опись владений Санта-Жушты 1547 года: одноэтажных 21 %, подавляющее большинство в 2 этажа, в 3 этажа единицы. В модели в границах квартала santa-justa-1530: 1570 год — 1 %, 55 %, 44 %; 1660 год — 1 %, 55 %, 45 %. Исправить доли в data/quarters.json хотя бы для 1570. Для 1660 источника нет, рост оставить предположением. Опись охватывает дома одного владельца. По всему городу в Tombo 1532 одноэтажных 27 %, в 3–5 sobrados 20 %; в модели 1570 одноэтажных 8 %: сверить, какие улицы входят в Tombo.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 335–337\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — типы домов, PDF 67–72, с. 71–76",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T02:57:51.923Z"
+    }
+  ],
+  "parent": 295,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T02:57:51.923Z",
+      "text": "Опись владений Санта-Жушты 1547 года: одноэтажных 21 %, подавляющее большинство в 2 этажа, в 3 этажа единицы. В модели в границах квартала santa-justa-1530: 1570 год — 1 %, 55 %, 44 %; 1660 год — 1 %, 55 %, 45 %. Исправить доли в data/quarters.json хотя бы для 1570. Для 1660 источника нет, рост оставить предположением. Опись охватывает дома одного владельца. По всему городу в Tombo 1532 одноэтажных 27 %, в 3–5 sobrados 20 %; в модели 1570 одноэтажных 8 %: сверить, какие улицы входят в Tombo.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• library/coimbra/dissertations/uc/campos-2012-santa-justa-de-coimbra-na-idade-media-o-espaco-urbano-religioso-uc-21840-1.pdf — PDF 335–337\n• library/coimbra/books/trindade-2002/trindade-2002-casa-corrente-em-coimbra-entre-os-finais-da-idade-media-e.pdf — типы домов, PDF 67–72, с. 71–76"
+    }
+  ],
+  "phase": "model"
+}

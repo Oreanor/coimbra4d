@@ -88,10 +88,13 @@ export function coimbraSurfaces(year: number, quarters: Town['quarters']) {
     const gutter = surface === 'cobbles' && year < 1920 && !run.some(w => map.get(w)!.side);
     for (const w of run) {
       const p = map.get(w)!;
+      // The asphalt of a country road stops at the town: its streets kept their setts, with tram rails in them, until the 1950s
+      // (portugal-301, 865; alta-102, 419; coimbra-120; dossiers/paving-1934.md).
+      if (busy && year < 1960 && w.kind === 'street') continue;
       if (worn) map.set(w, { way: surface, middle: 'gravel', worn });
       else if (gutter) map.set(w, { way: surface, middle: 'paving', worn: 0.5 / w.width });
       else if (surface === p.way && !p.middle) continue;
-      else if (p.side) map.set(w, { ...p, way: surface, lines: surface === 'asphalt' && w.width >= 8 });
+      else if (p.side) map.set(w, { ...p, way: surface, lines: year >= 1960 && surface === 'asphalt' && w.width >= 8 });
       else if (year < 500 && surface === 'paving') map.set(w, { ...coimbraPaving({ kind: 'street', width: w.width }, year), rims: false });
       else map.set(w, { way: surface });
     }
