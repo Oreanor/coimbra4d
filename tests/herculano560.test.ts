@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DOOR, PAIR } from '../lib/town/herculanoCorners.ts';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
@@ -28,9 +29,18 @@ test('street walls carry the bays counted on the photographs', () => {
   for (const [seed, edge, want] of [
     [893016702, 0, [8, 5, 5, 5]], [893016702, 5, [10, 5, 5, 5]], [568880714, 0, [3, 4, 4]], [208506515, 0, [4, 4, 4]], [1718422634, 0, [4, 4, 4, 4]],
     [1713292558, 0, [4, 4, 4]], [1653062795, 0, [2, 3, 3]], [83902234, 0, [3, 3]], [1260149717, 0, [3, 3, 3]], [382033828, 0, [6, 6]],
-    [1136546501, 0, [3, 3]], [638107191, 0, [3, 3]], [195989733, 0, [3, 3]], [1550382415, 0, [3, 3]], [1550382415, 3, [3, 3]], [1550382415, 4, [1, 1]],
+    [1136546501, 0, [3, 3]], [638107191, 0, [3, 3]], [195989733, 0, [3, 3]], [1550382415, 0, [3, 3]], [1550382415, 3, [3, 3]],
     [1020801593, 0, [4, 4]], [503827751, 0, [4, 4]], [503827751, 1, [2, 2]], [503827751, 2, [1, 1]], [503827751, 3, [2, 2]], [503827751, 4, [4, 4]],
   ] as [number, number, number[]][]) assert.deepEqual(rows(seed, edge).slice(0, want.length), want, `${seed} wall ${edge}`);
+});
+
+test('the corner of 2185 is a round bay with its door and the pair of windows over it, that of 1977 wears its cap of tiles', () => {
+  // (both are drawn whole in herculanoCorners.ts: the wall behind the bay has no openings of its own)
+  assert.deepEqual(rows(1550382415, 4), [0, 0]); assert.ok(DOOR.half * 2 > 1 && PAIR.half > PAIR.light * 2);
+  for (const [seed, year, paints] of [[1550382415, 2026, ['limeFaint', 'stoneAncaOld', 'timberDark']], [1550382415, 1960, ['limeOld', 'doorMaroon']], [503827751, 1960, ['rose']], [503827751, 2026, ['yellow']]] as const) for (const detail of [0, 1, 2] as const) {
+    const kit = new MeshKit(); buildHouse(kit, { ...one(seed), ...(year === 1960 ? { drawnAs: 2026 } : {}) } as House, year, detail, ground); const names = new Set([...kit.finish()].map(([n]) => n));
+    for (const p of paints) if (detail < 2 || p !== 'timberDark') assert.ok(names.has(p), `${seed} ${year} detail ${detail}: ${p} of ${[...names]}`);
+  }
 });
 
 test('nothing rises over the measured ridge but chimneys, at any level of detail', () => {

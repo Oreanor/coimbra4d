@@ -1,0 +1,214 @@
+{
+ "id": "mata-do-choupal",
+ "kind": "garden",
+ "name": {
+  "en": "Choupal wood",
+  "pt": "Mata Nacional do Choupal",
+  "ru": "Роща Шоупал"
+ },
+ "also": [
+  "O Choupal",
+  "Mata de Coimbra"
+ ],
+ "at": [
+  -8.446111,
+  40.221944
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1791,
+ "short": {
+  "en": "A wood planted to keep a river in its place. It became a favourite retreat of students and poets.",
+  "pt": "Uma mata plantada para segurar um rio no seu lugar. Tornou-se um retiro preferido de estudantes e poetas.",
+  "ru": "Лес, который посадили, чтобы удержать реку на месте. Он стал любимым убежищем студентов и поэтов."
+ },
+ "life": [
+  {
+   "year": 1791,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "pinho",
+    "plan",
+    "mota"
+   ],
+   "master": "Estêvão Cabral",
+   "text": {
+    "en": "On 28 March a new bed is ordered for the Mondego. The bare sands beside it are planted with trees so that the floods will not carry them off.",
+    "pt": "A 28 de março ordena-se um leito novo para o Mondego. Os areais ao lado são plantados de árvores, para que as cheias não os levem.",
+    "ru": "Двадцать восьмого марта выходит указ о новом русле Мондегу. Голые пески рядом с ним засаживают деревьями, чтобы их не смывали разливы."
+   }
+  },
+  {
+   "year": 1909,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "plan"
+   ],
+   "text": {
+    "en": "In August the wood passes from the river service to the foresters.",
+    "pt": "Em agosto a mata passa dos serviços do rio para os serviços florestais.",
+    "ru": "В августе рощу передают от речного ведомства лесникам."
+   }
+  },
+  {
+   "year": 1941,
+   "what": "damaged",
+   "sure": "scholar",
+   "src": [
+    "storm"
+   ],
+   "text": {
+    "en": "On 15 February a storm blows through Coimbra at 133 kilometres an hour. Many trees fall in the Choupal, some of them much loved.",
+    "pt": "A 15 de fevereiro um ciclone passa por Coimbra a 133 quilómetros por hora. No Choupal caem muitas árvores, algumas de grande estimação.",
+    "ru": "Пятнадцатого февраля через Коимбру проносится буря со скоростью 133 километра в час. В Шоупале падает много деревьев, среди них и любимые горожанами."
+   }
+  },
+  {
+   "year": 1989,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "plan"
+   ],
+   "text": {
+    "en": "The wood is given to the nature conservation service.",
+    "pt": "A mata é entregue ao serviço de conservação da natureza.",
+    "ru": "Рощу отдают службе охраны природы."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1791,
+   "sure": "document",
+   "src": [
+    "plan"
+   ],
+   "who": {
+    "en": "The State",
+    "pt": "O Estado",
+    "ru": "Государство"
+   }
+  }
+ ],
+ "today": {
+  "year": 2009,
+  "sure": "scholar",
+  "src": [
+   "pinho",
+   "plan"
+  ],
+  "text": {
+   "en": "A wood of 79 hectares where people walk, run and play tennis. Sixty-five kinds of birds have been counted, and black kites nest here in a large colony.",
+   "pt": "Uma mata de 79 hectares onde se passeia, corre e joga ténis. Contaram-se sessenta e cinco espécies de aves, e os milhafres-pretos fazem aqui ninho numa grande colónia.",
+   "ru": "Роща в 79 гектаров, где гуляют, бегают и играют в теннис. В ней насчитали шестьдесят пять видов птиц, и большой колонией гнездятся чёрные коршуны."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "pinho"
+   ],
+   "text": {
+    "en": "At first it was simply the Wood of Coimbra. The poplar, choupo in Portuguese, grew faster than all the other trees and gave the place its name.",
+    "pt": "Ao princípio era apenas a Mata de Coimbra. O choupo cresceu mais depressa do que todas as outras árvores e deu o nome ao lugar.",
+    "ru": "Сначала она звалась просто лесом Коимбры. Но тополь, по-португальски «шоупу», рос быстрее других деревьев и дал месту имя."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "pinho"
+   ],
+   "text": {
+    "en": "The Mondego used to run on the other side of the wood. Its old bed to the north is still called Rio Velho, the Old River.",
+    "pt": "O Mondego corria do outro lado da mata. O antigo leito, a norte, ainda se chama Rio Velho.",
+    "ru": "Раньше Мондегу текла по другую сторону рощи. Её старое русло на севере до сих пор называют Риу-Велью, Старой рекой."
+   }
+  }
+ ],
+ "told": {
+  "en": "The Mondego carried so much sand that its bed filled up. The river came into the lower town, hurt the bridge and drove nuns and friars out of their houses. In 1791 Father Estêvão Cabral began to dig it a new straight bed below Coimbra. To hold the banks he used trees. They were set in bare sand, and nobody thought of beauty. But the poplar grows fast and loves water and light, and soon it was the chief tree here. People began to come for the shade. A writer of the last century called the wood one of the sweetest retreats of poets and students. Most of the first poplars died long ago. Planes, ash trees and eucalyptus stand in their place, and some of the old ditches still hold water.",
+  "pt": "O Mondego trazia tanta areia que o leito se encheu. O rio entrava na Baixa, estragava a ponte e fazia sair freiras e frades das suas casas. Em 1791 o padre Estêvão Cabral começou a abrir-lhe um leito novo e direito, abaixo de Coimbra. Para segurar as margens serviu-se de árvores. Plantaram-nas na areia nua, e ninguém pensava na beleza. Mas o choupo cresce depressa e gosta de água e de luz, e em breve era a árvore principal. As pessoas começaram a vir pela sombra. Um escritor do século passado chamou à mata um dos retiros mais doces de poetas e estudantes. Quase todos os primeiros choupos morreram há muito. Em lugar deles há plátanos, freixos e eucaliptos, e algumas das velhas valas ainda têm água.",
+  "ru": "Мондегу несла столько песка, что он забил русло. Река входила в нижний город, портила мост и выгоняла монахов и монахинь из их домов. В 1791 году отец Эштеван Кабрал начал копать ей ниже Коимбры новое прямое русло. Берега он укрепил деревьями. Их сажали в голый песок, и о красоте никто не думал. Но тополь растёт быстро, любит воду и свет, и скоро он стал здесь главным деревом. Люди начали приходить сюда ради тени. Писатель прошлого века назвал рощу одним из самых сладких убежищ поэтов и студентов. Почти все первые тополя давно погибли. Вместо них стоят платаны, ясени и эвкалипты, а в некоторых старых канавах до сих пор стоит вода."
+ },
+ "looks": [
+  {
+   "from": 1791,
+   "to": 1950,
+   "sure": "scholar",
+   "src": [
+    "plan",
+    "flood"
+   ],
+   "text": "Tall thin poplars in loose rows on flat sandy ground, little undergrowth, ditches with water crossing the wood from the river to the old bed."
+  },
+  {
+   "from": 1950,
+   "sure": "scholar",
+   "src": [
+    "plan",
+    "pinho"
+   ],
+   "text": "Mixed broad-leaved wood about 2 km long beside the river: planes at the main entrance, ash, elm, black walnut, tall eucalyptus; one long main avenue and many earth paths, some dry ditches and some with water."
+  }
+ ],
+ "open": [
+  "The article on the storm of 1941 calls the Choupal the town's and the park of Santa Cruz the State's; the plan says the Choupal is the State's.",
+  "Which trees of the first planting are left.",
+  "In which years the students' songs first name the wood."
+ ],
+ "pictures": [
+  "books/c1880-1902-in-the-choupal-wood-books-14.jpg",
+  "books/c1900-1907-seroes-choupal-in-flood-books-164.jpg",
+  "portugal/c1910-1914-duraes-choupal-avenue-portugal-473.jpg",
+  "commons/1903-choupal-women-at-a-stream-biel-commons-106.jpg"
+ ],
+ "sources": [
+  {
+   "id": "plan",
+   "author": "Instituto da Conservação da Natureza e da Biodiversidade",
+   "title": "Plano de Gestão Florestal e Orientação da Utilização Pública da Mata Nacional do Choupal",
+   "page": "pp. 6-8",
+   "read": "pages",
+   "file": "library/unknown/texts/works/choupal.txt"
+  },
+  {
+   "id": "pinho",
+   "author": "João Pinho",
+   "title": "Freguesia de Santa Cruz: História, Memória e Monumentalidade",
+   "year": 2009,
+   "page": "pp. 54-57",
+   "read": "pages",
+   "file": "library/coimbra/web/owner-2026-12-25/santa-cruz/freguesia-santa-cruz-historia-memoria-monumentalidade-doc-43c22a2.pdf.txt"
+  },
+  {
+   "id": "mota",
+   "author": "Rui Miguel Sousa Mota",
+   "title": "Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation",
+   "year": 2019,
+   "page": "pp. 8-9",
+   "read": "pages",
+   "file": "library/coimbra/dissertations/mota-2019/mota-2019-estudo-sedimentologico-de-2-sondagens-executadas-em-2019-mota.pdf"
+  },
+  {
+   "id": "storm",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: Ciclone de 15 de fevereiro de 1941, 1",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171002/https://acercadecoimbra.blogs.sapo.pt/coimbra-ciclone-de-15-de-fevereiro-de-408137",
+   "read": "whole",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-ciclone-de-15-de-fevereiro-de-408137.html"
+  },
+  {
+   "id": "flood",
+   "author": "Serões",
+   "title": "Uma enchente no Choupal, photograph",
+   "url": "https://archive.org/details/gri_33125006177212/page/leaf302",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/books/c1900-1907-seroes-choupal-in-flood-books-164.jpg"
+  }
+ ]
+}

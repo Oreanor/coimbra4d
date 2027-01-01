@@ -29,7 +29,7 @@ function mitres(line: readonly P2[], closed = false): P2[] {
   return line.map((_, i): P2 => { const a = i || closed ? n[(i + k - 1) % k] : n[0], b = i < k - 1 || closed ? n[i] : n[k - 2], q = 1 / (1 + a[0] * b[0] + a[1] * b[1]); return [(a[0] + b[0]) * q, (a[1] + b[1]) * q]; });
 }
 /** Mouldings along a wall that breaks forward and back: `line` its plan from the left to the right, `prof` [out of it, height] from the bottom up. */
-function run(kit: Kit, line: readonly P2[], prof: readonly P2[], closed = false) {
+export function run(kit: Kit, line: readonly P2[], prof: readonly P2[], closed = false) {
   const m = mitres(line, closed), at = (i: number, [d, y]: P2) => v3(line[i][0] + m[i][0] * d, y, line[i][1] + m[i][1] * d);
   for (let i = 0; i + (closed ? 0 : 1) < line.length; i++) {
     const j = (i + 1) % line.length, l = Math.hypot(line[j][0] - line[i][0], line[j][1] - line[i][1]); if (l < 1e-6) continue;
@@ -38,7 +38,7 @@ function run(kit: Kit, line: readonly P2[], prof: readonly P2[], closed = false)
   }
 }
 /** The flat top of such a wall, from its edge `d` out to a line behind it. */
-function lid(kit: Kit, line: readonly P2[], d: number, y: number, back: number) {
+export function lid(kit: Kit, line: readonly P2[], d: number, y: number, back: number) {
   const m = mitres(line);
   for (let i = 0; i + 1 < line.length; i++) { const [[a, p], [b, q]] = [line[i], line[i + 1]]; if (Math.abs(p - q) > 1e-6 || p < back) continue; const u = a + m[i][0] * d, w = b + m[i + 1][0] * d; kit.quad(v3(u, y, back), v3(w, y, back), v3(w, y, p + d), v3(u, y, p + d), UP); }
 }
@@ -55,31 +55,31 @@ const ruled = (f: Facade, lines: readonly V3[][], out: (k: number) => V3) => { f
 function cut(kit: Kit, pts: readonly V3[], z: number, side: number) { for (let k = 0; k + 1 < pts.length; k++) { const a = pts[k], b = pts[k + 1]; if (Math.abs(a.y - b.y) > 1e-4) kit.quad(a, b, v3(b.x, b.y, z), v3(a.x, a.y, z), v3(side, 0, 0)); } }
 
 /** The end of a wall's mouldings at the back, closed: `side` the way they stand out. */
-function stop(kit: Kit, u: number, side: number, prof: readonly P2[], z = BACK) { for (let k = 0; k + 1 < prof.length; k++) { const [[a, y0], [b, y1]] = [prof[k], prof[k + 1]]; if (y1 - y0 > 1e-4) kit.quad(v3(u - side * 0.2, y0, z), v3(u + side * a, y0, z), v3(u + side * b, y1, z), v3(u - side * 0.2, y1, z), v3(0, 0, -1)); } }
+export function stop(kit: Kit, u: number, side: number, prof: readonly P2[], z = BACK) { for (let k = 0; k + 1 < prof.length; k++) { const [[a, y0], [b, y1]] = [prof[k], prof[k + 1]]; if (y1 - y0 > 1e-4) kit.quad(v3(u - side * 0.2, y0, z), v3(u + side * a, y0, z), v3(u + side * b, y1, z), v3(u - side * 0.2, y1, z), v3(0, 0, -1)); } }
 
 // ---- profiles: near by, and with fewer edges farther off ----
 /** The architrave with the frieze, and the cornice over them, which breaks forward only once at each pair of strips. */
 const FRIEZE: readonly P2[] = [[-0.12, 26.48], [0, 26.48], [0, 26.7], [0.03, 26.7], [0.03, 26.93], [0.13, 26.97], [0.13, 27.06], [0, 27.1], [0, 27.73]];
 const CORONA: readonly P2[] = [[-0.19, 27.71], [0, 27.71], [0.06, 27.76], [0.06, 27.9], [0.17, 27.91], [0.24, 28.01], [0.24, 28.09], [0.41, 28.1], [0.41, CORNICE]];
-const ROUGH: readonly P2[] = [[-0.16, 26.48], [0, 26.48], [0.1, 27], [-0.02, 27.1], [0, 27.71], [0.41, 28.1], [0.41, CORNICE]];
+const ROUGH: readonly P2[] = [[-0.16, 26.48], [0, 26.48], [0.1, 27], [0, 27.71], [0.41, 28.1], [0.41, CORNICE]];
 const CAPITAL: readonly P2[] = [[0, 25.83], [0.04, 25.87], [0.04, 25.96], [0.01, 26], [0.03, 26.34], [0.09, 26.38], [0.09, 26.46], [0, 26.48]];
 const FOOT: readonly P2[] = [[0.14, TERRACE], [0.14, 20.36], [0.1, 20.42], [0.05, 20.5], [0.08, 20.57], [0.02, 20.66], [0, 20.7]];
 const PARAPET: readonly P2[][] = [
   [[0.07, 17.78], [0.07, 18.2], [0.02, 18.3], [0, 18.34], [0, 19.76], [0.05, 19.79], [0.05, 19.9], [0.13, 20], [0.22, 20.06], [0.22, TERRACE]],
-  [[0.06, 17.78], [0, 18.3], [0, 19.78], [0.22, 20.04], [0.22, TERRACE]],
+  [[0, 17.78], [0, 19.78], [0.22, TERRACE]],
 ];
 /** Of the round pediments and of the curve over the gable: [under the top edge, out of the wall]. */
 const CROWN: readonly P2[][] = [
   [[0, 0.85], [0.04, 0.85], [0.08, 0.81], [0.21, 0.7], [0.24, 0.64], [0.42, 0.64], [0.42, 0.46], [0.46, 0.46], [0.55, 0.4], [0.55, 0.34], [0.69, 0.34], [0.73, 0.28], [0.79, 0.22], [0.83, 0.22], [0.83, 0.05]],
-  [[0, 0.85], [0.24, 0.66], [0.42, 0.64], [0.42, 0.44], [0.83, 0.2], [0.83, 0.05]],
+  [[0, 0.85], [0.24, 0.66], [0.42, 0.44], [0.83, 0.2], [0.83, 0.05]],
 ];
 const SWEEP: readonly P2[][] = [
   [[0, 1.15], [0.04, 1.15], [0.08, 1.08], [0.2, 0.92], [0.24, 0.84], [0.42, 0.84], [0.42, 0.52], [0.46, 0.52], [0.54, 0.46], [0.54, 0.42], [0.68, 0.42], [0.72, 0.36], [0.84, 0.28], [0.84, 0.2]],
-  [[0, 1.15], [0.24, 0.86], [0.42, 0.84], [0.42, 0.5], [0.84, 0.26], [0.84, 0.2]],
+  [[0, 1.15], [0.24, 0.86], [0.42, 0.5], [0.84, 0.26], [0.84, 0.2]],
 ];
 const PEAK: readonly P2[][] = [
   [[0, 0.84], [0.05, 0.84], [0.05, 0.8], [0.24, 0.8], [0.24, 0.56], [0.28, 0.56], [0.38, 0.5], [0.38, 0.44], [0.56, 0.44], [0.6, 0.38], [0.72, 0.32], [0.76, 0.27], [1.02, 0.27], [1.02, 0.36], [1.1, 0.36], [1.14, 0.31], [1.28, 0.31], [1.28, 0.27], [1.45, 0.27], [1.45, 0.24], [1.6, 0.24], [1.6, 0.1]],
-  [[0, 0.84], [0.24, 0.8], [0.24, 0.54], [0.76, 0.27], [1.02, 0.27], [1.1, 0.35], [1.6, 0.24], [1.6, 0.1]],
+  [[0, 0.84], [0.24, 0.8], [0.24, 0.54], [0.76, 0.3], [1.6, 0.24], [1.6, 0.1]],
 ];
 /** The top edge of the curve over the gable, its right half. */
 const OGEE: readonly P2[] = [[0, 35.14], [0.5, 35.11], [0.9, 35], [1.25, 34.81], [1.55, 34.56], [1.85, 34.2], [2.15, 33.89], [2.5, 33.62], [3, 33.33], [3.5, 33.16], [4, 33.07], [4.4, 33.03]];
@@ -111,11 +111,12 @@ export function novaParapet(kit: Kit, detail: Detail, open: boolean) {
   const lines = detail ? [plain, short] : [outer, inner], prof = PARAPET[detail ? 1 : 0];
   kit.material = 'stone';
   for (const half of lines) for (const line of [half, mirrored(half)]) { run(kit, line, prof); lid(kit, line, 0.22, TERRACE, -1); }
+  for (const s of [-1, 1]) { kit.quad(v3(s * 14.5, TERRACE, -1.6), v3(s * 15.02, TERRACE, -1.6), v3(s * 15.02, TERRACE, 0.48), v3(s * 14.5, TERRACE, 0.48), UP); stop(kit, s * 14.8, s, prof, -1.6); } // (its returns along the sides)
   if (!open) for (const [a, b] of [[-6.64, -3.92], [-1.92, 1.92], [3.92, 6.64]] as const) { run(kit, [[a, 0], [b, 0]], prof); lid(kit, [[a, 0], [b, 0]], 0.22, TERRACE, -1); }
 }
 
 /** A face with a sunk field in it. */
-function sunk(f: Facade, u0: number, u1: number, y0: number, y1: number, d: number, [l, r, v]: readonly [number, number, number], deep = 0.045) {
+export function sunk(f: Facade, u0: number, u1: number, y0: number, y1: number, d: number, [l, r, v]: readonly [number, number, number], deep = 0.045) {
   const [a, b, c, e] = [u0 + l, u1 - r, y0 + v, y1 - v], q = d - deep;
   f.panel(u0, u1, y0, c, d); f.panel(u0, u1, e, y1, d); if (l) f.panel(u0, a, c, e, d); if (r) f.panel(b, u1, c, e, d); f.panel(a, b, c, e, q);
   if (l) f.kit.quad(f.at(a, c, d), f.at(a, e, d), f.at(a, e, q), f.at(a, c, q), v3(1, 0, 0)); if (r) f.kit.quad(f.at(b, c, d), f.at(b, e, d), f.at(b, e, q), f.at(b, c, q), v3(-1, 0, 0));
@@ -127,7 +128,7 @@ function pilasters(kit: Kit, f: Facade, detail: Detail) {
     const u = s * c, wide = (q: number) => c > 5 ? (q * s > 0 ? 0.87 : 0.91) : (q * s > 0 ? 0.86 : 0.87), a = u - wide(-1), b = u + wide(1), w = 0.375; // (the strips either side of it)
     const line: P2[] = [[a, c > 5 && s < 0 ? -1.3 : 0], [a, 0.15], [u - w, 0.15], [u - w, 0.34], [u + w, 0.34], [u + w, 0.15], [b, 0.15], [b, c > 5 && s > 0 ? -1.3 : 0]];
     kit.material = 'stone';
-    if (detail) { run(kit, line, [[0.1, TERRACE], [0, 20.66], [0, 25.85], [0.08, 26.46]]); continue; }
+    if (detail) { run(kit, line, [[0.1, TERRACE], [0, 20.66], [0.04, 26.46]]); continue; }
     run(kit, line, FOOT); run(kit, line, CAPITAL);
     for (const q of [line.slice(0, 2), [[u - w, 0.1], [u - w, 0.34]], [[u + w, 0.34], [u + w, 0.1]], line.slice(6, 8)] as P2[][]) run(kit, q, [[0, 20.7], [0, 25.83]]);
     sunk(f, u - w, u + w, 20.7, 25.83, 0.34, [0.13, 0.13, 0.16]); sunk(f, a, u - w, 20.7, 25.83, 0.15, [0.17, 0, 0.16]); sunk(f, u + w, b, 20.7, 25.83, 0.15, [0, 0.17, 0.16]);
@@ -136,7 +137,7 @@ function pilasters(kit: Kit, f: Facade, detail: Detail) {
 
 /** One of the two round pediments, broken in the middle. */
 function broken(kit: Kit, f: Facade, s: number, detail: Detail) {
-  const near = !detail, prof = CROWN[detail ? 1 : 0], n = detail ? 4 : 11, { y: yc, r, gap } = ROUND, C = s * BAY;
+  const near = !detail, prof = CROWN[detail ? 1 : 0], n = detail ? 3 : 11, { y: yc, r, gap } = ROUND, C = s * BAY;
   for (const q of [-1, 1]) { // the outer and the inner half; the inner one stops at the carved arms
     const far = q === s ? 99 : 3.34, lines = [[0, BACK] as P2, ...prof].map(([h, d]) => {
       const R = r - h, a0 = Math.asin((gap + (near ? (0.85 - Math.max(0.05, d)) * 0.3 : 0)) / R), a1 = Math.min(Math.acos((CORNICE - yc) / R), far > 9 ? 9 : Math.asin(Math.min(1, far / R)));
@@ -160,8 +161,8 @@ function broken(kit: Kit, f: Facade, s: number, detail: Detail) {
   for (const [d, o] of [[0.16, 1], [BACK, -1]] as const) for (let i = 0; i + 1 < rows.length; i++) kit.quad(v3(C - rows[i][0], rows[i][1], d), v3(C + rows[i][0], rows[i][1], d), v3(C + rows[i + 1][0], rows[i + 1][1], d), v3(C - rows[i + 1][0], rows[i + 1][1], d), v3(0, 0, o));
   for (const q of [-1, 1]) for (let i = 0; i + 1 < rows.length; i++) { const [[a, y0], [b, y1]] = [rows[i], rows[i + 1]]; kit.quad(v3(C + q * a, y0, BACK), v3(C + q * a, y0, 0.16), v3(C + q * b, y1, 0.16), v3(C + q * b, y1, BACK), v3(q * (y1 - y0), a - b, 0)); }
   const mid = (BACK + 0.37) / 2;
-  block(kit, C, mid, 0.62, detail ? [[-0.4, 30.25], [0, 30.26], [0.13, 30.84]] : [[-0.4, 30.25], [0, 30.25], [0.05, 30.33], [0.05, 30.42], [0.13, 30.55], [0.13, 30.84]], (0.37 - BACK) / 2);
-  block(kit, C, -0.4, 0.38, detail ? [[0, 30.84], [0.08, 31.86]] : [[0.04, 30.84], [0.04, 30.94], [0, 31], [0, 31.36], [0.08, 31.48], [0.08, 31.86]]);
+  block(kit, C, mid, 0.62, detail ? [[-0.4, 30.25], [0, 30.26], [0.13, 30.84]] : [[-0.2, 30.2], [-0.2, 30.46], [-0.14, 30.52], [-0.08, 30.62], [0.04, 30.76], [0.11, 30.8], [0.11, 30.94], [-0.27, 31.18]], (0.37 - BACK) / 2);
+  block(kit, C, -0.4, 0.38, detail ? [[0, 30.84], [0.08, 31.86]] : [[-0.04, 31.14], [-0.04, 31.24], [-0.08, 31.29], [-0.08, 31.36], [-0.03, 31.5], [0.05, 31.66], [0.08, 31.7], [0.08, 31.88], [-0.1, 32.06]]);
   for (const [x, z] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { const e = (h: number, y: number, t: number) => v3(C + h * (x - z * t), y, -0.4 + h * (z + x * t)); kit.quad(e(0.2, 31.86, 1), e(0.2, 31.86, -1), e(0.055, 34.17, -1), e(0.055, 34.17, 1), v3(x, 0.06, z)); }
   turned(kit, C, -0.4, detail ? [[0.07, 34.14], [0.18, 34.34], [0, 34.52]] : [[0.08, 34.15], [0.16, 34.24], [0.18, 34.34], [0.13, 34.47], [0, 34.53]], detail ? 4 : 8);
 }
@@ -170,8 +171,8 @@ function broken(kit: Kit, f: Facade, s: number, detail: Detail) {
 function gable(kit: Kit, f: Facade, detail: Detail) {
   const line: P2[] = [[-3.45, BACK], [-3.45, 0.2], [-2.53, 0.2], [-2.53, 0], [2.53, 0], [2.53, 0.2], [3.45, 0.2], [3.45, BACK]];
   kit.material = 'stone';
-  const shelfy: readonly P2[] = detail ? [[0, CORNICE - 0.1], [0, 30.1], [0.24, 30.3], [0.24, 30.6]] : [[0, CORNICE - 0.1], [0, 29.75], [0.04, 29.8], [0.04, 29.93], [0, 29.97], [0, 30.08], [0.08, 30.14], [0.14, 30.26], [0.24, 30.32], [0.24, 30.6]];
-  run(kit, line, shelfy); lid(kit, line, 0.24, 30.6, BACK); if (!detail) for (const s of [-1, 1]) stop(kit, s * 3.45, s, shelfy);
+  const shelfy: readonly P2[] = detail ? [[0, CORNICE - 0.1], [0, 30.15], [0.5, 30.38], [0.5, 30.68], [0, 31.08]] : [[0, CORNICE - 0.1], [0, 30.12], [0.06, 30.16], [0.06, 30.25], [0.12, 30.27], [0.24, 30.35], [0.42, 30.38], [0.42, 30.6], [0.5, 30.68], [0, 31.08]];
+  run(kit, line, shelfy); lid(kit, line, 0, 31.08, BACK); for (const s of [-1, 1]) stop(kit, s * 3.45, s, shelfy);
   // the two flat piers, the wall between them with a stepped field
   for (const s of [-1, 1]) { const a = s * 2.92, pier: P2[] = [[a - 0.43, s < 0 ? BACK : 0.1], [a - 0.43, 0.24], [a + 0.43, 0.24], [a + 0.43, s > 0 ? BACK : 0.1]]; run(kit, pier, detail ? [[0.06, 30.6], [0, 30.82], [0, 31.9]] : [[0.08, 30.6], [0.08, 30.72], [0.02, 30.8], [0, 30.84], [0, 31.12], [0.06, 31.17], [0.06, 31.25], [0, 31.3], [0, 31.5]]); }
   const low = under, top = [1, 2, 3].map((i) => low(i, 1.6)), slope = (top[1][1] - top[0][1]) / -top[0][0];
@@ -191,7 +192,7 @@ function gable(kit: Kit, f: Facade, detail: Detail) {
   const peak = PEAK[detail ? 1 : 0], full = [[0, BACK] as P2, ...peak], spread = (i: number, d: number) => i === 0 ? -(d - 0.24) : i === BENT.length - 1 ? d - 0.24 : 0, place = (i: number, [h, d]: P2) => { const [u, y] = low(i, h); return v3(u + (d > BACK ? spread(i, Math.max(d, 0.24)) : spread(i, 0.84)), y, d); };
   for (let k = 0; k + 1 < full.length; k++) for (let i = 0; i + 1 < BENT.length; i++) { const a = full[k], b = full[k + 1]; kit.quad(place(i, a), place(i + 1, a), place(i + 1, b), place(i, b), v3(0, b[1] - a[1], b[0] - a[0])); }
   for (const s of [0, BENT.length - 1]) for (let k = 1; k + 1 < full.length; k++) { const a = place(s, full[k]), b = place(s, full[k + 1]); if (a.distanceTo(b) < 1e-6 || full[k + 1][1] < 0.24) continue; kit.quad(a, b, v3(b.x, b.y, BACK), v3(a.x, a.y, BACK), v3((s ? 1 : -1) * (full[k + 1][0] - full[k][0]), full[k + 1][1] - full[k][1], 0)); }
-  if (!detail) for (const s of [0, BENT.length - 1]) { const q = s ? 1 : -1, e = full.slice(1).map((c) => place(s, c)); for (let k = 0; k + 1 < e.length; k++) if (e[k].y - e[k + 1].y > 1e-4) kit.quad(v3(q * 3.3, e[k].y, BACK), v3(e[k].x, e[k].y, BACK), v3(e[k + 1].x, e[k + 1].y, BACK), v3(q * 3.3, e[k + 1].y, BACK), v3(0, 0, -1)); }
+  for (const s of [0, BENT.length - 1]) { const q = s ? 1 : -1, e = full.slice(1).map((c) => place(s, c)); for (let k = 0; k + 1 < e.length; k++) if (e[k].y - e[k + 1].y > 1e-4) kit.quad(v3(q * 3.3, e[k].y, BACK), v3(e[k].x, e[k].y, BACK), v3(e[k + 1].x, e[k + 1].y, BACK), v3(q * 3.3, e[k + 1].y, BACK), v3(0, 0, -1)); }
   for (const s of [-1, 1]) kit.quad(v3(s * 3.35, 30.6, 0.24), v3(s * 3.35, 31.4, 0.24), v3(s * 3.35, 31.4, BACK), v3(s * 3.35, 30.6, BACK), v3(s, 0, 0));
   // the curved cornice: each of its edges runs until it dies on the bent one
   const half = detail ? [0, 2, 4, 5, 6, 8, 11].map((i) => OGEE[i]) : OGEE, on = curve(half), sweep = SWEEP[detail ? 1 : 0];
@@ -204,13 +205,13 @@ function gable(kit: Kit, f: Facade, detail: Detail) {
   for (let i = 0; i + 1 < rib.length; i++) { const [a, b] = [rib[i], rib[i + 1]]; kit.quad(v3(a, ridge(a), 0.2), v3(b, ridge(b), 0.2), v3(b, on(b, 0.8)[1], 0.2), v3(a, on(a, 0.8)[1], 0.2), f.out); }
   kit.quad(v3(-3.45, CORNICE - 0.2, BACK), v3(3.45, CORNICE - 0.2, BACK), v3(3.45, 32.9, BACK), v3(-3.45, 32.9, BACK), v3(0, 0, -1)); const roof = lines[0]; const foot = (i: number) => v3(roof[i].x, i % n ? 32.85 : roof[i].y - 0.05, BACK); for (let i = 0; i < n; i++) kit.quad(foot(i), foot(i + 1), roof[i + 1], roof[i], v3(0, 0, -1));
   // the pedestal and its cross, two balls on theirs
-  block(kit, 0, -0.55, 0.5, detail ? [[0, 34.7], [0.12, 36.9]] : [[0, 34.7], [0, 36.2], [0.05, 36.25], [0.05, 36.38], [0.02, 36.42], [0.12, 36.58], [0.12, 36.9]]); block(kit, 0, -0.55, 0.26, [[0, 36.9], [0, 37.3], [0.07, 37.4], [0.07, 37.7]]);
+  block(kit, 0, -0.55, 0.5, detail ? [[0, 34.7], [0.12, 36.9]] : [[-0.1, 34.7], [-0.1, 36.28], [-0.02, 36.34], [0, 36.42], [0, 36.52], [-0.05, 36.55], [0.02, 36.68], [0.1, 36.76], [0.1, 36.92], [-0.2, 37.06]]); block(kit, 0, -0.55, 0.26, detail ? [[0, 36.9], [0, 37.3], [0.07, 37.4], [0.07, 37.7]] : [[0.04, 37.04], [-0.05, 37.16], [-0.07, 37.3], [-0.02, 37.42], [0.08, 37.5], [0.08, 37.7]]);
   const bar = (u0: number, u1: number, y0: number, y1: number, h: number) => { const g = facade(kit, 0, -0.55, 0, 1), b = facade(kit, 0, -0.55, 0, -1); g.block(u0, u1, y0, y1, 0, h); b.block(-u1, -u0, y0, y1, 0, h); };
-  if (detail) for (const q of [-1, 1]) { const g = facade(kit, 0, -0.55, 0, q); g.panel(-0.16, 0.16, 37.7, 40.92, 0.1); g.panel(-1.15, 1.15, 39.77, 40.07, 0.1); }
+  if (detail) for (const q of [-1, 1]) { const g = facade(kit, 0, -0.55, 0, q); g.panel(-0.16, 0.16, 37.7, 40.92, 0.02); g.panel(-1.15, 1.15, 39.77, 40.07, 0.02); }
   else { bar(-0.16, 0.16, 37.7, 40.92, 0.16); for (const s of [-1, 1]) bar(Math.min(s * 0.16, s * 1.15), Math.max(s * 0.16, s * 1.15), 39.77, 40.07, 0.15); }
   for (const s of [-1, 1]) {
-    block(kit, s * 2.94, -0.27, 0.28, detail ? [[0, 33.1], [0.09, 35.07]] : [[0, 33.1], [0, 34.42], [0.05, 34.47], [0.05, 34.6], [0.09, 34.68], [0.09, 35.07]]);
-    turned(kit, s * 2.94, -0.27, detail ? [[0.16, 35.07], [0.12, 35.75], [0.26, 36.05], [0, 36.31]] : [[0.2, 35.07], [0.13, 35.25], [0.13, 35.5], [0.19, 35.55], [0.19, 35.66], [0.11, 35.74], [0.17, 35.84], [0.25, 35.96], [0.26, 36.08], [0.2, 36.22], [0, 36.31]], detail ? 4 : 10);
+    block(kit, s * 2.94, -0.27, 0.28, detail ? [[0, 33.1], [0.09, 35.07]] : [[0, 33.1], [0, 34.66], [0.05, 34.71], [0.05, 34.8], [0.01, 34.83], [0.1, 34.97], [0.1, 35.1], [-0.08, 35.2]]);
+    turned(kit, s * 2.94, -0.27, detail ? [[0.16, 35.07], [0.12, 35.75], [0.26, 36.05], [0, 36.31]] : [[0.2, 35.18], [0.12, 35.34], [0.1, 35.52], [0.18, 35.62], [0.19, 35.7], [0.13, 35.76], [0.2, 35.84], [0.27, 35.96], [0.28, 36.06], [0.24, 36.2], [0.14, 36.29], [0, 36.33]], detail ? 4 : 10);
   }
 }
 
@@ -282,7 +283,7 @@ export function novaUpper(kit: Kit, detail: Detail, grilles: boolean) {
   for (const right of [false, true]) {
     const line = right ? mirrored(order) : order, u = right ? 1.95 : -1.95, close = (prof: readonly P2[], z: number) => cut(kit, prof.map(([d, y]) => v3(u, y, z + d)), -0.01, right ? -1 : 1); kit.material = 'stone';
     if (near) { run(kit, right ? mirrored(FRONT) : FRONT, FRIEZE); close(FRIEZE, 0.16); } const top = near ? CORONA : ROUGH; run(kit, line, top); close(top, 0.34); lid(kit, line, 0.41, CORNICE, BACK);
-    if (near) for (const q of [FRIEZE, CORONA]) stop(kit, right ? 8.5 : -8.5, right ? 1 : -1, q);
+    for (const q of near ? [FRIEZE, CORONA] : [ROUGH]) stop(kit, right ? 8.5 : -8.5, right ? 1 : -1, q);
   }
   for (const s of [-1, 1]) { const end: P2[] = [[-8.5, BACK], [-8.5, 0.34], [-8, 0.34]], line = s < 0 ? end : mirrored(end); run(kit, line, near ? [[0.43, CORNICE - 0.01], [0.48, 28.29], [0.58, 28.37], [0.63, 28.4], [0.63, 28.45]] : [[0.43, CORNICE - 0.01], [0.63, 28.45]]); lid(kit, line, 0.63, 28.45, BACK); const q = s * 8.5; if (near) { stop(kit, q, s, [[0.63, CORNICE - 0.01], [0.63, 28.45]]); cut(kit, [v3(s * 8, CORNICE - 0.01, 0.77), v3(s * 8, 28.29, 0.82), v3(s * 8, 28.37, 0.92), v3(s * 8, 28.45, 0.97)], 0.3, -s); } kit.quad(v3(q + s * 0.63, 28.45, BACK), v3(q + s * 0.63, 28.45, 0.97), v3(q - s * 0.1, 28.45, 0.97), v3(q - s * 0.1, 28.45, BACK), UP); kit.quad(v3(q + s * 0.41, CORNICE, BACK), v3(q + s * 0.41, CORNICE, 0.75), v3(q - s * 0.1, CORNICE, 0.75), v3(q - s * 0.1, CORNICE, BACK), UP); broken(kit, f, s, detail); scrolled(kit, s, detail); }
   kit.material = 'stone'; f.kit.quad(v3(-8.5, 20, BACK), v3(8.5, 20, BACK), v3(8.5, CORNICE, BACK), v3(-8.5, CORNICE, BACK), v3(0, 0, -1));
@@ -293,9 +294,10 @@ export function novaUpper(kit: Kit, detail: Detail, grilles: boolean) {
 
 /** Its masses from far off. */
 function far(kit: Kit, f: Facade) {
-  const slab = (line: readonly P2[], u: number, d0: number, d1: number, sides = true) => { for (let i = 0; i + 1 < line.length; i++) { const [[a, y0], [b, y1]] = [line[i], line[i + 1]]; for (const [d, o] of [[d1, 1], [d0, -1]] as const) if (o > 0 || y1 > 24.5) kit.quad(v3(u - a, y0, d), v3(u + a, y0, d), v3(u + b, y1, d), v3(u - b, y1, d), v3(0, 0, o)); if (sides) for (const s of [1, -1]) kit.quad(v3(u + s * a, y0, d0), v3(u + s * a, y0, d1), v3(u + s * b, y1, d1), v3(u + s * b, y1, d0), v3(s * (y1 - y0), a - b, 0)); } };
+  const slab = (line: readonly P2[], u: number, d0: number, d1: number, sides = true) => { for (let i = 0; i + 1 < line.length; i++) { const [[a, y0], [b, y1]] = [line[i], line[i + 1]]; for (const [d, o] of [[d1, 1], [d0, -1]] as const) kit.quad(v3(u - a, y0, d), v3(u + a, y0, d), v3(u + b, y1, d), v3(u - b, y1, d), v3(0, 0, o)); if (sides) for (const s of [1, -1]) kit.quad(v3(u + s * a, y0, d0), v3(u + s * a, y0, d1), v3(u + s * b, y1, d1), v3(u + s * b, y1, d0), v3(s * (y1 - y0), a - b, 0)); } };
   kit.material = 'stone';
-  slab([[12.7, 20.1], [8.6, 23.9], [8.75, 28.4]], 0, BACK, 0.2); for (const s of [-1, 1]) slab([[3.3, 28.4], [1.1, 30.3], [0.1, 34.4]], s * BAY, -0.3, -0.3, false);
-  slab([[3.5, 28.4], [4.1, 33], [0.6, 36.9]], 0, BACK, 0.4); slab([[0.2, 36.9], [0.2, 40.92]], 0, -0.55, -0.55, false);
+  slab([[12.7, 20.1], [8.6, 23.9], [8.75, 28.4]], 0, BACK, 0.2); for (const s of [-1, 1]) slab([[3.3, 28.4], [1.1, 30.3], [0.1, 34.4]], s * BAY, -0.31, -0.3, false);
+  slab([[3.5, 28.4], [4.1, 33], [0.6, 36.9]], 0, BACK, 0.4); slab([[0.2, 36.9], [0.2, 40.92]], 0, -0.56, -0.55, false);
+  for (const [a, y] of [[8.75, 28.4], [0.6, 36.9]]) kit.quad(v3(-a, y, BACK), v3(a, y, BACK), v3(a, y, 0.4), v3(-a, y, 0.4), v3(0, 1, 0));
   kit.material = 'glass'; f.panel(-1.3, 1.3, 20.2, 21.8, 0.22);
 }

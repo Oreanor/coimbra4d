@@ -112,8 +112,11 @@ const FRONTS: readonly Front[] = [
   { at: [-289.6, 20.9], bays: 2, up: 'slwl', wall: 'rose', rise: 0.14 },
   { at: [-290.3, 31.4], bays: 3, up: 'wsl', wall: 'pink', rise: 0.2 },
   { at: [-294, 38.3], bays: 4, up: 'pw', wall: 'blue' },
-  { at: [-293.1, 62.7], bays: 2, up: 'sw', wall: 'white' },
-  { at: [-293.8, 67], bays: 2, up: 'lw', wall: 'azulejo', pane: 'casement' },
+  // №7090, blue tiles and three stone arches, and №7160 beside it, rose over one broad shop: street view of April 2014, from 40.2084994,-8.4291172
+  { at: [-293.1, 62.7], from: 2026, to: 2027, bays: 2, wall: 'azulejo', pane: 'casement', ground: 'ddd', entryHeads: 'aaa', shop: 'doorGreen', rows: ['ll', 'ii', 'ii', 'll'], rowRise: [0, 0.35, 0, 0], balconyDetail: { 2: { pattern: 'scroll', corbels: 4 } } },
+  { at: [-293.8, 67], from: 2026, to: 2027, bays: 2, wall: 'rose', pane: 'casement', ground: 's', shop: 'iron', rows: ['ll', 'ii', 'ww', 'ww'], rowRise: [0, 0.2, 0, 0], railFinish: 'ironWhite', balconyDetail: { 2: { pattern: 'ringBand' } } },
+  { at: [-293.1, 62.7], bays: 2, up: 'lw', wall: 'azulejo', pane: 'casement' },
+  { at: [-293.8, 67], bays: 2, up: 'lw', wall: 'rose', pane: 'casement' },
   { at: [-294.4, 71.6], bays: 2, up: 'w', wall: 'plaster' },
   { at: [-295.6, 77.3], bays: 3, up: 'lw', wall: 'concrete', shop: 'iron' },
   { at: [-297.2, 89.6], bays: 2, up: 'wlw', wall: 'oxblood', shop: 'timber' },
@@ -138,7 +141,7 @@ const isAt = (a: P, b: P, by: number) => Math.abs(a[0] - b[0]) < by && Math.abs(
 /** From when on the front of a year is one we know: the rest of the time it is one of the rule. */
 const SINCE = 1860;
 const seenOf = (h: Pick<House, 'at' | 'front'>, year: number): Front | undefined => h.front && year >= (h.front.from ?? SINCE) ? { at: h.at, ...h.front, paint: h.front.whole || h.front.wall === 'azulejo' ? 1900 : 2000 } : undefined;
-export const frontOf = (h: Pick<House, 'at' | 'front'>, year: number): Front | undefined => year < SINCE ? undefined : FRONTS.find((f) => isAt(f.at, h.at, 1.6) && year >= (f.from ?? SINCE) && year < (f.to ?? Infinity)) ?? seenOf(h, year);
+export const frontOf = (h: Pick<House, 'at' | 'front'>, year: number): Front | undefined => year < SINCE ? undefined : (year === 1934 || year === 1960) && h.front?.from === year && h.front.whole ? seenOf(h, year) : FRONTS.find((f) => isAt(f.at, h.at, 1.6) && year >= (f.from ?? SINCE) && year < (f.to ?? Infinity)) ?? seenOf(h, year);
 
 const backOf = (h: Pick<House, 'at'>, year: number): Front | undefined => year < SINCE ? undefined : BACKS.find((f) => isAt(f.at, h.at, 1.6) && year >= (f.from ?? SINCE) && year < (f.to ?? Infinity));
 
@@ -228,7 +231,8 @@ function groundRow(f: HouseFront, length: number, wide: number): Hole[] {
       ...(f.awnings?.[k+1] ? {awning:f.awnings[k+1]} : {}),
       ...(f.shopGrilles?.[k+1] ? {grille:f.shopGrilles[k+1]} : {}),
       ...(item === 'G' && f.foldedGates?.includes(k+1) ? {folded:true} : {}),
-      ...(clipped ? { glazed:true, clipped:true } : fanlight ? { fanlight: true, hood: head === 'f' } : double || item === 'd' && f.glazedDoors?.includes(k+1) ? { glazed: true } : {}),
+      ...(clipped ? { glazed:true, clipped:true } : fanlight ? { fanlight: true, hood: head === 'f' } : double || item === 'd' && f.glazedDoors?.includes(k+1) ? { glazed: true } : pane==='door' && f.wroughtLights?.includes(k+1) ? { fanlight: true } : {}),
+      ...(pane==='door' && f.entryLeaves?.[k+1] ? { leaves: f.entryLeaves[k+1] } : {}),
       colour: f.entryColours?.[k+1] ?? f.shop ?? (pane === 'shop' ? 'iron' : 'door'), sill: item === 'w' || item === 'i', ...(item === 'i' && !spec?.porch ? { guard:true } : {}), blind: item === 'g' || item === 'G' });
   }
   const lift=f.sillLift;

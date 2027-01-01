@@ -30,20 +30,27 @@ test('the front keeps the heights and widths measured on the photographs', () =>
 });
 
 test('the carving lies on its front and within it', () => {
-  const v = draw('novaArms'), ys = v.map((p) => p[1]), zs = v.map((p) => p[2]);
-  const arms = v.filter((p) => Math.abs(p[0]) < 1.9 && p[1] > 25 && p[1] < 30.6 && p[2] > 0.05 && p[2] < 0.8);
-  near(Math.max(...arms.map((p) => p[1])), 30.45, 0.1, 'the head of the beast'); near(Math.min(...arms.map((p) => p[1])), 25.12, 0.1, 'the wings of the cherub');
-  assert.ok(Math.min(...ys) > 20.3 && Math.min(...zs) > -0.1 && Math.max(...zs) < 1, 'outside the front');
+  const arms = draw('novaShield'), v = draw('novaArms').filter((p) => p[2] > -5), all = (w: V[], k: 0 | 1 | 2) => w.map((p) => p[k]);
+  near(Math.max(...all(arms, 1)), 30.56, 0.1, 'the horn of the dragon'); near(Math.min(...all(arms, 1)), 25.14, 0.1, 'the fruit under the cherub'); near(Math.max(...all(arms, 0)), 2.08, 0.05, 'the mantling');
+  assert.ok(Math.min(...all(arms, 2)) > -0.2 && Math.max(...all(arms, 2)) < 0.7, 'the arms off their wall');
+  assert.ok(Math.min(...all(v, 1)) > 20.3 && Math.min(...all(v, 2)) > -0.1 && Math.max(...all(v, 2)) < 1, 'outside the front');
+});
+
+test('the bell towers keep the measures of the photographs and of the laser survey', () => {
+  for (const mesh of [draw('novaArms').filter((p) => p[2] < -5), draw('seNova', 1).filter((p) => p[2] < -5 && p[2] > -12.5 && Math.abs(p[0]) > 7.8)]) for (const s of [-1, 1]) {
+    const on = (a: number, b: number, z0: number, z1: number) => Math.max(...mesh.filter((p) => s * p[0] >= a && s * p[0] <= b && p[2] >= z0 && p[2] <= z1).map((p) => p[1]));
+    near(on(10.9, 11.3, -9.5, -9), 35.99, 0.05, 'the ball on the lantern'); near(on(13.7, 14.2, -6.7, -6.1), 30.69, 0.05, 'a ball at the corner'); near(on(14.5, 15, -12.9, -5.6), 29.17, 0.05, 'the cornice');
+  }
 });
 
 test('near at hand each mesh keeps to its budget; for the distance the front draws the masses itself', () => {
-  for (const [kind, most] of [['seNova', [15000, 3000, 300]], ['novaArms', [15000, 0, 0]], ['novaFrames', [15000, 0, 0]]] as const) for (const d of [0, 1, 2] as const) {
+  for (const [kind, most] of [['seNova', [15000, 3000, 300]], ['novaArms', [15000, 0, 0]], ['novaShield', [15000, 0, 0]], ['novaFrames', [15000, 0, 0]], ['novaOrder', [15000, 0, 0]]] as const) for (const d of [0, 1, 2] as const) {
     const v = draw(kind, d), n = v.length / 3; assert.ok(n <= most[d] && (most[d] === 0 || n > 4), `${kind} ${d}: ${n}`); assert.ok(v.every((p) => p.every(Number.isFinite)), kind);
   }
 });
 
-test('before the front was raised it has the frames of its niches and no arms', () => {
+test('before the front was raised it has its lower order and no arms', () => {
   const added = (id: string) => { const town = { monuments: [structuredClone(all.find((m) => m.id === id)!)] } as unknown as Town; novaSites(town); return town.monuments.map((m) => m.id); };
-  assert.ok(added('se-nova').includes('se-nova-arms') && added('se-nova').includes('se-nova-niches'));
-  assert.ok(!added('se-nova-nave').includes('se-nova-arms') && added('se-nova-nave').includes('se-nova-niches'));
+  assert.ok(['se-nova-arms', 'se-nova-niches', 'se-nova-order'].every((id) => added('se-nova').includes(id)));
+  assert.ok(!added('se-nova-nave').includes('se-nova-arms') && ['se-nova-niches', 'se-nova-order'].every((id) => added('se-nova-nave').includes(id)));
 });

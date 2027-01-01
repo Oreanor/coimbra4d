@@ -11,6 +11,8 @@
 // stood: { no: [year, why] }: on this plot a house stood in that year, though the likeliest year of today's walls is later (sites/coimbra-timeline/data-in/join-1934.mjs),
 // blocks: { x0, z0, w, h, bits } }: places in decimetres; floors below 0
 // are a guess after the neighbours; every ring runs from the left to the right of a face as one stands before it (as the engine's facade does);
+// manner: { no: year }: from that year on the walls are drawn in its manner, whenever they were built: the fronts of 2026 were checked against photographs
+// before the city's cards corrected the year of the house (data-in/alta-years-1144.py).
 // blocks: a bit for every square metre, row by row from the north, set where a house stood.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -102,11 +104,11 @@ function asked({ x0, z0, w, h, bits }) { const on = Buffer.from(bits, 'base64');
  * `since`: the year of the oldest plan or photo with a house on this ground, where that is older than the house; `age`: between which years it was built, and how surely.
  * `then`: its ring in the year of a plan that shows it without what was built on later (data-in/join-1934-vector.mjs);
  * `use`: what a building is that is no dwelling (of the wing: hall, school, garages, church); `part`: the number of the house it is a piece of, tall or low.
- * @returns {{ built: number, since: number, stood?: number, then?: { year: number, ring: [number, number][] }, age?: import('../../lib/town/city.ts').Age, floors: number, sure: boolean, zone: string, old: boolean, use?: string, part?: number, ring: [number, number][], m: [number, number], size: number }[]}
+ * @returns {{ built: number, since: number, stood?: number, plot?: true, manner?: number, then?: { year: number, ring: [number, number][] }, age?: import('../../lib/town/city.ts').Age, floors: number, sure: boolean, zone: string, old: boolean, use?: string, part?: number, ring: [number, number][], m: [number, number], size: number }[]}
  */
 export function readOutlines(file = FILE) {
-  const { zones, houses, ages, parts = {}, use = {}, stood = {}, then = {} } = read(file), pairs = (flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i] / 10, flat[2 * i + 1] / 10]);
-  return houses.map(([built, floors, zone, ...flat], n) => { const ring = []; for (let i = 0; i < flat.length; i += 2) ring.push([flat[i] / 10, flat[i + 1] / 10]); const [from, to, grade, since, made] = ages?.[n] ?? []; return { built, since: since || 0, ...(stood[n] ? { stood: stood[n][0] } : {}), ...(then[n] ? { then: { year: then[n][0], ring: pairs(then[n].slice(1)) } } : {}), ...(grade ? { age: made ? [from, to, grade, made] : [from, to, grade] } : {}), floors: Math.abs(floors), sure: floors > 0, zone: zones[zone], old: !!ZONES[zone].old, ...(use[n] ? { use: use[n] } : {}), ...(n in parts ? { part: parts[n] } : {}), ring, m: middle(ring), size: Math.abs(area(ring)) }; });
+  const { zones, houses, ages, parts = {}, use = {}, stood = {}, then = {}, manner = {} } = read(file), pairs = (flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i] / 10, flat[2 * i + 1] / 10]);
+  return houses.map(([built, floors, zone, ...flat], n) => { const ring = []; for (let i = 0; i < flat.length; i += 2) ring.push([flat[i] / 10, flat[i + 1] / 10]); const [from, to, grade, since, made] = ages?.[n] ?? []; return { built, since: since || 0, ...(stood[n] ? { stood: stood[n][0] } : {}), ...(stood[n]?.[1] === 'plot' ? { plot: true } : {}), ...(manner[n] ? { manner: manner[n] } : {}), ...(then[n] ? { then: { year: then[n][0], ring: pairs(then[n].slice(1)) } } : {}), ...(grade ? { age: made ? [from, to, grade, made] : [from, to, grade] } : {}), floors: Math.abs(floors), sure: floors > 0, zone: zones[zone], old: !!ZONES[zone].old, ...(use[n] ? { use: use[n] } : {}), ...(n in parts ? { part: parts[n] } : {}), ring, m: middle(ring), size: Math.abs(area(ring)) }; });
 }
 
 /**

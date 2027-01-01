@@ -184,22 +184,6 @@ function cartouche(f: Facade, u: number, y: number) {
   for (const s of [-1, 1]) for (const [dx, dy] of [[0.24, 0.32], [0.2, -0.3], [0.22, 0.78]]) boss(f, u + s * dx, y + dy, 0.09, 0.1, 0.07, 5);
 }
 
-/** Letters of straight strokes in a box one wide and one high. */
-const STROKES: Record<string, readonly (readonly [number, number, number, number])[]> = {
-  A: [[0, 0, 0.5, 1], [0.5, 1, 1, 0], [0.2, 0.36, 0.8, 0.36]], S: [[0.98, 0.84, 0.72, 1], [0.72, 1, 0.26, 1], [0.26, 1, 0, 0.8], [0, 0.8, 0.12, 0.6], [0.12, 0.6, 0.86, 0.42], [0.86, 0.42, 1, 0.22], [1, 0.22, 0.74, 0], [0.74, 0, 0.24, 0], [0.24, 0, 0, 0.17]],
-  T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]], O: [[0.26, 0, 0, 0.26], [0, 0.26, 0, 0.74], [0, 0.74, 0.26, 1], [0.26, 1, 0.74, 1], [0.74, 1, 1, 0.74], [1, 0.74, 1, 0.26], [1, 0.26, 0.74, 0], [0.74, 0, 0.26, 0]],
-  R: [[0, 0, 0, 1], [0, 1, 0.74, 1], [0.74, 1, 1, 0.8], [1, 0.8, 0.74, 0.5], [0.74, 0.5, 0, 0.5], [0.5, 0.5, 1, 0]], I: [[0.5, 0, 0.5, 1]], H: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 0.5, 1, 0.5]], E: [[0, 0, 0, 1], [0, 1, 1, 1], [0, 0.5, 0.8, 0.5], [0, 0, 1, 0]], L: [[0, 0, 0, 1], [0, 0, 1, 0]],
-};
-function letter(f: Facade, c: string, u: number, y: number, wide: number, high: number, w: number, d0: number, d1: number, back: boolean) {
-  const { kit, at, out } = f;
-  for (const [a, b, p, q] of STROKES[c] ?? []) {
-    let [x0, y0, x1, y1] = [u + (a - 0.5) * wide, y + b * high, u + (p - 0.5) * wide, y + q * high]; const l = Math.hypot(x1 - x0, y1 - y0), dx = (x1 - x0) / l, dy = (y1 - y0) / l; x0 -= dx * w * 0.4; y0 -= dy * w * 0.4; x1 += dx * w * 0.4; y1 += dy * w * 0.4;
-    const nx = -dy * w / 2, ny = dx * w / 2, c4 = (d: number) => [at(x0 - nx, y0 - ny, d), at(x1 - nx, y1 - ny, d), at(x1 + nx, y1 + ny, d), at(x0 + nx, y0 + ny, d)] as const, F = c4(d1), B = c4(d0), m = at((x0 + x1) / 2, (y0 + y1) / 2, (d0 + d1) / 2);
-    kit.quad(...F, out); if (back) kit.quad(...B, out.clone().negate());
-    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; kit.quad(F[i], F[j], B[j], B[i], F[i].clone().add(B[j]).multiplyScalar(0.5).sub(m)); }
-  }
-}
-
 /** The winged figure before the dome, the badge of the insurers A Nacional: a bronze after Alberto Nunes's Genius of Independence on the Restauradores in Lisbon,
  * a youth who breaks his chains and carries the flag (R. Anacleto, quoted in data/cards/hotel-astoria.json). 2.2 m to the crown of his head; carved by
  * scripts/town/astoria-genius.py off the photographs of 1925-1958, see dossiers/astoria-genius.md. Here his mass from across the street; at hand he is astoriaGenius. */
@@ -207,8 +191,9 @@ function winged(f: Facade, y: number) {
   const { kit, at } = f; kit.material = 'bronze';
   const o = at(0.02, 0, 0);
   turned(kit, o.x, o.z, [[0.3, y], [0.25, y + 1.1], [0.22, y + 1.7], [0.1, y + 1.84], [0.15, y + 2.06], [0, y + 2.26]], 5);
-  for (const s of [-1, 1]) kit.quad(at(s * 0.1, y + 1.8, -0.1), at(s * 1, y + 2.38, -0.9), at(s * 0.6, y + 1.5, -0.8), at(s * 0.2, y + 1.2, -0.3), f.out);
-  kit.quad(at(-0.17, y + 1.8, 0.05), at(-0.06, y + 1.8, 0.05), at(-0.2, y + 2.55, 0.42), at(-0.3, y + 2.55, 0.42), f.out); kit.quad(at(-0.1, y + 2.5, -0.1), at(0, y + 2.56, -0.1), at(1.09, y + 0.6, 0.02), at(1.05, y + 0.56, 0.02), f.out);
+  const leaf = (...q: readonly [V3, V3, V3, V3]) => { kit.quad(...q, f.out); kit.quad(...q, f.out.clone().negate()); }; // (the wings, the arm and the flag are seen from behind too)
+  for (const s of [-1, 1]) leaf(at(s * 0.1, y + 1.8, -0.1), at(s * 1, y + 2.38, -0.9), at(s * 0.6, y + 1.5, -0.8), at(s * 0.2, y + 1.2, -0.3));
+  leaf(at(-0.17, y + 1.8, 0.05), at(-0.06, y + 1.8, 0.05), at(-0.2, y + 2.55, 0.42), at(-0.3, y + 2.55, 0.42)); leaf(at(-0.1, y + 2.5, -0.1), at(0, y + 2.56, -0.1), at(1.09, y + 0.6, 0.02), at(1.05, y + 0.56, 0.02));
 }
 let genius: ReturnType<typeof mould>[] | undefined;
 /** Where he stands: how far before the axis of the tower in the bay of its middle window, the top of the pedestal, and how many times the size of a man. */
@@ -346,9 +331,7 @@ function tower(kit: MeshKit, foot: number, detail: Detail, year: number) {
     for (let k = 0; k < 10; k++) boss(on(k * 36 + 18, 0.86), 0, L + 1.6, 0.17, 0.2, 0.14, 6);
     turned(kit, TX, TZ, [[0.88, L + 1.6], [0.74, L + 1.72], [0.66, L + 1.95], [0.42, L + 2.2], [0.2, L + 2.36], [0.13, L + 2.46], [0.24, L + 2.56], [0.2, L + 2.68], [0.06, L + 2.76], [0, L + 3]], 12);
   } else turned(kit, TX, TZ, [[0.6, L + 0.2], [0.6, L + 1.1], [1, L + 1.25], [0.85, L + 1.6], [0.3, L + 2.3], [0, L + 2.9]], sides);
-
-  // the name along the rail: on the pictures from the opening to 1958; today's stands on the roof
-  if (year < 1962 && detail < 2) { kit.material = 'white'; [...'ASTORIA'].forEach((c, i) => letter(on(58 - i * 16, TR + 0.84), c, 0, EAVES + 0.02, c === 'I' ? 0.5 : 0.8, 1.14, 0.17, 0, 0.1, false)); }
+  // (on the pictures up to 1958 the hotel's name stands along the rail; no names of houses in the town: the rail is left plain)
 }
 
 /** One of the two bays of the river front: a gate, a pair of windows, one wide window, one between pairs of columns, a gabled window in the slates. */
@@ -485,8 +468,11 @@ function roofs(kit: MeshKit, foot: number, detail: Detail, year: number) {
   const f = facade(kit, 0, 0, 0, 1), n = Math.hypot(1, SLOPE), g = facade(kit, L + SOTA / 2 / n, BACK + SOTA / 2 * SLOPE / n, SLOPE / n, -1 / n);
   kit.material = 'stone';
   kit.quad(q(0, -0.1, EAVES), q(S1, -0.1, EAVES), q(S1, -0.1, B), q(0, -0.1, B), v3(0, 0, 1)); kit.quad(q(0, back(0) + 0.1, EAVES), q(S1, back(S1) + 0.1, EAVES), q(S1, back(S1) + 0.1, B), q(0, back(0) + 0.1, B), v3(0, 0, -1));
+  // the top of the walls behind the cornice, and of the two bays before it: without it one looks down between the wall and the slates
+  kit.quad(q(0, 0, EAVES), q(24.9, 0, EAVES), q(25.7, back(25.7), EAVES), q(0, back(0), EAVES), UP); for (const x of BAYS) kit.quad(v3(x - BAY, EAVES, 0), v3(x + BAY, EAVES, 0), v3(x + BAY, EAVES, OUT), v3(x - BAY, EAVES, OUT), UP);
   kit.material = 'slate';
   kit.quad(q(0, -0.1, B), q(S1, -0.1, B), q(S1, -lean, SLATES), q(0, -lean, SLATES), v3(0, 0.4, 1)); kit.quad(q(0, back(0) + 0.1, B), q(S1, back(S1) + 0.1, B), q(S1, back(S1) + lean, SLATES), q(0, back(0) + lean, SLATES), v3(0, 0.4, -1));
+  kit.fan([[-0.1, EAVES], [-0.1, B], [-lean, SLATES], [back(S1) + lean, SLATES], [back(S1) + 0.1, B], [back(S1) + 0.1, EAVES]].map(([z, y]) => q(S1, z, y)), v3(1, 0, 0)); // its end against the tower
   const E = SLATES + 0.14, R0 = q(0, -6.6, 23.4), R1 = q(19.4, -4.4, 22.4), over = 0.18;
   if (detail < 2) { kit.material = 'stone'; f.block(L, X(S1), SLATES - 0.04, SLATES + 0.12, -lean - 0.1, -lean + 0.12); g.block(-SOTA / 2 + 2.7, SOTA / 2, SLATES - 0.04, SLATES + 0.12, -lean - 0.1, -lean + 0.12); }
   kit.material = 'tile';
@@ -505,13 +491,14 @@ function roofs(kit: MeshKit, foot: number, detail: Detail, year: number) {
   // the wall towards the neighbour stands over the roof
   const line: [number, number][] = [[0, foot], [0, EAVES], [-0.05, B + 0.3], [-lean, 20.2], [-6.6, 23.9], [BACK + lean, 20.2], [BACK + 0.05, B + 0.3], [BACK, EAVES], [BACK, foot]], T = 0.34;
   kit.material = 'plaster'; kit.fan(line.map(([z, y]) => v3(L, y, z)), v3(-1, 0, 0));
-  if (detail < 2) { kit.fan(line.slice(1, 8).map(([z, y]) => v3(L + T, y, z)), v3(1, 0, 0)); kit.material = 'stone'; for (let i = 1; i < 7; i++) { const [[z0, y0], [z1, y1]] = [line[i], line[i + 1]]; kit.quad(v3(L, y0, z0), v3(L + T, y0, z0), v3(L + T, y1, z1), v3(L, y1, z1), v3(0, Math.abs(z1 - z0), z1 < z0 ? y1 - y0 : y0 - y1)); } }
+  kit.fan(line.slice(1, 8).map(([z, y]) => v3(detail < 2 ? L + T : L, y, z)), v3(1, 0, 0));
+  if (detail < 2) { kit.material = 'stone'; for (let i = 1; i < 7; i++) { const [[z0, y0], [z1, y1]] = [line[i], line[i + 1]]; kit.quad(v3(L, y0, z0), v3(L + T, y0, z0), v3(L + T, y1, z1), v3(L, y1, z1), v3(0, Math.abs(z1 - z0), z1 < z0 ? y1 - y0 : y0 - y1)); } }
   if (detail < 2) { kit.material = 'plaster'; kit.box(L + 0.7, -6.6, 22.6, 25.3, 0.7, 0.45); kit.material = 'stone'; kit.box(L + 0.7, -6.6, 25.3, 25.5, 0.82, 0.57); }
-  // today's name, on posts over the tiles (air photograph of 2024, Street View of 9.2026)
-  if (year >= 1962 && detail < 2) {
-    const [ax, az, bx, bz] = [X(7.3), -1.95, X(17), -4.08], l = Math.hypot(bx - ax, bz - az), r = [(bx - ax) / l, (bz - az) / l], h = facade(kit, ax, az, -r[1], r[0]), word = [...'HOTEL ASTORIA'];
-    kit.material = 'white'; let u = -0.35; for (const c of word) { const w = c === ' ' ? 0.62 : c === 'I' ? 0.34 : 0.62; if (c !== ' ') letter(h, c, u + w / 2, 23.45, c === 'I' ? 0.2 : w, 1.3, near ? 0.17 : 0.2, -0.06, 0.06, true); u += w + 0.2; }
-    if (near) { kit.material = 'iron'; for (let x = 0; x < u; x += 2.1) { const p = h.at(x, 0, -0.1), e = h.at(x, 0, -1.3); kit.box(p.x, p.z, 20.2, 24.8, 0.04, 0.04); kit.beam(v3(p.x, 23.6, p.z), v3(e.x, 22, e.z), 0.05, 0.05, UP); } for (const y of [23.4, 24.1]) kit.beam(h.at(-0.4, y, -0.1), h.at(u, y, -0.1), 0.05, 0.05, UP); }
+  // the frame on posts over the tiles (air photograph of 2024, Street View of 9.2026); the name it carries is left out as all names of houses are
+  if (year >= 1962 && near) {
+    const [ax, az, bx, bz] = [X(7.3), -1.95, X(17), -4.08], l = Math.hypot(bx - ax, bz - az), r = [(bx - ax) / l, (bz - az) / l], h = facade(kit, ax, az, -r[1], r[0]), end = 10.03;
+    kit.material = 'iron'; for (let x = 0; x < end; x += 2.1) { const p = h.at(x, 0, -0.1), e = h.at(x, 0, -1.3); kit.box(p.x, p.z, 20.2, 24.8, 0.04, 0.04); kit.beam(v3(p.x, 23.6, p.z), v3(e.x, 22, e.z), 0.05, 0.05, UP); }
+    for (const y of [23.4, 24.1]) kit.beam(h.at(-0.4, y, -0.1), h.at(end, y, -0.1), 0.05, 0.05, UP);
   }
 }
 

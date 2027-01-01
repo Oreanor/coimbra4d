@@ -50,11 +50,13 @@ function newHall(kit: MeshKit, [w, d, h]: readonly [number, number, number], gro
 }
 
 /**
- * The fish hall (opened on 8 March 1908), restored with the rest in 2001: eleven bays to a side, a wall between posts, a band of windows round it under the eaves, a hipped roof with a lantern of glass in its
+ * The fish hall (opened on 8 March 1908), restored with the rest in 2001: eleven bays to a side, a wall between posts, a band of windows round it under the eaves, a hipped roof with a lantern in its
  * middle; an arched door in the front. Off Silva Pinto's elevation of 1905 and photographs of about 1980 and 2020.
+ * The roof climbs to a crest 10.6 m from the middle and falls from it inward to the lantern (the survey of 2024, and the same crest on the elevation). The lantern was tiled over an open
+ * band, as drawn in 1905 and as it stood when gaps1-596 was taken; on coimbra-561 and -562, of later years, it is pale and lets the light through, and so it is now.
  */
 function fishHall(kit: MeshKit, [w, d, h]: readonly [number, number, number], ground: Ground, detail: Detail, year: number) {
-  const T = detail === 2, k = h / 12, sill = 4.4 * k, e = 6.7 * k, box: Box = [-w / 2, -d, w / 2, 0], foot = footOf(ground, box), over = 1.2, r = Math.min(w, d) * 0.16, cz = -d / 2, up = 9.6 * k;
+  const T = detail === 2, k = h / 12, sill = 4.4 * k, e = 6.7 * k, box: Box = [-w / 2, -d, w / 2, 0], foot = footOf(ground, box), over = 1.2, r = Math.min(w, d) * 0.175, cz = -d / 2, up = 7.95 * k, crest = Math.min(w, d) * 0.31;
   for (const [side, { f, half }] of boxFaces(kit, ...box).entries()) {
     kit.material = 'plaster'; f.panel(-half, half, foot, sill, 0); kit.material = 'glass'; f.panel(-half, half, sill, e - 0.3, T ? 0 : -0.2);
     const n = T ? 3 : 11, p = half * 2 / n; kit.material = 'stone';
@@ -64,11 +66,11 @@ function fishHall(kit: MeshKit, [w, d, h]: readonly [number, number, number], gr
     if (side) continue;
     if (!T) { kit.material = 'stone'; f.fill({ u: 0, half: 1.35, y0: 0, spring: 2.5 * k, rise: 0.75 }, 0.09, 8); } kit.material = 'door'; f.fill({ u: 0, half: 1.1, y0: 0, spring: 2.5 * k, rise: 0.5 }, 0.12, detail ? 4 : 8);
   }
-  const lid = year >= 2001 ? 'red' : 'tileOld', inner: Box = [-r, cz - r, r, cz + r]; kit.material = lid;
-  rim(kit, [-w / 2 - over, -d - over, w / 2 + over, over], inner, e - 0.05, up);
+  const lid = year >= 2001 ? 'red' : 'tileOld', inner: Box = [-r, cz - r, r, cz + r], crown: Box = [-crest, cz - crest, crest, cz + crest]; kit.material = lid;
+  rim(kit, [-w / 2 - over, -d - over, w / 2 + over, over], crown, e - 0.05, 9.05 * k); rim(kit, crown, inner, 9.05 * k, up);
   if (!T) { kit.material = 'timber'; rim(kit, [-w / 2 - over, -d - over, w / 2 + over, over], box, e - 0.08, e - 0.08, v3(0, -1, 0)); }
-  const q = r * Math.SQRT2; kit.material = 'glassClear'; turned(kit, 0, cz, [[q, up - 0.1], [q, up + 0.9 * k]], 4, Math.PI / 4); turned(kit, 0, cz, [[q * 1.08, up + 0.85 * k], [0, h]], 4, Math.PI / 4);
-  if (!T) { kit.material = 'stone'; for (const { f, half } of boxFaces(kit, ...inner)) { ledge(f, -half, half, up + 0.75 * k, up + 0.95 * k, 0.12, detail); } }
+  const q = r * Math.SQRT2; kit.material = year < 1985 ? 'dark' : 'glassClear'; turned(kit, 0, cz, [[q, up - 0.1], [q, up + 1.75 * k]], 4, Math.PI / 4); kit.material = year < 1985 ? 'tileOld' : 'glassClear'; turned(kit, 0, cz, [[q * 1.08, up + 1.7 * k], [0, 11.65 * k]], 4, Math.PI / 4);
+  if (!T) { kit.material = 'stone'; for (const { f, half } of boxFaces(kit, ...inner)) { ledge(f, -half, half, up + 1.55 * k, up + 1.75 * k, 0.12, detail); } }
 }
 
 /**

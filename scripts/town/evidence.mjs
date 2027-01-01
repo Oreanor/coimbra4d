@@ -1,5 +1,6 @@
 import { middle, readBlocks, readOutlines } from './outlines.mjs';
 import { outlineSeed } from './plots.mjs';
+import { early1960 } from './plan1960.mjs';
 
 // The status map and the 3D snapshots use the same test for a house at
 // this place in this year. A surveyed facade is not evidence of its age.
@@ -22,6 +23,7 @@ export function evidenceIndex(gone) {
     return h => {
       const old = former.get(h.seed);
       if (old) return { code: old.trust, id: old.id };
+      if (year === 1960 && early1960(h.seed)) return { code: 'plan', id: outlines.get(h.seed)?.no ?? null };
       const o = outlines.get(h.seed);
       return { code: evidenceFor(year, o, blocks(...h.at) > 0), id: o?.no ?? null };
     };

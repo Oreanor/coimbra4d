@@ -27,6 +27,7 @@ function hollow(f: Facade, { half, deep, sole, spring }: Hollow, ribs: number) {
   kit.material = STONE;
   const lip: readonly P2[] = ribs ? [[1, -.05], [.95, -.045], [.89, -.02], [.875, .005], [.9, .028], [1, .035]] : [[1, -.045], [.96, -.035], [.95, -.005], [.91, .01], [.91, .03], [1, .035]];
   for (let i = 1; i < lip.length; i++) net(f, [ring(lip[i - 1][0], spring + lip[i - 1][1]), ring(lip[i][0], spring + lip[i][1])], out);
+  for (const e of [1, -1]) kit.fan([lip[5], ...lip.slice(0, 5)].map(([r, y]) => at(e * half * r, spring + y, 0)), out); // its two ends, seen from the front beside the imposts
   kit.material = keep;
 }
 /** What stands for a statue and its niche from across the street. */
@@ -109,7 +110,7 @@ export function gracaPortal(f: Facade, u: number, y0: number, detail: Detail) {
 }
 
 /** The niche in the gable of Carmo under a little gable of its own: a flat-headed opening, two brackets, and a round bracket for the statue. Cut into the wall by gable(). */
-export function carmoNiche(f: Facade, detail: Detail) {
+export function carmoNiche(f: Facade, detail: Detail, STONE = 'stone') {
   if (detail === 2) return;
   const { kit, at } = f, { half, sole, top, feet, deep } = CARMO, side = at(1, 0, 0).sub(at(0, 0, 0)), peak = top + .74; kit.material = STONE;
   for (const s of [-1, 1]) f.block(Math.min(s * half, s * .6), Math.max(s * half, s * .6), sole, top, 0, .05);

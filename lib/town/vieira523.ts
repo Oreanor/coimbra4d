@@ -4,8 +4,12 @@ import type { Hole, Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { dress, type Front } from './castro479.ts';
 import { boards, d, w } from './flores483.ts';
+import { school2026, schoolRoof } from './school1131.ts';
+import { door, head, sheet, whole, type Draw, type Wall } from './seaSheet.ts';
 import { uncut } from './uncut.ts';
 import { inset, plan, rise, turned, type Line } from './surveyKit.ts';
+export { door, head, sheet, whole };
+export type { Wall };
 
 // Rua Padre António Vieira, Rua da Manutenção Militar and the end of Rua de Montarroio, 2026 (ticket 523).
 // Fronts off the Street View of 2020, June and September 2026, roofs off the laser of 2024 and the orthophoto of 2023.
@@ -65,9 +69,6 @@ export const stepBack=(h:House,by:number|undefined):House=>{
   const ring=inset(r,r.map((_,k)=>k ? 0 : by)).map(([x,z]):P=>[Math.round(x*100)/100,Math.round(z*100)/100]), [a,b]=ring;
   return {...h,outline:ring,at:[(a[0]+b[0])/2,(a[1]+b[1])/2],w:Math.hypot(b[0]-a[0],b[1]-a[1]),lidar:{...h.lidar!,compound:{...c,slopes:moveTo(c.slopes,r[0],a)}}};
 };
-/** Height of the first roof over the middle of the street wall. */
-export const head=(h:House,k=0)=>{ const c=h.lidar?.compound, r=h.outline!, p=r[k], q=r[(k+1)%r.length]; if(!c) return undefined;
-  const x=(p[0]+q[0])/2-r[0][0], z=(p[1]+q[1])/2-r[0][1]; return Math.min(...c.groups[0].map(i=>c.slopes[i][2]+c.slopes[i][0]*x+c.slopes[i][1]*z)); };
 
 export const vieira523House=(h:House):House=>{
   const to=body(h); if(to===h) return h;
@@ -117,25 +118,11 @@ const body=(h:House):House=>{
       ]}};
     }
     // 820. The old front wing under its own roof, a flat one over the yard side, lower at the north-east corner.
-    case 1398894023: return was(h,52.5) ? roof(52.4,55,[[.751,-.189,52.37],[-.723,.179,57.6],rise(r[0],line(2),mid,52.4,.75),[0,0,53.9],[0,0,51.2],[0,8,28.4],[-8,0,115.6]],[[0,1,2],[0,3,5],[0,3,6],[0,4]]) : h;
+    case 1398894023: return was(h,52.5) && r.length===17 ? {...h,eaves:undefined,lidar:{eaves:52.4,ridge:55,compound:schoolRoof(h,2026)}} : h;
   }
   return h;
 };
 
-export type Wall=ReturnType<Parameters<NonNullable<Front['draw']>>[0]['side']>;
-type Draw=(x:{kit:MeshKit;f:Wall;v:(sea:number)=>number;detail:number;side:(k:number)=>Wall})=>void;
-/** Floors and openings given over the sea, cut into storeys from the ground floor of the house. Rails too count from the left end. */
-export const sheet=(h:House,levels:number[],rows:Record<number,Hole[]>,look:Partial<Look>,draw?:Draw,more:Partial<Front>={},street=0):Front=>{
-  const r=h.outline!, top=head(h,street); if(top) levels=[...levels.slice(0,-1),top];
-  const from=[h.floor,...levels], floors=levels.map((y,i)=>y-from[i]);
-  const half=(k:number)=>{ const a=r[k],b=r[(k+1)%r.length]; return a && b ? Math.hypot(b[0]-a[0],b[1]-a[1])/2 : 0; };
-  return {floors,look,rows:Object.fromEntries(Object.entries(rows).map(([k,all])=>[k,floors.map((_,i)=>
-    [...all].sort((p,q)=>p.u-q.u).filter(o=>i===0 ? o.y1<=from[1] : o.y0>=from[i] && o.y1<=from[i+1])
-      .map(o=>({...o,...(o.rail && {rail:[o.rail[0]-half(+k),o.rail[1]-half(+k)] as [number,number]}),y0:(o.pane==='door' && !o.raisedEntry) || o.y0<=from[i] ? 0 : o.y0-from[i],y1:o.y1-from[i]})))])),
-    ...(draw && {// The storeys as they stand: the house may stretch them to its eave.
-      draw:({kit,side,levels:at,detail})=>draw({kit,side,f:whole(kit,side(street)),v:s=>{ let i=0; while(i<floors.length-1 && s>=levels[i]) i++; return at[i]+s-from[i]; },detail})}),...more};
-};
-export const door=(u:number,half:number,top:number,more:Partial<Hole>={}):Hole=>({...d(u,half,top),y0:-99,...more});
 const leaves=(u:number,half:number,top:number,colour:string,more:Partial<Hole>={}):Hole=>({...boards(u,half,top,colour),y0:-99,...more});
 export const shop=(u:number,half:number,top:number):Hole=>w(u,half,-99,top,{pane:'plain'});
 export const each=(us:readonly number[],make:(u:number)=>Hole)=>us.map(make);
@@ -148,9 +135,6 @@ export const pane=(kit:MeshKit,f:Wall,u:number,half:number,y0:number,y1:number,a
   kit.material='glass'; f.panel(u-half,u+half,y0,y1,at+.04);
 };
 /** A gable on a front, `out` before the wall, with its two slopes. */
-/** A block away from the wall is seen from behind as well: the parapet of a gallery, a rail. */
-export const whole=(kit:MeshKit,f:Wall):Wall=>({...f,block:(a,b,y0,y1,d0,d1)=>{ f.block(a,b,y0,y1,d0,d1); if(d0<.2) return;
-  const at=(u:number,y:number)=>{ const [x,z]=f.point(u,d0); return new Vector3(x,y,z); }; kit.quad(at(a,y0),at(b,y0),at(b,y1),at(a,y1),new Vector3(-f.n[0],0,-f.n[1])); }});
 const gable=(kit:MeshKit,f:Wall,a:number,b:number,foot:number,top:number,out:number,wall:string)=>{
   const at=(u:number,y:number,d:number)=>{ const [x,z]=f.point(u,d); return new Vector3(x,y,z); }, m=(a+b)/2, n=new Vector3(f.n[0],0,f.n[1]), up=new Vector3(0,1,0);
   kit.material=wall; kit.tri(at(a,foot,out),at(b,foot,out),at(m,top,out),n); kit.tri(at(a,foot,-.3),at(b,foot,-.3),at(m,top,-.3),n.clone().negate());
@@ -417,22 +401,8 @@ const sheets:Record<number,(h:House)=>Front>={
         kit.material='concrete'; for(const y of ys) { f.block(0,f.l,v(y-.3),v(y+.05),0,.1); g.block(0,g.l,v(y-.3),v(y+.05),0,.1); }
         kit.material='stoneOld'; f.block(1.85,5.9,v(42),v(45.6),0,.05);
       },{parts:true}); },
-  // 820, nº 1. Blue over a stone foot with small arched vents: seven axes in eared stone surrounds, the first below is a door a storey high; quoins at the end.
-  1398894023:h=>{ const us=Array.from({length:7},(_,i)=>2.9+i*3.83), vents=[16.4,20.2,24.1];
-    return sheet(h,[48.15,52.4],{0:[door(us[0],.95,47.35,{colour:'bronzeWorn'}),...each(vents,u=>w(u,.42,42,42.7,{rise:.18,pane:'plain'})),...each(us.slice(1),u=>w(u,.72,44.7,47.4,{grid:[2,3]})),...each(us,u=>w(u,.72,49.2,51.4,{rise:.25,grid:[2,3]}))]},
-      {wall:'limeSky',band:'stoneOld',wide:.2},({kit,f,v,detail})=>{
-        const foot=[0,us[0]-1.15,us[0]+1.15,...vents.flatMap(u=>[u-.66,u+.66]),f.l];
-        kit.material='limeOld'; for(let i=0;i<foot.length;i+=2) f.block(foot[i],foot[i+1],v(38),v(43.6),0,.06);
-        for(const u of vents) { f.block(u-.66,u+.66,v(38),v(41.78),0,.06); f.block(u-.66,u+.66,v(43.05),v(43.6),0,.06); for(const [a,b] of [[-.66,-.36],[.36,.66]]) f.block(u+a,u+b,v(42.78),v(43.05),0,.06); for(const [a,b] of [[-.66,-.6],[.6,.66]]) f.block(u+a,u+b,v(41.78),v(42.8),0,.06); }
-        kit.material='stoneOld'; for(const [a,b] of [[0,us[0]-1.15],[us[0]+1.15,f.l]]) f.block(a,b,v(43.6),v(43.9),0,.16);
-        f.block(0,f.l,v(48),v(48.3),0,.12); f.block(0,f.l,v(51.95),v(52.35),0,.35);
-        // Ears at the heads, sills that run past the frame.
-        for(const [i,u] of us.entries()) { const half=i ? .92 : 1.15;
-          for(const s of [-1,1]) { const e=u+s*half, x=e+s*.16; f.block(Math.min(e,x),Math.max(e,x),v(47.1),v(47.65),0,.07); f.block(Math.min(u+s*.92,u+s*1.08),Math.max(u+s*.92,u+s*1.08),v(50.95),v(51.45),0,.07); }
-          if(i) f.block(u-1.08,u+1.08,v(44.4),v(44.6),0,.16); f.block(u-1.08,u+1.08,v(48.9),v(49.1),0,.16); }
-        kit.material='limeOld'; for(let y=43.9,i=0;y<51.8;y+=.5,i++) if(Math.abs(y-47.9)>.3) f.block(0,i%2 ? 1.05 : .75,v(y),v(Math.min(y+.47,51.9)),0,.06);
-        if(detail<2) { kit.material='limeDark'; for(const y of [40.4,41.1,41.75]) f.block(us[0]+1.2,f.l,v(y),v(y+.03),.05,.065); }
-      }); },
+  // 820, the Escola Central of 1907: school1131.ts.
+  1398894023:h=>school2026(h),
 };
 
 export const vieira523Seeds=Object.keys(sheets).map(Number);

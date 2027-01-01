@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { mapFile } from '../../lib/maps/file.mjs';
 
 const build = process.env.CITY_BUILD;
 if (build && !/^[a-z][a-z0-9-]*\/[a-f0-9]{16}$/.test(build)) throw new Error('Invalid map build');
@@ -9,7 +10,7 @@ export const assets = root + 'public';
 export const output = assets + '/maps';
 export const hash = data => createHash('sha256').update(data).digest('hex').slice(0, 32);
 export const signature = data => hash(JSON.stringify(data));
-export const assetFile = id => output + '/' + id + '.bin';
+export const assetFile = id => assets + mapFile(id);
 export const readState = path => existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
 
 // Used only for release builds / an explicit --check. Never publish an old index

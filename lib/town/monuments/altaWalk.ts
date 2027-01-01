@@ -1,6 +1,7 @@
 import { COURT_COLUMNS, PORTICO_LEVEL } from './forumPlan.ts';
 import * as ARTES from './artesPlan.ts';
 import * as JERONIMO from './jeronimoPlan.ts';
+import { COURT, LOGGIA_BACKED, LOGGIA_BAYS, LOGGIA_MID, LOGGIA_X, loggiaShut } from './palaceLevels.ts';
 import type { Monument } from '../city.ts';
 import { altaCourts, aroundCourts, pedreiraCourt, reception } from './altaCourts.ts';
 
@@ -107,7 +108,14 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
     const box = altaCourts(id)![0].box;
     const early = id === 'artes';
     court(box, .04);
-    if (early) walk(box, 4.1, .14, 4.55, 2.95, .24, .35);
+    if (early) {
+      for (const strip of aroundCourts(grow(box, 4.1), [{ box, level: .14 }])) galleries.push({ box: strip, level: .14, ceiling: 4.55 });
+      const [l, t, r, b] = box, q = .36, cx = (l + r) / 2, cz = (t + b) / 2;
+      for (const u of ARTES.oldColumns((r - l) / 2, true)) for (const z of [t - .25, b + .25]) piers.push([cx + u - q, z - q, cx + u + q, z + q]);
+      for (const u of ARTES.oldColumns((b - t) / 2, false)) if (Math.abs(u) < (b - t) / 2) for (const x of [l - .25, r + .25]) piers.push([x - q, cz + u - q, x + q, cz + u + q]);
+      // the landing and the slopes before the grammar school's door
+      if (year >= 1836) piers.push([-35.2, 0, -16, 2.3]);
+    }
     else {
       for (const strip of aroundCourts(grow(box, ARTES.WALK), [{ box, level: .08 }])) galleries.push({ box: strip, level: .08, ceiling: 5 });
       piers.push(...ARTES.supports(year));
@@ -171,18 +179,26 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
     galleries.push({box:[-1.02,-depth,1.02,0],level:.02,ceiling:2.6});
   } else if (bishops.has(id)) {
     // Two offset gates at x = 30.45 and 28.2 in the forum frame.
-    court([-8.6,-39.65,15.4,-10.5], .04);
+    court([-8.6,-39.65,15.4,-10.5], COURT + .01);
     // Fourth side is the separate loggia, not another occupied range.
-    court([-8.6,-43.9,15.4,-39.6], -Infinity);
+    court([-4.1,-44.4,20.3,-39.6], -Infinity);
     // The portal is set back 4.2 m from the max extent of the flanking range.
     court([-14.9,-4.2,-1.4,0], -Infinity);
     door([-9.47,-6.32,-6.83,-4.01], 3.39, .04);
-    door([-7.22,-10.68,-4.58,-9.6], 3.39, .04);
-    door([-9.47,-9.6,-4.58,-6.32], 3.39, .04);
-    if (id !== 'bishops-palace-1592') piers.push([7.7,-12.3,15.4,-10.5]);
+    door([-7.22,-10.68,-4.58,-9.6], COURT + 2.9, COURT + .01);
+    // (the passage climbs to the court; its steps are a guess)
+    for (let i = 0; i < 7; i++) door([-9.47,-6.32-3.28*(i+1)/7,-4.58,-6.32-3.28*i/7], COURT + 2.9, .04+(COURT-.03)*(i+1)/7);
+    // The two stairs of the court and the small house at the foot of the southern one; the basin of the fountain (palaceCourt.ts).
+    if (id !== 'bishops-palace-1592') piers.push([13.3,-19.4,15.4,-10.5],[-8.6,-39.65,-5.45,-28.35]);
+    if (year >= 1913) piers.push([.95,-27.45,3.65,-24.75]);
   } else if (id === 'bishops-loggia') {
-    galleries.push({box:[-12,-4.4,12,-.4],level:.05,ceiling:4.3});
-    piers.push([-12.3,-4.4,.28,-3.98],[2.79,-4.4,12.3,-3.98],[-12.3,-.4,12.3,0]);
+    // drawn in the forum's frame; open to the court between its columns, railed towards the slope
+    const shut = loggiaShut(year), [x0, x1] = LOGGIA_X.map((x) => x - LOGGIA_MID), bay = (x1 - x0) / LOGGIA_BAYS, from = x0 + shut * bay;
+    galleries.push({box:[from+.05,-4.8,x1-.1,-.4],level:COURT+.01,ceiling:5.3});
+    piers.push([x0,-4.8,x0+LOGGIA_BACKED*bay,-4.4]);
+    if (shut) piers.push([x0,-4.8,from,0]);
+    for (let i = LOGGIA_BACKED; i <= LOGGIA_BAYS; i++) piers.push([x0+i*bay-.25,-4.8,x0+i*bay+.25,-4.38]);
+    piers.push([-12.3,-.4,12.3,0]);
   } else return;
   return { courts, galleries, entrances, piers };
 }

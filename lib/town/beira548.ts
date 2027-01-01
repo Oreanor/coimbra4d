@@ -5,6 +5,7 @@ import type { Front } from './castro479.ts';
 import { turned } from '../../src/world3d/landmarks/parts.ts';
 import { d, roll, w } from './flores483.ts';
 import { surveyed, withFloor } from './montarroio506.ts';
+import { arc, band, curve, level, raised } from './evenBand.ts';
 
 // Estrada da Beira and the lanes beside it, 2026 (ticket 548): the villas at the fork and the flats below them.
 // Fronts off the Street View of September 2026, each frame laid flat on its wall and tied to the eaves the laser gives;
@@ -33,24 +34,21 @@ const balcony = (kit: MeshKit, f: Side, a: number, b: number, y: number, out: nu
   for (const u of [a + .35, b - .35]) { f.block(u - .1, u + .1, y - .42, y - .16, 0, out * .65); f.block(u - .1, u + .1, y - .62, y - .42, 0, out * .3); }
   rails(kit, f, a, b, y, y + 1, out - .04, iron, detail);
 };
-/** An arcade before the wall: piers, and arches cut in steps between them, from the floor `y` to the springing and up to `top`. */
-const arcade = (f: Side, feet: readonly number[], half: number, y: number, spring: number, top: number, d0: number, d1: number) => {
+/** An arcade before the wall: piers, and round arches between them, from the floor `y` to the springing and up to `top`. */
+const arcade = (kit: MeshKit, f: Side, feet: readonly number[], half: number, y: number, spring: number, top: number, d0: number, d1: number) => {
   feet.forEach((u, i) => {
     f.slab(u - half, u + half, y, top, d0, d1);
     const next = feet[i + 1]; if (next == null) return;
-    const a = u + half, b = next - half, c = (a + b) / 2, r = (b - a) / 2, n = 10;
-    for (let k = 0; k < n; k++) { const x = a + (b - a) * k / n, e = a + (b - a) * (k + 1) / n, m = ((x + e) / 2 - c) / r; f.slab(x, e, Math.min(top - .05, spring + r * Math.sqrt(1 - m * m)), top, d0, d1); }
+    const a = u + half, b = next - half, head = arc((a + b) / 2, spring, (b - a) / 2, Math.PI, 0, 12, Math.min(1, (top - .05 - spring) * 2 / (b - a)));
+    band(kit, f, head, level(head, top), d0, d1, false);
   });
 };
 /** A curved gable over the wall, its crown at the middle. */
-const gable = (kit: MeshKit, f: Side, a: number, b: number, y: number, rise: number, wall: string, band: string) => {
-  const n = 40, h = (k: number) => rise * (.5 - .5 * Math.cos(Math.PI * 2 * k / n)) ** .8;
-  for (let k = 0; k < n; k++) {
-    const u = a + (b - a) * k / n, v = a + (b - a) * (k + 1) / n, top = y + h(k + .5);
-    kit.material = wall; f.slab(u, v, y - .05, top, -.3, .02);
-    kit.material = band; f.slab(u, v, top - .32, top, -.3, .16);
-    kit.material = 'tile'; f.slab(u, v, top, top + .1, -.45, .3);
-  }
+const gable = (kit: MeshKit, f: Side, a: number, b: number, y: number, rise: number, wall: string, trim: string) => {
+  const top = curve(a, b, 28, (u) => y + rise * (.5 - .5 * Math.cos(Math.PI * 2 * (u - a) / (b - a))) ** .8);
+  kit.material = wall; band(kit, f, level(top, y - .05), raised(top, -.02), -.28, .02);
+  kit.material = trim; band(kit, f, raised(top, -.32), top, -.3, .16);
+  kit.material = 'tile'; band(kit, f, top, raised(top, .1), -.45, .3);
 };
 const pinnacle = (kit: MeshKit, f: Side, u: number, y: number, at: number) => { kit.material = 'stoneOld'; f.slab(u - .2, u + .2, y, y + .35, at - .2, at + .2); f.slab(u - .12, u + .12, y + .35, y + .7, at - .12, at + .12); f.slab(u - .05, u + .05, y + .7, y + 1, at - .05, at + .05); };
 
@@ -85,17 +83,34 @@ const fronts = new Map<number, Front>([
   [847133899, { floors: [2.7, 3.5, 4.4],
     rows: { 0: [[1.95, 4.1, 7.25, 9.5].map(u => w(u, .48, 1.15, 2.1, { frame: 'wine' })),
       [1.95, 4.1, 7.25, 9.5].map(u => w(u, .52, .75, 2.15, { grid: [3, 4], frame: 'wine', rise: .22 })),
-      [w(1.95, .5, .75, 2.5, { grid: [3, 5], frame: 'wine' }), tall(4.1, .5, 2.5, 'wine', { grid: [3, 6] }), tall(7.25, .5, 2.5, 'wine', { grid: [3, 6] }), w(9.5, .5, .75, 2.5, { grid: [3, 5], frame: 'wine' })]] },
+      [w(1.95, .5, .75, 2.34, { grid: [3, 5], frame: 'wine', rise: .2 }), tall(4.1, .5, 2.34, 'wine', { grid: [3, 6], rise: .2 }), tall(7.25, .5, 2.34, 'wine', { grid: [3, 6], rise: .2 }), w(9.5, .5, .75, 2.34, { grid: [3, 5], frame: 'wine', rise: .2 })]] },
     look: { wall: 'yellow', band: 'stoneAnca', wide: .24, low: 'limeFaint', seenDoors: 'pavement' },
     draw: ({ kit, side, detail }) => {
       const f = side(0), y = 28.5;
       kit.material = 'stoneAnca'; for (const [a, b] of [[0, .55], [f.l - .75, f.l]] as const) f.slab(a, b, 22.3, 32.5, -.05, .08);
-      f.block(0, f.l, 24.9, 25.02, 0, .08); f.block(0, f.l, 28.15, 28.4, 0, .1); f.slab(0, f.l, 32.35, 32.9, -.05, .28);
-      for (const u of [1.95, 4.1, 7.25, 9.5]) { f.block(u - .7, u + .7, 31.35, 31.5, 0, .2); f.block(u - .4, u + .4, 31.5, 31.65, 0, .14); }
+      f.block(0, f.l, 24.9, 25.02, 0, .08); f.block(0, f.l, 28.15, 28.4, 0, .1);
+      // The cornice climbs over the middle in one wave, the yellow wall with it.
+      const wave = curve(2.9, 8.3, 28, (u) => .95 * (.5 - .5 * Math.cos(Math.PI * 2 * (u - 2.9) / 5.4)) ** .8);
+      for (const [low, high, out] of [[32.35, 32.9, .28], [32.7, 32.9, .38]] as const) { f.slab(0, 2.9, low, high, -.05, out); f.slab(8.3, f.l, low, high, -.05, out); band(kit, f, raised(wave, low), raised(wave, high), -.3, out); }
+      kit.material = 'yellow'; band(kit, f, level(wave, 32.3), raised(wave, 32.4), -.28, .008);
+      kit.material = 'tile'; band(kit, f, raised(wave, 32.9), raised(wave, 33), -.45, .44);
+      // A bowed hood on a keystone over every window of the top storey.
+      kit.material = 'stoneAnca';
+      for (const u of [1.95, 4.1, 7.25, 9.5]) { const hood = curve(u - .72, u + .72, 12, (x) => 31.26 + .1 * (1 + Math.cos(Math.PI * 2 * (x - u) / 1.44))); band(kit, f, hood, raised(hood, .15), 0, .24); f.block(u - .15, u + .15, 30.95, 31.4, 0, .15); }
       balcony(kit, f, 2.85, 5.45, y, .75, 'stoneOld', 'iron', detail); balcony(kit, f, 5.95, 8.6, y, .75, 'stoneOld', 'iron', detail);
-      gable(kit, f, 2.9, 8.3, 32.9, 1.3, 'yellow', 'stoneAnca');
-      kit.material = 'azulejoBlue';
-      for (const [h, y0, y1] of [[.5, 31.35, 31.7], [.8, 31.7, 32.1], [.95, 32.1, 32.9], [.7, 32.9, 33.15]] as const) f.slab(5.65 - h, 5.65 + h, y0, y1, .02, .32);
+      // The shield of blue tiles, cut to its outline: a bearded mask among scrolls, drooping to a point.
+      const edge = [[31.38, .05], [31.55, .2], [31.75, .36], [31.95, .58], [32.2, .74], [32.38, .78], [32.46, .98], [32.72, 1], [32.86, .84], [33.02, .66], [33.16, .4], [33.24, .12]] as const;
+      kit.material = 'azulejoBlue'; band(kit, f, edge.map(([h, half]) => [5.6 - half, h] as const), edge.map(([h, half]) => [5.6 + half, h] as const), 0, .05);
+      if (!detail) {
+        kit.material = 'azulejoSky';
+        // A pale line inside the edge, and a scroll on either side of the mask.
+        for (const way of [-1, 1]) {
+          const line = edge.map(([h, half]) => [5.6 + way * (half - Math.min(.07, half)), h] as const); band(kit, f, line, edge.map(([h, half]) => [5.6 + way * Math.max(0, half - .1), h] as const), .05, .062, false);
+          const turn = (u: number, h: number, a: number, from: number) => { const to = from + 4.6, at = (x: number) => way > 0 ? x : Math.PI - x; band(kit, f, arc(5.6 + way * u, h, a - .035, at(from), at(to), 14), arc(5.6 + way * u, h, a, at(from), at(to), 14), .05, .062, false); };
+          turn(.52, 32.6, .2, .6); turn(.38, 32.14, .15, -2.2);
+        }
+        band(kit, f, arc(5.6, 32.45, .2, Math.PI, 0, 10), arc(5.6, 32.62, .2, Math.PI, 0, 10), .05, .07, false); band(kit, f, [[5.43, 32.4], [5.6, 32.08], [5.77, 32.4]], [[5.4, 32.45], [5.6, 32.5], [5.8, 32.45]], .05, .07, false);
+      }
       pinnacle(kit, f, .3, 33, -.25); pinnacle(kit, f, f.l - .4, 33, -.25);
     } }],
   // 3859. Three storeys the colour of a pale rose, the long side ochre.
@@ -132,12 +147,12 @@ const fronts = new Map<number, Front>([
     look: { wall: 'limeRose', band: 'limeSand', wide: .15, seenDoors: 'pavement' },
     draw: ({ kit, side, detail }) => {
       const f = side(0), t = side(2);
-      kit.material = 'limeRose'; arcade(f, [.2, 2.95, 5.65], .28, 23, 25.3, 27.3, .95, 1.25); f.block(-.08, .25, 23, 27.3, 0, 1.25);
+      kit.material = 'limeRose'; arcade(kit, f, [.2, 2.95, 5.65], .28, 23, 25.3, 27.3, .95, 1.25); f.block(-.08, .25, 23, 27.3, 0, 1.25);
       balcony(kit, f, -.1, 5.75, 27.45, 1.45, 'limeSand', 'iron', detail);
       kit.material = 'limeSand'; for (let k = 0; k < 7; k++) f.block(.3 + k * .85, .5 + k * .85, 29.6, 29.86, 0, .36);
       // The niche: a raised rim up both sides and round the head.
       for (const u of [1.35, 3.57]) t.block(u, u + .08, 27.3, 29.55, 0, .07);
-      for (let k = 0; k < 12; k++) { const a = Math.PI * (k + .5) / 12, x = 2.5 - 1.1 * Math.cos(a), y = 29.55 + 1.1 * Math.sin(a); t.block(x - .15, x + .15, y - .06, y + .06, 0, .07); }
+      band(kit, t, arc(2.5, 29.55, 1.07, Math.PI, 0, 14), arc(2.5, 29.55, 1.15, Math.PI, 0, 14), 0, .07);
       t.block(1.7, 3.3, 27.75, 27.95, 0, .3); t.block(2.35, 2.65, 30.6, 31, 0, .3);
       // The white chimney on the back slope, and the two clay finials on the short ridge of the spire.
       if (detail > 1) return;
@@ -151,7 +166,7 @@ const fronts = new Map<number, Front>([
     look: { wall: 'limeBlush', band: 'limeSand', wide: .16 },
     draw: ({ kit, side, detail }) => {
       const f = side(0), t = side(2);
-      kit.material = 'limeCream'; arcade(f, [.9, 2.75, 4.5, 6], .15, 24.5, 26.3, 27.9, 2, 2.3); f.block(.75, f.l, 24.3, 24.5, 0, 2.3); f.block(.75, f.l, 27.7, 27.95, 0, 2.3); rails(kit, f, .75, 6.1, 27.95, 28.8, 2.25, 'iron', detail);
+      kit.material = 'limeCream'; arcade(kit, f, [.9, 2.75, 4.5, 6], .15, 24.5, 26.3, 27.9, 2, 2.3); f.block(.75, f.l, 24.3, 24.5, 0, 2.3); f.block(.75, f.l, 27.7, 27.95, 0, 2.3); rails(kit, f, .75, 6.1, 27.95, 28.8, 2.25, 'iron', detail);
       kit.material = 'limeRose'; f.block(.75, f.l, 22, 24.3, 0, 2.25);
       kit.material = 'limeSand'; t.block(0, t.l, 30.9, 31.25, 0, .25); balcony(kit, t, 1.35, 2.85, 28.15, .3, 'limeSand', 'ironGreen', detail);
     } }],
@@ -166,11 +181,12 @@ const fronts = new Map<number, Front>([
       // The stone under the sill runs down to a point.
       for (const [h, y] of [[.7, 24.95], [.45, 24.8], [.2, 24.65]] as const) f.block(1.75 - h, 1.75 + h, y, y + .16, 0, .06);
       // A pointed arch in the basement, dark behind its stone frame.
-      kit.material = 'limeSand'; for (const u of [1.05, 2.27]) f.block(u, u + .18, 22.2, 23.4, 0, .08);
-      for (let k = 0; k < 16; k++) { const y = 23.4 + k * .0875, h = .61 * (1 - (k / 16) ** 2); kit.material = 'limeSand'; f.block(1.75 - h - .09, 1.75 - h + .11, y, y + .0875, 0, .08); f.block(1.75 + h - .11, 1.75 + h + .09, y, y + .0875, 0, .08); if (h > .15) { kit.material = 'dark'; f.block(1.75 - h + .1, 1.75 + h - .1, y, y + .0875, 0, .02); } }
+      const point = (half: number, top: number) => Array.from({ length: 17 }, (_, k) => { const t = 1 - Math.abs(k / 8 - 1); return [1.75 + Math.sign(k - 8) * half * (1 - t * t), 23.4 + (top - 23.4) * t] as const; }), inner = point(.52, 24.55);
+      kit.material = 'limeSand'; for (const u of [1.05, 2.27]) f.block(u, u + .18, 22.2, 23.4, 0, .08); band(kit, f, inner, point(.7, 24.78), 0, .08, false);
+      kit.material = 'dark'; band(kit, f, level(inner, 23.39), inner, 0, .02, false);
       kit.material = 'dark'; f.block(1.22, 2.28, 22.2, 23.4, 0, .02);
       balcony(kit, f, 1, 2.5, 28.05, .32, 'limeSand', 'ironGreen', detail);
-      kit.material = 'limeCream'; arcade(t, [.12, 1.55, 3, 4.5], .11, 25.3, 26.25, 27.4, 1, 1.2); t.block(0, t.l, 24.5, 24.62, 0, 1.25);
+      kit.material = 'limeCream'; arcade(kit, t, [.12, 1.55, 3, 4.5], .11, 25.3, 26.25, 27.4, 1, 1.2); t.block(0, t.l, 24.5, 24.62, 0, 1.25);
       kit.material = 'mosaicRed'; t.block(0, t.l, 21.9, 24.5, 0, 1.2); t.slab(0, 4.6, 24.6, 25.2, 1.1, 1.2);
       kit.material = 'tile'; t.block(-.1, t.l + .15, 27.4, 27.52, 0, 1.45); t.block(-.1, t.l + .15, 27.52, 27.68, 0, .75);
     } }],
@@ -185,8 +201,8 @@ const fronts = new Map<number, Front>([
       for (const [g, u, h, y0, y1] of [[f, 2.6, .55, 24.2, 25.6], [f, 2.6, .5, 27.3, 28.65], [t, 1.7, .6, 24.05, 25.45], [t, 4.55, .6, 24.05, 25.45], [t, 1.7, .6, 26.75, 28.45], [t, 4.55, .6, 26.75, 28.45]] as const) for (const [a, b] of [[u - h - .58, u - h - .08], [u + h + .08, u + h + .58]] as const) g.block(a, b, y0, y1, 0, .06);
       kit.material = 'limeCream'; f.block(0, f.l, 26.2, 26.35, 0, .08); for (const u of [1.7, 4.55]) t.block(u - .85, u + .85, 28.7, 28.95, 0, .12);
       gable(kit, f, .1, 5.4, 29.7, 1.35, 'limeTan', 'limeCream');
-      kit.material = 'limeCream'; for (let k = 0; k < 16; k++) { const a = Math.PI * 2 * k / 16; f.slab(2.75 + .42 * Math.cos(a) - .1, 2.75 + .42 * Math.cos(a) + .1, 29.95 + .42 * Math.sin(a) - .1, 29.95 + .42 * Math.sin(a) + .1, .02, .2); }
-      kit.material = 'dark'; f.slab(2.45, 3.05, 29.65, 30.25, .02, .08);
+      kit.material = 'limeCream'; band(kit, f, arc(2.75, 29.95, .31, Math.PI * 2, 0, 20), arc(2.75, 29.95, .52, Math.PI * 2, 0, 20), .02, .2, false);
+      kit.material = 'dark'; band(kit, f, arc(2.75, 29.95, .32, -Math.PI, 0, 10), arc(2.75, 29.95, .32, Math.PI, 0, 10), .02, .08, false);
       // The terrace, as deep as the bay stands out.
       kit.material = 'limeCream'; t.block(0, t.l, 26.15, 26.45, 0, 2); t.slab(0, t.l, 27.25, 27.4, 1.8, 2);
       for (const u of [.1, t.l / 2, t.l - .15]) t.slab(u - .12, u + .12, 23.4, 27.3, 1.78, 2);

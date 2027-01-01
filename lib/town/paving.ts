@@ -9,9 +9,9 @@ import { clamp, pathOf, type Path } from './wallPath.ts';
 
 export const seedOf = (id: string) => { let h = 7; for (const c of id) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return Math.abs(h % 9973); };
 export type Paving = { /** the roadway */ way: string; /** big slabs, one by one */ slabs?: readonly string[]; /** a strip down the middle: a gutter, or what wheels and feet have worn */ middle?: string; /** its share of the width */ worn?: number;
-  /** pavements: their width, m, what of, their kerbs */ side?: number; walk?: string; kerb?: string; /** upright stones along both edges of a Roman way */ rims?: boolean; lines?: boolean; /** all on one level, for walkers: how high the pavements lie over the roadway, m, where it is not a kerb's height */ high?: number; /** a pattern of other stones in the setts, from place to place along it */ pattern?: (z: number) => Pattern | null };
-/** Rhombs from wall to wall: of what, how broad their lines are, how long a rhomb is along the street, m; how many lie side by side in the roadway and in each pavement (0: one goes over the whole width). */
-export type Pattern = { of: string; line: number; long: number; across: number; beside: number };
+  /** pavements: their width, m, what of, their kerbs */ side?: number; walk?: string; kerb?: string; /** upright stones along both edges of a Roman way */ rims?: boolean; lines?: boolean; /** a line of other stones set along the middle of the roadway, in place of the painted one; after `first`, if there is one */ seam?: string; /** its roadway is of something else from its start to so many metres along it */ first?: { to: number; way: string }; /** all on one level, for walkers: how high the pavements lie over the roadway, m, where it is not a kerb's height */ high?: number; /** a pattern of other stones in the setts, from place to place along it */ pattern?: (z: number) => Pattern | null };
+/** Rhombs from wall to wall: of what, how broad their lines are, how long a rhomb is along the street, m; how many lie side by side in the roadway (0: none there) and in each pavement (0: one goes over the whole width). */
+export type Pattern = { of: string; line: number; /** every other line is so broad */ broad?: number; long: number; across: number; beside: number };
 export function pavingOf(way: Pick<Street, 'kind' | 'width'> & Partial<Pick<Street, 'id' | 'from' | 'paving'>>, year: number): Paving {
   if (way.paving) return { way: way.paving };
   if (way.id?.startsWith('local/')) return { way: way.kind === 'square' ? 'paving' : 'gravel' };

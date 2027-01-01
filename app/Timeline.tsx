@@ -68,7 +68,7 @@ export default function Timeline() {
         <Viewer entered={visible} onProgress={setShare} onFailure={fail} onEnter={enter} />
       )}
       {!visible && (
-        <Loading lang={lang} share={failed ? 0 : share} blind={blind} failed={failed} onEnter={enter} />
+        <Loading share={failed ? 0 : share} blind={blind} failed={failed} onEnter={enter} />
       )}
     </main>
   );

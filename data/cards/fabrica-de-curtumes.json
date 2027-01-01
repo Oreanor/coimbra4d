@@ -1,0 +1,253 @@
+{
+ "id": "fabrica-de-curtumes",
+ "kind": "factory",
+ "name": {
+  "en": "The Tannery",
+  "pt": "Fábrica de Curtumes de Coimbra",
+  "ru": "Кожевенная фабрика"
+ },
+ "also": [
+  "Raposo, Amado, Godinho & C.ª",
+  "Fábrica de Curtumes de Coselhas"
+ ],
+ "at": [
+  -8.436463,
+  40.218154
+ ],
+ "atSure": "sure",
+ "stands": "part",
+ "from": 1915,
+ "short": {
+  "en": "Hides need water, and nobody wants to live next door. So the tannery went up in a side valley. It made soles for the army and worked for seventy-five years.",
+  "pt": "As peles precisam de água, e ninguém quer viver ao lado. Por isso a fábrica fez-se num vale lateral. Produziu solas para o exército e trabalhou setenta e cinco anos.",
+  "ru": "Кожам нужна вода, а жить рядом никто не хочет. Поэтому фабрику поставили в боковой долине. Она делала подошвы для армии и проработала семьдесят пять лет."
+ },
+ "life": [
+  {
+   "year": 1913,
+   "what": "founded",
+   "patron": "Raposo, Amado, Godinho",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "Three partners, Raposo, Amado and Godinho, open a store and a small workshop.",
+    "pt": "Três sócios, Raposo, Amado e Godinho, abrem um armazém e uma pequena oficina.",
+    "ru": "Трое компаньонов, Рапозу, Амаду и Годинью, открывают склад и маленькую мастерскую."
+   }
+  },
+  {
+   "year": 1915,
+   "about": true,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "gaspar2",
+    "mendes2"
+   ],
+   "text": {
+    "en": "The workshop turns into a factory on Rua da Figueira da Foz. A specialist comes from Porto to run the machines.",
+    "pt": "A oficina passa a fábrica, na Rua da Figueira da Foz. Vem um técnico do Porto para trabalhar com as máquinas.",
+    "ru": "Мастерская становится фабрикой на улице Фигейра-да-Фош. К машинам вызывают мастера из Порту."
+   }
+  },
+  {
+   "year": 1922,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "A great fire destroys part of the building. In 1920-22 the owners double the capital and rebuild.",
+    "pt": "Um grande incêndio destrói parte do edifício. Em 1920-22 os sócios duplicam o capital e reconstroem.",
+    "ru": "Большой пожар уничтожает часть здания. В 1920–1922 годах владельцы удваивают капитал и отстраиваются."
+   }
+  },
+  {
+   "year": 1939,
+   "about": true,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "The chimney goes up, with the engine house and the fleshing room.",
+    "pt": "Levantam-se a chaminé, a casa das máquinas e a sala dos descarnadores.",
+    "ru": "Поднимается труба, а с ней машинный зал и цех, где с кож счищают мясо."
+   }
+  },
+  {
+   "year": 1943,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "Chromium salts come in. A sole that used to take weeks to tan is now ready in hours.",
+    "pt": "Chegam os sais de crómio. A curtimenta de uma sola, que podia demorar semanas, faz-se agora em horas.",
+    "ru": "Появляются соли хрома. Подошвенную кожу прежде дубили неделями, теперь хватает нескольких часов."
+   }
+  },
+  {
+   "year": 1949,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "The army orders soles for its boots. It will order again in 1958-60, for the war in Africa.",
+    "pt": "O exército encomenda solas para o calçado. Voltará a encomendar em 1958-60, para a guerra de África.",
+    "ru": "Армия заказывает подошвы для обуви. В 1958–1960 годах закажет снова, для войны в Африке."
+   }
+  },
+  {
+   "year": 1990,
+   "about": true,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "The firm fails. A hundred and twenty people still work here. The factory is sold by auction.",
+    "pt": "A firma vai à falência. Ainda lá trabalham cento e vinte pessoas. A fábrica é vendida em hasta pública.",
+    "ru": "Фирма разоряется. Здесь ещё работают сто двадцать человек. Фабрику продают с торгов."
+   }
+  },
+  {
+   "year": 1997,
+   "about": true,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "Builders want four towers of nine storeys on the site. The council says no, but some halls are pulled down all the same.",
+    "pt": "Construtores querem aqui quatro torres de nove pisos. A Câmara recusa, mas algumas salas são demolidas.",
+    "ru": "Застройщики хотят поставить здесь четыре башни по девять этажей. Город отказывает, но часть цехов всё же сносят."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1913,
+   "to": 1990,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "who": {
+    "en": "Raposo, Amado, Godinho & Co., later the Amado family",
+    "pt": "Raposo, Amado, Godinho & C.ª, depois a família Amado",
+    "ru": "Фирма Рапозу, Амаду, Годинью, позже семья Амаду"
+   },
+   "how": {
+    "en": "Founded it and ran it to the end.",
+    "pt": "Fundou-a e dirigiu-a até ao fim.",
+    "ru": "Основала и вела до конца."
+   }
+  },
+  {
+   "from": 2005,
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "who": {
+    "en": "Finglobo",
+    "pt": "Finglobo",
+    "ru": "Компания Finglobo"
+   },
+   "how": {
+    "en": "The third company to own it since the auction; still the owner in 2013.",
+    "pt": "A terceira empresa desde a hasta pública; ainda proprietária em 2013.",
+    "ru": "Третья компания-владелец после торгов; в 2013 году ещё владела."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "gaspar2"
+  ],
+  "text": {
+   "en": "In 2013 it stood empty. The long factory building, the boiler house and the chimney were sound, the water tank was overgrown. We have found nothing newer.",
+   "pt": "Em 2013 estava vazia. O edifício alongado, a casa das caldeiras e a chaminé estavam em bom estado, o tanque coberto de vegetação. Não encontrámos nada mais recente.",
+   "ru": "В 2013 году она пустовала. Длинный корпус, котельная и труба были крепкими, водяной бак зарос. Более свежих сведений мы не нашли."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": {
+    "en": "In 1990 someone listed the machines. One was electronic and measured the skins with a photoelectric cell. The oldest was a drop hammer of 1890, for beating soles flat.",
+    "pt": "Em 1990 fez-se a lista das máquinas. Uma era eletrónica e media as peles com célula fotoelétrica. A mais antiga era um martelo-pilão de 1890, para bater as solas.",
+    "ru": "В 1990 году составили список машин. Одна была электронная и измеряла кожи фотоэлементом. Самой старой оказался молот 1890 года, которым плющили подошвы."
+   }
+  }
+ ],
+ "told": {
+  "en": "The valley of Coselhas had what a tannery needs: a stream, room to grow, a slaughterhouse near by and few neighbours to complain. Three partners started with a store and a workshop in 1913. Then came the war in Europe, and leather was wanted. By 1915 they had machines, and a man from Porto who understood them. A fire took part of the works; they doubled the capital and built again. The hides were soaked, scraped, turned in great drums, dried in the draught of those tall windows, and painted. Above the factory there was a tank thirty metres long, filled with clear water from under the river bed. In 1949 the army needed soles, and again ten years later, when it was fighting in Africa. The firm failed in the 1990s. Builders offered four towers in its place, and the town refused. The chimney stayed.",
+  "pt": "O vale de Coselhas tinha o que uma fábrica de curtumes precisa: uma ribeira, espaço para crescer, um matadouro perto e poucos vizinhos para se queixarem. Três sócios começaram em 1913 com um armazém e uma oficina. Veio a guerra na Europa, e o couro era preciso. Em 1915 já tinham máquinas, e um homem do Porto que as entendia. Um incêndio levou parte da fábrica; duplicaram o capital e reconstruíram. As peles eram demolhadas, descarnadas, giradas em grandes tambores, secas à corrente de ar das janelas altas, e pintadas. Acima da fábrica havia um tanque de trinta metros, com água límpida vinda de um leito subterrâneo do rio. Em 1949 o exército precisou de solas, e de novo dez anos depois, quando combatia em África. A firma faliu nos anos 90. Propuseram quatro torres para o lugar, e a cidade recusou. A chaminé ficou.",
+  "ru": "В долине Козельяш было всё, что нужно кожевне: ручей, место для роста, бойня поблизости и мало соседей, которые станут жаловаться. В 1913 году трое компаньонов начали со склада и мастерской. Потом в Европе шла война, и кожи требовалось много. К 1915 году у них были машины и человек из Порту, который в них разбирался. Часть фабрики забрал пожар; капитал удвоили и построились заново. Кожи вымачивали, скоблили, крутили в больших барабанах, сушили на сквозняке у высоких окон и красили. Выше фабрики стоял бак длиной тридцать метров с чистой водой из-под речного русла. В 1949 году армии понадобились подошвы, и ещё раз через десять лет, когда она воевала в Африке. В 1990-х фирма разорилась. На её месте предлагали поставить четыре башни, город отказал. Труба осталась."
+ },
+ "looks": [
+  {
+   "from": 1939,
+   "to": 1990,
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": "A long two-storey building beside the Coselhas road: wide openings on the upper floor to dry the hides, smaller alternating windows below for the tank room; timber roof. Across it an L-shaped block with the boilers and the smithy, a tall factory chimney, twin houses on Rua da Figueira da Foz with flats, a doctor’s post and a small shop."
+  },
+  {
+   "from": 1990,
+   "sure": "scholar",
+   "src": [
+    "gaspar2"
+   ],
+   "text": "The long building, the boiler and engine house, the chimney and the open water tank (about 30 by 10 m) on the terrace below the cemetery. The fleshing room and the later sheds are gone; one of the cross buildings has lost its roof and upper floor."
+  }
+ ],
+ "open": [
+  "State after 2013: no source.",
+  "The year of the start: 1915 by Mendes; about 1915 by Gaspar, who gives 1913 for the firm.",
+  "Our slices have rows of houses here from general data (947261638, 31126862, 748182245); none is a model of the factory yet.",
+  "Gaspar says the chimney is of 1938-39 and that the wood boiler worked in the 1930s."
+ ],
+ "sources": [
+  {
+   "id": "gaspar2",
+   "author": "Christopher Gaspar",
+   "title": "O Património Industrial na Baixa de Coimbra, vol. II: the three works (master thesis, Universidade de Coimbra)",
+   "year": 2013,
+   "page": "PDF pp. 195-213 (print 368-386)",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313",
+   "read": "pages",
+   "file": "library/gaspar-2013-industrial-2/gaspar-2013-patrimonio-industrial-na-baixa-de-coimbra-3-casos-de-edificios-gaspar-2013-industrial-2.pdf"
+  },
+  {
+   "id": "mendes2",
+   "author": "Rodrigues Costa",
+   "title": "Coimbra na revolução industrial, 2, extracts from José Amado Mendes (2010), p. 144, in the blog A' Cerca de Coimbra",
+   "year": 2015,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171723/https://acercadecoimbra.blogs.sapo.pt/coimbra-na-revolucao-industrial-2-34330",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-na-revolucao-industrial-2-34330.html"
+  }
+ ]
+}

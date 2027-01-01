@@ -8,6 +8,7 @@ export const CARD_HOUSES: Readonly<Record<string, { seed: number; /** the first 
   'casas-de-raul-lino': { seed: 2125290965, from: 1934, ticket: 358 },
   'fabrica-miranda': { seed: 472683829, from: 1901, ticket: 367 },
   'fabrica-ideal': { seed: 2056740802, from: 1917, ticket: 368 },
+  'coimbra-editora': { seed: 530867875, from: 2026, ticket: 542 },
   'palacete-bandeira-de-neiva': { seed: 189511165, from: 1860, ticket: 374 },
   'manutencao-militar': { seed: 1562149520, from: 1899, ticket: 375 },
   'casa-dos-limas': { seed: 1507925176, from: 1916, ticket: 376 },
@@ -16,5 +17,16 @@ export const CARD_HOUSES: Readonly<Record<string, { seed: number; /** the first 
   'palacio-dos-correios-mores': { seed: 1509237757, from: 1701, ticket: 380 },
   'vila-marini': { seed: 667148572, from: 1900, ticket: 381 },
 };
-/** Whether the house a card tells of is modelled as it was in that year. */
-export const houseModelled = (card: string, year: number) => Object.hasOwn(CARD_HOUSES, card) && year >= CARD_HOUSES[card].from;
+/** Bridges are drawn with the streets (data/streets.json), woods with the greens (data/greens.json) and the town wall and the quays with the walls (data/walls.json), not among the monuments: the card and what is drawn of it, one after another. */
+export const CARD_LAND: Readonly<Record<string, readonly string[]>> = {
+  'ponte-velha': ['ponte-afonsina', 'ponte-manuelina'],
+  'ponte-de-ferro': ['ponte-de-ferro'],
+  'ponte-de-santa-clara': ['ponte-de-santa-clara'],
+  'ponte-pedro-e-ines': ['ponte-pedro-e-ines'],
+  'town-wall': ['circuit-late', 'wall-south', 'wall-trindade-early', 'wall-trindade', 'wall-couraca'],
+  'torre-de-almedina': ['almedina'],
+  'cais-das-ameias': ['quay-ameias-1840'],
+  'mata-do-choupal': ['choupal-1791-1', 'choupal-1866-1', 'choupal-1900-1', 'choupal-1'],
+};
+/** Whether the house, the bridge, the wall or the wood a card tells of is modelled as it was in that year. */
+export const houseModelled = (card: string, year: number) => Object.hasOwn(CARD_LAND, card) || (Object.hasOwn(CARD_HOUSES, card) && year >= CARD_HOUSES[card].from);

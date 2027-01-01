@@ -2,7 +2,9 @@ import { barn } from './cruzHouses.ts';
 import { santaRita } from './santaRita.ts';
 import { collegeApron } from './altaWalk.ts';
 import { melos } from './melos.ts';
-import { nicheWall, novaNiches } from './novaNiches.ts';
+import { CORNER, novaLower, WALL } from './novaLower.ts'; import { novaApron } from './novaApron.ts';
+import { novaNiches } from './novaNiches.ts';
+import { novaTower } from './novaTowers.ts';
 import { novaParapet, novaUpper } from './novaUpper.ts';
 import { francisco } from './franciscoToday.ts';
 import { claraNova } from './claraNovaToday.ts';
@@ -22,7 +24,7 @@ import { upright } from '../glazing.ts';
 import { jesusCollege, receptionCourt, eastRange } from './jesusCollege.ts';
 import { sacristyRange } from './seNovaRanges.ts';
 import { militares, militaresSide } from './militares.ts';
-import { belfry, crossOn, facade, fan, finial, footOf, front, ledge, pilaster, placeOf, portal, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type Ground, MeshKit, type Part, type Place, type Row, type Skin } from './modernParts.ts';
+import { belfry, crossOn, facade, finial, footOf, front, ledge, pilaster, placeOf, portal, ring, round, scroll, shaped, steps, v3, walling, window, wing, within, type Box, type Complex, type Detail, type Facade, type Ground, MeshKit, type Part, type Place, type Row, type Skin } from './modernParts.ts';
 
 // The new cathedral, the colleges and the convents from the 16th to the 18th century.
 
@@ -61,7 +63,7 @@ function apostle(f: Facade, s: number, y: number, detail: Detail) {
 }
 
 /** how high its door lies over what its drawing counts from: the platform of its steps, m (scripts/land.mjs asks) */
-export const NOVA_STEPS = 1.6;
+export const NOVA_STEPS = 1.72;
 /** The chancel was lengthened for the canons' choir by order of Bishop Lemos in 1772 (SIPA 2809; R. Lobo fig. 75); G. Elsden still drew it short. */
 export const NOVA_CHOIR = 1773;
 /** What was added, over the corridor of the college that runs behind the old end wall: it starts above the corridor's ceiling, inside the college. */
@@ -82,21 +84,22 @@ export const seNova: Builder = (kit, it, ground, detail, year) => {
   const saddle = (x0: number, x1: number, y: number, xr: number, r: number, za: number, zb: number, yb = y) => { kit.material = 'tile'; kit.quad(p(x0, y, za), p(x0, y, zb), p(xr, r, zb), p(xr, r, za), UP); kit.quad(p(x1, yb, za), p(x1, yb, zb), p(xr, r, zb), p(xr, r, za), UP); };
   const side = (s: number, x: number, za: number, zb: number, a: number, b: number, m = 'white') => panel(s * x, (za + zb) / 2, s, 0, -Math.abs(za - zb) / 2, Math.abs(za - zb) / 2, a, b, m);
   // the nave and its chapels under one roof
-  const nf = early ? -1.2 : -9, e = 0.35, slope = (24.4 - 18.3) / N, at = (x: number) => 24.4 - Math.abs(x) * slope;
+  const nf = early ? -1.2 : -9, nz = -12.4, ne = early ? z0 : z0 - 0.3, e = 0.35, slope = (24.4 - 18.3) / N, at = (x: number) => 24.4 - Math.abs(x) * slope;
   for (const s of [-1, 1]) {
-    side(s, N, -12.6, z0, foot, 18.3);
-    kit.material = 'tile'; kit.quad(p(s * (N + e), at(N + e), -12.6), p(s * (N + e), at(N + e), z0), p(0, 24.4, z0), p(0, 24.4, -12.6), UP); kit.quad(p(s * 7.7, at(7.7), nf), p(s * 7.7, at(7.7), -12.6), p(0, 24.4, -12.6), p(0, 24.4, nf), UP);
+    side(s, N, nz, z0, foot, 18.3);
+    kit.material = 'tile'; kit.quad(p(s * (N + e), at(N + e), nz), p(s * (N + e), at(N + e), ne), p(0, 24.4, ne), p(0, 24.4, nz), UP); kit.quad(p(s * 7.7, at(7.7), nf), p(s * 7.7, at(7.7), nz), p(0, 24.4, nz), p(0, 24.4, nf), UP);
   }
-  if (!T) { kit.material = 'stone'; for (const s of [-1, 1]) facade(kit, s * N, (z0 - 12.6) / 2, s, 0).block((z0 + 12.6) / 2, -(z0 + 12.6) / 2, 17.8, 18.12, 0, 0.3); }
+  if (!T) { kit.material = 'stone'; for (const s of [-1, 1]) facade(kit, s * N, (z0 + nz) / 2, s, 0).block((z0 - nz) / 2, -(z0 - nz) / 2, 17.8, 18.12, 0, 0.3); }
   // the ends of the front: a terrace either side of the room between the towers
   for (const s of [-1, 1]) {
-    side(s, H, -1.6, -6.3, foot, attic, 'stoneOld'); panel(s * (H + 7.6) / 2, -6.3, 0, -1, -(H - 7.6) / 2, (H - 7.6) / 2, foot, attic, 'stoneOld'); panel(s * (H - 0.25), -1.6, 0, 1, -0.25, 0.25, y1 - 1, attic, 'stoneOld');
+    side(s, H, -1.6, -6.3, foot, attic, 'stoneOld'); panel(s * (H + 7.6) / 2, -6.3, 0, -1, -(H - 7.6) / 2, (H - 7.6) / 2, foot, attic, 'stoneOld'); panel(s * (H - 0.25), -1.6, 0, 1, -0.25, 0.25, foot, attic, 'stoneOld');
     kit.material = 'stoneDark'; kit.quad(p(s * 7.6, attic, -6.3), p(s * H, attic, -6.3), p(s * H, attic, -1), p(s * 7.6, attic, -1), UP);
   }
   // the narrow flat strip where the ranges on both sides lean on the church
-  for (const s of [-1, 1]) { const x = s < 0 ? 15.25 : 14.95, y = s < 0 ? 12.6 : 14, end = early ? z0 : z2; side(s, x, -6.4, end, foot, y); panel(s * (x + N - 0.5) / 2, end, 0, -1, -(x - N + 0.5) / 2, (x - N + 0.5) / 2, foot, y); panel(s * (x + N) / 2, -6.4, 0, 1, -(x - N) / 2, (x - N) / 2, foot, y); kit.material = 'stoneDark'; kit.quad(p(s * (N - 0.5), y, -6.4), p(s * x, y, -6.4), p(s * x, y, end), p(s * (N - 0.5), y, end), UP); }
+  for (const s of [-1, 1]) { const x = s < 0 ? 15.25 : 14.95, y = s < 0 ? 12.6 : 14, end = early ? z0 : z2; side(s, x, -6.2, end, foot, y); panel(s * (x + N - 0.5) / 2, end, 0, -1, -(x - N + 0.5) / 2, (x - N + 0.5) / 2, foot, y); panel(s * (x + N) / 2, -6.2, 0, 1, -(x - N) / 2, (x - N) / 2, foot, y); kit.material = 'stoneDark'; kit.quad(p(s * (N - 0.5), y, -6.2), p(s * x, y, -6.2), p(s * x, y, end), p(s * (N - 0.5), y, end), UP); }
   if (early) {
     // a plain gable over the front, and a wall behind the nave
+    kit.material = 'stone'; kit.quad(p(-7.6, attic, -1), p(7.6, attic, -1), p(7.6, attic, nf), p(-7.6, attic, nf), UP); // (the terrace runs back to its foot)
     kit.material = 'white'; kit.fan([p(-7.7, 17, nf), p(7.7, 17, nf), p(7.7, at(7.7), nf), p(0, 24.4, nf), p(-7.7, at(7.7), nf)], p(0, 0, 1)); for (const s of [-1, 1]) side(s, 7.7, nf, -6.3, attic, at(7.7));
     kit.fan([p(-N, foot, z0), p(N, foot, z0), p(N, 18.3, z0), p(0, 24.4, z0), p(-N, 18.3, z0)], p(0, 0, -1));
     // the walls of the crossing and the choir as far as they had risen, open to the sky
@@ -104,8 +107,9 @@ export const seNova: Builder = (kit, it, ground, detail, year) => {
     if (!T) { kit.material = 'earth'; kit.quad(p(-a, 0.1, z1), p(a, 0.1, z1), p(a, 0.1, z0), p(-a, 0.1, z0), UP); }
   } else {
     // the room between the towers
-    for (const s of [-1, 1]) { side(s, 7.6, -1.2, -9, 19.5, 27.7, 'stoneOld'); } panel(0, -9, 0, -1, -7.6, 7.6, 20, 27.7, 'stoneOld');
-    kit.material = 'tile'; { const r = 30.3, b = -4.4; for (const s of [-1, 1]) kit.quad(p(s * 7.9, 27.6, -1.2), p(s * 7.9, 27.6, -9.3), p(0, r, b), p(0, r, -1.2), UP); kit.tri(p(-7.9, 27.6, -9.3), p(7.9, 27.6, -9.3), p(0, r, b), p(0, 1, -1)); kit.material = 'stoneOld'; kit.tri(p(-7.9, 27.6, -1.2), p(7.9, 27.6, -1.2), p(0, r, -1.2), p(0, 0, 1)); }
+    // (its walls run back from the ends of the upper order to the towers; their tops and the slope of its roof by makers-363, 24944 and the laser survey)
+    for (const s of [-1, 1]) side(s, 8.5, -1.1, -6.3, attic, 27, 'stoneOld'); panel(0, -9, 0, -1, -7.85, 7.85, 20, 27.3, 'stoneOld');
+    kit.material = 'tile'; { const r = 30.3, b = -4.4, w = T ? 8.5 : 7.85, y = T ? 27 : 27.25; for (const s of [-1, 1]) { kit.quad(p(s * w, y, -1.2), p(s * w, y, -9.3), p(0, r, b), p(0, r, -1.2), UP); if (!T) kit.quad(p(s * 8.62, 26.95, -1.2), p(s * 8.62, 26.95, -6.25), p(s * w, y, -6.25), p(s * w, y, -1.2), UP); } kit.tri(p(-w, y, -9.3), p(w, y, -9.3), p(0, r, b), p(0, 1, -1)); kit.material = 'stoneOld'; kit.tri(p(-8.62, 26.95, -1.2), p(8.62, 26.95, -1.2), p(0, r, -1.2), p(0, 0, 1)); }
     // the arms of the crossing, a wide half-round light in either gable
     const A = 14.1, ae = 20.7, ar = 23.7;
     for (const s of [-1, 1]) {
@@ -138,40 +142,12 @@ export const seNova: Builder = (kit, it, ground, detail, year) => {
     kit.material = 'white'; panel(0, z2, 0, -1, -C, C, foot, long ? NOVA_ADDED.low + 0.3 : he); kit.fan([p(-C, long ? NOVA_ADDED.low : foot, back), p(C, long ? NOVA_ADDED.low : foot, back), p(C, he, back), p(0, hr, back), p(-C, he, back)], p(0, 0, -1));
   }
   // two towers behind the shoulders of the front; Baldi drew them in 1669 with thin spires
-  for (const s of [-1, 1]) { const x = s * 10.85, z = -9.45, r = 3.2; belfry(kit, x, z, r, 12, 23.6, 29.3, early ? 'spire' : 'pyramid', early ? 9 : 5.4, { ...STONE, roof: 'stone' }, detail); if (!early && !T) { for (const a of [-1, 1]) for (const b of [-1, 1]) finial(kit, x + a * (r - 0.1), z + b * (r - 0.1), 29.3, 1.3, detail, true); finial(kit, x, z, 34.4, 1.6, detail, true); } }
-  // the lower order
-  const door = 5.3; kit.material = 'stone';
-  if (detail === 0) for (const s of [-1, 1]) { nicheWall(f, s, 9, 11, foot, y1); f.panel(Math.min(s * 11, s * H), Math.max(s * 11, s * H), foot, y1, 0); }
-  if (detail === 0) f.wall(-9, 9, foot, y1, [-door, 0, door].map((u) => ({ u, half: u ? 0.85 : 1.25, y0: base, spring: up(u ? 3.1 : 4.4), rise: 0 })), 2, { depth: 0.7, reveal: 'stone', back: 'door' });
-  else { f.panel(-H, H, foot, y1, 0); kit.material = 'door'; for (const u of T ? [0] : [-door, 0, door]) f.panel(u - 1, u + 1, base, up(u ? 3.1 : 4.4), 0.1); }
-  kit.material = 'stone'; if (T) f.panel(-H + 0.3, H - 0.3, y1, attic, -0.1); else novaParapet(kit, detail, !early); for (const [a, b] of early || T ? [[0.3 - H, H - 0.3]] : [[0.3 - H, -8.5], [8.5, H - 0.3]]) kit.quad(p(a, attic, -1), p(b, attic, -1), p(b, attic, -0.1), p(a, attic, -0.1), UP);
-  for (const s of [-1, 1]) { kit.quad(p(s * H, foot, 0), p(s * H, y1, 0), p(s * H, y1, -1.6), p(s * H, foot, -1.6), p(s, 0, 0)); kit.quad(p(s * H, foot, -1.6), p(s * H, y1, -1.6), p(s * (H - 0.5), y1, -1.6), p(s * (H - 0.5), foot, -1.6), p(0, 0, -1)); kit.quad(p(s * (H - 0.3), y1, -0.1), p(s * (H - 0.3), attic, -0.1), p(s * (H - 0.3), attic, -1.6), p(s * (H - 0.3), y1, -1.6), p(s, 0, 0)); kit.quad(p(s * (H - 0.3), y1, -1.6), p(s * (H - 0.3), y1, 0), p(s * H, y1, 0), p(s * H, y1, -1.6), UP); }
-  if (!T) for (const u of [-14.3, -12.4, -7.9, -3.1, 3.1, 7.9, 12.4, 14.3]) { pilaster(f, u, 0.52, base, y1 - 1.8, 0.32, detail); }
-  if (!T) ledge(f, -H, H, foot, base, 0.35, detail); ledge(f, -H - 0.4, H + 0.4, y1 - 0.6, y1, 0.95, detail); if (!T) { ledge(f, -H, H, y1 - 1.8, y1 - 1.2, 0.35, detail); }
-  const pane = (u: number, y: number, hw: number, h: number, rise = 0, cap = true) => {
-    if (T) { kit.material = 'glass'; f.panel(u - hw, u + hw, y, y + h, 0.12); return; }
-    kit.material = 'stoneOld'; if (rise) f.fill({ u, half: hw + 0.28, y0: y - 0.25, spring: y + h, rise: rise + 0.28 }, 0.08, 6); else f.panel(u - hw - 0.28, u + hw + 0.28, y - 0.25, y + h + 0.28, 0.08);
-    kit.material = 'glass'; f.fill({ u, half: hw, y0: y, spring: y + h, rise }, 0.13, 6);
-    if (detail) return;
-    kit.material = 'white'; for (let i = 1; i < 4; i++) upright(f, { u, half: hw, spring: y + h, rise }, 6, u - hw + i * hw / 2 - 0.03, u - hw + i * hw / 2 + 0.03, y, 0.15); for (let i = 1; i < 5; i++) f.panel(u - hw, u + hw, y + h * i / 5 - 0.03, y + h * i / 5 + 0.03, 0.15);
-    if (cap) { kit.material = 'stone'; shaped(f, u, [[hw + 0.6, y + h + 0.45], [hw + 0.6, y + h + 0.65], [0, y + h + 0.65 + hw * 0.6]], 0, 0.4); }
-  };
-  if (!T) {
-    kit.material = 'stone';
-    // the three doors: a frame, a lintel on it and its pediment, as on Conway's photograph (makers-363); a string course at the sills of the windows
-    if (detail === 0) for (const u of [-door, 0, door]) {
-      const half = u ? 0.85 : 1.25, top = up(u ? 3.1 : 4.4), wide = u ? 1.5 : 2.1; kit.material = 'stoneOld';
-      f.surround({ u, half, y0: base, spring: top, rise: 0 }, 0.32, 0.12, 2); f.panel(u - wide + 0.15, u + wide - 0.15, top + 0.32, up(u ? 3.5 : 4.9), 0.1);
-      kit.material = 'stone'; f.block(u - wide - 0.1, u + wide + 0.1, up(u ? 3.5 : 4.9) - 0.16, up(u ? 3.5 : 4.9), 0, u ? 0.6 : 0.75); kit.material = 'stoneOld'; // the field of the pediment
-      const line = u ? round(1.15, up(3.86), 0.5, 4) : [[1.6, up(5.36)], [0, up(6.24)]] as [number, number][]; kit.fan([...line.map(([a, y]) => f.at(u + a, y, u ? 0.56 : 0.71)), ...line.slice(0, -1).reverse().map(([a, y]) => f.at(u - a, y, u ? 0.56 : 0.71))], f.out);
-    }
-    if (detail === 0) { const at = [-14.3, -12.4, -7.9, -3.1, 3.1, 7.9, 12.4, 14.3]; for (let i = 0; i + 1 < at.length; i++) f.block(at[i] + 0.52, at[i + 1] - 0.52, up(7.56), up(7.7), 0, 0.14); }
-    kit.material = 'stone';
-    shaped(f, 0, [[2.1, up(4.9)], [2.1, up(5.3)], [0, up(6.5)]], 0, 0.7);
-    for (const s of [-1, 1]) { shaped(f, s * door, [[1.5, up(3.5)], [1.5, up(3.8)], ...round(1.5, up(3.8), 0.75, 4).slice(1)], 0, 0.55); if (detail) novaNiches(f, s, detail); } // (near at hand the niches are carved in novaArms.ts)
-  }
-  pane(0, up(7.9), 1.15, 3.6, 0, false); if (!T) for (const s of [-1, 1]) pane(s * door, up(8.4), 0.75, 2.5);
-  const apron = () => { kit.material = 'paving'; fan(f, 0, 9.2, 11.8, Math.min(base - 0.3, ground(0, 13)), base, detail, 5); };
+  for (const s of [-1, 1]) if (early) belfry(kit, s * 10.85, -9.45, 3.2, 12, 23.6, 29.3, 'spire', 9, { ...STONE, roof: 'stone' }, detail); else novaTower(kit, s, detail);
+  // the lower order (near by its doors, windows, niches and teeth are a mesh of their own, novaArms.ts)
+  novaLower(kit, detail, foot, year); if (detail) for (const s of [-1, 1]) novaNiches(facade(kit, 0, WALL, 0, 1), s, detail);
+  kit.material = 'stone'; if (T) f.panel(-CORNER + 0.14, CORNER - 0.14, y1, attic, -0.1); else novaParapet(kit, detail, !early); for (const [a, b] of early || T ? [[0.3 - H, H - 0.3]] : [[0.3 - H, -8.5], [8.5, H - 0.3]]) kit.quad(p(a, attic, -1), p(b, attic, -1), p(b, attic, -0.1), p(a, attic, -0.1), UP);
+  for (const s of [-1, 1]) { const E = CORNER; kit.quad(p(s * E, foot, WALL), p(s * E, y1, WALL), p(s * E, y1, -1.6), p(s * E, foot, -1.6), p(s, 0, 0)); kit.quad(p(s * (H - 0.3), y1, -0.1), p(s * (H - 0.3), attic, -0.1), p(s * (H - 0.3), attic, -1.6), p(s * (H - 0.3), y1, -1.6), p(s, 0, 0)); kit.quad(p(s * (H - 0.3), y1, -1.6), p(s * (H - 0.3), y1, 0), p(s * E, y1, 0), p(s * E, y1, -1.6), UP); }
+  const apron = () => novaApron(f, ground, base, detail);
   if (early) { if (!T) { kit.material = 'stone'; for (const s of [-1, 1]) apostle(f, s, attic, detail); crossOn(facade(kit, 0, -1.2, 0, 1), 0, 24.4, 2.2, -0.4, detail); apron(); } return; }
   // the upper order, the gable and the scrolls of 1700-24
   novaUpper(kit, detail, year >= 1934);

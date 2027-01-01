@@ -35,6 +35,11 @@ const stairs=(kit:Kit,f:Wall,u:number,half:number,y:number,up:number)=>{
     kit.quad(q(a,.9,y-.5),q(a,far,y-.5),q(a,far,lo),q(a,.9,hi)); kit.quad(q(b,far,y-.5),q(b,.9,y-.5),q(b,.9,hi),q(b,far,lo));
   }
 };
+/** Steps along the wall from `u0` up to a landing before a raised door at `u`, no farther out than `out`. */
+const sideStairs=(kit:Kit,f:Wall,u:number,half:number,y:number,up:number,out:number)=>{
+  kit.material='stoneOld'; const n=Math.max(2,Math.round(up/.18)), near=u-half-.1;
+  f.block(near,u+half+.25,y-.5,y+up,0,out); for(let i=1;i<n;i++) f.block(near-.28*i,near-.28*(i-1),y-.5,y+up*(1-i/n),0,out);
+};
 /** A round stair light behind a cross of wrought iron. */
 const rose=(kit:Kit,f:Wall,u:number,y:number,detail:number)=>{
   kit.material='stone'; f.block(u-.42,u+.42,y-.42,y+.42,0,.04); kit.material='glass'; f.panel(u-.3,u+.3,y-.3,y+.3,.05);
@@ -90,8 +95,17 @@ const greyWall=(kit:Kit,detail:number)=>{
   garden(kit,[[166.6,-506,110.6,106],[164.6,-513.8,111.1,107],[162.6,-517.2,111.3,107.3]],.14,'rubbleGrey'); garden(kit,[[164.9,-519.9,111.1,107.5],[168.9,-521.8,111.1,107.6]],.14,'rubbleGrey');
   garden(kit,[[168.9,-521.8,111.65,107.6],[173.9,-531.4,111.75,107.8],[175,-533.5,111.75,107.8],[177.2,-534.6,111.2,107.8]],.14,'rubbleGrey');
   const a=new Vector3(162.6,0,-517.2), b=new Vector3(164.9,0,-519.9), on=(t:number,y:number)=>a.clone().lerp(b,t).setY(y), out=new Vector3(b.z-a.z,0,a.x-b.x).normalize();
-  garden(kit,[[162.6,-517.2,110.2,107.7],[163.75,-518.55,110.9,107.7],[164.9,-519.9,110.2,107.7]],.03,'doorGreen');
-  kit.material='doorGreen'; kit.beam(on(0,111.1),on(1,111.1),.05,.05,out); if(!detail) for(let i=1;i<24;i++) kit.beam(on(i/24,110.1),on(i/24,111.25),.03,.03,out);
+  garden(kit,[[162.6,-517.2,110.2,107.7],[163.75,-518.55,110.9,107.7],[164.9,-519.9,110.2,107.7]],.03,'ironGreen');
+  kit.material='ironGreen'; kit.beam(on(0,111.1),on(1,111.1),.05,.05,out); if(!detail) for(let i=1;i<24;i++) kit.beam(on(i/24,110.1),on(i/24,111.25),.03,.03,out);
+};
+
+/** White doors and panels in the green frames of the two shop fronts of 4757. The ground of the model stands up to 0.9 m over the floor at the upper shop and lifts its sill: its panels go up by as much, so they come down by themselves when the ground does. */
+const shopPanels=(kit:Kit,f:Wall,y:number,land:readonly [number,number])=>{
+  for(const [u,foot] of [[1.6,-.1],[4.95,-.35]]) {
+    const ground=land[0]+(land[1]-land[0])*(u-1.1)/f.l, top=ground<.5 ? .72 : ground+.42;
+    kit.material='white'; for(const [a,b] of [[-1,-.42],[.42,1]]) f.block(u+a,u+b,y+foot,y+top,-.14,-.035); f.block(u-.34,u+.34,y+foot,y+top+.02,-.14,-.03); for(const s of [-.34,.27]) f.block(u+s,u+s+.07,y+top+.02,y+1.68,-.14,-.03); f.block(u-.34,u+.34,y+1.62,y+1.7,-.14,-.03);
+    kit.material='doorGreen'; for(const s of [-.42,.36]) f.block(u+s,u+s+.06,y+.02,y+1.98,-.1,.04); for(const [a,b] of [[-1.06,-.42],[.42,1.06]]) f.block(u+a,u+b,y+top,y+top+.1,-.1,.03);
+  }
 };
 
 const red=[2.3,5.2,7.25,9.25,12.2] as const, redHalf=[.48,.3,.5,.32,.58] as const;
@@ -201,15 +215,15 @@ const fronts=new Map<number,Front>([
     }}],
   // 4757, nº 11: stone ground floor with two green shop fronts, white above, two long balconies with iron hearts; the garden wall runs on down the lane.
   [837832365,{floors:[2.5,2.9,2.7],
-    rows:{0:[[d(1.6,1.1,2,{glazed:true,colour:'doorGreen',grid:[3,1]}),d(4.95,1.1,2,{glazed:true,colour:'doorGreen',grid:[3,1]}),d(6.83,.34,2,{colour:'ironGreen'})],
-      [roll(1.65,.47,.05,2,.95),roll(4.95,.47,.05,2,.9),roll(6.92,.3,.9,2,.97)],[roll(1.65,.47,.05,2.1,.9),pane(4.95,.47,.05,2.1,[2,1],{frame:'doorGreen'}),roll(6.92,.3,.95,2.1,.97)]]},
+    rows:{0:[[d(1.6,1.1,2,{glazed:true,colour:'doorGreen',grid:[3,1]}),d(4.95,1.1,2,{glazed:true,colour:'doorGreen',grid:[3,1]}),d(6.83,.34,1.55,{colour:'ironGreen'})],
+      [roll(1.65,.47,.05,2,.95),roll(4.95,.47,.05,2,.9),roll(6.92,.3,.9,2,.97)],[roll(1.65,.47,.05,2.1,.9),pane(4.95,.47,.05,2.1,[2,1],{frame:'doorGreen'}),roll(6.92,.3,.95,2.1,.97)]],
+      // the back: the common rule put one more window behind the house next door
+      2:[[],[w(5.61,.5,.91,2.1,{pane:'shutter'})],[w(5.61,.5,.91,2.1)]]},
     look:{wall:'white',band:'stoneOld',wide:.16},
     draw:({kit,side,y,levels,detail})=>{
       const f=side(0);
-      kit.material='stoneOld'; for(const [a,b] of [[0,.48],[2.72,3.83],[6.17,6.45],[7.25,f.l]]) f.block(a,b,y-.9,y+2.05,0,.05); f.block(0,f.l,y+2.02,y+2.3,0,.06);
-      // white doors and panels in the green frames of the two shop fronts
-      kit.material='white'; for(const [u,foot] of [[1.6,-.1],[4.95,-.35]]) { for(const [a,b] of [[-1,-.42],[.42,1]]) f.block(u+a,u+b,y+foot,y+.72,-.1,.02); f.block(u-.34,u+.34,y+foot,y+.74,-.1,.03); for(const s of [-.34,.27]) f.block(u+s,u+s+.07,y+.74,y+1.68,-.1,.03); f.block(u-.34,u+.34,y+1.62,y+1.7,-.1,.03); }
-      kit.material='doorGreen'; for(const u of [1.6,4.95]) { for(const s of [-.42,.36]) f.block(u+s,u+s+.06,y+.02,y+1.98,-.1,.04); for(const [a,b] of [[-1.06,-.42],[.42,1.06]]) f.block(u+a,u+b,y+.72,y+.82,-.1,.03); }
+      kit.material='stoneOld'; for(const [a,b] of [[0,.48],[2.72,3.83],[6.17,6.45],[7.25,f.l]]) f.block(a,b,y-.9,y+2.05,0,.05); for(const [a,b,t] of [[0,.5,2.02],[.5,2.7,2.24],[2.7,6.45,2.02],[7.25,f.l,2.02]]) f.block(a,b,y+t,y+2.3,0,.06);
+      kit.material='doorGreen';
       for(const [a,b] of [[0,.3],[6.35,f.l]]) for(const [p,q] of a ? [[levels[1]-.2,levels[1]+.88],[levels[1]+2.02,levels[2]+.93],[levels[2]+2.12,y+8]] : [[levels[1]-.2,y+8]]) f.block(a,b,p,q,0,.04);
       f.block(0,f.l,levels[2]-.35,levels[2]-.2,0,.06);
       for(const l of [1,2]) {
@@ -226,7 +240,7 @@ const fronts=new Map<number,Front>([
   [2138085395,{floors:[4.9,1.4],
     rows:{0:[[pane(1.25,.46,2.7,4.75,[2,3],{frame:'white'}),d(5.85,.36,4.75,{glazed:true,colour:'white',raisedEntry:true,y0:2.4}),pane(8.75,.46,2.7,4.75,[2,3],{frame:'white'})],[pane(4.3,.4,.1,.65,[2,1],{frame:'white'})]]},
     look:{wall:'yellow',band:'limeCream',wide:.1},
-    draw:({kit,side,y,detail})=>{ const f=side(0); kit.material='white'; f.block(0,.35,y-.4,y+6,0,.05); f.block(f.l-.35,f.l,y-.4,y+6,0,.05); f.block(0,f.l,y+5.6,y+6.05,0,.12); kit.material='limeCream'; f.block(.35,f.l-.35,y+4.8,y+4.9,0,.03); stairs(kit,f,5.85,.55,y,2.4); greyWall(kit,detail); }}],
+    draw:({kit,side,y,detail})=>{ const f=side(0); kit.material='white'; f.block(0,.35,y-.4,y+6,0,.05); f.block(f.l-.35,f.l,y-.4,y+6,0,.05); f.block(0,f.l,y+5.6,y+6.05,0,.12); kit.material='limeCream'; f.block(.35,f.l-.35,y+4.8,y+4.9,0,.03); sideStairs(kit,f,5.85,.55,y,2.4,1.25); greyWall(kit,detail); }}],
   // 4590: a blank wall to the lane with three slits.
   [1580241086,{floors:[4.5],rows:{2:[[]],5:[[]]},look:{wall:'white',band:'white',wide:0},
     draw:({kit,side,y})=>{ const f=side(5), m=f.l*.66; kit.material='dark'; for(const s of [-.22,0,.22]) f.block(m+s-.05,m+s+.05,y+1.7,y+2.8,0,.01); for(const u of [.2,.38,.5]) f.block(f.l*u-.1,f.l*u+.1,y+3,y+3.15,0,.01); }}],
@@ -275,8 +289,13 @@ export const nova551House=(h:House):House=>{
   const ring=r.ring && !moved(h,r) ? r.ring(o) : [...o];
   return {...h,outline:ring,floors:r.floors,...(r.floor ? {floor:r.floor} : {}),lidar:{eaves:r.eaves,ridge:r.ridge,compound:{slopes:planes(ring,r.slopes),groups:r.groups,finish:r.finish,caps:r.caps?.(ring)}}};
 };
+/** The front of 4757 with its shop panels at the height of the ground before it. */
+const shopFront=(h:House,f:Front):Front=>{
+  const at=(k:number)=>{ const v=h.land?.[k]; return typeof v==='number' ? v : v?.[0] ?? 0; };
+  return {...f,draw:x=>{ f.draw?.(x); shopPanels(x.kit,x.side(0),x.y,[at(0),at(1)]); }};
+};
 export const nova551=(h:House,look:Look):Look=>{
-  const r=roofs.get(h.seed), f=fronts.get(h.seed);
+  const r=roofs.get(h.seed), f=h.seed===837832365 ? shopFront(h,fronts.get(h.seed)!) : fronts.get(h.seed);
   // The front goes with the walls and the roof: where the floor has left the one written down, all three keep the common rule.
   if(!onFloor(h,r?.was ?? frontOnly[h.seed]) && !(r?.floor!==undefined && onFloor(h,r.floor))) return look;
   return f && h.outline ? dress(r?.ring && !moved(h,r) ? {...h,outline:r.ring(h.outline)} : h,look,{...f,follow:true}) : look;

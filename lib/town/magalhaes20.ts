@@ -74,7 +74,11 @@ export function magalhaesNorth(h:House): House {
       [-10.4,57.6,9.6,66.7],[16.9,57,23.9,64.1,41.9],[10.1,64.2,22.7,66.8,42.75],[-33.2,8.9,-26.2,23.7,43.5],
       [-26.5,56.6,-23.7,61.9,45.5],[-23.7,60,-20.3,63.4,42.7],
       [13.6,24.2,26.5,38.8,44.62],[13.6,39.9,26.5,45.9,44.62]]),
-      {ring:[[14.5,14.8],[20.9,14.8],[20.9,10.2],[27.5,10.2],[27.5,21.6],[14.5,21.6]].map(([u,v])=>at(u,v)),plane:[0,0,46.4],finish:'white'}])}],
+      // The plant room is L-shaped. A cap has to be convex, so it is given in two.
+      {ring:box(21.5,8.3,27.3,15.7),plane:[0,0,46.4],finish:'white'},
+      {ring:box(14,15.7,27.5,22.1),plane:[0,0,46.4],finish:'white'},
+      {ring:[[22.1,8.3],[22.1,7.1],[25,4.9],[26.6,4.9],[27.1,8.3]].map(([u,v])=>at(u,v)),plane:[0,0,42.2],finish:'white'}])}],
     // By the laser the storey at 44.5 m reaches the northern wall, and 4 m further south along the avenue than first drawn.
-    roofSteps:[{...h.front.roofSteps[0],box:[9,9.7,27.8,48.3],height:4.29},h.front.roofSteps[1]]}};
+    // The box first drawn on it is the plant room above.
+    roofSteps:[{...h.front.roofSteps[0],box:[9,9.7,27.8,48.3],height:4.29}]}};
 }

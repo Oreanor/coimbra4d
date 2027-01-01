@@ -45,6 +45,19 @@ export const sloped = (w: Wall, p: P, q: P, finish: string, at: readonly (readon
 export const spun = (w: Wall, p: P, q: P, finish: string, u: number, d: number, at: readonly (readonly [number, number])[]) => { const { f, l } = side(w.kit, [p, q]), n = w.detail > 1 ? 6 : 12, ring = ([r, y]: readonly [number, number]) => Array.from({ length: n }, (_, i) => f.at(u - l / 2 + r * Math.cos(2 * Math.PI * i / n), y, d + r * Math.sin(2 * Math.PI * i / n))); w.kit.material = finish; for (let i = 1; i < at.length; i++) w.kit.loft(ring(at[i - 1]), ring(at[i]), [i === 1, i === at.length - 1]); };
 /** A pier of stone with a flat cap. */
 export const pier = (w: Wall, finish: string, a: number, b: number, y0: number, y1: number, d0: number, d1: number) => { w.put(finish, a, b, y0, y1, d0, d1); w.put(finish, a - .05, b + .05, y1, y1 + .1, d0 - .05, d1 + .05); };
+/** A moulding round the house, mitred at its corners: foot and top, and how far it stands out. */
+const moulding = (w: Wall, ring: P[], finish: string, y0: number, y1: number, d: number, from = 0, to = w.l) => { const n = ring.length, way = (i: number) => { const a = ring[(i + n) % n], b = ring[(i + 1) % n]; return Math.atan2(b[1] - a[1], b[0] - a[0]); };
+  const miter = (a: number, b: number) => { let k = Math.abs(b - a); if (k > Math.PI) k = 2 * Math.PI - k; return d * Math.tan(k / 2); }, a = from || -miter(way(w.id - 1), way(w.id)), b = to < w.l ? to : w.l + miter(way(w.id), way(w.id + 1)), { f, l } = side(w.kit, [ring[w.id], ring[(w.id + 1) % n]]), at = (u: number, y: number, o: number) => f.at(u - l / 2, y, o), up = f.out.clone().set(0, 1, 0);
+  w.kit.material = finish; w.kit.quad(at(a, y0, d), at(b, y0, d), at(b, y1, d), at(a, y1, d), f.out); w.kit.quad(at(a, y1, d), at(b, y1, d), at(to, y1, 0), at(from, y1, 0), up); w.kit.quad(at(from, y0, 0), at(to, y0, 0), at(b, y0, d), at(a, y0, d), up.clone().negate());
+  const end = f.at(1, 0, 0).sub(f.at(0, 0, 0)); if (to < w.l) w.kit.quad(at(to, y0, d), at(to, y0, 0), at(to, y1, 0), at(to, y1, d), end); if (from) w.kit.quad(at(from, y0, 0), at(from, y0, d), at(from, y1, d), at(from, y1, 0), end.negate()); };
+/** The boarded gable and the brown lights of a dormer: its middle and half width along the wall, how deep its front stands, the height of its sides and of the gable, and its lights as [from, to] off the middle. */
+const lucarne = (w: Wall, ring: P[], u: number, half: number, v: number, y: number, gable: number, foot: number, lights: readonly (readonly [number, number])[]) => { if (w.detail > 1) return; const wood = 'limeTerra', d = -v, p = ring[w.id], q = ring[(w.id + 1) % ring.length], edges = [-half, ...lights.flat(), half];
+  for (let i = 0; i < edges.length; i += 2) w.put(wood, u + edges[i], u + edges[i + 1], foot, y, d, d + .07); w.put(wood, u - half, u + half, y - .06, y + .05, d, d + .07);
+  for (const [a, b] of lights) { const mid = y - .42, sash = (s: number, e: number, y0: number, y1: number) => { w.put('white', s, e, y0, y1, d, d + .045); w.put('glass', s + .05, e - .05, y0 + .05, y1 - .05, d + .03, d + .05); };
+    w.put(wood, u + a, u + b, mid, mid + .06, d, d + .07); sash(u + a, u + b, mid + .06, y - .06); if (b - a > .7) { sash(u + a, u + (a + b) / 2, foot, mid); sash(u + (a + b) / 2, u + b, foot, mid); } else sash(u + a, u + b, foot, mid); }
+  sloped(w, p, q, 'limeAsh', [[u - half, y + .05, y + .06, d, d + .03], [u, y + .05, y + gable - .02, d, d + .03], [u + half, y + .05, y + .06, d, d + .03]]);
+  if (!w.detail) for (let s = -half + .1; s < half - .05; s += .1) w.put('limeSmoke', u + s, u + s + .015, y + .05, y + gable * (1 - Math.abs(s) / half) - .04, d + .03, d + .04);
+  const over = .16, fall = gable / half * over; for (const k of [-1, 1]) { const ends = [[u + k * (half + over), y - fall - .16, y - fall + .02, d + .03, d + .13], [u, y + gable - .16, y + gable + .02, d + .03, d + .13]] as const; sloped(w, p, q, 'limeSmoke', k < 0 ? ends : [ends[1], ends[0]]); } };
 /** Brown casements: the outer frame and the transom are of bare wood, the sashes stay pale. */
 const wooden = (w: Wall, finish: string) => { if (w.detail < 2) for (const [a, b, y0, y1, pane] of w.cuts) if (pane === 'casement') { for (const u of [a, b - .08]) w.put(finish, u, u + .08, y0, y1, -.08, .01); w.put(finish, a + .08, b - .08, y1 - .08, y1, -.08, .01); w.put(finish, a + .08, b - .08, y0, y0 + .05, -.08, .01); if (y1 - y0 > 1.5) w.put(finish, a + .08, b - .08, y0 + (y1 - y0) * .7, y0 + (y1 - y0) * .7 + .08, -.08, .01); } };
 
@@ -53,7 +66,7 @@ export const entry = (colour: string, more: More = {}): More => ({ colour, raise
 
 /** Nº 16, the white house on the round corner: a low storey to the street that the upper street takes in. */
 const corner: Block = {
-  cuts: { 0: [[2.15, 3.15, 90.4, 91.45, 'casement', STONE], [5.3, 6.3, 89.25, 91.5, 'door', entry('doorRed', STONE)], ...at([2.65, 5.8], .6, 93.25, 95.75, STONE)], 3: at([2.3, 6.6], .55, 93.25, 95.75, STONE).concat([[4.1, 5.2, 92, 95.75, 'door', entry('timber', STONE)]]), 6: [[.1, .97, 93.25, 95.75, 'casement', { frame: 'limeGrey', w: .09 }]] },
+  cuts: { 0: [[2.15, 3.15, 90.4, 91.45, 'casement', STONE], [5.3, 6.3, 89.55, 91.5, 'door', entry('doorRed', STONE)], ...at([2.65, 5.8], .6, 93.25, 95.75, STONE)], 3: at([2.3, 6.6], .55, 93.25, 95.75, STONE).concat([[4.1, 5.2, 92, 95.75, 'door', entry('timber', STONE)]]), 5: [[.185, 1.065, 93.25, 95.75, 'casement', { frame: 'limeGrey', w: .16 }]], 8: [[.185, 1.065, 93.25, 95.75, 'casement', { frame: 'limeGrey', w: .16 }]] },
   skin: (w, v) => { const street = w.id === 0 || w.id > 2; wooden(w, 'doorRed');
     if (w.id === 0) { const q: P = [678.3, -210], g = along(w, v[1], q), dark = 'slateDark';
       // to nº 14: an iron gate with sharp points between two piers, a ball on the stone one
@@ -66,9 +79,12 @@ const corner: Block = {
       sloped(w, p, q, 'tile', [[L - 1.85, 95.05, 95.12, .3, .36], [L, 95.05, 95.12, .3, .36]]); { const { f, l } = side(w.kit, [p, q]); w.kit.material = 'tile'; const P = (u: number, y: number, d: number) => f.at(u - l / 2, y, d); w.kit.quad(P(L - 1.85, 95.12, .36), P(L, 95.12, .36), P(L, 95.42, -.35), P(L - 1.85, 95.42, -.35), f.at(0, 1, 0).sub(f.at(0, 0, 0))); w.kit.quad(P(L - 1.85, 95.05, .3), P(L, 95.05, .3), P(L, 95.05, -.35), P(L - 1.85, 95.05, -.35), f.at(0, 0, 0).sub(f.at(0, 1, 0))); g.put('tile', L - 1.85, L, 95.05, 95.4, -.38, -.33); }
       sloped(w, p, q, wall, ([[5.83, 93.75], [4.8, 93.78], [4, 93.87], [3.3, 94.05], [2.75, 94.3], [2.2, 94.62], [1.68, 95]] as const).map(([u, y]) => [L - u, 91.2, y, -.3, 0] as const));
       pier(g, 'limeDark', L - 6.18, L - 5.83, 91.1, 94.35, -.35, .03); g.put('white', L - 7.5, L - 7.1, 91.1, 94.35, -.3, 0); for (const [a, b] of [[L - 7.1, L - 6.18], [.05, L - 7.5]]) rail(g, 'ironWhite', a, b, 92, -.1, 2.3, .12); }
-    w.put('limeGrey', -.02, w.l + .02, 96.5, 96.75, 0, .12); w.put('white', -.04, w.l + .04, 96.75, 97.02, 0, .26);
-    if (!street) return; if (w.id !== 3) w.put('limeGrey', 0, w.l, 91.75, 91.91, 0, .06); coat(w, 'limeTan', 0, w.l, w.foot, w.id === 3 ? 92.25 : 89.75, .04);
-    if (w.id === 0) w.put('limeGrey', w.l - .4, w.l, 89.75, 96.55, 0, .06); if (w.id === 3) { w.put('limeGrey', 0, .4, 92.25, 96.55, 0, .06); w.put('limeGrey', 4, 5.3, 91.75, 92, 0, .3); w.put('dark', 5.75, 6.45, 91.7, 92.1, .04, .06); } if (w.id === 6) { w.put('dark', .15, .9, 90.65, 91.4, 0, .02); for (let u = .2; u < .9; u += .14) w.put('iron', u, u + .03, 90.65, 91.4, .02, .05); } },
+    // two thin mouldings, a strip of plain wall, and under the tiles the heavy ochre cornice in three shelves
+    // (on the two other walls they only turn the corner)
+    const run = [w.id === 2 ? w.l - .4 : 0, w.id === 1 ? .4 : w.l] as const; for (const [y0, y1, d] of [[96.32, 96.4, .05], [96.46, 96.54, .09]]) moulding(w, v, 'limeGrey', y0, y1, d, ...run); for (const [y0, y1, d] of [[96.76, 96.9, .07], [96.9, 97.06, .17], [97.06, 97.2, .28]]) moulding(w, v, 'limeFaded', y0, y1, d, ...run);
+    if (w.id === 0) lucarne(w, v, 2.67, .6, .3, 98.85, .65, 97.6, [[-.4, .4]]); if (w.id === 3) lucarne(w, v, 4.6, .9, .3, 98.75, .8, 97.6, [[-.7, -.13], [.13, .7]]);
+    if (!street) return; if (w.id !== 3) moulding(w, v, 'limeTan', 91.5, 91.72, .03); coat(w, 'limeTan', 0, w.l, w.foot, w.id === 3 ? 92.25 : 89.75, .04);
+    if (w.id === 0) w.put('limeGrey', w.l - .4, w.l, 89.75, 96.55, 0, .06); if (w.id === 3) { w.put('limeGrey', 0, .4, 92.25, 96.55, 0, .06); w.put('limeGrey', 4, 5.3, 91.75, 92, 0, .3); w.put('dark', 5.75, 6.45, 91.7, 92.1, .04, .06); } if (w.id === 8) { w.put('limeGrey', .02, 1.23, 90.5, 91.5, 0, .04); w.put('dark', .175, 1.075, 90.68, 91.43, .04, .05); if (w.detail < 2) { for (let u = .2; u < 1.06; u += .12) w.put('iron', u, u + .03, 90.68, 91.43, .05, .07); for (const y of [90.86, 91.05, 91.24]) w.put('iron', .175, 1.075, y, y + .03, .05, .07); } } },
 };
 /** Nº 5, cream, with its garage and two balconies one over the other. */
 const cream: Block = {
@@ -78,8 +94,11 @@ const cream: Block = {
 /** Nº 14, flats of the 1980s: loggias with weathered dark boards for rails across the whole front. */
 const flats: Block = {
   cuts: { 0: [...[91.95, 94.65].flatMap((y) => [[.3, 3.3], [3.45, 6.4], [6.55, 9.5], [9.65, 12.65]].map(([a, b]): Cut => [a, b, y, y + 2.15, 'dark', { recess: 1.3 }])), [.3, 5.4, 89.1, 91.35, 'dark', { recess: 1.3 }], [5.6, 6.9, 89.02, 91.35, 'door', entry('doorGreen', { recess: 1 })], [7.1, 12.65, 89.1, 91.35, 'dark', { recess: 1.3 }], ...at([8.6, 11.1], .65, 87.55, 88.25, {}, 'plain')],
-    1: [...at([5], .5, 90.2, 90.9, {}, 'plain'), ...at([5], .5, 93, 93.7, {}, 'plain'), ...at([5], .5, 95.7, 96.4, {}, 'plain')], 3: [93, 95.7].flatMap((y) => at([8.2, 9.7, 11.2], .45, y, y + .55, {}, 'plain')) },
+    1: [...at([5], .5, 90.2, 90.9, {}, 'plain'), ...at([5], .5, 93, 93.7, {}, 'plain'), ...at([5], .5, 95.7, 96.4, {}, 'plain')] },
   skin: (w, v) => { const concrete = 'limeSmoke', board = 'plasterDark', back = (a: number, b: number, y0: number, y1: number, glass: readonly [number, number, number][]) => { w.put('white', a - .05, b + .05, y0 - .05, y1 + .05, -1.24, -1.2); for (const [p, q, low] of glass) w.put(low ? 'glass' : 'limeAsh', p, q, y0 + low, y1 - .2, -1.2, -1.15); };
+    if (w.id === 3) { // the wall to the gardens: narrow slits four by four, and a slender flue with two mouths under a flat lid
+      if (w.detail < 2) { for (const [y0, y1, us] of [[99.05, 99.72, [6.9, 8.5, 10.35]], [96.42, 97.02, [6.9, 8.52]]] as const) for (const u of us) for (let i = 0; i < 4; i++) w.put('dark', u + i * .235, u + i * .235 + .135, y0, y1, 0, .012); for (const u of [5.14, 5.48]) w.put('dark', u, u + .18, 101.4, 101.66, -.02, 0); }
+      w.put('limeDark', 4.96, 5.84, 101.75, 101.84, -.83, .05); return; }
     if (w.id) { w.put(concrete, 0, w.l, 96.75, 97, 0, .2); return; }
     { // to nº 6: a green gate of ribbed sheet deep in the drive, its wall, a pier with a vase, and low blue gates before the lawn
       const p = v[1], q: P = [691.1, -194.9], g = along(w, p, q), L = Math.hypot(v[2][0] - p[0], v[2][1] - p[1]), t: P = [(q[0] - p[0]) / g.l, (q[1] - p[1]) / g.l], m: P = [(v[2][0] - p[0]) / L, (v[2][1] - p[1]) / L], on = (a: number, b: number): P => [p[0] + t[0] * a + m[0] * b, p[1] + t[1] * a + m[1] * b];

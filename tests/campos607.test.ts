@@ -15,14 +15,14 @@ const built = (seed: number, detail: 0 | 1 | 2 = 0, year = 2026) => { const kit 
 
 // Wall, then its openings storey by storey, as counted on the Street View. Lights drawn on the wall are not among them.
 const rows: Record<number, [number, number[]]> = { 672513512: [0, [12, 12, 12]], 1910074629: [0, [3, 0, 0, 0]], 2134637981: [0, [4, 4, 4]], 310143005: [0, [3, 3]], 77157852: [0, [4, 4, 4, 4]], 960032403: [0, [3, 2, 2, 2]], 252962189: [0, [0, 4, 2]],
-  1467320704: [0, [7, 6, 6]], 2038264038: [6, [1, 1]], 678656490: [0, [3, 3]], 262501925: [0, [3, 2]], 329394913: [0, [2, 2]], 1759540163: [0, [4, 4, 4, 2]] };
-test('no window or door of the thirteen fronts is lost', () => {
+  1467320704: [0, [7, 6, 6]], 2038264038: [6, [1, 1]], 678656490: [0, [3, 3]], 262501925: [0, [3, 2]], 329394913: [0, [2, 2]], 1759540163: [0, [4, 4, 4, 2]], 1596658768: [3, [0]] };
+test('no window or door of the fourteen fronts is lost', () => {
   assert.deepEqual(campos607Seeds.toSorted(), Object.keys(rows).map(Number).toSorted());
   for (const [seed, [wall, want]] of Object.entries(rows)) assert.deepEqual(openings(new MeshKit(), house(+seed), 2026)[wall].floors.map(r => r.length), want, seed);
 });
 
 test('the round corner of nº 11 has three lights to a floor', () => {
-  assert.deepEqual(openings(new MeshKit(), house(672513512), 2026)[5].floors.map(r => r.length), [3, 3, 3]);
+  const walls = openings(new MeshKit(), house(672513512), 2026); for (const k of [8, 9, 10]) assert.deepEqual(walls[k].floors.map(r => r.length), [1, 1, 1], `${k}`);
 });
 
 test('every material of the street is in the palette, near and far', () => {

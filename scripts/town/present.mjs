@@ -1,9 +1,11 @@
 import { caisSurvey } from '../../lib/town/cais.ts';
+import { REPUBLICA_LANES } from '../../lib/town/republicaLanes.ts';
 import { onFloor } from '../../lib/town/sameFloor.ts';
 import { adroJoins } from './adroSaragoca.mjs';
 import { pintoAbreuPodium } from './pintoAbreu.mjs';
 import { applyReviewedFacades } from './reviewedFacades.mjs';
 import { ownSurvey } from './volumes.mjs';
+import { surveys } from './surveys.mjs';
 import { readOutlines } from './outlines.mjs';
 import { outlineSeed } from './plots.mjs';
 import { builtWallColours } from './walls.mjs';
@@ -43,7 +45,8 @@ export function present(town) {
     if (state !== 'built' || traced.has(way) || ids.has(id)) continue;
     town.streets.push({ id, from: 2026, kind: 'road', trust: 'known',
       source: '© OpenStreetMap contributors, way ' + way + ', 25 Dec 2026. Physical busway, service may not yet be open.',
-      width: lanes === '2' ? 7 : 3.5, line });
+      // (round the Praça da República laid by its kerbs, see the file)
+      width: REPUBLICA_LANES[way]?.width ?? (lanes === '2' ? 7 : 3.5), line: REPUBLICA_LANES[way]?.line ?? line });
   }
   const lots = new Map(town.houses.map(h => [h.seed, h]));
   for (const { seed, anchor, podium, towers } of read('../../data/upper-floors.json')) {
@@ -139,22 +142,12 @@ export function present(town) {
   if (salvador && !salvador.front && JSON.stringify(salvador.outline?.slice(1,3))==='[[-35,-46.7],[-34.1,-50.4]]' &&
       !salvador.open?.includes(1)) salvador.open = [1,...(salvador.open ?? [])];
   // Only supersede the exact coarse fit used for the courtyard and uphill surveys.
-  const surveys = [
-    ...read('../../sites/coimbra-timeline/data-in/luz-court-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/couraca-da-estrela-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/corpo-rise-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/olimpio-matematica-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/matematica-apostolos-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/sota-esteireiros-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/azeiteiras-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/sargento-romal-poco-2026.json'),
-    ...read('../../sites/coimbra-timeline/data-in/becos-2026.json'),
-  ];
+  // (scripts/town/surveys.mjs; plots.mjs keeps these houses on the outlines they were measured on)
   const off = [];
   // Eaves and ridge alone, without a plane: the automatic fit, which every new reading of the laser moves by some centimetres
   // or drops. A survey by hand goes before it, whatever its numbers. Seven fronts were lost that way without a word, 31.12.2026.
   const coarse = roof => !roof || Object.keys(roof).every(k => ['eaves','ridge','previous'].includes(k));
-  for (const {seed,outline,floor,profile,baseline,sourceFloors,floors,facade} of surveys) {
+  for (const {seed,outline,floor,profile,baseline,sourceFloors,floors,facade} of surveys()) {
     const h=lots.get(seed);
     // A roof detail taken from a similar house gives way to a survey of
     // this one, whether or not it had arrived when the survey was made.

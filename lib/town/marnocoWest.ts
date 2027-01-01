@@ -1,0 +1,252 @@
+import type { Front } from './castro479.ts';
+import type { P } from './city.ts';
+import { arc, band } from './evenBand.ts';
+import { d, w } from './flores483.ts';
+import type { Hole } from './houses.ts';
+import { axes, prism, upright } from './machado613.ts';
+import { garden } from './milagreLane552.ts';
+import { along, archBand, balusters, blind, boxBalcony, boxes, clad, CUT, eave, frame, ironBalcony, leaf, light, on, paling, PLAIN, plot, row, skin, inward, stack, steps, WHITE, type Kit, type Roof, type Wall } from './marnocoParts.ts';
+import { between, ribbonOf } from './marnocoEast.ts';
+
+// Avenida Marnoco e Sousa, 2026 (ticket 662), from nº 33 down to nº 1: two villas in the south manner, blocks of flats, the white fronts of the forties.
+// See dossiers/today/avenida-marnoco-e-sousa/662.md.
+
+// The front of 1676 stands 1.4 m before the strip at its left end.
+const S1676 = axes([602.1, 616.4], [589.4, 623.2], [600, 632]);
+const DECO15: P[] = [S1676(0, 1.4), S1676(1.7, 1.4), S1676(1.7, 0), [589.4, 623.2], [596.7, 636], [601.7, 633.2], [604, 636.9], [610.3, 633.7], [602.6, 619.6], [604, 619.1]];
+
+const YARD: Front['look'] = { wall: 'limeOld', wide: 0, base: undefined };
+/** A back building of which only the roof is known: plain walls. */
+const plain = (sides: number, height: number, wall = 'limeOld'): Front => ({ floors: [height], rows: Object.fromEntries(Array.from({ length: sides }, (_, i) => [i, [[]]])), look: { ...YARD, wall } });
+/** A head of stone in the shape of an ogee over a window. */
+const ogee = (kit: Kit, f: Wall, u: number, half: number, y: number, up: number, colour: string) => {
+  kit.material = colour; const line: (readonly [number, number])[] = [], n = 20, h = (q: number) => q > .8 ? .35 : q > .62 ? .35 + .1 * (.8 - q) / .18 : q > .3 ? .5 + .3 * Math.sqrt(Math.max(0, 1 - ((q - .3) / .32) ** 2)) : .8 + .2 * (1 - q / .3) ** 1.6;
+  for (let i = 0; i <= n; i++) { const x = -1 + 2 * i / n; line.push([u + x * half, y + up * h(Math.abs(x))]); } band(kit, f, line.map(([x]) => [x, y] as const), line, 0, .07);
+};
+const steppedWall = (kit: Kit, p: P, q: P, parts: readonly (readonly [number, number, number, number])[], half: number, colour: string, cap = '') => { for (const [a, b, top, foot] of parts) { garden(kit, along(p, q, [[a, top, foot], [b, top, foot]]), half, colour); if (cap) garden(kit, along(p, q, [[a, top + .08, top], [b, top + .08, top]]), half + .05, cap); } };
+/** A square pier of a garden wall with its cap. */
+const post = (kit: Kit, p: P, q: P, s: number, half: number, foot: number, top: number, colour: string) => { const [[x, z]] = along(p, q, [[s, 0, 0]]), box = (c: number): P[] => [[x - c, z - c], [x + c, z - c], [x + c, z + c], [x - c, z + c]]; prism(kit, box(half), foot, top, colour, colour); prism(kit, box(half + .07), top, top + .12, colour, colour, colour); };
+/** A rail with rings in it, as on the white fences of the forties. */
+const ringed = (kit: Kit, p: P, q: P, a: number, b: number, low: number, top: number, iron: string, detail: number) => {
+  const [[x0, z0], [x1, z1]] = along(p, q, [[a, 0, 0], [b, 0, 0]]); if (detail > 1) return; upright(kit, [x0, z0], [x1, z1], low, top, iron, detail); if (detail) return;
+  const f = on(kit, [[x0, z0], [x1, z1], [(x0 + x1) / 2 + (z1 - z0), (z0 + z1) / 2 - (x1 - x0)]], 0), m = (low + top) / 2, n = Math.max(1, Math.round((b - a) / 1.5)); kit.material = iron;
+  for (let i = 0; i < n; i++) for (const r of [.3, .15]) for (const [s, t] of [[0, Math.PI], [Math.PI, 2 * Math.PI]]) band(kit, f, arc((b - a) * (i + .5) / n, m, r - .035, s, t, 7), arc((b - a) * (i + .5) / n, m, r, s, t, 7), -.03, .03, false);
+};
+
+const GREEN = 'limeOlive', CREAM = 'limeCream', CONCRETE = 'limeDark';
+const WHITEBLIND: Partial<Hole> = { ...PLAIN, rollerFinish: 'limeOld' };
+/** A window of 2308 with a round head, its blind down. */
+const round33 = (u: number, half: number, y0: number, y1: number): Hole => blind(u, half, y0, y1, .98, { ...WHITEBLIND, rise: half * .8, own: true });
+const flat = (levels: readonly number[], us: readonly number[], half: number, y0: number, y1: number, more = WHITE) => levels.map(() => row(us, half, y0, y1, more));
+
+export const west = new Map<number, Front>([
+  // 978, nº 37. Brick and white render under broad dark tiles; stone at the corners, a room over the middle with a roof of its own.
+  [2087101894, { floors: [3.55, 3.28], rows: {
+      0: [[], [blind(2.2, 1, .7, 2.1, .9), blind(7.2, 1.5, .2, 2.3, .9), d(11.6, .7, 2.2, { glazed: true, colour: 'limeIce' })]], 1: [[], []], 2: [[], [leaf(.95, .5, .25, 2.3, 'limeIce'), blind(3.6, 1, 1.95, 2.95, .95)]], 3: [[], row([3.5, 7.5, 11.5], .7, 1, 2.3, PLAIN)], 4: [[], row([2.2, 6.6], .7, 1, 2.3, PLAIN)], 5: [[], []], 6: [[], []], 7: [[], []], 8: [[], row([3], .7, 1, 2.3, PLAIN)], 9: [[], row([4, 9, 14], .7, 1, 2.3, PLAIN)] },
+    look: { wall: 'brickOrange', band: 'limeIce', wide: .05, base: undefined, frame: 'ironWhite' },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0), ring = Array.from({ length: 10 }, (_, k) => side(k).point(0)); eave(kit, ring, .9, 108.72, 108.95, 'limeIce', 'white', 'tileOld'); eave(kit, ring, .98, 108.95, 109.08, 'tileOld');
+      clad(kit, side(9), boxes([[], row([4, 9, 14], .7, 1, 2.3, PLAIN)], levels), 0, side(9).l, 102.5, 109, .05, 'limeIce'); f.block(0, 1, 103, 109, 0, .05);
+      kit.material = 'stoneOld'; for (const [k, u] of [[0, 0], [0, 13.75], [2, 5.4], [9, 17.4]] as const) for (let y = 103.2; y < 108.6; y += .46) side(k).block(u, u + (Math.round((y - 103.2) / .46) % 2 ? .62 : .5), y, y + .42, 0, .1);
+      // the room over the middle
+      const top = plot(f, 4.6, 9.75, -11.3, -.08), g = on(kit, top, 0); eave(kit, top, .95, 112.02, 112.24, 'limeIce', 'white', 'tileOld'); eave(kit, top, 1.03, 112.24, 112.37, 'tileOld'); skin(kit, top, 108.6, (x, z) => { const v = inward(f, x, z)[1]; return Math.min(112.1 + .36 * v, 115.5 - .27 * v) - .03; }, 'brickOrange'); kit.material = 'stoneOld'; for (const u of [-.05, 4.7]) for (let y = 109.3; y < 111.9; y += .44) g.block(u, u + (Math.round((y - 109.3) / .44) % 2 ? .5 : .42), y, y + .4, 0, .1);
+      light(kit, g, 2.57, 1.5, 110.35, 111.55, { cols: 2, drop: .96, out: .05 }); kit.material = 'limeIce'; g.block(.97, 4.17, 110.2, 110.33, 0, .1);
+      stack(kit, ...f.point(8.9, -6.3), .36, 113.6, 115, 'brickOrange'); stack(kit, ...f.point(1, -12.4), .36, 110.2, 112.6, 'brickOrange');
+      // the terrace on the street: rough stone, a panel of white between two courses, a gate, the stair up to the door
+      const A: P = [635, 577], B: P = [668, 565], C: P = [677.5, 561.8]; garden(kit, along(A, B, [[20.1, 104.85, 102.2], [36, 104.85, 103]]), .22, 'stoneOld'); garden(kit, along([634.95, 576.85], [667.95, 564.85], [[20.1, 105.6, 104.8], [35.9, 105.7, 104.8]]), .45, 'hedge');
+      { const s = on(kit, [A, B, [650, 560]], 0); kit.material = 'white'; s.slab(20.3, 35.2, 103.35, 104.35, .2, .28); kit.material = 'stoneOld'; s.slab(20.1, 36, 104.72, 104.88, -.3, .3); }
+      garden(kit, [[669.5, 564.5, 104, 102.9], [670.6, 564.1, 104, 102.9]], .05, 'ironWhite'); for (const q of [[669.2, 564.6], [670.9, 564]] as P[]) post(kit, q, [q[0] + 1, q[1]], 0, .24, 102.8, 104.4, 'stoneOld'); garden(kit, [[671.1, 563.9, 104.5, 103], [C[0], C[1], 104.6, 103.3]], .2, 'stoneOld');
+      steps(kit, side(2), .95, .75, 0, 4.6, 105.95, 103.4, 15, 'stoneOld', detail); kit.material = 'stoneOld'; for (const u of [.05, 1.75]) side(2).slab(u, u + .16, 102.8, 105, .1, 4.5);
+    } }],
+  // 2308, nº 33. An olive villa with a square tower at the corner, pairs of round-headed windows, a balcony of cast iron on brackets.
+  [825981177, { floors: [3.5, 3.7, 3.5, 2.71], rows: {
+      0: [[], [blind(2, .42, .6, 2.75, .6, WHITEBLIND), blind(3.35, .42, .6, 2.75, .6, WHITEBLIND), blind(6.45, .45, .6, 2.75, .7, WHITEBLIND), blind(9.4, .5, .6, 2.75, .7, WHITEBLIND)], [round33(2.05, .5, 1, 2.6), round33(3.35, .5, 1, 2.6), round33(6.45, .46, 1, 2.6), round33(9.4, .5, 1, 2.6)], []],
+      1: [[], [], [], []], 2: [[], [blind(4.05, .42, .6, 2.6, .8, WHITEBLIND)], [blind(3.05, 1.35, .1, 2.75, .96, { ...WHITEBLIND, grid: [3, 1] })], [blind(3.05, 1.35, .25, 2.25, .97, { ...WHITEBLIND, grid: [3, 1] })]],
+      3: [[], row([2.2, 5, 9, 12], .45, .6, 2.6, WHITE), [blind(2.1, .5, .8, 2.6, .5, WHITEBLIND), blind(4.9, .5, .8, 2.6, .5, WHITEBLIND), blind(9, .5, .8, 2.6, .5, WHITEBLIND), blind(12, .5, .8, 2.6, .5, WHITEBLIND)], [blind(3.5, 1.1, .5, 2.1, .6, { ...WHITEBLIND, grid: [3, 1] })]],
+      4: [[], row([2.5, 6.2], .45, .6, 2.6), row([2.5, 6.2], .45, .8, 2.6), []], 5: [[], [], [], []], 6: [[], row([2, 5.4], .45, .6, 2.6), row([2, 5.4], .45, .8, 2.6), []], 7: [[], row([2.4, 7.2], .45, .6, 2.6), row([2.4, 7.2], .45, .8, 2.6), []] },
+    look: { wall: GREEN, band: CREAM, wide: .1, base: ['limeGrey', .9], frame: 'ironWhite' },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0), t = side(2), [, , two, three] = levels;
+      for (const k of [0, 4, 5, 6, 7]) { const s = side(k); kit.material = CREAM; s.block(-.08, s.l + .08, 111.95, 112.15, 0, .08); s.slab(-.3, s.l + .3, 112.4, 112.62, -.1, .36); s.block(-.1, s.l + .1, 112.22, 112.4, 0, .18); }
+      for (const k of [0, 1, 2, 3, 4, 7]) { kit.material = CREAM; side(k).block(0, side(k).l, two - .15, two, 0, .05); }
+      const box = plot(t, 0, t.l, -7.2, 0); for (let k = 0; k < 4; k++) { const s = on(kit, box, k); kit.material = CREAM; s.block(-.06, s.l + .06, 114.72, 114.9, 0, .07); s.slab(-.3, s.l + .3, 115.18, 115.4, -.1, .36); s.block(-.1, s.l + .1, 115.02, 115.18, 0, .18); }
+      skin(kit, box, 112, () => 115.26, GREEN, [0, 1]); eave(kit, box, .4, 115.4, 115.5, 'tileOld');
+      for (const u of [2.05, 3.35, 6.45, 9.4]) { archBand(kit, f, u, two + 2.6, u < 4 ? .55 : .52, .16, CREAM, detail, 0, .08, .8); kit.material = CREAM; f.block(u - .72, u + .72, two + .84, two + .97, 0, .12); }
+      { kit.material = CREAM; const line = Array.from({ length: 9 }, (_, i) => 1.5 + 3.1 * i / 8), h = (x: number) => .35 * (1 - ((x - 3.05) / 1.55) ** 2); band(kit, t, line.map(x => [x, two + 2.78] as const), line.map(x => [x, two + 2.9 + h(x)] as const), 0, .1); }
+      ironBalcony(kit, t, 1.05, 5.3, .95, two + .02, detail, { slab: 'stoneOld', brackets: 4, high: 1 }); ironBalcony(kit, t, 1.65, 4.45, .18, three + .22, detail, { slab: 'stoneOld', thick: .1, high: .6 });
+      const dorm = plot(f, 5.6, 7.1, -3.2, -1.1), q = on(kit, dorm, 0); prism(kit, dorm, 112.7, 114.55, CREAM, 'tileOld'); light(kit, q, .75, .5, 113.35, 114.35, { drop: .5 }); { const a = q.point(-.2, .2), b = q.point(1.7, .2), c = q.point(1.7, -2.6), e = q.point(-.2, -2.6), m = q.point(.75, .2), n = q.point(.75, -2.6); prism(kit, [a, m, n, e], 114.55, 114.68, 'tileOld', 'tileOld'); prism(kit, [m, b, c, n], 114.55, 114.68, 'tileOld', 'tileOld'); }
+      stack(kit, 645.6, 548.7, .4, 114, 116.1, GREEN);
+      const A: P = [635, 577], B: P = [668, 565]; paling(kit, along(A, B, [[-5, 102.75, 100.2], [3.4, 102.78, 100.9]]), detail, { wall: 'limeDark', high: 1, pier: '', half: .2 }); paling(kit, along(A, B, [[4, 102.8, 101], [11.7, 102.85, 101.7]]), detail, { wall: 'limeDark', high: 1, pier: '', half: .2 }); paling(kit, along(A, B, [[17, 102.95, 102.2], [18.2, 102.95, 102.3]]), detail, { wall: 'limeDark', high: .8, pier: '', half: .2 });
+      for (const [s, top] of [[3.7, 104.7], [12, 104.2], [15.8, 104.1], [16.9, 104.05], [18.5, 103.95], [19.9, 103.9]] as const) post(kit, A, B, s, .24, 101, top, 'stoneOld');
+      paling(kit, along(A, B, [[12.2, 102.6, 101.8], [15.6, 102.7, 102]]), detail, { wall: 'limeDark', high: 1, pier: '', half: .2 }); paling(kit, along(A, B, [[16.05, 102.9, 102.1], [16.7, 102.9, 102.1]]), detail, { gate: true, high: 1, pier: '', sheet: 'iron' }); paling(kit, along(A, B, [[18.75, 102.9, 102.3], [19.7, 102.9, 102.3]]), detail, { gate: true, high: .7, pier: '', sheet: 'iron' });
+    } }],
+  // 1520, nº 27. The white villa in the manner of the south: ogee heads of stone over green blinds, a terrace of stone with a pergola, the tall chimney at the corner.
+  [40144373, { floors: [3.2, 2.9, 2.8, 4.06], rows: {
+      0: [row([3, 8, 12], .5, .9, 2.1), ...flat([1, 2], [3, 8, 12], .5, .9, 2.2), []], 1: [[], row([3, 8], .5, .9, 2.1), row([3, 8], .5, .9, 2.2), row([3, 8], .5, .9, 2.2)], 2: [[], [], [], []], 3: [[], [], [w(1.1, .6, .2, 1.7, { pane: 'shutter', colour: 'timberDark' })], [w(1.1, .7, .9, 2.3, { pane: 'casement', frame: 'doorGreen', grid: [2, 1] })]],
+      4: [[], [], [], [{ u: 1.2, half: .95, y0: .35, y1: 2.5, pane: 'loggia', own: true, colour: 'white' }]], 5: [[], [], [], [w(2.42, 1.05, .65, 2.15, { frame: 'doorGreen', pane: 'shutter', colour: 'doorGreen' })]], 6: [[], [], [], []],
+      7: [[], [], [w(1.45, .3, .8, 1.6, { pane: 'casement', frame: 'ironWhite', grille: 'diamond', own: true })], [w(1.12, .6, .05, 2.2, { frame: 'doorGreen', pane: 'casement', grid: [2, 1] })]], 8: [[], [], [], [w(1.9, .5, .9, 2.2, WHITE)]], 9: [[], [], [], []], 10: [[], [], row([2.5, 6.2], .55, .7, 2.1, WHITE), row([2.5, 6.2], .5, .9, 2.2, WHITE)], 11: [[], [], [], []], 12: [[], row([2], .5, .9, 2.1), row([2], .5, .9, 2.2), []] },
+    look: { wall: 'white', band: 'stone', wide: .08, base: undefined, frame: 'ironWhite', loggiaOpen: true },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(7), g = side(5), three = levels[3], stone = 'stoneAnca', y = 103.45;
+      kit.material = stone; for (const s of [-1, 1]) g.block(Math.min(2.42 + s * 1.05, 2.42 + s * 1.5), Math.max(2.42 + s * 1.05, 2.42 + s * 1.5), three + .6, three + 2.15, 0, .07); g.block(.7, 4.14, three + .42, three + .62, 0, .16); ogee(kit, g, 2.42, 1.5, three + 2.15, 1.35, stone);
+      kit.material = stone; for (const s of [-1, 1]) f.block(Math.min(1.12 + s * .6, 1.12 + s * .88), Math.max(1.12 + s * .6, 1.12 + s * .88), three, three + 2.2, 0, .07); ogee(kit, f, 1.12, .88, three + 2.2, 1.05, stone);
+      // the terrace with its room below, the lower wall with the beams of the pergola
+      prism(kit, plot(f, .85, 3.6, 0, 2.3), 98, y + .4, stone, 'stoneOld'); prism(kit, plot(f, 3.6, 9.6, 0, 1.9), 98, 103.3, stone, 'stoneOld'); kit.material = 'doorGreen'; for (let u = 3.8; u < 9.9; u += .75) { f.slab(u - .05, u + .05, 103.42, 103.6, -.1, 2.3); } f.slab(3.5, 9.9, 103.3, 103.42, 1.5, 1.62);
+      kit.material = 'dark'; f.slab(1.35, 2.05, 101.5, 102.6, 2.3, 2.32); if (detail < 2) { upright(kit, f.point(1.35, 2.36), f.point(2.05, 2.36), 101.5, 102.6, 'iron', detail); upright(kit, f.point(.95, 2.2), f.point(3.5, 2.2), y + .42, y + 1.25, 'iron', detail); upright(kit, f.point(3.5, 2.2), f.point(3.5, .05), y + .42, y + 1.25, 'iron', detail); }
+      kit.material = stone; g.block(.05, 1.6, 101.3, 102.9, 0, .08);
+      { const s = side(4); light(kit, s, 1.2, .6, three + .4, three + 2.3, { frame: 'doorGreen', out: -1.06 }); if (detail < 2) upright(kit, s.point(.25, .04), s.point(2.15, .04), three + .38, three + 1.2, 'iron', detail); }
+      // the edge of green glazed tiles, the chimney in two steps with its roof
+      for (const k of [1, 2, 3, 4, 5, 6, 7]) { const s = side(k), low = k === 7 ? 1.2 : 0; for (let i = 0; i < (low ? 4 : 1); i++) { const a = s.l * i / (low ? 4 : 1), b = s.l * (i + 1) / (low ? 4 : 1), dy = low ? -low * Math.max(0, (i - 1) / 3) : 0; kit.material = 'tileGreen'; s.slab(a - .1, b + .1, 107.78 + dy, 107.92 + dy, -.05, .3); } }
+      prism(kit, plot(f, 6.7, 7.75, -.8, .2), 103, 108.7, 'white', 'white'); prism(kit, plot(f, 6.85, 7.65, -.7, .1), 108.7, 109.75, 'white', 'white'); prism(kit, plot(f, 6.65, 7.85, -.9, .3), 109.75, 109.9, 'tileOld', 'tileOld', 'tileOld'); kit.material = 'dark'; f.slab(7.1, 7.4, 108.9, 109.5, .1, .12); stack(kit, 652.4, 594.5, .25, 107.8, 109.4, 'limeDark');
+      const A: P = [650, 581], B: P = [636, 590], E: P = [658.5, 575.6]; for (const [a, b, top, foot] of [[.3, 3.1, 101.65, 98.9], [4.1, 7.1, 101.6, 98.5], [8, 10.9, 101.2, 98.1], [13.2, 16.6, 101.3, 97.6]]) { garden(kit, along(A, B, [[a, top, foot], [b, top, foot]]), .18, 'limeSmoke'); ringed(kit, A, B, a, b, top + .05, top + .62, 'limeDark', detail); }
+      for (const [s, top] of [[3.6, 102.25], [7.55, 102.2], [11.35, 101.85], [13, 101.85]]) { garden(kit, along(A, B, [[s - .45, top, 97.8], [s + .45, top, 97.8]]), .25, 'limeSmoke'); } ringed(kit, A, B, 11.85, 12.55, 99.4, 101.75, 'limeDark', detail); garden(kit, [[E[0], E[1], 102.2, 99.6], [A[0] + .3, A[1] - .2, 102.1, 99]], .2, 'limeSmoke');
+    } }],
+  // 579, nº 31. A cream block of three storeys: the loggias at either end, the entry in a frame of stone.
+  [357802657, { floors: [3.8, 2.9, 3.35], rows: {
+      0: [[{ u: 3.6, half: 3.35, y0: 1.2, y1: 3.45, pane: 'loggia', own: true, colour: 'limeCream' }, w(8.95, .24, 1.7, 2.8, { ...PLAIN, grid: [1, 1], grille: 'grid' }), leaf(10.7, .55, 1.2, 3.1, 'dark', { glazed: true }), w(12.5, .24, 1.7, 2.8, { ...PLAIN, grid: [1, 1], grille: 'grid' }), { u: 18.65, half: 3.35, y0: 1.2, y1: 3.45, pane: 'loggia', own: true, colour: 'limeCream' }],
+        ...[1, 2].map(i => [{ u: 3.6, half: 3.35, y0: .05, y1: i === 1 ? 2.45 : 2.75, pane: 'loggia', own: true, colour: 'limeCream' } as Hole, i === 1 ? w(9.3, .6, .85, 1.95, { pane: 'casement', frame: 'timberHoney', grid: [2, 1] }) : w(9.3, .6, .75, 1.85, PLAIN), i === 1 ? blind(12.25, .6, .85, 1.95, 1) : w(12.25, .6, .75, 1.85, PLAIN), { u: 18.65, half: 3.35, y0: .05, y1: i === 1 ? 2.45 : 2.75, pane: 'loggia', own: true, colour: 'limeCream' } as Hole])],
+      ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(k => [k, [1, 5, 6, 8, 10, 11, 15].includes(k) ? [0, 1, 2].map(i => row(k === 1 ? [1.9, 5.4] : k === 5 || k === 11 ? [2.6, 5.4, 8.2] : k === 15 ? [2.4, 5.6] : [2, 5.4], .55, i ? .85 : 2, i ? 2 : 3.2, PLAIN)) : [[], [], []]])) },
+    look: { wall: 'limeCream', band: 'limeFaint', wide: .12, base: undefined, frame: 'ironWhite', loggiaOpen: true },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0), ys = [levels[0] + 1.15, levels[1], levels[2]]; eave(kit, Array.from({ length: 16 }, (_, k) => side(k).point(0)), .55, 111.45, 111.66, 'limeOld', 'limeOld', 'tileOld'); eave(kit, Array.from({ length: 16 }, (_, k) => side(k).point(0)), .58, 111.66, 111.74, 'tileOld');
+      for (const [i, y] of ys.entries()) for (const [a, doors] of [[.25, [2.5, 5.5]], [15.3, [15.3 + .5 + .0 + .1, 18.95]]] as const) {
+        const real = a < 1 ? doors : [15.95, 18.95]; for (const u of real) { light(kit, f, u, .72, y + .08, y + 2.15, { out: -1.06, cols: 3, rows: 2, frame: i === 0 || i === 1 ? 'timberHoney' : 'ironWhite', drop: i === 0 ? .45 : 0 }); }
+        kit.material = 'limeOld'; f.slab(a - .1, a + 6.8, y - .32, y + .03, -1.1, .38); if (detail < 2) { upright(kit, f.point(a, .3), f.point(a + 6.7, .3), y + .08, y + .85, 'iron', detail); for (const u of [a, a + 6.7]) upright(kit, f.point(u, 0), f.point(u, .3), y + .08, y + .85, 'iron', detail); }
+      }
+      kit.material = 'limeFaint'; f.block(7.9, 8.15, 102, 105.35, 0, .2); f.block(13.3, 13.55, 102, 105.35, 0, .2); f.slab(7.8, 13.65, 105.3, 105.5, 0, .35); f.block(9.9, 10.13, 102.6, 105.3, 0, .1); f.block(11.27, 11.5, 102.6, 105.3, 0, .1); kit.material = 'stoneOld'; f.slab(8.3, 13.1, 101.5, 102.72, 0, 1.6); steps(kit, f, 10.7, 1.1, 1.6, 3, 102.72, 102.3, 3, 'stoneOld', detail); for (const u of [8.3, 12.95]) f.slab(u, u + .15, 102.7, 103.5, 0, 1.6);
+      stack(kit, ...f.point(7.6, -9), .45, 113.6, 116.3, 'limeCream'); stack(kit, ...f.point(17.8, -9), .45, 113.6, 116.3, 'limeCream');
+      const A: P = [650, 582], B: P = [686, 568]; for (const [a, b, top, foot] of [[6, 15, 102.3, 99.8], [20.4, 29, 102.75, 101.3], [29, 38.5, 103, 102]]) { garden(kit, along(A, B, [[a, top, foot], [b, top + .1, foot]]), .16, 'limeSmoke'); if (detail < 2) { const [p, q] = along(A, B, [[a + .1, 0, 0], [b - .1, 0, 0]]); upright(kit, [p[0], p[1]], [q[0], q[1]], top + .1, top + .65, 'iron', detail); } } for (const [a, b] of [[15, 16.6], [19, 20.4]]) { garden(kit, along(A, B, [[a, 102.95, 100.6], [b, 103, 100.9]]), .35, 'limeSmoke'); garden(kit, along(A, B, [[a + .1, 103.35, 102.9], [b - .1, 103.4, 102.95]]), .28, 'hedge'); } if (detail < 2) { const [p, q] = along(A, B, [[16.7, 0, 0], [18.9, 0, 0]]); upright(kit, [p[0], p[1]], [q[0], q[1]], 102.1, 103, 'iron', detail); }
+    } }],
+  // 1487, nº 45. A low white villa behind trees and a clipped hedge; the upper room with three small windows and a tall chimney.
+  [241921039, { floors: [2.73], rows: Object.fromEntries(Array.from({ length: 18 }, (_, k) => [k, [[0, 2, 3, 5, 6, 7, 9, 13, 14, 15, 16].includes(k) ? row(k === 3 ? [2, 5.4] : k === 0 ? [1.8, 4.7] : k === 2 || k === 9 || k === 13 ? [2.7] : k === 5 ? [2.3] : k === 7 ? [2.6] : [1.5], .5, .9, 2.1) : k === 8 ? row([2.2, 5.3, 8.4], .6, .6, 2.1) : []]])),
+    look: { wall: 'white', band: 'stone', wide: .1, base: undefined, frame: 'ironWhite' },
+    draw: ({ kit, side, detail }) => {
+      const s = side(8), box = plot(s, -2.3, 5.4, -14, -4), g = on(kit, box, 2), e = on(kit, box, 0); for (const u of [2.2, 3.5, 4.8]) { light(kit, g, u, .42, 110.2, 110.95, { cols: 2, out: .05 }); frame(kit, g, u, .42, 110.2, 110.95, 'stone', .09, .09); light(kit, e, u, .5, 109.6, 110.9, { out: .05 }); }
+      skin(kit, box, 106.8, (x, z) => { const v = inward(s, x, z)[1]; return Math.min(109.9 + .36 * v, 113.4 + .4 * 9.9 - .4 * v) - .03; }, 'white');
+      skin(kit, plot(s, -8, -.5, -19, -5.8), 106.8, (x, z) => 112.07 - .1 * inward(s, x, z)[1], 'white', [1, 2, 3]);
+      stack(kit, ...s.point(5, -10.4), .45, 109, 116.2, 'white', 'limeDark');
+      const line = (a: P, b: P, t0: number, t1: number, f0: number, f1: number) => { garden(kit, [[a[0], a[1], t0, f0], [b[0], b[1], t1, f1]], .12, 'white'); garden(kit, [[a[0], a[1], t0 + 1.35, t0], [b[0], b[1], t1 + 1.35, t1]], .4, 'hedge'); };
+      const A: P = [717.5, 560.6], B: P = [686.5, 569.8]; const at = (q: number): P => { const [v] = along(A, B, [[q, 0, 0]]); return [v[0], v[1]]; };
+      line(at(1), at(3.9), 106.85, 106.8, 105, 104.8); line(at(4.8), at(7.9), 106.75, 106.6, 104.8, 104.7);
+      const gate = on(kit, [at(8.67), at(9.89), [706, 575]], 0); if (detail < 2) upright(kit, at(8.7), at(9.85), 105.4, 107.1, 'iron', detail); archBand(kit, gate, .61, 107.5, .75, .5, 'hedge', detail, -.6, .1); post(kit, A, B, 8.33, .33, 104.6, 107.85, 'stoneOld'); post(kit, A, B, 10.28, .38, 104.5, 107.8, 'stoneOld'); post(kit, A, B, 4.35, .42, 104.6, 108.1, 'stoneOld');
+       const cap = (q: number) => 107.8 - .075 * (q - 9), ss = [10.5, 13.1, 16.6, 19.6, 23.1, 26.6, 30];
+      for (let i = 1; i < ss.length; i++) line(at(ss[i - 1] + .2), at(ss[i] - .2), cap(ss[i - 1]) - 1.3, cap(ss[i]) - 1.3, cap(ss[i - 1]) - 2.9, cap(ss[i]) - 2.9); for (const q of ss.slice(1)) post(kit, A, B, q, .2, cap(q) - 2.9, cap(q) - .1, 'stoneOld');
+    } }],
+  // 1025, nº 19. Flats of red brick, boxes and ribs of dark raw concrete, the stair in a tower of concrete.
+  [1839442299, { floors: [3.28, 2.7, 2.7, 2.4, 2.1], rows: {
+      0: [0, 1, 2, 3, 4].map(i => i === 4 ? [] : [blind(2.2, 1.5, .1 + (i ? 0 : .6), i === 3 ? 2.2 : 2.35 + (i ? 0 : .4), .3, { rollerFinish: 'limeOld' }), ...ribbonOf([6.97, 8.6], .48, i ? (i === 1 ? .4 : .75) : .9, i === 3 ? 2.2 : 2.45 + (i ? 0 : .5), [.95, .7, .97, .75][i]), i ? w(12.15, .45, i === 3 ? 1.3 : .6, i === 3 ? 2.05 : 1.5, { ...PLAIN, grid: [1, 1] }) : blind(12.15, .55, .95, 2, 1), blind(14.2, .75, i ? .6 : 1, i === 3 ? 2.2 : 2.3, [.9, .1, .5, .1][i], { own: true }), ...ribbonOf([19.1, 20.65], .5, i ? .5 : .9, i === 3 ? 2.1 : 2.4, [1, .5, .5, .5][i]), blind(24.8, 1.4, .1 + (i ? 0 : .6), i === 3 ? 2.1 : 2.3, .2, { rollerFinish: 'limeOld' })]),
+      1: [0, 1, 2, 3, 4].map(i => i === 4 ? [] : row([4.5, 7.6, 10.6], .32, 1.1, 1.95, { ...PLAIN, grid: [1, 1] })), 2: [0, 1, 2, 3, 4].map(i => i === 4 ? [] : row([2.5, 7], .9, .3, 2.2, PLAIN)), 4: [0, 1, 2, 3, 4].map(i => i === 4 ? [] : row([2, 5.3], .8, .5, 2.2, PLAIN)), 11: [0, 1, 2, 3, 4].map(i => i === 4 ? [] : row([2, 4.8], .4, 1, 2, PLAIN)),
+      ...Object.fromEntries([3, 5, 6, 7, 8, 9, 10].map(k => [k, [0, 1, 2, 3, 4].map(i => i < 4 && (k === 5 || k === 6 || k === 8 || k === 10) ? row([1.5], .5, .8, 2.1, PLAIN) : [])])) },
+    look: { wall: 'brickRed', band: CONCRETE, wide: .05, base: undefined, frame: 'ironWhite' },
+    draw: ({ kit, side, levels }) => {
+      const f = side(0), ys = levels.slice(0, 4), top = 110.9; kit.material = CONCRETE;
+      for (const [a, b, y0, y1, hi] of [[6.35, 9.25, .9, 2.45, top], [18.45, 21.3, .9, 2.4, 109.3]] as const) { between(kit, f, a, b, ys.map((v, i) => v + (i === 3 ? y1 - .25 : i ? y1 : y1 + .5)), ys.map((v, i) => v + (i === 1 ? .4 : .7)), hi, CONCRETE); kit.material = CONCRETE; const m = (a + b) / 2; f.slab(m - .28, m + .28, 98, hi + .35, -.1, .3); f.block(a, a + .16, 98, hi, 0, .1); f.block(b - .16, b, 98, hi, 0, .1); for (const u of [m - 1.15, m + .35]) f.slab(u, u + .85, hi - .75, hi - .1, 0, 1); }
+      kit.material = 'brickRed'; f.slab(19.2, 26.8, 108.64, 109.2, -.25, .02); side(1).slab(0, side(1).l, 108.4, 109.2, -.25, .02);
+      // boxes of the balconies at both ends
+      for (const [i, y] of ys.entries()) { const z = i ? y : y + .6; boxBalcony(kit, f, .05, 4.4, 1.7, z, 1, CONCRETE); if (i < 3 || true) { boxBalcony(kit, f, 22.9, 26.75, 1.5, z, 1, CONCRETE); } } kit.material = CONCRETE; f.slab(.05, 4.4, 108.95, 110.25, 0, 1.7); f.slab(22.9, 26.75, 107.95, 109, 0, 1.5);
+      f.slab(11.6, 13, 109, 109.7, 0, 1.1); f.block(11.5, 15.3, 109.2, top, 0, .12); f.block(13.3, 13.45, 98, top, 0, .25);
+      // the stair: slabs of concrete that step out, slits of light between them
+      const t = plot(f, 15.1, 18.5, -1.5, 1.5), g = on(kit, t, 0); prism(kit, t, 97, top + .35, 'limeDark', 'roofFelt'); for (const y of [100.9, 103.5, 106.2]) { light(kit, g, 1.7, 1.45, y, y + .55, { cols: 3, frame: CONCRETE }); kit.material = CONCRETE; g.slab(-.25, 3.65, y - .45, y - .05, -.2, .3); } kit.material = CONCRETE; g.slab(-.25, 3.65, 108.9, 109.6, -.2, .35); f.slab(14.9, 18.8, top - .2, top + .45, -1.7, 1.6);
+      for (let k = 1; k < 12; k++) { const s = side(k); if (s.l > 2) { kit.material = CONCRETE; for (const y of ys.slice(1)) s.block(0, s.l, y - .2, y, 0, .04); } } const back = side(2); for (const y of ys.slice(1)) boxBalcony(kit, back, .6, 9.2, 1.3, y, .95, CONCRETE);
+      const A: P = [630.5, 594], B: P = [604, 608.5]; garden(kit, [[A[0], A[1], 98.1, 96.6], [B[0], B[1], 96.9, 95.2]], .14, 'limeSmoke'); { const row = (x0: number, x1: number, up: number) => garden(kit, [x0, x1].map(x => { const t = (A[0] - x) / (A[0] - B[0]), y = 98.1 - 1.2 * t; return [x, A[1] + .25 + (B[1] - A[1]) * t, y + up, y - .12] as const; }), .5, 'hedge'); row(A[0], 622.4, 1.25); row(622.4, 618, .45); row(618, 616.6, 1.05); row(616.6, B[0], .4); }
+    } }],
+  // 1676, nº 15. White, four axes, the windows in frames of stone with carved panels between; a flat roof, a high blind fin at the right.
+  [2079577775, { floors: [2.5, 3.1, 4.33], rows: {
+      0: [[], [], []], 1: [[], [], []], 2: [row([1.95, 4.85, 7.75, 10.55], .5, 1.05, 2.05, { ...PLAIN, grid: [2, 1] }), row([1.95, 4.85, 7.75, 10.55], .5, .85, 2.53, { ...PLAIN, grid: [2, 1] }), row([1.95, 4.85, 7.75, 10.55], .5, 1, 2.53, { ...PLAIN, grid: [2, 1] })],
+      3: [[], [], [w(2, .45, 1, 2.5, PLAIN)]], 4: [0, 1, 2].map(() => row([1.6, 4.1], .55, .9, 2.2, PLAIN)), 5: [0, 1, 2].map(() => row([2.2], .55, .9, 2.2, PLAIN)), 6: [0, 1, 2].map(() => row([2, 5.1], .55, .9, 2.2, PLAIN)), 7: [0, 1, 2].map(() => row([3, 8, 13], .5, .9, 2.2, PLAIN)), 8: [[], [], []], 9: [[], [], []] },
+    look: { wall: 'white', band: 'limeFaint', wide: .2, base: undefined, frame: 'ironWhite' },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(2), stone = 'limeFaint', us = [1.95, 4.85, 7.75, 10.55], [g, one, two] = levels; kit.material = 'white'; f.slab(-.25, f.l + .05, 104, 104.3, -.3, .45); f.slab(-.15, f.l, 103.85, 104, -.1, .25); kit.material = stone; if (detail < 2) for (let u = .05; u < f.l - .1; u += .22) f.block(u, u + .11, 103.35, 103.82, 0, .05);
+      for (const u of us) { kit.material = stone; for (const [y, h] of [[one + .85, 1.68], [two + 1, 1.53]]) { f.block(u - .9, u + .9, y - .2, y - .04, 0, .15); for (const s of [-1, 1]) for (const v of [y - .02, y + h - .04]) f.block(u + s * .74 - .16, u + s * .74 + .16, v, v + .22, 0, .09); } f.block(u - .62, u + .62, one + 2.83, two + .76, 0, .05); if (!detail) for (let i = 0; i < 3; i++) { archBand(kit, f, u - .38 + i * .38, one + 3.1, .12, .06, 'white', 1, .05, .08); archBand(kit, f, u - .38 + i * .38, one + 3.45, .12, .06, 'white', 1, .05, .08); } }
+      kit.material = stone; for (const u of [3.4, 9.15]) { f.block(u - .5, u + .5, g + 2.3, 103.3, 0, .05); if (detail < 2) for (let i = -2; i < 3; i++) f.block(u + i * .2 - .05, u + i * .2 + .05, g + 2.3, 103.3, .05, .08); } { const r = .32; for (const [a, b] of [[0, Math.PI], [Math.PI, 2 * Math.PI]]) band(kit, f, arc(6.3, two - 1.15, r - .09, a, b, 8), arc(6.3, two - 1.15, r, a, b, 8), 0, .07); f.block(6.1, 6.5, two + 1.2, two + 2.1, 0, .05); f.block(6.2, 6.4, two + .9, two + 1.2, 0, .05); }
+      // the fin along the west side, the edge of the roof set back
+      const w0 = side(3); kit.material = 'limeGrey'; w0.slab(-.9, 15.2 - .6, 94, 104.4, 0, .32); w0.slab(-.9, 13.5, 104.4, 105.6, 0, .32); w0.slab(.6, 13.5, 105.6, 106.95, 0, .32); stack(kit, ...f.point(6.2, -5.6), .5, 106.3, 107.3, 'limeGrey', 'limeGrey');
+      const A: P = [607, 606], B: P = [592, 614], parts = [[10.95, 13.4, 96.5, 97.3], [13.85, 16.2, 96.2, 97], [16.65, 18.6, 95.9, 96.7], [19.05, 21.15, 95.6, 96.4], [21.7, 27.5, 95.5, 96.25], [4, 6.6, 96.6, 97.3]] as const;
+      steppedWall(kit, A, B, parts.map(([a, b, y]) => [a - .1, b + .1, y, y - 1.9] as const), .14, 'white'); for (const [a, b, y, t] of parts) ringed(kit, A, B, a, b, y + .06, t, 'ironWhite', detail);
+      for (const [s, top] of [[3.8, 97.4], [6.8, 97.4], [8.1, 97.4], [10.6, 97.4], [13.6, 97.35], [16.4, 97.05], [18.8, 96.75], [21.4, 96.45]] as const) post(kit, A, B, s, .2, 93.6, top, 'limeFaint'); ringed(kit, A, B, 8.35, 10.35, 95.4, 97.3, 'ironWhite', detail); garden(kit, along(A, B, [[8.35, 96, 95.1], [10.35, 95.9, 95]]), .03, 'ironWhite');
+    } }],
+  // 3185, nº 9. White and fluted: a stepped parapet, a balcony with balusters on columns over the door, a double stair, the lower wing set back at the left.
+  [2116799, { floors: [2.8, 3.1, 4.1], rows: {
+      0: [row([1.84, 6.5], .5, 1, 2, { ...WHITE, grille: 'grid' }), [blind(1.84, .55, .75, 2.1, .85, { rollerFinish: 'white', frame: 'doorGreen' }), leaf(4.16, .58, .05, 2.25, 'white', { transom: true }), blind(6.5, .55, .75, 2.1, .85, { rollerFinish: 'white', frame: 'doorGreen' })], [w(1.84, .5, .6, 2.05, { ...WHITE, frame: 'doorGreen', transom: true }), w(4.16, .5, .1, 2.05, { ...WHITE, frame: 'doorGreen', transom: true }), w(6.5, .5, .6, 2.05, { ...WHITE, frame: 'doorGreen', transom: true })]],
+      1: [[], row([3.3], .32, 1.3, 2, { ...PLAIN, grille: 'bars' }), [w(2.2, .55, 1.6, 2.2, { ...PLAIN, grille: 'bars' }), w(3.3, .35, .6, 1.2, { ...PLAIN, grille: 'bars' })]], 2: [0, 1, 2].map(() => row([2.4], .5, .9, 2.2)), 3: [[], row([3, 7], .45, .9, 2.1), row([3, 7], .45, .9, 2.1)],
+      4: [[], [leaf(1.1, .48, -.35 + .4, 2.1, 'white', { transom: true }), blind(3.05, .5, .75, 2.1, .85, { rollerFinish: 'white' })], row([1.5, 3.2], .5, .6, 2.05, { ...WHITE, frame: 'doorGreen', transom: true })], 5: [[], [], []] },
+    look: { wall: 'white', band: 'limeFaint', wide: .12, base: ['limeFaint', 1.2], frame: 'ironWhite' },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0), q = side(4), [, one, two] = levels, stone = 'limeFaint', flutes = (a: number, b: number, y0: number, y1: number) => { kit.material = stone; f.block(a, b, y0, y1, 0, .05); if (detail < 2) for (let u = a + .06; u < b - .05; u += .15) f.block(u, u + .07, y0, y1, .05, .09); };
+      // the parapets
+      kit.material = 'white'; f.slab(-.05, f.l + .05, 103, 103.75, -.3, .03); f.slab(2.25, 6.15, 103.75, 104.05, -.3, .03); f.slab(2.55, 5.85, 104.05, 104.35, -.3, .03); q.slab(-.05, q.l, 102.6, 103.15, -.3, .03); kit.material = stone; f.slab(-.12, f.l + .12, 102.78, 102.95, -.1, .2); for (const [a, b, y] of [[-.1, 2.25, 103.75], [6.15, f.l + .1, 103.75], [2.2, 2.55, 104.05], [5.85, 6.2, 104.05], [2.5, 5.9, 104.35]]) f.slab(a, b, y, y + .07, -.34, .08); q.slab(-.1, q.l, 103.15, 103.22, -.34, .08); q.slab(.7, q.l, 102.35, 102.5, 0, .22);
+      kit.material = 'stoneOld'; f.block(4, 4.32, 103.35, 103.85, 0, .08); f.block(4.05, 4.27, 103.25, 103.35, 0, .07);
+      flutes(.2, .85, one - .3, 102.6); flutes(2.75, 3.35, one, 102.6); flutes(4.97, 5.57, one, 102.6); flutes(7.35, 8, one - .3, 102.6);
+      // the balcony on two columns
+      kit.material = 'white'; f.slab(2.85, 5.47, two - .45, two + .02, -.02, 1); for (const u of [2.95, 5.17]) f.slab(u, u + .2, one - .05, two - .45, .7, .92); balusters(kit, f, 2.9, 5.42, .9, two + .02, two + .95, stone, detail); for (const u of [2.85, 5.27]) { kit.material = stone; f.slab(u, u + .2, two, two + .95, 0, 1.02); }
+      // the landing and the stair down to the garden
+      kit.material = stone; f.slab(2.9, 5.42, 93.3, one + .02, -.02, 1.3); steps(kit, f, 4.16, .85, 1.3, 4.4, one + .02, 94.1, 14, stone, detail); for (const u of [3.05, 5.13]) { f.slab(u, u + .17, 93.3, one + .7, 1.2, 1.9); f.slab(u, u + .17, 93.3, one - .4, 1.9, 2.9); f.slab(u, u + .17, 93.3, one - 1.5, 2.9, 4.4); }
+      for (const u of [1.84, 6.5]) { kit.material = stone; f.block(u - .8, u + .8, two + .42, two + .56, 0, .14); } kit.material = stone; for (const u of [1.5, 3.2]) q.block(u - .75, u + .75, two + .42, two + .56, 0, .14); steps(kit, q, 1.1, .6, 0, 3.2, one + .05, 93.9, 12, stone, detail);
+      const A: P = [592, 614], B: P = [576, 623]; const run = (a: number, b: number, t: number, foot: number) => { garden(kit, along(A, B, [[a, t, foot], [b, t, foot]]), .17, stone); const s = on(kit, [A, B, [590, 628]], 0), flip = s.point(0)[0] === A[0] || Math.abs(s.point(0)[0] - A[0]) < .1; const [m, n] = flip ? [a, b] : [s.l - b, s.l - a]; balusters(kit, s, m, n, 0, t + .02, t + .85, 'stoneOld', detail); };
+      run(15.05, 17.65, 95.15, 93); run(19.05, 20.9, 94.9, 92.8); run(21.2, 23.2, 94.75, 92.5); for (const [s, t] of [[13.1, 96.15], [14.75, 96.2], [17.85, 95.9], [18.88, 95.85], [21.05, 95.8], [23.4, 95.6]] as const) post(kit, A, B, s, .16, 92.6, t, stone); { const [a, b] = along(A, B, [[13.35, 96, 94], [14.5, 96, 94]]); garden(kit, [[a[0], a[1], 94.7, 93.9], [b[0], b[1], 94.7, 93.9]], .03, 'ironWhite'); if (detail < 2) upright(kit, [a[0], a[1]], [b[0], b[1]], 94.7, 95.9, 'ironWhite', detail); } { const [a, b] = along(A, B, [[18.05, 96.2, 94.3], [18.7, 96.2, 94.3]]); garden(kit, [[a[0], a[1], 94.7, 93.8], [b[0], b[1], 94.7, 93.8]], .03, 'ironWhite'); if (detail < 2) upright(kit, [a[0], a[1]], [b[0], b[1]], 94.7, 95.75, 'ironWhite', detail); }
+    } }],
+  // 2268, nº 7. A rose-grey block of flats: iron balconies over deep loggias, the stair behind a wall pierced with small squares.
+  [2123438442, { floors: [1.7, 2.7, 2.8, 2.88], rows: {
+      0: [[w(2.1, 1.3, .35, 1.4, { pane: 'shutter', colour: 'limeOld' }), w(8.6, .9, .35, 1.35, { ...PLAIN })], ...[1, 2, 3].map((i): Hole[] => [{ u: 1.95, half: 1.75, y0: .05, y1: i === 3 ? 2.5 : 2.45, pane: 'loggia', own: true, colour: 'mosaicRose' }, ...(i === 1 ? [leaf(5.35, .85, -.6 + .65, .95, 'dark', { glazed: true })] : []), { u: 8.6, half: 1.75, y0: .05, y1: i === 3 ? 2.5 : 2.45, pane: 'loggia', own: true, colour: 'mosaicRose' }])],
+      1: [0, 1, 2, 3].map(i => i ? row([3.5, 7, 10.6], .5, 1.1, 2.1, PLAIN) : []), 2: [[], [], [], []], 3: [0, 1, 2, 3].map(i => i ? row([1.8], .6, .9, 2.1, PLAIN) : []), 4: [0, 1, 2, 3].map(i => i ? row([2, 5.8], .8, .6, 2.1, PLAIN) : []), 5: [0, 1, 2, 3].map(i => i ? row([1.8], .6, .9, 2.1, PLAIN) : []), 6: [[], [], [], []], 7: [0, 1, 2, 3].map(i => i ? row([4, 7.4, 11], .5, 1.1, 2.1, PLAIN) : []) },
+    look: { wall: 'limeBlush', band: 'limeRose', wide: 0, base: undefined, frame: 'ironWhite', loggiaOpen: true },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0); eave(kit, Array.from({ length: 8 }, (_, k) => side(k).point(0)), .55, 102.6, 102.78, 'limeMauve', 'limeOld', 'tileOld');
+      for (const [i, y] of levels.slice(1).entries()) { for (const [a, b, u] of [[.05, 3.85, 1.7], [6.75, 10.5, 9.1]]) { light(kit, f, u, .85, y + .08, y + 2.1, { out: -1.06, cols: 2, drop: i === 1 ? .4 : .5 }); ironBalcony(kit, f, a, b, .85, y + .02, detail, { slab: 'limeMauve', thick: .28 }); } }
+      // the squares of the stair wall: pairs and single ones by turns, a little further left each storey down
+      for (let i = 0; i < 9; i++) for (const u of i % 2 ? [5.3 - i * .02] : [4.5 - i * .03, 6.05 - i * .03]) { const y = 101.2 - i * .6; if (y < 96.5) continue; kit.material = 'dark'; f.panel(u - .15, u + .15, y - .16, y + .16, .012); kit.material = 'limeMauve'; f.block(u - .2, u - .15, y - .2, y + .2, 0, .03); f.block(u + .15, u + .2, y - .2, y + .2, 0, .03); f.block(u - .2, u + .2, y - .21, y - .16, 0, .03); f.block(u - .2, u + .2, y + .16, y + .21, 0, .03); }
+      kit.material = 'limeMauve'; f.slab(3.9, 6.7, 95.5, 95.85, 0, .9); f.slab(3.95, 4.1, 92.9, 95.5, 0, .15); f.slab(6.5, 6.65, 92.9, 95.5, 0, .15); light(kit, f, 5.3, 1.1, 93, 95.4, { cols: 3, rows: 2, frame: 'dark' }); stack(kit, ...f.point(3.2, -9), .45, 105, 107.7, 'limeBlush'); stack(kit, ...f.point(9.3, -8.4), .4, 105, 106.8, 'limeBlush');
+      const A: P = [580, 621], B: P = [556, 634]; garden(kit, along(A, B, [[10.3, 94.3, 91.9], [21.8, 93.75, 91.3]]), .13, 'limeBlush'); garden(kit, along(A, B, [[24.7, 93.3, 91.2], [27.5, 93.2, 91]]), .13, 'limeBlush'); if (detail < 2) { const [p] = along(A, B, [[21.9, 0, 0]]), q = f.point(5, .3); upright(kit, [p[0], p[1]], [p[0] + (q[0] - p[0]) * .5, p[1] + (q[1] - p[1]) * .5], 93.2, 94.1, 'iron', detail); }
+    } }],
+  // 2518, nº 1–5. The corner house of the forties: pilasters, a stepped parapet, a carved balcony on a corbel, a shop below with its terrace behind rails.
+  [640406947, { floors: [3.1, 3.05, 3.51], rows: {
+      0: [[w(2.1, .75, 1, 2.25, { frame: 'doorMaroon', pane: 'casement', grid: [3, 2] }), d(4.95, .95, 2.35, { glazed: true, colour: 'doorMaroon' }), w(7.85, .85, 1, 2.25, { frame: 'doorMaroon', pane: 'casement', grid: [3, 2] })], row([2.15, 5, 7.85], .68, .6, 1.8, { ...WHITE, grid: [3, 2], transom: true }), [blind(2.15, .7, .62, 2, .45, { grid: [3, 2] }), blind(5, .75, .05, 2, .6, { grid: [3, 2] }), blind(7.85, .7, .62, 2, .35, { grid: [3, 2] })]],
+      1: [[], row([2.6, 6.4, 10.2, 14], .5, .7, 1.9), row([2.6, 6.4, 10.2, 14], .5, .7, 1.9)], 2: [0, 1, 2].map(() => row([2.4, 6.8], .6, .8, 2.1)), 3: [[], [w(3.4, .5, .7, 1.9, WHITE), leaf(7.2, .5, .05, 2.05, 'timberDark'), w(11, .5, .7, 1.9, WHITE), w(14.6, .5, .7, 1.9, WHITE)], row([3.4, 7.2, 11, 14.6], .5, .7, 1.9)] },
+    look: { wall: 'limeSand', band: 'limeOld', wide: .1, base: undefined, frame: 'ironWhite' },
+    draw: ({ kit, side, levels, detail }) => {
+      const f = side(0), [g, one, two] = levels, stone = 'limeOld';
+      kit.material = stone; for (const [a, b] of [[0, .95], [3.25, 3.75], [6.2, 6.7], [8.85, f.l]]) f.block(a, b, g + .2, 101.05, 0, a < .5 || a > 8 ? .16 : .1); for (const u of [.5, 9.35]) { f.block(u - .3, u + .3, two - .6, two - .2, .1, .34); f.block(u - .2, u + .2, two - .95, two - .6, .1, .26); f.block(u - .34, u + .34, two - .2, two - .05, .1, .4); kit.material = 'stoneOld'; f.block(u - .25, u + .25, two - .05, two + .35, .1, .32); kit.material = stone; }
+      kit.material = stone; f.slab(-.2, f.l + .2, 101, 101.2, -.15, .38); f.slab(-.05, f.l + .05, 101.2, 101.42, -.3, .12); f.slab(2.9, 7.05, 101.42, 101.75, -.3, .12); f.slab(3.7, 6.25, 101.75, 102, -.3, .12); for (const a of [-.1, 8.75]) { f.slab(a, a + 1.15, 101.42, 101.75, -.9, .2); f.slab(a + .12, a + 1.03, 101.75, 102, -.8, .12); } for (const u of [.45, 3.5, 6.45, 9.35]) { if (!detail) for (const s of [-.12, 0, .12]) f.block(u + s - .035, u + s + .035, 100.45, 100.95, .1, .2); }
+      // the carved balcony, the plaques under the other two windows
+      kit.material = 'stoneOld'; f.slab(4, 6, two - .05, two + .95, 0, .75); f.slab(3.92, 6.08, two + .9, two + 1, 0, .83); f.slab(3.92, 6.08, two - .15, two - .02, 0, .83); f.slab(4.35, 5.65, two - .35, two - .15, 0, .6); f.slab(4.65, 5.35, two - .55, two - .35, 0, .4); kit.material = stone; for (const [u, h] of [[4.35, .45], [4.7, .6], [5.05, .5], [5.4, .62], [5.7, .42]]) { f.slab(u - .12, u + .12, two + .12, two + .12 + h, .75, .82); f.slab(u - .07, u + .07, two + .12 + h, two + .26 + h, .75, .81); }
+      kit.material = 'white'; for (const u of [2.15, 7.85]) { f.block(u - .3, u + .3, two - .15, two + .35, 0, .05); f.block(u - .08, u + .08, two - .3, two + .22, .05, .09); } kit.material = 'azulejoBlue'; f.block(7.55, 8.15, two - .85, two - .3, 0, .04); kit.material = stone; for (const u of [2.15, 5, 7.85]) { f.block(u - .85, u + .85, one + .45, one + .58, 0, .14); } for (const u of [2.15, 7.85]) f.block(u - .85, u + .85, two + .46, two + .6, 0, .14); f.block(0, f.l, one - .15, one + .03, 0, .1);
+      // the terrace of the shop, the gates of the side stairs
+      const q = [f.point(.4, 4.8), f.point(9.5, 4.8)], a: P = f.point(-.1, 0), b: P = f.point(f.l + .2, 0), green = 'doorGreen'; prism(kit, [a, b, q[1], q[0]], 90.6, 91.95, 'limeOld', 'stoneOld'); garden(kit, [[...q[0], 92.15, 90.6], [...q[1], 92.1, 90.3]], .13, 'limeOld'); for (const s of [0, 3.6, 6.75, 9.1]) post(kit, q[0], q[1], s, .2, 90.4, 93.45, 'limeOld'); if (detail < 2) { const at = (s: number) => { const [v] = along(q[0], q[1], [[s, 0, 0]]); return [v[0], v[1]] as P; }; upright(kit, at(.25), at(3.35), 92.2, 93.05, green, detail); upright(kit, at(3.85), at(6.5), 92.2, 93.05, green, detail); upright(kit, at(7), at(8.85), 92.15, 93.05, green, detail); upright(kit, a, q[0], 92, 93.05, green, detail); upright(kit, b, q[1], 92, 93.05, green, detail); upright(kit, f.point(-1.3, 4.7), f.point(.1, 4.7), 92, 93.2, green, detail); upright(kit, f.point(9.8, 4.7), f.point(11.5, 4.7), 91.75, 93.1, green, detail); }
+      const e = side(3); { const from = e.point(0), to = e.point(e.l), near = Math.hypot(from[0] - 558.4, from[1] - 640.5) < 1; for (let i = 0; i < 14; i++) { const s = near ? 1 + i * .32 : e.l - 1 - i * .32 - .32; kit.material = 'stoneOld'; e.slab(s, s + .33, 91, 92.2 + i * .21, .1, 1.3); } void to; }
+      const o = side(1); for (let i = 0; i < 12; i++) { kit.material = 'stoneOld'; o.slab(1 + i * .32, 1.33 + i * .32, 90.8, 91.5 + i * .17, .1, 1.5); } garden(kit, [[...o.point(.2, 1.75), 93.6, 90.6], [...o.point(8, 1.75), 95.2, 90.8]], .15, 'limeDark');
+      { const [x, z] = f.point(5, -11); stack(kit, x, z, .4, 103.2, 105, 'limeOld'); }
+    } }],
+  // What stands behind: sheds, garages, back houses. Only their roofs are known.
+  [964525236, plain(8, 2.1)], [1825907288, plain(4, 1.3)], [1522348798, { ...plain(4, 3.5), rows: { 0: [[]], 1: [[w(1.9, .5, 1, 2.1, WHITE)]], 2: [[]], 3: [[]] } }], [646774355, plain(4, 1.7)],
+  [327787954, { floors: [3.4, 3.5], rows: { 0: [row([2, 5], .5, 1, 2.2), row([2, 5], .5, .9, 2.2)], 1: [[], row([3], .5, .9, 2.2)], 2: [[], row([2, 5], .5, .9, 2.2)], 3: [[d(1.4, .5, 2.1, { colour: 'doorGreen' })], row([3], .5, .9, 2.2)] }, look: { wall: 'limeOld', wide: .08, band: 'stone', base: undefined } }],
+  [1022171780, plain(4, 1.46)], [1967090235, plain(4, 4.37)],
+  [1421906409, { floors: [3.95], rows: { 0: [row([3, 7], .5, 1, 2.2)], 1: [[d(2, .5, 2.1, { colour: 'timberDark' }), w(4.8, .5, 1, 2.2, WHITE)]], 2: [[]], 3: [row([2.4, 5.4], .5, 1, 2.2)] }, look: { wall: 'limeOld', wide: .08, band: 'stone', base: undefined } }],
+  [615347486, { floors: [3.1, 3, 3.3], rows: { 0: [0, 1, 2].map(i => i > 1 ? row([2.3, 7], .5, .9, 2.1) : []), 1: [[], [], []], 2: [0, 1, 2].map(() => row([2.5, 5.8], .5, .9, 2.1)), 3: [[], [], []] }, look: { wall: 'limeOld', wide: .08, band: 'stone', base: undefined } }],
+  [28760097, { floors: [2.7, 2.78], rows: { 0: [[], row([3, 7.2], .6, .9, 2, PLAIN)], 1: [[], row([2.6, 6.8], .6, .9, 2, PLAIN)], 2: [[], []], 3: [[], []] }, look: { wall: 'limeOld', wide: 0, base: undefined } }],
+  [2059410678, { floors: [3.16], rows: { 0: [[2.4, 5.6, 8.8, 12].map(u => w(u, 1.25, .1, 2.2, { pane: 'shutter', colour: 'limeGrey' }))], 1: [[]], 2: [[]], 3: [[]] }, look: { wall: 'limeOld', wide: 0, base: undefined } }],
+]);
+
+const box = (y: number, out: readonly [number, number, number, number]): readonly (readonly [number, number, number])[] => [[0, 0, y], [CUT, 0, y - CUT * out[0]], [-CUT, 0, y + CUT * out[1]], [0, CUT, y - CUT * out[2]], [0, -CUT, y + CUT * out[3]]];
+export const westRoofs = new Map<number, Roof>([
+  [2087101894, { was: 102.17, floors: 2, eaves: 109, ridge: 114.2, from: [[659.6, 558.9], [673.7, 556.2]], slopes: [[0, .34, 108.95], [0, -.3, 108.95 + .3 * 17.9], [.3, 0, 110.6], [0, 0, 111.9], /* the room over the middle */ [0, .36, 112.1], [0, -.27, 115.5], [CUT, 0, 112 - CUT * 4.6], [-CUT, 0, 112 + CUT * 9.75], [0, -CUT, 112 + CUT * 11.3], [0, CUT, 112 - CUT * .08]], groups: [[0, 1, 2, 3], [4, 5, 6, 7, 8, 9]] }],
+  [825981177, { was: 101.89, floors: 4, eaves: 115.3, ridge: 117.1, from: [[654.6, 558], [652.3, 544.3]], slopes: [[.5, 0, 112.5 - .5 * 1.5], [-.47, 0, 112.5 + .47 * 13.5], [0, .9, 112.5], [0, -.8, 112.5 + .8 * 16.5], /* the tower */ [.55, 0, 115.3], [-.5, 0, 115.3 + .5 * 7.2], [0, .6, 115.3], [0, -.6, 115.3 + .6 * 5.7], [0, -CUT, 115.3 + CUT * 5.75], [-CUT, 0, 115.3 + CUT * 7.25]], groups: [[0, 1, 2, 3], [4, 5, 6, 7, 8, 9]] }],
+  [40144373, { was: 95.04, floors: 4, eaves: 108, ridge: 109.7, from: [[647.7, 592.7], [641.4, 596.3]], slopes: [[.26, 0, 109.2], [-.48, 0, 110.5], [0, .4, 108.15], [0, -.42, 112.9], [0, -CUT, 107 + CUT * 14.6], [0, 0, 102.6], [.45, -.12, 110.3], [-CUT, 0, 107 + CUT * 7.75], [0, 0, 103.6], [0, -CUT, 103.6 + CUT * 14.6]], groups: [[0, 1, 2, 3, 4, 6, 7], [5], [8, 9]] }],
+  [357802657, { was: 101.55, floors: 3, eaves: 111.6, ridge: 116.2, from: [[680.6, 576.2], [660.1, 584.9]], slopes: [[.47, 0, 111.5], [-.47, 0, 111.6 + .47 * 22.6], [0, .46, 111.7], [0, -.45, 111.9 + .45 * 18.5], /* the two wings behind */ [0, -.5, 111.9 + .5 * 21.3], [.5, 0, 111.6 - .5 * .3], [-.5, 0, 111.6 + .5 * 7.9], [0, -.5, 111.9 + .5 * 21.3], [.5, 0, 111.6 - .5 * 14.9], [-.5, 0, 111.6 + .5 * 22.6]], groups: [[0, 1, 2, 3], [2, 4, 5, 6], [2, 7, 8, 9]] }],
+  [241921039, { was: 104.87, floors: 1, eaves: 107.6, ridge: 113.6, from: [[713.9, 586.3], [723.4, 581.7]], slopes: [[0, .36, 106.7], [0, -.26, 110.5 + .26 * 10.2], [-2, 0, 110.4 + 21.4], /* the upper room */ [0, .36, 109.9], [0, -.4, 113.4 + .4 * 9.9], [CUT, 0, 111 + CUT * 2.3], [-CUT, 0, 111 + CUT * 5.4], [0, CUT, 111 - CUT * 4], [0, -CUT, 111 + CUT * 14], /* the wing to the west */ [0, -.1, 112.1], [0, CUT, 111.4 - CUT * 5.8], [-CUT, 0, 111.4 - CUT * .5]], groups: [[0, 1, 2], [3, 4, 5, 6, 7, 8], [9, 10, 11]] }],
+  [1839442299, { was: 97.72, floors: 5, eaves: 110.9, ridge: 113, finish: 'gravel', from: [[630.4, 598.6], [607.1, 611.8]], slopes: [...box(110.9, [-1, 19.2, -1, 30]), ...box(112.9, [4.2, 18.4, 1.9, 6.8]), ...box(112.9, [9.6, 18.4, 1.9, 10.6]), ...box(113, [9.6, 14.6, 1.9, 30]), [0, 0, 108.25]], groups: [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9], [10, 11, 12, 13, 14], [15, 16, 17, 18, 19], [20]] }],
+  [2079577775, { was: 94.27, floors: 3, eaves: 104.2, ridge: 106.5, finish: 'gravel', ring: DECO15, from: [[602.1, 616.4], [589.4, 623.2]], slopes: [[0, 0, 104.2], ...box(106.45, [1.9, 30, 3, 14.8]), /* glass and tiles that slope to the front at the right */ [0, .72, 104.5], [CUT, 0, 104.5 - CUT * 7.6], [0, 0, 106.45]], groups: [[0], [1, 2, 3, 4, 5], [6, 7, 8]] }],
+  [2116799, { was: 93.6, floors: 3, eaves: 103.6, ridge: 106.5, from: [[580.7, 626.9], [573.9, 631.4]], slopes: [[0, .5, 103.65], [0, -.5, 103.6 + .5 * 12.3], [-.5, 0, 103.6 + .5 * 8.2], [.5, 0, 107.2]], groups: [[0, 1, 2, 3]] }],
+  [2123438442, { was: 92.72, floors: 4, eaves: 102.8, ridge: 106.3, from: [[570.2, 633.2], [561.1, 638.7]], slopes: [[0, .34, 103.1], [0, -.34, 103.1 + .34 * 18.4]], groups: [[0, 1]] }],
+  [640406947, { was: 91.74, floors: 3, eaves: 101.4, ridge: 104.3, from: [[558.4, 640.5], [549.7, 645.1]], slopes: [[0, .4, 101.5], [0, -.5, 101.5 + .5 * 17.9], [.55, 0, 101.4], [-.55, 0, 101.4 + .55 * 9.8], /* the back half, its gables steeper */ [.25, 0, 103.1], [-.25, 0, 105.55], [0, CUT, 101.5 - CUT * 7.7]], groups: [[0, 1, 2, 3], [1, 4, 5, 6]] }],
+  [964525236, { was: 100.46, floors: 1, eaves: 102.56, ridge: 104.8, from: [[726.2, 596.3], [724.4, 581.2]], slopes: [[0, -.33, 104.8]], groups: [[0]] }],
+  [1825907288, { was: 95.81, floors: 1, eaves: 97.11, ridge: 97.5, from: [[711.6, 604.1], [702.5, 607.7]], slopes: [[0, -.17, 97.5]], groups: [[0]] }],
+  [1522348798, { was: 95.29, floors: 1, eaves: 98.79, ridge: 99.3, from: [[716.1, 606.8], [715.2, 602.7]], slopes: [[-.2, 0, 99.5]], groups: [[0]] }],
+  [646774355, { was: 94.24, floors: 1, eaves: 95.94, ridge: 96.3, from: [[702.5, 606.8], [694.7, 610.4]], slopes: [[0, -.14, 96.3]], groups: [[0]] }],
+  [327787954, { was: 91.74, floors: 2, eaves: 98.64, ridge: 100.1, from: [[637.7, 619.1], [641.4, 613.2]], slopes: [[0, .42, 98.6], [0, -.42, 98.6 + .42 * 6.4]], groups: [[0, 1]] }],
+  [1022171780, { was: 96.74, floors: 1, eaves: 98.2, ridge: 98.3, finish: 'gravel', from: [[612.2, 582.2], [610.3, 573]], slopes: [[0, 0, 98.3]], groups: [[0]] }],
+  [1967090235, { was: 93.83, floors: 1, eaves: 98.2, ridge: 98.3, finish: 'gravel', from: [[599.4, 641], [595.7, 634.2]], slopes: [[0, 0, 98.3]], groups: [[0]] }],
+  [1421906409, { was: 93.19, floors: 1, eaves: 97.14, ridge: 98.8, from: [[600.8, 648.7], [594.8, 640.5]], slopes: [[.36, 0, 97.1], [-.33, 0, 97.1 + .33 * 10.2], [0, .6, 97.3], [0, -.5, 101.3]], groups: [[0, 1, 2, 3]] }],
+  [615347486, { was: 93.24, floors: 3, eaves: 102.64, ridge: 104, from: [[585.7, 636.9], [591.2, 644.6]], slopes: [[0, .28, 102.7]], groups: [[0]] }],
+  [28760097, { was: 93.02, floors: 2, eaves: 98.5, ridge: 99.2, finish: 'tile', from: [[579.3, 643.3], [584.8, 651.9]], slopes: [[.13, 0, 98.5], [-.13, 0, 99.85]], groups: [[0, 1]] }],
+  [2059410678, { was: 91.84, floors: 1, eaves: 95, ridge: 95.1, finish: 'gravel', from: [[585.3, 652.8], [572.9, 659.7]], slopes: [[0, 0, 95.1]], groups: [[0]] }],
+]);

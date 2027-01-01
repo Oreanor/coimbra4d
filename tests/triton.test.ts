@@ -1,140 +1,91 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Matrix4, Triangle, Vector3 } from 'three';
-import { MeshKit, frameOf, type Detail } from '../lib/town/build.ts';
+import { fileURLToPath } from 'node:url';
+import { Matrix4, Vector3 } from 'three';
+import { MeshKit, type Detail } from '../lib/town/build.ts';
 import { stands, type Monument } from '../lib/town/city.ts';
 import { collectFlows, jetPoint, type Flow } from '../lib/town/flow.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
+import { mould } from '../lib/town/monuments/bronze.ts';
+import * as stone from '../lib/town/monuments/nogueiraCast.ts';
+import { SEREIA } from '../lib/town/monuments/sereia.ts';
 import { PALETTE } from '../lib/town/palette.ts';
+import { ORIGIN_TILE, TILE_METRES } from '../lib/town/coordinates.ts';
 import { YEARS } from '../lib/town/years.ts';
+import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
+import { NOGUEIRA_BOX, nogueiraGround } from '../scripts/town/nogueiraGround.mjs';
 
-const monuments:Monument[]=JSON.parse(readFileSync(new URL('../data/monuments.json',import.meta.url),'utf8'));
-const stair=monuments.find(m=>m.id==='sereia-stair')!;
-const wall=-27*Math.SQRT2-4.6;
-function draw(year:number,detail:Detail,grade=0) {
-  const kit=new MeshKit(), flows:Flow[]=[];
-  collectFlows(kit,flows,new Matrix4());
-  MONUMENTS[stair.kind](kit,stair,()=>grade,detail,year);
-  return {parts:kit.finish(),flows};
+// The Fonte da Nogueira and the canons' stair under it: dossiers/triton.md. Distances are from the wall of the spring, 4 m behind the middle of the entry.
+const stair = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')) as Monument[]).find((m) => m.id === 'sereia-stair')!, WALL = -4;
+type P3 = [number, number, number];
+function draw(year: number, detail: Detail, ground: (x: number, z: number) => number = () => -40) {
+  const kit = new MeshKit(), flows: Flow[] = []; collectFlows(kit, flows, new Matrix4()); MONUMENTS[stair.kind](kit, stair, ground, detail, year);
+  const parts = new Map<string, P3[]>(); for (const [name, g] of kit.finish()) { const p = g.getAttribute('position'); parts.set(name, Array.from({ length: p.count }, (_, i): P3 => [p.getX(i), p.getY(i), p.getZ(i)])); }
+  return { parts, flows };
 }
+const within = (p: P3[], [x0, x1]: number[], [y0, y1]: number[], [w0, w1]: number[]) => p.filter(([x, y, z]) => x >= x0 && x <= x1 && y >= y0 && y <= y1 && z - WALL >= w0 && z - WALL <= w1);
+const top = (p: P3[]) => Math.max(...p.map(([, y]) => y));
 
-test('the Fonte da Nogueira is at the head of the final stair in all garden scenes',()=>{
-  assert.deepEqual(YEARS.filter(t=>stands(stair,t.year)).map(t=>t.year),[1777,1873,1934,2026]);
-  const centre=new Vector3(0,0,wall+4.6).applyMatrix4(frameOf(stair.at,stair.turn,0));
-  assert.ok(Math.hypot(centre.x-724,centre.z-34)<.01);
-  for(const grade of [-1.25,4.7]) {
-    const {parts,flows}=draw(1934,0,grade);
-    const y=grade+.05;
-    const spouts=flows.filter(t=>t.from[2]<wall+2);
-    assert.equal(spouts.length,1);
-    const {from,to,spread,lift}=spouts[0];
-    const a=new Vector3(...from), b=new Vector3(...to);
-    const near=(key:string,p:Vector3)=>{
-      const pos=parts.get(key)!.getAttribute('position');
-      let d=Infinity;
-      for(let i=0;i<pos.count;i++) d=Math.min(d,p.distanceTo(new Vector3().fromBufferAttribute(pos,i)));
-      return d;
-    };
-    assert.ok(near('dark',a)<.001,'spring comes from the palate');
-    assert.ok(near('stoneDark',a)<.095,'mouth around the spring');
-    assert.ok(Math.abs(b.y-y-.43)<.001);
-    assert.ok(b.z+spread<wall+1.40 && b.z>wall+1,'ripples inside shell');
-    assert.ok(near('water',new Vector3(0,b.y,wall+.70))<.001);
-    assert.ok(jetPoint(a,b,lift,.42).z>wall+1.02,'jet clears the lower lip');
-    assert.equal(flows.length,13);
+test('the spring stands where the laser survey and the photographs put it, in every scene with the garden', () => {
+  assert.deepEqual(YEARS.filter((t) => stands(stair, t.year)).map((t) => t.year), [1777, 1873, 1934, 2026]);
+  assert.deepEqual([stair.at, stair.turn, stair.floor, stair.size], [[...SEREIA['sereia-stair'].at], SEREIA['sereia-stair'].turn, SEREIA['sereia-stair'].floor, [...SEREIA['sereia-stair'].size]]);
+  const a = stair.turn * Math.PI / 180, wall = [stair.at[0] - 4 * Math.sin(a), stair.at[1] + 4 * Math.cos(a)];
+  assert.ok(Math.hypot(wall[0] - 763.31, wall[1] - 70.2) < 0.05, String(wall)); assert.equal(stair.floor, 85.19);
+});
+
+test('the wall has the heights measured on the photographs', () => {
+  const all = [...draw(1934, 0).parts.values()].flat(), wall = [-0.8, 0.4];
+  assert.ok(Math.abs(top(within(all, [-0.1, 0.1], [5, 9], wall)) - 6.82) < 0.03); // the cone on its top
+  for (const s of [-1, 1]) { const side = (a: number, b: number) => [Math.min(s * a, s * b), Math.max(s * a, s * b)];
+    assert.ok(Math.abs(top(within(all, side(1.9, 2.3), [3, 6], wall)) - 4.37) < 0.05, 'urn'); assert.ok(Math.abs(top(within(all, side(3.7, 4), [3, 6], [0, 0.5])) - 4.64) < 0.05, 'obelisk on the wall'); assert.ok(Math.abs(top(within(all, side(2.4, 2.5), [1.5, 5], [8, 9])) - 2.62) < 0.05, 'obelisk of the court'); }
+});
+
+test('one stream leaves between the jaws and falls clear into the bowl', () => {
+  for (const year of [1934, 2026]) {
+    const { parts, flows } = draw(year, 0), spring = flows.filter((f) => f.from[1] > 0.6 && f.from[2] < WALL + 1); assert.equal(spring.length, 1);
+    const { from, to, lift, spread } = spring[0], a = new Vector3(...from), b = new Vector3(...to), figures = [...parts].filter(([n]) => ['stone', 'tufa', 'limeWarm', 'carvedAnca', 'moss'].includes(n)).flatMap(([, p]) => within(p, [-0.3, 0.3], [0.4, 1.1], [0, 0.6]));
+    // the fish's upper lip hangs over it, the water below it is open down to the bowl
+    assert.ok(figures.some(([x, y, z]) => Math.abs(x - a.x) < 0.05 && y > a.y && y < a.y + 0.16 && z > a.z - 0.1), 'lip');
+    for (let t = 0.25; t < 1; t += 0.05) { const p = jetPoint(a, b, lift, t); assert.ok(figures.every(([x, y, z]) => (x - p.x) ** 2 + (y - p.y) ** 2 + (z - p.z) ** 2 > 0.012 ** 2), `${year} ${t}`); }
+    assert.ok(parts.get('water')!.some(([, y, z]) => Math.abs(y - b.y) < 0.002 && z > b.z + spread), 'the water reaches past the fall');
+    // four more in the court and at every round place
+    assert.equal(flows.length, 17);
   }
 });
 
-test('the forehead rises above the muzzle and the two tail crests overlap at different heights',()=>{
-  const {parts}=draw(1934,0);
-  // Sample the outline in separate depth bands. Exclude the two thin
-  // ornaments above the crests and the small fin behind the dolphin.
-  function top(material:string,left:number,right:number,back:number,front:number) {
-    const pos=parts.get(material)!.getAttribute('position');
-    let height=-Infinity;
-    for(let i=0;i<pos.count;i++) {
-      const x=pos.getX(i), y=pos.getY(i)-.05, z=pos.getZ(i)-wall;
-      if(x>left&&x<right&&z>back&&z<front&&y<1.2) height=Math.max(height,y);
-    }
-    assert.ok(height>.9,'missing part of the silhouette');
-    return height;
-  }
-  const brow=top('stoneDark',-.29,-.16,.76,1.08);
-  const bridge=top('stoneDark',-.08,-.06,.76,1.08);
-  const nose=top('stoneDark',.01,.07,.94,1.11);
-  assert.ok(brow>bridge+.05 && nose>bridge+.03,'the snout dips between forehead and nose');
-  const rear=top('stone',.33,.42,.36,.55);
-  const near=top('stone',.48,.59,.59,.75);
-  assert.ok(rear>near+.07 && near>1,'the crest by the arm rises behind the lower curl');
+test('the group lies where the photographs of 2009 and 2015 have it', () => {
+  const box = (name: keyof typeof stone) => { const v = mould(stone[name][0]).vertices, r = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; for (const p of v) [p.x, p.y, p.z].forEach((q, k) => { r[2 * k] = Math.min(r[2 * k], q); r[2 * k + 1] = Math.max(r[2 * k + 1], q); }); return r; };
+  const near = (a: number[], b: number[], what: string) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 0.03, `${what} ${i}: ${v.toFixed(3)}, not ${b[i]}`));
+  // measured through the camera of the close-up with the head still on, whose places agree with those of 2009 and 2015
+  near(box('triton').slice(0, 2), [-0.15, 0.31], 'triton'); near(box('dolphin').slice(0, 2), [-0.57, 0.07], 'dolphin'); near([box('tails')[1], box('tails')[3]], [0.64, 1.35], 'tails'); near([box('beard')[3]], [1.33], 'crown of his head');
+  // a relief: nothing of it stands farther than 0.42 m from the wall, behind the lip of the bowl
+  for (const n of ['triton', 'dolphin', 'tails', 'beard', 'moss'] as const) assert.ok(box(n)[5] < 0.42, n);
 });
 
-test('one hand grips each jaw and the stream passes between them',()=>{
-  const {parts,flows}=draw(1934,0);
-  const jet=flows.find(f=>f.from[2]<wall+2)!;
-  const a=new Vector3(...jet.from),b=new Vector3(...jet.to);
-  const points=(key:string)=>{
-    const pos=parts.get(key)!.getAttribute('position');
-    const vertices=[];
-    for(let i=0;i<pos.count;i++) vertices.push(new Vector3().fromBufferAttribute(pos,i));
-    return vertices;
-  };
-  const jaws=points('stoneDark'), hands=points('stone');
-  // Only the two jaws and the fingers project into this slice in front
-  // of the throat. The recess must stay open in a head-on view.
-  const atMouth=(p:Vector3)=>p.z>wall+1.055 && Math.abs(p.x)<.18 && p.y>.67 && p.y<1.17;
-  for(const onSide of [(p:Vector3)=>p.y>a.y,(p:Vector3)=>p.y<a.y]){
-    const jaw=jaws.filter(p=>atMouth(p)&&onSide(p));
-    const fingers=hands.filter(p=>atMouth(p)&&onSide(p));
-    assert.ok(jaw.some(p=>fingers.some(q=>p.distanceToSquared(q)<.012**2)));
-  }
-  assert.ok(!jaws.some(p=>atMouth(p)&&Math.hypot(p.x-a.x,p.y-a.y)<jet.width),
-    'front of the mouth leaves one stream width clear around the centre');
-  const tri=new Triangle(),nearest=new Vector3();
-  const path=Array.from({length:25},(_,j)=>jetPoint(a,b,jet.lift,j/24));
-  for(const mesh of [jaws,hands]){
-    for(let i=0;i<mesh.length;i+=3){
-      tri.set(mesh[i],mesh[i+1],mesh[i+2]);
-      if(Math.max(tri.a.z,tri.b.z,tri.c.z)<a.z-jet.width)continue;
-      for(const p of path){
-        tri.closestPointToPoint(p,nearest);
-        assert.ok(p.distanceTo(nearest)>jet.width/2,'water intersects the stone');
-      }
-    }
-  }
+test('what was lost is there in its time', () => {
+  const at = (year: number) => { const all = [...draw(year, 0).parts.values()].flat(), is = (x: number[], y: number[], w: number[]) => within(all, x, y, w).length > 0; return { his: is([0, 0.16], [1.24, 1.35], [0.2, 0.42]), hers: is([-0.15, 0.1], [3.66, 3.82], [-0.3, 0]), urn: is([2, 2.2], [3.6, 4.4], [-0.5, 0]), obelisk: is([3.7, 4], [3.4, 4.7], [0, 0.5]), tiles: draw(year, 0).parts.get('azulejoStraw')!.some(([x, , z]) => Math.abs(x) > 3.5 && z < 4.6) }; };
+  assert.deepEqual(at(1777), { his: true, hers: true, urn: true, obelisk: true, tiles: true }); assert.deepEqual(at(1934), at(1777));
+  assert.deepEqual(at(2009), { his: false, hers: true, urn: false, obelisk: false, tiles: false }); assert.deepEqual(at(2026), { his: false, hers: false, urn: false, obelisk: false, tiles: false });
 });
 
-test('the losses photographed separately in 2007–2015 leave the hands, dolphin and stream in place',()=>{
-  const past=draw(1934,0), middle=draw(2009,0), now=draw(2026,0);
-  assert.deepEqual(now.flows,past.flows);
-  const count=(view:ReturnType<typeof draw>,name:string)=>view.parts.get(name)!.getAttribute('position').count;
-  assert.equal(count(middle,'stone'),count(now,'stone'));
-  assert.equal(count(middle,'marble'),count(past,'marble'));
-  assert.ok(count(past,'stone')>count(now,'stone')+12000);
-  assert.ok(count(past,'marble')>count(now,'marble')+8000);
-  assert.equal(count(past,'stoneOld'),count(now,'stoneOld'));
-  assert.equal(count(past,'stoneDark'),count(now,'stoneDark'));
-  assert.equal(count(past,'stone'),count(draw(1777,0),'stone'));
+test('the stair keeps the levels of the laser survey', () => {
+  const gravel = draw(2026, 0).parts.get('gravel')!;
+  for (const [w, h] of [[4, 85.19], [37, 84.8], [47.5, 82.8], [57.5, 80.85], [81, 80.9], [90.5, 78.3], [98.5, 75.75], [116, 75.55], [124.35, 72.95]]) assert.ok(within(gravel, [-6, 6], [h - 85.19 - 0.1, h - 85.19 + 0.1], [w - 4.5, w + 4.5]).length, `${w} m from the wall: ${h}`);
 });
 
-test('the upper fountain remains visible at distance with valid normals and no distant jets',()=>{
-  let last=Infinity;
-  for(const detail of [0,1,2] as const) {
-    const {parts,flows}=draw(1873,detail);
-    if(detail)assert.deepEqual(flows,[]);
-    let count=0,top=0;
-    for(const [key,geom] of parts) {
-      assert.ok(key in PALETTE,key);
-      const points=geom.getAttribute('position'),normals=geom.getAttribute('normal'),v=new Vector3();
-      count+=points.count/3;
-      for(let i=0;i<points.count;i++) {
-        assert.ok(Number.isFinite(points.getX(i)+points.getZ(i)+points.getY(i)));
-        assert.ok(Math.abs(v.fromBufferAttribute(normals,i).length()-1)<.001);
-        if(points.getZ(i)<wall+2)top=Math.max(top,points.getY(i));
-      }
-    }
-    assert.ok(top>6.25 && top<6.45);
-    assert.ok(count<last);
-    last=count;
+test('the new points of the relief are its own, and the land as it is drawn stays under every floor', async () => {
+  const pace = TILE_METRES / 256, [west, north, east, south] = NOGUEIRA_BOX;
+  for (const [v, o] of [[west, ORIGIN_TILE[0]], [north, ORIGIN_TILE[1]], [east, ORIGIN_TILE[0]], [south, ORIGIN_TILE[1]]] as const) { const k = v / pace + o % 1 * 256 - 0.5; assert.ok(Math.abs(k - Math.round(k)) < 0.01, `${v}: ${k}`); }
+  assert.equal(nogueiraGround(760, 67, 88, 1700), 88); assert.equal(nogueiraGround(0, 0, 12.5), 12.5);
+  const old = await groundOf(fileURLToPath(new URL('../public/today/dem/14', import.meta.url)), 1500), relief = (x: number, z: number) => { const u = (x - west) / pace, v = (z - north) / pace, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (p: number, q: number) => { const x = west + p * pace, z = north + q * pace; return nogueiraGround(x, z, old(x, z)); }; let h = 0; for (const [p, q, k] of [[i, j, (1 - a) * (1 - b)], [i + 1, j, a * (1 - b)], [i, j + 1, (1 - a) * b], [i + 1, j + 1, a * b]]) if (k > 1e-6) h += at(p, q) * k; return h; };
+  const land = drawnGround(relief), t = stair.turn * Math.PI / 180, ox = Math.sin(t), oz = -Math.cos(t); let asked = 0;
+  for (const [from, to, half, h0, h1] of [[0, 8, 3, 85.19, 85.19], [12, 36, 2, 85.1, 84.8], [43, 52, 4, 82.8, 82.8], [58, 80, 2, 80.85, 80.9], [87, 94, 4, 78.3, 78.3], [99, 115, 2, 75.74, 75.56], [121, 127, 4, 72.95, 72.95]]) for (let w = from; w <= to; w++) for (let u = -half; u <= half; u++) {
+    const z = w - 4, h = land(stair.at[0] + oz * u + ox * z, stair.at[1] - ox * u + oz * z), floor = h0 + (h1 - h0) * (w - from) / (to - from); asked++; assert.ok(h < floor - 0.02, `${w} ${u}: ${h.toFixed(2)} over ${floor}`);
   }
+  assert.ok(asked > 500, String(asked));
+});
+
+test('it is lighter from afar, and every colour is in the palette', () => {
+  for (const year of [1777, 1934, 2009, 2026]) { const n = ([0, 1, 2] as const).map((d) => { const { parts } = draw(year, d); for (const [name, p] of parts) { assert.ok(name in PALETTE, name); assert.ok(p.flat().every(Number.isFinite), name); } return [...parts.values()].reduce((s, p) => s + p.length / 3, 0); }); assert.ok(n[0] < 100000 && n[1] < 13500 && n[2] < 3200, n.join(' ')); }
 });

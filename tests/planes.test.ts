@@ -11,11 +11,19 @@ import { compoundFaces, elevation, roofFaces, roofHeight, wallProfile } from '..
 import { area } from '../scripts/town/outlines.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
 import { withRoofPlanes } from '../scripts/town/volumes.mjs';
+import { conchada557Seeds } from '../lib/town/conchada557.ts';
+import { pita563Seeds } from '../lib/town/pita563.ts';
+import { misericordia598Seeds } from '../lib/town/misericordia598.ts';
+import { conchada582Seeds } from '../lib/town/conchada582.ts';
+import { henriques621Seeds } from '../lib/town/henriques621.ts';
+import { monteiro612Seeds } from '../lib/town/monteiro612.ts';
 import { crestCollector, referenceRidge, compareRidge } from '../sites/coimbra-timeline/review/ridges.mjs';
 
 const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
 const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());
 const fitted = town.houses.filter(h=>h.lidar?.planes || h.lidar?.parts?.some(w=>w.planes));
+/** Streets whose modules stand measured volumes in place of the fitted slopes. */
+const resurveyed = new Set([...pita563Seeds,...conchada557Seeds,...misericordia598Seeds,...conchada582Seeds,...henriques621Seeds,...monteiro612Seeds]);
 const ring: P[] = [[101,-64],[101,-50],[121,-50],[121,-64]];
 // .4x + .1z = 6 - .3x - .075z, with x,z relative to the first vertex.
 const slopes: RoofPlane[] = [[.4,.1,28],[-.3,-.075,34]];
@@ -96,6 +104,7 @@ test('every fitted face agrees with the exported mesh and stays between its wall
     }
     if (!roof.planes) continue; // Volumes have their own mesh coverage test.
     if (h.seed===1694036318) continue; // A later survey stands it in two volumes, see azevedo601.test.ts.
+    if (resurveyed.has(h.seed)) continue; // Measured anew with the whole street, its heights are in the test of that street.
     checkRoofMesh(h,[2]);
   }
 });

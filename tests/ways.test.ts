@@ -10,7 +10,7 @@ import type { Ground, P, Street, Wall } from '../lib/town/city.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { buildWall, wallParts } from '../lib/town/walls.ts';
 import { earlyArches, manuelineArches } from '../lib/town/monuments/mondego.ts';
-import { bridgeKind, buildWay, deckOf, pavingOf } from '../lib/town/ways.ts';
+import { MOUTH, bridgeKind, buildWay, deckOf, pavingOf } from '../lib/town/ways.ts';
 import { streetGrade } from '../lib/town/streetGrade.ts';
 import { courseOf, pavingsOf } from '../lib/town/paving.ts';
 import { YEARS } from '../lib/town/years.ts';
@@ -159,7 +159,7 @@ test('fast height changes keep the camera on its own side of the bridge', () => 
 
 test('the approach surface and walking height meet both the deck and the sloping bank', () => {
   for (const [id, from, width, length, reach, level] of [
-    ['ponte-de-santa-clara', 1954, 18, 213, 38, 23.4],
+    ['ponte-de-santa-clara', 1954, 18, 213, 38, 24.5],
     ['ponte-ferroviaria-da-portela', 1906, 6, 239, 56, 43], // the banks by the laser of 2024
   ] as const) {
     const w = way(id, 'bridge', width, [[0, 0], [length, 0]], { from });
@@ -264,12 +264,18 @@ test('the kerbs continue onto the banks and run out at grade on both sides', () 
     for (const detail of [0, 1] as const) {
       const mesh = draw(kit => buildWay(kit, w, () => 21, detail, 2026));
       for (const k of [-1, 1]) for (const end of [0, 220]) {
+        // at Santa Clara the footways turn away round both corners by the slabs on the town's bank, 30 m from the start here: the plan of 1960, the aerial photograph of 2025
+        if (id === 'ponte-de-santa-clara' && !end) {
+          const z = k * (width - walk) / 2, x = 30 - MOUTH;
+          for (const s of [-4, 0, x - 0.1]) { assert.equal(deck(s, z), null); assert.ok(!(topAt(mesh, s, z, 30) > 21)); }
+          const y = deck(x + 0.1, z)!; assert.ok(Math.abs(topAt(mesh, x + 0.1, z, y + 0.25) - y) < 0.015); assert.ok(Math.abs(y - deck(x + 0.1, 0)! - 0.13) < 0.01, `${y}`); continue;
+        }
         const dir = end ? 1 : -1, reach = end ? length : 5;
         const z = k * (width - walk) / 2;
         for (const offset of [-0.01, 0.01, reach - 0.01]) {
           const x = end + dir * offset, y = deck(x, z)!;
           assert.ok(Math.abs(topAt(mesh, x, z, y + 0.25) - y) < 0.015, `${id} / ${x}, ${z}`);
-          const expected = id === 'ponte-de-santa-clara' && end ? 23.55 : 21.24;
+          const expected = id === 'ponte-de-santa-clara' && end ? 24.65 : 21.24; // the streets on both banks, by the laser
           if (offset < 1) assert.ok(Math.abs(y - expected) < 0.004);
           else assert.ok(Math.abs(y - 21) < 0.004);
         }

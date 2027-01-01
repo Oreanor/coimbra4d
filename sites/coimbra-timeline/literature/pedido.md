@@ -14,11 +14,17 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - [ ] José Costa dos Santos, Ana Revez, Intervenção arqueológica no edifício da Coimbra Editora – Centro Histórico de Coimbra. Relatório de progresso (dois relatórios, segundo R. C. da Silva), 2004
 - [ ] Octaviano de Sá, A Tricana no Folclore Coimbrão, 1942
 - [ ] Manuel de Macedo et al., Album de Costumes Portugueses, 1888
-- [ ] Henri L'Évêque, Costume of Portugal, 1812
 - [ ] Vasco de Souza, Corpus Signorum Imperii Romani. Portugal: Coimbra, 1990
 - [ ] António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640, 1971-1972
 - [ ] José Costa Santos, Ana Revez, Intervenção Arqueológica. Poster afixado na cave da Livraria LeYa, Coimbra, 2006 (https://arquivo.pt/noFrame/replay/20131109181535id_/https://cm-coimbra.pt/index.php?option=com_docman&task=doc_download&gid=5941&itemid=381)
 - [ ] Saul António Gomes, A comunidade judaica de Coimbra medieval, 2003 (https://www.academia.edu/43144119/Comunidade_judaica_de_coimbra_medieval_livro)
+- [ ] Câmara Municipal de Coimbra, Imagoteca; fotografias de Varela Pècurto, Voar sobre Coimbra… nos 100 anos de Varela Pècurto, 2025 (https://www.coimbra.pt/2025/06/catalogo-voar-sobre-coimbra-nos-100-anos-de-varela-pecurto-apresentado-a-27-de-junho-na-feira-do-livro/)
+- [ ] Sara Oliveira Almeida; José Ricardo Nóbrega; Raquel Vilaça; Ricardo Costeira da Silva, Cerâmica da II Idade do Ferro de Aeminium. R. Fernandes Tomás 72/74, 2011 (https://doi.org/10.14195/1647-8657_50_2)
+- [ ] Pedro C. Carvalho; Dina Matias; Ana Paula Almeida; Carla Ribeiro; Fernando Santos; Ricardo Costeira da Silva, Caminhando em redor do forum de Aeminium (Coimbra, Portugal), 2010 (https://comum.rcaap.pt/bitstreams/4b5617c5-a266-4df3-b374-39855d414581/download)
+- [ ] Pierre David, Torquato de Sousa Soares (ed.), Liber Anniversariorum Ecclesiae Cathedralis Colimbriensis (Livro das Kalendas), 2 vols., Faculdade de Letras, Coimbra, 1947-1948
+- [ ] António Nogueira Gonçalves, Estudos de História da Arte Medieval, EPARTUR, Coimbra, 1980
+- [ ] Leontina Ventura, Ana Santiago Faria (ed.), Livro Santo de Santa Cruz: cartulário do século XII, INIC, Coimbra, 1990 (https://ribac.cimac.pt/Record/bmr_19206/Description)
+- [ ] José Branquinho de Carvalho, José Pinto Loureiro (eds.), Livro I da Correia, Arquivo Coimbrão, vols. 1-3 e 5, 1930-1940
 - [ ] Vasco Gil Mantas, Notas sobre a estrutura urbana de Aeminium, Biblos, vol. LXVIII, pp. 487–513 (ISSN 0870-4112), 1992 (https://zdb-katalog.de/title.xhtml?zdbid=127346-2)
 - [ ] Helena Catarino, Sónia Filipe, Madinat Qulumbriya: arqueologia numa cidade de fronteira [índice: cidade da fronteira]. In Al-Ândalus, espaço de mudança, Mértola, pp. 73–85 (ISBN 972-9375-26-7), 2006 (https://camertola.pt/en/procedings/al-%C3%A2ndalus-espa%C3%A7o-de-mudan%C3%A7)
 - [ ] Carvalho, Silva, Lacerda, trabalho sobre Aeminium (título a confirmar), 2021
@@ -41,6 +47,23 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - [ ] Maria Filomena Lopes de Barros, trabalhos sobre leis contra o vestuário mourisco, incluindo as cortes de 1472 (título a confirmar)
 - [ ] Pedro José Garcia do Nascimento Graveto, A Zona Histórica de Coimbra enquanto património: permanências e transformações (FAUP), 2005 (https://discovery.up.pt/discovery/fulldisplay?docid=alma990001042270108801&context=L&vid=351PUCS_INST:UPorto&lang=pt1)
 - [ ] Santiago Faria, Etienne de Gröer urbaniste à la ville de Coimbra, 2001 (https://theses.fr/2001PA010558)
+- [ ] Ricardo Costeira; Pedro C. Carvalho; Alba Rodríguez Nóvoa, Centros consumidores del norte de la Lusitania: el caso de Aeminium e Igaedis, 2022 (https://pure.au.dk/portal/en/publications/5e0e60ec-7797-45db-9c65-50d03b112ddb)
+- [ ] Luís da Silva Fernandes, Os Vagellii de Aeminium, 1998 (https://doi.org/10.34632/mathesis.1998.3815)
+- [ ] Cleia Detry; João Luís Cardoso; Virgílio H. Correia, What did the Romans and Moslems eat in Conimbriga, 2014 (https://hdl.handle.net/10400.26/19554)
+- [ ] Francisco Isaac, Sesnando Davides. Alvazil, Cônsul, Estratega e Moçárabe, 2014 (https://hdl.handle.net/10451/12224)
+- [ ] Catarina Barradas Meira, Da Cidade Imperial à Cidade Episcopal. As transformações urbanas de Viseu entre os séculos VI a XI, 2022 (https://hdl.handle.net/10362/134921)
+- [ ] Adriaan De Man, Recent Archaeological Research on Late and Post-Roman Conimbriga (Coimbra), 2020 (https://doi.org/10.34780/t9mx-93gd)
+- [ ] Jean-Noël Salomon, Les tufs de Condeixa et l’aqueduc romain de Conimbriga, 1995 (https://www.persee.fr/doc/karst_0751-7688_1995_num_26_1_1337)
+- [ ] Maria João Nazaré, Cerâmicas Medievais de Santa Olaia, 2013 (https://hdl.handle.net/10316/23836)
+- [ ] José d’Encarnação; Maria Conceição Lopes, Marco de Teodósio em Coja (Arganil), 2014 (https://hdl.handle.net/10316/25099)
+- [ ] Virgílio Hipólito Correia; Adriaan De Man; Maria Pilar Reis, A propósito de uma obra recente sobre o período tardo-antigo e medieval em Conímbriga, 2011 (https://ucdigitalis.uc.pt/handle/10316.2/35104)
+- [ ] Ana Margarida Arruda, El estuario del Mondego, 2000 (https://raco.cat/index.php/CuadernosArqueologia/article/view/52687)
+- [ ] Cornelius Meyer; Margherita Carletti; Roger Sala et al., Conimbriga: A Comprehensive Geophysical Survey and the Reconstruction of the Town’s Plan, 2026 (https://doi.org/10.1515/opar-2025-0068)
+- [ ] Jorge de Alarcão, Do Douro ao Mondego de Afonso Magno a Almançor, 2019 (https://impactum-journals.uc.pt/rph/article/view/0870-4147_51_11)
+- [ ] Espinosa, The world of work in twelfth-century Coimbra: a study of the trade names attested in document 576 of the Livro Preto da Sé de Coimbra, 2025 (https://doi.org/10.1080/17546559.2025.2462191)
+- [ ] Academia Portuguesa da História, Documentos Medievais Portugueses. Documentos Particulares, vols. III e IV, Lisboa, 1940, 1980
+- [ ] M.ª J. V. de Albergaria Pinheiro, O Livro de D. João Teotónio, tese de licenciatura policopiada, Faculdade de Letras de Coimbra, 1970
+- [ ] F. A. Martins de Carvalho, Fontes e chafarizes de Coimbra, Arquivo Coimbrão, vol. VI, 1943, 1943
 - [ ] Artur Côrte-Real (ed.), Mosteiro de Santa Clara de Coimbra: do convento à ruína, 2009
 - [ ] J. M. O. Lemos, Fontes e Chafarizes de Coimbra, 2004
 - [ ] Pedro Dias, obra de 1982 sobre Santa Cruz (título a confirmar); com J. E. Reis Coutinho, Memórias de Santa Cruz (2003), 1982, 2003
@@ -307,6 +330,7 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Manuel Luís Real, Paulo Almeida Fernandes, A Construção e as Artes ao tempo de D. Sesnando. Parte 2: Coimbra e Montemor no século XI, 2021
 - Câmara Municipal de Coimbra, Um olhar sobre o passado. Gravuras antigas de Coimbra (séc. XVI-XIX), 1995
 - Sérgio Daniel Campos Namorado, O olhar de Minerva: para a história e musealização da fotografia em Coimbra, 2009
+- Henri L'Évêque, Costume of Portugal, 1814
 - Câmara Municipal de Coimbra, Catálogo do Arquivo Histórico Municipal de Coimbra (2015), 2015
 - Câmara Municipal de Coimbra, Arquivo Digital de Coimbra · Arquivo Histórico (X-arq)
 - Maria Beatriz de Matos Ala Pinto da França, 1000 Anos de História: Da Igreja de São Cristóvão ao Cineteatro Sousa Bastos. Proposta de Requalificação como Fórum Cultural - Centro Interpretativo do Românico de Coimbra, 2015
@@ -740,3 +764,34 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Diana Gonçalves dos Santos, Azulejaria dos séculos XVII e XVIII na arquitectura dos colégios das ordens religiosas em Coimbra. Volume 2, fontes, 2007
 - Maria João Ramos, Identidade e memória: o bairro económico de Celas, Coimbra, 2018
 - António Augusto da Costa Simões, Hospitaes da Universidade de Coimbra. Projecto de reconstrucção do Hospital do Collegio das Artes, 1869
+- José Cornide, Estado de Portugal en el año de 1800, tomo II (Memorial Histórico Español XXVII)
+- Walter Henry, Trifles from my Port-folio, vol. I
+- Julia Pardoe, Traits and Traditions of Portugal, vol. I
+- Felix Lichnowsky, Portugal: recordações do anno de 1842
+- Catherine Charlotte Jackson, Fair Lusitania
+- Martin Hume, Through Portugal, 1907
+- Aubrey F. G. Bell, In Portugal, 1912
+- William Graham, Travels through Portugal and Spain, during the Peninsular War
+- Richard Twiss, Travels through Portugal and Spain, in 1772 and 1773
+- Atanazy Raczyński, Les arts en Portugal: lettres adressées à la Société artistique et scientifique de Berlin
+- Alexandre Ramires, Combates pela imagem na história do século XX: um percurso pessoal, 2010
+- Gonçalo Carvalho Oliveira, Geração automática de ortomosaicos de fotos aéreas de arquivo e o seu potencial como tema de informação geográfica, 2021
+- Jesús Acero Pérez, Las cloacas urbanas en la provincia romana de Lusitania. Un estudio de conjunto, 2021
+- Jorge López Quiroga; Artemio Martínez Tejera, Sobre las excavaciones arqueológicas en la domus Tancinus (2004-2008) y la Conimbriga tardo-antigua y medieval, 2012
+- Ida Buraca; César Oliveira; Carlo Bottaini; Virgílio Hipólito Correia; Nicola Schiavon; José Mirão; Massimo Beltrame, Tracing Local Production and Agricultural Trade: A Multi-Analytical Study of Roman Amphorae at Conímbriga (Central Portugal), 2025
+- Inês Rasteiro, O sítio romano de Eira Velha (Miranda do Corvo, Coimbra). Novas considerações acerca do seu posicionamento na rede viária romana, 2023
+- Marco Penajoia, Um almofariz centro-itálico na foz do Mondego, 2020
+- João Pimenta, Early evidence of the military roman conquest. The Atlantic coast of the ulterior province, 2022
+- Mário Jorge Barroca, Muçulmanos e Cristãos no Douro Português (Séc. VIII-XI), 2016
+- Virgílio Hipólito Correia; Ida Buraca; Ricardo Triães; César Oliveira, Identificação de uma produção de ânforas romanas no norte da Lusitânia, 2015
+- Jorge de Alarcão, As vias romanas de Olisipo a Augusta Emerita, 2006
+- Mário Jorge Barroca, Fortificações e povoamento no Norte de Portugal (séc. IX a XI), 2004
+- Sara Almeida; Ricardo Costeira da Silva; António João Nunes Monteiro, O Crasto de Soure no Estuário do Mondego no Final do I Milénio A.C.: as evidências materiais, 2022
+- Mário de Gouveia, Abaciológio do mosteiro de S. Vicente de Vacariça (séc. XI), 2012
+- Francisco Maria Botelho Barata Isaac, A memória e legado de Sesnando Davides: problemáticas e dúvidas acerca do cônsul de Coimbra, 2014
+- Mónica P. Silva; Mário Quinta-Ferreira, Caracterização superficial de Geologia de Engenharia da margem direita do rio Mondego, na Av. Cidade Aeminium, em Coimbra, 2020
+- António Ferreira Soares, As unidades pliocénicas e quaternárias no espaço do Baixo Mondego (uma perspectiva de ordem), 1999
+- Adriaan De Man, Novos elementos pós-clássicos do anfiteatro de Conimbriga, 2006
+- Maria Alegria Fernandes Marques, As casas e tendas ao redor da capela da Vera Cruz: uma oportunidade perdida?, 2006
+- José d’Encarnação, Recensão: Jorge de Alarcão, Do Douro ao Mondego de Afonso Magno a Almançor, 2020
+- Catarina Cunha Leal; Manuela Almeida Ferreira, Cuidados de higiene e de saúde em uma comunidade monástica do século XVII: o caso do Mosteiro de Santa Clara-a-Velha de Coimbra, 2006

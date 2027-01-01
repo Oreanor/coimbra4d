@@ -2,6 +2,7 @@ import type { Builder } from '../build.ts';
 import { boxFaces, facade, type Detail, type Facade, type MeshKit } from './medievalKit.ts';
 import { flat, hole, leanTo, pierced, tiled, under, type Box } from './medievalParts.ts';
 import { sash } from './lagrimasParts.ts';
+import { alpendre1455 } from './alpendre1455.ts';
 
 /**
  * The meat and fish halls of the Praça: sites/coimbra-timeline/dossiers/casa-dos-vinte-e-quatro/README.md. The frame looks west to the square, x runs south,
@@ -67,4 +68,4 @@ export const marketShed: Builder = (kit, it, ground, detail) => {
   kit.box(0, -0.14, low, low + 0.2, w / 2, 0.12, [true, true]); if (!detail) for (let i = 0; i <= n; i++) kit.box(at(i), -d / 2, low - 0.02, low + 0.14, 0.08, d / 2 - 0.3, [true, true]);
   leanTo(kit, b, 'f', low + 0.2, h, detail, { over: 0.45, wall: 'timber', tile: 'tileOld' });
 };
-export const PRACA_KINDS: Record<string, Builder> = { tabeliaesHall, marketShed };
+export const PRACA_KINDS: Record<string, Builder> = { tabeliaesHall, marketShed, alpendre1455 };

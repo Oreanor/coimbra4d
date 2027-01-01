@@ -8,6 +8,7 @@ import { rosas568Seeds } from '../lib/town/rosas568.ts';
 import { todayOutlines } from '../scripts/town/seen.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 import type { House } from '../lib/town/city.ts';
+import { gardenPoints } from './gardenPoints.ts';
 
 // The records themselves, laid over the last baked snapshot: the test does not wait for a new bake.
 const baked = new Map<number, House>(JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses.map((h: House) => [h.seed, h]));
@@ -37,12 +38,12 @@ test('fourteen fronts are on record, built at every level close to their plots',
   for (const no of [...fronts, 5413, 7021, 7456, 7189, 6647, 5992, 7599, 7250, 8229, 8251]) for (const detail of [0, 1, 2] as const) {
     const h = of(no), kit = new MeshKit(); buildHouse(kit, h, 2026, detail);
     assert.equal(h.front?.from, 2026, `nº ${no}`);
-    const xs = h.outline!.map(p => p[0]), zs = h.outline!.map(p => p[1]);
+    const xs = h.outline!.map(p => p[0]), zs = h.outline!.map(p => p[1]), garden = gardenPoints(h, detail);
     for (const [key, g] of kit.finish()) {
       const p = g.getAttribute('position');
       for (let i = 0; i < p.count; i++) {
         const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-        assert.ok(Number.isFinite(x + y + z), `${no} ${key}`);
+        assert.ok(Number.isFinite(x + y + z), `${no} ${key}`); if (garden.has(key, x, z)) continue;
         assert.ok(x > Math.min(...xs) - 2.6 && x < Math.max(...xs) + 2.6 && z > Math.min(...zs) - 2.6 && z < Math.max(...zs) + 2.6, `${no} ${key} level ${detail}: ${x} ${z}`);
       }
     }

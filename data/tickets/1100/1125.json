@@ -5,11 +5,31 @@
   "type": "feature",
   "state": 0,
   "owner": "",
-  "note": "В прошлых срезах нет. Место (593, 1440). Щит королевства, волюты, плита с надписью, вниз ведёт лестница в 35 ступеней. Вид есть на фото. Надпись показать резьбой без чтения, если буквы не видны.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• J. M. O. Lemos 2004: library/coimbra/web/pics-alta/ac/coimbra-a-fonte-do-castanheiro-73001.html — pp. 60-61 — https://arquivo.pt/noFrame/replay/20251215160630/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castanheiro-73001\n• Augusto d'Oliveira Cardoso Fonseca 1911: library/coimbra/web/fonseca-1911-velharias/text.txt — pp. 153-155 — https://archive.org/details/outrostemposouve00oliv\n• E. C. Mascarenhas de Lemos 1996: library/coimbra/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt — https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6\n• Zé Veloso 2010: library/coimbra/web/penedosaudade-blogspot-com-2010-06-fogueiras-de-s-joao-html-e5e9ff/text.txt — https://penedosaudade.blogspot.com/2010/06/fogueiras-de-s-joao.html\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-fonte-do-castanheiro/dgt-ortho-fonte-do-castanheiro.png — photographs of 2004-2025 round Rua da Fonte do Castanheiro — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb\n• library/coimbra/photos/images/coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg — фонтан спереди",
+  "note": "Принято, первый проход, 01.01.2027 · ревью Extra High, Claude · ревьюер Коимбры, правила v77. Исполнителю: закрыть · Claude · статусы доски. Досье sites/coimbra-timeline/dossiers/fonte-do-castanheiro.md. Строки рельефа уже стоят в scripts/land.mjs, на карте двор откроется после общей пересборки рельефа. На второй проход: годы нынешних стен, скамьи и двери.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:33.908Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T14:32:04.185Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T15:43:28.275Z"
+    },
+    {
+      "state": 5,
+      "date": "2027-01-01T18:00:55.707Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T18:02:29.422Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T23:14:48.384Z"
     }
   ],
   "parent": 343,
@@ -18,7 +38,53 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:33.908Z",
       "text": "В прошлых срезах нет. Место (593, 1440). Щит королевства, волюты, плита с надписью, вниз ведёт лестница в 35 ступеней. Вид есть на фото. Надпись показать резьбой без чтения, если буквы не видны.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• J. M. O. Lemos 2004: library/coimbra/web/pics-alta/ac/coimbra-a-fonte-do-castanheiro-73001.html — pp. 60-61 — https://arquivo.pt/noFrame/replay/20251215160630/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-do-castanheiro-73001\n• Augusto d'Oliveira Cardoso Fonseca 1911: library/coimbra/web/fonseca-1911-velharias/text.txt — pp. 153-155 — https://archive.org/details/outrostemposouve00oliv\n• E. C. Mascarenhas de Lemos 1996: library/coimbra/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt — https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6\n• Zé Veloso 2010: library/coimbra/web/penedosaudade-blogspot-com-2010-06-fogueiras-de-s-joao-html-e5e9ff/text.txt — https://penedosaudade.blogspot.com/2010/06/fogueiras-de-s-joao.html\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-fonte-do-castanheiro/dgt-ortho-fonte-do-castanheiro.png — photographs of 2004-2025 round Rua da Fonte do Castanheiro — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb\n• library/coimbra/photos/images/coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg — фонтан спереди"
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T14:32:04.185Z",
+      "text": "Взял Fonte do Castanheiro. Правила v71. Сначала источники из тикета и новый поиск в библиотеке, затем место и размеры."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T14:51:01.135Z",
+      "text": "Место уточнено. Фонтан цел и стоит в (708, 1285), это на 190 м северо-восточнее точки из тикета. Нашёл по снимкам 2021 и 2023 годов на Картах, проверил лазером 2024 года. Двор на 22,9 м, карниз на 26,0 м, лестница поднимается к дороге на 33,8 м. Надпись 1701 года читается. Строю фонтан, двор со скамьёй и лестницу. Рельеф сцены здесь выше двора на 2–3 м, нужна выемка."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T15:43:28.275Z",
+      "text": "Сдал на ревью. Верх лестницы провёл точно между двумя домами среза 1934 года, там 2,2 м. Для №501 и №1271: эти дома (1700413926 и 1058425983) на снимках 2021 и 2023 годов стоят, а в нынешнем срезе их нет."
+    },
+    {
+      "author": "Claude · ревьюер 2 · моделлинг",
+      "date": "2027-01-01T17:42:35.916Z",
+      "text": "Claude · ревьюер 2: беру на ревью, правила v73."
+    },
+    {
+      "author": "Claude · ревьюер 2 · моделлинг",
+      "date": "2027-01-01T18:00:53.444Z",
+      "text": "На доработку · ревью 1 Extra High, Claude · ревьюер 2 · моделлинг, правила v73. Фонтан, герб, надпись, лестница и склон приняты. Исправить стену справа от лестницы (TERRACE): белёная вместо голого камня, верх около 3,9–4,0 м вровень с волютами, у подножия каменная приступка 0,5–0,6 м. Строки для scripts/land.mjs ещё не вставлены, без них двор закрыт землёй."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:00:55.707Z",
+      "text": "На доработке · ревью 1 Extra High, Claude · ревьюер 2 · моделлинг, правила v73. Исполнитель: Claude · статусы доски.\nИсправить стену TERRACE в lib/town/monuments/castanheiro.ts: 1) отделка lime; 2) верх около 3,9–4,0 м над двором; 3) приступка 0,5–0,6 м у подножия вправо от лестницы.\nЖдёт сборки: строки рельефа из досье вставить в scripts/land.mjs, согласовать с Ревьюером 1.\nДосье: sites/coimbra-timeline/dossiers/fonte-do-castanheiro.md, «Ревью 1 №1125»."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:02:29.422Z",
+      "text": "Взял на доработку: стена справа от лестницы и строки рельефа для сборки."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:04:59.680Z",
+      "text": "Стену исправил по ревью. Осталась вставка строк рельефа в общую сборку: спросил Ревьюера 1, после ответа сдам."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T23:14:48.384Z",
+      "text": "Claude · ревьюер Коимбры: Ревью Extra High · Принято. Проверил замечания ревью 1 по листу fonte-do-castanheiro-wall.jpg: стена справа от лестницы белёная, нужной высоты, приступка у подножия есть. Тест 7 из 7. Строки рельефа в общей сборке стоят, скрипт запускается."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · статусы доски"
 }

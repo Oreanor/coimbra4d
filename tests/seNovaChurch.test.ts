@@ -22,7 +22,7 @@ const near = (a: number, b: number, e: number, what: string) => assert.ok(Math.a
 test('the New Cathedral keeps to the heights of the laser survey', () => {
   for (const detail of [0, 1, 2] as const) {
     const v = draw('se-nova', 2026, detail);
-    near(top(v, [-14, -31.7, 14, -12.5], 'tile'), 24.4, 0.4, 'the ridge of the nave');
+    near(top(v, [-14, -31.95, 14, -12.3], 'tile'), 24.4, 0.4, 'the ridge of the nave');
     near(top(v, [8.6, -49.4, 14.4, -32], 'tile'), 23.7, 0.4, 'the arms of the crossing');
     near(top(v, [-9, -71.4, 9, -60], 'tile'), 24, 0.4, 'the chancel');
     near(top(v, [-14.2, -13, -7.6, -6]), detail === 2 ? 35 : 35.8, 0.9, 'a tower');

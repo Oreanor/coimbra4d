@@ -11,16 +11,16 @@
   "Quinta da Várzea de Santa Clara"
  ],
  "at": [
-  -8.4315,
-  40.1942
+  -8.43049,
+  40.194134
  ],
- "atSure": "about",
+ "atSure": "sure",
  "stands": "part",
  "from": 1285,
  "short": {
-  "en": "The flat farm on the left bank, between the Quinta das Lágrimas and the Quinta das Canas. A bishop offered it to flooded nuns in 1285. In the eighteenth century it was the home of a minister of Queen Maria I. Blocks of flats, a park and a science centre stand on it now.",
-  "pt": "A quinta plana da margem esquerda, entre a Quinta das Lágrimas e a Quinta das Canas. Em 1285 um bispo deixou lá morar umas freiras expulsas pela cheia. No século XVIII era casa de um ministro de D. Maria I. Hoje tem prédios, um parque e um centro de ciência.",
-  "ru": "Ровная усадьба на левом берегу, между Слезами и Канаш. В 1285 году епископ позволил поселиться здесь монахиням, которых гнала вода. В восемнадцатом веке тут жил будущий министр королевы Марии I. Теперь на этой земле жилые дома, парк и научный центр."
+  "en": "The flat farm on the left bank, between the Quinta das Lágrimas and the Quinta das Canas. A bishop offered it to flooded nuns in 1285. In the eighteenth century it was the home of a minister of Queen Maria I. His long house still stands by the road, empty.",
+  "pt": "A quinta plana da margem esquerda, entre a Quinta das Lágrimas e a Quinta das Canas. Em 1285 um bispo deixou lá morar umas freiras expulsas pela cheia. No século XVIII era casa de um ministro de D. Maria I. A casa comprida ainda está à beira da estrada, vazia.",
+  "ru": "Ровная усадьба на левом берегу, между Слезами и Канаш. В 1285 году епископ позволил поселиться здесь монахиням, которых гнала вода. В восемнадцатом веке тут жил будущий министр королевы Марии I. Его длинный дом до сих пор стоит у дороги, пустой."
  },
  "life": [
   {
@@ -194,16 +194,18 @@
   }
  },
  "today": {
-  "sure": "guess",
+  "sure": "document",
   "src": [
+   "maps",
+   "lidar",
+   "air",
    "osm",
-   "exploratorio",
-   "pessoa"
+   "exploratorio"
   ],
   "text": {
-   "en": "Blocks of flats bear its name. The science centre Exploratório and the riverside park Parque Verde lie on the flat land by the river, and are open to all. The old house was still there in the 1950s. We do not find it on the map today.",
-   "pt": "Há prédios com o nome dela. O centro de ciência Exploratório e o Parque Verde ficam na parte baixa, junto ao rio, e estão abertos a todos. A casa antiga ainda lá estava nos anos 50. No mapa de hoje não a encontramos.",
-   "ru": "Её имя носит квартал жилых домов. На низком берегу лежат научный центр «Эксплораториу» и парк, открытые для всех. Старый дом ещё стоял в 1950-х годах. На сегодняшней карте мы его не находим."
+   "en": "The house still stands on the west side of the road of Lages. Thirteen windows look to the road, and the iron balconies are in place. It is empty. The lower windows are walled up with brick, and the south end of the west wing has lost its roof. Blocks of flats stand on the fields behind it. The science centre Exploratório and the park Parque Verde lie by the river.",
+   "pt": "A casa continua no lado poente da estrada das Lages. Treze janelas dão para a estrada, e as varandas de ferro estão no seu lugar. Está vazia. As janelas de baixo foram tapadas com tijolo, e a ponta sul da ala poente perdeu o telhado. Nos campos de trás há prédios. O centro de ciência Exploratório e o Parque Verde ficam junto ao rio.",
+   "ru": "Дом и сейчас стоит на западной стороне дороги на Лажеш. На дорогу смотрят тринадцать окон, железные балконы на месте. Он пуст. Нижние окна заложены кирпичом, южный конец западного крыла остался без крыши. На полях за домом построены жилые дома. Научный центр «Эксплораториу» и парк лежат у реки."
   },
   "year": 2026
  },
@@ -233,9 +235,9 @@
   }
  ],
  "told": {
-  "en": "Várzea means flat land that a river can cover. The Mondego's floods could reach almost half of this farm. In 1285 a bishop offered the farm to nuns whose convent by the bridge kept filling with water. It was an odd refuge from a flood. One old book says that they soon left it, because the place was unhealthy. Another says that they never came. In the eighteenth century a long house of two floors stood by the road, with a chapel in it. In 1735 Aires de Sá e Melo married the daughter of the house there, and in time the farm was his. He sat on the town council of Coimbra, then went away as envoy to Naples and Madrid. In the end he was minister of war and foreign affairs. The parish priest who counted the souls in 1778 met only servants. Fields and olives lay here until the 1950s. Then the town crossed the river, and the farm became an address.",
-  "pt": "Várzea quer dizer terra plana que o rio pode cobrir. As cheias do Mondego chegavam a quase metade desta quinta. Em 1285 um bispo ofereceu a quinta a freiras que tinham o convento, junto à ponte, sempre cheio de água. Era um estranho abrigo contra cheias. Um livro antigo diz que saíram depressa, por o sítio ser doentio. Outro diz que nunca vieram. No século XVIII havia junto à estrada uma casa comprida de dois pisos, com capela. Ali casou, em 1735, Aires de Sá e Melo com a filha da casa, e com o tempo a quinta foi dele. Foi vereador de Coimbra e depois enviado a Nápoles e a Madrid. Acabou ministro da Guerra e dos Estrangeiros. O pároco que contou as almas em 1778 só encontrou criados. Até aos anos 50 houve aqui campos e oliveiras. Depois a cidade passou o rio, e a quinta tornou-se uma morada.",
-  "ru": "Варзеа значит ровная земля, которую может накрыть река. Паводок Мондегу доставал почти до половины этой усадьбы. В 1285 году епископ предложил усадьбу монахиням, у которых обитель у моста всё время стояла в воде. Странное убежище от паводка. Одна старая книга говорит, что они скоро ушли: место было нездоровое. Другая говорит, что они и не приходили. В восемнадцатом веке у дороги стоял длинный дом в два этажа, с часовней. В 1735 году в ней Айреш де Са-и-Мелу обвенчался с дочерью хозяев, и со временем усадьба стала его. Он заседал в городском совете Коимбры, потом уехал посланником в Неаполь и Мадрид, а под конец стал министром войны и иностранных дел. Священник, считавший прихожан в 1778 году, застал только слуг. До 1950-х здесь были поля и оливы. Потом город перешёл реку, и усадьба стала просто адресом."
+  "en": "Várzea means flat land that a river can cover. The Mondego's floods could reach almost half of this farm. In 1285 a bishop offered the farm to nuns whose convent by the bridge kept filling with water. It was an odd refuge from a flood. One old book says that they soon left it, because the place was unhealthy. Another says that they never came. In the eighteenth century a long house of two floors stood by the road, with a chapel in it. In 1735 Aires de Sá e Melo married the daughter of the house there, and in time the farm was his. He sat on the town council of Coimbra, then went away as envoy to Naples and Madrid. In the end he was minister of war and foreign affairs. The parish priest who counted the souls in 1778 met only servants. Fields and olives lay here until the 1950s. Then the town crossed the river, and blocks of flats took the fields. The house is still there, shut and empty.",
+  "pt": "Várzea quer dizer terra plana que o rio pode cobrir. As cheias do Mondego chegavam a quase metade desta quinta. Em 1285 um bispo ofereceu a quinta a freiras que tinham o convento, junto à ponte, sempre cheio de água. Era um estranho abrigo contra cheias. Um livro antigo diz que saíram depressa, por o sítio ser doentio. Outro diz que nunca vieram. No século XVIII havia junto à estrada uma casa comprida de dois pisos, com capela. Ali casou, em 1735, Aires de Sá e Melo com a filha da casa, e com o tempo a quinta foi dele. Foi vereador de Coimbra e depois enviado a Nápoles e a Madrid. Acabou ministro da Guerra e dos Estrangeiros. O pároco que contou as almas em 1778 só encontrou criados. Até aos anos 50 houve aqui campos e oliveiras. Depois a cidade passou o rio, e os prédios tomaram os campos. A casa ainda lá está, fechada e vazia.",
+  "ru": "Варзеа значит ровная земля, которую может накрыть река. Паводок Мондегу доставал почти до половины этой усадьбы. В 1285 году епископ предложил усадьбу монахиням, у которых обитель у моста всё время стояла в воде. Странное убежище от паводка. Одна старая книга говорит, что они скоро ушли: место было нездоровое. Другая говорит, что они и не приходили. В восемнадцатом веке у дороги стоял длинный дом в два этажа, с часовней. В 1735 году в ней Айреш де Са-и-Мелу обвенчался с дочерью хозяев, и со временем усадьба стала его. Он заседал в городском совете Коимбры, потом уехал посланником в Неаполь и Мадрид, а под конец стал министром войны и иностранных дел. Священник, считавший прихожан в 1778 году, застал только слуг. До 1950-х здесь были поля и оливы. Потом город перешёл реку, и поля застроили. Дом остался, запертый и пустой."
  },
  "looks": [
   {
@@ -244,7 +246,7 @@
    "src": [
     "seroes"
    ],
-   "text": "A long house of two floors standing end-on to the west side of the road, its main front to the north: about ten windows on the upper floor, small openings below, low hipped tile roof, a short raised part above the roof at the rear. Pale plastered end wall. Low white outbuildings and walls behind. Open field in front."
+   "text": "A long house of two floors standing end-on to the west side of the road, its main front to the north: eleven windows on the upper floor, small openings below, low hipped tile roof, a short raised part above the roof at the rear. Pale plastered end wall. Low white outbuildings and walls behind. Open field in front."
   },
   {
    "from": 1955,
@@ -253,6 +255,23 @@
     "pessoa"
    ],
    "text": "From the air: the same long white front at right angles to the road, a walled yard with partitions behind it, terraces of olives on the slope to the west, ploughed flat land with rows of fruit trees to the east as far as the river."
+  },
+  {
+   "from": 1995,
+   "sure": "document",
+   "src": [
+    "air"
+   ],
+   "text": "From the air in 1995: three wings round a court open to the south, the longest along the road, and west of them a walled farmyard with sheds. By 2004 the yard and its sheds were gone, and streets ran round the house. In 2018 the west wing still had its whole roof; by 2025 its southern part had fallen in."
+  },
+  {
+   "from": 2009,
+   "sure": "document",
+   "src": [
+    "maps",
+    "lidar"
+   ],
+   "text": "The road front, some 61 m long and 8.3 m high to the eaves: two floors, six bays, the bay of the door between two pilasters, six bays. Above, tall windows in stone frames with a little cornice, each with a balcony of iron scrolls, painted green, on a moulded slab and two brackets; below, windows in like frames. The door under a flat arch with a keystone; over it a bowed balcony and a window crowned by a carved shell. Broad stone strips at the corners, a hollow cornice, a low hipped roof of tiles with one chimney. The north front has the same cornice and balconies."
   }
  ],
  "pictures": [
@@ -264,7 +283,8 @@
  "open": [
   "How the farm came to António Luís de Melo, who lived here in 1735, and all owners before him. His daughter was heiress of the Melos of Lousã. An António Luís de Melo e Sousa was made to clear away his islet above the bridge in 1709 (O Instituto, 1853, p. 160), and a reader of a family-history forum cites a burial of 1699 for a servant of António Luís de Melo of the Quinta do Almegue: perhaps the same man or his father.",
   "All owners after the first Count of Anadia died in 1809: whether it went with the title to his uncle José António de Sá Pereira, and who sold it to be built on, and when.",
-  "When the house and its chapel were pulled down. The old photographs put it on the west side of the road, near the padel hall of today. A large ruin marked on the open map at 40.1941, -8.4308, on the other side, has not been explained: somebody should look.",
+  "When the house of today was built and by whom. Its door, shell and window frames look like work of the later 18th century; nothing written says so. Where the chapel was: no outer sign of it is seen from the road.",
+  "What the fronts to the court look like: no view from within was found.",
   "Whether the nuns came in 1285. The author of Bellezas de Coimbra (1831) says yes and that they fell ill; Simões de Castro (1867), after a printed history of the monastery of Vacariça, says that they stayed at São Martinho all the time.",
   "Maria Rita Monteiro Fonseca, Coimbra, cidade verde (thesis, 2009, Estudo Geral 10316/11794) writes of the orange groves here; the store asks for a robot check, so we have not read it.",
   "How the farm went to João Rodrigues, son of the second marriage, when it had come, as it seems, through the first wife: her two daughters became nuns. A will would tell."
@@ -390,6 +410,34 @@
    "url": "https://pt.wikipedia.org/wiki/Aires_de_S%C3%A1_e_Melo",
    "read": "whole",
    "file": "library/web/pt-wikipedia-org-wiki-aires-de-s-e-melo-5037be/original.html"
+  },
+  {
+   "id": "maps",
+   "author": "Google Street View",
+   "title": "Estrada Principal das Lages de Baixo, views of September 2009 to June 2026",
+   "year": 2026,
+   "url": "https://www.google.com/maps/@40.1943581,-8.430461,3a,90y,250h,100t/data=!3m6!1e1!3m4!1sY79yP9AVdQQQPviOqcQzng!2e0!7i16384!8i8192",
+   "read": "whole",
+   "closed": "street views: looked at and measured, not copied"
+  },
+  {
+   "id": "air",
+   "author": "Direção-Geral do Território",
+   "title": "Air photographs of the State, CC BY 4.0",
+   "year": 2025,
+   "page": "1995, 2004, 2018 and 2025, tile 13",
+   "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+   "read": "pages",
+   "closed": "large sheets kept with the other air photographs of the town (orthophotos), not with the card"
+  },
+  {
+   "id": "lidar",
+   "author": "Direção-Geral do Território",
+   "title": "Laser survey of Portugal, CC BY 4.0",
+   "year": 2024,
+   "url": "https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/",
+   "read": "pages",
+   "closed": "the point cloud is too large to keep here; its grids are made anew by sites/coimbra-timeline/data-in/lidar_grid.py"
   }
  ]
 }

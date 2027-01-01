@@ -110,8 +110,8 @@ const f1375=(h:House)=>sheet(h,[89.3,92.85,96.5],{
     const n=13; kit.material='limeAsh'; for(let i=0;i<n;i++) f.block(6.6+i*.26,6.86+i*.26+(i===n-1 ? 2.1 : 0),v(83.6),v(84.3+(i+1)*2.3/n),0,1.3);
     kit.material='limeFaint'; poly(kit,f,[[6.5,v(83.5)],[10,v(83.5)],[10,v(87.35)],[6.5,v(85.15)]],1.3,1.5); f.slab(10,12.1,v(83.5),v(87.35),1.3,1.5);
     // the street wall climbs in three lengths, each with its lattice
-    for(const [a,b,y] of [[-1.5,3.9,84.55],[4.5,8.7,85.1],[9.3,13.1,85.65],[13.7,17.6,85.75]] as const) { low(kit,f,a,b,v(83),v(y),2.3,'limeAsh','limeSmoke'); diamonds(kit,f,a,b,v(y)+.14,v(y)+.6,2.18,detail,'rust'); post(kit,f,b,b+.6,v(83),v(y)+.85,2.3,'limeAsh'); }
-    post(kit,f,-2,-1.5,v(82.8),v(85.3),2.3,'limeAsh'); kit.material='rust'; f.slab(18.2,19.9,v(84.3),v(86),2.1,2.18); post(kit,f,19.9,20.5,v(83.8),v(86.9),2.3,'limeAsh');
+    for(const [a,b,y] of [[-1.5,3.9,84.55],[4.5,8.7,85.1],[9.3,13.1,85.65],[13.7,17.6,85.75]] as const) { low(kit,f,a,b,v(83),v(y),4.1,'limeAsh','limeSmoke'); diamonds(kit,f,a,b,v(y)+.14,v(y)+.6,3.98,detail,'rust'); post(kit,f,b,b+.6,v(83),v(y)+.85,4.1,'limeAsh'); }
+    post(kit,f,-2,-1.5,v(82.8),v(85.3),4.1,'limeAsh'); kit.material='rust'; f.slab(18.2,19.9,v(84.3),v(86),3.9,3.98); post(kit,f,19.9,20.5,v(83.8),v(86.9),4.1,'limeAsh');
     kit.material='doorGreen'; f.slab(-.3,f.l+.3,v(head(h)!)-.1,v(head(h)!)+.04,.04,.34);
   });
 
@@ -137,8 +137,8 @@ const f2090=(h:House)=>sheet(h,[91.6,95.2,98.3],{
       kit.material='white'; sheetOf(a-half,a+half,v(p),v(q),R+.03); kit.material='glass'; const k=3; for(let i=0;i<k;i++) { const s=2*half/k; sheetOf(a-half+s*i+.02,a-half+s*(i+1)-.02,v(p)+.06,v(q)-.06,R+.045); }
       kit.material='white'; if(!detail) for(const f of [.36,.66]) sheetOf(a-half,a+half,v(p+(q-p)*f)-.015,v(p+(q-p)*f)+.015,R+.05); }
     // the garden wall, its rail of tubes, and the gate by the block of flats
-    const g=side(12); for(const u of [1.7,4.15]) pane(kit,g,u,.42,v(87.3),v(87.85),.01); for(const [a,b,y] of [[-4.2,5.9,87.85],[6.5,12.1,88.25]] as const) { low(kit,g,a,b,v(86.2),v(y),6.6,HONEY,'limeAsh'); kit.material='rust'; for(const q of [.3,.55]) g.slab(a,b,v(y)+q-.03,v(y)+q+.03,6.45,6.51); for(let u=a+1.2;u<b;u+=2.6) g.slab(u-.04,u+.04,v(y),v(y)+.55,6.44,6.52); }
-    for(const [a,b,y] of [[5.9,6.5,88.9],[12.1,12.6,89.2],[-4.8,-4.2,88.5],[-7,-6.4,88.5]] as const) post(kit,g,a,b,v(86.1),v(y),6.6,'limeAsh'); gate(kit,g,-6.4,-4.8,v(86.6),v(88.2),0,6.5,detail,'rust');
+    const g=side(12); for(const u of [1.7,4.15]) pane(kit,g,u,.42,v(87.3),v(87.85),.01); for(const [a,b,y,D] of [[-4.2,5.9,87.85,7.7],[6.5,12.1,88.25,7]] as const) { low(kit,g,a,b,v(86.2),v(y),D,HONEY,'limeAsh'); kit.material='rust'; for(const q of [.3,.55]) g.slab(a,b,v(y)+q-.03,v(y)+q+.03,D-.15,D-.09); for(let u=a+1.2;u<b;u+=2.6) g.slab(u-.04,u+.04,v(y),v(y)+.55,D-.16,D-.08); }
+    for(const [a,b,y,D] of [[5.9,6.5,88.9,7.3],[12.1,12.6,89.2,7],[-4.8,-4.2,88.5,7.8],[-7,-6.4,88.5,7.8]] as const) post(kit,g,a,b,v(86.1),v(y),D,'limeAsh'); gate(kit,g,-6.4,-4.8,v(86.6),v(88.2),0,7.7,detail,'rust');
   },{},12);
 
 // ---- 2392: cream and white, round loggias on the left ----------------------------------------------------------
@@ -170,7 +170,7 @@ const f2392=(h:House)=>{ const X=CORNER; return sheet(h,[92.75,95.95,99.6],{
     // the glass lift on the east side
     { const g=side(1); kit.material='white'; g.slab(5.2,6.9,v(87.9),v(91),0,1.3); kit.material='glass'; g.slab(5.25,6.85,v(91),v(97.9),0,1.25); kit.material='white'; for(const u of [5.2,6.8]) for(const d of [0,1.2]) g.slab(u,u+.1,v(91),v(98),d,d+.1); for(const y of [91,94.4,97.9]) g.slab(5.18,6.92,v(y),v(y)+.12,0,1.32); }
     // the fence: cream wall, red-brown slats and three gates
-    const D=2.2, M='limeMadder', o=(u:number)=>u-X; low(kit,f,o(-2),o(.3),v(87.2),v(89.35),D,BUTTER,'white'); kit.material='white'; f.slab(o(-2),o(.3),v(89.8),v(89.88),D-.18,D-.08);
+    const D=.7, M='limeMadder', o=(u:number)=>u-X; low(kit,f,o(-2),o(.3),v(87.2),v(89.35),D,BUTTER,'white'); kit.material='white'; f.slab(o(-2),o(.3),v(89.8),v(89.88),D-.18,D-.08);
     for(const [a,b] of [[2.4,5.2],[5.6,8.6]]) { low(kit,f,o(a),o(b),v(87.3),v(89.05),D,BUTTER,'white'); kit.material=M; for(let i=0;i<5;i++) f.slab(o(a),o(b),v(89.18)+i*.145,v(89.28)+i*.145,D-.16,D-.08); }
     for(const [a,b,y] of [[.3,.72,90.1],[1.98,2.4,90.1],[5.2,5.6,90.2],[8.6,9.05,90.6],[11.92,12.35,90.6],[-2.45,-2,90],[-5.1,-4.65,90]] as const) post(kit,f,o(a),o(b),v(87.1),v(y),D,'white');
     gate(kit,f,o(.72),o(1.98),v(87.9),v(89.65),.22,D-.08,detail,M,1); gate(kit,f,o(9.05),o(11.92),v(88.4),v(90.25),.35,D-.08,detail,M); gate(kit,f,o(-4.65),o(-2.45),v(87.5),v(89.5),.35,D-.08,detail,M);
@@ -203,7 +203,7 @@ const f2494=(h:House)=>sheet(h,[94,97.7,101.1],{
     { const p=g.point(2.75,.06); kit.material='limeTan'; drum(kit,p,.1,.1,v(98.7),v(98.82),10); drum(kit,p,.12,.27,v(98.82),v(99.1),10); }
     kit.material='stone'; for(let i=0;i<5;i++) g.slab(.35,2.3,v(89),v(89.5+.2*(i+1)),0,1.5-.3*i);
     // the street fence: pale posts, a low wall, dark rails and the open gate
-    const D=2.6; for(const [p,q] of [[-.1,3.55],[5.3,7],[7.25,9]]) { low(kit,f,p,q,v(88.3),v(89.9),D,GREEN); kit.material='iron'; f.slab(p,q,v(90.3),v(90.5),D-.16,D-.12); rails(f,p,q,v(89.95),v(90.3),D-.14,detail,.3); }
+    const D=1.1; for(const [p,q] of [[-.1,3.55],[5.3,7],[7.25,9]]) { low(kit,f,p,q,v(88.3),v(89.9),D,GREEN); kit.material='iron'; f.slab(p,q,v(90.3),v(90.5),D-.16,D-.12); rails(f,p,q,v(89.95),v(90.3),D-.14,detail,.3); }
     for(const [p,q,y] of [[3.55,3.87,91.1],[4.87,5.3,91.15],[7,7.25,90.9],[9,9.45,91.3],[-.65,-.1,91],[-3.1,-2.85,90.9]] as const) post(kit,f,p,q,v(88.2),v(y),D,'limeFaint'); diamonds(kit,f,-2.85,-.65,v(89),v(90.6),D-.1,detail,'iron');
     kit.material='iron'; const leaf=f.point(3.9,D-.1), far=f.point(4,D-1.05), up=(p:P,y:number)=>new Vector3(p[0],y,p[1]), e=new Vector3(...[far[1]-leaf[1],0,leaf[0]-far[0]] as [number,number,number]); if(detail<2) for(let i=0;i<7;i++) { const k=i/6, p:P=[leaf[0]+(far[0]-leaf[0])*k,leaf[1]+(far[1]-leaf[1])*k], r:P=[p[0]+(far[0]-leaf[0])*.03,p[1]+(far[1]-leaf[1])*.03]; for(const s of [1,-1]) kit.quad(up(p,v(89.45)),up(r,v(89.45)),up(r,v(91)),up(p,v(91)),e.clone().multiplyScalar(s)); }
   },{},2);

@@ -4,6 +4,7 @@ import type { Hole, Look } from './houses.ts';
 import { dress, type Front } from './castro479.ts';
 import { d, roll, w } from './flores483.ts';
 import { bars, box, planes } from './manuel512.ts';
+import { layTiles } from './roofTiles.ts';
 import { onFloor } from './sameFloor.ts';
 
 // Rua Capitão Constantino da Conceição (Urbanização Santa Isabel on the map), 2026: seven blocks of flats of the 1970s, the villas across the street, the gym.
@@ -152,16 +153,16 @@ const fronts=new Map<number,Front>([
   [2144118805,{floors:[3.65],
     rows:{0:[[w(2.65,.8,1.45,2.7,{grille:'bars',grid:[2,1]}),w(7.8,2.3,.67,3.2,{grid:[5,1]}),d(12.95,.9,2.15,{glazed:true,colour:'ironWhite'}),w(15.5,.42,1.25,2.1,{grille:'bars'})]],5:[[]],1:[[]]},
     look:{wall:'white',band:'white',wide:.06},
-    draw:({kit,side,y})=>{
+    draw:({kit,side,y,detail})=>{
       const f=side(0); kit.material='stone'; f.block(0,6.6,y-.4,y+.65,0,1.3); for(let i=0;i<4;i++) f.block(6.6+.3*i,6.9+.3*i,y-.4,y+.5-.15*i,0,1.3); f.block(7.8,11.6,y-.4,y-.02,0,1.3); overhang(kit,f,[[.1,1.3,y+.42],[.1,2.4,y+.42],[5.9,2.4,y-.08],[5.9,1.3,y-.08]],.85,'stone','stone','stone'); f.block(11.6,16.9,y-.4,y,0,1.3);
       kit.material='white'; f.block(5.5,6.3,y+.67,y+1,-.1,.02); f.block(7.35,10.1,y+.67,y+1,-.1,.02); f.block(6.35,7.3,y+2.75,y+2.82,-.1,.02);
-      f.block(11.6,16.7,y+2.2,y+2.34,0,.85); f.block(11.35,f.l,y+3.5,y+3.66,0,.12); f.block(0,11.3,y+3.5,y+3.62,0,.9); for(const k of [1,2,3]) { const e=side(k); e.slab(-.02,e.l+.02,y+3.35,y+3.68,-.06,.03); }
-      // the tiled hall ends above the flat wing in a plastered gable
-      // it stands 30 cm thick under the ends of the tiles and covers them: a slit there let the eye in under the roof
-      { const at=(u:number,v:number,t:number)=>{ const [x,z]=f.point(u,-v); return new Vector3(x,y+t,z); }, way=f.point(12.5,0), from=f.point(11.5,0), out=new Vector3(way[0]-from[0],0,way[1]-from[1]), up=new Vector3(0,1,0);
-        const p:P=[0,4.08], q:P=[4.3,5.9], r:P=[10.4,3.64], ends:readonly [P,P][]=[[p,q],[q,r]]; kit.quad(at(11.5,...p),at(11.5,...q),at(11.5,...r),at(11.5,0,3.5),out);
-        for(const [m,n] of ends) { kit.quad(at(11.2,...m),at(11.5,...m),at(11.5,...n),at(11.2,...n),up); kit.quad(at(11.2,...m),at(11.2,...n),at(11.2,n[0],n[1]-.2),at(11.2,m[0],m[1]-.2),out.clone().negate()); }
-        const face=f.point(12,0), back=f.point(12,-1), front=new Vector3(face[0]-back[0],0,face[1]-back[1]); kit.quad(at(11.2,0,4.08),at(11.5,0,4.08),at(11.5,0,3.5),at(11.2,0,3.5),front); kit.quad(at(11.2,10.4,3.64),at(11.5,10.4,3.64),at(11.5,10.4,3.4),at(11.2,10.4,3.4),front.clone().negate()); }
+      f.block(11.6,16.7,y+2.2,y+2.34,0,.85); f.block(11.35,f.l,y+3.5,y+3.66,0,.12); f.block(0,11.9,y+3.5,y+3.62,0,.9); for(const k of [1,2,3]) { const e=side(k); e.slab(-.02,e.l+.02,y+3.35,y+3.68,-.06,.03); }
+      // the tiled hall ends above the flat wing in a plastered gable, and its tiles run on past it over a white board
+      { const at=(u:number,v:number,t:number)=>{ const [x,z]=f.point(u,-v); return new Vector3(x,y+t,z); }, way=f.point(12.5,0), from=f.point(11.5,0), out=new Vector3(way[0]-from[0],0,way[1]-from[1]);
+        kit.quad(at(11.5,0,4.08),at(11.5,4.3,5.9),at(11.5,10.4,3.64),at(11.5,0,3.5),out);
+        for(const [m,n] of [[[-.4,3.95],[4.35,5.96]],[[11,3.47],[4.35,5.96]]] as const) { const lip=(drop:number)=>[[10.95,-m[0],y+m[1]-drop],[11.9,-m[0],y+m[1]-drop],[11.9,-n[0],y+n[1]-drop],[10.95,-n[0],y+n[1]-drop]] as const;
+          overhang(kit,f,lip(.13),.11,'white','white','white'); overhang(kit,f,lip(0),.13,'tile','tile','white'); if(!detail) layTiles(kit,[lip(0).map(([u,o,t])=>{ const [x,z]=f.point(u,o); return new Vector3(x,t+.01,z); })]); }
+        kit.material='white'; f.block(11.1,11.5,y+3.5,y+3.9,0,.38); }
       kit.material='iron'; for(const u of [.1,3.3,6.55]) f.block(u,u+.04,y+.65,y+1.5,1.22,1.26); f.block(.1,6.55,y+1.46,y+1.5,1.22,1.26); f.block(7.75,7.79,y+.05,y+.9,1.22,1.26); overhang(kit,f,[[6.57,1.22,y+1.5],[6.57,1.26,y+1.5],[7.79,1.26,y+.9],[7.79,1.22,y+.9]],.04,'iron','iron','iron'); for(const [u,t] of [[.2,.42],[3,.17],[5.8,-.08]]) f.block(u,u+.04,y+t,y+t+.85,2.3,2.34); overhang(kit,f,[[.2,2.3,y+1.27],[.2,2.34,y+1.27],[5.84,2.34,y+.77],[5.84,2.3,y+.77]],.04,'iron','iron','iron'); for(const u of [11.7,14.2,16.8]) f.block(u,u+.04,y,y+.85,1.22,1.26); f.block(11.7,16.84,y+.81,y+.85,1.22,1.26);
     }}],
   // 1858, nº 18: a white bungalow with a deep porch and two tall windows.

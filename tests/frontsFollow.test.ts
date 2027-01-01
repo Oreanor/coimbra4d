@@ -9,11 +9,15 @@ import { nova551Seeds } from '../lib/town/novaAlmeida551.ts';
 import { venancio545Seeds } from '../lib/town/venancio545.ts';
 import { lane552Seeds } from '../lib/town/milagreLane552.ts';
 import { campos559Seeds } from '../lib/town/camposContente559.ts';
+import { lousa553Seeds } from '../lib/town/lousa553.ts';
+import { machado613Seeds } from '../lib/town/machado613.ts';
+import { camilo651Seeds } from '../lib/town/camilo651.ts';
+import { marnoco662Seeds } from '../lib/town/marnoco662.ts';
 import { checkOpeningJoins } from '../sites/coimbra-timeline/review/check-opening-joins.mjs';
 import type { House } from '../lib/town/city.ts';
 
 const houses: House[] = JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses;
-const seeds = [...new Set([...constantino535Seeds, ...nova551Seeds, ...venancio545Seeds, ...lane552Seeds, ...campos559Seeds])];
+const seeds = [...new Set([...constantino535Seeds, ...nova551Seeds, ...venancio545Seeds, ...lane552Seeds, ...campos559Seeds, ...lousa553Seeds, ...machado613Seeds, ...camilo651Seeds, ...marnoco662Seeds])];
 
 // The storeys are stretched to the eaves of the laser and the windows go down on a wall with lower eaves: what is drawn on the wall has to go with them (tickets 535, 545, 551).
 // On 01.01.2027 the white bands of nº 121 lay over half of its top windows and the balconies of nº 2331 and 2432 hung up to 0.9 m off their doors.

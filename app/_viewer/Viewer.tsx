@@ -52,10 +52,11 @@ export default memo(function Viewer(props: ViewerProps) {
       <div ref={host} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />
       <div ref={overlay} className="cb-overlay" hidden={uiHidden || !entered}>
         <div ref={markerLayer} hidden={!markersShown}>
-          {names.map(({ id, name, called, trust, approximate, needsModel }) => (
+          {names.map(({ id, name, called, trust, approximate, needsModel, bygone }) => (
             <Name
               approximate={approximate}
               needsModel={needsModel}
+              bygone={bygone}
               key={id}
               id={id}
               its={name ?? called}

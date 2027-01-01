@@ -15,12 +15,13 @@ export function cardFronts(plots) {
   }
   const from=(ring,edge)=>[...ring.slice(edge),...ring.slice(0,edge)];
 
+  // (39-41 and 35: heights from the sills lib/town/sousa511.ts gives them, by rays from the panoramas, ticket 1251.)
   // Bairro Sousa Pinto 39-41. Three storeys up to the cornice, rebuilt after the card: a wall with
   // openwork panels hides the foot of the roof. The set-back fourth storey of 2006 is gone.
   const pink=[[433.9,231],[429.7,228.7],[422.4,240.6],[428.8,242.9]];
   put(4898,pink,2,3,{
-    wall:'rose',band:'white',corners:'white',belts:'white',pane:'sash',ground:'ddd',shop:'oliveGrey',storeyWeights:[3.45,3.3,3.1],
-    rows:['wsw','wsw'],entryWidths:{1:1.25,2:1.25,3:1.25},entryHeights:{1:2.85,2:2.85,3:2.85},parapetHeight:.72,parapetPanels:{count:3,finish:'orange'},
+    wall:'rose',band:'white',corners:'white',belts:'white',pane:'sash',ground:'ddd',shop:'oliveGrey',storeyWeights:[3.18,3.03,4.04],upperTop:2.45,
+    rows:['wjw','wjw'],balconyDetail:{2:{pattern:'scroll'},3:{pattern:'scroll'}},entryWidths:{1:1.25,2:1.25,3:1.25},entryHeights:{1:2.34,2:2.34,3:2.34},parapetHeight:.72,parapetPanels:{count:3,finish:'orange'},
     downpipes:[{edge:0,at:.02,finish:'white'}],
     profile:measured(from(pink,2),93.75,96.42,[[.1557,-.2495,93.75],[-.1409,.3444,99.4]])
   });
@@ -29,8 +30,8 @@ export function cardFronts(plots) {
   // heads of the upper row are shown by their mouldings only.
   const carved=[[420.2,226.9],[410.6,221.4],[407.9,226],[409.2,226.9],[405.1,232.4],[413.8,237.4]];
   put(3409,carved,4,2,{
-    wall:'white',pane:'casement',ground:'wwd',arches:true,entryWidths:{3:1.5},entryHeights:{1:3.35,2:3.35,3:3.7},upperTop:3.45,tileLip:[0,2],
-    rows:['wsw'],rowRise:[.28],balconyDetail:{2:{pattern:'scroll'}},
+    wall:'white',pane:'casement',ground:'wwd',arches:true,entryWidths:{3:1.5},entryHeights:{1:3.83,2:3.83,3:3.81},groundSill:1.95,storeyWeights:[4.7,5.88],upperTop:3.1,plinth:'white',vents:[1,1,0],entryLeaves:{3:2.58},wroughtLights:[3],tileLip:[0,2],
+    rows:['rsr'],rowRise:[.28],balconyDetail:{2:{pattern:'scroll'}},
     bayDetails:{2:{1:{carvedFrame:true,width:1.2},2:{carvedFrame:true,width:1.25},3:{carvedFrame:true,width:1.2}}},
     profile:measured(from(carved,4),93.5,96.1,[[.2082,-.435,93.6791],[-.2858,.4634,99.0557]])
   });

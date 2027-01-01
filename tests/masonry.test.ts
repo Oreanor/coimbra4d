@@ -60,7 +60,7 @@ test('only high samples the clay atlas at the parallax offset and adds relief to
     const paint = (name: string, slot = 2) => {
       const index = PAINTS.indexOf(name);
       assert.ok(index >= 0, name);
-      return mat.uniforms.uPaints.value[index * 3 + slot].z;
+      return mat.uniforms.uPaints.value.image.data[(index * 3 + slot) * 4 + 2];
     };
     for (const name of ['tile', 'tileOld', 'tilePale', 'tileSheen']) {
       assert.equal(paint(name), high ? -1 : 0);

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { compoundFaces, elevation, roofHeight, wallProfile } from '../../lib/town/roofPlanes.ts';
 import { area } from './outlines.mjs';
+import { sameWalls } from './sameWalls.mjs';
 
 export function seams(ring,model,faces=compoundFaces(ring,model)) {
   const {slopes,groups}=model, origin=ring[0], out=[];
@@ -65,11 +66,8 @@ export function compoundFit(h,old) {
 // stays where it was surveyed. Keep its slopes at the same absolute heights:
 // only their common origin follows the first corner of the drawn outline.
 function settle(row,ring) {
-  if (!row || !ring || row.ring.length!==ring.length) return row;
-  const moves=ring.map(([x,z],i)=>Math.hypot(x-row.ring[i][0],z-row.ring[i][1]));
-  if (moves.every(d=>!d) || moves.some(d=>d>1.6) || moves.filter(d=>d).length>2) return row;
-  const dx=ring[0][0]-row.ring[0][0],dz=ring[0][1]-row.ring[0][1];
-  const shift=([x,z,y])=>[x,z,y+x*dx+z*dz];
+  const shift=row && JSON.stringify(row.ring)!==JSON.stringify(ring) && sameWalls(ring,row.ring);
+  if (!shift) return row;
   const {slopes,caps}=row.model;
   return {ring,model:{...row.model,slopes:slopes.map(shift),
     ...(caps && {caps:caps.map(c=>({...c,plane:shift(c.plane)}))})}};

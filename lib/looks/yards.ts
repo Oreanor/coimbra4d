@@ -178,5 +178,5 @@ export class YardLook {
       for (const b of [j - near, j + near]) for (const a of [i - near, i + near]) { const p = Math.floor(a * cell / COARSE), q = Math.floor(b * cell / COARSE); if (p >= 0 && q >= 0 && p < g.wide && q < g.high) g.some[q * g.wide + p] = 1; }
     }
   }
-  dispose() { this.chart?.dispose(); this.none.dispose(); }
+  dispose() { this.chart?.dispose(); this.none.dispose(); this.uniforms.uCuts.value.dispose(); }
 }

@@ -53,12 +53,17 @@ test('Alta survey reaches the present town and keeps the measured skyline at all
 });
 
 test('measurements apply only to the surveyed monuments today', () => {
-  for (const id of ['physics',wards,'general-library']) {
+  for (const id of ['physics',wards]) {
     const unchanged = draw(id,0,2025,'other');
     assert.deepEqual(draw(id,0,2025),unchanged);
     assert.deepEqual(draw(id,0,today.year,'other'),unchanged);
     assert.notDeepEqual(draw(id,0,today.year),unchanged);
   }
+});
+
+test('the library of 1956 has its measured form in every year it stands', () => {
+  assert.deepEqual(draw('general-library',0,1960),draw('general-library',0,today.year));
+  assert.notDeepEqual(draw('general-library',0,1960,'other'),draw('general-library',0,1960));
 });
 
 test('only the three reviewed vents reach the close and intermediate roof mesh', () => {

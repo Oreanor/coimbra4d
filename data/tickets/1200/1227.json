@@ -3,13 +3,25 @@
   "priority": "medium",
   "title": "Таблички и короткие рассказы для 14 построенных зданий 2026 года без подписи",
   "type": "feature",
-  "state": 1,
+  "state": 2,
   "owner": "Claude · пины и перелёт",
-  "note": "Цель пользователя, 01.01.2027: пин у каждого объекта, о котором есть что сказать; на вопрос «добавить таблички 14 построенным объектам» ответил «Добавить». Объекты: lyceum, university-hospital, colegio-sao-teotonio, colegio-rainha-santa-isabel, municipal-library, edificio-ponte, casa-episcopal, correios, university-stadium, parque-verde-restaurants, bandstand-park, forum-coimbra, foundry-coselhas, bus-works. Таблички видны только вблизи (№1160). Модели не меняю. Тексты: lib/town/placeTexts.ts.",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v71. Исполнителю: закрыть · Claude · пины и перелёт. Обзор: sites/coimbra-timeline/review/pins-1160/review.md.",
   "moves": [
     {
       "state": 1,
       "date": "2027-01-01T05:03:01.094Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T10:25:08.159Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T14:49:44.567Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T15:08:51.593Z"
     }
   ],
   "parent": 343,
@@ -33,7 +45,23 @@
       "author": "Claude · пины и перелёт",
       "date": "2027-01-01T06:20:38.428Z",
       "text": "Ревьюеру 3: пять строк исправил, вместо ключей стоят пути к файлам в library. usage.py собирает журнал без замечаний. Жду проверку типов из общей очереди, потом передам на ревью."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T10:25:08.159Z",
+      "text": "Сдаю на ревью, правила v66. Тексты ещё раз сверил с журналом источников и досье, править не пришлось. Свои тесты 79/79. Близкие тесты пришли: падения только чужие, перечислены в «Следующий шаг»."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T14:49:44.567Z",
+      "text": "Принято, правила v71. Карточки проверены, выборка фактов сошлась с источниками. Обзор: sites/coimbra-timeline/review/pins-1160/review.md."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T15:08:51.593Z",
+      "text": "Закрываю по «Принято» ревьюера 3, правила v71."
     }
   ],
-  "phase": "tools"
+  "phase": "tools",
+  "previousOwner": "Claude · пины и перелёт"
 }

@@ -1,5 +1,6 @@
 import { hasBells, hasChoir } from './seStairs.ts';
-import { lineWaxPassage, towerEntry, waxOpening } from './sePassageLining.ts';
+import { towerEntry } from './sePassageLining.ts';
+export { seVelhaWaxHouse } from './seVelhaArch.ts';
 import { drawStairs } from './seStairsMesh.ts';
 import { pierce } from './cruzPassages.ts';
 import { links, norteYear } from './seNorte.ts';
@@ -170,33 +171,6 @@ function greatStair(kit: MeshKit, wall: number, top: number, ground: Ground, det
     slab(kit, [[-0.9 - 0.43 * i, wall - 0.05], [-0.3 - 0.2 * i, out], [Math.min(6.1, 4.7 + 0.2 * i), out], [Math.min(6.2, 5.1 + 0.25 * i), wall - 0.05]], last ? low - 1 : y - rise * (detail ? 3 : 1) - 0.4, y);
   }
 }
-
-/**
- * The wax house, "Caza da Cera" on Elsden's plan of about 1773: a little five-cornered house in the corner by the south turret. The view of 1870
- * shows it white, with a rounded top and one window. Behind it a passage with two windows runs along the church to the way up to the cloister, for
- * the stair "que vay para o Coro"; its wall stands over the wax house on that view. GUESSED: the years of both, and the sides of the doors.
- */
-export const seVelhaWaxHouse: Builder = (own, it, land, detail) => {
-  const { kit, ground } = within('seVelhaWaxHouse', own, it, land), line = [[9.9, -2], [11.6, 0.2], [14.8, -1.4], [14.8, -4.2], [9.9, -4.2]] as const, foot = Math.min(...line.map(([x, z]) => ground(x, z))) - 0.8, top = 1.9;
-  const [cx, cz] = [12.5, -2.4], ring = (k: number, y: number) => line.map(([x, z]) => v3(cx + (x - cx) * k, y, cz + (z - cz) * k));
-  kit.material = 'white'; slab(kit, line, foot, top);
-  const rings = detail === 2 ? [ring(1, top), ring(0.02, top + 1.2)] : [ring(1, top), ring(0.85, top + 0.6), ring(0.5, top + 1.05), ring(0.02, top + 1.2)];
-  for (let k = 0; k + 1 < rings.length; k++) line.forEach((_, i) => { const j = (i + 1) % line.length, a = rings[k][i], b = rings[k][j]; kit.quad(a, b, rings[k + 1][j], rings[k + 1][i], v3((a.x + b.x) / 2 - cx, 1, (a.z + b.z) / 2 - cz)); });
-  const passage = pierce(kit, 0, 0, 0, 0, waxOpening.cuts, waxOpening.sill);
-  const p: Box = [SIDE - 0.3, -11.3, 14.9, -4.1], low = Math.min(under(ground, p), -0.5);
-  for (const [i, { f, half }] of boxFaces(kit, ...p).entries()) { kit.material = 'plaster'; pierced(f, -half, half, low, LIFT + (i === 3 ? 4.8 : 3.6), i === 1 ? [[hole(-1.85, 0.8, LIFT + 1.2, LIFT + 2.6, 0), hole(1.85, 0.8, LIFT + 1.2, LIFT + 2.6, 0)]] : i === 0 ? [[hole(1.2, 0.8, LIFT + 1.2, LIFT + 2.6, 0)]] : [], detail, { back: 'dark', trim: 'stone' }); }
-  leanTo(kit, p, 'r', LIFT + 3.6, LIFT + 4.8, detail, { wall: 'plaster', over: 0.15 });
-  passage?.();
-  lineWaxPassage(kit, p, LIFT + 3.6, LIFT + 4.8);
-  if (detail === 2) return;
-  // the window looks to the terrace, the door to the street
-  for (const [i, q, m] of [[0, { u: 0, half: 0.3, y0: 0.3, spring: 1.3, rise: 0 }, 'dark'], [1, { u: 0, half: 0.45, y0: -1, spring: 1.2, rise: 0 }, 'door']] as const) {
-    const [a, b] = [line[i], line[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), f = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -(b[1] - a[1]) / l, (b[0] - a[0]) / l), s = f.out.x * ((a[0] + b[0]) / 2 - cx) + f.out.z * ((a[1] + b[1]) / 2 - cz) < 0 ? -1 : 1;
-    const g = s > 0 ? f : facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) / l, -(b[0] - a[0]) / l);
-    if (detail === 0) { kit.material = 'stone'; g.fill({ ...q, half: q.half + 0.13, y0: q.y0 - 0.1, spring: q.spring + 0.13 }, 0.03, 4); }
-    kit.material = m; g.fill(q, 0.06, 4);
-  }
-};
 
 /** The needle on the crossing. */
 export const seVelhaSpire: Builder = (own, it, land, detail, year) => { spire(within('seVelhaSpire', own, it, land).kit, detail, year); };

@@ -2,6 +2,7 @@ import { gardenSteps, portal, routes, threshold } from './cruzAccess.ts';
 import { gateWalks, mangaWalks, onWalk, WALK_DEPTH } from './cruzArcades.ts';
 import type { P } from '../city.ts';
 import type { GroundCut } from '../groundCut.ts';
+import { COURT, courtLevel, mangaCuts, mangaLocal, poolArms } from './mangaFrame.ts';
 
 // Metres from the forum, then the common Santa Cruz frame (medievalVolumes).
 const a = 261.25 * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a);
@@ -20,10 +21,8 @@ const courts = [
   [1517, 3000, -43.2, -70.1, -5.8, -37.2, 20.22],
   [1530, 1876, -38.5, -26.4, -21.2, -10.2, 20.45],
   [1535, 1888, -43, -118.9, -4.1, -83.5, 24.075],
-  [1888, 1935, -38.85, -118.9, -4.1, -83.5, 24.075],
-  [1888, 1935, -40.55, -118.9, -38.85, -116.8, 24.075],
-  // the terrace of the garden alone: the ground round it lies level with it (24.0 m by the laser)
-  [1957, 3000, -34.9, -114.8, -12.3, -87.8, 24.075],
+  [1888, 1935, -40.2, -118.9, -4.1, -83.5, 24.075],
+  [1888, 1935, -40.55, -118.9, -40.2, -116.8, 24.075],
   ...[...gateWalks, ...mangaWalks].map(a => {
     const b = a.edge + a.outward * WALK_DEPTH;
     const u = Math.min(a.edge, b), v = Math.max(a.edge, b);
@@ -34,12 +33,13 @@ const courts = [
 ];
 export function cruzInterior(east: number, south: number, year: number) {
   if (year < 1160 || east < -282 || east > -145 || south < -282 || south > -188) return false;
+  if (year >= COURT.from) { const [x, z] = mangaLocal(east, south); if (courtLevel(x, z) !== null && x >= COURT.north) return true; }
   const [x,z] = cruzLocal(east,south);
   return courts.some(([from,to,l,t,r,b]) => year >= from && year < to && x >= l && x <= r && z >= t && z <= b);
 }
 const placed = (x: number, z: number): P => [x * oz + z * ox - 277.1, z * oz - x * ox - 201.8];
-export const cruzCuts: GroundCut[] = courts.map(([from,to,l,t,r,b,h]) => ({ from, to, above: h-.02,
-  ring: [placed(l-.12,t-.12), placed(r+.12,t-.12), placed(r+.12,b+.12), placed(l-.12,b+.12)] }));
+export const cruzCuts: GroundCut[] = [...courts.map(([from,to,l,t,r,b,h]): GroundCut => ({ from, to, above: h-.02,
+  ring: [placed(l-.12,t-.12), placed(r+.12,t-.12), placed(r+.12,b+.12), placed(l-.12,b+.12)] })), ...mangaCuts];
 
 /** Local cut below the fine masonry. Blend into the existing DEM at the
  * edges. Never raise a street or change the ground beyond the precinct. */
@@ -50,8 +50,8 @@ export function cruzSubsoil(east: number, south: number, year: number, height: n
     if (distance < falloff && y > bed) y = bed + (y - bed) * Math.max(0, distance / falloff);
   };
   if (year >= 1533 && year < 1957) {
-    const u = Math.abs(x + 23.6), v = Math.abs(z + 101.3);
-    cut(Math.min(Math.max(u - 5, v - 16.5), Math.max(v - 5, u - 15.25)), 23.1, 8);
+    const [a, b] = mangaLocal(east, south), u = Math.abs(a), v = Math.abs(b), { south: long, west: wide } = poolArms(year);
+    cut(Math.min(Math.max(u - 5, v - wide), Math.max(v - 5, u - long)), 23.1, 8);
   }
   if (year >= 1517) cut(Math.max(Math.abs(x + 24.71), Math.abs(z + 53.875)) - 12.5, 19.9, 4);
   if (year >= 1507 && z > -20) {
@@ -83,8 +83,11 @@ export function cruzLevel(east: number, south: number, year: number): number | n
   }
   if (year < 1517 && Math.abs(x+13.41)<.91 && z >= -34.96 && z < -33.21)
     return 20.32 - .16 * Math.floor((z+34.96)/.35);
-  if (year>=1888 && Math.abs(z+101.3)<1.02 && x>=-57.05 && x<-34.8)
-    for (const [a,b,h] of gardenSteps(year)) if(x>=a && x<b) return h;
+  if (year >= 1888 && year < COURT.from) {
+    // the steps lie on the line of the garden's north path: metres from the temple, which these tables have at -23.6
+    const [n, w] = mangaLocal(east, south);
+    if (Math.abs(w) < 1.02) for (const [a, b, h] of gardenSteps(year)) if (n - 23.6 >= a && n - 23.6 < b) return h;
+  }
   if (year>=1530 && year<1860 && z>=-5.05) {
     const radius = Math.hypot(x+23.25,z+5.2);
     if (radius<=1.95) return 20.62;
@@ -113,11 +116,12 @@ export function cruzLevel(east: number, south: number, year: number): number | n
   if (year < 1533) return null;
   if (year >= 1888 && year < 1935 && x >= -40.55 && x <= -38.85 && z >= -118.9 && z <= -116.8) return 24.075;
   if (year >= 1535 && year < 1935 && mangaWalks.some((a,i) => (i || year < 1888) && onWalk(x,z,a))) return 24.075;
-  const u = Math.abs(x + 23.6), v = Math.abs(z + 101.3);
-  if (year >= 1935 && u <= (year < 1957 ? 15.25 : 11.3) && z >= (year < 1957 ? -84.8 : -87.8) && z <= -83.5) return 24.1;
-  if (year >= 1535 && year < 1935 && x > (year < 1888 ? -43 : -38.85) && x < -4.1 &&
-      z > -118.9 && z < -83.5 && (u > 15.25 || v > 16.5)) return 24.075;
-  if (u > (year < 1957 ? 15.25 : 11.3) || v > (year < 1957 ? 16.5 : 13.5)) return null;
+  const [a, b] = mangaLocal(east, south), u = Math.abs(a), v = Math.abs(b), arms = poolArms(year);
+  const beyond = u > arms.south || (b > 0 ? b > arms.west : -b > arms.east);
+  if (year >= 1935 && year < COURT.from && u <= arms.south && b >= arms.west && z <= -83.5) return 24.1;
+  if (year >= 1535 && year < 1935 && x > (year < 1888 ? -43 : -40.2) && x < -4.1 &&
+      z > -118.9 && z < -83.5 && beyond) return 24.075;
+  if (beyond) return year >= COURT.from ? courtLevel(a, b) : null;
   const r = Math.hypot(u, v), d = Math.max(u, v);
   if (r <= 3.08 || (Math.abs(u - v) < 0.77 && r < 5.3)) return 25.17;
   if (Math.min(u, v) <= 1.1) return d >= 5 ? 24.16 : 24.1 + Math.min(7, Math.ceil((5 - d) / 0.3)) * 1.07 / 7;

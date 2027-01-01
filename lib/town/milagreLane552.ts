@@ -4,6 +4,7 @@ import type { Hole, Look } from './houses.ts';
 import { dress, type Front } from './castro479.ts';
 import { d, roll, w } from './flores483.ts';
 import { bars, planes } from './manuel512.ts';
+import { yardOf2, yardOf4 } from './milagreYards.ts';
 import { onFloor } from './sameFloor.ts';
 
 // Travessa da Rua do Milagre das Rosas, 2026 (ticket 552): the row of four low houses, the garages and the flats facing them, two sheds against the yards.
@@ -133,7 +134,7 @@ const fronts = new Map<number, Front>([
   [954215795, { floors: [3.1], rows: { 0: [[w(1.4, .4, .95, 1.98, { grid: [1, 1] }), w(3.45, .43, .95, 1.98, { grid: [1, 1] }), d(5.7, .38, 2.1, { colour: 'limeGrey' }), w(7.2, .29, .95, 1.98, { grid: [1, 1] })]] }, look: { wall: 'white', band: 'limeSand', wide: .12 },
     draw: ({ kit, side, y, detail }) => {
       const f = side(0); gutter(kit, f, y + 2.96, 'ironGreen'); rack(kit, f, 1.4, .55, y + .6, detail); rack(kit, f, 3.45, .58, y + .6, detail);
-      kit.material = 'stoneOld'; f.slab(5, 7.9, y - .9, y - .02, 0, 1); yard(kit, f, 2.9, y - .1, y + .62, [5.1, 6.1], [0]);
+      yard(kit, f, 3.4, y - .1, y + .62, [5.5, 6.5], []); yardOf4(kit, detail);
     } }],
   // 5400. Nº 2 on the corner: the door under a small canopy, flower racks, two barred lights in the gable. The back was painted red in 2019.
   [56506615, { floors: [3.1], rows: { 0: [[w(.82, .25, .95, 2, { grid: [1, 1] }), d(2.3, .38, 2.15, { colour: 'white' }), w(5.05, .43, .95, 2, { grid: [2, 1] }), w(7.4, .43, .95, 2, { grid: [2, 1] })]], 1: [[w(3.6, .38, 1.65, 2.3, { grille: 'bars' }), w(6.9, .33, 1.65, 2.25, { grille: 'bars' })]], 2: [[w(1.3, .4, 1, 2), w(3.2, .4, 1, 2)]] },
@@ -143,9 +144,9 @@ const fronts = new Map<number, Front>([
       rack(kit, f, 5.05, .65, y + .58, detail); rack(kit, f, 7.4, .65, y + .58, detail);
       kit.material = 'stoneOld'; f.block(1.6, 3, y - .9, y, 0, .6); f.block(1.45, 3.15, y - .9, y - .18, .6, .95); f.block(1.3, 3.3, y - .9, y - .36, .95, 1.3);
       sheet(kit, f, [[1.15, 0, y + 2.5], [3.1, 0, y + 2.5], [3.1, .85, y + 2.36], [1.15, .85, y + 2.36]], 'white');
-      yard(kit, f, 2.8, y - .1, y + .62, [1.3, 2.4], [0]);
+      yard(kit, f, 3.4, y - .1, y + .62, [1.3, 2.4], [0]); yardOf2(kit, detail);
       // round the corner and down the street to the canopy
-      garden(kit, [[-1067.5, 1040, 94.72, 92.8], [-1066.1, 1039, 94.72, 92.7], [-1065.2, 1037, 94.6, 92.4], [-1064.5, 1033.2, 94.35, 92], [-1063.9, 1030, 94, 91.6]]);
+      garden(kit, [[-1067.6, 1040.61, 94.72, 92.8], [-1066.5, 1040.25, 94.72, 92.7], [-1065.7, 1039.3, 94.72, 92.6], [-1065.2, 1037.4, 94.7, 92.4], [-1064.75, 1034.9, 94.66, 92.2]]); garden(kit, [[-1064.75, 1034.9, 94.4, 92.2], [-1064.3, 1033, 94.3, 92], [-1063.75, 1030.4, 94.05, 91.7], [-1063.4, 1028, 93.95, 91.5]]);
       kit.material = 'red'; for (const [a, b, t0, t1] of [[0, .78, .3, 2.95], [1.82, 2.68, .3, 2.95], [3.72, back.l, .3, 2.95], [.78, 1.82, .3, .86], [.78, 1.82, 2.14, 2.95], [2.68, 3.72, .3, .86], [2.68, 3.72, 2.14, 2.95]]) back.block(a, b, y + t0, y + t1, 0, .03);
     } }],
   // 8090. A shed along the yard wall, blank white to the car park under a red coping.
@@ -186,7 +187,9 @@ export const lane552House = (h: House): House => {
   const r = roofs.get(h.seed);
   if (!r || !h.outline || h.front || !onFloor(h, r.was)) return h;
   const ring = r.ring ?? [...h.outline];
-  return { ...h, outline: ring, floors: r.floors, floor: r.floor ?? h.floor, lidar: { eaves: r.eaves, ridge: r.ridge, compound: { slopes: planes(ring, r.slopes), groups: r.groups, finish: r.finish } } };
+  // (the shed the map puts against the gable of no 2 is a canopy on posts, milagreYards.ts: it hides none of its two windows)
+  const open: House['open'] = h.seed === 56506615 ? [...(h.open ?? []).filter(o => (typeof o === 'number' ? o : o[0]) !== 1), [1, 0, 9.1]] : h.open;
+  return { ...h, ...(open && { open }), outline: ring, floors: r.floors, floor: r.floor ?? h.floor, lidar: { eaves: r.eaves, ridge: r.ridge, compound: { slopes: planes(ring, r.slopes), groups: r.groups, finish: r.finish } } };
 };
 export const lane552 = (h: House, look: Look): Look => {
   const r = roofs.get(h.seed), f = fronts.get(h.seed);

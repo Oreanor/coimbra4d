@@ -1,5 +1,5 @@
 import type { P } from './city.ts';
-import { along, balusters, bars, coat, faces, glazed, gable, pier, rail, sheet, type Block, type Cut, type Wall } from './santana605Fronts.ts';
+import { along, balusters, bars, coat, crown, faces, glazed, gable, pier, rail, sheet, type Block, type Cut, type Wall } from './santana605Fronts.ts';
 
 // Rua Sousa Refoios and Rua Aires de Campos, 2026 (ticket 608): openings and relief of the volumes in scripts/town/sousa608.mjs.
 // Street View of June and September 2026, +-0.3 m where a wall was seen from two places. Dossier: dossiers/today/rua-sousa-refoios/608
@@ -18,12 +18,15 @@ const dormer = (w: Wall, a: number, b: number, y0: number, y1: number, top: numb
   w.kit.material = 'tile'; const at = (u: number, v: number, z: number) => w.f.at(u - w.l / 2, v, z), up = w.f.out.clone().set(0, 1, 0), e = .18;
   w.kit.quad(at(a - e, y1 - .05, d + e), at(c, top, d + e), at(c, top, -1.9), at(a - e, y1 - .05, -1.9), up); w.kit.quad(at(c, top, d + e), at(b + e, y1 - .05, d + e), at(b + e, y1 - .05, -1.9), at(c, top, -1.9), up); };
 
+/** A stone post that ends in a half-round head. */
+const headed = (w: Wall, finish: string, c: number, size: number, y0: number, y1: number, d: number) => { const h = size / 2, { f, kit } = w, n = w.detail ? 4 : 8, p = (u: number, v: number, z: number) => f.at(c + u - w.l / 2, v, d + z), back = f.out.clone().negate(), right = p(1, 0, 0).sub(p(0, 0, 0)).normalize(); w.put(finish, c - h, c + h, y0, y1 - h, d - h, d + h); w.put(finish, c - h - .04, c + h + .04, y1 - h - .1, y1 - h, d - h - .04, d + h + .04); kit.material = finish;
+  const q = (k: number) => [-Math.cos(Math.PI * k / n) * h, y1 - h + Math.sin(Math.PI * k / n) * h] as const; for (let k = 0; k < n; k++) { const [a, v] = q(k), [b, z] = q(k + 1); kit.quad(p(a, v, h), p(b, z, h), p(b, z, -h), p(a, v, -h), right.clone().multiplyScalar(a + b).setY(h)); kit.tri(p(a, v, h), p(0, y1 - h, h), p(b, z, h), f.out); kit.tri(p(a, v, -h), p(b, z, -h), p(0, y1 - h, -h), back); } };
 /** What closes a garden to a street that climbs from `g0` to `g1`: heights are over the pavement, and long walls step with it. */
 export const street = (w: Wall, p: P, q: P, g0: number, g1: number) => { const s = along(w, p, q), g = (u: number) => g0 + (g1 - g0) * u / s.l;
   const spans = (a: number, b: number) => { const n = Math.max(1, Math.round((b - a) / 3.5)); return Array.from({ length: n }, (_, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1) / n] as const); };
   return { s, g,
     wall: (finish: string, a: number, b: number, h: number, cap?: string) => { for (const [u, v] of spans(a, b)) { const y = g((u + v) / 2) + h; s.put(finish, u, v, Math.min(g(u), g(v)) - .5, y, -.28, 0); if (cap) s.put(cap, u, v, y, y + .08, -.32, .04); } },
-    post: (finish: string, c: number, size: number, h: number, pointed = false) => { if (pointed) pier(s, finish, c, size, g(c) - .5, g(c) + h, -.14); else { s.put(finish, c - size / 2, c + size / 2, g(c) - .5, g(c) + h, -.14 - size / 2, -.14 + size / 2); s.put(finish, c - size / 2 - .05, c + size / 2 + .05, g(c) + h, g(c) + h + .1, -.19 - size / 2, -.09 + size / 2); } },
+    post: (finish: string, c: number, size: number, h: number, head?: 'pointed' | 'round') => { if (head === 'round') headed(s, finish, c, size, g(c) - .5, g(c) + h, -.14); else if (head) pier(s, finish, c, size, g(c) - .5, g(c) + h, -.14); else { s.put(finish, c - size / 2, c + size / 2, g(c) - .5, g(c) + h, -.14 - size / 2, -.14 + size / 2); s.put(finish, c - size / 2 - .05, c + size / 2 + .05, g(c) + h, g(c) + h + .1, -.19 - size / 2, -.09 + size / 2); } },
     grille: (finish: string, a: number, b: number, h0: number, h1: number, solid = .05) => { for (const [u, v] of spans(a, b)) { const y = g((u + v) / 2); bars(s, finish, u, v, y + h0, y + h0 + solid, y + h1, -.14); } },
     sheets: (finish: string, a: number, b: number, h0: number, h1: number) => { for (const [u, v] of spans(a, b)) { const y = g((u + v) / 2); s.put(finish, u, v, y + h0, y + h1, -.17, -.12); } },
     hedge: (a: number, b: number, h0: number, h1: number, d = 1.3) => { for (const [u, v] of spans(a, b)) { const y = g((u + v) / 2); s.put('hedge', u, v, y + h0 - .4, y + h1, -.3 - d, -.24); } } }; };
@@ -57,8 +60,10 @@ const blue: Block = {
     if (w.id === 3) for (let i = 0; i < 9; i++) w.put('white', 1.05 + i * .19, 2.7, 104.4 + i * .2, 104.6 + i * .2, .05, 1); },
 };
 /** The open terrace in front of the blue house, and the garage under a lower one before it. */
-const deck: Block = { cuts: { 0: [[1.3, 1.95, 108.25, 109.45, 'casement', PALE]], 2: [[.95, 3.55, 105, 107.15, 'door', { colour: 'white', frame: 'stoneOld', w: .25, blind: true }]] },
+const deck: Block = { cuts: { 0: [[1.3, 1.95, 108.25, 109.45, 'casement', PALE]], 1: [[.65, 1.5, 106.3, 107.2, 'plain', PALE]], 2: [[.95, 3.55, 105, 107.15, 'door', { colour: 'white', frame: 'stoneOld', w: .25, blind: true }]] },
   skin: (w) => { const top = w.id === 0 || w.id === 4 ? 110 : w.id < 4 ? 107.75 : 0; if (!top) return; w.put('white', 0, w.l, top, top + .2, -.15, .12); rail(w, 'white', 0, w.l, top + .2, .05, .8, .14);
+    // the garage itself is cream; the blue of the house ends at its corner, with a barred window
+    if (w.id === 2 || w.id === 3) coat(w, 'limeCream', 0, w.l, w.foot, 107.75, .04); if (w.id === 1 && w.detail < 2) for (let u = .7; u < 1.5; u += .13) w.put('white', u, u + .025, 106.3, 107.2, .02, .05);
     if (w.id === 2) for (let y = 105.45; y < 107.1; y += .42) w.put('limeGrey', .95, 3.55, y, y + .03, 0, .03);
     if (w.id !== 0) return; const back = along(w, [685.8, 366.3], [689.7, 362.3]); back.put('white', 0, back.l, 110, 110.2, -.15, .12); rail(back, 'white', 0, back.l, 110.2, .05, .8, .14); back.put('white', 2, 3.3, 108.2, 109.6, 0, .04); glazed(back, 'white', 2.1, 3.2, 108.3, 109.5, .05, 2); } };
 
@@ -71,9 +76,21 @@ const villa: Block = {
     5: [[.7, 1.8, 108.3, 110.4, 'door', { ...PALE, colour: 'limeDark', glazed: true }]] },
   skin: (w) => {
     if (w.id === 0) { // the garden wall: higher up the street, lower to the corner, where a small door stands under tiles; then along Rua Filipe Simões
-      const n = street(w, [721, 393], [697.6, 385], 108.6, 106.3), s = n.s, e = street(w, [694.6, 386.9], [693.9, 402], 106.5, 107.1), f = street(w, [693.9, 402], [697.5, 414.5], 107.1, 107.4), c = street(w, [697.6, 385], [694.6, 386.9], 106.2, 106.4);
+      const n = street(w, [721, 393], [697.6, 385], 108.6, 106.3), s = n.s, e = street(w, [694.6, 386.9], [693.9, 402], 106.5, 107.1), f = street(w, [693.9, 402], [697.42, 414.24], 107.1, 107.4), c = street(w, [697.6, 385], [694.6, 386.9], 106.2, 106.4);
       for (const [q, a, b, y] of [[s, 0, 12.1, 110.65], [s, 12.1, 18.6, 109.24], [s, 18.6, s.l, 108.5], [e.s, 0, e.s.l, 108.5], [f.s, 0, f.s.l, 108.6]] as const) { q.put('white', a, b, 105.5, y, -.3, 0); posts(q, a, b, y); }
       const d = c.s; d.put('white', 0, d.l, 105.5, 108.5, -.3, 0); d.put('limeCream', .55, 2.1, 105.8, 108.45, 0, .1); d.put('limeSand', .8, 1.85, 106.35, 108.1, .1, .13); d.put('tile', .3, 2.35, 108.5, 108.62, -.35, .45); d.put('tile', .45, 2.2, 108.62, 108.74, -.35, .2);
+    }
+    if (w.id === 7) { // the way in from Rua Filipe Simões: a gate between two piers, a paved yard, a stair up to the terrace along the south side, a white wall to the pink neighbour
+      const e = along(w, [693.9, 402], [698.45, 417.8]), stone = 'limeBlush', g = 107.65, [a, b] = [13.15, 16.1], cap = (c: number, top: number) => { e.put(stone, c - .2, c + .2, g - .6, top, -.34, .06); e.put('limeCream', c - .27, c + .27, top, top + .12, -.41, .13); };
+      cap(12.93, 109.75); cap(16.32, 109.75); for (const [r, y0, y1] of [[.13, 0, .1], [.07, .1, .18], [.2, .18, .34], [.15, .34, .44], [.08, .44, .52]]) e.put('limeCream', 12.93 - r, 12.93 + r, 109.87 + y0, 109.87 + y1, -.14 - r, -.14 + r);
+      e.put('ironGreen', a, b, g, 108.6, -.17, -.11); for (const [u0, u1, y0, y1] of [[a, b, 109.25, 109.32], [a, a + .06, 108.6, 109.25], [b - .06, b, 108.6, 109.25]]) e.put('ironGreen', u0, u1, y0, y1, -.17, -.11);
+      if (w.detail < 2) { const { f, kit } = e, h = .65, s = w.detail ? .5 : .17; kit.material = 'ironGreen'; for (let u = a - h; u < b; u += s) for (const k of [0, 1]) { const u0 = Math.max(a, u), u1 = Math.min(b, u + h); if (u1 - u0 < .05) continue; const v = (q: number) => 108.6 + (k ? h - (q - u) : q - u); kit.beam(f.at(u0 - e.l / 2, v(u0), -.14), f.at(u1 - e.l / 2, v(u1), -.14), .03, .025, f.out); } }
+      const n = along(w, [698.6, 417.2], [719.6, 411.7]); n.put('white', 0, n.l, 107.2, 111.1, -.12, .12); n.put('limeCream', 0, n.l, 111.1, 111.18, -.17, .17);
+      // the terrace stands on a white wall at its foot, balustrades to either side of the stair
+      const t = along(w, [706.1, 410.5], [707.6, 415]), top = 109.95, low = 108.5; const [s0, s1] = [1.5, 3.35];
+      for (const [p, q] of [[0, s0], [s1, t.l]]) { t.put('white', p, q, low - .4, top, -.2, 0); if (q - p > .6) balusters(t, 'limeCream', p, q, top, -.22, .02, .8); } for (const u of [s0 - .12, s1 + .12]) { t.put('limeCream', u - .17, u + .17, low - .4, top + 1, -.28, .08); t.put('limeCream', u - .22, u + .22, top + 1, top + 1.08, -.33, .13); }
+      const r = w.detail > 1 ? 4 : 9; for (let i = 0; i < r; i++) t.put('stoneBuff', s0 + .05, s1 - .05, low - .3, low + (top - low) * (i + 1) / r, -.35 - .28 * 9 * (i + 1) / r + 1.45, -.35 - .28 * 9 * i / r + 1.45); for (const u of [s0 - .1, s1 - .1]) for (let i = 0; i < 4; i++) t.put('white', u, u + .2, low - .4, low + .35 + i * .36, 1.1 - (i + 1) * .36, 1.1 - i * .36);
+      sheet(w, 'limeSand', [[707.5, 414.7], [706.1, 410.5], [718.2, 407.6], [719.5, 411.6]], [top, top, 110.05, 110.05]);
     }
     if ([0, 1, 2, 3, 4, 9, 10, 7, 8].includes(w.id)) w.put('limeCream', 0, w.l, 117.35, 117.62, 0, .3);
     if (w.id === 0 || w.id === 4) for (const [a, b, y] of w.cuts) if (y > 114) w.put('white', a - .2, b + .2, y + 1.5, y + 1.6, 0, .1);
@@ -85,19 +102,29 @@ const villa: Block = {
 };
 const curved: Block = {
   stacks: [{ at: [745.5, 378.3], w: .6, d: .9, top: 122.4 }],
-  rest: true,
+  rest: true, bare: true,
   cuts: {
     0: [[6, 7.2, 113.6, 115.2, 'casement', STONE], [2.7, 3.7, 112.6, 114.8, 'door', { ...STONE, colour: 'doorGreen', raisedEntry: true }]],
-    1: [[.9, 2.1, 112.9, 114.75, 'casement', STONE], [.9, 2.1, 115.33, 116.55, 'casement', STONE]] },
+    1: [[3.1, 4.7, 112.9, 114.75, 'casement', STONE], [3.2, 4.6, 115.33, 117.35, 'casement', STONE], [7.1, 7.9, 112.6, 114.7, 'casement', STONE], [7.1, 8.1, 115.9, 117.2, 'casement', STONE]] },
   skin: (w) => {
     if (w.id === 0) { // from the villa's garden up to the gate of the next house
       const n = street(w, [739.4, 388.8], [758.5, 395.1], 110.1, 111.5), stone = 'limeCream'; n.wall('white', 0, 4.05, 1.5, stone); n.hedge(.3, 3.9, 1.5, 1.95, .9); for (const u of [4, 5.05]) n.post(stone, u, .25, 2.1); n.grille('ironGreen', 4.15, 4.9, .05, 1.95, 1.1);
       n.wall('white', 5.2, 8.9, 1.1, stone); n.grille('iron', 5.2, 8.9, 1.18, 2.05); n.post(stone, 9.1, .4, 2.45); n.post(stone, 10.3, .3, 2.45); n.grille('ironGreen', 9.3, 10.15, .1, 1.65, 1); n.s.put(stone, 8.8, 10.5, 113.1, 113.3, -.34, .06);
     }
-    if (w.id === 1) balcony(w, .5, 2.5, 115.3, .75, 'white', 'iron');
+    // the long eaves: the front has none, its gable covers the tiles
+    if (w.id === 1 || w.id === 4) { const { f, kit } = w, p = (u: number, v: number, z: number) => f.at(u - w.l / 2, v, z), up = f.out.clone().set(0, 1, 0), y = 117.66; kit.material = 'tile'; kit.quad(p(0, y - .16, .32), p(w.l, y - .16, .32), p(w.l, y + .06, -.1), p(0, y + .06, -.1), up); w.put('tile', 0, w.l, y - .24, y - .16, .26, .34); w.put('white', 0, w.l, y - .3, y - .22, 0, .26); }
+    if (w.id === 1) { // over the side balcony a gable of its own under tiles
+      balcony(w, 2.55, 5.25, 115.3, .75, 'limeCream', 'ironGreen'); const { f, kit } = w, p = (u: number, v: number, z: number) => f.at(u - w.l / 2, v, z), up = f.out.clone().set(0, 1, 0), [a, c, b, e, t] = [2.35, 3.9, 5.45, 117.65, 119.2]; crown(w, 'white', 'white', [[a, e], [c, t], [b, e]], e - .1, .12, .12);
+      kit.material = 'tile'; kit.quad(p(a - .25, e - .1, .35), p(c, t + .15, .35), p(c, t + .15, -2.1), p(a - .25, e - .1, .1), up); kit.quad(p(c, t + .15, .35), p(b + .25, e - .1, .35), p(b + .25, e - .1, .1), p(c, t + .15, -2.1), up); kit.material = 'tileOld'; const down = up.clone().negate(); kit.quad(p(a - .25, e - .16, .35), p(c, t + .09, .35), p(c, t + .09, 0), p(a - .25, e - .16, 0), down); kit.quad(p(c, t + .09, .35), p(b + .25, e - .16, .35), p(b + .25, e - .16, 0), p(c, t + .09, 0), down);
+      for (const [q0, q1, v0, v1] of [[a - .25, c, e - .13, t + .12], [c, b + .25, t + .12, e - .13]]) { kit.material = 'tile'; kit.beam(p(q0, v0, .33), p(q1, v1, .33), .12, .08, f.out, [true, true]); } }
     if (w.id) return;
-    for (const [a, b] of [[.7, 1.75], [6, 7.2]]) { w.put('limeCream', a - .18, b + .18, 116.35, 117.95, 0, .05); glazed(w, 'white', a, b, 116.52, 117.75, .06, 2); }
-    w.put('limeCream', 3.55, 4.25, 117.15, 117.85, 0, .05); w.put('dark', 3.72, 4.08, 117.32, 117.68, .05, .06);
+    // upper windows in stone frames with a low pierced parapet, between them a rose: a stone ring with a cross of bars
+    for (const [a, b] of [[.85, 1.75], [6.1, 7.05]]) { w.put('limeCream', a - .24, b + .24, 116.28, 118, 0, .05); w.put('limeCream', a - .34, b + .34, 116.2, 116.34, 0, .16); glazed(w, 'white', a, b, 116.52, 117.75, .06, 2); w.put('white', a, b, 117.02, 117.07, .09, .13); if (w.detail < 2) { const { f, kit } = w, n = w.detail ? 3 : 6, s = (b - a) / n; kit.material = 'white'; for (let k = 0; k < n; k++) for (const [v, z] of [[116.54, 117.03], [117.03, 116.54]]) kit.beam(f.at(a + k * s - w.l / 2, v, .11), f.at(a + (k + 1) * s - w.l / 2, z, .11), .035, .03, f.out); } }
+    { const { f, kit } = w, c = 3.95, y = 117.6, n = w.detail ? 8 : 16, at = (r: number, k: number, z: number) => f.at(c + Math.cos(2 * Math.PI * k / n) * r - w.l / 2, y + Math.sin(2 * Math.PI * k / n) * r, z); for (let k = 0; k < n; k++) { kit.material = 'dark'; kit.tri(f.at(c - w.l / 2, y, .03), at(.3, k, .03), at(.3, k + 1, .03), f.out); kit.material = 'limeCream'; kit.beam(at(.34, k, .04), at(.34, k + 1, .04), .12, .09, f.out, [true, true]); }
+      if (w.detail < 2) { for (const [dx, dy] of [[1, 1], [1, -1]]) kit.beam(f.at(c - dx * .22 - w.l / 2, y - dy * .22, .05), f.at(c + dx * .22 - w.l / 2, y + dy * .22, .05), .07, .05, f.out); w.put('limeCream', c - .07, c + .07, y - .07, y + .07, .03, .09); } }
+    { // the front stands before the tiles in a low curved gable: full shoulder to the left, a flare to the right
+      const line: [number, number][] = [[-.15, 118.05], [.35, 118.65], [1, 119.1], [1.8, 119.4], [3.2, 119.75], [4.6, 120], [5.7, 119.55], [6.8, 118.95], [7.7, 118.45], [8.5, 118.15], [w.l + .15, 118.05]], { f, kit } = w, p = (u: number, v: number, z: number) => f.at(u - w.l / 2, v, z), up = f.out.clone().set(0, 1, 0), back = f.out.clone().negate(); crown(w, 'white', 'white', line, 117.5, .16, .2);
+      for (let k = 1; k < line.length; k++) { const [a, v] = line[k - 1], [b, z] = line[k]; kit.material = 'tile'; kit.quad(p(a, v + .24, .42), p(b, z + .24, .42), p(b, z + .24, -.5), p(a, v + .24, -.5), up); kit.quad(p(a, v + .14, .42), p(b, z + .14, .42), p(b, z + .24, .42), p(a, v + .24, .42), f.out); kit.quad(p(b, 117.6, -.5), p(a, 117.6, -.5), p(a, v + .24, -.5), p(b, z + .24, -.5), back); kit.material = 'white'; const roof = (u: number) => Math.min(118.1 + .527 * u, 120.57 - .594 * (u - 4.7)) - .16; kit.quad(p(a, roof(a), .045), p(b, roof(b), .045), p(b, z + .05, .045), p(a, v + .05, .045), f.out); kit.quad(p(a, v + .15, .4), p(b, z + .15, .4), p(b, z + .15, .1), p(a, v + .15, .1), up.clone().negate()); } }
     w.put('white', 1.2, 5.2, 111.2, 112.55, 0, 1.7); for (const u of [1.2, 4.9]) w.put('white', u, u + .3, 112.55, 115.35, 1.4, 1.7); w.put('white', 1.1, 5.3, 115.35, 115.7, 0, 1.8); hood(w, .95, 5.45, 115.7, 117, 2); },
 };
 const dormers: Block = {
@@ -109,7 +136,9 @@ const dormers: Block = {
   skin: (w) => {
     if (w.id === 0) { // the grey gate, stone piers and dark sheets; the hedge of the corner
       const n = street(w, [739.4, 388.8], [761.1, 395.95], 110.1, 111.65), stone = 'limeCream'; n.sheets('slate', 11.1, 13.4, .06, 1.95); n.s.put('iron', 12.23, 12.27, n.g(12.2) + .06, n.g(12.2) + 1.95, -.11, -.1);
-      n.wall('white', 13.9, 22.6, 1.35, stone); n.sheets('slate', 13.9, 22.6, 1.43, 1.95); for (const [u, a] of [[10.8, .5], [13.65, .5], [16.7, .36], [19.7, .36], [22.65, .36]]) n.post(stone, u, a, 2.2, true);
+      n.wall('white', 13.9, 22.6, 1.35, stone); n.sheets('slate', 13.9, 22.6, 1.43, 1.95); for (const [u, a] of [[10.8, .5], [13.65, .5], [16.7, .36], [19.7, .36], [22.65, .36]]) n.post(stone, u, a, 2.35, 'round');
+      // the pool in the front garden, level with the terrace round it
+      const pool: P[] = [[753.8, 390.7], [758.4, 392.2], [757.4, 394.4], [752.9, 392.9]], edge: P[] = [[753.55, 390.3], [758.95, 392.05], [757.65, 394.85], [752.4, 393.1]]; sheet(w, 'white', edge, 111.68); sheet(w, 'water', pool, 111.71);
       for (const [p, q, a, b] of [[[761.1, 395.95], [763.6, 395.2], 111.65, 111.75], [[763.6, 395.2], [765, 393], 111.75, 111.7], [[765, 393], [766.1, 388.3], 111.7, 111.4]] as [P, P, number, number][]) { const c = street(w, p, q, a, b); c.wall('white', 0, c.s.l, .75); c.hedge(0, c.s.l, .75, 1.9, .9); }
     }
     if (w.id > 1) return; w.put('white', 0, w.l, 118.55, 118.75, 0, .1); w.put('white', 0, w.l, 119.3, 119.5, 0, .3);

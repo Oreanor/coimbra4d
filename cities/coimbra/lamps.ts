@@ -1,16 +1,24 @@
+import standing from '../../data/street-lamps.json' with { type: 'json' };
 import { MeshKit } from '../../lib/town/build.ts';
 import type { Ground, House, Town } from '../../lib/town/city.ts';
 import { doorways, openings } from '../../lib/town/houses.ts';
 import { LAMPS, QUAY_LAMPS } from '../../lib/town/monuments/cityParkPlan.ts';
-import { QUAY_HEADS } from '../../lib/town/monuments/tram1960.ts';
-import { HEAD } from '../../lib/town/monuments/tramWires.ts';
+import { along as bandeiraAt, lampsOf as bandeiraLamps, PARTED } from '../../lib/town/monuments/bandeiraGarden.ts';
+import { LAMP as ARCOS_LAMP } from '../../lib/town/monuments/arcosSquare.ts';
+import { LAMPS as FREITAS_LAMPS } from '../../lib/town/monuments/freitasKerb1960.ts';
+import { ARCOS_HEAD, CELAS_MASTS, QUAY_HEADS } from '../../lib/town/monuments/tram1960.ts';
+import { STEP_LAMPS } from '../../lib/town/monuments/coimbraA.ts';
+import { onMap } from '../../lib/town/monuments/stationQuay.ts';
+import { LIGHTS } from '../../lib/town/monuments/santaClaraHeads.ts';
+import { HEAD, ON_PAVEMENT } from '../../lib/town/monuments/tramWires.ts';
 import { houseRing } from '../../lib/town/footprint.ts';
+import { inRing } from '../../src/geometry/planar.ts';
 import type { Solids } from '../../lib/town/solids.ts';
 import { chance, gateJambs, pathOf } from '../../lib/town/walls.ts';
 
 // Positions are estimates. See sites/coimbra-timeline/dossiers/night-lamps.md for
 // the later survey, the photograph and the limits of both.
-import { lamp, postHeight, type Face, type Lamp } from '../../lib/town/lampFixtures.ts';
+import { lamp, dropHeight, fiveHeight, lowHeight, mastHeight, plateHeight, poleHeight, postHeight, tallHeight, threeHeight, tubeHeight, twinHeight, type Face, type Lamp } from '../../lib/town/lampFixtures.ts';
 
 function front(h: House) {
   const [[a, b], [c, d]] = houseRing(h), length = Math.hypot(c - a, d - b) || 1;
@@ -81,7 +89,7 @@ const streets = new Set([
   'rua-do-corpo-de-deus', 'rua-do-sargento-mor', 'rua-da-sota', 'rua-das-azeiteiras', 'rua-das-ras',
   'rua-adelino-veiga', 'rua-eduardo-coelho', 'rua-das-padeiras', 'rua-do-corvo', 'rua-da-louca', 'rua-da-moeda',
   'rua-do-paco-do-conde', 'rua-velha', 'rua-da-moeda-oeste', 'rua-direita-de-fora', 'rua-do-carmo', 'rua-nova',
-  'rua-joao-cabreira', 'rua-dos-oleiros', 'rua-da-madalena', 'rua-de-montarroio-low', 'rua-da-alegria-1778',
+  'rua-joao-cabreira', 'rua-dos-oleiros', 'rua-dos-oleiros-1845', 'rua-da-madalena', 'rua-da-madalena-1845', 'rua-de-montarroio-low', 'rua-da-alegria-1778',
 ]);
 
 /** The fronts of an epoch and the ways to fix a lamp there: no two of them nearer than 18 m, none inside a building. */
@@ -93,8 +101,9 @@ function fixings(town: Town, ground: Ground, solids?: Solids | null) {
     if (free(p) && solids?.met(x, z, y - 1) === undefined) lights.push(lamp(p, y, 'post', site));
   };
   const walls = town.houses.filter(h => h.floors > 1 && h.w >= 3).map(h => ({ h, ...front(h) }));
-  function hang(best: typeof walls[number], id: string, mount: 'gas' | 'short' | 'bell') {
+  function hang(best: typeof walls[number], id: string, mount: 'gas' | 'short' | 'bell' | 'wall' | 'cast') {
     const { h, length } = best, face = openings(kit, h, town.year, ground)[0];
+    if (!face) return false; // a house drawn whole by its own module may have no wall of openings
     const high = face.levels[1] ?? 3.25;
     // The bracket runs just below the first floor. Avoid doorways and shop windows.
     const u = [-0.5, 0.5, 0, -0.24, 0.24].map(t => t * (length - 0.8)).find(a =>
@@ -133,8 +142,10 @@ function gasLights(town: Town, ground: Ground, solids?: Solids | null) {
   const nova = town.monuments.find(m => m.id === 'se-nova');
   if (nova) {
     const a = nova.turn * Math.PI / 180, nx = Math.sin(a), nz = -Math.cos(a);
-    for (const u of [-13.7, 13.7]) {
-      post(nova.at[0] + nx * 6 + nz * u, nova.at[1] + nz * 6 - nx * u, 'largo-da-feira');
+    // Their places: the photograph of the 1870s (alta-218, ticket 445) has the eastern one, and a third before the houses in the east;
+    // the western one is behind a tree there, and stands by the Conway view.
+    for (const [u, d] of [[-12.6, 7.1], [10.9, 7.1], [24, 42]]) {
+      post(nova.at[0] + nx * d + nz * u, nova.at[1] + nz * d - nx * u, 'largo-da-feira');
     }
     // The nearest front of that row, by its place and the way it faces: the houses of the row are redrawn as better plans come in.
     const away = (f: Face) => Math.hypot(f.x - 93.6, f.z - 12.1);
@@ -144,6 +155,8 @@ function gasLights(town: Town, ground: Ground, solids?: Solids | null) {
   for (const group of [squares, avenues, streets]) for (const street of town.streets) {
     if (!group.has(street.id)) continue;
     const { id, width, line } = street, square = group === squares, wide = group === avenues;
+    // (no others stand on the photograph of the Largo da Feira)
+    if (nova && id === 'largo-da-feira' && town.year === 1873) continue;
     const path = pathOf(line, square), count = Math.max(1, Math.round(path.length / (wide ? 29 : square ? 42 : 36)));
     if (square) {
       const centre = line.reduce(([x,z], [a,b]) => [x+a/line.length, z+b/line.length], [0,0]);
@@ -178,7 +191,7 @@ const globes: Record<string, { side: number; at: [number, 1 | -1][] }> = {
 const glassOf: Record<string, readonly (readonly [number, number, number])[]> = {
   'portagem-mosaic-1913': [[-319.9, 186.3, 3.68], [-337.9, 191.9, 3.71], [-332.3, 209.9, 3.68], [-314.3, 204.3, 3.68]],
   'portagem-garden-1954': [[-315.1, 181.7, 9.98], [-345.5, 200.5, 9.98], [-317.2, 220.6, 9.98]],
-  'portagem-islands-1954': [[-330.5, 243.2, 9.98], [-343.9, 244.6, 9.98]],
+  'portagem-islands-1954': [[-332.4, 245, 9.98], [-342.6, 236, 9.98]],
   'navarro-quay-1954': QUAY_HEADS.map(([x, z]) => [x, z, HEAD] as const),
   'praca-do-comercio-islands': [[-318, -8.3, 4.6], [-315.3, 16.3, 4.6]],
   'praca-8-de-maio-parted': [[-294.8, -215.9, 4.52], [-297.8, -201.7, 5.26], [-291.5, -191.5, 3.39], [-281.3, -219.8, 4.88], [-286.4, -248.1, 4.9]],
@@ -186,13 +199,39 @@ const glassOf: Record<string, readonly (readonly [number, number, number])[]> = 
   'city-park-1926': LAMPS.map(([x, z]) => [x, z, 3.12] as const),
   'jardim-sa-da-bandeira-lawns': Array.from({ length: 12 }, (_, i) => [235.7 + 17.6 * i, -223.2 + 13.2 * i, 4.17] as const),
 };
+/** Lamps of 1960 outside the old town, each from a photograph. Praça da República: the white posts with two globes round its garden (alta-68, 1950s; its camera from the colleges on the
+ * hill and the kerb of the garden puts the first four to 4 m, makers-387 shows one among the trees of the south side; the rest of the ring at the same distance, a guess); the tall posts with
+ * one globe on the pavement before the theatre and the students' dining hall (makers-109 and makers-110, by the tram posts to 3 m), on the northern pavement (alta-68) and by the balustrade
+ * of the park (portugal-737, to 6 m). */
+export const SQUARE_1960 = {
+  twin: [[508.6, -73.6], [524.7, -75], [533.4, -67.1], [552.5, -79], [541, -50], [541, -33], [532, -20], [516, -18.5], [499, -19.5], [487, -28], [484.5, -44], [485, -61], [492.5, -73]],
+  tall: [[450.4, -40.8], [419.2, -64.2], [527.5, -90.7], [510.3, -91], [563.2, -71], [572, -82.5]],
+} as const satisfies Record<string, readonly (readonly [number, number])[]>;
+/** A bell on the wooden pole at the corner by the gate of the Olivais (delcampe-174175552, delcampe-1679495929; its camera from the measured gate, to 1 m): the pole, and where the arm points. */
+export const OLIVAIS_POLE = { x: 1807, z: -970.9, nx: -0.24, nz: -0.97 } as const;
+
 /** Streets with bells on wires from wall to wall: world-194 (1933) at the foot of Santa Cruz, portugal-310 (1935) in Rua Ferreira Borges. Between those the same distance is a guess. */
 const wired = ['rua-visconde-da-luz', 'rua-ferreira-borges'];
+
+/** The lanterns on the houses of the Largo da Sé Velha that photographs of the 1970s (commons-98, commons-99) and the panorama of June 2026 have in the same places: the house, metres along its front, metres over
+ * the sea. That they hung there in 1960 is a guess; the one on nos 4-8 is on the older photograph only, the one by the rain pipe of nos 16-20 on the newer. */
+export const VELHA_LANTERNS = [
+  { seed: 1091680824, u: 8.5, y: 67.9 }, { seed: 2036896486, u: 9.65, y: 65.4 },
+  { seed: 2098528241, u: 15.1, y: 62.9, to: 2000 }, { seed: 1091680824, u: 18.7, y: 67.9, from: 2000 },
+] as const satisfies readonly { seed: number; u: number; y: number; from?: number; to?: number }[];
+function velhaLanterns(town: Town) {
+  return VELHA_LANTERNS.flatMap((l) => {
+    const h = town.houses.find(h => h.seed === l.seed), { from = 0, to = 9999 } = l as { from?: number; to?: number };
+    if (!h || town.year < from || town.year >= to) return [];
+    const f = front(h); return [lamp(f, l.y, 'wall', 'largo-da-se-velha', l.u - f.length / 2)];
+  });
+}
 
 /** The electric lamps of 1934. Those on photographs come first; bells on bent arms, as on the Loios in gaps1-543, are guessed along the other old streets. */
 function electricLights(town: Town, ground: Ground, solids?: Solids | null) {
   const { lights, free, walls, hang, facing } = fixings(town, ground, solids);
   const way = (id: string) => town.streets.find(s => s.id === id);
+  if (town.year >= 1960) lights.push(...velhaLanterns(town));
   for (const [id, { side, at }] of Object.entries(globes)) {
     const s = way(id); if (!s) continue;
     const path = pathOf(s.line);
@@ -214,8 +253,26 @@ function electricLights(town: Town, ground: Ground, solids?: Solids | null) {
     if (front) lights.push(lamp(front, ground(front.x + front.nx, front.z + front.nz) + 4.1, 'arm', 'largo-do-castelo'));
     const c = path.spot(160); lights.push(lamp({ x: c.x - c.nx * 4.95, z: c.z - c.nz * 4.95, nx: c.nx, nz: c.nz }, ground(c.x, c.z) + 4.3, 'bell', larga.id));
   }
-  for (const m of town.monuments) for (const [x, z, high] of glassOf[m.id] ?? [])
+  // (two lamps of Avenida Sá da Bandeira stood aside when the streets went across its garden)
+  const parted = (id: string) => id === 'jardim-sa-da-bandeira-lawns' && town.year >= PARTED ? bandeiraLamps(town.year).map((p) => [...bandeiraAt(p), 4.17] as const) : glassOf[id] ?? [];
+  for (const m of town.monuments) for (const [x, z, high] of parted(m.id))
     lights.push({ ...lamp({ x, z, nx: 0, nz: 1 }, ground(x, z) + high, 'globe', m.id), bare: true });
+  // and the lamps of the bridge of 1954, till steel ones came in their place
+  if (town.year >= 1954 && town.year < 2000) for (const [x, z, y] of LIGHTS) lights.push({ ...lamp({ x, z, nx: 0, nz: 1 }, y, 'globe', 'santa-clara-bridge-town'), bare: true });
+  // the four globes on each end of the steps of Estação Nova
+  const station = town.monuments.find(m => m.id === 'station');
+  if (station && town.year < STEP_LAMPS.until) for (const at of STEP_LAMPS.at) { const [x, z] = onMap([at[0], at[1]]); lights.push({ ...lamp({ x, z, nx: 0, nz: 1 }, (station.floor ?? ground(x, z)) + STEP_LAMPS.globes, 'globe', 'largo-das-ameias'), bare: true }); }
+  if (town.year === 1960) {
+    for (const mount of ['twin', 'tall'] as const) for (const [x, z] of SQUARE_1960[mount]) {
+      const a = Math.hypot(x - 513, z + 47) || 1; lights.push(lamp({ x, z, nx: (x - 513) / a, nz: (z + 47) / a }, ground(x, z) + (mount === 'twin' ? twinHeight : tallHeight), mount, 'praca-da-republica'));
+    }
+    for (const [x, z] of CELAS_MASTS) lights.push(lamp({ x, z, nx: -0.85, nz: -0.53 }, ground(x, z) + 4.4 + ON_PAVEMENT, 'arm', 'largo-da-cruz-de-celas'));
+    lights.push({ ...lamp({ x: ARCOS_HEAD[0], z: ARCOS_HEAD[1], nx: 0, nz: 1 }, ground(...ARCOS_HEAD) + HEAD, 'globe', 'rua-alexandre-herculano'), bare: true });
+    // the white post with one lantern on the island by the arches: commons-125 (1964), its place by arquin-24624 (1951-53)
+    lights.push(lamp({ x: ARCOS_LAMP[0], z: ARCOS_LAMP[1], nx: 0, nz: 1 }, ground(...ARCOS_LAMP) + tallHeight + ON_PAVEMENT, 'tall', 'arcos-do-jardim-1959'));
+    for (const { at: [x, z], to: [nx, nz] } of FREITAS_LAMPS) lights.push(lamp({ x, z, nx, nz }, ground(x, z) + tubeHeight + 0.15, 'tube', 'calcada-martim-de-freitas'));
+    lights.push(lamp(OLIVAIS_POLE, ground(OLIVAIS_POLE.x, OLIVAIS_POLE.z) + poleHeight, 'pole', 'largo-dos-olivais'));
+  }
   // and the pairs of globes on the two tram posts before the Praça da República (portugal-301, TWINS of tramWires.ts)
   if (town.year === 1934) for (const [x, z] of [[159, -259], [196, -252]]) lights.push({ ...lamp({ x, z, nx: 0, nz: 1 }, ground(x, z) + 4.1, 'globe', 'avenida-sa-da-bandeira'), bare: true });
   for (const id of wired) {
@@ -246,7 +303,35 @@ function electricLights(town: Town, ground: Ground, solids?: Solids | null) {
   return lights;
 }
 
+/** The streets of today that have the cast brackets: photographs of 2014 and 2025. */
+const castToday = new Set(['rua-da-sofia', 'rua-ferreira-borges', 'rua-visconde-da-luz']);
+/** Within the old quarters, but of the 20th century: no lanterns on walls there. */
+const newWithin = /^(rua-larga|rua-de-sao-joao|rua-de-sao-pedro|rua-dos-estudos|largo-do-marques-de-pombal|largo-doutor-jose-rodrigues|praca-|avenida-|rua-lourenco-|rua-almeida-garrett|rua-tenente-valadim|rua-doutor-manuel-|rua-pedro-olaio|bairro-)/;
+
+/** The street lamps of today. Masts, the white drops of the river park and the three-armed posts of the Portagem stand where the map has them (data/street-lamps.json). The black lanterns on the walls of the old town are on every
+ * photograph of its streets of 2025; which house has one is known for few of them, so the places are a guess: one in some 27 m, now on this side and now on that. */
+function todayLights(town: Town, ground: Ground, solids?: Solids | null) {
+  const { lights, hang, facing } = fixings(town, ground, solids);
+  lights.push(...velhaLanterns(town));
+  for (const { at: [x, z], turn, mount, site, high } of standing.lamps as { at: number[]; turn: number; mount: 'three' | 'five' | 'tall' | 'mast' | 'wall' | 'drop' | 'plate' | 'low'; site: string; high?: number }[]) {
+    const a = turn * Math.PI / 180;
+    lights.push(lamp({ x, z, nx: Math.sin(a), nz: -Math.cos(a) }, (high ? ground(x + 0.8 * Math.sin(a), z - 0.8 * Math.cos(a)) + high : ground(x, z) + (mount === 'three' ? threeHeight : mount === 'five' ? fiveHeight : mount === 'tall' ? tallHeight : mount === 'low' ? lowHeight : mount === 'drop' ? dropHeight : mount === 'plate' ? plateHeight : mastHeight)), mount, site));
+  }
+  // the steel lamps of the bridge are drawn with it, in the places of the old ones
+  if (town.streets.some(s => s.id === 'ponte-de-santa-clara')) for (const [x, z, y] of LIGHTS) lights.push({ ...lamp({ x, z, nx: 0, nz: 1 }, y + 0.6, 'mast', 'santa-clara-bridge-town', 0, -1.5), bare: true });
+  const old = (town.quarters ?? []).filter(q => q.kind === 'town' && q.id !== 'bairro-de-santa-cruz');
+  const within = town.streets.filter(s => (s.kind === 'street' || s.kind === 'lane') && !newWithin.test(s.id)).map(s => ({ s, path: pathOf(s.line) }))
+    .filter(({ path }) => { const m = path.spot(path.length / 2); return old.some(q => inRing(m.x, m.z, q.outline)); });
+  for (const main of [true, false]) for (const { s, path } of within) {
+    if (castToday.has(s.id) !== main) continue;
+    const count = Math.max(1, Math.round(path.length / 27));
+    for (let i = 0; i < count; i++) { const best = facing(path.spot((i + 0.5) * path.length / count), s.width, i); if (best) hang(best, s.id, main ? 'cast' : 'wall'); }
+  }
+  return lights;
+}
+
 export function coimbraLights(town: Town, ground: Ground, solids?: Solids | null): Lamp[] {
+  if (town.year === 2026) return todayLights(town, ground, solids);
   if (town.year === 1873) return gasLights(town, ground, solids);
   // the globes of 1934 still stand on gaps1-588 and alta-68 (1950s); the bells on the old streets in 1960 are a guess, the funnels of the Portagem are known
   if (town.year === 1934 || town.year === 1960) return electricLights(town, ground, solids);

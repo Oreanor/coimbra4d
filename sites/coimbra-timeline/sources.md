@@ -20,7 +20,7 @@
 
 Статья называет привязку всех планов, кроме 1845, достаточной для обычного сравнения лет. Числа ошибки она не даёт. Система координат EPSG:3763.
 
-Где лежат: [портал города](https://sig.cm-coimbra.pt/portal/apps/experiencebuilder/experience/?id=05327acbf19c4d25a00f908c6846814c), раздел «Mapas Interactivos», «Informação Geoespacial». В списке слоёв есть `CARTA_1845_4k`, `CARTA_1873Original_500`, `CARTA_1873Manuscrita_500`, `CARTA_1934_1k`, `CARTA_1960_1k`, `CARTA_1978_1k`, `ORTOS_1969`. Прямой запрос к планам отвечает «нужен ключ» (499), обходить это не стал. В моём браузере просмотрщик не отрисовался.
+Где лежат: [портал города](https://sig.cm-coimbra.pt/portal/apps/experiencebuilder/experience/?id=05327acbf19c4d25a00f908c6846814c), раздел «Mapas Interactivos», «Informação Geoespacial». В списке слоёв есть `CARTA_1845_4k`, `CARTA_1873Original_500`, `CARTA_1873Manuscrita_500`, `CARTA_1934_1k`, `CARTA_1960_1k`, `CARTA_1978_1k`, `ORTOS_1969`. Прямой запрос к планам отвечает «нужен ключ» (499), обходить это не стал. **С 1 января 2027 проверено: [просмотрщик](https://sig.cm-coimbra.pt/MuniSIG/Html5Viewer/Index.html?viewer=InformacaoGeoespacial_WEB.InformacaoGeoespacial_WEB) открывается без входа**, загрузка идёт до минуты. Планы 1873/74, 1934, 1960 и ортофото 1969 видны до масштаба 1:1172, [порядок и образцы](../catalog/facts/world-239p.md).
 
 Виды города, годны только для силуэта: Браун и Хогенберг 1598, Бальди 1669, Magne 1796.
 

@@ -61,6 +61,14 @@ __pycache__/
 !/sites/coimbra-timeline/dossiers/**/*.jpg
 !/sites/coimbra-timeline/dossiers/**/*.png
 !/sites/coimbra-timeline/dossiers/**/*.webp
+# на карточке почта и знак продавца: только на этом компьютере
+/sites/coimbra-timeline/dossiers/year-1960/fences-vieira.jpg
+/sites/coimbra-timeline/dossiers/year-1960/vieira-match.jpg
+/sites/coimbra-timeline/dossiers/year-1960/joao-das-regras-houses-match.jpg
+/sites/coimbra-timeline/dossiers/year-1960/arcos-do-jardim-match.jpg
+/sites/coimbra-timeline/dossiers/year-1960/rua-padre-antonio-vieira-match.jpg
+/sites/coimbra-timeline/dossiers/sculpture-review/letters-statues-arquin.webp
+/sites/coimbra-timeline/dossiers/sculpture-review/library-uc.webp
 
 # кэш каталога: поисковая база, OCR, пробы
 /sites/catalog/.cache/

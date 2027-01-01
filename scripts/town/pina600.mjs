@@ -30,9 +30,9 @@ const WINGS = {
   // flats in steps along the bend; the corners are cut off below the first floor
   795: { first: [474, -353.7], floors: 3, wall: 'white', eaves: 122.6, ridge: 125.4,
     parts: v => { const cut = (i, d) => [on(v[i], v[i - 1], d), on(v[i], v[i + 1], d)], ground = [v[0], v[1], v[2], ...cut(3, 1.2), v[4], ...cut(5, 1.5), v[6], ...cut(7, 1.6), v[8], ...cut(9, 1.7), ...v.slice(10)];
-      return [part(v, all(v), 114.6, [2.6, 2.6, 2.7], 125.4, () => [[-.084, .282, 122.6], [.083, .324, 124.32], [.113, -.245, 128.32], [0, 0, 125.4]]), part(ground, ground.map(() => -1), 106.8, [7.8], 114.6, level(114.6), 'white'),
+      return [{ ...part(v, all(v), 113.95, [3.25, 2.6, 2.7], 125.4, () => [[-.084, .282, 122.6], [.083, .324, 124.32], [.113, -.245, 128.32], [0, 0, 125.4]]), hung: 113.85 }, part(ground, ground.map(() => -1), 106.8, [7.15], 113.95, level(113.95), 'white'),
         // rooms under sheet metal on the roof, behind the terrace of its west end
-        part([[447.2, -343.3], [453.9, -341.3], [455.4, -346.4], [448.7, -348.9]].reverse(), [-1, -1, -1, -1], 122, [3.3], 125.6, hips([0, 125.3, .05], [2, 125.5, .05]), 'limeRosa')]; } },
+        part([[447.3, -343.65], [454, -341.65], [455.4, -346.4], [448.7, -348.9]], [-1, -1, -1, -1], 122, [3.3], 125.6, hips([0, 125.5, .05], [2, 125.3, .05]), 'limeRosa')]; } },
   // the round corner of green mosaic
   2686: { first: [463, -370.1], floors: 4, wall: 'limeGreen', eaves: 124, ridge: 125.9, parts: whole(110.9, [4.2, 3.05, 3.05, 2.8], 125.9, r => [...hips([0, 124, .28], [1, 124, .28], [2, 124, .28])(r), [.221, .179, 126.15]]) },
   // a villa above its terrace, two ridges that cross

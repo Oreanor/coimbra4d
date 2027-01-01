@@ -10,7 +10,7 @@ const up=v3(0,1,0);
 
 // 625. Each bay has its own pair of pitches. The almost flat rear plane
 // in the middle meets its neighbour high above the rear cornice.
-export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail) {
+export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail,{wall='yellow',dormers=true,front:street0=true}={}) {
   const [a,b,c,d]=ring, floor=23.4;
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
   const ex=(b[0]-a[0])/len,ez=(b[1]-a[1])/len;
@@ -27,7 +27,7 @@ export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail) {
     const corners=[point(u+w*k,v),point(u+w*k,v+2.86*k),point(u-w*k,v+2.86*k),point(u-w*k,v)];
     return {ring:corners,plane:[0,0,(back?34.42:35.02)-floor] as RoofPlane,gable:back?.51:.46};
   }
-  const rooms=[[dormer(9.74),dormer(9.04,10.73,true)],[dormer(13.45),dormer(18.14)],[dormer(22.47)]];
+  const rooms=!dormers ? [[],[],[]] : [[dormer(9.74),dormer(9.04,10.73,true)],[dormer(13.45),dormer(18.14)],[dormer(22.47)]];
   for (const [i,pair] of strips.entries()) {
     const r=[street[i],street[i+1],rear[i+1],rear[i]];
     const slopes:RoofPlane[]=pair.map(([x,z,y])=>[x,z,y-floor+x*(r[0][0]-a[0])+z*(r[0][1]-a[1])]);
@@ -44,8 +44,9 @@ export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail) {
     kit.material='tile';
     for (const {plane,outline} of compoundFaces(r,roof))
       kit.fan(outline.map(p=>at(p,elevation(plane,r[0],p))),up);
-    kit.material='yellow';
+    kit.material=wall;
     for (const [j,p] of r.entries()) {
+      if (j===0 && !street0) continue; // the wall to the street goes up by itself
       const q=r[(j+1)%4],line=wallProfile(slopes,r[0],p,q,roof.groups);
       const normal=v3(p[1]-q[1],0,q[0]-p[0]).normalize();
       for (let k=1;k<line.length;k++) {
@@ -58,8 +59,8 @@ export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail) {
       const {f,half}=faceOf(kit,w,x);
       const sill=Math.min(height(w),height(x));
       front(f,-half,half,sill,lip,[window(sill+.13,Math.min(.85,lip-sill-.24),.48,{frame:.08,bars:[2,2]})],
-        {wall:'yellow',trim:'limeTan',roof:'tile'},detail,{n:1,cellar:false});
-      kit.material='yellow';
+        {wall,trim:'limeTan',roof:'tile'},detail,{n:1,cellar:false});
+      kit.material=wall;
       for (const [p,q] of [[x,y],[y,z],[z,w]])
         kit.quad(at(p,height(p)),at(q,height(q)),at(q,lip),at(p,lip),v3(p[1]-q[1],0,q[0]-p[0]).normalize());
       for (const [p,q] of [[w,x],[y,z]])

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Ray, Vector3 } from 'three';
 import { MeshKit } from '../lib/town/build.ts';
 import { facade } from '../src/world3d/landmarks/parts.ts';
-import { AXIS, SPANS, SLANT, aqueduct, HONOUR_KINDS } from '../lib/town/aqueduct.ts';
+import { AXIS, SPANS, SLANT, CROWN, HALF_DEEP, aqueduct, HONOUR_KINDS } from '../lib/town/aqueduct.ts';
 import { sereiaGate } from '../lib/town/monuments/sereia.ts';
 import { pathOf } from '../lib/town/walls.ts';
 import type { Wall, Monument } from '../lib/town/city.ts';
@@ -48,12 +48,19 @@ test('both projecting faces of the slant arch close onto the barrel vault',()=>{
   for(const detail of [0,1] as const) {
     const kit=new MeshKit();
     HONOUR_KINDS.honourArch(kit,arch,()=>-1,detail,1777);
-    const closed=surface(kit,'dressedPale');
-    for(const z of [.02,-3.02]) for(let i=0;i<48;i++){
+    const closed=surface(kit,'carvedAncaPale'); // (the ring of the arch, in its stone of before the 1990s)
+    for(const z of [HALF_DEEP-1.48,-HALF_DEEP-1.52]) for(let i=0;i<48;i++){
       const a=Math.PI*(i+.33)/48;
-      const start=new Vector3(SLANT*(z+1.5),99.85-(arch.floor??0)-4.55-4.25,z);
+      const start=new Vector3(SLANT*(z+1.5),99.85-(arch.floor??0)+CROWN-4.25,z);
       assert.ok(closed(start,new Vector3(Math.cos(a),Math.sin(a),0),4.25,.06),z+' ray '+i);
     }
+  }
+});
+
+test('the arch of honour is whitish with a brown vault on the photographs of 1900-1980s and bare pale sand today',()=>{
+  for(const detail of [0,1,2] as const) for(const [year,has,not] of [[1934,['stoneSeNew','stoneBrown','wallDressed'],['dressed','dressedPale']],[1960,['stoneSeNew','stoneBrown','wallDressed'],['dressed','dressedPale']],[2026,['wall'],['stoneSeNew','stoneBrown','dressed','dressedPale']]] as const) {
+    const kit=new MeshKit(); HONOUR_KINDS.honourArch(kit,arch,()=>-1,detail,year); const names=new Set([...kit.finish()].map(([n])=>n));
+    for(const n of has) assert.ok(names.has(n),`${year} ${detail} ${n}`); for(const n of not) assert.ok(!names.has(n),`${year} ${detail} ${n}`);
   }
 });
 
@@ -64,14 +71,13 @@ test('Sereia gate has solid shoulders and a clear central arch on both faces',()
     sereiaGate(kit,gate,()=>-2,detail,1777);
     const hit=surface(kit);
     for(const side of [-1,1]) {
-      for(const x of [-1.8,-1.56,1.56,1.8]) {
-        assert.ok(hit(new Vector3(x,4.59,side),new Vector3(0,0,-side),.6,.005));
-      }
-      if(detail!==2) for(const x of [-1.55,1.55]) {
-        assert.ok(hit(new Vector3(x,3.12,side),new Vector3(0,0,-side),.52,.005));
-      }
-      assert.ok(hit(new Vector3(2.6,4.4,side),new Vector3(0,0,-side),.45,.005));
-      assert.ok(hit(new Vector3(0,3.35,side*.409),new Vector3(0,1,0),1.5,.005));
+      // the wall of the arches stands 4.76 to 5.48 m behind the front of the turrets
+      const mid=-5.12, wall=(x:number,y:number)=>hit(new Vector3(x,y,mid+side*2),new Vector3(0,0,-side),1.64,.3);
+      for(const x of [-1.74,-1.45,1.45,1.74]) assert.ok(wall(x,4.75),`${detail} ${side} ${x}`);
+      for(const x of [-3.1,3.1]) assert.ok(wall(x,4.75),`${detail} ${side} ${x}`);
+      for(const x of [-1.98,1.98]) assert.ok(wall(x,2.5),`${detail} ${side} ${x}`);
+      assert.ok(!hit(new Vector3(.4,2.2,mid+side*2),new Vector3(0,0,-side),2,1.9),'the great arch is open');
+      assert.ok(hit(new Vector3(.5,3.5,mid+side*.3),new Vector3(0,1,0),1.5,.12));
     }
   }
 });

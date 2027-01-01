@@ -49,7 +49,8 @@ export function casteloPlot(h: House): House {
     case LOUVRES: return { ...own, floor: 107.25, floors: 2, lidar: roof(114.3, 118, [k.pitch(114.35, .66), k.pitch(121.7, -.64)]) };
     // The eave to the yard kinks out over the last metres.
     case ORANGE: return { ...own, floor: 102.3, floors: 2, lidar: { eaves: 108, ridge: 110.25, compound: { slopes: [at(277.2, -416, 110.25, .44, 0), at(277.2, -416, 110.25, -.43, 0), at(286, -416, 107, -.28, 0)], groups: [[0, 1], [0, 2]] } } };
-    case PLUM: return { ...own, floor: 102, floors: 2, lidar: roof(108, 110.15, [at(276.7, -408, 110.15, .4, 0), at(276.7, -408, 110.15, -.42, 0), at(276, -400.7, 108.15, 0, -.45)], { caps: [{ ring: turned([[282.95, -403.8], [284.3, -403.8], [284.7, -407.9], [285.6, -407.9], [285.6, -410.2], [283.4, -410.43]]), plane: [0, 0, 105.9], sunken: true }] }) };
+    // By the laser the slope runs on to the back wall; the deck at 105.9 m lies behind it, over the neighbour's ground.
+    case PLUM: return { ...own, floor: 102, floors: 2, lidar: roof(108, 110.15, [at(276.7, -408, 110.15, .4, 0), at(276.7, -408, 110.15, -.42, 0), at(276, -400.7, 108.15, 0, -.45)]) };
     case FLATS: return { ...own, floor: 105.05, floors: 4, lidar: roof(117.2, 120.4, [[0, 0, 117.2]], { finish: 'gravel', caps: [
       { ring: turned([[247.4, -436.4], [252.3, -436], [252.1, -431], [247.4, -431.4]]), plane: [0, 0, 119.6], finish: 'white' },
       { ring: turned([[252.3, -436], [256.9, -435.6], [256.7, -431], [252.1, -431.3]]), plane: [0, 0, 120.4], finish: 'white' },

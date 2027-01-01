@@ -44,7 +44,7 @@ test('the year selects the outlets, including dry troughs, and only the nearest 
   for (const [kind, year, n] of [
     ['sansao', 1500, 2], ['sansao', 1777, 4], ['saoJoaoBasin', 1500, 9], ['sansaoWall', 1873, 2],
     ['marketObelisk', 1777, 2], ['marketSpout', 1873, 1], ['marketSpout', 1889, 0],
-    ['roadFountain', 1873, 2], ['maskFountain', 1934, 2], ['maskFountain', 2026, 0],
+    ['roadFountain', 1873, 2], ['maskFountain', 1934, 2], ['maskFountain', 2026, 2],
     ['gardenPool', 1934, 4], ['gardenPool', 2026, 18], ['santaCruzCloister', 2026, 8],
     ['gardenSeminaryFountain', 2026, 8], ['bissayaGarden', 2026, 3],
   ] as const) {

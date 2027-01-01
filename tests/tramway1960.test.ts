@@ -26,7 +26,7 @@ const from = (o: Track, e: { x: number; z: number; nx?: number; nz?: number }) =
   return { away: Math.max(along, Math.min(Math.abs(u - g), Math.abs(u + g))), askew: Math.acos(Math.min(1, Math.abs(p.nx * (e.nx ?? p.nx) + p.nz * (e.nz ?? p.nz)))) * 180 / Math.PI };
 };
 const STATION: P = [-518, 54];
-const TERMINI: [string, P][] = [['Museu', [33.8, -136.1]], ['Tovim', [2578.1, -622.6]], ['Alegria depot', [45.9, 494.6]], ['shed in the gasworks', [-650, -575]]];
+const TERMINI: [string, P][] = [['Museu', [33.8, -136.1]], ['Tovim', [2579.4, -624.8]], ['Alegria depot', [45.9, 494.6]], ['shed in the gasworks', [-650, -575]]];
 
 test('the tracks of 1960 meet without a gap or a kink', () => {
   const bad: string[] = [], reached = new Set<string>();
@@ -57,7 +57,7 @@ test('a car of 1960 can turn every corner: no curve under 9 m', () => {
 
 test('the lines of early 1961 have their streets, those closed before have none (Kers 2021)', () => {
   const ids = new Set(tracks.map((t) => t.id));
-  for (const id of ['rua-de-santa-teresa', 'estrada-de-santana', 'rua-padre-antonio-vieira', 'rua-de-saragoca', 'avenida-dias-da-silva', 'rua-brigadeiro-correia-cardoso-2', 'rua-doutor-manuel-rodrigues', 'avenida-fernao-de-magalhaes']) assert.ok(ids.has(id), id);
+  for (const id of ['rua-de-santa-teresa', 'estrada-de-santana', 'rua-padre-antonio-vieira-1960', 'rua-de-saragoca', 'avenida-dias-da-silva', 'rua-brigadeiro-correia-cardoso-2', 'rua-doutor-manuel-rodrigues', 'avenida-fernao-de-magalhaes']) assert.ok(ids.has(id), id);
   for (const id of ['rua-da-figueira-da-foz', 'rua-dos-combatentes', 'rua-larga', 'rua-de-sao-bento', 'estrada-da-beira']) assert.ok(!ids.has(id), id);
   const metres = tracks.reduce((n, t) => n + t.path.length, 0); assert.ok(metres > 12000 && metres < 13500, `${metres.toFixed(0)} m`);
 });
@@ -74,7 +74,7 @@ test('the posts of 1960 stand clear of every track', () => {
   const posts: { name: string; x: number; z: number }[] = [], clear = clearOf(drawn, 1960);
   for (const way of drawn) for (const section of tramsIn(way, 1960)) {
     // only the feet are wanted: the first ring of each post, below the ground
-    const kit = { material: '', beam() {}, loft(ring: { x: number; y: number; z: number }[]) { if (ring[0].y < -0.3) posts.push({ name: way.id, x: ring.reduce((n, p) => n + p.x, 0) / ring.length, z: ring.reduce((n, p) => n + p.z, 0) / ring.length }); } } as unknown as MeshKit;
+    const kit = { material: '', beam() {}, box() {}, loft(ring: { x: number; y: number; z: number }[]) { if (ring[0].y < -0.3) posts.push({ name: way.id, x: ring.reduce((n, p) => n + p.x, 0) / ring.length, z: ring.reduce((n, p) => n + p.z, 0) / ring.length }); } } as unknown as MeshKit;
     const kerb = way.width / 2 - (pavingOf(way, 1960).side ?? 0);
     tramWires(kit, section, () => 0, way.width ? { path: pathOf(way.line), kerb, half: way.width / 2, fronts: FRONTS.has(way.id), clear, year: 1960 } : section.beside ? { path: pathOf(section.line), kerb: 0, half: 0, clear, year: 1960 } : null, 0);
   }

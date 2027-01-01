@@ -2,6 +2,8 @@ import type { Builder } from '../build.ts';
 import { band, drawnIn, sheet, wound, type P2 } from './eastParts.ts';
 import { boxFaces, facade, footOf, front, v3, window, type Skin } from './modernParts.ts';
 import { pequenitosCoimbra } from './pequenitosCoimbra.ts';
+import { pequenitosPatio } from './pequenitosPatio.ts';
+import { pequenitosEast } from './pequenitosEast.ts';
 import { pequenitosEstremadura } from './pequenitosEstremadura.ts';
 import { group, slit, STONE, thick, UP, WHITE } from './pequenitosParts.ts';
 
@@ -75,4 +77,4 @@ const pequenitosPond: Builder = (kit, it, ground) => {
   kit.material = 'water'; sheet(kit, inner, 0.14);
 };
 
-export const PEQUENITOS_KINDS: Record<string, Builder> = { pequenitosEstremadura, pequenitosDouro, pequenitosHalls, pequenitosCoimbra, pequenitosPond };
+export const PEQUENITOS_KINDS: Record<string, Builder> = { pequenitosEstremadura, pequenitosDouro, pequenitosHalls, pequenitosCoimbra, pequenitosPatio, pequenitosEast, pequenitosPond };

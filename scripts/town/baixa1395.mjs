@@ -1,6 +1,7 @@
 // Surface and block hypotheses for one date, after both adjacent surveys.
 import { adro, calcada } from './historicStreets1500.mjs';
 import { atCorner } from './details1500.mjs';
+import { hospiceLot } from './calcada.mjs';
 import { fitted } from './widths.mjs';
 import { drawnGround } from './ground.mjs';
 import { sampleWalls } from './medievalWalls.mjs';
@@ -85,6 +86,9 @@ export function marketPlots1395(plots, ground) {
         return seat({ ...h, at:[-303.39,23.95], turn:270, w:3, d:12.59,
           outline:[[-303.39,22.45],[-303.39,25.45],[-290.8,25.45],[-290.8,22.45]],
           joined:[false,false], open:[2], kind:'house' });
+      // The hospice of S. Gião at the corner, written of from 1290 to 1504 (data/praca-1500.json), takes the place of a made-up house.
+      case 1108261631: return hospiceLot(ground);
+      case 1115480296: return { ...h, joined:[true,true] };
       case 825587421: return { ...h, joined:[false,true], fitEntry:true };
       case 1532000003: return { ...h, joined:[false,true] };
       case 790201706: return { ...h, kind:'house', floors:2 }; // no evidence for a private tower here

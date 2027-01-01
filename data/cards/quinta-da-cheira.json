@@ -51,6 +51,19 @@
    }
   },
   {
+   "year": 1829,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "mota"
+   ],
+   "text": {
+    "en": "Sobral dies on the estate. He had gone on living here after the fire.",
+    "pt": "Sobral morre na quinta. Depois do incêndio continuara a viver aqui.",
+    "ru": "Собрал умирает в усадьбе. Он жил здесь и после пожара."
+   }
+  },
+  {
    "year": 1932,
    "what": "event",
    "sure": "scholar",
@@ -137,9 +150,12 @@
    }
   },
   {
+   "from": 1805,
+   "to": 1829,
    "sure": "scholar",
    "src": [
-    "fonte"
+    "fonte",
+    "mota"
    ],
    "who": {
     "en": "Tomé Rodrigues Sobral, professor of chemistry",
@@ -147,9 +163,9 @@
     "ru": "Томе Родригеш Собрал, профессор химии"
    },
    "how": {
-    "en": "The books call him the owner early in the 19th century. How that goes with the college of São Pedro is not clear.",
-    "pt": "Os livros chamam-lhe dono no princípio do século XIX. Não é claro como isso se liga ao Colégio de São Pedro.",
-    "ru": "Книги называют его хозяином в начале XIX века. Как это сочетается с коллегией Сан-Педру, неясно."
+    "en": "He lived here from 1805 at the latest until he died. The books call him the owner; how that goes with the college of São Pedro is not clear.",
+    "pt": "Viveu aqui pelo menos desde 1805 até morrer. Os livros chamam-lhe dono; não é claro como isso se liga ao Colégio de São Pedro.",
+    "ru": "Жил здесь самое позднее с 1805 года и до смерти. Книги называют его хозяином, как это сочетается с коллегией Сан-Педру, неясно."
    }
   }
  ],
@@ -183,7 +199,8 @@
    "sure": "scholar",
    "src": [
     "invasion",
-    "fonte"
+    "fonte",
+    "mota"
    ],
    "text": {
     "en": "The fire was revenge for the powder of 1808. With the house went the only manuscript of the chemistry book that Sobral had been writing for his students.",
@@ -193,9 +210,9 @@
   }
  ],
  "told": {
-  "en": "Look at the streets and imagine fields, a spring and a country house. Priests, a University officer, the Jesuits and another college owned this land in turn. Then comes the story people remember. In 1808 Napoleon's army was in Portugal. Tomé Rodrigues Sobral taught chemistry at the University, and he knew how powder is made. He put his students and half the town to work, and the rising had its cartridges. Two years later the French came back, under Marshal Masséna. Soldiers walked out here, to the house of the professor, and set it on fire. His library burned, and so did the book he had been writing. The spring is still running. You will find its fountain by the road, in the street we now call Rua do Brasil.",
-  "pt": "Olhe para as ruas e imagine campos, uma nascente e uma casa de quinta. Foi dos cónegos, de um bedel da Universidade, dos jesuítas e de outro colégio. Depois vem a história de que as pessoas se lembram. Em 1808 o exército de Napoleão estava em Portugal. Tomé Rodrigues Sobral ensinava química na Universidade e sabia como se faz pólvora. Pôs os alunos e meia cidade a trabalhar, e o levantamento teve os seus cartuchos. Dois anos depois os franceses voltaram, com o marechal Massena. Uns soldados vieram até aqui, à casa do professor, e pegaram-lhe fogo. Ardeu a biblioteca, e com ela o livro que estava a escrever. A nascente ainda corre. A fonte está à beira da estrada, na rua a que hoje chamamos Rua do Brasil.",
-  "ru": "Посмотрите на улицы и представьте поля, источник и загородный дом. Этой землёй по очереди владели каноники, служитель университета, иезуиты и ещё одна коллегия. А потом начинается история, которую помнят. В 1808 году армия Наполеона стояла в Португалии. Томе Родригеш Собрал преподавал в университете химию и знал, как делают порох. Он засадил за работу студентов и полгорода, и восставшие получили патроны. Через два года французы вернулись с маршалом Массеной. Солдаты пришли сюда, к дому профессора, и подожгли его. Сгорела библиотека, а с ней и книга, которую он писал. Источник жив до сих пор. Его фонтан стоит у дороги, на улице, которую теперь зовут Руа-ду-Бразил."
+  "en": "Look at the streets and imagine fields, a spring and a country house. Priests, a University officer, the Jesuits and another college owned this land in turn. Then comes the story people remember. In 1808 Napoleon's army was in Portugal. Tomé Rodrigues Sobral taught chemistry at the University, and he knew how powder is made. He made it in the University's laboratory, goldsmiths and tinsmiths cast bullets all night, and the rising had its cartridges. Two years later the French came back, under Marshal Masséna. Soldiers walked out here, to the house of the professor, and set it on fire. His library burned, and so did the book he had been writing. The spring had its own fountain, and you will find it in the street we now call Rua do Brasil.",
+  "pt": "Olhe para as ruas e imagine campos, uma nascente e uma casa de quinta. Foi dos cónegos, de um bedel da Universidade, dos jesuítas e de outro colégio. Depois vem a história de que as pessoas se lembram. Em 1808 o exército de Napoleão estava em Portugal. Tomé Rodrigues Sobral ensinava química na Universidade e sabia como se faz pólvora. Fabricou-a no laboratório da Universidade, ourives e funileiros fundiram balas toda a noite, e o levantamento teve os seus cartuchos. Dois anos depois os franceses voltaram, com o marechal Massena. Uns soldados vieram até aqui, à casa do professor, e pegaram-lhe fogo. Ardeu a biblioteca, e com ela o livro que estava a escrever. A nascente tinha a sua fonte, que está na rua a que hoje chamamos Rua do Brasil.",
+  "ru": "Посмотрите на улицы и представьте поля, источник и загородный дом. Этой землёй по очереди владели каноники, служитель университета, иезуиты и ещё одна коллегия. А потом начинается история, которую помнят. В 1808 году армия Наполеона стояла в Португалии. Томе Родригеш Собрал преподавал в университете химию и знал, как делают порох. Он делал его в лаборатории университета, ювелиры и жестянщики всю ночь лили пули, и восставшие получили патроны. Через два года французы вернулись с маршалом Массеной. Солдаты пришли сюда, к дому профессора, и подожгли его. Сгорела библиотека, а с ней и книга, которую он писал. У источника был свой фонтан. Он и сейчас стоит на улице, которую теперь зовут Руа-ду-Бразил."
  },
  "looks": [
   {
@@ -264,6 +281,16 @@
    "page": "pp. 186 (note 297), 195",
    "read": "pages",
    "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "mota",
+   "author": "Guilhermina Mota",
+   "title": "Famílias em Coimbra nos séculos XVIII e XIX, Revista de História da Sociedade e da Cultura 10",
+   "year": 2010,
+   "page": "p. 355 and note 6",
+   "url": "https://impactum-journals.uc.pt/rhsc/article/download/15208/10317/67810",
+   "read": "pages",
+   "file": "library/coimbra/texts/impactum-journals-uc-pt-rhsc-article-download-15208-10317-67810-183865/text.txt"
   },
   {
    "id": "calhabe",

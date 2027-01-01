@@ -44,6 +44,123 @@ const SANTA_COMBA = {
  * name speaks of its place alone. Facts: the sources of monuments.json and sites/coimbra-timeline (library, castle/annals.json).
  */
 export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text }> = {
+  'ponte-de-agua-de-maias-1864': {
+    name: { en: 'Station Road Bridge', pt: 'Ponte da Estrada da Estação', ru: 'Мост дороги к вокзалу' },
+    about: {
+      en: 'The old bridge of Água de Maias was carried on in a straight line from its first bend to the railway station, and made wider and higher. Later the tram to the station ran over it. In 1880 the two old bends could still be seen beside it.',
+      pt: 'A velha ponte de Água de Maias foi prolongada a direito desde a primeira volta até à estação, e ficou mais larga e mais alta. Mais tarde passou aqui o eléctrico da estação. Em 1880 ainda se viam ao lado as duas voltas antigas.',
+      ru: 'Старый мост Агуа-де-Майаш продолжили по прямой от первого поворота до вокзала, расширили и подняли. Позже по нему к вокзалу ходил трамвай. В 1880 году рядом ещё были видны два прежних поворота.',
+    },
+    today: {
+      en: 'The ground around was raised for a new avenue, and now the roundabout of Casa do Sal covers the place. Nobody knows whether anything is left below.',
+      pt: 'O terreno em volta foi alteado para uma avenida nova, e hoje o lugar fica sob a rotunda da Casa do Sal. Não se sabe se resta alguma coisa por baixo.',
+      ru: 'Землю вокруг подняли под новый проспект, и теперь здесь развязка Каза-ду-Сал. Неизвестно, осталось ли что-нибудь под ней.',
+    },
+  },
+  'ponte-de-agua-de-maias': {
+    name: { en: 'Água de Maias Bridge', pt: 'Ponte de Água de Maias', ru: 'Мост Агуа-де-Майаш' },
+    about: {
+      en: 'Here the road to Porto crossed the brook of Coselhas. A man who saw it in 1732 wrote that almost the whole of this stretch was bridge, with parapets on both sides. It made two bends and led to a house painted over an arch.',
+      pt: 'Aqui a estrada do Porto passava a ribeira de Coselhas. Quem a viu em 1732 escreveu que quase todo este troço era ponte, com guardas dos dois lados. Fazia duas voltas e ia dar a um arco pintado entre duas casas.',
+      ru: 'Здесь дорога на Порту переходила ручей Козельяш. Видевший мост в 1732 году писал, что почти весь этот отрезок дороги был мостом с перилами по обеим сторонам. Он дважды поворачивал и подходил к расписной арке между домами.',
+    },
+    today: {
+      en: 'The old bridge was made longer, wider and higher for the road to the railway station. Now the roundabout of Casa do Sal covers the place, and nobody knows whether anything is left below.',
+      pt: 'A ponte velha foi prolongada, alargada e alteada para a estrada da estação. Hoje o lugar fica sob a rotunda da Casa do Sal, e não se sabe se resta alguma coisa por baixo.',
+      ru: 'Старый мост удлинили, расширили и подняли ради дороги к вокзалу. Теперь на этом месте развязка Каза-ду-Сал, и неизвестно, осталось ли что-нибудь под ней.',
+    },
+  },
+  'ermida-do-espirito-santo': {
+    name: { en: 'Holy Spirit Chapel, Olivais', pt: 'Ermida do Espírito Santo', ru: 'Часовня Святого Духа в Оливайше' },
+    about: {
+      en: 'A plain country chapel in a wooded valley, with a spring inside. Over the door stood the arms of King Fernando and of his queen, Leonor Teles. At Whitsun the canons walked here from the cathedral, singing, and the villages came to dance.',
+      pt: 'Uma ermida simples num vale arborizado, com uma fonte lá dentro. Sobre a porta estavam as armas de D. Fernando e da rainha D. Leonor Teles. Pelo Pentecostes vinham da Sé os cónegos a cantar, e as aldeias vinham dançar.',
+      ru: 'Простая сельская часовня в лесистой долине, внутри неё бил родник. Над дверью были гербы короля Фернанду и королевы Леонор Телеш. На Троицу сюда с пением шли из собора каноники, а жители деревень приходили танцевать.',
+    },
+    today: {
+      en: 'The state sold it about 1912 and it became a house. A man who lived there wrote that part of a stone arch and the old floor are still inside.',
+      pt: 'O Estado vendeu-a por volta de 1912 e foi adaptada a habitação. Um antigo morador escreveu que lá dentro ainda há parte de um arco de pedra e o chão original.',
+      ru: 'Около 1912 года государство продало её, и она стала жилым домом. Бывший жилец писал, что внутри ещё целы часть каменной арки и старый пол.',
+    },
+  },
+  'quinta-da-varzea-farm': {
+    name: { en: 'Farm of the Várzea', pt: 'Quinta da Várzea', ru: 'Усадьба Варзеа' },
+    about: {
+      en: 'A farm on flat land that the river could cover. In 1285 a bishop let the nuns of Santa Ana move here, because their house by the bridge kept filling with water. The house and barn shown here are a guess.',
+      pt: 'Uma quinta em terra plana, que o rio podia cobrir. Em 1285 um bispo deixou vir para cá as freiras de Santa Ana, porque a casa delas, junto à ponte, se enchia de água. A casa e o celeiro que aqui se veem são imaginados.',
+      ru: 'Усадьба на ровной земле, которую могла накрыть река. В 1285 году епископ позволил перебраться сюда монахиням Санта-Аны: их дом у моста всё время заливало. Дом и амбар показаны здесь предположительно.',
+    },
+    today: {
+      en: 'Nothing of it is known to be left. A long house of the eighteenth century stands on the spot.',
+      pt: 'Não se sabe que reste alguma coisa. No lugar está uma casa comprida do século XVIII.',
+      ru: 'От неё, насколько известно, ничего не осталось. На этом месте стоит длинный дом восемнадцатого века.',
+    },
+  },
+  'quinta-da-varzea': {
+    name: { en: 'House of the Várzea', pt: 'Casa da Várzea', ru: 'Дом усадьбы Варзеа' },
+    about: {
+      en: 'The long house of a noble farm on the flat left bank, with thirteen windows to the road and a balcony at each. In 1735 Aires de Sá e Melo, later a minister of Queen Maria I, married the daughter of the house in its chapel. The farm itself is named in 1285.',
+      pt: 'A casa comprida de uma quinta fidalga na margem baixa, com treze janelas para a estrada, cada uma com a sua varanda. Em 1735 Aires de Sá e Melo, mais tarde ministro de D. Maria I, casou na capela com a filha da casa. A quinta já aparece em 1285.',
+      ru: 'Длинный дом дворянской усадьбы на низком левом берегу: тринадцать окон на дорогу, и при каждом балкон. В 1735 году в здешней часовне Айреш де Са-и-Мелу, будущий министр королевы Марии I, обвенчался с дочерью хозяев. Саму усадьбу называют уже в 1285 году.',
+    },
+    today: {
+      en: 'It still stands by the road of Lages, empty. The lower windows are walled up, and part of the west wing has lost its roof.',
+      pt: 'Continua à beira da estrada das Lages, vazia. As janelas de baixo estão tapadas, e parte da ala poente perdeu o telhado.',
+      ru: 'Дом и сейчас стоит у дороги на Лажеш, пустой. Нижние окна заложены, часть западного крыла осталась без крыши.',
+    },
+  },
+  'fonte-do-castanheiro': {
+    name: { en: 'Fountain of the Chestnut Tree', pt: 'Fonte do Castanheiro', ru: 'Источник Каштана' },
+    about: {
+      en: 'A spring under the royal arms, rebuilt in 1701, as the words on the stone say. Thirty-five steps lead down to it. People sent out from the city for its water, and on the night of São João dancers came here before sunrise.',
+      pt: 'Uma nascente sob as armas reais, reformada em 1701, como diz a pedra. Trinta e cinco degraus descem até ela. Da cidade mandava-se buscar aqui água, e na noite de São João vinham os ranchos antes de nascer o sol.',
+      ru: 'Родник под королевским гербом, перестроен в 1701 году, как сказано на камне. К нему ведут тридцать пять ступеней. Сюда посылали из города за водой, а в ночь на Святого Иоанна приходили перед рассветом танцоры.',
+    },
+    today: {
+      en: 'It still stands at the foot of its stair, and in 2023 water ran from the spout.',
+      pt: 'Continua ao fundo da sua escada, e em 2023 a bica corria.',
+      ru: 'Он и сейчас стоит под своей лестницей, в 2023 году из него текла вода.',
+    },
+  },
+  'fonte-da-madalena-horta': {
+    name: { en: 'Fountain of the Magdalene', pt: 'Fonte da Madalena', ru: 'Фонтан Магдалины' },
+    about: {
+      en: 'A fountain of the kitchen garden of the canons of Santa Cruz, dated 1729. Its Latin verse compares the spring to the tears of Mary Magdalene. Where in the garden it stood is a guess.',
+      pt: 'Uma fonte da horta dos cónegos de Santa Cruz, datada de 1729. O seu letreiro latino compara a nascente às lágrimas de Maria Madalena. O lugar que tinha na horta é uma suposição.',
+      ru: 'Фонтан в огороде каноников Санта-Круш, на нём дата 1729. Латинская надпись сравнивает родник со слезами Марии Магдалины. Где именно в огороде он стоял, неизвестно, место предположительное.',
+    },
+    today: {
+      en: 'In 1839 the water was given to the public and the fountain was later moved to a wall nearby, opposite the market of today.',
+      pt: 'Em 1839 a água foi entregue ao público, e a fonte passou depois para um muro próximo, em frente do mercado atual.',
+      ru: 'В 1839 году воду отдали горожанам, а фонтан потом перенесли к стене неподалёку, напротив нынешнего рынка.',
+    },
+  },
+  'fonte-da-madalena-hospicio': {
+    name: { en: 'Fountain of the Magdalene', pt: 'Fonte da Madalena', ru: 'Фонтан Магдалины' },
+    about: {
+      en: 'The fountain of 1729 from the garden of Santa Cruz, moved to the wall of the hospice’s ground after its water was given to the public in 1839. The year of the move is not known.',
+      pt: 'A fonte de 1729 da horta de Santa Cruz, mudada para o muro da cerca do hospício depois de a água ser entregue ao público em 1839. Não se sabe o ano da mudança.',
+      ru: 'Фонтан 1729 года из огорода Санта-Круш. Когда в 1839 году воду отдали горожанам, его перенесли к стене приюта. Год переноса неизвестен.',
+    },
+    today: {
+      en: 'It is still in this wall, opposite the market, now under a turret of the school’s terrace. Its bowl lies under the pavement.',
+      pt: 'Continua neste muro, em frente do mercado, agora debaixo de um torreão do terraço da escola. A taça está debaixo do passeio.',
+      ru: 'Он до сих пор в этой стене, напротив рынка, теперь под башенкой школьной террасы. Чаша ушла под тротуар.',
+    },
+  },
+  'fonte-da-madalena': {
+    name: { en: 'Fountain of the Magdalene', pt: 'Fonte da Madalena', ru: 'Фонтан Магдалины' },
+    about: {
+      en: 'A fountain of the canons of Santa Cruz, dated 1729. Its Latin verse compares the spring to the tears of Mary Magdalene. It was moved here from their kitchen garden after 1839.',
+      pt: 'Uma fonte dos cónegos de Santa Cruz, datada de 1729. O seu letreiro latino compara a nascente às lágrimas de Maria Madalena. Veio da horta do mosteiro depois de 1839.',
+      ru: 'Фонтан каноников Санта-Круш с датой 1729. Латинская надпись сравнивает родник со слезами Марии Магдалины. Сюда его перенесли из монастырского огорода после 1839 года.',
+    },
+    today: {
+      en: 'In the wall of Rua Olímpio Nicolau Rui Fernandes, opposite the market, under the turret of the school’s terrace. The bowl lies under the pavement.',
+      pt: 'No muro da Rua Olímpio Nicolau Rui Fernandes, em frente do mercado, debaixo do torreão do terraço da escola. A taça está debaixo do passeio.',
+      ru: 'В стене на улице Олимпиу Николау Руй Фернандеш, напротив рынка, под башенкой школьной террасы. Чаша ушла под тротуар.',
+    },
+  },
   'papa-joao-paulo-ii': {
     name: { en: 'Pope John Paul II', pt: 'Papa João Paulo II', ru: 'Папа Иоанн Павел II' },
     about: {
@@ -1353,9 +1470,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'arco-pequeno-houses': {
     name: { en: 'Little Arch of Almedina', pt: 'Arco Pequeno de Almedina', ru: 'Малая арка Алмедины' },
     about: {
-      en: 'The gate of the barbican, with houses on top of it. Over the arch stands the Virgin, and under her are the arms of the king; so it was called the arch of Our Lady too. The town’s books have houses on it in 1678, 1745 and 1768. Three floors are a deduction, their windows a guess.',
-      pt: 'A porta da barbacã, com casas em cima. Sobre o arco está a Virgem e por baixo dela as armas do rei; por isso lhe chamaram também Arco de Nossa Senhora. Os livros da câmara dão-lhe casas em 1678, 1745 e 1768. Os três pisos são uma dedução, as janelas uma suposição.',
-      ru: 'Ворота барбакана, на которых стоят дома. Над аркой Богоматерь, под ней королевский герб, поэтому её звали и аркой Богоматери. В городских книгах дома на ней есть в 1678, 1745 и 1768 годах. Три этажа выведены из более поздних известий, окна предположены.',
+      en: 'The gate of the barbican, with houses on top of it. Over the arch stands the Virgin, and under her are the arms of the king; so it was called the arch of Our Lady too. The town’s books have houses on it in 1678, 1745 and 1768. The two upper floors, low and of timber, are drawn after a picture of 1921; how they looked before is a guess.',
+      pt: 'A porta da barbacã, com casas em cima. Sobre o arco está a Virgem e por baixo dela as armas do rei; por isso lhe chamaram também Arco de Nossa Senhora. Os livros da câmara dão-lhe casas em 1678, 1745 e 1768. Os dois pisos de cima, baixos e de madeira, seguem um desenho de 1921; como eram antes é uma suposição.',
+      ru: 'Ворота барбакана, на которых стоят дома. Над аркой Богоматерь, под ней королевский герб, поэтому её звали и аркой Богоматери. В городских книгах дома на ней есть в 1678, 1745 и 1768 годах. Два верхних этажа, низких и деревянных, показаны по рисунку 1921 года; какими они были раньше, можно только предполагать.',
     },
     today: {
       en: 'The arch stands before the tower of Almedina. The upper floors were taken down in the 1920s; one is left.',
@@ -1379,9 +1496,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'arco-pequeno': {
     name: { en: 'Little Arch of Almedina', pt: 'Arco Pequeno de Almedina', ru: 'Малая арка Алмедины' },
     about: {
-      en: 'The gate of the barbican, the low wall that stood before the town wall. Some scholars date it to about 1227, others to about 1500. The holes for its hinges can still be seen. Over it are the Virgin and the king’s arms. Its height here is measured by eye.',
-      pt: 'A porta da barbacã, o muro baixo que havia diante da muralha. Uns estudiosos datam-na de cerca de 1227, outros de cerca de 1500. Ainda se veem os encaixes dos gonzos. Em cima estão a Virgem e as armas do rei. A altura foi aqui medida a olho.',
-      ru: 'Ворота барбакана, низкой стены перед городской стеной. Одни учёные относят их примерно к 1227 году, другие к 1500. До сих пор видны гнёзда от петель. Наверху Богоматерь и королевский герб. Высота здесь измерена на глаз.',
+      en: 'The gate of the barbican, the low wall that stood before the town wall. Some scholars date it to about 1227, others to about 1500. The holes for its hinges can still be seen. Over it are the Virgin and the king’s arms, both of the 16th century, and beside them a balcony door in a carved frame.',
+      pt: 'A porta da barbacã, o muro baixo que havia diante da muralha. Uns estudiosos datam-na de cerca de 1227, outros de cerca de 1500. Ainda se veem os encaixes dos gonzos. Em cima estão a Virgem e as armas do rei, do século XVI, e ao lado uma porta de sacada com moldura lavrada.',
+      ru: 'Ворота барбакана, низкой стены перед городской стеной. Одни учёные относят их примерно к 1227 году, другие к 1500. До сих пор видны гнёзда от петель. Наверху Богоматерь и королевский герб, оба XVI века, рядом балконная дверь в резной раме.',
     },
     today: {
       en: 'It stands. Go in from the Rua Ferreira Borges towards the tower of Almedina: it is the first arch, before the big one.',
@@ -1491,6 +1608,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'Nothing is left of it.',
       pt: 'Nada resta dela.',
       ru: 'От неё ничего не осталось.',
+    },
+  },
+  'alpendre-da-praca': {
+    name: { en: 'The town’s shed', pt: 'Alpendre do concelho', ru: 'Городской навес' },
+    about: {
+      en: 'In 1455 the town let this shed on the square to a butcher, Pero Vasques, and his wife. The deed speaks of a wall of stone and lime with posts on it, and of a part made into a room, where a barber lived. They might build no farther out than the houses beside it. Which corner of the square it stood on is a guess, and so are its size and roof.',
+      pt: 'Em 1455 o concelho aforou este alpendre da praça a um carniceiro, Pero Vasques, e à mulher. O documento fala de uma parede de pedra e cal com esteios em cima e de uma parte feita em casa, onde vivia um barbeiro. Não podiam construir para além da linha das casas vizinhas. O canto da praça em que estava é uma suposição, tal como o tamanho e o telhado.',
+      ru: 'В 1455 году город сдал этот навес на площади мяснику Перу Вашкешу и его жене. В договоре названы стена из камня на извести, на ней столбы, и комната внутри, где жил цирюльник. Строить дальше линии соседних домов не разрешалось. На каком углу площади он стоял, предположено, как и размер, и крыша.',
+    },
+    today: {
+      en: 'Nothing is left of it. Houses stand on this side of the square.',
+      pt: 'Nada resta dele. Deste lado da praça há casas.',
+      ru: 'От него ничего не осталось. На этой стороне площади стоят дома.',
     },
   },
   'acougues-1398': {
@@ -2215,9 +2345,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'sub-ripas': {
     name: { en: 'Palace of Sub-Ripas', pt: 'Palácio de Sub-Ripas', ru: 'Дворец Суб-Рипаш' },
     about: {
-      en: 'Two houses joined by a room on an arch over the lane. In 1514 the lawyer João Vaz took over a tower of the town wall and built the lower house round it, with a door of twisted stone. He asked leave for the arch the same year. The upper house bears the dates 1542 and 1547. The plan follows a survey of about 1940; heights are read off old photographs.',
-      pt: 'Duas casas unidas por uma sala sobre um arco que passa a rua. Em 1514 o licenciado João Vaz ficou com uma torre da muralha e fez à volta dela a casa de baixo, com um portal de pedra torcida. Nesse ano pediu licença para o arco. A casa de cima tem as datas 1542 e 1547. A planta segue um levantamento de cerca de 1940; as alturas vêm de fotografias antigas.',
-      ru: 'Два дома, соединённые комнатой на арке над улицей. В 1514 году юрист Жуан Ваш получил башню городской стены и построил вокруг неё нижний дом с дверью из витого камня. Тогда же он попросил разрешения на арку. На верхнем доме стоят даты 1542 и 1547. План взят с обмера около 1940 года, высоты оценены по старым фотографиям.',
+      en: 'Two houses joined by a room on an arch over the lane. In 1514 the lawyer João Vaz took over a tower of the town wall and built the lower house round it, with a door of twisted stone. He asked leave for the arch the same year. The upper house bears the dates 1542 and 1547. The plan follows a survey of about 1940, the roofs a laser survey of 2024, the carving old photographs. The windows towards the slope and the garden are a guess.',
+      pt: 'Duas casas unidas por uma sala sobre um arco que passa a rua. Em 1514 o licenciado João Vaz ficou com uma torre da muralha e fez à volta dela a casa de baixo, com um portal de pedra torcida. Nesse ano pediu licença para o arco. A casa de cima tem as datas 1542 e 1547. A planta segue um levantamento de cerca de 1940, os telhados um levantamento a laser de 2024, a escultura fotografias antigas. As janelas para a encosta e para o jardim são uma suposição.',
+      ru: 'Два дома, соединённые комнатой на арке над улицей. В 1514 году юрист Жуан Ваш получил башню городской стены и построил вокруг неё нижний дом с дверью из витого камня. Тогда же он попросил разрешения на арку. На верхнем доме стоят даты 1542 и 1547. План взят с обмера около 1940 года, крыши с лазерной съёмки 2024 года, резьба со старых фотографий. Окна к склону и к саду предположительны.',
     },
     today: {
       en: 'Both houses stand. The lower one holds the Institute of Archaeology of the University; the upper one is a private home. The lane under the arch is open to all.',
@@ -2575,6 +2705,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Вся вода внутри, поэтому с воздуха её не видно. Точный год открытия мы не нашли и показываем здание с того же года, что и его близнеца. Фасад сделан по фотографиям 2025 года.',
     },
   },
+  'city-stadium-1949': {
+    name: { en: 'Municipal Stadium', pt: 'Estádio Municipal', ru: 'Муниципальный стадион' },
+    about: {
+      en: 'The town built this stadium in Calhabé in 1946 to 1949. People sat on open steps to the east or stood on a grass bank to the south. The covered stand to the west came later, by 1964 at the latest. The swimming pool stood by the entrance.',
+      pt: 'A cidade construiu este estádio no Calhabé entre 1946 e 1949. O público sentava-se nos degraus a nascente ou ficava de pé no talude de relva a sul. A bancada coberta, a poente, veio depois, o mais tardar em 1964. A piscina ficava junto à entrada.',
+      ru: 'Город построил этот стадион в Калябе в 1946–1949 годах. Зрители сидели на открытых ступенях с востока или стояли на травяном валу с юга. Крытая трибуна на западе появилась позже, не позднее 1964 года. У входа был бассейн.',
+    },
+    today: {
+      en: 'The City Stadium of 2003 stands in its place. Here the field, the steps and the roof follow air photographs of the 1960s and 1970s; the roof in 1960 and the back of the covered stand are guesses.',
+      pt: 'No seu lugar está o Estádio Cidade de Coimbra, de 2003. Aqui o campo, os degraus e a cobertura seguem fotografias aéreas dos anos 1960 e 1970; a cobertura em 1960 e as traseiras da bancada coberta são suposições.',
+      ru: 'На его месте стоит городской стадион 2003 года. Поле, ступени и навес здесь взяты с аэрофотоснимков 1960–1970-х годов. Навес в 1960 году и задняя стена крытой трибуны показаны предположительно.',
+    },
+  },
   'city-stadium': {
     name: { en: 'Coimbra City Stadium', pt: 'Estádio Cidade de Coimbra', ru: 'Городской стадион Коимбры' },
     about: {
@@ -2638,6 +2781,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'A copy has stood in the square since 1956. The smaller cross on a column by the monastery is a separate monument.',
       pt: 'Desde 1956 há uma cópia no largo. A pequena cruz sobre uma coluna junto ao mosteiro é outro monumento.',
       ru: 'С 1956 года на площади стоит копия. У монастыря есть ещё один крест, поменьше, на колонне.',
+    },
+  },
+  'cruz-de-celas-1956': {
+    name: { en: 'Cross of Celas', pt: 'Cruz de Celas', ru: 'Крест Селаша' },
+    about: {
+      en: 'In 1956 a stone copy replaced the old cross. It stood on a small lawn between the two tram tracks. The place comes from a town plan and a postcard.',
+      pt: 'Em 1956 uma cópia em pedra substituiu a cruz antiga. Ficava num pequeno relvado entre as duas linhas do eléctrico. O lugar vem de uma planta da cidade e de um postal.',
+      ru: 'В 1956 году старый крест сменила каменная копия. Она стояла на маленьком газоне между двумя трамвайными путями. Место взято с плана города и открытки.',
+    },
+    today: {
+      en: 'The square was rebuilt later and the cross now stands a few metres away. We do not know the year of the move.',
+      pt: 'O largo foi depois remodelado e a cruz está hoje a poucos metros dali. Não se sabe o ano da mudança.',
+      ru: 'Позже площадь перестроили, и теперь крест стоит в нескольких метрах отсюда. Год переноса неизвестен.',
     },
   },
   'cruz-de-celas': {
@@ -3002,14 +3158,14 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'fonte-nova-steps': {
     name: { en: 'Fonte Nova, the New Fountain', pt: 'Fonte Nova', ru: 'Фонте-Нова' },
     about: {
-      en: 'This stone front is of 1725, and it has moved to make way for streets. Look for two masks with water spouts, the crowned lady of the arms of Coimbra and the arms of the king. The inscription was too long for its stone, so the letters grow tighter and tighter. In 1137 this was the fountain of the Jews.',
-      pt: 'Esta frente de pedra é de 1725 e mudou de sítio para dar lugar às ruas. Procure as duas carrancas com bicas, a dama coroada das armas de Coimbra e as armas do rei. A inscrição era longa demais para a pedra, por isso as letras vão apertando. Em 1137 era a fonte dos Judeus.',
-      ru: 'Эта каменная стенка сделана в 1725 году, и её переносили, уступая место улицам. Найдите две маски с трубками, даму в короне с герба Коимбры и герб короля. Надпись была слишком длинной для камня, и буквы становятся всё теснее. В 1137 году это был источник евреев.',
+      en: 'This stone front is of 1725, and it has moved to make way for streets. Look for two masks pouring water from their open mouths, the crowned lady of the arms of Coimbra and the arms of the king. The inscription was too long for its stone, so the letters grow tighter and tighter. In 1137 this was the fountain of the Jews.',
+      pt: 'Esta frente de pedra é de 1725 e mudou de sítio para dar lugar às ruas. Procure as duas carrancas a deitar água pela boca, a dama coroada das armas de Coimbra e as armas do rei. A inscrição era longa demais para a pedra, por isso as letras vão apertando. Em 1137 era a fonte dos Judeus.',
+      ru: 'Эта каменная стенка сделана в 1725 году, и её переносили, уступая место улицам. Найдите две маски, у которых вода льётся изо рта, даму в короне с герба Коимбры и герб короля. Надпись была слишком длинной для камня, и буквы становятся всё теснее. В 1137 году это был источник евреев.',
     },
     today: {
-      en: 'It came to these steps in 1986, before a wall of blue and white tiles. Their exact pattern is drawn here by guess.',
-      pt: 'Veio para estas escadas em 1986, diante de uma parede de azulejos azuis e brancos. O desenho exato deles é aqui suposição.',
-      ru: 'На эту лестницу его поставили в 1986 году, у стены из синих и белых изразцов. Их точный узор здесь нарисован по догадке.',
+      en: 'It came to these steps in 1986, before a wall of blue and white tiles between two stairs. Climb either one: they meet again on a terrace behind the fountain.',
+      pt: 'Veio para estas escadas em 1986, diante de uma parede de azulejos azuis e brancos, entre duas escadas. Suba por qualquer delas: voltam a encontrar-se num terraço por trás da fonte.',
+      ru: 'На эту лестницу его поставили в 1986 году, у стены из синих и белых изразцов между двумя маршами. Поднимайтесь по любому: наверху, за источником, они снова сходятся на площадке.',
     },
   },
   camoes: {

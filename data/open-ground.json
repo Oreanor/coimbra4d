@@ -1,0 +1,144 @@
+[
+ {
+  "id": "alegria-bank-open",
+  "from": 1500,
+  "to": 1845,
+  "trust": "guess",
+  "source": "Baldi, view of 1669: no houses on the slope between the walls of São Bento and the river road, but for one hut by the road. For 1660 from the drawing itself, for 1500, 1570 and 1777 carried over as a guess. See sites/coimbra-timeline/dossiers/alegria-1295/README.md",
+  "outline": [
+   [
+    -14,
+    424
+   ],
+   [
+    24,
+    418
+   ],
+   [
+    60,
+    470
+   ],
+   [
+    62,
+    521
+   ],
+   [
+    51,
+    521
+   ],
+   [
+    37,
+    533
+   ],
+   [
+    46,
+    543
+   ],
+   [
+    61,
+    531
+   ],
+   [
+    64,
+    545
+   ],
+   [
+    95,
+    580
+   ],
+   [
+    128,
+    612
+   ],
+   [
+    118,
+    634
+   ],
+   [
+    90,
+    640
+   ],
+   [
+    55,
+    610
+   ],
+   [
+    10,
+    575
+   ],
+   [
+    -4,
+    530
+   ],
+   [
+    4,
+    500
+   ],
+   [
+    -4,
+    475
+   ],
+   [
+    -16,
+    440
+   ]
+  ]
+ },
+ {
+  "id": "santa-clara-field-open",
+  "from": 1560,
+  "to": 1700,
+  "trust": "restored",
+  "source": "Baldi, view of 1669 (castle-1): an open field from the bridge to the convent of Santa Clara and trees on the slope, no house on either way. Hoefnagel, about 1566 (makers-43): bare ground between the bridge and the two convents. Magalotti, 1669: dense olive groves down the slope and a few old houses by the old convent (Alarcão 2024, pp. 72-73). The plots by the lane south-east of the convent are kept for these. See sites/coimbra-timeline/dossiers/clara-1660/README.md",
+  "outline": [
+   [
+    -1070,
+    600
+   ],
+   [
+    -900,
+    590
+   ],
+   [
+    -690,
+    590
+   ],
+   [
+    -640,
+    610
+   ],
+   [
+    -660,
+    700
+   ],
+   [
+    -650,
+    780
+   ],
+   [
+    -660,
+    834
+   ],
+   [
+    -673,
+    836
+   ],
+   [
+    -650,
+    894
+   ],
+   [
+    -680,
+    960
+   ],
+   [
+    -850,
+    1000
+   ],
+   [
+    -1070,
+    1000
+   ]
+  ]
+ }
+]

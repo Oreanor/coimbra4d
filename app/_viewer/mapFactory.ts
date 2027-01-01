@@ -3,6 +3,7 @@ import { graphicsQuality } from '@/game/graphicsQuality';
 import { CITY, CITY_ORIGIN, NEAR_AT, NEAR_REACH } from '../../cities/active';
 import { project } from '../../cities/project';
 import type { Level } from '../../lib/looks/level';
+import { mapFile } from '../../lib/maps/file.mjs';
 import { GRID } from '../../lib/maps/format';
 import { limitedNetwork, mapLoading } from '../../lib/maps/loading';
 import { MapReader, type MapStart } from '../../lib/maps/reader';
@@ -49,7 +50,7 @@ export function mapFactory(
         level,
         town: town ? here(snapshot.town) : undefined,
         reader,
-        reliefUrl: !start && relief ? here('/maps/' + relief + '.bin') : undefined,
+        reliefUrl: !start && relief ? here(mapFile(relief)) : undefined,
         place: {
           year: snapshot.year,
           tiles: here(snapshot.tiles),

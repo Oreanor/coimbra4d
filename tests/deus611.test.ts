@@ -39,6 +39,13 @@ test('every opening seen in Rua João de Deus has its place in the wall', () => 
   assert.deepEqual(rows(4041), [3, 3]); assert.deepEqual(rows(2708), [5, 2]); assert.deepEqual(rows(2517), [0, 3, 3]);
 });
 
+test('the round corner of nº 16 has two windows, its eaves run level, and its dormers stand at the edge of the roof', () => {
+  const h = house(3784), w = openings(new MeshKit(), h, 2026); assert.deepEqual([4, 5, 6, 7, 8].map((k) => w[k].floors[1].length), [0, 1, 0, 0, 1]);
+  const ring = h.outline as [number, number][], n = ring.length, near = (i: number, u: number, v: number) => { const [a, b] = [ring[i], ring[(i + 1) % n]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, z = (b[1] - a[1]) / l; return top(3784, a[0] + x * l * u + z * v, a[1] + z * l * u - x * v); };
+  for (const i of [0, 3, 4, 5, 6, 7, 8]) { const y = near(i, i === 0 || i === 3 ? .8 : .5, .25); assert.ok(Math.abs(y - 97.6) < .2, `wall ${i}: ${y.toFixed(2)}`); }
+  assert.ok(near(0, 2.67 / 9.16, .5) > 99.2); assert.ok(near(3, 4.6 / 8.2, .5) > 99.2);
+});
+
 test('the gaps between the houses are closed by their gates, piers and walls, and the ivy follows the slope of the street', () => {
   // a place on the line from a to b: metres along it, and into the lot
   const on = ([ax, az]: readonly number[], [bx, bz]: readonly number[], u: number, v: number) => { const l = Math.hypot(bx - ax, bz - az), x = (bx - ax) / l, z = (bz - az) / l; return [ax + x * u + z * v, az + z * u - x * v] as const; };

@@ -9,8 +9,8 @@ import { bud, cable, DOWN, group, square, tube, turned, UP, WHITE as LIME } from
  * the tower as built (makers-196 = portugal-121), whose camera was solved from the square tower to two or three pixels; the Via Latina by the postcard delcampe-1461711664, squared up by its frame and
  * held to the same tower; the roofs by the laser survey of 2024. Where a drawing of 1940 differs a photograph wins. On the photographs wall and mouldings have one tone.
  *
- * This is the north half only. The court goes on to v 60: the east wing with its doorway between obelisks, the gallery on the south side, the bell tower with a scaled dome, the doorway of S. Tomas on the
- * outer west side (postcards delcampe-498649699, 498649702, 250074121). The two plain blocks on the east stand for the near end of that wing; the depth of the west wing, hidden by the trees, is GUESSED.
+ * This is the north half; the rest of the court, to v 60, is pequenitosPatio.ts. The two plain blocks on the east stand for the near end of the east wing; the depth of the west wing, hidden by the trees,
+ * is GUESSED.
  */
 const WHITE = { ...LIME, trim: 'marble' };
 /** The wall with the doorway of the chapel. */
@@ -138,6 +138,6 @@ export const pequenitosCoimbra: Builder = (kit, it, ground, detail) => {
       if (!detail) { kit.material = 'iron'; for (const h of [0.72, 0.8, 0.88]) kit.beam(f.at(c - 0.135, h, 0.02), f.at(c + 0.135, h, 0.02), 0.01, 0.01, UP); for (const u of [-0.08, -0.03, 0.03, 0.08]) kit.beam(f.at(c + u, 0.64, 0.02), f.at(c + u, 0.98, 0.02), 0.01, 0.01, f.out); }
       for (const v of [45.33, 45.7, 46.07, 46.44]) { const p = f.at((z0 + z1) / 2 + V1 - v, 0, -0.06); kit.material = 'white'; kit.box(p.x, p.z, 2.34, 2.54, 0.12, 0.12, [false, false]); kit.material = 'marble'; kit.box(p.x, p.z, 2.54, 2.59, 0.145, 0.145, [true, true]); turned(kit, p.x, p.z, [[0.11, 2.59], [0.105, 2.65], [0.08, 2.71], [0.035, 2.745], [0.03, 2.77], [0, 2.82]], near(detail, 10, 6, 4)); } } }
   // the east wing: a flat range with a small dome, a higher room to the south
-  g.block([20.4, 31.8, 24, 41.2], 3.35, WHITE, { e: [low], n: [low] }, 'gravel', 2.4); g.block([20.4, 41.2, 24.2, 46.7], 3.75, WHITE, { e: [low], s: [low], w: [low] }, 'gravel', 2.4);
+  g.block([20.4, 31.8, 24, 41.2], 3.35, WHITE, { e: [low], n: [low] }, 'gravel', 2.4); g.block([20.9, 41.2, 24.2, 46.7], 3.75, WHITE, { e: [low], s: [low], w: [low] }, 'gravel', 2.4);
   g.round(22.1, 33.7, [[1.15, 3.35], [1.1, 3.7], [0.8, 4.3], [0.3, 4.7], [0, 4.85]], 'marble', near(detail, 14, 8, 6));
 };

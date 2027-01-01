@@ -20,7 +20,7 @@ const PLOTS: Record<number, readonly [number, number, number]> = {
 };
 /** The plan counts the balconies in: laser and panoramas have these two fronts one to three metres behind it. */
 const PLACED: Record<number, P[]> = {
-  [SHOPS]: [[762.9, 318.4], [769.1, 320.4], [771.3, 319], [772.2, 315.8], [774.1, 316.7], [775, 313.1], [774.1, 309.9], [775, 307.2], [774.1, 306.3], [766.3, 303.5], [765.9, 304], [764.5, 303.5], [760.4, 316.3], [762.7, 317.2]],
+  [SHOPS]: [[762.9, 318.4], [768.9, 320.3], [769.55, 319.8], [770.55, 316.65], [771.75, 317.04], [772.9, 313.4], [774.1, 309.9], [775, 307.2], [774.1, 306.3], [766.3, 303.5], [765.9, 304], [764.5, 303.5], [760.4, 316.3], [762.7, 317.2]],
   [GREY]: [[749.3, 312.4], [756.26, 314.76], [755.84, 315.99], [759.8, 317.33], [764.5, 304.4], [761.8, 303.5], [762.2, 302.6], [754, 299.9]],
 };
 const starts = (r: P[] | undefined, x: number, z: number, n: number) => r?.length === n && r[0][0] === x && r[0][1] === z;
@@ -47,7 +47,7 @@ export function meloPlot(h: House): House {
       const slopes = [...wing(E, [[124.72, .43], [124.88, .45], [124.7, .433], [125.4, .444]]), ...wing(W, [[125.09, .509], [124.73, .42], [124.88, .427], [125.21, .505]]), ...lines.map(([l, y, by]) => rise(r[0], l, mid, y, by))];
       return { ...own, floor: 111.3, floors: 5, lidar: { eaves: 125, ridge: 128.6, compound: { slopes, groups: [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]] } } };
     }
-    case WHITE: return { ...own, lidar: roof(122.8, 122.8, [[0, 0, 122.8]], { finish: 'gravel' }) };
+    case WHITE: return { ...own, floor: 119.2, land: h.land?.map(v => Array.isArray(v) ? v.map(w => w + h.floor - 119.2) : v + h.floor - 119.2) as House['land'], lidar: roof(122.8, 122.8, [[0, 0, 122.8]], { finish: 'gravel' }) };
     // Not three storeys but a low tiled car shelter behind a black gate.
     case GATE: return { ...own, floor: 119.03, floors: 1, lidar: roof(122.2, 122.9, [over(1, 122.33, .305), over(3, 122.29, .158)]) };
     case RED: return { ...own, floors: 1, lidar: roof(121.9, 122.5, [at(873.1, 380.2, 122.17, .188, .054)], { finish: 'red' }) };
@@ -102,8 +102,8 @@ export const wall = ({ kit, back }: Run, a: P, b: P, foot: readonly [number, num
   return { q, at: (u: number) => t0 + (t1 - t0) * u / q.l };
 };
 /** A fence of uprights on such a wall, in level bays of two metres and a half. */
-export const fenced = (run: Run, a: P, b: P, foot: readonly [number, number], top: readonly [number, number], height: number, colour: string, cope?: string) => {
-  const { q, at } = wall(run, a, b, foot, top, colour, cope), n = Math.max(1, Math.round(q.l / 2.5)); run.kit.material = 'iron';
+export const fenced = (run: Run, a: P, b: P, foot: readonly [number, number], top: readonly [number, number], height: number, colour: string, cope?: string, bars = 'iron') => {
+  const { q, at } = wall(run, a, b, foot, top, colour, cope), n = Math.max(1, Math.round(q.l / 2.5)); run.kit.material = bars;
   for (let i = 0; i < n; i++) { const u = q.l * i / n, v = q.l * (i + 1) / n, y = Math.max(at(u), at(v)) + .05; rails(q, u, v, y, y + height, 0, run.detail, .15); }
 };
 /** A square post with a pyramid on it. */
@@ -155,19 +155,28 @@ function convent(h: House): Front {
       post(run, x(9.65), 110.5, 111.95, wm); post(run, x(11.55), 110.5, 112.5, wm, .25); leaves(run, x(9.85), x(11.3), 110.75, 111.7, 111, 'iron');
       const g = wallOf(kit, [x(9.65), x(11.55), run.back], 0); kit.material = 'iron'; for (let i = 0; i < 8; i++) { const a = Math.PI * i / 8, b = Math.PI * (i + 1) / 8, p = (v: number, s: number) => [g.l / 2 - s * Math.cos(v), 112 + .8 * s * Math.sin(v)] as const; poly(kit, g, [p(a, .92), p(b, .92), p(b, .98), p(a, .98)], -.03, .03); }
       wall(run, x(11.8), x(16.3), [110.6, 111.2], [112.2, 112.4], wm); wall(run, x(16.3), x(20.9), [111.2, 111.7], [112.5, 114.55], wm); wall(run, x(20.9), x(29), [111.7, 113], [114.55, 114.8], wm); wall(run, x(29), x(36.5), [113, 114], [114.8, 115.75], wm); wall(run, x(36.5), x(52.5), [113.9, 116.4], [115.75, 117.9], wm);
+      // On to the green gates of the yard beside the white block, bars crossed over plain sheet, a white post at its corner
+      wall(run, x(52.5), x(70.6), [116.3, 118.4], [118.7, 120.9], wm); const g0: P = [870.4, 355.8], g1: P = [873, 356.8], gw = wallOf(kit, [g0, g1, run.back], 0); post(run, [873.3, 356.95], 118.3, 121.5, wm, .27);
+      kit.material = 'shutter'; gw.slab(.04, gw.l / 2 - .02, 118.45, 120.2, -.03, .03); gw.slab(gw.l / 2 + .02, gw.l - .04, 118.45, 120.2, -.03, .03); for (let i = 0; i <= 4; i++) { const u = .06 + (gw.l - .12) * i / 4; gw.slab(u - .03, u + .03, 120.2, 121.35, -.03, .03); } gw.slab(.04, gw.l - .04, 121.3, 121.36, -.03, .03);
+      if (detail < 2) for (let i = 0; i < 8; i++) { const a = .06 + (gw.l - .12) * i / 8, b = a + (gw.l - .12) / 8; for (const y of [120.2, 120.77]) { poly(kit, gw, [[a, y], [a + .04, y], [b, y + .57], [b - .04, y + .57]], -.015, .015); poly(kit, gw, [[b - .04, y], [b, y], [a + .04, y + .57], [a, y + .57]], -.015, .015); } }
     } });
 }
 
-/** White box of one storey: blind grey wall to the street, a glazed corner and a niche lined with laths. */
+/** White box of one storey: by its corner a shallow niche with glass in wooden frames on both sides of a leaf of pale laths that lie level and swell a little at one edge; its end by the green gates is blind. */
 function white(h: House): Front {
-  return made({ length: long(h.outline!), floor: h.floor, tops: [122.8], holes: [], more: { 3: [], 4: [], 5: [] }, look: { wall: 'white', band: 'limeGrey', wide: .04, frame: 'limeSmoke' },
+  return made({ length: long(h.outline!), floor: h.floor, tops: [122.8], holes: [], more: { 3: [], 4: [{ u: 2.7, half: 2.55, y0: 119.2, y1: 122.3, pane: 'loggia', own: true, colour: 'limeCream' }], 5: [] }, look: { wall: 'white', band: 'limeGrey', wide: .04, frame: 'limeSmoke', loggiaOpen: true },
     draw: ({ kit, side, detail }) => {
-      const s = side(4), e = side(3), n = side(0), g = side(1);
-      for (const q of [s, e, n, g, side(5), side(2)]) { kit.material = 'limeGrey'; q.slab(0, q.l, 122.8, 122.92, -.3, .06); }
-      kit.material = 'limeSmoke'; s.block(0, 6.3, h.foot - .3, 122.05, 0, .03); e.block(e.l - 13, e.l, h.foot - .3, 121.35, 0, .03);
-      kit.material = 'glass'; s.panel(.05, 1.15, 119.2, 121.6, .05); s.panel(4.05, 6.2, 119.2, 121.85, .05); e.panel(e.l - 1.1, e.l - .05, 119.4, 121.3, .05);
-      kit.material = 'timberPale'; s.block(1.2, 4, 119.1, 121.65, .03, .06); if (detail < 1) { kit.material = 'timber'; for (let u = 1.3; u < 4; u += .14) s.block(u, u + .05, 119.1, 121.65, .06, .1); }
-      kit.material = 'limeGrey'; for (const u of [1.15, 4, 5.1, 6.2]) s.block(u - .03, u + .03, 119.1, 121.85, .05, .09);
+      const s = side(4), n = side(0), g = side(1);
+      for (const q of [s, side(3), n, g, side(5), side(2)]) { kit.material = 'limeGrey'; q.slab(0, q.l, 122.8, 122.92, -.3, .06); }
+      // The niche is half a metre deep: a wall of wood and glass at its back, pale stone round it
+      kit.material = 'limeCream'; s.slab(.15, 5.25, 119.2, 122.3, -1.12, -.5); s.slab(.15, 5.25, 119.2, 119.42, -.5, .02); s.block(5.3, 5.75, h.foot - .3, 122.3, 0, .01); s.block(0, 6.5, h.foot - .3, 119.2, 0, .03);
+      for (const [u, v] of [[.35, 1.5], [4.2, 4.95]]) {
+        kit.material = 'glass'; s.slab(u, v, 119.42, 122.28, -.5, -.44); kit.material = 'timberHoney';
+        for (const [p, q] of [[u, u + .09], [v - .09, v]]) s.slab(p, q, 119.42, 122.28, -.5, -.36); for (const y of [119.42, 121.38, 122.19]) s.slab(u, v, y, y + .09, -.5, -.36);
+      }
+      // The laths: a box with its front in the plane of the wall, two leaves, the right edge in a slow wave
+      const edge = (y: number) => 4.2 + .05 * Math.sin((y - 119.2) * 2.1), rows = detail < 1 ? 36 : detail < 2 ? 18 : 1, by = 3.06 / rows; kit.material = rows > 1 ? 'timberPale' : 'timberHoney'; s.slab(1.5, 4.14, 119.22, 122.28, -.5, rows > 1 ? -.01 : .03); kit.material = 'timberHoney'; s.slab(1.47, 1.5, 119.22, 122.28, -.5, -.01);
+      if (rows > 1) for (let i = 0; i < rows; i++) { const y = 119.22 + by * i, e1 = edge(y); s.slab(1.48, 2.83, y, y + by * .68, -.02, .03); s.slab(2.85, e1, y, y + by * .68, -.02, .03); }
       // The glazed walk round the yard
       kit.material = 'limeDark'; n.block(.4, n.l - .4, 119.75, 122.4, 0, .02); g.block(.4, g.l - .4, 119.75, 122.4, 0, .02);
       for (const q of [n, g]) { const c = Math.round(q.l / 2.4); for (let i = 0; i < c; i++) { const a = .5 + (q.l - 1) * i / c; kit.material = 'glass'; q.panel(a + .05, a + (q.l - 1) / c - .05, 119.85, 122.3, .03); } }
@@ -223,7 +232,7 @@ function rose(h: House): Front {
       kit.material = 'limeGrey'; for (let i = 0; i < 7; i++) f.slab(4.45, 5.87, 106.9, 108.92 - .24 * i, .05 + .3 * i, .05 + .3 * (i + 1));
       for (const u of [us[0], us[2]]) { kit.material = 'limeFaint'; f.block(u - .5, u + .5, 107.85, 108.5, .05, .08); kit.material = 'dark'; f.block(u - .4, u + .4, 107.95, 108.4, .08, .09); }
       const run: Run = { kit, detail, back: [780, 315] }, x = (u: number): P => [772.1 + .951 * u, 324.4 + .31 * u], st = 'limeGrey';
-      post(run, x(.1), 106.6, 109.9, st); fenced(run, x(.3), x(2.25), [106.6, 106.9], [108.7, 108.75], .95, 'white'); post(run, x(2.43), 106.9, 110.05, st); fenced(run, x(2.6), x(6), [106.9, 107.3], [108.76, 108.85], .9, 'white'); post(run, x(6.17), 107, 110.08, st); post(run, x(7.58), 107.1, 110.1, st); leaves(run, x(6.37), x(7.38), 107.45, 109.85, 108.1, 'iron');
+      post(run, x(-1.5), 106.2, 109.05, st); fenced({ ...run, back: [780, 320] }, x(-1.5), [772.95, 319.6], [106.5, 106.7], [107.3, 107.3], .8, st); fenced(run, x(-1.3), x(2.25), [106.3, 106.9], [107.5, 107.95], 1.05, 'white'); post(run, x(2.43), 106.9, 110.05, st); fenced(run, x(2.6), x(6), [106.9, 107.3], [108.76, 108.85], .9, 'white'); post(run, x(6.17), 107, 110.08, st); post(run, x(7.58), 107.1, 110.1, st); leaves(run, x(6.37), x(7.38), 107.45, 109.85, 108.1, 'iron');
       fenced(run, x(7.8), x(13.6), [107.2, 108.1], [108.7, 109], .95, 'white'); post(run, x(13.8), 107.8, 111, st, .25); fenced(run, [785.3, 328.5], [789.2, 314], [107.7, 107.7], [109.3, 109.5], .7, 'white');
     } });
 }
@@ -233,14 +242,24 @@ function shops(h: House): Front {
   const r = h.outline!, L = long(r), dark = { frame: 'timber', grid: [2, 1] as const }, balcony = { ...dark, grid: [2, 2] as const, balcony: 'iron' as const };
   const rows = [[108.13, 110.12, 109.1, 110.07], [110.95, 112.95, 111.7, 112.73], [113.8, 115.65, 114.3, 115.3]] as const;
   return made({ length: L, floor: h.floor, tops: [107.9, 110.7, 113.6, 117],
-    holes: [door(1.33, .4, 106, 107.55, 'timber', { glazed: true }), pane(2.57, .68, 106.5, 107.55), door(4.3, .36, 106, 107.55, 'timber', { glazed: true }), pane(5.6, .64, 106.5, 107.55), ...rows.flatMap(([a, b, c, e]) => [w(2, .55, a, b, balcony), w(4.32, .64, c, e, dark)])],
-    more: { 12: [door(.5, .38, 106, 107.55, 'timber', { glazed: true }), pane(1.7, .62, 106.5, 107.55), ...[[108.05, 110.2], [110.95, 112.9], [113.9, 115.95]].map(([a, b]) => w(1.3, .95, a, b, { ...dark, grid: [3, 1] }))],
-      1: [door(1.3, .5, 106.6, 108.7 - .9, 'timberDark'), ...[108.7, 111.3, 114.1].map(y => w(1.3, .6, y, y + 1.9, { ...dark, grid: [2, 3] }))] },
+    holes: [door(1.33, .4, 106, 107.55, 'timber', { glazed: true }), { ...pane(2.57, .68, 106, 107.55), colour: 'limeSand' }, door(4.3, .36, 106, 107.55, 'timber', { glazed: true }), { ...pane(5.6, .64, 106, 107.55), colour: 'limeSand' }, ...rows.flatMap(([a, b, c, e]) => [w(2, .55, a, b, balcony), w(4.32, .64, c, e, dark)])],
+    more: { 12: [door(.5, .38, 106, 107.55, 'timber', { glazed: true }), { ...pane(1.7, .62, 106, 107.55), colour: 'limeSand' }, ...[[108.05, 110.2], [110.95, 112.9], [113.9, 115.95]].map(([a, b]) => w(1.3, .95, a, b, { ...dark, grid: [3, 1] }))],
+      1: [], 2: [], 3: [], 4: [], 5: [] },
     look: { wall: 'limeSand', band: 'limeFaint', wide: .08, frame: 'timber' },
     draw: ({ kit, f, side, detail }) => {
       const s = side(12); for (const y of [107.72, 110.55, 113.45]) for (const q of [f, s]) { kit.material = 'limeFaint'; q.block(0, q.l, y, y + .2, 0, .07); }
       kit.material = 'limeFaint'; for (const y of [108.05, 110.87, 113.72]) s.slab(.1, 2.46, y - .18, y, 0, .75); kit.material = 'iron'; for (const y of [108.05, 110.87, 113.72]) rails(s, .1, 2.44, y, y + .95, .7, detail);
       kit.material = 'limeFaint'; for (const u of [0, L - .2]) f.block(u, u + .2, 107.9, 116.7, 0, .05);
+      // A niche in the eastern corner: steps along the flank to the side door, two slits of glass above it, the roof over all
+      const t = side(2), b = side(3), rise = 10; kit.material = 'limeFaint'; for (const q of [side(1), t]) for (const y of [107.72, 110.55, 113.45]) q.block(0, q.l, y, y + .2, 0, .05);
+      kit.material = 'limeGrey'; for (let i = 0; i < rise; i++) t.slab(.15 + .3 * i, i === rise - 1 ? t.l : .15 + .3 * (i + 1), h.foot - .3, 106.85 + .145 * (i + 1), .02, .95); poly(kit, t, [[.15, 106.85], [t.l, 108.3], [t.l, 109.1], [.15, 107.65]], .95, 1.05);
+      kit.material = 'timberDark'; b.block(.1, .88, 108.3, 110.1, 0, .05); kit.material = 'glass'; b.panel(.18, .8, 108.45, 110, .07); for (const [y0, y1] of [[110.75, 112.6], [113.05, 114.95]]) for (const u of [.12, .68]) { kit.material = 'timberDark'; b.block(u - .03, u + .3, y0 - .03, y1 + .03, 0, .03); kit.material = 'glass'; b.panel(u, u + .27, y0, y1, .05); }
+      kit.material = 'tile'; poly(kit, t, [[-.5, 117.3], [t.l + .1, 119], [t.l + .1, 119.14], [-.5, 117.44]], -.05, 1.9); kit.material = 'limeFaint'; poly(kit, t, [[-.5, 117.24], [t.l, 118.93], [t.l, 118.99], [-.5, 117.3]], -.05, 1.86);
+      // The yard before the shops: an old low wall with posts and three pairs of iron gates on the pavement, a wall towards the grey house that climbs to the front
+      const run: Run = { kit, detail, back: [768, 311] }, x = (u: number): P => [772.1 + .951 * u, 324.4 + .31 * u], old = 'limeGrey';
+      for (const [u, top] of [[-13.2, 107.05], [-11.6, 107.1], [-9.3, 107.05], [-8.6, 107.3], [-6.1, 107.5], [-4.3, 107.6]] as const) post(run, x(u), 105.5, top, old, .2);
+      wall(run, x(-13), x(-11.8), [105.5, 105.5], [106.85, 106.85], old); wall(run, x(-9.1), x(-8.8), [105.6, 105.6], [106.9, 106.9], old); for (const [a, b, y] of [[-11.4, -9.5, 105.85], [-8.4, -6.3, 106], [-5.9, -4.5, 106.2], [-4.05, -1.75, 106.35]] as const) leaves(run, x(a), x(b), y, y + 1.1, y + .3, 'iron');
+      wall({ ...run, back: [750, 318] }, x(-11.7), [760.55, 317.2], [105.5, 105.7], [106.85, 107.75], old);
     } });
 }
 /** Grey front of four levels: balconies over its left two thirds, the right third forward of them with one shuttered window to a floor. */
@@ -316,7 +335,8 @@ function narrow(h: House): Front {
       kit.material = 'doorGreen'; for (const u of [2.75, 4.62]) for (const s of [-1, 1]) { const c = u + s * .7; f.block(c - .22, c + .22, 108.75, 110.3, .0, .06); }
       kit.material = 'limeGrey'; f.slab(0, L, 111.55, 112.1, -.2, .02); poly(kit, f, [[1.6, 112.1], [L - 1.6, 112.1], [L - 2.1, 112.4], [L / 2, 112.55], [2.1, 112.4]], -.2, .02); kit.material = 'limeFaint'; f.slab(-.03, 1.6, 112.1, 112.18, -.24, .06); f.slab(L - 1.6, L + .03, 112.1, 112.18, -.24, .06);
       const s = side(1), n = 16; kit.material = 'limeFaint'; for (let i = 0; i < n; i++) s.slab(.6 + .34 * i, .6 + .34 * (i + 1), h.foot, 103.75 + .23 * (i + 1), .02, 1.05); s.slab(.6 + .34 * n, 9, h.foot, 107.42, .02, 1.05);
-      if (detail < 2) { kit.material = 'iron'; rails(s, .6 + .34 * n, 9, 107.42, 108.35, 1, detail); for (let i = 0; i < n; i += 2) { const u = .77 + .34 * i, y = 103.75 + .23 * (i + 1); s.slab(u - .015, u + .015, y, y + .92, .98, 1.01); } poly(kit, s, [[.6, 104.85], [.6 + .34 * n, 108.3], [.6 + .34 * n, 108.36], [.6, 104.91]], .97, 1.02); }
+      // Its parapet is plastered masonry, white as the steps
+      poly(kit, s, [[.6, 103.75], [.6 + .34 * n, 107.2], [.6 + .34 * n, 108.35], [.6, 104.85]], .95, 1.08); s.slab(.6 + .34 * n, 9, 107.2, 108.35, .95, 1.08); kit.material = 'limeAsh'; poly(kit, s, [[.58, 104.85], [.6 + .34 * n, 108.35], [.6 + .34 * n, 108.43], [.58, 104.93]], .91, 1.12); s.slab(.6 + .34 * n, 9.03, 108.35, 108.43, .91, 1.12);
       // Balusters before the yard, open at the drive
       const run: Run = { kit, detail, back: [742, 340] }, b = (u: number): P => [775 - .953 * u, 338 - .302 * u];
       for (let i = 0; i < 2; i++) { const q = wallOf(kit, [b(30.7 + 1.7 * i), b(32.4 + 1.7 * i), run.back], 0); kit.material = 'limeFaint'; q.slab(0, q.l, 103, 104.75 - .15 * i, -.12, .12); balusters(q, .1, q.l - .1, 104.75 - .15 * i, 0, detail, .7, .28); } post(run, b(34.2), 102.8, 105.5, 'limeFaint');
@@ -327,7 +347,7 @@ function loggia(h: House): Front {
   const L = long(h.outline!), E = long(h.outline!, 5), white = { frame: 'white', grid: [2, 2] as const }, open = (u: number, half: number, y0: number, y1: number): Hole => ({ u, half, y0, y1, pane: 'loggia', own: true, colour: 'white' });
   return made({ length: L, floor: h.floor, tops: [105.3, 108.7, 112.65],
     holes: [w(5, .42, 102.95, 104.3, white), w(7.35, .42, 102.95, 104.3, white), open(1.2, .9, 105.4, 108.1), w(5, .45, 106.35, 107.8, white), w(7.35, .45, 106.35, 107.8, white), open(1.2, .9, 108.75, 111.95), w(5, .42, 109.85, 111.6, white), w(7.35, .42, 109.85, 111.6, white)],
-    more: { 5: [open(E - 1.5, 1.2, 105.4, 108.1), open(E - 1.5, 1.2, 108.75, 111.95), w(4, .42, 109.85, 111.6, white), w(4, .42, 106.35, 107.8, white)], 2: [] },
+    more: { 5: [open(E - 1.5, 1.2, 105.4, 108.1), open(E - 1.5, 1.2, 108.75, 111.95), w(4, .42, 109.85, 111.6, white), w(4, .42, 106.35, 107.8, white)], 2: [], 4: [] },
     look: { wall: 'white', band: 'limeAsh', wide: .12, frame: 'white' },
     draw: ({ kit, f, side, detail }) => {
       const e = side(5); line(kit, f, 'limeAsh', 112.2, 112.4, .12); kit.material = 'limeAsh'; f.block(0, L, h.foot - .4, 102.85, 0, .05); for (const y of [105.4, 108.75]) { f.slab(.15, 2.3, y - .18, y, 0, .18); e.slab(E - 2.8, E - .15, y - .18, y, 0, .18); }
@@ -336,6 +356,8 @@ function loggia(h: House): Front {
       if (detail < 2) { kit.material = 'iron'; for (const u of [.38, 2.02]) for (let i = 0; i < n; i++) { const y = 105.38 - .22 * i, at = .1 + .28 * i; f.slab(u - .012, u + .012, y, y + .92, at - .012, at + .012); f.slab(u - .02, u + .02, y + .8, y + .98, at - .09, at + .2); } }
       // Rusty gate of the drive next door, its posts white
       const run: Run = { kit, detail, back: [732, 340] }, b = (u: number): P => [775 - .953 * u, 338 - .302 * u]; post(run, b(38.2), 102.3, 105.3, 'limeFaint'); leaves(run, b(34.45), b(38), 102.9, 105, 103.3, 'doorMaroon');
+      // On to the corner of the street: balusters on a low wall, a rusty wicket, a plain wall
+      { const q = wallOf(kit, [b(38.4), b(41.5), run.back], 0); kit.material = 'limeFaint'; q.slab(0, q.l, 102.2, 103.65, -.12, .12); balusters(q, .1, q.l - .1, 103.65, 0, detail, .85, .28); } post(run, b(41.7), 102.1, 105, 'limeFaint'); leaves(run, b(41.9), b(43), 102.85, 104.7, 103.3, 'doorMaroon'); post(run, b(43.2), 102, 104.95, 'limeFaint'); wall(run, b(43.4), b(51), [102.2, 101.6], [104.4, 103.85], 'limeFaint'); wall(run, b(51), b(58.6), [101.6, 101.2], [103.85, 103.3], 'limeFaint'); post(run, b(58.7), 101.2, 103.7, 'limeFaint');
     } });
 }
 

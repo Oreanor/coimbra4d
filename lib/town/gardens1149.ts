@@ -25,7 +25,7 @@ type Stretch = {
   net?: { h: number; a?: number; b?: number };
   more?: (s: Seen) => void;
 };
-type Garden = { runs: readonly Stretch[]; decks?: readonly { ring: readonly (readonly [number, number, number])[]; finish: string; /** how far its sides go down where no wall hides them */ deep?: number }[]; more?: (s: Omit<Seen, 'l' | 'land'> & { ground: Ground }) => void };
+type Garden = { runs: readonly Stretch[]; /** the line of what `more` draws where no wall runs */ line?: readonly [P, P]; decks?: readonly { ring: readonly (readonly [number, number, number])[]; finish: string; /** how far its sides go down where no wall hides them */ deep?: number }[]; more?: (s: Omit<Seen, 'l' | 'land'> & { ground: Ground }) => void };
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0), flat = (y: number): Line => () => y;
 const rnd = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -178,7 +178,7 @@ const gardens = new Map<number, Garden>([
   more: ({ kit, detail, ground }) => { const s = along(kit, [578.75, 105.4], [582.75, 105.45], ground, detail); s.pier('rough', .42, .36, 86.1, -.15, true, 'stoneOld'); s.pier('limeAsh', 3.72, .3, 86.5, -.15, true, 'stoneOld'); const y = Math.max(s.land(.8), s.land(3.4)) + .08; s.rails('ironGreen', .8, 3.4, flat(y), 2.75, -.15, .14, .12); s.body('ironGreen', .84, 3.36, y + .1, y + 1, -.165, -.135); s.body('ironGreen', 2.07, 2.13, y, y + 2.75, -.18, -.12); } }],
 
   // 2773: the sheet gate at the west end of its railing, the garden gate between piers and the shutter under a flat slab at the east end.
-  [166198332, { runs: [], more: ({ kit, detail, ground }) => {
+  [166198332, { runs: [], line: [[599.35, 106.1], [615.75, 106.55]], more: ({ kit, detail, ground }) => {
     const s = along(kit, [599.35, 106.1], [615.75, 106.55], ground, detail), { land } = s;
     s.body('slate', .8, 3.4, Math.max(land(.8), land(3.4)) + .05, 86.5, .02, .07); s.body('iron', 2.07, 2.13, Math.max(land(.8), land(3.4)) + .05, 86.5, .07, .09);
     for (const u of [11.75, 13.15]) s.pier('limeDark', u, .2, 87.9, 0, false, 'stoneOld'); const y = land(12.5) + .06; s.rails('iron', 11.95, 12.95, flat(y), 1.5, 0, .12, .08);
@@ -347,6 +347,8 @@ const gardens = new Map<number, Garden>([
 
 /** Houses that carry a garden wall, a gate or a fence of this file. */
 export const gardenSeeds = [...gardens.keys()];
+/** The corners of the ground they take: the ends of the walls and the rims of the raised gardens. */
+export const gardenCorners = (seed: number): P[] => { const g = gardens.get(seed); return g ? [...g.runs.flatMap(r => [r.from, r.to]), ...(g.line ?? []), ...(g.decks ?? []).flatMap(d => d.ring.map(([x, z]): P => [x, z]))] : []; };
 export function gardenWalls(kit: MeshKit, h: House, detail: Detail, ground?: Ground) {
   const g = gardens.get(h.seed); if (!g || !h.outline) return;
   const land: Ground = ground ?? (() => h.floor - 1), saved = kit.material;

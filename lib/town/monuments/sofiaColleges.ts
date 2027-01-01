@@ -1,5 +1,5 @@
 import { collegeApron } from './altaWalk.ts';
-import { facade, highOf, portal, ring, steps, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { facade, highOf, portal, ring, steps, v3, wing, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 import { espiritoStreet } from './espiritoStreet.ts';
 import type { Monument } from '../city.ts';
 
@@ -21,10 +21,14 @@ type Range = {
   bare?: true;
   /** How far its eaves reach out, 0.4 m if not said. */
   over?: number;
+  /** No windows of its own. */
+  blind?: true;
 };
 
 const graca: Range[] = [
   { box: [-44.5, -10, 44.5, 0], eaves: 16.1, ridge: 18.7, floors: 3, along: 'x' },
+  // its end by the church: the laser has the roof 1.5 m further, over a great pier of stone at the corner (dossiers/sofia-sculpture.md)
+  { box: [44.5, -10, 46, 0], eaves: 16.1, ridge: 18.7, floors: 3, along: 'x', blind: true },
   { box: [-44.1, -18.5, -38.8, -9.5], eaves: 14.8, ridge: 16.3, floors: 3, along: 'z' },
   { box: [-47.8, -50, 49.7, -35], eaves: 18, ridge: 20.6, floors: 4, along: 'x', roof: 'hip' },
   // three double arches on a side (SIPA 2714)
@@ -40,7 +44,8 @@ const graca: Range[] = [
 
 const carmo: Range[] = [
   { box: [-23.75, -13, 0, 0], eaves: 14.2, ridge: 17.2, floors: 3, along: 'x' },
-  { box: [0, -10.3, 23.75, 0], eaves: 14.2, ridge: 15.7, floors: 3, along: 'x' },
+  // (it ends at the tower of the church, by the laser survey and the front of 2012)
+  { box: [0, -10.3, 23.1, 0], eaves: 14.2, ridge: 15.7, floors: 3, along: 'x' },
   { box: [0, -32, 23.35, -6], court: [7, -21.6, 20, -10.8], step: 3.2, eaves: 12.6, ridge: 14.7, floors: 2 },
   { box: [-19.2, -33.5, 4, -22.7], eaves: 15.2, ridge: 17.9, floors: 3, along: 'x' },
   // round the two small courts
@@ -94,6 +99,17 @@ const rowsOf = ({ eaves, floors }: Range): Row[] => Array.from({ length: floors 
     head: i === 1 && floors > 2 ? 'ledge' : undefined };
 });
 
+/** The pier at the corner of Graça by the church: a plinth to the height of its railing, a round moulding, a plain shaft up to the eaves. */
+function cornerPier(kit: MeshKit, ground: Ground, detail: Detail) {
+  const x = 45.35, z = -.12, low = ground(x, 1) - .6, o = 1.93, half = (e: number, y0: number, y1: number) => kit.box(x, z, y0, y1, .82 + e, .62 + e);
+  kit.material = 'stone';
+  if (detail === 2) { half(.1, low, o + .95); half(0, o + .95, 16.05); return; }
+  half(.22, low, o + .72); half(.27, o + .72, o + .8); half(.33, o + .8, o + .92); half(.16, o + .92, o + .98);
+  const n = detail ? 2 : 6, ring = (k: number) => { const t = -Math.PI / 2 + Math.PI * k / n; return [.1 + .09 * Math.cos(t), o + 1.1 + .12 * Math.sin(t)] as const; };
+  for (let k = 0; k < n; k++) { const [a, b] = ring(k), [c, e] = ring(k + 1); for (const [sx, sz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const p = (q: number, y: number, s: number) => sx ? v3(x + sx * (.82 + q), y, z + s * (.62 + q)) : v3(x + s * (.82 + q), y, z + sz * (.62 + q)); kit.quad(p(a, b, -1), p(a, b, 1), p(c, e, 1), p(c, e, -1), v3(sx, (k + .5) / n - .5, sz)); } }
+  half(.05, o + 1.22, o + 1.3); half(0, o + 1.3, 14.9); half(.06, 14.9, 15.05); half(.03, 15.05, 15.6); half(.12, 15.6, 15.75); half(.22, 15.75, 16.05);
+}
+
 export function sofiaCollege(kit: MeshKit, it: Monument, ground: Ground, detail: Detail, year: number): boolean {
   const ranges = sofiaRanges(it.id, year);
   if (!ranges) return false;
@@ -109,7 +125,7 @@ export function sofiaCollege(kit: MeshKit, it: Monument, ground: Ground, detail:
         return ranges.some(q => q !== r && q.eaves > y + .4 && inside(q.box, p.x, p.z) && !(q.court && inside(q.court, p.x, p.z)));
       });
     };
-    const rows = rowsOf(r), s = r.eaves / r.floors, street = z1 === 0 && !r.bare;
+    const rows = r.blind ? [] : rowsOf(r), s = r.eaves / r.floors, street = z1 === 0 && !r.bare;
     const common = { box: r.box, eaves: r.eaves, rise: r.ridge - r.eaves, skin: WHITE, rows, leave, cellar: false, hide: r.bare && 'f',
       step: 4.2, bands: street && r.floors > 1 ? [[s - .1, .3, .12]] as const : [] };
     if (r.court) ring(kit, { ...common, court: r.court, inner: detail === 2 ? [] : rows, innerStep: r.step,
@@ -122,6 +138,7 @@ export function sofiaCollege(kit: MeshKit, it: Monument, ground: Ground, detail:
     return true;
   }
   const f = facade(kit, 0, 0, 0, 1);
+  if (it.id === 'graca') cornerPier(kit, ground, detail);
   portal(f, { half: 1.25, top: 3.6, beam: 4.3, y0: .3, gable: 'peak', columns: 1, out: .5 }, WHITE.trim, detail);
   steps(f, 0, 1.9, .3, ground, detail, { landing: 1.1, apron: collegeApron(it.id) });
   return true;

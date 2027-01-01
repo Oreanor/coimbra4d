@@ -2,6 +2,7 @@ import { bayAt, facadeBays, type FacadeProfile } from './styles.ts';
 import { dice } from '../town/dice.ts';
 import { SHOP_DEEP, type Trade } from '../town/wares.ts';
 import type { House, Ground } from '../town/city.ts';
+import { pillared, porticoRise, shopRooms, type Portico } from '../town/romanPortico.ts';
 import type { Hole, Look, Side } from '../town/houses.ts';
 
 /** Local evidence and style variants, resolved before drawing. No date or location lookup here. */
@@ -11,19 +12,26 @@ export interface HouseFeatures {
   paint?: string;
   late?: boolean;
   infill?: boolean;
+  /** false: on a lane without custom, where the ground floor is a blank wall with a door */ shops?: boolean;
+  /** how deep the walk behind pillars before its shops is, m */ portico?: number;
+  /** sells from a counter to the street, under a roof of boards */ counter?: boolean;
   reusedFooting?: boolean;
   streetJoinery?: boolean;
   stairWindows?: boolean;
   oppositeDoor?: boolean;
   market?: boolean;
   sideStall?: boolean;
+  /** a counter on the front alone, not on the street behind a through plot */ frontStall?: boolean;
   timber?: boolean;
   sash?: boolean;
   old?: boolean;
   awnings?: boolean;
-  latticeShare?: number;
+  /** the share of the shops with lattices before their upper windows, and of other houses with a panel under the sill */ latticeShare?: number; apronLattice?: number;
+  /** it is known to have had them: on which edge of the plot, how many windows of a storey, how many storeys down from the top */ latticed?: readonly [edge: number, windows: number, storeys: number];
   grandFronts?: boolean;
   ironRails?: boolean;
+  /** Before windows were cut down to the floor behind a railing: only timber fronts have a balcony, of wood. */
+  noBalconies?: boolean;
   earlyDormers?: boolean;
   colouredBase?: boolean;
   stack?: boolean;
@@ -34,6 +42,8 @@ export interface HouseFeatures {
   apronShare?: number;
   /** Roofs of tiles with lines of mortar down the slope and along the ridge. */
   limedShare?: number;
+  /** The share of old houses with a ground floor of stone: bare in most, the rest under a coat of lime. */
+  stoneGround?: number;
   /** Rows of tiles over the ridges, the hips and the open edges of the slopes. */
   roofCaps?: boolean;
   allowFlat?: boolean;
@@ -79,7 +89,7 @@ export function houseLook(profile: FacadeProfile, h: House, features: HouseFeatu
 
 function baseLook(profile: FacadeProfile, h: House, features: HouseFeatures, ground?: Ground): Look {
   switch (profile.layout) {
-    case 'broadBays': return features.infill ? reused(h, profile, ground) : broadBays(h, profile, ground);
+    case 'broadBays': return features.infill ? reused(h, profile, features, ground) : broadBays(h, profile, features, ground);
     case 'closedFront': return closedFront(h, profile, features);
     case 'narrowFront': return narrowFront(h, profile, features);
     case 'regularFront': return aproned(regularFront(h, profile, features), h, features.apronShare ?? 0);
@@ -99,23 +109,30 @@ export const pick = (list: readonly string[], seed: number) => list[seed % list.
 export const across = (l: number, n: number, t: (k: number, u: number) => Hole | null) => Array.from({ length: n }, (_, k) => t(k, bayAt(l, n, k))).filter((o): o is Hole => !!o);
 const heights = (n: number, first: number, up: number, less: number) => Array.from({ length: n }, (_, i) => i === 0 ? first : Math.max(2.45, up - (i - 1) * less));
 
-function broadBays(h: House, profile: FacadeProfile, ground?: Ground): Look {
-  const r = (n: number) => dice(h.seed, n), shop = h.kind !== 'domus' && h.kind !== 'farm', stucco = pick(['white', 'plaster', 'white', 'wall', 'plaster', 'white', 'white', 'plaster', 'wall', 'yellow'], h.seed), front = bays(h, profile, h.w);
+function broadBays(h: House, profile: FacadeProfile, features: HouseFeatures, ground?: Ground): Look {
+  const r = (n: number) => dice(h.seed, n), trader = h.kind !== 'domus' && h.kind !== 'farm', shop = trader && (features.shops !== false || h.kind === 'popina'), stucco = pick(['white', 'plaster', 'white', 'wall', 'plaster', 'white', 'white', 'plaster', 'wall', 'yellow'], h.seed), front = bays(h, profile, h.w);
   /** A shop's floor follows the street up the hill: over the highest land in it and before it, or the hill would lie in it, on its wares. */
   const floorAt = (s: Side, u: number, half: number) => { let up = 0; if (ground) for (const a of [-1, -0.5, 0, 0.5, 1]) for (const d of [-SHOP_DEEP, -SHOP_DEEP / 2, 0, 0.4]) { const p = s.f.at(u + a * half, 0, d); up = Math.max(up, ground(p.x, p.z) - h.floor + 0.07); } return up; };
   const climbTo = (s: Side, u: number, y0: number) => { if (!ground) return 0; const p = s.f.at(u, 0, 0.7), up = h.floor + y0 - ground(p.x, p.z); return up > 0.4 ? Math.min(1.2, up) : 0; };
-  const stall = (s: Side, l: number, n: number, k: number, u: number): Hole | null => { const half = Math.min(1.15, (l - 0.5) / n / 2 - 0.35), y0 = floorAt(s, u, half), t = trade(k); return y0 > 1.2 ? null : { u, half, y0, y1: y0 + 2.45, pane: 'taberna', trade: y0 > 0.75 ? 'shut' : t, seed: h.seed + k * 7919, climb: climbTo(s, u, y0) }; };
+  // As wide as the room behind it (Correia 2013, pp. 242-246); where the street is too steep for that, narrower.
+  const stall = (s: Side, k: number, u: number, wide: number): Hole | null => { const half = [wide, Math.min(wide, 1.15)].find((v) => floorAt(s, u, v) <= 0.75) ?? Math.min(wide, 1.15), y0 = floorAt(s, u, half), t = trade(k); return y0 > 1.2 ? null : { u, half, y0, y1: y0 + 2.45, pane: 'taberna', trade: y0 > 0.75 ? 'shut' : t, seed: h.seed + k * 7919, climb: climbTo(s, u, y0) }; };
   // A food counter stays open. Other shops may have shutters.
-  const trade = (k: number): Trade => h.kind === 'popina' ? (k > front.door ? k - 1 : k) % 2 ? 'oven' : 'food' : r(40 + k) < 0.33 ? 'shut' : r(50 + k) < 0.5 ? 'wine' : r(50 + k) < 0.9 ? 'store' : 'mill';
+  const trade = (k: number): Trade => h.kind === 'popina' ? k % 2 ? 'oven' : 'food' : r(40 + k) < 0.33 ? 'shut' : r(50 + k) < 0.5 ? 'wine' : r(50 + k) < 0.9 ? 'store' : 'mill';
+  const rise = shop && features.portico ? porticoRise(h, features.portico) : undefined, first = h.kind === 'domus' ? 3.7 : trader && !shop ? 2.95 : 3.4;
+  const entry = (u: number): Hole => ({ u, half: 0.5, y0: 0, y1: 2.15, pane: 'door', blind: true });
+  const portico: Portico | undefined = rise === undefined ? undefined : { deep: features.portico!, rise, holes: (l) => { const { door, shops } = shopRooms(l, r(2) < 0.5);
+    return [...shops.map(({ u, half }, k): Hole => ({ u, half, y0: 0, y1: 2.45, pane: 'taberna', trade: trade(k), seed: h.seed + k * 7919 })), ...(door === undefined ? [] : [entry(door)])].sort((p, q) => p.u - q.u); } };
   return {
-    wall: stucco, base: r(4) < 0.45 ? ['red', 1.05] : ['rubbleGrey', 0.5], baseRound: true, below: 'rubbleGrey', band: 'stoneOld', wide: 0, deep: 0.3, floors: heights(h.floors, h.kind === 'domus' ? 3.7 : 3.4, 2.7, 0.1),
-    roof: { form: h.w > h.d * 0.9 || r(5) < 0.55 ? 'eaves' : 'gable', tile: pick(['tile', 'tileOld', 'tilePale', 'tile', 'tileOld', 'tile', 'tilePale', 'tile', 'tileOld', 'tile'], h.seed >> 4), pitch: mix(0.32, 0.42, r(6)), over: 0.45, under: 'timber' },
+    portico, wall: stucco, base: r(4) < 0.45 ? ['red', 1.05] : ['rubbleGrey', 0.5], baseRound: true, below: 'rubbleGrey', band: 'stoneOld', wide: 0, deep: 0.3, floors: heights(h.floors, rise === undefined ? first : first + rise, 2.7, 0.1),
+    roof: { form: h.w > h.d * 0.9 || r(5) < 0.55 ? 'eaves' : 'gable', tile: pick(['tile', 'tileOld', 'tilePale', 'tile', 'tileOld', 'tile', 'tilePale', 'tile', 'tileOld', 'tile'], h.seed >> 4), /* 25 degrees, 0.47, for roofs of tegula and imbrex (Correia 2013, pp. 197, 239) */ pitch: mix(0.44, 0.5, r(6)), over: 0.45, under: 'timber' },
     holes(s, i, l) {
       if (s.face === 'back') return i === 0 ? [{ u: l * (r(7) - 0.5) * 0.4, half: 0.45, y0: 0, y1: 2, pane: 'door' }] : across(l, Math.max(1, Math.round(l / 4)), (_, u) => ({ u, half: 0.35, y0: 1.2, y1: 1.9, pane: 'dark' }));
       if (s.face !== 'front') return l > 4 && r(8 + i) < 0.6 ? [{ u: l * (r(10 + i) - 0.5) * 0.5, half: 0.28, y0: 1.9, y1: 2.5, pane: 'dark' }] : [];
       const { n, door } = s.first ? front : bays(h, profile, l);
       if (i > 0) return across(l, n, (k, u) => r(20 + k + i * 7) < 0.75 ? { u, half: 0.38, y0: 1, y1: 1.95, pane: r(30 + k) < 0.5 ? 'shutter' : 'dark', colour: 'timber' } : null);
-      return across(l, n, (k, u) => k === door && (!shop || n > 1) ? { u, half: h.kind === 'domus' ? 0.75 : 0.5, y0: 0, y1: h.kind === 'domus' ? 2.6 : 2.15, pane: 'door', blind: true } : shop ? stall(s, l, n, k, u) : r(20 + k) < 0.4 ? { u, half: 0.3, y0: 2, y1: 2.6, pane: 'dark' } : null);
+      if (portico && s.first) return pillared(l, portico);
+      if (shop) { const { door: at, shops } = shopRooms(l, r(2) < 0.5); return [...shops.map(({ u, half }, k) => stall(s, k, u, half)), at === undefined ? null : entry(at)].filter((o): o is Hole => !!o).sort((p, q) => p.u - q.u); }
+      return across(l, n, (k, u) => k === door ? { u, half: h.kind === 'domus' ? 0.75 : 0.5, y0: 0, y1: h.kind === 'domus' ? 2.6 : 2.15, pane: 'door', blind: true } : r(20 + k) < 0.4 ? { u, half: 0.3, y0: 2, y1: 2.6, pane: 'dark' } : null);
     },
   };
 }
@@ -125,25 +142,23 @@ function earlyBase(seed: number): Look['base'] {
   return [dice(seed, 114) < 0.6 ? 'rough' : 'stoneOld', 0.42 + 0.44 * dice(seed, 115)];
 }
 
-function reused(h: House, profile: FacadeProfile, ground?: Ground): Look {
-  const prior = broadBays(h, profile, ground), r = (i: number) => dice(h.seed, i);
-  const active = r(112) < 0.27;
+function reused(h: House, profile: FacadeProfile, features: HouseFeatures, ground?: Ground): Look {
+  const prior = broadBays(h, profile, features, ground), r = (i: number) => dice(h.seed, i);
+  const active = r(112) < 0.27, adapted = (holes: Hole[]) => holes.map((o, j): Hole => {
+    if (o.pane !== 'taberna') return o;
+    if (active && r(125 + j) < 0.6) return o;
+    const infill = { half:o.half, y0:o.y0, y1:o.y1, seed:o.seed ?? h.seed };
+    if (!j && !holes.some((q) => q.pane === 'door')) return { infill, u: o.u, half: 0.47, y0: 0, y1: 2.08, pane: 'door', blind: true };
+    if (r(135 + j) < 0.34) return { ...o, trade: 'shut' };
+    return { infill, u: o.u, half: 0.26, y0: 1.53, y1: 2.28, pane: r(150 + j) < 0.5 ? 'shutter' : 'dark', colour: 'timber' };
+  });
   return {
-    ...prior, wall: pick(['limeSand', 'limeFaint', 'limeGrey', 'plaster', 'render', 'limeWarm', 'limeCream'], h.seed >> 2),
+    ...prior, portico: prior.portico && { ...prior.portico, holes: (l) => adapted(prior.portico!.holes(l)) }, wall: pick(['limeSand', 'limeFaint', 'limeGrey', 'plaster', 'render', 'limeWarm', 'limeCream'], h.seed >> 2),
     band: 'stoneOld', base: earlyBase(h.seed), below: undefined,
     roof: { ...prior.roof, tile: pick(['tileOld', 'tilePale', 'tileOld', 'tile'], h.seed >> 4), over: 0.32 },
     holes(s, i, l) {
       const holes = prior.holes(s, i, l);
-      if (i || s.face !== 'front') return holes;
-      const { door } = bays(h, profile, l);
-      return holes.map((o, j): Hole => {
-        if (o.pane !== 'taberna') return o;
-        if (active && r(125 + j) < 0.6) return o;
-        const infill = { half:o.half, y0:o.y0, y1:o.y1, seed:o.seed ?? h.seed };
-        if (holes.length === 1 || j === door) return { infill, u: o.u, half: 0.47, y0: 0, y1: 2.08, pane: 'door', blind: true };
-        if (r(135 + j) < 0.34) return { ...o, trade: 'shut' };
-        return { infill, u: o.u, half: 0.26, y0: 1.53, y1: 2.28, pane: r(150 + j) < 0.5 ? 'shutter' : 'dark', colour: 'timber' };
-      });
+      return i || s.face !== 'front' ? holes : adapted(holes);
     },
   };
 }
@@ -155,7 +170,11 @@ export function courtyardBase(seed: number, reusedFooting: boolean): Look['base'
 
 function closedFront(h: House, profile: FacadeProfile, features: HouseFeatures): Look {
   const r = (n: number) => dice(h.seed, n), front = bays(h, profile, h.w);
+  // the door to one side and the counter to the other, its board over the land before it
+  const left = r(330) < 0.5 ? -1 : 1, high = Math.max(0, ...[h.land?.[0], h.land?.[1]].flat().filter((v): v is number => v !== undefined)), counter = features.counter && h.kind === 'room' && h.w >= 5.2 && high < 0.7;
+  const shop = counter ? { door: left * (h.w / 2 - 1.15), at: -left * (h.w / 2 - 1.55), half: 0.85, y0: 0.82 + high * 0.6 } : undefined, sheltered = shop ? [shop.door - left * -0.75, shop.at + left * -1.05] : undefined;
   return {
+    awning: shop && sheltered ? { from: Math.min(...sheltered), to: Math.max(...sheltered), /* clear of the eaves over it */ y: Math.min(2.5 + high * 0.5, mix(2.7, 3.2, r(7)) - 0.27) } : undefined,
     wall: pick(['white', 'plaster', 'white', 'wall'], h.seed),
     // A trace of the previous footing, relative to the new floor. The use and elevation are conjectural.
     base: courtyardBase(h.seed, !!features.reusedFooting),
@@ -167,14 +186,15 @@ function closedFront(h: House, profile: FacadeProfile, features: HouseFeatures):
       if (s.face !== 'front') return i > 0 && r(13) < 0.5 ? [{ u: 0, half: 0.25, y0: 1, y1: 1.7, pane: 'dark' }] : [];
       const { n, door } = s.first ? front : bays(h, profile, l);
       if (i > 0) return across(l, n, (k, u) => k === door && r(14) < 0.8 ? { u, half: 0.3, y0: 0.9, y1: 1.5, rise: 0.3, pane: r(15) < 0.5 ? 'half' : 'dark' } : null);
+      if (shop && s.first) return [{ u: shop.door, half: 0.52, y0: 0, y1: 2.05, pane: 'door' as const }, { u: shop.at, half: shop.half, y0: shop.y0, y1: shop.y0 + 1.12, pane: 'shutter' as const, colour: 'timber' }].sort((a, b) => a.u - b.u);
       return across(l, n, (k, u) => k === door && s.first ? { u, half: 0.52, y0: 0, y1: r(16) < 0.4 ? 1.6 : 2.05, rise: r(16) < 0.4 ? 0.55 : 0, pane: 'door' } : null);
     },
   };
 }
 function narrowFront(h: House, profile: FacadeProfile, features: HouseFeatures): Look {
   const r = (n: number) => dice(h.seed, n), late = features.late, tower = h.kind === 'tower', thatch = h.kind === 'farm' && h.floors < 3 && r(4) < (late ? 0.15 : 0.6), stoneLow = r(5) < 0.62, front = bays(h, profile, h.w), shop = h.floors > 1 && h.kind === 'shop', pointed = late && r(6) < 0.3;
-  const daub = pick(['plaster', 'wall', 'white', 'wall', 'plaster'], h.seed), low = tower ? 'stoneOld' : stoneLow ? (r(7) < 0.7 ? 'rough' : 'foot') : daub;
-  const { streetJoinery = false, market = false, sideStall = false } = features;
+  const daub = pick(['plaster', 'wall', 'white', 'wall', 'plaster'], h.seed), low = tower ? 'stoneOld' : stoneLow ? (r(7) < 0.7 ? 'rough' : 'foot') : r(5) < (features.stoneGround ?? 0) ? 'white' : daub;
+  const { streetJoinery = false, market = false, sideStall = false, frontStall = false } = features;
   return {
     streetJoinery,
     wall: tower ? 'stoneOld' : h.floors === 1 && stoneLow && r(8) < 0.6 ? 'rough' : daub, low: h.floors > 1 ? low : undefined, band: tower ? 'stone' : late ? 'stone' : 'stoneOld', wide: features.jamb ?? 0, deep: 0.22, floors: tower ? heights(h.floors, 3.4, 3, 0.1) : heights(h.floors, mix(2.5, 2.9, r(9)), mix(2.4, 2.6, r(10)), 0.05),
@@ -190,7 +210,7 @@ function narrowFront(h: House, profile: FacadeProfile, features: HouseFeatures):
       if (s.face !== 'front') return i > 0 && l > 4 && r(24 + i) < 0.55 ? [{ u: l * (r(26 + i) - 0.5) * 0.5, half: 0.28, y0: 1, y1: 1.7, pane: r(28) < 0.5 ? 'dark' : 'shutter', colour: 'timber' }] : [];
       const { n, door } = s.first ? front : bays(h, profile, l), shift = (k: number) => n < 2 ? (r(30 + i) - 0.5) * Math.max(0, l - 2.4) * 0.5 : (r(31 + k + i * 5) - 0.5) * 0.5;
       if (i > 0) return across(l, n, (k, u) => k === (door + 1) % n || r(36 + k + i * 9) < 0.55 ? { u: u + shift(k), half: tower ? 0.28 : mix(0.3, 0.42, r(40 + k)), y0: 0.95, y1: tower ? 1.8 : mix(1.65, 1.95, r(44 + i)), rise: tower || (pointed && i === 1) ? 0.4 : 0, pane: r(46 + k + i * 9) < 0.45 ? 'shutter' : r(48 + k) < 0.6 ? 'half' : 'dark', colour: 'timber' } : null);
-      const arch = (tower || pointed || (!late && stoneLow && r(50) < 0.3)) && low !== daub;
+      const arch = (tower || pointed || (!late && stoneLow && r(50) < 0.3)) && (tower || stoneLow);
       // A neighbouring building closes part of the ground floor. Keep the entrance
       // and its steps on the exposed stretch, without a second door into the neighbour.
       if (s.first && h.medievalEntry != null) return [{
@@ -199,7 +219,7 @@ function narrowFront(h: House, profile: FacadeProfile, features: HouseFeatures):
       if (s.first && features.oppositeDoor && s.edge === 2)
         return [{u:0, half:.53, y0:0, y1:1.96, pane:'door', blind:true}];
       if (s.first && l >= 2.95 && l <= 4.65 &&
-        ((market && shop && (s.edge === 2 ? h.seed%2 === 0 : h.seed%3 !== 0)) || sideStall)) {
+        ((market && shop && (s.edge === 2 ? h.seed%2 === 0 : h.seed%3 !== 0)) || (frontStall && shop && s.edge !== 2 && h.seed%3 !== 0) || sideStall)) {
         // Separate timber shutter beside a narrow doorway. Leave a
         // masonry pier between them even on the three-metre fronts.
         const side = (h.seed%2 ? 1 : -1) * (s.edge === 2 ? -1 : 1);
@@ -225,11 +245,19 @@ function narrowFront(h: House, profile: FacadeProfile, features: HouseFeatures):
 const DOORS = ['door', 'shutter', 'door', 'red', 'door', 'timber', 'shutter', 'door', 'iron', 'timber'];
 /** The old town house from the 17th century to the 1860s: small windows in stone, shutters, then sashes; deep eaves. */
 function regularFront(h: House, profile: FacadeProfile, features: HouseFeatures): Look {
-  const r = (n: number) => dice(h.seed, n), palace = h.kind === 'palace', free = !h.joined?.[0] || !h.joined?.[1], front = bays(h, profile, h.w), shop = h.kind === 'shop', sash = features.sash, leaf = pick(DOORS, h.seed >> 3), first = palace ? 4 : mix(2.8, 3.3, r(4)), awnings = features.awnings && shop, old = features.old, main = shop || palace, lattice = old && shop && r(62) < (features.latticeShare ?? 0), grand = palace || (!!features.grandFronts && h.w > 12 && h.floors > 1), step = bays(h, profile, 9).n;
+  const r = (n: number) => dice(h.seed, n), palace = h.kind === 'palace', free = !h.joined?.[0] || !h.joined?.[1], front = bays(h, profile, h.w), shop = h.kind === 'shop', sash = features.sash, leaf = pick(DOORS, h.seed >> 3), first = palace ? 4 : mix(2.8, 3.3, r(4)), awnings = features.awnings && shop, old = features.old, main = shop || palace, paneled = dice(h.seed, 71) < (features.apronShare ?? 0), lattice = old && (r(62) < Math.max(shop ? features.latticeShare ?? 0 : 0, paneled ? features.apronLattice ?? 0 : 0)), grand = palace || (!!features.grandFronts && h.w > 12 && h.floors > 1), step = bays(h, profile, 9).n;
   const timber = features.timber ?? false;
+  const latticeOn = (i: number) => lattice && i > 0;
+  // The windows the stones are known at: their lattice stands out before the wall, on the stones. Of a row with more windows, those in its middle.
+  const onStones = (s: { edge?: number; first?: boolean }, i: number, row: Hole[]): Hole[] => {
+    const [edge, windows, storeys] = features.latticed ?? [-1, 0, 0];
+    if (!old || i < 1 || i < h.floors - storeys || (s.edge ?? (s.first ? 0 : -1)) !== edge) return row;
+    const from = Math.max(0, Math.floor((row.length - windows) / 2));
+    return row.map((o, k) => k < from || k >= from + windows ? o : { ...o, y0: Math.max(o.y0, 0.95), balcony: undefined, pane: 'lattice', rests: true, colour: o.pane === 'lattice' ? o.colour : 'timber' });
+  };
   const win = (u: number, i: number, k: number): Hole => {
-    const half = palace ? 0.55 : mix(0.42, 0.52, r(5)), tall = i === 1 && (old ? main && h.floors > 2 && r(6) < 0.4 : r(6) < 0.45), shut = !sash || r(60 + k + i * 11) < 0.12;
-    return { u, half, y0: tall ? 0.05 : palace ? 0.85 : 0.95, y1: i > 0 && i === h.floors - 1 && h.floors > 2 ? 1.95 : mix(2.05, 2.25, r(7)), pane: lattice && i > 0 && !tall ? 'lattice' : shut ? (!old ? 'inner' : r(61 + k) < 0.7 ? 'shutter' : 'half') : tall ? 'casement' : 'sash', colour: lattice && i > 0 && !tall ? (r(63) < 0.5 ? 'yellow' : 'timber') : old ? 'timber' : undefined, balcony: tall ? (features.ironRails ? 'iron' : 'timber') : undefined, sill: !tall && r(8) < 0.6 };
+    const half = palace ? 0.55 : mix(0.42, 0.52, r(5)), tall = i === 1 && (timber || !features.noBalconies) && (old ? main && h.floors > 2 && r(6) < 0.4 : r(6) < 0.45), shut = !sash || r(60 + k + i * 11) < 0.12;
+    return { u, half, y0: tall ? 0.05 : palace ? 0.85 : 0.95, y1: i > 0 && i === h.floors - 1 && h.floors > 2 ? 1.95 : mix(2.05, 2.25, r(7)), pane: latticeOn(i) && !tall ? 'lattice' : shut ? (!old ? 'inner' : r(61 + k) < 0.7 ? 'shutter' : 'half') : tall ? 'casement' : 'sash', colour: latticeOn(i) && !tall ? (r(63) < 0.5 ? 'yellow' : 'timber') : old ? 'timber' : undefined, balcony: tall ? (features.ironRails ? 'iron' : 'timber') : undefined, sill: !tall && r(8) < 0.6 };
   };
   return {
     wall: features.paint ?? 'plaster', base: r(9) < 0.35 ? [features.colouredBase && r(10) < 0.5 ? pick(['ochre', 'stoneOld', 'red', 'blue', 'stoneOld'], h.seed >> 5) : 'stoneOld', mix(0.4, 0.9, r(11))] : undefined, band: r(12) < 0.8 ? 'stone' : 'stoneOld', wide: features.jamb ?? 0, deep: 0.16, floors: heights(h.floors, first, palace ? 3.7 : mix(2.75, 3.1, r(14)), 0.12),
@@ -242,7 +270,7 @@ function regularFront(h: House, profile: FacadeProfile, features: HouseFeatures)
       const { n, door } = s.first ? front : bays(h, profile, l);
       // calm stretches: a bay left blank here and there, the same on every floor
       const blank = (k: number) => n > 2 && !palace && r(36 + k) < 0.14;
-      if (i > 0) return across(l, n, (k, u) => blank(k) ? null : win(u, i, k));
+      if (i > 0) return onStones(s, i, across(l, n, (k, u) => blank(k) ? null : win(u, i, k)));
       return across(l, n, (k, u) => k === door && s.first ? { u, half: palace ? 0.95 : 0.52, y0: 0, y1: palace ? 2.6 : r(41) < 0.4 ? 2.5 : 2.1, rise: palace ? 0.95 : step % 3 === 0 && r(42) < 0.3 ? 0.18 : 0, pane: 'door', colour: leaf, blind: !sash } : shop ? { u, half: Math.min(0.72, (l - 0.5) / n / 2 - 0.3), y0: 0, y1: 2.35, rise: r(42) < 0.25 ? 0.2 : 0, pane: features.glazedShops && r(43 + k) < 0.6 ? 'shop' : 'door', colour: leaf, awning: awnings && r(47 + k) < 0.35 ? pick(['white', 'red', 'white', 'green', 'plaster'], h.seed >> 6) : old && r(48) < 0.4 ? 'tileOld' : undefined }
         // until the 19th century the ground floor opens by doors and low slits, windows are few (Couraça de Lisboa, the University's drawings of the 1770s)
         : old ? ((l >= 6 && k === (door + 1) % n) || r(50 + k) < 0.3 ? { u, half: 0.5, y0: 0, y1: 2.05, pane: 'door', colour: leaf } : r(50 + k) < 0.7 ? { u, half: 0.4, y0: 1.35, y1: 1.67, pane: 'dark' } : null)

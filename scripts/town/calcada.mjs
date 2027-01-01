@@ -8,8 +8,12 @@ import { fitted, footOf, throughPortagem } from './widths.mjs';
 import { detailStreets } from './details1500.mjs';
 import { sampleWalls } from './medievalWalls.mjs';
 import { overlapsPlot } from './earlyPlots.mjs';
+import { inside } from './outlines.mjs';
+import { storeysBy } from './plots.mjs';
 
 export const calcada = JSON.parse(readFileSync(new URL('../../data/calcada-1500.json', import.meta.url), 'utf8'));
+// Lots whose storeys are not written of have them by the shares of the street in the register of 1532.
+const streetShares = JSON.parse(readFileSync(new URL('../../data/quarters.json', import.meta.url), 'utf8')).find(q => q.id === 'baixa-1400').alongShares['rua-ferreira-borges-1392'];
 const rear = new Map(calcada.rear.map(h => [h.seed, h]));
 // (the reviewed plots keep their place: data/plots-1500.json)
 const firm = new Set(JSON.parse(readFileSync(new URL('../../data/plots-1500.json', import.meta.url), 'utf8')).houses.map(h => h.seed));
@@ -21,11 +25,45 @@ const changes = new Map(coruche.adjustments.map(item=>[item.seed,item]));
 for (const h of coruche.frontages) added.add(h.seed);
 // The four houses of 1532 between the meat hall and the Calçada. Their long plots took in the yard behind the hall; all burnt in 1810.
 export const praca = JSON.parse(readFileSync(new URL('../../data/praca-1532.json', import.meta.url), 'utf8'));
+// The west side of the Praça before the Royal Hospital of 1504 (ticket 1325). 1395 keeps its own plots there: only the hospice at the corner is the same house.
+export const pracaWest = JSON.parse(readFileSync(new URL('../../data/praca-1500.json', import.meta.url), 'utf8'));
+const westSeeds = new Set(pracaWest.frontages.map((h) => h.seed)), hospice = pracaWest.frontages.find((h) => h.lot === 'albergaria-de-sao-giao');
+export const beforePracaWest = (town) => town && { ...town, houses: town.houses.filter((h) => !westSeeds.has(h.seed)) };
+export const hospiceLot = (ground) => frontage(hospice, ground, drawnGround(ground));
+for (const h of pracaWest.frontages) added.add(h.seed);
 const behind = new Set([...praca.lots, ...praca.before1570].map((h) => h.seed));
 function behindHall(houses, year, ground) {
   if (year < praca.from || year >= praca.to) return houses;
   const drawn = drawnGround(ground);
   return [...houses.filter((h) => !behind.has(h.seed)), ...praca.lots.map((lot) => frontage({ open: [2], ...lot }, ground, drawn))];
+}
+
+// The houses of the town on the Calçada with the storeys each has in the register of 1532.
+export const register = JSON.parse(readFileSync(new URL('../../data/calcada-1532.json', import.meta.url), 'utf8'));
+const registered = new Set([...register.lots, ...register.before1570].map((h) => h.seed));
+function byRegister(houses, year, ground) {
+  if (year < register.from || year >= register.to) return houses;
+  const drawn = drawnGround(ground);
+  return [...houses.filter((h) => !registered.has(h.seed)), ...register.lots.map((lot) => frontage(lot, ground, drawn, year))];
+}
+
+// In 1500 a house on one of these plots has the storeys of the register too: most of its houses stood by then (Trindade 2002, pp. 139-143).
+// The row with its doors on the square is known by its back, on the Calçada.
+const written = [...praca.lots, ...register.lots].filter((lot) => lot.storeys === 'document');
+export function storeysWritten(h) {
+  const a = h.turn * Math.PI / 180;
+  for (const [x, z] of [h.at, [h.at[0] - Math.sin(a) * h.d, h.at[1] + Math.cos(a) * h.d]]) for (const { outline: [[p, q], [r, s]], floors } of written) {
+    const dx = r - p, dz = s - q, l = Math.hypot(dx, dz), k = ((x - p) * dx + (z - q) * dz) / l / l;
+    if (k >= 0 && k < 1 && Math.abs((x - p) * dz - (z - q) * dx) < 3 * l && Math.abs(Math.cos(a) * dx + Math.sin(a) * dz) > .85 * l) return floors;
+  }
+  return null;
+}
+function asWritten(h) {
+  let floors = (h.kind === 'house' || h.kind === 'shop') && storeysWritten(h);
+  if (!floors) return h;
+  const high = Math.max(0, ...(h.land ?? []).flat());
+  while (high > floors * 2.7 - .4) floors++; // (not under the hillside behind it)
+  return floors === h.floors ? h : { ...h, floors };
 }
 
 function onCoruche(h, ground, drawn) {
@@ -83,8 +121,8 @@ function atBarbican(h, drawn) {
   return sampleWalls({ ...h, outline, open, d: depth(outline, h.turn) }, drawn);
 }
 
-function frontage(lot, ground, drawn) {
-  const { seed, kind, floors, outline } = lot, [[x,z],[a,b]] = outline;
+function frontage(lot, ground, drawn, year = 1500) {
+  const { seed, kind, outline } = lot, floors = lot.storeys === 'share' ? storeysBy(streetShares, seed) : lot.floors, [[x,z],[a,b]] = outline;
   const span = Math.hypot(a-x, b-z), dx = (a-x)/span, dz = (b-z)/span;
   const turn = Math.round(((Math.atan2(-dz,-dx)*180/Math.PI+360)%360)*10)/10;
   const at = [cm((x+a)/2), cm((z+b)/2)];
@@ -95,11 +133,24 @@ function frontage(lot, ground, drawn) {
   // Its threshold and the opening must share exactly the same position.
   if (lot.medievalEntry != null) h.medievalEntry = lot.medievalEntry;
   if (lot.joined) h.joined = lot.joined;
-  const u = doorOf(h, 1500, span);
+  if (lot.belowStreet) h.belowStreet = true;
+  const u = doorOf(h, year, span);
   const entry = [at[0]+dx*u-dz*.6, at[1]+dz*u+dx*.6];
   h.floor = cm(drawn(...entry)+.14);
   h.foot = cm(Math.min(h.floor, ...outline.flatMap(p => [ground(...p), drawn(...p)])));
+  // (as plots.mjs has it: a share may not leave a house under the hillside behind it)
+  const high = Math.max(...outline.flatMap(([x,z],i) => { const [u,v] = outline[(i+1)%outline.length]; return [drawn(x,z), drawn((x+u)/2,(z+v)/2)]; }));
+  if (lot.storeys === 'share') while (high > h.floor + h.floors*2.7 - .9) h.floors++;
   return sampleWalls(h, drawn);
+}
+
+// The same for a neighbour without an outline of its own (ticket 1244): a side is shared where most of it has one of the new lots 0.7 m before it.
+function besideLots(h, lots) {
+  if (h.outline) return h;
+  const a = h.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), at = (u, v) => [h.at[0] + oz * u - ox * v, h.at[1] - ox * u - oz * v];
+  const near = lots.filter((ring) => ring.some(([x, z]) => Math.hypot(x - h.at[0], z - h.at[1]) < h.w + h.d + 12)), pair = [...(h.joined ?? [false, false])];
+  for (const [i, side] of [[0, -1], [1, 1]]) if ([0.12, 0.3, 0.5, 0.7, 0.88].filter((s) => near.some((ring) => inside(ring, ...at(side * (h.w / 2 + 0.7), h.d * s)))).length > 2) pair[i] = true;
+  return pair.some((value, i) => value !== !!h.joined?.[i]) ? { ...h, joined: pair } : h;
 }
 
 // When a gap is filled the old neighbour also loses its exposed return.
@@ -127,14 +178,15 @@ export function calcadaHouses(houses, year, ground) {
   // across from the gate. The trapezoid fitted to both neighbouring plots
   // replaces it. The 1185 survey found no exact match for that older lot.
   // So do the other made-up plots on the ground of a front of 1532.
-  const fronts = [...calcada.frontages, ...coruche.frontages].map(lot => lot.outline);
+  const fronts = [...calcada.frontages, ...coruche.frontages, ...pracaWest.frontages].map(lot => lot.outline);
   const row = houses.filter(h => !added.has(h.seed) && (firm.has(h.seed) || !fronts.some(ring => overlapsPlot(ring, footOf(h)))))
     .map(h => atBarbican(h, drawn));
   const infill = [
     ...calcada.frontages.map(lot=>frontage(lot,ground,drawn)),
     ...coruche.frontages.map(lot=>({...frontage(lot,ground,drawn),fitEntry:true})),
+    ...pracaWest.frontages.map(lot=>frontage(lot,ground,drawn)),
   ];
-  return [...row.map(h=>onCoruche(joinReturns(h,calcada.frontages,true),ground,drawn)), ...infill];
+  return [...row.map(h=>besideLots(onCoruche(joinReturns(h,calcada.frontages,true),ground,drawn),fronts)), ...infill].map(asWritten);
 }
 
 // The return to São Bartolomeu was still a lane. The separate flight
@@ -156,7 +208,8 @@ export function calcadaStreets(streets, year) {
 export function priorMarketRow(town) {
   if (town?.year !== 1570) return town;
   // (the hall of 1511 and the plots cut for it say nothing of the row before)
-  const houses = town.houses.some(h=>h.seed===praca.lots[0].seed) ? [...town.houses.filter(h=>!behind.has(h.seed)),...praca.before1570] : town.houses;
+  const back = (houses, lots, before) => houses.some(h=>h.seed===lots[0].seed) ? [...houses.filter(h=>!lots.some(l=>l.seed===h.seed) && !before.some(b=>b.seed===h.seed)),...before] : houses;
+  const houses = back(back(town.houses, praca.lots, praca.before1570), register.lots, register.before1570);
   return { ...town, houses:houses.map(h=>{
     const f = coruche.market1570.find(p=>p.seed===h.seed);
     return f ? { ...h,...f.before } : h;
@@ -164,7 +217,7 @@ export function priorMarketRow(town) {
 }
 
 export function marketHouses(houses, year, ground) {
-  houses = behindHall(houses, year, ground);
+  houses = byRegister(behindHall(houses, year, ground), year, ground);
   if (year !== 1570) return calcadaHouses(houses,year,ground);
   // Two wider properties occupy the same interval on the later plan.
   const drawn = drawnGround(ground);

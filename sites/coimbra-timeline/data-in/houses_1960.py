@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 FILE = ROOT/'data/gone-houses.json'
 PLAN = 'town plan of 1960 (J. M. de Ascensão, 1:1000)'
 # number in data/outlines.json.gz: (a point inside it, for the order of that file can change; storeys, a guess; the outline of the plan where it is not today's)
-STOOD = {280: ([-465, -80], 3, None), 587: ([-470, 92], 3, [[-484.5, 89], [-474.2, 83.8], [-455.8, 94], [-463.8, 102.5]]), 2430: ([-469, -34.5], 3, None), 6463: ([-470, -65.7], 1, None),
+STOOD = {280: ([-465, -80], 3, None), 587: ([-470, 92], 3, [[-482.9, 90.3], [-469.5, 101.1], [-462.8, 93], [-458.7, 97], [-454.8, 91.7], [-468.2, 80.9], [-481.5, 86.3]]), 2430: ([-469, -34.5], 3, None), 6463: ([-470, -65.7], 1, None),
          6693: ([-464.6, -66.5], 1, None), 7320: ([-393.5, -58.2], 2, None), 7425: ([-147.2, -122.8], 1, None), 7491: ([-368.1, -276.6], 1, None)}
 BARE = {397: ([-76.4, 107.5], 'the garden below the museum, with beds and a round basin, and a terrace'), 908: ([-60, 97.5], 'the same garden'), 4612: ([-84.9, 89.4], 'the same garden'),
         1801: ([-143, 124], 'a slope between walls'), 2143: ([54, -251.5], 'the edge of the street by the fish market'), 1014: ([69.9, -228.8], 'a court marked out on a terrace'),
@@ -23,7 +23,7 @@ BARE = {397: ([-76.4, 107.5], 'the garden below the museum, with beds and a roun
 
 # houses of the slice of 1934, cut from the blocks of its plan, that the plan of 1960 still has and no house of ours covers: (name, storeys of that slice, last year, outline)
 KEPT = [('baixa-365', 3, 1975, [[-361.9, -229.4], [-367.9, -232.9], [-377.8, -215.8], [-371.5, -212.2]]), ('baixa-462', 3, 1993, [[-452.1, -167.3], [-452.9, -170.7], [-472.2, -166.1], [-471.4, -162.8]]),
-        ('sobre-ribas-211', 2, 1975, [[-212, -87.7], [-209.3, -91.3], [-216, -100.8], [-218.8, -97.2]]), ('sobre-ribas-215', 2, 1975, [[-218.2, -154.2], [-220.8, -151.1], [-212.6, -144], [-210.2, -146.9]]),
+        ('sobre-ribas-215', 2, 1975, [[-218.2, -154.2], [-220.8, -151.1], [-212.6, -144], [-210.2, -146.9]]),
         ('sobre-ribas-213', 2, 1975, [[-214.7, -157.8], [-218.2, -154.2], [-210.2, -146.9], [-206.9, -150.2]]), ('militares-west-1', 2, 1962, [[154.6, 218.9], [148.7, 222.6], [154.4, 232], [161.6, 227.5]]),
         ('militares-west-2', 3, 1962, [[160.6, 212.4], [154.6, 218.9], [159.7, 225.2], [166.6, 217.8]]), ('militares-west-3', 2, 1962, [[150.8, 226.2], [145.3, 229.5], [140.9, 222.4], [146.5, 219]])]
 # buildings that only the plan of 1960 shows, traced from it (2 to 6 m off)

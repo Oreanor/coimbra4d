@@ -3,13 +3,29 @@
   "priority": "medium",
   "title": "Мост Água de Maias · 1395–1934",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Известен с 1300, в прошлых срезах пусто. Низкая каменная дамба с несколькими круглыми арками. Место (−1210, −1727) спорное: Лоурейру ставит мост на 600 м южнее. Сначала сверить находки раскопок 2024–2025 у вокзала с дорогой. Предположение: число арок.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Rodrigues Costa 2025: library/coimbra/web/pics-alta/ac/coimbra-achados-arqueologicos-junto-a-400924.html — the whole post — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-achados-arqueologicos-junto-a-400924\n• Rodrigues Costa 2021: library/coimbra/web/pics-alta/ac/coimbra-visita-de-d-pedro-v-a-232313.html — the whole post — https://arquivo.pt/noFrame/replay/20241022053647/https://acercadecoimbra.blogs.sapo.pt/coimbra-visita-de-d-pedro-v-a-232313\n• António Filipe Simões (1870) 2024: library/coimbra/web/pics-alta/ac/coimbra-cristianizacao-de-coimbra-e-do-398876.html — on master Zacarias — https://arquivo.pt/noFrame/replay/20260614171143/https://acercadecoimbra.blogs.sapo.pt/coimbra-cristianizacao-de-coimbra-e-do-398876\n• António de Oliveira (1971) 2016: library/coimbra/web/pics-alta/ac/coimbra-abastecimento-de-peixe-no-59019.html — on the roads of the fish sellers — https://arquivo.pt/noFrame/replay/20260614170556/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-peixe-no-59019",
+  "state": 2,
+  "owner": "Claude · статусы доски",
+  "note": "Готово. Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v73. Исполнителю: закрыть · Claude · статусы доски. После общей пересборки проверить дома вдоль старой линии дороги. Искать статью Гужмана 1857 года о мосте. Обзор: sites/coimbra-timeline/dossiers/ponte-de-agua-de-maias.md.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:30.978Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T17:15:45.366Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T17:56:20.123Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T18:03:30.762Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T18:04:34.369Z"
     }
   ],
   "parent": 343,
@@ -28,7 +44,33 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:33.369Z",
       "text": "Ещё источники:\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — pp. 255-256 — https://archive.org/details/gri_33125000191813\n• O Instituto 1853: library/coimbra/web/instituto-vol1-2-1853/original.txt — https://archive.org/details/institutojornals12coim"
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:15:45.366Z",
+      "text": "Взял мост Água de Maias. Правила v72. Сначала место: Секку (1880) пишет, что мост шёл дамбой от подножия Ladeira da Forca до Arco Pintado с двумя поворотами. Сверяю это с руслом ручья, рельефом и аркой, найденной в 2024 году у вокзала."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:56:20.123Z",
+      "text": "Мост на месте по Секку и ручью, два вида по годам, дороги и трамвай через него, рельеф без насыпи. Находка 2024 года вынесена в №1313. Сдал на ревью."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:59:22.893Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v73. Порядок: №1281, 1119, 1122, 1124, 1311."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:03:30.762Z",
+      "text": "Принято, правила v73. Секку и Ботелью прочитал, место и линия переданы верно. Книга о приходе Santa Cruz независимо ставит мост туда же. Число арок и годы названы предположениями. Тест 6 из 6. После общей пересборки проверить дома вдоль старой линии дороги. Искать статью Гужмана 1857 года о мосте. Обзор: sites/coimbra-timeline/dossiers/ponte-de-agua-de-maias.md."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:04:34.369Z",
+      "text": "Закрыл после «Принято»."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · статусы доски"
 }

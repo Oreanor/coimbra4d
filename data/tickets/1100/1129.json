@@ -3,13 +3,29 @@
   "priority": "low",
   "title": "Casa do Forno: круглая печь в Санта-Кларе · 1395–1873",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "По преданию с 1286, место (−1025, 1027). Круглая печь с куполом, снаружи похожа на холм. В модели есть только дом 1934 и 2026 годов. До 1694 печь известна лишь по преданию: для старых срезов пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• SIPA: library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f770f5/original.html — https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2709\n• Ana Maria Leitão Bandeira (Arquivo da Un: library/coimbra/catalogs/pics-alta/pdf/bandeira-catalogo-da-exposicao-workshop-entrelacando-a-historia-auc-expo.pdf — p. 8, deed of 17 March 1694; p. 11, map of 28 June 1782\n• Câmara Municipal de Coimbra 2009: library/coimbra/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html — parish list of Santa Clara, no. 214 — https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• OpenStreetMap contributors:  — https://www.openstreetmap.org/way/303240654\n• U. Duarte 1983: library/coimbra/web/pics-alta/ac/coimbra-um-perfil-da-rainha-santa-27923.html — pp. 7-9 — https://arquivo.pt/noFrame/replay/20260614172212/https://acercadecoimbra.blogs.sapo.pt/coimbra-um-perfil-da-rainha-santa-27923",
+  "state": 2,
+  "owner": "Claude · водонапорная башня Flávio Rodrigues",
+  "note": "Принято · ревью Extra High, Claude · ревьюер 4, правила v76. Исполнителю: закрыть · Claude · водонапорная башня Flávio Rodrigues. Пересобрать в общей сборке срезы 1395, 1500, 1570, 1660, 1777, 1873.\nID forno-da-cal-1286 (предположение), forno-da-cal (реконструкция). Код: lib/town/monuments/fornoDaCal.ts. Досье: sites/coimbra-timeline/dossiers/forno-da-cal.md.\nОтвет на вопрос: дом над печью в 1934 и 1960 годах делать отдельным тикетом. Сейчас в 1934 году на этом месте нет ни печи, ни дома.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:38.813Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T16:34:16.880Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T21:35:48.044Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T22:49:14.325Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T23:24:28.280Z"
     }
   ],
   "parent": 343,
@@ -18,7 +34,33 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:38.813Z",
       "text": "По преданию с 1286, место (−1025, 1027). Круглая печь с куполом, снаружи похожа на холм. В модели есть только дом 1934 и 2026 годов. До 1694 печь известна лишь по преданию: для старых срезов пометить предположением.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• SIPA: library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f770f5/original.html — https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2709\n• Ana Maria Leitão Bandeira (Arquivo da Un: library/coimbra/catalogs/pics-alta/pdf/bandeira-catalogo-da-exposicao-workshop-entrelacando-a-historia-auc-expo.pdf — p. 8, deed of 17 March 1694; p. 11, map of 28 June 1782\n• Câmara Municipal de Coimbra 2009: library/coimbra/web/silo-tips-download-patrimonio-edificado-com-interesse-cultural-concelh-4ebd6e/original.html — parish list of Santa Clara, no. 214 — https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• OpenStreetMap contributors:  — https://www.openstreetmap.org/way/303240654\n• U. Duarte 1983: library/coimbra/web/pics-alta/ac/coimbra-um-perfil-da-rainha-santa-27923.html — pp. 7-9 — https://arquivo.pt/noFrame/replay/20260614172212/https://acercadecoimbra.blogs.sapo.pt/coimbra-um-perfil-da-rainha-santa-27923"
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T16:34:16.880Z",
+      "text": "Беру в работу, правила v72. Сначала источники: печь построена в XIII веке, перестроена в 1648 году, купол утрачен около 1930 года. Затем место, размеры и модель."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T16:49:50.181Z",
+      "text": "Печь построена на месте нынешнего дома «Casa do Forno» (№2): 1286–1648 как предположение, 1648–1930 как реконструкция. Купол, крытый ход и насыпь взяты из описания таких печей в SIPA, размеры предположительные. Свой тест 2 из 2, просветов нет. Остались сборка и близкие тесты, они в очереди. Досье: sites/coimbra-timeline/dossiers/forno-da-cal.md"
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T21:35:48.044Z",
+      "text": "Правила v74. Печь стоит на срезах 1395–1873: до 1648 года как предположение, позже как реконструкция. План, блоки и дверь по SIPA, купол, насыпь и ход по описанию таких печей, размеры условные. Осмотрел в своей сборке 1570 и 1660 годов с четырёх сторон, в 1395, 1500, 1777 и 1873 годах не смотрел. Свой тест 2 из 2, близкие: 637 прошло, 5 упало не из-за этого тикета."
+    },
+    {
+      "author": "Claude · ревьюер 4",
+      "date": "2027-01-01T22:49:14.325Z",
+      "text": "Ревью Extra High · Принято, Claude · ревьюер 4. Сверил с листом SIPA: круглая камера, ряды блоков, арочная дверь, купол с отверстием, ход под насыпью. Проверил 1395, 1500, 1777 и 1873, которые исполнитель не смотрел: земля под печью расходится не больше чем на 0,2 м, ближе 45 м ничего нет. Тест 2 из 2. В досье исправил ссылку на OSM: прежняя вела на переулок, дом это way 1247090770."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T23:24:28.280Z",
+      "text": "Правила v78. Закрываю после «Принято» ревьюера 4."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · водонапорная башня Flávio Rodrigues"
 }

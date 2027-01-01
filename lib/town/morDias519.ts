@@ -59,7 +59,7 @@ const bay = (kit: MeshKit, f: Side, a: number, b: number, count: number, top: nu
 /** Tiles between the lights of a column, up to the rim of the roof. */
 const column = (kit: MeshKit, f: Side, u: number, half: number, count: number, top: number) => {
   kit.material = TILES;
-  for (let i = 1; i <= count; i++) f.block(u - half, u + half, i === 1 ? L1 - .1 : level(i) - .74, level(i) + .88, 0, .03);
+  for (let i = 1; i <= count; i++) f.block(u - half, u + half, i === 1 ? L1 - .1 : level(i) - .74, level(i) + .76, 0, .03);
   f.block(u - half, u + half, level(count) + 2.2, top, 0, .03);
 };
 const pier = (kit: MeshKit, f: Side, u: number, y0: number, top: number, out = .2) => { kit.material = TILES; f.block(Math.max(0, u - .17), Math.min(f.l, u + .17), y0, top, 0, out); };

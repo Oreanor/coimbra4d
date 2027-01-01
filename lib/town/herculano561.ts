@@ -198,11 +198,11 @@ const drawFour: NonNullable<Front['draw']> = ({ kit, side, detail }) => {
   // The ground floor is washed in two colours; the arches of the ways in stand on a band of stone.
   const low = doorsC.map(o => ({ ...o, y1: o.y1 + (o.rise ?? 0) }));
   coat(kit, f, STONE, 0, L, 68, 71.75, wider(low, .1), .04); kit.material = 'stone'; f.block(0, L, 73.1, 73.28, 0, .14);
-  kit.material = 'stoneSeFresh'; for (const o of doorsC) { ring(kit, f, o.u, o.y1, o.half, o.half + .2, .09, detail); for (const s of [-1, 1]) f.block(o.u + s * (o.half + .1) - .1, o.u + s * (o.half + .1) + .1, 69.6, o.y1, 0, .09); f.block(o.u - .12, o.u + .12, o.y1 + o.half, o.y1 + o.half + .32, 0, .16); }
+  kit.material = 'stoneBuff'; for (const o of doorsC) { ring(kit, f, o.u, o.y1, o.half, o.half + .2, .09, detail); for (const s of [-1, 1]) f.block(o.u + s * (o.half + .1) - .1, o.u + s * (o.half + .1) + .1, 69.6, o.y1, 0, .09); f.block(o.u - .12, o.u + .12, o.y1 + o.half, o.y1 + o.half + .32, 0, .16); }
   const way = doorsC[3]; gate(kit, f, way, 2, 'doorMaroon'); kit.material = 'timberDark'; f.block(way.u - way.half, way.u + way.half, 71.8, 71.9, -.1, .02);
   kit.material = 'iron'; for (let i = 1; i < 8; i++) { const c = Math.cos(Math.PI * i / 8), s = Math.sin(Math.PI * i / 8); for (let k = 0; k < (detail ? 2 : 6); k++) { const r = .15 + k * .09; f.block(way.u + c * r - .02, way.u + c * r + .02, 71.9 + s * r - .02, 71.9 + s * r + .06, -.08, -.04); } }
   // Pilasters: the outer ones and those of the side bays run down to the balcony, the one in the middle hangs on a console.
-  const STEM = 'limeAsh', SHAFT = 'stoneSeFresh';
+  const STEM = 'limeAsh', SHAFT = 'stoneBuff';
   for (const [a, b, y] of [[0, .42, 73.3], [3.3, 3.75, 73.9], [6.62, 7.02, 76.9], [10.02, 10.47, 73.9], [L - .42, L, 73.3]] as const) {
     kit.material = STEM; f.block(a, b, y, 80.75, 0, .11); kit.material = SHAFT; f.block(a + .1, b - .1, Math.max(y, 77.7), 80.2, .11, .15); f.block(a - .06, b + .06, 80.35, 80.6, 0, .2);
     if (y > 76) { f.block(a + .04, b - .04, 76.6, 76.9, 0, .17); f.block(a + .1, b - .1, 76.35, 76.6, 0, .11); } else { f.block(a - .04, b + .04, 77.1, 77.45, 0, .2); f.block(a, b, 76.6, 77.1, .11, .2); }
@@ -240,7 +240,7 @@ const pair = (base: number, top: number, us: readonly [number, number, number], 
     railed(kit, f, m - 1, m + 1, 72.72, .5, detail, 'iron', TRIM2, .92); kit.material = TRIM2; for (const s of [-.8, .8]) { f.block(m + s - .1, m + s + .1, 72.3, 72.54, 0, .36); f.block(m + s - .1, m + s + .1, 72.1, 72.3, 0, .18); }
   } };
 };
-const fourFront: Front = { floors: floorsC, rows: { 0: sorted(levelC, rowsC) }, look: { wall: 'limeGrey', band: 'stoneSeFresh', frame: RED, piers: undefined }, draw: drawFour };
+const fourFront: Front = { floors: floorsC, rows: { 0: sorted(levelC, rowsC) }, look: { wall: 'limeGrey', band: 'stoneBuff', frame: RED, piers: undefined }, draw: drawFour };
 const known = new Map<number, Front>([[SEED, front], [GREEN, greenFront], [FOUR, fourFront],
   [1346131402, pair(69.04, 77.11, [2, 4.35, 6.7], 'limeSlate', 'doorMaroon', 'dark', 68.95)], [1339241902, pair(68.33, 77.2, [1.75, 4.5, 7.3], 'limeCobalt', 'white', 'timber', 68.5)]]);
 
@@ -251,7 +251,7 @@ const ended = (h: House, look: Look): Look => ({ ...look,
   holes: (s, i, l) => s.edge !== 0 ? look.holes(s, i, l) : i ? ends.filter(e => e[1] === i).map(([u]) => w(u - l / 2, .52, i === 2 ? .17 : .54, i === 2 ? 2.62 : 2.95, { grid: [2, 2], ...(i === 1 ? { rise: .17 } : {}) }))
     : [w(3.2 - l / 2, .7, 2, 3.2, { pane: 'dark', own: true, recess: .3 }), w(6.52 - l / 2, .48, .9, 2.75, { pane: 'dark', own: true, recess: .3 })],
   front: (f, heights, top, detail, ...more) => {
-    look.front?.(f, heights, top, detail, ...more); const kit = f.kit, s = wallOf(kit, h.outline!, 0) as Side, stone = 'stoneSeFresh';
+    look.front?.(f, heights, top, detail, ...more); const kit = f.kit, s = wallOf(kit, h.outline!, 0) as Side, stone = 'stoneBuff';
     for (const [u, i] of ends) {
       const y0 = i === 2 ? 77.1 : 72.95, y1 = i === 2 ? 79.55 : 75.53, half = .52; kit.material = stone;
       for (const k of [-1, 1]) { s.block(u + k * (half + .13) - .13, u + k * (half + .13) + .13, y0, y1 + .05, 0, .11); s.block(u + k * (half + .2) - .1, u + k * (half + .2) + .1, y1 - .2, y1 + .2, 0, .17); }

@@ -183,7 +183,10 @@ const hospicioWall: Builder = (kit, _it, ground, detail, year) => {
 export function madalenaTurret(h: House, year: number): House {
   if (h.seed !== 1077492577 || year < TURRET) return h;
   const blind = { ground: '-', rows: ['-'] };
-  return { ...h, front: { wall: 'white', ...h.front, bare: true, ...blind, sides: { 1: blind, 2: { ground: '-', rows: ['w'] }, 3: blind } } };
+  return { ...h, front: { wall: 'white', ...h.front, plinth: h.front?.wall ?? 'white', bare: true, ...blind, sides: { 1: blind, 2: { ground: '-', rows: ['w'] }, 3: blind } } };
 }
+
+/** Its wall is white on every photograph, before our day too, where the survey of 2026 does not say it. */
+export const madalenaWall = <L extends { wall: string }>(h: House, look: L, year: number): L => (h.seed === 1077492577 && year >= TURRET && year < 2026 ? { ...look, wall: 'white' } : look);
 
 export const MADALENA_KINDS: Record<string, Builder> = { madalena, hospicioWall };

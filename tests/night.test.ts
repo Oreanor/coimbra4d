@@ -117,7 +117,7 @@ test('candlelight follows the snapshot, including its new houses, at street and 
   assert.ok(!Array.isArray(paint));
   for (const name of Object.keys(CANDLE)) {
     assert.equal(PALETTE[name], PALETTE[name.replace(/Candles?$/, '')]);
-    assert.equal(paint.uniforms.uPaints.value[PAINTS.indexOf(name) * 3 + 2].w, CANDLE[name]);
+    assert.equal(paint.uniforms.uPaints.value.image.data[(PAINTS.indexOf(name) * 3 + 2) * 4 + 3], Math.fround(CANDLE[name]));
   }
   assert.match(paint.fragmentShader, /vFire > 0.0 && uNight > 0.0 && uAgeOn < 0.5/);
   assert.match(paint.fragmentShader, /uniform float uModern/);

@@ -143,7 +143,7 @@ test('The frames clear the roofs at the steps and Beco de Santa Maria',()=>{
   }
   assert.deepEqual(face(1309669539,2).map(f=>f.length),[1,1,2]);
   assert.equal(face(1114621251,2).flat().length,0);
-  assert.deepEqual(face(1114621251,3).map(row=>row.length),[1,1,1]);
+  assert.deepEqual(face(1114621251,3).map(row=>row.length),[2,2,2]); // CMC inventory of 2006, Street View of January 2022
   assert.deepEqual(face(1114621251,0).map(row=>row.length),[3,3,3]);
   assert.equal(face(1802949507,2)[0][0].pane,'door');
   for(const [seed,height,edge] of [[1309669539,68.3,2],[1960297846,30.6,6]]) {

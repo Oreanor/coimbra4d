@@ -30,7 +30,7 @@ export const LANDING = {
   at: [-273, 338.5] as P, along: [0.652, 0.758] as P, back: -3.3, front: 2.9, top: 22.55,
   half: [[2.7, 6.5, 22.55, 21.2, 8], [6.5, 8.7, 21.2, 21.2, 0], [8.7, 10.9, 21.2, 20, 7], [10.9, 13.3, 20, 20, 0], [13.3, 17.3, 20, 18.5, 9], [17.3, 19, 18.5, 18.5, 0]] as readonly (readonly [number, number, number, number, number])[],
 } as const;
-const BED = 15, /** the land goes this far before the wall, and a flat bed takes its place, just under the river */ BEFORE = 14, SHALLOW = 17.9, STRIP = 11, COPING = 0.32, FROM = 2021, UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
+const BED = 15, /** the land goes this far before the wall, and a flat bed takes its place, just under the river */ BEFORE = 14, SHALLOW = 17.9, STRIP = 11, EARTH = 16.5, COPING = 0.32, FROM = 2021, UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 /** To the right hand of the way from a to b, looking down on the map: the river. */
@@ -98,6 +98,14 @@ export const riverQuay: Builder = (kit, it, ground, detail) => {
       for (const [open, k, e] of [[i === 1 || i - 2 === skip, i - 1, -1], [i === line.length - 1 || i === skip, i, 1]] as const) if (open) quad(matter(i), at(moved(line, k, 0), BED), at(moved(line, k, -STRIP), BED), at(moved(line, k, -STRIP), far(k)), at(moved(line, k, 0), line[k][2]), [n[1] * e, -n[0] * e]);
     }
   };
+  /** Along the park the bare earth goes on behind the walk as far as the lawns, over the lie of the land: the edge of the grass on frame 0177, 16-17 m from the wall. */
+  const earth = () => {
+    const step = detail ? 30 : 10, y = (p: P) => F + ground(p[0] - X, p[1] - Z) + 0.04;
+    for (let i = 1; i < PARK.length - 1; i++) {
+      const [a, b] = [PARK[i - 1], PARK[i]], count = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)), rows = [STRIP - 0.1, (STRIP + EARTH) / 2, EARTH].map((d) => [moved(PARK, i - 1, -d), moved(PARK, i, -d)] as const), p = (r: number, k: number): P => [mix(rows[r][0][0], rows[r][1][0], k / count), mix(rows[r][0][1], rows[r][1][1], k / count)];
+      for (let k = 0; k < count; k++) for (let r = 1; r < rows.length; r++) { const ring = [p(r - 1, k), p(r - 1, k + 1), p(r, k + 1), p(r, k)]; quad('pathSand', at(ring[0], y(ring[0])), at(ring[1], y(ring[1])), at(ring[2], y(ring[2])), at(ring[3], y(ring[3])), UP); }
+    }
+  };
   /** The low bank with its bushes at the foot of a wall. */
   const bank = (line: readonly Station[], high: number, out: number) => { for (let i = 1; i < line.length; i++) { const n = right(line[i - 1], line[i]), p = (k: number, d: number, h: number) => at(moved(line, k, d), h); quad('hedge', p(i - 1, 0, high), p(i, 0, high), p(i, out * 0.55, high - 0.45), p(i - 1, out * 0.55, high - 0.45), UP); quad('hedge', p(i - 1, out * 0.55, high - 0.45), p(i, out * 0.55, high - 0.45), p(i, out, 17.2), p(i - 1, out, 17.2), v3(n[0], 1, n[1])); } };
 
@@ -107,6 +115,7 @@ export const riverQuay: Builder = (kit, it, ground, detail) => {
   wall(CORNER, 'stoneOld', 'stone', { rail: () => true });
   wall(PARK, 'concrete', 'concrete', { hole: [DOCK.from, DOCK.to] });
   walk([...TOWN, ...PARK], (i) => i <= BRIDGE ? 'paving' : 'pathSand', BRIDGE);
+  earth();
   // the ground behind the step of the corner
   { const inner = [CORNER[0], CORNER[2]], p = [...CORNER.map((q, k) => at(moved(CORNER, k, -0.1), q[2] - 0.015)), ...[1, 0].map((k) => at(moved(inner, k, -2), inner[k][2] - 0.015))]; kit.material = 'pathSand'; for (let k = 2; k < p.length; k++) kit.tri(p[0], p[k - 1], p[k], UP); }
   { const [p, q] = [PARK.at(-2)!, PARK.at(-1)!], n = right(p, q), r = moved(PARK, PARK.length - 1, -0.6); quad('concrete', at(moved(PARK, PARK.length - 1, 0.08), BED), at(r, BED), at(r, q[2]), at(moved(PARK, PARK.length - 1, 0.08), q[2]), [-n[1], n[0]]); }

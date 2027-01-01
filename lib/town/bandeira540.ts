@@ -3,7 +3,9 @@ import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { dress, type Front } from './castro479.ts';
+import { seated } from './bandeiraFeet.ts';
 import { boards, d, roll, w } from './flores483.ts';
+import { garland, mercury, posy, vase } from './mercury1131.ts';
 import { front as laid, glazed, line, out, within, type Wall } from './saragoca510.ts';
 
 // Avenida Sá da Bandeira, the lower half: nº 8–102 on the south side, nº 81–119 on the north, 2026.
@@ -286,7 +288,7 @@ const fronts=new Map<number,Front>([
   [1006544851,front({length:30,floors:[5.45,5.4],
     rows:[[shop(2.7,1.4,.2,4.05),shop(8.25,2.3,1.25,4.05),door3(14.1,.62,3.55,.6,'timberDark'),door3(15.9,.62,3.55,.6,'timberDark'),shop(21.75,2.3,.2,4.05),shop(27.3,1.4,.2,4.05)],
       [...[1.8,3.6,7,9.5].map(u=>w(u,.55,6.45,8.85,G23)),arched(15,1.6,6.55,8.2,1.5,{grid:[4,1]}),...[20.5,23,26.4,28.2].map(u=>w(u,.55,6.45,8.85,G23))]],
-    look:{wall:'red',band:'limeTan',wide:.24,frame:'limeCream'},
+    look:{wall:'red',band:'limeTan',wide:.24,frame:'limeCream',onSteps:true,frontAfar:true},
     draw:({kit,f,y,around,detail})=>{
       kit.material='limeTan'; around(0,30,-1,.75,.06); around(12.7,17.3,.75,3.6,.1); hood(kit,f,15,2,y+3.6,1.3,.35,.25); hood(kit,f,15,1.84,y+8.2,1.74,.3,.22);
       for(const u of [.02,4.95,11.3,18.1,24.45,29.38]) f.block(u,u+.6,y+.75,y+10.1,0,.14);
@@ -294,14 +296,20 @@ const fronts=new Map<number,Front>([
       line(kit,f,'limeTan',y+5.3,y+5.5,.16); line(kit,f,'limeTan',y+9.75,y+9.92,.1);
       kit.material='limeTan'; for(const [a,b] of [[0,11.3],[18.7,30]]) { f.slab(a,b,y+10.1,y+10.5,-.3,.25); f.slab(a,b,y+10.5,y+10.95,-.4,.4); }
       for(const u of [2.7,27.3]) { f.block(u-1.6,u+1.6,y+5.6,y+6.3,0,.12); if(!detail) { kit.material='limeSmoke'; for(let k=-1.35;k<1.4;k+=.3) f.block(u+k,u+k+.13,y+5.75,y+6.15,.12,.15); kit.material='limeTan'; } }
-      // The middle rises over the rest to a parapet with a carved shell.
-      kit.material='red'; f.slab(11.6,18.4,y+10.1,y+12,-1.2,.05); kit.material='limeTan'; for(const u of [11.3,18.1]) { f.block(u-.02,u+.62,y+10.1,y+12.4,0,.2); f.slab(u-.02,u+.62,y+12.9,y+13.35,-.4,.25); f.slab(u+.08,u+.52,y+13.35,y+13.6,-.3,.15); }
+      // The middle rises over the rest to the carving of Mercury: mercury1131.ts.
+      kit.material='red'; f.slab(11.6,18.4,y+10.1,y+12,-1.2,.05); kit.material='limeTan'; for(const u of [11.3,18.1]) { f.block(u-.02,u+.62,y+10.1,y+12.4,0,.2); f.slab(u-.02,u+.62,y+12.9,y+13.05,-.4,.25); posy(kit,f,u+.3,y+13.05,.36,0,detail); kit.material='limeTan'; }
       f.slab(11.2,18.8,y+12,y+12.4,-1.2,.3); f.slab(11.05,18.95,y+12.4,y+12.9,-1.2,.5);
-      f.slab(12.6,17.4,y+12.9,y+13.4,-.5,.1); poly(kit,f,[[13.7,y+13.4],...bow(15,1.3,y+13.7,.8),[16.3,y+13.4]],-.45,.15);
+      mercury(kit,f,15,y+12.9,detail); kit.material='limeTan';
       f.slab(12.5,17.5,y+5.55,y+5.85,-.02,.95); f.slab(12.5,17.5,y+5.85,y+6.6,.75,.95); for(const u of [12.5,17.3]) f.slab(u,u+.2,y+5.85,y+6.6,-.02,.75); for(const u of [12.9,15,17.1]) { f.slab(u-.2,u+.2,y+5.1,y+5.55,0,.75); f.slab(u-.16,u+.16,y+4.75,y+5.1,0,.4); }
       if(!detail) { kit.material='limeSmoke'; for(let u=12.75;u<17.3;u+=.36) f.slab(u,u+.16,y+6,y+6.42,.94,.97); kit.material='limeTan'; }
-      if(detail<2) { for(const u of [1.8,3.6,7,9.5,20.5,23,26.4,28.2]) { f.block(u-.85,u+.85,y+9.05,y+9.18,0,.16); crest(f,u,y+9.12,.4,.2); f.block(u-.85,u+.85,y+6.12,y+6.3,0,.18); } for(const u of [2.7,8.25,21.75,27.3]) crest(f,u,y+4.3,.5,.2);
-        for(const u of [13.1,15,16.9]) crest(f,u,y+(u===15 ? 10.2 : 9.75),.4,.32); for(const u of [5.25,24.75,29.7]) { f.slab(u-.28,u+.28,y+10.95,y+11.3,-.25,.25); f.slab(u-.38,u+.28,y+11.3,y+11.65,-.3,.3); } }
+      if(detail<2) { for(const u of [1.8,3.6,7,9.5,20.5,23,26.4,28.2]) { f.block(u-.85,u+.85,y+9.05,y+9.18,0,.16); f.block(u-.85,u+.85,y+6.12,y+6.3,0,.18); } for(const [u,half] of [[2.7,1.4],[8.25,2.3],[21.75,2.3],[27.3,1.4]] as const) { f.block(u-half-.3,u+half+.3,y+4.22,y+4.4,0,.2); garland(kit,f,u,y+4.38,half+.1,.34,detail); kit.material='limeTan'; }
+        for(const u of [7,9.5,20.5,23]) garland(kit,f,u,y+9.14,.74,.42,detail); for(const u of [2.7,27.3]) garland(kit,f,u,y+9.14,1.6,.42,detail); kit.material='limeTan';
+        // the great window: bunches round its arch and where the arch begins; the twin doors: one on either shoulder
+        for(const [u,v,r] of [[13.25,9.3,.42],[15,10,.42],[16.75,9.3,.42],[12.85,8.05,.3],[17.15,8.05,.3],[12.75,4.3,.42],[17.25,4.3,.42],[12.6,3.5,.28],[17.4,3.5,.28]] as const) posy(kit,f,u,y+v,r,.2,detail); }
+      for(const u of [.34,5.25,24.75,29.66]) { kit.material='limeTan'; f.slab(u-.34,u+.34,y+10.95,y+11.1,-.35,.3); vase(kit,f,u,y+11.1,-.02,detail); }
+      // four dormers on the slope to the avenue, white boxes under a flat ledge, by the laser of 2024
+      for(const u of [3,8.1,23.85,28.1]) { kit.material='limeCream'; f.slab(u-.92,u+.92,y+11.2,y+13.2,-6.9,-3.7); f.slab(u-1.02,u+1.02,y+13.2,y+13.32,-6.95,-3.6); kit.material='limeTan'; f.slab(u-1.16,u+1.16,y+13.32,y+13.56,-7,-3.45);
+        kit.material='white'; f.slab(u-.74,u+.74,y+12.02,y+13.02,-3.7,-3.66); kit.material='glass'; f.panel(u-.66,u+.66,y+12.1,y+12.94,-3.65); if(!detail) { kit.material='white'; f.slab(u-.05,u+.05,y+12.1,y+12.94,-3.66,-3.63); for(const s of [-1,1]) { f.slab(u+s*.36-.015,u+s*.36+.015,y+12.1,y+12.94,-3.66,-3.63); f.slab(u+s*.35-.31,u+s*.35+.31,y+12.5,y+12.53,-3.66,-3.63); } } }
       kit.material='limeCream'; if(!detail) for(const k of [-.9,-.45,0,.45,.9]) poly(kit,f,[[15+k*.35-.03,y+8.25],[15+k*.35+.03,y+8.25],[15+k*1.35+.03,y+8.2+1.42*Math.sqrt(1-(k/1.2)**2)],[15+k*1.35-.03,y+8.2+1.42*Math.sqrt(1-(k/1.2)**2)]],-.1,-.02);
     }})],
   // 1993, nº 94–96. The pink half of a pair: oval lights in the attic, a round gable, one balcony to two windows, a dark foot.
@@ -459,13 +467,17 @@ const fronts=new Map<number,Front>([
 ]);
 
 export const bandeira540Seeds=[...fronts.keys()];
+/** A front of today, for a year in which it was nearly so (bandeira1960.ts). */
+export const front540=(seed:number)=>fronts.get(seed);
 // The roofs are in ribelaRoofs.ts. Here only the storeys of the houses the snapshot had no laser for.
 const storeys:Record<number,number>={1006544851:2,1315342117:3,37962306:2,364499035:2,2134586642:2};
-export const bandeira540House=(h:House):House=>storeys[h.seed] && !h.front && !h.lidar ? {...h,floors:storeys[h.seed]} : h;
+/** The roof by the laser, for a house whose floor now lies so low that the build takes its storeys for too high and leaves the roof out. */
+const roofs:Record<number,NonNullable<House['lidar']>>={899635791:{eaves:57.18,ridge:62.09,planes:[[-.1685,.5918,57.38],[.1722,-.5863,66.77]]}};
+export const bandeira540House=(h:House):House=>storeys[h.seed] && !h.front && !h.lidar ? {...h,floors:storeys[h.seed]} : roofs[h.seed] && !h.front && !h.lidar ? {...h,lidar:roofs[h.seed]} : h;
 /** Fronts that go up past the tiles behind a parapet. */
 const browed=new Set([1344385466,1312427605,1546334709,2143203937,1006544851,1315342117,1345066673,2023913993,969286049]);
 export const bandeira540=(h:House,look:Look):Look=>{
   if(!fronts.has(h.seed)) return look;
-  const own={...dress(h,look,fronts.get(h.seed)),seam:undefined,parapet:undefined,measuredStoreys:true};
+  const own={...dress(h,look,seated(h,fronts.get(h.seed))),seam:undefined,parapet:undefined,measuredStoreys:true};
   return browed.has(h.seed) ? {...own,roof:{...own.roof,over:.04}} : own;
 };

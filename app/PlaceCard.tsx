@@ -42,7 +42,7 @@ export default function PlaceCard({ card, own, needsModel, year, now, lang, onCl
       {own && <><div style={{ ...head, marginTop: 0 }}>{say(own.name, lang)}</div><div>{say(own.about, lang)}</div><div style={{ margin: '8px 0 16px' }}><b>{say(UI.today, lang)}.</b> {say(own.today, lang)}</div></>}
       <div>{say(card.short, lang)}</div>
       {estate && comparison}
-      {!now && told.owner && <div style={{ marginTop: 10 }}><b>{say(CARD.owner, lang, { year })}.</b> {say(told.owner.who, lang)}{sign(told.owner)}</div>}
+      {!now && told.state === 'stands' && told.owner && <div style={{ marginTop: 10 }}><b>{say(CARD.owner, lang, { year })}.</b> {say(told.owner.who, lang)}{sign(told.owner)}</div>}
       {!!told.been.length && <><div style={head}>{say(now ? CARD.been : CARD.beenBy, lang, { year })}</div><ul style={list}>{told.been.map(line)}</ul></>}
       {!!told.ahead.length && <><div style={head}>{say(CARD.ahead, lang)}</div><ul style={{ ...list, opacity: 0.75 }}>{told.ahead.map(line)}</ul></>}
       {!estate && comparison}

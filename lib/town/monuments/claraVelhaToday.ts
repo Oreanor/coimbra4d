@@ -37,8 +37,33 @@ export function wheel(f:Facade,u:number,y:number,r:number,spokes:number,detail:D
   if(spokes>4) disc(.18,.22);
 }
 
+/** Where the fourth buttress of the south was torn off, between the round light and the next window: its rubble core from the cornice
+ *  down to a stump (makers-169, delcampe-2630805782), one of the marks the wall is known by. */
+function scar(f:Facade,detail:Detail) {
+  const {kit}=f,rnd=(i:number,j:number)=>{const q=Math.sin(i*91.7+j*47.3)*43758.5;return q-Math.floor(q);};
+  const [n,m]=([[8,19],[3,5],[1,1]] as const)[detail],low=5.2,high=13.05;
+  kit.material='rough';
+  if(detail===2) { f.panel(1.85,5.3,low,high,.03); return; }
+  // stones that stick out unevenly between two ragged edges
+  const p=(i:number,j:number)=>{
+    const y=low+(high-low)*j/m,rim=i===0||i===n||j===m,edge=detail===0?(rnd(i,j+70)-.5)*.5:0;
+    const u=i===0?1.85+edge:i===n?5.2+edge:1.85+3.35*(i+(rnd(i,j)-.5)*.7)/n;
+    return f.at(u,rim||j===0?y:y+(rnd(j,i)-.5)*.3,rim?.01:.08+.27*rnd(i+3,j+11)+.35*Math.max(0,1-j/4));
+  };
+  for(let i=0;i<n;i++) for(let j=0;j<m;j++) {
+    const [a,b,c,d]=[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)];
+    for(const q of (i+j)%2?[[a,b,c],[a,c,d]]:[[a,b,d],[b,c,d]]) kit.tri(q[0],q[1],q[2],f.out);
+  }
+  // the stump, a broken slope on its head
+  const [u0,u1]=[2.95,5.1],lip=6.35,top=7.25,out=.95;
+  f.block(u0,u1,low-.1,lip-.25,0,out);
+  const r=detail===0?5:1,q=(i:number,k:number)=>f.at(u0+(u1-u0)*i/r,[lip-.25,lip+.15+.25*rnd(i,5),top+.3*rnd(i,9)][k],[out,out*.62,.05][k]);
+  for(let i=0;i<r;i++) for(let k=0;k<2;k++) kit.quad(q(i,k),q(i+1,k),q(i+1,k+1),q(i,k+1),f.out.clone().add(up));
+  for(const i of [0,r]) for(let k=0;k<2;k++) kit.quad(f.at(i?u1:u0,low,[out,out*.62,.05][k]),f.at(i?u1:u0,low,[out,out*.62,.05][k+1]),q(i,k+1),q(i,k),f.at(i?1:-1,0,0).sub(f.at(0,0,0)));
+}
+
 /** `then`: before the works of the 1930s. */
-function nave(kit:MeshKit,s:number,foot:number,detail:Detail,then=false) {
+export function nave(kit:MeshKit,s:number,foot:number,detail:Detail,then=false) {
   const f=facade(kit,s*half,-length/2,s,0),south=s>0;
   const gate=hole(south?-1:-2*bay,south?2:2.4,.64,south?5.24:5.94,south?1.54:1.75);
   const lights=[];
@@ -67,15 +92,29 @@ function nave(kit:MeshKit,s:number,foot:number,detail:Detail,then=false) {
     for (const sign of [-1,1]) f.surround({u:w.u+sign*.49,half:.396,
       y0:w.spring-.19,spring:w.spring-.19,rise:.69},.102,-.17,8,false);
   }
-  const piers=Array.from({length:8},(_,i)=>Math.max(-length/2+.5,Math.min(length/2-.5,(i-3.5)*bay)));
   kit.material='stoneOld';
-  props(f,piers,1.16,1.08,foot,13.2,detail);
-  if(detail===0) props(f,piers,1.46,1.38,foot,6.37,detail);
+  if(south) {
+    // Macedo, fig. 36: three broad buttresses beside the bell wall. The fourth, between the round light and the next window,
+    // is a scar of rubble over a stump, so already in the photographs of 1940-60; when it fell is not known.
+    const piers=[-16.75,10.95,17.95,...then?[4.05]:[]];
+    props(f,piers,2.05,1.08,foot,13.2,detail);
+    if(detail===0) props(f,piers,2.45,1.38,foot,7.7,detail);
+    if(!then) {
+      f.block(1.95,5.75,foot,5.2,0,1.2);
+      scar(f,detail);
+      kit.material='stoneOld';
+    }
+  } else {
+    const piers=Array.from({length:8},(_,i)=>Math.max(-length/2+.5,Math.min(length/2-.5,(i-3.5)*bay)));
+    props(f,piers,1.16,1.08,foot,13.2,detail);
+    if(detail===0) props(f,piers,1.46,1.38,foot,6.37,detail);
+  }
   corbels(f,-length/2,length/2,eaves-.45,detail,{step:.7,d:.28,h:.33});
 }
 
-/** `silt`: how high the ground stands before the west wall in the years before the 1930s. */
-function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number) {
+/** `silt`: how high the ground stands before the west wall in the years before the 1930s.
+ *  `propped`: the west front between the works of 1934-35 and the dig, a rough buttress on each side of an open round light. */
+export function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number,propped=false) {
   const then=silt!==undefined;
   const z=west?0:-length,n=west?1:-1,f=facade(kit,0,z,0,n);
   kit.material='stoneOld';
@@ -86,6 +125,9 @@ function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number) 
     pierced(f,-half,half,foot,eaves,[door],detail,{trim:'stone',back:'door'});
     kit.material='stoneOld';
     props(f,[-3.8,3.8],2.05,.5,foot,10,detail);
+  } else if(west && propped) {
+    f.panel(-half,half,foot,eaves,0);
+    props(f,[-3.65,3.65],1.6,1.15,foot,10.3,detail);
   } else if(west) {
     f.panel(-half,half,foot,eaves,0);
     kit.material='stone';
@@ -96,7 +138,7 @@ function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number) 
     f.panel(-half,half,foot,eaves,0);
     for(const s of [-1,1]) {
       kit.material='dark';
-      f.fill(hole(s*3.59,.66,12.61,14.68,.37),.19,7);
+      f.fill(hole(s*3.59,.66,12.61,14.68,.37),.19,detail===2?4:7);
     }
   } else {
     const gate=hole(0,5.9,.26,10.22,2.89);
@@ -104,13 +146,15 @@ function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number) 
     hood(f,gate,.61,.12,detail,'stone',true);
     for(const s of [-1,1]) {
       kit.material='dark';
-      f.fill(hole(s*3.59,.66,12.61,14.68,.37),.19,7);
+      f.fill(hole(s*3.59,.66,12.61,14.68,.37),.19,detail===2?4:7);
     }
   }
   kit.material='stoneOld';
   kit.tri(f.at(-half,eaves,0),f.at(half,eaves,0),f.at(0,west?19.06:18.47,0),f.out);
   props(f,[-half+.44,half-.44],1.28,.73,foot,11.38,detail);
-  wheel(f,0,west?11.27:13.12,west?2.08:1.06,west&&!then?4:8,detail);
+  // the south one stands out past the side wall, where no buttress of that wall covers its back
+  kit.quad(v3(half-.05,foot,z),v3(half+.2,foot,z),v3(half+.2,11.38,z),v3(half-.05,11.38,z),v3(0,0,-n));
+  wheel(f,0,west?11.27:13.12,west?2.08:1.06,west&&!then?(propped?0:4):8,detail);
   kit.material='stone';
   const top=west?19.06:18.47;
   for(const s of [-1,1]) {
@@ -124,7 +168,8 @@ function gable(kit:MeshKit,west:boolean,foot:number,detail:Detail,silt?:number) 
   latin(kit,0,z,top,west?2.07:2.23,detail);
 }
 
-function roof(kit:MeshKit,detail:Detail) {
+/** `lights`: the long roof lights of today; before them a plastered wall stood under the eaves of the middle roof. */
+export function roof(kit:MeshKit,detail:Detail,lights=true) {
   // The two long roof lights sit below the central pitches. The side
   // aisles retain shallower slopes. Coordinates are DGT 2024 section fits.
   for(const s of [-1,1]) {
@@ -134,6 +179,12 @@ function roof(kit:MeshKit,detail:Detail) {
       kit.quad(v3(x,y,0),v3(x,y,-length),v3(u,v,-length),v3(u,v,0),up);
     };
     strip(-.59,17.64,a,15.48,'tileOld');
+    if(!lights) {
+      kit.material='plaster';
+      kit.quad(v3(a,14.8,0),v3(a,14.8,-length),v3(a,15.48,-length),v3(a,15.48,0),v3(s,0,0));
+      strip(a,14.9,s*9.91,13.68,'tileOld');
+      continue;
+    }
     kit.material='stoneOld';
     kit.quad(v3(a,14.15,0),v3(a,14.15,-length),v3(a,15.48,-length),v3(a,15.48,0),v3(s,0,0));
     strip(a,14.15,b,14.17,'glassRoof');
@@ -147,7 +198,7 @@ function roof(kit:MeshKit,detail:Detail) {
   kit.beam(v3(-.59,17.64,0),v3(-.59,17.64,-length),.19,.16,up);
 }
 
-function belfry(kit:MeshKit,foot:number,detail:Detail) {
+export function belfry(kit:MeshKit,foot:number,detail:Detail) {
   const z=-17.31,top=20.58,peak=25.91,w=3.14;
   const arch=hole(0,2.1,17.51,21.14,1.48);
   // The gable keeps under its coping: the coping falls from the peak to top-.25 at 3.58 m from the middle.
@@ -164,7 +215,8 @@ function belfry(kit:MeshKit,foot:number,detail:Detail) {
     for(const s of [-1,1]) kit.quad(f.at(s*shoulder,foot,0),f.at(s*w,foot,0),f.at(s*w,under(w),0),f.at(s*shoulder,head,0),f.out);
     if(sign>0) {
       kit.material='dark';
-      f.panel(-.19,.19,8.74,9.98,.025);
+      // the two lights of its stair and the door at its foot (Macedo, fig. 36)
+      for(const [u,w,y0,y1] of [[1.2,.37,10.5,11.6],[1.2,.37,6.3,8.4],[1.7,.38,.1,2.3]]) f.panel(u-w,u+w,y0,y1,.025);
     }
   }
   for(const sign of [-1,1]) {
@@ -181,7 +233,7 @@ function belfry(kit:MeshKit,foot:number,detail:Detail) {
   }
 }
 
-function openChapels(kit:MeshKit,foot:number) {
+export function openChapels(kit:MeshKit,foot:number) {
   // Macedo, fig. 19. Keep the low window sills beneath the broken jambs.
   for(const [x,r,depth,top] of [[0,3.54,9.15,11.22],[-6.59,2.5,6.66,7.52],[6.59,2.47,6.45,7.34]]) {
     const chain=[[x-r,0],[x-r,depth-2.21],[x-r*.51,depth],[x+r*.48,depth],[x+r,depth-2.21],[x+r,0]];

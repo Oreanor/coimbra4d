@@ -17,8 +17,9 @@ import { clamp, pathOf } from '../walls.ts';
 /** `two`: where along the line there are two tracks, metres from its start, or from its end if below nought. `apron`: a cobbled link over the last metres. */
 export type Section = {
   line: P[]; two?: [number, number][]; apron?: boolean; /** between the heads, m; none: the metre of the tram */ gauge?: number;
+  /** the paint of its posts; none: black */ paint?: string; /** tall thick posts on a shoe of concrete, by themselves, m high */ stout?: { at: P; high: number }[]; /** those of its posts that stand on such a shoe */ shod?: P[];
   /** For the wires (tramWires.ts): posts set out by hand, `bare`: no others; `low`: [x, z, radius, height] where the wire goes down to pass under an arch. */
-  posts?: P[]; /** which of them have a white band */ stops?: P[]; /** places [x, z, radius] with no post but those */ off?: [number, number, number][]; /** posts in an open place between two lines, with a pair of globes each, and where their wires go to */ twins?: { at: P; to: P[] }[]; bare?: boolean; /** the posts painted white */ pale?: boolean; /** street lamps on arms of those posts */ heads?: P[]; /** trolleybuses went here too, in the sense of the line or along one of their own: how far to the left of it the middle of their two wires hangs at its start and at its end, m */ bus?: { line?: P[]; off: [number, number] }; /** wires from post to post even over one track */ pair?: boolean; /** posts only on the side of this place */ toward?: P; /** and so far from the middle of the track, not at the kerb, m */ beside?: number; low?: [number, number, number, number][];
+  posts?: P[]; /** the electric mains on these posts as well (mains1960.ts) */ mains?: 'rows' | 'arms'; /** which of them have a white band */ stops?: P[]; /** places [x, z, radius] with no post but those */ off?: [number, number, number][]; /** posts in an open place between two lines, with a pair of globes each, and where their wires go to */ twins?: { at: P; to: P[] }[]; bare?: boolean; /** the posts painted white */ pale?: boolean | P[]; /** street lamps on arms of those posts */ heads?: P[]; /** those posts hold the wire on an arm over the roadway, as the others do */ arms?: boolean; /** how far off a track may be that hangs from one of them, m; none: 16 */ span?: number; /** trolleybuses went here too, in the sense of the line or along one of their own: how far to the left of it the middle of their two wires hangs at its start and at its end, m */ bus?: { line?: P[]; off: [number, number] }; /** wires from post to post even over one track */ pair?: boolean; /** posts only on the side of this place */ toward?: P; /** and so far from the middle of the track, not at the kerb, m */ beside?: number; low?: [number, number, number, number][];
 };
 /** The posts with two globes before the garden of Sá da Bandeira: portugal-301 (1935) has them in the middle of the open
  * ground, 38 m from one to the other, and none at the kerbs beside them. How far along they stood is a guess, good to 10 m. */
@@ -67,6 +68,8 @@ export function trainSections({ id }: Pick<Street, 'id'>): Section[] {
   }
   return [];
 }
+/** Line 2 over the bridge of Água de Maias, which lays these rails itself (maiasBridge.ts); [x, z] of the map. */
+export const MAIAS_TRACK: P[] = [[-1016, -1023], [-1056, -1095], ...bend([-1056, -1095], [-1096, -1167], [-1101.5, -1182], 25), [-1101.5, -1182]];
 /** The tracks in a street, by its id; none in the others. */
 export function tramSections({ id, line }: Pick<Street, 'id' | 'line'>): Section[] {
   switch (id) {
@@ -99,6 +102,9 @@ export function tramSections({ id, line }: Pick<Street, 'id' | 'line'>): Section
     }
     case 'rua-da-figueira-da-foz-1845':
       return [{ line: along(line, [-570.4, -642.3], line.at(-1)!) }];
+    // over the bridge of Água de Maias it lays them itself (maiasBridge.ts), and from there they go on to the old station
+    case 'estrada-do-porto':
+      return [{ line: along(line, line[0], [-1173.6, -1632]) }];
     case 'caminho-de-santa-justa':
       return [{ line: [[-548.6, -615.4], [-559.9, -631.8], ...bend([-559.9, -631.8], [-575.3, -647.2], [-619, -598], 12), [-619, -598], ...bend([-619, -598], [-640.5, -568.1], [-650, -575], 11), [-650, -575]] }];
     // Praça 8 de Maio – Praça da República – Arcos do Jardim: lines 1, 3, 4, 6
@@ -160,7 +166,7 @@ export function tramSections({ id, line }: Pick<Street, 'id' | 'line'>): Section
         { line: [[962, -488.2], [985.2, -491.4], [1008, -488.6], [1035, -490.7], [1052, -497], [1076, -520.6], [1085, -535.4]] },
         { line: [[1051.8, -473.1], [1060.5, -495], [1076, -520.6]] },
       ];
-    case 'caminho-dos-olivais':
+    case 'caminho-dos-olivais': case 'caminho-dos-olivais-1900': case 'caminho-dos-olivais-1960':
       return [{ line: [...along(line, [1076, -520.6], [1570, -840.6]), [1586, -843], [1603, -839.5], [1613.2, -841.1], [1628, -847.6]] }];
     case 'caminho-dos-olivais-igreja-1900': // to the foot of the church of Santo António
       return [{ line: along(line, [1628, -847.6], [1758.2, -926.5]) }];
@@ -172,7 +178,9 @@ export function tramSections({ id, line }: Pick<Street, 'id' | 'line'>): Section
     case 'rua-doutor-antonio-jose-de-almeida':
       return [{ line: along(line, CONCHADA.at(-1)!, [-17.2, -489.6]) }];
     case 'rua-antonio-jose-de-almeida':
-      return [{ line: along(line, [-17.2, -489.6], [962, -488.2]), two: [[575, 660]] }];
+      return [{ line: along(line, [-17.2, -489.6], line.at(-1)!) }];
+    case 'rua-antonio-jose-de-almeida-2': // wider from here on (ticket 1271)
+      return [{ line: along(line, line[0], [962, -488.2]), two: [[58.5, 143.5]] }];
     // line 3, Penedo da Saudade and Cumeada
     case 'avenida-marnoco-e-sousa':
       return [{ line: [[519, 596], ...bend([519, 596], [528.9, 644.5], [655, 571.2], 12), ...along(line, [566, 623], [951.9, 262.9]), [959.7, 250.2], [968, 233.5]] }];

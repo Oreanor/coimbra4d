@@ -1,0 +1,227 @@
+{
+ "id": "cais-das-ameias",
+ "kind": "other",
+ "name": {
+  "en": "Ameias Quay",
+  "pt": "Cais das Ameias",
+  "ru": "Набережная Амейаш"
+ },
+ "also": [
+  "Cais Novo"
+ ],
+ "at": [
+  -8.43217,
+  40.208606
+ ],
+ "atSure": "sure",
+ "stands": "gone",
+ "from": 1837,
+ "to": 1888,
+ "short": {
+  "en": "For a century the town asked for a wall against the river. When the quay was built at last, its walls stood on wooden piles cut too high, and the river came in by the drain.",
+  "pt": "Durante um século a cidade pediu um muro contra o rio. Quando por fim se fez o cais, os muros assentavam em estacas cortadas alto demais, e o rio entrava pelo cano.",
+  "ru": "Целый век город просил стену от реки. Когда набережную наконец построили, её стены стояли на сваях, срезанных слишком высоко, и река входила через сточную трубу."
+ },
+ "life": [
+  {
+   "year": 1725,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "The place is called Ameias already. A lane runs from Rua do Poço to the river, and on 12 September the council lets it to a private man. Somebody had objected, because of the floods.",
+    "pt": "O sítio já se chama Ameias. Uma azinhaga vai da Rua do Poço ao rio, e a 12 de setembro a Câmara afora-a a um particular. Houve quem reclamasse, por causa das inundações.",
+    "ru": "Место уже зовётся Амейаш. От улицы Посу к реке идёт переулок, и 12 сентября совет сдаёт его частному лицу. Кто-то возражал из-за наводнений."
+   }
+  },
+  {
+   "year": 1837,
+   "what": "built",
+   "patron": "Câmara de Coimbra",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "In June the town timidly begins to raise the bank, probably without a proper plan. Four years later the fill is carried on to the bridge.",
+    "pt": "Em junho a cidade começa timidamente a aterrar a margem, provavelmente sem um plano em regra. Quatro anos depois o aterro é alargado até à ponte.",
+    "ru": "В июне город робко начинает поднимать берег, похоже, без настоящего плана. Через четыре года насыпь доводят до моста."
+   }
+  },
+  {
+   "year": 1845,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "plan1845"
+   ],
+   "text": {
+    "en": "The survey of the town writes the name Caes das Ameias along the bank.",
+    "pt": "A planta topográfica da cidade escreve na margem o nome Caes das Ameias.",
+    "ru": "На плане города 1845 года вдоль берега подписано: Caes das Ameias."
+   }
+  },
+  {
+   "year": 1870,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 22 June the council gives the quay to the fair of São Bartolomeu, together with the square of that name and Largo da Sota.",
+    "pt": "A 22 de junho a Câmara decide que a feira de São Bartolomeu se faça no cais, na praça do mesmo nome e no Largo da Sota.",
+    "ru": "22 июня совет решает, что ярмарка Святого Варфоломея пройдёт на набережной, на одноимённой площади и на площади Сота."
+   }
+  },
+  {
+   "year": 1872,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "The new mayor, Lourenço de Almeida Azevedo, stops the works on the quays. First there must be one plan against floods for the whole bank.",
+    "pt": "O novo presidente, Lourenço de Almeida Azevedo, suspende as obras dos cais. Primeiro é preciso um plano contra as inundações para toda a margem.",
+    "ru": "Новый глава города Лоренсу де Алмейда Азеведу останавливает работы на набережных. Сначала нужен общий план защиты берега от наводнений."
+   }
+  },
+  {
+   "year": 1885,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "A railway station opens beside the quay. Until then the trains had stopped outside the town.",
+    "pt": "Abre uma estação de caminho de ferro junto ao cais. Até então os comboios paravam fora da cidade.",
+    "ru": "Рядом с набережной открывают вокзал. До этого поезда останавливались за городом."
+   }
+  },
+  {
+   "year": 1888,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "calmeiro",
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 8 May work begins on a great fill that wins 34 metres from the river. The quay goes under it. The avenue planned on top is named after the minister who set it going, Emídio Navarro.",
+    "pt": "A 8 de maio começa um grande aterro que conquista 34 metros ao rio. O cais fica por baixo. A avenida projetada por cima recebe o nome do ministro que a apoiou, Emídio Navarro.",
+    "ru": "8 мая начинают большую насыпь, которая отнимает у реки 34 метра. Набережная уходит под неё. Проспект, задуманный сверху, называют именем министра Эмидиу Наварру, который помог этой стройке."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1837,
+   "to": 1888,
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "who": {
+    "en": "The town",
+    "pt": "Câmara de Coimbra",
+    "ru": "Город"
+   },
+   "how": {
+    "en": "It raised the bank out of its own small budget.",
+    "pt": "Aterrou a margem com o seu pequeno orçamento.",
+    "ru": "Поднимал берег на свои скромные деньги."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "loureiro"
+  ],
+  "text": {
+   "en": "The quay lies under Avenida Emídio Navarro, in front of the station. The square beside it has kept the name: Largo das Ameias.",
+   "pt": "O cais está debaixo da Avenida Emídio Navarro, em frente da estação. O largo ao lado guardou o nome: Largo das Ameias.",
+   "ru": "Набережная лежит под проспектом Эмидиу Наварру, перед вокзалом. Соседняя площадь сохранила имя: Ларгу-даш-Амейаш."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "In 1889 an engineer, Adolfo Loureiro, explained to his colleagues what was wrong. One of the quay walls was also a wall of the main drain. In flood the river went in under it; in summer the sewage came out on the sand.",
+    "pt": "Em 1889 o engenheiro Adolfo Loureiro explicou aos colegas o que estava mal. Um dos muros do cais era também parede do cano mestre. Na cheia o rio entrava por baixo; no verão os esgotos saíam para o areal.",
+    "ru": "В 1889 году инженер Адолфу Лорейру объяснил коллегам, в чём беда. Одна из стен набережной служила и стенкой главного стока. В паводок река заходила под неё, а летом нечистоты вытекали на песок."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "The old lane from Rua do Poço to the water is still there, some metres down. Loureiro worked out that it lies buried under the fill.",
+    "pt": "A velha azinhaga da Rua do Poço até à água ainda lá está, alguns metros abaixo. Loureiro concluiu que ficou sepultada sob o aterro.",
+    "ru": "Старый переулок от улицы Посу к воде всё ещё там, на глубине нескольких метров. Лорейру заключил, что он погребён под насыпью."
+   }
+  }
+ ],
+ "told": {
+  "en": "Where the cars go now there was water. The river came up to the houses, and in winter it came into them. People had asked for a wall since the 18th century. In June 1837 the town began to raise the bank here, with little money and probably without a plan, and in a few years there was a quay from this place to the bridge. It did not help much. The walls stood on wooden piles, and the piles had been cut off above the low-water line. The main drain ran behind, and when the river rose it simply went in there. In summer, when the river sank, the drain emptied over the sand. In 1870 they held the fair of São Bartolomeu here. Then the railway came to the edge of the quay, and in May 1888 they started again, properly: a fill that took thirty-four metres from the Mondego. The old quay is inside it. You are standing on top.",
+  "pt": "Onde agora passam os carros havia água. O rio chegava às casas, e no inverno entrava nelas. Pedia-se um muro desde o século XVIII. Em junho de 1837 a cidade começou a aterrar aqui a margem, com pouco dinheiro e provavelmente sem plano, e em poucos anos havia cais deste sítio até à ponte. Não ajudou muito. Os muros assentavam em estacas de madeira, cortadas acima do nível da estiagem. Por detrás corria o cano mestre, e quando o rio subia entrava por ali. No verão, com o rio baixo, o cano despejava no areal. Em 1870 fez-se aqui a feira de São Bartolomeu. Depois o comboio chegou à beira do cais, e em maio de 1888 recomeçou-se, a sério: um aterro que tirou trinta e quatro metros ao Mondego. O velho cais está lá dentro. Estamos em cima dele.",
+  "ru": "Там, где теперь едут машины, была вода. Река подходила к домам, а зимой заходила внутрь. Стену просили ещё с XVIII века. В июне 1837 года город начал поднимать здесь берег, денег было мало, плана, похоже, не было вовсе, и за несколько лет набережная дотянулась отсюда до моста. Помогло это не сильно. Стены стояли на деревянных сваях, срезанных выше летнего уровня воды. Позади шёл главный сток, и в паводок река просто входила через него. Летом, когда вода спадала, сток изливался на песок. В 1870 году здесь устроили ярмарку Святого Варфоломея. Потом к краю набережной подошла железная дорога, и в мае 1888 года взялись заново, уже всерьёз: насыпь отняла у Мондегу тридцать четыре метра. Старая набережная внутри неё. Мы стоим сверху."
+ },
+ "looks": [
+  {
+   "from": 1837,
+   "to": 1888,
+   "sure": "scholar",
+   "src": [
+    "calmeiro",
+    "plan1845"
+   ],
+   "text": "A raised bank held by a masonry wall, from Largo das Ameias up to the bridge; steps led from the old level to the raised square (seen in Fillon’s photograph of about 1860, as Calmeiro describes it). The wall stood on a grid of timber piles and was shared with the main drain."
+  }
+ ],
+ "open": [
+  "How far the quay of 1837 reached down the river: the plan of 1845 writes the name by Largo das Ameias only.",
+  "The old quay walls may still be in the ground under the avenue; no excavation is known to us."
+ ],
+ "sources": [
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra)",
+   "year": 2014,
+   "page": "PDF pp. 207-208 (notes 546-547), 242, 248-250",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra, volumes I (1960) and II (1964)",
+   "year": 1964,
+   "page": "I, pp. 214, 337-338; II, pp. 222, 409",
+   "read": "pages",
+   "file": "newdocs/loureiro.md"
+  },
+  {
+   "id": "plan1845",
+   "author": "Isidoro Emílio Baptista",
+   "title": "Planta topográfica da cidade de Coimbra",
+   "year": 1845,
+   "page": "the name by Largo das Ameias",
+   "read": "pages",
+   "file": "library/unknown/images/owner-2026-12-25/plans/plans-1845-baptista-whole-plan.jpg"
+  }
+ ]
+}

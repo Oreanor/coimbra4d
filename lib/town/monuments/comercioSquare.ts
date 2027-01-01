@@ -41,14 +41,14 @@ function lamp(kit: MeshKit, [x, z]: P, arm: number, y: number, detail: Detail) {
   }
 }
 /** The pillar box of the post: a drum on a stouter foot, a flat cap that stands out, a slot under it and the plate of the door. */
-function pillarBox(kit: MeshKit, [x, z]: P, y: number, detail: Detail) {
+export function pillarBox(kit: MeshKit, [x, z]: P, y: number, detail: Detail, colour: MeshKit['material'] = 'brickRed', [nx, nz]: P = [1, 0]) {
   const n = detail ? 6 : 16;
-  kit.material = 'brickRed';
+  kit.material = colour;
   turned(kit, x, z, detail ? [[0.21, y - 0.05], [0.19, y + 0.45], [0.19, y + 1.45], [0.26, y + 1.47], [0.24, y + 1.53], [0, y + 1.56]]
     : [[0.215, y - 0.05], [0.215, y + 0.4], [0.195, y + 0.44], [0.19, y + 1.2], [0.2, y + 1.22], [0.2, y + 1.25], [0.19, y + 1.27], [0.19, y + 1.44], [0.215, y + 1.46], [0.26, y + 1.47], [0.265, y + 1.5], [0.25, y + 1.53], [0.12, y + 1.555], [0, y + 1.56]], n);
   if (detail) return;
-  // it looks to the houses in the east
-  const f = facade(kit, x + 0.186, z, 1, 0);
+  // (that of Praça do Comércio looks to the houses in the east)
+  const f = facade(kit, x + 0.186 * nx, z + 0.186 * nz, nx, nz);
   f.block(-0.11, 0.11, y + 0.52, y + 1.12, 0, 0.02);
   f.block(-0.09, 0.09, y + 1.36, y + 1.39, 0, 0.035); kit.material = 'iron'; f.panel(-0.075, 0.075, y + 1.315, y + 1.35, 0.012);
 }

@@ -91,7 +91,7 @@ test('the slope keeps the recorded openings and the side glazing stays empty',()
   const face=(no:number,k=0)=>openings(new MeshKit(),house(no),2026)[k].floors;
   assert.deepEqual(face(651).map(r=>r.length),[8,8]);
   assert.deepEqual(face(651)[0].map(o=>o.pane==='door'),[false,false,false,true,true,false,false,false]);
-  assert.deepEqual(face(1112,5)[0].map(o=>o.pane),['door','shop','shop','shop','door','casement']);
+  assert.deepEqual(face(1112,5)[0].map(o=>o.pane),['door','casement','casement','casement','door','casement']); // (ticket 1310: windows of three lights, not shop glass, as the survey of these walls has them)
   assert.ok(face(1112,5)[0].every(o=>!o.shopfront?.display && !o.awning));
   assert.deepEqual(face(2209,4).map(r=>r.length),[0,4,4]); // (ticket 590: four axes over a basement, off the panorama of June 2026)
   assert.deepEqual(face(1977,4).map(r=>r.length),[4,4]); // (ticket 560: four axes, off the panorama of June 2026)

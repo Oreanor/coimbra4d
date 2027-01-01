@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
-import { gardenSeeds, gardenWalls } from '../lib/town/gardens1149.ts';
+import { gardenCorners, gardenSeeds, gardenWalls } from '../lib/town/gardens1149.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import type { House } from '../lib/town/city.ts';
 import { openings } from '../lib/town/houses.ts';
@@ -19,6 +19,11 @@ test('every wall is drawn in finishes of the palette and without broken numbers'
     const parts = built(seed, detail); assert.ok(faces(parts) > 10, `${seed} at ${detail}`);
     for (const [finish, p] of parts) { assert.ok(finish in PALETTE, `${seed}: ${finish}`); assert.ok(p.every(Number.isFinite), `${seed}: ${finish}`); }
   }
+});
+
+test('every wall keeps to the line it was surveyed on', () => { // (the deepest, a slab over a gate, goes back two metres)
+  for (const seed of gardenSeeds) { const c = gardenCorners(seed), lo = [0, 1].map(k => Math.min(...c.map(p => p[k])) - 2.1), hi = [0, 1].map(k => Math.max(...c.map(p => p[k])) + 2.1);
+    for (const [finish, p] of built(seed, 0)) for (let i = 0; i < p.length; i += 6) assert.ok(p[i] > lo[0] && p[i] < hi[0] && p[i + 2] > lo[1] && p[i + 2] < hi[1], `${seed} ${finish}: ${p[i].toFixed(1)} ${p[i + 2].toFixed(1)}`); }
 });
 
 test('farther off the walls are simpler', () => {

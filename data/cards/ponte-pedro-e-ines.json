@@ -1,0 +1,162 @@
+{
+ "id": "ponte-pedro-e-ines",
+ "kind": "bridge",
+ "name": {
+  "en": "Pedro and Inês footbridge",
+  "pt": "Ponte Pedro e Inês",
+  "ru": "Мост Педру и Инеш"
+ },
+ "also": [
+  "Ponte pedonal Pedro e Inês"
+ ],
+ "at": [
+  -8.424356,
+  40.19891
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 2006,
+ "short": {
+  "en": "A footbridge whose two halves do not meet in a line. It bears the names of the lovers whose story belongs to this river.",
+  "pt": "Uma ponte pedonal cujas duas metades não se encontram em linha reta. Tem o nome dos amantes cuja história é deste rio.",
+  "ru": "Пешеходный мост, две половины которого не сходятся на одной прямой. Он носит имена влюблённых, чья история связана с этой рекой."
+ },
+ "life": [
+  {
+   "year": 2006,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "mota",
+    "atlas",
+    "park"
+   ],
+   "master": "António Adão da Fonseca, Cecil Balmond",
+   "text": {
+    "en": "The bridge is finished in the autumn. It joins the two banks of the new park by the river.",
+    "pt": "A ponte fica pronta no outono. Une as duas margens do novo parque junto ao rio.",
+    "ru": "Осенью мост закончен. Он соединяет два берега нового парка у реки."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2026,
+  "sure": "press",
+  "src": [
+   "wiki",
+   "en"
+  ],
+  "text": {
+   "en": "People cross it on foot and by bicycle. In the middle it widens into a small square with a floor of wood.",
+   "pt": "Atravessa-se a pé e de bicicleta. A meio alarga-se numa pequena praça com chão de madeira.",
+   "ru": "По нему ходят пешком и ездят на велосипеде. Посередине он расширяется в маленькую площадь с деревянным полом."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "trindade",
+    "figueiredo"
+   ],
+   "text": {
+    "en": "The names are older than the bridge by six and a half centuries. Inês de Castro was put to death on 7 January 1355 in the palace by Santa Clara, and in April 1361 Pedro, now king, had her carried to Alcobaça.",
+    "pt": "Os nomes são seis séculos e meio mais velhos do que a ponte. Inês de Castro foi morta a 7 de janeiro de 1355 no paço junto a Santa Clara, e em abril de 1361 Pedro, já rei, mandou levá-la para Alcobaça.",
+    "ru": "Имена старше моста на шесть с половиной веков. Инеш де Каштру убили 7 января 1355 года во дворце у монастыря Санта-Клара, а в апреле 1361 года Педру, уже король, велел перевезти её в Алкобасу."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "en"
+   ],
+   "text": {
+    "en": "People here call it the bridge that does not meet. Each half is shifted to the side, and yet each of them holds up the other.",
+    "pt": "Há quem lhe chame a ponte que não se encontra. Cada metade está desviada para o seu lado, e no entanto cada uma segura a outra.",
+    "ru": "Здесь его называют мостом, который не сходится. Каждая половина сдвинута в сторону, и всё же они держат друг друга."
+   }
+  }
+ ],
+ "told": {
+  "en": "The bridge has the names of two lovers. Prince Pedro loved Inês de Castro, and in January 1355 his father the king had her killed, here in Coimbra, on the left bank. When Pedro became king he had her body carried to Alcobaça. Now walk on. You come from one bank and see that the other half is not in front of you but a little to the side. It looks as if the builders had missed each other. In the middle the two halves pass side by side, and there is room to stop, sit and look at the town. The engineer António Adão da Fonseca and the designer Cecil Balmond made it so. The railings are of glass, yellow, blue, green and pink.",
+  "pt": "A ponte tem os nomes de dois apaixonados. O infante D. Pedro amava Inês de Castro, e em janeiro de 1355 o rei, seu pai, mandou matá-la aqui em Coimbra, na margem esquerda. Quando Pedro foi rei, mandou levá-la para Alcobaça. Agora avance. Quem vem de uma margem vê que a outra metade não está à sua frente, mas um pouco ao lado. Parece que os construtores se desencontraram. A meio as duas metades passam lado a lado, e há lugar para parar, sentar-se e olhar a cidade. Assim a fizeram o engenheiro António Adão da Fonseca e o projetista Cecil Balmond. As guardas são de vidro, amarelo, azul, verde e rosa.",
+  "ru": "Мост носит имена двух влюблённых. Принц Педру любил Инеш де Каштру, и в январе 1355 года король, его отец, велел её убить, здесь, в Коимбре, на левом берегу. Став королём, Педру приказал перевезти её в Алкобасу. А теперь идите вперёд. Идёшь с одного берега и видишь, что вторая половина не перед тобой, а чуть в стороне. Кажется, будто строители промахнулись. Посередине половины проходят бок о бок, и там можно остановиться, посидеть и посмотреть на город. Так задумали инженер Антониу Адан да Фонсека и проектировщик Сесил Балмонд. Перила стеклянные, жёлтые, синие, зелёные и розовые."
+ },
+ "looks": [
+  {
+   "from": 2006,
+   "sure": "press",
+   "src": [
+    "wiki",
+    "en"
+   ],
+   "text": "Slim bridge about 275 m long and 4 m wide, of steel and concrete on flat metal arches of unequal span, the largest 110 m. The line breaks in the middle: the two halves lie side by side and make a square 8 m wide. Wooden floor. Railings of laminated glass, yellow, blue, green and pink."
+  }
+ ],
+ "open": [
+  "Portuguese Wikipedia gives 2006 in its text and 2007 in its table, the English one 2007; the dissertation of Mota and the blog say 2006.",
+  "The story of Pedro and Inês is told here in its common form, not after one source.",
+  "The length is 274.5 m in the Portuguese page and 180 m in the English one; perhaps one counts the ramps."
+ ],
+ "sources": [
+  {
+   "id": "trindade",
+   "author": "S. D. Trindade; L. I. Gambini",
+   "title": "Mosteiro de Santa Clara-a-Velha (as quoted by the blog A'Cerca de Coimbra)",
+   "page": "pp. 27-28",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171649/https://acercadecoimbra.blogs.sapo.pt/coimbra-morte-de-ines-de-castro-e-28973",
+   "read": "quoted",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-morte-de-ines-de-castro-e-28973.html"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 93, 105-107",
+   "url": "https://archive.org/download/coimbraantigaemo00figu/coimbraantigaemo00figu_djvu.txt",
+   "read": "pages",
+   "file": "library/coimbra/web/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "mota",
+   "author": "Rui Miguel Sousa Mota",
+   "title": "Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation",
+   "year": 2019,
+   "page": "pp. 8-9",
+   "read": "pages",
+   "file": "library/coimbra/dissertations/mota-2019/mota-2019-estudo-sedimentologico-de-2-sondagens-executadas-em-2019-mota.pdf"
+  },
+  {
+   "id": "atlas",
+   "author": "Paulo Peixoto and João Paulo Cardielos (eds.)",
+   "title": "A água como património, chapter Mondego, o surdo murmúrio do rio",
+   "page": "pp. 103-104",
+   "read": "pages",
+   "file": "library/coimbra/texts/dluc-11089028/text.txt"
+  },
+  {
+   "id": "park",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: Parque Verde do Mondego",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171925/https://acercadecoimbra.blogs.sapo.pt/coimbra-parque-verde-do-mondego-119965",
+   "read": "whole",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-parque-verde-do-mondego-119965.html"
+  },
+  {
+   "id": "wiki",
+   "title": "Wikipédia: Ponte Pedro e Inês (version of 26 September 2026)",
+   "url": "https://pt.wikipedia.org/wiki/Ponte_Pedro_e_In%C3%AAs",
+   "read": "whole",
+   "closed": "read from the open page as it stands; no copy is kept in the library"
+  },
+  {
+   "id": "en",
+   "title": "Wikipedia: Pedro e Inês bridge (version of 15 August 2026)",
+   "url": "https://en.wikipedia.org/wiki/Pedro_e_In%C3%AAs_bridge",
+   "read": "whole",
+   "closed": "read from the open page as it stands; no copy is kept in the library"
+  }
+ ]
+}

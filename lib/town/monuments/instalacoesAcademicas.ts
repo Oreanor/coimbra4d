@@ -1,10 +1,13 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { academicGarden } from './academicGarden.ts';
+import { academicWorks, rehearsalStart, theatreStart } from './academicWorks.ts';
 import { facade, footOf, v3, type Detail, type Facade, type MeshKit } from './modernParts.ts';
 
 // Pessoa & Manta, Instalações Académicas. Elevations and floor plans in Constantino,
 // PDF pp. 337–341. Each wing has its own ground datum on the sloping streets.
+// In 1960 the theatre and the rehearsal rooms are still a building site: academicWorks.ts.
+const OPENED = 1961;
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 
 function box(kit: MeshKit, material: string, l: number, r: number, back: number, front: number, y: number, top: number) {
@@ -135,8 +138,9 @@ function theatreFront(kit: MeshKit, foot: number, detail: Detail) {
 }
 
 /** The auditorium narrows towards the stage. Its two flanks have nine sloping bays each. */
-const gilVicente: Builder = (kit, it, ground, detail) => {
+const gilVicente: Builder = (kit, it, ground, detail, year) => {
   const foot = footOf(ground, [-14.4, -43.6, 17, -3.1]);
+  if (year < OPENED) return theatreStart(kit, ground, foot, detail);
   theatreFront(kit, foot, detail);
   const u = (t: number) => 14.4 - 6.72 * t, z = (t: number) => -3.1 - 36.9 * t, h = (t: number) => 11.05 - 1.84 * t;
   for (const s of [-1, 1]) {
@@ -194,9 +198,10 @@ const gilVicente: Builder = (kit, it, ground, detail) => {
 };
 
 /** Seven shallow concrete vaults between the theatre and Rua Padre António Vieira. */
-const rehearsalRooms: Builder = (kit, it, ground, detail) => {
+const rehearsalRooms: Builder = (kit, it, ground, detail, year) => {
   const half = it.size[0] / 2, span = half * 2 / 7, eaves = 6.27;
   const foot = footOf(ground, [-half, -16.8, half, 0]);
+  if (year < OPENED) return rehearsalStart(kit, half, foot, detail);
   const street = facade(kit, 0, 0, 0, 1), garden = facade(kit, 0, -12.1, 0, -1);
   box(kit, 'marble', -half, half, -12.1, 0, foot, eaves);
   panes(street, -half, half, 1.05, 1.76, 35, detail);
@@ -508,7 +513,13 @@ const academicDining: Builder = (kit, _it, ground, detail) => {
 };
 
 // Nine shallow vaults beyond the kitchen bay. The street climbs against
-// the stone base. On the other side the top floor overhangs the middle one.
+// the stone base. On the other side the top floor overhangs an open gallery:
+// Silva 2018, figs. 5.34 (13 May 1960), 5.35 and 5.36, PDF pp. 295 and 298.
+// The camera of fig. 5.34, solved from 33 measures with 5 px left over in 1873:
+// the wall of the gallery 2 m behind the top floor, its first post 2 m from the
+// end by the theatre, that corner open for 4 m or more behind the wall. The rail
+// stands 1.4 m beyond the top floor there and 0.65 m in fig. 5.36: 1 m is drawn.
+const GALLERY = 2, GARDEN_FACE = 0.3, DECK_EDGE = 1, BLANK = 2, OPEN = 6.2;
 const academicOliveira: Builder = (kit, it, ground, detail) => {
   const w = it.size[0] / 2, depth = it.size[1], l = -20.9, pitch = (w - l) / 9;
   const foot = footOf(ground, [-w, -depth, w, 0]), eaves = 10.83;
@@ -520,14 +531,44 @@ const academicOliveira: Builder = (kit, it, ground, detail) => {
   if (!detail) ashlar(street, -w, l, 4.35, 9.32);
   // Garden windows of the old gymnasium, a recessed gallery, and glazed
   // rooms above. The longitudinal support piers run past the two lower levels.
-  box(kit, 'limeCream', l, w, -depth + 0.22, 0, foot, 3.35);
-  box(kit, 'marble', l, w, -depth + 1.33, 0, 3.35, 6.73);
+  const past = w + 3.2, rail = -depth - DECK_EDGE + 0.06;
+  box(kit, 'limeCream', l, w, -depth - GARDEN_FACE, 0, foot, 3.35);
+  box(kit, 'marble', w, past, -depth - GARDEN_FACE, -depth + OPEN, foot, 3.35);
+  box(kit, 'limeGrey', l, past, -depth - DECK_EDGE, -depth + OPEN, 3.18, 3.4);
+  box(kit, 'white', l, w - BLANK, -depth + GALLERY, 0, 3.35, 6.73);
+  box(kit, 'white', w - BLANK, w, -depth + OPEN, 0, 3.35, 6.73);
   box(kit, 'brick', l, w, -depth, 0, 6.73, eaves);
-  box(kit, 'concrete', l, w, -depth - 0.05, 0.1, 6.59, 6.97);
-  const bayWindow = facade(kit, 0, -depth + 1.33, 0, -1);
-  const low = facade(kit, 0, -depth + 0.22, 0, -1);
+  box(kit, 'white', l, w, -depth - 0.05, 0.1, 6.59, 6.97);
+  const bayWindow = facade(kit, 0, -depth + GALLERY, 0, -1);
+  const low = facade(kit, 0, -depth - GARDEN_FACE, 0, -1);
+  // The corner by the theatre: a blank end above, squared stone with two small openings below.
+  kit.material = 'white';
+  yard.panel(-w, -w + BLANK, 6.97, eaves, 0.03);
+  box(kit, 'marble', w - BLANK, past, -depth - GARDEN_FACE - 0.02, -depth - GARDEN_FACE, foot, 3.18);
+  if (!detail) {
+    // Large slabs, unlike the even courses towards the street.
+    kit.material = 'limeSmoke';
+    for (let j = 0; j < 4; j++) {
+      const y = 2.38 - 0.8 * j;
+      low.panel(-past, -w + BLANK, y - 0.009, y + 0.009, 0.03);
+      for (let x = -past + (j % 2 ? 0.7 : 1.3); x < -w + BLANK; x += 1.35) low.panel(x - 0.009, x + 0.009, y, y + 0.8, 0.03);
+    }
+    kit.material = 'dark';
+    for (const x of [w + 1.7, w]) low.panel(-x - 0.16, -x + 0.16, 2.44, 2.76, 0.045);
+  }
+  if (detail < 2) {
+    kit.material = 'ironWhite';
+    for (const y of detail ? [4.4] : [3.52, 4.4]) kit.beam(v3(l, y, rail), v3(past, y, rail), 0.045, 0.045, UP, [true, true]);
+    const fence = facade(kit, 0, rail, 0, -1), many = detail ? 30 : 240;
+    for (let j = 0; j <= many; j++) {
+      const x = -past + (past - l) * j / many, half = detail ? 0.03 : 0.012;
+      fence.panel(x - half, x + half, 3.4, 4.4, 0);
+    }
+  }
   const end = facade(kit, w, 0, 1, 0);
-  box(kit, 'limeGrey', w - 0.08, w + 0.05, -depth, 0, foot, eaves);
+  box(kit, 'limeGrey', w - 0.08, w + 0.05, -depth, 0, foot, 3.2);
+  box(kit, 'limeGrey', w - 0.08, w + 0.05, -depth + OPEN, 0, 3.2, 6.6);
+  box(kit, 'limeGrey', w - 0.08, w + 0.05, -depth, 0, 6.6, eaves);
   panes(end, 0.14, depth - 0.14, 7.9, 10.63, 7, detail, 0.07);
   if (!detail) {
     ashlar(street, l, w, foot, 6.32);
@@ -541,11 +582,23 @@ const academicOliveira: Builder = (kit, it, ground, detail) => {
     const a = l + i * pitch, b = a + pitch;
     panes(street, a + 0.09, b - 0.1, 7.88, 10.6, 6, detail);
     panes(street, a + 0.09, b - 0.1, 6.32, 6.74, 6, detail, 0.026);
-    panes(yard, -b + 0.09, -a - 0.09, 7.81, 10.68, 4, detail, 0.025, 10.02);
-    panes(bayWindow, -b + 0.12, -a - 0.12, 3.69, 6.53, 4, detail, 0.03, 5.86);
-    panes(low, -b + 0.12, -a - 0.12, 0.48, 3.15, 4, detail, 0.03, 2.67);
+    // The garden side has its own nine bays of 6.48 m: 6.44 by the camera of fig. 5.34.
+    const wide = (w - BLANK - l) / 9, p = l + i * wide, q = p + wide;
+    panes(yard, -q + 0.02, -p - 0.02, 7.74, 10.68, 4, detail, 0.025, 8.95);
+    panes(bayWindow, -q + 0.24, -p - 0.24, 4.05, 6.5, 4, detail, 0.03, 5.86);
+    panes(low, -q + 0.14, -p - 0.14, 0.16, 3.15, 4, detail, 0.03, 2.5);
+    if (!detail) {
+      kit.material = 'ironWhite';
+      low.panel(-q + 0.14, -p - 0.14, 0.94, 1.07, 0.062);
+    }
     if (detail < 2) {
-      box(kit, 'white', a - 0.1, a + 0.1, -depth - 0.1, -depth + 0.36, foot, eaves);
+      // A post before the gallery wall carries a raking arm under the overhang.
+      for (const x of i === 8 ? [p, q] : [p]) {
+        box(kit, 'concrete', x - 0.21, x + 0.21, -depth + GALLERY - 0.4, -depth + GALLERY + 0.1, 3.4, 6.6);
+        const arm = (e: number) => [v3(e, 5.72, -depth + GALLERY - 0.38), v3(e, 6.61, -depth + GALLERY - 0.38), v3(e, 6.61, -depth + 0.12), v3(e, 6.42, -depth + 0.12)];
+        kit.loft(arm(x - 0.21), arm(x + 0.21), [true, true]);
+        if (x === p) box(kit, 'concrete', x - 0.14, x + 0.14, -depth - GARDEN_FACE - 0.12, -depth - GARDEN_FACE + 0.1, foot, 3.2);
+      }
       box(kit, 'concrete', a - 0.08, a + 0.08, -0.05, 0.26, 6.18, eaves);
     }
     if (!detail) {
@@ -553,8 +606,8 @@ const academicOliveira: Builder = (kit, it, ground, detail) => {
       for (let j = 0; j < 18; j++) {
         const x = a + (j + 0.5) * pitch / 18;
         // Narrow vertical sun-breakers on the side facing Rua Oliveira Matos.
-        kit.quad(v3(x, 7.88, 0.04), v3(x + 0.055, 7.88, 0.24), v3(x + 0.055, 10.63, 0.24), v3(x, 10.63, 0.04), v3(-1, 0, 0.2));
-        street.panel(x + 0.027, x + 0.083, 7.88, 10.63, 0.24);
+        // Both faces of a blade, or the sky shows through it from the other end of the street.
+        for (const way of [-1, 1]) kit.quad(v3(x, 7.88, 0.04), v3(x + 0.055, 7.88, 0.24), v3(x + 0.055, 10.63, 0.24), v3(x, 10.63, 0.04), v3(way, 0, -0.2 * way));
       }
     }
     const n = [10, 5, 2][detail];
@@ -585,5 +638,5 @@ const academicOliveira: Builder = (kit, it, ground, detail) => {
 };
 
 export const ACADEMIC_KINDS: Record<string, Builder> = {
-  gilVicente, rehearsalRooms, academicUnion, academicHall, academicPavilion, academicDining, academicOliveira, academicGarden,
+  gilVicente, rehearsalRooms, academicUnion, academicHall, academicPavilion, academicDining, academicOliveira, academicGarden, academicWorks,
 };

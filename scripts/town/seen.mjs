@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { readOutlines } from './outlines.mjs';
+import { outlineSeed } from './outlineSeed.mjs';
+import { redated } from './laterHouses.mjs';
 import { prazeresPlots } from './prazeres.mjs';
 import { adroSaragoca } from './adroSaragoca.mjs';
 import { colegioNovoFronts } from './colegioNovo.mjs';
@@ -58,7 +60,18 @@ import { santana605 } from './santana605.mjs';
 import { sousa608 } from './sousa608.mjs';
 import { teresa615 } from './teresa615.mjs';
 import { pina600 } from './pina600.mjs';
+import { conchada588 } from './conchada588.mjs';
+import { hodart610 } from './hodart610.mjs';
+import { coelho622 } from './coelho622.mjs';
+import { rosas620 } from './rosas620.mjs';
+import { simoes659 } from './simoes659.mjs';
+import { alpoes674 } from './alpoes674.mjs';
+import { campos668 } from './campos668.mjs';
+import { cumeada670 } from './cumeada670.mjs';
+import { bras689 } from './bras689.mjs';
+import { joao692 } from './joao692.mjs';
 import { deus611 } from './deus611.mjs';
+import { moura587 } from './moura587.mjs';
 import { junqueiro543 } from './junqueiro543.mjs';
 import { coelho592 } from './coelho592.mjs';
 import { figueiraFoz } from './figueiraFoz.mjs';
@@ -209,7 +222,18 @@ export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ inc
   sousa608(result);
   teresa615(result);
   pina600(result);
+  conchada588(result);
+  hodart610(result);
+  coelho622(result);
+  rosas620(result);
+  simoes659(result);
+  alpoes674(result);
+  campos668(result);
+  cumeada670(result);
+  bras689(result);
+  joao692(result);
   deus611(result);
+  moura587(result);
   junqueiro543(result);
   coelho592(result);
   wallColours(result);
@@ -244,7 +268,7 @@ export const streetKey = (name) => name.normalize('NFD').replace(/[\u0300-\u036f
 const FRONTS = [[6616, [-298.55, 70.7], 'rua-ferreira-borges'], [7160, [-297.8, 66.17], 'rua-ferreira-borges']];
 /** Today's outlines with what was seen: `seen`: its storeys on both sides; `front`: its face; `on`: the street it looks at. @returns {(ReturnType<typeof readOutlines>[number] & { seen?: { up?: number, down?: number }, front?: import('../../lib/town/city.ts').HouseFront, on?: string })[]} */
 export function seenOutlines(outlines = readOutlines(), rows = readSeen()) {
-  const all = outlines.slice();
+  const all = redated(outlines, outlineSeed);
   for (const { no, at, floors, kind, front, street } of rows) {
     const o = all[no]; if (!o || Math.hypot(o.m[0] - at[0], o.m[1] - at[1]) > NEAR) continue;
     const { up, down } = floors ?? {};

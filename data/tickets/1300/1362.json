@@ -1,0 +1,24 @@
+{
+  "id": 1362,
+  "priority": "medium",
+  "title": "Лепрозорий до 1450-х: убрать от Azinhaga dos Lázaros, поставить у часовни S. Lourenço · 1395",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Заведён ревьюером 4 после приёма №1345. В срезе 1395 года lazaro-hospital-old стоит у Azinhaga dos Lázaros с 1210 года. По Rocha 2011 и Campos 2012 переезд туда разрешили в 1452 году, в 1459 дом уже там.\nСделать: lazaro-hospital-old начать около 1455 года. Для 1210–1455 поставить низкий ряд и малую часовню у [−522, −518], радиус 24 м: это кружок Campos с плана III, место и вид условные. Проверить azinhaga-dos-lazaros-1210 и lazaro-lourenco, у второй год 1500 спорит с переносом после 1585.\nИсточники: sites/catalog/facts/santa-justa-streets.md. Досье: sites/coimbra-timeline/dossiers/hospital-de-sao-lazaro/README.md. Код: lib/town/monuments/saoLazaro.ts.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T23:09:24.531Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T23:09:24.531Z",
+      "text": "Заведён ревьюером 4 после приёма №1345. В срезе 1395 года lazaro-hospital-old стоит у Azinhaga dos Lázaros с 1210 года. По Rocha 2011 и Campos 2012 переезд туда разрешили в 1452 году, в 1459 дом уже там.\nСделать: lazaro-hospital-old начать около 1455 года. Для 1210–1455 поставить низкий ряд и малую часовню у [−522, −518], радиус 24 м: это кружок Campos с плана III, место и вид условные. Проверить azinhaga-dos-lazaros-1210 и lazaro-lourenco, у второй год 1500 спорит с переносом после 1585.\nИсточники: sites/catalog/facts/santa-justa-streets.md. Досье: sites/coimbra-timeline/dossiers/hospital-de-sao-lazaro/README.md. Код: lib/town/monuments/saoLazaro.ts."
+    }
+  ],
+  "phase": "model"
+}

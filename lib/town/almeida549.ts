@@ -37,14 +37,13 @@ const A1118=[17.9,20.7,23.6], A2227=[1.5,5.1,7.55,11.2];
 
 const fronts=new Map<number,Front>([
   // ---- north side -----------------------------------------------------------------------------------------------
-  // 3872. Five garages under a terrace with an iron rail. The white house over them stands further back and is another house; its end wall falls inside this outline.
+  // 3872. Five garages under a terrace with an iron rail. The white house over them stands further back and is another house, 1239; its end wall falls inside this outline. The paint and the eaves of that piece are drawn with 1239 (nicolauFronts569.ts).
   [1783175971,street({length:17.1,floors:[2.75],
     rows:[[3.3,5.55,7.85,10.25,12.9].map((u,i)=>boards(u,i>2 ? .9 : .78,2.3,'slate'))],more:{2:[[]]},
     look:{wall:'limeSand',band:'limeCream',wide:.1,frame:'white',roof:gravel},
     draw:({kit,f,y,detail})=>{
       // The end wall of the white house, turned a little from the garages: three lights on each floor over flat ledges.
       const at=(u:number,o:number)=>-(5.1+u*.1514)+o; for(const t of [3.15,5.85,8.6]) { for(const u of [6.3,7.7,8.95]) { kit.material='white'; f.slab(u-.46,u+.46,y+t-.08,y+t+1.4,at(u,-.2),at(u,.05)); kit.material='glass'; f.panel(u-.36,u+.36,y+t,y+t+1.32,at(u,.07)); } kit.material='limeTan'; for(const u of [6.3,7.7,8.95]) f.slab(u-.68,u+.68,y+t-.3,y+t-.12,at(u,-.25),at(u,.18)); }
-      kit.material='tile'; for(let u=-.2;u<10.8;u+=1.1) f.slab(u,u+1.1,y+12.05,y+12.25,at(u,-.6),at(u,.45));
       kit.material='limeAsh'; f.slab(.02,17.08,y+2.74,y+2.8,-5,0); f.slab(10.95,16.05,y+2.74,y+2.8,-8.2,-5);
       kit.material='limeCream'; f.slab(-.05,17.1,y+2.6,y+2.85,-.3,.22); kit.material='iron'; rails(f,.2,16.9,y+2.85,y+3.5,.02,detail,.16); if(!detail) { kit.material='limeDark'; for(const u of [3.3,5.55,7.85,10.25,12.9]) for(let k=-3;k<=3;k++) f.block(u+k*.2-.008,u+k*.2+.008,y+.05,y+2.2,-.06,-.03); } }})],
   // 2182, nº 45–47. Four storeys of about 1956 in brown mosaic with blue panels: two long balconies on the left, short ones on the right, deep flat eaves.
@@ -295,13 +294,14 @@ const fronts=new Map<number,Front>([
       kit.material='limeCream'; f.slab(0,13.4,y+11.95,y+12.25,-.1,1.05);
     }})],
   // 4026, nº 76. Yellow with stone corners and foot: a round window in an iron cage over the door, two green lattice balconies on brackets.
-  [657719360,front({length:10.7,floors:[3.45,3.2,2.45],
-    rows:[[boards(2.6,.45,2.65,'timberDark',{y0:.5}),w(5.75,.5,1.55,2.65,G21),w(8.5,.5,1.6,2.7,G21)],[w(5.75,.46,3.6,5.2,G21),w(8.5,.5,4.25,5.25,G21)],[w(2.6,.48,6.85,7.85,G21),w(5.75,.5,6.7,8.35,G21),roll(8.5,.5,6.85,7.9,.97)]],
+  // Measured anew for ticket 1152 off two looks at the wall, the eaves and the pavement held to the laser: the old sheet had pressed the ground storey and hung the door a metre over the street.
+  [657719360,front({length:10.7,floors:[2.55,3.05,3.5],
+    rows:[[boards(2.8,.45,1.8,'timberDark'),w(5.85,.55,.55,1.72,G21),w(8.95,.55,.55,1.72,G21)],[w(5.85,.5,2.6,4.6,G21),w(8.95,.55,3.56,4.67,G21)],[w(2.7,.55,6.58,7.79,G21),w(5.85,.5,5.65,7.8,G21),roll(8.95,.55,6.58,7.79,.97)]],
     look:{wall:'limeHoney',band:'limeTan',wide:.15,frame:'white'},
     draw:({kit,f,y,around,detail})=>{
-      kit.material='limeTan'; around(0,10.7,-.4,1.25,.05); for(const [a,b] of [[0,.55],[10.25,10.7]]) f.block(a,b,y+1.25,y+8.5,0,.07);
-      poly(kit,f,oval(2.6,y+4.7,.56,.56,16),0,.06); kit.material='glass'; poly(kit,f,oval(2.6,y+4.7,.42,.42,16),.06,.08); kit.material='iron'; if(detail<2) for(const k of [-.5,-.17,.17,.5]) { f.block(2.6+k-.015,2.6+k+.015,y+4.05,y+5.35,.14,.17); f.block(1.95,3.25,y+4.7+k-.015,y+4.7+k+.015,.14,.17); }
-      for(const t of [3.55,6.65]) { railed(kit,f,4.25,7.25,y+t,.95,detail,{slab:'limeTan',iron:'shutter'}); lattice(kit,f,4.3,7.2,y+t+.08,y+t+.6,.89,detail); kit.material='shutter'; f.slab(4.3,7.2,y+t+.6,y+t+.64,.87,.91); if(detail<2) { kit.material='limeTan'; for(const u of [4.75,5.2,6.3,6.75]) { f.slab(u-.1,u+.1,y+t-.42,y+t-.16,0,.65); f.slab(u-.1,u+.1,y+t-.68,y+t-.42,0,.35); } } }
+      kit.material='limeTan'; around(0,2.2,-2,.05,.05); around(3.4,10.7,-2,.05,.05); for(const [a,b] of [[0,.55],[10.25,10.7]]) f.block(a,b,y+.05,y+8.5,0,.07);
+      poly(kit,f,oval(2.72,y+4.2,.56,.56,16),0,.06); kit.material='glass'; poly(kit,f,oval(2.72,y+4.2,.42,.42,16),.06,.08); kit.material='iron'; if(detail<2) for(const k of [-.5,-.17,.17,.5]) { f.block(2.72+k-.015,2.72+k+.015,y+3.55,y+4.85,.14,.17); f.block(2.07,3.37,y+4.2+k-.015,y+4.2+k+.015,.14,.17); }
+      for(const t of [2.55,5.6]) { railed(kit,f,4.3,7.35,y+t,.9,detail,{slab:'limeTan',iron:'shutter'}); lattice(kit,f,4.35,7.3,y+t+.08,y+t+.6,.84,detail); kit.material='shutter'; f.slab(4.35,7.3,y+t+.6,y+t+.64,.82,.86); if(detail<2) { kit.material='limeTan'; for(const u of [4.8,5.25,6.4,6.85]) { f.slab(u-.1,u+.1,y+t-.42,y+t-.16,0,.65); f.slab(u-.1,u+.1,y+t-.68,y+t-.42,0,.35); } } }
       line(kit,f,'limeCream',y+8.5,y+8.75,.12); line(kit,f,'limeCream',y+8.75,y+9.1,.38);
     }})],
 ]);

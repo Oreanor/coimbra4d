@@ -40,7 +40,7 @@ function bedOf(way: Street): Bed | undefined {
   if (id === 'couraca-water-path' || id === 'rua-da-alegria-1517')
     return { low: 0, high: .025, weight: (x,z) => id === 'couraca-water-path' ? 1 : clamp((21-Math.hypot(x+133.5,z-328.1))/13,0,1) };
   // The observatory bank must not lift the road into the São Bento vault.
-  if (id.startsWith('rua-do-arco-da-traicao-'))
+  if (id.startsWith('rua-do-arco-da-traicao-') && id !== 'rua-do-arco-da-traicao-2000')
     return { low: 0, high: .025, weight: (x,z) => clamp((10-Math.hypot(x-286.5,z-161.4))/6,0,1) };
   if (id.startsWith('quinta-entrada') || id === 'estrada-de-entre-muros' || /^estrada-de-entre-muros-(1600|1845)-alem$/.test(id))
     return { low: 0, high: .055, exclusive: true, weight: x => clamp((x-102)/12,0,1) };
@@ -50,6 +50,10 @@ function bedOf(way: Street): Bed | undefined {
   if ((id === 'rua-visconde-da-luz-1210' || id === 'rua-ferreira-borges-1392') && way.room?.length)
     return { low: -.02, high: .04 };
 }
+
+/** How far from its middle a street takes its height off the land, m. About 1960 the roadway of the main street was narrowed for one track (paving.ts), yet the street stayed
+ * where it was: its height is taken as of the older, broader roadway. */
+export const gradeHalf = (way: Street, half: number) => /^rua-(ferreira-borges|visconde-da-luz)$/.test(way.id) && half < way.width / 2 ? Math.max(half, way.width / 2 - clamp(way.width * 0.19, 1.1, 3.4)) : half;
 
 export function gradeRules(way: Street) {
   // Here the uphill edge of one lane crosses the low side of the next.

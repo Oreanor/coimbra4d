@@ -5,9 +5,9 @@ import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 /** The niches of the front of the New Cathedral, off Conway's photographs (makers-366 from below, makers-363 straight on): the middle of the
- * opening, half its width, how deep; the lower and the upper one. Their shells and consoles are read off a visitor's panorama of 2019,
+ * opening, half its width, how deep; the lower and the upper one. Their heights over the floor: three photographs set upright through their cameras, dossiers/se-nova-church.md. Their shells and consoles are read off a visitor's panorama of 2019,
  * see dossiers/se-nova-sculpture.md. The lower statues stand on a drum up to `plinth`. */
-export const NICHE = { u: 9.97, half: .385, deep: .4, low: { sole: 7.2, plinth: 7.38, spring: 9.1, top: 9.8 }, high: { sole: 11.55, spring: 13.9, top: 14.75 } } as const;
+export const NICHE = { u: 10.07, half: .385, deep: .4, low: { sole: 7.8, plinth: 7.98, spring: 9.7, top: 10.4 }, high: { sole: 12.05, spring: 14.4, top: 15.25 } } as const;
 type Step = readonly [half: number, out: number, y: number];
 
 /** A moulding on the face with its returns: half its width, how far out, how high; from below. */
@@ -64,45 +64,45 @@ export function novaNiches(f: Facade, s: number, detail: Detail) {
   if (detail === 2) return;
   const { half, low, high } = NICHE, u = s * NICHE.u, { kit } = f, keep = kit.material;
   if (detail) {
-    for (const [o, h, y] of [[low, 1.7, low.plinth], [high, 2.45, 11.56]] as const) {
+    for (const [o, h, y] of [[low, 1.7, low.plinth], [high, 2.45, 12.06]] as const) {
       kit.material = 'stoneDark'; f.fill({ u, half, y0: o.sole, spring: o.spring, rise: half }, .02, 3); kit.material = 'stone'; f.block(u - .76, u + .76, o.sole - .17, o.sole, 0, .44);
       const p = f.at(u, 0, .16); kit.material = 'carvedNova'; robed(kit, p.x, p.z, y, h, detail);
     }
-    kit.material = 'stone'; f.block(u - .8, u + .8, 14.6, 14.75, 0, .37); kit.material = keep; return;
+    kit.material = 'stone'; f.block(u - .8, u + .8, 15.1, 15.25, 0, .37); kit.material = keep; return;
   }
   const g = facade(kit, f.at(0, 0, .05).x, f.at(0, 0, .05).z, f.out.x, f.out.z), n = 12;
-  for (const [o, wide, top] of [[low, .68, low.top], [high, .67, 14.44]] as const) {
+  for (const [o, wide, top] of [[low, .68, low.top], [high, .67, 14.94]] as const) {
     const arch = { u, half, y0: o.sole, spring: o.spring, rise: half };
     kit.material = 'stone';
     g.wall(u - wide, u + wide, o.sole, top, [arch], n, { depth: .05, reveal: 'stone' });
     for (const q of [-1, 1]) kit.quad(f.at(u + q * wide, o.sole, 0), f.at(u + q * wide, top, 0), f.at(u + q * wide, top, .05), f.at(u + q * wide, o.sole, .05), f.at(q, 0, 0).sub(f.at(0, 0, 0)));
     const strip = (a: number, b: number, y0: number, y1: number, d = .035) => { for (const q of [-1, 1]) g.block(Math.min(u + q * a, u + q * b), Math.max(u + q * a, u + q * b), y0, y1, 0, d); };
     if (o === low) {
-      strip(wide - .06, wide, o.sole, top); strip(half, half + .035, o.sole, 9.02);
-      for (const q of [-1, 1]) tray(g, u + q * .545, [[.15, .05, 8.99], [.16, .09, 9.05], [.175, .13, 9.08], [.175, .13, 9.17], [.165, .12, 9.19]]);
+      strip(wide - .06, wide, o.sole, top); strip(half, half + .035, o.sole, 9.62);
+      for (const q of [-1, 1]) tray(g, u + q * .545, [[.15, .05, 9.59], [.16, .09, 9.65], [.175, .13, 9.68], [.175, .13, 9.77], [.165, .12, 9.79]]);
       g.surround({ ...arch, y0: o.spring + .09, half: half + .05, rise: half + .05 }, .06, .035, n, false);
       // the sill on two hollowed blocks; between them a gadrooned bowl with its knob, on it the drum the statue stands on, set with diamonds
       for (const q of [-1, 1]) {
-        tray(f, u + q * .57, [[.19, .3, 7.05], [.2, .33, 7.07], [.2, .37, 7.1], [.2, .37, 7.16], [.19, .36, 7.2]]);
-        tray(f, u + q * .57, [[.18, .13, 6.83], [.18, .16, 6.835], [.18, .16, 6.86], [.165, .13, 6.875], [.165, .13, 6.92], [.165, .19, 6.97], [.165, .28, 7.01], [.18, .31, 7.02], [.18, .31, 7.05]]);
+        tray(f, u + q * .57, [[.19, .3, 7.65], [.2, .33, 7.67], [.2, .37, 7.7], [.2, .37, 7.76], [.19, .36, 7.8]]);
+        tray(f, u + q * .57, [[.18, .13, 7.43], [.18, .16, 7.435], [.18, .16, 7.46], [.165, .13, 7.475], [.165, .13, 7.52], [.165, .19, 7.57], [.165, .28, 7.61], [.18, .31, 7.62], [.18, .31, 7.65]]);
       }
-      turned(f, u, .05, [[.004, 6.75], [.06, 6.76], [.085, 6.8], [.07, 6.86], [.065, 6.885]], 8);
-      turned(f, u, .05, [[.065, 6.885], [.17, 6.9], [.27, 6.945], [.335, 7.005], [.35, 7.05]], 42, false, 14, [0, .09, .07, .055, .03]);
-      turned(f, u, .05, [[.35, 7.05], [.365, 7.055], [.365, 7.08], [.35, 7.095], [.375, 7.125], [.38, 7.165], [.36, 7.185], [.36, 7.2], [.33, 7.205], [.33, low.plinth], [.01, low.plinth]], 16);
+      turned(f, u, .05, [[.004, 7.35], [.06, 7.36], [.085, 7.4], [.07, 7.46], [.065, 7.485]], 8);
+      turned(f, u, .05, [[.065, 7.485], [.17, 7.5], [.27, 7.545], [.335, 7.605], [.35, 7.65]], 42, false, 14, [0, .09, .07, .055, .03]);
+      turned(f, u, .05, [[.35, 7.65], [.365, 7.655], [.365, 7.68], [.35, 7.695], [.375, 7.725], [.38, 7.765], [.36, 7.785], [.36, 7.8], [.33, 7.805], [.33, low.plinth], [.01, low.plinth]], 16);
       for (let k = 0; k < 5; k++) {
-const a = (k + .5) / 5 * Math.PI, w = .05 / .33, mid = 7.29, on = (o: number, y: number, r = .332) => f.at(u + Math.cos(a + o) * r, y, .05 + Math.sin(a + o) * r), tip = on(0, mid, .355), ring = [on(-w, mid), on(0, mid - .055), on(w, mid), on(0, mid + .055)];
+const a = (k + .5) / 5 * Math.PI, w = .05 / .33, mid = 7.89, on = (o: number, y: number, r = .332) => f.at(u + Math.cos(a + o) * r, y, .05 + Math.sin(a + o) * r), tip = on(0, mid, .355), ring = [on(-w, mid), on(0, mid - .055), on(w, mid), on(0, mid + .055)];
         for (let i = 0; i < 4; i++) kit.tri(ring[i], ring[(i + 1) % 4], tip, on(0, mid, 1).sub(on(0, mid, 0)));
       }
     } else {
-      strip(half, half + .04, o.sole, 13.72); strip(half + .11, half + .15, o.sole, 13.72); strip(wide - .05, wide, o.sole, top);
-      for (const q of [-1, 1]) tray(g, u + q * .53, [[.14, .05, 13.68], [.15, .08, 13.71], [.15, .08, 13.74], [.135, .05, 13.76], [.135, .05, 13.84], [.155, .1, 13.88], [.165, .12, 13.9], [.165, .12, 13.95], [.155, .11, 13.96]]);
+      strip(half, half + .04, o.sole, 14.22); strip(half + .11, half + .15, o.sole, 14.22); strip(wide - .05, wide, o.sole, top);
+      for (const q of [-1, 1]) tray(g, u + q * .53, [[.14, .05, 14.18], [.15, .08, 14.21], [.15, .08, 14.24], [.135, .05, 14.26], [.135, .05, 14.34], [.155, .1, 14.38], [.165, .12, 14.4], [.165, .12, 14.45], [.155, .11, 14.46]]);
       g.surround({ ...arch, y0: o.spring + .06, half: half + .015, rise: half + .015 }, .05, .04, n, false); g.surround({ ...arch, y0: o.spring + .06, half: half + .1, rise: half + .1 }, .05, .04, n, false);
-      tray(f, u, [[.69, .09, 14.4], [.7, .12, 14.45], [.73, .17, 14.48], [.79, .3, 14.55], [.81, .34, 14.57], [.81, .34, 14.69], [.83, .37, 14.75]]);
+      tray(f, u, [[.69, .09, 14.9], [.7, .12, 14.95], [.73, .17, 14.98], [.79, .3, 15.05], [.81, .34, 15.07], [.81, .34, 15.19], [.83, .37, 15.25]]);
       // the console: a slab over a round bowl between two hanging acorns
-      tray(f, u, [[.68, .36, 11.42], [.7, .4, 11.44], [.73, .43, 11.46], [.73, .43, 11.51], [.71, .41, 11.55]]);
-      f.block(u - .6, u + .6, 11.37, 11.42, 0, .3);
-      turned(f, u, .14, [[.004, 11.11], [.11, 11.12], [.2, 11.18], [.245, 11.26], [.235, 11.34], [.285, 11.358], [.295, 11.385], [.25, 11.42]], 28, false, 9, [0, .05, .07, .07, .03]);
-      for (const q of [-1, 1]) turned(f, u + q * .51, .25, [[.004, 11.08], [.028, 11.092], [.018, 11.112], [.043, 11.137], [.033, 11.157], [.064, 11.185], [.1, 11.26], [.088, 11.345], [.14, 11.362], [.145, 11.385], [.11, 11.42]], 10, true);
+      tray(f, u, [[.68, .36, 11.92], [.7, .4, 11.94], [.73, .43, 11.96], [.73, .43, 12.01], [.71, .41, 12.05]]);
+      f.block(u - .6, u + .6, 11.87, 11.92, 0, .3);
+      turned(f, u, .14, [[.004, 11.61], [.11, 11.62], [.2, 11.68], [.245, 11.76], [.235, 11.84], [.285, 11.858], [.295, 11.885], [.25, 11.92]], 28, false, 9, [0, .05, .07, .07, .03]);
+      for (const q of [-1, 1]) turned(f, u + q * .51, .25, [[.004, 11.58], [.028, 11.592], [.018, 11.612], [.043, 11.637], [.033, 11.657], [.064, 11.685], [.1, 11.76], [.088, 11.845], [.14, 11.862], [.145, 11.885], [.11, 11.92]], 10, true);
     }
   }
   kit.material = keep;

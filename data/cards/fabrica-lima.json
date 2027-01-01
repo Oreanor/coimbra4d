@@ -1,0 +1,211 @@
+{
+ "id": "fabrica-lima",
+ "kind": "factory",
+ "name": {
+  "en": "The Lima Knitwear Factory",
+  "pt": "Fábrica Aníbal de Lima & Irmão",
+  "ru": "Трикотажная фабрика Лимы"
+ },
+ "also": [
+  "Fábrica Conimbricense de Artefactos de Malha",
+  "Aníbal de Lima & Irmão"
+ ],
+ "at": [
+  -8.433605,
+  40.214094
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1907,
+ "to": 1981,
+ "short": {
+  "en": "It began with nine machines that knitted vests, drawers and stockings. Forty years after this factory was built, eight hundred people worked in it.",
+  "pt": "Começou com nove máquinas que faziam camisolas, ceroulas e meias. Quarenta anos depois de construída esta fábrica, trabalhavam nela oitocentas pessoas.",
+  "ru": "Всё началось с девяти машин, которые вязали фуфайки, кальсоны и чулки. Через сорок лет после постройки этой фабрики на ней работали восемьсот человек."
+ },
+ "life": [
+  {
+   "year": 1867,
+   "what": "founded",
+   "patron": "Aníbal de Lima",
+   "sure": "scholar",
+   "src": [
+    "mendes",
+    "gaspar"
+   ],
+   "text": {
+    "en": "The firm Aníbal de Lima & Irmão is set up. At first it is a draper’s shop on Praça do Comércio.",
+    "pt": "Constitui-se a firma Aníbal de Lima & Irmão. No início é uma loja de fazendas brancas na Praça do Comércio.",
+    "ru": "Основана фирма «Анибал де Лима и брат». Сначала это лавка тканей на площади Комерсиу."
+   }
+  },
+  {
+   "year": 1897,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "gaspar"
+   ],
+   "text": {
+    "en": "In Largo do Romal the brothers begin to make cotton knitwear on nine machines. In the same year they get a licence for a dye-works by the river.",
+    "pt": "No Largo do Romal, os irmãos começam a fabricar malhas de algodão com nove máquinas. No mesmo ano obtêm licença para uma tinturaria junto ao rio.",
+    "ru": "На площади Ромал братья начинают делать хлопковый трикотаж на девяти машинах. В том же году получают разрешение на красильню у реки."
+   }
+  },
+  {
+   "year": 1907,
+   "what": "built",
+   "patron": "Aníbal de Lima & Irmão",
+   "sure": "scholar",
+   "src": [
+    "mendes",
+    "gaspar"
+   ],
+   "text": {
+    "en": "After a time at Rego de Benfins the firm builds its own factory here in 1906-07, on the street of the gasworks. Spinning is on the first floor, weaving on the second, sewing on the third.",
+    "pt": "Depois de uma passagem pelo Rego de Benfins, a firma constrói aqui a sua fábrica, em 1906-07, na Rua do Gasómetro. No primeiro andar fica a fiação, no segundo a tecelagem, no terceiro a confeção.",
+    "ru": "После времени в Регу-де-Бенфинш фирма строит здесь собственную фабрику, в 1906–1907 годах, на улице Газометра. На первом этаже прядут, на втором ткут, на третьем шьют."
+   }
+  },
+  {
+   "year": 1946,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "gaspar"
+   ],
+   "text": {
+    "en": "New halls have been added. About eight hundred people work here.",
+    "pt": "Foram acrescentadas instalações. Trabalham aqui cerca de oitocentas pessoas.",
+    "ru": "Пристроены новые цеха. Здесь работают около восьмисот человек."
+   }
+  },
+  {
+   "year": 1978,
+   "what": "closed",
+   "sure": "scholar",
+   "src": [
+    "mendes",
+    "gaspar"
+   ],
+   "text": {
+    "en": "The machines stop.",
+    "pt": "A fábrica deixa de laborar.",
+    "ru": "Фабрика останавливается."
+   }
+  },
+  {
+   "year": 1981,
+   "about": true,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "gaspar"
+   ],
+   "text": {
+    "en": "The factory is pulled down. Flats, offices and shops go up in its place and are partly finished in 1986.",
+    "pt": "A fábrica é demolida. No seu lugar constrói-se um prédio de habitação, escritórios e comércio, parcialmente concluído em 1986.",
+    "ru": "Фабрику сносят. На её месте строят дом с квартирами, конторами и магазинами, частью готовый в 1986 году."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1907,
+   "to": 1978,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "mendes",
+    "gaspar"
+   ],
+   "who": {
+    "en": "Aníbal de Lima & Brother",
+    "pt": "Aníbal de Lima & Irmão",
+    "ru": "Фирма «Анибал де Лима и брат»"
+   },
+   "how": {
+    "en": "A firm of 1867. It brought the knitting industry to Coimbra.",
+    "pt": "Firma de 1867. Introduziu em Coimbra a indústria de malhas.",
+    "ru": "Фирма 1867 года. С неё в Коимбре началось трикотажное дело."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "guess",
+  "src": [
+   "gaspar",
+   "pinho"
+  ],
+  "text": {
+   "en": "A tall block of flats and offices stands on the site. The only thing kept here is the street, and even that has changed its name: since 1925 it is Rua João Machado.",
+   "pt": "No sítio está um prédio alto de habitação e escritórios. Só ficou a rua, e até essa mudou de nome: desde 1925 é a Rua João Machado.",
+   "ru": "На этом месте высокий дом с квартирами и конторами. Осталась только улица, да и та сменила имя: с 1925 года это улица Жуана Машаду."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "gaspar"
+   ],
+   "text": {
+    "en": "The brothers’ licence of 1897 put the dye-works in the second class of nuisance. The reasons are written down: unpleasant smells and muddy waste.",
+    "pt": "A licença de 1897 punha a tinturaria na segunda classe dos estabelecimentos incómodos. As razões ficaram escritas: cheiros desagradáveis e resíduos lamacentos.",
+    "ru": "По разрешению 1897 года красильня братьев относилась ко второму классу вредности. Причины записаны: неприятные запахи и грязные отходы."
+   }
+  }
+ ],
+ "told": {
+  "en": "The Lima brothers sold white cloth on Praça do Comércio. Then they thought that they could make the goods as well. In 1897 they put nine machines into a house in Largo do Romal, and out came vests, drawers and stockings. There was not enough room. They moved to the edge of the town, and about 1907 they built a proper factory here, near the gasworks. The cotton started on the first floor as thread. It went up one flight to be woven, and up another to be cut and sewn. More halls were added. By 1946 about eight hundred people worked here. Others in Coimbra had followed, and in the 1920s the town had half a dozen knitting firms. This one, the first of them, stopped in 1978. A few years later it was pulled down for flats.",
+  "pt": "Os irmãos Lima vendiam fazendas brancas na Praça do Comércio. Depois pensaram que também as podiam fazer. Em 1897 puseram nove máquinas numa casa do Largo do Romal, e dali saíram camisolas, ceroulas e meias. O espaço não chegava. Mudaram-se para a beira da cidade, e por 1907 construíram aqui uma fábrica a sério, perto do gasómetro. O algodão começava no primeiro andar, em fio. Subia um lanço para ser tecido, e outro para ser cortado e cosido. Acrescentaram-se mais salas. Por 1946 trabalhavam aqui umas oitocentas pessoas. Outros em Coimbra tinham seguido o exemplo, e nos anos 20 a cidade tinha meia dúzia de firmas de malhas. Esta, a primeira, parou em 1978. Poucos anos depois foi demolida para dar lugar a um prédio.",
+  "ru": "Братья Лима торговали белыми тканями на площади Комерсиу. Потом решили, что могут и сами делать товар. В 1897 году они поставили девять машин в доме на площади Ромал, и оттуда пошли фуфайки, кальсоны и чулки. Места не хватало. Они переехали на край города, а около 1907 года построили здесь настоящую фабрику, неподалёку от газового завода. Хлопок начинал путь на первом этаже, где его пряли. Поднимался на пролёт, там из него ткали, и ещё на пролёт, где кроили и шили. Потом пристроили новые цеха. К 1946 году здесь работали около восьмисот человек. Примеру последовали другие, и в 1920-х в городе было с полдюжины трикотажных фирм. Эта, первая из них, остановилась в 1978 году. Через несколько лет её снесли ради жилого дома."
+ },
+ "looks": [
+  {
+   "from": 1907,
+   "to": 1981,
+   "sure": "scholar",
+   "src": [
+    "gaspar"
+   ],
+   "text": "A factory of at least three working floors on Rua do Gasómetro (now Rua João Machado): spinning first, weaving second, making-up third; enlarged later. No picture of its front is known to us."
+  }
+ ],
+ "open": [
+  "Which plot of the street: the sources give the street and the name of the block that replaced it, Edifício Coimbra. We put the point before the ten-storey block on the north-west side (house 1200891526), which fits by size and date; its name is not confirmed.",
+  "The year of demolition: 1981 by Gaspar, who on the same page tells of machines seen there in 1983. A thesis of 2013 (Brito, As dinâmicas rural-urbana, PDF p. 54) puts it at the end of the 1980s."
+ ],
+ "sources": [
+  {
+   "id": "gaspar",
+   "author": "Christopher Gaspar",
+   "title": "O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos, vol. I (master thesis, Universidade de Coimbra)",
+   "year": 2013,
+   "page": "PDF pp. 98, 100, 154",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313",
+   "read": "pages",
+   "file": "library/gaspar-2013-industrial/gaspar-2013-patrimonio-industrial-na-baixa-de-coimbra-3-casos-de-edificios-gaspar-2013-industrial.pdf"
+  },
+  {
+   "id": "mendes",
+   "author": "Rodrigues Costa",
+   "title": "Coimbra na revolução industrial, 1, extracts from José Amado Mendes (2010), pp. 138-143, in the blog A' Cerca de Coimbra",
+   "year": 2015,
+   "url": "https://arquivo.pt/noFrame/replay/20260614171722/https://acercadecoimbra.blogs.sapo.pt/coimbra-na-revolucao-industrial-1-34110",
+   "read": "quoted",
+   "file": "library/found/pics-alta/ac/coimbra-na-revolucao-industrial-1-34110.html"
+  },
+  {
+   "id": "pinho",
+   "author": "João Carlos Santos Pinho",
+   "title": "Freguesia de Santa Cruz: História, Memória e Monumentalidade",
+   "year": 2011,
+   "page": "p. 285",
+   "read": "pages",
+   "file": "library/coimbra/web/owner-2026-12-25/santa-cruz/freguesia-santa-cruz-historia-memoria-monumentalidade-doc-43c22a2.pdf.txt"
+  }
+ ]
+}

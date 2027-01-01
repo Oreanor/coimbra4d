@@ -4,7 +4,7 @@ import { eased } from '../paving.ts';
 import { v3, type MeshKit, type V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { cornice, domeProfile, facade, ngon, rect, swept, turned, type Facade, type Opening, type Plan } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import type { Gate, P } from '../city.ts';
+import type { Monument, Gate, P } from '../city.ts';
 import { dressedGate, dressedWall, GREAT, type Dressed } from '../wallDress.ts';
 import { chance, clamp, mix, pathOf } from '../walls.ts';
 
@@ -247,33 +247,55 @@ const prisonWall: Builder = (kit, m, land, detail) => {
 
 // ── the street along the arches ────────────────────────────────────────────────────────────────────────────────────────────
 
-/** The wall that holds the pavement over the lawn of Sao Bento: stubby square balusters under a heavy coping. The street is on the left of its line. */
+/** Heights over the sea at the corners of a line (look.levels), told from the monument's floor; between them even. Without them: what the land gives. */
+const levelled = (m: Monument) => (m.look?.levels ? String(m.look.levels).split(',').map((v) => Number(v) - (m.floor ?? 0)) : null);
+
+/** The wall that holds the pavement over the lawn of Sao Bento: stubby square balusters under a heavy coping, one every 0.7 m, 0.95 m high in all
+ * (panoramas FWt3rRdfEhg2nJsAo4Y3Gg and KnH6nHf4xz77ILeJKJ1RzA of September 2026, +-0.08 m). The street is on the left of its line. */
 const terraceWall: Builder = (kit, m, land, detail) => {
-  const ring = local(m, m.outline as P[]), path = pathOf(ring.slice(0, ring.length / 2)), at = (s: number, y: number, d: number) => { const p = path.spot(s); return v3(p.x + p.nx * d, y, p.z + p.nz * d); }, g = (s: number, d: number) => { const p = path.spot(s); return land(p.x + p.nx * d, p.z + p.nz * d); };
-  const cuts = path.cuts(0, path.length, detail === 2 ? 12 : 3), base = cuts.map((s) => Math.max(g(s, -0.7), g(s, 0))), T = 0.42;
+  const ring = local(m, m.outline as P[]), line = ring.slice(0, ring.length / 2), path = pathOf(line), at = (s: number, y: number, d: number) => { const p = path.spot(s); return v3(p.x + p.nx * d, y, p.z + p.nz * d); }, g = (s: number, d: number) => { const p = path.spot(s); return land(p.x + p.nx * d, p.z + p.nz * d); };
+  const levels = levelled(m), foot = (s: number) => {
+    if (!levels || path.at.length !== levels.length) return Math.max(g(s, -0.7), g(s, 0));
+    const next = path.at.findIndex((l) => l > s), i = next < 0 ? levels.length - 2 : Math.max(0, next - 1); return mix(levels[i], levels[i + 1], Math.min(1, Math.max(0, (s - path.at[i]) / (path.at[i + 1] - path.at[i]))));
+  };
+  const cuts = path.cuts(0, path.length, detail === 2 ? 12 : 3), base = cuts.map(foot), T = 0.42, SILL = 0.13, UNDER = 0.74, TOP = 0.95;
   for (let k = 0; k + 1 < cuts.length; k++) {
     const [a, b, ya, yb] = [cuts[k], cuts[k + 1], base[k], base[k + 1]], out = at(a, 0, 1).sub(at(a, 0, 0)), away = out.clone().negate();
-    const face = (d: number, l0: number, l1: number, h0: number, h1: number, w: V3) => kit.quad(at(a, l0, d), at(b, l1, d), at(b, yb + h1, d), at(a, ya + h0, d), w);
-    kit.material = 'limeSmoke'; face(T, Math.min(ya, g(a, 1)) - 1, Math.min(yb, g(b, 1)) - 1, 0.13, 0.13, out); face(0, ya - 0.6, yb - 0.6, 0.13, 0.13, away); kit.quad(at(a, ya + 0.13, 0), at(b, yb + 0.13, 0), at(b, yb + 0.13, T), at(a, ya + 0.13, T), UP);
-    kit.material = 'stoneOld'; for (const [d, w] of [[-0.06, away], [T + 0.06, out]] as const) face(d, ya + 0.6, yb + 0.6, 0.78, 0.78, w); kit.quad(at(a, ya + 0.78, -0.06), at(b, yb + 0.78, -0.06), at(b, yb + 0.78, T + 0.06), at(a, ya + 0.78, T + 0.06), UP); kit.quad(at(a, ya + 0.6, -0.06), at(b, yb + 0.6, -0.06), at(b, yb + 0.6, T + 0.06), at(a, ya + 0.6, T + 0.06), DOWN);
-    if (detail) { kit.material = 'lichen'; face(T / 2 + 0.05, ya + 0.13, yb + 0.13, 0.6, 0.6, out); face(T / 2 - 0.05, ya + 0.13, yb + 0.13, 0.6, 0.6, away); continue; }
-    const n = Math.max(1, Math.round((b - a) / 0.34));
-    for (let j = 0; j < n; j++) { const e = (j + 0.5) / n, p = path.spot(mix(a, b, e)), y = mix(ya, yb, e), f = facade(kit, p.x + p.nx * (T - 0.1), p.z + p.nz * (T - 0.1), p.nx, p.nz), r = facade(kit, p.x + p.nx * 0.1, p.z + p.nz * 0.1, -p.nx, -p.nz); for (const h of [f, r]) { h.panel(-0.09, 0.09, y + 0.12, y + 0.61, 0); for (const k2 of [-1, 1]) kit.quad(h.at(k2 * 0.09, y + 0.12, 0), h.at(k2 * 0.09, y + 0.12, -0.11), h.at(k2 * 0.09, y + 0.61, -0.11), h.at(k2 * 0.09, y + 0.61, 0), h.at(k2, 0, 0).sub(h.at(0, 0, 0))); } }
+    const face = (d: number, l0: number, l1: number, h0: number, h1: number, w: V3) => kit.quad(at(a, l0, d), at(b, l1, d), at(b, yb + h1, d), at(a, ya + h0, d), w), lid = (h: number, w: V3, more = 0) => kit.quad(at(a, ya + h, -more), at(b, yb + h, -more), at(b, yb + h, T + more), at(a, ya + h, T + more), w);
+    kit.material = 'limeSmoke'; face(T, Math.min(ya, g(a, 1)) - 1, Math.min(yb, g(b, 1)) - 1, SILL, SILL, out);
+    kit.material = 'stoneOld'; face(0, ya - 0.6, yb - 0.6, SILL, SILL, away); lid(SILL, UP); face(-0.06, ya + UNDER, yb + UNDER, TOP, TOP, away); face(T + 0.06, ya + UNDER, yb + UNDER, TOP, TOP, out); lid(TOP, UP, 0.06); lid(UNDER, DOWN, 0.06);
+    if (detail) { kit.material = 'lichen'; face(T / 2 + 0.05, ya + SILL, yb + SILL, UNDER, UNDER, out); face(T / 2 - 0.05, ya + SILL, yb + SILL, UNDER, UNDER, away); continue; }
+    const n = Math.max(1, Math.round((b - a) / 0.7));
+    // (each a little narrower at its head)
+    for (let j = 0; j < n; j++) {
+      const s = mix(a, b, (j + 0.5) / n), y = mix(ya, yb, (j + 0.5) / n), q = (e: number, d: number, h: number) => at(s + e, y + h, T / 2 + d), [W, V, D] = [0.17, 0.14, 0.14];
+      for (const d of [-1, 1]) kit.quad(q(-W, d * D, SILL), q(W, d * D, SILL), q(V, d * D, UNDER), q(-V, d * D, UNDER), d < 0 ? away : out);
+      for (const e of [-1, 1]) kit.quad(q(e * W, -D, SILL), q(e * W, D, SILL), q(e * V, D, UNDER), q(e * V, -D, UNDER), at(s + e, 0, 0).sub(at(s, 0, 0)));
+    }
   }
-  for (const s of [0.35, path.length - 0.35]) { const p = path.spot(s), y = Math.max(g(s, -0.7), g(s, 0)), x = p.x + p.nx * T / 2, z = p.z + p.nz * T / 2; kit.material = 'stoneOld'; swept(kit, ngon(x, z, 0.46, 4, Math.atan2(p.tz, p.tx) + Math.PI / 4), [[0, y - 1.5], [0, y + 0.88], [0.05, y + 0.88], [0.05, y + 1]]); }
+  // a square pier at the far end, and a long block where it ends by the path to the college
+  kit.material = 'stoneOld';
+  for (const [a, b, high] of [[0, 0.7, 1], [path.length - 1.4, path.length, 1.05]] as const) {
+    const y = [foot(a), foot(b)], low = (s: number) => Math.min(foot(s), g(s, 1), g(s, -0.7)) - 0.5, [n, f] = [-0.12, T + 0.14], p = (s: number, d: number, h: number) => at(s, h, d), out = at(a, 0, 1).sub(at(a, 0, 0)), on = at(b, 0, 0).sub(at(a, 0, 0));
+    for (const [d, w] of [[n, out.clone().negate()], [f, out]] as const) kit.quad(p(a, d, low(a)), p(b, d, low(b)), p(b, d, y[1] + high), p(a, d, y[0] + high), w);
+    for (const [s, i, w] of [[a, 0, on.clone().negate()], [b, 1, on]] as const) kit.quad(p(s, n, low(s)), p(s, f, low(s)), p(s, f, y[i] + high), p(s, n, y[i] + high), w);
+    kit.quad(p(a, n, y[0] + high), p(b, n, y[1] + high), p(b, f, y[1] + high), p(a, f, y[0] + high), UP);
+  }
 };
-/** Black iron posts with a gilt band along the kerb, every so many metres (look.step). */
+/** Black iron posts with a gilt band: one at every corner of the line at its height there (look.levels); in the slices built before ticket 1326 along the kerb, every so many metres (look.step). */
 const kerbPosts: Builder = (kit, m, land, detail) => {
   if (detail === 2) return;
-  const ring = local(m, m.outline as P[]), path = pathOf(eased(ring.slice(0, ring.length / 2), 8, true)), step = Number(m.look?.step ?? 2.7), n = Math.floor(path.length / step), k = detail ? 4 : 8;
-  for (let i = 0; i <= n; i++) {
-    // This line starts 34.57 m down Calçada Martim de Freitas. The
-    // pavement is raised above its graded bed, including over the cut bank.
-    const { x, z } = path.spot(i * step);
-    const y = m.id === 'arches-kerb-posts' && m.floor != null ? surveyedGrade(34.57 + i * step * 0.99) + 0.21 - m.floor : land(x, z);
+  const ring = local(m, m.outline as P[]), line = ring.slice(0, ring.length / 2), levels = levelled(m), k = detail ? 4 : 8;
+  const along = () => { const path = pathOf(eased(line, 8, true)), step = Number(m.look?.step ?? 2.7); return Array.from({ length: Math.floor(path.length / step) + 1 }, (_, i) => { const { x, z } = path.spot(i * step); return [x, m.floor != null ? surveyedGrade(34.57 + i * step * 0.99) + 0.21 - m.floor : land(x, z), z]; }); };
+  for (const [x, y, z] of levels ? line.map(([x, z], i) => [x, levels[i], z]) : along()) {
     kit.material = 'iron';
-    if (detail) { turned(kit, x, z, [[0.07, y - 0.2], [0.07, y + 0.95], [0, y + 1]], k); continue; }
-    turned(kit, x, z, [[0.1, y - 0.2], [0.1, y + 0.12], [0.065, y + 0.2], [0.065, y + 0.78], [0.085, y + 0.82], [0.085, y + 0.9], [0.05, y + 0.97], [0, y + 1]], k); kit.material = 'gold'; turned(kit, x, z, [[0.071, y + 0.6], [0.071, y + 0.74]], k);
+    if (detail) { turned(kit, x, z, [[0.08, y - 0.2], [0.08, y + 0.8], [0.11, y + 0.82], [0.11, y + 0.9], [0, y + 0.9]], k); continue; }
+    // a plain round post with a ring and a flat cap, 0.9 m high, and the gilt arms of the town on the side of the roadway (panoramas SRIJneliSlInBtJ8pnQIvg, 2hFfbdugcCM9c6JnU-9mcw)
+    turned(kit, x, z, [[0.083, y - 0.2], [0.083, y + 0.76], [0.1, y + 0.775], [0.1, y + 0.795], [0.085, y + 0.81], [0.11, y + 0.84], [0.11, y + 0.88], [0.085, y + 0.905], [0, y + 0.91]], k);
+    const row = levels ? line : null, i = row ? row.findIndex(([a, b]) => a === x && b === z) : -1; if (!row || i < 0) continue;
+    const p = row[Math.max(0, i - 1)], q = row[Math.min(row.length - 1, i + 1)], face = Math.atan2(-(q[0] - p[0]), q[1] - p[1]), ARMS = [[-0.8, 0.72, 0.58], [-0.27, 0.72, 0.47], [0.27, 0.72, 0.47], [0.8, 0.72, 0.58]];
+    kit.material = 'gold';
+    for (let j = 0; j < 3; j++) { const [a, b] = [ARMS[j], ARMS[j + 1]], spot = (t: number, h: number) => v3(x + Math.cos(face + t) * 0.09, y + h, z + Math.sin(face + t) * 0.09), mid = face + (a[0] + b[0]) / 2; kit.quad(spot(a[0], a[2]), spot(b[0], b[2]), spot(b[0], b[1]), spot(a[0], a[1]), v3(Math.cos(mid), 0, Math.sin(mid))); }
   }
 };
 

@@ -3,6 +3,7 @@ import type { Hole, Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import * as THREE from 'three';
 import { dress, type Front } from './castro479.ts';
+import { seated } from './bandeiraFeet.ts';
 import { boards, d, w } from './flores483.ts';
 import { glazed, line, out, within, type Wall } from './saragoca510.ts';
 import { railed } from './figueiraFoz538.ts';
@@ -13,7 +14,7 @@ import { arched, balusters, bow, crest, door3, dormer, front, G21, G23, gravel, 
 // See dossiers/today/avenida-sa-da-bandeira/facades-544.md. Metres along the front from its left end, heights over the floor of the house.
 
 /** A window drawn on a wall that stands over the last storey: an attic, a tower. */
-const light=(kit:MeshKit,f:Wall,u:number,half:number,y0:number,y1:number,by:number,detail:number,{frame='white',rise=0,band='limeSand',bars=1}:{frame?:string;rise?:number;band?:string;bars?:number}={})=>{
+export const light=(kit:MeshKit,f:Wall,u:number,half:number,y0:number,y1:number,by:number,detail:number,{frame='white',rise=0,band='limeSand',bars=1}:{frame?:string;rise?:number;band?:string;bars?:number}={})=>{
   const shape=(k:number,low:number)=>rise ? [[u-k,low],...bow(u,k,y1,rise*k/half).slice(),[u+k,low]] as const : [[u-k,low],[u-k,y1+k-half],[u+k,y1+k-half],[u+k,low]] as const;
   kit.material=band; poly(kit,f,shape(half+.16,y0-.1),by-.02,by+.05); kit.material=frame; poly(kit,f,shape(half,y0),by,by+.07); kit.material='glass'; poly(kit,f,shape(half-.07,y0+.07),by,by+.09);
   if(detail<1) { kit.material=frame; for(let i=1;i<=bars;i++) { const at=u-half+2*half*i/(bars+1); f.block(at-.025,at+.025,y0,y1,by,by+.12); } f.block(u-half,u+half,y0+(y1-y0)*.68,y0+(y1-y0)*.68+.05,by,by+.12); }
@@ -21,7 +22,7 @@ const light=(kit:MeshKit,f:Wall,u:number,half:number,y0:number,y1:number,by:numb
 /** A house whose roof is given in parts: the drawing goes with the part on the street. */
 const street=(plot:Parameters<typeof front>[0]):Front=>({...front(plot),parts:'front'});
 /** Lintel and sill of stone standing out a little. */
-const caps=(f:Wall,us:readonly number[],half:number,at:number,by=.16,tall=.13)=>{ for(const u of us) f.block(u-half,u+half,at,at+tall,0,by); };
+export const caps=(f:Wall,us:readonly number[],half:number,at:number,by=.16,tall=.13)=>{ for(const u of us) f.block(u-half,u+half,at,at+tall,0,by); };
 
 const C325=[8.3,12.2,23.9,27.9], R2744=[2,5.3,8.9,12.1], R3000=[1.05,3.85,6.8,9.3], R1770=[2.5,5.4,8.2,11,14.3], R2037=[1.3,3.2,5.3,7.4,9.3,11.2,13.1];
 const F1824=[1.5,3.3,5.2,7,8.85,10.7,12.5,14.25], Y1824=[5.3,7.9,10.65,13.35,16.2,19,21.75,24.5];
@@ -307,6 +308,8 @@ const fronts=new Map<number,Front>([
 ]);
 
 export const bandeira544Seeds=[...fronts.keys()];
+/** A front of today, for a year in which it was nearly so (bandeira1960.ts). */
+export const front544=(seed:number)=>fronts.get(seed);
 /** Storeys where the snapshot has no laser and another count. The last two stand in the yards: by the laser they are 4 and 5–6 m high. */
 const storeys:Record<number,number>={1275177901:2,1329660723:2,2014895330:3,1339042419:2,1664335970:1,1085657685:2};
 export const bandeira544House=(h:House):House=>storeys[h.seed] && !h.front && !h.lidar ? {...h,floors:storeys[h.seed]} : h;
@@ -314,6 +317,6 @@ export const bandeira544House=(h:House):House=>storeys[h.seed] && !h.front && !h
 const browed=new Set([353272931,484510057,1378608836,1433147829,1877440001,742133898,751300676,1275177901,1090653671]);
 export const bandeira544=(h:House,look:Look):Look=>{
   if(!fronts.has(h.seed)) return look;
-  const own={...dress(h,look,fronts.get(h.seed)),seam:undefined,parapet:undefined,measuredStoreys:true};
+  const own={...dress(h,look,seated(h,fronts.get(h.seed))),seam:undefined,parapet:undefined,measuredStoreys:true};
   return browed.has(h.seed) ? {...own,roof:{...own.roof,over:.04}} : own;
 };

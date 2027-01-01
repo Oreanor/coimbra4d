@@ -91,6 +91,24 @@ function obelisk(kit: MeshKit, x: number, z: number, y: number, detail: Detail) 
   turned(kit, x, z, line.map(([r, h]) => [r, y + h]), 4, Math.PI / 4);
 }
 
+/** The two lamps on the ends of the steps, gone by 1965 or so (they stand on portugal-515 of 1937, delcampe-2663503985, delcampe-2663502986 and gaps1-337 of 1954,
+ * no more on portugal-742). Where in the frame of the building, and how high over its zero their globes hang. */
+export const STEP_LAMPS = { at: [[0.35 - 6.9, 8.2], [0.35 + 6.9, 8.2]] as const, globes: 3.35, until: 1965 };
+/** A pale post with four globes of milk glass hung from scrolled arms. */
+function stepLamp(kit: MeshKit, x: number, z: number, detail: Detail) {
+  const foot = floor - 0.1, n = detail ? 4 : 9, y = STEP_LAMPS.globes;
+  kit.material = 'stone';
+  turned(kit, x, z, detail ? [[0.1, foot], [0.05, foot + 3.5]] : [[0.17, foot], [0.17, foot + 0.12], [0.11, foot + 0.2], [0.08, foot + 0.5], [0.05, foot + 2.3], [0.085, foot + 2.38], [0.05, foot + 2.46], [0.045, foot + 3.1], [0.075, foot + 3.2], [0.02, foot + 3.34], [0.006, foot + 3.62]], n);
+  for (const [c, s] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const on = (r: number, h: number) => v3(x + c * r, foot + h, z + s * r), bend = detail ? [[0, 2.5], [0.78, 2.86]] : [[0, 2.42], [0.16, 2.72], [0.38, 2.96], [0.6, 3], [0.74, 2.9], [0.78, 2.74]];
+    kit.material = 'stone';
+    for (let i = 1; i < bend.length; i++) kit.beam(on(bend[i - 1][0], bend[i - 1][1]), on(bend[i][0], bend[i][1]), 0.04, 0.04, v3(-s, 0, c));
+    if (!detail) kit.beam(on(0.03, 2.9), on(0.4, 2.62), 0.025, 0.025, v3(-s, 0, c));
+    kit.material = 'white';
+    turned(kit, x + c * 0.78, z + s * 0.78, detail ? [[0.05, y - 0.22], [0.2, y], [0.05, y + 0.26]] : [[0.02, y - 0.24], [0.12, y - 0.2], [0.195, y - 0.09], [0.21, y + 0.02], [0.17, y + 0.14], [0.08, y + 0.24], [0.07, y + 0.32]], n);
+  }
+}
+
 function entrance(kit: MeshKit, detail: Detail, year: number) {
   const f = facade(kit, 0.35, 2, 0, 1);
   const arches: Row[] = [{ y: floor, t: 4.5, w: 1.2, rise: 1.2, frame: 0.23, bars: [4, 6] }];
@@ -152,6 +170,7 @@ function entrance(kit: MeshKit, detail: Detail, year: number) {
   }
   kit.material = 'stoneDark';
   for (const sign of [-1, 1]) f.block(sign * 6.9 - 1, sign * 6.9 + 1, -1.5, floor - 0.1, 0, 6.8);
+  if (year < STEP_LAMPS.until) for (const [x, z] of STEP_LAMPS.at) stepLamp(kit, x, z, detail);
   const count = detail ? 4 : 11, { front: down } = streetUnder(year);
   kit.material = 'stoneOld';
   for (let i = 0; i < count; i++) {

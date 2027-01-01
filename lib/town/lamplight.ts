@@ -1,18 +1,22 @@
 import * as THREE from 'three';
 import type { Lamp, Mount } from './lamps.ts';
 
-export const burner: Record<Mount, number> = { oil: 1, niche: 2, watch: 3, gas: 4, short: 4, post: 4, globe: 5, arm: 5, bell: 5, span: 5 };
+export const burner: Record<Mount, number> = { oil: 1, niche: 2, watch: 3, gas: 4, short: 4, post: 4, globe: 5, arm: 5, bell: 5, span: 5, tall: 5, twin: 5, pole: 5, wall: 5, cast: 5, three: 5, drop: 5, mast: 6, tube: 6, plate: 6, five: 5, low: 6 };
 
 // Store just the nearest flame for each 2 m patch. The full 3D distance and
 // incidence are evaluated per fragment, including on steep streets.
-const step = 2, radius = 11;
+const step = 2, near = 11, far = 26;
+/** A mast throws its light much farther than a lamp on a wall. */
+const spread = (l: Lamp) => burner[l.mount] > 5.5 ? far : near;
 export function lightMap(lights: Lamp[]) {
+  const radius = lights.some(l => spread(l) > near) ? far : near;
   const x = lights.map(l => l.x), z = lights.map(l => l.z);
   const x0 = Math.floor(Math.min(...x) - radius), z0 = Math.floor(Math.min(...z) - radius);
   const width = Math.ceil((Math.max(...x) + radius - x0) / step);
   const height = Math.ceil((Math.max(...z) + radius - z0) / step);
   const data = new Float32Array(width * height * 4);
   for (const l of lights) {
+    const radius = spread(l);
     for (let j = Math.floor((l.z - z0 - radius) / step); j < (l.z - z0 + radius) / step; j++) {
       for (let i = Math.floor((l.x - x0 - radius) / step); i < (l.x - x0 + radius) / step; i++) {
         const k = (j * width + i) * 4;
@@ -51,8 +55,8 @@ export const spillGLSL = `
     if (l.w < 0.5) return vec3(0.0);
     vec3 ray = l.xyz - spot;
     float d = max(length(ray), 0.01);
-    float power = l.w > 4.5 ? 8.5 : l.w > 3.5 ? 7.0 : l.w > 2.5 ? 3.45 : 1.4;
-    float reach = l.w > 4.5 ? 10.8 : l.w > 3.5 ? 9.2 : l.w > 2.5 ? 5.3 : 3.8;
+    float power = l.w > 5.5 ? 62.0 : l.w > 4.5 ? 8.5 : l.w > 3.5 ? 7.0 : l.w > 2.5 ? 3.45 : 1.4;
+    float reach = l.w > 5.5 ? 25.0 : l.w > 4.5 ? 10.8 : l.w > 3.5 ? 9.2 : l.w > 2.5 ? 5.3 : 3.8;
     float fade = 1.0 - smoothstep(0.45 * reach, reach, d);
     float incidence = max(0.0, 0.14 + 0.86 * dot(normal, ray / d));
     vec3 amber = l.w > 4.5 ? vec3(1.0, 0.72, 0.42) : l.w > 3.5 ? vec3(1.0, 0.52, 0.19) : vec3(1.0, 0.34, 0.075);

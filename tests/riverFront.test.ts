@@ -32,7 +32,7 @@ test('known materials, whole numbers, feet in the ground, about the size asked, 
       assert.ok(bounds(points, 0).every((x) => Math.abs(x) < w / 2 + 2 + more), `${at} is too wide: ${bounds(points, 0)}`); assert.ok(bounds(points, 2)[0] > -d - 2 - more && bounds(points, 2)[1] < 2.5 + more, `${at} is too deep: ${bounds(points, 2)}`);
       return points.length / 9;
     });
-    assert.ok(counts[0] <= 5500 && counts[1] <= counts[0] && counts[2] <= 500 && counts[2] < counts[0] / 2, `${it.id}: ${counts}`);
+    assert.ok(counts[0] <= (it.id === 'banco-de-portugal' ? 16500 : 5500) && counts[1] <= counts[0] && counts[2] <= 500 && counts[2] < counts[0] / 2, `${it.id}: ${counts}`); // (the bank has a carved front, bankCarving.ts)
   }
 });
 

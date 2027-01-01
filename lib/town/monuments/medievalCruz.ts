@@ -7,6 +7,8 @@ import type { Ground } from '../city.ts';
 import { along, budded, course, knob, palm, roll, rope, type P2 } from './cruzCarving.ts';
 import { cruzArch, cruzFront, stones } from './cruzFront.ts';
 import { silenceCourt } from './cruzCloister.ts';
+import { mangaCourt, mangaSlope } from './mangaCourt.ts';
+import { COURT, poolArms } from './mangaFrame.ts';
 import { measured, ORIGIN } from './cruzKit.ts';
 import { UP, boxFaces, facade, turned, v3 } from './medievalKit.ts';
 import { apse, bellGable, cloister, coping, corbels, flat, flight, hole, leanTo, orders, parapet, pierced, pyramid, string, tiled, under, wing, type Box, type Hole } from './medievalParts.ts';
@@ -179,10 +181,9 @@ export const santaCruzCloister: Builder = (own, it, land, detail, year) => {
   refectory(brief, frame.ground, detail);
   // The garden is higher than Silêncio. Close the strip from the back of
   // the surviving range to the shortened pools after the east wing went.
-  if (year >= 1935) {
+  if (year >= 1935 && year < COURT.from) {
     kit.material = 'stoneOld';
-    const end = year < 1957 ? -84.8 : -87.8;
-    kit.box(-23.6, (end - 83.5) / 2, -1, floor + 3.9, year < 1957 ? 15.25 : 11.3, (Math.abs(end) - 83.5) / 2 + 0.06);
+    kit.box(-23.7, (-85.1 - 83.5) / 2, -1, floor + 3.9, 16.5, (85.1 - 83.5) / 2 + 0.06);
   }
   // (the refectory's outer wall and eaves by the sheet of about 1935; its windows there are drawn by hand)
   const inner: Range[] = CLOISTER_RANGES.map((r, i) => ({ ...r, ...(i ? {} : { box: [-56.2, r.box[1], r.box[2], r.box[3]] as Range['box'], eaves: 12.35, ridge: 16.2, dress: 'f' }), ends: (['gable gable', 'gable gable', 'gable hip'][i].split(' ')) as unknown as Range['ends'], hide: '' }));
@@ -292,6 +293,14 @@ export const santaCruzRanges: Builder = (own, it, land, detail, year) => {
         kit.material = 'iron'; f.panel(t - 0.025, t + 0.025, 0, 2.37, 0.24);
         kit.material = 'stone';
         for (const s of [-1, 1]) kit.beam(f.at(t + s * 1.05, 2.63, 0.19), f.at(t, 3.43, 0.19), 0.18, 0.34, f.out);
+        // a shed on posts against the dormitory, under its first low lights, as on the same drawing; its depth is a guess
+        const [l, r] = [-half - 9.6, -half - 4.9];
+        kit.material = 'timber';
+        for (const u of [l + 0.15, (l + r) / 2, r - 0.15]) kit.beam(f.at(u, -0.6, 1.95), f.at(u, 2.02, 1.95), 0.12, 0.12, f.out);
+        kit.beam(f.at(l, 2.06, 1.95), f.at(r, 2.06, 1.95), 0.1, 0.12, UP);
+        const roof = (u: number, h: number, o: number) => f.at(u, h, o), n = detail ? 1 : 12;
+        kit.material = 'timber'; kit.quad(roof(l, 2.1, 2.15), roof(r, 2.1, 2.15), roof(r, 2.78, 0.06), roof(l, 2.78, 0.06), v3(0, -1, 0));
+        for (let i = 0; i < n; i++) { const [a0, a1] = [l + (r - l) * i / n, l + (r - l) * (i + (detail ? 1 : 0.94)) / n]; kit.quad(roof(a0, 2.16, 2.15), roof(a1, 2.16, 2.15), roof(a1, 2.84, 0.06), roof(a0, 2.84, 0.06), UP); }
       }
     }
     // small iron balconies before its tall windows, as in 1869
@@ -371,10 +380,11 @@ export const santaCruzRanges: Builder = (own, it, land, detail, year) => {
 /**
  * The fountain of the Manga garden: a domed temple on eight columns, four round chapels joined to it by flying arches, eight pools beside four paths.
  * Measured: the sections, plan and fronts of 1957 (sites/coimbra-timeline/images/gaps1, SIPA DES.00011151, 11154); profile points are radius, height over the
- * beds. The pools reached 30.5 by 33 m until 1957, 22.6 by 27 since. Its own frame: the temple is 9.7 m behind the front.
+ * beds. Where it stands, how far the pools reach and the garden since 1957: mangaFrame.ts, mangaCourt.ts. The chapels are ochre on the colour cards of the 1960s and
+ * as dark against the white ranges on the photographs of 1943 and 1944; white before the works of 1935 to 1939. Since those works only a low round rim lies in the middle of the temple (the section of 1957, gaps1-210; gaps1-114, 1944; the cards); the basin of before is a guess. Its own frame: the temple is 9.7 m behind the front.
  */
 export const mangaGarden: Builder = (own, it, land, detail, year) => {
-  const { kit, ground } = standing('mangaGarden', own, it, land), z = -9.7, arm = 4.8, near = detail === 0, T = detail === 2, FLOOR = 1.07, wall = year > 1990 ? 'ochre' : 'white', n = [24, 12, 8][detail];
+  const { kit, ground } = standing('mangaGarden', own, it, land), z = -9.7, arm = 4.8, near = detail === 0, T = detail === 2, FLOOR = 1.07, wall = year >= 1936 ? 'ochre' : 'white', n = [24, 12, 8][detail];
   if (year >= 1888 && !T) {
     for (const [a,b,h] of gardenSteps(year)) {
       kit.material = 'stoneOld';
@@ -390,7 +400,7 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     turned(kit, x, w, near ? [[0.3, FLOOR], [0.3, 1.55], [0.24, 1.6]] : [[0.28, FLOOR], [0.28, 1.6]], 4, Math.PI / 4 - a);
     turned(kit, x, w, near ? [[0.23, 1.58], [0.175, 1.7], [0.15, 4.75], [0.16, 4.8], [0.27, 5.12], [0.27, 5.24]] : [[0.18, 1.6], [0.17, 5.24]], near ? 8 : 4);
   }
-  if (!T) { turned(kit, 0, z, [[0.5, FLOOR], [0.5, 1.5], [0.3, 1.6], [0.3, 1.9], [0.85, 2.15], [0.85, 2.25], [0, 2.26]], near ? 12 : 6); turned(kit, 0, z, [[0, 5.23], [2.55, 5.24], [2.55, 5.72], [2.65, 5.8], [2.9, 6.0], [2.9, 6.08], [2.6, 6.12]], n); }
+  if (!T) { turned(kit, 0, z, year >= 1936 ? [[1.3, FLOOR], [1.3, FLOOR + 0.14], [1.06, FLOOR + 0.14], [1.06, FLOOR + 0.02], [0, FLOOR + 0.02]] : [[0.5, FLOOR], [0.5, 1.5], [0.3, 1.6], [0.3, 1.9], [0.85, 2.15], [0.85, 2.25], [0, 2.26]], near ? (year >= 1936 ? 24 : 12) : 6); turned(kit, 0, z, [[0, 5.23], [2.55, 5.24], [2.55, 5.72], [2.65, 5.8], [2.9, 6.0], [2.9, 6.08], [2.6, 6.12]], n); }
   kit.material = 'stoneOld'; turned(kit, 0, z, T ? [[2.9, 5.2], [2.6, 6.3], [1.9, 7.7], [0.8, 8.35]] : near ? [[2.6, 6.1], [2.62, 6.6], [2.42, 7.05], [2.1, 7.45], [1.82, 7.75], [1.5, 8], [1.15, 8.2], [0.82, 8.33]] : [[2.6, 6.1], [2.6, 6.6], [2.1, 7.45], [1.5, 8], [0.8, 8.33]], n);
   kit.material = wall;
   if (!near) turned(kit, 0, z, [[0.79, 8.3], [0.79, 10.1]], 8, Math.PI / 8);
@@ -429,11 +439,13 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     }
   }
   // the pools, two by two beside the paths, in their stone kerbs
-  const [LX, LZ] = year < 1957 ? [15.25, 16.5] : [11.3, 13.5], K = 0.35;
+  const arms = poolArms(year), LX = arms.south, K = 0.35;
   // The former bed of the Runa falls away beneath the west end. Give the
   // pools and paths a continuous garden terrace with a closed retaining face.
-  const terrace: Box = [-LX, z - LZ, LX, z + LZ];
-  kit.material = 'lawn'; flat(kit, terrace, 0);
+  const terrace: Box = [-LX, z - arms.east, LX, z + arms.west];
+  if (year >= 1940 && year < 1985) mangaSlope(kit, ground, z, detail);
+  if (year >= COURT.from) mangaCourt(kit, ground, z, year, detail);
+  else { kit.material = 'lawn'; flat(kit, terrace, 0); }
   // Close the heads of the channels beneath the four diagonal bridges.
   if (!T) {
     kit.material = 'water';
@@ -444,7 +456,7 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     }
   }
   kit.material = 'stoneOld';
-  for (const { f, half } of boxFaces(kit, ...terrace)) {
+  if (year < COURT.from) for (const { f, half } of boxFaces(kit, ...terrace)) {
     const n = near ? 12 : 1;
     for (let i = 0; i < n; i++) {
       const l = half * (2 * i / n - 1), r = l + 2 * half / n;
@@ -456,7 +468,8 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     }
   }
   for (const a of [-1, 1]) for (const b of [-1, 1]) for (const turn of [0, 1]) {
-    const L = turn ? LX : LZ, at = (u: number, v: number, h: number) => turn ? v3(b * v, h, z + a * u) : v3(a * u, h, z + b * v), kerb = (u0: number, v0: number, u1: number, v1: number) => { const [p, r] = [at(u0, v0, 0), at(u1, v1, 0)], [x0, x1] = [Math.min(p.x, r.x), Math.max(p.x, r.x)], [z0, z1] = [Math.min(p.z, r.z), Math.max(p.z, r.z)]; kit.box((x0 + x1) / 2, (z0 + z1) / 2, -0.8, 0.22, (x1 - x0) / 2, (z1 - z0) / 2); };
+    // `turn`: the pools beside the paths to the north and south
+    const L = turn ? LX : b > 0 ? arms.west : arms.east, at = (u: number, v: number, h: number) => turn ? v3(b * v, h, z + a * u) : v3(a * u, h, z + b * v), kerb = (u0: number, v0: number, u1: number, v1: number) => { const [p, r] = [at(u0, v0, 0), at(u1, v1, 0)], [x0, x1] = [Math.min(p.x, r.x), Math.max(p.x, r.x)], [z0, z1] = [Math.min(p.z, r.z), Math.max(p.z, r.z)]; kit.box((x0 + x1) / 2, (z0 + z1) / 2, -0.8, 0.22, (x1 - x0) / 2, (z1 - z0) / 2); };
     kit.material = 'water'; kit.quad(at(1.4, 3.05, 0.1), at(4.1, 3.05, 0.1), at(4.1, L - K, 0.1), at(1.4, L - K, 0.1), UP);
     if (!detail) ripple(kit, at(2.75, 4.38, 0.1), 1.2);
     if (T) continue;
@@ -478,7 +491,7 @@ export const mangaGarden: Builder = (own, it, land, detail, year) => {
     }
   }
   kit.material = 'paving';
-  for (const q of [[-1.1, z - LZ, 1.1, z - 3], [-1.1, z + 3, 1.1, z + LZ], [-LX, z - 1.1, -3, z + 1.1], [3, z - 1.1, LX, z + 1.1]] as Box[]) flat(kit, q, 0.06);
+  for (const q of [[-1.1, z - arms.east, 1.1, z - 3], [-1.1, z + 3, 1.1, z + arms.west], [-LX, z - 1.1, -3, z + 1.1], [3, z - 1.1, LX, z + 1.1]] as Box[]) flat(kit, q, 0.06);
 };
 /** The ranges round the Manga garden, from the 1530s: the wings to the south and east (pulled down in the 1930s); look.wing 'north': the one that went for a street in 1888. */
 export const mangaRanges: Builder = (own, it, land, detail, year) => {
@@ -486,7 +499,7 @@ export const mangaRanges: Builder = (own, it, land, detail, year) => {
   if (!north) {
     // Keep a continuous walk from the end of each arm to its arcade.
     // After 1888 the north edge is exposed to the new street.
-    const left = year < 1888 ? -43.1 : -38.85;
+    const left = year < 1888 ? -43.1 : -40.2;
     kit.material = 'paving';
     kit.box((left - 4.05) / 2, -101.2, -1, floor - 0.025, (-4.05 - left) / 2, 17.76);
     // The last full bay projects beyond the shortened garden after 1888.

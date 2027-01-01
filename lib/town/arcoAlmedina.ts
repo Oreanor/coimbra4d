@@ -1,7 +1,8 @@
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
-import { facade, turned } from '../../src/world3d/landmarks/parts.ts';
+import { facade, type Detail } from '../../src/world3d/landmarks/parts.ts';
+import { almedinaShop, SHOP } from './almedinaShop.ts';
 
 // Edge numbers refer only to the six surveyed outlines in trace/arco-almedina.
 // The heights are the highest neighbouring roof at the opening, including
@@ -17,7 +18,7 @@ const blocks = new Map<number,Record<number,number>>([
 
 // CMC inventory, Rua Arco de Almedina 2–8, pp. 1–2. Three bays turn
 // around the corner. The second residential floor has a continuous rail.
-function corner(edge:number,i:number,length:number,height:number):Hole[] {
+export function corner(edge:number,i:number,length:number,height:number):Hole[] {
   const side = edge === 6;
   const axes = side ? [-.86,1.8,4.46] : [-2.14,0,2.14];
   if (!i) return axes.map((u,j) => {
@@ -75,20 +76,24 @@ export function almedinaLook(h:House,look:Look):Look {
     if (h.seed===2031687838 && k===4 && i<2)
       return row.map(o=>({...o,u:o.u< -2 ? -4.27 : o.u<0 ? -2.63 : Math.max(o.u,1.56)}));
     // Nos. 21–25, west face immediately beside the tower (CMC pp. 11–12).
+    // Right of the middle the openings are measured on two photographs of 2025
+    // (ticket 221); farther left the inventory gives their number only.
     if (h.seed===1496646616 && k===9) {
-      const keep=row.filter(o=>o.u+o.half< -2.35);
-      if (!i) return [...keep,...[-.18,4.14].map((u):Hole=>{
+      const y=(v:number)=>v-style.floors.slice(0,i).reduce((a,b)=>a+b,0);
+      if (!i) return [{u:-1.35,half:1.55},SHOP.low].map(({u,half}):Hole=>{
         const p=side.f.at(u,0,.5), street=look.land?.(p.x,p.z) ?? 0;
-        return {u,half:1.75,y0:street+.04,y1:2.88,pane:'shop',frame:'stone',
+        return {u,half,y0:street+.04,y1:SHOP.low.top,pane:'shop',frame:'stone',
           fanlight:true,surveyedEntry:true,raisedEntry:true};
-      })];
-      if (i===1) return [...keep,{u:4.14,half:1.77,y0:.04,y1:2.66,
-        pane:'casement',frame:'stone',colour:'red',grid:[8,4]}];
-      return [...keep,...[-1.28,.6,4.14].map((u,j):Hole=>{
-        const rail=i===3 && j<2;
-        return {u,half:.52,y0:rail ? .04 : .76,y1:style.floors[i]-.45,pane:'sash',
-          frame:'stone',grid:[3,4],balcony:rail?'iron':undefined,sill:!rail};
-      })];
+      });
+      const old=row.filter(o=>o.u+o.half< -4.4);
+      const sash=(u:number,half:number,y0:number,y1:number):Hole=>({u,half,y0:y(y0),y1:y(y1),
+        pane:'sash',frame:'stone',grid:[3,4],sill:true});
+      const door=(u:number,y1:number):Hole=>({u,half:.5,y0:.04,y1:y(y1),
+        pane:'casement',frame:'stone',grid:[2,3],balcony:'iron'});
+      if (i===1) return [...old,door(-2.1,5.5),{u:SHOP.high.u,half:SHOP.high.half,
+        y0:y(3.25),y1:y(SHOP.high.top),pane:'casement',colour:'limeGarnet',grid:[8,4]}];
+      if (i===2) return [...old,sash(-3.55,.5,7,8.25),sash(-1.4,.5,7,8.25),sash(4.8,.53,7.28,8.55)];
+      return [...old,door(-3.5,11.3),door(-1.1,11.3),sash(4.8,.5,10.5,11.55)];
     }
     if (office && k===0 && i) {
       // Recessed rectangular glazing on the passage side. Arco Pequeno
@@ -109,33 +114,22 @@ export function almedinaLook(h:House,look:Look):Look {
   }};
 }
 
-export function almedinaTrim(kit:MeshKit,h:House,look:Look) {
+export function almedinaTrim(kit:MeshKit,h:House,look:Look,detail:Detail=0) {
   if (h.seed===1496646616 && h.lidar?.compound && h.lidar.eaves===45.31 && h.outline) {
     const [x,z]=h.outline[9],[a,b]=h.outline[10],l=Math.hypot(a-x,b-z);
     const f=facade(kit,(x+a)/2,(z+b)/2,(z-b)/l,(a-x)/l);
-    const saved=kit.material,y=h.floor+look.floors[0];
-    const p=f.at(4.14,0,.5),foot=h.floor+(look.land?.(p.x,p.z) ?? 0);
-    kit.material='stone';
-    f.block(2.04,6.24,y-.24,y,0,.81);
-    f.block(2.05,6.23,y,y+.12,.6,.8);
-    f.block(2.04,6.24,y+.84,y+.97,.58,.82);
-    for (const u of [2.16,6.12]) {
-      f.block(u-.11,u+.11,y,y+.96,.58,.8);
-      f.block(u-.1,u+.1,y+.84,y+.97,0,.6);
-      f.block(u-.15,u+.15,foot,y-.24,0,.26);
-    }
-    for (let i=1;i<=13;i++) {
-      const p=f.at(2.16+i*3.96/14,y,.7);
-      turned(kit,p.x,p.z,[[.1,y+.12],[.1,y+.22],[.06,y+.29],[.105,y+.4],
-        [.047,y+.65],[.08,y+.75],[.08,y+.84]],8);
-    }
-    const at=(i:number,r:number,d:number)=>f.at(2.17+r*Math.cos(i*Math.PI/12),
-      h.floor+7.86+r*Math.sin(i*Math.PI/12),d);
-    for(let i=0;i<24;i++) {
+    almedinaShop(f,h.floor,u=>{const p=f.at(u,0,.5);return look.land?.(p.x,p.z) ?? 0;},detail);
+    if (detail) return;
+    // The round light between the storeys.
+    const saved=kit.material,n=16;
+    const at=(i:number,r:number,d:number)=>f.at(1.6+r*Math.cos(i*Math.PI*2/n),
+      h.floor+7.55+r*Math.sin(i*Math.PI*2/n),d);
+    for(let i=0;i<n;i++) {
       kit.material='stone';
-      kit.quad(at(i,.16,.07),at(i,.26,.07),at(i+1,.26,.07),at(i+1,.16,.07),f.out);
+      kit.quad(at(i,.15,.05),at(i,.24,.05),at(i+1,.24,.05),at(i+1,.15,.05),f.out);
+      kit.quad(at(i,.24,0),at(i,.24,.05),at(i+1,.24,.05),at(i+1,.24,0),at(i+.5,1,0).sub(at(i+.5,0,0)));
       kit.material='glass';
-      kit.tri(at(i,0,.06),at(i,.16,.06),at(i+1,.16,.06),f.out);
+      kit.tri(at(i,0,.02),at(i,.15,.02),at(i+1,.15,.02),f.out);
     }
     kit.material=saved;
     return;

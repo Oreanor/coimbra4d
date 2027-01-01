@@ -76,7 +76,7 @@ const f3246=(h:House)=>sheet(h,[86.2,89.6,92.2],{0:[
     f.slab(3.5,7,top,v(93.85),-.22,.1); solid(kit,f,[[4.35,-.2],[4.35,.16],[5.95,.16],[5.95,-.2]],v(93.85),v(94.1));
     for(const [a,b] of [[0,.45],[3.35,3.92],[6.52,7.1],[L-.45,L]]) { f.block(a,b,v(85.6),top,0,.16); f.slab(a-.05,b+.05,v(93.45),v(93.72),-.24,.2); }
     f.block(0,L,v(85.25),v(85.6),0,.14); // the ledge over the shops
-    kit.material='limeAsh'; f.block(0,L,v(82),v(83),0,.05);
+    kit.material='limeAsh'; f.block(0,L,v(82),v(82.68),0,.05);
     kit.material=RED; for(const [a,b,y0,y1] of [[.55,3.25,85.75,86.65],[7.2,L-.55,85.75,86.65],[.7,3.1,89.2,89.45],[7.3,L-.7,89.2,89.45],[.55,3.25,92.5,93.15],[7.2,L-.55,92.5,93.15],[3.95,6.5,85.7,86.05]]) f.block(a,b,v(y0),v(y1),0,.06);
     for(const [a,b] of [[3.95,4.42],[5.9,6.5]]) f.block(a,b,v(87.25),v(93.4),0,.08);
     f.block(4.75,5.6,v(89.1),v(90.05),0,.06); kit.material=RED; f.slab(4.6,5.72,v(92.55),v(93.62),0,.15);
@@ -95,7 +95,7 @@ const f3734=(h:House)=>sheet(h,[92.7,95.2,97.2],{
 // ---- the sheds ------------------------------------------------------------------------------------------------------
 const garages=(us:readonly number[],top:number,half=1.1):Hole[]=>each(us,u=>boards(u,half,top,'limeSmoke',{y0:-99,walk:'limeAsh'}));
 const leaf=(u:number,top:number,y0=-99)=>boards(u,.42,top,'timberWorn',{y0});
-const shed=(h:House,levels:number[],rows:Record<number,Hole[]>,wall='limeAsh',draw?:Parameters<typeof sheet>[4])=>sheet(h,levels,{...Object.fromEntries(h.outline!.map((_,k)=>[k,[]])),...rows},{wall,band:wall,wide:.04},draw,{},STREET[h.seed] ?? 0);
+const shed=(h:House,levels:number[],rows:Record<number,Hole[]>,wall='limeAsh',draw?:Parameters<typeof sheet>[4])=>sheet(h,levels,{...Object.fromEntries(h.outline!.map((_,k)=>[k,[]])),...rows},{wall,band:wall,wide:.04,lowerStoreys:0},draw,{},STREET[h.seed] ?? 0);
 const SMALL={grid:[2,1] as const,frame:'white'};
 const sheets:Record<number,(h:House)=>Front>={
   1172192134:f3246, 1457103:f3734,
@@ -112,7 +112,7 @@ const sheets:Record<number,(h:House)=>Front>={
   796727495:h=>shed(h,[88.6,92],{3:[...garages([1.7,4.7],86.6,1.15),...each([1.7,4.7],u=>w(u,.5,89.7,90.8,SMALL))],1:[leaf(3.2,90.9,88.9)]},'limeOld'),
   1857507908:h=>shed(h,[88.9,92],{3:[...garages([1.6,4.3],87.4,1.1),...each([1.6,4.3],u=>w(u,.5,89.8,90.9,SMALL))],1:[leaf(3,91.1,89.1)]},'limeOld'),
   91191074:h=>shed(h,[88.9,91],{3:[...garages([1.7,4.5],87.5,1.1),...each([1.7,4.5],u=>w(u,.5,89.7,90.7,SMALL))]},'limeOld'),
-  721227454:h=>shed(h,[96.1],{3:garages([1.4,4,6.6],95.75),4:garages([2.9,5.5,8.1],95.75)},'limeAsh',({kit,f,v})=>{
+  721227454:h=>shed(h,[96.1],{0:[],3:garages([1.4,4,6.6],95.75),4:garages([2.9,5.5,8.1],95.75)},'limeAsh',({kit,f,v})=>{
     // the court before the doors is banked up over the yards below
     kit.material='limeAsh'; solid(kit,f,([[-76.9,-566.6],[-80.8,-554.3],[-79.2,-552.6],[-71,-552],[-68.3,-563]] as P[]).map(p=>onWall(f,p)),v(89.5),v(93.6)); }),
   1440830531:h=>shed(h,[93.9],{0:[leaf(2.4,93.4),w(5.2,.5,92.3,93.3,SMALL),leaf(8.4,93.4)]},'limeCream'),

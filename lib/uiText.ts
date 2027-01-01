@@ -7,6 +7,7 @@ type Text = import('../src/i18n/languages.ts').Localized;
 export const UI = {
   approximateSite: { he: "מיקום משוער", ar: "موقع تقريبي", en: 'Approximate location', pt: 'Localização aproximada', ru: 'Примерное место' },
   needsModel: { he: "נדרש שחזור לתקופה זו", ar: "يلزم إعادة البناء لهذه الفترة", en: 'Reconstruction needed for this period', pt: 'Falta reconstruir nesta época', ru: 'Нужна реконструкция для этой эпохи' },
+  bygone: { he: "{years}, כבר אינו קיים", ar: "{years}، لم يعد موجودًا", en: '{years}, no longer there', pt: '{years}, já não existe', ru: '{years}, уже нет' },
   title: project?.title ?? fallbackTitle,
   loading: { he: "מכינים את השטח… {share}%", ar: "جارٍ إعداد التضاريس… {share}٪", en: 'Laying out the land… {share}%', pt: 'A preparar o terreno… {share}%', ru: 'Собираю землю… {share}%' },
   enter: { he: "לחצו כדי להמשיך", ar: "انقر للمتابعة", en: 'Click to continue', pt: 'Clique para continuar', ru: 'Кликните для продолжения' },

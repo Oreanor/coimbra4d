@@ -197,7 +197,7 @@ test('there are none where there is no land, and those on a slope are laid by it
 
 // ---- trees and shrubs ------------------------------------------------------------------------
 test('the kinds are those the planting refers to, in every year', () => {
-  assert.equal(SPECIES.map((s) => `${s.id} ${s.shapes}`).join(), 'oak 3,evergreenOak 3,strawberryTree 3,pine 2,chestnut 1,ash 2,willow 2,poplar 2,olive 3,cherry 1,phillyrea 2,heath 2,broom 2,cistus 2,reed 2,plane 2,lime 1,eucalyptus 1,cedar 1,cypress 1,candlePoplar 1,orange 1,palm 1,bamboo 1,box 1,magnolia 1,araucaria 1,canaryPalm 2,sago 1');
+  assert.equal(SPECIES.map((s) => `${s.id} ${s.shapes}`).join(), 'oak 3,evergreenOak 3,strawberryTree 3,pine 2,chestnut 1,ash 2,willow 2,poplar 2,olive 3,cherry 1,phillyrea 2,heath 2,broom 2,cistus 2,reed 2,plane 2,lime 1,eucalyptus 1,cedar 1,cypress 1,candlePoplar 1,orange 1,palm 1,bamboo 1,box 1,magnolia 1,araucaria 1,canaryPalm 2,sago 1,fig 2,laurel 1,pomegranate 1,purplePlum 2');
   let years = 0;
   for (const { plants } of SNAPSHOTS) {
     const file = new URL(`../public${plants}`, import.meta.url);

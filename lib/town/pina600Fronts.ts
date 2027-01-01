@@ -1,5 +1,5 @@
 import type { P } from './city.ts';
-import { along, balusters, coat, crown, faces, glazed, rail, type Block, type Cut, type Wall } from './santana605Fronts.ts';
+import { along, balusters, coat, crown, faces, glazed, hoop, rail, type Block, type Cut, type Wall } from './santana605Fronts.ts';
 import { street } from './sousa608Fronts.ts';
 
 // Rua Dom Manuel de Bastos Pina and Vila Branca, 2026 (ticket 600): openings and relief of the volumes in scripts/town/pina600.mjs.
@@ -29,6 +29,8 @@ const passage: Block = flats([
 const third: Block = flats([
   ...grid([[.2, 1.3], [2.4, 3.7], [4.75, 6], [7.1, 8.3], [9.7, 10.9]], [[109.45, 110.75]], 'casement', SAND), ...grid([[.2, 1.3], [7.1, 8.3], [9.7, 10.9]], [[106.4, 107.6]], 'casement', SAND), ...grid([[2.4, 3.7], [4.75, 6]], [[105.5, 107.6]], 'casement', SAND),
   ...grid([[.2, 1.3], [2.4, 3.7], [7.1, 8.3], [9.7, 10.9]], [[103.2, 104.35]], 'casement', SAND), [4.9, 6.1, 101.4, 103.5, 'door', { ...SAND, colour: 'door' }], [4.9, 6.1, 103.68, 104.45, 'casement', SAND]], 102, 111.5, [[.3, 1.3], [2.5, 3.7], [7.2, 8.3], [9.7, 10.9]], [101.1, 101.9], [[2.1, 6.3, 105.4]], { stacks: [{ at: [381.7, -346.3], w: 1.6, d: .7, top: 114.9 }, { at: [388.5, -348.8], w: .7, d: .7, top: 114.9 }] });
+// its left side stands against no. 1438
+first.cuts[7] = [];
 /** The new white house: stone-coloured frames, a French window in a rounded gable, the door and dormer of a narrow strip beside it. */
 const rounded: Block = {
   frame: 'white', bare: true, rest: true,
@@ -85,17 +87,29 @@ const stepped: Block = {
   frame: 'white',
   stacks: [{ at: [449.5, -346.2], w: .7, d: .7, top: 126.6 }, { at: [457.6, -351.9], w: .7, d: .7, top: 125.9 }],
   cuts: { 0: [...grid([[1, 2.4], [11.7, 12.85]], DEEP, 'casement', SHUT), ...grid([[3.2, 4.2], [5.8, 6.9], [9.1, 10.9]], ROWS, 'casement', SHUT)], 1: [], 2: grid([[.6, 1.7]], ROWS, 'casement', SHUT), 3: grid([[.8, 2]], ROWS, 'casement', SHUT), 4: grid([[.5, 1.3], [1.8, 2.8]], ROWS, 'casement', SHUT), 5: grid([[.8, 2]], ROWS, 'casement', SHUT), 6: grid([[.5, 1.4], [2.1, 3.1]], ROWS, 'casement', SHUT),
-    7: grid([[.8, 2.2]], ROWS, 'casement', SHUT), 8: grid([[.5, 1.4], [2.1, 3.1]], ROWS, 'casement', SHUT), 9: [...grid([[1.6, 2.75], [3.1, 4.2]], ROWS, 'casement', SHUT), ...grid([[5.9, 7.05]], DEEP, 'casement', SHUT)], 13: [] },
+    7: grid([[.8, 2.2]], ROWS, 'casement', SHUT), 8: grid([[.5, 1.4], [2.1, 3.1]], ROWS, 'casement', SHUT), 9: [...grid([[1.6, 2.75], [3.1, 4.2]], ROWS, 'casement', SHUT), ...grid([[5.9, 7.05]], DEEP, 'casement', SHUT)],
+    // the side to the gardens: no balconies on it from the street or from the air, its windows are a guess
+    10: grid([[1.2, 2.3], [4.6, 5.7], [8, 9.1], [11.4, 12.5], [14.6, 15.7]], ROWS, 'casement', SHUT), 11: [], 12: grid([[1.2, 2.3], [3.9, 5], [6.6, 7.7]], ROWS, 'casement', SHUT), 13: [] },
   rest: true,
   skin: (w, v) => {
     if (w.id < 10 && w.id !== 1) { w.put('limeCream', -.1, w.l + .1, 122.25, 122.4, 0, .5); w.put('tile', -.15, w.l + .15, 122.4, 122.52, 0, .6); }
+    // closes the corner against the next house
+    if (w.id === 12) w.put('white', w.l - .35, w.l + .08, w.foot - 1, 123.95, -.4, .02);
     if (w.id) return; const on = (p: P, q: P, d: number): P => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * d / l, p[1] + (q[1] - p[1]) * d / l]; }, down = w.f.out.clone().set(0, -1, 0), low = (p: P, y: number) => down.clone().set(p[0], y, p[1]);
     const cut = [[3, 1.2, 111.7], [5, 1.5, 111], [7, 1.6, 110.4], [9, 1.7, 110.05]] as const; let from = v[2];
-    for (const [i, d, top] of cut) { const a = on(v[i], v[i - 1], d), b = on(v[i], v[i + 1], d), face = along(w, a, b), side = along(w, from, a), back = along(w, b, v[i + 1]); w.kit.material = 'white'; w.kit.quad(low(a, 114.6), low(v[i], 114.6), low(b, 114.6), low(b, 114.6), down);
+    for (const [i, d, top] of cut) { const a = on(v[i], v[i - 1], d), b = on(v[i], v[i + 1], d), face = along(w, a, b), side = along(w, from, a), back = along(w, b, v[i + 1]); w.kit.material = 'white'; w.kit.quad(low(a, 113.85), low(v[i], 113.85), low(b, 113.85), low(b, 113.85), down);
       for (const s of [side, face, back]) s.put('brickGlazed', 0, s.l, w.foot - 2.5, top, 0, .05); if (i > 3) glazed(face, 'white', face.l / 2 - .5, face.l / 2 + .5, top + 1.75, top + 2.75, .04, 2); from = v[i + 1]; }
     const west = along(w, on(v[9], v[10], 1.7), v[10]); glazed(west, 'white', 1.5, 2.5, 112.4, 113.5, .04, 2); glazed(west, 'white', 4.3, 5.35, 112.3, 114.1, .04, 2); west.put('limeCream', 2.7, 5.1, 106.5, 109.65, .05, .08); west.put('gateGreen', 2.8, 5, 106.5, 109.55, .08, .11);
     // the side to the square: shops left empty behind plain glass
-    w.put('brickGlazed', 0, 3.5, w.foot - 1, 112.65, 0, .05); w.put('brickGlazed', 5.5, 6.55, w.foot - 1, 112.65, 0, .05); w.put('brickGlazed', 8.05, w.l, w.foot - 1, 112.4, 0, .05); for (const [a, b, y0, y1] of [[.5, 2.7, 112.7, 114.2], [3.55, 4.5, 111.95, 113.9], [4.55, 5.5, 111.95, 113.9], [6.6, 8, 111.95, 114.2], [8.8, 10.6, 112.5, 113.9]]) glazed(w, 'white', a, b, y0, y1, .07, 2); w.put('limeSand', 0, w.l, 111.5, 111.9, 0, 1.6); },
+    w.put('brickGlazed', 0, 3.5, w.foot - 1, 112.65, 0, .05); w.put('brickGlazed', 5.5, 6.55, w.foot - 1, 112.65, 0, .05); w.put('brickGlazed', 8.05, w.l, w.foot - 1, 112.4, 0, .05); for (const [a, b, y0, y1] of [[.5, 2.7, 112.7, 114.2], [3.55, 4.5, 111.95, 113.9], [4.55, 5.5, 111.95, 113.9], [6.6, 8, 111.95, 114.2], [8.8, 10.6, 112.5, 113.9]]) glazed(w, 'white', a, b, y0, y1, .07, 2); w.put('limeSand', 0, w.l, 111.5, 111.9, 0, 1.6);
+    // between it and no. 677: a stained wall, an iron gate between stone piers, a pale wall down the street and a second gate at the corner of no. 677
+    const old = street(w, [438.9, -345.95], [443.6, -344.5], 106.25, 106.57); old.wall('limeAsh', 0, old.s.l, 1.6);
+    const way = street(w, [437.3, -345.1], [438.9, -345.95], 106.05, 106.25), e = way.s.l; for (const u of [.02, e - .02]) way.post('stoneOld', u, .36, 2.1, 'pointed'); way.grille('iron', .2, e - .2, .1, 2); way.sheets('iron', .2, e - .2, .1, .75); hoop(way.s, 'iron', e / 2, e / 2 - .22, way.g(0) + 2, .42, .05, w.detail ? 4 : 8);
+    const pale = street(w, [427.8, -340.75], [437.3, -345.1], 104.65, 106.05); pale.wall('limeBlush', 0, pale.s.l, 2.1, 'limeCream');
+    const low677 = street(w, [426.75, -340.2], [427.8, -340.75], 104.5, 104.65), f = low677.s.l; for (const u of [.02, f - .02]) low677.post('stoneOld', u, .28, 2.35, 'pointed'); low677.sheets('iron', .14, f - .14, .1, 2.1);
+    // a hipped roof of tiles over the way in, on the wall of no. 677 behind the gate
+    const eave = along(w, [433.8, -337.65], [430.8, -338.65]), at = (u: number, y: number, d: number) => eave.f.at(u - eave.l / 2, y, d), up = w.f.out.clone().set(0, 1, 0), L = eave.l; w.kit.material = 'tile'; w.kit.quad(at(0, 109, 1.7), at(L, 109, 1.7), at(L - 1, 109.8, 0), at(1, 109.8, 0), up); for (const [u, v] of [[0, 1], [L, L - 1]] as const) w.kit.quad(at(u, 109, 0), at(u, 109, 1.7), at(v, 109.8, 0), at(v, 109.8, 0), up);
+    eave.put('white', .1, L - .1, 108.85, 109, 0, 1.6); for (const u of [.15, L - .35]) eave.put('white', u, u + .2, 104, 108.85, 1.35, 1.55); },
 };
 const ORANGE = 'plasterOrange';
 /** Fields of green mosaic between white bands round the bend, orange round the windows, a stair behind glass between two strips of dark tile. */

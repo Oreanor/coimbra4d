@@ -234,7 +234,7 @@
 
 ### №1130. Водохранилище в Ботаническом саду · 1934–2026
 
-Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это.
+Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это. **Сделано в тикете №1130.** Место уточнено: (46,6; 309), под Couraça de Lisboa, а не (146, 461). См. [досье](../dossiers/botanic-reservoir.md).
 
 - A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260417105256/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-de-agua-do-jardim-339260
 - A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170542/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-2-139898

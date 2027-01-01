@@ -6,7 +6,7 @@ import type { P } from '../city.ts';
 /** The river walls of 1888 from the station to the end of the park, down the page: their line in data/walls.json. */
 const WALLS: P[] = [[-497, 141], [-469, 169.5], [-439, 196.5], [-409, 222.5], [-377, 246.5], [-286.5, 311], [-252.5, 369], [-240, 394.5], [-218, 431.5], [-198, 469.5], [-176, 505.5], [-155, 542.5], [-135, 581.5], [-114, 612]];
 /** The walks that end at these walls. */
-export const ON_QUAY = new Set(['parque-da-cidade-1926', 'jardim-navarro-1888', 'largo-da-portagem-ponte-1888']);
+export const ON_QUAY = new Set(['parque-da-cidade-1926', 'parque-da-cidade-1954', 'jardim-navarro-1888', 'largo-da-portagem-ponte-1888']);
 /** The town's edge along the landing place by the iron bridge (riverRamp.ts). The land falls away in the last 11 m before it, under the strip of street drawn there. */
 const LANDING: P[] = [[-377, 246.5], [-366.5, 253], [-354, 249], [-341, 260], [-286.5, 311], [-274, 332.5], [-269.5, 337.5], [-248, 365]], FALL = 11;
 const awayFrom = (line: readonly P[], x: number, z: number) => Math.min(...line.slice(1).map(([c, d], i) => { const [a, b] = line[i], t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)); }));

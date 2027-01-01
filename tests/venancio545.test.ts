@@ -6,6 +6,7 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
 import { venancio545Roofs, venancio545Seeds } from '../lib/town/venancio545.ts';
 import type { House } from '../lib/town/city.ts';
+import { gardenPoints } from './gardenPoints.ts';
 
 const houses: House[] = JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses;
 const of = (seed: number) => houses.find(h => h.seed === seed)!;
@@ -29,12 +30,12 @@ test('the roofs reach the heights the laser of 2024 found', () => {
 
 test('the fronts and roofs build at every level without broken points, within reach of their plots', () => {
   for (const seed of new Set([...venancio545Seeds, ...venancio545Roofs, 1976946130])) for (const detail of [0, 1, 2] as const) {
-    const xs = of(seed).outline!.map(p => p[0]), zs = of(seed).outline!.map(p => p[1]);
+    const xs = of(seed).outline!.map(p => p[0]), zs = of(seed).outline!.map(p => p[1]), garden = gardenPoints(of(seed), detail);
     for (const [key, g] of built(seed, detail)) {
       const p = g.getAttribute('position');
       for (let i = 0; i < p.count; i++) {
         const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-        assert.ok(Number.isFinite(x + y + z), `${seed} ${key}`);
+        assert.ok(Number.isFinite(x + y + z), `${seed} ${key}`); if (garden.has(key, x, z)) continue;
         assert.ok(x > Math.min(...xs) - 1.6 && x < Math.max(...xs) + 1.6 && z > Math.min(...zs) - 1.6 && z < Math.max(...zs) + 1.6, `${seed} ${key} level ${detail}: ${x} ${z}`);
       }
     }

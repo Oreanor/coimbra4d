@@ -8,6 +8,7 @@ export { archHole, pierced, reveal, voussoirs } from './archOpenings.ts';
 import { aqueduct } from './aqueduct.ts';
 import { almedinaEast, almedinaLanding } from './almedinaEast.ts';
 import { almedinaTop, BELT } from './almedinaTop.ts';
+import { almedinaRelief, olderStones, RELIEF } from './almedinaRelief.ts';
 import { survivingCrest } from '../../cities/coimbra/walls.ts';
 import type { Detail } from './build.ts';
 import type { Gate, Ground, P, Tower, Wall } from './city.ts';
@@ -339,7 +340,7 @@ function towerOn(kit: MeshKit, c: Course, t: Tower, ground: Ground, detail: Deta
   const { s, away } = c.path.nearest(t.at), o = c.out(s), onWall = away < c.wall.thick + 1, q = c.path.spot(s);
   const [x, z] = onWall && t.shape !== 'round' ? [q.x, q.z] : t.at, plan = t.outline?.map(([a, b]): [number, number] => [a, b]) ?? towerPlan(t, c.wall.thick, onWall, detail).map(([u, d]): [number, number] => [x + o.z * u + o.x * d, z - o.x * u + o.z * d]);
   const wall = c.top(s), top = t.level ?? Math.max(wall + t.up, Math.max(...plan.map((p) => ground(...p))) + 3), teeth = t.teeth ?? (c.wall.teeth && !t.roof);
-  asTower(year, () => standTower(kit, plan, top, ground, detail, year, { anto: t.id === 'anto', finish: t.id === 'mirante' && t.roof ? 'solid' : t.finish, front: o, teeth, door: away < c.wall.thick + 4 ? c.levels.find((l) => s <= l.b)?.y ?? wall : undefined, round: t.shape === 'round' || t.shape === 'half', profile: profileOf(c.wall), worn: wornOf(c.wall, year) }), t.id);
+  asTower(year, () => standTower(kit, plan, top, ground, detail, year, { anto: t.id === 'anto', finish: t.id === 'mirante' && t.roof ? 'solid' : t.finish, front: o, teeth, door: away < c.wall.thick + 4 && !c.levels.find((l) => s <= l.b)?.under ? c.levels.find((l) => s <= l.b)?.y ?? wall : undefined, round: t.shape === 'round' || t.shape === 'half', profile: profileOf(c.wall), worn: wornOf(c.wall, year) }), t.id);
   if (t.id === 'mirante' && t.roof) {
     // Municipal trail no. 3 and the DGT roof cluster. The lookout has a small tiled cap.
     if (!detail) edges(plan, (p, q, normal) => {
@@ -493,18 +494,21 @@ function gateBlock(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: D
  * arch at its back, askew. Where it stands, how it is turned and how its way runs: today's map (OpenStreetMap: the tower's outline and the covered way). Sizes: the plan and the
  * north side of 1943 with their scale (gaps1-129, 131) and the city's elevations of 2011: the vault 3.8 m wide, its point 11.6 m up. Heights by the laser survey of 2024: the eaves
  * at 52.4, the roof's top at 57.2. (Almeida 2017, figs. 2 and 6, had been read as ten metres wide.) The windowed storey under a roof is of 1541; before it, teeth: a guess.
+ * The wall with the relief stands 6.9 m in, 0.7 m to the left of the front's axis, over a flat arch as wide as the way, 5.2 m high: two cameras solved on the photographs of 2017
+ * and 2025 and the survey of the end wall (Almeida 2017, fig. 5) agree within 0.1 m. Behind it the way turns to the old gate (ticket 221).
  */
 function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: Detail, year: number) {
   const { o, x, z, T } = almedinaFace(c, it), front = facade(kit, x, z, o.x, o.z), back = facade(kit, x - o.x * T, z - o.z * T, -o.x, -o.z), W0 = 0.85 - TOWER.wide / 2, W1 = 0.85 + TOWER.wide / 2, n = [14, 8, 4][detail], askew = -2.2 / 8.3 * (T - 1.5);
   const here = (u: number, d: number) => { const p = front.at(u, 0, d); return ground(p.x, p.z); }, lands = [0, -T / 2, -T].flatMap((d) => [-1.5, 0, 1.5].map((u) => here(u - askew * d / T, d))), F = Math.min(...lands.slice(0, 3)), inner = Math.max(...lands.slice(6)), foot = Math.min(...lands, here(W0, 0), here(W1, 0)) - 1.5, house = year >= 1541, eaves = house && stands(...it.gate!.at) ? 52.4 : F + (house ? 21.4 : 18.6);
-  const vault = archHole('pointed', 1.88, Math.max(11.6, inner - F + 6.5), F, foot, n), low = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = low.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = -T + 1.5;
+  const real = stands(...it.gate!.at), vault = archHole('pointed', 1.88, Math.max(11.6, inner - F + 6.5), F, foot, n), gate = archHole(year < 1850 ? 'horseshoe' : 'round', year < 1850 ? 1.27 : 1.42, 4.1 + (inner - F), F, foot, n), rear = gate.map(([u, y]): [number, number] => [-u - askew, y]).reverse(), door = real ? -6.9 : -T + 1.5, lean = real ? -0.7 : askew;
+  const low: Plan = real ? [[-1.88, foot], ...Array.from({ length: n + 1 }, (_, i): [number, number] => { const a = (i / n - 0.5) * 2 * 1.215; return [Math.sin(a) * 1.88 / Math.sin(1.215), F + 5.24 - (1 - Math.cos(a)) * 1.28 / (1 - Math.cos(1.215))]; }), [1.88, foot]] : gate;
   const wallTop = house ? eaves - BELT : eaves;
   kit.material = STONE.face; pierced(front, W0, W1, wallTop, wallTop, vault); pierced(back, -W1, -W0, wallTop, wallTop, rear);
   for (const [u, k] of [[W0, -1], [W1, 1]]) kit.quad(front.at(u, foot, 0), front.at(u, foot, -T), front.at(u, wallTop, -T), front.at(u, wallTop, 0), v3(o.z * k, 0, -o.x * k));
   kit.material = STONE.side;
-  for (let i = 0; i + 1 < vault.length; i++) { const [a, b] = [vault[i], vault[i + 1]]; kit.quad(front.at(...a, 0), front.at(...b, 0), front.at(b[0] + askew, b[1], door), front.at(a[0] + askew, a[1], door), front.at(b[1] - a[1], a[0] - b[0], 0).sub(front.at(0, 0, 0))); }
+  for (let i = 0; i + 1 < vault.length; i++) { const [a, b] = [vault[i], vault[i + 1]]; kit.quad(front.at(...a, 0), front.at(...b, 0), front.at(b[0] + lean, b[1], door), front.at(a[0] + lean, a[1], door), front.at(b[1] - a[1], a[0] - b[0], 0).sub(front.at(0, 0, 0))); }
   // the wall across the vault's end, with the old door in it
-  const cross = facade(kit, x + o.x * door + o.z * askew, z + o.z * door - o.x * askew, o.x, o.z), m = apexOf(vault), clip: Plan = vault.map(([u, y]) => [u, y]);
+  const cross = facade(kit, x + o.x * door + o.z * lean, z + o.z * door - o.x * lean, o.x, o.z), m = apexOf(vault), clip: Plan = vault.map(([u, y]) => [u, y]);
   kit.material = 'plaster';
   for (const [edge, line, k] of [[clip.slice(0, m + 1), low.slice(0, apexOf(low) + 1), 0], [clip.slice(m).reverse(), low.slice(apexOf(low)).reverse(), 1]] as [Plan, Plan, number][]) {
     // between the vault's edge and the door's, up to the door's top; over it the rest of the vault
@@ -512,9 +516,19 @@ function almedina(kit: MeshKit, c: Course, it: Level, ground: Ground, detail: De
     for (let i = 0; i + 1 < line.length; i++) kit.quad(cross.at(side(line[i][1]), line[i][1], 0), cross.at(...line[i], 0), cross.at(...line[i + 1], 0), cross.at(side(line[i + 1][1]), line[i + 1][1], 0), o);
     const y0 = line.at(-1)![1], um = line.at(-1)![0], up = edge.filter((p) => p[1] > y0 + 0.01), ring: Plan = [[side(y0), y0], ...up];
     for (let i = 0; i + 1 < ring.length; i++) kit.tri(cross.at(um, y0, 0), cross.at(...ring[i], 0), cross.at(...ring[i + 1], 0), o);
-    if (!k && detail < 2 && year >= 1450) { kit.material = STONE.dressed; const y = F + 7.2; cross.block(-1.35, 1.35, y - 0.12, y, 0, 0.12); for (const [u, tone] of [[-0.9, 'ochre'], [0, 'stone'], [0.9, 'ochre']] as const) { kit.material = tone; cross.block(u - 0.36, u + 0.36, y + 0.05, y + 1.1, 0, 0.1); } kit.material = 'plaster'; }
   }
-  kit.material = STONE.side; reveal(cross, low, 0, -1.5);
+  kit.material = STONE.side;
+  if (real) {
+    // from the arch under the relief the way goes on, narrower and higher, to the old gate at the back
+    const even = (p: Plan): Plan => { const q = p.slice(1, -1), at = [0]; for (let i = 1; i < q.length; i++) at.push(at[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1])); return [p[0], ...Array.from({ length: n + 1 }, (_, k): [number, number] => { const s = at[at.length - 1] * k / n; let i = 0; while (i < q.length - 2 && s > at[i + 1]) i++; const t = (s - at[i]) / (at[i + 1] - at[i]); return [q[i][0] + (q[i + 1][0] - q[i][0]) * t, q[i][1] + (q[i + 1][1] - q[i][1]) * t]; }), p[p.length - 1]]; };
+    const p = even(low), q = even(gate), o0 = front.at(0, 0, 0);
+    const steps = [5, 2, 1][detail], on = (i: number, k: number) => { const t = k / steps; return front.at(p[i][0] + lean + (q[i][0] + askew - p[i][0] - lean) * t, p[i][1] + (q[i][1] - p[i][1]) * t, door + (-T - door) * t); };
+    for (let k = 0; k < steps; k++) for (let i = 0; i + 1 < p.length; i++) kit.quad(on(i, k), on(i + 1, k), on(i + 1, k + 1), on(i, k + 1), front.at(p[i + 1][1] - p[i][1], p[i][0] - p[i + 1][0], 0).sub(o0));
+    if (year >= 1450) almedinaRelief(cross, -RELIEF.wide / 2, F + RELIEF.foot, detail, year);
+    if (year < 1850 || year >= 1950) olderStones(cross, -RELIEF.wide / 2, F, detail);
+    // the string where the vault springs, along both walls
+    if (detail < 2) { kit.material = STONE.dressed; const line = (u: number, d: number) => front.at(u + lean * d / door, F + 8.94, d); for (const s of [-1, 1]) kit.beam(line(s * 1.84, 0.02), line(s * 1.84, door), 0.2, 0.16, UP, [true, true]); }
+  } else reveal(cross, low, 0, -1.5);
   if (detail < 2) { drawVoussoirs(front, vault, 0.5, 0.07, [STONE.dressed]); drawVoussoirs(cross, low, 0.4, 0.05, year < 1850 ? [STONE.dressed, 'stoneOld'] : [STONE.dressed]); drawVoussoirs(back, rear, 0.45, 0.06, [STONE.dressed]); }
   if (detail === 0) {
     for (const [u, k] of [[W0, 1], [W1, -1]]) for (const f of [front, back]) { const a = f === front ? u : -u, w = f === front ? k : -k; quoins(kit, [{ at: (e, y) => f.at(a + w * e, y, 0.04), out: f.out }], F + 0.3, house ? wallTop - 0.9 : eaves - 0.4); }
@@ -666,7 +680,7 @@ function quay(kit: MeshKit, c: Course, detail: Detail, year: number, from: numbe
     }
   }
   const t = Math.max(0.8, wall.thick), at = (s: number, y: number, d: number) => { const [x, z] = off(s, d); return v3(x, y, z); };
-  const stairs = wall.gates.length ? wall.gates.map((g) => path.nearest(g.at).s) : Array.from({ length: Math.floor(path.length / 90) }, (_, i) => 45 + i * 90);
+  const stairs = wall.parapet ? [] : wall.gates.length ? wall.gates.map((g) => path.nearest(g.at).s) : Array.from({ length: Math.floor(path.length / 90) }, (_, i) => 45 + i * 90);
   for (const [k, it] of levels.entries()) {
     const y = it.y;
     for (const ss = path.cuts(it.a, it.b, [10, 20, 60][detail]), n = { i: 0 }; n.i + 1 < ss.length; n.i++) {
@@ -675,7 +689,16 @@ function quay(kit: MeshKit, c: Course, detail: Detail, year: number, from: numbe
       kit.material = STONE.dressed; kit.quad(at(a, foot(a), 0.25), at(b, foot(b), 0.25), at(b, y - 0.32, 0), at(a, y - 0.32, 0), o);
       kit.material = STONE.face; kit.quad(at(a, land(a, -t) - 1, -t), at(b, land(b, -t) - 1, -t), at(b, y, -t), at(a, y, -t), o.clone().negate());
       kit.material = 'base'; kit.quad(at(a, y - 0.32, 0.14), at(b, y - 0.32, 0.14), at(b, y, 0.14), at(a, y, 0.14), o); kit.quad(at(a, y, 0.14), at(b, y, 0.14), at(b, y, -t), at(a, y, -t), UP); if (detail < 2) kit.quad(at(a, y - 0.32, 0.14), at(b, y - 0.32, 0.14), at(b, y - 0.32, 0), at(a, y - 0.32, 0), DOWN);
-      if (year >= 1880 && detail < 2) { kit.material = 'iron'; railing(kit, [at(a, y, -0.25), at(b, y, -0.25)], 0.95, detail); }
+      if (wall.parapet) {
+        // a solid parapet at the outer edge, with a flat stone on top
+        const h = y + wall.parapet, side = (d: number, y0: number, y1: number, n: V3) => kit.quad(at(a, y0, d), at(b, y0, d), at(b, y1, d), at(a, y1, d), n), back = o.clone().negate(), top = detail < 2 ? h - 0.12 : h;
+        kit.material = STONE.dressed; side(0.02, y, top, o); side(-0.38, y, top, back);
+        if (detail < 2) { kit.material = 'base'; side(0.07, top, h, o); side(-0.43, top, h, back); kit.quad(at(a, top, 0.07), at(b, top, 0.07), at(b, top, 0.02), at(a, top, 0.02), DOWN); kit.quad(at(a, top, -0.38), at(b, top, -0.38), at(b, top, -0.43), at(a, top, -0.43), DOWN); }
+        kit.quad(at(a, h, 0.07), at(b, h, 0.07), at(b, h, -0.43), at(a, h, -0.43), UP);
+        for (const [s, way] of [[it.a, -1], [it.b, 1]] as const) if (Math.abs(s - (way < 0 ? a : b)) < 0.01) { const q = path.spot(clamp(s, 0.03, path.length - 0.03)); kit.material = STONE.dressed; kit.quad(at(s, y, 0.02), at(s, y, -0.38), at(s, h, -0.38), at(s, h, 0.02), v3(q.tx * way, 0, q.tz * way)); }
+      }
+      // (no railing where a bridge lies close over it)
+      else if (year >= 1880 && detail < 2) for (const [c, e] of (wall.under ?? []).reduce<[number, number][]>((free, [p, q]) => free.flatMap(([c, e]): [number, number][] => [[c, Math.min(e, p)], [Math.max(c, q), e]]), [[a, b]])) if (e - c > 0.3) { kit.material = 'iron'; railing(kit, [at(c, y, -0.25), at(e, y, -0.25)], wall.rail ?? 0.95, detail); }
     }
     for (const [s, beside, way] of [[it.a, k ? levels[k - 1].y : -Infinity, -1], [it.b, k + 1 < levels.length ? levels[k + 1].y : -Infinity, 1]] as const) if (beside < y - 0.01 && s >= from && s <= to) { const p = path.spot(clamp(s, 0.03, path.length - 0.03)); kit.material = STONE.dressed; const low = beside === -Infinity ? Math.min(land(s, 0), land(s, 4)) - 2.5 : beside - 0.4; kit.quad(at(s, low, -t), at(s, low, 0.14), at(s, y, 0.14), at(s, y, -t), v3(p.tx * way, 0, p.tz * way)); }
   }

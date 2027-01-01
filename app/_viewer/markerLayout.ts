@@ -156,7 +156,7 @@ export function markerLayout(
           w = (sign.firstElementChild as HTMLElement).offsetWidth / 2 + 3,
           box: [number, number, number, number] = [
             x - w,
-            y - (place.approximate || place.needsModel ? 74 : 58),
+            y - (place.approximate || place.needsModel || place.bygone ? 74 : 58),
             x + w,
             y - 24,
           ];

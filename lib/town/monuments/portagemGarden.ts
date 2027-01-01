@@ -1,10 +1,13 @@
-import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder, Detail } from '../build.ts';
 import type { Ground, P } from '../city.ts';
 import { bedOf, drape, drapedTop } from '../draped.ts';
 import { liftOf } from '../paving.ts';
 import { pavement, within } from './maioSquare.ts';
 import { v3, type MeshKit } from './modernParts.ts';
+import { navarroMarks } from './navarroMarks.ts';
+import { behind, WALK } from './quay1955.ts';
+import { beforeBank, pastBank, squareLand, toMouth } from './santaClaraHeads.ts';
+import { tallLamp } from './tallLamp.ts';
 
 // The Largo da Portagem after the new bridge of 1954: a three-cornered garden round Aguiar with lawns, three round beds under tall lamps and a shelter at the tram stop, and the two
 // islands between it and the river. All outlines are off the town plan of 1960, 1:1000 (coimbra-46), laid on the statue; its heights are off the postcard delcampe-2279678815, made
@@ -25,31 +28,32 @@ const ROUND = 2.05;
 export const BRIDGE: P[] = [[-347.5, 233.6], [-347.2, 231.2], [-346, 230.5], [-340.2, 235.1], [-334.4, 240], [-329.6, 244], [-326.4, 246.8], [-327.6, 247.3], [-332.8, 248.3], [-340.5, 250.6], [-343.5, 251.2], [-345.5, 250], [-346.7, 243.2]];
 export const QUAY: P[] = [[-396.4, 200.5], [-395.6, 196.8], [-392.8, 195.2], [-387.8, 195.6], [-386.3, 197], [-382.8, 200.1], [-378.4, 203.9], [-374.2, 206.9], [-370.1, 210.4], [-366.6, 213.1], [-360.7, 218.6], [-357.6, 223.1], [-355.2, 228.4], [-354.3, 232.7], [-356.4, 236.1], [-360.7, 236.4], [-365.6, 233.7], [-371.4, 229.5], [-376.2, 224.3], [-379.3, 219.5], [-381.1, 213.8], [-385.9, 208.1], [-392.7, 204.3]];
 /** The pavements before the houses and along the river: their kerbs, what closes them behind (a little inside the fronts, or along the quay wall), and on which hand they lie.
- *  Those along the river take their height from halfway to the kerb: at the wall the laser already has the slope of the bank. */
-const PAVED: [kerb: P[], back: P[], side: number, flat?: true][] = [
-  [[[-358.9, 186.7], [-356.7, 187.8], [-352.2, 187.8], [-347.8, 186.7], [-343.9, 184.4], [-342.2, 181.1], [-341.7, 178.9], [-332.2, 172.2], [-318.9, 167.8], [-310, 162.2], [-306.7, 158.3], [-305, 155.5]], [[-304.6, 153.6], [-312.7, 158.3], [-317, 161.1], [-342, 176.7], [-354.6, 183.9], [-357.6, 180.6]], -1],
-  [[[-304.6, 156], [-304.6, 178], [-304.6, 200], [-305.4, 228], [-305.6, 235.6], [-296, 245.6], [-284, 257]], [[-282.6, 255.2], [-295.4, 243.2], [-297, 236], [-300.1, 218.5], [-299.7, 197], [-299.2, 184], [-298, 172], [-297.6, 162], [-297.2, 153]], -1],
-  [[[-430, 202.5], [-398.5, 227.8], [-385, 229], [-378, 231], [-362, 242.2], [-355.4, 248.3], [-356.4, 252.5]], [[-361.6, 256.7], [-377, 246], [-409, 222], [-430, 206.3]], 1, true],
-  [[[-341.6, 262.8], [-337, 260.6], [-332, 264], [-309, 285], [-306, 288]], [[-314.5, 294.6], [-343.6, 269.2]], 1, true],
+ *  Those along the river take their height from the top of the wall (`wall`: quay1955.ts), or up the river from the bridge from halfway to the kerb: at the wall the laser already has the slope of the bank. */
+const PAVED: [kerb: P[], back: P[], side: number, flat?: true | 'wall'][] = [
+  [[[-358.9, 186.7], [-356.7, 187.8], [-352.2, 187.8], [-347.8, 186.7], [-343.9, 184.4], [-342.2, 181.1], [-341.7, 178.9], [-332.2, 172.2], [-318.9, 167.8], [-310, 162.2], [-305.6, 158.8], [-303.4, 157], [-302.5, 155.4]], [[-304.6, 153.6], [-312.7, 158.3], [-317, 161.1], [-342, 176.7], [-354.6, 183.9], [-357.6, 180.6]], -1],
+  [[[-299.1, 155.4], [-299.6, 160], [-300.9, 167.5], [-302.9, 176], [-304.6, 186], [-304.6, 200], [-305.4, 228], [-305.6, 235.6], [-296, 245.6], [-284, 257]], [[-282.6, 255.2], [-295.4, 243.2], [-297, 236], [-300.1, 218.5], [-299.7, 197], [-299.2, 184], [-298, 172], [-297.6, 162], [-297.2, 153]], -1],
+  [[[-416.2, 210.9], [-406.2, 219.3], [-397.5, 225.9], [-385, 229], [-378, 231], [-362, 242.2], [-355.9, 247.6], [-354.3, 250.9], [-354.7, 254.5], [-357.3, 259.1]], [[-359.8, 257.3], [-360.9, 258.1], [-361.6, 256.7], [-367.7, 252.6], [-387.3, 238.5], [-408.6, 222.3], [-418.7, 213.9]], 1, 'wall'],
+  [[[-347.4, 266.1], [-345.3, 263.5], [-342.8, 261.6], [-339.8, 260.7], [-332, 264], [-309, 285], [-306, 288]], [[-310.3, 289], [-327.5, 274.2], [-336.3, 266.4], [-337.3, 265.5], [-338.2, 265], [-339.5, 264.6], [-340.7, 264.7], [-342, 265.4], [-344.3, 268.3]], 1, true],
 ];
-/** And along the quay as far as the station. */
+/** And along the quay as far as the station. The kerb before the hotels is straight on the postcard Hilda 241 for all its 130 m (delcampe-1265799188, within 5 cm); the town plan has it 0.4 m to and fro. */
 const PAVED_QUAY: typeof PAVED = [
-  [[[-496, 88.5], [-489, 95.3], [-480, 102.8], [-470.5, 110], [-458, 121], [-449, 127.5], [-439, 136], [-429, 143.5], [-420, 150.5], [-411.7, 157.8], [-402.8, 165.5], [-393.3, 172.8], [-385, 179.4], [-377.8, 185.5], [-371.7, 187.3], [-366.7, 188], [-358.9, 186.7]],
+  [[[-496, 88.5], [-489.01, 95.38], [-383.2, 180.34], [-371.7, 187.3], [-366.7, 188], [-358.9, 186.7]],
     [[-358.5, 185.9], [-367.2, 186.9], [-370.4, 181.8], [-384.4, 170.3], [-399.9, 158], [-413.4, 147.1], [-429.8, 134.1], [-445.9, 121.3], [-448.9, 118.3], [-459.4, 109.9], [-469.4, 101.8], [-483.9, 90.6], [-494.5, 82.4]], -1],
-  [[[-518, 112.5], [-497, 137.2], [-469, 166.2], [-453.5, 179.6], [-430, 202.5]], [[-430, 206.3], [-439, 196], [-469, 170], [-497, 141], [-521, 113.5]], 1, true],
+  [[[-570, 58.2], [-561.3, 69], [-551.7, 79.7], [-537.6, 95.3], [-524.1, 110.8], [-510, 125.5], [-498.1, 139], [-481.1, 155.2], [-457.1, 173.7], [-437, 194.3], [-416.2, 210.9]],
+    [[-418.7, 213.9], [-439.6, 197.2], [-459.6, 176.6], [-483.6, 158.1], [-500.9, 141.7], [-512.8, 128.1], [-526.9, 113.4], [-540.5, 97.8], [-554.6, 82.2], [-564.3, 71.4], [-573, 60.6]], 1, 'wall'],
 ];
-/** The kerbs of the car park between the railway and the way along the river. */
+/** The edges of the car park: a kerb along the railway, and towards the river a line in the paving, with no step: the cars of the cards stand across it under the trees. */
 export const PARK_KERBS: P[][] = [
   [[-485.2, 118.9], [-479.2, 123.7], [-466.7, 133.7], [-450.2, 147], [-431.2, 162], [-422.7, 168.7], [-404.5, 183.7]],
   [[-489, 134.5], [-479, 144], [-470, 151.5], [-459, 160.5], [-451, 166.5], [-441, 175], [-430, 185], [-420, 193.5], [-413.5, 198.3]],
 ];
-const QUAY_STRIPS: P[][] = [[[-375.5, 241], [-373, 240.2], [-361.3, 248.6], [-360, 252.5], [-361.5, 254], [-376, 244.4]], [[-341.5, 267], [-338.5, 265.6], [-335, 268.2], [-310.5, 289.3], [-312.6, 291.6], [-340.5, 268.6]]];
+const QUAY_STRIPS: P[][] = [[[-375.5, 241], [-373, 240.2], [-361.3, 248.6], [-360, 252.5], [-361.5, 254], [-376, 244.4]]];
 /** The narrow refuge in the carriageway south-west of the garden. */
-const REFUGE: P[] = [[-335.5, 223.6], [-333.6, 223], [-321.6, 232.5], [-322.9, 233.9], [-334.6, 225]];
+export const REFUGE: P[] = [[-335.5, 223.6], [-333.6, 223], [-321.6, 232.5], [-322.9, 233.9], [-334.6, 225]];
 const BRIDGE_LAWN: P[] = [[-343.9, 233.5], [-337.7, 238.3], [-330.2, 244], [-333.8, 246.3], [-342.4, 248.4], [-343.3, 241.2]];
 const QUAY_LAWNS: P[][] = [[[-393.5, 198], [-390.9, 196.8], [-386, 201.2], [-379, 208], [-380, 210.1], [-386.9, 205.2]], [[-377.5, 210.1], [-374.9, 209.4], [-370.6, 210.8], [-364.8, 215.5], [-360.4, 221.2], [-357.9, 229.8], [-358.7, 233.7], [-361.7, 232.3], [-367.5, 227.1], [-372.4, 222.8], [-375.1, 218.5], [-375.1, 214.7]]];
-/** Lamps of the bridge island, by the card: good to a metre or two. */
-const BRIDGE_LAMPS: P[] = [[-330.5, 243.2], [-343.9, 244.6]];
+/** Lamps of the bridge island: near its two points on the town's side, by the card and by the photograph delcampe-2315698021 together, good to a metre and a half. */
+export const BRIDGE_LAMPS: P[] = [[-332.4, 245], [-342.6, 236]];
 /** The height of a lamp, with the lid, and of the light in it. */
 export const LAMP = 10.4, LIGHT = 9.8;
 /** The shelter: the foot of its front at the end by the first lamp, its length along the kerb and its depth towards the lawn. */
@@ -65,20 +69,26 @@ const halfway = (line: readonly P[], y: Y): Y => (x, z) => {
   for (let i = 0; i + 1 < line.length; i++) { const [[a, b], [c, d]] = [line[i], line[i + 1]], t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))), p: P = [a + (c - a) * t, b + (d - b) * t], r = Math.hypot(x - p[0], z - p[1]); if (r < best) { best = r; h = y((x + p[0]) / 2, (z + p[1]) / 2); } }
   return h;
 };
+/** As far behind the wall by the river as its walk goes, level with the top of it, then over to the land. (The land is asked for no nearer than eleven metres: by the wall its mesh falls away.) From afar
+ *  the asphalt lies higher, and the walk with it. */
+const fromWall = (y: Y, x0: number, z0: number, floor: number, detail: Detail): Y => (x, z) => {
+  const { far, top, inland: [u, w] } = behind(x + x0, z + z0), t = Math.max(0, Math.min(1, (far - WALK - 0.1) / 6.5)), s = t * t * (3 - 2 * t), on = Math.max(0, 11 - far);
+  return (top - floor - 0.13 + liftOf(SQUARE, detail) - liftOf(SQUARE, 0)) * (1 - s) + (s && y(x + u * on, z + w * on) * s);
+};
 /** A kerb with the same asphalt on both sides of it. */
-function kerb(kit: MeshKit, line: readonly P[], y: Y, detail: Detail) {
-  const back = within(line, 0.3, 1, false), h = 0.13; kit.material = 'kerb';
+function kerb(kit: MeshKit, line: readonly P[], y: Y, detail: Detail, flush = false) {
+  const back = within(line, flush ? 0.14 : 0.3, 1, false), h = flush ? 0.03 : 0.13; kit.material = 'kerb';
   for (let i = 0; i + 1 < line.length; i++) {
     const m = Math.max(1, Math.ceil(Math.hypot(line[i + 1][0] - line[i][0], line[i + 1][1] - line[i][1]) / [2, 8, 40][detail])), on = (q: readonly P[], k: number, e: number) => { const [x, z]: P = [q[i][0] + (q[i + 1][0] - q[i][0]) * k / m, q[i][1] + (q[i + 1][1] - q[i][1]) * k / m]; return v3(x, y(x, z) + e, z); };
     const out = v3(line[i + 1][1] - line[i][1], 0, line[i][0] - line[i + 1][0]), side = Math.sign((back[i][0] - line[i][0]) * out.x + (back[i][1] - line[i][1]) * out.z) || 1, [far, near] = [v3(out.x * side, 0, out.z * side), v3(-out.x * side, 0, -out.z * side)];
     for (let k = 0; k < m; k++) {
       kit.quad(on(line, k, h), on(line, k + 1, h), on(back, k + 1, h), on(back, k, h), UP);
-      if (detail < 2) { kit.quad(on(line, k, -0.2), on(line, k + 1, -0.2), on(line, k + 1, h), on(line, k, h), near); kit.quad(on(back, k, -0.2), on(back, k + 1, -0.2), on(back, k + 1, h), on(back, k, h), far); }
+      if (detail < 2 && !flush) { kit.quad(on(line, k, -0.2), on(line, k + 1, -0.2), on(line, k + 1, h), on(line, k, h), near); kit.quad(on(back, k, -0.2), on(back, k + 1, -0.2), on(back, k + 1, h), on(back, k, h), far); }
     }
   }
 }
 /** Grass behind a low kerb of its own. */
-function lawn(kit: MeshKit, ring: readonly P[], y: Y, detail: Detail, x0: number, z0: number) {
+export function lawn(kit: MeshKit, ring: readonly P[], y: Y, detail: Detail, x0: number, z0: number) {
   const inner = detail ? ring : within(ring, 0.12, 1, true), n = ring.length, top: Y = (x, z) => y(x, z) + 0.1;
   kit.material = 'lawn'; drape(kit, inner, (x, z) => y(x, z) + (detail === 2 ? 0.1 : 0.08), [4, 8, 20][detail], x0, z0);
   if (detail === 2) return;
@@ -104,16 +114,6 @@ function flowers(kit: MeshKit, ring: readonly P[], w: number, y: Y, detail: Deta
 }
 /** How high the flowers stand over the grass. */
 const H = 0.14;
-/** A tall tapering post on a cone, and on it a funnel of milky panes between ribs under a wide flat lid. */
-function lamp(kit: MeshKit, [x, z]: P, y: number, detail: Detail) {
-  const n = detail ? 5 : 12, neck = y + 9.2, rim = y + LAMP - 0.13;
-  kit.material = 'white';
-  turned(kit, x, z, detail ? [[0.16, y - 0.1], [0.08, neck]] : [[0.24, y - 0.1], [0.23, y + 0.06], [0.15, y + 0.5], [0.125, y + 0.56], [0.082, neck - 0.12], [0.14, neck - 0.06], [0.15, neck + 0.02]], n);
-  kit.material = 'limeSmoke'; turned(kit, x, z, [[0.14, neck], [0.42, rim]], n);
-  kit.material = 'white'; turned(kit, x, z, detail ? [[0.45, rim], [0.8, rim + 0.06], [0, rim + 0.13]] : [[0.44, rim], [0.78, rim + 0.03], [0.8, rim + 0.07], [0.3, rim + 0.11], [0, rim + 0.13]], n);
-  if (detail) return;
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, [c, s] = [Math.cos(a), Math.sin(a)], at = (r: number, h: number, e: number) => v3(x + c * r - s * e, h, z + s * r + c * e); kit.quad(at(0.155, neck, -0.018), at(0.155, neck, 0.018), at(0.435, rim, 0.018), at(0.435, rim, -0.018), v3(c, -0.3, s)); }
-}
 /** The roof of the tram stop on thin white posts, higher towards the rails; glass down its back, a bench before it, a glazed box for tickets at the far end. */
 function shelter(kit: MeshKit, y: Y, own: (p: P) => P, detail: Detail) {
   const { at, along: [ax, az], long, deep, front, back } = SHELTER, spot = (u: number, w: number): P => own([at[0] + ax * u + az * w, at[1] + az * u - ax * w]), foot = (u: number, w: number) => y(...spot(u, w));
@@ -149,22 +149,23 @@ function shelter(kit: MeshKit, y: Y, own: (p: P) => P, detail: Detail) {
 }
 
 const gardenPortagem1954: Builder = (kit, it, ground, detail) => {
-  const [x0, z0] = it.at, floor = it.floor ?? 24.9, own = ([x, z]: P): P => [x - x0, z - z0], town: Ground = (x, z) => ground(x - x0, z - z0) + floor;
+  const [x0, z0] = it.at, floor = it.floor ?? 24.9, own = ([x, z]: P): P => [x - x0, z - z0], town: Ground = squareLand((x, z) => ground(x - x0, z - z0) + floor);
   // (not under the facets of the asphalt, which are flat from corner to corner of the grid)
-  const bed = drapedTop(bedOf(town, liftOf(SQUARE, detail), [4, 8, 20][detail]), [4, 8, 20][detail]), y = (x: number, z: number) => bed(x + x0, z + z0) - floor, top: Y = (x, z) => y(x, z) + [0.13, 0.16, 0.3][detail];
-  const thick = [0.13, 0.16, 0.3][detail], island = (ring: P[]) => pavement(kit, ring.map(own), [], y, 1, detail, x0, z0), grass = (ring: P[], on = top) => lawn(kit, ring.map(own), on, detail, x0, z0), light = (p: P) => { const q = own(p); lamp(kit, q, top(...q) + 0.06, detail); };
+  const bed = drapedTop(bedOf(town, liftOf(SQUARE, detail), [4, 8, 20][detail], undefined, beforeBank), [4, 8, 20][detail]), y = (x: number, z: number) => bed(x + x0, z + z0) - floor, top: Y = (x, z) => y(x, z) + [0.13, 0.16, 0.3][detail];
+  const thick = [0.13, 0.16, 0.3][detail], island = (ring: P[]) => pavement(kit, ring.map(own), [], y, 1, detail, x0, z0), grass = (ring: P[], on = top) => lawn(kit, ring.map(own), on, detail, x0, z0), light = (p: P) => { const q = own(p); tallLamp(kit, q, top(...q) + 0.06, detail, LAMP); };
   if (it.look?.part === 'islands') {
     for (const ring of [BRIDGE, QUAY, REFUGE]) island(ring);
     const river: Y[] = [];
-    for (const [kerb, back, side, flat] of PAVED) { const line = kerb.map(own), on = flat ? halfway(line, y) : y; if (flat) river.push((x, z) => on(x, z) + thick); pavement(kit, line, back.map(own), on, side, detail, x0, z0); }
+    for (const [kerb, back, side, flat] of PAVED) { const line = kerb.map(own), level = flat === 'wall' ? fromWall(y, x0, z0, floor, detail) : flat ? halfway(line, y) : y, on: Y = flat ? (x, z) => Math.max(toMouth([x + x0, z + z0], level(x, z) + floor, town(x + x0, z + z0) + liftOf(SQUARE, detail) + 0.01) - floor, y(x, z) + 0.01 - Math.max(0, pastBank(x + x0, z + z0) - 1.5) * 0.4) : level; if (flat) river.push((x, z) => on(x, z) + thick); pavement(kit, line, back.map(own), on, side, detail, x0, z0); }
     for (const ring of [BRIDGE_LAWN, ...QUAY_LAWNS]) grass(ring);
     for (const [i, ring] of QUAY_STRIPS.entries()) grass(ring, river[i]);
     if (detail < 2) for (const p of BRIDGE_LAMPS) light(p);
     return;
   }
   if (it.look?.part === 'quay') {
-    for (const [kerb, back, side, flat] of PAVED_QUAY) { const line = kerb.map(own); pavement(kit, line, back.map(own), flat ? halfway(line, y) : y, side, detail, x0, z0); }
-    for (const line of PARK_KERBS) kerb(kit, line.map(own), y, detail);
+    for (const [kerb, back, side, flat] of PAVED_QUAY) { const line = kerb.map(own); pavement(kit, line, back.map(own), flat ? fromWall(y, x0, z0, floor, detail) : y, side, detail, x0, z0); }
+    for (const [i, line] of PARK_KERBS.entries()) if (!i || detail < 2) kerb(kit, line.map(own), y, detail, i > 0);
+    navarroMarks(kit, own, y, thick, detail);
     return;
   }
   island(GARDEN); for (const ring of [WEST, NORTH, SOUTH]) grass(ring);

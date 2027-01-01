@@ -2,6 +2,7 @@
 // Lines: { osm: ways of the map one after another, a minus: turned round } | { legs: [{ via: places the shortest course over the map's ways goes by } | { line: as it is }] } | { line }.
 /** ways of OpenStreetMap that are not drawn, by their number */
 export const SKIP = new Set([
+  762572917, // the stairs of the footbridge over the Avenida da Guarda Inglesa: flat on the land they cut the pavement; drawn with the bridge in lib/town/guarda571.ts
   95994515, 95994516, // the ring road under Rotunda do Tovim, which lies on the land: the road stops at the ring on both sides
   23103962, 23103977, 174739191, // the same under the ring at the south end of the bridge Rainha Santa Isabel’s ways
   821670311, // the drive-through of a restaurant
@@ -56,6 +57,9 @@ export const OLD = [
   { id: 'calcada-do-espirito-santo', legs: [{ via: [[1806, -968], [1880, -1085]] }, { line: [[1930, -1140], [1990, -1190], [2085, -1191], [2140, -1190]] }], spans: [
     [1700, 1900, 'guess', 'lane', 3, 'guess: the lane from the friars’ church to the chapel of Espírito Santo, as the plan of about 1934 has it'],
     [1900, 1945, 'restored', 'lane', 4, `traced off the ${C34}`]] },
+  // The steep lane on down to the chapel of the Holy Spirit (lib/town/monuments/espiritoErmida.ts): Vasconcelos 1932 tells of it, no old plan shows its foot; the line is that of today's Calçada do Espírito Santo.
+  { id: 'caminho-da-ermida-do-espirito-santo', legs: [{ via: [[1806, -968], [1880, -1085]] }, { line: [[1930, -1140], [1934, -1170], [1938, -1192], [1945, -1221], [1947, -1240], [1957, -1259], [1965, -1255], [1974, -1244], [1996, -1231], [2014, -1219], [2017, -1214.5]] }], spans: [[1372, 1700, 'guess', 'lane', 3, before('the steep lane from the friars’ church down to the chapel, told of by Vasconcelos in 1932')]] },
+  { id: 'caminho-da-ermida-do-espirito-santo-fundo', line: [[1930, -1140], [1934, -1170], [1938, -1192], [1945, -1221], [1947, -1240], [1957, -1259], [1965, -1255], [1974, -1244], [1996, -1231], [2014, -1219], [2017, -1214.5]], spans: [[1700, 1945, 'guess', 'lane', 3, before('the foot of the steep lane to the chapel, told of by Vasconcelos in 1932')]] },
   { id: 'rua-do-brejo', line: [[2072, -935], [2078, -962], [2100, -1100], [2150, -1212], [2200, -1312], [2225, -1362]], spans: [[1900, 1945, 'restored', 'lane', 4, `traced off the ${P50}`]] },
   { id: 'caminho-de-sao-sebastiao', legs: [{ via: [[2204, -892], [2300, -780], [2330, -640], [2300, -520], [2230, -330], [2160, -110]] }, { line: [[2100, 40], [2085, 156]] }], spans: [[1900, 1945, 'restored', 'lane', 4, `the ${P50}; in part ${TODAY}`]] },
   { id: 'caminho-do-tovim-de-baixo', line: [[1479.1, 42.7], [1560, 92], [1650, 155], [1740, 214], [1850, 205], [1960, 185], [2050, 152], [2150, 165], [2230, 125], [2330, 20], [2440, -130], [2480, -105], [2600, -190], [2720, -240]], spans: [[1900, 1945, 'restored', 'lane', 4, `traced off the ${P50}; its beginning: ${C34}; built over since`]] },

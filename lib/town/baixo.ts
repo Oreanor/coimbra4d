@@ -6,12 +6,6 @@ import { v3 } from '../../src/world3d/landmarks/meshKit.ts';
 
 // Rua de Baixo, Santa Clara. DGT 2024 planes use the first rendered
 // street corner as origin. u runs along the wall and v into the house.
-/** The small pavilion in the garden, from the corner its tower was measured from. */
-const pavilion:P[]=[[-721.3,781],[-707.2,775.1],[-709,771.4],[-710.8,772.3],[-712.2,769.6],[-714,770.1],[-712.7,773.2],[-722.7,777.8]];
-/** By how many corners `r` begins later than `known`, if it is the same ring; -1 if it is another. */
-const turnOf=(r:readonly P[],known:readonly P[]) => r.length!==known.length ? -1 :
-  r.findIndex((_,k)=>known.every(([x,z],i)=>{const [a,b]=r[(i+k)%r.length];return a===x && b===z;}));
-
 function frame([[x,z],[a,b]]:P[]) {
   const l=Math.hypot(a-x,b-z),ex=(a-x)/l,ez=(b-z)/l;
   const point=(u:number,v:number):P=>[x+ex*u+ez*v,z+ez*u-ex*v];
@@ -169,20 +163,6 @@ export function baixoPlot(h:House):House {
       [.1623,.3979,24.6868],[-.1566,-.362,27.759],ramp(0,.76,24.82),ramp(0,-.76,29.52),
     ]}};
   }
-  if (h.seed===998801760 && h.lidar?.eaves===25.2 && !h.lidar.compound &&
-      JSON.stringify(r)==='[[-713.1,755.5],[-718.6,741.8],[-725,744.1],[-724.1,746.3],[-721.3,745],[-719.5,749.1],[-722.7,750.4],[-721.3,753.2],[-718.6,752.3],[-716.3,756.4]]')
-    return {...h,lidar:{eaves:25.46,ridge:25.46,compound:{slopes:[[0,0,25.46]],groups:[[0]],finish:'gravel'}}};
-  if (h.seed===1703192688 && h.lidar?.eaves===27.5 && !h.lidar.compound &&
-      JSON.stringify(r)==='[[-707.6,767.3],[-711.3,759.1],[-716.3,760.9],[-718.6,760],[-719.5,762.8],[-717.2,763.7],[-717.2,765],[-714.9,770.5]]')
-    return {...h,lidar:{eaves:27.32,ridge:27.52,compound:{
-      slopes:[[-.0153,.0123,27.3793]],groups:[[0]],finish:'gravel',
-    }}};
-  // (a new bake may begin its ring at another corner, and then another wall would be its front: it keeps the one it was measured from)
-  const turn=h.seed===45440789 && h.lidar?.eaves===24.5 && !h.lidar.compound ? turnOf(r,pavilion) : -1;
-  if (turn>=0)
-    return {...h,outline:pavilion,at:[-714.25,778.05],turn:157.3,w:15.28,d:7.24,
-      ...(h.open ? {open:h.open.map(e=>typeof e==='number' ? (e-turn+r.length)%r.length : [(e[0]-turn+r.length)%r.length,e[1],e[2]] as const)} : {}),...(h.land ? {land:pavilion.map((_,i)=>h.land![(i+turn)%r.length])} : {}),adjoining:[{edge:4,start:0,end:2.1,top:27.52}],
-      lidar:{eaves:24.73,ridge:24.73,compound:{slopes:[[0,0,24.73]],groups:[[0]],finish:'gravel'}}};
   if (h.seed===1988169618 && h.lidar?.eaves===29.2 && !h.lidar.compound &&
       JSON.stringify(r)==='[[-707.2,669.7],[-708.1,654.2],[-709,654.7],[-709.9,651.5],[-720.9,656.5],[-716.8,671.5]]') {
     const {light,vent}=frame(r);
@@ -338,8 +318,7 @@ export function baixoFront(h:House,look:Look):Look {
   }};
 }
 
-// Portugal dos Pequenitos. Only the measured silhouettes of the towers
-// and the roof terraces are surveyed. The merlon spacing is approximate.
+// Portugal dos Pequenitos: the plots that stand beside its pavilions (those are monuments, lib/town/monuments/pequenitos.ts).
 export function baixoPark(kit:MeshKit,h:House,detail:Detail) {
   if (h.seed===2112117783 && h.outline && h.lidar?.eaves===24.77) {
     const [x,z]=frame(h.outline).point(5.74,6.04);
@@ -347,65 +326,19 @@ export function baixoPark(kit:MeshKit,h:House,detail:Detail) {
     turned(kit,x,z,[[.83,24.7],[.83,25.57],[.92,25.64],[.92,25.73],[.55,26.03],[.32,26.03],[.32,25.68],[0,25.68]],detail===2?10:20);
     return;
   }
-  if (!h.outline || !(h.seed===719506569 && h.lidar?.eaves===25.28 ||
-    h.seed===998801760 && h.lidar?.eaves===25.46 || h.seed===45440789 && h.lidar?.eaves===24.73)) return;
+  if (!h.outline || h.seed!==719506569 || h.lidar?.eaves!==25.28) return;
   const [[x,z],[a,b]]=h.outline,l=Math.hypot(a-x,b-z);
   const f=facade(kit,x,z,(z-b)/l,(a-x)/l);
-  if (h.seed===719506569) {
-    kit.material='tileOld';
-    const at=(u:number,v:number,y:number)=>f.at(u,y,-v);
-    const beam=(p:ReturnType<typeof at>,q:ReturnType<typeof at>)=>kit.beam(p,q,.15,.13,v3(0,1,0));
-    beam(at(.97,3.07,28.09),at(l-.97,3.07,28.09));
-    for (const sign of [-1,1]) {
-      const end=sign===1?l:0,u=end-sign*.97;
-      beam(at(u,3.07,28.09),at(end+sign*.09,3.07,28.4));
-      for (const [v,y] of [[.04,25.32],[4.59,26.14]]) {
-        beam(at(u,3.07,28.09),at(end,v,y));
-        beam(at(end,v,y),at(end+sign*.31,v,y+.35));
-      }
-    }
-    return;
-  }
-  const box=(u:number,v:number,w:number,d:number,y:number,top:number)=>
-    f.block(u-w/2,u+w/2,y,top,-v-d/2,-v+d/2);
-  const wall=(u:number,v:number,w:number,d:number,y:number)=>{
-    kit.material='stone';
-    box(u,v,w,d,y-.08,y+.27);
-    if(detail===2) return;
-    const count=Math.ceil(Math.max(w,d)/.58);
-    for(let i=0;i<count;i++) {
-      const t=(i+.5)/count-.5;
-      box(u+(w>d?w*t:0),v+(d>w?d*t:0),w>d?.27:w,d>w?.27:d,y+.27,y+.55);
-    }
-  };
-  const tower=(u:number,v:number,w:number,d:number,lo:number,top:number)=>{
-    kit.material='stoneOld';
-    box(u,v,w,d,lo,top);
-    kit.material='stone';
-    box(u,v,w+.14,d+.14,top-.21,top-.08);
-    for(const s of [-1,1]) {
-      wall(u,v+s*(d-.18)/2,w,.18,top);
-      wall(u+s*(w-.18)/2,v,.18,d-.36,top);
-    }
-  };
-  if(h.seed===45440789) {
-    tower(11.9,5.47,1.98,2.92,24.71,29.89);
-    return;
-  }
-  tower(13.78,1.95,1.89,3.8,25.43,27.45);
-  wall(6.52,.46,12.06,.22,25.46);
-  wall(6.67,3.37,12.31,.24,25.46);
-  kit.material='stoneOld';
-  box(6.66,5.12,2.88,3.15,25.44,26.9);
-  kit.material='gravel';
-  box(6.66,5.12,2.95,3.21,26.9,27.15);
-  for (const [u,v,top] of [[1.38,3.21,27.76],[11.52,3.39,28.66]]) {
-    const p=f.at(u,0,-v);
-    kit.material='stoneOld';
-    turned(kit,p.x,p.z,[[.85,h.foot],[.85,top-.34],[.98,top-.19],[.98,top],[0,top]],detail===2?10:20);
-    if(detail!==2) for(let i=0;i<10;i++) {
-      const t=i*Math.PI/5;
-      box(u+.84*Math.cos(t),v+.84*Math.sin(t),.25,.25,top,top+.29);
+  kit.material='tileOld';
+  const at=(u:number,v:number,y:number)=>f.at(u,y,-v);
+  const beam=(p:ReturnType<typeof at>,q:ReturnType<typeof at>)=>kit.beam(p,q,.15,.13,v3(0,1,0));
+  beam(at(.97,3.07,28.09),at(l-.97,3.07,28.09));
+  for (const sign of [-1,1]) {
+    const end=sign===1?l:0,u=end-sign*.97;
+    beam(at(u,3.07,28.09),at(end+sign*.09,3.07,28.4));
+    for (const [v,y] of [[.04,25.32],[4.59,26.14]]) {
+      beam(at(u,3.07,28.09),at(end,v,y));
+      beam(at(end,v,y),at(end+sign*.31,v,y+.35));
     }
   }
 }

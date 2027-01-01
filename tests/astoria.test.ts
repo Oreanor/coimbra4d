@@ -37,11 +37,14 @@ test('its heights are those of the laser survey', () => {
   assert.ok(Math.abs(top(() => true) - 29.3) < 0.4); // the tip of the lantern
 });
 
-test('the figure and the name on the rail of 1934, the name on the roof today', () => {
+test('the figure of 1934, and no name of the hotel on the rail or on the roof in any year', () => {
   assert.ok(pointsOf(drawn(1, 1934), 'bronze').length > 100); assert.equal(pointsOf(drawn(1, 2026), 'bronze').length, 0);
-  const letters = (parts: ReturnType<typeof drawn>, y: number) => pointsOf(parts, 'white').filter((p) => p[1] > y).length;
-  assert.equal(letters(near, 23), 0); assert.ok(letters(now, 23.3) > 500);
-  const rail = pointsOf(near, 'white').filter((p) => p[1] > 16.2 && p[1] < 17.6 && Math.hypot(p[0] - 10.5, p[2] + 3.5) > 4.6); assert.ok(rail.length > 300);
+  for (const year of [1926, 1934, 1960, 1970, 2026]) for (const detail of [0, 1] as const) {
+    const white = pointsOf(drawn(detail, year), 'white');
+    assert.equal(white.filter((p) => p[1] > 23).length, 0, `roof, ${year}`);
+    assert.equal(white.filter((p) => p[1] > 16.2 && p[1] < 17.6 && p[0] > 8.5 && Math.abs(Math.hypot(p[0] - 10.5, p[2] + 3.5) - 4.75) < 0.15).length, 0, `rail, ${year}`);
+  }
+  assert.ok(pointsOf(now, 'iron').some((p) => p[1] > 24)); // the empty frame stays
 });
 
 test('no wall of the tower stands open: seen from the street at every height, something stops the eye', () => {

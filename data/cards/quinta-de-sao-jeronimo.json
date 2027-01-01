@@ -1,5 +1,17 @@
 {
  "id": "quinta-de-sao-jeronimo",
+ "of": [
+  "quinta-sao-jeronimo-springs-1650",
+  "quinta-sao-jeronimo-springs-1750",
+  "quinta-sao-jeronimo-springs",
+  "quinta-sao-jeronimo-chapel-1750",
+  "quinta-sao-jeronimo-chapel",
+  "quinta-sao-jeronimo-lodge-1650",
+  "quinta-sao-jeronimo-lodge",
+  "quinta-sao-jeronimo-house-1650",
+  "quinta-sao-jeronimo-house-1750",
+  "quinta-sao-jeronimo-house"
+ ],
  "kind": "quinta",
  "name": {
   "en": "Quinta de São Jerónimo",

@@ -127,6 +127,15 @@ export const alongSides = (ring: readonly P[], open: readonly boolean[]) => (fro
   return [from, to].every((p) => Math.abs((p.x - x) * (w - z) - (p.z - z) * (u - x)) / l < 0.05);
 });
 
+/** The rows on edges without the stretches where the wall goes up past the tiles, a stack in the plane of a gable: each from a place on the plan to another. */
+export const withoutGaps = (seams: readonly Seam[], gaps: readonly (readonly [P, P])[]): Seam[] => gaps.reduce<Seam[]>((all, gap) => all.flatMap((s) => {
+  const along = s.to.clone().sub(s.from), l = Math.hypot(along.x, along.z); if (s.kind !== 'verge' || l < SHORT) return [s];
+  const [u, v] = gap.map(([x, z]) => ((x - s.from.x) * along.x + (z - s.from.z) * along.z) / l / l).sort((p, q) => p - q), off = gap.some(([x, z]) => Math.abs((x - s.from.x) * along.z - (z - s.from.z) * along.x) / l > 0.1);
+  if (off || v <= 0 || u >= 1) return [s];
+  const at = (t: number) => s.from.clone().addScaledVector(along, t);
+  return [...(u * l > SHORT ? [{ ...s, to: at(u) }] : []), ...((1 - v) * l > SHORT ? [{ ...s, from: at(v) }] : [])];
+}), [...seams]);
+
 /** The direction of a row on the plan, in sixths of a half turn: the length of its normals tells the material which way to count the tiles.
  * A paint for each direction took twenty more of the 256 there can be. The squares of the lengths are 1, 0.9 and so on to 0.5 (lib/looks/masonry.ts reads them). */
 export const WAYS = 6;

@@ -1,171 +1,164 @@
+import { turned, type Profile } from '../../../src/world3d/landmarks/parts.ts';
 import { v3, type MeshKit, type V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import type { Builder, Detail } from '../build.ts';
 import type { Ground } from '../city.ts';
-import { capitals } from './memorialLetters.ts';
+import { mould } from './bronze.ts';
+import { soldier } from './greatWarCast.ts';
+import { inscription, plate, type Place } from './stoneRelief.ts';
 
-const up = v3(0, 1, 0), half = 2.9;
-type Point = (x: number, y: number, radius: number) => V3;
-type Section = [height: number, width: number, depth: number, centre?: number];
+// The monument to the fallen of the Great War, 1932, in metres from the paving and the axis of its pillar. Its parts were read through two cameras
+// solved on the pillar, the plinth and the helmets: a photograph of 2023 square to the north-west and a street panorama of 2026 from the south-west.
+// See sites/coimbra-timeline/dossiers/great-war.md.
+/** From the front of the record to the axis of the pillar, and half the width of the bottom step. */
+const up = v3(0, 1, 0), half = 2.9, STEP = 3.02;
+type Spot = (x: number, y: number, r: number) => V3;
+/** Half the width and the top of each part. */
+export const GREAT_WAR = { shaft: 0.5, arm: [0.505, 1.908, 2.402], slab: [0.495, 1.5, 2.577], man: 0.97, shield: 0.735, tip: 8.98 } as const;
+const G = GREAT_WAR;
 
-// One mason's frame per face. The four figures and their projecting consoles
-// face along and across the avenue. The origin of the building is the front step.
-function face(side: number): Point {
+/** The four faces: 0 looks down to the market and has the dedication, 1 to the south-west, 2 up the avenue, 3 to the north-east. x to the left of him who stands there. */
+function face(side: number): Spot {
   const c = [1, 0, -1, 0][side], s = [0, 1, 0, -1][side];
   return (x, y, r) => v3(c * x + s * r, y, c * r - s * x - half);
 }
 
-function carving(kit: MeshKit, p: Point) {
-  const out = p(0, 0, 1).sub(p(0, 0, 0));
-  const block = (x: number, r: number, a: number, b: number, w: number, d: number) => {
-    const m = p(x, 0, r);
-    kit.box(m.x, m.z, a, b, out.z ? w : d, out.z ? d : w);
-  };
-  // Horizontal oval or square sections of the same piece of stone.
-  function shape(x: number, r: number, n: number, layers: Section[]) {
-    let last: V3[] = [];
-    for (const [j, [h, w, d, shift = 0]] of layers.entries()) {
-      const row = Array.from({ length: n }, (_, i) => {
-        const a = (i + 0.5) * 2 * Math.PI / n, k = n === 4 ? Math.SQRT2 : 1;
-        return p(x + k * w * Math.cos(a), h, r + shift + k * d * Math.sin(a));
-      });
-      if (j) kit.loft(last, row, [j === 1, j === layers.length - 1]);
-      last = row;
-    }
+/** A block against the pillar: half width, from r0 to r1, its upper outer edge cut off by `cut`. */
+function stone(kit: MeshKit, p: Spot, w: number, r0: number, r1: number, y0: number, y1: number, cut = 0) {
+  const line: [number, number][] = cut ? [[r1, y0], [r1, y1 - cut], [r1 - cut * 0.3, y1 - cut * 0.3], [r1 - cut, y1], [r0, y1]] : [[r1, y0], [r1, y1], [r0, y1]];
+  for (let i = 1; i < line.length; i++) {
+    const [[a, h], [b, k]] = [line[i - 1], line[i]], out = p(0, 0, k - h + 1e-4).sub(p(0, 0, 0)).addScaledVector(up, a - b);
+    kit.quad(p(-w, h, a), p(w, h, a), p(w, k, b), p(-w, k, b), out);
   }
-  return { out, shape, block };
+  for (const q of [-1, 1]) kit.fan([p(q * w, y0, r0), ...line.map(([r, h]) => p(q * w, h, r))], p(q, 0, 0).sub(p(0, 0, 0)));
 }
 
-// Boots on a projecting stone, puttees, a belted greatcoat and a roll across
-// the knapsack. Height levels follow the survey and the unveiling photograph.
-function sentry(kit: MeshKit, p: Point, detail: Detail) {
-  const { out, shape, block } = carving(kit, p);
-  if (detail === 2) {
-    block(0, 1.04, 2.4, 4.91, 0.46, 0.56);
-    block(0, 1.2, 4.91, 5.46, 0.27, 0.29);
+/** A ring of eight corners, its four small sides as far out as `b` lets them: [half width, half of the straight side, height]. */
+type Ring = [number, number, number];
+function eight(kit: MeshKit, rings: Ring[]) {
+  const at = ([a, b, y]: Ring) => [[b, a], [a, b], [a, -b], [b, -a], [-b, -a], [-a, -b], [-a, b], [-b, a]].map(([x, z]) => v3(x, y, z - half));
+  for (let i = 1; i < rings.length; i++) {
+    const low = at(rings[i - 1]), high = at(rings[i]);
+    for (let k = 0; k < 8; k++) {
+      const n = (k + 1) % 8, m = low[k].clone().add(low[n]).setY(0).multiplyScalar(0.5); m.z += half;
+      const out = m.normalize().multiplyScalar(high[k].y - low[k].y); out.y = Math.max(0, rings[i - 1][0] - rings[i][0]);
+      if (low[k].distanceTo(low[n]) < 1e-3) kit.tri(low[k], high[n], high[k]); else kit.quad(low[k], low[n], high[n], high[k], out);
+    }
+  }
+  kit.fan(at(rings[rings.length - 1]), up);
+}
+
+const near = Object.entries(soldier).filter(([name]) => !['far', 'mass', 'muzzle', 'barrel', 'arms'].includes(name)).map(([, part]) => part);
+const made: Record<string, ReturnType<typeof mould>> = {};
+function cast(kit: MeshKit, name: string, code: string, at: (v: V3) => V3) {
+  const { vertices, indices } = made[name] ??= mould(code);
+  kit.smoothSurface(vertices.map(at), indices);
+}
+
+/** The same man on each side. The barrel of the south-eastern one is lost, it is not seen on the photographs of 2023 and 2026. */
+function sentry(kit: MeshKit, p: Spot, detail: Detail, whole: boolean) {
+  const at = (v: V3) => p(v.x, G.slab[2] + v.y, G.man + v.z);
+  if (detail) { cast(kit, detail === 1 ? 'far' : 'mass', detail === 1 ? soldier.far : soldier.mass, at); if (whole) cast(kit, 'barrel', soldier.barrel, at); return; }
+  near.forEach((code, i) => cast(kit, `near${i}`, code, at));
+  if (whole) cast(kit, 'muzzle', soldier.muzzle, at);
+}
+
+const LINES = [['COIMBRA', 2.307, 0.0159, 0.0183], ['AOS SEUS MORTOS', 2.098, 0.0115, 0.0203], ['NA GRANDE', 1.886, 0.0122, 0.0193], ['GUERRA', 1.662, 0.0172, 0.0172], ['1914', 1.452, 0.0192, 0.0175], ['1918', 1.246, 0.0192, 0.0175]] as const;
+function dedication(kit: MeshKit, at: Place) {
+  kit.material = 'dark';
+  for (const [line, top, sx, sy] of LINES) inscription(kit, at, line, top, 0.018, sx, sy, 0.0102);
+  for (const [u, h] of [[-0.267, 2.037], [0.056, 2.037], [-0.149, 1.828]]) plate(kit, at, [[u - 0.011, h - 0.011], [u + 0.011, h - 0.011], [u + 0.011, h + 0.011], [u - 0.011, h + 0.011]], 0, 0.018);
+}
+
+/** The bronze wreath: laurel in three rows climbs from the knot below to the top on both sides, the sword stands in it point up. */
+function wreath(kit: MeshKit, at: Place, detail: Detail) {
+  const bend = (v: number) => Math.sign(v) * Math.abs(v) ** 0.78, N = detail ? 10 : 40, rows = 17, turn = (t: number): [number, number] => [0.335 * bend(Math.cos(t)), 1.69 + 0.545 * bend(Math.sin(t))];
+  // even steps along the long ring, a quarter turn to begin at the knot
+  const path: [number, number][] = [[...turn(-Math.PI / 2)]], run = [0];
+  for (let i = 1; i <= 240; i++) { const q = turn(-Math.PI / 2 + i / 240 * Math.PI), o = path[i - 1]; path.push(q); run.push(run[i - 1] + Math.hypot(q[0] - o[0], q[1] - o[1])); }
+  const ring = (part: number) => { const w = Math.max(0, Math.min(0.9999, part)) * run[240], k = Math.max(1, run.findIndex((v) => v > w)), e = (w - run[k - 1]) / (run[k] - run[k - 1]), a = path[k - 1], b = path[k]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { u: a[0] + (b[0] - a[0]) * e, h: a[1] + (b[1] - a[1]) * e, du: (b[0] - a[0]) / l, dh: (b[1] - a[1]) / l }; };
+  kit.material = 'bronze';
+  const core = [[-0.068, 0], [-0.055, 0.045], [0, 0.07], [0.055, 0.045], [0.068, 0]] as const, skin = (points: V3[], index: number[]) => kit.smoothSurface(points, Uint16Array.from(index));
+  for (const side of [-1, 1]) {
+    const flip = (index: number[]) => side > 0 ? index : index.map((_, k) => index[k - k % 3 + [0, 2, 1][k % 3]]), points: V3[] = [], index: number[] = [];
+    for (let i = 0; i <= N; i++) { const g = ring(i / N); for (const [r, d] of core) points.push(at(side * (g.u + g.dh * r), g.h - g.du * r, d)); }
+    for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) { const a = i * 5 + k; index.push(a, a + 1, a + 6, a, a + 6, a + 5); }
+    skin(points, flip(index));
+    if (detail) continue;
+    for (let i = 0; i < rows; i++) for (const row of [-1, 1, 0]) {
+      const g = ring((i + (row ? 0 : 0.5)) / rows), lean = row * 0.5 + (i % 3 - 1) * 0.06, c = Math.cos(lean), s = Math.sin(lean), low = row ? 0.045 : 0.064, long = row ? 0.125 : 0.135;
+      const spot = (a: number, b: number, d: number) => { const x = a * c - b * s, y = row * 0.03 + a * s + b * c; return at(side * (g.u + g.du * x + g.dh * y), g.h + g.dh * x - g.du * y, d); };
+      // root, two pairs of edges with the rib between them, tip
+      const leaf = [spot(0, 0, low), spot(long * 0.3, -0.027, low), spot(long * 0.3, 0, low + 0.019), spot(long * 0.3, 0.027, low), spot(long * 0.66, -0.022, low + 0.006), spot(long * 0.66, 0, low + 0.024), spot(long * 0.66, 0.022, low + 0.006), spot(long, 0, low + 0.014)];
+      skin(leaf, flip([0, 2, 1, 0, 3, 2, 1, 5, 4, 1, 2, 5, 2, 6, 5, 2, 3, 6, 4, 5, 7, 5, 6, 7]));
+    }
+  }
+  plate(kit, at, [[-0.052, 2.19], [-0.076, 1.2], [0.076, 1.2], [0.052, 2.19]], 0, 0.045, 0.022);
+  plate(kit, at, [[-0.1, 1.06], [0.1, 1.06], [0.085, 1.18], [-0.085, 1.18]], 0, 0.1, 0.03);
+  plate(kit, at, [[-0.085, 0.925], [0.085, 0.925], [0.07, 1.07], [-0.07, 1.07]], 0, 0.055, 0.015);
+}
+
+/** A thick shield hangs on each side of the pillar and cuts through the cornice. Its foot is round. */
+function shield(kit: MeshKit, p: Spot, side: number, detail: Detail) {
+  const W = 0.272, foot = 6.06, head = 6.6, n = detail ? 6 : 16, R = G.shield;
+  const line = (e: number) => [[-W + e, head - e], ...Array.from({ length: n + 1 }, (_, k) => { const a = Math.PI + k / n * Math.PI; return [(W - e) * Math.cos(a), foot + W + (W - e) * Math.sin(a)]; }), [W - e, head - e]] as [number, number][];
+  const at: Place = (u, h, d) => p(u, h, R + d), rim = line(0);
+  for (let i = 0; i < rim.length; i++) {
+    const [u, h] = rim[i], [q, k] = rim[(i + 1) % rim.length];
+    kit.quad(p(u, h, 0.49), p(q, k, 0.49), p(q, k, R), p(u, h, R), p(k < 6.59 || h < 6.59 ? (u + q) / 2 : 0, k < 6.59 || h < 6.59 ? (h + k) / 2 - 6.4 : 1, 0).sub(p(0, 0, 0)));
+  }
+  const out = at(0, 0, 1).sub(at(0, 0, 0));
+  if (detail) return kit.fan(rim.map(([u, h]) => at(u, h, 0)), out);
+  const field = line(0.04), deep = -0.022;
+  for (let i = 0; i < rim.length; i++) {
+    const k = (i + 1) % rim.length, [a, b, c, d] = [rim[i], rim[k], field[k], field[i]], m = at((c[0] + d[0]) / 2, (c[1] + d[1]) / 2, 0);
+    kit.quad(at(...a, 0), at(...b, 0), at(...c, 0), at(...d, 0), out); kit.quad(at(...d, 0), at(...c, 0), at(...c, deep), at(...d, deep), at(0, 6.34, 0).sub(m));
+  }
+  const stoneOf = kit.material; kit.material = 'carvedLioz'; // soot has settled in the sunk field
+  kit.fan(field.map(([u, h]) => at(u, h, deep)), out);
+  kit.material = stoneOf;
+  if (side === 0) return cast(kit, 'arms', soldier.arms, (v) => at(v.x, foot + v.y, deep + v.z));
+  if (side === 2) { // the five small shields of Portugal, each with its five coins
+    for (const [u, h] of [[0, 6.34], [-0.118, 6.34], [0.118, 6.34], [0, 6.455], [0, 6.222]]) {
+      plate(kit, at, [[u - 0.045, h + 0.05], [u - 0.045, h - 0.012], [u - 0.03, h - 0.04], [u, h - 0.052], [u + 0.03, h - 0.04], [u + 0.045, h - 0.012], [u + 0.045, h + 0.05]], deep, deep + 0.03);
+      for (const [a, b] of [[0, 0], [-0.022, 0.026], [0.022, 0.026], [-0.02, -0.022], [0.02, -0.022]]) plate(kit, at, Array.from({ length: 6 }, (_, k) => [u + a + 0.0085 * Math.cos(k * Math.PI / 3), h + b + 0.0085 * Math.sin(k * Math.PI / 3)]), deep + 0.03, deep + 0.036, 0.008);
+    }
     return;
   }
-  const fine = detail === 0;
-  for (const k of [-1, 1]) {
-    const x = k * 0.185;
-    if (fine) {
-      shape(x, 1.28, 8, [[2.55, .17, .33], [2.64, .18, .34], [2.71, .17, .28, -.04], [2.78, .135, .15, -.12]]);
-      shape(x, 1.17, 8, [[2.66, .138, .158], [2.91, .126, .15], [3.18, .165, .195], [3.39, .16, .19]]);
-      for (let j = 0; j < 3; j++) {
-        const h = 2.95 + j * .089;
-        shape(x, 1.17, 8, [[h, .146 + j * .012, .172 + j * .014], [h + .07, .15 + j * .012, .18 + j * .014]]);
-      }
-    } else block(x, 1.17, 2.48, 3.32, .15, .235);
+  // the cross of Christ to the south-west, the war cross with its round heart to the north-east: arms widen from a square middle
+  const mid = 6.345, rise = deep + 0.03, arm: [number, number][] = side === 1 ? [[0.036, 0.036], [0.075, 0.04], [0.19, 0.118]] : [[0.036, 0.036], [0.1, 0.038], [0.16, 0.055], [0.205, 0.085]];
+  plate(kit, at, [[-0.036, mid - 0.036], [0.036, mid - 0.036], [0.036, mid + 0.036], [-0.036, mid + 0.036]], deep, rise);
+  for (const [c, s] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+    const turn = (a: number, b: number): [number, number] => [a * c - b * s, mid + a * s + b * c];
+    for (let k = 1; k < arm.length; k++) { const [a, v] = arm[k - 1], [b, w] = arm[k]; plate(kit, at, [turn(a, -v), turn(b, -w), turn(b, w), turn(a, v)], deep, rise); }
+    if (side === 1) plate(kit, at, [turn(0.02, -0.012), turn(0.172, -0.012), turn(0.172, 0.012), turn(0.02, 0.012)], rise, rise + 0.01);
   }
-  shape(0, 1.14, fine ? 12 : 6, [[3.15, .49, .43], [3.27, .49, .43], [4.08, .355, .332], [4.68, .47, .37], [4.8, .364, .311], [4.86, .235, .24]]);
-  shape(0, 1.14, fine ? 10 : 6, [[4.77, .188, .21], [4.96, .163, .191, .027],
-    [5.06, .20, .217, .045], [5.32, .20, .224, .018]]);
-  // The wide, almost flat steel helmet and its shallow crown.
-  shape(0, 1.16, fine ? 16 : 8, [[5.227, .304, .344], [5.265, .314, .351],
-    [5.305, .233, .26], [5.43, .168, .18], [5.47, .079, .091]]);
-
-  // The stock rests between the boots. Both bent arms meet it at the chest.
-  for (const k of [-1, 1]) {
-    const shoulder = p(k * .367, 4.655, 1.17), elbow = p(k * .444, 4.058, 1.39);
-    const hand = p(k * .067, 4.31 + k * .086, 1.707);
-    if (!fine) {
-      kit.beam(shoulder, elbow, .253, .328, out, [true, true]);
-      kit.beam(elbow, hand, .219, .219, up, [true, true]);
-      continue;
-    }
-    // The top of the sleeve rounds into the sloping shoulder. A second
-    // set of sections, perpendicular to the forearm, widens at the cuff.
-    const sleeve = (x: number, y: number, z: number, w: number, d: number) =>
-      Array.from({ length: 10 }, (_, i) => p(k*x + w*Math.cos(i*Math.PI/5), y, z + d*Math.sin(i*Math.PI/5)));
-    const arm = [
-      sleeve(.443, 3.937, 1.393, .091, .099), sleeve(.446, 4.045, 1.394, .15, .161),
-      sleeve(.427, 4.164, 1.322, .158, .185), sleeve(.419, 4.302, 1.263, .141, .159),
-      sleeve(.403, 4.603, 1.162, .154, .211), sleeve(.367, 4.724, 1.149, .134, .164),
-      sleeve(.31, 4.788, 1.137, .092, .105),
-    ];
-    for (let j = 1; j < arm.length; j++) kit.loft(arm[j-1], arm[j], [j === 1, j === arm.length-1]);
-    const axis = hand.clone().sub(elbow).normalize();
-    const u = axis.clone().cross(up).normalize(), v = u.clone().cross(axis);
-    const band = (t: number, radius: number) => Array.from({ length: 8 }, (_, j) =>
-      elbow.clone().lerp(hand, t).addScaledVector(u, radius*Math.cos(j*Math.PI/4)).addScaledVector(v, radius*Math.sin(j*Math.PI/4)));
-    const bands = [band(-.04,.132), band(.18,.154), band(.41,.125), band(.56,.121), band(.57,.14),
-      band(.77,.137), band(.78,.089), band(.96,.078)];
-    for (let j = 1; j < bands.length; j++) kit.loft(bands[j-1], bands[j], [j === 1, j === bands.length-1]);
-  }
-  block(0, 1.689, 2.57, 4.2, .058, .091);
-  block(0, 1.693, 4.2, 5.167, .036, .041);
-  if (!fine) return;
-  block(0, 1.691, 5.11, 5.17, .052, .059);
-  block(0, 1.68, 3.65, 3.86, .081, .101);
-  shape(0, 1.14, 12, [[4.006, .399, .378], [4.144, .40, .385]]);
-  // Collar, straps, ammunition pouches, cuffs, hands and the folds below the belt.
-  for (const k of [-1, 1]) {
-    block(k * .241, 1.414, 3.841, 4.094, .117, .123);
-    block(k * .241, 1.428, 4.011, 4.106, .129, .131);
-    block(k * .241, 1.56, 3.955, 4.066, .026, .016);
-    block(k * .419, 1.011, 3.88, 4.155, .093, .152);
-    kit.beam(p(k*.23, 4.79, 1.32), p(k*.05, 4.55, 1.53), .137, .063, out, [true, true]);
-    kit.beam(p(k*.338, 4.76, 1.36), p(k*.21, 4.135, 1.49), .087, .055, out);
-    const y = 4.31 + k * .086;
-    shape(k*.087, 1.687, 8, [[y-.099, .082, .084], [y-.046, .134, .123], [y+.053, .117, .105], [y+.092, .057, .063]]);
-    for (const offset of [-.04, .006, .052])
-      kit.beam(p(k*.132, y+offset, 1.778), p(-k*.023, y+offset-.007, 1.762), .041, .047, out, [true, true]);
-    for (const x of [.1, .31])
-      kit.beam(p(k*x, 3.16, x < .2 ? 1.544 : 1.441), p(k*x*.65, 3.91, x < .2 ? 1.476 : 1.416), .049, .054, out);
-  }
-  block(0, .731, 3.971, 4.674, .393, .236);
-  const roll = (x: number) => Array.from({ length: 10 }, (_, j) =>
-    p(x, 4.717 + .145 * Math.cos(j * Math.PI / 5), .721 + .145 * Math.sin(j * Math.PI / 5)));
-  kit.loft(roll(-.485), roll(.485), [true, true]);
-
-  // A low brow under the brim, cheeks cut in planes, nose and lips in relief.
-  for (const k of [-1, 1]) {
-    shape(k*.188, 1.167, 6, [[5.017, .03, .028], [5.096, .039, .05], [5.158, .019, .031]]);
-    kit.beam(p(k*.019, 5.146, 1.404), p(k*.143, 5.158, 1.35), .034, .057, out, [true, true]);
-    kit.beam(p(k*.034, 5.101, 1.393), p(k*.122, 5.102, 1.363), .015, .014, out);
-    kit.beam(p(k*.172, 5.174, 1.284), p(k*.105, 4.934, 1.323), .031, .036, out);
-  }
-  shape(0, 1.39, 5, [[5.026, .041, .043], [5.059, .048, .077], [5.167, .023, .017]]);
-  block(0, 1.378, 4.993, 5.011, .062, .021);
+  if (side === 3) { const disc = (r: number) => Array.from({ length: 16 }, (_, k) => [r * Math.cos(k * Math.PI / 8), mid + r * Math.sin(k * Math.PI / 8)] as [number, number]); plate(kit, at, disc(0.062), deep, rise + 0.012); plate(kit, at, disc(0.044), rise + 0.012, rise + 0.016, 0.01); }
 }
 
-function dedication(kit: MeshKit, p: Point) {
-  kit.material = 'dark';
-  const lines = ['COIMBRA', 'AOS SEUS MORTOS', 'NA GRANDE', 'GUERRA', '1914', '1918'];
-  for (const [j, line] of lines.entries()) {
-    capitals(kit, p, line, 2.19 - j * .147, 2.033, j === 1 ? .0112 : .0165, .019, j === 1 ? .0065 : .008);
-  }
+/** A body about the axis whose radius swells and sinks round it: `count` flutes, `deep` into the stone. */
+function fluted(kit: MeshKit, rows: [number, number][], count: number, deep: number, steps: number, power: number) {
+  const n = count * steps, points: V3[] = [], index: number[] = [];
+  for (const [r, y] of rows) for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI, c = Math.abs(Math.sin(k / steps * Math.PI)) ** power, q = r * (1 - deep * (1 - c)); points.push(v3(q * Math.cos(a), y, q * Math.sin(a) - half)); }
+  for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < n; k++) { const a = i * n + k, b = i * n + (k + 1) % n; index.push(a, b + n, b, a, a + n, b + n); }
+  kit.smoothSurface(points, Uint16Array.from(index));
 }
 
-function relief(kit: MeshKit, p: Point, side: number) {
-  const { out, block } = carving(kit, p);
-  // Shield below the cornice. Five small escutcheons around its centre.
-  const shield = (x: number, y: number, r: number, w: number, d: number) => {
-    const contour = (z: number) => [[-1, 0], [1, 0], [1, -1.32], [.68, -1.83], [0, -2.02], [-.68, -1.83], [-1, -1.32]]
-      .map(([u, v]) => p(x + u*w, y + v*w, z));
-    kit.loft(contour(r), contour(r + d), [false, true]);
-  };
-  shield(0, 6.79, .554, .283, .067);
-  kit.material = 'stoneAncaOld';
-  shield(0, 6.727, .614, .212, .032);
-  kit.material = 'marble';
-  for (const [u, v] of [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0]])
-    shield(.105*u, 6.557 + .113*v, .643, .042, .021);
-  if (!side) return dedication(kit, p);
-  if (side === 2) return;
-  // A wreath around a vertical ribbon is visible broadside in portugal-271.
-  kit.material = 'stoneAncaOld';
-  block(0, 2.05, 1.15, 2.29, .096, .039);
-  const point = (angle: number, r: number, z: number) =>
-    p(.389 * r * Math.cos(angle), 1.753 + .494 * r * Math.sin(angle), z);
-  for (let j = 0; j < 32; j++) {
-    const t = j*Math.PI/16, end = t+Math.PI/16;
-    const ring = (a: number) => [point(a,.87,2.016), point(a,.91,2.14), point(a,1.08,2.14), point(a,1.14,2.016)];
-    kit.loft(ring(t), ring(end));
-    for (const k of [-1, 1]) {
-      const stem = point(t, 1, 2.135), tip = point(t + (Math.cos(t) > 0 ? .25 : -.25), 1+k*.17, 2.154);
-      kit.beam(stem, tip, .047, .034, out);
+/** The shell: a fluted neck, a ring of small arches, the body with its broad ribs drawn to the point. */
+function shell(kit: MeshKit, detail: Detail) {
+  const body: [number, number][] = [[0.487, 7.39], [0.497, 7.64], [0.495, 7.9], [0.468, 8.16], [0.4, 8.42], [0.279, 8.69], [0.172, 8.83], [0.082, 8.93], [0.003, G.tip]], ring = (...rows: Profile) => turned(kit, 0, -half, rows, [60, 14, 8][detail]);
+  if (detail) { ring([0.43, 6.63], [0.43, 7.03], [0.57, 7.2], [0.55, 7.4], ...(detail === 1 ? body.filter((_, k) => k % 2 === 0) : [body[0], body[3], body[8]])); return; }
+  fluted(kit, [[0.44, 6.63], [0.44, 7.05]], 24, 0.07, 4, 0.5);
+  ring([0.4, 7.0], [0.45, 7.02], [0.512, 7.085], [0.556, 7.17], [0.57, 7.215], [0.57, 7.232], [0.5, 7.232], [0.5, 7.37], [0.56, 7.37], [0.56, 7.392], [0.47, 7.402]);
+  const N = 30, at = (a: number, y: number, r: number) => v3(r * Math.cos(a), y, r * Math.sin(a) - half);
+  for (let i = 0; i < N; i++) {
+    const a = (i + 0.5) / N * 2 * Math.PI, d = Math.PI / N, arch = [[-0.62, 7.232], [-0.62, 7.318], [-0.44, 7.347], [0, 7.36], [0.44, 7.347], [0.62, 7.318], [0.62, 7.232]], out = v3(Math.cos(a), 0, Math.sin(a)), edge = [-1, -1, -0.5, 0, 0.5, 1, 1];
+    for (let k = 1; k < arch.length; k++) {
+      const [u, h] = arch[k - 1], [w, j] = arch[k], top = (e: number, y: number) => Math.abs(e) === 1 && y < 7.3 ? 7.232 : 7.372;
+      const A = at(a + u * d, h, 0.558), B = at(a + w * d, j, 0.558), C = at(a + edge[k] * d, k === 6 ? 7.232 : top(edge[k], j), 0.566), D = at(a + edge[k - 1] * d, k === 1 ? 7.232 : top(edge[k - 1], h), 0.566);
+      kit.quad(A, B, C, D, out); kit.quad(A, B, at(a + w * d, j, 0.495), at(a + u * d, h, 0.495), at(a, 7.27, 0.53).sub(A.clone().add(B).multiplyScalar(0.5)));
     }
   }
+  fluted(kit, body, 16, 0.045, 5, 0.42);
 }
 
 // The square of turf in the 1932 photograph is wider than the dark border
@@ -176,7 +169,7 @@ function landing(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
     const p = face(i), o = p(0, 0, 1).sub(p(0, 0, 0));
     const at = (t: number, r: number, depth = 0) => {
       const v = p(t*r, 0, r);
-      const blend = Math.min(1, Math.max(0, (r - 2.87) / (edge - 2.87)));
+      const blend = Math.min(1, Math.max(0, (r - 2.99) / (edge - 2.99)));
       v.y = .134 * (1-blend) + (ground(v.x, v.z) + .051) * blend - depth;
       return v;
     };
@@ -185,8 +178,8 @@ function landing(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
       const a = 2*j/n-1, b = 2*(j+1)/n-1;
       const strip = (s: number, t: number) => kit.quad(at(a,s), at(b,s), at(b,t), at(a,t), up);
       kit.material = early ? 'lawn' : 'hedge';
-      const mid = (2.87 + edge)/2;
-      strip(2.87, mid);
+      const mid = (2.99 + edge)/2;
+      strip(2.99, mid);
       strip(mid, edge);
       kit.material = early ? 'pathSand' : 'kerb';
       strip(edge, edge+.12);
@@ -197,45 +190,26 @@ function landing(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   }
 }
 
-/** Coimbra, Avenida Sá da Bandeira. Dimensions, sources and views in
- * sites/coimbra-timeline/dossiers/great-war.md. Each section is in metres. */
+/** Coimbra, Avenida Sá da Bandeira. */
 export const greatWarMemorial: Builder = (kit, _it, ground, detail, year) => {
-  const { block, shape } = carving(kit, face(0));
+  const early = year <= 1934, pale = early ? 'marble' : 'carvedAncaPale', worn = early ? 'marble' : 'carvedAncaGrey', square = (w: number, y0: number, y1: number) => kit.box(0, -half, y0, y1, w, w);
   if (detail < 2) landing(kit, ground, detail, year);
-  kit.material = year <= 1934 ? 'marble' : 'stoneAncaOld';
-  block(0, 0, -.92, .273, half, half);
-  if (detail < 2) block(0, 0, .271, .416, 2.638, 2.638);
-  shape(0, 0, 4, [[detail === 2 ? .273 : .414, 2.54, 2.54], [1.874, 1.157, 1.157], [2.414, 1.157, 1.157]]);
-  kit.material = 'marble';
-  block(0, 0, 2.402, 6.87, .561, .561);
-  const trim = year <= 1934 ? 'marble' : 'stoneAncaOld';
+  kit.material = worn;
+  square(STEP, -0.92, 0.195);
+  eight(kit, [[2.523, 2.523, 0.19], [2.523, 2.523, 0.385], [1.576, 1.576, 1.42], [1.217, 0.855, 1.813], [1.217, 0.855, 2.28], ...(detail < 2 ? [[1.145, 0.82, 2.28], [1.145, 0.82, 2.385], [1.115, 0.8, 2.42]] as Ring[] : [])]);
+  square(0.645, 2.3, 2.905);
   for (let i = 0; i < 4; i++) {
-    const p = face(i), side = carving(kit, p);
-    kit.material = trim;
-    side.block(0, 1.421, 1.012, 2.375, .565, .605);
-    if (detail < 2) {
-      side.block(0, 1.3, 2.373, 2.467, .581, .773);
-      side.shape(0, 1.231, 4, [[2.465, .528, .61], [2.57, .463, .525]]);
-    }
-    kit.material = 'marble';
-    sentry(kit, p, detail);
-    if (!detail) relief(kit, p, i);
+    const p = face(i), at: Place = (u, h, d) => p(u, h, G.arm[1] + d);
+    kit.material = worn;
+    stone(kit, p, G.arm[0], 0.5, G.arm[1], 0.62, G.arm[2]); stone(kit, p, G.slab[0], 0.5, G.slab[1], G.arm[2], G.slab[2], detail ? 0 : 0.07);
+    if (detail < 2) stone(kit, p, 0.4, 0.49, 0.61, 2.9, 3.95); // he is one stone with the pillar
+    sentry(kit, p, detail, i !== 2 || early);
+    if (i && detail < 2) wreath(kit, at, detail);
+    if (!i && !detail) dedication(kit, at);
   }
-  kit.material = 'marble';
-  block(0, 0, 6.764, 6.89, .709, .709);
-  const n = [20, 10, 6][detail];
-  shape(0, 0, n, [[6.886,.493,.493], [7.409,.493,.493]]);
-  if (!detail) {
-    for (let j = 0; j < 32; j++) {
-      const t = Math.PI*j/16;
-      const at = (y: number) => v3(.515*Math.cos(t), y, .515*Math.sin(t)-half);
-      kit.beam(at(6.896), at(7.352), .054, .055, v3(Math.cos(t), 0, Math.sin(t)));
-    }
-  }
-  shape(0, 0, n, [[7.248, .593, .593], [7.39, .593, .593]]);
-  // An ogive with a short cylindrical skirt and a sharp point.
-  const profile: Section[] = detail ? [[7.386,.49,.49], [8.073,.48,.48], [9.15,.003,.003]] :
-    [[7.386,.497,.497], [7.961,.497,.497], [8.226,.468,.468], [8.554,.367,.367],
-      [8.869,.211,.211], [9.15,.003,.003]];
-  shape(0, 0, n, profile);
+  kit.material = pale;
+  square(G.shaft, 2.9, 6.53); if (detail < 2) square(0.55, 6.42, 6.518);
+  square(0.706, 6.516, 6.639);
+  for (let i = 0; i < 4; i++) { kit.material = worn; if (detail < 2) shield(kit, face(i), i, detail); }
+  kit.material = worn; shell(kit, detail);
 };

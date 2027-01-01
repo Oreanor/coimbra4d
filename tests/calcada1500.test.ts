@@ -12,12 +12,13 @@ import { Solids } from '../lib/town/solids.ts';
 import { plotsOf } from '../lib/town/plots.ts';
 import { stairProfile, streetFloor, streetGrade } from '../lib/town/streetGrade.ts';
 import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
-import { calcada, coruche, calcadaHouses, priorCalcadaPlots } from '../scripts/town/calcada.mjs';
+import { calcada, coruche, calcadaHouses, priorCalcadaPlots, storeysWritten } from '../scripts/town/calcada.mjs';
 import { fitted, throughPortagem, monumentFeet } from '../scripts/town/widths.mjs';
 import { detailStreets } from '../scripts/town/details1500.mjs';
 import { streetBand } from '../scripts/town/entrances1500.mjs';
 import { footprint, sharedArea } from '../scripts/town/plotCheck1500.mjs';
 import { area } from '../scripts/town/outlines.mjs';
+import { storeysBy } from '../scripts/town/plots.mjs';
 
 const file = (s:string) => new URL('../'+s,import.meta.url);
 const town: Town = JSON.parse(gunzipSync(readFileSync(file('public/y1500/town.json.gz'))).toString());
@@ -49,8 +50,12 @@ test('Calçada uses the same profile with or without the inherited 1570 rectangl
   }
   const shop = plots.find(h=>h.seed===1532000002)!;
   assert.deepEqual([shop.w,shop.d,shop.floors],[3.3,6.6,3]);
+  // A lot on a plot of the register of 1532 has its storeys, one beside them has them by the shares of the street there (ticket 1136).
+  for (const h of plots) if (h!==shop) {
+    const high=Math.max(...(h.land ?? [0]).flat()), share=storeysWritten(h) ?? storeysBy([6,2,15,2],h.seed);
+    assert.ok(h.floors===share || h.floors>share && high>(h.floors-1)*2.7-1.2,`${h.seed}: ${h.floors}, share ${share}, land ${high}`);
+  }
   const market = plots.find(h=>h.seed===1532000000)!;
-  assert.equal(market.floors,4);
   assert.deepEqual(market.open,[2,3]);
   assert.deepEqual(market.joined,[false,true]);
   assert.ok(Number(market.land![2])>2 && Number(market.land![3])>2);

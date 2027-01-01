@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument, Street } from '../lib/town/city.ts';
-import { LOUREIRO } from '../lib/town/monuments/loureiroPlaces.ts';
+import { LOUREIRO as PLACES } from '../lib/town/monuments/loureiroPlaces.ts';
+import { arcoPequeno } from '../lib/town/monuments/arcoPequeno.ts';
 import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { bounds } from './solid.ts';
 
 // Small places after J. Pinto Loureiro, Toponímia de Coimbra: arches with and without houses on them, the gaol and the gate at the bridge, wayside chapels.
+// The small arch of Almedina has a builder of its own and the share of a carved monument, as in medieval.test.ts.
+const LOUREIRO: typeof PLACES = { ...PLACES, arcoPequeno };
 const read = <T>(name: string) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8')) as T[], town = read<Monument>('monuments'), streets = read<Street>('streets');
 const all = town.filter((m) => m.kind in LOUREIRO), slope = (x: number, z: number) => 0.05 * x - 0.04 * z, YEARS = [100, 1000, 1185, 1500, 1660, 1777, 1873, 1934, 2026];
 const seen = (id: string) => { const m = town.find((it) => it.id === id)!; assert.ok(m, id); return YEARS.filter((y) => (m.from ?? -Infinity) <= y && y < (m.to ?? Infinity)); };
@@ -23,12 +26,12 @@ test('known materials, whole numbers, feet in the ground, within the size asked,
     const [low, high] = bounds(points, 1), [w, d, h] = it.size;
     assert.ok(low < -0.3, `${at} hangs at ${low}`); assert.ok(high < h + 1.6 && high > h * 0.8, `${at} is ${high} high, asked ${h}`);
     assert.ok(bounds(points, 0).every((x) => Math.abs(x) < w / 2 + 1.5), `${at} is too wide`); assert.ok(bounds(points, 2)[0] > -d - 1.5 && bounds(points, 2)[1] < 3.5, `${at} is too deep`);
-    assert.ok(points.length / 9 <= [6000, 3000, 300][detail], `${at}: ${points.length / 9} triangles`);
+    assert.ok(points.length / 9 <= (it.kind === 'arcoPequeno' ? [15000, 3000, 300] : [6000, 3000, 300])[detail], `${at}: ${points.length / 9} triangles`);
   }
 });
 
 test('one can walk through every arch: nothing of it stands in the way under its crown', () => {
-  const arches = all.filter((m) => ['houseArch', 'bareArch', 'bridgeGate'].includes(m.kind)); assert.ok(arches.length >= 9);
+  const arches = all.filter((m) => ['houseArch', 'arcoPequeno', 'bareArch', 'bridgeGate'].includes(m.kind)); assert.ok(arches.length >= 9);
   for (const it of arches) {
     const half = Number(it.look!.way) / 2, crown = Number(it.look!.high), rise = Number(it.look!.rise ?? half), head = crown - rise; // (up to here the opening is as broad as its foot)
     assert.ok(half * 2 >= 1.8 && head > 1.3 && crown > 3, `${it.id}: too small to walk through`); assert.ok(half * 2 < it.size[0] - 0.5, `${it.id}: no piers`);
@@ -68,7 +71,7 @@ test('the years are those of the book', () => {
   assert.deepEqual(seen('arco-pequeno-1227'), [1500]); assert.deepEqual(seen('arco-pequeno-houses'), [1660, 1777, 1873]); assert.deepEqual(seen('arco-pequeno-merlons'), [1934]); assert.deepEqual(seen('arco-pequeno'), [2026]);
   assert.deepEqual(seen('dona-filipa-arch'), [1660, 1777, 1873]); assert.deepEqual(seen('deao-velho-arch'), [1777, 1873]); assert.deepEqual(seen('ivo-arch'), [1660, 1777, 1873, 1934]); assert.deepEqual(seen('cruzes-arch'), [1777]);
   assert.deepEqual(seen('portagem-gaol'), [1660, 1777]); assert.deepEqual(seen('portagem-gaol-plot'), [1873]); assert.deepEqual(seen('pillory'), [1660, 1777]); assert.deepEqual(seen('portagem-chapel'), [1777]); assert.deepEqual(seen('bridge-gate'), [1777]);
-  assert.deepEqual(seen('santo-cristo-chapel'), [1660, 1777]); assert.deepEqual(seen('sao-martinho-chapel'), [1660, 1777]); assert.deepEqual(seen('sao-martinho-chapel-ruin'), [1873]); assert.deepEqual(seen('antoninho-estrela-chapel'), [1873]); assert.deepEqual(seen('portagem-toll-shed'), [1660, 1777]); assert.deepEqual(seen('rossio-inn'), [1660, 1777]);
+  assert.deepEqual(seen('santo-cristo-chapel'), [1660, 1777]); assert.deepEqual(seen('sao-martinho-chapel'), [1660, 1777]); assert.deepEqual(seen('sao-martinho-chapel-ruin'), [1873]); assert.deepEqual(seen('antoninho-estrela-chapel'), [1873]); assert.deepEqual(seen('portagem-toll-shed'), [1660, 1777]); assert.deepEqual(seen('rossio-inn'), [1777]);
 });
 
 test('the Arco Pequeno keeps its place and its opening through all its years, and every entry names volume and page', () => {

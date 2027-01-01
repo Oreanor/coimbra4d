@@ -1,5 +1,9 @@
 import { steepRoof } from '../../../src/world3d/landmarks/gothic.ts';
 import type { Builder } from '../build.ts';
+import type { V3 } from '../../../src/world3d/landmarks/meshKit.ts';
+import { mould, multipartCast } from './bronze.ts';
+import { medicineCast } from './medicineCast.ts';
+import { medicineReliefs } from './medicineReliefs.ts';
 import { boxFaces, courtFaces, facade, flatTop, footOf, front, ledge, rim, steps, v3, wing, MeshKit as Kit, type Box, type Detail, type Facade, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 /**
@@ -11,7 +15,7 @@ import { boxFaces, courtFaces, facade, flatTop, footOf, front, ledge, rim, steps
  * about 1960-75 (portugal-109) whose camera is solved to 5 cm, and off Street View of September 2026: five axes from the passage to the corner.
  * By analogy: the windows to the court and of the round building in it.
  */
-const SKIN: Skin = { wall: 'marble', trim: 'stone', roof: 'tile' }, EAVES = 19.2, TOP = 19.35;
+const SKIN: Skin = { wall: 'marble', trim: 'marble', roof: 'tile' }, EAVES = 19.2, TOP = 19.35;
 const MAIN: Box = [-45.3, -81, 53.9, 0], COURT: Box = [-25.5, -65, 33.2, -20.2], BLOCK: Box = [44.6, -29.5, 53.9, 0];
 /** The ridge of the four ranges, and the feet of its slopes to the streets. */
 const RIDGE: Box = [-35.4, -72.5, 42.5, -10], FEET: Box = [-43.5, -79.2, 52.1, -1.8], CREST = 22.9;
@@ -104,9 +108,10 @@ function larga(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
   const f = facade(kit, 0, 0, 0, 1), a = -26.66, b = 34.65, N = NICHE;
   bays(f, a, b, foot, 17, ground, detail);
   for (const [p, q, u] of [[MAIN[0], a, STAIRS[0].u], [b, 45.25, STAIRS[1].u]] as const) {
-    if (detail) { blank(f, p, q, foot, EAVES); continue; }
+    if (detail) { blank(f, p, q, foot, EAVES); if (detail === 1) portraits(kit, f, u < 0 ? 0 : 1, u, detail); continue; }
     blank(f, p, u - N.mouth, foot, EAVES); blank(f, u + N.mouth, q, foot, EAVES); blank(f, u - N.mouth, u + N.mouth, N.top, STRING[1]); blank(f, u - N.mouth, u + N.mouth, N.high, EAVES);
     niche(f, u, foot, N.top, false); niche(f, u, STRING[1], N.high, true);
+    portraits(kit, f, u < 0 ? 0 : 1, u, detail);
   }
   for (const { u, sill, up, floor, head } of STAIRS) {
     const d = detail ? 0.06 : 0.05 - N.deep, low = Math.max(floor, ground(u, 1) + 0.1);
@@ -125,6 +130,53 @@ function larga(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
 }
 
 /** The Rua de São João falls to the north, and a fifth row of windows comes out under the four. */
+/** From the plan of the north-east range to that of the whole house. */
+const slant = ({ x, y, z }: V3) => { const c = Math.sqrt(1 - TURN * TURN); return v3(MAIN[2] - 0.1 + x * c + z * TURN, y, -80.7 - x * TURN + z * c); };
+const group = multipartCast(medicineCast), moulds = new Map<string, ReturnType<typeof mould>>();
+/** A relief on a wall: `at` the middle of it, `right` the way to the viewer's right. Nothing of it far off. */
+function relief(kit: MeshKit, id: string, at: V3, right: V3, detail: Detail, material: string) {
+  const cast = medicineReliefs[id][detail]; if (!cast) return;
+  const key = id + detail; if (!moulds.has(key)) moulds.set(key, mould(cast));
+  const { vertices, indices } = moulds.get(key)!, up = v3(0, 1, 0), out = right.clone().cross(up), p = vertices.map((q) => at.clone().addScaledVector(right, q.x).addScaledVector(up, q.y).addScaledVector(out, q.z));
+  kit.material = material;
+  if (!detail) kit.smoothSurface(p, indices); else for (let i = 0; i < indices.length; i += 3) kit.tri(p[indices[i]], p[indices[i + 1]], p[indices[i + 2]]);
+}
+/** Physicians on both slanting sides of a stair's niche, from the top down. Those of the east stair are seen in Street View 2026; the west one has the same reliefs behind trees, its order is ours. */
+const PORTRAITS = [[['four', 'six', 'five'], ['three', 'one', 'two']], [['one', 'two', 'three'], ['four', 'five', 'six']]] as const, LEVELS = [[11.6, 8.75, 5.9], [11.75, 9.05, 6.35]] as const;
+function portraits(kit: MeshKit, f: Facade, stair: 0 | 1, u: number, detail: Detail) {
+  const { mouth, throat, lip, slant } = NICHE, side = f.at(1, 0, 0).sub(f.at(0, 0, 0));
+  [-1, 1].forEach((s, k) => LEVELS[stair].forEach((y, i) => relief(kit, PORTRAITS[stair][k][i], f.at(u + s * (mouth + throat) / 2, y, detail ? 0.02 : -(lip + slant) / 2),
+    detail ? side : side.clone().multiplyScalar(mouth - throat).addScaledVector(f.out, s * (slant - lip)).normalize(), detail, 'carvedAncaPale')));
+}
+/** The door to the Rua dos Estudos: two green leaves of bronze with nine lights each, beside them strips of small reliefs (nwn5SiTtpuvfjuuL3bnlFg). */
+function gate(f: Facade, u: number, low: number, detail: Detail) {
+  const { kit } = f, high = low + 3.3, right = f.at(1, 0, 0).sub(f.at(0, 0, 0));
+  kit.material = 'bronzeWarm'; f.panel(u - 1.35, u + 1.35, low, high, 0.075);
+  for (const s of [-1, 1]) {
+    kit.material = 'doorGreen'; f.block(u + s * 0.45 - 0.43, u + s * 0.45 + 0.43, low + 0.06, high - 0.04, 0.075, 0.11);
+    for (let i = 0; i < 11; i++) {
+      const y = low + 0.3 + i * 0.268, a = u + s * 0.46 - 0.33, b = u + s * 0.46 + 0.33;
+      if (!detail) { kit.material = 'bronzeWarmWorn'; f.panel(a - 0.018, b + 0.018, y - 0.018, y + 0.228, 0.113); } kit.material = 'glass'; f.panel(a, b, y, y + 0.21, 0.118);
+    }
+    if (detail) continue;
+    kit.material = 'bronzeWarmWorn'; f.block(u + s * 0.08 - 0.02, u + s * 0.08 + 0.02, low + 1.35, low + 1.43, 0.11, 0.19);
+    for (let i = 0; i < 6; i++) relief(kit, `door${s > 0 ? [4, 3, 2, 1, 0, 7][i] : [5, 6, 7, 8, 9, 0][i]}`, f.at(u + s * 1.12, low + 0.32 + i * 0.53, 0.07), right, detail, 'bronzeWarmWorn');
+  }
+}
+/** The slabs in the porch of the pavilion, one in each side bay: a man in a cap with a staff and a jar, and a figure with flying hair (LxkyCHcJwTwXzq86xN4w5Q). What the fence hides, under the hips, is ours. */
+const SLABS = [[-4.7, 'woman'], [4.7, 'man']] as const, INNER = -2.6;
+function slabs(kit: MeshKit) {
+  const p = facade(kit, PAVILION[0], (PAVILION[1] + PAVILION[3]) / 2, -1, 0), at = (u: number, y: number) => slant(p.at(u, y, INNER + 0.04));
+  for (const [u, who] of SLABS) relief(kit, who, at(u, 1.22), at(u + 1, 0).sub(at(u, 0)), 0, 'carvedAncaPale');
+}
+/** Medicine with Hippocrates and Galen, by Leopoldo de Almeida, set up in 1956: places off the plaster of 1955 (makers-112) and portugal-109, dossiers/medicine-group.md. */
+function sculpture(kit: MeshKit, f: Facade, foot: number, detail: Detail) {
+  const U = -3.87, FEET = 2; // the middle of the plinth, and the soles of the two men
+  kit.material = SKIN.wall; f.block(U - 1.85, U + 1.85, foot, FEET - 0.3, 0, 1.32);
+  kit.material = 'stoneAncaOld'; f.block(U - 1.73, U + 1.73, FEET - 0.3, FEET, 0, 1.24); f.block(U - 0.645, U + 0.645, FEET, FEET + 0.45, 0, 1.3);
+  group(kit, v3(MAIN[0], FEET, U), detail, 'carvedAncaPale');
+}
+
 function west(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
   const f = facade(kit, MAIN[0], 0, -1, 0), [z0, z1] = PASSAGE; // (u is z)
   const [far, near] = SIDE, [z3, z4] = [AXIS - 2.5 * STEP, near], short = row(-1.25, 0.25);
@@ -133,8 +185,9 @@ function west(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
   else { bays(f, far, z0, foot, 11, ground, detail, [LOW, ...ROWS]); bays(f, z0, z1, 1.1, 1, ground, detail); bays(f, z1, z3, foot, 2, ground, detail, [short, ...ROWS]); bays(f, z3, z4, foot, 3, ground, detail); }
   // small lights in the bare corner over the sculpture, three to a row
   if (detail) blank(f, near, 0, foot, EAVES);
-  else { const us = [-4.85, -3.9, -2.95]; blank(f, near, -5.6, foot, EAVES); blank(f, -2.2, 0, foot, EAVES); pierced(f, -5.6, -2.2, foot, EAVES, us, Array.from({ length: 10 }, (_, i) => ({ r: row(7.2 + i * 1.13, 7.8 + i * 1.13, { w: 0.41 }), sort: 'hole' as const }))); }
+  else { const us = [-4.85, -3.9, -2.95]; blank(f, near, -5.6, foot, EAVES); blank(f, -2.2, 0, foot, EAVES); pierced(f, -5.6, -2.2, foot, EAVES, us, Array.from({ length: 11 }, (_, i) => ({ r: row(6.07 + i * 1.13, 6.67 + i * 1.13, { w: 0.41 }), sort: 'hole' as const }))); }
   lines(f, MAIN[1], near, detail, false); if (detail < 2) ledge(f, MAIN[1] - 0.7, 0.7, LIP, TOP, 0.7, detail);
+  sculpture(kit, f, foot, detail);
   if (detail === 2) return;
   // the stair at the lower corner: slats of stone over a gate
   for (const y of [-1.8, 2.4, 6.6, 10.8]) {
@@ -168,7 +221,7 @@ function north(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
 function east(kit: MeshKit, foot: number, ground: Ground, detail: Detail) {
   const f = facade(kit, MAIN[2], 0, 1, 0), low = Math.max(0, ground(MAIN[2] + 1, -71.8)); // (u is -z)
   bays(f, 29.5, 69.9, foot, 11, ground, detail); bays(f, 69.9, 73.7, foot, 1, ground, detail, ROWS.slice(1)); bays(f, 73.7, 80.7, foot, 2, ground, detail);
-  door(f, 71.8, 1.35, low + 0.1, low + 3.4, detail); lines(f, 29.5, 80.7, detail);
+  if (detail === 2) door(f, 71.8, 1.35, low + 0.1, low + 3.4, detail); else { door(f, 71.8, 1.35, low + 0.1, low + 3.4, detail); gate(f, 71.8, low + 0.1, detail); } lines(f, 29.5, 80.7, detail);
 }
 
 /** The block at the corner of the Praça de Dom Dinis, a storey over the rest; the gallery to the Physics was meant to begin here. */
@@ -278,11 +331,11 @@ function range(kit: MeshKit, ground: Ground, detail: Detail) {
   for (const y of [6.2, 10.5, 14.9]) for (const u of [-4.7, 0, 4.7]) pane(p, u, 1.75, y, y + 2.6, detail, 4, 2);
   if (!T) ledge(p, -deep - 0.7, deep + 0.7, LIP, TOP, 0.7, detail);
   if (!T) ledge(s, x0 - 0.7, w0, LIP, TOP, 0.7, detail);
-  kit.material = SKIN.wall; const inner = -2.6; p.panel(-7.2, 7.2, foot, roof, inner);
+  kit.material = SKIN.wall; const inner = INNER; p.panel(-7.2, 7.2, foot, roof, inner);
   for (const q of [-1, 1]) { const A = p.at(q * 7.2, foot, 0), B = p.at(q * 7.2, foot, inner), C = p.at(q * 7.2, roof, inner), D = p.at(q * 7.2, roof, 0); kit.quad(A, B, C, D, v3(0, 0, -q * Math.sign(p.at(1, 0, 0).z - p.at(0, 0, 0).z))); }
   kit.quad(p.at(-7.2, roof, 0), p.at(7.2, roof, 0), p.at(7.2, roof, inner), p.at(-7.2, roof, inner), v3(0, -1, 0));
   kit.material = 'paving'; kit.quad(p.at(-7.2, low + 0.15, 0), p.at(7.2, low + 0.15, 0), p.at(7.2, low + 0.15, inner), p.at(-7.2, low + 0.15, inner), up); p.panel(-7.2, 7.2, foot, low + 0.15, 0);
-  kit.material = 'door'; p.panel(-1.3, 1.3, low + 0.15, 3.1, inner + 0.05);
+  kit.material = 'door'; p.panel(-1.3, 1.3, low + 0.15, 3.1, inner + 0.05); if (!T) { kit.material = 'stoneAncaOld'; for (const [u] of SLABS) p.block(u - 1.18, u + 1.18, -0.4, 3.2, inner, inner + 0.05); }
   if (!T) { kit.material = SKIN.trim; for (const u of [-7, -2.4, 2.4, 7]) p.block(u - 0.4, u + 0.4, foot, roof, -0.8, 0.1); p.block(-7.9, 7.9, roof, roof + 0.75, 0, 1); }
   // its upper stage, set back behind the cornice, under a low tent
   const a: Box = [x0 + 1.8, z0 + 1.8, x1 - 1.8, z1 - 1.5], high = 24.2, tent: Box = [a[0] + 0.9, a[1] + 0.9, a[2] - 0.9, a[3] - 0.9];
@@ -295,7 +348,7 @@ function range(kit: MeshKit, ground: Ground, detail: Detail) {
 
 /** Draws in the frame of the north-east range. */
 function aslant(kit: MeshKit, ground: Ground, draw: (own: MeshKit, land: Ground) => void) {
-  const own = new Kit(), c = Math.sqrt(1 - TURN * TURN), u = MAIN[2] - 0.1, v = -80.7, X = (x: number, z: number) => u + x * c + z * TURN, Z = (x: number, z: number) => v - x * TURN + z * c;
+  const own = new Kit(), X = (x: number, z: number) => slant(v3(x, 0, z)).x, Z = (x: number, z: number) => slant(v3(x, 0, z)).z;
   draw(own, (x, z) => ground(X(x, z), Z(x, z)));
   for (const [matter, geometry] of own.finish()) {
     const p = geometry.getAttribute('position'), at = (i: number) => v3(X(p.getX(i), p.getZ(i)), p.getY(i), Z(p.getX(i), p.getZ(i)));
@@ -307,5 +360,5 @@ export const medicineFaculty: Builder = (kit, _it, ground, detail, year) => {
   const foot = footOf(ground, MAIN);
   larga(kit, foot, ground, detail); west(kit, foot, ground, detail); passage(kit, foot, ground, detail); north(kit, foot, ground, detail); east(kit, foot, ground, detail); block(kit, foot, detail);
   court(kit, ground, detail, year); roofs(kit, detail);
-  aslant(kit, ground, (own, land) => range(own, land, detail));
+  aslant(kit, ground, (own, land) => range(own, land, detail)); if (!detail) slabs(kit);
 };

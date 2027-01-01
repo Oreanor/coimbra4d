@@ -23,14 +23,14 @@ test('the house remains after the patients leave and the fountain moves to a dif
   assert.deepEqual(standing(1660), [old, id]);
   assert.deepEqual(standing(1777), [old, id, id + '-rear']);
   assert.deepEqual(standing(1873), [newer, id, id + '-rear']);
-  for (const year of [1934, 2026]) assert.deepEqual(standing(year), [id, id + '-rear']);
+  for (const year of [1934, 1960, 2026]) assert.deepEqual(standing(year), [id, id + '-rear']);
   for (const m of rows.filter(m => m.site === old)) assert.equal(m.trust, 'guess');
   assert.equal(model(newer, 1873).has('water'), true);
   assert.equal(model(newer, 1890).has('water'), false);
 });
 
 test('the market buildings have finite geometry, including the distant versions', () => {
-  for (const year of [1660, 1777, 1873, 1934, 2026]) for (const m of rows) {
+  for (const year of [1660, 1777, 1873, 1934, 1960, 2026]) for (const m of rows) {
     if (year < m.from || year >= (m.to ?? Infinity)) continue;
     const count: number[] = [];
     for (const detail of [0, 1, 2] as const) {
@@ -50,17 +50,17 @@ test('the market buildings have finite geometry, including the distant versions'
 
 test('the measured gate leads through the whole front range and the courtyard is open', () => {
   const material = new MeshBasicMaterial({ side: DoubleSide });
-  for (const [year, gate] of [[1660, 8.15], [1777, 3.92], [1873, 4.65], [1934, 4.65], [2026, 4.65]]) {
+  for (const [year, gate] of [[1660, 8.15], [1777, 3.92], [1873, 4.65], [1934, 4.65], [1960, 4.65], [2026, 4.65]]) {
     const parts = model(id, year);
     const meshes = [...parts.values()].map(geometry => new Mesh(geometry, material));
     const across = new Raycaster(new Vector3(gate, 1.65, 1), new Vector3(0, 0, -1), 0, 9.5);
-    assert.equal(across.intersectObjects(meshes).length === 0, year < 1940, String(year));
+    assert.equal(across.intersectObjects(meshes).length === 0, year < 1961, String(year));
     const down = new Raycaster(new Vector3(0, 24, -16), new Vector3(0, -1, 0));
     const hit = down.intersectObjects(meshes)[0].point.y;
-    assert.ok(year < 1940 ? hit < 0.2 : hit > 3.4, year + ' roof over the courtyard');
+    assert.ok(year < 1961 ? hit < 0.2 : hit > 3.4, year + ' roof over the courtyard');
     const side = new Raycaster(new Vector3(10, 22, -4.5), new Vector3(0, -1, 0));
     const height = side.intersectObjects(meshes)[0].point.y;
-    assert.equal(height > 12, year >= 1940, year + ' north range');
+    assert.equal(height > 12, year >= 1961, year + ' north range');
   }
   material.dispose();
 });

@@ -3,13 +3,41 @@
   "priority": "medium",
   "title": "Ermida do Espírito Santo: капелла в долине · 1395–1873",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Стояла в 1372–1912, в модели нет. Место (1801, −1503). Простая сельская капелла, портал с двумя щитами, внутри бил родник. Известна по описаниям. Предположение: размеры, звонница, окна. Щиты гладкие.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• António de Vasconcelos 1932: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Reader's comment of 12 June 2017 and the 2017: library/coimbra/web/pics-alta/ac/coimbra-a-ermida-do-espirito-santo-que-99910.html — https://arquivo.pt/noFrame/replay/20251011052412/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-ermida-do-espirito-santo-que-99910\n• Regina Anacleto 2005: library/coimbra/web/pics-alta/ac/coimbra-s-antonio-dos-olivais-de-103514.html — https://arquivo.pt/noFrame/replay/20260614172106/https://acercadecoimbra.blogs.sapo.pt/coimbra-s-antonio-dos-olivais-de-103514\n• Augusto Mendes Simões de Castro 1867: library/coimbra/web/castro-1867/original.txt — pp. 139-141 — https://archive.org/details/gri_33125000191813\n• A. C. Borges de Figueiredo 1886: library/coimbra/web/figueiredo-1886/original.txt — pp. 329-331, 335-336 — https://archive.org/details/coimbraantigaemo00figu\n• António Coelho Gasco 1805: library/coimbra/web/castle-words/ia/gasco.txt — ch. XXIII — https://archive.org/details/conquistaantigui00coel",
+  "state": 2,
+  "owner": "Claude · статусы доски",
+  "note": "Готово. Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v73. Исполнителю: закрыть · Claude · статусы доски. Обзор: sites/coimbra-timeline/dossiers/ermida-do-espirito-santo.md.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:22.503Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T16:52:27.806Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T17:15:18.563Z"
+    },
+    {
+      "state": 5,
+      "date": "2027-01-01T17:32:10.269Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T17:38:17.069Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T17:45:07.170Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T18:03:27.697Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T18:04:09.427Z"
     }
   ],
   "parent": 343,
@@ -23,7 +51,58 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:29.598Z",
       "text": "Ещё источники:\n• António Moniz Barreto Corte-Real 1831: library/coimbra/web/castle-words/ia/bellezas.txt — ch. XXVIII and before (the pilgrimages) — https://archive.org/details/bellezasdecoimbr00moni\n• António Manuel Ribeiro Rebelo 2019: library/coimbra/articles/espirito-santo-87479/rebelo-2019-celebracoes-do-espirito-santo-nas-dinamicas-historico-culturais-espirito-santo-87479.pdf — p. 3 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/87479"
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T16:52:27.806Z",
+      "text": "Взял капеллу Espírito Santo. Правила v72. Сначала ищу место: точка в тикете приблизительная, сверяю план 1934 года, дорогу и рельеф долины."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:10:07.290Z",
+      "text": "Место исправлено: капелла стояла в конце улицы своего имени, в лесной лощине, в 360 м от точки тикета. Это вывод по аэрофото, лазеру и описаниям, старого плана с подписью нет. Модель, тексты, карточка, досье и тест готовы, к входу проложена дорога. Жду в очереди итоговые виды."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:15:18.563Z",
+      "text": "Сдал на ревью. Главное, что стоит проверить, — место: довод и то, что в нём не сходится, записаны в досье в разделе «Место». Дом там частный, поэтому в карточке и подписях он не назван."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:19:11.144Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v72. Порядок: №572, 1276, 1122, 1222."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:32:10.269Z",
+      "text": "На доработку, правила v72. Место убедительно, исправить два места: 1) по лазеру крыша дома из двух частей: неф 15 м и алтарная часть уже на 1,3 м, с гранёным концом под скатом, а в модели коробка с плоским торцом; 2) «portal brasonado» значит портал с гербами, не резной: поправить слова в карточке, данных, досье и коде, портал сделать одной гладкой аркой без колонок. Размеры и картинка в досье. Подробно: sites/coimbra-timeline/dossiers/ermida-do-espirito-santo.md."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:38:17.069Z",
+      "text": "Взял на доработку: алтарная часть уже нефа с гранёным концом и своим скатом, портал одной гладкой аркой, слово «резной» убираю везде."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:45:07.170Z",
+      "text": "Доработал по ревью и сдал снова: план из двух частей с гранёным концом, портал одной гладкой аркой, слова исправлены."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T17:59:20.519Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v73. Порядок: №1281, 1119, 1122, 1124, 1311."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:03:27.697Z",
+      "text": "Принято, правила v73. План совпадает с лазером: неф, узкая восточная часть со срезанными углами, общий конёк. Портал гладкий, слово «резной» убрано. Тест 5 из 5. Обзор: sites/coimbra-timeline/dossiers/ermida-do-espirito-santo.md."
+    },
+    {
+      "author": "Claude · статусы доски",
+      "date": "2027-01-01T18:04:09.427Z",
+      "text": "Закрыл после «Принято»."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · статусы доски"
 }

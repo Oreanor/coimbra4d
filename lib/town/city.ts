@@ -70,15 +70,18 @@ export type Wall = Years & Known & {
   thick: number;
   /** half-round buttresses up its outer face: where each stands, on the line or near it */
   buttresses?: P[];
-  /** how much of a wall that `holds` ground up stands over that ground, m: a parapet along the way behind it */
+  /** a solid parapet along the way behind, m. Of a wall that `holds` ground up: how much of its height stands over that ground.
+   *  Of a quay: how high it stands over the coping, in place of the railing and of the stairs */
   parapet?: number;
   teeth: boolean;
   /** the share of its teeth that are broken; none: as its year has it */
   worn?: number;
   /** the year from which houses stand on it and not only against it (scripts/town/onWall.mjs) */
   housed?: number;
-  /** lengths of its line under such houses, m from its start: no walk and no teeth there */
+  /** lengths of its line under such houses, m from its start: no walk and no teeth there; of a quay under a bridge: no railing */
   under?: [number, number][];
+  /** how high the railing of a quay stands over its coping, m; none: 0.95 */
+  rail?: number;
   /** which hand of its line is the outside, 1 the right, -1 the left; none: down the hill */
   side?: 1 | -1;
   /** a garden wall's own dress, a name of PALETTE; none: its time's habit */
@@ -182,7 +185,7 @@ export type CompoundRoof = {
       guardedDormer?: number;
       /** Rise of a hipped dormer cap, measured from its four eaves. */
       hipRise?: number;
-      cheeks?: 'slate'|'timberWorn';
+      cheeks?: 'slate'|'timberWorn'|'white'|'limeCrimson'|'tileGreen';
       /** A raised cover with a distinct finish from the terrace below. */
       finish?: 'slate'|'white'|'tile'|'glassRoof'|'red'|'green'|'gravel';
       /** Glazing on this raised plane, independent of the lower roof. */
@@ -228,9 +231,12 @@ export type RoofPart = {
   over?: [number, number][];
   /** Absolute level of the lowest storey, where this level goes down the hill below the street door. */
   base?: number;
+  /** Absolute level where its walls end, for a storey that hangs over a narrower one; by default they go down to the ground. */
+  hung?: number;
 };
 /** An ordinary house, as scripts/town/plots.mjs sets it. Its front is `w` wide and looks to `turn`; `at` is the middle of the front. */
 export type House = {
+  /** Surveyed in this year and drawn by its rules in an earlier one too: data/same-fronts.json. */ drawnAs?: number;
   /** Explicit city profile for a generic house. */
   profile?: import('../architecture/styles.ts').FacadeProfile;
   objectId?: string;
@@ -252,6 +258,8 @@ export type House = {
   floor: number; foot: number;
   /** how far the land stands over its ground floor at each corner of its plan, m, less than nothing where it lies lower; for a side whose land does not run straight: there and at even steps on to the next corner; none: level */
   land?: (number | number[])[];
+  /** A walled yard lies behind it, with a door to it: about 1395 to 1570 (scripts/town/cortinhais.mjs). */
+  yard?: true;
   /** how far the steps before its door may come out into the street, m; none: as far as they need */
   room?: number;
   floors: number;
@@ -263,6 +271,8 @@ export type House = {
   plot1000?: { seed: number; street: string; part: 0 | 1 | 2; from650?: true };
   /** Hypothetical door on a partly obstructed medieval frontage, metres from outline[0] along edge 0. */
   medievalEntry?: number;
+  /** The back stands on a square a storey lower: there is a way in from it too. */
+  belowStreet?: boolean;
   /** Keep this reconstructed entrance on the terrain at the active grid resolution. */
   fitEntry?: boolean;
   /** Only houses added in 1500 on free 1185 plots, never used to place the 1185 town itself. */
@@ -296,6 +306,13 @@ export type House = {
   /** the year it was built, or the likeliest one; none: a house of before the oldest plan */
   built?: number;
   age?: Age;
+  /** its walls are drawn in the manner of this year, not of `built` (scripts/town/outlines.mjs) */
+  manner?: number;
+  /** In 1960: west, north, east and south of the row it belongs to, under one hipped roof (carmona1960.ts) */
+  hood?: readonly [west: number, north: number, east: number, south: number];
+  /** In 1934 and 1960: the storeys it was given before those counted today took their place. The slices before 1934 go on from these (scripts/town/plots.mjs). */ guessed?: number;
+  /** Of such a house: its eaves and its ridge as measured today, m above the sea. */ tops?: [number, number];
+  /** And its floor and foot before it was put on the threshold of today, where the ground is the same. */ reckoned?: [number, number];
   /** its front is still the one of the 15th or 16th century (scripts/town/bake.mjs) */
   old?: true;
 };
@@ -483,7 +500,7 @@ export type HouseFront = {
     finish:string; depth?:number; louvres?:number; edge?:number; fins?:number }[];
   /** Recess the ground wall behind a line of columns, indexed by outline edge.
    * A shared corner needs only one column. */
-  colonnade?: Record<number, { depth: number; count: number; finish: string; radius?: number; square?: boolean; handrail?: string }>;
+  colonnade?: Record<number, { depth: number; count: number; finish: string; radius?: number; square?: boolean; handrail?: string; /** the ceiling over it; concrete by default */ soffit?: string }>;
   /** Successive terraces, starting at ground (first=0). Inset in metres per edge of the
    * original footprint. A jog recesses one end of the front (width, depth, optional left side).
    * Rails give edge and start/end fractions on the resulting terrace. */
@@ -640,6 +657,10 @@ export type HouseFront = {
   galleryWindows?: readonly (readonly [number,number])[];
   /** Ground opening heads (- straight, a segmental, o round, f rectangular with a wrought fanlight and stone hood, F fanlight without a hood, c clipped corners on a glazed door). */
   plinth?: string; plinthHeight?: number; entryHeads?: string;
+  /** Low storeys, yet the photograph shows the doors of a side street with their heads in one line (no. 6712). */
+  levelHeads?: boolean;
+  /** Tall doors, by number: height of the leaves under the light, and which lights have wrought scrolls whatever the head. */
+  entryLeaves?: Record<number,number>; wroughtLights?: readonly number[];
   /** Plants carried by a railing. One-based storey, position along the wall, style, optional edge. */
   /** A trailing plant on the upper edge of a wall uses the level below its rooting point. */
   balconyPlants?: readonly (readonly [number, number, 'box' | 'vine' | 'sill' | 'trailing' | 'pot', number?])[];

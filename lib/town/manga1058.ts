@@ -36,7 +36,8 @@ export const manga1058=(h:House,look:Look):Look=>{
     rows:{0:[[]],1:[[]],3:[[]],
       // Glass in stone arches; one of them is the way in.
       2:[ARCHES.map((u,i)=>i===3 ? d(u,HALF,SPRING,{glazed:true,rise:1,colour:'dark',y0:foot(u),raisedEntry:true}) : w(u,HALF,foot(u),SPRING,{pane:'plain',rise:1,frame:'dark'}))]},
-    look:{wall:'ochre',band:'stoneAnca',wide:.22,seenDoors:'pavement'},
+    // White on the photographs of 1943 and the colour card of the 1960s (ticket 1189), ochre on the street view of 2025.
+    look:{wall:h.drawnAs ? 'white' : 'ochre',band:'stoneAnca',wide:.22,seenDoors:'pavement'},
     draw:({kit,y,detail})=>{
       const f=wallOf(kit,h.outline!,2);
       // The coping of the terrace, and the narrow glass roof on iron arms under it.

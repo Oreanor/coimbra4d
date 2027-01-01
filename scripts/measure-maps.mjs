@@ -18,7 +18,7 @@ if (!years.length) years.push(100, 1500, 2026, 1934);
 const ids = years.map(year => YEARS.findIndex(it => it.year === year));
 if (ids.includes(-1)) throw new Error('Unknown snapshot');
 const chrome = browserPath();
-const url = new URL('http://127.0.0.1:' + Number(option('port') || 3100) + '/');
+const url = new URL('http://localhost:' + Number(option('port') || 3100) + '/');
 url.searchParams.set('enter', '1');
 url.searchParams.set('year', years[0]);
 // Keep the next requested year cold even if taking a screenshot is slow.
@@ -88,9 +88,41 @@ try {
     }
     await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+traceGL.toString()+')()'});
   }
+  if (argv.includes('--trace-programs')) {
+    // When each program was handed to the driver and when it was linked, without waiting for any.
+    function tracePrograms() {
+      const prototype = WebGL2RenderingContext.prototype, sources = new WeakMap(), open = new Set();
+      const log = window.programTimings = [];
+      const { shaderSource, attachShader, linkProgram, getProgramParameter } = prototype;
+      prototype.shaderSource = function (shader, text) { sources.set(shader, text); return shaderSource.call(this, shader, text); };
+      prototype.attachShader = function (program, shader) {
+        const text = sources.get(shader) ?? '', name = text.match(/#define SHADER_NAME (.*)/)?.[1] || text.match(/#define SHADER_TYPE (.*)/)?.[1];
+        const it = sources.get(program) ?? { name: name ?? '?', length: 0 };
+        it.length += text.length;
+        sources.set(program, it);
+        return attachShader.call(this, program, shader);
+      };
+      prototype.linkProgram = function (program) {
+        const start = performance.now(), value = linkProgram.call(this, program), { name, length } = sources.get(program) ?? {};
+        const it = { name, length, asked: Math.round(start), ready: null };
+        log.push(it);
+        open.add({ gl: this, program, it });
+        return value;
+      };
+      const poll = () => {
+        for (const one of open) if (one.gl.isContextLost() || getProgramParameter.call(one.gl, one.program, 0x91b1) !== false) {
+          one.it.ready = Math.round(performance.now());
+          open.delete(one);
+        }
+        requestAnimationFrame(poll);
+      };
+      requestAnimationFrame(poll);
+    }
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'('+tracePrograms.toString()+')()'});
+  }
   if (argv.includes('--no-packs')) {
     await send('Network.enable');
-    await send('Network.setBlockedURLs', { urls: ['*/maps/*.bin'] });
+    await send('Network.setBlockedURLs', { urls: ['*/maps/*.br'] });
   }
   await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
   const navigation = await send('Page.navigate',{url:url.href});
@@ -124,7 +156,7 @@ try {
         if (m) {
           if (trace && !result.cloudsReady) {
             const samples = result.skyTrace ??= [];
-            const state = [m.pictures, +!!m.linking, m.clouds?.slices, m.clouds?.tile, m.gpuWarmQueue?.length];
+            const state = [m.pictures, +!!m.linking, m.clouds?.slices, m.clouds?.tile, m.gpu?.backlog];
             if (!samples.length || ms - samples.at(-1)[0] >= 500) samples.push([ms, ...state]);
           }
           result.created ??= ms;
@@ -191,6 +223,7 @@ try {
       result.retainedHeapMB = +(heap.usedSize / 1e6).toFixed(1);
       if (heap.backingStorageSize != null) result.retainedBuffersMB = +(heap.backingStorageSize / 1e6).toFixed(1);
     }
+    if (argv.includes('--trace-programs')) result.programs = await evaluate('window.programTimings');
     if (argv.includes('--trace-gl')) result.gl = await evaluate('window.glTimings');
     console.log(JSON.stringify({year:years[i],...result}));
     if (argv.includes('--expect-packs') && (!result.compiled || result.worldWorkers)) throw new Error('Map fell back to generators');

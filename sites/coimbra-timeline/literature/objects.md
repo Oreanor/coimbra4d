@@ -2,7 +2,7 @@
 
 <!-- Собрано из books.json и карточек: node sites/coimbra-timeline/literature/build.mjs. Руками не править. -->
 
-Мест: 256. Названия источников и вопросы оставлены на языке записи.
+Мест: 287. Названия источников и вопросы оставлены на языке записи.
 
 ## Акведук Сан-Себаштиан (Aqueduto de São Sebastião)
 
@@ -378,6 +378,24 @@
 - What was made and stored here besides bread: not found.
 - Whether the building seen in the tram picture of 1964 is this one: the street is right, the house was not checked.
 
+## Ворота и башня Алмедина (Porta e Torre de Almedina)
+
+Прочитано:
+
+- Sara Oliveira Almeida. A Porta de Almedina (Coimbra): observações no âmbito da recuperação de fachadas na Torre de Almedina, Arqueologia em Portugal 2017: Estado da Questão, 2017, pp. 1455-1457
+- SIPA (Direção-Geral do Património Cultural). SIPA sheet IPA.00002632: Cerca de Coimbra, archived copy
+- Câmara Municipal de Coimbra. Torre de Almedina, information sheet of the town, 2008, pp. 1-2
+- Câmara Municipal de Coimbra. Roteiro Coimbra Muralhada, 2018
+- A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 5-7
+- Tower of Almedina, plan with scale, 1943, the whole sheet
+
+Чего не знаем:
+
+- When the tower was built: under King Fernando (Alarcão), at the end of the 15th century (Nogueira Gonçalves) or under Count Sesnando (Duarte). The book of 1395 calls it new.
+- The gate itself: 9th century in the state inventory, perhaps with Roman parts.
+- The court moved in in 1857 by the state inventory, in 1875 by Almeida.
+- The historical archive of the town came in 1978 by the town's sheet, in 1988 by the state inventory.
+
 ## Ворота Санта-Маргарида (Porta de Santa Margarida)
 
 Прочитано:
@@ -464,6 +482,46 @@
 - The walls here hide the ritual bath of the old Jewish quarter (see the card mikveh-de-coimbra).
 - How far the Street of the French went: tradition takes it to the bridge. Alarcão doubts the stretch below the Almedina gate for the 12th and 13th centuries, Augusto for the 14th as well; it may be as old as the Calçada.
 
+## Гончарный причал (Cais das Olarias)
+
+Прочитано:
+
+- Isidoro Emílio Baptista. Planta topográfica da cidade de Coimbra, 1845, Caes das Olarias
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 53, 178-179; II, p. 31
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra), 2014, PDF pp. 249, 329, 400, 403
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos, vol. I (master thesis, Universidade de Coimbra), 2013, PDF p. 98
+
+Чего не знаем:
+
+- When the landing began: not found. We start the card with the plan that names it; the potters are older.
+- The railway branch is the end by Loureiro’s reasoning; no decision to close the landing is known to us.
+- That boats carried pots from here is likely from the name only.
+
+## Городская стена (Muralha da cidade)
+
+Прочитано:
+
+- Jorge de Alarcão. Coimbra e sua região no tempo de D. Sesnando, Portvgalia 42, 2021, pp. 160-163
+- SIPA (Direção-Geral do Património Cultural). SIPA sheet IPA.00002632: Cerca de Coimbra, archived copy
+- Susana Temudo, Luísa Maria Silva. A Torre de Anto na história das muralhas da cidade de Coimbra à luz das novas evidências arqueológicas, 2013, pp. 973-974
+- Luísa Trindade. O Paço sobre a Riba: histórias de uma torre na cerca coimbrã, Conimbriga XLV, 2006, pp. 400-406
+- Isabel Anjinho Marques dos Carvalhos. Memórias do Sítio da Estrela: um encontro de caminhos, dissertation, University of Coimbra, 2008, pp. 67, 117, 153
+- Sara Oliveira Almeida. A Porta de Almedina (Coimbra): observações no âmbito da recuperação de fachadas na Torre de Almedina, Arqueologia em Portugal 2017: Estado da Questão, 2017, p. 1456
+- Câmara Municipal de Coimbra. Roteiro Coimbra Muralhada, 2018
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra, cerco sarraceno de 1117 (after A. Herculano, História de Portugal II, pp. 53-54)
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra e as suas muralhas 1 (after A. F. Pimentel, A Morada da Sabedoria I, 2005, pp. 195-196)
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra e as suas muralhas 2 (after A. F. Pimentel, A Morada da Sabedoria I, 2005, p. 196)
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra e as suas muralhas 3 (after A. F. Pimentel, A Morada da Sabedoria I, 2005, pp. 197-199)
+- Couraça de Lisboa, stereo photograph, 1907, the whole picture
+
+Чего не знаем:
+
+- Who built the wall and when: late Roman, Visigothic, of the 9th century or Muslim. Alarcão (2021) is for the early 4th century, Pimentel (2005) for the Muslims.
+- How high it was, how many towers it had and where each stood.
+- Belcouce tower: 1209 in the town's booklet, 1211 in the paper of Temudo and Silva.
+- When the Gate of the Sun was pulled down: the monument sheet gives only the 18th century.
+- The thesis of Isabel Anjinho on the fortifications (three volumes) has not been read.
+
 ## Городской дом и палата нотариусов (Casa da Cidade e Paço dos Tabeliães)
 
 Прочитано:
@@ -500,6 +558,23 @@
 Чего не знаем:
 
 - How the stadium of 1949 looked is not shown: no year of ours stands between 1934 and today.
+
+## Госпиталь Сан-Николау (Hospital de São Nicolau)
+
+Прочитано:
+
+- Jorge de Alarcão. Coimbra: a montagem do cenário urbano, 2008, pp. 19, 171, 175-177
+- Dulce O. Amarante dos Santos. A domus infirmorum do mosteiro de Santa Cruz de Coimbra e o acolhimento no hospital São Nicolau, História (São Paulo) 34-1, 2015, pp. 86-87
+- Maria de Lurdes Craveiro. O Mosteiro de Santa Cruz de Coimbra, 2011, pp. 11, 37
+- Sofia Maria Nejati Eghteda. Re-pensar o antigo claustro da Manga (master's thesis, Universidade de Coimbra), 2021, p. 45
+
+Чего не знаем:
+
+- The place. Alarcão (2008, p. 19; 2010, as quoted by Santos 2015, pp. 86-87) says that in the 14th century it may have stood where the Jaime Cortesão school is. The plan of Walter Rossa and Sandra Pinto (in Rebimbas 2021, p. 16) draws it as one with the bell tower, a square of some 10 m north of the stream, which laid on our map comes 22 to 30 m west of the tower of Montarroio as Alarcão placed it. The two places lie some 60 to 160 m apart. The mark is put between them, by the west end of the school.
+- The year: 1144 in one book, 1148-1150 in Santos; the first sure sign of it is the deed of 1150.
+- The year of the graveyard is not told, only the prior: 1165 stands for the early time of João Teotónio, who followed Teotónio.
+- The end: Santos has it closed in 1537; whether it truly moved to the Manga cloister in the 1530s is not written in what we read.
+- The chronicler Nicolau de Santa Maria, on whom the graveyard rests, is not always to be trusted; Alarcão asks whether it is the almocovara named in a deed of 1162-1167.
 
 ## Гостиница «Комерсиу» (Hotel Comércio)
 
@@ -802,6 +877,8 @@
 - Threeohsix. Solar da Quinta da Boavista, atual Escola de Hotelaria e Turismo de Coimbra, em 2025 - Foto 04 (photograph, CC BY-SA 4.0), 2025
 - Threeohsix. Solar da Quinta da Boavista, atual Escola de Hotelaria e Turismo de Coimbra, em 2025 - Foto 05 (photograph, CC BY-SA 4.0), 2025
 - Direção-Geral do Território. Air photographs of the State, CC BY 4.0, 2025, photographs of 2018 and 2025 round the school
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the farm Boavista
+- João Marques de Ascensão. Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra, 1960, the farm Boavista
 
 Чего не знаем:
 
@@ -810,6 +887,7 @@
 - The year of the sale to the city, and whether the chapel has been repaired since 2009.
 - Our map file has both wings and the links between them in one outline (12333) with a modern year (1991-1995 on 26.12.2026): wrong for the southern wing. The point of this card lies in the southern wing.
 - What was grown here: not found. The front with the chapel is not counted: no straight photograph.
+- The model shows an older house here from 1750 to 1850: its place, size and two storeys are a guess, taken from the long wing on the plan of 1934.
 
 ## Дом в пять окон на улице Педру Роша (Casa dos cinco vãos, Rua Pedro Rocha)
 
@@ -1370,6 +1448,23 @@
 - The brick and cement wall on the west side of the two top floors: built for this house, for the neighbour, or for both, is not said.
 - When the rock was cut, and for which house: not said.
 
+## Епископская тюрьма Алжубе (Aljube do Bispo)
+
+Прочитано:
+
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 73-74; II, p. 60
+- Maria Antónia Lopes. Cadeias de Coimbra: espaços carcerários, população prisional e assistência aos presos pobres (1750-1850), 2010, pp. 1, 9-11 of the file
+- Duarte Manuel Roque de Freitas. Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. 1, 2014, PDF pp. 198, 263-264
+- A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 158-162
+- Isidoro Emílio Baptista. Planta topográfica da cidade de Coimbra, 1845, the block between Largo de S. João and Largo da Feira
+
+Чего не знаем:
+
+- Which house of the block it was: no plan we have names it. The books say it faced the entrance of the bishop’s palace, and one sets it near the present steps to the New Cathedral; our point is the west side of the block on the plan of 1845, good to about 20 m.
+- When it was founded: not found.
+- One house of the block is tinted darker on the plan of 1845; what the tint means the plan does not say.
+- The gaol of the monastery of Santa Cruz, also called aljube, was another building, in Montarroio.
+
 ## Епископский дворец, музей Машаду де Каштру (Paço Episcopal, Museu Nacional de Machado de Castro)
 
 Прочитано:
@@ -1404,6 +1499,23 @@
 - The year 1900 is that of the newspaper; the building may have been begun in 1899.
 - The designer: not found.
 
+## Железнодорожный мост через Мондегу (Ponte ferroviária do Mondego)
+
+Прочитано:
+
+- Estação Ferroviária de Coimbra-B (Wikipédia), 2026
+- O Mondego (Panorama Photographico de Portugal), 1872
+- Photographia Academico-Conimbricense. Ponte de Ferro sobre o Mondego abaixo de Coimbra, 1872
+- A train on the railway bridge, between 1864 and 1925, 1925
+- The Foguete express on the Mondego bridge, 1960
+- Infraestruturas de Portugal. Linha de Alta Velocidade Porto-Lisboa, lote B, Estudo de Impacte Ambiental, Resumo Não Técnico (10.01.01), 2023, pp. 30-31, figs. 11-13
+
+Чего не знаем:
+
+- The year of the second track, and on which side the first one lay.
+- The year of today's deck, and a view of it from the river.
+- The bridge over the old river bed: its spans, and how it looked in 1864.
+
 ## Железные ворота (Porta Férrea)
 
 Прочитано:
@@ -1426,6 +1538,21 @@
 - When the first iron doors were hung and whether the present ones are they.
 - Which king stands on which face: a guidebook puts Dinis outside and João III on the court side; to be checked on the spot.
 - Since when freshmen were kicked at the gate: the book of student slang (1947) gives no years.
+
+## Железный мост (Ponte de ferro)
+
+Прочитано:
+
+- Joana Garcia. Trabalhos arqueológicos no âmbito da execução da Ciclovia de Coimbra, troço Avenida de Conímbriga (after J. de Alarcão, As pontes de Coimbra que se afogaram no rio, 2012), 2020, section on the history of the place
+- Rui Miguel Sousa Mota. Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation, 2019, pp. 8-9
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra, dissertation, 2013, pp. 56-58
+- Paulo Fernando Pereira Fabião Simões. Paisagem Cultural e o Elétrico na Cidade de Coimbra, doctoral thesis, interview E6, 2014, p. 299 of the file
+- O Occidente 280. Coimbra, Ponte de ferro sobre o Mondego, engraving after a photograph, 1886, No. 280, 1 October 1886
+
+Чего не знаем:
+
+- In the picture of 1886 seven piers can be counted in the water; the number of spans is not checked in a drawing.
+- When the last piece was taken away, and whether the span in Conraria is still there.
 
 ## Загородная усадьба епископов в Сан-Мартинью (Quinta do Bispo, em São Martinho)
 
@@ -1457,6 +1584,28 @@
 - The rebuilding under Bishop Afonso de Castelo Branco and the nuns' stay overlap (1583-1610). Whether they lived in the same house, or he built beside them, is not said by either source.
 - The inventory of the bishops' archive lists accounts of building at this farm for 1717-1887 and a survey of its lands of 1743-1746 (Arquivo da Universidade, Mitra Episcopal): nobody has published them.
 - In 1769 a crown attorney wrote that the pamphlet of 1746 had been printed in the monastery of Santa Cruz; Martins de Carvalho (1868) argues against it, and we follow him.
+
+## Замок Коимбры (Castelo de Coimbra)
+
+Прочитано:
+
+- A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 239-250
+- Jorge de Alarcão. Coimbra e sua região no tempo de D. Sesnando, Portvgalia 42, 2021, pp. 162-163
+- J. C. Ayres de Campos. Índices e summarios dos livros e documentos mais antigos e importantes do archivo da Camara Municipal de Coimbra, 1867, letter of 6 July 1324 (parchments); royal letter of 19 December 1607
+- António Coelho Gasco. Conquista, antiguidade e nobreza da mui insigne e inclita cidade de Coimbra (written in the early 17th century, printed 1805), 1805, pp. 8-9
+- Castle of Coimbra: our own dossier (README.md, annals.json, dig plans), after Elsden’s survey of 1772, photographs and the dig of 2008, traps 2 and 7; the table of parts
+
+Только по чужим выдержкам:
+
+- Regina Anacleto, printed in the blog A'Cerca de Coimbra. Universidade de Coimbra: primeiras propostas arquitetónicas da Reforma Pombalina, 2009, p. 32
+
+Чего не знаем:
+
+- Whether the keep is of the 12th century or the "new tower" of 1374. The repairs of 1573 name three separate towers.
+- Whether Count Sesnando had a castle here in the 11th century, or by the gate of Belcouce (Alarcão 2021, pp. 162-163).
+- The heights of the yards' walls, the gates and the outer wall: no source gives them.
+- The first month of the demolition: 29 March 1773 in Lobo and Anacleto, 19 April in the museum catalogue of 1877.
+- The thesis of Isabel Anjinho on the fortifications (2016) has not been read.
 
 ## Здание «Шиаду» (Edifício Chiado)
 
@@ -1517,6 +1666,8 @@
 - Augusto d'Oliveira Cardoso Fonseca. Outros tempos ou Velharias de Coimbra, 1850 a 1880, 1911, pp. 153-155
 - Zé Veloso. Fogueiras de S. João (blog Penedo d@ Saudade, with the readers’ letters of 2010-2011), 2010
 - Direção-Geral do Território. Air photographs of the State, CC BY 4.0, 2025, photographs of 2004-2025 round Rua da Fonte do Castanheiro
+- visitors' photographs on Google Maps. Fonte do Castanheiro, photographs of October 2021 and January 2023, 2023
+- Direção-Geral do Território. Laser survey of Portugal, CC BY 4.0, 2024
 
 Только по чужим выдержкам:
 
@@ -1525,11 +1676,30 @@
 
 Чего не знаем:
 
+- Whether the stair, the door and the bench are of 1701 or later.
 - The name of the judge of 1701.
 - The house of the farm behind the gate: age and owners not found.
 - The picture in our library (coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg) comes from the blog of Zé Veloso and agrees with the description: shield, scrolls, stair. Its date and maker are not named, and the page states no licence.
-- The exact spot: the point is on the street named after the fountain, good to about 40 m. The books put the stair 50 m west of the farm gate, the visitor of 2010 put the fountain 20 or 30 m off the street.
 - Lemos (2004) gives the spring that fed it the name Póvoa.
+
+## Каменный мост через Мондегу (Ponte de pedra do Mondego)
+
+Прочитано:
+
+- Joana Garcia. Trabalhos arqueológicos no âmbito da execução da Ciclovia de Coimbra, troço Avenida de Conímbriga (after J. de Alarcão, As pontes de Coimbra que se afogaram no rio, 2012), 2020, section on the history of the place
+- Milton Pedro Dias Pacheco. Do aqueduto, das fontes e das pontes: a arquitetura da água na Coimbra de Quinhentos, História Revista 18 (2), 2013, pp. 235-238
+- Rui Miguel Sousa Mota. Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation, 2019, pp. 8-9
+- Paulo Peixoto and João Paulo Cardielos (eds.). A água como património, chapter Mondego, o surdo murmúrio do rio, pp. 103-104
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Da ponte manuelina à ponte de ferro (after M. R. Calmeiro, Urbanismo antes dos Planos, 2014, pp. 160-164)
+- Ponte manuelina, photograph of 1855-1873 taken from the town
+
+Чего не знаем:
+
+- 1131 or 1132, and whether the bridge was then built or only mended.
+- How many arches: Pacheco writes of twenty-four, Alarcão (2012) counts thirteen main spans.
+- Who drew the bridge of 1513: Boytac, Mateus Fernandes or both.
+- The month when the last of it was taken down.
+- That the lowest bridge is still in the river bed is a likely thought, not a find.
 
 ## Капелла Господа из Арнаду (Capela do Senhor do Arnado)
 
@@ -1616,6 +1786,19 @@
 - The owners and architects of many houses, among them the Manueline one in Rua Alexandre Herculano, are not known.
 - The price: the books give 22 contos for the farm; the loan was raised to 31 and a half contos.
 
+## Квартал Селаш (Bairro de Celas)
+
+Прочитано:
+
+- Maria João Ramos. Identidade e Memória: o Bairro Económico de Celas, Coimbra, dissertation in architecture, University of Porto, 2018, pp. 101-103, 113, 124, 135 and the interview, pp. 202-204
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Demolição da Alta Coimbra e os Salatinas (after J. M. A. Silva, Actas do 2.º Encontro sobre a Alta de Coimbra, 1995, pp. 163-174)
+
+Чего не знаем:
+
+- The drawings of 1947 in the dissertation are the author's reconstruction, the project itself was not found.
+- The first plan spoke of houses that could be taken apart; why solid ones were built is not known.
+- The state of the houses after 2018.
+
 ## Кинта-да-Конрария и больница Собрал-Сид (Quinta da Conraria e Hospital Sobral Cid)
 
 Прочитано:
@@ -1681,6 +1864,7 @@
 - Rodrigues Costa, A'Cerca de Coimbra. Coimbra e as Invasões Francesas 3
 - Rodrigues Costa, A'Cerca de Coimbra. Coimbra: vaga de crimes na transição do século XVIII para o XIX
 - Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, 2021, pp. 186 (note 297), 195
+- Guilhermina Mota. Famílias em Coimbra nos séculos XVIII e XIX, Revista de História da Sociedade e da Cultura 10, 2010, p. 355 and note 6
 - after Fernando Rovira, Encontro de Gerações do Bairro Norton de Matos. Coimbra: Calhabé, origem deste nome, 2017
 
 Чего не знаем:
@@ -1690,6 +1874,35 @@
 - The order to rebuild the burnt houses is printed with the date 31 October 1861, surely a misprint, so it is left out.
 - How Sobral held the estate while it was of the college of São Pedro.
 - What was left of the house when the quarter was built in the 1940s.
+
+## Кинта-даш-Варандаш (Quinta das Varandas)
+
+Прочитано:
+
+- Quinta das Varandas-Coimbra (forum; messages of P. França and P. Brehm, December 2010, with the notice of the Gazeta de Lisboa and the Livro de Oiro da Nobreza, vol. 2), 2010
+- Guilhermina Mota. Famílias em Coimbra nos séculos XVIII e XIX, 2010, pp. 355, 380
+- Blog A' Cerca de Coimbra. Coimbra: a implantação da República 3
+- Direção-Geral do Território. Air photographs of the State, CC BY 4.0, 2025, photographs of 1995, 2010 and 2025 of the houses by Avenida Cónego Urbano Duarte
+- Câmara Municipal de Coimbra. Património edificado com interesse cultural, Concelho de Coimbra (list, no. 180447; on its map no. 254), 2009
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, II, pp. 255-256
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the farm by the river south of Arregaça
+- Luís Sérgio Salazar Almeida. Nova centralidade Sul de Coimbra: estruturação urbana de uma zona (master thesis, Universidade de Coimbra), 2012, PDF p. 95
+
+Только по чужим выдержкам:
+
+- E. C. Mascarenhas de Lemos. Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra (thesis of 1996, quoted in a forum thread), 1996
+
+Чего не знаем:
+
+- Which of the buildings is the 17th-century house. We take the southern one: it is the largest, it has the garden, and the dot no. 254 of the council’s heritage map of 2009 falls on it (our fit of that map is good to about 25 m).
+- The council lists the place under D, farmhouse with a chapel; which building is the chapel is not known. The small hipped building east of the house is a guess.
+- The forum prints the date of the gazette as 1920, a slip for 1820.
+- Whose arms are on the stone: P. França thinks of the Braamcamp Mancelos.
+- P. França also names the Serpa Pimentel among later owners, but was not sure.
+- D. Rita de Albuquerque of 1875 bears the name of the wife of José Maria da Silva da Fonseca, D. Rita de Bourbon da Silva e Albuquerque, whose son Silvério was also lord of the farm: likely the same lady or her kin, not proved.
+- Which church had the tomb of the Brandões: Carmo or Graça, he did not remember.
+- That the house is of the 17th century is said by Mascarenhas de Lemos without a paper.
+- Where the verandas were that gave the name: not found.
 
 ## Кинта-даш-Канаш и Лапа-душ-Эштейуш (Quinta das Canas e Lapa dos Esteios)
 
@@ -1759,6 +1972,49 @@
 - The gate bears the year 1886. Whether the house was finished by then or earlier, no paper we saw says.
 - No picture shows the front of the house before the fire of 1879.
 - How many windows the attic bay had: two are seen on the photograph of the 1860s, two more are taken by symmetry, where a roof hides the wall.
+
+## Кинта-де-Воймарайнш (Quinta de Voimarães)
+
+Прочитано:
+
+- Brasão da família Soares de Albergaria Tavares (forum Geneall; messages of Pedro França, 17 and 18 May 2004), 2004
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, II, p. 226
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the house west of Rua do Asilo, north of the sanatorium
+- João Marques de Ascensão. Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra, 1960, the same house
+- Air photograph of 2024, in the map viewer of the Câmara Municipal de Coimbra, 2024, the same house
+
+Только по чужим выдержкам:
+
+- E. C. Mascarenhas de Lemos. Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra: A Urbanização da Quinta de S. Jerónimo (thesis, Poznan 1996, quoted in a forum thread of 2008), 1996
+- Rodrigues Costa. Coimbra: demolição da Alta de Coimbra e os bairros, in the blog A’ Cerca de Coimbra, 2023
+
+Чего не знаем:
+
+- No plan writes the name by the house. We know it by the description: on the same side of Avenida Bissaya Barreto as the old children’s hospital and beside it, just below the hotel, with a portal; on the plans of 1934 and 1960 only this house answers to it.
+- The architect says that Espinheiro lay south of Voimarães. The plan of 1934 writes Espinheiro north of this house. He may mean another piece of the old farm.
+- The family got the farm through D. Maria José Soares de Albergaria Tavares, says the forum; year unknown. It contradicts neither a sale of about 1834 nor an older right.
+- How the house stands inside, and whether it is lived in now: not known.
+
+## Кинта-де-Монтеш-Кларуш (Quinta de Montes Claros)
+
+Прочитано:
+
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 100-104; II, pp. 1, 113, 151, 314
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the yard on the slope north of Rua de Montes Claros
+- João Marques de Ascensão. Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra, 1960, the same place
+- Air photograph of 2024, in the map viewer of the Câmara Municipal de Coimbra, 2024, the same place
+
+Только по чужим выдержкам:
+
+- E. C. Mascarenhas de Lemos. Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra: A Urbanização da Quinta de S. Jerónimo (thesis, Poznan 1996, quoted in a forum thread of 2008), 1996
+
+Чего не знаем:
+
+- That this yard is the farmhouse of the Maia de Carvalho is our guess: it is the only farmyard on the plan of 1934 below the later Rua Nicolau Chanterene. The name is on no plan we have seen.
+- The farm building of 1996 may have been another one, nearer the street: the plan of 1960 draws two there, about (420,-590) in our metres.
+- The same author says that the development plan of Dr Maia de Carvalho was approved in 1958 and the flats of Rua Nicolau Chanterene came in the 1970s. The streets had their names in 1955, so the plots may have been marked out before the approval.
+- The year the yard went is unknown: after 1960 and before 2024; we say about 2000.
+- The nuns of Celas had an olive grove and a quarry at Montes Claros (Loureiro I, p. 100); whether it is the same land is not known.
 
 ## Кинта-де-Сан-Жерониму (Quinta de São Jerónimo)
 
@@ -1869,6 +2125,24 @@
 - The windows of the house cannot be counted from the road: trees stand before it. The arcade is on a side no photograph shows.
 - The other name, Quinta do Meio, stands only in the council’s list of 2009.
 
+## Кинта-ду-Эшпиньейру (Quinta do Espinheiro)
+
+Прочитано:
+
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the farm west of Rua do Asilo, facing the asylum
+- Town plan 1:1000 of 1978, in the map viewer of the Câmara Municipal de Coimbra, 1978, the same place
+
+Только по чужим выдержкам:
+
+- E. C. Mascarenhas de Lemos. Alguns Aspectos da Evolução Urbanística da Cidade de Coimbra: A Urbanização da Quinta de S. Jerónimo (thesis, Poznan 1996, quoted in a forum thread of 2008), 1996
+
+Чего не знаем:
+
+- How many floors, and which way the front looked. The drive comes round to the west side.
+- The year it was pulled down: after the plan of 1978 and before the thesis of 1996.
+- The architect says that the farm lay south of Voimarães; on the plan of 1934 it is north of the house we take for Voimarães.
+- Whether the house is older than the division of the big farm.
+
 ## Кинта-душ-Платануш, усадьба Бенканты (Quinta dos Plátanos, solar da Bencanta)
 
 Прочитано:
@@ -1894,6 +2168,22 @@
 - The exact house: the map shows two old manors at Bencanta. We take the one by the bus stop "Bissaya Barreto"; the foundation's own link to the map points about 120 m further north.
 - An institute for the deaf was set up at Bencanta under Bissaya Barreto; in which building and which year was not found (Martins and Tomé name it without a date).
 - No picture of the house was found in the project.
+
+## Кинта-душ-Сардойнш (Quinta dos Sardões)
+
+Прочитано:
+
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra), 2014, PDF pp. 268-269
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, the two sheets between Rua Gomes Freire and Avenida Dias da Silva
+- João Marques de Ascensão. Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra, 1960, the same place
+- Air photograph of 2024, in the map viewer of the Câmara Municipal de Coimbra, 2024, the same house
+
+Чего не знаем:
+
+- When the house was built and who owned it: not found.
+- Whether the water was in fact piped to the town: the thesis tells of the choice of 1866 and of the agreement, not of the works.
+- Our own lists say that a gate of the farm stands at Celas. No source we have read says so, and no gate is on the council’s heritage list of 2009.
+- That the farm is named for the lizards is the plain meaning of the word; no source explains the name.
 
 ## Кладбище Коншада (Cemitério da Conchada)
 
@@ -1948,6 +2238,23 @@
 - Whether the altars in the chapels now are the originals: SIPA says both that altars were put back in 1957 and that the sculptures of the garden are in the museum.
 - When the canons stopped using the drawbridges, and when the coloured glass went.
 - Heritage sheet 69815 of patrimoniocultural.gov.pt refused our visit (HTTP 403).
+
+## Кожевенная фабрика (Fábrica de Curtumes de Coimbra)
+
+Прочитано:
+
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra, vol. II: the three works (master thesis, Universidade de Coimbra), 2013, PDF pp. 195-213 (print 368-386)
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Coimbra na revolução industrial, 2, extracts from José Amado Mendes (2010), p. 144, in the blog A' Cerca de Coimbra, 2015
+
+Чего не знаем:
+
+- State after 2013: no source.
+- The year of the start: 1915 by Mendes; about 1915 by Gaspar, who gives 1913 for the firm.
+- Our slices have rows of houses here from general data (947261638, 31126862, 748182245); none is a model of the factory yet.
+- Gaspar says the chimney is of 1938-39 and that the wood boiler worked in the 1930s.
 
 ## Коимбрская пивоварня (Companhia da Cerveja de Coimbra)
 
@@ -2590,6 +2897,7 @@
 - Publico (2007) says Afonso Henriques was knighted here: we found nothing to support it, and it is left out.
 - Which office had charge of the tower between 1834 and 1935, and how the plot came to be the diocese's before 1968.
 - The stairs: approved, begun and finished under a mayor of 1983-85 (João Pinho), built in 1986 (blog).
+- Walter Rossa and Sandra Pinto (plan of the monastery about 1200, in Rebimbas 2021, p. 16) draw the bell tower and the hospital of São Nicolau as one square of some 10 m north of the stream. Laid on our map it comes 22 to 30 m west of this tower as Alarcão 2013 placed it; we take it for the same tower. Alarcão has the hospital in several houses, perhaps where the Jaime Cortesão school stands.
 
 ## Королевская капелла Сан-Мигел в университете (Real Capela de São Miguel, na Universidade)
 
@@ -2700,6 +3008,7 @@
 - CES, Universidade de Coimbra. Santa Cruz project: historical overview and chronology
 - Maria de Lurdes Craveiro. Mosteiro de Santa Cruz: património e musealização do espaço, 2022, pp. 23-26
 - Margarida Relvão Calmeiro. Urbanismo antes dos planos: Coimbra 1834-1934, 2021, pp. 99-107
+- Sofia Maria Nejati Eghteda. Re-pensar o antigo claustro da Manga (master's thesis, Universidade de Coimbra), 2021, p. 45
 
 Только по чужим выдержкам:
 
@@ -3022,6 +3331,22 @@
 - Heritage sheet 69813 of patrimoniocultural.gov.pt refused our visit (HTTP 403).
 - Drawn separately: the bell tower, the Manga, the refectory, the granary, the infirmary, the garden and the parish church of São João each have their own card.
 
+## Монастырь Санта-Тереза (Convento de Santa Teresa)
+
+Прочитано:
+
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Convento de Santa Teresa de Jesus de Coimbra 1 (after G. M. F. Guedes, Boletim do Arquivo da Universidade de Coimbra 26, 2013, pp. 65-80)
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Convento de Santa Teresa de Jesus de Coimbra 2 (after G. M. F. Guedes, Boletim do Arquivo da Universidade de Coimbra 26, 2013, pp. 65-80)
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Convento de Santa Teresa de Jesus de Coimbra, igreja (after Miguel Portela, Studia Carmelita 1)
+- Wikipédia: Carmelo de Santa Teresa (Coimbra) (version of 27 October 2026)
+
+Чего не знаем:
+
+- The blog says the nuns spent four years in Arregaça, but the dates it gives make five years and four months.
+- The day of the seizure is 9 October for the soldiers and 10 October for the keys.
+- The record of the register of monuments (IPA.00004248) could not be opened.
+- Where Sister Lúcia was buried at first and when she was moved to Fátima was not looked up.
+
 ## Монументальная лестница (Escadas Monumentais)
 
 Прочитано:
@@ -3047,7 +3372,8 @@
 
 Прочитано:
 
-- Lusa / Aman Alliance. Portugal: Medieval bridge discovery could delay Coimbra Metrobus, 2024
+- António Luís de Sousa Henriques Seco. Memorias do tempo passado e presente para lição dos vindouros, vol. I, 1880, p. 675 (bridge of Água de Maias), p. 388 (Ponte do Padrão)
+- Câmara Municipal de Coimbra. José Manuel Silva visita achados arqueológicos junto a Coimbra-B, 2025, the whole page
 - Bernardo de Brito Botelho. História breve de Coimbra (1732-33, printed again 1873-74), 1873, pp. 31-32
 - António Moniz Barreto Corte-Real. Bellezas de Coimbra, 1831, chapter XVIII, pp. 121-124
 - Augusto Mendes Simões de Castro. Guia histórico do viajante em Coimbra, 1867, pp. 255-256
@@ -3055,17 +3381,100 @@
 
 Только по чужим выдержкам:
 
-- Rodrigues Costa. Coimbra: Achados arqueológicos junto à Estação Velha (as quoted by the blog A'Cerca de Coimbra), 2025, the whole post
 - Rodrigues Costa, after J. Pinto Loureiro, Toponímia de Coimbra I, pp. 27-30. Coimbra: Visita de D. Pedro V à Universidade em 1860 (as quoted by the blog A'Cerca de Coimbra), 2021, the whole post
 - António Filipe Simões (1870), shown by Rodrigues Costa. Coimbra: Cristianização de Coimbra e do seu território (as quoted by the blog A'Cerca de Coimbra), 2024, on master Zacarias
 - António de Oliveira (1971), shown by Rodrigues Costa. Coimbra: abastecimento de peixe no século XVI (as quoted by the blog A'Cerca de Coimbra), 2016, on the roads of the fish sellers
 
 Чего не знаем:
 
-- Whether the arch found by the station in 2024 is the bridge of the old papers. Loureiro puts that one at the end of the Rua da Figueira da Foz, where the roundabout is, some six hundred metres south. Botelho’s words, “almost all one bridge” with several arches, would let both be parts of one causeway; that is our guess.
-- Its age. The mention of master Zacarias (about 978-985) speaks of Coselhas; Nogueira Gonçalves took that bridge to be another, the Ponte do Promotor, higher up the brook. Rodrigues Costa also thinks of the Infante Pedro, duke of Coimbra in the 1400s.
-- What was decided about the arch after December 2024: we have found no later news.
-- The report of the excavation has not been seen. Loureiro’s Toponímia we know only as quoted.
+- When it was built, and how many arches it had. Accounts of its repairs may be in the municipal archive.
+- When it was widened, and when the last of it vanished.
+- Whether master Zacarias (about 978-985) built here: the story speaks of Coselhas, and Nogueira Gonçalves took that bridge to be another, the Ponte do Promotor, higher up the brook.
+- The newspapers of 2024 and Rodrigues Costa first took the arch by the station for this bridge. In January 2025 the town council wrote that everything points to the Ponte do Padrão. The report of the excavation has not been seen.
+
+## Мост Педру и Инеш (Ponte Pedro e Inês)
+
+Прочитано:
+
+- A. C. Borges de Figueiredo. Coimbra antiga e moderna, 1886, pp. 93, 105-107
+- Rui Miguel Sousa Mota. Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation, 2019, pp. 8-9
+- Paulo Peixoto and João Paulo Cardielos (eds.). A água como património, chapter Mondego, o surdo murmúrio do rio, pp. 103-104
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Parque Verde do Mondego
+- Wikipédia: Ponte Pedro e Inês (version of 26 September 2026)
+- Wikipedia: Pedro e Inês bridge (version of 15 August 2026)
+
+Только по чужим выдержкам:
+
+- S. D. Trindade; L. I. Gambini. Mosteiro de Santa Clara-a-Velha (as quoted by the blog A'Cerca de Coimbra), pp. 27-28
+
+Чего не знаем:
+
+- Portuguese Wikipedia gives 2006 in its text and 2007 in its table, the English one 2007; the dissertation of Mota and the blog say 2006.
+- The story of Pedro and Inês is told here in its common form, not after one source.
+- The length is 274.5 m in the Portuguese page and 180 m in the English one; perhaps one counts the ramps.
+
+## Мост Санта-Клара (Ponte de Santa Clara)
+
+Прочитано:
+
+- Joana Garcia. Trabalhos arqueológicos no âmbito da execução da Ciclovia de Coimbra, troço Avenida de Conímbriga (after J. de Alarcão, As pontes de Coimbra que se afogaram no rio, 2012), 2020, section on the history of the place
+- Milton Pedro Dias Pacheco. Do aqueduto, das fontes e das pontes: a arquitetura da água na Coimbra de Quinhentos, História Revista 18 (2), 2013, pp. 235-238
+- Paulo Peixoto and João Paulo Cardielos (eds.). A água como património, chapter Mondego, o surdo murmúrio do rio, pp. 103-104
+- Wikipédia: Ponte de Santa Clara (version of 5 June 2026)
+- Horácio Novais. Ponte de Santa Clara, Coimbra, photograph, Biblioteca de Arte, Fundação Calouste Gulbenkian
+
+Чего не знаем:
+
+- Pacheco (2013) names the architect Peres Fernandes as the designer, Garcia (2020, after Alarcão 2012) the engineers Edgar Cardoso and António Franco e Abreu; they may have shared the work.
+- The record of the register of monuments (IPA.00022431) could not be opened.
+- The length of the bridge was not found in a source we read.
+
+## Мясная лавка университета (Açougue da Universidade)
+
+Прочитано:
+
+- Guilherme Elsden; drawn by Inácio José Leão. Plano do terreno que pertence à Impressão da Universidade, 1772, the house marked Asogue
+- António Filipe Pimentel. A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade, 2005, PDF pp. 231, 389, 437 (note 1047), 480
+- Ana Maria Leitão Bandeira, Anabela Rodrigues Oliveira Costa. O Real Colégio de S. Paulo: acervo documental de um colégio universitário de Coimbra (1559-1834), Boletim do Arquivo da Universidade de Coimbra 27, 2014, p. 22 of the file
+- João Pedro Gomes. O Aqueduto do Real Mosteiro de Santa Clara, in O melhor é a água (Imprensa da Universidade de Coimbra), 2018, p. 22 of the file, list of Macomboa’s works
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, p. 227
+- Universidade de Coimbra. Universidade de Coimbra - Alta e Sofia: candidatura a Património Mundial, livro 1, 2012, PDF pp. 46-49, nos. 26 and 31
+- Francisco and Cesar Goullart. Survey of the town, 1873-74, 1874, the ground north of the palace
+
+Чего не знаем:
+
+- The point: the plan of 1772 laid on today’s ground by the cloister of the Old Cathedral, the corner of the palace and the corner of the college of Grilos; these agree to 3-7 m, so the house is good to about 8 m.
+- When the butchery left the stables for this house: not found. The nomination to UNESCO (2012) marks it on the north side of the palace already for the 16th and 17th centuries, Pimentel reads the deed of 1597 as the terrace to the west.
+- When it closed: not found; 1786 is only the last mention.
+- The plan spells Asogue.
+
+## Набережная Амейаш (Cais das Ameias)
+
+Прочитано:
+
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra), 2014, PDF pp. 207-208 (notes 546-547), 242, 248-250
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 214, 337-338; II, pp. 222, 409
+- Isidoro Emílio Baptista. Planta topográfica da cidade de Coimbra, 1845, the name by Largo das Ameias
+
+Чего не знаем:
+
+- How far the quay of 1837 reached down the river: the plan of 1845 writes the name by Largo das Ameias only.
+- The old quay walls may still be in the ground under the avenue; no excavation is known to us.
+
+## Набережная Серейейру (Cais do Cerieiro)
+
+Прочитано:
+
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 231-233, 268, 337-338
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra), 2014, PDF pp. 91, 214-215, 224 (note 581), 242, 248-251
+- Isidoro Emílio Baptista. Planta topográfica da cidade de Coimbra, 1845, the name above the bridge
+- Francisco and Cesar Goullart. Survey of the town, 1873-74, 1874, Largo do Cirieiro
+
+Чего не знаем:
+
+- The name: cerieiro is a maker of wax candles; who he was is not said. The old papers write Cirieiro.
+- The murder is given by the source itself only as what seems to have happened.
+- The last year of the quay is ours: the year when the avenue was begun.
 
 ## Недостроенная обсерватория на замке (Observatório do Castelo)
 
@@ -3183,6 +3592,23 @@
 - The gate: Alarcão weighs three places, the crossing of Rua Direita with Rua João Cabreira, the mouth of Rua do Arco do Ivo and that of Rua Nova, and leans to the last. Loureiro (II, pp. 168-169) has it at the mouth of Rua Nova. It is named from 1322 on, before the Jews moved here.
 - Which houses of the street were the synagogue: the leases of 1572 do not say.
 - How many people lived here and by what trades: Saul Gomes (2003) would tell; we could not read it.
+
+## Новый постоялый двор в Арнаду (Estalagem Nova)
+
+Прочитано:
+
+- José Pinto Loureiro. Toponímia de Coimbra, volumes I (1960) and II (1964), 1964, I, pp. 173, 302, 305-306, 314-318; II, pp. 116-118
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Estalagens Coimbrãs e do seu termo, 1, extracts from A. Carneiro da Silva (1988), in the blog A' Cerca de Coimbra, 2019
+- Rodrigues Costa. Coimbra e as suas estalagens, extracts from António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640 (1971), II, pp. 59-62, 68-70, in the blog A' Cerca de Coimbra, 2016
+
+Чего не знаем:
+
+- The exact spot: described only as next to the goleta and near the stone crucifix. Our point is about 35 m south-east of the chapel that later stood round the crucifix; it may be 50 m out.
+- One line of the source calls it the New Inn of the Painter; the Painter’s Inn was another house, in Rua da Louça.
+- The friars had moved to Rua da Sofia in 1546, three years before they complained.
 
 ## Новый собор (Sé Nova)
 
@@ -3385,6 +3811,21 @@
 - When and how the bronze figure vanished: probably in the works of 2002, writes Anacleto; not proved.
 - SIPA 20931 and the file 12496738 of the national heritage list were not read.
 
+## Памятник 25 апреля (Monumento ao 25 de Abril)
+
+Прочитано:
+
+- Notícias de Coimbra. Coimbra colocou cravos junto ao Monumento ao 25 de Abril, 2020
+
+Только по чужим выдержкам:
+
+- 25 de Abril (Museu Virtual de Arte Pública, Direção Regional de Cultura do Centro), 2026
+
+Чего не знаем:
+
+- The metal and the maker's own sizes.
+- The year of the way down to the car park.
+
 ## Памятник Жоакину Антониу де Агиару (Monumento a Joaquim António de Aguiar)
 
 Прочитано:
@@ -3498,7 +3939,7 @@
 
 Чего не знаем:
 
-- Check the back of the cape, the present plaque, the exact bearing and whether the limestone steps were included in the catalogue height.
+- Read the small white plaque under the inscription.
 
 ## Парк Мануэла Браги (Parque Dr. Manuel Braga)
 
@@ -3804,6 +4245,19 @@
 - Whether the southern extension shown in November 2024 has been begun. In October 2025 the press expected a start in January 2026 (https://www.theportugalnews.com/news/2025-10-21/7-million-for-new-miniature-houses/905224); a search of December 2026 found no news of work on the ground. To be asked of the foundation.
 - Bandeirinha 1996 (Quinas vivas), the basic book on the park, is known to us only through the two articles.
 
+## Постоялый двор Диогу Мармелейру (Estalagem de Diogo Marmeleiro)
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Coimbra e as suas estalagens, extracts from António de Oliveira, A vida económica e social de Coimbra de 1537 a 1640 (1971), II, pp. 59-62, 68-70, in the blog A' Cerca de Coimbra, 2016
+- Rodrigues Costa. Estalagens Coimbrãs e do seu termo, 2, extracts from A. Carneiro da Silva (1988), in the blog A' Cerca de Coimbra, 2019
+
+Чего не знаем:
+
+- Which plot, and on which side of Rua da Sofia: not said. Our point is at the corner of Rua Nova.
+- How long it lasted: not found; 1624 is the last mention of its owner in this trade.
+- The blog puts the inn at the turn of the 16th and 17th centuries; Oliveira gives 1610.
+
 ## Постоялый двор Донаты (Estalagem da Donata)
 
 Прочитано:
@@ -3925,6 +4379,31 @@
 - When it was built and given up.
 - Mantas 1992 and Alarcão 2008, pp. 51-57, have to be read in the original.
 
+## Роддом Бисайи Баррету (Maternidade Bissaya Barreto)
+
+Прочитано:
+
+- Câmara Municipal de Coimbra. Área de Reabilitação Urbana Universidade/Sereia, programa, section on street names, section on Rua Lourenço de Almeida Azevedo
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, 2021, pp. 206-207
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Mendes Silva, um conimbricense (after Jorge Pais de Sousa, Bissaya Barreto: Ordem e Progresso, 1999)
+- Patrícia Costa. Instituto Maternal de Coimbra, SIPA, IPA.00017477 (the project was looked at in 1954), 2003
+- Fundação Bissaya Barreto, Centro de Documentação. Arquivo pessoal de Bissaya Barreto: description of the papers, 2019, PDF pp. 29-30
+- Ana Catarina Vaz Martins. Alberto José Pessoa: obras de arquitetura em Coimbra 1942-1965, dissertation, University of Coimbra, 2018, p. 80
+- Gonçalo Ferreira Santos. Para além da utopia: um projeto para a casa dos estudantes hoje, dissertation, University of Coimbra, 2020, p. 50
+
+Только по чужим выдержкам:
+
+- António Feitais. Dissertation in architecture on the Instituto Maternal Bissaya Barreto, University of Coimbra, 2020
+- Coimbra Coolectiva. Bissaya Barreto: a maternidade onde também nascem cada vez mais dúvidas e expectativas, 6 November 2023, 2023
+
+Чего не знаем:
+
+- The older farm: a garden house of the 17th century and a gate with arms are told of in the thesis of Cláudia Franco (2014, estudogeral 10316/27259), which could not be opened; so they are left out.
+- The purchase of a part of the farm by the city in 1893 and the gift of ground for the streets in 1925 are known to us only from a list.
+- The day of the opening in 1963, and in which house near the old cathedral the maternity was before it: the papers of the foundation name only the quarter.
+- Santos (2020) puts the Quinta da Rainha in Santa Clara; every other source has it here.
+- The thesis of António Feitais is known only from the line a search engine quotes.
+
 ## Росиу Санта-Клары, луг у моста (Rossio de Santa Clara)
 
 Прочитано:
@@ -3958,6 +4437,22 @@
 - The hemp works (casa da feitoria do linho cânhamo, 1662) deserve a card of their own. The street Rua da Feitoria dos Linhos runs along the west side of Portugal dos Pequenitos (about 40.2019-40.2030, -8.4346 to -8.4350). In 1867 the arms and the year were still over the gate. Whether they are now, nobody we have read says; C. Gaspar (2013, p. 96) prints a photograph of old sheds and houses in that street and a wrong year, 1622, for the works. Somebody should look.
 - How the common came to the town: the inventory of 1867 (p. 40, note) sends one to the audit of 1622 in the book Posturas e Correições of the town archive.
 - In 1835 the council asked António Maria Osório to settle with it about public land at the edge of the Rossio, and in April 1841 it wished to inspect a wall he had raised there. How it ended is not said.
+
+## Роща Шоупал (Mata Nacional do Choupal)
+
+Прочитано:
+
+- Instituto da Conservação da Natureza e da Biodiversidade. Plano de Gestão Florestal e Orientação da Utilização Pública da Mata Nacional do Choupal, pp. 6-8
+- João Pinho. Freguesia de Santa Cruz: História, Memória e Monumentalidade, 2009, pp. 54-57
+- Rui Miguel Sousa Mota. Estudo sedimentológico de duas sondagens na margem direita do rio Mondego, dissertation, 2019, pp. 8-9
+- Rodrigues Costa, A'Cerca de Coimbra. Coimbra: Ciclone de 15 de fevereiro de 1941, 1
+- Serões. Uma enchente no Choupal, photograph
+
+Чего не знаем:
+
+- The article on the storm of 1941 calls the Choupal the town's and the park of Santa Cruz the State's; the plan says the Choupal is the State's.
+- Which trees of the first planting are left.
+- In which years the students' songs first name the wood.
 
 ## Рынок Дона Педру V (Mercado D. Pedro V)
 
@@ -4090,6 +4585,22 @@
 - The cemetery: Seco says 1852, other books that it was blessed in 1860.
 - The first entry of 1555 we know only through a blog about the new edition.
 
+## Смотровая семьи Абреу (Mirante dos Abreus)
+
+Прочитано:
+
+- Jorge de Alarcão. As pontes de Coimbra que se afogaram no rio, 2022, figs. 25-26 and 44, with the text beside them
+- Antero Frederico de Seabra. Photograph off the bridge, about 1860 (Alarcão 2022, fig. 29), 1860, fig. 29
+- General view from Santa Clara-a-Nova, 1855-56, 1855
+- Rodrigues Costa. A Rua da Sota e o Mirante do Fidalgo (A'Cerca de Coimbra), with the deed of 8 March 1852 and the Anais do Município, pp. 221, 223, 2016
+- José Pinto Loureiro. Toponímia de Coimbra, volume II, 1964, II, pp. 386-387
+
+Чего не знаем:
+
+- What the stone of 1513 shows: it is not to be read on the photographs, so its shield is left plain. The stone itself should be in the Museu Nacional de Machado de Castro.
+- When the wall of the look-out was built, and how one got up to it from the house.
+- Its exact place: the plan of 1873 is good to some 3 m.
+
 ## Средневековый дом (Casa Medieval)
 
 Прочитано:
@@ -4151,6 +4662,7 @@
 - Isabel Anjinho's thesis on the walls (Fortificação de Coimbra, 2016, https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31013) has a chapter on the old Jewry and Santa Cruz. The repository asks for a person at a browser, so we could not read it.
 - A chronicle of the monastery tells that in 1429 water was to be led to the square along the side of the 'old tower' or past the churchyard of the Jews. Alarcão places that tower in the old Jewry. It may be this one, called old already then; he does not say so outright.
 - Silva sets the old bell tower between the tower of the Prior do Ameal (today Torre de Anto) and one he calls of Preconeo.
+- Walter Rossa and Sandra Pinto (plan of the monastery about 1200, in Rebimbas 2021, p. 16) call the tower of Montarroio, across the stream, the bell tower of that time, with the hospital of São Nicolau in it. Alarcão (2008, pp. 178, 244; 2022) keeps the first bells up here. The model follows Alarcão: bells here, a plain tower at Montarroio.
 
 ## Старая Санта-Клара (Santa Clara-a-Velha)
 
@@ -4530,6 +5042,29 @@
 - What became of the condition of 1891, that the land should go back to the town if there were no theatre.
 - The showing of “The Robe” in 1953 rests on one newspaper article of 2026, written from memory. The film was new in America in September 1953, so the opening in Coimbra may have been a year later.
 
+## Типография Coimbra Editora (Coimbra Editora)
+
+Прочитано:
+
+- Margarida Relvão Calmeiro. Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra), 2014, PDF pp. 109, 400 (the books named in the notes)
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos, vol. I (master thesis, Universidade de Coimbra), 2013, PDF pp. 134, 156, 162-163
+- José Baptista Lopes. Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra, 1934, Rua do Arnado
+- João Marques de Ascensão. Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra, 1960, Rua do Arnado
+- Agência Lusa. Cem anos depois da fundação, Coimbra Editora cessa atividade até ao fim do mês, in Observador, 22 September 2020, 2020
+- Rodrigues Costa. Coimbra: descobertas arqueológicas, in the blog A’ Cerca de Coimbra
+- Street panoramas of Rua do Arnado, June 2026, and the air photograph of 2025, 2026, house 52 in our record of the street, rua-do-arnado/README.md
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Coimbra na revolução industrial, 2, extracts from José Amado Mendes (2010), p. 144, in the blog A' Cerca de Coimbra, 2015
+
+Чего не знаем:
+
+- Where the company printed between 1920 and 1934, and whether the house was built for it. Our list gives the house the year 1932, without a paper.
+- The year the presses in this building stopped: the company closed in 2020, the article does not speak of the building.
+- That the three-part windows are for light is our reading of the front.
+- The bookshop of the same company by the Almedina gate, where the castle ditch was found in 2004, was another building.
+
 ## Торговая площадь, Старая площадь (Praça do Comércio, Praça Velha)
 
 Прочитано:
@@ -4647,6 +5182,22 @@
 - No picture that is free to show has been found.
 - A thesis of 2013 (Gaspar) says that a hotel was then being planned in the ruin. Whose plan it was we have not found.
 
+## Трикотажная фабрика Лимы (Fábrica Aníbal de Lima & Irmão)
+
+Прочитано:
+
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos, vol. I (master thesis, Universidade de Coimbra), 2013, PDF pp. 98, 100, 154
+- João Carlos Santos Pinho. Freguesia de Santa Cruz: História, Memória e Monumentalidade, 2011, p. 285
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Coimbra na revolução industrial, 1, extracts from José Amado Mendes (2010), pp. 138-143, in the blog A' Cerca de Coimbra, 2015
+
+Чего не знаем:
+
+- Which plot of the street: the sources give the street and the name of the block that replaced it, Edifício Coimbra. We put the point before the ten-storey block on the north-west side (house 1200891526), which fits by size and date; its name is not confirmed.
+- The year of demolition: 1981 by Gaspar, who on the same page tells of machines seen there in 1983. A thesis of 2013 (Brito, As dinâmicas rural-urbana, PDF p. 54) puts it at the end of the 1980s.
+
 ## Тюрьма на Портажень (Cadeia da Portagem)
 
 Прочитано:
@@ -4745,12 +5296,16 @@
 - Serões, revista mensal illustrada, 2nd series, vol. 5. A Fonte dos Amores: the photograph of the Várzea road, 1907
 - Antonio Moniz Barreto Corte Real. Bellezas de Coimbra, 1831, pp. on the convent of Santa Ana
 - Wikipédia. Aires de Sá e Melo (after M. A. Lopes, Provedores e escrivães da Misericórdia de Coimbra, and others), 2026
+- Google Street View. Estrada Principal das Lages de Baixo, views of September 2009 to June 2026, 2026
+- Direção-Geral do Território. Air photographs of the State, CC BY 4.0, 2025, 1995, 2004, 2018 and 2025, tile 13
+- Direção-Geral do Território. Laser survey of Portugal, CC BY 4.0, 2024
 
 Чего не знаем:
 
 - How the farm came to António Luís de Melo, who lived here in 1735, and all owners before him. His daughter was heiress of the Melos of Lousã. An António Luís de Melo e Sousa was made to clear away his islet above the bridge in 1709 (O Instituto, 1853, p. 160), and a reader of a family-history forum cites a burial of 1699 for a servant of António Luís de Melo of the Quinta do Almegue: perhaps the same man or his father.
 - All owners after the first Count of Anadia died in 1809: whether it went with the title to his uncle José António de Sá Pereira, and who sold it to be built on, and when.
-- When the house and its chapel were pulled down. The old photographs put it on the west side of the road, near the padel hall of today. A large ruin marked on the open map at 40.1941, -8.4308, on the other side, has not been explained: somebody should look.
+- When the house of today was built and by whom. Its door, shell and window frames look like work of the later 18th century; nothing written says so. Where the chapel was: no outer sign of it is seen from the road.
+- What the fronts to the court look like: no view from within was found.
 - Whether the nuns came in 1285. The author of Bellezas de Coimbra (1831) says yes and that they fell ill; Simões de Castro (1867), after a printed history of the monastery of Vacariça, says that they stayed at São Martinho all the time.
 - Maria Rita Monteiro Fonseca, Coimbra, cidade verde (thesis, 2009, Estudo Geral 10316/11794) writes of the orange groves here; the store asks for a robot check, so we have not read it.
 - How the farm went to João Rodrigues, son of the second marriage, when it had come, as it seems, through the first wife: her two daughters became nuns. A will would tell.
@@ -4810,6 +5365,24 @@
 - Photographs of the works before and after the fire are printed in Bruna Ferreira’s thesis, pp. 48 and 50. We have no picture that is free to show.
 - What became of the Pedrulha building: a news page of 2020 on its sale refuses automated visits (https://www.idealista.pt/news/node/55273).
 - The place is that of the works on the town plan of 1934 in lines (Calmeiro 2015, vol. 2, PDF 95). Which of the houses on the eastern side of the yard were the factory’s is not known.
+
+## Фарфоровый завод (Sociedade de Porcelanas de Coimbra)
+
+Прочитано:
+
+- Christopher Gaspar. O Património Industrial na Baixa de Coimbra, vol. II: the three works (master thesis, Universidade de Coimbra), 2013, PDF pp. 5-19 (print 178-192)
+
+Только по чужим выдержкам:
+
+- Rodrigues Costa. Coimbra na revolução industrial, 1, extracts from José Amado Mendes (2010), pp. 138-143, in the blog A' Cerca de Coimbra, 2015
+
+Чего не знаем:
+
+- State after 2013: no source.
+- Gaspar is at odds with himself on 1999: bought from Vista Alegre on PDF pp. 5 and 11, bought by it on p. 7; we follow the first, as the new name fits it.
+- The year Vista Alegre took the whole company: not given; it was the sole owner group by 1945.
+- Mendes gives 1924 as the start, Gaspar about 1920 for the work and 1924 for the licence.
+- Our slices have houses here from general data (1119162969, 148871032, 217930610, 252288634); none is a model of the works yet.
 
 ## Фаянсовая мастерская Ванделли (Fábrica de louça de Vandelli)
 
@@ -5615,7 +6188,7 @@
 
 Чего не знаем:
 
-- The place is only about: Vasconcelos puts it a kilometre by road north of the church of Santo António, in the valley; the lane Calçada do Espírito Santo runs down that way from 40.2199, -8.4029. The house has not been found on a map. It should not be shown as somebody's address.
+- The place is only about: Vasconcelos puts it a kilometre by road north of the church of Santo António, in the valley; the point is the foot of the lane that bears its name, Calçada do Espírito Santo, in the head of a wooded valley (air photographs and laser survey of the State). No old plan that we have marks the chapel there, so this is our reading. It should not be shown as somebody's address.
 - When it was first built: by tradition before King Fernando; the arms give 1372-1383. The first year of the card is that of the arms.
 - That it was sold about 1912, and that it stands inside a house, rests on one reader's letter to the blog (2017). Vasconcelos in 1932 said "a few years ago" and supposed it pulled down.
 - Whether the end of the procession was "the start of the 1870s" (Vasconcelos) or earlier; in 1867 Castro says it was held every year.

@@ -58,6 +58,18 @@ function wheel(kit: MeshKit, x: number, z: number, r: number, a0: number, a1: nu
   const y = ground(x, z); kit.material = 'plaster'; const n = detail ? 6 : 8; turned(kit, x, z, [[2.1, y - 1], [2.1, y + 3.4]], n); kit.material = 'tile'; turned(kit, x, z, [[2.5, y + 3.3], [0, y + 4.6]], n);
 }
 
+/** The blocks beside the gate court: x0 z0 x1 z1, eaves, rise of the roof. */
+export const GATE_BLOCKS = [[-36, -0.3, -18, 16.9, 6.2, 4], [15.9, -0.1, 32.5, 17.3, 6.2, 3.9], [-18, -0.3, -8.4, 6.6, 4.8, 1.5], [8.4, -0.1, 15.9, 6.6, 4.8, 1.5], [-43, -0.8, -36, 6.2, 4.6, 1.2]] as const;
+/** A low building askew to the rest: plain walls on its own four corners, a hipped roof to one point. */
+function askew(kit: MeshKit, ring: readonly (readonly [number, number])[], high: number, rise: number, skin: Skin, ground: Ground, detail: Detail) {
+  const n = ring.length, mx = ring.reduce((a, p) => a + p[0], 0) / n, mz = ring.reduce((a, p) => a + p[1], 0) / n, foot = Math.min(...ring.map(([x, z]) => ground(x, z))) - 1;
+  ring.forEach((p, i) => {
+    const q = ring[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]), x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2, s = Math.sign((q[1] - p[1]) * (x - mx) - (q[0] - p[0]) * (z - mz));
+    front(facade(kit, x, z, (q[1] - p[1]) / l * s, -(q[0] - p[0]) / l * s), -l / 2, l / 2, foot, high, l < 6 || detail ? [] : [window(1.4, 1.4, 0.6, { frame: 0 })], skin, detail, { step: 3.6, lite: true, far: 1, cellar: false, land: ground });
+    const over = ([a, b]: readonly [number, number]) => v3(a + (a - mx) * 0.07, high - 0.1, b + (b - mz) * 0.07); kit.material = skin.roof; kit.tri(over(p), over(q), v3(mx, high + rise, mz), v3(x - mx, 4, z - mz));
+  });
+}
+
 /** The wings, the hall they meet in with its lantern and dome, and what was built between them. The floor is the hall's. */
 function cells(kit: MeshKit, size: readonly [number, number, number], ground: Ground, detail: Detail, year: number, yards: boolean) {
   const [w, , h] = size, T = detail === 2, cz = -MIDDLE, k = h / 40.7, e = 12.6 * k, rise = 3.6 * k, long = 149, in_ = HALL - 2, skin = washed(year) ? WHITE : OLD;
@@ -137,8 +149,17 @@ function cells(kit: MeshKit, size: readonly [number, number, number], ground: Gr
     kit.material = 'lead'; turned(kit, 0, cz, [[1.55 * q, 39.8 * k], [1.85 * q, 39.85 * k], [1.85 * q, 40.05 * k], [0.3, 40.5 * k], [0.12, h], [0, h + 0.2]], 8, eighth);
   }
   if (!T) { kit.material = 'iron'; kit.beam(v3(0, h, cz), v3(0, h + 5.8 * k, cz), 0.07, 0.07, v3(1, 0, 0)); }
-  // two low buildings beside the end of the short wing, on the plan of 1898 and on today's map
-  for (const box of [[-33.5, 6.5, -17, 17.5], [15.3, 8.2, 30.5, 17.5]] as Box[]) wing(kit, { box, eaves: 4.6, rise: 2, skin, step: 3.4, far: 0, rows: [window(1.3, 1.6, 0.55)] }, ground, detail);
+  // beside the end of the short wing: a broad block under one pyramid of tiles on either hand and a lower link from it to the wing, a strip on the outer side of the western one
+  // (plans of 1898 and of 1934, the air photograph of about 2010: Martins 2011, PDF p. 98; the height of the roof over the wall by the card delcampe-391124822)
+  // (the end of a link against its block has no wall)
+  for (const [i, [x0, z0, x1, z1, high, up]] of GATE_BLOCKS.slice(0, [5, 4, 2][detail]).entries()) wing(kit, { box: [x0, z0, x1, z1], hide: ['', '', 'l', 'r', ''][i], eaves: high, rise: up, skin, step: high > 6 ? 3.6 : 3.1, far: 0, cellar: false, rows: detail ? [] : [window(1.5, high > 6 ? 2.1 : 1.7, 0.6)] }, ground, detail);
+  // the kitchens and shops in the eastern corner of the yard, as the plan of 1934 has them; the one that stands askew is on that of 1898 too (heights: none was seen over the wall)
+  if (year >= 1932 && year < 1950 && !T) {
+    for (const [x0, z0, x1, z1, high] of (detail ? [[12, -33, 21.6, -0.2, 5.6], [21.6, -41.9, 37.5, -32.4, 5.2], [21.6, -11, 42.4, -0.2, 4.8]] : [[12, -33, 21.6, -0.2, 5.6], [21.6, -41.9, 37.5, -32.4, 5.2], [21.6, -10.3, 34.4, -0.2, 4.8], [34.4, -13, 42.4, -0.2, 4.8]]) as [number, number, number, number, number][])
+      wing(kit, { box: [x0, z0, x1, z1], eaves: high, rise: Math.min(x1 - x0, z1 - z0) * 0.2, skin, step: 4.4, lite: true, far: 2, rows: detail ? [] : [window(high * 0.35, 1.3, 0.6, { frame: 0 })] }, ground, detail);
+    if (!detail) askew(kit, [[30.9, -28.5], [36.7, -22.2], [31.1, -16.9], [25.2, -22.6]], 5, 1.7, skin, ground, detail);
+    if (!detail) askew(kit, [[22.6, -32.4], [29.4, -26.9], [26.9, -24.3], [21.6, -29]], 3.4, 0.7, skin, ground, detail);
+  }
   if (yards) {
     // (as they are on that plan: a whole wheel in the western corner, halves at the end of the long wing)
     const [turn, h2] = [Math.PI * 2, Math.PI / 2];
@@ -146,7 +167,7 @@ function cells(kit: MeshKit, size: readonly [number, number, number], ground: Gr
     for (const z of [-114.9, -150]) wheel(kit, 19.6, z, 14, -h2, h2, 9, ground, detail);
   }
   // workshops, kitchens and the like, filled in between the wings since (today's map; their heights are guesses)
-  if (year >= 1950) for (const [x0, z0, x1, z1, high, flat] of [[12, -42, 22.4, 1.2, 6.4], [22.4, -43.4, 38.6, -30.6, 5.4], [30.5, 8.2, 41, 17.5, 4.6], [30, -12.3, 42.7, 8.2, 5], [-43.2, -43.4, -29.3, 6.8, 6], [-29.3, -43.4, -20.5, -34.9, 5.4], [-29.2, -0.2, -6.5, 6.5, 5], [-23.9, -33.9, -10.1, -0.2, 6.4], [22.2, -103, 41, -77, 6, 1]] as const)
+  if (year >= 1950) for (const [x0, z0, x1, z1, high, flat] of [[12, -42, 22.4, -0.3, 6.4], [22.4, -43.4, 38.6, -30.6, 5.4], [32.8, 8.2, 41, 17.5, 4.6], [32.8, -12.3, 42.7, 8.2, 5], [-43.2, -43.4, -29.3, -0.9, 6], [-29.3, -43.4, -20.5, -34.9, 5.4], [-23.9, -33.9, -10.1, -0.5, 6.4], [22.2, -103, 41, -77, 6, 1]] as const)
     wing(kit, { box: [x0, z0, x1, z1], eaves: high, rise: flat ? 0 : Math.min(x1 - x0, z1 - z0) * 0.2, roof: flat ? 'flat' : 'hip', skin: flat ? { ...WHITE, wall: 'plaster', roof: 'gravel' } : WHITE, step: 4.4, lite: true, far: 2, rows: [window(high * 0.45, 1.1, 0.6, { frame: 0 })] }, ground, detail);
 }
 

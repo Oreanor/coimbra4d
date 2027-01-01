@@ -21,6 +21,7 @@ import { couracaLisboa } from './trace/couraca-lisboa.mjs';
 import { largoDomDinis } from './trace/largo-dom-dinis.mjs';
 import { ruaJoseFalcao } from './trace/rua-jose-falcao.mjs';
 import { pedroRocha } from './trace/pedro-rocha.mjs';
+import { sameWalls } from './sameWalls.mjs';
 import { compoundFit, photoFit, municipalFit, registeredFit, repeatedFit, neighbourSurvey, shadowFit, silhouetteFit, multiFit } from './compound.mjs';
 
 const survey = JSON.parse(gunzipSync(readFileSync(new URL('../../data/roof-parts.json.gz', import.meta.url))));
@@ -60,8 +61,9 @@ function slopeRows() {
 
 function measured(h, index, ring, old, land) {
   const row = slopeRows().get(h.seed*4+index);
-  if (!row || JSON.stringify(row.ring) !== JSON.stringify(ring) || old.ridge<=old.eaves) return;
-  const { planes } = row;
+  const same = row && JSON.stringify(row.ring) === JSON.stringify(ring), shift = !row || same ? null : sameWalls(ring, row.ring);
+  if (!same && !shift || old.ridge<=old.eaves) return;
+  const planes = shift ? row.planes.map(shift) : row.planes;
   const faces = roofFaces(ring,planes);
   const ys = faces.flatMap(({ plane, outline }) => outline.map(p => elevation(plane,ring[0],p)));
   if (!ys.length || !ys.every(Number.isFinite)) return;

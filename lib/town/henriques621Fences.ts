@@ -35,6 +35,10 @@ const gate=(kit:MeshKit,s0:number,s1:number,y0:number,y1:number,detail:number,ma
   for(let i=0;i<leaves;i++) { const a=s0+(s1-s0)*i/leaves+.02, b=s0+(s1-s0)*(i+1)/leaves-.02; kit.material=mat; for(const s of [a,b-.05]) box(kit,s,s+.05,t-.025,t+.025,y0,y1); box(kit,a,b,t-.02,t+.02,y1-.05,y1); if(shut>0) box(kit,a,b,t-.015,t+.015,y0+.04,y0+shut);
     if(detail || y0+shut>y1-.2) continue; const from=y0+shut; if(flat) for(let y=from+.16;y<y1-.08;y+=.19) box(kit,a,b,t-.015,t+.015,y,y+.05); else for(let s=a+.14;s<b-.06;s+=.13) box(kit,s-.01,s+.01,t-.01,t+.01,from,y1); } };
 
+/** The pavement goes on to the foot of the garden walls: heights of the land every six metres of the row, lifted as the avenue is. */
+const LAND=[112.33,112.45,112.48,112.34,112.33,112.46,112.5,112.49,112.6,112.64,112.61,112.64,112.86,113.02,113.17,113.42,113.45,113.4,113.41,113.58,113.7,113.57,113.64,113.79,113.8];
+export const pave=(kit:MeshKit,s0:number,s1:number,detail:number)=>{ const at=(s:number)=>{ const k=Math.min(LAND.length-1.001,Math.max(0,(s+64)/6)), i=Math.floor(k); return LAND[i]+(LAND[i+1]-LAND[i])*(k-i)+[.215,.345,.35][detail]; }, n=Math.ceil((s1-s0)/3); kit.material='marble';
+  for(let i=0;i<n;i++) { const a=s0+(s1-s0)*i/n, b=s0+(s1-s0)*(i+1)/n; bar(kit,spot(a,(FACE+5.5)/2-.05),spot(b,(FACE+5.5)/2-.05),[at(a)-.5,at(b)-.5],[at(a),at(b)],(5.5-FACE)/2+.05); } };
 const STONE='limeGrey', WHITE='ironWhite';
 /** Before 2075 and the garage 7087. */
 export const fence2075=(kit:MeshKit,detail:number)=>{
@@ -47,7 +51,7 @@ export const fence2075=(kit:MeshKit,detail:number)=>{
 /** The long wall of 518 with its clipped hedge; the porch of the house stands in the line. */
 export const fence518=(kit:MeshKit,detail:number)=>{
   const run=(a:number,b:number,y:number,green=true)=>{ wall(kit,a,b,[y,y],'limeCream','limeSand'); lattice(kit,a,b,y,y+1.2,detail,WHITE); if(green) hedge(kit,a+.05,b-.05,y-.3,y+1.35); };
-  run(-42.78,-38.35,113.8); run(-37.87,-33.2,113.8); run(-32.72,-29.85,113.8); run(-28,-23.62,113.7); run(-23.16,-18.85,113.5); run(-15.45,-10.7,113.25,false); run(-10.2,-4.65,113.25,false);
+  run(-42.78,-38.35,113.8); run(-37.87,-33.2,113.8); run(-32.72,-29.85,113.8); run(-28,-23.62,113.7); run(-23.16,-18.63,113.5); run(-16.03,-10.7,113.25,false); run(-10.2,-4.65,113.25,false);
   for(const [s,y] of [[-38.11,115.12],[-32.96,115.12],[-29.62,115.12],[-28.22,115.12],[-23.4,114.75],[-10.45,114.65],[-4.4,114.88],[-1.55,114.88]] as const) post(kit,s,.23,y,'limeSand');
   gate(kit,-29.38,-28.46,112.5,115.05,detail,WHITE,.9); gate(kit,-4.15,-1.8,112.6,114.8,detail,WHITE,.05,2); wall(kit,-1.3,-.15,[113.25,113.25],'limeCream','limeSand'); lattice(kit,-1.3,-.6,113.25,114.5,detail,WHITE); post(kit,-.4,.2,114.6,'limeSand');
 };
@@ -77,8 +81,8 @@ export const fence2635=(kit:MeshKit,detail:number)=>{
 };
 /** Yellow posts with blue green caps, a violet foot and red gates: 2177. */
 export const fence2177=(kit:MeshKit,detail:number)=>{
-  const Y='limeLemon', CAP='gateGreen', RED='doorRed';
+  const Y='limeLemon', CAP='bridgeTeal', RED='limeCrimson';
   for(const s of [59.95,61.15,63.55,73.45,75.25]) post(kit,s,.25,115.72,Y,CAP);
   gate(kit,60.22,60.88,113.65,115.45,detail,RED,.9,1,true); gate(kit,61.42,62.4,113.65,115.45,detail,RED,.9,1,true); gate(kit,73.72,74.98,113.85,115.45,detail,RED,.9,2,true);
-  for(const [a,b] of [[62.45,63.3],[63.8,73.2]]) { wall(kit,a,b,[114.5,114.5],'violet',CAP); kit.material=Y; for(const y of [114.88,115.33]) box(kit,a,b,FACE-.2,FACE-.08,y,y+.13); const n=Math.max(1,Math.round((b-a)/1.55)); for(let i=0;i<=n;i++) { const s=a+.06+(b-a-.12)*i/n; box(kit,s-.06,s+.06,FACE-.2,FACE-.08,114.5,115.46); } }
+  for(const [a,b] of [[62.45,63.3],[63.8,73.2]]) { wall(kit,a,b,[114.5,114.5],'limeHeather',CAP); kit.material=Y; for(const y of [114.88,115.33]) box(kit,a,b,FACE-.2,FACE-.08,y,y+.13); const n=Math.max(1,Math.round((b-a)/1.55)); for(let i=0;i<=n;i++) { const s=a+.06+(b-a-.12)*i/n; box(kit,s-.06,s+.06,FACE-.2,FACE-.08,114.5,115.46); } }
 };

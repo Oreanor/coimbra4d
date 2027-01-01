@@ -79,8 +79,9 @@ test('Portagem 625 and 3737 keep their earlier roof shapes outside the 2026 surv
         for(const g of meshes) assert.ok(Number.isFinite(g.boundingSphere!.radius));
         return Math.max(...meshes.map(g=>g.boundingBox!.max.y));
       };
-      assert.equal(top(1934),top(2026,{...m,turn:179}));
-      assert.ok(top(2026)>top(1934));
+      // (1990: a year without a front of its own; before 1955 the long house was the garage of portagem1934.ts)
+      assert.equal(top(1990),top(2026,{...m,turn:179}));
+      assert.ok(top(2026)>top(1990));
     }
   }
 });

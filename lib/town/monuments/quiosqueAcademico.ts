@@ -148,10 +148,10 @@ function later(kit: MeshKit, detail: Detail) {
 
 /**
  * The level ground it stands on, between the gatehouse, the stairs and the garden, in the town's metres with the height over the kiosk's foot. The laser survey has
- * it flat at 97.3 as far as the garden; the map's coarse land falls away there by two metres, so it is built: flat round the kiosk, then down to the head of the stairs.
+ * it flat at 97.3 as far as the garden and the head of the stairs. The map's land fell away there by two metres till ticket 1183 (scripts/town/monumentalGround.mjs).
  */
 const FLAT: P3[] = [[277.3, 96.9, 0], [278.2, 95.2, 0], [284.3, 95.2, 0], [284.5, 100.3, 0], [283.1, 100.3, 0], [276.3, 98.9, 0]];
-const FALL: P3[] = [[276.3, 98.9, 0], [283.1, 100.3, 0], [283.1, 103.3, -0.42], [280.7, 101.95, -0.42], [274.55, 102.6, -0.26]];
+const FALL: P3[] = [[276.3, 98.9, 0], [283.1, 100.3, 0], [283.1, 103.3, -0.03], [280.7, 101.95, -0.03], [274.55, 102.6, -0.03]];
 /** The low stone bench along the garden, off the photographs of 2024 and 2026 and the orthophotograph. */
 const BENCH: P3[] = [[283.8, 95.2, 0.5], [284.3, 95.2, 0.5], [284.5, 100.3, 0.5], [283.1, 100.3, 0.5]];
 type P3 = readonly [number, number, number];

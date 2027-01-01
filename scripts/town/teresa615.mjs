@@ -16,12 +16,14 @@ const WINGS = {
       return [{ ...part(hall, [0, 1, -1, 5, 6], 103.6, [5.7], 113.25, hips([3, 108.8, .48], [0, 104.2, .461], ...cross(4.4), ...cross(14.3), [0, 109.3, .5], ...cross(24.1))), groups: [[0, 1], [0, 2, 3], [0, 4, 5, 6], [0, 7, 8]] },
         part([e[0], e[1], v[4], v[5]], [-1, 3, 4, -1], 103.6, [3], 108.5, hips([1, 106.6, .36])), part([v[2], v[3], e[1], e[0]], [2, 3, -1, -1], 103.6, [2.5], 106.1, level(106.1), 'gravel')]; } },
   // flats of eight storeys: the last one stands back from the street
-  1568: { first: [796.4, 259.7], floors: 7, wall: 'white', eaves: 130.1, ridge: 134.2,
+  1568: { first: [796.4, 259.7], floors: 8, wall: 'white', eaves: 130.1, ridge: 134.2,
     parts: v => { const a = on(v[0], v[6], 1.75), b = on(v[1], v[2], 1.75), tall = [4.2, 2.8, 2.8, 2.8, 2.8, 2.8, 3.5];
       return [part([v[0], v[1], b, a], [0, 1, -1, 6], 108.4, tall, 130.1, level(130.1), 'gravel'), part([a, b, ...v.slice(2)], [-1, 1, 2, 3, 4, 5, 6], 108.4, [...tall, 2.9], 134.2, hips([0, 133.2, .2], [2, 133, .16], [6, 133.2, .25]), 'limeAsh')]; } },
   // a yellow house of the thirties, its tiles behind a parapet
   2833: { first: [796.4, 280.3], floors: 3, wall: 'limePrimrose', eaves: 116.3, ridge: 119, parts: v => [{ ...whole(106.6, [2.95, 3.5, 3.25], 119, hips([0, 116.3, .42], [1, 116.3, .55], [2, 116.3, .55], [3, 116.3, .5], [4, 116.3, .56], [5, 116.3, .5]))(v)[0], groups: [[0, 1, 3, 4, 5], [0, 2, 3, 4, 5]] }] },
-  3677: { first: [820.6, 252], floors: 2, wall: 'limeGreen', eaves: 118.4, ridge: 120.3, parts: whole(109.4, [4.6, 4.4], 120.3, fitted([.077, .301, 122.34], [-.095, -.301, 118.42])) },
+  // the upper storey stands out over the lower one, all but the first metre
+  3677: { first: [820.6, 252], floors: 2, wall: 'limeGreen', eaves: 118.4, ridge: 120.3, parts: v => { const a = on(v[0], v[1], 1), b = on(v[1], v[2], .55), k = [(v[2][0] - v[1][0]) / 12.8 * .55, (v[2][1] - v[1][1]) / 12.8 * .55], low = [v[0], a, [a[0] + k[0], a[1] + k[1]], b, v[2], v[3]];
+    return [{ ...part(v, [0, 1, 2, 3], 113.75, [4.65], 120.3, fitted([.077, .301, 122.34], [-.095, -.301, 118.42])), hung: 113.7 }, part(low, low.map(() => -1), 109.4, [4.35], 113.75, level(113.75), 'white')]; } },
   // a white house under a roof of grey sheet that stands back from its cornice
   3680: { first: [833.8, 247.9], floors: 3, wall: 'white', eaves: 121, ridge: 123.3, parts: v => [{ ...whole(110.9, [3.6, 3.3, 3.2], 123.3, hips(...[0, 1, 2, 3, 4, 5].map(i => [i, 121, 2.4, [0, 1, 1, 1, 1, .6][i]]), 123.3, 121), 'lead')(v)[0], groups: [[0, 3, 4, 5, 6], [0, 1, 2, 5, 6], [7]] }] },
   // the pink house: tiles over the body, a parapet over the bay to the avenue, a flat wing behind
@@ -33,7 +35,8 @@ const WINGS = {
   2728: { first: [887.6, 226.4], floors: 2, wall: 'limeTan', eaves: 122, ridge: 124.5, parts: whole(113, [5.5, 3.5], 124.5, hips([0, 122, .6], [2, 122, .55], [3, 122, .5], [4, 122, .6], 124.55)) },
   // the corner house: shops or stores below, two storeys behind the trees
   2659: { first: [746.2, 294.8], floors: 3, wall: 'limeButter', eaves: 113.9, ridge: 116.9, parts: whole(102.8, [4.1, 3.6, 3.4], 116.9, hips([0, 113.9, .48], [1, 113.9, .45], [2, 113.9, .48], [3, 113.9, .5], [4, 113.9, .46])) },
-  4503: { first: [764.9, 289.4], floors: 1, wall: 'limeAsh', eaves: 107, ridge: 107.1, parts: whole(104.1, [2.9], 107.1, fitted([.063, .042, 107]), 'gravel') },
+  // two roofs, a step between them
+  4503: { first: [764.9, 289.4], floors: 1, wall: 'limeAsh', eaves: 106.8, ridge: 107.15, parts: v => { const a = on(v[0], v[1], 7.6), b = on(v[3], v[2], 7.6); return [part([v[0], a, b, v[3]], [0, -1, 2, 3], 103.6, [3.55], 107.15, level(107.15), 'gravel'), part([a, v[1], v[2], b], [0, 1, 2, -1], 103.6, [3.2], 106.8, level(106.8), 'gravel')]; } },
   4560: { first: [780, 284.8], floors: 1, wall: 'limeSmoke', eaves: 109.85, ridge: 109.85, parts: whole(105.3, [4.55], 109.85, level(109.85), 'gravel') },
   // the workshop round a yard: a wing along the plot and one behind, a lower roof between them
   2548: { first: [802.8, 242.4], floors: 1, wall: 'limeGrey', eaves: 111.4, ridge: 111.4,

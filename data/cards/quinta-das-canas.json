@@ -1,5 +1,16 @@
 {
  "id": "quinta-das-canas",
+ "of": [
+  "quinta-das-canas-house",
+  "quinta-das-canas-terraces",
+  "quinta-das-canas-terraces-1860",
+  "lapa-dos-esteios",
+  "lapa-dos-esteios-1822",
+  "lapa-dos-esteios-1844",
+  "quinta-das-canas-gate",
+  "quinta-das-canas-gate-1890",
+  "quinta-das-canas-turret"
+ ],
  "kind": "quinta",
  "name": {
   "en": "Quinta das Canas and Lapa dos Esteios",

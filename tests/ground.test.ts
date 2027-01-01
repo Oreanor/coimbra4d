@@ -8,6 +8,9 @@ import { inCut } from '../lib/town/groundCut.ts';
 import { terrainLevels } from '../lib/town/monuments/collegeLevels.ts';
 import { HOME, nearTiles } from '../lib/coimbra.ts';
 import { LINES, withLine } from '../lib/dryGrass.ts';
+import { AERIAL_DETAIL, COMMON, LAMP_FRAGMENT } from '../src/world3d/map/shaders/common.ts';
+import { CONTACT_GLSL } from '../src/world3d/map/groundContact.ts';
+import { wetGlsl } from '../src/world3d/map/screenMirror.ts';
 
 // The land close by (lib/looks/ground.ts): the places it needs in the engine's shader, its patterns, its chart of the land.
 
@@ -35,12 +38,13 @@ test('the shader leaves out the ground inside the cuts of the year and nowhere e
   const leftOut = (east: number, south: number, y: number) => {
     const { uCutCount, uCutsIn, uCuts } = uniforms, all = uCutsIn.value;
     if (Math.abs(east - all.x) > all.z || Math.abs(south - all.y) > all.w) return false;
-    return Array.from({ length: uCutCount.value }, (_, i) => uCuts.value.slice(i * 3, i * 3 + 3)).some(([middle, a, b]) => {
-      const x = single(east - middle.x), z = single(south - middle.y);
-      return y >= middle.z && a.toArray().every((v, k) => single(v) * x + single(b.toArray()[k]) * z < 1);
+    const { data, width } = uCuts.value.image, texel = (i: number, k: number) => data.subarray((i * width + k) * 4, (i * width + k) * 4 + 4);
+    return Array.from({ length: uCutCount.value }, (_, i) => [0, 1, 2].map((k) => texel(i, k))).some(([middle, a, b]) => {
+      const x = single(single(east) - middle[0]), z = single(single(south) - middle[1]);
+      return single(y) >= middle[2] && [...a].every((v, k) => v * x + b[k] * z < 1);
     });
   };
-  assert.deepEqual([100, 1000, 1090, 1185, 1540, 1660, 1880, 1934, 2026].map((year) => cutsOf(year).length), [0, 0, 1, 3, 19, 37, 33, 47, 55]);
+  assert.deepEqual([100, 1000, 1090, 1185, 1540, 1660, 1880, 1934, 2026].map((year) => cutsOf(year).length), [0, 0, 1, 3, 19, 37, 33, 57, 117]); // (one of 1934 and 2026 is the terrace of the water reservoir under the Couraça de Lisboa, reservoirCuts) (1934 with the garden wedge at the Portagem, wedgeCuts) (five of 2026 are the two sunken yards and the side lane of Rua Augusto Matos, augustoStreetCuts) (five of 2026 are the sunk gardens of Rua Guerra Junqueiro, one the drive of Rua Coelho da Rocha 194, three are in Travessa Salgueiro Maia: a sunk garden and the low ground under the turning place, augustoCuts) (two of 2026 are the sunken yards of the corner house at Rua Padre Manuel da Nóbrega, gulbenkianCuts) (one of 2026 is the sunk garden before the house 2233 in Rua Diogo Castilho, castilhoCuts, two are of planchardCuts, and almeidaCuts has fifteen by now) (one of 2026 before nos 16-24 of Largo da Sé Velha, velhaCuts) (five of 2026 in Rua da Coutada, two at the garages and three under the stair of nº 14, coutadaCuts) (one of 2026 under the roadway at the head of the bridge, bridgeWayCuts) eight of 1934 lie under the yard and the bank of the market (marketCuts); the 56th of 2026 is the yard with the steps in Rua Guilherme Gomes Fernandes (gableCuts), the last four the pavement before two houses of Rua António José de Almeida (almeidaCuts)
   for (const year of [1000, 1185, 1540, 1660, 1880, 1934, 2026]) {
     layCuts(uniforms, year);
     assert.equal(uniforms.uCutCount.value, cutsOf(year).length);
@@ -62,6 +66,27 @@ test('the shader leaves out the ground inside the cuts of the year and nowhere e
   for (const { from, x, z, c, s, boxes, inside } of terrainLevels) for (const { l, t, r, b } of boxes) {
     const u = (l + r) / 2, v = (t + b) / 2, east = x + c * u + s * v, south = z - s * u + c * v;
     assert.ok(inside(east, south) && cutsOf(from).some((it) => inCut(it, east, south, 200, from)));
+  }
+});
+
+test('the land asks a card for no more uniforms than every card has', () => {
+  // WebGL 2 promises 224 vectors and 16 textures to a fragment shader: over that the program may not build, and the land is gone.
+  const parts: Record<string, string> = { COMMON, CONTACT_GLSL, LAMP_FRAGMENT, AERIAL_DETAIL, 'wetGlsl()': wetGlsl(), DETAIL: engine.slice(engine.indexOf('const DETAIL = '), engine.indexOf('/** Terrain tile with its ground raster')) };
+  const whole = (source: string): string => source.replace(/\$\{([\w()]+)\}/g, (it, name) => name in parts ? whole(parts[name]) : it).replace(/^[ \t]*#include +<([\w./]+)>/gm, (_, name) => whole((THREE.ShaderChunk as Record<string, string>)[name] ?? '')).replace(/\/\/.*$/gm, '');
+  const body = shader.slice(shader.indexOf('`') + 1, shader.lastIndexOf('`'));
+  for (const year of [100, 2026]) {
+    const source = whole(dressedGround(body, 'high', year)!);
+    for (const name of Object.keys(parts)) assert.ok(!source.includes(`\${${name}}`), name);
+    let vectors = 0, textures = 0;
+    for (const [, type, names] of source.matchAll(/\buniform\s+(?:(?:highp|mediump|lowp)\s+)?(\w+)\s+([^;{]+);/g)) for (const name of names.split(',')) {
+      const size = /\[\s*(.+?)\s*\]/.exec(name)?.[1] ?? '1';
+      assert.match(size, /^\d+$/, `${name}: a length this test cannot read`);
+      // (one that is only declared takes no place)
+      if (type.includes('sampler')) textures += source.split(new RegExp(`\\b${/\w+/.exec(name)![0]}\\b`)).length > 2 ? Number(size) : 0; else vectors += Number(size) * Number(/^mat(\d)/.exec(type)?.[1] ?? 1);
+    }
+    assert.ok(vectors > 20 && vectors <= 128, `${year}: ${vectors} vectors`);
+    assert.ok(textures > 8 && textures <= 16, `${year}: ${textures} textures`);
+    assert.equal(source.includes('uniform highp sampler2D uCuts;'), year === 2026);
   }
 });
 

@@ -33,3 +33,13 @@ export function supports(year: number): Box[] {
   return year >= LATER ? [...out, PAVILION] : out;
 }
 export const bodies = (year: number): Box[] => [[-38, -72, 38, 0], [38, -13.2, 46.5, 0], infill(year), ...(year >= LATER ? [BAY, WING] : [])];
+
+/** Before the hospitals: where the single columns stand along half a side, off the plan and the court's elevations of 1868. One at each corner and another a metre
+ * from it, then one every 2.1 to 2.2 m; on the sides along the square (`wide`) two pairs leave a way of 4 m in the middle. */
+export function oldColumns(half: number, wide: boolean) {
+  const end = half + 0.25, next = end - 1, from = wide ? 3.05 : 0, n = Math.round((next - from) / 2.15), one: number[] = [];
+  if (wide) { one.push(2.05); for (let i = 0; i <= n; i++) one.push(from + (next - from) * i / n); } else { const m = Math.round(next * 2 / 2.15); for (let i = 0; i <= m; i++) { const u = -next + next * 2 * i / m; if (u > 0.01) one.push(u); } }
+  one.push(end);
+  const out = [...one.map((u) => -u).reverse(), ...one];
+  return wide || Math.round(next * 2 / 2.15) % 2 ? out : [...out.slice(0, out.length / 2), 0, ...out.slice(out.length / 2)];
+}

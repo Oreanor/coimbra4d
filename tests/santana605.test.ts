@@ -42,3 +42,14 @@ test('every opening seen in Largo de Santana has its place in the wall', () => {
 test('the houses build at every distance', () => {
   for (const no of Object.keys(FLOOR).map(Number)) for (const detail of [0, 1, 2] as const) { const kit = new MeshKit(); buildHouse(kit, house(no), 2026, detail); const made = [...kit.finish().keys()]; assert.ok(made.length > 1, `no. ${no} at ${detail}`); assert.deepEqual(made.filter((m) => !PALETTE[m] && !AS[m]), [], `no. ${no}: finishes the palette does not know`); }
 });
+
+test('the drives of no. 2346 are paved over the land as it is drawn', () => {
+  const land = (x: number, z: number) => 102.6 + (x - 712) * .07 + (z - 336) * .09, kit = new MeshKit(); buildHouse(kit, house(2346), 2026, 0, land); let seen = 0;
+  for (const [finish, g] of kit.finish()) if (finish === 'limeGrey') { const t = g.getAttribute('position'); for (let i = 0; i < t.count; i++) { const over = t.getY(i) - land(t.getX(i), t.getZ(i)); if (over < .5) { seen++; assert.ok(over > .05, `${over.toFixed(2)} at ${t.getX(i).toFixed(1)}, ${t.getZ(i).toFixed(1)}`); } } }
+  assert.ok(seen > 100, `${seen}`);
+});
+
+test('the tiles on the gable of no. 2621 stop at the stack that goes up in its plane', () => {
+  const kit = new MeshKit(); buildHouse(kit, house(2621), 2026, 0); const [[px, pz], [qx, qz]] = house(2621).outline!.slice(3, 5), l = Math.hypot(qx - px, qz - pz), cap = kit.finish().get('capTile'); assert.ok(cap); const t = cap.getAttribute('position');
+  for (let i = 0; i < t.count; i++) { const x = t.getX(i) - px, z = t.getZ(i) - pz, u = (x * (qx - px) + z * (qz - pz)) / l, off = Math.abs(x * (qz - pz) - z * (qx - px)) / l; assert.ok(off > .3 || u < 2.8 || u > 4.45, `a row at ${u.toFixed(2)} m`); }
+});

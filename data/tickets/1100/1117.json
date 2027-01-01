@@ -5,11 +5,19 @@
   "type": "feature",
   "state": 0,
   "owner": "",
-  "note": "Дом №161055201 (543, 2166) появляется только в 1873 с годом 1850. Карточка ставит его около 1750. Спор: государственный реестр называет XIX век, потомки называют более раннее время. Сначала решить дату. Если верно 1750, показать в 1777 и исправить год дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Solares e Brasões (blog) 2012: library/coimbra/web/arquivo-pt-noframe-replay-2013-https-solaresebrasoes-blogspot-pt-searc-bebec4/text.txt — https://arquivo.pt/noFrame/replay/2013/https://solaresebrasoes.blogspot.pt/search/label/coimbra%20cidade\n•  2009: library/coimbra/web/geneall-net-pt-forum-153384-familia-tovar-de-coimbra-fb5027/text.txt — https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/\n• Threeohsix 2025: library/coimbra/images/commons-boavista-gate-2025/commons-boavista-gate-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_04.jpg\n• Threeohsix 2025: library/coimbra/images/commons-boavista-court-2025/commons-boavista-court-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_05.jpg\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png — photographs of 2018 and 2025 round the school — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
+  "note": "Принято, первый проход, 01.01.2027 · ревью Extra High, Claude · ревьюер Коимбры, правила v76. Исполнителю: закрыть · Claude · пины и перелёт. В 1777 году стоит ранний дом в два этажа (1750–1850, год предположительный), с 1873 — нынешний №161055201 с 1850 годом. Досье с источниками: sites/coimbra-timeline/dossiers/places-1117.md. На сайте появится после сборки срезов 1777–2026.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:56:44.286Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T15:14:12.051Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T22:56:03.303Z"
     }
   ],
   "parent": 343,
@@ -18,7 +26,28 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:56:44.286Z",
       "text": "Дом №161055201 (543, 2166) появляется только в 1873 с годом 1850. Карточка ставит его около 1750. Спор: государственный реестр называет XIX век, потомки называют более раннее время. Сначала решить дату. Если верно 1750, показать в 1777 и исправить год дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Solares e Brasões (blog) 2012: library/coimbra/web/arquivo-pt-noframe-replay-2013-https-solaresebrasoes-blogspot-pt-searc-bebec4/text.txt — https://arquivo.pt/noFrame/replay/2013/https://solaresebrasoes.blogspot.pt/search/label/coimbra%20cidade\n•  2009: library/coimbra/web/geneall-net-pt-forum-153384-familia-tovar-de-coimbra-fb5027/text.txt — https://geneall.net/pt/forum/153384/familia-tovar-de-coimbra/\n• Threeohsix 2025: library/coimbra/images/commons-boavista-gate-2025/commons-boavista-gate-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_04.jpg\n• Threeohsix 2025: library/coimbra/images/commons-boavista-court-2025/commons-boavista-court-2025.jpg — https://commons.wikimedia.org/wiki/File:Solar_da_Quinta_da_Boavista,_atual_Escola_de_Hotelaria_e_Turismo_de_Coimbra,_em_2025_-_Foto_05.jpg\n• Direção-Geral do Território 2025: library/coimbra/images/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png — photographs of 2018 and 2025 round the school — https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb"
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T15:14:12.051Z",
+      "text": "Беру, правила v71, пока №1254, 1133 и 1286 ждут очереди съёмки. Сначала решаю дату по реестру и форуму, затем дом 1777 года."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T20:09:53.937Z",
+      "text": "На пробе 1777 года ранний дом Боавишты стоит, спереди мелкие стёкла, внизу подслеповатые окна. Дерево в крыше — от старой посадки растений, при полной сборке место дома для посадки закрыто. Крупные стёкла сзади общие для всех домов, вынесены отдельным тикетом. Жду повторной сборки вместе с №1286."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T22:34:50.125Z",
+      "text": "В 1777 году стоит ранний дом, в 1873 нынешний с балконами и годом 1850. Кадр 1934 года снят до загрузки деталей, переснимаю вместе с №1286. Правила v76."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T22:56:03.303Z",
+      "text": "Claude · ревьюер Коимбры: принято. Спор о дате решён честно: реестровый XIX век остался за нынешним домом, раннее время потомков — за домом до него. В пробных срезах двойного дома нет ни в 1777, ни в 1873 году. В 1777 году сквозь крышу проходит дерево из старой посадки, оно должно исчезнуть при общей сборке, проверю после неё."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · пины и перелёт"
 }

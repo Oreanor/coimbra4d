@@ -1,0 +1,17 @@
+{
+ "source": "The west side of the Praça in 1500, before the Royal Hospital: Rossa 2001, pp. 582-584; Augusto 2013, pp. 70-73, 129, 137-139; Alarcão 2022, pp. 149-151; Bandeira 2015, p. 56; Tombo Antigo of 1532, items 72-73, in Alarcão 2022, p. 149. Dossier: sites/coimbra-timeline/dossiers/praca-west-1325/README.md.",
+ "basis": "Written of: houses, nearly all of the town, taken and pulled down in 1504; the hospice at the corner of Rua de S. Gião, there since 1290 at least; houses of five churches, a convent and the chapter on the same ground; a straight front no house might pass (1455). South of the hospital in 1532 three plots in a row: Cristóvão Camelo, André Lamego, Diogo Álvares. Guessed: how many houses, their widths (those of the 1395 plots, kept), depths and storeys.",
+ "frontages": [
+  {"seed": 1504000000, "lot": "albergaria-de-sao-giao", "storeys": "guess", "kind": "house", "floors": 2, "joined": [true, true], "open": [1], "outline": [[-326.53, 18.89], [-327.94, 9.3], [-336.41, 10.98], [-334.49, 20.08]]},
+  {"seed": 1115480296, "lot": "praca-1", "storeys": "guess", "kind": "shop", "floors": 2, "joined": [true, true], "open": [2], "outline": [[-325.57, 25.32], [-326.53, 18.9], [-337.41, 20.52], [-336.45, 26.95]]},
+  {"seed": 1042309137, "lot": "praca-2", "storeys": "guess", "kind": "shop", "floors": 3, "joined": [true, true], "open": [2], "outline": [[-325.05, 28.79], [-325.57, 25.32], [-337.44, 27.1], [-336.92, 30.56]]},
+  {"seed": 1504000001, "lot": "praca-3", "storeys": "guess", "kind": "shop", "floors": 2, "joined": [true, true], "open": [2], "outline": [[-324.46, 32.74], [-325.05, 28.79], [-336.92, 30.56], [-336.33, 34.52]]},
+  {"seed": 1398604312, "lot": "praca-4", "storeys": "guess", "kind": "shop", "floors": 3, "joined": [true, true], "open": [2], "outline": [[-323.5, 39.17], [-324.46, 32.74], [-336.33, 34.52], [-335.37, 40.94]]},
+  {"seed": 1848838258, "lot": "camelo", "storeys": "guess", "kind": "shop", "floors": 3, "joined": [true, true], "open": [2], "outline": [[-322.76, 44.12], [-323.5, 39.17], [-336.36, 41.09], [-335.62, 46.04]]},
+  {"seed": 1932171502, "lot": "lamego", "storeys": "guess", "kind": "shop", "floors": 2, "joined": [true, true], "open": [2], "outline": [[-322.24, 47.58], [-322.76, 44.12], [-334.63, 45.89], [-334.11, 49.35]]},
+  {"seed": 1725909323, "lot": "alvares", "storeys": "guess", "kind": "shop", "floors": 3, "joined": [true, true], "open": [2], "outline": [[-321.73, 51.04], [-322.24, 47.58], [-334.71, 49.44], [-334.19, 52.9]]},
+  {"seed": 16127650, "lot": "rua-de-sao-giao-1", "storeys": "guess", "kind": "house", "floors": 2, "joined": [true, true], "open": [2], "outline": [[-336.44, 10.99], [-340.86, 11.93], [-339.37, 18.89], [-334.94, 17.94]]},
+  {"seed": 1141928782, "lot": "rua-de-sao-giao-2", "storeys": "guess", "kind": "house", "floors": 1, "joined": [true, true], "open": [2], "outline": [[-340.87, 11.93], [-344.31, 12.67], [-342.28, 22.14], [-338.84, 21.41]]},
+  {"seed": 1619823668, "lot": "rua-de-sao-giao-3", "storeys": "guess", "kind": "house", "floors": 2, "joined": [true, false], "open": [2], "outline": [[-344.31, 12.67], [-349.71, 13.83], [-347.85, 22.53], [-342.44, 21.37]]}
+ ]
+}

@@ -283,15 +283,25 @@ const fronts:Record<number,(h:House)=>Front>={
     return sheet(h,[114.85,117.6,120.3],{0:[...ground,w(2.45,.75,116.05,117.1,W),w(5.15,.75,116.05,117.1,W),w(9.7,.8,114.85,116.9,G),w(2.58,.72,118.8,119.95,W),w(5.2,.78,118.8,119.95,W),w(9.7,.8,117.6,119.7,G)],1:[116.4,119.05].flatMap(y=>[w(6.2,.24,y,y+.85,W),w(6.95,.24,y,y+.85,W),w(7.7,.24,y,y+.85,W),w(11.2,.35,y,y+.85,W)])},{wall:'white',band:'limeOld',wide:.1},d=>{ const {f,kit,v,side,detail}=d;
       skin(d,'limeCream',0,f.l,110,114.6,ground); for(const y of [114.9,117.62]) { kit.material='white'; f.block(7.7,f.l,v(y)-.2,v(y),0,1); f.block(8.1,f.l-.4,v(y)-.2,v(y),1,1.25); f.block(8.1,f.l-.4,v(y),v(y)+.55,1.13,1.25); for(const a of [7.7,f.l-.42]) f.block(a,a+.42,v(y),v(y)+.55,.95,1.1); for(const a of [7.7,f.l-.12]) f.block(a,a+.12,v(y),v(y)+.55,0,1); rail(d,8.1,f.l-.4,y+.55,1.2,'iron',.4); }
       post(d,'limeOld',0,f.l,120.1,120.35,-.3,.4); const e=side(1); if(detail<2) { kit.material='limeOld'; e.slab(0,e.l,v(120.1),v(120.35),-.3,.4); }
+      // The wall before the yard, in steps with the street, and the two gates of white bars (ticket 1255). Off the panoramas of June 2026, its tops by the laser and .35 higher, as much as the drawn pavement.
+      for(const [a,b,y] of [[-1.9,-1.3,113.5],[-1.3,-.4,113.13],[-.4,2.6,112.8],[2.6,6,112.5],[6,12.9,112.2],[13.9,14.5,111.8],[14.5,15.3,111.53]]) { post(d,'limeGrey',a,b,109.6,y-.14,3.12,3.36); post(d,'limeSmoke',a-.02,b+.02,y-.14,y,3.08,3.4); }
+      if(detail<2) { rail(d,-5.9,-1.9,112.4,3.24,'ironWhite',1); rail(d,12.9,13.9,110.9,3.24,'ironWhite',.95); }
+      // The pavement goes up to this wall (panorama VvCEG_xVutZdLvgADGpJ2A, June 2026). The drawn one bends away to the south: a strip of it, each place its height and how wide it is missing.
+      const strip=([[-8,113.69,.87],[-6,113.39,.79],[-4,113.06,.71],[-2,112.72,.63],[0,112.39,.55],[2,112.08,.47],[4,111.81,.39],[6,111.58,.31],[8,111.39,.23],[10,111.25,.15],[12.6,111.09,.04]] as const).map(([u,y,gap])=>[3.3,3.4+gap+.1].map(out=>spot(d,[u,out,y+(detail ? .12 : 0)])));
+      if(detail<2) { kit.material='marble'; for(let i=1;i<strip.length;i++) kit.quad(strip[i-1][0],strip[i-1][1],strip[i][1],strip[i][0],v3(0,1,0)); }
     }); },
   // 658, nº 36–37. A white block of three floors over a plinth of stone, two doors in one portal, two balconies to a floor.
   1846764485:h=>{ const us:[number,number][]=[[1.12,.62],[5.7,.78],[8.4,.7],[11.65,.9],[13.97,.9],[17.3,.7],[19.95,.75],[23.75,.65]], cellar=([[1.05,.65],[5.6,.7],[8.2,.7],[17.65,.75],[20.25,.75]] as [number,number][]).map(([u,half])=>w(u,half,111.9,112.47,W));
     return sheet(h,[113.25,116.2,119.3,122.7],{0:[...cellar,...us.flatMap(([u,half],i)=>[...(i===3 || i===4 ? [] : [w(u,half,114.13,115.3,W)]),w(u,half,117.35,118.55,W),w(u,half,120.45,121.6,W)])]},{wall:'white',band:'limeOld',wide:.1,/** the back ends a storey lower: no strip of glass over it from afar */ stripTop:120.26},d=>{ const {f,kit,v}=d;
       skin(d,'stoneOld',0,f.l,106,113.2,cellar,.07); slab(d,'stoneOld',10.66,15.13,109,115.4,.12); kit.material='dark'; f.block(11.3,14.3,v(112.5),v(114.8),.12,.14); gate(d,'timber',11.75,12.57,112.55,114.7,.14); gate(d,'timber',12.98,13.8,112.55,114.7,.14); kit.material='stoneOld'; for(let i=0;i<8;i++) f.block(11.2,14.4,v(109.5),v(112.5)-i*.18,.12+i*.28,.4+i*.28);
       for(const y of [116.2,119.27]) for(const [a,b] of [[4.5,9.85],[15.8,21.3]]) { kit.material='white'; f.block(a,b,v(y)-.18,v(y),0,1); f.block(a,b,v(y),v(y)+.65,.9,1); for(const u of [a,b-.1]) f.block(u,u+.1,v(y),v(y)+.65,0,.95); rail(d,a+.1,b-.1,y+.65,.95,'iron',.3); } post(d,'limeOld',0,f.l,122.45,122.7,-.3,.5);
-      // The garden wall: a foot of stone, grey plaster and a low rail, two white piers and a green gate on the axis of the portal.
-      for(const [a,b,y] of [[-1,3.5,109.75],[3.5,7.1,110],[7.1,10.6,110.2],[15.2,18,110.95],[18,21,111.5],[21,24,111.95],[24,27.3,112.4]]) { post(d,'stoneOld',a,b,y-1.2,y+.5,3.76,4.02); post(d,'limeSmoke',a,b,y+.5,y+1.1,3.78,4); if(d.detail<2) rail(d,a+.1,b-.1,y+1.1,3.9,'iron',.3); }
-      for(const u of [10.6,14]) { post(d,'stoneOld',u,u+1.2,109,110.95,3.68,4.1); post(d,'white',u,u+1.2,110.95,112.15,3.7,4.08); } if(d.detail<2) rail(d,11.8,14,110.5,3.9,'doorGreen',1.55);
+      // The garden wall 5.4 m before the house: a foot of stone, grey plaster and a low rail between square piers, two white piers and a green gate on the axis of the portal (ticket 1255).
+      // Places and tops off three panoramas of June 2026, checked by the laser; .3 higher, as much as the drawn pavement.
+      for(const [a,b,y] of [[-2.6,.15,110.75],[1.25,3.9,111.2],[5.1,8.1,111.75],[9.4,11,112.3],[15.2,19.05,112.25],[20.2,23,112.8],[24.2,27.3,113.4]]) { post(d,'stoneOld',a,b,y-2.3,y-.55,5.18,5.42); post(d,'limeSmoke',a,b,y-.55,y,5.2,5.4); if(d.detail<2) rail(d,a,b,y,5.3,'iron',.3); }
+      for(const [a,b,y] of [[-3.7,-2.6,111.1],[.15,1.25,111.65],[3.9,5.1,112.1],[8.1,9.4,112.6],[19.05,20.2,113.1],[23,24.2,113.6]]) { post(d,'stoneOld',a,b,y-2.6,y-.95,5.14,5.44); post(d,'limeSmoke',a,b,y-.95,y,5.15,5.43); }
+      for(const u of [11,14]) { post(d,'stoneOld',u,u+1.2,109,111.6,5.13,5.43); post(d,'white',u,u+1.2,111.6,112.85,5.14,5.42); } if(d.detail<2) rail(d,12.2,14,111.25,5.28,'doorGreen',1.55);
+      // the paved terrace from the gate to the portal, above the gardens on both sides
+      post(d,'limeOld',9.5,17.6,108.9,111.15,.07,5.18);
     }); },
   // 192. The tower: brick between bands of white concrete, narrow windows in pairs in the strips of brick. The sides away from the street are taken to be alike.
   893823069:h=>{ const strips=[[105.4,107.1],[108.7,110],[111.4,112.8],[114.2,116.05]], bands=[[104,105.4],[107.1,108.7],[110,111.4],[112.8,114.2],[116.05,117.4]];

@@ -43,5 +43,11 @@ export const SPECIES = [
   // The palms of Avenida Sá da Bandeira: crowns 9 m wide from the air in 1934 (alta-374), low sagos on thick stems 2.2 m high (delcampe-1708784371).
   { id: 'canaryPalm', latin: 'Phoenix canariensis', form: 'palm', height: 11, spread: 0.8, from: 0.64, stem: 0.041, leaf: 'willow', plates: true, spray: 3, colour: '#66794f', bark: '#8a7c6c', shapes: 2 },
   { id: 'sago', latin: 'Cycas revoluta', form: 'palm', height: 2.2, spread: 1.08, from: 0.58, stem: 0.095, leaf: 'willow', plates: true, spray: 1, colour: '#5c7049', bark: '#74685a', shapes: 1 },
+  // Trees of a Roman and an Islamic yard. None is known from Aeminium itself: for 100, 650 and 1000 they are an assumption (data/greens.json).
+  { id: 'fig', latin: 'Ficus carica', form: 'dome', height: 4.6, spread: 1.2, from: 0.12, leaf: 'round', spray: 0.95, colour: '#6a7d52', bark: '#9a948a', shapes: 2 },
+  { id: 'laurel', latin: 'Laurus nobilis', form: 'oval', height: 7.5, spread: 0.52, from: 0.08, leaf: 'evergreen', spray: 0.7, colour: '#4f6345', bark: '#716a60', shapes: 1 },
+  { id: 'pomegranate', latin: 'Punica granatum', form: 'stems', height: 3.8, spread: 0.9, from: 0.16, leaf: 'olive', spray: 0.62, colour: '#6f8350', bark: '#8b7c6a', shapes: 1 },
+  // The small trees with dark red leaves along Avenida Sá da Bandeira about 1962 (slides by Ernst Kers); that they are plums is a guess.
+  { id: 'purplePlum', latin: 'Prunus cerasifera', form: 'dome', height: 3.8, spread: 0.8, from: 0.42, leaf: 'round', spray: 0.66, colour: '#70474a', bark: '#5f4c46', shapes: 2 },
 ] as const satisfies readonly Species[];
 export type SpeciesId = typeof SPECIES[number]['id'];

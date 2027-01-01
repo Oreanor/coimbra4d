@@ -4,6 +4,7 @@ import { dress, type Front } from './castro479.ts';
 import { d, roll, w } from './flores483.ts';
 import { box, planes } from './manuel512.ts';
 import { onFloor } from './sameFloor.ts';
+import { arc, band, level } from './evenBand.ts';
 
 // Travessa do Forno da Cal (Beco do Forno on the signs), 2026: four fronts on the lane and the roofs of the yards behind it.
 // Fronts off the Street View of January 2022 and March 2023, each frame laid flat on its wall; roofs off the laser of 2024 and the orthophoto of 2025.
@@ -21,9 +22,9 @@ const fronts=new Map<number,Front>([
       const f=side(0);
       // the sill of the door lies .67 m under the floor of the model: the street falls 1.5 m along the front
       kit.material='stone'; for(const u of [5.86,6.67]) f.block(u,u+.17,y-.67,y+1.62,0,.07);
-      const n=detail ? 6 : 10; for(let i=0;i<n;i++) { const p=Math.PI*i/n,q=Math.PI*(i+1)/n,m=(p+q)/2,x=6.35-Math.cos(m)*.4,t=.4*Math.sin(m); f.block(x-.13,x+.13,y+1.55+t,y+1.75+t,0,.07); }
+      const n=detail ? 6 : 12; band(kit,f,arc(6.35,y+1.62,.32,Math.PI,0,n),arc(6.35,y+1.62,.49,Math.PI,0,n),0,.07,false);
       f.block(5.8,6.9,y-.95,y-.67,0,.35);
-      kit.material='ironGreen'; f.block(6.03,6.67,y-.67,y+1.6,0,.03); for(let i=0;i<4;i++) { const half=.32*Math.sqrt(1-((i+.5)/4)**2); f.block(6.35-half,6.35+half,y+1.6+i*.08,y+1.68+i*.08,0,.03); }
+      kit.material='ironGreen'; f.block(6.03,6.67,y-.67,y+1.6,0,.03); { const top=arc(6.35,y+1.6,.33,Math.PI,0,n); band(kit,f,level(top,y+1.59),top,0,.03,false); }
       for(const [u,half,y0,y1] of [[3.65,.36,-.95,-.27],[9.72,.12,-.65,-.35]] as const) {
         kit.material='stone'; f.block(u-half-.12,u+half+.12,y+y0-.1,y+y1+.12,0,.04);
         kit.material='ironGreen'; f.block(u-half,u+half,y+y0,y+y1,.04,.05); kit.material='glass'; f.panel(u-half+.05,u+half-.05,y+y0+.05,y+y1-.05,.06);
@@ -47,7 +48,7 @@ const fronts=new Map<number,Front>([
     draw:({kit,side,y})=>{ const f=side(0); kit.material='white'; f.block(0,f.l,y+4.62,y+4.88,0,.16); }}],
   // 4275. Old limewash over an ochre foot: a door of two leaves up three steps, a window, a small one beside the wing.
   [610217600,{floors:[4.2],
-    rows:{0:[[w(1.65,.4,1.7,2.5,{frame:'timberDark',grid:[2,1]}),w(4.4,.38,1.5,2.8,{frame:'corten',grid:[2,3]}),d(7.9,.47,2.78,{y0:.62,colour:'corten'})]],5:[[]]},
+    rows:{0:[[w(1.65,.4,1.7,2.5,{frame:'timberDark',grid:[2,1]}),w(4.4,.38,1.5,2.8,{frame:'terracottaBrown',grid:[2,3]}),d(7.9,.47,2.78,{y0:.62,colour:'terracottaBrown'})]],5:[[]]},
     look:{wall:'limeOld',band:'slabHoney',wide:.15},
     draw:({kit,side,y})=>{
       const f=side(0);

@@ -1,5 +1,5 @@
 {
-  "version": 60,
+  "version": 78,
   "files": {
     "AGENTS.md": {
       "version": 23,
@@ -30,36 +30,36 @@
       "hash": "61fa23551f265c191fdfec0c1592b439e664923ac3c13ad0272b6df1c444e016"
     },
     "methodology/04-georeferencing.md": {
-      "version": 1,
-      "hash": "343a0a539b9351132699a2aff29a54d7171e1255525d8d7cd26cd1bb94f6b8cf"
+      "version": 72,
+      "hash": "d89182b2daaff2e776845eade13bf0b153106231af172a5f58c85a46553ac9c0"
     },
     "methodology/05-building.md": {
-      "version": 58,
-      "hash": "883d1964473d7db1932fcbe2d369e91a1cd73cb7786dcdddc651363cbb6dc2b3"
+      "version": 77,
+      "hash": "046ee8ea19bfab686b2339863bb3d5be662fc5fa44d11c30a3bb38d312b06857"
     },
     "methodology/06-street.md": {
       "version": 49,
       "hash": "a7c07fa279af0979738786f0e28546f06ca7ede97ec334e9b38fea0382c57301"
     },
     "methodology/07-historical.md": {
-      "version": 1,
-      "hash": "f557d890bfcd85f04cf215d003c37393321a56ae32d7cbb5c4cbf8859b7ab3b5"
+      "version": 73,
+      "hash": "abae5ac1c3ab95871980dc0fbf5654a7e35cc1d909255d033f49522fd5fa2cbd"
     },
     "methodology/08-verification.md": {
       "version": 50,
       "hash": "1ee0be7d26e3067ad24486441c805c1a83f59d7177773d7e0cd9abce2b7114a3"
     },
     "methodology/09-coordination.md": {
-      "version": 34,
-      "hash": "51bb83d60e9fd2ab7c6c0c8cff8304ccc7b4fd76fd765ad5d52d104cf04df32e"
+      "version": 78,
+      "hash": "943c66beae9f663502f1d491cd86cd633c336d7ba35d390e894596001ced3d55"
     },
     "methodology/10-examples.md": {
       "version": 18,
       "hash": "1da9945df3017e3c575d45a65193ddd2c0c8904c900bef488008095a2d85ca58"
     },
     "methodology/11-tools.md": {
-      "version": 60,
-      "hash": "cd2d59a92001e47790db11c631bc4b39bb136e470b88d8ea8ec83175eb18c397"
+      "version": 66,
+      "hash": "7d4b47e31f56fcbc0d15c2d6de035b2f6ce295fa97686c8baa1b12b3385d8a5b"
     },
     "methodology/README.md": {
       "version": 1,

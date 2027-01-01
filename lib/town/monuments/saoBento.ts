@@ -134,7 +134,15 @@ export const saoBento: Builder = (kit, _it, ground, detail, year) => {
   // ---- the side by the aqueduct ----
   if (closed) {
     const h = (SET - Z0) / 2, E = facade(kit, X0, (SET + Z0) / 2, -1, 0), e = Math.min(-1.5, footOf(ground, [X0, Z0, X0 + 0.5, SET]));
-    front(E, -h, h, e, EAVES, [sill, ...tall(dressed)], SKIN, detail, { n: 12, land: ground, cellar: false, far: 6 }); dress(E, -h, h, e, dressed, [-h + 0.42, h - 0.42], detail);
+    // today a door stands in the second and in the tenth of its bays (from the north): panoramas KnH6nHf4xz77ILeJKJ1RzA and Y4I8V1uU4SQU6TS7kCDSFw of September 2026,
+    // whose places were found by the arches before it; they differ by 2 m over the first. From when they are is not known. (bairro-sousa-pinto/arcos-1340.md)
+    const bay = 2 * h / 12, way = Math.sign(E.at(1, 0, 0).z - E.at(0, 0, 0).z), doors = year >= 1990 ? [2, 10] : [];
+    for (let i = 0, j = 0; i < 12; i = j) {
+      j = doors.includes(i) ? i + 1 : doors.find((d) => d > i) ?? 12;
+      const [a, b] = [way * (h - i * bay), way * (h - j * bay)].sort((p, q) => p - q), y = ground(X0 - 0.8, SET - (i + 0.5) * bay) + 0.03;
+      front(E, a, b, e, EAVES, [doors.includes(i) ? { ...door, y, t: y + 3.2 } : sill, ...tall(dressed)], SKIN, detail, { n: j - i, land: ground, cellar: false, far: 6 });
+    }
+    dress(E, -h, h, e, dressed, [-h + 0.42, h - 0.42], detail);
   } else {
     // two dormitories end here, a blind wall of one storey (its height a guess) runs from one to the other
     const e = footOf(ground, [X0, Z0, X0 + 0.5, 0]);

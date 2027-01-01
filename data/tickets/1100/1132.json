@@ -3,13 +3,29 @@
   "priority": "low",
   "title": "Coimbra Editora: типография 1920 года · 1934, 1960",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Место около (−574, −268). В 1934 году в 40 м пусто. Найти здание на плане 1934 года и фото, затем поставить. Вывеску не показывать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171157/https://acercadecoimbra.blogs.sapo.pt/coimbra-descobertas-arqueologicas-no-383292\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313",
+  "state": 2,
+  "owner": "Claude · пины и перелёт",
+  "note": "Принято, 01.01.2027 · ревью Extra High, Claude · ревьюер Коимбры, правила v71. Исполнителю: закрыть · Claude · пины и перелёт. Здание в форме буквы L подтверждено планами 1934 и 1960 годов. В data/cards/coimbra-editora.json ревьюер исправил строку 1929 года на трёх языках: адрес фирмы до 1934 года неизвестен. Проверка карточек без замечаний. Открыто: адрес типографии в 1920–1934 годах, вид здания с улицы.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:43.727Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T14:01:27.312Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T14:27:18.402Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T15:04:25.263Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T15:06:55.812Z"
     }
   ],
   "parent": 343,
@@ -18,7 +34,33 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:43.727Z",
       "text": "Место около (−574, −268). В 1934 году в 40 м пусто. Найти здание на плане 1934 года и фото, затем поставить. Вывеску не показывать.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171157/https://acercadecoimbra.blogs.sapo.pt/coimbra-descobertas-arqueologicas-no-383292\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313"
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T14:01:27.312Z",
+      "text": "Беру, правила v71. Место по плану Гашпара, № 6: напротив «Идеала» на Rua do Arnado, другая точка, чем в тикете. Дальше карточка и проверка."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T14:27:18.402Z",
+      "text": "Место исправлено по планам 1934 и 1960 годов, карточка готова, дом и модель уже были. Передаю на ревью."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T14:50:20.213Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v71. Порядок: №444, 598, 1224, 1132, 1110, 1152, 1256, 620, 624."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-01T15:04:25.263Z",
+      "text": "Принято. Место и форма сошлись на двух планах. В карточке исправил сам одну строку: книга 1929 года вышла в этом издательстве, но здесь ли оно тогда стояло, источник не говорит."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T15:06:55.812Z",
+      "text": "Закрываю по «Принято», правила v71. Правку ревьюера в строке 1929 года сохраняю."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · пины и перелёт"
 }

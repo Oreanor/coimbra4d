@@ -7,10 +7,10 @@
   "ru": "Источник Каштана"
  },
  "at": [
-  -8.418737,
-  40.196272
+  -8.41739,
+  40.197554
  ],
- "atSure": "about",
+ "atSure": "sure",
  "stands": "whole",
  "from": 1701,
  "short": {
@@ -114,17 +114,18 @@
   }
  ],
  "today": {
-  "year": 2010,
-  "sure": "press",
+  "year": 2023,
+  "sure": "document",
   "src": [
+   "maps",
+   "lidar",
    "veloso",
-   "lemos",
    "air"
   ],
   "text": {
-   "en": "It lies twenty or thirty metres off Rua da Fonte do Castanheiro, down its stair. In 2010 it was forsaken and hard to find. We have no later word of it; a new block of flats has gone up in the street since.",
-   "pt": "Fica a vinte ou trinta metros da Rua da Fonte do Castanheiro, ao fundo da escada. Em 2010 estava ao abandono e era difícil de achar. Não temos notícia mais recente; na rua ergueu-se entretanto um prédio novo.",
-   "ru": "Источник лежит метрах в двадцати-тридцати от улицы Фонте-ду-Каштаньейру, под лестницей. В 2010 году он был заброшен, и найти его было трудно. Более поздних известий у нас нет; на улице с тех пор вырос новый дом."
+   "en": "It stands at the foot of its stair, some 28 metres off Rua da Fonte do Castanheiro. In 2010 it was forsaken and hard to find. Photographs of 2021 and 2023 show it whole, with water running; the plaster is stained and written on. A new block of flats has gone up in the street since.",
+   "pt": "Está ao fundo da sua escada, a uns 28 metros da Rua da Fonte do Castanheiro. Em 2010 estava ao abandono e era difícil de achar. Fotografias de 2021 e 2023 mostram-na inteira e com água a correr; o reboco está manchado e riscado. Na rua ergueu-se entretanto um prédio novo.",
+   "ru": "Источник стоит под своей лестницей, метрах в двадцати восьми от улицы Фонте-ду-Каштаньейру. В 2010 году он был заброшен, и найти его было трудно. На снимках 2021 и 2023 годов он цел, вода течёт; штукатурка в пятнах и надписях. На улице с тех пор вырос новый дом."
   }
  },
  "told": {
@@ -157,13 +158,21 @@
     "mdl"
    ],
    "text": "Gate of the farm next to it, of the 18th century, about fifty metres to the east."
+  },
+  {
+   "from": 2021,
+   "sure": "document",
+   "src": [
+    "maps"
+   ],
+   "text": "Photographs of October 2021 and January 2023: the plastered block about 1.95 m wide and 3.15 m high to the top of its cornice; on it the stone with the words of 1701 between two scrolls; the arms on a slab of their own, seven castles round the inner shield; a smaller slab with one spout, from which water runs; on the left a door in a stone frame; on the right the stair; before it a small cobbled court with a raised kerb on one side and a bench along a low wall on the other. The plaster is stained and painted over."
   }
  ],
  "open": [
+  "Whether the stair, the door and the bench are of 1701 or later.",
   "The name of the judge of 1701.",
   "The house of the farm behind the gate: age and owners not found.",
   "The picture in our library (coimbra/c1890-1940-fonte-do-castanheiro-coimbra-219.jpg) comes from the blog of Zé Veloso and agrees with the description: shield, scrolls, stair. Its date and maker are not named, and the page states no licence.",
-  "The exact spot: the point is on the street named after the fountain, good to about 40 m. The books put the stair 50 m west of the farm gate, the visitor of 2010 put the fountain 20 or 30 m off the street.",
   "Lemos (2004) gives the spring that fed it the name Póvoa."
  ],
  "sources": [
@@ -214,6 +223,24 @@
    "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
    "read": "whole",
    "file": "library/dgt-ortho-fonte-do-castanheiro/dgt-ortho-fonte-do-castanheiro.png"
+  },
+  {
+   "id": "maps",
+   "author": "visitors' photographs on Google Maps",
+   "title": "Fonte do Castanheiro, photographs of October 2021 and January 2023",
+   "year": 2023,
+   "url": "https://www.google.com/maps/search/Fonte+do+Castanheiro/@40.19757,-8.41735,19z",
+   "read": "whole",
+   "closed": "photographs of private visitors: looked at, not copied"
+  },
+  {
+   "id": "lidar",
+   "author": "Direção-Geral do Território",
+   "title": "Laser survey of Portugal, CC BY 4.0",
+   "year": 2024,
+   "url": "https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/",
+   "read": "pages",
+   "closed": "the point cloud is too large to keep here; its grids are made anew by sites/coimbra-timeline/data-in/lidar_grid.py"
   }
  ],
  "pictures": [

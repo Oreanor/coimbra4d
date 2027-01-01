@@ -253,7 +253,7 @@ export const statue: Builder = (kit, it, ground, detail, year) => {
 
 /** stadium: a field with a running track in a ring of stepped stands; look.roof: a roof over the stand at the front; look.open: the stand on the front only. */
 export const stadium: Builder = (kit, it, ground, detail, year) => {
-  if (it.id === 'university-stadium') return universityStadium(kit, it, ground, detail, year);
+  if (it.id.startsWith('university-stadium')) return universityStadium(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, z = -d / 2, high = Math.max(2, h * (look.roof ? 0.6 : 0.9)), deep = Math.min(w, d) * 0.13, n = [40, 24, 12][detail], tiers = [Math.max(3, Math.min(9, Math.round(high / 1.1))), 3, 1][detail], base = 0.15;
   // a round-ended ring: half the length straight
   const at = (o: number, i: number): [number, number] => { const a = (i / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), rx = w / 2 - o, rz = d / 2 - o, p = 0.62; return [Math.sign(c) * Math.abs(c) ** p * rx, z + Math.sign(s) * Math.abs(s) ** p * rz]; };

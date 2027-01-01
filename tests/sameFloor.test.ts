@@ -32,7 +32,7 @@ test('a floor that moves by 3 cm changes neither the storeys nor the walls of a 
   }
   assert.ok(asked > 2000, `${asked}`);
   // (it was 169 when the floors were asked for to the centimetre. A few are left where a window stands just at the edge of the neighbour's roof, and a storey of 4.72 m that is one or two)
-  assert.ok(lost.length < 15, `${lost.length}: ${lost.slice(0, 30).join(', ')}`);
+  assert.ok(lost.length < 15, `${lost.length}: ${lost.slice(0, 30).join(', ')} (one that is right as it stands goes into SETTLED, lib/town/sameFloor.ts, with the floor it has now)`);
 });
 
 test('no measured roof is dropped because a corner of the plot was rounded', () => {

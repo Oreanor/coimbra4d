@@ -1,6 +1,6 @@
 import type { Builder } from '../build.ts';
 import { steepRoof } from '../../../src/world3d/landmarks/gothic.ts';
-import { facade, footOf, front, highOf, ledge, paved, portal, v3, walling, window, wing, type Box, type Skin } from './modernParts.ts';
+import { facade, footOf, front, highOf, ledge, paved, portal, v3, walling, window, wing, type Box, type Detail, type Facade, type Skin } from './modernParts.ts';
 
 /*
  * The bishops' covered bridge over the street by São João de Almedina and the end of their palace it left from. Photographs of the 1930s: images/alta/
@@ -76,25 +76,45 @@ const bishopsCorner: Builder = (kit, it, ground, detail, year) => {
   if (!detail) { kit.material = SKIN.trim; kit.quad(p(a.x, a.z, y0 - 0.02), p(s.x, s.z, y0 - 0.02), p(low.x, low.z, y0 - 0.02), p(c.x, c.z, y0 - 0.02), down); }
 };
 
+/** The twin windows of the 1890s: two lights with round heads under one stone frame, a pair of low barred windows below. Places and heights off Bonney's negative of 1940 (world-315), its camera worked out from the loggia. */
+function twins(f: Facade, detail: Detail) {
+  const { kit } = f, arc = detail ? 4 : 8;
+  for (const [u, w] of [[-7.56, 0.56], [-3.78, 0.56], [0, 0.48], [3.78, 0.56], [7.56, 0.56]]) {
+    const y = 5.6, spring = 7.55, lights = [-1, 1].map((s) => ({ u: u + s * (w + 0.06), half: w, y0: y, spring, rise: w }));
+    kit.material = 'stone'; for (const o of lights) f.fill({ ...o, half: w + 0.2, y0: y - 0.18, rise: w + 0.2 }, 0.04, arc);
+    f.block(u - 2 * w - 0.35, u + 2 * w + 0.35, y - 0.3, y - 0.16, 0, 0.16);
+    for (const o of lights) {
+      kit.material = 'glass'; f.fill(o, 0.07, arc); if (detail) continue;
+      kit.material = 'white'; f.panel(o.u - 0.03, o.u + 0.03, y, spring + w * 0.96, 0.09); for (const k of [1, 2, 3]) f.panel(o.u - w, o.u + w, y + k * 0.44 - 0.025, y + k * 0.44 + 0.025, 0.09);
+    }
+    const b = 2 * w + 0.1; kit.material = 'stone'; f.panel(u - b - 0.16, u + b + 0.16, 2.4, 3.95, 0.04);
+    for (const s of [-1, 1]) { const m = u + s * (b + 0.08) / 2, q = (b - 0.08) / 2; kit.material = 'glass'; f.panel(m - q, m + q, 2.56, 3.8, 0.07); if (detail) continue; kit.material = 'iron'; for (const i of [-1, 1]) f.panel(m + i * q / 3 - 0.025, m + i * q / 3 + 0.025, 2.56, 3.8, 0.09); for (const k of [1, 2]) f.panel(m - q, m + q, 2.56 + k * 0.413 - 0.02, 2.56 + k * 0.413 + 0.02, 0.095); }
+  }
+}
+
 /**
  * The rest of that block: four ranges round a yard, and between them and the high end a second yard. By the plans of 1934-36 and 1939 (images/alta) the
  * first yard is some 12 by 16 m, the range to the slope 14 m deep, the others about 5, and the second yard lies open behind a wall along the street
  * (look.yard 'open'); a photograph of the works of the 1940s shows that wall and its gate (images/gaps1/c1935-1967-museum-north-east-block-gaps1-26.jpg). On the
  * survey of 1873-74 (the owner's mosaic, goullart-1873) a range closes it off instead, about 7 m deep (a pixel is 1.3 m, the fit 2 to 4 m), with a garden in the yard; on the
  * plan of 1960 (coimbra-46, alta-2) a new one, about 10 m deep, stands there again (look.range). Heights and windows as on the photographs
- * of the slope side; what looks into the yards is a guess.
+ * of the slope side and the elevation of it drawn in 1971 (Freitas 2015 II, fig. 368): the eaves level with the loggia's. Five twin windows with round heads,
+ * and five low barred ones under them, were cut there in 1894-98 and gone with the works drawn in 1971. What looks into the yards is a guess.
  */
-const bishopsNorth: Builder = (kit, it, ground, detail) => {
+const bishopsNorth: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, X = w / 2, T = detail === 2, open = it.look?.yard === 'open', deep = 34.1, e = 0.45, slope = 0.372, eaves = h - (6.9 + e) * slope, skin: Skin = { ...SKIN, roof: 'tile' }, foot = footOf(ground, [-X, -d, X, 0]), end = open ? deep : d, wide = Number(it.look?.range ?? 7);
-  const rows = [window(1.3, 1.25, 0.55), window(4.7, 1.9, 0.62)], inner = T ? [] : rows, yard: Box = [-X + 4.7, -29.4, X - 5.7, -13.8], second: Box = [open ? -X + 0.6 : -X + wide, -d, X, -deep], at = { skin, foot, step: 3.8, bands: [[3.6, 0.3, 0.12]] as const }, inX = (x: number) => x > yard[0] + 0.8 && x < yard[2] - 0.8, inZ = (z: number) => z > yard[1] + 0.8 && z < yard[3] - 0.8;
+  const twin = year >= 1895 && year < 1972 && !T, rows = [window(2.55, 1.25, 0.55), window(5.7, 2, 0.62)], inner = T ? [] : rows, yard: Box = [-X + 4.7, -29.4, X - 5.7, -13.8], second: Box = [open ? -X + 0.6 : -X + wide, -d, X, -deep], at = { skin, foot, step: 3.8, bands: [[4.25, 0.3, 0.12]] as const }, inX = (x: number) => x > yard[0] + 0.8 && x < yard[2] - 0.8, inZ = (z: number) => z > yard[1] + 0.8 && z < yard[3] - 0.8;
   const rise = (span: number) => (span / 2 + e) * slope;
-  wing(kit, { ...at, box: [-X, yard[3], X, 0], eaves, rise: rise(13.8), hide: 'l', quoins: 0.8, faces: { f: rows, b: inner, r: [] }, leave: (face, u) => face === 'b' && !inX(-u) }, ground, detail);
+  // (its front, plastered to the corners on every photograph, runs on to the corner of the loggia, as the postcard of the 1950s and the elevation of 1971 have it)
+  const past = 0.8;
+  wing(kit, { ...at, box: [-X, yard[3], X + past, 0], eaves, rise: 4, hide: 'l', faces: { f: twin ? [] : rows, b: inner, r: [] }, leave: (face, u) => face === 'b' && !inX(past / 2 - u) }, ground, detail);
+  if (twin) twins(facade(kit, 1.65, 0, 0, 1), detail);
   wing(kit, { ...at, box: [-X, -deep, yard[0], yard[3] + 0.4], eaves, rise: rise(4.7), hide: 'lfbr', cellar: false }, ground, detail);
   wing(kit, { ...at, box: [yard[2], -deep, X, yard[3] + 0.4], eaves, rise: rise(5.7), hide: 'fbl', cellar: false, faces: { r: [] } }, ground, detail);
   // their walls to the yard end just inside the ranges across: further in they would stand behind a window of the outer wall
   { const half = (yard[3] - yard[1]) / 2 + 0.3, z = (yard[1] + yard[3]) / 2;
     for (const [x, s] of [[yard[0], 1], [yard[2], -1]] as const) { const f = facade(kit, x, z, s, 0); front(f, -half, half, foot, eaves, inner, skin, detail, { step: 3.8, cellar: false, land: ground, hide: (u) => !inZ(z - s * u) });
-      if (!T) { kit.material = skin.trim; ledge(f, -half, half, 3.6, 3.9, 0.12, detail); ledge(f, -half, half, eaves - 0.42, eaves, 0.2475, detail); } } }
+      if (!T) { kit.material = skin.trim; ledge(f, -half, half, 4.25, 4.55, 0.12, detail); ledge(f, -half, half, eaves - 0.42, eaves, 0.2475, detail); } } }
   wing(kit, { ...at, box: [-X, -deep, X, yard[1]], eaves, rise: rise(4.7), hide: 'l', quoins: open ? 0.8 : 0, cellar: false, faces: { f: inner, b: inner, r: [] }, leave: (face, u) => (face === 'f' ? !inX(u) : !open && -u < second[0] + 0.8) }, ground, detail);
   if (!open) {
     // the range between the second yard and the street; its ridge runs on into the wall of the high end
@@ -105,7 +125,7 @@ const bishopsNorth: Builder = (kit, it, ground, detail) => {
   }
   // the whole side to the street in one
   const f = facade(kit, -X, -end / 2, -1, 0); front(f, -end / 2, end / 2, foot, eaves, rows, skin, detail, { step: 3.8, land: ground, far: 4 });
-  if (!T) { kit.material = skin.trim; ledge(f, -end / 2, end / 2, 3.6, 3.9, 0.12, detail); ledge(f, -end / 2, end / 2, eaves - 0.42, eaves, 0.25, detail); if (!detail) for (const [a, b] of open ? [[end / 2 - 0.8, end / 2], [-end / 2, -end / 2 + 0.8]] : [[end / 2 - 0.8, end / 2]]) f.block(a, b, foot, eaves - 0.4, 0, 0.06); }
+  if (!T) { kit.material = skin.trim; ledge(f, -end / 2, end / 2, 4.25, 4.55, 0.12, detail); ledge(f, -end / 2, end / 2, eaves - 0.42, eaves, 0.25, detail); if (!detail) if (open) f.block(-end / 2, -end / 2 + 0.8, foot, eaves - 0.4, 0, 0.06); }
   for (const box of [yard, second]) paved(kit, box, ground, box === second && it.look?.garden ? 'lawn' : 'paving', detail, { level: true, over: highOf(ground, box, 1.2) + 0.04 });
   // what closes the second yard past the palace's own range, by the church; then the wall along the street with its gate
   const top = highOf(ground, second, 1.2) + 3.2; walling(kit, [X - 0.2, -46.5], [X - 0.2, -d], 0.4, ground, 'white', detail, { top, cope: 'tileOld' });

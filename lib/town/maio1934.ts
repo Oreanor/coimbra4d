@@ -15,7 +15,7 @@ const corner=(us:readonly number[]):Hole[][]=>[
   us.map(u=>w(u,.55,.08,2.3,{pane:'sash',grid:[4,5],balcony:'iron'})),
   us.map(u=>w(u,.55,.85,2.2,{apron:'stone',sill:true})),
 ];
-const fronts=new Map<number,Front>([
+export const fronts1934=new Map<number,Front>([
   [CORNER,{floors:[2.77,3.3,3.1,3.3,2.03],
     rows:{
       3:[square.map(u=>d(u,.55,2.35,{colour:'timberDark'})),...corner(square),[w(3.4,.42,.38,1.5,{grid:[2,3]}),w(6.4,.42,.38,1.5,{grid:[2,3]})]],
@@ -73,13 +73,13 @@ const fronts=new Map<number,Front>([
 
 /** What of the plots the general rules need: the storeys, the eaves and ridge of the survey, the attic behind the cornice. */
 export function maio1934Plot(h:House):House {
-  if (!fronts.has(h.seed) || h.front) return h;
+  if (!fronts1934.has(h.seed) || h.front) return h;
   const base={from:1934,whole:true,frame:'white',wall:'white'} as const;
   if (h.seed===CORNER) return {...h,front:{...base,setback:true,setbackStart:.06,setbackEnd:.99,setbackDepth:.58,shallowRoof:true,profile:{eaves:34.93,ridge:36.64}},adjoining:[{edge:2,start:0,end:12,top:32.6}]};
   return {...h,front:{...base,roof:'eaves',profile:h.seed===GALLERY ? {eaves:32.45,ridge:33.06} : {eaves:32.16,ridge:33.6}}};
 }
 export function maio1934(h:House,look:Look):Look {
-  const front=fronts.get(h.seed);
+  const front=fronts1934.get(h.seed);
   if (!front) return look;
   const out=dress(h,look,front);
   const compound:CompoundRoof|undefined=h.seed===GALLERY ? {slopes:[[.321,-.14,32.45],[-.321,.14,33.67]],groups:[[0,1]]}

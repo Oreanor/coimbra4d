@@ -45,6 +45,7 @@ All in `library/commons-se-velha/<name>/original.jpg`, each with a `source.json`
 | west-window-2023 | thirdsphoto, CC BY 2.0 | the great window from below |
 | porta-especiosa-front-2026, -oblique-2026 | Kent Wang, CC BY 4.0 | the whole of it square on (3840 x 5120); from the north-east |
 | porta-especiosa-door-2019, -niche-left-2019, -niche-right-2019 | Daderot, public domain | first storey near |
+| digitarq-1225/cpf-nc-002-0040-000100-se-velha-north-side-porta-especiosa.jpg | the archive's terms, see its card | north side from the north-east and above, 1982-90: pediment whole, turrets, four stumps on top |
 | santa-clara-door-2023 | M. A. Garcia, CC BY 2.0 | the door square on |
 | santa-clara-arcade-2016, cloister-capital-2016 | GFreihalter, CC BY-SA 3.0 | the blind arcade; a doubled capital |
 | east-end-2026 | Kent Wang, CC BY 4.0 | apses, gallery, tower, dome, from the street to the north-east |

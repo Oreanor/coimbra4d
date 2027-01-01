@@ -36,10 +36,15 @@ test('the roofs of Rua de Santa Teresa stand as high as the laser of 2024 has th
 });
 
 test('every opening seen in Rua de Santa Teresa has its place in the wall', () => {
-  assert.deepEqual(rows(194, 0), [3]); assert.deepEqual(rows(2833, 0), [1, 3, 3]); assert.deepEqual(rows(3677, 0), [3, 3]); assert.deepEqual(rows(3680, 0), [2, 3, 3]); assert.deepEqual(rows(2454, 7), [1, 1, 1]); assert.deepEqual(rows(2728, 0), [4, 3]);
-  assert.deepEqual(rows(3834, 0), [0, 2]); assert.deepEqual(rows(4503, 0), [3]); assert.deepEqual(rows(4560, 0), [2]); assert.equal(rows(1568, 0).slice(1).every((n) => n === 5), true);
+  assert.deepEqual(rows(194, 0), [3]); assert.deepEqual(rows(2833, 0), [1, 3, 3]); assert.deepEqual(rows(3677, 0), [3]); assert.deepEqual(rows(3680, 0), [2, 3, 3]); assert.deepEqual(rows(2454, 7), [1, 1, 1]); assert.deepEqual(rows(2728, 0), [4, 3]);
+  assert.deepEqual(rows(3834, 0), [0, 2]); assert.equal(openings(new MeshKit(), house(4503), 2026).flatMap((w) => w.floors.flat()).length, 4); assert.deepEqual(rows(4560, 0), [2]); assert.equal(rows(1568, 0).slice(1).every((n) => n === 5), true);
 });
 
 test('the houses of Rua de Santa Teresa build at every distance', () => {
   for (const no of Object.keys(FLOOR).map(Number)) for (const detail of [0, 1, 2] as const) { const kit = new MeshKit(); buildHouse(kit, house(no), 2026, detail); const made = [...kit.finish().keys()]; assert.ok(made.length > 1, `no. ${no} at ${detail}`); assert.deepEqual(made.filter((m) => !PALETTE[m] && !AS[m]), [], `no. ${no}: finishes the palette does not know`); }
+});
+
+test('no volume has more storeys than its house, or its walls fall back to the windows of the town', () => {
+  for (const no of Object.keys(FLOOR).map(Number)) for (const p of plots[no].front?.profile?.parts ?? []) assert.ok((p.storeys?.length ?? 0) <= plots[no].floors, `no. ${no}: ${p.storeys?.length} storeys in a house of ${plots[no].floors}`);
+  const all = openings(new MeshKit(), house(1568), 2026); assert.equal(all[all.length - 1].floors.flat().length, 0, 'the west end of no. 1568 is blind');
 });

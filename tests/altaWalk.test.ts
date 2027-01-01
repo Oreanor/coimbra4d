@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { Solids } from '../lib/town/solids.ts';
 import { toLngLat } from '../lib/town/coordinates.ts';
 import type { Monument } from '../lib/town/city.ts';
+import { oldColumns } from '../lib/town/monuments/artesPlan.ts';
 import { altaWalk } from '../lib/town/monuments/altaWalk.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { MeshKit } from '../lib/town/build.ts';
@@ -36,8 +37,8 @@ test('Artes gallery is a floor with individual columns and a low ceiling', () =>
       }
     }
     // a column of the western side; between two of the southern
-    assert.ok(s.blocked(toLngLat(-21.54,year<1911?-55.3+6*38.6/13:-35.45-2.1),91.9,level));
-    assert.ok(!s.blocked(toLngLat(year<1911?21.3/14:0,-16.46),91.9,level));
+    assert.ok(s.blocked(toLngLat(-21.54,year<1911?-36+oldColumns(19.3,false)[6]:-35.45-2.1),91.9,level));
+    assert.ok(!s.blocked(toLngLat(0,-16.46),91.9,level));
   }
 });
 
@@ -227,11 +228,17 @@ test('The episcopal gate faces its own ten treads and keeps both jambs',()=>{
   assert.ok(yard.blocked(toLngLat(-2,-.18),91.7,level));
 });
 
-test('The late loggia has one unrailed courtyard bay, not an opening over the drop',()=>{
-  const l=scene('bishops-loggia',1777);
-  assert.equal(l.top(toLngLat(1.5,-4.2),level),null);
-  assert.ok(l.blocked(toLngLat(1.5,-.2),91.7,level));
-  assert.ok(l.blocked(toLngLat(-5,-4.2),91.7,level));
+test('The loggia opens to the court between its columns, never over the drop nor into the range behind it',()=>{
+  // (its walk lies 1.1 m over the floor of the forum: 91.1 here)
+  for (const year of [1777,1960,2026]) {
+    const l=scene('bishops-loggia',year);
+    for (const x of [0,2.8,-4.2]) assert.equal(l.top(toLngLat(x,-4.6),level),null,`${year}: bay at ${x}`);
+    assert.ok(l.blocked(toLngLat(1.4,-4.6),92.8,level),`${year}: a column`);
+    for (const x of [-10,0,9]) assert.ok(l.blocked(toLngLat(x,-.2),92.8,level),`${year}: the rail at ${x}`);
+    assert.ok(l.blocked(toLngLat(-10,-4.6),92.8,level),`${year}: the end of the northern range`);
+    // the two bays walled up in the 19th century, open again since the 1970s
+    assert.equal(l.blocked(toLngLat(-10,-2),92.8,level),year===1960,`${year}: the walled bays`);
+  }
 });
 
 test('No gallery through the screened bays of the Sé Nova cloister',()=>{
@@ -268,16 +275,20 @@ test('Joanina closes its basement on the downhill side without lifting the walke
   assert.equal(lib.top(toLngLat(-89.5,213),level),null);
 });
 
-test('Rua da Ilha runs between Casa da Cera and the return across the lane',async()=>{
-  for (const folder of ['y1777','y1873']){
+// Until ticket 1144 the lane was led west of the room, through the corner of the house on the square. Elsden's plan of the Press ground (about 1773) and the view of 1870 have it under the room.
+test('Rua da Ilha goes under the arch by the Old Cathedral',async()=>{
+  for (const [folder,id,from] of [['y1777','rua-da-ilha-1550',155],['y1873','rua-da-ilha',150]] as const){
     const t=await unpack(readFileSync(new URL('../public/'+folder+'/town.json.gz',import.meta.url)));
-    const s=new Solids(t);
-    for(let i=0;i<=60;i++){
-      const z=45+i/10,x=-135.15;
-      assert.equal(s.top(toLngLat(x,z),level),null,folder+' '+z);
+    const way=t.streets.find(s=>s.id===id); if(!way) continue; // the slices are still to be rebuilt
+    const s=new Solids(t),path=courseOf({...way,room:undefined}),street=()=>63.6;
+    for(let a=from;a<path.length-1;a+=.1){
+      const {x,z}=path.spot(a),p=toLngLat(x,z);
+      assert.equal(s.top(p,street),null,`${folder} ${a.toFixed(1)}`);
+      for(const y of [64,65.3]) assert.equal(s.blocked(p,y,street),false,`${folder} ${a.toFixed(1)} ${y}`);
     }
-    assert.ok(s.top(toLngLat(-133,47),level)!=null);
-    assert.ok(s.top(toLngLat(-137,49),level)!=null);
+    // the room is over the street, its two sides and the house on the square stand on the ground
+    assert.ok(s.blocked(toLngLat(-131.3,48.1),69,street));
+    for(const [x,z] of [[-130.3,46.4],[-137,49]]) assert.ok(s.top(toLngLat(x,z),street)!=null,`${folder} ${x} ${z}`);
   }
 });
 

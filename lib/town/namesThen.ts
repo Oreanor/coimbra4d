@@ -165,6 +165,8 @@ const THEN: Record<string, Then | readonly Then[]> = {
   'estalagem-da-donata': { until: 1850, name: { en: 'The Painter’s inn', pt: 'Estalagem do Pintor', ru: 'Постоялый двор Художника' } },
   // the old one only since the line into the town, October 1885
   'estacao-velha': { until: 1885, name: { en: 'Coimbra station', pt: 'Estação de Coimbra', ru: 'Вокзал Коимбры' } },
+  // the archive's and the photographers' name for the one of 1949
+  'city-stadium': { from: 1949, until: 2003, name: { en: 'Municipal Stadium', pt: 'Estádio Municipal', ru: 'Муниципальный стадион' } },
   'quinta-do-loreto': { until: 1900, name: { en: 'House at Loreto', pt: 'Casa do Loreto', ru: 'Дом в Лорету' } },
 };
 export const nameThen = (id: string, year: number) => {

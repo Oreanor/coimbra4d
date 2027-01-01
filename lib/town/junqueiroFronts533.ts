@@ -70,7 +70,7 @@ const fan=(f:Wall,u:number,half:number,a:number,b:number,transom:string,detail:n
 /** Thin slabs over windows. */
 const canopies=(f:Wall,us:readonly number[],half:number,y:number,stone:string)=>box(f,stone,...us.map(u=>[u-half,u+half,y,y+.1,0,.38] as const));
 /** The edge of the tiles over a wall, seen from below. */
-export const lip=(f:Wall,y:number,{out=.42,a=0,b=f.l}:{ out?:number; a?:number; b?:number }={})=>box(f,'tile',[a,b,y-.05,y+.07,.02,out]);
+export const lip=(f:Wall,y:number,{out=.42,a=0,b=f.l}:{ out?:number; a?:number; b?:number }={})=>box(f,'capTile',[a,b,y-.05,y+.07,.02,out]);
 /** A strip of tiles or stone laid along a sloping line, and a board splayed under an eave. */
 export const raked=(f:Wall,material:string,[a,p]:[number,number],[b,q]:[number,number],t:number,d0:number,d1:number)=>{
   const {kit}=f,up=f.at(0,1,0).sub(f.at(0,0,0)),along=f.at(1,0,0).sub(f.at(0,0,0)),no=(v:typeof up)=>v.clone().negate();kit.material=material;

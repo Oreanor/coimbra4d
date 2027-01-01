@@ -21,6 +21,8 @@ export type Named = {
   name?: import('../../src/i18n/languages.ts').Localized;
   approximate?: boolean;
   needsModel?: boolean;
+  /** it came and went before the year that is shown: its first year and its last */
+  bygone?: import('../../lib/town/markers').Bygone;
   /** no landmark: its plate is there only when one is near */
   near?: boolean;
   /** what it was called in the year that is shown, where that is not what it is called today */

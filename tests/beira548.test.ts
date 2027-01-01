@@ -8,6 +8,7 @@ import { beira548Seeds } from '../lib/town/beira548.ts';
 import { todayOutlines } from '../scripts/town/seen.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 import type { House } from '../lib/town/city.ts';
+import { gardenPoints } from './gardenPoints.ts';
 
 // The records themselves, laid over the last baked snapshot: the test does not wait for a new bake.
 const baked = new Map<number, House>(JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses.map((h: House) => [h.seed, h]));
@@ -39,12 +40,12 @@ test('fourteen fronts are on record, built at every level close to their plots',
   for (const no of [...fronts, 724, 368, 3156, 3216, 4048, 4360, 4634, 7674, 8111, 8169]) for (const detail of [0, 1, 2] as const) {
     const h = of(no), kit = new MeshKit(); buildHouse(kit, h, 2026, detail);
     assert.equal(h.front?.from, 2026, `nº ${no}`);
-    const xs = h.outline!.map(p => p[0]), zs = h.outline!.map(p => p[1]);
+    const xs = h.outline!.map(p => p[0]), zs = h.outline!.map(p => p[1]), garden = gardenPoints(h, detail);
     for (const [key, g] of kit.finish()) {
       const p = g.getAttribute('position');
       for (let i = 0; i < p.count; i++) {
         const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
-        assert.ok(Number.isFinite(x + y + z), `${no} ${key}`);
+        assert.ok(Number.isFinite(x + y + z), `${no} ${key}`); if (garden.has(key, x, z)) continue;
         assert.ok(x > Math.min(...xs) - 2.6 && x < Math.max(...xs) + 2.6 && z > Math.min(...zs) - 2.6 && z < Math.max(...zs) + 2.6, `${no} ${key} level ${detail}: ${x} ${z}`);
       }
     }
@@ -54,8 +55,8 @@ test('fourteen fronts are on record, built at every level close to their plots',
 test('the roofs rise to the laser of 2024', () => {
   // 3031 with its clay finials: they stand .85 m over the ridge, which the laser gives at 34.4.
   for (const [no, top] of [[1609, 35.4], [3859, 34.9], [2371, 35], [4604, 26.5], [3031, 35.25], [2692, 34.4], [2817, 34.4], [3235, 32.3], [780, 45.1], [1135, 45.2], [724, 96], [368, 100.1], [3216, 32.1], [7996, 24.2]] as const) {
-    const kit = new MeshKit(); buildHouse(kit, of(no), 2026, 0);
-    let high = -Infinity; for (const g of kit.finish().values()) { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) high = Math.max(high, p.getY(i)); }
+    const kit = new MeshKit(), garden = gardenPoints(of(no), 0); buildHouse(kit, of(no), 2026, 0);
+    let high = -Infinity; for (const [name, g] of kit.finish()) { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (!garden.has(name, p.getX(i), p.getZ(i))) high = Math.max(high, p.getY(i)); }
     assert.ok(Math.abs(high - top) < .8, `nº ${no}: ${high.toFixed(2)} against ${top}`);
   }
 });

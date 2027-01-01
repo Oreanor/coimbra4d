@@ -23,12 +23,9 @@ export function cuts(year:number) {
 // North garden entrance on the open side of the former dormitory.
 // Interpolate the lost apron between street paving and the pool bridge.
 export function gardenSteps(year:number) {
-  const end=year<1957?-38.85:-34.9;
-  if (year>=1957) return Array.from({length:12},(_,i) => [
-    i===0?-57.05:-56.5+(i-1)*.49,
-    i===11?end+.05:-56.5+i*.49,
-    24.16+(11-i)*.172,
-  ] as const);
+  // Since 1957 the garden has its own round steps, mangaFrame.ts.
+  if (year>=1957) return [];
+  const end=-40.1;
   return Array.from({length:10},(_,i) => [
     i===0?-55.42:i===9?-47.4:-54.8+(i-1)*.52,
     i===9?end+.05:i===8?-47.4:-54.8+i*.52,

@@ -4,6 +4,7 @@ import type { Hole, Look } from './houses.ts';
 import { facade, strip, type Plan } from '../../src/world3d/landmarks/parts.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { boards, d, plain, roll, w } from './flores483.ts';
+import { band, curve, level, raised } from './evenBand.ts';
 
 // The block between Rua Simões de Castro and Rua Mário Pais, and nº 27–33 of Rua João de Ruão, 2026.
 // Fronts off the Street View of September 2026, each frame laid flat on its wall, heights tied to the laser of 2024.
@@ -167,9 +168,8 @@ const fronts=new Map<number,Front>([
       // Broad pilaster at the right, the parapet of the bay with its curved head, the ledge of the flat behind.
       f.block(10.12,f.l,y,y+13.35,0,.12);
       const head=(u:number)=>u<1 ? 12.85-.45*Math.sin(u*Math.PI/2)**2 : u<1.6 ? 12.4+.4*Math.sin((u-1)/.6*Math.PI/2)**2 : u<3 ? 12.8 : u<3.6 ? 12.8-.4*Math.sin((u-3)/.6*Math.PI/2)**2 : 12.4+.45*Math.sin((u-3.6)/(a-3.6)*Math.PI/2)**2;
-      const n=detail ? 8 : 24;
-      for(let i=0;i<n;i++) { const u0=a*i/n, u1=a*(i+1)/n, v=y+head((u0+u1)/2);
-        kit.material='wall'; f.slab(u0,u1,y+11.3,v-.1,-.2,.02); kit.material='white'; f.slab(u0,u1,v-.1,v,-.24,.08); }
+      const top=curve(0,a,detail ? 10 : 30,u=>y+head(u));
+      kit.material='wall'; band(kit,f,level(top,y+11.3),raised(top,-.1),-.2,.02); kit.material='white'; band(kit,f,raised(top,-.1),top,-.24,.08);
       kit.material='wall'; f.slab(b,10.12,y+11.3,y+12.2,-.2,.02);
       kit.material='white'; f.slab(.1,10.3,levels[3]+2.6,levels[3]+2.76,-1.4,-.6);
       // The arched frame of the door and the frame of the shop.
@@ -429,7 +429,7 @@ export function dress(h:House,look:Look,front:Front|undefined):Look {
       if(front.parts==='front') { const o=ring[0], q=ring[1], m=f.at(0,0,0), l=Math.hypot(q[0]-o[0],q[1]-o[1]); if(Math.abs((m.x-o[0])*(q[1]-o[1])-(m.z-o[1])*(q[0]-o[0]))/l>.2) return; }
       const levels=[...heights];
       const side=(k:number):Wall=>{
-        const wall=wallOf(f.kit,ring,k); if(!front.follow || !settled) return wall;
+        const wall=wallOf(f.kit,ring,k); if(!front.follow || front.parts || !settled) return wall;
         const sunk=levels.map(v=>v-settled(k,v)); if(sunk.every(v=>v<.005)) return wall;
         const at=(v:number)=>{ let i=0; while(i+1<levels.length && v>levels[i+1]-.35) i++; return v-sunk[i]-(top-settled(k,top)-sunk[i])*Math.min(1,Math.max(0,v-top+1)); };
         return {...wall,level:at,block:(a,b,c,e,...more)=>wall.block(a,b,at(c),at(e),...more),slab:(a,b,c,e,...more)=>wall.slab(a,b,at(c),at(e),...more),panel:(a,b,c,e,...more)=>wall.panel(a,b,at(c),at(e),...more)};

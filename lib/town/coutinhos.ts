@@ -27,7 +27,8 @@ function survey(h:House){
   if(!lot || !h.outline || h.streetWalls || h.lidar?.parts || h.front?.profile) return;
   const [id,floor,n,r]=lot;
   // 265 has three storeys before 1880. Snapshots baked before ticket 377 still say two.
-  if(!onFloor(h,floor) || (h.floors!==n && !(id===265 && (h.floors===2 || h.floors===3))) || h.outline.length!==r.length ||
+  // (2811 stands on the square at 59.0 since ticket 1181, seVelha1960.ts)
+  if(!onFloor(h,floor) && !(id===2811 && onFloor(h,59)) || (h.floors!==n && !(id===265 && (h.floors===2 || h.floors===3))) || h.outline.length!==r.length ||
     r.some(([x,z],i)=>h.outline![i][0]!==x || h.outline![i][1]!==z))return;
   if(id===265 && (h.courts?.rings.length!==1 ||
       JSON.stringify(h.courts.rings[0])!=='[[-164.7,-45],[-165.9,-51.4],[-163,-51.9],[-161.8,-45.6]]'))return;

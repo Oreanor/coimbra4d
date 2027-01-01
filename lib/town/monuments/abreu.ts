@@ -18,9 +18,9 @@ const DECK = 4.9, RAIL = 6.1, EAVES = 7.5, TOP = 9.3;
 
 const abreuMirante: Builder = (kit, _it, ground, detail: Detail) => {
   const f = facade(kit, 0, 0, 0, 1), low = footOf(ground, [L, -DEEP, R, 0]), m = (A + B) / 2, half = (B - A) / 2, { at, block, panel } = f;
-  // the blank walls, rough under the terraces
+  // the blank walls, rough under the terraces; the middle one is the darkest thing on the photograph of 1860, pale only at its two edges
   kit.material = 'wallRough'; block(L, A, low, DECK, -DEEP, -0.12); block(B, R, low, DECK, -DEEP, -0.12);
-  kit.material = 'limeGrey'; block(A, B, low, EAVES, -DEEP, 0);
+  kit.material = 'rubbleDark'; block(A, B, low, EAVES, -DEEP, 0);
   // the gable over the storey, before and behind
   for (const [z, s] of [[0, 1], [-DEEP, -1]]) kit.tri(at(A, EAVES, z), at(B, EAVES, z), at(m, TOP, z), v3(0, 0, s));
   // two slopes of tiles, a hand beyond the walls

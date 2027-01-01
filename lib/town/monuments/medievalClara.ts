@@ -2,6 +2,7 @@ import { boxFaces, courtFaces, facade, turned } from './medievalKit.ts';
 import { cloister, flat, hole, hood, pierced, props, rose, string, tiled, under, wing, type Box } from './medievalParts.ts';
 import { within } from './medievalVolumes.ts';
 import { claraVelhaRuin } from './claraVelhaRuin.ts';
+import { YEARS as HALF_BURIED, claraVelha1960 } from './claraVelha1960.ts';
 import { claraVelhaThen, claraVelhaToday } from './claraVelhaToday.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 
@@ -21,11 +22,13 @@ export const santaClaraVelha: Builder = (own, it, land, detail, year) => {
   const w = within('santaClaraVelha', own, it, land), { kit } = w, asked = it.look?.flooded, deep = it.floor === undefined ? asked === true ? 6 : Number(asked) || 0 : 0, ground = deep ? (x: number, z: number) => w.ground(x, z) + deep : w.ground;
   const foot = Math.min(under(ground, [-HALF, -61, HALF, 0]), -1), silt = ground(0, 1.5);
   if (year===2026 && it.id==='santa-clara-velha') return claraVelhaToday(kit,foot,detail);
+  // roofed and mended, half in the earth, until the dig
+  if (year >= HALF_BURIED[0] && year < HALF_BURIED[1]) return claraVelha1960(kit, foot, ground, detail);
   // a farm, broken and walled up, until the works of 1934-35; what stood so already in 1777 is not known
   if (year >= 1840 && year < 1935) claraVelhaRuin(kit, foot, silt, detail, year);
   else claraVelhaThen(kit, foot, silt, detail);
   // no water round it: a field on the south and a walled garden on the north on every view of 1855-1935; the marsh of the lost convent was to be filled
-  // by the lease of 1770, and the pool of the postcards came with the works of 1934-35 (dossiers/santa-clara-velha-ruin.md)
+  // by the lease of 1770, and the ditch and the pool of the postcards came with the works of 1934-35: claraVelha1960.ts (dossiers/santa-clara-velha-ruin.md)
 };
 /** The great cloister as it was dug up in 1995-2000 (the survey after the dig, in Alarcão 2022, Coimbra em 1537, fig. 4; walks of 54, 54, 49 and 46 m, 3.6 m wide: Cruz 2011, p. 59): its garth, squared, and the walls behind its walks. */
 const GARTH: Box = [16, -50, 52.4, -5.2], WALK = 4.4, SOUTH = 67.7;

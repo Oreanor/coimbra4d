@@ -3,13 +3,29 @@
   "priority": "low",
   "title": "Найти место: тюрьма Aljube, мясная лавка университета, постоялые дворы, приют, причалы, три фабрики",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Это поиск, без места не строить. Aljube: напротив епископского дворца, с XVI века до середины XIX. Постоялый двор 1610 года на Rua da Sofia, другие у Paço do Conde и на Arnado. Roda dos expostos: Travessa de Montarroio, 1712–1863. Причалы Ameias и Cerieiro у моста, стены найдены раскопками. Фабрики: трикотажная Lima 1907 у газгольдера, кожевенная, фарфоровая 1924.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170903/https://acercadecoimbra.blogs.sapo.pt/coimbra-cadeias-que-aqui-existiram-60665\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171231/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-prisoes-que-aqui-existiram-87135\n• Jorge de Alarcão, Coimbra no século XVII: figuras e factos memorandos (Lápis de Memórias, 2024)\n• Jorge de Alarcão, Coimbra, o ressurgimento da cidade em 1537 (IUC, 2022)\n• Universidade de Coimbra - Alta e Sofia, candidatura a Património Mundial, livro 1, pp. 40-45 - https://www.uc.pt/site/assets/files/2252590/l1_candidatura.pdf\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171238/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-as-suas-estalagens-48892\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614171358/https://acercadecoimbra.blogs.sapo.pt/coimbra-estalagens-coimbras-e-do-seu-149578",
+  "state": 2,
+  "owner": "Claude · пины и перелёт",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v72. Исполнителю: закрыть · Claude · пины и перелёт. Обзор: sites/coimbra-timeline/dossiers/places-1133.md.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:44.667Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T12:55:03.768Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T16:12:15.775Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T17:14:18.546Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T17:48:57.289Z"
     }
   ],
   "parent": 343,
@@ -48,7 +64,33 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:49.683Z",
       "text": "Ещё источники:\n• Christopher Gaspar, O Património Industrial na Baixa de Coimbra: 3 casos de edifícios fabris devolutos (dissertação, UC, 2013) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/24313\n• A Área Industrial Loreto-Pedrulha - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/36011"
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T12:55:03.768Z",
+      "text": "Беру, правила v71. Поиск места по источникам: сначала библиотека и готовые карточки (приют и постоялый двор Донаты уже есть), затем блоги, диссертации и планы."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T16:12:15.775Z",
+      "text": "Девять из десяти рассказов проверены на экране, все открываются. Передаю на ревью."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T16:17:10.160Z",
+      "text": "Уточнение к сдаче: двор Мармелейру не просто не снят, его табличка не появляется ни в одном срезе. То же у santa-cristina (933–987) и casa-da-ilha (1935–1959). Как показывать такие места, спросил у ревьюера."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T17:14:18.546Z",
+      "text": "Принято, правила v72. Десять мест: положение сверил с планами 1772, 1845 и 2013 годов, факты с Lopes, Loureiro и Gaspar, расхождений нет. Девять рассказов открываются, у двора Мармелейру показ решён в №1299. Тесты 27 из 27. Карточки можно забирать в коммит. Три пожелания к тексту в обзоре. Обзор: sites/coimbra-timeline/dossiers/places-1133.md."
+    },
+    {
+      "author": "Claude · пины и перелёт",
+      "date": "2027-01-01T17:48:57.289Z",
+      "text": "Закрываю после «Принято», первый проход. Файлы ждут коммита."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · пины и перелёт"
 }

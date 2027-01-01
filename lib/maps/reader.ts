@@ -6,6 +6,7 @@ import type { Relief } from '../town/relief.ts';
 import type { Yards } from '../town/yards.ts';
 import { decode, type MapIndex } from './format.ts';
 import { mapBytes } from './stream.ts';
+import { mapFile } from './file.mjs';
 
 type Job = { resolve: (value: unknown) => void; reject: (error: Error) => void };
 export type MapStart = Pick<MapIndex, 'land' | 'relief' | 'yards'> & { index: string };
@@ -47,7 +48,7 @@ export class MapReader {
   readonly chart: Promise<Yards | null>;
 
   constructor(start: MapStart, year: number, grid: number, here: (path: string) => string, town: boolean) {
-    this.url = key => here('/maps/' + key + '.bin');
+    this.url = key => here(mapFile(key));
     this.land = start.land;
     this.index = town ? this.read<MapIndex>(start.index).then(index => {
       if (index.year !== year || index.grid !== grid) throw new Error('Wrong map index');
@@ -81,7 +82,7 @@ export class MapReader {
   async block(key: string) {
     const index = await this.index;
     if (!index) throw new Error('No map index');
-    return this.read<Record<string, Built>>(index.blocks[key]);
+    return this.read<Record<string, Built>>(index.blocks[key], index.pieces?.[key]);
   }
 
   private worker() {
@@ -96,17 +97,21 @@ export class MapReader {
     worker.onmessageerror = worker.onerror = () => this.close();
     return worker;
   }
-  private async read<T>(key: string): Promise<T> {
+  private async load(key: string) {
+    const response = await fetch(this.url(key), { signal: this.stop.signal });
+    if (!response.ok) throw new Error('Map ' + key + ' HTTP ' + response.status);
+    return [key, await response.arrayBuffer()] as const;
+  }
+  /** `pieces` belong to the squares of this file and are put into them by the worker. */
+  private async read<T>(key: string, pieces: string[] = []): Promise<T> {
     if (!key) throw new Error('Missing map entry');
     const { signal } = this.stop;
     signal.throwIfAborted();
     const id = this.counter++, worker = this.pool[id % 2] ?? this.worker();
-    const response = await fetch(this.url(key), { signal });
-    if (!response.ok) throw new Error('Map ' + key + ' HTTP ' + response.status);
-    const file = await response.arrayBuffer();
+    const [[, file], ...more] = await Promise.all([key, ...pieces].map(it => this.load(it)));
     signal.throwIfAborted();
     return new Promise<unknown>((resolve, reject) => {
-      worker.postMessage({ id, file }, [file]);
+      worker.postMessage({ id, file, more }, [file, ...more.map(([, it]) => it)]);
       this.jobs.set(id, { resolve, reject });
     }) as Promise<T>;
   }

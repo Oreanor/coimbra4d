@@ -25,7 +25,7 @@
   <select id="ticketPriority" aria-label="Приоритет"><option value="">Все приоритеты</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option></select>
   <button id="reset" hidden>Сбросить</button>
 </div>
-<div id="split">
+<div id="split" hidden>
   <div id="sidebar">
     <div class="treeHead"><b>Этапы</b><span id="resultCount"></span>
       <button id="collapse" title="Свернуть все этапы" aria-label="Свернуть все этапы"><svg viewBox="0 0 24 24"><path d="m7 4 5 5 5-5m-10 16 5-5 5 5"/></svg></button>
@@ -34,7 +34,7 @@
   </div>
   <article id="detail" aria-label="Выбранный тикет"></article>
 </div>
-<div id="lanes" hidden></div>
+<div id="lanes"></div>
 <div id="stats" hidden>
   <div class="dayBar">
     <button id="dayBack" aria-label="Предыдущий день">‹</button>

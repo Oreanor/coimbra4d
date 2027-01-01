@@ -9,6 +9,8 @@ import { romalRange } from './hospitalRomal.ts';
 // Local +x points north along the shops. The two present frontages (30.4 m together) are one
 // building. The 1779 survey is MNMC portugal-149/146/148. Sheets 145 and 147 show a proposal.
 // See sites/coimbra-timeline/dossiers/hospital-real.md for the fitting and uncertain dates.
+// The two storeys over the north wing came after about 1950: the card Hilda 19 (delcampe-441546095) and alta-353 still show it low. The court was roofed by then or later; no date is known.
+const RAISED = 1961;
 const W = 15.2, CHAPEL = -4.25, BACK = -22.8, COURT = -10, SIDE = 5.15, PASSAGE = -7;
 const old: Skin = { wall: 'limeOld', trim: 'stoneOld', roof: 'tileOld' };
 const late: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
@@ -98,7 +100,7 @@ function throughWay(f: Facade, gate: Opening, foot: number, detail: Detail) {
 // The south block has the chapel and three little arched lights above, later blocked.
 // Between the two larger balcony doors was a solid pier. The shop entrances changed often.
 function squareFront(kit: MeshKit, ground: Ground, foot: number, detail: Detail, year: number) {
-  const early = year < 1750, shops = year >= 1790, high = year >= 1940, skin = shops ? late : old;
+  const early = year < 1750, shops = year >= 1790, high = year >= RAISED, skin = shops ? late : old;
   const f = facade(kit, 0, 0, 0, 1), eaves = early ? 6.15 : year === 2026 ? 13.36 : high ? 12.63 : 7.72;
   const gate = opening(early ? 8.15 : shops ? 4.65 : 3.92, early ? 1.35 : high ? 1.25 : 1.06, 0.16, high ? 2.99 : 2.45, high ? 0 : early ? 0.33 : 0.27);
   const chapelDoors = early ? [-6.15] : high ? [-14.14, -12.21, -10.28, -7.76, -5.84] : [-12.1, -6.18];
@@ -206,7 +208,7 @@ function chapelDoor(kit: MeshKit) {
 /** The courtyard changes from three arcaded sides to two, with the north return built in.
  * The 1779 stair comes up against the back of the street range. */
 function court(kit: MeshKit, skin: Skin, foot: number, gate: Opening, detail: Detail, year: number) {
-  const early = year < 1750, covered = year >= 1940, rise = 3.52;
+  const early = year < 1750, covered = year >= RAISED, rise = 3.52;
   const mid = (BACK + COURT) / 2, deep = (COURT - BACK) / 2;
   const face = facade(kit, 0, COURT, 0, -1), l = facade(kit, -SIDE, mid, 1, 0), r = facade(kit, SIDE, mid, -1, 0);
   const passage = facade(kit, 0, PASSAGE, 0, -1);
@@ -423,7 +425,7 @@ function rearLane(kit: MeshKit, foot: number, detail: Detail) {
 }
 
 export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
-  const foot = footOf(ground, [-W, BACK, W, 0]), early = year < 1750, high = year >= 1940;
+  const foot = footOf(ground, [-W, BACK, W, 0]), early = year < 1750, high = year >= RAISED;
   const { gate, eaves, skin } = squareFront(kit, ground, foot, detail, year);
   const chapel = 11.98, left = early ? 6.55 : 7.2, right = early ? 6.55 : 9.97;
   // Tiled ranges. No wall across the entrance, the yard or either open gallery.
@@ -432,7 +434,18 @@ export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
   // The upper chapel door opens into the north return of the gallery. Keep its landing free.
   const chapelEnd = facade(kit, CHAPEL, 0, 1, 0);
   kit.material = skin.wall;
-  chapelEnd.panel(0, -COURT, left, chapel, 0);
+  // The card Hilda 19 (about 1950) looks over the low roof at this wall: two small windows, a lip of tiles and a light in the gable. Since when is not known.
+  if (year >= 1900 && !high) {
+    course(chapelEnd, 0, -COURT, left, chapel, [2.9, 7.4].map(u => opening(u, 0.42, 10.28, 11.3)), skin, detail, 'window');
+    if (detail < 2) {
+      kit.material = skin.roof;
+      kit.quad(chapelEnd.at(0, chapel + 0.12, 0), chapelEnd.at(-COURT, chapel + 0.12, 0), chapelEnd.at(-COURT, chapel - 0.06, 0.34), chapelEnd.at(0, chapel - 0.06, 0.34), UP);
+      kit.material = skin.trim; chapelEnd.block(0, -COURT, chapel - 0.16, chapel - 0.06, 0, 0.3);
+      chapelEnd.block(4.56, 5.44, chapel + 0.5, chapel + 1.36, 0, 0.05);
+      kit.material = 'glass'; chapelEnd.panel(4.68, 5.32, chapel + 0.62, chapel + 1.24, 0.06);
+      if (!detail) { kit.material = 'white'; chapelEnd.panel(4.98, 5.02, chapel + 0.62, chapel + 1.24, 0.075); chapelEnd.panel(4.68, 5.32, chapel + 0.91, chapel + 0.95, 0.075); }
+    }
+  } else chapelEnd.panel(0, -COURT, left, chapel, 0);
   facade(kit, -8.42, 0, 1, 0).panel(-PASSAGE, -COURT, foot, left, 0);
   front(facade(kit, 0, COURT, 0, -1), -CHAPEL, W, left, chapel,
     [window(9.43, 1.21, 0.41)], skin, detail, { n: 2 });
@@ -502,7 +515,7 @@ export const hospitalRear: Builder = (kit, it, ground, detail, year) => {
   // Snug angled service block. Dimensions in this range's frame, not the street front's.
   const a: [number, number] = [17.25, 0], b: [number, number] = [9.85, -16.35];
   const c: [number, number] = [1.6, -13.5], d: [number, number] = [7.95, 0];
-  const h = floor + (year >= 1940 ? 5.26 : 4.78);
+  const h = floor + (year >= RAISED ? 5.26 : 4.78);
   const polygon = [a, b, c, d];
   for (let i = 0; i < 4; i++) {
     const { f, half } = wallFace(kit, polygon[i], polygon[(i + 1) % 4]);
@@ -523,7 +536,7 @@ export const hospitalRear: Builder = (kit, it, ground, detail, year) => {
   kit.material = 'limeCream';
   facade(kit, 0, -0.18, 0, -1).panel(-7.95, 5.3, foot, floor + 3.78, 0);
   kit.material = 'stone'; end.block(-5.3, 7.95, floor + 3.78, floor + 3.96, -0.19, 0.15);
-  if (year >= 1940) {
+  if (year >= RAISED) {
     kit.material = 'lead';
     kit.quad(v3(-5.3, floor + 3.92, 0), v3(7.95, floor + 3.92, 0), v3(1.6, floor + 4.49, -13.5), v3(-5.3, floor + 4.49, -13.5), UP);
   }

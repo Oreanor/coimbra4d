@@ -18,23 +18,26 @@ export const part = (ring, edges, base, storeys, ridge, planes, more = {}) => ({
 /** Left corner of each front on the map, and the number of its corners: a later survey is never overwritten. */
 const mapped = { 3784: [670.1, -218.7, 6], 3928: [674.6, -195.9, 4], 1922: [678.3, -210, 4], 3567: [681.2, -188.8, 6], 4249: [701.6, -220.5, 4], 4041: [691.1, -194.9, 4], 4230: [713, -200.9, 4], 2517: [677.8, -160.7, 8], 2708: [697, -187.7, 10] };
 
-/** The corner of nº 16 is round: five short walls of one arc in place of the two chamfers of the map. */
+/** The corner of nº 16 is round: five walls of one arc in place of the two chamfers of the map. The second and the last are as wide as the two windows in it. */
+const ROUND = [0, .65, 1.9, 3.03, 4.15, 5.4].map(s => s / 5.4);
 function rounded(v) {
   const [a, b] = [v[3], v[4]], [c, d] = [v[0], v[1]], f = frame(a, b), g = frame(c, d), det = f.t[0] * g.t[1] - f.t[1] * g.t[0];
   const s = ((c[0] - a[0]) * g.t[1] - (c[1] - a[1]) * g.t[0]) / det, top = [a[0] + f.t[0] * s, a[1] + f.t[1] * s], T = 4;
   const from = [top[0] - f.t[0] * T, top[1] - f.t[1] * T], turn = Math.acos(f.t[0] * g.t[0] + f.t[1] * g.t[1]), R = T / Math.tan(turn / 2), o = [from[0] + f.m[0] * R, from[1] + f.m[1] * R];
-  const q = [from[0] - o[0], from[1] - o[1]], way = Math.sign(det), arc = Array.from({ length: 6 }, (_, i) => { const k = way * turn * i / 5, cs = Math.cos(k), sn = Math.sin(k); return [cent(o[0] + q[0] * cs - q[1] * sn), cent(o[1] + q[0] * sn + q[1] * cs)]; });
+  const q = [from[0] - o[0], from[1] - o[1]], way = Math.sign(det), arc = ROUND.map(s => { const k = way * turn * s, cs = Math.cos(k), sn = Math.sin(k); return [cent(o[0] + q[0] * cs - q[1] * sn), cent(o[1] + q[0] * sn + q[1] * cs)]; });
   return [arc[5], v[1], v[2], v[3], ...arc.slice(0, 5)];
 }
 
 const HOUSES = {
-  3784: v => { const r = rounded(v), f = frame(r[0], r[1]), n = frame(r[3], r[4]), e = frame(r[1], r[2]), at = p => moved(p, v[0], r[0]);
-    return { ring: r, wall: 'white', floors: 2, parts: [part(r, r.map((_, i) => i), 89.34, [2.35, 5.71], 100.6, [[.2728, .5958, 100.01], [.4605, -.3618, 97.35], [-.4191, -.4822, 102.7], [.52, .06, 97.35]].map(at),
+  3784: v => { const r = rounded(v), f = frame(r[0], r[1]), n = frame(r[3], r[4]), e = frame(r[1], r[2]),
+      // the eaves run level round the corner, so each wall has a slope square to it: foot of the slope and its pitch
+      slope = (foot, pitch) => (p, i) => { const { m } = frame(p, r[(i + 1) % r.length]); return [cent(m[0] * pitch), cent(m[1] * pitch), cent(foot - pitch * (m[0] * (p[0] - r[0][0]) + m[1] * (p[1] - r[0][1])))]; };
+    return { ring: r, wall: 'white', floors: 2, parts: [part(r, r.map((_, i) => i), 89.34, [2.35, 5.71], 100.6, r.map((p, i) => slope(...i === 1 ? [97.4, .65] : i === 2 ? [97.8, .7] : [97.4, .6])(p, i)),
       // the third one is known from the laser only
-      { caps: [dormer(f, 2.6, 1.5, .9, 3.4, 99.05, .7), dormer(n, 4.7, 1.5, .9, 3.4, 99.1, .7), dormer(e, 4.3, 1.9, .5, 3, 99.05, .65)] })] }; },
+      { caps: [dormer(f, 2.67, 1.2, .3, 3, 98.85, .65), dormer(n, 4.6, 1.8, .3, 3, 98.75, .8), dormer(e, 4.3, 1.9, .5, 3, 99.05, .65)] })] }; },
   3928: v => ({ wall: 'limeCream', floors: 4, parts: [part(v, [0, 1, 2, 3], 86.7, [3.05, 3.2, 3.2, 3.23], 102.76, [[-.3715, .1821, 99.38], [.4159, -.208, 106.52]])] }),
-  1922: v => { const f = frame(v[0], v[1]);
-    return { wall: 'white', floors: 4, parts: [part(v, [0, 1, 2, 3], 86.3, [2.7, 2.8, 2.7, 2.51], 100.9, [[-.3571, .1599, 104.27], [.2795, -.2337, 97.94]], { caps: [chimney(f, 6.7, 8.4, 1.6, 3.1, 101.35), chimney(f, 3.2, 4.3, 10.9, 12.6, 101.75)] })] }; },
+  1922: v => { const f = frame(v[0], v[1]), s = frame(v[3], v[0]);
+    return { wall: 'white', floors: 4, parts: [part(v, [0, 1, 2, 3], 86.3, [2.7, 2.8, 2.7, 2.51], 100.9, [[-.3571, .1599, 104.27], [.2795, -.2337, 97.94]], { caps: [chimney(f, 6.7, 8.4, 1.6, 3.1, 101.35), chimney(s, 5.03, 5.77, .02, .76, 101.75)] })] }; },
   3567: v => { const f = frame(v[0], v[1]), a = .485;
     return { wall: 'limeDamask', floors: 2, parts: [part(v, [0, 1, 2, 3, 4, 5], 85.7, [4.7, 5.75], 99.2, [[cent(f.m[0] * a), cent(f.m[1] * a), 96.06], [.3492, -.2377, 102.38]], { caps: [1.95, 4.95, 7.9].map(u => dormer(f, u, 1.7, .5, 4.4, 97.5, .7)) })] }; },
   4249: v => ({ wall: 'limeOld', floors: 1, parts: [part(v, [0, 1, 2, 3], 87.05, [2.35], 90.25, [[.1384, -.039, 89.37]])] }),

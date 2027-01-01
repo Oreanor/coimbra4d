@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import type { House, P } from '../lib/town/city.ts';
-import { movedIn, setBack1162, setBackSeeds } from '../lib/town/setBack1162.ts';
+import { BACK, movedIn, setBack1162, setBackSeeds } from '../lib/town/setBack1162.ts';
 import { buildHouse, surveyedPlot } from '../lib/town/houses.ts';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 
@@ -32,8 +32,14 @@ test('the roof stays at its heights over the walls that moved', { skip: !built }
     const h = of(seed), now = setBack1162(h), was = h.front?.profile, is = now.front?.profile, at: P = [h.outline![0][0] + 4, h.outline![0][1] + 3];
     const pairs = was?.measured ? [[was.measured.roof.slopes, was.measured.outline[0], is!.measured!.roof.slopes, is!.measured!.outline[0]] as const]
       : (was?.parts ?? []).map((p, i) => [p.planes!, p.ring[0], is!.parts![i].planes!, is!.parts![i].ring[0]] as const);
-    for (const [a, o, b, q] of pairs) a.forEach((s, i) => assert.ok(Math.abs(height(s, o, at) - height(b[i], q, at)) < .01, `${seed} ${i}`));
+    for (const [a, o, b, q] of pairs) a.forEach((s, i) => assert.ok(BACK[seed].slope && (i === 0 || !s[0] && !s[1]) || Math.abs(height(s, o, at) - height(b[i], q, at)) < .01, `${seed} ${i}`));
   }
+});
+test('the roof of the double house ends level over its front, near the line of the laser', { skip: !built }, () => {
+  const { front, outline } = setBack1162(of(250078415)), [a, b] = outline!, [slope] = front!.profile!.measured!.roof.slopes, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [left, right] = [height(slope, a, a), height(slope, a, b)], in3: P = [a[0] - (a[1] - b[1]) / l * 3, a[1] - (b[0] - a[0]) / l * 3];
+  assert.ok(Math.abs(left - right) < .02, `${left} ${right}`); assert.ok(Math.abs(left - 100.6) < .2);
+  assert.ok(Math.abs(height(slope, a, in3) - 101.6) < .2, String(height(slope, a, in3))); // the median of the laser three metres in
 });
 test('the new walls meet the corners of the neighbours and each other', { skip: !built }, () => {
   const wall = (seed: number): [P, P] => { const o = setBack1162(of(seed)).outline!; return [o[0], o[1]]; };

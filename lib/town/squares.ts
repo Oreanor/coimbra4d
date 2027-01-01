@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
 import type { Ground, Town as TownData } from './city.ts';
-import { frameOf, groundFrom } from './build.ts';
+import { frameOf, groundFrom, type Builder as Draw } from './build.ts';
 import { collectFlows, type Flow } from './flow.ts';
 import { buildTypicalHouse } from '../architecture/index.ts';
 import { buildHouse } from './houses.ts';
@@ -368,12 +368,12 @@ export class Builder {
         else kit.tiled(() => buildHouse(kit, house, town.year, detail, ground));
       });
     }
-    const it = town.monuments[n - town.houses.length], draw = it.blocks ? drawStructure : MONUMENTS[it.kind];
+    const it = town.monuments[n - town.houses.length], draw: Draw | undefined = it.blocks ? drawStructure : MONUMENTS[it.kind];
     if (!draw) return void this.troubles.add(`no drawing for ${it.kind}`);
     const own = new MeshKit(), to = frameOf(it.at, it.turn, it.floor), turn = new THREE.Matrix3().setFromMatrix4(to);
     const v = new THREE.Vector3(), normal = new THREE.Vector3();
     if (!detail) collectFlows(own, flows, to);
-    this.attempt(() => draw(own, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year));
+    this.attempt(() => draw(own, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year, { streets: town.streets, quarters: town.quarters, ground }));
     const held: Held[] = [], plain: Held[] = [], corner = (k: number, list: readonly number[]) => new THREE.Vector3().fromArray(list, k).applyMatrix4(to);
     for (const [name, list] of listsOf(own)) {
       const all = kit.vertices(name), tiles = !detail && name.startsWith('tile');

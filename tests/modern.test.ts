@@ -39,7 +39,7 @@ const ONE: Record<string, readonly [Size, Look?, number?]> = {
   stadium: [[180, 110, 8]], office: [[40, 18, 24]],
 };
 /** How far things may run out of an entry's outline: steps before a door, eaves, a terrace. */
-const OUT: Record<string, number> = { /* its terrace on the lane */ museum: 14.5, /* its raised yard and the end of its long range */ marianos: 6, /* the railing round its plot */ lawCourts: 12.5, /* the steps before its door; its platform roofs are in its outline */ station: 9, /* the round yards at the end of the long wing */ prison: 20, joanina: 4.5, viaLatina: 9, seNova: 12, celas: 9, market: 4, /* its many-sided roof over the wings */ seminaryChurch: 4, laboratory: 5, cityHall: 6, saoFrancisco: 7, santaClaraNova: 10, santaAna: 6, faculty: 8, observatory: 4 };
+const OUT: Record<string, number> = { /* its terrace on the lane */ museum: 14.5, /* its raised yard and the end of its long range */ marianos: 6, /* the railing round its plot */ lawCourts: 12.5, /* the steps before its door; its platform roofs are in its outline */ station: 9, /* the round yards at the end of the long wing */ prison: 20, joanina: 4.5, viaLatina: 9, /* its steps, 12.3 m out on the photograph alta-218 and more down a slope */ seNova: 13, celas: 9, market: 4, /* its many-sided roof over the wings */ seminaryChurch: 4, laboratory: 5, cityHall: 6, saoFrancisco: 7, santaClaraNova: 10, santaAna: 6, faculty: 8, observatory: 4 };
 /** What leans on an older house with one side and has no wall of its own there: the gallery before the great hall. */
 const LEANS: Record<string, string> = { viaLatina: 'z-' };
 

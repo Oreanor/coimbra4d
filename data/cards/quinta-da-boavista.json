@@ -32,9 +32,9 @@
     "forum"
    ],
    "text": {
-    "en": "The house was the residence in Coimbra of Luís Barata de Lima, born in 1715, canon of the cathedral, inquisitor, and secretary of the household lands of the king's brother, later King Pedro III. The estate was made up of several leases.",
-    "pt": "Era a residência em Coimbra do Dr. Luís Barata de Lima, nascido em 1715, cónego da Sé, inquisidor e secretário da Casa do Infantado no tempo de D. Pedro III. A quinta juntava vários prazos.",
-    "ru": "Дом был коимбрской резиденцией Луиша Бараты де Лимы, родившегося в 1715 году: каноника собора, инквизитора и секретаря Дома инфантов при доне Педру III. Усадьба складывалась из нескольких аренд."
+    "en": "The house was the residence in Coimbra of Luís Barata de Lima, born in 1715, canon of the cathedral, inquisitor, and secretary of the household lands of the king's brother, later King Pedro III. The estate was made up of several leases. What the house looked like then is not known.",
+    "pt": "Era a residência em Coimbra do Dr. Luís Barata de Lima, nascido em 1715, cónego da Sé, inquisidor e secretário da Casa do Infantado no tempo de D. Pedro III. A quinta juntava vários prazos. Não se sabe como era então a casa.",
+    "ru": "Дом был коимбрской резиденцией Луиша Бараты де Лимы, родившегося в 1715 году: каноника собора, инквизитора и секретаря Дома инфантов при доне Педру III. Усадьба складывалась из нескольких аренд. Как выглядел дом в то время, неизвестно."
    }
   },
   {
@@ -63,6 +63,19 @@
     "en": "The state register puts the main house and its chapel in the 19th century. If so, the family built anew on the old spot.",
     "pt": "A ficha do inventário do Estado põe a casa principal e a capela no século XIX. A ser assim, a família construiu de novo no mesmo lugar.",
     "ru": "Государственный реестр относит главный дом и капеллу к XIX веку. Если так, семья построила всё заново на старом месте."
+   }
+  },
+  {
+   "year": 1934,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "plan34"
+   ],
+   "text": {
+    "en": "The plan of the town writes the farm’s name and shows the court with one big tree in the middle. The long house closes it on one side, lower buildings on the two others.",
+    "pt": "A planta da cidade escreve o nome da quinta e mostra o pátio com uma grande árvore ao meio. A casa comprida fecha-o de um lado, construções menores dos outros dois.",
+    "ru": "План города подписывает усадьбу и показывает двор с одним большим деревом посередине. С одной стороны его замыкает длинный дом, с двух других постройки поменьше."
    }
   },
   {
@@ -237,6 +250,15 @@
     "air"
    ],
    "text": "From the air (2018, 2025): the southern wing runs north-west to south-east, about 30 m, under a hipped red roof, and ends in a broader square block at its south-east end; a flat modern annex leans on its south-west side. The gate wall closes the court on the north-west."
+  },
+  {
+   "from": 1934,
+   "sure": "document",
+   "src": [
+    "plan34",
+    "plan60"
+   ],
+   "text": "Plans of 1934 and 1960: the long wing, about 35 by 16 m, under one hipped tile roof, closes the court on the south-west; small roofs lean on its south-east end; across the court stood an older range of several roofs, where the register sees the new building."
   }
  ],
  "open": [
@@ -244,7 +266,8 @@
   "The register sheet itself (SIPA 17169) does not answer and is not in the web archive; it was read as copied out by the blog Solares e Brasões.",
   "The year of the sale to the city, and whether the chapel has been repaired since 2009.",
   "Our map file has both wings and the links between them in one outline (12333) with a modern year (1991-1995 on 26.12.2026): wrong for the southern wing. The point of this card lies in the southern wing.",
-  "What was grown here: not found. The front with the chapel is not counted: no straight photograph."
+  "What was grown here: not found. The front with the chapel is not counted: no straight photograph.",
+  "The model shows an older house here from 1750 to 1850: its place, size and two storeys are a guess, taken from the long wing on the plan of 1934."
  ],
  "sources": [
   {
@@ -291,6 +314,26 @@
    "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
    "read": "whole",
    "file": "library/dgt-ortho-quinta-da-boavista/dgt-ortho-quinta-da-boavista.png"
+  },
+  {
+   "id": "plan34",
+   "author": "José Baptista Lopes",
+   "title": "Town plan 1:1000 of 1934, in the map viewer of the Câmara Municipal de Coimbra",
+   "year": 1934,
+   "page": "the farm Boavista",
+   "url": "https://sig.cm-coimbra.pt/MuniSIG/Html5Viewer/Index.html?viewer=InformacaoGeoespacial_WEB.InformacaoGeoespacial_WEB",
+   "read": "pages",
+   "file": "library/coimbra/plans/images/munisig-1117/munisig-1934-quinta-da-boavista.png"
+  },
+  {
+   "id": "plan60",
+   "author": "João Marques de Ascensão",
+   "title": "Town plan 1:1000 of 1960, in the map viewer of the Câmara Municipal de Coimbra",
+   "year": 1960,
+   "page": "the farm Boavista",
+   "url": "https://sig.cm-coimbra.pt/MuniSIG/Html5Viewer/Index.html?viewer=InformacaoGeoespacial_WEB.InformacaoGeoespacial_WEB",
+   "read": "pages",
+   "file": "library/coimbra/plans/images/munisig-1117/munisig-1960-quinta-da-boavista.png"
   }
  ]
 }

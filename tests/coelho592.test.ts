@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { House } from '../lib/town/city.ts';
+import { AXES } from '../lib/town/coelho592Walls.ts';
+import { coelhoCuts } from '../lib/town/coelhoYard.ts';
+import { inCut } from '../lib/town/groundCut.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 import { todayOutlines } from '../scripts/town/seen.mjs';
@@ -48,4 +52,53 @@ test('five houses have a half that stands back behind its balconies', () => {
 
 test('the houses build at every distance', () => {
   for (const no of Object.keys(FRONT).map(Number)) for (const detail of [0, 1, 2] as const) { const kit = new MeshKit(); buildHouse(kit, house(no), 2026, detail); assert.ok(kit.finish().size > 1, `no. ${no} at ${detail}`); }
+});
+
+test('the stone end of nº 227 has no window behind its wall', () => {
+  const all = JSON.parse(readFileSync(new URL('../data/republica-2026.json', import.meta.url), 'utf8')) as { no: number; seed: number; outline: [number, number][]; floors: number; floor: number; front: object }[], g = all.find((h) => h.no === 2149)!;
+  const sides = openings(new MeshKit(), { ...house(4932), seed: g.seed, outline: g.outline, floors: g.floors, floor: g.floor, foot: g.floor - .3, front: { from: 2026, ...g.front } } as unknown as House, 2026);
+  assert.ok(sides.some((o) => o.floors.flat().length)); assert.deepEqual(sides.filter((o) => o.k === 3).flatMap((o) => o.floors.flat()), []);
+});
+
+test('the white strips of nº 203 run from the ground to the eaves without a gap, its windows as wide as they', () => {
+  const g = (JSON.parse(readFileSync(new URL('../data/republica-2026.json', import.meta.url), 'utf8')) as { no: number; seed: number; outline: [number, number][]; floors: number; floor: number; front: object }[]).find((h) => h.no === 1385)!;
+  const kit = new MeshKit(), h = { ...house(4932), seed: g.seed, outline: g.outline, floors: g.floors, floor: g.floor, foot: g.floor - .3, front: { from: 2026, ...g.front, profile: { eaves: 71.71, ridge: 74.45, measured: { outline: g.outline, roof: { slopes: [[-.3602, -.114, 71.77], [.3592, .1144, 77.11]], groups: [[0, 1]] } }, fullDepth: true } } } as unknown as House;
+  buildHouse(kit, h, 2026, 0);
+  const [a, b] = [g.outline[2], g.outline[3]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, z = (b[1] - a[1]) / l;
+  // what the street sees at a height on an axis, .7 m off its middle: the outermost face there
+  const seen = (u: number, y: number) => { let far = -Infinity, of = '';
+    for (const [finish, geometry] of kit.finish()) { const t = geometry.getAttribute('position');
+      for (let i = 0; i < t.count; i += 3) { const [p, q, r] = [i, i + 1, i + 2].map((k) => [(t.getX(k) - a[0]) * x + (t.getZ(k) - a[1]) * z, t.getY(k), (t.getZ(k) - a[1]) * x - (t.getX(k) - a[0]) * z]), area = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+        if (Math.abs(area) < 1e-5) continue;
+        const v = ((u - p[0]) * (r[1] - p[1]) - (y - p[1]) * (r[0] - p[0])) / area, w = ((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (u - p[0])) / area, d = p[2] + v * (q[2] - p[2]) + w * (r[2] - p[2]);
+        if (v >= 0 && w >= 0 && v + w <= 1 && Math.abs(d) < 2 && d > far) { far = d; of = finish; } } }
+    return of; };
+  for (const u of AXES) for (let y = 62.3; y < 71.2; y += .14) assert.notEqual(seen(u + .7, y), 'limeRosa', `axis ${u}, ${y.toFixed(2)}`);
+});
+
+const today = JSON.parse(readFileSync(new URL('../data/republica-2026.json', import.meta.url), 'utf8')) as { no: number; seed: number; outline: [number, number][]; floors: number; floor: number; front: object }[];
+const plain = (no: number): House => { const g = today.find((h) => h.no === no)!; return { ...house(4932), seed: g.seed, outline: g.outline, floors: g.floors, floor: g.floor, foot: g.floor - .3, front: { from: 2026, ...g.front } } as unknown as House; };
+
+test('the fences stand on the line of the pavement, 3.1 to 3.5 m before the fronts, and not nearer', () => {
+  // the laser of 2024 steps down there; a place behind a wall and one in it: nothing but the garden, then the top of the wall
+  for (const [no, u, d, high] of [[4932, 4, 3.4, 59.75], [5164, 1.4, 3.3, 60.25], [4990, 2.8, 3.1, 60.96], [5094, 2.8, 3, 62.44], [4058, 4, 3.4, 63.24], [3972, 3, 3.4, 63.5]] as const) {
+    const y = top(no, ...place(no, u, -d)), bare = top(no, ...place(no, u, -2.3)); assert.ok(Math.abs(y - high) < .1, `no. ${no}: ${y.toFixed(2)}, not ${high}`); assert.ok(bare < high - .5 || bare > high + 2, `no. ${no}: a wall at 2.3 m, ${bare.toFixed(2)}`); }
+});
+
+test('the side walls have the doors under their stairs and the small windows of the photographs', () => {
+  for (const [no, edge, doors, windows] of [[4932, 1, 1, 3], [5164, 3, 1, 1], [4990, 4, 1, 4], [5003, 1, 1, 0], [5003, 3, 0, 2], [5094, 3, 1, 2], [4058, 1, 1, 0], [4058, 3, 0, 2]] as const) {
+    const all = openings(new MeshKit(), house(no), 2026).filter((o) => o.k === edge).flatMap((o) => o.floors.flat()), n = all.filter((o) => o.pane === 'door').length; assert.deepEqual([n, all.length - n], [doors, windows], `no. ${no}, wall ${edge}`); }
+});
+
+test('the drive of nº 194 lies as low as the laser has it, and the land is left out over it', () => {
+  const kit = new MeshKit(), h = plain(5798); buildHouse(kit, h, 2026, 0);
+  const [a, b] = h.outline!, l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, z = (b[1] - a[1]) / l, at = (u: number, d: number) => [a[0] + x * u - z * d, a[1] + z * u + x * d] as const;
+  for (const [d, laser] of [[2, 57.8], [-2, 58.2], [-4, 58.4], [-6, 58.5], [-8, 58.6]]) { const [e, s] = at(-2.2, d); assert.ok(inCut(coelhoCuts[0], e, s, 60, 2026), `${d}`); assert.ok(!inCut(coelhoCuts[0], e, s, 60, 1960));
+    let y = -Infinity; const t = kit.finish().get('cobbles')!.getAttribute('position'); for (let i = 0; i < t.count; i++) y = Math.max(y, t.getY(i)); assert.ok(y < 58.75 && Math.abs(58 + .7 * (3.3 - d) / 12 - laser) < .35, `${d}: ${laser}`); }
+});
+
+test('nº 225 has four wide windows in each upper storey and its door left of the middle', () => {
+  const wall = openings(new MeshKit(), plain(1679), 2026).find((o) => o.k === 2)!, l = 15.77;
+  for (const i of [1, 2]) assert.deepEqual(wall.floors[i].map((o) => [Math.round((o.u + l / 2) * 10) / 10, o.half]), [[2.3, .9], [5.7, .9], [10.1, .9], [13.7, .9]]);
+  const door = wall.floors[0].find((o) => o.half < 1)!; assert.ok((door.u + l / 2) / l > .47 && (door.u + l / 2) / l < .56);
 });

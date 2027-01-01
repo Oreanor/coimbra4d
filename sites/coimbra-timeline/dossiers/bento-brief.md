@@ -19,6 +19,7 @@ Frame: middle of the north-west front, x to the south-west, z out to the north-w
 | South-east front | 15 bays; below 3 square windows on the left, arches at bays 8, 10, 11 | alta-221 | bays 4-7 and 9, 12-15 below: hidden by trees, guess |
 | North-west front | 14 bays of 4.2 m, then 3 of 6.4 m on the part that stands forward, door in the middle of the three; ledges over the ground-floor windows too | alta-43 (after the church had gone), map | known from 1932; bays of the long part counted ±1 |
 | the same before 1932 | six of the 14 bays free beside the church; behind the church blank, an open well 22 × 10.5 m; a way in between the church's front and the set-back wall | well, way in: Castro PDF 125, 137 | well and door known, the door's height and the six bays a guess |
+| Side by the aqueduct | 12 bays as on the other fronts; from 1990 doors in the second and the tenth from the north | [Y4I8…](https://www.google.com/maps/@?api=1&map_action=pano&pano=Y4I8V1uU4SQU6TS7kCDSFw&heading=225&pitch=-12), [KnH6…](https://www.google.com/maps/@?api=1&map_action=pano&pano=KnH6nHf4xz77ILeJKJ1RzA&heading=225&pitch=-12), September 2026 | doors known, their place ±2 m, their year a guess; the windows are too high and too big and two pilasters are wanting (ticket 1358) |
 | Front of 1660 | unknown: remade in the 18th century (Vilas Boas 2010, p. 38, PDF 41) | drawn without mouldings, pilasters, pinnacles | guess |
 | Ground under the south-west and south-east | falls 3 to 12 m: plain foot, no picture shows it | land of the model | guess |
 

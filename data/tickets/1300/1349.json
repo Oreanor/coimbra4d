@@ -1,0 +1,23 @@
+{
+  "id": 1349,
+  "priority": "medium",
+  "title": "Rua de Sobre Ribas: оба конца переулка расходятся с лазером на 0,4–1,3 м · 900–2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Найдено на ревью №1322. Середина переулка уже исправлена, остались концы. У башни Anto (x от −195 до −183, z около −87) земля ниже лазера на 0,4–0,8 м. У выхода к Rua de Quebra Costas (x от −194 до −191, z от 18 до 23) она выше на 0,6–1,3 м. Нужно: расширить список точек в scripts/town/ribasGround.mjs тем же способом, лестницу Quebra Costas и Arco de Almedina не сдвинуть, сверить пороги соседних домов. Расчёт по точкам: tmp/rev3/lane1322.mjs. Досье: sites/coimbra-timeline/dossiers/today/rua-de-sobre-ribas/relief-1322.md.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T21:58:27.690Z"
+    }
+  ],
+  "parent": 364,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T21:58:27.690Z",
+      "text": "Найдено на ревью №1322. Середина переулка уже исправлена, остались концы. У башни Anto (x от −195 до −183, z около −87) земля ниже лазера на 0,4–0,8 м. У выхода к Rua de Quebra Costas (x от −194 до −191, z от 18 до 23) она выше на 0,6–1,3 м. Нужно: расширить список точек в scripts/town/ribasGround.mjs тем же способом, лестницу Quebra Costas и Arco de Almedina не сдвинуть, сверить пороги соседних домов. Расчёт по точкам: tmp/rev3/lane1322.mjs. Досье: sites/coimbra-timeline/dossiers/today/rua-de-sobre-ribas/relief-1322.md."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { FreeEye } from '../lib/FreeEye.ts';
 import { toLngLat } from '../lib/town/coordinates.ts';
-import { AXIS, HONOUR, SLANT, SPANS, aqueduct, spansOf } from '../lib/town/aqueduct.ts';
+import { AXIS, HALF_DEEP, HONOUR, SLANT, SPANS, aqueduct, spansOf } from '../lib/town/aqueduct.ts';
 import { stands, type Monument, type Street, type Wall } from '../lib/town/city.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { PALETTE } from '../lib/town/palette.ts';
@@ -95,7 +95,7 @@ test('the street goes under the arch of honour slantwise, due north, as the phot
   assert.equal(at(HONOUR[1] - 0.1, 1.2), false, 'the east jamb stands farther east before'); assert.equal(at(HONOUR[1] - 0.1, -1.2), true, 'and farther west behind');
   assert.equal(at(HONOUR[0] + 0.1, 1.2), true); assert.equal(at(HONOUR[0] + 0.1, -1.2), false);
   const m = VOLUMES.find((v) => v.id === 'arch-of-honour')!, box = drawn((kit) => { MONUMENTS[m.kind](kit, m as never, () => 0, 0, 2026); }), wide = (behind: boolean) => { const xs = box.filter((p) => p.name === 'limeGrey').flatMap((p) => Array.from({ length: p.at.length / 3 }, (_, i) => p.at.slice(i * 3, i * 3 + 3))).filter(([, , z]) => behind ? z < -2.9 : z > -0.1).map(([x]) => x); return (Math.min(...xs) + Math.max(...xs)) / 2; };
-  assert.ok(Math.abs(wide(false) - wide(true) - SLANT * 3) < 0.4, `the tablets before and behind: ${wide(false).toFixed(2)}, ${wide(true).toFixed(2)}`);
+  assert.ok(Math.abs(wide(false) - wide(true) - SLANT * 2 * HALF_DEEP) < 0.4, `the tablets before and behind: ${wide(false).toFixed(2)}, ${wide(true).toFixed(2)}`);
 });
 
 test('the last arch, of 1958, was as wide as its neighbour', () => {
@@ -105,10 +105,12 @@ test('the last arch, of 1958, was as wide as its neighbour', () => {
 
 test('it is drawn whole at every distance, and coarse from afar', () => {
   const own = ['arch-of-honour', 'casa-museu-bissaya-barreto', 'bissaya-garden', 'bissaya-wall-first', 'bissaya-wall', 'prison-street-wall', 'arches-terrace-wall', 'arches-kerb-posts'], most = { wall: [16_000, 6_000, 1_900], volume: [18_000, 5_000, 400] };
+  // near by the arch of honour carries its two saints, the arms and the four carved tablets
+  const limit = (id: string, detail: 0 | 1 | 2) => id === 'arch-of-honour' && !detail ? 120_000 : most.volume[detail];
   const check = (id: string, parts: ReturnType<typeof drawn>, limit: number, none = false) => { let n = 0; for (const { name, at } of parts) { assert.ok(name in PALETTE, `${id}: no paint ${name}`); n += at.length / 9; for (let i = 0; i < at.length; i++) assert.ok(Number.isFinite(at[i]), `${id} ${name}`); } assert.ok((none || n > 10) && n <= limit, `${id}: ${n} triangles, ${limit} at most`); };
   for (const detail of [0, 1, 2] as const) {
     for (const year of [100, 1500, 1660, 2026]) for (const w of rows(year)) check(`${w.id} ${year} detail ${detail}`, drawn((kit) => aqueduct(kit, w, NEAR, detail, year, 0, Infinity)), most.wall[detail]);
-    for (const id of own) { const m = VOLUMES.find((v) => v.id === id)!; check(`${id} detail ${detail}`, drawn((kit) => { MONUMENTS[m.kind](kit, m as never, () => -0.4, detail, m.from); }), most.volume[detail], id === 'arches-kerb-posts' && detail === 2); }
+    for (const id of own) { const m = VOLUMES.find((v) => v.id === id)!; check(`${id} detail ${detail}`, drawn((kit) => { MONUMENTS[m.kind](kit, m as never, () => -0.4, detail, m.from); }), limit(id, detail), id === 'arches-kerb-posts' && detail === 2); }
   }
 });
 

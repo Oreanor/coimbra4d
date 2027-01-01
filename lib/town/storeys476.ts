@@ -25,7 +25,7 @@ const cabidoLevels = [61.36, 66.5, 70.2, 73.1, 76.7], square = 10.15, street = 1
 const walls: Record<string, Wall> = {
   // Largo da Sé Velha: two bays, the glazed doors of the café open on its raised platform
   [`${CABIDO}:0`]: { levels: cabidoLevels, rows: [
-    [2.25, 7.1].map((u) => [u, 0.72, 62.15, 65.7, { ...tall, transom: true, colour: 'lead' }] as const), [2.25, 7.1].map((u) => [u, 0.6, 67.35, 69.1, sash] as const),
+    [2.25, 7.1].map((u) => [u, 0.72, 62.15, 65.7, { ...door, colour: 'ironGreen', shopfront: { leaf: 'glassPair', transom: true } }] as const), [2.25, 7.1].map((u) => [u, 0.6, 67.35, 69.1, sash] as const),
     [2.25, 7.1].map((u) => [u, 0.5, 70.25, 72.5, balcony(u, square)] as const), [2.25, 7.1].map((u) => [u, 0.55, 73.95, 75.7, sash] as const),
   ] },
   // Rua do Cabido: two bays of the corner, then the three of No. 3 with its portal
@@ -94,17 +94,19 @@ export function storeys476(h: House): House {
 
 const changed = (h: House) => [BLUE, ABREU, PARREIRAS, MONTARROIO, CABIDO].includes(h.seed);
 /** The storeys and openings of a wall seen from the street; `base` is the level the storeys are counted from. */
-export function storeys476Look(h: House, look: Look, edge: number, base: number): Look {
+export function storeys476Look(h: House, look: Look, edge: number, base: number, year = 2026): Look {
   const wall = changed(h) ? walls[`${h.seed}:${edge}`] : undefined;
   if (!wall) return look;
   const { levels, rows } = wall, land = look.land, down = h.floor - base;
+  // the doors of nos 13-14 were measured from the land of the build, which stands up to 0.6 m over the laser survey there: where the square is laid on the survey (seVelha1960.ts) they go down with it
+  const settled = h.seed === CABIDO && (h.foot ?? 99) < 61;
   return { ...look, floors: levels.slice(1).map((y, i) => y - (i ? levels[i] : base)), jetty: 0, low: undefined, belts: undefined,
     land: land && ((x, z) => land(x, z) + down), ...(wall.base ? { base: [wall.base[0], wall.base[1] - base] as const, baseRound: true } : { base: undefined }),
     holes: (s, i, l) => {
       const own = s.edge === edge ? rows : h.seed === CABIDO ? walls[`${h.seed}:${s.edge}`]?.rows : undefined;
       if (!own) return h.seed !== BLUE && !(h.seed === MONTARROIO && s.edge === 1) ? look.holes(s, i, l).filter((o) => !(h.seed === ABREU && s.edge === 2 && o.u + l / 2 < 3)) // the roof of No. 5984 stands there
         : [];
-      return (own[i] ?? []).map(([u, half, y0, y1, more]) => ({ pane: 'casement' as const, ...more, u: u - l / 2, half, y0: y0 - levels[i], y1: y1 - levels[i],
+      return (own[i] ?? []).map(([u, half, y0, y1, seen]): typeof own[number][number] => [u, half, y0, y1, year < 2000 && seen && 'shopfront' in seen ? { ...tall, transom: true, colour: 'lead' } : seen]).map(([u, half, y0, y1, more]) => ({ pane: 'casement' as const, ...more, u: u - l / 2, half, y0: y0 - levels[i] - (settled && !i && y0 < 65 ? (y0 > 64 ? 0.18 : y0 > 63.5 ? 0.4 : 0.6) : 0), y1: y1 - levels[i],
         ...(more?.cellarLight && { cellarLight: { ...more.cellarLight, y0: more.cellarLight.y0 - levels[i], y1: more.cellarLight.y1 - levels[i] } }) }));
     } };
 }

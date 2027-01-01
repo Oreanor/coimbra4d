@@ -4,6 +4,7 @@ import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { dress, type Front } from './castro479.ts';
 import { boards, d, roll, w } from './flores483.ts';
+import { around } from './surveyKit.ts';
 
 // Travessa de Montarroio, the upper bend of Rua de Saragoça, Escadas da Saragoça and Travessa Guerra Junqueiro, 2026.
 // Fronts off the Street View of June and September 2026 and the views of July 2020 on the stairs, roofs in scripts/town/montarroio506.mjs.
@@ -117,8 +118,14 @@ const fronts = new Map<number, Front>([
       const [lane, corner, street] = [side(0), side(1), side(2)];
       // Rough grey stone to the sills of the ground floor; the shop, the door and the barred windows cut it.
       kit.material = 'graniteDark'; for (const [a, b] of [[0, .92], [3.5, 4.2], [5.8, 6.65], [9.15, 10.5], [12.3, lane.l]]) lane.block(a, b, y - .8, y + 1.3, 0, .03);
-      kit.material = 'green'; corner.block(0, corner.l, at[1] - .1, at[5], 0, .015);
-      street.block(8, 14, at[1], at[5], 0, .015);
+      // The green goes round the windows and the door of the balcony.
+      kit.material = 'green'; corner.block(0, corner.l, at[1] - .1, at[1], 0, .015);
+      for (let i = 1; i < 5; i++) { around(corner, 0, corner.l, at[i], at[i + 1], .015, [[1.6, .62, at[i] + (i > 1 ? .1 : .95), at[i] + 2.3]]);
+        around(street, 8, 14, at[i], at[i + 1], .015, [[12.4, i > 1 ? .5 : .8, at[i], at[i] + 2.3]]); }
+      // The window of the balcony at 9.3 m stands where two parts of the house meet: no wall of theirs is wide enough for it, so it is drawn on them.
+      for (let i = 1; i < 5; i++) { const half = i > 1 ? .5 : .45, y0 = at[i] + (i > 1 ? .1 : .95), y1 = at[i] + (i > 1 ? 2.3 : 2.2), shut = y1 - (y1 - y0) * (i > 1 ? .9 : .1);
+        kit.material = 'white'; street.block(9.3 - half, 9.3 + half, y0, y1, 0, .03); kit.material = 'glass'; street.block(9.3 - half + .05, 9.3 + half - .05, y0 + .05, shut, .03, .035);
+        kit.material = 'limeAsh'; for (let y = shut; y < y1 - .05; y += detail ? .5 : .1) street.block(9.3 - half + .05, 9.3 + half - .05, y, Math.min(y1 - .04, y + (detail ? .5 : .085)), .03, .045); kit.material = 'green'; }
       for (let i = 1; i < 5; i++) {
         for (const [s, us] of [[lane, [[1.9, .72], [4.9, .8], [8, .5], [11.4, .5]]], [corner, [[1.6, .62]]], [street, [[5.4, .5], [15.6, .5], [18.4, .5]]]] as [Side, number[][]][])
           for (const [u, half] of us) inset(kit, s, u, half, at[i], s === corner && i > 1 || u === 8 && i > 1 ? 0 : .95, 2.3, i > 3 ? 2.3 : 2.7, 'red');

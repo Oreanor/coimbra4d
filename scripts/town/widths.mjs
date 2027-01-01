@@ -89,9 +89,10 @@ function roundHouses(way, path, about, road, isCurrentIsabel=false) {
 // Kerbs of the orthophoto of 2025; in the shade of no. 15 Street View of September 2026, scaled by the 19.8 m from wall to wall.
 const MAGALHAES = [[130, 0], [148, -1.7], [192, -1.6], [212, 0], [285, 0], [300, 0.9], [322, 0.9], [330, -0.1], [353, -0.1], [368, 1], [390, 1.6], [425, 1.9], [482, 2], [500, 1.1], [516, 0]];
 export function besideMagalhaes(way, year) {
-  if (year !== 2026 || way.id !== 'avenida-fernao-de-magalhaes' || way.width !== 19.9) return way;
+  if (year !== 2026 || way.id !== 'avenida-fernao-de-magalhaes') return way;
   const path = courseOf(way), last = MAGALHAES.length - 1;
-  if (Math.abs(path.length - 556) > 6) return way;
+  // The width comes of the houses beside it (19.9 m): when they or the traced line have changed, the kerbs have to be measured again.
+  if (Math.abs(way.width - 19.9) > 0.5 || Math.abs(path.length - 556) > 6) { console.warn(`Avenida Fernão de Magalhães: ширина ${way.width}, длина ${Math.round(path.length)} м вместо 19,9 и 556, сдвиг проезда не применён (№1110).`); return way; }
   const aside = (s) => { if (s <= MAGALHAES[0][0] || s >= MAGALHAES[last][0]) return 0; const i = MAGALHAES.findIndex(([at]) => at > s), [a, u] = MAGALHAES[i - 1], [b, v] = MAGALHAES[i]; return u + (v - u) * (s - a) / (b - a); };
   const round = (n) => Math.round(n * 100) / 100;
   return { ...way, line: way.line.map((p) => { const { s } = path.nearest(p), u = aside(s), at = path.spot(s); return u ? [round(p[0] + at.nx * u), round(p[1] + at.nz * u)] : p; }) };

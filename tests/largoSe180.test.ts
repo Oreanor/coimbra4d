@@ -29,9 +29,9 @@ test('No 944 has its four roofs at the heights of the survey, the court open bet
   assert.ok(top(215731754, -137, -6.5) < 63);
 });
 
-test('No 944 keeps its whole elevation of five bays on the square, in one wall', () => {
+test('No 944 keeps its whole elevation of four bays on the square, in one wall', () => {
   const front = openings(new MeshKit(), house(215731754), 2026)[0];
-  assert.deepEqual(front.floors.map(row => row.length).slice(1), [5, 5]);
+  assert.deepEqual(front.floors.map(row => row.length), [4, 4, 4]); // CMC inventory of 2006
   assert.equal(largoSePlot(house(215731754)).lidar!.parts!.filter(p => p.edges.includes(0)).length, 1);
 });
 

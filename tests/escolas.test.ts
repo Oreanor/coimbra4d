@@ -34,7 +34,8 @@ test('the University court has two distinct gardens, then the open terreiro', ()
 });
 
 test('the packed plants include the surveyed trees above the terrace, not buried in the terrain', () => {
-  for (const [year, id, n] of [[1873, 'y1873', 57], [1934, 'y1934', 49], [2026, 'today', 16]] as const) {
+  // (2026: of the seventeen cherries of the court, ticket 1308, these stand on the level ground of the terrace)
+  for (const [year, id, n] of [[1873, 'y1873', 57], [1934, 'y1934', 49], [2026, 'today', 13]] as const) {
     const expected = sown(greens, [], year, 300).filter((p) => courtPlantLevel(p.x, p.y, year) !== null); // (of the terrace: the park by the river is counted in cityPark.test.ts)
     assert.equal(expected.filter((p) => p.id !== 'box').length, n);
     assert.equal(expected.filter((p) => p.id === 'araucaria').length, year === 1934 ? 1 : 0);

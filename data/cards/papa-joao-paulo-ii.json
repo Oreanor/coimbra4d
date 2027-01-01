@@ -2,7 +2,7 @@
   "id": "papa-joao-paulo-ii",
   "kind": "other",
   "name": {"en":"Pope John Paul II","pt":"Papa João Paulo II","ru":"Папа Иоанн Павел II"},
-  "at": [-8.42001944, 40.20689444],
+  "at": [-8.42003391, 40.20687841],
   "atSure": "sure",
   "stands": "whole",
   "from": 1985,
@@ -30,9 +30,9 @@
     "ru":"Посмотрите на две даты на гранитном постаменте. Более ранняя стоит внизу. Это 15 мая 1982 года, день приезда Иоанна Павла II в Коимбру. Вверху, сразу под именем Папы, указана дата открытия памятника, 18 мая 1985 года. Кабрал Антунеш выполнил скульптуру бесплатно. Гранитный постамент подарил город Говейя. Над надписью Папа поднимает обе руки, одну чуть выше другой."
   },
   "looks": [
-    {"from":1985,"sure":"document","src":["museu","dd1","dd2","medidas"],"text":"A standing bronze in a cassock and short cape, a cross on the chest and a fringed sash on the left. Two dates on the granite above the steps. The back, the bearing and the widths of the steps are estimates."}
+    {"from":1985,"sure":"document","src":["museu","dd1","dd2","medidas"],"text":"A standing bronze in a cassock and short cape, a cross on the chest and a fringed sash on the left. Two dates on the granite above the steps. The end of the sash carries his arms. Place, bearing and sizes are measured on an orthophotograph and on street views of 2026."}
   ],
-  "open": ["Check the back of the cape, the present plaque, the exact bearing and whether the limestone steps were included in the catalogue height."],
+  "open": ["Read the small white plaque under the inscription."],
   "sources": [
     {"id":"museu","title":"CCDR Centro, Museu Virtual de Arte Pública, Papa João Paulo II","url":"https://culturacentro.ccdrc.pt/pt/museus/museu-virtual-de-arte-publica/coimbra/coimbra/papa-joao-paulo-ii/","read":"pages","closed":"Catalogue entry consulted online for artist, place, material, dedication and inauguration."},
     {"id":"dd1","title":"Diego Delso, Acueducto de San Sebastián, Coímbra, DD 01","year":2012,"url":"https://commons.wikimedia.org/wiki/File:Acueducto_de_San_Sebasti%C3%A1n,_Co%C3%ADmbra,_Portugal,_2012-05-10,_DD_01.JPG","read":"pages","closed":"Frontal photograph consulted on Wikimedia Commons."},

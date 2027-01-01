@@ -1,9 +1,19 @@
-import { FLOOR_SLACK, ROUNDED, onFloor } from './sameFloor.ts';
+import { FLOOR_SLACK, ROUNDED, onFloor, settledFloor } from './sameFloor.ts';
 import { REAR_EAVES } from './rearEaves.ts';
 import { inRing } from '../../src/geometry/planar.ts';
 import { travessaVelha, velhaAttic } from './travessaVelha112.ts';
 import { maioAttic, maioPlot } from './maio120.ts';
 import { maio1934, maio1934Plot } from './maio1934.ts';
+import { maio1960, maio1960Plot } from './maio1960.ts';
+import { cafe1960Plot, largo1960, largo1960Plot } from './largo1960.ts';
+import { comercio1960, comercio1960Plot } from './comercio1960.ts';
+import { borges1960, borges1960Plot } from './borges1960.ts';
+import { seVelha1960, seVelha1960Plot } from './seVelha1960.ts';
+import { regras1960, regras1960Plot } from './regras1960.ts';
+import { seVelha1873, seVelha1873Plot } from './seVelha1873.ts';
+import { seVelha2026, seVelha2026Plot } from './seVelha2026.ts';
+import { borgesOriel } from './borgesOriel.ts';
+import { sansao1777 } from './sansao1777.ts';
 import { like1934 } from './like1934.ts';
 import { cabreiraAttic, cabreiraRear } from './cabreira44.ts';
 import { across, courtyardBase, houseLook, pick, STAIR } from '../architecture/builders.ts';
@@ -26,13 +36,19 @@ import { isabelThresholds } from './isabelThresholds.ts';
 import { cutNorte, drawNorte } from './monuments/seNorteMesh.ts';
 import * as THREE from 'three';
 import { privatePlan } from './altaPrivate.ts';
-import { privateEntry } from './altaPrivateMesh.ts';
+import { openLeaves, privateEntry } from './altaPrivateMesh.ts';
 import { ferreiraRear, ferreiraTerrace } from './ferreiraBorges.ts';
 import { chiadoFront, chiadoNeighbour } from './chiado.ts';
 import { bankFront, bankLook } from './borgesBank.ts';
 import { borgesYard, yardBeside } from './borgesYard.ts';
 import { cornerGable, cornerLook, openEaves } from './borgesCorner.ts';
 import { navarroDetails, navarroWing } from './navarro.ts';
+import { navarro1960, navarro1960Plot } from './navarro1960.ts';
+import { navarro1934, navarro1934Plot } from './navarro1934.ts';
+import { bandeira1960, bandeira1960Plot } from './bandeira1960.ts';
+import { braganca1176, flushTiles } from './braganca1176.ts';
+import { navarroVillas } from './navarroVillas.ts';
+import { nazareth223 } from './nazareth223.ts';
 import { largoBalcony, largoDetails, largoPlot } from './largoPortagem.ts';
 import { baixoFront, baixoPark, baixoPlot } from './baixo.ts';
 import { bastosPina, isBastosPina } from './bastosPina.ts';
@@ -40,7 +56,7 @@ import { isRaulLino, raulLino } from './raulLino.ts';
 import { casaDaNau, isCasaDaNau } from './casaDaNau.ts';
 import { withRoofDetails } from './roofDetails.ts';
 import { between, drawEaveCornice, drawEaveLips, eaveLips, freeWalls } from './eaveLips.ts';
-import { alongSides, drawRoofCaps, roofSeams } from './roofCaps.ts';
+import { alongSides, drawRoofCaps, roofSeams, withoutGaps } from './roofCaps.ts';
 import { carriesOn, layTiles } from './roofTiles.ts';
 import { footbridge, isFootbridge, withUndercroft } from './undercroft.ts';
 import { fabricaMiranda, isFabricaMiranda } from './fabricaMiranda.ts';
@@ -91,9 +107,16 @@ import { isYardGate, venancio545, venancio545House, yardGate } from './venancio5
 import { gardenWalls } from './gardens1149.ts';
 import { isTerrace551, nova551, nova551House, terrace551 } from './novaAlmeida551.ts';
 import { lane552, lane552House } from './milagreLane552.ts';
+import { isMilagreCanopy, milagreCanopy } from './milagreYards.ts';
 import { campos559, campos559House } from './camposContente559.ts';
+import { camilo651, camilo651House } from './camilo651.ts';
+import { marnoco662, marnoco662House } from './marnoco662.ts';
+import { machado613, machado613House } from './machado613.ts';
+import { isPetrolCanopy, lousa553, lousa553House, petrolCanopy } from './lousa553.ts';
 import { saragoca510, saragoca510House } from './saragoca510.ts';
 import { montarroio506, montarroio506House } from './montarroio506.ts';
+import { neoarabe1107, neoarabe1107House } from './neoarabe1107.ts';
+import { yardDoor, yardLeaf } from './yardDoor.ts';
 import { carrington524, carrington524House } from './carrington524.ts';
 import { aveiro546, aveiro546House } from './aveiro546.ts';
 import { infante550, infante550House } from './infante550.ts';
@@ -108,6 +131,12 @@ import { azevedo601, azevedo601House } from './azevedo601.ts';
 import { herculano560, herculano560House } from './herculano560.ts';
 import { urbano574, urbano574House } from './urbano574.ts';
 import { henriques621, henriques621House } from './henriques621.ts';
+import { monteiro612, monteiro612House } from './monteiro612.ts';
+import { conchada582, conchada582House } from './conchada582.ts';
+import { conchada557, conchada557House } from './conchada557.ts';
+import { pita563, pita563House } from './pita563.ts';
+import { carmine1278, carmine1278House } from './carmine1278.ts';
+import { misericordia598, misericordia598House } from './misericordia598.ts';
 import { particular507, particular507House } from './particular507.ts';
 import { vieira523, vieira523Attics, vieira523House } from './vieira523.ts';
 import { carrington526, carrington526House } from './carrington526.ts';
@@ -117,6 +146,12 @@ import { almeida562, almeida562House } from './almeida562.ts';
 import { almeida562East, almeida562EastHouse } from './almeida562East.ts';
 import { almeida562Far, almeida562FarHouse } from './almeida562Far.ts';
 import { almeida562Yards, almeida562YardsHouse } from './almeida562Yards.ts';
+import { jesus591, jesus591House } from './jesus591.ts';
+import { jesus591New, jesus591NewHouse } from './jesus591New.ts';
+import { padreMelo580House } from './padreMelo580.ts';
+import { padreMelo580 } from './padreMelo580Fronts.ts';
+import { figueira572House } from './figueira572.ts';
+import { figueira572 } from './figueira572North.ts';
 import { saragoca537, saragoca537House } from './saragoca537.ts';
 import { bandeira540, bandeira540House } from './bandeira540.ts';
 import { bandeira544, bandeira544House } from './bandeira544.ts';
@@ -124,6 +159,9 @@ import { figueiraFoz538, figueiraFoz538House } from './figueiraFoz538.ts';
 import { almeida549, almeida549House } from './almeida549.ts';
 import { almeida566, almeida566House } from './almeida566.ts';
 import { almeida604, almeida604House } from './almeida604.ts';
+import { almeida618, almeida618House } from './almeida618.ts';
+import { coutada565, coutada565House, coutadaRuin, isCoutadaRuin } from './coutada565.ts';
+import { coelho1289, coelho1289House } from './coelho1289.ts';
 import { ribelaRoof } from './ribelaRoofs.ts';
 import { avenida496House, avenida496Wing } from './avenida496.ts';
 import { ilhaParts, ilhaRoof, ilhaStreet } from './ilhaRoofs.ts';
@@ -133,7 +171,7 @@ import { moreira, moreiraPlot } from './moreira.ts';
 import { couracaBeco, portagemLower, portagemPlot } from './couracaBeco.ts';
 import { becoPedreira } from './becoPedreira.ts';
 import { v3, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
-import { archCurve, facade, turned, type Facade } from '../../src/world3d/landmarks/parts.ts';
+import { archCurve, facade, thick, turned, type Facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail, MeshKit } from './build.ts';
 import { upperFloors } from './upperFloors.ts';
 import { moedaLook, moedaPlot } from './moedaRoofs.ts';
@@ -174,12 +212,24 @@ import { carmoPlot } from './carmo36Roofs.ts';
 import { carmo505, carmo505House } from './carmo505.ts';
 import { erva1934, erva1934Plot } from './erva1055.ts';
 import { saoJoao1934, saoJoao1934Plot } from './saoJoao1078.ts';
+import { annex1934, annex1934Plot } from './annex1076.ts';
+import { borgesNorth, borgesNorthPlot, borgesSouth1934Plot } from './borgesNorth.ts';
+import { museumSlope, museumSlopeTrim } from './museumSlope.ts';
+import { feira1934, feira1934Plot } from './feira1203.ts';
+import { feiraSouth1934, feiraSouth1934Plot } from './feira1297.ts';
+import { saoJoaoSquare1934, saoJoaoSquare1934Plot } from './saoJoao1296.ts';
+import { school1934, school1934Plot } from './school1131.ts';
+import { trade1934, trade1934Plot } from './trade1131.ts';
 import { arnadoTerraces, ruao514, ruao514House } from './ruao514.ts';
 import { rosaFalcao530, rosaFalcao530House } from './rosaFalcao530.ts';
 import { antero555, antero555House } from './antero555.ts';
 import { queiros596, queiros596House } from './queiros596.ts';
 import { trindade609, trindade609House } from './trindade609.ts';
 import { campos607, campos607House } from './campos607.ts';
+import { azevedo649, azevedo649House } from './azevedo649.ts';
+import { antero617, antero617House } from './antero617.ts';
+import { monteiro669, monteiro669House } from './monteiro669.ts';
+import { narigao671, narigao671House } from './narigao671.ts';
 import { manga1058, manga1058House } from './manga1058.ts';
 import { justa508, justa508House } from './justa508.ts';
 import { junqueiro533House } from './junqueiro533.ts';
@@ -187,6 +237,12 @@ import { afonso584House } from './afonso584.ts';
 import { afonso584 } from './afonsoFronts584.ts';
 import { nicolau569House } from './nicolau569.ts';
 import { nicolau569 } from './nicolauFronts569.ts';
+import { castilho606House } from './castilho606.ts';
+import { castilho606 } from './castilhoFronts606.ts';
+import { adolfo619House } from './adolfo619.ts';
+import { adolfo619 } from './adolfoFronts619.ts';
+import { loureiro623House } from './loureiro623.ts';
+import { loureiro623 } from './loureiroFronts623.ts';
 import { valadim583House } from './valadim583.ts';
 import { valadim583 } from './valadimFronts583.ts';
 import { junqueiro533 } from './junqueiroFronts533.ts';
@@ -197,6 +253,7 @@ import { vascoPlot, vascoTrim } from './vasco522.ts';
 import { sousaPlot, sousaTrim } from './sousa511.ts';
 import { coelhoStair, coelhoTrim } from './coelho521Trim.ts';
 import { vasco536Trim, vascoLow, vascoWing } from './vasco536.ts';
+import { roofed1237, vasconcelos1237 } from './vasconcelos1237.ts';
 import { junqueiroTrim, junqueiroWing } from './junqueiro543.ts';
 import { coelhoPlot } from './coelho521.ts';
 import { floresPlot } from './flores76Roofs.ts';
@@ -211,13 +268,32 @@ import { arnadoPlot, arnadoRuin, arnadoTrim, isArnadoRuin } from './arnado542.ts
 import { isRiverShed, riverPlot, riverSheds, riverTrim } from './riverSheds527.ts';
 import { inglesaHall, inglesaPlot, inglesaTrim, isInglesaHall } from './inglesa539.ts';
 import { republica570, republicaPlot } from './republica570.ts';
+import { calcadaCorner1960 } from './calcadaCorner1960.ts';
+import { calcadaRow1960Plot, calcadaRow1960Trim } from './calcadaRow1960.ts';
+import { corpoBacks, corpoBacksTrim } from './corpoBacks.ts';
+import { vieiraVilla1960, vieiraVilla1960Plot } from './vieiraVilla1960.ts';
+import { carmona1960 } from './carmona1960.ts';
+import { redHouse1960 } from './redHouse1960.ts';
+import { pavement as redPavement, redHouse2026, redHouse2026Plot } from './redHouse2026.ts';
+import { republica1960, republica1960Plot } from './republica1960.ts';
 import { garrett590, garrettPlot } from './garrett590.ts';
 import { tomar585, tomarPlot } from './tomar585.ts';
-import { setBack1162 } from './setBack1162.ts';
-import { madalenaTurret } from './monuments/madalena.ts';
+import { lipOfTwo, setBack1162 } from './setBack1162.ts';
+import { sesnando1248, sesnando1248House } from './sesnando1248.ts';
+import { madalenaTurret, madalenaWall } from './monuments/madalena.ts';
 import { castelo573, casteloPlot } from './castelo573.ts';
 import { melo616, meloPlot } from './melo616.ts';
 import { guarda571, guardaPlot } from './guarda571.ts';
+import { gulbenkian624, gulbenkianPlot } from './gulbenkian624.ts';
+import { planchard589, planchardPlot } from './planchard589.ts';
+import { augusto581, augustoPlot } from './augusto581.ts';
+import { augustoStreet, augustoStreetPlot } from './augusto558.ts';
+import { augustoUpper, augustoUpperPlot } from './augusto554.ts';
+import { augustoLower, augustoLowerPlot } from './augusto578.ts';
+import { nicolau594, nicolau594House } from './nicolau594.ts';
+import { nicolau614, nicolau614House } from './nicolau614.ts';
+import { guilherme603, guilherme603House } from './guilherme603.ts';
+import { misericordia593, misericordia593House } from './misericordia593.ts';
 import { addFlightVolumes, flightRoof, inquisitionLights, type Survey } from './flightRoofs.ts';
 import { streetOpenings, streetRows, streetWall } from './streetWalls.ts';
 import type { AdjoiningRoof, CompoundRoof, Ground, House, P, RoofParapet, RoofPart, RoofPlane } from './city.ts';
@@ -234,6 +310,11 @@ import { numberEight } from './sargentoMor.ts';
 import { archAt, rim, upright } from './glazing.ts';
 import { SHOP_DEEP, shopShut, shopWares, type Trade } from './wares.ts';
 import { courtRange, earlyForm, yardPorch, type EarlyForm } from './earlyForms.ts';
+import { drawPortico, type Portico } from './romanPortico.ts';
+import { drawAwning, type Awning } from './marketWays.ts';
+import { drawPracaShop, pracaShop } from './pracaShops.ts';
+import { meioSobrado } from './meioSobrado.ts';
+import { drawPosts, onPosts, raisedOnPosts } from './anteportas.ts';
 import { basin, coverTiles, earlyOpening, pavedCourt, plankDoor } from './earlyHouses.ts';
 import { candleShare } from './palette.ts';
 import { aventalRows, withAvental } from './avental.ts';
@@ -247,7 +328,18 @@ import { santana605Front, santana605Relief } from './santana605Fronts.ts';
 import { sousa608Front, sousa608Relief } from './sousa608Fronts.ts';
 import { teresa615Front, teresa615Relief } from './teresa615Fronts.ts';
 import { pina600Front, pina600Relief } from './pina600Fronts.ts';
+import { conchada588Front, conchada588Relief } from './conchada588Fronts.ts';
+import { hodart610Front, hodart610Relief } from './hodart610Fronts.ts';
+import { coelho622Front, coelho622Relief } from './coelho622Fronts.ts';
+import { rosas620Front, rosas620Relief } from './rosas620Fronts.ts';
+import { simoes659Front, simoes659Relief } from './simoes659Fronts.ts';
+import { alpoes674Front, alpoes674Relief } from './alpoes674Fronts.ts';
+import { campos668Front, campos668Relief } from './campos668Fronts.ts';
+import { cumeada670Front, cumeada670Relief } from './cumeada670Fronts.ts';
+import { bras689Front, bras689Relief } from './bras689Fronts.ts';
+import { joao692Front, joao692Relief } from './joao692Fronts.ts';
 import { deus611Front, deus611Relief } from './deus611.ts';
+import { mouraFront, mouraRelief } from './moura587.ts';
 import { junqueiroFront, junqueiroRelief } from './junqueiroWalls.ts';
 import { coelhoFront, coelhoRelief } from './coelho592Walls.ts';
 
@@ -266,7 +358,7 @@ export type Hole = {
   /** Two circular lights in the timber head above a double door. */
   roundFanlights?: boolean;
   /** Fraction of the opening covered by an external roller shutter. */
-  rollerDrop?: number; rollerFinish?: string;
+  rollerDrop?: number; rollerFinish?: string; /** the lines between its slats, pale unless told */ rollerSlit?: string;
   infill?: { half: number; y0: number; y1: number; seed: number };
   frame?: string;
   clipped?: boolean;
@@ -283,14 +375,16 @@ export type Hole = {
   cellarLight?: {half:number; y0:number; y1:number};
   pairedLights?: boolean | 'small';
   fullGuard?: boolean;
-  entryLeaf?: 'tilting' | 'wicket' | 'lowFanlight';
+  entryLeaf?: 'tilting' | 'wicket' | 'lowFanlight'; /** Height of the leaves under the light, where it is known. */ leaves?: number;
   curtain?: NonNullable<NonNullable<House['front']>['curtains']>[number];
   folded?: boolean;
+  /** A window whose sill is on a level with the floor, over a wall down to the street: no door, no steps. */
+  lowSill?: boolean;
   transom?: boolean;
   ventedGate?: boolean;
   squareCanopy?: boolean;
   lowTransom?: boolean;
-  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; /** A walk behind an arcade: what its floor is laid with. It runs on between the piers, so no step is set before the opening. */ walk?: string; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
+  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; /** A walk behind an arcade: what its floor is laid with. It runs on between the piers, so no step is set before the opening. */ walk?: string; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** two stones beside it for a lattice to rest on */ rests?: boolean; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
 type Face = 'front' | 'back' | 'left' | 'right';
 export type Side = { f: Facade; l: number; face: Face; party: boolean; first: boolean; edge?: number;
   uncut?: { wall: Side; shift: number };
@@ -318,6 +412,8 @@ export type Look = {
   fitEntry?: boolean;
   early?: 100 | 650 | 1000;
   formEarly?: EarlyForm;
+  portico?: Portico;
+  awning?: Awning;
   streetGround?: Ground;
   /** Unrecorded bays may give up some glass to keep a pier at the corner. */
   generatedWindows?: boolean;
@@ -345,6 +441,7 @@ export type Look = {
   leafFinish?: string; parapetHeight?: number; parapetPanels?: { count: number; finish: string }; blockedCorners?: number; screenOnly?: boolean; loggiaRails?: boolean; /** The rail is drawn by the front itself, farther out. */ loggiaOpen?: boolean;
   loggiaFinish?: string; loggiaCoping?: string; facingPanels?: NonNullable<House['front']>['facingPanels'];
   simpleSash?: boolean;
+  /** near by, the windows to the yards have all their bars as those to the street do */ smallPanes?: boolean;
   topWall?: string; topProjection?: number; balconyBase?: string;
   setbackDepth?: number;
   balconyApron?: string; raisedCoping?: NonNullable<House['front']>['raisedCoping'];
@@ -366,6 +463,7 @@ export type Look = {
   tileLip?: NonNullable<House['front']>['tileLip'];
   /** the surveyed tiles run out past the wall like those of an ordinary roof (eaveLips.ts) */ openEaves?: { outline: readonly P[]; free: NonNullable<House['eaves']> };
   /** height of a street wall that goes on above the surveyed tiles */ frontRim?: number;
+  /** The street wall ends in a cornice or an attic of its own, drawn with the front: no tiles run out over it and no rim is added. */ hiddenEaves?: true;
   wrapRails?: NonNullable<House['front']>['wrapRails'];
   bracedEaves?: NonNullable<House['front']>['bracedEaves'];
   gableLights?: number;
@@ -374,6 +472,7 @@ export type Look = {
   onSteps?: boolean;
   /** Storeys under 2.3 m, as measured (HouseFront.lowStoreys). */
   lowStoreys?: boolean;
+  /** What `front` adds rises over the roof and is seen from afar too. */ frontAfar?: true;
   /** The storeys of a measured front add up to its eave: they are not shared out again over a usual minimum. */
   measuredStoreys?: boolean;
   tileRows?:readonly number[];
@@ -387,6 +486,8 @@ export type Look = {
   slopePanels?: RoofPart['panels'];
   /** rows of tiles over the ridges, the hips and the open sloping edges (roofCaps.ts) */
   roofCaps?: boolean;
+  /** where a stack stands in the plane of a gable: no row of tiles between these two places on the plan */
+  capGaps?: readonly (readonly [P, P])[];
   downpipes?: NonNullable<House['front']>['downpipes'];
   friezePanels?:string;
   passage?: {edge:number; left:boolean; pier:number; width:number; depth:number; head:number; steps:number};
@@ -396,6 +497,7 @@ export type Look = {
   raisedBase?:number;
   /** Its ground floor is known from a photograph or a drawing: no rule for slopes turns a door of it into a window. 'pavement': its doors go down to the pavement, without steps. */
   seenDoors?: true | 'pavement';
+  /** Low storeys, yet the photograph shows the doors of a side street with their heads in one line. */ levelHeads?: boolean;
   atticBays?: number;
   archedAttic?: NonNullable<House['front']>['archedAttic'];
   ceramicCrest?: number;
@@ -420,11 +522,12 @@ export type Look = {
   /** each floor's height, the ground floor first */ floors: number[]; roof: Roof;
   /** what a surveyed roof lower than the wall leaves of a fitted row (wallHeads) */ underRoof?: (side: Side, i: number, row: Hole[]) => Hole[];
   /** the openings of floor i in a side l long */ holes: (side: Side, i: number, l: number) => Hole[];
+  /** a walled yard lies behind it: a door to it, yardDoor.ts */ yard?: true;
   /** the upper floors stand out over the street, m */ jetty?: number; posts?: string; cornice?: string; corners?: string; /** a band between the floors */ belts?: string; chimneys?: number; dormer?: boolean; frame?: string;
   /** a better house: broad bands between the floors, broad corner strips, a ledge over every window */ grand?: boolean; /** a flat strip where it meets the neighbour on its left: of what */ seam?: string;
-  /** a wall besides the front that stands on a street as a face too, and what is in its storeys under the ground floor, the k-th down */ second?: (s: Side) => boolean; cellar?: (s: Side, k: number, l: number) => Hole[]; /** its storeys under the street are rooms with windows (lowerStorey), not cellars */ lower?: boolean;
+  /** a wall besides the front that stands on a street as a face too, and what is in its storeys under the ground floor, the k-th down */ second?: (s: Side) => boolean; cellar?: (s: Side, k: number, l: number) => Hole[]; /** its storeys under the street are rooms with windows (lowerStorey), not cellars */ lower?: boolean; /** with a way in from the lower square behind */ belowStreet?: boolean;
   /** what a front that is known stone by stone has besides: drawn over the wall with its openings; `levels`: the height of each floor; `settled`: where a height comes to lie on a wall whose eaves are lower than the top of the house, as its windows do */ front?: (f: Facade, levels: readonly number[], top: number, detail: Detail, settled?: (edge: number, v: number) => number) => void;
-  /** the same for one level of a building on several (RoofPart), drawn over the walls of that level */ wingFront?: (f: Facade, levels: readonly number[], top: number, detail: Detail) => void;
+  /** the same for one level of a building on several (RoofPart), drawn over the walls of that level */ wingFront?: (f: Facade, levels: readonly number[], top: number, detail: Detail, settled?: (edge: number, v: number) => number) => void;
   /** a wall before the foot of the roof */ parapet?: boolean | 'front'; /** broad flat chimneys with a row of small holes, as drawn in the 1770s and 1796 */ stack?: boolean;
   /** how far the land stands over the ground floor at a place beside its walls, m */ land?: (x: number, z: number) => number;
   /** where along its front the door is that its floor was set by, and how far out steps may come before it, m */ door?: number; room?: number;
@@ -438,7 +541,10 @@ function houseBuilder(h: House, year: number, style: Style) {
 }
 
 /** Base selected before individual wall, roof and survey overrides. */
+/** The year whose rules draw a house: a front of 2026 known to be the same in 1960 (data/same-fronts.json) keeps the heights and details its survey gave it. */
+const drawnIn=(h: Pick<House,'drawnAs'>, year: number)=>(year===1960 || year===1934) && h.drawnAs===2026 ? 2026 : year;
 export function houseProfile(h: House, year: number) {
+  year=drawnIn(h,year);
   if (year === 2026 && (h.seed === matosoWing || h.seed === matosoShed)) return { builder: 'individual' } as const;
   h = atEntry(h, year);
   if (year === 2026 && h.outline && h.podium != null) return { builder: 'upperFloors' } as const;
@@ -452,7 +558,7 @@ function bays(h: Pick<House, 'seed' | 'kind'>, style: Style, l: number) {
   return facadeBays(profiles[style], l, h.seed, h.kind === 'palace');
 }
 /** Where along its front a house has its door (m to the right of the middle, seen from the street): scripts/town/plots.mjs puts the floor at the street's level there. */
-export function doorOf(h: Pick<House, 'seed' | 'kind' | 'built' | 'floors' | 'old' | 'front' | 'medievalEntry' | 'adjoining'>, year: number, l: number) {
+export function doorOf(h: Pick<House, 'seed' | 'kind' | 'built' | 'manner' | 'floors' | 'old' | 'front' | 'medievalEntry' | 'adjoining'>, year: number, l: number) {
   const entry = year===2026 ? h.adjoining?.find(r=>r.edge===0 && r.entry!=null)?.entry : undefined;
   if (entry!=null) return entry;
   if (h.medievalEntry != null && styleOf(h, year) === 'medieval') return h.medievalEntry - l / 2;
@@ -752,10 +858,27 @@ function porch(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Det
 }
 
 /** What fills an opening, `d` behind the wall. */
+/** m from lath to lath of a wooden lattice, a guess (ticket 1143). */
+const LATH = 0.055;
+/** A lattice before the wall, over a window and its frame from `l` to `r`, its foot on two stones: laths in front, narrow boards at the sides, a board on top. */
+function latticeOnStones(f: Facade, l: number, r: number, foot: number, top: number, stone: string, wood: string, detail: Detail) {
+  const { kit } = f, out = 0.15, post = 0.045, a = l - 0.03, b = r + 0.03, low = foot + 0.03;
+  kit.material = stone; for (const u of [a + 0.05, b - 0.05]) f.block(u - 0.07, u + 0.07, low - 0.16, low, -0.02, out + 0.03);
+  kit.material = wood;
+  for (const [p, q] of [[a, a + post], [b - post, b]]) f.block(p, q, low, top, out - post, out);
+  f.block(a, b, top, top + 0.03, 0, out + 0.02); f.block(a + post, b - post, low, low + post, out - post, out);
+  const across = detail ? 5 : Math.round((b - a) / LATH), up = detail ? 8 : Math.round((top - low) / LATH), half = detail ? 0.014 : 0.009;
+  for (let i = 1; i < across; i++) { const u = mix(a, b, i / across); f.panel(u - half, u + half, low + post, top, out - 0.02); }
+  for (let i = 1; i < up; i++) { const v = mix(low, top, i / up); f.panel(a + post, b - post, v - half, v + half, out - 0.012); }
+  // the sides: boards with slits between them
+  const boards = detail ? 1 : 3, deep = (out - post) / boards;
+  for (const [p, q] of [[a, a + 0.015], [b - 0.015, b]]) for (let i = 0; i < boards; i++) f.block(p, q, low, top, i * deep, (i + 1) * deep - (detail ? 0 : 0.008));
+}
 function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Detail, plain: boolean, lit?: string) {
   if (o.bayDetail?.porch) { porch(f,o,y,d,look,detail); return; }
-  // A documented grid is independent of the building's height.
-  if (!detail && o.grid) plain=false;
+  // A documented grid is independent of the building's height. The small panes of the 18th and 19th centuries were on
+  // the walls to the yards too: large glass was dear (ticket 1332).
+  if (!detail && (o.grid || (look.smallPanes && (o.pane==='sash' || o.pane==='casement')))) plain=false;
   const segments = look.archSegments ?? ARC;
   const { kit, panel } = f, l = o.u - o.half, r = o.u + o.half, y0 = y + o.y0, y1 = y + o.y1, rise = o.rise ?? 0, top = y1 + rise, frame = o.frame ?? look.frame ?? 'white';
   const bow = { u: o.u, half: o.half, spring: y1, rise }, round = (m: string, t: number) => { if (rise > 0) { kit.material = m; rim(f, bow, segments, t, d + 0.03); } }; // (under an arch a frame follows it)
@@ -1191,6 +1314,13 @@ function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Deta
   else if (o.pane === 'plain') { fill('glass', y0, top); bars(frame, plain ? [o.u] : o.half > 0.9 ? [l, o.u, r] : [l, r], plain ? [] : rise > 0 ? [y0] : [y0, y1], 0.08); round(frame, 0.08); }
   else if (o.pane === 'shutter') { fill(o.colour ?? 'shutter', y0, top); if (!plain && !o.blind) bars('dark', [o.u], [], 0.03, d + 0.01); }
   else if (o.pane === 'inner') { fill(o.colour ?? 'plaster', y0, top); bars(frame, [o.u], plain ? [] : [y0 + (y1 - y0) * 0.55, y1], 0.075); round(frame, 0.075); } // light boards shut behind the glass
+  else if (o.pane === 'lattice' && o.rests) fill('dark', y0, top); // (the lattice stands before the wall: latticeOnStones)
+  else if (o.pane === 'lattice' && !detail) {
+    // near by, thin laths; the size of the mesh is a guess
+    fill('dark', y0, top); const wood = o.colour ?? 'timber', nu = Math.round((r - l) / LATH), nv = Math.round((y1 - y0) / LATH);
+    bars(wood, Array.from({ length: nu - 1 }, (_, i) => mix(l, r, (i + 1) / nu)), [], 0.018); bars(wood, [], Array.from({ length: nv - 1 }, (_, i) => mix(y0, y1, (i + 1) / nv)), 0.018, d + 0.036);
+    bars(wood, [l, r], rise > 0 ? [y0] : [y0, y1], 0.045, d + 0.042); round(wood, 0.045);
+  }
   else if (o.pane === 'lattice') { fill('dark', y0, top); const nu = plain ? 3 : 5, nv = plain ? 4 : 7; bars(o.colour ?? 'timber', Array.from({ length: nu + 1 }, (_, i) => mix(l, r, i / nu)), Array.from({ length: nv + 1 }, (_, i) => mix(y0, y1, i / nv)), 0.028); round(o.colour ?? 'timber', 0.028); }
   else if (o.pane === 'half') { fill('dark', y0, top); kit.material = o.colour ?? 'timber'; panel(l, o.u, y0, y1, d + 0.03); if (rise > 0) for (let i = 0; i < segments / 2; i++) { const p = l + o.half * i * 2 / segments, q = l + o.half * (i + 1) * 2 / segments; kit.quad(f.at(p, y1, d + 0.03), f.at(q, y1, d + 0.03), f.at(q, archAt(bow, segments, q), d + 0.03), f.at(p, archAt(bow, segments, p), d + 0.03), f.out); } }
   else if (o.pane === 'door') {
@@ -1257,7 +1387,7 @@ function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Deta
         panel(r-.085,r-.04,y0+.96,y0+1.08,d+.05);
       }
     } else if (o.fanlight && (y1-y0 > 2.35 || o.entryLeaf==='lowFanlight')) {
-      const base = o.entryLeaf==='lowFanlight' ? y1-.37 : y0+2.06, head = y1-.05;
+      const base = o.entryLeaf==='lowFanlight' ? y1-.37 : y0+(o.leaves ?? 2.06), head = y1-.05;
       kit.material = 'dark';
       panel(l+.04,r-.04,base,head,d+.02);
       if (!plain) {
@@ -1272,11 +1402,11 @@ function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Deta
           for (let i=0;i<24;i++) kit.quad(point(i/24,-.04),point(i/24,.04),point((i+1)/24,.04),point((i+1)/24,-.04),f.out);
         }
       }
-    } else if (y1 - y0 > 2.45 && !o.blind) { kit.material = 'glass'; panel(l + 0.08, r - 0.08, y0 + 2.12, y1 - 0.08, d + 0.02); }
+    } else if (y1 - y0 > 2.45 && !o.blind) { kit.material = 'glass'; panel(l + 0.08, r - 0.08, y0 + (o.leaves ?? 2.12), y1 - 0.08, d + 0.02); }
     if (!plain && o.folded) {
       const count = clamp(Math.ceil((r-l)/.17),3,44);
       bars('dark',Array.from({length:count-1},(_,i)=>mix(l,r,(i+1)/count)),[],.034,d+.026);
-    } else if (!plain && !o.glazed) bars('dark', wideDoor ? [o.u] : [o.u - o.half * 0.33, o.u + o.half * 0.33], [], 0.025, d + 0.02, y0, o.blind ? y1 : Math.min(y1, y0 + 2.05));
+    } else if (!plain && !o.glazed) bars('dark', wideDoor ? [o.u] : [o.u - o.half * 0.33, o.u + o.half * 0.33], [], 0.025, d + 0.02, y0, o.blind ? y1 : Math.min(y1, y0 + (o.leaves ?? 2.05)));
   } else if (o.pane === 'halfdoor') { fill('dark', y0, top); kit.material = o.colour ?? 'door'; panel(l, r, y0, y0 + 1.15, d + 0.06); kit.material = 'timber'; panel(l, r, y0 + 1.1, y0 + 1.2, d + 0.09); }
   else if (o.pane === 'taberna') { // a Roman shop: open to the street over its whole width, or shut with boards
     if (o.trade === 'shut') shopShut(f, l, r, y0, y1, d, o.seed ?? 0); else { fill('dark', y0, top); shopWares(f, l, r, y0, y1, o.trade ?? 'wine', o.seed ?? 0); }
@@ -1597,7 +1727,7 @@ function joinedWalls(sheet: WallSheet): WallSheet {
 function wallStrips(y: number, holes: readonly Hole[], wide: number) {
   const over: (number | 'joined' | undefined)[] = [], under: (number | 'joined' | undefined)[] = [];
   const lines = holes.map((o) => {
-    const s = o.own ? 0 : wide, door = o.y0 < 0.3 || o.raisedEntry;
+    const s = o.own ? 0 : wide, door = !o.lowSill && o.y0 < 0.3 || o.raisedEntry;
     return { end: o.u + o.half + s, head: (o.rise ?? 0) > 0 ? undefined : y + o.y1 + s, foot: o.apron && !door ? undefined : y + o.y0 - (door ? 0 : s) };
   });
   const join = (marks: typeof over, line: (i: number) => number | undefined) => {
@@ -1652,11 +1782,13 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
   const plaster = (u0: number, u1: number, v0: number, v1: number) => { if (sheet) sheet.push({ m: kit.material, u0, u1, v0, v1 }); else panel(u0, u1, v0, v1, 0); };
   for (const [i, o] of holes.entries()) {
     const over = strips.over[i], under = strips.under[i];
-    const s = o.own ? 0 : look.wide, a = o.u - o.half, b = o.u + o.half, L = a - s, R = b + s, door = o.y0 < 0.3 || o.raisedEntry, foot = y + o.y0 - (door ? 0 : s), spring = y + o.y1, rise = o.rise ?? 0, d = o.pane === 'loggia' ? 1.15 : o.pane === 'taberna' ? o.trade === 'shut' ? 0.13 : SHOP_DEEP : o.recess ?? look.deep, side = (k: number) => at(k, 0, 0).sub(at(0, 0, 0));
+    const s = o.own ? 0 : look.wide, a = o.u - o.half, b = o.u + o.half, L = a - s, R = b + s, door = !o.lowSill && o.y0 < 0.3 || o.raisedEntry, foot = y + o.y0 - (door ? 0 : s), spring = y + o.y1, rise = o.rise ?? 0, d = o.pane === 'loggia' ? 1.15 : o.pane === 'taberna' ? o.trade === 'shut' ? 0.13 : SHOP_DEEP : o.recess ?? look.deep, side = (k: number) => at(k, 0, 0).sub(at(0, 0, 0));
     const segments = look.archSegments ?? ARC;
     const inner = archCurve(o.half, rise, segments), outer = rise > 0 ? archCurve(o.half + s, rise + s, segments) : [[-o.half - s, s], [o.half + s, s]];
     kit.material = wall;
     if (L > from + 1e-3) plaster(from, L, under === 'joined' ? foot : y0, over === 'joined' ? spring + s : y1);
+    // (the stones a lattice rested on, by the lower corners of the window)
+    if (o.rests && !door && detail < 2) { latticeOnStones(f, o.u - o.half - s, o.u + o.half + s, foot, spring + rise + s, look.band, o.colour ?? 'timber', detail); kit.material = wall; }
     if (o.apron && !door) { const low = y + APRON, e = s * 0.8; panel(L, R, y0, low, 0); kit.material = look.band; panel(L, R, low, foot, 0); kit.material = o.apron; panel(L + e, R - e, low + e, foot - 0.03, 0.02); kit.material = wall; }
     else if (under !== 'joined' && foot > y0 + 1e-3) plaster(L, under ?? R, y0, foot);
     if (over !== 'joined' && (over !== undefined || (look.wallSection && !rise))) plaster(L,over ?? R,spring+s,y1);
@@ -1684,7 +1816,7 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
       kit.material=o.rollerFinish ?? 'white';
       f.block(a,b,base,spring,-.018,.012);
       if (!detail) {
-        kit.material='plaster';
+        kit.material=o.rollerSlit ?? 'plaster';
         for(let v=base+.025;v<spring-.01;v+=.068) f.block(a,b,v,v+.009,.012,.019);
       }
     }
@@ -2031,8 +2163,8 @@ function clip(ring: P[], g: (x: number, z: number) => number, edges?: number[]) 
 }
 const convex = (r: readonly P[]) => r.every((p, i) => { const q = r[(i + 1) % r.length], s = r[(i + 2) % r.length]; return (q[0] - p[0]) * (s[1] - q[1]) - (q[1] - p[1]) * (s[0] - q[0]) < 1e-3; });
 /** The rows of tiles that close the joints of a tiled roof, near the eye only; pale with mortar where the slopes have lines of it. On a party line too: the roof next door is mostly higher or lower. */
-function capRoof(kit: MeshKit, faces: V3[][], outline: readonly P[], sides: readonly Side[], tile: string) {
-  drawRoofCaps(kit, roofSeams(faces, alongSides(outline, sides.map(() => true))), tile);
+function capRoof(kit: MeshKit, faces: V3[][], outline: readonly P[], sides: readonly Side[], tile: string, gaps: Look['capGaps'] = []) {
+  drawRoofCaps(kit, withoutGaps(roofSeams(faces, alongSides(outline, sides.map(() => true))), gaps), tile);
 }
 const triangles = (ring: readonly P[]): P[][] => THREE.ShapeUtils.triangulateShape(ring.map((p) => new THREE.Vector2(...p)), []).map((t) => t.map((i) => ring[i]));
 const area = (ring: readonly P[]) => ring.reduce((sum, [x, z], i) => { const [u, v] = ring[(i + 1) % ring.length]; return sum + x * v - u * z; }, 0) / 2;
@@ -2279,6 +2411,7 @@ function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: 
     }
   }
   for (const cap of capsOf(compound)) for (const [i,p] of cap.ring.entries()) {
+    if(cap.inner?.includes(i)) continue;
     if(cap.hipRise || compound!.caps!.some(c=>c.cheeks))kit.material=cap.cheeks ?? look.wall;
     const q=cap.ring[(i+1)%cap.ring.length], dx=q[0]-p[0], dz=q[1]-p[1];
     const line=wallProfile(planes,origin,p,q,compound!.groups);
@@ -2406,7 +2539,7 @@ function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: 
     if (slope) slope.beyond.push(lip); else { kit.material=laid; layTiles(kit,[lip]); }
   }
   for (const slope of tiled) { kit.material=slope.key; layTiles(kit,slope.faces,slope.beyond); }
-  if (capped.length) capRoof(kit,capped,ring,sides,tile==='gravel' ? 'tile' : tile);
+  if (capped.length) capRoof(kit,capped,ring,sides,tile==='gravel' ? 'tile' : tile,look.capGaps);
   return (x: number, z: number) => roofHeight(planes,origin,[x,z],compound?.groups)-y;
 }
 
@@ -2703,7 +2836,7 @@ function cover(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Look, de
 // ---- a house ----
 
 /** How far the land stands over a house's ground floor beside its walls: from place to place as it was baked (`House.land`). */
-function landBy(h: House): (x: number, z: number) => number {
+export function landBy(h: House): (x: number, z: number) => number {
   if (!h.land) return () => 0;
   const a = h.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), ring = h.outline ?? ([[-h.w / 2, 0], [h.w / 2, 0], [h.w / 2, h.d], [-h.w / 2, h.d]] as const).map(([u, v]): P => [h.at[0] + oz * u - ox * v, h.at[1] - ox * u - oz * v]);
   const sides = h.land.map((v) => typeof v === 'number' ? [v] : v).map((v, i, all) => [...v, all[(i + 1) % all.length][0]]);
@@ -2716,7 +2849,7 @@ function landBy(h: House): (x: number, z: number) => number {
 /** The steps before a door: how high one is at most, how deep, how deep the slab at the top; and how many go down straight into a street, if it is broad enough for them. */
 const RISER = 0.2, TREAD = 0.28, SLAB = 0.34, STEPS = 9;
 const straight = (room = Infinity) => Math.max(1, Math.min(STEPS, 1 + Math.floor((room - SLAB + 0.01) / TREAD)));
-const isDoor = (o: Hole) => o.y0 < 0.3 || o.pane === 'taberna' || !!o.raisedEntry;
+const isDoor = (o: Hole) => !o.lowSill && (o.y0 < 0.3 || o.pane === 'taberna' || !!o.raisedEntry);
 /** What is there in place of a door that nobody could come in by: a window, as the others of that floor are. */
 function windowFor(o: Hole, all: readonly Hole[]): Hole {
   const w = all.find((q) => q.y0 >= 0.6 && q.y1 - q.y0 < 2 && q.pane !== 'taberna'); if (w) return { ...w, u: o.u, half: Math.min(o.half, w.half) };
@@ -2725,6 +2858,12 @@ function windowFor(o: Hole, all: readonly Hole[]): Hole {
 /** Whether an opening keeps to the part of a wall that no neighbour stands against. */
 const within = (s: Side, o: Hole, by: number) => !s.free || (o.u - o.half - by > s.free[0] && o.u + o.half + by < s.free[1]);
 const cornerWidth = (look: Look) => look.grand ? 0.61 : 0.34;
+/** The same, narrower where it would lie over the last window of a floor (house-2116346950). */
+const clearCorner = (look: Look, s: Side, way: number, floors: number) => {
+  let w = cornerWidth(look);
+  for (let i = 0; i < floors; i++) for (const o of look.holes(s, i, s.l)) { const room = s.l / 2 - way * o.u - o.half; if (!isDoor(o) && room > 0.15 && room < w) w = room; }
+  return w;
+};
 /** Rough blocks up a jamb or a corner, one to each half metre with smooth stone between. `edge`: its clean side, `way`: where they reach. */
 function bossedBlocks(f: Facade, edge: number, way: 1 | -1, wide: number, low: number, high: number, d: number) {
   const n = Math.max(2, Math.round((high - low) / 0.52)), step = (high - low) / n, tall = Math.min(0.33, step * 0.64);
@@ -2759,6 +2898,9 @@ export function lowerStorey(look: Look, s: Side, k: number): Hole[] {
   // the way in from below: in the place of the window nearest to the middle that has the land at its floor
   const by = out.filter((o) => Math.abs(land(o.u)) < 0.45).sort((p, q) => Math.abs(p.u) - Math.abs(q.u))[0];
   if (by) out[out.indexOf(by)] = { u: by.u, half: 0.5, y0: Math.max(0, land(by.u)), y1: Math.max(2.05, land(by.u) + 1.95), pane: 'door', colour: 'shutter' };
+  // (the floor lies between two heights of the square: the door goes down through the foot of the wall, with steps inside)
+  const shop = by || !look.belowStreet ? undefined : out.filter((o) => land(o.u) > -2.2 && land(o.u) <= -0.45).sort((p, q) => Math.abs(p.u) - Math.abs(q.u))[0];
+  if (shop) out[out.indexOf(shop)] = { u: shop.u, half: 0.55, y0: land(shop.u), y1: land(shop.u) + 2.15, pane: 'door', colour: 'shutter' };
   return out;
 }
 function fit(look: Look, s: Side, i: number) {
@@ -2841,7 +2983,7 @@ function fit(look: Look, s: Side, i: number) {
     }
     // Low houses on a steep lane: each door stands whole on its own pavement, its head goes down with it.
     // Their windows keep a usable height: the sill comes down with the ceiling.
-    if (look.lowStoreys && isDoor(o)) { if (over && i===0) o={...o,y0:h+.05,y1:h+1.95,raisedEntry:true}; }
+    if (look.lowStoreys && isDoor(o)) { if (over && i===0) o={...o,y0:h+.05,y1:!s.first && look.levelHeads ? Math.max(o.y1,h+1.95) : h+1.95,raisedEntry:true}; }
     else if (look.lowStoreys && look.floors[i]<2.3) o={...o,y0:Math.min(o.y0,look.floors[i]*.3)};
     if (look.fitEntry && over && s.first && i===0 && isDoor(o)) {
       // The second door may be half a metre uphill of the main threshold.
@@ -3006,7 +3148,7 @@ function volumeSides(kit: MeshKit, h: House, wing: RoofPart): Side[] {
 // measured eave, without inventing another entrance or a set of balconies.
 function roofParts(h:House, year:number) {
   return year===2026 ? h.lidar?.parts ?? h.front?.profile?.parts ?? ilhaParts(h) ?? coutinhosParts(h) :
-    h.seed===COSTA_LOBO && h.courts ? coutinhosParts(h,year) : undefined;
+    h.seed===COSTA_LOBO && h.courts ? coutinhosParts(h,year) : h.seed===215731754 && year===1960 ? h.front?.profile?.parts : undefined;
 }
 function wingBase(h: House, wing: RoofPart) {
   if (wing.base != null) return wing.base;
@@ -3017,6 +3159,11 @@ function wingBase(h: House, wing: RoofPart) {
   return wing.edges[0] === 0 ? h.floor : Math.max(h.foot, Math.min(h.floor,wing.eaves-2.7));
 }
 function wingLook(h: House, look: Look, wing: RoofPart, year: number): Look {
+  const at = settledFloor(h); if (at === undefined) return wingLookAt(h, look, wing, year);
+  const then = { ...h, floor: at }, style = wingLookAt(then, look, wing, year), by = wingBase(then, wing) - wingBase(h, wing), { floors } = style;
+  return { ...style, floors: floors.map((v, i) => i === floors.length - 1 ? v + by : v) };
+}
+function wingLookAt(h: House, look: Look, wing: RoofPart, year: number): Look {
   if (year===2026) look=sofia87Look(h,look);
   if (year===2026) { const own=vascoWing(h,look,h.front?.profile?.parts?.indexOf(wing) ?? -1,wing.eaves-wingBase(h,wing)); if (own) return own; }
   if (year===2026) { const own=junqueiroWing(h,look,wing,wingBase(h,wing)); if (own) return own; }
@@ -3077,10 +3224,11 @@ function wingLook(h: House, look: Look, wing: RoofPart, year: number): Look {
     const floors = look.floors.slice();
     floors[floors.length-1] += wing.eaves-h.lidar.openingEaves;
     return { ...look, jetty:0, floors, holes(s,i,l) {
-      if (!s.uncut) return [];
+      // (an inner wall stays blind, but for a passage that goes on into the next part: 661, almeida618.ts)
+      if (!s.uncut) return s.above==null ? [] : look.holes(s,i,l).filter(o=>o.through);
       const {wall,shift} = s.uncut;
       return look.holes(wall,i,wall.l)
-        .map(o => ({...o,u:o.u+shift}))
+        .map(o => ({...o,u:o.u+shift,...(o.rail && {rail:[o.rail[0]+shift,o.rail[1]+shift] as const})}))
         .filter(o => Math.abs(o.u)+o.half <= l/2);
     }};
   }
@@ -3342,7 +3490,7 @@ function colonnade(kit: MeshKit, sides: Side[], inner: P[], outline: P[], look: 
     const row = posts[i];
     if (!row || row.depth<=0) continue;
     const j=(i+1)%outline.length, point=([x,z]:P)=>v3(x,ceiling,z);
-    kit.material='concrete';
+    kit.material=row.soffit ?? 'concrete';
     kit.quad(point(inner[i]),point(inner[j]),point(outline[j]),point(outline[i]),DOWN);
     if (row.count===0) continue;
     const count=clamp(Math.round(row.count),1,48), r=clamp(row.radius ?? .24,.08,.42);
@@ -3649,7 +3797,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     return planes ? new Map(eaveLips({ring:outer,planes,groups:own?.groups,caps:own?.caps},lipWalls(outer,high,look)).flatMap((v,i)=>v.length ? [[high[i],v] as const] : [])) : undefined;
   };
   const high = up === groundRing ? low : sidesOf(kit,up,h.turn,joined,h.open);
-  let top = y; const levels = look.floors.map((f) => { const at = top; top += f; return at; }), n = levels.length, first = levels[1] ?? top, lowWall = look.low ?? look.wall, base = look.base, storeys = detail === 0 && n > 5;
+  let top = y; const levels = look.floors.map((f) => { const at = top; top += f; return at; }), n = levels.length, first = levels[1] ?? top, lowWall = look.low ?? look.wall, base = look.base, storeys = detail === 0 && n > 5 && !(h.guessed! < 6 && h.built! < 1930); // (an old house that took today's storeys in 1934 or 1960 keeps its small panes)
   // Keep the 0.9 m margin of settle() above the uphill side of a courtyard.
   // This changes only the eaves, not the number of storeys or the door level.
   if (h.courts?.high != null && !(wing && h.seed===1833170678)) top = Math.max(top, h.courts.high + 0.9);
@@ -3686,7 +3834,10 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
   const under = (s: Side, from: number) => {
     const rows: [number, Hole[]][] = [], storey = look.lower && !look.second?.(s) && !s.party;
     const limit = look.lowerStoreys ?? Infinity;
-    if (storey || s.face === 'back') for (let k = 1; k <= limit && from + 1.4 < y - k * 2.7; k++) rows.push([-k, storey ? lowerStorey(look, s, k) : look.second?.(s) ? look.cellar!(s, k, s.l)
+    // (a walled yard level with this storey: its door, yardDoor.ts)
+    const yardLevel = (s: Side, k: number) => { const p = s.f.at(0, 0, 0.5), v = (look.land?.(p.x, p.z) ?? 0) + 2.7 * k; return s.l > 1.6 && Math.abs(v) < 0.5 ? Math.max(0, v) : null; };
+    if (storey || s.face === 'back') for (let k = 1; k <= limit && from + (look.yard && s.face === 'back' && yardLevel(s, k) != null ? 0.5 : 1.4) < y - k * 2.7; k++) rows.push([-k, storey ? lowerStorey(look, s, k) : look.second?.(s) && look.cellar ? look.cellar(s, k, s.l)
+      : look.yard && yardLevel(s, k) != null ? [yardLeaf(0, yardLevel(s, k)!)]
       : s.l > 3 ? [{ u: s.l * (dice(h.seed, 70 + k) - 0.5) * 0.5, half: 0.45, y0: 0.9, y1: 1.9, pane: 'half' }] : []]);
     const touches = look.adjoiningBelow?.filter(r=>r.edge===s.edge);
     if (touches?.length) for (const pair of rows) {
@@ -3789,7 +3940,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       // A door that goes down to a falling pavement is cut into the blank wall below the floor too.
       const sunk = Math.min(0, ...rows.filter(([i]) => i === 0).flatMap(([, r]) => r.map((o) => o.y0)));
       const sheet: WallSheet | undefined = detail ? undefined : [];
-      for (const [i, r] of rows.sort((p, q) => p[0] - q[0])) { const at = i < 0 ? y + i * 2.7 : fitted(levels[i]), end = i < 0 ? at + 2.7 + (i === -1 && !r.length ? Math.max(sunk, -2.6) : 0) : fitted(i + 1 < n ? levels[i + 1] : top), low = i ? at : Math.max(bottom, at + Math.min(0, ...r.map((o) => o.y0))); if (low > bottom + 1e-3) { kit.material = i > 0 ? m : bare ?? m; s.f.panel(-s.l / 2, s.l / 2, bottom, low, 0); } if (detail && !look.passage && end > low && !r.some(o => o.through)) { kit.material = i < 0 ? bare ?? m : m; s.f.panel(-s.l / 2, s.l / 2, low, end, 0); } row(s.f, s.l, at, low, end, r, i < 0 ? bare ?? m : m, wallLook(i), detail, storeys || (!street(s) && !look.second?.(s)), undefined, undefined, sheet); bottom = end; }
+      for (const [i, r] of rows.sort((p, q) => p[0] - q[0])) { const at = i < 0 ? y + i * 2.7 : fitted(levels[i]), end = i < 0 ? at + 2.7 + (i === -1 && !r.length ? Math.max(sunk, -2.6) : 0) : fitted(i + 1 < n ? levels[i + 1] : top), low = i > 0 ? at : Math.max(bottom, at + Math.min(0, ...r.map((o) => o.y0))); if (low > bottom + 1e-3) { kit.material = i > 0 ? m : bare ?? m; s.f.panel(-s.l / 2, s.l / 2, bottom, low, 0); } if (detail && !look.passage && end > low && !r.some(o => o.through)) { kit.material = i < 0 ? bare ?? m : m; s.f.panel(-s.l / 2, s.l / 2, low, end, 0); } row(s.f, s.l, at, low, end, r, i < 0 ? bare ?? m : m, wallLook(i), detail, storeys || (!street(s) && !look.second?.(s)), undefined, undefined, sheet); bottom = end; }
       if (sheet) { const before = kit.material; for (const w of joinedWalls(sheet)) { kit.material = w.m; s.f.panel(w.u0, w.u1, w.v0, w.v1, 0); } kit.material = before; }
       if (to > bottom + 1e-3) { kit.material = m; s.f.panel(-s.l / 2, s.l / 2, bottom, to, 0); }
       return;
@@ -3807,15 +3958,15 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     if (n > 2) for (const s of high) wall(s, 1, n - 1, first, levels[n - 1], look.wall);
     for (const s of high) {
       if (s.first && look.topProjection) {
-        const d = clamp(look.topProjection,0,0.5), w = s.l/2, bottom = levels[n-1], p = s.f.at(0,0,d);
+        const d = clamp(look.topProjection,-0.3,0.5), w = s.l/2, near = Math.min(d,0), bottom = levels[n-1], p = s.f.at(0,0,d);
         kit.material = look.topWall;
-        s.f.block(-w,w,bottom,bottom+0.07,0,d);
+        s.f.block(-w,w,bottom,bottom+0.07,near,Math.max(d,0));
         for (const sign of [-1,1]) {
           const x = sign*w, at = s.f.at;
-          kit.quad(at(x,bottom,0),at(x,bottom,d),at(x,top,d),at(x,top,0),at(sign,0,0).sub(at(0,0,0)));
+          kit.quad(at(x,bottom,0),at(x,bottom,d),at(x,top,d),at(x,top,0),at(d<0 ? -sign : sign,0,0).sub(at(0,0,0)));
         }
         wall({ ...s, f: facade(kit,p.x,p.z,s.f.out.x,s.f.out.z) }, n-1,n,bottom,top,look.topWall);
-        s.f.block(-w,w,top-0.09,top,0,d+0.03);
+        s.f.block(-w,w,top-0.09,top,near,Math.max(d,0)+0.03);
         continue;
       }
       wall(s, n - 1, n, levels[n - 1], top, s.first ? look.topWall : look.wall);
@@ -3832,8 +3983,10 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
   if (detail<2 && look.passage && y===h.floor) coveredCorner(kit,low,look,y);
   if (groundRing!==ring) colonnade(kit,high,groundRing,ring,look,y,first,detail);
   else if (high !== low && detail < 2) {
-    const f = low[0].f, j = look.jetty!, half = low[0].l / 2; kit.material = 'timber'; kit.quad(f.at(-half, first, 0), f.at(half, first, 0), f.at(half, first, j), f.at(-half, first, j), DOWN);
-    if (detail === 0) for (let k = 0, m = Math.max(3, Math.round(half * 2 / 0.75)); k <= m; k++) { const u = mix(-half + 0.12, half - 0.12, k / m); f.block(u - 0.08, u + 0.08, first - 0.2, first - 0.01, 0, j - 0.04); }
+    // (the sides of a plot may lean: the floor ends where the walls over it stand)
+    const f = low[0].f, over = high[0], j = look.jetty!, half = low[0].l / 2, [left, right] = [-1, 1].map((k) => over.f.at(k * over.l / 2, first, 0)); kit.material = 'timber'; kit.quad(f.at(-half, first, 0), f.at(half, first, 0), right, left, DOWN);
+    const o = f.at(0, first, 0), e = f.at(1, first, 0), along = (p: typeof o) => (p.x - o.x) * (e.x - o.x) + (p.z - o.z) * (e.z - o.z), from = Math.max(-half, along(left)) + 0.12, to = Math.min(half, along(right)) - 0.12;
+    if (detail === 0) for (let k = 0, m = Math.max(3, Math.round(half * 2 / 0.75)); k <= m; k++) { const u = mix(from, to, k / m); f.block(u - 0.08, u + 0.08, first - 0.2, first - 0.01, 0, j - 0.04); }
   }
   if (detail === 0) {
     const front = high[0], base0 = low[0];
@@ -3909,7 +4062,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     // above the pavement and must not grow masonry steps under their slabs.
     const doors = base0.first && !graded(base0) && (y<=h.floor+.001 || wing) ? fit(look,base0,0) : [];
     kit.material='stone';
-    for (const o of doors) if (isDoor(o) && o.pane!=='stall' && !o.walk && !o.bayDetail?.porch) doorstep(base0,o,y,look,doors);
+    for (const o of doors) if (isDoor(o) && o.pane!=='stall' && !o.walk && !(o.sill===true && o.pane!=='door') && !o.bayDetail?.porch) doorstep(base0,o,y,look,doors);
     if (y===h.floor && look.sideBase) for (const side of low) {
       if (!side.open || side.party || side.edge==null) continue;
       const observed=look.sideBase[side.edge];
@@ -3921,8 +4074,9 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       }
     }
     // The short barred lights below an elevated entrance do not form another storey.
-    const lift=y===h.floor && h.front?.from===2026 && (look.raisedBase || h.front.sillLift);
-    if (lift && lift>.8 && detail===0 && h.front?.vents) {
+    // (and under windows whose measured sills stand that high by themselves)
+    const high0=(h.front?.groundSill ?? 0)>1.5 ? .66 : 0, lift=y===h.floor && h.front?.from===2026 && (look.raisedBase || h.front.sillLift || high0);
+    if (lift && (lift>.8 || lift===high0) && detail===0 && h.front?.vents) {
       for (const [k,o] of doors.entries()) {
         const count=h.front.vents[k] ?? 0;
         if (isDoor(o) || count<=0) continue;
@@ -3940,7 +4094,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       }
     }
     if (look.belts) { kit.material = look.belts; for (const s of high) if (street(s) && !(look.opposite && look.second?.(s))) for (let i = 1; i < n; i++) { const at = pressed(s, levels[i]); beneath(s); s.f.block(-s.l / 2, s.l / 2, at - (look.grand ? 0.2 : 0.09), at + 0.05, 0, 0.05); } kit.trim = null; }
-    if (look.corners) { kit.material = look.corners; for (const s of low) if (street(s)) for (const k of [-1, 1]) { const w = cornerWidth(look); beneath(s); s.f.block(k > 0 ? s.l / 2 - w : -s.l / 2, k > 0 ? s.l / 2 : -s.l / 2 + w, foot - 1, top - dropOf(s.edge), 0, 0.04); kit.trim = null; } }
+    if (look.corners) { kit.material = look.corners; for (const s of low) if (street(s)) for (const k of [-1, 1]) { const w = clearCorner(look, s, k, n); beneath(s); s.f.block(k > 0 ? s.l / 2 - w : -s.l / 2, k > 0 ? s.l / 2 : -s.l / 2 + w, foot - 1, top - dropOf(s.edge), 0, 0.04); kit.trim = null; } }
     if (look.blockedCorners && !detail) {
       const s = high[0], up = n > look.blockedCorners ? levels[look.blockedCorners] : top;
       for (const k of [-1, 1] as const) bossedBlocks(s.f, k * s.l / 2, k > 0 ? -1 : 1, cornerWidth(look) + 0.06, foot, up - 0.1, 0.1);
@@ -4048,7 +4202,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
         shapedGable(high[look.shapedEnd.edge],wing.eaves,roofAt,look,detail);
     }
     else coverSurface(kit, ring, [], wing.eaves, wing.ridge > wing.eaves, wing.ridge-wing.eaves, look.roofCaps && detail===0);
-    if (look.wingFront && detail < 2) look.wingFront(high[0].f, levels, top, detail);
+    if (look.wingFront && detail < 2) look.wingFront(high[0].f, levels, top, detail, (edge, v) => { const s = high.find(t => t.edge === edge); return s ? pressed(s, v) : v; });
     return wing.eaves;
   }
   if (h.courts) {
@@ -4389,7 +4543,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       f.block(u - 0.13, u + 0.13, first, end, 0, 0.16);
     }
   }
-  if (look.front && detail < 2) look.front(high[0].f, levels, top, detail, (edge, v) => { const s = high.find(t => t.edge === edge); return s ? pressed(s, v) : v; });
+  if (look.front && (detail < 2 || look.frontAfar)) look.front(high[0].f, levels, top, detail, (edge, v) => { const s = high.find(t => t.edge === edge); return s ? pressed(s, v) : v; });
   if (look.stair && n > 1 && detail < 2) outerStair(low[0].f, look.stair, y, first, foot, detail);
   if (look.glassBay && detail<2 && !wing) {
     const {edge,axis,projection,from,over:above}=look.glassBay, side=high[edge];
@@ -4809,6 +4963,12 @@ function clearOver(look: Look, floor: number): Look {
 }
 
 function plan(h: House, year: number, ground?: Ground) {
+  const at = settledFloor(h); if (at === undefined) return planAt(h, year, ground);
+  // its storeys and openings are those of the floor they were settled at; the top storey takes up the few centimetres between
+  const result = planAt({ ...h, floor: at }, year, ground), { floors } = result.look;
+  return { ...result, look: { ...result.look, floors: floors.map((v, i) => i === floors.length - 1 ? v + at - h.floor : v) } };
+}
+function planAt(h: House, year: number, ground?: Ground) {
   const result = housePlan(h,year,ground), avental = aventalRows(h,year);
   if (avental) result.look={...result.look,avental};
   const yard = year===2026 ? yardBeside(h) : [];
@@ -4819,6 +4979,7 @@ function plan(h: House, year: number, ground?: Ground) {
   // A roof surveyed in a street module or in the slice itself ends flush with the walls too.
   if (year===2026 && h.eaves && h.outline && !result.look.openEaves && result.look.tileLip==null && !result.look.mansard && (result.look.roof.compound || result.look.roof.planes))
     result.look={...result.look,openEaves:{outline:h.outline,free:h.eaves}};
+  if (year===2026) result.look=flushTiles(h,result.look);
   // The parapets seen on the photograph of 2024 are listed; one guessed from the year gives way to the tiles.
   if (year===2026 && h.eaves && result.look.parapet===true)
     result.look={...result.look,parapet:false,roof:{...result.look.roof,over:Math.max(result.look.roof.over,.34)}};
@@ -4849,6 +5010,7 @@ function plan(h: House, year: number, ground?: Ground) {
   }
   if(year===2026 && h.front?.profile)result.look=esperancaLook(h,result.look);
   if(year===2026)result.look=magalhaesFront(h,result.look);
+  result.look=lipOfTwo(h,madalenaWall(h,result.look,year),year);
   if(year===2026)result.look=canoFront(h,result.look);
   if(year===2026)result.look=voltaFront(h,result.look);
   if(year===2026)result.look=pintoPairFront(h,result.look);
@@ -4858,8 +5020,19 @@ function plan(h: House, year: number, ground?: Ground) {
   if(year===2026)result.look=sousa608Front(h,result.look);
   if(year===2026)result.look=teresa615Front(h,result.look);
   if(year===2026)result.look=pina600Front(h,result.look);
-  if(year===2026)result.look=coelhoFront(h,junqueiroFront(h,deus611Front(h,result.look)));
+  if(year===2026)result.look=conchada588Front(h,result.look);
+  if(year===2026)result.look=hodart610Front(h,result.look);
+  if(year===2026)result.look=coelho622Front(h,result.look);
+  if(year===2026)result.look=rosas620Front(h,result.look);
+  if(year===2026)result.look=simoes659Front(h,result.look);
+  if(year===2026)result.look=alpoes674Front(h,result.look);
+  if(year===2026)result.look=campos668Front(h,result.look);
+  if(year===2026)result.look=cumeada670Front(h,result.look);
+  if(year===2026)result.look=bras689Front(h,result.look);
+  if(year===2026)result.look=joao692Front(h,result.look);
+  if(year===2026)result.look=coelhoFront(h,junqueiroFront(h,deus611Front(h,mouraFront(h,result.look))));
   if(year===2026)result.look=parreirasEnd(h,result.look);
+  if(year===2026)result.look=borgesOriel(h,seVelha2026(h,result.look),year);
   if(year===2026 && h.seed===859548528 && h.front?.profile?.eaves===38.18 && h.front.sides?.[2] && h.outline?.length===6)
     return {...result,look:houseByFirstPasso(h,result.look)};
   if (year===2026 && h.front?.profile) result.look=isabelThresholds(h,result.look);
@@ -4968,7 +5141,7 @@ function housePlan(h: House, year: number, ground?: Ground) {
   look = dressed(look, h, year, doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w));
   if (year === 2026 && !look.eavesDrop && REAR_EAVES[h.seed]) look = { ...look, eavesDrop: REAR_EAVES[h.seed] };
   if (!isHall(h, year) && !isPavilion(h, year)) look = faced(look, h, style);
-  look = besideCasaMedieval(numberEight(twoFaced(look, h, year, ring, landBy(h)), h, year), h, year);
+  look = raisedOnPosts(besideCasaMedieval(numberEight(twoFaced(look, h, year, ring, landBy(h)), h, year), h, year), h, year);
   if (year===2026 && (h.seed===342476400 || h.seed===1980124489))
     look=colegioStreet(h,look,landBy(h));
   if (look.roof.form === 'eaves' && deepAndFree(h, ring)) look = { ...look, roof: { ...look.roof, form: 'gable' } };
@@ -5072,7 +5245,8 @@ function housePlan(h: House, year: number, ground?: Ground) {
       belts:undefined, corners:undefined, cornice:undefined, parapet:false, dormer:false, chimneys:0 };
   }
   if (h.land && !look.terrace && (style === 'modest' || style === 'iron' || style === 'villa' || style === 'block')) look.lower = true;
-  if (h.land) { look.land = landBy(h); look.door = doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w); look.room = h.room; if (entryAt(h.front, year, h.w) != null) look.seenDoors = h.front?.pavementDoors ? 'pavement' : true; }
+  if (h.belowStreet) look.belowStreet = true;
+  if (h.land) { look.land = landBy(h); look.door = doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w); look.room = h.room; if (entryAt(h.front, year, h.w) != null) look.seenDoors = h.front?.pavementDoors ? 'pavement' : true; look.levelHeads = h.front?.levelHeads; }
   if (h.fitEntry && ground) {
     look.fitEntry=true;
     look.land=(x,z)=>ground(x,z)-h.floor;
@@ -5111,25 +5285,63 @@ function housePlan(h: House, year: number, ground?: Ground) {
   if (year === 2026) look = baixoFront(h,look);
   if (year === 2026) look = inesFront(h,look);
   if (year === 2026) look = bacalhauFront(h,look);
-  if (year === 2026) look = nicolau569(h,afonso584(h,valadim583(h,junqueiro533(h,venancio545(h,lopes531(h,almeida562Yards(h,almeida562Far(h,almeida562East(h,almeida562(h,nova564(h,carrington526(h,vieira523(h,ruao514(h,manga1058(h,particular507(h,justa508(h,carmo505(h,almeida604(h,almeida566(h,almeida549(h,figueiraFoz538(h,bandeira544(h,bandeira540(h,saragoca537(h,saragoca510(h,mendes518(h,machado529(h,forno534(h,constantino535(h,pais520(h,manuel512(h,castro479(h,flores483(h,ilha(h,look)))))))))))))))))))))))))))))))))));
-  if (year === 2026) look = campos607(h,trindade609(h,queiros596(h,antero555(h,rosaFalcao530(h,montarroio506(h,look))))));
+  if (year === 2026) look = coelho1289(h,coutada565(h,loureiro623(h,adolfo619(h,castilho606(h,nicolau569(h,afonso584(h,valadim583(h,junqueiro533(h,venancio545(h,lopes531(h,jesus591(h,jesus591New(h,padreMelo580(h,figueira572(h,almeida562Yards(h,almeida562Far(h,almeida562East(h,almeida562(h,nova564(h,carrington526(h,vieira523(h,ruao514(h,manga1058(h,particular507(h,justa508(h,carmo505(h,almeida618(h,almeida604(h,almeida566(h,almeida549(h,figueiraFoz538(h,bandeira544(h,bandeira540(h,saragoca537(h,saragoca510(h,mendes518(h,machado529(h,forno534(h,constantino535(h,pais520(h,manuel512(h,castro479(h,flores483(h,ilha(h,look)))))))))))))))))))))))))))))))))))))))))))));
+  if (year === 2026) look = narigao671(h,monteiro669(h,antero617(h,azevedo649(h,campos607(h,trindade609(h,queiros596(h,antero555(h,rosaFalcao530(h,montarroio506(h,look))))))))));
   if (year === 2026) look = herculano561(h,infante550(h,aveiro546(h,rosas568(h,beira548(h,milagre547(h,morDias519(h,carrington524(h,feitoria1442(h,look)))))))));
   if (year === 2026) look = lane552(h,look);
-  if (year === 2026) look = campos559(h,look);
+  if (year >= 1913) look = neoarabe1107(h,look);
+  if (year === 2026) look = sesnando1248(h,look);
+  if (year === 2026) look = marnoco662(h,camilo651(h,machado613(h,campos559(h,look))));
+  if (year === 2026) look = lousa553(h,look);
   if (year === 2026) look = dias517(h,look);
   if (year === 2026) look = raposo525(h,look);
   if (year === 2026) look = azevedo601(h,look);
+  if (year === 2026) look = vasconcelos1237(h,look);
   if (year === 2026) look = herculano560(h,look);
   if (year === 2026) look = urbano574(h,look);
   if (year === 2026) look = henriques621(h,look);
+  if (year === 2026) look = monteiro612(h,look);
+  if (year === 2026) look = conchada582(h,look);
+  if (year === 2026) look = conchada557(h,look);
+  if (year === 2026) look = pita563(h,look);
+  if (year === 2026) look = carmine1278(h,look);
+  if (year === 2026) look = misericordia598(h,look);
   if (year === 2026) look = republica570(h,look);
+  if (year === 2026 && !h.drawnAs) look = redHouse2026(h,republica1960(h,look,true));
   if (year === 2026) look = garrett590(h,look);
   if (year === 2026) look = tomar585(h,look);
   if (year === 2026) look = castelo573(h,look);
   if (year === 2026) look = melo616(h,look);
   if (year === 2026) look = guarda571(h,look);
+  if (year === 2026) look = gulbenkian624(h,look);
+  if (year === 2026) look = planchard589(h,look);
+  if (year === 2026) look = augusto581(h,look);
+  if (year === 2026) look = augustoStreet(h,look);
+  if (year === 2026) look = augustoUpper(h,look);
+  if (year === 2026) look = augustoLower(h,look);
+  if (year === 2026) look = nicolau594(h,look);
+  if (year === 2026) look = nicolau614(h,look);
+  if (year === 2026) look = guilherme603(h,look);
+  if (year === 2026) look = misericordia593(h,look);
+  if (year === 2026) look = braganca1176(h,look);
+  if (year === 2026) look = navarroVillas(h,look);
+  if (year === 2026 && !h.drawnAs) look = nazareth223(h,look);
   if (year === 2026) look = casaArteNova(h,look);
-  if (like1934(year, h.built)) look = saoJoao1934(h,erva1934(h,maio1934(h,look)));
+  if (like1934(year, h.built)) look = year<1960 && year>=1912 ? annex1934(h,trade1934(h,school1934(h,saoJoaoSquare1934(h,feiraSouth1934(h,feira1934(h,saoJoao1934(h,erva1934(h,maio1934(h,look))))))))) : feira1934(h,saoJoao1934(h,erva1934(h,(year===1960 ? maio1960 : maio1934)(h,look))));
+  look = museumSlope(h,borgesNorth(h,look,year),year);
+  if (year === 1960) look = regras1960(h,look);
+  if (year === 1960) look = navarro1960(h,seVelha1960(h,borges1960(h,comercio1960(h,largo1960(h,look)))));
+  if (year === 1960 || h.drawnAs) look = bandeira1960(h,look);
+  if (year === 1934 || year === 1960) look = vieiraVilla1960(h,look);
+  if (year === 1960) look = carmona1960(h,look);
+  if (year === 2026) look = corpoBacks(h,look);
+  if (h.drawnAs) look = calcadaCorner1960(h,redHouse1960(h,republica1960(h,look)));
+  if (year === 1873) look = feira1934(h,seVelha1873(h,look),1873);
+  if (year === 1934) look = navarro1934(h,borges1960(h,look,1934));
+  if (year === 1777) look = sansao1777(h,look);
+  if (h.yard) look = yardDoor(h,look);
+  if (year > 1700 && year < 1900) look = {...look,smallPanes:true};
+  if (year > 1300 && year < 1700) look = meioSobrado(h,year,look);
   if (year === 2026 && !h.lidar) look = ilhaRoof(h,look);
   if (year===2026 && h.seed===2071192388) {
     // Castro Matoso 11D: a shop, a low storey, four rows of windows and a top storey a metre back behind a blind white
@@ -5177,29 +5389,30 @@ function housePlan(h: House, year: number, ground?: Ground) {
     const holes=look.holes;
     look={...look,holes:(side,i,l)=>side.edge===2 ? [] : holes(side,i,l)};
   }
-  const measured = year === 2026 ? h.front?.profile?.measured : undefined;
+  const measured = year === 2026 || (year === 1960 && h.front?.from === 1960) ? h.front?.profile?.measured : undefined;
   const skirt = look.mansard?.skirt && measured && !measured.roof.caps;
   if (measured && !look.setback && (!look.mansard || skirt) && !h.lidar && measured.outline.length === ring.length &&
       // The planes start at the first corner: it may be off by the rounding to 0.1 m only. The others may have been trimmed at a monument (7344)
       // or rounded to 0.1 m (6361, 6500) on the way into the town.
       measured.outline.every(([x,z],i)=>Math.hypot(x-ring[i][0],z-ring[i][1])<(i?.3:ROUNDED))) {
     // Roof planes are local to vertex zero, so a change of front invalidates them too.
-    look = { ...look, roof: { ...look.roof, compound: measured.roof }, dormer:false, boxDormers:undefined, chimneys:0, openEaves:h.eaves && {outline:ring,free:h.eaves}, frontRim:h.rim };
+    look = { ...look, roof: { ...look.roof, compound: measured.roof }, dormer:false, boxDormers:undefined, chimneys:0, openEaves:h.eaves && {outline:ring,free:look.hiddenEaves ? h.eaves.filter(([k])=>k!==0) : h.eaves}, frontRim:look.hiddenEaves ? undefined : h.rim };
     if (year===2026 && h.seed===1037815711) look.tileLip=[0,1,2];
     // At São Salvador 23 the three short storeys under the measured
     // single pitch do not fit the normal minimum of 2.3 m each.
     if (year===2026 && h.seed===81753878 && h.front?.profile?.eaves===96.01 && look.floors.length===3)
       look.floors=[2.22,2.01,96.01-h.floor-4.23];
-    // Emídio Navarro 1330. String courses and cornice read off the street
-    // photograph of 2014; the tiles come down behind the parapet at 38.2 m.
-    if (year===2026 && h.seed===802625518 && onFloor(h,21.79) && look.floors.length===4)
-      look.floors=[4.35,3.7,4.1,4.25];
     if (measured.lowerStoreys != null) look.lowerStoreys = measured.lowerStoreys;
     const adjacent = measured.adjoining;
     if (adjacent) {
       look = clearAdjoining(look,h.floor,Array.isArray(adjacent) ? adjacent : [adjacent]);
     }
-    return { ring, style, look:storeys476Look(h,parreirasLook(h,moedaLook(h,look)),0,h.floor), court:false, cut:1 };
+    return { ring, style, look:storeys476Look(h,parreirasLook(h,moedaLook(h,look)),0,h.floor,year), court:false, cut:1 };
+  }
+  // The standing houses of 1934 and 1960 that took today's storeys (ticket 1281) go up to today's eaves with them. A front made from a photograph has heights of its own.
+  if (h.tops && (year === 1934 || year === 1960) && !h.front?.profile && !(h.front?.from! >= 1934 && h.front?.from! <= 1960)) {
+    const [eaves, ridge] = h.tops, least = Math.min(2.45, (eaves - h.floor) / look.floors.length * 0.95), extra = look.floors.map(f => Math.max(0.1, f - least)), room = eaves - h.floor - least * extra.length, all = extra.reduce((a, b) => a + b, 0);
+    if (room > 0) look = { ...look, floors: extra.map(w => least + room * w / all), roof: ridge > eaves + 0.3 && look.roof.form !== 'flat' ? { ...look.roof, rise: ridge - eaves } : look.roof };
   }
   if (year === 2026 && h.lidar) {
     // Fit storey heights to the eaves without moving the doorway or the
@@ -5283,11 +5496,12 @@ function housePlan(h: House, year: number, ground?: Ground) {
     if (look.floors.slice(0,low).reduce((a,b)=>a+b,0) < rise+1.9)
       return { ring, style, look, court:false, cut:1 };
   }
-  return { ring, style, look, court: four && Math.min(h.w, h.d) >= 7.5 && (h.kind === 'domus' || h.kind === 'court'), cut: four && !look.second && !look.setback && !look.terrace && !look.retained && !h.open && h.d > 10.5 && style !== 'block' && h.floors > 1 && dice(h.seed, 95) < 0.45 ? mix(0.58, 0.72, dice(h.seed, 96)) : 1 };
+  return { ring, style, look, court: four && Math.min(h.w, h.d) >= 7.5 && (h.kind === 'domus' || h.kind === 'court'), cut: four && !look.second && !look.setback && !look.terrace && !look.retained && !h.open && !h.hood && h.d > 10.5 && style !== 'block' && h.floors > 1 && dice(h.seed, 95) < 0.45 ? mix(0.58, 0.72, dice(h.seed, 96)) : 1 };
 }
 /** Roof surfaces after dated observations, including a possible setback
  * between a detached screen and the main volume. */
 export function roofProfiles(h: House, year: number) {
+  year=drawnIn(h,year);
   const { ring, look } = plan(atEntry(h, year), year);
   const parts = earlyWings(h, ring, look) ?? [{ ring, look }];
   return parts.map(({ ring, look }) => ({ ring, roof: look.roof, dormers: look.dormerRows, lights: look.roofLights, lips: look.tileLip }));
@@ -5295,6 +5509,7 @@ export function roofProfiles(h: House, year: number) {
 
 /** Finishes after applying both the generated style and any dated observations. */
 export function facadeMaterials(h: House, year: number) {
+  year=drawnIn(h,year);
   const { wall, low, topWall, band, frame, belts, corners, cornice } = plan(h, year).look;
   return { wall, low: low ?? wall, top: topWall ?? wall, band, frame, belts, corners, cornice };
 }
@@ -5302,6 +5517,11 @@ export function facadeMaterials(h: House, year: number) {
 // bends the triangles of the other grids differ by more than a riser.
 // Keep the dimensions used by rendering and opening checks in sync.
 export function surveyedPlot(h: House, year: number): House {
+  const plot = surveyedPlotAt(h, year), at = settledFloor(h); if (at === undefined) return plot;
+  // a street's record that has the floor itself: what lies about the house is told from the settled floor too
+  const then = surveyedPlotAt({ ...h, floor: at }, year); return then.floor === plot.floor ? then : plot;
+}
+function surveyedPlotAt(h: House, year: number): House {
   if (year===2026) h=stadiumPlot(h);
   if (year===2026) h=moreiraPlot(terracePlot(h));
   if (year===2026 && h.front?.profile) h=esteireirosPlot(h);
@@ -5309,7 +5529,13 @@ export function surveyedPlot(h: House, year: number): House {
   if (year===2026 && h.front?.profile) h=sotaPlot(h);
   if (year===2026) h=travessaVelha(h);
   if (year===2026) h=maioPlot(h);
-  if (like1934(year,h.built)) h=saoJoao1934Plot(erva1934Plot(maio1934Plot(h)));
+  if (like1934(year,h.built)) h=year<1960 && year>=1912 ? annex1934Plot(trade1934Plot(school1934Plot(saoJoaoSquare1934Plot(feiraSouth1934Plot(feira1934Plot(saoJoao1934Plot(erva1934Plot(maio1934Plot(h))))))))) : feira1934Plot(saoJoao1934Plot(erva1934Plot((year===1960 ? maio1960Plot : maio1934Plot)(h))));
+  h=borgesSouth1934Plot(borgesNorthPlot(h,year),year);
+  if (year===1934 || year===1960) h=vieiraVilla1960Plot(h);
+  if (year===1960) h=bandeira1960Plot(regras1960Plot(h));
+  if (year===1960) h=navarro1960Plot(seVelha1960Plot(borges1960Plot(comercio1960Plot(largo1960Plot(h)))));
+  if (year===1873) h=feira1934Plot(seVelha1873Plot(h),1873);
+  if (year===1934) h=navarro1934Plot(borges1960Plot(h,1934));
   if (year===2026 && h.seed===355626765 && onFloor(h,19.9) && h.lidar?.ridge===29 && !h.front) {
     // Simões de Castro, rear hall. Local u follows the party wall with 1241.
     const point=(u:number,v:number):P=>[-563.1-.74044*u-.67212*v,-355-.67212*u+.74044*v];
@@ -5358,22 +5584,30 @@ export function surveyedPlot(h: House, year: number): House {
   h=fangasFront(h,year);
   if (year===2026) h=cristovaoPlot(h);
   if (year===2026) h=galaPlot(h);
-  if (year===2026) h=campos607House(trindade609House(queiros596House(antero555House(nicolau569House(afonso584House(valadim583House(junqueiro533House(river528House(rosaFalcao530House(lopes531House(almeida562YardsHouse(almeida562FarHouse(almeida562EastHouse(almeida562House(nova564House(carrington526House(vieira523Attics(vieira523House(ruao514House(manga1058House(particular507House(justa508House(carmo505House(carmoPlot(h)))))))))))))))))))))))));
-  if (year===2026) h=sousaPlot(vascoLow(vascoPlot(coelhoPlot(castro504Plot(castroPlot(h))))));
+  if (year===2026) h=narigao671House(monteiro669House(antero617House(azevedo649House(campos607House(trindade609House(queiros596House(antero555House(nicolau569House(loureiro623House(adolfo619House(castilho606House(afonso584House(valadim583House(junqueiro533House(river528House(rosaFalcao530House(lopes531House(jesus591House(jesus591NewHouse(padreMelo580House(figueira572House(almeida562YardsHouse(almeida562FarHouse(almeida562EastHouse(almeida562House(nova564House(carrington526House(vieira523Attics(vieira523House(ruao514House(manga1058House(particular507House(justa508House(carmo505House(carmoPlot(h))))))))))))))))))))))))))))))))))));
+  if (year===2026) h=calcadaRow1960Plot(sousaPlot(roofed1237(vascoLow(vascoPlot(coelhoPlot(castro504Plot(castroPlot(h))))))));
   if (year===2026) h=floresPlot(h);
   if (year===2026) h=magalhaesPlot(h);
-  if (year===2026) h=roundedSteps(venancio545House(ribelaRoof(almeida604House(almeida566House(almeida549House(figueiraFoz538House(bandeira544House(bandeira540House(saragoca537House(saragoca510House(avenida496House(mendes518House(machado529House(forno534House(constantino535House(pais520House(manuel512House(castro479House(magalhaesNorth(h))))))))))))))))))));
+  if (year===2026) h=roundedSteps(venancio545House(ribelaRoof(almeida618House(almeida604House(almeida566House(almeida549House(figueiraFoz538House(bandeira544House(bandeira540House(saragoca537House(saragoca510House(avenida496House(mendes518House(machado529House(forno534House(constantino535House(pais520House(manuel512House(castro479House(magalhaesNorth(h)))))))))))))))))))));
   if (year===2026) h=herculano561House(infante550House(aveiro546House(rosas568House(beira548House(milagre547House(morDias519House(carrington524House(montarroio506House(h)))))))));
-  if (year===2026) h=lane552House(h);
-  if (year===2026) h=campos559House(h);
+  if (year===2026) h=coelho1289House(coutada565House(lane552House(h)));
+  if (year>=1913) h=neoarabe1107House(h);
+  if (year===2026) h=marnoco662House(camilo651House(machado613House(campos559House(h))));
+  if (year===2026) h=lousa553House(h);
   if (year===2026) h=dias517House(h);
   if (year===2026) h=raposo525House(h);
   if (year===2026) h=azevedo601House(h);
   if (year===2026) h=herculano560House(h);
   if (year===2026) h=urbano574House(h);
   if (year===2026) h=henriques621House(h);
+  if (year===2026) h=monteiro612House(h);
+  if (year===2026) h=conchada582House(h);
+  if (year===2026) h=conchada557House(h);
+  if (year===2026) h=pita563House(h);
+  if (year===2026) h=carmine1278House(h);
+  if (year===2026) h=misericordia598House(h);
   if (year===2026) h=largoSePlot(h);
-  if (year===2026) h=cabidoPlot(h);
+  if (year===2026) h=seVelha2026Plot(cabidoPlot(h));
   if (year===2026) h=granjoPlot(h);
   if (year===2026) h=martasPlot(h);
   if (year===2026) h=martasNorthPlot(h);
@@ -5533,20 +5767,33 @@ export function surveyedPlot(h: House, year: number): House {
       planes:[[.32,.448,22.58],[-.32,-.448,25.86],[.49,-.348,23.38],[-.432,.307,29.24]]}};
   }
   // Bairro Sousa Pinto 4608. DGT 2024 shows one ridge over the full depth.
-  if (year===2026 && h.seed===965058124 && !h.lidar && !h.front && !h.streetWalls) {
+  if (year===2026 && h.seed===965058124 && !h.lidar?.planes && !h.front && !h.streetWalls) {
     h={...h,floors:2,lidar:{eaves:91.67,ridge:93.57,
       planes:[[.212,-.212,91.67],[-.211,.211,95.46]]}};
   }
   if (year===2026) h=baixoPlot(largoPlot(arcoPlot(portagemPlot(norteCourt(h)))));
+  if (year===1960) h=cafe1960Plot(h);
   if (year===2026) h=inesPlot(h);
   if (year===2026) h=riverPlot(h);
   if (year===2026) h=inglesaPlot(h);
   if (year===2026) h=republicaPlot(h);
+  if (h.drawnAs || year===2026) h=republica1960Plot(h);
+  if (year===2026) h=redHouse2026Plot(h);
   if (year===2026) h=garrettPlot(h);
   if (year===2026) h=tomarPlot(h);
   if (year===2026) h=casteloPlot(h);
   if (year===2026) h=meloPlot(h);
   if (year===2026) h=guardaPlot(h);
+  if (year===2026) h=gulbenkianPlot(h);
+  if (year===2026) h=planchardPlot(h);
+  if (year===2026) h=augustoPlot(h);
+  if (year===2026) h=augustoStreetPlot(h);
+  if (year===2026) h=augustoUpperPlot(h);
+  if (year===2026) h=augustoLowerPlot(h);
+  if (year===2026) h=nicolau594House(h);
+  if (year===2026) h=nicolau614House(h);
+  if (year===2026) h=guilherme603House(h);
+  if (year===2026) h=misericordia593House(h);
   if (year===2026) h=simaoPlot(h);
   if (year===2026) h=loucaPlot(h);
   if (year===2026) h=cristovaoStreet(h);
@@ -5556,7 +5803,7 @@ export function surveyedPlot(h: House, year: number): House {
   if (year===2026) h=fanadoSurvey(h);
   if (year===2026) h=marcosSurvey(h);
   if (year===2026) h=estrelaBlock(h);
-  if (year===2026) h=setBack1162(h);
+  if (year===2026) h=sesnando1248House(setBack1162(h));
   h=madalenaTurret(h,year);
   return h;
 }
@@ -5568,10 +5815,10 @@ export function flushRoofs(h: House) {
   h=surveyedPlot(h,2026);
   if (!h.outline || h.front?.tileLip!=null) return;
   const wings=roofParts(h,2026);
-  if (wings) return { outline:h.outline, wings:true, roofs:wings.filter(w=>w.planes && !w.overhang).map(w=>({ ring:w.ring, planes:w.planes!, groups:w.groups, caps:w.caps })) };
+  if (wings) return { outline:h.outline, eaves:h.eaves, wings:true, roofs:wings.filter(w=>w.planes && !w.overhang).map(w=>({ ring:w.ring, planes:w.planes!, groups:w.groups, caps:w.caps })) };
   const { ring, look }=plan(h,2026), { compound, planes }=look.roof;
   if (look.tileLip!=null || look.mansard || !(compound || planes)) return;
-  return { outline:h.outline, wings:false, roofs:[{ ring, planes:compound?.slopes ?? planes!, groups:compound?.groups, caps:compound?.caps }] };
+  return { outline:h.outline, eaves:h.eaves, wings:false, roofs:[{ ring, planes:compound?.slopes ?? planes!, groups:compound?.groups, caps:compound?.caps }] };
 }
 
 function atEntry(h: House, year: number, ground?: Ground): House {
@@ -5586,6 +5833,7 @@ function atEntry(h: House, year: number, ground?: Ground): House {
 
 /** The doors of a house's ground floor: where (half a metre before the wall), how high over the sea, whether in the front it is entered by; and of those there the steps: how high the last stands over the land, how far out they come. For the tests. */
 export function doorways(kit: MeshKit, h: House, year: number, ground?: Ground) {
+  year=drawnIn(h,year);
   if (year===2026 && h.seed===matosoShed) return [];
   if (year===2026 && h.seed===matosoWing) {
     return [{x:432.38,z:130.67,y:75.3,pane:'door' as const,front:true,out:[-1,0] as P,steps:undefined}];
@@ -5861,17 +6109,19 @@ function terraceRails(kit:MeshKit, h:House, outline:P[], y:number, rails:readonl
 
 /** The openings of every wall that is no party wall, storey by storey from the ground floor up, as they come to be drawn. For the tests, and to count windows by. */
 export function openings(kit: MeshKit, h: House, year: number, ground?: Ground) {
+  year=drawnIn(h,year);
   if (year===2026 && isMercadoLanding(h)) return [];
   if (year===2026 && isArena(h)) return [];
   if (year===2026 && isUpperPasso(h)) return [];
   if (year===2026 && isFirstPasso(h)) return [];
-  if (year===2026 && isIsabelRuin(h)) return [];
+  if (year===2026 && (isIsabelRuin(h) || isCoutadaRuin(h))) return [];
   if (year===2026 && isArnadoRuin(arnadoPlot(h))) return [];
   if (year===2026 && isRiverShed(h)) return [];
   if (year===2026 && isInglesaHall(h)) return [];
   if (year===2026 && inesCanopy(h)) return [];
   if (year===2026 && isEstrelaSlab(h)) return [];
   if (isForno534Open(h,year)) return [];
+  if (isPetrolCanopy(h,year) || isMilagreCanopy(h,year)) return [];
   if (isWaterTower(h,year)) return [];
   if (isBastosPina(h,year) || isRaulLino(h,year) || isCasaDaNau(h,year) || isFabricaMiranda(h,year) || isFabricaIdeal(h,year) || isCasaLimas(h,year) || isVilaMarini(h,year) || isManutencaoOld(h,year) || isCorreiosMores(h,year)) return [];
   if (year===2026 && bacalhauCourt(h)) return [];
@@ -6054,14 +6304,16 @@ function gardenWall(kit:MeshKit,h:House,ring:P[],detail:Detail) {
   const {span:[a,b],out,bottom,top,finish,mesh,gates,gateTop,landing}=h.front!.gardenWall!;
   const {f,l}=sidesOf(kit,ring,h.turn,undefined)[0];
   const left=a-l/2,right=b-l/2, rail=mesh ? 2.04 : 1.09;
+  // It stands free and is seen from the garden and the windows too.
+  const free=(...box:[number,number,number,number,number,number]) => thick(f,...box);
   if (landing!=null && landing>bottom) {
     kit.material='slabPale';
     f.block(left,right,bottom,landing,0,out-.1);
   }
   kit.material=finish;
-  f.block(left,right,bottom,top,out-.13,out+.13);
+  free(left,right,bottom,top,out-.13,out+.13);
   kit.material='stoneOld';
-  f.block(left-.03,right+.03,top-.1,top+.035,out-.18,out+.18);
+  free(left-.03,right+.03,top-.1,top+.035,out-.18,out+.18);
   if (detail===2) return;
   if (mesh) {
     f.block(left,right,top-1.42,top-1.29,out+.12,out+.19);
@@ -6082,16 +6334,16 @@ function gardenWall(kit:MeshKit,h:House,ring:P[],detail:Detail) {
   const n=Math.max(1,Math.ceil((b-a)/2.6));
   for (let i=0;i<=n;i++) {
     const u=mix(left,right,i/n);
-    f.block(u-.037,u+.037,top,top+rail,out-.04,out+.04);
+    free(u-.037,u+.037,top,top+rail,out-.04,out+.04);
   }
-  for (const y of [mesh ? .97 : .17,rail-.07]) f.block(left,right,top+y,top+y+.055,out-.033,out+.033);
+  for (const y of [mesh ? .97 : .17,rail-.07]) free(left,right,top+y,top+y+.055,out-.033,out+.033);
   if (!detail) {
     const count=Math.ceil((b-a)/.19);
     for (let i=1;i<count;i++) {
       const x=mix(left,right,i/count),r=mesh ? .007 : .016;
-      f.block(x-r,x+r,top,top+rail+(mesh ? 0 : .09),out-r,out+r);
+      free(x-r,x+r,top,top+rail+(mesh ? 0 : .09),out-r,out+r);
     }
-    if (mesh) for (let y=.18;y<rail;y+=.18) f.block(left,right,top+y,top+y+.013,out-.008,out+.008);
+    if (mesh) for (let y=.18;y<rail;y+=.18) free(left,right,top+y,top+y+.013,out-.008,out+.008);
   }
 }
 
@@ -6315,6 +6567,7 @@ function calcadaPorch(kit: MeshKit, h: House, detail: Detail) {
 }
 
 export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail, ground?: Ground) {
+  year=drawnIn(h,year);
   if (isFootbridge(h,year)) return footbridge(kit,h,detail);
   if (year===2026 && isShelter(h)) return shelter(kit,h);
   if (year===2026 && isCoveredWay(h)) return coveredWay(kit,h);
@@ -6327,6 +6580,7 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
     return esperancaFrame(kit,h);
   if (year===2026 && h.seed===1909523686 && h.front?.profile?.eaves===84.22) esperancaShed(kit);
   if (year===2026 && isIsabelRuin(h)) return isabelRuin(kit,h);
+  if (year===2026 && isCoutadaRuin(h)) return coutadaRuin(kit,h);
   if (year===2026 && isArnadoRuin(arnadoPlot(h))) return arnadoRuin(kit,arnadoPlot(h),detail);
   if (year===2026 && isRiverShed(h)) return riverSheds(kit,h,detail);
   if (year===2026 && isInglesaHall(h)) return inglesaHall(kit,h,detail);
@@ -6334,6 +6588,8 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
   if (year===2026 && isEstrelaSlab(h)) return estrelaSlab(kit,h);
   if (isForno534Open(h,year)) return;
   if (isHotelCanopy(h,year)) return hotelCanopy(kit,h,detail);
+  if (isPetrolCanopy(h,year)) return petrolCanopy(kit,h,detail,ground);
+  if (isMilagreCanopy(h,year)) return milagreCanopy(kit,h,detail,ground);
   if (isWaterTower(h,year)) return waterTower(kit,h,detail,ground);
   if (isBastosPina(h,year)) return bastosPina(kit,h,year,detail,ground);
   if (isRaulLino(h,year)) return raulLino(kit,h,year,detail,ground);
@@ -6372,6 +6628,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (year===2026) collectorCylinders(kit,h,detail);
   if (year===2026) storeTrim(kit,h,detail);
   if (isYardGate(h,year)) yardGate(kit,h);
+  if (year===2026 && ground) redPavement(kit,h,ground,detail);
   if (isTerrace551(h,year)) terrace551(kit,h,detail);
   if (year === 2026 && h.outline && h.podium != null) {
     arnadoTerraces(kit,h);
@@ -6392,7 +6649,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (year === 2026 && h.seed===660808366) romalWall(kit,h,ground,detail);
   if (year===2026 && h.seed===1063455334 && h.front?.terrace && h.front.profile?.eaves===23.99)
     roofPanels(kit,[{kind:'skylight',corner:[-425.99,-299.61],across:[-.76,.84],up:[.9,.82],hipBars:true}],()=>23.99,detail);
-  if (year === 2026 && (h.seed === 1006061788 || h.seed === 2144336017 || h.seed === 1496646616)) almedinaTrim(kit,h,look);
+  if (year === 2026 && (h.seed === 1006061788 || h.seed === 2144336017 || h.seed === 1496646616)) almedinaTrim(kit,h,look,detail);
   if (year === 2026 && h.seed === 1120210054) quebraLantern(kit,h);
   if (year === 2026 && h.seed === 1002736875) velhaCorner(kit,h);
   if (year === 2026 && detail < 2 && h.seed===597480991) santaJustaTrim(kit,h);
@@ -6401,6 +6658,9 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (year === 2026) manuelineFront(kit,h);
   if (year === 2026 && (h.seed===645422313 || h.seed===1314810155)) cabidoOculi(kit,h,look);
   if (year === 1500 && h.seed === 1532000002 && h.outline) calcadaPorch(kit,h,detail);
+  if (onPosts(h,year)) drawPosts(kit, sidesOf(kit,ring,h.turn,h.joined,h.open)[0], h, look, year, detail, ground);
+  const shop = pracaShop(h,year);
+  if (shop) drawPracaShop(kit, sidesOf(kit,ring,h.turn,h.joined,h.open)[0], h.floor, openings(kit,h,year,ground)[0]?.floors[0] ?? [], look.floors[0], shop, detail, ground);
   // The snapshot sets the lighting, including a new house of 1873 or a surviving one in 1934.
   if (!look.retained) {
     const rich = h.kind === 'palace' || h.kind === 'tower' || h.kind === 'domus' || h.kind === 'court';
@@ -6408,11 +6668,15 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     look.candles = { seed: h.seed, rich, share: candleShare(year, rich) * (hall ? 0.28 : 1) };
   }
   if (ground) pavedToWall(kit, h, year, ring, ground, detail);
+  if (look.awning) drawAwning(kit, sidesOf(kit, ring, h.turn, h.joined, h.open)[0], h.floor, look.awning, detail);
+  if (look.portico) drawPortico(kit, h, ring, sidesOf(kit, ring, h.turn, h.joined, h.open)[0], look, detail, row, ground);
   if (isNeiva(h, year)) { if (year < 2026) look.roof = { ...look.roof, over: 0.02 }; const street = sidesOf(kit, ring, h.turn, h.joined, h.open)[0]; neivaFront(kit, street.f, street.l, h.floor, look.floors, .62, detail); }
   if (year===2026 && h.front?.gardenWall) gardenWall(kit,h,ring,detail);
   if (year===2026) gardenWalls(kit,h,detail,ground);
   if (year===2026) castro504Terrace(kit,h,detail,ground);
-  if (year===2026) { vascoTrim(kit,h,detail); vasco536Trim(kit,h,detail); sousaTrim(kit,h,detail); coelhoTrim(kit,h,detail); junqueiroTrim(kit,h,detail); }
+  museumSlopeTrim(kit,h,year,detail);
+  if (year===2026) corpoBacksTrim(kit,h,detail);
+  if (year===2026) { vascoTrim(kit,h,detail); vasco536Trim(kit,h,detail); sousaTrim(kit,h,detail); calcadaRow1960Trim(kit,h,detail); coelhoTrim(kit,h,detail); junqueiroTrim(kit,h,detail); }
   if (year===2026) apostolos(kit,h,ring,detail,ground);
   if (year===2026) estrelaHouse(kit,h,detail);
   if (year===2026 && h.seed===1624380967) salvadorGarden(kit,h,detail,ground);
@@ -6463,14 +6727,24 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (wings) {
     const draw=()=>{
       for (const wing of wings) if (year!==2026 || !coelhoStair(kit,h,wing,detail))
-        raise(kit, h, wing.ring, wingBase(h,wing), h.foot, { ...wingLook(h,look,wing,year), roofCaps:look.roofCaps, openEaves:h.eaves && h.outline && !wing.overhang ? {outline:h.outline,free:h.eaves} : undefined }, detail, h.joined, wing);
+        raise(kit, h, wing.ring, wingBase(h,wing), wing.hung==null ? h.foot : wing.hung+1, { ...wingLook(h,look,wing,year), roofCaps:look.roofCaps, openEaves:h.eaves && h.outline && !wing.overhang ? {outline:h.outline,free:h.eaves} : undefined }, detail, h.joined, wing);
       if (year===2026 && detail<2) pintoPairBays(kit,h,detail);
       if (year===2026) conimbriga541Relief(kit,h,detail);
-      if (year===2026) santana605Relief(kit,h,detail);
+      if (year===2026) santana605Relief(kit,h,detail,ground);
       if (year===2026) sousa608Relief(kit,h,detail);
       if (year===2026) teresa615Relief(kit,h,detail);
       if (year===2026) pina600Relief(kit,h,detail);
-      if (year===2026) { deus611Relief(kit,h,detail); junqueiroRelief(kit,h,detail); coelhoRelief(kit,h,detail); }
+      if (year===2026) conchada588Relief(kit,h,detail);
+      if (year===2026) hodart610Relief(kit,h,detail);
+      if (year===2026) coelho622Relief(kit,h,detail,ground);
+      if (year===2026) rosas620Relief(kit,h,detail,ground);
+      if (year===2026) simoes659Relief(kit,h,detail,ground);
+      if (year===2026) alpoes674Relief(kit,h,detail,ground);
+      if (year===2026) campos668Relief(kit,h,detail,ground);
+      if (year===2026) cumeada670Relief(kit,h,detail,ground);
+      if (year===2026) bras689Relief(kit,h,detail,ground);
+      if (year===2026) joao692Relief(kit,h,detail,ground);
+      if (year===2026) { deus611Relief(kit,h,detail); mouraRelief(kit,h,detail); junqueiroRelief(kit,h,detail); coelhoRelief(kit,h,detail); }
       if (h.courts && h.seed===1833170678 && wings.length===5)
         courtLining(kit,h.courts,look,h.foot,[h.floor],[wings[3].eaves,78.31,78.31,78.31],detail);
       const heads=h.courts && year===2026 ? velhaCourt(h,wings) : undefined;
@@ -6488,6 +6762,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     for (const side of sidesOf(kit,ring,h.turn,h.joined,h.open)) {
       if (standingWall(h,look,side)) retainedWall(kit,h,look,side,detail);
     }
+    if (h.seed===1908497252 && look.front && detail<2) { const levels=look.floors.map((_,i)=>h.floor+look.floors.slice(0,i).reduce((a,b)=>a+b,0)); look.front(sidesOf(kit,ring,h.turn,h.joined)[0].f,levels,h.floor+look.floors.reduce((a,b)=>a+b,0),detail); }
     return;
   }
   if (h.front?.sideGate && year >= (h.front.from ?? 2026) && detail < 2) {
@@ -6736,7 +7011,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     return;
   }
   const passage=year===2026&&detail<2?privatePlan(h):undefined;
-  if(passage)privateEntry(kit,passage,()=>raise(kit,h,ring,h.floor,h.foot,look,detail));
+  if(passage){privateEntry(kit,passage,()=>raise(kit,h,ring,h.floor,h.foot,look,detail));openLeaves(kit,passage);}
   else raise(kit, h, ring, h.floor, h.foot, look, detail);
   roofRooms(kit,h,year,ring,look,detail,h.floor + look.floors.reduce((a,b) => a+b, 0));
 }
@@ -6811,7 +7086,7 @@ function roofRooms(kit: MeshKit, h: House, year:number, ring:P[], look:Look, det
   if (year===2026 && h.seed===1116504398) simaoStacks(kit,h,detail);
   if (year===2026 && h.seed===1504182253) loucaLantern(kit,h);
   if (year===2026 && h.seed===1131639829 && h.front?.profile?.eaves===24.34) nogueiraRim(kit,ring);
-  if (year===2026 && (h.seed===1421118503 || h.seed===145862614)) largoDetails(kit,h,detail);
+  if ((year===2026 || year===1960) && (h.seed===1421118503 || h.seed===145862614)) largoDetails(kit,h,detail);
   if (year===2026 && (h.seed===802625518 || h.seed===128961552 || h.seed===407454258))
     navarroDetails(kit,h,ring,detail);
   if (year===2026 && (h.seed===934150814 || h.seed===847021152) &&

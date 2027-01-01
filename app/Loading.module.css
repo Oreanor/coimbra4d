@@ -13,8 +13,6 @@
   text-align: center;
   font: 16px Georgia, serif;
 }
-.screen[data-known=false] :is(.story, .status, .languages) { visibility: hidden; }
-.screen[data-done=true] { cursor: pointer; }
 .screen svg {
   width: min(13vh, 116px);
   flex: none;
@@ -32,6 +30,7 @@
   flex: 0 1 auto;
   height: 52vh;
   min-height: 0;
+  container-type: size;
   font-size: clamp(17px, 2.5vh, 23px);
   line-height: 1.55;
   overflow: hidden;
@@ -39,16 +38,17 @@
 }
 .story p {
   margin: 0;
-  padding-top: 4vh;
   white-space: pre-line;
-  animation: rise 45s linear infinite;
+  animation: rise 50s linear both;
 }
+/* Always moves, however short the text: from the lower edge until its last lines stand in the middle. */
 @keyframes rise {
-  0%, 7% { transform: translateY(0); }
-  90%, 100% { transform: translateY(min(0px, 44vh - 100%)); }
+  from { transform: translateY(75cqh); }
+  to { transform: translateY(calc(60cqh - 100%)); }
 }
-.story:hover p, .story:focus p { animation-play-state: paused; }
+.story:focus-visible p { animation-play-state: paused; }
 .status {
+  min-height: 44px;
   width: min(80vw, 360px);
   color: #dfbd80;
   font-variant-numeric: tabular-nums;
@@ -74,7 +74,7 @@
   background: currentColor;
   transition: width .25s;
 }
-.languages { display: flex; flex-wrap: wrap; justify-content: center; }
+.languages { min-height: 35px; display: flex; flex-wrap: wrap; justify-content: center; }
 .languages button {
   background: transparent;
   color: #c9d2ce;
@@ -90,7 +90,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .story { overflow-y: auto; }
-  .story p { animation: none; padding-bottom: 4vh; }
+  .story p { animation: none; padding: 4vh 0; }
 }
 @media (max-height: 450px) {
   .screen { gap: 6px; }

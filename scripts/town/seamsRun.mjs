@@ -8,6 +8,8 @@ import { groundFrom } from '../../lib/town/build.ts';
 import { buildHouse } from '../../lib/town/houses.ts';
 import { drawnGround, groundOf } from './ground.mjs';
 import { settled } from './bake.mjs';
+import { shownIn } from './parts.mjs';
+import { view } from './seamsView.mjs';
 import { restore } from '#city-restore';
 
 const YEARS = [650, 1185, 1395, 1500, 1570, 1660, 1777, 1873, 1934, 2026];
@@ -27,16 +29,16 @@ const ground = await groundOf('public/today/dem/14', 2600), floors = new Map(), 
 
 /** The land and the common houses of an epoch as baked: what hides the foot and the side of a body. */
 const PLACES = { 650: 'y650', 1185: 'kingdom', 1395: 'y1395', 1500: 'y1500', 1570: 'y1570', 1660: 'y1660', 1777: 'y1777', 1873: 'y1873', 1934: 'y1934', 2026: 'today' }, places = new Map();
-/** The houses, and the records of the monuments by id, as the app has them after its own repairs (lib/town/unpack.ts): some move or resize a monument. */
-function asShown(town) {
-  if (!town) return { houses: [], shown: new Map() };
-  town.monuments = structuredClone(all); restore(town);
-  return { houses: town.houses, shown: new Map(town.monuments.map((m) => [m.id, m])) };
+/** The houses, the records of the monuments by id and the parts of each, as the app has them after its own repairs (lib/town/unpack.ts): some move or resize a monument, some add to it. */
+function asShown(baked, year) {
+  const town = { streets: [], walls: [], houses: [], ...baked, year }, { shown, parts, lost } = shownIn(all, town, restore);
+  if (lost.length) console.error(`${year}: неизвестно, частью какого здания стоят ${lost.join(', ')}. Укажи id здания в floorFrom`);
+  return { houses: town.houses, shown, parts };
 }
 async function place(year) {
   if (!places.has(year)) places.set(year, (async () => {
     const folder = `public/${PLACES[year]}`, town = option('town') ?? `${folder}/town.json.gz`;
-    return { land: existsSync(`${folder}/dem/14`) ? drawnGround(await groundOf(`${folder}/dem/14`, 2600)) : undefined, ...asShown(existsSync(town) ? JSON.parse(gunzipSync(readFileSync(town))) : undefined) };
+    return { land: existsSync(`${folder}/dem/14`) ? drawnGround(await groundOf(`${folder}/dem/14`, 2600)) : undefined, ...asShown(existsSync(town) ? JSON.parse(gunzipSync(readFileSync(town))) : undefined, year) };
   })());
   return places.get(year);
 }
@@ -81,64 +83,25 @@ async function body(m, year, detail) {
   MONUMENTS[m.kind](kit, { ...m, floor: floor(m) }, groundFrom(m.at, m.turn, floor(m), (await place(year)).land ?? ground), detail, year); built.set(key, made = [...kit.finish()].map(([matter, g]) => [matter, g.getAttribute('position')])); return made;
 }
 /** Every face in metres of the town, the first of the bodies in the middle. */
+const partOf = new Map(); // a part by id: its building
 async function faces(year, detail) {
   const at = [], of = [], whose = []; // (whose: the body a face belongs to)
   for (const raw of chosen) {
     if (raw.kind !== 'house') floor(raw); // (off the record as it is baked; a common house may not stand in every epoch)
-    const m = raw.house || raw.kind === 'house' ? raw : (await place(year)).shown.get(raw.id) ?? raw;
-    if (m.from > year || (m.to ?? Infinity) <= year || !(m.house || MONUMENTS[m.kind])) continue;
-    const t = m.turn * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
-    for (const [matter, p] of await body(m, year, detail)) {
-      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); at.push(m.at[0] - base.at[0] - c * x + s * z, p.getY(i) + floor(m) - floor(base), m.at[1] - base.at[1] - s * x - c * z); if (i % 3 === 0) { of.push(matter); whose.push(m); } }
+    const { shown, parts } = await place(year), host = raw.house || raw.kind === 'house' ? raw : shown.get(raw.id) ?? raw;
+    // the building with all that the app adds to it (parts.mjs), each on the floor of the building
+    for (const m of [host, ...parts.get(host.id) ?? []]) {
+      if (m.from > year || (m.to ?? Infinity) <= year || !(m.house || MONUMENTS[m.kind])) continue;
+      if (m !== host) { floors.set(m.id, floor(host)); partOf.set(m.id, host.id); }
+      const t = m.turn * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      for (const [matter, p] of await body(m, year, detail)) {
+        for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); at.push(m.at[0] - base.at[0] - c * x + s * z, p.getY(i) + floor(m) - floor(base), m.at[1] - base.at[1] - s * x - c * z); if (i % 3 === 0) { of.push(matter); whose.push(m); } }
+      }
     }
   }
   const own = of.length;
   if (own) around({ at, of }, await place(year), year);
   return { at: new Float64Array(at), of, whose, own };
-}
-
-/** One view without perspective: what is met first in every cell, and whether from behind. Far off (`broad`) a line thinner than three cells is let pass. */
-function view({ at, of, whose, own }, [bearing, down], broad) {
-  const a = bearing * Math.PI / 180, b = down * Math.PI / 180, d = [Math.sin(a) * Math.cos(b), -Math.sin(b), Math.cos(a) * Math.cos(b)], r = [Math.cos(a), 0, -Math.sin(a)];
-  const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]], n = at.length / 3, N = own * 3, P = new Float64Array(at.length);
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (let i = 0; i < n; i++) {
-    const [x, y, z] = [at[3 * i], at[3 * i + 1], at[3 * i + 2]], p = x * r[0] + y * r[1] + z * r[2], q = x * u[0] + y * u[1] + z * u[2];
-    P[3 * i] = p; P[3 * i + 1] = q; P[3 * i + 2] = x * d[0] + y * d[1] + z * d[2]; if (i >= N) continue; x0 = Math.min(x0, p); x1 = Math.max(x1, p); y0 = Math.min(y0, q); y1 = Math.max(y1, q);
-  }
-  const cell = every ? Math.max(0.2, (x1 - x0) / 700, (y1 - y0) / 700) : Math.max(0.1, (x1 - x0) / 1500, (y1 - y0) / 1500), w = Math.ceil((x1 - x0) / cell) + 2, h = Math.ceil((y1 - y0) / cell) + 2, near = new Float64Array(w * h).fill(Infinity), face = new Int32Array(w * h).fill(-1), back = new Uint8Array(w * h);
-  const front = new Float64Array(w * h).fill(Infinity), shown = new Int32Array(w * h).fill(-1); // (what the viewer draws there: it leaves out every back)
-  for (let f = 0; f < n / 3; f++) {
-    const [ax, ay, az, bx, by, bz, cx, cy, cz] = P.subarray(9 * f, 9 * f + 9), area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(area) < 1e-9) continue;
-    // the frame of the view has its third axis away from the eye: a face turned to the eye runs the other way round in it
-    const other = f >= own, behind = !other && facesAway(at, f, d);
-    const i0 = Math.max(0, Math.floor((Math.min(ax, bx, cx) - x0) / cell)), i1 = Math.min(w - 1, Math.ceil((Math.max(ax, bx, cx) - x0) / cell)), j0 = Math.max(0, Math.floor((Math.min(ay, by, cy) - y0) / cell)), j1 = Math.min(h - 1, Math.ceil((Math.max(ay, by, cy) - y0) / cell));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const x = x0 + (i + 0.5) * cell, y = y0 + (j + 0.5) * cell, s = ((x - ax) * (cy - ay) - (cx - ax) * (y - ay)) / area, t = ((bx - ax) * (y - ay) - (x - ax) * (by - ay)) / area; if (s < -1e-6 || t < -1e-6 || s + t > 1 + 1e-6) continue;
-      const z = az + s * (bz - az) + t * (cz - az), k = j * w + i;
-      if (!behind && z < front[k]) { front[k] = z; shown[k] = f; }
-      // two faces on one plane: the one turned to the eye is seen
-      if (z < near[k] - 0.02 || (z < near[k] + 0.02 && back[k] && !behind)) { near[k] = z; face[k] = f; back[k] = behind ? 1 : 0; }
-    }
-  }
-  // a lining right before a wall that faces the eye: the back is not drawn, the wall is, and nothing is open
-  for (let k = 0; k < back.length; k++) if (back[k] && front[k] < near[k] + 0.35) { back[k] = 0; near[k] = front[k]; face[k] = shown[k]; }
-  const where = (k) => { const p = x0 + (k % w + 0.5) * cell, q = y0 + (Math.floor(k / w) + 0.5) * cell, z = near[k]; return [0, 1, 2].map((i) => p * r[i] + q * u[i] + z * d[i]); };
-  // what lies at the very foot is hidden by the ground
-  for (let k = 0; k < back.length; k++) if (back[k] && where(k)[1] < 0.3) back[k] = 0;
-  const seen = new Uint8Array(w * h), holes = [];
-  for (let k = 0; k < back.length; k++) {
-    if (!back[k] || seen[k]) continue;
-    const heap = [k]; seen[k] = 1;
-    for (let i = 0; i < heap.length; i++) for (const e of [-1, 1, -w, w, -w - 1, -w + 1, w - 1, w + 1]) { const q = heap[i] + e; if (q >= 0 && q < back.length && back[q] && !seen[q]) { seen[q] = 1; heap.push(q); } }
-    const wide = !broad || heap.some((q) => [-1, 0, 1].every((e) => [-w, 0, w].every((o) => back[q + e + o])));
-    const area = heap.length * cell * cell; if (area >= least && wide) holes.push({ area, at: where(heap[heap.length >> 1]), matter: of[face[heap[heap.length >> 1]]], of: whose[face[heap[heap.length >> 1]]] });
-  }
-  return { w, h, face, back, holes, d };
-}
-function facesAway(at, f, d) {
-  const o = 9 * f, e = [at[o + 3] - at[o], at[o + 4] - at[o + 1], at[o + 5] - at[o + 2]], g = [at[o + 6] - at[o], at[o + 7] - at[o + 1], at[o + 8] - at[o + 2]];
-  return (e[1] * g[2] - e[2] * g[1]) * d[0] + (e[2] * g[0] - e[0] * g[2]) * d[1] + (e[0] * g[1] - e[1] * g[0]) * d[2] > 0;
 }
 
 async function draw(views, mesh, file) {
@@ -169,7 +132,7 @@ async function inspect(year, detail) {
   for (const m of chosen) if (m.kind === 'house') { m.house = (await place(year)).houses.find((h) => h.seed === m.seed); if (m.house) { m.at = m.house.at; floors.set(m.id, m.house.floor); } }
   if (!every) base = chosen.find((m) => m.kind !== 'house' || m.house); if (!base) return undefined;
   const mesh = await faces(year, detail); if (!mesh.of.length) return undefined;
-  const views = VIEWS.map((v) => view(mesh, v, detail === 2));
+  const views = VIEWS.map((v) => view(mesh, v, { broad: detail === 2, coarse: every, least }));
   return { mesh, views, holes: views.flatMap(({ holes }, i) => holes.map((h) => ({ ...h, from: VIEWS[i] }))).sort((a, b) => b.area - a.area) };
 }
 
@@ -183,7 +146,7 @@ if (every) {
     const year = [...(shown ?? YEARS)].reverse().find((y) => alive(m, y)); if (!year) continue;
     base = m; chosen = [m, ...all.filter((o) => o !== m && o.turn != null && MONUMENTS[o.kind] && alive(o, year) && Math.hypot(o.at[0] - m.at[0], o.at[1] - m.at[1]) < reach(o) + reach(m) + 25 && reach(o) < 200)];
     try {
-      const { holes } = await inspect(year, 1) ?? { holes: [] }, own = holes.filter((h) => h.of === m);
+      const { holes } = await inspect(year, 1) ?? { holes: [] }, own = holes.filter((h) => (partOf.get(h.of.id) ?? h.of.id) === m.id);
       if (own.length) rows.push({ id: m.id, year, sum: Math.max(...own.map((h) => h.area)), n: own.length, worst: tell(own[0]), by: chosen.slice(1).map((o) => o.id) });
     } catch (e) { rows.push({ id: m.id, year, sum: Infinity, n: 0, worst: `не построился: ${String(e.message).slice(0, 120)}`, by: [] }); }
     for (const key of built.keys()) if (built.size > 60) built.delete(key);

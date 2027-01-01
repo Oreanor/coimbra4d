@@ -7,7 +7,7 @@ import { door, head, pane, sheet, type Wall } from './vieira523.ts';
 import { oval, poly, rails } from './bandeira540.ts';
 import { railed } from './figueiraFoz538.ts';
 import { drum } from './azevedo601.ts';
-import { hull } from './almeida562Shapes.ts';
+import { arc, facing, fill, fine, hull, lobes, off, paces, ribbon, skin, type Bend } from './almeida562Shapes.ts';
 import { along, apron, cornice, crest, gate, low, piers, post, recut, round, type Kit } from './almeida562.ts';
 
 // Rua Doutor António José de Almeida, the middle of the west end, 2026 (ticket 562): 1101, 1181, 3367 south, 2629, 809 north.
@@ -28,6 +28,11 @@ const roofs:Record<number,Roof>={
 };
 /** 1181: the round corners of the front, their radius, and how far the walls run past the flat of it. */
 const ROUND=2.6, FROM=-1.06, TO=15.7;
+/** 809: the map follows the edge of the balconies round the corner. The wall behind them, off the Street View of September 2026, is a quarter of a
+ * circle of this radius that starts this far along the front of the map; the balconies and the canopy run on a circle round the same axis. */
+const TURN=2.9, START=1.25, SHELF=3.95;
+/** Where its three pieces of wall meet, one light in the middle of each: degrees from the front. */
+const PIECES=[79,53,27] as const;
 const shape=(h:House):House=>{
   const to=roofs[h.seed], r=h.outline; if(!to || !r || h.front || h.lidar?.compound || h.lidar?.parts) return h;
   const own:House={...h,lidar:{eaves:to.eaves,ridge:to.ridge,compound:{slopes:to.slopes,groups:to.groups ?? [to.slopes.map((_,i)=>i)]}}};
@@ -39,6 +44,14 @@ const shape=(h:House):House=>{
   }
   // the map draws the front on the line of the fence, laser and street view 2.6 m behind it
   if(h.seed===1432939827) { const f=along(r[0],r[1]); return recut(own,[f.at(0,2.6),f.at(f.l,2.6),r[2],r[3]],[0,1,2,3],h.open); }
+  if(h.seed===437134049) {
+    const f=along(r[0],r[1]), bow=(a:number)=>f.at(START-TURN*Math.sin(a*Math.PI/180),TURN*(1-Math.cos(a*Math.PI/180)));
+    const made=recut(own,[f.at(START,0),...r.slice(1,18),f.at(START-TURN,7.99),...PIECES.map(bow)],[...Array.from({length:21},(_,i)=>i),20],h.open), {slopes,groups}=made.lidar!.compound!;
+    // the eave keeps its height round the corner: the roof there is a piece of a cone. Slopes this near in direction need no row of tiles between them
+    const fall=.595, front=slopes[0][2], [x,z]=f.at(0,0), [a,b]=f.at(START-TURN,4), side=to.slopes[2][0]*(a-x)+to.slopes[2][1]*(b-z)+to.slopes[2][2];
+    const cone=[18,36.5,55,73].map((deg):RoofPlane=>{ const q=deg*Math.PI/180, c=Math.cos(q), t=Math.sin(q), out:P=[f.t[1]*-1*c-f.t[0]*t,f.t[0]*c-f.t[1]*t]; return [-fall*out[0],-fall*out[1],front+(side-front)*deg/90+fall*TURN*(1-c)]; });
+    return {...made,eaves:[3,13,14,15,16,17].map(k=>[k,0,99] as const),lidar:{...made.lidar!,compound:{...made.lidar!.compound!,slopes:[...slopes,...cone],groups:[[...groups![0],6,7,8,9],groups![1]]}}};
+  }
   return own;
 };
 export const almeida562EastHouse=(h:House):House=>{ const made=shape(h), y=made===h ? undefined : head(made); return y===undefined ? made : {...made,lidar:{...made.lidar!,eaves:y}}; };
@@ -51,10 +64,6 @@ const between=(kit:Kit,f:Wall,a:number,b:number,y0:number,y1:number,holes:readon
 /** A ball of stone on a gate post. */
 const ball=(kit:Kit,c:P,y:number,r:number,detail:number,of:string)=>{ kit.material=of; const n=detail>1 ? 5 : detail ? 8 : 14, m=detail ? 4 : 7; drum(kit,c,r*.4,r*.4,y-.06,y+.04,n);
   for(let i=0;i<m;i++) { const a=Math.PI*i/m, b=Math.PI*(i+1)/m; drum(kit,c,Math.max(.01,r*Math.sin(a)),Math.max(.01,r*Math.sin(b)),y+r*(1-Math.cos(a)),y+r*(1-Math.cos(b)),n,[false,false]); } };
-/** A shelf bent round a corner: pairs of points out from and at the wall. */
-const sweep=(kit:Kit,f:Wall,outer:readonly (readonly [number,number])[],inner:readonly (readonly [number,number])[],y0:number,y1:number)=>{ for(let i=0;i+1<outer.length;i++) hull(kit,f,[inner[i],outer[i],outer[i+1],inner[i+1]],y0,y1); };
-/** The same line drawn nearer the wall, for a parapet standing on the edge of the shelf. */
-const nearer=(outer:readonly (readonly [number,number])[],inner:readonly (readonly [number,number])[],by:number)=>outer.map(([u,d],i)=>{ const [a,b]=inner[i], l=Math.hypot(a-u,b-d)||1; return [u+(a-u)*Math.min(1,by/l),d+(b-d)*Math.min(1,by/l)] as const; });
 /** Half a round balcony: its slab swelling under the door and a grille of curls. */
 const shell=(kit:Kit,f:Wall,u:number,half:number,out:number,foot:number,detail:number,of:string)=>{
   const n=detail>1 ? 4 : detail ? 7 : 12, edge=(k:number)=>Array.from({length:n+1},(_,i)=>{ const a=Math.PI*i/n; return [u-half*k*Math.cos(a),out*k*Math.sin(a)-.02] as const; });
@@ -93,12 +102,14 @@ const f1181=(h:House)=>sheet(h,[96.9,100.5,104],{
   0:DECO.flatMap(([p,q])=>[1.7,9.86].map(u=>w(u,.58,p,q,WINE))),1:DECO.map(([p,q])=>w(.67,.56,p,q,WINE)),9:DECO.map(([p,q])=>w(.67,.56,p,q,WINE)),2:DECO.map(([p,q])=>w(.67,.42,p,q,WINE)),8:DECO.map(([p,q])=>w(.67,.42,p,q,WINE)),3:[],7:[],
   4:[3,7,11].flatMap(u=>DECO.map(([p,q])=>w(u,.45,p+.5,q,SASH))),6:[3,7,11].flatMap(u=>DECO.map(([p,q])=>w(u,.45,p+.5,q,SASH)))},
   {wall:'limeButter',band:'limeCream',wide:.07},
-  ({kit,f,side,v,detail})=>{ const E=head(h)!, front=[7,8,9,0,1,2,3], W='limeButter', T='limeCream';
-    for(const k of front) { const g=side(k); kit.material=W; const x=k ? .05 : 0; g.slab(-x,g.l+x,v(E)-.15,v(104.9),-.24,.01); kit.material=T; g.slab(-x,g.l+x,v(104.9),v(105.02),-.28,.1);
-      // the solid breast under each row stands forward and carries a ledge
-      for(const [p,q] of DECO) { kit.material=W; g.block(-.6*x,g.l+.6*x,v(p)-.95,v(p)-.1,0,.12); kit.material=T; g.block(-x,g.l+x,v(p)-.1,v(p),0,.18); g.block(-.6*x,g.l+.6*x,v(q)+.08,v(q)+.2,0,.12); }
-      kit.material=W; g.block(0,g.l,v(90.3),v(93.3),0,.06); }
-    for(const k of [1,2,8,9]) { const g=side(k); if(detail<2) for(const [p] of DECO) { kit.material='wine'; for(const y of [.2,.34]) g.slab(0,g.l,v(p)+y,v(p)+y+.035,.14,.17); } }
+  ({kit,f,v,detail})=>{ const E=head(h)!, W='limeButter', T='limeCream';
+    // everything on the front is one line from the end of one round corner to the end of the other
+    const ends=[[f.l,1],[0,-1]] as const, turns=ends.map(([u,way])=>(a:number,b:number)=>arc(u,-ROUND,ROUND,a,b,detail,way)), line=[...turns[0](90,0),...turns[1](0,90)];
+    kit.material=W; ribbon(kit,f,line,-.24,.01,v(E)-.15,v(104.9)); ribbon(kit,f,line,-.1,.06,v(90.3),v(93.3)); kit.material=T; ribbon(kit,f,line,-.28,.1,v(104.9),v(105.02));
+    // the solid breast under each row stands forward and carries a ledge
+    for(const [p,q] of DECO) { kit.material=W; ribbon(kit,f,line,-.1,.12,v(p)-.95,v(p)-.1); kit.material=T; ribbon(kit,f,line,-.1,.18,v(p)-.1,v(p)); ribbon(kit,f,line,-.1,.12,v(q)+.08,v(q)+.2); }
+    for(const turn of turns) { kit.material=W; DECO.forEach(([p,q],i)=>{ skin(kit,f,turn,0,90,[],.012,i ? v(DECO[i-1][1]) : v(93.2),v(p)-.9); skin(kit,f,turn,0,90,[[.8,29.2],[33.8,56.2]],.012,v(p)-.02,v(q)+.09); }); skin(kit,f,turn,0,90,[],.012,v(103.4),v(E)-.1);
+      if(detail<2) { kit.material='wine'; for(const [p] of DECO) for(const y of [.2,.34]) ribbon(kit,f,turn(0,60),.14,.17,v(p)+y,v(p)+y+.035); } }
     // the slightly raised fields beside the tower, their top a step higher
     for(const [a,b] of [[0,MID-2],[MID+2,f.l]] as const) { kit.material=W; f.slab(a,b,v(104.9),v(105.25),-.24,.03); kit.material=T; f.slab(a-.05,b+.05,v(105.25),v(105.37),-.28,.14); for(const [p] of DECO) { kit.material='wine'; for(const y of [.18,.3]) for(const u of [1.7,9.86]) if(u>a && u<b) f.slab(u-.6,u+.6,v(p)+y,v(p)+y+.03,.14,.17); } }
     // the tower
@@ -114,7 +125,7 @@ const f1181=(h:House)=>sheet(h,[96.9,100.5,104],{
     for(let i=0;i<4;i++) { kit.material='limeAsh'; f.slab(MID-1.1,MID+1.1,v(91.5),v(93.6)-i*.3,out,out+.5+i*.32); }
     [96.45,97.08,97.7].forEach((y,i)=>{ kit.material='limeSmoke'; f.slab(MID-2.75-i*.02,MID+2.75+i*.02,v(y),v(y)+.16,-.02,1.35-i*.12); });
     // the street fence: a low wall, dark red bars, posts with balls
-    const D=3.4, posts=[-2.2,1.1,4.3,7.2,10.3,13.2]; for(let i=0;i+1<posts.length;i++) { const p=posts[i]+.42, q=posts[i+1], y=92.75-.12*i; if(i===2) { kit.material='wine'; rails(f,p,q,v(y)-.2,v(y)+.95,D-.1,detail,.14); continue; } low(kit,f,p,q,v(90),v(y),D,'limeCream'); if(detail<2) { kit.material='wine'; for(const s of [.24,.5,.76]) f.slab(p,q,v(y)+s,v(y)+s+.09,D-.16,D-.1); } }
+    const D=3.8, posts=[-2.2,1.1,4.3,7.2,10.3,13.2]; for(let i=0;i+1<posts.length;i++) { const p=posts[i]+.42, q=posts[i+1], y=92.75-.12*i; if(i===2) { kit.material='wine'; rails(f,p,q,v(y)-.2,v(y)+.95,D-.1,detail,.14); continue; } low(kit,f,p,q,v(90),v(y),D,'limeCream'); if(detail<2) { kit.material='wine'; for(const s of [.24,.5,.76]) f.slab(p,q,v(y)+s,v(y)+s+.09,D-.16,D-.1); } }
     posts.forEach((u,i)=>{ const y=93.85-.12*i; post(kit,f,u,u+.42,v(90),v(y),D,'limeCream'); ball(kit,f.point(u+.21,D-.16),v(y),.24,detail,'limeCream'); });
   });
 
@@ -149,35 +160,51 @@ const f2629=(h:House)=>sheet(h,[95.1,98.5,102.2],{
       for(let i=0;i<n;i++) { const p=a+i*s+.35, q=a+(i+1)*s, c=(p+q)/2, r=(q-p)/2, m=detail ? 4 : 8; for(const t of [-1,1]) poly(kit,g,[[c+t*r,v(94.75)],...Array.from({length:m+1},(_,j)=>{ const x=Math.PI/2*j/m; return [c+t*r*Math.cos(x),v(94.75)-.62+.6*Math.sin(x)] as const; })].map(([u,y])=>[u,y] as const),d-.34,d-.01); }
       kit.material='limeCream'; g.slab(a-.05,b,v(95.15),v(95.27),d-.3,d+.06); g.slab(a-.05,b,v(95.95),v(96.07),d-.28,d+.02); if(detail<2) for(let u=a+.15;u<b-.1;u+=.28) drum(kit,g.point(u,d-.13),.07,.05,v(95.27),v(95.95),6,[false,false]); else g.slab(a,b,v(95.3),v(95.95),d-.2,d-.1); }
     // the street: rail on a low wall, then the white wall of the yard with its two gates
-    const D=1.7; low(kit,f,.1,2.9,v(90.2),v(91.55),D,'white'); low(kit,f,3.4,f.l,v(90.4),v(91.65),D,'white'); kit.material='iron'; rails(f,.1,2.9,v(91.64),v(92.35),D-.12,detail,.14); rails(f,3.4,f.l,v(91.74),v(92.4),D-.12,detail,.14); for(const u of [2.9,f.l]) post(kit,f,u,u+.5,v(90.2),v(92.7),D,'white'); post(kit,f,-.4,.1,v(90.2),v(92.5),D,'white');
+    const D=.7; low(kit,f,.1,2.9,v(90.2),v(91.55),D,'white'); low(kit,f,3.4,f.l,v(90.4),v(91.65),D,'white'); kit.material='iron'; rails(f,.1,2.9,v(91.64),v(92.35),D-.12,detail,.14); rails(f,3.4,f.l,v(91.74),v(92.4),D-.12,detail,.14); for(const u of [2.9,f.l]) post(kit,f,u,u+.5,v(90.2),v(92.7),D,'white'); post(kit,f,-.4,.1,v(90.2),v(92.5),D,'white');
     kit.material='white'; f.slab(f.l+.5,f.l+.7,v(90.4),v(92.7),-.3,D); f.slab(f.l+.7,f.l+3.6,v(91),v(93.2),-.35,-.28); kit.material='iron'; f.slab(f.l+2.14,f.l+2.16,v(91),v(93.1),-.28,-.275); kit.material='limeFaint'; f.slab(f.l+3.6,f.l+3.85,v(90.6),v(93.3),-.3,D); f.slab(f.l+3.6,f.l+11.2,v(90.6),v(93.3),D-.25,D); kit.material='limeCream'; f.slab(f.l+3.55,f.l+11.25,v(93.3),v(93.38),D-.29,D+.04);
     gate(kit,f,f.l+11.25,f.l+15.6,v(91.6),v(93.25),0,D-.05,detail,'oxblood');
   });
 
-// ---- 809: pink, white bands at the lights, long balconies that turn the round corner ------------------------------------
-const PINK='limeRosa', BANDS=[[94.35,95.65],[97.5,98.75],[100.65,101.95]] as const;
-const OUTER=[[1.5,.02],[1.15,.95],[-.5,1.15],[-2.1,.6],[-3.3,-.6],[-3.75,-2.3],[-3.95,-7.6]] as const, INNER=[[1.5,-.05],[1.15,-.05],[0,-.05],[-1.45,-.75],[-2,-1.5],[-2.35,-2.3],[-2.55,-7.6]] as const;
-const f809=(h:House)=>sheet(h,[96.6,99.8,105],{
-  0:[[4.5,.74],[6.65,.76]].flatMap(([u,half])=>BANDS.map(([p,q])=>w(u,half,p,q,{grid:[2,1],frame:'white'}))),
-  18:BANDS.flatMap(([p,q],i)=>[1.5,4.1].map(u=>w(u,.85,i ? p-.45 : p,q,{grid:[2,1],frame:'white'}))),19:[],20:BANDS.map(([p,q],i)=>w(.8,.5,i ? p-.45 : p,q,{grid:[1,1],frame:'white'})),16:BANDS.map(([p,q])=>w(2.6,.6,p,q,{grid:[2,1],frame:'white'})),
-  1:[],2:[],3:[2.2,5.4].flatMap(u=>BANDS.map(([p,q])=>w(u,.5,p,q,SASH))),4:[],5:[],6:[],7:[],11:[],12:[]},
+// ---- 809: pink, white bands at the lights, long balconies that come along the west side and turn the round corner -----------------
+const PINK='limeRosa', WHITE='white';
+/** The lights of the three storeys on the front; behind the balconies the upper ones are doors down to the shelf. */
+const ROWS=[[94.79,96.14],[98.35,99.53],[101.68,102.97]] as const, FEET=[97.15,100.63] as const, FOOT=(i:number)=>i ? FEET[i-1]+.19 : ROWS[0][0];
+const FRONT=[[3.25,.75],[5.495,.745]] as const, LIGHTS=[14,40,66.5] as const, CONSOLES=[2.6,3.3,4,4.75,5.5] as const;
+const f809=(h:House)=>sheet(h,[96.8,100.2,105],{
+  0:FRONT.flatMap(([u,half])=>ROWS.map(([p,q])=>w(u,half,p,q,{grid:[2,1],frame:'white'}))),
+  18:ROWS.map(([,q],i)=>w(i ? 1.14 : .94,i ? .85 : .65,FOOT(i),q,{grid:[2,1],frame:'white'})),19:ROWS.map(([,q],i)=>w(.652,.45,FOOT(i),q,{grid:[1,1],frame:'white'})),20:ROWS.map(([,q],i)=>w(.652,.45,FOOT(i),q,{grid:[1,1],frame:'white'})),21:ROWS.map(([,q],i)=>w(.652,.45,FOOT(i),q,{grid:[1,1],frame:'white'})),
+  16:[[94.9,96.14],[98.45,99.53],[101.75,102.97]].map(([p,q])=>w(2.7,1.1,p,q,{grid:[4,1],frame:'white'})),
+  1:[],2:[],3:[2.2,5.4].flatMap(u=>ROWS.map(([p,q])=>w(u,.5,p,q,SASH))),4:[],5:[],6:[],7:[],11:[],12:[],17:[]},
   {wall:PINK,band:'limeCream',wide:.03},
-  ({kit,f,side,v,detail})=>{ const E=head(h)!, WHITE='white';
-    for(const [p,q] of BANDS) { between(kit,f,1.6,f.l,v(p)-.03,v(q)+.03,[[4.5,.78],[6.65,.8]],WHITE); kit.material='limeTan'; f.block(3.5,7.65,v(p)-.16,v(p)-.03,0,.2); kit.material=WHITE; f.block(5.3,5.82,v(p),v(q),0,.16);
-      const g=side(18); between(kit,g,0,g.l,v(p)-.03,v(q)+.03,[[1.5,.9],[4.1,.9]],WHITE); const j=side(19); kit.material=WHITE; j.block(0,j.l,v(p)-.03,v(q)+.03,0,.02); const c=side(20); between(kit,c,0,c.l,v(p)-.03,v(q)+.03,[[.8,.55]],WHITE); }
-    // the balconies: one shelf along the west and round the corner, a solid breast, a tube on it, stepped brackets below
-    const edge=nearer(OUTER,INNER,.13), tube=nearer(OUTER,INNER,.03), rod=nearer(OUTER,INNER,.1);
-    for(const y of [96.85,99.95]) { kit.material=WHITE; sweep(kit,f,OUTER,INNER,v(y),v(y)+.16); for(let i=0;i+1<OUTER.length;i++) hull(kit,f,[edge[i],OUTER[i],OUTER[i+1],edge[i+1]],v(y)+.16,v(y)+.98); hull(kit,f,[[-3.95,-7.6],[-3.93,-7.47],[-2.6,-7.47],[-2.6,-7.6]],v(y)+.16,v(y)+.98);
-      if(detail<2) { kit.material='wine'; for(let i=0;i+1<OUTER.length;i++) hull(kit,f,[rod[i],tube[i],tube[i+1],rod[i+1]],v(y)+1.16,v(y)+1.21); for(const [u,d] of rod.slice(1)) drum(kit,f.point(u,d),.02,.02,v(y)+.98,v(y)+1.18,5,[false,false]); }
-      kit.material=WHITE; for(const [u,o] of [[.25,.85],[.65,.8]] as const) for(const [a,b,k] of [[0,.2,1],[.2,.42,.68],[.42,.66,.36]] as const) f.slab(u,u+.2,v(y)-b,v(y)-a,-.02,o*k); const g=side(18); for(const c of [.9,2.9,4.9]) for(const s of [0,.38]) for(const [a,b,k] of [[0,.2,1],[.2,.42,.68],[.42,.66,.36]] as const) g.slab(c+s,c+s+.2,v(y)-b,v(y)-a,-.02,1.1*k); }
-    kit.material='limeCream'; for(const k of [0,20,19,18]) { const g=side(k); for(const [a,b,d] of [[1.35,1,.08],[1,.5,.2],[.5,.05,.36]] as const) g.slab(-.02,g.l+.02,v(E)-a,v(E)-b,-.02,d); }
+  ({kit,f,side,v,detail})=>{ const E=head(h)!, g=side(18), turn=(a:number,b:number)=>arc(0,-TURN,TURN,a,b,detail), END=-7.96;
+    const gaps=LIGHTS.map(a=>[a-9.4,a+9.4] as const), pink=.05;
+    // the pink wall stands a little before the white bands: on the front, round the corner and along the side
+    const S=v(E)-.59, rows:[number,number][]=[[v(91.5),v(ROWS[0][0])-.16],[v(ROWS[0][1])+.03,v(FEET[0])],[v(ROWS[1][1])+.03,v(FEET[1])],[v(ROWS[2][1])+.03,S]];
+    kit.material=PINK; rows.forEach(([a,b],i)=>{ const over=i===1 || i===2; f.block(0,f.l,a,over ? v(ROWS[i][0])-.16 : b,0,pink); skin(kit,f,turn,0,90,[],pink,a,b+(over ? .05 : 0)); g.block(0,g.l,a,b+(over ? .05 : 0),0,pink); });
+    ROWS.forEach(([p,q],i)=>{ const y=i ? v(FEET[i-1])+.1 : v(p)-.03; between(kit,f,0,f.l,v(p)-.03,v(q)+.03,FRONT.map(([u,half])=>[u,half+.03] as const),WHITE); skin(kit,f,turn,0,90,gaps,.02,y,v(q)+.03); between(kit,g,0,g.l,y,v(q)+.03,[[i ? 1.14 : .94,i ? .88 : .68]],WHITE);
+      hull(kit,f,[[4.03,-.02],[4.1,.07],[4.68,.07],[4.72,-.02]],v(p),v(q)); kit.material='limeTan'; f.block(2.2,6.55,v(p)-.16,v(p)-.03,0,.2); if(!i) ribbon(kit,f,turn(1,80),-.1,.2,v(p)-.16,v(p)-.03); });
+    // the balconies: one shelf from the wing at the back along the side and round the corner, rounded off against the front
+    const m=Math.ceil(fine(detail)*.8), nose=facing(Array.from({length:m+1},(_,i)=>{ const a=Math.PI/2*i/m; return [1.12*Math.cos(a)**.8,(SHELF-TURN)*Math.sin(a)**.8] as const; }));
+    const rim:Bend=[...nose.slice(0,-1),...arc(0,-TURN,SHELF,0,90,detail),[-SHELF,END,-1,0]], back:Bend=[...nose.slice(0,-1).map(([u])=>[u,-.04,0,1] as const),...arc(0,-TURN,TURN-.04,0,90,detail),[-TURN+.04,END,-1,0]];
+    const near:Bend=[...nose.slice(0,-1),...arc(0,-TURN,SHELF,0,10,detail)], far:Bend=[...arc(0,-TURN,SHELF,10,90,detail),[-SHELF,-5.2,-1,0]];
+    for(const foot of FEET) { const y=v(foot); kit.material=WHITE; fill(kit,f,back,off(rim,-.01),y,y+.16); ribbon(kit,f,rim,-.13,0,y,y+.75); ribbon(kit,f,near,-.13,0,y+.75,y+.88); ribbon(kit,f,[[-SHELF,-5.2,-1,0],[-SHELF,END,-1,0]],-.13,0,y+.75,y+.88);
+      for(const [u,d,a,b] of [[.22,0,0,1],...[4,29,55].map(q=>arc(0,-TURN,TURN,q,q+.01,2)[0]),...CONSOLES.map(q=>[-TURN,-q,-1,0] as const)] as Bend) lobes(kit,f,[u,d,a,b],.1,.76,.66,y+.01,detail);
+      // a tube over the breast, a second one where the breast is lower
+      if(detail<2) { kit.material='wine'; ribbon(kit,f,rim,-.085,-.045,y+1.03,y+1.07); ribbon(kit,f,far,-.085,-.045,y+.86,y+.89); for(const [u,d] of paces(off(rim,-.065),1.5)) drum(kit,f.point(u,d),.014,.014,y+.74,y+1.04,5,[false,false]); } }
+    // over the upper balcony a thin canopy of the same plan
+    kit.material=WHITE; fill(kit,f,back,rim,v(103.23),v(103.4));
+    // the deep plain eave, its edge of tiles a true round
+    const eave:Bend=[[f.l,0,0,1],...turn(0,90),[-TURN,END,-1,0]], more=(head(h,18) ?? E)-E, on=(y:number)=>(i:number)=>y+more*Math.min(1,Math.max(0,i-1)/(eave.length-3));
+    kit.material='limeCream'; fill(kit,f,off(eave,-.04),off(eave,.2),on(S-.16),on(S)); fill(kit,f,off(eave,-.04),off(eave,.77),on(S),on(S+.1)); kit.material='tile'; fill(kit,f,off(eave,-.6),off(eave,.82),on(v(E)-.5),on(v(E)-.41),.775);
+    // the wing at the back: a hood over its upper light
+    { const b=side(16); kit.material=PINK; b.slab(1.5,3.9,v(103.12),v(103.22),-.02,.25); }
     // the stair turret beside the front: tall lights and a canopy
-    { const g=side(2); for(const [p,q] of [[97.3,100.4],[96.2,97],[94.9,95.6]] as const) pane(kit,g,.55,.22,v(p),v(q),.01,'limeSmoke'); kit.material='limeCream'; g.slab(-.1,1.4,v(96.45),v(96.6),-.02,.7); kit.material='timberDark'; g.block(.9,1.6,v(93.2),v(95.3),0,.02); }
+    { const b=side(2); for(const [u,half,p,q] of [[1.03,.27,99.48,102.4],[.93,.22,97.92,99.02],[.94,.2,96.16,96.98],[.92,.17,94.57,95.45]] as const) pane(kit,b,u,half,v(p),v(q),.01,'limeSmoke'); kit.material='limeCream'; b.slab(.58,1.92,v(97.36),v(97.56),-.02,.7); }
     // the street: a wine gate by a stepped pink wall on the east, a stone wall on the west
-    for(const u of [8.3,9.75]) post(kit,f,u,u+.3,v(92.3),v(94.1),.1,'limeCream'); gate(kit,f,8.6,9.75,v(92.6),v(94),0,.02,detail,'oxblood',1); kit.material=PINK; poly(kit,f,[[10.05,v(92)],[12.1,v(92)],[12.1,v(93.7)],[10.05,v(95.1)]],-.2,0); kit.material='limeCream'; poly(kit,f,[[10.05,v(95.1)],[12.1,v(93.7)],[12.1,v(93.8)],[10.05,v(95.2)]],-.24,.04);
-    kit.material='stoneOld'; f.slab(-3.5,-.9,v(91.4),v(93.3),.5,.8);
+    post(kit,f,7.75,8.05,v(92.3),v(94.95),.1,'limeCream'); gate(kit,f,8.05,8.8,v(92.6),v(94.7),0,.02,detail,'oxblood',1); kit.material=PINK; poly(kit,f,[[8.8,v(92)],[10.85,v(92)],[10.85,v(93.84)],[9.69,v(94.82)],[8.95,v(95.47)],[8.8,v(95.47)]],-.2,0); kit.material='limeCream'; poly(kit,f,[[8.95,v(95.47)],[10.85,v(93.84)],[10.85,v(93.94)],[8.95,v(95.57)]],-.24,.04);
+    kit.material='stoneOld'; f.slab(-4.75,-2.15,v(91.4),v(93.3),.5,.8);
     // the plaster of the back over the roof of the yard wing
-    { const g=side(15); kit.material=PINK; g.slab(g.l-.02,g.l+2.72,v(98.9),v(104.28),-.3,.24); }
+    { const b=side(15); kit.material=PINK; b.slab(b.l-.02,b.l+2.72,v(98.9),v(104.28),-.3,.24); }
   });
 
 const sheets:Record<number,(h:House)=>Front>={636320459:f1101,2027896290:f1181,1432939827:f3367,520823375:f2629,437134049:f809};
@@ -185,5 +212,6 @@ export const almeida562EastSeeds=Object.keys(sheets).map(Number);
 export const almeida562East=(h:House,look:Look):Look=>{
   const own=sheets[h.seed]; if(!own || h.front || !h.lidar?.compound) return look;
   const made={...dress(h,look,own(h)),seam:undefined,parapet:undefined};
+  if(h.seed===437134049) return {...made,roof:{...made.roof,over:.5}}; // at the back, the eave of the street is drawn above
   return h.seed===2027896290 || h.seed===1432939827 ? {...made,roof:{...made.roof,over:.02}} : made; // their eaves lie behind a parapet
 };

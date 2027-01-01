@@ -39,7 +39,7 @@ const bodies=new Map<number,Body>([
       {ring:[o[0],a,b,c],edges:[0,-1,-1,3],eaves:70.05,ridge:70.05,planes:[level(70.05)],finish:'gravel',storeys:[2.42]}]}; }}],
   // 3439. The carved front; its middle rises over the eaves.
   [1122320910,{was:68.82,floors:[6.1,4.68],lidar:(s,o)=>({...whole(79.6,83.3,hip(s,o[0],[0,11.6,0,14.4],79.6,[.5,.5,0,0]),
-    {caps:[{ring:s.box(3.5,7.9,.05,6.4),plane:level(82.6),dormer:true,tiled:true,gable:.7}] as Caps})})}],
+    {caps:[{ring:s.dormerBox(3.5,7.9,.05,6.4),plane:level(82.6),dormer:true,tiled:true,gable:.7}] as Caps})})}],
   // 2573
   [766727384,{was:70.17,floors:[5.5,3.8,5.63],lidar:(s,o)=>whole(85.1,88.5,hip(s,o[0],[0,15.7,0,13.2],85,[.48,.48,0,0]),{caps:[flue(s,.7,10.5,90.5)]})}],
   // 2382. A hip over the street half, a flat roof over the wing behind.
@@ -51,11 +51,11 @@ const bodies=new Map<number,Body>([
   [1550853251,{was:74.16,floors:[5.3,5.4],lidar:(s,o)=>{
     return {eaves:84.86,ridge:88.5,parts:[
       {ring:[o[0],o[1],o[2],o[7]],edges:[0,1,-1,7],eaves:84.86,ridge:88.5,planes:hip(s,o[0],[0,12.05,0,16.3],84.86,[.56,0,.6,.6]),storeys:[5.3,5.4],over:[[2,82.8]],
-        caps:[{ring:s.box(2.6,8.4,.3,4.6),plane:level(86.7),dormer:true,tiled:true,hipRise:.8},{ring:s.box(9.5,11.4,13.7,15.5),plane:level(86.9),dormer:true,tiled:true,gable:.3},flue(s,10.5,4.5,87.9)] as Caps},
+        caps:[{ring:s.dormerBox(2.6,8.4,.3,4.6),plane:level(86.7),dormer:true,tiled:true,hipRise:.8},{ring:s.dormerBox(9.5,11.4,15.5,13.7),plane:level(86.9),dormer:true,tiled:true,gable:.3},flue(s,10.5,4.5,87.9)] as Caps},
       {ring:[o[7],o[2],o[3],o[4],o[5],o[6]],edges:[-1,2,3,4,5,6],eaves:82.8,ridge:82.8,planes:[level(82.8)],finish:'gravel',storeys:[5.3,3.34]}]}; }}],
   // 2559. The red villa up in the garden: the ridge runs along the front, wall 1.
   [1396319500,{was:80.14,floors:[3.05,3.11],lidar:(s,o)=>whole(86.3,90.1,hip(s,o[0],[0,15.5,0,10.6],86.3,[0,0,.5,.5]),
-    {caps:[{ring:s.box(12.1,15.1,4,5.9),plane:level(88.1),dormer:true,tiled:true,gable:.6},flue(s,2.6,9.8,90.9,.9,.5)] as Caps})}],
+    {caps:[{ring:plan(o,1).dormerBox(4,5.9,.4,3.4),plane:level(88.1),dormer:true,tiled:true,gable:.6},flue(s,2.6,9.8,90.9,.9,.5)] as Caps})}],
   // Yard buildings, seen only from above
   [1659439800,{was:72.61,floor:71,floors:[3.5],lidar:()=>whole(74.5,74.5,[level(74.5)],{finish:'gravel'})}],
   [7947047,{was:72.63,floor:70.9,floors:[3.7,3.6],lidar:()=>whole(78.2,80.3,[[.313,.079,78.18]])}],
@@ -83,8 +83,8 @@ export const win=(u:number,half:number,y0:number,y1:number,more:Partial<Hole>={}
 export const french=(u:number,half:number,y0:number,y1:number,more:Partial<Hole>={}):Hole=>d(u,half,y1,{y0,glazed:true,...more});
 export const arch=(u:number,half:number,y0:number,spring:number,more:Partial<Hole>={}):Hole=>w(u,half,y0,spring,{rise:half,grid:[2,3],...more});
 
-export const iron=(kit:MeshKit,f:Wall,u0:number,u1:number,at:number,detail:number,out=.62)=>{
-  kit.material=STONE; f.block(u0,u1,at-.16,at,0,out); if(!detail) for(const u of [u0+.25,u1-.43]) f.block(u,u+.18,at-.45,at-.16,0,out*.6);
+export const iron=(kit:MeshKit,f:Wall,u0:number,u1:number,at:number,detail:number,out=.62,props=true)=>{
+  kit.material=STONE; f.block(u0,u1,at-.16,at,0,out); if(!detail&&props) for(const u of [u0+.25,u1-.43]) f.block(u,u+.18,at-.45,at-.16,0,out*.6);
   kit.material='iron'; f.block(u0+.04,u1-.04,at+.92,at+.97,out-.08,out-.03); f.block(u0+.04,u1-.04,at+.06,at+.1,out-.08,out-.03);
   for(const u of [u0+.04,u1-.09]) f.block(u,u+.05,at+.92,at+.97,0,out-.03);
   if(detail) return;

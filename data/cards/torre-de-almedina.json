@@ -1,0 +1,274 @@
+{
+ "id": "torre-de-almedina",
+ "kind": "gate",
+ "name": {
+  "en": "Gate and Tower of Almedina",
+  "pt": "Porta e Torre de Almedina",
+  "ru": "Ворота и башня Алмедина"
+ },
+ "also": [
+  "Arco de Almedina",
+  "Torre da Relação"
+ ],
+ "at": [
+  -8.428738,
+  40.20885
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 900,
+ "short": {
+  "en": "The main gate of the walled town, with a strong tower on top of it. The town council sat in the tower, and its bell called people home at night.",
+  "pt": "A porta principal da cidade muralhada, com uma torre forte por cima. Na torre reunia-se a câmara, e o sino mandava recolher à noite.",
+  "ru": "Главные ворота города за стеной, а над ними крепкая башня. В башне заседал городской совет, а её колокол по вечерам звал людей домой."
+ },
+ "life": [
+  {
+   "year": 933,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "A deed says that the church of Saint Christina stands by the wall of the town, at the gate of Almedina. These are the first words we have about the gate.",
+    "pt": "Um documento diz que a igreja de Santa Cristina fica junto ao muro da cidade, à porta de Almedina. São as primeiras palavras que temos sobre a porta.",
+    "ru": "Грамота сообщает, что церковь Святой Кристины стоит у городской стены, возле ворот Алмедина. Это первые известные слова о воротах."
+   }
+  },
+  {
+   "year": 1395,
+   "what": "added",
+   "sure": "document",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "The king’s rent book tells of a shop of his by the gate that was walled up when the new tower was made. So the tower was new then. Jorge de Alarcão gives it to King Fernando, who reigned shortly before.",
+    "pt": "O livro das rendas do rei fala de uma tenda sua junto à porta, tapada quando se fez a torre nova. A torre era pois nova. Jorge de Alarcão atribui-a a D. Fernando, que reinou pouco antes.",
+    "ru": "В книге королевских доходов записана лавка у ворот: её заложили, когда делали новую башню. Значит, башня тогда была новой. Жорже де Аларкан приписывает её королю Фернанду, правившему незадолго до этого."
+   }
+  },
+  {
+   "year": 1502,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "A lease calls it the tower of the council. Since the end of the 15th century the town’s magistrates have heard people here.",
+    "pt": "Um aforamento chama-lhe torre da relação. Desde o fim do século XV é aqui que a câmara dá audiência.",
+    "ru": "В договоре аренды она названа башней совета. С конца XV века здесь принимают горожан городские власти."
+   }
+  },
+  {
+   "year": 1541,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "almeida",
+    "sipa"
+   ],
+   "text": {
+    "en": "The upper part is made over in the new taste. The year and the word Senate are cut over a door inside. In December a letter tells that the arch has fallen.",
+    "pt": "A parte de cima é refeita ao gosto novo. O ano e a palavra Senado ficam gravados por cima de uma porta interior. Em dezembro uma carta conta que o arco caiu.",
+    "ru": "Верх башни переделывают в новом вкусе. Над внутренней дверью вырезают год и слово «сенат». В декабре письмо сообщает, что арка упала."
+   }
+  },
+  {
+   "year": 1836,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "sipa"
+   ],
+   "text": {
+    "en": "Until this year the gate still has its medieval doors, covered with plates and nails of iron.",
+    "pt": "Até este ano a porta conserva as folhas medievais, chapeadas e cravadas de ferro.",
+    "ru": "До этого года в воротах ещё висят средневековые створки, обитые железом и гвоздями."
+   }
+  },
+  {
+   "year": 1878,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "almeida"
+   ],
+   "text": {
+    "en": "On 14 August the council lets a new free school of drawing into the tower. António Augusto Gonçalves leads it.",
+    "pt": "A 14 de agosto a câmara instala na torre uma escola nova, a Escola Livre das Artes do Desenho. Dirige-a António Augusto Gonçalves.",
+    "ru": "Четырнадцатого августа совет пускает в башню новую Вольную школу рисования. Ею руководит Антониу Аугушту Гонсалвеш."
+   }
+  },
+  {
+   "year": 1954,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "sheet"
+   ],
+   "text": {
+    "en": "After repairs a small museum of folk life opens in the tower.",
+    "pt": "Depois de obras abre na torre um pequeno museu etnográfico.",
+    "ru": "После ремонта в башне открывается небольшой этнографический музей."
+   }
+  },
+  {
+   "year": 2003,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": {
+    "en": "On 4 July a centre opens here that tells the story of the walled town.",
+    "pt": "A 4 de julho abre aqui um centro que conta a história da cidade muralhada.",
+    "ru": "Четвёртого июля здесь открывают центр, который рассказывает об истории города за стеной."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2018,
+  "sure": "document",
+  "src": [
+   "booklet"
+  ],
+  "text": {
+   "en": "It is a national monument and houses the museum of the walled town. People still walk under it from the shops to the cathedral.",
+   "pt": "É monumento nacional e alberga o núcleo da cidade muralhada. Continua a passar-se por baixo dela, das lojas para a Sé.",
+   "ru": "Это национальный памятник, внутри музей города за стеной. Под башней и сейчас ходят от магазинов к собору."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "almeida"
+   ],
+   "text": {
+    "en": "In 1532 the council described its own tower. Below it heard people, above there was a chamber with galleries round it, and there was a chapel, where mass was said before the councillors went in.",
+    "pt": "Em 1532 a câmara descreveu a sua própria torre. Em baixo dava audiência, em cima havia uma câmara com varandas à volta, e havia uma capela, onde se dizia missa antes de os vereadores entrarem.",
+    "ru": "В 1532 году совет описал собственную башню. Внизу принимали людей, наверху была палата с галереями вокруг, а ещё часовня, где служили мессу перед заседанием."
+   }
+  },
+  {
+   "sure": "document",
+   "src": [
+    "antiga"
+   ],
+   "text": {
+    "en": "Under the arch there is a worn carving: a serpent and a lion. They are the beasts from the arms of the town. By 1886 the cup and the woman between them could not be seen any more.",
+    "pt": "Debaixo do arco há uma escultura gasta: uma serpente e um leão. São os animais das armas da cidade. Em 1886 já não se viam o cálice e a mulher que estavam entre eles.",
+    "ru": "Под аркой есть стёртый рельеф: змей и лев. Это звери с герба города. К 1886 году чашу и женщину между ними было уже не разглядеть."
+   }
+  }
+ ],
+ "told": {
+  "en": "Almedina is an Arabic word, and it means the town. Those who lived inside this gate lived in the town. Those who lived outside had fewer rights. It was the weakest place in the wall, so a strong tower was put over it. Look up under the high arch. There are two holes in the vault, and through them one could drop stones on the heads of people who had come without being asked. In time other people began to come. From the end of the 15th century the town council sat in the tower. Upstairs it had its chamber and a chapel, and there was mass before each meeting. There was also a bell, and in the evening it told everybody to come home inside the walls. It went on ringing until 1870. Then there was a court here, a school of drawing and a museum.",
+  "pt": "Almedina é uma palavra árabe e quer dizer a cidade. Quem morava da porta para dentro morava na cidade. Quem morava fora tinha menos direitos. Era o ponto mais fraco da muralha, e por isso puseram-lhe em cima uma torre forte. Olhe para cima, debaixo do arco alto. Há dois buracos na abóbada, e por eles podia-se deixar cair pedras na cabeça de quem vinha sem ser convidado. Com o tempo começou a vir outra gente. Desde o fim do século XV a câmara reunia-se na torre. Lá em cima tinha a sua sala e uma capela, e havia missa antes de cada sessão. Havia também um sino, e à noite mandava toda a gente recolher dentro das muralhas. Tocou até 1870. Depois houve aqui um tribunal, uma escola de desenho e um museu.",
+  "ru": "Алмедина слово арабское и значит «город». Кто жил внутри ворот, тот жил в городе. У живших снаружи прав было меньше. Это было самое слабое место стены, поэтому над ним поставили крепкую башню. Посмотрите вверх, под высокую арку. В своде есть две дыры, через них можно было сбрасывать камни на головы тем, кто пришёл без приглашения. Со временем сюда стали приходить другие люди. С конца XV века в башне заседал городской совет. Наверху у него были палата и часовня, и перед каждым заседанием служили мессу. Был и колокол: по вечерам он велел всем возвращаться домой, за стены. Он звонил до 1870 года. Потом здесь были суд, школа рисования и музей."
+ },
+ "looks": [
+  {
+   "from": 900,
+   "to": 1380,
+   "sure": "scholar",
+   "src": [
+    "sipa",
+    "sheet"
+   ],
+   "text": "A gate with an arch and a vaulted passage between two projecting turrets, large reused Roman blocks at the foot. Size and height are not known."
+  },
+  {
+   "from": 1380,
+   "to": 1541,
+   "sure": "scholar",
+   "src": [
+    "almeida"
+   ],
+   "text": "A strong tower over the vaulted passage, very narrow slits, two openings for dropping stones over the outer arch, the royal shield on a cut corner. By 1532 an upper chamber with open galleries round it, houses leaning on both sides."
+  },
+  {
+   "from": 1541,
+   "sure": "scholar",
+   "src": [
+    "almeida",
+    "sheet",
+    "plan"
+   ],
+   "text": "Square tower about 12.5 by 12.8 m over a tall pointed vault. Renaissance galleries with small columns on the upper floor, a bell on the west side. An outer stone stair to the first floor since the early 17th century."
+  }
+ ],
+ "open": [
+  "When the tower was built: under King Fernando (Alarcão), at the end of the 15th century (Nogueira Gonçalves) or under Count Sesnando (Duarte). The book of 1395 calls it new.",
+  "The gate itself: 9th century in the state inventory, perhaps with Roman parts.",
+  "The court moved in in 1857 by the state inventory, in 1875 by Almeida.",
+  "The historical archive of the town came in 1978 by the town's sheet, in 1988 by the state inventory."
+ ],
+ "pictures": [
+  "portugal/1899-paz-dos-reis-almedina-arch-and-tinsmith-portugal-806.jpg",
+  "makers/c1890-1920-almedina-arch-shops-makers-235.jpg",
+  "gaps1/c1940-1950-almedina-tower-south-front-gaps1-130.jpg",
+  "gaps2/1964-marburg-almedina-arch-with-women-in-shawls-gaps2-47.jpg"
+ ],
+ "sources": [
+  {
+   "id": "almeida",
+   "author": "Sara Oliveira Almeida",
+   "title": "A Porta de Almedina (Coimbra): observações no âmbito da recuperação de fachadas na Torre de Almedina, Arqueologia em Portugal 2017: Estado da Questão",
+   "year": 2017,
+   "page": "pp. 1455-1457",
+   "read": "pages",
+   "file": "library/coimbra/texts/almeida-2017-almedina/text.txt"
+  },
+  {
+   "id": "sipa",
+   "author": "SIPA (Direção-Geral do Património Cultural)",
+   "title": "SIPA sheet IPA.00002632: Cerca de Coimbra, archived copy",
+   "url": "https://arquivo.pt/noFrame/replay/20240202160302/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=2632",
+   "read": "whole",
+   "file": "library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-bc84c4/original.html"
+  },
+  {
+   "id": "sheet",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Torre de Almedina, information sheet of the town",
+   "year": 2008,
+   "page": "pp. 1-2",
+   "read": "whole",
+   "file": "library/coimbra/references/town/cmc-2008-torre-almedina-doc-2489d4b.pdf"
+  },
+  {
+   "id": "booklet",
+   "author": "Câmara Municipal de Coimbra",
+   "title": "Roteiro Coimbra Muralhada",
+   "year": 2018,
+   "url": "https://www.cm-coimbra.pt/wp-content/uploads/2018/09/CoimbraMuralhada_final.pdf",
+   "read": "whole",
+   "file": "library/coimbra/articles/castle-digs/dl/camara-municipal-de-2018-coimbra-muralhada-leaflet-muralhada-pt.pdf"
+  },
+  {
+   "id": "antiga",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 5-7",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/coimbra/web/castle-words/ia/figueiredo.txt"
+  },
+  {
+   "id": "plan",
+   "title": "Tower of Almedina, plan with scale",
+   "year": 1943,
+   "page": "the whole sheet",
+   "read": "whole",
+   "file": "library/coimbra/plans/images/gaps1/1943-almedina-tower-plan-gaps1-129.jpg"
+  }
+ ]
+}

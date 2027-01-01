@@ -28,7 +28,7 @@ Frame of the model: origin at the south-east corner (-183.2, -88.9), `u` north a
 | South front | west range, blind wall with a pierced parapet, south-east corner; straight steps before the door, 9.3 wide on S, drawn 5.5 wide and higher, because the model's land lies 1 m lower there and the tower of Anto stands close | S, F94 | known |
 | Main cloister | opening 20.3 × 15.1; 4 and 3 arches of 2.45, between them pairs of columns 1 m apart; walk 3.9 | P, M, F | known; heights by the photographs ±0.3 |
 | Second cloister | walks under a flat terrace at y 5.9 on three sides, square posts | P, L | outline known, fronts plain: no picture |
-| Kitchen and room by the point | eaves y 6.4 and 10.4 | W (dashed), F96 | known about; roofs guessed |
+| Kitchen and room by the point | eaves y 6.4 and 10.8; roofs and chimneys: ticket 1305 below | W (dashed), F96, town plan of 1934 | known for 1934, before that a guess |
 | Church doorway with columns (1637) | inside the entrance hall | F98, P | not to be seen from without, not drawn |
 
 ## What differs between the years
@@ -78,6 +78,62 @@ The model was drawn straight on at the scale of each drawing and compared with i
 | Second cloister | floor of the court at y 1.45 | y 0.25, or just over the model's land where that is higher | L |
 | Main cloister | arches open to the floor | breast walls in the arches, way in between the columns; half columns above, balls over the eaves | V 2022 and 2024 |
 
-Guesses: the breast walls and balls of the cloister are taken as old, no dated picture shows their absence; bars and heights of the railings on the south (±0.3); the colours of the niches. The two figures are the common stand-in, their modelling is left to ticket 208.
+![West front: the measured drawing and the model at one scale](novo-1234-west.jpg)
+![East front](novo-1234-east.jpg)
+![South front](novo-1234-south.jpg)
 
-**Клоду — скульптура.** `colegio-novo`, все эпохи: статуя в нише восточного фронтона, u 14.3, y 15.5–17.5, стоит заготовка. Вид: PDF 479 книги 2007 года, рис. 935 (вырезается в 1295 × 1979), панорама `tyeb8tpDoWub3OiI2AD7uA`, август 2009, снизу. Нужен крупный снимок спереди.
+Checked on 1 January 2027, rules v61. Looked through for gaps in 1660, 1873, 1934 and 2026 at all three distances: near at hand the only places are between the bars of the railings and at the bell, as it should be; farther off two or three slivers of 0.2 m² at the ends of the great entablature. Before, the far levels had holes of up to 3 m².
+
+Guesses: the breast walls and balls of the cloister are taken as old, no dated picture shows their absence; bars and heights of the railings on the south (±0.3); the colours of the niches. The two figures were carved in ticket 208, below.
+
+## Ticket 208: the saints (1 January 2027)
+
+Carved by `scripts/town/novo-saints.py` (numpy and fast-simplification, as the saints of Rua da Sofia), placed by `lib/town/monuments/novoSites.ts`, drawn by `novoFigures` near at hand only. From the middle distance the college keeps its plain mass.
+
+| Figure | What the pictures show | What is a guess |
+|---|---|---|
+| `novo-augustine`, west gable | F95 (1973, library gaps1-95): a bishop, 1.96 m with a tall pointed mitre; beard; right hand raised at eye level; a staff in the left; a cape to the hip over two skirts that fall in narrow folds | the crook (broken off by 1973, drawn whole), the look of the face, the back |
+| `novo-canon`, east gable | B 2007 (PDF page 479, fig. 935) and V 2022, both from the side and below: a flat cap, long folds, both forearms forward, something dark standing out some 0.3 m | that it is an open book; the beard; the short cape and surplice, taken from the dress of canons; who he is |
+| `novo-arch-theotonius`, `novo-arch-augustine`, 1604-1887 | A. de Vasconcelos names them: Theotonius to the south, Augustine to the north; drawing 531 and photograph 532 show only that the niches were filled | all of their looks: cast from the same two, 1.0 m high |
+
+![The two saints of the gables, and the canon over the Porta Nova](novo-208-saints.jpg)
+
+Folds and worn places are made sense of simply, not copied. The stone is a pale limestone, its exact colour a guess.
+
+**Клоду — скульптура.** `colegio-novo`, все эпохи: вылеплены обе статуи фронтонов и две на арке (тикет 208). Не хватает крупного снимка восточной статуи спереди: по нему проверить, что у неё в руках, есть ли борода и кто это. Для статуй арки нужен любой вид ближе, чем фотография 532.
+
+## Тикет 1305: кухня у северного угла, 1934 год (1 января 2027, правила v73)
+
+**Что стояло в 1934 году.** Низкая кухня, комната у угла и служебный двор. Нынешний корпус с плоской крышей появился после пожара 1967 года, при работах до 1985. В модели он и раньше начинался с 1985 года, а размер «15 м» в записи относится к крылу вдоль улицы. Убирать ничего не пришлось. «Двор с колодцем» на плане — шатровая крыша, квадратик в её середине — труба.
+
+| Источник | Что видно |
+|---|---|
+| План 1934 года, 1:1000, [лист alta-423](../../../library/coimbra/plans/images/alta/1934-town-plan-detail-santa-cruz-and-corpo-de-deus-alta-423.jpg) | Двор u 59–75, v 13–20. Шатёр кухни с трубой в (65,7; 26), косая стена между двумя крышами, своя крыша с вершиной у комнаты |
+| Западный фасад, 1977, [gaps1-152](../../../library/coimbra/plans/images/gaps1/1977-colegio-novo-west-front-gaps1-152.jpg) | Пунктир — то, что сносили: пять окон кухни, шесть окон комнаты, две трубы, высоты. Сплошная линия — проект: мелкие окна 4 + 4 и терраса |
+| Снимок 1973 года, [gaps1-96](../../../library/coimbra/photos/images/gaps1/1973-colegio-novo-over-the-roofs-of-the-old-town-gaps1-96.jpg) | Те же пять окон, труба с зубцами и шпилем, вторая с шаром, косая стена над черепицей |
+| План первого состояния (P) | Очаг кухни под трубой в (65,9; 25,4) |
+
+**Исправлено.** До 1985 года: форма трёх крыш, место и вид обеих труб, косая стена, окна кухни и комнаты. Раньше в старых срезах стояли мелкие окна из проекта 1977 года. Меняются срезы 1660, 1777, 1873, 1934 и 1960. Срез 2026 прежний.
+
+![Модель с точки снимка 1973 года, сверху, до и после](novo-1305-model.webp)
+
+Пары со снимком и планом лежат в `tmp/pairs/1305`.
+
+**Предположения.**
+- До 1934 года крыши и окна те же.
+- У комнаты в 1973 году двускатный торец к кухне, на плане 1934 года вальма. Взята вальма. Когда её сменили, неизвестно.
+- Карниз комнаты: по обмеру 10,8 м, по снимку около 11,5. Взят обмер.
+- Окно под первой высокой дверью видно на снимке только верхом.
+- Стена к двору: три двери и два окна, видов нет.
+
+**Handed in on 1 January 2027, rules v66, tickets 208 and 1234.** Own tests of the college, its street and the saints: 13 of 13, no type errors. Near tests: 365 files, 1771 passed, 55 failed; none of the failures names the college or its figures, they belong to other years and streets, and several to a file another chat was writing at that moment.
+## Ревью №1305, Claude · ревьюер 3, 2027-01-01, правила v76 — на доработку
+
+Главный вывод верен: в 1934 году здесь стояли низкая кухня под шатром, комната у угла и двор. «Колодец» на плане — труба. Это подтверждают план `alta-423`, пунктир обмера 1977 года (`gaps1-152`) и снимок 1973 года (`gaps1-96`). Форма трёх крыш, косая стена, обе трубы, пять окон и их высоты сходятся. Тест 7 из 7.
+
+Исправить край кухни у комнаты:
+
+1. **Место комнаты или окон.** От стены комнаты до первого малого окна на обмере около 3,4 м, в модели 1,8. До второго, высокого, 5,1 и 3,8 м. На снимке промежуток у стены почти вдвое шире, чем между первым и вторым окном, в модели они почти равны. Из-за этого с точки снимка комната в модели закрывает вторую трубу, а на фото труба видна рядом с её стеной.
+2. **Вертикальная полоса у стыка.** На снимке и на обмере между комнатой и кухней стоит выступ шириной около 1 м от карниза до низа. В модели его нет.
+
+Масштаб обмера я взял по двум опорам модели: стена комнаты u 75,2 и угол крыла u 59. После правки сравнить с точки снимка 1973 года.

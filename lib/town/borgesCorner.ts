@@ -16,14 +16,17 @@ const isCorner = (h: House) => h.seed === 1649159905 && onFloor(h,23.7) && !h.fr
 /** The openings of the north end are drawn below at their photographed heights. */
 // cellar, shop, three floors to the cornice and the one under the eaves: four rows of lights over the shop on both streets
 // (the shop lies at 25.5 m, as on the photograph, wherever the ground by the steps is laid: ticket 1070)
+const BAYS = [-2.5, -.84, .84, 2.5];
 const SHOP = 25.5, floorsOf = (h: House) => [SHOP - h.floor, 3.25, 3.1, 3, 2.7];
 export const cornerLook = (h: House, look: Look): Look => isCorner(h)
   ? { ...look, floors: [...floorsOf(h), look.floors.reduce((a, b) => a + b, 0) - floorsOf(h).reduce((a, b) => a + b, 0)], holes: (s, i, l) => {
     const row = s.edge === NORTH ? [] : look.holes(s, i, l);
     // Rua Ferreira Borges: arched lights, iron on the first upper floor only, square ones under the eaves
     if (s.edge !== STREET || i === 0) return row;
-    if (i === 1) return row.length < 2 ? row : [-2.12, 0, 2.12].map((u, k) => ({ ...row[k ? 1 : 0], u, half: k ? .72 : .55, y1: 2.15, rise: .42, board: undefined, awning: undefined }));
-    return row.map((o) => o.own ? o : i === 2 ? { ...o, y1: 2.15, rise: .3 } :
+    // four bays, a door at the south end below: the street view of April 2014 and the procession of about 1960 (portugal-970)
+    if (i === 1) return row.length < 2 ? row : BAYS.map((u, k) => ({ ...row[k ? 1 : 0], u, half: k ? .6 : .5, y1: 2.15, rise: .42, board: undefined, awning: undefined }));
+    const four = row.length && !row.some((o) => o.own) ? BAYS.map((u, k) => ({ ...row[0], u, half: .52, balcony: i === 2 && !k ? 'iron' as const : undefined, rail: i === 2 && !k ? [.1 - l / 2, l / 2 - .1] as const : undefined })) : row;
+    return four.map((o) => o.own ? o : i === 2 ? { ...o, y1: 2.15, rise: .3 } :
       { ...o, balcony: undefined, rail: undefined, fullGuard: undefined, pane: 'casement', half: .5, y0: .75, y1: i === 5 ? 2.35 : 1.9, rise: i === 5 ? 0 : .28 });
   } } : look;
 

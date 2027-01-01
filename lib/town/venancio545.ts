@@ -290,8 +290,10 @@ const roofs=new Map<number,Roof>([
   [1537582162,{was:74.18,eaves:83.7,ridge:86.1,slopes:[[.5,0,83.9],[-.4,0,87.6],[0,-.45,90.4],[0,.9,83.6]],groups:[[0,1,2,3]],caps:o=>[stack(o,8.7,14.3,86.1)]}],
   [1120288034,{was:83.6,eaves:95.7,ridge:98.4,slopes:[[0,.5,95.75],[0,-.42,100.55],[0,1,96.5],[20,0,-58],[0,0,98.1],[0,-.42,100.9]],groups:[[0,1],[2,3,4,5]]}],
   // 2230: a short wing to the street with a cross gable to the east, the body behind it turned by 45 degrees.
+  // The ridges are those of the laser; the slopes to the two streets and the stairs are laid so that their tiles end at one height, 85.2 m at 0.34 m from the wall: the panorama of September 2026 has
+  // one cornice round all those corners (ticket 1317). Fitted each for itself, the slopes ended up to half a metre apart.
   [48927218,{was:75.79,eaves:85.2,ridge:88.7,
-    slopes:[[.85,0,85.1],[-.85,0,90.7],[0,.9,85.6],[0,-1,97.5],[0,.68,85.45],[0,-1.05,92.7],[5,0,70.5],[-.37,-.42,93.89],[.548,.622,80.89],[.555,-.5025,95],[-.555,.5025,84.22]],
+    slopes:[[.744,0,85.47],[-.85,0,90.7],[0,.934,85.52],[0,-1,97.5],[0,.684,85.43],[0,-1.05,92.7],[5,0,70.5],[-.37,-.42,93.89],[.548,.622,80.95],[.555,-.5025,95],[-.555,.5025,84.22]],
     groups:[[0,1,2,3],[4,5,6],[7,8,9,10]]}],
   [1245758939,{was:81.31,eaves:84.3,ridge:84.3,slopes:[[0,0,84.3]],groups:[[0]],finish:'gravel'}],
   // Yards: a flat slab, a gable beside a flat roof, two ranges of a shed.

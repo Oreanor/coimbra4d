@@ -53,29 +53,37 @@ test('the landing fits between both carriageways of Sá da Bandeira', () => {
   }
 });
 
-test('four helmet brims, four rifles and a single point on the axis', () => {
+test('four men stand on the four blocks, one barrel is lost by 2026, the shell ends in a point on the axis', () => {
   const { pts, parts } = draw(2026, 0);
-  assert.ok(parts.has('dark') && parts.has('setts'));
+  assert.ok(parts.has('dark') && parts.has('setts') && parts.has('bronze'));
   const early = draw(1934, 0);
   assert.ok(early.parts.has('lawn') && !early.parts.has('setts'));
-  for (const [x,z] of [[0,1],[1,0],[0,-1],[-1,0]]) {
-    const near = (y: number, r: number, tolerance: number) => pts.some(p =>
-      Math.abs(p.y-y) < .01 && Math.hypot(p.x-r*x, p.z+2.9-r*z) < tolerance);
-    assert.ok(near(5.265, 1.5, .08), 'helmet');
-    assert.ok(near(5.17, 1.69, .09), 'rifle');
+  // one man, turned to each of the four faces about the axis of the pillar
+  const count = (of: Vector3[], [x, z]: number[], y0: number, y1: number, r0: number, r1: number) => of.filter(p => {
+    const r = p.x * x + (p.z + 2.9) * z, side = Math.abs(p.x * z - (p.z + 2.9) * x);
+    return p.y > y0 && p.y < y1 && r > r0 && r < r1 && side < .25;
+  }).length;
+  const faces = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  for (const way of faces) {
+    assert.ok(count(pts, way, 5.3, 5.46, .8, 1.3) > 100, 'helmet');
+    assert.ok(count(pts, way, 2.57, 2.72, 1.1, 1.5) > 100, 'boots');
+    assert.ok(count(early.pts, way, 4.98, 5.4, 1.28, 1.6) > 50, 'barrel in 1934');
   }
-  assert.ok(pts.filter(p => p.y > 9.1).every(p => Math.hypot(p.x, p.z+2.9) < .01));
+  assert.deepEqual(faces.map(way => count(pts, way, 4.98, 5.4, 1.28, 1.6) > 50), [true, true, false, true]);
+  assert.ok(pts.filter(p => p.y > m.size[2] - .02).every(p => Math.hypot(p.x, p.z + 2.9) < .03));
+  // nobody hangs over the edge of his stone: soles between the pillar and the outer face
+  assert.ok(pts.filter(p => p.y > 2.58 && p.y < 2.66 && Math.abs(p.x) < .4 && p.z > -2.2).every(p => p.z + 2.9 < 1.52));
 });
 
 test('the pedestal meets the slope and the same silhouette survives at distance', () => {
-  for (const [detail, limit] of [[0, 12500], [1, 1700], [2, 320]] as const) {
+  for (const [detail, limit] of [[0, 190000], [1, 7000], [2, 2000]] as const) {
     const { pts } = draw(1934, detail);
     assert.ok(pts.every(p => Number.isFinite(p.x+p.y+p.z)));
-    assert.ok(pts.length/3 < limit);
-    assert.ok(Math.abs(Math.max(...pts.map(p => p.y)) - m.size[2]) < .005);
+    assert.ok(pts.length/3 < limit, `${detail}: ${pts.length/3}`);
+    assert.ok(Math.abs(pts.reduce((top, p) => Math.max(top, p.y), 0) - m.size[2]) < .005);
     assert.ok(pts.some(p => p.y < -.8));
     for (const k of [-1,1]) {
-      assert.ok(pts.some(p => Math.abs(p.x-k*2.9) < .005 && Math.abs(p.y-.273) < .005));
+      assert.ok(pts.some(p => Math.abs(p.x-k*3.02) < .005 && Math.abs(p.y-.195) < .005));
       assert.ok(pts.some(p => Math.abs(p.x-k*1.2) < .37 && p.y > 5.2));
     }
   }

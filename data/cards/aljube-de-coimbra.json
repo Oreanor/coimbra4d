@@ -1,0 +1,309 @@
+{
+ "id": "aljube-de-coimbra",
+ "kind": "other",
+ "name": {
+  "en": "The Bishop’s Gaol",
+  "pt": "Aljube do Bispo",
+  "ru": "Епископская тюрьма Алжубе"
+ },
+ "also": [
+  "Aljube",
+  "Cadeia do Bispo",
+  "Cadeia eclesiástica"
+ ],
+ "at": [
+  -8.424924,
+  40.209172
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1678,
+ "to": 1858,
+ "short": {
+  "en": "The bishop had a palace, and facing its door he had a gaol. It was meant for the clergy. In its last years it held women, students, thieves and political prisoners, in a place for twenty.",
+  "pt": "O bispo tinha um palácio e, em frente da porta, uma cadeia. Era destinada ao clero. Nos últimos anos guardou mulheres, estudantes, ladrões e presos políticos, num espaço para vinte.",
+  "ru": "У епископа был дворец, а напротив его дверей тюрьма. Она предназначалась для духовенства. В последние годы в ней сидели женщины, студенты, воры и политические, и всё это на двадцать мест."
+ },
+ "life": [
+  {
+   "year": 1678,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "In the last quarter of the 17th century a town record describes a house facing the bishop’s palace and names, beside it, the street that goes to the Aljube. It is the oldest mention we found; the year is ours, for the quarter-century.",
+    "pt": "No último quartel do século XVII, um registo da Câmara descreve uma casa defronte do Paço do Bispo e nomeia, ao lado, a rua que ia para o Aljube. É a menção mais antiga que encontrámos; o ano é nosso, pelo quartel.",
+    "ru": "В последней четверти XVII века городская опись называет дом напротив епископского дворца, а рядом с ним улицу, что ведёт к Алжубе. Это самое раннее упоминание, которое мы нашли; год поставлен условно, вместо четверти века."
+   }
+  },
+  {
+   "year": 1750,
+   "about": true,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "In the middle of the 18th century Coimbra has five prisons. Two belong to the Church: this one and that of Santa Cruz. The Inquisition, the University and the town have one each.",
+    "pt": "Em meados do século XVIII Coimbra tem cinco prisões. Duas são da Igreja: esta e a de Santa Cruz. A Inquisição, a Universidade e a cidade têm a sua.",
+    "ru": "В середине XVIII века в Коимбре пять тюрем. Две церковные: эта и тюрьма монастыря Санта-Круш. По одной у инквизиции, у университета и у города."
+   }
+  },
+  {
+   "year": 1831,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "A judge asks the bishop’s vicar how much room there is for new prisoners. The draft of the answer is kept: 14 to 20 men, and more if they are packed tighter.",
+    "pt": "O corregedor pergunta ao vigário geral que espaço há para novos prisioneiros. Guarda-se o rascunho da resposta: de 14 a 20 presos, e mais se ficarem apertados.",
+    "ru": "Судья спрашивает викария епископа, сколько места для новых арестантов. Черновик ответа сохранился: от 14 до 20 человек, а если потеснить, то и больше."
+   }
+  },
+  {
+   "year": 1835,
+   "what": "changed",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "The liberals have won and the Church loses its courts. A committee on prisons decides to send here all the women from the town gaol, and the men with lighter guilt.",
+    "pt": "Os liberais venceram e a Igreja perde os seus tribunais. Uma comissão das cadeias decide mandar para aqui todas as mulheres da cadeia da Portagem e os homens com culpas mais leves.",
+    "ru": "Либералы победили, и церковь теряет свои суды. Комиссия по тюрьмам решает перевести сюда из городской тюрьмы всех женщин и мужчин, чья вина полегче."
+   }
+  },
+  {
+   "year": 1838,
+   "what": "restored",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "The Church gives leave in February to repair the gaol and crowd in as many prisoners as it will take. It is ready in November, and a gaoler is named.",
+    "pt": "Em fevereiro a Igreja dá licença para reparar a cadeia e instalar nela todos os presos que fosse possível. Em novembro está pronta e é nomeado o carcereiro.",
+    "ru": "В феврале церковь разрешает починить тюрьму и поместить в неё столько арестантов, сколько войдёт. В ноябре всё готово, назначен надзиратель."
+   }
+  },
+  {
+   "year": 1839,
+   "what": "moved",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "The students under arrest are moved here from the University’s own prison. The order of 25 November asks for a decent room.",
+    "pt": "Os estudantes detidos passam da cadeia da Universidade para aqui. O decreto de 25 de novembro manda dar-lhes um compartimento decente.",
+    "ru": "Сюда переводят арестованных студентов из университетской тюрьмы. Указ от 25 ноября велит дать им приличное помещение."
+   }
+  },
+  {
+   "year": 1847,
+   "about": true,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "The students protest: the lodging would be unfit for the worst criminals, and they are kept together with thieves and political prisoners.",
+    "pt": "Os estudantes protestam: os alojamentos não serviriam nem para os piores criminosos, e estão misturados com ladrões e presos políticos.",
+    "ru": "Студенты протестуют: такое жильё не годится и для худших преступников, а держат их вместе с ворами и политическими."
+   }
+  },
+  {
+   "year": 1850,
+   "what": "damaged",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "In September the gaoler reports a broken drain. The smell cannot be borne, and the common cell and one of the solitary ones are flooded.",
+    "pt": "Em setembro o carcereiro comunica que o cano de esgoto está roto. O cheiro é insuportável, e a enxovia e um dos segredos estão inundados.",
+    "ru": "В сентябре надзиратель докладывает: прорвало сточную трубу. Запах невыносимый, общая камера и одна из одиночек затоплены."
+   }
+  },
+  {
+   "year": 1856,
+   "what": "closed",
+   "sure": "document",
+   "src": [
+    "lopes"
+   ],
+   "text": {
+    "en": "In September the prisoners of Coimbra are moved to the Red House, by Santa Cruz.",
+    "pt": "Em setembro os presos de Coimbra são transferidos para a casa vermelha, junto a Santa Cruz.",
+    "ru": "В сентябре арестантов Коимбры переводят в Красный дом у Санта-Круш."
+   }
+  },
+  {
+   "year": 1858,
+   "about": true,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "freitas"
+   ],
+   "text": {
+    "en": "The gaol is pulled down and a boarding house goes up in its place.",
+    "pt": "A cadeia é demolida e no seu lugar constrói-se um prédio que serve de hospedaria.",
+    "ru": "Тюрьму сносят, на её месте строят дом, где открывается гостиница."
+   }
+  },
+  {
+   "year": 1916,
+   "what": "pulled-down",
+   "sure": "scholar",
+   "src": [
+    "freitas"
+   ],
+   "text": {
+    "en": "The last trace goes at the end of January: the little chapel against the church of São João, from which Mass was said for the prisoners. The church was being made into a museum.",
+    "pt": "No fim de janeiro desaparece o último vestígio: a pequena capela encostada à igreja de São João, de onde se dizia missa aos presos. A igreja estava a ser adaptada a museu.",
+    "ru": "В конце января исчезает последний след: часовенка у стены церкви Сан-Жуан, где служили мессу для арестантов. Церковь тогда переделывали под музей."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1835,
+   "about": true,
+   "sure": "scholar",
+   "src": [
+    "lopes"
+   ],
+   "who": {
+    "en": "The Bishop of Coimbra",
+    "pt": "O Bispo de Coimbra",
+    "ru": "Епископ Коимбры"
+   },
+   "how": {
+    "en": "For those who fell under the Church’s courts. The liberals abolished them.",
+    "pt": "Para quem estava sob a justiça da Igreja. Os liberais extinguiram-na.",
+    "ru": "Для тех, кого судила церковь. Либералы церковные суды отменили."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "loureiro",
+   "freitas"
+  ],
+  "text": {
+   "en": "Nothing is left. The square and its houses went in the 1940s, when the University was rebuilt. The place is near the steps that lead up to the New Cathedral.",
+   "pt": "Não resta nada. O largo e as casas desapareceram com as obras da cidade universitária, nos anos 40. O sítio fica perto das escadas que sobem para a Sé Nova.",
+   "ru": "Не осталось ничего. Площадь и дома исчезли в 1940-х, при перестройке университета. Место это рядом с лестницей, что поднимается к Новому собору."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "freitas"
+   ],
+   "text": {
+    "en": "Prisoners too had to hear Mass on Sundays. So an altar was set in a niche across the way, against the church, and they followed the service from the gaol.",
+    "pt": "Também os presos tinham de ouvir missa aos domingos. Por isso havia em frente, encostada à igreja, uma capelinha com altar, e eles seguiam a missa a partir da cadeia.",
+    "ru": "Арестантам тоже полагалось слушать мессу по воскресеньям. Поэтому напротив, у стены церкви, устроили нишу с алтарём, и они следили за службой прямо из тюрьмы."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "figueiredo"
+   ],
+   "text": {
+    "en": "In 1828, in the civil war, a man was locked up here on the charge that he kept the devil at home, in the shape of a black monkey, and worshipped it. His son became a historian and put it in his book.",
+    "pt": "Em 1828, na guerra civil, prenderam aqui um homem acusado de ter em casa o diabo, em figura de mono preto, e de o adorar. O filho foi historiador e contou-o no seu livro.",
+    "ru": "В 1828 году, в гражданскую войну, сюда посадили человека по доносу, что он держит дома дьявола в образе чёрной обезьяны и молится ему. Его сын стал историком и рассказал об этом в своей книге."
+   }
+  }
+ ],
+ "told": {
+  "en": "Stand with your back to the bishop’s palace. Facing its door there used to be a gaol, the Aljube. It was the bishop’s own, for those whom the Church judged. There was room for fourteen to twenty people; more, if they were packed tighter, as somebody wrote in 1831. Prisoners had to hear Mass, so an altar stood in a niche across the way, against the church, and they followed the service from inside. In the civil war a man was brought here of whom it was said that he kept the devil at home, in the shape of a black monkey. Then the Church lost its courts, and the gaol went on without it. The women came, then the students, and they wrote that the place was unfit for the worst of criminals. In 1850 the drain burst. Six years later everyone was moved out. Where the cells had been, a boarding house was built.",
+  "pt": "Ponha-se de costas para o Paço do Bispo. Em frente da porta havia uma cadeia, o Aljube. Era do próprio bispo, para quem a Igreja julgava. Cabiam lá de catorze a vinte pessoas; mais, se ficassem apertadas, como alguém escreveu em 1831. Os presos tinham de ouvir missa, e por isso havia em frente, encostada à igreja, uma capelinha com altar que eles seguiam de dentro. Na guerra civil trouxeram para aqui um homem de quem se dizia que tinha o diabo em casa, em figura de mono preto. Depois a Igreja perdeu os tribunais, e a cadeia continuou sem ela. Vieram as mulheres, depois os estudantes, que escreveram que o sítio não servia nem para os piores criminosos. Em 1850 rebentou o cano. Seis anos depois levaram toda a gente. Onde tinham sido as celas fez-se uma hospedaria.",
+  "ru": "Встаньте спиной к епископскому дворцу. Напротив его дверей была тюрьма, Алжубе. Она принадлежала самому епископу и предназначалась для тех, кого судила церковь. Мест в ней было от четырнадцати до двадцати; больше, если потеснить, как написал кто-то в 1831 году. Арестантам полагалось слушать мессу, и напротив, у стены церкви, стояла ниша с алтарём: за службой они следили изнутри. В гражданскую войну сюда привели человека, о котором говорили, что он держит дома дьявола в образе чёрной обезьяны. Потом церковь лишилась своих судов, а тюрьма осталась. Привели женщин, затем студентов, и студенты написали, что такое место не годится и для худших преступников. В 1850 году прорвало сток. Через шесть лет всех увезли. Там, где были камеры, построили гостиницу."
+ },
+ "looks": [
+  {
+   "from": 1678,
+   "to": 1858,
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "lopes",
+    "plan1845"
+   ],
+   "text": "The gaol took the ground floor of a house facing the entrance of the bishop’s palace; there was an upper floor, used for court hearings about 1843-44. A common cell and at least one or more solitary cells. The plan of 1845 draws the block between Largo de São João and Largo da Feira as one long row of houses."
+  }
+ ],
+ "open": [
+  "Which house of the block it was: no plan we have names it. The books say it faced the entrance of the bishop’s palace, and one sets it near the present steps to the New Cathedral; our point is the west side of the block on the plan of 1845, good to about 20 m.",
+  "When it was founded: not found.",
+  "One house of the block is tinted darker on the plan of 1845; what the tint means the plan does not say.",
+  "The gaol of the monastery of Santa Cruz, also called aljube, was another building, in Montarroio."
+ ],
+ "sources": [
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra, volumes I (1960) and II (1964)",
+   "year": 1964,
+   "page": "I, pp. 73-74; II, p. 60",
+   "read": "pages",
+   "file": "newdocs/loureiro.md"
+  },
+  {
+   "id": "lopes",
+   "author": "Maria Antónia Lopes",
+   "title": "Cadeias de Coimbra: espaços carcerários, população prisional e assistência aos presos pobres (1750-1850)",
+   "year": 2010,
+   "page": "pp. 1, 9-11 of the file",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/25026",
+   "read": "pages",
+   "file": "library/lopes-2010-cadeias/lopes-2010-cadeias-de-coimbra-espacos-carcerarios-populacao-prisional.pdf"
+  },
+  {
+   "id": "freitas",
+   "author": "Duarte Manuel Roque de Freitas",
+   "title": "Memorial de um complexo arquitectónico enquanto espaço museológico: Museu Machado de Castro (1911-1965), vol. 1",
+   "year": 2014,
+   "page": "PDF pp. 198, 263-264",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/86939",
+   "read": "pages",
+   "file": "library/freitas-2014/freitas-2015-memorial-de-um-complexo-arquitetonico-enquanto-espaco-museologico-freitas-2014.pdf"
+  },
+  {
+   "id": "figueiredo",
+   "author": "A. C. Borges de Figueiredo",
+   "title": "Coimbra antiga e moderna",
+   "year": 1886,
+   "page": "pp. 158-162",
+   "url": "https://archive.org/details/coimbraantigaemo00figu",
+   "read": "pages",
+   "file": "library/figueiredo-1886/original.txt"
+  },
+  {
+   "id": "plan1845",
+   "author": "Isidoro Emílio Baptista",
+   "title": "Planta topográfica da cidade de Coimbra",
+   "year": 1845,
+   "page": "the block between Largo de S. João and Largo da Feira",
+   "read": "pages",
+   "file": "library/unknown/images/owner-2026-12-25/plans/plans-1845-baptista-whole-plan.jpg"
+  }
+ ]
+}

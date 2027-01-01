@@ -50,7 +50,8 @@ export function earlyForm(h: House, year: number, roll: (i: number)=>number): Ea
     : kind==='popina' ? 'cookshop' : reduced ? 'converted'
     : d>8 && w>=4.5 && (w*d>72 || roll(308)<.36) ? 'workshop' : 'shop';
   const exposed = !h.joined?.[0] && !h.joined?.[1];
-  const pitch = (islamic ? .35 : .30)+roll(6)*.1;
+  // Tegula and imbrex lie at about 25 degrees, 0.47 (Correia 2013, pp. 197, 239).
+  const pitch = islamic ? .35+roll(6)*.1 : .44+roll(6)*.06;
   const long = d>w*1.25;
   const roof: Roof = d<=5.2 && (means==='modest' || reduced) && grade>-.6 ? 'shed'
     : exposed && (use==='farm' || means==='substantial' && h.open?.length && !long) ? 'hip'

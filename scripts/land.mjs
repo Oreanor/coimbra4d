@@ -34,18 +34,48 @@ import { SPECIES } from '../lib/species.ts';
 import { box, bySquares, inside2, offLine, piecesBy, planOf } from './town/landIndex.mjs';
 import { fileCoordinate, plantClearance, roadRadius } from './town/plantClearance.mjs';
 import { groundsOf, sown } from '../lib/town/greens.ts';
+import { treesIn } from './town/cortinhais.mjs';
 import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
 import { oldLand } from './oldLand.mjs';
 import { bentoGround } from './town/bentoGround.mjs';
+import { FEIRA_BOX, FEIRA_YEARS, feiraGround } from './town/feiraGround.mjs';
+import { LOIOS_BOX, loiosGround } from './town/loiosGround.mjs';
+import { MAIAS_BOX, MAIAS_UNTIL, maiasBrook, maiasGround, WEST as MAIAS_WEST, EAST as MAIAS_EAST } from './town/maiasGround.mjs';
 import { cercaGround } from './town/cercaGround.mjs';
 import { MONTARROIO_BOX, montarroioGround } from './town/montarroioGround.mjs';
+import { MANGA_BOX, MANGA_FROM, mangaGround } from './town/mangaGround.mjs';
+import { JUNQUEIRO_BOX, junqueiroGround } from './town/junqueiroGround.mjs';
+import { ALMEIDA_BOX, almeidaGround } from './town/almeidaGround.mjs';
+import { FREITAS_BOX, freitasGround } from './town/freitasGround.mjs';
+import { ARCOS_BOX, arcosGround } from './town/arcosGround.mjs';
+import { arcosLevel, EDGES } from '../lib/town/arcosPaving.ts';
+import { FIGUEIRA_BOX, figueiraGround } from './town/figueiraGround.mjs';
+import { JESUS_BOX, jesusGround } from './town/jesusGround.mjs';
+import { DEUS_BOX, deusGround } from './town/deusGround.mjs';
+import { MONTEIRO_BOX, monteiroGround } from './town/monteiroGround.mjs';
+import { SEREIA_BOX, sereiaGround } from './town/sereiaGround.mjs';
+import { NOGUEIRA_BOX, nogueiraGround } from './town/nogueiraGround.mjs';
 import { QUAY_BOX, quayGround } from './town/quayGround.mjs';
+import { RESERVOIR_BOX, reservoirGround } from './town/reservoirGround.mjs';
+import { ANTERO_BOX, anteroGround } from './town/anteroGround.mjs';
+import { BANDEIRA_BOX, bandeiraGround } from './town/bandeiraGround.mjs';
+import { MOURA_BOX, mouraGround } from './town/mouraGround.mjs';
+import { MADALENA_BOX, madalenaGround } from './town/madalenaGround.mjs';
+import { MAIN_LINE_BOX, mainLineGround } from './town/mainLineGround.mjs';
+import { MONUMENTAL_BOX, monumentalGround } from './town/monumentalGround.mjs';
+import { PORTAGEM_BOX, portagemGround } from './town/portagemGround.mjs';
+import { SE_NOVA_BOX, seNovaGround } from './town/seNovaGround.mjs';
+import { RIBAS_BOX, RIBAS_FROM, ribasGround } from './town/ribasGround.mjs';
+import { CASTILHO_BOX, castilhoGround } from './town/castilhoGround.mjs';
+import { HOTEL_BOX, hotelGround } from './town/hotelGround.mjs';
+import { COELHO_BOX, coelhoGround } from './town/coelhoGround.mjs';
 import { forumLand } from '../lib/town/monuments/roman.ts';
 import { courtFall, courtPlantLevel } from '../lib/town/monuments/modernUniversity.ts';
 import { NOVA_STEPS } from '../lib/town/monuments/modernChurches.ts';
 import { GARDEN_BOX, gardenLevel } from '../lib/town/monuments/gardenPlan.ts';
+import { CASTANHEIRO_BOX, castanheiroFloor } from '../lib/town/monuments/castanheiro.ts';
 import { layStreets } from './streetLand.mjs';
-import { courseOf } from '../lib/town/paving.ts';
+import { gardenWalkLevel, measuredCourse } from '../lib/town/gardenWalk.ts';
 import { surveyedGrade } from '../lib/town/streetGrade.ts';
 import { pressUnder } from './underDecks.mjs';
 import { forumLane } from '../lib/town/monuments/forumLane.ts';
@@ -543,6 +573,21 @@ if (year >= 1570 && year < 1945) {
     }
   }
 }
+// The meadow under the bridge of Água de Maias, without the made ground of the avenue and its roundabout.
+if (year < MAIAS_UNTIL) {
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX, [west, north, east, south] = MAIAS_BOX, field = ([x, z]) => dem[Math.floor(v + z / fall) * dw + Math.floor(u + x / fall)], a = field(MAIAS_WEST), b = field(MAIAS_EAST);
+  for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) { const k = j * dw + i; dem[k] = maiasGround((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k], year, a, b); }
+}
+// Largo da Feira before the works of the university town, off photographs of the 1940s.
+if (year >= FEIRA_YEARS[0] && year < FEIRA_YEARS[1]) {
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
+  for (const [[west, north, east, south], lie] of [[FEIRA_BOX, feiraGround], [LOIOS_BOX, loiosGround]]) for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) {
+    for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) {
+      const k = j * dw + i;
+      dem[k] = lie((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k]);
+    }
+  }
+}
 if (year === 2026) {
   const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
   for (let j = Math.floor(v - 434 / fall); j <= v - 359 / fall; j++) {
@@ -551,7 +596,7 @@ if (year === 2026) {
       dem[k] = cercaGround((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k]);
     }
   }
-  for (const [[west, north, east, south], level] of [[MONTARROIO_BOX, montarroioGround], [QUAY_BOX, quayGround]]) {
+  for (const [[west, north, east, south], level] of [[MONTARROIO_BOX, montarroioGround], [QUAY_BOX, quayGround], [JUNQUEIRO_BOX, junqueiroGround], [ALMEIDA_BOX, almeidaGround], [MOURA_BOX, mouraGround], [ANTERO_BOX, anteroGround], [BANDEIRA_BOX, bandeiraGround], [FREITAS_BOX, freitasGround], [ARCOS_BOX, arcosGround], [FIGUEIRA_BOX, figueiraGround], [JESUS_BOX, jesusGround], [DEUS_BOX, deusGround], [MONTEIRO_BOX, monteiroGround]]) {
     for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) {
       for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) {
         const k = j * dw + i;
@@ -560,21 +605,49 @@ if (year === 2026) {
     }
   }
 }
+if (year >= 1889) {
+  // the way below the wall of the reservoir in the wood of the Botanical Garden
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX, [west, north, east, south] = RESERVOIR_BOX;
+  for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) { const k = j * dw + i; dem[k] = reservoirGround((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k]); }
+}
+if (year >= 1736) {
+  // the ball court and the cascade of the Sereia garden, then the stair above it
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
+  for (const [[west, north, east, south], level] of [[SEREIA_BOX, sereiaGround], [NOGUEIRA_BOX, nogueiraGround]]) for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) { const k = j * dw + i; dem[k] = level((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k], year); }
+}
+if (year >= 1701) {
+  // the court and the stair of the Fonte do Castanheiro are cut into the slope
+  const by = piecesBy(cityIn(city, year).streets.filter((way) => way.kind !== 'square'), (way) => way.width / 2), was = dem.slice();
+  pressUnder(dem, { dw, px: PX, step: 1, box: CASTANHEIRO_BOX, at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX],
+    floor: (x, y) => castanheiroFloor(x, y, atPixel(was, originTile[0] + x / TILE, originTile[1] + y / TILE)), street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
+}
+{ // the line from Lisbon to Porto, the pavement under the Fonte da Madalena, Largo da Portagem, the garden of the Manga, the stairs of 1950 and 1956, the lane of Sub-Ripas, Rua Castilho by the laser of 2024: each from its own year on
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
+  for (const [from, [west, north, east, south], level] of [[1864, MAIN_LINE_BOX, mainLineGround], [1934, MADALENA_BOX, madalenaGround], [1934, PORTAGEM_BOX, portagemGround], [1934, HOTEL_BOX, hotelGround], [MANGA_FROM, MANGA_BOX, mangaGround], [1950, MONUMENTAL_BOX, monumentalGround], [1956, SE_NOVA_BOX, seNovaGround], [RIBAS_FROM, RIBAS_BOX, ribasGround], [2026, CASTILHO_BOX, castilhoGround], [2026, COELHO_BOX, coelhoGround]])
+    if (year >= from) for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) { const k = j * dw + i; dem[k] = level((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k], year); }
+}
 // These measured surfaces, like the garden terraces, cut through the coarse
 // terrain mesh. Keep surrounding streets fixed as far as the grid permits.
 if (year === 2026) {
   const streets = cityIn(city, year).streets, freitas = streets.find(s => s.id === 'calcada-martim-de-freitas');
-  const path = courseOf(freitas), pitch = buildings.find(m => m.kind === 'sereiaPitch');
+  const path = measuredCourse(freitas), pitch = buildings.find(m => m.kind === 'sereiaPitch');
   const by = piecesBy(streets.filter(s => s.kind !== 'square' && s !== freitas), s => s.width / 2);
-  const press = (box, floor) => pressUnder(dem, { dw, px: PX, box, floor, step: 1,
+  const press = (box, floor, grids) => pressUnder(dem, { dw, px: PX, box, floor, step: 1, ...grids && { grids },
     at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX],
     street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
   // The lane under the deck of Forum Coimbra lies four to six metres below the hill beside it.
   press([-1545, -220, -1455, -140], forumLane);
-  press([246, 110, 482, 278], (x, z) => {
-    const { s, away } = path.nearest([x, z]);
-    return away <= freitas.width / 2 + 0.7 ? surveyedGrade(s) : null;
-  });
+  press([246, 110, 482, 278], (x, z) => path.nearest([x, z]).away <= 6.2 ? surveyedGrade(path.nearest([x, z]).s) : null);
+  // The pavement by the Botanical Garden and the ground between the piers; the points of the relief themselves too, for pavements and crossings are laid on those.
+  press([246, 110, 482, 300], (x, z) => {
+    const { s } = path.nearest([x, z]), m = path.spot(s), u = (x - m.x) * m.nx + (z - m.z) * m.nz;
+    if (s > 226 || Math.abs((x - m.x) * m.tx + (z - m.z) * m.tz) > 0.6) return null;
+    const walk = gardenWalkLevel(s, u);
+    return walk !== null ? walk - 0.13 : Math.abs(u) <= 6.2 ? surveyedGrade(s) : null;
+  }, [0, 96, 128, 192]);
+  // The cobbles of the square before the arches, and the pavements along its edges, lie at the survey's own heights.
+  const arcos = streets.find((s) => s.id === 'arcos-do-jardim');
+  press([438, 206, 540, 294], (x, z) => { const h = arcosLevel(x, z); return h !== null && [arcos.line, ...EDGES].some((ring) => inside2(x, z, ring)) ? h + 0.1 : null; }, [0, 96, 128, 192]);
   press([672, -188, 831, -53], (x, z) => inside2(x, z, pitch.outline) ? pitch.floor : null);
   // The four south wings of Engenharia Informática meet on a lower terrace
   // (DGT 68.1 m). The coarse hill used to come up through the whole link.
@@ -767,7 +840,7 @@ function piecesIn(way, tx, ty) {
   return pieces.filter((it) => it.length > 1);
 }
 // Today's streams, but the town's own brook is the book's, and a line that is cut here and there leaves scraps: those go. Where one begins, or breaks off, `heads` has the place.
-const brooks = [...wanted.values()].flatMap(([tx, ty]) => waters.get(`${tx}/${ty}`).lines.flatMap((l) => l.lines.map(pairs).flatMap((line) => apart(line, ([a, b]) => { const [mx, my] = metres(tx + a / 4096, ty + b / 4096); return !straight(mx, my) && !(l.cls === 'stream' && old.onHill(mx, my)); }))
+const brooks = [...wanted.values()].flatMap(([tx, ty]) => waters.get(`${tx}/${ty}`).lines.flatMap((l) => l.lines.map(pairs).flatMap((line) => apart(line, ([a, b]) => { const [mx, my] = metres(tx + a / 4096, ty + b / 4096); return (!straight(mx, my) || l.cls === 'stream' && maiasBrook(mx, my)) && !(l.cls === 'stream' && old.onHill(mx, my)); }))
   .map((line) => { const m = line.map(([a, b]) => metres(tx + a / 4096, ty + b / 4096)); return { tile: `${tx}/${ty}`, cls: l.cls, line, m, of: null, long: m.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - m[i][0], q[1] - m[i][1]), 0), x0: Math.min(...m.map((q) => q[0])), x1: Math.max(...m.map((q) => q[0])), y0: Math.min(...m.map((q) => q[1])), y1: Math.max(...m.map((q) => q[1])) }; }))), heads = [];
 {
   const touches = ([x, y], b, reach) => x > b.x0 - reach && x < b.x1 + reach && y > b.y0 - reach && y < b.y1 + reach && b.m.slice(1).some((q, i) => offLine(x, y, b.m[i], q) < reach), root = (b) => { while (b.of) b = b.of; return b; }, ends = (b) => [b.m[0], b.m.at(-1)], wet = ([x, y]) => atPixel(offShore, originTile[0] + x / TILE, originTile[1] + y / TILE) < 15;
@@ -922,7 +995,7 @@ for (const id of groves) {
   }
   if (photo) { const kept = plants.filter((p) => photo.rules(SPECIES[p.kind].id, p.size, p.x, p.y)); console.log(`photographed: ${plants.length - kept.length} trees by rule give way`); plants.length = 0; for (const p of kept) plants.push(p); }
   const before = plants.length; let no = 0;
-  for (const p of sown(greens, town.streets, year, GREENS).filter((p) => !photo || p.green.onSquare || photo.rules(p.id, p.size, p.x, p.y)).concat(photo?.trees ?? [])) if (isSown(p.x, p.y) && onNear(originTile[0] + p.x / TILE, originTile[1] + p.y / TILE)) { if (atPixel(offShore, originTile[0] + p.x / TILE, originTile[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else { const off = p.green && /^(wood|scrub)$/.test(p.green.kind) ? far(awayAt(p.x, p.y)) : 0; if (hash(Math.round(p.x * 10), Math.round(p.y * 10), 96) >= THINNER * off) plant(p.id, p.x, p.y, p.size * (1 + BROADER * off), 90, p.turn, false, p.lidar); } }
+  for (const p of sown(greens, town.streets, year, GREENS).filter((p) => !photo || p.green.onSquare || photo.rules(p.id, p.size, p.x, p.y)).concat(photo?.trees ?? [], treesIn(town))) if (isSown(p.x, p.y) && onNear(originTile[0] + p.x / TILE, originTile[1] + p.y / TILE)) { if (atPixel(offShore, originTile[0] + p.x / TILE, originTile[1] + p.y / TILE) < 2.5 || (p.row ? inWay(p.x, p.y) : isTaken(p.x, p.y))) no++; else { const off = p.green && /^(wood|scrub)$/.test(p.green.kind) ? far(awayAt(p.x, p.y)) : 0; if (hash(Math.round(p.x * 10), Math.round(p.y * 10), 96) >= THINNER * off) plant(p.id, p.x, p.y, p.size * (1 + BROADER * off), 90, p.turn, false, p.lidar); } }
   console.log(`planted: ${plants.length - before} of ${greens.length} entries, ${no} had no room`);
   // (what a rule or a photograph has put by the edge of a way was asked by squares of a metre: none stands on the roadway itself)
   const clear = plants.filter((p) => !roads(p.x, p.y).some(([a, b, far]) => offLine(p.x, p.y, a, b) < far - 0.3)); console.log(`on a roadway by a hand's breadth: ${plants.length - clear.length} go`); plants.length = 0; for (const p of clear) plants.push(p);

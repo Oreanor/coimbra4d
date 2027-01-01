@@ -2,6 +2,7 @@ import { inRing } from '../../src/geometry/planar.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from './build.ts';
 import type { Ground, P, Street } from './city.ts';
+import { TODAY_MOUTH } from './monuments/santaClaraHeads.ts';
 import { pavingRank, courseOf, liftOf, pavingsOf, type Paving, type Pavings } from './paving.ts';
 import type { Path } from './walls.ts';
 import { waterIn } from './years.ts';
@@ -17,6 +18,8 @@ import { StreetIndex, boxOf, meet, type Box } from './streetIndex.ts';
 // edge. A straight kerb is straight in it to the millimetre, and neighbours always agree, so nothing gapes between them.
 
 const UP = v3(0, 1, 0);
+/** Held by a wall above the street beside them: never laid together with it (almeidaWall.ts). */
+const APART = new Set(['rua-adolfo-coelho-3']);
 /** the net's cells, m, by detail; a block of it, cells */
 const CELL = [2, 4], BLOCK = 20;
 /** what is narrower than twice this between two roadways is roadway, and between two pavements pavement; corners are as round as that, m */
@@ -164,7 +167,7 @@ export class Junctions {
       return;
     }
     this.blocks = new Map(); this.found = new Map(); this.paved = new Map();
-    this.ways = streets.filter((s) => s.kind !== 'bridge' && s.kind !== 'square' && s.line.length > 1).map((way, n) => {
+    this.ways = streets.filter((s) => s.kind !== 'bridge' && s.kind !== 'square' && s.line.length > 1 && !APART.has(s.id)).map((way, n) => {
       const paving = plan.get(way)!, path = courseOf(way), half = way.width / 2;
       return { n, way, path, half, road: half - (paving.side ?? 0), paving, paved: !!paving.side, lift: liftOf(way, detail), rank: pavingRank(way), box: boxOf(path.points, half) };
     });
@@ -232,6 +235,11 @@ export class Junctions {
       if (segments.length) near.push({ ...w, segments: new Float64Array(segments) });
     }
     const { road, out, whose } = distances(near, x0, z0, cell, n, rim);
+    // the streets by the river open to the bridge of Santa Clara: within its mouth all is roadway
+    if (near.some((w) => w.way.id === 'rotunda-da-portagem' || /^avenida-emidio-navarro-(oeste-)?cais$/.test(w.way.id))) for (let k = 0; k < n * n; k++) {
+      const x = x0 + k % n * cell, z = z0 + Math.floor(k / n) * cell, edge = Math.min(99, ...TODAY_MOUTH.map(([ax, az], i) => { const [bx, bz] = TODAY_MOUTH[(i + 1) % TODAY_MOUTH.length], t = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))); return Math.hypot(ax + (bx - ax) * t - x, az + (bz - az) * t - z); }));
+      if (edge < 40) road[k] = Math.min(road[k], inRing(x, z, TODAY_MOUTH) ? -edge : edge);
+    }
     const along = new Float64Array(whose.length).fill(NaN);
     const inner = (field: Float32Array, by: number) => {
       // everything nearer than `by` to a place that is `by` away from all of them is left out: so gaps fill up and corners are rounded
@@ -373,12 +381,19 @@ export class Junctions {
     return u >= v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v;
   }
 
-  /** Whether a place is laid here together, a hand's breadth inside its edge: a lane without pavements that comes in is not to be drawn over it a second time. */
-  covers(x: number, z: number) {
+  /** Whether a pavement lies at a place laid here together, inside its kerb: at a corner and at the mouth of a side street the roadway goes farther than along the street. */
+  walked(x: number, z: number) {
+    const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell), bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), { road } = this.block(bi, bj), k = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, u = x / cell - i, v = z / cell - j;
+    const [a, b, c, d] = [road[k], road[k + 1], road[k + BLOCK + 2], road[k + BLOCK + 1]];
+    return (u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v) > this.kerb;
+  }
+
+  /** Whether a place is laid here together, a hand's breadth inside its edge (or as far from it as asked): a lane without pavements that comes in is not to be drawn over it a second time. */
+  covers(x: number, z: number, inside = 0.2) {
     if (!this.paved.get(bin(x) * 65536 + bin(z))?.some((w) => within(w.box, x, z, PAVE))) return false;
     const { cell } = this, i = Math.floor(x / cell), j = Math.floor(z / cell), bi = Math.floor(i / BLOCK), bj = Math.floor(j / BLOCK), { out, near } = this.block(bi, bj), k = (j - bj * BLOCK) * (BLOCK + 1) + i - bi * BLOCK, u = x / cell - i, v = z / cell - j;
     const [a, b, c, d] = [out[k], out[k + 1], out[k + BLOCK + 2], out[k + BLOCK + 1]];
-    if ((u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v) > -0.2) return false;
+    if ((u > v ? a + (b - a) * u + (c - b) * v : a + (c - d) * u + (d - a) * v) > -inside) return false;
     let best: Passing | null = null, least = Infinity; for (const w of near) if (w.paved) { const off = toWay(w, x, z) - w.half; if (off < least - 1e-6) { least = off; best = w; } }
     if (!best) return false;
     const parts = this.parts(best.way);
@@ -439,7 +454,7 @@ export class Junctions {
       const step = near.reduce((by, w) => w.paving.way === 'busAsphalt' &&
         toWay(w, x + cell / 2, z + cell / 2) <= w.road + cell * Math.SQRT1_2
         ? Math.min(by, w.road < 3 ? 1 : 2) : by, cell);
-      if (step === cell && lower && upper && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => (w.paving.way === me.paving.way && !this.strip(w)) || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
+      if (step === cell && !me.paving.first && lower && upper && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => (w.paving.way === me.paving.way && !this.strip(w)) || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
       if (lower) this.lay(kit, [knots[0], knots[1], knots[2]], near, me, cell / step);
       if (upper) this.lay(kit, [knots[0], knots[2], knots[3]], near, me, cell / step);
     }
@@ -507,6 +522,7 @@ export class Junctions {
   /** The roadway: of the greatest way that runs here, and where none does, of the nearest. */
   private pave(kit: MeshKit, ring: readonly Knot[], near: readonly Passing[], me: Way) {
     const flat = (r: readonly Knot[], m: string) => { if (r.length < 3) return; kit.material = m; kit.fan(r.map((k) => v3(k.x, k.y, k.z)), UP); };
+    const made = (w: Way) => madeOf(w, ring[0].x, ring[0].z);
     // At a minor lane the kerbs turn out from the main street. Lay that
     // whole mouth with the street, up to the outside of its footway.
     // Otherwise an isolated tongue of lane paving cuts across the turn.
@@ -514,10 +530,10 @@ export class Junctions {
     // ranking and clipping only when a different surface actually reaches it.
     const reaches = (w: Passing) => w.way.kind !== 'steps' && (w.paved || w.rank > me.rank)
       && ring.some(k => within(w.box, k.x, k.z, 3) && toWay(w, k.x, k.z) < w.road);
-    if (!near.some(w => (w.paving.way !== me.paving.way || this.strip(w)) && reaches(w))) return flat(ring, me.paving.way);
+    if (!near.some(w => (w.paving.way !== me.paving.way || this.strip(w)) && reaches(w))) return flat(ring, made(me));
     // a strip of asphalt or of gravel between unpaved edges keeps its breadth
     const laid = (r: readonly Knot[], w: Passing) => {
-      const wide = this.strip(w); if (!wide || r.length < 3) return flat(r, w.paving.way);
+      const wide = this.strip(w); if (!wide || r.length < 3) return flat(r, made(w));
       const told = r.map((k) => ({ ...k, off: toWay(w, k.x, k.z) - wide }));
       flat(cut(told, 'off', 0, -1), w.paving.middle!); flat(cut(told, 'off', 0, 1), w.paving.way);
     };
@@ -528,9 +544,11 @@ export class Junctions {
       laid(cut(told, 'off', 0, -1), w); rest = cut(told, 'off', 0, 1);
       if (rest.length < 3) return;
     }
-    flat(rest, me.paving.way);
+    flat(rest, made(me));
   }
 }
+/** What a roadway is made of at a place: it may change on the way (`first`). */
+const madeOf = (w: Way, x: number, z: number) => w.paving.first && w.path.nearest([x, z]).s < w.paving.first.to ? w.paving.first.way : w.paving.way;
 const grown = (b: Box, by: number): Box => [b[0] - by, b[1] - by, b[2] + by, b[3] + by];
 /** What of a convex ring has a value below (`keep` −1) or above (1) a mark; on the cut the value is the mark itself. */
 function cut(ring: readonly Knot[], of: 'road' | 'out' | 'off', mark: number, keep: 1 | -1): readonly Knot[] {

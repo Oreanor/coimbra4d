@@ -11,6 +11,9 @@ export const especiosaGroups: Record<string, { casts: string[]; /** what was the
   'especiosa-upper': { casts: ['upper'], until: { lost: 1990 } }, 'especiosa-high': { casts: ['high'] },
 };
 
+/** Its carving near at hand: the door with its arch and flanks, the loggia, the storey of niches. */
+export const especiosaCarved = ['especiosa-door', 'especiosa-loggia', 'especiosa-crown'] as const;
+
 export function especiosaSites(town: Town) {
   const m = town.monuments.find(it => it.id === 'porta-especiosa');
   if (!m) return;
@@ -18,5 +21,10 @@ export function especiosaSites(town: Town) {
     id, kind: 'especiosaFigures', site: m.site, from: m.from, to: m.to, model: 'fine', trust: 'restored', floor: m.floor, floorFrom: m.id,
     at: [...m.at], turn: m.turn, size: [...m.size], look: { pad: false, open: true },
     source: 'Carved after the photographs of 2019 and 2026 and the plate of Biel of about 1900, see dossiers/especiosa-sculpture.md',
+  });
+  for (const id of especiosaCarved) town.monuments.push({
+    id, kind: 'especiosaCarving', site: m.site, from: m.from, to: m.to, model: 'fine', trust: 'restored', floor: m.floor, floorFrom: m.id,
+    at: [...m.at], turn: m.turn, size: [...m.size], look: { pad: false, open: true },
+    source: 'Measured on the photographs of 2019 and 2026 through their cameras and on the laser scan, see dossiers/se-velha-brief.md, section 5',
   });
 }

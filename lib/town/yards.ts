@@ -83,14 +83,16 @@ function lotsOf(town: Town, quarterAt: ReturnType<typeof quarterGrid>['quarterAt
     return t < habit.lawn + habit.vines + habit.fallow ? 2 : 0;
   }
 
+  // (a yard with a wall of its own, scripts/town/cortinhais.mjs, has something growing in it)
+  const walled = new Set(town.walls.filter((w) => w.id.startsWith('cortinhal-')).map((w) => +w.id.slice(10)));
   // House indices also identify the surveyed courtyards in the final overlay.
   for (const h of town.houses) {
     const farm = h.kind === 'farm', apart = quarterAt(...h.at)?.kind !== 'town', s = h.seed;
-    const garden = lot(s, 5) < gardenShare(h, apart);
+    const garden = lot(s, 5) < gardenShare(h, apart) || walled.has(s);
     lots.push({
       at: h.at, turn: h.turn, w: h.w, d: h.d, ring: h.outline,
       yard: (farm ? 5 : apart ? 2.6 : 2) + lot(s, 1) * (farm ? 5 : 4.5),
-      paved: lot(s, 2) < pavingShare(farm),
+      paved: lot(s, 2) < pavingShare(farm) && !walled.has(s),
       grows: garden, rows: rowsOf(h.turn, s, growsIn(s)),
       deep: 13 + lot(s, 12) * 9, side: lot(s, 11) * (farm || apart ? 6 : 1.5),
     });

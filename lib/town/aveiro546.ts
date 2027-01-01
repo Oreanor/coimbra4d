@@ -4,6 +4,7 @@ import type { Hole } from './houses.ts';
 import type { Front } from './castro479.ts';
 import { d, roll, w } from './flores483.ts';
 import { surveyed, withFloor } from './montarroio506.ts';
+import { around } from './surveyKit.ts';
 
 // Rua de Aveiro, 2026: the north row from the terrace nº 239 to nº 177 and the two towers at the top of the street.
 // Fronts off the Street View of March 2022, January 2023, July and September 2026, storeys tied to the laser of 2024, roofs in scripts/town/aveiro546.mjs.
@@ -51,7 +52,7 @@ const tower = (o: { base: number; first: number; top: number; wall: string; pane
   const groups: readonly (readonly [number, number])[] = [[.3, 9.4], [9.9, 15], [18, 23.4]];
   const doors = (i: number) => [2.2, 6.6, 12.4, 16.5, 20.4].map((u, k) => k === 3 ? pane(u, .6, .9, 2.1) : (i * 3 + k) % 4 === 1 ? roll(u, k < 2 ? 1.4 : 1.3, .06, 2.2, .9) : w(u, k < 2 ? 1.4 : 1.3, .06, 2.2, { grid: [3, 1] }));
   const cheek = (u: number, half: number) => [none, ...upper(i => [i % 3 ? pane(u, half, .9, 2.1) : roll(u, half, .9, 2.1, .8)])];
-  return { floors: [o.first - o.base, ...times(9, () => RISE), o.top - up(10)],
+  return { follow: true, floors: [o.first - o.base, ...times(9, () => RISE), o.top - up(10)],
     rows: {
       0: [[1.9, 5.1, 8.3, 11.5, 14.8, 18.2, 21.6].map((u, k) => k === 4 ? d(u, 1.3, 2.6, { glazed: true, colour: 'limeGrey' }) : shop(u, 1.35, .1, 2.6)), ...upper(doors)],
       1: [none, ...upper(() => none)],
@@ -63,7 +64,7 @@ const tower = (o: { base: number; first: number; top: number; wall: string; pane
     draw: ({ kit, side, detail }) => {
       const south = side(0), l = south.l;
       kit.material = 'limeTan';
-      for (let k = 1; k < 12; k++) { const f = side(k); for (let i = 1; i <= 10; i++) f.block(0, f.l, up(i) - .42, up(i) + .2, 0, .04); if (k !== 4 && k !== 8) f.block(0, f.l, o.top - .5, o.top - .1, 0, .06); }
+      for (let k = 1; k < 12; k++) { const f = side(k); for (let i = 1; i <= 10; i++) f.block(0, f.l, up(i) - .42, up(i) + .2, 0, .04); if (k !== 4 && k !== 8) around(f, 0, f.l, o.top - .5, o.top - .1, .06, k === 6 ? [[2.3, .5, 0, up(10) + 2.5]] : []); }
       // Piers and the beam of the ground storey, the lights over the glass.
       for (const u of [.2, 3.5, 6.7, 9.9, 13.1, 16.5, 19.9, l - .25]) south.block(u - .2, u + .2, o.base - 1.5, o.first - .25, 0, .35);
       south.block(0, l, o.base + 2.65, o.base + 2.95, 0, .3);
@@ -173,7 +174,8 @@ const fronts = new Map<number, Front>([
       for (const i of [1, 2]) for (const [a, b] of [[3.6, 7], [9.5, 12.75]]) { box(kit, f, a, b, at(i), 1.35, .55, 'limeCream'); rail(kit, f, a, b, at(i) + .55, 1.35, detail, 'red', .45); }
       for (const [a, b] of [[4.3, 6.3], [10.2, 12.2]]) rail(kit, f, a, b, at(0) + .15, .45, detail, 'red', .85);
       for (const i of [0, 1, 2]) for (const [a, b] of [[2.2, 3.4], [12.95, 14.05]]) rail(kit, f, a, b, at(i), .4, detail, 'red', .95);
-      kit.material = 'panelBrown'; for (const k of [0, 1, 3]) { const s = side(k), cut = k ? [[0, s.l]] : [[0, 10.45], [12.55, s.l]]; for (const [a, b] of cut) s.block(a, b, y - 2, y + .85, 0, .04); }
+      kit.material = 'panelBrown'; around(side(1), 0, side(1).l, y - 2, y + .85, .04, [[7.6, .6, 0, y - .36], [8.5, .29, y - 1.8, y - .78]]);
+      for (const k of [0, 3]) { const s = side(k), cut = k ? [[0, s.l]] : [[0, 10.45], [12.55, s.l]]; for (const [a, b] of cut) s.block(a, b, y - 2, y + .85, 0, .04); }
       if (!detail) { kit.material = 'red'; for (const [u, h] of [[2.2, .72], [5.7, .72], [8.3, .75]]) for (let v = -h; v <= h; v += .16) f.block(u + v - .012, u + v + .012, y + 1.2, y + 2.25, .02, .045); }
     } }],
   // 3032, nº 195. Grey: two balconies with blind parapets, the stairs behind tall lights, shops under deep loggias, a parapet before the tiles.

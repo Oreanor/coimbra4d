@@ -1,8 +1,8 @@
-import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { steepRoof } from '../../../src/world3d/landmarks/gothic.ts';
 import type { Facade } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { libraryRoof } from './altaRoofs.ts';
+import { groups, relief } from './libraryCarving.ts';
 import { facade, front, ledge, steps, v3, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 // The General Library of the University (Alberto Pessoa, 1956), as it stands. Plan and roofs: DGT's laser survey of July 2024, its floor taken as 0: the front is square to the
@@ -16,7 +16,7 @@ const HALF = 24.8, CUT = -10.4, REAR = -43, LEFT = -24.7, TOP = 20.3, EAVES = 17
 const right = (z: number) => 24.5 + (z - CUT) * 0.0556, back = (x: number) => -60.9 - (x - LEFT) * 0.0675;
 const BR: P = [21.5, back(21.5)], BL: P = [LEFT, back(LEFT)];
 /** The flat stack room between the wings: its front to the narrow court, its back above the low roof. */
-const STACK = 10.15, WX = -16.9, EX = 16.4, court = (x: number) => -48 - (x - WX) * 0.076;
+const BASE = 1.35, STACK = 10.15, WX = -16.9, EX = 16.4, court = (x: number) => -48 - (x - WX) * 0.076;
 
 /** The face from `a` to `b`, seen from outside with `a` on the left. */
 function face(kit: MeshKit, a: P, b: P): { f: Facade; half: number } {
@@ -26,9 +26,10 @@ function face(kit: MeshKit, a: P, b: P): { f: Facade; half: number } {
 const footAt = (ground: Ground, a: P, b: P) => Math.min(0, ground(...a), ground(...b), ground((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) - 1;
 
 /** The front of 1949: nine bays between piers, doors in the middle three, a band over them and nine small windows. */
-function principal(kit: MeshKit, ground: Ground, detail: Detail, statues: boolean) {
+function principal(kit: MeshKit, ground: Ground, detail: Detail, statues: boolean, year: number) {
   const f = facade(kit, 0, 0, 0, 1), foot = footAt(ground, [-HALF, 0], [HALF, 0]), pitch = 3.51, bay = 1.12, A = 19.75, M = 4.5 * pitch + 0.6, out = 0.5, T = detail === 2;
   const us = Array.from({ length: 9 }, (_, i) => (i - 4) * pitch), door = (u: number) => Math.abs(u) < pitch * 1.5;
+  if (statues) groups(kit, Math.min(-0.5, foot + 1), detail, year);
   kit.material = 'marble';
   f.panel(-HALF, HALF, 14.7, TOP - 0.6, 0);
   for (const s of [-1, 1]) f.panel(Math.min(s * HALF, s * A), Math.max(s * HALF, s * A), foot, 14.7, 0);
@@ -37,15 +38,17 @@ function principal(kit: MeshKit, ground: Ground, detail: Detail, statues: boolea
   for (const s of [-1, 1]) f.block(Math.min(s * A, s * M), Math.max(s * A, s * M), foot, 14.7, 0, out, false);
   f.panel(-M, M, 14.2, 14.7, out); f.panel(-M, M, foot, 0.9, out);
   kit.material = 'stone'; f.block(-A - 0.15, A + 0.15, 14.7, 15.2, 0, out + 0.6);
+  // the dark base on both sides of the steps, a seat high
+  kit.material = 'stoneDark'; for (const s of [-1, 1]) f.block(Math.min(s * 5.95, s * (A + 0.1)), Math.max(s * 5.95, s * (A + 0.1)), foot, BASE, out, out + 0.4);
   // the piers, and what stands back between them
   for (let i = 0; i <= 9; i++) { const u = (i - 4.5) * pitch, a = i ? u - pitch / 2 + bay : -M, b = i < 9 ? u + pitch / 2 - bay : M; kit.material = 'marble'; f.block(a, b, 0.9, 14.2, -0.35, out, false, false); }
-  for (const u of us) {
+  for (const [i, u] of us.entries()) {
     const [a, b] = [u - bay, u + bay], gate = door(u), d = -0.35;
     kit.material = 'marble'; if (!detail) kit.quad(f.at(a, 14.2, d), f.at(b, 14.2, d), f.at(b, 14.2, out), f.at(a, 14.2, out), DOWN);
-    for (const [y0, y1] of [[gate ? 4 : 0.9, 5.1], [7.95, 9.45], [13.95, 14.2]]) f.panel(a, b, y0, y1, d);
+    for (const [y0, y1] of [[gate ? 4 : 4.1, 5.1], [7.95, 9.45], [13.95, 14.2]]) f.panel(a, b, y0, y1, d);
     kit.material = 'stone';
     if (gate) { f.block(a - 0.35, b + 0.35, 4, 4.45, d, out + 0.45); kit.material = 'door'; f.panel(a, b, 0.9, 4, d - 0.25 + 0.27); }
-    else f.panel(a + 0.15, b - 0.15, 1.35, 3.45, d + 0.05); // (carved: ticket 199)
+    else relief(f, kit, i < 3 ? i : i - 3, u, bay, 0.9, 4.1, d, d + 0.17, detail === 0 ? 0 : 1, year);
     for (const [y0, y1] of [[5.1, 7.95], [9.45, 13.95]]) {
       kit.material = 'glass'; f.panel(a, b, y0, y1, d);
       if (detail) continue;
@@ -57,10 +60,6 @@ function principal(kit: MeshKit, ground: Ground, detail: Detail, statues: boolea
     if (!detail) { kit.material = 'white'; f.panel(u - 0.04, u + 0.04, 16, 18, 0.12); f.panel(u - 0.75, u + 0.75, 16.97, 17.03, 0.12); }
   }
   kit.material = 'paving'; steps(facade(kit, 0, out, 0, 1), 0, pitch * 1.6, 0.9, ground, detail, { landing: 2.2, run: 0.4 });
-  if (statues) for (const s of [-1, 1]) {
-    const x = s * 22.3; kit.material = 'stone'; kit.box(x, 1.25, Math.min(-0.5, foot + 1), 2.4, 1.25, 0.95);
-    kit.material = 'marble'; robed(kit, x - 0.45, 1.2, 2.4, 3.9, detail); robed(kit, x + 0.5, 1.3, 2.4, 3.6, detail);
-  }
 }
 
 /** One side of the high part: a tall window of the stairs in the front block, then eight bays of two windows and a small one, and a plain end with one bay. */
@@ -81,9 +80,9 @@ function side(kit: MeshKit, left: boolean, ground: Ground, detail: Detail) {
   ledge(first.f, -first.half, first.half, 14.7, 15.05, 0.45, detail);
 }
 
-export const generalLibrary: Builder = (kit, it, ground, detail) => {
+export const generalLibrary: Builder = (kit, it, ground, detail, year) => {
   const T = detail === 2, quad = (a: readonly number[], b: readonly number[], c: readonly number[], d: readonly number[], out = UP) => kit.quad(v3(a[0], a[1], a[2]), v3(b[0], b[1], b[2]), v3(c[0], c[1], c[2]), v3(d[0], d[1], d[2]), out);
-  principal(kit, ground, detail, it.look?.statues !== false); side(kit, true, ground, detail); side(kit, false, ground, detail);
+  principal(kit, ground, detail, it.look?.statues !== false, year); side(kit, true, ground, detail); side(kit, false, ground, detail);
   // the front block: its back over the lower roofs, the slab of the cornice, a low hipped roof behind it
   const rearFace = facade(kit, 0, CUT, 0, -1); kit.material = 'marble'; rearFace.panel(-HALF, HALF, EAVES - 0.6, TOP - 0.6, 0);
   for (const [x0, x1] of [[-HALF, LEFT], [right(CUT), HALF]]) quad([x0, -2, CUT], [x1, -2, CUT], [x1, EAVES, CUT], [x0, EAVES, CUT], v3(0, 0, -1));

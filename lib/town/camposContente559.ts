@@ -65,7 +65,7 @@ const lights = (u: number): Hole[] => [w(u - .55, .34, 1.2, 1.9, { pane: 'plain'
 const gable = (u: number, n = 4): Hole[][] => Array.from({ length: n }, () => lights(u));
 const strip = (kit: Kit, f: Wall, u: number, from: number, to: number, colour: string) => { kit.material = colour; for (const [a, b] of [[u - 1.15, u - .9], [u - .2, u + .2], [u + .9, u + 1.15]]) f.block(a, b, from, to, 0, .02); };
 /** A strip of the roof past the walls: laid in tiles from near by, pale below. */
-const lip = (kit: Kit, f: Wall, c: readonly (readonly [number, number, number])[], detail: number) => {
+export const lip = (kit: Kit, f: Wall, c: readonly (readonly [number, number, number])[], detail: number) => {
   const p = c.map(([u, out, t]) => { const [x, z] = f.point(u, out); return new Vector3(x, t, z); });
   kit.material = 'tile'; if (detail) kit.quad(p[0], p[1], p[2], p[3], new Vector3(0, 1, 0)); else layTiles(kit, [p]);
   kit.material = 'limeAsh'; const q = p.map(v => v.clone().setY(v.y - .03)); kit.quad(q[0], q[1], q[2], q[3], new Vector3(0, -1, 0));
@@ -84,7 +84,7 @@ const verge = (kit: Kit, f: Wall, left: number, at: number, top: number, right: 
   }
 };
 /** Chimneys off the laser and the orthophoto of 2025: middle, half sizes along x and z, top; a dark slab over each. The foot is in the roof. */
-const chimneys = (kit: Kit, list: readonly (readonly [number, number, number, number, number])[]) => {
+export const chimneys = (kit: Kit, list: readonly (readonly [number, number, number, number, number])[]) => {
   for (const [x, z, a, b, top] of list) { garden(kit, [[x - a, z, top - .14, top - 2.6], [x + a, z, top - .14, top - 2.6]], b, 'limeAsh'); garden(kit, [[x - a - .07, z, top, top - .12], [x + a + .07, z, top, top - .12]], b + .07, 'terracottaBrown'); }
 };
 
@@ -132,9 +132,9 @@ const flats = (q: Flat, floors: number[], eaves: number, at: { front: number; ba
     } };
 };
 
-const hedge = (kit: Kit, line: readonly (readonly [number, number, number, number])[], half = .35) => garden(kit, line, half, 'hedge');
+export const hedge = (kit: Kit, line: readonly (readonly [number, number, number, number])[], half = .35) => garden(kit, line, half, 'hedge');
 /** A gate or a fence of upright bars between two points of the town. */
-const fence = (kit: Kit, a: P, b: P, foot: number, top: number, colour: string, detail: number) => {
+export const fence = (kit: Kit, a: P, b: P, foot: number, top: number, colour: string, detail: number) => {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), at = (t: number): [number, number] => [a[0] + (b[0] - a[0]) * t / l, a[1] + (b[1] - a[1]) * t / l];
   const bar = (t0: number, t1: number, y0: number, y1: number) => { const [p, q] = [at(t0), at(t1)]; garden(kit, [[p[0], p[1], y1, y0], [q[0], q[1], y1, y0]], .02, colour); };
   bar(0, l, top - .05, top); bar(0, l, foot + .1, foot + .15);
@@ -155,19 +155,37 @@ const stack = (kit: Kit, f: Wall, a: number, b: number, foot: number, top: numbe
 };
 const shutters = (u: number, half = .42): Hole => w(u, half, .95, 2.05, { pane: 'plain', rollerDrop: 1, rollerFinish: 'doorGreen', frame: 'doorGreen' });
 
-// --- 756: a balcony round each corner of the gable, one slab a storey ---
-const BAY = 1.25;
+// --- 756: a balcony round each corner of the gables, one slab a storey: a blind breast and a low rail on it ---
+const BAY = 1.25, BREAST = .57;
 const corner = (kit: Kit, f: Wall, u0: number, u1: number, g: Wall, v0: number, v1: number, y: number, detail: number) => {
   kit.material = 'limeAsh';
-  for (const [x, a, b] of [[f, u0, u1], [g, v0, v1]] as const) { x.slab(a, b, y - .16, y, 0, BAY); x.slab(a, b, y, y + .42, BAY - .1, BAY); }
-  kit.material = 'iron'; for (const [x, a, b] of [[f, u0, u1], [g, v0, v1]] as const) bars(kit, x, a, b, y + .46, y + .98, BAY - .03, .13, detail);
-  kit.material = 'limeAsh'; for (const [x, u] of [[f, u0 < 0 ? u1 - .1 : u0]] as const) x.slab(u, u + .1, y, y + .42, 0, BAY);
+  for (const [x, a, b] of [[f, u0, u1], [g, v0, v1]] as const) { x.slab(a, b, y - .16, y, 0, BAY); x.slab(a, b, y, y + BREAST, BAY - .1, BAY); const end = a < 0 ? b - .1 : a; x.slab(end, end + .1, y, y + BREAST, 0, BAY - .1); }
+  kit.material = 'iron'; for (const [x, a, b] of [[f, u0, u1], [g, v0, v1]] as const) bars(kit, x, a, b, y + BREAST + .03, y + .95, BAY - .03, .13, detail);
 };
-const glazed = (u: number, half: number): Hole => w(u, half, .75, 2.35, { frame: 'limeAsh', grid: [3, 2] });
-const LOW: P[] = [[-1142, 1023.6], [-1142, 1009.6], [-1144.5, 1009.6], [-1144.5, 1007.9], [-1149.1, 1007.9], [-1149.1, 1009.2], [-1154.4, 1009.2], [-1154.4, 1014], [-1151, 1014], [-1151, 1019.8], [-1157.6, 1019.8], [-1157.6, 1025], [-1154.2, 1025], [-1154.2, 1023.8], [-1149.3, 1023.8], [-1149.3, 1025], [-1144.3, 1025], [-1144.3, 1023.6]];
-const HIGH: P[] = [[-1166, 1009.2], [-1166, 1023.8], [-1157.6, 1023.8], [-1157.6, 1019.8], [-1151, 1019.8], [-1151, 1014], [-1154.4, 1014], [-1154.4, 1007.9], [-1158.7, 1007.9], [-1158.7, 1009.2]];
-const WHOLE: P[] = [...LOW.slice(0, 7), HIGH[7], HIGH[8], HIGH[9], HIGH[0], HIGH[1], HIGH[2], ...LOW.slice(11)];
-const shelf = (kit: Kit, f: Wall, a: number, b: number, y: number, detail: number) => { kit.material = 'limeAsh'; f.slab(a, b, y - .16, y, 0, BAY); f.slab(a, b, y, y + .42, BAY - .1, BAY); for (const u of [a, b - .1]) f.slab(u, u + .1, y, y + .42, 0, BAY - .1); kit.material = 'iron'; bars(kit, f, a, b, y + .46, y + .98, BAY - .03, .13, detail); };
+/** A glazed bay hung on the wall over the ground storey: a box from `under` to the roof, a window the width of it on each of the floors `v`, the roof run on over it. `top` is the height of the roof at the wall. */
+const hung = (kit: Kit, f: Wall, a: number, b: number, v: readonly number[], under: number, top: number, rise: number, detail: number, out = 1.4) => {
+  const low = top - out * rise - .05, at = (u: number, o: number, y: number) => { const [x, z] = f.point(u, o); return new Vector3(x, y, z); }, p = at(0, 0, 0), along = at(1, 0, 0).sub(p);
+  kit.material = 'limeOld'; f.slab(a, b, under, low, 0, out);
+  kit.material = 'white';
+  for (const [u, s] of [[a, -1], [b, 1]] as const) { f.slab(s < 0 ? u - .02 : u, s < 0 ? u : u + .02, under, low, 0, out + .02); kit.quad(at(u + s * .02, 0, low), at(u + s * .02, out, low), at(u + s * .02, .01, top - .05), at(u + s * .02, 0, top - .05), along.clone().multiplyScalar(s)); }
+  f.slab(a, b, under - .06, under, 0, out + .03);
+  for (const y of v) {
+    const l = a + .2, r = b - .2, foot = y + .75, head = y + 2.35;
+    kit.material = 'glass'; f.slab(l, r, foot, head, out, out + .015);
+    kit.material = 'limeAsh'; f.slab(l - .05, r + .05, foot - .07, foot, out, out + .09); f.slab(l - .05, r + .05, head, head + .05, out, out + .06); f.slab(l, r, head - .58, head - .53, out, out + .045);
+    for (let i = 0; i <= 3; i++) { const u = l + (r - l - .05) * i / 3; f.slab(u, u + .05, foot, head, out, out + .05); }
+  }
+  eave(kit, f, top, rise, detail, out + .35, .3 - a, b + .3 - f.l);
+  // a board closes each end of that roof, between the tiles and the soffit
+  const far = out + .35, edge = top - far * rise + .03; kit.material = 'limeAsh';
+  for (const [u, s] of [[a - .3, -1], [b + .3, 1]] as const) for (const way of [1, -1]) kit.quad(at(u + s * .01, 0, top - .14), at(u + s * .01, far, edge - .17), at(u + s * .01, far, edge + .01), at(u + s * .01, 0, top + .04), along.clone().multiplyScalar(way));
+};
+/** The eaves of a wall between its hung bays, from `a` to `b` along it. */
+const between = (kit: Kit, f: Wall, y: number, rise: number, detail: number, a: number, b: number, out = .5) => eave(kit, f, y, rise, detail, out, -a, b - f.l);
+// The two halves step at x -1154.4; the walls stand back of the bays, which hang over the beds on the north and over the ramp on the south.
+const LOW: P[] = [[-1142, 1023.7], [-1142, 1010.7], [-1145.4, 1010.7], [-1145.4, 1010], [-1154.4, 1010], [-1154.4, 1014], [-1151, 1014], [-1151, 1019.8], [-1157.6, 1019.8], [-1157.6, 1023.7]];
+const HIGH: P[] = [[-1166, 1010], [-1166, 1023.7], [-1157.6, 1023.7], [-1157.6, 1019.8], [-1151, 1019.8], [-1151, 1014], [-1154.4, 1014], [-1154.4, 1010]];
+const WHOLE: P[] = [...LOW.slice(0, 5), ...HIGH.slice(0, 3)];
 
 const fronts = new Map<number, Front>([
   // 2309 and 2134. The east row, yellow: garages and balconies to the yard, blue and white tiles to the square.
@@ -217,33 +235,41 @@ const fronts = new Map<number, Front>([
       garden(kit, [[-1131, 1028.6, 97, 95], [-1131, 1036.6, 98.05, 95.5], [-1119, 1036.7, 97.1, 95]], .14, 'rubbleGrey'); garden(kit, [[-1130.85, 1031.5, 97.1, 95], [-1118.9, 1031.6, 96.4, 94.6]], .12, 'rubbleGrey');
     } }],
 
-  // 756. The white block at the other corner, in two halves a little over a metre and a half apart: glazed bays, balconies round the corners, a shop under the gable.
-  [1231741823, { parts: 'front', floors: [3.65, 2.7, 2.65, 2.95],
+  // 756. The white block at the other corner, in two halves a little over a metre and a half apart: glazed bays hung over the ground storey, balconies round the corners, a shop under the gable.
+  [1231741823, { parts: 'front', floors: [3.65, 2.7, 2.65, 3.12],
     rows: {
       0: [[w(3.4, 1.55, .25, 2.48, { pane: 'shop', own: true, colour: 'limeScarlet' }), w(7.1, 1.55, .25, 2.48, { pane: 'shop', own: true, colour: 'limeScarlet' })], ...[0, 1, 2].map(i => [roll(2.6, .6, .05, 2.2, half(i, 0)), roll(5, .55, .95, 2.2, half(i, 3)), roll(9, .55, .95, 2.2, half(i, 2)), roll(11.4, .6, .05, 2.2, half(i, 5))])],
-      1: [[], ...[0, 1, 2].map(i => [roll(1.25, .65, .05, 2.2, half(i, 1))])], 2: none, 3: [[w(2.9, 1.1, 2, 2.8, { grid: [3, 1] })], ...[0, 1, 2].map(() => [glazed(2.9, 1.25)])], 4: none,
-      5: [[], ...[0, 1, 2].map(i => [w(1.1, .32, 1.2, 2.1, { pane: 'plain' }), roll(3.3, .6, .95, 2.2, half(i, 4))])], 6: none, 7: [[], ...[0, 1, 2].map(() => [glazed(2.5, 1.15)])], 8: none,
-      9: [[], ...[0, 1, 2].map(i => [roll(2.2, .6, .95, 2.2, half(i, 3)), roll(5.6, .6, .05, 2.2, half(i, 1))])], 10: [[], ...[0, 1, 2].map(i => [roll(3, .6, .05, 2.2, half(i, 2)), roll(11.6, .6, .05, 2.2, half(i, 6))])],
-      11: [[], ...[0, 1, 2].map(i => [roll(1.7, .6, .05, 2.2, half(i, 5)), roll(5.6, .6, .95, 2.2, half(i, 0))])], 12: none, 13: [[], ...[0, 1, 2].map(i => [roll(1.6, .7, .95, 2.2, half(i, 2))])], 14: none,
-      15: [[w(2.4, .8, 2.2, 2.9, { pane: 'plain' })], ...[0, 1, 2].map(i => [roll(1.6, .35, 1.1, 2.1, half(i, 1)), roll(3.3, .6, .95, 2.2, half(i, 4))])], 16: none, 17: [[w(2, 1.2, 2, 2.8, { grid: [3, 1] })], ...[0, 1, 2].map(() => [glazed(1.9, 1.3)])], 18: none,
-      19: [[], ...[0, 1, 2].map(i => [roll(1.1, .65, .05, 2.2, half(i, 3))])] },
+      1: none, 2: none,
+      // (the way in lies back in the wall between the two bays)
+      3: [[w(1.65, .95, 2.4, 3.25, { grid: [2, 1] }), d(7.6, 1.1, 3.1, { glazed: true, colour: 'limeAsh', recess: 1.1 })], ...[0, 1, 2].map(i => [roll(5.2, .62, .8, 2.2, half(i, 1)), roll(7.6, .7, .8, 2.2, half(i, 4))])],
+      4: [[w(2.3, .75, 4.15, 4.9, { pane: 'plain' })], ...[0, 1, 2].map(i => [roll(5.3, .65, .8, 2.2, half(i, 3)), roll(9.1, .65, .05, 2.2, half(i, 1))])],
+      5: [[w(2.3, .7, 4.15, 4.9, { pane: 'plain' })], ...[0, 1, 2].map(i => [roll(5.4, .5, .95, 2.2, half(i, 2)), roll(11, .6, .05, 2.2, half(i, 6))])],
+      6: [[], ...[0, 1, 2].map(i => [roll(1.7, .6, .05, 2.2, half(i, 5)), roll(5.6, .6, .95, 2.2, half(i, 0))])],
+      7: [[w(5.8, .8, 2.2, 2.9, { pane: 'plain' }), w(10.4, 1.2, 2, 2.8, { grid: [3, 1] })], ...[0, 1, 2].map(i => [roll(5, .35, 1.1, 2.1, half(i, 1)), roll(6.7, .6, .95, 2.2, half(i, 4)), roll(14.3, .65, .05, 2.2, half(i, 3))])] },
     look: { wall: 'limeOld', band: 'limeOld', wide: .04, frame: 'limeAsh' },
     draw: ({ kit, side, levels, y, detail }) => {
-      const e = side(0), n = side(1), s = side(19);
-      for (let i = 1; i < 4; i++) { const v = levels[i]; corner(kit, e, -BAY, 6.5, s, 0, s.l + BAY, v, detail); corner(kit, e, 7.6, e.l + BAY, n, -BAY, n.l, v, detail); }
+      const e = side(0), n = side(1), m = side(3), high = side(4), g = side(5), back = side(6), s = side(7), up = [5.25, 7.95, 10.6].map(t => y + t), low = levels.slice(1, 4);
+      for (const v of low) { corner(kit, e, -BAY, 6.5, s, 12.1, s.l + BAY, v, detail); corner(kit, e, 7.6, e.l + BAY, n, -BAY, n.l, v, detail); }
+      for (const v of up) { corner(kit, g, -BAY, 4.3, high, 7.9, high.l + BAY, v, detail); corner(kit, g, 6.5, g.l + BAY, back, -BAY, 3.1, v, detail); }
+      hung(kit, m, 0, 3.5, low, low[0] - .16, 108.62, .42, detail); hung(kit, high, .7, 4, up, up[0] - .16, 110.1, .44, detail);
+      hung(kit, s, .1, 3.4, low, low[0] - .16, 108.71, .42, detail); hung(kit, s, 8.8, 12.1, low, low[0] - .16, 108.71, .42, detail);
+      // smooth white strips beside the windows, rough cream under and over them
+      kit.material = 'white'; for (const [f, v, top, spans] of [[m, low, 108.4, [[3.52, 4.4], [5.98, 6.75], [8.45, 9]]], [high, up, 109.9, [[4.02, 4.45], [6.1, 7.85]]]] as const) for (const [a, b] of spans) f.block(a, b, v[0] - .16, top, 0, .05);
       // the shop: a red board over two panes and a door, nothing written on it
       kit.material = 'limeScarlet'; e.block(1.8, 8.7, y + 2.5, y + 3.05, 0, .06);
       kit.material = 'limeSmoke'; for (const [a, b] of [[0, 1.8], [5, 5.5], [8.7, e.l]]) e.block(a, b, y - 1, y + .25, 0, .05);
-      for (const u of [4.4, 7.4]) { kit.material = 'limeAsh'; e.block(u - .42, u + .42, 109.05, 110, 0, .05); kit.material = 'glass'; e.block(u - .34, u + .34, 109.13, 109.92, .05, .06); }
-      // the far corners, three balconies to each side
-      for (let i = 0; i < 3; i++) { const v = y + 5.25 + [0, 2.7, 5.35][i]; shelf(kit, side(9), 4.2, 7.2, v, detail); shelf(kit, side(11), .1, 3.1, v, detail); }
+      // small lights under the two ridges
+      for (const [f, u, v] of [[e, 4.5, 109.05], [e, 7.5, 109.05], [g, 3.3, 110.3], [g, 7.9, 110.9]] as const) { kit.material = 'limeAsh'; f.block(u - .42, u + .42, v, v + .95, 0, .05); kit.material = 'glass'; f.block(u - .34, u + .34, v + .08, v + .87, .05, .06); }
       chimneys(kit, [[-1152, 1016.5, .8, .35, 114.9], [-1148.6, 1013.6, .5, .35, 112], [-1146.4, 1012.3, .4, .35, 111.2], [-1161.2, 1015, .35, .35, 113.2], [-1159.2, 1014.6, .22, .65, 113.35], [-1148.7, 1020.4, .7, .3, 112.1]]);
-      // the eaves of the two halves, each front at its own height down the slope
-      for (const [k, h] of [[1, 108.45], [3, 107.74], [5, 108.28], [15, 108.67], [13, 108.16], [17, 108.16], [19, 108.75]]) eave(kit, side(k), h, .42, detail, .35);
-      for (const [k, h] of [[7, 109.18], [9, 109.75], [11, 110.3]]) eave(kit, side(k), h, .44, detail, .35);
-      verge(kit, e, 108.75, 6.64, 111.54, 108.45, detail); verge(kit, side(10), 109.75, 7.85, 113.2, 110.3, detail);
-      // the bed along the street, and the low wall beside the ramp
-      garden(kit, [[-1143.5, 1005, 96.45, 94.8], [-1150.5, 1004.6, 97.1, 95.5], [-1158, 1005.2, 97.9, 96.2]], .12, 'limeAsh'); hedge(kit, [[-1145, 1005.8, 97.1, 95.5], [-1157, 1006, 98.5, 96.4]], .5);
+      // the eaves between the bays, each half at its own height
+      between(kit, n, 108.91, .42, detail, -.4, n.l - .3, .6); between(kit, m, 108.62, .42, detail, 3.8, m.l); between(kit, high, 110.1, .44, detail, -.2, .4); between(kit, high, 110.1, .44, detail, 4.3, high.l + .4);
+      between(kit, back, 110.35, .43, detail, -.4, back.l + .2, .6); between(kit, s, 108.71, .42, detail, 3.7, 8.5); between(kit, s, 108.71, .42, detail, 12.4, s.l + .4);
+      verge(kit, e, 108.71, 6.74, 111.54, 108.91, detail); verge(kit, g, 110.1, 7.06, 113.2, 110.35, detail);
+      // the first bed starts at the corner of the house and steps up the street to a gate; the second, with its hedge, runs on from there to a tall bush at the yard
+      garden(kit, [[-1141.9, 1009.2, 97.1, 95], [-1144, 1007.6, 97.15, 95.1], [-1146.7, 1006.8, 97.25, 95.3]], .1, 'limeAsh'); garden(kit, [[-1146.7, 1006.8, 97.6, 95.3], [-1154.2, 1005.9, 97.95, 96]], .1, 'limeAsh');
+      hedge(kit, [[-1143.6, 1009, 97.9, 96], [-1146.9, 1007.7, 98, 96.2]], .6); hedge(kit, [[-1148, 1007.5, 98.3, 96.4], [-1153.6, 1006.8, 98.6, 96.6]], .5);
+      fence(kit, [-1154.2, 1005.85], [-1155.5, 1005.7], 96.9, 98.1, 'iron', detail);
+      garden(kit, [[-1155.5, 1005.7, 98.6, 96.3], [-1167, 1005.1, 99.9, 97.4]], .12, 'limeAsh'); hedge(kit, [[-1155.8, 1006.3, 99.6, 96.6], [-1166, 1005.7, 100.7, 97.6]], .5); hedge(kit, [[-1165.6, 1005.8, 102.4, 97.8], [-1167, 1005.7, 102.2, 97.8]], .7);
       garden(kit, [[-1143.3, 1028, 96.8, 95.5], [-1155, 1026.9, 98.1, 97]], .1, 'limeAsh');
     } }],
 
@@ -320,9 +346,9 @@ const roofs = new Map<number, Roof>([
   [878585331, { was: 101.1, floor: 102.1, floors: 1, eaves: 105, ridge: 106.45, slopes: [[-.52, 0, 110.3], [.52, 0, 102.67], [0, -.42, 105.4], [-.8, 0, 109.1]], groups: [[0, 1], [2, 3]], ring: [[-1102.7, 1098.4], [-1103.5, 1108.55], [-1094.8, 1109.1], [-1094.4, 1102.8], [-1099.4, 1102.5], [-1099.1, 1098.4]] }],
 ]);
 const BLOCK = 1231741823, blockWas = 95.77, blockFloor = 96.5;
-const halves: NonNullable<House['lidar']> = { eaves: 108.45, ridge: 113.2, parts: [
-  { ring: LOW, edges: [0, 1, 2, 3, 4, 5, -1, -1, -1, -1, -1, 13, 14, 15, 16, 17, 18, 19], eaves: 108.45, ridge: 111.5, storeys: [3.65, 2.7, 2.65, 2.95], planes: planes(LOW, [[.42, 0, 108.75], [-.42, 0, 114.33]]), groups: [[0, 1]] },
-  { ring: HIGH, edges: [10, 11, -1, -1, -1, -1, -1, 7, 8, 9], eaves: 109.75, ridge: 113.2, storeys: [5.25, 2.7, 2.65, 2.65], planes: planes(HIGH, [[.44, 0, 109.75], [-.43, 0, 116.58]]), groups: [[0, 1]] },
+const halves: NonNullable<House['lidar']> = { eaves: 108.62, ridge: 113.2, parts: [
+  { ring: LOW, edges: [0, 1, 2, 3, -1, -1, -1, -1, -1, 7], eaves: 108.62, ridge: 111.54, storeys: [3.65, 2.7, 2.65, 3.12], planes: planes(LOW, [[.42, 0, 108.71], [-.42, 0, 114.37]]), groups: [[0, 1]] },
+  { ring: HIGH, edges: [5, 6, -1, -1, -1, -1, -1, 4], eaves: 110.1, ridge: 113.2, storeys: [5.25, 2.7, 2.65, 3], planes: planes(HIGH, [[.44, 0, 110.1], [-.43, 0, 116.24]]), groups: [[0, 1]] },
 ] };
 
 export const campos559Seeds = [...fronts.keys()];

@@ -7,7 +7,7 @@ import { bar, courses, drawn, escutcheon, inscription, lid, pearl, plate, rounde
 
 const cast = multipartCast(dinisCast);
 // m over the paving, solved from two photographs of the front and four panoramas together: dossiers/dom-dinis.md
-const SOLE = 5, PLINTH = 4.82, TOP = 4.63, LEDGE = 2.31, FOOT = 0.25, FRONT = 1.194, STEP = 0.12;
+const SOLE = 5, PLINTH = 4.82, TOP = 4.63, LEDGE = 2.31, FOOT = 0.25, FRONT = 1.194, STEP = [0.32, 0.42];
 /** Eight sides: half the front and where it stands, half the width and where the slanting sides end. */
 const eight = (a: number, f: number, b: number, s: number): Plan => [[a, f], [b, s], [b, -s], [a, -f], [-a, -f], [-b, -s], [-b, s], [-a, f]];
 const block = eight(0.96, FRONT, 1.39, 0.72), plinth = eight(0.86, 1.13, 1.13, 0.73), lower = eight(0.88, 1.13, 1.24, 0.68);
@@ -79,7 +79,11 @@ function arms(kit: MeshKit, z: number, land: number) {
 export const domDinis: Builder = (kit, it, ground, detail, year) => {
   const z = -it.size[1] / 2, land = Math.max(...block.map(([x, w]) => ground(x, z + w)));
   // the round step in the paving of our day; the first photographs show grass up to the stone
-  if ((year ?? 2026) >= 2000 && detail < 2) { kit.material = 'paving'; turned(kit, 0, z, [[3.6, land - 0.9], [3.6, land + STEP - 0.04], [3.56, land + STEP]], detail ? 20 : 48); }
+  if ((year ?? 2026) >= 2000 && detail < 2) {
+    // level over the highest point of the sloping mosaic round it (dinisPaving lies some 0.25 above the ground)
+    const top = STEP[detail] + Math.max(land, ...Array.from({ length: 16 }, (_, i) => ground(3.6 * Math.cos(i * Math.PI / 8), z + 3.6 * Math.sin(i * Math.PI / 8))));
+    kit.material = 'paving'; turned(kit, 0, z, [[3.6, land - 0.9], [3.6, top - 0.04], [3.56, top]], detail ? 20 : 48);
+  }
   kit.material = 'marble'; // he and his pedestal are of one limestone
   const n = detail ? 1 : 7, round = (p: Plan, reach: number) => (detail === 2 ? p : rounded(p, reach, n)), shaft = round(lower, 0.3), at = (y: number, plan: Plan) => ({ y: land + y, plan });
   const base = round(drawn(lower, 0.06), 0.28), joint = (y: number, plan: Plan) => (detail ? [] : [at(y - 0.007, plan), at(y, drawn(plan, 0.007)), at(y + 0.007, plan)]);

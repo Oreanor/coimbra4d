@@ -166,7 +166,7 @@ for(const arg of process.argv.slice(3)){
  }
  try{
  const path=route(year),at=toLngLat(path[0].at)
- await p.goto('http://127.0.0.1:3100/?year='+year+'&hour=13&level='+(high?'high':'low')+'&prefetch=0&maps=0&at='+at+'&height=1.7&tilt=-10&heading=92',{waitUntil:'domcontentloaded',timeout:280000})
+ await p.goto('http://localhost:3100/?year='+year+'&hour=13&level='+(high?'high':'low')+'&prefetch=0&maps=0&at='+at+'&height=1.7&tilt=-10&heading=92',{waitUntil:'domcontentloaded',timeout:280000})
  log('opened')
  const timer=setInterval(()=>p.evaluate(()=>[document.body.innerText.slice(-70),window.__coimbra?.map?.townError?.message]).then(x=>log('progress',x)).catch(()=>{}),45000)
  p.once('close',()=>clearInterval(timer))

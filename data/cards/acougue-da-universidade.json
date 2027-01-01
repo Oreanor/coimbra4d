@@ -1,0 +1,220 @@
+{
+ "id": "acougue-da-universidade",
+ "kind": "market",
+ "name": {
+  "en": "The University’s Butchery",
+  "pt": "Açougue da Universidade",
+  "ru": "Мясная лавка университета"
+ },
+ "also": [
+  "Açougues escolares",
+  "Açougue privativo da Universidade",
+  "Asogue"
+ ],
+ "at": [
+  -8.426888,
+  40.208211
+ ],
+ "atSure": "about",
+ "stands": "gone",
+ "from": 1772,
+ "to": 1786,
+ "short": {
+  "en": "The University had its own judge, its own prison and its own butcher. In the 16th century the meat was sold in the king’s old stables. By 1772 the shop was a small house in the lane below the palace.",
+  "pt": "A Universidade tinha o seu juiz, a sua cadeia e o seu açougue. No século XVI vendia-se a carne nas antigas estrebarias do rei. Em 1772 o açougue era uma casa pequena na viela por baixo do Paço.",
+  "ru": "У университета был свой судья, своя тюрьма и свой мясник. В XVI веке мясо продавали в бывших королевских конюшнях. В 1772 году лавка занимала домик в переулке под дворцом."
+ },
+ "life": [
+  {
+   "year": 1562,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "bandeira"
+   ],
+   "text": {
+    "en": "An order of 22 December lets the new college of São Paulo live on what is sold in the University’s butchery and at the students’ fair.",
+    "pt": "Um alvará de 22 de dezembro destina à manutenção do novo Colégio de São Paulo os mantimentos dos açougues da Universidade e da Feira dos Estudantes.",
+    "ru": "Указ от 22 декабря велит снабжать новую коллегию Сан-Паулу из лавок университета и со студенческой ярмарки."
+   }
+  },
+  {
+   "year": 1597,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "pimentel"
+   ],
+   "text": {
+    "en": "The king sells the palace to the University. The deed mentions the stables where the University’s butchery now is. They stood on the buttressed terrace west of the palace, not here.",
+    "pt": "O rei vende o Paço à Universidade. A escritura fala das estrebarias onde estão agora os açougues. Ficavam na plataforma com contrafortes, a poente do Paço, e não aqui.",
+    "ru": "Король продаёт дворец университету. В купчей упомянуты конюшни, где теперь мясные лавки. Они стояли на террасе с контрфорсами к западу от дворца, не здесь."
+   }
+  },
+  {
+   "year": 1772,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "elsden",
+    "cand"
+   ],
+   "text": {
+    "en": "The ground below the palace is measured for the new University Press. On the plan, in the lane between the press and the palace, stands a small house marked Asogue, butchery.",
+    "pt": "Mede-se o terreno por baixo do Paço para a nova Imprensa da Universidade. Na planta, na viela entre a Imprensa e o Paço, está uma casa pequena com a palavra Asogue.",
+    "ru": "Землю под дворцом обмеряют для новой университетской типографии. На плане, в переулке между типографией и дворцом, стоит домик с подписью Asogue, «мясная лавка»."
+   }
+  },
+  {
+   "year": 1786,
+   "what": "restored",
+   "master": "Manuel Alves Macomboa",
+   "sure": "scholar",
+   "src": [
+    "gomes"
+   ],
+   "text": {
+    "en": "The University’s architect, Manuel Alves Macomboa, makes notes for repairs to its places for meat and fish. We found no later mention.",
+    "pt": "O arquiteto da Universidade, Manuel Alves Macomboa, toma apontamentos para reparar os açougues da carne e do peixe. Não encontrámos menção posterior.",
+    "ru": "Архитектор университета Мануэл Алвеш Макомбоа делает заметки о починке мясных и рыбных лавок. Более поздних упоминаний мы не нашли."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1597,
+   "sure": "document",
+   "src": [
+    "pimentel"
+   ],
+   "who": {
+    "en": "University of Coimbra",
+    "pt": "Universidade de Coimbra",
+    "ru": "Коимбрский университет"
+   },
+   "how": {
+    "en": "It bought the palace and its outbuildings from the king in 1597.",
+    "pt": "Comprou ao rei o Paço e as dependências em 1597.",
+    "ru": "Купил у короля дворец со службами в 1597 году."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "guess",
+  "src": [
+   "elsden",
+   "plan1873"
+  ],
+  "text": {
+   "en": "The house is gone. On the survey of 1873 there is already a garden here. Look for the place in the slope between the old University Press and the palace.",
+   "pt": "A casa desapareceu. No levantamento de 1873 já há aqui um jardim. O sítio fica na encosta entre a antiga Imprensa da Universidade e o Paço.",
+   "ru": "Дома нет. На съёмке 1873 года здесь уже сад. Место это на склоне между старой университетской типографией и дворцом."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "A private butcher was a privilege, and the great houses of the town held on to it. The University had one, so did monasteries, and in 1596 the king allowed one to the bishop.",
+    "pt": "Ter açougue próprio era um privilégio, e as grandes casas da cidade não o largavam. Tinha-o a Universidade, tinham-no mosteiros, e em 1596 o rei concedeu-o ao bispo.",
+    "ru": "Собственный мясник был привилегией, и большие дома города за неё держались. Он был у университета, был у монастырей, а в 1596 году король разрешил его и епископу."
+   }
+  }
+ ],
+ "told": {
+  "en": "A student in old Coimbra did not have to buy his meat in the town. The University had a butchery of its own, as it had its own judge and its own prison. When the king gave up his palace to the schools, the butchers moved into the royal stables, on a terrace held up by great buttresses. The deed of 1597, by which the University bought the palace, says so: stables where the butchery now is. Later the shop was here, on the other side. We know it from one word. In 1772 the slope below the palace was measured for the new printing house, and the draughtsman wrote Asogue inside a small house in the lane. Next to it he drew the old bell tower of the cathedral. Fourteen years later the University’s architect was making notes on how to repair the places for meat and fish. After that we lose sight of them.",
+  "pt": "O estudante da velha Coimbra não precisava de comprar a carne na cidade. A Universidade tinha açougue próprio, como tinha juiz e cadeia. Quando o rei deixou o Paço às escolas, os carniceiros instalaram-se nas estrebarias reais, numa plataforma segura por grandes contrafortes. Di-lo a escritura de 1597, pela qual a Universidade comprou o Paço: estrebarias onde estão os açougues. Mais tarde o açougue estava aqui, do outro lado. Sabemo-lo por uma palavra. Em 1772 mediu-se a encosta por baixo do Paço para a nova Imprensa, e o desenhador escreveu Asogue dentro de uma casa pequena, na viela. Ao lado desenhou a velha torre dos sinos da Sé. Catorze anos depois, o arquiteto da Universidade tomava notas para reparar os açougues da carne e do peixe. Depois perdemo-los de vista.",
+  "ru": "Студенту старой Коимбры не нужно было покупать мясо в городе. У университета была своя мясная лавка, как были свой судья и своя тюрьма. Когда король уступил дворец школам, мясники заняли королевские конюшни, на террасе с огромными контрфорсами. Так и сказано в купчей 1597 года, по которой университет приобрёл дворец: конюшни, где теперь мясные лавки. Позже лавка была здесь, с другой стороны. Мы знаем об этом из одного слова. В 1772 году склон под дворцом обмеряли для новой типографии, и чертёжник написал «Asogue» внутри домика в переулке. Рядом он начертил старую соборную колокольню. Через четырнадцать лет архитектор университета делал заметки, как починить мясные и рыбные лавки. Дальше их след теряется."
+ },
+ "looks": [
+  {
+   "from": 1772,
+   "to": 1786,
+   "sure": "document",
+   "src": [
+    "elsden"
+   ],
+   "text": "A plain oblong house, about 9 by 5 m on the plan of 1772, its long side along the lane that climbs from Rua do Norte past the palace’s north side; the old bell tower of the cathedral stands some 17 m west of it. Height and roof unknown."
+  }
+ ],
+ "open": [
+  "The point: the plan of 1772 laid on today’s ground by the cloister of the Old Cathedral, the corner of the palace and the corner of the college of Grilos; these agree to 3-7 m, so the house is good to about 8 m.",
+  "When the butchery left the stables for this house: not found. The nomination to UNESCO (2012) marks it on the north side of the palace already for the 16th and 17th centuries, Pimentel reads the deed of 1597 as the terrace to the west.",
+  "When it closed: not found; 1786 is only the last mention.",
+  "The plan spells Asogue."
+ ],
+ "sources": [
+  {
+   "id": "elsden",
+   "author": "Guilherme Elsden; drawn by Inácio José Leão",
+   "title": "Plano do terreno que pertence à Impressão da Universidade",
+   "year": 1772,
+   "page": "the house marked Asogue",
+   "url": "https://am.uc.pt/item/49246",
+   "read": "whole",
+   "file": "library/coimbra/plans/images/coimbra/c1772-1777-elsden-ground-of-the-university-press-coimbra-330.jpg"
+  },
+  {
+   "id": "pimentel",
+   "author": "António Filipe Pimentel",
+   "title": "A Morada da Sabedoria I. O Paço Real de Coimbra, das origens ao estabelecimento da Universidade",
+   "year": 2005,
+   "page": "PDF pp. 231, 389, 437 (note 1047), 480",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/84952",
+   "read": "pages",
+   "file": "library/pimentel-paco/pimentel-2005-morada-da-sabedoria-i-o-paco-real-de-coimbra-das-origens.pdf"
+  },
+  {
+   "id": "bandeira",
+   "author": "Ana Maria Leitão Bandeira, Anabela Rodrigues Oliveira Costa",
+   "title": "O Real Colégio de S. Paulo: acervo documental de um colégio universitário de Coimbra (1559-1834), Boletim do Arquivo da Universidade de Coimbra 27",
+   "year": 2014,
+   "page": "p. 22 of the file",
+   "url": "https://impactum-journals.uc.pt/boletimauc/article/download/27_1/6106",
+   "read": "pages",
+   "file": "library/coimbra/texts/impactum-journals-uc-pt-boletimauc-article-download-27-1-6106-5ceb1a/text.txt"
+  },
+  {
+   "id": "gomes",
+   "author": "João Pedro Gomes",
+   "title": "O Aqueduto do Real Mosteiro de Santa Clara, in O melhor é a água (Imprensa da Universidade de Coimbra)",
+   "year": 2018,
+   "page": "p. 22 of the file, list of Macomboa’s works",
+   "url": "https://dl.uc.pt/rest/bitstreams/11013640/retrieve",
+   "read": "pages",
+   "file": "library/coimbra/articles/dl-uc-pt-rest-bitstreams-11013640-retrieve-471f4e/gomes-2018-aqueduto-do-real-mosteiro-de-santa-clara-aspetos-da-construcao-web-471f4e.pdf"
+  },
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra, volumes I (1960) and II (1964)",
+   "year": 1964,
+   "page": "I, p. 227",
+   "read": "pages",
+   "file": "newdocs/loureiro.md"
+  },
+  {
+   "id": "cand",
+   "author": "Universidade de Coimbra",
+   "title": "Universidade de Coimbra - Alta e Sofia: candidatura a Património Mundial, livro 1",
+   "year": 2012,
+   "page": "PDF pp. 46-49, nos. 26 and 31",
+   "url": "https://www.uc.pt/site/assets/files/2252590/l1_candidatura.pdf",
+   "read": "pages",
+   "file": "library/found/pics-coimbra/pdf/universidade-de-coimbra-2012-universidade-de-coimbra-alta-e-sofia-candidatura-a-l1-candidatura.pdf"
+  },
+  {
+   "id": "plan1873",
+   "author": "Francisco and Cesar Goullart",
+   "title": "Survey of the town, 1873-74",
+   "year": 1874,
+   "page": "the ground north of the palace",
+   "read": "pages",
+   "file": "library/coimbra/images/owner-2026-12-25/goullart-1873/goullart-1873-mosaic.jpg"
+  }
+ ]
+}

@@ -7,6 +7,10 @@
 - №3326 · house-1000085795
 - №1194 · house-359958354
 
+Рельеф всей улицы по лазеру, с 1873 года: [№1323](relief-1323.md).
+
+Igreja do Carmo, перемер фасада и паперти: [№1338](carmo-1338.md).
+
 ## Условно · 29 декабря 2026
 
 [Общий вид до](row-before.png) · [крупно до](detail-before.png) · [уличные выписки](../../../next/codex-centre/seen/rua-da-sofia.json) · [журнал](../../../../catalog/usage.html?q=Rua%20da%20Sofia).

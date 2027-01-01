@@ -14,6 +14,8 @@ export type Undercroft = {
   /** A stretch of the second mouth's wall that keeps no opening: a rule put one there and the arch cut it in two. From the end of the mouth, metres. */
   blank?: { to: number; low: number; high: number };
   arch?: [first: Arch, last: Arch]; frame?: string;
+  /** Arched ribs across the room between the two mouths: where along the way, 0 to 1. */
+  ribs?: number[];
   /** A colonnade with a floor of its own over a storey below: the height of that floor. */
   floor?: number;
   /** Side 0-1 is open too, on its piers; side 2-3 is a shop window; a rail closes the second mouth. */
@@ -21,7 +23,10 @@ export type Undercroft = {
   /** A second room under the same house, further along. */
   also?: Undercroft;
 };
-type Arch = { crown: number; rise: number; flat: number };
+/** `flat`: the part of the half width that stays level at the crown, the rest a quarter of an ellipse. Without it the arch is one shallow bow with a corner at each springing. */
+type Arch = { crown: number; rise: number; flat?: number };
+/** The height of an arch's underside across the mouth, t from 0 to 1. */
+const archAt = (arch: Arch, t: number) => { const s = Math.abs(t * 2 - 1); if (arch.flat === undefined) return arch.crown - arch.rise * s * s; const w = Math.max(0, s - arch.flat) / (1 - arch.flat); return arch.crown - arch.rise * (1 - Math.sqrt(Math.max(0, 1 - w * w))); };
 
 /** A long house on two parallel faces, crossed at right angles: `a` is the corner the distances run from, `b` the other end of that face. */
 function across(a: P, b: P, other: P, from: number, to: number, piers: number[], half = 0.65, middle = true): Pick<Undercroft, 'ring' | 'piers'> {
@@ -35,9 +40,9 @@ export const UNDERCROFTS: Record<number, Undercroft> = {
   // the two white blocks over the metrobus and Avenida Dom Sesnando Davides
   306475432: { ...across([-505.2, -129.3], [-527.5, -183.5], [-515.6, -188.6], 21, 44.6, [25.6, 32.7, 40.4]), tops: [[0, 1, 26.25]], wall: 'stone', soffit: 'concrete' },
   1903979844: { ...across([-448.6, -162.1], [-461.8, -194.9], [-478.3, -203.6], 12.7, 35.3, [16.5, 24.7, 33]), tops: [[0, 1, 25.62]], wall: 'stone', soffit: 'concrete' },
-  // Rua José Pinto Loureiro climbs under the nine storeys through a frame of concrete
-  296193885: { ring: [[694, -580.3], [696.3, -565.7], [702.3, -565.7], [699.8, -580.3]], tops: [[0, 1, 120.85]], wall: 'concrete', soffit: 'concrete', frame: 'concrete',
-    arch: [{ crown: 120.6, rise: 0.9, flat: 0.35 }, { crown: 120.8, rise: 0.9, flat: 0.35 }] },
+  // Rua José Pinto Loureiro climbs under the nine storeys through a plastered frame: a shallow arch, and three more behind it on posts (Street View, June 2026, from both ends)
+  296193885: { ring: [[694, -580.3], [696.3, -565.7], [702.3, -565.7], [699.8, -580.3]], tops: [[0, 1, 120.85]], wall: 'concrete', soffit: 'concrete', frame: 'limeTan', ribs: [0.25, 0.5, 0.75],
+    arch: [{ crown: 120.6, rise: 0.7 }, { crown: 120.8, rise: 0.7 }] },
   // Rua do Loureiro under the west wing: a low boarded room, then a high one behind the eastern arch
   1564685402: { ring: [[-155.1, -81.3], [-142.2, -78.1], [-143.15, -75.4], [-156.6, -78.5]], tops: [[0, 0.62, 74.3], [0.62, 1, 77.15]], wall: 'white', soffit: 'white', blank: { to: 2.2, low: 72.5, high: 76.6 },
     arch: [{ crown: 73.9, rise: 1.3, flat: 0.25 }, { crown: 77, rise: 1.5, flat: 0 }] },
@@ -147,14 +152,14 @@ function rooms(kit: MeshKit, u: Undercroft, detail: Detail, ground: Ground) {
     kit.material = u.wall; k.forEach((p, i) => { const q = k[(i + 1) % 4]; kit.quad(v(p, foot), v(q, foot), v(q, top), v(p, top), new THREE.Vector3((p[0] + q[0]) / 2 - at[0], 0, (p[1] + q[1]) / 2 - at[1])); });
   }
   if (u.blank) { const { p, q, out } = blankWall(u); kit.material = u.wall; for (const s of [1, -1]) kit.quad(v(p, u.blank.low), v(q, u.blank.low), v(q, u.blank.high), v(p, u.blank.high), new THREE.Vector3(out[0] * s, 0, out[1] * s)); }
-  // the wall over each mouth, down to its arch; `flat`: the part of the half width that stays level at the crown
+  // the wall over each mouth, down to its arch
   for (const [i, arch] of (u.arch ?? []).entries()) {
     const [p, q] = i ? [b, c] : [a, d], top = u.tops[i ? u.tops.length - 1 : 0][2], out = inward(p, q).negate(), thick = 0.45, steps = [12, 8, 4][detail];
-    const height = (t: number) => { const w = Math.max(0, Math.abs(t * 2 - 1) - arch.flat) / (1 - arch.flat); return arch.crown - arch.rise * (arch.flat > 0.3 ? w : 1 - Math.sqrt(Math.max(0, 1 - w * w))); };
+    const height = (t: number) => archAt(arch, t);
     const at = (t: number, y: number, back: number) => v(mix(p, q, t), y).addScaledVector(out, -back);
     for (let k = 0; k < steps; k++) {
       const t = k / steps, w = (k + 1) / steps, m = height(t), n = height(w);
-      kit.material = u.wall;
+      kit.material = u.frame ?? u.wall;
       for (const [back, way] of [[0, 1], [thick, -1]]) kit.quad(at(t, m, back), at(w, n, back), at(w, top, back), at(t, top, back), out.clone().multiplyScalar(way));
       kit.quad(at(t, m, 0), at(w, n, 0), at(w, n, thick), at(t, m, thick), down);
     }
@@ -162,6 +167,20 @@ function rooms(kit: MeshKit, u: Undercroft, detail: Detail, ground: Ground) {
     kit.material = u.frame; const l = Math.hypot(q[0] - p[0], q[1] - p[1]), wide = 0.75 / l, crest = top + 0.3;
     for (const [s, t, y] of [[-wide, 0, low], [1, 1 + wide, low], [0, 1, top]]) kit.quad(at(s, y, -0.06), at(t, y, -0.06), at(t, crest, -0.06), at(s, crest, -0.06), out);
     kit.quad(at(-wide, crest, -0.06), at(1 + wide, crest, -0.06), at(1 + wide, crest, 0), at(-wide, crest, 0), new THREE.Vector3(0, 1, 0));
+  }
+  // the ribs: a post at each wall and a beam between them, cut to the same bow a little lower
+  if (u.arch && detail < 2) for (const s of u.ribs ?? []) {
+    const p = mix(a, b, s), q = mix(d, c, s), l = Math.hypot(q[0] - p[0], q[1] - p[1]), post = 0.22 / l, half = 0.2, top = u.tops.find(([from, to]) => s >= from && s <= to)![2];
+    const along = inward(a, d), bow: Arch = { crown: u.arch[0].crown + (u.arch[1].crown - u.arch[0].crown) * s - 0.15, rise: u.arch[0].rise }, steps = detail ? 6 : 12;
+    const at = (t: number, y: number, back: number) => v(mix(p, q, t), y).addScaledVector(along, back), side = new THREE.Vector3(q[0] - p[0], 0, q[1] - p[1]).normalize();
+    kit.material = u.wall;
+    for (const way of [-1, 1]) {
+      const out = along.clone().multiplyScalar(way), f = half * way;
+      for (const [t, w] of [[0, post], [1 - post, 1]]) kit.quad(at(t, low, f), at(w, low, f), at(w, archAt(bow, w), f), at(t, archAt(bow, t), f), out);
+      for (let k = 0; k < steps; k++) kit.quad(at(k / steps, archAt(bow, k / steps), f), at((k + 1) / steps, archAt(bow, (k + 1) / steps), f), at((k + 1) / steps, top, f), at(k / steps, top, f), out);
+    }
+    for (const [t, out] of [[post, side], [1 - post, side.clone().negate()]] as const) kit.quad(at(t, low, -half), at(t, low, half), at(t, archAt(bow, t), half), at(t, archAt(bow, t), -half), out);
+    for (let k = 0; k < steps; k++) kit.quad(at(k / steps, archAt(bow, k / steps), -half), at((k + 1) / steps, archAt(bow, (k + 1) / steps), -half), at((k + 1) / steps, archAt(bow, (k + 1) / steps), half), at(k / steps, archAt(bow, k / steps), half), down);
   }
 }
 

@@ -1,0 +1,23 @@
+{
+  "id": 1351,
+  "priority": "medium",
+  "title": "Гаражи №3872, Rua António José de Almeida: два лишних окна на глухой стене к площади · 2026",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Найдено на ревью №1268. house-1783175971, lib/town/almeida549.ts. Западная стена гаражей выходит к площади перед №1239, за южную скамью. На панораме https://www.google.com/maps/@?api=1&map_action=pano&pano=kWAC6QBBK64NOWPnG8Dtmw&heading=108&pitch=-2&fov=50 (09.2026) она глухая, оштукатуренная, с пятнами. В модели на ней два квадратных окна. Нужно: убрать окна, сверить перила и зелень над стеной с той же точки. Досье: sites/coimbra-timeline/dossiers/today/rua-nicolau-chanterenne/square-1268.md, «Ревью №1268».",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T22:09:39.206Z"
+    }
+  ],
+  "parent": 364,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T22:09:39.206Z",
+      "text": "Найдено на ревью №1268. house-1783175971, lib/town/almeida549.ts. Западная стена гаражей выходит к площади перед №1239, за южную скамью. На панораме https://www.google.com/maps/@?api=1&map_action=pano&pano=kWAC6QBBK64NOWPnG8Dtmw&heading=108&pitch=-2&fov=50 (09.2026) она глухая, оштукатуренная, с пятнами. В модели на ней два квадратных окна. Нужно: убрать окна, сверить перила и зелень над стеной с той же точки. Досье: sites/coimbra-timeline/dossiers/today/rua-nicolau-chanterenne/square-1268.md, «Ревью №1268»."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "ponte-ferroviaria-do-mondego",
+ "kind": "bridge",
+ "name": {
+  "en": "Railway bridge over the Mondego",
+  "pt": "Ponte ferroviária do Mondego",
+  "ru": "Железнодорожный мост через Мондегу"
+ },
+ "also": [
+  "Ponte de ferro do Choupal"
+ ],
+ "at": [
+  -8.442975,
+  40.218093
+ ],
+ "atSure": "sure",
+ "of": [
+  "main-line-bridges",
+  "main-line-south"
+ ],
+ "stands": "altered",
+ "from": 1864,
+ "short": {
+  "en": "The line from Lisbon to Porto has crossed the river here since April 1864. The first bridge was an iron lattice on stone piers. A later deck now stands in the same places.",
+  "pt": "A linha de Lisboa ao Porto atravessa aqui o rio desde abril de 1864. A primeira ponte era de treliça de ferro sobre pilares de pedra. Um tabuleiro mais recente ocupa hoje os mesmos sítios.",
+  "ru": "Линия из Лиссабона в Порту пересекает здесь реку с апреля 1864 года. Первый мост был из железных решётчатых балок на каменных опорах. Сейчас на тех же местах стоит более новый."
+ },
+ "life": [
+  {
+   "year": 1864,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "wiki",
+    "cpf600"
+   ],
+   "text": {
+    "en": "Trains reach Coimbra on 10 April. The line comes in over the fields on a high bank, crosses the Mondego and then the old bed of the river, and stops outside the town.",
+    "pt": "Os comboios chegam a Coimbra a 10 de abril. A linha vem pelos campos num aterro alto, passa o Mondego e depois o leito velho do rio, e pára fora da cidade.",
+    "ru": "Десятого апреля в Коимбру приходят поезда. Линия идёт через поля по высокой насыпи, пересекает Мондегу, затем старое русло, и останавливается за городом."
+   }
+  },
+  {
+   "year": 1900,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "guess",
+   "src": [
+    "train",
+    "cpf600"
+   ],
+   "text": {
+    "en": "A second track is laid, on a second row of piers beside the first. In 1872 there was one row; a photograph from before 1925 shows two. The year is not known.",
+    "pt": "Assenta-se uma segunda via, numa segunda fila de pilares ao lado da primeira. Em 1872 havia uma fila; uma fotografia anterior a 1925 mostra duas. O ano não é conhecido.",
+    "ru": "Кладут вторую колею, на втором ряду опор рядом с первым. В 1872 году ряд был один, на снимке до 1925 года их два. Год неизвестен."
+   }
+  },
+  {
+   "year": 1990,
+   "about": true,
+   "what": "rebuilt",
+   "sure": "guess",
+   "src": [
+    "aia",
+    "foguete"
+   ],
+   "text": {
+    "en": "A new deck takes the place of the iron one, which still carried the express trains in 1960. The year is not known.",
+    "pt": "Um novo tabuleiro substitui o de ferro, que em 1960 ainda levava os rápidos. O ano não é conhecido.",
+    "ru": "Железные балки меняют на новое пролётное строение. В 1960 году по старым ещё ходили скорые поезда. Год неизвестен."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2023,
+  "sure": "document",
+  "src": [
+   "aia"
+  ],
+  "text": {
+   "en": "Two tracks, in use. A wider bridge for the fast line from Lisbon to Porto is planned beside it, with its piers in line with these.",
+   "pt": "Duas vias, em serviço. Ao lado está prevista uma ponte mais larga para a linha de alta velocidade Lisboa-Porto, com os pilares alinhados pelos desta.",
+   "ru": "Две колеи, мост работает. Рядом запланирован более широкий мост для скоростной линии Лиссабон – Порту, его опоры встанут вровень с этими."
+  }
+ },
+ "told": {
+  "en": "The railway gave Coimbra a new view of itself. Photographers walked out on to the bridge in the 1860s and set up their cameras: the river, the sands, and the whole town on its hill.\n\nOthers went down to the sand on the far side and took the bridge as well. In their pictures of 1872 it is a long dark ruler laid under the town, standing on square stone piers.",
+  "pt": "O caminho de ferro deu a Coimbra uma nova vista de si própria. Nos anos 1860 os fotógrafos iam até à ponte e montavam aí as câmaras: o rio, os areais e a cidade inteira no seu monte.\n\nOutros desceram ao areal, do lado de baixo, e fotografaram também a ponte. Nas imagens de 1872 é uma longa régua escura por baixo da cidade, sobre pilares de pedra quadrados.",
+  "ru": "Железная дорога подарила Коимбре новый вид на саму себя. В 1860-х фотографы выходили на мост и ставили там камеры: река, отмели и весь город на холме.\n\nДругие спускались на песок ниже по течению и снимали заодно и мост. На снимках 1872 года он лежит под городом длинной тёмной линейкой на квадратных каменных опорах. Под ним видна вода, а на дальнем берегу — дома Нижнего города."
+ },
+ "looks": [
+  {
+   "from": 1864,
+   "to": 1990,
+   "sure": "scholar",
+   "src": [
+    "cpf600",
+    "cpf777",
+    "train",
+    "foguete"
+   ],
+   "text": "Lattice girders some 3.7 m high under the rails, crossed bars, on the later track with uprights between them, on square stone piers about 3.4 m thick and 43 m apart; footways of planks with an iron rail. One track, later two side by side."
+  },
+  {
+   "from": 1990,
+   "sure": "guess",
+   "src": [
+    "aia"
+   ],
+   "text": "A flat deck some 10 m wide with ballast and two tracks, five spans over the river, 212 m. Only its plan is known here; its sides are drawn plain."
+  }
+ ],
+ "pictures": [
+  "portugal/1872-railway-bridge-and-the-town-portugal-600.jpg",
+  "portugal/1872-iron-railway-bridge-below-coimbra-portugal-777.jpg",
+  "coimbra/c1864-1925-train-on-the-railway-bridge-coimbra-229.jpg"
+ ],
+ "open": [
+  "The year of the second track, and on which side the first one lay.",
+  "The year of today's deck, and a view of it from the river.",
+  "The bridge over the old river bed: its spans, and how it looked in 1864."
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Estação Ferroviária de Coimbra-B (Wikipédia)",
+   "year": 2026,
+   "url": "https://pt.wikipedia.org/wiki/Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Coimbra-B",
+   "read": "pages",
+   "file": "library/coimbra/web/pt-wikipedia-org-wiki-esta-o-ferrovi-ria-de-coimbra-b-46d429/original.html"
+  },
+  {
+   "id": "cpf600",
+   "title": "O Mondego (Panorama Photographico de Portugal)",
+   "year": 1872,
+   "url": "https://digitarq.arquivos.pt/documentDetails/7a6d669d832a4d3ebb5adc8d6bc0d0c7",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/portugal/1872-railway-bridge-and-the-town-portugal-600.jpg"
+  },
+  {
+   "id": "cpf777",
+   "author": "Photographia Academico-Conimbricense",
+   "title": "Ponte de Ferro sobre o Mondego abaixo de Coimbra",
+   "year": 1872,
+   "url": "https://digitarq.arquivos.pt/documentDetails/78a4721ac5144a0c83662563d7ecaba8",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/portugal/1872-iron-railway-bridge-below-coimbra-portugal-777.jpg"
+  },
+  {
+   "id": "train",
+   "title": "A train on the railway bridge, between 1864 and 1925",
+   "year": 1925,
+   "url": "https://penedosaudade.blogspot.com/2012/03/visita-guiada-arquitectura-do-ferro-em.html",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/coimbra/c1864-1925-train-on-the-railway-bridge-coimbra-229.jpg"
+  },
+  {
+   "id": "foguete",
+   "title": "The Foguete express on the Mondego bridge",
+   "year": 1960,
+   "url": "https://commons.wikimedia.org/wiki/File:Foguete%C3%97Mondego1960.jpg",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/commons/1960-foguete-train-on-the-mondego-bridge-commons-71.jpg"
+  },
+  {
+   "id": "aia",
+   "author": "Infraestruturas de Portugal",
+   "title": "Linha de Alta Velocidade Porto-Lisboa, lote B, Estudo de Impacte Ambiental, Resumo Não Técnico (10.01.01)",
+   "year": 2023,
+   "page": "pp. 30-31, figs. 11-13",
+   "url": "https://siaia.apambiente.pt/AIADOC/AIA3624/pf102b_amb.ep.10.01.01-rnt-v0120231117103128.pdf",
+   "read": "pages",
+   "file": "library/coimbra/reports/survey-1943-rail/rail-3624.pdf"
+  }
+ ]
+}

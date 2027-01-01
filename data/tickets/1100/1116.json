@@ -3,13 +3,33 @@
   "priority": "medium",
   "title": "Quinta de São Jerónimo: старый дом монахов и дом 1750 года · 1660, 1777",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Дома есть только с 1873. Старый дом монахов XVII века, квадратный, на нижней террасе (1609, −283) → 1660 и 1777. Главный дом 1750 года (1526, −378) → 1777. Там же капелла (1612, −342) и стена источников (1630, −305): установить их годы. Предположение: окна и высота старого дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• E. C. Mascarenhas de Lemos 1996: library/coimbra/web/skyscrapercity-com-threads-coimbra-iconografia-plantas-cartas-e-mapas-e42f93/text.txt — message 118 — https://www.skyscrapercity.com/threads/coimbra-iconografia-plantas-cartas-e-mapas.764154/page-6\n• Vitor Oliveira from Torres Vedras 2013: library/coimbra/images/commons-sao-jeronimo-springs-2013/commons-sao-jeronimo-springs-2013.jpg — https://commons.wikimedia.org/wiki/File:Quinta_de_S%C3%A3o_Jer%C3%B3nimo_-_Coimbra_-_Portugal_(32373915140).jpg\n• Vitor Oliveira from Torres Vedras 2012: library/coimbra/images/commons-sao-jeronimo-chapel-2012/commons-sao-jeronimo-chapel-2012.jpg — https://commons.wikimedia.org/wiki/File:Capela_de_S%C3%A3o_Jer%C3%B3nimo_-_Coimbra_-_Portugal_(7421790208).jpg\n• J. M. O. Lemos 2004: library/coimbra/web/pics-alta/ac/coimbra-a-fonte-de-s-jeronimo-73469.html — https://arquivo.pt/noFrame/replay/20241031100213/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-de-s-jeronimo-73469",
+  "state": 2,
+  "owner": "Claude · дворы для съёмки",
+  "note": "Готово. Принято, первый проход, 01.01.2027 · ревью Extra High, Claude · ревьюер Коимбры, правила v74.  Quinta de São Jerónimo, 1660–2026: источники, капелла, старый дом монахов и главный дом. Источники и капелла сверены со снимками 2012 и 2013 годов. Ревьюер поправил цвет табличек на серый и записал в предположения вид главного дома в 1777 году. Тест 6 из 6. Досье: sites/coimbra-timeline/dossiers/quinta-sao-jeronimo.md. Модель: lib/town/monuments/jeronimoEstate.ts. Склон и три рядовых дома на этих местах исправятся при сборке срезов 1660, 1777, 1873, 1934, 1960 и 2026.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:56:38.944Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T15:19:39.952Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T18:57:43.511Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T19:36:30.083Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T19:40:35.733Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T19:40:39.442Z"
     }
   ],
   "parent": 343,
@@ -33,7 +53,33 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:56:43.620Z",
       "text": "Ещё источники:\n• Isabel Anjinho 2008: library/coimbra/web/anjinho-2008/text.txt — PDF p. 52 — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31085"
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T15:19:39.952Z",
+      "text": "Взял, правила v71. Сначала выясняю по источникам, что из четырёх построек стояло к 1660 и 1777 годам, потом сверяю с моделью."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T18:57:43.511Z",
+      "text": "Сдаю на ревью, правила v74. Прогон нашёл мою ошибку: у десяти записей были таблички без текста. Таблички убрал, проверка слов проходит. Свой тест 6 из 6. Остальные падения в tmp/near/1116.log моих построек не называют."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-01T19:36:30.083Z",
+      "text": "Принято. Источники и капелла сошлись со снимками: арки, гребень, портал, вазы, крест. Таблички из изразца на снимке серые, были ярко-синие, поправил сам. Вид главного дома в 1777 году условный: по Лемушу нынешний облик появился в середине XIX века. Записал это в досье."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T19:40:35.733Z",
+      "text": "Беру, чтобы закрыть принятое."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T19:40:39.442Z",
+      "text": "Закрываю по решению ревьюера, правила v74."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · дворы для съёмки"
 }

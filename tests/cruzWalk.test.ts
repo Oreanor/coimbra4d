@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import type { Town } from '../lib/town/city.ts';
 import { toLngLat } from '../lib/town/coordinates.ts';
-import { cruzGallery, cruzInterior, cruzLevel, cruzSubsoil } from '../lib/town/monuments/cruzLevels.ts';
+import { cruzGallery, cruzInterior, cruzLevel, cruzLocal, cruzSubsoil } from '../lib/town/monuments/cruzLevels.ts';
+import monuments from '../data/monuments.json' with { type: 'json' };
+import { COURT, mangaPlace } from '../lib/town/monuments/mangaFrame.ts';
 import { gateWalks, mangaWalks, openBay, WALK_DEPTH, type Arcade } from '../lib/town/monuments/cruzArcades.ts';
 import { Solids } from '../lib/town/solids.ts';
 import { YEARS } from '../lib/town/years.ts';
@@ -15,11 +17,16 @@ const world = (x: number, z: number) => [
   -201.8 - x * Math.sin(a) - z * Math.cos(a),
 ] as const;
 const local = (x: number, z: number) => toLngLat(...world(x, z));
+/** A place in the garden of the Manga, metres from its temple to the south and west, in the frame of the monastery. */
+const garden = (x: number, z: number) => cruzLocal(...mangaPlace(x, z));
 const ground = () => 20;
 
 for (const { id, year } of YEARS.filter(y => y.year >= 1185)) {
   test(`Santa Cruz ${year}: pedestrian clearance in the published city`, () => {
     const town: Town = JSON.parse(gunzipSync(readFileSync(`public/${id}/town.json.gz`)).toString());
+    // the fountain of the Manga where its record has it now: the published slices get it with their next build
+    const at = monuments.find(m => m.id === 'manga')!;
+    town.monuments = town.monuments.map(m => m.id === 'manga' ? { ...m, at: [at.at[0], at.at[1]], turn: at.turn } : m);
     const solids = new Solids({ ...town, houses: town.houses.filter(h => Math.hypot(h.at[0] + 230, h.at[1] + 236) < 185) });
     const pass = (at: ReturnType<typeof local>, eye: number) => {
       assert.equal(solids.top(at, ground), null, String(at));
@@ -76,7 +83,7 @@ for (const { id, year } of YEARS.filter(y => y.year >= 1185)) {
       }else{
         follow(.49,.39,.49,-38.65);
         follow(.49,-38.65,-9.46,-38.65);
-        follow(-55.3,-101.3,-34.85,-101.3);
+        follow(...garden(year < COURT.from ? -31.7 : COURT.north + .1, 0), ...garden(-11.25, 0));
         assert.ok(solids.blocked(local(-38.4,-76),24,ground));
       }
     }
@@ -123,12 +130,12 @@ for (const { id, year } of YEARS.filter(y => y.year >= 1185)) {
       for (let k = 0; k < 8; k++) {
         const a = k * Math.PI / 4;
         for (let r = 1.6; r < (k % 2 ? 4.12 : 9); r += .1) {
-          const x = -23.6 + Math.cos(a) * r, z = -101.3 + Math.sin(a) * r;
+          const [x, z] = garden(Math.cos(a) * r, Math.sin(a) * r);
           pass(local(x,z), cruzLevel(...world(x,z), year)! + 1.7);
         }
       }
       assert.ok(solids.blocked(local(-21, -93), 25.8, ground));
-      assert.equal(cruzInterior(...world(-2.45, -112.34), year), year < 1935);
+      assert.equal(cruzInterior(...world(-2.45, -112.34), year), year < 1935 || year >= COURT.from);
       pass(local(0, 1.6), 21);
       if (year >= 1858) {
         assert.equal(solids.blocked(local(0, 2.84), 21, ground), year <= 1990);
@@ -137,7 +144,7 @@ for (const { id, year } of YEARS.filter(y => y.year >= 1185)) {
       }
       pass(local(-30, -86), 25.8);
       pass(local(-23.6, -93), 25.8);
-      assert.ok(solids.blocked(local(-23.6, -101.3), 26.8, ground));
+      assert.ok(solids.blocked(local(...garden(0, 0)), 26.8, ground));
       assert.ok(solids.blocked(local(-24.71, -53.875), 22, ground));
       assert.equal(cruzSubsoil(...world(6.1, 0), year, 22), 22);
       assert.equal(cruzSubsoil(...world(0, 7.1), year, 22), 22);

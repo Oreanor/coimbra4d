@@ -92,15 +92,19 @@ export function painted(vertex: string, fragment: string): [string, string] | nu
       attribute float aTrust;
       flat varying float vTrust;
       flat varying float vFire;
-      uniform vec4 uPaints[${PAINTS.length * 3}];
+      uniform highp sampler2D uPaints;
+      #define PAINT(k) texelFetch(uPaints, ivec2(k, paint), 0)
       ${given}
       varying vec2 vAgeAt;
       void main() {
         vTrust = aTrust;
         vAgeAt = (position.xz - normal.xz * 0.7 - vec2(${MIDDLE.map((v) => v.toFixed(1)).join(', ')})) / ${(2 * REACH).toFixed(1)} + 0.5;
-        int paint = int(mod(aPaint + 256.0, 256.0) + 0.5) * 3;
-        vFire = uPaints[paint + 2].w;
-        uColor = uPaints[paint].rgb; uTurf = uPaints[paint].a; uMatter = uPaints[paint + 1]; uGloss = uPaints[paint + 2].xy;${vertex.slice(start)}`, fragment];
+        #ifndef SHADOW_PASS // the shadows take this shader too (sunShadow.ts), and no colours
+        int paint = int(mod(aPaint + 256.0, 256.0) + 0.5);
+        vFire = PAINT(2).w;
+        uColor = PAINT(0).rgb; uTurf = PAINT(0).a; uMatter = PAINT(1); uGloss = PAINT(2).xy;
+        #endif
+${vertex.slice(start)}`, fragment];
 }
 
 const colourOf = (name: string) => PALETTE[name] ?? '#ff00ff';
@@ -113,7 +117,11 @@ export function paintBox(uniforms: SimpleLitUniforms, level: Level = 'medium'): 
   const list: THREE.Vector4[] = [];
   for (const name of PAINTS) { const { r, g, b } = new THREE.Color(colourOf(name)), m = madeOf(name); list.push(new THREE.Vector4(r, g, b, m.turf ?? 0), new THREE.Vector4(m.m, m.tile, m.strength, m.weather), new THREE.Vector4(SHEEN[name] ?? m.glass * (MIRRORS[name] ?? 1), m.metal, 0, CANDLE[name] ?? 0)); }
   layStones(one, list, PAINTS, level);
-  one.uniforms.uPaints = { value: list };
+  // in a texture, a row to a paint: as plain uniforms they were 732 vectors, and a card need have 256 for the corners. (Not in a uniform block:
+  // the towns of two years share the program, and three.js leaves it with the block of the first, which goes when that town does.)
+  const box = new THREE.DataTexture(new Float32Array(list.flatMap((v) => v.toArray())), 3, PAINTS.length, THREE.RGBAFormat, THREE.FloatType);
+  box.name = 'town paints'; box.needsUpdate = true;
+  one.uniforms.uPaints = { value: box };
   one.uniforms.uTrustOn = { value: false };
   one.uniforms.uTrustTints = { value: LEVELS.map(level => new THREE.Color(TRUST_COLOURS[level])) };
   one.uniforms.uAgeOn = { value: 0 };

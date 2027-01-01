@@ -1,0 +1,26 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+полный текст	Internet Archive	205 запросов о городе, улицах, мосте, монастырях по пяти отрезкам 1500–1935	4870	просмотрены тексты около 100 книг	число изданий без повторов; три запроса сайт отклонил с ошибкой 400
+каталог	Internet Archive	75 известных путешествий по авторам		проверены	взято 10 книг; L’Évêque 1814, Murphy, Kinsey, Harrison, Link уже есть
+сайт	FranceArchives	https://francearchives.gouv.fr/fr/search?q=Co%C3%AFmbre	131	просмотрены все 14 страниц списка	слайды Озеля 1959 года, альбомы Лапрада, бумаги 1810 года; каталог ботанического сада Ms 1440
+сайт	Casa de Velázquez, фонд изображений	Coimbra	16	просмотрено	видов города нет
+сайт	OpenHistoricalMap	Coimbra	1	просмотрено	только точка города
+сайт	digital.library.illinois.edu	Coimbra		ответ 202 без содержания, поиск не сделан	
+сайт	nas.gov.sg	Coimbra		ответ 202 без содержания, поиск не сделан	
+сайт	naa.gov.au	Coimbra		не отвечает, поиск не сделан	
+сайт	lume.ufrgs.br	Coimbra		не отвечает, поиск не сделан	
+сайт	repositorio.unicamp.br	Coimbra		не отвечает, поиск не сделан	
+сайт	livrepository.liverpool.ac.uk	Coimbra		не отвечает, поиск не сделан	
+сайт	www.adb.uminho.pt	Coimbra		не отвечает, поиск не сделан	
+сайт	collection.sl.nsw.gov.au	Coimbra		отказ 405, поиск не сделан	
+сайт	dehesa.unex.es	Coimbra		отказ 403, поиск не сделан	
+сайт	repositorio.ufba.br	Coimbra		отказ 468, поиск не сделан	
+сайт	pesquisa.adb.uminho.pt	Coimbra		отказ 400, поиск не сделан	
+сайт	repositorio.uchile.cl	Coimbra		закрыт для программ, открыть вручную	
+сайт	digitum.um.es	Coimbra		закрыт для программ, открыть вручную	
+сайт	repositorio.filo.uba.ar	Coimbra		закрыт для программ, открыть вручную	
+сайт	repositorio.ufmg.br	Coimbra		закрыт для программ, открыть вручную	
+сайт	repositorio.unal.edu.co	Coimbra		закрыт для программ, открыть вручную	
+сайт	scholarbank.nus.edu.sg	Coimbra		закрыт для программ, открыть вручную	
+сайт	wiredspace.wits.ac.za	Coimbra		закрыт для программ, открыть вручную	
+сайт	digitalrepository.lib.hku.hk	Coimbra		закрыт для программ, открыть вручную	
+сайт	U-Tokyo	Coimbra		ответ 404, поиск не сделан	

@@ -23,15 +23,19 @@ const offLine = (x: number, y: number, a: P, b: P) => { const dx = b[0] - a[0], 
 /** The trees of the photographs, and `rules`: whether something else of a kind and size may still be planted at a place. */
 export function photographed({ reach, at, heights }: Crowns, greens: readonly Green[], streets: readonly Street[], year: number, far: number) {
   const whose = groundsOf(greens, year, far), hand = greens.filter((g) => HAND.test(g.id) && g.ring && stands(g, year)), byHand = groundsOf(hand, year, far), out: Crown[] = [];
+  // (a tree of a street that is on the map has its own entry, with its kind: the crown over it is the same tree)
+  const mapped = greens.filter((g) => g.id.startsWith('street-tree-') && stands(g, year)).flatMap((g) => g.at ?? []);
   const near = streets.filter((s) => s.kind !== 'square' && stands(s, year)).map((s) => ({ s, reach: s.width / 2 + 3, x0: Math.min(...s.line.map((p) => p[0])) - 20, x1: Math.max(...s.line.map((p) => p[0])) + 20, y0: Math.min(...s.line.map((p) => p[1])) - 20, y1: Math.max(...s.line.map((p) => p[1])) + 20 }));
   const rows = new Map(greens.filter((g) => g.kind === 'row' && stands(g, year)).flatMap((g) => (g.streets ?? []).map((id) => [id, g] as const)));
+  const counted = greens.filter((g) => g.counted && g.ring && stands(g, year)), told = counted.length ? groundsOf(counted, year, far) : undefined;
   for (let i = 0; i < at.length; i += 3) {
-    const [x, y, r] = [at[i] / 10, at[i + 1] / 10, at[i + 2] / 10]; if (byHand(x, y)) continue;
+    const [x, y, r] = [at[i] / 10, at[i + 1] / 10, at[i + 2] / 10]; if (byHand(x, y) || told?.(x, y)) continue;
     let way: Street | undefined, best = Infinity;
     for (const n of near) if (x > n.x0 && x < n.x1 && y > n.y0 && y < n.y1) for (let k = 1; k < n.s.line.length; k++) { const d = offLine(x, y, n.s.line[k - 1], n.s.line[k]); if (d < n.reach && d < best) { best = d; way = n.s; } }
     // (a crown leans over the carriageway: its stem stands on the pavement)
     let px = x, py = y; const kerb = way && way.width >= 6 && way.kind !== 'lane' ? roadway(way.width).half + 0.75 : 0;
     if (way && best < kerb) { if (best < 0.5 || kerb - best > r + 0.5) continue; const [a, b] = foot(way.line, x, y); px = a + (x - a) * kerb / best; py = b + (y - b) * kerb / best; }
+    if (mapped.some(([a, b]) => Math.abs(a - px) < 3 && Math.hypot(a - px, b - py) < 3)) continue;
     const kinds = ((way && rows.get(way.id)) ?? whose(x, y))?.species.filter(([id]) => TREES.has(id)) ?? [], wide = 2 * r, fits = (list: readonly [SpeciesId, number][]) => list.filter(([id]) => { const k = wide / TREES.get(id)!; return k > 0.3 && k < 1.35; });
     const height = year === 2026 ? heights?.get(at[i] * 100000 + at[i + 1]) : undefined;
     const pool = fits(kinds).length ? fits(kinds) : fits(ANY).length ? fits(ANY) : ANY;

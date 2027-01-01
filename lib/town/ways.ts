@@ -9,11 +9,19 @@ import { bridgeRelief } from './monuments/bridgeRelief.ts';
 import { isPortela, portela } from './monuments/portela.ts';
 import { isRailway, rails } from './monuments/rails.ts';
 import { behindWalls, ON_QUAY } from './monuments/cityParkPlan.ts';
+import { BANK, beforeBank, LENGTH, squareLand, TODAY_MOUTH, WALK } from './monuments/santaClaraHeads.ts';
 import { halvesOf, partedLand } from './monuments/maioSquare.ts';
 import { tramRails } from './monuments/tram.ts';
 import { trainsIn, tramsIn } from './monuments/tram1960.ts';
-import { clearOf, FRONTS, tramWires } from './monuments/tramWires.ts';
+import { clearOf, FRONTS, tramWires } from './monuments/tramWires.ts'; import { mains1960 } from './monuments/mains1960.ts';
 import { dinisPaving, monumentalSteps } from './monuments/dinis.ts';
+import { largaLamps, largaWall, portaFerreaLamps, portaFerreaPaving } from './monuments/portaFerreaPaving.ts';
+import { sansaoLines } from './monuments/sansaoLines.ts';
+import { seNovaPaving } from './monuments/seNovaPaving.ts';
+import { velhaBed, velhaFootway, velhaRing, velhaTerrace } from './monuments/velhaTerrace.ts';
+import { VIEIRA, vieiraEdges1960 } from './monuments/vieira1960.ts';
+import { vieiraFence1960 } from './monuments/vieiraFence.ts';
+import { TOVIM_ROAD, tovimPavement } from './monuments/tovim1960.ts';
 import { feira1395 } from './monuments/praca1395.ts';
 import { santaAnaClose } from './monuments/santaAnaClose.ts';
 import { STREETS as BY_TRINITY, streetBed } from './monuments/trindadeChurchPlan.ts';
@@ -22,13 +30,25 @@ import { edges, merlonRow } from '../../src/world3d/landmarks/fortParts.ts';
 import { facade, ngon, swept, turned, type Facade, type Plan, type Profile } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, P, Street, Town } from './city.ts';
+import { besideLate, lateStreet } from './lateWays.ts';
+import { well, WELLS } from './marketWays.ts';
+import { besideIn1570 } from './closes1570.ts';
+import { pracaWalks } from './pracaWalks.ts';
+import { forumBenches, romanStreet } from './romanWays.ts';
 import { archHole, chance, clamp, mix, pathOf, pierced, railing, reveal, voussoirs, type Path } from './walls.ts';
 import { junctionsOf } from './junctions.ts';
 import { bedOf, drape, drapedTop } from './draped.ts';
 import { StreetIndex, boxOf, meet, type Box } from './streetIndex.ts';
 import { stairProfile, isStreet, STREET_SKIRT, streetGrade, hillLane } from './streetGrade.ts';
 import { pavingRank, courseOf, roomOf, eased, LIFT, liftOf, pavingOf, pavingsOf, seedOf, type Paving, type Pavings, type Pattern } from './paving.ts';
+import { almeidaBed } from './almeidaYard.ts';
+import { almeidaWall } from './almeidaWall.ts';
+import { beiraBed, beiraRock } from './beiraRoad.ts';
+import { arcosLand, arcosPaving, arcosRing } from './arcosPaving.ts';
+import { gardenWalk } from './gardenWalk.ts';
+import { sousaWalk } from './sousaWalk.ts';
 import { waterIn } from './years.ts';
+import { steelLamp, tallLamp } from './monuments/tallLamp.ts';
 
 export { pavingOf };
 
@@ -204,6 +224,7 @@ function coveredByBridge(way: Street, bridges: Span[], ground: Ground) {
       if (away >= bridge.half(s) + 0.6) continue;
       // The clamped endpoint includes the street behind the apron at Portagem.
       if (bridge.way.id === 'ponte-de-santa-clara' && !s) continue;
+      if (bridge.way.id === 'ponte-de-santa-clara' && way.id === 'largo-da-portagem' && s < santaClaraPiers(bridge.L)[0]) return true;
       const up = bridge.deck(s) - ground(x, z);
       if (!(up > 0.12)) continue;
       if (up > 2.6 && bridge.way.from >= 1950) {
@@ -224,6 +245,8 @@ function meeting(way: Street, others: readonly Street[], ground: Ground, plan: P
     const other = pavingRank(o);
     return other > rank || (!bus && other === rank && o.id > way.id);
   });
+  /** (the streets by the river of today open to the bridge of Santa Clara between the kerbs of its head) */
+  const clara = way.from >= 2025 && bridges.some((o) => o.id === 'ponte-de-santa-clara');
   const bridged = coveredByBridge(way, bridges.map(o => spanned(o, ground, others)), ground);
   const loose = new Map(near.map((n) => [n, bare(plan.get(n.o)!)]));
   // From afar, the separate ribbons take the place of the junction net.
@@ -259,7 +282,7 @@ function meeting(way: Street, others: readonly Street[], ground: Ground, plan: P
       }
       return up;
     },
-    on: (x: number, z: number, by = 0) => near.some(n => holds(n, x, z, by)),
+    on: (x: number, z: number, by = 0) => near.some(n => holds(n, x, z, by)) || clara && inRing(x, z, TODAY_MOUTH),
     bridged, sharedGrade,
     under: (x: number, z: number) => bridged(x, z) || greater.some((n) => {
       if (!nearWay(n, x, z, 0)) return false;
@@ -328,7 +351,9 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
   // Recess the shared paving below the landing, not below the raw hillside.
   const overlap: Ground = fork ? (x, z) => Math.hypot(x + 174, z + 200) < 10
     ? lie(path.nearest([x, z]).s, x, z) : bed(x, z) : bed;
-  for (const [a, b] of alone) laid.push(ribbon(kit, path, strips, a, b, step, lie, STREET_SKIRT, seed, { on, under, base: bus ? undefined : overlap, fit: up * 0.6, room }));
+  // (a roadway that changes its stone on the way is laid in two lengths)
+  const firsts = p.first && stripsOf({ ...p, way: p.first.way }, way.width, detail), lengths = alone.flatMap(([a, b]): [number, number, typeof strips][] => !firsts || a >= p.first!.to ? [[a, b, strips]] : b <= p.first!.to ? [[a, b, firsts]] : [[a, p.first!.to, firsts], [p.first!.to, b, strips]]);
+  for (const [a, b, strips] of lengths) laid.push(ribbon(kit, path, strips, a, b, step, lie, STREET_SKIRT, seed, { on, under, base: bus ? undefined : overlap, fit: up * 0.6, room }));
   // round ends, so that no corner is left open where ways meet
   if (!path.loop) for (const s of [0, path.length]) {
     const line = path.spot(s), here = room?.(s) ?? { mid: 0, share: 1 }, e = { ...line, x: line.x + line.nx * here.mid, z: line.z + line.nz * here.mid }, k = s ? 1 : -1, r = (way.width / 2 - (p.side ?? 0)) * here.share, n = [8, 5, 3][detail];
@@ -381,18 +406,19 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
       }
       continue;
     }
-    kit.material = p.way;
+    kit.material = !s && p.first ? p.first.way : p.way;
     for (let i = 0; i < n; i++) kit.tri(middle, rim[i], rim[i + 1], UP);
   }
   // (the upper half of Praça 8 de Maio stood over the land)
   const trams = detail < 2 ? tramsIn(way, year) : [], raised = trams.length ? partedLand(ground, year) : ground;
   // the squares the rails run over, as they are paved
-  const squares = !trams.length ? [] : (others ?? []).filter((o) => o.kind === 'square').flatMap((o) => (halvesOf(o.id, ground, year) ?? [{ line: o.line, ground }]).map((q) => ({ line: q.line, top: drapedTop(bedOf(q.ground, liftOf(o, detail), detail ? 8 : 4), detail ? 8 : 4) })));
+  const squares = !trams.length ? [] : (others ?? []).filter((o) => o.kind === 'square').flatMap((o) => (halvesOf(o.id, ground, year) ?? [{ line: o.line, ground: o.id === 'largo-da-portagem' && o.from === 1954 ? squareLand(ground) : ground }]).map((q) => ({ line: q.line, top: drapedTop(bedOf(q.ground, liftOf(o, detail), detail ? 8 : 4), detail ? 8 : 4) })));
   const paved: Ground = (x, z) => {
     const { s, away } = path.nearest([x, z]), m = path.spot(s);
     const u = (x - m.x) * m.nx + (z - m.z) * m.nz;
-    let h = Math.max(bed(x, z), meets?.top(x, z) ?? -Infinity, raised(x, z));
-    for (const q of squares) if (inRing(x, z, q.line)) h = Math.max(h, q.top(x, z));
+    // inside a square its own paving is drawn, and neither the bed of the street that runs into it nor their junction
+    const over = squares.filter((q) => inRing(x, z, q.line)).map((q) => q.top(x, z));
+    let h = Math.max(over.length ? Math.max(...over) : bed(x, z), meets && (!over.length || meets.covers(x, z, -0.1)) ? meets.top(x, z) : -Infinity, raised(x, z));
     if (away <= kerb && s > 0 && s < path.length) {
       for (const piece of laid) h = Math.max(h, piece(s, u) ?? -Infinity);
     }
@@ -402,24 +428,26 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
     tramRails(kit, tram, raised, paved, detail);
     tramWires(kit, tram, paved, { path, kerb, half: way.width / 2, built: way.built, on, fronts: FRONTS.has(way.id), clear: clearOf(others ?? [way], year), year }, detail);
   }
+  if (year === 1960) mains1960(kit, way.id, paved, ground, detail);
   if (isRailway(way.id)) rails(kit, path, paved, detail);
   if (trams.length) for (const train of trainsIn(way, year)) tramRails(kit, train, ground, paved, detail);
   if (p.pattern && !detail) {
     // two sets of slanting lines through each strip of the street, in short lengths that lie on its paving as it has been laid
     const top = (s: number, u: number) => { for (const f of laid) { const y = f(s, u); if (y !== null) return y; } return null; };
-    const lie = (s: number, u: number) => { const e = path.spot(s), x = e.x + e.nx * u, z = e.z + e.nz * u; return v3(x, (top(s, u) ?? Math.max(bed(x, z), meets?.top(x, z) ?? -Infinity) + (Math.abs(u) > kerb ? p.high ?? 0 : 0)) + 0.03, z); };
-    const rhombs = ({ of, line, long, beside }: Pattern, from: number, to: number, across: number) => {
-      const wide = (to - from) / across, parts = Math.max(2, Math.ceil((to - from) / 0.7)), run = long * across, w = line / 2 * Math.hypot(long, wide) / wide, at = (s: number) => p.pattern!(path.spot(clamp(s, 0, path.length)).z)?.of === of, turn = (s: number, l: number) => { const a = path.spot(clamp(s, 0, path.length)), b = path.spot(clamp(s + l, 0, path.length)); return a.tx * b.tx + a.tz * b.tz; }, whole = (s: number, l: number) => at(s) && at(s + l) && turn(s, l) > 0.955; kit.material = of; // (no rhomb is broken off, nor laid round a bend: its lines would curl there)
+    const lie = (s: number, u: number) => { const e = path.spot(s), x = e.x + e.nx * u, z = e.z + e.nz * u; return v3(x, (top(s, u) ?? Math.max(bed(x, z), meets?.top(x, z) ?? -Infinity) + (Math.abs(u) > kerb ? p.high ?? 0.13 : 0)) + 0.03, z); };
+    const rhombs = ({ of, line, broad, long, beside }: Pattern, from: number, to: number, across: number) => {
+      const wide = (to - from) / across, parts = Math.max(2, Math.ceil((to - from) / 0.7)), run = long * across, slant = Math.hypot(long, wide) / wide / 2, at = (s: number) => p.pattern!(path.spot(clamp(s, 0, path.length)).z)?.of === of, turn = (s: number, l: number) => { const a = path.spot(clamp(s, 0, path.length)), b = path.spot(clamp(s + l, 0, path.length)); return a.tx * b.tx + a.tz * b.tz; }, whole = (s: number, l: number) => at(s) && at(s + l) && turn(s, l) > 0.955; kit.material = of; // (no rhomb is broken off, nor laid round a bend: its lines would curl there)
       // (a band that goes over the whole street is laid whole or not at all: of one half under another way only a stump would be left)
       const cut = (n: number, k: number) => !beside && !!on && Array.from({ length: parts }, (_, i) => (i + 0.5) / parts).some((q) => { const m = path.spot(clamp((n + across * q) * long, 0, path.length)), u = k > 0 ? mix(from, to, q) : mix(to, from, q); return on(m.x + m.nx * u, m.z + m.nz * u); });
-      for (let n = -across; n * long < path.length; n++) for (const k of [-1, 1]) if (whole(n * long, run) && !cut(n, k)) for (let i = 0; i < parts; i++) {
+      for (let n = -across; n * long < path.length; n++) for (const k of [-1, 1]) if (whole(n * long, run) && !cut(n, k)) for (let i = 0, w = (n % 2 ? line : broad ?? line) * slant; i < parts; i++) {
         const a = n * long + run * i / parts, b = a + run / parts, u = k > 0 ? mix(from, to, i / parts) : mix(to, from, i / parts), v = k > 0 ? mix(from, to, (i + 1) / parts) : mix(to, from, (i + 1) / parts); if (a - w < 0.05 || b + w > path.length - 0.05) continue;
         const m = path.spot((a + b) / 2); if (on?.(m.x + m.nx * (u + v) / 2, m.z + m.nz * (u + v) / 2)) continue;
+        if (beside && meets && top((a + b) / 2, (u + v) / 2) === null && !meets.walked(m.x + m.nx * (u + v) / 2, m.z + m.nz * (u + v) / 2)) continue;
         kit.quad(lie(a - w, u), lie(b - w, v), lie(b + w, v), lie(a + w, u), UP);
       }
     };
     const half = kerb - 0.05, edge = way.width / 2 - 0.02, seen = new Set<Pattern>(); for (let s = 0; s <= path.length; s += 2) { const q = p.pattern(path.spot(s).z); if (q) seen.add(q); }
-    for (const q of seen) if (!q.beside) rhombs(q, -edge, edge, q.across); else { rhombs(q, -half, half, q.across); for (const k of [-1, 1]) rhombs(q, Math.min(k * (kerb + 0.2), k * edge), Math.max(k * (kerb + 0.2), k * edge), q.beside); }
+    for (const q of seen) if (!q.beside) rhombs(q, -edge, edge, q.across); else { if (q.across) rhombs(q, -half, half, q.across); for (const k of [-1, 1]) rhombs(q, Math.min(k * (kerb + 0.2), k * edge), Math.max(k * (kerb + 0.2), k * edge), q.beside); }
   }
   if (p.lines && detail < 2) {
     kit.material = 'white';
@@ -431,15 +459,31 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
       }
       return null;
     };
-    for (let s = 3; s + 4 < path.length; s += 7) {
+    const line = (a: number, half: number) => {
+      const l = paint(a, -half), r = paint(a, half), p = paint(a + 1, -half), q = paint(a + 1, half);
+      if (l && r && p && q) kit.quad(l, p, q, r, UP);
+    };
+    const set = p.seam ? p.first?.to ?? 0 : Infinity;
+    for (let s = 3; s + 4 < Math.min(path.length, set); s += 7) {
       const m = path.spot(s + 1.5);
       if (on?.(m.x, m.z) || shared.some(([a, b]) => s + 3 > a && s < b)) continue;
-      for (let a = s; a < s + 3; a++) {
-        const l = paint(a, -0.06), r = paint(a, 0.06), p = paint(a + 1, -0.06), q = paint(a + 1, 0.06);
-        if (l && r && p && q) kit.quad(l, p, q, r, UP);
-      }
+      for (let a = s; a < s + 3; a++) line(a, 0.06);
+    }
+    if (p.seam) kit.material = p.seam;
+    for (let s = set; s + 1 < path.length; s++) {
+      const m = path.spot(s + 0.5);
+      if (!on?.(m.x, m.z) && !shared.some(([a, b]) => s + 1 > a && s < b)) line(s, 0.15);
     }
   }
+  // on the stones as they are laid, which go with the land a length at a time
+  const laidBed = (x: number, z: number) => {
+    const { s } = path.nearest([x, z]), c = path.spot(s), u = (x - c.x) * c.nx + (z - c.z) * c.nz;
+    for (const piece of laid) { const y = piece(s, u); if (y != null) return y; }
+    return lie(s, x, z);
+  };
+  if (year === 100 && p.rims && detail < 2 && others) romanStreet(kit, way, path, laidBed, detail, others, (x, z) => !below?.(x, z));
+  if (year === 650 && p.slabs && detail < 2 && way.kind !== 'bridge') lateStreet(kit, way, path, laidBed, detail, (x, z) => !below?.(x, z));
+  if (year === 650 && others) besideLate(kit, way, path, (x, z) => Math.max(ground(x, z), on?.(x, z) ? -Infinity : path.nearest([x, z]).away < way.width / 2 ? laidBed(x, z) : -Infinity), detail);
 }
 
 // ── stairs ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -478,7 +522,7 @@ function square(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
   const ring = pathOf(way.line, true).points.slice(0, -1);
   if (ring.length < 3) return;
   const republica = way.id === 'praca-da-republica-hoje';
-  const c = (republica || (way.id.startsWith('largo-da-portagem-') && year < 1859)) && detail < 2 ? 2 : [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c, undefined, ON_QUAY.has(way.id) ? behindWalls : undefined), up = ([x, z]: P) => v3(x, bed(x, z), z);
+  const c = (republica || (way.id.startsWith('largo-da-portagem-') && year < 1859) || (way.id === 'largo-da-se-velha' && year >= 1960) || way.id === 'rua-nicolau-chanterenne-square') && detail < 2 ? 2 : [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c, undefined, ON_QUAY.has(way.id) ? behindWalls : way.id === 'largo-da-portagem' && way.from === 1954 ? beforeBank : undefined), up = ([x, z]: P) => v3(x, bed(x, z), z);
   kit.material = pavingOf(way, year).way;
   drape(kit, ring, bed, c);
   const edge = pathOf(ring, true), turn = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? -1 : 1, ss = edge.cuts(0, edge.length, c);
@@ -1657,18 +1701,36 @@ function haunched(kit: MeshKit, b: Span, at: readonly number[], ribs: readonly n
     kit.quad(beside(b, s, ds + y(p), u - thick / 2), beside(b, t, dt + y(q), u - thick / 2), beside(b, t, dt + y(q), u + thick / 2), beside(b, s, ds + y(p), u + thick / 2), DOWN);
   }
 }
-function slabEdge(kit: MeshKit, b: Span, wide: number, thick: number, material: string, step: number) {
-  const ss = b.path.cuts(0, b.L, step), w = wide / 2; kit.material = material;
+function slabEdge(kit: MeshKit, b: Span, wide: number, thick: number, material: string, step: number, from = 0) {
+  const ss = b.path.cuts(from, b.L, step), w = wide / 2; kit.material = material;
   for (let i = 0; i + 1 < ss.length; i++) for (const k of [-1, 1]) { const m = b.path.spot((ss[i] + ss[i + 1]) / 2), [y, z] = [b.deck(ss[i]), b.deck(ss[i + 1])]; kit.quad(beside(b, ss[i], y - thick, k * w), beside(b, ss[i + 1], z - thick, k * w), beside(b, ss[i + 1], z + 0.2, k * w), beside(b, ss[i], y + 0.2, k * w), v3(m.nx * k, 0, m.nz * k)); }
 }
+/** The five spans of the bridge of 1954 from one bank to the other, m (Lopes 2017, p. 28): on the plan of 1960 and on today's map the river walls stand 190 m apart as well, the western one at the end of the line. */
+const SANTA_CLARA = { spans: [35, 40, 40, 40, 35], banks: 24.5, rise: 0.87 } as const;
+/** How far before the bank the footways of the bridge begin, m: there the pavements of the square come up to them. */
+export const MOUTH = 3.2;
+/** Where those spans begin and end along it. */
+export function santaClaraPiers(length: number) {
+  const a = Math.max(0.5, length - 190), k = (length - a) / 190;
+  return SANTA_CLARA.spans.reduce<number[]>((at, l) => [...at, at.at(-1)! + l * k], [a]);
+}
+/** The roadway rises from either bank to the middle: on the postcard Hilda 89 (delcampe-301316651), its camera worked out from the piers and the lamps, by 0.87 m, and both ends lie within 0.1 m of one height. That height is the streets' beside them, by the laser of 2024. */
+const humped = (b: Span): Span => {
+  const [a] = santaClaraPiers(b.L);
+  return { ...b, deck: (s) => { const t = clamp((s - a) / (b.L - a), 0, 1); return b.deck(s) + SANTA_CLARA.rise * 4 * t * (1 - t); } };
+};
+/** Where the footways of the bridge begin on the town's side, along it. */
+const santaClaraMouth = (length: number) => { const s = santaClaraPiers(length)[0] - MOUTH; return s > 1 ? s : 0; };
+/** On the town's side the roadway comes over the square without its footways; there the land and the asphalt of the square are left out under it (coveredByBridge, bridgeWayCuts). */
+const overSquare = (b: Span): Span => { const turn = santaClaraMouth(b.L); return { ...b, half: (s) => b.half(s) - (s < turn ? 3 : 0) }; };
 const santaClaraSpan: ToSpan = (way, ground, others) => {
-  if (way.id !== 'ponte-de-santa-clara') return spanOf(way, ground, 23.4, 0.04);
+  if (way.id !== 'ponte-de-santa-clara') return humped(spanOf(way, ground, SANTA_CLARA.banks, 0.04));
   // Until the roundabout of today an island with a lawn lay at the head of the bridge, where the mapped line begins: it starts 11 m farther on (plan of 1960, coimbra-46),
   // as high as the highest of the bank there.
   if (others?.some(o => o.id === 'largo-da-portagem' && o.from === 1954)) {
     const p = pathOf(way.line).spot(11), line: P[] = [[p.x, p.z], ...way.line.slice(1)];
     const bank = [0, 3, 6, 9].flatMap(s => [-6, 0, 6].map(u => ground(p.x + p.tx * s + p.nx * u, p.z + p.tz * s + p.nz * u)));
-    return spanOf({ ...way, line }, ground, 23.4, 0.04, [Math.max(...bank) + 0.09, 23.4]);
+    return overSquare(humped(spanOf({ ...way, line }, ground, SANTA_CLARA.banks, 0.04, [Math.max(...bank) + 0.09, SANTA_CLARA.banks])));
   }
   // The mapped west end is still over water. At the opposite end the
   // cambered carriageway of the roundabout stands above the terrain.
@@ -1687,18 +1749,23 @@ const santaClaraSpan: ToSpan = (way, ground, others) => {
       }
     }
   }
-  return spanOf(way, ground, 23.4, 0.04, [head, 23.4]);
+  return overSquare(humped(spanOf(way, ground, SANTA_CLARA.banks, 0.04, [head, SANTA_CLARA.banks])));
 };
 function santaClara(kit: MeshKit, b: Span, detail: Detail, year: number) {
   // Edgar Cardoso, opened 30.10.1954: five spans, 35 and 40 m, four piers a metre thick, 19.5 m long at the top, 6.5 m high; roadway 12 m, pavements 3 m each (Lopes 2017, p. 28)
-  const W = Math.max(12, b.W), parts = [b.L < 205 ? 0.5 : 11.5, 35, 40, 40, 40, 35, 11.5], all = parts.reduce((s, p) => s + p, 0), at = parts.slice(0, -1).reduce((l, p) => [...l, l.at(-1)! + p * b.L / all], [0]).slice(1), wide = { ...b, W };
-  for (const s of at.slice(1, -1)) { kit.material = 'concrete'; pier(kit, wide, s, 1.1, W + 1.5, b.deck(s) - 3.1, 'round', detail, 1.6); }
-  haunched(kit, b, at, detail < 2 ? [-W * 0.4, -W * 0.14, W * 0.14, W * 0.4] : [-W * 0.4, W * 0.4], 0.6, [3, 0.9], 'concrete', detail);
-  for (const [s, t] of [[0, at[0]], [at.at(-1)!, b.L]]) { for (const { f, y0, y1, h } of facesOf(kit, b, s, t, () => W * 0.44)) { const foot = Math.min(b.bed(s), b.bed(t)) - 2; kit.material = 'concrete'; kit.quad(f.at(-h, foot, 0), f.at(h, foot, 0), f.at(h, y1 - 0.1, 0), f.at(-h, y0 - 0.1, 0), f.out); } const e = s ? s : t, k = s ? -1 : 1, p = b.path.spot(e); kit.quad(beside(b, e, b.bed(e) - 2, -W * 0.44), beside(b, e, b.bed(e) - 2, W * 0.44), beside(b, e, b.deck(e) - 0.1, W * 0.44), beside(b, e, b.deck(e) - 0.1, -W * 0.44), v3(p.tx * k, 0, p.tz * k)); }
-  underside(kit, b, W, -0.3, 'concrete', 8); slabEdge(kit, b, W, 0.3, 'concrete', 8);
+  const W = Math.max(12, b.W), at = santaClaraPiers(b.L), wide = { ...b, W };
+  // the tops of the piers 3.6 m and the crowns of the girders 1.25 m under the roadway, the outer girders 8 m from its middle (the same postcard)
+  for (const s of at.slice(1, -1)) { kit.material = 'concrete'; pier(kit, wide, s, 1.1, W + 1.5, b.deck(s) - 3.6, 'round', detail, 1.6); }
+  haunched(kit, b, at, detail < 2 ? [-W * 0.428, -W * 0.143, W * 0.143, W * 0.428] : [-W * 0.428, W * 0.428], 0.6, [3.35, 1], 'concrete', detail);
+  for (const [s, t] of [[santaClaraMouth(b.L), at[0]], [at.at(-1)!, b.L]]) { if (t - s > 0.1) for (const { f, y0, y1, h } of facesOf(kit, b, s, t, () => W * 0.44)) { const foot = Math.min(b.bed(s), b.bed(t)) - 2; kit.material = 'concrete'; kit.quad(f.at(-h, foot, 0), f.at(h, foot, 0), f.at(h, y1 - 0.1, 0), f.at(-h, y0 - 0.1, 0), f.out); } const last = s === at.at(-1), e = last ? s : t, k = last ? -1 : 1, p = b.path.spot(e); kit.quad(beside(b, e, b.bed(e) - 2, -W * 0.44), beside(b, e, b.bed(e) - 2, W * 0.44), beside(b, e, b.deck(e) - 0.1, W * 0.44), beside(b, e, b.deck(e) - 0.1, -W * 0.44), v3(p.tx * k, 0, p.tz * k)); }
+  const turn = santaClaraMouth(b.L); underside(kit, b, W, -0.3, 'concrete', 8, turn); slabEdge(kit, b, W, 0.3, 'concrete', 8, turn);
   // Three-metre footways on each side, leaving four traffic lanes.
   const width = W - 0.02, walk = Math.min(3, W / 6);
-  ribbon(kit, b.path, stripsOf({ ...pavingOf(b.way, year), side: walk }, width, detail), 0, b.L, 6, (s) => b.deck(s) + 0.02, 0.2, seedOf(b.way.id));
+  // (on the town's side they turn away round both corners by the slabs: the plan of 1960 and the aerial photograph of 2025; before that the roadway alone)
+  const paved = pavingOf(b.way, year), deck = (s: number) => b.deck(s) + 0.02;
+  // (1.4 m wider than that: there the asphalt of the square leaves off)
+  if (turn) ribbon(kit, b.path, stripsOf({ ...paved, side: 0 }, width - 2 * walk + 1.4, detail), 0, turn, 6, deck, 0.2, seedOf(b.way.id));
+  ribbon(kit, b.path, stripsOf({ ...paved, side: walk }, width, detail), turn, b.L, 6, deck, 0.2, seedOf(b.way.id));
   kit.material = 'white';
   if (!detail && year >= 2000) {
     const lane = (width - 2 * walk) / 4;
@@ -1708,47 +1775,34 @@ function santaClara(kit: MeshKit, b: Span, detail: Detail, year: number) {
       kit.quad(mark(a, -0.06), mark(e, -0.06), mark(e, 0.06), mark(a, 0.06), UP);
     }
   }
-  // Portugal 78: close vertical bars above a projecting fascia and a
-  // flared lantern under a thin disc. Spacing estimated from the elevation.
-  if (detail < 2) for (const k of [-1, 1]) {
-    const d = k * (W / 2 - 0.2), ss = b.path.cuts(0, b.L, 6);
-    bridgeRail(kit, ss.map((s) => beside(b, s, b.deck(s) + 0.13, d)), 1.05, detail, { gap: detail ? 6 : 3, rails: [0.08, 1] });
+  if (detail === 2) return;
+  // From slab to slab (santaClaraHeads.ts) a railing of long upright rings under a thin rail, over a projecting white fascia: Hilda 89, and the street panoramas of 2026, where it is
+  // the same and of a pale ochre. The rings stand 0.51 m apart there, here 0.7, to keep within a bridge's share of triangles.
+  const [first, last] = [Math.max(0, at[0] - 0.6), b.L], ss = b.path.cuts(first, last, 6);
+  for (const k of [-1, 1]) {
+    const d = k * (W / 2 - 0.2), on = (s: number, y: number, u = d) => beside(b, s, b.deck(s) + y, u);
     for (let i = 1; i < ss.length; i++) {
-      const a = ss[i - 1], e = ss[i], m = b.path.spot((a + e) / 2);
-      const at = (s: number, y: number, u = d) => beside(b, s, b.deck(s) + y, u);
-      kit.beam(at(a, -0.07, d + k * 0.2), at(e, -0.07, d + k * 0.2), 0.18, 0.13, UP);
-      if (detail) continue;
-      const n = Math.round((e - a) / (i === 1 || i === ss.length - 1 ? 0.32 : 0.4));
-      for (let j = 0; j < n; j++) {
-        const s = a + (e - a) * (j + 0.5) / n;
-        // Return the bars in pairs near the banks (Portugal 78).
-        const loop = (i === 1 || i === ss.length - 1) && j - j % 2 + 1 < n;
-        const bend = loop ? (j % 2 ? -1 : 1) * (e - a) / n / 2 : 0;
-        for (const face of [-1, 1]) {
-          const normal = v3(m.nx * face, 0, m.nz * face);
-          const bar = (x: number, y: number, q: number, z: number, bottom = 0.022, top = 0.022) =>
-            kit.quad(at(x - bottom, y), at(x + bottom, y), at(q + top, z), at(q - top, z), normal);
-          const upright = s + bend * 0.18;
-          bar(upright, loop ? 0.31 : 0.2, upright, loop ? 1.05 : 1.16);
-          if (loop) {
-            // Short flats where each pair meets the upper and lower rails.
-            const elbow = s + bend * 0.69, flat = Math.abs(bend) * 0.31;
-            bar(elbow, 0.21, upright, 0.31, flat);
-            bar(upright, 1.05, elbow, 1.16, 0.022, flat);
-          }
+      const [a, e] = [ss[i - 1], ss[i]], m = b.path.spot((a + e) / 2);
+      kit.material = 'white'; kit.beam(on(a, -0.07, d + k * 0.2), on(e, -0.07, d + k * 0.2), 0.18, 0.13, UP);
+      kit.material = 'sand'; kit.beam(on(a, 1.18), on(e, 1.18), 0.07, 0.05, UP); kit.beam(on(a, 0.24), on(e, 0.24), 0.03, 0.03, UP);
+      const n = Math.max(1, Math.round((e - a) / (detail ? 1.4 : 0.7))), half = (e - a) / n * 0.34, t = detail ? 0.04 : 0.022;
+      for (let j = 0; j < n; j++) for (const face of [-1, 1]) {
+        const s = a + (e - a) * (j + 0.5) / n, normal = v3(m.nx * face, 0, m.nz * face);
+        for (const h of [-half, half]) {
+          kit.quad(on(s + h - t, detail ? 0.24 : 0.42), on(s + h + t, detail ? 0.24 : 0.42), on(s + h + t, detail ? 1.16 : 1), on(s + h - t, detail ? 1.16 : 1), normal);
+          if (!detail) for (const [y, tip] of [[1, 1.16], [0.42, 0.25]]) kit.tri(on(s + h - t, y), on(s + h + t, y), on(s, tip), normal);
         }
       }
     }
   }
-  if (detail < 2) for (let i = 0; i < 9; i++) for (const k of [-1, 1]) {
-    const s = b.L * (i + 0.5) / 9, p = beside(b, s, b.deck(s), k * (W / 2 - 0.6));
-    kit.material = 'white';
-    turned(kit, p.x, p.z, [[0.19, p.y], [0.14, p.y + 0.65], [0.08, p.y + 7.9], [0.2, p.y + 8.05]], 6);
-    kit.material = 'glassClear';
-    turned(kit, p.x, p.z, [[0.18, p.y + 8], [0.41, p.y + 9]], 6);
-    kit.material = 'white';
-    turned(kit, p.x, p.z, [[0, p.y + 8.98], [0.78, p.y + 9], [0.78, p.y + 9.08], [0, p.y + 9.18]], 8);
+  // The lamps: a pair over each pier and one at the head of the bridge (the last pair stands on the western bank). Today's steel ones are in the same places, and white masts
+  // stand in the middle of the first span and of the last.
+  const inward = (s: number, k: number): P => { const p = b.path.spot(s); return [-p.nx * k, -p.nz * k]; };
+  for (const s of [at[0] - 1.9, ...at.slice(1, -1)]) if (s > 0) for (const k of [-1, 1]) {
+    const p = beside(b, s, b.deck(s) + 0.14, k * 6.8), [nx, nz] = inward(s, k);
+    if (year < 2000) tallLamp(kit, [p.x, p.z], p.y, detail, 9.9, 0.93, 8); else steelLamp(kit, [p.x, p.z], p.y, detail, s < at[0] && k < 0 ? [[nx, nz], [-nx, -nz]] : [[nx, nz]]);
   }
+  if (year >= 2000) for (const s of [at[0] + 17.5, at[5] - 17.5]) for (const k of [-1, 1]) { const p = beside(b, s, b.deck(s), k * 6.9); kit.material = 'white'; turned(kit, p.x, p.z, [[0.06, p.y], [0.035, p.y + 10], [0, p.y + 10.05]], detail ? 4 : 6); }
 }
 // (at either end it goes on into the viaducts of the IC2 and stays up)
 const acudeSpan: ToSpan = (way, ground, others) => spanOf(way, ground, 24, 0.06, [way.line[0], way.line.at(-1)!].map((p) => carriedOn(p, others, ground)));
@@ -2129,6 +2183,9 @@ function approaches(b: Span, ground: Ground, year: number, others?: readonly Str
   const { id } = b.way;
   if (isViaduct(id) && id !== 'viaduto-da-ponte-da-portela') return [];
   const draw = bridgeKind(b.way).draw, foot = draw === pedroInes;
+  // (on the square of 1954, which slopes across, the roadway runs out farther)
+  const met = id === 'ponte-de-santa-clara' && (others ?? []).some((o) => o.id === 'largo-da-portagem' && o.from === 1954);
+  if (met) ground = squareLand(ground);
   return [0, b.L].map((s) => {
     const turn = !s && draw === manueline && hasToll(b, year);
     const origin = turn ? b.from - TOLL.deep - TOLL.exit : s, q = b.path.spot(origin);
@@ -2138,15 +2195,15 @@ function approaches(b: Span, ground: Ground, year: number, others?: readonly Str
     const raised = (id === 'ponte-acude' || id === 'ponte-rainha-santa-isabel') && carriedOn([p.x, p.z], others, ground) !== null;
     const length = raised ? (!s && id === 'ponte-acude' ? 10 : 2)
       : s && id === 'ponte-ferroviaria-da-portela' ? 56
-      : s && id === 'ponte-de-santa-clara' ? 38 : BANK_RUN;
+      : s && id === 'ponte-de-santa-clara' ? 38 : met && !s ? 7 : BANK_RUN;
     const at = (d: number, u: number, y: number) => v3(p.x + k * d * p.tx + (offset + u) * p.nx, y, p.z + k * d * p.tz + (offset + u) * p.nz);
     const top = b.deck(turn ? b.from : s) + (foot ? 0 : 0.02);
     // At Santa Clara the street finishes above the bare terrain. Match
     // its crossfall across the apron and use this profile for the eye too.
     const street = id === 'ponte-de-santa-clara' && others?.find(o =>
-      o.id === (s ? 'avenida-joao-das-regras' : 'rotunda-da-portagem'));
+      (s ? /^avenida-joao-das-regras(-1960)?$/ : /^rotunda-da-portagem$/).test(o.id));
     const path = street && courseOf(street);
-    const walk = bridgeWalk(b, year);
+    const walk = id === 'ponte-de-santa-clara' && !s && santaClaraMouth(b.L) ? 0 : bridgeWalk(b, year);
     const pavement = street ? pavingOf(street, year).side ?? 0 : 0;
     const grade = street && streetGrade(street, ground, street.width / 2 - pavement);
     // The west landing continues into a narrower street, offset from
@@ -2279,10 +2336,9 @@ function drawApproaches(kit: MeshKit, b: Span, ground: Ground, detail: Detail, y
     if (b.way.id === 'ponte-de-santa-clara' && k === 1 && detail < 2) {
       kit.material = 'white';
       for (const side of [-1, 1]) {
-        const rail = distances.map(d => {
-          const cross = section(d), u = cross.centre + side * (cross.edge - 0.2);
-          return at(d, u, height(d, u) + lift(d) - 0.02);
-        });
+        // round the outer edge of the block that carries the slabs, then along the avenue
+        const along = (d: number) => { const cross = section(d), u = cross.centre + side * (cross.edge - 0.2); return at(d, u, height(d, u) + lift(d) - 0.02); };
+        const { to, out } = BANK, far = to - LENGTH, rail = [0, far].map(d => at(d, side * (out - 0.2), WALK - 0.02)).concat(along(far), distances.filter(d => d > far + 0.1).map(along));
         bridgeRail(kit, rail, 1.05, detail, { gap: detail ? 6 : 1.05, rails: [0.08, 1] });
       }
     }
@@ -2326,8 +2382,8 @@ export function deckOf(way: Street, ground: Ground, others?: readonly Street[], 
         const p = b.path.spot(s);
         return b.deck(s, (x - p.x) * p.nx + (z - p.z) * p.nz) + 0.02;
       }
-      const walk = ends[0]?.walk;
-      return b.deck(s) + 0.02 + (walk && away >= b.half(s) - walk ? 0.13 : 0);
+      const clara = way.id === 'ponte-de-santa-clara', walk = ends[clara ? 1 : 0]?.walk;
+      return b.deck(s) + 0.02 + (walk && !(clara && s < santaClaraMouth(b.L)) && away >= b.half(s) - walk ? 0.13 : 0);
     }
     if (round === null) return null;
     const p = b.path.spot(round), dx = x - p.x, dz = z - p.z, y = b.deck(round);
@@ -2347,14 +2403,28 @@ export function deckOf(way: Street, ground: Ground, others?: readonly Street[], 
 export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number, others?: readonly Street[], quarters?: Town['quarters']) {
   const plan = others && pavingsOf(others, year, quarters);
   if (way.line.length < 2) return;
+  if (way.id === 'largo-da-portagem' && way.from === 1954) ground = squareLand(ground);
+  // (the lane about the lawn is a part of the square: drawn as a street, level across, it would stand in steps on the slope)
+  if (way.id === 'praca-joao-paulo-ii' && year >= 1990) return;
+  if (way.id === 'arcos-do-jardim') ground = arcosLand(ground);
+  ground = beiraBed(velhaBed(almeidaBed(ground, year, way.id), year, way.id), year, way.id);
   if (year === 1873 && way.id === 'alameda-do-jardim-botanico-1790') santaAnaClose(kit, ground, detail);
+  if (year === 1570 || year === 1500) besideIn1570(kit, way, ground, detail, year);
   if (way.kind === 'bridge') { const { span, draw } = bridgeKind(way); const b = span(way, ground, others); draw(kit, b, detail, year); drawApproaches(kit, b, ground, detail, year, others); }
   else if (way.kind === 'square') {
-    const halves = halvesOf(way.id, ground, year);
-    if (halves) for (const half of halves) square(kit, { ...way, line: half.line }, half.ground, detail, year); else square(kit, way, ground, detail, year);
+    const halves = halvesOf(way.id, ground, year), velha = way.id === 'largo-da-se-velha' && year >= 1960;
+    if (halves) for (const half of halves) square(kit, { ...way, line: half.line }, half.ground, detail, year); else square(kit, velha ? { ...way, line: velhaRing(way.line, year) } : way.id === 'arcos-do-jardim' ? { ...way, line: arcosRing(way.line) } : way, ground, detail, year);
     if (year === 1395 && way.id === 'praca-do-comercio-1377')
       feira1395(kit, bedOf(ground, liftOf(way, detail), detail ? 8 : 4), detail);
-    if (way.id === 'largo-dom-dinis' && !detail) dinisPaving(kit, bedOf(ground, liftOf(way, detail), 4));
+    if (way.id === 'praca-do-comercio-1500' && year < 1700) pracaWalks(kit, bedOf(ground, liftOf(way, detail), detail ? 8 : 4), detail);
+    if (way.id === 'praca-8-de-maio' && year < 1858) sansaoLines(kit, way.line, bedOf(ground, liftOf(way, detail), [4, 8, 20][detail]), detail);
+    if (way.id === 'largo-da-porta-ferrea') { const bed = bedOf(ground, liftOf(way, detail), [4, 8, 20][detail]); portaFerreaPaving(kit, bed, detail, year); portaFerreaLamps(kit, bed, detail, year); }
+    if (velha) { const bed = bedOf(ground, liftOf(way, detail), [2, 2, 20][detail]), { way: paving } = pavingOf(way, year); velhaFootway(kit, bed, paving, year, detail); if (year === 2026) velhaTerrace(kit, bed, detail, paving); }
+    if (way.id === 'largo-da-feira-dos-estudantes' && year >= 1956) seNovaPaving(kit, bedOf(ground, liftOf(way, detail), [4, 8, 20][detail]), detail);
+    if (year === 1000) for (const w of WELLS) if (w.id === way.id) well(kit, bedOf(ground, liftOf(way, detail), detail ? 8 : 4), w.at, detail);
+    if (year === 100 && way.id === 'forum-front-square' && detail < 2) forumBenches(kit, bedOf(ground, liftOf(way, detail), detail ? 8 : 4));
+    if (way.id === 'arcos-do-jardim') arcosPaving(kit, bedOf(ground, liftOf(way, detail), [4, 8, 20][detail]), detail);
+    if (way.id === 'largo-dom-dinis') dinisPaving(kit, bedOf(ground, liftOf(way, detail), [4, 8, 20][detail]), detail, year);
     if (detail < 2) {
       const land = halves ? halves[0].ground : ground, paved = drapedTop(bedOf(land, liftOf(way, detail), detail ? 8 : 4), detail ? 8 : 4);
       for (const tram of tramsIn(way, year)) {
@@ -2367,10 +2437,18 @@ export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Deta
   else if (way.kind === 'steps') {
     // The thin OSM centreline duplicates the full surveyed flight.
     if (way.id === 'escadas-monumentais-hoje' && others?.some((w) => w.id === 'escadas-monumentais')) return;
-    if (way.id === 'escadas-monumentais' && detail < 2) monumentalSteps(kit, way, ground, detail);
+    // Drawn with its landings and walls by monuments/montarroioSteps.ts.
+    if (way.id === 'escadas-de-montarroio') return;
+    if (way.id === 'escadas-monumentais') monumentalSteps(kit, way, ground, detail);
     else steps(kit, way, ground, detail, year, others);
   }
   else street(kit, way, ground, detail, year, others, plan);
+  if (way.id === 'rua-larga') { largaWall(kit, ground, year); largaLamps(kit, ground, detail, year); }
+  if (way.id === VIEIRA.id) { vieiraEdges1960(kit, way, ground, detail); vieiraFence1960(kit, way, ground, detail); }
+  if (way.id === TOVIM_ROAD && year === 1960) tovimPavement(kit, way, ground, detail);
+  sousaWalk(kit, way, ground, detail, year); gardenWalk(kit, way, ground, detail, year);
+  almeidaWall(kit, way, detail, year);
+  beiraRock(kit, way, ground, detail, year);
   if (way.id === 'praca-da-republica-faixa' && others && detail < 2) {
     const junction = junctionsOf(others, ground, detail, year, plan);
     const mark = (x: number, u: number) => {

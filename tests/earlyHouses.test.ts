@@ -15,7 +15,8 @@ function mesh(h: House, year: number, detail: 0 | 1 | 2 = 0) {
 
 const shop: House = {at:[0,0],turn:180,w:14.56,d:3.6,seed:826238331,floor:10,foot:9,floors:2,kind:'taberna'};
 test('later infill follows the width and level of each former shop on a slope', () => {
-  const front = (year: number) => openings(new MeshKit(),shop,year,(x)=>10.18+x*.023)[0].floors[0];
+  // (on the decumanus, where a shop opens)
+  const front = (year: number) => openings(new MeshKit(),{...shop,at:[-165,19]},year,(x)=>10.18+(x+165)*.023)[0].floors[0];
   const old = front(100), now = front(650);
   const patches = now.filter(o=>o.infill);
   assert.ok(patches.length>=2);
@@ -26,7 +27,7 @@ test('later infill follows the width and level of each former shop on a slope', 
     assert.deepEqual(o.infill,{half:bay.half,y0:bay.y0,y1:bay.y1,seed:bay.seed});
   }
   for (const level of [0,1,2] as const) {
-    assert.equal(mesh(shop,650,level).has('rubbleDark'),level<2);
+    assert.equal(mesh({...shop,at:[-165,19]},650,level).has('rubbleDark'),level<2);
     assert.equal(mesh({...shop,front:{ground:'d'}},650,level).has('rubbleDark'),false);
   }
 });

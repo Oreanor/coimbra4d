@@ -1,0 +1,8 @@
+{
+  "source": "The crown's houses in Coimbra, 1395: Trindade 2002, appendix 1, PDF pp. 157-159. Under 'do Adro da Sé aos Paços do Rei' and on, 17 entries give a height: 14 of one storey, 3 of two. So p. 127 (PDF p. 121): from the cathedral square towards the palace and the castle houses with an upper floor were rare. Most of these entries name no street; they are put here by the order of the register.",
+  "decided": "Reviewer of Coimbra, 1 January 2027, ticket 390: only this strip, not the whole quarter; two storeys for the broader and the corner houses. For 1185 it is a guess from 1395: a house that stands in both has no more storeys in 1185 than in 1395 (data/kingdom-reference.json).",
+  "from": 1300,
+  "to": 1400,
+  "shares": [14, 3],
+  "streets": ["rua-do-norte-900", "caminho-da-porta-ferrea-900", "rua-sobre-a-porta-ferrea-1300", "rua-larga-velha-900", "largo-do-castelo-900"]
+}

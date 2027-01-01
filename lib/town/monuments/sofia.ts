@@ -4,7 +4,8 @@ import { turned } from './medievalKit.ts';
 import { flat, hole, leanTo, pierced, pyramid, tiled, under, type Box, type Hole } from './medievalParts.ts';
 import { aveiroArms, PANEL } from './domingosArms.ts';
 import { gracaChurch } from './gracaChurch.ts';
-import { CARMO, carmoNiche, terceirosNiche } from './sofiaNiches.ts';
+import { carmoChurch } from './carmoChurch.ts';
+import { terceirosNiche } from './sofiaNiches.ts';
 import { balcony, boxFaces, crossOn, facade, finial, front, portal, round, shaped, steps, v3, window, wing, type Detail, type Facade, type Row, type Skin } from './modernParts.ts';
 
 /**
@@ -316,44 +317,15 @@ function body(kit: Kit, o: { x0: number; x1: number; axis: number; n: number; lo
   wing(kit, { box: [x - n * 0.86, -long, x + n * 0.86, end + 0.4], eaves: choir, rise: Math.min(3, n * 0.5), along: 'z', skin: PLASTER, rows: [window(choir * 0.6, 1.8, 0.55)], faces: { b: [] }, hide: 'f', step: 6, cellar: false, foot }, ground, detail);
 }
 /** The gable between the towers, with its raking moulding and a cross. */
-function gable(f: Facade, u: number, half: number, y: number, apex: number, cross: number, detail: Detail, niche?: { half: number; sole: number; top: number }) {
+function gable(f: Facade, u: number, half: number, y: number, apex: number, cross: number, detail: Detail) {
   const { kit, at } = f, w = (h: number) => half * (apex - h) / (apex - y); kit.material = STONE;
-  if (niche && detail === 0) { // the wall stays whole under and over the niche, between them it stands on both its sides
-    const { half: n, sole, top } = niche, [a, b] = [w(sole), w(top)], side = at(1, 0, 0).sub(at(0, 0, 0));
-    shaped(f, u, [[half, y], [a, sole]], -0.8, 0, true); shaped(f, u, [[b, top], [0, apex]], -0.8, 0, true);
-    for (const s of [-1, 1]) { kit.quad(at(u + s * n, sole, 0), at(u + s * a, sole, 0), at(u + s * b, top, 0), at(u + s * n, top, 0), f.out); kit.quad(at(u + s * a, sole, -0.8), at(u + s * a, sole, 0), at(u + s * b, top, 0), at(u + s * b, top, -0.8), side.clone().multiplyScalar(s * (top - sole)).add(v3(0, a - b, 0))); }
-    kit.quad(at(u - a, sole, -0.8), at(u + a, sole, -0.8), at(u + b, top, -0.8), at(u - b, top, -0.8), f.out.clone().negate());
-  } else shaped(f, u, [[half, y], [0, apex]], -0.8, 0, true);
+  shaped(f, u, [[half, y], [0, apex]], -0.8, 0, true);
   if (detail < 2) for (const s of [-1, 1]) kit.beam(at(u + s * (half - 0.1), y + 0.22, -0.3), at(u, apex + 0.16, -0.3), 1.1, 0.32, v3(0, 1, 0));
   kit.material = STONE; crossOn(f, u, apex + 0.2, cross, -0.3, detail);
 }
-/** A half-round window of the kind the Romans had in their baths, cut by two uprights. */
-function lunette(f: Facade, u: number, y: number, r: number, detail: Detail) {
-  if (detail === 2) return;
-  const o = { u, half: r, y0: y, spring: y + 0.01, rise: r }; f.kit.material = 'glass'; f.fill(o, 0.03, detail ? 4 : 10); f.kit.material = STONE; f.surround(o, 0.2, 0.12, detail ? 4 : 10, true); f.block(u - r - 0.2, u + r + 0.2, y - 0.22, y, 0, 0.16);
-  if (detail === 0) for (const s of [-1, 1]) f.block(u + s * r * 0.36 - 0.09, u + s * r * 0.36 + 0.09, y, y + r * 0.9, 0, 0.09);
-}
-const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Parameters<Builder>[2], detail: Detail) => void> = {
-  // Carmo, finished in 1597: a tower on each side, between them an open porch with a tall arch and two flat openings, a gable with a niche
-  carmo(kit, W, long, ground, detail) {
-    const H = W / 2, r = 2.25, foot = under(ground, [-H, -long, H, 0]), f = facade(kit, 0, 0, 0, 1), C = H - 2 * r, y = 0.5, line = 15.1;
-    body(kit, { x0: -H, x1: H, axis: 0, n: 6.4, long, eaves: 16.6, ridge: 20.4, side: 9.4, choir: 13, from: 1.4, flank: 2 * r }, ground, detail);
-    for (const s of [-1, 1]) {
-      const own = { u: s * (H - r) }; bellTower(kit, own.u, r, foot, 21.2, [[hole(0, 2.7, y, 7.4)], [hole(0, 0.4, 12.4, 13.4, 0)]], hole(0, 1.7, 16.7, 20.4), detail, 'dome', 23.4);
-      const q = facade(kit, own.u, 0, 0, 1); kit.material = STONE; for (const e of [-1, 1]) pier(q, e * (r - 0.35), 0.32, foot, 2.1, line - 0.55, detail);
-    }
-    kit.material = STONE;
-    pierced(f, -C, C, foot, 9.1, [[hole(-4.35, 2.1, y, 6.5, 0), hole(0, 3.7, y, 8.6), hole(4.35, 2.1, y, 6.5, 0)]], detail, { back: 'dark', reveal: STONE, trim: 'stoneOld', w: 0.24, depth: 1 });
-    kit.material = STONE; pierced(f, -C, C, 9.1, line, [[hole(-4.2, 1.7, 10.4, 13.4, 0), hole(0, 2.1, 10.2, 13.8, 0), hole(4.2, 1.7, 10.4, 13.4, 0)]], detail, { back: 'glass', reveal: STONE, trim: 'stoneOld', w: 0.22, depth: 0.4 });
-    kit.material = STONE; f.panel(-C, C, line, 17, 0); kit.quad(v3(-C, line, -0.8), v3(C, line, -0.8), v3(C, 17, -0.8), v3(-C, 17, -0.8), v3(0, 0, -1)); gable(f, 0, C, 17, 21.5, 1.9, detail, CARMO);
-    if (detail < 2) {
-      for (const u of [-2.5, 2.5]) pier(f, u, 0.32, foot, 2.1, 8.7, detail); kit.material = STONE;
-      f.block(-C, C, 8.8, 9.2, 0, 0.42); f.block(-H - 0.3, H + 0.3, line - 0.5, line, 0, 0.62);
-      for (const s of [-1, 1]) { lunette(f, s * 3.7, 15.9, 1.35, detail); kit.material = 'iron'; for (const u of [s * 4.35]) { f.block(u - 1.05, u + 1.05, y + 0.95, y + 1.02, -0.4, -0.34); if (detail === 0) for (let k = 0; k < 7; k++) f.block(u - 0.9 + k * 0.3, u - 0.87 + k * 0.3, y, y + 0.95, -0.39, -0.36); } }
-      kit.material = 'glass'; f.panel(-0.88, 0.88, 15.7, 18, 0.03); kit.material = STONE; for (const [a, b, c, d] of [[-1.08, -0.88, 15.7, 18.2], [0.88, 1.08, 15.7, 18.2], [-0.88, 0.88, 18, 18.2]]) f.block(a, b, c, d, 0, 0.12);
-      carmoNiche(f, detail); kit.material = 'paving'; steps(f, 0, 2.3, y, ground, detail, { landing: 0.3 });
-    }
-  },
+const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Parameters<Builder>[2], detail: Detail, year: number) => void> = {
+  // Carmo, finished in 1597: measured anew by the survey published in 2012, the laser survey of 2024 and photographs of 2025
+  carmo: carmoChurch,
   // the Terceiros, first half of the 17th century: narrower, one great arch between two small ones
   terceiros(kit, W, long, ground, detail) {
     const H = W / 2, r = 1.95, foot = under(ground, [-H, -long, H, 0]), f = facade(kit, 0, 0, 0, 1), C = H - 2 * r, y = 0.15, line = 11.3;
@@ -377,7 +349,7 @@ const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Paramete
  * metre, so heights are good to about a metre and a half) and, for the Terceiros, a photograph of about 1930; Graça's by gracaChurch.ts.
  * Front of bare stone, the rest plastered.
  */
-export const sofiaChurch: Builder = (kit, it, ground, detail) => FACES[String(it.look?.front ?? 'carmo')](kit, it.size[0], it.size[1], ground, detail);
+export const sofiaChurch: Builder = (kit, it, ground, detail, year) => FACES[String(it.look?.front ?? 'carmo')](kit, it.size[0], it.size[1], ground, detail, year);
 
 // Rua de Montarroio 901 is the high eastern continuation of the rear wing.
 // CMC 2021/24 and LO-174361, elevations relative to the 27.40 m floor.

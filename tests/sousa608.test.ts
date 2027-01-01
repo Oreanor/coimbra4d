@@ -39,7 +39,7 @@ test('the east wall of no. 396 stands inside the edge of the survey', () => {
 });
 
 test('every opening seen in Rua Sousa Refoios and Rua Aires de Campos has its place in the wall', () => {
-  assert.deepEqual(rows(2304, 0), [3, 3, 3]); assert.deepEqual(rows(2304, 5), [1, 1, 1]); assert.deepEqual(rows(1739, 4), [2, 3, 3]); assert.deepEqual(rows(4272, 0), [4, 3]); assert.deepEqual(rows(3704, 0), [2, 0]);
+  assert.deepEqual(rows(2304, 0), [3, 3, 3]); assert.deepEqual(rows(2304, 5), [1, 1, 1]); assert.deepEqual(rows(1739, 4), [2, 3, 3]); assert.deepEqual(rows(4272, 0), [4, 3]); assert.deepEqual(rows(3704, 0), [2, 0]); assert.deepEqual(rows(3704, 1), [2, 2]); assert.deepEqual(rows(8288, 4), [1]);
   assert.deepEqual(rows(1738, 10), [0, 3, 3]); assert.deepEqual(rows(1738, 0), [1, 3, 3]); assert.deepEqual(rows(543, 2), [3, 4, 4]); assert.deepEqual(rows(1294, 0), [4, 7, 7, 7]); assert.deepEqual(rows(396, 16), [3, 4, 4]); assert.deepEqual(rows(3602, 0), [6]);
 });
 

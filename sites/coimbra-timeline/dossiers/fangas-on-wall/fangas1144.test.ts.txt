@@ -1,0 +1,62 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import type { House, Town } from '../lib/town/city.ts';
+import { fangasFront } from '../lib/town/fangas1144.ts';
+import { pathOf } from '../lib/town/wallPath.ts';
+// @ts-expect-error -- a script without types
+import { acrossWall, endAtWall } from '../scripts/town/onWall.mjs';
+
+// Ticket 1144: by 1532 the houses on the west side of Rua das Fangas (Rua Fernandes Tomás) stood on the town's wall.
+const read = (id: string) => JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
+const town = read('y1570'), wall = town.walls.find(w => w.id === 'wall-west')!;
+const row = [1678531124, 471011652, 370369663, 1070902167, 1460446257, 883950853, 1056776283, 819444358, 883246467, 1373691857, 1896092507];
+
+test('the row stands in 1570 and ends at the outer face of the wall', () => {
+  const path = pathOf(wall.line);
+  for (const seed of row) {
+    const h = town.houses.find(it => it.seed === seed);
+    assert.ok(h?.outline && h.floors >= 3, `${seed} is missing or low`);
+    for (const p of h.outline) {
+      const { s, away } = path.nearest(p), q = path.spot(s);
+      assert.ok(p[0] > q.x || away < wall.thick / 2, `${seed} goes ${away.toFixed(2)} m beyond the line of the wall`);
+    }
+    assert.ok(h.onWall?.length, `${seed}: its back is not known to stand on the wall`);
+  }
+});
+
+test('no teeth are drawn under the houses, and the wall is as it was before them', () => {
+  const long = wall.under!.reduce((sum, [a, b]) => sum + b - a, 0);
+  assert.ok(long > 105 && long < pathOf(wall.line).length, `${long} m`);
+  assert.equal(read('y1500').walls.find(w => w.id === 'wall-west')!.under, undefined);
+});
+
+test('the two towers taken into the houses have roofs, and only then', () => {
+  for (const id of ['engenho', 'dona-joana']) {
+    assert.ok(wall.towers.some(t => t.id === id && t.roof), id);
+    assert.ok(read('y1500').walls.find(w => w.id === 'wall-west')!.towers.some(t => t.id === id && !t.roof), id);
+  }
+});
+
+test('a plot across the wall is cut at its outer face; one that does not reach it, and one past its end, stay', () => {
+  const w = { ...wall, line: [[0, 50], [0, -50]] as [number, number][], thick: 2 };
+  const walls = [{ ...w, line: w.line.map(([x, z]) => [x - 20, z]) }], plot = (x0: number, x1: number, z = 0) => [[x1, z + 5], [x1, z - 5], [x0, z - 5], [x0, z + 5]];
+  assert.equal(endAtWall(plot(-16, -11), walls), null);
+  assert.equal(endAtWall(plot(-26, -16, 70), walls), null);
+  assert.deepEqual(endAtWall(plot(-30, -12), walls), plot(-20.75, -12));
+  // at the wall's end by the gate a plot lies on both sides and cannot be cut
+  assert.equal(endAtWall(plot(-26, -12, 48), walls), null);
+  assert.ok(acrossWall(plot(-26, -12, 48), walls)); assert.ok(!acrossWall(plot(-16, -11), walls)); assert.ok(!acrossWall(plot(-26, -16, 70), walls));
+});
+
+test('where the wall bends inwards the straight back of a house stays behind its outer face', () => {
+  const w = { ...wall, line: [[-20, 10], [-18, 0], [-20, -10]] as [number, number][], thick: 2 }, path = pathOf(w.line);
+  const cut = endAtWall([[-8, 4], [-8, -4], [-28, -4], [-28, 4]], [w])!; assert.ok(cut);
+  cut.forEach((p: number[], i: number) => { const q = cut[(i + 1) % cut.length]; for (let k = 0; k <= 1; k += 0.05) { const at = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k] as [number, number], { s, away } = path.nearest(at); assert.ok(at[0] > path.spot(s).x || away < 1, `${away.toFixed(2)} m out`); } });
+});
+
+test('the Manueline stone is drawn from 1530 until the fronts of the photographs begin', () => {
+  const h = { seed: 1460446257, floors: 3 } as House;
+  for (const [year, has] of [[1500, false], [1570, true], [1660, true], [1777, true], [1873, false], [2026, false]] as const) assert.equal(!!fangasFront(h, year).front, has, String(year));
+});

@@ -1,0 +1,270 @@
+{
+ "id": "cais-do-cerieiro",
+ "kind": "other",
+ "name": {
+  "en": "The Chandler’s Quay",
+  "pt": "Cais do Cerieiro",
+  "ru": "Набережная Серейейру"
+ },
+ "also": [
+  "Cais do Cirieiro",
+  "Largo do Cirieiro",
+  "Lugar do Cirieiro"
+ ],
+ "at": [
+  -8.429405,
+  40.206899
+ ],
+ "atSure": "sure",
+ "stands": "gone",
+ "from": 1601,
+ "to": 1888,
+ "short": {
+  "en": "Women came here to draw the river water, just above the bridge. In 1678 a man greased the steps every day before dawn, so that they would fall and break their pitchers. He liked to watch.",
+  "pt": "As mulheres vinham aqui buscar água ao rio, logo acima da ponte. Em 1678 um homem untava os degraus todas as madrugadas, para que caíssem e partissem os cântaros. Gostava de ver.",
+  "ru": "Сюда, чуть выше моста, женщины ходили за речной водой. В 1678 году некий человек каждый день затемно смазывал ступени, чтобы они падали и били кувшины. Ему нравилось смотреть."
+ },
+ "life": [
+  {
+   "year": 1601,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 18 August the council learns that the wall along the river, at the top of the quay, is in ruins. It is the first time we meet the quay; the place is named already in 1598.",
+    "pt": "A 18 de agosto a Câmara toma conhecimento de que o muro ao longo do rio, ao cimo do cais, está em ruína. É a primeira vez que encontramos o cais; o lugar já é nomeado em 1598.",
+    "ru": "18 августа совет узнаёт, что стена вдоль реки, у верха набережной, разваливается. Это первое упоминание набережной; само место названо уже в 1598 году."
+   }
+  },
+  {
+   "year": 1655,
+   "what": "rebuilt",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 12 June the council decides to begin the works on the town’s quays, and to begin them here.",
+    "pt": "A 12 de junho a Câmara assenta em que se dê princípio às obras do cais, começando no Cirieiro.",
+    "ru": "12 июня совет решает начать работы на набережной, и начать именно отсюда."
+   }
+  },
+  {
+   "year": 1678,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "On 10 May the man who greased the steps seems to have been murdered, by the church of São Bartolomeu.",
+    "pt": "A 10 de maio parece ter sido assassinado, junto à igreja de São Bartolomeu, o homem que untava os degraus.",
+    "ru": "10 мая у церкви Сан-Бартоломеу, по-видимому, убит человек, который мазал ступени."
+   }
+  },
+  {
+   "year": 1778,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "Someone asks for ground on the quay to build a house. The council refuses on 14 November: people need the way to the water.",
+    "pt": "Alguém pede terreno no cais para fazer uma casa. A 14 de novembro a Câmara recusa: prejudicava a serventia pública.",
+    "ru": "Кто-то просит участок на набережной под дом. 14 ноября совет отказывает: пострадает общий проход к воде."
+   }
+  },
+  {
+   "year": 1796,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "The guilds ask the king to move a dyer’s workshop from here to some place below the bridge.",
+    "pt": "A Casa dos Vinte e Quatro pede ao rei que mude para baixo da ponte uma tinturaria aqui estabelecida.",
+    "ru": "Цехи просят короля перенести отсюда красильню куда-нибудь ниже моста."
+   }
+  },
+  {
+   "year": 1858,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "loureiro",
+    "calmeiro"
+   ],
+   "text": {
+    "en": "The council votes for a dock and a quay that would run on from the one below the bridge. It calls the place gloomy and promises a fine walk.",
+    "pt": "A Câmara decide fazer uma doca e um cais, em continuação do que existe abaixo da ponte. Chama ao sítio lúgubre e promete um belo passeio.",
+    "ru": "Совет решает построить здесь док и набережную в продолжение той, что ниже моста. Место он называет мрачным и обещает красивую прогулку."
+   }
+  },
+  {
+   "year": 1871,
+   "what": "built",
+   "master": "Raimundo Venâncio Rodrigues",
+   "sure": "scholar",
+   "src": [
+    "calmeiro",
+    "loureiro"
+   ],
+   "text": {
+    "en": "Work begins in May, to a design by the mayor himself, Raimundo Venâncio Rodrigues. In August there are new steps to the water, and a newspaper attacks them.",
+    "pt": "As obras começam em maio, com desenho do próprio presidente da Câmara, Raimundo Venâncio Rodrigues. Em agosto há uma nova escada para o rio, e um jornal critica-a.",
+    "ru": "В мае начинают строить, по чертежу самого главы города Раймунду Венансиу Родригеша. В августе готова новая лестница к воде, и газета её ругает."
+   }
+  },
+  {
+   "year": 1872,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "The next mayor stops the works until there is a plan for the whole bank.",
+    "pt": "O presidente seguinte suspende as obras até haver um plano para toda a margem.",
+    "ru": "Следующий глава города останавливает работы, пока не будет плана для всего берега."
+   }
+  },
+  {
+   "year": 1888,
+   "about": true,
+   "what": "changed",
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "calmeiro"
+   ],
+   "text": {
+    "en": "The avenue along the river is begun, from the station to the Porto dos Bentos, and passes over this place. The park follows in the next century.",
+    "pt": "Começa a avenida ao longo do rio, da estação ao Porto dos Bentos, que passa por cima deste sítio. O parque virá no século seguinte.",
+    "ru": "Начинают проспект вдоль реки, от вокзала до причала бенедиктинцев, и он проходит по этому месту. Парк появится уже в следующем веке."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "to": 1888,
+   "about": true,
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "who": {
+    "en": "The town",
+    "pt": "Câmara de Coimbra",
+    "ru": "Город"
+   },
+   "how": {
+    "en": "Direct lord of the ground. It let small plots and kept the way to the water open.",
+    "pt": "Senhoria direta do terreno. Aforava pequenos pedaços e guardava livre a serventia para a água.",
+    "ru": "Владел землёй. Сдавал маленькие участки, а проход к воде держал свободным."
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "guess",
+  "src": [
+   "loureiro",
+   "plan1845",
+   "plan1873"
+  ],
+  "text": {
+   "en": "The bank was raised, and the river is farther away. The place is at the corner of Largo da Portagem where the avenue goes off to the park.",
+   "pt": "A margem subiu e o rio ficou mais longe. O sítio é o canto do Largo da Portagem de onde a avenida segue para o parque.",
+   "ru": "Берег подняли, и река отступила. Место это на углу площади Портажен, откуда проспект уходит к парку."
+  }
+ },
+ "tales": [
+  {
+   "sure": "document",
+   "src": [
+    "loureiro"
+   ],
+   "text": {
+    "en": "He did it every day before dawn, and he had chosen his seat: the wall of Santo António da Estrela, above the river. From there he watched the women fall.",
+    "pt": "Fazia-o todos os dias, de madrugada, e tinha lugar escolhido: o muro de Santo António da Estrela, por cima do rio. Dali via as mulheres cair.",
+    "ru": "Он делал это каждый день затемно, и место для зрителя у него было выбрано: стена монастыря Санту-Антониу-да-Эштрела, над рекой. Оттуда он смотрел, как падают женщины."
+   }
+  }
+ ],
+ "told": {
+  "en": "Just above the old bridge some steps went down to the Mondego. People came here for water. Women went down with pitchers, filled them and climbed back. In 1678 they began to fall. Somebody was greasing the steps before dawn, every day, and then going up to the wall of Santo António da Estrela, to watch. On the tenth of May he was killed, it seems, near the church of São Bartolomeu. The paper does not say by whom. The way to the water stayed for two hundred years more. In 1778 someone wanted to build a house on it, and the council refused, because people used it. In 1858 it called the place gloomy and wanted to make a fine walk of it. Thirteen years later the mayor drew the plan himself. There was time for one stair, and then the work was stopped. In the end the bank was raised, and the avenue went over everything.",
+  "pt": "Logo acima da ponte velha, uns degraus desciam ao Mondego. Era aqui que se vinha tomar água. As mulheres desciam com os cântaros, enchiam-nos e tornavam a subir. Em 1678 começaram a cair. Alguém untava os degraus de madrugada, todos os dias, e depois ia para o muro de Santo António da Estrela, a ver. A dez de maio foi morto, ao que parece, junto à igreja de São Bartolomeu. O papel não diz por quem. A serventia ficou ainda duzentos anos. Em 1778 alguém quis fazer ali uma casa, e a Câmara recusou, porque o caminho era de todos. Em 1858 chamou lúgubre ao sítio e quis fazer dele um belo passeio. Treze anos depois, o próprio presidente fez o desenho. Houve tempo para uma escada, e pararam as obras. Por fim a margem subiu, e a avenida passou por cima de tudo.",
+  "ru": "Чуть выше старого моста к Мондегу спускались ступени. Сюда ходили за водой. Женщины спускались с кувшинами, наполняли их и поднимались обратно. В 1678 году они стали падать. Кто-то каждый день затемно мазал ступени жиром, а потом шёл к стене монастыря Санту-Антониу-да-Эштрела и смотрел. Десятого мая его, по-видимому, убили у церкви Сан-Бартоломеу. Кто убил, в бумаге не сказано. Спуск к воде служил ещё двести лет. В 1778 году кто-то захотел поставить здесь дом, и совет отказал: проход нужен всем. В 1858 году он назвал место мрачным и захотел устроить здесь красивую прогулку. Через тринадцать лет чертёж сделал сам глава города. Успели построить одну лестницу, и работы остановили. В конце концов берег подняли, и по всему этому прошёл проспект."
+ },
+ "looks": [
+  {
+   "from": 1601,
+   "to": 1871,
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "plan1845"
+   ],
+   "text": "An open bank on the upstream side of the stone bridge, under the retaining wall of the Couraça, with steps to the water. A few small houses beside it in the 18th century; on the plan of 1845 no building is drawn on the quay."
+  },
+  {
+   "from": 1871,
+   "to": 1888,
+   "sure": "scholar",
+   "src": [
+    "calmeiro",
+    "loureiro",
+    "plan1873"
+   ],
+   "text": "A new stair to the river, built in 1871, and a triangular open place, Largo do Cirieiro on the survey of 1873-74, bounded by the retaining wall of the Couraça."
+  }
+ ],
+ "open": [
+  "The name: cerieiro is a maker of wax candles; who he was is not said. The old papers write Cirieiro.",
+  "The murder is given by the source itself only as what seems to have happened.",
+  "The last year of the quay is ours: the year when the avenue was begun."
+ ],
+ "sources": [
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra, volumes I (1960) and II (1964)",
+   "year": 1964,
+   "page": "I, pp. 231-233, 268, 337-338",
+   "read": "pages",
+   "file": "newdocs/loureiro.md"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos Planos: Coimbra 1834-1934, vol. I (doctoral thesis, Universidade de Coimbra)",
+   "year": 2014,
+   "page": "PDF pp. 91, 214-215, 224 (note 581), 242, 248-251",
+   "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "plan1845",
+   "author": "Isidoro Emílio Baptista",
+   "title": "Planta topográfica da cidade de Coimbra",
+   "year": 1845,
+   "page": "the name above the bridge",
+   "read": "pages",
+   "file": "library/unknown/images/owner-2026-12-25/plans/plans-1845-baptista-whole-plan.jpg"
+  },
+  {
+   "id": "plan1873",
+   "author": "Francisco and Cesar Goullart",
+   "title": "Survey of the town, 1873-74",
+   "year": 1874,
+   "page": "Largo do Cirieiro",
+   "read": "pages",
+   "file": "library/coimbra/images/owner-2026-12-25/goullart-1873/goullart-1873-mosaic.jpg"
+  }
+ ]
+}

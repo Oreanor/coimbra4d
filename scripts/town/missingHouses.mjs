@@ -18,6 +18,15 @@ const HOUSES = [
     front: { from: 2026, wall: 'white', ground: '-', roof: 'eaves' }, eaves: 41.4, ridge: 41.6, slopes: [[0, 0.05, 41.5]] },
 ];
 
+// Four blocks of flats on Rua Carminé Nobre (ticket 1278), built since the survey behind the map. Only the plans stand here: heights and fronts are in lib/town/carmine1278.ts.
+// Off the air photograph of 2025, give or take 0.5 m. The first two were bare frames still in June 2026.
+const BLOCKS = [
+  { floors: 6, built: 2026, age: [2024, 2026, 'B'], ring: [[-1259.42, 220.79], [-1276.78, 233.81], [-1273.18, 238.61], [-1275.5, 240.35], [-1271.6, 245.55], [-1251.92, 230.79]] },
+  { floors: 5, built: 2026, age: [2024, 2026, 'B'], ring: [[-1229.47, 306.18], [-1207.47, 290.52], [-1215.99, 278.54], [-1238, 294.2]] },
+  { floors: 6, built: 2025, age: [2024, 2026, 'B'], ring: [[-1191.75, 313.32], [-1212, 329.6], [-1203.99, 339.57], [-1183.73, 323.3]] },
+  { floors: 5, built: 2022, age: [2014, 2024, 'B'], ring: [[-1237.59, 339.33], [-1258.3, 354.2], [-1251.6, 363.54], [-1241.2, 356.08], [-1236.54, 362.57], [-1215.02, 347.12], [-1222.07, 337.3], [-1233.28, 345.34]] },
+];
+
 // Three the map has, but the rules left out: a lane drawn 13 m wide ran over 4068, the rectangle of the Marianos over 2279. Roofs off the same survey.
 const KNOWN = {
   4068: { first: [259.6, -375.1], edge: 2, more: { front: { from: 2026, roof: 'eaves', profile: { eaves: 104.2, ridge: 105.6, fullDepth: true, measured: {
@@ -34,7 +43,9 @@ const KNOWN = {
 // Pátio da Inquisição (ticket 507): 2283 is an overgrown open court between walls in the laser of 2024 and the photograph of 2025.
 // By the lift (ticket 523): 8005 is a planted slope, 2143 a walk under a wall; the laser of 2024 has no roof over either.
 // Rua Rui Braga Carrington da Costa (ticket 526): 8161 is a strip 1.4 m wide under trees beside a car park; the laser has ground and leaves there.
-const EMPTY = { 8176: [505.5, 1528.5], 2283: [-294, -315.3], 8005: [35.3, -187.2], 2143: [36.6, -250.1], 8161: [-1132.7, 977.1] };
+// Rua Pedro Monteiro (ticket 612): 5226 is an overgrown plot and 4490 a paved yard; the laser has ground alone, 103-104 and 105 m, and the air photograph of 2025 shows no roof.
+// Rua Nicolau Chanterenne (ticket 594): 2367 is a grove on the slope in the laser of 2024 and the photograph of 2025.
+const EMPTY = { 8176: [505.5, 1528.5], 2283: [-294, -315.3], 8005: [35.3, -187.2], 2143: [36.6, -250.1], 8161: [-1132.7, 977.1], 5226: [840.2, 149.4], 4490: [868, 135.2], 2367: [348.6, -610.9] };
 
 export function missingHouses(plots) {
   for (const [no, first] of Object.entries(EMPTY)) {
@@ -43,6 +54,12 @@ export function missingHouses(plots) {
   for (const [no, { first, edge, more }] of Object.entries(KNOWN)) {
     const o = plots[no]; if (!o || o.front || o.cleared || o.ring[0][0] !== first[0] || o.ring[0][1] !== first[1]) continue;
     plots[no] = { ...o, edge, ...more };
+  }
+  for (const { ring, floors, built, age } of BLOCKS) {
+    const m = [0, 1].map(k => ring.reduce((s, p) => s + p[k], 0) / ring.length);
+    if (plots.some(o => o && Math.hypot(o.m[0] - m[0], o.m[1] - m[1]) < 6)) continue; // the map has it by now
+    const size = Math.abs(ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    plots.push({ built, since: 0, age, floors, sure: true, zone: 'outer', old: false, ring, m, size, seen: { up: floors }, edge: 0 });
   }
   for (const { ring, floors, built, age, zone = 'erva', front, eaves, ridge, slopes, finish } of HOUSES) {
     const m = [0, 1].map(k => ring.reduce((s, p) => s + p[k], 0) / ring.length);

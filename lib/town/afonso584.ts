@@ -36,11 +36,11 @@ export const afonso584House=(h:House):House=>{
   const was=h.lidar?.compound;
   if(h.seed===1083512764 && was && h.outline && !h.front) {
     const f=plan(h.outline),y=h.floor,stack=(u:number,v:number,top:number,half=.3):Cap=>({ring:f.box(u-half,u+half,v-half,v+half),plane:[0,0,y+top],chimney:true});
-    return {...h,lidar:{...h.lidar!,eaves:y+15.1,compound:{...was,caps:[{ring:f.box(4.7,8.6,3.9,9.2),plane:[0,0,y+18.2],finish:'slate'},stack(7.9,9,19.3,.35),stack(11.3,6.9,17.9),stack(12.2,12.8,18.2),stack(6.4,13.6,17.7)]}}};
+    return {...h,lidar:{...h.lidar!,eaves:y+15.12,compound:{...was,caps:[{ring:f.box(4.7,8.6,3.9,9.2),plane:[0,0,y+18.2],finish:'slate'},stack(7.9,9,19.3,.35),stack(11.3,6.9,17.9),stack(12.2,12.8,18.2),stack(6.4,13.6,17.7)]}}};
   }
   if(h.seed===560731353 && was && h.outline && !h.front && onFloor(h,103.04)) {
     const f=plan(h.outline),s=f.at(9.1,2.8),e=f.at(10.9,2.8),b=f.at(9.1,3.5),hatch=f.box(6.1,7.4,9.6,10.9);
-    return {...moved(h,100.14,5),lidar:{...h.lidar!,eaves:h.floor+13.54,compound:{...was,caps:[{ring:hatch,plane:[0,0,h.floor+14.05],finish:'white'}],panels:[{kind:'skylight',corner:s,across:[e[0]-s[0],e[1]-s[1]],up:[b[0]-s[0],b[1]-s[1]]}]}}};
+    return {...moved(h,100.14,5),lidar:{...h.lidar!,eaves:h.floor+13.54,compound:{...was,caps:[{ring:hatch,plane:[0,0,h.floor+14.05],finish:'slate'}],panels:[{kind:'skylight',corner:s,across:[e[0]-s[0],e[1]-s[1]],up:[b[0]-s[0],b[1]-s[1]]}]}}};
   }
   const r=h.outline; if(!r || !untouched(h)) return h;
   const own=roofed(h,r);return own===h ? h : moved(own,own.floor-(LOWER[h.seed] ?? 0),STOREYS[h.seed] ?? own.floors);

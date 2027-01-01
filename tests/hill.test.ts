@@ -18,6 +18,8 @@ import { bounds, holes } from './solid.ts';
 const TOWN: Monument[] = JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8'));
 const KINDS = { ...HILL_KINDS, ...JERONIMO_KINDS, ...ARCH_KINDS, artesCollege }, FACULTIES = ['medicine', 'letters', 'general-library'];
 const OURS = TOWN.filter((m) => m.kind in KINDS || FACULTIES.includes(m.id)), MOST = [15000, 3000, 300] as const;
+/** Where carved figures belong to the building: the four statues before the Faculty of Letters, near at hand 48,000 triangles each. */
+const CARVED: Record<string, readonly [number, number, number]> = { letters: [205000, 11000, 2600], 'general-library': [230000, 15500, 2000], medicine: [165000, 7800, 1150] };
 // (and in 1960, a year that is being made ready)
 const SHOWN = [...new Set([...YEARS.map((y) => y.year), 1960])];
 const shown = (m: Monument) => SHOWN.filter((y) => m.from <= y && y < (m.to ?? Infinity));
@@ -41,10 +43,10 @@ test('every builder of the hill has a place in the town, and every entry a year 
 });
 
 test('known materials, feet in the ground, no more triangles than its share, within its outline', () => {
-  const slope = (x: number, z: number) => 0.05 * x + 0.03 * z, OUT: Record<string, number> = { jeronimoChurch: 6, /* its five towers down the slope */ bishopsCorner: 20, /* its arm along the church */ jeronimoDormitory: 5, /* the great stair stands out before the entrance */ jeronimoHouse: 5, /* the block east of it */ artesCollege: 20, faculty: 8, bishopsHouse: 11, bishopsYard: 6 };
+  const slope = (x: number, z: number) => 0.05 * x + 0.03 * z, OUT: Record<string, number> = { jeronimoChurch: 6, /* its five towers down the slope */ bishopsCorner: 20, /* its arm along the church */ jeronimoDormitory: 5, /* the great stair stands out before the entrance */ jeronimoHouse: 5, /* the block east of it */ artesCollege: 20, faculty: 8, letters: 11, /* its platform and the flight of steps before it */ bishopsHouse: 11, bishopsYard: 6 };
   each((m, year, detail, amiss) => {
-    const { all, names, n } = drawn(m, detail, year, slope), [w, d, h] = m.size, out = OUT[m.kind] ?? 4, [x0, x1] = bounds(all, 0), [y0, y1] = bounds(all, 1), [z0, z1] = bounds(all, 2);
-    if (!(n >= 9 && n <= MOST[detail])) amiss(`${n} triangles`);
+    const { all, names, n } = drawn(m, detail, year, slope), [w, d, h] = m.size, out = OUT[m.id] ?? OUT[m.kind] ?? 4, [x0, x1] = bounds(all, 0), [y0, y1] = bounds(all, 1), [z0, z1] = bounds(all, 2);
+    if (!(n >= 9 && n <= (CARVED[m.id] ?? MOST)[detail])) amiss(`${n} triangles`);
     if (!all.every(Number.isFinite)) amiss('a number is none'); for (const name of names) if (!PALETTE[name]) amiss(`made of ${name}`);
     if (y0 > -0.3) amiss(`hangs at ${y0.toFixed(1)}`); if (y1 > h + 2.6 || y1 < h * 0.6) amiss(`${y1.toFixed(1)} high of ${h}`);
     const left = m.id === 'artes' && year === 1660 ? 14.56 : m.kind === 'artesCollege' ? 4 : out; // elevated link over the lane to Jesus

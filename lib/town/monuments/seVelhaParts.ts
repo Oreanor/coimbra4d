@@ -6,7 +6,7 @@ import type { Detail } from '../build.ts';
 // with caps. All sizes come from sites/coimbra-timeline/dossiers/se-velha-brief.md. Frame: the west door's sill is 0, x < 0 the north, z out of the front.
 
 /** What the church is built of in a year: its wall, the upper third (grey with age), the foot, mended places, carved stone (dossier, 11). */
-export const stones = (year: number) => year < 1400 ? { wall: 'stoneSeFresh', high: 'stoneSeFresh', foot: 'stoneSeFresh', mend: 'stoneSeFresh', trim: 'stoneSeFresh' }
+export const stones = (year: number) => year < 1400 ? { wall: 'stoneBuff', high: 'stoneBuff', foot: 'stoneBuff', mend: 'stoneBuff', trim: 'stoneBuff' }
   : year < 1700 ? { wall: 'stoneSe', high: 'stoneSe', foot: 'stoneOld', mend: 'stoneSe', trim: 'stoneSe' }
     : { wall: 'stoneSe', high: 'stoneSeHigh', foot: 'stoneSeFoot', mend: year < 1898 ? 'stoneSe' : 'stoneSeNew', trim: 'stoneSe' };
 export type Stones = ReturnType<typeof stones>;

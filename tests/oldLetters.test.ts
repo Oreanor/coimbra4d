@@ -43,6 +43,24 @@ test('lawns and stairs lie between the doors and the street, no house stands the
 test('known materials, feet in the ground, a share of triangles for each distance', () => {
   for (const [detail, most] of [[0, 12500], [1, 4200], [2, 760]] as const) {
     const { all, of } = drawn(detail); assert.ok(all.flat().every(Number.isFinite)); for (const n of of.keys()) assert.ok(n in PALETTE, n);
-    assert.ok(all.length / 3 <= most, `detail ${detail}: ${all.length / 3}`); assert.ok(Math.min(...all.map(([x, y, z]) => y - land(x, z))) < -0.5);
+    // the building keeps the share it had before the relief was carved; the carving over the door has a share of its own
+    const old = of.get('stoneOld') ?? []; let carved = 0; for (let i = 0; i < old.length; i += 3) { const [x, y, z] = [0, 1, 2].map((k) => (old[i][k] + old[i + 1][k] + old[i + 2][k]) / 3); if (Math.abs(x) < 5 && y > 12.5 && z > -1) carved++; }
+    assert.ok(carved <= [3100, 300, 4][detail], `carving, detail ${detail}: ${carved}`);
+    assert.ok(all.length / 3 - carved <= most, `detail ${detail}: ${all.length / 3 - carved}`); assert.ok(Math.min(...all.map(([x, y, z]) => y - land(x, z))) < -0.5);
   }
+});
+
+test('the relief stands where the survey of 1934 and two photographs have it', () => {
+  const near = drawn(0), cut = (all: number[][], x0: number, x1: number, y0: number, y1: number) => all.filter(([x, y, z]) => x > x0 && x < x1 && y > y0 && y < y1 && z > 0.3);
+  const stone = near.of.get('stoneOld')!, span = (p: number[][], k: number) => [Math.min(...p.map((q) => q[k])), Math.max(...p.map((q) => q[k]))];
+  // the woman: her head a little right of the axis, its crown under the arch; she reaches no farther than the piers
+  const group = cut(stone, -2.6, 2.6, 13, 16.6), [low, high] = span(group, 1), [left, right] = span(group, 0), [, out] = span(group, 2);
+  assert.ok(Math.abs(high - 16.25) < 0.15 && low < 13.2, `${low} ${high}`); assert.ok(left > -1.7 && right < 1.8, `${left} ${right}`); assert.ok(out < 1.2, `${out}`);
+  const crown = group.filter(([, y]) => y > high - 0.1), middle = crown.reduce((t, [x]) => t + x, 0) / crown.length; assert.ok(Math.abs(middle - 0.22) < 0.12, `${middle}`);
+  // the owl on her raised hand
+  const owl = cut(stone, -1.4, -0.75, 15.1, 16.6); assert.ok(owl.length > 100); assert.ok(Math.abs(span(owl, 1)[1] - 15.89) < 0.1, `${span(owl, 1)[1]}`);
+  // the bowl and its boughs keep inside the gable, over the arch and under the slope
+  const lamp = cut(stone, -2.2, 2.2, 18, 20.4); assert.ok(lamp.length > 600); for (const [x, y] of lamp) assert.ok(y < 20.32 - 0.505 * Math.abs(x) - 0.55, `${x} ${y}`);
+  // farther off the group is still there, in a few faces
+  assert.ok(cut(drawn(1).of.get('stoneOld')!, -2.6, 2.6, 13, 16.6).length > 200);
 });

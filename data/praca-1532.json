@@ -2,10 +2,10 @@
  "source": "The houses between the meat hall and the Calçada, 1532: Tombo Antigo in Alarcão 2022, pp. 139, 144-147, figs. 51-57. Owners, order and storeys are written of; the lines of the plots are fitted between the hall and the street of about 1500. Burnt with the hall in 1810.",
  "from": 1511, "to": 1810,
  "lots": [
-  {"seed":1532200001,"lot":"jorge-da-costa","kind":"shop","floors":4,"outline":[[-288.7,-7.75],[-288.2,-12],[-300.45,-12],[-300.65,-7.75]]},
-  {"seed":1532200002,"lot":"simao-gomes","kind":"shop","floors":3,"outline":[[-288.2,-12],[-287.7,-16],[-300.25,-16],[-300.45,-12]]},
-  {"seed":1532200003,"lot":"fernao-ribeiro","kind":"shop","floors":4,"outline":[[-287.7,-16],[-287.4,-20.3],[-300,-20.3],[-300.25,-16]]},
-  {"seed":1532200004,"lot":"antonio-fernandes","kind":"shop","floors":5,"outline":[[-287.4,-20.3],[-288.6,-29],[-299.6,-29],[-300,-20.3]],"joined":[true,false],"open":[1,2]}
+  {"seed":1532200001,"lot":"jorge-da-costa","storeys": "document", "kind":"shop","floors":4,"outline":[[-288.7,-7.75],[-288.2,-12],[-300.45,-12],[-300.65,-7.75]]},
+  {"seed":1532200002,"lot":"simao-gomes","storeys": "document", "kind":"shop","floors":3,"outline":[[-288.2,-12],[-287.7,-16],[-300.25,-16],[-300.45,-12]]},
+  {"seed":1532200003,"lot":"fernao-ribeiro","storeys": "document", "kind":"shop","floors":4,"outline":[[-287.7,-16],[-287.4,-20.3],[-300,-20.3],[-300.25,-16]]},
+  {"seed":1532200004,"lot":"antonio-fernandes","storeys": "document", "kind":"shop","floors":5,"outline":[[-287.4,-20.3],[-288.6,-29],[-299.6,-29],[-300,-20.3]],"joined":[true,false],"open":[1,2]}
  ],
  "before1570": [
   {"at":[-308.15,-23.45],"turn":260.7,"w":5.57,"d":19.34,"floors":4,"seed":1003104456,"kind":"shop","outline":[[-308.6,-26.2],[-307.7,-20.7],[-289.9,-23.5],[-289.9,-31.7],[-290.8,-33.1]],"old":true,"floor":21.42,"foot":21.03,"joined":[true,true],"open":[2,[4,1,19.1]],"land":[-0.2,[0,0.3,0.7,1.1,1.8,2.5,3.1,3.8,4.5],5.1,4.5,[4.1,3.5,3,2.6,2.1,1.6,1.1,0.7,0.4,0.1]]},

@@ -1,7 +1,10 @@
+import { Vector3 } from 'three';
+import { strip } from '../../src/world3d/landmarks/parts.ts';
 import type { House, P, RoofPlane } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
-import { dress, type Front } from './castro479.ts';
+import { dress, moved, wallOf, type Front } from './castro479.ts';
+import { arc, band, curve, level, type Line } from './evenBand.ts';
 import { boards, roll, w } from './flores483.ts';
 import { plan, turned } from './surveyKit.ts';
 import { door, each, french, head, pane, sheet as drawn, shop, type Wall } from './vieira523.ts';
@@ -14,12 +17,20 @@ const was=(h:House,eaves?:number)=>h.lidar?.eaves===eaves && !h.front && !h.lida
 type Tilt=readonly [y:number,along:number,into:number];
 const planes=(r:P[],list:readonly Tilt[]):RoofPlane[]=>{ const p=plan(r); return list.map(([y,along,into])=>p.pitch(y,into,along)); };
 const flat=(y:number):RoofPlane=>[0,0,y];
+/** A pyramid of tiles over a tower: its foot by [metres along, into the plot], a level, the point. */
+const pyramid=(r:P[],foot:readonly (readonly [number,number])[],y:number,[a,i,top]:readonly [number,number,number])=>{
+  const p=plan(r);
+  return foot.map(([a0,i0],k)=>{ const [a1,i1]=foot[(k+1)%foot.length], [x0,z0,x1,z1]=[a0-a,i0-i,a1-a,i1-i], e=x0*z1-x1*z0, along=(y-top)*(z1-z0)/e, into=(y-top)*(x0-x1)/e;
+    return {ring:turned([p.at(a0,i0),p.at(a1,i1),p.at(a,i)]),plane:p.pitch(top-along*a-into*i,into,along),finish:'tile' as const}; });
+};
 
 /** Houses whose ground floor is recorded two or three metres over the pavement of the pictures: the land is drawn too high there. */
 const pavement:Record<number,number>={121120105:74.3,466310839:74,596585701:73.9,571723057:73.45};
 export const antero555House=(h:House):House=>{ 
+  // nº 234: from a floor at the pavement the build takes its storeys for too high and leaves out the roof the laser has.
+  if(h.seed===121120105 && !h.lidar && !h.front) h={...h,lidar:{eaves:83.29,ridge:85.71,compound:{slopes:[[-.1967,.3815,87.23],[.2197,-.4289,83.91],[.3759,.1982,82.72],[-.3877,-.1939,88.78]],groups:[[0,1],[1,2,3]]}}};
   let to=roofed(h); const y=pavement[h.seed], top=h.seed in fronts ? head(to) : undefined;
-  if(y && to.floor>y+1) to={...to,floor:y};
+  if(y && to.floor!==y) to={...to,floor:y};
   // The storeys are measured over the sea: keep them from being stretched to an eave recorded a little higher or lower.
   return top && Math.abs(top-to.lidar!.eaves)<1 && Math.abs(top-to.lidar!.eaves)>.02 ? {...to,lidar:{...to.lidar!,eaves:Math.round(top*100)/100}} : to; };
 const roofed=(h:House):House=>{
@@ -29,15 +40,16 @@ const roofed=(h:House):House=>{
     case 2031381051: return was(h) && r.length===8 ? {...h,lidar:{eaves:89.3,ridge:92.8,compound:{
       slopes:planes(r,[[89,.7,0],[94.7,-.5,0],[87.1,0,.6],[96.9,0,-.57],[93.1,-.55,0],[97.6,0,-.5],[90,1.1,0],[95.6,-1.1,0],[89.7,0,1.05],[96,0,-1.1]]),
       groups:[[6,7,8,9],[0,1,2,3],[0,4,5,2]]}}} : h;
-    // 2098. Two square towers with battlements, a mansard between them, a low wing at the right end and a well on the left.
+    // 2098. Two towers with battlements under pyramids of tiles, a mansard between them, a terrace at the right end and a well on the left.
     case 1444864299: {
       if(!was(h,84.6) || r.length!==9) return h;
-      const p=plan(r), a=p.at(18.35,0), b=p.at(18.35,4.95), main=[r[0],a,b,...r.slice(4)], low=[a,r[1],r[2],r[3],b];
+      const p=plan(r), a=p.at(18.35,0), b=p.at(18.35,4.95), main=[r[0],a,b,...r.slice(4)], low=[r[1],r[2],r[3],b,a];
       return {...h,lidar:{eaves:82.3,ridge:88.6,parts:[
-        {ring:main,edges:[0,-1,3,4,5,6,7,8],eaves:82.3,ridge:87,planes:planes(main,[[81.7,0,1.5],[83.7,0,.5],[83.7,.42,0],[89.2,0,-.3],[95.3,-.476,-.511]]),
-          caps:[{ring:p.box(.05,4.3,.05,5.6),plane:flat(87.7),finish:'tile'},{ring:p.box(1.2,4,7,9.5),plane:flat(81.5),sunken:true},
-            {ring:turned([p.at(13,.05),p.at(18.3,.05),p.at(18.3,4.9),p.at(14.7,8.2),p.at(13,6.6)]),plane:flat(88),finish:'tile'}]},
-        {ring:low,edges:[0,1,2,-1,-1],eaves:78.5,ridge:78.5,finish:'gravel'}]}};
+        {ring:main,edges:[0,-1,3,4,5,6,7,8],eaves:82.3,ridge:87,planes:planes(main,[[81.7,0,1.5],[83.7,0,.5],[83.7,.42,0],[89.2,0,-.3],[95.3,-.476,-.511],[138.25,-2.387,-2.562],[136.7,-3,0]]),
+          caps:[...pyramid(r,[[.05,.05],[4.5,.05],[4.5,5.6],[.05,5.6]],87.15,[2.3,3,88.9]),{ring:p.box(1.2,4,7,9.5),plane:flat(81.5),sunken:true},
+            ...pyramid(r,[[13,.01],[18.34,.01],[18.34,4.945],[14.7,8.315],[13,6.6]],87.15,[15.9,3.7,89.6])]},
+        // (one storey under the terrace: its base leaves no room for guessed windows)
+        {ring:low,edges:[1,2,3,-1,0],eaves:77.8,ridge:77.8,base:75.4,finish:'gravel'}]}};
     }
     // 786. Hipped round the corner; the lift head stands on the back.
     case 1418930131: return was(h,87.5) && r.length===9 ? {...h,lidar:{eaves:87.2,ridge:90.3,compound:{
@@ -67,7 +79,7 @@ const roofed=(h:House):House=>{
     // 4122. The row of garages under the high wall: a flat slab, no tiles.
     case 1195559925: return was(h) ? {...h,floor:74.9,lidar:{eaves:77.2,ridge:77.2,compound:{finish:'gravel',slopes:[flat(77.2)],groups:[[0]]}}} : h;
     // 5678. The low hall: its gable faces the street.
-    case 2049702119: return was(h) && r.length===6 ? {...h,lidar:{eaves:80,ridge:82.3,compound:{
+    case 2049702119: return (was(h) || was(h,h.lidar?.eaves) && Math.abs(h.lidar!.eaves-82.3)<.5) && r.length===6 ? {...h,lidar:{eaves:80,ridge:82.3,compound:{
       slopes:planes(r,[[80.8,.62,0],[83.5,-.42,0]]),groups:[[0,1]]}}} : h;
     // 3975. A round gable in the middle of the front before a ridge along the street.
     case 571723057: return was(h,84.7) && r.length===4 ? {...h,lidar:{eaves:84.3,ridge:86.8,compound:{
@@ -99,7 +111,7 @@ const balusters=({kit,f,v,detail}:Draw,a:number,b:number,y:number,at:number,of='
 /** A carved head over an opening: a shelf and a low rounded crown. Simple relief, without the ornament itself. */
 const crown=({kit,f,v,detail}:Draw,u:number,half:number,y:number,of='stoneOld',high=.35)=>{
   kit.material=of; f.block(u-half,u+half,v(y),v(y)+.1,0,.16); if(detail>1) return;
-  for(const [k,t] of [[.72,.35],[.5,.7],[.24,1]]) f.block(u-half*k,u+half*k,v(y)+.1,v(y)+.1+high*t,0,.1);
+  const top=curve(u-half*.8,u+half*.8,detail ? 4 : 8,t=>v(y)+.1+high*(1-((t-u)/half/.8)**2)); band(kit,f,level(top,v(y)+.1),top,0,.1);
 };
 /** Stone round a pair of lights, with a mullion, a sill on brackets and a head. */
 const paired=(d:Draw,u:number,half:number,y0:number,y1:number)=>{
@@ -107,13 +119,32 @@ const paired=(d:Draw,u:number,half:number,y0:number,y1:number)=>{
   for(const [a,b] of [[u-half-.25,u-half],[u-.13,u+.13],[u+half,u+half+.25]]) f.block(a,b,v(y0),v(y1)+.3,0,.1);
   f.block(u-half-.35,u+half+.35,v(y0)-.16,v(y0),0,.2); for(const t of [-half,half]) f.block(u+t-.12,u+t+.12,v(y0)-.36,v(y0)-.16,0,.14); crown(d,u,half+.3,y1+.28);
 };
+/** A plain gable: a triangle on a line of the front. */
+const gabled=(kit:MeshKit,f:Wall,u:number,half:number,y:number,high:number,d0:number,d1:number)=>{ const top=curve(u-half,u+half,2,t=>y+high*(1-Math.abs(t-u)/half)); band(kit,f,level(top,y),top,d0,d1); };
 /** A dormer standing on the slope behind the eave: two cheeks, a light and a small gable. */
 const dormer=({kit,f,v}:Draw,u:number,half:number,y0:number,y1:number,at:number,wall:string,gable=.4)=>{
   kit.material=wall; f.slab(u-half,u+half,v(y0),v(y1),at-1.3,at); pane(kit,f,u,half-.22,v(y0)+.18,v(y1)-.12,at);
-  kit.material='tile'; const n=4; for(let i=0;i<n;i++) { const k=1-i/n; f.slab(u-(half+.14)*k,u+(half+.14)*k,v(y1)+gable*i/n,v(y1)+gable*(i+1)/n,at-1.35,at+.1); }
+  kit.material='tile'; gabled(kit,f,u,half+.14,v(y1),gable,at-1.35,at+.1);
 };
 /** The wall by the pavement with what stands on it, `out` before the house. */
-const before=(f:Wall,out:number):Wall=>({...f,block:(a,b,y0,y1,d0,d1)=>f.slab(a,b,y0,y1,out+d0,out+d1),panel:(a,b,y0,y1,at)=>f.panel(a,b,y0,y1,out+at)});
+const before=(f:Wall,out:number):Wall=>{ const slab:Wall['slab']=(a,b,y0,y1,d0,d1)=>f.slab(a,b,y0,y1,out+d0,out+d1); return {...f,block:slab,slab,panel:(a,b,y0,y1,at)=>f.panel(a,b,y0,y1,out+at),point:(u,at=0)=>f.point(u,out+at)}; };
+/** A line given in heights over the sea. */
+const sea=(v:Draw['v'],line:Line):Line=>line.map(([u,y])=>[u,v(y)] as const);
+/** A wall from the house towards the street, its top a line of [metres before the front, height over the sea]. */
+const fin=({kit,f,v}:Draw,u0:number,u1:number,foot:number,top:Line)=>{
+  const at=(u:number,d:number,y:number)=>{ const [x,z]=f.point(u,d); return new Vector3(x,v(y),z); }, [o,e]=[f.point(0),f.point(1)], along=new Vector3(e[0]-o[0],0,e[1]-o[1]), out=new Vector3(f.n[0],0,f.n[1]);
+  for(let i=1;i<top.length;i++) { const [a,ya]=top[i-1],[b,yb]=top[i];
+    for(const [u,to] of [[u0,along.clone().negate()],[u1,along]] as const) kit.quad(at(u,a,foot),at(u,b,foot),at(u,b,yb),at(u,a,ya),to);
+    kit.quad(at(u0,a,ya),at(u1,a,ya),at(u1,b,yb),at(u0,b,yb),new Vector3(0,1,0)); }
+  for(const [[d,y],to] of [[top[0],out.clone().negate()],[top.at(-1)!,out]] as const) kit.quad(at(u0,d,foot),at(u1,d,foot),at(u1,d,y),at(u0,d,y),to);
+};
+/** An opening under a flat arch in a wall by the pavement: the wall over it up to `top`, a band of stone round it and the leaves. */
+const gateway=({kit,f:s,v,detail}:Draw,a:number,b:number,foot:number,spring:number,rise:number,top:number,wall:string,leaves:string|undefined,stone='white',wide=.17)=>{
+  const m=(a+b)/2, n=detail>1 ? 4 : 10, under=curve(a,b,n,u=>v(spring)+rise*(1-((u-m)/(b-a)*2)**2)), over=curve(a-wide,b+wide,n,u=>v(spring)+(rise+wide)*(1-((u-m)/((b-a)/2+wide))**2));
+  kit.material=wall; band(kit,s,under,level(under,v(top)),-.35,0);
+  kit.material=stone; band(kit,s,under,over,0,.08); for(const [p,q] of [[a-wide,a],[b,b+wide]]) s.block(p,q,v(foot),v(spring),0,.08);
+  if(leaves) { kit.material=leaves; band(kit,s,level(under,v(foot)),under,-.27,-.2); }
+};
 /** A light that shares its axis with a taller one on the same storey: in the plinth, or over the leaves of a door. Drawn on the wall, not cut. */
 type Small=Hole & {small:true;bars:boolean};
 const low=(u:number,half:number,y0:number,y1:number,frame='stoneOld',bars=true):Small=>({...w(u,half,y0,y1,{frame,pane:'plain'}),small:true,bars});
@@ -169,41 +200,64 @@ const fronts:Record<number,(h:House)=>Front>={
       const g=side(2);
       kit.material='white'; for(const [a,b] of [[0,1.15],[3.9,f.l]]) { f.block(a,b,v(77),v(85.4),0,.14); f.block(a,b,v(86.55),v(86.8),0,.2); f.block(a+.3,b-.3,v(85.4),v(86.55),0,.1); }
       if(detail<2) { kit.material='stone'; for(let y=80;y<85.2;y+=.5) for(const [a,b] of [[0,1.15],[3.9,f.l]]) f.block(a,b,v(y),v(y)+.04,.14,.16); }
-      kit.material='white'; f.block(-.1,f.l+.1,v(89.25),v(89.95),0,.32);
+      kit.material='white'; f.slab(-.1,f.l+.1,v(89.25),v(89.95),-.05,.32);
       // A wide arch of stone over the balcony.
-      kit.material='stone'; const n=detail>1 ? 7 : 15; for(let i=0;i<=n;i++) { const t=Math.PI*i/n, u=2.52-1.5*Math.cos(t), y=86.95+1.6*Math.sin(t); f.block(u-.2,u+.2,v(y)-.2,v(y)+.2,0,.1); }
+      kit.material='stone'; const n=detail>1 ? 7 : 16; band(kit,f,arc(2.52,v(86.95),1.3,Math.PI,0,n,1.08),arc(2.52,v(86.95),1.7,Math.PI,0,n,1.06),0,.1);
       for(const u of [1.45,3.5]) f.block(u,u+.16,v(84.5),v(85.1),0,.5);
       // The gallery before the wing.
       const d:Draw={kit,f:g,v,detail}, top=85.4, from=1.3, to=g.l, out=2.1;
       kit.material='stone'; g.slab(from,to,v(top)-.35,v(top),0,out); balusters(d,from,to,top,out);
       const us=[from,from+(to-from)/3,from+(to-from)*2/3,to-.24];
-      for(const u of us) g.slab(u,u+.24,v(80.6),v(84),out-.3,out-.06);
-      for(let k=0;k<3;k++) { const a=us[k]+.24,b=us[k+1],m=(a+b)/2,r=(b-a)/2; const q=detail>1 ? 4 : 10; for(let i=0;i<q;i++) { const x=a+(b-a)*i/q,x1=a+(b-a)*(i+1)/q,t=Math.min(1,Math.abs((x+x1)/2-m)/r); g.slab(x,x1,v(84)+r*.85*Math.sqrt(1-t*t),v(top)-.3,out-.3,out-.06); } }
+      for(const u of us) g.slab(u,u+.24,v(80.2),v(84),out-.3,out-.06);
+      for(let k=0;k<3;k++) { const a=us[k]+.24,b=us[k+1],under=arc((a+b)/2,v(84),(b-a)/2,Math.PI,0,detail>1 ? 4 : 10,.85); band(kit,g,under,level(under,v(top)-.3),out-.3,out-.06,false); }
       for(const u of us) g.slab(u-.03,u+.27,v(84),v(top)-.3,out-.3,out-.06);
-      // The wall by the pavement with its two gates and the iron rail.
-      const s=before(f,2.9);
-      kit.material='limeAsh'; for(const [a,b,y] of [[-2.1,1.55,70],[1.55,5.7,80.35],[5.7,9.55,70],[9.55,13.3,80.5],[13.3,15.6,70]]) s.block(a,b,y>75 ? v(y) : v(74),v(82),-.35,0);
-      kit.material='white'; s.block(-2.1,15.6,v(82),v(82.15),-.4,.08);
-      kit.material='doorGreen'; for(const [a,b,y] of [[1.55,5.7,80.4],[9.55,13.3,80.55]]) s.block(a,b,v(74.5),v(y),-.25,-.12);
-      kit.material='white'; for(const [a,b,y] of [[1.55,5.7,80.35],[9.55,13.3,80.5]]) { for(const [p,q] of [[a-.22,a],[b,b+.22]]) s.block(p,q,v(74.5),v(y),0,.08); for(const [k,t] of [[1,.18],[.75,.34],[.45,.46]]) s.block((a+b)/2-(b-a+.44)/2*k,(a+b)/2+(b-a+.44)/2*k,v(y),v(y)+t,0,.08); }
-      kit.material='stone'; for(const [a,b] of [[-2.1,1.3],[5.95,9.3],[13.55,15.6]]) s.block(a,b,v(74.5),v(79),0,.06);
-      for(const u of [-1.9,3.6,9.2,15.3]) { s.block(u-.2,u+.2,v(82.15),v(83.3),-.35,.05); } rail(kit,s,-1.7,15.1,v(82.15),-.15,detail,'iron',.95);
+      // The terrace, 80.5 by the laser, over two garages and a small door: the wall by the pavement with an iron rail between stone posts, June 2022.
+      const s=before(f,2.5), g2:Draw={kit,f:s,v,detail}, gates=[[1.15,3.42,79.52,.28],[5.5,7.7,79.5,.28],[10.5,11.35,79.65,.14]] as const;
+      kit.material='limeAsh'; f.slab(-.86,5.05,v(70),v(80.3),0,2.15); f.slab(5.05,11.95,v(70),v(80.3),-1.3,2.15); let from2=-.86;
+      for(const [a,b] of [...gates.map(([a,b])=>[a,b]),[11.95,11.95]]) { kit.material='limeAsh'; s.block(from2,a,v(70),v(80.25),-.35,0); kit.material='stone'; s.block(from2,a-(a<11.9 ? .17 : 0),v(74),v(78.77),0,.06); from2=b; }
+      for(const [a,b,y,rise] of gates) gateway(g2,a,b,74,y,rise,80.25,'limeAsh','doorGreen');
+      kit.material='white'; s.block(-.9,12,v(80.25),v(80.45),-.4,.1); s.block(-.86,11.95,v(80.12),v(80.25),0,.05);
+      kit.material='stone'; const posts=[-.66,2.3,5.35,8.45,11.7]; posts.forEach((u,i)=>{ s.block(u-.18,u+.18,v(80.45),v(i ? 81.1 : 81.6),-.34,.02); s.block(u-.22,u+.22,v(i ? 81.1 : 81.6),v(i ? 81.18 : 81.68),-.38,.06); });
+      posts.slice(1).forEach((u,i)=>rail(kit,s,posts[i]+.18,u-.18,v(80.45),-.16,detail,'iron',.62));
     }),
   // 2098, nº 167. Ochre, two towers with battlements and tile friezes, between them a dark red mansard.
   1444864299:h=>{
     const F={frame:'doorMaroon',grid:[2,2] as const};
     return sheet(h,[82.1],{0:[leaf(6.45,.72,79.95,'wine'),low(6.43,.66,80.3,80.93,'iron'),...each([1.52,3.05,14.8,16.65],u=>w(u,.5,79.05,80.95,F)),...each([9.05,11.58],u=>w(u,.52,79.05,80.97,F)),
-      ...each([9.05,11.7],u=>low(u,.5,76.25,77.3)),low(15.75,.46,76.2,77.1)]},
-      {wall:'ochre',band:'stoneOld',wide:.19},d=>{ const {kit,f,v,detail}=d;
+      ...each([9.05,11.7],u=>low(u,.5,76.25,77.3)),low(15.75,.46,76.2,77.1)],
+      // (metres from the corner of the tower)
+      3:[.78,2.18,5.98,8.08,10.18,12.28].flatMap(u=>[w(u,.48,79.05,80.95,F),w(u,.48,75.2,77,F)])},
+      {wall:'ochre',band:'stoneOld',wide:.19},({side,...d}:Draw & {side:(k:number)=>Wall})=>{ const {kit,f,v,detail}=d;
+        // (white leaves and a light over them in the red frames of the towers)
+        const sash=(q:Wall,u:number,half:number,y0:number,y1:number,at:number)=>{ if(detail>1) return; kit.material='white'; const m=y1-(y1-y0)*.24; for(const [a,b] of [[-half+.03,-half+.1],[-.05,.05],[half-.1,half-.03]]) q.block(u+a,u+b,v(y0)+.02,v(m),at,at+.02); q.block(u-half+.03,u+half-.03,v(m)-.04,v(m)+.04,at,at+.025); };
         kit.material='limeAsh'; for(const [a,b] of [[.35,4.1],[4.75,5.5],[7.35,13.1],[13.7,18.2]]) f.block(a,b,v(71),v(78.05),0,.05);
         kit.material='stoneOld'; for(const [a,b] of [[0,.35],[4.1,4.75],[13.1,13.7],[18.05,18.4]]) f.block(a,b,v(71),v(78.3),0,.12); f.block(0,18.4,v(78),v(78.12),0,.07);
-        kit.material='stoneOld'; for(const u of [2.3,15.72]) { kit.material='stoneOld'; f.block(u-1.5,u+1.5,v(78.78),v(78.98),0,.2); for(const s of [-1,1]) f.block(u+s*.6-.1,u+s*.6+.1,v(82.9),v(85.15),0,.1); f.block(u-.7,u+.7,v(84.97),v(85.17),0,.1); f.block(u-.75,u+.75,v(82.75),v(82.95),0,.2); pane(kit,f,u,.5,v(82.97),v(84.95),.02,'doorMaroon'); }
+        kit.material='stoneOld'; for(const u of [2.3,15.72]) { kit.material='stoneOld'; f.block(u-1.5,u+1.5,v(78.78),v(78.98),0,.2); for(const s of [-1,1]) f.block(u+s*.6-.1,u+s*.6+.1,v(82.9),v(85.15),0,.1); f.block(u-.7,u+.7,v(84.97),v(85.17),0,.1); f.block(u-.75,u+.75,v(82.75),v(82.95),0,.2); pane(kit,f,u,.5,v(82.97),v(84.95),.02,'doorMaroon'); sash(f,u,.5,82.97,84.95,.06); }
         kit.material='white'; for(const [a,b] of [[0,.4],[4.15,4.65],[13.1,13.6],[18,18.4]]) for(let i=0,y=78.3;y<86;y+=.42,i++) f.block(a,b+(i%2 ? .12 : 0),v(y),v(y)+.38,0,.08);
         kit.material='azulejo'; for(const [a,b] of [[.45,4.15],[13.65,18]]) { f.block(a,b,v(81.72),v(81.98),0,.03); f.block(a,b,v(85.62),v(86.02),0,.03); }
-        kit.material='white'; for(const [a,b] of [[-.1,4.7],[13,18.5]]) { f.block(a,b,v(86.15),v(86.9),0,.3); }
-        f.block(4.65,13.1,v(81.65),v(82.15),0,.2); f.block(4.65,13.1,v(81.15),v(81.3),0,.08);
+        kit.material='white'; for(const [a,b] of [[-.1,4.7],[13,18.5]]) { f.slab(a,b,v(86.15),v(86.9),-.05,.3); }
+        f.slab(4.65,13.1,v(81.65),v(82.15),-.06,.2); f.block(4.65,13.1,v(81.15),v(81.3),0,.08);
         // Battlements; the middle of each tower is stepped up.
         const merlons=(a:number,b:number,y:number,at:number)=>{ const n=Math.round((b-a)/(detail>1 ? 1.2 : .6)); for(let i=0;i<n;i++) f.slab(a+(b-a)*i/n,a+(b-a)*(i+.55)/n,v(y),v(y)+.4,at-.22,at); };
+        // The end of the right tower over the terrace, and the front to Rua Tenente Valadim. Panorama of June 2026.
+        const ring=[...[0,1,2,3].map(k=>side(k).point(0)),side(3).point(side(3).l)], g=side(3), from=3.77, a0=f.point(18.35), b0=g.point(from), E=wallOf(kit,[ring[0],a0,b0,ring[4]],1), end={...d,f:E};
+        const teeth=(q:Wall,a:number,b:number,y:number)=>{ const n=Math.round((b-a)/(detail>1 ? 1.2 : .6)); for(let i=0;i<n;i++) q.slab(a+(b-a)*i/n,a+(b-a)*(i+.55)/n,v(y),v(y)+.4,.08,.3); };
+        for(const [q,a,b] of [[E,-.3,E.l+.3],[g,from-.1,8.75]] as const) { kit.material='white'; q.slab(a,b,v(86.15),v(86.9),-.05,.3); q.slab(a,b,v(86.9),v(87.35),.05,.3); teeth(q,a,b,87.35); const m=(a+b)/2; q.slab(m-1,m+1,v(87.35),v(88.15),.08,.28); teeth(q,m-1,m+1,88.15); }
+        // (corner stones: every other one is longer, towards the middle of its wall)
+        kit.material='white'; for(const [q,a,b,left] of [[E,0,.42,false],[E,E.l-.42,E.l,true],[g,from,from+.4,false],[g,8.25,8.65,true]] as const) for(let i=0,y=77.84;y<86;y+=.42,i++) q.block(a-(left && i%2 ? .12 : 0),b+(!left && i%2 ? .12 : 0),v(y),v(y)+.38,0,.08);
+        kit.material='white'; for(const [y0,y1,t,c] of [[81.58,81.99,.11,0],[85.62,86.02,.03,.42]]) { E.block(c,1.25,v(y0),v(y1),0,t); E.block(3.45,E.l-c,v(y0),v(y1),0,t); g.block(from+c,8.25,v(y0),v(y1),0,t); } E.block(1.25,3.45,v(85.62),v(86.02),0,.03); g.block(from,g.l,v(77.95),v(78.2),0,.04);
+        for(const [u,y0,y1] of [[2.35,77.9,80.85],[2.4,82,84.75]]) { pane(kit,E,u,.44,v(y0),v(y1),.06,'doorMaroon'); sash(E,u,.44,y0,y1,.1); }
+        kit.material='stoneOld'; for(const [a,b] of [[1.45,1.9],[2.8,3.27]]) E.block(a,b,v(77.8),v(81.7),0,.14); E.block(1.9,2.8,v(80.86),v(81.7),0,.14); E.block(2.2,2.5,v(80.95),v(81.5),.14,.26); for(const u of [1.86,2.84]) E.block(u,u+.1,v(81.95),v(84.85),0,.1); E.block(1.86,2.94,v(84.77),v(84.9),0,.14); balcony(end,1.25,3.45,81.95,.62,'stoneOld');
+        // The tower and the body on the side street: a plinth, sills, a pair of lights high in the tower, the cornice with teeth, two dormers.
+        kit.material='limeAsh'; g.block(from,g.l,v(69),v(75),0,.05); kit.material='stoneOld'; for(const s of [.78,2.18,5.98,8.08,10.18,12.28]) for(const y of [78.85,75.02]) g.block(from+s-.66,from+s+.66,v(y),v(y)+.12,0,.16);
+        pane(kit,g,5.3,.5,v(82.97),v(84.9),.03,'doorMaroon'); sash(g,5.3,.5,82.97,84.9,.07); kit.material='stoneOld'; for(const q of [-1,1]) g.block(5.3+q*.6-.1,5.3+q*.6+.1,v(82.9),v(85.1),0,.1); g.block(4.6,6,v(84.92),v(85.12),0,.1); g.block(4.55,6.05,v(82.75),v(82.95),0,.2);
+        kit.material='white'; g.slab(8.65,g.l,v(81.65),v(82.15),-.06,.2); g.block(8.65,g.l,v(81.15),v(81.3),0,.08); g.slab(8.65,g.l,v(82.15),v(82.45),-.02,.2); teeth(g,8.65,g.l,82.45); for(let i=0,y=75;y<81;y+=.42,i++) g.block(g.l-.4-(i%2 ? .12 : 0),g.l,v(y),v(y)+.38,0,.08);
+        for(const u of [10.5,13.4]) dormer({...d,f:g},u,.62,82.7,83.75,-.12,'white',.38);
+        // The terrace: a white storey with a door and a tablet, an iron rail round it and a yellow parapet by the tower.
+        const edge=[[side(0),18.35,f.l],[side(1),0,side(1).l],[side(2),0,side(2).l],[g,0,from]] as const; for(const [q,a,b] of edge) { kit.material='limeAsh'; q.block(a-.02,b+.02,v(69),v(77.68),0,.04); kit.material='stoneOld'; q.block(a-.05,b+.05,v(77.68),v(77.84),0,.12); }
+        for(const [q,a,b] of edge) rail(kit,q,a,q===g ? .9 : b,v(77.84),-.03,detail,'iron',.9);
+        kit.material='ochre'; g.slab(.9,from,v(77.8),v(78.68),-.22,.03); kit.material='stoneOld'; g.slab(.86,from,v(78.68),v(78.76),-.26,.07);
+        kit.material='stoneOld'; for(const [a,b] of [[1.05,1.28],[2.2,2.44]]) g.block(a,b,v(69),v(76.22),.04,.1); g.block(1.05,2.44,v(76.02),v(76.24),.04,.12); kit.material='wine'; g.block(1.28,2.2,v(69),v(76.02),.04,.07); kit.material='terracottaBrown'; side(1).block(.1,1.17,v(76.24),v(77.44),.04,.08);
         for(const [a,b] of [[-.1,4.7],[13,18.5]]) { kit.material='white'; f.slab(a,b,v(86.9),v(87.35),.05,.3); merlons(a,b,87.35,.3); const m=(a+b)/2; f.slab(m-1,m+1,v(87.35),v(88.15),.08,.28); merlons(m-1,m+1,88.15,.28); kit.material='ochre'; f.block(m-.8,m+.8,v(87.45),v(88),.28,.3); }
         kit.material='white'; f.slab(4.7,13,v(82.15),v(82.45),-.02,.2); merlons(4.7,13,82.45,.2);
         kit.material='doorMaroon'; f.slab(4.7,13,v(82.3),v(84.3),-1.5,-1.4);
@@ -224,9 +278,9 @@ const fronts:Record<number,(h:House)=>Front>={
         for(const [u,y] of [[2.72,80.1],[8.45,80.1],[2.72,83.9],[8.45,83.9]]) f.block(u-.68,u+.68,v(y),v(y)+.14,0,.04);
         kit.material='stoneOld'; f.block(4.35,7.6,v(79.75),v(79.95),0,.85); for(const u of [4.75,7]) { f.block(u,u+.22,v(79.45),v(79.75),0,.6); } balusters({kit,f,v,detail},4.35,7.6,79.95,.82);
         // The gable over the middle bay, two pillars on the ends of the cornice.
-        kit.material='yellow'; f.slab(2.95,8.15,v(87.7),v(90.3),-.4,.05); for(const [k,y] of [[.75,90.3],[.5,90.8],[.25,91.3]]) f.slab(5.55-2.6*k,5.55+2.6*k,v(y),v(y)+.5,-.4,.05);
+        kit.material='yellow'; f.slab(2.95,8.15,v(87.7),v(90.3),-.4,.05); gabled(kit,f,5.55,2.6,v(90.3),1.5,-.4,.05);
         kit.material='white'; f.block(2.95,8.15,v(89.1),v(89.35),.05,.12); pane(kit,f,5.55,.5,v(88.45),v(89.9),.06,'doorGreen'); f.block(4.6,6.5,v(88.15),v(88.3),.05,.4);
-        kit.material='tile'; f.block(4.6,6.5,v(90.1),v(90.24),.05,.3); for(let i=0;i<6;i++) for(const s of [-1,1]) { const u=5.55+s*(2.75-i*.46), q=5.55+s*(2.75-(i+1)*.46); f.slab(Math.min(u,q),Math.max(u,q),v(90.35)+i*.26,v(90.35)+i*.26+.24,-.45,.25); }
+        kit.material='tile'; f.block(4.6,6.5,v(90.1),v(90.24),.05,.3); { const low=sea(v,[[2.8,90.3],[5.55,91.8],[8.3,90.3]]); band(kit,f,low,low.map(([u,y])=>[u,y+.24] as const),-.45,.25); }
         for(const [a,b] of [[-.25,2.9],[8.2,f.l+.25]]) f.slab(a,b,v(87.9),v(88.15),-.2,.45);
         kit.material='white'; for(const u of [.1,f.l-.6]) f.slab(u,u+.5,v(88.1),v(89.6),-.45,.05);
         // The garages between this house and the next.
@@ -280,11 +334,12 @@ const fronts:Record<number,(h:House)=>Front>={
       {wall:'limeCream',band:'limeFaint',wide:.15},d=>{ const {kit,f,v,detail}=d;
         kit.material='stoneOld'; f.block(0,f.l,v(72),v(76.1),0,.08); f.block(0,f.l,v(80.1),v(80.3),0,.12); f.block(-.1,f.l+.1,v(85),v(85.5),0,.35);
         kit.material='limeFaint'; for(const u of [0,3.35,7.75,f.l-.4]) f.block(u,u+.4,v(76.1),v(85),0,.1); for(const u of [2.37,9.05]) { crown(d,u,.75,83.3,'limeFaint',.2); crown(d,u,.75,79.55,'limeFaint',.2); f.block(u-.75,u+.75,v(81.1),v(81.22),0,.16); f.block(u-.75,u+.75,v(77.25),v(77.38),0,.16); }
-        // The bow, drawn in steps, and the balcony on it.
-        kit.material='limeCream'; const n=detail>1 ? 3 : 7, a=3.75, b=7.6; for(let i=0;i<n;i++) { const k=(i+.5)/n*2-1, u=a+(b-a)*i/n, q=a+(b-a)*(i+1)/n, out=.15+.75*Math.sqrt(1-k*k*.96), mid=Math.abs(k)<.32; f.block(u,q,v(mid ? 79.35 : 72),v(80.2),0,out-.1);
-          kit.material='stoneOld'; f.block(u,q,v(80.2),v(80.45),0,out+.2); f.block(u,q,v(81.2),v(81.33),out,out+.2); for(let t=.15;detail<2 && t<q-u;t+=.25) f.block(u+t-.05,u+t+.05,v(80.45),v(81.2),out+.05,out+.15); kit.material='limeCream'; }
+        // The round bow with a door in its middle, and the balcony on it.
+        const A=3.75, B=7.6, deep=(u:number)=>.15+.75*Math.sqrt(Math.max(0,1-.96*((u-(A+B)/2)/(B-A)*2)**2)), bow=(a:number,b:number,y0:number,y1:number,from:(u:number)=>number,to:(u:number)=>number,n:number)=>{ const us=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n); const on=(d:(u:number)=>number)=>us.map((u):[number,number]=>{ const [x,z]=f.point(u,d(u)); return [x,z]; }); strip(kit,on(from),on(to),v(y0),v(y1)); };
+        const few=detail>1 ? 2 : 5, all=detail>1 ? 4 : 12; kit.material='limeCream'; bow(A,5.05,72,80.2,()=>0,u=>deep(u)-.1,few); bow(6.3,B,72,80.2,()=>0,u=>deep(u)-.1,few); bow(5.05,6.3,79.35,80.2,()=>0,u=>deep(u)-.1,few);
+        kit.material='stoneOld'; bow(A,B,80.2,80.45,()=>0,u=>deep(u)+.2,all); bow(A,B,81.2,81.33,deep,u=>deep(u)+.2,all); if(detail<2) for(let u=A+.1;u<B-.05;u+=.25) f.slab(u-.05,u+.05,v(80.45),v(81.2),deep(u)+.05,deep(u)+.15);
         // The raised middle: a door to the small balcony, two scrolls, the curved head, urns.
-        kit.material='limeCream'; f.slab(3.25,8.35,v(85.4),v(88),-.5,.06); kit.material='limeFaint'; f.slab(3.2,8.4,v(87.75),v(88),-.5,.25); for(const [k,y] of [[.62,88],[.42,88.25]]) f.slab(5.75-2.5*k,5.75+2.5*k,v(y),v(y)+.28,-.4,.15);
+        kit.material='limeCream'; f.slab(3.25,8.35,v(85.4),v(88),-.5,.06); kit.material='limeFaint'; f.slab(3.2,8.4,v(87.75),v(88),-.5,.25); { const top=curve(4.2,7.3,detail>1 ? 4 : 10,u=>v(88)+.53*(1-((u-5.75)/1.55)**2)); band(kit,f,level(top,v(88)),top,-.4,.15); }
         for(const u of [3.5,8.1]) { f.slab(u-.14,u+.14,v(88),v(88.3),-.3,0); f.slab(u-.22,u+.22,v(88.3),v(88.75),-.38,.06); } f.slab(5.55,5.95,v(88.5),v(88.95),-.3,.1);
         pane(kit,f,5.78,.72,v(85.55),v(86.9),.06); kit.material='white'; f.block(5.08,6.5,v(86.1),v(86.9),.1,.12);
         kit.material='stoneOld'; f.block(4.35,7.05,v(84.2),v(84.4),0,.75); for(const u of [4.6,6.6]) f.block(u,u+.2,v(83.75),v(84.2),0,.5); balusters(d,4.35,7.05,84.4,.72);
@@ -311,14 +366,20 @@ const fronts:Record<number,(h:House)=>Front>={
       {wall:'limeLemon',band:'limeAsh',wide:.17},d=>{ const {kit,f,v,detail}=d;
         kit.material='white'; for(const u of [0,3.05,7.85,f.l-.35]) f.block(u,u+.35,v(74),v(87.3),0,.1); f.block(0,f.l,v(82.5),v(82.75),0,.14); f.block(-.1,f.l+.1,v(87.25),v(87.65),0,.4);
         for(const u of [1.65,9.5]) { crown(d,u,.72,85.78,'white',.3); f.block(u-.7,u+.7,v(83.45),v(83.6),0,.14); crown(d,u,.7,81.8,'white',.25); } crown(d,5.55,1.5,85.85,'white',.6); crown(d,5.55,.8,82.2,'white',.15); for(const u of [4.3,6.6]) f.block(u,u+.2,v(82.5),v(82.95),0,.55);
-        dormer(d,1.6,.72,87.85,88.85,-.7,'white'); dormer(d,9.5,.72,87.85,88.85,-.7,'white'); kit.material='limeLemon'; f.slab(3.75,7.45,v(87.6),v(89.7),-1.4,-.1); pane(kit,f,5.6,.45,v(88.05),v(89.2),-.1); kit.material='white'; for(let i=0;i<5;i++) { const k=1-i/5; f.slab(5.6-2*k,5.6+2*k,v(89.65)+i*.22,v(89.65)+i*.22+.23,-1.5,.05); }
-        // The garden wall: an iron gate of two leaves under a flat arch, a narrow one between posts with balls, an iron rail on top.
-        const s=before(f,4.1); kit.material='limeAsh'; for(const [a,b,y] of [[-3.3,-1,80.2],[2.9,5.6,80.2],[7.75,16,80.6]]) s.block(a,b,v(71),v(y),-.35,0); s.block(-1,2.9,v(77.2),v(80.2),-.35,0); s.slab(-3.3,5.4,v(79.9),v(80.2),-4,-.3); s.slab(7.9,f.l,v(79.9),v(80.2),-4,-.3);
-        kit.material='white'; for(const [a,b] of [[-3.3,5.6],[7.75,16]]) s.block(a,b,v(79.5),v(79.65),0,.08);
-        kit.material='stoneOld'; for(const [a,b] of [[-1.35,-1],[2.9,3.25]]) s.block(a,b,v(71),v(76.9),-.1,.12); for(const [k,t] of [[1,.2],[.8,.4],[.5,.55]]) s.block(.95-2.3*k,.95+2.3*k,v(76.9),v(76.9)+t,0,.12); for(const u of [5.75,7.55]) { s.block(u-.17,u+.17,v(71),v(77.8),-.3,.08); s.block(u-.22,u+.22,v(77.8),v(77.95),-.36,.13); s.block(u-.13,u+.13,v(77.95),v(78.3),-.24,.02); }
+        dormer(d,1.6,.72,87.85,88.85,-.7,'white'); dormer(d,9.5,.72,87.85,88.85,-.7,'white'); kit.material='limeLemon'; f.slab(3.75,7.45,v(87.6),v(89.7),-1.4,-.1); pane(kit,f,5.6,.45,v(88.05),v(89.2),-.1); kit.material='white'; gabled(kit,f,5.6,2,v(89.65),1.1,-1.5,.05);
+        // Two terraces at 79 m, by the laser, filled up to a white wall 3.1 m before the house: an iron gate of two leaves under a flat arch in the left one. Between them a narrow gate and steps in an open well. Panorama of June 2026.
+        const s=before(f,3.1), b:Draw={kit,f:s,v,detail}, low=71; kit.material='limeOld'; for(const [p,q] of [[-2.6,4],[7.95,13.9]]) f.slab(p,q,v(low),v(79.05),0,2.75);
+        for(const [p,q] of [[-2.6,1],[3.67,4],[7.95,13.9]]) s.block(p,q,v(low),v(79.25),-.35,0); gateway(b,1,3.67,low,77.72,.32,79.25,'limeOld',undefined,'stoneOld',.3);
+        for(const [p,q] of [[-2.6,-1.9],[3.4,4],[7.95,8.7],[13.2,13.9]]) { s.block(p,q,v(79.25),v(79.66),-.35,0); s.block(p-.04,q+.04,v(79.66),v(79.74),-.39,.05); }
+        kit.material='white'; for(const [p,q] of [[-2.6,4],[7.95,13.9]]) { s.block(p,q,v(78.72),v(78.84),0,.07); s.block(p,q,v(79.17),v(79.25),0,.05); } rail(kit,s,-1.9,3.4,v(79.25),-.17,detail,'ironWhite',.45); rail(kit,s,8.7,13.2,v(79.25),-.17,detail,'ironWhite',.45);
+        // Curved wings down to the posts of the narrow gate; the landing before the door with its rail.
+        kit.material='limeOld'; for(const [p,q,t] of [[4,4.97,1],[6.83,7.95,-1]]) { const top=curve(p,q,detail>1 ? 2 : 7,u=>v(77.5)+1.05*(t>0 ? (q-u)/(q-p) : (u-p)/(q-p))**2); band(kit,s,level(top,v(low)),top,-.3,0); }
+        f.slab(4,7.95,v(low),v(79.25),0,.9); rail(kit,f,4.05,7.9,v(79.25),.84,detail,'ironWhite',.45); kit.material='stone'; f.slab(4,7.95,v(low),v(75.9),.9,1.7); for(let i=0;i<4;i++) f.slab(5.3,6.5,v(low),v(74.6+i*.32),2.5-i*.27,2.77-i*.27);
+        kit.material='stoneOld'; for(const u of [5.135,6.665]) { s.block(u-.165,u+.165,v(low),v(77.75),-.3,.05); s.block(u-.21,u+.21,v(77.75),v(77.88),-.35,.1); s.block(u-.08,u+.08,v(77.88),v(77.98),-.22,-.04); s.block(u-.14,u+.14,v(77.98),v(78.25),-.27,.01); s.block(u-.08,u+.08,v(78.25),v(78.34),-.2,-.06); }
+        kit.material='dark'; s.panel(1,3.67,v(low),v(78),-.34);
         kit.material='ironWhite'; const bars=(a:number,b:number,y0:number,y1:number)=>{ const n=detail>1 ? 4 : Math.round((b-a)/.16); for(let i=0;i<=n;i++) s.block(a+(b-a-.04)*i/n,a+(b-a-.04)*i/n+.04,v(y0),v(y1),-.2,-.15); for(const y of [y0,(y0+y1)/2,y1-.06]) s.block(a,b,v(y),v(y)+.06,-.21,-.14); };
-        bars(-1,2.9,73.4,76.9); s.block(-1,2.9,v(71),v(73.4),-.22,-.15); bars(5.95,7.35,73.2,76.8); s.block(5.95,7.35,v(71),v(73.2),-.22,-.15);
-        rail(kit,s,-2.6,4.8,v(80.2),-.2,detail,'ironWhite',.6); rail(kit,s,8.4,12.4,v(80.6),-.2,detail,'ironWhite',.6);
+        bars(1,3.67,75.1,77.6); s.block(1,3.67,v(low),v(75.1),-.22,-.15); bars(5.3,6.5,75.1,76.9); s.block(5.3,6.5,v(low),v(75.1),-.22,-.15);
+        { const top=curve(5.3,6.5,detail>1 ? 2 : 8,u=>v(76.95)+.4*(1-((u-5.9)/.6)**2)); band(kit,s,level(top,v(76.9)),level(top,v(76.96)),-.2,-.15); band(kit,s,top,top.map(([u,y])=>[u,y+.05] as const),-.2,-.15); for(const u of [5.6,5.9,6.2]) s.block(u-.015,u+.015,v(76.95),v(76.97)+.4*(1-((u-5.9)/.6)**2),-.19,-.16); }
       }); },
   // 3048, nº 189. Small beige tiles, brown belts, two pairs of axes, the entry between them.
   133942250:h=>{
@@ -340,9 +401,9 @@ const fronts:Record<number,(h:House)=>Front>={
     kit.material='stone'; f.block(0,f.l,v(79.7),v(79.88),0,.18); for(const u of [2.9,6.2]) f.block(u-.16,u+.16,v(79.45),v(79.7),0,.28); for(const [a,b] of [[0,.3],[f.l-.45,f.l]]) f.block(a,b,v(75.9),v(81.5),0,.08); f.block(0,f.l,v(81.65),v(81.8),0,.12);
     for(const u of [2.05,7.4]) { crown(d,u,.5,80.98,'stone',.18); f.block(u-.5,u+.5,v(79.95),v(80.08),0,.12); }
     for(const [a,b] of [[.3,2.8],[6.35,f.l-.45]]) { kit.material='azulejo'; f.block(a,b,v(81.3),v(81.62),0,.03); }
-    kit.material='pink'; f.slab(2.85,6.3,v(79.9),v(83.1),-.3,.07); const n=detail>1 ? 3 : 6; for(let i=0;i<n;i++) { const k=1-(i+.5)/n; f.slab(4.57-1.72*k,4.57+1.72*k,v(83.1)+1.15*i/n,v(83.1)+1.15*(i+1)/n,-.3,.07); }
+    kit.material='pink'; f.slab(2.85,6.3,v(79.9),v(83.1),-.3,.07); gabled(kit,f,4.57,1.72,v(83.1),1.15,-.3,.07);
     pane(kit,f,4.65,.45,v(80.75),v(82.45),.08); kit.material='stone'; for(const u of [4.02,5.12]) f.block(u,u+.16,v(80.7),v(82.6),.07,.14); f.block(3.85,5.45,v(80.5),v(80.68),.07,.25); f.block(4.05,5.25,v(79.95),v(80.5),.07,.12); crown(d,4.65,.7,82.6,'stone',.18);
-    kit.material='white'; for(let i=0;i<n;i++) for(const s of [-1,1]) { const p=4.57+s*(1.95-1.95*i/n), q=4.57+s*(1.95-1.95*(i+1)/n); f.slab(Math.min(p,q),Math.max(p,q),v(83.05)+1.3*i/n,v(83.05)+1.3*(i+1)/n+.12,-.35,.32); } for(const u of [2.7,6.2]) f.block(u,u+.24,v(82.35),v(83.1),0,.22);
+    kit.material='white'; { const low=sea(v,[[2.62,83.05],[4.57,84.35],[6.52,83.05]]); band(kit,f,low,low.map(([u,y])=>[u,y+.28] as const),-.35,.32); } for(const u of [2.7,6.2]) f.block(u,u+.24,v(82.35),v(83.1),0,.22);
   }),
   // 1543, nº 202. Flats of the seventies, grey-green marble dust: boxed balconies at the ends, black panels under and over the lights, an attic storey set back.
   647640788:h=>{
@@ -388,13 +449,18 @@ const fronts:Record<number,(h:House)=>Front>={
     const D={pane:'plain' as const,frame:'white',rollerFinish:'white'}, us=[1.7,4.35,6.05,9.25];
     return sheet(h,[80.75,84.25,87.35],{0:[w(1.65,.57,78.95,80.3,{...D,rollerDrop:.9}),w(4.27,.45,78.97,80.28,{...D,rollerDrop:.4,grid:[3,1]}),leaf(6.05,.39,79.5,'timberDark'),over(6.08,.38,79.75,80.4),over(4.2,.8,76.3,78.1,'dark'),low(1.72,.36,77.1,77.4,'stone'),
       w(us[0],.56,82.2,83.5,{...D,rollerDrop:.8}),w(us[1],.6,82.1,83.5,{...D,rollerDrop:1}),w(us[2],.38,82.15,83.5,{...D,rollerDrop:.6}),w(us[3],.55,82.15,83.5,{...D,rollerDrop:.7}),
-      french(1.65,.6,84.4,86.3,-.05,3.35,{...D,rollerDrop:.7}),w(4.25,.38,84.9,86.2,{...D,rollerDrop:.7}),w(6,.38,84.95,86.3,D),french(9.25,.6,84.4,86.4,7.7,10.75,{...D,rollerDrop:.5})],
-      3:[2,5.6].flatMap(u=>[w(u,.42,82.15,83.5,D),w(u,.42,84.95,86.3,D)])},{wall:'limeCream',band:'white',wide:.06},d=>{ const {kit,f,v}=d;
+      w(1.65,.6,84.4,86.3,{...D,rollerDrop:.7}),w(4.25,.38,84.9,86.2,{...D,rollerDrop:.7}),w(6,.38,84.95,86.3,D),french(9.25,.6,84.4,86.4,7.7,10.75,{...D,rollerDrop:.5})],
+      3:[2,5.6].flatMap(u=>[w(u,.42,82.15,83.5,D),w(u,.42,84.95,86.3,D)])},{wall:'white',low:'teotonioCream',band:'white',wide:.06},({kit,f,v,side,detail}:Draw & {side:(k:number)=>Wall})=>{
       kit.material='white'; f.block(0,f.l,v(80.7),v(80.82),0,.05); f.block(0,f.l,v(78.1),v(78.2),0,.06); f.block(0,f.l,v(87.1),v(87.3),0,.25); f.block(3.45,3.6,v(75),v(87.1),0,.06);
       for(const u of us) for(const y of [83.62,86.45]) f.block(u-.66,u+.66,v(y),v(y)+.1,0,.3); for(const u of us) f.block(u-.66,u+.66,v(81.95),v(82.05),0,.14); for(const u of [4.25,6]) f.block(u-.55,u+.55,v(84.74),v(84.84),0,.14);
       for(const [u,half] of [[1.65,.78],[4.27,.62]]) { f.block(u-half,u-half+.18,v(78.7),v(80.55),0,.06); f.block(u+half-.18,u+half,v(78.7),v(80.55),0,.06); f.block(u-half,u+half,v(80.38),v(80.55),0,.06); f.block(u-half-.06,u+half+.06,v(78.72),v(78.86),0,.12); }
       for(const s of [-1,1]) f.block(6.05+s*.55-.14,6.05+s*.55+.14,v(75),v(80.5),0,.08); f.block(5.35,6.75,v(79.52),v(79.68),0,.18);
-      for(const [a,b] of [[.3,3],[8,10.4]]) { kit.material='stone'; for(const u of [a,b]) f.block(u-.1,u+.1,v(83.9),v(84.2),0,.6); }
+      kit.material='stone'; for(const u of [.5,1.75,3,8,10.4]) f.block(u-.1,u+.1,v(83.8),v(84.1),0,.5);
+      // The long balcony goes round the corner and along the whole side wall, on brackets.
+      const g=side(3), [c,e]=[f.point(f.l/2),f.n], line:P[]=[g.point(.1),f.point(0),f.point(3.35)], at=(by:number)=>moved(line,by,[c[0]-e[0]*4,c[1]-e[1]*4]), ring=(d0:number,d1:number,y0:number,y1:number)=>strip(kit,at(d0),at(d1),v(y0),v(y1));
+      for(let u=g.l-.7;u>.3;u-=1.2) g.block(u-.1,u+.1,v(83.8),v(84.1),0,.5); ring(0,.7,84.1,84.28); kit.material='ironWhite'; ring(.63,.67,84.32,84.36); ring(.62,.68,85.14,85.19);
+      const path=at(.65); for(let i=1;i<path.length;i++) { const [p,q]=[path[i-1],path[i]], l=Math.hypot(q[0]-p[0],q[1]-p[1]), n=Math.max(1,Math.round(l/(detail>1 ? .9 : detail ? .35 : .14))), t=[(q[0]-p[0])/l*.011,(q[1]-p[1])/l*.011];
+        for(let k=0;k<=n;k++) { const x=p[0]+(q[0]-p[0])*k/n, z=p[1]+(q[1]-p[1])*k/n; strip(kit,[[x-t[0]+t[1],z-t[1]-t[0]],[x+t[0]+t[1],z+t[1]-t[0]]],[[x-t[0]-t[1],z-t[1]+t[0]],[x+t[0]-t[1],z+t[1]+t[0]]],v(84.28),v(85.15)); } }
     }); },
   // 2959, Rua Guerra Junqueiro 2–4. Peeling pink flats: a tall light over the stair, wide blinds, two garages, a boxed balcony by the corner.
   2037066682:h=>{
@@ -425,7 +491,10 @@ const fronts:Record<number,(h:House)=>Front>={
     {wall:'limeSmoke',band:'limeFaint',wide:.16},d=>{ const {kit,f,v,detail}=d;
       kit.material='white'; for(const [a,b] of [[0,.35],[f.l-.35,f.l]]) f.block(a,b,v(75),v(87.2),0,.08); f.block(0,f.l,v(82.6),v(82.82),0,.12); f.block(-.05,f.l+.05,v(87.15),v(87.5),0,.3); for(const u of [1.75,4.1,6.25]) crown(d,u,.68,85.78,'white',.3);
       kit.material='azulejo'; for(const u of [1.75,6.25]) f.block(u-.55,u+.55,v(83.08),v(83.82),0,.05); balcony(d,2.55,5.15,79.5,.9,'limeFaint','iron');
-      const s=before(f,4.2); kit.material='brickPale'; s.block(0,4.2,v(72),v(78.2),-.4,0); s.block(4.2,f.l,v(72),v(79.4),-.4,0); s.slab(0,f.l,v(77.6),v(78.2),-4.2,-.3); kit.material='limeWarm'; s.block(0,f.l,v(72),v(75),0,.06); rail(kit,s,0,4.2,v(78.2),-.2,detail,'iron',.9);
+      // The brown half of the wall it shares with its twin: it rises from the double door to the next plot; steps behind it lead up to the terrace at 78.9.
+      const s=before(f,2.8), low=71, top=sea(v,[[1.31,77.85],[1.4,77.75],[1.5,77.55],[1.66,77.41],[4.3,77.41],[6.6,79.09],[7.9,79.09]]); kit.material='render'; band(kit,s,level(top,v(low)),top,-.3,0); f.slab(0,f.l,v(low),v(78.85),0,.95); f.slab(6.3,f.l,v(low),v(78.6),.95,2.5);
+      kit.material='limeWarm'; s.block(1.31,7.9,v(low),v(75.4),0,.05); kit.material='stone'; for(let i=0;i<8;i++) f.slab(.5+i*.72,1.22+i*.72,v(low),v(74.9+i*.28),.95,2.5);
+      rail(kit,f,0,f.l,v(78.85),.88,detail,'iron',.9); kit.material='limeAsh'; for(let i=0;i<3;i++) f.slab(5.15+i*.3,5.45+i*.3,v(78.8),v(79.32-i*.17),0,.9);
     }),
   // 5100, nº 211. Brown mosaic and cream belts, a pair of doors with white rails on each storey and a small light between.
   1547416371:h=>{
@@ -439,20 +508,34 @@ const fronts:Record<number,(h:House)=>Front>={
   1579547021:h=>{
     const F={frame:'white',grid:[2,2] as const}, us=[3.98,6.05,8.35];
     return sheet(h,[83.5,88.6],{0:[w(1.05,.5,80.3,81.9,F),inner(6.05,.48,80.1,82.4,'white'),...each([3.98,8.35],u=>w(u,.5,80.5,82.35,{...F,rollerDrop:.6,rollerFinish:'white'})),w(1.1,.58,84.08,85.65,F),w(us[0],.52,84.2,85.75,F),french(us[1],.52,83.7,85.8,5,7.15,{...F,rollerDrop:.8,rollerFinish:'white'}),w(us[2],.55,84.4,85.9,F),w(1.05,.48,87.22,88.25,F)]},
-      {wall:'plasterOrange',band:'white',wide:.16},d=>{ const {kit,f,v,detail}=d;
+      {wall:'orange',band:'white',wide:.16},d=>{ const {kit,f,v,detail}=d;
         kit.material='white'; for(const u of [0,2.35,f.l-.35]) f.block(u,u+.35,v(77),v(88.2),0,.08); f.block(2.5,f.l,v(83.2),v(83.42),0,.12); f.block(2.5,f.l+.05,v(88.15),v(88.5),0,.28); kit.material='azulejo'; f.block(2.7,f.l-.35,v(87.55),v(87.9),0,.03); for(const u of [3.98,8.35]) f.block(u-.55,u+.55,v(83.55),v(84.1),0,.04);
-        for(const u of us) crown(d,u,.68,85.95,'white',.3); kit.material='plasterOrange'; f.slab(0,2.5,v(88.5),v(90),-5,0); kit.material='tile'; f.slab(-.1,2.6,v(90),v(90.15),-5,.3); dormer(d,6,.65,89,90.2,-1.2,'white');
-        const s=before(f,4.2); kit.material='orange'; s.block(-.2,f.l,v(73),v(79.9),-.4,0); s.slab(0,f.l,v(79.1),v(79.9),-4.2,-.3); kit.material='limeAsh'; s.block(-.2,f.l,v(73),v(76),0,.05); rail(kit,s,-.1,f.l,v(79.9),-.2,detail,'iron',.9);
+        for(const u of us) crown(d,u,.68,85.95,'white',.3); kit.material='orange'; f.slab(0,2.5,v(88.5),v(90),-5,0); kit.material='tile'; f.slab(-.1,2.6,v(90),v(90.15),-5,.3); dormer(d,6,.65,89,90.2,-1.2,'white');
+        // By the pavement, June 2026 and the laser of 2024: a terrace at 80.5 left of the house, a wall that falls to a double door shared with the twin, a white wall behind it under the terrace at 79 with its stair.
+        const s=before(f,3), low=71; kit.material='white'; f.slab(-5.5,0,v(low),v(80.35),-3,2.7); f.slab(0,1.6,v(low),v(80.35),0,2.7); f.slab(1.6,f.l+.1,v(low),v(78.95),0,1.15);
+        kit.material='orange'; s.block(-5.5,1.6,v(low),v(80.56),-.3,.1); s.block(1.6,2.75,v(low),v(78.84),-.3,.1); f.slab(1.6,8.6,v(low),v(77.3),1.15,2.7);
+        { const top=sea(v,[[2.75,79.15],[5.5,77.43],[8.25,77.43],[8.42,77.55],[8.5,77.75],[8.6,77.85]]); band(kit,s,level(top,v(low)),top,-.3,0); }
+        kit.material='limeAsh'; s.block(-5.5,2.75,v(low),v(75.44),0,.13); s.block(2.75,8.6,v(low),v(75.44),0,.03);
+        rail(kit,s,-5.45,1.5,v(80.56),-.15,detail,'iron',.5); rail(kit,f,1.7,f.l,v(78.95),1.08,detail,'iron',.9); kit.material='iron'; f.slab(1.5,1.54,v(81.03),v(81.08),.1,2.85); if(detail<2) for(let t=.2;t<2.8;t+=.25) f.slab(1.51,1.53,v(80.35),v(81.05),t,t+.02);
+        kit.material='limeAsh'; f.slab(5.35,6.75,v(78.9),v(80.1),0,1); for(let i=0;i<5;i++) f.slab(5.05-i*.3,5.35-i*.3,v(78.9),v(79.9-i*.19),0,1);
+        rail(kit,f,5.35,6.75,v(80.1),.95,detail,'iron',.9); { const low2=sea(v,[[3.85,79.9],[5.35,80.95]]); kit.material='iron'; band(kit,f,low2,low2.map(([u,y])=>[u,y+.05] as const),.92,.97); if(detail<2) for(let i=0;i<9;i++) { const u=3.9+i*.165; f.slab(u,u+.02,v(79+.19*Math.floor((u-3.85)/.3)),v(79.9+(u-3.85)*.7),.93,.95); } }
+        // The double door under one cornice.
+        kit.material='stone'; for(const [p,q] of [[8.6,8.85],[9.85,10.18],[11.25,11.5]]) s.block(p,q,v(low),v(77.38),-.3,.06); s.block(8.6,11.5,v(77.38),v(77.6),-.3,.06); s.block(8.5,11.6,v(77.6),v(77.72),-.36,.18); s.block(8.6,11.5,v(low),v(74.67),-.3,.2);
+        { const top=curve(8.6,11.5,detail>1 ? 3 : 10,u=>v(77.8)+.16*(1-((u-10.05)/1.45)**2)); band(kit,s,level(top,v(77.72)),top,-.3,0); }
+        for(const [p,q,of] of [[8.85,9.85,'ironWhite'],[10.18,11.25,'iron']] as const) { kit.material=of; s.block(p,q,v(low),v(75.6),-.2,-.15); const n=detail>1 ? 3 : 7; for(let i=0;i<=n;i++) s.block(p+(q-p-.03)*i/n,p+(q-p-.03)*i/n+.03,v(75.6),v(77.36),-.19,-.16); s.block(p,q,v(76.4),v(76.45),-.2,-.15); }
       }); },
   // 5371, nº 213. Cream over a grey plinth, a white door with a light, three low lights under the eave.
   1022721761:h=>sheet(h,[79.15,80.9],{0:[leaf(3.53,.48,77.5,'white'),over(3.53,.42,77.6,78.15),...each([1.27,5.9],u=>w(u,.44,76.53,78.2,{frame:'doorGreen',grid:[2,2],rise:.12})),...each([1.3,6.07],u=>low(u,.46,74.5,75.18)),...each([1.26,3.55,5.93],u=>w(u,.46,79.65,80.45,{frame:'white',grid:[2,1]}))]},
     {wall:'limeApricot',band:'stoneOld',wide:.17},({kit,f,v})=>{ kit.material='limeGrey'; for(const [a,b] of [[0,2.85],[4.2,f.l]]) f.block(a,b,v(71),v(75.5),0,.05); kit.material='white'; f.block(0,f.l,v(79.02),v(79.14),0,.08); f.block(0,f.l,v(80.6),v(80.88),0,.2); }),
   2142026126:twin('teotonioPanel','limeTerra',[1.33,3.62,5.93],[79.3,80.94],'iron'),
   1097463106:twin('limeHotel','wine',[1.4,3.77,6.23],[79.3,80.95],'dark'),
-  // 4122, nº 220–226. Four garages with pale doors under a slab, the high retaining wall behind.
-  1195559925:h=>sheet(h,[77.2],{0:[]},{wall:'limeWarm',band:'limeWarm',wide:0},({kit,f,v,detail})=>{
-    kit.material='limeFaint'; const n=5, s=(f.l-.5)/n; for(let i=0;i<n;i++) { const a=.5+i*s; f.block(a,a+s-.5,v(72),v(76.6),0,.03); if(detail<2) { kit.material='limeGrey'; for(let k=1;k<10;k++) f.block(a+(s-.5)*k/10,a+(s-.5)*k/10+.02,v(74),v(76.55),.03,.04); kit.material='limeFaint'; } }
+  // 4122, nº 220–226. Five garages under a slab, the first one open; behind them the retaining wall of the gardens, 85.3 by the laser, with a white wall falling to the street at its right end. Panoramas of June 2026.
+  1195559925:h=>sheet(h,[77.2],{0:[]},{wall:'limeWarm',band:'limeWarm',wide:0},d=>{ const {kit,f,v,detail}=d;
+    const n=5, s=(f.l-.5)/n; for(let i=0;i<n;i++) { const a=.5+i*s; if(!i) { kit.material='dark'; f.panel(a,a+s-.5,v(72),v(76.45),.02); kit.material='limeFaint'; f.block(a,a+s-.5,v(76.42),v(76.5),0,.75); continue; }
+      kit.material='limeFaint'; f.block(a,a+s-.5,v(72),v(76.6),0,.03); if(detail<2) { kit.material='limeGrey'; for(let k=1;k<10;k++) f.block(a+(s-.5)*k/10,a+(s-.5)*k/10+.02,v(74),v(76.55),.03,.04); } }
     kit.material='limeWarm'; for(let i=0;i<=n;i++) f.block(Math.max(0,i*s),i*s+.5,v(72),v(76.6),0,.16); f.block(0,f.l,v(76.6),v(77.25),0,.3);
+    // (behind it the garden itself: the land, drawn in cells of 14.6 m, cannot climb eleven metres there)
+    kit.material='limeTan'; f.slab(-2.2,f.l,v(74),v(85.3),-5.25,-4.85); f.slab(.8,f.l,v(76),v(85),-12,-5.25); kit.material='lawn'; f.slab(.8,f.l,v(85),v(85.28),-12,-5.25); kit.material='white'; fin(d,f.l,f.l+.35,72,[[-5.25,85.35],[-.4,82.4],[1,82.1]]);
   }),
   // 5103, nº 221. Cream stone plates, two shop lights, pairs of doors with black rails.
   454712829:h=>{
@@ -477,17 +560,17 @@ const fronts:Record<number,(h:House)=>Front>={
         kit.material='iron'; for(const y of [78.9,81.95]) if(detail<2) for(let i=0;i<=5;i++) f.block(1.5+i*.16,1.52+i*.16,v(y),v(y)+1.95,.1,.12); kit.material='limeFaint'; f.block(-.05,f.l+.05,v(83.85),v(84.1),0,.45); }); },
   // 4343, nº 230. White: a door in the middle, a balcony over it, lights in pale stone.
   596585701:h=>sheet(h,[79.35,83.8],{0:[leaf(3.77,.56,77.75,'door'),over(3.77,.5,77.85,78.5,'door'),...each([1.42,6.12],u=>w(u,.46,76.56,78.55,G)),...each([1.42,6.1],u=>low(u,.48,74,74.58)),...each([1.42,6.1],u=>w(u,.5,80.67,82.65,G)),french(3.77,.55,79.65,82.68,2.1,4.9,G)]},
-    {wall:'limeOld',band:'limeBlush',wide:.22},({kit,f,v})=>{ kit.material='stone'; for(const [a,b] of [[0,3],[4.55,f.l]]) f.block(a,b,v(71.5),v(74.85),0,.06); f.block(2.05,4.95,v(79.35),v(79.62),0,.7); kit.material='white'; f.block(0,f.l,v(79),v(79.2),0,.1); f.block(-.03,f.l+.03,v(83.35),v(83.75),0,.28); for(const [a,b] of [[0,.3],[f.l-.3,f.l]]) f.block(a,b,v(74.85),v(83.35),0,.07); }),
+    {wall:'limeOld',band:'stone',wide:.22},({kit,f,v})=>{ kit.material='stone'; for(const [a,b] of [[0,3],[4.55,f.l]]) f.block(a,b,v(71.5),v(74.85),0,.06); f.block(2.05,4.95,v(79.35),v(79.62),0,.7); kit.material='white'; f.block(0,f.l,v(79),v(79.2),0,.1); f.block(-.03,f.l+.03,v(83.35),v(83.75),0,.28); for(const [a,b] of [[0,.3],[f.l-.3,f.l]]) f.block(a,b,v(74.85),v(83.35),0,.07); }),
   // 4559, nº 234. Its pale blue twin.
   466310839:h=>sheet(h,[79.35,83.8],{0:[leaf(3.55,.55,77.75,'door'),over(3.55,.5,77.85,78.5,'door'),...each([1.3,5.75],u=>w(u,.46,76.56,78.55,G)),...each([1.3,5.75],u=>low(u,.48,74.1,74.6)),...each([1.3,5.75],u=>w(u,.5,80.7,82.65,G)),french(3.5,.55,79.65,82.65,2.1,4.9,G)]},
-    {wall:'blue',band:'limeBlush',wide:.22},({kit,f,v})=>{ kit.material='stone'; for(const [a,b] of [[0,2.8],[4.3,f.l]]) f.block(a,b,v(71.5),v(74.85),0,.06); f.block(2.05,4.95,v(79.35),v(79.62),0,.7); kit.material='white'; f.block(0,f.l,v(79),v(79.2),0,.1); f.block(-.03,f.l+.03,v(83.35),v(83.75),0,.28); for(const [a,b] of [[0,.3],[f.l-.3,f.l]]) f.block(a,b,v(74.85),v(83.35),0,.07); }),
+    {wall:'blue',band:'stone',wide:.22},({kit,f,v})=>{ kit.material='stone'; for(const [a,b] of [[0,2.8],[4.3,f.l]]) f.block(a,b,v(71.5),v(74.85),0,.06); f.block(2.05,4.95,v(79.35),v(79.62),0,.7); kit.material='white'; f.block(0,f.l,v(79),v(79.2),0,.1); f.block(-.03,f.l+.03,v(83.35),v(83.75),0,.28); for(const [a,b] of [[0,.3],[f.l-.3,f.l]]) f.block(a,b,v(74.85),v(83.35),0,.07); }),
   // 3789, nº 236. Light blue between pale piers, carved heads, an iron balcony, three gabled dormers.
   121120105:h=>{
     const us=[1.2,4.78,8.5];
     return sheet(h,[78,83.2],{0:[leaf(1.2,.55,76.5,'slateDark'),low(1.2,.49,76.6,77.2,'slateDark'),...each([4.76,8.5],u=>w(u,.43,75.36,77.2,G)),...each([us[0],us[2]],u=>w(u,.44,79.1,80.97,G)),french(us[1],.45,78.3,80.95,3.75,6.05,G)]},
-      {wall:'limeSky',band:'stone',wide:.2},d=>{ const {kit,f,v}=d;
+      {wall:'limeIce',band:'stone',wide:.2},d=>{ const {kit,f,v}=d;
         kit.material='stone'; for(const [a,b] of [[0,.55],[1.85,f.l]]) f.block(a,b,v(72),v(74.85),0,.06); for(const u of [0,2.35,6.85,f.l-.45]) f.block(u,u+.45,v(74.85),v(83.45),0,.07); f.block(0,f.l,v(77.8),v(77.98),0,.12); f.block(0,f.l,v(82.5),v(82.65),0,.08); f.block(-.05,f.l+.05,v(83.45),v(83.8),0,.32); for(const u of us) crown(d,u,.68,81.25,'stone',.32); for(const u of [3.95,5.65]) f.block(u,u+.2,v(77.75),v(78.1),0,.5);
-        for(const u of us) dormer(d,u,.62,83.85,84.85,-.55,'limeSky',.6);
+        for(const u of us) dormer(d,u,.62,83.85,84.85,-.55,'white',.6);
       }); },
   // 3975, nº 246. White: green tiles and small arched lights in the attic, a round gable over the middle bay, an iron balcony.
   571723057:h=>{
@@ -499,8 +582,8 @@ const fronts:Record<number,(h:House)=>Front>={
         kit.material='ironGreen'; for(const [a,b] of [[.1,1.9],[3.05,3.9],[6.8,7.45],[8.55,f.l-.1]]) f.block(a,b,v(84.1),v(84.62),0,.03);
         kit.material='stone'; for(const [a,b] of [[-.05,3.9],[6.8,f.l+.05]]) f.block(a,b,v(84.62),v(84.85),0,.35);
         // The round gable with its light and the small carved block on top.
-        const c=5.35, r=1.45, n=detail>1 ? 4 : 9; kit.material='limeOld'; f.slab(c-r,c+r,v(83),v(86),-.35,.08); for(let i=0;i<n;i++) { const y=i/n, k=Math.sqrt(1-((i+.5)/n)**2); kit.material='limeOld'; f.slab(c-r*k,c+r*k,v(86)+y*1.2,v(86)+(i+1)/n*1.2,-.35,.08); kit.material='stone'; for(const s of [-1,1]) f.slab(Math.min(c+s*r*k,c+s*(r*k+.2)),Math.max(c+s*r*k,c+s*(r*k+.2)),v(86)+y*1.2,v(86)+(i+1)/n*1.2,-.38,.2); }
-        f.slab(c-.5,c+.5,v(87.15),v(87.35),-.38,.2); f.slab(c-.2,c+.2,v(87.35),v(87.85),-.2,.2); pane(kit,f,c,.48,v(83.85),v(85.7),.08); kit.material='stone'; for(const s of [-1,1]) f.block(c+s*.66-.1,c+s*.66+.1,v(83.8),v(85.85),.08,.16); crown({...d,f:{...f,block:(a,b,y0,y1,q0,q1)=>f.block(a,b,y0,y1,q0,q1+.08)}},c,.75,85.9,'stone',.12);
+        const c=5.35, r=1.45, rim=(by:number)=>arc(c,v(86),r+by,Math.PI,0,detail>1 ? 6 : 16,.83); kit.material='limeOld'; f.slab(c-r,c+r,v(83),v(86),-.35,.08); band(kit,f,level(rim(0),v(86)),rim(0),-.35,.08); kit.material='stone'; band(kit,f,rim(0),rim(.2),-.38,.2);
+        f.slab(c-.5,c+.5,v(87.15),v(87.35),-.38,.2); f.slab(c-.2,c+.2,v(87.35),v(87.85),-.2,.2); pane(kit,f,c,.48,v(83.85),v(85.7),.08); kit.material='stone'; for(const s of [-1,1]) f.block(c+s*.66-.1,c+s*.66+.1,v(83.8),v(85.85),.08,.16); crown({...d,f:{...f,block:(a,b,y0,y1,q0,q1)=>f.block(a,b,y0,y1,q0,q1+.08),point:(u,at=0)=>f.point(u,at+.08)}},c,.75,85.9,'stone',.12);
         kit.material='ironGreen'; f.block(.1,.2,v(73.5),v(84.6),.03,.13);
       }); },
 };
@@ -511,7 +594,8 @@ export const antero555=(h:House,look:Look):Look=>{
   // Houses with a roof of this survey must carry it: else a later survey has come first.
   if(!front || h.front || !h.outline || own.has(h.seed) && !h.lidar?.compound && !h.lidar?.parts) return look;
   const all=dress(h,look,front(h));
-  return {...all,measuredStoreys:true,seam:undefined,parapet:undefined,seenDoors:'pavement',holes:(s,i,l)=>{
+  // The tiles of nº 167 end behind its battlements.
+  return {...all,...(h.seed===1444864299 && {tileLip:[],roof:{...all.roof,over:.02}}),measuredStoreys:true,seam:undefined,parapet:undefined,seenDoors:'pavement',holes:(s,i,l)=>{
     // The low wing of nº 167 has nothing of its towers.
     if(h.seed===1444864299 && s.edge===0 && l<5) return [];
     // The wall of nº 195 that runs into nº 197 has no lights.

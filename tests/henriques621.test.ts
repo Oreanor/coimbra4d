@@ -29,10 +29,10 @@ test('eight houses of the avenue stand in the slice and keep measured heights wh
   }
 });
 
-// 518 is drawn in two parts: its wall 0 is the long front.
+// 518 is drawn in two parts: its wall 0 is the long front. The upper floor of 2177 over its terrace is no wall of the body: its lights are drawn.
 test('walls carry the bays counted on the photographs', () => {
   for (const [seed, edge, want] of [
-    [1951102029, 0, [2, 3, 3]], [1892391931, 0, [2, 3, 3]], [1093550459, 6, [0, 2, 1]], [749173394, 0, [0, 1, 1]], [749173394, 2, [0, 3, 3]], [749173394, 4, [1, 1, 1]],
+    [1951102029, 0, [1, 2, 1]], [1892391931, 0, [2, 3, 3]], [1093550459, 6, [0, 3, 2]], [749173394, 0, [0, 1, 1]], [749173394, 2, [0, 3, 3]], [749173394, 4, [1, 1, 1]],
     [148799478, 0, [5, 5, 6]], [1911584835, 3, [0, 2, 3]], [1911584835, 5, [1, 1, 1]], [739916774, 3, [1]], [1089947187, 1, [1]],
   ] as [number, number, number[]][]) assert.deepEqual(rows(seed, edge).slice(0, want.length), want, `${seed} wall ${edge}`);
 });

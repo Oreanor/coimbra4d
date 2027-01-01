@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
 import { cache, currentMaps, readState } from './scripts/maps/inputs.mjs';
 import type { MapStart } from './lib/maps/reader.ts';
+import { mapFile } from './lib/maps/file.mjs';
 
 // Put the small fixed part of the index in the release. Thousands of square
 // addresses stay on demand. In development only the relief can be reused.
@@ -52,7 +53,11 @@ const config: NextConfig = {
     NEXT_PUBLIC_COIMBRA_RELIEF: JSON.stringify(currentMaps(true)),
   },
   async headers() {
-    return [{ source: '/maps/:file.bin', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
+    return [{ source: mapFile(':file'), headers: [
+      { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+      { key: 'Content-Encoding', value: 'br' },
+      { key: 'Content-Type', value: 'application/octet-stream' },
+    ] }];
   },
 };
 

@@ -9,6 +9,7 @@ import { groundOf } from '../scripts/town/ground.mjs';
 import { withVolumes } from '../scripts/town/volumes.mjs';
 import { ferreiraBorges } from '../scripts/town/trace/ferreira-borges.mjs';
 import { inside } from '../scripts/town/outlines.mjs';
+import { frontOf } from '../lib/town/fronts.ts';
 import { roofHeight } from '../lib/town/roofPlanes.ts';
 
 const seeds = [881608021,790201706,1558586758,1588995515];
@@ -118,8 +119,10 @@ test('photographed fronts of 2025 keep their openings on Rua Ferreira Borges', a
   // 5939: the gable is drawn on its own, the street side has balconies on one floor only
   assert.equal(street(1649159905, 3).floors.flat().length, 0);
   const corner = street(1649159905, 2);
-  assert.deepEqual(corner.floors.slice(-4).map(row => row.length), [3, 3, 3, 3]);
-  assert.deepEqual(corner.floors.slice(-4).map(row => row.filter(o => o.balcony).length), [3, 0, 0, 0]);
+  assert.deepEqual(corner.floors.slice(-5).map(row => row.length), [4, 4, 4, 4, 4]);
+  assert.deepEqual(corner.floors.slice(-4).map(row => row.filter(o => o.balcony).length), [1, 0, 0, 0]);
+  // 7090 with its blue tiles stands next to it, 7160 is the rose one (street view, April 2014)
+  assert.deepEqual([1750825231, 1762890226].map(seed => frontOf(house(seed), 2026)!.wall), ['azulejo', 'rose']);
   assert.deepEqual(corner.floors.slice(-4).map(row => row.every(o => !!o.rise)), [true, true, true, false]);
   // 6841 beside A Brasileira, 1373 with its seven bays
   assert.deepEqual(street(1407843994).floors.slice(1).map(row => row.length), [2, 2, 2, 2]);

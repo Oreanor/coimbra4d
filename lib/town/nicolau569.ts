@@ -23,15 +23,25 @@ const flat=(h:House,y:number,finish?:Compound['finish'],caps?:Cap[]):House=>roof
 export const LOWER569:Readonly<Record<number,number>>={1181230631:6.25,713158503:6.4,386257218:6.4,1019539964:4.95,1313666771:5.05,1744300610:4,1318556681:3.65,1892398386:1.5};
 const STOREYS:Readonly<Record<number,number>>={1181230631:7,713158503:7,386257218:7,1282924939:4,1331334191:1,1092425171:2,1773207766:2,1173740035:2};
 
+/** A new plan under the same roof: the slopes are written from the first corner, which may have moved. */
+const rebased=(h:House,outline:P[]):House=>{
+  const r=h.outline!,[x,z]=[outline[0][0]-r[0][0],outline[0][1]-r[0][1]],c=h.lidar?.compound;
+  return {...h,outline,...(c && {lidar:{...h.lidar!,compound:{...c,slopes:c.slopes.map(([a,b,y])=>[a,b,y+a*x+b*z] as RoofPlane)}}})};
+};
+/** One wall moved in or out: where laser and pictures show it beside the line of the map. */
+const shifted=(h:House,e:number,by:number):House=>{
+  const r=h.outline!,n=r.length,f=plan(r,e),[a,b]=[f.at(0,by),f.at(f.l,by)];
+  return rebased(h,r.map((p,i)=>i===e ? a : i===(e+1)%n ? b : p));
+};
+/** How far a wall stands behind the line of the map: 7278 and 4213 along the street, the lower front of 1724 under its roof. */
+const INSET:Readonly<Record<number,readonly [edge:number,by:number]>>={1892398386:[0,1.3],1138223737:[0,1.05],1938617737:[6,1.2]};
 /** 972: to the street and to the yard the corners stand back behind the middle, which the map leaves out. The walls come in the same order, three for each of the two sides. */
 const BACK=.7, WIDE=2.5;
 export const cutCorners=(h:House):House=>{
   const r=h.outline!;if(r.length!==4) return h;const land=h.land;
   const side=(k:number):P[]=>{ const f=plan(r,k);return [f.at(0,BACK),f.at(WIDE,BACK),f.at(WIDE,0),f.at(f.l-WIDE,0),f.at(f.l-WIDE,BACK),f.at(f.l,BACK)]; };
   const five=<T,>(v:T)=>[v,v,v,v,v];
-  // The slopes are written from the first corner of the plan, which moves.
-  const outline=[...side(0),...side(2)],[x,z]=[outline[0][0]-r[0][0],outline[0][1]-r[0][1]],c=h.lidar?.compound;
-  return {...h,outline,...(c && {lidar:{...h.lidar!,compound:{...c,slopes:c.slopes.map(([a,b,y])=>[a,b,y+a*x+b*z] as RoofPlane)}}}),...(land && {land:[...five(land[0]),land[1],...five(land[2]),land[3]]})};
+  return {...rebased(h,[...side(0),...side(2)]),...(land && {land:[...five(land[0]),land[1],...five(land[2]),land[3]]})};
 };
 
 export const nicolau569House=(h:House):House=>{
@@ -39,10 +49,11 @@ export const nicolau569House=(h:House):House=>{
   const was=h.lidar?.compound;
   if(h.seed===1938617737 && was && !was.caps && h.outline && !h.front) {
     const f=plan(h.outline),y=h.floor;
-    return {...h,lidar:{...h.lidar!,compound:{...was,caps:[{ring:f.box(11.55,12.35,4.5,5.4),plane:[0,0,y+12],chimney:true}]}}};
+    return shifted({...h,lidar:{...h.lidar!,compound:{...was,caps:[{ring:f.box(11.55,12.35,4.5,5.4),plane:[0,0,y+12],chimney:true}]}}},...INSET[h.seed]);
   }
   const r=h.outline; if(!r || !untouched(h)) return h;
-  const own=roofed(h,r);if(h.seed===254917830) return cutCorners(own);return own===h ? h : moved(own,own.floor-(LOWER569[h.seed] ?? 0),STOREYS[h.seed] ?? own.floors);
+  const made=roofed(h,r);if(made===h) return h;if(h.seed===254917830) return cutCorners(made);
+  const own=INSET[h.seed] ? shifted(made,...INSET[h.seed]) : made;return moved(own,own.floor-(LOWER569[h.seed] ?? 0),STOREYS[h.seed] ?? own.floors);
 };
 const roofed=(h:House,r:P[]):House=>{
   const f=plan(r), from=(k:number)=>plan(r,k), y=h.floor;
@@ -101,8 +112,11 @@ const roofed=(h:House,r:P[]):House=>{
       const strips=([[3.6,6.2,3.27],[13.2,15.2,3.27],[19.6,20.9,2.72],[30.1,32.4,2.72]] as const).map(([a,b,t])=>deck(a,b,.3,6.7,t,'white'));
       return roof(h,y+3.25,y+3.25,{finish:'slate',slopes:[[0,0,y+2.45],[0,0,y+2.7],f.pitch(y+2.7+STEEP*33,0,-STEEP),[0,0,y+3.25],f.pitch(y+3.25+STEEP*19,0,-STEEP)],groups:[[0],[1,2],[3,4]],caps:strips});
     }
-    // 3739. Garages under a terrace of concrete in two levels.
-    case 1924158944: return roof(h,y+2.35,y+2.35,{finish:'gravel',slopes:[[0,0,y+1.85],[0,0,y+2.35],f.pitch(y+2.35+STEEP*4,-STEEP)],groups:[[0],[1,2]]});
+    // 3739. Four garages down the drive, each roof a step under the one before.
+    case 1924158944: {
+      const g=from(1),until=(t:number,u:number)=>g.pitch(y+t+STEEP*u,0,-STEEP);
+      return roof(h,y+2.35,y+2.35,{finish:'gravel',slopes:[[0,0,y+.95],[0,0,y+1.5],until(1.5,9),[0,0,y+1.9],until(1.9,6),[0,0,y+2.35],until(2.35,3)],groups:[[0],[1,2],[3,4],[5,6]]});
+    }
     // 972. Four slopes to one point; the corners to the street stand back under lower eaves of their own.
     case 254917830:
       return roof(h,y+11.4,y+14.3,{slopes:[f.pitch(y+11.35,.33),from(1).pitch(y+11.1,.37),from(2).pitch(y+10.4,.42),from(3).pitch(y+11.35,.36)],groups:[[0,1,2,3]],caps:[stack(8.3,14.4,14.5,.75,.9)]});
@@ -139,8 +153,10 @@ const roofed=(h:House,r:P[]):House=>{
     // 1239. A bent house of three pieces under one hipped roof; the middle piece with the stairs goes up into a gable of its own.
     case 767279103: {
       const at=(e:number,up:number,by:number)=>from(e).pitch(y+up,by);
-      return roof(h,y+11.25,y+13.6,{slopes:[at(0,11.2,.45),at(1,11.3,.42),at(3,11.4,.436),at(4,12,.3),at(5,11,.5),at(7,11,.5),at(9,11.2,.45),at(10,11.2,.45),at(12,11.1,.45),at(14,11.1,.45)],
-        groups:[[0,1,7,9],[2,3,4],[2,3,5],[1,2,6,7]],caps:[stack(12.3,4,14.8,.4,.5,from(5)),stack(3.5,8,14.4,.3,.5,from(5))]});
+      // `from` counts inwards as towards the middle of the plan: for two returns of the bays that is outwards, hence the minus.
+      // Two wings bent round the square: the back slopes go on from one to the other, two bays at the back have hips of their own.
+      return roof(h,y+11.25,y+13.6,{slopes:[at(0,11.2,.45),at(1,11.5,.42),at(3,11.5,.436),at(4,11.8,.3),at(5,11.1,.45),at(9,10.3,.47),at(10,10.35,.45),at(14,11.1,.45),at(6,11.2,.5),at(7,11.2,.42),at(8,11.2,-.5),at(11,11.2,-.5),at(12,11.1,.45),at(13,11.1,.5)],
+        groups:[[0,1,7,5,6],[2,3,4,5,6,7],[8,9,10,2],[11,12,13,1]],caps:[stack(12.3,4,14.8,.4,.5,from(5)),stack(3.5,8,14.4,.3,.5,from(5))]});
     }
     // 6631. A narrow flat store in the yard.
     case 1331334191: return flat(h,y+2.05,'gravel');

@@ -9,7 +9,8 @@ import type { Builder } from '../build.ts';
 //   east side are still those of that plan. Its front, the round wall and the lantern: a postcard of 1908-12 (images/coimbra, coimbra-158) and a photograph of the 1890s (coimbra-164).
 //   RESTORED: the heights, off the postcard, whose camera was found by the plan (some 4 pixels off over 40 readings): good to some 0.3 m for the front, 0.5 m for the lantern, 1 m for the stage.
 //   GUESSED: all that no picture shows: the sides and the back of the stage, the dressing rooms' windows and roof, the shed in the east yard, the colour of the roofs. The canopy over the doors
-//   on a photograph of about 1940 is not drawn: nobody says since when it hung there.
+//   hangs there on the card Passaporte of about 1937-47 (delcampe-301352413), of glass with a scalloped edge then; about 1962 it has a plain white board and two posts at the kerb (slides by
+//   Ernst Kers). Drawn from 1937 on, in its later shape; its measures are off the card, whose camera was found by the windows: 10.5 m wide, 2.9 m deep, 4.25 m high at the wall and 3.6 m before.
 // Own frame: x = 0 the axis, z = 0 the front of the two wings and of the yard walls (the middle block stands 0.9 m before it), y = 0 the sill of the doors.
 
 const MID = 6.9, OUT = 0.9, WING = 15.85, DEEP = -7.9, R = 12.3, HALL = -17.4, STAGE = -25.5, BACK = -42.5, SIDE = 9.8, EAVES = 9.5, TOP = 13.4, LAMP = 2.95;
@@ -48,6 +49,23 @@ function parapet(f: Facade, half: number, y: number, top: number, end: number, d
   if (detail === 2) { f.kit.material = 'stone'; f.panel(-half, half, y, top, 0); f.kit.quad(f.at(-half, y, -0.4), f.at(half, y, -0.4), f.at(half, top, -0.4), f.at(-half, top, -0.4), f.out.clone().negate()); f.kit.quad(f.at(-half, top, 0), f.at(half, top, 0), f.at(half, top, -0.4), f.at(-half, top, -0.4), UP); return; }
   rail(f, -half + end, half - end, y, top - y, -0.2, 'stone', detail);
   f.kit.material = 'stone'; for (const s of [-1, 1]) { const a = s * half, b = s * (half - end); f.block(Math.min(a, b), Math.max(a, b), y, top + 0.05, -0.4, 0); f.kit.quad(f.at(a, y, -0.4), f.at(b, y, -0.4), f.at(b, top + 0.05, -0.4), f.at(a, top + 0.05, -0.4), f.out.clone().negate()); }
+}
+
+/** The canopy before the doors as it was about 1962. (Its posts stood at the kerb under the front corners; the pavement of the model is a metre narrower, so they stand a little back.) */
+function canopy(kit: MeshKit, ground: Ground, detail: Detail) {
+  const half = 5.25, deep = 2.9, back = 4.25, front = 3.66, z1 = OUT + deep;
+  kit.material = 'lead'; kit.quad(v3(-half, front + 0.1, z1), v3(half, front + 0.1, z1), v3(half, back, OUT), v3(-half, back, OUT), UP);
+  kit.material = 'limeSmoke'; kit.quad(v3(-half, front - 0.1, z1), v3(half, front - 0.1, z1), v3(half, back - 0.2, OUT), v3(-half, back - 0.2, OUT), v3(0, -1, 0));
+  // the board along the front and both sides
+  kit.material = 'white'; kit.beam(v3(-half, front - 0.02, z1), v3(half, front - 0.02, z1), 0.1, 0.36, UP, [true, true]);
+  for (const s of [-1, 1]) {
+    const x = s * half;
+    for (const k of [0, 1]) { const at = x - s * k * 0.1; kit.quad(v3(at, front - 0.2, z1), v3(at, back - 0.3, OUT), v3(at, back + 0.06, OUT), v3(at, front + 0.16, z1), v3(k ? -s : s, 0, 0)); }
+    kit.quad(v3(x, front + 0.16, z1), v3(x, back + 0.06, OUT), v3(x - s * 0.1, back + 0.06, OUT), v3(x - s * 0.1, front + 0.16, z1), UP);
+  }
+  if (detail === 2) return;
+  for (const s of [-1, 1]) { const x = s * (half - 0.25), z = OUT + 1.6, y = ground(x, z), top = front - 0.16 + (back - front) * (deep - 1.6) / deep; kit.material = 'limeOld'; turned(kit, x, z, detail ? [[0.08, y - 0.3], [0.07, top]] : [[0.14, y - 0.3], [0.14, y + 0.18], [0.075, y + 0.26], [0.065, top - 0.24], [0.11, top - 0.12], [0.11, top]], detail ? 4 : 10); }
+  if (!detail) { kit.material = 'iron'; for (let x = -half + 1.05; x < half - 0.5; x += 1.05) kit.beam(v3(x, back - 0.24, OUT), v3(x, front - 0.14, z1), 0.05, 0.07, UP, [false, false]); }
 }
 
 function middle(kit: MeshKit, ground: Ground, detail: Detail) {
@@ -182,6 +200,6 @@ function yards(kit: MeshKit, ground: Ground, detail: Detail) {
 }
 
 /** circusTheatre. size: the front with its two wings, the depth from it to the back of the stage, up to the parapet; `at` is the middle of the wings' front, on the line of the avenue. */
-const circusTheatre: Builder = (kit, _, ground, detail) => { middle(kit, ground, detail); wings(kit, ground, detail); hall(kit, ground, detail); behind(kit, ground, detail); yards(kit, ground, detail); };
+const circusTheatre: Builder = (kit, _, ground, detail, year) => { middle(kit, ground, detail); if (year >= 1937) canopy(kit, ground, detail); wings(kit, ground, detail); hall(kit, ground, detail); behind(kit, ground, detail); yards(kit, ground, detail); };
 
 export const AVENIDA_KINDS: Record<string, Builder> = { circusTheatre };

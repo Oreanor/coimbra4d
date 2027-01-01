@@ -223,42 +223,79 @@ Fourteen risers of 0.22, straight-sided, **4.7 wide from top to bottom** (x -2.3
 
 ## 5. Porta Especiosa (from 1535)
 
-Stands before the third bay of the north side. Its own frame: u along the wall, + to the **west** (z = u - 16.05); "out" = from the nave wall x -9.95. White Ançã limestone. Three sources differ by 0.3 in its heights; these lie between them (L 0.3). View 5 by itself gives 7.65, 13.05 and 17.8 for the three cornices, the LNEC sheet 7.0, 12.4 and 17.6.
+Remeasured 1 January 2027 for ticket 1090. Cameras of front-2026, oblique-2026 and door-2019 were found together from 48 points marked on two or three photographs, 108 sightings. The median miss is 2.9 pixels, nine in ten are under 7.1, the worst is 22 (the crown of the arch, whose edge is broken). By the calculation a point is good to 4 cm, the worst to 8. The scale and the height zero were taken from the laser scan. The older table read from the LNEC sheet (cornices at 7.0, 12.4, 17.6) is superseded, its figures differ by 0.1 to 0.3.
 
-**Plan.** A flat middle and two flanks that slant back to the wall. Pedestals: (u 4.45, out 0.6) (4.45, 0.95) (3.7, 1.8) (3.45, 2.05) (2.1, 2.05). Body above: middle flat to u 3.4 at out 1.55, flank back to (4.4, 0.15). In the middle the great arch falls back: (2.1, 1.65) (1.9, 0.75) (1.35, 0.55) (0.9, 0.15); door leaf 0.55 inside the wall face.
+A fourth camera checks this: the archive slide of 1982-90 from the north-east and above (PT/CPF/NC/002/0040/000100, `digitarq-1225/cpf-nc-002-0040-000100`), found from 25 of those points. Its median miss is 7.7 pixels, about 7 cm: the slide is soft. It agrees with the general shape and gives the turrets, the top and the flank of the third storey, which the street views hide.
 
-| Storey | Half width | Up |
+Its own frame: u along the wall, + to the **west** (z = u - 16.05); "out" = from the nave wall x -9.95. White Ançã limestone.
+
+**Plan.** A flat middle and two flanks that slant back to the wall.
+
+| Part | u | Out |
 |---|---|---|
-| Pedestals: foot moulding, die, cap | 4.45 | -1.25 to -1.05; to 0.05; to 0.35 |
-| First storey, pilasters, capitals | 3.4 flat, 4.4 with flanks | 0.35 to 5.2; to 6.0 |
-| Frieze; first cornice | 3.4; cornice 3.95 flat, 4.85 at the wall | 6.0-6.8; 6.8 to **7.35** |
-| Blocking course; balustrade | 3.4 | to 8.0; 8.0 to 8.9 |
-| Second storey pilasters, capitals | 3.15 | 8.0 to 11.1; to 11.6 |
-| Beam, frieze, second cornice | cornice 3.6 | 11.5-11.9; to 12.5; to **12.8** |
-| Blocking; third storey wall | 2.9 | to 13.4; to 16.9 |
-| Top cornice on 11 brackets | 3.2 | 16.9 to **17.9** |
-| Two stumps | u -2.86 and 2.86, 0.45 thick | to 18.6 |
+| Pedestals | 4.36 - 3.32 - 2.27 | 0.22 - 1.56 - 1.80 |
+| Flank of the first storey, 1.68 long | 4.32 to 3.17 | 0.08 to 1.28 |
+| Corner pilaster | 2.60 to 3.17 | 1.50 |
+| Wall of the middle | to 2.60 | 1.33 |
+| Jambs, from the corner to the leaf | 2.48, 2.22, 2.08, 1.90, 1.33, 1.27, 0.90 | 1.12, 1.08, 0.46, 0.20, 0.10, 0.04, -0.34 |
+| Loggia, beam | 3.05 | 1.47 |
+| Third storey, wall; aedicule | 2.93 | 1.20; 1.50 |
 
-**First cornice** (out, up): (1.60, 6.80) (1.70, 6.95) (1.80, 7.00) (1.95, 7.12) (2.08, 7.18) (2.08, 7.35) (1.60, 7.40). The second and third have the same curve, 0.35 out from their wall.
+| Storey | Up |
+|---|---|
+| Pedestal: die, cap | -0.84 to 0; to 0.17 |
+| Shelf of the flank niche; its floor, spring | 2.86 to 3.25; 3.25, 5.02 |
+| Spring of the great arch, its crown outside | 3.27; 5.65 |
+| Beam over the arch; frieze; first cornice | 5.68 to 6.02; to 6.5; to **7.10** |
+| Loggia floor; balusters; rail | 7.66; 7.77 to 8.39; to 8.57 |
+| Columns, capitals; beam; ceiling | 8.6 to 10.89; to 11.22; ceiling 11.95 |
+| Frieze; second cornice | 11.62 to 12.03; to **12.48** |
+| Ledge; floor of the third storey | 12.47 to 13.08; 13.2 |
+| Side niches; upper niches, floor and spring | 13.18, 13.98; 15.60, 16.37 |
+| Top cornice on 11 brackets | 17.04 to **17.62** |
+| Stumps on top: two in front, u 2.91, out 1.34; two behind, u 2.82, out -0.28 | to 18.56 |
 
 **First storey.**
-- Great arch: outer radius 2.5, centre 3.25 up, crown 5.8. Four rings going in: moulded; wide soffit with two rows of square coffers; flat band with reliefs; plain inner ring.
-- In the tympanum a round frame 1.0 across at 3.9 up: Virgin and Child, two small angels with her crown, a trumpeting angel on each side (corrected 31.12.2026, see [especiosa-sculpture.md](especiosa-sculpture.md)).
-- Leaf 1.78 x 3.25, two leaves of eight raised panels with studs, #3c3738.
-- Jambs, from outside: a smooth thin column; a fluted pilaster; two small niches one above the other, a saint in the upper one, a carved candelabrum panel below; a plain post.
-- Over the arch, two round medallions with busts, 0.75 across, at u -2.25 and 2.25, 5.6 up.
-- Flanks: shell-headed niche 3.35 to 5.8 up, with a saint 1.98 high (east John the Baptist with the lamb on a book, west a bearded prophet in a turban with a scroll, see [especiosa-sculpture.md](especiosa-sculpture.md)), over a panelled base.
-- Haupt's drawing of 1886 shows carved candelabrum panels on the big corner pilasters; today they are worn smooth.
+- Great arch: outer radius 2.48 across and 2.38 up. From outside in: a moulded ring, the soffit with two rows of sunk squares (twelve columns a side, three to a stone, a flower in every other one, a great one at the crown), a plain ring, the wide ring of scrolls with children, a small ring of garlands.
+- In the tympanum a round frame, see [especiosa-sculpture.md](especiosa-sculpture.md).
+- **Door:** two dark leaves of five panels each (#3a3537), three flat and two cut to a ridge, with lines of nails. Not an opening.
+- Jambs: a smooth column, a fluted pilaster, two niches over carved panels, a narrow carved post.
+- Medallions with busts at u 2.1, 5.28 up, frame 0.84 across.
+- Flanks: shell niche between two turned posts, sunk 0.13 behind them.
+- The corner pilaster is smooth on the photographs; Haupt (1886) still draws its candelabrum panel. The model carries it until 1900.
 
-**Steps.** Four inside the arch, 3.9 wide, tops 0, -0.33, -0.66, -0.95; landing at -1.25, out 1.7 to 3.05; then four long ones, u -3.5 to 3.45, risers at out 3.05, 3.45, 3.8, 4.2, 4.55, tops -1.45, -1.65, -1.85, -2.05; they die into the street at the east. From 1934. Before that five steps down to the level terrace at -1.1.
+**Steps.** Four inside the arch, tops -0.15, -0.40, -0.66, -0.91; landing -1.17, out to 2.9; then four long ones to out 4.37. They die into the street at the east. From 1934; before that five down to the level terrace (their heights are a guess).
 
-**Second storey.** Loggia with three openings on two smooth Corinthian columns, u -0.87 and 0.87, 0.3 thick, pale rose stone (#e0cfbd), and two half columns; fluted pilasters outside. Balusters 4 + 4 + 4, fat, 0.8 high, two pedestals under the columns. Back wall about 1.3 behind (G): a small arched door with fanlight, a medallion 0.6 across each side. On each flank a **small round tower**: middle u 3.9, 0.95 across, 8.0 to 11.0 up, two narrow storeys with slits, domed cap, mossy grey.
+**Loggia.** Three openings on two smooth columns, u 0.85, 0.26 thick at the foot and 0.22 at the neck, and two half columns at u 2.48; fluted pilasters outside. Capitals: four hollow sides to the slab, a roll under each corner, two rows of leaves. Square balusters, 4 + 4 + 4. Two slanting cheeks; a small door with a fanlight in the back wall, a ring 0.6 across on each side. On each flank a **small round tower** of two storeys on a balcony of its own.
 
-**Third storey.** Middle: arched niche 1.2 wide, 13.8 to 15.9 up, one cloaked woman in profile left in it; each side a pair of thin columns and a shell niche with a saint, 13.7 to 14.9; outside them half shells like fans falling to an urn on the corner. Above the middle a small pediment, 16.1 to 17.0 (still whole on Biel's plate of about 1900, broken since). High right and left, u 1.9, arched niches 0.7 wide, 15.75 to 16.9, with half figures.
+| Turret, axis u 3.34, out 0.24 | Up | Radius |
+|---|---|---|
+| Rail of the balcony, on two corner posts, thin turned posts between them | 8.40 to 8.58 | |
+| Blocks on the corner posts, a ball on the one by the loggia, a small roll beside each | to 8.92 | |
+| Drum; its doorway, 0.2 wide; the round over it | 8.97 to 9.85; 8.97 to 9.42; 9.55 | 0.435 |
+| Cornice | 9.89 to 10.04 | 0.53 |
+| Upper drum, slits in pairs | to 10.66 | 0.30 |
+| Its cornice; cap; lantern | 10.71 to 10.80; to 11.06; to 11.31 | 0.345; 0.30; 0.07 |
 
-**State.** 1660 and 1777: whole, white, edges sharp, four stumps as small round turrets with caps (L: Haupt draws two on the street side). 1873: whole but cracked, grey; the two prophets stood in glazed wooden cases on brackets; oval windows beside it (below). 1934 and 2026: high relief eaten to a sponge, edges gone. Lead sheet on every cornice in 2026.
+Over the second cornice, against the wall, a tall pedestal with a slender vase, u 3.24, 12.48 to 13.7 and to 14.6.
 
-**Oval windows**, 1873 only: lying ovals 1.3 x 0.8, moulded frame, middle 5.6 up, one each side at u -5.3 and 5.3 (L 0.4).
+**Third storey.** Middle: an aedicule, niche spring 14.60, its pediment 15.94 to 16.38 with a sun in it: a head at 16.17, rays out to the edges. The pediment is whole on Biel's plate of about 1900 and still on the slide of 1982-90. On the photographs of 2019 and 2026 it is broken stone, the stumps up to 16.67 in the middle and on the left, 16.52 on the right. On each return five flutes near the church wall, the corner strip smooth, and the rest of a falling scroll on the ledge. Shell niches beside it between small piers, each with an entablature 14.43 to 14.72. Outside them a hollow carved half volute falling to a pedestal with an urn, u 2.97, 13.6 to 14.76.
+
+**State.** 1660 and 1777: whole, white, edges sharp, four round turrets on top still capped (L: Haupt draws two on the street side). 1873: whole but grey; the two prophets in glazed wooden cases on brackets; oval windows beside it (below). 1934 and 1960: the pediment whole, the turrets as light as the rest (slide of 1982-90). 2026: lead on every cornice, the pediment broken, its stumps and the turrets dark, the open friezes worn to half their height.
+
+**Oval windows**, 1873 only: lying ovals, moulded frame, middle 5.6 up, one each side at u -5.3 and 5.3 (L 0.4).
+
+**Colours**, sRGB off front-2026: lower storey #e0d0ba, loggia #e4dfd9 to #eae1d3, third storey #d7ccbd, jambs #c8b195, arch #c8ac85, tympanum #e3c396, back of the loggia #baa891, pedestals #b8ab9a, turrets about 0.7 of the wall beside them (median #6b655a against #999087), steps #726c63.
+
+**Guessed.** What the friezes showed: on the arch frieze and the loggia frieze only soft shapes are left, the scrolls, garlands, birds and shields follow those shapes but not stone by stone. The western flank above the niche is the eastern one mirrored. The caps of the four turrets on top before their loss. The year the pediment broke, between the slide and 2019: 1990 is taken. What stood on it after 1905: three plain blocks. Before that a ball on each corner.
+
+**Left open.** The north wall of the church stands 0.47 m further south on the laser scan than in the model and is turned by about 1.4 degrees. Not touched here: it moves the whole nave.
+
+![Photograph and model through the same four cameras, the last one the slide of 1982-90](sculpture-review/porta-especiosa-1090.webp)
+
+Photograph, the model before ticket 1090, the model after:
+
+![Before and after](sculpture-review/porta-especiosa-1090-before.webp)
 
 ## 6. The rest of the north side, and the south side
 
@@ -386,8 +423,8 @@ Before the 1530s there were three round arches here; the middle one was the door
 
 - **1660: the great stair** before the west wall, read off Elsden's plan of about 1773 in Vasconcelos (`library/owner-2026-12-25/vasconcelos-se-velha/`), give or take 0.3: **11 steps**, treads 0.33, 3.6 deep, slanting ends. Its middle is x 2.1, not the door's. Opening in the wall x -0.9 to 5.1; front of the top step x -0.3 to 4.7; the lowest starts at x -5.2 on the wall, front from x -2.3; its south end dies in the street. (Not to be mixed with the 14 before the door of 1934.)
 - 1777 and 1873: **no stair and no gap on the west**. The south side is walled only from z 3.3 outwards (K, the same plan); from there to the church it is **open**, and the street slopes up to it, 0.4 to 1.2 lower.
-- **Passage to the choir stair** behind it, along the church: x 9.6 to 14.9, z -4.2 back to the way up to the cloister; wall on the street with windows at z -6.9 and -10.6, a door with four steps at z -15.2 to -17.7. Over the wax house its end wall is seen on the view of 1870, about 6.6 up (L 0.7), one window.
-- **Wax house**, "Caza da Cera": five corners, (9.9, -2) (11.6, 0.2) (14.8, -1.4) (14.8, -4.2) (9.9, -4.2). The white round-topped house of 1870 is the same one. Top about 3.1 up by the view of 1870 (L 0.5); its years and the passage's, 1700-1893: G.
+- **Passage to the choir stair** behind it, along the church: x 9.6 to 14.9, z -5 back to the way up to the cloister; wall on the street with windows at z -6.9 and -10.6, a door with four steps at z -15.2 to -17.7. (The wall with one window seen on the view of 1870 is not its end but the room on the arch, below.)
+- **Room on the arch**, "Caza da Cera" (corrected in ticket 1144): it stands over the Rua da Ilha, not beside it. Five corners, (9.9, -2) (11.8, 0.5) (14, -1.6) (14.9, -2.4) (14.9, -5), next to the house over the way. Elsden's plan of the Press ground marks the arch under it, 2.8 wide at the turret; the view of 1870 has the round arch, a white house seen through it (taken before for a round-topped house), one window over it and a roof climbing to the house. Crown about 3.8 over the sill, window 5.7 to 6.95, top 7.3 to 8 (L 0.5). There in 1772, begun in the early 18th century by common opinion, pulled down in 1896 (Loureiro, Toponímia I, 110-111). Dossier: [alta-years-1144](alta-years-1144/README.md#арка-у-собора).
 - West wall at the corner 4.2 high (L 0.5), falling to nothing southwards. Rough plastered rubble, whitish, flaking.
 - **Two fountains.** 1660 and 1777: Elsden's, a block standing 1.25 out of the wall, x -14.6 to -10.3, with a round niche 1.55 wide, middle -12.45; its height G. By 1870 the arch below, in the wall itself, middle about -12.6 by the photograph of 1890 (the earlier -14.5 would leave no room for the corner's pilaster); when it changed is not known: round arch 3.9 wide, 4.3 high outside, frame 0.4; in it a rusticated tablet with a pediment and two spouts, a small door at the right; two square panels of arms beside the arch, one on its crown; before it a basin 4 x 1.2 x 0.9 on one step.
 
@@ -403,7 +440,7 @@ Before the 1530s there were three round arches here; the middle one was the door
 | Foot, under the plinth moulding | #6b5e4e | #3f3930 | #938370 |
 | Patches of 1898-1934 | #cfc4b7 | #baafa1 | #dad0c5 |
 | East end in sun | #e2c69e | #594c43 (runs) | #e8cfb0 |
-| Porta Especiosa, first two storeys | #e3d2bc | #aea797 | #f4e4cd |
+| Porta Especiosa, first two storeys (see section 5) | #e3d2bc | #aea797 | #f4e4cd |
 | Porta Especiosa, third storey | #c7bbaf | #948a80 | #e1d5c5 |
 | Steps of 1934 | #8c837c | #656160 | |
 | Dome tiles, by eye | white #dfe3dc | blue #2f3f6e | ribs #7f9f2a |
@@ -452,3 +489,6 @@ View 3 was most likely taken from the platform on the stump of the bell tower, w
 The lining of the walkway through the door ran out to the street line and stood in the open porch as thin one-sided sheets. It now begins behind the leaves (`lib/town/monuments/altaDoors.ts`). From a street away the arch springs wider than the jambs stand, so the ledge between the two is drawn (`seVelhaFront.ts`). No see-through places over 1 m² are left in 2026 (levels 0 and 1) or 1500 (level 0). The walkway itself is unchanged.
 
 Second look, 31 December 2026: the cut for the walkway also went through the ends of the imposts and the foot of the arch, and white corners stood open beside them. The cut now keeps under the imposts before the leaves (`altaDoors.ts`, `sill`), so both mouldings are whole and their ends are closed from within. No see-through places in 2026 with the Porta Especiosa and the cloister beside it (level 1: 0.65 m² at the lantern).
+## Ревью №1090, Porta Especiosa, Claude · ревьюер 3, 2027-01-01, правила v71 — принято
+
+Портал сверен с четырьмя снимками раздела 5: три яруса, ниши, колонны, фронтон и медальоны на местах, пропорции совпадают. Тесты фигур 5 из 5. Все краски есть в палитре за 1570, 1777, 1960 и 2026 годы. Просветы показывает только отдельная сборка портала без собора. Вместе с собором у портала просветов нет.

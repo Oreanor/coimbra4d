@@ -109,6 +109,7 @@ test('planner search, board navigation and conflict handling use only a local te
   const shown = t.mock.fn();
   globalThis.stats = { show: shown, hide() {} };
   t.after(() => delete globalThis.stats);
+  location.hash = 'tree';
   await import('../app/tickets/board.js');
   const el = (id) => document.getElementById(id);
   // The organiser (1) is not counted.
@@ -156,6 +157,41 @@ test('planner search, board navigation and conflict handling use only a local te
   w.dispatchEvent(new w.Event('hashchange'));
   assert.ok(shown.mock.callCount());
   assert.deepEqual([el('stats').hidden, el('lanes').hidden, el('split').hidden], [false, true, true]);
+});
+test('planner board hides cancelled tickets and adds cards by a hundred as a lane is scrolled', async (t) => {
+  const w = browser(t, readFileSync(new URL('../app/tickets/board.html', import.meta.url), 'utf8'));
+  const ticket = (id, state) => ({ id, title: 'Task ' + id, state, owner: '', type: 'feature', note: '' });
+  const tickets = [...Array.from({ length: 250 }, (_, i) => ticket(i + 1, 0)), ticket(251, 3)];
+  const data = document.createElement('script');
+  data.type = 'application/json';
+  data.id = 'data';
+  data.textContent = JSON.stringify({ tickets, libraryVersion: 1 });
+  document.body.append(data);
+  globalThis.stats = { show() {}, hide() {} };
+  t.after(() => delete globalThis.stats);
+  // Without a hash the planner opens on the board.
+  assert.equal(location.hash, '');
+  await import('../app/tickets/board.js?lanes');
+  const lanes = document.getElementById('lanes');
+  assert.deepEqual([lanes.hidden, document.getElementById('split').hidden], [false, true]);
+  const headings = () => Array.from(lanes.children, (lane) => lane.querySelector('h3').textContent);
+  const cards = () => lanes.children[0].querySelectorAll('.card');
+  const scroll = () => lanes.children[0].lastElementChild.dispatchEvent(new w.Event('scroll'));
+  assert.deepEqual(headings(), ['Не взятые250', 'В работе0', 'Ждёт ревью0', 'На доработке0', 'Готовые0']);
+  const shown = [cards().length];
+  for (let i = 0; i < 3; i++) {
+    scroll();
+    shown.push(cards().length);
+  }
+  assert.deepEqual(shown, [100, 200, 250, 250]);
+  assert.equal(new Set(Array.from(cards(), (card) => card.hash)).size, 250);
+  const state = document.getElementById('ticketState');
+  state.value = '3';
+  state.dispatchEvent(new w.Event('input'));
+  assert.equal(headings().at(-1), 'Отменённые1');
+  assert.ok(lanes.querySelector('a[href="#board-251"]'));
+  document.getElementById('reset').click();
+  assert.equal(headings().length, 5);
 });
 test('catalogue paginates results, reapplies filters and closes its search worker', async (t) => {
   const w = browser(t);

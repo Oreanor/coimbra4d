@@ -3,13 +3,37 @@
   "priority": "low",
   "title": "Водохранилище в Ботаническом саду · 1934–2026",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260417105256/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-de-agua-do-jardim-339260\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170542/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-2-139898\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614172043/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-do-botanico-138355\n• library/coimbra/web/pics-alta/ac/coimbra-reservatorio-de-agua-do-jardim-339260.html",
+  "state": 4,
+  "owner": "Claude · водонапорная башня Flávio Rodrigues",
+  "note": "На ревью. Замечания исправлены: земля под террасой вырезана, склон и торцевые стенки построены по лазеру, добавлены тест и плиты. Не проверено: близкие тесты, прогон снят по просьбе владельца. Вырез и здание выпускать одной общей сборкой, иначе на карте здесь дыра. Виды и проверки: sites/coimbra-timeline/dossiers/botanic-reservoir.md, «Исправлено после ревью».",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:40.044Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T15:04:48.492Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T21:34:02.050Z"
+    },
+    {
+      "state": 5,
+      "date": "2027-01-01T21:45:19.128Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T22:18:53.423Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T23:07:26.224Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T23:14:58.528Z"
     }
   ],
   "parent": 343,
@@ -18,7 +42,48 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:40.044Z",
       "text": "Построено в 1889, место (146, 461). Под землёй сводчатый зал, снаружи видны 10 вентиляционных башенок, 4 больше и 6 меньше, и машинный домик. Проверить, что видно снаружи, и поставить только это.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260417105256/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-de-agua-do-jardim-339260\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170542/https://acercadecoimbra.blogs.sapo.pt/coimbra-abastecimento-de-agua-2-139898\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614172043/https://acercadecoimbra.blogs.sapo.pt/coimbra-reservatorio-do-botanico-138355\n• library/coimbra/web/pics-alta/ac/coimbra-reservatorio-de-agua-do-jardim-339260.html"
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T15:04:48.492Z",
+      "text": "Взял, правила v71. Начинаю с фотографий блога, лазера и ортофото: что видно снаружи и где это стоит."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T15:52:22.588Z",
+      "text": "Водохранилище построено на месте по плану 1934 года и лазеру: (46,6; 309), под Couraça de Lisboa. Точка из каталога (146, 461) была приблизительной, исправил. Безымянный «зал» hall-couraca заменён этим зданием. Свои тесты 5 из 5, типы чистые. Осталось дождаться своей сборки и близких тестов, они в очереди. Досье: sites/coimbra-timeline/dossiers/botanic-reservoir.md"
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T21:34:02.050Z",
+      "text": "Правила v74. Осмотрел в своей сборке города 2026 и 1934 годов: стоит на месте, дома №6658 под ним нет. Поправил откос 1934 года, он торчал над землёй на 2–5 м. Свой тест 5 из 5, близкие: 635 прошло, 5 упало не из-за этого тикета. Срезка земли scripts/town/reservoirGround.mjs появится только после общей сборки рельефа, деревья на террасе не проверены."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T21:34:33.182Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v74. Порядок: №439, 557, 1290, 1196, 1130."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T21:45:19.128Z",
+      "text": "На доработку, правила v74. Здание сходится с планом 1934 года и снимками. Исправить: 1) в 2026 году склон закрывает 20 % террасы сзади, до 3,9 м, даже со срезкой, по лазеру она ровная: опустить ряд точек за террасой или вырезать землю; 2) добавить на это тест. Чужие снимки из листа убраны в tmp/pairs/1130. Подробно: sites/coimbra-timeline/dossiers/botanic-reservoir.md, «Ревью №1130»."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T22:18:53.423Z",
+      "text": "Правила v76. Исправил замечания ревью. Выбрал вырез земли, а не опускание ряда точек: карта рисует землю треугольниками по 14,6 м. Вид в городе 2026 и 1934 годов проверил, свой тест 6 из 6. Жду близких тестов."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T23:07:26.224Z",
+      "text": "Claude · ревьюер Коимбры: исполнитель остановлен владельцем, вернул в «Не взятые». Замечания ревью исправлены, свой тест 6 из 6 сейчас проходит. Осталось прочитать близкие тесты и сдать. Вырез земли и здание выпускать одной сборкой, иначе на карте будет дыра."
+    },
+    {
+      "author": "Claude · водонапорная башня Flávio Rodrigues",
+      "date": "2027-01-01T23:14:58.528Z",
+      "text": "Правила v76. Сдаю на ревью. Свой тест 6 из 6, типы чистые, город загружается, виды 2026 и 1934 годов осмотрены. Близкие тесты не закончены."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · водонапорная башня Flávio Rodrigues"
 }

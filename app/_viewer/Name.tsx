@@ -1,6 +1,7 @@
 import { memo } from 'react';
-import type { Lang } from '@/i18n/languages';
+import { displayYear, type Lang } from '@/i18n/languages';
 import type { Trust } from '../../cities/places';
+import type { Bygone } from '../../lib/town/markers';
 import { UI, placeText, say } from '../../lib/texts';
 import { SURENESS } from '../Panel';
 
@@ -14,9 +15,11 @@ export const Name = memo(function Name({
   onOpen,
   approximate,
   needsModel,
+  bygone,
 }: {
   approximate?: boolean;
   needsModel?: boolean;
+  bygone?: Bygone;
   id: string;
   its?: import('../../src/i18n/languages.ts').Localized;
   trust: Trust;
@@ -25,7 +28,12 @@ export const Name = memo(function Name({
   onOpen: { current: (id: string) => void };
 }) {
   const name = say(its ?? placeText(id).name, lang);
-  const status = [approximate && say(UI.approximateSite, lang), needsModel && say(UI.needsModel, lang)]
+  const years = bygone && `${displayYear(bygone.from, lang)}–${displayYear(bygone.to, lang)}`;
+  const status = [
+    approximate && say(UI.approximateSite, lang),
+    years && say(UI.bygone, lang, { years }),
+    needsModel && say(UI.needsModel, lang),
+  ]
     .filter(Boolean)
     .join(' · ');
   return (

@@ -1,13 +1,12 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gunzipSync } from 'node:zlib';
-import { pack, packAsync } from './pack.mjs';
+import { held, plain, press, pressAsync, unpack as unpackMap } from './pack.mjs';
 import { freemem } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import ts from 'typescript';
 import meshopt from 'meshoptimizer';
-import { blockOf, decode, geometryBytes } from '../../lib/maps/format.ts';
+import { blockOf } from '../../lib/maps/format.ts';
 import { isHall } from '../../lib/town/halls.ts';
 import { isPavilion } from '../../lib/town/pavilion.ts';
 import { streetInputs } from './streets.mjs';
@@ -16,6 +15,7 @@ import { PAINTS, plotsOf } from '../../lib/town/squares.ts';
 import { unpack } from '../../lib/town/unpack.ts';
 import { jobsFor } from '../heavy.mjs';
 import { drawing } from './draw.mjs';
+import { bytesOf, piecesOf, stored } from './stored.mjs';
 import { yardsOf } from '../../lib/town/yards.ts';
 import { assetFile, assets, cache, hash, output, readState, signature } from './inputs.mjs';
 import { landscape } from './land.mjs';
@@ -62,7 +62,7 @@ function storage(key) {
     return bytes;
   };
   const digest = path => { if (!sources[path]) source(path); return sources[path]; };
-  const base = ['package-lock.json','lib/maps/format.ts','scripts/maps/compile.mjs','scripts/maps/inputs.mjs','scripts/maps/pack.mjs']
+  const base = ['package-lock.json','lib/maps/format.ts','lib/maps/file.mjs','scripts/maps/compile.mjs','scripts/maps/inputs.mjs','scripts/maps/pack.mjs']
     .map(file => { checkCode(file); return digest(file); });
   const graph = (file, skip = []) => {
     const seen = new Set();
@@ -82,17 +82,23 @@ function storage(key) {
     sizes[id] = size;
     return true;
   }
-  const read = id => decode(gunzipSync(readFileSync(assetFile(id))), undefined, meshopt.MeshoptDecoder);
-  function save(bytes) {
-    const id = hash(bytes), path = assetFile(id);
-    if (statSync(path, { throwIfNoEntry: false })?.size !== bytes.length) atomic(path, bytes);
-    sizes[id] = bytes.length;
+  const read = id => unpackMap(readFileSync(assetFile(id)));
+  /** A file under its name, or the size of the one that is there. */
+  function save(id, size, file) {
+    if (file) atomic(assetFile(id), file);
+    sizes[id] = file?.length ?? size;
     return id;
   }
-  const write = value => save(pack(value));
-  const writeBlock = value => packAsync(value).then(save);
+  const write = value => {
+    const bytes = plain(value), id = hash(bytes), size = held(assetFile(id), bytes);
+    return save(id, size, size ? null : press(bytes));
+  };
+  const writeBlock = async value => {
+    const bytes = plain(value), id = hash(bytes), size = held(assetFile(id), bytes);
+    return save(id, size, size ? null : await pressAsync(bytes));
+  };
   function finish(state, index) {
-    const ids = new Set([index, state.yards.file, state.relief, ...Object.values(state.blocks), ...Object.values(state.land).map(it => it.file)]);
+    const ids = new Set([index, state.yards.file, state.relief, ...Object.values(state.blocks), ...Object.values(state.pieces).flat(), ...Object.values(state.land).map(it => it.file)]);
     const files = Object.fromEntries([...ids].map(id => [id, sizes[id]]));
     atomic(statePath, JSON.stringify({ sources, files, index, ...state }));
     return (Object.values(files).reduce((a,b) => a+b, 0) / 1e6).toFixed(1) + ' MB';
@@ -170,7 +176,7 @@ async function squares(town, terrain, io) {
   const { previous, graph, keep, read, writeBlock } = io, plots = plotsOf(town);
   const versions = {
     common: [PAINTS, graph(townPath + 'squares.ts', [registry, ...['houses','walls','ways','palette'].map(name => townPath + name + '.ts')]),
-      graph('scripts/maps/block.worker.mjs', [townPath + 'squares.ts'])],
+      graph('scripts/maps/block.worker.mjs', ['squares','palette'].map(name => townPath + name + '.ts'))],
     house: graph(townPath + 'houses.ts', [townPath + 'halls.ts', townPath + 'pavilion.ts']),
     hall: graph(townPath + 'halls.ts'), pavilion: graph(townPath + 'pavilion.ts'),
     wall: graph(townPath + 'walls.ts'), way: [graph(townPath + 'ways.ts'), graph('scripts/maps/streets.mjs')],
@@ -189,7 +195,7 @@ async function squares(town, terrain, io) {
     groups.get(id).push(key);
   }
   const { heights, relief } = terrain;
-  const blocks = {}, cells = {}, blockBytes = {}, pending = [], full = [], partial = [];
+  const blocks = {}, pieces = {}, cells = {}, blockBytes = {}, pending = [], full = [], partial = [];
   const record = (key, land) => {
     cells[key] = { input: inputs.get(key), land: land.map(k => [k, heights[k] ?? null]) };
     rebuilt++;
@@ -201,20 +207,24 @@ async function squares(town, terrain, io) {
   };
   for (const id of [...groups.keys()].sort()) {
     const keys = groups.get(id).sort();
-    const file = previous.blocks?.[id], valid = file && keep(file);
+    const file = previous.blocks?.[id], valid = file && [file, ...previous.pieces?.[id] ?? []].map(keep).every(Boolean);
     // Repack on deletion too. Unchanged neighbours are read from the old block,
     // never regenerated just because they share an HTTP request with an edit.
     const dirty = keys.filter(key => !valid || changed(key));
     for (const key of keys) cells[key] = previous.cells?.[key];
     if (!dirty.length && previous.counts[id] === keys.length && previous.blockBytes?.[id] != null) {
-      blocks[id] = file; blockBytes[id] = previous.blockBytes[id]; continue;
+      blocks[id] = file; blockBytes[id] = previous.blockBytes[id];
+      if (previous.pieces?.[id]) pieces[id] = previous.pieces[id];
+      continue;
     }
     blocks[id] = null; blockBytes[id] = 0;
     if (dirty.length === keys.length) full.push({ id, keys });
     else partial.push({ id, keys, file });
   }
-  const done = await parallel(town, relief, full, plots, ({ id, bytes, samples, file }) => {
-    blocks[id] = io.save(file); blockBytes[id] = bytes;
+  const done = await parallel(town, relief, full, plots, ({ id, samples, files, block, pieces: names, bytes }) => {
+    for (const { name, size, file } of [...files, block]) io.save(name, size, file);
+    blocks[id] = block.name; blockBytes[id] = bytes;
+    if (names.length) pieces[id] = names;
     for (const [key, land] of Object.entries(samples)) record(key, land);
   });
   if (done) {
@@ -227,11 +237,13 @@ async function squares(town, terrain, io) {
     const before = file ? read(file) : {}, group = {};
     for (const key of keys) {
       if (before[key] && !changed(key)) { group[key] = before[key]; continue; }
-      const { built, land } = draw(key);
-      group[key] = built;
+      const { land, ...drawn } = draw(key);
+      group[key] = stored(drawn, io.write);
       record(key, land);
     }
-    blockBytes[id] = Object.values(group).reduce((sum, value) => sum + geometryBytes(value), 0);
+    blockBytes[id] = bytesOf(group);
+    const names = piecesOf(group);
+    if (names.length) pieces[id] = names;
     // Compress in the native thread pool while building the next squares.
     pending.push(writeBlock(group).then(file => { blocks[id] = file; }, error => error));
     if (pending.length >= 4) {
@@ -241,7 +253,8 @@ async function squares(town, terrain, io) {
   }
   for (const error of await Promise.all(pending)) if (error) throw error;
   const counts = Object.fromEntries([...groups].map(([key, keys]) => [key, keys.length]));
-  return { blocks, blockBytes, cells, counts, rebuilt };
+  // (workers finish in any order, the index must not)
+  return { blocks, pieces: Object.fromEntries(Object.entries(pieces).sort(([a],[b]) => a < b ? -1 : 1)), blockBytes, cells, counts, rebuilt };
 }
 
 export async function compile(snapshot, key, grid) {
@@ -254,9 +267,9 @@ export async function compile(snapshot, key, grid) {
   const input = signature([io.graph(townPath + 'yards.ts'), yardInput(town)]), previous = io.previous.yards;
   const reuse = previous?.input === input && io.keep(previous.file);
   const yards = reuse ? previous : { input, file: io.write(yardsOf(town)) };
-  const { blocks, blockBytes, cells, counts, rebuilt } = await squares(town, terrain, io);
+  const { blocks, pieces, blockBytes, cells, counts, rebuilt } = await squares(town, terrain, io);
   const { land, file: relief } = terrain;
-  const index = io.write({ grid, year: town.year, land: Object.fromEntries(Object.entries(land).map(([k,v]) => [k,v.file])), blocks, blockBytes, relief, yards: yards.file });
-  const size = io.finish({ land, relief, terrainSources, yards, blocks, blockBytes, cells, counts }, index);
+  const index = io.write({ grid, year: town.year, land: Object.fromEntries(Object.entries(land).map(([k,v]) => [k,v.file])), blocks, pieces, blockBytes, relief, yards: yards.file });
+  const size = io.finish({ land, relief, terrainSources, yards, blocks, pieces, blockBytes, cells, counts }, index);
   return { tiles: terrain.rebuilt, totalTiles: Object.keys(land).length, rebuilt, total: Object.keys(cells).length, reuse, size };
 }

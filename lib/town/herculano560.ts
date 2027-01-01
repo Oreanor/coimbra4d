@@ -6,6 +6,7 @@ import { dress, wallOf, type Front } from './castro479.ts';
 import { arch, archivolt, balusters, courses, drum, flue, french, gablet, grate, head, hip, iron, level, none, on, whole, win, type Wall } from './azevedo601.ts';
 import { boards } from './flores483.ts';
 import { plan } from './surveyKit.ts';
+import { roundBay, tiledCap, type Paint } from './herculanoCorners.ts';
 import { fence1977, gate3520, gate3905, gates4187, porch2242 } from './herculano560Fences.ts';
 
 // Rua Alexandre Herculano between Praça João Paulo II and Rua Venâncio Rodrigues, 2026.
@@ -65,7 +66,9 @@ export const herculano560House=(h:House):House=>{
   // 657: its round tower is drawn whole below, from the pavement to the cone; from afar the drum over the roof does.
   if(h.seed===893016702 && h.front) return {...h,front:{...h.front,roundBay:h.front.roundBay && {...h.front.roundBay,centre:[.09,2.81],radius:2.85,finish:'limeSmoke',far:true}}};
   if(!o || !b || Math.abs(h.floor-b.was)>1) return h;
-  return {...h,front:undefined,...(h.seed===503827751 && h.front?.roundBay ? {farBay:{...h.front.roundBay,centre:[10.84,8.89],radius:1.95,top:94.45,peak:96.25,far:true}} : {}),floors:b.storeys.length,lidar:b.lidar(plan(o),o,b.was-h.floor)};
+  // 2185: its round bay is drawn whole below; the wall behind it goes straight across, or it would fill the door and the window.
+  const ring=h.seed===1550382415 ? [...o.slice(0,5),[484.45,219.35] as P] : o;
+  return {...h,front:undefined,outline:ring,floors:b.storeys.length,lidar:b.lidar(plan(ring),ring,b.was-h.floor)};
 };
 
 const door=(u:number,half:number,y0:number,y1:number,colour:string,more:Partial<Hole>={})=>boards(u,half,y1,colour,{y0,raisedEntry:true,...more});
@@ -143,6 +146,18 @@ const draw657=(kit:MeshKit,f:Wall,detail:number,x:{small:readonly number[];wide:
 };
 const pair=(at:readonly number[])=>at.map(u=>arch(u,.34,77.34,78.85,{frame:'doorMaroon'}));
 
+// (a declaration, not a constant: the table below is made before it is reached)
+function house2185(wall:string,bay:Paint,foot='limeTan',line=OLD):Sheet { return {over:[87.1],rows:{...Object.fromEntries(([[0,[2.5,5.75,9]],[3,[3.65,6.9,10.15]]] as const).map(([k,at])=>[k,[at.map(u=>win(u,.5,83.8,85.65)),at.map(u=>win(u,.5,87.6,89.5))]])),
+    4:[none,none],5:[none,none],1:[none,none],2:[none,none]},
+    look:{balustrade:false,wide:.24,band:STONE,wall,corners:undefined,frontAfar:true},
+    draw:({kit,side,detail})=>{ roundBay(kit,detail,bay); if(detail>1) return;
+      for(const [f,at] of [[side(0),[2.5,5.75,9]],[side(3),[3.65,6.9,10.15]]] as const) {
+        band(kit,f,79.5,82.95,.08,foot); band(kit,f,82.95,83.12,.15,line); band(kit,f,83.12,83.6,.06,foot); band(kit,f,86.6,86.8,.16,STONE); band(kit,f,87.35,87.46,.1,STONE); band(kit,f,89.95,90.1,.08); band(kit,f,90.6,91.15,.3);
+        for(const u of at) { grate(kit,f,u-.45,u+.45,82.2,82.6,.085,detail); kit.material=STONE; f.block(u-.7,u+.7,86.84,87.32,0,.1); f.block(u-.5,u+.5,86.95,87.2,.1,.15); head(kit,f,u,.5,89.55); f.block(u-.78,u+.78,86,86.14,0,.2); f.block(u-.4,u+.4,86.14,86.34,0,.16); f.block(u-.2,u+.2,86.34,86.5,0,.14); f.block(u-.5,u+.5,83.22,83.5,.06,.1); } }
+      piers(kit,side(0),[side(0).l-.5],.5,83.1,90.6,.08);
+      // Stone faces of the dormers on both street sides: pilasters with scrolls, two lights, a broken head.
+      for(const [f,u] of [[side(0),6.13],[side(3),6.9]] as const) { kit.material=CARVED; for(const [x0,x1] of [[-1.05,-.72],[-.06,.06],[.72,1.05]]) f.slab(u+x0,u+x1,91.2,93.55,-.36,-.24); f.slab(u-1.05,u+1.05,91.2,92,-.36,-.26); f.slab(u-1.2,u+1.2,93.55,93.8,-.36,-.08); f.slab(u-.5,u+.5,93.8,94.25,-.36,-.2); f.slab(u-.25,u+.25,94.25,94.65,-.36,-.18); kit.material='glass'; f.panel(u-.72,u+.72,92,93.55,-.3); kit.material='white'; for(const k of [-.72,-.13,.06,.65]) f.slab(u+k,u+k+.07,92,93.55,-.3,-.27); for(const k of [1.25]) f.slab(u-.72,u+.72,92-.0+k,92.07+k,-.3,-.27);
+        kit.material=CARVED; for(const k of [-1.18,1.18]) drum(kit,f.point(u+k,-.3),.16,.1,91.2,92.1,n(detail)); } }}; }
 const sheets=new Map<number,Sheet>([
   // 657. The corner with the round bay: stone balconies one over another, pairs of round-headed lights on the ground floor.
   [893016702,{over:[79.7,82.9,86.05],rows:{
@@ -259,27 +274,8 @@ const sheets=new Map<number,Sheet>([
     draw:({kit,side,detail})=>{ const f=side(0); between(kit,f,[[0,4.6],[6,f.l]],75.2,78,.06,STONE); piers(kit,f,[0,f.l-.3],.3,78,86.2,.05,'limeCream'); kit.material='limeCream'; f.slab(0,f.l,86.2,86.72,-.3,.28);
       for(const u of [2.42,5.3,8.15]) { iron(kit,f,u-1.22,u+1.22,82.4,detail); head(kit,f,u,.52,85.05); } for(const u of [2.42,8.15]) { grate(kit,f,u-.5,u+.5,77.3,77.88,.065,detail); kit.material=STONE; f.block(u-.64,u+.64,79.35,79.5,0,.13); }
       kit.material=STONE; f.block(4.55,6.05,80.62,81.72,0,.07); kit.material='dark'; f.panel(4.8,5.8,80.78,81.55,.075); kit.material='iron'; for(let u=4.9;u<5.8;u+=.18) f.block(u,u+.02,80.78,81.55,.075,.1); }}],
-  // 2185. The long side of the corner house: carved aprons and heads.
-  [1550382415,{over:[87.1],rows:{...Object.fromEntries(([[0,[2.5,5.75,9]],[3,[3.65,6.9,10.15]]] as const).map(([k,at])=>[k,[at.map(u=>win(u,.5,83.8,85.65)),at.map(u=>win(u,.5,87.6,89.5))]])),
-    4:[[arch(1.42,.58,82.3,85.5,{pane:'door',colour:'glass',raisedEntry:true,surveyedEntry:true})],[arch(1.42,.48,87.3,89.1)]],5:[none,none],1:[none,none],2:[none,none]},
-    look:{balustrade:false,wide:.24,band:STONE,wall:'limeIce',corners:undefined},
-    draw:({kit,side,detail})=>{ for(const [f,at] of [[side(0),[2.5,5.75,9]],[side(3),[3.65,6.9,10.15]]] as const) {
-        band(kit,f,79.5,82.95,.08,'limeTan'); band(kit,f,82.95,83.12,.15,OLD); band(kit,f,83.12,83.6,.06,'limeTan'); band(kit,f,86.6,86.8,.16,STONE); band(kit,f,87.35,87.46,.1,STONE); band(kit,f,89.95,90.1,.08); band(kit,f,90.6,91.15,.3);
-        for(const u of at) { grate(kit,f,u-.45,u+.45,82.2,82.6,.085,detail); kit.material=STONE; f.block(u-.7,u+.7,86.84,87.32,0,.1); f.block(u-.5,u+.5,86.95,87.2,.1,.15); head(kit,f,u,.5,89.55); f.block(u-.78,u+.78,86,86.14,0,.2); f.block(u-.4,u+.4,86.14,86.34,0,.16); f.block(u-.2,u+.2,86.34,86.5,0,.14); f.block(u-.5,u+.5,83.22,83.5,.06,.1); } }
-      piers(kit,side(0),[side(0).l-.5],.5,83.1,90.6,.08);
-      // Stone faces of the dormers on both street sides: pilasters with scrolls, two lights, a broken head.
-      for(const [f,u] of [[side(0),6.13],[side(3),6.9]] as const) { kit.material=CARVED; for(const [x0,x1] of [[-1.05,-.72],[-.06,.06],[.72,1.05]]) f.slab(u+x0,u+x1,91.2,93.55,-.36,-.24); f.slab(u-1.05,u+1.05,91.2,92,-.36,-.26); f.slab(u-1.2,u+1.2,93.55,93.8,-.36,-.08); f.slab(u-.5,u+.5,93.8,94.25,-.36,-.2); f.slab(u-.25,u+.25,94.25,94.65,-.36,-.18); kit.material='glass'; f.panel(u-.72,u+.72,92,93.55,-.3); kit.material='white'; for(const k of [-.72,-.13,.06,.65]) f.slab(u+k,u+k+.07,92,93.55,-.3,-.27); for(const k of [1.25]) f.slab(u-.72,u+.72,92-.0+k,92.07+k,-.3,-.27);
-        kit.material=CARVED; for(const k of [-1.18,1.18]) drum(kit,f.point(u+k,-.3),.16,.1,91.2,92.1,n(detail)); }
-      // The corner is all stone: the arched door, a carved panel beside it, a balcony round both and a short balustrade over the cornice.
-      const a=side(4), b=side(5), m=n(detail);
-      for(const [f,panels] of [[a,[[.28,.6]]],[b,[[.45,2.25]]]] as const) { band(kit,f,79.5,82.3,.16,CARVED,0,f===a ? .7 : f.l); if(f===a) band(kit,f,79.5,82.3,.16,CARVED,2.14); band(kit,f,86.1,86.3,.16,CARVED); band(kit,f,86.3,86.72,.34,CARVED); band(kit,f,89.95,90.1,.16,CARVED); band(kit,f,90.5,91.2,.38,CARVED);
-        between(kit,f,f===a ? [[0,.72],[2.12,f.l]] : [[0,f.l]],82.3,86.1,.03,STONE); between(kit,f,f===a ? [[0,.8],[2.04,f.l]] : [[0,f.l]],86.7,89.95,.03,STONE);
-        kit.material=CARVED; for(const [u0,u1] of panels) for(const [y0,y1] of [[82.5,84.75],[84.95,85.9],[87.7,89.7]]) { f.block(u0,u1,y0,y0+.07,0,.09); f.block(u0,u1,y1-.07,y1,0,.09); for(const u of [u0,u1-.07]) f.block(u,u+.07,y0,y1,0,.09); }
-        balusters(kit,f,.1,f.l-.1,86.72,detail,.2,.34,1,CARVED); balusters(kit,f,.1,f.l-.1,91.2,detail,-.1,.06,.85,CARVED); }
-      for(const y of [85.5,89.1]) { archivolt(kit,a,1.42,y,y<86 ? .58 : .48,.17,.14,detail); kit.material=CARVED; a.block(1.32,1.52,y+.6,y+.9,0,.2); }
-      // Carved shafts at the ends and where the two faces meet.
-      const c=(f:Wall,u:number,out:number)=>f.point(u,out); kit.material=CARVED;
-      for(const q of [c(a,.05,.02),c(b,.02,.05),c(b,b.l-.05,.02)]) { drum(kit,q,.24,.24,79.5,82.4,m); drum(kit,q,.17,.17,82.4,86,m); drum(kit,q,.3,.3,86,86.72,m); drum(kit,q,.16,.16,86.72,90.1,m); drum(kit,q,.34,.34,90.1,91.2,m); drum(kit,q,.2,.2,91.2,92.2,m); } }}],
+  // 2185. The long side of the corner house: carved aprons and heads; the corner itself is round.
+  [1550382415,house2185('limeIce',{wall:'limeFaint',trim:'stoneAncaOld',door:'timberDark'})],
   // 476
   [1998511575,{parts:true,rows:{0:[[]],2:[none],1:[none],3:[none],4:[none],5:[none]},look:{wall:'limeFaint',band:STONE,wide:.06,frame:'timberDark'},
     draw:({kit,side,detail})=>{ const f=side(0); kit.material='limeTan'; f.block(0,.35,79.2,82.75,0,.07); f.block(3,3.9,79.2,82.75,0,.07); f.block(.35,3,82.3,82.75,0,.07); kit.material=OLD; f.block(0,3.95,82.75,82.95,0,.2);
@@ -306,26 +302,26 @@ const sheets=new Map<number,Sheet>([
   [2043779817,{rows:{},look:{wall:'limeOld',band:STONE,wide:.14}}],
 ]);
 
-// 1977. The two fronts on the square meet at a cut corner with the door under the dome; those on the streets stay as they were.
-sheets.set(503827751,{rows:{
+// 1977. The two fronts on the square meet at a cut corner with the door under the tiled cap; those on the streets stay as they were.
+const corner1977=(wall:string,frame='timberDark'):Sheet=>({rows:{
     0:[[win(1.9,.52,84.9,86.6,{rise:.3}),door(4.6,.6,83.35,86.6,'timberDark',{rise:.3,transom:true}),win(7.25,.52,84.9,86.6,{rise:.3}),win(9.85,.52,84.9,86.6,{rise:.3})],[1.9,4.6,7.25,9.85].map(u=>win(u,.52,88.42,90.5))],
     1:[[win(2.16,.52,84.9,86.6,{rise:.3}),win(4.6,.52,84.9,86.6,{rise:.3})],[win(2.16,.52,88.42,90.67),win(4.6,.52,88.42,90.67)]],
     2:[[door(1.74,.62,83.35,86.7,'timberDark',{rise:.3,transom:true})],[win(1.93,.55,88.42,90.67)]],
     3:[[win(1.95,.52,84.9,86.6,{rise:.3}),win(4.35,.52,84.9,86.6,{rise:.3})],[win(1.95,.52,88.42,90.67),win(4.35,.52,88.42,90.67)]],
     4:[[1.25,3.7,6.15,8.75].map(u=>win(u,.52,84.9,86.6,{rise:.3})),[1.25,3.7,6.15,8.75].map(u=>win(u,.52,88.42,90.5))],5:[[win(6.64,.49,84.6,86.3)],[win(6.64,.49,88.5,90.3)]],9:[none,none]},
-    look:{wall:'yellow',band:STONE,wide:.2,frame:'timberDark'},
-    draw:({kit,side,detail})=>{ const m=side(2); fence1977(kit,detail);
+    look:{wall,band:STONE,wide:.2,frame,frontAfar:true},
+    draw:({kit,side,detail})=>{ const m=side(2); tiledCap(kit,m,detail,OLD); if(detail>1) return; fence1977(kit,detail);
       // The steps from the garden to the door on the street side, between two stone cheeks.
       const w=side(0); kit.material=STONE; for(let i=0;i<11;i++) w.block(3.95,5.25,79.5,83.33-i*.17,0,.9+i*.28); for(const u of [3.7,5.25]) for(let i=0;i<4;i++) w.block(u,u+.25,79.5,83.75-i*.5,0,1+i*.8);
-      // The dome of scale tiles over the door, 4.2 m across on the photograph from Rua de Tomar, its top at 96 for the laser; a round light in front.
-      const c=m.point(1.93,-2), n=detail ? 8 : 16; kit.material='yellow'; drum(kit,c,1.95,1.95,92.6,94.3,n); kit.material=STONE; drum(kit,c,2.12,2.12,94.3,94.45,n); kit.material='tile';
-      for(let i=0;i<8;i++) { const t=(a:number)=>a*Math.PI/16; drum(kit,c,2.08*Math.cos(t(i)),Math.max(.02,2.08*Math.cos(t(i+1))),94.45+1.8*Math.sin(t(i)),94.45+1.8*Math.sin(t(i+1)),n,[false,i===7]); }
-      kit.material=STONE; m.block(1.43,2.43,93.6,94.6,-.3,.05); ringed(kit,m,1.93,94.85,.36,.12,detail); kit.material=STONE; for(let i=0;i<6;i++) m.block(.6-i*.12,2.88+i*.12,79.5,83.3-i*.3,0,1+i*.3);
+      kit.material=STONE; for(let i=0;i<6;i++) m.block(.6-i*.12,2.88+i*.12,79.5,83.3-i*.3,0,1+i*.3);
       for(const k of [0,1,2,3,4]) { const f=side(k); band(kit,f,79.5,83.3,.06,'limeTan'); band(kit,f,83.3,83.42,.1); band(kit,f,87.42,87.75,.14); band(kit,f,91.1,91.35,.1); band(kit,f,92.1,92.3,.12); band(kit,f,92.3,92.75,.3); for(const u of !k ? [1.9,4.6,7.25,9.85] : k===4 ? [1.25,3.7,6.15,8.75] : k===1 ? [2.16,4.6] : k===3 ? [1.95,4.35] : [1.93]) { kit.material='iron'; for(const y of [88.5,88.95]) f.block(u-.5,u+.5,y,y+.035,.03,.07); if(!detail) for(let a=u-.48;a<u+.5;a+=.12) f.block(a,a+.018,88.5,88.95,.04,.06); kit.material=STONE; f.block(u-.16,u+.16,90.72,90.98,0,.14); } } }});
+sheets.set(503827751,corner1977('yellow'));
+/** The paint of about 1960: 1977 pink between white stone with white windows (slides arquin-24624 of 1951-53, commons-123 of 1962), 2185 white, its corner too, with a red-brown door (arquin-24625, commons-126 of 1968). */
+const past:typeof sheets=new Map([[503827751,corner1977('rose','white')],[1550382415,house2185('white',{wall:'limeOld',trim:'white',door:'doorMaroon'},'limeFaint','white')]]);
 
 export const herculano560Seeds=[...sheets.keys()];
 export const herculano560=(h:House,look:Look):Look=>{
-  const sheet=sheets.get(h.seed), b=bodies.get(h.seed);
+  const sheet=(h.drawnAs ? past.get(h.seed) : undefined) ?? sheets.get(h.seed), b=bodies.get(h.seed);
   if(!sheet || !h.outline || (b && !h.lidar)) return look;
   // The storeys end where the eaves of the surveyed roof are.
   const all=sum(look.floors), ups=(sheet.over ?? []).map(y=>y-h.floor), from=[0,...ups], floors=b ? b.storeys.map((y,i)=>i ? y : y+b.was-h.floor) : !sheet.over ? [...look.floors] : from.map((y,i)=>(from[i+1] ?? all)-y);

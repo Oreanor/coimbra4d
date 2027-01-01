@@ -10,6 +10,8 @@ import { cruzSites } from '../../lib/town/monuments/cruzSites.ts';
 import { astoriaSites } from '../../lib/town/monuments/astoriaSites.ts';
 import { novaSites } from '../../lib/town/monuments/novaSites.ts';
 import { sofiaSites } from '../../lib/town/monuments/sofiaSites.ts';
+import { novoSites } from '../../lib/town/monuments/novoSites.ts';
+import { loiosSites } from '../../lib/town/monuments/loiosSites.ts';
 
 export function restore(town: TownData) {
   fitAltaLanes(town);
@@ -46,6 +48,8 @@ export function restore(town: TownData) {
   cruzSites(town);
   novaSites(town);
   sofiaSites(town);
+  novoSites(town);
+  loiosSites(town);
   astoriaSites(town);
   // From the garden end towards the castle the retaining wall rises.
   // A constant 5.5 m above the DEM sealed the entire two-storey loggia.

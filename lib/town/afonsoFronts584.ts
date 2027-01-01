@@ -5,6 +5,7 @@ import { curved, dress, moved } from './castro479.ts';
 import { d, roll, w } from './flores483.ts';
 import { face, sheet, type Sheet, type Wall } from './carmo505.ts';
 import { balcony, border, box, free, garage, light, lip, niche, raked, ribs } from './junqueiroFronts533.ts';
+import { afonso584House } from './afonso584.ts';
 
 // The fronts of Rua Dom Afonso Castelo Branco, 2026: Street View of June and September 2026.
 // Openings measured on the pictures, metres along the wall from its left end and over the floor of the house. Advertising and names are left out.
@@ -105,7 +106,7 @@ const sheets:Record<number,(h:House)=>Sheet>={
   775762691:h=>{
     const k=1.37,us=[[1.65,3.2],[3.75,5.35],[8.85,10.4],[11,12.55]] as const,sills=[4.6,7.47,10.33,13.2].map(v=>v+k),drops=[[.55,.7,1,.8],[1,.35,.75,1],[.4,.45,.35,.45],[.45,.5,.6,1]];
     return {floors:[3.6+k,2.87,2.87,2.87,2.24],
-      rows:{0:[[{u:3,half:2.9,y0:0,y1:2.85+k,pane:'dark',own:true,through:true},...[9.62,11.75].map(u=>w(u,.75,1.7+k,2.75+k,{pane:'plain',grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))],
+      rows:{0:[[{u:3,half:2.9,y0:0,y1:2.85+k,pane:'dark',own:true,through:true},...[9.62,11.75].map(u=>w(u,.75,1.7+k,2.75+k,{grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))],
         3:[[],[],[],[w(4.5,.42,10.4+k,11.4+k)],[w(4.5,.42,13.25+k,14.2+k)]]},
       look:{wall:'mosaicPearl',band:BAND,wide:0},
       draw:({wall,y,detail})=>{ const f=wall(0),l=f.l,s=wall(3),{kit}=f;
@@ -130,7 +131,7 @@ const sheets:Record<number,(h:House)=>Sheet>={
   1084742124:h=>{
     const us=[[1.5,3.05],[3.65,5.17],[8.5,10.03],[10.6,12.15]] as const,sills=[5.1,7.97,10.85,13.7],drops=[[.1,.75,1,1],[.9,1,1,.3],[1,.6,1,.8],[.5,.8,.4,1]];
     return {floors:[4.1,2.87,2.88,2.85,2.25],
-      rows:{0:[[...lights(us.slice(0,2),2.23,1.05,[1]),niche(6.62,.5,1.05,3.3,.5),...[9.27,11.38].map(u=>w(u,.75,2.3,3.28,{pane:'plain',grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))]},
+      rows:{0:[[...lights(us.slice(0,2),2.23,1.05,[1]),niche(6.62,.5,1.05,3.3,.5),...[9.27,11.38].map(u=>w(u,.75,2.3,3.28,{grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))]},
       look:{wall:'mosaicUmber',band:BAND,wide:0},
       draw:({wall,y,detail})=>{ const f=wall(0),l=f.l;
         tiled(f,y,{us,sills,field:[5.17,8.5],ends:[1.45,12.2],panel:'mosaicMist',low:4,top:14.75,band:[3.35,4.05]},detail);eave(f,h.lidar!.eaves-.02);
@@ -176,8 +177,8 @@ const sheets:Record<number,(h:House)=>Sheet>={
     const us=[[1.9,3.55],[4.2,5.78],[9.5,11.1],[11.75,13.35]] as const,sills=[5.28,8.13,10.98,13.8],drops=[[.6,.65,1,1],[.65,.6,.5,1],[1,.9,1,.8],[.7,.9,1,1]];
     const side=[[4.5,5.85],[7.35,8.7],[9.65,11.15],[13.05,14.6],[15.2,16.7]] as const;
     return {floors:[4.25,2.86,2.85,2.85,2.29],
-      rows:{0:[[...lights(us.slice(0,2),2.4,1.22,[1,.1]),niche(7.82,.52,1.2,3.55,.35),...[10.3,12.55].map(u=>w(u,.78,2.45,3.6,{pane:'plain',grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))],
-        1:[[w(8,.25,2.95,3.5,{pane:'dark'}),w(10.4,.25,2.95,3.5,{pane:'dark'}),...[13.8,15.95].map(u=>w(u,.6,2.85,3.6,{pane:'plain',grid:[2,1]}))],...[5.3,8.15,11,13.85].map((s,i)=>lights(side,s,1.05,drops[(i+1)%4]))]},
+      rows:{0:[[...lights(us.slice(0,2),2.4,1.22,[1,.1]),niche(7.82,.52,1.2,3.55,.35),...[10.3,12.55].map(u=>w(u,.78,2.45,3.6,{grid:[2,1]}))],...sills.map((s,i)=>lights(us,s,1.05,drops[i]))],
+        1:[[w(8,.25,2.95,3.5,{pane:'dark'}),w(10.4,.25,2.95,3.5,{pane:'dark'}),...[13.8,15.95].map(u=>w(u,.6,2.85,3.6,{grid:[2,1]}))],...[5.3,8.15,11,13.85].map((s,i)=>lights(side,s,1.05,drops[(i+1)%4]))]},
       look:{wall:'mosaicTaupe',band:BAND,wide:0},
       draw:({wall,y,detail})=>{ const f=wall(0),g=wall(1);
         tiled(f,y,{us,sills,field:[5.78,9.5],ends:[1.85,13.4],panel:'mosaicStraw',low:4.1,top:14.85,band:[3.6,4.15]},detail);eave(f,h.lidar!.eaves);
@@ -267,8 +268,8 @@ const sheets:Record<number,(h:House)=>Sheet>={
     const west=rows([2.05,5.85,8.65,12.15],[[.1,.7,.2,.15],[.8,0,0,.3],[1,.3,.6,1]]),south=rows([1.83,5.25,8.1,11.3],[[.2,.15,.1,.6],[.8,0,0,.5],[.9,1,.4,.7]]),W=14.26-.45,lens=[2,4,6].map(e=>Math.hypot(ring[e+1][0]-ring[e][0],ring[e+1][1]-ring[e][1]));
     const swap=(list:Hole[],us:readonly number[],y0:number)=>list.map(o=>us.includes(o.u) ? door(o.u,y0) : o);
     return {floors:[2.25+k,2.87,2.9,4.28],
-      rows:{0:[[w(12.35,.65,.55+k,1.6+k,{pane:'plain',grid:[2,1]})],west[0],swap(west[1],[5.85,8.65],5.12),west[2]],
-        8:[[1.83,5.25,8.1,11.3].map(u=>w(u-.45,.48,.9+k,1.62+k,{pane:'plain',grid:[2,1]})),south[0].map(o=>({...o,u:o.u-.45})),swap(south[1],[5.25,8.1],5.12).map(o=>({...o,u:o.u-.45})),south[2].map(o=>({...o,u:o.u-.45}))],
+      rows:{0:[[w(12.35,.65,.55+k,1.6+k,{grid:[2,1]})],west[0],swap(west[1],[5.85,8.65],5.12),west[2]],
+        8:[[1.83,5.25,8.1,11.3].map(u=>w(u-.45,.48,.9+k,1.62+k,{grid:[2,1]})),south[0].map(o=>({...o,u:o.u-.45})),swap(south[1],[5.25,8.1],5.12).map(o=>({...o,u:o.u-.45})),south[2].map(o=>({...o,u:o.u-.45}))],
         ...Object.fromEntries([2,4,6].map((e,i)=>{ const m=lens[i]/2;return [e,[i===1 ? [d(m,.52,1.8+k,{colour:'ironGreen',blind:true,y0:-.45+k,own:true})] : [w(m,.4,.75+k,1.55+k,{pane:'plain'})],[blind(m,half,3.3+k,4.3+k,i===1 ? .1 : .35)],[door(m,5.12)],[door(m,8.02)]]]; })),
         13:[[],[w(7.65,half,3.3+k,4.27+k,{grid:[2,2]})],[blind(7.65,half,6.2+k,7.2+k,.15)],[blind(7.65,half,9.1+k,10.1+k,.1)]],1:[[],[],[],[]],3:[[],[],[],[]],5:[[],[],[],[]],7:[[],[],[],[]]},
       look:{wall:'limeOld',band:'limeTan',wide:.15},
@@ -297,7 +298,7 @@ const sheets:Record<number,(h:House)=>Sheet>={
         for(const [q,u] of [[f,f.l-.12],[s,.14],[f,.1],[s,s.l-.1]] as const) pipe(q,'ironGreen',u,v-.6,top-.3); }};
   },
   // 3261, the store beside the yard. A low front under a thick lip of concrete, two long lights.
-  1312303341:()=>({floors:[3.8],rows:{0:[[w(2.09,.49,2.9,3.47,{pane:'plain',grid:[2,1]}),w(4.11,.51,2.9,3.47,{pane:'plain',grid:[2,1]})]]},look:{wall:'limeCream',band:'limeTan',wide:.06},
+  1312303341:()=>({floors:[3.8],rows:{0:[[w(2.09,.49,2.9,3.47,{grid:[2,1]}),w(4.11,.51,2.9,3.47,{grid:[2,1]})]]},look:{wall:'limeCream',band:'limeTan',wide:.06},
     draw:({wall,y})=>{ const f=wall(0),l=f.l;
       box(f,ROUGH,[0,l,y-1.5,y+2.06,0,.06]);box(f,'limeTan',[0,l,y+2.06,y+2.18,0,.1]);free(f,'concrete',[-.15,l+.05,y+3.53,y+3.86,-.3,.32]); }}),
   // 2020, nº 8. Grey plaster over a foot of hewn stone, windows in rough stone frames, balconies of iron; the blind end is a wall with windows now.
@@ -345,7 +346,7 @@ const sheets:Record<number,(h:House)=>Sheet>={
       free(f,'limeTan',[0,1,v+2.3,v+3.2,-.35,.05],[3.6,l,v+2.3,v+3.3,-.35,.05]);rail(f,1,3.6,v+2.4,v+3.05,-.1,detail,'iron',.14);
       box(f,'limeSand',[0,l,v+2.22,v+2.34,0,.09]);if(detail<2) free(f,'terracotta',[1.5,1.75,v+2.36,v+2.58,-.45,-.22],[2.5,2.78,v+2.36,v+2.6,-.48,-.22]); }}; },
   // 5983. A garage in orange plaster with one storey over it, white bands, a garden and bamboo on the roof.
-  3769386:()=>{ const k=.5;return {floors:[2.85+k,2.9],rows:{0:[[{...niche(4.77,1.27,.05,2.35+k,.35),walk:'limeSand'}],[1.765,4.675].map(u=>w(u,1.015,3.95+k,5.45+k,{pane:'plain',grid:[2,1],frame:'slateDark'}))]},look:{wall:'limeOchre',band:'limeOchre',wide:0,frame:'slateDark'},
+  3769386:()=>{ const k=.5;return {floors:[2.85+k,2.9],rows:{0:[[{...niche(4.77,1.27,.05,2.35+k,.35),walk:'limeSand'}],[1.765,4.675].map(u=>w(u,1.015,3.95+k,5.45+k,{grid:[2,1],frame:'slateDark'}))]},look:{wall:'limeOchre',band:'limeOchre',wide:0,frame:'slateDark'},
     draw:({wall,y,detail})=>{ const f=wall(0),e=wall(1),v=y+k,l=f.l,O='limeOchre';
       box(f,'white',[0,l,v+2.75,v+2.9,0,.05]);box(f,O,[.4,2.98,v+3.5,v+3.8,0,.2],[3.35,6.05,v+3.5,v+3.8,0,.2]);
       // The wall goes up before the garden as a breast.
@@ -368,8 +369,8 @@ const sheets:Record<number,(h:House)=>Sheet>={
       for(const [p,q] of [[spot(f,-23.1,.6),spot(f,-17.45,.3)],[spot(f,-23.2,-.9),spot(f,-23.4,.2)]] as const) { const w2=along(f,p,q),len=w2.l;
         const band=(m:string,y0:number,y1:number,d0:number,d1:number)=>{ f.kit.material=m;slab(w2,0,len,y0,y1,d0,d1); };band('limeCream',y+.2,y+3.45,-.28,0);band('limeTan',y+3.45,y+3.53,-.32,.04);slats(w2,.08,len-.08,y+3.53,y+4.7,-.13,detail); } }}),
   // 7580. The white end of the villa over its garden: a loggia with a guard of glass, an open frame on the roof.
-  1367600575:()=>({floors:[3.2,2.7,2.7,2.55],rows:{0:[[],[w(2.6,.7,3.3,5.5,{pane:'plain',grid:[2,1],frame:'slateDark'})],[w(1.35,.75,6.05,8.2,{pane:'plain',grid:[2,1],frame:'slateDark'})],[w(2.9,.55,8.75,10.7,{pane:'plain',grid:[1,1],frame:'slateDark'})]],
-      1:[[],[w(3.2,1.4,3.3,5.5,{pane:'plain',grid:[3,1],frame:'slateDark'})],[w(3.2,1.4,6.05,8.2,{pane:'plain',grid:[3,1],frame:'slateDark'})],[w(3.2,1.1,8.75,10.7,{pane:'plain',grid:[2,1],frame:'slateDark'})]]},look:{wall:'limeOld',band:'limeOld',wide:0,frame:'slateDark'},
+  1367600575:()=>({floors:[3.2,2.7,2.7,2.55],rows:{0:[[],[w(2.6,.7,3.3,5.5,{grid:[2,1],frame:'slateDark'})],[w(1.35,.75,6.05,8.2,{grid:[2,1],frame:'slateDark'})],[w(2.9,.55,8.75,10.7,{pane:'plain',grid:[1,1],frame:'slateDark'})]],
+      1:[[],[w(3.2,1.4,3.3,5.5,{grid:[3,1],frame:'slateDark'})],[w(3.2,1.4,6.05,8.2,{grid:[3,1],frame:'slateDark'})],[w(3.2,1.1,8.75,10.7,{grid:[2,1],frame:'slateDark'})]]},look:{wall:'limeOld',band:'limeOld',wide:0,frame:'slateDark'},
     draw:({wall,y})=>{ const f=wall(0),l=f.l;
       box(f,'white',[.2,2.5,y+5.85,y+6.03,0,.95]);f.kit.material='glassFrost';free(f,'glassFrost',[.25,2.45,y+6.05,y+7.05,.88,.92],[.25,.29,y+6.05,y+7.05,0,.88],[2.41,2.45,y+6.05,y+7.05,0,.88]);
       free(f,'slateDark',[-.04,l+.04,y+11.15,y+11.27,-.3,.05]); }}),
@@ -381,7 +382,8 @@ const ordered=(h:House):Sheet|undefined=>{ const s=sheets[h.seed]?.(h);return s 
 /** The openings as measured, by wall and storey: for the test and for the next hand. */
 export const afonsoOpenings584=(h:House):Record<number,(Hole[]|undefined)[]>|undefined=>ordered(h)?.rows;
 export const afonso584=(h:House,look:Look):Look=>{
-  const own=h.front || !h.lidar ? undefined : ordered(h);
+  // Whoever asks for the colours alone brings the house as the map has it, before its walls are corrected.
+  const g=afonso584House(h),own=h.front || !h.lidar ? undefined : ordered(g);
   if(!own) return look;
-  return {...dress(h,look,sheet(h,own)),measuredStoreys:true,seam:undefined,parapet:undefined};
+  return {...dress(g,look,sheet(g,own)),measuredStoreys:true,seam:undefined,parapet:undefined};
 };

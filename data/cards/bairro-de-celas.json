@@ -1,0 +1,185 @@
+{
+ "id": "bairro-de-celas",
+ "kind": "other",
+ "name": {
+  "en": "Celas housing estate",
+  "pt": "Bairro de Celas",
+  "ru": "Квартал Селаш"
+ },
+ "also": [
+  "Bairro das Sete Fontes",
+  "Bairro Económico de Celas"
+ ],
+ "at": [
+  -8.41111,
+  40.21857
+ ],
+ "atSure": "sure",
+ "stands": "altered",
+ "from": 1947,
+ "short": {
+  "en": "A hundred small homes for families whose houses in the upper town were pulled down for the new University.",
+  "pt": "Cem pequenas casas para famílias cujas moradas na Alta foram demolidas para fazer a nova Universidade.",
+  "ru": "Сто маленьких квартир для семей, чьи дома в верхнем городе снесли ради нового университета."
+ },
+ "life": [
+  {
+   "year": 1944,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "ramos",
+    "blog"
+   ],
+   "text": {
+    "en": "In November the city is allowed to borrow money for homes for the people of the upper town, the Alta.",
+    "pt": "Em novembro a câmara é autorizada a pedir um empréstimo para fazer casas para a gente da Alta.",
+    "ru": "В ноябре городу разрешают взять заём на дома для жителей верхнего города, Алты."
+   }
+  },
+  {
+   "year": 1945,
+   "what": "founded",
+   "sure": "document",
+   "src": [
+    "ramos"
+   ],
+   "master": "Cottinelli Telmo",
+   "text": {
+    "en": "The city takes a piece of land by the Sete Fontes road. The plan is by the architect who is also building the new University.",
+    "pt": "O município expropria um terreno junto à estrada das Sete Fontes. O projeto é do arquiteto que dirige também as obras da nova Universidade.",
+    "ru": "Город забирает участок у дороги к Сете-Фонтеш. Проект делает тот же архитектор, который строит новый университет."
+   }
+  },
+  {
+   "year": 1947,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "blog",
+    "ramos"
+   ],
+   "text": {
+    "en": "The estate is finished in October, for a hundred families. In December it gets its present name.",
+    "pt": "O bairro fica pronto em outubro, para cem famílias. Em dezembro recebe o nome atual.",
+    "ru": "В октябре квартал на сто семей готов. В декабре он получает нынешнее имя."
+   }
+  },
+  {
+   "year": 2009,
+   "what": "rebuilt",
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "master": "Nuno Morais",
+   "text": {
+    "en": "The city begins to put up new houses in place of the old ones, many of them with an upper floor.",
+    "pt": "A câmara começa a fazer casas novas no lugar das antigas, muitas delas com mais um andar.",
+    "ru": "Город начинает ставить на месте старых домов новые, многие уже с верхним этажом."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1945,
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "who": {
+    "en": "The city of Coimbra",
+    "pt": "A Câmara Municipal de Coimbra",
+    "ru": "Муниципалитет Коимбры"
+   },
+   "how": {
+    "en": "The families pay rent, as they always have.",
+    "pt": "As famílias pagam renda, como sempre pagaram.",
+    "ru": "Семьи платят за жильё аренду, как и с самого начала."
+   }
+  }
+ ],
+ "today": {
+  "year": 2018,
+  "sure": "scholar",
+  "src": [
+   "ramos"
+  ],
+  "text": {
+   "en": "Forty-six homes have been built anew, eighteen old ones are lived in, and thirty-six stand empty.",
+   "pt": "Quarenta e seis casas foram reconstruídas, dezoito das antigas têm moradores e trinta e seis estão vazias.",
+   "ru": "Сорок шесть квартир построили заново, в восемнадцати старых живут, тридцать шесть пустуют."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "text": {
+    "en": "The streets here are called after streets that are no more: Rua Larga, Rua do Castelo, Rua do Marco da Feira. The people lost them and took the names along.",
+    "pt": "As ruas daqui têm nomes de ruas que já não existem: Rua Larga, Rua do Castelo, Rua do Marco da Feira. As pessoas perderam-nas e trouxeram os nomes.",
+    "ru": "Улицы здесь названы в честь исчезнувших: Руа-Ларга, Руа-ду-Каштелу, Руа-ду-Марку-да-Фейра. Люди лишились их и забрали с собой имена."
+   }
+  },
+  {
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "text": {
+    "en": "One of the first to live here remembered the mud. They carried a brush in the pocket and cleaned their shoes when they reached the paved street in Celas.",
+    "pt": "Um dos primeiros moradores lembrava-se da lama. Levavam uma escova no bolso e limpavam os sapatos quando chegavam a Celas.",
+    "ru": "Один из первых жителей помнил здешнюю грязь. Они носили в кармане щётку и чистили ботинки, когда добирались до Селаша."
+   }
+  }
+ ],
+ "told": {
+  "en": "In the 1940s the State cleared the top of the hill for the new University. Whole streets were taken down in a few years. The people of that old quarter are called Salatinas, and they were sent out of the town, to a field by the Sete Fontes road. A hundred homes were waiting, all of one floor, with a tiled roof, a sash window and a small yard. They had light and running water, which not every house in the Alta had. But there was no paved road, only a farm on every side, and to reach Celas one went on foot. People had brought their old closeness with them, and they kept it. With the years each family changed its house in its own way.",
+  "pt": "Nos anos quarenta o Estado limpou o alto da colina para fazer a nova Universidade. Ruas inteiras foram abaixo em poucos anos. À gente desse bairro antigo chamam Salatinas, e mandaram-na para fora da cidade, para um campo junto à estrada das Sete Fontes. Esperavam-na cem casas, todas de um só piso, com telhado de telha, janela de guilhotina e um pequeno quintal. Tinham luz e água canalizada, o que na Alta nem todas tinham. Mas não havia estrada alcatroada, só uma quinta a toda a volta, e até Celas ia-se a pé. As pessoas tinham trazido da Alta a antiga cumplicidade e guardaram-na. Com os anos cada família mudou a casa à sua maneira.",
+  "ru": "В 1940-х годах государство расчистило вершину холма под новый университет. За несколько лет снесли целые улицы. Жителей того старого квартала зовут салатинаш, и их отправили за город, в поле у дороги к Сете-Фонтеш. Там ждали сто квартир, все в один этаж, под черепицей, с подъёмным окном и маленьким двориком. В них были свет и водопровод, а в Алте они были не у всех. Но не было мощёной дороги, вокруг лежала одна кинта, и до Селаша ходили пешком. Люди привезли с собой прежнюю близость и сохранили её. С годами каждая семья переделывала дом по-своему."
+ },
+ "looks": [
+  {
+   "from": 1947,
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "text": "Rows and pairs of small houses of one floor on a plain grid of streets, tiled roofs, wooden sash windows, doors straight on the street, a yard of about 20 square metres behind. Two types, with two and with three bedrooms, fifty of each."
+  },
+  {
+   "from": 2009,
+   "sure": "scholar",
+   "src": [
+    "ramos"
+   ],
+   "text": "New houses on the same plots, sixty-seven planned with two floors and the rest with one, no longer simple rectangles in plan; old ones between them changed by annexes, walls, other colours and window frames."
+  }
+ ],
+ "open": [
+  "The drawings of 1947 in the dissertation are the author's reconstruction, the project itself was not found.",
+  "The first plan spoke of houses that could be taken apart; why solid ones were built is not known.",
+  "The state of the houses after 2018."
+ ],
+ "sources": [
+  {
+   "id": "ramos",
+   "author": "Maria João Ramos",
+   "title": "Identidade e Memória: o Bairro Económico de Celas, Coimbra, dissertation in architecture, University of Porto",
+   "year": 2018,
+   "page": "pp. 101-103, 113, 124, 135 and the interview, pp. 202-204",
+   "read": "pages",
+   "file": "library/coimbra/dissertations/world-239k/bairro-de-celas-2018.pdf"
+  },
+  {
+   "id": "blog",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: Demolição da Alta Coimbra e os Salatinas (after J. M. A. Silva, Actas do 2.º Encontro sobre a Alta de Coimbra, 1995, pp. 163-174)",
+   "url": "https://arquivo.pt/noFrame/replay/20250904011709/https://acercadecoimbra.blogs.sapo.pt/coimbra-demolicao-da-alta-coimbra-e-os-401449",
+   "read": "whole",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-demolicao-da-alta-coimbra-e-os-401449.html"
+  }
+ ]
+}

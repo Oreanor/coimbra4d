@@ -1,6 +1,7 @@
 import type { Ground } from '../city.ts';
-import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
+import { multipartCast } from './bronze.ts';
+import { lettersCast } from './lettersCast.ts';
 import { facade, front, steps, v3, window, type Row } from './modernParts.ts';
 
 // Faculdade de Letras. CMC 2024 / DGT, survey of 1966 and built elevations by Novais & Bramão.
@@ -8,17 +9,44 @@ import { facade, front, steps, v3, window, type Row } from './modernParts.ts';
 const skin = { wall: 'marble', trim: 'stone', roof: 'tile' };
 const rows = [-1.9, 2.4, 6.7, 11].map((y) => window(y, 2.45, 0.97, { bars: [3, 2], frame: 0.1, deep: true }));
 
-export const letters: Builder = (kit, _it, ground, detail) => {
+/**
+ * Eloquence, philosophy, history and poetry by Salvador Barata Feyo, from the left as one faces the front: where each stands along it, by the LiDAR of 2024.
+ * The figures are scripts/town/letters-statues.py; see dossiers/letters-statues.md. The pedestals stand in the flight of steps.
+ */
+export const ORATORS = [
+  [-19, 'demosthenes'],
+  [-5.2, 'aristotle'],
+  [8.5, 'thucydides'],
+  [21.8, 'sappho'],
+] as const;
+export const PEDESTAL = { out: 9.25, half: 0.54, deep: 0.515, top: 2.46, foot: 2.58 } as const;
+const casts = ORATORS.map(([, who]) => multipartCast([lettersCast[who], lettersCast[`${who}Head`], lettersCast[`${who}Far`], lettersCast[`${who}Mass`]]));
+
+function orators(kit: MeshKit, detail: Detail, year: number) {
+  const { out, half, deep, top, foot } = PEDESTAL, fresh = year <= 1960;
+  ORATORS.forEach(([x], i) => {
+    kit.material = fresh ? 'stoneAnca' : 'stoneAncaOld';
+    if (detail < 2) kit.box(x, out, -0.9, 0.78, half - 0.04, deep - 0.04);
+    kit.box(x, out, detail < 2 ? 0.78 : -0.9, top, half, deep, [true, true]);
+    casts[i](kit, v3(x, foot, out), detail, fresh ? 'carvedAncaPale' : 'carvedAncaGrey');
+  });
+}
+
+export const letters: Builder = (kit, _it, ground, detail, year) => {
   const walls = facades(kit, ground, detail);
   const surfaces = roofSurfaces(kit);
   entrance(kit, ground, detail);
-  courtyard(walls);
+  orators(kit, detail, year);
+  courtyard(walls, detail);
   wings(kit, detail, walls, surfaces);
   auditorium(kit, detail, walls, surfaces);
   if (detail !== 2) roofLights(kit, detail, surfaces);
 };
 
 function facades(kit: MeshKit, ground: Ground, detail: Detail) {
+  /** The back of the parapet, over the gutter of the roof behind it. */
+  const behind = (face: ReturnType<typeof facade>, w: number, d: number, top: number) =>
+    kit.quad(face.at(0, 14, d), face.at(w, 14, d), face.at(w, top, d), face.at(0, top, d), face.out.clone().negate());
   const wall = (
     x: number,
     z: number,
@@ -35,7 +63,8 @@ function facades(kit: MeshKit, ground: Ground, detail: Detail) {
     if (detail === 2) {
       // The remote silhouette follows the surveyed wall and every change of roof.
       kit.material = skin.wall;
-      face.panel(0, w, low, h, 0);
+      // without its parapet, whose back would be open over the roof
+      face.panel(0, w, low, h === 14.55 ? 14.07 : h, 0);
       if (n > 1 && lights.length && w > 8) {
         kit.material = 'glass';
         for (const row of lights)
@@ -47,7 +76,10 @@ function facades(kit: MeshKit, ground: Ground, detail: Detail) {
     kit.material = skin.trim;
     if (!detail) face.block(0, w, h - 0.24, h, 0, 0.26);
     else if (h !== 14.55) face.panel(0, w, h - 0.24, h, 0.02);
-    if (h === 14.55) face.block(0, w, h - 0.6, h + 0.17, -0.55, 0.16);
+    if (h === 14.55) {
+      face.block(0, w, h - 0.6, h + 0.17, -0.55, 0.16);
+      behind(face, w, -0.55, h + 0.17);
+    }
     return face;
   };
   const blank = (x: number, z: number, endX: number, endZ: number, h: number, low = -17) =>
@@ -138,32 +170,33 @@ function entrance(kit: MeshKit, ground: Ground, detail: Detail) {
   f.block(centre - span - 0.62, centre + span + 0.62, 5.35, 6.04, -0.85, 0.82);
   f.block(centre - span - 0.83, centre + span + 0.83, 6.04, 6.2, -0.85, 1.04);
   kit.material = 'paving';
-  steps(f, centre, 22.4, 0.86, ground, detail, { landing: 5.2, spread: false, apron: 4 });
+  // The platform is level to 8.85 m from the front; its flight runs between the outer pedestals, beyond them it ends in a low rough wall.
+  const [first, last] = [ORATORS[0][0] - PEDESTAL.half, ORATORS[3][0] + PEDESTAL.half];
+  steps(f, (first + last) / 2, (last - first) / 2, 0.86, ground, detail, { landing: 8.85, spread: false, apron: 4 });
+  for (const [a, b] of [[-21.6, first], [last, 27.3]]) {
+    kit.material = 'paving';
+    f.block(a, b, -0.9, 0.86, 0, 8.85);
+    kit.material = 'rough';
+    f.block(a, b, -0.9, 0.93, 8.85, 9.4);
+  }
+  kit.material = 'paving';
   steps(f, centre, 9.25, base, () => 0.86, detail, { landing: 1.55 });
   f.block(centre - 9.25, centre + 9.25, 0.84, base, -0.86, 0.01);
-  for (const u of [-20.25, -7.2, 7.2, 20.25]) {
-    const x = centre + u;
-    kit.material = 'stone';
-    kit.box(x, 6, -3, 2.52, 0.83, 0.83);
-    kit.box(x, 6, 2.52, 2.66, 0.91, 0.91);
-    kit.material = 'marble';
-    robed(kit, x, 6, 2.66, 3.55, detail);
-  }
 }
 
-function courtyard({ wall, blank }: Walls) {
+function courtyard({ wall, blank }: Walls, detail: Detail) {
   blank(-24, -8.25, -24, 0, 19.5);
   blank(27.5, 0, 27.5, -12.7, 19.5);
-  blank(-24, -12.7, -24, -8.25, 19.5, 14.5);
-  blank(-12.6, -12.7, -24, -12.7, 19.5, 14.5);
-  blank(-12.6, -18.2, -12.6, -12.7, 19.5, 14.5);
-  blank(27.5, -12.7, 16.75, -12.7, 19.5, 14.5);
-  wall(16.75, -12.7, 16.75, -18.2, 19.5, 1, rows, 14.5, false);
+  blank(-24, -12.7, -24, -8.25, 19.5, 13.9);
+  blank(-12.6, -12.7, -24, -12.7, 19.5, 13.9);
+  blank(-12.6, -18.2, -12.6, -12.7, 19.5, 13.9);
+  blank(27.5, -12.7, 16.75, -12.7, 19.5, 13.9);
+  wall(16.75, -12.7, 16.75, -18.2, 19.5, 1, rows, 13.9, false);
   wall(16.75, -18.2, -12.6, -18.2, 19.5, 9, [...rows, window(15.6, 1.6, 0.72)], 9, false);
   blank(16.75, -18.2, 9.5, -18.2, 9);
   blank(-5.4, -18.2, -12.6, -18.2, 9);
   // Courtyard wings, basement lights exposed on the falling north side.
-  blank(27.5, -12.7, 27.4, -12.7, 14.55);
+  if (detail !== 2) blank(27.5, -12.7, 27.4, -12.7, 14.55);
   wall(-28, -8.25, -24, -8.25, 14.55, 1);
   wall(-28, -43.65, -28, -8.25, 14.55, 11);
   wall(27.4, -12.7, 27.4, -47.6, 14.55, 11);
@@ -230,7 +263,12 @@ function wings(kit: MeshKit, detail: Detail, { wall, blank }: Walls, { point, ro
     [16.2, -18.2, 16.75, -11.99],
     [-12.1, -18.2, 16.2, -17.65],
   ]) {
-    if (detail === 2) rect(x0, z0, x1, z1, 19.5);
+    // Afar the coping slopes down to the roof, so that no parapet is open at its back.
+    if (detail === 2) {
+      const across = x1 - x0 < z1 - z0, rise = (x: number, z: number) =>
+        (across ? x === (x0 < 1.75 ? x0 : x1) : z === (z1 === 0 ? z1 : z0)) ? 19.5 : e;
+      roof([x0, z0, rise(x0, z0)], [x1, z0, rise(x1, z0)], [x1, z1, rise(x1, z1)], [x0, z1, rise(x0, z1)]);
+    }
     else kit.box((x0 + x1) / 2, (z0 + z1) / 2, e - 0.03, 19.5, (x1 - x0) / 2, (z1 - z0) / 2, [false, true]);
   }
   kit.material = 'tile';
@@ -252,8 +290,11 @@ function wings(kit: MeshKit, detail: Detail, { wall, blank }: Walls, { point, ro
   roof([-28, -43.65, y], [-28, -8.25, y], [-20.6, -15.65, ridge], west, [-24.4, -49.65, 17.1]);
   roof([-28, -8.25, y], [-13.6, -8.25, y], [-20.6, -15.65, ridge]);
   roof([-20.6, -15.65, ridge], [-13.6, -8.25, y], [-13.6, -24, y], [-20.6, -24, ridge]);
+  rect(-13.6, -18.2, -12.6, -12.7, y);
   roof([-17.6, -58.55, y], [12.4, -58.55, y], rear, [-9.65, -50.6, ridge]);
   roof([-17.6, -58.55, y], [-9.65, -50.6, ridge], west, [-17.6, -55.65, y]);
+  // The step from this roof down to the one of the reading room, seen from the west.
+  if (detail !== 2) kit.tri(point([-17.6, -58.55, y]), point(west), point([-17.6, -55.65, y]), v3(-1, 0, 0));
   roof([12.4, -58.55, y], [12.4, -61.35, y], ne, rear);
   roof([12.4, -61.35, y], [25.8, -61.35, y], ne);
   roof([25.8, -61.35, y], [25.8, -47.6, y], east, ne);

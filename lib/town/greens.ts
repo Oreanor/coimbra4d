@@ -29,6 +29,8 @@ export type Green = Years & Known & {
   turn?: number;
   /** what share of the places is planted, 0.92 if not said */
   share?: number;
+  /** every tree within its ring is on a list: what an air photograph has there as a crown is that tree again, or its shadow (crowns.ts) */
+  counted?: true;
 };
 
 export type Sown = { id: SpeciesId; x: number; y: number; size: number; /** 0..1 of a whole turn, for what has a long side */ turn?: number; /** it may stand on a pavement, or in a court */ row: boolean; green: Green };

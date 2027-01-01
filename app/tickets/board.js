@@ -184,26 +184,38 @@ function drawTree(expand){
   }).join('')||'<p class="empty">Ничего не найдено</p>';
 }
 
+// A lane lays out a hundred cards, the next hundred comes when it is scrolled down to them.
+const portion=100;
+let columns=[];
+const cards=list=>list.map(t=>'<a href="#board-'+t.id+'" class="card" title="'+esc(t.title)+'">'+
+  '<b>'+esc(t.title)+'</b><div>'+typeIcon(t)+'<span>#'+t.id+'</span>'+priorityIcon(t)+
+  '<span class="phase">'+phases[phase(t)]+'</span>'+
+  (t.comments?.length?'<span class="total">'+icon('comment')+t.comments.length+'</span>':'')+
+  (t.owner?'<span class="assignee" title="'+esc(t.owner)+'">'+avatar(t.owner)+'<span>'+esc(t.owner)+'</span></span>':'')+
+  '</div></a>').join('');
 function drawBoard(){
-  const tops=Array.from(lanes.children,c=>c.lastElementChild.scrollTop);
-  lanes.innerHTML=order.map(i=>{
-    const list=rows.filter(t=>t.state===i);
-    if(i===3&&!list.length)return '';
-    return '<div class="lane"><h3>'+dot(i)+names[i]+'<small>'+leaves(list).length+'</small></h3><div class="ticketList">'+
-      (list.map(t=>'<a href="#board-'+t.id+'" class="card" title="'+esc(t.title)+'">'+
-        '<b>'+esc(t.title)+'</b><div>'+typeIcon(t)+'<span>#'+t.id+'</span>'+priorityIcon(t)+
-        '<span class="phase">'+phases[phase(t)]+'</span>'+
-        (t.comments?.length?'<span class="total">'+icon('comment')+t.comments.length+'</span>':'')+
-        (t.owner?'<span class="assignee" title="'+esc(t.owner)+'">'+avatar(t.owner)+'<span>'+esc(t.owner)+'</span></span>':'')+
-        '</div></a>').join('')||'<p class="empty">Нет задач</p>')+'</div></div>';
-  }).join('');
-  tops.forEach((v,i)=>{if(lanes.children[i])lanes.children[i].lastElementChild.scrollTop=v});
+  const before=Array.from(lanes.children,lane=>lane.lastElementChild)
+    .map(box=>({top:box.scrollTop,shown:box.children.length}));
+  // Cancelled tickets stay off the board until the status filter asks for them.
+  columns=order.filter(i=>i!==3||$('ticketState').value==='3').map(i=>({state:i,list:rows.filter(t=>t.state===i)}));
+  lanes.innerHTML=columns.map(({state,list},i)=>
+    '<div class="lane"><h3>'+dot(state)+names[state]+'<small>'+leaves(list).length+'</small></h3><div class="ticketList">'+
+      (cards(list.slice(0,Math.max(portion,before[i]?.shown||0)))||'<p class="empty">Нет задач</p>')+'</div></div>').join('');
+  before.forEach(({top},i)=>{if(lanes.children[i])lanes.children[i].lastElementChild.scrollTop=top});
 }
+// The scroll of a lane does not bubble, so the board listens on the way down.
+lanes.addEventListener('scroll',e=>{
+  const box=e.target, list=columns[Array.from(lanes.children).indexOf(box.parentElement)]?.list;
+  if(!list||box.scrollHeight-box.scrollTop-box.clientHeight>600)return;
+  const shown=box.children.length;
+  if(shown<list.length)box.insertAdjacentHTML('beforeend',cards(list.slice(shown,shown+portion)));
+},true);
 
 function view(){
   const hash=location.hash;
-  const board=hash==='#board'||hash.startsWith('#board-');
   const figures=hash==='#stats';
+  // The planner opens on the board, the tree only by its own links.
+  const board=!figures&&!/^#(tree$|ticket-|plan-)/.test(hash);
   $('stats').hidden=!figures;
   $('statsView').setAttribute('aria-pressed',String(figures));
   if(!figures)stats.hide();

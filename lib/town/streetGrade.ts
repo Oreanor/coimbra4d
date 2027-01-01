@@ -1,4 +1,4 @@
-import { freitas, gradeRules, hillLane } from '../../cities/coimbra/streetGrades.ts';
+import { freitas, gradeHalf, gradeRules, hillLane } from '../../cities/coimbra/streetGrades.ts';
 export { hillLane };
 import type { Ground, Street, Town } from './city.ts';
 import { isRailway } from './monuments/rails.ts';
@@ -52,7 +52,7 @@ export function streetGrade(way: Street, ground: Ground, halfRoad: number) {
     const p = path.spot(i * step), at = (u: number) => ground(p.x + u * p.nx, p.z + u * p.nz);
     // Sample the strip that actually fits between the houses. A bank or
     // doorstep beyond the narrowed edge must not lift the entire street.
-    const r = room?.(i * step), mid = r?.mid ?? 0, half = halfRoad * (r?.share ?? 1);
+    const r = room?.(i * step), mid = r?.mid ?? 0, half = gradeHalf(way, halfRoad) * (r?.share ?? 1);
     const left = at(mid - half), right = at(mid + half);
     // Level to within 3% as long as that takes little fill, else with the bank.
     const slope = half > 0 ? (right - left) / (2 * half) : 0;
@@ -229,12 +229,14 @@ export function streetFloor(town: Town, ground: Ground, plots: ReadonlyMap<strin
   const stairs = new Map<Street, ReturnType<typeof stairProfile>>();
   const grades = new Map<Street, ReturnType<typeof streetGrade>>();
   const dry = waterIn(town.year) + 0.4;
+  // where the stairs of Montarroio stand as an object, one walks on its own steps (solids.ts)
+  const built = town.monuments.some((m) => m.kind === 'montarroioSteps');
   return (x: number, z: number) => {
     const plot = plots.get(keyOf(0, Math.floor(x / SIDE[0]), Math.floor(z / SIDE[0])));
     let floor: number | null = null, rank = -Infinity;
     for (const n of plot?.lines ?? []) {
       const way = town.streets[n - town.walls.length];
-      if (way?.kind === 'steps' && (way.id === 'escadas-de-montarroio' || way.id === 'azinhaga-da-praca-1444' ||
+      if (way?.kind === 'steps' && (way.id === 'escadas-de-montarroio' && !built || way.id === 'azinhaga-da-praca-1444' ||
         way.id === 'escada-porta-almedina-1395' || way.id === figStair)) {
         let flight = stairs.get(way);
         if (!flight) {

@@ -1,6 +1,5 @@
 import { congressHall } from './congressHall.ts';
 import { generalLibrary } from './generalLibrary.ts';
-import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { physicsRoof } from './altaRoofs.ts';
@@ -41,15 +40,16 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
 /**
  * faculty: the Estado Novo's blocks at the top of the stairs (Letras 1951, Biblioteca Geral 1956, Medicina 1956, Fisica e Quimica,
  * Matematica 1969), off Novais's photographs: a front of bare stone with tall lights between piers, a row of small windows over them, a
- * thin slab of a cornice; behind it lower ranges round a court. look.slab: a narrow high block, look.podium: roof height beneath it; look.statues.
+ * thin slab of a cornice; behind it lower ranges round a court. look.slab: a narrow high block, look.podium: roof height beneath it.
  * look.roof: 'tile', a low hipped roof behind the cornice, look.eaves up (then `size` counts to the ridge); 'rim': tiles only along the edge, a flat
  * middle with a skylight, one deep block (the Library). look.front 'rows': the front of Medicine, four rows of windows in a plain wall, a stair behind a tall
  * light over a door near each end. Heights and fronts of those three: the survey of 1966 in Vilas Boas 2010 (alta/1966-rua-larga-elevations-…), roofs by the
  * air views of about 1957 and 1962. Physics and Mathematics have tiles too on the air view of 1974 (alta/1974-air-view-…), Physics all its ranges at one height: look.level.
  */
 export const faculty: Builder = (kit, it, ground, detail, year) => {
-  if (it.id === 'letters' && year === 2026) return letters(kit, it, ground, detail, year);
-  if (it.id === 'general-library' && year === 2026) return generalLibrary(kit, it, ground, detail, year);
+  // of 1951 and 1956, and little changed since: the scene of 1960 has the same buildings as today's
+  if (it.id === 'letters') return letters(kit, it, ground, detail, year);
+  if (it.id === 'general-library') return generalLibrary(kit, it, ground, detail, year);
   if (it.id === 'medicine') return medicineFaculty(kit, it, ground, detail, year);
   if (it.id === 'mathematics' || it.id === 'mathematics-low') return mathematics(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
@@ -100,7 +100,6 @@ export const faculty: Builder = (kit, it, ground, detail, year) => {
     kit.material = PALE.trim; f.block(-m - 0.35, m + 0.35, h - 5, h - 4.7, 0, 0.18);
     for (const u of [-m - 0.35, m + 0.05]) f.block(u, u + 0.3, base, h - 4.7, 0, 0.18);
     kit.material = 'paving'; steps(f, 0, s * 3.2, base, ground, detail, { landing: 2.4, run: 0.4 });
-    if (look.statues !== false && w > 34) for (const u of [-m - 2.2, m + 2.2]) { kit.material = 'stone'; const p = f.at(u, 0, 2.2); kit.box(p.x, p.z, Math.min(-0.5, foot + 1), 1.6, 1, 0.8); kit.material = 'marble'; robed(kit, p.x - 0.4, p.z, 1.6, 3.6, detail); robed(kit, p.x + 0.45, p.z + 0.1, 1.6, 3.3, detail); }
   }
   // the slab of the cornice
   kit.material = PALE.trim; const e = 0.9;

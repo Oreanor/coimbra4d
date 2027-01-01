@@ -58,8 +58,8 @@ export const VOLUMES = {
   /** its southern part, which stands */
   seVelhaSacristyEnd: square('se', [5.2, -55.4, 11, -46], 12.7, 68.1),
   seVelhaTerrace: square('se', [-16.9, -21, 6.2, 9.8], 1, 62.9),
-  /** the little wax house by the south turret and the passage behind it */
-  seVelhaWaxHouse: square('se', [9.3, -11.3, 14.9, 0.3], 8.2, 63.9),
+  /** the room on the arch over the street by the south turret, the wax house, and the passage behind it */
+  seVelhaWaxHouse: square('se', [9.3, -11.3, 14.9, 0.6], 10.1, 63.9),
   /** (measured in sites/coimbra-timeline/dossiers/santa-cruz-brief.md: its own origin lies 0.49, 0.125 from this frame's) */
   santaCruz: square('cruz', [-8.75, -55.8, 9.75, 1.2], 28, 19.3),
   santaCruzRelics: square('cruz', [-8.2, -71.8, 8.5, -55.2], 27, 19.3),

@@ -1,14 +1,20 @@
 import { JOSE_FLOORS } from './monuments/joseTerrace.ts';
 import { GARDEN_FLOORS } from './monuments/ilhaGarden.ts';
+import { SE_FLOORS } from './monuments/seNovaTerrace.ts';
+import { localOf, stepsFloors, stepsSolids } from './monuments/montarroioStepsPlan.ts';
 import { FORUM_BODY, FORUM_FLOORS } from './monuments/forumLane.ts';
 import { SEBASTIAO_BEDS, SEBASTIAO_STEPS } from './monuments/suburbChapels.ts';
 import { MUSEUM_RINGS } from './monuments/museumWing.ts';
+import { EAST_ORIGIN, EAST_RINGS } from './monuments/pequenitosEastPlan.ts';
+import { PATIO_ORIGIN, PATIO_RINGS } from './monuments/pequenitosPatioPlan.ts';
+import { UPPER_RINGS } from './monuments/subRipasPlan.ts';
 import { REBUILT, ritaRings, ritaTerrace, ritaWalls, TERRACE } from './monuments/santaRitaPlan.ts';
 import { CLOISTER, DOOR, DOOR_HALF, DOOR_SILL, trindadeCeilings, trindadeFloors, trindadePiers, trindadeRings, trindadeWalls, WALK_TOP, WEST, YARD } from './monuments/trindadePlan.ts';
 import * as ARTES from './monuments/artesPlan.ts';
 import { FACE as JERONIMO_FACE, footprint as jeronimoFootprint, SETBACK } from './monuments/jeronimoPlan.ts';
 import { apronAt, apronBoxes, bedRings, bedTop, churchRings, platformRing, REBUILT as CHURCH_REBUILT, SILL, slabRing, stairAt, stairRing, STEPS as CHURCH_STEPS, stepsAt, stepsRing } from './monuments/trindadeChurchPlan.ts';
 import { houseRing } from './footprint.ts';
+import { postSolids } from './anteportas.ts';
 import { barnOutline, worksOutline } from './monuments/cruzHouses.ts';
 import { inRing } from '../../src/geometry/planar.ts';
 import { stairRooms, stairFoot, stairHeight, sides as stairSides } from './monuments/seStairs.ts';
@@ -31,6 +37,8 @@ import { isVilaMarini, mariniSolids } from './vilaMarini.ts';
 import { isMercadoLanding, mercadoWalk } from './mercadoLanding.ts';
 import { isWaterTower, waterTowerSolids } from './waterTower.ts';
 import { isHotelCanopy } from './machado529.ts';
+import { CANOPY, canopySolids, isPetrolCanopy } from './lousa553.ts';
+import { isMilagreCanopy, milagreCanopySolids, SHED8427 } from './milagreYards.ts';
 import { isForno534Open } from './forno534.ts';
 import { CEILING, CORREIOS, correiosFloors, correiosWalls, PASSAGE } from './correiosLevels.ts';
 import { privatePlan, type PrivatePlan } from './altaPrivate.ts';
@@ -49,9 +57,12 @@ import { pathOf } from './wallPath.ts';
 import { altaCourts, aroundCourts, receptionReturn } from './monuments/altaCourts.ts';
 import { sidePlan } from './monuments/militaresPlan.ts';
 import { castleRings } from './monuments/cruzTowerPlan.ts';
+import { archSolids } from './monuments/seVelhaArch.ts';
+import { complexPoint } from './monuments/medievalVolumes.ts';
 import { closeSolids } from './monuments/cruzClosePlan.ts';
 import { cuts, stair as cruzStair } from './monuments/cruzAccess.ts';
 import { gateWalks, mangaWalks, openBay, REVEAL, WALK_DEPTH } from './monuments/cruzArcades.ts';
+import { COURT, FLIGHTS, poolArms, ROUND } from './monuments/mangaFrame.ts';
 /** The walled ground before the old cathedral. */
 const SE_TERRACE = SE_SILL - 1.1;
 
@@ -166,9 +177,8 @@ function footprints(m: Monument, year = m.from): P[][] {
   if (m.id === 'marianos') return marianosOutlines(year).map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
   if (m.id === 'santa-rita') return ritaRings(year).map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
   if (m.id === 'se-velha-wax-house') {
-    // Polygon of the rounded house plus the narrower passage to the choir.
-    const front = [[9.9,-2],[11.6,.2],[14.8,-1.4],[14.8,-4.2],[9.9,-4.2]];
-    return [front.map(([x,z])=>monumentPoint(m,x-12.1,z-.3)),monumentRing(m,[-2.45,-11.6,2.8,-4.4])];
+    // On the ground there are the passage to the choir and the two sides of the arch over the street.
+    return archSolids().slice(0,3).map(s=>s.ring.map(([x,z])=>inSe(m,x,z)));
   }
   const palace = palaceParts(m.id, year);
   if (palace) return palace.map(inPalace);
@@ -234,6 +244,11 @@ function footprints(m: Monument, year = m.from): P[][] {
   if (m.kind === 'mangaRanges') return m.look?.wing === 'north'
     ? boxes(-50.1, -83.2, [[-49.8, -119.2, -43 - WALK_DEPTH, -83.2], [-57.2, -98.9, -49.2, -83.2]])
     : boxes(-24, -83.3, [[-49.8, -130.7, -2, -118.9 - WALK_DEPTH], [-4.1 + WALK_DEPTH, -119.2, 1.8, -83.3]]);
+  // the front of 1725 in its niche, the trough before it; the stairs round it are an object of their own
+  if (m.id === 'fonte-nova-steps') return boxes(0, 0, [[-3.53, -1.25, 3.53, -0.2], [-2.7, -0.6, 2.7, 1.1]]);
+  if (m.kind === 'subRipasUpper') return UPPER_RINGS.map(r => r.map(([x, z]) => monumentPoint(m, x, z)));
+  if (m.kind === 'pequenitosPatio') return PATIO_RINGS.map(r => r.map(([u, v]) => monumentPoint(m, u - PATIO_ORIGIN[0], v - PATIO_ORIGIN[1])));
+  if (m.kind === 'pequenitosEast') return EAST_RINGS.map(r => r.map(([u, v]) => monumentPoint(m, u - EAST_ORIGIN[0], v - EAST_ORIGIN[1])));
   if (m.kind === 'mangaGarden') {
     const rings: P[][] = [];
     for (const x of [-4.8, 4.8]) for (const z of [-4.8, 4.8]) {
@@ -340,6 +355,17 @@ export class Solids {
         this.add({ ring: over, low: ceiling, high: roof + 1.5, full: roof, passage: true, clearance: .05, house: h });
         continue;
       }
+      const raised = postSolids(h, town.year ?? 2026);
+      if (raised) {
+        // One walks between the posts, along the covered way.
+        const high = h.floor + h.floors * 4.2 + 6, full = h.floor + h.floors * 3.3 + 1.5;
+        this.add({ ring: raised.rooms, low: h.foot - 1, high, full, house: h });
+        for (const ring of [...raised.posts, ...raised.walls]) this.add({ ring, low: h.foot - 1, high: raised.low, full: raised.low, house: h, clearance: .05 });
+        for (const ring of raised.seats) this.add({ ring, low: h.foot - 1, high: h.floor + .8, full: h.floor + .45, house: h, clearance: .05 });
+        this.add({ ring: raised.ring, low: raised.low, high, full, house: h, passage: true, clearance: .05 });
+        terraces.push({ ring: raised.way, height: h.floor + .01 });
+        continue;
+      }
       if (h.podium != null) {
         this.add({ ring: houseRing(h), low: h.foot - 1, high: h.podium + .35, full: h.podium, house: h });
         for (const t of h.towers ?? []) {
@@ -369,6 +395,19 @@ export class Solids {
       if(isForno534Open(h,town.year??2026)) continue;
       // The hotel canopy hangs from the wall across the street: one walks under it.
       if(isHotelCanopy(h,town.year??2026)){ this.add({ring:h.outline!,low:h.floor+3.2,high:h.floor+4.2,full:h.floor+4.1,house:h,passage:true,clearance:.05}); continue; }
+      if(isMilagreCanopy(h,town.year??2026)){
+        for(const ring of milagreCanopySolids().posts)this.add({ring,low:h.foot-1,high:SHED8427.low,full:SHED8427.low,house:h,clearance:.1});
+        this.add({ring:SHED8427.ring,low:SHED8427.low-.1,high:SHED8427.high,full:SHED8427.high,house:h,passage:true,clearance:.05});
+        continue;
+      }
+      if(isPetrolCanopy(h,town.year??2026)){
+        // One walks between the pumps under the deck; the far side is a wall.
+        const w=canopySolids(h);
+        for(const ring of w.posts)this.add({ring,low:h.foot-1,high:CANOPY.soffit,full:CANOPY.soffit,house:h,clearance:.1});
+        this.add({ring:w.wall,low:h.foot-1,high:CANOPY.soffit,full:CANOPY.soffit,house:h,clearance:.1});
+        this.add({ring:h.outline!,low:CANOPY.soffit,high:CANOPY.top,full:CANOPY.top,house:h,passage:true,clearance:.05});
+        continue;
+      }
       if(isWaterTower(h,town.year??2026)){
         // An open frame: one passes between the posts, under the deck.
         const w=waterTowerSolids();
@@ -617,6 +656,12 @@ export class Solids {
       if (m.kind === 'combaChapel') for (const box of [[-2.55, 0, 2.55, 1.64], [-0.85, 1.64, 2.55, 3]] as Footprint[]) terraces.push({ ring: monumentRing(m, box), height: m.floor });
       if (m.kind === 'forumCoimbra') terraces.push(...FORUM_FLOORS);
       if (m.kind === 'joseTerrace') for (const f of JOSE_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
+      if (m.kind === 'seNovaTerrace') for (const f of SE_FLOORS) terraces.push({ ring: monumentRing(m, [...f.box]), height: m.floor + f.y });
+      if (m.kind === 'montarroioSteps') {
+        const ring = (r: P[]) => r.map(([x, z]) => monumentPoint(m, x, z));
+        for (const f of stepsFloors()) terraces.push({ ring: ring(f.ring), height: f.y, replace: true, slope: f.at && ((x, z) => f.at!(...localOf(x, z))) });
+        for (const s of stepsSolids()) this.add({ ring: ring(s.ring), low: s.low, high: s.high, full: s.high, passage: true, clearance: 0.15, surface: s.top && ((x, z) => s.top!(...localOf(x, z))) });
+      }
       if (m.kind === 'ilhaGarden') for (const f of GARDEN_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
       // madeGround draws an earth lid 2 cm above its datum, not a roof.
       if (m.kind === 'madeGround' || m.kind === 'corpoApron') terraces.push({ ring: monumentRing(m), height: m.floor + 0.02 });
@@ -644,6 +689,10 @@ export class Solids {
         }
         this.add({ ring: monumentRing(m, [-1.77, -.915, closed && (town.year ?? m.from) >= 1876 ? 0 : 1.75, -.755]), low: m.floor + (closed ? -.2 : 4.9),
           high: m.floor + 9.5, full: m.floor + 7, passage: true });
+      } else if (m.kind === 'seVelhaWaxHouse') {
+        // The street goes under the room, between the corner of the church and the house over the way.
+        for (const { ring, low, high } of archSolids()) this.add({ ring: ring.map(([x, z]) => inSe(m, x, z)), low,
+          high, full: high, passage: low > m.floor, clearance: .18 });
       } else if (m.kind === 'santaCruzWalls') {
         // Only the perimeter is solid. Leave the west entrance to the walk.
         for (const { ring, high } of closeSolids)
@@ -698,16 +747,21 @@ export class Solids {
           if (m.kind === 'mangaGarden') {
             // End the walking area at the water, leaving the raised diagonal
             // bridges and the four paths between channels clear.
-            const short = (town.year ?? m.from) >= 1957;
+            const arms = poolArms(town.year ?? m.from);
             for (const a of [-1, 1]) for (const b of [-1, 1]) {
               const pool = (x0: number, x1: number, z0: number, z1: number) => {
                 part([Math.min(a*x0, a*x1), Math.min(b*z0, b*z1)-9.7,
                   Math.max(a*x0, a*x1), Math.max(b*z0, b*z1)-9.7], -.25, 2.02, .08);
               };
-              pool(1.4, 4.1, 3.05, (short ? 13.5 : 16.5) - .35);
-              pool(3.05, (short ? 11.3 : 15.25) - .35, 1.4, 4.1);
+              pool(1.4, 4.1, 3.05, (b > 0 ? arms.west : arms.east) - .35);
+              pool(3.05, arms.south - .35, 1.4, 4.1);
             }
             part([-2.55, -12.25, 2.55, -7.15], 5.23, 12.15);
+            if ((town.year ?? m.from) >= COURT.from) {
+              // the wall to the street on both sides of the round steps, and the one under the hill behind the terrace
+              for (const [a, b] of [[COURT.east, -ROUND[0][0]], [ROUND[0][0], 14.45]]) part([COURT.north, a - 9.7, COURT.north + .5, b - 9.7], -1.2, 1.3, .2);
+              part([COURT.back, FLIGHTS[0][0] - 10, COURT.back + .5, FLIGHTS[1][1] - 9.4], 2, 7, .3);
+            }
             // The bowl is below eye height, but still stops a person walking through it.
             part([-0.8, -10.5, 0.8, -8.9], 1, 3, .32);
             for (let i = 0; i < 8; i++) {
@@ -1019,6 +1073,8 @@ export class Solids {
     return top;
   }
 }
+/** From the plan of the old cathedral to the town, by way of the room on the arch, whose own front lies a little aside. */
+const inSe = (m: Monument, x: number, z: number): P => { const o = complexPoint('seVelhaWaxHouse', m, 0, 0, 0); return monumentPoint(m, x - o.x, z - o.z); };
 /** Inverse of frameOf. Use the close-up surfaces in medievalCastle even
  * while a simpler mesh is on screen, so changing detail never moves the eye. */
 function walkableTop(m: Monument & { floor: number }) {

@@ -57,7 +57,8 @@ test('the same plot can retain a cross wall while changing use and roof', () => 
 });
 
 test('shop lights follow the wide bays and the cross wall gets no external doors', () => {
-  const h: House = {...shop,land:[0,0,2,2]};
+  // (a shop opens on a main street only: here the decumanus, too far from the forum for a portico)
+  const h: House = {...shop,at:[-165,19],land:[0,0,2,2]};
   const walls = openings(new MeshKit(),h,100);
   assert.equal(walls.length,8);
   const [ground,loft] = walls[0].floors;
@@ -67,7 +68,7 @@ test('shop lights follow the wide bays and the cross wall gets no external doors
   for (const edge of [2,4]) assert.ok(walls[edge].floors.every(row=>!row.length));
   const doors = doorways(new MeshKit(),h,100);
   assert.ok(doors.some(d=>d.front));
-  assert.ok(doors.every(d=>d.front ? Math.abs(d.z-.5)<.001 : d.z<=-h.d));
+  assert.ok(doors.every(d=>d.front ? Math.abs(Math.abs(d.z-h.at[1])-.5)<.001 : Math.abs(d.z-h.at[1])>=h.d));
 });
 
 test('the same main roofs and open patios survive all viewing distances', () => {

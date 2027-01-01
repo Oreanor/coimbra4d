@@ -4,7 +4,7 @@
   "name": {"en":"Cross of Celas","pt":"Cruz de Celas","ru":"Крест Селаша"},
   "at": [-8.413417, 40.213455],
   "atSure": "about",
-  "of": ["cruz-de-celas-old"],
+  "of": ["cruz-de-celas-old", "cruz-de-celas-1956"],
   "stands": "altered",
   "from": 1623,
   "short": {

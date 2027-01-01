@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { test } from 'node:test';
 import type { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { P, Street, Town } from '../lib/town/city.ts';
-import { tramSections, spread } from '../lib/town/monuments/tram.ts';
+import { MAIAS_TRACK, tramSections, spread, type Section } from '../lib/town/monuments/tram.ts';
 import { clearOf, FRONTS, tramWires } from '../lib/town/monuments/tramWires.ts';
 import { eased, pavingOf } from '../lib/town/paving.ts';
 import { markSides } from '../lib/town/streetSides.ts';
@@ -15,10 +15,13 @@ const all = JSON.parse(readFileSync('data/streets.json', 'utf8')) as Street[];
 const drawn = all.filter((s) => s.from <= 1934 && (s.to ?? Infinity) > 1934);
 const slice = JSON.parse(gunzipSync(readFileSync('public/y1934/town.json.gz')).toString()) as Town;
 
-const laid = (streets: readonly Street[]) => streets.flatMap((way) => tramSections(way).map((section, i) => {
+// (the bridge of Água de Maias lays its own rails; the slice has it and the road behind it when it is next built)
+const beyond = (streets: readonly Street[]) => streets.some((w) => w.id === 'estrada-do-porto');
+const laid = (streets: readonly Street[]) => [...streets.flatMap((way) => tramSections(way).map((section, i) => ({ id: way.id, i, section }))),
+  ...(beyond(streets) ? [{ id: 'ponte-de-agua-de-maias-1864', i: 0, section: { line: MAIAS_TRACK } as Section }] : [])].map(({ id, i, section }) => {
   const path = pathOf(eased(section.line, 10));
-  return { name: `${way.id} ${i}`, id: way.id, path, gap: spread(section, path.length) };
-}));
+  return { name: `${id} ${i}`, id, path, gap: spread(section, path.length) };
+});
 type Track = ReturnType<typeof laid>[number];
 /** Where the middles of the tracks are at the end of a section, and which way they go. */
 const end = ({ path, gap }: Track, s: number) => { const p = path.spot(s), g = gap(s); return (g > 0.05 ? [-g, g] : [0]).map((u) => ({ x: p.x + p.nx * u, z: p.z + p.nz * u, nx: p.nx, nz: p.nz })); };
@@ -33,13 +36,14 @@ function joined(all: Track[], own: Track, e: ReturnType<typeof end>[number]) {
   }
   return best;
 }
-const TERMINI: [string, P][] = [['Estação Nova', [-540, 52]], ['Porta Férrea', [25, 141.65]], ['towards Estação Velha', [-1066.1, -1139.9]], ['Santo António dos Olivais', [1758.2, -926.5]], ['Alegria depot', [45.9, 494.6]], ['shed in the gasworks', [-650, -575]]];
+const ends = (streets: readonly Street[]): [string, P][] => [['Estação Nova', [-540, 52]], ['Porta Férrea', [25, 141.65]], ['towards Estação Velha', beyond(streets) ? [-1173.6, -1632] : [-1066.1, -1139.9]], ['Santo António dos Olivais', [1758.2, -926.5]], ['Alegria depot', [45.9, 494.6]], ['shed in the gasworks', [-650, -575]]];
+const TERMINI = ends(drawn);
 
 for (const [name, streets] of [['as drawn', drawn], ['as built in the slice', slice.streets]] as const)
   test(`the tracks of 1934 meet without a gap or a kink, streets ${name}`, () => {
     const tracks = laid(streets), bad: string[] = [], reached = new Set<string>();
     for (const t of tracks) for (const s of [0, t.path.length]) for (const e of end(t, s)) {
-      const terminus = TERMINI.find(([, p]) => Math.hypot(p[0] - e.x, p[1] - e.z) < 0.2);
+      const terminus = ends(streets).find(([, p]) => Math.hypot(p[0] - e.x, p[1] - e.z) < 0.2);
       if (terminus) { reached.add(terminus[0]); continue; }
       // (Rua Abílio Roque comes into the slice when it is next built)
       const j = joined(tracks, t, e);
@@ -80,7 +84,7 @@ test('a car can turn every corner: no curve under 9 m', () => {
 test('each line has its streets, and other years have none of it', () => {
   const ids = new Set(laid(drawn).map((t) => t.id));
   for (const id of ['rua-larga-velha', 'rua-dos-apostolos', 'rua-abilio-roque', 'rua-da-sofia', 'rua-da-figueira-da-foz-1845', 'rua-lourenco-de-almeida-azevedo', 'caminho-dos-olivais-igreja-1900',
-    'rua-de-saragoca', 'rua-antonio-jose-de-almeida', 'avenida-marnoco-e-sousa', 'avenida-dias-da-silva', 'rua-dos-combatentes', 'estrada-da-beira-1855', 'alameda-emidio-navarro-1888']) assert.ok(ids.has(id), id);
+    'rua-de-saragoca', 'rua-antonio-jose-de-almeida', 'rua-antonio-jose-de-almeida-2', 'avenida-marnoco-e-sousa', 'avenida-dias-da-silva', 'rua-dos-combatentes', 'estrada-da-beira-1855', 'alameda-emidio-navarro-1888']) assert.ok(ids.has(id), id);
   const metres = laid(drawn).reduce((n, t) => n + t.path.length, 0);
   assert.ok(metres > 13500 && metres < 15500, `${metres.toFixed(0)} m`);
 });

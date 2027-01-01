@@ -3,13 +3,33 @@
   "priority": "medium",
   "title": "Quinta das Canas и Lapa dos Esteios: ворота, аллея, бельведеры · 1660–1934",
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "Есть с 1650, в срезах пусто. Место (−19, 1964). Арочные ворота с гербом, платановая аллея, бельведеры на скалах над рекой, дом выше по склону. Установить, что из этого старше 1777, а что сделано в XIX веке. Предположение: вид дома до фото.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• Tatiana Nkwah Bantec 2018:  — abstract — https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/86124\n• Wikipédia: library/coimbra/web/pt-wikipedia-org-wiki-ant-nio-feliciano-de-castilho-34dadd/original.html — https://pt.wikipedia.org/wiki/António_Feliciano_de_Castilho\n• Wikipédia: library/coimbra/web/pt-wikipedia-org-wiki-jos-dias-ferreira-5e3304/original.html — https://pt.wikipedia.org/wiki/José_Dias_Ferreira\n• Diário da República 2011:  — as shown by a search engine — https://diariodarepublica.pt/dr/detalhe/portaria/401-2011-2046771\n• SIPA: library/coimbra/web/arquivo-pt-noframe-replay-2023-http-www-monumentos-gov-pt-site-app-pag-f74703/original.html — https://arquivo.pt/noFrame/replay/2023/http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=10366\n• Rota da Bairrada: library/coimbra/web/rotadabairrada-pt-en-where-to-go-lapa-dos-esteios-b1bbd3/original.html — https://rotadabairrada.pt/en/where-to-go/lapa-dos-esteios\n• Geneall forum: library/coimbra/web/geneall-net-pt-forum-159147-quinta-do-almegue-coimbra-3f34e0/original.html — https://geneall.net/pt/forum/159147/quinta-do-almegue-coimbra/",
+  "state": 2,
+  "owner": "Claude · дворы для съёмки",
+  "note": "Готово. Принято, первый проход, 01.01.2027 · ревью Extra High, Claude · ревьюер Коимбры, правила v74.  Quinta das Canas и Lapa dos Esteios, 1660–2026: дом, террасы, скала с парапетом и лестницами, ворота с гербом, дом с башенкой. Ревьюер поправил скамьи: белая плитка с синей каймой вместо сплошной синей, низ опущен в землю. Листы с чужими открытками убраны из открытого досье, копии в tmp/pairs/quinta-das-canas, в досье лист model.webp. Тест 7 из 7. Досье: sites/coimbra-timeline/dossiers/quinta-das-canas.md. Модель: lib/town/monuments/canasEstate.ts. Земля под террасами ляжет при сборке срезов 1660–2026.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:08.387Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T16:30:12.154Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T18:57:44.403Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T19:37:55.643Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T19:40:43.054Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T19:40:45.359Z"
     }
   ],
   "parent": 343,
@@ -33,7 +53,48 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:12.525Z",
       "text": "Ещё источники:\n• Universidade de Coimbra 2012: library/coimbra/web/places/pdf/unesco123914.txt — PDF p. 26 — https://whc.unesco.org/document/123914\n• O Instituto 1854: library/coimbra/web/instituto-1853-oinstitutovolum00/original.txt — pp. 159-160 — https://archive.org/details/oinstitutovolum00coimgoog\n• João Bianchi 1909: library/coimbra/photos/images/books/c1900-1909-bianchi-lapa-dos-esteios-books-172.jpg — https://archive.org/details/gri_33125006177394/page/leaf520"
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T16:30:12.154Z",
+      "text": "Взял, правила v72. Сначала выясняю по источникам, что из ворот, аллеи, бельведеров и дома старше 1777 года, потом сверяю с моделью."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T17:20:34.090Z",
+      "text": "Построены дом, террасы, скала, ворота с гербом, дом с башенкой, деревья. Своих тестов 7, все проходят. Досье dossiers/quinta-das-canas.md. Решение: скалу делаю по открыткам, потому что лазер под деревьями её не видит. Осталось дождаться прогона соседних тестов. Правила v72."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T17:34:49.234Z",
+      "text": "Добавил на бровку скалы две площадки с цветниками: о них пишет путеводитель 1867 года, с. 241, а угол одной виден на открытке. Свои тесты проходят, типы чистые. Жду соседних тестов."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T18:39:03.274Z",
+      "text": "Добавлены снимок и модель с одной точки для скалы, лестницы, ворот и дома: same-view.webp в досье. Уклон по лазеру 25° и отвес на открытках 1907, 1916 и 1934 годов сведены в таблицу с датами. Земля под террасами записана в остаток. Правила v73. Ждёт соседних тестов tmp/near/1120.log."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T18:57:44.403Z",
+      "text": "Сдаю на ревью, правила v74. Свой тест 7 из 7, типы чистые. В tmp/near/1120.log упало 13 тестов, построек усадьбы они не называют."
+    },
+    {
+      "author": "Claude · ревьюер Коимбры",
+      "date": "2027-01-01T19:37:55.643Z",
+      "text": "Принято. Скала, парапет, лестница, ворота и дом сошлись с открытками и снимками 2013 года. Скамьи были сплошь синими, на снимке canas-2 плитка белая с синей каймой, поправил сам. Открытки продавцов и снимок из блога на листах досье не публикуем, репозиторий открытый. Пары храни в tmp/pairs."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T19:40:43.054Z",
+      "text": "Беру, чтобы закрыть принятое."
+    },
+    {
+      "author": "Claude · дворы для съёмки",
+      "date": "2027-01-01T19:40:45.359Z",
+      "text": "Закрываю по решению ревьюера, правила v74."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · дворы для съёмки"
 }

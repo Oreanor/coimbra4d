@@ -3,6 +3,16 @@ import {DOWN,UP,v3,type V3} from './monuments/medievalKit.ts';
 import {pierce} from './monuments/cruzPassages.ts';
 import type {PrivatePlan} from './altaPrivate.ts';
 
+/** The two leaves of no 11 in the Largo da Sé Velha, folded back against the jambs of its passage. */
+export function openLeaves(kit:MeshKit,{seed,door,half,entry,point}:PrivatePlan){
+  if(seed!==215731754)return;
+  const at=(u:number,v:number,y:number)=>{const [x,z]=point(u,v);return v3(x,y,z)},along=at(1,0,0).sub(at(0,0,0));
+  kit.material='doorGreen';
+  for(const s of [-1,1])for(const e of [-1,1]){
+    const u=door+s*(half-.03)+e*.02;
+    kit.quad(at(u,.1,entry),at(u,.62,entry),at(u,.62,entry+2.2),at(u,.1,entry+2.2),along.clone().multiplyScalar(e));
+  }
+}
 // Work in the house frame while cutting the door, plinth and inner lining.
 // All uncut points and their lighting normals stay in the town frame.
 export function privateEntry(kit:MeshKit,p:PrivatePlan,draw:()=>void){

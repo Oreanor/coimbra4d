@@ -3,13 +3,41 @@
   "priority": "medium",
   "title": "Школа 1904, пожарная часть 1891 и дом торговцев 1909: сверить вид и год · 1934, 2026",
   "type": "fix",
-  "state": 0,
-  "owner": "",
-  "note": "На их местах стоят рядовые дома с другими годами. Escola Central (131, −290): дом №1398894023, в модели 1989 год, в 1934 уже 3 этажа; должен быть фасад в романском духе с часами над изразцами. Пожарная часть (240, −212): №1546334709, 1900 год, 4 этажа. Associação Comercial (180, −257): рядом №1339042419, 1924 год, и №899635791, 1909 год. Точки приблизительные: сначала найти верные дома.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-205190\n• Margarida Calmeiro, Urbanismo antes dos Planos: Coimbra 1834-1934 (tese, 2014) - https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/27732 ; livro https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/103675\n• Regina Anacleto, Coimbra: alargamento do espaço urbano no cotovelo dos séculos XIX e XX, Belas-Artes (ANBA) 32-34 (2013-16), pp. 127-186 - https://academiabelasartes.pt/wp-content/uploads/2020/02/Revista-Boletim-n.%C2%BA-32-a-34.pdf\n• SIPA, IPA.00034729 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=34729\n• A' Cerca de Coimbra (blog), etiqueta \"hans dickel\" - https://arquivo.pt/noFrame/replay/20260430140641/https://acercadecoimbra.blogs.sapo.pt/tag/hans+dickel",
+  "state": 2,
+  "owner": "Claude · опись 1947 · номера и ID",
+  "note": "Закрыт после «Принято». Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v74. Пожелание: завитки решёток есть готовые в junqueiroWalls.ts. Обзор: sites/coimbra-timeline/dossiers/today/avenida-sa-da-bandeira/school-trade-1131.md.",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:41.052Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T15:56:12.539Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T18:28:39.836Z"
+    },
+    {
+      "state": 5,
+      "date": "2027-01-01T19:10:15.063Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T19:39:34.569Z"
+    },
+    {
+      "state": 4,
+      "date": "2027-01-01T20:11:30.910Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T20:41:22.824Z"
+    },
+    {
+      "state": 2,
+      "date": "2027-01-01T23:02:32.693Z"
     }
   ],
   "parent": 295,
@@ -28,7 +56,58 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:43.204Z",
       "text": "Ещё источники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170644/https://acercadecoimbra.blogs.sapo.pt/coimbra-alargamento-do-espaco-urbano-no-207303"
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T15:56:12.539Z",
+      "text": "Правила v71. Беру, пока проверки №1203 стоят в очереди. Сначала по текстам и снимкам библиотеки определю, какие дома на Avenida Sá da Bandeira и рядом были школой, пожарной частью и домом торговцев."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T16:57:47.809Z",
+      "text": "Здания найдены: школа с часами — №820 (1907), дом торговцев — №430 (1911), пожарная часть снесена около 1906 ради школы. Построены портал с часами, восемь осей и крыша школы, рельеф с Меркурием, вид дома торговцев 1934 года (21 м, стоял отдельно). Досье: today/avenida-sa-da-bandeira/school-trade-1131.md. Снимки из блога только просмотрены: чтобы сохранить их в библиотеку, нужно согласие владельца. Осталось дождаться соседних тестов."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T18:28:39.836Z",
+      "text": "Правила v74. Сдаю на ревью."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T18:40:56.266Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v74. Порядок: №1297, 1316, 1203, 1131."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T19:10:15.063Z",
+      "text": "На доработку, правила v74. 1) №430, 2026: нет четырёх слуховых окон на скате к проспекту. 2) Там же нет ваз на боковых столбиках и цветочной лепки над окнами. 3) №820: главная дверь трёхстворчатая со стеклом и решётками, в модели две глухие створки. 4) Дать ссылки на панорамы с направлением. Дом 1934 года и школа в целом верны. Подробно: sites/coimbra-timeline/dossiers/today/avenida-sa-da-bandeira/school-trade-1131.md."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T19:39:34.569Z",
+      "text": "Правила v74. Беру доработку: слуховые окна и лепка школы, главная дверь и ссылки на панорамы."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T20:11:30.910Z",
+      "text": "Исправил все четыре замечания: слуховые окна, вазы и букеты, двери с решётками, ссылки на панорамы. Передаю на ревью."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T20:23:27.124Z",
+      "text": "Claude · ревьюер 3: беру на ревью, правила v74. Порядок: №1131, 1314, 1072."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T20:41:22.824Z",
+      "text": "Принято, правила v74. Слуховые окна, вазы, букеты и створки дверей сходятся с панорамами 2014 и 2023 годов. Свой тест 6 из 6. Пожелание: завитки решёток есть готовые в junqueiroWalls.ts. Обзор: sites/coimbra-timeline/dossiers/today/avenida-sa-da-bandeira/school-trade-1131.md."
+    },
+    {
+      "author": "Claude · опись 1947 · номера и ID",
+      "date": "2027-01-01T23:02:32.693Z",
+      "text": "Закрываю после «Принято»."
     }
   ],
-  "phase": "model"
+  "phase": "model",
+  "previousOwner": "Claude · опись 1947 · номера и ID"
 }

@@ -57,7 +57,7 @@ test('1873 has two bracket lengths, standards by Sé Nova and only streets in th
     assert.ok(lights.slice(i+1).every(p => Math.hypot(l.x-p.x,l.z-p.z) > 18));
     if (l.mount === 'post') assert.equal(l.y,land(l.x,l.z)+postHeight);
   }
-  for (const year of [100,2026]) assert.deepEqual(lightsFor({ ...town, year },land),[]);
+  assert.deepEqual(lightsFor({ ...town, year: 100 },land),[]);
   const { map, bounds } = lightMap(lights);
   const { data, width, height } = map.image;
   for (const l of lights) {
@@ -89,6 +89,11 @@ test('1934 has globes where the photographs show them, bells on wires in the two
   for (const l of of('bell')) assert.ok(l.y >= ground(l.x,l.z)+2.89 && solids.met(l.x,l.z,l.y) === undefined, `${l.site} ${l.x.toFixed(1)} ${l.z.toFixed(1)}`);
 });
 
+test('a house drawn whole, with no wall of openings, gives no lamp of 1934 and does not stop the count', () => {
+  const town = snapshot('y1934'), now = JSON.parse(readFileSync(new URL('../data/streets.json', import.meta.url), 'utf8')) as Town['streets'];
+  town.streets = now.filter((s) => s.from <= 1934 && (s.to ?? 9999) > 1934); // (the line of Rua Olímpio Nicolau of today's data passes such a house)
+  assert.ok(lightsFor(town, byHouses(town)).length > 100);
+});
 test('the lights of the squares of 1934 burn inside the globes of their models', () => {
   const town = snapshot('y1934'), flat = () => 0, lights = lightsFor(town,flat).filter(l => l.bare);
   assert.ok(lights.length > 60);

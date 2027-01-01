@@ -50,6 +50,39 @@
 
 Первые три полезны для дорог и окрестностей около 1810 года.
 
+## Франция: новые снимки, которые мы пока не видели
+
+[FranceArchives](https://francearchives.gouv.fr/fr/search?q=Coimbra) даёт 287 записей, просмотрены названия первых 200. Сами снимки лежат на сайтах архивов. Тулуза и Музей естественной истории проверяют посетителя на робота, программой их не открывал. Ссылки рассчитаны на обычный браузер.
+
+**Анри Госсен, ботаник, весна 1931 года.** Архив Верхней Гаронны, Тулуза. По описи оцифрованы.
+
+| Что снято | Шифр | Ссылка |
+|---|---|---|
+| Гора Коимбры | 20 FI NV 3583 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta6e7d3dd0c4d1c74a) |
+| Общий вид города | 20 FI NV 3592–3594 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta48e058f07eee1409) |
+| Вид на город из окрестностей | 20 FI NV 3587–3589 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vtadfc6709067e30004) |
+| Квартал у собора | 20 FI PV 5596 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta9da132982e8c80ce) |
+| Квартал города, место не указано | 20 FI PV 5617 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta74c6ab2b35ed401f) |
+| Largo Miguel Bombarda, ныне Portagem, памятник и улица | 20 FI PV 5614 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vtad0fd9bcfba5d2e8d) |
+| У ботанического сада, в том числе ворота | 20 FI NC 3590–3591 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta8eb8cfe3efe2ac4e) |
+| В ботаническом саду | 20 FI NV 3571–3577 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta9d14663edc208a3b) |
+| Церковь Санту-Антониу-душ-Оливайш | 20 FI NV 3578–3580 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vtaabe9ddd1bd2fca64) |
+| Мондегу у города | 20 FI NV 3597 | [открыть](https://archives.haute-garonne.fr/ark:/44805/vta715da5dd1ec95fad) |
+
+**Другие снимки:**
+
+- **1883–1919**, Географическое общество Тулузы: шествие на улице, общий вид, улица у Санта-Круш, собор, фонтан в Кинта-даш-Лагримаш, [53 FI 7 817–821](https://archives.haute-garonne.fr/ark:/44805/vta965247f4af76e16d). Отдельно кадр на вокзале, [53 FI 165 797](https://archives.haute-garonne.fr/ark:/44805/vtaf452c6225bf03255). Какой это вокзал, в описи не сказано.
+- **1888**, Музей естественной истории в Париже: ботанический сад, дар Джеймса Джексона, [PHO 57](https://bibliotheques.mnhn.fr/medias/doc/EXPLOITATION/IFD/MNHN_PHO57). Снимок сада из альбома Джексона у нас уже есть (`gaps2-5`), совпадают ли кадры, не проверено.
+- **1891**, там же: семь листов, среди них астрономическая обсерватория, Большой зал, партер, липовая аллея, пальмы и магнолия сада, [PHO 58](https://bibliotheques.mnhn.fr/medias/doc/EXPLOITATION/IFD/MNHN_PHO58).
+- **1890**, архив Эро, Монпелье: альбом видов университета, подаренный 22 мая 1890 года, [1 T 645](https://archives-pierresvives.herault.fr/ark:/37279/vta43aee848087bd4ba). Отметки об оцифровке в описи нет.
+- **1900–1940**, INHA, фототека Жака Дусе: 48 отпечатков португальской архитектуры, Коимбра в перечне городов, [опись](https://calames.abes.fr/pub/ms/FileId-2120). Отметки об оцифровке нет.
+- **1988**, слайды Пьера Дрийо: резной портал на Rua Joaquim António de Aguiar, [95 FI DK 19286](https://archives.haute-garonne.fr/ark:/44805/vtabf84b599c98de7e7), и вход в лавку, [95 FI DK 19285](https://archives.haute-garonne.fr/ark:/44805/vtad5d0875285ece6e9).
+
+**Чертежи бюро Hennebique**, Париж, Cité de l'architecture. В каждом деле есть бумаги и сложенные планы, копий в сети не видно:
+
+- автодорожный мост в Коимбре, 1906, [BAH-25-1906-69662](https://archiwebture.citedelarchitecture.fr/ark:/43435/863435). Какой мост и построен ли он, в описи не сказано;
+- городские трубопроводы, 1907, [BAH-25-1907-25366](https://archiwebture.citedelarchitecture.fr/ark:/43435/863942).
+
 ## Остальное
 
 - **Немецкий археологический институт:** два цветных слайда города с холма Санта-Клара, после 1954 года, [запись 4688](https://arachne.dainst.org/entity/4688), D-DAI-MAD-DKB-00432 и 00433. На снимках стоит запрет публикации, поэтому только ссылка.
@@ -58,10 +91,11 @@
 - **Газеты:** у [dLOC](https://dloc.com/) очерк об университете в «Puerto Rico Ilustrado» 3.02.1951. Не прочитан.
 - **Диссертация о плане города.** Santiago Faria, «Etienne de Gröer urbaniste à la ville de Coimbra», Париж 1, 2001, [запись](https://theses.fr/2001PA010558). Текста в сети нет, нужен заказ в библиотеке. Её автору принадлежал архив «Fotos Coimbra», 15 папок, он назван в [библиографии](../../../cities/coimbra/bibliography.md).
 - **Клады:** [база Оксфорда](https://chre.ashmus.ox.ac.uk/) называет статью Salgado da Rocha 1979 о римских монетах из окрестностей Коимбры. Не прочитана.
-- **Пусто:** Bodleian, Digital Commonwealth, Nasjonalbiblioteket (только атласы), INHA, Art Institute of Chicago, Cleveland, Hispanic Society, Nationaal Archief, Географическое общество Лиссабона.
+- **Пусто:** Bodleian, Digital Commonwealth, Nasjonalbiblioteket (только атласы), цифровая библиотека INHA, Art Institute of Chicago, Cleveland, Hispanic Society, Nationaal Archief, Географическое общество Лиссабона.
 - **Закрыты для программ** правилами сайта или защитой, не обходил: список в [журнале поиска](world-239l-search.tsv).
 
 ## Что проверить в модели
 
 1. Фонте-Нова: сверить маску по цветному снимку.
 2. Двор Старого собора: сверить капители.
+3. Площадь Portagem, квартал у собора и Оливайш около 1930 года: сверить, когда снимки Госсена будут скачаны вручную.

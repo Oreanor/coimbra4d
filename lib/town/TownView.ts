@@ -599,7 +599,7 @@ export class TownView {
     this.work = null; this.wanted = []; this.arrived = []; this.shown = [];
     this.lamps?.dispose();
     for (const mesh of this.group.children as THREE.Mesh[]) mesh.geometry.dispose();
-    for (const material of [this.paint].flat()) material.dispose();
+    for (const material of [this.paint].flat()) { material.uniforms.uPaints?.value.dispose(); material.dispose(); }
     this.fountains.clear(); this.water.dispose();
     this.ages?.dispose();
     this.group.clear(); this.group.removeFromParent();

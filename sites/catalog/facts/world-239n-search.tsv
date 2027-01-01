@@ -1,0 +1,10 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+каталог	Digitarq (Torre do Tombo, Centro Português de Fotografia)	38 запросов: Coimbra с годами 1950–1962, Universidade, Cidade Universitária, факультеты, Sé Velha, Santa Clara-a-Velha, Choupal, ponte, mercado, eléctrico, estádio, cheia, O Século, Secretariado Nacional de Informação	9893	просмотрены подписи, скачаны и осмотрены около 220 изображений	наших записей Digitarq 754, из них в этой выборке 470; по общим запросам взяты только первые несколько сотен ответов
+каталог	Digitarq	PT/CPF/NC/002/0040, Nuno Calvet, «Coimbra»	115	просмотрены все 115 слайдов	у нас не было ни одного
+каталог	Digitarq	PT/TT/SNI/ARQF, снимки Коимбры	375	оцифрованы три	номера остальных в world-239n-order.tsv
+каталог	Digitarq	Conimbriga	около 130	не взяты	вне города; PT/CPF/MA/002/0645 (36 кадров), NC/004/0001 и NC/016-005/0004 (слайды 1990-х)
+сайт	Arquivo Municipal de Lisboa	https://arquivomunicipal.lisboa.pt/ и https://arquivomunicipal3.cm-lisboa.pt/		HTTP 403	каталог с фондом Artur Pastor скрипту закрыт, смотреть вручную
+сайт	Arquivo da Universidade de Coimbra	https://pesquisa.auc.uc.pt/		HTTP 521	временно не работает, повторить
+сайт	Universidade de Coimbra	https://www.uc.pt/auc		HTTP 403	смотреть вручную
+веб	поиск	Artur Pastor Coimbra; Varela Pècurto Coimbra		открытых коллекций по городу не найдено	есть упоминания выставок и альбомов
+статья	Imprensa da Universidade de Coimbra	Ramires 2010, Combates pela imagem	1	получена	ramires-2010-combates-pela-imagem-dl-uc.pdf

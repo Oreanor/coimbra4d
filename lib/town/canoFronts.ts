@@ -109,7 +109,7 @@ function stairs(kit: MeshKit, h: House, y1: number) {
 }
 /** No. 6: one yellow frame with a flat pointed head over the door and the window beside it. */
 const pointed: Paint = (f, [y]) => {
-  const { kit } = f, l = Math.hypot(7.5, 1.9), [a, b] = [6 - l / 2, 7.72 - l / 2], line: [number, number][] = [[a, 1.75], [a + .3, 2.25], [(a + b) / 2, 2.62], [b - .3, 2.25], [b, 1.75]];
+  const { kit } = f, l = Math.hypot(7.5, 1.9), [a, b] = [5.83 - l / 2, 7.72 - l / 2], line: [number, number][] = [[a, 1.75], [a + .3, 2.25], [(a + b) / 2, 2.62], [b - .3, 2.25], [b, 1.75]];
   kit.material = 'yellow';
   for (const u of [a, b]) f.block(u - .08, u + .08, y - .2, y + 1.78, 0, .07);
   for (let i = 1; i < line.length; i++) kit.beam(f.at(line[i - 1][0], y + line[i - 1][1], .035), f.at(line[i][0], y + line[i][1], .035), .16, .07, v3(0, 1, 0));

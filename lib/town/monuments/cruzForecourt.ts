@@ -120,8 +120,35 @@ function rail(kit: MeshKit, a: P2, b: P2, ya: number, yb: number, detail: Detail
   kit.material = 'iron'; for (const h of [0.42, 1.36]) kit.beam(p(0, h), p(1, h), 0.05, 0.045, UP);
   for (let i = 0; i <= n; i++) { const q = p(i / n, 0.2), r = p(i / n, 1.36); for (const s of [-1, 1]) kit.quad(q.clone().addScaledVector(nz, 0.011 * s).setY(q.y), q.clone().add(v3(nz.z * 0.013, 0, -nz.x * 0.013)), r.clone().add(v3(nz.z * 0.013, 0, -nz.x * 0.013)), r.clone().addScaledVector(nz, 0.011 * s), nz.clone().multiplyScalar(s).add(v3(nz.z, 0, -nz.x))); for (const s of [-1, 1]) kit.quad(q.clone().addScaledVector(nz, 0.011 * s), q.clone().add(v3(-nz.z * 0.013, 0, nz.x * 0.013)), r.clone().add(v3(-nz.z * 0.013, 0, nz.x * 0.013)), r.clone().addScaledVector(nz, 0.011 * s), nz.clone().multiplyScalar(s).add(v3(-nz.z, 0, nz.x))); }
 }
+/**
+ * About 1780-1858: iron bars between posts of stone with urns, from the gallery of the monastery past both churches and back to the wall of São João, the flags going on before the gallery
+ * (Magne 1796, coimbra-1; alta-364). The line is that of the flags; about twelve posts are on the drawing, 2.8 m apart. Heights by the doors, good to 0.2 m; the open end by the
+ * gallery is a guess: the drawing is cut there, and has no gate before the church.
+ */
+const NORTH_END = -21;
+function fence(kit: MeshKit, land: Land, detail: Detail) {
+  // (under the gallery the coarse square comes up to 0.12 m higher than the flags would lie: there the flags lie over it)
+  const lie: Land = (x, z) => Math.max(-0.14, land(x, z) + LIE + 0.15 * Math.min(1, Math.max(0, (-9.8 - x) / 1.2))), n = [14, 5, 2][detail], m = [10, 4, 1][detail], at = (i: number, j: number): P2 => [mix(NORTH_END, -9.8, i / n), mix(-4.3, 5.2, j / m)];
+  slabs(kit, at, n, m, lie, () => 'paving');
+  const side = (a: P2, b: P2, out: ReturnType<typeof v3>) => kit.quad(v3(a[0], land(...a) - 0.45, a[1]), v3(b[0], land(...b) - 0.45, b[1]), v3(b[0], lie(...b), b[1]), v3(a[0], lie(...a), a[1]), out);
+  kit.material = 'stoneOld'; for (let i = 0; i < n; i++) side(at(i, m), at(i + 1, m), v3(0, 0, 1)); side(at(0, 0), at(0, m), v3(-1, 0, 0));
+  const run: P2[] = [[NORTH_END + 0.2, 5.02], [20.22, 5.02], [20.22, -2.7]], posts: P2[] = [];
+  for (let k = 0; k < 2; k++) { const [a, b] = [run[k], run[k + 1]], count = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.8); for (let i = k ? 1 : 0; i <= count; i++) posts.push([mix(a[0], b[0], i / count), mix(a[1], b[1], i / count)]); }
+  for (const [i, [x, z]] of posts.entries()) {
+    const y = lie(x, z); kit.material = 'stoneOld';
+    if (detail === 2) { if (i % 3 === 0) kit.box(x, z, y - 0.1, y + 1.3, 0.14, 0.14); } else {
+      kit.box(x, z, y - 0.1, y + 0.2, 0.17, 0.17);
+      turned(kit, x, z, detail ? [[0.12, y + 0.2], [0.17, y + 0.5], [0.08, y + 0.98], [0.15, y + 1.2], [0, y + 1.5]] : [[0.13, y + 0.2], [0.09, y + 0.27], [0.18, y + 0.45], [0.16, y + 0.6], [0.08, y + 0.82], [0.08, y + 0.95], [0.14, y + 1], [0.14, y + 1.06], [0.06, y + 1.1], [0.15, y + 1.24], [0.13, y + 1.34], [0.05, y + 1.42], [0, y + 1.54]], detail ? 5 : 8);
+    }
+    const q = posts[i + 1]; if (!q) continue;
+    const l = Math.hypot(q[0] - x, q[1] - z), to = lie(...q), p = (t: number, h: number) => v3(mix(x, q[0], t), mix(y, to, t) + h, mix(z, q[1], t)), nz = v3((q[1] - z) / l, 0, -(q[0] - x) / l);
+    kit.material = 'iron'; for (const h of detail === 2 ? [1] : [0.14, 1]) kit.beam(p(0, h), p(1, h), 0.045, 0.045, UP);
+    const bars = [Math.round(l / 0.2), Math.round(l / 0.6), 0][detail]; for (let j = 1; j < bars; j++) kit.beam(p(j / bars, 0.14), p(j / bars, 1), 0.024, 0.024, nz);
+  }
+}
 /** Until 1858: flags before the church and São João, level with both doors. */
-function flags(kit: MeshKit, land: Land, detail: Detail) {
+function flags(kit: MeshKit, land: Land, detail: Detail, year: number) {
+  if (year >= 1770) fence(kit, land, detail);
   const n = [20, 10, 4][detail], y: Land = (x, z) => Math.max(-0.14, land(x, z) + LIE), at = (i: number, t: number): P2 => [mix(-9.8, 20.4, i / n), mix(i / n > 0.63 ? -2.9 : -0.6, 5.2, t)];
   slabs(kit, (i, j) => at(i, j / (detail ? 2 : 5)), n, detail ? 2 : 5, y, () => 'paving');
   const edge = (a: P2, b: P2, out: ReturnType<typeof v3>) => kit.quad(v3(a[0], land(...a) - 0.45, a[1]), v3(b[0], land(...b) - 0.45, b[1]), v3(b[0], y(...b), b[1]), v3(a[0], y(...a), a[1]), out);
@@ -129,7 +156,7 @@ function flags(kit: MeshKit, land: Land, detail: Detail) {
 }
 
 /** (the land is taken at its highest within a step, so that none of it comes up through a slab) */
-export function cruzForecourt(kit: MeshKit, own: Land, detail: Detail, year: number) { const land: Land = (x, z) => Math.max(own(x, z), own(x + 0.8, z), own(x - 0.8, z), own(x, z + 0.8), own(x, z - 0.8)); if (year < 1858) flags(kit, land, detail); else if (year < 1993) pit(kit, land, detail, year); else hollow(kit, land, detail); }
+export function cruzForecourt(kit: MeshKit, own: Land, detail: Detail, year: number) { const land: Land = (x, z) => Math.max(own(x, z), own(x + 0.8, z), own(x - 0.8, z), own(x, z + 0.8), own(x, z - 0.8)); if (year < 1858) flags(kit, land, detail, year); else if (year < 1993) pit(kit, land, detail, year); else hollow(kit, land, detail); }
 /** The kit and the land in the church's own frame, for an entry that stands anywhere about it: what is drawn stays where it was measured, wherever the entry's middle is. */
 export function churchFrame(own: MeshKit, it: Parameters<Builder>[1], ground: Ground) {
   const floor = it.floor ?? SITE.sill, move = frameOf(it.at, it.turn, floor).invert().multiply(frameOf(SITE.at, SITE.turn, floor)), draw = own.tri.bind(own), o = v3(ORIGIN.x, SITE.sill - floor, ORIGIN.z);

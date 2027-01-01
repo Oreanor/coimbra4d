@@ -1,0 +1,94 @@
+{
+ "id": "monumento-25-abril",
+ "kind": "other",
+ "name": {
+  "en": "Monument to the 25th of April",
+  "pt": "Monumento ao 25 de Abril",
+  "ru": "Памятник 25 апреля"
+ },
+ "also": [
+  "Monumento 25 de Abril"
+ ],
+ "at": [
+  -8.419214,
+  40.21065
+ ],
+ "atSure": "sure",
+ "of": [
+  "monument-april-25"
+ ],
+ "stands": "whole",
+ "from": 2001,
+ "short": {
+  "en": "A metal ball held up between two bent sheets, by Ana Rosmaninho. It stands beside the house where the political police had its office until April 1974.",
+  "pt": "Uma esfera de metal presa entre duas chapas curvas, de Ana Rosmaninho. Fica junto à casa onde a polícia política teve a sua sede até abril de 1974.",
+  "ru": "Металлический шар, зажатый между двумя изогнутыми листами. Автор Ana Rosmaninho. Рядом дом, где до апреля 1974 года сидела политическая полиция."
+ },
+ "life": [
+  {
+   "year": 2001,
+   "what": "founded",
+   "sure": "press",
+   "src": [
+    "mvap"
+   ],
+   "text": {
+    "en": "Unveiled on 25 April. The city ordered the sculpture from Ana Rosmaninho and the platform under it from the architect Luís Neto.",
+    "pt": "Inaugurado a 25 de abril. A Câmara encomendou a escultura a Ana Rosmaninho e a plataforma ao arquiteto Luís Neto.",
+    "ru": "Открыт 25 апреля. Город заказал скульптуру Ане Розманинью, а платформу под ней архитектору Луишу Нету."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2020,
+  "sure": "press",
+  "src": [
+   "nc"
+  ],
+  "text": {
+   "en": "Red carnations are laid at its foot every April. In 2020, with the feast cancelled, the city laid them without a crowd.",
+   "pt": "Todos os anos, em abril, deixam-se cravos vermelhos junto dele. Em 2020, sem festa, a Câmara colocou-os sem público.",
+   "ru": "Каждый апрель к нему приносят красные гвоздики. В 2020 году праздник отменили, и город положил их без публики."
+  }
+ },
+ "told": {
+  "en": "On 25 April 1974 soldiers brought down a dictatorship that had lasted almost half a century, and people put carnations into the barrels of their rifles. The flower gave the day its name.\n\nIn Coimbra the place for the monument chose itself. The political police, the PIDE, had its office in the house next door. The ball hangs between two sheets that bend towards each other and hold it above the ground, higher than a man can reach.",
+  "pt": "A 25 de abril de 1974 os soldados derrubaram uma ditadura de quase meio século, e as pessoas puseram cravos nos canos das espingardas. A flor deu o nome ao dia.\n\nEm Coimbra, o lugar do monumento escolheu-se a si próprio. A polícia política, a PIDE, tinha a sua sede na casa ao lado. A esfera está suspensa entre duas chapas que se curvam uma para a outra e a seguram acima do chão, mais alto do que um homem alcança.",
+  "ru": "Двадцать пятого апреля 1974 года солдаты свергли диктатуру, которая держалась почти полвека, и люди вставляли гвоздики в стволы их винтовок. Цветок дал имя этому дню.\n\nВ Коимбре место для памятника нашлось само. Политическая полиция, PIDE, сидела в соседнем доме. Шар висит между двумя листами: они выгнуты навстречу друг другу и держат его над землёй выше, чем человек может дотянуться."
+ },
+ "looks": [
+  {
+   "from": 2001,
+   "sure": "document",
+   "src": [
+    "nc"
+   ],
+   "text": "Two dark bent metal sheets some 4.5 m high, nearest each other a little under half their height, and a polished ball some 2.1 m across between their upper parts; a platform of dark slabs with steps on the west and glass panes round the way down to a car park."
+  }
+ ],
+ "pictures": [],
+ "open": [
+  "The metal and the maker's own sizes.",
+  "The year of the way down to the car park."
+ ],
+ "sources": [
+  {
+   "id": "nc",
+   "author": "Notícias de Coimbra",
+   "title": "Coimbra colocou cravos junto ao Monumento ao 25 de Abril",
+   "year": 2020,
+   "url": "https://www.noticiasdecoimbra.pt/coimbra-colocou-cravos-junto-ao-monumento-ao-25-de-abril/",
+   "read": "whole",
+   "file": "library/coimbra/photos/web/monumento-25-abril/2020-04-25-noticias-de-coimbra.jpg"
+  },
+  {
+   "id": "mvap",
+   "title": "25 de Abril (Museu Virtual de Arte Pública, Direção Regional de Cultura do Centro)",
+   "year": 2026,
+   "url": "https://www.culturacentro.gov.pt/pt/museus/museu-virtual-de-arte-publica/coimbra/coimbra/25-de-abril/",
+   "read": "quoted",
+   "closed": "The site did not answer on 1 January 2027; read only in the extract of a search engine."
+  }
+ ]
+}

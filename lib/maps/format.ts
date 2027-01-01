@@ -8,6 +8,8 @@ export type MapIndex = {
   year: number;
   land: Record<string, string>;
   blocks: Record<string, string>;
+  /** By block, the files of the figures that stand in it: several years have the same ones. */
+  pieces?: Record<string, string[]>;
   /** Total typed array bytes per block, before upload. */
   blockBytes?: Record<string, number>;
   relief: string;
@@ -35,34 +37,101 @@ function bits(a: Column) {
   if (a.BYTES_PER_ELEMENT === 2) return new Uint16Array(a.buffer, a.byteOffset, a.length);
   return new Uint8Array(a.buffer, a.byteOffset, a.length);
 }
-const ORIGINAL = 0x31424d43, MAGIC = 0x32424d43; // CMB1 / CMB2
+const MAGIC = 0x33424d43; // CMB3
 const offset = 8;
 
-// Preserve the index sequence, including the first corner of every triangle.
-// The ordinary triangle codec may rotate a face. No mesh reordering or quantisation.
-type Coding = 'sequence' | 'vertex' | 'rgba' | 'bytes' | 'repeat';
+// sequence: the index as meshopt has it, every triangle from its own first corner.
+// mark: an index whose corners are numbered as they are first met (weave, squares.ts).
+// repeat: words found again a little before, by column. All of them give back every bit.
+type Coding = 'sequence' | 'mark' | 'repeat' | 'rgba' | 'bytes';
 
-// Facades repeat individual coordinates much more often than whole vertices.
-// One byte per component: distance to an equal word, or zero and a literal
-// in the trailing stream. Compare bits so signed zero and NaN payloads survive.
-function repeatedCoordinates(a: Float32Array) {
-  const words = new Uint32Array(a.buffer, a.byteOffset, a.length);
-  const previous = new Uint32Array(4096);
-  const packed = new Uint8Array(a.byteLength);
-  const view = new DataView(packed.buffer);
-  let end = words.length;
-  for (let i = 0; i < words.length; i++) {
-    const word = words[i], slot = Math.imul(word ^ (word >>> 16), 0x9e3779b1) >>> 20;
-    const last = previous[slot] - 1;
-    previous[slot] = i + 1;
-    if (last >= 0 && i - last <= 255 && words[last] === word) packed[i] = i - last;
-    else {
-      if (end + 4 >= packed.length) return null;
-      view.setUint32(end, word, true);
-      end += 4;
-    }
+/** Words by byte: all the lowest ones first. What is alike then lies together. */
+function planes(words: ArrayLike<number>, into: Uint8Array, p: number) {
+  const n = words.length;
+  for (let k = 0; k < n; k++) {
+    const word = words[k];
+    into[p + k] = word; into[p + n + k] = word >>> 8; into[p + 2*n + k] = word >>> 16; into[p + 3*n + k] = word >>> 24;
   }
-  return packed.subarray(0, end);
+  return p + 4 * n;
+}
+const planed = (bytes: Uint8Array, p: number, n: number) =>
+  bytes[p] | bytes[p + n] << 8 | bytes[p + 2*n] << 16 | bytes[p + 3*n] << 24;
+
+// A facade has few heights and few places along it, so a coordinate is often one of the last 255 on its axis.
+// A byte for each word: how far back an equal one is, or 0, and then the new words themselves, each as the
+// difference from the new one before it. Compare bits so signed zero and NaN payloads survive.
+const met = new Uint32Array(65536);
+function repeats(words: Uint32Array, stride: number) {
+  const n = words.length / stride, back = new Uint8Array(words.length), fresh: Uint32Array[] = [];
+  for (let c = 0; c < stride; c++) {
+    met.fill(0);
+    const own = new Uint32Array(n);
+    let count = 0, last = 0;
+    for (let i = 0; i < n; i++) {
+      const word = words[i * stride + c], slot = Math.imul(word ^ (word >>> 16), 0x9e3779b1) >>> 16, before = met[slot] - 1;
+      met[slot] = i + 1;
+      if (before >= 0 && i - before <= 255 && words[before * stride + c] === word) back[c * n + i] = i - before;
+      else { own[count++] = word - last; last = word; }
+    }
+    fresh.push(own.subarray(0, count));
+  }
+  const packed = new Uint8Array(back.length + 4 * fresh.reduce((sum, own) => sum + own.length, 0));
+  packed.set(back);
+  let p = back.length;
+  for (const own of fresh) p = planes(own, packed, p);
+  return packed;
+}
+function repeated(packed: Uint8Array, words: Uint32Array, stride: number) {
+  const n = words.length / stride;
+  let p = words.length;
+  for (let c = 0; c < stride; c++) {
+    const from = c * n;
+    let count = 0, last = 0;
+    for (let i = 0; i < n; i++) if (!packed[from + i]) count++;
+    if (p + 4 * count > packed.length) throw new Error('Missing map coordinate');
+    for (let i = 0, k = p; i < n; i++) {
+      const back = packed[from + i];
+      if (back > i) throw new Error('Invalid map coordinate reference');
+      words[i * stride + c] = back ? words[(i - back) * stride + c] : last = last + planed(packed, k++, count) | 0;
+    }
+    p += 4 * count;
+  }
+  if (p !== packed.length) throw new Error('Extra map coordinates');
+}
+
+// A new corner is 0, one met before is how far under the highest so far. 255: the distance follows at the end.
+function marks(index: Uint16Array | Uint32Array) {
+  const near = new Uint8Array(index.length), far: number[] = [];
+  let top = 0;
+  for (let i = 0; i < index.length; i++) {
+    const under = top - index[i];
+    if (under >= 0 && under < 255) near[i] = under;
+    else if (Math.abs(under) > 0x7fffffff) return null;
+    else { near[i] = 255; far.push(under); }
+    if (under <= 0) top = index[i] + 1;
+  }
+  // (what is numbered some other way is for meshopt)
+  if (far.length * 8 > index.length) return null;
+  const packed = new Uint8Array(near.length + 4 * far.length);
+  packed.set(near);
+  planes(far, packed, near.length);
+  return packed;
+}
+function marked(packed: Uint8Array, index: Uint16Array | Uint32Array) {
+  const n = index.length, count = (packed.length - n) / 4;
+  let top = 0, k = 0;
+  for (let i = 0; i < n; i++) {
+    let under = packed[i];
+    if (under === 255) {
+      if (k >= count) throw new Error('Missing map corner');
+      under = planed(packed, n + k++, count);
+    }
+    const corner = top - under;
+    index[i] = corner;
+    if (index[i] !== corner) throw new Error('Invalid map corner');
+    if (under <= 0) top = corner + 1;
+  }
+  if (k !== count) throw new Error('Extra map corners');
 }
 export function encode(value: unknown, encoder?: typeof MeshoptEncoder) {
   const columns: [Column, number, Coding?][] = [];
@@ -79,25 +148,29 @@ export function encode(value: unknown, encoder?: typeof MeshoptEncoder) {
     if (!Object.hasOwn(kinds, type)) throw new Error('Unsupported array ' + type);
     const bytes = new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
     let coding: Coding | undefined, packed: Uint8Array = bytes;
-    if (encoder && name === 'index' && a.length >= 64 && (a instanceof Uint16Array || a instanceof Uint32Array)) {
-      coding = 'sequence';
-      packed = encoder.encodeIndexSequence(bytes, a.length, a.BYTES_PER_ELEMENT);
-    } else if (encoder && name === 'positions' && a instanceof Float32Array && a.length >= 96 && a.length % 3 === 0) {
-      coding = 'vertex';
-      packed = encoder.encodeVertexBuffer(bytes, a.length / 3, 12);
+    let columnStride: number | undefined;
+    if (name === 'index' && a.length >= 64 && (a instanceof Uint16Array || a instanceof Uint32Array)) {
+      const near = marks(a);
+      if (near || encoder) {
+        coding = near ? 'mark' : 'sequence';
+        packed = near ?? encoder!.encodeIndexSequence(bytes, a.length, a.BYTES_PER_ELEMENT);
+      }
+    } else if ((name === 'at' || name === 'positions') && a instanceof Float32Array && a.length >= 96 && a.length % 3 === 0) {
+      coding = 'repeat'; columnStride = 3;
+      packed = repeats(new Uint32Array(a.buffer, a.byteOffset, a.length), 3);
+    } else if (name === 'out' && a instanceof Int8Array && a.length >= 96 && a.length % 4 === 0) {
+      // A direction and its paint are one word. The bytes may start anywhere.
+      coding = 'repeat'; columnStride = 1;
+      packed = repeats(new Uint32Array(bytes.slice().buffer), 1);
     } else if (name === 'data' && a instanceof Uint8Array && a.length % 4 === 0) {
       coding = 'rgba';
-    } else if (name === 'at' && a instanceof Float32Array && a.length >= 96) {
-      const compact = repeatedCoordinates(a);
-      coding = compact ? 'repeat' : 'bytes';
-      packed = compact ?? bytes;
     } else if (raw || name === 'at' || name === 'out') {
       coding = 'bytes';
     }
     if (coding) {
       columns.push([packed, 0, coding]);
       size += packed.length;
-      return { $column: raw ? 'buffer' : type, n: a.length, coding, length: packed.length };
+      return { $column: raw ? 'buffer' : type, n: a.length, coding, length: packed.length, ...(columnStride && { stride: columnStride }) };
     }
     const stride = ['positions', 'colors'].includes(name) ? 3 : 1;
     columns.push([a, stride]);
@@ -133,7 +206,7 @@ export function encode(value: unknown, encoder?: typeof MeshoptEncoder) {
 export function decode<T>(bytes: Uint8Array, transfers?: ArrayBuffer[], decoder?: typeof MeshoptDecoder): T {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
   const magic = view.getUint32(0, true);
-  if (magic !== MAGIC && magic !== ORIGINAL) throw new Error('Unknown map format');
+  if (magic !== MAGIC) throw new Error('Unknown map format');
   let p = offset + view.getUint32(4, true);
   const header = new TextDecoder().decode(bytes.subarray(offset, p));
   const result = JSON.parse(header, (_, v) => {
@@ -152,25 +225,13 @@ export function decode<T>(bytes: Uint8Array, transfers?: ArrayBuffer[], decoder?
       const source = bytes.subarray(p, p + length), dest = new Uint8Array(a.buffer);
       if (coding === 'sequence' && decoder && (kind === 'Uint16Array' || kind === 'Uint32Array'))
         decoder.decodeIndexSequence(dest, count, a.BYTES_PER_ELEMENT, source);
-      else if (coding === 'vertex' && decoder && kind === 'Float32Array' && count % 3 === 0)
-        decoder.decodeVertexBuffer(dest, count / 3, 12, source);
+      else if (coding === 'mark' && length >= count && (length - count) % 4 === 0 && (a instanceof Uint16Array || a instanceof Uint32Array))
+        marked(source, a);
+      else if (coding === 'repeat' && raw % 4 === 0 && (stride === 1 || stride === 3) && raw / 4 % stride === 0 && length >= raw / 4)
+        repeated(source, new Uint32Array(a.buffer), stride);
       else if (coding === 'rgba' && length === raw && length % 4 === 0) {
         const n = length / 4;
         for (let c = 0; c < 4; c++) for (let i = 0; i < n; i++) dest[4*i + c] = source[c*n + i];
-      } else if (coding === 'repeat' && kind === 'Float32Array' && length >= count) {
-        const words = new Uint32Array(a.buffer);
-        let literal = p + count;
-        for (let i = 0; i < count; i++) {
-          const back = source[i];
-          if (back > i) throw new Error('Invalid map coordinate reference');
-          if (back) words[i] = words[i - back];
-          else {
-            if (literal + 4 > p + length) throw new Error('Missing map coordinate');
-            words[i] = view.getUint32(literal, true);
-            literal += 4;
-          }
-        }
-        if (literal !== p + length) throw new Error('Extra map coordinates');
       } else if (coding === 'bytes' && length === raw) dest.set(source);
       else throw new Error('Unsupported map encoding');
       p += length;

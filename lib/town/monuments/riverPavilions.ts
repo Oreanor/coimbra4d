@@ -79,14 +79,14 @@ export const waterMuseum: Builder = (kit, _it, _ground, detail) => {
     kit.material = 'glass'; f.panel(u - half, u + half, y, y + 0.45, detail < 2 ? 0.17 : 0.05);
   };
   for (const [f, h] of [[river, l], [park, l], [north, w], [south, w]] as const) {
-    kit.material = 'corten'; f.panel(-h, h, -0.8, e, 0);
+    kit.material = 'terracottaBrown'; f.panel(-h, h, -0.8, e, 0);
     if (detail === 0) { kit.material = 'cortenRoof'; for (let u = -h + 1.19; u < h - 0.3; u += 1.19) f.block(u - 0.02, u + 0.02, 0, e, 0, 0.025); }
   }
   for (const [x, y] of [[-4.4, 2], [-8.5, 2], [-12.7, 2], [-11.8, 4.25]] as const) slot(river, x - m, y);
   slot(park, m + 12.4, 4.25);
   kit.material = 'glass'; park.panel(m + 5.75 - 1.15, m + 5.75 + 1.15, 0.05, 2.5, 0.06); // to the terrace
   kit.material = 'rust'; north.panel(-0.95, 0.95, 0.05, 2.4, 0.05);
-  hipped(kit, [x0, x1], [z0, z1], e, ridge, 0.12, 'cortenRoof', 'corten');
+  hipped(kit, [x0, x1], [z0, z1], e, ridge, 0.12, 'cortenRoof', 'terracottaBrown');
   // the ivy over it: low by the river, thick to the north and the park, clear of door and slots
   const ivy = (f: Facade, line: readonly (readonly [number, number, number?])[]) => {
     kit.material = 'hedge';

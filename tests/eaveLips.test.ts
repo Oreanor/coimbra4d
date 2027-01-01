@@ -145,11 +145,11 @@ test('no eave enters another house', () => {
     return Math.hypot(x - a[0] - t * (b[0] - a[0]), z - a[1] - t * (b[1] - a[1]));
   }));
   const plan = (h: House) => (plans.get(h) ?? h.outline) as P[];
-  for (const { h, roofs } of surveyed) {
-    if (!h.eaves) continue;
+  for (const { h, roofs, eaves } of surveyed) {
+    if (!eaves) continue;
     const ring = plan(h), kit = new MeshKit(), around: House[] = [];
     for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) around.push(...cells.get(`${Math.floor(h.at[0] / CELL) + i},${Math.floor(h.at[1] / CELL) + j}`) ?? []);
-    for (const roof of roofs) drawEaveLips(kit, roof, freeWalls(roof.ring, ring, h.eaves), .34, 'tile', 'white', 1);
+    for (const roof of roofs) drawEaveLips(kit, roof, freeWalls(roof.ring, ring, eaves), .34, 'tile', 'white', 1);
     for (const [, g] of kit.finish()) {
       const p = g.getAttribute('position');
       for (let i = 0; i < p.count; i++) {

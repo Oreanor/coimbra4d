@@ -8,7 +8,7 @@ import { facade, v3, type MeshKit } from './modernParts.ts';
 
 // The city park between Avenida Navarro and the river as it was about 1934: its lawns, hedges, beds of flowers, pond, lamps and kiosk. What stood where is off
 // the plan (cityParkPlan.ts); how it looked off portugal-864 (a flood of the thirties), portugal-560 and commons-203. Its walks are the square
-// 'parque-da-cidade-1926' of data/streets.json, its trees are in data/greens.json. The entry's frame is turned so that its axes are those of the town.
+// 'parque-da-cidade-1926' and '-1954' of data/streets.json, its trees are in data/greens.json. The entry's frame is turned so that its axes are those of the town.
 
 const UP = v3(0, 1, 0), WALKS = { id: 'parque-da-cidade-1926', kind: 'square', width: 0, line: [], from: 1926, trust: 'known', source: '' } as Parameters<typeof liftOf>[0];
 const QUAY_WALKS = { ...WALKS, id: 'jardim-navarro-1888' };
@@ -39,8 +39,8 @@ export function wallOf(kit: MeshKit, line: readonly P[], y: Y, half: number, h: 
   if (!closed) for (const [e, o] of [[0, 1], [n - 1, n - 2]]) { const [a, b] = edge[e]; kit.quad(up(a, -0.3), up(b, -0.3), up(b, h), up(a, h), v3(line[e][0] - line[o][0], 0, line[e][1] - line[o][1])); }
 }
 
-/** A carpet of flowers on a low mound: a ring of hedge, wings of pale strokes, and the shield with its bars in the middle, head away from (`c`, `s`). */
-function carpet(kit: MeshKit, [x, z]: P, long: number, wide: number, way: number, y: Y, detail: Detail) {
+/** A carpet of flowers on a low mound: a ring of hedge, wings of pale strokes, and the shield with its bars (with `arms`, those of the town: the postcards delcampe-2515687205, 2654186981, 1503859666) in the middle, head away from (`c`, `s`). */
+function carpet(kit: MeshKit, [x, z]: P, long: number, wide: number, way: number, y: Y, detail: Detail, arms = false) {
   const c = Math.cos(way), s = Math.sin(way), N = detail ? 14 : 36, rise = 0.42, rim = Array.from({ length: 24 }, (_, i) => { const a = i / 12 * Math.PI, [u, v] = [Math.cos(a), Math.sin(a)]; return [u, v, y(x + c * u * long - s * v * wide, z + s * u * long + c * v * wide)]; });
   // (one plane over the lawn at its edge: a mound that bent with the land would let the grass through)
   const [mean, du, dv] = [0, 1, 2].map((k) => rim.reduce((sum, p) => sum + p[2] * (k ? p[k - 1] * 2 : 1), 0) / rim.length), lift = Math.max(y(x, z) - mean - rise + 0.1, ...rim.map(([u, v, h]) => h - mean - du * u - dv * v)), base = (u: number, v: number) => mean + du * u + dv * v + lift;
@@ -57,6 +57,22 @@ function carpet(kit: MeshKit, [x, z]: P, long: number, wide: number, way: number
   // the shield: a straight head, a round foot; five bars across it
   const half = 0.36, foot = Array.from({ length: 11 }, (_, i): P => { const a = Math.PI * (i / 10 - 0.5); return [0.02 + 0.36 * Math.cos(a), half * Math.sin(a)]; }), shield: P[] = [[-0.34, -half], ...foot, [-0.34, half]];
   const inner = shield.map(([u, v]): P => [u * 0.84 + 0.002, v * 0.84]);
+  if (arms) {
+    // the arms of the town in flowers, in few large patches: seen from its foot, `r` to the right and `t` up
+    const spot = (r: number, t: number, over: number) => at(-t, -r, over), patch = (pts: readonly P[], over = 0.065) => kit.fan(pts.map(([r, t]) => spot(r, t, over)), UP);
+    const stroke = (pts: readonly P[], w: readonly number[]) => { const e = pts.map(([r, t], i) => { const [a, b] = [pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), h = (w[i] ?? w[w.length - 1]) / 2, n = [-(b[1] - a[1]) / l * h, (b[0] - a[0]) / l * h]; return [[r + n[0], t + n[1]], [r - n[0], t - n[1]]] as const; }); for (let i = 0; i + 1 < e.length; i++) patch([e[i][0], e[i][1], e[i + 1][1], e[i + 1][0]].map(([r, t]): P => [r, t])); };
+    kit.material = 'red'; ring(0.62, 0.82, 0.035); for (let i = 0; i < inner.length; i++) kit.tri(at(0, 0, 0.058), at(...inner[i], 0.058), at(...inner[(i + 1) % inner.length], 0.058), UP);
+    kit.material = 'limePrimrose'; for (let i = 0; i < shield.length; i++) { const j = (i + 1) % shield.length; kit.quad(at(...shield[i], 0.06), at(...shield[j], 0.06), at(...inner[j], 0.06), at(...inner[i], 0.06), UP); }
+    // the cup, the lion on the right of it, the star under the shield
+    patch([[-0.1, 0.03], [0.1, 0.03], [0.05, -0.08], [-0.05, -0.08]]); patch([[-0.018, -0.08], [0.018, -0.08], [0.018, -0.17], [-0.018, -0.17]]); patch([[-0.018, -0.17], [0.018, -0.17], [0.07, -0.23], [-0.07, -0.23]]);
+    stroke([[0.13, -0.2], [0.17, -0.08], [0.2, 0.04], [0.17, 0.12], [0.12, 0.13]], [0.04, 0.07, 0.07, 0.08, 0.05]); stroke([[0.17, -0.09], [0.24, -0.06], [0.25, 0.03], [0.28, 0.09]], [0.03, 0.025]); stroke([[0.18, 0.04], [0.12, 0.07]], [0.04]);
+    for (let i = 0; i < 6; i++) { const a = Math.PI * (i / 3 + 0.5), q = (t: number, l: number): P => [l * Math.cos(t), -0.7 + l * Math.sin(t)]; patch([[0, -0.7], q(a - Math.PI / 6, 0.06), q(a, 0.13), q(a + Math.PI / 6, 0.06)], 0.06); }
+    // the dragon on the left, the lady in the cup, the heads with crowns
+    kit.material = 'leaf'; stroke([[-0.08, -0.2], [-0.16, -0.21], [-0.2, -0.13], [-0.15, -0.05], [-0.19, 0.04], [-0.17, 0.11], [-0.11, 0.12]], [0.025, 0.05, 0.07, 0.08, 0.07, 0.06, 0.05]); patch([[-0.17, 0.02], [-0.19, -0.06], [-0.28, 0.06]]);
+    kit.material = 'white'; patch([[-0.045, 0.035], [0.045, 0.035], [0.025, 0.13], [-0.025, 0.13]]); patch([[-0.022, 0.135], [0.022, 0.135], [0.026, 0.18], [-0.026, 0.18]]);
+    for (const q of [-0.19, 0, 0.19]) patch([[q - 0.045, 0.2], [q + 0.045, 0.2], [q + 0.06, 0.265], [q - 0.06, 0.265]]);
+    return;
+  }
   kit.material = 'rose'; for (let i = 0; i < shield.length; i++) { const j = (i + 1) % shield.length; kit.quad(at(...shield[i], 0.055), at(...shield[j], 0.055), at(...inner[j], 0.055), at(...inner[i], 0.055), UP); }
   for (let i = 0; i < 5; i++) { const v = (i - 2) * 0.115, end = 0.02 + 0.3 * Math.sqrt(Math.max(0, 1 - (v / 0.32) ** 2)), w = 0.026; kit.material = i % 2 ? 'leaf' : 'brickRed'; kit.quad(at(-0.27, v - w, 0.06), at(end - 0.03, v - w, 0.06), at(end - 0.03, v + w, 0.06), at(-0.27, v + w, 0.06), UP); }
 }
@@ -140,11 +156,12 @@ const gardenCityPark: Builder = (kit, it, ground, detail, year) => {
     // (far off a lawn is its bare outline, with every other corner)
     const lay = (ring: readonly P[]) => { drape(kit, ring, lawn, detail === 2 ? 400 : c, x0, z0); if (!detail) skirt(kit, ring, lawn, over + 0.15, 4); };
     kit.material = 'lawn';
-    for (const ring of Object.values(LAWNS)) if (detail < 2) lay(ring.map(own)); else if (ring.length > 9) lay(ring.filter((_, i) => i % 2 === 0).map(own));
+    // (the oval beds by Portagem gave way to the square of 1954: coimbra-46; the last of them, past the edge of that plan, is a guess)
+    for (const [name, ring] of Object.entries(LAWNS)) if (year >= 1954 && /^O\d/.test(name)) continue; else if (detail < 2) lay(ring.map(own)); else if (ring.length > 9) lay(ring.filter((_, i) => i % 2 === 0).map(own));
     for (const [p, r, n] of [[CARPET, ROUND, 36], [ROSETTE, ROUND, 36], [PALM, PALM_LAWN, 24]] as const) lay(round(own(p), r, detail ? n / (detail * 3) : n));
     return;
   }
-  carpet(kit, own(CARPET), 8.8, 8.8, Math.atan2(48.8, 36.7), lawn, detail); carpet(kit, own(OVAL.at), OVAL.long, OVAL.wide, OVAL.way + Math.PI, lawn, detail); rosette(kit, own(ROSETTE), lawn, detail);
+  carpet(kit, own(CARPET), 8.8, 8.8, Math.atan2(48.8, 36.7), lawn, detail, year >= 1954); carpet(kit, own(OVAL.at), OVAL.long, OVAL.wide, OVAL.way + Math.PI, lawn, detail); rosette(kit, own(ROSETTE), lawn, detail);
   const basin = POND.map(own), level = Math.max(...basin.map((p) => lawn(...p)));
   kit.material = 'water'; kit.fan(basin.map(([x, z]) => v3(x, level + 0.06, z)), UP);
   palmBox(kit, own(PALM), lawn(...own(PALM)), detail); kiosk(kit, own(KIOSK), walks(...own(KIOSK)), detail); if (year < 1935) hut(kit, own(HUT), walks(...own(HUT)), detail);

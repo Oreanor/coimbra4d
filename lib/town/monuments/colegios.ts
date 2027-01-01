@@ -107,6 +107,8 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
   const Z = (v: number) => v - 6.6, WHITE: Skin = { wall: 'white', trim: 'stone', roof: 'tile' }, T = detail === 2;
   // heights over the floor: the arcade's floor, the string course, the terrace, the main cornice, the towers' two, the edge of the roofs over the attic and their slope
   const FLOOR = 2.03, BAND = 5.88, DECK = 5.95, E = 14.22, HEAD = 17.65, ATTIC = 15.85, slope = 0.53;
+  // the roof of the long range, a plane through 300 points of the laser on either slope: where its ridge runs, how steep it falls and where it ends
+  const CREST = -15.95, RIDGE = 19.99, PITCH = 0.573, REACH = 7.5, LAST = RIDGE - REACH * PITCH, tiles = (z: number) => RIDGE - Math.abs(z - CREST) * PITCH, rim = (z: number) => tiles(T ? CREST + REACH + 0.35 : z);
   // the plan: towers from IN to OUT, the front of the long range, of the arcade and of the middle, half the middle
   const OUT = 30.55, IN = 21.45, DEEP = -9.35, FRONT = -8.1, GALLERY = -5.75, MID = -4.3, HALF = 3.85, BAYS = [9.2, 14, 18.75] as const, ARCH = 5.14, W = 0.57;
   const LOW = { y: 3.11, t: 4.94 }, MIDDLE = { y: 7.14, t: 8.94 }, HIGH = { y: 11.1, t: 12.88 }, DOOR = { y: 6.05, t: 9, door: true };
@@ -115,10 +117,10 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
   const put = (box: Box, faces: string, at: readonly Row[], step: number, leave?: (face: string, u: number) => boolean) => wing(kit, { box, eaves: E, rise: 0, roof: 'none', skin: WHITE, rows: at, step, over: 1.09, hide: [...'frbl'].filter(s => !faces.includes(s)).join(''), bands: [[BAND, 0.17, 0.07]], leave }, ground, detail);
   const under = (a: number, b: number, c: number, d: number, y: number) => { if (detail === 0) { kit.material = 'stone'; kit.quad(v3(a, y, b), v3(c, y, b), v3(c, y, d), v3(a, y, d), DOWN); } };
   /** Over the cornice a low wall set back, on which the roof of today lies (the laser: a step of 1.6 m; on the photograph the roof still began at the cornice). */
-  const attic = (f: Facade, u0: number, u1: number, back = 0.35) => { const { at } = f; if (T) { kit.material = 'white'; f.panel(u0 - 0.35, u1 + 0.35, E, ATTIC, 0); return; } kit.material = 'stone'; kit.quad(at(u0, E, 0.1), at(u1, E, 0.1), at(u1, E, -back), at(u0, E, -back), UP); kit.material = 'white'; f.panel(u0, u1, E, ATTIC, -back); };
+  const attic = (f: Facade, u0: number, u1: number, back = 0.35, top = ATTIC) => { const { at } = f; if (T) { kit.material = 'white'; const [a, b, d] = [u0 - 0.35, u1 + 0.35, back > 0.5 ? 0.2 - back : 0]; kit.quad(at(a, E, 0), at(b, E, 0), at(b, top, d), at(a, top, d), f.out); return; } kit.material = 'stone'; kit.quad(at(u0, E, 0.1), at(u1, E, 0.1), at(u1, E, -back), at(u0, E, -back), UP); kit.material = 'white'; f.panel(u0, u1, E, top, -back); };
   /** A dormer under a waved hood, its face from the cornice up. */
-  const hooded = (f: Facade, u: number) => {
-    const { at, out } = f, n = detail ? 3 : 8, d = -0.28, half = 2.02, hood = (t: number) => 16.36 + 0.54 * (1 + Math.cos(Math.PI * t)) / 2, back = (y: number) => -0.35 - (y - ATTIC) / slope, side = at(1, 0, 0).sub(at(0, 0, 0)), ts = Array.from({ length: n + 1 }, (_, i) => -1 + 2 * i / n);
+  const hooded = (f: Facade, u: number, from = ATTIC) => {
+    const { at, out } = f, n = detail ? 3 : 6, d = -0.28, half = 2.02, hood = (t: number) => 16.36 + 0.54 * (1 + Math.cos(Math.PI * t)) / 2, back = (y: number) => -0.35 - (y - from) / slope, side = at(1, 0, 0).sub(at(0, 0, 0)), ts = Array.from({ length: n + 1 }, (_, i) => -1 + 2 * i / n);
     if (T) { kit.material = 'white'; f.panel(u - 1.78, u + 1.78, E, 16.5, d); kit.material = 'tile'; kit.quad(at(u - half, 16.5, 0.06), at(u + half, 16.5, 0.06), at(u + half, 16.7, back(16.7)), at(u - half, 16.7, back(16.7)), UP); kit.material = 'glass'; f.panel(u - 1, u + 1, 15.15, 15.9, d + 0.12); return; }
     for (let i = 0; i < n; i++) {
       const [a, b] = [u + ts[i] * half, u + ts[i + 1] * half], [ya, yb] = [hood(ts[i]), hood(ts[i + 1])], [p, q] = [u + ts[i] * 1.78, u + ts[i + 1] * 1.78];
@@ -126,17 +128,17 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
       kit.material = 'tile'; kit.quad(at(a, ya, 0.06), at(b, yb, 0.06), at(b, yb, back(yb)), at(a, ya, back(ya)), UP);
       kit.material = 'stone'; kit.quad(at(a, ya - 0.17, 0.06), at(b, yb - 0.17, 0.06), at(b, yb, 0.06), at(a, ya, 0.06), out); kit.quad(at(a, ya - 0.17, 0.06), at(b, yb - 0.17, 0.06), at(b, yb - 0.17, d), at(a, ya - 0.17, d), DOWN);
     }
-    kit.material = 'white'; for (const s of [-1, 1]) { const x = u + s * 1.78; kit.quad(at(x, E, d), at(x, 16.3, d), at(x, 16.3, back(16.3)), at(x, ATTIC - 0.2, back(16.3)), side.clone().multiplyScalar(s)); }
+    kit.material = 'white'; for (const s of [-1, 1]) { const x = u + s * 1.78; kit.quad(at(x, E, d), at(x, 16.3, d), at(x, 16.3, back(16.3)), at(x, from - 0.2, back(16.3)), side.clone().multiplyScalar(s)); }
     const hole = { u, half: 1.08, y0: 15.15, spring: 15.55, rise: 0.52 };
     kit.material = 'stone'; f.fill({ ...hole, half: 1.24, y0: 15, rise: 0.66 }, d + 0.04, detail ? 4 : 8); kit.material = 'glass'; f.fill(hole, d + 0.08, detail ? 4 : 8);
     if (detail === 0) { kit.material = 'white'; for (const x of [-0.54, 0, 0.54]) upright(f, hole, 8, u + x - 0.03, u + x + 0.03, 15.15, d + 0.1); f.panel(u - 1.05, u + 1.05, 15.53, 15.58, d + 0.1); }
   };
   /** A roof on the attic, its edge a little over the wall. */
-  const laid = (x0: number, z0: number, x1: number, z1: number, ridge: number, long: 'x' | 'z', hip: [number, number]) => { const o = T ? 0.35 : 0; kit.material = 'tile'; steepRoof(kit, x0 - o, z0 - o, x1 + o, z1 + o, ATTIC, ridge, long, hip); under(x0, z0, x1, z1, ATTIC - 0.01); };
+  const laid = (x0: number, z0: number, x1: number, z1: number, ridge: number, long: 'x' | 'z', hip: [number, number], edge = ATTIC) => { const o = T ? 0.35 : 0; kit.material = 'tile'; steepRoof(kit, x0 - o, z0 - o, x1 + o, z1 + o, edge, ridge, long, hip); under(x0, z0, x1, z1, edge - 0.01); };
 
   // the back of the long range
   put([-21, -24.3, 21, FRONT], 'b', rows, 3.2, (_, u) => Math.abs(u) > 17.8 || (-u > -11.5 && -u < 5.8));
-  attic(facade(kit, 0, -24.3, 0, -1), -18, 18); kit.material = 'white'; facade(kit, 0, FRONT - 0.35, 0, 1).panel(-HALF, HALF, E, ATTIC, 0); // (and over the roof of the middle)
+  attic(facade(kit, 0, -24.3, 0, -1), -18, 18, 0.7, rim(-23.6)); kit.material = 'white'; facade(kit, 0, FRONT - 0.35, 0, 1).panel(-HALF, HALF, E, rim(FRONT - 0.35), 0); // (and over the roof of the middle)
   for (const s of [-1, 1]) {
     // a wing back: eight windows and a flat pier on its outer side, by the photograph of the north one
     const x0 = Math.min(s * 18, s * 29.95), x1 = Math.max(s * 18, s * 29.95), END = -30.4, foot = footOf(ground, [x0, END, x1, DEEP]);
@@ -152,7 +154,7 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
     // The front between the tower and the middle: three bays of two windows, a flat pier, one bay with a single window.
     const f = facade(kit, s * 12.65, FRONT, 0, 1), base = footOf(ground, [-21, FRONT - 1, 21, FRONT + 2]), C = (x: number) => s * (x - 12.65), pair = BAYS.flatMap(b => [C(b - 0.92), C(b + 0.92)]), span = (a: number, b: number): P => s > 0 ? [C(a), C(b)] : [C(b), C(a)];
     measured(f, -8.8, 8.8, base, E, [...each([...pair, C(ARCH)], LOW), ...each(pair, MIDDLE), ...each([C(ARCH)], { y: DECK + 0.02, t: 8.86, door: true }), ...each([...pair, C(ARCH)], HIGH)], detail);
-    attic(f, -8.8, 8.8); for (const b of BAYS) hooded(f, C(b));
+    attic(f, -8.8, 8.8, 0.35, rim(FRONT - 0.35)); for (const b of BAYS) hooded(f, C(b), rim(FRONT - 0.35));
     if (!T) { kit.material = 'stone'; moulded(f, -8.8, 8.8, E, 0.6, detail, [false, false]); f.panel(...span(6.44, 7.06), DECK, E - 0.4, 0.06); }
     // The arcade: a full arch by the middle, then three wide openings with a flat head and rounded corners, a white breast in them but where the steps are; columns stand behind the piers (crsi.pt).
     const a = facade(kit, s * 12.65, GALLERY, 0, 1), TOP = 5.33, heads = BAYS.map((b, i): Hole => ({ u: C(b), y0: i === 1 ? FLOOR : 2.43, top: eased(C(b), i === 2 ? 1.8 : 1.95, TOP, 0.72) })), holes: Hole[] = [{ u: C(ARCH), y0: FLOOR, top: arched(C(ARCH), 1.1, 4.31) }, ...heads];
@@ -193,7 +195,7 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
         if (!T && face !== 'inner') {
           // the slab before the middle window on its two brackets; no rail is to be seen on the photograph against the white wall
           kit.material = 'stone'; f.block(two - 1.28, two + 1.28, 5.88, 6.02, 0, 0.7);
-          for (const k of [-1, 1]) { f.block(two + k - 0.2, two + k + 0.2, 5.68, 5.88, 0, 0.5); if (detail === 0) f.block(two + k - 0.16, two + k + 0.16, 5.48, 5.68, 0, 0.26); }
+          if (detail === 0) for (const k of [-1, 1]) { f.block(two + k - 0.2, two + k + 0.2, 5.68, 5.88, 0, 0.5); f.block(two + k - 0.16, two + k + 0.16, 5.48, 5.68, 0, 0.26); }
         }
       }
       // the open storey: five arches close together, a thin column between each two
@@ -211,11 +213,22 @@ const colegioRainhaSanta: Builder = (kit, _it, ground, detail) => {
     }
     kit.material = 'tile'; steepRoof(kit, b[0] - 0.65, b[1] - 0.65, b[2] + 0.65, b[3] + 0.65, HEAD, 20.45, 'z', [5.3, 5.3]); under(b[0] - 0.65, b[1] - 0.65, b[2] + 0.65, b[3] + 0.65, HEAD - 0.01);
   }
-  laid(-24, -24.05, 24, FRONT - 0.25, 19.85, 'x', [3, 3]);
-  // skylights on the back slope, a chimney
+  laid(-24, CREST - REACH, 24, CREST + REACH, RIDGE, 'x', [3, 3], T ? rim(0) : LAST); kit.material = 'tile'; if (!T) kit.quad(v3(-18.25, LAST, CREST - REACH), v3(18.25, LAST, CREST - REACH), v3(18.25, tiles(-23.75), -23.75), v3(-18.25, tiles(-23.75), -23.75), UP); // (behind, its edge a little lower)
+  // Box dormers in a row low on its slopes, seven behind and three in front between the hooded ones: each two metres wide under a lid of tiles nearly level, 0.85 over the slope at its face (the laser's points, five or six on each lid; the lights of the windows are guessed).
+  const boxed = (u: number, s: number) => {
+    const f = facade(kit, u, CREST + s * 5.48, 0, s), { at } = f, y = tiles(CREST + 5.48), top = 17.7, back = (top - y) / (PITCH - 0.15), end = top + 0.15 * back, q = at(1, 0, 0).sub(at(0, 0, 0));
+    kit.material = 'tile'; kit.quad(at(-1.05, top - 0.01, 0.1), at(1.05, top - 0.01, 0.1), at(1.05, end, -back), at(-1.05, end, -back), UP);
+    kit.material = 'white'; for (const k of [-1, 1]) kit.tri(at(k * 0.95, y - 0.05, 0), at(k * 0.95, top, 0), at(k * 0.95, end, -back), q.clone().multiplyScalar(k));
+    if (T) { kit.material = 'glass'; f.panel(-0.95, 0.95, y - 0.05, top, 0); return; }
+    kit.material = 'white'; f.panel(-0.95, 0.95, y - 0.05, top - 0.09, 0);
+    kit.material = 'stone'; f.panel(-1.05, 1.05, top - 0.11, top - 0.01, 0.1); if (detail === 0) { kit.quad(at(-1.05, top - 0.11, 0.1), at(1.05, top - 0.11, 0.1), at(1.05, top - 0.11, 0), at(-1.05, top - 0.11, 0), DOWN); for (const k of [-1, 1]) { const g = (d: number, v: number) => at(k * 1.05, top + v - 0.15 * Math.min(0, d), d); kit.quad(g(0.1, -0.11), g(0.1, -0.01), g(-back, 0), g(-back, -0.1), q.clone().multiplyScalar(k)); } }
+    kit.material = 'glass'; f.panel(-0.8, 0.8, y + 0.12, top - 0.19, 0.03);
+    if (detail === 0) { kit.material = 'white'; for (const x of [-0.27, 0.27]) f.panel(x - 0.025, x + 0.025, y + 0.12, top - 0.19, 0.05); }
+  };
+  for (const u of [-14.1, -9.7, -5.1, -0.1, 5.1, 9.95, 14.65]) boxed(u, -1);
+  for (const u of [-4.95, 0, 5.15]) boxed(u, 1);
+  // a chimney
   if (!T) {
-    const y = (v: number) => ATTIC + (v + 24.05) * (19.85 - ATTIC) / 7.85 + 0.09; kit.material = 'glass';
-    for (const u of [-14.4, -10, -5.7, -0.6, 4.4, 8.8, 13.9]) kit.quad(v3(u - 0.5, y(-20), -20), v3(u + 0.5, y(-20), -20), v3(u + 0.5, y(-18.9), -18.9), v3(u - 0.5, y(-18.9), -18.9), v3(0, 1, -0.6));
     kit.material = 'white'; kit.box(18.8, Z(-17.3), 14, 20.6, 0.45, 0.45, [false, true]); kit.material = 'stone'; kit.box(18.8, Z(-17.3), 20.6, 20.8, 0.55, 0.55, [true, true]);
   }
 

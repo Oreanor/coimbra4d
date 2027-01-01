@@ -86,7 +86,43 @@ export function wallProfile(planes: readonly RoofPlane[], origin: P, p: P, q: P,
 /** The parts set into or onto a roof, each with its ring in the one direction the cut and the cheeks are drawn in. A plan given the other way round used to leave
  * the roof lying over a sunken terrace and to turn the cheeks inside out. */
 export const capsOf = (model?: Pick<CompoundRoof, 'caps'>) => (model?.caps ?? []).map((cap) =>
-  cap.ring.reduce((sum, p, i) => { const q = cap.ring[(i + 1) % cap.ring.length]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? { ...cap, ring: [...cap.ring].reverse() } : cap);
+  cap.ring.reduce((sum, p, i) => { const q = cap.ring[(i + 1) % cap.ring.length]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? { ...cap, ring: [...cap.ring].reverse() } : cap)
+  .flatMap((cap): Cap[] => cap.hipRise || cap.ring.length < 5 ? [cap] : convexParts(cap.ring).map((part) => ({ ...cap, ...part })));
+
+type Cap = NonNullable<CompoundRoof['caps']>[number] & { /** the sides that only part one piece of it from the next, by the corner each starts at: no wall there */ inner?: readonly number[] };
+
+/** The hole for a cap is cut side by side, which is right only where it has no corner turned inwards: an L of a plant room came out with its notch filled aslant.
+ * Such a ring is parted along the side that runs into the corner. A ring without one comes back as it is. */
+export function convexParts(ring: P[]): { ring: P[]; inner?: number[] }[] {
+  type Corner = { p: P; inner?: boolean };
+  const done: Corner[][] = [], left: Corner[][] = [ring.map((p) => ({ p }))];
+  while (left.length) {
+    const r = left.pop()!, n = r.length, at = (i: number) => r[(i + n) % n].p;
+    // the ring runs so that a corner turned outwards has a negative turn; one of under 5 cm is a slip of the pen
+    const i = done.length + left.length > 40 ? -1 : r.findIndex((_, k) => {
+      const [o, p, q] = [at(k - 1), at(k), at(k + 1)], turn = (p[0] - o[0]) * (q[1] - p[1]) - (p[1] - o[1]) * (q[0] - p[0]);
+      return turn > 0.05 * Math.hypot(q[0] - o[0], q[1] - o[1]);
+    });
+    if (i < 0) { done.push(r); continue; }
+    const o = at(i - 1), p = at(i), d = [p[0] - o[0], p[1] - o[1]];
+    let hit: { j: number; s: number; t: number } | undefined;
+    for (let k = 1; k < n - 1; k++) {
+      const a = at(i + k), b = at(i + k + 1), e = [b[0] - a[0], b[1] - a[1]], D = d[0] * e[1] - d[1] * e[0];
+      if (Math.abs(D) < 1e-9) continue;
+      const t = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / D, s = ((a[0] - p[0]) * d[1] - (a[1] - p[1]) * d[0]) / D;
+      if (t > 1e-6 && s > -1e-6 && s < 1 + 1e-6 && (!hit || t < hit.t)) hit = { j: (i + k) % n, s, t };
+    }
+    if (!hit) { done.push(r); continue; }
+    const { j, s } = hit, a = r[j], b = r[(j + 1) % n], run = (from: number, to: number) => { const out: Corner[] = []; for (let k = from; ; k = (k + 1) % n) { out.push(r[k]); if (k === to) return out; } };
+    const X: P = [p[0] + d[0] * hit.t, p[1] + d[1] * hit.t], next = (j + 1) % n;
+    // the corner it meets, where it meets one, else a new one on that side
+    const first = run(i, j), second = run(next, (i + n - 1) % n);
+    if (s < 1e-3) left.push([...first.slice(0, -1), { p: a.p, inner: true }], [a, ...second, { p, inner: true }]);
+    else if (s > 1 - 1e-3) left.push([...first, { p: b.p, inner: true }], [...second, { p, inner: true }]);
+    else left.push([...first, { p: X, inner: true }], [{ p: X, inner: a.inner }, ...second, { p, inner: true }]);
+  }
+  return done.length === 1 ? [{ ring }] : done.map((r) => ({ ring: r.map(({ p }) => p), inner: r.flatMap(({ inner }, k) => inner ? [k] : []) }));
+}
 
 /** Add a branch by keeping the old face wherever ANY new pitch lies
  * below it. On the remainder the new branch wins. The pieces are convex

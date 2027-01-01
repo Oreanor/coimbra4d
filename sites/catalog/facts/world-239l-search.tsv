@@ -99,6 +99,9 @@ robots.txt	dl.uc.pt	Coimbra	—	закрыто правилами	не запр�
 сайт	Folger	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
 сайт	NLA	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
 сайт	MDZ	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+браузер	FranceArchives	https://francearchives.gouv.fr/fr/search?q=Coimbra	287	просмотрены названия первых 200	список снимков и дел Hennebique в world-239l.md
+сайт	Archives de la Haute-Garonne	20 FI, 53 FI, 95 FI	—	проверка на робота	не обходил, снимки открыть вручную
+сайт	MNHN, библиотеки	PHO 57, PHO 58	2	проверка на робота	не обходил, снимки открыть вручную
 API	theses.fr	Coimbra	69	одна нужная	2001PA010558, Santiago Faria о плане де Грёра; просмотрены первые 50
 список литературы	Oxford, Coin Hoards of the Roman Empire	Coimbra	2	ссылка	Salgado da Rocha 1979; Centeno 2012 о Pocariça
 поиск	NCAP, аэросъёмка	Coimbra	0	пусто	

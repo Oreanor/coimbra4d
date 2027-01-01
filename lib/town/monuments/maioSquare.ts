@@ -23,6 +23,11 @@ const STEPS = { foot: -296.6, head: -293.2, north: -185.9, south: -177.7, n: 8 }
 export const ISLAND: P[] = [[-292.35, -215], [-293.15, -212.6], [-294.15, -208.2], [-294.45, -203.9], [-294.15, -200], [-293.35, -196.5], [-292.25, -193.1], [-291.2, -190.5], [-290.7, -190.1], [-290.6, -191.5], [-290.95, -196], [-291.65, -207], [-292.15, -214.3]];
 /** Pavements: the kerb, and behind it the ground up to (and a little into) the houses. */
 const HALL: P[] = [[-287.4, -257], [-287.2, -250], [-286.2, -240], [-285, -230.5], [-283.6, -222.5], [-281.9, -216], [-280.6, -212.5], [-278.9, -210.8]], HALL_BACK: P[] = [[-277, -211.4], [-277.6, -221.7], [-278.8, -226.6], [-280.7, -227], [-282.2, -238], [-281.9, -243], [-284, -257]];
+/** Before the town hall the pavement went round the corner and along its north side, 1.5 m wide at first, wider further up, where it meets that of Rua Olímpio Nicolau:
+ * the kerb on both plans of 1960. Up to it the roadway is a piece of its own in data/streets.json. Here from the corner on, eastwards; behind it the wall. */
+export const ROUND_HALL = [1950, 1980] as const;
+export const HALL_NORTH: P[] = [[-287, -257.7], [-286.1, -258.8], [-284.6, -259.8], [-282.6, -260.5], [-279, -261.5], [-268, -263.7], [-255, -266.7], [-243.8, -270.5]];
+const HALL_WALL: P[] = [[-284, -256.9], [-276, -258.3], [-266, -260.1], [-256, -262.2], [-249.5, -263.2], [-243.8, -268.2]];
 const CORNER: P[] = [[-307.8, -218.9], [-301.4, -221.9], [-294.2, -225.5], [-292.9, -226.3], [-292.5, -227.7], [-293.1, -229.4], [-298.5, -238.8]], CORNER_BACK: P[] = [[-300, -238], [-294.6, -228], [-302.4, -224.1], [-308.7, -220.9]];
 /** Single globes stand on the first and the third pillar of the wall and on the island, clusters of lanterns before the town hall. */
 const LONE: P = [-291.5, -191.5], CLUSTERS: P[] = [[-281.3, -219.8], [-286.4, -248.1]];
@@ -74,14 +79,21 @@ export function within(line: readonly P[], w: number, side: number, closed: bool
   });
 }
 /** A pavement of light stones behind a kerb. */
-export function pavement(kit: MeshKit, kerb: readonly P[], back: readonly P[], y: Y, side: number, detail: Detail, x0: number, z0: number) {
-  const closed = !back.length, h = [0.13, 0.16, 0.3][detail], top: Y = (x, z) => y(x, z) + h, inner = within(kerb, 0.24, side, closed), n = kerb.length;
-  kit.material = detail === 2 ? 'concrete' : 'setts'; drape(kit, [...(detail ? kerb : inner), ...back], top, [4, 8, 20][detail], x0, z0);
+export function pavement(kit: MeshKit, kerb: readonly P[], back: readonly P[], y: Y, side: number, detail: Detail, x0: number, z0: number, inside = detail === 2 ? 'concrete' : 'setts') {
+  const closed = !back.length, h = [0.13, 0.16, 0.3][detail], top: Y = (x, z) => y(x, z) + h, inner = within(kerb, 0.24, side, closed), n = kerb.length, c = [4, 8, 20][detail];
+  // where the kerb takes its height along a stretch: where the stones behind it are cut by the town's grid, or a gap opens between them over uneven ground
+  const steps = (i: number) => {
+    const [p, q, a, b] = [kerb[i], kerb[(i + 1) % n], inner[i], inner[(i + 1) % n]], m = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / [2, 4, 40][detail]));
+    if (detail) return Array.from({ length: m + 1 }, (_, k) => k / m);
+    const ts = [0, 1]; for (const [u, v, o] of [[a[0], b[0], x0], [a[1], b[1], z0]]) for (let g = Math.ceil((Math.min(u, v) + o) / c) * c - o; g < Math.max(u, v); g += c) ts.push((g - u) / (v - u));
+    return ts.sort((t, r) => t - r).filter((t, k, all) => !k || t - all[k - 1] > 1e-6);
+  };
+  kit.material = inside; drape(kit, [...(detail ? kerb : inner), ...back], top, c, x0, z0);
   kit.material = 'kerb';
   for (let i = 0; i + (closed ? 0 : 1) < n; i++) {
-    const [p, q, r, s] = [kerb[i], kerb[(i + 1) % n], inner[(i + 1) % n], inner[i]], m = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / [2, 4, 40][detail]));
-    for (let k = 0; k < m; k++) {
-      const on = (a: P, b: P, t: number): P => [mix(a[0], b[0], t), mix(a[1], b[1], t)], [a, b, c, d] = [on(p, q, k / m), on(p, q, (k + 1) / m), on(s, r, (k + 1) / m), on(s, r, k / m)], v = ([x, z]: P, e = 0) => v3(x, top(x, z) + e, z);
+    const [p, q, r, s] = [kerb[i], kerb[(i + 1) % n], inner[(i + 1) % n], inner[i]], ts = steps(i);
+    for (let k = 1; k < ts.length; k++) {
+      const on = (a: P, b: P, t: number): P => [mix(a[0], b[0], t), mix(a[1], b[1], t)], [a, b, c, d] = [on(p, q, ts[k - 1]), on(p, q, ts[k]), on(s, r, ts[k]), on(s, r, ts[k - 1])], v = ([x, z]: P, e = 0) => v3(x, top(x, z) + e, z);
       kit.quad(v(a, -h - 0.3), v(b, -h - 0.3), v(b), v(a), v3((q[1] - p[1]) * side, 0, -(q[0] - p[0]) * side));
       if (!detail) kit.quad(v(a), v(b), v(c), v(d), UP);
     }
@@ -219,13 +231,14 @@ function steps(kit: MeshKit, up: Y, down: Y, x0: number, z0: number, detail: Det
   }
 }
 
-const gardenMaio: Builder = (kit, it, ground, detail) => {
+const gardenMaio: Builder = (kit, it, ground, detail, year = 1934) => {
   const [x0, z0] = it.at, floor = it.floor ?? 20.8, own = ([x, z]: P): P => [x - x0, z - z0], town: Ground = (x, z) => ground(x - x0, z - z0) + floor, c = [4, 8, 20][detail], lift = liftOf(SQUARE, detail);
   const paved = (f: Ground): Y => { const b = bedOf(f, lift, c); return (x, z) => b(x + x0, z + z0) - floor; }, up = paved(high(town)), down = paved(low(town));
   wall(kit, EDGE.map(own), up, down, detail);
   steps(kit, up, down, x0, z0, detail);
+  const round = year >= ROUND_HALL[0] && year <= ROUND_HALL[1];
   const k = own(KIOSK); kiosk(kit, k, up(...k), down(k[0] - 2.2, k[1]) - 0.35, detail);
-  pavement(kit, ISLAND.map(own), [], up, -1, detail, x0, z0); pavement(kit, HALL.map(own), HALL_BACK.map(own), up, -1, detail, x0, z0); pavement(kit, CORNER.map(own), CORNER_BACK.map(own), (x, z) => inside(x + x0, z + z0, UPPER) ? Math.max(up(x, z), down(x, z)) : down(x, z), -1, detail, x0, z0);
+  pavement(kit, ISLAND.map(own), [], up, -1, detail, x0, z0); pavement(kit, (round ? [...[...HALL_NORTH].reverse(), ...HALL] : HALL).map(own), (round ? [...HALL_BACK.slice(0, -1), ...HALL_WALL] : HALL_BACK).map(own), up, -1, detail, x0, z0); pavement(kit, CORNER.map(own), CORNER_BACK.map(own), (x, z) => inside(x + x0, z + z0, UPPER) ? Math.max(up(x, z), down(x, z)) : down(x, z), -1, detail, x0, z0);
   if (detail === 2) return;
   const lone = own(LONE); globe(kit, lone, up(...lone) + 0.12, detail);
   for (const p of CLUSTERS.map(own)) cluster(kit, p, up(...p) + 0.13, detail);

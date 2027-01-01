@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { browserPath } from '../browser.mjs';
 
-const origin = 'http://127.0.0.1:' + Number(process.argv[2] ?? 3277);
+const origin = 'http://localhost:' + Number(process.argv[2] ?? 3277);
 const prepared = process.env.CITY_LIVE !== '1';
 const browser = await chromium.launch({ executablePath: browserPath(), args: [
   '--disable-background-networking', '--enable-gpu', '--mute-audio', '--enable-unsafe-swiftshader',

@@ -4,7 +4,7 @@
 
 Обе статуи вылеплены заново. Раньше Бротеро был собран из коробок и конусов, Энрикеш стоял кеглей.
 
-**Листы:** [Бротеро: фото, было, стало](sculpture-review/botanic-brotero.webp) · [Бротеро кругом](sculpture-review/botanic-brotero-round.webp) · [Энрикеш: было и стало](sculpture-review/botanic-henriques.webp)
+**Листы:** [Бротеро: фото, было, стало](sculpture-review/botanic-brotero.webp) · [Бротеро кругом](sculpture-review/botanic-brotero-round.webp) · [Энрикеш: было и стало](sculpture-review/botanic-henriques.webp) · [в приложении, 2026](sculpture-review/botanic-app.webp)
 
 ## Бротеро, Суариш душ Рейш, 1887
 

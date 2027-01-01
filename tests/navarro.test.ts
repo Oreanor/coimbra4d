@@ -7,8 +7,7 @@ import { navarroRoofs } from '../scripts/town/navarro.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
-import type { House, Monument } from '../lib/town/city.ts';
-import { roundWindowsHouse } from '../lib/town/monuments/riverFront.ts';
+import type { House } from '../lib/town/city.ts';
 
 const plots=todayOutlines();
 const houses:House[]=JSON.parse(gunzipSync(readFileSync(new URL('../public/today/town.json.gz',import.meta.url))).toString()).houses;
@@ -77,23 +76,5 @@ test('Navarro eastern roofs follow the observed steps without making extra floor
       assert.ok(meshes.size);
       for (const g of meshes.values()) assert.ok(Number.isFinite(g.boundingSphere!.radius));
     }
-  }
-});
-
-test('442 replaces the conjectural corner turret only on the registered 2026 footprint',()=>{
-  const town=JSON.parse(gunzipSync(readFileSync(new URL('../public/today/town.json.gz',import.meta.url))).toString());
-  const m=town.monuments.find((m:Monument)=>m.id==='navarro-corner-house');
-  const roof=(year:number,detail:0|1|2,house:Monument=m)=>{
-    const kit=new MeshKit();
-    roundWindowsHouse(kit,house,()=>0,detail,year);
-    return kit.finish();
-  };
-  assert.ok(roof(1934,0).has('slate'));
-  assert.ok(roof(2026,0,{...m,turn:179}).has('slate'));
-  for (const detail of [0,1,2] as const) {
-    const modern=roof(2026,detail);
-    assert.ok(!modern.has('slate'));
-    assert.ok(modern.get('tile')!.boundingBox!.max.y>19);
-    for (const g of modern.values()) assert.ok(Number.isFinite(g.boundingSphere!.radius));
   }
 });

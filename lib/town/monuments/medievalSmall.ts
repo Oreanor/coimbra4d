@@ -1,5 +1,6 @@
 import { UP, boxFaces, domeProfile, edge, facade, latin, swept, rect, turned, v3, type Facade } from './medievalKit.ts';
 import { belfry, corbels, flat, flight, hole, hood, horseshoe, orders, parapet, pierced, props, pyramid, string, teeth, tiled, towerBox, twin, under, wing, type Box, type Rows, type Teeth } from './medievalParts.ts';
+import { torreDeAnto } from './torreDeAnto.ts';
 import type { Ground, Monument } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 
@@ -92,43 +93,9 @@ export const synagogue: Builder = (kit, it, ground, detail) => {
  * tiled cap, at the back corner on the right, as on the Torre de Anto: photographs of before 1866 and about 1935).
  */
 export const towerHouse: Builder = (kit, it, ground, detail, year) => {
+  if (it.id === 'anto' || it.id === 'anto-old') return torreDeAnto(kit, it, ground, detail, year);
   const [w, d, h] = it.size, l = it.look ?? {}, W = w / 2, b: Box = [-W, -d, W, 0], foot = under(ground, b), roofed = l.roof !== false, rise = roofed ? Math.min(w, d) * 0.26 : 1.7, top = h - rise, wall = String(l.wall ?? 'wallDressed'), floors = Math.max(2, Math.round(top / 4)), fh = top / floors, late = l.door === 'manueline', fine = year >= 1500;
-  const anto = it.id === 'anto' || it.id === 'anto-old';
   for (const [i, { f, half }] of boxFaces(kit, ...b).entries()) {
-    if (anto) {
-      // The local front points north. The lane is on the east (3), the access off the walk on the south (2).
-      // CMC 180038, Temudo & Silva fig. 9, Imago gaps1-663. Above the walk the levels are estimated.
-      const modern = it.id === 'anto', sill = 4.65;
-      const door = hole(2.42, 1.15, sill, sill + 2.45, 0.79);
-      const pair = [-0.95, 0.25].map(u => hole(u, 0.83, 5.18, 7.47, 0.64));
-      const rows = i === 3 ? [modern ? pair : [hole(-0.4, 0.81, 5.22, 7.13, 0.61)]]
-        : i === 2 ? [[hole(-2.2, 0.77, 1.1, 2.95, 0.59)], [hole(-2.2, 0.77, 5.1, 6.95, 0.59), door]]
-        : [[hole(0, 0.68, 1.3, 2.92, 0.5)], [hole(-0.76, 0.72, 5.33, 7.12, 0.56), hole(0.65, 0.2, 5.44, 6.48, 0)]];
-      if (modern) rows.push(i === 3 ? [hole(-0.98, 0.88, 9.73, 11.12, 0), hole(1.69, 0.43, 9.84, 10.77, 0)] : [hole(0.58, 0.94, 9.75, 11.08, 0)]);
-      kit.material = 'wallFoot'; f.panel(-half, half, foot, 0.56, 0);
-      kit.material = 'wallRough'; pierced(f, -half, half, 0.56, top, rows, detail, { trim: 'stone', w: 0.14, back: 'dark' });
-      if (detail < 2) {
-        kit.material = 'wallQuoin';
-        for (let k = 0; k < Math.floor((top - 0.65) / 0.55); k++) {
-          const y = 0.56 + k * 0.55, width = (k + i) % 2 ? 0.62 : 0.38;
-          f.block(-half, -half + width, y, y + 0.545, 0, 0.035);
-          f.block(half - width, half, y, y + 0.545, 0, 0.035);
-        }
-        if (i === 2) {
-          kit.material = 'door'; f.fill(door, detail ? 0.08 : -0.39, 8);
-          flight(f, door.u, 0.82, sill, ground, detail, { landing: 0.84, side: 0 });
-        }
-        if (i === 3 && modern && detail === 0) {
-          kit.material = 'stone';
-          for (const q of pair) {
-            f.block(q.u - 0.034, q.u + 0.034, q.y0, q.spring, -0.1, 0.015);
-            f.block(q.u - q.half, q.u + q.half, q.spring - 0.055, q.spring + 0.015, -0.1, 0.015);
-          }
-          f.block(1.02, 2.28, 5.42, 7.19, 0, 0.085);
-        }
-      }
-      continue;
-    }
     const rows = Array.from({ length: floors - 1 }, (_, k) => { const y = (k + 1) * fh + 0.9; return [hole(half * (i === 0 ? 0.15 : 0) + (k % 2 ? -0.25 : 0.2) * half, fine ? 1.05 : 0.7, y, y + (fine ? 1.75 : 1.3), fine && !late ? 0 : fine ? 0.4 : 0.35)]; });
     const door = hole(i === 0 ? -half * 0.25 : 0, late ? 1.7 : 1.3, 0, 2.6, late ? 0.7 : 0.8);
     kit.material = wall; pierced(f, -half, half, foot, top, i === 0 ? [[door], ...rows] : rows, detail, { trim: 'stone', w: 0.2, back: fine ? 'glass' : 'dark' });
@@ -140,7 +107,7 @@ export const towerHouse: Builder = (kit, it, ground, detail, year) => {
     corbels(f, -half, half, top - 0.25, detail, { d: roofed ? 0.22 : 0.34 }); kit.material = wall; if (!roofed) parapet(f, -half, half, top, 0.5, detail);
   }
   if (roofed && l.chimney) {
-    const x = anto ? -W + 0.85 : W - 0.75, z = -d + 0.75, y = h + 1.1, r = 0.5; kit.material = 'plaster'; swept(kit, rect(x - r, z - r, x + r, z + r), [[0, top], [0, y], [0.12, y + 0.05], [0.12, y + 0.18]]);
+    const x = W - 0.75, z = -d + 0.75, y = h + 1.1, r = 0.5; kit.material = 'plaster'; swept(kit, rect(x - r, z - r, x + r, z + r), [[0, top], [0, y], [0.12, y + 0.05], [0.12, y + 0.18]]);
     kit.material = 'tileOld'; turned(kit, x, z, [[(r + 0.12) * Math.SQRT2, y + 0.18], [r, y + 0.5], [0, y + 0.72]], 4, Math.PI / 4);
     if (detail === 0) for (const { f } of boxFaces(kit, x - r, z - r, x + r, z + r)) { kit.material = 'dark'; for (const u of [-0.22, 0.22]) f.panel(u - 0.07, u + 0.07, y - 0.55, y - 0.2, 0.02); }
   }

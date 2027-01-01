@@ -1,3 +1,4 @@
+import type { Facade } from '../../src/world3d/landmarks/parts.ts';
 import type { CompoundRoof, House, HouseFront, P, RoofPart, RoofPlane } from './city.ts';
 
 /**
@@ -8,17 +9,20 @@ import type { CompoundRoof, House, HouseFront, P, RoofPart, RoofPlane } from './
  * For every wall, by the edge of the plot: metres inwards at its beginning and at its end. The laser sees an eave .7 m before its wall
  * (the median of 1059 fronts that stand right), and this is added already.
  */
-export const BACK: Readonly<Record<number, { /** A corner that moves, as the plan has it: once moved, the house is left alone. */ first: P; at?: number; corners: number; walls: Readonly<Record<number, readonly [number, number]>>; /** The face, where a street view shows it. */ floors?: number; front?: Partial<HouseFront> }>> = {
+export const BACK: Readonly<Record<number, { /** A corner that moves, as the plan has it: once moved, the house is left alone. */ first: P; at?: number; corners: number; walls: Readonly<Record<number, readonly [number, number]>>; /** The face, where a street view shows it. */ floors?: number; front?: Partial<HouseFront>;
+  /** The slope over the front anew, level along the wall: its height over the wall, metres up per metre inwards, the top of the walls. */ slope?: { foot: number; rise: number; eaves: number } }>> = {
   // Avenida Dom Sesnando Davides: one line of two houses, a wedge that closes at the corner of №1664398722
   1498537208: { first: [-343.3, -249.7], corners: 4, walls: { 0: [3.3, 1.4] } },
   1428392621: { first: [-353.7, -241.9], corners: 4, walls: { 0: [3.6, 3.3] } },
   // Couraça dos Apóstolos by the corner of Rua Inácio Duarte: two houses on one plot, a green and a cream one, two bays each. Street View of September 2026:
-  // doors, three rows of windows, and over the cornice a low attic, which the laser sees too (the cornice at 99.5, the edge of the roof at 100.6)
-  250078415: { first: [29.6, -136.4], corners: 7, walls: { 0: [2.2, 2.2] }, floors: 5, front: {
-    storeyWeights: [2.45, 2.45, 2.45, 2.45, 1.05], lowStoreys: true, pane: 'casement', bare: true, wallSection: [.5, 1, 'limeCream'],
-    ground: 'dddd', rows: ['wwww', 'wwww', 'wwww', '-nnn'], entryWidths: { 1: .95, 2: 1.35, 3: 1.25, 4: 1.25 }, glazedDoors: [3, 4], pairedDoors: [2],
+  // doors, three rows of windows, a tiled lip with its gutter, and over it, a little further in, a low attic, which the laser sees too (the lip at 99.5, the edge of
+  // the roof at 100.6, level along the front). The green is measured beside the cream in the same shade: nine tenths as light.
+  250078415: { first: [29.6, -136.4], corners: 7, walls: { 0: [2.2, 2.2] }, floors: 5, slope: { foot: 100.52, rise: .345, eaves: 100.5 }, front: {
+    wall: 'teotonioPanel', plinth: 'teotonioPanel', topWall: 'teotonioPanel', topProjection: -.2,
+    storeyWeights: [2.5, 2.5, 2.5, 2.5, 1], lowStoreys: true, pane: 'casement', bare: true, wallSection: [.5, 1, 'limeCream'],
+    ground: 'dddd', rows: ['wwww', 'wwww', 'wwww', '-n-n-n'], entryWidths: { 1: .95, 2: 1.35, 3: 1.25, 4: 1.25 }, glazedDoors: [3, 4], pairedDoors: [2],
     entryColours: { 1: 'timberDark', 2: 'timberDark', 3: 'white', 4: 'white' },
-    facingPanels: [.625, .875].map(u => ({ levels: [3, 4], span: [u - .09, u + .09] as const, height: [.03, .27] as const, finish: 'stoneAncaOld', depth: .02 })),
+    facingPanels: [.625, .875].map(u => ({ levels: [2, 3], span: [u - .09, u + .09] as const, height: [.03, .27] as const, finish: 'stoneAncaOld', depth: .02 })),
     // the yard is not seen: as many windows there as before, none in the attic
     sides: { 2: { ground: '-', rows: ['-', '-', '-', '-'] }, 4: { ground: 'd', rows: ['-', 'w', 'w', '-'] }, 5: { ground: 'd', rows: ['-', 'w', 'w', '-'] } } } },
   // №5219, its neighbour round the corner: the same line of the street; the plan runs its corner 1.1 m along the wall of the cream house
@@ -67,11 +71,31 @@ export function setBack1162(h: House): House {
     const ring = [outline[0], outline[1], ...p.ring.slice(2)];
     return { ...p, ring, planes: p.planes && from(p.planes, p.ring[0], ring[0]), caps: capsFrom(p.caps, p.ring[0], ring[0]) };
   };
-  const [a, b] = outline;
+  const [a, b] = outline, area = outline.reduce((s, [x, z], i) => { const [p, q] = outline[(i + 1) % n]; return s + x * q - p * z; }, 0);
+  const levelled = (planes: readonly RoofPlane[]): RoofPlane[] => {
+    if (!it.slope) return [...planes];
+    const { foot, rise, eaves } = it.slope, l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.sign(area) * rise / l;
+    return planes.map(([x, z, y], i): RoofPlane => i === 0 ? [-k * (b[1] - a[1]), k * (b[0] - a[0]), foot] : x || z ? [x, z, y] : [0, 0, eaves]);
+  };
   return { ...h, ...(it.floors && { floors: it.floors }), outline, at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], w: Math.hypot(b[0] - a[0], b[1] - a[1]), turn: Math.atan2(a[1] - b[1], b[0] - a[0]) * 180 / Math.PI + (h.turn - Math.atan2(was[0][1] - was[1][1], was[1][0] - was[0][0]) * 180 / Math.PI),
     ...(h.open && { open: h.open.map(o => typeof o === 'number' ? o : [o[0], shift(o[0], o[1]), shift(o[0], o[2])] as typeof o) }),
     ...(h.eaves && { eaves: h.eaves.map(([e, s, t]) => [e, shift(e, s), shift(e, t)] as [number, number, number]) }),
-    ...(profile && { front: { ...h.front!, ...it.front, profile: { ...profile,
+    ...(profile && { front: { ...h.front!, ...it.front, profile: { ...profile, ...(it.slope && { eaves: it.slope.eaves }),
       ...(profile.parts && { parts: profile.parts.map(part) }),
-      ...(profile.measured && { measured: { ...profile.measured, outline, roof: { ...profile.measured.roof, slopes: from(profile.measured.roof.slopes, was[0], outline[0]), caps: capsFrom(profile.measured.roof.caps, was[0], outline[0]) } } }) } } }) };
+      ...(profile.measured && { measured: { ...profile.measured, outline, roof: { ...profile.measured.roof, slopes: levelled(from(profile.measured.roof.slopes, was[0], outline[0])), caps: capsFrom(profile.measured.roof.caps, was[0], outline[0]) } } }) } } }) };
+}
+
+/** The tiled lip under the attic of the double house, its two gutters and the pipe; the roof over the green half ends a tile higher. */
+export function lipOfTwo<L extends { front?: unknown }>(h: House, look: L, year: number): L {
+  if (year !== 2026 || h.seed !== 250078415 || h.floors !== 5) return look;
+  const front = (f: Facade, levels: readonly number[], top: number, detail: 0 | 1 | 2) => {
+    const w = h.w / 2, y = levels[4], { kit } = f;
+    for (const [a, b, gutter] of [[-w, 0, 'limeAsh'], [0, w, 'doorGreen']] as const) {
+      kit.material = 'tileOld'; f.block(a, b, y - 0.02, y + 0.07, -0.2, 0.3); kit.material = gutter; f.block(a, b, y - 0.12, y - 0.02, 0, 0.34);
+    }
+    kit.material = 'tileOld'; f.block(-w, 0, top - 0.02, top + 0.15, -0.2, 0.12); f.block(0, w, top - 0.02, top + 0.06, -0.2, 0.12);
+    if (detail) return;
+    kit.material = 'doorGreen'; f.block(0, w, top - 0.1, top - 0.02, -0.2, 0.14); f.block(w - 0.14, w - 0.05, levels[0], y - 0.1, 0, 0.1);
+  };
+  return { ...look, front };
 }

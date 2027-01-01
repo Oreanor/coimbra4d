@@ -202,7 +202,7 @@ test('only plain near tests are shared', () => {
   assert.equal(near([...NEAR, '--test-name-pattern=x', one], {}), null);
   assert.equal(near(['npm', 'test'], {}), null);
   // a new setting must be named here or there, otherwise its run would answer for others
-  const harmless = ['CI', 'VERCEL', 'npm_execpath', 'COIMBRA_HEAVY', 'COIMBRA_JOBS', 'COIMBRA_QUEUE', 'COIMBRA_QUEUE_BEAT', 'COIMBRA_TURN', 'COIMBRA_TURNS', 'COIMBRA_TURN_FREE', 'TICKET_PASSWORD', 'TICKET_SESSION', 'CITY_BUILD_ARGS', 'CITY_LIVE', 'CITY_SHOTS'];
+  const harmless = ['CI', 'VERCEL', 'npm_execpath', 'COIMBRA_HEAVY', 'COIMBRA_JOBS', 'COIMBRA_QUEUE', 'COIMBRA_QUEUE_BEAT', 'COIMBRA_TURN', 'COIMBRA_TURNS', 'COIMBRA_TURN_FREE', 'COIMBRA_TURN_PLACES', 'COIMBRA_TURN_WIDE', 'COIMBRA_TURN_SETTLED', 'COIMBRA_TURN_LONGEST', 'TICKET_PASSWORD', 'TICKET_SESSION', 'CITY_BUILD_ARGS', 'CITY_LIVE', 'CITY_SHOTS'];
   const read = new Set<string>(['next.config.ts', ...['tests', 'lib', 'cities', 'app', 'scripts'].flatMap(dir => readdirSync(dir, { recursive: true }).map(name => `${dir}/${name}`))]
     .filter(name => /\.(ts|tsx|mjs)$/.test(name)).flatMap(name => [...readFileSync(name, 'utf8').matchAll(/process\.env\.(\w+)/g)].map(m => m[1])));
   assert.deepEqual([...read].filter(name => !SPECIAL.includes(name) && !harmless.includes(name)), []);
