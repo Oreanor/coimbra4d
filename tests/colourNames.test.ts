@@ -15,3 +15,8 @@ test('every colour named in the code of the town is in the palette', () => {
     if (!(name in PALETTE) && !OTHER.has(`${key} ${name}`)) unknown.push(`${file}: ${key} '${name}'`);
   assert.deepEqual([...new Set(unknown)], [], 'these are drawn bright pink: take a name from lib/town/palette.ts');
 });
+test('no colour is given twice: the second silently takes the place of the first, and the site does not build', () => {
+  const source = readFileSync('lib/town/palette.ts', 'utf8').replace(/\/\/.*/g, ''), seen = new Set<string>(), twice = [];
+  for (const [, name] of source.matchAll(/(?<![\w.])([a-zA-Z]\w*):\s*'#/g)) { if (seen.has(name)) twice.push(name); seen.add(name); }
+  assert.ok(seen.size > 200); assert.deepEqual(twice, []);
+});

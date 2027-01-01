@@ -22,8 +22,8 @@ export const PALETTE: Record<string, string> = {
   mosaicPearl: '#9ba19e', mosaicUmber: '#9d8468', mosaicTaupe: '#a29b8b', mosaicSand: '#b7ab92', mosaicRose: '#bda79b', mosaicMist: '#a2abb0', mosaicStraw: '#c2a97d', limeOchre: '#b0763f', gateGreen: '#457f50', stoneBuff: '#cbb999', bambooLeaf: '#a3ab52',
   // Rua Nicolau Chanterenne (off the views of September 2026): the coloured fields of its long blocks, lagoon tiles and ribbed green, moss, ash, clay and ochre; lattices of rusty red; jade panels over windows, bands of rosy brick
   mosaicLagoon: '#94b3ba', ribGreen: '#5b9961', ribMoss: '#7d906b', ribAsh: '#a79e95', ribClay: '#b7754d', ribOchre: '#cda473', latticeRust: '#8a5942', panelJade: '#73887d', brickRose: '#b9806a',
-  // (limeCoral: nº 3 of Rua João de Deus, June 2026, against the stone round its windows)
-  limeCoral: '#cb8582', limeMadder: '#b06e6a', limeCrimson: '#a23b46', doorMaroon: '#5f322c', mosaicGrey: '#858d90', graniteRose: '#927a77',
+  // (limeDamask: nº 3 of Rua João de Deus, June 2026, against the stone round its windows)
+  limeDamask: '#cb8582', limeMadder: '#b06e6a', limeCrimson: '#a23b46', doorMaroon: '#5f322c', mosaicGrey: '#858d90', graniteRose: '#927a77',
   // Rua Tenente Valadim (off the views of December 2021): the salmon, ultramarine, coral and scarlet plaster of its east side, pale blue tiles in relief, crimson doors, new varnish
   limeSalmon: '#e0a390', limeUltra: '#3c72c8', limeCoral: '#cf7a69', limeScarlet: '#c04c4d', limePrimrose: '#ead798', azulejoSky: '#a3c5d8', doorCrimson: '#8a2c3c', timberHoney: '#b07a40',
   limeIce: '#ccd9e2', limeMint: '#d5e0da', limeBlush: '#e2cbc1', limeHoney: '#e2c88c', limeFaded: '#d3bf90', frameNavy: '#2c3e50',
@@ -109,7 +109,7 @@ AS.azulejoEmerald = 'azulejo'; AS.limeSlate = AS.limeCobalt = 'white'; AS.ironGr
 AS.pitch = 'leaf';
 AS.slabPale = AS.slabWorn = 'paving';
 AS.plasterDark = 'white';
-AS.limeCoral = AS.corten = AS.cortenRoof = AS.slateDark = 'white';
+AS.limeCoral = AS.limeDamask = AS.corten = AS.cortenRoof = AS.slateDark = 'white';
 AS.plasterOrange = AS.limeSky = AS.violet = AS.glassFrost = AS.terracotta = AS.terracottaBrown = 'white'; AS.azulejoLilac = AS.azulejoUmber = AS.azulejoTeal = AS.azulejoStraw = 'azulejo';
 AS.limeGreen = AS.limePeach = AS.limeLemon = AS.limeLilac = AS.limeHotel = AS.limeMoss = 'white'; AS.limeApricot = AS.limeButter = AS.limeTerra = 'white';
 AS.slabHoney = AS.oliveGrey = 'white';

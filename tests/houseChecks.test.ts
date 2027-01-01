@@ -78,6 +78,20 @@ test('a waiting job passes a left file and waits for a long live one', async () 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('the build before a push goes right after the job that works now', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'queue-')), put = (time: number, what: string, more = {}) => writeFileSync(`${dir}/${String(time).padStart(15, '0')}-${process.pid}.json`, JSON.stringify({ what, marks: true, ...more }));
+  try {
+    const now = Date.now(); put(now - 90e3, 'works', { began: now - 60e3 }); put(now - 50e3, 'waits'); put(now - 40e3, 'waits too');
+    const job = spawn(process.execPath, ['scripts/heavy.mjs', '--next', '--need=0', '--', 'node', '--version'], { env: { ...process.env, COIMBRA_QUEUE: dir, COIMBRA_QUEUE_BEAT: '500', COIMBRA_HEAVY: '', VERCEL: '', CI: '' } });
+    const ended = new Promise(done => job.on('close', done)); let order: string[] = [];
+    for (let i = 0; i < 150 && order.length < 4; i++) { await new Promise(done => setTimeout(done, 100)); order = queue(dir, () => true).map(r => r.what); }
+    assert.deepEqual(order, ['works', 'node --version', 'waits', 'waits too']);
+    assert.ok(queue(dir, () => true)[1].asked >= now, 'the time of asking is its own');
+    rmSync(`${dir}/${String(now - 90e3).padStart(15, '0')}-${process.pid}.json`);
+    assert.equal(await ended, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('one type check answers all who asked before it began, a later one runs anew', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'types-')), bin = join(dir, 'node_modules/typescript/bin'), tsc = ['node', 'node_modules/typescript/bin/tsc', '--noEmit', '-p', '.'];
   mkdirSync(bin, { recursive: true });

@@ -1,6 +1,7 @@
 // One heavy job at a time for every chat on this machine: builds, whole test runs, checks of all houses.
 //   node scripts/heavy.mjs [--need=2] [--each=1] [--most=4] [--light=--check,--files] -- npm run build:raw
 //   node scripts/heavy.mjs --status
+// --next: right after the job that works now, before all who wait. Only for the common build before a push: for two hours of others' checks it would grow old.
 // Jobs go in the order they came. The first one waits until --need GB of memory are free, four minutes at most, and then
 // goes on with one worker. {jobs} in the command becomes the number of workers, COIMBRA_JOBS tells it to the scripts.
 // --each: GB for one worker, --most: how many at most. Tests are small, a map is not.
@@ -100,14 +101,14 @@ export function queue(dir = folder, living = alive, seen) {
     if (!living(pid)) { drop(dir + '/' + name); continue; }
     let marked = 0;
     try { marked = statSync(dir + '/' + name).mtimeMs; } catch { continue; }
-    let what = '', quiet = PLAIN, began = 0, tests;
-    try { const own = JSON.parse(readFileSync(dir + '/' + name, 'utf8')); what = own.what; began = own.began ?? 0; tests = own.tests; if (own.marks) quiet = QUIET; } catch {}
+    let what = '', quiet = PLAIN, began = 0, asked = Number(name.slice(0, 15)), tests;
+    try { const own = JSON.parse(readFileSync(dir + '/' + name, 'utf8')); what = own.what; began = own.began ?? 0; asked = own.asked ?? asked; tests = own.tests; if (own.marks) quiet = QUIET; } catch {}
     if (seen) {
       const last = seen.get(name), looks = last?.marked === marked ? last.looks + 1 : 0;
       seen.set(name, { marked, looks });
       if (looks >= quiet) { drop(dir + '/' + name); continue; }
     }
-    rows.push({ name, pid, what, began, tests, silent: Date.now() - marked > quiet * LOOK });
+    rows.push({ name, pid, what, began, asked, tests, silent: Date.now() - marked > quiet * LOOK });
   }
   return rows;
 }
@@ -195,7 +196,7 @@ async function main() {
   const own = cut < 0 ? words : words.slice(0, cut), command = cut < 0 ? [] : words.slice(cut + 1);
   if (own.includes('--status')) {
     const rows = queue();
-    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : r.began ? 'работает ' : 'первая, ждёт памяти ') + r.what + ` · ${i || !r.began ? 'в очереди' : 'идёт'} ${Math.round((Date.now() - (!i && r.began || Number(r.name.slice(0, 15)))) / 60e3)} мин` + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
+    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : r.began ? 'работает ' : 'первая, ждёт памяти ') + r.what + ` · ${i || !r.began ? 'в очереди' : 'идёт'} ${Math.round((Date.now() - (!i && r.began || r.asked)) / 60e3)} мин` + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
     return 0;
   }
   if (!command.length) throw new Error('Expected a command after --');
@@ -208,9 +209,10 @@ async function main() {
 
   const need = Number(value('need', 2)) * GB, what = command.join(' ').slice(0, 160);
   mkdirSync(folder, { recursive: true });
-  const asked = Date.now(), name = String(asked).padStart(15, '0') + '-' + process.pid + '.json', kind = common(command), tests = near(command);
+  const asked = Date.now(), works = own.includes('--next') ? queue()[0] : undefined, place = works ? Number(works.name.slice(0, 15)) + 1 : asked;
+  const name = String(place).padStart(15, '0') + '-' + process.pid + '.json', kind = common(command), tests = near(command);
   let began;
-  const file = folder + '/' + name, enter = () => writeFileSync(file, JSON.stringify({ what, marks: true, began, tests: tests ?? undefined }));
+  const file = folder + '/' + name, enter = () => writeFileSync(file, JSON.stringify({ what, marks: true, asked, began, tests: tests ?? undefined }));
   enter();
   // Taken away by mistake, the job comes back to its own place.
   setInterval(() => { const now = new Date(); try { utimesSync(file, now, now); } catch { try { enter(); } catch {} } }, BEAT).unref();
