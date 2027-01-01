@@ -184,7 +184,7 @@ export function masoned(vertex: string, fragment: string, level: Level): [string
   const laid = 'flat varying vec3 vFrom; flat varying float vLaid;'; // where the rows of tiles on a slope begin (lib/town/roofTiles.ts)
   if (level === 'high') {
     v = swap(v, 'attribute float aPaint;', `attribute float aPaint;\n      ${laid}`);
-    v = swap(v, 'vMason = uPaints[paint + 2].z;', 'vMason = uPaints[paint + 2].z; vFrom = position; vLaid = dot(normal, normal) < 0.74 ? 2.0 : dot(normal, normal) < 0.91 ? 1.0 : 0.0;');
+    v = swap(v, 'vMason = uPaints[paint + 2].z;', 'vMason = uPaints[paint + 2].z; vFrom = position; float kept = dot(normal, normal); vLaid = vMason < -3.5 ? floor((1.0 - kept) * 10.0 + 0.5) : kept < 0.74 ? 2.0 : kept < 0.91 ? 1.0 : 0.0;');
   }
   let f = swap(fragment, 'void main() {', `${GLSL(level)}${level === 'high' ? `${laid} uniform float uFirst;\n${SURFACES}` : ''}void main() {`);
   f = swap(f, 'vec3 light = uAmbient * (0.69 + 0.25 * n.y)', `vec3 mdx = dFdx(vPlan), mdy = dFdy(vPlan);

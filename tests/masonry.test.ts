@@ -67,7 +67,7 @@ test('only high samples the clay atlas at the parallax offset and adds relief to
       assert.equal(paint(name, 1) === 0, high);
     }
     assert.equal(paint('tileLimed'), high ? -1.25 : 0, 'tiles with lines of mortar');
-    for (const [name, code] of [['capTile0', -4], ['capTileOld5', -9], ['capTileLimed2', -6]] as const) assert.equal(paint(name), high ? code : 0, name);
+    for (const [name, code] of [['capTile', -4], ['capTileOld', -4], ['capTileLimed', -4]] as const) assert.equal(paint(name), high ? code : 0, name);
     assert.equal(paint('plaster'), high ? -3 : 0);
     assert.equal(paint('stone'), high ? -2 : 0);
     for (const name of ['glass', 'slate', 'tileGlazed']) assert.equal(paint(name), 0);

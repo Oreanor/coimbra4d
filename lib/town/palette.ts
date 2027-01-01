@@ -100,10 +100,10 @@ export const SHEEN: Record<string, number> = { tileSheen: 0.28 };
 export const TILE: Record<string, number> = { rubbleSe: 1.7, cobbles: 0.9, setts: 0.7, settsDark: 0.7, rubbleWarm: 1.7, rubbleGrey: 1.7, rubbleDark: 1.7, dressed: 2.5, dressedPale: 2.5 };
 export const AS: Record<string, string> = { bridgeTeal: 'iron', busAsphalt: 'asphalt', hotelGlass: 'glass', hotelSpandrel: 'glass', bronzeShadow: 'bronze', bronzeWorn: 'bronze', rubbleSe: 'rough', wallRough: 'rough', wallFoot: 'rough', wallCrest: 'rough', wallDressed: 'stone', wallQuoin: 'stone', tileOld: 'tile', tilePale: 'tile', tileLimed: 'tile', tileGlazed: 'tile', tileSheen: 'tile', roofGreen: 'white', cobbles: 'rough', setts: 'rough', settsDark: 'rough', gravel: 'earth', thatch: 'earth', limeOld: 'white', limeFaint: 'white', limeCream: 'white', teotonioCream: 'white', teotonioPier: 'white', limeSand: 'white', limeTan: 'white', limeWarm: 'white', limeAsh: 'white', limeGrey: 'white', limeSmoke: 'white', limeDark: 'white', limeRose: 'white', render: 'plaster', jamb: 'rough', pathSand: 'earth', pathEarth: 'earth', bedEarth: 'earth', kerb: 'stone', lawn: 'leaf', ironWhite: 'white', glassClear: 'glass', glassRoof: 'glass', slats: 'timber', plywood: 'timber', wine: 'white', pillarStone: 'rough', rubbleWarm: 'rough', rubbleGrey: 'rough', rubbleDark: 'rough', lichen: 'plaster', soffit: 'plaster', dressed: 'stone', dressedPale: 'stone' };
 
-// The rows of tiles over the joints of a roof (roofCaps.ts): the tile of the slopes, or white with mortar, in a paint for each
-// of six directions on the plan, which the material needs to lay the tiles along the row (lib/looks/surfaces.ts).
+// The rows of tiles over the joints of a roof (roofCaps.ts): the tile of the slopes, or white with mortar. The way a row runs
+// is in the length of its normals: a paint is one byte, so there can be 255 of them in all (tests/townWorker.test.ts).
 for (const [row, of] of [['capTile', 'tile'], ['capTileOld', 'tileOld'], ['capTilePale', 'tilePale'], ['capTileLimed', 'limeSand']])
-  for (let way = 0; way < 6; way++) { PALETTE[row + way] = PALETTE[of]; AS[row + way] = 'clay'; }
+  { PALETTE[row] = PALETTE[of]; AS[row] = 'clay'; }
 AS.bronzePatina = 'bronze'; AS.bronzeWarm = 'bronze'; AS.bronzeWarmWorn = 'bronze';
 AS.azulejoEmerald = 'azulejo'; AS.limeSlate = AS.limeCobalt = 'white'; AS.ironGreen = 'iron'; AS.leafLime = 'iron';
 AS.pitch = 'leaf';

@@ -10,8 +10,7 @@ export function naturalGrade(g: Grade): Grade {
 export function finishOf(name: string) {
   if (/^tile(Old|Pale|Sheen)?$/.test(name)) return -1;
   if (name === 'tileLimed') return -1.25;
-  const row = /^cap[A-Z][A-Za-z]*(\d+)$/.exec(name); // -4 to -9: the way a row of tiles runs on the plan (roofCaps.ts)
-  if (row) return -4 - Number(row[1]);
+  if (/^capTile/.test(name)) return -4; // a row of tiles over a joint (roofCaps.ts)
   if (/^(stone(Old|Dark)?|rough|base|foot|dressed(Pale)?|jamb)$/.test(name)) return -2;
   if (/^(lime[A-Z]\w*|white|plaster(Dark)?|render|wall|ochre|pink|red|yellow|blue|green|orange|rose)$/.test(name)) return -3;
   return 0;
@@ -81,7 +80,7 @@ export const SURFACES = /* glsl */ `
   }
   // A row over a ridge, a hip or an edge: one column of the very tiles of the slopes, bent over the joint.
   // Its normals turn across it and not along it, so the way it runs is where they do not change. That is good to a
-  // hundredth, too little to count tiles from the middle of the town: those are counted along the direction in its paint,
+  // hundredth, too little to count tiles from the middle of the town: those are counted along the direction kept in the length of its normals,
   // and the measured one only sets the joints square to the row.
   Laid capRow(vec3 n, vec3 dx, vec3 dy) {
     Laid face = Laid(n, vec3(1.0), 0.0, 1.0);
@@ -89,7 +88,7 @@ export const SURFACES = /* glsl */ `
     vec3 down = dx * dot(ny, most) - dy * dot(nx, most);
     if (dot(most, most) < 1e-12 || dot(down, down) < 1e-24) return face; // the end of a row
     down = normalize(down);
-    float way = floor(-vMason - 3.5) * 0.52359878;
+    float way = vLaid * 0.52359878;
     vec3 along = vec3(cos(way), 0.0, sin(way));
     bool level = abs(down.y) < 0.07;
     if (level ? dot(down, along) < 0.0 : down.y > 0.0) down = -down;

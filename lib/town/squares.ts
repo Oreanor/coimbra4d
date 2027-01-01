@@ -30,6 +30,8 @@ const TURNS = (() => {
   return turns;
 })();
 const NUMBER = new Map(PAINTS.map((name, n) => [name, n]));
+// A paint is one byte of a vertex: the 257th would silently be drawn in the colour of the first (1 January 2027: pink window frames all over the town).
+if (PAINTS.length > 256) throw new Error(`palette.ts has ${PAINTS.length - 1} colours, there is room for 255`);
 
 type Lists = Map<string, number[]>;
 /** The triangles of a kit so far: 6 numbers a corner. Taken as they are: `finish` would copy each house's by itself and measure it, a quarter of the whole time. */

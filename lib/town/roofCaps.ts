@@ -127,8 +127,10 @@ export const alongSides = (ring: readonly P[], open: readonly boolean[]) => (fro
   return [from, to].every((p) => Math.abs((p.x - x) * (w - z) - (p.z - z) * (u - x)) / l < 0.05);
 });
 
-/** The direction of a row on the plan, in sixths of a half turn: its paint tells the material which way to count the tiles. */
+/** The direction of a row on the plan, in sixths of a half turn: the length of its normals tells the material which way to count the tiles.
+ * A paint for each direction took twenty more of the 256 there can be. The squares of the lengths are 1, 0.9 and so on to 0.5 (lib/looks/masonry.ts reads them). */
 export const WAYS = 6;
+export const lengthOf = (way: number) => Math.sqrt(1 - 0.1 * way);
 const wayOf = (d: V3) => ((Math.round(Math.atan2(d.z, d.x) / Math.PI * WAYS) % WAYS) + WAYS) % WAYS;
 /** The rows are of the tile of the slopes. */
 const rowOf = (tile: string) => tile === 'tileSheen' ? 'capTileOld' : 'cap' + (/^tile(Old|Pale|Limed)$/.test(tile) ? 'T' + tile.slice(1) : 'Tile');
@@ -167,7 +169,8 @@ export function seen(seam: Seam, slopes: readonly Cover[]): Seam[] {
 export function drawRoofCaps(kit: MeshKit, seams: readonly Seam[], tile = 'tile') {
   for (const { kind, from, to, up, a, b } of seams) {
     const along = to.clone().sub(from), dir = along.clone().normalize();
-    kit.material = rowOf(tile) + wayOf(along);
+    kit.material = rowOf(tile);
+    const long = lengthOf(wayOf(along));
     const top = up.clone().addScaledVector(dir, -up.dot(dir)).normalize(), side = dir.clone().cross(top);
     if (side.dot(b) < 0) side.negate();
     // place across the row, then how far out over which slope and how high. On an edge the row hangs over the wall and comes down before the ends of the tiles.
@@ -181,7 +184,7 @@ export function drawRoofCaps(kit: MeshKit, seams: readonly Seam[], tile = 'tile'
       step.addScaledVector(dir, -step.dot(dir));
       kit.bend = (q) => {
         const share = Math.min(1, Math.max(0, q.clone().sub(p).dot(step) / step.lengthSq())), sine = 0.9 * (s + (t - s) * share);
-        return top.clone().multiplyScalar(Math.sqrt(1 - sine * sine)).addScaledVector(side, sine);
+        return top.clone().multiplyScalar(Math.sqrt(1 - sine * sine)).addScaledVector(side, sine).multiplyScalar(long);
       };
       kit.quad(p, start[i + 1], end[i + 1], end[i], p.clone().add(start[i + 1]).multiplyScalar(0.5).sub(heart));
     }

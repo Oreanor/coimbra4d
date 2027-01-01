@@ -39,7 +39,7 @@ test('only the open gable gets rows along its edges, level eaves none', () => {
 test('a row lies over its seam, closed at the ends, for 14 triangles', () => {
   const kit = new MeshKit(), seams = roofSeams(gable(1.5), never);
   drawRoofCaps(kit, seams);
-  const at = kit.finish().get('capTile0')!.getAttribute('position');
+  const at = kit.finish().get('capTile')!.getAttribute('position');
   assert.equal(at.count / 3, 14);
   const heights = Array.from({ length: at.count }, (_, i) => at.getY(i)), wide = Array.from({ length: at.count }, (_, i) => Math.abs(at.getZ(i) - 3));
   assert.ok(Math.max(...heights) > 1.55 && Math.max(...heights) < 1.62);
@@ -49,7 +49,7 @@ test('a row lies over its seam, closed at the ends, for 14 triangles', () => {
 test('a row on an edge covers the top of the wall under it', () => {
   const kit = new MeshKit(), seams = roofSeams(gable(1.5), alongSides(outline, [false, true, false, false])).filter((s) => s.kind === 'verge');
   drawRoofCaps(kit, seams);
-  const at = kit.finish().get('capTile3')!.getAttribute('position'), out: number[] = [];
+  const at = kit.finish().get('capTile')!.getAttribute('position'), out: number[] = [];
   for (let i = 0; i < at.count; i++) if (at.getX(i) > 9.999) out.push( /* over the face of the wall and beyond it */ at.getY(i) - Math.min(at.getZ(i), 6 - at.getZ(i)) * 0.5);
   assert.ok(Math.max(...out) > 0.03 && Math.min(...out) < -0.09);
 });
@@ -73,17 +73,21 @@ test('stretches on one line are joined and a turn keeps two rows', () => {
   assert.deepEqual(out.map((s) => +s.from.distanceTo(s.to).toFixed(3)).sort(), [3, 7]);
 });
 
-test('a row is painted by its direction, the same up and down', () => {
-  const paintOf = (x: number, z: number) => {
+test('the length of its normals tells the direction of a row, the same up and down, and survives the corners of a map', () => {
+  const wayOf = (x: number, z: number) => {
     const kit = new MeshKit(), up = v3(0, 1, 0), a = v3(-z, 0, x).normalize();
     drawRoofCaps(kit, [{ kind: 'ridge', from: v3(0, 0, 0), to: v3(x * 5, 2, z * 5), up, a, b: a.clone().negate() }]);
-    return [...kit.finish().keys()];
+    const [[name, g]] = [...kit.finish()], n = g.getAttribute('normal'), ways = new Set<number>();
+    assert.equal(name, 'capTile');
+    for (let i = 0; i < 24; i++) { // the round of it, without its ends; a corner keeps a normal in steps of 1/127, and the material reads it so
+      const d = [n.getX(i), n.getY(i), n.getZ(i)].reduce((sum, c) => sum + (Math.round(c * 127) / 127) ** 2, 0), way = (1 - d) * 10;
+      assert.ok(Math.abs(way - Math.round(way)) < 0.25, `${d}`); ways.add(Math.round(way) + 0);
+    }
+    return [...ways];
   };
-  assert.deepEqual(paintOf(1, 0), ['capTile0']);
-  assert.deepEqual(paintOf(0, 1), ['capTile3']);
-  assert.deepEqual(paintOf(1, 2), ['capTile2']);
-  assert.deepEqual(paintOf(-1, -2), ['capTile2']);
-  assert.deepEqual(paintOf(1, -0.02), ['capTile0']);
+  for (let way = 0; way < 6; way++) for (const sign of [1, -1]) assert.deepEqual(wayOf(sign * Math.cos(way * Math.PI / 6), sign * Math.sin(way * Math.PI / 6)), [way]);
+  assert.deepEqual(wayOf(1, 2), [2]);
+  assert.deepEqual(wayOf(1, -0.02), [0]);
 });
 
 test('on real houses the rows stand over the slopes, and never by more than 15 cm', () => {
@@ -114,7 +118,7 @@ test('the normals of a row tell the place across it and stay the same along it',
   const kit = new MeshKit(), seams = roofSeams(gable(1.5), never);
   drawRoofCaps(kit, seams, 'tileOld');
   const [[name, g]] = [...kit.finish()], at = g.getAttribute('position'), n = g.getAttribute('normal');
-  assert.equal(name, 'capTileOld0');
+  assert.equal(name, 'capTileOld');
   let seen = 0;
   for (let i = 0; i < at.count; i++) {
     if (Math.abs(n.getX(i)) > 0.5) continue; // its ends
