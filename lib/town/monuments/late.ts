@@ -15,6 +15,7 @@ function fragment(k: MeshKit, ground: Ground, detail: Detail, a: P, b: P, high: 
   const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz);
   const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
   const f = facade(k, x, z, -dz / length, dx / length);
+  const back = f.out.clone().negate(); // (a wall that stands free: a block has no back of its own)
   const n = Math.max(1, Math.ceil(length / (detail === 2 ? 5 : 2.2)));
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n, y = ground(a[0] + dx * t, a[1] + dz * t);
@@ -22,9 +23,11 @@ function fragment(k: MeshKit, ground: Ground, detail: Detail, a: P, b: P, high: 
     const l = length * (i / n - 0.5), r = l + length / n;
     k.material = i % 3 ? 'wallRough' : 'rough';
     f.block(l, r, y - 2.2, top, -width / 2, width / 2);
+    k.quad(f.at(l, y - 2.2, -width / 2), f.at(r, y - 2.2, -width / 2), f.at(r, top, -width / 2), f.at(l, top, -width / 2), back);
     if (!detail) {
       k.material = i % 2 ? 'stoneOld' : 'wallCrest';
       f.block(l + 0.02, r - 0.02, top, top + 0.11, -width / 2 + 0.04, width / 2 - 0.04);
+      const d = -width / 2 + 0.04; k.quad(f.at(l + 0.02, top, d), f.at(r - 0.02, top, d), f.at(r - 0.02, top + 0.11, d), f.at(l + 0.02, top + 0.11, d), back);
     }
   }
 }

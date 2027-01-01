@@ -50,11 +50,11 @@ export function crossing(kit: MeshKit, detail: Detail, year: number) {
   if (year >= 1711) dome(kit, detail);
 }
 
-/** The dome of about 1711: rows of scale tiles, white and dark blue by turns, eight green ribs; on it a blind lantern of white stone with an iron angel. */
+/** The dome of about 1711: rows of scale tiles, white and dark blue by turns, eight green ribs; on it a blind lantern of white stone with an iron angel. Its shape by the photographs of 2026, its height by the raw points of 2024: 50 on the tiles, within 0.1 m, and the lantern’s cornice at 31.6. */
 function dome(kit: MeshKit, detail: Detail) {
-  const z = AXIS, n = [24, 12, 6][detail], turn = Math.PI / n, line: P2[] = [[3.32, 24.2], [3.3, 24.9], [3.22, 25.6], [3, 26.15], [2.73, 26.7], [2.27, 27.2], [1.5, 27.7]];
-  if (detail === 2) { kit.material = 'azulejo'; turned(kit, 0, z, [[3.4, NECK], [3.2, 25.6], [2.4, 27.1], [1.3, 27.8]], n, turn); kit.material = 'stoneAnca'; turned(kit, 0, z, [[1.1, 27.7], [1.1, 31.9], [0, 33.2]], 5); return; }
-  kit.material = 'stoneAncaOld'; turned(kit, 0, z, [[4, NECK - 0.02], [4, 23.55], [3.75, 23.57], [3.75, 23.85], [3.5, 23.87], [3.5, 24.18], [3.3, 24.2]], n, turn);
+  const z = AXIS, n = [24, 12, 6][detail], turn = Math.PI / n, line: P2[] = [[3.32, 23.95], [3.3, 24.65], [3.22, 25.35], [3, 25.9], [2.73, 26.45], [2.27, 26.95], [1.5, 27.45]];
+  if (detail === 2) { kit.material = 'azulejo'; turned(kit, 0, z, [[3.4, NECK], [3.2, 25.35], [2.4, 26.85], [1.3, 27.55]], n, turn); kit.material = 'stoneAnca'; turned(kit, 0, z, [[1.1, 27.45], [1.1, 31.65], [0, 32.95]], 5); return; }
+  kit.material = 'stoneAncaOld'; turned(kit, 0, z, [[4, NECK - 0.02], [4, 23.5], [3.75, 23.52], [3.75, 23.72], [3.5, 23.74], [3.5, 23.93], [3.3, 23.95]], n, turn);
   if (detail === 1) { kit.material = 'azulejo'; turned(kit, 0, z, line, n, turn); }
   else {
     // 26 rows, evenly along the curve
@@ -64,32 +64,32 @@ function dome(kit: MeshKit, detail: Detail) {
   }
   // the blind lantern
   const L = detail ? 8 : 16; kit.material = 'stoneAnca';
-  turned(kit, 0, z, detail ? [[1.45, 27.65], [1.45, 28.25], [1.05, 28.3], [1.05, 30.9], [1.25, 31.6], [1.25, 31.85], [1.02, 31.9]] : [[1.45, 27.65], [1.5, 27.8], [1.42, 27.9], [1.42, 28.2], [1.15, 28.3], [1.05, 28.42], [1.05, 30.75], [1.12, 30.9], [1.12, 31.05], [1.08, 31.1], [1.08, 31.4], [1.16, 31.5], [1.25, 31.65], [1.25, 31.85], [1.02, 31.92]], L);
-  kit.material = 'stoneAncaOld'; turned(kit, 0, z, [[1.02, 31.9], [0.97, 32.3], [0.78, 32.75], [0.5, 33.05], [0.15, 33.2], [0.12, 33.45], [0.2, 33.6], [0.12, 33.78], [0, 33.82]], detail ? 8 : 12);
+  turned(kit, 0, z, detail ? [[1.45, 27.4], [1.45, 28], [1.05, 28.05], [1.05, 30.65], [1.25, 31.35], [1.25, 31.6], [1.02, 31.65]] : [[1.45, 27.4], [1.5, 27.55], [1.42, 27.65], [1.42, 27.95], [1.15, 28.05], [1.05, 28.17], [1.05, 30.5], [1.12, 30.65], [1.12, 30.8], [1.08, 30.85], [1.08, 31.15], [1.16, 31.25], [1.25, 31.4], [1.25, 31.6], [1.02, 31.67]], L);
+  kit.material = 'stoneAncaOld'; turned(kit, 0, z, [[1.02, 31.65], [0.97, 32.05], [0.78, 32.5], [0.5, 32.8], [0.15, 32.95], [0.12, 33.2], [0.2, 33.35], [0.12, 33.53], [0, 33.57]], detail ? 8 : 12);
   kit.material = 'stoneAnca';
   // on the cornice: obelisks at the corners, balls between
   for (const x of [-1, 1]) for (const w of [-1, 1]) { turned(kit, x * 4.22, z + w * 4.22, detail ? [[0.44, NECK], [0.44, 25.15], [0.28, 25.2], [0, 27.1]] : [[0.44, NECK], [0.44, 24.9], [0.52, 25], [0.52, 25.12], [0.4, 25.17], [0.24, 25.3], [0.29, 25.4], [0.05, 27]], 4, Math.PI / 4); if (!detail) ball(kit, x * 4.22, z + w * 4.22, 27.05, 0.12); }
   for (let k = 0; k < 4; k++) for (const u of [-1.43, 1.43]) { const e = k * Math.PI / 2, x = Math.cos(e) * 4.22 - Math.sin(e) * u, w = Math.sin(e) * 4.22 + Math.cos(e) * u; turned(kit, x, z + w, detail ? [[0.42, NECK], [0.42, 25]] : [[0.42, NECK], [0.42, 24.75], [0.49, 24.82], [0.49, 24.95], [0.2, 25.02], [0.1, 25.1]], 4, Math.PI / 4); ball(kit, x, z + w, 25.28, 0.23); }
   bellArch(kit, detail);
-  if (detail) { kit.material = 'iron'; kit.beam(v3(0, 33.7, z), v3(0, 35.5, z), 0.2, 0.2, UP); return; }
+  if (detail) { kit.material = 'iron'; kit.beam(v3(0, 33.45, z), v3(0, 35.25, z), 0.2, 0.2, UP); return; }
   // eight scrolls round its foot, eight blind panels between pilasters
   for (let k = 0; k < 8; k++) {
     const e = (k + 0.5) * Math.PI / 4, c = facade(kit, Math.cos(e) * 1.02, z + Math.sin(e) * 1.02, Math.cos(e), Math.sin(e)), g = facade(kit, Math.cos(e - Math.PI / 8) * 1.02, z + Math.sin(e - Math.PI / 8) * 1.02, Math.cos(e - Math.PI / 8), Math.sin(e - Math.PI / 8));
-    kit.material = 'stoneAnca'; g.block(-0.1, 0.1, 28.4, 30.75, 0, 0.12); c.surround(hole(0, 0.42, 28.7, 30.45), 0.07, 0.07, 5); kit.material = 'stoneAncaOld'; c.fill(hole(0, 0.42, 28.7, 30.45), 0.035, 5);
-    const prof: P2[] = [[0.42, 28.28], [0.42, 28.5], [0.32, 28.62], [0.22, 28.7], [0.16, 28.95], [0.02, 29.02]]; kit.material = 'stoneAnca'; for (let i = 0; i + 1 < prof.length; i++) { const [a, b] = [prof[i], prof[i + 1]]; kit.quad(g.at(-0.08, a[1], a[0]), g.at(0.08, a[1], a[0]), g.at(0.08, b[1], b[0]), g.at(-0.08, b[1], b[0]), g.out.clone().add(v3(0, 0.6, 0))); for (const s of [-1, 1]) kit.quad(g.at(s * 0.08, a[1], 0), g.at(s * 0.08, a[1], a[0]), g.at(s * 0.08, b[1], b[0]), g.at(s * 0.08, b[1], 0), g.at(s, 0, 0).sub(g.at(0, 0, 0))); }
+    kit.material = 'stoneAnca'; g.block(-0.1, 0.1, 28.15, 30.5, 0, 0.12); c.surround(hole(0, 0.42, 28.45, 30.2), 0.07, 0.07, 5); kit.material = 'stoneAncaOld'; c.fill(hole(0, 0.42, 28.45, 30.2), 0.035, 5);
+    const prof: P2[] = [[0.42, 28.03], [0.42, 28.25], [0.32, 28.37], [0.22, 28.45], [0.16, 28.7], [0.02, 28.77]]; kit.material = 'stoneAnca'; for (let i = 0; i + 1 < prof.length; i++) { const [a, b] = [prof[i], prof[i + 1]]; kit.quad(g.at(-0.08, a[1], a[0]), g.at(0.08, a[1], a[0]), g.at(0.08, b[1], b[0]), g.at(-0.08, b[1], b[0]), g.out.clone().add(v3(0, 0.6, 0))); for (const s of [-1, 1]) kit.quad(g.at(s * 0.08, a[1], 0), g.at(s * 0.08, a[1], a[0]), g.at(s * 0.08, b[1], b[0]), g.at(s * 0.08, b[1], 0), g.at(s, 0, 0).sub(g.at(0, 0, 0))); }
   }
   // the thin rail between them
   kit.material = 'iron'; for (let k = 0; k < 4; k++) { const e = k * Math.PI / 2, f = facade(kit, Math.cos(e) * 4.22, z + Math.sin(e) * 4.22, Math.cos(e), Math.sin(e)); for (const [a, b] of [[-3.9, -1.75], [-1.1, 1.1], [1.75, 3.9]]) { if (k === 1 && a === -1.1) continue; for (const y of [23.7, 24.15]) kit.beam(f.at(a, y, 0), f.at(b, y, 0), 0.035, 0.035, UP); for (let i = 1; i < 6; i++) { const u = a + (b - a) * i / 6; kit.beam(f.at(u, NECK, 0), f.at(u, 24.15, 0), 0.03, 0.03, f.out); } } }
   // the angel with his cross, a flat vane
   const c = facade(kit, 0, z, 0, 1), flatOf = (pts: P2[]) => { for (const [d, o] of [[0.03, 1], [-0.03, -1]] as const) for (let i = 1; i + 1 < pts.length; i++) kit.tri(c.at(...pts[0], d), c.at(...pts[i], d), c.at(...pts[i + 1], d), v3(0, 0, o)); };
-  kit.beam(v3(0, 33.75, z), v3(0, 34.3, z), 0.06, 0.06, UP); flatOf([[-0.12, 34.1], [0.2, 34.15], [0.16, 34.75], [0.12, 35.05], [-0.12, 35.05], [-0.18, 34.7]]); flatOf([[0.1, 34.7], [0.5, 34.9], [0.42, 35.15], [0.1, 35.05]]); flatOf([[-0.1, 34.95], [-0.42, 35.12], [-0.42, 35.2], [-0.08, 35.06]]); flatOf([[-0.09, 35.05], [0.09, 35.05], [0.1, 35.2], [0, 35.3], [-0.1, 35.2]]); kit.beam(v3(-0.42, 34.8, z), v3(-0.42, 35.7, z), 0.04, 0.05, v3(0, 0, 1), [true, true]); kit.beam(v3(-0.58, 35.5, z), v3(-0.26, 35.5, z), 0.04, 0.05, v3(0, 0, 1), [true, true]);
+  kit.beam(v3(0, 33.5, z), v3(0, 34.05, z), 0.06, 0.06, UP); flatOf([[-0.12, 33.85], [0.2, 33.9], [0.16, 34.5], [0.12, 34.8], [-0.12, 34.8], [-0.18, 34.45]]); flatOf([[0.1, 34.45], [0.5, 34.65], [0.42, 34.9], [0.1, 34.8]]); flatOf([[-0.1, 34.7], [-0.42, 34.87], [-0.42, 34.95], [-0.08, 34.81]]); flatOf([[-0.09, 34.8], [0.09, 34.8], [0.1, 34.95], [0, 35.05], [-0.1, 34.95]]); kit.beam(v3(-0.42, 34.55, z), v3(-0.42, 35.45, z), 0.04, 0.05, v3(0, 0, 1), [true, true]); kit.beam(v3(-0.58, 35.25, z), v3(-0.26, 35.25, z), 0.04, 0.05, v3(0, 0, 1), [true, true]);
 }
 const ball = (kit: MeshKit, x: number, z: number, y: number, r: number) => turned(kit, x, z, [[0, y - r], [r * 0.8, y - r * 0.6], [r, y], [r * 0.8, y + r * 0.6], [0, y + r]], 6);
 
 /** A small bell arch on the west cornice, taken for one of the dome's own time. */
 function bellArch(kit: MeshKit, detail: Detail) {
   const f = facade(kit, 0, AXIS + 4.36, 0, 1), g = facade(kit, 0, AXIS + 4.0, 0, -1), q = hole(0, 0.9, NECK, 26.1); kit.material = 'stoneAnca';
-  if (detail) { for (const s of [-1, 1]) f.block(s * 0.6 - 0.15, s * 0.6 + 0.15, NECK, 26, -0.36, 0); f.block(-0.75, 0.75, 25.9, 26.4, -0.36, 0); return; }
+  if (detail) { for (const e of [f, g]) { for (const s of [-1, 1]) e.block(s * 0.6 - 0.15, s * 0.6 + 0.15, NECK, 26, -0.36, 0); e.block(-0.75, 0.75, 25.9, 26.4, -0.36, 0); } return; }
   for (const e of [f, g]) { e.wall(-0.75, 0.75, NECK, 26.3, [q], 6, e === f ? { depth: 0.36, reveal: 'stoneAnca' } : {}); kit.tri(e.at(-0.5, 26.3, 0), e.at(0.5, 26.3, 0), e.at(0, 26.75, 0), e.out); }
   for (const s of [-1, 1]) { facade(kit, s * 0.75, AXIS + 4.18, s, 0).panel(-0.18, 0.18, NECK, 26.3, 0); kit.quad(f.at(s * 0.5, 26.3, 0), f.at(s * 0.5, 26.3, -0.36), f.at(0, 26.75, -0.36), f.at(0, 26.75, 0), v3(s, 1, 0)); }
   f.block(-0.85, 0.85, 26.22, 26.32, -0.4, 0.04); turned(kit, 0, AXIS + 4.18, [[0.06, 26.7], [0.13, 26.85], [0, 27.05]], 5);

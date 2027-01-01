@@ -24,12 +24,14 @@ const old = JSON.parse(read('old.json').toString()), table = JSON.parse(read('le
  * the plain today. The town's figures lean on the books: the water a little over Loureiro's 2 to 3 m, the plain the top of the river's own gravel under the convent of
  * S. Domingos, 8.2 to 10.2 m (Almeida, Silva, Dias, Perpétuo 2013, fig. 5; today's street there is at 20). The sea's are nought; between them, and up to the
  * gorge where the bed is rock, A GUESS of even fall.
+ * Above the town two more: the summer water just before the weir of 1981, and since. Portela, before: 21 m, off two photographs of its two bridges (1912-40), whose decks the
+ * laser of 2024 has at 31.3 and 42.9 m; between it and the town an even fall. Since: the weir's pool, by the laser level to within 0.2 m from the weir to past Portela. Further up A GUESS.
  */
 export const VALLEY = [
   [-8.8557, 40.1460, 0, 0.6, 1.2], [-8.7962, 40.1181, 0, 0.6, 1.5], [-8.7257, 40.1482, 0, 0.7, 2.4], [-8.6838, 40.1500, 0, 0.8, 3], [-8.6509, 40.1605, 0, 1, 4], [-8.6169, 40.1835, 0.05, 1.3, 4],
   [-8.5880, 40.1912, 0.25, 1.9, 4.8], [-8.5420, 40.2006, 0.8, 3.2, 7], [-8.5120, 40.2126, 1.4, 4.8, 9], [-8.4907, 40.2153, 1.9, 5.8, 10.8], [-8.4648, 40.2198, 2.6, 7, 13], [-8.4536, 40.2201, 2.8, 7.4, 14.6],
-  [-8.4400, 40.2150, 3.2, 8, 16.5], [-8.4325, 40.2070, 3.5, 8.6, 18.5], [-8.4242, 40.1957, 4, 9.2, 19.6], [-8.4224, 40.1833, 4.7, 10, 21], [-8.4144, 40.1783, 5.3, 10.6, 22], [-8.4049, 40.1799, 5.9, 11.2, 23], [-8.3930, 40.1869, 6.9, 12.4, 25],
-  [-8.3677, 40.1995, 10.5, 17, 30], [-8.3470, 40.2107, 16, 23, 34], [-8.3204, 40.2344, 25, 32, 39], [-8.2795, 40.2552, 31, 37, 39.5], [-8.2747, 40.2689, 34, 40, 40],
+  [-8.4400, 40.2150, 3.2, 8, 16.5], [-8.4325, 40.2070, 3.5, 8.6, 18.5, 17.5, 18], [-8.4242, 40.1957, 4, 9.2, 19.6, 18.6, 18], [-8.4224, 40.1833, 4.7, 10, 21, 19.6, 18], [-8.4144, 40.1783, 5.3, 10.6, 22, 20.3, 18], [-8.4049, 40.1799, 5.9, 11.2, 23, 20.9, 18], [-8.3930, 40.1869, 6.9, 12.4, 23.6, 21.8, 18],
+  [-8.3677, 40.1995, 10.5, 17, 30, 24, 21.5], [-8.3470, 40.2107, 16, 23, 34, 29, 28], [-8.3204, 40.2344, 25, 32, 39], [-8.2795, 40.2552, 31, 37, 39.5], [-8.2747, 40.2689, 34, 40, 40],
 ];
 
 /**
@@ -55,7 +57,7 @@ export function oldLand(forum, year = 100) {
   const line = [], wetter = (waterIn(year) - 3.5) / (17.5 - 3.5), higher = (plainIn(year) - 8.6) / (18.5 - 8.6);
   VALLEY.forEach(([lng, lat, ...rest], i) => {
     // (how far the water and the plain have come from what they were to what they are goes for all the valley as it goes for the town)
-    const [water, plain, now] = rest, p = [east(lng), south(lat), mix(water, Math.max(water, now - 1), wetter), plain, now, mix(plain, now, higher)], q = line.at(-1);
+    const [water, plain, now, before = Math.max(water, now - 1), pool] = rest, p = [east(lng), south(lat), pool !== undefined && year > 1981 ? pool : mix(water, before, wetter), plain, now, mix(plain, now, higher)], q = line.at(-1);
     if (q) { const n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 250); for (let k = 1; k < n; k++) line.push(p.map((v, c) => mix(q[c], v, k / n))); }
     line.push(p);
   });
@@ -261,6 +263,11 @@ export function oldLand(forum, year = 100) {
     let sum = 0; for (const [u, v] of raised) { const d = (x - u) ** 2 + (y - v) ** 2; if (d < 14000) sum += Math.exp(-d / 2600); }
     const at = valley(x, y); return Math.max(smooth(0.3, 1, sum), laserCounts(x, y) * (year > 1963 ? 1 : smooth(at.plain + 4, at.plain + 12, hillAt(x, y, at))));
   };
+  /**
+   * 0..1: where the bank has been measured as it is in our time. Since the weir of 1981 the river is held level through the town, and its banks are walls and short slopes: the survey of
+   * 2024 has the ground at 19 to 20 m right up to the edge, and no strand before it.
+   */
+  const banked = (x, y) => year >= 1981 ? laserCounts(x, y) : 0;
   /** What has been dug out and is kept dry (`works` that are `dry`): its ground by the laser, and how surely one is inside it; nothing elsewhere. */
   function pit(x, y) { for (const w of works) if (w.dry && w.years[1] <= year && within(x, y, w.outline)) return { h: ground(x, y), counts: smooth(0, 12, toEdge(x, y, w.outline)) }; }
   /**
@@ -279,6 +286,13 @@ export function oldLand(forum, year = 100) {
     };
   });
   const laid = (x, y, h) => made.reduce((so, on) => on(x, y, so), h);
+  /**
+   * What of it is laid once more when the streets are in, from `again` metres off their middles on. A street close by the river can only be held up on the coarse grids
+   * by lifting the land on its other side: by Miranda's mill there stood a ridge of 2 m along the houses.
+   */
+  const now = table.laid.filter(({ years }) => years[0] <= year && years[1] >= year);
+  const again = { boxes: now.filter((it) => it.again).map(({ outline, soft }) => [0, 1].map((c) => [Math.min(...outline.map((p) => p[c])) - soft, Math.max(...outline.map((p) => p[c])) + soft])),
+    at: (x, y, h, away) => made.reduce((so, on, i) => now[i].again ? so + (on(x, y, so) - so) * smooth(now[i].again, now[i].again + 5, away) : so, h) };
   /** 0..1: ground held up by a wall at the water's edge (`laid` with `quay`), which has no strand before it. */
   const quays = table.laid.filter((it) => it.quay && it.years[0] <= year && it.years[1] >= year), quay = (x, y) => quays.reduce((most, it) => Math.max(most, 1 - smooth(0, it.soft, offOutline(x, y, it.outline))), 0);
   const { estuary } = old, bits = gunzipSync(read('estuary.bin.gz'));
@@ -287,5 +301,5 @@ export function oldLand(forum, year = 100) {
     const i = Math.floor((x - estuary.x) / estuary.cell), j = Math.floor((y - estuary.y) / estuary.cell), k = j * estuary.wide + i;
     return i < 0 || j < 0 || i >= estuary.wide || j >= estuary.high ? 0 : bits[k >> 3] >> (7 - (k & 7)) & 1;
   }
-  return { valley, unfilled, carry, risen, onHill, beyond, pit, laid, firm, quay, tide, runa: [...old.runa, [470, -92], [560, -40], [660, 10], [780, 40]], arms: ARMS, water: old.banks.filter((b) => b.years[0] <= year && year < b.years[1]).map((b) => b.water) };
+  return { valley, unfilled, carry, risen, onHill, beyond, pit, laid, again, firm, banked, quay, tide, runa: [...old.runa, [470, -92], [560, -40], [660, 10], [780, 40]], arms: ARMS, water: old.banks.filter((b) => b.years[0] <= year && year < b.years[1]).map((b) => b.water) };
 }

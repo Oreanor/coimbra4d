@@ -3,6 +3,7 @@ import { dragLook, steerLook } from '../../lib/mouseLook';
 import type { FreeEye } from '../../lib/FreeEye';
 import type { Passage } from '../../lib/passage/Passage';
 import { SNAPSHOTS } from '../../lib/snapshots';
+import type { Touched } from '../../lib/TownMap';
 import type { HouseLayer, HouseEvidence } from '../../lib/town/trust';
 import type { HouseAge } from '../../lib/town/ages';
 import { HOUR_FACE_MS } from '../ClockFace';
@@ -26,7 +27,7 @@ type Controls = {
   setKeysShown: SetValue<boolean>;
   away: () => void;
   choosePoint: (index: number) => void;
-  pick: (id: string, site?: string) => void;
+  touch: (it: Touched) => void;
 };
 
 const KEYS = new Set([
@@ -58,7 +59,7 @@ export function bindControls({
   setKeysShown,
   away,
   choosePoint,
-  pick,
+  touch,
 }: Controls) {
   const down = new Set<string>();
   let faceTimer = 0,
@@ -233,8 +234,8 @@ export function bindControls({
       setHouse(its);
       if (its) return;
     }
-    const it = years.visibleMap.pick(...at);
-    if (it) pick(it.id, it.site);
+    const it = years.visibleMap.aim(...at);
+    if (it) touch(it);
   };
   const wheel = (e: WheelEvent) => {
     if (!isEntered() || !ready() || e.ctrlKey) return;

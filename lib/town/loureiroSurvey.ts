@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, CompoundRoof, RoofPanel, RoofPlane } from './city.ts';
 
 const plots=new Set([1564685402,806185313,92465087,736783326,733584009,2077691854,677454327,
@@ -7,7 +8,7 @@ const plots=new Set([1564685402,806185313,92465087,736783326,733584009,207769185
 // walls in loureiro.ts. Absolute planes are relative to vertex zero.
 export function loureiroSurvey(h:House):House {
   if (!plots.has(h.seed) || !h.outline || h.front || h.streetWalls || h.courts || h.towers ||
-      h.lidar?.compound || h.lidar?.parts || h.lidar?.planes) return h;
+      h.lidar?.compound || h.lidar?.parts || (h.lidar?.planes && h.seed!==2077691854)) return h;
   const r=h.outline,[a,b]=r,x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z);
   const v=(u:number,t:number):P=>[(u*x+t*z)/l,(u*z-t*x)/l];
   const at=(u:number,t:number):P=>{
@@ -31,12 +32,12 @@ export function loureiroSurvey(h:House):House {
   const mix=(p:P,q:P,f:number):P=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];
   switch(h.seed) {
     case 1667884079:
-      if (!h.lidar && a[0]===-82.9 && h.floor===82.87)
+      if (!h.lidar && a[0]===-82.9 && onFloor(h,82.87))
         return survey(87.11,88.36,{slopes:[[-.0084,.3129,87.0942]],groups:[[0]],
           caps:[stack(1.18,1.81,90.68,1.7,1.22)],panels:[{...light(7.59,1.79,1.02,.97),round:true}]});
       break;
     case 1807776070:
-      if (!h.lidar && a[0]===-42.6 && h.floor===90.48)
+      if (!h.lidar && a[0]===-42.6 && onFloor(h,90.48))
         return survey(96.74,98.91,{slopes:[[-.1592,.4409,96.6498],[-.3861,-.0761,96.7299],
           uv(-.39,.068,100.16)],groups:[[0,1,2]]});
       break;
@@ -73,23 +74,46 @@ export function loureiroSurvey(h:House):House {
             light(1.85,3.18,.78,.62),light(1.59,4.52,.72,.69)]});
       break;
     case 2077691854:
-      if (a[0]===-119.9 && h.lidar?.eaves===85.7)
-        return survey(84.77,88.06,{slopes:[[-.0104,.3102,90.0444],[.0537,-.4696,84.7675]],
+      // The survey has since brought two plain slopes; the lights and stacks are only here.
+      if (a[0]===-119.9 && (h.lidar?.eaves===85.7 || h.lidar?.eaves===84.74)) {
+        const fitted=survey(84.77,88.06,{slopes:[[-.0104,.3102,90.0444],[.0537,-.4696,84.7675]],
           groups:[[0,1]],panels:[light(5.6,2.01,.92,.6),{...light(5.93,6.12,2.19,1.69),hipBars:true}],
           caps:[stack(.94,12.95,88.56,.84,.83),stack(7.51,8.49,87.75)]});
+        return {...fitted,lidar:{...fitted.lidar!,planes:undefined}};
+      }
       break;
     case 1564685402:
-      if (a[0]===-146 && h.lidar?.eaves===80.7)
-        return survey(80.41,83.62,{slopes:[[.4012,.2239,80.4102],[-.5006,-.2713,87.0587],
-          [-.2464,.484,79.7632],uv(-.41,-.15,94.82),uv(.36,.03,73.64),uv(-.36,-.12,92.41),
-          uv(-.01,.46,76.94),uv(0,-.32,86.49),[0,0,80.52]],
-          groups:[[0,1,2,3],[4,5,6,7],[8]],caps:[7.39,10.05,12.78].map(u=>dormer(u,10.98,-1.62,-3.15,83.53)),
-          panels:[light(9.48,2.76,.8,1.06),light(24.68,9.12,.8,.9)]});
+      // Ticket 62, second pass: the hipped west wing, the lantern between the wings, the cross gable over the street and
+      // the low sheds in the yard, by the laser of 2024 and the CMC air photos of 2021 and 2024 (pass-62.md).
+      if (a[0]===-146 && r.length===10 && h.lidar?.eaves===80.7) {
+        const plane=(p:P,dx:number,dz:number,y:number):RoofPlane=>[dx,dz,y-dx*(p[0]-a[0])-dz*(p[1]-a[1])];
+        const west:P=[-163.26,-70.7], south:P=[-147,-67.12], inner:P=[-151.3,-68.07], step:P=[-147.5,-81.7], over:P=[-151,-90.2];
+        const lantern:P[]=[[-154.2,-75.9],[-153,-75.9],[-153.9,-69.6],[-155.1,-69.6]];
+        const flat=(ring:P[],y:number,more={})=>({ring,plane:[0,0,y] as RoofPlane,...more});
+        // The parapet before the gutter, a metre over it: along the north end and the garden side as far as the step of the roof.
+        const rim=([x,z]:P,[u,v]:P,from:number,to:number)=>{
+          const l=Math.hypot(u-x,v-z), s=(u-x)/l, t=(v-z)/l, at=(k:number,d:number):P=>[x+s*k+t*d,z+t*k-s*d];
+          return flat([at(from,.37),at(to,.37),at(to,.02),at(from,.02)],81.5,{finish:'white'});
+        };
+        return {...h,lidar:{...h.lidar,eaves:80.41,ridge:83.62,parts:[
+          {ring:[r[0],r[1],r[2],r[3],r[4],west,south,r[7],r[8],r[9]],edges:[0,1,2,3,4,5,6,7,8,9],eaves:80.41,ridge:83.62,
+            planes:[[.3973,.2184,80.55],[-.5006,-.2713,87.0587],[-.2464,.484,79.7632],[-.2925,-.1263,84.8275],
+              [.0853,-.3481,92.2829],[-.074,.3162,74.1714],[.0959,-.3682,93.7515],[.5925,.1273,88.696],
+              plane(step,2.264,-7.672,83.5),plane(step,-2.264,7.672,83.5),plane([-154,-72.7],-7.92,-1.112,83.5),
+              plane(over,-.357,.602,83.35),plane(over,.357,-.602,83.35),[0,0,80.52]],
+            groups:[[0,1,2,8],[0,3,4,9],[5,6,7,10],[11,12,1,2],[13]],
+            caps:[...[7.39,10.05,12.78].map(u=>dormer(u,10.98,-1.62,-3.15,83.53)),flat(lantern,83.45,{finish:'slate'}),
+              flat([[-145.3,-72.4],[-144.3,-72.4],[-144.6,-70.1],[-145.6,-70.1]],83.1,{chimney:true}),
+              rim(r[9],r[0],.02,12.5),rim([-141.42,-79.9],r[9],0,14.93)],
+            panels:[light(9.48,2.76,.8,1.06),light(24.68,9.12,.8,.9)]},
+          {ring:[west,r[5],r[6],inner],edges:[4,-1,-1,-1],eaves:72.75,ridge:73.05,planes:[[.03,-.12,73.05]]},
+        ]}};
+      }
       break;
     case 92465087:
       if (a[0]===-161.2 && h.lidar?.eaves===73.6)
         return survey(73.06,75.99,{slopes:[[-.1278,.431,72.8685],[-.382,-.0711,71.5249],
-          [.4223,.0855,80.7258],[-.0191,-.2744,76.1527]],groups:[[0,2,3],[1,2]],
+          [.4223,.0855,80.7258],[-.0191,-.2744,76.1527]],groups:[[0,2,3],[0,1,2]],
           caps:[stack(3.21,8.59,75.76),stack(7.12,6.44,76.14),stack(8.69,9.54,76.39),
             stack(14.86,6.15,75.73)]});
       break;

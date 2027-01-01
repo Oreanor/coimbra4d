@@ -1,5 +1,7 @@
 # Rua Joaquim António de Aguiar · 2026 · №175
 
+Доработка по ревью и карточкам: [second175.md](second175.md).
+
 ## Что сверено до правки · правила v3 · 30.12.2026
 
 Цель — проверить 34 ID, привести расхождения профилей к подтверждённому объёму, не потерять входы, балконы и верхние детали и проверить межи. По названию улицы в библиотеке есть виды памятника тёзке и фотокарточка портала дома 2 (commons-casa-dos-alpoins-b45864d). В журнале у портала записано обрамление, но не ключ дома в модели. Номера на улице и ID не отождествлять. Сверены [уличные записи](../../../data-in/seen-2026.json), [CMC 2021](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2021/MapServer), [CMC 2024](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2024/MapServer) и [DGT](https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/) LO-174361 и LO-174360. Порядок ID соответствует строкам исходных и итоговых листов.
@@ -38,3 +40,33 @@
 * [№6334 на снимке 2024](ortho24-6334.jpg). Виден отдельный черепичный объём над двумя осями у руин, но среди houses нет ни исходного ключа, ни контура на его центре. По соседству модель theatre-sousa-bastos с фасадом в точке (−227,1, 149,9), шириной 22,9 м, поворотом 270,6°. Её северная кромка проходит в пределах участка. Отдельную коробку поверх общего объёма не ставил. Нужно выделить границу совместно с театром и проверить его фактическую сетку.
 
 По 33 отдельным домам проверены 516 проёмов с соседями, нет пропусков или сигналов пересечения. Для 479 проёмов измеренных профилей минимальный зазор под скатом 0,23 м. Виды снизу показывают положение ограждений, но не подтверждают материал и опоры в натуре. Статус условный у всех 34 ID, из них №6334 требует отдельного решения. До контрольного обхода второй проход не начинать.
+
+## Цвет стен · №402 · 30.12.2026
+
+Снято по официальным панорамам Google, июнь 2026 года. Дом в модели найден лучом от точки съёмки, номер прочитан над дверью. Оттенок сверен с белой стеной или обрамлением в том же кадре, чтобы не принять тень за краску. Записано в [becos-2026.json](../../../data-in/becos-2026.json), поле `facade.wall`.
+
+| Дом | № на улице | Цвет | В модели | Панорама | Замечание |
+|---|---|---|---|---|---|
+| house-2108567578 | к северу от №10 | белый | `white` | [85°](https://www.google.com/maps/@?api=1&map_action=pano&pano=nx8Vq8GNkSULeL0Bf_jAFA&heading=85&pitch=15) | в тени, рядом с синим домом |
+| house-1373895067 | 10–12 | синий | `blue` | [62°](https://www.google.com/maps/@?api=1&map_action=pano&pano=nx8Vq8GNkSULeL0Bf_jAFA&heading=62&pitch=15) | обрамления белые, в палитре синий бледнее |
+| house-1720148270 | 14–16 | светлый, желтоватый | `plaster` | [44°](https://www.google.com/maps/@?api=1&map_action=pano&pano=nx8Vq8GNkSULeL0Bf_jAFA&heading=44&pitch=15) | оттенок проверен по белым обрамлениям рядом |
+| house-521930977 | у Beco das Cruzes | кремовый | `plaster` | [275°](https://www.google.com/maps/@?api=1&map_action=pano&pano=Q-wNWegOLFOkEBkHGB2jeg&heading=275&pitch=15) | рамы белые |
+| house-162058244 | 37 | белый | `white` | [325°](https://www.google.com/maps/@?api=1&map_action=pano&pano=wARrJk_VUQCKWMiUmUxoWw&heading=325&pitch=15) | дверь красно-коричневая |
+| house-1368118542 | 54–58 | густой жёлтый | `ochre` | [75°](https://www.google.com/maps/@?api=1&map_action=pano&pano=wARrJk_VUQCKWMiUmUxoWw&heading=75&pitch=15) | №54 в солнечных бликах светлее, стена та же |
+| house-497187133 | 49, рядом с 43 | белый | `white` | [320°](https://www.google.com/maps/@?api=1&map_action=pano&pano=0OcXFd7IikUpz8DC5LLnHA&heading=320&pitch=15) | двери и желоба красные |
+| house-1674155433 | 72–76 | белый, тёплый | `white` | [60°](https://www.google.com/maps/@?api=1&map_action=pano&pano=0OcXFd7IikUpz8DC5LLnHA&heading=60&pitch=15) | между white и plaster, взят ближний |
+| house-1906849799 | 100 и выше | белый | `white` | [55°](https://www.google.com/maps/@?api=1&map_action=pano&pano=LydYr_YBczZI7Xy_-fcV6w&heading=55&pitch=15) | на солнце, боковая стена кремовая |
+| house-984434150 | 67 | бледно-кремовый | `plaster` | [300°](https://www.google.com/maps/@?api=1&map_action=pano&pano=VlWL_o10eDr7BG_q65o8fQ&heading=300&pitch=15) | под окнами серая заплата, цоколь каменный |
+| house-709910677 | 116 | густой жёлтый | `ochre` | [175°](https://www.google.com/maps/@?api=1&map_action=pano&pano=26PRNtOFtjjh3pFpAnSqpw&heading=175&pitch=15) | в 2003–2008 годах был белым |
+| house-415173285 | 118–122 | белый, стёртый | `white` | [90°](https://www.google.com/maps/@?api=1&map_action=pano&pano=26PRNtOFtjjh3pFpAnSqpw&heading=90&pitch=15) |  |
+| house-2092950117 | 124–128 | белый | `white` | [57°](https://www.google.com/maps/@?api=1&map_action=pano&pano=26PRNtOFtjjh3pFpAnSqpw&heading=57&pitch=15) | виден под острым углом |
+
+![Ряд до и после: слева прежние случайные цвета, справа снятые](walls.png)
+
+У №10–12, 37, 49 и 116 модель сама рисовала цветной цоколь. На фото его нет, поэтому `plinth` задан в цвет стены.
+
+House-533677696 — это Casa da Nau, её стены задаёт [своя модель](../../casa-da-nau/README.md).
+
+Опись CMC 2008 года снята в 2003–2008 годах, и часть домов с тех пор перекрашена: №4–8 был кремовым, №116 белым, угол №130–136 жёлтым, а сейчас он кремовый. Поэтому цвет 2026 года по ней не брали. [Нечётная сторона](../../../../../library/coimbra/house-inventories/town/cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-impar-doc-ca68a5e.pdf) · [чётная](../../../../../library/coimbra/house-inventories/town/cmc-2008-fichas-inventario-rua-joaquim-antonio-aguiar-lado-par-doc-21a274e.pdf).
+
+**Открытый вопрос.** Дом house-35725084 на углу у Sé Velha записан жёлтым. На панораме июня 2026 года угол №130–136 кремовый. Проверить привязку и цвет.

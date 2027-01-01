@@ -1,4 +1,5 @@
 import type {House, P} from './city.ts';
+import type {GroundCut} from './groundCut.ts';
 import {ilhaAnnex} from './ilhaRoofs.ts';
 
 // 2026 only. Measured outlines, approximate low returns in the DGT grid.
@@ -47,24 +48,15 @@ export function privatePlan(h:House){
     && Math.hypot(h.at[0]-p.x,h.at[1]-p.z)<.2)return p;
 }
 
-const f=(n:number)=>n.toFixed(7);
 // Terrain under the measured voids and stairs must not emerge through
-// their floors. Derive the fragment cuts in the same frame as the walk.
-export const privateClip=privatePlans.map(({x,z,c,s,boxes,court,local})=>{
-  const polygon=court.map(q=>local(...q));
-  const edges=polygon.map(([u,v],i)=>{
-    const [a,b]=polygon[(i+1)%polygon.length];
-    return '(u-('+f(u)+'))*('+f(b-v)+')-(v-('+f(v)+'))*('+f(a-u)+')>=0.0';
-  });
-  const cuts=boxes.map(([l,t,r,b])=>'if(u>'+f(l-.055)+' && u<'+f(r+.055)+' && v>'+f(Math.max(0,t-.055))+' && v<'+f(b+.055)+') discard;');
-  return 'if(uCourtYear>=2026.0){ vec2 dp=place-FORUM_AT-vec2('+f(x)+','+f(z)+'); float u=dot(dp,vec2('+f(c)+','+f(s)+')); float v=dot(dp,vec2('+f(s)+','+f(-c)+')); '+cuts.join(' ')+' if('+edges.join(' && ')+') discard; }';
-}).join('\n') + `
-// Rua da Ilha: DEM interpolation through the narrow lean-to behind the stair.
-if (uCourtYear >= 2026.0 && vWorld.y > 72.7) {
-  vec2 q = place - FORUM_AT;
-  if (${ilhaAnnex.map(([x,z],i)=>{
-    const [a,b]=ilhaAnnex[(i+1)%ilhaAnnex.length];
-    return '(q.x-('+f(x)+'))*('+f(b-z)+')-(q.y-('+f(z)+'))*('+f(a-x)+')>=0.0';
-  }).join(' && ')}) discard;
-}
-`;
+// their floors. Derive the cuts in the same frame as the walk.
+export const privateCuts:GroundCut[]=[
+  ...privatePlans.flatMap(({point,boxes,court})=>[
+    ...boxes.map(([l,t,r,b]):GroundCut['ring']=>{
+      const [w,n,e,s]=[l-.055,Math.max(0,t-.055),r+.055,b+.055];
+      return [point(w,n),point(e,n),point(e,s),point(w,s)];
+    }),court as unknown as GroundCut['ring'],
+  ].map(ring=>({from:2026,to:9999,above:-1e4,ring}))),
+  // Rua da Ilha: DEM interpolation through the narrow lean-to behind the stair.
+  {from:2026,to:9999,above:72.7,ring:ilhaAnnex as unknown as GroundCut['ring']},
+];

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import { PALETTE } from '../lib/town/palette.ts';
+
+// A colour that the palette does not know is drawn bright pink, and nothing else says so: the garden of nº 1242 in Rua Filipe Simões came to review like that ('grass' for 'lawn', ticket 605).
+// Words that stand after the same keys and are no colours: parts of lanterns with a light of their own, kinds of roof and of wall ends.
+const OTHER = new Set(['low l', 'material milk', 'material flame', 'material default', 'wall W', 'trim trim', 'base high', 'cap dome', 'door dsgp']);
+const KEYS = 'material|wall|low|band|frame|iron|slab|trim|plinth|rollerFinish|rail|finish|base|stone|colour|shutter|door|cap';
+const files = (folder: string): string[] => readdirSync(folder, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(`${folder}/${e.name}`) : e.name.endsWith('.ts') ? [`${folder}/${e.name}`] : []);
+
+test('every colour named in the code of the town is in the palette', () => {
+  const unknown: string[] = [];
+  for (const file of files('lib/town')) for (const [, key, name] of readFileSync(file, 'utf8').matchAll(new RegExp(`\\b(${KEYS})\\s*[:=]\\s*'([A-Za-z]\\w*)'`, 'g')))
+    if (!(name in PALETTE) && !OTHER.has(`${key} ${name}`)) unknown.push(`${file}: ${key} '${name}'`);
+  assert.deepEqual([...new Set(unknown)], [], 'these are drawn bright pink: take a name from lib/town/palette.ts');
+});

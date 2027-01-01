@@ -1,5 +1,7 @@
 # Скульптура и резьба Porta Férrea и São Pedro
 
+**Статуи с 31 декабря 2026 года новые, см. [их досье](portal-statues.md).**
+
 Кадры на этой странице относятся к предыдущей модели. [Новые крупные планы рядом с фотографиями](../../../sites/coimbra-timeline/dossiers/portal-closeups/index.html) · [Сверка лиц, кистей, драпировки и резьбы](portal-closeups.md).
 
 28 декабря 2026 года · [Сравнить 11 пар кадров и открыть фотографии](../../../sites/coimbra-timeline/dossiers/portal-sculpture/index.html) · [Журнал осмотров](../../../sites/catalog/usage.html?q=portal-sculpture.md) · [Первый вариант порталов](castle-portals.md)

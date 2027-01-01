@@ -4,6 +4,7 @@ import { facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail, MeshKit } from './build.ts';
 import type { House, P } from './city.ts';
 import type { Look } from './houses.ts';
+import { coverOf, drawRoofCaps, joined, roofSeams, seen } from './roofCaps.ts';
 
 type Courts = NonNullable<House['courts']>;
 const UP = v3(0, 1, 0);
@@ -12,7 +13,7 @@ const UP = v3(0, 1, 0);
  * overall heights can be measured. Windows and slopes are estimates. */
 export function coverCourts(kit: MeshKit, ring: P[], courts: Courts, look: Look, foot: number, levels: number[], top: number, detail: Detail) {
   courtLining(kit,courts,look,foot,levels,top,detail);
-  coverSurface(kit, ring, courts.rings, top, courts.roof === 'tile', look.roof.rise);
+  coverSurface(kit, ring, courts.rings, top, courts.roof === 'tile', look.roof.rise, look.roofCaps && detail === 0);
 }
 
 export function courtLining(kit: MeshKit, courts: Courts, look: Look, foot: number, levels: number[], top: number | number[], detail: Detail) {
@@ -47,7 +48,7 @@ export function courtLining(kit: MeshKit, courts: Courts, look: Look, foot: numb
 const flat = (r: P[]) => r.map(p => new Vector2(...p));
 
 /** Clip to the actual walls. A shared edge between volumes has no overhang. */
-export function coverSurface(kit: MeshKit, ring: P[], holes: P[][], top: number, tiled: boolean, height?: number) {
+export function coverSurface(kit: MeshKit, ring: P[], holes: P[][], top: number, tiled: boolean, height?: number, caps = false) {
   const points = [...ring, ...holes.flat()];
   const faces = ShapeUtils.triangulateShape(flat(ring), holes.map(flat));
   let pieces: Piece[] = faces.map(face => ({ outline: face.map(i => points[i]), rise: () => tiled ? 6 : 0 }));
@@ -60,9 +61,10 @@ export function coverSurface(kit: MeshKit, ring: P[], holes: P[][], top: number,
     for (const p of outline) peak = Math.max(peak, rise(...p));
   }
   const pitch = height && peak ? Math.min(0.42, height / peak) : 0.42;
-  for (const { outline, rise } of pieces) {
-    kit.fan(outline.map(([x, z]) => v3(x, top + pitch * rise(x, z), z)), UP);
-  }
+  const slopes = pieces.map(({ outline, rise }) => outline.map(([x, z]) => v3(x, top + pitch * rise(x, z), z)));
+  for (const slope of slopes) kit.fan(slope, UP);
+  // every wall has a level eave here, so there is no sloping edge to close
+  if (caps && tiled) { const over = slopes.map(coverOf); drawRoofCaps(kit, joined(roofSeams(slopes, () => false).flatMap((s) => seen(s, over)))); };
 }
 
 type Plane = (x: number, z: number) => number;

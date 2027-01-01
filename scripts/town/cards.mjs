@@ -1,10 +1,11 @@
 // The stories of the places on one page, to read and to check them (data/cards/*.json, lib/town/cards.ts): what happened when, by whom and for whom,
-// whose it was, its best years, what is left, and how each of it is known. Opens from the disk; pictures are those of sites/coimbra-timeline/images.
+// whose it was, its best years, what is left, and how each of it is known. Opens from the disk; pictures and copies are found in library/ (lib/town/keptFiles.ts).
 // Writes sites/coimbra-timeline/cards/index.html.     node --experimental-strip-types scripts/town/cards.mjs [--check: only say what is amiss] [id …]
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { amiss, tellIn } from '../../lib/town/cards.ts';
 import { YEARS } from '../../lib/town/years.ts';
+import { keptFile } from '../../lib/town/keptFiles.ts';
 
 const folder = new URL('../../data/cards/', import.meta.url), docs = new URL('../../sites/coimbra-timeline/', import.meta.url), asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const cards = readdirSync(folder).filter((f) => f.endsWith('.json') && (!asked.length || asked.includes(f.slice(0, -5)))).map((f) => {
@@ -13,8 +14,8 @@ const cards = readdirSync(folder).filter((f) => f.endsWith('.json') && (!asked.l
 let wrong = 0;
 for (const [id, card] of cards) {
   let list; try { list = amiss(card, id); } catch (e) { list = [`${id}: its form is wrong: ${e.message}`]; }
-  for (const p of card.pictures ?? []) if (!existsSync(new URL(`images/${p}`, docs))) list.push(`${id}: no such picture ${p}`);
-  for (const s of card.sources ?? []) if (s.file && !existsSync(new URL(s.file.split('/').map(encodeURIComponent).join('/'), docs))) list.push(`${id}: no such copy ${s.file}`);
+  for (const p of card.pictures ?? []) if (!keptFile(`images/${p}`)) list.push(`${id}: no such picture ${p}`);
+  for (const s of card.sources ?? []) if (s.file && !keptFile(s.file)) list.push(`${id}: no such copy ${s.file}`);
   wrong += list.length; for (const line of list) console.log(line);
 }
 console.log(`${cards.length} places, ${cards.reduce((n, [, c]) => n + (c.life?.length ?? 0) + (c.owners?.length ?? 0), 0)} dated facts, ${wrong} amiss`);
@@ -28,6 +29,7 @@ if (!process.argv.includes('--check')) {
   }
   if (!asked.length) writeFileSync(new URL('index.json', out), JSON.stringify({ of, at: Object.fromEntries(cards.map(([id, c]) => [id, c.at])),
     places: Object.fromEntries(cards.map(([id, c]) => [id, { name: c.name, kind: c.kind, at: c.at, sure: c.atSure === 'sure', from: c.from, to: c.to }])) }));
+  const link = (p) => esc('../../../' + (keptFile(p) ?? `sites/coimbra-timeline/${p}`).split('/').map(encodeURIComponent).join('/'));
   const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const KIND = { palace: 'дворец', manor: 'усадебный дом', quinta: 'кинта', monastery: 'монастырь', convent: 'монастырь', college: 'коллегия', church: 'церковь', chapel: 'часовня', tower: 'башня', castle: 'замок', gate: 'ворота', bridge: 'мост', aqueduct: 'акведук', fountain: 'фонтан', hospital: 'больница', theatre: 'театр', market: 'рынок', station: 'вокзал', factory: 'фабрика', villa: 'вилла', garden: 'сад', square: 'площадь', other: 'место' };
   const STANDS = { whole: 'стоит', altered: 'стоит, перестроено', part: 'уцелела часть', ruin: 'руины', gone: 'не сохранилось' }, SURE = { document: 'документ', scholar: 'мнение учёного', press: 'газета или краевед', legend: 'предание', guess: 'наша догадка' };
@@ -38,14 +40,14 @@ if (!process.argv.includes('--check')) {
   const line = (c) => `<div class="line">${YEARS.map(({ year }) => { const t = tellIn(c, year); return `<b class="${t.state}" title="${t.owner ? esc(t.owner.who.ru) : ''}">${year === 2026 ? 'сегодня' : year}</b>`; }).join('')}</div>`;
   const page = ([id, c]) => `<details id="${id}" data-kind="${c.kind}" data-stands="${c.stands}" data-words="${esc([c.name.ru, c.name.pt, c.name.en, ...(c.also ?? [])].join(' ').toLowerCase())}">
 <summary><h2>${esc(c.name.ru)}</h2><span>${KIND[c.kind] ?? c.kind} · ${STANDS[c.stands]} · ${c.from}${c.to ? ` – ${c.to}` : ''}</span><p>${esc(c.short.ru)}</p></summary>
-${(c.pictures ?? []).length ? `<div class="pics">${c.pictures.slice(0, 6).map((p) => `<a href="../images/${esc(p)}"><img loading="lazy" src="../images/${esc(p)}" alt="${esc(p)}"></a>`).join('')}</div>` : ''}${line(c)}
+${(c.pictures ?? []).length ? `<div class="pics">${c.pictures.slice(0, 6).map((p) => `<a href="${link(`images/${p}`)}"><img loading="lazy" src="${link(`images/${p}`)}" alt="${esc(p)}"></a>`).join('')}</div>` : ''}${line(c)}
 <div class="two"><section><h3>Что было</h3><ol>${c.life.map((m) => `<li><b>${when(m)}</b> ${esc(m.text.ru)} <small>${people(m)}</small> ${known(m)}</li>`).join('')}</ol></section>
 <section><h3>Кому принадлежало</h3>${c.owners.length ? `<ol>${c.owners.map((o) => `<li><b>${span(o)}</b> ${esc(o.who.ru)}${o.how ? `. ${esc(o.how.ru)}` : ''} ${known(o)}</li>`).join('')}</ol>` : '<p>Владельцев найти не удалось.</p>'}
 ${c.best ? `<h3>Лучшие годы, ${c.best.from} – ${c.best.to}</h3><p>${esc(c.best.text.ru)} ${known(c.best)}</p>` : ''}<h3>Сейчас</h3><p>${esc(c.today.text.ru)} ${known(c.today)}</p>
 ${c.tales?.length ? `<h3>Истории</h3><ol>${c.tales.map((t) => `<li>${esc(t.text.ru)} ${known(t)}</li>`).join('')}</ol>` : ''}</section></div>
 <h3>Рассказ вслух</h3><p class="told">${esc(c.told.ru)}</p>
 <details class="more"><summary>Что неясно, как выглядело, источники</summary><ul>${c.open.map((o) => `<li>${esc(o)}</li>`).join('')}</ul><ul>${c.looks.map((l) => `<li><b>${l.from} – ${l.to ?? 'сегодня'}</b> ${esc(l.text)} ${known(l)}</li>`).join('')}</ul>
-<ul>${c.sources.map((s) => `<li><b>${esc(s.id)}</b> ${esc([s.author, s.title, s.year, s.page].filter(Boolean).join(', '))} ${s.file ? `<a href="../${esc(s.file)}">наша копия</a>` : ''} ${s.url ? `<a href="${esc(s.url)}">сайт</a>` : ''} ${s.closed ? `<small>копии нет: ${esc(s.closed)}</small>` : ''} <small>${read[s.read] ?? ''}</small></li>`).join('')}</ul></details></details>`;
+<ul>${c.sources.map((s) => `<li><b>${esc(s.id)}</b> ${esc([s.author, s.title, s.year, s.page].filter(Boolean).join(', '))} ${s.file ? `<a href="${link(s.file)}">наша копия</a>` : ''} ${s.url ? `<a href="${esc(s.url)}">сайт</a>` : ''} ${s.closed ? `<small>копии нет: ${esc(s.closed)}</small>` : ''} <small>${read[s.read] ?? ''}</small></li>`).join('')}</ul></details></details>`;
   const sorted = [...cards].sort((a, b) => a[1].name.ru.localeCompare(b[1].name.ru, 'ru')), kinds = [...new Set(cards.map(([, c]) => c.kind))];
   const file = fileURLToPath(new URL('cards/index.html', docs)); mkdirSync(fileURLToPath(new URL('cards/', docs)), { recursive: true });
   writeFileSync(file, `<!doctype html><html lang="ru"><meta charset="utf-8"><title>Коимбра: истории мест</title><style>

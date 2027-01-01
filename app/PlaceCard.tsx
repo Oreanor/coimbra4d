@@ -31,7 +31,7 @@ export default function PlaceCard({ card, own, needsModel, year, now, lang, onCl
   const earlier = estate && !card.best && card.life.find((m) => m.year === estateView[card.id]);
   const comparison = <>
       {earlier && <ul style={{ ...list, marginTop: 14 }}>{line(earlier, 0)}</ul>}
-      {card.best && <><div style={head}>{say(CARD.best, lang, { from: card.best.from, to: card.best.to })}</div><div>{say(card.best.text, lang)}{sign(card.best)}</div></>}
+      {card.best && <><div style={head}>{say(card.best.from === card.best.to ? CARD.bestYear : CARD.best, lang, { from: card.best.from, to: card.best.to })}</div><div>{say(card.best.text, lang)}{sign(card.best)}</div></>}
       <div style={head}>{say(UI.today, lang)}</div><div>{say(card.today.text, lang)}{sign(card.today)}</div>
   </>;
   return <Panel of={card.id} name={say(card.name, lang)} lang={lang} onClose={onClose} style={style} underColor={told.state === 'stands' ? SURE_COLOR.document : SURE_COLOR.guess}

@@ -4,6 +4,7 @@ import type { Ground } from '../city.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 import { santaJusta } from './santaJusta.ts';
 import { saoJoaoAlmedina } from './saoJoaoAlmedina.ts';
+import { saoSalvadorDoor } from './saoSalvadorChapels.ts';
 import { saoSalvadorChurch } from './saoSalvadorChurch.ts';
 
 // The parish churches and small monasteries of the Middle Ages, by one rule from their size and dress.
@@ -25,6 +26,10 @@ export type Church = {
   front?: boolean;
   /** half the middle aisle, m, where it has been measured */
   nave?: number;
+  /** the chancel and the chapels end in a straight wall, as before the Romanesque */
+  square?: boolean;
+  /** how far a straight-ended chancel stands out, m, where it has been measured */
+  chancel?: number;
   /** what the front and the bell towers are of, where that is not the walls' plaster (baroque) */
   face?: string;
 };
@@ -36,7 +41,7 @@ export function drawChurch(kit: MeshKit, c: Church, ground: Ground, detail: Deta
 /** Romanesque and Gothic: a nave, two lower aisles or none, apses, a stepped door under a round light. */
 function old(kit: MeshKit, c: Church, ground: Ground, detail: Detail) {
   const { x, z, w, d, h, aisles, apses, shut = '', wall } = c, gothic = c.dress === 'gothic', trim = wall === 'stone' ? 'stoneOld' : 'stone';
-  const N = aisles ? c.nave ?? w * 0.27 : w / 2, W = w / 2, r = Math.min(aisles ? N * 0.88 : w * 0.33, 5), p = r + 1.4, z0 = z - d + p, front = z - 0.9;
+  const N = aisles ? c.nave ?? w * 0.27 : w / 2, W = w / 2, r = Math.min(aisles ? N * 0.88 : w * 0.33, 5), p = c.chancel ?? r + 1.4, z0 = z - d + p, front = z - 0.9;
   const foot = under(ground, [x - W, z - d, x + W, z]), pitch = gothic ? 0.72 : 0.52, eaves = h - N * pitch, side = aisles ? eaves - Math.min(2, h * 0.14) : eaves, low = aisles ? side - (W - N) * 0.42 : eaves;
   const len = front - z0, bays = Math.max(2, Math.round(len / 4.6)), bw = len / bays;
   // the long sides
@@ -58,9 +63,15 @@ function old(kit: MeshKit, c: Church, ground: Ground, detail: Detail) {
   // the back wall and the apses on it
   const b = facade(kit, x, z0, 0, -1); kit.material = wall; b.panel(-W, W, foot, low, 0); if (aisles) b.panel(-N, N, low, eaves, 0);
   const look = { straight: 1.4, sides: gothic ? 5 : 8, shafts: !gothic, corbel: true, pointed: gothic };
-  kit.material = wall;
-  apse(kit, x, z0, r, foot, eaves - 0.9, detail, { ...look, peak: Math.min(h - 0.5, eaves - 0.9 + r * 0.62), rows: [{ y0: 2.4, top: gothic ? eaves - 1.8 : Math.min(eaves - 1.7, 5), w: gothic ? 1 : 0.7 }], every: gothic ? 1 : 2 });
-  if (apses >= 3 && aisles) for (const s of [-1, 1]) { const q = (W - N) * 0.42; kit.material = wall; apse(kit, x + s * (W + N) / 2, z0, q, foot, low - 0.7, detail, { ...look, straight: 0.8, peak: low - 0.7 + q * 0.6, rows: [{ y0: 2.2, top: 3.7, w: 0.5 }], sides: gothic ? 5 : 6, every: gothic ? 2 : 3 }); }
+  if (c.square) {
+    const eastward = (a: number, b: number, deep: number, top: number, ridge: number) => wing(kit, [a, z0 - deep, b, z0 + 0.1], top, ridge, ground, detail, { wall, long: 'z', ends: ['gable', 'open'], faces: 'rbl', windows: 'b', rows: [[top * 0.45, top * 0.45 + 1.6, 0.4]], bay: 9, foot, back: 'dark' });
+    eastward(x - r, x + r, p, eaves - 0.9, Math.min(h - 0.5, eaves - 0.9 + r * pitch));
+    if (apses >= 3 && aisles) for (const s of [-1, 1]) eastward(s < 0 ? x - W : x + r, s < 0 ? x - r : x + W, p * 0.55, low - 0.7, low - 0.7 + (W - r) * pitch / 2);
+  } else {
+    kit.material = wall;
+    apse(kit, x, z0, r, foot, eaves - 0.9, detail, { ...look, peak: Math.min(h - 0.5, eaves - 0.9 + r * 0.62), rows: [{ y0: 2.4, top: gothic ? eaves - 1.8 : Math.min(eaves - 1.7, 5), w: gothic ? 1 : 0.7 }], every: gothic ? 1 : 2 });
+    if (apses >= 3 && aisles) for (const s of [-1, 1]) { const q = (W - N) * 0.42; kit.material = wall; apse(kit, x + s * (W + N) / 2, z0, q, foot, low - 0.7, detail, { ...look, straight: 0.8, peak: low - 0.7 + q * 0.6, rows: [{ y0: 2.2, top: 3.7, w: 0.5 }], sides: gothic ? 5 : 6, every: gothic ? 2 : 3 }); }
+  }
   if (c.front === false) { const f = facade(kit, x, front, 0, 1); kit.material = wall; f.panel(-W, W, foot, low, 0); if (N < W) f.panel(-N, N, low, eaves, 0); return; }
   facadeOld(kit, c, { N, W, front, foot, low, side, eaves, h, gothic, trim }, ground, detail);
 }
@@ -145,13 +156,18 @@ function baroque(kit: MeshKit, c: Church, ground: Ground, detail: Detail) {
 const dressOf = (v: unknown): Dress => v === 'gothic' || v === 'baroque' ? v : 'romanesque';
 const towerOf = (v: unknown, or: string) => v === true ? 'left' : v === false ? 'none' : typeof v === 'string' ? v : or;
 
-/** look: dress, tower ('left' | 'right' | 'twin' | 'gable' | 'none'), apses (1 | 3), aisles, nave (half its middle aisle, m), wall and, of a baroque one, face (names of the palette: of the walls, of the front with its bell towers). */
+/** look: dress, tower ('left' | 'right' | 'twin' | 'gable' | 'none'), apses (1 | 3), aisles, square (its east end), chancel (its depth, m), shut (l, r: a side another building leans on), nave (half its middle aisle, m), wall and, of a baroque one, face (names of the palette: of the walls, of the front with its bell towers). */
 export const parishChurch: Builder = (kit, it, ground, detail, year) => {
-  if (it.id === 'sao-salvador' && year === 2026) return saoSalvadorChurch(kit, it, ground, detail, year);
+  if (it.id === 'sao-salvador' && year >= 1743) return saoSalvadorChurch(kit, it, ground, detail, year);
+  if (it.id === 'sao-salvador') {
+    // four bays to the chapels, all ending straight; how deep the first chancel was and how high the walls is a guess
+    drawChurch(kit, { x: .445, z: .4, w: 12.92, d: 23.8, h: 12.5, dress: 'romanesque', apses: 3, aisles: true, tower: 'none', square: true, chancel: 3.6, nave: 2.7, wall: 'stoneOld', front: false }, ground, detail);
+    return saoSalvadorDoor(kit, ground, detail);
+  }
   if (it.id === 'santa-justa') return santaJusta(kit, it, ground, detail, year);
-  if (it.id === 'sao-joao' && year === 2026) return saoJoaoAlmedina(kit, it, ground, detail, year);
+  if (it.id === 'sao-joao') return saoJoaoAlmedina(kit, it, ground, detail, year);
   const [w, d, h] = it.size, l = it.look ?? {}, dress = dressOf(l.dress), apses = Number(l.apses ?? (w > 11 ? 3 : 1));
-  drawChurch(kit, { x: 0, z: 0, w, d, h, dress, apses, aisles: Boolean(l.aisles ?? (apses >= 3 || w > 11)), tower: towerOf(l.tower, 'gable'), wall: String(l.wall ?? (dress === 'baroque' ? 'white' : 'stoneOld')), nave: l.nave === undefined ? undefined : Number(l.nave), face: l.face === undefined ? undefined : String(l.face) }, l.level ? (px, pz) => (pz > -0.5 ? Math.max(0, ground(px, pz)) : ground(px, pz)) : ground, detail);
+  drawChurch(kit, { x: 0, z: 0, w, d, h, dress, apses, aisles: Boolean(l.aisles ?? (apses >= 3 || w > 11)), tower: towerOf(l.tower, 'gable'), square: Boolean(l.square), chancel: l.chancel === undefined ? undefined : Number(l.chancel), shut: l.shut === undefined ? undefined : String(l.shut), wall: String(l.wall ?? (dress === 'baroque' ? 'white' : 'stoneOld')), nave: l.nave === undefined ? undefined : Number(l.nave), face: l.face === undefined ? undefined : String(l.face) }, l.level ? (px, pz) => (pz > -0.5 ? Math.max(0, ground(px, pz)) : ground(px, pz)) : ground, detail);
 };
 
 /**

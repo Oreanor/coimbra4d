@@ -134,6 +134,7 @@ function street(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   // its south hip runs against the high wing and stops at the corner pier
   const run = (FRONT - REAR) / 2, z = (FRONT + REAR) / 2, eave = EAVES - 0.5 * 3 / run, X = SOUTH + 0.5, Z = FRONT + 0.5, back = -9, tip = v3(SOUTH - run, 12, z);
   kit.material = 'tile'; kit.quad(v3(16.9, eave, Z), v3(X, eave, Z), tip, v3(16.9, 12, z), UP); kit.tri(v3(X, eave, Z), v3(X, eave, back), tip, UP);
+  { const h = 12 - 3 * (z + 7.4) / run, t = (z + 7.4) / (z - back), q = v3(tip.x + (X - tip.x) * t, 12 + (eave - 12) * t, -7.4); kit.quad(v3(16.9, 12, z), tip, v3(tip.x, h, -7.4), v3(16.9, h, -7.4), UP); kit.tri(tip, q, v3(tip.x, h, -7.4), UP); } // behind the ridge, up to the high wing
   if (detail < 2) {
     kit.quad(v3(16.9, eave, Z), v3(X, eave, Z), v3(X, eave - 0.14, Z), v3(16.9, eave - 0.14, Z), v3(0, 0, 1)); kit.quad(v3(X, eave, Z), v3(X, eave, back), v3(X, eave - 0.14, back), v3(X, eave - 0.14, Z), v3(1, 0, 0));
     kit.tri(v3(X, eave - 0.14, back), v3(X, eave, back), v3(SOUTH, eave + 0.22, back), v3(0, 0, -1)); kit.tri(v3(X, eave - 0.14, back), v3(SOUTH, eave + 0.22, back), v3(SOUTH, eave - 0.14, back), v3(0, 0, -1));
@@ -145,6 +146,9 @@ function street(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
     for (let i = 0; i < 8; i++) { const x = -6.4 + i * 3.1; light((a, b) => v3(x + a, 12 - 3 * (3.4 - b) / run, z - 3.4 + b), v3(0, 1, -0.4)); }
     light((a, b) => v3(SOUTH - 2.6 + b, 9 + 3 * (2.6 - b) / run, z + 2.2 + a), v3(0.4, 1, 0));
   }
+  // the short returns at both ends of the north wing, where the lines of the walls do not meet
+  kit.material = 'white'; facade(kit, NORTH, (SET + FRONT) / 2, -1, 0).panel(-(FRONT - SET) / 2, (FRONT - SET) / 2, low, EAVES, 0);
+  for (const [x, s] of [[NORTH, -1], [-7.7, 1]]) facade(kit, x, (REAR - 13.5) / 2, s, 0).panel(-(REAR + 13.5) / 2, (REAR + 13.5) / 2, low, EAVES, 0);
   // where the north wing meets it, a ridge of its own runs back into that wing
   kit.material = 'tile'; const a = v3(-14.4, 11.6, -13.6), c = v3(-14.4, 11.6, -7);
   kit.quad(v3(-9.6, 9.05, -13.6), v3(-9.6, 9.05, -11.9), c, a, v3(1, 1, 0)); kit.quad(v3(NORTH, 8.9, -13.6), v3(NORTH, 8.9, -11.9), c, a, v3(-1, 1, 0));
@@ -210,10 +214,12 @@ function refectory(own: MeshKit, land: Ground, detail: Detail) {
     const ridge = oz - 13.3, y = 16.5, back = 14.6, p = (x: number, h: number, z: number) => v3(x, h, z);
     kit.material = 'white'; kit.quad(p(W, 12.5, M), p(W, 12.5, B), p(W, back, B), p(W, y - 0.05, ridge), v3(-1, 0, 0)); kit.quad(p(W, low, B), p(E, low, B), p(E, back, B), p(W, back, B), v3(0, 0, -1));
     kit.material = 'tile'; kit.quad(p(W - 0.2, 12.45, M + 0.35), p(E, 12.45, M + 0.35), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, 0.5)); kit.quad(p(W - 0.2, back - 0.1, B - 0.3), p(E, back - 0.1, B - 0.3), p(E, y, ridge), p(W - 0.2, y, ridge), v3(0, 1, -0.4));
+    // its end over the roof of the north wing
+    kit.material = 'white'; kit.quad(p(E, low, M), p(E, low, B), p(E, 12.5, B), p(E, 12.5, M), v3(1, 0, 0)); kit.quad(p(E, 12.5, M), p(E, 12.5, B), p(E, back, B), p(E, y - 0.05, ridge), v3(1, 0, 0));
     // the kitchen, lower, in front of it
     const k = facade(kit, K, oz - 3.55, -1, 0), g = facade(kit, (K + E + 1.8) / 2, oz, 0, 1), w = (E + 1.8 - K) / 2;
     wall(k, -3.55, 3.55, low, 12.2, [], detail, [], false); wall(g, -w, w, low, 12.2, [at([-1.6, 1.4], 0.9, 8, 9.2)], detail);
-    tiled(kit, [K, M, E + 1.8, oz], 12.2, 13.5, 'x', detail, { ends: ['gable', 'open'], over: 0.35 });
+    tiled(kit, [K, M, E + 1.8, oz], 12.2, 13.5, 'x', detail, { ends: ['gable', 'gable'], over: 0.35 }); kit.material = 'white'; facade(kit, E + 1.8, (M + oz) / 2, 1, 0).panel(-3.55, 3.55, low, 12.2, 0);
     // the chimney: a slab as wide as the hearth, drawn in once, with a plain cap
     kit.material = 'limeAsh'; const x = K + 2.25;
     const slab = (y0: number, y1: number, hw: number, z0: number, z1: number) => kit.box(x, (z0 + z1) / 2, y0, y1, hw, (z1 - z0) / 2);
@@ -222,16 +228,50 @@ function refectory(own: MeshKit, land: Ground, detail: Detail) {
   });
 }
 
+/** The bank behind the yard, measured on the laser ground of 2024 in the axes of the college: x along it, then a depth or a height over its floor. */
+type Line = readonly Pt[];
+const on = (line: Line, x: number) => { let i = 1; while (i < line.length - 1 && x > line[i][0]) i++; const [[a, h], [b, k]] = [line[i - 1], line[i]]; return h + (k - h) * Math.min(1, Math.max(0, (x - a) / (b - a))); };
+const BANK = {
+  /** the wall of the yard; a narrow step 6.95 up lies on it, a wedge that ends where the two walls meet at x 10 */
+  front: [[-7.7, -30.7], [10, -31.15], [16.9, -32.3]] as Line, step: 6.95,
+  /** the upper wall, with the way behind it, 11.3 down to 7.1 */
+  wall: [[-16.2, -36.4], [-7.7, -36], [10, -31.2], [16.9, -32.35], [17.5, -34.4], [29.4, -34.4]] as Line, way: [[-16.2, 11.35], [29.4, 7.05]] as Line,
+  /** where the way ends and the lawn begins to rise, and the edge of what the relief of the scene (cells of 15 m) cannot hold */
+  verge: [[-16.2, -42], [-10, -41], [-2, -39.6], [10, -38.3], [18, -38.7], [29.4, -40]] as Line,
+  end: [[-16.2, -45], [10, -45], [14, -42], [29.4, -42]] as Line, hill: [[-16.2, 11.7], [-8, 11.85], [2, 11.6], [10, 11.1], [14, 9.55], [18, 9], [29.4, 7.8]] as Line,
+};
+
 /** The yard on its rock, a storey over the street, and the bank behind it. The ground of the scene is level with the street under a building. */
-function yard(kit: MeshKit, ground: Ground, detail: Detail) {
-  const x0 = -7.7, x1 = 16.9, bank = -33.2, wall = -36.4, end = -41, deep = -1;
-  kit.material = 'gravel'; kit.quad(v3(x0, YARD, REAR), v3(x1, YARD, REAR), v3(x1, YARD, bank), v3(x0, YARD, bank), UP);
-  kit.material = 'plaster'; kit.quad(v3(x0, deep, bank), v3(x1, deep, bank), v3(x1, 6.95, bank), v3(x0, 6.95, bank), v3(0, 0, 1)); kit.quad(v3(x0, 6.95, wall), v3(x1 + 0.6, 6.95, wall), v3(x1 + 0.6, 9.3, wall), v3(x0, 10.1, wall), v3(0, 0, 1));
-  kit.material = 'lawn'; kit.quad(v3(x0, 6.95, bank), v3(x1, 6.95, bank), v3(x1, 6.95, wall), v3(x0, 6.95, wall), UP);
-  kit.quad(v3(x0 - 8.5, 10.4, wall), v3(x1 + 12.5, 7.6, wall), v3(x1 + 12.5, 8, end), v3(x0 - 8.5, 11, end), UP);
-  kit.material = 'plaster'; kit.quad(v3(x0 - 8.5, deep, end), v3(x1 + 12.5, deep, end), v3(x1 + 12.5, 8, end), v3(x0 - 8.5, 11, end), v3(0, 0, -1));
+function yard(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
+  const x0 = -7.7, x1 = 16.9, deep = -1, rim = 0.3, { front, step, wall, way, verge, end, hill } = BANK;
+  // (the drive behind the college came with the works of the 1940s; what lay there before nobody tells)
+  const drive = year >= REBUILT;
+  const far = detail === 2, xs = far ? [-16.2, x0, 10, x1, 29.4] : [-16.2, x0, -2, 4, 10, 14, x1, 17.5, 22, 29.4], S = v3(0, 0, 1), N = v3(0, 0, -1);
+  for (let i = 1; i < xs.length; i++) {
+    const [p, q] = [xs[i - 1], xs[i]], at = (line: Line, h: Line | number, x: number) => v3(x, typeof h === 'number' ? h : on(h, x), on(line, x));
+    const strip = (a: Line, h: Line | number, b: Line, k: Line | number) => kit.quad(at(a, h, p), at(a, h, q), at(b, k, q), at(b, k, p), UP);
+    const inYard = p >= x0 && q <= x1, over = (x: number) => on(way, x) + (inYard && !far ? rim : 0);
+    if (inYard) {
+      kit.material = 'gravel'; kit.quad(v3(p, YARD, REAR), v3(q, YARD, REAR), at(front, YARD, q), at(front, YARD, p), UP);
+      kit.material = 'plaster';
+      if (p < 10) kit.quad(at(front, deep, p), at(front, deep, q), at(front, step, q), at(front, step, p), S);
+      if (!far) kit.quad(v3(p, on(way, p), on(wall, p)), v3(q, on(way, q), on(wall, q)), v3(q, over(q), on(wall, q)), v3(p, over(p), on(wall, p)), N);
+    }
+    kit.material = 'plaster'; const foot = inYard && p < 10 ? step : deep;
+    kit.quad(v3(p, foot, on(wall, p)), v3(q, foot, on(wall, q)), v3(q, over(q), on(wall, q)), v3(p, over(p), on(wall, p)), S);
+    kit.quad(at(end, deep, p), at(end, deep, q), at(end, hill, q), at(end, hill, p), N);
+    kit.material = 'lawn'; if (inYard && p < 10) strip(front, step, wall, step);
+    if (far && !drive) strip(wall, way, end, hill); else { strip(verge, way, end, hill); if (drive) kit.material = 'asphalt'; strip(wall, way, verge, way); }
+  }
+  kit.material = 'plaster';
+  for (const [x, s] of [[xs[0], -1], [29.4, 1]]) {
+    const w = on(wall, x), v = on(verge, x), e = on(end, x), h = on(way, x);
+    kit.quad(v3(x, deep, v), v3(x, deep, w), v3(x, h, w), v3(x, h, v), v3(s, 0, 0)); kit.quad(v3(x, deep, e), v3(x, deep, v), v3(x, h, v), v3(x, on(hill, x), e), v3(s, 0, 0));
+  }
+  // the end of the step by the wing
+  kit.quad(v3(x0, deep, -36), v3(x0, deep, -30.7), v3(x0, step, -30.7), v3(x0, step, -36), v3(-1, 0, 0));
   if (detail) return;
-  kit.material = 'stone'; kit.box((x0 + x1) / 2, bank, 6.95, 7.1, (x1 - x0) / 2, 0.2);
+  kit.material = 'stone'; for (let i = 1; i < 5; i++) { const [p, q] = [xs[i], xs[i + 1]].map((x) => Math.min(x, 9)); if (q > p) kit.box((p + q) / 2, (on(front, p) + on(front, q)) / 2, step, step + 0.15, (q - p) / 2, 0.2); }
 }
 
 /** The ground before the south wing, held up by a wall: a pointed kitchen garden behind a high wall until the works of 1944-49, since then a paved terrace with a curved edge. */
@@ -260,5 +300,5 @@ function terrace(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
 }
 
 export const santaRita: Builder = (own, _it, land, detail, year) => within(own, { u: 0, v: 0, nx: -Math.sin(TURN), nz: Math.cos(TURN), size: [0, 0, 0] }, land, (kit, ground) => {
-  street(kit, ground, detail, year); northEnd(kit, ground, detail, year); wings(kit, ground, detail); refectory(kit, ground, detail); yard(kit, ground, detail); terrace(kit, ground, detail, year);
+  street(kit, ground, detail, year); northEnd(kit, ground, detail, year); wings(kit, ground, detail); refectory(kit, ground, detail); yard(kit, ground, detail, year); terrace(kit, ground, detail, year);
 });

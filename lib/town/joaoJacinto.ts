@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -76,7 +77,7 @@ function facade(no:number, floor:number, length:number): Hole[] {
 export function jacinto(h:House, look:Look):Look {
   // Paço do Conde, yard 6698. Three transverse strips recur on both
   // CMC flights above the single low plane measured between taller roofs.
-  if (h.seed===1666770633 && h.floor===19.01 && h.floors===5 && !h.lidar &&
+  if (h.seed===1666770633 && onFloor(h,19.01) && h.floors===5 && !h.lidar &&
       !h.front && !h.streetWalls && !h.courts && !h.towers &&
       h.outline?.length===4 && h.outline.every(([x,z],i)=>{
         const [u,v]=[[-413.5,-38.5],[-409.4,-39.9],[-413.5,-49.9],[-416.7,-48.1]][i];
@@ -89,7 +90,7 @@ export function jacinto(h:House, look:Look):Look {
         }}};
   // Travessa da Esperança, 2376. At the bend the street is 9.74 m
   // below the eaves. Three storeys are inferred; the roof is measured.
-  if (h.seed===1202516979 && h.floor===72.17 && h.floors===2 && !h.lidar &&
+  if (h.seed===1202516979 && onFloor(h,72.17) && h.floors===2 && !h.lidar &&
       !h.front && !h.streetWalls && !h.courts && !h.towers &&
       h.outline?.length===5 && h.outline.every(([x,z],i)=>{
         const [u,v]=[[-98.4,-148.9],[-90.2,-167.6],[-102,-169.9],[-103.8,-149.8],[-103.4,-148.9]][i];
@@ -113,7 +114,7 @@ export function jacinto(h:House, look:Look):Look {
   const lot=lots.get(h.seed);
   if (!lot || h.front || h.streetWalls || h.courts || h.towers || !h.outline) return look;
   const [no,base,count,ring]=lot;
-  if (h.floor!==base || h.floors!==count || h.outline.length!==ring.length ||
+  if (!onFloor(h,base) || h.floors!==count || h.outline.length!==ring.length ||
       h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
 
   const wall=colours.get(no);
@@ -151,7 +152,7 @@ export function jacinto(h:House, look:Look):Look {
 export function jacintoRoof(h:House, look:Look):Look {
   // Beco das Condeixeiras 3983. Keep the two baked slopes. The two
   // shallow projections on the west pitch recur in both CMC flights.
-  if (h.seed===1171097417 && h.floor===76.16 && h.floors===4 &&
+  if (h.seed===1171097417 && onFloor(h,76.16) && h.floors===4 &&
       h.lidar?.planes?.length===2 && h.lidar.eaves===87.83 && h.lidar.ridge===91.02 &&
       !h.lidar.parts && !h.lidar.compound && !h.lidar.parapets &&
       !h.front && !h.streetWalls && !h.courts && !h.towers &&
@@ -172,20 +173,25 @@ export function jacintoRoof(h:House, look:Look):Look {
   // Travessa do Loureiro 4391. CMC 2024 and DGT LO-175361 show a
   // shallow tiled dormer on each pitch. The northern stack stands on
   // the raised roof, so keep its footprint out of the plane cutouts.
-  if (h.seed===1210229718 && h.floor===87.57 && h.floors===5 &&
+  if (h.seed===1210229718 && onFloor(h,87.57) && h.floors===5 &&
       h.lidar?.eaves===100.1 && h.lidar.ridge===102.4 &&
       !h.lidar.parts && !h.lidar.planes && !h.lidar.compound && !h.lidar.parapets &&
       !h.front && !h.streetWalls && !h.courts && !h.towers &&
       h.outline?.length===6 && h.outline.every(([x,z],i)=>{
         const p=lots.get(h.seed)![3][i];
         return x===p[0] && z===p[1];
-      })) return {...look,floors:[2.52,2.25,2.25,2.2,2.16],
-        // The side window must clear 6173. Its wall ends in the gable,
-        // above the new eaves on the two long elevations.
-        second:s=>s.edge===2,opposite:()=>({look,offset:0}),raisedEaves:{2:100.1},
+      })) return {...look,wall:'limeOld',floors:[3.14,2.8,2.72,2.72],
+        // Four storeys in CMC 2008, São Salvador p. 4 (ticket 401): a door between two windows
+        // and three rows of three on the street. Door 11 is one storey up, on the short
+        // return beside the terrace. The wall facing 6173 had an invented window.
+        second:s=>s.edge===2,opposite:()=>({look:{...look,wall:'limeOld',holes:()=>[]},offset:0}),raisedEaves:{2:100.1},
         holes(s,i,l) {
-          const row=look.holes(s,i,l);
-          return i===4 ? row.map(o=>({...o,y1:Math.min(o.y1,1.72)})) : row;
+          if (s.edge===2) return [];
+          if (s.edge===1) return i===1 ? [{u:0,half:.46,y0:.05,y1:2.15,pane:'door',balcony:'iron',surveyedEntry:true}] : [];
+          if (s.edge===0) return [-.31,0,.31].map((x,j):Hole=>i || j!==1
+            ? {u:x*l,half:.5,y0:.85,y1:i===3 ? 2.2 : 2.25,pane:'casement'}
+            : {u:x*l,half:.55,y0:0,y1:2.2,pane:'door'});
+          return look.holes(s,i,l).map(o=>i===3 ? {...o,y1:Math.min(o.y1,2.2)} : o);
         },
         chimneys:0,dormer:false,jetty:0,tileLip:[0,4],
         roofStack:{edge:4,at:.65,inset:1.84,vented:{width:.52,depth:1.05,cap:102.35}},
@@ -209,7 +215,7 @@ export function jacintoRoof(h:House, look:Look):Look {
   // Loureiro 28–30. LO-175361 has a ridge running into the block.
   // The wall stops below the lower of the two verges. The single attic
   // light in CMC p. 12 is centred approximately below their intersection.
-  if (h.seed===706007128 && h.floor===85.86 && h.floors===3 &&
+  if (h.seed===706007128 && onFloor(h,85.86) && h.floors===3 &&
       h.lidar?.eaves===95.7 && h.lidar.ridge===97.2 && !h.lidar.parts &&
       !h.lidar.planes && !h.lidar.compound && !h.lidar.parapets &&
       !h.front && !h.streetWalls && !h.courts && !h.towers &&
@@ -222,7 +228,7 @@ export function jacintoRoof(h:House, look:Look):Look {
           [-.63197,.17148,94.292],[.53410,-.12719,99.223],
         ]}};
   // Give the uphill entrance its headroom without changing the measured eave.
-  if (h.seed===797348563 && h.floor===69.06 && h.lidar?.eaves===77.05 &&
+  if (h.seed===797348563 && onFloor(h,69.06) && h.lidar?.eaves===77.05 &&
       h.lidar.ridge===79.66 && h.floors===3 && !h.front && !h.streetWalls && !h.courts && !h.towers &&
       h.outline?.length===5 && h.outline.every(([x,z],i)=>{
         const p=lots.get(h.seed)![3][i];
@@ -232,7 +238,7 @@ export function jacintoRoof(h:House, look:Look):Look {
         roofStack:{edge:0,at:.756,inset:1.13,vented:{width:1.04,depth:.43,cap:79.61}}};
   if (h.seed!==1799486855 || h.lidar?.eaves!==78.2 || h.lidar.ridge!==78.2 ||
       h.lidar.parts || h.lidar.planes || h.lidar.compound || h.lidar.parapets ||
-      h.floor!==71.14 || h.floors!==2 || h.front || h.streetWalls || h.courts || h.towers ||
+      !onFloor(h,71.14) || h.floors!==2 || h.front || h.streetWalls || h.courts || h.towers ||
       h.outline?.length!==4 || h.outline.some(([x,z],i)=>{
         const p=lots.get(h.seed)![3][i];
         return x!==p[0] || z!==p[1];

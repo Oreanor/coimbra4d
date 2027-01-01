@@ -1,0 +1,24 @@
+{
+  "id": 1183,
+  "priority": "high",
+  "title": "1960 · Praça D. Dinis и Escadas Monumentais: лестница, памятник, проходная №3314, Militares",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Цвет: delcampe-260631085, 2677193642, 2077405599, 1080748845. Чёрно-белые: alta-72, 73. В списке памятников среза 1960 года лестницы нет отдельной записью: проверить, стоит ли она в сцене. Colégio dos Militares в 1960 году ещё цел. Киоск отдельным тикетом. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:23.212Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:23.212Z",
+      "text": "Цвет: delcampe-260631085, 2677193642, 2077405599, 1080748845. Чёрно-белые: alta-72, 73. В списке памятников среза 1960 года лестницы нет отдельной записью: проверить, стоит ли она в сцене. Colégio dos Militares в 1960 году ещё цел. Киоск отдельным тикетом. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

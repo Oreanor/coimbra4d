@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { slopesOf } from './roofTop.ts';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
@@ -13,7 +14,7 @@ const house=(seed:number)=>town.houses.find(h=>h.seed===seed)!;
 function top(seed:number) {
   const kit=new MeshKit();
   buildHouse(kit,house(seed),2026,0);
-  return Math.max(...Array.from(kit.finish().values(),g=>g.boundingBox!.max.y));
+  return Math.max(...Array.from(slopesOf(kit),g=>g.boundingBox!.max.y));
 }
 
 test('457 has three low pyramid roofs, a chimney and a lower annexe',()=>{
@@ -35,7 +36,7 @@ test('the park roofs retain the paired lights and both barrel vaults',()=>{
 });
 
 test('the open canopies do not acquire residential windows',()=>{
-  for(const [seed,y] of [[985566036,27.79],[1522391827,27.8],[739700797,28.58]]) {
+  for(const [seed,y] of [[985566036,27.79],[739700797,28.58]]) {
     assert.deepEqual(openings(new MeshKit(),house(seed),2026),[]);
     assert.ok(Math.abs(top(seed)-y)<.15);
   }

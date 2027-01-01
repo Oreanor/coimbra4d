@@ -1,4 +1,5 @@
-import { UP, DOWN, edge, facade, latin, ngon, rect, swept, turned, v3 } from './medievalKit.ts';
+import * as THREE from 'three';
+import { UP, DOWN, edge, facade, latin, ngon, rect, swept, turned, v3, type V3 } from './medievalKit.ts';
 import { flat, flight, hole, hood, leanTo, pierced, string, tiled, under, type Box, type P2 } from './medievalParts.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
 
@@ -152,8 +153,65 @@ const alegriaArch: Builder = (kit, it, ground, detail) => {
   }
 };
 
+/**
+ * The pillory of the Praça, as the copy of 1984 has it (photographs, library/coimbra/photos/blog/commons-pelourinho-*): three square steps, a plain round
+ * shaft with one shallow ring and no capital, four long iron arms with hooked ends, and over it on one stem a sphere of flat bands between scrolls, a flag
+ * with two tails and a star cut out of it for a vane, its arrow, and the cross of Christ. The architect drew the copy from old drawings and the smith took the iron from the first one. 'plain': before the king's
+ * new charter of 1516, without sphere, vane and cross. size: across the lowest step, the same, up to the tip.
+ */
+const squarePillory = (kit: MeshKit, it: Parameters<Builder>[1], ground: Parameters<Builder>[2], detail: Detail, plain: boolean) => {
+  const [w, d] = it.size, z = -d / 2, r = w / 2, feet = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => ground(x * r, z + y * r)), low = Math.min(...feet) - 0.4, step = 0.2;
+  // the steps stand on the land as it is drawn: on a slope the lowest of them still shows at its upper corner
+  const base = Math.max(feet.reduce((a, b) => a + b) / 4, Math.max(...feet) - 0.1), h = base + it.size[2], y = base + 3 * step, top = plain ? h - 0.05 : h - 2.1, at = (x: number, up: number, deep = 0) => v3(x, up, z + deep), square = (x: number): [number, number][] => rect(-x, z - x, x, z + x);
+  kit.material = 'stoneOld';
+  for (let k = 0; k < 3; k++) if (detail < 2 || !k) swept(kit, square(r * (1 - k * 0.27)), [[0, k ? base + k * step - 0.02 : low], [0, base + (detail === 2 ? 3 : k + 1) * step]]);
+  kit.material = 'stone';
+  turned(kit, 0, z, [[0.24, y - 0.02], [0.22, top - 0.55], [0.245, top - 0.53], [0.235, top], [0, top + 0.01]], detail === 0 ? 14 : detail === 1 ? 8 : 5);
+  kit.material = 'iron';
+  if (detail === 2) { if (!plain) kit.beam(at(0, top), at(0, h), 0.06, 0.06, v3(0, 0, 1)); return; }
+  const arm = top - 0.12, n = detail === 0 ? 7 : 3;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2, out = (t: number, up: number) => at(Math.cos(a) * t, up, Math.sin(a) * t);
+    rod(kit, [out(0.2, arm), ...Array.from({ length: n + 1 }, (_, i) => { const e = i / n * Math.PI; return out(1.07 - Math.cos(e) * 0.12, arm - Math.sin(e) * 0.14 + (i === n ? 0.03 : 0)); })], 0.023, 0.023, v3(-Math.sin(a), 0, Math.cos(a)));
+  }
+  if (plain) return;
+  // the iron over it, off the photographs: the head of the shaft measures the rest
+  const ball = top + 0.74, R = 0.22, flag = top + 1.3, k = detail === 0 ? 14 : 6, stem = v3(0, 0, 1);
+  kit.beam(at(0, top - 0.02), at(0, h - 0.46), 0.045, 0.045, stem);
+  // the sphere: flat bands lying level, two more upright, a scroll to each side over it and under it
+  const strip = (p: (e: number, s: number) => V3, out: (e: number) => V3) => { for (let i = 0; i < k; i++) { const e = i * 2 * Math.PI / k, f = (i + 1) * 2 * Math.PI / k, m = out((e + f) / 2); for (const s of [1, -1]) kit.quad(p(e, -1), p(f, -1), p(f, 1), p(e, 1), m.clone().multiplyScalar(s)); } };
+  for (const a of detail === 0 ? [-50, -25, 0, 25, 50] : [0]) { const c = (s: number) => (a * Math.PI / 180) + s * 0.07; strip((e, s) => at(Math.cos(e) * Math.cos(c(s)) * R, ball + Math.sin(c(s)) * R, Math.sin(e) * Math.cos(c(s)) * R), (e) => v3(Math.cos(e), Math.tan(a * Math.PI / 180), Math.sin(e))); }
+  for (const q of [0, 1]) strip((e, s) => q ? at(s * 0.018, ball + Math.sin(e) * R, Math.cos(e) * R) : at(Math.cos(e) * R, ball + Math.sin(e) * R, s * 0.018), (e) => q ? v3(0, Math.sin(e), Math.cos(e)) : v3(Math.cos(e), Math.sin(e), 0));
+  if (detail === 0) for (const s of [-1, 1]) for (const q of [-1, 1]) rod(kit, Array.from({ length: 8 }, (_, i) => { const e = -Math.PI / 2 + i / 7 * Math.PI * 1.6, c = 0.06 * (1 - i * 0.05); return at(q * (0.055 + Math.cos(e) * c), ball + s * (R + 0.065 + Math.sin(e) * c)); }), 0.007, 0.018, stem);
+  // the flag: one sheet with two tails and a star cut out of it, bolted to the stem; two bent bars meet before it in an arrow
+  sheet(kit, z, [[0, 0.18], [0.56, 0.17], [0.38, 0.03], [0.44, 0], [0.38, -0.03], [0.56, -0.2], [0, -0.18]].map(([u, y]) => [u, flag + y]), 0.012, detail === 0 ? Array.from({ length: 12 }, (_, i) => { const e = i * Math.PI / 6 + Math.PI / 2, c = i % 2 ? 0.05 : 0.095; return [0.19 + Math.cos(e) * c, flag + Math.sin(e) * c]; }) : undefined);
+  for (const s of [-1, 1]) rod(kit, (detail === 0 ? [[0, 0.17], [-0.05, 0.165], [-0.11, 0.125], [-0.17, 0.05], [-0.23, 0.015], [-0.3, 0]] : [[0, 0.17], [-0.3, 0]]).map(([u, up]) => at(u, flag + s * up)), 0.017, 0.007, stem);
+  sheet(kit, z, [[-0.42, 0], [-0.29, 0.06], [-0.32, 0], [-0.29, -0.06]].map(([u, y]) => [u, flag + y]), 0.012);
+  // the cross of Christ: four equal arms, each opening into a straight edge
+  const c = h - 0.23, A = 0.028, B = 0.11, E = 0.23, F = 0.15;
+  sheet(kit, z, ([[A, A], [F, A], [E, B], [E, -B], [F, -A], [A, -A], [A, -F], [B, -E], [-B, -E], [-A, -F], [-A, -A], [-F, -A], [-E, -B], [-E, B], [-F, A], [-A, A], [-A, F], [-B, E], [B, E], [A, F]] as const).map(([u, y]) => [u, c + y]), 0.016);
+};
+/** A bent rod in one plane, its joints mitred: `side`, across the plane; `a`, half its thickness in the plane, `b` across it. */
+function rod(kit: MeshKit, line: V3[], a: number, b: number, side: V3) {
+  const ring = line.map((p, i) => {
+    const t = new THREE.Vector3().subVectors(line[Math.min(i + 1, line.length - 1)], line[Math.max(i - 1, 0)]).normalize(), u = t.cross(side).normalize().multiplyScalar(a), w = side.clone().multiplyScalar(b);
+    return [p.clone().sub(u).sub(w), p.clone().add(u).sub(w), p.clone().add(u).add(w), p.clone().sub(u).add(w)];
+  });
+  for (let i = 1; i < ring.length; i++) kit.loft(ring[i - 1], ring[i], [i === 1, i === ring.length - 1]);
+}
+/** A cut sheet of iron in the plane of a post, seen from both sides: its outline as [across, height], the post at z, and a hole in it. */
+function sheet(kit: MeshKit, z: number, line: number[][], half: number, inner?: number[][]) {
+  const v = (list: number[][]) => list.map(([u, y]) => new THREE.Vector2(u, y)), all = [...line, ...(inner ?? [])], faces = THREE.ShapeUtils.triangulateShape(v(line), inner ? [v(inner)] : []);
+  for (const s of [1, -1]) for (const [a, b, c] of faces) kit.tri(v3(all[a][0], all[a][1], z + s * half), v3(all[b][0], all[b][1], z + s * half), v3(all[c][0], all[c][1], z + s * half), v3(0, 0, s));
+  for (const [ring, sign] of [[line, 1], [inner ?? [], -1]] as const) {
+    const turn = Math.sign(ring.reduce((n, p, i) => { const q = ring[(i + 1) % ring.length]; return n + p[0] * q[1] - q[0] * p[1]; }, 0)) * sign;
+    for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; kit.quad(v3(p[0], p[1], z - half), v3(q[0], q[1], z - half), v3(q[0], q[1], z + half), v3(p[0], p[1], z + half), v3((q[1] - p[1]) * turn, (p[0] - q[0]) * turn, 0)); }
+  }
+}
+
 /** The town's pillory: three steps, a tall smooth column, four bent iron arms under its head and a vane. size: across the lowest step, the same, up to the tip of the vane's cross. */
 const pillory: Builder = (kit, it, ground, detail) => {
+  if (it.look?.state) return squarePillory(kit, it, ground, detail, it.look.state === 'plain');
   const [w, d, h] = it.size, z = -d / 2, r = w / 2, n = 8, low = Math.min(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => ground(x * r, z + y * r))) - 0.5, col = h - 2.3, step = 0.26;
   kit.material = 'stoneOld';
   const y = 3 * step;

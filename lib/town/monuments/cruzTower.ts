@@ -235,9 +235,9 @@ function oldBelfry(kit: MeshKit, detail: Detail) {
   if (detail < 2) { kit.material = 'stoneOld'; kit.quad(c[0], c[1], c[2], c[3], DOWN); kit.material = 'stone'; turned(kit, x, z, [[0.22, ridge - 0.2], [0.42, ridge + 0.25], [0.42, ridge + 0.55], [0.1, ridge + 0.9], [0.05, ridge + 3.4], [0, ridge + 3.5]], detail ? 4 : 8); }
 }
 
-/** A bell tower of the 12th century standing alone, for any size: rough walls with a slit or two, an arch in every side of its top for the bells, a low tiled roof. */
-export const bellTower: Builder = (kit, it, ground, detail) => {
+/** A bell tower of the 12th century standing alone, for any size: rough walls with a slit or two, an arch in every side of its top for the bells, a low tiled roof. That of Santa Cruz is without bells from about 1540. */
+export const bellTower: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, b = [-w / 2, -d, w / 2, 0] as const, top = h - w * 0.3, stage = top - Math.max(3.4, h * 0.2);
-  kit.material = 'rough'; towerBox(kit, b, under(ground, b), stage, detail, { teeth: null, breast: 0, open: [[hole(0, 1.2, 0.2, 2.6)], [hole(0, 0.4, stage * 0.55, stage * 0.55 + 1.3)]] });
-  kit.material = 'rough'; bellStage(kit, b, stage, top, detail, { arches: w > 5 ? 2 : 1, w: 1.1, wall: 'rough' }); kit.material = 'tileOld'; pyramid(kit, b, top, h, 0.35, detail);
+  kit.material = 'rough'; towerBox(kit, b, under(ground, b), stage, detail, { teeth: null, breast: 0, oneDoor: it.look?.door === 'front', open: [[hole(0, 1.2, 0.2, 2.6)], [hole(0, 0.4, stage * 0.55, stage * 0.55 + 1.3)]] });
+  kit.material = 'rough'; bellStage(kit, b, stage, top, detail, { arches: w > 5 ? 2 : 1, w: 1.1, wall: 'rough', bells: !(it.id === 'santa-cruz-bells-jewry' && year >= 1540) }); kit.material = 'tileOld'; pyramid(kit, b, top, h, 0.35, detail);
 };

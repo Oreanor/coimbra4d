@@ -8,7 +8,7 @@ const row = new Set([1802719586,1073887255,1816948766,1520018130,1955485563,4830
 // wall zero and inward. The reference corner is from the joined streets.
 export function regrasPlot(input:House): House {
   if (!row.has(input.seed)) return input;
-  const h=surveyPlot(input);
+  const h=surveyPlot(corner(input));
   if (!h.outline || h.front || h.adjoining || h.streetWalls || h.courts || h.towers) return h;
   const join=(edge:number,start:number,end:number,top:number):House=>
     ({...h,adjoining:[{edge,start,end,top}]});
@@ -20,7 +20,9 @@ export function regrasPlot(input:House): House {
     case 264785273: if(h.outline[0][0]===-703.5) return join(2,0,8.55,25.58); break;
     case 1947967542: if(h.outline[0][0]===-703.1) return join(2,0,8.55,34.65); break;
     case 919636722: if(h.outline[0][0]===-670.7) return join(2,0,16.82,32.81); break;
-    case 822440589: if(h.outline[0][0]===-622.4) return join(1,0,5.97,32.23); break;
+    // The avenue is on the south-east; the map's cut corner had turned the front to the garden.
+    case 111068956: if(h.outline[0][0]===-611.4) return faceStreet(h,2,[false,false]); break;
+    case 822440589: if(h.outline[0][0]===-622.4) return join(1,0,10.54,32.23); break;
     case 1073887255: if(h.outline[0][0]===-646.1) return faceStreet(h,5,[false,true]); break;
     case 2110654275: if(h.outline[0][0]===-622.4) return faceStreet(h,3,[true,true]); break;
     case 1580774484:
@@ -28,6 +30,17 @@ export function regrasPlot(input:House): House {
         return {...faceStreet(h,1,[true,true]),adjoining:[{edge:2,start:0,end:13.57,top:28.4}]};
       break;
   }
+  return h;
+}
+
+// The map cuts the north-east corner off 4204 and gives it to 4000. The CMC photos of 2021 and 2024
+// and the laser show both walls, with a gap of a metre between them (ticket 58).
+function corner(h:House):House {
+  const r=h.outline;
+  if (h.seed===822440589 && r?.length===7 && r[1][0]===-613.7)
+    return {...h,w:10.63,outline:[r[0],[-614.4,560.6],[-621.6,552.9],...r.slice(3)]};
+  if (h.seed===111068956 && r?.length===4 && r[1][0]===-619.6)
+    return {...h,outline:[r[0],[-619.4,552.5],[-613.3,559.6],r[3]]};
   return h;
 }
 
@@ -215,7 +228,7 @@ function surveyPlot(h:House): House {
       break;
     case 111068956:
       if (a[0]===-611.4 && h.lidar?.eaves===32)
-        return survey(31.39,33.62,{slopes:[[-.354,-.3895,36.1493],[.3918,.4186,30.7219],
+        return survey(30.71,33.62,{slopes:[[-.354,-.3895,36.1493],[.3918,.4186,30.7219],
           [-.3695,.372,29.7089],[.4009,-.3264,37.024]],groups:[[0,1],[2,3]],
           caps:[stack(6.9,6.75,34.54,.48,1.17)]});
       break;

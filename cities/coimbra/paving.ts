@@ -2,6 +2,7 @@ import { inRing } from '../../src/geometry/planar.ts';
 import type { Street, Town } from '../../lib/town/city.ts';
 import type { Pattern, Paving } from '../../lib/town/paving.ts';
 import { clamp, type Path } from '../../lib/town/walls.ts';
+import { innerIn1960, isOf1960, paving1960, settsOf } from './roads1960.ts';
 
 /** The main street under the wall: paved with stone long before the others (hence its old name, the Calçada), and since the end of the 20th century for walkers. */
 const CALCADA = /^rua-(ferreira-borges|visconde-da-luz)(-\d+)?$/;
@@ -36,11 +37,15 @@ export function coimbraPaving({ kind, width, id = '', from }: Pick<Street, 'kind
   if ((year === 1934 && id === 'rua-de-sao-bento') || (year >= 1960 && id === 'rua-larga'))
     return { way: 'cobbles', side, walk: 'setts', kerb: 'stone' };
   if (id === 'largo-dom-dinis') return { way: 'setts' };
+  // after the new bridge: asphalt up to the kerbs, which are in the model of the garden (portugal-719, 1958; delcampe-2279678815)
+  if ((id === 'largo-da-portagem' && year >= 1954) || id === 'avenida-emidio-navarro-oeste-1954' || id === 'arcos-do-jardim-1959') return { way: 'asphalt' };
   // setts, never asphalt (data/cards/rua-ferreira-borges.json); today pale ones with a pattern
-  if (CALCADA.test(id)) { if (year >= 1990) return { way: 'setts', side, walk: 'setts', kerb: 'settsDark', high: 0.02, pattern: inSetts }; if (year < 1920) return { way: 'cobbles', side, walk: 'paving', kerb: 'stone' }; }
+  if (CALCADA.test(id)) { if (year >= 1990) return { way: 'setts', side, walk: 'setts', kerb: 'settsDark', high: 0.02, pattern: inSetts }; if (year < 1920) return { way: 'cobbles', side, walk: 'paving', kerb: 'stone' }; if (year >= 1960) return { way: 'cobbles', side, walk: 'marble', kerb: 'stone' }; }
+  if (isOf1960(year) && (kind === 'street' || kind === 'road' || kind === 'lane')) return paving1960({ kind, width, id, from }, side);
   if (year < 1920) return kind === 'square' ? { way: 'gravel' } : main && width >= 6 ? { way: 'gravel', side, walk: 'paving', kerb: 'stone' } : kind === 'road' ? { way: 'gravel' } : { way: 'cobbles', middle: 'paving', worn: 0.5 / width };
   if (year < 1960) return kind === 'square' ? { way: 'cobbles' } : main && width >= 6 ? { way: kind === 'road' ? 'asphalt' : 'cobbles', side, walk: 'marble', kerb: 'stone' } : { way: 'cobbles' };
-  if (kind === 'square') return { way: 'marble' };
+  // setts on the squares of the 1950s and 60s: gaps1-588 (8 de Maio), alta-414 (Comércio), commons-134 and makers-397 (República), gaps2-28 (Sé Velha); until when is a guess
+  if (kind === 'square') return { way: year < 1980 ? 'cobbles' : 'marble' };
   if (main && width >= 5.5) return { way: 'asphalt', side, walk: 'marble', kerb: 'stone', lines: width >= 8 };
   return kind === 'road' || (kind === 'street' && (from ?? 0) >= 1945) ? { way: 'asphalt' } : { way: 'cobbles' };
 }
@@ -50,6 +55,7 @@ const reserved = /^(linha-|metrobus-|rua-larga$|rua-de-sao-bento$)/;
 
 export function coimbraSurfaces(year: number, quarters: Town['quarters']) {
   const core = (quarters ?? []).filter(q => q.kind === 'town' && q.id !== 'bairro-de-santa-cruz');
+  const inner = isOf1960(year) ? (quarters ?? []).filter(innerIn1960) : [];
   const infer = (w: Street, paving: Paving) => !pedestrian.test(w.id) && !(w.id.startsWith('beco-') && w.width < 5.5)
     && !reserved.test(w.id) && !CALCADA.test(w.id)
     && !(year === 650 && paving.slabs);
@@ -62,6 +68,19 @@ export function coimbraSurfaces(year: number, quarters: Town['quarters']) {
     // Sample by length, not by the number of vertices in a bend. Old
     // residential streets usually keep stone. New districts and through
     // traffic favour asphalt, including a short narrow neck without kerbs.
+    if (isOf1960(year)) {
+      // Only what came after 1945 is asked which quarter it lies in: in the old town it has setts like the rest, in the inner quarters if it was built up or is a lane.
+      for (const w of run) {
+        const p = map.get(w)!, unpaved = p.way === 'gravel' || p.way === 'earth';
+        if (!unpaved || p.middle === 'asphalt' || w.kind === 'square' || !(w.from >= 1945) || w.paving || reserved.test(w.id)) continue;
+        const path = courseOf(w), samples = Math.max(1, Math.ceil(path.length / 24)), within = (quarter: typeof core) => {
+          let n = 0; for (let k = 0; k < samples; k++) { const { x, z } = path.spot((k + 0.5) * path.length / samples); if (quarter.some(q => inRing(x, z, q.outline))) n++; }
+          return n * 2 >= samples;
+        };
+        if (within(core) || ((p.way === 'gravel' || w.kind === 'lane') && within(inner))) map.set(w, settsOf(p));
+      }
+      return;
+    }
     const votes = new Map<string, number>();
     for (const w of run) {
       const path = courseOf(w), length = path.length;

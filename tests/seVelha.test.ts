@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument } from '../lib/town/city.ts';
 import { MEDIEVAL } from '../lib/town/monuments/medieval.ts';
+import { SE_SILL } from '../lib/town/monuments/seVelhaWalk.ts';
 import { placed, type VolumeName } from '../lib/town/monuments/medievalVolumes.ts';
 
-// Facts of the old cathedral, off sites/coimbra-timeline/dossiers/se-velha-brief.md. Heights are over the sill of the west door, 64.5 m over the sea.
+// Facts of the old cathedral, off sites/coimbra-timeline/dossiers/se-velha-brief.md. Heights are over the sill of the west door, 64.2 m over the sea.
 
-const SILL = 64.5 - 64.2;
+const SILL = SE_SILL - 63.9;
 /** Where the corners of everything of one colour lie in the church's frame (or of all colours): x, up, z. */
 function corners(year: number, colour?: string, kind: VolumeName = 'seVelha') {
   const it = { id: kind, kind, ...placed(kind), from: 0, trust: 'known', source: 'a test' } as unknown as Monument, kit = new MeshKit(), list: number[][] = []; MEDIEVAL[kind](kit, it, () => -3, 0, year);
@@ -24,7 +25,7 @@ test('the walls and the front keep their measured lines', () => {
 });
 
 test('what stands on the crossing changes with the years', () => {
-  assert.ok(top(corners(1185)) < 20.5, 'no tower yet'); assert.ok(near(top(corners(2026)), 35.7, 0.2), 'the angel on the lantern');
+  assert.ok(top(corners(1185)) < 20.5, 'no tower yet'); assert.ok(near(top(corners(2026)), 35.45, 0.2), 'the angel on the lantern, whose cornice the laser has at 31.6');
   assert.equal(corners(1660, 'azulejoBlue').length, 0, 'no dome before 1711'); assert.ok(corners(1777, 'azulejoBlue').length > 1000);
   assert.ok(near(top(corners(1660, undefined, 'seVelhaSpire')), 23.28 + 45.2, 0.3)); assert.ok(corners(1660, 'azulejoBlue', 'seVelhaSpire').length > 0); assert.equal(corners(1500, 'azulejoBlue', 'seVelhaSpire').length, 0, 'its tiles are of 1635');
 });
@@ -45,6 +46,6 @@ test('the bell tower stands where its stump does, the end of the sacristy where 
   const rows = JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')), all: Monument[] = rows.monuments ?? rows;
   // the middle of a volume in the church's frame: `at` is the middle of its front
   const middle = (id: string) => { const m = all.find((q) => q.id === id)!, a = m.turn * Math.PI / 180, X = m.at[0] - Math.sin(a) * m.size[1] / 2 + 132.9, Z = m.at[1] + Math.cos(a) * m.size[1] / 2 - 35.4; return [-0.0314 * X + 0.9995 * Z, -0.9995 * X - 0.0314 * Z]; };
-  for (const id of ['se-velha-bell-tower', 'se-velha-bell-tower-foot']) { const [x, z] = middle(id); assert.ok(near(x, 52.6, 0.3) && near(z, -14.2, 0.3), `${id} ${x} ${z}`); }
+  for (const id of ['se-velha-bell-tower', 'se-velha-bell-tower-foot']) { const [x, z] = middle(id); assert.ok(near(x, 58, 0.3) && near(z, -16.6, 0.3), `${id} ${x} ${z}`); }
   const [x, z] = middle('se-velha-sacristy-end'); assert.ok(near(x, 8.1, 0.1) && near(z, -50.7, 0.1));
 });

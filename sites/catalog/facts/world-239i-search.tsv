@@ -1,0 +1,98 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+сайт	lucerna.exeter.ac.uk	https://lucerna.exeter.ac.uk/search/index.php?language=EN&search=coimbra		404	
+сайт	casacomum.org	https://casacomum.org/cc/pesqArquivo?termo=Coimbra	2261	найдено	1006 фотографий, архив Шико и виды с воздуха 1990 года
+сайт	www.ina.fr	https://www.ina.fr/recherche?q=Coimbra	1	найдено	Амалия Родригеш, 1956, вид города не нужен
+сайт	patrimonio.archivioluce.com	https://patrimonio.archivioluce.com/luce-web/search/result.html?query=Coimbra		пустая страница без скрипта	
+сайт	www.europeanfilmgateway.eu	https://www.europeanfilmgateway.eu/search-efg/Coimbra		403	
+сайт	player.bfi.org.uk	https://player.bfi.org.uk/search/free?q=Coimbra		пустая страница без скрипта	
+сайт	arquivos.rtp.pt	https://arquivos.rtp.pt/?s=Coimbra		401	
+сайт	cja.huji.ac.il	https://cja.huji.ac.il/browser.php?mode=search&text=Coimbra		проверка «не бот»	
+сайт	travelogues.gr	https://travelogues.gr/searchresults.php?search=Coimbra		404	
+сайт	unesdoc.unesco.org	https://unesdoc.unesco.org/search?query=Coimbra		пустая страница без скрипта	
+сайт	whc.unesco.org	https://whc.unesco.org/en/list/1387/documents/		найдено	оценка ICOMOS добавлена в библиотеку
+сайт	sedici.unlp.edu.ar	https://sedici.unlp.edu.ar/discover?query=Coimbra+arquitectura		418	
+сайт	uvadoc.uva.es	https://uvadoc.uva.es/discover?query=Coimbra		пустая страница без скрипта	
+сайт	discovery.ucl.ac.uk	https://discovery.ucl.ac.uk/cgi/search/simple?q=Coimbra		403	
+сайт	theses.chartes.psl.eu	https://theses.chartes.psl.eu/?q=Coimbra		нет ответа	
+сайт	digitalnz.org	https://digitalnz.org/records?text=Coimbra		пустая страница без скрипта	
+сайт	ufdc.ufl.edu	https://ufdc.ufl.edu/results?q=Coimbra		пустая страница без скрипта	
+сайт	digital.bbm.usp.br	https://digital.bbm.usp.br/discover?query=Coimbra		404	
+сайт	acervos.ims.com.br	https://acervos.ims.com.br/portals/#/search?q=Coimbra		пустая страница без скрипта	
+сайт	repositorioaberto.uab.pt	https://repositorioaberto.uab.pt/search?query=Coimbra		пустая страница без скрипта	
+сайт	ndlsearch.ndl.go.jp	https://ndlsearch.ndl.go.jp/api/opensearch?any=Coimbra&cnt=60		503	
+сайт	eap.bl.uk	https://eap.bl.uk/search/site/Coimbra		405	
+сайт	libraries.aub.edu.lb	https://libraries.aub.edu.lb/digital-collections/search?q=Coimbra		500	
+сайт	natlib.govt.nz	https://natlib.govt.nz/items?text=Coimbra		403	
+сайт	digital.library.sydney.edu.au	https://digital.library.sydney.edu.au/nodes/search?keywords=Coimbra		пустая страница без скрипта	
+сайт	digitised-collections.unimelb.edu.au	https://digitised-collections.unimelb.edu.au/search?query=Coimbra		пустая страница без скрипта	
+сайт	digibuo.uniovi.es	https://digibuo.uniovi.es/dspace/discover?query=Coimbra		пустая страница без скрипта	
+сайт	books.openedition.org	https://books.openedition.org/?q=Coimbra		пустая страница без скрипта	
+сайт	search.openedition.org	https://search.openedition.org/results?q=Coimbra&s=Coimbra		пустая страница без скрипта	
+сайт	calisphere.org	https://calisphere.org/search/?q=Coimbra	25	найдено	11 снимков Бонни 1940 года, уже в фототеке
+сайт	dp.la	https://dp.la/search?q=Coimbra%20Portugal		пустая страница без скрипта	
+сайт	digitalcollections.nypl.org	https://digitalcollections.nypl.org/search/index?keywords=Coimbra		пустая страница без скрипта	
+сайт	www.digitalcommonwealth.org	https://www.digitalcommonwealth.org/search.json?q=Coimbra	10	найдено	только документы эмигрантов
+сайт	collections.lib.uwm.edu	https://collections.lib.uwm.edu/digital/search/searchterm/Coimbra		пустая страница без скрипта	
+сайт	digitallibrary.usc.edu	https://digitallibrary.usc.edu/search/?query=Coimbra		404	
+сайт	digitaltmuseum.org	https://digitaltmuseum.org/search/?q=Coimbra		403	
+сайт	www.deutsche-digitale-bibliothek.de	https://www.deutsche-digitale-bibliothek.de/searchresults?query=Coimbra		403	
+сайт	hispana.mcu.es	https://hispana.mcu.es/es/consulta/resultados_busqueda.do?busq_general=Coimbra	28377	найдено	выдача не отобрана
+сайт	bvpb.mcu.es	https://bvpb.mcu.es/es/consulta/resultados_busqueda.do?busq_general=Coimbra		найдено	выдача не отобрана
+сайт	bibliotecavirtual.defensa.gob.es	https://bibliotecavirtual.defensa.gob.es/BVMDefensa/es/consulta/resultados_busqueda.do?busq_general=Coimbra		обрыв связи	
+сайт	bnedigital.bne.es	https://bnedigital.bne.es/bd/es/results?w=Coimbra		403	
+сайт	www.pop.culture.gouv.fr	https://www.pop.culture.gouv.fr/search/list?mainSearch=%22Coimbra%22		404	
+сайт	albert-kahn.hauts-de-seine.fr	https://albert-kahn.hauts-de-seine.fr/		поиск не выполнен	открыта только главная страница
+сайт	www.ribapix.com	https://www.ribapix.com/search?q=Coimbra		403	
+сайт	images.rgs.org	https://images.rgs.org/search.aspx?search=Coimbra		404	
+сайт	ncap.org.uk	https://ncap.org.uk/search?view=map&text=Coimbra		пустая страница без скрипта	
+сайт	www.iwm.org.uk	https://www.iwm.org.uk/collections/search?query=Coimbra		пустая страница без скрипта	
+сайт	luna.manchester.ac.uk	https://luna.manchester.ac.uk/luna/servlet/as/search?q=Coimbra&bs=100		нет ответа	
+сайт	www.alvin-portal.org	https://www.alvin-portal.org/alvin/resultList.jsf?query=Coimbra		пустая страница без скрипта	
+сайт	francearchives.gouv.fr	https://francearchives.gouv.fr/fr/search?q=Coimbra		пустая страница без скрипта	
+сайт	www.bl.uk	https://www.bl.uk/		поиск не выполнен	открыта только главная страница
+сайт	open.library.ubc.ca	https://open.library.ubc.ca/search?q=Coimbra		пустая страница без скрипта	
+сайт	digitalcollections.lib.washington.edu	https://digitalcollections.lib.washington.edu/digital/search/searchterm/Coimbra		пустая страница без скрипта	
+сайт	jcb.lunaimaging.com	https://jcb.lunaimaging.com/luna/servlet/as/search?q=Coimbra&bs=100	112	найдено	издания, города на листах нет
+сайт	searchworks.stanford.edu	https://searchworks.stanford.edu/catalog.json?q=Coimbra&f[format_main_ssim][]=Map		проверка «не бот»	
+сайт	searchworks.stanford.edu	https://searchworks.stanford.edu/catalog.json?q=Coimbra&f[format_main_ssim][]=Image		проверка «не бот»	
+сайт	catalog.princeton.edu	https://catalog.princeton.edu/catalog.json?q=Coimbra&f[format][]=Map	3	найдено	геологические разрезы Шоффа и листы карт, файлов нет
+сайт	digital.bodleian.ox.ac.uk	https://digital.bodleian.ox.ac.uk/search/?q=Coimbra		пустая страница без скрипта	
+сайт	cudl.lib.cam.ac.uk	https://cudl.lib.cam.ac.uk/search?keyword=Coimbra		пустая страница без скрипта	
+сайт	kalliope-verbund.info	https://kalliope-verbund.info/de/query?q=Coimbra	60 упоминаний	найдено	письма, снимков нет
+сайт	mediateca.inah.gob.mx	https://mediateca.inah.gob.mx/		нет ответа	
+сайт	digitalcollections.universiteitleiden.nl	https://digitalcollections.universiteitleiden.nl/search/Coimbra?type=edismax		обрыв связи	
+сайт	www5.kb.dk	https://www5.kb.dk/en/search?q=Coimbra		адрес не найден	
+сайт	www.cca.qc.ca	https://www.cca.qc.ca/en/search?query=Coimbra	100	найдено	каталог книг об архитектуре
+сайт	lib.ugent.be	https://lib.ugent.be/en/catalog?q=Coimbra&type=map		пустая страница без скрипта	
+сайт	onb.digital	https://onb.digital/search?query=Coimbra		403	
+сайт	hungaricana.hu	https://hungaricana.hu/en/search/results/?list=&query=Coimbra	20	найдено	9 открыток музея в Серенче
+сайт	uurl.kbr.be	https://uurl.kbr.be/		поиск не выполнен	открыта только главная страница
+сайт	www.e-rara.ch	https://www.e-rara.ch/search/quick?query=Coimbra		пустая страница без скрипта	
+сайт	www.e-manuscripta.ch	https://www.e-manuscripta.ch/search/quick?query=Coimbra		пустая страница без скрипта	
+сайт	dar.bibalex.org	https://dar.bibalex.org/		поиск не выполнен	открыта только главная страница
+сайт	trove.nla.gov.au	https://trove.nla.gov.au/search/category/images?keyword=Coimbra		проверка «не бот»	
+сайт	jpsearch.go.jp	https://jpsearch.go.jp/csearch/jps-cross?csid=jps-cross&keyword=Coimbra		пустая страница без скрипта	
+сайт	vici.org	https://vici.org/search.php?terms=Coimbra		404	
+сайт	www.propylaeum.de	https://www.propylaeum.de/suche?q=Coimbra		404	
+сайт	zenon.dainst.org	https://zenon.dainst.org/Search/Results?lookfor=Coimbra&type=AllFields		проверка «не бот»	
+сайт	arachne.dainst.org	https://arachne.dainst.org/data/search?q=Coimbra	105	найдено	портреты Траяна и Агриппины, Алкабидеке
+сайт	archaeologydataservice.ac.uk	https://archaeologydataservice.ac.uk/data-catalogue/search?q=Coimbra		пустая страница без скрипта	
+каталог	DataCite · ETH Zürich	Coimbra, ethz-a	57	найдено	world-239i-eth.tsv, снимки откроются в январе
+сайт	ba.e-pics.ethz.ch	Coimbra		401	объявление о перерыве до начала января
+каталог	University of Notre Dame	Cathedral, probably New Cathedral of Coimbra	1	ошибка атрибуции	собор в Кремоне
+поиск	WebSearch	Коимбра, гравюры и акварели XVIII–XIX веков	17	найдено	планы Магне и Макомбоа, уже в фототеке
+сайт	cetapsrepository.letras.up.pt	Coimbra and the River Mondego	1	проверка «не бот»	акварель, см. cities/coimbra/archives.md
+сайт	dlc.library.columbia.edu	cul:x0k6djhcq0	1	проверка «не бот»	см. world-239f
+сайт	britishmuseum.org	P_1950-1012-3		проверка «не бот»	
+браузер	Digital Public Library of America	https://dp.la/search?q=Coimbra%20Portugal&type=%22image%22	46	найдено	Новый слайд TXLU_20-107. Бонни, Underwood, Rumsey и FMIB уже есть
+браузер	Archivio Luce	https://patrimonio.archivioluce.com/luce-web/search/result.html?query=Coimbra	4	городских видов нет	Хроника и фильмы 1930-х, 1952, 1959 и 1990 годов
+браузер	e-rara	https://www.e-rara.ch/search/quick?query=Coimbra	534	найдено, первые 20 записей	Карта Фолке 1866 года, лист 13. Остальные записи не отобраны
+браузер	Musée Albert-Kahn	https://collections.albert-kahn.hauts-de-seine.fr/recherche-simple?q=Coimbra	0	нет записей	
+браузер	Biblioteca Virtual del Patrimonio Bibliográfico	https://bvpb.mcu.es/ · карты, Coimbra	8	городских планов нет	Блау 1672 и общие атласы
+браузер	Digital Bodleian	https://digital.bodleian.ox.ac.uk/search/?q=Coimbra	1	не о городе	MS. Bodl. 855
+браузер	New York Public Library	https://digitalcollections.nypl.org/search/index?keywords=Coimbra		проверка на робота	
+браузер	Alvin	https://www.alvin-portal.org/alvin/resultList.jsf?query=Coimbra		проверка на робота	
+браузер	UBC Open Collections	https://open.library.ubc.ca/search?q=Coimbra		проверка на робота	
+браузер	KBR	https://www.kbr.be/en/search_gcse/?q=Coimbra		поиск на сайте не работает	
+браузер	Instituto Moreira Salles	https://acervos.ims.com.br/portals/#/search?q=Coimbra		адрес поиска не найден	Найти новый адрес
+браузер	UNESDOC	https://unesdoc.unesco.org/search/		сеанс сброшен	Повторить через строку поиска

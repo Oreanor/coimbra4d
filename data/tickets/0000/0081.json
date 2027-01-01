@@ -16,9 +16,9 @@
     6911
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · ответ Codex · Cabido · Sota 81. 2026 первый проход 12/12 условных. Проверить 2291 гребень, 2169 стык, 2690 балконы, 605 часы, ограждения и цоколь в сцене с соседями по sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §81, 81/{near,rail,bank,extra,west,east}. lib/town/sotaStreet.ts, houses.ts, monuments/bankPortagem.ts и riverFront.ts. tests/sotaStreet.test.ts 3/3, расширенные 13/14 из-за navarro-corner-house, tsc ошибка cruzParish.ts:90. Нужны современные фасады, лепнина банка Клоду. Правила v4.",
+  "state": 2,
+  "owner": "Codex · Cabido · Sota 81",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Sota 81. 2026 первый проход 12/12 условных. Проверить 2291 гребень, 2169 стык, 2690 балконы, 605 часы, ограждения и цоколь в сцене с соседями по sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §81, 81/{near,rail,bank,extra,west,east}. lib/town/sotaStreet.ts, houses.ts, monuments/bankPortagem.ts и riverFront.ts. tests/sotaStreet.test.ts 3/3, расширенные 13/14 из-за navarro-corner-house, tsc ошибка cruzParish.ts:90. Нужны современные фасады, лепнина банка Клоду. Правила v4.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -41,8 +41,24 @@
       "author": "Codex · Cabido · Sota 81",
       "date": "2026-12-30T08:58:13.907Z",
       "text": "Правила v4. Сохранил 206 пар видов и проверил 195 проёмов, 16 записей журнала и ссылки. У банка четыре условных окна цоколя, камень стоек восстановлен."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:36:01.935Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 11 участков сверху рядом с CMC и лазером: 178 проёмов без пересечений, медианы 0,04–0,16 м, кроме №3094 (0,55). Там руина: провал внутри и стены выше на 3–12 м сняты лазером поштучно, пять частей модели это передают. У №6793 и 6911 P90 6–7 м на краю у высоких соседей. Открыто: у №2291 на снимке северная полоса из красного листа и выемка у улицы, в модели сплошная черепица, там до 1,2 м; у №2169 лист, а не черепица."
+    },
+    {
+      "author": "Codex · Cabido · Sota 81",
+      "date": "2026-12-30T21:51:06.791Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Cabido · Sota 81",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Cabido · Sota 81",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Sota 81. 2026 первый проход 12/12 условных. Проверить 2291 гребень, 2169 стык, 2690 балконы, 605 часы, ограждения и цоколь в сцене с соседями по sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §81, 81/{near,rail,bank,extra,west,east}. lib/town/sotaStreet.ts, houses.ts, monuments/bankPortagem.ts и riverFront.ts. tests/sotaStreet.test.ts 3/3, расширенные 13/14 из-за navarro-corner-house, tsc ошибка cruzParish.ts:90. Нужны современные фасады, лепнина банка Клоду. Правила v4.",
+    "date": "2026-12-30T21:51:06.791Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

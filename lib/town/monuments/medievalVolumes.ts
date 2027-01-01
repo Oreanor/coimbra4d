@@ -1,4 +1,5 @@
 import { TOWER_SITE } from './cruzTowerPlan.ts';
+import { SE_SILL } from './seVelhaWalk.ts';
 import { projectFlows } from '../flow.ts';
 import { MeshKit } from '../build.ts';
 import type { Ground, Monument } from '../city.ts';
@@ -15,8 +16,8 @@ const FRAMES = {
   // the middle of the gate where the Porta Férrea is, looking E: Madeira's plan (Alarcão 2021, fig. 4) laid on the five round towers that still stand in the north, to about 1 m
   // (its yard was raised by some 2 m in 1518-30: what stood there before and after has each the ground of its own time)
   palace: { at: [4.8, 144.9], turn: 78.2 },
-  // the west door of the old cathedral, on its sill of 64.5 m, 0.3 over the floor (laser survey of 2024): today's map
-  se: { at: [-132.9, 35.4], turn: 271.8, level: 64.5 },
+  // the west door of the old cathedral, on its sill, 0.3 over the floor (laser survey of 2024): today's map
+  se: { at: [-132.9, 35.4], turn: 271.8, level: SE_SILL },
   // the west door of Santa Cruz, looking to the square, on its sill of 19.34 m (Távora's levels of 1992-97): today's map
   cruz: { at: [-277.1, -201.8], turn: 261.25, level: 19.3 },
   // the middle of the south front of the bell tower's south body, over the street of 1935: Alarcão's plan (2013) laid on the stairs that stand where it stood, to about 1 m
@@ -45,20 +46,20 @@ export const VOLUMES = {
   alcacovaTowers: { of: 'palace', front: [42, -43.5], face: -90, size: [86, 11.5, 18.8], floor: 97.4 },
   royalPalace: square('palace', [-41.5, -82, 37, -1.8], 11),
   royalPalaceNew: square('palace', [-45.8, -87.4, 42, 3.4], 20.5),
-  seVelha: square('se', [-12.75, -46, 12.75, 0], 36, 64.2),
-  portaEspeciosa: { of: 'se', front: [-11.5, -16.3], face: 90, size: [8.4, 2.2, 18.3], floor: 64.2 },
+  seVelha: square('se', [-12.75, -46, 12.75, 0], 36, 63.9),
+  portaEspeciosa: { of: 'se', front: [-11.5, -16.3], face: 90, size: [8.4, 2.2, 18.3], floor: 63.9 },
   /** square to its own court, which is not quite square to the church */
   seVelhaCloister: { of: 'se', front: [29.9, -17.6], face: -6.1, size: [33.4, 31.8, 7.2], floor: 67.6 },
   /** the storey of the University's press on the cloister's terraces */
   seVelhaPress: { of: 'se', front: [29.9, -17.6], face: -6.1, size: [33.4, 31.8, 11.4], floor: 67.6 },
   /** the needle on the crossing: drawn from the church's floor, though it begins 23.6 m up */
-  seVelhaSpire: square('se', [-4.65, -37.05, 4.65, -27.75], 68.5, 64.2),
+  seVelhaSpire: square('se', [-4.65, -37.05, 4.65, -27.75], 68.5, 63.9),
   seVelhaSacristy: square('se', [-6.6, -55.4, 9.9, -44], 9.6, 65.6),
   /** its southern part, which stands */
   seVelhaSacristyEnd: square('se', [5.2, -55.4, 11, -46], 12.7, 68.1),
-  seVelhaTerrace: square('se', [-16.9, -21, 6.2, 9.8], 1, 63.2),
+  seVelhaTerrace: square('se', [-16.9, -21, 6.2, 9.8], 1, 62.9),
   /** the little wax house by the south turret and the passage behind it */
-  seVelhaWaxHouse: square('se', [9.3, -11.3, 14.9, 0.3], 8.2, 64.2),
+  seVelhaWaxHouse: square('se', [9.3, -11.3, 14.9, 0.3], 8.2, 63.9),
   /** (measured in sites/coimbra-timeline/dossiers/santa-cruz-brief.md: its own origin lies 0.49, 0.125 from this frame's) */
   santaCruz: square('cruz', [-8.75, -55.8, 9.75, 1.2], 28, 19.3),
   santaCruzRelics: square('cruz', [-8.2, -71.8, 8.5, -55.2], 27, 19.3),
@@ -98,6 +99,7 @@ class Within extends MeshKit {
   readonly to: MeshKit; readonly move: (p: V3) => V3; readonly turn: (p: V3) => V3;
   constructor(to: MeshKit, move: (p: V3) => V3, turn: (p: V3) => V3) { super(); projectFlows(this, to, move); this.to = to; this.move = move; this.turn = turn; }
   override tri(a: V3, b: V3, c: V3, out?: V3) { this.to.material = this.material; this.to.tri(this.move(a), this.move(b), this.move(c), out && this.turn(out)); }
+  override smoothSurface(points: V3[], indices: Uint16Array) { this.to.material = this.material; this.to.smoothSurface(points.map(this.move), indices); }
 }
 type Drawing = { kit: MeshKit; ground: Ground };
 /** A frame laid in another: its middle there, how far it is turned, how high it lies. */

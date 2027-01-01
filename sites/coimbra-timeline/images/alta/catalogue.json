@@ -45,7 +45,7 @@
   "year_from": 1960,
   "year_to": 1960,
   "year_sure": true,
-  "author": "",
+  "author": "João Marques de Ascensão",
   "kind": "plan",
   "shows": [
    "general-view",
@@ -66,11 +66,11 @@
   "file_url": "",
   "licence": "thesis openly given by Estudo Geral (University of Coimbra repository); no free licence stated",
   "paid_app": "ask",
-  "paid_why": "municipal plan of 1934; the municipality owns the original sheets and has them in its map service: ask it (the app is meant for it)",
+  "paid_why": "municipal plan of 1960; the municipality owns the original sheets and has them in its map service: ask it (the app is meant for it)",
   "width": 771,
   "height": 624,
   "sha1": "3cacd0c73de4036e499a44ebf15eba6945058e69",
-  "notes": "Place given is the middle of the plan. Same thesis, Annex B, PDF p. 77. Same frame as the 1934 extract, so the two can be laid one over the other."
+  "notes": "Place given is the middle of the plan. Same thesis, Annex B, PDF p. 77. Same frame as the 1934 extract, so the two can be laid one over the other. A wider frame of the same plan: coimbra-46."
  },
  {
   "id": "alta-3",

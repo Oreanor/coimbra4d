@@ -124,7 +124,7 @@
 догадка	1606384158	1606384158	целый	1606384158	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	80830933	80830933	целый	80830933	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да				край улицы
 догадка	441970869	441970869	целый	441970869	rua-de-sao-cristovao-900	rua-de-sao-cristovao-1400	да				край улицы
-догадка	289070637	289070637	пересечение с домом 1500		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да	966812827	0.29		
+догадка	289070637	289070637	конфликт границ по осям с домом 317081466		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да		0		
 догадка	253051843	253051843	целый	253051843	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	503125083	503125083	целый	503125083	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	2139768016	2139768016	целый	2139768016	rua-da-matematica-1100	rua-da-matematica-1400	нет				край улицы
@@ -322,7 +322,7 @@
 догадка	1573512384	1573512384	целый	1573512384	travessa-da-rua-do-norte-1100	travessa-da-rua-do-norte-1400	да				
 догадка	1515542379	1515542379	целый	1515542379	travessa-da-rua-do-norte-1100	travessa-da-rua-do-norte-1400	да				
 догадка	220264581	220264581	целый	220264581	travessa-da-rua-do-norte-1100	travessa-da-rua-do-norte-1400	да				
-догадка	119249899	119249899	целый	119249899	rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да				
+догадка	119249899	119249899	в границах каменоломни Педрейра		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да		0		
 догадка	1429973617	1429973617	целый	1429973617	rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да				
 догадка	2059141976	2059141976	в границах каменоломни Педрейра		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да		0		
 догадка	1719978554	1719978554	в границах каменоломни Педрейра		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	да		0		
@@ -417,9 +417,9 @@
 догадка	105442562	105442562	целый	105442562	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
 догадка	240849114	240849114	целый	240849114	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
 догадка	1842983665	1842983665	целый	1842983665	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
-догадка	1999959956	1999959956	целый	1999959956	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
-догадка	1999603249	1999603249	целый	1999603249	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
-догадка	1994793881	1994793881	целый	1994793881	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
+догадка	1999959956	1999959956	целый	1999959956	praca-do-comercio-1000	praca-do-comercio-1500	нет				не подтверждён
+догадка	1999603249	1999603249	целый	1999603249	praca-do-comercio-1000	praca-do-comercio-1500	нет				не подтверждён
+догадка	1994793881	1994793881	целый	1994793881	praca-do-comercio-1000	praca-do-comercio-1500	нет				не подтверждён
 догадка	714454319	714454319	целый	714454319	praca-8-de-maio-1131	praca-8-de-maio-1131	нет				площадь
 догадка	1506317942	1506317942	целый	1506317942	rua-larga-velha-900	rua-larga-velha-1400	да				
 догадка	389160231	389160231	целый	389160231	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				изгиб
@@ -427,12 +427,12 @@
 догадка	641864493	641864493	целый	641864493	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	585114667	585114667	целый	585114667	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	34640194	34640194	целый	34640194	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
-догадка	1052024225	1052024225	пересечение с домом 1500		rua-ferreira-borges-900	rua-ferreira-borges-1392	да	1414204557	40.05		
+догадка	1052024225	1052024225	возвращён	1052024225	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	138481136	138481136	целый	138481136	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	1124919313	1124919313	целый	1124919313	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	1252239254	1252239254	целый	1252239254	rua-ferreira-borges-900	rua-ferreira-borges-1392	да				
 догадка	1489856889	1489856889	целый	1489856889	rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	да				
-догадка	25453113	25453113	возвращён	25453113	travessa-do-paco-do-bispo-900	travessa-do-paco-do-bispo-1400	да				
+догадка	1889768553	1889768553	возвращён	1889768553	travessa-do-paco-do-bispo-900	travessa-do-paco-do-bispo-1400	да				
 догадка	571666778	571666778	целый	571666778	couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	да				
 догадка	2048300093	2048300093	целый	2048300093	couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	да				
 догадка	1425051716	1425051716	целый	1425051716	couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	да				
@@ -457,7 +457,7 @@
 догадка	911330850	911330850	целый	911330850	rua-de-sobre-ribas-900	rua-de-sobre-ribas-1400	да				край улицы
 догадка	1222173716	1222173716	целый	1222173716	adro-de-baixo-1150	adro-de-baixo-1150	да				край улицы
 догадка	1874539299	1874539299	целый	1874539299	adro-de-baixo-1150	adro-de-baixo-1150	да				
-догадка	1238420911	1238420911	целый	1238420911	rua-do-cabido-900	rua-do-cabido-1400	да				
+догадка	823121181	823121181	целый	823121181	rua-do-cabido-900	rua-do-cabido-1400	да				
 догадка	894533119	894533119	целый	894533119	rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	да				
 догадка	1788701852	1788701852	целый	1788701852	rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	да				
 догадка	862764988	862764988	целый	862764988	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				
@@ -469,9 +469,9 @@
 догадка	948758488	948758488	целый	948758488	rua-do-loureiro-900	rua-do-loureiro-1400	да				
 догадка	117913460	117913460	целый	117913460	rua-eduardo-coelho-1131	rua-eduardo-coelho-1131	да				
 догадка	2054022144	2054022144	целый	2054022144	rua-eduardo-coelho-1131	rua-eduardo-coelho-1131	да				
-догадка	93149179	93149179	целый	93149179	praca-do-comercio-1000	praca-do-comercio-1500	нет				площадь
+догадка	93149179	93149179	целый	93149179	praca-do-comercio-1000	praca-do-comercio-1500	нет				не подтверждён
 догадка	1312809792	1312809792	возвращён	1312809792	rua-larga-velha-900	rua-larga-velha-1400	да				край улицы
-догадка	19303213	19303213	при расстановке пересечение с домом 1312809792 (1.4 м²), после правки снято		rua-larga-velha-900	rua-larga-velha-1400	да		0		
+догадка	19303212	19303212	при расстановке пересечение с домом 1312809792 (1.4 м²), после правки снято		rua-larga-velha-900	rua-larga-velha-1400	да		0		
 догадка	1695838817	1695838817	целый	1695838817	rua-larga-velha-900	rua-larga-velha-1400	да				
 догадка	1660699605	1660699605	целый	1660699605	rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	да				
 догадка	96830045	96830045	целый	96830045	rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	да				
@@ -487,7 +487,7 @@
 догадка	895910597	895910597	целый	895910597	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				
 догадка	1721948801	1721948801	целый	1721948801	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				
 догадка	575617678	575617678	конфликт границ по осям с домом 184472707		couraca-de-lisboa-1100	couraca-de-lisboa-1400	да	184472707	0.01		
-догадка	1171763524	1171763524	конфликт границ по осям с домом 527429633		couraca-de-lisboa-1100	couraca-de-lisboa-1400	да		0		
+догадка	1171763524	1171763524	возвращён	1171763524	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				
 догадка	89077011	89077011	возвращён	89077011	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				
 догадка	1554517144	1554517144	возвращён	1554517144	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				
 догадка	547520830	547520830	целый	547520830	couraca-de-lisboa-1100	couraca-de-lisboa-1400	да				край улицы
@@ -523,9 +523,9 @@
 догадка	1640866946	1640866946	целый	1640866946	rua-da-ilha-900	rua-da-ilha-1400	да				край улицы
 догадка	1896480720	1896480720	целый	1896480720	rua-da-ilha-900	rua-da-ilha-1400	да				край улицы
 догадка	1952031493	1952031493	целый	1952031493	rua-da-ilha-900	rua-da-ilha-1400	да				
-догадка	870762891	870762891	целый	870762891	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				
+догадка	1421990010	1421990010	целый	1421990010	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				
 догадка	647248482	647248482	задняя сторона уже 2,6 м		rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да		0		
-догадка	1253395652	1253395652	задняя сторона уже 2,6 м		rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да		0		
+догадка	1253395652	1253395652	пересечение с домом 1500		rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да	1486137974	31.06		
 догадка	1828186741	1828186741	целый	1828186741	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				край улицы
 догадка	797158890	797158890	целый	797158890	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				край улицы
 догадка	1536804365	1536804365	целый	1536804365	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да				
@@ -571,7 +571,7 @@
 догадка	1797373312	1797373312	целый	1797373312	rua-direita-1131-alem	rua-direita-1300-alem	да				край улицы
 догадка	739256810	739256810	целый	739256810	rua-direita-1131-alem	rua-direita-1300-alem	да				край улицы
 догадка	1321104435	1321104435	целый	1321104435	rua-do-loureiro-900	rua-do-loureiro-1400	да				
-догадка	1712148791	1712148791	пересечение с домом 1500		largo-do-castelo-900	largo-do-castelo-900	нет	858323836	0.04		
+догадка	1712148791	1712148791	нет строгой пары фасадов		largo-do-castelo-900	largo-do-castelo-900	нет		0		
 догадка	712744534	712744534	целый	712744534	rua-larga-velha-900	rua-larga-velha-1400	да				
 догадка	1700934526	1700934526	возвращён	1700934526	rua-larga-velha-900	rua-larga-velha-1400	да				
 догадка	1761902763	1761902763	пересечение с домом 1500		rua-larga-velha-900	rua-larga-velha-1400	да	1331862429	26.45		
@@ -586,7 +586,7 @@
 догадка	1841599482	1841599482	целый	1841599482	via-north	via-north	да				край улицы
 догадка	51024749	51024749	целый	51024749	via-north	via-north	да				край улицы
 догадка	620915770	620915770	целый	620915770	via-north	via-north	да				край улицы
-догадка	1949243757	1949243757	пересечение с домом 1500		via-north	via-north	да	1871867056	14.24		
+догадка	1949243757	1949243757	целый	1949243757	via-north	via-north	да				
 догадка	533816190	533816190	возвращён	533816190	rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	да				
 догадка	162532819	162532819	возвращён	162532819	rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	да				
 догадка	544101384	544101384	пересечение с домом 1500		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	да	1989959181	54.39		
@@ -596,7 +596,7 @@
 догадка	337253213	337253213	возвращён	337253213	travessa-do-paco-do-bispo-900	travessa-do-paco-do-bispo-1400	да				
 догадка	1569926786	1569926786	пересечение с домом 1500		rua-de-sao-salvador-900	rua-de-sao-salvador-1400	да	267628000	14.45		
 догадка	219516585	219516585	при расстановке пересечение с домом 1803770465 (0.09 м²), после правки снято		rua-jose-falcao-900	rua-jose-falcao-1400	да		0		
-догадка	449263906	449263906	пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	да	679510433	24.03		
+догадка	449263906	449263906	пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	да	1052794511	9.56		
 догадка	172792867	172792867	пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	да	1866293848	13.71		
 догадка	1634746121	1634746121	нет строгой пары фасадов		couraca-de-lisboa-1100	couraca-de-lisboa-1400	нет		0		
 догадка	2030134040	2030134040	пересечение с домом 1500		couraca-de-lisboa-1100	couraca-de-lisboa-1400	да	804481309	62.59		
@@ -632,7 +632,7 @@
 догадка	390768346		добавлен	390768346	rua-borges-carneiro-900	rua-borges-carneiro-1400	да			1428777411	
 догадка	1951221947		добавлен	1951221947	rua-borges-carneiro-900	rua-borges-carneiro-1400	да			1951221947	
 догадка	1911826689		добавлен	1911826689	rua-do-loureiro-900	rua-do-loureiro-1400	да			1911826689	
-догадка	1013730996		пересечение с домом 1500		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да	1967015089	20.8	1013730996	
+догадка	1013730996		при расстановке пересечение с домом 1457093996 (0.05 м²), после правки снято		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да		0	1013730996	
 догадка	1457093996		добавлен	1457093996	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			120881543	край улицы
 догадка	357760110		ограничение участка или рельефа		rua-do-cabido-900	rua-do-cabido-1400	да		0	357760110	
 догадка	812839248		добавлен	812839248	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да			812839248	
@@ -640,7 +640,7 @@
 догадка	463566469		разделён	201460587 | 560115734	rua-dos-coutinhos-900	rua-dos-coutinhos-1400	да			463566469	
 догадка	285029368		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	285029368	
 догадка	749535853		пересечение с домом 1500		rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да	368645188	25.8	749535853	
-догадка	899552921		пересечение с домом 1500		rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да	316786	31.62	899552921	
+догадка	899552921		пересечение с домом 1500		rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да	214091235	25.35	899552921	
 догадка	901448413		добавлен	901448413	rua-de-sobre-ribas-900	rua-de-sobre-ribas-1400	да			901448413	
 догадка	796855158		нет строгой пары фасадов		rua-ferreira-borges-900	rua-ferreira-borges-1392	нет		0	796855158	
 догадка	192076301		нет строгой пары фасадов		rua-ferreira-borges-900	rua-ferreira-borges-1392	нет		0	192076301	
@@ -649,12 +649,12 @@
 догадка	111198682		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	986459470	
 догадка	917429453		пересечение с домом 1500		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет	1715985784	38.88	917429453	
 догадка	1317197599		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	1317197599	
-догадка	569719949		пересечение с домом 1500		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет	1001176374	26.6	432738845	
+догадка	569719949		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	432738845	
 догадка	423255025		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	432738845	
-догадка	954359533		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	167900887	
-догадка	533342642		нет строгой пары фасадов		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет		0	167900887	
+догадка	954359533		пересечение с домом 1500		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет	1905325279	12.72	167900887	
+догадка	533342642		пересечение с домом 1500		rua-de-sao-joao-velha-900	rua-de-sao-joao-velha-1400	нет	1905325279	12.71	167900887	
 догадка	869569190		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	869569190	
-догадка	1954610314		пересечение с домом 1500		rua-larga-velha-900	rua-larga-velha-1400	нет	1125720243	33.04	184712430	
+догадка	1954610314		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	184712430	
 догадка	738849321		пересечение с домом 1500		rua-larga-velha-900	rua-larga-velha-1400	нет	214293056	5.5	1830330802	
 догадка	148862120		пересечение с домом 1500		rua-larga-velha-900	rua-larga-velha-1400	нет	53242416	27.31	1605669459	
 догадка	1166273920		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	1722033869	
@@ -664,7 +664,7 @@
 догадка	976047878		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	976047878	
 догадка	1961183096		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0	1961183096	
 догадка	980318186		нет строгой пары фасадов		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет		0	976274849	
-догадка	322885595		пересечение с домом 1500		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет	447890477	0.41	322885595	
+догадка	322885595		нет строгой пары фасадов		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет		0	322885595	
 догадка	100028962		пересечение с домом 1500		rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да	16642293	18.27	100028962	
 догадка	1762769201		добавлен	1762769201	rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да			1449241948	
 догадка	1869400133		пересечение с домом 1500		rua-borges-carneiro-900	rua-borges-carneiro-1400	нет	2101558315	20.89	1869400133	
@@ -724,21 +724,21 @@
 догадка	1503598900		нет строгой пары фасадов		rua-de-sao-cristovao-900	rua-de-sao-cristovao-steps-1400	нет		0	1503598900	
 догадка	1493018173		нет строгой пары фасадов		rua-de-sao-cristovao-900	rua-de-sao-cristovao-steps-1400	нет		0	1493018173	
 догадка	1199487009		нет строгой пары фасадов		rua-jose-falcao-900	rua-jose-falcao-1400	нет		0	1199487009	
-догадка	744431667		пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	нет	292139827	2.19	744431667	
+догадка	744431667		пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	нет	1363825263	39.47	744431667	
 догадка	787374701		пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	нет	1866293848	41.11	2027014725	
 догадка	368987538		пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	нет	1023378169	36.35	368987538	
-догадка	1466456359		пересечение с домом 1500		rua-jose-falcao-900	rua-jose-falcao-1400	нет	702126295	42.38	1466456359	
-догадка	1808548513		пересечение с домом 1500		couraca-da-estrela-1132	couraca-da-estrela-1400	да	313718344	15.45	1808548513	
+догадка	1466456359		нет строгой пары фасадов		rua-jose-falcao-900	rua-jose-falcao-1400	нет		0	1466456359	
+догадка	1808548513		пересечение с домом 1500		couraca-da-estrela-1132	couraca-da-estrela-1400	да	1923138877	13.78	1808548513	
 догадка	806766923		нет строгой пары фасадов		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет		0	1809768797	
 догадка	1199446348		нет строгой пары фасадов		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет		0	1809768797	
-догадка	804726220		пересечение с домом 1500		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет	702126295	0.02	227422902	
-догадка	1807289921		пересечение с домом 1500		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет	702126295	21.57	227422902	
+догадка	804726220		нет строгой пары фасадов		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет		0	227422902	
+догадка	1807289921		нет строгой пары фасадов		rua-de-sao-pedro-velha-900	rua-de-sao-pedro-velha-1400	нет		0	227422902	
 догадка	1111682439		нет строгой пары фасадов		rua-dos-militares-900	rua-dos-militares-1400	нет		0	1622703923	
 догадка	782318476		нет строгой пары фасадов		rua-dos-militares-900	rua-dos-militares-1400	нет		0	1622703923	
 догадка	1938967066		нет строгой пары фасадов		rua-dos-militares-900	rua-dos-militares-1400	нет		0	1938967066	
 догадка	820704544		нет строгой пары фасадов		rua-dos-militares-900	rua-dos-militares-1400	нет		0	820704544	
 догадка	361207111		пересечение с домом 1500		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет	1431662054	41.94	900016648	
-догадка	741554617		пересечение с домом 1500		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет	1627667966	32.32	900016648	
+догадка	741554617		нет строгой пары фасадов		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет		0	900016648	
 догадка	1509652777		нет строгой пары фасадов		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет		0	1246592568	
 догадка	1050219788		нет строгой пары фасадов		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет		0	1246592568	
 догадка	2002191487		нет строгой пары фасадов		caminho-da-porta-ferrea-900	caminho-da-porta-ferrea-1400	нет		0	1167985957	
@@ -769,8 +769,8 @@
 догадка	1038377460		добавлен	1038377460	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			627156452	
 догадка	1215184611		разделён	1452467920 | 2050154652	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			1215184611	
 догадка	1990750985		добавлен	1990750985	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			1548269267	
-догадка	2035913072		пересечение с домом 1500		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да	1242470711	17.32	2035913072	
-догадка	1482982552		пересечение с домом 1500		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да	1242470711	2.17	800145627	
+догадка	2035913072		добавлен	2035913072	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			2035913072	
+догадка	1482982552		добавлен	1482982552	rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да			800145627	
 догадка	1026699498		добавлен	1026699498	rua-do-loureiro-900	rua-do-loureiro-1400	да			1026699498	
 догадка	728189403		добавлен	728189403	rua-do-loureiro-900	rua-do-loureiro-1400	да			1066308798	
 догадка	1106517115		добавлен	1106517115	rua-do-loureiro-900	rua-do-loureiro-1400	да			1066308798	
@@ -787,7 +787,8 @@
 догадка	1505149906		хозяйство вне отбора		praca-8-de-maio-1131	rua-martins-de-carvalho-1400	нет				
 догадка	1678338623		нет строгой пары фасадов		praca-8-de-maio-1131	praca-8-de-maio-1131	нет		0		
 догадка	134301285		при расстановке пересечение с домом 1501094719 (0.05 м²), после правки снято		praca-8-de-maio-1131	praca-8-de-maio-1131	нет		0		
-догадка	19872146		нет строгой пары фасадов		largo-da-portagem-1132	largo-da-portagem-1400	нет		0		
+догадка	853731012		нет строгой пары фасадов		largo-da-portagem-1132	largo-da-portagem-1400	нет		0		
+догадка	19872146		нет строгой пары фасадов		largo-da-portagem-1132	couraca-da-estrela-1400	нет		0		
 догадка	468930963		нет строгой пары фасадов		largo-da-portagem-1132	largo-da-portagem-1400	нет		0		
 догадка	214521626		вне застраиваемого городского квартала		via-north	via-north	да		0		
 догадка	2072739965		хозяйство вне отбора		via-north	via-north	нет				
@@ -840,9 +841,9 @@
 догадка	553917373		конфликт границ по осям с домом 714454319		rua-direita-1131	rua-direita-1300	да	714454319	0.01		
 догадка	1942822252		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	1315741667	8.63		
 догадка	604855270		вне застраиваемого городского квартала		rua-direita-1131	rua-direita-1300	да		0		
-догадка	525082766		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	1064821724	8.85		
-догадка	603924403		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	261465727	19.71		
-догадка	1218584158		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	46408943	6.4		
+догадка	525082766		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	1932707717	27.88		
+догадка	603924403		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	251455248	19.78		
+догадка	1218584158		пересечение с домом 1500		rua-direita-1131	rua-direita-1300	да	46408943	6.38		
 догадка	874085492		ограничение участка или рельефа		rua-direita-1131	rua-direita-1300	да		0		
 догадка	1099189134		хозяйство вне отбора		rua-direita-1131-alem	rua-direita-1300-alem	нет				
 догадка	2070681066		хозяйство вне отбора		rua-direita-1131-alem	rua-direita-1300-alem	нет				
@@ -852,7 +853,7 @@
 догадка	1675476929		нет строгой пары фасадов		rua-larga-velha-900	rua-larga-velha-1400	нет		0		
 догадка	887510824		пересечение с домом 1500		rua-larga-velha-900	rua-larga-velha-1400	нет	353277162	23.5		
 догадка	1333557853		пересечение с домом 1500		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет	10148035	25.3		
-догадка	1395652423		пересечение с домом 1500		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет	447890477	51.47		
+догадка	1395652423		пересечение с домом 1500		rua-dos-estudos-velha-900	rua-dos-estudos-velha-1400	нет	74692885	8.75		
 догадка	1353501466		добавлен	1353501466	rua-fernandes-tomas-900	rua-fernandes-tomas-1400	да				
 догадка	2019951212		хозяйство вне отбора		rua-de-montarroio-1150	rua-de-montarroio-1150	нет				
 догадка	1436401738		хозяйство вне отбора		rua-de-montarroio-1150	rua-de-montarroio-1150	нет				
@@ -868,29 +869,32 @@
 догадка	900918970		добавлен	900918970	adro-de-baixo-1150	adro-de-baixo-1150	да				
 догадка	822069902		ограничение участка или рельефа		adro-de-baixo-1150	adro-de-baixo-1150	да		0		
 догадка	1820429452		пересечение с домом 1500		adro-de-baixo-1150	adro-de-baixo-1150	да	310389966	2.41		
-догадка	360696410		пересечение с домом 1500		adro-de-santa-justa-1150	adro-de-santa-justa-1150	да	1449197610	18.76		
 догадка	836002556		нет строгой пары фасадов		rua-borges-carneiro-900	rua-borges-carneiro-1400	нет		0		
 догадка	859023087		нет строгой пары фасадов		rua-borges-carneiro-900	rua-borges-carneiro-1400	нет		0		
 догадка	318551197		добавлен	318551197	rua-do-cabido-900	rua-do-cabido-1400	да				
+догадка	1539013393		разделён	1432285824 | 538427798	rua-do-cabido-900	rua-do-cabido-1400	да				
 догадка	1320401474		нет строгой пары фасадов		rua-de-sobre-ribas-900	rua-de-sobre-ribas-1400	нет		0		
 догадка	547055008		нет строгой пары фасадов		rua-de-sobre-ribas-900	rua-de-sobre-ribas-1400	нет		0		
 догадка	1609187528		нет строгой пары фасадов		rua-de-sobre-ribas-900	rua-de-sobre-ribas-1400	нет		0		
+догадка	962149067		нет строгой пары фасадов		rua-de-sao-salvador-900	rua-de-sao-salvador-1400	нет		0		
 догадка	1107109280		нет строгой пары фасадов		rua-de-sao-salvador-900	rua-de-sao-salvador-1400	нет		0		
 догадка	75692937		нет строгой пары фасадов		rua-de-sao-salvador-900	rua-de-sao-salvador-1400	нет		0		
 догадка	661698854		нет строгой пары фасадов		rua-joao-jacinto-1100	rua-joao-jacinto-1400	нет		0		
 догадка	933616517		нет строгой пары фасадов		rua-joao-jacinto-1100	rua-joao-jacinto-1400	нет		0		
 догадка	1666351075		нет строгой пары фасадов		rua-joao-jacinto-1100	rua-joao-jacinto-1400	нет		0		
+догадка	2004280392		нет строгой пары фасадов		rua-joao-jacinto-1100	rua-joao-jacinto-1400	нет		0		
 догадка	211171321		нет строгой пары фасадов		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет		0		
 догадка	1026433349		нет строгой пары фасадов		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет		0		
 догадка	1734061351		нет строгой пары фасадов		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет		0		
 догадка	1105716431		нет строгой пары фасадов		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет		0		
 догадка	1209076927		нет строгой пары фасадов		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет		0		
+догадка	1835769877		пересечение с домом 1500		couraca-dos-apostolos-1160	couraca-dos-apostolos-1400	нет	2019922198	11.18		
 догадка	1957814915		добавлен	1957814915	rua-da-ilha-900	rua-da-ilha-1400	да				
 догадка	904327825		нет строгой пары фасадов		rua-guilherme-moreira-1100	rua-guilherme-moreira-1400	нет		0		
 догадка	785344470		нет строгой пары фасадов		couraca-de-lisboa-1100	couraca-de-lisboa-1400	нет		0		
 догадка	1946092023		нет строгой пары фасадов		couraca-de-lisboa-1100	couraca-de-lisboa-1400	нет		0		
-догадка	1075759759		пересечение с домом 1500		couraca-de-lisboa-1100	couraca-de-lisboa-1400	нет	527429633	27.48		
-догадка	704593723		хозяйство вне отбора		couraca-da-estrela-1132	couraca-da-estrela-1400	нет				
+догадка	1075759759		нет строгой пары фасадов		couraca-de-lisboa-1100	couraca-de-lisboa-1400	нет		0		
+догадка	704593723		хозяйство вне отбора		couraca-da-estrela-1132	largo-da-portagem-1400	нет				
 догадка	864784296		добавлен	864784296	rua-da-trindade-1100	rua-da-trindade-1400	да				
 догадка	2098909321		конфликт границ по осям с домом 1272254097		rua-da-trindade-1100	rua-da-trindade-1400	да	1272254097	0.01		
 догадка	1155829724		добавлен	1155829724	rua-da-trindade-1100	rua-da-trindade-1400	да				
@@ -907,7 +911,6 @@
 догадка	233847707		разделён	1758443709 | 173509464	travessa-de-sao-salvador-1100	travessa-de-sao-salvador-1400	да				
 догадка	1369616656		конфликт границ по осям с домом 1855924648		rua-da-matematica-1100	rua-da-matematica-1400	да		0		
 догадка	763902548		пересечение с домом 1500		rua-da-porta-nova	rua-da-porta-nova	да	519224355	12.15		
-догадка	1610392321		пересечение с домом 1500		rua-da-porta-nova	rua-da-porta-nova	да	436001725	23.73		
 догадка	318943271		ограничение участка или рельефа		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да		0		
 догадка	1972529885		ограничение участка или рельефа		rua-joaquim-antonio-de-aguiar-900	rua-joaquim-antonio-de-aguiar-1400	да		0		
 догадка	1387801777		хозяйство вне отбора		caminho-de-montarroio	caminho-de-montarroio	нет				
@@ -917,7 +920,7 @@
 догадка	504191365		хозяйство вне отбора		caminho-de-montarroio	caminho-de-montarroio	нет				
 догадка	1218311722		нет строгой пары фасадов		caminho-da-runa	rua-direita-1300	нет		0		
 догадка	2010310017		нет строгой пары фасадов		caminho-da-runa	rua-direita-1300	нет		0		
-догадка	1813668686		пересечение с домом 1500		caminho-da-runa	rua-direita-1300	нет	1285699870	11.27		
+догадка	1813668686		нет строгой пары фасадов		caminho-da-runa	rua-direita-1300	нет		0		
 догадка	1603758774		нет строгой пары фасадов		caminho-da-runa	rua-direita-1300-ponte	нет		0		
 догадка	571279257		нет строгой пары фасадов		caminho-da-runa	rua-direita-1300-ponte	нет		0		
 догадка	1706255303		хозяйство вне отбора		caminho-da-runa	rua-direita-1300-alem	нет				
@@ -947,14 +950,15 @@
 догадка	151722439		пересечение с домом 1500		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет	97395584	0.78		
 догадка	2020716840		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	25804954		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
-догадка	1393448515		пересечение с домом 1500		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет	1474653166	10.72		
-догадка	660970446		пересечение с домом 1500		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет	1259701316	2.73		
-догадка	758999847		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
+догадка	441291060		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
+догадка	1323489409		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
+догадка	143176976		пересечение с домом 1500		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет	1259701316	10.18		
+догадка	758999846		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	152670935		при расстановке пересечение с домом 1174243958 (0.02 м²), после правки снято		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	1646220849		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	1281508351		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	1967891652		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
-догадка	1007610005		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
+догадка	1007610005		пересечение с домом 1500		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет	1435487885	25.37		
 догадка	149083180		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	1904082860		нет строгой пары фасадов		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет		0		
 догадка	1713368311		хозяйство вне отбора		rua-do-corpo-de-deus-1100	rua-do-corpo-de-deus-1400	нет				

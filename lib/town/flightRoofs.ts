@@ -1,4 +1,5 @@
 /** Reviewed 2026 roof volumes. Keep the observations tied to the supporting roof. */
+import { onFloor } from './sameFloor.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
 import type { CompoundRoof, House, P, RoofPanel } from './city.ts';
@@ -18,7 +19,7 @@ const bySeed = new Map<number,Survey>(flights.map(row => [row.seed,row]));
 export function flightRoof(h: House, year: number): Survey | undefined {
   if (year!==2026) return;
   const row=bySeed.get(h.seed);
-  if (!row || h.streetWalls || h.courts || h.floor!==row.floor || h.floors!==row.floors ||
+  if (!row || h.streetWalls || h.courts || !onFloor(h,row.floor) || h.floors!==row.floors ||
       JSON.stringify(h.outline)!==JSON.stringify(row.outline)) return;
   // Do not duplicate details when a different roof or front is measured.
   if (JSON.stringify([h.front??null,h.lidar??null])===row.base) return row;

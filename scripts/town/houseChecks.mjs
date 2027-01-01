@@ -15,6 +15,9 @@ import { jobsFor } from '../heavy.mjs';
 import { houseSources } from './houseSources.mjs';
 import { AUDIT, fileStamp, hashOf, LASER, methodStamp, newerThanTown, ORTHO, OUT, TOWN, townWarning, wholeStamp } from './houseStamp.mjs';
 import { inside } from './outlines.mjs';
+import { toLngLat } from '../../lib/town/coordinates.ts';
+import { namedStreets, streetOf } from './nearStreet.mjs';
+import { fillOrtho } from './orthoCache.mjs';
 import { outlineSeed } from './plots.mjs';
 import { ridgeTurn, roofShape } from './roofShape.mjs';
 import { todayOutlines } from './seen.mjs';
@@ -31,7 +34,6 @@ const tiles = new Map();
 /** Colour of the half metre at a place, summer of 2025; the picture lies 0.02 m east and 0.21 m north of the walls. */
 function colour(x, z) {
   const u = Math.floor((x + 0.02 + 1850) * 2), v = Math.floor((z - 0.21 + 1850) * 2), i = Math.floor(u / 1850), j = Math.floor(v / 1850);
-  if (i < 0 || j < 0 || i > 3 || j > 3) return null;
   const key = `${i}${j}`;
   if (!tiles.has(key)) tiles.set(key, existsSync(ORTHO + key + '.rgb') ? readFileSync(ORTHO + key + '.rgb') : null);
   const data = tiles.get(key), at = ((v - j * 1850) * 1850 + u - i * 1850) * 3;
@@ -76,10 +78,11 @@ export function roofOf(h) {
   const cells = roofCells(h, kit), pair = cells.filter(c => c.y > 0 && c.m > 0);
   const model = roofShape(cells, c => c.m > 0 ? c.m : NaN), out = { cells: cells.length, seen: pair.length, model };
   // Red tiles or not: the share of cells redder than grey, shade left out
-  let lit = 0, red = 0, green = 0; const sum = [0, 0, 0];
-  for (const c of cells) { const p = colour(c.x, c.z); if (!p || p[0] + p[1] + p[2] < 260) continue; lit++; for (const k of [0, 1, 2]) sum[k] += p[k]; if (p[0] > p[2] * 1.06 && p[0] > p[1] * 1.05) red++; else if (p[1] > p[0] * 1.04 && p[1] > p[2] * 1.04) green++; }
+  let shot = 0, lit = 0, red = 0, green = 0; const sum = [0, 0, 0];
+  for (const c of cells) { const p = colour(c.x, c.z); if (p) shot++; if (!p || p[0] + p[1] + p[2] < 260) continue; lit++; for (const k of [0, 1, 2]) sum[k] += p[k]; if (p[0] > p[2] * 1.06 && p[0] > p[1] * 1.05) red++; else if (p[1] > p[0] * 1.04 && p[1] > p[2] * 1.04) green++; }
   // Under trees or in deep shade the picture says nothing of the roof
   if (lit >= 15 && lit > cells.length * 0.6 && green < lit * 0.4) out.photo = { rgb: sum.map(v => Math.round(v / lit)), red: round(red / lit), modelRed: round(cells.filter(c => RED.test(c.key)).length / cells.length) };
+  else out.noPhoto = cells.length < 15 ? 'small' : shot < cells.length * 0.6 ? 'outside' : 'shade';
   if (pair.length < 10) return out;
   const diff = pair.map(c => c.y - c.m), size = diff.map(Math.abs), of = (k, t) => round(part(pair.map(c => c[k]), t));
   return { ...out, laser: roofShape(cells, c => c.y > 0 ? c.y : NaN), delta: round(part(diff, 0.5)), mae: round(part(size, 0.5)), p90: round(part(size, 0.9)),
@@ -118,7 +121,7 @@ const near = (a, b, by = 2) => a[0] - by <= b[1] && a[1] + by >= b[0] && a[2] - 
 
 /** The houses with their numbers, neighbours and stamps: a stamp changes with the house, a neighbour, the code or the survey. */
 export function readHouses() {
-  const town = readTown(), by = new Map(todayOutlines().map((o, no) => [outlineSeed(o.m), no]));
+  const town = readTown(), lots = todayOutlines(), by = new Map(lots.map((o, no) => [outlineSeed(o.m), no])), segs = namedStreets();
   const audit = new Map((existsSync(AUDIT) ? JSON.parse(readFileSync(AUDIT, 'utf8')).houses : []).map(a => [a.no, a]));
   const code = methodStamp();
   const grid = new Map(), cell = 40, rows = town.houses.filter(h => h.outline && by.has(h.seed)).map(h => ({ h, no: by.get(h.seed), box: bounds(h.outline), text: JSON.stringify(h) }));
@@ -127,8 +130,11 @@ export function readHouses() {
   for (const r of rows) {
     r.beside = [...new Set(spots(r.box).flatMap(s => grid.get(s)))].filter(o => o !== r && near(r.box, o.box)).sort((a, b) => a.no - b.no);
     r.audit = audit.get(r.no);
-    r.centre = !!(r.audit || r.h.front);
-    r.stamp = hashOf(code, r.text, r.centre ? 'centre' : '', ...(r.centre ? r.beside.map(o => o.text) : []));
+    // How the floors are known: seen from the street, given by the map, or a guess of the rules
+    r.floorsBy = lots[r.no].seen ? 'street' : lots[r.no].sure ? 'map' : 'guess';
+    // Off the street lists: the nearest street with a name, and how far its edge is
+    if (!r.audit) r.near = streetOf(r.h.at, segs);
+    r.stamp = hashOf(code, r.text, ...r.beside.map(o => o.text));
   }
   return rows;
 }
@@ -147,22 +153,28 @@ export function absentHouses() {
 /** The slow part, for some of the houses. */
 export function measure(rows) {
   const out = new Map(rows.map(r => [r.no, { roof: roofOf(r.h) }]));
-  const centre = rows.filter(r => r.centre).sort((a, b) => Math.floor(a.h.at[0] / 60) - Math.floor(b.h.at[0] / 60) || a.h.at[1] - b.h.at[1]);
-  for (let i = 0; i < centre.length; i += 40) {
-    const some = centre.slice(i, i + 40), houses = [...new Set(some.flatMap(r => [r, ...r.beside]))].map(r => r.h);
+  const all = [...rows].sort((a, b) => Math.floor(a.h.at[0] / 60) - Math.floor(b.h.at[0] / 60) || a.h.at[1] - b.h.at[1]);
+  for (let i = 0; i < all.length; i += 40) {
+    const some = all.slice(i, i + 40), houses = [...new Set(some.flatMap(r => [r, ...r.beside]))].map(r => r.h);
     for (const [k, { seed, ...found }] of checkOpeningJoins(houses, some.map(r => r.h.seed)).entries()) out.get(some[k].no).openings = found;
   }
   return out;
 }
 
+/** What the sources give of this house, before anyone has looked at it: where a thing is missing, why. */
+function known(r, roof) {
+  return { street: r.audit ? 'list' : 'nearest', floors: r.floorsBy, age: r.h.age?.[2] ?? null, view: r.audit ? !!(r.audit.view || r.audit.photos?.length) : r.floorsBy === 'street' || !!r.h.front,
+    lidar: roof.delta !== undefined ? 'yes' : roof.cells < 10 ? 'small' : 'few', ortho: roof.photo ? 'yes' : roof.noPhoto };
+}
+
 /** One house as it is handed on. */
 export function record(r, slow, sources) {
-  const { h, no, audit: a } = r, flags = flagsOf(h, slow.roof, slow.openings), front = h.front;
-  return { no, id: 'house-' + h.seed, stamp: r.stamp, street: a?.street ?? '', lat: a?.lat, lng: a?.lng, at: h.at, status: a?.status ?? 'outside', due: a?.due,
+  const { h, no, audit: a } = r, flags = flagsOf(h, slow.roof, slow.openings), front = h.front, [lng, lat] = a ? [a.lng, a.lat] : toLngLat(...h.at).map(v => round(v, 6)), has = known(r, slow.roof);
+  return { no, id: 'house-' + h.seed, stamp: r.stamp, street: a?.street ?? r.near.street, ...(a ? {} : { streetAway: round(r.near.away, 1) }), lat, lng, at: h.at, status: a?.status ?? 'outside', due: a?.due,
     score: round(flags.reduce((n, f) => n + f.weight, 0), 1), flags,
     model: { kind: h.kind, built: h.built, age: h.age, floors: h.floors, floor: h.floor, land: h.land, w: h.w, d: h.d, area: slow.roof.cells, front: front ?? null, lidar: h.lidar ? { eaves: h.lidar.eaves, ridge: h.lidar.ridge, parts: !!h.lidar.parts, compound: !!h.lidar.compound } : null },
-    guessed: guesses(h), roof: slow.roof, openings: slow.openings ?? null, beside: r.beside.map(o => o.no),
-    needs: a ? [!a.view && !a.photos?.length && 'вид с улицы', ...new Set([a.history?.at(-1)?.next, a.history?.at(-1)?.next ? null : a.sourceNote])].filter(Boolean) : [],
+    known: has, guessed: guesses(h), roof: slow.roof, openings: slow.openings ?? null, beside: r.beside.map(o => o.no),
+    needs: a ? [!a.view && !a.photos?.length && 'вид с улицы', ...new Set([a.history?.at(-1)?.next, a.history?.at(-1)?.next ? null : a.sourceNote])].filter(Boolean) : has.view ? [] : ['вид с улицы'],
     views: a ? { street: a.viewStreet, at: a.view, photos: a.photos, panoramas: a.history?.at(-1)?.panoramas ?? [], floors: a.floors } : null,
     sources: sources(no, h.seed) };
 }
@@ -170,6 +182,7 @@ export function record(r, slow, sources) {
 const atomic = (path, text) => { writeFileSync(path + '.' + process.pid + '.tmp', text); renameSync(path + '.' + process.pid + '.tmp', path); };
 
 async function main() {
+  await fillOrtho();
   const start = performance.now(), whole = wholeStamp(), args = process.argv.slice(2), out = args.find(a => a.startsWith('--to='))?.slice(5) ?? OUT;
   if (process.env.TOWN && out === OUT) throw new Error('Для другой сборки города укажи папку: --to=tmp/…');
   mkdirSync(out, { recursive: true });
@@ -182,8 +195,8 @@ async function main() {
   const take = (list) => { for (const [no, it] of list) slow.set(no, it); };
   if (jobs === 1) take(measure(todo));
   else {
-    // Strips from west to east of like weight: a house of the centre costs about four others.
-    const weight = r => r.centre ? 4 : 1, total = todo.reduce((n, r) => n + weight(r), 0), strips = Array.from({ length: jobs }, () => []);
+    // Strips from west to east of like weight: each neighbour is drawn as well.
+    const weight = r => 1 + r.beside.length, total = todo.reduce((n, r) => n + weight(r), 0), strips = Array.from({ length: jobs }, () => []);
     let sum = 0;
     for (const r of todo) { strips[Math.min(jobs - 1, Math.floor(sum / total * jobs))].push(r.no); sum += weight(r); }
     await Promise.all(strips.map(nos => new Promise((done, fail) => {
@@ -197,13 +210,17 @@ async function main() {
   const sources = houseSources(), all = rows.map(r => record(r, slow.get(r.no), sources)).sort((a, b) => b.score - a.score || a.no - b.no);
   atomic(file, JSON.stringify([...slow]));
   atomic(out + '/2026.jsonl', all.map(r => JSON.stringify(r)).join('\n') + '\n');
-  const centre = all.filter(r => r.status !== 'outside'), clean = s => String(s ?? '').replace(/\s+/g, ' ');
-  atomic(out + '/worst.tsv', 'no\tid\tstreet\tstatus\tscore\twhat\n' + centre.filter(r => r.flags.length).map(r => [r.no, r.id, r.street, r.status, r.score, r.flags.map(f => f.text).join('; ')].map(clean).join('\t')).join('\n') + '\n');
-  atomic(out + '/needs.tsv', 'no\tid\tstreet\tstatus\tneeds\n' + centre.filter(r => r.needs.length).map(r => [r.no, r.id, r.street, r.status, r.needs.join('; ')].map(clean).join('\t')).join('\n') + '\n');
+  const centre = all.filter(r => r.status !== 'outside'), rest = all.filter(r => r.status === 'outside'), clean = s => String(s ?? '').replace(/\s+/g, ' ');
+  const table = (name, head, list) => atomic(out + '/' + name + '.tsv', [head, ...list].map(r => r.map(clean).join('\t')).join('\n') + '\n');
+  for (const [tail, list] of [['', centre], ['-outer', rest]]) {
+    table('worst' + tail, ['no', 'id', 'street', 'status', 'score', 'what'], list.filter(r => r.flags.length).map(r => [r.no, r.id, r.street, r.status, r.score, r.flags.map(f => f.text).join('; ')]));
+    table('needs' + tail, ['no', 'id', 'street', 'status', 'needs'], list.filter(r => r.needs.length).map(r => [r.no, r.id, r.street, r.status, r.needs.join('; ')]));
+  }
   const absent = absentHouses();
   atomic(out + '/absent.tsv', 'no\tid\tstreet\tstatus\tnearest monument\tmetres\n' + absent.map(r => [r.no, r.id, r.street, r.status, r.monument, r.metres].map(clean).join('\t')).join('\n') + '\n');
   const count = list => { const n = {}; for (const r of list) for (const f of r.flags) n[f.code] = (n[f.code] ?? 0) + 1; return n; };
-  const newer = newerThanTown(), summary = { whole, townOlderThan: newer, houses: all.length, centre: centre.length, absent: absent.length, measured: todo.length, workers: jobs, seconds: round((performance.now() - start) / 1000, 1), flagsCentre: count(centre), flagsAll: count(all), noView: centre.filter(r => r.needs[0] === 'вид с улицы').length };
+  const tally = list => { const n = {}; for (const r of list) for (const [k, v] of Object.entries(r.known)) { const at = n[k] ??= {}; at[v] = (at[v] ?? 0) + 1; } return n; };
+  const newer = newerThanTown(), summary = { whole, townOlderThan: newer, houses: all.length, centre: centre.length, absent: absent.length, measured: todo.length, workers: jobs, seconds: round((performance.now() - start) / 1000, 1), flagsCentre: count(centre), flagsAll: count(all), known: tally(all), noViewOuter: rest.filter(r => !r.known.view).length, noView: centre.filter(r => r.needs[0] === 'вид с улицы').length };
   atomic(out + '/summary.json', JSON.stringify(summary, null, 1) + '\n');
   console.log({ ...summary, townOlderThan: newer.length });
   if (newer.length) console.warn(townWarning(newer));

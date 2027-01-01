@@ -8,7 +8,7 @@ import { EYE, metresFrom, moved } from './FreeEye.ts';
 
 const RAD = Math.PI / 180;
 /** What one flies to: its middle, its foot and its top over the sea, how wide it is, m, and where its front looks, degrees from north (none: any side is as good). */
-export type Goal = { at: LngLat; base: number; top: number; wide: number; front?: number };
+export type Goal = { at: LngLat; base: number; top: number; wide: number; front?: number; /** how far off to stop, m; none: as far as the whole of it is seen from */ off?: number };
 export type Pose = { at: LngLat; altitude: number; heading: number; tilt: number };
 /** What stands in the way (TownMap has it all). */
 export type Around = {
@@ -23,6 +23,8 @@ const CLEAR = 8;
 const PACE = 170, SHORTEST = 2.6, LONGEST = 9;
 /** how far down one may look at the goal, degrees, the flatter the better, and what each costs against a turn of so many half circles */
 const DOWN = [[9, 0], [16, 0.12], [25, 0.3], [36, 0.6], [50, 1]] as const;
+/** … and into a yard or a narrow lane, from so far off, m, if it is not seen from close by */
+const DEEP = [...DOWN, [62, 1.3], [74, 1.6]] as const, OVER = 40;
 
 /** what it costs if a part of the goal is behind a neighbour's roof: its lower half, its left or its right */
 const COVERED = 0.3;
@@ -35,7 +37,7 @@ const bearing = (from: LngLat, to: LngLat) => { const [e, n] = metresFrom(to, fr
 const apart = (a: LngLat, b: LngLat) => Math.hypot(...metresFrom(a, b));
 
 /** From how far off the whole of it is seen, m. */
-export const standOff = ({ base, top, wide }: Goal) => Math.max(40, Math.min(260, 15 + Math.max((top - base) * 1.9, wide * 0.95) + wide * 0.25));
+export const standOff = ({ base, top, wide, off }: Goal) => off ?? Math.max(40, Math.min(260, 15 + Math.max((top - base) * 1.9, wide * 0.95) + wide * 0.25));
 /** What one looks at: a little over the middle of it. */
 const heart = (goal: Goal) => mix(goal.base, goal.top, 0.45);
 const lookAt = (at: LngLat, altitude: number, goal: Goal) => ({ heading: (bearing(at, goal.at) + 360) % 360, tilt: Math.atan2(heart(goal) - altitude, Math.max(1, apart(at, goal.at))) / RAD });
@@ -47,27 +49,61 @@ export const isThere = (from: Pose, goal: Goal, around: Around) => {
     && !around.behindHouses(from.at, from.altitude, goal.at, heart(goal));
 };
 
+/** Whether a wall stands before a place on the ground. `behindHouses` passes over what is close by a building, and here that is all there is. */
+function walled(eye: LngLat, altitude: number, goal: Goal, around: Around) {
+  const [east, north] = metresFrom(goal.at, eye), far = Math.hypot(east, north), aim = heart(goal);
+  for (let d = 0; d < far - 0.5; d += 0.75) { const top = around.topAt(moved(eye, east * d / far, north * d / far)); if (top != null && mix(altitude, aim, d / far) < top) return true; }
+  return false;
+}
+/** Whether one can stand on this side of the goal, so many degrees over it, and see it: where, and what of it is covered. */
+function stand(goal: Goal, side: number, down: number, around: Around): { pose: Pose; covered: number } | null {
+  const off = standOff(goal), aim = heart(goal), flat = off * Math.cos(down * RAD), at = moved(goal.at, Math.sin(side * RAD) * flat, Math.cos(side * RAD) * flat), altitude = aim + off * Math.sin(down * RAD);
+  const [east, north] = metresFrom(at, CITY_ORIGIN); if (!inReach(east, -north)) return null;
+  const under = Math.max(around.floorAt(at, null) ?? -Infinity, around.topAt(at) ?? -Infinity);
+  if (altitude < under + 4 || around.behindHouses(at, altitude, goal.at, aim) || goal.off != null && walled(at, altitude, goal, around)) return null;
+  const wing = goal.wide * 0.3, across = (by: number) => moved(goal.at, Math.cos(side * RAD) * by, -Math.sin(side * RAD) * by);
+  let covered = 0;
+  for (const [part, height] of [[goal.at, mix(goal.base, goal.top, 0.15)], [across(wing), aim], [across(-wing), aim]] as const) if (around.behindHouses(at, altitude, part, height)) covered += COVERED;
+  return { pose: { at, altitude, ...lookAt(at, altitude, goal) }, covered };
+}
+/** Walled in on every side: from above, on the side one came from. */
+function above(goal: Goal, side: number, around: Around): Pose {
+  // (not past the edge of the town: with the first key the eye would jump back to it)
+  const off = standOff(goal), flat = off * 0.5, there = moved(goal.at, Math.sin(side * RAD) * flat, Math.cos(side * RAD) * flat), [east, north] = metresFrom(there, CITY_ORIGIN), [x, z] = keptIn(east, -north), at = inReach(east, -north) ? there : moved(CITY_ORIGIN, x, -z), altitude = Math.max(goal.top, around.topAt(at) ?? -Infinity, around.floorAt(at, null) ?? -Infinity) + off;
+  return { at, altitude, ...lookAt(at, altitude, goal) };
+}
+/** On which side of the goal one is, degrees from north. */
+const sideOf = (from: Pose, goal: Goal) => apart(from.at, goal.at) > 5 ? bearing(goal.at, from.at) : from.heading + 180;
+
 /** Where to stop: before its front if that can be seen, else the nearest side that can, rather than on a far way round it. */
 export function restBy(from: Pose, goal: Goal, around: Around): Pose {
-  const off = standOff(goal), came = apart(from.at, goal.at) > 5 ? bearing(goal.at, from.at) : from.heading + 180, aim = heart(goal);
+  const came = sideOf(from, goal);
   let best: Pose | null = null, least = Infinity;
-  for (const [down, dear] of DOWN) for (let side = 0; side < 360; side += 15) {
-    let cost = dear + Math.abs(short(side - came)) / 180 * 0.5 + (goal.front == null ? 0 : Math.abs(short(side - goal.front)) / 180 * 0.8);
+  for (const [down, dear] of goal.off === OVER ? DEEP : DOWN) for (let side = 0; side < 360; side += 15) {
+    const cost = dear + Math.abs(short(side - came)) / 180 * 0.5 + (goal.front == null ? 0 : Math.abs(short(side - goal.front)) / 180 * 0.8);
     if (cost >= least) continue;
-    const flat = off * Math.cos(down * RAD), at = moved(goal.at, Math.sin(side * RAD) * flat, Math.cos(side * RAD) * flat), altitude = aim + off * Math.sin(down * RAD);
-    const [east, north] = metresFrom(at, CITY_ORIGIN); if (!inReach(east, -north)) continue;
-    const under = Math.max(around.floorAt(at, null) ?? -Infinity, around.topAt(at) ?? -Infinity);
-    if (altitude < under + 4 || around.behindHouses(at, altitude, goal.at, aim)) continue;
-    const wing = goal.wide * 0.3, across = (by: number) => moved(goal.at, Math.cos(side * RAD) * by, -Math.sin(side * RAD) * by);
-    for (const [part, height] of [[goal.at, mix(goal.base, goal.top, 0.15)], [across(wing), aim], [across(-wing), aim]] as const) if (around.behindHouses(at, altitude, part, height)) cost += COVERED;
-    if (cost >= least) continue;
-    least = cost; best = { at, altitude, ...lookAt(at, altitude, goal) };
+    const it = stand(goal, side, down, around); if (!it || cost + it.covered >= least) continue;
+    least = cost + it.covered; best = it.pose;
   }
-  if (best) return best;
-  // walled in on every side: from above, on the side one came from
-  // (not past the edge of the town: with the first key the eye would jump back to it)
-  const flat = off * 0.5, there = moved(goal.at, Math.sin(came * RAD) * flat, Math.cos(came * RAD) * flat), [east, north] = metresFrom(there, CITY_ORIGIN), [x, z] = keptIn(east, -north), at = inReach(east, -north) ? there : moved(CITY_ORIGIN, x, -z), altitude = Math.max(goal.top, around.topAt(at) ?? -Infinity, around.floorAt(at, null) ?? -Infinity) + off;
-  return { at, altitude, ...lookAt(at, altitude, goal) };
+  if (!best && goal.off != null && goal.off < OVER) return restBy(from, { ...goal, off: OVER }, around);
+  return best ?? above(goal, came, around);
+}
+
+/** how steeply one looks down at most before the next side is tried, degrees */
+const STEEP = 25;
+/** The same place from another side: a quarter of the way round it, or, where neighbours hide it there, the next quarter. */
+export function turnedBy(from: Pose, goal: Goal, around: Around): Pose {
+  const came = sideOf(from, goal);
+  for (const flat of [true, false]) for (const quarter of [90, 180, 270]) {
+    let best: Pose | null = null, least = Infinity;
+    for (const [down, dear] of DOWN) for (const aside of flat && down > STEEP ? [] : [0, 15, -15]) {
+      const cost = dear + Math.abs(aside) / 180; if (cost >= least) continue;
+      const it = stand(goal, came + quarter + aside, down, around); if (!it || cost + it.covered >= least) continue;
+      least = cost + it.covered; best = it.pose;
+    }
+    if (best) return best;
+  }
+  return above(goal, came + 90, around);
 }
 
 export class Flight {
@@ -85,9 +121,10 @@ export class Flight {
   /** what part of the time one only rises at the start, and only sinks at the end */
   private readonly still: number = 0.4;
 
-  constructor(from: Pose, goal: Goal, around: Around) {
+  /** `to`: where to stop, if not where one sees it best. */
+  constructor(from: Pose, goal: Goal, around: Around, to = restBy(from, goal, around)) {
     this.from = from; this.goal = goal;
-    this.to = restBy(from, goal, around);
+    this.to = to;
     this.off0 = apart(from.at, goal.at); this.off1 = apart(this.to.at, goal.at);
     const side1 = bearing(goal.at, this.to.at);
     this.side0 = this.off0 > 5 ? bearing(goal.at, from.at) : side1;

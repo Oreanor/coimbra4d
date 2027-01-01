@@ -1,5 +1,43 @@
 
 type Text = import('../../src/i18n/languages.ts').Localized;
+// The same chapel in several states: one set of words for all of them.
+const SANTA_COMBA = {
+  name: { en: 'Chapel of Santa Comba', pt: 'Ermida de Santa Comba', ru: 'Часовня Святой Комбы' },
+  about: {
+    en: 'The chapel was made anew about 1612 on the spot where legend has the girl Comba killed. Pilgrims rested in its porch on columns. The little belfry with two arches came in the 18th century. About 1925 the state sold the chapel to private people.',
+    pt: 'A capela foi refeita por volta de 1612 no sítio onde a lenda põe a morte da jovem Comba. Os romeiros descansavam no alpendre de colunas. O pequeno campanário de dois arcos é do século XVIII. Por volta de 1925 o Estado vendeu-a a particulares.',
+    ru: 'Часовню отстроили около 1612 года там, где, по легенде, убили девушку Комбу. Паломники отдыхали на крыльце с колоннами. Маленькая звонница с двумя арками появилась в XVIII веке. Около 1925 года государство продало часовню частным лицам.',
+  },
+  today: {
+    en: 'Empty and shut, among the medical faculties. Of the porch only the platform and two half columns are left. One can walk up to it.',
+    pt: 'Vazia e fechada, entre as faculdades de saúde. Do alpendre restam só a plataforma e duas meias colunas. Pode-se chegar até ela.',
+    ru: 'Пустая и запертая, среди медицинских факультетов. От крыльца остались площадка и две полуколонны. К часовне можно подойти.',
+  },
+}, SAO_SEBASTIAO = {
+  name: { en: 'Chapel of São Sebastião', pt: 'Capela de São Sebastião', ru: 'Часовня Святого Себастьяна' },
+  about: {
+    en: 'A small chapel of the 16th century in the village of Olivais. People prayed to Saint Sebastian against the plague. Its year and its builder are not known. For the years before 2012 no picture was found, so its older look is a guess after the present one.',
+    pt: 'Pequena capela do século XVI na aldeia dos Olivais. A São Sebastião rezava-se contra a peste. Não se conhece o ano nem quem a fez. De antes de 2012 não se achou nenhuma imagem, e o aspeto antigo é uma suposição a partir do atual.',
+    ru: 'Маленькая часовня XVI века в деревне Оливайш. Святому Себастьяну молились об избавлении от чумы. Год и строитель неизвестны. Снимков старше 2012 года не нашлось, поэтому прежний вид угадан по нынешнему.',
+  },
+  today: {
+    en: 'Whole and cared for, at the top of twenty steps on the Largo de São Sebastião.',
+    pt: 'Inteira e cuidada, no cimo de vinte degraus, no Largo de São Sebastião.',
+    ru: 'Цела и ухожена, стоит над двадцатью ступенями на площади Сан-Себаштьян.',
+  },
+}, SAO_ROMAO = {
+  name: { en: 'Chapel of São Romão', pt: 'Capela de São Romão', ru: 'Часовня Святого Романа' },
+  about: {
+    en: 'A round chapel for one farm, made in the 18th century. Round ones are rare here. The farm later belonged to the marquises of Pomares, and the chapel leaned on their house. Inside stood a village-made Saint Romanus with a palm and a knife. In 1947 it was already falling into ruin. How the house looked is a guess.',
+    pt: 'Capela redonda de uma quinta, feita no século XVIII. Aqui são raras as redondas. A quinta foi depois dos marqueses de Pomares, e a capela encostava-se à casa. Lá dentro estava um São Romão de mão popular, com palma e cutelo. Em 1947 já se arruinava. O aspeto da casa é uma suposição.',
+    ru: 'Круглая часовня одного имения, построена в XVIII веке. Круглые здесь редкость. Имение позже принадлежало маркизам де Помареш, часовня примыкала к их дому. Внутри стоял святой Роман простой деревенской работы, с пальмовой ветвью и ножом. В 1947 году она уже разрушалась. Вид дома угадан.',
+  },
+  today: {
+    en: 'The chapel is shut, on a green island between the roads. A photograph of 2017 and one from the air of 2025 show it whole. Of the house only rough walls are left.',
+    pt: 'Está fechada, num canteiro entre as estradas. Uma fotografia de 2017 e outra aérea de 2025 mostram-na inteira. Da casa só restam paredes toscas.',
+    ru: 'Стоит запертая на зелёном островке между дорогами. На фото 2017 года и на аэроснимке 2025 года она цела. От дома остались только грубые стены.',
+  },
+};
 /**
  * Of a building with a sign, by its id (data/monuments.json): what it is called, what it was, what is left of it today and where to see it.
  * The same words serve every year the volume stands in, so they tell of it as a whole. What is made up says so here, for the mark under the
@@ -667,6 +705,32 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'С ноября 1944 года её сносили ради университетского города. На этом месте здание физиков и химиков, а часть колонн и резных камней передали в Национальный музей Машаду де Каштру.',
     },
   },
+  'sao-pedro-1780': {
+    name: { en: 'Church of São Pedro', pt: 'Igreja de São Pedro', ru: 'Церковь Сан-Педру' },
+    about: {
+      en: 'About 1780 the old parish church was given a new front: a Doric door, a balcony window under the papal arms, and the stumps of two towers. Much of the medieval wall stayed under the plaster. By 1940 the roofs of its naves had fallen in.',
+      pt: 'Por volta de 1780, a velha igreja paroquial recebeu uma nova fachada: portal dórico, janela de sacada sob as armas papais e o arranque de duas torres. Sob o reboco ficou grande parte das paredes medievais. Em 1940, os telhados das naves já tinham ruído.',
+      ru: 'Около 1780 года старая приходская церковь получила новый фасад: дорический портал, балконное окно под папским гербом и основания двух башен. Под штукатуркой осталась большая часть средневековых стен. К 1940 году крыши нефов обвалились.',
+    },
+    today: {
+      en: 'It was pulled down from November 1944 for the University City. The Department of Physics and Chemistry covers its ground; some of its columns and carved stones went to the Machado de Castro National Museum.',
+      pt: 'Foi demolida a partir de novembro de 1944 para a Cidade Universitária. O terreno está ocupado pelo edifício de Física e Química; algumas colunas e pedras lavradas foram para o Museu Nacional de Machado de Castro.',
+      ru: 'С ноября 1944 года её сносили ради университетского города. На этом месте здание физиков и химиков, а часть колонн и резных камней передали в Национальный музей Машаду де Каштру.',
+    },
+  },
+  'sao-pedro-bells': {
+    name: { en: 'Bell tower of São Pedro', pt: 'Torre sineira de São Pedro', ru: 'Колокольня Сан-Педру' },
+    about: {
+      en: 'The old bell tower of São Pedro stood apart from the church, across the lane, level with its chancel. How high it was is not known, so its shape here is a guess.',
+      pt: 'A antiga torre sineira de São Pedro erguia-se fora da igreja, do outro lado da travessa, à altura da cabeceira. Não se conhece a sua altura; a forma aqui é uma suposição.',
+      ru: 'Старая колокольня Сан-Педру стояла отдельно от церкви, через переулок, напротив алтарной части. Её высота неизвестна, поэтому форма здесь условная.',
+    },
+    today: {
+      en: 'Nothing is left of it. In the 1940s the gap where it stood could still be seen between the houses of the lane, which were then pulled down for the University City.',
+      pt: 'Nada resta dela. Na década de 1940 ainda se notava, entre as casas da travessa, o espaço que ocupara; essas casas foram depois demolidas para a Cidade Universitária.',
+      ru: 'От неё ничего не осталось. В 1940-е годы между домами переулка ещё был заметен промежуток на её месте. Потом эти дома снесли ради университетского города.',
+    },
+  },
 
   // ---- mosque, cathedrals, the Jesuits --------------------------------------------
   mosque: {
@@ -742,6 +806,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'A church of the 12th century with three naves, built like the Old Cathedral but smaller. It stayed almost unchanged for seven hundred years. Its front was drawn just before the church was pulled down.',
       pt: 'Igreja do século XII, de três naves, feita à semelhança da Sé Velha, mas mais pequena. Durante setecentos anos quase não mudou. A fachada foi desenhada pouco antes da demolição.',
       ru: 'Церковь XII века с тремя нефами, похожая на Старый собор, только меньше. Семьсот лет она почти не менялась. Фасад успели зарисовать перед самым сносом.',
+    },
+    today: {
+      en: 'It was pulled down in 1859 for a theatre. The old Sousa Bastos theatre of 1914 is now on its ground, and old masonry, perhaps of an annexe, was found in the house next door.',
+      pt: 'Foi demolida em 1859 para se fazer um teatro. No terreno está hoje o antigo Teatro Sousa Bastos, de 1914, e no prédio vizinho apareceu alvenaria antiga, talvez de um anexo da igreja.',
+      ru: 'В 1859 году её снесли ради театра. Сейчас на этом месте бывший театр Соза Баштуш 1914 года, а в соседнем доме нашли старую кладку, возможно от церковной пристройки.',
+    },
+  },
+  'sao-cristovao-1740': {
+    name: { en: 'Church of São Cristóvão', pt: 'Igreja de São Cristóvão', ru: 'Церковь Сан-Криштован' },
+    about: {
+      en: 'A church of the 12th century with three naves, built like the Old Cathedral but smaller. In the second quarter of the 18th century two of its bays were widened to the north. Its front was drawn just before the church was pulled down.',
+      pt: 'Igreja do século XII, de três naves, feita à semelhança da Sé Velha, mas mais pequena. No segundo quartel do século XVIII, dois dos seus tramos foram alargados para norte. A fachada foi desenhada pouco antes da demolição.',
+      ru: 'Церковь XII века с тремя нефами, похожая на Старый собор, только меньше. Во второй четверти XVIII века её расширили с северной стороны. Фасад успели зарисовать перед самым сносом.',
     },
     today: {
       en: 'It was pulled down in 1859 for a theatre. The old Sousa Bastos theatre of 1914 is now on its ground, and old masonry, perhaps of an annexe, was found in the house next door.',
@@ -843,9 +920,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'old-santa-justa': {
     name: { en: 'Old Santa Justa', pt: 'Santa Justa-a-Velha', ru: 'Старая Санта-Жушта' },
     about: {
-      en: 'A parish church by the road north, later the church of the potters who lived round it. The river flooded it again and again: in 1708 the sacrament had to be carried out by boat. Its look follows other churches of the time.',
-      pt: 'Igreja paroquial junto à estrada do norte, mais tarde a dos oleiros que moravam em redor. O rio inundava-a vezes sem conta: em 1708, o Santíssimo teve de sair de barco. O aspeto segue outras igrejas da época.',
-      ru: 'Приходская церковь у северной дороги, позже церковь живших вокруг гончаров. Река заливала её раз за разом: в 1708 году святыни вывозили на лодке. Вид показан по другим церквям того времени.',
+      en: 'A parish church by the road north, later the church of the potters who lived round it. The river flooded it again and again: in 1708 the sacrament had to be carried out by boat. The chancel follows its measured remains, the rest other churches of the time.',
+      pt: 'Igreja paroquial junto à estrada do norte, mais tarde a dos oleiros que moravam em redor. O rio inundava-a vezes sem conta: em 1708, o Santíssimo teve de sair de barco. A cabeceira segue o levantamento dos seus restos; o resto, outras igrejas da época.',
+      ru: 'Приходская церковь у северной дороги, позже церковь живших вокруг гончаров. Река заливала её раз за разом: в 1708 году святыни вывозили на лодке. Алтарная часть показана по обмеру остатков, остальное по другим церквям того времени.',
     },
     today: {
       en: 'In 1710 a new Santa Justa was begun on higher ground, above the Rua da Sofia. Remains of the old one can be seen in the Terreiro da Erva.',
@@ -1043,6 +1120,32 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'The town moved its market here in November 1867, into the kitchen garden of the closed monastery of Santa Cruz. Until then it was held on the old square, today’s Praça do Comércio. The fish hall at its upper end was opened in 1908.',
       pt: 'A cidade mudou para aqui o mercado em novembro de 1867, para a antiga horta do Mosteiro de Santa Cruz. Até então fazia-se na praça velha, hoje Praça do Comércio. O pavilhão do peixe, no topo de cima, abriu em 1908.',
       ru: 'В ноябре 1867 года город перевёл сюда рынок, в огород закрытого монастыря Санта-Круш. Прежде торговали на старой площади, теперь это Праса-ду-Комерсиу. Рыбный павильон на верхнем конце открыли в 1908 году.',
+    },
+    today: {
+      en: 'The market was rebuilt on the same place in 1999–2001 and is still in use; of the old one only the fish hall was kept.',
+      pt: 'O mercado foi refeito no mesmo lugar em 1999–2001 e continua a funcionar; do antigo só ficou o pavilhão do peixe.',
+      ru: 'В 1999–2001 годах рынок перестроили на том же месте, он работает и сейчас. От старого остался только рыбный павильон.',
+    },
+  },
+  'market-rows-1930': {
+    name: { en: 'Dom Pedro V Market', pt: 'Mercado D. Pedro V', ru: 'Рынок Дона Педру V' },
+    about: {
+      en: 'The market of 1867 after the works of 1928–1930: canopies along the wall, an iron gate and a second level of stalls on the slope. The low tiled roofs in the middle are still those of the old market.',
+      pt: 'O mercado de 1867 depois das obras de 1928–1930: alpendres ao longo do muro, um portão de ferro e um segundo nível de bancas na encosta. Ao meio ficam ainda os telhados baixos do mercado antigo.',
+      ru: 'Рынок 1867 года после работ 1928–1930 годов: навесы вдоль стены, железные ворота и второй ярус прилавков на склоне. Низкие черепичные крыши посередине ещё от старого рынка.',
+    },
+    today: {
+      en: 'The market was rebuilt on the same place in 1999–2001 and is still in use; of the old one only the fish hall was kept.',
+      pt: 'O mercado foi refeito no mesmo lugar em 1999–2001 e continua a funcionar; do antigo só ficou o pavilhão do peixe.',
+      ru: 'В 1999–2001 годах рынок перестроили на том же месте, он работает и сейчас. От старого остался только рыбный павильон.',
+    },
+  },
+  'market-halls-1940': {
+    name: { en: 'Dom Pedro V Market', pt: 'Mercado D. Pedro V', ru: 'Рынок Дона Педру V' },
+    about: {
+      en: 'Two concrete halls in the middle, butchers and shops around, fruit on the terrace up the slope, fish in the hall of 1908. The halls were built after the middle of the 1930s; the exact year is not known.',
+      pt: 'Dois pavilhões de betão ao meio, talhos e lojas à volta, a fruta no terraço da encosta, o peixe no pavilhão de 1908. Os pavilhões são posteriores a meados dos anos 1930; o ano certo não se sabe.',
+      ru: 'Посередине два бетонных павильона, вокруг мясные ряды и лавки, фрукты на террасе на склоне, рыба в павильоне 1908 года. Павильоны построили после середины 1930-х, точный год неизвестен.',
     },
     today: {
       en: 'The market was rebuilt on the same place in 1999–2001 and is still in use; of the old one only the fish hall was kept.',
@@ -1390,6 +1493,45 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'От неё ничего не осталось.',
     },
   },
+  'acougues-1398': {
+    name: { en: 'Meat stalls', pt: 'Açougues', ru: 'Мясные ряды' },
+    about: {
+      en: 'A deed of 1398 speaks of the “new” meat stalls on the square, and in 1412 the square itself was called after them. In 1509 the town wanted its new hall built where they stood. A low roof on posts is a guess, and so is its size.',
+      pt: 'Um documento de 1398 fala dos açougues «novos» na praça, e em 1412 a própria praça tinha o nome deles. Em 1509 a cidade quis construir a sua nova casa no lugar onde estavam. O telhado baixo sobre esteios é uma suposição, tal como o tamanho.',
+      ru: 'Грамота 1398 года упоминает на площади «новые» мясные ряды, а в 1412 году по ним называли и саму площадь. В 1509 году город захотел построить на их месте свой новый дом. Низкая крыша на столбах и её размер предположены.',
+    },
+    today: {
+      en: 'The town’s house took their place in 1511 and burnt down in 1810. The square is open there now.',
+      pt: 'A Casa da Cidade ocupou-lhes o lugar em 1511 e ardeu em 1810. Hoje a praça é ali aberta.',
+      ru: 'В 1511 году их место занял Городской дом, он сгорел в 1810 году. Теперь там открытая площадь.',
+    },
+  },
+  'old-sao-domingos-ruin': {
+    name: { en: 'Tower of the old friary, in ruins', pt: 'Ruínas da torre do convento velho', ru: 'Руины башни старого монастыря' },
+    about: {
+      en: 'The friars of São Domingos left this bank in 1546, driven out by the river. The ruins of a tower stayed: a plan of 1845 still shows a small square building here, called Ruins of the Tower. Its place is good to some 15 metres; how much of it stood is a guess.',
+      pt: 'Os frades de São Domingos deixaram esta margem em 1546, empurrados pelo rio. Ficaram as ruínas de uma torre: a planta de 1845 ainda mostra aqui um pequeno edifício quadrado, com o nome de Ruínas da Torre. O lugar tem um erro de uns 15 metros; quanto dela estava de pé é uma suposição.',
+      ru: 'Монахи Сан-Домингуш ушли с этого берега в 1546 году: их вытеснила река. Остались руины башни. На плане 1845 года здесь ещё есть маленькая квадратная постройка с подписью «Руины башни». Место верно метров до 15, а сколько от башни стояло, предположено.',
+    },
+    today: {
+      en: 'By 1867 nothing could be seen any more. The walls of the friary were found nine metres down in 2005.',
+      pt: 'Em 1867 já nada se via. As paredes do convento apareceram em 2005, a nove metros de fundo.',
+      ru: 'К 1867 году ничего уже не было видно. Стены монастыря нашли в 2005 году на глубине девяти метров.',
+    },
+  },
+  'old-sao-domingos-ruin-1700': {
+    name: { en: 'Tower of the old friary, in ruins', pt: 'Ruínas da torre do convento velho', ru: 'Руины башни старого монастыря' },
+    about: {
+      en: 'The friars of São Domingos left this bank in 1546, driven out by the river. The ruins of a tower stayed: a plan of 1845 still shows a small square building here, called Ruins of the Tower. Its place is good to some 15 metres; how much of it stood is a guess.',
+      pt: 'Os frades de São Domingos deixaram esta margem em 1546, empurrados pelo rio. Ficaram as ruínas de uma torre: a planta de 1845 ainda mostra aqui um pequeno edifício quadrado, com o nome de Ruínas da Torre. O lugar tem um erro de uns 15 metros; quanto dela estava de pé é uma suposição.',
+      ru: 'Монахи Сан-Домингуш ушли с этого берега в 1546 году: их вытеснила река. Остались руины башни. На плане 1845 года здесь ещё есть маленькая квадратная постройка с подписью «Руины башни». Место верно метров до 15, а сколько от башни стояло, предположено.',
+    },
+    today: {
+      en: 'By 1867 nothing could be seen any more. The walls of the friary were found nine metres down in 2005.',
+      pt: 'Em 1867 já nada se via. As paredes do convento apareceram em 2005, a nove metros de fundo.',
+      ru: 'К 1867 году ничего уже не было видно. Стены монастыря нашли в 2005 году на глубине девяти метров.',
+    },
+  },
   'antoninho-estrela-chapel': {
     name: { en: 'Little Saint Anthony of Estrela', pt: 'Santo Antoninho da Estrela', ru: 'Санту-Антонинью-да-Эштрела' },
     about: {
@@ -1460,9 +1602,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'old-sao-domingos-church': {
     name: { en: 'Old São Domingos', pt: 'São Domingos-o-Velho', ru: 'Старый Сан-Домингуш' },
     about: {
-      en: 'The church of the Dominicans’ first house in Coimbra, founded by the river in 1227. Flood after flood silted it up. Its look follows other friars’ churches of the time.',
-      pt: 'A igreja do primeiro convento dos Dominicanos em Coimbra, fundado junto ao rio em 1227. As cheias foram-na assoreando. O aspeto segue outras igrejas de frades da época.',
-      ru: 'Церковь первого доминиканского монастыря Коимбры, основанного у реки в 1227 году. Паводок за паводком заносил её илом. Вид показан по другим монастырским церквям того времени.',
+      en: 'The church of the Dominicans’ first house in Coimbra, founded by the river in 1227. Flood after flood silted it up. Its plan follows a drawing of 1521, its height and look other friars’ churches of the time.',
+      pt: 'A igreja do primeiro convento dos Dominicanos em Coimbra, fundado junto ao rio em 1227. As cheias foram-na assoreando. A planta segue um desenho de 1521; a altura e o aspeto, outras igrejas de frades da época.',
+      ru: 'Церковь первого доминиканского монастыря Коимбры, основанного у реки в 1227 году. Паводок за паводком заносил её илом. План взят с чертежа 1521 года, высота и облик показаны по другим монастырским церквям того времени.',
     },
     today: {
       en: 'In 1546 the friars moved up to the Rua da Sofia. Remains of the old house were found nine metres down, under a modern block in the lower town.',
@@ -1980,16 +2122,16 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
     },
   },
   'santa-cruz-bells-jewry': {
-    name: { en: 'First bell tower of Santa Cruz', pt: 'Primeira torre dos sinos', ru: 'Первая колокольня Санта-Круш' },
+    name: { en: 'Old bell tower of Santa Cruz', pt: 'Torre velha dos sinos', ru: 'Старая колокольня Санта-Круш' },
     about: {
-      en: 'The canons of Santa Cruz had a bell tower here before 1166, on land bought from Jews, says the historian Jorge de Alarcão. Its place is approximate; its size and look are made up.',
-      pt: 'Os cónegos de Santa Cruz tinham aqui uma torre sineira antes de 1166, em terreno comprado a judeus, segundo o historiador Jorge de Alarcão. O lugar é aproximado; o tamanho e o aspeto são inventados.',
-      ru: 'По словам историка Жорже де Аларкана, до 1166 года каноники Санта-Круш поставили здесь колокольню на земле, купленной у евреев. Место показано приблизительно, размер и вид придуманы.',
+      en: 'The canons of Santa Cruz had a bell tower up here before 1166, on land bought from Jews. In 1372 a king’s deed counts the towers of the town wall as far as this one. Its place is good to about 15 metres; its size and look are made up.',
+      pt: 'Os cónegos de Santa Cruz tinham cá em cima uma torre sineira antes de 1166, em terreno comprado a judeus. Em 1372 uma carta régia conta as torres da muralha até esta. O lugar tem um erro de uns 15 metros; o tamanho e o aspeto são inventados.',
+      ru: 'Каноники Санта-Круш поставили здесь колокольню до 1166 года, на земле, купленной у евреев. В 1372 году королевская грамота считает башни городской стены до неё. Место показано с точностью метров до 15, размер и вид придуманы.',
     },
     today: {
-      en: 'Nothing of it is left. When it came down is not known; in 1530 the bells were put on the old tower behind the monastery.',
-      pt: 'Nada resta dela. Não se sabe quando desapareceu; em 1530 os sinos passaram para a velha torre atrás do mosteiro.',
-      ru: 'От неё ничего не осталось. Когда она исчезла, неизвестно; в 1530 году колокола повесили на старой башне за монастырём.',
+      en: 'Nothing of it is left. Its bells went to the tower behind the monastery about 1540, and it was pulled down for the Colégio Novo, begun in 1593.',
+      pt: 'Nada resta dela. Os sinos passaram para a torre atrás do mosteiro por volta de 1540, e foi demolida para o Colégio Novo, começado em 1593.',
+      ru: 'От неё ничего не осталось. Колокола около 1540 года перевесили на башню за монастырём, а её снесли ради Новой коллегии, начатой в 1593 году.',
     },
   },
   'estrela-palace': {
@@ -2060,9 +2202,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'sao-jose': {
     name: { en: 'Church of São José', pt: 'Igreja de São José', ru: 'Церковь Сан-Жозе' },
     about: {
-      en: 'Álvaro da Fonseca designed this church, and it opened on 19 March 1962. Pointed arches run round the porch and the side galleries like an open cloister. The round choir is lit by a row of tall windows. The bell tower stands apart, on the east.',
-      pt: 'Álvaro da Fonseca projetou esta igreja, que abriu a 19 de março de 1962. Arcos apontados correm pelo pórtico e pelas galerias laterais como um claustro aberto. A capela-mor redonda recebe luz de uma fila de janelas altas. A torre sineira fica à parte, a nascente.',
-      ru: 'Церковь построил Алвару да Фонсека, её открыли 19 марта 1962 года. Стрельчатые арки идут вдоль портика и боковых галерей, как открытый клуатр. Круглый хор освещает ряд высоких окон. Колокольня стоит отдельно, с восточной стороны.',
+      en: 'Álvaro da Fonseca designed this church, and it opened on 19 March 1962. Pointed arches run round the porch and the side galleries like an open cloister. The round choir is lit by a row of tall windows. A passage joins the bell tower to the church on the east.',
+      pt: 'Álvaro da Fonseca projetou esta igreja, que abriu a 19 de março de 1962. Arcos apontados correm pelo pórtico e pelas galerias laterais como um claustro aberto. A capela-mor redonda recebe luz de uma fila de janelas altas. Uma passagem liga a torre sineira à igreja, a nascente.',
+      ru: 'Церковь построил Алвару да Фонсека, её открыли 19 марта 1962 года. Стрельчатые арки идут вдоль портика и боковых галерей, как открытый клуатр. Круглый хор освещает ряд высоких окон. Колокольню с восточной стороны соединяет с церковью переход.',
     },
     today: {
       en: 'It stands and is the church of the parish.',
@@ -2120,6 +2262,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'Nothing is left of it. The street is now called Rua Martins de Carvalho.',
       pt: 'Nada resta dela. A rua chama-se agora Rua Martins de Carvalho.',
       ru: 'Ничего не осталось. Улица теперь называется Руа Мартинш де Карвалью.',
+    },
+  },
+  'seminary-church-1765': {
+    name: { en: 'Seminary', pt: 'Seminário Maior', ru: 'Семинария' },
+    about: {
+      en: 'Bishop Miguel da Anunciação founded the seminary outside the town. The first stone was laid in 1748, and the work was finished in 1765. At first the front had only two floors, and its walls were red. The church stands in the middle, between two towers.',
+      pt: 'O bispo D. Miguel da Anunciação fundou o seminário fora da cidade. A primeira pedra foi lançada em 1748, e a obra terminou em 1765. Ao princípio a fachada tinha só dois andares, e as paredes eram vermelhas. A igreja fica ao meio, entre duas torres.',
+      ru: 'Епископ Мигел да Анунсиасан основал семинарию за городом. Первый камень заложили в 1748 году, стройку закончили в 1765 году. Сначала на фасаде было только два этажа, а стены были красными. Церковь стоит посередине, между двумя башнями.',
+    },
+    today: {
+      en: 'The seminary is still there, south-east of the Botanic Garden. Its upper floor was added in the 19th century, and its walls are now white.',
+      pt: 'Está de pé, a sudeste do Jardim Botânico. O andar de cima foi acrescentado no século XIX, e as paredes são agora brancas.',
+      ru: 'Она стоит и сейчас, к юго-востоку от Ботанического сада. Верхний этаж надстроили в XIX веке, а стены теперь белые.',
     },
   },
   'seminary-church': {
@@ -2256,17 +2411,44 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'С 2016 года это городской центр концертов и конгрессов, рядом со старой церковью построили новый зал.',
     },
   },
+  'conceicao-e-santa-catarina': {
+    name: { en: 'Chapel of the Conception', pt: 'Capela da Conceição da Ponte', ru: 'Часовня Непорочного Зачатия' },
+    about: {
+      en: 'Lay Franciscans, the Third Order, built it against the friars’ church: the first stone was laid on 9 March 1740 and the chapel was hallowed on 28 December 1743. The only way in was through the church until a door to the street was cut in 1828.',
+      pt: 'Construíram-na os leigos da Ordem Terceira de São Francisco, encostada à igreja dos frades: a primeira pedra é de 9 de março de 1740 e a bênção de 28 de dezembro de 1743. Só se entrava pela igreja, até se abrir a porta para a rua em 1828.',
+      ru: 'Её построили у стены монастырской церкви миряне-францисканцы, Третий орден. Первый камень заложили 9 марта 1740 года, освятили часовню 28 декабря 1743 года. Войти можно было только через церковь, дверь на улицу появилась в 1828 году.',
+    },
+    today: {
+      en: 'It still stands beside the old church of the convent, with its five round steps to the street door.',
+      pt: 'Continua de pé ao lado da antiga igreja do convento, com os cinco degraus redondos da porta da rua.',
+      ru: 'Она стоит до сих пор рядом с бывшей монастырской церковью, к двери ведут пять полукруглых ступеней.',
+    },
+  },
   'planas-factory': {
     name: { en: 'Santa Clara wool mill', pt: 'Lanifícios de Santa Clara', ru: 'Шерстяная фабрика Санта-Клара' },
     about: {
-      en: 'The mill spun and wove wool from 1888 in the old convent of São Francisco and in sheds beside it. Where the sheds stood is a guess.',
-      pt: 'A fábrica fiava e tecia lã desde 1888 no antigo Convento de São Francisco e em barracões ao lado. O lugar dos barracões é uma suposição.',
-      ru: 'С 1888 года в бывшем монастыре Сан-Франсишку и в цехах рядом с ним пряли и ткали шерсть. Где стояли цеха, предположено.',
+      en: 'The mill spun and wove wool from 1888 in the old convent of São Francisco. Its sheds and its tall chimney filled the convent’s yards, as its plans of 1939 show.',
+      pt: 'A fábrica fiava e tecia lã desde 1888 no antigo Convento de São Francisco. Os barracões e a chaminé alta ocupavam os pátios do convento, como mostram as plantas de 1939.',
+      ru: 'С 1888 года в бывшем монастыре Сан-Франсишку пряли и ткали шерсть. Цеха и высокая труба занимали монастырские дворы, это видно на планах 1939 года.',
     },
     today: {
-      en: 'It closed in 1994, and the sheds are gone. The town’s congress hall, opened in 2016, stands here.',
-      pt: 'Fechou em 1994, e os barracões desapareceram. Está aqui o centro de congressos da cidade, aberto em 2016.',
-      ru: 'В 1994 году она закрылась, цехов больше нет. Здесь стоит городской дворец конгрессов, открытый в 2016 году.',
+      en: 'It closed in 1994, and the sheds and the chimney are gone. Since 2016 the convent has been the town’s centre for concerts and congresses.',
+      pt: 'Fechou em 1994, e os barracões e a chaminé desapareceram. Desde 2016 o convento é o centro cultural e de congressos da cidade.',
+      ru: 'В 1994 году она закрылась, цехов и трубы больше нет. С 2016 года в монастыре городской центр концертов и конгрессов.',
+    },
+  },
+
+  'iron-bridge-quay': {
+    name: { en: 'Landing by the iron bridge', pt: 'Cais junto à ponte de ferro', ru: 'Причал у железного моста' },
+    about: {
+      en: 'Boats with firewood and goods landed here. A paved slope came down to the water between two walls, and carts drove along it to the boats. At its head stood a small white house, farther up the river two flights of steps. The form follows the town plan of 1934 and photographs of that time.',
+      pt: 'Aqui atracavam barcos com lenha e mercadorias. Uma rampa calcetada descia até à água entre dois muros, e os carros iam por ela até aos barcos. No cimo havia uma casinha branca, mais acima no rio dois lanços de escadas. A forma segue a planta da cidade de 1934 e fotografias da época.',
+      ru: 'Сюда приставали лодки с дровами и товаром. Мощёный спуск шёл к воде между двумя стенами, по нему повозки подъезжали к лодкам. Наверху стояла белая будка, выше по реке были две лестницы. Форма взята с плана города 1934 года и снимков того времени.',
+    },
+    today: {
+      en: 'The iron bridge gave way to a new one in 1954, and the bank was laid out anew. When the slope went is not known to us. Some of the lamps and the number of steps are a guess.',
+      pt: 'A ponte de ferro deu lugar a uma nova em 1954, e a margem foi refeita. Não sabemos quando desapareceu a rampa. Parte dos candeeiros e o número de degraus são suposição nossa.',
+      ru: 'В 1954 году железный мост сменили новым, и берег перестроили. Когда исчез спуск, мы не знаем. Часть фонарей и число ступеней предположены.',
     },
   },
 
@@ -2549,17 +2731,30 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Это по-прежнему частный дом семьи, с 2015 года под охраной, внутрь не пускают. На его полях вырос квартал многоэтажек. Фасад сделан по фотографиям около 2001 года, план по аэрофотоснимку 2025 года; 1800 год приблизителен.',
     },
   },
+  'quinta-das-sete-fontes-first': {
+    name: { en: 'House of the Seven Springs', pt: 'Quinta das Sete Fontes', ru: 'Усадьба Семи Источников' },
+    about: {
+      en: 'A country house on the slope north of Celas, on an estate named after its springs. The cathedral dean António Saraiva de Sampaio probably founded it before 1650, and his nephews, canons too, had it after him. College scholars sometimes feasted here.',
+      pt: 'Uma casa de campo na encosta a norte de Celas, numa quinta com nome de nascentes. Fundou-a provavelmente, antes de 1650, o deão da Sé António Saraiva de Sampaio, e depois dele foi dos sobrinhos, também cónegos. Por vezes, os colegiais faziam aqui festas.',
+      ru: 'Загородный дом на склоне к северу от Селаша, в усадьбе, названной по источникам. Основал её, вероятно, до 1650 года декан собора Антониу Сарайва де Сампайу, а после него она была у племянников, тоже каноников. Иногда здесь пировали студенты коллегий.',
+    },
+    today: {
+      en: 'The house was made over about 1900. Only its plan is said to be of the 17th century. No picture of the earlier house was found: walls, windows and roof are our guess.',
+      pt: 'A casa foi refeita por volta de 1900. Só a planta se diz do século XVII. Não encontrámos imagem da casa anterior: paredes, janelas e telhado são suposição nossa.',
+      ru: 'Около 1900 года дом переделали. К XVII веку относят только его план. Изображений прежнего дома мы не нашли: стены, окна и крыша предположены нами.',
+    },
+  },
   'quinta-das-sete-fontes': {
     name: { en: 'House of the Seven Springs', pt: 'Quinta das Sete Fontes', ru: 'Усадьба Семи Источников' },
     about: {
-      en: 'A country house on the slope north of Celas, on an estate named after its springs. In the 17th century canons of the cathedral held it. About 1900 it was bought by Aníbal de Lima, and in 1927 it came with his daughter to the count of Fijô. The city counts the house, the chapel, the outbuildings and the wood among its heritage.',
-      pt: 'Uma casa de campo na encosta a norte de Celas, numa quinta com nome de nascentes. No século XVII era de cónegos da Sé. Por volta de 1900 comprou-a Aníbal de Lima, e em 1927 passou com a filha dele para o conde de Fijô. A câmara conta a casa, a capela, os anexos e a mata entre o património da cidade.',
-      ru: 'Загородный дом на склоне к северу от Селаша, в усадьбе, названной по источникам. В XVII веке ею владели соборные каноники. Около 1900 года её купил Анибал де Лима, а в 1927 году она с его дочерью перешла к графу Фижо. Дом, часовню, службы и рощу город причисляет к своему наследию.',
+      en: 'A country house north of Celas, on an estate of the 17th century. About 1900 it was bought by Aníbal de Lima, and in 1927 it came with his daughter to the count of Fijô. From those years are the horseshoe stair round a wall of blue tiles and the raised cornice with the arms.',
+      pt: 'Uma casa de campo a norte de Celas, numa quinta do século XVII. Por volta de 1900 comprou-a Aníbal de Lima, e em 1927 passou com a filha dele para o conde de Fijô. São desses anos a escadaria em ferradura, com a parede de azulejos, e a cornija erguida com o brasão.',
+      ru: 'Загородный дом к северу от Селаша, в усадьбе XVII века. Около 1900 года её купил Анибал де Лима, а в 1927 году она с его дочерью перешла к графу Фижо. К этим годам относятся лестница подковой вокруг стены с синими изразцами и приподнятый карниз с гербом.',
     },
     today: {
-      en: 'It stands near the hospitals. The outline, the roofs and the half-round pond are taken from the map and an air photograph of 2025. We found no picture of its front and no year for the house: doors and windows are our guess.',
-      pt: 'Fica perto dos hospitais. A planta, os telhados e o tanque em meia-lua vêm do mapa e de uma fotografia aérea de 2025. Não encontrámos imagem da fachada nem o ano da casa: portas e janelas são suposição nossa.',
-      ru: 'Он стоит рядом с больницами. План, крыши и полукруглый пруд взяты с карты и аэрофотоснимка 2025 года. Ни снимка фасада, ни года постройки мы не нашли: двери и окна предположены нами.',
+      en: 'A private house near the hospitals, listed in 2015 with its chapel, outbuildings and wood. The front follows photographs of 2013 and 2026; the side and back windows are partly our guess.',
+      pt: 'Casa particular perto dos hospitais, classificada em 2015 com a capela, os anexos e a mata. A fachada segue fotografias de 2013 e 2026; as janelas dos lados e das traseiras são em parte suposição nossa.',
+      ru: 'Частный дом рядом с больницами, с 2015 года под охраной вместе с часовней, службами и рощей. Фасад сделан по фотографиям 2013 и 2026 годов, окна по бокам и сзади отчасти предположены нами.',
     },
   },
   'liceu-infanta-dona-maria': {
@@ -2626,6 +2821,65 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'It is the parish church of Montes Claros. The wall of glass under the yard is known only from the plan, and it is drawn here by guess.',
       pt: 'É a igreja paroquial de Montes Claros. A parede de vidro por baixo do adro só se conhece pela planta, e aqui é desenhada por suposição.',
       ru: 'Это приходская церковь Монтеш-Кларуша. Стеклянная стена под двором известна только по плану и нарисована здесь по догадке.',
+    },
+  },
+  'ermida-de-santa-comba-first': {
+    name: { en: 'Little chapel of Santa Comba', pt: 'Capelinha de Santa Comba', ru: 'Часовенка Святой Комбы' },
+    about: {
+      en: 'Legend says that a girl named Comba was killed here for her faith. About 1130 monks dug under a small chapel, found bones and took them for hers. A paper of 1458 names the chapel. How it looked is not known, and it is drawn by guess.',
+      pt: 'Conta a lenda que uma jovem chamada Comba foi aqui morta pela sua fé. Por volta de 1130, uns monges escavaram debaixo de uma pequena capela, acharam ossos e tomaram-nos pelos dela. Um papel de 1458 fala da capela. Não se sabe como era, e está desenhada por suposição.',
+      ru: 'По легенде, здесь убили за веру девушку по имени Комба. Около 1130 года монахи копали под маленькой часовней, нашли кости и приняли их за её мощи. Часовню называет бумага 1458 года. Как она выглядела, неизвестно, вид условный.',
+    },
+    today: {
+      en: 'About 1612 a new chapel took its place, and that one is still there.',
+      pt: 'Por volta de 1612 fez-se outra capela no seu lugar, e essa ainda existe.',
+      ru: 'Около 1612 года на её месте построили новую, и та цела до сих пор.',
+    },
+  },
+  'ermida-de-santa-comba-1612': SANTA_COMBA,
+  'ermida-de-santa-comba': SANTA_COMBA,
+  'ermida-de-santa-comba-now': SANTA_COMBA,
+  'capela-de-sao-sebastiao-olivais-before': SAO_SEBASTIAO,
+  'capela-de-sao-sebastiao-olivais': SAO_SEBASTIAO,
+  'capela-de-sao-romao-house': SAO_ROMAO,
+  'capela-de-sao-romao': SAO_ROMAO,
+  'casas-dos-conegos': {
+    name: { en: 'Houses of the Canons', pt: 'Casas dos Cónegos', ru: 'Дома соборных каноников' },
+    about: {
+      en: 'Houses of the cathedral right before its west door. King Afonso Henriques gave them to the church, or confirmed the gift, in 1172. The deed names the street between the houses and the church, the neighbours, and even the canons’ latrines.',
+      pt: 'Casas da Sé, mesmo diante da porta ocidental. O rei D. Afonso Henriques doou-as à igreja, ou confirmou a doação, em 1172. O documento nomeia a rua entre as casas e a igreja, os vizinhos e até as latrinas dos cónegos.',
+      ru: 'Дома собора прямо перед его западными дверями. Король Афонсу Энрикеш подарил их церкви или подтвердил дар в 1172 году. В грамоте названы улица между домами и храмом, соседи и даже отхожие места каноников.',
+    },
+    today: {
+      en: 'Nothing is left. The place follows a plan by the historian Jorge de Alarcão. No picture is known: the number of houses and their look are our guess, and so is the year they went, 1498, when the terrace was made.',
+      pt: 'Não resta nada. O lugar segue uma planta do historiador Jorge de Alarcão. Não se conhece imagem: o número de casas e o aspeto são suposição nossa, tal como o ano em que desapareceram, 1498, quando se fez o tabuleiro.',
+      ru: 'Ничего не осталось. Место взято с плана историка Жорже де Аларкана. Изображений нет: число домов и их вид предположены нами, как и год сноса, 1498, когда делали площадку перед собором.',
+    },
+  },
+  'casa-do-vodo': {
+    name: { en: 'Council House', pt: 'Casa do Vodo', ru: 'Дом городского совета' },
+    about: {
+      en: 'Here the men of the town council met and judged, a few steps from the cathedral door. A note on a gift of 1187 calls the house newly built, and by 1248 it had been built again. In time the council also met in the tower of Almedina.',
+      pt: 'Aqui se reunia e julgava o concelho da cidade, a poucos passos da porta da Sé. Uma nota sobre uma doação de 1187 diz que a casa era nova, e em 1248 já tinha sido feita outra vez. Com o tempo, o concelho passou a reunir-se também na torre de Almedina.',
+      ru: 'Здесь, в нескольких шагах от дверей собора, заседал и судил городской совет. В записи о даре 1187 года дом назван новым, а к 1248 году его отстроили ещё раз. Со временем совет стал собираться и в башне Алмедины.',
+    },
+    today: {
+      en: 'Nothing is left. In 1498 the bishop got the house from the town, to pull it down and make a terrace before the cathedral. Its place follows a plan by the historian Jorge de Alarcão. No picture is known, and its look is drawn by guess.',
+      pt: 'Não resta nada. Em 1498, o bispo recebeu a casa da Câmara, para a derrubar e fazer um tabuleiro diante da Sé. O lugar segue uma planta do historiador Jorge de Alarcão. Não se conhece imagem, e o aspeto é desenhado por suposição.',
+      ru: 'Ничего не осталось. В 1498 году епископ получил дом от города, чтобы снести его и устроить площадку перед собором. Место взято с плана историка Жорже де Аларкана. Изображений нет, вид дома нарисован по догадке.',
+    },
+  },
+  'capela-da-esperanca-first': {
+    name: { en: 'Hermitage of Our Lady of Hope', pt: 'Ermida da Senhora da Esperança', ru: 'Часовня Богоматери Надежды' },
+    about: {
+      en: 'The hill across the river was all scrub and rocks. People told that a man met a huge snake here, called on Our Lady of Hope and killed it. He came home from India with some money and built this small hermitage. A stone figure of the Virgin stood inside.',
+      pt: 'O monte do outro lado do rio era só mato e rochedos. Contava-se que um homem deu aqui com uma cobra enorme, chamou pela Senhora da Esperança e matou-a. Voltou da Índia com algum dinheiro e fez esta pequena ermida. Lá dentro estava uma Virgem de pedra.',
+      ru: 'Холм за рекой был весь в зарослях и камнях. Рассказывали, что человек встретил здесь огромную змею, воззвал к Богоматери Надежды и убил её. Он вернулся из Индии с деньгами и построил эту маленькую часовню. Внутри стояла каменная Богоматерь.',
+    },
+    today: {
+      en: 'Nothing is left. It stood in the way of the new convent of Santa Clara and was pulled down about 1695. A new chapel, finished in 1702, stands higher up. No picture of the old one is known: its look, its size and its exact spot are drawn by guess.',
+      pt: 'Não resta nada. Estorvava as obras do convento novo de Santa Clara e foi demolida por volta de 1695. A capela nova, acabada em 1702, fica mais acima. Não se conhece imagem da antiga: o aspeto, o tamanho e o lugar exato são desenhados por suposição.',
+      ru: 'Ничего не осталось. Она мешала стройке нового монастыря Санта-Клара, и около 1695 года её снесли. Новая часовня, законченная в 1702 году, стоит выше. Изображений старой нет: вид, размер и точное место нарисованы по догадке.',
     },
   },
   'capela-da-esperanca': {
@@ -2740,9 +2994,9 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'По проспекту поднимаются трамваи, и старый источник мешает. Ещё в 1901 году город просили передвинуть его ближе к рынку. Вода по-прежнему льётся из двух каменных масок под гербами города и короля, как и с 1725 года.',
     },
     today: {
-      en: 'The fountain left the avenue in 1945 and is now on the Montarroio steps. We set it here by a small mark on the plan of 1934 and by two books. The spot may be 3 metres out.',
-      pt: 'A fonte saiu da avenida em 1945 e está agora nas escadas de Montarroio. Pusemo-la aqui por um pequeno sinal na planta de 1934 e por dois livros. O sítio pode ter um erro de 3 metros.',
-      ru: 'В 1945 году источник убрали с проспекта, теперь он на лестнице Монтаррою. Мы поставили его здесь по маленькому знаку на плане 1934 года и по двум книгам. Ошибка места может быть до 3 метров.',
+      en: 'The fountain left the avenue in 1945 and is now on the Montarroio steps. Two books put it at the start of the avenue, on this side. The exact spot is our guess.',
+      pt: 'A fonte saiu da avenida em 1945 e está agora nas escadas de Montarroio. Dois livros põem-na no começo da avenida, deste lado. O sítio exato é suposição nossa.',
+      ru: 'В 1945 году источник убрали с проспекта, теперь он на лестнице Монтаррою. По двум книгам он стоял в начале проспекта, на этой стороне. Точное место предположительное.',
     },
   },
   'fonte-nova-steps': {
@@ -2971,14 +3225,14 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
   'botanic-cool-house': {
     name: { en: 'Cool house of the monks', pt: 'Casa fresca dos monges', ru: 'Прохладный домик монахов' },
     about: {
-      en: 'A small vaulted house over a spring, where the Benedictines could sit in the cool. It is of the 17th century. Its size and its vault follow descriptions and are partly a guess.',
-      pt: 'Uma pequena casa abobadada sobre uma nascente, onde os Beneditinos podiam estar à fresca. É do século XVII. O tamanho e a abóbada seguem descrições e são em parte uma suposição.',
-      ru: 'Маленький сводчатый домик над родником, где бенедиктинцы могли посидеть в прохладе. Он построен в XVII веке. Размер и свод показаны по описаниям и отчасти предположены.',
+      en: 'A small house under a dome over a spring, where the Benedictines could sit in the cool. It is of the 17th century, and later they prayed in it. It stands in a cutting in the slope, with steps on both sides. How old the walls and the steps about it are, we do not know.',
+      pt: 'Uma pequena casa com cúpula sobre uma nascente, onde os Beneditinos podiam estar à fresca. É do século XVII, e mais tarde rezavam nela. Está num corte da encosta, com escadas dos dois lados. Não sabemos a idade dos muros e das escadas em volta.',
+      ru: 'Маленький домик с куполом над родником, где бенедиктинцы могли посидеть в прохладе. Он построен в XVII веке, позже в нём молились. Домик стоит в выемке склона, по бокам лестницы. Возраст стен и лестниц вокруг мы не знаем.',
     },
     today: {
-      en: 'It stands in the wood of the Botanic Garden and is called the chapel of São Bento.',
-      pt: 'Está na mata do Jardim Botânico e chama-se capela de São Bento.',
-      ru: 'Он стоит в лесу Ботанического сада и зовётся часовней Сан-Бенту.',
+      en: 'It stands in the wood of the Botanic Garden and is called the chapel of São Bento. Its size and its dome follow a laser survey of 2024 and a photograph.',
+      pt: 'Está na mata do Jardim Botânico e chama-se capela de São Bento. O tamanho e a cúpula seguem um levantamento a laser de 2024 e uma fotografia.',
+      ru: 'Он стоит в лесу Ботанического сада и зовётся часовней Сан-Бенту. Размер и купол взяты из лазерной съёмки 2024 года и с фотографии.',
     },
   },
   'porcos-building-low': {
@@ -3018,6 +3272,175 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       en: 'Its empty shell stands. In October 2026 the town council said that a design was being tendered to turn it into homes at fair rents.',
       pt: 'Resta a carcaça vazia. Em outubro de 2026 a Câmara disse que estava em concurso o projeto para o transformar em habitação a custos acessíveis.',
       ru: 'Осталась пустая коробка. В октябре 2026 года город сообщил, что идёт конкурс на проект: здесь хотят устроить доступное жильё.',
+    },
+  },
+  lyceum: {
+    name: { en: 'José Falcão School', pt: 'Escola Secundária José Falcão', ru: 'Лицей Жозе Фалкан' },
+    about: {
+      en: 'Carlos Ramos, Jorge Segurado and Adelino Nunes won the competition for a new lyceum on this hill. It opened in 1936. A decree of 1938 joined the two lyceums of the town in this house and named it after King João III.',
+      pt: 'Carlos Ramos, Jorge Segurado e Adelino Nunes ganharam o concurso para um novo liceu neste monte. Abriu em 1936. Um decreto de 1938 juntou nesta casa os dois liceus da cidade e deu-lhe o nome de D. João III.',
+      ru: 'Конкурс на новый лицей на этом холме выиграли Карлуш Рамуш, Жорже Сегураду и Аделину Нуниш. Открылся он в 1936 году. Указ 1938 года соединил в этом доме оба городских лицея и дал ему имя короля Жуана III.',
+    },
+    today: {
+      en: 'It is still a state school. In 1974 its teachers, pupils and staff gave it back the name of José Falcão.',
+      pt: 'Continua a ser uma escola pública. Em 1974 professores, alunos e funcionários devolveram-lhe o nome de José Falcão.',
+      ru: 'Здесь по-прежнему государственная школа. В 1974 году учителя, ученики и служащие вернули ей имя Жозе Фалкана.',
+    },
+  },
+  'municipal-library': {
+    name: { en: 'Municipal Library', pt: 'Biblioteca Municipal', ru: 'Городская библиотека' },
+    about: {
+      en: 'The town library was founded on Christmas Eve of 1922, in a gallery of the Cloister of Silence at Santa Cruz. The place was meant for a time only, but the library got a house of its own in 1993, here above the Santa Cruz park.',
+      pt: 'A biblioteca da cidade foi inaugurada na véspera de Natal de 1922, numa galeria do Claustro do Silêncio, em Santa Cruz. O lugar era provisório, mas a biblioteca só teve casa própria em 1993, aqui no cimo do Parque de Santa Cruz.',
+      ru: 'Городскую библиотеку открыли в канун Рождества 1922 года в галерее двора Тишины монастыря Санта-Круш. Место считалось временным, но собственный дом библиотека получила только в 1993 году, здесь, над парком Санта-Круш.',
+    },
+    today: {
+      en: 'The house is called the Municipal House of Culture. It holds the library, the historical archive of the town and a gallery, and one can go in.',
+      pt: 'A casa chama-se Casa Municipal da Cultura. Tem a biblioteca, o arquivo histórico da cidade e uma galeria, e pode-se entrar.',
+      ru: 'Дом называется Городским домом культуры. Здесь библиотека, исторический архив города и галерея, войти может каждый.',
+    },
+  },
+  'university-hospital': {
+    name: { en: 'University Hospital', pt: 'Hospitais da Universidade', ru: 'Университетская больница' },
+    about: {
+      en: 'For more than a century the sick of the university hospital lay in old colleges of the upper town, São Jerónimo and the College of the Arts. On 6 March 1987 the hospital moved into this long block in Celas, built for it.',
+      pt: 'Durante mais de um século os doentes do hospital da Universidade estiveram em antigos colégios da Alta, São Jerónimo e o Colégio das Artes. A 6 de março de 1987 o hospital mudou-se para este bloco comprido em Celas, feito para ele.',
+      ru: 'Больше ста лет больные университетской больницы лежали в старых коллегиях верхнего города, Сан-Жерониму и Коллегии искусств. 6 марта 1987 года больница переехала в этот длинный корпус в Селаше, построенный для неё.',
+    },
+    today: {
+      en: 'It is a working hospital, the main one of the university.',
+      pt: 'É um hospital em funcionamento, o principal da Universidade.',
+      ru: 'Это действующая больница, главная у университета.',
+    },
+  },
+  'university-stadium': {
+    name: { en: 'University Stadium', pt: 'Estádio Universitário', ru: 'Университетский стадион' },
+    about: {
+      en: 'The architect Alberto Pessoa showed his first sketches in 1955. The stadium opened in 1963 on the left bank of the Mondego, across the water from the old town. Its sports hall, also by Pessoa, followed in 1967.',
+      pt: 'O arquiteto Alberto Pessoa mostrou os primeiros esquissos em 1955. O estádio abriu em 1963 na margem esquerda do Mondego, em frente à cidade velha. O pavilhão, também de Pessoa, seguiu-se em 1967.',
+      ru: 'Первые наброски архитектор Алберту Пессоа показал в 1955 году. Стадион открылся в 1963 году на левом берегу Мондегу, напротив старого города. Спортивный зал, тоже по проекту Пессоа, появился в 1967 году.',
+    },
+    today: {
+      en: 'It belongs to the university. Students train here, and so do people from the town.',
+      pt: 'É da Universidade. Treinam aqui os estudantes e também gente da cidade.',
+      ru: 'Стадион принадлежит университету. Здесь занимаются студенты и жители города.',
+    },
+  },
+  'colegio-rainha-santa-isabel': {
+    name: { en: 'Rainha Santa Isabel School', pt: 'Colégio da Rainha Santa Isabel', ru: 'Колледж Раинья Санта Изабел' },
+    about: {
+      en: 'The school opened in this house in 1941. Two towers with open arches at the top stand on either side of a wavy gable, and arcades with terraces join them. An old photograph shows the roof lower than it is now.',
+      pt: 'O colégio abriu nesta casa em 1941. Duas torres, com arcos abertos no alto, ladeiam um frontão ondulado, e ligam-nas arcadas com terraços. Uma fotografia antiga mostra o telhado mais baixo do que hoje.',
+      ru: 'Школа открылась в этом доме в 1941 году. По сторонам волнистого щипца стоят две башни с открытыми арками наверху, их соединяют аркады с террасами. На старом снимке крыша ниже, чем теперь.',
+    },
+    today: {
+      en: 'It is still a school. The back of the house and the windows of its chapel are drawn by guess.',
+      pt: 'Continua a ser um colégio. As traseiras e as janelas da capela estão desenhadas por suposição.',
+      ru: 'Здесь по-прежнему школа. Задняя сторона дома и окна капеллы нарисованы по догадке.',
+    },
+  },
+  'colegio-sao-teotonio': {
+    name: { en: 'São Teotónio School', pt: 'Colégio de São Teotónio', ru: 'Колледж Сан-Теотониу' },
+    about: {
+      en: 'The land was bought in July 1963, and lessons began that October. In time the school grew into several wings round two courts, one of them under a roof folded four times. The chapel was blessed in 1970, and the cinema opened in 1974.',
+      pt: 'O terreno foi comprado em julho de 1963, e as aulas começaram nesse outubro. Com o tempo o colégio cresceu em várias alas à volta de dois pátios, uma delas sob um telhado dobrado quatro vezes. A capela foi benzida em 1970 e o cinema abriu em 1974.',
+      ru: 'Землю купили в июле 1963 года, а в октябре уже начались уроки. Со временем школа разрослась в несколько корпусов вокруг двух дворов, один из них под крышей в четыре складки. Капеллу освятили в 1970 году, кинозал открыли в 1974 году.',
+    },
+    today: {
+      en: 'It is still a school. The sides towards the courts are drawn by guess.',
+      pt: 'Continua a ser um colégio. Os lados virados aos pátios estão desenhados por suposição.',
+      ru: 'Здесь по-прежнему школа. Стороны, обращённые во дворы, нарисованы по догадке.',
+    },
+  },
+  'casa-episcopal': {
+    name: { en: 'Bishop’s House', pt: 'Casa Episcopal', ru: 'Епископский дом' },
+    about: {
+      en: 'Bishop Ernesto Sena de Oliveira had this house built anew and moved into it in 1961. Three round columns mark the door, and a small turret rises over the court. The name of the architect has not been found.',
+      pt: 'O bispo D. Ernesto Sena de Oliveira mandou fazer esta casa de raiz e mudou-se para ela em 1961. Três colunas redondas marcam a porta, e uma torrezinha ergue-se sobre o pátio. Não se achou o nome do arquiteto.',
+      ru: 'Этот дом построил заново епископ Эрнешту Сена де Оливейра и переехал сюда в 1961 году. У входа стоят три круглые колонны, над двором поднимается маленькая башенка. Имя архитектора не нашлось.',
+    },
+    today: {
+      en: 'It stands on the Rua do Brasil and keeps its name. The sides towards the court are drawn by guess.',
+      pt: 'Está na Rua do Brasil e mantém o nome. Os lados virados ao pátio estão desenhados por suposição.',
+      ru: 'Дом стоит на Руа-ду-Бразил и сохранил своё имя. Стороны, обращённые во двор, нарисованы по догадке.',
+    },
+  },
+  'edificio-ponte': {
+    name: { en: 'Ponte Building', pt: 'Edifício Ponte', ru: 'Дом-мост' },
+    about: {
+      en: 'Its name means a bridge, and the metrobus passes underneath it. Gonçalo Byrne designed it for the gap between the Rua da Sofia and the Praça 8 de Maio. The hoarding round it came down in October 2024.',
+      pt: 'O nome diz tudo: o metrobus passa por baixo dele. Gonçalo Byrne desenhou-o para o vazio entre a Rua da Sofia e a Praça 8 de Maio. Os tapumes saíram em outubro de 2024.',
+      ru: 'Название говорит само за себя: под домом проходит метробус. Гонсалу Бирне спроектировал его для просвета между Руа-да-София и площадью Праса 8 де Майо. Забор вокруг стройки убрали в октябре 2024 года.',
+    },
+    today: {
+      en: 'In November 2026 the inside was still being finished. The town council said then that it wished to buy four floors for its offices.',
+      pt: 'Em novembro de 2026 o interior ainda estava por acabar. A Câmara disse então que queria comprar quatro pisos para os seus serviços.',
+      ru: 'В ноябре 2026 года внутри ещё шла отделка. Город тогда сообщил, что хочет купить четыре этажа под свои службы.',
+    },
+  },
+  'parque-verde-restaurants': {
+    name: { en: 'Mondego Green Park', pt: 'Parque Verde do Mondego', ru: 'Зелёный парк Мондегу' },
+    about: {
+      en: 'Camilo Cortesão designed this park on the right bank, and it opened in 2004. Low pavilions stand on a terrace over the water. Across the river the park goes on: the part by Gonçalo Byrne was finished in 2007.',
+      pt: 'Camilo Cortesão projetou este parque na margem direita, que abriu em 2004. Pavilhões baixos assentam num terraço sobre a água. Do outro lado do rio o parque continua: a parte de Gonçalo Byrne ficou pronta em 2007.',
+      ru: 'Этот парк на правом берегу спроектировал Камилу Кортезан, открылся он в 2004 году. Низкие павильоны стоят на террасе над водой. За рекой парк продолжается: часть по проекту Гонсалу Бирне закончили в 2007 году.',
+    },
+    today: {
+      en: 'A public park along the river, open to all.',
+      pt: 'Um parque público ao longo do rio, aberto a todos.',
+      ru: 'Общественный парк вдоль реки, открыт для всех.',
+    },
+  },
+  'water-museum': {
+    name: { en: 'Water Museum', pt: 'Museu da Água', ru: 'Музей воды' },
+    about: {
+      en: 'From this house of 1922 water was pumped up to the town. On 22 March 2007 it opened as a museum, with a glazed link and a new wing in rusted steel.',
+      pt: 'Desta casa de 1922 bombeava-se a água para a cidade. A 22 de março de 2007 abriu como museu, com uma ligação envidraçada e uma ala nova em aço enferrujado.',
+      ru: 'Из этого дома 1922 года качали воду в город. 22 марта 2007 года здесь открылся музей, к дому добавили стеклянный переход и новое крыло из ржавой стали.',
+    },
+    today: {
+      en: 'It stands in the park by the river. The ivy on it is drawn as it was in 2014.',
+      pt: 'Está no parque junto ao rio. A hera está desenhada como era em 2014.',
+      ru: 'Музей стоит в парке у реки. Плющ на нём показан таким, каким был в 2014 году.',
+    },
+  },
+  'forum-coimbra': {
+    name: { en: 'Forum Coimbra shopping centre', pt: 'Centro comercial Forum Coimbra', ru: 'Торговый центр «Форум»' },
+    about: {
+      en: 'It opened on 26 April 2006 on the hill of the left bank. A long curved roof rises to the west beside a round drum, and slabs of slate face the towers and the terrace.',
+      pt: 'Abriu a 26 de abril de 2006 no alto da margem esquerda. Uma longa cobertura curva sobe para poente, ao lado de um tambor redondo, e placas de xisto revestem as torres e o terraço.',
+      ru: 'Он открылся 26 апреля 2006 года на холме левого берега. Длинная изогнутая крыша поднимается к западу рядом с круглым барабаном, башни и терраса облицованы сланцевыми плитами.',
+    },
+    today: {
+      en: 'It is a shopping centre. In September 2026 there was building work on its western side, and the picture shows it as it was before.',
+      pt: 'É um centro comercial. Em setembro de 2026 havia obras do lado poente, e a imagem mostra-o como era antes.',
+      ru: 'Это торговый центр. В сентябре 2026 года у западной стороны шла стройка, здесь он показан таким, каким был до неё.',
+    },
+  },
+  'foundry-coselhas': {
+    name: { en: 'Coselhas Foundry', pt: 'Fundição de Coselhas', ru: 'Литейная в Козельяше' },
+    about: {
+      en: 'The foundry began in July 1946 with ten workers. From 1949 it made ironwork for water pipes and drains. The halls are put at about 1955, and that year has not been checked.',
+      pt: 'A fundição começou em julho de 1946 com dez trabalhadores. Desde 1949 fez peças para as redes de água e esgotos. As naves dão-se como de cerca de 1955, ano que não foi confirmado.',
+      ru: 'Литейная начала работу в июле 1946 года с десятью рабочими. С 1949 года здесь делали детали для водопровода и канализации. Цеха относят примерно к 1955 году, этот год не проверен.',
+    },
+    today: {
+      en: 'In 2012 it was the only factory still at work in the valley. The walls towards the yard are drawn by guess.',
+      pt: 'Em 2012 era a única fábrica ainda a trabalhar no vale. As paredes do pátio estão desenhadas por suposição.',
+      ru: 'В 2012 году это была единственная фабрика долины, которая ещё работала. Стены со стороны двора нарисованы по догадке.',
+    },
+  },
+  'bus-works': {
+    name: { en: 'Bus Workshops', pt: 'Oficinas dos autocarros', ru: 'Автобусные мастерские' },
+    about: {
+      en: 'In 1972 the trolleybuses of the town moved here from the old depot in the Alegria. The trams stayed there, and one night in January 1980 they came in for the last time. This hall is put at 1988, and that year has not been checked.',
+      pt: 'Em 1972 os troleicarros da cidade passaram para aqui, vindos da velha recolha da Alegria. Os elétricos ficaram lá, e numa noite de janeiro de 1980 recolheram pela última vez. Esta nave dá-se como de 1988, ano que não foi confirmado.',
+      ru: 'В 1972 году сюда из старого депо на улице Алегрия перевели городские троллейбусы. Трамваи остались там и в одну январскую ночь 1980 года вернулись в депо в последний раз. Этот цех относят к 1988 году, год не проверен.',
+    },
+    today: {
+      en: 'The buses of the town are kept and mended here. The walls towards the yard are drawn by guess.',
+      pt: 'Aqui se guardam e reparam os autocarros da cidade. As paredes do pátio estão desenhadas por suposição.',
+      ru: 'Здесь стоят и ремонтируются городские автобусы. Стены со стороны двора нарисованы по догадке.',
     },
   },
 };

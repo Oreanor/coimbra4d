@@ -120,7 +120,7 @@ test('unavailable town and terrain leave an incomplete map with no phantom house
     map.showHouses('trust');
     map.drawAside({ zoom: 16 }, null, 1);
     assert.ok(renderer.render.mock.callCount() > 0);
-    assert.equal(map.pick(400, 300), null);
+    assert.equal(map.aim(400, 300), null);
     assert.equal(map.houseEvidenceAt(400, 300), null);
     assert.equal(map.yearsAt(400, 300), null);
   } finally {

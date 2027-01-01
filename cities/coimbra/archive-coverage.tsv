@@ -7,7 +7,7 @@
 Сводные каталоги и архивные описи	Мир	OpenAlex	https://openalex.org/	Цитирования, варианты заглавия и открытые копии	ответ	HTTP 200	нет URL	
 Сводные каталоги и архивные описи	Мир	Crossref	https://search.crossref.org/	Проверка DOI, выпуска и страниц статьи	уточнить	HTTP 503	нет URL	
 Сводные каталоги и архивные описи	Мир	CORE	https://core.ac.uk/	Полнотекстовый поиск по открытым публикациям	ответ	HTTP 200	есть URL	external-links.tsv
-Сводные каталоги и архивные описи	Мир	OpenAIRE Explore	https://explore.openaire.eu/	Связанные публикации, проекты и приложения	ответ	HTTP 200	нет URL	
+Сводные каталоги и архивные описи	Мир	OpenAIRE Explore	https://explore.openaire.eu/	Связанные публикации, проекты и приложения	ответ	HTTP 200	https://explore.openaire.eu/	sites/catalog/facts/world-239j-search.tsv
 Сводные каталоги и архивные описи	Мир	OAPEN	https://library.oapen.org/	Открытые монографии и главы	ответ	HTTP 200	нет URL	
 Сводные каталоги и архивные описи	Мир	Directory of Open Access Books	https://www.doabooks.org/	Книги по истории и археологии	ответ	HTTP 200	нет URL	
 Сводные каталоги и архивные описи	Мир	DOAJ	https://doaj.org/	Статьи в региональных научных журналах	проверка	HTTP 403	есть URL	external-links.tsv
@@ -29,7 +29,7 @@
 Сводные каталоги и архивные описи	Европа	CERL · Material Evidence in Incunabula	https://data.cerl.org/mei/	Провенанс, экслибрисы и перемещения инкунабул	уточнить	нет ответа	нет URL	
 Сводные каталоги и архивные описи	Европа	CENL	https://www.cenl.org/	Национальные библиотеки по странам	ответ	HTTP 200	нет URL	
 Сводные каталоги и архивные описи	Европа	European Holocaust Research Infrastructure · EHRI	https://portal.ehri-project.eu/	Архивы общин и миграций XX века	проверка	HTTP 200	нет URL	
-Сводные каталоги и архивные описи	Европа	Ariadne Portal	https://portal.ariadne-infrastructure.eu/	Отчёты раскопок, находки, археологические наборы	ответ	HTTP 200	нет URL	
+Сводные каталоги и архивные описи	Европа	Ariadne Portal	https://portal.ariadne-infrastructure.eu/	Отчёты раскопок, находки, археологические наборы	ответ	HTTP 200	https://portal.ariadne-infrastructure.eu/	sites/catalog/facts/world-239j-search.tsv
 Сводные каталоги и архивные описи	Европа	OpenEdition Books	https://books.openedition.org/	Главы монографий и сборников	ответ	HTTP 200	есть URL	external-links.tsv
 Сводные каталоги и архивные описи	Ибероамерика	Iberarchivos	https://www.iberarchivos.org/	Проекты оцифровки и названия архивных фондов	ответ	HTTP 200	нет URL	
 Сводные каталоги и архивные описи	Ибероамерика	LA Referencia	https://www.lareferencia.info/	Диссертации и публикации в национальных репозиториях	ответ	HTTP 200	нет URL	
@@ -41,7 +41,7 @@
 Античность и раннее Средневековье	Германия	Heidelberg · EDH	https://edh.ub.uni-heidelberg.de/	Текст надписи, ссылки AE и география находки	проверка	HTTP 200	есть URL	books.json, usage-log.tsv
 Античность и раннее Средневековье	Германия	EDCS · Clauss–Slaby	https://db.edcs.eu/	Латинские надписи, этниконы и сокращённые чтения	уточнить	DNS	нет URL	
 Античность и раннее Средневековье	Германия	Берлинская академия · CIL	https://cil.bbaw.de/	Указатели CIL, эстампажи и уточнения к томам	ответ	HTTP 200	нет URL	
-Античность и раннее Средневековье	Германия	Deutsches Archäologisches Institut · iDAI.objects	https://arachne.dainst.org/	Фотографии архитектуры, находок и экспедиций	проверка	HTTP 200	нет URL	
+Античность и раннее Средневековье	Германия	Deutsches Archäologisches Institut · iDAI.objects	https://arachne.dainst.org/	Фотографии архитектуры, находок и экспедиций	проверка	HTTP 200	https://arachne.dainst.org/	sites/catalog/facts/world-239l-search.tsv
 Античность и раннее Средневековье	Германия	DAI · Zenon	https://zenon.dainst.org/	Археологическая библиография, рецензии и отдельные оттиски	ответ	HTTP 200	нет URL	
 Античность и раннее Средневековье	Германия	DAI · издания	https://publications.dainst.org/	Madrider Mitteilungen и археология полуострова	проверка	HTTP 200	нет URL	
 Античность и раннее Средневековье	Германия	Heidelberg · Propylaeum	https://www.propylaeum.de/	Древняя история, оцифрованные справочники и книги	ответ	HTTP 200	нет URL	
@@ -99,7 +99,7 @@
 Португалия и Испания	Португалия	Universidade de Lisboa · репозиторий	https://repositorio.ulisboa.pt/	Археология, история искусства и диссертации	проверка	HTTP 200	нет URL	
 Португалия и Испания	Португалия	NOVA Lisboa · RUN	https://run.unl.pt/	Медиевистика, археология, диссертации и приложения	проверка	HTTP 200	есть URL	external-links.tsv
 Португалия и Испания	Португалия	Instituto de Estudos Medievais · NOVA	https://iem.fcsh.unl.pt/	Издания источников, картулярии и исследования городов	ответ	HTTP 200	есть URL	books.json, pdf.tsv
-Португалия и Испания	Португалия	Universidade do Porto	https://repositorio-aberto.up.pt/	Архитектура, эпиграфика и историческая география	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv
+Португалия и Испания	Португалия	Universidade do Porto	https://repositorio-aberto.up.pt/	Архитектура, эпиграфика и историческая география	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv, sites/catalog/facts/world-239j-search.tsv
 Португалия и Испания	Португалия	Universidade do Minho	https://repositorium.sdum.uminho.pt/	Городская археология Браги, дорожная сеть и епархии	уточнить	HTTP 503	есть URL	external-links.tsv
 Португалия и Испания	Португалия	Universidade de Évora	https://dspace.uevora.pt/	Лузитания, исламская археология и архитектурное наследие	ответ	HTTP 200	есть URL	external-links.tsv, pdf.tsv, usage-log.tsv
 Португалия и Испания	Португалия	Universidade do Algarve	https://sapientia.ualg.pt/	Гарб аль-Андалус, керамика и порты	проверка	HTTP 200	нет URL	
@@ -109,17 +109,17 @@
 Португалия и Испания	Португалия	Universidade de Coimbra · Estudo Geral	https://estudogeral.uc.pt/	Диссертации и отдельные приложения	уточнить	HTTP 302	есть URL	external-links.tsv, images.tsv, pdf.tsv
 Португалия и Испания	Португалия	Universidade de Coimbra · Alma Mater	https://am.uc.pt/	Рукописи, книги и периодика	уточнить	нет ответа	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv
 Португалия и Испания	Португалия	Universidade de Coimbra · AUC	https://pesquisa.auc.uc.pt/	Капитул, гражданское управление, чертежи и дела	уточнить	HTTP 521	есть URL	external-links.tsv, images.tsv
-Португалия и Испания	Португалия	Universidade de Coimbra · Impactum	https://impactum-journals.uc.pt/	Conimbriga, Biblos, Revista de História da Sociedade e da Cultura	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv
+Португалия и Испания	Португалия	Universidade de Coimbra · Impactum	https://impactum-journals.uc.pt/	Conimbriga, Biblos, Revista de História da Sociedade e da Cultura	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv, sites/catalog/facts/world-239j-search.tsv
 Португалия и Испания	Португалия	RCAAP	https://www.rcaap.pt/	Поиск по университетам и вариантам португальских заглавий	проверка	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv
 Португалия и Испания	Португалия	Gulbenkian · Biblioteca de Arte	https://gulbenkian.pt/biblioteca-arte/	Фототеки архитектуры, художники и личные фонды	ответ	HTTP 200	есть URL	books.json, external-links.tsv, pdf.tsv
-Португалия и Испания	Португалия	Sociedade de Geografia de Lisboa	https://socgeografialisboa.pt/	Бюллетень, карты и экспедиционные собрания	ответ	HTTP 200	нет URL	
+Португалия и Испания	Португалия	Sociedade de Geografia de Lisboa	https://socgeografialisboa.pt/	Бюллетень, карты и экспедиционные собрания	ответ	HTTP 200	https://socgeografialisboa.pt/	sites/catalog/facts/world-239l-search.tsv
 Португалия и Испания	Португалия	Academia das Ciências de Lisboa	https://www.acad-ciencias.pt/	Издания исторических документов, рукописи и переписка	ответ	HTTP 200	нет URL	
 Португалия и Испания	Португалия	Raiz · Museus e Monumentos	https://raiz.museusemonumentos.pt/	Инвентарные номера предметов, изображения и эскизы	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, usage-log.tsv
 Португалия и Испания	Португалия	Arquivo.pt	https://arquivo.pt/	Утраченные страницы и прежние адреса вложений	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv
 Португалия и Испания	Испания	PARES	https://pares.cultura.gob.es/	Archivo Histórico Nacional, Simancas, Indias, королевские фонды и карты	проверка	HTTP 403	нет URL	
 Португалия и Испания	Испания	Biblioteca Nacional de España · BNE Digital	https://guias.bne.es/az/biblioteca-digital-hispanica	Рукописи, гравюры, карты и испанская пресса	ответ	HTTP 200	нет URL	
 Португалия и Испания	Испания	Real Academia de la Historia	https://bibliotecadigital.rah.es/	Colección Salazar y Castro, родословия и копии грамот	уточнить	HTTP 500	нет URL	
-Португалия и Испания	Испания	Biblioteca Virtual del Patrimonio Bibliográfico	https://bvpb.mcu.es/	Провинциальные собрания и старые издания	ответ	HTTP 200	нет URL	
+Португалия и Испания	Испания	Biblioteca Virtual del Patrimonio Bibliográfico	https://bvpb.mcu.es/	Провинциальные собрания и старые издания	ответ	HTTP 200	https://bvpb.mcu.es/	sites/catalog/facts/world-239i-search.tsv
 Португалия и Испания	Испания	Hispana	https://hispana.mcu.es/	Сводная выдача испанских цифровых коллекций	ответ	HTTP 200	нет URL	
 Португалия и Испания	Испания	Biblioteca Virtual de Defensa	https://bibliotecavirtual.defensa.gob.es/	Карты кампаний, крепостные планы и военная печать	ответ	HTTP 200	нет URL	
 Португалия и Испания	Испания	Archivo de Galicia · Galiciana	https://arquivo.galiciana.gal/	Монастыри, частные фонды и описи грамот	ответ	HTTP 200	нет URL	
@@ -145,14 +145,14 @@
 Португалия и Испания	Испания	Universidad de La Rioja · Dialnet	https://dialnet.unirioja.es/	Поиск глав сборников, журналов и диссертаций	ответ	HTTP 200	есть URL	books.json, external-links.tsv, pdf.tsv, usage-log.tsv
 Португалия и Испания	Испания	Institut Cartogràfic i Geològic de Catalunya	https://cartotecadigital.icgc.cat/	Печатные карты, атласы и виды	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv
 Португалия и Испания	Испания	Memòria Digital de Catalunya	https://mdc.csuc.cat/	Фотографические серии и любительские поездки	уточнить	HTTP 503	есть URL	external-links.tsv, images.tsv
-Португалия и Испания	Испания	Instituto del Patrimonio Cultural de España	https://ipce.cultura.gob.es/documentacion/fototeca/	Фототеки архитектуры и реставрации	ответ	HTTP 200	нет URL	
+Португалия и Испания	Испания	Instituto del Patrimonio Cultural de España	https://ipce.cultura.gob.es/documentacion/fototeca/	Фототеки архитектуры и реставрации	ответ	HTTP 200	https://ipce.cultura.gob.es/documentacion/fototeca/	sites/catalog/facts/world-239l-search.tsv
 Западная Европа	Франция	BnF · Gallica	https://gallica.bnf.fr/	Путевые описания, атласы, научные журналы и эстампы	проверка	HTTP 403	есть URL	external-links.tsv, images.tsv
 Западная Европа	Франция	BnF · Archives et manuscrits	https://archivesetmanuscrits.bnf.fr/	Латинские и восточные рукописи, личные архивы	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Catalogue collectif de France	https://ccfr.bnf.fr/	Муниципальные фонды, рукописи и региональные библиотеки	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	FranceArchives	https://francearchives.gouv.fr/	Государственные, департаментские и дипломатические архивы	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Archives nationales	https://www.archives-nationales.culture.gouv.fr/	Переписка, ведомства и карты	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Service historique de la Défense	https://www.servicehistorique.sga.defense.gouv.fr/	Иберийские кампании и инженерные планы	ответ	HTTP 200	нет URL	
-Западная Европа	Франция	INHA · библиотека	https://bibliotheque-numerique.inha.fr/	Архитектурные альбомы и художественные путешествия	ответ	HTTP 200	нет URL	
+Западная Европа	Франция	INHA · библиотека	https://bibliotheque-numerique.inha.fr/	Архитектурные альбомы и художественные путешествия	ответ	HTTP 200	https://bibliotheque-numerique.inha.fr/	sites/catalog/facts/world-239l-search.tsv
 Западная Европа	Франция	POP · Ministère de la Culture	https://pop.culture.gouv.fr/	Фотографические фонды и архитектурные описания	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Persée	https://www.persee.fr/	Научные журналы, отдельные статьи и старые выпуски	ответ	HTTP 200	есть URL	books.json, pdf.tsv, usage-log.tsv
 Западная Европа	Франция	HAL	https://hal.science/	Диссертации и авторские версии исследований	проверка	HTTP 200	нет URL	
@@ -160,23 +160,23 @@
 Западная Европа	Франция	Calames	https://calames.abes.fr/	Рукописи и архивы университетских библиотек	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Sorbonne Université · SorbonNum	https://patrimoine.sorbonne-universite.fr/	Карты, научные путешествия и книги	ответ	HTTP 200	нет URL	
 Западная Европа	Франция	Aix-Marseille · e-Médiathèque MMSH	https://www.mmsh.fr/ressources/archives-de-la-recherche/	Средиземноморье, арабистика и полевые документы	ответ	HTTP 200	нет URL	
-Западная Европа	Франция	Musée Albert-Kahn	https://collections.albert-kahn.hauts-de-seine.fr/	Автохромы и фильмовые серии по стране	ответ	HTTP 200	нет URL	
+Западная Европа	Франция	Musée Albert-Kahn	https://collections.albert-kahn.hauts-de-seine.fr/	Автохромы и фильмовые серии по стране	ответ	HTTP 200	https://collections.albert-kahn.hauts-de-seine.fr/recherche-simple?q=Coimbra	sites/catalog/facts/world-239i-search.tsv
 Западная Европа	Бельгия	KBR	https://www.kbr.be/	Старопечатные издания, карты, гравюры и рукописи	ответ	HTTP 200	нет URL	
 Западная Европа	Бельгия	Archives de l’État	https://agatha.arch.be/	Описи, семейные архивы и дипломатическая история	ответ	HTTP 200	нет URL	
 Западная Европа	Бельгия	Universiteit Gent	https://lib.ugent.be/	Редкие издания и цифровые копии	ответ	HTTP 200	нет URL	
 Западная Европа	Бельгия	KU Leuven · Lirias	https://lirias.kuleuven.be/	Археология и публикации по текстовым корпусам	ответ	HTTP 200	нет URL	
 Западная Европа	Бельгия	Université de Liège · ORBi	https://orbi.uliege.be/	Археология, византинистика и диссертации	ответ	HTTP 200	нет URL	
-Западная Европа	Нидерланды	Nationaal Archief	https://www.nationaalarchief.nl/	Торговля, дипломаты, военные карты, фотография	ответ	HTTP 200	нет URL	
+Западная Европа	Нидерланды	Nationaal Archief	https://www.nationaalarchief.nl/	Торговля, дипломаты, военные карты, фотография	ответ	HTTP 200	https://www.nationaalarchief.nl/	sites/catalog/facts/world-239l-search.tsv
 Западная Европа	Нидерланды	KB · Delpher	https://www.delpher.nl/	Газетные отчёты путешественников и иллюстрированная пресса	ответ	HTTP 200	нет URL	
 Западная Европа	Нидерланды	Universiteit Leiden	https://digitalcollections.universiteitleiden.nl/	Арабские рукописи, карты, эстампы и фотографии	ответ	HTTP 200	нет URL	
 Западная Европа	Нидерланды	Universiteit Utrecht	https://www.uu.nl/en/special-collections	Рукописи, печатные карты и атласы	ответ	HTTP 200	нет URL	
 Западная Европа	Нидерланды	Universiteit van Amsterdam · Allard Pierson	https://allardpierson.nl/	Старинные карты и археологические коллекции	ответ	HTTP 200	нет URL	
 Западная Европа	Нидерланды	Rijksmuseum	https://www.rijksmuseum.nl/	Гравюры и рисунки, листы альбомов	ответ	HTTP 200	есть URL	external-links.tsv
 Западная Европа	Великобритания	British Library	https://www.bl.uk/	Каталоги рукописей, снимков, карт и печатных собраний	ответ	HTTP 200	нет URL	
-Западная Европа	Великобритания	The National Archives · Discovery	https://discovery.nationalarchives.gov.uk/	Foreign Office, War Office, военные карты и фонды графств	ответ	HTTP 200	нет URL	
+Западная Европа	Великобритания	The National Archives · Discovery	https://discovery.nationalarchives.gov.uk/	Foreign Office, War Office, военные карты и фонды графств	ответ	HTTP 200	https://discovery.nationalarchives.gov.uk/	sites/catalog/facts/world-239l-search.tsv
 Западная Европа	Великобритания	Archives Hub	https://archiveshub.jisc.ac.uk/	Поиск университетских и личных архивов	проверка	HTTP 403	нет URL	
 Западная Европа	Великобритания	Jisc Library Hub Discover	https://discover.libraryhub.jisc.ac.uk/	Сводный поиск изданий по библиотекам	проверка	HTTP 403	нет URL	
-Западная Европа	Великобритания	Oxford · Digital Bodleian	https://digital.bodleian.ox.ac.uk/	Рукописи, карты и рисунки	ответ	HTTP 200	нет URL	
+Западная Европа	Великобритания	Oxford · Digital Bodleian	https://digital.bodleian.ox.ac.uk/	Рукописи, карты и рисунки	ответ	HTTP 200	https://digital.bodleian.ox.ac.uk/	sites/catalog/facts/world-239l-search.tsv
 Западная Европа	Великобритания	Oxford · ORA	https://ora.ox.ac.uk/	Диссертации и публикации	ответ	HTTP 200	нет URL	
 Западная Европа	Великобритания	Cambridge Digital Library	https://cudl.lib.cam.ac.uk/	Сканированные рукописи и альбомы	ответ	HTTP 200	нет URL	
 Западная Европа	Великобритания	Cambridge · Apollo	https://www.repository.cam.ac.uk/	Диссертации и исследовательские материалы	уточнить	нет ответа	нет URL	
@@ -231,9 +231,9 @@
 Центральная и Южная Европа	Австрия	Universität Wien · PHAIDRA	https://phaidra.univie.ac.at/	Исследовательские коллекции и труды	проверка	HTTP 200	нет URL	
 Центральная и Южная Европа	Австрия	Albertina	https://sammlungenonline.albertina.at/	Графика, архитектурные рисунки и альбомы	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv
 Центральная и Южная Европа	Швейцария	swisscovery	https://swisscovery.slsp.ch/	Сводный университетский каталог	ответ	HTTP 200	нет URL	
-Центральная и Южная Европа	Швейцария	ETH Zürich · E-Pics	https://ba.e-pics.ethz.ch/	Архив Swissair и частные фотосерии	ответ	HTTP 200	нет URL	
+Центральная и Южная Европа	Швейцария	ETH Zürich · E-Pics	https://ba.e-pics.ethz.ch/	Архив Swissair и частные фотосерии	ответ	HTTP 200	sites/catalog/facts/world-239i-eth.tsv	sites/catalog/facts/world-239i.md
 Центральная и Южная Европа	Швейцария	ETH Zürich · Research Collection	https://www.research-collection.ethz.ch/	Исследования рельефа, обмеры и инженерные работы	ответ	HTTP 200	нет URL	
-Центральная и Южная Европа	Швейцария	e-rara	https://www.e-rara.ch/	Атласы и старопечатные книги	проверка	HTTP 200	нет URL	
+Центральная и Южная Европа	Швейцария	e-rara	https://www.e-rara.ch/	Атласы и старопечатные книги	проверка	HTTP 200	https://doi.org/10.3931/e-rara-142751	sites/catalog/facts/world-239i-search.tsv, sites/catalog/facts/world-239j-search.tsv
 Центральная и Южная Европа	Швейцария	e-manuscripta	https://www.e-manuscripta.ch/	Письма, личные дневники и рисунки	проверка	HTTP 200	нет URL	
 Центральная и Южная Европа	Швейцария	EPFL · Infoscience	https://infoscience.epfl.ch/	Архитектура и история проектирования	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Дания	Det Kgl. Bibliotek	https://www.kb.dk/	Путевые альбомы, фотографии и карты	ответ	HTTP 200	нет URL	
@@ -241,7 +241,7 @@
 Северная и Восточная Европа	Швеция	Riksarkivet	https://sok.riksarkivet.se/	Семейные, военные, дипломатические дела	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Швеция	Uppsala · Alvin	https://www.alvin-portal.org/	Университетские рукописи, рисунки и фотографии	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Швеция	DiVA Portal	https://www.diva-portal.org/	Скандинавские исследования и диссертации	проверка	HTTP 403	нет URL	
-Северная и Восточная Европа	Норвегия	Nasjonalbiblioteket	https://www.nb.no/	Путешествия, газеты и снимки	ответ	HTTP 200	нет URL	
+Северная и Восточная Европа	Норвегия	Nasjonalbiblioteket	https://www.nb.no/	Путешествия, газеты и снимки	ответ	HTTP 200	https://www.nb.no/	sites/catalog/facts/world-239l-search.tsv
 Северная и Восточная Европа	Норвегия	Nasjonalt vitenarkiv · в том числе Universitetet i Oslo	https://nva.sikt.no/	Исследования истории, текстов и культуры	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Скандинавия	DigitaltMuseum	https://digitaltmuseum.org/	Региональные музеи, фотоархивы и серии	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Финляндия	Finna	https://www.finna.fi/	Университетские и музейные коллекции, фильтр изображений	проверка	HTTP 403	нет URL	
@@ -252,7 +252,7 @@
 Северная и Восточная Европа	Польша	Uniwersytet Jagielloński	https://jbc.bj.uj.edu.pl/	Рукописи и старые научные издания	уточнить	нет ответа	нет URL	
 Северная и Восточная Европа	Чехия	Национальная библиотека · Manuscriptorium	https://www.manuscriptorium.com/	Оцифрованные кодексы и описания списков	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Чехия	Univerzita Karlova	https://dspace.cuni.cz/	Медиевистика и романская филология	уточнить	нет ответа	нет URL	
-Северная и Восточная Европа	Венгрия	Hungaricana	https://www.hungaricana.hu/	Фотографии, карты, газеты и архивные описи	ответ	HTTP 200	нет URL	
+Северная и Восточная Европа	Венгрия	Hungaricana	https://www.hungaricana.hu/	Фотографии, карты, газеты и архивные описи	ответ	HTTP 200	https://gallery.hungaricana.hu/en/SzerencsKepeslap/1365896/	sites/catalog/facts/world-239i.md
 Северная и Восточная Европа	Венгрия	Magyar Tudományos Akadémia · REAL	https://real.mtak.hu/	Научные публикации и монографии	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Хорватия	Hrčak	https://hrcak.srce.hr/	Исторические журналы и археология Адриатики	ответ	HTTP 200	нет URL	
 Северная и Восточная Европа	Словения	Digitalna knjižnica Slovenije	https://www.dlib.si/	Европейские путешествия и периодика	ответ	HTTP 200	нет URL	
@@ -268,7 +268,7 @@
 Северная и Восточная Европа	Румыния	Biblioteca Centrală Universitară Cluj	https://dspace.bcucluj.ro/	Оцифрованная пресса, карты и старые книги	ответ	HTTP 200	нет URL	
 США и Канада	США	Library of Congress	https://www.loc.gov/	Карты, фото, путевые записки и стереопары	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv
 США и Канада	США	National Archives · NARA	https://catalog.archives.gov/	Военные карты, аэрофотосъёмка и дипломатия	ответ	HTTP 200	нет URL	
-США и Канада	США	Digital Public Library of America	https://dp.la/	Региональные коллекции и первичные карточки	ответ	HTTP 200	нет URL	
+США и Канада	США	Digital Public Library of America	https://dp.la/	Региональные коллекции и первичные карточки	ответ	HTTP 200	https://dp.la/search?q=Coimbra%20Portugal	sites/catalog/facts/world-239i-search.tsv
 США и Канада	США	Smithsonian	https://collections.si.edu/	Музейные коллекции и полевые фотографии	проверка	HTTP 403	нет URL	
 США и Канада	США	New York Public Library	https://digitalcollections.nypl.org/	Городские виды, графика, карты и открытки	ответ	HTTP 200	нет URL	
 США и Канада	США	Harvard · HOLLIS	https://hollis.harvard.edu/	Редкие книги, архивы и диссертации	ответ	HTTP 200	нет URL	
@@ -282,7 +282,7 @@
 США и Канада	США	Stanford · David Rumsey Map Collection	https://www.davidrumsey.com/	Карты, разборные атласы, виды и картуши	ответ	HTTP 200	есть URL	books.json, external-links.tsv, images.tsv
 США и Канада	США	UC Berkeley · Bancroft Library	https://digicoll.lib.berkeley.edu/	Серии путешественников, негативы и рукописи	уточнить	HTTP 202	есть URL	images.tsv
 США и Канада	США	UCLA Library Digital Collections	https://digital.library.ucla.edu/	Фототеки и специальные собрания	проверка	HTTP 200	нет URL	
-США и Канада	США	University of California · Calisphere	https://calisphere.org/	Keystone-Mast, стереоскопические и музейные серии	ответ	HTTP 200	нет URL	
+США и Канада	США	University of California · Calisphere	https://calisphere.org/	Keystone-Mast, стереоскопические и музейные серии	ответ	HTTP 200	https://calisphere.org/search/?q=Coimbra	sites/catalog/facts/world-239i.md
 США и Канада	США	USC Digital Library	https://digitallibrary.usc.edu/	Слайды архитектуры и семейные фотоархивы	ответ	HTTP 200	нет URL	
 США и Канада	США	Getty Research Institute	https://www.getty.edu/research/	Фотоархив, рисунки, поездки архитекторов	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv
 США и Канада	США	Columbia University · Digital Collections	https://dlc.library.columbia.edu/	Avery, чертежи, виды архитектуры и путешествия	проверка	HTTP 200	нет URL	
@@ -304,7 +304,7 @@
 США и Канада	США	MIT · DSpace	https://dspace.mit.edu/	Архитектура, городское планирование и модели	ответ	HTTP 200	нет URL	
 США и Канада	США	Metropolitan Museum of Art	https://www.metmuseum.org/art/collection	Эстампы, фотографии и средневековые предметы	проверка	HTTP 429	нет URL	
 США и Канада	США	Frick · Digital Collections	https://digitalcollections.frick.org/	История искусства, фотоархив и каталоги	ответ	HTTP 200	нет URL	
-США и Канада	США	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/	Фотоархивы Новой Англии и поездки в Португалию	ответ	HTTP 200	нет URL	
+США и Канада	США	Boston Public Library · Digital Commonwealth	https://www.digitalcommonwealth.org/	Фотоархивы Новой Англии и поездки в Португалию	ответ	HTTP 200	https://www.digitalcommonwealth.org/	sites/catalog/facts/world-239l-search.tsv
 США и Канада	США	Digital Antiquity · tDAR	https://www.tdar.org/	Археологические наборы и отчёты	ответ	HTTP 200	нет URL	
 США и Канада	Канада	Library and Archives Canada	https://library-archives.canada.ca/	Государственные и семейные фонды, фотографии	ответ	HTTP 200	нет URL	
 США и Канада	Канада	Canadiana	https://www.canadiana.ca/	Периодика, опубликованные документы и книги	ответ	HTTP 200	нет URL	
@@ -339,7 +339,7 @@
 Латинская Америка и Карибы	Колумбия	Universidad Nacional de Colombia	https://repositorio.unal.edu.co/	Диссертации и архитектурные исследования	ответ	HTTP 200	нет URL	
 Латинская Америка и Карибы	Перу	Biblioteca Nacional Digital	https://bibliotecadigital.bnp.gob.pe/	Иберийские книги и коллекции	уточнить	нет ответа	нет URL	
 Латинская Америка и Карибы	Уругвай	Universidad de la República · Colibrí	https://www.colibri.udelar.edu.uy/	Гуманитарные и архитектурные исследования	проверка	HTTP 200	нет URL	
-Латинская Америка и Карибы	Карибы	Digital Library of the Caribbean	https://dloc.com/	Путевые записи и диаспора в цифровых коллекциях	ответ	HTTP 200	нет URL	
+Латинская Америка и Карибы	Карибы	Digital Library of the Caribbean	https://dloc.com/	Путевые записи и диаспора в цифровых коллекциях	ответ	HTTP 200	https://dloc.com/	sites/catalog/facts/world-239l-search.tsv
 Северная Африка и Ближний Восток	Марокко	Bibliothèque Nationale du Royaume du Maroc	https://www.bnrm.ma/	Андалусские авторы, рукописи и издательские серии	уточнить	нет ответа	нет URL	
 Северная Африка и Ближний Восток	Марокко	Fondation du Roi Abdul-Aziz Al Saoud · Casablanca	https://www.fondation.org.ma/	Библиография Магриба, аль-Андалус и арабские издания	уточнить	нет ответа	нет URL	
 Северная Африка и Ближний Восток	Марокко	IMIST · Revues marocaines	https://revues.imist.ma/	Статьи, издания источников, исследования Магриба	ответ	HTTP 200	нет URL	
@@ -416,8 +416,8 @@
 Дополнительные фонды по библиографиям и картам	Португалия	Portal do Arqueólogo	https://arqueologia.patrimoniocultural.pt/	Проверить номер раскопа CNS и держателя отчёта	ответ	HTTP 200	есть URL	books.json, usage-log.tsv
 Дополнительные фонды по библиографиям и картам	Португалия	Direção-Geral do Território	https://www.dgterritorio.gov.pt/	Ортофото, рельеф, геодезия и листы карт	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv, pdf.tsv, usage-log.tsv
 Дополнительные фонды по библиографиям и картам	Португалия	SIPA	https://www.monumentos.gov.pt/	Карточки памятников и ссылки на дела DGEMN	уточнить	нет ответа	есть URL	external-links.tsv, images.tsv, usage-log.tsv
-Дополнительные фонды по библиографиям и картам	Португалия	Fundação Mário Soares e Maria Barroso · Casa Comum	https://casacomum.org/	Личные фонды, политическая и студенческая история	ответ	HTTP 200	нет URL	
-Дополнительные фонды по библиографиям и картам	Португалия	RTP Arquivos	https://arquivos.rtp.pt/	Кино и телехроника, улицы и церемонии	ответ	HTTP 200	нет URL	
+Дополнительные фонды по библиографиям и картам	Португалия	Fundação Mário Soares e Maria Barroso · Casa Comum	https://casacomum.org/	Личные фонды, политическая и студенческая история	ответ	HTTP 200	https://casacomum.org/pesqArquivo?termo=Coimbra	sites/catalog/facts/world-239i.md
+Дополнительные фонды по библиографиям и картам	Португалия	RTP Arquivos	https://arquivos.rtp.pt/	Кино и телехроника, улицы и церемонии	ответ	HTTP 200	есть URL	sites/coimbra-timeline/dossiers/year-1960/photos.md
 Дополнительные фонды по библиографиям и картам	Бразилия	Instituto Histórico e Geográfico Brasileiro	https://ihgb.org.br/	Серийные издания, обмен с Португалией	ответ	HTTP 200	нет URL	
 Дополнительные фонды по библиографиям и картам	Испания	Instituto Geográfico Nacional · Ibercarto	https://ibercarto.ign.es/	Картографические собрания Испании и Португалии	ответ	HTTP 200	есть URL	external-links.tsv, images.tsv, pdf.tsv
 Дополнительные фонды по библиографиям и картам	Великобритания	University of Exeter · Lucerna	https://lucerna.exeter.ac.uk/	Проекционные слайды, привязка к серии и лекции	ответ	HTTP 200	есть URL	images.tsv
@@ -426,7 +426,7 @@
 Дополнительные фонды по библиографиям и картам	Великобритания	British Film Institute	https://www.bfi.org.uk/	Архив кино, любительские путешествия и ранние фильмы	ответ	HTTP 200	нет URL	
 Дополнительные фонды по библиографиям и картам	Греция	Aikaterini Laskaridis Foundation · Travelogues	https://travelogues.gr/	Гравюры, альбомы и путешествия до фотографии	ответ	HTTP 200	есть URL	external-links.tsv
 Дополнительные фонды по библиографиям и картам	Франция	INA	https://www.ina.fr/	Кино и телерепортажи о зарубежных поездках	ответ	HTTP 200	нет URL	
-Дополнительные фонды по библиографиям и картам	Италия	Archivio Luce	https://www.archivioluce.com/	Визиты, хроника, серии репортажей	ответ	HTTP 200	нет URL	
+Дополнительные фонды по библиографиям и картам	Италия	Archivio Luce	https://www.archivioluce.com/	Визиты, хроника, серии репортажей	ответ	HTTP 200	https://patrimonio.archivioluce.com/luce-web/search/result.html?query=Coimbra	sites/catalog/facts/world-239i-search.tsv
 Дополнительные фонды по библиографиям и картам	Германия	Deutsches Filminstitut · European Film Gateway	https://www.europeanfilmgateway.eu/	Сводная европейская кинохроника	ответ	HTTP 200	нет URL	
 Дополнительные фонды по библиографиям и картам	США	Library of Congress · Chronicling America	https://www.loc.gov/collections/chronicling-america/	Поиск по историческим газетам и маршрутам путешествий	проверка	HTTP 403	есть URL	external-links.tsv, images.tsv
 Дополнительные фонды по библиографиям и картам	Италия	Archivum Romanum Societatis Iesu	https://www.jesuits.global/arsi/	Провинции ордена, переписка коллегий, ежегодные отчёты	ответ	HTTP 200	нет URL	
@@ -449,3 +449,4 @@
 Дополнительные фонды по библиографиям и картам	Мир	OpenHistoricalMap	https://www.openhistoricalmap.org/	Поиск датированных объектов и ссылок на первоисточники	ответ	HTTP 200	нет URL	
 Дополнительные фонды по библиографиям и картам	Мир	UNESCO Digital Library	https://unesdoc.unesco.org/	Отчёты, охрана наследия и международные обследования	ответ	HTTP 200	нет URL	
 Дополнительные фонды по библиографиям и картам	Мир	UNESCO World Heritage Centre	https://whc.unesco.org/	Номинационные досье, зоны охраны и приложения с картами	ответ	HTTP 200	есть URL	external-links.tsv, pdf.tsv, usage-log.tsv
+Дополнительные фонды по библиографиям и картам	США	Florida Atlantic University · Florence Arquin	https://omeka.hpc.fau.edu/s/arquinslide	Цветные слайды Коимбры 1950-х	ответ	HTTP 200	есть URL	library/coimbra/photos/web/arquin-fau/sources.tsv

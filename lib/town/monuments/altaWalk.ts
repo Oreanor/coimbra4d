@@ -1,4 +1,6 @@
 import { COURT_COLUMNS, PORTICO_LEVEL } from './forumPlan.ts';
+import * as ARTES from './artesPlan.ts';
+import * as JERONIMO from './jeronimoPlan.ts';
 import type { Monument } from '../city.ts';
 import { altaCourts, aroundCourts, pedreiraCourt, reception } from './altaCourts.ts';
 
@@ -17,6 +19,8 @@ const bishops = new Set(['bishops-palace-1592', 'bishops-palace', 'bishops-palac
 /** At pedestrian height. Local axes and levels are the same as in the builders.
  * A gallery has a ceiling. It is not a hole all the way up to the sky.
  * Inner door reveals at modelled portals are inferred, not measurements. */
+/** The portico of the Via Latina along its gallery, and how far its landings reach to either side. */
+export const VIA_LATINA = { cx: 1.75, reach: 9.5 };
 export function altaWalk(m: Monument, year: number): Plan | undefined {
   const { id, size: [w, depth] } = m;
   const courts: Opening[] = [], galleries: Opening[] = [], entrances: Opening[] = [], piers: Box[] = [];
@@ -42,24 +46,24 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
   if (id === 'via-latina') {
     // modernUniversity draws in palace coordinates, origin (3,-94).
     // Only the upper walk has a soffit. The outer stairs are uncovered.
-    galleries.push({box:[-29,-6.5,29,-3.2],level:3.6,ceiling:7.15});
-    const cx=-2;
+    galleries.push({box:[-29,-6.5,29,-3.2],level:3.6,ceiling:7.2});
+    const {cx,reach}=VIA_LATINA;
     court([cx-3,-2.3,cx+3,-.2],1.7);
     piers.push([cx-6.1,-3.2,cx+6.1,-2.3]);
     const span=(sign:number,a:number,b:number,t:number,z:number):Box =>
       [cx+(sign<0?-b:a),t,cx+(sign<0?-a:b),z];
     for (const sign of [-1,1]) {
       for(let j=0;j<11;j++)court(span(sign,3+j*3.6/11,3+(j+1)*3.6/11,-2.3,-.2),1.7+1.9*(j+1)/11);
-      court(span(sign,6.6,8.6,-2.3,-.2),3.6);
-      court(span(sign,6.1,8.6,-3.2,-2.3),3.6);
-      piers.push(span(sign,3,8.6,-.38,-.1),span(sign,8.45,8.6,-3.15,-.2),
+      court(span(sign,6.6,reach,-2.3,-.2),3.6);
+      court(span(sign,6.1,reach,-3.2,-2.3),3.6);
+      piers.push(span(sign,3,reach,-.38,-.1),span(sign,reach-.15,reach,-3.15,-.2),
         span(sign,5.5,6.1,-6.5,-5.95),span(sign,5.5,6.1,-3.65,-2.3));
     }
-    for (const x of [-26.6,26.4]) {
+    for (const x of [-27.4,26]) {
       for(let i=0;i<=20;i++)court([x-1.4,-3.2,x+1.4,-2.9+i*.3375],3.6-i*.18);
       for (const sign of [-1,1]) piers.push([x+sign*1.5-.11,-3.2,x+sign*1.5+.11,3.6]);
     }
-    for (const [a,b] of [[-29,-28],[-25.2,-10.6],[6.6,25],[27.8,29]])piers.push([a,-3.5,b,-3.16]);
+    for (const [a,b] of [[-29,-28.5],[-26.3,cx-reach],[cx+reach,24.9],[27.1,29]])piers.push([a,-3.5,b,-3.16]);
   } else if (id === 'forum-yard') {
     // The cardo gate, open yard, three shallow rises to each shop portico
     // and the four existing steps up to the forum are separate surfaces.
@@ -103,19 +107,24 @@ export function altaWalk(m: Monument, year: number): Plan | undefined {
     const box = altaCourts(id)![0].box;
     const early = id === 'artes';
     court(box, .04);
-    walk(box, 4.1, early ? .14 : .08, early ? 4.55 : 5, 2.95, .24, early ? .35 : .47);
+    if (early) walk(box, 4.1, .14, 4.55, 2.95, .24, .35);
+    else {
+      for (const strip of aroundCourts(grow(box, ARTES.WALK), [{ box, level: .08 }])) galleries.push({ box: strip, level: .08, ceiling: 5 });
+      piers.push(...ARTES.supports(year));
+    }
     door([-1.22,-12.78,1.22,.43], 3.26, .35, early ? .14 : .08);
   } else if (id === 'se-nova-cloister') {
     court(reception, .045);
     const gallery = year >= 1777 && year < 2026;
     if (gallery) walk(reception, 2.8, .125, 5.28, 0, .24, .52);
-    door([-1.18, gallery ? -11.2 : -14, 1.18, .38], 3.5, .42, gallery ? .125 : .045);
+    door([-1.18, gallery ? -12 : -14.8, 1.18, .38], 3.5, .42, gallery ? .125 : .045);
   } else if (id === 'sao-jeronimo' || id === 'sao-jeronimo-1720') {
-    const box = altaCourts(id)![0].box;
-    court(box, .04);
-    walk(box, 2.9, .04, 4.35, 3.3, .22, .53);
-    // The front door opens into the stair hall, beside the south walk.
-    door([-.95,-3.45,.95,.32], 2.84, .2);
+    court(JERONIMO.COURT, .04);
+    for (const strip of [...aroundCourts(JERONIMO.WALK, [{ box: JERONIMO.COURT, level: .04 }]), JERONIMO.LINK])
+      galleries.push({ box: strip, level: .04, ceiling: strip === JERONIMO.LINK ? JERONIMO.DOOR_TOP : 4.35 });
+    piers.push(...JERONIMO.supports());
+    // The front door opens into a hall between the great stair and the walk.
+    door(JERONIMO.DOOR, JERONIMO.DOOR_TOP, .2);
   } else if (id === 'sao-joao-cloister') {
     const box = altaCourts(id)![0].box;
     court(box, .03);

@@ -61,6 +61,12 @@ function streetFace(look:Look,front:Look,offset:number):Look {
       : look.holes(s,i,l)};
 }
 
+/** A block on the edge of the roof. It is seen from behind too. */
+function standing(f:ReturnType<typeof facade>,a:number,b:number,y0:number,y1:number,back:number,d:number) {
+  f.block(a,b,y0,y1,back,d);
+  if (back<-.1) f.kit.quad(f.at(b,y0,back),f.at(a,y0,back),f.at(a,y1,back),f.at(b,y1,back),f.out.clone().negate());
+}
+
 // Couraça 30, CMC inventory A/B/C and O Despertar (2021). The centre
 // of the stepped parapet is slightly west of the polygon midpoint.
 function institute(h:House,look:Look):Look {
@@ -86,7 +92,7 @@ function institute(h:House,look:Look):Look {
       const saved=f.kit.material;
       const strip=(mat:string,u:number,w:number,b:number,t:number,d:number,back=0)=>{
         f.kit.material=mat;
-        f.block(u-w/2,u+w/2,b,t,back,d);
+        standing(f,u-w/2,u+w/2,b,t,back,d);
       };
       strip('wall',centre,6.1,99.64,101.2,.16,-.49);
       strip('wall',centre,3.86,101.2,102.74,.19,-.49);
@@ -219,8 +225,10 @@ function inventoryFront(h:House,look:Look):Look {
           y0:i===3?1.05:i===2 && u>0?.04:.72,pane:'casement'}));
       }
       if (east) { // 111–115
+        // The street climbs eastwards: the last shutter keeps its sill clear of the pavement.
+        const last=light(2.94,.39), lift=Math.max(0,door(2.94).y0+.3-last.y0);
         if (!i) return [light(-2.94,.39),...[door(-1.47),door(0),door(1.47)].map(w=>({...w,colour:'green'})),
-          {...light(2.94,.39),pane:'shutter',colour:'green'}];
+          {...last,y0:last.y0+lift,y1:Math.min(last.y1+lift,floors[0]-.21),pane:'shutter',colour:'green'}];
         if (i===1) return [rail(-1.75),rail(1.75)].map(w=>({...w,grid:[4,6] as const}));
         return [-1.75,1.75].map((u):Hole=>({...light(u),pane:'sash',
           grid:[4,6],rise:i===3?.25:undefined,y1:floors[i]-(i===3?.59:.39)}));
@@ -414,14 +422,15 @@ export function drawCourt13(kit:MeshKit,detail:number,measured:boolean) {
   kit.material=save;
 }
 
-// No. 16. The pale terrace cover rises only 0.16 m/m, compared with
-// 0.50 for the tiles below (25 inliers, DGT 2024). Posts are inferred.
+// No. 16. The raised room at the back lies under grey standing-seam metal
+// (orthophoto 2024). It rises only 0.16 m/m, compared with 0.50 for the
+// tiles below (25 inliers, DGT 2024). Posts and the side walls are inferred.
 function terrace16(kit:MeshKit) {
   const f=facade(kit,-12.42,301.21,.31,.95074);
   const at=(u:number,v:number,t:number)=>f.at(u,92.88-.016*u+.163*v+t,-v);
   const up=new Vector3(0,1,0);
   const strip=(a:number,b:number,t:number)=>{
-    const p=at(a,-.62,t), q=at(b,-.62,t), r=at(b,4.78,t), s=at(a,4.78,t);
+    const p=at(a,-.9,t), q=at(b,-.9,t), r=at(b,4.5,t), s=at(a,4.5,t);
     kit.quad(p,q,r,s,up);
     const down=(v:Vector3)=>v.clone().addScaledVector(up,-.07);
     kit.quad(down(p),down(q),down(r),down(s),new Vector3(0,-1,0));
@@ -429,11 +438,21 @@ function terrace16(kit:MeshKit) {
     kit.quad(p,s,down(s),down(p),new Vector3(-.951,0,.31));
     kit.quad(q,r,down(r),down(q),new Vector3(.951,0,-.31));
   };
-  kit.material='glassRoof';
-  strip(0,3.2,0);
+  kit.material='lead';
+  strip(-.7,3.2,0);
+  for(let i=0;i<=8;i++) strip(-.68+.48*i-.02,-.68+.48*i+.02,.04);
+  // The cheeks go down behind the tiles, so no gap opens above the slope.
+  kit.material='yellow';
+  for(const [u,side] of [[-.66,-1],[3.16,1]] as const){
+    const p=at(u,-.5,-.07), q=at(u,4.3,-.07), out=new Vector3(.951*side,0,-.31*side);
+    const wall=[p,q,q.clone().setY(90.9),p.clone().setY(90.9)] as const;
+    kit.quad(...wall,out); kit.quad(...wall,out.clone().negate());
+  }
+  // The uphill end is closed down to the tiles.
+  const c=at(-.66,4.3,-.07), e=at(3.16,4.3,-.07);
+  kit.quad(c,e,e.clone().setY(90.9),c.clone().setY(90.9),f.out.clone().negate());
   kit.material='ironWhite';
-  for(let i=0;i<=5;i++) strip(.64*i-.023,.64*i+.023,.04);
-  for(const u of [.05,3.15]){
+  for(const u of [-.62,3.12]){
     f.block(u-.04,u+.04,90.88,at(u,-.54,-.05).y,.5,.58);
   }
 
@@ -522,10 +541,10 @@ export function couracaLook(h:House,look:Look):Look {
     let base=90.43;
     for (const [w,y] of [[8.39,90.94],[4.24,91.38],[1.44,91.59]]) {
       f.kit.material='yellow';
-      f.block(-w/2,w/2,base,y,-.32,.04);
+      standing(f,-w/2,w/2,base,y,-.32,.04);
       base=y;
       f.kit.material='stoneAnca';
-      f.block(-w/2-.06,w/2+.06,y-.06,y+.04,-.35,.105);
+      standing(f,-w/2-.06,w/2+.06,y-.06,y+.04,-.35,.105);
     }
     f.kit.material=saved;
   }};

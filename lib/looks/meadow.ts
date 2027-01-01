@@ -80,14 +80,15 @@ const PLAIN_LIGHT = {
   uSunColor: { value: new THREE.Color(0, 0, 0) }, uAmbient: { value: new THREE.Color(0.91 / 0.9, 0.91 / 0.9, 0.91 / 0.9) }, uNight: { value: 0 }, uTileFade: { value: 1 },
   uFogNear: { value: 1e8 }, uFogFar: { value: 2e8 }, uHeadOn: { value: 0 }, uGlowCount: { value: 0 }, uLampOn: { value: 0 }, uClouds: { value: 0 }, uFlightDetail: { value: 0 },
   uShadowParams: { value: new THREE.Vector4(0, 0.2, 0, 0) }, uNearParams: { value: new THREE.Vector4(0, 0.05, 0, 0) }, uMoveParams: { value: new THREE.Vector4(0, 0.07, 0, 0) }, uContactArea: { value: new THREE.Vector3() },
+  uWet: { value: new THREE.Vector2() },
 };
 // In the overhead colour map these lights are always off. Supply their
 // actual uniform values as constants so the driver can omit the shadow,
-// headlight and lamp calculations. Keep the scene material untouched.
+// headlight, lamp and wet street calculations. Keep the scene material untouched.
 function plainGround(source: string) {
   const fixed = new Map<string, number[]>(Object.entries(PLAIN_LIGHT).map(([name, { value }]) =>
     [name, typeof value === 'number' ? [value] : value.toArray()]));
-  return source.replace(/uniform (vec[34]|int|float) (u\w+);/g, (line, type: string, name: string) => {
+  return source.replace(/uniform (vec[234]|int|float) (u\w+);/g, (line, type: string, name: string) => {
     const values = fixed.get(name);
     if (!values) return line;
     return `const ${type} ${name} = ${type}(${values.join(', ')});`;

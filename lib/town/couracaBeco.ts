@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { CompoundRoof, House, P, RoofPlane } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -180,8 +181,8 @@ function fiftySeven(look:Look,r:P[]):Look {
       groups:[[0],[1,2]],panels:[panel(5.58,4.96,.6,.51),panel(5.76,5.75,.53,.72),
         panel(7.86,2.96,.68,.72),panel(10.49,3,.67,.7)]}},
     holes(s,i,l) {
-      if(s.edge===2 && i===1) return look.holes(s,i,l).map(o=>
-        o.u<0 ? {...o,y0:1.28,y1:2.39} : o);
+      // The garden behind lies at 74.4 m, over the eaves (laser of 2024). Only at the west end is there a well, its floor at 67 m (ticket 1089).
+      if(s.edge===2) return look.holes(s,i,l).filter(o=>o.u>2);
       if(s.edge!==0) return look.holes(s,i,l);
       return [-.38,-.16,.073,.378].map((t,j):Hole=>{
         const u=t*l;
@@ -246,8 +247,9 @@ function fiftyOne(look:Look,r:P[]):Look {
   const {p,stack}=westRoof(r);
   return {...common(look,'concrete'),belts:'stone',floors:[3.94,3.2,3.12,3.12],
     roof:{...look.roof,tile:'tile',compound:{
-      slopes:[p(0,.27,74.74),p(0,-7,137.65),p(0,0,73.94)],
-      groups:[[0,1],[2]],caps:[stack(7.65,8.85,79.48)]}},
+      // One pitch up to the north wall, laser of 2024 (ticket 1056): no flat strip behind it.
+      slopes:[[.0969,-.2445,74.904]],
+      groups:[[0]],caps:[stack(7.65,8.85,79.48)]}},
     holes(s,i,l) {
       if(s.edge!==0) return look.holes(s,i,l);
       if(!i) return [{...door(-.333*l,1.22,3.25),pane:'shop',transom:true},
@@ -311,7 +313,7 @@ function thirtyNine(look:Look,r:P[]):Look {
       slopes:[p(0,.5,68.36),p(0,-.55,74.14)],groups:[[0,1]],
       caps:[[1.22,.72,4.52],[5.78,.72,4.52],[3.58,9.6,6.1],[6.05,9.53,6.1]].map(([s,start,end])=>{
         const half=start>end ? -.72 : .82;
-        return {dormer:true,plane:[0,0,70.65],
+        return {dormer:true,gable:.45,plane:[0,0,70.4],
           ring:[at(s+half,start),at(s+half,end),at(s-half,end),at(s-half,start)]};
       })}},
     holes(s,i,l) {
@@ -398,11 +400,11 @@ function nineteen(look:Look,r:P[]):Look {
     }};
 }
 
-const isNineteen=(h:House)=>h.seed===1791255036 && h.floor===55.66 && h.floors===3 &&
+const isNineteen=(h:House)=>h.seed===1791255036 && onFloor(h,55.66) && h.floors===3 &&
   h.outline?.length===5 && h.outline[0][0]===-195.5 && !!h.front && !h.front.profile &&
   !h.lidar && !h.courts && !h.streetWalls;
 const isNine=(h:House)=>h.seed===527429633 && h.floors===5 && h.outline?.length===7 &&
-  (h.floor===49.11 && h.outline[0][0]===-223 || h.floor===49.19 && h.outline[0][0]===-222.9) && !h.lidar && !!h.front && !h.front.profile && !h.courts && !h.streetWalls;
+  (onFloor(h,49.11) && h.outline[0][0]===-223 || onFloor(h,49.19) && h.outline[0][0]===-222.9) && !h.lidar && !!h.front && !h.front.profile && !h.courts && !h.streetWalls;
 
 // Use the same terrace cut for the rendered shell and its opening survey.
 export function portagemPlot(h:House):House {
@@ -459,7 +461,7 @@ function nine(look:Look,r:P[]):Look {
 // are separate. The original maximum is not a continuous ridge.
 export function portagemLower(h:House,look:Look):Look {
   const r=h.outline;
-  if(h.seed!==1145546467 || h.floor!==51.01 || r?.length!==8 || r[0][0]!==-189.1 ||
+  if(h.seed!==1145546467 || !onFloor(h,51.01) || r?.length!==8 || r[0][0]!==-189.1 ||
     h.front || h.lidar?.eaves!==56.1 || h.lidar.ridge!==60.2 ||
     h.lidar.parts || h.lidar.compound || h.lidar.planes || h.streetWalls) return look;
   const {p,at,stack}=westRoof(r);
@@ -596,37 +598,37 @@ export function couracaBeco(h:House,look:Look):Look {
     return {...old,floors,roof:{...old.roof,compound:{...roof,slopes}}};
   }
   if(isNine(h)) return nine(look,r);
-  if(h.seed===1720765770 && h.floor===56.95 && h.floors===5 && r.length===8 && r[0][0]===-180.9)
+  if(h.seed===1720765770 && onFloor(h,56.95) && h.floors===5 && r.length===8 && r[0][0]===-180.9)
     return travessaCorner(look,r);
-  if(h.seed===2047171777 && h.floor===52.13 && h.floors===4 && r.length===4 && r[0][0]===-208.7)
+  if(h.seed===2047171777 && onFloor(h,52.13) && h.floors===4 && r.length===4 && r[0][0]===-208.7)
     return travessaPink(look,r);
-  if(h.seed===1452503443 && h.floor===57.33 && h.floors===3 && r.length===6 && r[0][0]===-166.1)
+  if(h.seed===1452503443 && onFloor(h,57.33) && h.floors===3 && r.length===6 && r[0][0]===-166.1)
     return upperPair(look,r,true);
-  if(h.seed===319393768 && h.floor===56.88 && h.floors===3 && r.length===5 && r[0][0]===-172.3)
+  if(h.seed===319393768 && onFloor(h,56.88) && h.floors===3 && r.length===5 && r[0][0]===-172.3)
     return upperPair(look,r,false);
   if(isNineteen(h))
     return nineteen(look,r);
-  if(h.seed===286717661 && h.floor===53.47 && h.floors===3 && r.length===4 && r[0][0]===-202.8)
+  if(h.seed===286717661 && onFloor(h,53.47) && h.floors===3 && r.length===4 && r[0][0]===-202.8)
     return seventeen(look,r);
-  if(h.seed===402452983 && h.floor===61.17 && h.floors===4 && r.length===6 && r[0][0]===-146.1)
+  if(h.seed===402452983 && onFloor(h,61.17) && h.floors===4 && r.length===6 && r[0][0]===-146.1)
     return fortyThree(look,r);
-  if(h.seed===1384031721 && h.floor===60.16 && h.floors===4 && r.length===7 && r[0][0]===-152.8)
+  if(h.seed===1384031721 && onFloor(h,60.16) && h.floors===4 && r.length===7 && r[0][0]===-152.8)
     return fortyOne(look,r);
   if(r.length===4) {
-    if(h.seed===707973136 && h.floor===61.29 && h.floors===4 && r[0][0]===-131.9) return fiftyOne(look,r);
-    if(h.seed===1001471632 && h.floor===59.52 && h.floors===3 && r[0][0]===-160.1) return thirtyNine(look,r);
-    if(h.seed===1251275457 && h.floor===63.25 && h.floors===3 && r[0][0]===-123.5) return fiftySeven(look,r);
-    if(h.seed===2047161869 && h.floor===64 && h.floors===3 && r[0][0]===-112.7) return fiftyNine(look,r);
-    if(h.seed===243075514 && h.floor===65.27 && h.floors===4 && r[0][0]===-107.1) return sixtyThree(look,r);
-    if(h.seed===1177592334 && h.floor===67.64 && h.floors===4 && r[0][0]===-100.2) return seventyThree(look,r);
+    if(h.seed===707973136 && onFloor(h,61.29) && h.floors===4 && r[0][0]===-131.9) return fiftyOne(look,r);
+    if(h.seed===1001471632 && onFloor(h,59.52) && h.floors===3 && r[0][0]===-160.1) return thirtyNine(look,r);
+    if(h.seed===1251275457 && onFloor(h,63.25) && h.floors===3 && r[0][0]===-123.5) return fiftySeven(look,r);
+    if(h.seed===2047161869 && onFloor(h,64) && h.floors===3 && r[0][0]===-112.7) return fiftyNine(look,r);
+    if(h.seed===243075514 && onFloor(h,65.27) && h.floors===4 && r[0][0]===-107.1) return sixtyThree(look,r);
+    if(h.seed===1177592334 && onFloor(h,67.64) && h.floors===4 && r[0][0]===-100.2) return seventyThree(look,r);
   }
-  if(h.seed===1049714021 && h.floor===77.42 && h.floors===3 && r.length===10 && r[0][0]===-39.1)
+  if(h.seed===1049714021 && onFloor(h,77.42) && h.floors===3 && r.length===10 && r[0][0]===-39.1)
     return ninetyNine(look,r);
-  if(h.seed===328399343 && h.floor===70.45 && h.floors===5 && r.length===8 && r[0][0]===-81)
+  if(h.seed===328399343 && onFloor(h,70.45) && h.floors===5 && r.length===8 && r[0][0]===-81)
     return eightyNine(look,r);
-  if(h.seed===1122405556 && h.floor===68.99 && h.floors===4 && r.length===4 && r[0][0]===-87)
+  if(h.seed===1122405556 && onFloor(h,68.99) && h.floors===4 && r.length===4 && r[0][0]===-87)
     return eightyFive(look,r);
-  if(h.seed===2125700041 && h.floor===74.06 && h.floors===4 && r.length===4 && r[0][0]===-58.7)
+  if(h.seed===2125700041 && onFloor(h,74.06) && h.floors===4 && r.length===4 && r[0][0]===-58.7)
     return palace(look,r);
   return look;
 }

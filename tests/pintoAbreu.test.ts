@@ -18,7 +18,7 @@ const plots=todayOutlines();
 const ground=await groundOf('public/today/dem/14',1450);
 const houses:House[]=setHouses({...city,streets,monuments:[],walls:[],quarters:[
   {...city.quarters[0],outline:[[-1200,570],[-500,570],[-500,1220],[-1200,1220]],plot:[8,14],floors:[3,5],built:0},
-]},2026,ground,[plots[8180],plots[5057],plots[1851],plots[100]]);
+]},2026,ground,[plots[8180],plots[5057],plots[1851],plots[100],plots[6625],plots[2920],plots[6550]]);
 const lots=new Map(houses.map(h=>[h.seed,h]));
 
 test('Abreu retains the small return by the crossing clear of the pavement',()=>{
@@ -118,4 +118,36 @@ test('Abreu 78 retains garage, two hips, sixteen stacks and two stepped balcony 
     }
     if(!detail)assert.equal(mesh.get('lead')!.getAttribute('position').count,4*9*6);
   }
+});
+
+/** The highest face of a house over a place. */
+function over(h:House,x:number,z:number,of?:string){
+  const kit=new MeshKit();
+  buildHouse(kit,h,2026,0,ground);
+  let top=-Infinity;
+  for(const [name,geometry] of kit.finish()){
+    if(of && name!==of) continue;
+    const p=geometry.getAttribute('position'),index=geometry.getIndex(),n=index?index.count:p.count;
+    for(let i=0;i<n;i+=3){
+      const [a,b,c]=[0,1,2].map(j=>index?index.getX(i+j):i+j);
+      const ax=p.getX(a),az=p.getZ(a),ux=p.getX(b)-ax,uz=p.getZ(b)-az,vx=p.getX(c)-ax,vz=p.getZ(c)-az,d=ux*vz-uz*vx;
+      if(Math.abs(d)<1e-6) continue;
+      const s=((x-ax)*vz-(z-az)*vx)/d,t=(ux*(z-az)-uz*(x-ax))/d;
+      if(s>=0 && t>=0 && s+t<=1) top=Math.max(top,p.getY(a)+s*(p.getY(b)-p.getY(a))+t*(p.getY(c)-p.getY(a)));
+    }
+  }
+  return top;
+}
+const near=(a:number,b:number,by=.15)=>assert.ok(Math.abs(a-b)<by,`${a} instead of ${b}`);
+
+test('6625 is the new wide house, 2920 has two levels of tiles, 6550 a low tiled roof',()=>{
+  const wide=lots.get(1966191171)!, steps=lots.get(346324526)!, shed=lots.get(1207172865)!;
+  assert.equal(wide.built,2022);
+  near(over(wide,-861,935),48.2);
+  near(over(wide,-854,937),48.35);
+  near(over(wide,-853.5,932.6),45.2,.02);
+  near(over(steps,-878.5,986),56.7);
+  near(over(steps,-878.5,982.5),55.6,.25);
+  near(over(steps,-876.5,990.4),55.65);
+  near(over(shed,-890.3,1034,'tile'),59.05);
 });

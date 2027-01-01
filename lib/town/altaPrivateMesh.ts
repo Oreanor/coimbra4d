@@ -52,7 +52,11 @@ export function privateEntry(kit:MeshKit,p:PrivatePlan,draw:()=>void){
         wall(l,t,r,t,y-.6,y);
       }
     }
-    kit.material='plaster';flat(y+2.65,DOWN);
+    // The soffit stops with the walls: past them its back would show from above, over the street and in the court.
+    const n0=axis==='z'?Math.max(0,t):t, n1=axis==='z'&&t>=0?end-.28:b;
+    kit.material='plaster';kit.quad(at(l,n0,y+2.65),at(r,n0,y+2.65),at(r,n1,y+2.65),at(l,n1,y+2.65),DOWN);
+    // where the measured court is wider than the wall over it, one looks down on this ceiling
+    kit.quad(at(l,n0,y+2.67),at(r,n0,y+2.67),at(r,n1,y+2.67),at(l,n1,y+2.67),UP);
   }
   kit.material='stone';
   const [a,b,c,d]=p.court.map(([x,z])=>v3(x,level-.005,z));

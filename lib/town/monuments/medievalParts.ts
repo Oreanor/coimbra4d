@@ -125,13 +125,13 @@ export function parapet(f: Facade, u0: number, u1: number, y: number, breast: nu
 export const flat = (kit: MeshKit, [x0, z0, x1, z1]: Box, y: number, up = UP) => kit.quad(v3(x0, y, z0), v3(x1, y, z0), v3(x1, y, z1), v3(x0, y, z1), up);
 
 /** A square tower: rough or dressed walls, a flat top behind merlons or a pointed roof. Returns its faces: front, right, back, left. */
-export function towerBox(kit: MeshKit, b: Box, foot: number, top: number, detail: Detail, o: { teeth?: Teeth | null; breast?: number; roof?: number; over?: number; tile?: string; worn?: number; open?: Rows; skip?: string } = {}) {
+export function towerBox(kit: MeshKit, b: Box, foot: number, top: number, detail: Detail, o: { teeth?: Teeth | null; breast?: number; roof?: number; over?: number; tile?: string; worn?: number; open?: Rows; skip?: string; /** the lowest row of openings in the front alone */ oneDoor?: boolean } = {}) {
   const faces = boxFaces(kit, ...b), wall = kit.material, { teeth: t = TEETH, breast = 0.7, roof = 0, over = 0.35, tile = 'tile', worn = 0, open = [], skip = '' } = o;
   // (from far off a plain box, its teeth in its height)
   if (detail === 2 && !roof && t) { const y = top + breast + t.h * 0.6; for (const [i, { f, half }] of faces.entries()) if (!skip.includes('frbl'[i])) f.panel(-half, half, foot, y, 0); kit.material = 'paving'; flat(kit, b, y); kit.material = wall; return faces; }
   for (const [i, { f, half }] of faces.entries()) {
     kit.material = wall;
-    if (!skip.includes('frbl'[i])) pierced(f, -half, half, foot, top, open.map((r) => r.filter((h) => Math.abs(h.u) + h.half < half - 0.2)), detail);
+    if (!skip.includes('frbl'[i])) pierced(f, -half, half, foot, top, open.map((r, k) => r.filter((h) => Math.abs(h.u) + h.half < half - 0.2 && !(o.oneDoor && i && !k))), detail);
     if (!roof && t) parapet(f, -half, half, top, breast, detail, t, worn);
   }
   if (roof) { kit.material = tile; pyramid(kit, b, top, top + roof, over, detail); } else { kit.material = 'paving'; flat(kit, b, top); }
@@ -168,6 +168,15 @@ export function tiled(kit: MeshKit, [x0, z0, x1, z1]: Box, eaves: number, ridge:
   kit.material = wall;
   for (const [e, a, s] of [[ends[0], a0, -1], [ends[1], a1, 1]] as const) if (e === 'gable') kit.tri(p(a, -half, eaves), p(a, half, eaves), p(a, 0, ridge - 0.02), p(s, 0, 0).sub(p(0, 0, 0)));
   if (detail < 2) { kit.material = 'timber'; for (const s of [-1, 1]) kit.quad(p(s0, s * w, low - thick), p(s1, s * w, low - thick), p(s1, s * half, low - thick + 0.02), p(s0, s * half, low - thick + 0.02), DOWN); }
+  // the roof's edge over a gable: the ends of its tiles, the closed end of the eaves and, near by, the strip under it
+  if (detail < 2) for (const [e, a, back, r] of [[ends[0], s0, a0, -1], [ends[1], s1, a1, 1]] as const) if (e === 'gable') for (const s of [-1, 1]) {
+    const out = p(r, 0, 0).sub(p(0, 0, 0)), inner = eaves - thick, foot = low - thick;
+    kit.material = tile; kit.quad(p(a, s * w, low), p(a, 0, ridge), p(a, 0, ridge - thick), p(a, s * w, foot), out);
+    kit.material = 'timber'; if (inner > foot + 0.03) kit.tri(p(a, s * w, foot), p(a, s * half, inner), p(a, s * half, foot + 0.02), out);
+    if (detail > 0) continue;
+    kit.quad(p(a, s * half, inner), p(a, 0, ridge - thick), p(back, 0, ridge - thick), p(back, s * half, inner), DOWN);
+    if (inner > foot + 0.03) kit.quad(p(a, s * half, inner), p(back, s * half, inner), p(back, s * half, foot + 0.02), p(a, s * half, foot + 0.02), p(0, -s, 0).sub(p(0, 0, 0)));
+  }
   kit.material = keep;
 }
 /** A lean-to roof: its low edge over the box's side `low` ('l', 'r', 'f', 'b'), `y0` there and `y1` at the other; the two ends closed in `wall`. */
@@ -179,7 +188,10 @@ export function leanTo(kit: MeshKit, [x0, z0, x1, z1]: Box, low: 'l' | 'r' | 'f'
   kit.quad(p(a0, lowAt + s * over, y), p(a1, lowAt + s * over, y), p(a1, high, y1), p(a0, high, y1), out.clone().add(UP));
   if (detail < 2) { kit.quad(p(a0, lowAt + s * over, y), p(a1, lowAt + s * over, y), p(a1, lowAt + s * over, y - 0.14), p(a0, lowAt + s * over, y - 0.14), out); kit.material = 'timber'; kit.quad(p(a0, lowAt + s * over, y - 0.14), p(a1, lowAt + s * over, y - 0.14), p(a1, lowAt, y - 0.12), p(a0, lowAt, y - 0.12), DOWN); }
   kit.material = wall;
-  if (ends) for (const [a, t] of [[a0, -1], [a1, 1]] as const) kit.tri(p(a, lowAt, y0), p(a, high, y0), p(a, high, y1), p(t, 0, 0).sub(p(0, 0, 0)));
+  if (ends) for (const [a, t] of [[a0, -1], [a1, 1]] as const) {
+    kit.material = wall; kit.tri(p(a, lowAt, y0), p(a, high, y0), p(a, high, y1), p(t, 0, 0).sub(p(0, 0, 0)));
+    if (detail < 2) { kit.material = 'timber'; const e = a + t * 0.012; kit.quad(p(e, lowAt + s * over, y), p(e, lowAt, y0), p(e, lowAt, y - 0.12), p(e, lowAt + s * over, y - 0.14), p(t, 0, 0).sub(p(0, 0, 0))); }
+  }
   kit.material = keep;
 }
 
@@ -330,12 +342,12 @@ export function bellGable(f: Facade, u: number, w: number, y: number, h: number,
   kit.material = wall;
 }
 /** The bell stage of a tower: an arch or two in each side, a cornice; returns its top. */
-export function belfry(kit: MeshKit, b: Box, y0: number, y1: number, detail: Detail, { arches = 1, flank = arches, w = 1.1, wall = kit.material, trim = 'stoneOld', pointed = false }: { arches?: number; /** in the sides, if not as many */ flank?: number; w?: number; wall?: string; trim?: string; pointed?: boolean } = {}) {
+export function belfry(kit: MeshKit, b: Box, y0: number, y1: number, detail: Detail, { arches = 1, flank = arches, w = 1.1, wall = kit.material, trim = 'stoneOld', pointed = false, bells = true }: { bells?: boolean; arches?: number; /** in the sides, if not as many */ flank?: number; w?: number; wall?: string; trim?: string; pointed?: boolean } = {}) {
   for (const { f, half } of boxFaces(kit, ...b)) {
     kit.material = wall;
     const n = Math.abs(f.out.x) > 0.5 ? flank : arches, hs = Array.from({ length: n }, (_, i) => hole((i - (n - 1) / 2) * half * 0.95, w, y0 + 0.7, y1 - 0.6, pointed ? w * 0.75 : w / 2));
     pierced(f, -half, half, y0, y1, [hs], detail, { depth: 0.6, trim });
-    if (detail === 0) for (const q of hs) { const p = f.at(q.u, 0, -0.45); kit.material = 'iron'; turned(kit, p.x, p.z, [[q.half * 0.7, q.spring - 0.7], [q.half * 0.45, q.spring - 0.1], [0, q.spring + 0.1]], 8); }
+    if (detail === 0 && bells) for (const q of hs) { const p = f.at(q.u, 0, -0.45); kit.material = 'iron'; turned(kit, p.x, p.z, [[q.half * 0.7, q.spring - 0.7], [q.half * 0.45, q.spring - 0.1], [0, q.spring + 0.1]], 8); }
   }
   if (detail < 2) { kit.material = trim; swept(kit, [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], [[0, y1 - 0.4], [0.22, y1 - 0.15], [0.22, y1]]); }
   kit.material = wall;

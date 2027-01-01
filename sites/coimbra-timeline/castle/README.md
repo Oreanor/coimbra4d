@@ -22,7 +22,7 @@ Marks: **D** documented, **R** a scholar's opinion, **M** measured by us, **G** 
 9. **The lower gate stays after the castle.** An arch about 4 m thick over the road east of the great one was the city's gate, with a door, until autumn 1836. In 1777 the road must run under it, on the line of 1772 (`survey.json` no. 42); the app's line passes south of it.
 10. **The second storey of the observatory was never built.** The app draws it too small now (38 x 20.5 m, 7 and 4 arches): make it 56 x 24 m, 13 and 5 arches.
 11. **King Dinis's statue** stands about 6.5 m too far east in the app; base centre [215.6, 120.6].
-12. The picture `alta/c1944-foot-of-the-castle-keep...` has the Colegio dos Militares behind it, not Sao Jeronimo. `coimbra/1873-1874-goullard-town-plan-upper-town-coimbra-46.png` is the plan of 1960.
+12. The picture `alta/c1944-foot-of-the-castle-keep...` has the Colegio dos Militares behind it, not Sao Jeronimo. `coimbra/1960-ascensao-town-plan-upper-town-coimbra-46.png` is the plan of 1960.
 13. The reconstructions by Madeira and by Anjinho and Vilas Boas need their authors' leave.
 14. **Not read yet:** Isabel Anjinho's thesis of 2016 (https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/31013), the main work on these walls. The site checks for a browser; a person can open it. Read it before this goes to the municipality.
 

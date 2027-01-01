@@ -100,6 +100,11 @@ test('reviewed roofs match their plots, survive a second bake and render at all 
         assert.ok(Math.abs(high-68.54)<.01);
         continue;
       }
+      if (h.seed===1004580407) {
+        // Torre Arnado: its plant rooms stand 4.2 m over the roof of the tower in the laser of 2024 (ticket 514).
+        assert.ok(Math.abs(high-73.3)<.05,String(high));
+        continue;
+      }
       assert.ok(Math.abs(high-top)<2.5,h.seed+' at detail '+detail+' reached '+high+' vs '+top);
     }
   }

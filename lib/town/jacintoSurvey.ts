@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, CompoundRoof } from './city.ts';
 import type { Look,Hole } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -25,7 +26,7 @@ function local(r:P[]) {
 
 export function jacintoSurvey(h:House):House {
   const p=plots.get(h.seed);
-  if (!p || h.floor!==p[1] || h.floors!==p[2] || h.lidar?.eaves!==p[3] ||
+  if (!p || !onFloor(h,p[1]) || h.floors!==p[2] || h.lidar?.eaves!==p[3] ||
       h.lidar?.parts || h.lidar?.compound || h.lidar?.planes || h.lidar?.parapets ||
       h.front || h.streetWalls || h.courts || h.towers ||
       JSON.stringify(h.outline)!==JSON.stringify(p[4])) return h;

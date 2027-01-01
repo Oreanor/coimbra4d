@@ -10,7 +10,7 @@ export function habitsOf(year: number) {
   if (year < 1600) return { paved: 0.05, garden: 0.6, vines: 0.25, lawn: 0 };
   if (year < 1850) return { paved: 0.14, garden: 0.62, vines: 0.25, lawn: 0 };
   if (year < 1920) return { paved: 0.4, garden: 0.6, vines: 0.2, lawn: 0.04 };
-  if (year < 1960) return { paved: 0.55, garden: 0.55, vines: 0.12, lawn: 0.15 };
+  if (year <= 1960) return { paved: 0.55, garden: 0.55, vines: 0.12, lawn: 0.15 };
   return { paved: 0.9, garden: 0.34, vines: 0.06, lawn: 0.6 };
 }
 

@@ -1,4 +1,4 @@
-import { backCourse, backPolygon, returnCourse, returnDrop, returnPolygon } from '../lib/town/monuments/seVelhaWalk.ts';
+import { SE_SILL, backCourse, backPolygon, returnCourse, returnDrop, returnPolygon } from '../lib/town/monuments/seVelhaWalk.ts';
 import { collegeLevels } from '../lib/town/monuments/collegeLevels.ts';
 import { unpack } from '../lib/town/unpack.ts';
 import { castleSideLevel, gateBox } from '../lib/town/monuments/alcacovaWalk.ts';
@@ -35,8 +35,9 @@ test('Artes gallery is a floor with individual columns and a low ceiling', () =>
         assert.ok(s.verticalStop(at,92,102,level)<96);
       }
     }
-    assert.ok(s.blocked(toLngLat(-21.54,-55.3+6*38.6/13),91.9,level));
-    assert.ok(!s.blocked(toLngLat(21.3/14,-16.46),91.9,level));
+    // a column of the western side; between two of the southern
+    assert.ok(s.blocked(toLngLat(-21.54,year<1911?-55.3+6*38.6/13:-35.45-2.1),91.9,level));
+    assert.ok(!s.blocked(toLngLat(year<1911?21.3/14:0,-16.46),91.9,level));
   }
 });
 
@@ -163,12 +164,12 @@ test('Via Latina fan, landing, both flights and covered deck are continuous',()=
       assert.equal(s.top(toLngLat(x,z),level),null);
       assert.ok(!s.blocked(toLngLat(x,z),h+1.7,level));
     };
-    for(let i=60;i>=-12;i--)walk(-2,i/10);
-    for(let i=0;i<=75;i++)walk(-2+sign*i/10,-1.2);
-    for(let i=-12;i>=-47;i--)walk(-2+sign*7.5,i/10);
-    for(let i=75;i<=270;i++)walk(-2+sign*i/10,-4.7);
+    for(let i=60;i>=-12;i--)walk(1.75,i/10);
+    for(let i=0;i<=75;i++)walk(1.75+sign*i/10,-1.2);
+    for(let i=-12;i>=-47;i--)walk(1.75+sign*7.5,i/10);
+    for(let i=75;i<=270;i++)walk(1.75+sign*i/10,-4.7);
     assert.equal(floor,93.6);
-    assert.ok(s.verticalStop(toLngLat(-2,-4.7),95,102,level)<97.2);
+    assert.ok(s.verticalStop(toLngLat(1.75,-4.7),95,102,level)<97.2);
   }
 });
 
@@ -176,11 +177,12 @@ test('Packed maps keep two facades along Loureiro, with a way between',async()=>
   for(const folder of ['y1873','y1934','today']){
     const t=await unpack(readFileSync(new URL('../public/'+folder+'/town.json.gz',import.meta.url)));
     const hs=t.houses.filter(h=>[1564685402,1564685403,1656294171].includes(h.seed));
-    assert.equal(hs.length,3);
+    // In 2026 the street goes under one house and round the other (undercroft.ts), as it does on photographs.
+    assert.equal(hs.length,folder==='today'?2:3);
     assert.equal(t.houseEvidence?.length,t.houses.length);
     const evidence=(seed:number)=>t.houseEvidence?.[t.houses.findIndex(h=>h.seed===seed)];
     assert.ok(evidence(1564685402));
-    assert.equal(evidence(1564685403),evidence(1564685402));
+    if(folder!=='today')assert.equal(evidence(1564685403),evidence(1564685402));
     for(const h of hs){
       assert.ok(h.d>1 && h.w>2);
       assert.equal(h.land?.length,h.outline?.length);
@@ -200,11 +202,16 @@ test('The west porch, north nave and transept have distinct returns',()=>{
   assert.equal(se.top(toLngLat(-11.45,-11.2),level),null);
   assert.ok(se.top(toLngLat(-11.45,-33),level)!=null);
   assert.equal(se.top(toLngLat(-5,-1),level),null);
-  assert.equal(se.raisedFloor(0,1.15,59),64.5-.67);
-  assert.equal(se.raisedFloor(0,5.75,59),64.5-3.05);
+  assert.equal(se.raisedFloor(0,1.15,59),SE_SILL-.67);
+  assert.equal(se.raisedFloor(0,5.75,59),SE_SILL-3.05);
   const old=scene('se-velha',1395);
-  assert.equal(old.raisedFloor(0,1.15,64,()=>64),64.5);
+  assert.equal(old.raisedFloor(0,1.15,64,()=>63.7),SE_SILL);
   assert.equal(old.raisedFloor(0,4,64,()=>64),64);
+  // The council's house stood on the north: a parapet there, steps only on the south.
+  assert.ok(old.blocked(toLngLat(-3.3,.8),SE_SILL+1.7,()=>60));
+  assert.equal(old.blocked(toLngLat(0,.8),SE_SILL+1.7,()=>60),false);
+  assert.equal(old.raisedFloor(-4,1.3,60,()=>60),60);
+  assert.ok(old.raisedFloor(4,1.3,60,()=>60)!>62);
 });
 
 test('The episcopal gate faces its own ten treads and keeps both jambs',()=>{
@@ -359,7 +366,7 @@ test('The southern route changes after 1939 and does not pierce the nave support
       assert.equal(s.blocked(toLngLat(x,z),y+1.7,level),false);
       last=y;
     }
-    assert.ok(Math.abs(last-93.52)<.001);
+    assert.ok(Math.abs(last-93.82)<.001);
   }
 });
 
@@ -389,7 +396,7 @@ test('Rua da Alegria meets the water path at the junction without a levelling li
 
 test('Via Latina keeps a paving course below the fan and both side flights',()=>{
   const solids=scene('via-latina',2026);
-  for(const [x,base] of [[-2,5.6],[-26.6,3.5125],[26.4,3.5125]]){
+  for(const [x,base] of [[1.75,5.6],[-27.4,3.5125],[26,3.5125]]){
     let h=89.8;
     for(let i=50;i>=-10;i--){
       const next=solids.raisedFloor(x,base+i/100,89.8)!;
@@ -492,9 +499,42 @@ test('the north castle stair returns to ground at both ends of each lower course
   }
 });
 
-test('Rua da Ilha clears the projecting press entrance and follows its landing',()=>{
+test('Rua da Ilha runs along the flat front of the press and follows its landing',()=>{
   const s=scene('university-press',1934);
-  for(const [x,z] of [[0,1.49],[1.55,1.66],[4,1.28]])assert.ok(s.blocked(toLngLat(x,z),91.7,level));
-  assert.equal(s.blocked(toLngLat(0,2.3),91.7,level),false);
-  assert.equal(s.raisedFloor(0,2.3,90,level),90.3);
+  for(const [x,z] of [[0,-.2],[1.55,-.2],[-15,-.2]])assert.ok(s.blocked(toLngLat(x,z),91.7,level));
+  for(const x of [0,4,-15])assert.equal(s.blocked(toLngLat(x,.9),91.7,level),false);
+  assert.equal(s.raisedFloor(0,.9,90,level),90.3);
+});
+
+test('the council house before the cathedral leaves the west stair and both streets free, and is gone by 1500',()=>{
+  const list=JSON.parse(readFileSync('data/monuments.json','utf8'));
+  const all=(Array.isArray(list)?list:list.monuments).filter((m:{site?:string})=>m.site==='casa-do-vodo');
+  assert.deepEqual(all.map((m:{id:string})=>m.id),['casa-do-vodo','casas-de-goncalo-egee']);
+  const se=(Array.isArray(list)?list:list.monuments).find((m:{id:string})=>m.id==='se-velha'), a=se.turn*Math.PI/180;
+  for(const m of all){
+    assert.ok(m.from<=1185 && m.to<1500);
+    for(const [x,z] of m.outline){
+      const u=(x-se.at[0])*-Math.cos(a)-(z-se.at[1])*Math.sin(a), v=(x-se.at[0])*Math.sin(a)-(z-se.at[1])*Math.cos(a);
+      assert.ok(v>8.2 || Math.abs(u)>3.4,`${m.id} ${x},${z}`);
+      // Rua de Quebra Costas runs from (-158.1, 26.2) to (-151, 21)
+      const t=Math.max(0,Math.min(1,((x+158.1)*7.1-(z-26.2)*5.2)/(7.1**2+5.2**2)));
+      assert.ok(Math.hypot(x+158.1-7.1*t,z-26.2+5.2*t)>1.9,`${m.id} ${x},${z}`);
+    }
+  }
+});
+
+test('the houses of the canons leave the west stair, the street of 1172 before the front and the lane on their north side free',()=>{
+  const read=(f:string)=>{const d=JSON.parse(readFileSync(f,'utf8'));return Array.isArray(d)?d:Object.values(d).find(Array.isArray) as any[];};
+  const list=read('data/monuments.json'), row=list.find(m=>m.id==='casas-dos-conegos'), se=list.find(m=>m.id==='se-velha'), a=se.turn*Math.PI/180;
+  assert.ok(row.from<=1172 && row.to===1498);
+  const ring=row.outline as [number,number][], away=([x,z]:number[])=>Math.min(...ring.map((p,i)=>{
+    const q=ring[(i+1)%4], l=(q[0]-p[0])**2+(q[1]-p[1])**2, t=Math.max(0,Math.min(1,((x-p[0])*(q[0]-p[0])+(z-p[1])*(q[1]-p[1]))/l));
+    return Math.hypot(x-p[0]-t*(q[0]-p[0]),z-p[1]-t*(q[1]-p[1]));}));
+  const at=(u:number,v:number)=>[se.at[0]-Math.cos(a)*u+Math.sin(a)*v,se.at[1]-Math.sin(a)*u-Math.cos(a)*v];
+  // the foot of the middle flight, the outer corner of its south return, the south-west buttress
+  for(const [u,v,free] of [[0,6.6,1.5],[6.1,1.6,2],[10.5,0,1.8]])assert.ok(away(at(u,v))>free,`${u},${v}: ${away(at(u,v))}`);
+  for(const id of ['rua-da-ilha-900','rua-da-ilha-se-1172','beco-da-carqueja-1172']){
+    const s=read('data/streets.json').find(s=>s.id===id);assert.ok(s.from<=1172 && s.to===1400,id);
+    for(let i=0;i+1<s.line.length;i++)for(let t=0;t<=1;t+=.05){const p=[0,1].map(k=>s.line[i][k]*(1-t)+s.line[i+1][k]*t);assert.ok(away(p)>s.width/2,`${id} ${p}: ${away(p)}`);}
+  }
 });

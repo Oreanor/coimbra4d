@@ -1,3 +1,4 @@
+import { onFloor } from '../../lib/town/sameFloor.ts';
 // DGT and CMC. See dossiers/today/rua-carlos-alberto-pinto-de-abreu.
 // Use the lower courtyard datum. The street is above the back eaves.
 const gable=[[-831.2,808.4],[-839.9,809.7],[-837.6,825.7],[-829.4,824.8]];
@@ -30,7 +31,7 @@ export function pintoAbreuRoofs(plots) {
 // and CMC 2021/24. The 2026 street record sees the terrace below the hips.
 export function pintoAbreuPodium(lots) {
   const h=lots.get(1417134467);
-  if (!h || h.floor!==44.05 || h.lidar || h.podium!=null || h.courts || h.streetWalls ||
+  if (!h || !onFloor(h,44.05) || h.lidar || h.podium!=null || h.courts || h.streetWalls ||
       h.front?.bays!==10 || JSON.stringify(h.outline)!=='[[-906,918.7],[-905.1,905.5],[-908.3,901.9],[-909.7,901.9],[-911,900.5],[-899.6,890.5],[-904.7,884.1],[-906.5,885.4],[-910.6,880.4],[-915.6,885],[-920.6,879.5],[-929.7,883.2],[-935.7,903.7],[-935.7,906.9],[-938.9,906.4],[-939.8,924.7],[-935.7,925.1],[-935.2,931],[-933.4,931],[-932.9,926],[-932,930.1],[-924.7,938.8],[-922.4,936.5],[-920.6,938.8],[-919.3,937.9],[-915.1,942.4],[-910.6,938.3],[-908.8,940.2],[-901.9,934.2],[-912.9,922.4],[-911.5,921.5],[-909.7,921.5]]') return;
   const r=h.outline;
   const rectangle=(x,z,angle,top)=> {
@@ -66,6 +67,7 @@ const measured={
   8353: [2,[[-880.5,837.1],[-879.6,844.8],[-877.8,844.4],[-878.7,837.1]]],
   7594: [0,[[-899.2,935.6],[-893.7,935.6],[-894.2,930.6],[-899.2,930.6]]],
   7672: [0,[[-873.6,942],[-874.1,936.5],[-878.2,936.1],[-878.2,942]]],
+  6550: [0,[[-888.2,1038.2],[-888.2,1028.6],[-892.8,1028.6],[-892.8,1038.2]]],
   6625: [3,[[-861.8,930.6],[-861.3,940.2],[-856.8,939.7],[-857.2,930.6]]],
   7634: [1,[[-846.7,927.8],[-847.7,923.7],[-853.1,923.7],[-852.2,928.8]]],
   7329: [1,[[-863.6,866.7],[-862.2,859.4],[-866.3,858.5],[-867.7,865.8]]],
@@ -102,11 +104,11 @@ function fit(plots,id,floors,eaves,ridge,slopes,items={}) {
   const o=plots[id], [edge,ring]=measured[id];
   if (!o || o.front || o.seen || o.cleared || o.edge!=null ||
       JSON.stringify([...o.ring.slice(edge),...o.ring.slice(0,edge)])!==JSON.stringify(ring)) return;
-  const {parts,adjoining,lowerStoreys,blindEdges,sides,...details}=items;
+  const {parts,adjoining,lowerStoreys,blindEdges,sides,rebuilt,face,...details}=items;
   const profile={eaves,ridge,fullDepth:true};
   if (parts) profile.parts=parts;
-  else profile.measured={outline:ring,adjoining,lowerStoreys,roof:{slopes,groups:[slopes.map((_,i)=>i)],...details}};
-  plots[id]={...o,edge,floors,front:{from:2026,profile,blindEdges,...(sides?{sides}:{})}};
+  else profile.measured={outline:rebuilt?.ring ?? ring,adjoining,lowerStoreys,roof:{slopes,groups:[slopes.map((_,i)=>i)],...details}};
+  plots[id]={...o,...(rebuilt && {...rebuilt,edge:0}),...(!rebuilt && {edge}),floors,front:{from:2026,profile,blindEdges,...face,...(sides?{sides}:{})}};
 }
 
 function frame(id) {
@@ -171,7 +173,33 @@ function survey(plots) {
   fit(plots,8353,1,45.17,45.78,[[-.2797,.028,45.75]]);
   fit(plots,7594,1,48.04,48.19,[[-.0018,.0215,48.17]]);
   fit(plots,7672,1,41.85,43.36,[[-.4446,-.008,41.84],[-.0223,.3129,43.76]]);
-  fit(plots,6625,3,47.73,50.16,[[.4502,.013,47.7515]]);
+  // A ruin in 2021, a new house in 2024, twice as wide as the old plot: two pitches behind a
+  // white parapet, with a small terrace cut into each. The parapet is taken as 0.25 m.
+  {
+    const ring=[[-863.3,930.7],[-863.3,942.1],[-851.2,940.9],[-852.2,929.4]];
+    const west=[.4496,.0113,47.083], east=[-.4573,.0442,52.309], up=([a,b,y])=>[a,b,y+.25];
+    const rim=(plane,...ring)=>({ring,plane:up(plane),finish:'white'});
+    const top=[-857.63,930.19], topIn=[-857.61,930.54], foot=[-857.17,941.49], footIn=[-857.19,941.14];
+    fit(plots,6625,3,47.08,50.1,[west,east],{rebuilt:{ring,built:2022,age:[2021,2024,'A'],old:false},
+      // Nothing stands out from the walls in the laser survey: no balconies. The openings are assumed.
+      face:{ground:'dww',rows:['www','www'],pane:'plain'},sides:{2:{ground:'www',rows:['www','www']}},caps:[
+      rim(west,ring[0],ring[1],[-862.95,941.71],[-862.95,931.02]),
+      rim(west,ring[1],foot,footIn,[-862.95,941.71]), rim(east,foot,ring[2],[-851.58,940.59],footIn),
+      rim(east,ring[2],ring[3],[-852.52,929.78],[-851.58,940.59]),
+      rim(east,ring[3],top,topIn,[-852.52,929.78]), rim(west,top,ring[0],[-862.95,931.02],topIn),
+      {sunken:true,plane:[0,0,45.2],finish:'white',ring:[[-854.7,931.9],[-854.7,933.4],[-852.4,933.4],[-852.4,931.9]]},
+      {sunken:true,plane:[0,0,45.2],finish:'white',ring:[[-862.8,939.7],[-862.8,941],[-860.8,941],[-860.8,939.7]]},
+      rim(east,[-855,931.6],[-855,933.7],[-854.7,933.7],[-854.7,931.6]),
+      rim(east,[-854.7,933.4],[-854.7,933.7],[-852.4,933.7],[-852.4,933.4]),
+      rim(east,[-854.7,931.6],[-854.7,931.9],[-852.4,931.9],[-852.4,931.6]),
+      rim(west,[-860.8,939.4],[-860.8,941.3],[-860.5,941.3],[-860.5,939.4]),
+      rim(west,[-862.8,939.4],[-862.8,939.7],[-860.8,939.7],[-860.8,939.4]),
+      rim(west,[-862.8,941],[-862.8,941.3],[-860.8,941.3],[-860.8,941])]});
+  }
+  // Tiles seen in 2021 and 2024. The returns from it are not classed as building: 59.0-59.2 m,
+  // level with the bank behind, so the way in is from the lower ground to the east.
+  fit(plots,6550,1,58.95,59.2,[[-.06,0,58.95]],{rebuilt:{ring:[[-888.6,1038.7],[-888.6,1030],[-892,1030],[-892,1038.7]]},
+    face:{ground:'d',rows:[]},finish:'tile'});
   fit(plots,7634,1,37.78,38.14,[[.0279,-.0178,38.01]]);
   fit(plots,7329,1,39.16,40.29,[[-.3345,-.0715,39.17],[.2717,.0588,40.85]]);
   fit(plots,7537,2,43.12,44.4,[[-.296,.0597,44.595],[.3421,.0239,43.59]]);
@@ -261,10 +289,17 @@ function survey(plots) {
   fit(plots,1011,4,52.26,55.53,[[.4987,-.0071,58.82],[-.4605,.0103,52.34],
     south.slope(.49,0,53.35),south.slope(-.49,0,65.35)],
     {caps:[stack(-886.59,950.04,54.78,.78),stack(-886.6,957.89,54.74,.78)]});
-  const corner=frame(2920);
-  fit(plots,2920,4,54.03,57.56,[corner.slope(.39,0,54.89),corner.slope(-.42,0,59.96),
-    corner.slope(0,.41,54.57),corner.slope(0,-.43,59.73)],
-    {caps:[stack(-880.69,980.36,57.24,.71),stack(-879.96,984.01,58.69,.55)]});
+  // The top storey stands over the lower hips at its northeastern and southern sides. The wing to
+  // the southeast has a ridge of its own across the main one (laser and photograph of 2024).
+  const ridge=[[-881.3,988.5],[-881.05,984.9]], tiled=(plane,...ring)=>({ring,plane,finish:'tile'});
+  fit(plots,2920,4,54.03,57.4,[[.5397,-.1031,60.651],[-.06,-.5,54.84],[-.5901,.0959,53.375],[.0142,.6427,62.119],
+    [-.0988,.3407,56.046],[-.5357,.0921,54.429]],
+    {groups:[[0,1,2,3],[0,1,4,5]],caps:[
+      tiled([.2573,-.0356,59.019],...ridge,[-885.2,982],[-884.9,989]),
+      tiled([.0261,.3188,59.976],ridge[1],[-880.6,980.7],[-885.4,980.9],[-885.2,982]),
+      tiled([-.2249,.0363,55.825],[-877,988.2],[-877.5,984.4],ridge[1],ridge[0]),
+      stack(-881.15,981.2,57.7,.71),
+      {ring:[[-885.9,979.6],[-885.9,980.4],[-884.4,980.4],[-884.4,979.6]],plane:[0,0,57.5],chimney:true}]});
   fit(plots,2397,4,59.67,63.26,[[-.3692,.0116,60.46],[.5354,-.0479,66.81]],
     {adjoining:[{edge:1,start:0,end:7.31,top:59.2},{edge:5,start:0,end:1.9,top:61.5}],
       caps:[stack(-874.4,1033.14,62.12,.59)],

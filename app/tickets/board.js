@@ -127,6 +127,21 @@ function showDetail(t,plan,board){
 }
 
 let openBranches=new Set();
+// The board holds every house of the town: a closed branch waits in a template and joins the page only when it is opened.
+const folded=(html,open)=>open?html:'<template>'+html+'</template>';
+function unfold(branch){
+  const rest=branch.querySelector(':scope > template');
+  if(rest)rest.replaceWith(rest.content);
+}
+function linkTo(href){
+  for(;;){
+    const link=tree.querySelector('a[href="'+href+'"]');
+    const holds=link?null:[...tree.querySelectorAll('template')].find(t=>t.innerHTML.includes('href="'+href+'"'));
+    if(!holds)return link;
+    unfold(holds.parentElement);
+  }
+}
+tree.addEventListener('toggle',e=>{if(e.target.open)unfold(e.target)},true);
 function drawTree(expand){
   if(!tree.hasAttribute('data-filtered')){
     openBranches=new Set([...tree.querySelectorAll('details[open]')].map(d=>d.dataset.key));
@@ -134,8 +149,9 @@ function drawTree(expand){
   tree.toggleAttribute('data-filtered',expand);
   const branch=(key,title,list,body,plan=false)=>{
     const info=(plan?'В плане · '+leaves(list).length:ready(progress(list)))+(count(list)?' · домов '+count(list):'');
-    return '<details data-key="'+key+'" '+(expand||openBranches.has(key)?'open':'')+'><summary title="'+info+'">'+
-      icon('folder')+title+'<small>'+leaves(list).length+'</small></summary>'+body+'</details>';
+    const open=expand||openBranches.has(key);
+    return '<details data-key="'+key+'" '+(open?'open':'')+'><summary title="'+info+'">'+
+      icon('folder')+title+'<small>'+leaves(list).length+'</small></summary>'+folded(body,open)+'</details>';
   };
   tree.innerHTML=Object.entries(phases).map(([key,title])=>{
     const plan=key==='control'&&!second;
@@ -155,10 +171,10 @@ function drawTree(expand){
       const node=t=>{
         const children=plan?[]:childrenOf(t,rows);
         if(!children.length)return link(t);
-        const name='ticket-'+t.id, sum=progress(family(t));
-        return '<details class="family" data-key="'+name+'" '+(expand||openBranches.has(name)?'open':'')+'><summary>'+link(t)+
+        const name='ticket-'+t.id, sum=progress(family(t)), open=expand||openBranches.has(name);
+        return '<details class="family" data-key="'+name+'" '+(open?'open':'')+'><summary>'+link(t)+
           '<small title="'+ready(sum)+'">'+sum.done+'/'+sum.total+'</small></summary>'+
-          '<div class="children">'+children.map(node).join('')+'</div></details>';
+          folded('<div class="children">'+children.map(node).join('')+'</div>',open)+'</details>';
       };
       const links=list.map(node).join('');
       const all=plan?list:list.flatMap(t=>family(t,rows));
@@ -218,7 +234,7 @@ function view(){
   $('split').append(detail);
   $('split').classList.toggle('reading',!!match);
   tree.querySelector('[aria-current]')?.removeAttribute('aria-current');
-  const link=tree.querySelector('a[href="#'+(plan?'plan':'ticket')+'-'+selected?.id+'"]');
+  const link=linkTo('#'+(plan?'plan':'ticket')+'-'+selected?.id);
   if(link){
     for(let d=link.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
     link.setAttribute('aria-current','true');

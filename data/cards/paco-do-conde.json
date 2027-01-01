@@ -12,10 +12,11 @@
   "Recolhimento do Paço do Conde"
  ],
  "at": [
-  -8.4304,
-  40.2095
+  -8.43025,
+  40.20929
  ],
  "atSure": "about",
+ "of": ["paco-do-conde", "paco-do-conde-west", "paco-do-conde-east", "marechal"],
  "stands": "altered",
  "from": 1390,
  "short": {

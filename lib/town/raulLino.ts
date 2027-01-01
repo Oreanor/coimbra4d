@@ -3,6 +3,7 @@ import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House } from './city.ts';
+import { like1934 } from './like1934.ts';
 
 /**
  * Two houses by Raul Lino in the Bairro de Santa Cruz, off the photographs in Anacleto 2016 (figs. 29 and 26), the orthophoto
@@ -10,7 +11,7 @@ import type { Ground, House } from './city.ts';
  * What no photograph shows, the backs and most of the flanks, is plain. Dossier: sites/coimbra-timeline/dossiers/today/raul-lino/README.md
  */
 const CAETANO = 2125290965, PIMENTA = 1890770428;
-export const isRaulLino = (h: House, year: number) => (h.seed === CAETANO && h.outline?.length === 12 || h.seed === PIMENTA && h.outline?.length === 9) && (year === 2026 || year === 1934);
+export const isRaulLino = (h: House, year: number) => (h.seed === CAETANO && h.outline?.length === 12 || h.seed === PIMENTA && h.outline?.length === 9) && (year === 2026 || like1934(year));
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 type P3 = [number, number, number];
@@ -18,7 +19,7 @@ type XZ = [number, number];
 const vec = ([x, y, z]: P3) => v3(x, y, z);
 
 export function raulLino(kit: MeshKit, h: House, year: number, detail: Detail, ground?: Ground) {
-  if (h.seed === CAETANO) caetano(kit, detail); else { pimenta(kit, year, detail); if (ground) railing(kit, ground, detail); }
+  if (h.seed === CAETANO) caetano(kit, year, detail); else { pimenta(kit, year, detail); if (ground) railing(kit, year, ground, detail); }
 }
 
 /** The face from `a` to `b`, left to right as seen from outside. */
@@ -70,14 +71,21 @@ function glazed(kit: MeshKit, f: Facade, u0: number, u1: number, y0: number, y1:
 }
 
 // ---------------------------------------------------------------- Caetano da Silva, 1908
-function caetano(kit: MeshKit, detail: Detail) {
+function caetano(kit: MeshKit, year: number, detail: Detail) {
   // u from the south end of the front (left from the street), d into the plot
   const at = (u: number, d: number): XZ => [495.2 + .073 * u - .9973 * d, 83.7 - .9973 * u - .073 * d], p = (u: number, d: number, y: number): P3 => { const [x, z] = at(u, d); return [x, y, z]; };
   const L = 12.33, W = 3.2, FOOT = 69.8, TOP = 82.55, S = L / 2;
   const { f } = side(kit, at(0, 0), at(L, 0)), n = detail === 0 ? 12 : 6;
   const groups = [[4.78, 5.92, 7.02], [8.98, 10.03, 11.08]].map((g) => g.map((u) => u - S)), a = W - S;
   // the tall block: low windows, windows, tiles, triple windows
-  glazed(kit, f, a, S, FOOT, 74.55, groups.flat().map((u) => flat(u, .33, 73.2, 74)), detail);
+  // six lights of the cellar, three and three under one flat arch: the outer ones have a slanting head (off the view of June 2026)
+  const cellar = [[4.56, 73.4, 73.6], [5.66, 73.66, 73.66], [6.78, 73.6, 73.4], [8.98, 73.4, 73.6], [10.12, 73.66, 73.66], [11.28, 73.6, 73.4]].map(([u, l, r]) => ({ u: u - S, half: .44, l, r, top: Math.max(l, r) }));
+  glazed(kit, f, a, S, FOOT, 74.55, cellar.map((o) => flat(o.u, o.half, 72.8, o.top)), detail);
+  for (const { u, half, l, r, top } of cellar) if (l !== r) {
+    const slant = (up0: number, up1: number, d: number) => kit.quad(f.at(u - half, l + up0, d), f.at(u + half, r + up0, d), f.at(u + half, Math.min(top + .01, r + up1), d), f.at(u - half, Math.min(top + .01, l + up1), d), f.out);
+    kit.material = 'limeOld'; slant(0, 1, .005); kit.material = 'doorGreen'; if (detail < 2) slant(-.07, 0, .004);
+  }
+  if (detail < 2) { kit.material = 'limeCream'; for (const [u0, u1] of [[4, 7.35], [8.4, 11.85]]) f.block(u0 - S, u1 - S, 72.66, 72.8, 0, .1); }
   glazed(kit, f, a, S, 74.55, 78.35, groups.flat().map((u) => flat(u, .4, 75, 76.75)), detail);
   glazed(kit, f, a, S, 78.35, TOP, groups.flatMap(([l, m, r]) => [flat(l, .37, 79.35, 80.8), { u: m, half: .39, y0: 79.35, spring: 81.05, rise: .39 }, flat(r, .37, 79.35, 80.8)]), detail);
   if (detail < 2) {
@@ -101,10 +109,21 @@ function caetano(kit: MeshKit, detail: Detail) {
   // the low wing over the gateway: an arch, a flat wall, a room with a row of windows between short columns
   glazed(kit, f, -S, a, 75.9, 78.25, [flat(1.02 - S, .5, 76.6, 77.85), flat(2.3 - S, .5, 76.6, 77.85)], detail);
   kit.material = 'limeOld';
-  const gate: Opening = { u: 1.5 - S, half: 1.05, y0: FOOT, spring: 73.95, rise: .75 };
-  if (detail === 2) { f.panel(-S, a, FOOT, 75.9, 0); kit.material = 'dark'; f.panel(gate.u - 1.05, gate.u + 1.05, FOOT, 74.4, .03); }
+  const gate: Opening = { u: 1.54 - S, half: .9, y0: FOOT, spring: 74.45, rise: .6 };
+  if (detail === 2) { f.panel(-S, a, FOOT, 75.9, 0); kit.material = 'dark'; f.panel(gate.u - .9, gate.u + .9, FOOT, 74.8, .03); }
   else {
-    f.wall(-S, a, FOOT, 75.9, [gate], n, { depth: 1.6, reveal: 'limeOld' }); kit.material = 'doorGreen'; f.fill(gate, -1.6, n);
+    f.wall(-S, a, FOOT, 75.9, [gate], n, { depth: 1.6, reveal: 'limeOld' }); kit.material = year === 2026 ? 'limeOld' : 'doorGreen'; f.fill(gate, -1.6, n);
+    if (year === 2026) {
+      // the porch has a door on the left; its gate and the one of the stair beside the house are of wrought iron
+      kit.material = 'doorGreen'; f.block(gate.u - .85, gate.u - .05, FOOT, 74.55, -1.6, -1.52); kit.material = 'glass'; f.panel(gate.u - .72, gate.u - .18, 73.2, 74.35, -1.51);
+      kit.material = 'iron';
+      for (const [u0, u1, lo, hi] of [[gate.u - .88, gate.u + .88, 72.2, 73.65], [-1.12 - S, -.06 - S, 72.25, 73.55]]) {
+        const count = Math.round((u1 - u0) / (detail ? .35 : .11)), mid = (u0 + u1) / 2;
+        for (let i = 0; i <= count; i++) { const u = u0 + (u1 - u0) * i / count; f.block(u - .01, u + .01, lo, hi + .2 * (1 - Math.cos(Math.PI * (u - mid) / (u1 - u0))), -.12, -.1); }
+        for (const y of [lo + .1, lo + .75, hi - .15]) f.block(u0, u1, y - .015, y + .015, -.125, -.095); f.block(mid - .03, mid + .03, lo, hi + .05, -.13, -.09);
+      }
+      kit.material = 'stone'; for (let i = 0; i < 14; i++) f.block(-1.15 - S, -.02 - S, 71.6, 72.3 + i * .17, -.75 - i * .29, -.46 - i * .29);
+    }
     kit.material = 'limeOld'; f.block(-S, a, 75.8, 75.98, 0, .1); f.block(-S, a, 76.42, 76.58, 0, .08);
     for (const u of [.32, 1.66, 2.96]) { f.block(u - .11 - S, u + .11 - S, 76.58, 77.75, 0, .09); f.block(u - .16 - S, u + .16 - S, 77.75, 77.95, 0, .14); }
   }
@@ -253,19 +272,20 @@ function porch(kit: MeshKit, detail: Detail) {
   if (detail === 0) { spike(kit, top[0], top[1] - .06, top[2], .1, .35); horn(kit, e[0][0], y, e[0][2], -1, -1, 0); horn(kit, e[1][0], y, e[1][2], 1, -1, 0); }
 }
 
-/** The garden wall on the street: dark stone, four piers, iron rails and the gate by the east corner. */
-function railing(kit: MeshKit, ground: Ground, detail: Detail) {
+/** The garden wall on the street: dark stone, four piers, iron rails and the gate by the east corner. By June 2026 its wall is cream and level, the iron all rust (Street View 40.2080821,-8.4187755). */
+function railing(kit: MeshKit, year: number, ground: Ground, detail: Detail) {
+  const now = year === 2026;
   const z = 121, posts = [566.8, 572.4, 578.4, 580, 582];
   const box = (xa: number, xb: number, ya: number, yb: number, w: number) => kit.box((xa + xb) / 2, z, ya, yb, (xb - xa) / 2, w);
   for (let i = 0; i < posts.length; i++) {
-    const x = posts[i], big = i === 2 || i === 3, y = ground(x, z - .3), w = big ? .32 : .22, top = Math.max(83.35, y + 1) + (big ? 1.35 : .85);
-    kit.material = 'limeDark'; box(x - w, x + w, y - .8, top, w); box(x - w - .12, x + w + .12, top, top + .22, w + .12); if (big) box(x - w + .06, x + w - .06, top + .22, top + .5, w - .06);
+    const x = posts[i], big = i === 2 || i === 3, y = ground(x, z - .3), w = big ? .32 : .22, top = now ? 85.1 + (big ? .25 : 0) : Math.max(83.35, y + 1) + (big ? 1.35 : .85);
+    kit.material = now ? 'stoneDark' : 'limeDark'; box(x - w, x + w, y - .8, top, w); box(x - w - .12, x + w + .12, top, top + .22, w + .12); if (big) box(x - w + .06, x + w - .06, top + .22, top + .5, w - .06);
     if (i + 1 === posts.length) break;
-    const n = posts[i + 1], gate = i === 2, a = x + w, b = n - (i + 1 === 2 || i + 1 === 3 ? .32 : .22), low = Math.min(y, ground(n, z - .3)) - .8, crest = Math.max(83.35, ground((a + b) / 2, z) + .85);
-    if (!gate) box(a, b, low, crest, .18);
+    const n = posts[i + 1], gate = i === 2, a = x + w, b = n - (i + 1 === 2 || i + 1 === 3 ? .32 : .22), low = Math.min(y, ground(n, z - .3)) - .8, crest = now ? 84.2 : Math.max(83.35, ground((a + b) / 2, z) + .85);
+    if (!gate) { if (now) { kit.material = 'limeCream'; box(a, b, low, crest - .1, .18); kit.material = 'stoneDark'; box(a, b, crest - .1, crest, .22); } else box(a, b, low, crest, .18); }
     if (detail === 2) continue;
-    kit.material = 'iron';
-    const y0 = gate ? Math.max(y, ground(n, z)) + .1 : crest + .06, y1 = gate ? y0 + 2.1 : crest + .95;
+    kit.material = now ? 'terracottaBrown' : 'iron';
+    const y0 = gate ? Math.max(y, ground(n, z)) + .1 : crest + .06, y1 = gate ? y0 + 2.1 : crest + (now ? .8 : .95);
     for (const v of gate ? [y0, y0 + .8, y1 - .1] : [y0, y1 - .14]) box(a, b, v, v + .04, .022);
     if (detail === 0) { const c = Math.floor((b - a) / (gate ? .17 : .22)); for (let j = 1; j < c; j++) { const u = a + (b - a) * j / c; box(u - .012, u + .012, y0, y1 + (j % 2 ? .12 : 0), .012); } }
   }

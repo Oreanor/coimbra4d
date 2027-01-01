@@ -1,5 +1,7 @@
 import { gardenSteps, portal, routes, threshold } from './cruzAccess.ts';
 import { gateWalks, mangaWalks, onWalk, WALK_DEPTH } from './cruzArcades.ts';
+import type { P } from '../city.ts';
+import type { GroundCut } from '../groundCut.ts';
 
 // Metres from the forum, then the common Santa Cruz frame (medievalVolumes).
 const a = 261.25 * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a);
@@ -20,6 +22,8 @@ const courts = [
   [1535, 1888, -43, -118.9, -4.1, -83.5, 24.075],
   [1888, 1935, -38.85, -118.9, -4.1, -83.5, 24.075],
   [1888, 1935, -40.55, -118.9, -38.85, -116.8, 24.075],
+  // the terrace of the garden alone: the ground round it lies level with it (24.0 m by the laser)
+  [1957, 3000, -34.9, -114.8, -12.3, -87.8, 24.075],
   ...[...gateWalks, ...mangaWalks].map(a => {
     const b = a.edge + a.outward * WALK_DEPTH;
     const u = Math.min(a.edge, b), v = Math.max(a.edge, b);
@@ -33,15 +37,9 @@ export function cruzInterior(east: number, south: number, year: number) {
   const [x,z] = cruzLocal(east,south);
   return courts.some(([from,to,l,t,r,b]) => year >= from && year < to && x >= l && x <= r && z >= t && z <= b);
 }
-export const cruzGroundClip = `
-  if (uCourtYear >= 1160.0 && vWorld.y > 19.2) {
-    vec2 deltaCruz = place - FORUM_AT + vec2(277.1, 201.8);
-    if (abs(deltaCruz.x - 64.0) < 70.0 && abs(deltaCruz.y + 32.0) < 42.0) {
-      vec2 c = vec2(dot(deltaCruz, vec2(${oz}, ${-ox})), dot(deltaCruz, vec2(${ox}, ${oz})));
-      ${courts.map(([from,to,l,t,r,b,h]) => `if (uCourtYear >= ${from}.0 && uCourtYear < ${to}.0 && vWorld.y >= ${(h-.02).toFixed(3)}
-        && c.x >= ${(l-.12).toFixed(3)} && c.x <= ${(r+.12).toFixed(3)} && c.y >= ${(t-.12).toFixed(3)} && c.y <= ${(b+.12).toFixed(3)}) discard;`).join('\n')}
-    }
-  }`;
+const placed = (x: number, z: number): P => [x * oz + z * ox - 277.1, z * oz - x * ox - 201.8];
+export const cruzCuts: GroundCut[] = courts.map(([from,to,l,t,r,b,h]) => ({ from, to, above: h-.02,
+  ring: [placed(l-.12,t-.12), placed(r+.12,t-.12), placed(r+.12,b+.12), placed(l-.12,b+.12)] }));
 
 /** Local cut below the fine masonry. Blend into the existing DEM at the
  * edges. Never raise a street or change the ground beyond the precinct. */
@@ -51,10 +49,9 @@ export function cruzSubsoil(east: number, south: number, year: number, height: n
   const cut = (distance: number, bed: number, falloff: number) => {
     if (distance < falloff && y > bed) y = bed + (y - bed) * Math.max(0, distance / falloff);
   };
-  if (year >= 1533) {
+  if (year >= 1533 && year < 1957) {
     const u = Math.abs(x + 23.6), v = Math.abs(z + 101.3);
-    const [w, d] = year < 1957 ? [15.25, 16.5] : [11.3, 13.5];
-    cut(Math.min(Math.max(u - 5, v - d), Math.max(v - 5, u - w)), year >= 1957 ? 22.05 : 23.1, 8);
+    cut(Math.min(Math.max(u - 5, v - 16.5), Math.max(v - 5, u - 15.25)), 23.1, 8);
   }
   if (year >= 1517) cut(Math.max(Math.abs(x + 24.71), Math.abs(z + 53.875)) - 12.5, 19.9, 4);
   if (year >= 1507 && z > -20) {

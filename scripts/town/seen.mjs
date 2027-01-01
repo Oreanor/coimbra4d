@@ -4,20 +4,32 @@ import { prazeresPlots } from './prazeres.mjs';
 import { adroSaragoca } from './adroSaragoca.mjs';
 import { colegioNovoFronts } from './colegioNovo.mjs';
 import { montarroioRoofs } from './montarroio.mjs';
+import { wallColours } from './walls.mjs';
 import { olimpioRoofs } from './olimpio.mjs';
 import { largoMatematica } from './largoMatematica.mjs';
 import { becoLoureiro } from './becoLoureiro.mjs';
 import { salvadorStreet } from './salvadorStreet.mjs';
 import { norteReturn } from './norteReturn.mjs';
 import { norteSurvey } from './norteSurvey.mjs';
+import { cardFronts } from './cardFronts.mjs';
 import { trindadeLane } from './trindadeLane.mjs';
 import { imprensaLane } from './imprensaLane.mjs';
 import { marmeleiro } from './marmeleiro.mjs';
 import { romalFronts } from './romalFronts.mjs';
 import { ruaoRoof } from './ruao.mjs';
 import { entreMurosRoofs } from './entreMuros.mjs';
+import { oliveiraMatos } from './oliveiraMatos.mjs';
 import { pintoAbreuRoofs } from './pintoAbreu.mjs';
 import { calcadaIsabelRoofs } from './calcadaIsabel.mjs';
+import { montarroio506Roofs } from './montarroio506.mjs';
+import { carrington524Roofs } from './carrington524.mjs';
+import { aveiro546Roofs } from './aveiro546.mjs';
+import { infante550Roofs } from './infante550.mjs';
+import { herculano561Roofs } from './herculano561.mjs';
+import { morDias519Roofs } from './morDias519.mjs';
+import { milagre547Roofs } from './milagre547.mjs';
+import { beira548Roofs } from './beira548.mjs';
+import { rosas568Roofs } from './rosas568.mjs';
 import { esperancaRoofs } from './esperanca.mjs';
 import { simoesCastro } from './simoesCastro.mjs';
 import { fornalhinhaRoofs } from './fornalhinha.mjs';
@@ -37,6 +49,18 @@ import { alegriaRoofs } from './alegria.mjs';
 import { conimbrigaRoofs } from './conimbriga.mjs';
 import { navarroRoofs } from './navarro.mjs';
 import { nogueiraRoofs } from './nogueira.mjs';
+import { missingHouses } from './missingHouses.mjs';
+import { canoAmores } from './canoAmores.mjs';
+import { voltaCalcadas } from './voltaCalcadas.mjs';
+import { magalhaes532 } from './magalhaes532.mjs';
+import { conimbriga541 } from './conimbriga541.mjs';
+import { santana605 } from './santana605.mjs';
+import { sousa608 } from './sousa608.mjs';
+import { teresa615 } from './teresa615.mjs';
+import { pina600 } from './pina600.mjs';
+import { deus611 } from './deus611.mjs';
+import { junqueiro543 } from './junqueiro543.mjs';
+import { coelho592 } from './coelho592.mjs';
 import { figueiraFoz } from './figueiraFoz.mjs';
 import { joaoMachado } from './joaoMachado.mjs';
 import { sofiaCourts } from './sofiaCourts.mjs';
@@ -132,6 +156,7 @@ export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ inc
   salvadorStreet(result);
   norteReturn(result);
   norteSurvey(result);
+  cardFronts(result);
   trindadeLane(result);
   imprensaLane(result);
   marmeleiro(result);
@@ -143,6 +168,15 @@ export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ inc
   entreMurosRoofs(result);
   pintoAbreuRoofs(result);
   calcadaIsabelRoofs(result);
+  montarroio506Roofs(result);
+  carrington524Roofs(result);
+  aveiro546Roofs(result);
+  infante550Roofs(result);
+  herculano561Roofs(result);
+  morDias519Roofs(result);
+  milagre547Roofs(result);
+  beira548Roofs(result);
+  rosas568Roofs(result);
   esperancaRoofs(result);
   simoesCastro(result);
   fornalhinhaRoofs(result);
@@ -165,6 +199,20 @@ export function todayOutlines(outlines = seenOutlines(), rows = readCentre({ inc
   figueiraFoz(result);
   joaoMachado(result);
   sofiaCourts(result);
+  missingHouses(result);
+  oliveiraMatos(result);
+  canoAmores(result);
+  voltaCalcadas(result);
+  magalhaes532(result);
+  conimbriga541(result);
+  santana605(result);
+  sousa608(result);
+  teresa615(result);
+  pina600(result);
+  deus611(result);
+  junqueiro543(result);
+  coelho592(result);
+  wallColours(result);
   return result;
 }
 
@@ -191,6 +239,9 @@ export function lowered(all) {
 /** The name of a street or the id of its line without small words, accents and years, to tell whether they are the same. @param {string} name */
 export const streetKey = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter((w) => w && !/^(d[aeo]s?|e)$/.test(w)).join('-');
 
+/** Houses between two streets whose front no notebook has, and the street it is on: [number, middle of the outline, street]. The row between the Praca do Comercio and the
+ * Rua Ferreira Borges had its fronts there till the paving of the square was drawn up to its walls, and these two turned round (dossiers/today/ferreira-borges, tickets 1064 and 1070). */
+const FRONTS = [[6616, [-298.55, 70.7], 'rua-ferreira-borges'], [7160, [-297.8, 66.17], 'rua-ferreira-borges']];
 /** Today's outlines with what was seen: `seen`: its storeys on both sides; `front`: its face; `on`: the street it looks at. @returns {(ReturnType<typeof readOutlines>[number] & { seen?: { up?: number, down?: number }, front?: import('../../lib/town/city.ts').HouseFront, on?: string })[]} */
 export function seenOutlines(outlines = readOutlines(), rows = readSeen()) {
   const all = outlines.slice();
@@ -199,6 +250,7 @@ export function seenOutlines(outlines = readOutlines(), rows = readSeen()) {
     const { up, down } = floors ?? {};
     all[no] = { ...o, ...(up || down ? { floors: up ?? down, sure: true, seen: { ...(up ? { up } : {}), ...(down ? { down } : {}) } } : {}), ...(KINDS.includes(kind) ? { use: kind === 'house' || kind === 'shop' ? undefined : kind } : {}), ...(front ? { front } : {}), ...(street ? { on: streetKey(street) } : {}) };
   }
+  for (const [no, at, street] of FRONTS) { const o = all[no]; if (o && !o.on && Math.hypot(o.m[0] - at[0], o.m[1] - at[1]) < 0.1) all[no] = { ...o, on: streetKey(street) }; }
   return lowered(all);
 }
 

@@ -38,9 +38,10 @@ test('Ferreira Borges adjoining walls keep the exposed windows above the lower r
   const reverse = faces(yard(868588419));
   assert.ok(reverse[2].floors.every(row => !row.length));
   assert.ok(reverse[0].floors.flat().every(o => Math.abs(o.u) > 2));
-  for (const [seed,top] of [[630795133,38.37],[1010786191,38.96]]) {
+  // 3313 has four floors since its top one was found to stand back from the street (ticket 1056)
+  for (const [seed,top,rows] of [[630795133,38.37,[0,0,0,1]],[1010786191,38.96,[0,0,0,1,1]]] as const) {
     const h = yard(seed), rear = faces(h)[2];
-    assert.deepEqual(rear.floors.map(row => row.length),[0,0,0,1,1]);
+    assert.deepEqual(rear.floors.map(row => row.length),rows);
     const light = rear.floors[3][0];
     assert.ok(h.floor+rear.levels[3]+light.y0 > top+.09);
     assert.ok(light.y1 > light.y0+.3);

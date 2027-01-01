@@ -1,5 +1,8 @@
-import { norteClip } from './seNorte.ts';
-import { privateClip } from '../altaPrivate.ts';
+import { churchCuts } from './trindadeChurchPlan.ts';
+import { norteCuts } from './seNorte.ts';
+import { privateCuts } from '../altaPrivate.ts';
+import type { P } from '../city.ts';
+import type { GroundCut } from '../groundCut.ts';
 import { jesusEast, jesusWest, reception } from './altaCourts.ts';
 import { CLOISTER, CROSS, DOOR, DOOR_HALF, DOOR_SILL, NORTH, walks, WEST, WING, YARD } from './trindadePlan.ts';
 
@@ -29,7 +32,7 @@ const passageLevels=[
   ...([1640,1777,2026] as const).map((from,i)=>level('se-nova-cloister',from,[1777,2026,9999][i],
     126.3,-41,167.5,98.6,27.4,53.5,0,false,[bounds(reception,i===1?2.8:0)])),
   // Later transept entrance crosses rising ground under the nave.
-  level('se-velha',1218,9999,-132.9,35.4,271.8,64.2,25.5,46,0,false,[
+  level('se-velha',1218,9999,-132.9,35.4,271.8,63.9,25.5,46,0,false,[
     {l:-8,t:-34.5,r:8,b:-4.5},{l:8,t:-32.1,r:12.75,b:-29.5},
     // The historic flight starts at the edge of the nave too.
     {l:8,t:-18.9,r:14.55,b:-16.3}
@@ -58,11 +61,9 @@ export const collegeLevels=[
   level('sao-paulo-eremita',1790,1949,146,119.8,345.3,104.4,29.3,23.4),
 ];
 
-const f=(v:number)=>v.toFixed(7);
 export const terrainLevels=[...collegeLevels,...passageLevels];
-export const collegeClip=privateClip+norteClip+terrainLevels.map(({from,to,x,z,c,s,floor,boxes})=>`
-  if (uCourtYear >= ${from}.0 && uCourtYear < ${to}.0 && vWorld.y >= ${f(floor+Math.min(0,...boxes.map(b=>b.low??0))+.01)}) {
-    vec2 dp = place - FORUM_AT - vec2(${f(x)},${f(z)});
-    float u=dot(dp,vec2(${f(c)},${f(-s)})), v=dot(dp,vec2(${f(s)},${f(c)}));
-    ${boxes.map(({l,t,r,b,low})=>`if (u>${f(l)} && u<${f(r)} && v>${f(t)} && v<${f(b)}${low===undefined?'':` && vWorld.y >= ${f(floor+low+.01)}`}) discard;`).join('\n    ')}
-  }`).join('\n');
+export const collegeCuts:GroundCut[]=[...privateCuts,...churchCuts,...norteCuts,...terrainLevels.flatMap(({from,to,x,z,c,s,floor,boxes})=>{
+  const at=(u:number,v:number):P=>[x+c*u+s*v,z-s*u+c*v];
+  // A deeper bottom of one box does not lower the others.
+  return boxes.map(({l,t,r,b,low})=>({from,to,above:floor+(low??0)+.01,ring:[at(l,t),at(r,t),at(r,b),at(l,b)] as const}));
+})];

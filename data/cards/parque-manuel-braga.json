@@ -9,7 +9,7 @@
   "also": ["Parque da Cidade", "Ínsua dos Bentos"],
   "at": [-8.427667, 40.205145],
   "atSure": "sure",
-  "of": [],
+  "of": ["bandstand-park"],
   "stands": "whole",
   "from": 1888,
   "short": {

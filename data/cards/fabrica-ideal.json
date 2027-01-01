@@ -7,16 +7,16 @@
     "ru": "Трикотажная фабрика «А Идеал»"
   },
   "also": ["Ideal do Arnado", "A Ideal, Lda"],
-  "at": [-8.4351, 40.2128],
-  "atSure": "about",
+  "at": [-8.43532, 40.21308],
+  "atSure": "sure",
   "of": [],
   "stands": "altered",
   "from": 1917,
   "fromAbout": true,
   "short": {
-    "en": "A yellow knitting mill between the railway and the river. It gave work to 765 people in the 1980s, went bankrupt in 1991 and burned in 2011. Since 2023 old people live in it.",
-    "pt": "Uma fábrica de malhas amarela, entre a linha e o rio. Nos anos 80 dava trabalho a 765 pessoas, faliu em 1991 e ardeu em 2011. Desde 2023 é um lar de idosos.",
-    "ru": "Жёлтая трикотажная фабрика между железной дорогой и рекой. В 1980-е она давала работу 765 людям, в 1991-м разорилась, в 2011-м сгорела. С 2023 года в ней дом для пожилых."
+    "en": "A knitting mill between the railway and the river, once yellow and now pink. It gave work to 765 people in the 1980s, went bankrupt in 1991 and burned in 2011. Since 2023 old people live in it.",
+    "pt": "Uma fábrica de malhas entre a linha e o rio, outrora amarela e hoje cor-de-rosa. Nos anos 80 dava trabalho a 765 pessoas, faliu em 1991 e ardeu em 2011. Desde 2023 é um lar de idosos.",
+    "ru": "Трикотажная фабрика между железной дорогой и рекой, раньше жёлтая, теперь розовая. В 1980-е она давала работу 765 людям, в 1991-м разорилась, в 2011-м сгорела. С 2023 года в ней дом для пожилых."
   },
   "life": [
     {"year": 1917, "what": "founded", "sure": "scholar", "src": ["gaspar", "ferreira"], "text": {"en": "A firm called Sociedade de Malhas is founded. In these war years knitting is a good trade in Coimbra. The building in the Arnado is hers; the year it was built we have not found.", "pt": "Funda-se a Sociedade de Malhas. Nestes anos de guerra, as malhas são bom negócio em Coimbra. O edifício do Arnado é dela; o ano da obra não o encontrámos.", "ru": "Основана фирма Sociedade de Malhas. В эти военные годы трикотаж в Коимбре идёт хорошо. Здание в Арнаду её; год постройки мы не нашли."}},
@@ -44,14 +44,14 @@
   "looks": [
     {"from": 1934, "to": 2011, "sure": "scholar", "src": ["ferreira"], "text": "Long ochre-yellow building of three floors with white bands and white window frames, arched windows on the two lower floors, small square ones under the eaves; a taller middle part of one or three bays that ends in a curved white gable; low hipped roof of red tiles; on the ridge of the middle part iron letters A IDEAL LDA. The end wall towards the railway has a curved gable too. A white balustrade along the yard. (Photographs in Bruna Ferreira’s thesis, p. 52.)"},
     {"from": 2011, "to": 2019, "sure": "scholar", "src": ["guardado"], "text": "Four walls without a roof, scorched, windows bricked up, the sign still in place, rubble inside."},
-    {"from": 2023, "sure": "document", "src": ["afasia"], "text": "Old fronts mended, new roof; a taller plain new house beside it towards the hotel to the north, joined by a one-floor link along the east side."}
+    {"from": 2023, "sure": "document", "src": ["afasia"], "text": "Old fronts mended and painted a pale pink with brown stone frames and belts, no iron letters, new tiled roofs round seven low metal ones; a taller plain new house beside it towards the hotel to the north, joined by a one-floor link along the east side."}
   ],
   "pictures": [],
   "open": [
     "The year and the architect of the building. The firm for which it was made dates from 1917.",
     "The town’s guide and one thesis say that A Ideal set up in the Rua do Arnado in 1927; another (Gaspar 2013, after Margarida Gomes) says that it began in the Rua da Figueira da Foz and came here in 1934. We follow the fuller account.",
     "Margarida Gomes’s study of the old works of Coimbra (Faculty of Letters), from which the numbers come, we have not seen.",
-    "The place on the map is the river end of the street, not a measured outline.",
+    "How the low middle of the block was roofed before the fire of 2011.",
     "No picture that is free to show has been found.",
     "A thesis of 2013 (Gaspar) says that a hotel was then being planned in the ruin. Whose plan it was we have not found."
   ],

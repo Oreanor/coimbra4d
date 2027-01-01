@@ -1,0 +1,14 @@
+// Four houses whose surveys were lost with their old outlines, ticket 1153: TOWN=town.json.gz OUT=file node --experimental-strip-types views-1153.mjs [view…]
+import sharp from 'sharp';import {readFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import {MeshKit} from '../../../../../src/world3d/landmarks/meshKit.ts';import {buildHouse} from '../../../../../lib/town/houses.ts';import {PALETTE} from '../../../../../lib/town/palette.ts';import {drawnGround,groundOf} from '../../../../../scripts/town/ground.mjs';import {camera,rgb} from '../../../../../scripts/town/raster.mjs';
+const b=readFileSync('node_modules/.cache/coimbra-lidar/ground.bin'),L=(x,z)=>b.readUInt16LE(2*((Math.round(z)+3000)*5200+Math.round(x)+2200))/100;
+const G=drawnGround(await groundOf('public/today/dem/14',1500));
+const t=JSON.parse(gunzipSync(readFileSync(process.env.TOWN??'public/today/town.json.gz')));const spots=[[-364,41],[-299,-61],[-264,172],[-758,743]],near=t.houses.filter(h=>spots.some(([x,z])=>Math.hypot(h.at[0]-x,h.at[1]-z)<45)),lists=[];
+for(const h of near){const k=new MeshKit();buildHouse(k,h,2026,0,G);for(const[key,g]of k.finish()){const p=g.getAttribute('position'),l=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)l.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);lists.push([l,rgb(PALETTE[key]??'#ff00ff')])}}
+const at=(lat,lon)=>{const x=(lon+8.4257)*85020,z=(40.2091-lat)*111195;return[x,(L(x,z)||L(x+2,z)||L(x-2,z)||80)+2.4,z]};
+const V={romal:[[-365.5,20.9,58.5],8,18,90],romalRoof:[[-352,52,66],328,-40,50],luz:[[-314,25.6,-58],97,16,80],luzRoof:[[-322,58,-50],110,-48,45],neiva:[[-240,46.6,174],272,16,85],neivaRoof:[[-235,85,195],300,-38,55],park:[[-745,23.5,752],305,8,70],parkRoof:[[-742,45,757],310,-50,45]};
+const want=process.argv.slice(2),out=[],W=760,H=570,ground=[];
+for(const[a,c]of spots)for(let x=a-45;x<a+45;x+=2)for(let z=c-45;z<c+45;z+=2){const y=[[0,0],[0,2],[2,2],[2,0]].map(([u,v])=>[x+u,G(x+u,z+v),z+v]);if(y.some(p=>!p[1]))continue;ground.push(...y[0],...y[1],...y[2],...y[0],...y[2],...y[3])}
+for(const[n,[eye,yaw,pitch,fov]]of Object.entries(V)){if(want.length&&!want.includes(n))continue;const a=yaw*Math.PI/180,p=pitch*Math.PI/180;const c=camera({eye,aim:[eye[0]+Math.sin(a)*Math.cos(p),eye[1]+Math.sin(p),eye[2]-Math.cos(a)*Math.cos(p)],fov,width:W,height:H,haze:1e6});
+ c.see(ground,[150,150,140]);for(const[l,k]of lists)c.see(l,k);
+ out.push([n,await sharp(Buffer.from(c.pixels.buffer),{raw:{width:W,height:H,channels:3}}).composite([{input:Buffer.from(`<svg width="90" height="30"><text x="4" y="23" font-size="22" fill="red">${n}</text></svg>`),left:0,top:0}]).png().toBuffer()])}
+const cols=Math.min(4,out.length);await sharp({create:{width:cols*(W+4),height:Math.ceil(out.length/cols)*(H+4),channels:3,background:'#fff'}}).composite(out.map(([,input],i)=>({input,left:(i%cols)*(W+4),top:Math.floor(i/cols)*(H+4)}))).jpeg({quality:84}).toFile(process.env.OUT??'tmp/e6/t1153/view.jpg');

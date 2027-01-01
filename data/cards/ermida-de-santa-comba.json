@@ -1,5 +1,11 @@
 {
  "id": "ermida-de-santa-comba",
+ "of": [
+  "ermida-de-santa-comba-first",
+  "ermida-de-santa-comba-1612",
+  "ermida-de-santa-comba",
+  "ermida-de-santa-comba-now"
+ ],
  "kind": "chapel",
  "name": {
   "en": "Chapel and spring of Santa Comba",

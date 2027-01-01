@@ -1,0 +1,17 @@
+{
+  "id": 1229,
+  "priority": "medium",
+  "title": "Alma Mater: чертежи крупно и недостающие; мировые архивы, одиннадцатый проход",
+  "type": "feature",
+  "state": 1,
+  "owner": "Claude · исполнитель 2",
+  "note": "Открыть десять записей Alma Mater из world-239k.md, проверить полный размер уже имеющихся планов (у нас 800 точек), затем пройти непройденные архивы из cities/coimbra/archive-coverage.tsv. Правила v55.",
+  "moves": [
+    {
+      "state": 1,
+      "date": "2027-01-01T05:32:24.012Z"
+    }
+  ],
+  "parent": 239,
+  "phase": "materials"
+}

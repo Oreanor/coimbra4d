@@ -3,14 +3,14 @@ import { Ray, Triangle, Vector3 } from 'three';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { frameOf, MeshKit } from '../lib/town/build.ts';
+import { inRing } from '../src/geometry/planar.ts';
 import { toLngLat } from '../lib/town/coordinates.ts';
 import { Solids } from '../lib/town/solids.ts';
 import { unpack } from '../lib/town/unpack.ts';
 import { buildWall } from '../lib/town/walls.ts';
 import { saoPedro } from '../lib/town/monuments/saoPedro.ts';
-import { royalStaff } from '../lib/town/monuments/portalFigures.ts';
-import { supportPose } from '../lib/town/monuments/portalPose.ts';
-import { portalStatues } from '../lib/town/monuments/portalSites.ts';
+import { GATE_AXIS, layWing } from '../lib/town/monuments/palaceLines.ts';
+import { pedroBase, pedroStep, pedroUp, portalStatues } from '../lib/town/monuments/portalSites.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { Builder, plotsOf, whole } from '../lib/town/squares.ts';
@@ -49,7 +49,7 @@ test('Mathematics keeps the portal free, three narrow lights on the east and a b
     assert.equal(new Set(points.filter(p => p.x < -31 && Math.abs(p.y - 22.2) < .02).map(p => p.z)).size, 6);
     const west = points.filter(p => p.x > it.size[0] / 2 - .4 && p.z > -it.size[1] + .4 && p.z < -.4);
     assert.equal(west.length, 0);
-    assert.ok(points.every(p => p.z > -21 || Math.abs(p.x - 1.5) > 10.25));
+    assert.ok(points.every(p => p.z > -21 || Math.abs(p.x - .05) > 10.4));
   }
 });
 
@@ -60,9 +60,11 @@ test('the Paço court and the walk under the iron transom are open, its walls st
     const p = new Vector3(x, 0, z).applyMatrix4(frameOf(gate.at, gate.turn, gate.floor));
     return toLngLat(p.x, p.z);
   };
+  // The passage runs square to the two fronts, a little aslant to this frame (dossiers/porta-ferrea-size.md).
+  const along = (z: number) => z > -13 ? (GATE_AXIS.court - GATE_AXIS.street) * z / 13 : GATE_AXIS.street - GATE_AXIS.court;
   for (let z = -31; z <= 0; z++) {
-    assert.equal(solids.blocked(position(0, z), gate.floor + 1.7, flat), false, 'at ' + z);
-    assert.equal(solids.top(position(0, z), flat), null);
+    assert.equal(solids.blocked(position(along(z), z), gate.floor + 1.7, flat), false, 'at ' + z);
+    assert.equal(solids.top(position(along(z), z), flat), null);
   }
   assert.ok(solids.blocked(position(3, -5), gate.floor + 1.7, flat));
   assert.ok(solids.blocked(position(0, -5), gate.floor + 5, flat));
@@ -109,7 +111,9 @@ test('Militares replaces the two generated plots, with an open gallery and a cle
     assert.equal(it.outline?.length, 4);
     assert.equal(t.houses.length, t.houseEvidence?.length);
     assert.ok(!t.houses.some(h => h.seed === 1576089662 || h.seed === 592126287));
-    assert.ok(t.houses.some(h => h.seed === 1284855956));
+    // the plot of 1500 stands till the town plan of 1934, which draws one house over it (place 519, ticket 1073)
+    if (id !== 'y1934') assert.ok(t.houses.some(h => h.seed === 1284855956));
+    else assert.ok(t.houses.some(h => h.outline && inRing(190.5, 176.6, h.outline)), 'the house of place 519');
     const solids = new Solids(t), matrix = frameOf(it.at, it.turn, it.floor);
     const hits = (x: number, z: number, y = 5.2) => {
       const p = new Vector3(x, y, z).applyMatrix4(matrix);
@@ -157,8 +161,8 @@ test('Porta Férrea has a barrel over the crossing and a sculpture above each pe
         for (let i = 0; i < p.count; i++) stone.push(new Vector3().fromBufferAttribute(p, i).applyMatrix4(to).applyMatrix4(frame));
       }
     }
-    const crest = stone.filter(p => p.y > 14 && Math.abs(p.x) < .4);
-    assert.ok(crest.some(p => p.z > .5) && crest.some(p => p.z < -13.5));
+    const crest = stone.filter(p => p.y > 12.6 && (Math.abs(p.x) < .4 || Math.abs(p.x - GATE_AXIS.street + GATE_AXIS.court) < .4));
+    assert.ok(crest.some(p => p.z > layWing(45.4, -82.5)[0] - 44.9) && crest.some(p => p.z < layWing(32.4, GATE_AXIS.court)[0] - 45.9));
   }
 });
 
@@ -175,7 +179,9 @@ test('the two carved fronts and the relocated portal follow the dates of their h
       const host = t.monuments.find(m => m.id === (gate ? 'porta-ferrea' : 'university-ranges'))!;
       const hostPosition = new Vector3(piece.at[0], piece.floor, piece.at[1])
         .applyMatrix4(frameOf(host.at, host.turn, host.floor).invert());
-      const expected = gate ? new Vector3(0, 0, piece.id.includes('court') ? -13 : 0) : new Vector3(44.2, 0, -38.4);
+      // on the fronts as they stand, a little askew (dossier palace-lines.md)
+      const expected = gate ? piece.id.includes('court') ? new Vector3(GATE_AXIS.street - GATE_AXIS.court, 0, layWing(32.4, GATE_AXIS.court)[0] - 45.4) : new Vector3(0, 0, layWing(45.4, -82.5)[0] - 45.4)
+        : new Vector3(layWing(32.4, -35.8)[0] + 11.8, 0, -38.4);
       assert.ok(hostPosition.distanceTo(expected) < .001, piece.id);
       assert.equal(piece.look?.open, true);
       assert.equal(piece.look?.pad, false);
@@ -183,51 +189,38 @@ test('the two carved fronts and the relocated portal follow the dates of their h
   }
 });
 
-test('the two royal sceptres have opposite inclinations, with each hand on its shaft', () => {
-  // Approximate run and rise of the visible shafts on the two photographs
-  // in portal-closeups. Allow for projection at the two different cameras.
-  for (const [joao, run, rise] of [[true, 52, 175], [false, -68, 233]] as const) {
-    const { at, grip } = royalStaff(joao);
-    const foot = new Vector3(...at(0)), shaft = new Vector3(...at(1)).sub(foot);
-    const palm = new Vector3(...grip).sub(foot);
-    const fraction = palm.dot(shaft) / shaft.lengthSq();
-    assert.ok(Math.abs(shaft.x / shaft.y - run / rise) < .04);
-    assert.ok(joao ? fraction > .22 && fraction < .36 : fraction > .61 && fraction < .8);
-    assert.ok(palm.distanceTo(shaft.multiplyScalar(fraction)) < 1e-8);
-  }
-});
-
-test('São Pedro supports reach the side of the capital from a raised shoulder on both sides', () => {
-  for (const side of [-1, 1]) {
-    const { raised, low, axis } = supportPose(side);
-    assert.ok(raised.shoulder[1] > low.shoulder[1]);
-    assert.ok(raised.shoulder[0] * side < 0 && low.shoulder[0] * side > 0);
-    for (const arm of [raised, low]) {
-      const shoulder = new Vector3(...arm.shoulder), elbow = new Vector3(...arm.elbow);
-      const wrist = new Vector3(...arm.wrist), hand = new Vector3(...arm.hand);
-      const upper = shoulder.distanceTo(elbow), fore = elbow.distanceTo(wrist);
-      assert.ok(upper > .13 && upper < .18 && fore > .65 * upper && fore < upper);
-      assert.ok(hand.sub(wrist).normalize().dot(wrist.clone().sub(elbow).normalize()) > .8);
-    }
-    const [x, y, z] = raised.hand;
-    assert.ok(y > .94 && y < .978);
-    assert.ok(Math.abs(Math.hypot(x - axis, z) - .095) < .01);
-    assert.ok(low.hand[1] < .54 && low.hand[2] <= .11);
-  }
-});
-
-test('the guard below João’s hand projects towards the court, without a bar across the hip', async () => {
+test('the twelve portal statues stand on their feet, close all round and keep to their places', async () => {
   const t = await town('today');
-  const king = t.monuments.find(m => m.id === 'ferrea-joao')!;
-  const { y, height, depth } = portalStatues[king.id];
-  const kit = new MeshKit();
-  MONUMENTS[king.kind](kit, king, flat, 0, t.year);
-  const p = kit.finish().get('stone')!.getAttribute('position');
-  const hip = Array.from({ length: p.count }, (_, i) =>
-    new Vector3(p.getX(i), p.getY(i) - y, p.getZ(i) - depth).divideScalar(height))
-    .filter(v => v.x > .125 && v.y > .463 && v.y < .552 && v.z > .091);
-  assert.ok(hip.some(v => v.y > .5 && v.y < .535 && v.z > .155));
-  assert.ok(hip.every(v => v.x < .184));
+  // the crown of each recess, and the capital above the supporting pair
+  const under: Record<string, number> = { law: 5.2, medicine: 5.2, theology: 5.2, canons: 5.2, dinis: 9.97, joao: 9.97 };
+  for (const [id, { y, height }] of Object.entries(portalStatues)) {
+    const m = t.monuments.find(it => it.id === id)!, kit = new MeshKit();
+    MONUMENTS[m.kind](kit, m, flat, 0, t.year);
+    const p = kit.finish().get('stone')!.getAttribute('position');
+    const at = Array.from({ length: p.count }, (_, i) => new Vector3().fromBufferAttribute(p, i));
+    const low = Math.min(...at.map(v => v.y)), top = Math.max(...at.map(v => v.y));
+    assert.ok(Math.abs(low - y) < .025, id + ' foot ' + (low - y));
+    assert.ok(top > y + height - .05 && top <= y + height + .005, id + ' top ' + (top - y));
+    const crown = under[id.replace('ferrea-', '')];
+    if (crown) assert.ok(top < crown - .1, id);
+    if (id.includes('support')) {
+      const cushion = Math.max(...at.filter(v => v.z < .46).map(v => v.y)), capital = pedroUp(pedroBase + 3.84 * pedroStep);
+      assert.ok(cushion > capital - .03 && cushion < capital + .03, id + ' ' + (cushion - capital));
+    }
+    // Each edge belongs to two faces: no torn hem and no open back. Only the soles may be open.
+    const key = (v: Vector3) => [v.x, v.y, v.z].map(c => Math.round(c * 2000)).join();
+    const edges = new Map<string, { n: number; y: number }>();
+    for (let i = 0; i < at.length; i += 3) {
+      const k = [0, 1, 2].map(j => key(at[i + j]));
+      if (new Set(k).size < 3) continue;
+      for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) {
+        const e = k[a] < k[b] ? k[a] + '/' + k[b] : k[b] + '/' + k[a], old = edges.get(e);
+        if (old) old.n++; else edges.set(e, { n: 1, y: Math.max(at[i + a].y, at[i + b].y) });
+      }
+    }
+    const torn = [...edges.values()].filter(e => e.n === 1 && e.y > y + .02);
+    assert.ok(torn.length < 6, id + ' open edges ' + torn.length);
+  }
 });
 
 test('portal carving uses stone, outward normals and separate near meshes for the fronts and figures', async () => {

@@ -1,0 +1,24 @@
+{
+  "id": 1221,
+  "priority": "high",
+  "title": "1960 · Фильм «Coimbra» (1960, Armando da Silva Brandão) и «Belezas de Portugal – Coimbra»: найти копию",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "11 минут, документальный. Запись есть на watchwhatwhere.com, второй фильм на European Film Gateway, фонд Cinemateca Portuguesa. Проверить Cinemateca Digital. Если в сети нет, владельцу подготовить письмо с просьбой о просмотре. Письмо без разрешения владельца не отправлять. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:51:17.397Z"
+    }
+  ],
+  "parent": 1171,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:51:17.397Z",
+      "text": "11 минут, документальный. Запись есть на watchwhatwhere.com, второй фильм на European Film Gateway, фонд Cinemateca Portuguesa. Проверить Cinemateca Digital. Если в сети нет, владельцу подготовить письмо с просьбой о просмотре. Письмо без разрешения владельца не отправлять. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "materials"
+}

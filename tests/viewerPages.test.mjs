@@ -105,11 +105,23 @@ test('planner search, board navigation and conflict handling use only a local te
   document.body.append(data);
   document.body.setAttribute('data-edit-tickets', '');
   const fetcher = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 409 }));
+  // The page puts the statistics tab inside board.js, tests/ticketStats.test.mjs checks its counts.
+  const shown = t.mock.fn();
+  globalThis.stats = { show: shown, hide() {} };
+  t.after(() => delete globalThis.stats);
   await import('../app/tickets/board.js');
   const el = (id) => document.getElementById(id);
   // The organiser (1) is not counted.
   assert.equal(el('resultCount').textContent, '2');
-  assert.ok(el('tree').querySelector('[data-key=ticket-1] .children a[href="#ticket-3"]'));
+  // A closed branch keeps its tickets out of the page and lays them out when it is opened.
+  const open = (key) => {
+    const branch = el('tree').querySelector(`[data-key="${key}"]`);
+    branch.open = true;
+    branch.dispatchEvent(new w.Event('toggle'));
+    return branch;
+  };
+  const family = open('ticket-1');
+  assert.ok(family.querySelector('.children a[href="#ticket-3"]'));
   assert.equal(el('tree').querySelectorAll('a[href="#ticket-3"]').length, 1);
   assert.ok(el('detail').querySelector('.related[href="#ticket-3"]'));
   const search = el('ticketQuery');
@@ -140,6 +152,10 @@ test('planner search, board navigation and conflict handling use only a local te
   assert.match(el('ticketError').textContent, /измен/);
   assert.equal(el('ticketSave').disabled, false);
   assert.ok(el('ticketDialog').open);
+  location.hash = 'stats';
+  w.dispatchEvent(new w.Event('hashchange'));
+  assert.ok(shown.mock.callCount());
+  assert.deepEqual([el('stats').hidden, el('lanes').hidden, el('split').hidden], [false, true, true]);
 });
 test('catalogue paginates results, reapplies filters and closes its search worker', async (t) => {
   const w = browser(t);

@@ -9,10 +9,11 @@ import { matches, openings } from './volumes.mjs';
 const observations = JSON.parse(readFileSync(new URL('../../data/courts.json', import.meta.url))).houses;
 
 export function withCourts(town, relief) {
-  if (town.year !== 2026) return town;
+  const today = town.year === 2026, seen = today ? [...observations, ...openings] : observations.filter(o => o.since <= town.year);
+  if (!seen.length) return town;
   const land = drawnGround(relief);
   const houses = new Map(town.houses.map(h => [h.seed, h]));
-  for (const observation of [...observations, ...openings]) {
+  for (const observation of seen) {
     const { seed, no, rings, roof, ground, deck, outline } = observation;
     const h = houses.get(seed);
     if (!h || (outline && (!matches(h, observation) || observations.some(o => o.seed === seed)))) continue;
@@ -29,12 +30,15 @@ export function withCourts(town, relief) {
     h.courts = { rings: rings.map(r => area(r) > 0 ? r : [...r].reverse()), roof, ground, high: Math.ceil(high * 10) / 10, ...(deck != null ? { deck } : {}) };
     if (outline) h.courts.inferred = true;
   }
-  town.yardCover = JSON.parse(gunzipSync(readFileSync(new URL('../../data/yard-cover.json.gz', import.meta.url)))).runs;
+  if (today) town.yardCover = JSON.parse(gunzipSync(readFileSync(new URL('../../data/yard-cover.json.gz', import.meta.url)))).runs;
   return town;
 }
 
+/** The courts of a building that has a model of its own in place of the house: its outline is that of the whole block. */
+export const monumentCourts = (m) => observations.filter(o => o.monument === m.id).flatMap(o => o.rings);
+
 /** The original crown finder masked out the whole building, including these trees. */
 export function courtCrowns(town) {
-  const open = new Set(town.houses.filter(h => h.courts).map(h => h.seed));
-  return observations.filter(o => open.has(o.seed)).flatMap(o => o.crowns ?? []).flat().map(v => Math.round(v * 10));
+  const open = new Set(town.houses.filter(h => h.courts).map(h => h.seed)), standing = new Set(town.monuments.map(m => m.id));
+  return observations.filter(o => open.has(o.seed) || standing.has(o.monument)).flatMap(o => o.crowns ?? []).flat().map(v => Math.round(v * 10));
 }

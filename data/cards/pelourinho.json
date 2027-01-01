@@ -9,7 +9,7 @@
   "also": ["Picota", "Pelourinho das Justiças"],
   "at": [-8.429368, 40.20843],
   "atSure": "sure",
-  "of": ["pillory"],
+  "of": ["pillory", "pillory-square", "pillory-square-iron", "pillory-copy"],
   "stands": "part",
   "from": 1419,
   "short": {
@@ -39,7 +39,7 @@
     "ru": "Позорный столб был предупреждением в камне. Он говорил, что у города свои судьи и что они не шутят. В Коимбре он, похоже, сперва стоял у собора. К 1419 году он был уже внизу, на рыночной площади, где его видело больше людей. Кто крал фрукты и не мог заплатить штраф, стоял здесь час с фруктами на шее. Около 1611 года его перенесли к мосту, и там, пишут некоторые, город нашёл ему занятие помягче: он стал фонтаном. В 1836 году новый либеральный совет таких вещей не любил и разобрал его. Части лежали на складе, и в конце концов уцелело почти одно железное навершие. В 1980-х город захотел, чтобы площадь снова была похожа на себя. Архитектор начертил столб по старым рисункам, а кузнец выковал венец по настоящему. Так что этот столб никого ещё не опозорил."
   },
   "looks": [
-    {"from": 1516, "to": 1611, "sure": "scholar", "src": ["sipap"], "text": "A smooth round column on four steps, with a capital. At the capital four iron arms in a cross. On top an armillary sphere with a cross of Christ. The copy of the 1980s has the same form; height not given."}
+    {"from": 1516, "to": 1611, "sure": "scholar", "src": ["sipap"], "text": "A smooth round column on four steps, with a capital. At the capital four iron arms in a cross. On top an armillary sphere with a cross of Christ. So the heritage sheet; the photographs of the copy show three square steps, a shaft with one shallow ring and no capital, four straight arms with hooks, and over them the sphere, a flag for a vane and the cross. The city model follows the photographs, about 5.7 m high by a man beside it (good to 0.5 m)."}
   ],
   "pictures": [],
   "open": [

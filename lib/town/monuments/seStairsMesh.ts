@@ -121,7 +121,7 @@ export function drawStairs(k:MeshKit,id:string,year:number,detail:Detail=0){
     }
     if(room.name==='house'&&!detail){
       k.material='timber';
-      for(let z=-7.8;z<-2.5;z+=1.17)a.block(21.5,23.65,16.06,16.25,z,z+.16);
+      for(let x=21.75;x<26.4;x+=1.17)a.block(x,x+.16,16.06,16.25,-8.45,-6.3);
     }
   }
   if(tower){

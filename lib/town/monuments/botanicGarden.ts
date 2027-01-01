@@ -3,6 +3,8 @@ import { figure, turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import type { Monument } from '../city.ts';
 import { CORNERS, DECKS, HOUSE, NICHES, POOL, RAILING_NORTH, RAILING_SOUTH, SQUARE, WALK, WALL_A, WALL_B, WALL_C, WALL_U, Y_A, Y_B, Y_C, Y_U, across, deck, gardenLevel, on, place, ringBeds, standing, strips, type Deck, type Line, type P2 } from './gardenPlan.ts';
+import { broteroMonument } from './brotero.ts';
+import { henriquesMonument } from './henriques.ts';
 import { facade, fan, MeshKit, v3, walling, wing, type Detail, type Facade } from './modernParts.ts';
 
 // The Botanical Garden of the University, from 1774. The hill is too steep and the drawn land too coarse for its terraces, so the garden brings its own ground:
@@ -706,30 +708,16 @@ const gardenGlasshouse: Builder = (kit, it, ground, detail, year) => {
 };
 
 // ---- statues, small houses, walls ------------------------------------------------------
-/** look.of: brotero (1887): seated on a high pedestal, a branch in his left hand; else a standing figure on a low one. */
+/** look.of: brotero (1887): Brotero by Soares dos Reis in the round bed of the plan of 1909-32, see brotero.ts; henriques (1951): Henriques by Barata Feyo on his round platform, see henriques.ts; else a standing figure on a low pedestal. */
 const gardenStatue: Builder = (kit, it, _, detail) => {
   const c = -it.size[1] / 2; kit.material = STONE;
+  if (it.look?.of === 'henriques') { henriquesMonument(kit, c, detail); return; }
   if (it.look?.of !== 'brotero') { post(kit, 0, c, -0.6, 0.35, 0.9); post(kit, 0, c, 0.35, 1.1, 0.55); kit.material = 'stoneOld'; figure(kit, 0, c, 1.1, it.size[2] - 1.1, detail); return; }
-  if (detail === 2) { post(kit, 0, c, -0.5, 3.5, 0.9); post(kit, 0, c, 3.5, 5.2, 0.5); return; }
-  // the round bed it stands in: plan of 1909-32, and still so
-  kit.material = GREEN; kit.fan(Array.from({ length: detail ? 8 : 16 }, (_, k) => { const a = k / (detail ? 4 : 8) * Math.PI; return v3(Math.cos(a) * 4.3, 0.09, c + Math.sin(a) * 4.3); }), UP); kit.material = STONE;
-  for (const [h, y0, y1] of [[1.75, -0.6, 0.2], [1.5, 0.2, 0.42], [1.22, 0.42, 0.95], [1.1, 0.95, 1.1]]) post(kit, 0, c, y0, y1, h);
-  turned(kit, 0, c, [[0.98 * Math.SQRT2, 1.1], [0.86 * Math.SQRT2, 3.1]], 4, Math.PI / 4); post(kit, 0, c, 3.1, 3.22, 0.98); post(kit, 0, c, 3.22, 3.42, 1.12); if (!detail) { under(kit, 0, c, 3.1, 0.98); under(kit, 0, c, 3.22, 1.12); } post(kit, 0, c, 3.42, 3.6, 0.92);
-  // the man: his chair, his legs under the gown, the body with its short cape, arms, head
-  kit.material = 'marble'; const y = 3.6, n = detail ? 5 : 8, z = c - 0.1;
-  kit.box(0, z - 0.28, y, y + 0.8, 0.4, 0.34, [false, true]); kit.box(0, z - 0.58, y + 0.8, y + 1.2, 0.38, 0.07, [false, true]);
-  const ring = (cy: number, cz: number, w: number, d: number) => Array.from({ length: n }, (_, k) => { const t = k / n * 2 * Math.PI; return v3(Math.cos(t) * w, cy, cz + Math.sin(t) * d); });
-  kit.loft(ring(y, z + 0.5, 0.36, 0.3), ring(y + 0.72, z + 0.38, 0.33, 0.3)); kit.loft(ring(y + 0.62, z + 0.22, 0.36, 0.46), ring(y + 0.92, z + 0.02, 0.33, 0.38), [false, true]);
-  kit.loft(ring(y + 0.8, z - 0.14, 0.31, 0.25), ring(y + 1.35, z - 0.18, 0.36, 0.25)); kit.loft(ring(y + 1.35, z - 0.18, 0.36, 0.25), ring(y + 1.6, z - 0.16, 0.12, 0.11), [false, true]);
-  turned(kit, 0, z - 0.12, [[0.07, y + 1.55], [0.135, y + 1.68], [0.14, y + 1.82], [0.08, y + 1.93], [0, y + 1.95]], n);
-  if (detail) return;
-  for (const s of [-1, 1]) { kit.beam(v3(s * 0.36, y + 1.42, z - 0.16), v3(s * 0.42, y + 1.02, z + 0.02), 0.15, 0.15, v3(0, 0, 1)); kit.beam(v3(s * 0.42, y + 1.04, z - 0.02), v3(s * 0.24, y + 0.98, z + 0.36), 0.13, 0.13, UP, [false, true]); }
-  kit.beam(v3(0.24, y + 0.98, z + 0.38), v3(0.3, y + 1.45, z + 0.46), 0.05, 0.05, v3(0, 0, 1)); for (const h of [1.2, 1.32, 1.44]) for (const s of [-1, 1]) kit.tri(v3(0.27, y + h, z + 0.42), v3(0.27 + s * 0.16, y + h + 0.1, z + 0.46), v3(0.28, y + h + 0.12, z + 0.44), v3(0, 0, 1));
-  kit.material = 'stoneDark'; const g = facade(kit, 0, c + 0.93, 0, 1); 'BROTERO'.split('').forEach((l, i) => { for (const [a, b, u, v] of LETTERS[l] ?? E) { const x = (i - 3) * 0.2 - 0.08; bar(g, [x + a * 0.16, 2.2 + b * 0.16], [x + u * 0.16, 2.2 + v * 0.16], 0.03, 0.02); } });
+  if (detail < 2) { kit.material = GREEN; kit.fan(Array.from({ length: detail ? 8 : 16 }, (_, k) => { const a = k / (detail ? 4 : 8) * Math.PI; return v3(Math.cos(a) * 4.3, 0.09, c + Math.sin(a) * 4.3); }), UP); }
+  broteroMonument(kit, c, detail);
 };
-const E: readonly (readonly [number, number, number, number])[] = [[0.1, 0, 0.1, 1.5], [0.1, 1.45, 0.75, 1.45], [0.1, 0.75, 0.6, 0.75], [0.1, 0.05, 0.75, 0.05]];
 
-/** The small houses of the garden, by look.form: glass (a gabled house of panes; look.spans side by side), frames, tank, drum, shed, slats, hip, house, vault, chapel. */
+/** The small houses of the garden, by look.form: glass (a gabled house of panes; look.spans side by side), frames, tank, drum, shed, slats, hip, house, chapel. */
 const gardenHouse: Builder = (kit, it, ground, detail) => {
   const [w, d, h] = it.size, look = it.look ?? {}, form = look.form, x = w / 2, low = Math.min(ground(-x, 0), ground(x, 0), ground(-x, -d), ground(x, -d), 0) - 0.6, wallOf = (matter: string, y0: number, y1: number, grow = 0, lid = false) => { kit.material = matter; kit.box(0, -d / 2, y0, y1, x + grow, d / 2 + grow, [false, lid]); };
   if (form === 'tank') { // look.rim: how broad its stone edge is
@@ -752,10 +740,6 @@ const gardenHouse: Builder = (kit, it, ground, detail) => {
   if (form === 'shed') { wallOf('timber', low, h - 0.25); wallOf('concrete', h - 0.25, h, 0.35, true); if (!detail) { const f = facade(kit, 0, 0, 0, 1); kit.material = 'glassClear'; for (let u = -x + 2; u < x - 2; u += 3.4) f.panel(u, u + 2.2, 0.3, h - 0.6, 0.04); } return; }
   if (form === 'slats') { // half sunk: rough walls, a roof of brown laths
     wallOf(WALL, low, h - 0.3); kit.material = 'slats'; const n = [Math.round(d / 0.9), 4, 1][detail]; for (let i = 0; i < n; i++) { const a = -d * i / n, b = a - d / n * (detail ? 1 : 0.8); kit.quad(v3(-x, h, a), v3(x, h, a), v3(x, h, b), v3(-x, h, b), UP); } kit.material = 'timber'; kit.box(0, -d / 2, h - 0.3, h - 0.04, x + 0.1, d / 2 + 0.1, [false, true]); return;
-  }
-  if (form === 'vault') { // the monks' cool house over its spring
-    wallOf(WALL, low, h * 0.6); kit.material = WALL; const n = detail ? 3 : 6, p = (i: number, z: number) => v3(-Math.cos(i / n * Math.PI) * x, h * 0.6 + Math.sin(i / n * Math.PI) * h * 0.4, z); for (let i = 0; i < n; i++) { kit.quad(p(i, 0), p(i + 1, 0), p(i + 1, -d), p(i, -d), p(i, 0).add(p(i + 1, 0)).multiplyScalar(0.5).setY(1 + i % n)); for (const [z, s] of [[0, 1], [-d, -1]]) kit.tri(p(i, z), p(i + 1, z), v3(0, h * 0.6, z), v3(0, 0, s)); }
-    kit.material = 'dark'; facade(kit, 0, 0, 0, 1).fill({ u: 0, half: 0.45, y0: 0, spring: 1.4, rise: 0.45 }, 0.05, 4); return;
   }
   if (form === 'house' || form === 'hip') { const one = { y: 0.05, t: 2, w: 0.5, back: 'door' }; wing(kit, { box: [-x, -d, x, 0], eaves: h - d * 0.24, rise: d * 0.24, roof: form === 'hip' ? 'hip' : 'gable', skin: { wall: 'plaster', trim: 'plaster', roof: 'tileOld' }, faces: { f: [{ ...one, only: (i, n) => i % 3 === 0 && i < n }, { y: 0.95, t: 1.75, w: 0.36, only: (i) => i % 3 === 1 }], b: [], l: [], r: [] }, step: 3.6, cellar: false, lite: true }, ground, detail); return; }
   if (form === 'chapel') { // a cross of two low naves

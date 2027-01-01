@@ -1,5 +1,7 @@
 # Travessa и Largo da Matemática, Couraça dos Apóstolos · 2026
 
+[Цвет стен, №402](walls.md)
+
 Сверка 29 декабря 2026 года. Номера из [описи](../../../next/codex-centre/houses.json), ID из todayOutlines и современной сцены. У №5219 привязка по outlineSeed из-за разницы вершин. У №5590 смежный №6898 из [Rua do Loureiro](../rua-do-loureiro/README.md) оставлен без правок. Обходы Алты в работу не входят.
 
 | Группа | Номер · ID |

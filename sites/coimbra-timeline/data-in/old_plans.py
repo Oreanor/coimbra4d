@@ -4,7 +4,7 @@
 # Only facts are read off the plans; no picture of them goes on. Metres from the forum, x east, z south.
 import json,gzip,sys,os,math,numpy as np,base64,time
 from PIL import Image,ImageDraw,ImageFilter
-sys.stdout.reconfigure(encoding='utf8'); HERE=os.path.dirname(os.path.abspath(__file__)); IM=HERE+'/../images/'; OUT=HERE+'/old-plans.json'; t0=time.time()
+sys.stdout.reconfigure(encoding='utf8'); HERE=os.path.dirname(os.path.abspath(__file__)); IM=HERE+'/../../../library/coimbra/plans/images/'; OUT=HERE+'/old-plans.json'; t0=time.time()
 d=json.loads(gzip.open(HERE+'/../../../data/outlines.json.gz').read()); H=d['houses']; Q=[np.array(h[3:],float).reshape(-1,2)/10 for h in H]
 # name: file, part of the picture inside the frame, start of the fit [pixel, its place in metres, metres a pixel across, down], how a house is told from paper
 S={'1934-11':('coimbra/1934-town-plan-sheet-11-coimbra-47.png',(30,97,855,1130),(431,1030,824,111,.96,.96),'red'),'1934-16':('alta/1934-town-plan-sheet-16-river-and-park-alta-422.jpg',(46,138,1215,1604),(1138,410,363,369,.68,.68),'red'),

@@ -4518,170 +4518,286 @@ coimbra-timeline/library/indexes/reading/ponte/LIST.md	заметка	ponte-velh
 ../library/coimbra/data/world-239/pleiades-236321.json.txt	каталог	forum-de-aeminium	римское время	историческая география	Связать формы имени и античные свидетельства.
 ../library/coimbra/photos/world-239/1983-08-streng-txlu-20-105.jpg	фото	faculdade-de-ciencias	1983	фасады	Вход математического отделения, оконные оси и рельефы.
 ../library/coimbra/photos/world-239/1983-08-streng-txlu-20-106.jpg	фото	university	1983	мощение	Сверить рисунок мощения с изображением королевы.
-../library/coimbra/books/world-239f/pmh-scriptores-1-1-1856.pdf	книга	coimbra mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XI века	Лорванские анналы	Сверить известие о взятии города
-../library/coimbra/books/world-239f/pmh-scriptores-1-2-1860.pdf	книга	mosteiro-de-lorvao coimbra	Средневековье	Монахини Лорвана	Различить анналы и родословия
-../library/coimbra/books/world-239f/pmh-scriptores-1-3-1861.pdf	книга	mosteiro-de-lorvao coimbra	Средневековье	Родословия и Лорван	Проверить продолжение второго выпуска
-../library/conimbriga/books/world-239f/mommsen-1894-chronica-minora-ii.pdf	книга	conimbriga coimbra	V и X века	Идаций и хроники	Разделить два нападения на Конимбригу
+../library/coimbra/books/world-239f/pmh-scriptores-1-1-1856.pdf	книга	mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XI века	Лорванские анналы	Сверить известие о взятии города
+../library/coimbra/books/world-239f/pmh-scriptores-1-2-1860.pdf	книга	mosteiro-de-lorvao	Средневековье	Монахини Лорвана	Различить анналы и родословия
+../library/coimbra/books/world-239f/pmh-scriptores-1-3-1861.pdf	книга	mosteiro-de-lorvao	Средневековье	Родословия и Лорван	Проверить продолжение второго выпуска
+../library/conimbriga/books/world-239f/mommsen-1894-chronica-minora-ii.pdf	книга	conimbriga	V и X века	Идаций и хроники	Разделить два нападения на Конимбригу
 ../library/conimbriga/books/world-239f/idatius-1619-chronicon-fasti.pdf	книга	conimbriga	V век	Раннее издание Идация	Сопоставить последовательность событий
 ../library/conimbriga/books/world-239f/idatius-garzon-1845.pdf	книга	conimbriga	V век	Датировка у Идация	Проверить дату разрушений
-../library/coimbra/books/world-239f/loaisa-1593-collectio.pdf	книга	coimbra aeminium conimbriga	VI век	Кафедра и Эминий	Проверить отсылку Симойнша к Лоайсе
-../library/coimbra/books/world-239f/pueyo-1784-collectio-maxima.pdf	книга	coimbra aeminium conimbriga	VI век	Титулы епископов	Сравнить Брагу и Толедо
-../library/coimbra/books/world-239f/aguirre-1694-collectio-ii.pdf	книга	coimbra aeminium conimbriga	V–VI века	Идаций и соборные списки	Сверить формы имён
-../library/coimbra/books/world-239f/aguirre-1753-collectio-iii.pdf	книга	coimbra aeminium conimbriga	V–VI века	Переиздание актов	Сличить новое издание Агирре
-../library/coimbra/books/world-239f/aguirre-1754-collectio-iv.pdf	книга	coimbra	VII век	Преемство кафедры	Проверить позднейшие имена
-../library/coimbra/books/world-239f/tejada-1861-concilios-ii.pdf	книга	coimbra aeminium	VI–VII века	Двуязычный текст актов	Проверить испанскую передачу имён
-../library/coimbra/books/world-239f/florez-1786-espana-sagrada-xiv.pdf	книга	coimbra aeminium conimbriga mondego	Античность и Средневековье	Историография Эминия	Проверить старые локализации
-../library/coimbra/books/world-239f/florez-1905-espana-sagrada-xiv.pdf	книга	coimbra aeminium conimbriga	Античность и Средневековье	Переиздание Флореса	Сличить экземпляр Торонто
-../library/coimbra/articles/world-239f/morujao-2006-see-chancery.pdf	статья	coimbra aeminium conimbriga se-velha	VI–XIV века	Перенос кафедры	Найти независимую оценку даты переноса
-../library/conimbriga/dissertations/world-239f/urbanus-2013-settlement.pdf	диссертация	conimbriga mondego	Римское время	Площадь и форум Конимбриги	Проверить масштаб городского центра
+../library/coimbra/books/world-239f/loaisa-1593-collectio.pdf	книга	archaeology conimbriga	VI век	Кафедра и Эминий	Проверить отсылку Симойнша к Лоайсе
+../library/coimbra/books/world-239f/pueyo-1784-collectio-maxima.pdf	книга	archaeology conimbriga	VI век	Титулы епископов	Сравнить Брагу и Толедо
+../library/coimbra/books/world-239f/aguirre-1694-collectio-ii.pdf	книга	archaeology conimbriga	V–VI века	Идаций и соборные списки	Сверить формы имён
+../library/coimbra/books/world-239f/aguirre-1753-collectio-iii.pdf	книга	archaeology conimbriga	V–VI века	Переиздание актов	Сличить новое издание Агирре
+../library/coimbra/books/world-239f/aguirre-1754-collectio-iv.pdf	книга		VII век	Преемство кафедры	Проверить позднейшие имена
+../library/coimbra/books/world-239f/tejada-1861-concilios-ii.pdf	книга	archaeology	VI–VII века	Двуязычный текст актов	Проверить испанскую передачу имён
+../library/coimbra/books/world-239f/florez-1786-espana-sagrada-xiv.pdf	книга	archaeology conimbriga river	Античность и Средневековье	Историография Эминия	Проверить старые локализации
+../library/coimbra/books/world-239f/florez-1905-espana-sagrada-xiv.pdf	книга	archaeology conimbriga	Античность и Средневековье	Переиздание Флореса	Сличить экземпляр Торонто
+../library/coimbra/articles/world-239f/morujao-2006-see-chancery.pdf	статья	archaeology conimbriga se-velha	VI–XIV века	Перенос кафедры	Найти независимую оценку даты переноса
+../library/conimbriga/dissertations/world-239f/urbanus-2013-settlement.pdf	диссертация	conimbriga river	Римское время	Площадь и форум Конимбриги	Проверить масштаб городского центра
 ../library/conimbriga/dissertations/world-239f/gosner-2016-mining.pdf	диссертация	conimbriga	Римское время	Дороги Лузитании	Проверить связь с Брагой
 ../library/coimbra/dissertations/world-239f/dykstra-2019-exhibiting.pdf	диссертация	mosteiro-de-lorvao	XII и XX века	Иллюстрации Беата	Отделить Беата от анналов
-../library/coimbra/journals/world-239f/bulletin-1930-lorvao-planches.pdf	журнал	mosteiro-de-lorvao coimbra	Средневековье	Фототипии рукописей	Установить происхождение таблиц
+../library/coimbra/journals/world-239f/bulletin-1930-lorvao-planches.pdf	журнал	mosteiro-de-lorvao	Средневековье	Фототипии рукописей	Установить происхождение таблиц
 ../library/conimbriga/dissertations/world-239f/neves-2012-fertile-grounds.pdf	диссертация	conimbriga	Римское время	Планировка терм	Проверить аналогию для терм
 ../library/conimbriga/dissertations/world-239f/uramova-2010-rimske-zahrady.pdf	диссертация	conimbriga	Римское время	Сады и бассейны	Сопоставить типы бассейнов
 ../library/conimbriga/dissertations/world-239f/novotna-2014-zdivo.pdf	диссертация	conimbriga	Римские памятники	Георадар на кладке	Проверить место съёмки
-../library/coimbra/dissertations/world-239f/bedrnicek-2017-prilohy.pdf	диссертация	coimbra	Средневековье	Приложение к работе об арабизмах	Дополнить пражскую диссертацию
-../library/coimbra/books/world-239f/lopes-castro-2008-ferrer.pdf	книга	coimbra patio-das-escolas	XX век	Университет и студенты	Проверить фотобиографию
-../library/coimbra/journals/world-239f/o-milenio-1999-01-22.pdf	журнал	coimbra aeminium	Римское время	Популярная история Эминия	Проверить канадскую периодику
-../library/coimbra/articles/world-239f/ejph-2003-masters.pdf	статья	coimbra mosteiro-de-lorvao	Средневековье	Указатель магистерских работ	Искать работы по приходам и владениям
-../library/coimbra/articles/world-239f/ejph-2006-phd.pdf	статья	coimbra	Средневековье	Палеография кафедры	Найти работу о смене письма
-../library/coimbra/articles/world-239f/campos-2018-viseu.pdf	статья	coimbra mosteiro-de-santa-cruz	Средневековье	Санта-Круш и Визеу	Уточнить связь кафедр
-../library/coimbra/articles/world-239f/fonseca-2007-university.pdf	статья	coimbra patio-das-escolas	XVI–XIX века	Социальная история университета	Уточнить временные рамки
-../library/coimbra/articles/world-239f/garrido-2019-magalhaes.pdf	статья	coimbra	XX век	Преподавание истории	Определить предмет статьи
-../library/coimbra/maps/images/world-239f/foz-1943-carta-64.jpg	карта	mondego	XX век	Устье Мондегу	Сохранить гидрографическую съёмку
+../library/coimbra/dissertations/world-239f/bedrnicek-2017-prilohy.pdf	диссертация		Средневековье	Приложение к работе об арабизмах	Дополнить пражскую диссертацию
+../library/coimbra/books/world-239f/lopes-castro-2008-ferrer.pdf	книга	paco-das-escolas	XX век	Университет и студенты	Проверить фотобиографию
+../library/coimbra/journals/world-239f/o-milenio-1999-01-22.pdf	журнал	archaeology	Римское время	Популярная история Эминия	Проверить канадскую периодику
+../library/coimbra/articles/world-239f/ejph-2003-masters.pdf	статья	mosteiro-de-lorvao	Средневековье	Указатель магистерских работ	Искать работы по приходам и владениям
+../library/coimbra/articles/world-239f/ejph-2006-phd.pdf	статья		Средневековье	Палеография кафедры	Найти работу о смене письма
+../library/coimbra/articles/world-239f/campos-2018-viseu.pdf	статья	mosteiro-de-santa-cruz	Средневековье	Санта-Круш и Визеу	Уточнить связь кафедр
+../library/coimbra/articles/world-239f/fonseca-2007-university.pdf	статья	paco-das-escolas	XVI–XIX века	Социальная история университета	Уточнить временные рамки
+../library/coimbra/articles/world-239f/garrido-2019-magalhaes.pdf	статья		XX век	Преподавание истории	Определить предмет статьи
+../library/coimbra/maps/images/world-239f/foz-1943-carta-64.jpg	карта	river	XX век	Устье Мондегу	Сохранить гидрографическую съёмку
 ../library/conimbriga/articles/world-239f/buraca-2025-in-vino-veritas.pdf	статья	conimbriga	Римское время	Содержимое амфор	Проверить результаты анализа остатков
-../library/coimbra/data/world-239f/getty-tgn-7010814.json	файл	coimbra aeminium	Античность	Имена Коимбры	Уточнить варианты для поиска
+../library/coimbra/data/world-239f/getty-tgn-7010814.json	файл	archaeology	Античность	Имена Коимбры	Уточнить варианты для поиска
 ../library/conimbriga/data/world-239f/getty-tgn-7031751.json	файл	conimbriga	Античность	Имена Конимбриги	Уточнить варианты для поиска
-../library/coimbra/dissertations/world-239f/goia-2011-toponimia.pdf	диссертация	coimbra	VIII–X века	Исламская Коимбра у да Гойи	Проверить датировки по источнику Бедрничека
-../library/coimbra/articles/world-239f/fonseca-1995-chronicas.pdf	статья	coimbra mosteiro-de-santa-cruz	Средневековье	Рукопись Санта-Круш	Проверить шифр памятника и связь с PMH
-../library/unknown/books/world-235/muqtabis-2-1-makki-riyadh.pdf	книга	coimbra	VIII–IX века	арабские хроники	Прочитать сообщения о западе и Коимбре за 808–826 годы
-../library/unknown/books/world-235/muqtabis-2-2-makki-cairo-1994.pdf	книга	coimbra	IX век	арабские хроники	Проверить сообщения о Коимбре за 847–881 годы
-../library/unknown/books/world-235/muqtabis-3-makki-riyadh-2009.pdf	книга	coimbra	IX век	арабские хроники	Прочитать рассказ о Сурунбаки и комментарий издателя
-../library/unknown/books/world-235/muqtabis-3-arabi-1990.pdf	книга	coimbra	IX век	арабские хроники	Сверить второе издание рассказа о Сурунбаки
-../library/unknown/books/world-235/muqtabis-7-hajji-beirut-1965.pdf	книга	coimbra	X век	арабские хроники	Проверить упоминания Коимбры в 971–975 годах
-../library/unknown/books/world-235/anales-palatinos-garcia-gomez.pdf	книга	coimbra	X век	арабские хроники	Сверить Муктабис VII по испанскому переводу
-../library/unknown/dissertations/world-235/boubaya-2020-akhbar-dawla-amiriyya.pdf	диссертация	coimbra	X–XI века	арабские хроники	Проверить, есть ли независимое сообщение о 987 годе
-../library/portugal/articles/world-235/garcia-1950-moedas-visigodas-lusitania.pdf	статья	coimbra aeminium	VI–VII века	монетный двор Eminio	Собрать типы монет с именем Eminio
-../library/portugal/articles/world-235/quiroga-lovelle-1997-monetario-suevo-visigodo.pdf	статья	coimbra aeminium	V–VII века	монетный двор Eminio	Сравнить чеканку Eminio с северными монетными дворами
-../library/portugal/articles/world-235/fatia-vital-numismatica-alta-idade-media.pdf	статья	coimbra aeminium	V–XI века	монетный двор Eminio	Сверить перечень королей на монетах Eminio
+../library/coimbra/dissertations/world-239f/goia-2011-toponimia.pdf	диссертация		VIII–X века	Исламская Коимбра у да Гойи	Проверить датировки по источнику Бедрничека
+../library/coimbra/articles/world-239f/fonseca-1995-chronicas.pdf	статья	mosteiro-de-santa-cruz	Средневековье	Рукопись Санта-Круш	Проверить шифр памятника и связь с PMH
+../library/unknown/books/world-235/muqtabis-2-1-makki-riyadh.pdf	книга		VIII–IX века	арабские хроники	Прочитать сообщения о западе и Коимбре за 808–826 годы
+../library/unknown/books/world-235/muqtabis-2-2-makki-cairo-1994.pdf	книга		IX век	арабские хроники	Проверить сообщения о Коимбре за 847–881 годы
+../library/unknown/books/world-235/muqtabis-3-makki-riyadh-2009.pdf	книга		IX век	арабские хроники	Прочитать рассказ о Сурунбаки и комментарий издателя
+../library/unknown/books/world-235/muqtabis-3-arabi-1990.pdf	книга		IX век	арабские хроники	Сверить второе издание рассказа о Сурунбаки
+../library/unknown/books/world-235/muqtabis-7-hajji-beirut-1965.pdf	книга		X век	арабские хроники	Проверить упоминания Коимбры в 971–975 годах
+../library/unknown/books/world-235/anales-palatinos-garcia-gomez.pdf	книга		X век	арабские хроники	Сверить Муктабис VII по испанскому переводу
+../library/unknown/dissertations/world-235/boubaya-2020-akhbar-dawla-amiriyya.pdf	диссертация		X–XI века	арабские хроники	Проверить, есть ли независимое сообщение о 987 годе
+../library/portugal/articles/world-235/garcia-1950-moedas-visigodas-lusitania.pdf	статья	archaeology	VI–VII века	монетный двор Eminio	Собрать типы монет с именем Eminio
+../library/portugal/articles/world-235/quiroga-lovelle-1997-monetario-suevo-visigodo.pdf	статья	archaeology	V–VII века	монетный двор Eminio	Сравнить чеканку Eminio с северными монетными дворами
+../library/portugal/articles/world-235/fatia-vital-numismatica-alta-idade-media.pdf	статья	archaeology	V–XI века	монетный двор Eminio	Сверить перечень королей на монетах Eminio
 ../library/conimbriga/articles/world-235/figueiredo-1986-ceramica-cinzenta-fina.pdf	статья	conimbriga	Железный век · римское время	керамика	Проверить, годится ли серая керамика для датировки исламских слоёв
-../library/coimbra/articles/world-235/alarcao-2013-percursos-ibn-maruan.pdf	статья	coimbra	IX век	Коимбра IX века	Сверить роль Коимбры в событиях 876–884 годов
-../library/unknown/books/world-235b/ibn-khaldun-4-shihada-zakkar-beirut-2000.pdf	книга	coimbra	IX век	арабские хроники	Найти первоисточник рассказа о захвате Коимбры Сурунбаки
-../library/unknown/books/world-235b/codera-1917-estudios-criticos-2.pdf	книга	coimbra	IX век	арабские хроники	Проследить путь рассказа о Сурунбаки от Ибн Халдуна к историкам
-../library/unknown/books/world-235b/gayangos-1843-mohammedan-dynasties-2.pdf	книга	coimbra	IX–XI века	арабские хроники	Проверить ссылку Котарело на извлечения из Ибн Хайяна
-../library/portugal/articles/world-235b/mateu-llopis-1942-nombres-lugar-numerario-suevo-visigodo.pdf	статья	coimbra aeminium	V–VII века	монетный двор Eminio	Проверить, была ли чеканка Eminio до вестготов
-../library/unknown/books/world-235b/miles-1952-coinage-visigoths-spain.xml	книга	coimbra aeminium	VI–VII века	монетный двор Eminio	Проверить Витериха и Гундемара на монетах Eminio
-../library/unknown/books/world-239g/ibn-idhari-bayan-awwad-v2.pdf	книга	coimbra	X–XI века	арабские хроники	Найти год взятия Коимбры у Ибн Изари
-../library/unknown/books/world-239g/ibn-idhari-bayan-awwad-v3.pdf	книга	coimbra	XII век	арабские хроники	Найти поздние походы на Коимбру
-../library/unknown/articles/world-239g/bartlett-oddy-morrisson-2011-visigothic-gold.pdf	статья	coimbra aeminium	VI–VII века	монетный двор Eminio	Найти монеты Eminio вне собрания ANS
+../library/coimbra/articles/world-235/alarcao-2013-percursos-ibn-maruan.pdf	статья		IX век	Коимбра IX века	Сверить роль Коимбры в событиях 876–884 годов
+../library/unknown/books/world-235b/ibn-khaldun-4-shihada-zakkar-beirut-2000.pdf	книга		IX век	арабские хроники	Найти первоисточник рассказа о захвате Коимбры Сурунбаки
+../library/unknown/books/world-235b/codera-1917-estudios-criticos-2.pdf	книга		IX век	арабские хроники	Проследить путь рассказа о Сурунбаки от Ибн Халдуна к историкам
+../library/unknown/books/world-235b/gayangos-1843-mohammedan-dynasties-2.pdf	книга		IX–XI века	арабские хроники	Проверить ссылку Котарело на извлечения из Ибн Хайяна
+../library/portugal/articles/world-235b/mateu-llopis-1942-nombres-lugar-numerario-suevo-visigodo.pdf	статья	archaeology	V–VII века	монетный двор Eminio	Проверить, была ли чеканка Eminio до вестготов
+../library/unknown/books/world-235b/miles-1952-coinage-visigoths-spain.xml	книга	archaeology	VI–VII века	монетный двор Eminio	Проверить Витериха и Гундемара на монетах Eminio
+../library/unknown/books/world-239g/ibn-idhari-bayan-awwad-v2.pdf	книга		X–XI века	арабские хроники	Найти год взятия Коимбры у Ибн Изари
+../library/unknown/books/world-239g/ibn-idhari-bayan-awwad-v3.pdf	книга		XII век	арабские хроники	Найти поздние походы на Коимбру
+../library/unknown/articles/world-239g/bartlett-oddy-morrisson-2011-visigothic-gold.pdf	статья	archaeology	VI–VII века	монетный двор Eminio	Найти монеты Eminio вне собрания ANS
 ../library/coimbra/articles/world-239b/campos-repas-2025-lorvao-parishes.pdf	статья	igreja-de-sao-bartolomeu igreja-de-sao-pedro mosteiro-de-lorvao	X–XV века	церкви и предместья	Установить, какие постройки названы до 1000 года.
-../library/coimbra/articles/world-239b/david-1947-annales-portugalenses-veteres.pdf	статья	coimbra	X–XI века	анналы	Установить происхождение рассказа о семи годах после похода Альмансора.
-../library/centro/articles/world-239b/nascimento-cartulario-lorvao-codolga.pdf	статья	mosteiro-de-lorvao coimbra	IX–X века	грамоты Лорвана	Проверить дату и редакции дарения Algazala и Lauredo.
-../library/coimbra/articles/world-239b/rodrigues-inscricoes-romanas-machado-castro.pdf	статья	machado-de-castro coimbra	IV век	эпиграфика	Уточнить место повторного использования CIL II 5239.
-../library/mixed/journals/world-239b/conimbriga-10-1971.pdf	журнал	forum-de-aeminium machado-de-castro patio-das-escolas	I–IV века	археология	Отделить находки в засыпках от датированных слоёв.
-../library/mixed/articles/world-239b/curchin-2014-civic-leaders-hispania.pdf	статья	coimbra	IV век	эпиграфика	Развести Констанция I и II для посвящения общины.
-../library/mixed/journals/world-239b/hispania-epigraphica-18-espana.pdf	журнал	coimbra	римское время	эпиграфика	Различить надпись эминийца и находку в Коимбре.
-../library/portugal/articles/world-239b/sidarus-2005-arabismo-traducoes.pdf	статья	coimbra mosteiro-de-lorvao	X–XIII века	мосарабы	Развести корпус грамот Лорвана и Livro Preto.
-../library/mixed/books/world-239b/pereyra-2021-conflictos-resistencias.pdf	книга	coimbra	XI век	осада 1064 года	Отделить литературные мотивы от описаний укреплений.
-../library/coimbra/journals/world-239b/25-de-abril-31-1978-coimbra.pdf	журнал	coimbra se-velha machado-de-castro	IV–XX века	виды города	Сопоставить пересказ о камне с опубликованными видами.
-../library/mixed/data/world-239b/emcity-2022-programa.pdf	материалы	coimbra	поздняя Античность	библиография	Найти доклад о переходе от античного города к раннесредневековому.
+../library/coimbra/articles/world-239b/david-1947-annales-portugalenses-veteres.pdf	статья		X–XI века	анналы	Установить происхождение рассказа о семи годах после похода Альмансора.
+../library/centro/articles/world-239b/nascimento-cartulario-lorvao-codolga.pdf	статья	mosteiro-de-lorvao	IX–X века	грамоты Лорвана	Проверить дату и редакции дарения Algazala и Lauredo.
+../library/coimbra/articles/world-239b/rodrigues-inscricoes-romanas-machado-castro.pdf	статья	machado-de-castro	IV век	эпиграфика	Уточнить место повторного использования CIL II 5239.
+../library/mixed/journals/world-239b/conimbriga-10-1971.pdf	журнал	forum-de-aeminium machado-de-castro paco-das-escolas	I–IV века	археология	Отделить находки в засыпках от датированных слоёв.
+../library/mixed/articles/world-239b/curchin-2014-civic-leaders-hispania.pdf	статья		IV век	эпиграфика	Развести Констанция I и II для посвящения общины.
+../library/mixed/journals/world-239b/hispania-epigraphica-18-espana.pdf	журнал		римское время	эпиграфика	Различить надпись эминийца и находку в Коимбре.
+../library/portugal/articles/world-239b/sidarus-2005-arabismo-traducoes.pdf	статья	mosteiro-de-lorvao	X–XIII века	мосарабы	Развести корпус грамот Лорвана и Livro Preto.
+../library/mixed/books/world-239b/pereyra-2021-conflictos-resistencias.pdf	книга		XI век	осада 1064 года	Отделить литературные мотивы от описаний укреплений.
+../library/coimbra/journals/world-239b/25-de-abril-31-1978-coimbra.pdf	журнал	se-velha machado-de-castro	IV–XX века	виды города	Сопоставить пересказ о камне с опубликованными видами.
+../library/mixed/data/world-239b/emcity-2022-programa.pdf	материалы		поздняя Античность	библиография	Найти доклад о переходе от античного города к раннесредневековому.
 ../library/mixed/articles/world-239b/oliveira-2020-arqueologia-universitaria.pdf	статья	forum-de-aeminium	I век	форум	Проверить раннее резюме раскопок форума 1992–1998.
 ../library/coimbra/articles/world-239b/medici-2018-vidro-machado-castro.pdf	статья	machado-de-castro forum-de-aeminium	XVI век	епископский дворец	Проверить датировку стекла над криптопортиком.
-../library/mixed/articles/world-239b/fernandes-2020-terra-pedras-cacos.pdf	статья	forum-de-aeminium coimbra	раннее Средневековье	исламская археология	Найти исследования раскопов старого форума после античности.
-../library/mixed/articles/world-239b/pisa-2019-gallaecia.pdf	статья	coimbra	римское время	география	Проверить характер расстояния между Braga и Aeminium.
-../library/conimbriga/data/world-239b/oxford-chre-4239-4405.txt	материалы	coimbra	III–IV века	историческая география	Проверить привязку двух кладов с меткой Aeminium.
-../library/coimbra/data/world-239b/chronicum-lusitanum-era-1025.txt	материалы	coimbra	X век	анналы	Сопоставить чтение года в онлайн-публикации и печатном издании.
-../library/coimbra/dissertations/world-239c/perez-marinas-2016-tierra-de-nadie.pdf	диссертация	coimbra patio-das-escolas forum-de-aeminium	IX–XI века	алкасар	Где в корпусе H42 и к чему относится IX век?
-../library/coimbra/articles/world-239c/perez-marinas-2014-cronicas-alfonso-iii.pdf	статья	coimbra	IX век	походы	Как датирован поход и откуда сообщение?
-../library/coimbra/articles/world-239c/gouveia-2010-anais-lorvao-apresentacao.pdf	статья	coimbra mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–X века	анналы	Как распределены 878 и 987/988 по рукописным традициям?
-../library/coimbra/books/world-239c/nascimento-meirinhos-1997-codices-santa-cruz.pdf	книга	coimbra mosteiro-de-santa-cruz	XII–XV века	рукописи	Где искать переписанный в Санта-Круш текст ранних анналов?
-../library/coimbra/articles/world-239c/acero-perez-2019-ciclo-agua.pdf	статья	coimbra aeminium forum-de-aeminium machado-de-castro	Римская эпоха	водоотведение	Найти профиль коллектора, примыкания и положение фонтана.
-../library/coimbra/dissertations/world-239c/martins-2013-persistencia-formas-urbanas.pdf	диссертация	coimbra aeminium forum-de-aeminium machado-de-castro	Римская эпоха	планировка	Сопоставить контур форума со старой сеткой Алты.
-../library/coimbra/dissertations/world-239c/silva-2020-cidade-romana.pdf	диссертация	coimbra aeminium forum-de-aeminium cerca-de-coimbra	Римская эпоха	планировка	Проверить оценки площади, периметра и модуля квартала.
-../library/coimbra/articles/world-239c/fabiao-2010-modelos-forenses.pdf	статья	coimbra aeminium forum-de-aeminium	Римская эпоха	форум	Какие элементы автор сопоставляет с Conimbriga?
-../library/coimbra/articles/world-239c/fernandez-morillo-1992-fortificaciones-ii.pdf	статья	coimbra aeminium cerca-de-coimbra	III–IV века	укрепления	Чем обосновывали позднеримскую стену к 1992 г.?
-../library/coimbra/articles/world-239c/gouveia-2018-nos-condes.pdf	статья	coimbra	IX–XI века	историография	Кому и когда приписана presúria?
-../library/coimbra/articles/world-239c/inacio-2015-ceramica-islamica.pdf	статья	coimbra forum-de-aeminium	Исламская эпоха	керамика	Выявить публикацию комплекса Коимбры.
-../library/coimbra/articles/world-239c/arezes-2015-formas-ceramicas-indice.pdf	статья	coimbra forum-de-aeminium	Средние века	библиография	Где опубликована типология керамики форума?
-../library/coimbra/articles/world-239c/marques-2017-gusmao.pdf	статья	coimbra aeminium	Античность	историография	Как отличить старые локализации от археологических выводов?
-../library/coimbra/articles/world-239c/morais-2013-durius-leca.pdf	статья	coimbra aeminium	Римская эпоха	речные пути	Даёт ли статья положение пристани?
-../library/coimbra/articles/world-239c/paniego-2014-turdulos.pdf	статья	coimbra aeminium	Античность	география	Проверить топоним у Плиния.
-../library/coimbra/articles/world-239c/martinez-1990-faros.pdf	статья	coimbra aeminium	Римская эпоха	эпиграфика	Почему в работе о маяках назван Aeminium?
-../library/coimbra/articles/world-239c/berrocal-1992-testimonio.pdf	статья	coimbra aeminium	Античность	география	Выделить античное свидетельство из повторной цитаты.
-../library/coimbra/articles/world-239c/meirinhos-frias-2001-bibliografia-santa-cruz.pdf	статья	coimbra mosteiro-de-santa-cruz	Средние века	библиография	Найти библиографический указатель по Санта-Круш.
-../library/coimbra/articles/world-239c/botelho-lencart-2023-sao-paulo.pdf	статья	coimbra	Средние века	церкви	Различить церковь São Paulo de Frades и городские посвящения.
-../library/coimbra/articles/world-239c/sousa-2023-caldeirinha-lorvao.pdf	статья	coimbra machado-de-castro mosteiro-de-lorvao	Средние века	музейные собрания	Как отделить место хранения от происхождения?
-../library/coimbra/articles/world-239c/gomes-2000-notariado.pdf	статья	coimbra	XII–XIV века	дипломатика	Относится ли надпись São Pedro на л. 38 к Алте?
-../library/coimbra/data/world-239c/ribeiro-1989-vasego-soure-hd017109.txt	материалы	coimbra aeminium	III–IV века	эпиграфика	Можно ли оставить HD017109 в городской выборке?
-../library/coimbra/data/world-239c/gouveia-2008-anais-lorvao-run-115840.txt	материалы	coimbra mosteiro-de-lorvao	IX–XII века	анналы	Как найти полную диссертацию из позиции 16?
-../library/coimbra/data/world-239c/hal-lorvao-aeminium-bibliografia.txt	материалы	coimbra aeminium mosteiro-de-lorvao	I–XI века	библиография	Какие работы HAL стоит получить отдельно?
-../library/coimbra/articles/world-239d/catarino-filipe-santos-2009-coimbra-islamica-xelb-9.pdf	статья	coimbra patio-das-escolas colegio-da-trindade castelo-de-coimbra	VIII–XIII века	керамика	Какие формы и контексты датируются до 1000 г.?
-../library/coimbra/articles/world-239d/silva-2015-medieval-pottery-forum-aeminium.pdf	статья	coimbra forum-de-aeminium machado-de-castro paco-episcopal	IX–XIII века	керамика	Разнести комплексы запада форума по месту и времени.
-../library/coimbra/dissertations/world-239d/gouveia-2008-anais-de-lorvao.pdf	диссертация	coimbra mosteiro-de-lorvao	IX–XII века	анналы	Что действительно записано в анналах Лорвана о городе?
-../library/coimbra/articles/world-239d/barcelo-2023-loza-dorada-sevilla.pdf	статья	coimbra patio-das-escolas	XI век	керамика	Уточнить датировку двух фрагментов люстровой посуды.
-../library/coimbra/articles/world-239d/gomes-2016-iconografia-garb.pdf	статья	coimbra patio-das-escolas	XI век	керамика	Получить фотографии обеих находок из дворца.
-../library/coimbra/articles/world-239d/gomez-2018-verde-morado.pdf	статья	coimbra patio-das-escolas	X–XII века	керамика	На каком основании город включён в карту X века?
-../library/coimbra/articles/world-239d/gomez-2019-jarras-bilhas.pdf	статья	coimbra	Исламская эпоха	керамика	Проверить номенклатуру кувшинов и кувшинчиков.
-../library/coimbra/articles/world-239d/liberato-2013-ceramica-santarem.pdf	статья	coimbra patio-das-escolas	X–XI века	керамика	Независимо ли упоминание дорогой посуды в Коимбре?
-../library/coimbra/articles/world-239d/cavaco-2022-alumiar-periodo-islamico.pdf	статья	coimbra forum-de-aeminium	IX–X века	освещение	Чем датирована лампа из переулка?
-../library/coimbra/articles/world-239d/liberato-2021-ceramica-tradicao-islamica.pdf	статья	coimbra forum-de-aeminium patio-das-escolas	IX–XIV века	керамика	Отделить раннюю группу от поздних импортов.
-../library/coimbra/articles/world-239d/furtado-2021-writing-history-portugal.pdf	статья	coimbra mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XII века	рукописи	Уточнить шифр анналов Лорвана и состав рукописи.
-../library/coimbra/books/world-239d/krus-2011-construcao-passado-medieval.pdf	книга	coimbra mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XII века	анналы	Как различены традиции Лорвана и Санта-Круш?
-../library/coimbra/articles/world-239d/fernandes-rei-2011-islam-mozarabs.pdf	статья	coimbra mosteiro-de-lorvao	IX–XI века	библиография	Какие публикации помогают интерпретировать сведения картулярия?
-../library/coimbra/articles/world-239d/fernandes-2005-arqueologia-medieval.pdf	статья	coimbra patio-das-escolas	Средние века	историография	Как упоминались раскопки до публикации каталога?
-../library/coimbra/reports/world-239d/cmc-beco-das-condeixeiras-1.pdf	статья	coimbra paco-episcopal	XIX–XXI века	топография	Где проходит переулок из публикации Silva?
-../library/coimbra/articles/world-239d/gomes-2022-figueira-velha-1252.pdf	статья	coimbra se-velha mosteiro-de-santa-cruz	XIII век	топография	Что известно о соседях владения из акта 1252 г.?
-../library/coimbra/articles/world-239d/gouveia-2009-imagens-se-coimbra.pdf	статья	coimbra se-velha	XII век	алтарь	Какой интерьер описывается в работе 2009 г.?
-../library/coimbra/articles/world-239d/costa-2022-doacao-afonso-iii-1260.pdf	статья	coimbra se-velha	XIII век	дипломатика	Относится ли недвижимость к городской территории?
-../library/coimbra/journals/world-239d/rualarga-48-2017-coimbra-tempo-ignoto.pdf	журнал	coimbra	Доримская эпоха	археология	Различить левый берег и городской акрополь.
-../library/coimbra/objects/images/world-239d/lsa-2434-aeminium-head.jpg	фото	coimbra aeminium	IV век	скульптура	Сверить атрибуцию и сохранность головы.
-../library/coimbra/drawings/images/world-239d/haupt-lorvao-klosterhof-34repo40.jpg	рисунок	coimbra mosteiro-de-lorvao	XIX век	монастырь	Что видно на рисунке двора?
-../library/coimbra/books/world-239e/wilczynski-2011-krolestwo-swebow-krakow.pdf	книга	coimbra aeminium conimbriga	V–VI века	Свевы и две Конимбриги	Проверить, к какому городу относится разрушение стен у Идация
-../library/coimbra/dissertations/world-239e/mestek-2023-gallaecia-suebu-vizigotu-praha.pdf	диссертация	coimbra aeminium conimbriga	V–VII века	Кафедра и монетный двор	Сопоставить название кафедры, монетного двора и прихода
-../library/coimbra/books/world-239e/garcia-moreno-1974-prosopografia-reino-visigodo-toledo.pdf	книга	coimbra aeminium conimbriga	VI–VII века	Подписи епископов	Проверить титул Поссидония и последующие формы
-../library/coimbra/articles/world-239e/bastos-2018-diocese-coimbra-mirabilia-26.pdf	статья	coimbra aeminium conimbriga se-velha	VI–XII века	Преемство епархии	Развести первое известное свидетельство и гипотезу о ранней общине
-../library/coimbra/data/world-239e/machado-neto-2026-lower-mondego-eaa-athens-abstracts-riga.pdf	материалы	coimbra mondego aeminium conimbriga	Железный век — поздняя античность	Палеоэстуарий Мондегу	Как связаны речное сообщение и сухопутные пути
-../library/coimbra/dissertations/world-239e/soras-2010-conimbriga-lusitania-bergen.pdf	диссертация	coimbra aeminium conimbriga mondego	I век до н. э. — V век	Дороги и снабжение	Проверить расстояние между городами и происхождение сырья
+../library/mixed/articles/world-239b/fernandes-2020-terra-pedras-cacos.pdf	статья	forum-de-aeminium	раннее Средневековье	исламская археология	Найти исследования раскопов старого форума после античности.
+../library/mixed/articles/world-239b/pisa-2019-gallaecia.pdf	статья		римское время	география	Проверить характер расстояния между Braga и Aeminium.
+../library/conimbriga/data/world-239b/oxford-chre-4239-4405.txt	материалы		III–IV века	историческая география	Проверить привязку двух кладов с меткой Aeminium.
+../library/coimbra/data/world-239b/chronicum-lusitanum-era-1025.txt	материалы		X век	анналы	Сопоставить чтение года в онлайн-публикации и печатном издании.
+../library/coimbra/dissertations/world-239c/perez-marinas-2016-tierra-de-nadie.pdf	диссертация	paco-das-escolas forum-de-aeminium	IX–XI века	алкасар	Где в корпусе H42 и к чему относится IX век?
+../library/coimbra/articles/world-239c/perez-marinas-2014-cronicas-alfonso-iii.pdf	статья		IX век	походы	Как датирован поход и откуда сообщение?
+../library/coimbra/articles/world-239c/gouveia-2010-anais-lorvao-apresentacao.pdf	статья	mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–X века	анналы	Как распределены 878 и 987/988 по рукописным традициям?
+../library/coimbra/books/world-239c/nascimento-meirinhos-1997-codices-santa-cruz.pdf	книга	mosteiro-de-santa-cruz	XII–XV века	рукописи	Где искать переписанный в Санта-Круш текст ранних анналов?
+../library/coimbra/articles/world-239c/acero-perez-2019-ciclo-agua.pdf	статья	archaeology forum-de-aeminium machado-de-castro	Римская эпоха	водоотведение	Найти профиль коллектора, примыкания и положение фонтана.
+../library/coimbra/dissertations/world-239c/martins-2013-persistencia-formas-urbanas.pdf	диссертация	archaeology forum-de-aeminium machado-de-castro	Римская эпоха	планировка	Сопоставить контур форума со старой сеткой Алты.
+../library/coimbra/dissertations/world-239c/silva-2020-cidade-romana.pdf	диссертация	archaeology forum-de-aeminium cerca-de-coimbra	Римская эпоха	планировка	Проверить оценки площади, периметра и модуля квартала.
+../library/coimbra/articles/world-239c/fabiao-2010-modelos-forenses.pdf	статья	archaeology forum-de-aeminium	Римская эпоха	форум	Какие элементы автор сопоставляет с Conimbriga?
+../library/coimbra/articles/world-239c/fernandez-morillo-1992-fortificaciones-ii.pdf	статья	archaeology cerca-de-coimbra	III–IV века	укрепления	Чем обосновывали позднеримскую стену к 1992 г.?
+../library/coimbra/articles/world-239c/gouveia-2018-nos-condes.pdf	статья		IX–XI века	историография	Кому и когда приписана presúria?
+../library/coimbra/articles/world-239c/inacio-2015-ceramica-islamica.pdf	статья	forum-de-aeminium	Исламская эпоха	керамика	Выявить публикацию комплекса Коимбры.
+../library/coimbra/articles/world-239c/arezes-2015-formas-ceramicas-indice.pdf	статья	forum-de-aeminium	Средние века	библиография	Где опубликована типология керамики форума?
+../library/coimbra/articles/world-239c/marques-2017-gusmao.pdf	статья	archaeology	Античность	историография	Как отличить старые локализации от археологических выводов?
+../library/coimbra/articles/world-239c/morais-2013-durius-leca.pdf	статья	archaeology	Римская эпоха	речные пути	Даёт ли статья положение пристани?
+../library/coimbra/articles/world-239c/paniego-2014-turdulos.pdf	статья	archaeology	Античность	география	Проверить топоним у Плиния.
+../library/coimbra/articles/world-239c/martinez-1990-faros.pdf	статья	archaeology	Римская эпоха	эпиграфика	Почему в работе о маяках назван Aeminium?
+../library/coimbra/articles/world-239c/berrocal-1992-testimonio.pdf	статья	archaeology	Античность	география	Выделить античное свидетельство из повторной цитаты.
+../library/coimbra/articles/world-239c/meirinhos-frias-2001-bibliografia-santa-cruz.pdf	статья	mosteiro-de-santa-cruz	Средние века	библиография	Найти библиографический указатель по Санта-Круш.
+../library/coimbra/articles/world-239c/botelho-lencart-2023-sao-paulo.pdf	статья		Средние века	церкви	Различить церковь São Paulo de Frades и городские посвящения.
+../library/coimbra/articles/world-239c/sousa-2023-caldeirinha-lorvao.pdf	статья	machado-de-castro mosteiro-de-lorvao	Средние века	музейные собрания	Как отделить место хранения от происхождения?
+../library/coimbra/articles/world-239c/gomes-2000-notariado.pdf	статья		XII–XIV века	дипломатика	Относится ли надпись São Pedro на л. 38 к Алте?
+../library/coimbra/data/world-239c/ribeiro-1989-vasego-soure-hd017109.txt	материалы	archaeology	III–IV века	эпиграфика	Можно ли оставить HD017109 в городской выборке?
+../library/coimbra/data/world-239c/gouveia-2008-anais-lorvao-run-115840.txt	материалы	mosteiro-de-lorvao	IX–XII века	анналы	Как найти полную диссертацию из позиции 16?
+../library/coimbra/data/world-239c/hal-lorvao-aeminium-bibliografia.txt	материалы	archaeology mosteiro-de-lorvao	I–XI века	библиография	Какие работы HAL стоит получить отдельно?
+../library/coimbra/articles/world-239d/catarino-filipe-santos-2009-coimbra-islamica-xelb-9.pdf	статья	paco-das-escolas colegio-da-trindade castelo-de-coimbra	VIII–XIII века	керамика	Какие формы и контексты датируются до 1000 г.?
+../library/coimbra/articles/world-239d/silva-2015-medieval-pottery-forum-aeminium.pdf	статья	forum-de-aeminium machado-de-castro paco-episcopal	IX–XIII века	керамика	Разнести комплексы запада форума по месту и времени.
+../library/coimbra/dissertations/world-239d/gouveia-2008-anais-de-lorvao.pdf	диссертация	mosteiro-de-lorvao	IX–XII века	анналы	Что действительно записано в анналах Лорвана о городе?
+../library/coimbra/articles/world-239d/barcelo-2023-loza-dorada-sevilla.pdf	статья	paco-das-escolas	XI век	керамика	Уточнить датировку двух фрагментов люстровой посуды.
+../library/coimbra/articles/world-239d/gomes-2016-iconografia-garb.pdf	статья	paco-das-escolas	XI век	керамика	Получить фотографии обеих находок из дворца.
+../library/coimbra/articles/world-239d/gomez-2018-verde-morado.pdf	статья	paco-das-escolas	X–XII века	керамика	На каком основании город включён в карту X века?
+../library/coimbra/articles/world-239d/gomez-2019-jarras-bilhas.pdf	статья		Исламская эпоха	керамика	Проверить номенклатуру кувшинов и кувшинчиков.
+../library/coimbra/articles/world-239d/liberato-2013-ceramica-santarem.pdf	статья	paco-das-escolas	X–XI века	керамика	Независимо ли упоминание дорогой посуды в Коимбре?
+../library/coimbra/articles/world-239d/cavaco-2022-alumiar-periodo-islamico.pdf	статья	forum-de-aeminium	IX–X века	освещение	Чем датирована лампа из переулка?
+../library/coimbra/articles/world-239d/liberato-2021-ceramica-tradicao-islamica.pdf	статья	forum-de-aeminium paco-das-escolas	IX–XIV века	керамика	Отделить раннюю группу от поздних импортов.
+../library/coimbra/articles/world-239d/furtado-2021-writing-history-portugal.pdf	статья	mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XII века	рукописи	Уточнить шифр анналов Лорвана и состав рукописи.
+../library/coimbra/books/world-239d/krus-2011-construcao-passado-medieval.pdf	книга	mosteiro-de-lorvao mosteiro-de-santa-cruz	IX–XII века	анналы	Как различены традиции Лорвана и Санта-Круш?
+../library/coimbra/articles/world-239d/fernandes-rei-2011-islam-mozarabs.pdf	статья	mosteiro-de-lorvao	IX–XI века	библиография	Какие публикации помогают интерпретировать сведения картулярия?
+../library/coimbra/articles/world-239d/fernandes-2005-arqueologia-medieval.pdf	статья	paco-das-escolas	Средние века	историография	Как упоминались раскопки до публикации каталога?
+../library/coimbra/reports/world-239d/cmc-beco-das-condeixeiras-1.pdf	статья	paco-episcopal	XIX–XXI века	топография	Где проходит переулок из публикации Silva?
+../library/coimbra/articles/world-239d/gomes-2022-figueira-velha-1252.pdf	статья	se-velha mosteiro-de-santa-cruz	XIII век	топография	Что известно о соседях владения из акта 1252 г.?
+../library/coimbra/articles/world-239d/gouveia-2009-imagens-se-coimbra.pdf	статья	se-velha	XII век	алтарь	Какой интерьер описывается в работе 2009 г.?
+../library/coimbra/articles/world-239d/costa-2022-doacao-afonso-iii-1260.pdf	статья	se-velha	XIII век	дипломатика	Относится ли недвижимость к городской территории?
+../library/coimbra/journals/world-239d/rualarga-48-2017-coimbra-tempo-ignoto.pdf	журнал		Доримская эпоха	археология	Различить левый берег и городской акрополь.
+../library/coimbra/objects/images/world-239d/lsa-2434-aeminium-head.jpg	фото	archaeology	IV век	скульптура	Сверить атрибуцию и сохранность головы.
+../library/coimbra/drawings/images/world-239d/haupt-lorvao-klosterhof-34repo40.jpg	рисунок	mosteiro-de-lorvao	XIX век	монастырь	Что видно на рисунке двора?
+../library/coimbra/books/world-239e/wilczynski-2011-krolestwo-swebow-krakow.pdf	книга	archaeology conimbriga	V–VI века	Свевы и две Конимбриги	Проверить, к какому городу относится разрушение стен у Идация
+../library/coimbra/dissertations/world-239e/mestek-2023-gallaecia-suebu-vizigotu-praha.pdf	диссертация	archaeology conimbriga	V–VII века	Кафедра и монетный двор	Сопоставить название кафедры, монетного двора и прихода
+../library/coimbra/books/world-239e/garcia-moreno-1974-prosopografia-reino-visigodo-toledo.pdf	книга	archaeology conimbriga	VI–VII века	Подписи епископов	Проверить титул Поссидония и последующие формы
+../library/coimbra/articles/world-239e/bastos-2018-diocese-coimbra-mirabilia-26.pdf	статья	archaeology conimbriga se-velha	VI–XII века	Преемство епархии	Развести первое известное свидетельство и гипотезу о ранней общине
+../library/coimbra/data/world-239e/machado-neto-2026-lower-mondego-eaa-athens-abstracts-riga.pdf	материалы	river archaeology conimbriga	Железный век — поздняя античность	Палеоэстуарий Мондегу	Как связаны речное сообщение и сухопутные пути
+../library/coimbra/dissertations/world-239e/soras-2010-conimbriga-lusitania-bergen.pdf	диссертация	archaeology conimbriga river	I век до н. э. — V век	Дороги и снабжение	Проверить расстояние между городами и происхождение сырья
 ../library/conimbriga/dissertations/world-239e/uramova-2013-rimske-zahrady-praha.pdf	диссертация	conimbriga	Римская эпоха — VI век	Перистили Конимбриги	Найти планы садов и свидетельства позднего использования домов
-../library/coimbra/dissertations/world-239e/bedrnicek-2017-arabsky-jazyk-portugalstina-praha.pdf	диссертация	coimbra	VIII–X века	Португальская топонимия	Проверить источники дат для исламской Коимбры
-../library/coimbra/books/world-239e/jbc-362909-diccion-clas-aeminium-ndigorp017966.pdf	книга	coimbra aeminium	Античность и позднейшая рецепция	Рукописный словарь	Проверить чтение рукописной статьи Aeminium
-../library/coimbra/books/world-239e/world-displayed-1768-portugal-kb-dk.pdf	книга	coimbra ponte-velha cerca-de-coimbra mosteiro-de-santa-cruz	XVIII век	Мост и городские ворота	Сверить описание моста и стен с печатным оригиналом
-../library/coimbra/books/world-239e/barany-2024-mercenaries-crusaders-neves-debrecen.pdf	книга	coimbra mosteiro-de-santa-cruz	XII век	Livro de Noa	Различить анналы Санта-Круш и Лорвана
-../library/coimbra/books/world-239e/stieler-1851-skol-atlas-stockholm-alvin.pdf	книга	coimbra mondego	XIX век	Обзорная карта Пиренеев	Проверить положение города относительно побережья
-../library/coimbra/books/world-239e/iorga-1928-portugalia-bcu-cluj.pdf	книга	coimbra mondego	XX век	Путевые наблюдения	Найти самостоятельное описание города и реки
-../library/coimbra/journals/world-239e/cultura-crestina-1938-3-4-coimbra-blaj.pdf	журнал	coimbra	XVI–XX века	Рецепция истории университета	Проверить содержание заметки о Коимбре
-../library/coimbra/journals/world-239e/matos-2014-population-studies-8-1-cluj.pdf	журнал	coimbra	XIX век	Статистика округа	Проверить территорию статистических рядов
-../library/coimbra/dissertations/world-239e/sobolevicova-2010-portugalske-umeni-architektura.pdf	диссертация	coimbra se-velha	Средние века — XX век	Терминология памятников	Разобрать перевод названия кафедрального собора
-../library/coimbra/books/images/world-239e/1511-ptolemy-lusitania-nb-0031.jpg	скан	coimbra aeminium	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
-../library/coimbra/books/images/world-239e/1540-ptolemy-lusitania-nb-0067.jpg	скан	coimbra aeminium	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
-../library/coimbra/books/images/world-239e/1542-ptolemy-lusitania-nb-0067.jpg	скан	coimbra aeminium	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
-../library/coimbra/books/images/world-239e/1561-tolomeo-lancobriga-eminio-nb-0098.jpg	скан	coimbra aeminium mondego	II век и XVI век	История атрибуции топонима	Проверить, к какой строке относится глосса Coimbra
-../library/coimbra/books/images/world-239e/1561-tolomeo-index-coimbra-nb-0693.jpg	скан	coimbra aeminium	XVI век	Указатель к таблице	Проследить путь от указателя к строке таблицы
-../library/coimbra/books/images/world-239e/1564-tolomeo-lancobriga-eminio-nb-0102.jpg	скан	coimbra aeminium mondego	II век и XVI век	История атрибуции топонима	Проверить, к какой строке относится глосса Coimbra
-../library/coimbra/books/images/world-239e/1564-tolomeo-index-coimbra-nb-0701.jpg	скан	coimbra aeminium	XVI век	Указатель к таблице	Проследить путь от указателя к строке таблицы
-../library/coimbra/books/images/world-239e/1621-merula-lima-nb-0238.jpg	скан	coimbra aeminium	XVII век	Ложное совпадение Aeminium	Разобрать контекст гидронима
-../library/coimbra/books/images/world-239e/1570-ortelius-coimbra-nb-0244.jpg	скан	coimbra patio-das-escolas	XVI век	Указатель Ортелия	Проверить контекст названия города
-../library/coimbra/books/images/world-239e/1570-ortelius-coimbra-nb-0270.jpg	скан	coimbra patio-das-escolas	XVI век	Указатель Ортелия	Проверить контекст названия города
-../library/coimbra/maps/images/world-239e/1635-blaeu-portugallia-nb-0320.jpg	карта	coimbra mondego	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
-../library/coimbra/maps/images/world-239e/1635-blaeu-portugallia-nb-0321.jpg	карта	coimbra mondego	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
-../library/coimbra/books/images/world-239e/1635-blaeu-coimbra-nb-0322.jpg	скан	coimbra mondego	XVII век	Описание Коимбры	Отделить текст атласа от карты
-../library/coimbra/maps/images/world-239e/1662-blaeu-portugallia-nb-0178.jpg	карта	coimbra mondego	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
-../library/coimbra/maps/images/world-239e/1662-blaeu-portugallia-nb-0179.jpg	карта	coimbra mondego	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
-../library/coimbra/books/images/world-239e/1662-blaeu-coimbra-nb-0182.jpg	скан	coimbra mondego ponte-velha	XVII век	Описание Коимбры	Отделить текст атласа от карты
-../library/coimbra/books/images/world-239e/1635-index-coimbra-c53-nb-0291.jpg	скан	coimbra	1635	Книжные упоминания	Проверить ценность совпадения
-../library/coimbra/books/images/world-239e/1704-index-coimbra-s8-nb-0658.jpg	скан	coimbra	1704	Книжные упоминания	Проверить ценность совпадения
-../library/coimbra/books/images/world-239e/1770-index-coimbra-s0-nb-0222.jpg	скан	coimbra	1770	Книжные упоминания	Проверить ценность совпадения
-../library/coimbra/books/images/world-239e/1896-index-coimbra-c85-nb-0165.jpg	скан	coimbra	1896	Книжные упоминания	Проверить ценность совпадения
-../library/coimbra/books/images/world-239e/1919-index-coimbra-c22-nb-0004.jpg	скан	coimbra	1919	Книжные упоминания	Проверить ценность совпадения
-../library/coimbra/catalogs/world-239e/oesta-kriegsarchiv-coimbra-14072-braun.pdf	каталог	coimbra mondego	XVI–XVII века	Венская картотека видов	Определить, есть ли новый ракурс
-../library/coimbra/catalogs/world-239e/oesta-kriegsarchiv-coimbra-universitat-g-vii-16-850.pdf	каталог	coimbra patio-das-escolas	XXI век	План университета	Установить шифр листа по университету
-../library/coimbra/journals/world-239e/a-het-1975-coimbra-17-p9.pdf	журнал	coimbra mondego patio-das-escolas	XX век	Виды моста и двора	Установить изображённые виды
-../library/coimbra/journals/world-239e/magyar-csalad-1966-coimbra-p10.pdf	журнал	coimbra mondego mosteiro-de-santa-cruz	XX век	Въезд со стороны Гуарды	Проверить путевые наблюдения
-../library/coimbra/journals/world-239e/meszaros-2018-uj-szo-presszo-coimbra-p14.pdf	журнал	coimbra mondego	XXI век	Панорама города	Найти вид с подъезда к центру
-../library/coimbra/journals/world-239e/meszaros-2018-uj-szo-presszo-coimbra-p15.pdf	журнал	coimbra patio-das-escolas	XXI век	Университет и скульптура	Сверить вторую половину разворота
-../library/coimbra/journals/world-239e/hidrologiai-tajekoztato-1995-portugalia-p31.pdf	журнал	coimbra mondego patio-das-escolas	XX век	Описание университетского холма	Отделить сообщение о визите от гидрологических данных
-../library/coimbra/journals/world-239e/bekesmegyei-kozlony-1879-134-inez.pdf	журнал	coimbra mondego	XIV и XIX века	Предание об Инеш	Оценить свидетельство о месте действия
-../library/coimbra/articles/world-239e/spekner-2004-domonkos-coimbra-p164.pdf	статья	coimbra mondego	XIII век	Доминиканцы в Коимбре	Проверить различие основания монастыря и освящения церкви
-../library/coimbra/journals/world-239e/uj-szo-1979-mondego-0312.pdf	журнал	coimbra mondego	XX век	Строительство на Мондегу	Проверить сообщение о строительстве у города
+../library/coimbra/dissertations/world-239e/bedrnicek-2017-arabsky-jazyk-portugalstina-praha.pdf	диссертация		VIII–X века	Португальская топонимия	Проверить источники дат для исламской Коимбры
+../library/coimbra/books/world-239e/jbc-362909-diccion-clas-aeminium-ndigorp017966.pdf	книга	archaeology	Античность и позднейшая рецепция	Рукописный словарь	Проверить чтение рукописной статьи Aeminium
+../library/coimbra/books/world-239e/world-displayed-1768-portugal-kb-dk.pdf	книга	ponte-velha cerca-de-coimbra mosteiro-de-santa-cruz	XVIII век	Мост и городские ворота	Сверить описание моста и стен с печатным оригиналом
+../library/coimbra/books/world-239e/barany-2024-mercenaries-crusaders-neves-debrecen.pdf	книга	mosteiro-de-santa-cruz	XII век	Livro de Noa	Различить анналы Санта-Круш и Лорвана
+../library/coimbra/books/world-239e/stieler-1851-skol-atlas-stockholm-alvin.pdf	книга	river	XIX век	Обзорная карта Пиренеев	Проверить положение города относительно побережья
+../library/coimbra/books/world-239e/iorga-1928-portugalia-bcu-cluj.pdf	книга	river	XX век	Путевые наблюдения	Найти самостоятельное описание города и реки
+../library/coimbra/journals/world-239e/cultura-crestina-1938-3-4-coimbra-blaj.pdf	журнал		XVI–XX века	Рецепция истории университета	Проверить содержание заметки о Коимбре
+../library/coimbra/journals/world-239e/matos-2014-population-studies-8-1-cluj.pdf	журнал		XIX век	Статистика округа	Проверить территорию статистических рядов
+../library/coimbra/dissertations/world-239e/sobolevicova-2010-portugalske-umeni-architektura.pdf	диссертация	se-velha	Средние века — XX век	Терминология памятников	Разобрать перевод названия кафедрального собора
+../library/coimbra/books/images/world-239e/1511-ptolemy-lusitania-nb-0031.jpg	скан	archaeology	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
+../library/coimbra/books/images/world-239e/1540-ptolemy-lusitania-nb-0067.jpg	скан	archaeology	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
+../library/coimbra/books/images/world-239e/1542-ptolemy-lusitania-nb-0067.jpg	скан	archaeology	II век и XVI век	Координаты Aeminium	Сопоставить чтения строки Aeminium
+../library/coimbra/books/images/world-239e/1561-tolomeo-lancobriga-eminio-nb-0098.jpg	скан	archaeology river	II век и XVI век	История атрибуции топонима	Проверить, к какой строке относится глосса Coimbra
+../library/coimbra/books/images/world-239e/1561-tolomeo-index-coimbra-nb-0693.jpg	скан	archaeology	XVI век	Указатель к таблице	Проследить путь от указателя к строке таблицы
+../library/coimbra/books/images/world-239e/1564-tolomeo-lancobriga-eminio-nb-0102.jpg	скан	archaeology river	II век и XVI век	История атрибуции топонима	Проверить, к какой строке относится глосса Coimbra
+../library/coimbra/books/images/world-239e/1564-tolomeo-index-coimbra-nb-0701.jpg	скан	archaeology	XVI век	Указатель к таблице	Проследить путь от указателя к строке таблицы
+../library/coimbra/books/images/world-239e/1621-merula-lima-nb-0238.jpg	скан	archaeology	XVII век	Ложное совпадение Aeminium	Разобрать контекст гидронима
+../library/coimbra/books/images/world-239e/1570-ortelius-coimbra-nb-0244.jpg	скан	paco-das-escolas	XVI век	Указатель Ортелия	Проверить контекст названия города
+../library/coimbra/books/images/world-239e/1570-ortelius-coimbra-nb-0270.jpg	скан	paco-das-escolas	XVI век	Указатель Ортелия	Проверить контекст названия города
+../library/coimbra/maps/images/world-239e/1635-blaeu-portugallia-nb-0320.jpg	карта	river	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
+../library/coimbra/maps/images/world-239e/1635-blaeu-portugallia-nb-0321.jpg	карта	river	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
+../library/coimbra/books/images/world-239e/1635-blaeu-coimbra-nb-0322.jpg	скан	river	XVII век	Описание Коимбры	Отделить текст атласа от карты
+../library/coimbra/maps/images/world-239e/1662-blaeu-portugallia-nb-0178.jpg	карта	river	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
+../library/coimbra/maps/images/world-239e/1662-blaeu-portugallia-nb-0179.jpg	карта	river	XVII век	Карта Португалии Блау	Проверить географию подписи Coimbra
+../library/coimbra/books/images/world-239e/1662-blaeu-coimbra-nb-0182.jpg	скан	river ponte-velha	XVII век	Описание Коимбры	Отделить текст атласа от карты
+../library/coimbra/books/images/world-239e/1635-index-coimbra-c53-nb-0291.jpg	скан		1635	Книжные упоминания	Проверить ценность совпадения
+../library/coimbra/books/images/world-239e/1704-index-coimbra-s8-nb-0658.jpg	скан		1704	Книжные упоминания	Проверить ценность совпадения
+../library/coimbra/books/images/world-239e/1770-index-coimbra-s0-nb-0222.jpg	скан		1770	Книжные упоминания	Проверить ценность совпадения
+../library/coimbra/books/images/world-239e/1896-index-coimbra-c85-nb-0165.jpg	скан		1896	Книжные упоминания	Проверить ценность совпадения
+../library/coimbra/books/images/world-239e/1919-index-coimbra-c22-nb-0004.jpg	скан		1919	Книжные упоминания	Проверить ценность совпадения
+../library/coimbra/catalogs/world-239e/oesta-kriegsarchiv-coimbra-14072-braun.pdf	каталог	river	XVI–XVII века	Венская картотека видов	Определить, есть ли новый ракурс
+../library/coimbra/catalogs/world-239e/oesta-kriegsarchiv-coimbra-universitat-g-vii-16-850.pdf	каталог	paco-das-escolas	XXI век	План университета	Установить шифр листа по университету
+../library/coimbra/journals/world-239e/a-het-1975-coimbra-17-p9.pdf	журнал	river paco-das-escolas	XX век	Виды моста и двора	Установить изображённые виды
+../library/coimbra/journals/world-239e/magyar-csalad-1966-coimbra-p10.pdf	журнал	river mosteiro-de-santa-cruz	XX век	Въезд со стороны Гуарды	Проверить путевые наблюдения
+../library/coimbra/journals/world-239e/meszaros-2018-uj-szo-presszo-coimbra-p14.pdf	журнал	river	XXI век	Панорама города	Найти вид с подъезда к центру
+../library/coimbra/journals/world-239e/meszaros-2018-uj-szo-presszo-coimbra-p15.pdf	журнал	paco-das-escolas	XXI век	Университет и скульптура	Сверить вторую половину разворота
+../library/coimbra/journals/world-239e/hidrologiai-tajekoztato-1995-portugalia-p31.pdf	журнал	river paco-das-escolas	XX век	Описание университетского холма	Отделить сообщение о визите от гидрологических данных
+../library/coimbra/journals/world-239e/bekesmegyei-kozlony-1879-134-inez.pdf	журнал	river	XIV и XIX века	Предание об Инеш	Оценить свидетельство о месте действия
+../library/coimbra/articles/world-239e/spekner-2004-domonkos-coimbra-p164.pdf	статья	river	XIII век	Доминиканцы в Коимбре	Проверить различие основания монастыря и освящения церкви
+../library/coimbra/journals/world-239e/uj-szo-1979-mondego-0312.pdf	журнал	river	XX век	Строительство на Мондегу	Проверить сообщение о строительстве у города
 ../library/conimbriga/articles/world-239e/kovacs-feher-2001-balacai-kozlemenyek-conimbriga-358a.pdf	статья	conimbriga	Римская эпоха	Сравнительная эпиграфика	Найти конкретный номер надписи из Конимбриги
-../library/coimbra/dissertations/world-239e/matystakova-2007-portugalsko-turismus-praha.pdf	диссертация	coimbra aeminium	XXI век	Туристические маршруты	Проверить найденное по Aeminium совпадение
+../library/coimbra/dissertations/world-239e/matystakova-2007-portugalsko-turismus-praha.pdf	диссертация	archaeology	XXI век	Туристические маршруты	Проверить найденное по Aeminium совпадение
+../library/coimbra/articles/world-239h/martins-2023-recontextualizacao-forum-coimbra.pdf	статья	forum-de-aeminium	I век	римский форум	Проверить устройство форума восточнее криптопортика
+../library/coimbra/articles/world-239h/mendes-2023-sitio-do-antigo-torre-de-vilela.pdf	статья	archaeology	III–V века	усадьбы и виллы	Узнать римские и ранние средневековые места у дороги на север
+../library/portugal/journals/world-239h/o-arqueologo-portugues-s5-v2-2012.pdf	журнал	archaeology	770–871	монеты и клады	Узнать, какое серебро ходило здесь перед 878 годом
+../library/coimbra/articles/aap-2023/martins-2023-forum-coimbra-tipomorfologia.pdf	статья	archaeology	римское время	археология Браги	Имя файла ошибочно, внутри другая статья. Нужная статья лежит в world-239h.
+../library/coimbra/articles/aap-2023/mendes-2023-antigo-torre-vilela-villa.pdf	статья	archaeology	римское время	римские бани	Имя файла ошибочно, внутри другая статья. Нужная статья лежит в world-239h.
+../library/portugal/catalogs/photographers-28/museu-lamego-2022-casa-da-corredoura-fotografia.pdf	каталог			фотографы и мастерские	Проверить семейные связи с Коимброй и Casa da Azenha
+../library/portugal/catalogs/photographers-28/santos-2017-ciclo-de-fotografia-museu-de-lamego.pdf	каталог		2017	фотографы и мастерские	Проверить, нет ли здесь видов Коимбры
+../library/portugal/documents/photographers-28/anba-1881-remessa-estampas-museo-espanol.pdf	документ		1881	архив	Проверить, не о видах ли Коимбры записка академии
+../library/coimbra/dissertations/photographers-28/pires-2006-laboratorio-chimico-universidade-coimbra.pdf	диссертация	laboratorio-chimico		химическая лаборатория	Проверить историю и старый вид здания лаборатории
+../library/coimbra/archival-inventories/photographers-28/auc-1996-inventario-governo-civil-coimbra.pdf	архивная опись	colegio-dos-loios santa-rita	1834–1952	архив	Найти шифры и узнать, в каких зданиях сидело гражданское управление
+../library/coimbra/archival-inventories/photographers-28/capelo-inventario-provedoria-comarca-coimbra.pdf	архивная опись			архив	Найти шифры книг завещаний
+../library/portugal/catalogs/photographers-28/museu-lamego-2014-viagem-ao-oriente.pdf	каталог		XIX век	фотографы и мастерские	Проверить собрание Mascarenhas Gaivão на виды Коимбры
+../library/portugal/catalogs/photographers-28/museu-lamego-2013-caminhos-do-ferro-e-da-prata.pdf	каталог		1887	железная дорога	Проверить собрание Mascarenhas Gaivão на виды Коимбры
+../library/portugal/catalogs/photographers-28/museu-lamego-2015-memorias-de-timor.pdf	каталог		XIX век	фотографы и мастерские	Проверить собрание Mascarenhas Gaivão на виды Коимбры
+../library/coimbra/newspapers/photographers-28/resistencia-1896-t4-182-194.pdf	газета		1896	торговля и объявления	Найти, кто продавал виды города
+../library/portugal/journals/photographers-28/inventa-museu-07-2018-mascarenhas-gaivao.pdf	журнал			фотографы и мастерские	Узнать фотографов Коимбры и их марки
+../library/coimbra/reports/photographers-28/matias-2013-remocao-de-grafitis-se-velha.pdf	отчёт	se-velha	2013	реставрация	Узнать о работах на западном фасаде Sé Velha
+../library/coimbra/articles/photographers-28/fontanella-2022-thurston-thompson-portuguese-project.pdf	статья	se-velha santa-cruz	1866	фотографы и мастерские	Узнать, сколько снимков Коимбры сделал Томпсон в 1866 году
+../library/coimbra/newspapers/photographers-28/a-farca-1910-n05.pdf	газета	avenida-navarro	1910	торговля и объявления	Узнать, где продавали виды Коимбры
+../library/coimbra/articles/detry-2026/detry-2026-animal-remains-from-aeminium.pdf	статья	forum-de-aeminium	I–XVIII века	раскопки и питание	Узнать, что было над форумом до епископского дворца и что ели в городе
+../library/coimbra/photos/blog/2017-04-19-capela-de-sao-romao-calcada-do-gato.jpg	фото	capela-de-sao-romao	2017	фасады, крыши	Вид на вход: круглый объём, портал с фронтоном, овальное окно, черепичный конус с крестом, руины служб по сторонам.
+../library/coimbra/articles/world-239i/pardal-2022-grandes-cheias-mondego.pdf	статья	floods	1200–2021	река и берега	Узнать, докуда доходила вода в Байше и какие здания она разрушила
+../library/coimbra/articles/world-239i/santos-2015-domus-infirmorum-santa-cruz.pdf	статья	hospital	XII–XIV века	медицина и больницы	Узнать, где стояли лазарет и госпиталь монастыря Санта-Круш
+../library/coimbra/articles/world-239i/tavares-2024-carbonate-rocks-se-velha.pdf	статья	se-velha	1162–2023	архитектура и строительство	Узнать цвет и породу камня на фасадах Старого собора
+../library/coimbra/articles/world-239i/freire-lista-2026-anca-limestone.pdf	статья	upper-town sofia-street	XII–XXI века	архитектура и строительство	Узнать, где применяли камень Ансан и какого он цвета
+../library/coimbra/articles/world-239i/coelho-campos-2025-craftsmen-of-coimbra.pdf	статья	baixa	XIV–XV века	торговля и ремёсла	Узнать, какие ремёсла занимали кварталы Байши
+../library/coimbra/articles/world-239i/coentro-2026-faience-santa-clara-a-velha.pdf	статья	santa-clara-a-velha	XVI–XVII века	торговля и ремёсла	Узнать, когда в Коимбре начали делать фаянс
+../library/coimbra/articles/world-239i/leitao-gessner-2014-euclid-in-tiles.pdf	статья	colegio-de-jesus	около 1740	образование и наука	Узнать, где были плитки с чертежами Евклида
+../library/coimbra/articles/world-239i/nogueira-2024-pigments-university-excavations.pdf	статья	ceramica-antiga	V–XVII века	раскопки и находки	Узнать, что нашли под университетом из времени до 1064 года
+../library/coimbra/articles/world-239i/carvalho-2008-gilded-wood-organ-santa-cruz.pdf	статья	santa-cruz	XV–XIX века	церкви и соборы	Узнать возраст и отделку органа Санта-Круш
+../library/coimbra/articles/world-239i/metelo-de-seixas-2025-heraldry-convent-lorvao.pdf	статья	mosteiro-de-lorvao	XIII–XVIII века	церкви и монастыри	Узнать, где в Лорване стояли гербы и чем датируются порталы
+../library/coimbra/articles/world-239i/icomos-2013-evaluation-1387-university-coimbra.pdf	статья	university	1537–2013	охрана памятников	Узнать, что ICOMOS называет подлинным и перестроенным в охранной зоне
+../library/coimbra/drawings/images/world-239i/lobo-2019-jesuit-colleges-coimbra-1597.jpg	рисунок	colegio-de-jesus colegio-das-artes	1597	колледжи	Узнать, что из коллегий стояло к этой дате
+../library/coimbra/drawings/images/world-239i/lobo-2019-jesuit-colleges-coimbra-1617.jpg	рисунок	colegio-de-jesus colegio-das-artes	1617	колледжи	Узнать, что из коллегий стояло к этой дате
+../library/coimbra/photos/world-239i/1983-08-streng-txlu-20-107.jpg	фото	paco-das-escolas joao-iii	1983	мощение	Узнать, чем был покрыт двор и что видно с террасы
+../library/coimbra/maps/images/world-239i/1866-folque-carta-chorographica-sheet-13-coimbra-e-rara-142751.jpg	карта		1866	планы и карты	Узнать дороги, реку и застройку вокруг города в 1867 году
+../library/coimbra/articles/world-239j/boletimauc-2018-licensing-ground-plans.pdf	статья	sao-domingos sao-boaventura-sofia sao-francisco baixa	1876–1917	фабрики и мастерские	Узнать, какие фабрики и хлева стояли в Байше к 1910 году и где лежат их чертежи
+../library/coimbra/articles/world-239j/kairos-2021-loggia-paco-episcopal.pdf	статья	paco-episcopal	1592–1593	порталы	Проверить дату и автора лоджии епископского дворца
+../library/coimbra/articles/world-239j/kairos-2021-coro-alto-santa-cruz.pdf	статья	santa-cruz	около 1531	церкви, интерьеры	Найти детали хоров Санта-Круш для лепки
+../library/coimbra/articles/world-239j/digitar-2020-ruao-caixotoes.pdf	статья	santa-cruz	1530–1560	своды	Узнать форму кессонных сводов в городских церквах
+../library/coimbra/articles/world-239j/digitar-2020-ruao-dome.pdf	статья	se-velha	1530–1550	купола	Собрать датировки работ Жуана де Руана
+../library/coimbra/articles/world-239j/digitar-2020-ruao-grotesque.pdf	статья	santa-cruz	1533	декор	Найти крупные виды водостоков клуатра Манга
+../library/coimbra/articles/world-239j/digitar-2020-ruao-oficina.pdf	статья	people	1530–1580	мастерские	Узнать, где жили мастера XVI века
+../library/coimbra/articles/world-239j/digitar-2020-ruao-ourivesaria.pdf	статья	se-velha	1527–1580	декор	Проверить общие мотивы алтарей и церковного серебра
+../library/coimbra/articles/world-239j/digitar-2020-ruao-architecture-militaire.pdf	статья	people	1525–1580	люди	Проверить биографию Жуана де Руана
+../library/coimbra/articles/world-239j/bbguc-2016-edificio-biblioteca-geral.pdf	статья	biblioteca-geral	1936–1956	фасады	Узнать, когда перестроены фасады бывшего филологического факультета
+../library/coimbra/articles/world-239j/bbguc-2016-casa-da-livraria.pdf	статья	biblioteca-joanina	1717–1728	фасады	Проверить окна и облицовку библиотеки Жуанина
+../library/coimbra/articles/world-239j/bbguc-2018-joanina-quadratura.pdf	статья	biblioteca-joanina	1716–1934	интерьеры	Найти сведения о росписи и ремонтах
+../library/coimbra/articles/world-239j/bbguc-2019-santo-antonio-pedreira.pdf	статья	colegio-de-santo-antonio-da-pedreira	1602–1836	история здания	Проверить даты коллегии и её судьбу
+../library/coimbra/articles/world-239j/boletimauc-2013-santa-teresa.pdf	статья	carmelo-de-santa-teresa	1714–1744	порталы	Проверить даты и устройство монастыря Санта-Тереза
+../library/coimbra/articles/world-239j/boletimauc-2020-goncalves-pombo.pdf	статья	igreja-de-sao-domingos	1647–1664	алтари	Узнать об алтарях XVII века
+../library/coimbra/articles/world-239j/cadernos-2012-ciclone-1941.pdf	статья	general-view	15.02.1941	природные бедствия	Понять, что ураган изменил в городе
+../library/coimbra/articles/world-239j/cadernos-2024-rota-cheias-baixa.pdf	статья	floods	1331–2019	река и берега	Собрать уровни воды у отдельных зданий
+../library/coimbra/articles/world-239j/territorium-1997-flash-floods.pdf	статья	floods	1996–1997	рельеф	Найти русла ручьёв под улицами
+../library/coimbra/articles/world-239j/rhsc-2016-third-order-burials.pdf	статья	terceiros	1666–1785	церкви	Узнать, где собирался Третий орден до своей церкви
+../library/coimbra/articles/world-239j/rhsc-2019-meat-salt.pdf	статья	camara-municipal	1641–1721	рынки	Проверить место ратуши и мясных лавок на площади
+../library/coimbra/articles/world-239j/joelho-2018-jose-falcao.pdf	статья	liceu-jose-falcao	1936–2018	фасады	Проверить, менялась ли высота лицея
+../library/coimbra/articles/world-239j/joelho-2018-modernist-reuse.pdf	статья	calhabe	1955–1980	дома	Найти планы кварталов Калябе и Релвинья
+../library/coimbra/articles/world-239j/vicente-2012-alvenarias-baixa.pdf	статья	baixa	XVIII–XX века	стены и материалы	Узнать толщину и материал стен в Байше
+../library/coimbra/articles/world-239j/vicente-2012-patologia-baixa.pdf	статья	baixa	2000-е	стены и материалы	Проверить, как обследовали дома Байши
+../library/coimbra/articles/world-239j/seismic-2008-old-centre.pdf	статья	baixa	2000-е	стены и материалы	Найти карту обследованных домов
+../library/coimbra/articles/world-239j/trinity-2024-adaptive-reuse.pdf	статья	colegio-da-trindade	1562–2017	история здания	Проследить облик Тринитарской коллегии по срезам
+../library/coimbra/articles/world-239j/conchada-2022-narrow-mausolea.pdf	статья	cemiterio-da-conchada	1851–1918	кладбище	Найти план и размеры склепов
+../library/coimbra/articles/world-239j/coentro-2014-hispano-moresque.pdf	статья	santa-clara-a-velha	XV–XVI века	плитка	Узнать, где в монастыре лежала плитка
+../library/coimbra/articles/world-239j/tomas-2025.pdf	статья	se-velha	1684–1939	пристройки	Найти исчезнувшие пристройки Старого собора
+../library/coimbra/articles/world-239j/emblem-2020-salvador-tiles.pdf	статья	sao-salvador	1733–1770	плитка	Узнать размещение азулежу в церкви
+../library/coimbra/articles/world-239j/guadameci-2012.pdf	статья	people	1145–1600	ремёсла	Проверить ремёсла для оживления улиц
+../library/coimbra/articles/world-239j/third-order-2018-ministers.pdf	статья	streets	1700–1800	дома	Найти описания дворянских домов XVIII века
+../library/coimbra/articles/world-239j/mujeres-2023.pdf	статья	people	1500–1834	рынки	Понять, кто торговал на площадях
+../library/coimbra/articles/world-239j/studium-2018-portugueses.pdf	статья	university	1288–1537	история здания	Проверить годы пребывания университета в городе
+../library/coimbra/articles/world-239j/censual-2006-diocese.pdf	статья	archaeology	XIV век	церкви	Проверить список церквей города в XIV веке
+../library/coimbra/articles/world-239j/graca-libro-das-obras-2009.pdf	статья	colegio-da-graca	1543–1548	дворы	Найти размеры и даты частей коллегии Граса
+../library/coimbra/articles/world-239j/recebimentos-reliquias-1595-2001.pdf	статья	santa-cruz	29.10.1595	люди	Узнать о процессии 1595 года и временных сооружениях
+../library/coimbra/articles/world-239j/azulejaria-fabrico-coimbrao-2014-5.pdf	статья	streets	1699–1801	дома	Найти описания домов гончарного квартала
+../library/coimbra/articles/world-239j/alta-praticas-intervencao-2010.pdf	статья	streets	2002–2009	фасады	Найти виды домов Алты до и после ремонта
+../library/coimbra/articles/world-239j/avenida-santa-cruz-2015.pdf	статья	plan	1928–1944	планы города	Узнать, что из проспекта Санта-Круш было только проектом
+../library/coimbra/articles/world-239j/romanica-historiografia-2010-1.pdf	статья	se-velha	1870–2010	реставрация	Найти рукописи Гонсалвеша о ремонте Старого собора
+../library/coimbra/articles/world-239j/romanica-historiografia-2010-2.pdf	статья	se-velha	1870–2010	реставрация	Проверить приложения и список литературы
+../library/coimbra/articles/world-239j/fragmentos-chronicas-2024.pdf	статья	santa-cruz	XII–XVII века	рукописи	Проверить хронику монастыря на сведения о зданиях
+../library/coimbra/articles/world-239j/colegios-santa-cruz-2001.pdf	статья	santa-cruz	1528–1547	история здания	Проверить, когда коллегии вышли на Rua da Sofia
+../library/coimbra/dissertations/world-239k/azulejaria-fabrico-coimbrao-2014-1-texto.pdf	диссертация	baixa tiles	1699–1820	планы и карты	Получить план квартала гончаров около 1810–1820 года и узнать, кому принадлежала каждая мастерская
+../library/coimbra/dissertations/world-239k/azulejaria-fabrico-coimbrao-2014-3-catalogo.pdf	диссертация	tiles parque-de-santa-cruz	1699–1801	плитка	Узнать, в каких зданиях и садах Коимбры сохранились местные азулежу
+../library/coimbra/dissertations/world-239k/azulejaria-colegios-2007-1.pdf	диссертация	colegio-de-sao-jeronimo colegio-das-artes colegio-novo	XVI–XX века	колледжи	Уточнить устройство восьми коллегий до перестроек
+../library/coimbra/dissertations/world-239k/azulejaria-colegios-2007-2.pdf	диссертация	colegio-de-sao-jeronimo colegio-das-artes colegio-novo colegio-da-graca	1732–2007	колледжи	Получить планы, фасады и старые снимки коллегий
+../library/coimbra/dissertations/world-239k/bairro-de-celas-2018.pdf	диссертация	bairro-de-celas	1932–2018	дома	Узнать, как выглядели дома квартала Селаш
+../library/coimbra/books/costa-simoes-1869/costa-simoes-1869-hospitaes-da-universidade.pdf	книга	colegio-das-artes colegio-de-sao-jeronimo	1853–1869	планы и карты	Найти первоисточник планов коллегий Артеш и Сан-Жерониму
+../library/coimbra/photos/ipce/1970-2005-agromayor-santa-clara-a-velha.jpg	фото	santa-clara-a-velha	вторая половина XX века — 2005	фасады, крыши	Вид сбоку до раскопанной площадки: стена с окнами, роза, башня, черепица, тростник у стен.
+../library/coimbra/photos/ipce/1970-2005-agromayor-fonte-nova-mask.jpg	фото	fonte-nova	вторая половина XX века — 2005	скульптура, камень	Левая маска Фонте-Нова крупно: раковина над лбом, завитки, база пилястры, край картуша с надписью.
+../library/coimbra/photos/ipce/1970-2005-agromayor-santa-cruz-claustro-tiles-1.jpg	фото	santa-cruz	вторая половина XX века — 2005	азулежу	Одна панель двора: овал в жёлтом поле, львы, путти, мраморный цоколь. Цвет.
+../library/coimbra/photos/ipce/1970-2005-agromayor-santa-cruz-claustro-tiles-2.jpg	фото	santa-cruz	вторая половина XX века — 2005	азулежу	Вторая панель двора и каменная скамья под ней. Цвет.
+../library/coimbra/photos/ipce/1970-2005-agromayor-santa-cruz-claustro-gallery.jpg	фото	santa-cruz	вторая половина XX века — 2005	азулежу, интерьер	Ряд панелей вдоль галереи, их шаг, цоколь и плиты пола.
+../library/coimbra/photos/ipce/1970-2005-agromayor-se-velha-claustro.jpg	фото	se-velha	вторая половина XX века — 2005	двор	Двор через парную арку: галерея напротив, круглые окна, колодец, газон.
+../library/coimbra/photos/ipce/1970-2005-agromayor-university-tiles.jpg	фото	university	вторая половина XX века — 2005	азулежу	Панель с вазой и цветами на белом поле с синей каймой.
+../library/coimbra/photos/ipce/1970-2005-agromayor-pequenitos-tiles.jpg	фото	portugal-dos-pequenitos	вторая половина XX века — 2005	азулежу	Панно со святой Изабеллой в цветной раме.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-beasts-1.jpg	фото	se-velha	2005	скульптура	Капитель двора крупно: звери, переплетённые лентой.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-birds-1.jpg	фото	se-velha	2005	скульптура	Парная капитель двора крупно: птицы и петли ленты.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-birds-2.jpg	фото	se-velha	2005	скульптура, двор	Та же капитель вместе с парными колоннами, аркой и круглым окном.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-birds-3.jpg	фото	se-velha	2005	скульптура	Угловая капитель крупно: две птицы клюют шишку.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-beasts-2.jpg	фото	se-velha	2005	скульптура	Парные капители крупно: сидящие звери.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-leaves.jpg	фото	se-velha	2005	скульптура	Парные капители крупно: листья и голова.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-capital-centaur.jpg	фото	se-velha	2005	скульптура	Фигура кентавра крупно, по бокам листья и зверь.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-west-portal.jpg	фото	se-velha	2005	фасады	Архивольты, колонны с резьбой, дверь и ступени. Цвет камня.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-claustro-tower.jpg	фото	se-velha	2005	двор, крыши	Двор через арку: галерея, стены с зубцами, башня с куполом и шпилями.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-claustro-gallery.jpg	фото	se-velha	2005	интерьер	Своды галереи с нервюрами, пол, скамья.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-lantern.jpg	фото	se-velha	2005	интерьер	Свод фонаря, окна и аркатура под ним.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-retable.jpg	фото	se-velha	2005	интерьер, скульптура	Позолоченный готический алтарь целиком, цвет.
+../library/coimbra/photos/ipce/2005-herrero-font-sao-joao-de-almedina.jpg	фото	sao-joao-de-almedina se-velha	2005	интерьер, скульптура	Гранёная чаша с гербом, ножка с фигурами, звери в основании. Цвет.
+../library/coimbra/photos/ipce/2005-herrero-santa-cruz-pulpit.jpg	фото	santa-cruz	2005	интерьер, скульптура	Кафедра целиком на фоне синих азулежу, хорошо видно основание.
+../library/coimbra/photos/ipce/2005-herrero-se-velha-claustro-corner.jpg	фото	se-velha	2005	интерьер, двор	Угол двора Старого собора, две галереи сразу.
+../library/coimbra/drawings/alma-mater/c1772-1800-laboratory-chimney-section-ms-3377-59.jpg	чертёж	laboratorio-quimico university	1772–1800	чертёж, крыши	Разрез большой трубы с масштабом в пальмах: гранёный ствол, купол с круглыми отверстиями, фонарик, шар с флюгером. Рядом зал и стропила.
+../library/coimbra/drawings/alma-mater/c1772-1800-laboratory-chimneys-plan-ms-3377-57.jpg	чертёж	laboratorio-quimico university	1772–1800	чертёж	План зала лаборатории: очаг в торце и две малые печи по углам, окна и двери.
+../library/coimbra/drawings/alma-mater/c1770-1850-library-case-frames-ms-3377-37.jpg	чертёж	university	1770–1850	чертёж, интерьер	Раскладка рам шкафов университетской библиотеки с размерами.
+../library/coimbra/drawings/alma-mater/c1772-1800-museum-court-seats-ms-3377-60.jpg	чертёж	university	1772–1800	чертёж, двор	Скамьи и ограда с вазами в глубине двора Музея.
+../library/coimbra/drawings/alma-mater/1828-leal-three-storey-front-ms-3377-13.jpg	чертёж	university	1828	чертёж, фасады	Пять осей, три этажа, вальмовая крыша, масштаб в пальмах.
+../library/coimbra/drawings/alma-mater/c1770-1850-library-case-frames-ms-3377-36.jpg	чертёж	university	1770–1850	чертёж, интерьер	Раскладка рам для первого зала университетской библиотеки: два варианта рядом, масштаб в пальмах.
+../library/coimbra/drawings/alma-mater/c1770-1850-library-case-frames-ms-3377-35.jpg	чертёж	university	1770–1850	чертёж, интерьер	Раскладка рам целой стены первого зала библиотеки с двумя проёмами.

@@ -52,3 +52,18 @@ test('known materials, feet in the ground, a share of triangles for each distanc
     assert.ok(points.length / 3 <= most[detail], `${m.id} detail ${detail}: ${points.length / 3}`); assert.ok(Math.min(...points.map(([x, y, z]) => y - land(x, z))) < -0.25);
   }
 });
+
+test('before 1695 the old hermitage stands lower, on the ground of the later convent and clear of its first works', () => {
+  const list = read('monuments') as Monument[], find = (id: string) => list.find((m) => m.id === id)!;
+  const old = find('capela-da-esperanca-first'), convent = find('santa-clara-nova');
+  const inside = (m: Monument, [x, z]: readonly number[], room: number) => {
+    const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), dx = x - m.at[0], dz = z - m.at[1];
+    return Math.abs(dx * oz - dz * ox) < m.size[0] / 2 + room && Math.abs(dx * ox + dz * oz) < m.size[1] / 2 + room;
+  };
+  assert.ok(inside(convent, old.at, -5));
+  for (const id of ['santa-clara-nova-site', 'santa-clara-nova-site-terrace']) assert.ok(!inside(find(id), old.at, 9), id);
+  assert.equal(old.trust, 'guess');
+  // one chapel at a time: the upper place is empty until 1702
+  for (const [year, id] of [[1570, old.id], [1660, old.id], [1777, 'capela-da-esperanca']] as const)
+    assert.deepEqual(list.filter((m) => m.site === 'capela-da-esperanca' && m.from <= year && year < (m.to ?? Infinity)).map((m) => m.id), [id]);
+});

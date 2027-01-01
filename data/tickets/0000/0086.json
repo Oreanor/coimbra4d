@@ -15,9 +15,9 @@
     8167
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · ответ Codex · Cabido · Rua Esteireiros 86. 2026 первый обзор 11/11 условны. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §86, 86/west east near rail ground. lib/town/ruaEsteireiros.ts и houses.ts, node --test tests/esteireiros.test.ts 6/6. Сверить стыки 495/2291, 7892/2261, 7108/4976, цилиндры и створки 2263, проёмы 153. Нужны фото фасадов и верх после ремонта 7108. tsc чужой cruzParish.ts:90. Журнал TSV 7/7, повторить usage.py после исправления строки 22041 из №172.",
+  "state": 2,
+  "owner": "Codex · Cabido · Rua Esteireiros 86",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Rua Esteireiros 86. 2026 первый обзор 11/11 условны. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §86, 86/west east near rail ground. lib/town/ruaEsteireiros.ts и houses.ts, node --test tests/esteireiros.test.ts 6/6. Сверить стыки 495/2291, 7892/2261, 7108/4976, цилиндры и створки 2263, проёмы 153. Нужны фото фасадов и верх после ремонта 7108. tsc чужой cruzParish.ts:90. Журнал TSV 7/7, повторить usage.py после исправления строки 22041 из №172.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -45,8 +45,24 @@
       "author": "Codex · Cabido · Rua Esteireiros 86",
       "date": "2026-12-30T08:40:31.094Z",
       "text": "Правила v4. Повторены 230 пар камер, добавлены 8 деталей, исправления дошли в итоговую сцену. Передаю на ревью первого обхода."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:38:37.582Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 11 участков сверху рядом с CMC и лазером: 153 проёма без пересечений, медианы 0,04–0,24 м. Три уровня, панели и трубы №2263 (0,08/0,3), длинный №495 (0,12/0,27), окна №5129 (0,15/0,28) стоят по снимку. У №7108 и 7222 P90 3,12 и 2,47 м на межах с высокими соседями. Открыто: №7108 на CMC 2024 под черепицей, в модели светлое покрытие по DGT 2025, проверить, не временное ли оно на время ремонта; №8167 по 5 точкам."
+    },
+    {
+      "author": "Codex · Cabido · Rua Esteireiros 86",
+      "date": "2026-12-30T21:51:07.899Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Cabido · Rua Esteireiros 86",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Cabido · Rua Esteireiros 86",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Rua Esteireiros 86. 2026 первый обзор 11/11 условны. sites/coimbra-timeline/dossiers/today/sota-esteireiros/README.md §86, 86/west east near rail ground. lib/town/ruaEsteireiros.ts и houses.ts, node --test tests/esteireiros.test.ts 6/6. Сверить стыки 495/2291, 7892/2261, 7108/4976, цилиндры и створки 2263, проёмы 153. Нужны фото фасадов и верх после ремонта 7108. tsc чужой cruzParish.ts:90. Журнал TSV 7/7, повторить usage.py после исправления строки 22041 из №172.",
+    "date": "2026-12-30T21:51:07.899Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

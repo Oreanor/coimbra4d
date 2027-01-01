@@ -103,14 +103,11 @@
    "about": true,
    "what": "moved",
    "sure": "guess",
-   "src": [
-    "goullard",
-    "plan34"
-   ],
+   "src": ["goullard"],
    "text": {
-    "en": "The survey of 1873-74 and the plan of 1934 do not put it on quite the same spot. We think it was set some fifteen metres aside when the first house of the avenue was built there, after 1915. No text says so.",
-    "pt": "O levantamento de 1873-74 e a planta de 1934 não a põem bem no mesmo sítio. Pensamos que foi afastada uns quinze metros quando ali se fez a primeira casa da avenida, depois de 1915. Nenhum texto o diz.",
-    "ru": "Съёмка 1873–1874 годов и план 1934 года ставят его не совсем на одно место. Мы думаем, что его отодвинули метров на пятнадцать, когда там строили первый дом проспекта, после 1915 года. В текстах об этом нет."
+    "en": "The survey of 1873-74 shows it at the foot of the slope. We think it was set some fifteen metres aside when the first house of the avenue was built there, after 1915. No text or plan proves it.",
+    "pt": "O levantamento de 1873-74 mostra-a no sopé da encosta. Pensamos que foi afastada uns quinze metros quando ali se fez a primeira casa da avenida, depois de 1915. Nenhum texto nem planta o prova.",
+    "ru": "На съёмке 1873–1874 годов он стоит у подножия склона. Мы думаем, что его отодвинули метров на пятнадцать, когда там строили первый дом проспекта, после 1915 года. Ни текста, ни плана в подтверждение нет."
    }
   },
   {
@@ -272,7 +269,7 @@
   "The name New: the heritage sheet and Borges de Figueiredo take the “fonte nova” of Prince Pedro’s letter of 1429 for this one; Alarcão (2022, p. 135) places that spring between Santana and the Penedo da Saudade and has this one renamed only in 1725, as Martins de Carvalho held before him.",
   "Who carved it: unknown.",
   "The photographs of 1958 are SIPA’s and may not be used in a paid app without leave.",
-  "Its place before 1945 is good to 3 to 5 m: by the survey of 1873-74 and the plan photographed by Alvão at the foot of the slope, by a small bow on the plan of 1934 at the corner of an empty plot.",
+  "Its place before 1945 is good to 3 to 5 m: by the survey of 1873-74 and the plan photographed by Alvão at the foot of the slope. Where it stood on the avenue from about 1915 to 1945 is not known: the small bow once taken for it is on the plan of 1960, when it had gone.",
   "The two half rings before it on the plans of the 1870s: seats, basins or steps; not drawn.",
   "How the water chamber behind it looked: only its square plan is known.",
   "The pattern and size of the tiled wall behind it today: Lemos says blue and white, set in a geometrical way."
@@ -363,14 +360,6 @@
    "url": "https://www.rcaap.pt/v1/detail.jsp?id=oai:estudogeral.uc.pt:10316/106055",
    "read": "whole",
    "file": "images/gaps1/1873-1874-goullard-survey-sheet-6-santa-cruz-gaps1-516.png"
-  },
-  {
-   "id": "plan34",
-   "title": "Planta de Coimbra (joined sheets, with the avenue and its trams)",
-   "year": 1934,
-   "url": "https://ibercarto.ign.es/resources/documentos/encuentros/08/tratamento-e-difusao-da-cartografia-historica-na-camara-municipal-de-coimbra.pdf",
-   "read": "whole",
-   "file": "images/coimbra/1873-1874-goullard-town-plan-upper-town-coimbra-46.png"
   }
  ]
 }

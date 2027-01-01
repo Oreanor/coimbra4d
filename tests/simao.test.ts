@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { slopesOf } from './roofTop.ts';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
@@ -36,6 +37,6 @@ test('2488 keeps seven dormers and the four street bays',()=>{
 test('the lift and stacks rise above the top terrace of 280',()=>{
   const kit=new MeshKit();
   buildHouse(kit,house(1116504398),2026,0);
-  const top=Math.max(...Array.from(kit.finish().values(),g=>g.boundingBox!.max.y));
+  const top=Math.max(...Array.from(slopesOf(kit),g=>g.boundingBox!.max.y));
   assert.ok(top>31.4 && top<31.8, String(top));
 });

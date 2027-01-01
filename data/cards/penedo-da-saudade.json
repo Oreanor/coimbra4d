@@ -1,0 +1,257 @@
+{
+ "id": "penedo-da-saudade",
+ "kind": "garden",
+ "name": {
+  "en": "Penedo da Saudade",
+  "pt": "Penedo da Saudade",
+  "ru": "Пенеду-да-Саудаде"
+ },
+ "also": [
+  "Pedra dos Ventos"
+ ],
+ "at": [
+  -8.414658,
+  40.205124
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1849,
+ "short": {
+  "en": "A garden on a cliff, the Rock of Longing. For more than a century and a half students have left verses here, cut in stone.",
+  "pt": "Um jardim sobre um penhasco, com vista para nascente. Há mais de século e meio que os estudantes deixam aqui versos gravados na pedra.",
+  "ru": "Сад на обрыве, «Скала тоски». Больше полутора веков студенты оставляют здесь стихи, высеченные в камне."
+ },
+ "life": [
+  {
+   "year": 1849,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "verde"
+   ],
+   "text": {
+    "en": "The garden and lookout are laid out at the top of a rocky, wooded slope above the valley of Calhabé.",
+    "pt": "Constrói-se o jardim-miradouro no alto de uma encosta rochosa e arborizada, sobre o vale do Calhabé.",
+    "ru": "Наверху скалистого лесистого склона над долиной Кальябе устраивают сад со смотровой площадкой."
+   }
+  },
+  {
+   "year": 1855,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "stone",
+    "wikipt"
+   ],
+   "text": {
+    "en": "The oldest date on the stones: a farewell to Coimbra in verse, signed Tomás Ribeiro.",
+    "pt": "A data mais antiga das lápides: uma despedida de Coimbra em verso, assinada por Tomás Ribeiro.",
+    "ru": "Самая ранняя дата на камнях: прощание с Коимброй в стихах, подписанное Томашем Рибейру."
+   }
+  },
+  {
+   "year": 1885,
+   "what": "visit",
+   "sure": "document",
+   "src": [
+    "queen"
+   ],
+   "text": {
+    "en": "Queen Maria Pia draws the rock in her album, with its name written across it.",
+    "pt": "A rainha D. Maria Pia desenha o penedo, com o nome escrito na rocha.",
+    "ru": "Королева Мария Пия рисует скалу, через которую написано её название."
+   }
+  },
+  {
+   "year": 1909,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "calmeiro"
+   ],
+   "text": {
+    "en": "José Lopes Neves draws the streets of a new quarter beside the garden. The city had bought the land for a hospital that was not built here.",
+    "pt": "José Lopes Neves desenha as ruas de um bairro novo junto ao jardim. Os terrenos tinham sido comprados para um hospital que não se fez aqui.",
+    "ru": "Жозе Лопеш Невеш чертит улицы нового квартала рядом с садом. Землю покупали под больницу, но здесь её не построили."
+   }
+  },
+  {
+   "year": 1939,
+   "what": "added",
+   "sure": "scholar",
+   "src": [
+    "nobre"
+   ],
+   "text": {
+    "en": "On 30 October a monument to the poet António Nobre, who had studied in Coimbra, is unveiled.",
+    "pt": "A 30 de outubro inaugura-se o monumento ao poeta António Nobre, que estudara em Coimbra.",
+    "ru": "Тридцатого октября открывают памятник поэту Антониу Нобре, который учился в Коимбре."
+   }
+  },
+  {
+   "year": 1996,
+   "what": "added",
+   "sure": "press",
+   "src": [
+    "wikien"
+   ],
+   "text": {
+    "en": "On 11 May a statue of the poet and teacher João de Deus by Jorge Coelho is unveiled, a hundred years after his death.",
+    "pt": "A 11 de maio inaugura-se a estátua do poeta e pedagogo João de Deus, de Jorge Coelho, cem anos depois da sua morte.",
+    "ru": "Одиннадцатого мая, через сто лет после смерти поэта и педагога Жуана де Деуша, открывают его статую работы Жорже Коэльу."
+   }
+  },
+  {
+   "year": 2000,
+   "what": "added",
+   "sure": "press",
+   "src": [
+    "wikien"
+   ],
+   "text": {
+    "en": "On 8 September a bust of the novelist Eça de Queiroz by Francisco Simões joins the poets.",
+    "pt": "A 8 de setembro junta-se aos poetas um busto de Eça de Queiroz, de Francisco Simões.",
+    "ru": "Восьмого сентября к поэтам добавляют бюст писателя Эсы де Кейроша работы Франсишку Симойнша."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2025,
+  "sure": "press",
+  "src": [
+   "wikipt",
+   "wikien"
+  ],
+  "text": {
+   "en": "A public garden, always open. In 2021 the city council took up a plan to carry it on down the slope to Rua Infanta Dona Maria. We do not know how much of that has been done.",
+   "pt": "Jardim público, de entrada livre. Em 2021 a Câmara tratou de um projeto para o prolongar pela encosta até à Rua Infanta Dona Maria. Não sabemos o que já se fez.",
+   "ru": "Городской сад, вход свободный. В 2021 году городской совет занялся проектом продолжить его вниз по склону до улицы Инфанты Марии. Что из этого сделано, мы не знаем."
+  }
+ },
+ "tales": [
+  {
+   "sure": "legend",
+   "src": [
+    "wikien"
+   ],
+   "text": {
+    "en": "They say that Prince Pedro came up here to weep for Inês de Castro, and that the rock has its name from his longing. Before that, the story goes, it was the Stone of the Winds.",
+    "pt": "Diz-se que D. Pedro vinha para aqui chorar Inês de Castro, e que da sua saudade ficou o nome ao penedo. Antes, conta-se, era a Pedra dos Ventos.",
+    "ru": "Рассказывают, что принц Педру приходил сюда оплакивать Инеш де Каштру и от его тоски скала получила имя. А прежде она будто бы звалась Камнем ветров."
+   }
+  },
+  {
+   "sure": "press",
+   "src": [
+    "wikien"
+   ],
+   "text": {
+    "en": "The bust of António Nobre was stolen in 1942, found and put back, and stolen again in 1991. The one here now is a copy of his bust in Porto.",
+    "pt": "O busto de António Nobre foi roubado em 1942, encontrado e reposto, e roubado de novo em 1991. O que lá está é cópia do busto do Porto.",
+    "ru": "Бюст Антониу Нобре украли в 1942 году, нашли и вернули на место, а в 1991 году украли снова. Нынешний повторяет бюст из Порту."
+   }
+  }
+ ],
+ "told": {
+  "en": "Saudade is a Portuguese word for missing somebody, or some place, so much that it hurts and is sweet at once. This rock is named after it. The garden is from 1849. You walk along the top under the trees, and then steps go down among the rocks to small terraces with stone tables and benches. Everywhere there are stones with writing on them. Some carry poems. Others were set up by students who had finished together and came back years later to meet again. The oldest date is 1855, under a poem that says goodbye to Coimbra for ever. Legend adds an older guest, Prince Pedro, who wept here for Inês. Nobody can prove it, but it is a good place to be sad in, and a good place to look far away.",
+  "pt": "Saudade é a falta que alguém, ou algum lugar, nos faz, e que dói e é doce ao mesmo tempo. Este penedo tem o nome dela. O jardim é de 1849. Em cima passeia-se debaixo das árvores. Depois há escadas que descem entre as rochas até pequenos patamares, com mesas e bancos de pedra. Por toda a parte há pedras escritas. Umas têm poemas. Outras foram postas por estudantes que acabaram o curso juntos e voltaram anos mais tarde para se reencontrarem. A data mais antiga é 1855, por baixo de um poema que diz adeus a Coimbra para sempre. A lenda acrescenta um visitante mais antigo, D. Pedro, que aqui chorava Inês. Ninguém o pode provar, mas é um bom sítio para se estar triste, e um bom sítio para olhar para longe.",
+  "ru": "Саудаде по-португальски значит тоску по кому-то или по какому-то месту, когда и больно, и сладко сразу. В её честь названа эта скала. Саду больше ста семидесяти лет, он заложен в 1849 году. Наверху гуляют под деревьями, а потом лестницы ведут вниз между камнями, на маленькие площадки с каменными столами и скамьями. И всюду камни с надписями. На одних стихи. Другие поставили студенты, которые вместе закончили учёбу и через много лет съехались снова. Самая ранняя дата, 1855 год, стоит под стихами, где автор навсегда прощается с Коимброй. Легенда добавляет гостя постарше: принц Педру оплакивал здесь Инеш. Доказать это нельзя, но грустить тут хорошо, и смотреть вдаль тоже."
+ },
+ "looks": [
+  {
+   "from": 1849,
+   "sure": "scholar",
+   "src": [
+    "verde"
+   ],
+   "text": "Upper platform of a town kind, along the walk: small squares with benches, rows of trees, beds and lawns with shrubs. Below it the garden goes down the slope in small nooks and terraces of beaten earth joined by steps and ramps; benches cut in the uneven rock, stone tables, small pools of free outline fed by water running down the slope; many inscribed stones."
+  },
+  {
+   "from": 1920,
+   "to": 1945,
+   "sure": "document",
+   "src": [
+    "postcard"
+   ],
+   "text": "Postcard: a straight flight of some fifteen stone steps between rough rocks, two stone tables on rock-like feet at its foot, old trees and palms."
+  }
+ ],
+ "open": [
+  "Who ordered the garden in 1849 was not found.",
+  "Whether the date 1855 is that of the poem or of the stone is not known.",
+  "The record of the register of monuments (IPA.00006997) could not be opened this time.",
+  "What was built of the plan of 2021 needs a visit or the council papers."
+ ],
+ "pictures": [
+  "alta/c1920-1945-postcard-penedo-da-saudade-alta-362.jpg",
+  "portugal/1885-penedo-da-saudade-queen-maria-pia-portugal-238.jpg",
+  "portugal/c1927-1988-penedo-da-saudade-stone-portugal-77.jpg"
+ ],
+ "sources": [
+  {
+   "id": "verde",
+   "author": "Fonseca and others",
+   "title": "Coimbra, cidade verde: introdução à análise dos espaços verdes",
+   "year": 2009,
+   "page": "pp. 19, 48",
+   "read": "pages",
+   "file": "library/cidade-verde-2009/fonseca-2009-coimbra-cidade-verde-introducao-a-analise-dos-espacos-verdes-cidade-verde-2009.pdf"
+  },
+  {
+   "id": "calmeiro",
+   "author": "Margarida Relvão Calmeiro",
+   "title": "Urbanismo antes dos Planos: Coimbra 1834-1934",
+   "year": 2021,
+   "page": "pp. 166-168, fig. 81",
+   "read": "pages",
+   "file": "library/calmeiro-2021/calmeiro-2021-urbanismo-antes-dos-planos-coimbra-1834-1934.pdf"
+  },
+  {
+   "id": "nobre",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: António Nobre, aluno da Universidade",
+   "url": "https://arquivo.pt/noFrame/replay/20260614170720/https://acercadecoimbra.blogs.sapo.pt/coimbra-antonio-nobre-aluno-da-260394",
+   "read": "pages",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-antonio-nobre-aluno-da-260394.html"
+  },
+  {
+   "id": "stone",
+   "author": "Horácio Novais",
+   "title": "Penedo da Saudade, Coimbra, Portugal (photograph of the stone; its inscription read by us)",
+   "url": "https://www.flickr.com/photos/biblarte/4416196641",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/portugal/c1927-1988-penedo-da-saudade-stone-portugal-77.jpg"
+  },
+  {
+   "id": "queen",
+   "author": "D. Maria Pia",
+   "title": "Penedo da Saudade, drawing, Palácio Nacional da Ajuda, inv. 66625",
+   "year": 1885,
+   "url": "https://raiz.museusemonumentos.pt/DetalhesObra?id=1109705&tipo=OBJ",
+   "read": "whole",
+   "file": "library/coimbra/drawings/images/portugal/1885-penedo-da-saudade-queen-maria-pia-portugal-238.jpg"
+  },
+  {
+   "id": "postcard",
+   "title": "COIMBRA - Penedo da Saudade, postcard, c. 1920-1945",
+   "url": "https://arquivo.pt/noFrame/replay/20260614170930/https://acercadecoimbra.blogs.sapo.pt/coimbra-carnaval-de-1854-4-359726",
+   "read": "whole",
+   "file": "library/coimbra/postcards/images/alta/c1920-1945-postcard-penedo-da-saudade-alta-362.jpg"
+  },
+  {
+   "id": "wikipt",
+   "title": "Wikipédia: Penedo da Saudade (version of 20 February 2024)",
+   "url": "https://pt.wikipedia.org/wiki/Penedo_da_Saudade",
+   "read": "whole",
+   "closed": "read from the open page as it stands; no copy is kept in the library"
+  },
+  {
+   "id": "wikien",
+   "title": "Wikipedia: Penedo da Saudade (version of 12 March 2025; the page itself warns that its list of monuments rests on one source)",
+   "url": "https://en.wikipedia.org/wiki/Penedo_da_Saudade",
+   "read": "whole",
+   "closed": "read from the open page as it stands; no copy is kept in the library"
+  }
+ ]
+}

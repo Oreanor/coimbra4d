@@ -1,0 +1,9 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+поиск	WebSearch	Marinho, клад дирхамов Визеу, O Arqueólogo Português, серия V, т. 2		найдено	https://imprensanacional.pt/wp-content/uploads/2022/03/ArqueologoPortugues_SerieV_Vol2.pdf
+страница	Museu Nacional de Arqueologia	https://www.museunacionalarqueologia.gov.pt/arqueologoportugues/o_arqueologo_portugues/serie_5/volume_2/tesouro.pdf		404	взят полный том с сайта Imprensa Nacional
+страница	RUN, Universidade Nova	https://run.unl.pt/bitstream/10362/65937/1/2018_Tente_et_al._S_o_Gens.pdf		проверка на робота	не обходили
+страница	Universidade de Coimbra	https://www.uc.pt/site/assets/files/1504192/fe_257_2024.pdf		403	не обходили
+поиск	WebSearch	Coimbra, alta idade média, Qulumriyya, раскопки, 2025–2026		нового нет	https://revistas.fcsh.unl.pt/medievalista/article/download/683/586/2532, уже в библиотеке
+поиск	WebSearch	Sítio do Antigo, Torre de Vilela, villa		прямой ссылки нет	получено с сайта конгресса, статья 3.6
+поиск	WebSearch	Recontextualização dos vestígios arqueológicos do forum de Coimbra		найдено	https://www.museuarqueologicodocarmo.pt/publicacoes/outras_publicacoes/IV_congresso_actas/Artigos/G03/Artigo3.5_IVCongAAP.pdf
+страница	IEM, Universidade Nova	https://livros.fcsh.unl.pt/iem/catalog/download/40/31/105		повтор	library/mixed/books/pdf/de-man-tente-2014-estudos-ceramica-medieval.pdf

@@ -30,6 +30,9 @@ const tearsOldHouse: Builder = (kit, _, ground, detail) => {
   const low = facade(kit, (C + R) / 2, BACK, 0, -1), hl = (R - C) / 2, high = facade(kit, (E + C) / 2, B2, 0, -1), hh = (C - E) / 2, at = (m: number, xs: number[]) => xs.map((x) => m - x), l5 = at((C + R) / 2, [10.2, 7.5, 4.8, 2.12, -0.54]), h3 = at((E + C) / 2, [-3.4, -6.08, -8.75]);
   face(low, -hl, hl, foot, 7.15, [row(l5, 0.9, 2.48, 2.78), row(l5, 0.95, 4.1, 5.36)], look, detail); face(high, -hh, hh, foot, 8.75, [row(h3, 0.85, 2.55, 2.85), row(h3, 0.95, 4.3, 5.6), row(h3, 0.8, 6.95, 7.95)], look, detail);
   corner(low, -hl + 0.28, 7.15); corner(high, -hh + 0.2, 8.75); corner(high, hh - 0.28, 8.75); kit.material = look.wall; facade(kit, C, BACK + 4.75, 1, 0).panel(-5.25, 5.25, 6.5, 8.75, 0);
+  // where the high block stands back from the low range, and the inner side of the wall over the low roof on the west
+  facade(kit, C, BACK - 0.25, 1, 0).panel(-0.25, 0.25, foot, 8.75, 0); facade(kit, C, BACK - 0.25, -1, 0).panel(-0.25, 0.25, foot, 7.15, 0);
+  { const a = BACK + 10, m = (a - 23) / 2, l = (-23 - a) / 2, t = R - 0.4; facade(kit, t, m, -1, 0).panel(-l, l, 5.3, 7.15, 0); facade(kit, R - 0.2, -23, 0, 1).panel(-0.2, 0.2, 5, 7.15, 0); kit.material = look.tile; kit.quad(v3(t - 0.1, 7.15, a), v3(R + 0.2, 7.15, a), v3(R + 0.2, 7.15, -22.9), v3(t - 0.1, 7.15, -22.9), UP); }
   // the east side: seven windows to a floor, the last three closer together
   const mid = (B2 + F1) / 2, side = facade(kit, E, mid, -1, 0), hs = (F1 - B2) / 2, seven = [-35, -29.1, -23.3, -17.1, -11.2, -8.5, -5.9].map((z) => z - mid);
   face(side, -hs, hs, foot, 8.75, [row(seven, 0.95, 4, 5.5), row(seven, 0.85, 6.85, 8.05)], look, detail); corner(side, -hs + 0.28, 8.75);
@@ -110,6 +113,7 @@ function barn(kit: MeshKit, ground: Ground, look: Look, detail: Detail) {
   tiled(kit, b, eaves, 5.3, 'x', detail, { tile: look.tile, wall: 'limeWarm', ends: ['hip', 'hip'], over: 0.6 });
   if (detail === 2) { kit.material = 'dark'; end.panel(-6.5, 6.5, foot, eaves, 0); return; }
   kit.material = 'limeWarm'; for (let k = 0; k < 6; k++) { const u = -6.25 + k * 2.5; end.block(u - 0.25, u + 0.25, foot, eaves, -0.5, 0); kit.quad(end.at(u - 0.25, foot, -0.5), end.at(u + 0.25, foot, -0.5), end.at(u + 0.25, eaves, -0.5), end.at(u - 0.25, eaves, -0.5), end.out.clone().negate()); }
+  for (const [z, s] of [[b[1], 1], [b[3], -1]]) facade(kit, b[0] + 3, z, 0, s).panel(-3, 3, foot, eaves, 0); // its side walls from within
   kit.material = 'dark'; end.panel(-6.5, 6.5, foot, eaves, -6); kit.material = 'earth'; flat(kit, [b[0], b[1], b[0] + 6, b[3]], 0.03);
 }
 

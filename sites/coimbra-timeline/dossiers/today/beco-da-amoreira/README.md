@@ -1,5 +1,7 @@
 # Beco da Amoreira · 2026 · №87
 
+31.12.2026, №402: [цвет стен по снимкам 2025 года](walls.md).
+
 ## До исправления · правила v4 · 30.12.2026
 
 В библиотеке по имени переулка не найден отдельный современный вид, в журнале есть лишь гипотеза о средневековой привязке прихода. Сопоставлены [опись со стороны Couraça de Lisboa](../../../data-in/seen-2026.json), [CMC 2021](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2021/MapServer), [CMC 2024](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2024/MapServer), [DGT LO-174360](https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/) и [соседний участок](../beco-de-sao-cristovao/README.md).

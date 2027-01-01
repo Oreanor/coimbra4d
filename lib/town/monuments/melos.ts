@@ -60,6 +60,7 @@ export const melos: Builder = (kit,it,land,detail) => {
     const l=-21.38,r=-8.97,z=-1.42;
     wall(facade(kit,0,z,0,1),l,r,92.01,4,[sash(89.45,1.79,.78,{bars:[3,4]})]);
     wall(facade(kit,r,0,1,0),-z,-back,92.01);
+    wall(facade(kit,l,0,-1,0),back,z,92.01);
     wall(facade(kit,0,back,0,-1),-r,-l,92.01);
     hip([l,z,92.01],[r,z,92.01],[r,back,92.01],[l,back,92.01],
       [l+.36,-4.88,93.04],[r-2.82,-4.88,93.04]);
@@ -119,6 +120,9 @@ export const melos: Builder = (kit,it,land,detail) => {
   ends.panel(-r,-west,H(77),H(94.63),0);
   east.block(back,-9.6,H(95),H(top),-.44,0);
   facade(kit,r,0,1,0).panel(9.64,-back,H(77),H(top),0);
+  // Both end walls rise over the lower rear eaves. Their inner faces.
+  facade(kit,l+.02,0,1,0).panel(-z,-back,H(94.6),H(top),0);
+  facade(kit,r-.02,0,-1,0).panel(back,z,H(94.6),H(top),0);
 
   const gallery=(g:Facade,half:number,n:number,roof:number) => {
     const base=H(slab),s=half*2/n;
@@ -129,7 +133,11 @@ export const melos: Builder = (kit,it,land,detail) => {
     for (const y of [3.65,4.7])g.block(-half,half,base+y,base+y+.13,-.41,.16);
     kit.material='timber';
     g.block(-half,half,H(roof-.24),H(roof),-2.24,.32);
-    if(detail===2)return;
+    if(detail===2) {
+      kit.material='white';
+      g.panel(-half,half,base,H(roof),-2.25);
+      return;
+    }
     const rear=facade(kit,g.at(0,0,-2.25).x,g.at(0,0,-2.25).z,g.out.x,g.out.z);
     const doors=[sash(slab+3.75,2.1,.47,{back:'door',only:i=>i%3===0})];
     front(rear,-half,half,base+3.74,H(roof),doors,skin,detail,{n});
@@ -154,6 +162,10 @@ export const melos: Builder = (kit,it,land,detail) => {
   };
   gallery(facade(kit,(start+west)/2,back,0,-1),(west-start)/2,10,94.63);
   gallery(facade(kit,west,-14.41,-1,0),2.47,2,94.63);
+  // The corner between the two walks: their inner walls run on till they meet.
+  kit.material='white';
+  facade(kit,0,-9.69,0,-1).panel(-west-2.25,-west,H(slab),H(94.63),0);
+  facade(kit,west+2.25,0,-1,0).panel(back,-9.69,H(slab),H(94.63),0);
 
   // The gallery turns into a taller gabled wing over the stair landing.
   const end=-16.88;
@@ -163,6 +175,7 @@ export const melos: Builder = (kit,it,land,detail) => {
   face([west,end,94.63],[west,back,94.63],[west+2.26,back,95.74],[west+2.26,end,95.74]);
   wall(facade(kit,21.14,0,1,0),7.52,-end,97.22);
   wall(facade(kit,0,-7.52,0,1),16.12,21.14,97.22);
+  facade(kit,16.12,0,-1,0).panel(back,-7.52,H(94.6),H(97.22),0);
   hip([21.14,-7.52,97.22],[21.14,end,97.22],[16.12,end,97.22],[16.12,-7.52,97.22],
     [18.75,-10.07,98.84],[18.75,end,98.84]);
   for(const t of [-13.03,-13.82])pot(17.16,t,99.55);
@@ -217,6 +230,7 @@ export const melos: Builder = (kit,it,land,detail) => {
   const centre=-11.74,b=H(slab);
   kit.material='white';
   east.block(-13.65,-9.6,b+3.47,H(95.03),-.4,0);
+  facade(kit,l+.4,0,1,0).panel(9.6,13.65,b+3.47,H(95.03),0);
   for(const s of [-1,1]) {
     const u=centre+s*1.52;
     east.block(u-.39,u+.39,H(77),b+3.5,-.4,.03);

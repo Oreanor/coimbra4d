@@ -1,0 +1,24 @@
+[
+{
+"no": 8074,
+"at": [
+-214.7,
+132.8
+],
+"street": "Rua Joaquim António de Aguiar",
+"seen": "2025",
+"alsoSeen": [
+"2021",
+"2024"
+],
+"view": "CMC ORTOS_2024",
+"sideView": "DGT 2025",
+"skip": "not there",
+"viewOnly": true,
+"note": "На CMC 2021 и 2024 и на ортофото DGT 2025 внутри участка сад за стеной, крыши нет.",
+"uncertain": "У северной стены сада видна узкая светлая полоса, назначение неизвестно.",
+"wrong": "not there",
+"cleared": true,
+"source": "Ортофото CMC 2021 и 2024, DGT 2025, LiDAR 2024."
+}
+]

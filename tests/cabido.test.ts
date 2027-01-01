@@ -18,15 +18,18 @@ const houses=structuredClone(original);
 const ground=await groundOf('public/today/dem/14',450);
 withVolumes({year:2026,houses},ground,true,new Map());
 const house=(seed:number)=>houses.find(h=>h.seed===seed)!;
+// Rua do Cabido 37-39 (6915): its survey went with the front described in ticket 449, measured anew for three storeys (tests/norte.test.ts has its rows).
+const roofOf=(h:House)=>h.lidar?.compound??h.front?.profile?.measured?.roof;
 const face=(seed:number,k=0)=>openings(new MeshKit(),house(seed),2026)[k].floors;
 
 test('Cabido keeps every surveyed roof feature within the plot and out of accepted neighbours',()=>{
   assert.equal(houses.length,21);
   for(const h of houses) {
-    const roof=h.lidar?.compound,ring=h.outline!;
+    const roof=roofOf(h),ring=h.outline!;
     assert.ok(roof,String(h.seed));
     assert.deepEqual(ring,cabido.get(h.seed)!.outline);
-    assert.deepEqual(roof.slopes,cabido.get(h.seed)!.slopes);
+    if (h.lidar) assert.deepEqual(roof.slopes,cabido.get(h.seed)!.slopes);
+    else assert.equal(h.seed,799354407);
     for(const c of roof.caps??[]) for(const p of c.ring) assert.ok(inside(ring,...p),String(h.seed));
     for(const {corner:[x,z],across:[dx,dz],up:[a,b]} of roof.panels??[])
       for(const u of [0,1]) for(const v of [0,1]) assert.ok(inside(ring,x+dx*u+a*v,z+dz*u+b*v),String(h.seed));
@@ -69,7 +72,8 @@ test('Cabido 6 keeps the courtyard openings between the two blind returns to Lar
     }
     assert.deepEqual(face(cabido6.seed,edge).map(f=>f.length),[0,0,0,0]);
   }
-  assert.deepEqual(face(cabido6.seed,3).map(f=>f.length),[2,3,3,1]);
+  // The bay beside the lower return would look at the wall of Largo 16–20 across 7–25 cm (ticket 473).
+  assert.deepEqual(face(cabido6.seed,3).map(f=>f.length),[2,2,2,0]);
 });
 
 test('Party walls keep openings above sloping roofs and clear the adjoining wings',()=>{
@@ -101,7 +105,9 @@ test('The downhill floor reference preserves absolute pavement elevations and on
     const before=original.find(v=>v.seed===h.seed)!;
     const pavement=(v:House)=>v.land!.flat().map(x=>(v.floor+x).toFixed(3));
     assert.deepEqual(pavement(h),pavement(before));
-    assert.ok(h.lidar!.eaves-h.floor>=2.48*h.floors-.001);
+    // (a described front has storeys of its own heights)
+    if (h.lidar) assert.ok(h.lidar.eaves-h.floor>=2.48*h.floors-.001);
+    else assert.ok(h.front!.lowStoreys,String(h.seed));
   }
   assert.equal(house(2012729808).floors,1);
   assert.equal(house(1326242341).floors,2);

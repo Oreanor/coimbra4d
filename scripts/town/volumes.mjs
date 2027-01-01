@@ -1,4 +1,5 @@
 // Compact survey products only. The metre grids are not required for a bake.
+import { isArnadoShell } from '../../lib/town/arnado542.ts';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { isAdro14, isOchre } from '../../lib/town/besideCasaMedieval.ts';
@@ -28,7 +29,7 @@ const buildings = new Map(survey.buildings.map(b => [b.seed, b]));
 buildings.set(ruaVelha.seed, ruaVelha);
 
 export function canSurvey(h) {
-  return h.outline && !h.front && !frontOf(h, 2026) && !isOchre(h, 2026) && !isAdro14(h, 2026) && !isNumberEight(h, 2026);
+  return h.outline && !h.front && !frontOf(h, 2026) && !isOchre(h, 2026) && !isAdro14(h, 2026) && !isNumberEight(h, 2026) && !isArnadoShell(h);
 }
 
 // A seed identifies a plot, not its shape. Reject stale subdivisions, even
@@ -198,6 +199,8 @@ export function withVolumes(town, ground, fitPlanes = true, plots, fitCompound =
         }
         const previous = h.lidar?.previous ?? h.floors;
         h.lidar = { eaves, ridge, compound:{ slopes, groups, panels, caps } };
+        // A lower courtyard wing must not pull the windows of the street front down.
+        if (survey.openingEaves) h.lidar.openingEaves = survey.openingEaves;
         if (previous !== floors) h.lidar.previous = previous;
         h.floors = floors;
         continue;

@@ -28,7 +28,7 @@ test('the ranges of the Trinity keep the surveyed eaves and ridges at every deta
     assert.ok(all.every((p) => PALETTE[p.key as keyof typeof PALETTE] && [p.x, p.y, p.z].every(Number.isFinite)), [...new Set(all.map((p) => p.key))].filter((k) => !PALETTE[k as keyof typeof PALETTE]).join());
     assert.ok(all.length / 3 <= [15000, 3000, 300][detail], `${all.length / 3} triangles`);
     near(top(-36, -32, -30, -3), 10.26, 'east wing'); near(top(33, 39, -20, 0), 10.09, 'west range');
-    if (year >= 2010) near(top(8, 11, -30, -5), 10.59, 'cross block');
+    if (year >= 2010) near(top(8, 14, -30, -5), 10.59, 'cross block'); // its ridge is surveyed at x 11.4
     // the yard is closed by a wall alone in the south, and a quarter of the height of the ranges
     assert.ok(!all.some((p) => p.key === roof && p.x > -29 && p.x < 1.5 && p.z < -10), 'no south range');
   }

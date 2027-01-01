@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { slopesOf } from './roofTop.ts';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
@@ -43,7 +44,7 @@ test('Travessa retains the cross ridge, low east end and door clear of the share
   assert.equal(baixoPlot(house(975815114)).lidar?.parts?.[0].panels?.length,2);
   const kit=new MeshKit();
   buildHouse(kit,house(2112117783),2026,0);
-  const top=Math.max(...Array.from(kit.finish().values(),g=>g.boundingBox!.max.y));
+  const top=Math.max(...Array.from(slopesOf(kit),g=>g.boundingBox!.max.y));
   assert.ok(Math.abs(top-26.03)<.02);
 });
 
@@ -51,7 +52,7 @@ test('garden pavilions retain their towers and low terraces',()=>{
   for(const [seed,high] of [[998801760,28.95],[45440789,30.44],[719506569,28.4]]) {
     const kit=new MeshKit();
     buildHouse(kit,house(seed),2026,0);
-    const max=Math.max(...Array.from(kit.finish().values(),g=>g.boundingBox!.max.y));
+    const max=Math.max(...Array.from(slopesOf(kit),g=>g.boundingBox!.max.y));
     assert.ok(Math.abs(max-high)<.2,JSON.stringify({seed,max}));
   }
 });

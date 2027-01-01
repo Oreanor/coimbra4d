@@ -1,21 +1,24 @@
+import { onFloor } from './sameFloor.ts';
 import type { Detail } from './build.ts';
 import type { House, P } from './city.ts';
 import type { Look } from './houses.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
+import { borgesGallery } from './borgesGalleries.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 
 // 5939, the red gable that divides Rua Ferreira Borges from the steps of São
 // Bartolomeu. library .../commons/rua-ferreira-borges, 25.08.2025: 2025-08-01
 // (from the north) and 2025-08-02-sao-bartolomeu (the arches close by).
 const NORTH = 3, STREET = 2, SKIN = .17, UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
-const isCorner = (h: House) => h.seed === 1649159905 && h.floor === 23.7 && !h.front && !h.streetWalls &&
+const isCorner = (h: House) => h.seed === 1649159905 && onFloor(h,23.7) && !h.front && !h.streetWalls &&
   h.outline?.length === 4 && h.outline[0][0] === -299.5 && h.outline[3][0] === -291.7 && h.lidar?.compound?.slopes.length === 2;
 
 /** The openings of the north end are drawn below at their photographed heights. */
 // cellar, shop, three floors to the cornice and the one under the eaves: four rows of lights over the shop on both streets
-const FLOORS = [1.8, 3.25, 3.1, 3, 2.7];
+// (the shop lies at 25.5 m, as on the photograph, wherever the ground by the steps is laid: ticket 1070)
+const SHOP = 25.5, floorsOf = (h: House) => [SHOP - h.floor, 3.25, 3.1, 3, 2.7];
 export const cornerLook = (h: House, look: Look): Look => isCorner(h)
-  ? { ...look, floors: [...FLOORS, look.floors.reduce((a, b) => a + b, 0) - FLOORS.reduce((a, b) => a + b, 0)], holes: (s, i, l) => {
+  ? { ...look, floors: [...floorsOf(h), look.floors.reduce((a, b) => a + b, 0) - floorsOf(h).reduce((a, b) => a + b, 0)], holes: (s, i, l) => {
     const row = s.edge === NORTH ? [] : look.holes(s, i, l);
     // Rua Ferreira Borges: arched lights, iron on the first upper floor only, square ones under the eaves
     if (s.edge !== STREET || i === 0) return row;
@@ -95,7 +98,8 @@ export function cornerGable(kit: MeshKit, h: House, detail: Detail) {
 
 /** 6841 (house-1407843994): boarded eaves on timber posts over the top balcony, with a cut edge as at the corner above. */
 export function openEaves(kit: MeshKit, h: House, detail: Detail) {
-  if (h.seed !== 1407843994 || h.floor !== 25.7 || h.front || h.streetWalls || h.lidar?.eaves !== 41.75 || detail === 2) return;
+  borgesGallery(kit, h, detail);
+  if (h.seed !== 1407843994 || !onFloor(h,25.7) || h.front || h.streetWalls || h.lidar?.eaves !== 41.75 || detail === 2) return;
   const saved = kit.material, [a, b] = h.outline!, l = Math.hypot(b[0] - a[0], b[1] - a[1]), out = 1.05, y = h.lidar.eaves - .12, half = l / 2 - .05;
   let f = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) / l, -(b[0] - a[0]) / l);
   if (f.out.x < 0) f = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -f.out.x, -f.out.z);

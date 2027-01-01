@@ -89,6 +89,8 @@ export const lateForum: Builder = (kit, _it, ground, detail) => {
   face.wall(axis(0) - 0.66, axis(3) + 0.66, 0, 5.92, holes, n, { depth: 0.85, reveal: 'stoneOld' });
   kit.material = 'wallRough';
   facade(kit, 0, -0.85, 0, -1).wall(-axis(3) - 0.66, -axis(0) + 0.66, 0, 5.92, holes.map(h => ({ ...h, u: -h.u })).reverse(), n);
+  // both broken ends of the arches: a wall with openings is drawn without its ends
+  crate(kit, axis(0) - 0.66, axis(3) + 0.66, 0, 5.92, -0.85, 0, 'lr');
   kit.material = 'stone';
   if (detail < 2) for (const h of holes) face.surround(h, 0.32, 0.085, n);
   wall(axis(0) - 0.7, axis(3) + 0.7, -0.94, 0.09, 6.14, 5.91, 'stoneOld');
@@ -135,6 +137,8 @@ export const lateForum: Builder = (kit, _it, ground, detail) => {
   kit.quad(at(x, z), at(x, Z), at(X, Z), at(X, z), up);
   kit.material = 'timber';
   kit.quad(at(x, z, 0.16), at(X, z, 0.16), at(X, Z, 0.16), at(x, Z, 0.16), v3(0, -1, 0));
+  // its upper edge stands a hand above the wall it leans on
+  kit.quad(at(x, z, 0.17), at(x, Z, 0.17), at(x, Z), at(x, z), v3(-1, 0, 0));
   for (const a of [z, Z]) kit.quad(at(x, a, 0.17), at(x, a), at(X, a), at(X, a, 0.17), v3(0, 0, a === z ? -1 : 1));
   wall(X - 0.12, X, z, Z, 3.47, 3.29, 'timber');
   if (detail === 2) return;

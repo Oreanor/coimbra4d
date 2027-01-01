@@ -9,7 +9,7 @@
   "also": ["Museu dos Transportes Urbanos", "Museu do Elétrico"],
   "at": [-8.4256, 40.20525],
   "atSure": "sure",
-  "of": [],
+  "of": ["tram-depot", "tram-depot-store"],
   "stands": "altered",
   "from": 1910,
   "short": {

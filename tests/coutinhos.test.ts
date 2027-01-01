@@ -42,6 +42,32 @@ test('Coutinhos 16–24 leaves the ten steps and the full four-sided court open'
   }
 });
 
+test('The palace at Coutinhos 16–24 gains its top floor and long balcony only after 1880',()=>{
+  const now=bySeed(1584936231),h={...now,floors:3};
+  const past=coutinhosParts(h,1873)!,today=coutinhosParts(now,2026)!;
+  today.forEach((w,i)=>{
+    assert.ok(Math.abs(w.eaves-past[i].eaves-3.3)<1e-6 && Math.abs(w.ridge-past[i].ridge-3.3)<1e-6);
+    assert.deepEqual(w.ring,past[i].ring);
+  });
+  assert.ok(!past.some(w=>w.panels?.length) && !coutinhosParts(now,1934)!.some(w=>w.panels?.length));
+  for(const [year,rows] of [[1777,[8,8,9]],[1873,[8,8,9]],[1934,[8,8,9,9]]] as const){
+    const front=openings(new MeshKit(),{...now,floors:rows.length},year)[0].floors;
+    assert.deepEqual(front.map(r=>r.length),rows);
+    assert.equal(front[0].filter(o=>o.rise && o.blind && o.pane==='door').length,2);
+    assert.equal(front.flat().some(o=>o.ironwork?.pattern==='uprights'),year>1880);
+    for(const detail of [0,1,2] as const){
+      const kit=new MeshKit();buildHouse(kit,{...now,floors:rows.length},year,detail);
+      let top=-Infinity;const paints=new Set<string>();
+      for(const [m,g] of kit.finish()){
+        paints.add(m);const p=g.getAttribute('position');
+        for(let j=0;j<p.count;j++){assert.ok(Number.isFinite(p.getX(j)+p.getY(j)+p.getZ(j)));top=Math.max(top,p.getY(j));}
+      }
+      assert.ok(year<1880?top>77.7&&top<80.7:top>81&&top<84,`${year} ${top}`);
+      assert.ok(!paints.has('rose'));
+    }
+  }
+});
+
 test('Coutinhos preserves the Sobre Ribas elevation and the three arches on the corner',()=>{
   assert.deepEqual(elevations(1534861119)[1].floors.map(row=>row.length),[5,7,7]);
   const corner=elevations(2098528241);

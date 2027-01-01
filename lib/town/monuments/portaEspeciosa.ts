@@ -9,6 +9,7 @@ import type { Builder } from '../build.ts';
  * round door between slanting flanks, an open loggia behind balusters, a storey of niches whose cornice tops the church's own merlons.
  * MEASURED: dossiers/se-velha-brief.md, section 5 (the sheet of 1962, the survey of 2024, a photograph of 2026: they differ by 0.3 in the heights).
  * GUESSED: how deep the loggia is; the four little turrets on top while it was whole; how the cases of the two prophets looked in 1873.
+ * The figures near at hand are meshes of their own, see especiosaFigures.ts; here are only their masses for the middle distance.
  * Its own frame: u along the church's wall, to the west; d out of that wall.
  */
 export const portaEspeciosa: Builder = (own, it, land, detail, year) => {
@@ -40,11 +41,11 @@ export const portaEspeciosa: Builder = (own, it, land, detail, year) => {
     const line = P(s < 0 ? [[-4.4, 0.15], [-3.4, OUT]] : [[3.4, OUT], [4.4, 0.15]]), { f: g, half } = face(kit, line[0], line[1]), niche = hole(0, 0.86, 3.35, 5.75);
     kit.material = W; if (rich) g.wall(-half, half, 0.3, 6.05, [niche], 8, { depth: 0.36, reveal: high, back: high }); else { g.panel(-half, half, 0.3, 6.05, 0); kit.material = 'stoneDark'; g.fill(niche, 0.03, 4); }
     kit.material = W; const wallEnd = P(s < 0 ? [[-4.4, 0], [-4.4, 0.15]] : [[4.4, 0.15], [4.4, 0]]); along(kit, wallEnd, [[0, 0.3], [0, 6.05]], false);
-    if (!rich) continue;
+    if (!rich) { saint(g, 0, 3.35, 1.95, 0.12, high); kit.material = W; hoop(f, s * 2.25, 5.55, 0.36, 0.08, OUT + 0.06, 8, OUT); bead(f, s * 2.25, 5.5, OUT + 0.01, 0.2, 5); continue; }
     archivolt(g, 0, niche.spring, [[0.56, 0], [0.56, 0.05], [0.47, 0.09], [0.43, 0.04], [0.43, 0]], 8, 3.35); g.block(-0.6, 0.6, 3.1, 3.33, 0, 0.16); g.surround({ u: 0, half: 0.4, y0: 1, spring: 2.7, rise: 0 }, 0.08, 0.05, 2); bead(g, 0, 1.85, 0, 0.2, 6);
-    shell(g, 0, niche.spring, 0.42, -0.3); saint(g, 0, 3.35, 1.7, -0.08, high);
+    shell(g, 0, niche.spring, 0.42, -0.3);
     if (year >= 1840 && year < 1900) { kit.material = 'timber'; g.block(-0.5, 0.5, 3.0, 3.35, 0, 0.42); for (const u of [-0.5, 0.42]) g.block(u, u + 0.08, 3.35, 5.5, 0, 0.42); g.block(-0.52, 0.52, 5.5, 5.62, 0, 0.46); kit.material = 'glassClear'; g.panel(-0.42, 0.42, 3.35, 5.5, 0.38); }
-    kit.material = W; hoop(f, s * 2.25, 5.55, 0.29, 0.08, OUT + 0.07, 12, OUT); bead(f, s * 2.25, 5.5, OUT + 0.01, 0.16, 6);
+    kit.material = W; hoop(f, s * 2.25, 5.555, 0.37, 0.07, OUT + 0.07, 20, OUT);
   }
   // the arch: a moulded ring, a wide soffit with two rows of coffers, a band of reliefs, a plain ring; jambs that slant in to the door
   const jamb: P2[] = [[-2.1, OUT], [-1.92, 0.78], [-1.36, 0.56], [-0.9, 0.16], [-0.9, -0.55]]; kit.material = W;
@@ -52,7 +53,6 @@ export const portaEspeciosa: Builder = (own, it, land, detail, year) => {
   archivolt(f, 0, 3.25, rich ? [[2.5, OUT], [2.5, OUT + 0.1], [2.42, OUT + 0.13], [2.36, OUT + 0.07], [2.28, OUT + 0.07], [2.2, OUT + 0.12], [2.12, OUT + 0.06], [2.08, OUT - 0.06], [1.94, 0.82], [1.9, 0.76], [1.4, 0.58], [1.36, 0.6], [1.3, 0.5], [0.96, 0.2], [0.9, 0.18], [0.9, -0.3]] : [[2.5, OUT], [2.08, OUT + 0.05], [1.9, 0.76], [1.36, 0.56], [0.9, 0.16], [0.9, -0.3]], rich ? 16 : 6);
   if (rich) { for (let row = 0; row < 2; row++) for (let k = 0; k < 15; k++) coffer(f, 3.25, Math.PI * (k + 0.12) / 15, Math.PI * (k + 0.88) / 15, [2.055 - row * 0.065, 1.38 - row * 0.33], [2.0 - row * 0.065, 1.1 - row * 0.3], high); kit.material = high; for (let k = 0; k < 11; k++) { const a = Math.PI * (k + 0.5) / 11; bead(f, Math.cos(a) * 1.64, 3.25 + Math.sin(a) * 1.64, 0.64, 0.12, 5); } }
   kit.material = W; f.fill({ u: 0, half: 0.92, y0: 3.24, spring: 3.25, rise: 0.92 }, -0.28, rich ? 10 : 5); f.block(-0.95, 0.95, 3.18, 3.34, -0.5, -0.2);
-  if (rich) { hoop(f, 0, 3.76, 0.32, 0.05, -0.2, 14, -0.28); saint(f, 0, 3.5, 0.5, -0.24, W); for (const s of [-1, 1]) saint(f, s * 0.55, 3.36, 0.36, -0.24, W); }
   kit.material = 'timberDark'; f.panel(-0.9, 0.9, 0, 3.25, -0.52);
   if (rich) { for (const s of [-1, 1]) for (let k = 0; k < 4; k++) f.block(s * 0.45 - 0.34, s * 0.45 + 0.34, 0.12 + k * 0.78, 0.76 + k * 0.78, -0.52, -0.47); kit.material = 'dark'; f.panel(-0.012, 0.012, 0, 3.2, -0.46); }
   // the loggia: its floor, two columns between piers, three times four balusters; behind them a small arched door and two medallions
@@ -83,7 +83,7 @@ function coffer(f: Facade, yc: number, a0: number, a1: number, [r0, d0]: number[
 function jambPart(kit: MeshKit, line: readonly P2[], at: number, i: number, W: string, high: string, s: number) {
   const { f, half } = face(kit, line[at], line[at + 1]); kit.material = W;
   if (i === 0) { f.block(-0.3, 0.3, 0.05, 0.3, 0, 0.1); f.block(-0.26, 0.26, 0.3, 2.65, 0, 0.05); f.block(-0.3, 0.3, 2.65, 3.02, 0, 0.09); kit.material = high === 'stoneAnca' ? 'stoneAncaOld' : high; for (const u of [-0.16, -0.05, 0.06, 0.17]) f.panel(u - 0.02, u + 0.02, 0.4, 2.55, 0.07); const p = f.at(s * -0.36, 0, 0.06); kit.material = W; turned(kit, p.x, p.z, [[0.08, 0], [0.055, 0.15], [0.055, 2.75], [0.09, 3.02]], 6); }
-  else if (i === 1) { for (const [y0, y1] of [[0.25, 1.4], [1.65, 2.85]]) { kit.material = 'stoneAncaOld'; f.fill(hole(0, 0.36, y0, y1), 0.025, 6); kit.material = W; f.surround(hole(0, 0.36, y0, y1), 0.06, 0.07, 6); f.block(-0.24, 0.24, y0 - 0.1, y0, 0, 0.1); } saint(f, 0, 1.66, 0.85, 0.07, W); for (let k = 0; k < 4; k++) bead(f, 0, 0.45 + k * 0.22, 0.03, 0.07, 4); }
+  else if (i === 1) { for (const [y0, y1] of [[0.25, 1.4], [1.65, 2.85]]) { kit.material = 'stoneAncaOld'; f.fill(hole(0, 0.36, y0, y1), 0.025, 6); kit.material = W; f.surround(hole(0, 0.36, y0, y1), 0.06, 0.07, 6); f.block(-0.24, 0.24, y0 - 0.1, y0, 0, 0.1); } for (let k = 0; k < 4; k++) bead(f, 0, 0.45 + k * 0.22, 0.03, 0.07, 4); }
   else if (i === 2) { f.block(-half * 0.6, half * 0.6, 0.05, 3.0, 0, 0.05); }
 }
 
@@ -99,16 +99,16 @@ function thirdStorey(kit: MeshKit, f: Facade, P: (l: readonly P2[]) => P2[], lid
   const edge: P2[] = [[-3.2, -0.5], [-3.2, E + 0.3], [3.2, E + 0.3], [3.2, -0.5]]; if (year >= 1990) kit.material = 'lead'; lid(edge, 17.9); kit.material = high; facade(kit, b.x, b.z, -f.out.x, -f.out.z).panel(-3.2, 3.2, 17, 17.9, 0);
   // four round turrets with caps while it was whole, later the stumps of two
   const whole = year < 1800; for (const s of [-1, 1]) for (const d of whole ? [E, -0.2] : [E]) { const p = f.at(s * 2.86, 0, d); turned(kit, p.x, p.z, whole ? [[0.25, 17.9], [0.25, 18.4], [0.3, 18.45], [0.3, 18.52], [0.2, 18.75], [0, 18.95]] : [[0.24, 17.9], [0.22, 18.35], [0.17, 18.6]], rich ? 8 : 5); }
-  if (!rich) return;
+  if (!rich) { saint(g, 0.24, 13.8, 1.05, 0.08, high); for (const s of [-1, 1]) { saint(g, s * low.u, 13.7, 0.9, 0.06, high); saint(g, s * up.u, 15.7, 0.6, 0.06, high); } return; }
   for (let k = 0; k < 11; k++) { const u = -2.7 + k * 0.54; g.block(u - 0.09, u + 0.09, 17.16, 17.55, 0, 0.14); }
   for (const s of [-1, 1]) {
     for (const x of [0.76, 1.02, 1.82, 2.04]) { const p = g.at(s * x, 0, 0.12); kit.material = high; turned(kit, p.x, p.z, [[0.09, 13.42], [0.09, 13.6], [0.055, 13.66], [0.05, 14.95], [0.09, 15.1]], 6); }
-    kit.material = high; const [a, c] = [Math.min(s * 0.66, s * 2.14), Math.max(s * 0.66, s * 2.14)]; g.block(a, c, 15.1, 15.2, 0, 0.2); g.block(a - 0.04, c + 0.04, 15.2, 15.3, 0, 0.27); shell(g, s * low.u, low.spring, 0.29, -0.22); saint(g, s * low.u, 13.7, 0.95, -0.02, high); saint(g, s * up.u, 15.7, 0.75, -0.06, high);
+    kit.material = high; const [a, c] = [Math.min(s * 0.66, s * 2.14), Math.max(s * 0.66, s * 2.14)]; g.block(a, c, 15.1, 15.2, 0, 0.2); g.block(a - 0.04, c + 0.04, 15.2, 15.3, 0, 0.27); shell(g, s * low.u, low.spring, 0.29, -0.22);
     // the fan that falls to the corner, an urn at its end
     const o = g.at(s * 2.12, 13.42, 0.03); for (let k = 0; k < 5; k++) { const p = (i: number, e: number) => { const q = i / 5 * Math.PI / 2; return g.at(s * (2.12 + Math.cos(q) * 0.68), 13.42 + Math.sin(q) * 1.05, e); }; kit.tri(o, p(k, 0.03), p(k + 0.5, 0.12), g.out); kit.tri(o, p(k + 0.5, 0.12), p(k + 1, 0.03), g.out); } const p = g.at(s * 2.76, 0, 0.1); turned(kit, p.x, p.z, [[0.07, 13.38], [0.05, 13.48], [0.13, 13.7], [0.06, 13.86], [0, 13.98]], 6);
   }
-  archivolt(g, 0, mid.spring, [[0.74, 0], [0.74, 0.1], [0.64, 0.12], [0.58, 0.05], [0.58, 0]], 9, 13.8); saint(g, 0.22, 13.8, 1.45, -0.12, high); kit.material = high; g.block(-1, 1, 15.98, 16.4, 0, 0.2); g.block(-1.12, 1.12, 16.4, 16.52, 0, 0.32);
-  // the small pediment on it, whole until 1890, since then a ragged ridge of what is left (outline off the photograph of 2026)
-  const R: P2[] = year < 1890 ? [[-1.12, 16.52], [0, 17.12], [1.12, 16.52]] : [[-1.12, 16.52], [-1.08, 16.86], [-0.92, 16.9], [-0.8, 16.64], [-0.45, 16.82], [-0.3, 16.98], [-0.12, 16.9], [0.04, 17.08], [0.2, 16.92], [0.5, 16.84], [0.75, 16.66], [1.12, 16.52]], C = g.at(0, 16.52, 0.27);
-  for (let k = 0; k + 1 < R.length; k++) { const [a, b] = [R[k], R[k + 1]], e = year < 1890 ? 0 : k % 2 * 0.06; kit.tri(C, g.at(...a, 0.24 - e), g.at(...b, 0.24 - e), g.out); kit.quad(g.at(...a, 0.24 - e), g.at(...a, 0), g.at(...b, 0), g.at(...b, 0.24 - e), g.at(a[1] - b[1], b[0] - a[0], 0).sub(g.at(0, 0, 0))); }
+  archivolt(g, 0, mid.spring, [[0.74, 0], [0.74, 0.1], [0.64, 0.12], [0.58, 0.05], [0.58, 0]], 9, 13.8); kit.material = high; g.block(-1, 1, 15.98, 16.4, 0, 0.2); g.block(-1.12, 1.12, 16.4, 16.52, 0, 0.32);
+  // the small pediment on it, still whole on Biel's plate of about 1900, later a ragged ridge of what is left (outline off the photograph of 2026)
+  const broke = 1905, R: P2[] = year < broke ? [[-1.12, 16.52], [0, 17.12], [1.12, 16.52]] : [[-1.12, 16.52], [-1.08, 16.86], [-0.92, 16.9], [-0.8, 16.64], [-0.45, 16.82], [-0.3, 16.98], [-0.12, 16.9], [0.04, 17.08], [0.2, 16.92], [0.5, 16.84], [0.75, 16.66], [1.12, 16.52]], C = g.at(0, 16.52, 0.27);
+  for (let k = 0; k + 1 < R.length; k++) { const [a, b] = [R[k], R[k + 1]], e = year < broke ? 0 : k % 2 * 0.06; kit.tri(C, g.at(...a, 0.24 - e), g.at(...b, 0.24 - e), g.out); kit.quad(g.at(...a, 0.24 - e), g.at(...a, 0), g.at(...b, 0), g.at(...b, 0.24 - e), g.at(a[1] - b[1], b[0] - a[0], 0).sub(g.at(0, 0, 0))); }
 }

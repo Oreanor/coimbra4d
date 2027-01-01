@@ -5,7 +5,7 @@ import { pierce } from './cruzPassages.ts';
 import { links, norteYear } from './seNorte.ts';
 import { aroundCourts } from './altaCourts.ts';
 import { seFlights, flightBox, guards, screens, station, tread, type SeFlight } from './seUpper.ts';
-import { returnDrop, backPolygon, returnPolygon, returnWidth, greatFoot, STEPS_1934, terraceSteps } from './seVelhaWalk.ts';
+import { SE_SILL, PORCH_PARAPET, porchReturns, returnDrop, backPolygon, returnPolygon, returnWidth, greatFoot, STEPS_1934, terraceSteps } from './seVelhaWalk.ts';
 import { jet, ringJets } from '../flow.ts';
 import { DOWN, UP, boxFaces, courtFaces, edge, facade, rect, swept, turned, v3, type Facade } from './medievalKit.ts';
 import { apse, belfry, cloister, corbels, flat, flight, hole, leanTo, parapet, pierced, props, pyramid, string, tiled, under, type Box, type Hole, type P2 } from './medievalParts.ts';
@@ -89,6 +89,7 @@ function straight(f: Facade, list: readonly { half: number; out: number; y: numb
     if (!detail && list!==terraceSteps && i>0) for(const side of [-1,1]){
       const x=side*s.half;
       const early=kept[0].out===1.2;
+      if(!porchReturns(side,early))continue;
       const count=returnWidth(s.y,offset=>{
         const pt=f.at(x+side*offset,0,s.out);
         return ground(pt.x,pt.z);
@@ -111,6 +112,7 @@ function straight(f: Facade, list: readonly { half: number; out: number; y: numb
     }
     const next = kept[i + 1], low = Math.min(...[-s.half, 0, s.half].map((u) => { const p = f.at(u, 0, s.out); return ground(p.x, p.z); }));
     f.block(-s.half, s.half, next ? next.y - 0.02 : Math.min(s.y, low) - 0.7, s.y, -0.05, s.out);
+    if (kept[0].out === 1.2 && s.y + PORCH_PARAPET.high > low) f.block(-s.half - 0.02, -s.half + PORCH_PARAPET.thick, Math.min(s.y, low) - 0.7, s.y + PORCH_PARAPET.high, i ? kept[i - 1].out : -0.05, s.out);
   });
 }
 
@@ -431,7 +433,7 @@ function side(f: Facade, half: number, face: number, detail: Detail, year: numbe
   if (!storey) { const n = Math.round(half * 2 / 0.42); kit.material = 'stoneSeHigh'; for (let i = 0; i < n; i++) bead(f, -half + (i + 0.5) * half * 2 / n, 6.13, 0.04, 0.085, 4); }
 }
 /** The cloister's floor over the church's. */
-const LIFT = 67.6 - 64.5;
+const LIFT = 67.6 - SE_SILL;
 
 /** The sacristy built across the chancel's end about 1593. */
 export const seVelhaSacristy: Builder = (own, it, land, detail, year) => {
@@ -540,19 +542,27 @@ export const seVelhaTerrace: Builder = (own, it, land, detail, year) => {
  * 1720s, and bishop João de Melo (1684-1704) may have had it built up anew in between.
  */
 export const seVelhaTower: Builder = (kit, it, ground, detail, year) => {
+  // Since 1775 a flat top at 89.78 m within a parapet up to 90.75 m: 186 and 49 raw points of the laser survey. Behind it is open to the yard at 89.5 m,
+  // but for a piece of parapet at one end (the same points; the town's orthophoto of 2024).
   // The stair is wholly inside. From afar the lined entrance is enough.
   if(!detail&&hasBells(year))drawStairs(kit,it.id,year);
-  const [w, d] = it.size, b: Box = [-w / 2, -d, w / 2, 0], foot = under(ground, b), hall = 90.3 - (it.floor ?? 70), stage = hall + 18, rung = hall + 8.6;
+  const [w, d] = it.size, b: Box = [-w / 2, -d, w / 2, 0], foot = under(ground, b), hall = 90.3 - (it.floor ?? 70), deck = hall - 0.52, rim = hall + 0.45, stage = hall + 18, rung = hall + 8.6;
   for (const [i, { f, half }] of boxFaces(kit, ...b).entries()) {
+    const open = year >= 1775 && f.out.z < -0.5, crown = open ? deck : hall;
     const slit = f.out.z > 0.5 ? [[hole(-1.5, 1, hall - 5.2, hall - 3), hole(2.2, 1, hall - 5.2, hall - 3)]] : [];
     const entrance = i === 3 && hasBells(year);
     const restore = entrance ? pierce(kit, year, 0, 0, 0, [towerEntry.cut], towerEntry.sill) : undefined;
-    kit.material = 'rough'; pierced(f, -half, half, foot, hall, slit, detail, { trim: 'stone' });
+    kit.material = 'rough'; pierced(f, -half, half, foot, crown, slit, detail, { trim: 'stone' });
     restore?.();
     if (entrance && detail > 0) towerEntry.line(kit, -w / 2);
-    if (detail === 0) for (const s of [-1, 1]) { kit.material = 'stone'; f.block(s < 0 ? -half - 0.02 : half - 0.7, s < 0 ? -half + 0.7 : half + 0.02, foot, hall, -0.1, 0.05 + i * 0.002); }
-    string(f, -half, half, hall - 0.2, detail);
-    if (year >= 1775) { kit.material = 'rough'; f.panel(-half, half, hall, hall + 0.9, 0); kit.quad(f.at(-half, hall + 0.9, 0), f.at(half, hall + 0.9, 0), f.at(half, hall + 0.9, -0.4), f.at(-half, hall + 0.9, -0.4), UP); kit.quad(f.at(-half, hall, -0.4), f.at(half, hall, -0.4), f.at(half, hall + 0.9, -0.4), f.at(-half, hall + 0.9, -0.4), f.out.clone().negate()); continue; }
+    if (detail === 0) for (const s of [-1, 1]) { kit.material = 'stone'; f.block(s < 0 ? -half - 0.02 : half - 0.7, s < 0 ? -half + 0.7 : half + 0.02, foot, crown, -0.1, 0.05 + i * 0.002); }
+    if (!open) string(f, -half, half, hall - 0.2, detail);
+    if (open) {
+      kit.material = 'rough'; kit.box(-w / 2 + 1.6, -d + 0.2, deck, rim, 1.2, 0.2, [false, true]);
+      for (const s of [-1, 1]) kit.quad(v3(s * w / 2, deck, -d), v3(s * (w / 2 - 0.4), deck, -d), v3(s * (w / 2 - 0.4), rim, -d), v3(s * w / 2, rim, -d), f.out);
+      continue;
+    }
+    if (year >= 1775) { kit.material = 'rough'; f.panel(-half, half, hall, rim, 0); kit.quad(f.at(-half, rim, 0), f.at(half, rim, 0), f.at(half, rim, -0.4), f.at(-half, rim, -0.4), UP); kit.quad(f.at(-half, deck, -0.4), f.at(half, deck, -0.4), f.at(half, rim, -0.4), f.at(-half, rim, -0.4), f.out.clone().negate()); continue; }
     // (its front looks to the north, over the town; none to the south, behind it)
     const bells = f.out.z < -0.5 ? [] : [-3.4, 0, 3.4].map((u) => hole(u, 1.7, rung + 1.2, rung + 5.8)), clock = f.out.z > 0.5 ? [hole(0, 1.3, rung + 6.9, rung + 8.2)] : [];
     kit.material = 'rough';
@@ -577,7 +587,7 @@ export const seVelhaTower: Builder = (kit, it, ground, detail, year) => {
       turned(kit,p.x,p.z,[[0,q.spring-1.31],[.59,q.spring-1.31],[.62,q.spring-1.43],[.69,q.spring-1.43],[.69,q.spring-1.32],[.55,q.spring-1.15],[.4,q.spring-.33],[.22,q.spring-.19],[.12,q.spring-.18],[.12,q.spring]],16);
       turned(kit,p.x,p.z,[[0,q.spring-1.66],[.12,q.spring-1.54],[.06,q.spring-1.42],[.06,q.spring-.88]],10); }
   }
-  if (year >= 1775) { kit.material = 'paving'; flat(kit, b, hall); return; }
+  if (year >= 1775) { kit.material = 'paving'; flat(kit, b, deck); return; }
   if (detail < 2) { kit.material = 'stoneOld'; swept(kit, rect(...b), [[0, stage - 0.4], [0.3, stage - 0.15], [0.3, stage]]); }
   kit.material = year < 1643 ? 'tileOld' : 'azulejo'; pyramid(kit, b, stage, stage + 3.4, 0.4, detail);
   // the two needles of Baldi's view, on the corners over the town

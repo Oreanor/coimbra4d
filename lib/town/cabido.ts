@@ -20,10 +20,10 @@ const abutting = new Map<number,Record<number,number>>([
 
 export function cabidoLook(h:House,look:Look):Look {
   const no=frontage.get(h.seed),limits=abutting.get(h.seed);
-  if ((!no && !limits) || !h.lidar?.compound || h.front || h.streetWalls) return look;
+  if ((!no && !limits) || !(h.lidar?.compound || h.lidar?.parts) || h.front || h.streetWalls) return look;
   const first=no===9 ? 4.65 : no===15 ? 3.27 : no===19 ? 3.67 : no===6 ? 3.81 :
     h.seed===1326242341 ? 3.46 : 0;
-  const floors=first ? [first,...Array(h.floors-1).fill((h.lidar.eaves-h.floor-first)/(h.floors-1))] : look.floors;
+  const floors=first ? [first,...Array(h.floors-1).fill(((h.lidar.openingEaves ?? h.lidar.eaves)-h.floor-first)/(h.floors-1))] : look.floors;
   return {...look,floors,...(no ? {wall:no===19 ? 'plaster':'white'} : {}),holes:(s,i,l)=>{
     const k=s.edge;
     const ground=(u:number)=>{
@@ -65,7 +65,8 @@ export function cabidoLook(h:House,look:Look):Look {
     }
     if (no===20 && k===0) return [door(2.42)];
     if (h.seed===1326242341 && !i && k===0) return [door(3.96)];
-    const row=look.holes(s,i,l);
+    // The rule of the period would hang a second row of balconies over the yard.
+    const row=h.seed===1326242341 && i===2 ? look.holes(s,i,l).map(w=>windowAt(w.u)) : look.holes(s,i,l);
     if (k==null || !limits?.[k]) return row;
     const base=h.floor+floors.slice(0,i).reduce((a,b)=>a+b,0);
     return row.flatMap((w):Hole[]=>{

@@ -1,5 +1,6 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import { artesYard } from './altaCourts.ts';
+import { artesHospital, EAVES } from './artesHospital.ts';
 import type { Builder } from '../build.ts';
 import { courtFaces, facade, finial, footOf, highOf, front, ledge, portal, ring, shaped, steps, v3, window, type Box, type Detail, type Facade, type Row, type Skin } from './modernParts.ts';
 
@@ -9,9 +10,8 @@ import { courtFaces, facade, finial, footOf, highOf, front, ledge, portal, ring,
  * ranges of 12.6 m, a gallery of 4 m, a court of 44 by 38 m.
  *   look.state 'old': to 1911, off photographs of about 1885 and of 1905: a row of tall windows, one of small ones close under the eaves, gables over the south
  *     door and in the middle of the long fronts; in the court stone columns on high feet under a straight beam, a lean-to roof over the gallery (Lobo 1999).
- *   'hospital': as rebuilt by the hospitals: tall windows in every row, eaves 14 m over the court (A. A. da Costa Simões's fronts of 1884, coimbra/1884-
- *     colegio-das-artes-side-front.jpg; the photograph of about 1945 shows it built so, with a narrower gable), arches set on the old columns. The southern
- *     half of the west front had this look before 1885, all of it by 1911.
+ *   'hospital' (artesHospital.ts): as rebuilt by the hospitals: tall windows in every row, arches set on the old columns, an iron gallery over them, a lower
+ *     northern range and the eastern block. The southern half of the west front had this look before 1885, all of it by 1911.
  */
 const SKIN: Skin = { wall: 'white', trim: 'stone', roof: 'tile' };
 
@@ -23,12 +23,12 @@ function gable(f: Facade, u: number, half: number, eaves: number, up: number, de
   if (detail === 2) return;
   kit.material = 'stone';
   for (const s of [-1, 1]) kit.beam(f.at(u + s * (half + 0.2), y + 0.05, 0), f.at(u, top + 0.14, 0), 0.5, 0.3, v3(0, 1, 0));
-  const n = detail ? 8 : 14, disc = (r: number, d: number, m: string) => { kit.material = m; kit.fan(Array.from({ length: n }, (_, i) => f.at(u + Math.cos(i / n * Math.PI * 2) * r, y + 0.1 + Math.sin(i / n * Math.PI * 2) * r, d)), f.out); }; disc(0.62, 0.17, 'stone'); disc(0.42, 0.21, 'glass');
+  const n = detail ? 8 : 14, disc = (r: number, d: number, m: string) => { kit.material = m; kit.fan(Array.from({ length: n }, (_, i) => f.at(u + Math.cos(i / n * Math.PI * 2) * r, y + 0.1 + Math.sin(i / n * Math.PI * 2) * r, d)), f.out); }; disc(0.62, 0.17, 'stone'); disc(0.42, 0.21, old ? 'glass' : 'stoneDark'); // (a carved shield today)
   if (old) { kit.material = 'stone'; for (const [k, h] of [[-half + 0.2, y], [half - 0.2, y], [0, top]]) { const p = f.at(u + k, 0, -0.2); finial(kit, p.x, p.z, h, 1.5, detail); } }
 }
 
 export const artesCollege: Builder = (kit, it, ground, detail, year) => {
-  const [w, d] = it.size, X = w / 2, box: Box = [-X, -d, X, 0], old = it.look?.state !== 'hospital', E = old ? 9.6 : 14, T = detail === 2, foot = footOf(ground, box), D = 12.6, G = 4.1, inner = artesYard(w, d, D + G);
+  const [w, d] = it.size, X = w / 2, box: Box = [-X, -d, X, 0], old = it.look?.state !== 'hospital', E = old ? 9.6 : EAVES, T = detail === 2, foot = footOf(ground, box), D = 12.6, G = 4.1, inner = artesYard(w, d, D + G);
   const tall = old ? window(2.2, 2.9, 0.62, { bars: [3, 4], head: 'ledge' }) : window(1.3, 4, 0.62, { bars: [2, 5], head: 'ledge' }), high = old ? window(7, 1.35, 0.42, { bars: [2, 2] }) : window(8, 4, 0.62, { bars: [2, 5], head: 'ledge' });
   // the cellars' openings where they stand free: the wall hides what would lie in the ground
   const west: Row[] = old ? [window(-4.7, 2.3, 0.5, { bars: [2, 2] }), tall, high] : [window(-6.6, 4.6, 0.62, { bars: [2, 6], only: (i, n) => i < n * 0.4 }), window(-3.3, 2.1, 0.62, { bars: [2, 2], only: (i, n) => i >= n * 0.4 }), tall, high];
@@ -49,46 +49,25 @@ export const artesCollege: Builder = (kit, it, ground, detail, year) => {
       kit.material = 'stone';
       for (let k = 0; k < n; k++) { const p = f.at(-half + k * half * 2 / n, 0, -0.25); kit.box(p.x, p.z, 0.1, 1.1, 0.34, 0.34); turned(kit, p.x, p.z, [[0.24, 1.1], [0.2, 4.25], [0.33, 4.55]], detail ? 4 : 8); }
     }
-  } else {
-    ring(kit, { box, court: inner, eaves: E, rise: 4.4, skin: SKIN, ...walls, inner: T ? [] : [window(7.4, 3.9, 0.62, { bars: [2, 5], rail: detail === 0 })], arcades: T ? [] : [{ step: 2.95, w: 1.26, spring: 3.5, rise: 1.26, top: 6.6, deep: G, freeStanding: true }], paving: 'gravel' }, ground, detail);
-    // Alta-346 and Lobo fig.142. The arch springs from the abacus,
-    // with daylight between the shafts down to the tiled walk.
-    if (!detail) for (const { f, half } of courtFaces(kit, inner)) {
-      const n = Math.round(half * 2 / 2.95), y = highOf(ground, inner, 1.5) + 0.075;
-      const at = (u: number, d: number, h = y) => f.at(u, h, -d);
-      kit.material = 'marble';
-      kit.quad(at(-half, 0), at(half, 0), at(half + G, G), at(-half - G, G), v3(0, 1, 0));
-      kit.material = 'stoneDark';
-      const count = Math.round(2 * half / (G / 7)), du = 2 * half / count;
-      for (let j = 0; j < 7; j++) for (let i = j % 2; i < count; i += 2) {
-        const a = i * du - half, b = j * G / 7, h = y + 0.012;
-        kit.quad(at(a, b, h), at(a + du, b, h), at(a + du, b + G / 7, h), at(a, b + G / 7, h), v3(0, 1, 0));
-      }
-      kit.material = 'stone';
-      for (let k = 0; k < n; k++) {
-        const u = -half + k * half * 2 / n, p = at(u - (k ? 0 : 0.22), 0.22);
-        kit.box(p.x, p.z, y - 0.04, y + 0.22, 0.5, 0.5, [false, true]);
-        kit.box(p.x, p.z, y + 0.22, y + 1, 0.39, 0.39, [false, false]);
-        kit.box(p.x, p.z, y + 1, y + 1.13, 0.45, 0.45);
-        turned(kit, p.x, p.z, [[0.32, y + 1.13], [0.26, y + 1.22], [0.23, 3.14], [0.36, 3.36]], 8);
-        kit.box(p.x, p.z, 3.36, 3.5, 0.39, 0.39, [true, false]);
-      }
-    }
-  }
+  } else artesHospital(kit, detail, year, ground);
   const f = facade(kit, 0, 0, 0, 1), l = facade(kit, -X, -d / 2, -1, 0), r = facade(kit, X, -d / 2, 1, 0), b = facade(kit, 0, -d, 0, -1);
-  if (!T) { kit.material = 'stone'; for (const [g, half] of [[f, X], [b, X], [l, d / 2], [r, d / 2]] as const) for (const s of [-1, 1]) { const a = s > 0 ? half - 1.3 : -half - 0.12; g.block(a, a + 1.42, foot, E - 0.42, 0, 0.12); } }
+  if (!T) { kit.material = 'stone'; for (const [g, half] of [[f, X], [b, X], [l, d / 2], [r, d / 2]] as const) for (const s of [-1, 1]) { if (!old && (g === f && s > 0 || g === r && s < 0)) continue; const a = s > 0 ? half - 1.3 : -half - 0.12; g.block(a, a + 1.42, foot, E - 0.42, 0, 0.12); } }
   if (old) { gable(f, 0, 3, E, 4.4, detail, true); gable(l, -4, 3, E, 4.4, detail, true); gable(r, -4, 3, E, 4.4, detail, true); }
   else {
     // the narrow bay in the middle of the west front, its door on the street
-    gable(l, 0, 2.7, E, 3, detail, false);
-    const p = l.at(0, 0, 1.2), y0 = ground(p.x, p.z) + 0.3; kit.material = 'stone';
-    if (!T) { for (const s of [-1, 1]) l.block(s * 2.45 - 0.28, s * 2.45 + 0.28, foot, E - 0.42, 0, 0.16); for (const [y, h] of [[1.3, 4], [8, 4]]) { kit.material = 'stone'; l.panel(-1.15, 1.15, y - 0.2, y + h + 0.2, 0.05); kit.material = 'glass'; l.panel(-0.95, 0.95, y, y + h, 0.09); } kit.material = 'stone'; }
+    const M = 1; gable(l, M, 3.3, E, 2.3, detail, false);
+    const p = l.at(M, 0, 1.2), y0 = ground(p.x, p.z) + 0.3; kit.material = 'stone';
+    if (!T) {
+      for (const s of [-1, 1]) l.block(M + s * 2.45 - 0.28, M + s * 2.45 + 0.28, foot, E - 0.42, 0, 0.16);
+      for (const y of [1.3, 8]) { kit.material = 'stone'; l.panel(M - 1.3, M + 1.3, y - 0.2, y + 4.2, 0.05); for (const q of [-0.6, 0.6]) { kit.material = 'glass'; l.panel(M + q - 0.5, M + q + 0.5, y, y + 4, 0.09); if (!detail) { kit.material = 'white'; l.panel(M + q - 0.03, M + q + 0.03, y, y + 4, 0.11); for (const h of [0.8, 1.6, 2.4, 3.2]) l.panel(M + q - 0.5, M + q + 0.5, y + h - 0.03, y + h + 0.03, 0.11); } } }
+      kit.material = 'stone';
+    }
     // The proposed principal stair was dropped in 1895. Only a service
     // doorway at street level is visible here (alta-71).
     if (!T) {
-      kit.material = 'stone'; l.panel(-1, 1, y0, y0 + 2.86, 0.1);
-      kit.material = 'door'; l.panel(-0.78, 0.78, y0, y0 + 2.62, 0.13);
-      kit.material = 'paving'; steps(l, 0, 1.15, y0, ground, detail, { landing: 0.8 });
+      kit.material = 'stone'; l.panel(M - 1, M + 1, y0, y0 + 2.86, 0.1);
+      kit.material = 'door'; l.panel(M - 0.78, M + 0.78, y0, y0 + 2.62, 0.13);
+      kit.material = 'paving'; steps(l, M, 1.15, y0, ground, detail, { landing: 0.8 });
     }
   }
   // The lower west corridor (Lobo p.47) comes out above the lane at

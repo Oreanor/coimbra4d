@@ -7,7 +7,8 @@ import { offReach } from '../lib/reach.ts';
 import { EYE, FreeEye, metresFrom, moved } from '../lib/FreeEye.ts';
 import { Flight, isThere, restBy, standOff, type Around, type Goal, type Pose } from '../lib/Flight.ts';
 import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
-import { cardOf, elsewhere, marksOf, type CardList, type Volume } from '../lib/town/markers.ts';
+import { houseModelled } from '../lib/town/cardHouses.ts';
+import { cardOf, elsewhere, landmarksOf, marksOf, MOST_LANDMARKS, type CardList, type Volume } from '../lib/town/markers.ts';
 import type { Town } from '../lib/town/city.ts';
 
 const short = (d: number) => ((d + 180) % 360 + 360) % 360 - 180, off = (a: Pose, b: Pose) => Math.hypot(...metresFrom(a.at, b.at));
@@ -61,7 +62,7 @@ for (const { id, year } of SNAPSHOTS) test(`${year}: what has a story and stands
     const pin = marks.find((m) => m.id === key), then = elsewhere(key, year);
     // Gone and built over: no mark; a part of a church that stands: no model of its own is missing
     if (expected && then && !then.at) { assert.equal(pin, undefined, key); continue; }
-    assert.equal(!!pin?.needsModel, expected && !(then?.in && volumes.some((v) => v.site === then.in)), key);
+    assert.equal(!!pin?.needsModel, expected && !houseModelled(key, year) && !(then?.in && volumes.some((v) => v.site === then.in)), key);
     if (pin) assert.equal(pin.approximate, !p.sure, key);
     if (expected) assert.deepEqual(pin?.at, then?.at ?? p.at);
   }
@@ -78,5 +79,20 @@ for (const { id, year } of SNAPSHOTS) test(`${year}: no building opens a card of
     assert.ok(PLACES_TEXT[v.id], `${v.id} stands outside the years of its card and has no words`);
     assert.ok(signed.has(v.id) || marks.has(v.id), `${v.id} has words and no mark`);
   }
+});
+test('before a place in a lane one stands in the lane, not behind the wall beside it', () => {
+  // a lane four metres wide from south to north
+  const lane: Around = { ...open, topAt: (at) => Math.abs(metresFrom(at, FORUM)[0]) > 2 ? 40 : null };
+  const spot: Goal = { at: FORUM, base: 20, top: 22, wide: 0, off: 18 }, rest = restBy({ ...from, at: moved(FORUM, -60, 5) }, spot, lane), [e, n] = metresFrom(rest.at, FORUM);
+  assert.ok(Math.abs(e) < 2 && Math.abs(n) > 10 && rest.altitude < 40, `${e}, ${n}, ${rest.altitude}`);
+  // a yard with walls all round: from higher up, and over them
+  const yard: Around = { ...open, topAt: (at) => { const [x, y] = metresFrom(at, FORUM); return Math.max(Math.abs(x), Math.abs(y)) > 6 ? 32 : null; } }, over = restBy({ ...from, at: moved(FORUM, -60, 5) }, spot, yard);
+  assert.ok(over.altitude > 48 && over.altitude < 62 && over.tilt < -45, `${over.altitude}, ${over.tilt}`);
+});
+for (const { id, year } of SNAPSHOTS) test(`${year}: no more than ten names are seen from afar, and some are`, () => {
+  const town = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
+  const signed = town.monuments.filter((m) => m.sign != null).map((m) => m.id), far = landmarksOf(signed);
+  assert.ok(far.size <= MOST_LANDMARKS && far.size >= Math.min(5, signed.length), `${far.size}: ${[...far].join(', ')}`);
+  if (year === 2026) assert.ok(['university-tower', 'se-velha', 'santa-cruz', 'santa-clara-nova'].every((it) => far.has(it)) && far.size === MOST_LANDMARKS);
 });
 test('the eye never ends lower than it can stand', () => assert.ok(restBy(from, goal, open).altitude > 20 + EYE));

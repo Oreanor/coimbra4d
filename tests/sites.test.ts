@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import type { City, Town, Site } from '../lib/town/city.ts';
 import { YEARS } from '../lib/town/years.ts';
+import { jewryWalls1395 } from '../scripts/town/baixa1395.mjs';
 
 const data = (name: string) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'));
 const sites: Site[] = data('sites');
@@ -13,7 +14,8 @@ function parts(city: Pick<City, 'monuments' | 'walls' | 'streets'>) {
 }
 
 test('every volume has exactly one place in the register, and every place is used', () => {
-  const volumes = parts({ monuments: data('monuments'), walls: data('walls'), streets: data('streets') });
+  // The walls of the New Jewry are laid by the builder of 1395, not recorded in walls.json.
+  const volumes = parts({ monuments: data('monuments'), walls: [...data('walls'), ...jewryWalls1395], streets: data('streets') });
   assert.equal(known.size, sites.length, 'duplicate site id');
   for (const v of volumes) assert.ok(v.site && known.has(v.site), v.id + ' → ' + v.site);
   const used = new Set(volumes.map(v => v.site));

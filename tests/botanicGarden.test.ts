@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument } from '../lib/town/city.ts';
-import { GARDEN } from '../lib/town/monuments/botanicGarden.ts';
+import { GARDEN as BEDS } from '../lib/town/monuments/botanicGarden.ts';
+import { BENTO_CHAPEL_KINDS } from '../lib/town/monuments/bentoChapel.ts';
 import { CORNERS, DECKS, GARDEN_BOX, POOL, across, gardenLevel, on, place, standing } from '../lib/town/monuments/gardenPlan.ts';
 import { sown, type Green } from '../lib/town/greens.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { Solids } from '../lib/town/solids.ts';
 import { FORUM } from '../lib/coimbra.ts';
 import { metresFrom } from '../lib/FreeEye.ts';
+const GARDEN: typeof BEDS = { ...BEDS, ...BENTO_CHAPEL_KINDS };
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const ALL = (read('monuments') as Monument[]).filter((m) => m.site === 'botanic-garden'), YEARS = [1660, 1777, 1873, 1934, 2026] as const;
@@ -56,18 +58,19 @@ test('the levels are those of the survey, and no two floors lie in each other', 
 });
 
 test('the whole keeps to its share of triangles, near and far, of known materials', () => {
-  // (a third of the nearest kind are the upright bars of the rails on the terraces' edges, which every photograph shows; from afar there are none; a thousand more since 26.12.2026 for the framed windows with bars in the north wall, today)
+  // (a third of the nearest kind are the upright bars of the rails on the terraces' edges, which every photograph shows; from afar there are none; a thousand more since 26.12.2026 for the framed windows with bars in the north wall, today; the chapel of São Bento, a building by itself in the wood, has limits of its own: bentoChapel.test.ts; so have the carved figures of Brotero and Henriques: brotero.test.ts, henriques.test.ts)
   const w = list();
   for (const year of YEARS) for (const [detail, most] of [[0, 40500], [1, 8900], [2, 1800]] as const) {
-    let n = 0; for (const m of at(year)) { const { all, names } = drawn(m, year, detail); n += all.length / 9; w.ok(all.every(Number.isFinite), `${m.id}: not a number`); for (const name of names) w.ok(name in PALETTE, `${m.id}: ${name}`); }
+    let n = 0; for (const m of at(year)) { const { all, names } = drawn(m, year, detail); if (!(m.kind in BENTO_CHAPEL_KINDS) && m.id !== 'botanic-brotero' && m.id !== 'botanic-henriques') n += all.length / 9; w.ok(all.every(Number.isFinite), `${m.id}: not a number`); for (const name of names) w.ok(name in PALETTE, `${m.id}: ${name}`); }
     w.ok(n <= most, `${year}, detail ${detail}: ${Math.round(n)} triangles`);
   }
   w.end();
 });
 
 test('nothing hangs over its floor and nothing lies lost below the garden', () => {
+  // (Henriques stands on the terrace of São Bento, which the coarse hill above leaves out; his foot is held to the laser survey in henriques.test.ts)
   const w = list();
-  for (const year of [1777, 1873, 1934, 2026]) for (const m of at(year)) {
+  for (const year of [1777, 1873, 1934, 2026]) for (const m of at(year)) if (m.id !== 'botanic-henriques') {
     const { all } = drawn(m, year, 0); let low = Infinity, x = 0, z = 0; for (let i = 0; i < all.length; i += 3) if (all[i + 1] < low) { low = all[i + 1]; x = all[i]; z = all[i + 2]; }
     const floor = gardenLevel(x, z, year) ?? hill(x, z); w.ok(low < floor + 0.15 || m.id === 'botanic-bridge', `${m.id} hangs ${(low - floor).toFixed(2)} m over its ground`); w.ok(low > 45, `${m.id} goes down to ${low}`);
   }
@@ -111,7 +114,7 @@ test('nobody sees the back of a face of the gate, the glasshouse or the garden a
       const step = id ? 0.21 : 0.4, best = new Map<string, [number, number, number]>();
       for (let i = 0; i < all.length; i += 9) {
         const p = [0, 3, 6].map((j) => [dot(S, i + j), dot(U, i + j), dot(d, i + j)]), area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]); if (Math.abs(area) < 1e-6) continue;
-        for (let a = Math.ceil(Math.min(p[0][0], p[1][0], p[2][0]) / step); a * step <= Math.max(p[0][0], p[1][0], p[2][0]); a++) for (let b = Math.ceil(Math.min(p[0][1], p[1][1], p[2][1]) / step); b * step <= Math.max(p[0][1], p[1][1], p[2][1]); b++) {
+        for (let a = Math.ceil((Math.min(p[0][0], p[1][0], p[2][0]) - 0.0137) / step); a * step + 0.0137 <= Math.max(p[0][0], p[1][0], p[2][0]); a++) for (let b = Math.ceil((Math.min(p[0][1], p[1][1], p[2][1]) - 0.0071) / step); b * step + 0.0071 <= Math.max(p[0][1], p[1][1], p[2][1]); b++) {
           const X = a * step + 0.0137, Y = b * step + 0.0071, e = (q: number[], r: number[]) => (r[0] - q[0]) * (Y - q[1]) - (X - q[0]) * (r[1] - q[1]), [u, v, t] = [e(p[1], p[2]) / area, e(p[2], p[0]) / area, e(p[0], p[1]) / area]; if (u < 0 || v < 0 || t < 0) continue;
           const far = u * p[0][2] + v * p[1][2] + t * p[2][2], key = `${a}/${b}`, old = best.get(key); if (old && Math.abs(far - old[0]) < 1e-3 && old[1] * area <= 0) old[1] = 0; else if (!old || far < old[0]) best.set(key, [far, area, i]);
         }

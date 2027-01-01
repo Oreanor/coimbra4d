@@ -210,6 +210,11 @@ const olivaisChurch: Builder = (kit, it, land, detail) => inChurch(kit, OLIVAIS_
   // (the range ends at the tower)
   if (late) { along(kit, navy, MID - 0.25, -5.65); along(kit, [[-W, 8.17], ...navy.slice(1)], -5.65, -0.75); } else along(kit, navy, MID - 0.25, -0.75);
   along(kit, chancel, END - 0.25, MID - 0.25);
+  { // what shows of the front from behind at both corners of the nave, and the ends of the chancel and the sacristy over the lower roofs beside them
+    kit.material = 'white'; for (const [a, b] of [[-W, -3.9], [S, W]]) facade(kit, (a + b) / 2, -0.76, 0, -1).panel(-(b - a) / 2, (b - a) / 2, foot, 8.67, 0);
+    const n = Math.max(END, -33.05); side(S, 1, n, -28).panel(-(-28 - n) / 2, (-28 - n) / 2, foot, 6.9, 0);
+    if (!late) under(facade(kit, S, 0, -1, 0), [[-33.75, 5.35], [-30.9, 7.4], [END, 6.75]], foot, 0);
+    facade(kit, (S + 8.4) / 2, -1.77, 0, -1).panel(-(8.4 - S) / 2, (8.4 - S) / 2, 6, 8, 0); }
   // the wall between the two roofs, with its low gable, and the back of it all
   { const flip = (l: readonly P2[]): P2[] => l.map(([x, y]): P2 => [-x, y]).reverse(), under9 = (l: readonly P2[], lift: number) => l.map(([x, y], k): P2 => [k === 0 ? N : k === l.length - 1 ? S : x, y + lift]), b = facade(kit, 0, END, 0, -1);
     kit.material = 'white'; crest(facade(kit, 0, MID - 0.25, 0, -1), flip(under9(navy, 0.22)), 6.4, 0, 0.45, 'stone', detail);
@@ -246,7 +251,7 @@ const olivaisChurch: Builder = (kit, it, land, detail) => inChurch(kit, OLIVAIS_
   if (state === 'belfry') {
     // the old bell-cote on the corner of the north range: a bell in an arch, a little gable, two urns and an iron cross
     const D: Box = [-8, -1.3, -W, -0.06], c = (D[0] - W) / 2, front = D[3];
-    for (const [i, { f: g, half: h }] of boxFaces(kit, ...D).entries()) { if (i === 1) continue; kit.material = 'white'; g.panel(-h, h, i === 2 ? 6.9 : foot, 8.75, 0); if (T || i === 2) continue; kit.material = GREY; for (const s of [-1, 1]) if (!(i === 0 && s > 0)) g.block(s > 0 ? h - 0.42 : -h, s > 0 ? h : -h + 0.42, foot, 7.72, 0, 0.05); kit.material = 'stone'; ledge(g, -h, h, 7.72, 8.02, 0.2, detail); if (near) ledge(g, -h, h, 8.62, 8.8, 0.12, detail); }
+    for (const [i, { f: g, half: h }] of boxFaces(kit, ...D).entries()) { kit.material = 'white'; g.panel(-h, h, foot, 8.75, 0); if (T || i === 1 || i === 2) continue; kit.material = GREY; for (const s of [-1, 1]) if (!(i === 0 && s > 0)) g.block(s > 0 ? h - 0.42 : -h, s > 0 ? h : -h + 0.42, foot, 7.72, 0, 0.05); kit.material = 'stone'; ledge(g, -h, h, 7.72, 8.02, 0.2, detail); if (near) ledge(g, -h, h, 8.62, 8.8, 0.12, detail); }
     kit.material = 'white'; const wingWall: P2[] = [[-10.1, 4.3], [-10.1, 4.85], [-9.95, 5.2], [-9.65, 5.35], [-9.35, 5.2], [-9.05, 4.95], [-8.75, 5.12], [-8.5, 5.7], [-8.4, 6.8]]; crest(f, T ? [wingWall[1], wingWall[8]] : wingWall, foot, -0.75, -0.35, 'stone', detail, 0.12);
     const o = (h: number): Hole => hole(0, h, 8.95, 10.6, h, { back: 'dark', frame: 0.18, deep: 0.4, sill: false });
     for (const [i, { f: g, half: h }] of boxFaces(kit, D[0] + 0.12, D[1] + 0.1, D[2] - 0.12, D[3]).entries()) { band(g, -h, h, 8.75, 11.7, i % 2 ? [] : [o(0.62)], detail); if (!T) { kit.material = 'stone'; ledge(g, -h, h, 11.7, 11.95, 0.22, detail); if (near) for (const s of [-1, 1]) g.block(s > 0 ? h - 0.3 : -h, s > 0 ? h : -h + 0.3, 8.8, 11.7, 0, 0.08); } }
@@ -263,7 +268,7 @@ const olivaisChurch: Builder = (kit, it, land, detail) => inChurch(kit, OLIVAIS_
         // a low gable to each side
         kit.material = GREY; kit.tri(g.at(-h, 16.15, 0.05), g.at(h, 16.15, 0.05), g.at(0, 16.95, 0.05), g.out); kit.material = 'stone'; for (const s of [-1, 1]) kit.beam(g.at(s * (h + 0.32), 16.2, 0.12), g.at(0, 17.02, 0.12), 0.17, 0.42, g.out);
         if (near && i === 0) { if (state === 'spire') { kit.material = 'stone'; shaped(g, 0, [[0, 9.1], [0.5, 9.75], [0.16, 9.95], [0, 10.9]], 0, 0.08); } else { kit.material = 'stone'; shaped(g, 0, [[0.5, 9.15], [0.78, 9.3], [0.72, 9.6], [0.78, 10.5], [0.72, 10.8], [0.5, 10.9]], 0, 0.06); curlFlat(g, 0, 10.05, 0.52, 0.12); kit.material = 'marble'; curlFlat(g, 0, 10.05, 0.44, 0.14); kit.material = 'dark'; g.panel(-0.018, 0.018, 10.05, 10.4, 0.16); kit.quad(g.at(0, 10.03, 0.16), g.at(0.24, 9.93, 0.16), g.at(0.25, 9.97, 0.16), g.at(0, 10.07, 0.16), g.out); } }
-      } else { kit.material = 'stone'; g.panel(-h - 0.25, h + 0.25, 15.5, 16.15, 0.25); g.panel(-h - 0.25, h + 0.25, 8.1, 8.67, 0.25); }
+      } else { kit.material = 'stone'; g.panel(-h - 0.25, h + 0.25, 15.5, 16.15, 0.25); g.panel(-h - 0.25, h + 0.25, 8.1, 8.67, 0.25); kit.tri(g.at(-h - 0.34, 16.15, 0.34), g.at(h + 0.34, 16.15, 0.34), g.at(0, 17, 0.34), g.out); }
       const e = h + 0.34; kit.material = state === 'spire' ? 'stone' : SKIN.roof; for (const s of [-1, 1]) kit.tri(g.at(s * e, 16.15, 0.34), g.at(0, 17, 0.34), v3(tx, 17, tz), g.at(s, 0, 0).sub(g.at(0, 0, 0)).setY(2));
     }
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) { if (!T) { kit.material = 'stone'; kit.box(tx + sx * 1.42, tz + sz * 1.42, 16.1, 16.5, 0.2, 0.2); } urn(kit, tx + sx * 1.42, tz + sz * 1.42, 16.5, 1.3, detail); }
@@ -538,11 +543,12 @@ const olivaisChapel: Builder = (kit, it, land, detail) => {
 /** The small convent of the Capuchos, 1540-1851: a cloister of two low floors against the north of the church, refectory, kitchen and stores in its far range, cells over them, the chapter room on the saint's cell in the corner by the altar; the novices' house behind, the porter's lodge before it. Its rooms are told, no plan is left. */
 const olivaisConvent: Builder = (kit, it, land, detail) => inChurch(kit, OLIVAIS_PARTS.convent, land, (kit, ground) => {
   const cell = window(3.75, 0.85, 0.34, { bars: [2, 2], frame: 0.14 }), low = window(1.1, 0.8, 0.34, { bars: [2, 2], frame: 0.14, minor: true }), T = detail === 2, E = 5.3;
-  ring(kit, { box: [-20.3, -32, -3.9, -12], court: [-14.6, -26.4, -8, -17.6], eaves: E, rise: 1.4, skin: SKIN, rows: [low, cell], hide: 'r', step: 2.5, inner: T ? [] : [window(3.6, 1.05, 0.4, { bars: [2, 2] })], arcades: T ? [] : [{ step: 2.2, w: 0.75, spring: 1.75, rise: 0.5, top: 2.95, deep: 1.8 }], cellar: false, far: 2 }, ground, detail);
+  ring(kit, { box: [-20.3, -32, -3.9, -12], court: [-14.6, -26.4, -8, -17.6], eaves: E, rise: 1.4, skin: SKIN, rows: [low, cell], faces: { r: [] }, step: 2.5, inner: T ? [] : [window(3.6, 1.05, 0.4, { bars: [2, 2] })], arcades: T ? [] : [{ step: 2.2, w: 0.75, spring: 1.75, rise: 0.5, top: 2.95, deep: 1.8 }], cellar: false, far: 2 }, ground, detail);
   wing(kit, { box: [-20.3, -46, -14.6, -32], eaves: E, rise: 1.5, skin: SKIN, rows: [low, cell], hide: 'f', step: 2.5, cellar: false, far: 2 }, ground, detail);
   // the lodge, one floor under a roof that leans on the church
   const L: Box = [-10.1, -12, -3.9, -1.35], foot = footOf(ground, L), n = facade(kit, L[0], (L[1] + L[3]) / 2, -1, 0), h = (L[3] - L[1]) / 2; band(n, -h, h, foot, 3.2, [hole(h - 2.2, 0.65, 0.05, 2.15, 0, { back: 'door', sill: false }), hole(-1.2, 0.4, 1.2, 2.1, 0, { bars: [2, 2] })], detail); if (!T) { kit.material = 'stone'; ledge(n, -h, h, 3, 3.2, 0.16, detail); }
   const w = facade(kit, 0, L[3], 0, 1); band(w, L[0], L[2], foot, 3.2, [hole(-9.1, 0.36, 1.2, 2.1, 0, { bars: [2, 2] }), hole(-6.6, 0.6, 0.05, 2.1, 0, { back: 'door', sill: false })], detail); kit.material = 'white'; under(w, [[L[0], 3.2], [L[2], 4.95]], 3.2, 0); along(kit, [[L[0] - 0.3, 3.15], [L[2], 5]], L[1], L[3] + 0.2);
+  kit.material = 'white'; facade(kit, L[2], (L[1] + L[3]) / 2, 1, 0).panel(-h, h, foot, 4.95, 0);
   if (T) return;
   // the bell over the novices' house and its clock
   kit.material = 'white'; kit.box(-17.45, -38, 6.2, 8.4, 0.6, 0.35); const c = facade(kit, -17.45, -37.65, 0, 1); kit.material = 'dark'; c.fill({ u: 0, half: 0.3, y0: 7.2, spring: 7.7, rise: 0.3 }, 0.02, 5); kit.material = 'stone'; kit.box(-17.45, -38, 8.4, 8.55, 0.7, 0.45);

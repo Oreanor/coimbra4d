@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel, RoofPlane } from './city.ts';
 
 // Rua da Estrela 761, the stepped block opposite the palace. Planes in
@@ -17,7 +18,7 @@ function frame(r:P[]) {
 
 export function estrelaBlock(h:House):House {
   const old=h.lidar;
-  if(h.seed!==723529224 || h.floor!==46.34 || h.floors!==4 || h.front || old?.eaves!==59.7 ||
+  if(h.seed!==723529224 || !onFloor(h,46.34) || h.floors!==4 || h.front || old?.eaves!==59.7 ||
      old.ridge!==63.1 || old.parts || old.planes || old.compound ||
      JSON.stringify(h.outline)!==JSON.stringify(outline)) return h;
   const {light,stack}=frame(outline);

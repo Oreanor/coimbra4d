@@ -9,12 +9,12 @@
 // known of: every house of that year keeps its place here, with its looks, as long as its street and its quarter are there already and nothing else stands on it, and
 // only what is left free gets plots of its own. Before 1100 there were houses of another sort, round courts. A few reuse earlier plots.
 import { doorOf } from '../../lib/town/houses.ts';
-import { terceirosFootprint } from '../../lib/town/monuments/terceirosPlan.ts';
 import { deckOf } from '../../lib/town/ways.ts';
 import { ROUND } from '../../lib/reach.ts';
 import { drawnGround } from './ground.mjs';
 import { candidates1500, frontageGap, halvesOf, inheritedPlots, kingdomPlots, overlapsPlot } from './earlyPlots.mjs';
 import { footOf } from './widths.mjs';
+import { endAtWall, housedIn } from './onWall.mjs';
 import { area, inside, middle, readBlocks } from './outlines.mjs';
 import { seenOutlines, storeysSeen, streetKey, todayOutlines } from './seen.mjs';
 
@@ -24,6 +24,28 @@ const onStreet = (c) => c === STREET || c === MIDWAY;
 const STEP = 0.5, SHALLOW = 3.6, NARROW = 2.6;
 const throwOf = (seed, n) => { let h = Math.imul(seed ^ Math.imul(n + 1, 0x9e3779b1), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32; };
 const seedAt = (x, z, year) => (Math.imul(Math.round(x * 4) + 9001, 73856093) ^ Math.imul(Math.round(z * 4) + 7001, 19349663) ^ Math.imul(year, 83492791)) >>> 1;
+/** Houses whose storeys were written down from a known floor, on land that was measured anew since and now stands higher before their front: they keep it, from which year on.
+ * 7195, in the corner under the yard of the old bell tower, is entered from below, but the land is drawn in wide cells and the yard's edge comes over its door; 397 and 168 have a storey
+ * under that yard and under the lawn behind Santa Rita; 304 lies past the end of the measured street (tickets 493, 1051, 1060) */
+const HELD = { 237898124: [71.85, 1775], 1848802801: [88.72, 2026], 818182258: [86.64, 2026], 1833170678: [75.92, 2026],
+  // on the slope over Montarroio the yards were laid by the laser (ticket 1058); the fronts of these were measured from the floor they had
+  703368354: [60.84, 2026], 1119207289: [57.07, 2026], 333394208: [59.88, 2026], 206827313: [61.84, 2026], 395872951: [56.18, 2026], 1141650410: [54.3, 2026],
+  1807950498: [62.67, 2026], 2068451009: [56.31, 2026], 349907003: [62.18, 2026], 932144393: [60.05, 2026],
+  // hemmed in by their neighbours, no ground to be seen before their fronts: the storeys were counted from these floors, and the lanes the laser does show lie higher still (ticket 1066)
+  1277384519: [31.51, 2026], 430664093: [32.08, 2026], 1512334548: [21.66, 2026],
+  // the garage gate and the door of the western stair of no. 300 stand level on their forecourt; the laser meets the fence before them (ticket 513)
+  2115031993: [29.4, 2026], 1336359618: [27.7, 2026], 1471534793: [33.28, 2026], 1259061788: [34.69, 2026],
+  // steep lanes: the floors of these fronts come from the heights of their doors and windows in Street View, the laser meets cars, steps and walls before them (ticket 516)
+  1058252975: [47.09, 2026], 205712070: [43.72, 2026], 2061997660: [61.65, 2026], 418012539: [48.8, 2026], 1791215056: [59.5, 2026], 1312243911: [60.32, 2026], 1632656205: [52.73, 2026], 1173721807: [52.15, 2026],
+  // the middle of its long wall looks into a yard; the shops at its end stand on the pavement of the avenue, as at the two blocks beside it (ticket 532)
+  219832259: [21.2, 2026],
+  // the corner house is entered from the lower street; the villa stands in a walled garden four metres over the pavement (ticket 605)
+  1100056119: [100.7, 2026], 834385867: [108.8, 2026],
+  // the flats stand on the pavement of a steep street, the row of garages on its upper end (ticket 608)
+  1652419975: [114.1, 2026], 1957447936: [116.7, 2026], 1040666960: [119.5, 2026],
+  // the block over the garages of Rua Ruben A. is entered from the street above; the yard dug out behind it draws the wide cells down (ticket 1084)
+  850718023: [40.26, 2026] };
+
 export const outlineSeed = ([x, z]) => seedAt(x, z, 7);
 const TERESA = [1311064360, 385644018, 1405411424];
 const round = (v, k = 100) => Math.round(v * k) / k, mix = (a, b, t) => a + (b - a) * t;
@@ -218,8 +240,11 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // plots. An extra strip of unbuilt land would erase the whole row.
     // Garden partitions follow the plots, so they cannot reserve a buffer around them.
     if (w.id.startsWith('calcada-yard-')) continue;
-    if (w.id.startsWith('barbican-') || w.id === 'portagem-west' || w.id === 'portagem-east') continue;
-    if (w.shut) grid.fill(w.line, BUILDING); // (what stands in a prison's or a convent's walls is its own)
+    // In 1395 it was new, and the ground before it was still kept free (Alarcão 2022, PDF pp. 37 and 42).
+    if ((w.id.startsWith('barbican-') && year !== 1395) || w.id === 'portagem-west' || w.id === 'portagem-east') continue;
+    // Houses stand on it by then: nothing is kept free along it (onWall.mjs).
+    if (w.housed && year >= w.housed) continue;
+    if (w.shut) grid.fill(w.shut === true ? w.line : w.shut, BUILDING); // (what stands in a prison's or a convent's walls is its own)
     // (what is left of the town's wall from 1873 on holds up streets, and houses stand on it: only no plot is made up there)
     // At Belcouce the reviewed early parcels follow the edge of the approach.
     // The short returns of the portal are inside this reserve. Using their
@@ -238,7 +263,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // The piers abut the houses. Do not clear the neighbouring lots.
     if (m.id === 'portagem-door') continue;
     if (m.look?.snug && m.outline) { grid.fill(m.outline, BUILDING); continue; } // (look.snug: wedged in between its neighbours, whose walls it leans on: nothing more than its own plot is kept free)
-    const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), [w, d] = m.size, at = (u, v) => [m.at[0] + oz * u - ox * v, m.at[1] - ox * u - oz * v], e = 1.2, free = Number(m.look?.clear ?? 2.5); // (look.clear: how far no house may stand before its front, m)
+    const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), [w, d] = m.size, at = (u, v) => [m.at[0] + oz * u - ox * v, m.at[1] - ox * u - oz * v], e = Number(m.look?.yard ?? 1.2), free = Number(m.look?.clear ?? 2.5); // (look.yard: how far none may stand on its other sides; look.clear: how far no house may stand before its front, m)
     grid.fill([at(-w / 2 - e, -free), at(w / 2 + e, -free), at(w / 2 + e, d + e), at(-w / 2 - e, d + e)], BUILDING);
   }
   // the land in larger squares; the river: where the relief lies no higher than its surface
@@ -277,6 +302,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     const before = [-0.45, -0.2, 0, 0.2, 0.45].map((t) => by(l * t, 0.8)), front = Math.max(...before), climbs = front - floor > 2.4;
     // (half way between its two ends, but never so low that the street comes over its eaves)
     if (climbs) floor = Math.max(floor, (front + Math.min(...before)) / 2, front - Math.max(2.4, h.floors * 2.7 - 0.6));
+    const held = HELD[h.seed]; if (held && year >= held[1]) floor = held[0];
     return Object.assign(h, { floor: round(floor), foot: round(foot) }), !climbs && high <= floor + h.floors * 2.7 - 0.6;
   }
 
@@ -297,11 +323,16 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     for (const s of written) for (let i = 1; i < s.line.length; i++) { const [a, b] = [s.line[i - 1], s.line[i]], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) < s.width / 2 + 5) return s.floors; }
     return quarter.floors;
   };
+  /** A house through to a second street behind counts its storeys by the busier of the two: the row between the square and the Calçada has its shops on both. */
+  const storeysOf = (h, quarter) => {
+    const front = storeys(h.at, quarter), a = h.turn * Math.PI / 180, back = storeys([h.at[0] - Math.sin(a) * h.d, h.at[1] + Math.cos(a) * h.d], quarter);
+    return back !== quarter.floors && (front === quarter.floors || back[0] > front[0]) ? back : front;
+  };
   // A house of the study of 1185 that still stands loses no storey by the shares of a later quarter.
   const stood = new Map(year > 1185 && year < 1560 ? [...(now.reference1500?.houses ?? []), ...(now.previous?.houses ?? [])].map((h) => [h.seed, h.floors]) : []);
   /** One storey count for a plot out of the quarter's `shares` (of one storey, of two …), the same in every year. Null: no shares are given, or a street of its own rule runs here. */
-  const shared = (at, quarter, seed) => {
-    if (!quarter.shares || storeys(at, quarter) !== quarter.floors) return null;
+  const shared = (at, quarter, seed, own = storeys(at, quarter)) => {
+    if (!quarter.shares || own !== quarter.floors) return null;
     if (quarter.id === 'alta-nascente-1300' && stood.has(seed)) return stood.get(seed); // towards the castle storeyed houses were rare to the end of the 14th century (Trindade 2002, p. 127): the old ones do not grow
     let left = throwOf(seed, 66) * quarter.shares.reduce((a, b) => a + b, 0), n = 0;
     while (n < quarter.shares.length - 1 && (left -= quarter.shares[n]) >= 0) n++;
@@ -309,13 +340,17 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   };
   /** A farmhouse from the 16th century on: rooms over the stable on three of four. */
   const farmFloors = (seed) => throwOf(seed, 64) < 0.75 ? 2 : 1;
+  // A front measured again in 2026 says nothing of 1873, but the bays and the wall noted on the same surviving house before still hold there.
+  const noted = new Map(outlines.filter((o) => o.front).map(({ m, front: { today, ...front } }) => [seedAt(...m, 7), front]).filter(([, front]) => Object.keys(front).length && year >= (front.from ?? FACED)));
   function carry(h, quarter) {
-    const [lo, hi] = storeys(h.at, quarter), over = year < 1560 || h.kind === 'tower' || h.kind === 'farm', t = throwOf(h.seed, 60), kind = over ? sortOf(year, h.w, h.d, quarter, h.kind === 'shop', h.floors < 3 && h.kind !== 'tower' ? Math.max(0.03, t) : t) : h.kind; // (no tower on the plot of a low house)
-    const share = shared(h.at, quarter, h.seed); let floors = share ? Math.min(share, h.floors) : Math.max(Math.min(lo, h.floors), Math.min(hi, h.floors)); if (kind === 'tower') floors = Math.max(3, floors); if (kind === 'palace') floors = Math.max(2, Math.min(3, floors));
+    const own = storeysOf(h, quarter), [lo, hi] = own, over = year < 1560 || h.kind === 'tower' || h.kind === 'farm', t = throwOf(h.seed, 60), kind = over ? sortOf(year, h.w, h.d, quarter, h.kind === 'shop', h.floors < 3 && h.kind !== 'tower' ? Math.max(0.03, t) : t) : h.kind; // (no tower on the plot of a low house)
+    const share = shared(h.at, quarter, h.seed, own); let floors = share ? Math.min(share, h.floors) : Math.max(Math.min(lo, h.floors), Math.min(hi, h.floors)); if (kind === 'tower') floors = Math.max(3, floors); if (kind === 'palace') floors = Math.max(2, Math.min(3, floors));
     // (of what the papers give for a street, most is the lower end)
     if (hi > quarter.floors[1] + 1 && !h.outline) floors = throwOf(h.seed, 65) < 0.1 ? 1 : lo + Math.floor((hi - lo + 1) * throwOf(h.seed, 61) ** 2.2);
     if (h.kind === 'farm' && year >= 1560 && year < 1950) floors = farmFloors(h.seed);
-    const { joined, floor, foot, land: _, room: __, open: ___, courts, front, ...same } = h; return { ...same, floors, kind, ...(front && year >= (front.from ?? FACED) ? { front } : {}) };
+    if (h.seed === 1584936231 && year >= 1880) floors = 4; // the Costa Lobo palace has its top floor since about 1880
+    const { joined, floor, foot, land: _, room: __, open: ___, courts, onWall: ____, front: latest, ...same } = h, front = !latest || year >= (latest.from ?? FACED) ? latest : noted.get(h.seed);
+    return { ...same, floors, kind, ...(front ? { front } : {}) };
   }
   const areaOf = (r) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
   /** An outline cut off along the wall of each named building that it runs into; null: too little of it is left, or it is no plain plan any more. */
@@ -359,7 +394,6 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     if (m.outline) return m.outline;
     const a = m.turn * Math.PI / 180, ox = Math.sin(a), oz = -Math.cos(a), [w, d] = m.size;
     const at = (u, v) => [m.at[0] + oz * u - ox * v, m.at[1] - ox * u - oz * v];
-    if (year === 2026 && m.id === 'terceiros' && w === 91 && d === 49) return terceirosFootprint(at);
     // The open strip outside the court's south wall contains plot 7208.
     // The enclosing wings stay on both sides. See inquisition.ts.
     if (year === 2026 && m.id === 'inquisition-court' && w === 23.8 && d === 44.7) {
@@ -371,7 +405,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   // Sofia 1790 is a separate house. Its neighbour's rectangular reserve
   // extends 9 m across it, but the measured edge of plot 63 stops at its wall.
   const college = year === 2026 ? monuments.findIndex(m => m.id === 'espirito-santo' && !m.outline) : -1;
-  const boundary = college < 0 ? undefined : outlines.find(o => outlineSeed(o.m) === 715747374);
+  const housed = housedIn(walls, year), boundary = college < 0 ? undefined : outlines.find(o => outlineSeed(o.m) === 715747374);
   const sofiaBoxes = !boundary ? boxes : boxes.map((b,i) => i === college ? boundary.ring : b);
   const inNamed = (ring, footprints) => { const [mx, mz] = middle(ring), near = footprints.filter((b) => b.some(([x, z]) => Math.hypot(x - mx, z - mz) < 160)); let n = 0; if (near.length) grid.each(ring, (k) => { if (what[k] !== BUILDING) return; const x = grid.x0 + (k % grid.w + 0.5) * cell, z = grid.z0 + (Math.floor(k / grid.w) + 0.5) * cell; if (near.some((b) => inside(b, x, z))) n++; }); return n; };
   /** On the hill, where the ground is the same in all years, its floor is too, unless its door would hang; in the low town it goes up with the street. */
@@ -399,21 +433,29 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     if (TERESA.includes(outlineSeed(o.m)) && monuments.some(m => m.id === 'santa-teresa')) continue;
     const q = year < 1873 ? quarterOf(...o.m) : quarterOf(...o.m, 400), out = beyond(o.m), quarter = quarters[q] ?? (out || year >= 1873 ? COUNTRY : null); // (from 1873 also what stands between the quarters and the end of the round town: a plan or the map has it there)
     if (!quarter || (o.size > 6000 && !out)) continue;
+    // A photograph or a plan of the time shows bare ground here (data/gone-houses.json, `bare`): the guessed age of today's house gives way.
+    if ((now.gone ?? []).some((g) => g.bare && year >= g.from && year < g.to && inside(g.outline, ...o.m))) continue;
     // A large house whose building is dated by documents took the place of several plots: before it those plots had houses of their own (1154, 2116).
     const laterByDeed = o.age?.[2] === 'A' && o.age[0] > year && o.size > 150;
     // before 1873: a younger house stands on a plot of the old town, if the plan has it built over (but not in the outline of one that is surely later than that plan: it had another shape)
     const plot = o.built > year && year < 1873 && o.old && (o.built <= 1873 || (o.since && o.since <= 1880)) && !(o.age?.[0] > 1880) && !laterByDeed && blocks && blocks(...o.m) >= 0;
     // from 1873: a plan or a photo of the time has a house here, today's was built later in its place (the oldest plan of 'about 1880' is good for 1873)
     const before = o.built > year && year >= 1873 && o.since > 0 && o.since <= year + 7 && !(o.age?.[0] > year) || o.built > year && year >= o.stood, other = plot || before;
-    if ((o.built > year && !other) || (year < 1873 && o.size > 420)) continue;
+    // on the outskirts a house that was replaced since had no more than three storeys: the quarters laid out in the 1950s are high with the blocks of today
+    const low = other && quarter.kind === 'loose' && quarter.from > 1934 ? 3 : Infinity;
+    // The palace of the Coutinhos (Rua dos Coutinhos 16-24): its long front with two like portals is of the 17th and 18th centuries (register of the state),
+    // one block on the plan of 1873-74. Before 1777 the date of the front is open, and the plots keep houses of their own.
+    const coutinhos = outlineSeed(o.m) === 1584936231 && year >= 1777;
+    if ((o.built > year && !other) || (year < 1873 && o.size > 420 && !coutinhos)) continue;
     // The two projections behind the laboratory and the Mirante also occur in the building inventory.
     if (builtTowers.some(t => t.outline && inside(t.outline, ...o.m))) continue;
     // a plan of this very year draws the house without what was built on later: that ring, not today's
     const asItWas = other && o.then?.year === year; if (asItWas) o = { ...o, ring: o.then.ring, edge: undefined };
-    const was = asItWas ? undefined : byOutline.get(seedAt(...o.m, 7));
+    const cut = housed.length ? endAtWall(o.ring, housed) : null; if (cut) o = { ...o, edge: o.edge == null ? undefined : surveyedEdge(o.ring, cut, o.edge), ring: cut };
+    const was = asItWas || cut ? undefined : byOutline.get(seedAt(...o.m, 7));
     if (was && (year >= 1873 || was.w * was.d < 520)) {
       const ring = ringOf(was);
-      if (stillFree(was, ring, 0.12) && (year >= 1873 || out || facing(was, 2.6))) { const h = carry(was, quarter); if (other) { delete h.built; delete h.age; delete h.front; } settle(h, ring, Math.max(h.floors, was.floors)); stay(h, was); mark(ring); houses.push(h); if (inside(quarter.outline, ...o.m)) taken[q]++; continue; }
+      if (stillFree(was, ring, 0.12) && (year >= 1873 || out || facing(was, 2.6))) { const h = carry(was, quarter); if (other) { delete h.built; delete h.age; delete h.front; } h.floors = Math.min(low, h.floors); settle(h, ring, Math.min(low, Math.max(h.floors, was.floors))); stay(h, was); mark(ring); houses.push(h); if (inside(quarter.outline, ...o.m)) taken[q]++; continue; }
     }
     // from 1873 the outline of a house that stands is surer than the strip kept free round a building, or a street's line and width
     let cells = 0; const on = new Array(10).fill(0), sure = year >= 1873 && o.built <= year, count = () => { cells = 0; on.fill(0); grid.each(o.ring, (k) => { cells++; on[what[k]]++; }); if (sure && on[BUILDING]) { const least = inNamed(o.ring, outlineSeed(o.m) === 1363148558 ? sofiaBoxes : boxes); on[FREE] += on[BUILDING] - least; on[BUILDING] = least; } }; count();
@@ -437,14 +479,18 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     const marcos = year === 2026 && outlineSeed(o.m) === 687345073 && o.floors === 1 &&
       JSON.stringify(o.ring) === '[[-149.9,-129.3],[-151.7,-132.5],[-155.8,-129.7],[-154,-126.5]]' &&
       cells === on[FREE] + on[LOW] + on[STREET] && streets.some(s => s.id === 'beco-de-sao-marcos');
-    if (!cells || named > cells * 0.25 || (!santaJusta && !marcos && cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4)) || wall > cells * (year < 1873 ? 0 : 0.25)) continue;
+    // Rua das Flores 21-23 (7876), 3.7 m wide: it shares both long walls exactly, only the grid lays them over each other.
+    const flores = year >= 1873 && outlineSeed(o.m) === 78996869;
+    // The low house at the end of the Marianos (2279): the hospital is kept free as a rectangle, wider there than its walls.
+    const mariano = year === 2026 && Math.hypot(o.m[0] - 332.05, o.m[1] - 652.44) < 0.1;
+    if (!cells || named > cells * (mariano ? 0.35 : 0.25) || (!santaJusta && !marcos && cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4)) || wall > cells * (year < 1873 ? 0 : 0.25)) continue;
     if (marcos && !o.front) o = { ...o, edge: 3, front: { from: 2026, wall: 'white', ground: 'd', roof: 'flat',
       sides: Object.fromEntries([1, 2, 3].map(i => [i, { ground: '-', rows: [] }])),
       profile: { eaves: 70.99, ridge: 70.99, fullDepth: true } } };
     if (santaJusta) o = { ...o, edge: 5, front: { from: 2026, wall: 'white', ground: '-', roof: 'gable',
       sides: Object.fromEntries([1, 2, 3, 4, 5].map(i => [i, { ground: '-', rows: [] }])) } };
     // the streets' widths are not as true as the houses, but none may shut a street or stand in another house
-    if (on[MIDWAY] * cell * cell > (sure ? Math.max(2, cells * cell * cell * 0.1) : 2) || on[HOUSE] > cells * 0.12) continue;
+    if (on[MIDWAY] * cell * cell > (sure ? Math.max(2, cells * cell * cell * 0.1) : 2) || on[HOUSE] > cells * (flores ? 0.2 : 0.12)) continue;
     // its front: the side on a street, the nearer and the longer the better; where a face was seen from a street, the side on that one
     const its = o.on ? streets.filter((s) => streetKey(s.id) === o.on) : [], looks = (x, z, nx, nz) => { for (let d = 0.6; its.length && d < 12; d += 0.6) { const u = x + nx * d, v = z + nz * d; if (its.some((s) => s.kind === 'square' ? inside(s.line, u, v) : s.line.some((b, k) => k && offLine([u, v], s.line[k - 1], b) < s.width / 2 + 0.6))) return true; if (grid.at(u, v) === HOUSE) return false; } return false; };
     let best = -Infinity, first = 0, lane = false;
@@ -469,9 +515,12 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     }
     const w = Math.hypot(b[0] - a[0], b[1] - a[1]), d = Math.max(...ring.map((p) => (a[0] - p[0]) * nx + (a[1] - p[1]) * nz)), seed = seedAt(...o.m, 7), t = throwOf(seed, 60), [lo, hi] = quarter.floors;
     // what was seen in the street goes before the map; a front on the lower street has the storeys of that side
+    // after 1934 a house that stands keeps the storeys counted on it since, also where a street of that year cuts its plot and it is laid out anew
+    if (was && !other && year > 1934 && o.built <= year) { const floors = carry(was, quarter).floors; if (floors !== o.floors) o = { ...o, floors, seen: undefined }; }
     if (o.seen && o.built <= year) { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, floors = o.front?.reverse ? o.seen.down : storeysSeen(o.seen, ground(x - nx * d, z - nz * d) - ground(x, z)); if (floors !== o.floors) o = { ...o, floors }; }
-    const share = year < 1873 ? shared(o.m, quarter, seed) : null, floors = share ? Math.min(share, o.floors) : year < 1873 ? Math.max(o.built <= year ? Math.min(lo, o.floors) : lo, Math.min(hi, o.floors - (plot && throwOf(seed, 62) < 0.6 ? 1 : 0))) : year < 1950 ? Math.min(o.floors, o.stood && other ? Math.max(3, hi) : 5) : o.floors;
-    const h = { at: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)], turn: round(degrees(nx, nz), 10), w: round(w), d: round(d), floor: 0, foot: 0, floors, seed, kind: o.use && year >= 1900 ? o.use : o.size > 230 && floors < 4 && o.built < 1874 ? 'palace' : lane && quarter.kind === 'town' && floors > 1 && t < 0.62 ? 'shop' : 'house', outline: ring.map((p) => p.map((v) => round(v, 10))), ...(other ? {} : { built: o.built, ...(o.age ? { age: o.age } : {}), ...(o.front && year >= FACED ? { front: o.front } : {}) }) };
+    const share = year < 1873 ? shared(o.m, quarter, seed) : null, floors = share ? Math.min(share, o.floors) : year < 1873 ? Math.max(o.built <= year ? Math.min(lo, o.floors) : lo, Math.min(hi, o.floors - (plot && throwOf(seed, 62) < 0.6 ? 1 : 0))) : o.stood && other ? Math.min(o.floors, low, Math.max(3, hi)) : year < 1950 ? Math.min(o.floors, 5) : o.floors;
+    const faced = o.front?.today ? noted.get(seed) : o.front;
+    const h = { at: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)], turn: round(degrees(nx, nz), 10), w: round(w), d: round(d), floor: 0, foot: 0, floors: coutinhos ? year < 1880 ? 3 : 4 : floors, seed, kind: o.use && year >= 1900 ? o.use : o.size > 230 && (floors < 4 || coutinhos) && o.built < 1874 ? 'palace' : lane && quarter.kind === 'town' && floors > 1 && t < 0.62 ? 'shop' : 'house', outline: ring.map((p) => p.map((v) => round(v, 10))), ...(other ? {} : { built: o.built, ...(o.age ? { age: o.age } : {}), ...(faced && year >= FACED ? { front: faced } : {}) }) };
     // (no floor more than it is said to have: a high hill behind covers its back wall)
     settle(h, ring, Math.max(h.floors, o.floors)); mark(ring); houses.push(h); if (inside(quarter.outline, ...o.m)) taken[q]++;
   }
@@ -525,14 +574,25 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   // 1395 than a random garden or a speculative subdivision. Still check
   // street access, clearance and grade on the actual 1395 terrain.
   const earlier = year === 1395 && now.previous ? new Map(now.previous.houses.map(h => [h.seed, h])) : null;
+  // In 1500 the plots reviewed against 1185, and the lots of the Tombo of 1532, stand first (data/plots-1500.json).
+  const reviewed = [], firm = new Set();
+  if (year === 1500 && after) for (const was of now.reviewed1500 ?? []) {
+    const ring = ringOf(was), quarter = quarters[quarterOf(...middle(ring))];
+    // (the way to its door was looked at in the review; a street drawn anew may take a strip of the plot: its paving is fitted to the houses afterwards)
+    if (!quarter?.built || !stillFree(was, ring, 0.2)) continue;
+    const h = carry(was, quarter); if (!settle(h, ring, Math.max(quarter.floors[1], 2, was.floors - 1) + 1)) continue;
+    stay(h, was); if (was.plot1185 && (Math.abs(h.floor - was.floor) > 1.5 || h.floor - h.foot > 4)) continue;
+    mark(ring); houses.push(h); reviewed.push(ring); firm.add(h.seed);
+  }
   for (const was of later) {
-    if (known.has(was.seed) || (was.built && was.built > year)) continue;
+    if (known.has(was.seed) || firm.has(was.seed) || (was.built && was.built > year)) continue;
     const ring = ringOf(was), m = middle(ring), q = quarterOf(...m), quarter = quarters[q]; if (!quarter || !quarter.built) continue;
     // The town's register of 1532 has fronts of 3.85 m in the middle: the broader ones of later years stand on two or three of the old narrow plots.
     const old = earlier?.get(was.seed);
     const shared = old && old.at[0] === was.at[0] && old.at[1] === was.at[1] && old.w === was.w && old.d === was.d && old.turn === was.turn;
     const parts = !shared && year < 1560 && quarter.kind === 'town' && ring.length === 4 ? Math.max(1, Math.round(was.w / (quarter.plot[0] * 1.08))) : 1, along = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     const farm = quarter.kind === 'farms', size = Math.abs(area(ring)) / parts; if ((farm && was.kind !== 'farm') || size > quarter.plot[0] * quarter.plot[1] * 3.2 || !stillFree(was, ring) || !facing(was, farm ? 12 : 5)) continue;
+    if (reviewed.length && reviewed.some((r) => overlapsPlot(r, ring))) continue;
     if (!shared && throwOf(was.seed, 63) > (keep?.[q] ?? 1)) {
       grid.each(ring, k => {
         if (what[k] !== FREE) return;

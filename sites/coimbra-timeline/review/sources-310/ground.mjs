@@ -1,0 +1,5 @@
+// The laser's bare ground and the drawn ground round a monument, over its floor: node --experimental-strip-types ground.mjs id u0 u1 du v0 v1 dv
+import {readFileSync} from 'node:fs';import {groundOf} from '../../../../scripts/town/ground.mjs';import {reliefOf} from '../../../../scripts/town/bake.mjs';
+const [id,...a]=process.argv.slice(2),[u0,u1,du,v0,v1,dv]=a.map(Number),g=await groundOf(reliefOf('today')),it=JSON.parse(readFileSync('data/monuments.json')).find(m=>m.id===id),t=it.turn*Math.PI/180,ox=Math.sin(t),oz=-Math.cos(t),at=(u,v)=>[it.at[0]+oz*u+ox*v,it.at[1]-ox*u+oz*v];
+const b=readFileSync('node_modules/.cache/coimbra-lidar/ground.bin'),L=([x,z])=>{const h=b.readUInt16LE(2*((Math.floor(z)+3000)*5200+Math.floor(x)+2200));return h?(h/100-it.floor).toFixed(1):'·'};
+const U=Array.from({length:Math.floor((u1-u0)/du)+1},(_,i)=>u0+i*du);console.log(it.floor,'laser/model  '+U.join('  '));for(let v=v1;v>=v0;v-=dv)console.log(String(v).padStart(5),U.map(u=>(L(at(u,v))+'/'+(g(...at(u,v))-it.floor).toFixed(1)).padStart(10)).join(''));

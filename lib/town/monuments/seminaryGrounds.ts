@@ -1,6 +1,7 @@
 import { ringJets } from '../flow.ts';
+import type { MeshKit } from '../../../src/world3d/landmarks/meshKit.ts';
 import { figure, turned } from '../../../src/world3d/landmarks/parts.ts';
-import type { Builder } from '../build.ts';
+import type { Builder, Detail } from '../build.ts';
 import { along, bar, block, face, hoop, leaf, ledge, post, town, under, vase, type Scene } from './botanicGarden.ts';
 import type { P2 } from './gardenPlan.ts';
 import { facade, finial, footOf, front, pilaster, shaped, steps, v3, window, type Box, type Facade, type Row, type Skin } from './modernParts.ts';
@@ -149,6 +150,8 @@ function streetWall({ kit, ground, detail }: Scene, a: P2, b: P2, high: number, 
     if (detail < 2) { kit.material = 'rough'; slab(-1, low, 0.31); lid(low, 0.31); }
     kit.material = OLD; slab(high - 0.2, high, 0.33); lid(high, 0.33); if (!detail) lid(high - 0.2, 0.33, -1);
   }
+  const along = f.at(1, 0, 0).sub(f.at(0, 0, 0)), end = (u: number, y0: number, y1: number, t: number) => { const g = G(u); kit.quad(f.at(u, g + y0, t), f.at(u, g + y0, -t), f.at(u, g + y1, -t), f.at(u, g + y1, t), along.clone().multiplyScalar(u ? 1 : -1)); };
+  for (const u of [0, l]) { kit.material = 'limeOld'; end(u, detail === 2 ? -1 : low - 0.05, high - 0.2, 0.25); if (detail < 2) { kit.material = 'rough'; end(u, -1, low, 0.31); } kit.material = OLD; end(u, high - 0.2, high, 0.33); }
 }
 /** A pier of the street front in courses with its cap: a vase, or, by the corners, an obelisk on a bowl. */
 function streetPier({ kit, ground, detail }: Scene, [x, z]: P2, high: number, half: number, way: number, head: 'vase' | 'obelisk') {
@@ -228,9 +231,9 @@ const gardenSeminaryFountain = town((s) => {
   const { kit, ground, detail } = s, f = facade(kit, FOUNT[0], FOUNT[1], LOOKS[0], LOOKS[1]), g = Math.max(ground(...FOUNT), ground(FOUNT[0] + 2.4, FOUNT[1] + 0.2)), y = (h: number) => g + h, low = ground(FOUNT[0] - 1.5, FOUNT[1]) - g - 1; kit.material = STONE;
   if (detail === 2) { block(f, -2.55, 2.55, y(low), y(4.6), -0.6, 0.45, true); shaped(f, 0, [[1.35, y(4.6)], [1, y(5.6)], [0, y(7.2)]], -0.5, 0.35, true); block(f, -3.7, 3.7, y(low), y(2.9), -0.5, 0, true); return; }
   block(f, -4, 4, y(-0.5), y(0.17), -0.4, 2.1); block(f, -2.9, 2.9, y(0.17), y(0.34), -0.4, 1.7);
-  block(f, -2.5, 2.5, y(low), y(4), -0.75, -0.5, true);
+  block(f, -2.5, 2.5, y(low), y(4.6), -0.75, -0.5, true);
   for (const k of [-1, 1]) {
-    const box = (a: number, b: number, y0: number, y1: number, d0: number, d1: number, over = false) => (over && !detail ? ledge : block)(f, Math.min(k * a, k * b), Math.max(k * a, k * b), y(y0), y(y1), d0, d1); kit.material = STONE;
+    const box = (a: number, b: number, y0: number, y1: number, d0: number, d1: number, over = false) => (over && !detail ? ledge : block)(f, Math.min(k * a, k * b), Math.max(k * a, k * b), y(y0), y(y1), d0, d1, true); kit.material = STONE;
     // foot, body, two flat piers in courses with hanging leaves between them, the broken-out cornice
     box(1.1, 2.6, low, 1.1, -0.6, 0.62); box(1.15, 2.5, 1.1, 4, -0.6, 0.3);
     for (const u of [1.45, 2.2]) { box(u - 0.27, u + 0.27, 1.1, 3.72, 0.3, 0.46); box(u - 0.32, u + 0.32, 3.5, 3.72, 0.3, 0.53); if (!detail) { kit.material = DARK; for (let h = 1.5; h < 3.5; h += 0.4) f.panel(k * u - 0.27, k * u + 0.27, y(h), y(h) + 0.035, 0.47); kit.material = STONE; } }
@@ -281,34 +284,53 @@ const gardenSeminaryTerrace = town((s) => {
 });
 
 // ---- the bishop's two houses ----------------------------------------------------------------------------------------------------------------------------------
+/** Middles of the dormers on each wall, m from its middle: front, back, west end, east end; off the air photograph of about 2024. */
+const DORMERS: Record<string, readonly (readonly number[])[]> = {
+  'seminary-casa-nova': [[11.6, 8.3, 4.3, 0.7, -3, -7, -10.3], [-13.9, -11.6, -7.9, -4, -0.7, 3, 7.3, 10.9], [0], [-4, 0, 4]],
+  'seminary-casa-novissima': [[], [], [], [0]],
+};
+/** A dormer of tiles close behind the balustrade, its roof hipped to the front (air photograph and laser of 2024): `over(v)` is the height of the slope v metres in from the wall `f`. */
+function dormer(kit: MeshKit, f: Facade, u: number, over: (v: number) => number, slope: number, detail: Detail) {
+  const v = 0.7, w = 0.9, y = over(v), side = y + 1.05, top = y + 1.5, a = v + 1.05 / slope, b = v + 1.5 / slope, right = f.at(1, 0, 0).sub(f.at(0, 0, 0)), out = f.out, head = f.at(u, top, -v - 0.75);
+  kit.material = 'white'; f.panel(u - w, u + w, y - 0.05, side, -v); kit.material = 'tile'; kit.tri(f.at(u - w, side, -v), f.at(u + w, side, -v), head, out.clone().multiplyScalar(0.6).add(UP));
+  for (const k of [-1, 1]) {
+    const n = right.clone().multiplyScalar(k); kit.material = 'white'; kit.tri(f.at(u + k * w, y, -v), f.at(u + k * w, side, -v), f.at(u + k * w, side, -a), n);
+    kit.material = 'tile'; kit.quad(f.at(u + k * w, side, -v), head, f.at(u, top, -b), f.at(u + k * w, side, -a), n.clone().multiplyScalar(0.5).add(UP));
+  }
+  // its underside: by a hip its end runs out over the other slope, and is seen from below
+  kit.fan([f.at(u - w, y, -v), f.at(u + w, y, -v), f.at(u + w, side, -a), f.at(u, top, -b), f.at(u - w, side, -a)], UP.clone().negate());
+  if (!detail) { kit.material = 'glass'; f.panel(u - 0.5, u + 0.5, y + 0.15, side - 0.12, -v + 0.02); }
+}
 const SKIN: Skin = { wall: 'white', trim: 'ochre', roof: 'tile' };
 /**
  * seminaryHouse: Casa Nova (1873-76) and Casa Novíssima (from 1880), alike: two floors over low cellars, nine windows by three, flat piers after every third, a balustrade about the roof;
+ * Heights off the laser survey of 2024 and a visitor's panorama of February 2019, in which the roofs are still plain: the dormers came with the new roofs of 2020 and 2021.
  * in the end towards the forecourt (look.end: 1 its right end, -1 its left, as seen from before it) a door on a balcony. Behind, by the slope, the cellars are a floor of their own: a guess.
  */
-export const seminaryHouse: Builder = (kit, it, ground, detail) => {
-  const [w, d] = it.size, W = w / 2, near = detail === 0, all: Box = [-W, -d, W, 0], foot = Math.min(-1, footOf(ground, all) - 1), EAVES = 9.9, end = Number(it.look?.end ?? 1), skin = SKIN;
-  const LOW: Row = window(1.9, 1.75, 0.55, { frame: 0.17, bars: [2, 3], deep: true }), HIGH: Row = window(6.1, 1.95, 0.55, { frame: 0.17, head: 'gable', bars: [2, 3] }), CELLAR: Row = window(0.1, 0.5, 0.4, { frame: 0.1, minor: true, bars: [2, 1] }), door: Row = { y: 5.55, t: 8.05, w: 0.62, frame: 0.2, head: 'gable', bars: [2, 4], only: (i, n) => i === (n - 1) / 2 }, not = (r: Row, k = 4): Row => ({ ...r, only: (i) => i !== k });
+export const seminaryHouse: Builder = (kit, it, ground, detail, year) => {
+  const [w, d] = it.size, W = w / 2, near = detail === 0, all: Box = [-W, -d, W, 0], foot = Math.min(-1, footOf(ground, all) - 1), EAVES = 11.2, end = Number(it.look?.end ?? 1), skin = SKIN;
+  const LOW: Row = window(2.4, 1.75, 0.55, { frame: 0.17, bars: [2, 3], deep: true }), HIGH: Row = window(7.05, 1.85, 0.55, { frame: 0.17, head: 'gable', bars: [2, 3] }), CELLAR: Row = window(0.3, 0.45, 0.4, { frame: 0.1, minor: true, bars: [2, 1] }), door: Row = { y: 6.1, t: 8.9, w: 0.62, frame: 0.2, head: 'gable', bars: [2, 4], only: (i, n) => i === (n - 1) / 2 }, not = (r: Row, k = 4): Row => ({ ...r, only: (i) => i !== k });
   const faces: [Facade, number, Row[], number][] = [
     [facade(kit, 0, 0, 0, 1), W, [CELLAR, not(LOW), HIGH], 9], [facade(kit, 0, -d, 0, -1), W, [CELLAR, LOW, HIGH], 9],
     [facade(kit, W, -d / 2, 1, 0), d / 2, end > 0 ? [CELLAR, LOW, not(HIGH, 1), door] : [CELLAR, LOW, HIGH], 3], [facade(kit, -W, -d / 2, -1, 0), d / 2, end < 0 ? [CELLAR, LOW, not(HIGH, 1), door] : [CELLAR, LOW, HIGH], 3],
   ];
   for (const [k, [f, half, rows, n]] of faces.entries()) {
     front(f, -half, half, foot, EAVES, rows, skin, detail, { n, land: ground, far: 1, cellar: k === 1 }); if (detail === 2) continue;
-    kit.material = 'ochre'; for (const u of n === 9 ? [-half + 0.5, -half / 3, half / 3, half - 0.5] : [-half + 0.5, half - 0.5]) pilaster(f, u, 0.42, 1, EAVES - 0.5, 0.13, detail);
-    kit.material = OLD; f.block(-half, half, foot, 1, 0, 0.1); kit.material = 'ochre'; f.block(-half - 0.1, half + 0.1, 5.1, 5.35, 0, 0.12); ledge(f, -half - 0.1, half + 0.1, EAVES - 0.5, EAVES - 0.2, 0, 0.18); ledge(f, -half - 0.4, half + 0.4, EAVES - 0.2, EAVES + 0.08, -0.1, 0.42);
+    kit.material = 'ochre'; for (const u of n === 9 ? [-half + 0.5, -half / 3, half / 3, half - 0.5] : [-half + 0.5, half - 0.5]) if (near) pilaster(f, u, 0.42, 1, EAVES - 0.5, 0.13, detail); else f.block(u - 0.42, u + 0.42, 1, EAVES - 0.5, 0, 0.13);
+    kit.material = OLD; f.block(-half, half, foot, 1, 0, 0.1); kit.material = 'ochre'; f.block(-half - 0.1, half + 0.1, 5.6, 5.85, 0, 0.12); ledge(f, -half - 0.1, half + 0.1, EAVES - 0.5, EAVES - 0.2, 0, 0.18); ledge(f, -half - 0.4, half + 0.4, EAVES - 0.2, EAVES + 0.08, -0.1, 0.42);
     // the balustrade: solid lengths over the piers, balusters between
-    const parts = n === 9 ? 3 : 1; for (let i = 0; i < parts; i++) { const [a, b] = [-half + 2 * half * i / parts, -half + 2 * half * (i + 1) / parts], p = f.at(a + 0.45, 0, -0.1), q = f.at(b - 0.45, 0, -0.1); balusters(kit, [p.x, p.z], [q.x, q.z], EAVES + 0.08, EAVES + 0.08, detail, 0.95, true); kit.material = STONE; for (const u of [a, b]) f.block(Math.max(-half, u - 0.45), Math.min(half, u + 0.45), EAVES + 0.08, EAVES + 1.08, -0.28, 0.06); }
+    const parts = n === 9 ? 3 : 1; for (let i = 0; i < parts; i++) { const [a, b] = [-half + 2 * half * i / parts, -half + 2 * half * (i + 1) / parts], p = f.at(a + 0.45, 0, -0.1), q = f.at(b - 0.45, 0, -0.1); balusters(kit, [p.x, p.z], [q.x, q.z], EAVES + 0.08, EAVES + 0.08, detail, 0.95, true); kit.material = STONE; for (const u of [a, b]) { /* (the corners belong to the long sides) */ const e = n === 9 ? half + 0.06 : half - 0.28, l = Math.max(-e, u - 0.45), r = Math.min(e, u + 0.45), back = (t: number, y: number) => f.at(t, y, -0.28); f.block(l, r, EAVES + 0.08, EAVES + 1.08, -0.28, 0.06); kit.quad(back(l, EAVES + 0.08), back(r, EAVES + 0.08), back(r, EAVES + 1.08), back(l, EAVES + 1.08), f.out.clone().negate()); } }
   }
-  if (detail === 2) { kit.material = STONE; for (const [f, half] of faces) f.panel(-half, half, EAVES, EAVES + 1, 0.05); }
+  if (detail === 2) { kit.material = STONE; for (const [f, half] of faces) { f.panel(-half, half, EAVES, EAVES + 1, 0.05); kit.quad(f.at(-half, EAVES, -0.1), f.at(half, EAVES, -0.1), f.at(half, EAVES + 1, -0.1), f.at(-half, EAVES + 1, -0.1), f.out.clone().negate()); kit.quad(f.at(-half, EAVES + 1, 0.05), f.at(half, EAVES + 1, 0.05), f.at(half, EAVES + 1, -0.1), f.at(-half, EAVES + 1, -0.1), UP); } }
   // the roof, drawn in behind the balustrade
-  const in0: Box = [-W + 0.6, -d + 0.6, W - 0.6, -0.6], z = -d / 2, r = W - d / 2, base = EAVES + 0.1, ridge = EAVES + 3.7, a = v3(in0[0], base, in0[3]), b = v3(in0[2], base, in0[3]), c = v3(in0[2], base, in0[1]), e = v3(in0[0], base, in0[1]), k0 = v3(-r, ridge, z), k1 = v3(r, ridge, z); kit.material = 'tile'; kit.quad(a, b, k1, k0, v3(0, 1, 0.6)); kit.quad(c, e, k0, k1, v3(0, 1, -0.6)); kit.tri(b, c, k1, v3(0.6, 1, 0)); kit.tri(e, a, k0, v3(-0.6, 1, 0));
-  if (detail === 2) return;
+  const in0: Box = [-W + 0.6, -d + 0.6, W - 0.6, -0.6], z = -d / 2, r = W - d / 2, base = EAVES + 0.1, ridge = Number(it.look?.ridge ?? 14.85), a = v3(in0[0], base, in0[3]), b = v3(in0[2], base, in0[3]), c = v3(in0[2], base, in0[1]), e = v3(in0[0], base, in0[1]), k0 = v3(-r, ridge, z), k1 = v3(r, ridge, z); kit.material = 'tile'; kit.quad(a, b, k1, k0, v3(0, 1, 0.6)); kit.quad(c, e, k0, k1, v3(0, 1, -0.6)); kit.tri(b, c, k1, v3(0.6, 1, 0)); kit.tri(e, a, k0, v3(-0.6, 1, 0));
   kit.material = STONE; kit.quad(v3(-W, base - 0.02, 0), v3(W, base - 0.02, 0), v3(W, base - 0.02, -d), v3(-W, base - 0.02, -d), UP);
+  if (detail === 2) return;
+  if (year >= 2021) { const slope = (ridge - base) / (d / 2 - 0.6), rows = DORMERS[it.id] ?? []; for (const [k, us] of rows.entries()) for (const u of us) dormer(kit, faces[k][0], u, (v) => base + (v - 0.6) * slope, slope, detail); }
   // the door in the middle of the front with its stair, the balcony at the end by the forecourt
-  const f = faces[0][0], g = end > 0 ? faces[2][0] : faces[3][0]; kit.material = 'ochre'; f.block(-0.95, 0.95, 1.05, 4.25, 0, 0.14); kit.material = 'door'; f.panel(-0.62, 0.62, 1.05, 3.85, 0.17); kit.material = STONE; steps(f, 0, 1.3, 1.05, ground, detail, { landing: 1.1 });
-  kit.material = STONE; g.block(-1.5, 1.5, 5.3, 5.52, 0, 0.95); const [p, q, p1, q1] = [[-1.42, 0.85], [1.42, 0.85], [-1.42, 0.1], [1.42, 0.1]].map(([u, o]) => { const e2 = g.at(u, 0, o); return [e2.x, e2.z] as P2; }); for (const [m, n] of [[p, q], [p1, p], [q, q1]]) balusters(kit, m, n, 5.52, 5.52, detail, 0.9);
-  if (near) { kit.material = STONE; for (const u of [-1.05, 1.05]) g.block(u - 0.14, u + 0.14, 4.85, 5.3, 0, 0.6); for (const x of [-W + 0.25, W - 0.25]) for (const v of [-0.25, -d + 0.25]) finial(kit, x, v, EAVES + 1.08, 0.7, detail, true); }
+  const f = faces[0][0], g = end > 0 ? faces[2][0] : faces[3][0]; kit.material = 'ochre'; f.block(-0.95, 0.95, 1.05, 4.5, 0, 0.14); kit.material = 'door'; f.panel(-0.62, 0.62, 1.05, 4.15, 0.17); kit.material = STONE; steps(f, 0, 1.3, 1.05, ground, detail, { landing: 1.1 });
+  kit.material = STONE; g.block(-1.5, 1.5, 5.85, 6.07, 0, 0.95); const [p, q, p1, q1] = [[-1.42, 0.85], [1.42, 0.85], [-1.42, 0.1], [1.42, 0.1]].map(([u, o]) => { const e2 = g.at(u, 0, o); return [e2.x, e2.z] as P2; }); for (const [m, n] of [[p, q], [p1, p], [q, q1]]) balusters(kit, m, n, 6.07, 6.07, detail, 0.9);
+  if (near) { kit.material = STONE; for (const u of [-1.05, 1.05]) g.block(u - 0.14, u + 0.14, 5.4, 5.85, 0, 0.6); for (const x of [-W + 0.25, W - 0.25]) for (const v of [-0.25, -d + 0.25]) finial(kit, x, v, EAVES + 1.08, 0.7, detail, true); }
 };
 
 

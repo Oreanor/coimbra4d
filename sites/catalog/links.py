@@ -4,7 +4,10 @@ from pathlib import Path
 import csv
 import json
 import os
+import posixpath
 import re
+
+from moved import place
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -68,7 +71,7 @@ def collect(p):
         for item in json.loads(text):
             if not item.get('file'):
                 continue
-            file = Path(os.path.normpath(LIBRARY / item['folder'] / item['file']))
+            file = Path(os.path.normpath(ROOT / 'sites' / place('coimbra-timeline/library/' + item['folder'] + '/' + item['file'])))
             if file.is_relative_to(ROOT) and file.relative_to(ROOT).as_posix() in NAMES.get(file.name, ()):
                 LINKS[file.relative_to(ROOT).as_posix(), origin].add(item['folder'])
         return
@@ -94,16 +97,15 @@ def collect(p):
 def collect_loureiro():
     # These three handwritten inventories cite photos by time, page or name.
     import loureiro
-    with (HERE / 'renames.tsv').open(encoding='utf-8-sig', newline='') as f:
-        renamed = {row['old_path'].removeprefix('sites/'): row['new_path'].removeprefix('sites/')
-                   for row in csv.DictReader(f, delimiter='\t')}
+    import moved
+    renamed = moved.renamed()
     for photo in loureiro.join(renamed):
         for origin, lines in photo['refs'].items():
-            LINKS['sites/' + photo['path'], 'sites/' + origin].update(map(str, lines))
+            LINKS[posixpath.normpath('sites/' + photo['path']), 'sites/' + origin].update(map(str, lines))
         for _, _, line, candidate in photo['entries']:
             if candidate:
                 old = loureiro.OWNER + '20261225_' + candidate.rstrip('?') + '.jpg'
-                LINKS['sites/' + renamed[old], 'sites/catalog/loureiro.txt'].add(str(line))
+                LINKS[posixpath.normpath('sites/' + renamed[old]), 'sites/catalog/loureiro.txt'].add(str(line))
 
 
 def publish_links(destination=None):
@@ -129,7 +131,7 @@ if __name__ == '__main__':
                     r'/(?:collections|archives|subjects)/(?:web|pdf)/', row['path']):
                 continue
             if not row['warning'] and FILE.fullmatch(Path(row['path']).name):
-                register(DOCS / row['path'])
+                register(Path(os.path.normpath(DOCS / row['path'])))
     for folder in (HERE / 'cmc/evidence', ROOT / 'output/pdf/santa-clara-a-velha'):
         for p in folder.iterdir():
             if FILE.fullmatch(p.name):
@@ -139,7 +141,7 @@ if __name__ == '__main__':
     collect_loureiro()
     import sevelha
     for line, row in enumerate(sevelha.inventory(), 2):
-        target = 'sites/' + row['path']
+        target = posixpath.normpath('sites/' + row['path'])
         LINKS[target, 'sites/catalog/sevelha-i.tsv'].add(str(line))
         if row['status'] != 'reject':
             LINKS[target, 'sites/' + sevelha.READER].add(row['stamp'])

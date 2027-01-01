@@ -6,6 +6,12 @@ import { v3 } from '../../src/world3d/landmarks/meshKit.ts';
 
 // Rua de Baixo, Santa Clara. DGT 2024 planes use the first rendered
 // street corner as origin. u runs along the wall and v into the house.
+/** The small pavilion in the garden, from the corner its tower was measured from. */
+const pavilion:P[]=[[-721.3,781],[-707.2,775.1],[-709,771.4],[-710.8,772.3],[-712.2,769.6],[-714,770.1],[-712.7,773.2],[-722.7,777.8]];
+/** By how many corners `r` begins later than `known`, if it is the same ring; -1 if it is another. */
+const turnOf=(r:readonly P[],known:readonly P[]) => r.length!==known.length ? -1 :
+  r.findIndex((_,k)=>known.every(([x,z],i)=>{const [a,b]=r[(i+k)%r.length];return a===x && b===z;}));
+
 function frame([[x,z],[a,b]]:P[]) {
   const l=Math.hypot(a-x,b-z),ex=(a-x)/l,ez=(b-z)/l;
   const point=(u:number,v:number):P=>[x+ex*u+ez*v,z+ez*u-ex*v];
@@ -171,9 +177,11 @@ export function baixoPlot(h:House):House {
     return {...h,lidar:{eaves:27.32,ridge:27.52,compound:{
       slopes:[[-.0153,.0123,27.3793]],groups:[[0]],finish:'gravel',
     }}};
-  if (h.seed===45440789 && h.lidar?.eaves===24.5 && !h.lidar.compound &&
-      JSON.stringify(r)==='[[-721.3,781],[-707.2,775.1],[-709,771.4],[-710.8,772.3],[-712.2,769.6],[-714,770.1],[-712.7,773.2],[-722.7,777.8]]')
-    return {...h,adjoining:[{edge:4,start:0,end:2.1,top:27.52}],
+  // (a new bake may begin its ring at another corner, and then another wall would be its front: it keeps the one it was measured from)
+  const turn=h.seed===45440789 && h.lidar?.eaves===24.5 && !h.lidar.compound ? turnOf(r,pavilion) : -1;
+  if (turn>=0)
+    return {...h,outline:pavilion,at:[-714.25,778.05],turn:157.3,w:15.28,d:7.24,
+      ...(h.open ? {open:h.open.map(e=>typeof e==='number' ? (e-turn+r.length)%r.length : [(e[0]-turn+r.length)%r.length,e[1],e[2]] as const)} : {}),...(h.land ? {land:pavilion.map((_,i)=>h.land![(i+turn)%r.length])} : {}),adjoining:[{edge:4,start:0,end:2.1,top:27.52}],
       lidar:{eaves:24.73,ridge:24.73,compound:{slopes:[[0,0,24.73]],groups:[[0]],finish:'gravel'}}};
   if (h.seed===1988169618 && h.lidar?.eaves===29.2 && !h.lidar.compound &&
       JSON.stringify(r)==='[[-707.2,669.7],[-708.1,654.2],[-709,654.7],[-709.9,651.5],[-720.9,656.5],[-716.8,671.5]]') {

@@ -1,0 +1,126 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+браузер	IPCE, фототека	https://catalogos.cultura.gob.es/IPCE · Coimbra	56	просмотрено всё	взято 23, остальные уже есть или не Коимбра
+сайт	Alma Mater	https://am.uc.pt · Ms. 3377	7	взято 7 листов	ещё 5 коробок снимков Ботанического института, PDF по 85–100 МБ, не скачаны
+API	The National Archives, Кью	https://discovery.nationalarchives.gov.uk · Coimbra	много	отобраны описи	копий в сети нет, шифры в world-239l.md
+сайт	DAI, Arachne	https://arachne.dainst.org/entity/4688	2	только ссылка	поиск закрыт robots, карточка и снимки открыты, публикация запрещена
+API	V&A	Coimbra	—	повторы	O136894 и O215319, те же негативы, что makers-2 и makers-228
+IIIF	Wellcome Collection	https://wellcomecollection.org/works/xjrq26h7	216	выборка	обратные стороны не в счёт; виды Мексики или юга США, Англии, парохода, Коимбры не видно
+сайт	dLOC / UFDC	Coimbra	882	только упоминания	газеты; Puerto Rico Ilustrado 3.02.1951 не прочитан
+браузер	ETH Zürich, E-Pics	https://ba.e-pics.ethz.ch/	57	не работает	01.01.2027 сайт всё ещё пишет, что снимки не грузятся до начала января
+сайт	Sociedade de Geografia de Lisboa	Coimbra	20	пусто	лекции и события, видов нет
+поиск	Bodleian	Coimbra	0	пусто	1 рукопись
+поиск	Boston, Digital Commonwealth	Coimbra	0	пусто	
+поиск	Nasjonalbiblioteket	Coimbra	0	пусто	только атласы
+поиск	INHA	Coimbra	0	пусто	
+поиск	Art Institute of Chicago	Coimbra	0	пусто	
+поиск	Cleveland Museum of Art	Coimbra	0	пусто	
+поиск	Hispanic Society	Coimbra	0	пусто	
+поиск	Nationaal Archief	Coimbra	0	пусто	
+поиск	Fortepan	Coimbra	0	пусто	
+поиск	LACMA	Coimbra	0	пусто	
+браузер	arkiv.dk	Coimbra	3	пусто	физик Гвидо Бек и местная газета, видов нет
+страница поиска	Syracuse University	Coimbra	0	не показательно	в ответе страницы слова нет; выдачу мог строить скрипт, в браузере не повторял
+страница поиска	Museu Nacional Ferroviário	Coimbra	0	не показательно	в ответе страницы слова нет; выдачу мог строить скрипт, в браузере не повторял
+страница поиска	Museus e Monumentos de Portugal	Coimbra	0	не показательно	в ответе страницы слова нет; выдачу мог строить скрипт, в браузере не повторял
+поиск	IMS	Coimbra	—	поиск не сработал	
+поиск	UNESDOC	Coimbra	—	поиск не сработал	
+robots.txt	digi.vatlib.it	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Leiden	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Deutsche Digitale Bibliothek	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	NARA	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Brasiliana USP	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Cambridge Digital Library	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	IWM	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	discover.library.wales	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Science Museum Group	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Art UK	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	RIBA	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Europeana	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	National Gallery of Art	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Princeton Figgy	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Duke	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	McGill	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	David Rumsey Luna	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Huntington	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	e-manuscripta	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Memobase	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Internet Culturale	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Consello da Cultura Galega	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	ICGC Cartoteca	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	BFI	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	purl.pt, указатель	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	restosdecoleccao.blogspot	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Flickr, метки и поиск	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Smithsonian	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	UWM, поиск	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Calisphere	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	DPLA	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	UTSA	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	WSU	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	University of Washington	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Notre Dame Marble	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	dl.uc.pt	Coimbra	—	закрыто правилами	не запрашивал
+сайт	National Portrait Gallery	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Historic England	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Francis Frith	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	University of Michigan	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	European Film Gateway	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Geheugen	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Geneanet	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	RCE	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Paris Musées	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Archives Portal Europe	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	e-newspaperarchives	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	PARES	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Memoria de Madrid	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	BDH	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	British Pathé	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	EDP	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	loc.gov	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Brasiliana Fotográfica	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Penn Museum	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	MoMA	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Eastman	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	BHL	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	HathiTrust	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	National Galleries of Scotland	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Archnet	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Harvard Dataverse	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Repositório da Universidade de Lisboa	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	ÖNB Digital	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Arquivo Municipal de Lisboa	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	patrimoniocultural.gov.pt	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Temple	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	CARLI	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	NCSU	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	DigitaltMuseum	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	CSIC	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	UCLA	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	Folger	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	NLA	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+сайт	MDZ	Coimbra	—	отказ или проверка на робота	не обходил, можно открыть вручную
+API	theses.fr	Coimbra	69	одна нужная	2001PA010558, Santiago Faria о плане де Грёра; просмотрены первые 50
+список литературы	Oxford, Coin Hoards of the Roman Empire	Coimbra	2	ссылка	Salgado da Rocha 1979; Centeno 2012 о Pocariça
+поиск	NCAP, аэросъёмка	Coimbra	0	пусто	
+поиск	Koç University	Coimbra	0	пусто	
+страница поиска	dLib Словения	Coimbra	—	не показательно	видов на полученной странице нет, в браузере не повторял
+страница поиска	Allard Pierson	Coimbra	—	не показательно	видов на полученной странице нет, в браузере не повторял
+страница поиска	Academia das Ciências de Lisboa	Coimbra	—	не показательно	видов на полученной странице нет, в браузере не повторял
+страница поиска	Itiner-e	Coimbra	—	не показательно	видов на полученной странице нет, в браузере не повторял
+robots.txt	HAL	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	St Andrews	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Delpher	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Zaragoza, Zaguan	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	ORBi	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Oxford ORA	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Endangered Archives	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Dumbarton Oaks	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	REAL Budapest	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Президентская библиотека	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	Digitālā bibliotēka, Латвия	Coimbra	—	закрыто правилами	не запрашивал
+robots.txt	National Library of Ireland	Coimbra	—	закрыто правилами	не запрашивал
+сайт	Det Kgl. Bibliotek	Coimbra	—	отказ или проверка на робота	не обходил
+сайт	Gredos, Salamanca	Coimbra	—	отказ или проверка на робота	не обходил
+сайт	Buleria, León	Coimbra	—	отказ или проверка на робота	не обходил
+сайт	ebuah, Alcalá	Coimbra	—	отказ или проверка на робота	не обходил
+сайт	Real Academia de la Historia	Coimbra	—	отказ или проверка на робота	не обходил

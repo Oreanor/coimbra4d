@@ -1,0 +1,23 @@
+2026 plates Башня университета | Старый собор | Новый собор | Церковь Санта-Круш | Ботанический сад | Санту-Антониу-душ-Оливайш | Мондегу of 214
+2026 over the town 
+2026 ground 1 [580,420] {"screen":[640,407],"seen":20.7,"as":"se-velha-cloister","alt":42,"tilt":-64} story 0
+2026 ground 1 [580,580] {"screen":[640,438],"seen":13.4,"as":"se-velha-cloister","alt":6,"tilt":-16} story 0
+2026 ground 3 [520,300] {"screen":[640,438],"seen":1.4,"as":"ground","alt":6,"tilt":-16} story 0
+2026 ground 3 [700,420] {"screen":[640,439],"seen":1.8,"as":"ground","alt":4,"tilt":-9} story 0
+2026 ground 4 [280,300] {"screen":[640,439],"seen":1.6,"as":"ground","alt":4,"tilt":-9} story 0
+2026 ground 4 [400,380] {"screen":[640,438],"seen":1.2,"as":"ground","alt":6,"tilt":-16} story 0
+2026 convent 0 [420,320,"santa-clara-nova"] 75
+2026 convent 1 [420,400,"santa-clara-gate"] 165
+2026 convent 2 [380,480,"santa-clara-church"] 255
+2026 convent 3 [420,400,"santa-clara-nova"] 345
+2026 convent 4 [420,480,"santa-clara-nova"] 75
+1500 plates Королевский дворец | Главная башня замка | Собор | Церковь Сан-Тьягу | Монастырь Санта-Круш | Монастырь Селаш | Святой Антоний в Оливайше | Мондегу of 65
+1500 over the town 
+1500 ground 1 [400,300] {"screen":[640,439],"seen":0.8,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 1 [220,420] {"screen":[640,439],"seen":0.7,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 2 [340,300] {"screen":[640,438],"seen":1,"as":"ground","alt":6,"tilt":-16} story 0
+1500 ground 2 [760,420] {"screen":[640,439],"seen":1.7,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 3 [520,300] {"screen":[640,439],"seen":1.4,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 3 [640,460] {"screen":[640,439],"seen":1.5,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 4 [280,300] {"screen":[640,439],"seen":1.9,"as":"ground","alt":4,"tilt":-9} story 0
+1500 ground 4 [340,460] {"screen":[640,438],"seen":1.1,"as":"ground","alt":6,"tilt":-16} story 0

@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import os
+import posixpath
 import re
 import sqlite3
 import sys
@@ -12,6 +13,7 @@ from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
 import loureiro
+import moved
 import sevelha
 import usage
 import subjects
@@ -83,7 +85,7 @@ def loc(path,ref,fragment=''):
     check(exists,ref,p,'absent')
     if not exists:return
     if fragment.startswith('page=') and p.suffix.lower()=='.pdf':
-        key=p.relative_to(D).as_posix()
+        key=Path(os.path.relpath(p,D)).as_posix()
         # The separate municipal dossier is outside the library's PDF inventory.
         if key in hashes:
             check(0<int(fragment[5:])<=pages.get(hashes[key]['sha256'],0),ref,key,fragment,'pagination')
@@ -91,7 +93,10 @@ def loc(path,ref,fragment=''):
             check(p.parent==H/'cmc/evidence' and int(fragment[5:])>0,ref,key,fragment,'unindexed PDF')
     elif fragment and p.suffix.lower() in ('.md','.html'):
         check(unquote(fragment) in anchors(p),ref,p,fragment,'anchor')
-catalog=data(D/'../library/unknown/data/manifest.json')
+for r in rows(H/'moved-files.tsv'):
+    # Two map folders are cited as a whole and have no checksum.
+    check(hashes.get(r['new_path'],{}).get('sha256')==r['sha256'] if r['sha256'] else (D/r['new_path']).is_dir(),r['old_path'],r['new_path'],'moved file')
+catalog=moved.acquisitions()
 check(len(catalog)==len({x['id'] for x in catalog}),'repeated source ID')
 for x in catalog:
     p=D/x['file']
@@ -100,10 +105,10 @@ for x in catalog:
     if '--hash' in sys.argv and p.is_file():check(digest(p)==x['sha256'],x['file'],'digest')
 sources=rows(T/'SOURCES.tsv')
 for x in sources:
-    p=T/x['file']
+    p=D/moved.place('architecture/Aeminium-theatres/'+x['file'])
     check(p.exists() and digest(p)==x['sha256'],p,'theatre digest')
     check(all(x.get(f) for f in ('source','pdf_pages','use')),p,'metadata')
-check({x['file'] for x in sources}=={p.name for p in T.iterdir() if p.suffix.lower() in ('.jpg','.pdf')},'theatre file list')
+check({x['file'] for x in sources}=={p.name for d in [T,*(D.parent/'library').glob('*/*/Aeminium-theatres')] for p in d.iterdir() if p.suffix.lower() in ('.jpg','.pdf')},'theatre file list')
 items=json.loads((H/'data.js').read_text('utf8').removeprefix('window.atlas=').strip().removesuffix(';'))
 files,edges=json.loads((H/'file-links.js').read_text('utf8').removeprefix('window.atlasLinks=').strip().removesuffix(';'))
 paths=[Path(os.path.normpath(D/f)).relative_to(D.parent).as_posix() for f in files]
@@ -189,7 +194,7 @@ for r in sv_photos:
 # Downloaded third-party HTML pages use their publisher's own relative URLs.
 guides.update((H/'forum-650/index.html',H/'forum-650/README.md',H/'usage.html'))
 guides.update(D/k for k in hashes if k.endswith('.md') or
-              (k.endswith('.html') and not k.startswith('coimbra-timeline/library/')))
+              (k.endswith('.html') and not k.startswith(('coimbra-timeline/library/','../library/'))))
 link_count=0
 for f in sorted(guides):
     check(f.exists(),f,'guide')
@@ -209,14 +214,15 @@ for f in sorted(guides):
 print('Local guide links',link_count,'in',len(guides),'documents')
 for entry in data(library/'sources.json'):
     if entry.get('file'):
-        loc(library/entry['folder']/entry['file'],entry['folder'])
+        loc(D/moved.place('coimbra-timeline/library/'+entry['folder']+'/'+entry['file']),entry['folder'])
 for entry in rows(H/'card-sources.tsv'):
     if entry['file']:
         check(entry['status'] in ('local','folder'),entry['id'],entry['file'],'card source')
         loc(D/entry['file'],entry['id'])
 
 renames={r['old_path'].removeprefix('sites/'):r for r in rows(H/'renames.tsv')}
-photos=loureiro.join({k:r['new_path'].removeprefix('sites/') for k,r in renames.items()})
+renamed=moved.renamed()
+photos=loureiro.join(renamed)
 for volume,book in books.items():
     check(book==loureiro.reader_data(photos,volume),'Loureiro reader out of date',volume)
 listing={row['path']:row for row in rows(H/'loureiro.tsv')}
@@ -233,12 +239,12 @@ for photo in photos:
     check(hashes[path]['sha256']==sha,path,'Loureiro identity')
     if '--hash' in sys.argv:check(digest(D/path)==sha,path,'photo digest')
     for origin in [*photo['refs'],'catalog/LOUREIRO.md']:
-        check(('sites/'+path,'sites/'+origin) in backlinks,path,origin,'Loureiro backlink')
+        check((posixpath.normpath('sites/'+path),'sites/'+origin) in backlinks,path,origin,'Loureiro backlink')
     for title,_,_,candidate in photo['entries']:
         target=path
         if candidate:
             key=loureiro.OWNER+'20261225_'+candidate.rstrip('?')+'.jpg'
-            target=renames[key]['new_path'].removeprefix('sites/')
+            target=renamed[key]
         expected[target,title]+=1
 check(atlas==expected,'Loureiro entries',list((expected-atlas).items())[:3],list((atlas-expected).items())[:3])
 print('Loureiro',len(photos),'photos,',sum(expected.values()),'entries')
@@ -265,6 +271,20 @@ for r in decisions:
     check(r['path'] in all_pdfs and record.get('scope')==r['scope'] and record.get('scope_basis')==r['basis'],
           r['path'],'lost reviewed scope or evidence')
 check(set(all_pdfs)<=tagged,'PDF without tags')
+pictured={hashes[r['path']]['sha256'] for r in rows(H/'images.tsv') if r['status']=='local' and r['path'] in hashes}
+for sheet in hashes:
+    if re.fullmatch(r'\.\./library/[^/]+/photos/.+/sources\.tsv',sheet):
+        for r in rows(D/sheet):
+            check(r['sha256'].lower() in pictured,sheet,r['file'],'photo missing in images.tsv')
+listed={r['sha256']:r for r in rows(H/'pdf.tsv')}
+for r in rows(H/'pdf-hand.tsv'):
+    kept=listed.get(r['sha256'],{})
+    check(all(kept.get(f)==' '.join(r[f].split()) for f in ('title','author','year','url') if r[f]) and set(r['objects'].split())<=set((kept.get('objects') or '').split()),r['path'],'lost hand PDF description')
+noted={r['path']:r['look'] for r in rows(H/'tags.tsv')}
+for r in rows(H/'look-hand.tsv'):
+    check(noted.get(r['path'],'').startswith(r['look']),r['path'],'lost hand page note')
+for r in rows(H/'images-hand.tsv'):
+    check(hashes.get(r['path'],{}).get('sha256') in pictured,r['id'],r['path'],'lost hand image')
 check(all(r['path'] in tagged for r in rows(H/'images.tsv') if r['status']=='local'),'local image without tags')
 for r in tags:
     check(bool(r['scope_basis']) and bool(r['scope']) and set(r['scope'].split())<=subjects.SCOPES.keys(),r['path'],'scope')
@@ -285,7 +305,7 @@ for p,n in all_pdfs.items():
     if not n:check(annotated[p]['kind']=='ошибка загрузки',p,'not a PDF')
 print('Contents',len(toc),'headings and sheets in',len(counts),'PDFs')
 for manifest in rows(H/'cmc/evidence/SOURCES.tsv'):
-    path='catalog/cmc/evidence/'+manifest['file']
+    path=moved.place('catalog/cmc/evidence/'+manifest['file'])
     check(path in tagged and digest(D/path)==manifest['sha256'],path,'CMC evidence')
 check(listing.keys()<=tagged,'Loureiro tags missing')
 for x in catalog:
@@ -293,6 +313,7 @@ for x in catalog:
         check(x['file'] in tagged or hashes.get(x['file'],{}).get('copies')!='1',x['file'],'acquisition without tags')
 journal=json.loads((H/'usage-data.js').read_text('utf8').removeprefix('window.sourceUse=').strip().removesuffix(';'))
 check(journal==usage.collect(),'Stale source journal. Run python sites/catalog/usage.py')
+for row in usage.BAD_ROWS: check(False,'Bad row in the source journal',row)
 available={p for rec in journal for p in rec.get('files',[])}
 check({r['path'] for r in sv_photos}<=available & tagged,'Sé-Velha journal and tags')
 check({r['path'] for r in rows(H/'pdf.tsv')} <= available,'PDF missing in source journal')

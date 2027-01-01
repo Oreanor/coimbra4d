@@ -47,8 +47,8 @@ export function westFront(kit: MeshKit, foot: number, detail: Detail, year: numb
     if (year >= 1840 && year < 1900) lattice(porch, 2.55, 9.17, 0.9, 0.42, detail);
   }
   // flat tops of stone slabs; behind them the wall that stands over the nave's roof
-  kit.material = year >= 1950 ? 'lead' : 'paving'; flat(kit, [-BAY, BEHIND, BAY, BACK], TOP); flat(kit, [-PORCH, BACK, PORCH, 0], TOP); for (const s of [-1, 1]) flat(kit, [Math.min(s * BAY, s * EDGE), BEHIND, Math.max(s * BAY, s * EDGE), -1.7], TOP);
-  kit.material = m.high; facade(kit, 0, BEHIND, 0, -1).panel(-EDGE, EDGE, 16.9, TOP, 0);
+  kit.material = year >= 1950 ? 'lead' : 'paving'; well(kit, m.high);
+  kit.material = m.high; facade(kit, 0, BEHIND, 0, -1).panel(-EDGE, EDGE, 16.8, 17.4, 0);
   const front = facade(kit, 0, BACK, 0, 1);
   if (detail === 2) { for (const s of [-1, 1]) { battlement(front, Math.min(s * PORCH, s * BAY), Math.max(s * PORCH, s * BAY), TOP); battlement(facade(kit, 0, -1.7, 0, 1), Math.min(s * BAY, s * EDGE), Math.max(s * BAY, s * EDGE), TOP); } if (!bells) battlement(porch, -PORCH, PORCH, TOP); }
   else for (const s of [-1, 1]) {
@@ -59,6 +59,18 @@ export function westFront(kit: MeshKit, foot: number, detail: Detail, year: numb
   if (!bells) { if (detail < 2) for (const x of [-3.13, -2.1, -1.05, 0, 1.05, 2.1, 3.13]) merlon(porch, x, TOP, detail); } else belfry(kit, detail);
 }
 
+/** The slabs behind the front lie 0.7 under its top (17.4, the survey of 2024): the walls' tops of 0.45 round them, their inner faces. The nave's roof looks in from the back. */
+function well(kit: MeshKit, stone: string) {
+  const t = 0.45, slab = 17.4, line: P2[] = [[EDGE, BEHIND], [EDGE, -1.7], [BAY, -1.7], [BAY, BACK], [PORCH, BACK], [PORCH, 0]], inner: P2[] = [[EDGE - t, BEHIND], [EDGE - t, -1.7 - t], [BAY - t, -1.7 - t], [BAY - t, BACK - t], [PORCH - t, BACK - t], [PORCH - t, -t]];
+  const a = [...line, ...mirror(line)], b = [...inner, ...mirror(inner)];
+  flat(kit, [t - EDGE, BEHIND, EDGE - t, BACK - t], slab); flat(kit, [t - PORCH, BACK - t, PORCH - t, -t], slab); for (const s of [-1, 1]) flat(kit, [Math.min(s * (BAY - t), s * (EDGE - t)), BACK - t, Math.max(s * (BAY - t), s * (EDGE - t)), -1.7 - t], slab);
+  kit.material = stone; for (const s of [-1, 1]) facade(kit, s * (EDGE - t / 2), BEHIND, 0, -1).panel(-t / 2, t / 2, slab, TOP, 0);
+  for (let i = 0; i + 1 < a.length; i++) {
+    const p = (q: P2, y: number) => v3(q[0], y, q[1]), [u, v] = [b[i], b[i + 1]];
+    kit.quad(p(a[i], TOP), p(a[i + 1], TOP), p(v, TOP), p(u, TOP), UP);
+    kit.quad(p(u, slab), p(v, slab), p(v, TOP), p(u, TOP), v3(u[1] - v[1], 0, v[0] - u[0]));
+  }
+}
 /** One bay beside the porch: a slit in its splay (from the 1690s to 1901 a great barred window), over a string a twin window between two blind arches. */
 function bay(kit: MeshKit, s: number, foot: number, m: Stones, detail: Detail, year: number) {
   const f = facade(kit, 0, BACK, 0, 1), [u0, u1] = s < 0 ? [-BAY, -PORCH] : [PORCH, BAY], at = (x: number) => s * (x + (s > 0 ? 0.13 : 0)), mid = at(5.8), P = s < 0 ? 0.2 : 0.55, wide = year >= 1690 && year < 1900, lights = [at(6.16), at(5.4)].sort((a, b) => a - b), blind = [at(7.42), at(4.1)].sort((a, b) => a - b);
@@ -105,6 +117,8 @@ function turret(kit: MeshKit, s: number, foot: number, m: Stones, detail: Detail
 function far(kit: MeshKit, porch: Facade, m: Stones) {
   for (const [half, r, y0, foot, yc, inner, deep, back] of [[2.39, 2.9, 0, 4.05, CENTRE, 1.2, -2, 'timberDark'], [2.55, 2.78, 9.15, 12.2, 12.6, 0.93, -1.4, 'glass']] as const) {
     kit.material = m.trim; for (const path of [[[inner, deep], [half, 0]], [[-half, 0], [-inner, deep]]] as P2[][]) along(kit, path, [[0, y0], [0, foot]], false); archivolt(porch, 0, yc, [[r, 0], [inner, deep]], 6, foot); kit.quad(v3(-half, y0, 0), v3(half, y0, 0), v3(inner, y0, deep), v3(-inner, y0, deep), UP);
+    // the arch springs wider than the jambs stand: the ledge between the two
+    for (const s of [-1, 1]) kit.tri(v3(s * half, foot, 0), v3(s * r, foot, 0), v3(s * inner, foot, deep), UP);
     kit.material = back; porch.fill({ u: 0, half: inner, y0, spring: yc, rise: inner }, deep, 6);
   }
   kit.material = 'dark'; porch.panel(-0.93, 0.93, 0, 3.2, -1.95); kit.material = m.high; porch.block(-PORCH - 0.03, PORCH + 0.03, 8.4, 9.17, 0, 0.42);

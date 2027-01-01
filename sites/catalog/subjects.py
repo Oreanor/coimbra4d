@@ -223,7 +223,7 @@ def geography(path, title, ids, kind, city_share=0):
             route = norm(Path(path).parent.name)
             if explicit(route) in (['coimbra'],['conimbriga']):
                 return explicit(route), 'Место в названии сохранённой страницы · проверить'
-    if '/cmc/evidence/' in path:return ['coimbra'], 'Муниципальная опись CMC'
+    if '/cmc/evidence/' in path or '/documents/cmc/' in path:return ['coimbra'], 'Муниципальная опись CMC'
     if stem.startswith('barata-1861-breve-memoria'):return ['coimbra','conimbriga'], 'Опись BNP и выписка'
     if stem.startswith('de-man-tente-2014-estudos-ceramica'):return ['mixed'], 'Сборник · север и центр Португалии'
     if path.startswith('coimbra-timeline/castle/'):return ['coimbra'], 'Досье замка Коимбры'

@@ -24,6 +24,12 @@ export function morenoPlot(h:House):House {
     return {...h,front:{...h.front,bare:true,plinth:'white',low:'white',profile:{eaves:21.52,ridge:24.48,fullDepth:true,measured:{
       outline:h.outline,roof:{slopes:[[.0882,-.4507,25.94726],[-.0398,.3222,23.31326]],groups:[[0,1]]}
     }}}};
+  // 3394: one long slope down to the lane from the wall of the tall neighbour, 96 of 110
+  // points within 0.3 m, and a small hip over the street front. CMC 2021 and 2024 show the same.
+  if (h.seed===1985058586 && a[0]===-398 && h.front?.ground==='wsd' && h.front.profile && !h.front.profile.measured)
+    return {...h,front:{...h.front,profile:{...h.front.profile,fullDepth:true,measured:{
+      outline:h.outline,roof:{slopes:[[.248,-.191,27.06],[.288,.306,24.95]],groups:[[0,1]]}
+    }}}};
   if (h.front) return h;
   const x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z);
   const local=(u:number,v:number):P=>[a[0]+(x*u+z*v)/l,a[1]+(z*u-x*v)/l];

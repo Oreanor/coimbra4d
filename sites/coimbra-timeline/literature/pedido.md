@@ -6,12 +6,7 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 
 ## Obras que não conseguimos consultar
 
-- [ ] António de Vasconcelos, Escritos Vários relativos à Universidade Dionisiana, vol. I — Os Colégios Universitários de Coimbra (fundados de 1539 a 1779), pp. 155–295 (reed. 1987), 1938, 1987
-- [ ] vários autores, Monumentos 25 (temos o índice, faltam as pp. 10–185 e a bibliografia a partir da p. 186), 2006
-- [ ] Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal, II, Cidade de Coimbra (repetir a p. 116, continuar a partir da p. 124 e da estampa CLXI, incluir índices e mapas), 1947
-- [ ] Planta do bairro das olarias, Coimbra, 1810-1820, 1810-1820
 - [ ] Pedro C. Carvalho, O Forum de Aeminium, 1998
-- [ ] Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology, 2026 (https://doi.org/10.1080/14614103.2026.2661427)
 - [ ] Helena Catarino, Notas sobre o período islâmico na Marca Inferior (Tagr al-Gharbí) e as escavações na Universidade de Coimbra. In: Muçulmanos e Cristãos entre o Tejo e o Douro, 195-214, 2005
 - [ ] Helena Catarino, Sónia Filipe, A «História tal qual se faz» no Pátio da Universidade de Coimbra: apresentação sumária dos vestígios de época romana, 49-63, 2003
 - [ ] Raquel Santos, Testemunhos Arqueológicos. Relatório do Gabinete de Arqueologia, Arte e História, Câmara Municipal de Coimbra, 2006
@@ -36,7 +31,6 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - [ ] Gil, Catarino (org.), Os revestimentos e os acabamentos do Centro Histórico de Coimbra, 2017
 - [ ] Maria Helena da Cruz Coelho, João Cunha Matos, O Convento velho de S. Domingos de Coimbra, 1986
 - [ ] Barros, As Pontes de Santa Clara, 1996
-- [ ] Adília Alarcão, De Paço a Museu: um edifício singular, 2018
 - [ ] Milton Pedro Dias Pacheco, Por detrás de um Museu. O Paço Episcopal de Coimbra: história e memória (dissertação de mestrado, FLUC), 2009
 - [ ] Ilídio Silva, Princípio, fundação, união, reformação e progresso. O discurso dos Cónegos Regrantes de Santo Agostinho portugueses na arquitetura cenobítica (1128-1834) (tese, Universidade do Minho), 2021
 - [ ] Manuel Luís Real, A arte românica de Coimbra: novos dados, novas hipóteses (dissertação de licenciatura, FLUP), 1974
@@ -46,6 +40,7 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - [ ] Dolores Serrano-Niza, trabalhos sobre o vestuário andalusino (título a confirmar)
 - [ ] Maria Filomena Lopes de Barros, trabalhos sobre leis contra o vestuário mourisco, incluindo as cortes de 1472 (título a confirmar)
 - [ ] Pedro José Garcia do Nascimento Graveto, A Zona Histórica de Coimbra enquanto património: permanências e transformações (FAUP), 2005 (https://discovery.up.pt/discovery/fulldisplay?docid=alma990001042270108801&context=L&vid=351PUCS_INST:UPorto&lang=pt1)
+- [ ] Santiago Faria, Etienne de Gröer urbaniste à la ville de Coimbra, 2001 (https://theses.fr/2001PA010558)
 - [ ] Artur Côrte-Real (ed.), Mosteiro de Santa Clara de Coimbra: do convento à ruína, 2009
 - [ ] J. M. O. Lemos, Fontes e Chafarizes de Coimbra, 2004
 - [ ] Pedro Dias, obra de 1982 sobre Santa Cruz (título a confirmar); com J. E. Reis Coutinho, Memórias de Santa Cruz (2003), 1982, 2003
@@ -192,6 +187,9 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Walter Rossa, DiverCidade: urbanografia do espaço de Coimbra até ao estabelecimento definitivo da Universidade (tese), 2001
 - Jorge de Alarcão, Coimbra no século XVII. Figuras e factos memorandos, 2024
 - Rui Pedro Lobo, Os Colégios de Jesus, das Artes e de S. Jerónimo. Evolução e transformação no espaço urbano, 1999
+- António de Vasconcelos, Escritos Vários relativos à Universidade Dionisiana, vol. I — Os Colégios Universitários de Coimbra (fundados de 1539 a 1779), pp. 155–295 (reed. 1987), 1938, 1987
+- vários autores, Monumentos 25, 2006
+- Vergílio Correia, A. Nogueira Gonçalves, Inventário Artístico de Portugal: Cidade de Coimbra, 1947
 - Ricardo Costeira da Silva, artigo sobre o bairro de oficinas a poente do fórum de Aeminium, Conimbriga 50, 2011
 - Jorge de Alarcão, As Pontes de Coimbra que se afogaram no rio (Ordem dos Engenheiros, ISBN 978-989-8152-08-4), 2012
 - Maria de Lurdes Craveiro, A Porta Especiosa, 2005
@@ -218,11 +216,14 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - António Ginja, Edifício na Rua do Norte n.º 25 a 27, Coimbra: relatório dos trabalhos arqueológicos, 2023
 - Mónica Ginja, Edifício n.º 10 na Avenida Fernão de Magalhães, Coimbra: trabalhos arqueológicos, relatório final (MUNIS)
 - João Alves da Cunha, Igreja de São José, Coimbra: história da sua construção, Lusitania Sacra 39, pp. 269-302, 2019
+- Planta do bairro das olarias, Coimbra, 1810-1820, 1810-1820
+- Adília Alarcão, De Paço a Museu: um edifício singular, 2018
 - Milton Pedro Dias Pacheco, «Nos Paaços que fforom de Dom Gil Bispo»: a residência episcopal de Coimbra nos inícios do século XV. Actas do 3.º Congresso Internacional Casa Nobre, pp. 864-880, 2013
 - Cyrille Aillet, El monasterio de Lorvão y los confines de la Beira (siglos IX-XII), Studia Historica. Historia Medieval 27, 71-95, 2009
 - Manuel Luís Real, A presúria de «Uilla Coua» e as origens do Mosteiro de Lorvão, Medievalista 32, 2022
 - António Rei, Cronologia do Gharb al-Andalus (711-1250), IEM
 - Jorge Pinho, Susana Henriques, Was There a Pre-Roman Occupation in Coimbra, Portugal? The Contribution of Rua Fernandes Thomaz, 72-74, Heritage 2(1), 184-206, 2019
+- Cleia Detry, Alice Toso, Ricardo Costeira da Silva, Animal Remains from Aeminium (Coimbra, Portugal): A Diachronic View from the Roman to the Modern Period, Environmental Archaeology, 2026
 - Paulo Manuel Quintas de Almeida Fernandes, Matéria das Astúrias. Ritmos e realizações da expansão asturiano-leonesa no actual centro de Portugal, séculos VIII-X (tese, UC, 10316/32275), 2016
 - Adriaan De Man, Catarina Tente (coords.), Estudos de Cerâmica Medieval. O Norte e Centro de Portugal, séculos IX a XII, 2014
 - Rui Morais, South Gaulish Terra Sigillata Found in Bracara Augusta (North Portugal), 2021
@@ -661,3 +662,81 @@ Estamos a fazer uma reconstituição digital da cidade de Coimbra em nove moment
 - Ibn ʿIdhārī, ed. Bashshār ʿAwwād Maʿrūf, Maḥmūd Bashshār ʿAwwād, al-Bayān al-mughrib, vol. 2, 2013
 - Ibn ʿIdhārī, ed. Bashshār ʿAwwād Maʿrūf, Maḥmūd Bashshār ʿAwwād, al-Bayān al-mughrib, vol. 3, 2013
 - Peter Bartlett, Andrew Oddy, Cécile Morrisson, The Byzantine gold coinage of Spania (Justinian I to Heraclius), 2011
+- Pedro Vasco de Melo Martins, Recontextualização dos vestígios arqueológicos do forum de Coimbra, 2023
+- Rúben Mendes, Raquel Santos, Carmen Pereira, Ricardo Costeira da Silva, Sítio do Antigo (Torre de Vilela, Coimbra): uma possível villa suburbana de Aeminium, 2023
+- O Arqueólogo Português · José Rodrigues Marinho e outros, O Arqueólogo Português, série V, volume 2, 2012
+- Museu de Lamego, Casa da Corredoura: fotografia da família Perfeito de Magalhães e Menezes, 2022
+- Pedro Santos, Ana Moreira, Isabel Oliveira, Luísa Baeta, Rui Pires, Ciclo de Fotografia 2017 do Museu de Lamego: museu em 100 imagens, 2017
+- Luís Carlos Rebelo Trindade, Nota de remessa de estampas do Museo Español de Antigüedades, 24 de março de 1881, 1881
+- Catarina Pereira Pires, O Laboratório Chimico da Universidade de Coimbra: interpretação histórica de um espaço de ensino e divulgação da Ciência, 2006
+- Arquivo da Universidade de Coimbra, Inventário do Arquivo do Governo Civil de Coimbra, 1996
+- Ludovina Cartaxo Capelo, Inventário do Arquivo da Provedoria da Comarca de Coimbra
+- José Pessoa, Georgina Pinto Pessoa, Manuela Vaquero, Viagem ao Oriente no século XIX, 2014
+- Museu de Lamego, Caminhos do ferro e da prata: Linhas do Douro e do Minho. 27 fototipias de Emílio Biel, 1887, 2013
+- José Pessoa, Georgina Pessoa, Luís Sebastian, Manuela Vaquero, Memórias de Timor em Lamego, 2015
+- Resistência, Resistência, Coimbra, n.os 182–194, 1896, 1896
+- José Pessoa, Museu de Lamego, INventa MUSEU 07: Coleção Fotografia Família Mascarenhas Gaivão, 2018
+- Manuel Carvalho Matias, Remoção de Grafitis: Sé Velha, 2013
+- Lee Fontanella, Charles Thurston Thompson and his Portuguese Project: the Real World Understood as Material for Exhibition, 2022
+- A Farça, A Farça, n.º 5, 13 de março de 1910, 1910
+- João Pardal, Lúcio Cunha, Alexandre Oliveira Tavares, Impactos das grandes cheias do rio Mondego na região de Coimbra - uma resenha histórica, 2022
+- Dulce O. Amarante dos Santos, A domus infirmorum do mosteiro de Santa Cruz de Coimbra e o acolhimento no hospital São Nicolau (Portugal, séculos XII-XIII), 2015
+- Alice Tavares, Fernando Rocha, Ana Fragata, A. Costa, M. Oliveira, Comprehensive Overview and New Research on Carbonate Rocks of the Sé Velha Cathedral in Coimbra, Portugal, 2024
+- David Martín Freire-Lista, F. Figueiredo, Henriques, Ançã Limestone, an IUGS Heritage Stone in the UNESCO World Heritage Site “University of Coimbra – Alta and Sofia” of Portugal, 2026
+- Maria Helena da Cruz Coelho, Maria Amélia Álvaro de Campos, Urban Players with Rural Interests. The Craftsmen of Coimbra and the Study of their Property in the Late Middle Ages, 2025
+- Susana Coentro, Mario Bandiera, Umberto Veronesi, et al., Technological Diversity in Portuguese Faience: An Archaeometric Study of Tin-Glazed Ceramics from the Monastery of Santa Clara-a-Velha (Coimbra, Portugal), 2026
+- Henrique Leitão, Samuel Gessner, Euclid in tiles: the mathematical azulejos of the Jesuit college in Coimbra, 2014
+- Ulisses F. Marques, Sónia Filipe, Helena Catarino, Bernardo A. Nogueira, Rui Fausto, Identification of Pigments in Archaeological Ceramic and Stone Artefacts from Late Antiquity, Islamic Period and Modern Age by Raman Spectroscopy (U. Coimbra Collection), 2024
+- Ana P. Carvalho, Maria F. Vaz, Marta M. Ferreira, João Pires, Gilded Wood from the Organ of the Church of Santa Cruz (Coimbra), 2008
+- Miguel Metelo de Seixas, Heraldry in the convent of Lorvão: sacred space, liturgy, and memory, 2025
+- ICOMOS, Evaluation of nomination No 1387: University of Coimbra – Alta and Sofia, 2013
+- Sandra M. G. Pinto, O licenciamento dos estabelecimentos insalubres, incómodos ou perigosos no século XIX e as plantas dos processos do distrito de Coimbra, 2018
+- Maria de Lurdes Craveiro, A loggia ou o espaço arquitetónico esculpido no Paço Episcopal de Coimbra, 2021
+- Gabriel Pereira, Tondi, mísulas e medalhões: o coro-alto do Mosteiro de Santa Cruz de Coimbra, 2021
+- Rui Lobo, As abóbadas de caixotões na arquitetura portuguesa do século XVI e o contributo de João de Ruão, 2020
+- Maria de Lurdes Craveiro, Jean de Rouen architect. The dome as reason and science in devotional construction, 2020
+- Joana Antunes, From pleasure to disgust. The grotesque in the oeuvre of João de Ruão, 2020
+- Carla Alexandra Gonçalves, A oficina de João de Ruão: os escultores, a relação oficinal e a gestão do trabalho, 2020
+- Nuno Silva, Ourivesaria em pedra. João de Ruão e a produção em metal precioso. 1530-1580, 2020
+- Rafael Moreira, Jean de Rouen et l’architecture militaire, 2020
+- João Pedro Cardoso Gomes da Costa, O edifício da Biblioteca Geral da Universidade de Coimbra (1936-1956), 2016
+- Pedro Miguel Ferrão, A Casa da Livraria da Universidade de Coimbra ao tempo de D. João V, 2016
+- Giuseppina Raggi, À conquista da sabedoria. A pintura de quadratura e o programa iconográfico da Biblioteca Joanina, 2018
+- Maria José Otão Silva Pereira, Maria de Fátima Bogalho, As Bibliotecas dos Conventos Extintos: para uma reconstituição da Livraria do Colégio de Santo António da Pedreira, 2019
+- Gracinda Guedes, O Convento de Santa Teresa de Jesus de Coimbra: inventário do acervo documental, 2013
+- Miguel Ângelo Portela da Silva Caetano, A atividade artística do ensamblador Francisco Gonçalves Pombo na diocese de Coimbra, 2020
+- Adélia Nunes, João Pinho, Nuno Ganho, O «Ciclone» de fevereiro de 1941: análise histórica e geográfica dos seus efeitos no município de Coimbra, 2012
+- Marisa das Neves Henriques, Noite da Geografia em Coimbra. Na rota das cheias históricas na Baixa de Coimbra, 2024
+- Fernando Rebelo, Risco e crise nas inundações rápidas em espaço urbano. Alguns exemplos portugueses analisados a diferentes escalas, 1997
+- Ana Margarida Dias da Silva, Beati mortui qui in Domino moriuntur. Atitudes perante a morte e locais de sepultura dos irmãos franciscanos seculares da cidade de Coimbra (1707-1785), 2016
+- José Luís dos Santos Barbosa, O abastecimento de carne e sal em Coimbra: os contratos de obrigação da câmara municipal (1641-1721), 2019
+- Carolina Coelho, In search of modernist adaptability: a systematic approach for discussing the adaptive reuse potential of José Falcão School, 2018
+- Gonçalo Canto Moniz, Paulo Providência, Michel Melenhorst, 2nd Reuse of Modernist Buildings Workshop: Coimbra Modern City today: from functional buildings to community spaces, 2018
+- R. Vicente, J. A. R. Mendes da Silva, H. Varum, Caracterização das alvenarias dos edifícios da Baixa de Coimbra. As suas anomalias típicas, 2006
+- Romeu Vicente, J. A. Raimundo Mendes da Silva, Humberto Varum, Patologia do edificado antigo. Anomalias dos edifícios antigos da Baixa de Coimbra, 2009
+- R. Vicente, S. Parodi, S. Lagomarsino, H. Varum, J. A. R. Mendes da Silva, Seismic vulnerability assessment, damage scenarios and loss estimation. Case study of the old city centre of Coimbra, Portugal, 2008
+- M. Loren-Méndez, M. García-Casasola, D. Galán-Caro, Cultural assessment as the meeting point in the dialogue between heritage studies and architectural practice. The adaptive reuse of Trinity College, Coimbra (Portugal), 2024
+- J. Mascarenhas, L. Belgas, E. Vinhas, F. G. Branco, The narrow mausolea at Conchada Cemetery as part of Portuguese and European architectural heritage, 2022
+- S. Coentro, R. A. A. Trindade, J. Mirão, et al., Hispano-Moresque ceramic tiles from the Monastery of Santa Clara-a-Velha (Coimbra, Portugal), 2014
+- Filipe Miguel de Andrade Campos, A Irmandade de São Tomás de Vila Nova da cidade de Coimbra (1687-1707), 2025
+- Carme López Calderón, Los mecanismos de la emblemática en Portugal: el camino al Cielo a través de los azulejos de la Igreja de São Salvador de Coimbra, 2020
+- Franklin Pereira, Gilt leather/guadameci in Coimbra – comments on documents of the 12th and 16th centuries, 2012
+- Guilhermina Mota, Os ministros da Ordem Terceira de S. Francisco de Coimbra no século XVIII: perfil social, famílias, redes de poder, 2018
+- Maria Antónia Lopes, Mujeres urbanas y trabajo autónomo en la edad moderna portuguesa (Coimbra, 1500-1834), 2023
+- Maria Helena da Cruz Coelho, O Studium medieval português: singularidades de um caso periférico, 2018
+- João Soalheiro, Censual da Diocese de Coimbra, século XIV. ANTT, Ordem de Cristo/Convento de Tomar, liv. 264, 2006
+- José Marques, Frei Luís de Montóia e Diogo de Castilho na construção do Colégio da Graça de Coimbra, segundo o «Libro das obras del Collegio», 2009
+- José Adriano de Freitas Carvalho, Os recebimentos de relíquias em S. Roque (Lisboa 1588) e em Santa Cruz (Coimbra 1595). Relíquias e espiritualidade. E alguma ideologia, 2001
+- Diana Gonçalves dos Santos, Azulejaria de fabrico coimbrão (1699-1801). Artífices e artistas. Cronologia. Iconografia. Volume 2, corpo documental, 2014
+- Joana Maia de Matos, Práticas de intervenção no património edificado em Portugal. O exemplo da «Alta de Coimbra», 2009
+- José Cabral Dias, A Avenida de Sta. Cruz, em Coimbra: entre a modernidade e a nostalgia, 2015
+- Maria Leonor Botelho, A historiografia da arquitectura da época românica em Portugal (1870-2010). Volume I, 2010
+- Maria Leonor Botelho, A historiografia da arquitectura da época românica em Portugal (1870-2010). Volume II, 2010
+- Matilde de Sá-Dantas Pinto Leite, «Fragmentos das Chronicas de Santa Cruz de Coimbra». Recuperação e reconstrução da memória medieval num códice seiscentista, 2024
+- Autor não indicado, Os colégios e a universidade de Santa Cruz de Coimbra, 1528-1547, 2001
+- Diana Gonçalves dos Santos, Azulejaria de fabrico coimbrão (1699-1801). Artífices e artistas. Cronologia. Iconografia. Volume 1, 2014
+- Diana Gonçalves dos Santos, Azulejaria de fabrico coimbrão (1699-1801). Artífices e artistas. Cronologia. Iconografia. Volume 3, catálogo, 2014
+- Diana Gonçalves dos Santos, Azulejaria dos séculos XVII e XVIII na arquitectura dos colégios das ordens religiosas em Coimbra. Volume 1, 2007
+- Diana Gonçalves dos Santos, Azulejaria dos séculos XVII e XVIII na arquitectura dos colégios das ordens religiosas em Coimbra. Volume 2, fontes, 2007
+- Maria João Ramos, Identidade e memória: o bairro económico de Celas, Coimbra, 2018
+- António Augusto da Costa Simões, Hospitaes da Universidade de Coimbra. Projecto de reconstrucção do Hospital do Collegio das Artes, 1869

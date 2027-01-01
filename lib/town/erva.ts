@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel, RoofPlane } from './city.ts';
 import type { MeshKit } from './build.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
@@ -42,7 +43,7 @@ export function ervaPlot(h: House): House {
           {ring:rect(10.24,4.27,.93,.62),plane:[0,0,37.65],chimney:true},
         ]}}}}};
   }
-  if (h.seed!==184515369 || a[0]!==-414.9 || h.floor!==19.49 || h.lidar?.eaves!==27.3 ||
+  if (h.seed!==184515369 || a[0]!==-414.9 || !onFloor(h,19.49) || h.lidar?.eaves!==27.3 ||
       h.lidar.parts || h.lidar.compound || h.lidar.planes || h.front || r.length!==4) return h;
   const p=at(2.46,5.07),q=at(9.49,5.07),j=at(9.49,13.55);
   const main=[p,q,j,at(2.02,10.38)];

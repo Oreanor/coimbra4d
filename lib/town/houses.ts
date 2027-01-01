@@ -1,6 +1,10 @@
+import { FLOOR_SLACK, ROUNDED, onFloor } from './sameFloor.ts';
+import { REAR_EAVES } from './rearEaves.ts';
 import { inRing } from '../../src/geometry/planar.ts';
 import { travessaVelha, velhaAttic } from './travessaVelha112.ts';
 import { maioAttic, maioPlot } from './maio120.ts';
+import { maio1934, maio1934Plot } from './maio1934.ts';
+import { like1934 } from './like1934.ts';
 import { cabreiraAttic, cabreiraRear } from './cabreira44.ts';
 import { across, courtyardBase, houseLook, pick, STAIR } from '../architecture/builders.ts';
 import { bayAt, facadeBays } from '../architecture/styles.ts';
@@ -25,6 +29,8 @@ import { privatePlan } from './altaPrivate.ts';
 import { privateEntry } from './altaPrivateMesh.ts';
 import { ferreiraRear, ferreiraTerrace } from './ferreiraBorges.ts';
 import { chiadoFront, chiadoNeighbour } from './chiado.ts';
+import { bankFront, bankLook } from './borgesBank.ts';
+import { borgesYard, yardBeside } from './borgesYard.ts';
 import { cornerGable, cornerLook, openEaves } from './borgesCorner.ts';
 import { navarroDetails, navarroWing } from './navarro.ts';
 import { largoBalcony, largoDetails, largoPlot } from './largoPortagem.ts';
@@ -32,6 +38,19 @@ import { baixoFront, baixoPark, baixoPlot } from './baixo.ts';
 import { bastosPina, isBastosPina } from './bastosPina.ts';
 import { isRaulLino, raulLino } from './raulLino.ts';
 import { casaDaNau, isCasaDaNau } from './casaDaNau.ts';
+import { withRoofDetails } from './roofDetails.ts';
+import { between, drawEaveCornice, drawEaveLips, eaveLips, freeWalls } from './eaveLips.ts';
+import { alongSides, drawRoofCaps, roofSeams } from './roofCaps.ts';
+import { carriesOn, layTiles } from './roofTiles.ts';
+import { footbridge, isFootbridge, withUndercroft } from './undercroft.ts';
+import { fabricaMiranda, isFabricaMiranda } from './fabricaMiranda.ts';
+import { fabricaIdeal, isFabricaIdeal } from './fabricaIdeal.ts';
+import { isWaterTower, waterTower } from './waterTower.ts';
+import { casaLimas, isCasaLimas } from './casaLimas.ts';
+import { vilaMarini, isVilaMarini } from './vilaMarini.ts';
+import { manutencaoOld, isManutencaoOld } from './manutencaoMilitar.ts';
+import { correiosMores, isCorreiosMores } from './correiosMores.ts';
+import { CORREIOS_COURT, CORREIOS_NEXT } from './correiosLevels.ts';
 import { drawInesCanopy, inesCanopy, inesCover, inesFront, inesPlot } from './ines.ts';
 import { simaoCourt, simaoPlot, simaoStacks } from './simao.ts';
 import { loucaHall, loucaPlot, loucaShopRoof, loucaSquare, loucaLantern } from './louca.ts';
@@ -40,6 +59,7 @@ import { almedinaLook, almedinaTrim } from './arcoAlmedina.ts';
 import { quebraLantern, quebraLook } from './quebraCostas.ts';
 import { velhaCorner } from './velhaCorner.ts';
 import { cabidoLook, cabidoOculi } from './cabido.ts';
+import { cabidoPlot, cabidoTerrace, cabidoWing } from './cabidoPlots.ts';
 import { carquejaLook } from './carqueja.ts';
 import { couracaLook, drawCourt13 } from './couraca.ts';
 import { arcoGarden, arcoPlot } from './arcoTraicao.ts';
@@ -59,10 +79,57 @@ import { matematicaDress, matematicaReturn } from './travessaMatematica.ts';
 import { trindadeLook, trindadeRail, trindadeTrim } from './trindadeLane.ts';
 import { cristovao, cristovaoStreet } from './cristovao.ts';
 import { ilha } from './ilha.ts';
-import { ilhaParts, ilhaRoof } from './ilhaRoofs.ts';
+import { flores483 } from './flores483.ts';
+import { castro479, castro479House } from './castro479.ts';
+import { manuel512, manuel512House } from './manuel512.ts';
+import { mendes518, mendes518House } from './mendes518.ts';
+import { pais520, pais520House } from './pais520.ts';
+import { hotelCanopy, isHotelCanopy, machado529, machado529House } from './machado529.ts';
+import { forno534, forno534House, isForno534Open } from './forno534.ts';
+import { constantino535, constantino535House } from './constantino535.ts';
+import { isYardGate, venancio545, venancio545House, yardGate } from './venancio545.ts';
+import { gardenWalls } from './gardens1149.ts';
+import { isTerrace551, nova551, nova551House, terrace551 } from './novaAlmeida551.ts';
+import { lane552, lane552House } from './milagreLane552.ts';
+import { campos559, campos559House } from './camposContente559.ts';
+import { saragoca510, saragoca510House } from './saragoca510.ts';
+import { montarroio506, montarroio506House } from './montarroio506.ts';
+import { carrington524, carrington524House } from './carrington524.ts';
+import { aveiro546, aveiro546House } from './aveiro546.ts';
+import { infante550, infante550House } from './infante550.ts';
+import { herculano561, herculano561House } from './herculano561.ts';
+import { morDias519, morDias519House } from './morDias519.ts';
+import { milagre547, milagre547House } from './milagre547.ts';
+import { beira548, beira548House } from './beira548.ts';
+import { rosas568, rosas568House } from './rosas568.ts';
+import { dias517, dias517House } from './dias517.ts';
+import { raposo525, raposo525House } from './raposo525.ts';
+import { azevedo601, azevedo601House } from './azevedo601.ts';
+import { herculano560, herculano560House } from './herculano560.ts';
+import { urbano574, urbano574House } from './urbano574.ts';
+import { henriques621, henriques621House } from './henriques621.ts';
+import { particular507, particular507House } from './particular507.ts';
+import { vieira523, vieira523Attics, vieira523House } from './vieira523.ts';
+import { carrington526, carrington526House } from './carrington526.ts';
+import { lopes531, lopes531House } from './lopes531.ts';
+import { nova564, nova564House } from './nova564.ts';
+import { almeida562, almeida562House } from './almeida562.ts';
+import { almeida562East, almeida562EastHouse } from './almeida562East.ts';
+import { almeida562Far, almeida562FarHouse } from './almeida562Far.ts';
+import { almeida562Yards, almeida562YardsHouse } from './almeida562Yards.ts';
+import { saragoca537, saragoca537House } from './saragoca537.ts';
+import { bandeira540, bandeira540House } from './bandeira540.ts';
+import { bandeira544, bandeira544House } from './bandeira544.ts';
+import { figueiraFoz538, figueiraFoz538House } from './figueiraFoz538.ts';
+import { almeida549, almeida549House } from './almeida549.ts';
+import { almeida566, almeida566House } from './almeida566.ts';
+import { almeida604, almeida604House } from './almeida604.ts';
+import { ribelaRoof } from './ribelaRoofs.ts';
+import { avenida496House, avenida496Wing } from './avenida496.ts';
+import { ilhaParts, ilhaRoof, ilhaStreet } from './ilhaRoofs.ts';
 import { isNeiva, neivaFront } from './neiva.ts';
-import { coutinhos, coutinhosCourt, coutinhosParts, coutinhosWing } from './coutinhos.ts';
-import { moreira } from './moreira.ts';
+import { COSTA_LOBO, coutinhos, coutinhosCourt, coutinhosParts, coutinhosPortals, coutinhosWing } from './coutinhos.ts';
+import { moreira, moreiraPlot } from './moreira.ts';
 import { couracaBeco, portagemLower, portagemPlot } from './couracaBeco.ts';
 import { becoPedreira } from './becoPedreira.ts';
 import { v3, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
@@ -77,6 +144,15 @@ import { morenoPlot, santaJustaTrim } from './morenoRoofs.ts';
 import { couracaSouth } from './couracaSouth.ts';
 import { ivoPlot } from './ivoRoofs.ts';
 import { martinsPlot } from './martinsRoofs.ts';
+import { padeirasPlot } from './padeirasRoofs.ts';
+import { sofiaPlot } from './sofiaRoofs.ts';
+import { corpoFront, corpoGable, corpoPlot, corpoVeranda } from './corpoRoofs.ts';
+import { sofia87, sofia87Look, sofia87Rails } from './sofia87.ts';
+import { storeys476, storeys476Look, storeys476Rails } from './storeys476.ts';
+import { aguiarHouses } from './aguiarHouses.ts';
+import { parreirasEnd, parreirasRow, parreirasYards } from './parreirasRow.ts';
+import { lowerMiddles } from './lowerMiddles.ts';
+import { parreirasBows, parreirasLook, parreirasPlot } from './parreirasBows.ts';
 import { loureiroSurvey } from './loureiroSurvey.ts';
 import { marmeleiroPlot } from './marmeleiro.ts';
 import { regrasPlot } from './regras.ts';
@@ -86,19 +162,67 @@ import { cruzesPlot } from './cruzes.ts';
 import { olaioGate, olaioPlot } from './olaio.ts';
 import { esteirinhasLook, esteirinhasPlot } from './esteirinhas.ts';
 import { isMercadoLanding, mercadoLanding } from './mercadoLanding.ts';
+import { isOliveiraSolar, oliveiraSolar } from './oliveiraMatosSolar.ts';
+import { casaArteNova } from './oliveiraMatos1873.ts';
 import { boaVistaPlot, boaVistaTrim } from './boaVistaRoofs.ts';
 import { fernandesPlot } from './fernandesTomas.ts';
+import { fernandesRest, manuelineOpening, manuelineFront, TRABUQUETE, TRABUQUETE_BASE, TRABUQUETE_AVENTAL } from './fernandes176.ts';
+import { fangasFront } from './fangas1144.ts';
 import { cristovaoPlot } from './becoCristovao92.ts';
 import { galaPlot } from './gala28Roofs.ts';
 import { carmoPlot } from './carmo36Roofs.ts';
+import { carmo505, carmo505House } from './carmo505.ts';
+import { erva1934, erva1934Plot } from './erva1055.ts';
+import { saoJoao1934, saoJoao1934Plot } from './saoJoao1078.ts';
+import { arnadoTerraces, ruao514, ruao514House } from './ruao514.ts';
+import { rosaFalcao530, rosaFalcao530House } from './rosaFalcao530.ts';
+import { antero555, antero555House } from './antero555.ts';
+import { queiros596, queiros596House } from './queiros596.ts';
+import { trindade609, trindade609House } from './trindade609.ts';
+import { campos607, campos607House } from './campos607.ts';
+import { manga1058, manga1058House } from './manga1058.ts';
+import { justa508, justa508House } from './justa508.ts';
+import { junqueiro533House } from './junqueiro533.ts';
+import { afonso584House } from './afonso584.ts';
+import { afonso584 } from './afonsoFronts584.ts';
+import { nicolau569House } from './nicolau569.ts';
+import { nicolau569 } from './nicolauFronts569.ts';
+import { valadim583House } from './valadim583.ts';
+import { valadim583 } from './valadimFronts583.ts';
+import { junqueiro533 } from './junqueiroFronts533.ts';
+import { river528House } from './river528.ts';
+import { castroPlot } from './castro32Roofs.ts';
+import { castro504Plot, castro504Terrace } from './castro504.ts';
+import { vascoPlot, vascoTrim } from './vasco522.ts';
+import { sousaPlot, sousaTrim } from './sousa511.ts';
+import { coelhoStair, coelhoTrim } from './coelho521Trim.ts';
+import { vasco536Trim, vascoLow, vascoWing } from './vasco536.ts';
+import { junqueiroTrim, junqueiroWing } from './junqueiro543.ts';
+import { coelhoPlot } from './coelho521.ts';
+import { floresPlot } from './flores76Roofs.ts';
+import { magalhaesPlot } from './magalhaes20Roofs.ts';
 import { magalhaesNorth } from './magalhaes20.ts';
-import { largoSePlot } from './largoSe180.ts';
+import { isVelhaLow, largoSePlot, velhaCourt } from './largoSe180.ts';
 import { granjoPlot } from './granjo140.ts';
 import { martasPlot, martasTrim } from './martas.ts';
+import { martasNorthPlot, martasNorthTrim } from './martasNorth.ts';
+import { feitoria1442 } from './feitoria1442.ts';
+import { arnadoPlot, arnadoRuin, arnadoTrim, isArnadoRuin } from './arnado542.ts';
+import { isRiverShed, riverPlot, riverSheds, riverTrim } from './riverSheds527.ts';
+import { inglesaHall, inglesaPlot, inglesaTrim, isInglesaHall } from './inglesa539.ts';
+import { republica570, republicaPlot } from './republica570.ts';
+import { garrett590, garrettPlot } from './garrett590.ts';
+import { tomar585, tomarPlot } from './tomar585.ts';
+import { setBack1162 } from './setBack1162.ts';
+import { madalenaTurret } from './monuments/madalena.ts';
+import { castelo573, casteloPlot } from './castelo573.ts';
+import { melo616, meloPlot } from './melo616.ts';
+import { guarda571, guardaPlot } from './guarda571.ts';
 import { addFlightVolumes, flightRoof, inquisitionLights, type Survey } from './flightRoofs.ts';
 import { streetOpenings, streetRows, streetWall } from './streetWalls.ts';
 import type { AdjoiningRoof, CompoundRoof, Ground, House, P, RoofParapet, RoofPart, RoofPlane } from './city.ts';
-import { compoundFaces, elevation as planeAt, roofFaces, roofHeight, wallProfile } from './roofPlanes.ts';
+import { eavesRun, wallHeads } from './wallHeads.ts';
+import { capsOf, compoundFaces, elevation as planeAt, roofFaces, roofHeight, wallProfile } from './roofPlanes.ts';
 import { dressed, entryAt, leafCentre, onCalcada, pavedToWall, twoFaced } from './fronts.ts';
 import { hall, isHall } from './halls.ts';
 import { courtLining, coverCourts, coverSurface } from './courts.ts';
@@ -112,6 +236,20 @@ import { SHOP_DEEP, shopShut, shopWares, type Trade } from './wares.ts';
 import { courtRange, earlyForm, yardPorch, type EarlyForm } from './earlyForms.ts';
 import { basin, coverTiles, earlyOpening, pavedCourt, plankDoor } from './earlyHouses.ts';
 import { candleShare } from './palette.ts';
+import { aventalRows, withAvental } from './avental.ts';
+import { magalhaesFront, roundedSteps } from './magalhaesFronts.ts';
+import { canoFront } from './canoFronts.ts';
+import { isShelter, shelter, voltaFront } from './voltaFronts.ts';
+import { pintoPairBays, pintoPairFront } from './pintoPairFronts.ts';
+import { magalhaes532Front } from './magalhaes532Fronts.ts';
+import { conimbriga541Front, conimbriga541Relief, coveredWay, isCoveredWay } from './conimbriga541Fronts.ts';
+import { santana605Front, santana605Relief } from './santana605Fronts.ts';
+import { sousa608Front, sousa608Relief } from './sousa608Fronts.ts';
+import { teresa615Front, teresa615Relief } from './teresa615Fronts.ts';
+import { pina600Front, pina600Relief } from './pina600Fronts.ts';
+import { deus611Front, deus611Relief } from './deus611.ts';
+import { junqueiroFront, junqueiroRelief } from './junqueiroWalls.ts';
+import { coelhoFront, coelhoRelief } from './coelho592Walls.ts';
 
 // The ordinary houses of every time, each made up from its seed: what is under the roof (floors, walls, jetty), the openings of every
 // front, floor by floor, and the roof itself. A style (roman … modern) says how a house of its time looks (`Look`); `raise` draws it at
@@ -128,11 +266,11 @@ export type Hole = {
   /** Two circular lights in the timber head above a double door. */
   roundFanlights?: boolean;
   /** Fraction of the opening covered by an external roller shutter. */
-  rollerDrop?: number;
+  rollerDrop?: number; rollerFinish?: string;
   infill?: { half: number; y0: number; y1: number; seed: number };
   frame?: string;
   clipped?: boolean;
-  grille?: 'diamond'|'grid'; crossed?: boolean;
+  grille?: 'diamond'|'grid'|'bars'; crossed?: boolean;
   shopfront?: NonNullable<NonNullable<House['front']>['shopfronts']>[number];
   ironwork?: NonNullable<NonNullable<House['front']>['balconyDetail']>[number];
   unit?: 'left'|'right'|'between';
@@ -152,22 +290,30 @@ export type Hole = {
   ventedGate?: boolean;
   squareCanopy?: boolean;
   lowTransom?: boolean;
-  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
+  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; /** A walk behind an arcade: what its floor is laid with. It runs on between the piers, so no step is set before the opening. */ walk?: string; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
 type Face = 'front' | 'back' | 'left' | 'right';
 export type Side = { f: Facade; l: number; face: Face; party: boolean; first: boolean; edge?: number;
   uncut?: { wall: Side; shift: number };
   /** it stands on a street too (House.open), and from where to where nothing stands against it */
-  open?: boolean; free?: readonly [number, number] };
+  open?: boolean; free?: readonly [number, number];
+  /** the surveyed roof lies lower than the head of this wall, or crosses it (wallHeads) */
+  under?: boolean;
+  /** an inner side over a lower level of the same building: the absolute height of what lies below */
+  above?: number };
 /** Whether a wall shows its face to a street. */
 /** From how many storeys on a house shows its rows of windows at the last level of detail too. */
 const STRIPED = 4;
 const street = (s: Side) => s.face === 'front' || !!s.open;
 type Roof = { shedBack?: boolean; flushEnd?: 0 | 2; form: 'eaves' | 'gable' | 'hip' | 'shed' | 'flat'; tile: string; /** rise over run */ pitch: number; hipEdges?: readonly number[]; over: number; under?: string; rise?: number; planes?: RoofPlane[]; compound?: CompoundRoof; parapets?: RoofParapet[] };
 export type Look = {
+  /** Storeys with stone panels under the windows, observed on this house. */
+  avental?: ReturnType<typeof aventalRows>;
   adjoiningBelow?: AdjoiningRoof[];
   lowerStoreys?: number;
   /** Absolute head of a raised street elevation above a lower annex. */
   raisedEaves?: Record<number,number>;
+  /** Height the dark strips of the far level stay under, where one eave lies lower than the rest. */
+  stripTop?: number;
   /** Several ground floor openings along one sloping frontage. */
   fitEntry?: boolean;
   early?: 100 | 650 | 1000;
@@ -182,13 +328,21 @@ export type Look = {
   /** Specific, observed features of a street elevation. */
   wallSection?: NonNullable<House['front']>['wallSection'];
   sideBase?: NonNullable<House['front']>['sides'];
+  /** The finish written for a side wall holds even where no street runs along it. */
+  paintSides?: true;
+  eavesDrop?: Record<number, number>;
+  /** The same for one storey of a stepped house, by the edge of its own outline. */
+  deckDrop?: Record<number, number>;
+  /** The same for a wing under its own roof, by the edge of the outline. */
+  wingDrop?: Record<number, number>;
+  /** More storeys of the same house stand on this one. */ carries?: boolean;
   colonnade?: NonNullable<House['front']>['colonnade'];
   paired?: readonly number[]; vents?: readonly number[];
   pediment?: NonNullable<House['front']>['pediment'];
   roofRail?: NonNullable<House['front']>['roofRail'];
   glassBay?: NonNullable<House['front']>['glassBay'];
   roofWell?: NonNullable<House['front']>['roofWell'];
-  parapetHeight?: number; screenOnly?: boolean; loggiaRails?: boolean;
+  leafFinish?: string; parapetHeight?: number; parapetPanels?: { count: number; finish: string }; blockedCorners?: number; screenOnly?: boolean; loggiaRails?: boolean; /** The rail is drawn by the front itself, farther out. */ loggiaOpen?: boolean;
   loggiaFinish?: string; loggiaCoping?: string; facingPanels?: NonNullable<House['front']>['facingPanels'];
   simpleSash?: boolean;
   topWall?: string; topProjection?: number; balconyBase?: string;
@@ -208,21 +362,31 @@ export type Look = {
   flight?: Survey;
   mansard?: NonNullable<House['front']>['mansard'];
   cornerBalconies?: NonNullable<House['front']>['cornerBalconies'];
-  shapedEnd?: NonNullable<House['front']>['shapedEnd'] & {ogee?:boolean};
+  shapedEnd?: NonNullable<House['front']>['shapedEnd'] & {ogee?:boolean}; plainHead?: readonly number[];
   tileLip?: NonNullable<House['front']>['tileLip'];
+  /** the surveyed tiles run out past the wall like those of an ordinary roof (eaveLips.ts) */ openEaves?: { outline: readonly P[]; free: NonNullable<House['eaves']> };
+  /** height of a street wall that goes on above the surveyed tiles */ frontRim?: number;
   wrapRails?: NonNullable<House['front']>['wrapRails'];
   bracedEaves?: NonNullable<House['front']>['bracedEaves'];
   gableLights?: number;
   measuredGableLight?: {edge:number; at:number; half:number; sill:number; height:number};
   streetJoinery?: boolean;
   onSteps?: boolean;
+  /** Storeys under 2.3 m, as measured (HouseFront.lowStoreys). */
+  lowStoreys?: boolean;
+  /** The storeys of a measured front add up to its eave: they are not shared out again over a usual minimum. */
+  measuredStoreys?: boolean;
   tileRows?:readonly number[];
   tiledCourse?:boolean;
   roofLights?: NonNullable<House['front']>['roofLights'];
+  /** Boards of the roof lights, when they are painted. */
+  roofLightFinish?: string;
   roofStack?: NonNullable<NonNullable<House['front']>['roofStack']> & {
     vented?: {width:number; depth:number; cap:number};
   };
   slopePanels?: RoofPart['panels'];
+  /** rows of tiles over the ridges, the hips and the open sloping edges (roofCaps.ts) */
+  roofCaps?: boolean;
   downpipes?: NonNullable<House['front']>['downpipes'];
   friezePanels?:string;
   passage?: {edge:number; left:boolean; pier:number; width:number; depth:number; head:number; steps:number};
@@ -240,7 +404,7 @@ export type Look = {
   balconyPlants?: NonNullable<House['front']>['balconyPlants'];
   roundLights?: NonNullable<House['front']>['roundLights'];
   roofBalustrade?: boolean; doubleBase?: boolean;
-  observedGable?: boolean; railFinish?: string;
+  observedGable?: boolean; railFinish?: string; casing?: NonNullable<House['front']>['casing'];
   gableTrim?: string;
   bracketCourses?: readonly number[];
   stairScreen?: number;
@@ -254,11 +418,13 @@ export type Look = {
   wall: string; /** the ground floor, where it is of something else */ low?: string; /** a band along the foot of the walls: of what, how high */ base?: readonly [string, number];
   /** round the openings: of what, how wide (0: none); how deep they lie */ band: string; wide: number; deep: number;
   /** each floor's height, the ground floor first */ floors: number[]; roof: Roof;
+  /** what a surveyed roof lower than the wall leaves of a fitted row (wallHeads) */ underRoof?: (side: Side, i: number, row: Hole[]) => Hole[];
   /** the openings of floor i in a side l long */ holes: (side: Side, i: number, l: number) => Hole[];
   /** the upper floors stand out over the street, m */ jetty?: number; posts?: string; cornice?: string; corners?: string; /** a band between the floors */ belts?: string; chimneys?: number; dormer?: boolean; frame?: string;
   /** a better house: broad bands between the floors, broad corner strips, a ledge over every window */ grand?: boolean; /** a flat strip where it meets the neighbour on its left: of what */ seam?: string;
   /** a wall besides the front that stands on a street as a face too, and what is in its storeys under the ground floor, the k-th down */ second?: (s: Side) => boolean; cellar?: (s: Side, k: number, l: number) => Hole[]; /** its storeys under the street are rooms with windows (lowerStorey), not cellars */ lower?: boolean;
-  /** what a front that is known stone by stone has besides: drawn over the wall with its openings; `levels`: the height of each floor */ front?: (f: Facade, levels: readonly number[], top: number, detail: Detail) => void;
+  /** what a front that is known stone by stone has besides: drawn over the wall with its openings; `levels`: the height of each floor; `settled`: where a height comes to lie on a wall whose eaves are lower than the top of the house, as its windows do */ front?: (f: Facade, levels: readonly number[], top: number, detail: Detail, settled?: (edge: number, v: number) => number) => void;
+  /** the same for one level of a building on several (RoofPart), drawn over the walls of that level */ wingFront?: (f: Facade, levels: readonly number[], top: number, detail: Detail) => void;
   /** a wall before the foot of the roof */ parapet?: boolean | 'front'; /** broad flat chimneys with a row of small holes, as drawn in the 1770s and 1796 */ stack?: boolean;
   /** how far the land stands over the ground floor at a place beside its walls, m */ land?: (x: number, z: number) => number;
   /** where along its front the door is that its floor was set by, and how far out steps may come before it, m */ door?: number; room?: number;
@@ -316,7 +482,7 @@ function sidesOf(kit: MeshKit, ring: readonly P[], turn: number, joined: readonl
 function balcony(f: Facade, u0: number, u1: number, y: number, out: number, kind: NonNullable<Hole['balcony']>, wall: string, stone: string, detail: Detail, finish = 'iron', apron?: string, crossed = false, turn?: Hole['turnRail'], pattern?: NonNullable<Hole['ironwork']>['pattern']) {
   const { kit } = f;
   if (kind === 'bow') {
-    const mid = (u0+u1)/2, radius = (u1-u0)/2, segments = detail ? 6 : 14;
+    const mid = (u0+u1)/2, radius = (u1-u0)/2, segments = detail ? 6 : 14, breast = pattern==='boards' ? .84 : .32; // boards: closed up to the handrail
     const arc = (i: number, h: number, inset=0) => {
       const a = i*Math.PI/segments;
       return f.at(mid-(radius-inset)*Math.cos(a), y+h, (out+0.16-inset)*Math.sin(a));
@@ -330,10 +496,10 @@ function balcony(f: Facade, u0: number, u1: number, y: number, out: number, kind
       if (!apron) kit.quad(arc(i,-0.15),arc(i+1,-0.15),arc(i+1,0),arc(i,0),normal);
       if (apron) {
         kit.material = apron;
-        kit.quad(arc(i,bottom),arc(i+1,bottom),arc(i+1,.32),arc(i,.32),normal);
-        kit.quad(arc(i,.32,.09),arc(i+1,.32,.09),arc(i+1,0,.09),arc(i,0,.09),normal.clone().negate());
-        kit.quad(arc(i,.32),arc(i+1,.32),arc(i+1,.32,.09),arc(i,.32,.09),UP);
-        if (!detail) {
+        kit.quad(arc(i,bottom),arc(i+1,bottom),arc(i+1,breast),arc(i,breast),normal);
+        kit.quad(arc(i,breast,.09),arc(i+1,breast,.09),arc(i+1,0,.09),arc(i,0,.09),normal.clone().negate());
+        kit.quad(arc(i,breast),arc(i+1,breast),arc(i+1,breast,.09),arc(i,breast,.09),UP);
+        if (!detail && breast<.5) {
           kit.material = finish;
           for (const h of [.53,.74]) kit.beam(arc(i,h,.04),arc(i+1,h,.04),.035,.04,UP);
         }
@@ -349,6 +515,16 @@ function balcony(f: Facade, u0: number, u1: number, y: number, out: number, kind
   if(kind==='iron' && pattern==='lattice')return trindadeRail(f,u0,u1,y,out,detail);
   kit.material = kind === 'timber' ? 'timber' : stone; f.block(u0, u1, y - 0.14, y, 0, out);
   if (kind === 'solid') { kit.material = wall; f.block(u0, u1, y, y + 0.95, 0, out); return; }
+  if (kind === 'timber' && pattern === 'boards') {
+    // A closed breast of upright boards under a handrail.
+    kit.material = 'doorRed'; f.block(u0,u1,y,y+.92,out-.06,out);
+    for (const a of [u0,u1-.06]) f.block(a,a+.06,y,y+.92,0,out-.06);
+    if (detail) return;
+    const n=Math.max(4,Math.round((u1-u0)/.24));
+    kit.material='timberDark'; for (let k=1;k<n;k++) { const u=mix(u0,u1,k/n); f.panel(u-.01,u+.01,y+.04,y+.88,out+.006); }
+    f.block(u0-.03,u1+.03,y+.92,y+.98,out-.09,out+.03);
+    return;
+  }
   if (apron && kind === 'iron' && out > .25) {
     kit.material = apron;
     f.block(u0,u1,y+.08,y+.8,out-.095,out);
@@ -505,6 +681,11 @@ function cornerBalconies(sides: Side[], levels: number[], look: Look, detail: De
 }
 /** straight pieces to an arch near by */
 const ARC = 6;
+/** The same face with its boxes closed behind: for what stands free over a roof or in a yard and is seen from both sides. */
+const free = (f: Facade): Facade => ({ ...f, block: (u0, u1, y0, y1, d0, d1, top, bottom) => {
+  f.block(u0, u1, y0, y1, d0, d1, top, bottom);
+  const d = Math.min(d0, d1); f.kit.quad(f.at(u0, y0, d), f.at(u1, y0, d), f.at(u1, y1, d), f.at(u0, y1, d), f.out.clone().negate());
+} });
 /** Stone rails, with openings between the uprights, on a balcony or inside a loggia. */
 function balustrade(f: Facade, a: number, b: number, y: number, inset: boolean, stone: string, lattice = false) {
   const edge = inset ? 0.045 : 0.72;
@@ -548,8 +729,31 @@ function litPane(f: Facade, o: Hole, y: number, look: Look) {
   return base + (rich && room < share * 0.4 ? 'Candles' : 'Candle');
 }
 
+/** The back of an open porch, its door, and the parapet with a grille between the jambs. */
+function porch(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Detail) {
+  const { kit } = f, l = o.u-o.half, r = o.u+o.half, y0 = y+o.y0, spring = y+o.y1, rise = o.rise ?? 0, segments = look.archSegments ?? ARC;
+  kit.material = o.bayDetail!.porch!.wall;
+  if (rise) f.fill({ u:o.u, half:o.half, y0, spring, rise },d,segments); else f.panel(l,r,y0,spring,d);
+  const w = Math.min(.46,o.half*.62), c = r-w-.12, head = Math.min(y0+1.75,spring+rise*.55), sill = y0+o.bayDetail!.porch!.sill;
+  kit.material = 'timber'; f.panel(c-w,c+w,y0,head,d+.02);
+  if (sill > y0) {
+    // A parapet between the jambs, with the grille on top of it.
+    kit.material = o.bayDetail!.porch!.wall; f.block(l,r,y0,sill,-.2,-.02);
+    kit.material = look.band; f.block(l,r,sill-.05,sill,-.22,.01);
+  }
+  if (detail === 2) return;
+  kit.material = look.band;
+  for (const [a,b,p,q] of [[c-w-.09,c-w,y0,head+.09],[c+w,c+w+.09,y0,head+.09],[c-w,c+w,head,head+.09]]) f.block(a,b,p,q,d,d+.05);
+  kit.material = 'timberDark'; f.block(c-.012,c+.012,y0,head,d+.02,d+.035);
+  kit.material = 'iron';
+  const high = .92, n = detail ? 5 : 11;
+  for (const t of [.06,.5,high]) f.block(l,r,sill+t-.018,sill+t+.018,-.1,-.065);
+  for (let i = 1; i < n; i++) { const u = l+(r-l)*i/n; f.block(u-.011,u+.011,sill,sill+high+(i%2 ? .07 : 0),-.095,-.07); }
+}
+
 /** What fills an opening, `d` behind the wall. */
 function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Detail, plain: boolean, lit?: string) {
+  if (o.bayDetail?.porch) { porch(f,o,y,d,look,detail); return; }
   // A documented grid is independent of the building's height.
   if (!detail && o.grid) plain=false;
   const segments = look.archSegments ?? ARC;
@@ -557,6 +761,11 @@ function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Deta
   const bow = { u: o.u, half: o.half, spring: y1, rise }, round = (m: string, t: number) => { if (rise > 0) { kit.material = m; rim(f, bow, segments, t, d + 0.03); } }; // (under an arch a frame follows it)
   const fill = (m: string, a: number, b: number, at = d) => { kit.material = lit ?? m; if (rise > 0 && b >= y1) f.fill({ u: o.u, half: o.half, y0: a, spring: y1, rise }, at, segments); else panel(l, r, a, b, at); };
   const bars = (m: string, us: number[], ys: number[], t: number, at = d + 0.03, a = y0, b = y1) => { kit.material = m; for (const u of us) { const p = clamp(u - t / 2, l, r - t), q = clamp(u + t / 2, l + t, r); if (rise > 0 && b === y1) upright(f, bow, segments, p, q, a, at); else panel(p, q, a, b, at); } for (const v of ys) panel(l, r, clamp(v - t / 2, a, b - t), clamp(v + t / 2, a + t, b), at); };
+  if (!detail && look.casing && (o.pane==='casement' || o.pane==='sash' || (o.pane==='door' && o.glazed))) {
+    const {finish,rail}=look.casing;
+    bars(finish,[l,r],[...(o.pane==='door' ? [] : [y0]),...(rise ? [] : [y1]),...(rail ? [mix(y0,y1,rail)] : [])],.045,d+.05);
+    if (rise) { kit.material=finish; rim(f,bow,segments,.045,d+.05); }
+  }
   if (o.curtain) {
     const {panes,post,frame:metal,transom,blockRows} = o.curtain;
     const count = clamp(Math.round(panes),1,64);
@@ -971,6 +1180,13 @@ function pane(f: Facade, o: Hole, y: number, d: number, look: Look, detail: Deta
     round(frame,.078);
   } else if (o.pane === 'sash') { fill('glass', y0, top); bars(frame, plain ? [l, r] : o.half > 0.42 ? [l, l + o.half * 0.67, r - o.half * 0.67, r] : [l, o.u, r], plain ? [(y0 + y1) / 2] : [y0, y0 + (y1 - y0) * 0.27, (y0 + y1) / 2, y0 + (y1 - y0) * 0.77, ...(rise > 0 ? [] : [y1])], 0.055); round(frame, 0.055); }
   else if (o.pane === 'bare') fill('glass', y0, top);
+  else if (o.pane === 'casement' && look.leafFinish && !plain) {
+    // a fixed light over two leaves of another paint
+    const rail = mix(y0, y1, .72);
+    fill('glass', y0, top);
+    bars(frame, [l, r], [y0, rail, ...(rise > 0 ? [] : [y1])], .075); round(frame, .075);
+    bars(look.leafFinish, [l + .06, o.u, r - .06], [y0 + .06, rail - .06], .06, d + .02, y0 + .04, rail - .04);
+  }
   else if (o.pane === 'casement') { fill('glass', y0, top); bars(frame, [l, o.u, r], plain ? [y1] : [y0, y0 + (y1 - y0) * 0.72, y1], 0.075); round(frame, 0.075); }
   else if (o.pane === 'plain') { fill('glass', y0, top); bars(frame, plain ? [o.u] : o.half > 0.9 ? [l, o.u, r] : [l, r], plain ? [] : rise > 0 ? [y0] : [y0, y1], 0.08); round(frame, 0.08); }
   else if (o.pane === 'shutter') { fill(o.colour ?? 'shutter', y0, top); if (!plain && !o.blind) bars('dark', [o.u], [], 0.03, d + 0.01); }
@@ -1121,11 +1337,14 @@ function coveredBalcony(f: Facade, o: Hole, y: number, stone: string, detail: De
     const left=o.u-w,right=o.u+w;
     kit.material=stone;
     f.block(left,right,y-.18,y+.04,0,.81);
-    f.block(left,right,y+.04,y+1.02,.64,.8);
+    free(f).block(left,right,y+.04,y+1.02,.64,.8);
     for (const x of [left,right-.16]) f.block(x,x+.16,y+.04,y+1.02,0,.64);
-    f.block(right-.21,right-.03,y+1.02,height,.59,.77);
+    free(f).block(right-.21,right-.03,y+1.02,height,.59,.77);
+    // The roof slope that trims the wall goes on in thought past the eaves: this one stands out farther and stays whole.
+    const { trim } = kit; kit.trim=null;
     kit.material='tile';
-    f.block(left-.03,right+.03,height,height+.13,0,.88);
+    free(f).block(left-.03,right+.03,height,height+.13,0,.88);
+    kit.trim=trim;
     return;
   }
   const depth = (t: number) => 0.66 + 0.64 * (1 - t*t), steps = detail ? 6 : 14;
@@ -1164,7 +1383,7 @@ function atticWindow(f: Facade, u: number, top: number, half: number, look: Look
   const { kit, at } = f, w = Math.min(1.13,half*0.84), y = top + 2.12;
   const a = u-w, b = u+w, d = 0.13;
   kit.material = look.wall;
-  f.block(a,b,top-0.18,y,-1.62,d);
+  free(f).block(a,b,top-0.18,y,-1.62,d);
   kit.material = look.band;
   f.block(a-0.12,b+0.12,top-0.06,top+0.13,-0.26,d+0.16);
   const curve = archCurve(w+0.08,0.42,12);
@@ -1354,20 +1573,58 @@ function ceramicCrest(s:Side, holes:Hole[], base:number, detail:Detail) {
   for(let i=0;i<20;i++)kit.beam(point(i),point(i+1),.055,.052,out);
 }
 
+/** Told of every row of openings where a wall draws it, whatever parts the house is made of. The check of joints listens here. */
+export const openingWatch = new WeakMap<MeshKit, (f: Facade, y: number, holes: readonly Hole[]) => void>();
+
+/** Plain pieces of one wall between its openings, all storeys together: from `u0` to `u1` along it and `v0` to `v1` up. */
+type WallSheet = { m: string; u0: number; u1: number; v0: number; v1: number }[];
+/** The same wall in fewer pieces: storey on storey, and side by side, where a whole edge is shared. */
+function joinedWalls(sheet: WallSheet): WallSheet {
+  const same = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+  let left = sheet;
+  for (const [lo, hi, a, b] of [['v0', 'v1', 'u0', 'u1'], ['u0', 'u1', 'v0', 'v1']] as const) {
+    const out: WallSheet = [];
+    for (const w of [...left].sort((p, q) => p[lo] - q[lo])) {
+      const on = out.find((o) => o.m === w.m && same(o[hi], w[lo]) && same(o[a], w[a]) && same(o[b], w[b]));
+      if (on) on[hi] = w[hi]; else out.push({ ...w });
+    }
+    left = out;
+  }
+  return left;
+}
+/** Openings side by side with their heads on one line share one strip of wall over them, and with their feet on one line one strip under them:
+ * a piece over and under each would take a tenth more triangles for the same wall. A number is where the strip of the run that starts here ends. */
+function wallStrips(y: number, holes: readonly Hole[], wide: number) {
+  const over: (number | 'joined' | undefined)[] = [], under: (number | 'joined' | undefined)[] = [];
+  const lines = holes.map((o) => {
+    const s = o.own ? 0 : wide, door = o.y0 < 0.3 || o.raisedEntry;
+    return { end: o.u + o.half + s, head: (o.rise ?? 0) > 0 ? undefined : y + o.y1 + s, foot: o.apron && !door ? undefined : y + o.y0 - (door ? 0 : s) };
+  });
+  const join = (marks: typeof over, line: (i: number) => number | undefined) => {
+    for (let i = 0, first = 0; i < lines.length; i++) {
+      const level = line(i);
+      if (i && level !== undefined && level === line(first)) { marks[i] = 'joined'; marks[first] = lines[i].end; } else first = i;
+    }
+  };
+  join(over, (i) => lines[i].head); join(under, (i) => lines[i].foot);
+  return { over, under };
+}
+
 /** One floor of a wall with its openings: real recesses close by, dark panes on the wall from afar. */
-function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hole[], wall: string, look: Look, detail: Detail, plain: boolean, start = -l/2, end = l/2) {
+function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hole[], wall: string, look: Look, detail: Detail, plain: boolean, start = -l/2, end = l/2, sheet?: WallSheet) {
   const { kit, panel, at, out } = f;
   const stacked=holes.find(o=>o.cellarLight);
   if (stacked?.cellarLight) {
     const light=stacked.cellarLight, split=y+(light.y1+stacked.y0)/2;
     const left=stacked.u-stacked.half-look.wide, right=stacked.u+stacked.half+look.wide;
     const index=holes.indexOf(stacked);
-    if (left>start) row(f,l,y,y0,y1,holes.slice(0,index),wall,look,detail,plain,start,left);
-    row(f,l,y,y0,split,[{...light,u:stacked.u,pane:'dark'}],wall,look,detail,plain,left,right);
-    row(f,l,y,split,y1,[{...stacked,cellarLight:undefined}],wall,look,detail,plain,left,right);
-    if (right<end) row(f,l,y,y0,y1,holes.slice(index+1),wall,look,detail,plain,right,end);
+    if (left>start) row(f,l,y,y0,y1,holes.slice(0,index),wall,look,detail,plain,start,left,sheet);
+    row(f,l,y,y0,split,[{...light,u:stacked.u,pane:'dark'}],wall,look,detail,plain,left,right,sheet);
+    row(f,l,y,split,y1,[{...stacked,cellarLight:undefined}],wall,look,detail,plain,left,right,sheet);
+    if (right<end) row(f,l,y,y0,y1,holes.slice(index+1),wall,look,detail,plain,right,end,sheet);
     return;
   }
+  openingWatch.get(kit)?.(f, y, holes);
   if (look.early && detail < 2) {
     for (const [i,o] of holes.entries()) {
       const prev = holes[i-1], next = holes[i+1];
@@ -1391,16 +1648,19 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
     return;
   }
   let from = start;
-  for (const o of holes) {
+  const strips = wallStrips(y, holes, look.wide);
+  const plaster = (u0: number, u1: number, v0: number, v1: number) => { if (sheet) sheet.push({ m: kit.material, u0, u1, v0, v1 }); else panel(u0, u1, v0, v1, 0); };
+  for (const [i, o] of holes.entries()) {
+    const over = strips.over[i], under = strips.under[i];
     const s = o.own ? 0 : look.wide, a = o.u - o.half, b = o.u + o.half, L = a - s, R = b + s, door = o.y0 < 0.3 || o.raisedEntry, foot = y + o.y0 - (door ? 0 : s), spring = y + o.y1, rise = o.rise ?? 0, d = o.pane === 'loggia' ? 1.15 : o.pane === 'taberna' ? o.trade === 'shut' ? 0.13 : SHOP_DEEP : o.recess ?? look.deep, side = (k: number) => at(k, 0, 0).sub(at(0, 0, 0));
     const segments = look.archSegments ?? ARC;
     const inner = archCurve(o.half, rise, segments), outer = rise > 0 ? archCurve(o.half + s, rise + s, segments) : [[-o.half - s, s], [o.half + s, s]];
     kit.material = wall;
-    if (L > from + 1e-3) panel(from, L, y0, y1, 0);
+    if (L > from + 1e-3) plaster(from, L, under === 'joined' ? foot : y0, over === 'joined' ? spring + s : y1);
     if (o.apron && !door) { const low = y + APRON, e = s * 0.8; panel(L, R, y0, low, 0); kit.material = look.band; panel(L, R, low, foot, 0); kit.material = o.apron; panel(L + e, R - e, low + e, foot - 0.03, 0.02); kit.material = wall; }
-    else if (foot > y0 + 1e-3) panel(L, R, y0, foot, 0);
-    if (look.wallSection && !rise) panel(L,R,spring+s,y1,0);
-    else for (let i = 0; i < outer.length - 1; i++) kit.quad(at(o.u + outer[i][0], spring + outer[i][1], 0), at(o.u + outer[i + 1][0], spring + outer[i + 1][1], 0), at(o.u + outer[i + 1][0], y1, 0), at(o.u + outer[i][0], y1, 0), out);
+    else if (under !== 'joined' && foot > y0 + 1e-3) plaster(L, under ?? R, y0, foot);
+    if (over !== 'joined' && (over !== undefined || (look.wallSection && !rise))) plaster(L,over ?? R,spring+s,y1);
+    else if (over === undefined) for (let i = 0; i < outer.length - 1; i++) kit.quad(at(o.u + outer[i][0], spring + outer[i][1], 0), at(o.u + outer[i + 1][0], spring + outer[i + 1][1], 0), at(o.u + outer[i + 1][0], y1, 0), at(o.u + outer[i][0], y1, 0), out);
     if (s > 0) {
       kit.material = look.band;
       if (!door) panel(L, R, foot, y + o.y0, 0);
@@ -1415,12 +1675,13 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
     if (lit && (kit.material === 'stone' || kit.material === 'stoneOld')) kit.material += 'Candle';
     if (o.shopfront?.reveal) kit.material=o.shopfront.reveal;
     for (const [k, u] of [[1, a], [-1, b]]) kit.quad(at(u, y + o.y0, 0), at(u, spring, 0), at(u, spring, -d), at(u, y + o.y0, -d), side(k));
-    kit.quad(at(a, y + o.y0, 0), at(b, y + o.y0, 0), at(b, y + o.y0, -d), at(a, y + o.y0, -d), UP);
+    const reveal = kit.material; if (o.walk) kit.material = o.walk;
+    kit.quad(at(a, y + o.y0, 0), at(b, y + o.y0, 0), at(b, y + o.y0, -d), at(a, y + o.y0, -d), UP); kit.material = reveal;
     for (let i = 0; i < inner.length - 1; i++) { const p = inner[i], q = inner[i + 1]; kit.quad(at(o.u + p[0], spring + p[1], 0), at(o.u + q[0], spring + q[1], 0), at(o.u + q[0], spring + q[1], -d), at(o.u + p[0], spring + p[1], -d), v3(0, -1, 0).addScaledVector(side(1), -(p[0] + q[0]) * 0.6)); }
     if (!look.empty || (o.pane === 'shutter' && o.blind)) pane(f, o, y, -d, look, detail, plain, lit);
     if (o.rollerDrop && !rise) {
       const base = spring - (spring-y-o.y0)*o.rollerDrop;
-      kit.material='white';
+      kit.material=o.rollerFinish ?? 'white';
       f.block(a,b,base,spring,-.018,.012);
       if (!detail) {
         kit.material='plaster';
@@ -1451,6 +1712,7 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
     }
     if (!detail && (o.shopfront?.twistedArch || o.bayDetail?.fanTracery || o.bayDetail?.ogeePair))
       carvedOpening(f,o,foot,spring,look.band);
+    if (detail<2 && o.bayDetail && (o.bayDetail.cusped || o.bayDetail.painted || o.bayDetail.octagon)) manuelineOpening(kit,f,o,foot,spring,look.band);
     if (o.shopfront?.portico && o.pane==='door' && !rise) {
       // The sill follows this doorway, not the midpoint of the sloping wall.
       const base=foot, width=o.half+.34, reach=.94;
@@ -1481,11 +1743,31 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
       kit.material=o.bayDetail.shutterBox;
       f.block(L-.025,R+.025,spring+rise,spring+rise+.18,0,.205);
     }
+    if (o.bayDetail?.blocked && !detail) {
+      const wide=s+.09, low=door ? y+o.y0 : foot;
+      bossedBlocks(f,a,-1,wide,low,spring+s,.085); bossedBlocks(f,b,1,wide,low,spring+s,.085);
+    }
     if (o.bayDetail?.stoneCap && !detail) {
       const t=spring+rise+s;
       kit.material=look.band;
       f.block(L-.045,R+.045,t,t+.073,0,.117);
       f.block(L-.101,R+.101,t+.073,t+.134,0,.173);
+    }
+    if (o.bayDetail?.insetRail && detail<2) {
+      const m=o.frame ?? look.frame ?? 'white', e=o.half-.02;
+      kit.material=m;
+      for (const t of [.1,.88]) f.block(o.u-e,o.u+e,y+t-.025,y+t+.025,-.09,-.04);
+      const n=detail ? 4 : 9;
+      for (let i=0;i<=n;i++) { const x=o.u-e+2*e*i/n; f.block(x-.012,x+.012,y+.05,y+.88,-.08,-.05); }
+    }
+    if (o.bayDetail?.wideHood && !detail) {
+      // Two raking pieces of cornice over three bays, open at the top.
+      const base=spring+rise+s+.1, W=o.bayDetail.wideHood, high=W*.2;
+      kit.material=look.band;
+      f.block(o.u-W,o.u+W,base-.08,base,0,.12);
+      for (const sign of [-1,1]) kit.beam(at(o.u+sign*W*.13,base+high*.87+.04,.1),at(o.u+sign*W,base+.05,.1),.1,.2,out);
+      // The shell in the gap is a plain boss: see the note on sculpture in the dossier.
+      f.block(o.u-.2,o.u+.2,base+.02,base+high*.72,0,.07);
     }
     if (o.bayDetail?.triangularHood && !detail) {
       const apex=spring+rise+s+.08, wing=o.half+s-.006;
@@ -1498,6 +1780,25 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
         kit.beam(at(o.u,apex+.26,.092),at(o.u+sign*wing,apex,.092),.095,.185,out);
         kit.material='limeFaint';
         kit.beam(at(o.u,apex+.342,.142),at(o.u+sign*(wing+.045),apex+.069,.142),.074,.243,out);
+      }
+    }
+    if (o.bayDetail?.roundHood && detail<2) {
+      const post=.2, foot=y+o.y0, cap=spring+s, half=o.half+s+post;
+      for (const sign of [-1,1]) {
+        const x=sign<0 ? L-post : R;
+        kit.material='limeOld';
+        f.block(x,x+post,foot,cap,0,.07);
+        f.block(x-.025,x+post+.025,cap-.02,cap+.1,0,.13);
+        f.block(x-.025,x+post+.025,foot,foot+.3,0,.1);
+        if (!detail) for (const t of [.28,.5,.72]) f.block(x+post*t-.014,x+post*t+.014,foot+.36,cap-.1,.07,.088);
+      }
+      kit.material='limeOld';
+      const base=cap+.1, rise=half*.36;
+      const arc=(k:number,up:number):[number,number]=>{const t=k/10*2-1;return [o.u+t*half,base+rise*(1-t*t)+up];};
+      for (let k=0;k<10;k++) {
+        const [p,h]=arc(k,0),[q,g]=arc(k+1,0);
+        kit.quad(at(p,base-.02,.03),at(q,base-.02,.03),at(q,g,.03),at(p,h,.03),out);
+        kit.beam(at(p,h+.05,.07),at(q,g+.05,.07),.11,.14,out);
       }
     }
     if(o.bayDetail?.carvedFrame && !detail) {
@@ -1576,7 +1877,8 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
       // A shutter belongs in front of the glazing and must not replace the door.
       kit.material='iron';
       const bottom=y+o.y0+.025, width=b-a, height=spring-bottom;
-      const n=Math.max(2,Math.round(width/.24)), m=Math.max(2,Math.round(height/.18));
+      // (upright bars, held by a few flat ones)
+      const upright=o.grille==='bars', n=Math.max(2,Math.round(width/(upright ? .13 : .24))), m=Math.max(2,Math.round(height/(upright ? .7 : .18)));
       const bar=(x:number,z:number,u:number,v:number)=>{
         if(Math.hypot(u-x,v-z)>.002) kit.beam(at(x,z,.015),at(u,v,.015),.022,.025,out);
       };
@@ -1656,7 +1958,8 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
     }
     if (o.pane === 'loggia') {
       kit.material = o.colour ?? wall;
-      if (look.balustrade) balustrade(f, a, b, y + 0.02, true, look.band);
+      if (look.loggiaOpen) { /* its front has it */ }
+      else if (look.balustrade) balustrade(f, a, b, y + 0.02, true, look.band);
       else if (look.loggiaFinish) {
         kit.material=look.loggiaFinish;
         f.block(a,b,y+.02,y+1.02,-.16,.06);
@@ -1683,7 +1986,7 @@ function row(f: Facade, l: number, y: number, y0: number, y1: number, holes: Hol
     from = R;
   }
   kit.material = wall;
-  if (end > from + 1e-3) panel(from, end, y0, y1, 0);
+  if (end > from + 1e-3) plaster(from, end, y0, y1);
 }
 
 // ---- roofs: the lowest of several slopes, each rising inwards from its own line; the walls go up to them ----
@@ -1727,6 +2030,14 @@ function clip(ring: P[], g: (x: number, z: number) => number, edges?: number[]) 
   return out;
 }
 const convex = (r: readonly P[]) => r.every((p, i) => { const q = r[(i + 1) % r.length], s = r[(i + 2) % r.length]; return (q[0] - p[0]) * (s[1] - q[1]) - (q[1] - p[1]) * (s[0] - q[0]) < 1e-3; });
+/** The rows of tiles that close the joints of a tiled roof, near the eye only; pale with mortar where the slopes have lines of it. On a party line too: the roof next door is mostly higher or lower. */
+function capRoof(kit: MeshKit, faces: V3[][], outline: readonly P[], sides: readonly Side[], tile: string) {
+  drawRoofCaps(kit, roofSeams(faces, alongSides(outline, sides.map(() => true))), tile);
+}
+const triangles = (ring: readonly P[]): P[][] => THREE.ShapeUtils.triangulateShape(ring.map((p) => new THREE.Vector2(...p)), []).map((t) => t.map((i) => ring[i]));
+const area = (ring: readonly P[]) => ring.reduce((sum, [x, z], i) => { const [u, v] = ring[(i + 1) % ring.length]; return sum + x * v - u * z; }, 0) / 2;
+/** Whether the triangles of an outline cover it and nothing else. */
+const sound = (ring: readonly P[]) => ring.length < 4 || Math.abs(triangles(ring).reduce((sum, t) => sum + Math.abs(area(t)), 0) - Math.abs(area(ring))) < 0.05;
 function surface(kit: MeshKit, ring: P[], y: (x: number, z: number) => number, whole: boolean) {
   if (ring.length < 3) return;
   const at = ring.map((p) => v3(p[0], y(...p), p[1]));
@@ -1888,10 +2199,23 @@ function glazedGable(kit:MeshKit,s:Side,look:Look,y:number,line:readonly (readon
   }
 }
 
+/** The walls of a surveyed roof that may carry tiled eaves: with nothing against them, and none behind a parapet.
+ * A wing has its own corners, so the free stretch is counted from the corner of the wing. */
+const lipWalls = (ring: readonly P[], sides: Side[], look: Look) =>
+  freeWalls(ring, look.openEaves!.outline, look.openEaves!.free, sides.map(s => s.edge)).map((wall, i) => {
+    const s = sides[i];
+    return wall.party || (look.parapet === 'front' ? s.first : look.parapet) || (look.parapetHeight && screened(s,look)) || look.shapedEnd?.edge === wall.edge ||
+      look.roof.parapets?.some(([edge]) => edge === i) ? { ...s, party: true } : { ...s, ...wall };
+  });
+
 /** Measured roof elevations refer to the outside of the tiles. Fit the
  * gables to their actual wall profiles, without adding another roof skin. */
 function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Look, planes: RoofPlane[], tile = look.roof.tile, compound?: CompoundRoof, detail: Detail = 2, panels = compound?.panels, finish?: RoofPart['finish']) {
   const origin = ring[0];
+  const laid = finish ?? compound?.finish ?? (tile === 'gravel' ? 'tile' : tile);
+  const lips: V3[][]=[];
+  if (look.openEaves && look.roof.over > .05 && /^(tile|slate|red)/.test(laid))
+    drawEaveLips(kit,{ring,planes,groups:compound?.groups,caps:compound?.caps},lipWalls(ring,sides,look),look.roof.over,laid,look.roof.under ?? 'white',detail,!detail && /^tile/.test(laid) ? face=>{ lips.push(face); } : undefined);
   kit.material = look.wall;
   for (const [i, s] of sides.entries()) {
     if (look.screenOnly) kit.material = look.sideBase?.[i]?.wall ?? look.wall;
@@ -1942,15 +2266,19 @@ function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: 
         kit.material=look.wall;
       }
     }
-    const base=detail===0 ? look.raisedEaves?.[i] ?? y : y;
+    const base=(detail===0 ? look.raisedEaves?.[i] ?? y : y)-(look.deckDrop ? look.deckDrop[s.edge ?? i] ?? 0 : look.wingDrop && s.edge!=null ? look.wingDrop[s.edge] ?? 0 : look.eavesDrop?.[i] ?? 0);
     for (let k=1; k<line.length; k++) {
-      const [a,p] = line[k-1], [b,q] = line[k];
+      let [a,p] = line[k-1], [b,q] = line[k];
       if (Math.max(p,q) <= base+1e-6) continue;
+      // Where the slope crosses the wall head only the part above it is wall.
+      // A quad over the whole stretch would fold and could turn inside out.
+      const cut = mix(a,b,(base-p)/(q-p));
+      if (p<base) { a=cut; p=base; } else if (q<base) { b=cut; q=base; }
       const u = (a-.5)*s.l, v = (b-.5)*s.l;
       kit.quad(s.f.at(u,base,0),s.f.at(v,base,0),s.f.at(v,q,0),s.f.at(u,p,0),s.f.out);
     }
   }
-  for (const cap of compound?.caps ?? []) for (const [i,p] of cap.ring.entries()) {
+  for (const cap of capsOf(compound)) for (const [i,p] of cap.ring.entries()) {
     if(cap.hipRise || compound!.caps!.some(c=>c.cheeks))kit.material=cap.cheeks ?? look.wall;
     const q=cap.ring[(i+1)%cap.ring.length], dx=q[0]-p[0], dz=q[1]-p[1];
     const line=wallProfile(planes,origin,p,q,compound!.groups);
@@ -1959,9 +2287,16 @@ function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: 
       const [a,start]=line[k-1], [b,end]=line[k];
       const u=at(a), v=at(b);
       const hu=planeAt(cap.plane,origin,u), hv=planeAt(cap.plane,origin,v);
-      // The reveals of a sunken terrace face into the cut.
-      kit.quad(v3(u[0],start,u[1]),v3(v[0],end,v[1]),
-        v3(v[0],hv,v[1]),v3(u[0],hu,u[1]),cap.sunken ? v3(dz,0,-dx) : v3(-dz,0,dx));
+      // Where the roof lies higher than the cap, as round a sunken terrace, the wall between them faces into the cut.
+      const p0=hu-start, p1=hv-end, t=p0*p1<-1e-6 ? p0/(p0-p1) : 1, cut=(from:number,to:number,high:number)=>kit.quad(
+        ...([[from,0],[to,0],[to,1],[from,1]].map(([k,of])=>v3(mix(u[0],v[0],k),of ? mix(hu,hv,k) : mix(start,end,k),mix(u[1],v[1],k))) as [V3,V3,V3,V3]),
+        cap.sunken || high<0 ? v3(dz,0,-dx) : v3(-dz,0,dx));
+      if (t<1) { cut(0,t,p0); cut(t,1,p1); } else cut(0,1,p0+p1);
+    }
+    if (cap.sunken && cap.glazed && detail<2) {
+      const foot=Math.max(planeAt(cap.plane,origin,p),planeAt(cap.plane,origin,q)), head=Math.min(...line.map(([,h])=>h));
+      wellWindows(kit,p,q,foot,head,look);
+      kit.material=look.wall;
     }
     if (cap.gable && (i===1 || i===3)) {
       const u=planeAt(cap.plane,origin,p),v=planeAt(cap.plane,origin,q);
@@ -2053,13 +2388,43 @@ function coverMeasured(kit: MeshKit, ring: P[], sides: Side[], y: number, look: 
   }
   if (panels) roofPanels(kit,panels,p=>roofHeight(planes,origin,p,compound?.groups),detail);
   if (look.slopePanels) roofPanels(kit,look.slopePanels,p=>roofHeight(planes,origin,p,compound?.groups),detail);
-  const faces=compound ? compoundFaces(ring,compound) : roofFaces(ring,planes);
+  const faces=compound ? compoundFaces(ring,compound) : roofFaces(ring,planes), capped: V3[][]=[];
+  const tiled: { plane: typeof faces[number]['plane']; key: string; faces: V3[][]; beyond: V3[][] }[]=[]; // a slope can come in several pieces
   for (const { plane, outline } of faces) {
     const cap=compound?.caps?.find(c=>c.plane===plane);
+    if (cap?.through) continue;
     kit.material = cap?.finish ?? finish ?? compound?.finish ?? (compound && !cap?.tiled && Math.hypot(plane[0],plane[1])<.09 ? 'gravel' : tile === 'gravel' ? 'tile' : tile);
-    kit.fan(outline.map(p => v3(p[0],planeAt(plane,origin,p),p[1])),UP);
+    const face=outline.map(p => v3(p[0],planeAt(plane,origin,p),p[1]));
+    if (!detail && /^tile/.test(kit.material)) {
+      const key=kit.material, same=tiled.find(t=>t.key===key && t.plane.every((v,i)=>Math.abs(v-plane[i])<1e-4));
+      if (same) same.faces.push(face); else tiled.push({plane,key,faces:[face],beyond:[]});
+    } else kit.fan(face,UP);
+    if (look.roofCaps && detail===0 && /^(tile|red)/.test(kit.material)) capped.push(face);
   }
+  for (const lip of lips) {
+    const slope=tiled.find(t=>t.key===laid && t.faces.some(face=>carriesOn(face,lip)));
+    if (slope) slope.beyond.push(lip); else { kit.material=laid; layTiles(kit,[lip]); }
+  }
+  for (const slope of tiled) { kit.material=slope.key; layTiles(kit,slope.faces,slope.beyond); }
+  if (capped.length) capRoof(kit,capped,ring,sides,tile==='gravel' ? 'tile' : tile);
   return (x: number, z: number) => roofHeight(planes,origin,[x,z],compound?.groups)-y;
+}
+
+/** A band of panes on one wall of a light well, looking into the well. */
+function wellWindows(kit:MeshKit, p:P, q:P, foot:number, head:number, look:Look) {
+  const dx=q[0]-p[0], dz=q[1]-p[1], l=Math.hypot(dx,dz), half=l/2-.45, low=foot+.95, high=head-.7;
+  if (half<.6 || high-low<.7) return;
+  const n=v3(dz/l,0,-dx/l), x=(p[0]+q[0])/2, z=(p[1]+q[1])/2;
+  const panel=(a:number,b:number,c:number,d:number,out:number)=>{
+    const at=(u:number,y:number)=>v3(x+dx/l*u+n.x*out,y,z+dz/l*u+n.z*out);
+    kit.quad(at(a,c),at(b,c),at(b,d),at(a,d),n);
+  };
+  kit.material='glass';
+  panel(-half,half,low,high,.02);
+  kit.material=look.frame ?? 'white';
+  for (const y of [low,high]) panel(-half,half,y-.04,y+.04,.04);
+  const panes=Math.max(1,Math.round(2*half/1.6));
+  for (let i=0;i<=panes;i++) { const u=mix(-half,half,i/panes); panel(u-.035,u+.035,low,high,.045); }
 }
 
 /** A broken slope behind the cornice. Each street gets its own sequence of
@@ -2087,8 +2452,8 @@ function mansardRoof(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Lo
     // footprint. Rebase the intercepts for the inset above the steep skirt.
     const dx=top[0][0]-ring[0][0], dz=top[0][1]-ring[0][1];
     const planes=look.roof.compound.slopes.map(([a,b,c]):RoofPlane=>[a,b,c+a*dx+b*dz]);
-    cap=coverMeasured(kit,top,sidesOf(kit,top,0,undefined),y+height,look,planes,
-      look.roof.compound.finish ?? spec.finish,undefined,detail,look.roof.compound.panels);
+    cap=coverMeasured(kit,top,sidesOf(kit,top,0,undefined),y+height,spec.drops ? {...look,eavesDrop:spec.drops} : look,planes,
+      look.roof.compound.finish ?? spec.finish,look.roof.compound.groups.length>1 ? {...look.roof.compound,slopes:planes} : undefined,detail,look.roof.compound.panels);
   } else if (spec.crown && spec.crown.rise>0) {
     const normal=sides[0].f.out, turn=Math.atan2(normal.x,-normal.z)*180/Math.PI;
     cap=cover(kit,top,sidesOf(kit,top,turn,undefined),y+height,
@@ -2098,7 +2463,8 @@ function mansardRoof(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Lo
   for (const [i,{f,l}] of sides.entries()) {
     const j = (i+1)%ring.length, row = spec.faces[i];
     kit.material = spec.finish;
-    kit.quad(at(ring[i],0),at(ring[j],0),at(top[j],height),at(top[i],height),f.out);
+    const share=Math.max(.02,1-(spec.drops?.[i] ?? 0)/height), upper=(k:number)=>at(top[k],height*share);
+    kit.quad(at(ring[i],0),at(ring[j],0),upper(j),upper(i),f.out);
     if (!row || detail === 2) continue;
     kit.material = look.band;
     f.block(-l/2,l/2,y-0.18,y+0.07,-0.12,0.12);
@@ -2221,7 +2587,7 @@ function cover(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Look, de
   const { roof } = look, whole = convex(ring);
   if (roof.compound && !look.mansard) return coverMeasured(kit,ring,sides,y,look,roof.compound.slopes,roof.tile,roof.compound,detail);
   if (roof.planes) {
-    const surface=coverMeasured(kit,ring,sides,y,look,roof.planes);
+    const surface=coverMeasured(kit,ring,sides,y,look,roof.planes,roof.tile,undefined,detail);
     const light=look.measuredGableLight;
     if (light && detail<2) {
       const {f,l}=sides[light.edge], u=(light.at-.5)*l, {half,sill,height}=light;
@@ -2273,15 +2639,23 @@ function cover(kit: MeshKit, ring: P[], sides: Side[], y: number, look: Look, de
     if (s.first && (look.gableLights || look.gableTrim)) glazedGable(kit,s,look,y,line,detail);
   }
   kit.material = roof.tile;
-  for (const [i, s] of slopes.entries()) { let piece: P[] = edge; for (const [j, o] of slopes.entries()) if (j !== i) piece = clip(piece, (x, z) => over(s, x, z) - over(o, x, z));
+  const capped: V3[][] = [];
+  for (const [i, s] of slopes.entries()) { const part = (from: P[]) => { for (const [j, o] of slopes.entries()) if (j !== i) from = clip(from, (x, z) => over(s, x, z) - over(o, x, z)); return from; }, piece = part(edge);
+    if (look.roofCaps && detail === 0 && piece.length > 2) capped.push(piece.map((p) => v3(p[0], y + thick + over(s, ...p), p[1])));
+    // Cut across a crooked plot a slope may fall into parts that no one outline holds: then it is cut piece by piece.
+    const laid: V3[][] = [];
+    for (let bit of whole || sound(piece) ? [piece] : triangles(edge).map(part)) {
     if (roof.tile === 'tileLimed' && detail < 2) for (const [j, o] of slopes.entries()) {
       // The ridge and the hips are bedded in mortar: a narrow border of the same slope, in another paint.
       if (j === i || o.nx * s.nx + o.nz * s.nz > 0.94) continue;
-      const near = (x: number, z: number) => over(o, x, z) - over(s, x, z) - 0.12, border = clip(piece, near);
+      const near = (x: number, z: number) => over(o, x, z) - over(s, x, z) - 0.12, border = clip(bit, near);
       kit.material = 'limeSand'; surface(kit, border, (x, z) => y + thick + over(s, x, z), whole);
-      kit.material = roof.tile; piece = clip(piece, (x, z) => -near(x, z));
+      kit.material = roof.tile; bit = clip(bit, (x, z) => -near(x, z));
     }
-    surface(kit, piece, (x, z) => y + thick + over(s, x, z), whole); }
+    if (!detail && /^tile/.test(roof.tile)) laid.push(bit.map((p) => v3(p[0], y + thick + over(s, ...p), p[1])));
+    else surface(kit, bit, (x, z) => y + thick + over(s, x, z), whole); }
+    if (laid.length) layTiles(kit, laid); }
+  if (capped.length && /^(tile|red)/.test(roof.tile)) capRoof(kit, capped, edge, sides, roof.tile);
   if (detail < 2) for (const [i, s] of sides.entries()) {
     if (out[i] < (detail === 0 ? 0.05 : 0.25)) continue;
     const a = edge[i], b = edge[(i + 1) % ring.length], c = ring[i], d = ring[(i + 1) % ring.length], line = profile(slopes, a, b), down = detail === 0 ? 0.02 : -thick;
@@ -2351,6 +2725,15 @@ function windowFor(o: Hole, all: readonly Hole[]): Hole {
 /** Whether an opening keeps to the part of a wall that no neighbour stands against. */
 const within = (s: Side, o: Hole, by: number) => !s.free || (o.u - o.half - by > s.free[0] && o.u + o.half + by < s.free[1]);
 const cornerWidth = (look: Look) => look.grand ? 0.61 : 0.34;
+/** Rough blocks up a jamb or a corner, one to each half metre with smooth stone between. `edge`: its clean side, `way`: where they reach. */
+function bossedBlocks(f: Facade, edge: number, way: 1 | -1, wide: number, low: number, high: number, d: number) {
+  const n = Math.max(2, Math.round((high - low) / 0.52)), step = (high - low) / n, tall = Math.min(0.33, step * 0.64);
+  f.kit.material = 'rough';
+  for (let i = 0; i < n; i++) {
+    const at = low + (step - tall) * i / Math.max(1, n - 1) + step * i, u = edge + way * wide;
+    f.block(Math.min(edge, u), Math.max(edge, u), at, at + tall, 0, d);
+  }
+}
 function windowInWall(look: Look, s: Side, o: Hole): Hole | null {
   if (!look.generatedWindows || o.own || o.through || o.curtain || o.shopfront || (isDoor(o) && !o.balcony)) return o;
   const left = Math.max(-s.l / 2, s.free?.[0] ?? -Infinity), right = Math.min(s.l / 2, s.free?.[1] ?? Infinity);
@@ -2381,6 +2764,7 @@ export function lowerStorey(look: Look, s: Side, k: number): Hole[] {
 function fit(look: Look, s: Side, i: number) {
   const over = look.land, under = look.floors.slice(0, i).reduce((sum, f) => sum + f, 0), at = look.door ?? 0;
   let all=look.holes(s,i,s.l);
+  if (look.avental && i>0) all=withAvental(look,s,i,all);
   // Both ends of the passage must stay open, including on rising ground.
   const walk=i===0 && look.passage;
   if (walk && s.first) {
@@ -2419,8 +2803,10 @@ function fit(look: Look, s: Side, i: number) {
     }
   }
   const main = s.first && i === 0 ? all.filter((o) => isDoor(o) && o.pane !== 'stall').reduce<Hole | null>((a, b) => !a || Math.abs(b.u - at) < Math.abs(a.u - at) ? b : a, null) : null;
-  let from = -s.l / 2 + 0.04; const out: Hole[] = [];
+  // (what the module of a street has set from a photograph is no guess: the rules for slopes below neither take it away nor turn it into a door)
+  let from = -s.l / 2 + 0.04; const out: Hole[] = [], recorded = new Set<Hole>();
   for (let o of all) {
+    const own = !guessed.has(o);
     if (o.curtain) {
       const last = i === look.floors.length-1, inset = o.curtain.post != null;
       const height = look.floors[i];
@@ -2453,6 +2839,10 @@ function fit(look: Look, s: Side, i: number) {
       const shift=h+.04-o.y0;
       o={...o,y0:o.y0+shift,y1:o.y1+shift,raisedEntry:true};
     }
+    // Low houses on a steep lane: each door stands whole on its own pavement, its head goes down with it.
+    // Their windows keep a usable height: the sill comes down with the ceiling.
+    if (look.lowStoreys && isDoor(o)) { if (over && i===0) o={...o,y0:h+.05,y1:h+1.95,raisedEntry:true}; }
+    else if (look.lowStoreys && look.floors[i]<2.3) o={...o,y0:Math.min(o.y0,look.floors[i]*.3)};
     if (look.fitEntry && over && s.first && i===0 && isDoor(o)) {
       // The second door may be half a metre uphill of the main threshold.
       const y0=h+.17;
@@ -2479,7 +2869,7 @@ function fit(look: Look, s: Side, i: number) {
       }
     }
     // (on the upper street of a slope: no balcony where one walks under it, or against it)
-    if (s.open && over && i > 0 && h > -2.1 && (o.balcony || o.y0 < 0.3)) o = { ...o, balcony: undefined, rail: undefined, y0: Math.max(0.85, o.y0) };
+    if (s.open && over && i > 0 && !o.surveyedEntry && h > -2.1 && (o.balcony || o.y0 < 0.3)) o = { ...o, balcony: undefined, rail: undefined, y0: Math.max(0.85, o.y0) };
     // Reserve the band for circular vents above the last row, even on a
     // short storey. Keep the floor count and measured eaves unchanged.
     const vents=s.first && i>0 && i===look.floors.length-1 && look.oculi &&
@@ -2492,7 +2882,9 @@ function fit(look: Look, s: Side, i: number) {
     if (!fitted || !within(s, fitted, wide + (fitted.balcony ? 0.2 : 0.05))) continue;
     o = fitted;
     if (o.u - o.half - wide < from || o.u + o.half + wide > s.l / 2 - 0.04 || y1 < o.y0 + 0.3) continue;
-    if (over && h > o.y0 + (o.y0 < 0.3 || o.raisedEntry ? (o === main ? 1.1 : 0.45) : -0.15)) continue;
+    // A recorded window stays where the ground comes up to its sill: the land is fitted anew with every bake, a few centimetres took such windows away.
+    if (over && own && !isDoor(o) && o.y0 >= 0.3 && !o.raisedEntry && h > o.y0 - 0.15 && h < o.y0 + 0.3) { if (h > o.y0 - 0.03) o = { ...o, y0: h + 0.03 }; }
+    else if (over && h > o.y0 + (o.y0 < 0.3 || o.raisedEntry ? (o === main ? 1.1 : 0.45) : -0.15)) continue;
     if (o.rail && o.balcony==='iron' && look.wrapRails && !o.flush && !look.flush) {
       for (const [level,before,after] of look.wrapRails) {
         if (level!==i+1 || !o.rail) continue;
@@ -2500,14 +2892,15 @@ function fit(look: Look, s: Side, i: number) {
         else if (after===s.edge && o.rail[0]<-s.l/2+.4) o={...o,turnRail:'start',rail:[-s.l/2,o.rail[1]]};
       }
     }
-    out.push(y1 < o.y1 ? { ...o, y1 } : o); from = o.u + o.half + wide + 0.02;
+    if (y1 < o.y1) o = { ...o, y1 };
+    out.push(o); if (own) recorded.add(o); from = o.u + o.half + wide + 0.02;
   }
   // a storey level with the upper street has a door there, in the place of the window nearest to the middle
   if (s.open && over && i > 0 && !look.fixedReturnEntries) {
-    const level = (o: Hole) => { const p = s.f.at(o.u, 0, 0.5); return over(p.x, p.z) - under; }, by = out.filter((o) => Math.abs(level(o)) < 0.35).sort((p, q) => Math.abs(p.u) - Math.abs(q.u))[0];
+    const level = (o: Hole) => { const p = s.f.at(o.u, 0, 0.5); return over(p.x, p.z) - under; }, by = out.filter((o) => !recorded.has(o) && Math.abs(level(o)) < 0.35).sort((p, q) => Math.abs(p.u) - Math.abs(q.u))[0];
     if (by) { const y0 = Math.max(0, level(by)), y1 = Math.min(y0 + 2.05, look.floors[i] - 0.16 - look.wide); if (y1 - y0 > 1.7) out[out.indexOf(by)] = { u: by.u, half: Math.min(0.5, by.half + 0.05), y0, y1, pane: 'door', colour: 'door' }; }
   }
-  return out;
+  return look.underRoof ? look.underRoof(s,i,out) : out;
 }
 /**
  * What one comes in by at a door of the front: a slab before it, and where the land lies lower, steps down to it. They come out no farther than the street has room
@@ -2596,7 +2989,10 @@ function volumeSides(kit: MeshKit, h: House, wing: RoofPart): Side[] {
   const outer = sidesOf(kit, h.outline!, h.turn, h.joined, h.open);
   return sidesOf(kit, wing.ring, h.turn, undefined).map((s, i): Side => {
     const edge = wing.edges[i];
-    if (edge < 0) return { ...s, edge, first: false, party: true, face: 'back' };
+    if (edge < 0) {
+      const over = wing.over?.find(([side]) => side === i);
+      return { ...s, edge, first: false, party: !over, face: 'back', ...(over && { above: over[1] }) };
+    }
     const original = outer[edge], [x,z] = h.outline![edge], [u,v] = wing.ring[i];
     const shift = (original.l - s.l)/2 - Math.hypot(u-x,v-z);
     const free = original.free;
@@ -2609,18 +3005,29 @@ function volumeSides(kit: MeshKit, h: House, wing: RoofPart): Side[] {
 // Back wings can sit lower down the hill. Space their windows from the
 // measured eave, without inventing another entrance or a set of balconies.
 function roofParts(h:House, year:number) {
-  return year===2026 ? h.lidar?.parts ?? h.front?.profile?.parts ?? ilhaParts(h) ?? coutinhosParts(h) : undefined;
+  return year===2026 ? h.lidar?.parts ?? h.front?.profile?.parts ?? ilhaParts(h) ?? coutinhosParts(h) :
+    h.seed===COSTA_LOBO && h.courts ? coutinhosParts(h,year) : undefined;
 }
 function wingBase(h: House, wing: RoofPart) {
+  if (wing.base != null) return wing.base;
   // Moeda 3316. The separately surveyed five-storey return already
   // applies its own pavement offset relative to the front entrance.
   if (h.seed===1223601305 && wing.edges[0]===-1 && wing.eaves===33.2) return h.floor;
   if (h.seed===1274129942 && wing.edges[0]===2 && wing.eaves===95.17) return 90.34;
   return wing.edges[0] === 0 ? h.floor : Math.max(h.foot, Math.min(h.floor,wing.eaves-2.7));
 }
-function wingLook(h: House, look: Look, wing: RoofPart): Look {
+function wingLook(h: House, look: Look, wing: RoofPart, year: number): Look {
+  if (year===2026) look=sofia87Look(h,look);
+  if (year===2026) { const own=vascoWing(h,look,h.front?.profile?.parts?.indexOf(wing) ?? -1,wing.eaves-wingBase(h,wing)); if (own) return own; }
+  if (year===2026) { const own=junqueiroWing(h,look,wing,wingBase(h,wing)); if (own) return own; }
+  const levelled=year===2026 && avenida496Wing(h,look,wing);
+  if (levelled) return levelled;
+  if (year===2026) {
+    const own=storeys476Look(h,look,wing.edges[0],wingBase(h,wing));
+    if (own!==look) return own;
+  }
   if((h.seed===1584936231 || h.seed===556488487) && !h.lidar?.parts && !h.front?.profile)
-    return coutinhosWing(h,look,wing);
+    return coutinhosWing(h,look,wing,year);
   if(h.seed===2068787191 && h.front?.profile?.parts?.length===5){
     // At Fornalhinha 1208 the rear volumes meet the taller walls of
     // Padeiras 4057 and 5089. Keep the gallery and gate on the street.
@@ -2652,12 +3059,21 @@ function wingLook(h: House, look: Look, wing: RoofPart): Look {
       }))};
   }
   if (h.seed===25493349 && wing.edges[0]===0 && wing.eaves===79.51)
-    return {...look,floors:[wing.eaves-h.floor],jetty:0};
+    return ilhaStreet(h,look,wing.eaves);
+  // (the garden and the way up behind lie almost at the head of its walls: no light of it is known)
+  if (h.seed===25493349 && wing.eaves===81.43) return {...look,floors:[wing.eaves-h.floor],jetty:0,wall:'white',holes:()=>[]};
   if (h.seed===1981295130 && !h.lidar && wing.edges[0]===0 && h.front?.profile?.parts?.length===4)
     return navarroWing(look,h.front.profile.parts.indexOf(wing),wing.eaves-h.floor);
   // A shared set of storeys can run under several different pitches. Generate
   // the openings once per full wall width and keep only those on this piece.
-  if (h.lidar?.openingEaves != null) {
+  const upper = year===2026 && cabidoWing(h,look,wing);
+  if (upper) return upper;
+  // The low flat annexes behind Fernandes Tomás 54-56 end under the upper rows of the house.
+  if (h.seed===TRABUQUETE && wing.finish==='gravel') {
+    const height=wing.eaves-wingBase(h,wing);
+    return {...look,jetty:0,floors:[height/2,height/2],holes:()=>[]};
+  }
+  if (h.lidar?.openingEaves != null && !isVelhaLow(h,wing)) {
     const floors = look.floors.slice();
     floors[floors.length-1] += wing.eaves-h.lidar.openingEaves;
     return { ...look, jetty:0, floors, holes(s,i,l) {
@@ -2668,19 +3084,28 @@ function wingLook(h: House, look: Look, wing: RoofPart): Look {
         .filter(o => Math.abs(o.u)+o.half <= l/2);
     }};
   }
-  if (wing.storeys && wing.storeys.length===look.floors.length &&
-      Math.abs(wing.storeys.reduce((a,b)=>a+b,wingBase(h,wing))-wing.eaves)<.001) {
+  // (the ground floor takes up what the ground has moved since they were measured: those over it stay where they were seen)
+  const odd = wing.storeys && wing.storeys.length<=look.floors.length ? wing.eaves-wing.storeys.reduce((a,b)=>a+b,wingBase(h,wing)) : NaN;
+  if (wing.storeys && Math.abs(odd)<FLOOR_SLACK) {
+    const storeys = Math.abs(odd)<.001 ? wing.storeys : wing.storeys.map((v,i)=>i ? v : v+odd);
     if (h.seed===1833170678 && wing.edges[0]===0)
-      return {...look, floors:wing.storeys, jetty:0, tileLip:undefined,
+      return {...look, floors:storeys, jetty:0, tileLip:undefined,
         holes:(s,i,l)=>s.edge===12 ? [] : look.holes(s,i,l)};
-    return {...look, floors:wing.storeys, jetty:0, tileLip:undefined};
+    return {...look, floors:storeys, jetty:0, tileLip:undefined};
   }
+  // The south half of this front is a storey lower: the rows of the north half go on along it, without the top one.
+  if (h.seed===1705770795 && wing.eaves===29.96)
+    return {...look, jetty:0, floors:[look.floors[0],wing.eaves-wingBase(h,wing)-look.floors[0]]};
   if (wing.edges[0] === 0) {
     const span = wing.windowSpan;
-    if (!span) return { ...look, jetty: 0 };
+    // The common storeys end at the common eaves. Where this wing stands higher, its top storey goes on up to its own eaves:
+    // the measured roof starts there and would hang over a gap.
+    const rest = wing.planes ? wing.eaves-wingBase(h,wing)-look.floors.reduce((a,b)=>a+b,0) : 0;
+    if (rest > .02) look = { ...look, floors: look.floors.map((f,i)=>i===look.floors.length-1 ? f+rest : f) };
+    if (!span) return { ...look, jetty: 0, ...(REAR_EAVES[h.seed] && { wingDrop: look.eavesDrop }) };
     // Keep the bay count of the whole elevation, but centre the windows
     // on the portion visible before the neighbouring wall starts.
-    return { ...look, jetty: 0, holes(s,i,l) {
+    return { ...look, jetty: 0, ...(REAR_EAVES[h.seed] && { wingDrop: look.eavesDrop }), holes(s,i,l) {
       const row = look.holes(s,i,l);
       if (s.edge !== span.edge || s.first) return row;
       const width = span.end-span.start, offset = (span.end+span.start-l)/2;
@@ -2690,9 +3115,11 @@ function wingLook(h: House, look: Look, wing: RoofPart): Look {
       return visible.map(o=>({...o,u:offset+o.u*width/l}));
     }};
   }
-  const y = wingBase(h,wing), height = wing.eaves-y, n = clamp(Math.round(height/3.15),1,18);
+  // (4.72 m of wall is one storey, not two of 2.36 without a window)
+  const y = wingBase(h,wing), height = wing.eaves-y, whole = clamp(Math.round(height/3.15),1,18), n = whole>1 && height/whole<2.45 ? whole-1 : whole;
   const land = look.land;
   return {
+    wingDrop: REAR_EAVES[h.seed] && look.eavesDrop,
     // The base of the house goes on round its back rooms at the same level, up to their eaves at most.
     ...(look.base && look.generatedWindows ? { base: [look.base[0], Math.min(look.base[1]+h.floor-y, height-.02)] as Look['base'], below: look.below, baseRound: true } : {}),
     wall: look.wall, band: look.band, wide: .08, deep: .1, roof: look.roof,
@@ -2713,8 +3140,16 @@ function wingLook(h: House, look: Look, wing: RoofPart): Look {
               sill = Math.max(sill,block.top-base+.14);
           }
         }
-        return {u, half:.49, y0:sill, y1:Math.min(sill+1.22,height/n-.2), pane:'plain' as const};
+        const o: Hole = {u, half:.49, y0:sill, y1:Math.min(sill+1.22,height/n-.2), pane:'plain'}; guessed.add(o); return o;
       }).filter(o=>{
+        if (s.above!=null && y+i*height/n+o.y0-.08 < s.above+.25) return false;
+        // A neighbour against a wall of the outline hides the rows below its top on this wing as well.
+        const touching=h.adjoining?.filter(t=>t.edge===s.edge);
+        if (touching?.length && s.edge!=null) {
+          const r=h.outline!, p=r[s.edge], q=r[(s.edge+1)%r.length], w=Math.hypot(q[0]-p[0],q[1]-p[1]), c=s.f.at(o.u,0,0);
+          const along=((c.x-p[0])*(q[0]-p[0])+(c.z-p[1])*(q[1]-p[1]))/w;
+          if (!clearRow([{...o,u:along-w/2}],touching,y+i*height/n,w,.08).length) return false;
+        }
         const span=wing.windowSpan;
         if (!span || span.edge!==s.edge || (span.above!=null && y+i*height/n+o.y0-.08>=span.above)) return true;
         return o.u+l/2-o.half-.08>=span.start && o.u+l/2+o.half+.08<=span.end;
@@ -2799,8 +3234,30 @@ function shapedGable(s: Side, top: number, roofAt: (x: number,z: number)=>number
   };
   // cover() already fills the triangle all the way up to a straight verge.
   const count = straight ? 0 : detail === 2 ? 12 : 40;
-  for (let i=0; i<count; i++) {
-    const a=l*(i/count-.5), b=l*((i+1)/count-.5), y0=crest(a), y1=crest(b);
+  const pieces: [number,number,number,number][] = [];
+  if (look.shapedEnd?.broken) {
+    const h=(q:number)=>top+peak*q+.16, half=l/2, a=l*.25;
+    pieces.push([-half,-a,h(.1),h(.76)],[-a,0,h(.54),h(1.05)],[0,a,h(1.05),h(.54)],[a,half,h(.76),h(.1)]);
+    for (const x of [-a,a]) {
+      kit.material=look.wall;
+      const lo=h(.54), hi=h(.76)+.12, n=f.out.clone().cross(UP).multiplyScalar(x<0 ? -1 : 1);
+      kit.quad(f.at(x,lo,-.2),f.at(x,lo,.07),f.at(x,hi,.07),f.at(x,hi,-.2),n);
+      kit.quad(f.at(x,lo,-.2),f.at(x,lo,.07),f.at(x,hi,.07),f.at(x,hi,-.2),n.clone().negate());
+    }
+    for (const x of [-half,half]) {
+      const lo=h(.1), out=f.at(x,0,0).sub(f.at(0,0,0)).normalize();
+      kit.material=look.wall;
+      kit.quad(f.at(x,top,-.16),f.at(x,top,.025),f.at(x,lo,.025),f.at(x,lo,-.16),out);
+      kit.material=look.roof.tile;
+      kit.quad(f.at(x,lo,-.2),f.at(x,lo,.07),f.at(x,lo+.12,.07),f.at(x,lo+.12,-.2),out);
+    }
+    if (detail<2) for (const x of [-half+.16,half-.16]) {
+      const p=f.at(x,0,-.06), y=h(.1)+.1;
+      kit.material='stoneAnca';
+      turned(kit,p.x,p.z,[[.11,y],[.11,y+.22],[.06,y+.27],[.14,y+.37],[.16,y+.46],[.12,y+.56],[0,y+.61]],detail ? 6 : 10);
+    }
+  } else for (let i=0;i<count;i++) { const a=l*(i/count-.5), b=l*((i+1)/count-.5); pieces.push([a,b,crest(a),crest(b)]); }
+  for (const [a,b,y0,y1] of pieces) {
     kit.material = look.wall;
     kit.quad(f.at(a,top,.025),f.at(b,top,.025),f.at(b,y1,.025),f.at(a,y0,.025),f.out);
     kit.quad(f.at(a,y0,-.16),f.at(b,y1,-.16),f.at(b,top,-.16),f.at(a,top,-.16),f.out.clone().negate());
@@ -2871,7 +3328,7 @@ function shapedGable(s: Side, top: number, roofAt: (x: number,z: number)=>number
 // step tests and the visible shopfront all use the same inset ground polygon.
 function galleryRing(ring: P[], look: Look): P[] {
   const columns = look.colonnade;
-  if (!columns || ring.length < 4 || look.floors.length<2 || look.jetty) return ring;
+  if (!columns || ring.length < 4 || look.floors.length<2 && !look.carries || look.jetty) return ring;
   const inner = grown(ring, ring.map((_,i)=>-clamp(columns[i]?.depth ?? 0,0,3.5)));
   return inner.every(([x,z],i)=>{
     const j=(i+1)%ring.length, a=ring[i], b=ring[j], dx=b[0]-a[0], dz=b[1]-a[1];
@@ -2951,20 +3408,36 @@ function parapetOrnament({f,l}:Side, y:number, look:Look, spec:NonNullable<Look[
   }
 }
 
-function raisedParapet(sides: Side[], top: number, look: Look, detail: Detail) {
+/** Whether a parapet stands on this wall. */
+const screened = ({party,first,open}: Side, look: Look) => (!look.screenOnly || first) && (look.roofWell || (!party && (first || open)));
+/** `behind`: how low the roof comes down inside some of these walls. */
+function raisedParapet(sides: Side[], top: number, look: Look, detail: Detail, behind?: Map<number, number>) {
   const height = look.parapetHeight;
   if (!height) return;
-  for (const [i,{f,l,party,first,open}] of sides.entries()) {
-    if (look.screenOnly && !first) continue;
-    if (!look.roofWell && (party || (!first && !open))) continue;
-    const kit=f.kit, shoulder=top+height;
+  for (const [i,side] of sides.entries()) {
+    if (!screened(side,look)) continue;
+    const {f,l}=side, kit=f.kit, shoulder=top+height, low=Math.min(top-.08,(behind?.get(i) ?? top)-.12);
     // Facade.block is open at the back. A freestanding parapet also faces the roof.
     const back=(a:number,b:number,y0:number,y1:number,d:number)=>{
       kit.quad(f.at(a,y0,d),f.at(b,y0,d),f.at(b,y1,d),f.at(a,y1,d),f.out.clone().negate());
     };
     kit.material=look.wall;
     f.block(-l/2,l/2,top-.08,shoulder,-.24,.04);
-    back(-l/2,l/2,top-.08,shoulder,-.24);
+    back(-l/2,l/2,low,shoulder,-.24);
+    // where the roof comes down lower, the wall under it may end before the back does
+    if (low<top-.13) f.panel(-l/2,l/2,low,top-.08,-.23);
+    if (look.parapetPanels && side.first && detail<2) {
+      const {count,finish}=look.parapetPanels, step=l/count, half=step/2-.3, y0=top+.1, y1=shoulder-.1;
+      for (let k=0;k<count;k++) {
+        const u=(k+.5)*step-l/2;
+        kit.material='dark'; f.panel(u-half,u+half,y0,y1,.045);
+        kit.material=finish;
+        const cols=detail ? 0 : Math.max(2,Math.round(half*2/.16)), rows=detail ? 0 : Math.max(2,Math.round((y1-y0)/.16));
+        if (detail) f.panel(u-half,u+half,y0,y1,.05);
+        for (let i=0;i<=cols && cols;i++) { const x=u-half+2*half*i/cols; f.block(x-.028,x+.028,y0,y1,.045,.075); }
+        for (let i=0;i<=rows && rows;i++) { const v=y0+(y1-y0)*i/rows; f.block(u-half,u+half,v-.028,v+.028,.045,.07); }
+      }
+    }
     kit.material=look.band;
     f.block(-l/2,l/2,shoulder,shoulder+.08,-.28,.09);
     back(-l/2,l/2,shoulder,shoulder+.08,-.28);
@@ -3074,10 +3547,10 @@ function dormersOnSlopes(kit:MeshKit,sides:Side[],look:Look,top:number,roofAt:(x
     } else if (s && at>0 && at<1 && inset>.4) {
       const u=(at-.5)*s.l,t=edgeHeight(s.f,u,inset)+1.08;
       kit.material=look.band;
-      s.f.block(u-.22,u+.22,top-.11,t,-inset-.27,-inset+.27);
-      s.f.block(u-.27,u+.27,t-.18,t-.06,-inset-.31,-inset+.31);
+      free(s.f).block(u-.22,u+.22,top-.11,t,-inset-.27,-inset+.27);
+      free(s.f).block(u-.27,u+.27,t-.18,t-.06,-inset-.31,-inset+.31);
       kit.material='slate';
-      s.f.block(u-.25,u+.25,t,t+.105,-inset-.29,-inset+.29);
+      free(s.f).block(u-.25,u+.25,t,t+.105,-inset-.29,-inset+.29);
     }
   }
   for(const [key,locations] of Object.entries(look.roofLights ?? {})) {
@@ -3091,9 +3564,9 @@ function dormersOnSlopes(kit:MeshKit,sides:Side[],look:Look,top:number,roofAt:(x
       const front=.49, back=2.2;
       const base=Math.max(edgeHeight(f,u-hw,front),edgeHeight(f,u+hw,front))+.02;
       const head=base+1.24, peak=head+.54*hw;
-      kit.material='tileOld';
+      kit.material=look.roofLightFinish ?? 'tileOld';
       f.block(u-hw,u+hw,top-.08,head,-back,-front);
-      kit.material='ironWhite';
+      kit.material=look.roofLightFinish ?? 'ironWhite';
       f.panel(u-hw,u+hw,base,head,.02-front);
       kit.tri(f.at(u-hw,head,-front),f.at(u+hw,head,-front),f.at(u,peak,-front),f.out);
       kit.tri(f.at(u-hw,head,-back),f.at(u+hw,head,-back),f.at(u,peak,-back),f.out.clone().negate());
@@ -3104,6 +3577,7 @@ function dormersOnSlopes(kit:MeshKit,sides:Side[],look:Look,top:number,roofAt:(x
         kit.quad(...quad,UP);
         kit.material='white';
         kit.quad(...quad,DOWN);
+        kit.material=look.roofLightFinish ?? 'white';
         kit.beam(tip,lip,.094,.084,f.out);
       }
       kit.material='glass';
@@ -3169,11 +3643,43 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
   const groundRing = wing || y!==h.floor ? ring : galleryRing(ring,look);
   const low = wing ? volumeSides(kit,h,wing) : sidesOf(kit,groundRing,h.turn,joined,h.open);
   const up = look.jetty && ring.length===4 ? grown(ring,[look.jetty,0,0,0]) : ring;
+  /** The eaves written for this roof, by the wall they stand on. */
+  const lipsOnWalls = () => {
+    const planes = look.openEaves && (wing ? wing.planes : look.roof.compound?.slopes ?? look.roof.planes), own = wing ?? look.roof.compound, outer = wing ? ring : up as P[];
+    return planes ? new Map(eaveLips({ring:outer,planes,groups:own?.groups,caps:own?.caps},lipWalls(outer,high,look)).flatMap((v,i)=>v.length ? [[high[i],v] as const] : [])) : undefined;
+  };
   const high = up === groundRing ? low : sidesOf(kit,up,h.turn,joined,h.open);
   let top = y; const levels = look.floors.map((f) => { const at = top; top += f; return at; }), n = levels.length, first = levels[1] ?? top, lowWall = look.low ?? look.wall, base = look.base, storeys = detail === 0 && n > 5;
   // Keep the 0.9 m margin of settle() above the uphill side of a courtyard.
   // This changes only the eaves, not the number of storeys or the door level.
   if (h.courts?.high != null && !(wing && h.seed===1833170678)) top = Math.max(top, h.courts.high + 0.9);
+  // The surveyed roof can come down lower than the eaves of the street: the walls end under it, with their rows of windows.
+  const slopes = wing ? wing.planes : h.courts || look.mansard ? undefined : look.roof.compound?.slopes ?? look.roof.planes;
+  const heads = slopes && wallHeads(up, slopes, wing ? wing.groups : look.roof.compound?.groups, y, top, n,
+    (i) => look.parapet === 'front' ? high[i].first : look.parapetHeight && !wing && screened(high[i], look));
+  if (heads) {
+    const drop: Record<number, number> = {};
+    for (const i of heads.low.keys()) {
+      low[i].under = high[i].under = true;
+      const edge = high[i].edge ?? i, less = heads.drop.get(i);
+      if (less && edge >= 0 && (wing || y === h.floor)) drop[edge] = less;
+    }
+    look = { ...look, ...(wing ? { wingDrop: { ...drop, ...look.wingDrop } } : { eavesDrop: { ...drop, ...look.eavesDrop } }), underRoof(s, i, row) {
+      if (!s.under) return row;
+      const level = pressed(s, levels[i]), less = drop[s.edge!], k = less && less === dropOf(s.edge) ? (top - less - y) / (top - y) : 1;
+      if (k < 0.97) row = row.map((o) => !i && isDoor(o) ? { ...o, y1: Math.min(o.y1, look.floors[0] * k - 0.3 - (o.rise ?? 0)) } : { ...o, y0: o.y0 * k, y1: o.y1 * k, ...(o.rise && { rise: o.rise * k }) });
+      // A window close under the eaves is a little shorter where the slope dips. One the roof really cuts was never there.
+      return row.flatMap((o) => {
+        if (!i && isDoor(o)) return [o];
+        const room = Math.min(...[-1, 1].map((side) => { const p = s.f.at(o.u + side * o.half, 0, 0); return heads.over(p.x, p.z); })) - level - 0.03;
+        const over = o.y1 + (o.rise ?? 0) - room;
+        return over <= 0 ? [o] : over < 0.25 * (o.y1 - o.y0) ? [{ ...o, y1: o.y1 - over }] : [];
+      });
+    } };
+  }
+  const beneath = (s: Side) => { kit.trim = s.under ? heads!.trim : null; };
+  /** The height of a floor on this wall, where its storeys are pressed together under lower eaves. */
+  const pressed = (s: Side, v: number) => { const less = dropOf(s.edge); return less && v > y ? y + (v - y) * (top - less - y) / (top - y) : v; };
   // in a front of timber and plaster the windows have frames of wood
   const wood = up !== ring && look.posts === 'timber' ? { ...look, band: 'timber', wide: 0.09 } : look, of = (s: Side, i: number) => i > 0 && s.face === 'front' ? wood : look;
   /** What is in a wall under the ground floor, from `from` up: the storeys below the street, or the cellar windows of a back wall. */
@@ -3188,13 +3694,17 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     }
     return rows;
   };
-  const wall = (s: Side, a: number, b: number, from: number, to: number, m: string) => {
+  // The eaves behind can be lower than those of the street. The wall and its rows end under them.
+  const dropOf = (edge?: number) => edge == null ? 0 : look.deckDrop ? look.deckDrop[edge] ?? 0 : wing ? look.wingDrop?.[edge] ?? 0 : y !== h.floor ? 0 : look.eavesDrop?.[edge] ?? 0;
+  const fullWall = (s: Side, a: number, b: number, from: number, to: number, m: string) => {
+    const drop = dropOf(s.edge), fitted = (v: number) => drop && v > y ? y + (v - y) * (top - drop - y) / (top - y) : v;
+    from = fitted(from); to = fitted(to);
     const observed = !wing && y===h.floor && h.streetWalls?.find(v=>v.volume===0)?.walls.find(w=>w.edges.includes(s.edge!));
     if (observed) {
       if (!a) streetWall(s.f,observed,-s.l/2,s.l,foot-1,y,top,detail,look.streetGround);
       return;
     }
-    const sideFinish = y === h.floor && s.open && s.edge != null ? look.sideBase?.[s.edge] : undefined;
+    const sideFinish = y === h.floor && (s.open || look.paintSides) && s.edge != null ? look.sideBase?.[s.edge] : undefined;
     if (sideFinish?.wall) m = a === 0 ? sideFinish.low ?? sideFinish.wall : sideFinish.wall;
     const section = s.first ? look.wallSection : s.edge != null && (a > 0 || y!==h.floor) ? look.sideBase?.[s.edge]?.wallSection : undefined;
     if (section) s = { ...s, f: colouredWall(s.f,s.l,m,section) };
@@ -3262,16 +3772,31 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     if (!any && rows.every(([, r]) => !r.length) || (detail > 0 && !rows.some(([,r])=>r.some(o=>o.through)))) {
       if (bare) { kit.material = bare; s.f.panel(-s.l / 2, s.l / 2, from, y, 0); }
       const rim = detail===2 && look.formEarly && b===n ? tileEdge : 0;
-      kit.material = m; s.f.panel(-s.l / 2, s.l / 2, bare ? y : from, to+rim, 0);
+      kit.material = m;
+      // Beside a lower wall the blank gable comes down with the roof.
+      const roof = look.roof.compound, turns = high.length, next = s.edge != null && (dropOf((s.edge + 1) % turns) || dropOf((s.edge + turns - 1) % turns));
+      if (roof && next && to === top && up.length === turns) {
+        const line = wallProfile(roof.slopes, up[0], up[s.edge!], up[(s.edge! + 1) % turns], roof.groups).map(([t,v]) => [(t - .5) * s.l, v] as const), low = bare ? y : from;
+        for (let k = 1; k < line.length; k++) {
+          const [p, u] = line[k - 1], [q, v] = line[k], cut = (top - u) / (v - u), at = p + (q - p) * cut;
+          const steps = u < top !== v < top ? [[p, Math.min(u, top)], [at, top], [q, Math.min(v, top)]] : [[p, Math.min(u, top)], [q, Math.min(v, top)]];
+          for (let j = 1; j < steps.length; j++) kit.quad(s.f.at(steps[j - 1][0], low, 0), s.f.at(steps[j][0], low, 0), s.f.at(steps[j][0], steps[j][1], 0), s.f.at(steps[j - 1][0], steps[j - 1][1], 0), s.f.out);
+        }
+      } else s.f.panel(-s.l / 2, s.l / 2, bare ? y : from, to+rim, 0);
     }
     else {
       let bottom = from;
-      for (const [i, r] of rows.sort((p, q) => p[0] - q[0])) { const at = i < 0 ? y + i * 2.7 : levels[i], end = i < 0 ? at + 2.7 : i + 1 < n ? levels[i + 1] : top, low = i ? at : Math.max(bottom, at + Math.min(0, ...r.map((o) => o.y0))); if (low > bottom + 1e-3) { kit.material = i > 0 ? m : bare ?? m; s.f.panel(-s.l / 2, s.l / 2, bottom, low, 0); } row(s.f, s.l, at, low, end, r, i < 0 ? bare ?? m : m, wallLook(i), detail, storeys || (!street(s) && !look.second?.(s))); bottom = end; }
+      // A door that goes down to a falling pavement is cut into the blank wall below the floor too.
+      const sunk = Math.min(0, ...rows.filter(([i]) => i === 0).flatMap(([, r]) => r.map((o) => o.y0)));
+      const sheet: WallSheet | undefined = detail ? undefined : [];
+      for (const [i, r] of rows.sort((p, q) => p[0] - q[0])) { const at = i < 0 ? y + i * 2.7 : fitted(levels[i]), end = i < 0 ? at + 2.7 + (i === -1 && !r.length ? Math.max(sunk, -2.6) : 0) : fitted(i + 1 < n ? levels[i + 1] : top), low = i ? at : Math.max(bottom, at + Math.min(0, ...r.map((o) => o.y0))); if (low > bottom + 1e-3) { kit.material = i > 0 ? m : bare ?? m; s.f.panel(-s.l / 2, s.l / 2, bottom, low, 0); } if (detail && !look.passage && end > low && !r.some(o => o.through)) { kit.material = i < 0 ? bare ?? m : m; s.f.panel(-s.l / 2, s.l / 2, low, end, 0); } row(s.f, s.l, at, low, end, r, i < 0 ? bare ?? m : m, wallLook(i), detail, storeys || (!street(s) && !look.second?.(s)), undefined, undefined, sheet); bottom = end; }
+      if (sheet) { const before = kit.material; for (const w of joinedWalls(sheet)) { kit.material = w.m; s.f.panel(w.u0, w.u1, w.v0, w.v1, 0); } kit.material = before; }
       if (to > bottom + 1e-3) { kit.material = m; s.f.panel(-s.l / 2, s.l / 2, bottom, to, 0); }
       return;
     }
-    for (const [i, r] of rows) if (r.length) row(s.f, s.l, i < 0 ? y + i * 2.7 : levels[i], 0, 0, r, m, wallLook(i), detail, false);
+    for (const [i, r] of rows) if (r.length) row(s.f, s.l, i < 0 ? y + i * 2.7 : fitted(levels[i]), 0, 0, r, m, wallLook(i), detail, false);
   };
+  const wall = (s: Side, ...rest: [number, number, number, number, string]) => { beneath(s); fullWall(s, ...rest); kit.trim = null; };
   if (look.doubleBase && n > 2 && high === low && !look.opposite) {
     for (const s of low) {
       wall(s, 0, 2, foot - 1, levels[2], lowWall);
@@ -3296,7 +3821,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       wall(s, n - 1, n, levels[n - 1], top, s.first ? look.topWall : look.wall);
     }
   } else if (high === low && lowWall === look.wall) for (const s of low) {
-    const paint = y === h.floor && s.open && s.edge != null ? look.sideBase?.[s.edge]?.low : undefined;
+    const paint = y === h.floor && (s.open || s.first) && s.edge != null ? look.sideBase?.[s.edge]?.low : undefined;
     if (!paint) wall(s, 0, n, foot - 1, top, look.wall);
     else {
       wall(s, 0, 1, foot - 1, first, paint);
@@ -3320,7 +3845,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
         if (!side) continue;
         const {f,l}=side;
         const a=(span[0]-.5)*l,b=(span[1]-.5)*l;
-        const sill=levels[row-1],head=levels[row] ?? top+(look.screenOnly ? look.parapetHeight ?? 0 : 0);
+        const sill=pressed(side,levels[row-1]),head=levels[row]!=null ? pressed(side,levels[row]) : top-dropOf(side.edge)+(look.screenOnly ? look.parapetHeight ?? 0 : 0);
         const y0=mix(sill,head,height[0]),y1=mix(sill,head,height[1]);
         if (fins) {
           const count=clamp(Math.round(fins),1,64);
@@ -3332,7 +3857,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
           continue;
         }
         kit.material=louvres ? 'limeDark' : finish;
-        f.block(a,b,y0,y1,Math.max(0,depth-.08),depth);
+        free(f).block(a,b,y0,y1,Math.max(0,depth-.08),depth);
         if (!louvres) continue;
         const count=clamp(Math.round(louvres),1,24);
         kit.material=finish;
@@ -3350,6 +3875,8 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       if (graded(s)) continue;
       const known = s.edge != null && look.sideBase?.[s.edge];
       if (!round && (s.party || (s.face === 'back' && !s.open))) continue;
+      // In the paint of the wall itself a base is only a scratch of light along it.
+      if (!round && base[0] === lowWall && !(known && (known.plinth || known.plinthHeight != null))) continue;
       if (round && !known) {
         // (a seam between two parts of one house has no edge of its own)
         if (wing && s.party && !(s.edge! >= 0)) continue;
@@ -3358,7 +3885,7 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
         const from = look.below && look.below !== base[0] && y - (foot - 1) > 1.3 ? y : foot - 1;
         if (s.party) { sheltered(s, from, y + base[1], 0.03); continue; }
         // (on level ground nothing of it shows under a door)
-        const level = y - foot < 0.35, holes = [...fit(look, s, 0).map((o) => ({ ...o, y0: level && o.y0 < 0.3 ? from : y + o.y0, y1: y + o.y1 + (o.rise ?? 0) })),
+        const level = y - foot < 0.35, holes = [...fit(look, s, 0).flatMap((o) => o.cellarLight ? [o, { ...o, ...o.cellarLight, rise: 0 }] : [o]).map((o) => ({ ...o, y0: level && o.y0 < 0.3 ? from : y + o.y0, y1: y + o.y1 + (o.rise ?? 0) })),
           ...under(s, foot - 1).flatMap(([k, row]) => row.map((o) => ({ ...o, y0: y + k * 2.7 + o.y0, y1: y + k * 2.7 + o.y1 + (o.rise ?? 0) })))];
         const n = low.indexOf(s), based = (q: Side) => !q.party && !graded(q) && !(q.edge != null && look.sideBase?.[q.edge]);
         around(s, holes, look.wide, from, y + base[1], 0.03, [based(low[(n + low.length - 1) % low.length]), based(low[(n + 1) % low.length])]);
@@ -3367,15 +3894,22 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       const height = s.edge != null ? look.sideBase?.[s.edge]?.plinthHeight : undefined;
       kit.material = (s.edge != null && look.sideBase?.[s.edge]?.plinth) || base[0];
       const streetBase=height == null ? {look,offset:0} : elevation(look,s);
-      strips(s, fit(streetBase.look, s, 0).filter(isDoor), streetBase.look.wide, look.below && look.below !== base[0] ? y : foot - 1,
-        y + streetBase.offset + (height == null ? base[1] : clamp(height,0,streetBase.look.floors[0])), 0.03);
+      const from = look.below && look.below !== base[0] ? y : foot - 1, at = y + streetBase.offset;
+      // it goes round the windows too: on a slope those of the cellars look out through it
+      // and by the storeys of its own street where a wall has those
+      const own = elevation(look, s);
+      around(s, [...(own.look === streetBase.look ? [own] : [streetBase, own]).flatMap(({ look: face, offset }) => [0, 1].flatMap((i) => fit(face, s, i).flatMap((o) => o.cellarLight ? [o, { ...o, ...o.cellarLight, rise: 0 }] : [o])
+          // (a base measured higher than the first storey meets the windows of the second)
+          .map((o) => { const level = y + offset + (i ? face.floors[0] : 0); return { ...o, y0: !i && isDoor(o) ? from : level + o.y0, y1: level + o.y1 + (o.rise ?? 0) }; }))),
+        ...under(s, foot - 1).flatMap(([k, row]) => row.map((o) => ({ ...o, y0: y + k * 2.7 + o.y0, y1: y + k * 2.7 + o.y1 + (o.rise ?? 0) })))],
+      streetBase.look.wide, from, at + (height == null ? base[1] : clamp(height, 0, streetBase.look.floors[0])), 0.03, [false, false]);
     }
     // the doorstep
     // A setback starts a fresh local floor count. Its balcony doors are
     // above the pavement and must not grow masonry steps under their slabs.
     const doors = base0.first && !graded(base0) && (y<=h.floor+.001 || wing) ? fit(look,base0,0) : [];
     kit.material='stone';
-    for (const o of doors) if (isDoor(o) && o.pane!=='stall') doorstep(base0,o,y,look,doors);
+    for (const o of doors) if (isDoor(o) && o.pane!=='stall' && !o.walk && !o.bayDetail?.porch) doorstep(base0,o,y,look,doors);
     if (y===h.floor && look.sideBase) for (const side of low) {
       if (!side.open || side.party || side.edge==null) continue;
       const observed=look.sideBase[side.edge];
@@ -3405,18 +3939,39 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
         }
       }
     }
-    if (look.belts) { kit.material = look.belts; for (const s of high) if (street(s) && !(look.opposite && look.second?.(s))) for (let i = 1; i < n; i++) s.f.block(-s.l / 2, s.l / 2, levels[i] - (look.grand ? 0.2 : 0.09), levels[i] + 0.05, 0, 0.05); }
-    if (look.corners) { kit.material = look.corners; for (const s of low) if (street(s)) for (const k of [-1, 1]) { const w = cornerWidth(look); s.f.block(k > 0 ? s.l / 2 - w : -s.l / 2, k > 0 ? s.l / 2 : -s.l / 2 + w, foot - 1, top, 0, 0.04); } }
-    if (look.seam) { kit.material = look.seam; const { f: g, l } = front; g.panel(-l / 2, -l / 2 + 0.34, foot - 1, top, 0.035); }
+    if (look.belts) { kit.material = look.belts; for (const s of high) if (street(s) && !(look.opposite && look.second?.(s))) for (let i = 1; i < n; i++) { const at = pressed(s, levels[i]); beneath(s); s.f.block(-s.l / 2, s.l / 2, at - (look.grand ? 0.2 : 0.09), at + 0.05, 0, 0.05); } kit.trim = null; }
+    if (look.corners) { kit.material = look.corners; for (const s of low) if (street(s)) for (const k of [-1, 1]) { const w = cornerWidth(look); beneath(s); s.f.block(k > 0 ? s.l / 2 - w : -s.l / 2, k > 0 ? s.l / 2 : -s.l / 2 + w, foot - 1, top - dropOf(s.edge), 0, 0.04); kit.trim = null; } }
+    if (look.blockedCorners && !detail) {
+      const s = high[0], up = n > look.blockedCorners ? levels[look.blockedCorners] : top;
+      for (const k of [-1, 1] as const) bossedBlocks(s.f, k * s.l / 2, k > 0 ? -1 : 1, cornerWidth(look) + 0.06, foot, up - 0.1, 0.1);
+    }
+    if (look.seam) { kit.material = look.seam; const { f: g, l } = front; g.panel(-l / 2, -l / 2 + 0.34, foot - 1, top - dropOf(front.edge), 0.035); }
     if (look.cornice) {
+      const lipped = lipsOnWalls();
       kit.material = look.cornice;
-      for (const s of high) if (street(s)) {
-        const w=s.l/2;
-        if (wing?.planes && s.first && look.tileLip===0) {
+      for (const s of high) if (street(s) && !look.plainHead?.some((k) => k === s.edge)) {
+        const w=s.l/2, line=s.under && heads!.low.get(high.indexOf(s)), lips=lipped?.get(s);
+        // under the eaves the cornice keeps to the tiles, on the rest of the wall to its head
+        if (lips) drawEaveCornice(kit,(u,h,d)=>s.f.at(u-w,h,d),lips,s.f.out);
+        const bare=lips ? between(lips,s.l).map(([a,b]) => [a-w,b-w] as const) : [[-w,w] as const];
+        if (line) {
+          // it runs along the eaves the roof has over this wall
+          for (const run of eavesRun(line,s.l,top-dropOf(s.edge))) for (const [first,last] of bare) {
+            const a=Math.max(run.a,first), b=Math.min(run.b,last), level=(u: number)=>run.from+(run.to-run.from)*(u-run.a)/(run.b-run.a);
+            if (b-a<.01) continue;
+            const from=level(a), to=level(b), at=(u: number,h: number,d: number)=>s.f.at(u,h,d), p=from-.2,q=to-.2,r=to-.02,t=from-.02;
+            kit.quad(at(a,p,.16),at(b,q,.16),at(b,r,.16),at(a,t,.16),s.f.out);
+            kit.quad(at(a,t,0),at(b,r,0),at(b,r,.16),at(a,t,.16),UP);
+            kit.quad(at(a,p,0),at(b,q,0),at(b,q,.16),at(a,p,.16),DOWN);
+            const along=at(1,0,0).sub(at(0,0,0));
+            kit.quad(at(b,q,0),at(b,q,.16),at(b,r,.16),at(b,r,0),along);
+            kit.quad(at(a,p,0),at(a,p,.16),at(a,t,.16),at(a,t,0),along.clone().negate());
+          }
+        } else if (wing?.planes && s.first && look.tileLip===0) {
           // Keep the mouldings below the sloping soffit at their outer edge.
           s.f.block(-w,w,top-.27,top-.14,0,.10);
           s.f.block(-w,w,top-.21,top-.15,0,.18);
-        } else s.f.block(-w,w,top-.2,top-.02,0,.16);
+        } else { const head = top-dropOf(s.edge); for (const [a,b] of bare) s.f.block(a,b,head-.2,head-.02,0,.16); }
       }
     }
     if (look.posts && n > 1) {
@@ -3492,7 +4047,8 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       if (look.shapedEnd && high[look.shapedEnd.edge])
         shapedGable(high[look.shapedEnd.edge],wing.eaves,roofAt,look,detail);
     }
-    else coverSurface(kit, ring, [], wing.eaves, wing.ridge > wing.eaves, wing.ridge-wing.eaves);
+    else coverSurface(kit, ring, [], wing.eaves, wing.ridge > wing.eaves, wing.ridge-wing.eaves, look.roofCaps && detail===0);
+    if (look.wingFront && detail < 2) look.wingFront(high[0].f, levels, top, detail);
     return wing.eaves;
   }
   if (h.courts) {
@@ -3793,13 +4349,13 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
   }
   if (look.roofBalustrade && detail < 2) {
     const { f, l } = high[0];
-    balustrade(f, -l/2, l/2, top, true, look.band);
-    for (const u of [-l/2+0.19,l/2-0.19]) f.block(u-0.19,u+0.19,top,top+1.12,-0.26,0.12);
+    balustrade(free(f), -l/2, l/2, top, true, look.band);
+    for (const u of [-l/2+0.19,l/2-0.19]) free(f).block(u-0.19,u+0.19,top,top+1.12,-0.26,0.12);
     if(h.seed===546771624 && h.front?.profile?.eaves===97.18 && high[1]) {
       const {f:g,l:length}=high[1];
-      balustrade(g,-length/2,length/2,top,true,look.band);
-      for(const u of [0,length/2-.18]) g.block(u-.18,u+.18,top,top+1.08,-.24,.095);
-      f.block(-.18,.18,top,top+1.08,-.24,.095);
+      balustrade(free(g),-length/2,length/2,top,true,look.band);
+      for(const u of [0,length/2-.18]) free(g).block(u-.18,u+.18,top,top+1.08,-.24,.095);
+      free(f).block(-.18,.18,top,top+1.08,-.24,.095);
     }
   }
   if(h.seed===1400877610 && h.front?.profile?.eaves===86.25 && detail<2) {
@@ -3821,33 +4377,36 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     }
   }
   if (look.piers && detail < 2) {
-    const { f, l } = high[0];
+    const { f, l } = high[0], eaves = lipsOnWalls()?.get(high[0]);
     kit.material = look.band;
     const divisions=look.piers;
     const positions=typeof divisions==='number' ? Array.from({length:divisions-1},(_,k)=>(k+1)/divisions) : divisions;
     for (const fraction of positions) {
       const u = (fraction - 0.5) * l;
-      f.block(u - 0.13, u + 0.13, first, top, 0, 0.16);
+      // under eaves it ends below the cornice, not in the tiles
+      const lip = eaves?.find(v => u + l / 2 > v.from && u + l / 2 < v.to);
+      const end = lip ? Math.min(top, mix(lip.start, lip.end, (u + l / 2 - lip.from) / (lip.to - lip.from)) - (look.cornice ? 0.27 : 0.09 + lip.fall * 0.16)) : top;
+      f.block(u - 0.13, u + 0.13, first, end, 0, 0.16);
     }
   }
-  if (look.front && detail < 2) look.front(high[0].f, levels, top, detail);
+  if (look.front && detail < 2) look.front(high[0].f, levels, top, detail, (edge, v) => { const s = high.find(t => t.edge === edge); return s ? pressed(s, v) : v; });
   if (look.stair && n > 1 && detail < 2) outerStair(low[0].f, look.stair, y, first, foot, detail);
   if (look.glassBay && detail<2 && !wing) {
-    const {edge,axis,projection}=look.glassBay, side=high[edge];
+    const {edge,axis,projection,from,over:above}=look.glassBay, side=high[edge];
     if (side && look.second?.(side) && look.opposite) {
       const {offset,look:other}=elevation(look,side);
       const entry=fit(other,side,0)[axis-1], last=other.floors.length-1;
       const window=last>0 && fit(other,side,last)[axis-1];
-      if (entry?.pane==='shop' && window && Math.abs(entry.u-window.u)<entry.half) {
+      if (entry && (entry.pane==='shop' || from!=null) && window && Math.abs(entry.u-window.u)<entry.half) {
         const f=side.f, u=entry.u, depth=clamp(projection,.12,1);
         const a=u-entry.half-.09,b=u+entry.half+.09;
-        const start=y+offset+entry.y0, end=top-other.floors[last]+window.y1+.09;
+        const start=y+offset+(from ?? entry.y0), end=above!=null ? top+above : top-other.floors[last]+window.y1+.09;
         kit.material='glass';
         f.block(a,b,start,end,0,depth);
         kit.material=other.frame ?? 'iron';
         for(const x of [a,mix(a,b,1/3),mix(a,b,2/3),b]) f.block(x-.05,x+.05,start,end,depth-.02,depth+.045);
         let at=start;
-        for(const height of other.floors) {
+        for(const height of from==null ? other.floors : [2.2,2.2,2.2]) {
           if (at<end) f.block(a-.06,b+.06,at,at+.08,0,depth+.06);
           if (at+.5*height<end) f.block(a,b,at+.5*height,at+.5*height+.05,0,depth+.03);
           at+=height;
@@ -3856,7 +4415,8 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       }
     }
   }
-  if (look.parapetHeight && !wing) raisedParapet(high,top,look,detail);
+  if (look.parapetHeight && !wing) raisedParapet(high,top,look,detail,heads?.behind);
+  else if (look.frontRim && !wing) raisedParapet(high.filter(s=>s.first),top,{...look,parapetHeight:look.frontRim-top,screenOnly:true,scrolls:undefined,pediment:undefined},detail);
   if (look.raisedCoping && !wing) {
     const [a,b,height]=look.raisedCoping, {f,l}=high[0];
     if (a>=0 && a<b && b<=1 && height>.16) {
@@ -3880,12 +4440,16 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     }
     f.block(right-.027,right+.027,top,top+1,-.26,-.19);
   }
-  if (look.parapet && !look.screenOnly && detail < 2) for (const s of high) if (look.parapet === 'front' ? s.first : street(s)) {
-    const projection = look.parapet === 'front' ? look.roof.over + .02 : .015;
+  if (look.parapet && !look.screenOnly && !look.roofBalustrade && detail < 2) for (const s of high) if (look.parapet === 'front' ? s.first : street(s)) {
+    const projection = look.parapet === 'front' ? look.roof.over + .02 : .015, rear = s.f.out.clone().negate();
+    // A block of a front is open behind, and this one faces its own roof too.
+    const back = (low: number, high: number, d: number) => kit.quad(s.f.at(-s.l / 2, low, d), s.f.at(s.l / 2, low, d), s.f.at(s.l / 2, high, d), s.f.at(-s.l / 2, high, d), rear);
     kit.material = look.wall;
     s.f.block(-s.l / 2, s.l / 2, top - .05, top + .8, -.24, projection);
+    back(Math.min(top - .05, (heads?.behind.get(high.indexOf(s)) ?? top) - .12), top + .8, -.24);
     kit.material = 'stone';
     s.f.block(-s.l / 2, s.l / 2, top + .8, top + .9, -.28, projection + .045);
+    back(top + .8, top + .9, -.28);
   }
   // from afar a tall house is no bare box: a dark strip a storey on its two longest sides, two triangles each
   if (detail === 2 && n >= STRIPED) for (const s of high.filter((s) => !s.party && s.l > 6).sort((p, q) => q.l - p.l).slice(0, 2)) {
@@ -3893,7 +4457,11 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
     const edge = Math.max(0.5, (b - a) * 0.1);
     if (b - a < 2 * edge + 0.6) continue;
     kit.material = 'glass';
-    for (let i = 0; i < n; i++) s.f.panel(a + edge, b - edge, levels[i] + 0.95, levels[i] + 2.05, 0.1);
+    for (let i = 0; i < n; i++) {
+      // a low attic keeps the strip under its own ceiling, or goes without one
+      const from = levels[i] + 0.95, to = Math.min(from + 1.1, look.stripTop ?? Infinity, (i + 1 < n ? levels[i + 1] : top) - 0.1);
+      if (to > from + 0.25) s.f.panel(a + edge, b - edge, from, to, 0.1);
+    }
   }
   if (detail === 2) return top;
   const f = high[0].f, deep = Math.max(...ring.map((p) => -((p[0] - f.at(0, 0, 0).x) * f.out.x + (p[1] - f.at(0, 0, 0).z) * f.out.z)));
@@ -3975,9 +4543,16 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
       }
     }
   } else if (!look.roofLights && look.dormer && look.roof.form !== 'gable' && look.roof.form !== 'flat' && deep > 7.5) {
-    const u = (dice(h.seed, 50) - 0.5) * Math.max(0, high[0].l - 3.4), d0 = 0.9, t = look.roof.pitch, hw = 0.75, y0 = top + d0 * t, y1 = Math.min(y0 + 1.25, top + (deep / 2 - 0.4) * t - 0.1), back = d0 + (y1 - y0 + 0.1) / t, tail = top + back * t + 0.1, nose = y1 - 0.25 * (tail - y1) / (back - d0);
+    const wish = (dice(h.seed, 50) - 0.5) * Math.max(0, high[0].l - 3.4), d0 = 0.9, t = look.roof.pitch, hw = 0.75, y0 = top + d0 * t, y1 = Math.min(y0 + 1.25, top + (deep / 2 - 0.4) * t - 0.1), back = d0 + (y1 - y0 + 0.1) / t, tail = top + back * t + 0.1, nose = y1 - 0.25 * (tail - y1) / (back - d0);
+    // Clear of the hips: over one the slope is lower than the dormer's roof, and it would stand open behind.
+    const free = Math.max(0, high[0].l / 2 - back - hw - 0.15), u = look.roof.form === 'hip' ? Math.max(-free, Math.min(free, wish)) : wish, proud = high.length !== 4 || high[0].f.out.dot(high[2].f.out) > -0.995 || look.roof.form === 'hip' && !free;
     kit.material = look.wall; f.panel(u - hw, u + hw, y0, y1, -d0);
     for (const s of [-1, 1]) kit.tri(f.at(u + s * hw, y0, -d0), f.at(u + s * hw, y1, -d0), f.at(u + s * hw, tail, -back), f.at(s, 0, 0).sub(f.at(0, 0, 0)));
+    // On a crooked plot or a short front the roof may still lie lower: the sides go down to it, and there is a back.
+    if (proud) {
+      for (const s of [-1, 1]) { const x = u + s * hw, out = f.at(s, 0, 0).sub(f.at(0, 0, 0)); kit.quad(f.at(x, top, -d0), f.at(x, y0, -d0), f.at(x, tail, -back), f.at(x, top, -back), out); }
+      kit.quad(f.at(u - hw, top, -back), f.at(u + hw, top, -back), f.at(u + hw, tail, -back), f.at(u - hw, tail, -back), f.out.clone().negate());
+    }
     kit.material = 'glass'; f.panel(u - 0.45, u + 0.45, y0 + 0.2, y1 - 0.12, -d0 + 0.05); if (detail === 0) { kit.material = 'white'; f.panel(u - 0.03, u + 0.03, y0 + 0.2, y1 - 0.12, -d0 + 0.07); }
     kit.material = look.roof.tile; const e = [f.at(u - hw - 0.15, nose, -d0 + 0.25), f.at(u + hw + 0.15, nose, -d0 + 0.25), f.at(u + hw + 0.15, tail, -back), f.at(u - hw - 0.15, tail, -back)] as const; kit.quad(...e, UP); if (detail === 0) kit.quad(...e, DOWN);
   }
@@ -3993,12 +4568,6 @@ function outerStair(f: Facade, { u, side, porch }: NonNullable<Look['stair']>, y
   kit.material = 'tileOld'; kit.quad(...q, UP); kit.material = 'timber'; kit.quad(...q.map((p) => p.clone().setY(p.y - 0.06)) as [V3, V3, V3, V3], DOWN); f.panel(u - e, u + e, b - 0.12, b, d);
   for (const s of [-1, 1]) f.block(X(s * (half - 0.08)) - 0.07, X(s * (half - 0.08)) + 0.07, up, b, deep - 0.18, deep - 0.04);
 }
-/** A band along the foot of a wall that leaves out the doors. */
-function strips(s: Side, doors: Hole[], wide: number, y0: number, y1: number, d: number) {
-  let from = -s.l / 2;
-  for (const o of [...doors, null]) { const to = o ? o.u - o.half - wide : s.l / 2; if (to > from + 0.02) s.f.block(from, to, y0, y1, 0, d); if (o) from = o.u + o.half + wide; }
-}
-
 /** The band of a party wall, seen only past the house beside it: its face, clear of the front of that house. */
 function sheltered(s: Side, y0: number, y1: number, d: number) {
   const u = s.l / 2 - 0.03; if (u < 0.1) return;
@@ -4075,18 +4644,22 @@ function court(kit: MeshKit, h: House, q: P[], look: Look, detail: Detail, moori
   const flush = (i: number)=>sides[i].party || form?.range?.end===i;
   const ring = (g: number, y: number, from: readonly P[]) =>
     grown(from, sides.map((_,i)=>g>0 && flush(i) ? 0 : g)).map(p=>at(p,y));
+  const tiled: V3[][] = [];
   const band = (a: V3[], b: V3[], m: string, down = false, outer = false) => {
     kit.material = m;
     for (let i=0;i<4;i++) {
       if (outer && form && flush(i)) continue;
       const j = (i+1)%4;
-      kit.quad(a[i],a[j],b[j],b[i],down ? DOWN : UP);
+      if (detail || down || flat || !/^tile/.test(m)) { kit.quad(a[i],a[j],b[j],b[i],down ? DOWN : UP); continue; }
+      const face = [a[i],a[j],b[j],b[i]];
+      layTiles(kit,[face]); tiled.push(face);
     }
   };
   const eye = ring(-walk, 0, inner), low = flat ? top - 0.05 : inwards ? top - rise - walk * pitch : eaves - walk * pitch, hole = eye.map((p) => p.clone().setY(low)), under = (g: number) => (inwards ? top - rise - 0.08 : top) - g;
   if (flat) band(ring(0, top, q), hole, look.roof.tile);
   else if (inwards) band(ring(0.02, top, q), hole, look.roof.tile);
   else { const o = look.roof.over; band(ring(o, eaves + 0.08 - o * pitch, q), part(q, s / 2, t / 2, 1 - s / 2, 1 - t / 2).map((p) => at(p, eaves + rise + 0.08)), look.roof.tile); band(part(q, s / 2, t / 2, 1 - s / 2, 1 - t / 2).map((p) => at(p, eaves + rise + 0.08)), hole, look.roof.tile); if (detail < 2) { const a = ring(o, eaves + 0.08 - o * pitch, q), b = ring(0, eaves, q); band(a, b, 'timber', true, true); } }
+  if (look.roofCaps && tiled.length) capRoof(kit,tiled,q.map((p): P => { const c = at(p,0); return [c.x,c.z]; }),sides,look.roof.tile);
   if (!detail && look.early && !flat) {
     if (look.early===1000) {
       // The inward slope meets a high street wall. Keep the exposed tile edge thin.
@@ -4103,9 +4676,9 @@ function court(kit: MeshKit, h: House, q: P[], look: Look, detail: Detail, moori
   if (form?.range) {
     const crest = inwards ? top : top+rise+.08;
     courtRange(kit,form.range,q.map(p=>at(p,top)),inner.map(p=>at(p,under(0))),s,
-      crest,pitch,look.roof.tile,look.wall,detail);
+      crest,pitch,look.roof.tile,look.wall,detail,look.roofCaps);
   }
-  if (form?.porch && detail<2) yardPorch(kit,inner.map(p=>at(p,under(0))),under(0),h.floor,look.roof.tile,detail);
+  if (form?.porch && detail<2) yardPorch(kit,inner.map(p=>at(p,under(0))),under(0),h.floor,look.roof.tile,detail,look.roofCaps);
   // the court: its walls, what holds up the eaves, and what is on its ground
   kit.material = look.wall;
   const yard = sidesOf(kit, [...inner].reverse(), h.turn, undefined), bottom = detail === 2 ? low - 0.03 : h.floor;
@@ -4211,9 +4784,52 @@ function clearAdjoining(look: Look, floor: number, roofs: AdjoiningRoof[]): Look
   }};
 }
 
+/** Windows and side doors the house next door covers. The street door stays: without it one could not tell the way in. */
+/** Openings of the general rule. What the module of a street or a house has set or altered is no guess, and a neighbour's wall does not take it away. */
+const guessed = new WeakSet<Hole>();
+/** Houses whose own windows go as well: by the laser of 2024 the neighbour stands against that wall without a gap and higher than they do (ticket 1088). 2780, 2852, 5404, 1444, 4457. */
+const walledUp = new Set([331883425, 1731631814, 1132582135, 723153458, 1100533983]);
+function clearBeside(look: Look, floor: number, roofs: AdjoiningRoof[], seed: number): Look {
+  const { holes, floors, wide } = look;
+  return { ...look, adjoiningBelow: [...look.adjoiningBelow ?? [], ...roofs.filter(r => r.below)], holes(s, i, l) {
+    const row = holes(s, i, l), touching = roofs.filter(r => r.edge === s.edge);
+    if (!touching.length || !row.length) return row;
+    const clear = new Set(clearRow(row, touching, floors.slice(0, i).reduce((a, b) => a + b, floor), l, wide));
+    return row.filter(o => clear.has(o) || !guessed.has(o) && !walledUp.has(seed) || s.first && i === 0 && o.pane === 'door');
+  } };
+}
+
+/** Where the first level of a building stands over a lower one (RoofPart.over), its wall has no windows down to that roof. */
+function clearOver(look: Look, floor: number): Look {
+  const { holes, floors, wide } = look;
+  return { ...look, holes(s, i, l) {
+    const row = holes(s, i, l), low = s.above;
+    return low == null ? row : row.filter(o => floors.slice(0, i).reduce((a, b) => a + b, floor) + o.y0 - wide >= low + .25);
+  } };
+}
+
 function plan(h: House, year: number, ground?: Ground) {
-  const result = housePlan(h,year,ground);
-  if(year===2026)result.look=coutinhos(h,result.look);
+  const result = housePlan(h,year,ground), avental = aventalRows(h,year);
+  if (avental) result.look={...result.look,avental};
+  const yard = year===2026 ? yardBeside(h) : [];
+  if (h.onWall) result.look=clearBeside(result.look,h.floor,h.onWall,h.seed);
+  if (year>=1934 && (h.beside || yard.length)) result.look=clearBeside(result.look,h.floor,[...h.beside ?? [],...yard],h.seed);
+  if (roofParts(h,year)?.[0]?.over) result.look=clearOver(result.look,h.floor);
+  if(year===2026)result.look=bankLook(h,coutinhos(h,result.look));
+  // A roof surveyed in a street module or in the slice itself ends flush with the walls too.
+  if (year===2026 && h.eaves && h.outline && !result.look.openEaves && result.look.tileLip==null && !result.look.mansard && (result.look.roof.compound || result.look.roof.planes))
+    result.look={...result.look,openEaves:{outline:h.outline,free:h.eaves}};
+  // The parapets seen on the photograph of 2024 are listed; one guessed from the year gives way to the tiles.
+  if (year===2026 && h.eaves && result.look.parapet===true)
+    result.look={...result.look,parapet:false,roof:{...result.look.roof,over:Math.max(result.look.roof.over,.34)}};
+  if(year>=1701 && h.seed===CORREIOS_COURT){
+    // Its side to the court of the Correios-Mores is drawn with that house.
+    const {look}=result;
+    result.look={...look,holes:(s,i,l)=>s.edge===2?[]:look.holes(s,i,l)};
+  }
+  if(year===2026 && h.seed===TRABUQUETE)result.look={...result.look,sideBase:{...result.look.sideBase,...TRABUQUETE_BASE},avental:TRABUQUETE_AVENTAL};
+  // The street's coloured plinth of the house next door does not turn into that court.
+  if(year>=1701 && h.seed===CORREIOS_NEXT)result.look={...result.look,sideBase:{...result.look.sideBase,2:{...result.look.sideBase?.[2],plinth:result.look.wall} as NonNullable<Look['sideBase']>[number]}};
   if (year===2026 && h.seed===1906436825) result.look=olaioGate(h,result.look);
   if (year===2026 && (h.seed===856931118 || h.seed===1058406124 || h.seed===175176132)) result.look=esteirinhasLook(h,result.look);
   if (year===2026 && h.seed===1231787962 && h.front?.profile?.eaves===31.03 && h.adjoining) {
@@ -4232,6 +4848,18 @@ function plan(h: House, year: number, ground?: Ground) {
     }};
   }
   if(year===2026 && h.front?.profile)result.look=esperancaLook(h,result.look);
+  if(year===2026)result.look=magalhaesFront(h,result.look);
+  if(year===2026)result.look=canoFront(h,result.look);
+  if(year===2026)result.look=voltaFront(h,result.look);
+  if(year===2026)result.look=pintoPairFront(h,result.look);
+  if(year===2026)result.look=magalhaes532Front(h,result.look);
+  if(year===2026)result.look=conimbriga541Front(h,result.look);
+  if(year===2026)result.look=santana605Front(h,result.look);
+  if(year===2026)result.look=sousa608Front(h,result.look);
+  if(year===2026)result.look=teresa615Front(h,result.look);
+  if(year===2026)result.look=pina600Front(h,result.look);
+  if(year===2026)result.look=coelhoFront(h,junqueiroFront(h,deus611Front(h,result.look)));
+  if(year===2026)result.look=parreirasEnd(h,result.look);
   if(year===2026 && h.seed===859548528 && h.front?.profile?.eaves===38.18 && h.front.sides?.[2] && h.outline?.length===6)
     return {...result,look:houseByFirstPasso(h,result.look)};
   if (year===2026 && h.front?.profile) result.look=isabelThresholds(h,result.look);
@@ -4299,6 +4927,17 @@ function outlineOf(h: House): P[] {
   return h.outline ? h.outline.slice() as P[] : [at(-h.w / 2, 0), at(h.w / 2, 0), at(h.w / 2, h.d), at(-h.w / 2, h.d)];
 }
 
+/** A free house that runs far back from its street. Its ridge goes along it: of 99 such houses measured by the
+ * survey of 2024 (22 m deep or more, half as deep again as wide) 89 have it so. Along the street it would stand as
+ * high as the house is deep. Houses in a row keep theirs: most of those have the ridge along the street. */
+function deepAndFree(h: House, ring: readonly P[]) {
+  if (h.front || h.lidar || h.joined?.some(Boolean)) return false;
+  const [[ax, az], [bx, bz]] = ring, l = Math.hypot(bx - ax, bz - az) || 1, x = (bx - ax) / l, z = (bz - az) / l;
+  const span = (to: (p: P) => number) => { const all = ring.map(to); return Math.max(...all) - Math.min(...all); };
+  const wide = span((p) => p[0] * x + p[1] * z), deep = span((p) => p[1] * x - p[0] * z);
+  return deep >= 22 && deep >= wide * 1.5;
+}
+
 /** Render a library prototype without applying city-specific dates or survey overrides. */
 export function drawHouseBody(kit: MeshKit, h: House, look: Look, detail: Detail, inward: boolean) {
   const ring = outlineOf(h);
@@ -4314,6 +4953,8 @@ function housePlan(h: House, year: number, ground?: Ground) {
   const builder = houseBuilder(h, year, style);
   let look = builder === 'hall' ? hall(h) : builder === 'pavilion' ? pavilion(h)
     : houseLook(profiles[style], h, featuresOf(h, year, style), ground);
+  // the halls and the pavilions have looks of their own
+  if (builder && !look.roofCaps && featuresOf(h, year, style).roofCaps) look = { ...look, roofCaps: true };
   if ((year === 1185 && h.plot1000) || (year === 1500 && h.plot1185 && h.kind === 'court')) {
     // Even the halves share the parent's footing. An undivided courtyard retains its
     // inward roof and lower storey, with openings and timberwork from the new frontage.
@@ -4325,11 +4966,14 @@ function housePlan(h: House, year: number, ground?: Ground) {
     }
   }
   look = dressed(look, h, year, doorOf(h, year, h.outline ? Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]) : h.w));
+  if (year === 2026 && !look.eavesDrop && REAR_EAVES[h.seed]) look = { ...look, eavesDrop: REAR_EAVES[h.seed] };
   if (!isHall(h, year) && !isPavilion(h, year)) look = faced(look, h, style);
   look = besideCasaMedieval(numberEight(twoFaced(look, h, year, ring, landBy(h)), h, year), h, year);
   if (year===2026 && (h.seed===342476400 || h.seed===1980124489))
     look=colegioStreet(h,look,landBy(h));
+  if (look.roof.form === 'eaves' && deepAndFree(h, ring)) look = { ...look, roof: { ...look.roof, form: 'gable' } };
   look.generatedWindows = !h.front && !h.streetWalls?.length;
+  if (year>=1934 || h.onWall) { const guess=look.holes; look={...look,holes:(s,i,l)=>{ const row=guess(s,i,l); for (const o of row) guessed.add(o); return row; }}; }
   // Reverse sides of the surveyed Montarroio party walls. Never hide a
   // documented opening. The short wall at 7050 has under 14 cm clearance.
   if (year===2026 && look.generatedWindows && (h.seed===1398901682 || h.seed===356170477 ||
@@ -4463,24 +5107,63 @@ function housePlan(h: House, year: number, ground?: Ground) {
       return row;
     }};
   }
-  if (year === 2026) look = cristovao(h,look);
+  if (year === 2026) look = nova551(h,cristovao(h,look));
   if (year === 2026) look = baixoFront(h,look);
   if (year === 2026) look = inesFront(h,look);
   if (year === 2026) look = bacalhauFront(h,look);
-  if (year === 2026) look = ilha(h,look);
+  if (year === 2026) look = nicolau569(h,afonso584(h,valadim583(h,junqueiro533(h,venancio545(h,lopes531(h,almeida562Yards(h,almeida562Far(h,almeida562East(h,almeida562(h,nova564(h,carrington526(h,vieira523(h,ruao514(h,manga1058(h,particular507(h,justa508(h,carmo505(h,almeida604(h,almeida566(h,almeida549(h,figueiraFoz538(h,bandeira544(h,bandeira540(h,saragoca537(h,saragoca510(h,mendes518(h,machado529(h,forno534(h,constantino535(h,pais520(h,manuel512(h,castro479(h,flores483(h,ilha(h,look)))))))))))))))))))))))))))))))))));
+  if (year === 2026) look = campos607(h,trindade609(h,queiros596(h,antero555(h,rosaFalcao530(h,montarroio506(h,look))))));
+  if (year === 2026) look = herculano561(h,infante550(h,aveiro546(h,rosas568(h,beira548(h,milagre547(h,morDias519(h,carrington524(h,feitoria1442(h,look)))))))));
+  if (year === 2026) look = lane552(h,look);
+  if (year === 2026) look = campos559(h,look);
+  if (year === 2026) look = dias517(h,look);
+  if (year === 2026) look = raposo525(h,look);
+  if (year === 2026) look = azevedo601(h,look);
+  if (year === 2026) look = herculano560(h,look);
+  if (year === 2026) look = urbano574(h,look);
+  if (year === 2026) look = henriques621(h,look);
+  if (year === 2026) look = republica570(h,look);
+  if (year === 2026) look = garrett590(h,look);
+  if (year === 2026) look = tomar585(h,look);
+  if (year === 2026) look = castelo573(h,look);
+  if (year === 2026) look = melo616(h,look);
+  if (year === 2026) look = guarda571(h,look);
+  if (year === 2026) look = casaArteNova(h,look);
+  if (like1934(year, h.built)) look = saoJoao1934(h,erva1934(h,maio1934(h,look)));
   if (year === 2026 && !h.lidar) look = ilhaRoof(h,look);
   if (year===2026 && h.seed===2071192388) {
-    // Castro Matoso 11D. The first parapet rises just above the sheet roof.
-    const rooms=look.holes, heights=look.floors;
-    look={...look,loggiaFinish:'white',loggiaCoping:'concrete',holes:(side,i,l)=>{
-      if(side.edge!==2)return rooms(side,i,l);
-      if(i===0)return [];
-      const head=Math.min(2.75,heights[i]-.3);
-      return [-1,1].flatMap(sign=>[
-        {u:sign*l*.375,half:l*.115,y0:.02,y1:head,pane:'loggia' as const,own:true},
-        {u:sign*l*.125,half:l*.115,y0:1.02,y1:head,pane:'plain' as const,own:true}
-      ]).sort((a,b)=>a.u-b.u);
-    }};
+    // Castro Matoso 11D: a shop, a low storey, four rows of windows and a top storey a metre back behind a blind white
+    // parapet. Heights: laser survey of 2024 (97.3 and 99.2 m) and Street View 1AhdI8YGH5Plgx9TcdMsGw, June 2026.
+    const above=[3.35,2.05,2.87,2.88,2.88,2.88,99.2-h.floor-16.91];
+    const glass=(l:number,half:number,y0:number,y1:number,colour?:string)=>[-.375,-.125,.125,.375].map(u=>({u:u*l,half:half*l,y0,y1,pane:'plain' as const,own:true,...(colour ? {colour} : {})}));
+    look={...look,wall:'limeCream',low:undefined,topWall:undefined,loggiaFinish:'white',loggiaCoping:'concrete',
+      floors:above,setback:true,setbackDepth:1,roof:{form:'flat',over:.12,pitch:0,tile:'concrete'},chimneys:0,dormer:false,
+      front(f,levels,top,detail) {
+        if(Math.abs(top-h.floor-16.91)>.02) return; // the lower part only
+        const wide=Math.hypot(h.outline![1][0]-h.outline![0][0],h.outline![1][1]-h.outline![0][1])/2;
+        f.kit.material='white'; f.block(-wide,wide,top-.04,97.3,-1,0);
+        f.kit.quad(f.at(-wide,top,-1),f.at(wide,top,-1),f.at(wide,97.3,-1),f.at(-wide,97.3,-1),f.out.clone().negate());
+        if(detail===2) return;
+        f.kit.material='timberDark';
+        for(const [a,b,out] of [[2.86,3.36,1],[3.36,3.68,.07],[5.17,5.42,.07]]) f.block(-wide,wide,h.floor+a,h.floor+b,0,out);
+      },
+      holes:(side,i,l)=>{
+        if(side.first) {
+          if(i===0) return [
+            {u:-.33*l,half:.155*l,y0:0,y1:2.55,pane:'door',colour:'timber',own:true},
+            {u:-.09*l,half:.055*l,y0:0,y1:2.5,pane:'door',colour:'iron',own:true},
+            ...[.055,.225,.4].map(u=>({u:u*l,half:.075*l,y0:.35,y1:2.7,pane:'shop' as const,own:true}))
+          ];
+          if(i===1) return glass(l,.115,.36,1.8,'timber');
+          return i===6 ? glass(l,.115,2.5,3.8) : glass(l,.115,1.25,2.45);
+        }
+        // Owner of the flat: both side walls are blind, as on the street view. The yard keeps its five rows of four bays.
+        if(side.edge!==2 || i<2) return [];
+        return [-1,1].flatMap(sign=>[
+          {u:sign*l*.375,half:l*.115,y0:.02,y1:2.58,pane:'loggia' as const,own:true},
+          {u:sign*l*.125,half:l*.115,y0:1.02,y1:2.58,pane:'plain' as const,own:true}
+        ]).sort((a,b)=>a.u-b.u);
+      }};
   }
   if (year===2026 && h.seed===394775551) {
     // Measured ridge at z≈122.55. Keep the 87.80 m street edge. The rear
@@ -4495,22 +5178,28 @@ function housePlan(h: House, year: number, ground?: Ground) {
     look={...look,holes:(side,i,l)=>side.edge===2 ? [] : holes(side,i,l)};
   }
   const measured = year === 2026 ? h.front?.profile?.measured : undefined;
-  const skirt = look.mansard?.skirt && measured?.roof.groups.length===1 && !measured.roof.caps;
+  const skirt = look.mansard?.skirt && measured && !measured.roof.caps;
   if (measured && !look.setback && (!look.mansard || skirt) && !h.lidar && measured.outline.length === ring.length &&
-      measured.outline.every(([x,z],i)=>Math.hypot(x-ring[i][0],z-ring[i][1])<.01)) {
+      // The planes start at the first corner: it may be off by the rounding to 0.1 m only. The others may have been trimmed at a monument (7344)
+      // or rounded to 0.1 m (6361, 6500) on the way into the town.
+      measured.outline.every(([x,z],i)=>Math.hypot(x-ring[i][0],z-ring[i][1])<(i?.3:ROUNDED))) {
     // Roof planes are local to vertex zero, so a change of front invalidates them too.
-    look = { ...look, roof: { ...look.roof, compound: measured.roof }, dormer:false, boxDormers:undefined, chimneys:0 };
+    look = { ...look, roof: { ...look.roof, compound: measured.roof }, dormer:false, boxDormers:undefined, chimneys:0, openEaves:h.eaves && {outline:ring,free:h.eaves}, frontRim:h.rim };
     if (year===2026 && h.seed===1037815711) look.tileLip=[0,1,2];
     // At São Salvador 23 the three short storeys under the measured
     // single pitch do not fit the normal minimum of 2.3 m each.
     if (year===2026 && h.seed===81753878 && h.front?.profile?.eaves===96.01 && look.floors.length===3)
       look.floors=[2.22,2.01,96.01-h.floor-4.23];
+    // Emídio Navarro 1330. String courses and cornice read off the street
+    // photograph of 2014; the tiles come down behind the parapet at 38.2 m.
+    if (year===2026 && h.seed===802625518 && onFloor(h,21.79) && look.floors.length===4)
+      look.floors=[4.35,3.7,4.1,4.25];
     if (measured.lowerStoreys != null) look.lowerStoreys = measured.lowerStoreys;
     const adjacent = measured.adjoining;
     if (adjacent) {
       look = clearAdjoining(look,h.floor,Array.isArray(adjacent) ? adjacent : [adjacent]);
     }
-    return { ring, style, look:moedaLook(h,look), court:false, cut:1 };
+    return { ring, style, look:storeys476Look(h,parreirasLook(h,moedaLook(h,look)),0,h.floor), court:false, cut:1 };
   }
   if (year === 2026 && h.lidar) {
     // Fit storey heights to the eaves without moving the doorway or the
@@ -4518,6 +5207,7 @@ function housePlan(h: House, year: number, ground?: Ground) {
     const { eaves, ridge } = h.lidar, available = (h.lidar.openingEaves ?? eaves) - h.floor, minimum = 2.45;
     const extra = look.floors.map(f => Math.max(0.1, f - minimum)), total = extra.reduce((a, b) => a + b, 0);
     let floors = extra.map(w => minimum + (available - minimum * extra.length) * w / total);
+    if (look.measuredStoreys) { const sum=look.floors.reduce((a,b)=>a+b,0);floors=look.floors.map(f=>f*available/sum); }
     const walls = h.streetWalls?.find(v=>v.volume===0)?.walls;
     if (walls) {
       const observed = walls.map(w=>({...w,rows:w.rows?.flatMap(r=>Array<typeof r>(r.repeat??1).fill(r))}));
@@ -4611,15 +5301,16 @@ export function facadeMaterials(h: House, year: number) {
 // The stored datum is on the medium terrain grid. Across the two steep
 // bends the triangles of the other grids differ by more than a riser.
 // Keep the dimensions used by rendering and opening checks in sync.
-function surveyedPlot(h: House, year: number): House {
+export function surveyedPlot(h: House, year: number): House {
   if (year===2026) h=stadiumPlot(h);
-  if (year===2026) h=terracePlot(h);
+  if (year===2026) h=moreiraPlot(terracePlot(h));
   if (year===2026 && h.front?.profile) h=esteireirosPlot(h);
   if (year===2026 && h.front?.profile) h=ruaEsteireirosPlot(h);
   if (year===2026 && h.front?.profile) h=sotaPlot(h);
   if (year===2026) h=travessaVelha(h);
   if (year===2026) h=maioPlot(h);
-  if (year===2026 && h.seed===355626765 && h.floor===19.9 && h.lidar?.ridge===29 && !h.front) {
+  if (like1934(year,h.built)) h=saoJoao1934Plot(erva1934Plot(maio1934Plot(h)));
+  if (year===2026 && h.seed===355626765 && onFloor(h,19.9) && h.lidar?.ridge===29 && !h.front) {
     // Simões de Castro, rear hall. Local u follows the party wall with 1241.
     const point=(u:number,v:number):P=>[-563.1-.74044*u-.67212*v,-355-.67212*u+.74044*v];
     const box=(a:number,b:number,c:number,d:number)=>[point(a,c),point(b,c),point(b,d),point(a,d)];
@@ -4640,11 +5331,11 @@ function surveyedPlot(h: House, year: number): House {
       {edge:0,start:0,end:19.05,top:40.55},{edge:2,start:0,end:19.13,top:29.9},
     ]};
   }
-  if (year===2026 && h.seed===1071796219 && h.floor===20.38 && !h.front) {
+  if (year===2026 && h.seed===1071796219 && onFloor(h,20.38) && !h.front) {
     h={...h,adjoining:[{edge:0,start:0,end:15.2,top:29.9},{edge:0,start:15.2,end:23.24,top:30.5},
       {edge:2,start:0,end:23.31,top:40.65}]};
   }
-  if (year===2026) h=moedaPlot(h);
+  if (year===2026) h=nova551House(moedaPlot(h));
   if (year===2026) h=canivetasPlot(h);
   if (year===2026) h=fornoPlot(h);
   if (year===2026) h=pocoPlot(h);
@@ -4652,6 +5343,9 @@ function surveyedPlot(h: House, year: number): House {
   if (year===2026) h=couracaSouth(h);
   if (year===2026) h=ivoPlot(h);
   if (year===2026) h=martinsPlot(h);
+  if (year===2026) h=padeirasPlot(h);
+  if (year===2026) h=sofiaPlot(h);
+  if (year===2026) h=storeys476(sofia87(aguiarHouses(parreirasRow(lowerMiddles(parreirasPlot(corpoFront(corpoPlot(h))))))));
   if (year===2026) h=loureiroSurvey(h);
   if (year===2026) h=marmeleiroPlot(h);
   if (year===2026) h=regrasPlot(h);
@@ -4660,14 +5354,30 @@ function surveyedPlot(h: House, year: number): House {
   if (year===2026) h=olaioPlot(h);
   if (year===2026) h=esteirinhasPlot(h);
   if (year===2026) h=boaVistaPlot(h);
-  if (year===2026) h=fernandesPlot(h);
+  if (year===2026) h=fernandesRest(fernandesPlot(h));
+  h=fangasFront(h,year);
   if (year===2026) h=cristovaoPlot(h);
   if (year===2026) h=galaPlot(h);
-  if (year===2026) h=carmoPlot(h);
-  if (year===2026) h=magalhaesNorth(h);
+  if (year===2026) h=campos607House(trindade609House(queiros596House(antero555House(nicolau569House(afonso584House(valadim583House(junqueiro533House(river528House(rosaFalcao530House(lopes531House(almeida562YardsHouse(almeida562FarHouse(almeida562EastHouse(almeida562House(nova564House(carrington526House(vieira523Attics(vieira523House(ruao514House(manga1058House(particular507House(justa508House(carmo505House(carmoPlot(h)))))))))))))))))))))))));
+  if (year===2026) h=sousaPlot(vascoLow(vascoPlot(coelhoPlot(castro504Plot(castroPlot(h))))));
+  if (year===2026) h=floresPlot(h);
+  if (year===2026) h=magalhaesPlot(h);
+  if (year===2026) h=roundedSteps(venancio545House(ribelaRoof(almeida604House(almeida566House(almeida549House(figueiraFoz538House(bandeira544House(bandeira540House(saragoca537House(saragoca510House(avenida496House(mendes518House(machado529House(forno534House(constantino535House(pais520House(manuel512House(castro479House(magalhaesNorth(h))))))))))))))))))));
+  if (year===2026) h=herculano561House(infante550House(aveiro546House(rosas568House(beira548House(milagre547House(morDias519House(carrington524House(montarroio506House(h)))))))));
+  if (year===2026) h=lane552House(h);
+  if (year===2026) h=campos559House(h);
+  if (year===2026) h=dias517House(h);
+  if (year===2026) h=raposo525House(h);
+  if (year===2026) h=azevedo601House(h);
+  if (year===2026) h=herculano560House(h);
+  if (year===2026) h=urbano574House(h);
+  if (year===2026) h=henriques621House(h);
   if (year===2026) h=largoSePlot(h);
+  if (year===2026) h=cabidoPlot(h);
   if (year===2026) h=granjoPlot(h);
   if (year===2026) h=martasPlot(h);
+  if (year===2026) h=martasNorthPlot(h);
+  if (year===2026) h=arnadoPlot(h);
   // Rua da Ilha 6335: a low garden roof behind two stepped street volumes.
   if (year===2026 && h.seed===1832354495 && h.outline?.length===6 &&
       !h.lidar && !h.front && !h.streetWalls) {
@@ -4685,10 +5395,16 @@ function surveyedPlot(h: House, year: number): House {
   }
   // Travessa do Paço do Conde, the low wings around the enclosed yard.
   if (year===2026 && !h.front && !h.streetWalls && !h.adjoining) {
+    // The outline has since been taken from its north side, wholly behind 5675. The entrance is in the yard, on the south,
+    // and the edges and the slopes below count from its corner.
+    if (h.seed===1136932699 && h.outline?.[2]?.[0]===-381.6 && h.outline[2][1]===-60.9) {
+      const outline=[...h.outline.slice(2),...h.outline.slice(0,2)] as P[], [[p,q],[u,v]]=outline;
+      h={...h,outline,at:[(p+u)/2,(q+v)/2],w:Math.hypot(u-p,v-q),turn:Math.atan2(q-v,p-u)*180/Math.PI,joined:[true,false]};
+    }
     if (h.seed===1136932699 && !h.lidar) h={...h,floors:2,
       adjoining:[{edge:0,start:9.12,end:16.56,top:26.7,entry:-3.3},
         {edge:4,start:0,end:10.46,top:27.1},{edge:4,start:10.46,end:14.67,top:29.05}],
-      lidar:{eaves:24.25,ridge:27.8,planes:[[.275,-.109,24.31],[-.245,.11,30.96]]}};
+      lidar:{eaves:24.25,ridge:27.8,planes:[[.3719,-.1437,23.49],[-.2526,.1459,30.3]]}};
     if (h.seed===80259311 && !h.lidar) h={...h,floors:2,
       adjoining:[{edge:0,start:0,end:3.05,top:33},{edge:2,start:0,end:1.67,top:31}],
       lidar:{eaves:26.86,ridge:27.82,compound:{
@@ -4823,6 +5539,14 @@ function surveyedPlot(h: House, year: number): House {
   }
   if (year===2026) h=baixoPlot(largoPlot(arcoPlot(portagemPlot(norteCourt(h)))));
   if (year===2026) h=inesPlot(h);
+  if (year===2026) h=riverPlot(h);
+  if (year===2026) h=inglesaPlot(h);
+  if (year===2026) h=republicaPlot(h);
+  if (year===2026) h=garrettPlot(h);
+  if (year===2026) h=tomarPlot(h);
+  if (year===2026) h=casteloPlot(h);
+  if (year===2026) h=meloPlot(h);
+  if (year===2026) h=guardaPlot(h);
   if (year===2026) h=simaoPlot(h);
   if (year===2026) h=loucaPlot(h);
   if (year===2026) h=cristovaoStreet(h);
@@ -4832,11 +5556,24 @@ function surveyedPlot(h: House, year: number): House {
   if (year===2026) h=fanadoSurvey(h);
   if (year===2026) h=marcosSurvey(h);
   if (year===2026) h=estrelaBlock(h);
+  if (year===2026) h=setBack1162(h);
+  h=madalenaTurret(h,year);
   return h;
 }
 
 // Locate the threshold at the same half-metre sample as doorstep().
 // Only the local copy follows the rendered ground. The survey stays fixed.
+/** The surveyed roofs of a house of 2026 that end flush with its walls, wherever they are written down, for scripts/town/eaves.mjs. */
+export function flushRoofs(h: House) {
+  h=surveyedPlot(h,2026);
+  if (!h.outline || h.front?.tileLip!=null) return;
+  const wings=roofParts(h,2026);
+  if (wings) return { outline:h.outline, wings:true, roofs:wings.filter(w=>w.planes && !w.overhang).map(w=>({ ring:w.ring, planes:w.planes!, groups:w.groups, caps:w.caps })) };
+  const { ring, look }=plan(h,2026), { compound, planes }=look.roof;
+  if (look.tileLip!=null || look.mansard || !(compound || planes)) return;
+  return { outline:h.outline, wings:false, roofs:[{ ring, planes:compound?.slopes ?? planes!, groups:compound?.groups, caps:compound?.caps }] };
+}
+
 function atEntry(h: House, year: number, ground?: Ground): House {
   h=surveyedPlot(h,year);
   if (!h.fitEntry || !ground || !h.outline) return h;
@@ -4935,7 +5672,7 @@ function upperCircuit(h: House, year: number, ring: P[], look: Look) {
     else if (span) open.push([k,span[1],span[2]]);
   }
   const style: Look = { ...look, wall:look.topWall ?? look.wall, topWall:undefined, floors:look.floors.slice(first),
-    land:undefined, lower:false, base:undefined, low:undefined, sideBase:undefined,
+    land:undefined, lower:false, base:undefined, low:undefined, sideBase:undefined, eavesDrop:undefined,
     holes(s,i,length) {
       const edge=path[s.edge ?? 0];
       return look.holes({...s,edge,first:edge===0},first+i,length);
@@ -4962,12 +5699,12 @@ function terraces(h:House, year:number, ring:P[], look:Look) {
   if (!tiers?.length || tiers[0].first!==0) return;
   const length=(a:P,b:P)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const result=[];
-  for (const [j,{first,inset,jog,rails,plan}] of tiers.entries()) {
+  for (const [j,{first,inset,jog,rails,plan,overhang}] of tiers.entries()) {
     const end=tiers[j+1]?.first ?? look.floors.length;
     if (!Number.isInteger(first) || first>=end || end>look.floors.length || inset.length!==ring.length ||
         inset.some((v,i)=>!Number.isFinite(v) || (j ? v<tiers[j-1].inset[i] : v!==0))) return;
     const offsets=inset.map(v=>-v);
-    const outline=first ? grown(ring,offsets) : ring;
+    const outline=first ? grown(ring,offsets) : [...ring];
     // A folded edge or a vanishing wing needs a different decomposition.
     if (outline.some(([x,z],i)=>{
       const k=(i+1)%ring.length, a=ring[i], b=ring[k];
@@ -4978,13 +5715,14 @@ function terraces(h:House, year:number, ring:P[], look:Look) {
     if (plan) {
       // An irregular deck can lose an entire wing. Map the remaining walls to
       // their surveyed openings even when the new corner has extra facets.
-      if (!first || jog || plan.length<3 || plan[0][2]!==0 ||
+      if (jog || plan.length<3 || plan[0][2]!==0 ||
           plan.some(([x,z,k])=>!Number.isFinite(x+z) || !Number.isInteger(k) || k< -1 || k>=ring.length)) return;
-      const slab:P[]=result[j-1].outline;
+      // The lowest tier may stand back under an upper one that overhangs it.
+      const slab:P[]|undefined=overhang ? undefined : result[j-1]?.outline;
       const points=plan.map(([x,z])=>fromFront(ring,x,z));
       if (points.some((p,i)=>{
         const b=points[(i+1)%points.length];
-        return length(p,b)<.3 || !onSlab(p,slab) || !onSlab(lerp(p,b,.5),slab);
+        return length(p,b)<.3 || !!slab && (!onSlab(p,slab) || !onSlab(lerp(p,b,.5),slab));
       })) return;
       outline.splice(0,outline.length,...points);
       path.splice(0,path.length,...plan.map(p=>p[2]));
@@ -5019,7 +5757,9 @@ function terraces(h:House, year:number, ring:P[], look:Look) {
         return [{...p,edge,levels:p.levels.map(i=>i-first).filter(i=>i>0 && i<=end-first)}];
       }),
       ...(first ? {land:undefined,lower:false,base:undefined,low:undefined,colonnade:undefined} : {}),
-      ...(end<look.floors.length ? {roof:{form:'flat' as const,pitch:0,tile:'gravel',over:0},cornice:undefined} : {}),
+      ...(end<look.floors.length ? {carries:true,roof:{form:'flat' as const,pitch:0,tile:'gravel',over:0},cornice:undefined} : {}),
+      deckDrop:tiers[j].drops,
+      eavesDrop:look.eavesDrop && end===look.floors.length ? Object.fromEntries(path.flatMap((id,k)=>look.eavesDrop?.[id] ? [[k,look.eavesDrop[id]]] : [])) : undefined,
       sideBase:look.sideBase && Object.fromEntries(path.flatMap((id,k)=>{
         const side=look.sideBase?.[id];
         return side ? [[k,side]] : [];
@@ -5126,9 +5866,14 @@ export function openings(kit: MeshKit, h: House, year: number, ground?: Ground) 
   if (year===2026 && isUpperPasso(h)) return [];
   if (year===2026 && isFirstPasso(h)) return [];
   if (year===2026 && isIsabelRuin(h)) return [];
+  if (year===2026 && isArnadoRuin(arnadoPlot(h))) return [];
+  if (year===2026 && isRiverShed(h)) return [];
+  if (year===2026 && isInglesaHall(h)) return [];
   if (year===2026 && inesCanopy(h)) return [];
   if (year===2026 && isEstrelaSlab(h)) return [];
-  if (isBastosPina(h,year) || isRaulLino(h,year) || isCasaDaNau(h,year)) return [];
+  if (isForno534Open(h,year)) return [];
+  if (isWaterTower(h,year)) return [];
+  if (isBastosPina(h,year) || isRaulLino(h,year) || isCasaDaNau(h,year) || isFabricaMiranda(h,year) || isFabricaIdeal(h,year) || isCasaLimas(h,year) || isVilaMarini(h,year) || isManutencaoOld(h,year) || isCorreiosMores(h,year)) return [];
   if (year===2026 && bacalhauCourt(h)) return [];
   if (year === 2026 && (h.seed === matosoWing || h.seed === matosoShed)) return [];
   if(year!==norteYear || h.seed!==nortePlot)return openingsShell(kit,h,year,ground);
@@ -5146,7 +5891,7 @@ function openingsShell(kit: MeshKit, h: House, year: number, ground?: Ground) {
   const shops=inner!==ring && !wings ? sidesOf(kit,inner,h.turn,h.joined,h.open) : undefined;
   const early = earlyWings(h,ring,look);
   const sections = early ? early.map(v=>({ sides:sidesOf(kit,v.ring,h.turn,h.joined),style:v.look,base:0 }))
-    : wings ? wings.map(w => ({ sides: volumeSides(kit,h,w), style: wingLook(h,look,w), base: wingBase(h,w)-h.floor }))
+    : wings ? wings.map(w => ({ sides: volumeSides(kit,h,w), style: wingLook(h,look,w,year), base: wingBase(h,w)-h.floor }))
     : [{ sides: sidesOf(kit, ring, h.turn, h.joined, h.open), style: look, base: 0 }];
   return sections.flatMap(({ sides, style, base }) => (style.retained === true ? sides.slice(0, 1) : sides).map((s, k) => {
     const { look: face, offset: shift } = elevation(style, s), offset = shift+base;
@@ -5306,7 +6051,7 @@ function gardenStair({f}:Side,o:Hole,y:number,look:Look,run:number,detail:Detail
 /** The street and the house stand at different levels. Keep the grille and
  * garage leaves in the retaining wall, independent of the window rows. */
 function gardenWall(kit:MeshKit,h:House,ring:P[],detail:Detail) {
-  const {span:[a,b],out,bottom,top,finish,mesh,gates,landing}=h.front!.gardenWall!;
+  const {span:[a,b],out,bottom,top,finish,mesh,gates,gateTop,landing}=h.front!.gardenWall!;
   const {f,l}=sidesOf(kit,ring,h.turn,undefined)[0];
   const left=a-l/2,right=b-l/2, rail=mesh ? 2.04 : 1.09;
   if (landing!=null && landing>bottom) {
@@ -5327,9 +6072,11 @@ function gardenWall(kit:MeshKit,h:House,ring:P[],detail:Detail) {
   for (const [u,v] of gates ?? []) {
     kit.material='limeFaint';
     const x=u-l/2,z=v-l/2;
-    f.block(x,z,bottom,top-.12,out+.13,out+.21);
+    const head=gateTop ?? top-.12;
+    f.block(x,z,bottom,head,out+.13,out+.21);
+    if (gateTop) { kit.material=finish; f.block(x,z,head,top-.12,out+.13,out+.21); }
     kit.material='limeGrey';
-    for (let y=top-.23;y>bottom;y-=.19) f.block(x,z,y-.018,y,out+.21,out+.23);
+    for (let y=head-.11;y>bottom;y-=.19) f.block(x,z,y-.018,y,out+.21,out+.23);
   }
   kit.material='iron';
   const n=Math.max(1,Math.ceil((b-a)/2.6));
@@ -5430,13 +6177,13 @@ function yardGrille(kit:MeshKit, h:House, ring:P[], look:Look, detail:Detail, gr
     const left=sign<0 ? -l/2+.065 : .01, right=sign<0 ? -.01 : l/2-.065;
     const foot=Math.max(course(left),course(right))+.025;
     kit.material='iron';
-    f.block(left,right,foot,foot+.47,-.035,.035);
-    f.block(left,right,top-.25,top-.2,-.03,.03);
-    f.block(left,right,foot+.52,foot+.57,-.03,.03);
+    free(f).block(left,right,foot,foot+.47,-.035,.035);
+    free(f).block(left,right,top-.25,top-.2,-.03,.03);
+    free(f).block(left,right,foot+.52,foot+.57,-.03,.03);
     const bars=Math.max(2,Math.ceil((right-left)/(detail ? .22 : .125)));
     for (let i=0;i<=bars;i++) {
       const u=mix(left+.021,right-.021,i/bars);
-      f.block(u-.019,u+.019,foot+.42,top,-.02,.02);
+      free(f).block(u-.019,u+.019,foot+.42,top,-.02,.02);
     }
   }
   if (greenery) {
@@ -5568,7 +6315,11 @@ function calcadaPorch(kit: MeshKit, h: House, detail: Detail) {
 }
 
 export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail, ground?: Ground) {
+  if (isFootbridge(h,year)) return footbridge(kit,h,detail);
+  if (year===2026 && isShelter(h)) return shelter(kit,h);
+  if (year===2026 && isCoveredWay(h)) return coveredWay(kit,h);
   if (year===2026 && isMercadoLanding(h)) return mercadoLanding(kit,h,detail,ground);
+  if (year===2026 && isOliveiraSolar(h)) return oliveiraSolar(kit,h,detail,ground);
   if (year===2026 && isArena(h)) return arena(kit,h,detail);
   if (year===2026 && isUpperPasso(h)) return upperPasso(kit,h,detail);
   if (year===2026 && isFirstPasso(h)) return firstPasso(kit,h,detail);
@@ -5576,15 +6327,30 @@ export function buildHouse(kit: MeshKit, h: House, year: number, detail: Detail,
     return esperancaFrame(kit,h);
   if (year===2026 && h.seed===1909523686 && h.front?.profile?.eaves===84.22) esperancaShed(kit);
   if (year===2026 && isIsabelRuin(h)) return isabelRuin(kit,h);
+  if (year===2026 && isArnadoRuin(arnadoPlot(h))) return arnadoRuin(kit,arnadoPlot(h),detail);
+  if (year===2026 && isRiverShed(h)) return riverSheds(kit,h,detail);
+  if (year===2026 && isInglesaHall(h)) return inglesaHall(kit,h,detail);
   if (year===2026 && inesCanopy(h)) return drawInesCanopy(kit,h,detail);
   if (year===2026 && isEstrelaSlab(h)) return estrelaSlab(kit,h);
+  if (isForno534Open(h,year)) return;
+  if (isHotelCanopy(h,year)) return hotelCanopy(kit,h,detail);
+  if (isWaterTower(h,year)) return waterTower(kit,h,detail,ground);
   if (isBastosPina(h,year)) return bastosPina(kit,h,year,detail,ground);
   if (isRaulLino(h,year)) return raulLino(kit,h,year,detail,ground);
   if (isCasaDaNau(h,year)) return casaDaNau(kit,h,year,detail);
+  if (isFabricaMiranda(h,year)) return fabricaMiranda(kit,h,year,detail,ground);
+  if (isFabricaIdeal(h,year)) return fabricaIdeal(kit,h,year,detail,ground);
+  if (isCasaLimas(h,year)) return casaLimas(kit,h,year,detail,ground);
+  if (isVilaMarini(h,year)) return vilaMarini(kit,h,year,detail,ground);
+  if (isManutencaoOld(h,year)) return manutencaoOld(kit,h,detail,ground);
+  if (isCorreiosMores(h,year)) return correiosMores(kit,h,year,detail);
   if (year===2026 && bacalhauCourt(h)) return drawBacalhauCourt(kit,h);
   if (year===2026 && h.seed===yard13.seed) drawCourt13(kit,detail,!!h.lidar?.compound);
   if (year === 2026 && matosoYard(kit,h,detail,ground)) return;
-  if(year!==norteYear || h.seed!==nortePlot)return buildHouseShell(kit,h,year,detail,ground);
+  if(year!==norteYear || h.seed!==nortePlot) {
+    if (year===2026) return withUndercroft(kit,h,year,detail,ground,()=>withRoofDetails(kit,h,detail,()=>buildHouseShell(kit,h,year,detail,ground),roofPanels));
+    return buildHouseShell(kit,h,year,detail,ground);
+  }
   const restore=cutNorte(kit);
   try { buildHouseShell(kit,h,year,detail,ground); } finally { restore?.(); }
   drawNorte(kit,ground);
@@ -5593,11 +6359,22 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   h = atEntry(h,year,ground);
   if (year===2026) stadiumTrim(kit,h,detail);
   if (year===2026) martasTrim(kit,martasPlot(h),detail);
+  if (year===2026) martasNorthTrim(kit,martasNorthPlot(h),detail);
+  if (year===2026) arnadoTrim(kit,arnadoPlot(h),detail);
+  if (year===2026) riverTrim(kit,riverPlot(h),detail);
+  if (year===2026) inglesaTrim(kit,inglesaPlot(h),detail);
+  if (year===2026) parreirasBows(kit,h,detail);
+  if (year===2026) parreirasYards(kit,h,detail);
+  if (year===2026) sofia87Rails(kit,h,detail);
+  if (year===2026) storeys476Rails(kit,h,detail);
   if (year===2026) fanadoRoof(kit,h);
   if (year===2026) terraceDetails(kit,h,detail);
   if (year===2026) collectorCylinders(kit,h,detail);
   if (year===2026) storeTrim(kit,h,detail);
+  if (isYardGate(h,year)) yardGate(kit,h);
+  if (isTerrace551(h,year)) terrace551(kit,h,detail);
   if (year === 2026 && h.outline && h.podium != null) {
+    arnadoTerraces(kit,h);
     if (ground) pavedToWall(kit,h,year,h.outline,ground,detail);
     return upperFloors(kit,h,detail,ground);
   }
@@ -5610,7 +6387,7 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     roofPanels(kit,[{kind:'skylight',corner:[-516.11,463.74],across:[.61,-.89],up:[-.92,-.63]}],()=>top,detail);
   }
   if (year === 2026 && h.seed === 745671080) ferreiraTerrace(kit,h);
-  if (year === 2026) { chiadoFront(kit,h,look.floors,detail); chiadoNeighbour(kit,h,look.floors,detail); cornerGable(kit,h,detail); openEaves(kit,h,detail); }
+  if (year === 2026) { chiadoFront(kit,h,look.floors,detail); chiadoNeighbour(kit,h,look.floors,detail); cornerGable(kit,h,detail); openEaves(kit,h,detail); if (ground) bankFront(kit,h,ground,detail); borgesYard(kit,h,year,ground,detail); }
   if (year === 2026 && h.seed===184515369) ervaScreen(kit,h);
   if (year === 2026 && h.seed===660808366) romalWall(kit,h,ground,detail);
   if (year===2026 && h.seed===1063455334 && h.front?.terrace && h.front.profile?.eaves===23.99)
@@ -5620,6 +6397,8 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (year === 2026 && h.seed === 1002736875) velhaCorner(kit,h);
   if (year === 2026 && detail < 2 && h.seed===597480991) santaJustaTrim(kit,h);
   if (year === 2026 && detail < 2 && (h.seed===546435812 || h.seed===137692348)) boaVistaTrim(kit,h);
+  if (year === 2026) cabidoTerrace(kit,h);
+  if (year === 2026) manuelineFront(kit,h);
   if (year === 2026 && (h.seed===645422313 || h.seed===1314810155)) cabidoOculi(kit,h,look);
   if (year === 1500 && h.seed === 1532000002 && h.outline) calcadaPorch(kit,h,detail);
   // The snapshot sets the lighting, including a new house of 1873 or a surviving one in 1934.
@@ -5631,6 +6410,9 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   if (ground) pavedToWall(kit, h, year, ring, ground, detail);
   if (isNeiva(h, year)) { if (year < 2026) look.roof = { ...look.roof, over: 0.02 }; const street = sidesOf(kit, ring, h.turn, h.joined, h.open)[0]; neivaFront(kit, street.f, street.l, h.floor, look.floors, .62, detail); }
   if (year===2026 && h.front?.gardenWall) gardenWall(kit,h,ring,detail);
+  if (year===2026) gardenWalls(kit,h,detail,ground);
+  if (year===2026) castro504Terrace(kit,h,detail,ground);
+  if (year===2026) { vascoTrim(kit,h,detail); vasco536Trim(kit,h,detail); sousaTrim(kit,h,detail); coelhoTrim(kit,h,detail); junqueiroTrim(kit,h,detail); }
   if (year===2026) apostolos(kit,h,ring,detail,ground);
   if (year===2026) estrelaHouse(kit,h,detail);
   if (year===2026 && h.seed===1624380967) salvadorGarden(kit,h,detail,ground);
@@ -5680,14 +6462,25 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
   const wings=roofParts(h,year);
   if (wings) {
     const draw=()=>{
-      for (const wing of wings)
-        raise(kit, h, wing.ring, wingBase(h,wing), h.foot, wingLook(h,look,wing), detail, h.joined, wing);
+      for (const wing of wings) if (year!==2026 || !coelhoStair(kit,h,wing,detail))
+        raise(kit, h, wing.ring, wingBase(h,wing), h.foot, { ...wingLook(h,look,wing,year), roofCaps:look.roofCaps, openEaves:h.eaves && h.outline && !wing.overhang ? {outline:h.outline,free:h.eaves} : undefined }, detail, h.joined, wing);
+      if (year===2026 && detail<2) pintoPairBays(kit,h,detail);
+      if (year===2026) conimbriga541Relief(kit,h,detail);
+      if (year===2026) santana605Relief(kit,h,detail);
+      if (year===2026) sousa608Relief(kit,h,detail);
+      if (year===2026) teresa615Relief(kit,h,detail);
+      if (year===2026) pina600Relief(kit,h,detail);
+      if (year===2026) { deus611Relief(kit,h,detail); junqueiroRelief(kit,h,detail); coelhoRelief(kit,h,detail); }
       if (h.courts && h.seed===1833170678 && wings.length===5)
         courtLining(kit,h.courts,look,h.foot,[h.floor],[wings[3].eaves,78.31,78.31,78.31],detail);
-      if (h.courts && h.seed===1584936231 && wings.length===3 && detail<2)
-        coutinhosCourt(kit,h.courts.rings[0]);
+      const heads=h.courts && year===2026 ? velhaCourt(h,wings) : undefined;
+      if (heads) courtLining(kit,h.courts!,look,h.foot,[62.4,65.8,69.2],heads,detail);
+      if (h.courts && h.seed===COSTA_LOBO && wings.length===3 && detail<2) {
+        coutinhosCourt(kit,h.courts.rings[0],year);
+        coutinhosPortals(kit,h,openings(kit,h,year,ground)[0].floors[0],detail,look.land);
+      }
     };
-    const passage=detail<2 ? privatePlan(h) : undefined;
+    const passage=year===2026 && detail<2 ? privatePlan(h) : undefined;
     if (passage) privateEntry(kit,passage,draw);
     else draw();
   } else if (look.retained) {
@@ -5709,13 +6502,13 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
       const p = f.at((a+b)/2, 0, -0.5);
       const base = ground?.(p.x, p.z) ?? h.floor + (look.land?.(p.x,p.z) ?? 0);
       kit.material = 'stoneOld';
-      for (const x of [a + 0.1, b - 0.1]) f.block(x-0.1,x+0.1,base-0.2,base+2.55,-0.65,-0.34);
-      if (spans > 1) f.block(a+0.2,b-0.2,base-0.2,base+0.5,-0.61,-0.38);
+      for (const x of [a + 0.1, b - 0.1]) free(f).block(x-0.1,x+0.1,base-0.2,base+2.55,-0.65,-0.34);
+      if (spans > 1) free(f).block(a+0.2,b-0.2,base-0.2,base+0.5,-0.61,-0.38);
       if (h.front.gatePanel && spans === 1) {
         kit.material = h.front.gatePanel;
         const mid = (a+b)/2;
         for (const [left,right] of [[a+0.2,mid-0.01],[mid+0.01,b-0.2]])
-          f.block(left,right,base+0.025,base+2.42,-0.54,-0.44);
+          free(f).block(left,right,base+0.025,base+2.42,-0.54,-0.44);
         continue;
       }
       kit.material = 'iron';
@@ -5848,14 +6641,15 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
     const ivoLip = line && (h.seed===677950426 || h.seed===1507767100);
     const maio = year===2026 && h.seed===2063381237 && h.front?.profile?.eaves===35.8 && Math.abs(ledge-33.44)<.02;
     const louca = year===2026 && h.seed===670609983 && h.front?.profile?.eaves===27.74;
-    raise(kit, h, ring, h.floor, h.foot, { ...look, floors, topWall: undefined, chimneys: 0, dormer: false, roof: { form: 'flat', over: 0, pitch: 0, tile: (line && !ivoLip) || louca ? 'gravel' : 'tile' } }, detail);
+    raise(kit, h, ring, h.floor, h.foot, { ...look, floors, topWall: undefined, chimneys: 0, dormer: false, roof: { form: 'flat', over: 0, pitch: 0, tile: (line && !ivoLip) || louca ? 'gravel' : h.seed===2071192388 ? 'concrete' : 'tile' } }, detail);
     if (louca) loucaHall(kit,h,detail);
     if (h.front?.setbackRail && detail<2 && depth>0) {
       const {f,l}=sidesOf(kit,ring,h.turn,h.joined,h.open)[0];
       balcony(f,-l/2+.1,l/2-.1,ledge,.12,'iron',look.wall,look.band,detail,h.front.setbackRail);
     }
     if (h.front?.ledgeEaves && detail < 2 && depth > 0) {
-      tiledLip(sidesOf(kit,ring,h.turn,h.joined,h.open)[0],ledge,look);
+      const lower=sidesOf(kit,ring,h.turn,h.joined,h.open);
+      for (const k of h.front.ledgeEaves===true ? [0] : h.front.ledgeEaves) if (lower[k]) tiledLip(lower[k],ledge,look);
     }
     if ((h.front?.ledgeRails || h.front?.ledgeHeight) && detail < 2) {
       const {f,l} = sidesOf(kit,ring,h.turn,h.joined,h.open)[0];
@@ -5871,10 +6665,10 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
           for(const x of [left,right-.19]) f.block(x,x+.19,ledge,ledge+height,-.27,.08);
           for(const y of [ledge+height*.55,ledge+height]) f.block(left,right,y-.095,y+.03,-.28,.115);
         }
-        if (h.front.ledgeRails) balustrade(f,left,right,ledge+height,true,look.band);
+        if (h.front.ledgeRails) balustrade(free(f),left,right,ledge+height,true,look.band);
         else {
           kit.material = look.wall;
-          f.block((a-0.5)*l,(b-0.5)*l,ledge,ledge+clamp(h.front.ledgeHeight ?? 0,0,2),-0.26,0);
+          free(f).block((a-0.5)*l,(b-0.5)*l,ledge,ledge+clamp(h.front.ledgeHeight ?? 0,0,2),-0.26,0);
         }
       }
     }
@@ -5911,7 +6705,8 @@ function buildHouseShell(kit: MeshKit, h: House, year: number, detail: Detail, g
       h.seed===621273907 || h.seed===1502345099 || h.seed===547384466 || h.seed===595942384)
       ? h.front?.profile?.measured : undefined;
     const velha = year===2026 && !h.lidar ? velhaAttic(h,attic) : undefined;
-    const pinkCorner = year===2026 && !h.lidar ? maioAttic(h,attic) ?? cabreiraAttic(h,attic) : undefined;
+    const pinkCorner = year===2026 && !h.lidar ? maioAttic(h,attic) ?? cabreiraAttic(h,attic) ?? corpoGable(h,attic) : undefined;
+    if (year===2026) corpoVeranda(kit,h,attic,ledge,detail===2);
     const roof = pinkCorner ? {...look.roof,compound:pinkCorner} : velha ? {...look.roof,compound:velha} : insetRoof && insetRoof.outline.length === attic.length &&
       insetRoof.outline.every(([x,z],i) => Math.hypot(x-attic[i][0],z-attic[i][1]) < .01)
       ? { ...look.roof, compound: insetRoof.roof } : look.roof;
@@ -6059,11 +6854,11 @@ function roofRooms(kit: MeshKit, h: House, year:number, ring:P[], look:Look, det
       for(let i=-4;i<=4;i++) grid.block(-9.76,9.76,31.84,31.99,1.14*i-.07,1.14*i+.07);
     }
   }
-  const bay = year===2026 && h.front?.roundBay;
+  const bay = year===2026 && (h.farBay ?? h.front?.roundBay);
   if (bay) {
     const [x,z]=fromFront(ring,...bay.centre);
     // A solid rooftop drum has no observed windows or projecting lower storeys.
-    if (inRing(x, z, ring)) roundBay(kit,x,z,bay,bay.sills.length ? h.foot : level,detail);
+    if (inRing(x, z, ring) && !(bay.far && detail<2)) roundBay(kit,x,z,bay,bay.sills.length ? h.foot : level,detail);
   }
   const wing = year===2026 && h.front?.atticWing;
   if (wing && wing.eaves>level && wing.ridge>wing.eaves) {

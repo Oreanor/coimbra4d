@@ -1,6 +1,7 @@
 // The fronts and courts of Jesus. References and limits of each phase in
 // sites/coimbra-timeline/review/alta-676.md. Heights relative to the floor of each part.
-import { jesusWest, jesusEast, reception, receptionReturn, sacristy } from './altaCourts.ts';
+import { jesusWest, jesusEast, reception, receptionReturn } from './altaCourts.ts';
+import { balustrade, cloisterRoofs } from './seNovaRanges.ts';
 import type { Builder } from '../build.ts';
 import { courtFaces, facade, finial, footOf, front, ledge, pilaster, portal, rail, ring, ringRoof, shaped, steps, v3, window, type Box, type Detail, type Facade, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
@@ -136,7 +137,9 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
   // Six bays on both axes. Preserve the measured difference in their widths.
   const box: Box = [-13.7, -53.15, 21.45, 0];
   const rows = later ? museum : cells;
-  ringRoof(kit, box, court, E, later ? 3.65 : 3.12, skin, detail);
+  // Off the survey of 2024 the eaves over the court lie two metres under the front's.
+  const C = later ? 10.2 : E;
+  if (later) cloisterRoofs(kit, detail, year, E, C); else ringRoof(kit, box, court, E, 3.12, skin, detail);
   const paving = 0.045;
   kit.material = later ? 'lawn' : 'earth';
   kit.quad(v3(court[0], paving, court[1]), v3(court[2], paving, court[1]), v3(court[2], paving, court[3]), v3(court[0], paving, court[3]), v3(0, 1, 0));
@@ -147,7 +150,7 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
     if (later) {
       if (detail === 2) {
         kit.material = 'white';
-        f.panel(-half, half, -1, E, 0);
+        f.panel(-half, half, -1, C, 0);
         kit.material = 'dark';
         for (let k = 0; k < 6; k++) {
           const u = (k - 2.5) * half / 3;
@@ -166,7 +169,7 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
         kit.material = 'paving'; f.block(-half - 2.8, half + 2.8, -0.5, paving + 0.08, -2.8, 0.08);
         kit.material = 'stone'; f.block(-half - 2.8, half + 2.8, 5.28, 5.55, -2.8, 0);
       }
-      front(f, -half, half, 5.55, E, [window(5.98, 3.97, 0.92, { head: 'ledge', rail: !detail, bars: [3, 5] })], skin, detail, { n: 6, cellar: false });
+      front(f, -half, half, 5.55, C, [window(5.98, 3.97, 0.92, { head: 'ledge', rail: !detail, bars: [3, 5] })], skin, detail, { n: 6, cellar: false });
       kit.material = 'stone';
       for (const o of bays) {
         f.surround(o, 0.18, 0.16, detail ? 4 : 8);
@@ -179,12 +182,12 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
       }
       for (let j = 0; j <= 6; j++) {
         const u = -half + j * a * 2;
-        pilaster(f, u, 0.27, 0.12, E - 0.45, 0.26, detail);
+        pilaster(f, u, 0.27, 0.12, C - 0.45, 0.26, detail);
         const p = f.at(u, 0, -0.15);
-        finial(kit, p.x, p.z, E, 2, detail);
+        finial(kit, p.x, p.z, C, 2, detail);
       }
       ledge(f, -half, half, 5.35, 5.6, 0.28, detail);
-    } else front(f, -half, half, -1, E, cells, skin, detail, { step: 4, cellar: false });
+    } else front(f, -half, half, -1, C, cells, skin, detail, { step: 4, cellar: false });
   }
   const f = facade(kit, 0, 0, 0, 1), foot = footOf(ground, box);
   const u = 0;
@@ -201,15 +204,6 @@ export const receptionCourt: Builder = (kit, _it, ground, detail, year) => {
   }
   kit.material = 'stone';
   ledge(f, -13.7, 13.7, E - 0.48, E, 0.32, detail);
+  if (later) balustrade(f, -13.7, 13.7, E, detail, year >= 1930, [-13.4]);
   steps(f, u, 2.6, 0.42, ground, detail, { landing: later ? 1 : 2.4 });
-};
-
-// West of the church, Elsden 1772, coimbra-326. A narrow open yard
-// between the sacristy and the cells, without the eastern arcade.
-export const sacristyRange: Builder = (kit, it, ground, detail) => {
-  const [w, d] = it.size, x = w / 2;
-  const box: Box = [-x, -d, x, 0], court = sacristy;
-  ring(kit, { box, court, courtFloor: 0, eaves: 8.52, rise: 2.48, skin, rows: cells,
-    faces: { l: [...basement, ...cells], r: [], b: [] }, inner: detail === 2 ? [] : cells,
-    step: 4.5, cellar: false, paving: 'paving', far: 3 }, ground, detail);
 };

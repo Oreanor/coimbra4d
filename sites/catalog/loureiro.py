@@ -181,7 +181,8 @@ def join(renamed):
 
     for vol in VOLUMES:
         volume_photos(photos, renamed, vol)
-    actual = {p.relative_to(HERE.parent).as_posix() for p in (HERE.parent / ROOT).rglob('*.jpg')}
+    library = HERE.parent.parent / 'library'
+    actual = {'../library/' + p.relative_to(library).as_posix() for p in library.glob('*/*/toponimia/**/*.jpg')}
     mapped = {p['path'] for p in photos.values()}
     if actual != mapped:
         raise ValueError(f'Check photo inventory and renames.tsv: {actual ^ mapped}')

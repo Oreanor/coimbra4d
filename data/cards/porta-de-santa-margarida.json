@@ -7,9 +7,9 @@
     "ru": "Ворота Санта-Маргарида"
   },
   "also": ["Arco de Santa Margarida", "Porta de Santa Sofia", "Arco de Santa Sofia"],
-  "at": [-8.4324, 40.2149],
+  "at": [-8.43237, 40.21486],
   "atSure": "about",
-  "of": [],
+  "of": ["porta-de-santa-margarida-1538", "porta-de-santa-margarida"],
   "stands": "gone",
   "from": 1538,
   "to": 1826,
@@ -46,7 +46,7 @@
   "open": [
     "Whether there was a tower: Walter Rossa says so, Hoefnagel draws none, the archivist of 1867 speaks of a great arch.",
     "Whether the chapel was the same that a writer in O Instituto (1853) puts farther out, below the slope of the gallows near the bridge of Água de Maias. The archivist of 1867 puts it at the foot of the ramp of Santa Justa.",
-    "Our list had set the gate north of Santa Justa. The description of 1867 puts it south of the chapel, between São Domingos and the gasworks, and so we moved it. The point is right to some 40 metres.",
+    "Our list had set the gate north of Santa Justa. The description of 1867 puts it south of the chapel, between São Domingos and the gasworks, and so we moved it. On the plan of 1893 those words fit one spot, right to some 5 metres.",
     "Who paid for the gate, and why the council pulled it down.",
     "F. A. Martins de Carvalho, Portas e Arcos de Coimbra (1942), would tell more; it is in the Municipal Library and we have not read it."
   ],

@@ -119,13 +119,14 @@ const places = (beds: Laid[], east = 0, south = 0) => beds.map(({ plan, count, l
 
 test('the overhead pass fixes only its own lighting and keeps terrain inputs dynamic', () => {
   const { it } = meadow();
-  const source = 'uniform vec3 uSunColor; uniform int uGlowCount; uniform float uCourtYear; uniform vec4 uShadowParams;';
+  const source = 'uniform vec3 uSunColor; uniform int uGlowCount; uniform int uCutCount; uniform vec4 uCuts[6]; uniform vec2 uWet; uniform vec4 uShadowParams;';
   const ground = new THREE.ShaderMaterial({ uniforms: { uGrain: { value: null } }, fragmentShader: source });
   const pass = it.groundColour(ground);
   assert.ok(pass.fragmentShader.includes('const vec3 uSunColor = vec3(0, 0, 0);'));
   assert.ok(pass.fragmentShader.includes('const int uGlowCount = int(0);'));
   assert.ok(pass.fragmentShader.includes('const vec4 uShadowParams = vec4(0, 0.2, 0, 0);'));
-  assert.ok(pass.fragmentShader.includes('uniform float uCourtYear;'));
+  assert.ok(pass.fragmentShader.includes('const vec2 uWet = vec2(0, 0);'));
+  assert.ok(pass.fragmentShader.includes('uniform int uCutCount; uniform vec4 uCuts[6];'));
   assert.equal(ground.fragmentShader, source);
   it.dispose();
   ground.dispose();
@@ -196,7 +197,7 @@ test('there are none where there is no land, and those on a slope are laid by it
 
 // ---- trees and shrubs ------------------------------------------------------------------------
 test('the kinds are those the planting refers to, in every year', () => {
-  assert.equal(SPECIES.map((s) => `${s.id} ${s.shapes}`).join(), 'oak 3,evergreenOak 3,strawberryTree 3,pine 2,chestnut 1,ash 2,willow 2,poplar 2,olive 3,cherry 1,phillyrea 2,heath 2,broom 2,cistus 2,reed 2,plane 2,lime 1,eucalyptus 1,cedar 1,cypress 1,candlePoplar 1,orange 1,palm 1,bamboo 1,box 1,magnolia 1,araucaria 1');
+  assert.equal(SPECIES.map((s) => `${s.id} ${s.shapes}`).join(), 'oak 3,evergreenOak 3,strawberryTree 3,pine 2,chestnut 1,ash 2,willow 2,poplar 2,olive 3,cherry 1,phillyrea 2,heath 2,broom 2,cistus 2,reed 2,plane 2,lime 1,eucalyptus 1,cedar 1,cypress 1,candlePoplar 1,orange 1,palm 1,bamboo 1,box 1,magnolia 1,araucaria 1,canaryPalm 2,sago 1');
   let years = 0;
   for (const { plants } of SNAPSHOTS) {
     const file = new URL(`../public${plants}`, import.meta.url);

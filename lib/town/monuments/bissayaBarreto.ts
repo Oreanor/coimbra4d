@@ -4,7 +4,8 @@ import { eased } from '../paving.ts';
 import { v3, type MeshKit, type V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { cornice, domeProfile, facade, ngon, rect, swept, turned, type Facade, type Opening, type Plan } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import type { P } from '../city.ts';
+import type { Gate, P } from '../city.ts';
+import { dressedGate, dressedWall, GREAT, type Dressed } from '../wallDress.ts';
 import { chance, clamp, mix, pathOf } from '../walls.ts';
 
 // The house of the surgeon Bissaya Barreto beside the arch of honour, its garden and its wall, and the prison's wall across the street.
@@ -229,24 +230,18 @@ const garden: Builder = (kit, m, land, detail) => {
 
 // ── the prison's wall along Rua de Tomar ───────────────────────────────────────────────────────────────────────────────────
 
-/** Coarse brown render, a pale band on top with what is left of its teeth; where it comes to the arch it is as broad as a walk. */
+/**
+ * The prison's toothed wall goes on here (wallDress.ts); near the arch it is as broad as a walk. By the gate it stands 6.6 to 7 m over the pavement, the gate is 4.1 m wide and
+ * 5.35 high, its teeth 0.57 m broad every 0.77: Street View of June 2026 with a woman before the gate for a measure, ±0.2 m. Where it meets the arch its height is that of the impost.
+ */
 const prisonWall: Builder = (kit, m, land, detail) => {
-  const ring = local(m, m.outline as P[]), half = ring.length / 2, out = pathOf(ring.slice(0, half)), back = ring.slice(half).reverse(), H = m.size[2], L = out.length;
-  const g = (s: number) => { const p = out.spot(s); return land(p.x + p.nx * 0.6, p.z + p.nz * 0.6); };
-  // level lengths, stepping with the street
-  const n = Math.max(1, Math.round(L / 9)), broad = (s: number): P => { let i = 0; while (i < out.at.length - 2 && s > out.at[i + 1]) i++; const t = (s - out.at[i]) / (out.at[i + 1] - out.at[i]); return [mix(back[i][0], back[i + 1][0], t), mix(back[i][1], back[i + 1][1], t)]; };
-  const cuts = [...out.at.slice(0, -1).flatMap((a, i) => { const b = out.at[i + 1], k = Math.max(1, Math.round((b - a) / (L / n))); return Array.from({ length: k }, (_, j) => a + (b - a) * j / k); }), L];
-  for (let k = 0; k + 1 < cuts.length; k++) {
-    const [a, b] = [cuts[k], cuts[k + 1]], p = out.spot(a), q = out.spot(b), l = Math.hypot(q.x - p.x, q.z - p.z), [nx, nz] = [-(q.z - p.z) / l, (q.x - p.x) / l], f = facade(kit, (p.x + q.x) / 2, (p.z + q.z) / 2, nx, nz), h = l / 2, ga = g(a), gb = g(b), foot = Math.min(ga, gb) - 1, top = (ga + gb) / 2 + H, [ia, ib] = [broad(a), broad(b)], w = v3(-nx, 0, -nz), low = Math.min(foot, land(...ia) - 1, land(...ib) - 1);
-    kit.material = 'rubbleGrey'; f.panel(-h, h, foot, top - 0.95, 0);
-    kit.material = 'limeDark'; kit.quad(v3(ia[0], low, ia[1]), v3(ib[0], low, ib[1]), v3(ib[0], top, ib[1]), v3(ia[0], top, ia[1]), w);
-    kit.material = 'limeSmoke'; f.block(-h - 0.02, h + 0.02, top - 0.95, top, 0, 0.07); if (detail < 2) f.block(-h - 0.02, h + 0.02, top - 0.92, top - 0.8, 0.07, 0.15);
-    kit.material = 'concrete'; kit.quad(f.at(-h, top, 0), f.at(h, top, 0), v3(ib[0], top, ib[1]), v3(ia[0], top, ia[1]), UP);
-    kit.material = 'limeSmoke'; for (const [s, x, i] of [[-1, -h, ia], [1, h, ib]] as const) { kit.quad(f.at(x, foot, 0), v3(i[0], foot, i[1]), v3(i[0], top, i[1]), f.at(x, top, 0), f.at(s, 0, 0).sub(f.at(0, 0, 0))); }
-    if (detail === 2) continue;
-    kit.material = 'limeDark'; const teeth = Math.max(1, Math.round(l / 1.5));
-    for (let j = 0; j < teeth; j++) { const c = chance(k * 31 + j, 5), u = -h + (j + 0.5) * l / teeth, y = top + (c < 0.3 ? 0.55 : c < 0.75 ? 0.28 : 0.1); f.block(u - 0.42, u + 0.42 - (c < 0.5 ? 0 : 0.25), top, y, -0.35, 0.02); f.kit.quad(f.at(u - 0.42, top, -0.35), f.at(u + 0.42, top, -0.35), f.at(u + 0.42, y, -0.35), f.at(u - 0.42, y, -0.35), w); }
-    if (detail === 0) for (let j = 0; j < 5; j++) { const u = -h + 0.6 + (l - 1.2) * chance(k * 17 + j, 9), y = foot + 1.4 + (H - 2.6) * chance(k * 7 + j, 3), r = 0.25 + 0.5 * chance(j, k); kit.material = j % 2 ? 'lichen' : 'limeTan'; poly(f, Array.from({ length: 7 }, (_, i): [number, number] => { const e = 0.6 + 0.4 * chance(i + j, k); return [clamp(u + Math.cos(i / 7 * TAU) * r * e, -h, h), y + Math.sin(i / 7 * TAU) * r * e]; }), 0.02); }
+  const ring = local(m, m.outline as P[]), outer = ring.slice(0, ring.length / 2).filter((_, i) => i !== 2), face = 'soffit', teeth = { ...GREAT, wide: 0.57, pitch: 0.77 };
+  const [gate] = local(m, [[522.4, 266.3]]), gates: Gate[] = [{ id: 'prison-arch-gate', at: gate, width: 4.1, height: 5.35, arch: 'round', rise: 0.66, shut: 'boards', stone: 'white' }];
+  for (const [line, heights, thick, own] of [[outer.slice(0, 3), [5.6, 6.2, 6.8], 0.85, gates], [outer.slice(2), [6.8, m.size[2]], 3.4, []]] as [P[], number[], number, Gate[]][]) {
+    const path = pathOf(line), off = (s: number, d: number): P => { const p = path.spot(s); return [p.x + p.nx * d, p.z + p.nz * d]; };
+    const c: Dressed = { teeth, path, off, land: (s, d) => land(...off(s, d)), out: (s) => { const p = path.spot(s), l = Math.hypot(p.nx, p.nz); return v3(p.nx / l, 0, p.nz / l); }, wall: { line, heights, height: heights[0], thick, dress: 'teeth', face, gates: own } };
+    dressedWall(kit, c, detail, -Infinity, Infinity);
+    for (const g of own) dressedGate(kit, c, g, detail);
   }
 };
 

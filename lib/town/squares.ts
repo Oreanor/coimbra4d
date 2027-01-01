@@ -1,3 +1,4 @@
+import { isBar, isHeld, layRoofs, wantsRows, type Held } from './tiledRoofs.ts';
 import * as THREE from 'three';
 import { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Detail } from '../../src/world3d/landmarks/parts.ts';
@@ -150,11 +151,17 @@ class Corners {
   }
 }
 
+/** Whether the three corners from `k` on have one normal: a carved surface has one to each. */
+const flatFace = (list: readonly number[], k: number) => [3, 4, 5].every((i) => Math.abs(list[k + i] - list[k + i + 6]) < 1e-6 && Math.abs(list[k + i] - list[k + i + 12]) < 1e-6);
+
 class BuildingKit extends MeshKit {
   readonly byPaint = new Map<number, Corners>();
   private readonly spare = new Map<number, Corners>();
   private last?: Corners;
   private name?: string;
+  /** While set, the slopes under tiles that nobody has laid are kept here (tiledRoofs.ts). */
+  private held: Held[] | null = null;
+  private rows = false;
   private readonly colour: (name: string) => number;
 
   constructor(colour: (name: string) => number) {
@@ -171,7 +178,17 @@ class BuildingKit extends MeshKit {
   }
   protected override emitTriangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3,
     na: THREE.Vector3, nb: THREE.Vector3, nc: THREE.Vector3) {
+    if (this.held) {
+      if (na === nb && na === nc && isHeld(this.material, na)) return void this.held.push({ material: this.material, face: [a.clone(), b.clone(), c.clone()] });
+      if (this.material.startsWith('cap')) this.rows = true;
+    }
     this.vertices(this.material).triangle(a, b, c, na, nb, nc);
+  }
+
+  /** Draws a house, and then the tiles of the roofs it has of its own. */
+  tiled(draw: () => void) {
+    const held: Held[] = this.held = []; this.rows = false;
+    try { draw(); } finally { this.held = null; layRoofs(this, held, wantsRows(held, this.rows)); }
   }
 
   /** Reuse frequent paint buffers. A very large monument must not set the
@@ -225,7 +242,7 @@ function weave(at: Float32Array, out: Int8Array, tags: Uint8Array, { i, j, detai
     let run: Built['runs'][number] | null = null;
     for (let o = begin[p]; o < begin[p + 1]; o++) {
       // A triangle always comes from one material list.
-      const first = order[o] * 3, paint = out[first * 4 + 3];
+      const first = order[o] * 3, paint = out[first * 4 + 3] & 255;
       if (run?.[0] === paint) run[2] += 3; else runs.push(run = [paint, place, 3]);
       for (let c = first; c < first + 3; c++) {
         const x = bits[c * 3], y = bits[c * 3 + 1], z = bits[c * 3 + 2], face = faces[c];
@@ -345,7 +362,8 @@ export class Builder {
       const house = town.houses[n];
       return this.attempt(() => {
         if (house.profile) buildTypicalHouse(kit, house.profile, house, detail, { litWindows: town.lighting?.windows }, ground);
-        else buildHouse(kit, house, town.year, detail, ground);
+        else if (detail) buildHouse(kit, house, town.year, detail, ground);
+        else kit.tiled(() => buildHouse(kit, house, town.year, detail, ground));
       });
     }
     const it = town.monuments[n - town.houses.length], draw = it.blocks ? drawStructure : MONUMENTS[it.kind];
@@ -354,13 +372,19 @@ export class Builder {
     const v = new THREE.Vector3(), normal = new THREE.Vector3();
     if (!detail) collectFlows(own, flows, to);
     this.attempt(() => draw(own, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year));
+    const held: Held[] = [], plain: Held[] = [], corner = (k: number, list: readonly number[]) => new THREE.Vector3().fromArray(list, k).applyMatrix4(to);
     for (const [name, list] of listsOf(own)) {
-      const all = kit.vertices(name);
+      const all = kit.vertices(name), tiles = !detail && name.startsWith('tile');
       all.reserve(list.length / 6);
       for (let k = 0; k < list.length; k += 6) {
+        if (tiles && k % 18 === 0 && flatFace(list, k)) {
+          const into = isHeld(name, normal.fromArray(list, k + 3)) ? held : isBar(name, normal) ? plain : null;
+          if (into) { into.push({ material: name, face: [corner(k, list), corner(k + 6, list), corner(k + 12, list)] }); k += 12; continue; }
+        }
         all.add(v.fromArray(list, k).applyMatrix4(to), normal.fromArray(list, k + 3).applyMatrix3(turn));
       }
     }
+    layRoofs(kit, held, true, plain);
   }
 
   /** A wall or a street of one detail, each triangle to the square its middle is in. */

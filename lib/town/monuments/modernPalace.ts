@@ -2,7 +2,7 @@ import { APRON_COURSES } from './altaWalk.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import type { Ground } from '../city.ts';
-import { facade, footOf, ledge, pilaster, placeOf, portal, rail, shaped, steps, v3, window, wing, within, type Box, type Complex, type Detail, type MeshKit, type Part, type Row, type Skin } from './modernParts.ts';
+import { facade, footOf, ledge, pilaster, placeOf, portal, rail, shaped, steps, v3, window, wing, within, type Box, type Complex, type Detail, type MeshKit, type Part, type Skin } from './modernParts.ts';
 
 // The bishops' palace over the forum's vaults, since 1913 the museum: three volumes of their own years in the forum's frame (its middle, looking
 // west-south-west to the slope), off today's outline on the map. Heights are off Novais's photographs of the 1930s and the views from the tower.
@@ -13,7 +13,7 @@ export const FORUM_PARTS = {
   bishopsPalace: { u: 22.3, v: -34.9, nx: 0, nz: -1, size: [44.6, 47.4, 13.4] },
   loggia: { u: 18.9, v: 9, nx: 0, nz: 1, size: [24.6, 4.4, 10.8] },
   /** with its lower storey down the slope before it */
-  museum: { u: -10.5, v: 25, nx: 0, nz: 1, size: [22.8, 77.4, 10.2] },
+  museum: { u: -10.5, v: 25, nx: 0, nz: 1, size: [22.8, 77.4, 18.6] },
 } satisfies Record<string, Part>;
 export const forumPlaces = () => Object.fromEntries(Object.entries(FORUM_PARTS).map(([id, part]) => [id, placeOf(FORUM_HILL, part)]));
 
@@ -98,10 +98,5 @@ export const loggia: Builder = (own, _it, land, detail) => within(own, FORUM_PAR
   wing(kit, { box, eaves: e, rise: 1.7, skin: WHITE, hide: 'frbl', roof: 'gable' }, ground, detail);
 });
 
-/** museum: what was built on for it: Goncalo Byrne's pale block of 2004-12 down the slope beside the old palace. */
-export const museum: Builder = (own, _it, land, detail) => within(own, FORUM_PARTS.museum, land, (kit, ground) => {
-  const skin: Skin = { wall: 'marble', trim: 'marble', roof: 'gravel' }, wide: Row = { y: 1, t: 4.2, w: 2.6, frame: 0, bars: [4, 1] };
-  wing(kit, { box: [-21.9, -52.4, 0.3, 11.8], eaves: 9.4, rise: 0, roof: 'flat', parapet: 0.8, skin, step: 7, cellar: false, faces: { f: [wide, { ...wide, y: 5.4, t: 8.4 }], l: [{ ...wide, only: (i) => i % 3 === 1 }], b: [{ ...wide, w: 1.6, t: 3.6 }], r: [] }, bands: [[4.7, 0.12, 0.05]] }, ground, detail);
-  wing(kit, { box: [-20, 11.5, 0.9, 25], eaves: -3.6, rise: 0, roof: 'flat', parapet: 1, skin, step: 7, cellar: false, foot: footOf(ground, [-20, 11.5, 0.9, 25]), faces: { f: [{ ...wide, y: -7, t: -4.4 }], l: [], r: [], b: [] } }, ground, detail);
-  if (detail < 2) { kit.material = 'marble'; for (const x of [-15, -6]) { const y = 10.2; kit.box(x, -30, y - 1, y + 1.6, 2.4, 4); kit.material = 'glass'; const f = facade(kit, x, -26, 0, 1); f.panel(-2, 2, y + 0.2, y + 1.3, 0.04); kit.material = 'marble'; } }
-});
+/** museum: Gonçalo Byrne's wing of 2004-12 on the slope beside the old palace. */
+export { museumWing as museum } from './museumWing.ts';

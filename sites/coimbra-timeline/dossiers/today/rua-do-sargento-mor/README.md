@@ -1,5 +1,7 @@
 # Rua do Sargento-Mor · 2026 · №104
 
+31.12.2026, №402: [цвет стен по снимкам 2025 года](walls.md).
+
 ## 30.12.2026 · правила v4 · источники до правок
 
 Вновь проверены библиотека, журнал и [старые обмеры](../sargento-romal-poco/README.md). Актуальных фасадных привязок в audit для этих восьми ID нет. Отдельно сопоставлены Commons 2025 Threeohsix, [01](../../../../../library/coimbra/images/casa-medieval-commons-2025/01/01-casa-medieval-na-rua-sargento-mor-n.jpg), [03](../../../../../library/unknown/images/casa-medieval-commons-2025/03/03-casa-medieval-na-rua-sargento-mor-n.jpg) и [06](../../../../../library/unknown/images/casa-medieval-commons-2025/06/06-casa-medieval-na-rua-sargento-mor-n.jpg), [обмеры и планы Casa Medieval](../../casa-medieval.md), [CMC 2021](ortho21-1303.jpg), [CMC 2024](ortho24-1303.jpg), DGT LO-174360 класс 6 и действующие виды [западной](before104-0.png) и [восточной](before104-1.png) групп, [ряд 1](before104-0-street.png) и [ряд 2](before104-1-street.png).

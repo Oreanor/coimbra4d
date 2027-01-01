@@ -3,6 +3,7 @@ import { archCurve, facade, swept, turned } from '../../src/world3d/landmarks/pa
 import type { House } from './city.ts';
 import type { Detail } from './build.ts';
 import type { Look } from './houses.ts';
+import type { Alone } from './passos.ts';
 
 // SIPA 6699, Threeohsix 01, 03 and 04. This is the lower chapel at the
 // Travessa, not a third copy of the hexagonal roofs up the hill.
@@ -10,9 +11,9 @@ export function isFirstPasso(h:House){
   return h.seed===1262083910 && h.outline?.length===5 && h.front?.profile?.eaves===33.65;
 }
 
-export function firstPasso(k:MeshKit,h:House,d:Detail){
-  const ring=h.outline!, [x,z]=ring[0], f=facade(k,x,z,1,0), up=v3(0,1,0);
-  const mid=1.44, left=mid-.39, right=mid+.39, y=30.97, head=32.94, eave=33.65;
+export function firstPasso(k:MeshKit,h:House,d:Detail,alone?:Alone){
+  const ring=h.outline!, [x,z]=ring[0], side=Math.hypot(ring[1][0]-x,ring[1][1]-z), f=alone?facade(k,x,z,(z-ring[1][1])/side,(ring[1][0]-x)/side):facade(k,x,z,1,0), up=v3(0,1,0), lift=alone?.lift??0;
+  const mid=1.44, left=mid-.39, right=mid+.39, y=30.97-lift, head=32.94-lift, eave=33.65-lift;
   const bottom=Math.min(h.foot-1,y-.6);
   // A separate gate fills the short chamfer. The rectangular chapel ends
   // on the left jamb of that gate.
@@ -46,12 +47,13 @@ export function firstPasso(k:MeshKit,h:House,d:Detail){
   // The altar is visible through the grille. Leave its figure to the sculpture pass.
   k.material='dark';
   f.panel(.24,2.88,y,head+.18,-2.84);
+  const tiled=!alone||alone.tiles;
   if(d<2){
     k.material='paving';
     k.quad(f.at(.24,y,-2.84),f.at(2.88,y,-2.84),f.at(2.88,y,0),f.at(.24,y,0),up);
     for(const a of [.24,2.88]){
-      k.material='azulejoWhite';
-      k.quad(f.at(a,y,-2.84),f.at(a,y,-.235),f.at(a,head+.33,-.235),f.at(a,head+.33,-2.84),v3(0,0,a<1?-1:1));
+      k.material=tiled?'azulejoWhite':'white';
+      k.quad(f.at(a,y,-2.84),f.at(a,y,-.235),f.at(a,head+.33,-.235),f.at(a,head+.33,-2.84),alone?f.at(1.56,0,0).sub(f.at(a,0,0)):v3(0,0,a<1?-1:1));
     }
     const arch=archCurve(1.32,.56,10);
     k.material='white';
@@ -60,10 +62,10 @@ export function firstPasso(k:MeshKit,h:House,d:Detail){
       k.quad(f.at(1.56+a,head+.33+b,-2.84),f.at(1.56+u,head+.33+v,-2.84),
         f.at(1.56+u,head+.33+v,-.23),f.at(1.56+a,head+.33+b,-.23),v3(0,-1,0));
     }
-    f.panel(.24,2.88,y,34.02,-2.83);
-    k.material='azulejoWhite'; f.panel(.24,2.88,y,y+1.73,-2.82);
+    f.panel(.24,2.88,y,34.02-lift,-2.83);
+    k.material='azulejoWhite'; if(tiled)f.panel(.24,2.88,y,y+1.73,-2.82);
     k.material='azulejoBlue';
-    for(const a of [y+.12,y+1.57,y+1.66])f.panel(.24,2.88,a,a+.034,-2.81);
+    if(tiled)for(const a of [y+.12,y+1.57,y+1.66])f.panel(.24,2.88,a,a+.034,-2.81);
     k.material='stone';
     f.block(.24,2.88,y,y+.26,-2.8,-1.58);
     k.material='white';
@@ -73,19 +75,19 @@ export function firstPasso(k:MeshKit,h:House,d:Detail){
 
   // Spherical cap clipped by the actual four walls. The rear abuts the
   // recess of 5057, so it is higher there than at the street cornice.
-  const cx=x-2.41,cz=z-.89,steps=d===0?10:5;
-  k.material='slate';
-  const radius=Math.sqrt(2.85**2-(eave-32.03)**2);
+  const top=f.at(.89,0,-2.41),cx=alone?top.x:x-2.41,cz=alone?top.z:z-.89,crown=32.03-lift,steps=d===0?10:5;
+  k.material=alone?'white':'slate';
+  const radius=Math.sqrt(2.85**2-(eave-crown)**2);
   const point=(a:number,b:number,t:number)=>{
     const frac=t*Math.min(1,radius/Math.hypot(a-cx,b-cz));
     const u=(a-cx)*frac,v=(b-cz)*frac;
-    return v3(cx+u,Math.max(eave+.003,32.03+Math.sqrt(Math.max(0,2.85**2-u*u-v*v))),cz+v);
+    return v3(cx+u,Math.max(eave+.003,crown+Math.sqrt(Math.max(0,2.85**2-u*u-v*v))),cz+v);
   };
   plan.forEach(([a,b],i)=>{
     const [p,q]=plan[(i+1)%4];
     const sample=(n:number,j:number)=>point(a+(p-a)*n/steps,b+(q-b)*n/steps,j/steps);
     for(let n=0;n<steps;n++){
-      k.tri(v3(cx,34.88,cz),sample(n,1),sample(n+1,1),up);
+      k.tri(v3(cx,34.88-lift,cz),sample(n,1),sample(n+1,1),up);
       for(let j=1;j<steps;j++)
         k.quad(sample(n,j),sample(n+1,j),sample(n+1,j+1),sample(n,j+1),up);
       const l=sample(n,steps),r=sample(n+1,steps);
@@ -93,8 +95,12 @@ export function firstPasso(k:MeshKit,h:House,d:Detail){
     }
   });
   k.material='stoneDark';
-  turned(k,cx,cz,[[.217,34.83],[.217,35.36],[.24,35.4],[.23,35.45],[.19,35.53],[.095,35.59]],d?8:16);
+  turned(k,cx,cz,[[.217,34.83],[.217,35.36],[.24,35.4],[.23,35.45],[.19,35.53],[.095,35.59]].map(([r,a]):[number,number]=>[r,a-lift]),d?8:16);
   k.material='iron';
+  if(alone){
+    f.block(.875,.905,35.56-lift,36.39-lift,-2.425,-2.395); f.block(.75,1.03,36.19-lift,36.22-lift,-2.428,-2.392);
+    return;
+  }
   k.box(cx,cz,35.56,36.39,.015,.015);
   k.box(cx,cz,36.19,36.22,.018,.14);
   const [a,b]=ring[1],[p,q]=ring[2], L=Math.hypot(a-p,b-q), gate=facade(k,a,b,(b-q)/L,(p-a)/L);

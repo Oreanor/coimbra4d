@@ -1,0 +1,24 @@
+{
+  "id": 1216,
+  "priority": "medium",
+  "title": "1960 · Деревья, газоны и клумбы по снимкам",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Тонкие молодые деревья на стоянке Navarro и Rua Larga (delcampe-2106582951, 2098424928), у Sé Nova (239423858), взрослые платаны в парке и на República (1309641149, makers-387), кусты João das Regras (542631131), плющ на акведуке (arquin-24624), уличные деревья Celas (441037247). В 1960 году деревья у новых улиц ещё низкие. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:51:16.323Z"
+    }
+  ],
+  "parent": 1170,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:51:16.323Z",
+      "text": "Тонкие молодые деревья на стоянке Navarro и Rua Larga (delcampe-2106582951, 2098424928), у Sé Nova (239423858), взрослые платаны в парке и на República (1309641149, makers-387), кусты João das Regras (542631131), плющ на акведуке (arquin-24624), уличные деревья Celas (441037247). В 1960 году деревья у новых улиц ещё низкие. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

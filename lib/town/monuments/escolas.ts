@@ -28,10 +28,11 @@ export function escolas(kit: MeshKit, yard: Ground, detail: Detail, year: number
   };
 
   const modern = year >= 2012;
-  strip(0.8, -100.4, 0.8, 2.4, 63.6, 0.05, modern ? 'gravel' : 'sand');
+  strip(2.05, -100.4, 2.05, 2.4, 66.1, 0.05, modern ? 'gravel' : 'sand');
   if (detail === 2) return;
   strip(-26.6, -94, -26.6, 2.4, 4, 0.09, modern ? 'setts' : 'paving');
-  strip(30.45, -88, 30.45, 2.4, 3.9, 0.09, modern ? 'setts' : 'paving');
+  // It runs along the wall, which stands a little askew.
+  strip(29.3, -88, 32.7, 2.4, 5.2, 0.09, modern ? 'setts' : 'paving');
 
   if (modern) {
     // The paths of 2012 fan out from particular doors (BB Arquitectos and

@@ -46,3 +46,14 @@ test('Calçada keeps the passage open in every view, with the two pointed roofs 
     assert.equal(crown, 3, year + ' crown ' + detail);
   }
 });
+
+test('the steps of the pillory on the square stand on the land, wherever it lies to the floor', () => {
+  for (const it of all.filter((m) => m.kind === 'pillory' && m.look?.state)) for (const detail of [0, 1, 2] as const) for (const lift of [0, 0.6]) {
+    const land = (x: number, z: number) => lift + 0.1 * x - 0.05 * z, kit = new MeshKit(); COURACA.pillory(kit, it, land, detail, it.from);
+    const p = kit.finish().get('stoneOld')!.getAttribute('position'), [w, d] = it.size;
+    for (const x of [-w / 2, w / 2]) for (const z of [0, -d]) {
+      const up = Array.from({ length: p.count }, (_, i) => i).filter((i) => Math.hypot(p.getX(i) - x, p.getZ(i) - z) < 0.01).map((i) => p.getY(i));
+      assert.ok(Math.max(...up) > land(x, z) + 0.05, `${it.id}, detail ${detail}: the lowest step is under the ground`); assert.ok(Math.min(...up) < land(x, z), `${it.id} hangs`);
+    }
+  }
+});

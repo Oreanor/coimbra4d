@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
 import { norteCourt } from '../lib/town/norte.ts';
+import { todayOutlines } from '../scripts/town/seen.mjs';
 import type { House } from '../lib/town/city.ts';
 
 const houses: House[] = JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses;
@@ -41,9 +42,10 @@ test('Party walls keep openings above the roof and either side of the recess',()
   assert.deepEqual(rows(302491255,2).map(a=>a.length),[0,0,0,4]);
   // Borges Carneiro 5249 and 7651. The revised neighbour rises above
   // the eaves on the return that previously had two upper windows.
+  // A slice baked since ticket 449 has them as 34-36 and 40-44, tested below.
   const rear = bySeed(1548500741), neighbour = norteCourt(bySeed(1235434610));
-  assert.ok(neighbour.lidar!.eaves > rear.lidar!.eaves);
-  assert.deepEqual(rows(rear.seed,2).map(a=>a.length),[0,0,0]);
+  if (!rear.front) assert.ok(neighbour.lidar!.eaves > rear.lidar!.eaves);
+  assert.equal(rows(rear.seed,2).flat().length,0);
   // The surveyed 2026 scene retains three levels uphill and five on the return.
   if(bySeed(546771624).front?.profile?.eaves===97.18) {
     assert.deepEqual(rows(546771624,2).map(a=>a.length),[0,2,4]);
@@ -82,4 +84,45 @@ test('Norte measured decks and dormer caps are present at all detail levels',()=
       for (const height of heights) assert.ok(levels.has(height),String(height));
     }
   }
+});
+
+/** Ticket 449: the storeys of the cards of 2008 under the eaves of the point cloud, whatever slice is in public. */
+test('Borges Carneiro 28-44 and Cabido 37-39 have the storeys of their photographs under the measured eaves',()=>{
+  const lots=todayOutlines();
+  for (const [no,seed,floor,upper,storeys] of [[5520,378681492,77.77,[3,3,3],[1.83,1.83,1.83,1.83]],[5249,1548500741,78.1,[2,3,2],[1.97,1.73,1.73,1.72]],[7651,1235434610,78.14,[1,1,1],[2.81,2.1,2.1,2.1]],[6915,799354407,81.66,[1,1],[2.7,1.645,1.645]]] as const) {
+    const o=lots[no] as (typeof lots)[number] & {edge:number}, first=o.edge, outline=[...o.ring.slice(first),...o.ring.slice(0,first)];
+    assert.ok(o.front, `${no}: the survey is no longer on its outline`);
+    const old=bySeed(seed), land=old.land?.map(v=>Array.isArray(v) ? v.map(y=>y+old.floor-floor) : v+old.floor-floor);
+    const h:House={...old,land:land?.length===outline.length ? land : undefined,outline,floor,floors:o.floors,front:o.front,lidar:undefined,open:no===7651 ? [5,6] : undefined};
+    const sides=openings(new MeshKit(),h,2026), street=sides[0];
+    assert.deepEqual(street.floors.slice(1).map(r=>r.length),[...upper],String(no));
+    // no storey reaches over the eaves, no window over its storey, none lower than a pane
+    const heights=street.levels.map((y,i)=>(street.levels[i+1] ?? o.front!.profile!.eaves-floor)-y);
+    // the ground storey is the tallest: on the photographs every door stands whole on the sloping pavement
+    assert.equal(heights.length,storeys.length,String(no));
+    heights.forEach((v,i)=>assert.ok(Math.abs(v-storeys[i])<.02,`${no}: ${heights}`));
+    for (const s of sides) for (const d of s.floors[0] ?? []) if (d.pane==='door') assert.ok(d.y1-d.y0>=1.84,`${no} door ${d.y0}-${d.y1}`);
+    street.floors.forEach((r,i)=>r.forEach(w=>assert.ok(w.y1<heights[i] && w.y1-w.y0>.85,`${no} ${i}: ${w.y0}-${w.y1} of ${heights[i]}`)));
+    if (no===7651) for (const k of [3,5]) assert.deepEqual(sides[k].floors.map(r=>r.length),[2,1,1,1],`return ${k}`);
+  }
+});
+
+// Ticket 401. CMC 2008, Bairro Sousa Pinto p. 8: the cornice runs right over the balcony storey.
+test('Bairro Sousa Pinto 19 has two storeys under its measured cornice', () => {
+  const o=todayOutlines()[2631] as unknown as {ring:[number,number][];edge:number;floors:number;front?:House['front']};
+  assert.ok(o.front);
+  const h:House={...bySeed(1325394582),outline:[...o.ring.slice(o.edge),...o.ring.slice(0,o.edge)],floors:o.floors,front:o.front,lidar:undefined};
+  const street=openings(new MeshKit(),h,2026)[0];
+  assert.deepEqual(street.floors.map(r=>r.length),[3,3]);
+  assert.ok(street.floors[1][1].balcony);
+});
+
+// Ticket 401. CMC 2008, Borges Carneiro 17-21: three doors, two rows with panels, a later storey with one long balcony.
+test('Borges Carneiro 17-21 has the storeys of its card under the measured eaves', () => {
+  const o=todayOutlines()[3336] as unknown as {ring:[number,number][];floors:number;front?:House['front']};
+  assert.ok(o.front);
+  const h:House={...bySeed(2052359638),outline:o.ring,floors:o.floors,front:o.front,lidar:undefined};
+  const street=openings(new MeshKit(),h,2026)[0].floors;
+  assert.deepEqual(street.map(r=>r.length),[3,3,3,3]);
+  assert.deepEqual(street.map(r=>r.filter(w=>w.apron).length),[0,3,3,0]);
 });

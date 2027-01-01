@@ -1,12 +1,19 @@
-"""Sculpt the Camões lion in mm. Run from repository root with numpy and fast-simplification.
+"""Sculpt the Camões lion in mm. Run from repository root with numpy; node thins the mesh (meshReduce.mjs).
 The browser reads only the reduced cast. See sites/coimbra-timeline/dossiers/camoes.md.
 X from rump to head, Z out from the column, Y up. Standing on a sloping bronze rock.
+The joints were set out from two street views of June 2026, crossed by rays (dossier, ticket 192).
 """
 import base64
 from pathlib import Path
 import zlib
 import numpy as np
-from fast_simplification import simplify
+import subprocess
+import tempfile
+try:
+    from fast_simplification import simplify  # the other sculptures take it, and reduce_mesh, from here
+except ImportError:
+    def simplify(*_,**__):
+        raise ImportError('This sculpture is thinned by fast-simplification, which is not installed; only the lion does without it')
 
 
 def unit(v):
@@ -149,121 +156,132 @@ def soften():
 
 def rock():
     # An uneven ledge rising under both forefeet. The underside sits flush on the step.
-    sl,(x,y,z) = box(np.array([0,125,0]),np.array([905,176,355]))
+    sl,(x,y,z) = box(np.array([0,125,0]),np.array([765,176,355]))
     top = 149+59*np.tanh((x-34)/167) + 5*np.cos(x/57+z/61)*np.sin(z/32) + 2*np.sin(x/23-z/37)
-    side = (((x+7)/860)**4+(z/318)**4)**.25
-    d = (side-1)*355 + (y-47)*.109 + 4*np.sin(x/57-z/21+y/39)+1.2*np.sin(x/22+z/46)
+    top = top - 46*np.clip((x-470)/210,0,1)**2 - 30*np.clip((-x-450)/230,0,1)**2
+    side = (np.abs(x/704)**2.9+np.abs(z/322)**2.9)**(1/2.9)
+    d = (side-1)*330 + np.maximum(0,y-38)*.42 + 4*np.sin(x/57-z/21+y/39)+1.2*np.sin(x/22+z/46)
     # upper edge rounded against the tilted surface
     d2 = y-top
-    d = np.maximum(d,d2)+np.maximum(0,52-abs(d-d2))**2/208
+    d = np.maximum(d,d2)+np.maximum(0,64-abs(d-d2))**2/256
     blend(sl, np.maximum(-y-3,d),0)
-    oval((112,133,173),(99,64,78),14)
-    oval((615,143,214),(134,67,60),22)
-    oval((313,169,-206),(132,50,59),13)
+    oval((112,126,173),(99,60,78),20)
+    oval((440,104,176),(140,70,66),44)
+    oval((313,150,-186),(132,50,59),20)
+
+
+# The line of the back lies a little out from the middle of the rock.
+MID = 48
 
 
 def paw(x,y,z,fore):
     # Two lobes behind the four toes. The paired middle toes lead.
-    scale=1 if fore else .9
-    oval((x+22,y+45,z),(84,55,72*scale),16)
-    oval((x+58,y+49,z),(74,41,78*scale),15)
-    oval((x+44,y+19,z),(86,38,72*scale),12)
+    m = .84 if fore else .70
+    def at(dx,dy,dz=0): return (x+dx*m,y+dy*m,z+dz*m)
+    def of(*r): return tuple(v*m for v in r)
+    oval(at(22,45),of(80,55,68),16)
+    oval(at(58,49),of(74,41,74),13)
+    oval(at(44,19),of(86,38,70),12)
     for i in [-1.5,-.5,.5,1.5]:
         w = abs(i)-.5
-        zz = z+i*41*scale
-        tip = x+113-w*19
-        oval((tip,y+38-w*6,zz),(53-w*8,51-w*6,23*scale),3,axes=roll(-.39))
-        oval((tip+34,y+17,zz),(24,17,17*scale),4)
+        oval(at(113-w*19,40-w*6,i*40),of(58-w*8,52-w*6,23),3,axes=roll(-.39))
+        oval(at(147-w*19,17,i*40),of(24,17,17),4)
     for j in [-1,0,1]:
-        zz=z+j*41*scale
-        tip=x+156-abs(j)*16
-        cord([(x+57,y+87,zz,5),(x+94,y+77,zz,7),
-              (tip-13,y+54,zz,7),(tip,y+29,zz,6),(tip+13,y+14,zz,3)],3,True)
+        zz=j*40
+        tip=156-abs(j)*16
+        cord([(*at(57,87,zz),5*m),(*at(94,77,zz),7*m),
+              (*at(tip-13,54,zz),7*m),(*at(tip,29,zz),6*m),(*at(tip+13,14,zz),3*m)],3,True)
 
 
 def body():
-    # A continuous back from the sacrum to the withers. Tuck in the flank
-    # immediately behind the last ribs. The belly hangs lowest at the elbows.
-    section([(-669,857,0,21,30),(-643,857,0,85,91),(-562,850,0,155,134),
-             (-474,864,0,167,140),(-349,884,0,146,134),(-263,878,0,157,129),
-             (-165,871,0,192,156),(-40,865,0,219,179),(100,866,0,248,199),
-             (211,868,0,272,195),(343,874,0,268,163),(430,881,0,237,155),
-             (515,893,0,155,124),(557,914,0,55,70)],0,16)
+    # A continuous back, rising from the sacrum to the withers. Smooth full
+    # flanks, the belly level and lowest between the elbows.
+    c=MID
+    section([(-548,800,c,20,30),(-526,797,c,80,90),(-474,792,c,130,142),
+             (-400,786,c,158,160),(-310,782,c,178,162),(-203,784,c,214,164),
+             (-72,800,c,236,178),(40,818,c,250,188),(130,832,c,254,190),
+             (230,842,c,258,180),(330,852,c,250,160),(430,864,c,210,138),
+             (510,884,c,146,104),(552,900,c,50,58)],0,16)
     # Neck below the mane and the keel of the chest.
-    muscle((218,897,0),(466,1452,36),182,167,56)
-    oval((410,1183,14),(190,274,180),34,axes=roll(-.36))
-    oval((505,931,20),(108,247,134),34,axes=roll(-.16))
-    oval((372,1337,6),(158,144,151),31)
+    # The nape is read off the street view: 230 mm at 1226 high, 196 at 1113.
+    muscle((322,900,c),(456,1400,c-6),122,112,34)
+    oval((392,1150,c),(182,270,138),34,axes=roll(-.3))
+    oval((480,905,c),(104,230,112),34,axes=roll(-.16))
+    oval((432,1330,c-14),(132,140,122),31)
+    oval((470,1436,c-4),(96,80,92),31)
     # Close the chest beneath the pendant and merge the shoulders at the neck.
-    muscle((484,1074,14),(531,644,16),112,133,30)
-    oval((528,771,17),(88,134,119),24)
+    muscle((470,1050,c),(516,690,c),96,108,30)
+    oval((502,770,c),(84,128,98),24)
     for s in (-1,1):
         near=s==1
-        z=s*137
-        a=462 if near else 232
+        q=s*114
+        z=c+q
+        a=392 if near else 246
         # The near forefoot stands on the high part of the rock. A broad
         # triceps tapers into the elbow, with the wrist just behind the paw.
-        shoulder=380 if near else 306
-        muscle((shoulder-147,1116,z*.74),(a+24,827,z),108,93,40)
-        muscle((shoulder+21,1061,z*.95),(a-28,736,z*1.04),95,83,35)
-        muscle((shoulder-76,1011,z),(a-110,724,z),80,69,34)
-        elbow = a-83 if near else a-29
-        section([(232,a+2,z,39,39),(277,a+3,z,58,56),
-                 (330,a-15,z,56,59),(377,a-21,z,62,56),
-                 (417,a-19,z,51,48),(505,a-17,z,53,49),
-                 (603,a-17,z,66,55),(685,a-21,z,77,64),
-                 (749,(elbow+a-8)*.5,z,94,67),(816,a-29,z,89,79),
-                 (898,shoulder+25,z,79,64),(952,shoulder,z,40,41)],1,26)
-        oval((elbow-36,751,z),(49,45,56),14)
-        oval((a-65,362,z),(28,24,29),7)
-        muscle((a,721,z+48*s),(a-19,417,z+27*s),33,27,15)
+        shoulder=348 if near else 300
+        muscle((shoulder-118,1040,c+q*.80),(a+6,742,z),96,84,42)
+        muscle((shoulder+20,990,c+q*.98),(a-20,668,z+s*3),84,72,36)
+        muscle((shoulder-66,930,z),(a-84,664,z),70,58,34)
+        elbow = a-66 if near else a-34
+        # On the street view from the side the near legs are a fifth stouter than the far ones.
+        stout = lambda rows,top: [(y,x,w,(1+.2*near*np.clip((top-y)/150,0,1))*g,(1+.2*near*np.clip((top-y)/150,0,1))*h) for y,x,w,g,h in rows]
+        section(stout([(226,a+6,z,40,40),(262,a+6,z,55,51),
+                 (306,a-4,z,56,53),(352,a-10,z,57,52),
+                 (400,a-12,z,54,48),(470,a-11,z,58,52),
+                 (545,a-12,z,68,59),(610,a-16,z,79,66),
+                 (662,(elbow+a-8)*.5,z,92,70),(722,a-26,z,96,76),
+                 (800,shoulder+22,z,74,58),(860,shoulder,z,40,38)],640),1,24)
+        # the tuft of hair behind the elbow
+        oval((elbow-44,672,z),(46,34,42),14)
+        oval((a-54,338,z),(20,20,22),7)
+        muscle((a,640,z+48*s),(a-16,396,z+30*s),30,22,17)
         paw(a,207 if near else 193,z,True)
-        # Pelvis, heavy quadriceps, shallow hollow above the stifle and
-        # hocks at different angles, as seen from the tail side of the plinth.
-        h = -390 if near else -631
-        k = -267 if near else -493
-        b = -318 if near else -612
-        hip = -500 if near else -528
-        muscle((hip-82,990,z*.72),(k+18,596,z),144,103,36)
-        muscle((hip-64,958,z*.78),(h+15,539,z*.93),113,81,39)
-        muscle((hip-58,918,z),(k+38,593,z),91,72,19)
-        section([(127,b+8,z,41,37),(181,b-10,z,45,43),
-                 (243,(b+h)/2,z,44,40),(302,h+9,z,51,44),(337,h,z,56,51),
-                 (379,h+15,z,49,44),(473,(h+k)/2-9,z,66,59),
-                 (546,k-48,z,88,72),(605,k-27,z,100,83),
-                 (674,k-24,z,98,77),(727,k-57,z,65,56),(793,hip+93,z,47,38)],1,26)
-        oval((h-22,338,z),(44,35,38),9)
-        paw(b,96,z,False)
+        # Pelvis, full thigh, a shallow hollow above the stifle. Below the
+        # hocks the legs are thin and slope forward to the paw.
+        h = -392 if near else -626
+        k = -232 if near else -396
+        b = -318 if near else -560
+        hip = -384 if near else -364
+        muscle((hip-28,880,c+q*.84),(k-6,566,z),138,108,40)
+        muscle((hip-36,850,c+q*.90),(h+52,510,c+q*.97),116,80,42)
+        muscle((hip-20,830,z),(k+12,560,z),98,70,26)
+        section(stout([(112,b+14,z,34,32),(160,b-4,z,37,31),
+                 (215,b*.62+h*.38,z,36,28),(272,b*.25+h*.75,z,38,29),(312,h-2,z,43,32),
+                 (350,h+6,z,45,34),(402,h*.78+k*.22,z,47,39),(460,h*.5+k*.5-6,z,64,52),
+                 (522,k-44,z,90,70),(578,k-32,z,104,78),
+                 (640,k-36,z,100,74),(700,k-62,z,70,56),(752,hip+60,z,46,38)],520),1,26)
+        oval((h-24,332,z),(30,32,24),12)
+        paw(b,96 if near else 84,z,False)
 
-    # A tail continuous with the spine. It thins towards the upturned brush.
-    tail=[(-499,976,-2,49),(-583,972,4,50),(-650,950,9,47),(-692,911,15,44),
-          (-718,859,24,44),(-727,789,33,40),(-730,680,43,35),(-730,543,48,29),
-          (-731,425,57,25),(-738,325,72,22),(-747,265,87,20),(-766,230,108,20),
-          (-797,216,127,21),(-826,221,139,22),(-843,242,145,22)]
+    # A tail continuous with the spine. It falls along the far hind leg to the
+    # ground, where the brush lies over the edge of the rock.
+    tail=[(-386,872,c,50),(-448,874,c-4,50),(-502,852,c-9,49),(-536,806,c-15,48),
+          (-554,744,c-22,46),(-564,660,c-33,43),(-572,570,c-46,39),(-582,480,c-62,34),
+          (-598,390,c-82,30),(-618,300,c-106,27),(-650,216,c-136,25),(-694,150,c-172,23),
+          (-746,112,c-208,22),(-796,96,c-238,23)]
     cord(tail,8)
-    oval((-841,274,148),(43,61,39),9,axes=roll(-.25))
-    cord([(-843,283,150,38),(-834,315,151,23),(-813,342,148,5)],6)
+    oval((-838,88,c-262),(56,38,42),12,axes=roll(.1))
+    cord([(-824,90,c-254,34),(-866,84,c-278,27),(-896,74,c-296,9)],8)
     relief([
-        ([(-464,871),(-411,836),(-361,783),(-315,735),(-272,701),(-230,682)],14,8),
-        ([(-305,635),(-355,607),(-385,564),(-405,489),(-418,412)],19,6),
-        ([(-297,973),(-226,976),(-145,1007),(-53,1015),(17,1003)],42,12),
-        ([(98,1092),(183,1067),(245,1016),(294,962),(316,894),(349,830)],27,17),
-        ([(234,840),(285,826),(334,802),(359,764),(384,721),(410,687)],13,11),
-        ([(322,711),(384,735),(426,728),(451,678),(464,613)],11,10),
-        ([(439,674),(427,600),(421,474),(438,395)],8,7),
-        ([(-486,992),(-539,972),(-606,925),(-621,898)],18,9),
-        ([(-809,322),(-837,286),(-853,253),(-849,224)],7,7),
-        ([(-837,341),(-860,293),(-874,260),(-855,221)],7,6)
+        ([(-388,842),(-350,806),(-306,750),(-262,700),(-214,668),(-180,650)],16,7),
+        ([(-250,600),(-290,570),(-318,530),(-336,470),(-346,410)],17,5),
+        ([(-240,880),(-170,884),(-90,905),(-20,915),(50,905)],42,9),
+        ([(70,1010),(140,985),(200,935),(246,880),(270,820),(300,765)],27,12),
+        ([(180,770),(232,756),(280,732),(306,700),(330,660)],14,8),
+        ([(372,610),(362,540),(358,440),(372,370)],8,5),
     ])
 
 
 # X across the face, Y up, Z forward along the raised palate.
-# A little more of the right cheek is visible from the street.
-yaw, pitch = .932, .218
+# The nose lies some 30 degrees out from the line of the back, and the bridge
+# is almost level: in profile from behind, full face from down the avenue.
+yaw, pitch = 1.02, .21
+HEAD = .74
 c,s = np.cos(yaw),np.sin(yaw)
 cp,sp = np.cos(pitch),np.sin(pitch)
-frame = np.array([[c,0,-s],[-s*sp,cp,-c*sp],[s*cp,sp,c*cp]])
-pivot = np.array([535,1382,46])
+frame = HEAD*np.array([[c,0,-s],[-s*sp,cp,-c*sp],[s*cp,sp,c*cp]])
+pivot = np.array([574,1411,70])
 
 
 def skull():
@@ -350,7 +368,16 @@ def skull():
         cord([(t*22,-19,249,3),(t*51,-15,247,4),(t*79,-12,240,4),
               (t*92,-7,221,4)],3,True)
     v,f=reduce_skin(6420)
-    return pivot+v@frame,f
+    return pivot+jaw(v)@frame,f
+
+
+def jaw(v):
+    """The mouth is modelled wide open and then half closed, the chin drawn back."""
+    v = np.array(v,dtype=float)
+    t = np.clip((-v[:,1]-62)/105,0,1)
+    v[:,1] += 42*t*t*(3-2*t)
+    v[:,2] -= 20*t*np.clip(v[:,2]/150,0,1)
+    return v
 
 
 def sweep(path, outside, profile, radii, count):
@@ -386,20 +413,23 @@ def reed(path,normal,sizes,sides=8):
 def mane(core=False):
     pieces=[]
     # Section of the collar, in order from the low chest to the crown.
-    # y, x and z of centre, longitudinal and transverse radii.
-    collar=[(603,511,28,13,35),(650,517,25,50,82),(755,528,22,98,141),
-            (846,510,14,124,186),(928,460,11,172,212),(1005,422,4,223,229),
-            (1110,401,3,242,229),(1200,394,6,241,213),(1296,399,4,226,204),
-            (1410,400,-9,195,186),(1485,412,-16,144,139),
-            (1510,420,-8,97,96),(1530,428,-2,53,60),(1555,434,0,14,14)]
+    # y, x and z of centre, longitudinal and transverse radii. Seen from the
+    # front the mane is a narrow wedge between the forelegs.
+    c=MID
+    collar=[(570,530,c,46,44),(630,532,c,70,80),(740,530,c,102,114),
+            (846,514,c-4,132,132),(928,478,c-6,164,144),(1005,444,c,196,150),
+            (1110,418,c,196,154),(1200,432,c,170,151),(1296,426,c-10,172,150),
+            (1410,438,c-26,146,142),(1485,446,c-46,104,112),
+            (1515,446,c-56,80,86),(1540,444,c-62,50,54),(1562,442,c-64,12,13)]
 
     def mantle(theta,y,relief):
         x,z,a,b=cubic(collar,y).T
         return np.column_stack((x+(a+relief)*np.cos(theta),y,z+(b+relief)*np.sin(theta)))
 
     def limits(theta):
-        low = 686+434*(1-np.exp(-2*(theta-.055)**2))
-        high = 1095+412*np.clip(1.04-np.cos(theta-.61),0,1)
+        # It hangs lower over the far shoulder than over the near one.
+        low = 590+480*(1-np.exp(-np.where(theta>0,1.9,1.05)*(theta-.02)**2))
+        high = 1150+370*np.clip(1.5*(1.03-np.cos(theta-.68)),0,1)
         return low,high
 
     # A continuous fluted undercoat. Roll both free edges under the skin.
@@ -409,10 +439,10 @@ def mane(core=False):
     rings=[]
     for w in np.linspace(-.075,1.014,13):
         y=low+w*(high-low)
-        y=np.minimum(y,1506)
+        y=np.clip(y,584,1524)
         a=theta+.31*w*np.sin(theta)+.063*np.sin(w*9+1.6*theta)
         radius = -9+3*np.cos(17*a)+5*np.sin(29*a)
-        radius -= np.clip(y-615,0,56)*max(0,-w)*12 + np.clip(1535-y,0,54)*max(0,w-1)*11
+        radius -= np.clip(y-600,0,56)*max(0,-w)*12 + np.clip(1550-y,0,54)*max(0,w-1)*11
         radius -= max(0,w-.78)*185*np.maximum(0,np.cos(theta-.61))**2
         rings.append(mantle(theta,y,radius))
     ids=np.arange(len(rings)*n).reshape(-1,n)
@@ -435,10 +465,17 @@ def mane(core=False):
             sizes=[(.44,.55),(.92,.94),(1,1),(.76,.83),(.42,.52),(.08,.15)]
         pieces.append(sweep(path,outer,profile,np.array(sizes)*[w,d],len(sizes)))
 
+    # Curls set round the head in its first pose move and shrink with it.
+    def headed(path, grow=1.08):
+        c0,s0,cq,sq = np.cos(1.21),np.sin(1.21),np.cos(.37),np.sin(.37)
+        first = np.array([[c0,0,-s0],[-s0*sq,cq,-c0*sq],[s0*cq,sq,c0*cq]])
+        return pivot+grow*((np.asarray(path)-[535,1382,46])@first.T)@frame
+
     def lock(t0,t1,y0,y1,w,d,phase,fine=True):
         t=np.linspace(0,1,7)
         a=t0+t*(t1-t0)+np.sin(np.pi*t)*(.12*np.sin(5.3*t+phase))
         y=y0+t*(y1-y0)
+        w,d = w*.94,d*.86
         p=mantle(a,y, (d*.89+5)*np.sin(t*np.pi)**.72 - np.array([32,11,8,7,4,6,14]))
         angle=(t0+t1)/2
         curl(p,[np.cos(angle),.1,np.sin(angle)],w,d,fine)
@@ -459,52 +496,42 @@ def mane(core=False):
             y0=1166+167*np.sin(j*.19)+16*np.cos(j*2.1)
             y1=limits(a)[0]-20+37*np.sin(j*3.7)
             lock(a,a-side*(.24+.17*np.sin(j*2.1)),y0,y1,44+6*np.sin(j),22,j*.56,side==1)
+        # Down the nape to the withers, the last of them flicked out on the back.
+        for j in range(6):
+            a=side*(2.08+.2*j)
+            lock(a,a-side*(.16+.1*np.sin(j*2.3)),1302+22*np.sin(j*1.9),1074+15*np.cos(j*2.2),45,27,j*.9,side==1)
         # Descending pendant between the forelegs. Alternate the parting
         # and vary the length so that there is no seam along the midline.
         for j in range(5):
             a=(.13+j*.245)*side
-            lock(a+.08*side,a-.21*side,1187+11*j,861+36*j+19*np.cos(2*j),52,23,1+j,side==1)
+            lock(a+.08*side,a-.21*side,1187+11*j,800+40*j+19*np.cos(2*j),46,23,1+j,side==1)
         for j in range(5):
             a=(.112+j*.252)*side
-            lock(a+.16*side,a+.16*side,981+19*j,671+j*38+22*np.sin(4*j),38,23,1.7+j,side==1)
+            lock(a+.16*side,a+.16*side,960+19*j,618+j*44+18*np.sin(4*j),36,22,1.7+j,side==1)
 
     # The crest is swept back over the poll, not a row of vertical spikes.
     for j in range(7):
-        z=-117+j*36
-        y=1519-abs(z)*.48+10*np.sin(1.7*j)
-        curl([(502,y-46,z+25),(443,y-12,z+8),(384,y+8,z-16),
-              (336,y+7,z-7),(280,y-22,z+12),(250,y-69,z-8),(220,y-117,z-9)],[-.3,1,z*.003],34,17,j>=2)
+        z=-104+j*27
+        y=1560-abs(z+20)*.62+8*np.sin(1.7*j)
+        curl([(520,y-46,z+25),(476,y-10,z+8),(432,y+8,z-16),
+              (396,y-6,z-7),(356,y-54,z+12),(326,y-112,z-4),(292,y-176,z-4)],[-.3,1,z*.003],30,15,j>=2)
     # A deeper ruff tracing the visible cheek from just under the ear.
     for i in range(5):
         x,y,z=319+32*i,1383-i*12,155+i*15
-        curl([(x+10,y+6,z-22),(x-10,y-35,z+6),(x+18,y-96,z+29),
+        curl(headed([(x+10,y+6,z-22),(x-10,y-35,z+6),(x+18,y-96,z+29),
               (x+77,y-147,z+27),(x+108,y-188,z+30-5*i),
-              (x+123,y-233+9*i,z-6)], [.26,0,1],39-i,24)
-    # Secondary waves bridge the sideburns and the chest. Draw a few
-    # fine points over the heavy locks, turning back into the larger mass.
-    for j in range(7):
-        a=1.96-.179*j
-        lock(a,a-.43,1305-33*j,1039-29*j+22*np.cos(2*j),36,29,j*.71,True)
-    for j in range(5):
-        a=2.79-.19*j
-        lock(a,a-.08,1364-j*23,1088-j*20+31*np.cos(2*j),33,22,-.8+j,True)
-    for j in range(4):
-        a=-.38+j*.31
-        lock(a+.05,a+.31,1225+j*15,941+j*18-18*np.cos(j*2),38,23,.9-j*.9,True)
+              (x+123,y-233+9*i,z-6)]), [.26,0,1],32-i,19)
     # Long broken sweep from the temple over the shoulder, and tufts
     # at the lower end where the undercoat touches the muscular chest.
     for j in range(5):
         a=1.48-.194*j
         lock(a,a-.31,1213-25*j,1001-48*j-17*np.cos(j*2.7),39,33,.98+2*j,True)
-    for j in range(4):
-        a=.29*j
-        lock(a,a-.03,885+29*j,647+23*j+12*np.cos(j*2.7),34,24,j-.74,True)
     # Tuft beneath the chin. Separate from the hair that reaches the legs.
-    for j in range(5):
-        x,y,z = 617+19*j,1200-4*j,181-28*j
-        curl([(x-26,y+43,z-39),(x,y,z-5),(x-9,y-45,z+9),
+    for j in range(3):
+        x,y,z = 624+27*j,1196-6*j,168-44*j
+        curl(headed([(x-26,y+43,z-39),(x,y,z-5),(x-9,y-45,z+9),
               (x-36,y-77,z),(x-59,y-108,z-14),
-              (x-84,y-124,z-23)], [.72,0,.7],32,20)
+              (x-84,y-124,z-23)],.95), [.72,0,.7],29,13)
     return join(pieces)
 
 
@@ -518,13 +545,13 @@ def details():
             if sign < 0:
                 v[:,0] *= -1
                 f = f[:,::-1]
-            target.append((pivot+v@frame,f))
+            target.append((pivot+jaw(v)@frame,f))
         # Unsheathed upper canines have broad roots, slightly hooked tips.
-        draw(worn,[(62,-55,209),(61,-69,210),(60,-89,211),(58,-108,207),
-                   (57,-121,202),(56,-126,197)],
-                  [(13,17),(14,16),(12,14),(9,10),(5,6),(1.6,2.4)],n=10)
-        draw(worn,[(48,-210,174),(48,-187,176),(48,-171,177),(47,-160,174),(46,-156,173)],
-                  [(13,15),(12,14),(9,10),(4,5),(1.3,1.4)])
+        draw(worn,[(62,-55,209),(61,-65,210),(60,-77,210),(59,-88,207),
+                   (58,-97,203),(57,-101,200)],
+                  [(9,12),(8,11),(7,9),(5,6),(3,4),(1.4,2)],n=10)
+        draw(worn,[(48,-210,170),(48,-195,172),(48,-184,172),(47,-176,170),(46,-172,169)],
+                  [(10,12),(9,11),(7,8),(3,4),(1.3,1.4)])
         for k in range(3):
             x = 7+13*k
             z = 218-1.6*k*k
@@ -560,7 +587,7 @@ def details():
     # A recessed dark palate across the back of the open jaw.
     v,f=reed([(0,-201,130),(0,-174,122),(0,-134,114),(0,-102,125),(0,-80,142),(0,-47,149)],
              (0,0,1),[(49,29),(60,31),(70,32),(74,30),(72,32),(71,31)],18)
-    shadow.append((pivot+v@frame,f))
+    shadow.append((pivot+jaw(v)@frame,f))
     return join(forms),join(shadow),join(worn)
 
 
@@ -627,13 +654,27 @@ def reduce_mesh(points,faces,limit):
     return v*100,f
 
 
+def thin(points,faces,limit):
+    # The lion's own way, needs only node.
+    with tempfile.TemporaryDirectory() as folder:
+        a,b = Path(folder)/'a.bin',Path(folder)/'b.bin'
+        a.write_bytes(np.array([len(points),len(faces)],'<u4').tobytes()+np.asarray(points,'<f4').tobytes()+np.asarray(faces,'<u4').tobytes())
+        subprocess.run(['node','scripts/town/meshReduce.mjs',str(a),str(b),str(limit)],check=True)
+        data = b.read_bytes()
+    n,m = np.frombuffer(data,'<u4',2)
+    v = np.frombuffer(data,'<f4',n*3,8).reshape(-1,3).astype(float)
+    f = np.frombuffer(data,'<u4',m*3,8+n*12).reshape(-1,3).astype('i')
+    assert len(f)<=limit
+    return v,f
+
+
 def join(parts):
     offsets=np.cumsum([0]+[len(v) for v,_ in parts])
     return np.vstack([v for v,_ in parts]),np.vstack([f+n for n,(_,f) in zip(offsets,parts)])
 
 
 def base():
-    reset([-945,-45,-370],[945,1590,375],6)
+    reset([-930,-45,-372],[780,1610,384],6)
     rock()
     body()
     return reduce_skin(8050)
@@ -646,11 +687,12 @@ def cast():
     # At a distance the undercoat gives the full outline. Reducing the
     # individual curls to a handful of faces would leave floating spikes.
     silhouette = join([trunk, head, mane(core=True)])
-    return [fine, reduce_mesh(*silhouette,1370), reduce_mesh(*silhouette,230),
+    return [fine, reduce_mesh(*silhouette,1370), reduce_mesh(*silhouette,350),
             shadow, polished]
 
 
 if __name__ == '__main__':
+    reduce_mesh = thin
     data = cast()
     content = '// Generated by scripts/town/camoes-lion.py. Near, mid, far, recessed bronze, worn bronze.\nexport const cast = [\n'
     for points,faces in data:

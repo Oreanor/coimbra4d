@@ -4,7 +4,7 @@ import { layStones } from '../looks/masonry.ts';
 import { matterOf, noShut } from '../../src/world3d/landmarks/surface.ts';
 import { simpleLit, type SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
 import { MIDDLE, REACH, UNDATED } from './ages.ts';
-import { AS, CANDLE, MIRRORS, PALETTE, TILE } from './palette.ts';
+import { AS, CANDLE, MIRRORS, PALETTE, SHEEN, TILE } from './palette.ts';
 import { spillGLSL } from './lamplight.ts';
 import { PAINTS } from './plots.ts';
 import { LEVELS, TRUST_COLOURS } from './trust.ts';
@@ -98,7 +98,7 @@ export function painted(vertex: string, fragment: string): [string, string] | nu
       void main() {
         vTrust = aTrust;
         vAgeAt = (position.xz - normal.xz * 0.7 - vec2(${MIDDLE.map((v) => v.toFixed(1)).join(', ')})) / ${(2 * REACH).toFixed(1)} + 0.5;
-        int paint = int(aPaint * 127.0 + 0.5) * 3;
+        int paint = int(mod(aPaint + 256.0, 256.0) + 0.5) * 3;
         vFire = uPaints[paint + 2].w;
         uColor = uPaints[paint].rgb; uTurf = uPaints[paint].a; uMatter = uPaints[paint + 1]; uGloss = uPaints[paint + 2].xy;${vertex.slice(start)}`, fragment];
 }
@@ -111,7 +111,7 @@ export function paintBox(uniforms: SimpleLitUniforms, level: Level = 'medium'): 
   if (!both) { console.warn('[town] the shader of simpleLit has changed: a mesh to each colour again'); return PAINTS.map(of); }
   [one.vertexShader, one.fragmentShader] = both;
   const list: THREE.Vector4[] = [];
-  for (const name of PAINTS) { const { r, g, b } = new THREE.Color(colourOf(name)), m = madeOf(name); list.push(new THREE.Vector4(r, g, b, m.turf ?? 0), new THREE.Vector4(m.m, m.tile, m.strength, m.weather), new THREE.Vector4(m.glass * (MIRRORS[name] ?? 1), m.metal, 0, CANDLE[name] ?? 0)); }
+  for (const name of PAINTS) { const { r, g, b } = new THREE.Color(colourOf(name)), m = madeOf(name); list.push(new THREE.Vector4(r, g, b, m.turf ?? 0), new THREE.Vector4(m.m, m.tile, m.strength, m.weather), new THREE.Vector4(SHEEN[name] ?? m.glass * (MIRRORS[name] ?? 1), m.metal, 0, CANDLE[name] ?? 0)); }
   layStones(one, list, PAINTS, level);
   one.uniforms.uPaints = { value: list };
   one.uniforms.uTrustOn = { value: false };

@@ -53,6 +53,10 @@ const paint = (seed: number, year: number) => { const [, share, tints] = PAINT.f
  * The share, and all of it before the 19th century, is an assumption. */
 const limedShare = (year: number) => year >= 1395 && year <= 1873 ? 0.2 : 0;
 
+/** Rows of tiles over the joints of the slopes, in every age: seen on photographs of the town from 1863 on. Before that an assumption:
+ * the roofs were of tiles (of tegula and imbrex in Conimbriga, Correia 2013, p. 197), and a joint of two slopes has to be covered. */
+const roofCaps = true;
+
 function narrowFrontFeatures(h: House, year: number): HouseFeatures {
   // The trade streets run from Portagem to Sansão. The documented shop
   // fronts concern a district, not the ownership of a specific plot.
@@ -65,7 +69,7 @@ function narrowFrontFeatures(h: House, year: number): HouseFeatures {
   const westShop = year === 1395 && h.kind === 'shop' && h.floors === 1 &&
     x > -332 && x < -310 && z > 18 && z < 56;
   return {
-    late: year > 1350, limedShare: limedShare(year),
+    late: year > 1350, limedShare: limedShare(year), roofCaps,
     jamb: jambWidth(h, 'medieval', year),
     streetJoinery: baixaJoinery,
     stairWindows: market && (h.seed === 428547559 || h.seed === 1261539261),
@@ -81,11 +85,12 @@ const apronsOf = (made: number) => made < 1700 ? 0.4 : made < 1800 ? 0.3 : 0.16;
 /** Date boundaries and observed local exceptions stay with the city. */
 export function featuresOf(h: House, year: number, style: Style): HouseFeatures {
   switch (style) {
-    case 'roman': return { infill: year === 650 };
-    case 'andalusi': return { reusedFooting: !!h.plot650 };
+    case 'roman': return { roofCaps, infill: year === 650 };
+    case 'andalusi': return { roofCaps, reusedFooting: !!h.plot650 };
     case 'medieval': return narrowFrontFeatures(h, year);
-    case 'block': return { late: madeIn(h, year) > 1978 };
+    case 'block': return { roofCaps, late: madeIn(h, year) > 1978 };
     case 'villa': return {
+      roofCaps,
       late: madeIn(h, year) > 1950, allowFlat: madeIn(h, year) > 1995,
       paint: paint(h.seed, year), jamb: jambWidth(h, style, year),
     };
@@ -93,7 +98,7 @@ export function featuresOf(h: House, year: number, style: Style): HouseFeatures 
   // the last of the old timber fronts, that stand out over the street: narrow houses of the low town (three are left today in the Rua do Sargento-Mor and near it; how many there were is a guess)
   const timber = h.kind !== 'palace' && h.w < 6 && h.floors > 1 && !(h.outline && h.outline.length > 4) && h.floor < 28 && (h.built ?? 0) < 1660 && dice(h.seed, 88) < (year < 1700 ? 0.12 : year < 1800 ? 0.06 : 0.015);
   return {
-    timber, limedShare: limedShare(year), paint: paint(h.seed, year), jamb: jambWidth(h, style, year),
+    timber, limedShare: limedShare(year), roofCaps, paint: paint(h.seed, year), jamb: jambWidth(h, style, year),
     sash: madeIn(h, year) > 1740 || year > 1800, old: year <= 1800,
     awnings: year > 1880, latticeShare: year > 1700 ? 0.35 : 0.2,
     grandFronts: year > 1700, // plain bars on stone fronts to the end of the 17th century at least; when they began is not known (Alarcão 2022, PDF 93, 264)

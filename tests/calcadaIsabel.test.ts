@@ -19,7 +19,7 @@ const plots=todayOutlines();
 const ground=await groundOf('public/today/dem/14',1450);
 const houses:House[]=setHouses({...city,streets,monuments:[],walls:[],quarters:[
   {...city.quarters[0],outline:[[-1350,300],[-500,300],[-500,1200],[-1350,1200]],plot:[8,14],floors:[3,5],built:0},
-]},2026,ground,[8307,8423,4464,6079,5557,825].map(i=>plots[i]));
+]},2026,ground,[8307,8423,4464,6079,5557,825,3231,6332].map(i=>plots[i]));
 const lots=new Map(houses.map(h=>[h.seed,h]));
 
 test('Calçada de Santa Isabel keeps both Passos and the three low buildings clear of the driving lane',()=>{
@@ -66,10 +66,11 @@ test('825 has two rows of dormers and three roof lights',()=>{
   assert.equal(roof.panels!.length,3);
 });
 
-test('Both new convent meshes reach the measured ridges only in the modern snapshot',()=>{
+test('Both convents reach their measured ridges in every year',()=>{
   for(const [id,floor,levels] of [
-    ['santa-clara-nova',65.3,[26.31,20.23,14.94]],
-    ['sao-francisco',31.3,[21.52,18.23,17.2]],
+    ['santa-clara-church',65.3,[26.31,20.23,14.94]],
+    ['sao-francisco-church',31.3,[21.52]],
+    ['sao-francisco',31.3,[18.23,17.2]],
   ] as const){
     const it=city.monuments.find(m=>m.id===id)!;
     for(const detail of [0,1,2] as const)for(const year of [1900,2026]){
@@ -78,7 +79,36 @@ test('Both new convent meshes reach the measured ridges only in the modern snaps
       const tile=new Map(kit.finish()).get('tile')!.getAttribute('position');
       const heights=new Set<number>();
       for(let j=0;j<tile.count;j++)heights.add(Math.round(tile.getY(j)*100));
-      assert.equal(levels.every(h=>heights.has(Math.round(h*100))),year===2026,id+' '+detail);
+      assert.ok(levels.every(h=>heights.has(Math.round(h*100))),id+' '+year+' '+detail);
     }
   }
+});
+
+/** The highest face of a house over a place. */
+function over(h:House,x:number,z:number,of?:string){
+  const kit=new MeshKit();
+  buildHouse(kit,h,2026,0,ground);
+  let top=-Infinity;
+  for(const [name,geometry] of kit.finish()){
+    if(of && name!==of) continue;
+    const p=geometry.getAttribute('position'),index=geometry.getIndex(),n=index?index.count:p.count;
+    for(let i=0;i<n;i+=3){
+      const [a,b,c]=[0,1,2].map(j=>index?index.getX(i+j):i+j);
+      const ax=p.getX(a),az=p.getZ(a),ux=p.getX(b)-ax,uz=p.getZ(b)-az,vx=p.getX(c)-ax,vz=p.getZ(c)-az,d=ux*vz-uz*vx;
+      if(Math.abs(d)<1e-6) continue;
+      const s=((x-ax)*vz-(z-az)*vx)/d,t=(ux*(z-az)-uz*(x-ax))/d;
+      if(s>=0 && t>=0 && s+t<=1) top=Math.max(top,p.getY(a)+s*(p.getY(b)-p.getY(a))+t*(p.getY(c)-p.getY(a)));
+    }
+  }
+  return top;
+}
+const near=(a:number,b:number,by=.15)=>assert.ok(Math.abs(a-b)<by,`${a} instead of ${b}`);
+
+test('3231 keeps its open court between the two levels, 6332 its open deck to the north',()=>{
+  const h=lots.get(2003743632)!, low=lots.get(23564633)!;
+  near(over(h,-986.3,866.5),88.45);
+  near(over(h,-989.2,866.5),91.65);
+  near(over(h,-983.6,870.5),86.45);
+  near(over(low,-877.3,708),34.72,.02);
+  near(over(low,-877.5,713.5),35.85);
 });

@@ -11,6 +11,7 @@ from urllib.parse import quote
 import subjects as sub
 from subjects import norm
 import usage
+from moved import place
 from look import SIGNS
 from html import unescape
 from concurrent.futures import ThreadPoolExecutor
@@ -69,6 +70,8 @@ def collect():
     objects={r['id']:r for r in rows('objects.tsv')}
     result={}
     look={r['path']:r['look'] for r in rows('look.tsv')}
+    # Pages a reader wrote down by hand stand before those the search finds.
+    for r in rows('look-hand.tsv'):look[r['path']]='; '.join(x for x in (r['look'],look.get(r['path'],'')) if x)
     def put(path,kind,ids,when,topic,why,by):
         if path and path not in result:
             note=look.get(path,'')
@@ -171,17 +174,17 @@ def expand(result, city, objects):
     print('Titles',len(titles),flush=True)
     review={r['inventory']:r for r in rows('cmc/audit.tsv')}
     for r in rows('cmc/evidence/SOURCES.tsv'):
-        p='catalog/cmc/evidence/'+r['file']
+        p=place('catalog/cmc/evidence/'+r['file'])
         obj=review[r['cmc']]
         titles[p]=obj['place_and_object']
         kind='изображение' if p.endswith('.jpg') else 'газета' if r['file'].startswith('gazeta') else 'документ'
         result[p]=[kind,obj['project_ids'].split(),'','муниципальная опись','CMC '+r['cmc']+' · '+r['title'],'авто','']
     for row in usage.records('architecture/cards/tags.js','postcards'):
-        p='architecture/cards/'+row['file']
+        p=place('architecture/cards/'+row['file'])
         titles[p]=row['title']
         result.setdefault(p,['открытка',row.get('shows',[]),'','',row['title'],'авто',''])
     for row in usage.records('architecture/photos/photos.js','records'):
-        p='architecture/photos/'+row['file']
+        p=place('architecture/photos/'+row['file'])
         titles[p]=row['title']
         result.setdefault(p,['фото',[], '', '',row['title'],'авто',''])
     for row in usage.read(D/'coimbra-timeline/images/catalogue.json'):
@@ -209,7 +212,7 @@ def expand(result, city, objects):
         elif suffix=='.img' and 'dgt-ortos/' in p:
             result.setdefault(p,['ортофото',[],Path(p).stem.split('-')[0],'география и картография','DGT · '+Path(p).stem,'авто',''])
         elif suffix in usage.PICTURES and '/small/' not in p and p.startswith(
-                ('coimbra-timeline/library/','coimbra-timeline/images/','coimbra-timeline/refs/',
+                ('../library/','coimbra-timeline/library/','coimbra-timeline/images/','coimbra-timeline/refs/',
                  'architecture/','portugal/','conimbriga/','coimbra-timeline/newdocs/','coimbra-timeline/dossiers/','coimbra-timeline/castle/')):
             result.setdefault(p,['изображение',[],'','','','авто',''])
         elif suffix in ('.html','.txt') and r['role'] in ('library','web','acquisition'):
@@ -334,7 +337,7 @@ def expand(result, city, objects):
         if '/newdocs/plans/' in p:themes.append('планы и карты')
         if '/today26-commons-solum/' in p:themes.append('фотографии и виды')
         if 'dgt-ortos/' in p or '/dossiers/today/' in p and p.endswith('.webp'):themes.append('география и картография')
-        if '/cmc/evidence/' in p:themes.append('муниципальная опись')
+        if '/cmc/evidence/' in p or '/documents/cmc/' in p:themes.append('муниципальная опись')
         if '/old/periodicals/' in p or '/pics-books/occn/' in p or 'arquivo-pitoresco' in p:themes.append('периодика')
         if '/castle-' in p:themes.append('стены и ворота')
         if '/old-houses/' in p or kind=='опись домов':themes.append('дома и жильё')

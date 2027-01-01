@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -35,14 +36,14 @@ const recess:P[]=[[-42.86,20.267],[-43.29,15.58],[-38.48,15.15],[-38.07,19.858]]
 export function norteCourt(h:House):House {
   // LO-175361. The roof coordinates refer to the unrotated first vertex.
   const lot=lots.get(h.seed);
-  if(h.seed===1751600970 && h.floor===74.43 && !h.front && h.lidar?.eaves===85.7 &&
+  if(h.seed===1751600970 && onFloor(h,74.43) && !h.front && h.lidar?.eaves===85.7 &&
       h.lidar.ridge===87.9 && !h.lidar.planes && !h.lidar.compound && !h.lidar.parts &&
       JSON.stringify(h.outline)==='[[-73.6,69.1],[-75.4,48.3],[-85,48],[-82.9,79.1],[-74.6,78]]')
     return {...h,lidar:{...h.lidar,compound:{
       slopes:[[.493,-.0301,90.6469],[-.4726,.0292,85.0377],[-.0493,-.4664,89.8792],[.0586,.5183,97.3864]],
       groups:[[0,1,2,3]],panels:[{kind:'skylight',corner:[-81.74,48.79],across:[.58,-.06],up:[-.07,-.54]}]
     }}};
-  if (lot && h.floor===lot[1] && h.floors===lot[2] && !h.front && !h.streetWalls &&
+  if (lot && onFloor(h,lot[1]) && h.floors===lot[2] && !h.front && !h.streetWalls &&
       !h.courts && !h.towers && JSON.stringify(h.outline)===JSON.stringify(lot[3])) {
     if(lot[0]===3137 && h.lidar?.eaves===80.65 && h.lidar.ridge===82.58 &&
         h.lidar.planes?.length===3 && !h.lidar.compound && !h.lidar.parts) {
@@ -81,7 +82,7 @@ export function norteCourt(h:House):House {
       case 8399: return {...h,floors:3,lidar:{eaves:83.7,ridge:84.5,planes:[[.00207,-.23563,83.72744]]}};
     }
   }
-  if (h.seed!==1932698669 || h.floor!==75.05 || h.floors!==3 ||
+  if (h.seed!==1932698669 || !onFloor(h,75.05) || h.floors!==3 ||
       h.lidar?.eaves!==84.6 || h.lidar.ridge!==84.6 || h.lidar.parts || h.lidar.planes ||
       h.lidar.compound || h.front || h.streetWalls || h.courts || h.towers ||
       !h.outline || !h.land || h.land.length!==6 ||
@@ -102,7 +103,8 @@ function decks(ring:P[],look:Look) {
       jetty:0,chimneys:0,dormer:false,parapet:false,belts:undefined,
       floors:[height-2.25,2.25],
       holes(s,i,l) {
-        if (s.edge===0 && k===0) return look.holes(s,i,l);
+        // (the yard before this end lies at 89.8 m, over the sills of the lower row)
+        if (s.edge===0 && k===0) return i ? look.holes(s,i,l) : [];
         if (s.edge!==1) return [];
         return look.holes(s,i,span).map(o=>({...o,u:o.u+span/2-(start+end)/2+(k===6 ? .66 : 0)}))
           .filter(o=>Math.abs(o.u)+o.half+.14<l/2);
@@ -113,10 +115,10 @@ function decks(ring:P[],look:Look) {
 
 function bays(l:number) {
   const win=(t:number,half=.46,y0=.8,y1=2.12):Hole=>({
-    u:(t-.5)*l, half,y0,y1,pane:'casement',transom:true,
+    u:(t-.5)*l, half,y0,y1,pane:'casement', // glazed to the sill on the photographs of 2006
   });
-  const door=(t:number,half=.52):Hole=>({...win(t,half,0,2.2),pane:'door',surveyedEntry:true});
-  const slit=(t:number):Hole=>({...win(t,.14,1.34,1.82),transom:false});
+  const door=(t:number,half=.52):Hole=>({...win(t,half,0,2.2),pane:'door',transom:true,surveyedEntry:true});
+  const slit=(t:number):Hole=>win(t,.14,1.34,1.82);
   const row=(n:number)=>Array.from({length:n},(_,i)=>win((i+.5)/n));
   const pair=():Hole[]=>[
     {...win(.26,.51,.04,2.17),balcony:'iron',rail:[-l*.46,l*.46]},
@@ -280,7 +282,7 @@ export function norte(h:House,look:Look):Look {
   const [no,base,count,originalRing]=lot;
   const ring=no===1938 && h.outline.length===10 ? [...originalRing,...recess] : originalRing;
   const expected=no===8399 && h.lidar?.eaves===83.7 ? 3 : count;
-  if (h.floor!==base || h.floors!==expected || h.outline.length!==ring.length ||
+  if (!onFloor(h,base) || h.floors!==expected || h.outline.length!==ring.length ||
       h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
 
   if (no===397 && !h.lidar) return {...look,splitVolumes:decks};

@@ -1,10 +1,9 @@
-import { boxFaces, courtFaces, facade, turned, v3 } from './medievalKit.ts';
+import { boxFaces, courtFaces, facade, turned } from './medievalKit.ts';
 import { cloister, flat, hole, hood, pierced, props, rose, string, tiled, under, wing, type Box } from './medievalParts.ts';
 import { within } from './medievalVolumes.ts';
 import { claraVelhaRuin } from './claraVelhaRuin.ts';
 import { claraVelhaThen, claraVelhaToday } from './claraVelhaToday.ts';
 import type { Builder, Detail, MeshKit } from '../build.ts';
-import type { Monument } from '../city.ts';
 
 // Santa Clara-a-Velha, the convent of Queen Isabel by the river: the church of 1316-1330 still stands.
 //   MEASURED: the church (Macedo 2006, figs. 7, 19, 33-42; laser survey of 2024): 49.5 by 19.2 m in seven bays and three chapels, the bell wall
@@ -25,20 +24,9 @@ export const santaClaraVelha: Builder = (own, it, land, detail, year) => {
   // a farm, broken and walled up, until the works of 1934-35; what stood so already in 1777 is not known
   if (year >= 1840 && year < 1935) claraVelhaRuin(kit, foot, silt, detail, year);
   else claraVelhaThen(kit, foot, silt, detail);
-  if (year < 1690 || year >= 1995 || silt < 3) return;
-  // the pool that stood round it, where the land is flat enough for water to lie
-  const pool = poolOf(it, ground); if (pool) { kit.material = 'water'; kit.fan(pool.ring.map(([x, z]) => v3(x, pool.level, z)), v3(0, 1, 0)); }
+  // no water round it: a field on the south and a walled garden on the north on every view of 1855-1935; the marsh of the lost convent was to be filled
+  // by the lease of 1770, and the pool of the postcards came with the works of 1934-35 (dossiers/santa-clara-velha-ruin.md)
 };
-/** The street of Santa Clara and the houses on its near side, which the plan of 1932-34 shows as far down as z = 705: the pool ends before them (town metres), in every year, for nothing says that it was ever wider. */
-const STREET = { x: -686, z: 708 };
-/** The pool before the river side of the old church: it lies in the lowest of the land, as far as that lets it on every side, to the church's wall and to the street. Its edge in the church's own frame, null: no water stands there. */
-export function poolOf(it: Pick<Monument, 'at' | 'turn'>, ground: (x: number, z: number) => number): { level: number; ring: [number, number][] } | null {
-  const spots = [-34, -23, -12].flatMap((x) => [-66, -42, -18, 6].map((z) => ground(x, z))), low = Math.min(...spots), high = Math.max(...spots); if (high - low >= 1.5) return null;
-  const level = low + 0.3, [cx, cz] = [-22, -30], a = it.turn * Math.PI / 180, street = (x: number, z: number) => it.at[1] - Math.sin(a) * x - Math.cos(a) * z < STREET.z && it.at[0] - Math.cos(a) * x + Math.sin(a) * z < STREET.x;
-  const ring = Array.from({ length: 32 }, (_, i) => { const b = i / 32 * Math.PI * 2, [ox, oz] = [Math.cos(b), Math.sin(b)]; let r = 0; while (r < 38 && cx + ox * (r + 1) < -HALF - 0.2 && !street(cx + ox * (r + 1), cz + oz * (r + 1)) && ground(cx + ox * (r + 1), cz + oz * (r + 1)) < level) r += 1; return [ox * r, oz * r]; });
-  // (a bank has no teeth)
-  return ring.filter(([x, z]) => Math.hypot(x, z) > 5).length > 20 ? { level, ring: ring.map(([x, z], i) => { const [p, q] = [ring[(i + 31) % 32], ring[(i + 1) % 32]]; return [cx + (p[0] + 2 * x + q[0]) / 4, cz + (p[1] + 2 * z + q[1]) / 4]; }) } : null;
-}
 /** The great cloister as it was dug up in 1995-2000 (the survey after the dig, in Alarcão 2022, Coimbra em 1537, fig. 4; walks of 54, 54, 49 and 46 m, 3.6 m wide: Cruz 2011, p. 59): its garth, squared, and the walls behind its walks. */
 const GARTH: Box = [16, -50, 52.4, -5.2], WALK = 4.4, SOUTH = 67.7;
 const PIERS = { x: [-12.9, -20.3, -27.8, -36, -43.2], z: [21.7, 27.2, 32.6, 38.2, 44.3] };

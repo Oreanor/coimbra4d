@@ -188,13 +188,15 @@ export const sereiaStair: Builder = (kit, it, ground, detail, year) => {
   const level = way.map(([x, z], i) => i ? over(x, z, R[i] * 0.95) : ground(x, z) + 0.05);
   for (let i = 0; i + 1 < way.length; i++) {
     const [a, b] = [way[i], way[i + 1]], all = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / all, uz = (b[1] - a[1]) / all, s0 = R[i] * 0.93, s1 = all - R[i + 1] * 0.93, len = s1 - s0, stretches = Math.max(1, Math.round(len / 6.5)), one = len / stretches;
-    const f = facade(kit, a[0], a[1], -uz, ux), at = (s: number, d: number) => ground(a[0] + ux * s - uz * d, a[1] + uz * s + ux * d), dir = f.at(1, 0, 0).sub(f.at(0, 0, 0)), sign = Math.sign(dir.x * ux + dir.z * uz) || 1;
+    const f = facade(kit, a[0], a[1], -uz, ux), at = (s: number, d: number) => ground(a[0] + ux * s - uz * d, a[1] + uz * s + ux * d), dir = f.at(1, 0, 0).sub(f.at(0, 0, 0)), sign = Math.sign(dir.x * ux + dir.z * uz) || 1, rear = facade(kit, a[0], a[1], uz, -ux);
+    // (a block of a facade is open at its back, and both sides of the stair are seen from the garden)
+    const backed = (u0: number, u1: number, y0: number, y1: number, d: number) => rear.panel(-Math.max(sign * u0, sign * u1), -Math.min(sign * u0, sign * u1), y0, y1, -d);
     let y = level[i];
     for (let k = 0; k < stretches; k++) {
       const p = s0 + k * one, q = p + one, land = Math.max(...[-half, 0, half].map((d) => Math.max(at(q, d), at((p + q) / 2, d)))) + 0.05, top = Math.min(level[i + 1], Math.max(y, k === stretches - 1 ? level[i + 1] : land)), up = top - y, m = T ? 1 : Math.max(1, Math.round(up / 0.16)), box = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number) => f.block(Math.min(sign * u0, sign * u1), Math.max(sign * u0, sign * u1), y0, y1, d0, d1), bottom = Math.min(at(p, -half), at(p, half), at(p, 0)) - 0.8;
       kit.material = 'stone'; for (let j = 1; j < m && up > 0.05; j++) box(p + 0.36 * (j - 1), p + 0.36 * j, bottom, y + up * j / m, -half, half);
-      const go = 0.36 * (m - 1); kit.material = 'paving'; box(p + go, q + 0.02, bottom, top, -half, half);
-      if (!T) for (const d of [-1, 1]) { const out = d * (half + 0.2), [d0, d1] = [out - 0.2, out + 0.2]; kit.material = 'limeSand'; box(p, q, bottom, top + 0.5, d0, d1); if (near && k % 2) { kit.material = 'azulejo'; const e = d * (half - 0.01), c = (s: number, h: number) => f.at(sign * s, h, e); kit.quad(c(p + go + 0.3, top + 0.08), c(q - 0.3, top + 0.08), c(q - 0.3, top + 0.42), c(p + go + 0.3, top + 0.42), f.out.clone().multiplyScalar(-d)); } if (k % 2 === 0) { const w = f.at(sign * p, 0, out); needle(kit, w.x, w.z, top + 0.45, 1.9, detail); } }
+      const go = 0.36 * (m - 1); kit.material = 'paving'; box(p + go, q + 0.02, bottom, top, -half, half); if (T) backed(p, q + 0.02, bottom, top, -half);
+      if (!T) for (const d of [-1, 1]) { const out = d * (half + 0.2), [d0, d1] = [out - 0.2, out + 0.2]; kit.material = 'limeSand'; box(p, q, bottom, top + 0.5, d0, d1); backed(p, q, bottom, top + 0.5, d0); if (near && k % 2) { kit.material = 'azulejo'; const e = d * (half - 0.01), c = (s: number, h: number) => f.at(sign * s, h, e); kit.quad(c(p + go + 0.3, top + 0.08), c(q - 0.3, top + 0.08), c(q - 0.3, top + 0.42), c(p + go + 0.3, top + 0.42), f.out.clone().multiplyScalar(-d)); } if (k % 2 === 0) { const w = f.at(sign * p, 0, out); needle(kit, w.x, w.z, top + 0.45, 1.9, detail); } }
       y = top;
     }
   }

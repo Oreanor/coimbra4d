@@ -7,6 +7,7 @@ import { OUT, townWarning, wholeStamp } from './houseStamp.mjs';
 const args = process.argv.slice(2), asked = args.filter(a => !a.startsWith('--'));
 if (!asked.length) { console.error('Назови дом: npm run house -- 2828 или house-1255028403'); process.exit(1); }
 const FORM = { flat: 'плоская', gable: 'двускатная', hip: 'вальмовая', shed: 'односкатная', mixed: 'сложная' };
+const FLOORS = { street: 'этажи с улицы', map: 'этажи по карте', guess: 'этажи по оценке' }, HAS = { yes: 'есть', small: 'дом мал для расчёта', few: 'мало точек', outside: 'за краем снимка', shade: 'тень или зелень' };
 const roof = r => r ? FORM[r.form] + (r.levels ? ', разные уровни' : '') + (r.ridge === null ? '' : `, конёк ${r.ridge}°`) + (r.slope ? `, уклон ${r.slope}°` : '') : 'мало точек';
 const cut = (s, n) => s && s.length > n ? s.slice(0, n) + '…' : s;
 
@@ -15,6 +16,8 @@ function page(r, fresh) {
   const put = (name, value) => { if (value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && !value.length)) lines.push(`**${name}.** ${Array.isArray(value) ? value.join('; ') : value}`); };
   lines.push(`# №${r.no} · ${r.id}${r.street ? ' · ' + r.street : ''}`);
   put('Статус', `${r.status}${r.due ? ', ' + r.due : ''}${fresh ? ', запись пересчитана сейчас' : ''}`);
+  put('Место', `${r.lat}, ${r.lng}${r.streetAway === undefined ? '' : `, улица взята как ближайшая с именем, до её края ${r.streetAway} м`}`);
+  if (r.known) put('Исходные данные', [FLOORS[r.known.floors], `год постройки, надёжность ${r.known.age ?? '—'} (A точно, E догадка)`, `LiDAR: ${HAS[r.known.lidar]}`, `ортофото: ${HAS[r.known.ortho]}`, r.known.view ? 'вид с улицы есть' : 'вида с улицы нет']);
   put('Смотреть сначала', r.flags.length ? r.flags.map(f => f.text) : 'машинные проверки расхождений не нашли, осмотр всё равно нужен');
   put('Чего не хватает', r.needs);
   put('В модели предположительно', r.guessed);
@@ -22,7 +25,7 @@ function page(r, fresh) {
   put('Крыша', `LiDAR 2024 — ${roof(q.laser)}; модель — ${roof(q.model)}`);
   if (q.mae !== undefined) put('Высоты', `LiDAR ${q.laserLow}–${q.laserHigh} м, модель ${q.modelLow}–${q.modelHigh} м, обычное расхождение ${q.mae} м, у 10 % точек больше ${q.p90} м`);
   if (q.photo) put('Ортофото 2025', `средний цвет крыши rgb(${q.photo.rgb}), черепичных точек ${Math.round(q.photo.red * 100)} %, в модели ${Math.round(q.photo.modelRed * 100)} %`);
-  if (r.openings) put('Проёмы', r.openings.manual ? 'составной дом, стыки смотреть в сцене' : `проверено ${r.openings.checked}, пропущено ${r.openings.skipped}, под вопросом ${r.openings.candidates.length}` + r.openings.candidates.slice(0, 6).map(c => ` · стена ${c.edge}, этаж ${c.floor}, ${c.u} м, сосед house-${c.neighbour}`).join(''));
+  if (r.openings) put('Проёмы', r.openings.manual ? 'дом со своей моделью, стыки смотреть в сцене' : `проверено ${r.openings.checked}, внутри соседа ${r.openings.hidden ?? 0}, под вопросом ${r.openings.candidates.length}` + r.openings.candidates.slice(0, 6).map(c => ` · стена ${c.edge}, этаж ${c.floor}, ${c.u} м, сосед house-${c.neighbour}`).join(''));
   if (m.front) put('Фасад в модели', '`' + cut(JSON.stringify(m.front), 900) + '`');
   if (v?.at) put('Точка съёмки', `${v.at} (${v.street}), снимки ${v.photos.join(', ') || 'без даты'}`);
   put('Соседи', r.beside.map(n => '№' + n));

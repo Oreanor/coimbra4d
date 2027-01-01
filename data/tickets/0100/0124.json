@@ -9,9 +9,9 @@
     8390
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · Particular 124 · правила v1. Первый проход 2026, без публикации. sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/pass-124.md, воспроизведение node sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/check-124.mjs. Проверить №8390 и проезд, надстройку №6478, варианты ракурсов в досье.",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Particular 124",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Particular 124 · правила v1. Первый проход 2026, без публикации. sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/pass-124.md, воспроизведение node sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/check-124.mjs. Проверить №8390 и проезд, надстройку №6478, варианты ракурсов в досье.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -34,8 +34,24 @@
       "author": "Codex · Santa Isabel · Particular 124",
       "date": "2026-12-30T05:14:29.260Z",
       "text": "Первый обход 5/5 по готовым данным, все фасады условны. Проверены две привязки CMC, три уровня детализации и 107 проёмов с соседями без пересечений или пропусков."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:38:43.161Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 5 участков сверху рядом с CMC и лазером: 25 проёмов без пересечений, медианы 0,04–0,19 м. №4256 с надстройкой, окнами и вырезом (0,12/0,5), №6478 с двумя люками (0,15/0,63), №7332 (0,19/0,2) стоят по снимку. Открыто: №8359 и 8390 по 3–4 точкам условны; у №7332 белый парапет по трём сторонам на снимке виден, в модели его нет."
+    },
+    {
+      "author": "Codex · Santa Isabel · Particular 124",
+      "date": "2026-12-30T21:51:12.674Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Particular 124",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Particular 124",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Particular 124 · правила v1. Первый проход 2026, без публикации. sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/pass-124.md, воспроизведение node sites/coimbra-timeline/dossiers/today/rua-particular-a-travessa-de-montarroio/check-124.mjs. Проверить №8390 и проезд, надстройку №6478, варианты ракурсов в досье.",
+    "date": "2026-12-30T21:51:12.674Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

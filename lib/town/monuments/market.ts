@@ -1,5 +1,6 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
+import { marketYard } from './marketYard.ts';
 import { boxFaces, facade, footOf, front, ledge, rim, steps, v3, walling, wing, type Box, type Detail, type Ground, type MeshKit, type Skin } from './modernParts.ts';
 
 // The market of Dom Pedro V in its three states: the yard of 1867 with its halls, the fish hall of 1908 at its upper end, and the hall of 2001 between them and the street.
@@ -72,12 +73,14 @@ function fishHall(kit: MeshKit, [w, d, h]: readonly [number, number, number], gr
 
 /**
  * market: look.state 'old', D. Pedro V's (1867), off the plan of about 1880 and photographs of about 1905: a level yard behind a wall, a round flight of steps in the middle
- * of its western side, four long halls along its two sides, their verandas to the yard, rows of canvas stalls between them; 'fish', its fish hall; 'new', the hall of 2001.
+ * of its western side, four long halls along its two sides, their verandas to the yard, rows of canvas stalls between them; 'fish', its fish hall; 'new', the hall of 2001;
+ * 'rows' and 'halls', the market between the works of 1928-30 and 2000: see marketYard.ts.
  */
 export const market: Builder = (kit, it, ground, detail, year) => {
   const [w, d, h] = it.size, T = detail === 2, state = it.look?.state ?? (year >= 2001 ? 'new' : 'old');
   if (state === 'new') return newHall(kit, it.size, ground, detail);
   if (state === 'fish') return fishHall(kit, it.size, ground, detail, year);
+  if (state === 'rows' || state === 'halls') return marketYard(kit, it, ground, detail, year);
   const H = w / 2, hall = Math.min(4.6, w * 0.12), porch = 2.6, gap = 4, long = (d - 2.4 - gap) / 2, eaves = h * 0.8, low = h * 0.46;
   kit.material = 'earth'; kit.quad(v3(-H, 0.03, -d), v3(H, 0.03, -d), v3(H, 0.03, 0), v3(-H, 0.03, 0), UP);
   for (const [a, b] of [[[-H, -0.2], [-3, -0.2]], [[3, -0.2], [H, -0.2]], [[-H, -d], [-H, -0.2]], [[H, -d], [H, -0.2]], [[-H, -d], [H, -d]]] as const) walling(kit, a, b, 0.4, ground, 'plaster', detail, { top: a[1] === -0.2 && b[1] === -0.2 ? 0.75 : 0.35, cope: 'stone' });

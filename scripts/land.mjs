@@ -27,7 +27,7 @@ import { ROUND, SOWN, isSown, offReach } from '../lib/reach.ts';
 import { cityIn } from '../lib/town/city.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { readCity, settled, townOf } from './town/bake.mjs';
-import { courtCrowns } from './town/courts.mjs';
+import { courtCrowns, monumentCourts } from './town/courts.mjs';
 import { canopyHeights } from './town/lidar.mjs';
 import { informaticsGround } from './town/informatics.mjs';
 import { SPECIES } from '../lib/species.ts';
@@ -37,6 +37,9 @@ import { groundsOf, sown } from '../lib/town/greens.ts';
 import { PHOTO_FROM, photographed } from '../lib/town/crowns.ts';
 import { oldLand } from './oldLand.mjs';
 import { bentoGround } from './town/bentoGround.mjs';
+import { cercaGround } from './town/cercaGround.mjs';
+import { MONTARROIO_BOX, montarroioGround } from './town/montarroioGround.mjs';
+import { QUAY_BOX, quayGround } from './town/quayGround.mjs';
 import { forumLand } from '../lib/town/monuments/roman.ts';
 import { courtFall, courtPlantLevel } from '../lib/town/monuments/modernUniversity.ts';
 import { NOVA_STEPS } from '../lib/town/monuments/modernChurches.ts';
@@ -45,6 +48,7 @@ import { layStreets } from './streetLand.mjs';
 import { courseOf } from '../lib/town/paving.ts';
 import { surveyedGrade } from '../lib/town/streetGrade.ts';
 import { pressUnder } from './underDecks.mjs';
+import { forumLane } from '../lib/town/monuments/forumLane.ts';
 import { cruzSubsoil } from '../lib/town/monuments/cruzLevels.ts';
 import { showLand } from '../lib/town/monuments/romanShows.ts';
 import { pavedOf } from '../lib/town/yards.ts';
@@ -415,7 +419,7 @@ for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) {
     const steep = smooth(0.42, 0.66, noise(x, y, 240, 21)), top = Math.max(0.5, at.plain - level - 0.8);
     const bank = level + 0.12 + (d <= 0 ? 0 : 0.36 * smooth(0, 14, d) + Math.max(0, d - 6) * 0.012 + top * (steep * smooth(9, 30 + 12 * noise(x, y, 90, 22), d) + (1 - steep) * smooth(12, 105, d)));
     // (where a quay or the way up to the bridge is known to have stood, the ground is up at once)
-    h = bank + (Math.max(bank, h) - bank) * Math.max(smooth(12, 100, d), old.firm(x, y) * smooth(12, 34, d), old.quay(x, y));
+    h = bank + (Math.max(bank, h) - bank) * Math.max(smooth(12, 100, d), old.firm(x, y) * smooth(12, 34, d), old.banked(x, y) * smooth(1, 9, d), old.quay(x, y));
   }
   dem[m] = h;
 }
@@ -433,7 +437,8 @@ levels.sort((a, b) => a - b);
 // ---- the town on it --------------------------------------------------------------
 const city = readCity(), onLand = (x, y) => atPixel(dem, originTile[0] + x / TILE, originTile[1] + y / TILE);
 // first the floors, off the land as it is; then the land under each large building is cut down to its floor (lower ground is left: it stands on its walls)
-const buildings = cityIn(city, year).monuments.map((m) => settled(m, onLand));
+// (look.pad in metres: only so much of its depth is levelled, where the back of a building stands on higher ground)
+const buildings = cityIn(city, year).monuments.map((m) => settled(m, onLand)).map((m) => typeof m.look?.pad === 'number' ? { ...m, size: [m.size[0], m.look.pad, m.size[2]] } : m);
 /** Every point of the land in and round a building: which, how far out from its walls, where in its own frame. */
 function about(m, each) {
   const [w, d] = m.size, a = m.turn * Math.PI / 180, ox = Math.sin(a), oy = -Math.cos(a), R = Math.hypot(w, d) + 20;
@@ -503,6 +508,14 @@ for (const m of buildings) if (m.kind === 'romanTheatre' || m.kind === 'romanAmp
   }
   const { off } = layStreets(dem, { dw, px: PX, at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX], metre: fall, ways, free });
   console.log(`streets: the drawn land off their middles by ${off.map((o) => `${o.mean.toFixed(2)} m, 2 % by over ${o.few.toFixed(1)}, at most ${o.most.toFixed(1)} (${o.grid})`).join('; ')}`);
+  for (const [[x0, x1], [y0, y1]] of old.again.boxes) {
+    const [u, v] = [(originTile[0] - X0) * PX, (originTile[1] - Y0) * PX];
+    for (let j = Math.floor(v + y0 / fall); j <= v + y1 / fall; j++) for (let i = Math.floor(u + x0 / fall); i <= u + x1 / fall; i++) {
+      const x = (i + 0.5 - u) * fall, y = (j + 0.5 - v) * fall, k = j * dw + i;
+      let away = Infinity; for (const { line } of ways) for (let n = 1; n < line.length; n++) away = Math.min(away, offLine(x, y, line[n - 1], line[n]));
+      dem[k] = old.again.at(x, y, dem[k], away);
+    }
+  }
 }
 // the terraces of the Botanical Garden bring their own ground: the land lies under them, and what grows there stands on them
 const floorAt = (x, y) => gardenLevel(x, y, year);
@@ -530,6 +543,23 @@ if (year >= 1570 && year < 1945) {
     }
   }
 }
+if (year === 2026) {
+  const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
+  for (let j = Math.floor(v - 434 / fall); j <= v - 359 / fall; j++) {
+    for (let i = Math.floor(u - 356 / fall); i <= u - 285 / fall; i++) {
+      const k = j * dw + i;
+      dem[k] = cercaGround((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k]);
+    }
+  }
+  for (const [[west, north, east, south], level] of [[MONTARROIO_BOX, montarroioGround], [QUAY_BOX, quayGround]]) {
+    for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) {
+      for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) {
+        const k = j * dw + i;
+        dem[k] = level((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k]);
+      }
+    }
+  }
+}
 // These measured surfaces, like the garden terraces, cut through the coarse
 // terrain mesh. Keep surrounding streets fixed as far as the grid permits.
 if (year === 2026) {
@@ -539,6 +569,8 @@ if (year === 2026) {
   const press = (box, floor) => pressUnder(dem, { dw, px: PX, box, floor, step: 1,
     at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX],
     street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
+  // The lane under the deck of Forum Coimbra lies four to six metres below the hill beside it.
+  press([-1545, -220, -1455, -140], forumLane);
   press([246, 110, 482, 278], (x, z) => {
     const { s, away } = path.nearest([x, z]);
     return away <= freitas.width / 2 + 0.7 ? surveyedGrade(s) : null;
@@ -554,14 +586,11 @@ if (year === 2026) {
     }
   }
 }
-// The 1185 layout joins two published snapshots. Use the same finished 1/16 m grid
-// as town/bake.mjs for both floors and lot selection. Otherwise the floodplain
-// threshold near Santa Justa moves between the two builds.
-function kingdomOnTiles() {
-  const packed = dem.map(h => Math.round(h * 16) / 16);
-  return townOf(city, year, (x, y) => atPixel(packed, originTile[0] + x / TILE, originTile[1] + y / TILE));
-}
-const town = year === 1185 ? kingdomOnTiles() : townOf({ ...city, monuments: buildings }, year, onLand);
+// The town stands on the finished grid of 1/16 m, the one that is written to disk and that town/bake.mjs reads. On the unrounded
+// heights the floors came out 1 to 3 cm off from one build to the other, and what is written of a house by its floor was lost.
+// (1185 joins two published snapshots: the floodplain threshold near Santa Justa moved between the two builds)
+const rounded = dem.map(h => Math.round(h * 16) / 16), onTiles = (x, y) => atPixel(rounded, originTile[0] + x / TILE, originTile[1] + y / TILE);
+const town = townOf(year === 1185 ? city : { ...city, monuments: buildings }, year, onTiles);
 {
   const file = gzipSync(JSON.stringify(town), { level: 9 });
   mkdirSync(`${out}/${snapshot.id}`, { recursive: true });
@@ -785,7 +814,9 @@ function fieldAt(x, y) {
 /** (past the near tiles the land is drawn by the far one's coarse grid: a tree would hang over it or stick in it) */
 const nearKeys = new Set(near.map((t) => `${t.x}/${t.y}`)), onNear = (u, v) => nearKeys.has(`${Math.floor(u)}/${Math.floor(v)}`);
 const plants = [], PLANT_CELL = 160, kindOf = Object.fromEntries(SPECIES.map((s, i) => [s.id, i]));
-function plant(id, x, y, size, k, turn, there = isTaken(x, y), lidar = false) {
+// (Monument.paving: no reed or bush of a rule grows through a quay or a deck; the trees of the photographs are let through below)
+const paving = town.monuments.flatMap((m) => m.paving === true ? [planOf(m)] : m.paving ?? []), onPaving = (x, y) => paving.some((r) => inside2(x, y, r));
+function plant(id, x, y, size, k, turn, there = isTaken(x, y) || onPaving(x, y), lidar = false) {
   const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE, shapes = SPECIES[kindOf[id]].shapes;
   if (there || !isSown(x, y) || !onNear(u, v)) return;
   plants.push({ x, y, h: courtPlantLevel(x, y, year) ?? floorAt(x, y) ?? atPixel(dem, u, v), kind: kindOf[id], shape: Math.floor(hash(Math.round(x * 10), Math.round(y * 10), k + 1) * shapes), lidar, size: lidar ? size : size * (0.78 + 0.44 * hash(Math.round(x * 10), Math.round(y * 10), k + 2)),
@@ -866,7 +897,7 @@ for (const id of groves) {
   const squares = town.streets.filter((way) => way.kind === 'square'), solid = [
     ...town.houses.map((h) => [h.outline ?? box(h), false, 1.2, h.courts?.rings]),
     ...waysIn.map((r) => [r, false, 1.2]),
-    ...town.monuments.filter((m) => !m.look?.open).map((m) => [planOf(m), true, Math.max(1.2, m.look?.clear ?? 0)])
+    ...town.monuments.filter((m) => !m.look?.open).map((m) => [planOf(m), true, Math.max(1.2, m.look?.clear ?? 0), monumentCourts(m)])
   ].map(([r, great, off, courts]) => ({ r, great, off, courts, x0: Math.min(...r.map((p) => p[0])) - off, x1: Math.max(...r.map((p) => p[0])) + off, y0: Math.min(...r.map((p) => p[1])) - off, y1: Math.max(...r.map((p) => p[1])) + off }));
   const near = (line, x, y) => { let d = Infinity; for (let i = 1; i < line.length; i++) d = Math.min(d, offLine(x, y, line[i - 1], line[i])); return d; };
   const paved = (way) => roadRadius(way, year, true);

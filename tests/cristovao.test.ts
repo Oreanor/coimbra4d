@@ -33,8 +33,9 @@ test('Salvador and Melos keep projections outside the neighbouring monument',()=
   assert.equal(rows(339838731,0).flat().length,0);
   assert.equal(rows(1201857274,2).flat().length,0);
   const rear=rows(1520552979,3);
-  assert.deepEqual(rear.map(a=>a.length),[2,3,3]);
-  assert.equal(rear[1][1].u,1.04);
+  // (one light of the middle floor would face the next wall across 13 cm: ticket 473)
+  assert.deepEqual(rear.map(a=>a.length),[2,2,3]);
+  assert.equal(rear[1][0].u,1.04);
   assert.equal(rear[2][1].u,0);
 });
 

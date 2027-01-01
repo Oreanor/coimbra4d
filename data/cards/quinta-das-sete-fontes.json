@@ -1,5 +1,9 @@
 {
  "id": "quinta-das-sete-fontes",
+ "of": [
+  "quinta-das-sete-fontes-first",
+  "quinta-das-sete-fontes"
+ ],
  "kind": "quinta",
  "name": {
   "en": "House of the Seven Springs",
@@ -15,13 +19,26 @@
  ],
  "atSure": "sure",
  "stands": "altered",
- "from": 1660,
+ "from": 1650,
  "short": {
   "en": "A noble house of the 17th century with its chapel, garden and wood, now beside the University Hospital. A dean of the cathedral had it, later a gentleman who gave great dinners and lost it all.",
   "pt": "Casa nobre do século XVII com capela, jardim e mata, hoje ao lado do Hospital da Universidade. Foi de um deão da Sé e, mais tarde, de um fidalgo que dava grandes jantares e perdeu tudo.",
   "ru": "Дворянский дом XVII века с капеллой, садом и рощей, теперь рядом с университетской больницей. Им владел декан собора, а потом дворянин, который давал большие обеды и всё потерял."
  },
  "life": [
+  {
+   "year": 1650,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "report"
+   ],
+   "text": {
+    "en": "The dean António Saraiva de Sampaio died in Coimbra. He was probably the founder of the estate and chose this place in the first half of the century. After him it went to his nephews, canons too.",
+    "pt": "Morreu em Coimbra o deão António Saraiva de Sampaio. Foi provavelmente o fundador da quinta e escolheu este sítio na primeira metade do século. Depois dele passou aos sobrinhos, também cónegos.",
+    "ru": "В Коимбре умер декан Антониу Сарайва де Сампайу. Вероятно, он и основал усадьбу, выбрав это место в первой половине века. После него она перешла к племянникам, тоже каноникам."
+   }
+  },
   {
    "year": 1660,
    "what": "event",
@@ -275,6 +292,14 @@
     "sheet"
    ],
    "text": "Chapel apart from the house, plain, its door under a triangular pediment and an image of St Teresa of the Child Jesus; inside a gilded and painted altarpiece of the 18th century. A library and office stands near. Wall round the grounds, wrought-iron gate, garden and wood on a slope. Inside the house, carved ceilings of chestnut."
+  },
+  {
+   "from": 2026,
+   "sure": "document",
+   "src": [
+    "report"
+   ],
+   "text": "From the street in front (report of 2026, p. 32): a horseshoe stair with two curved arms round a wall of blue and white tiles with a niche fountain. From the air it looks like a half-round pond. The report found nothing on the outside that is of the 17th century."
   }
  ],
  "open": [
@@ -283,9 +308,10 @@
   "The owners between about 1833 and 1900: the heritage office says it was sold several times.",
   "The years 1815-1830 for the great dinners are our reckoning: José Vaz was over seventy in 1854-1858, was ruined soon after his fiftieth birthday and had his post in July 1834.",
   "The windows of the back and side fronts are not counted: no clear photograph.",
-  "In our map file the house is outline 12421. It was dated 1975 there; on 26.12.2026 the file gives 1750. No source gives that year: the plan is of the 17th century, the front as it stands is later.",
+  "In our map file the house is outline 12421, dated 1750 there without a source. The model shows a plain house from about 1640 and the present front from about 1900.",
   "Whether the buyer Aníbal de Lima is the cotton maker of the firm Aníbal de Lima & Irmão (founded 1887, Largo do Romal): the name is the same and the time fits, but no source we read says so. The forum calls him Delmino-Aníbal Lima.",
-  "The state register says that the front faces west; the air photographs of 2018 and 2025 show the stair on the south."
+  "The state register says that the front faces west; the air photographs of 2018 and 2025 show the stair on the south.",
+  "The report for the city of 2026 calls the first owners Pereira de Sampaio, nephews of the dean António Saraiva de Sampaio; the heritage office writes Pereira de Melo. The report's own note gives Luís Pereira de Sampaio e Melo: it seems to be one family."
  ],
  "sources": [
   {
@@ -369,6 +395,14 @@
    "url": "https://ogcapi.dgterritorio.gov.pt/collections/ortos2025-rgb",
    "read": "whole",
    "file": "library/dgt-ortho-sete-fontes/dgt-ortho-sete-fontes.png"
+  },
+  {
+   "id": "report",
+   "title": "Relatório Prévio para Bens Culturais Imóveis, Unidade de Execução da Quinta 7 Fontes",
+   "year": 2026,
+   "page": "pp. 12-14, 32-34, 43",
+   "read": "pages",
+   "file": "library/coimbra/reports/town/cmc-2026-sete-fontes-relatorio-previo-para-bens-culturais-imoveis-doc-9534d60.pdf"
   }
  ]
 }

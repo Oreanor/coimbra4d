@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import { v3 } from '../../src/world3d/landmarks/meshKit.ts';
 import type { Facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
@@ -194,7 +195,7 @@ function attic({ kit, at }: Facade, h: House, top: number, year: number) {
   const o = h.outline; if (!o || o.length !== 4) return;
   const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], where = (s: number, t: number, y: number, over = 0) => { const q = mix(mix(o[0] as P, o[1] as P, s), mix(o[3] as P, o[2] as P, s), t), c = at(0, 0, over).sub(at(0, 0, 0)); return v3(q[0] + c.x, y, q[1] + c.z); };
   // LO-174360, July 2024: one continuous pitch up to the party wall.
-  const measured = year === 2026 && h.seed === 998603892 && h.floor === 19.49 &&
+  const measured = year === 2026 && h.seed === 998603892 && onFloor(h,19.49) &&
     o.every(([x,z],i) => x === [-333.2,-336,-341.4,-337.8][i] && z === [123.8,118.8,122,126.6][i]);
   const [t0, t1, s0, s1] = [measured ? 0.3 : 0.2, measured ? 1 : 0.94, 0.01, 0.99], foot = top + 0.1, head = measured ? 33.65 : top + 2.55, ridge = head + 0.5, front = at(0, 0, 1).sub(at(0, 0, 0)), right = at(1, 0, 0).sub(at(0, 0, 0)), mid = (t0 + t1) / 2;
   const face = (a: number, b: number, y0: number, y1: number, d: number, m: string) => { kit.material = m; kit.quad(where(a, t0, y0, d), where(b, t0, y0, d), where(b, t0, y1, d), where(a, t0, y1, d), front); };

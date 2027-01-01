@@ -54,6 +54,37 @@ test('eleven windows stand over the platform, the middle one round-topped, as in
   const corner = (x: number) => first(kit, new Vector3(x, 7.05, 8), new Vector3(0, 0, -1)).matter;
   assert.notEqual(corner(0.42), 'glass'); assert.equal(corner((seen[6] ?? 0) + 0.9), 'glass');
 });
+test('three doors in the middle of the platform are round-topped, as in 1940', () => {
+  const kit = build(1970, 0), at = (x: number, y: number) => first(kit, new Vector3(x, y, 2), new Vector3(0, 0, -1)).matter, doors: number[][] = [];
+  // (the bars part a door in two: what lies nearer than half a metre is the same one)
+  for (let x = -20; x <= 20; x += 0.02) { if (at(x, 1.2) !== 'glass') continue; const last = doors.at(-1); if (last && x - last[1] < 0.5) last[1] = x; else doors.push([x, x]); }
+  const middle = doors.map(([from, to]) => (from + to) / 2);
+  // near its head the glass of a door reaches the corners, where an arch has wall already
+  const round = middle.filter((x) => at(x + 0.45, 2.62) !== 'glass' && at(x - 0.45, 2.62) !== 'glass');
+  assert.equal(middle.length, 11, middle.join(' ')); assert.equal(round.length, 3, round.join(' ')); assert.ok(round.every((x) => Math.abs(x) < 4.5));
+});
+test('the axes of the windows are those of 1970 and 2026: three close together between two groups of four', () => {
+  const kit = build(1970, 0), axes = (y: number, from: number, way: number) => { const seen: number[][] = []; for (let x = -20; x <= 20; x += 0.02) { const it = first(kit, new Vector3(x, y, from), new Vector3(0, 0, way)); if (it.matter !== 'glass') continue; const last = seen.at(-1); if (last && x - last[1] < 0.5) last[1] = x; else seen.push([x, x]); } return seen.map(([a, b]) => (a + b) / 2); };
+  const near = (have: number[], want: number[]) => { assert.equal(have.length, want.length, have.join(' ')); have.forEach((x, i) => assert.ok(Math.abs(x - want[i]) < 0.2, have.join(' '))); };
+  const wings = [7.4, 10.86, 14.33, 17.79], both = (middle: number[]) => [...wings.map((x) => -x).reverse(), ...middle, ...wings];
+  near(axes(6.05, 8, -1), both([-2.86, 0, 2.86])); near(axes(6.05, -20, 1), both([-3.36, 0, 3.36]));
+});
+test('the chimneys of 1970 stand at the eaves over the platform, and none is left today', () => {
+  const then = build(1970, 0), now = build(2026, 0);
+  for (const [x, top] of [[-5.95, 12.1], [17.8, 11.6]]) { assert.ok(Math.abs(above(then, x, -0.45).y - top) < 0.05); assert.ok(above(now, x, -0.45).y < 9.3); }
+});
+test('till the wires a roof on cast posts covers the platform and runs on past the south end, which no lower house hides', () => {
+  for (const year of [1934, 1940, 1960]) for (const detail of [0, 1, 2] as const) { const kit = build(year, detail);
+    const roof = above(kit, 3, 2); assert.equal(roof.matter, 'lead'); assert.ok(Math.abs(roof.y - 4.78) < 0.1, `${year} ${detail} ${roof.y}`);
+    assert.equal(above(kit, 40, -5).matter, 'lead');
+    // between the doors of the end wall, looking along the platform under the roof
+    const end = first(kit, new Vector3(30, 1.5, -4.2), new Vector3(-1, 0, 0)); assert.ok(Math.abs(30 - end.far - 20.15) < 0.15, `${30 - end.far}`);
+  }
+  const posts = build(1940, 0); assert.equal(first(posts, new Vector3(-19.65, 2, 8), new Vector3(0, 0, -1)).matter, 'iron');
+});
+test('by 1970 the platform has a flat canopy without posts, and none stands beyond the south end', () => {
+  const kit = build(1970, 0), roof = above(kit, 3, 2); assert.ok(Math.abs(roof.y - 3.75) < 0.05); assert.equal(above(kit, 40, -5).matter, 'paving');
+});
 test('the house of 1864 is low, with a block of two floors in its middle and a lean-to on the platform', () => {
   for (const detail of [0, 1, 2] as const) { const kit = build(1873, detail);
     assert.ok(Math.abs(above(kit, 0, -6.6).y - 10.2) < 0.5); assert.ok(above(kit, 14, -5.9).y < 6.5); assert.ok(above(kit, -17, -4).y < 6.5);

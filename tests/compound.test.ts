@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import type { CompoundRoof, P, Town } from '../lib/town/city.ts';
 import { checkRoofMesh } from './roofMesh.ts';
 import { compoundFaces, elevation, roofHeight, wallProfile } from '../lib/town/roofPlanes.ts';
+import { cabidoPlot } from '../lib/town/cabidoPlots.ts';
+import { storeys476 } from '../lib/town/storeys476.ts';
 import { area } from '../scripts/town/outlines.mjs';
 import { features } from '../scripts/town/compound.mjs';
 import { groundOf } from '../scripts/town/ground.mjs';
@@ -13,7 +15,8 @@ import { withRoofPlanes } from '../scripts/town/volumes.mjs';
 
 const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
 const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());
-const houses = town.houses.filter(h=>h.lidar?.compound);
+// Plots whose roof a later survey records in another way are checked for gaps in cabidoPlots.test.ts and storeys476.test.ts.
+const houses = town.houses.filter(h=>h.lidar?.compound && cabidoPlot(h).lidar?.compound && storeys476(h).lidar?.compound);
 const ring: P[] = [[0,0],[0,16],[24,16],[24,0]];
 const parallel: CompoundRoof = {
   slopes:[[.5,0,32],[-.5,0,38],[.5,0,26],[-.5,0,44]], groups:[[0,1],[2,3]]

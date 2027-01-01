@@ -1,0 +1,24 @@
+{
+  "id": 1193,
+  "priority": "medium",
+  "title": "1960 · Bairro Marechal Carmona, ныне Norton de Matos: рядовые дома 1940-х",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Открытка с воздуха Hilda 134 (delcampe-542630897), 1309659674 и снимок 1959 года pdfview-bbead5c65622af47-0082-02. Одинаковые дома в два этажа рядами, светлые дворики, пустые поля вокруг. Улицы Moçambique, Angola, Vasco da Gama, Afonso de Albuquerque и соседние. Сверить число рядов, крыши, отсутствие поздних надстроек и гаражей. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:25.576Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:25.576Z",
+      "text": "Открытка с воздуха Hilda 134 (delcampe-542630897), 1309659674 и снимок 1959 года pdfview-bbead5c65622af47-0082-02. Одинаковые дома в два этажа рядами, светлые дворики, пустые поля вокруг. Улицы Moçambique, Angola, Vasco da Gama, Afonso de Albuquerque и соседние. Сверить число рядов, крыши, отсутствие поздних надстроек и гаражей. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

@@ -83,12 +83,12 @@ export function pearl(kit: MeshKit, at: Place, u: number, h: number, r: number, 
 
 /** Where a stem of a letter ends in a serif, on the grid of memorialLetters. */
 const serifs: Record<string, [number, number][]> = {
-  D: [[0, 0], [0, 6]], I: [[2, 0], [2, 6]], N: [[0, 0], [0, 6], [4, 0]], M: [[0, 0], [0, 6], [4, 0], [4, 6]], L: [[0, 0], [0, 6]], V: [[0, 0], [4, 0]], X: [[0, 0], [4, 0], [0, 6], [4, 6]],
+  D: [[0, 0], [0, 6]], I: [[2, 0], [2, 6]], N: [[0, 0], [0, 6], [4, 0]], M: [[0, 0], [0, 6], [4, 0], [4, 6]], L: [[0, 0], [0, 6]], V: [[0, 0], [4, 0]], X: [[0, 0], [4, 0], [0, 6], [4, 6]], A: [[0, 6], [4, 6]], J: [[4, 0]],
 };
 /** One letter with full bows, its level strokes finer than the stems. */
 function roman(kit: MeshKit, at: Place, c: string, top: number, d: number, sx: number, sy: number, half: number) {
   const out = at(0, 0, 1).sub(at(0, 0, 0)), even = 'MVX'.includes(c);
-  for (const path of strokes[c].split(' ')) {
+  for (const path of (c === 'J' ? '4045362615' : strokes[c]).split(' ')) {
     const p = Array.from({ length: path.length / 2 }, (_, i) => [(Number(path[2 * i]) - 2) * sx, top - Number(path[2 * i + 1]) * sy] as [number, number]);
     const bend = (i: number) => { const [a, b, q] = [p[i - 1], p[i], p[i + 1]], u = Math.atan2(b[1] - a[1], b[0] - a[0]), v = Math.atan2(q[1] - b[1], q[0] - b[0]); return Math.abs(Math.atan2(Math.sin(v - u), Math.cos(v - u))); };
     for (let i = 0; i + 1 < p.length;) {
@@ -108,15 +108,17 @@ function roman(kit: MeshKit, at: Place, c: string, top: number, d: number, sx: n
   }
 }
 /** Roman capitals set by the width of each letter, `sx` and `sy` a cell of their four-by-six grid. */
-export function inscription(kit: MeshKit, at: Place, line: string, top: number, d: number, sx: number, sy: number, half: number, serif = 0) {
-  const wide = (c: string) => (c === 'I' ? 0.6 : c === '.' ? 0.4 : c === ' ' ? 1.6 : 4), gap = 2.1;
+export function inscription(kit: MeshKit, at: Place, line: string, top: number, d: number, sx: number, sy: number, half: number, serif = 0, gap = 2.1, more: Record<string, [number, number][]> = {}) {
+  const wide = (c: string) => ({ I: 0.6, '.': 0.4, ' ': 1.6, 1: 2, '-': 3 } as Record<string, number>)[c] ?? 4;
   let u = -([...line].reduce((s, c) => s + wide(c) + gap, -gap)) / 2;
   for (const c of line) {
     const middle = (u + wide(c) / 2) * sx, face: Place = (a, h, e) => at(middle + a, h, e);
     if (c === '.') plate(kit, face, [[-half * 1.3, top - sy * 6], [half * 1.3, top - sy * 6], [half * 1.3, top - sy * 6 + half * 2.6], [-half * 1.3, top - sy * 6 + half * 2.6]], 0, d);
     else if (c !== ' ') {
-      roman(kit, face, c, top, d, sx, sy, half);
-      if (serif) for (const [a, b] of serifs[c] ?? []) { const x = (a - 2) * sx, h = top - b * sy; plate(kit, face, [[x - serif, h - half * 0.4], [x + serif, h - half * 0.4], [x + serif, h + half * 0.4], [x - serif, h + half * 0.4]], 0, d); }
+      const plain = c.normalize('NFD')[0];
+      roman(kit, face, plain, top, d, sx, sy, half);
+      if (plain !== c) bar(kit, face, [[-1.5, 0.8, 0.5], [-0.8, 1.4, 0.8], [0, 1.2, 0.8], [0.8, 0.9, 0.8], [1.5, 1.5, 0.5]].map(([a, b, w]) => [a * sx, top + b * sy, w * half] as [number, number, number]), 0, d); // a tilde
+      if (serif) for (const [a, b] of serifs[plain] ?? more[plain] ?? []) { const x = (a - 2) * sx, h = top - b * sy; plate(kit, face, [[x - serif, h - half * 0.4], [x + serif, h - half * 0.4], [x + serif, h + half * 0.4], [x - serif, h + half * 0.4]], 0, d); }
     }
     u += wide(c) + gap;
   }

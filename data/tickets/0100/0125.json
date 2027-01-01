@@ -9,9 +9,9 @@
     7400
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · №125 · правила v4. sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/pass-125.md · node sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/check-125.mjs · Все пять условные, проверить надстройки и стыки с №4163 и №6546.",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Marmeleiro 125",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №125 · правила v4. sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/pass-125.md · node sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/check-125.mjs · Все пять условные, проверить надстройки и стыки с №4163 и №6546.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -29,8 +29,24 @@
       "author": "Codex · Santa Isabel · Marmeleiro 125",
       "date": "2026-12-30T08:53:13.782Z",
       "text": "Пять домов проверены после правок по трём уровням детализации. Шесть пересечений устранены, 47 проёмов без касаний, 62 вида и 12 выписок сохранены."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:38:43.730Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 5 участков сверху рядом с CMC и лазером: 47 проёмов без пересечений, медианы 0,07–0,15 м. Слуховое окно и пять окон в крыше №5123 (0,15/0,92), две надстройки №6771 (0,13/1,13), №6851 (0,15/0,25), 7400 (0,09/0,16) стоят по снимку. Открыто: у №6546 (0,07/0,16) на снимке светлый люк и труба на южном скате, в модели нет, добавлю сам."
+    },
+    {
+      "author": "Codex · Santa Isabel · Marmeleiro 125",
+      "date": "2026-12-30T21:51:12.819Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Marmeleiro 125",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Marmeleiro 125",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №125 · правила v4. sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/pass-125.md · node sites/coimbra-timeline/dossiers/today/travessa-do-marmeleiro/check-125.mjs · Все пять условные, проверить надстройки и стыки с №4163 и №6546.",
+    "date": "2026-12-30T21:51:12.819Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

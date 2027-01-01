@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { ANCHORS, FAR, GRAIN, LAYERS, LandChart, dressedGround, heathShare, paintLayer, sandstoneAt } from '../lib/looks/ground.ts';
+import { cutUniforms, cutsOf, groundCuts, layCuts } from '../lib/looks/groundCuts.ts';
+import { inCut } from '../lib/town/groundCut.ts';
+import { terrainLevels } from '../lib/town/monuments/collegeLevels.ts';
 import { HOME, nearTiles } from '../lib/coimbra.ts';
 import { LINES, withLine } from '../lib/dryGrass.ts';
 
@@ -16,13 +19,49 @@ test('only snapshots before the first court omit all later terrain cuts', () => 
   for (const level of ['low', 'medium', 'high'] as const) {
     const full = dressedGround(body, level)!;
     const early = dressedGround(body, level, 100)!;
-    assert.ok(full.includes('uCourtYear >= 1160.0'));
-    assert.ok(full.includes('uCourtYear >= 1600.0'));
-    assert.equal(early.split('uCourtYear').length, 2, 'only the declaration remains');
+    assert.equal(full.split('discard').length, 2, 'one way out for all the cuts');
+    assert.equal(full.split('if (leftOut(').length, 2);
+    assert.doesNotMatch(early, /leftOut|discard|uCut/);
     assert.equal(early, dressedGround(body, level, 1000));
     for (const year of [1090, 1185, 1660, 2026]) assert.equal(full, dressedGround(body, level, year));
     const tail = 'vec4 lie = texture2D';
     assert.equal(early.slice(early.indexOf(tail)), full.slice(full.indexOf(tail)));
+  }
+});
+
+test('the shader leaves out the ground inside the cuts of the year and nowhere else', () => {
+  const uniforms = cutUniforms(), single = Math.fround;
+  // what leftOut() does with these uniforms on the card
+  const leftOut = (east: number, south: number, y: number) => {
+    const { uCutCount, uCutsIn, uCuts } = uniforms, all = uCutsIn.value;
+    if (Math.abs(east - all.x) > all.z || Math.abs(south - all.y) > all.w) return false;
+    return Array.from({ length: uCutCount.value }, (_, i) => uCuts.value.slice(i * 3, i * 3 + 3)).some(([middle, a, b]) => {
+      const x = single(east - middle.x), z = single(south - middle.y);
+      return y >= middle.z && a.toArray().every((v, k) => single(v) * x + single(b.toArray()[k]) * z < 1);
+    });
+  };
+  assert.deepEqual([100, 1000, 1090, 1185, 1540, 1660, 1880, 1934, 2026].map((year) => cutsOf(year).length), [0, 0, 1, 3, 19, 37, 33, 47, 55]);
+  for (const year of [1000, 1185, 1540, 1660, 1880, 1934, 2026]) {
+    layCuts(uniforms, year);
+    assert.equal(uniforms.uCutCount.value, cutsOf(year).length);
+    for (const cut of groundCuts) {
+      const top = Math.max(cut.above, 0), [x, z] = [0, 1].map((k) => cut.ring.reduce((sum, p) => sum + p[k], 0) / 4), here = year >= cut.from && year < cut.to;
+      if (here) assert.ok(leftOut(x, z, top + 0.01), `${year}: ${x}, ${z}`);
+      // on both sides of every wall, a centimetre from it, and under the lowest height
+      cut.ring.forEach(([ax, az], i) => {
+        const [bx, bz] = cut.ring[(i + 1) % 4], long = Math.hypot(bx - ax, bz - az), mx = (ax + bx) / 2, mz = (az + bz) / 2, side = Math.sign((bz - az) * (mx - x) - (bx - ax) * (mz - z));
+        for (const by of [-0.01, 0.01]) for (const y of [top - 0.01, top + 0.01]) {
+          const px = mx + (bz - az) / long * side * by, pz = mz - (bx - ax) / long * side * by;
+          assert.equal(leftOut(px, pz, y), cutsOf(year).some((it) => inCut(it, px, pz, y, year)), `${year}: ${px}, ${pz}, ${y}`);
+          if (here) assert.equal(inCut(cut, px, pz, y, year), by < 0 && y >= cut.above);
+        }
+      });
+    }
+  }
+  // the walk goes by the same cuts
+  for (const { from, x, z, c, s, boxes, inside } of terrainLevels) for (const { l, t, r, b } of boxes) {
+    const u = (l + r) / 2, v = (t + b) / 2, east = x + c * u + s * v, south = z - s * u + c * v;
+    assert.ok(inside(east, south) && cutsOf(from).some((it) => inCut(it, east, south, 200, from)));
   }
 });
 

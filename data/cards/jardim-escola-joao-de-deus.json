@@ -1,0 +1,170 @@
+{
+ "id": "jardim-escola-joao-de-deus",
+ "kind": "other",
+ "name": {
+  "en": "João de Deus nursery school",
+  "pt": "Jardim-Escola João de Deus",
+  "ru": "Детский сад-школа Жуана де Деуша"
+ },
+ "at": [
+  -8.420007,
+  40.203612
+ ],
+ "atSure": "sure",
+ "stands": "whole",
+ "from": 1911,
+ "short": {
+  "en": "The first of the João de Deus nursery schools, drawn by Raul Lino. Students paid for it by singing.",
+  "pt": "O primeiro dos Jardins-Escolas João de Deus, desenhado por Raul Lino. Os estudantes pagaram-no a cantar.",
+  "ru": "Первый из детских садов-школ Жуана де Деуша, по проекту Раула Лину. Деньги на него студенты собрали пением."
+ },
+ "life": [
+  {
+   "year": 1908,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "rodrigues",
+    "aboim"
+   ],
+   "patron": "João de Deus Ramos",
+   "master": "Raul Lino",
+   "text": {
+    "en": "On 2 January the architect Raul Lino writes that he is at the service of João de Deus Ramos, son of the poet. In the same year he draws a model for a school for small children.",
+    "pt": "A 2 de janeiro o arquiteto Raul Lino põe-se ao dispor de João de Deus Ramos, filho do poeta. No mesmo ano desenha o modelo de uma escola para crianças pequenas.",
+    "ru": "Второго января архитектор Раул Лину пишет Жуану де Деушу Рамушу, сыну поэта, что готов ему помочь. В том же году он рисует образец школы для малышей."
+   }
+  },
+  {
+   "year": 1911,
+   "what": "built",
+   "sure": "scholar",
+   "src": [
+    "orfeao",
+    "acm",
+    "aboim"
+   ],
+   "patron": "João de Deus Ramos",
+   "master": "Raul Lino",
+   "text": {
+    "en": "The school opens on 2 April. The money came from what people gave at the concerts of the student choir, led by António Joyce.",
+    "pt": "A escola abre a 2 de abril. O dinheiro veio dos donativos recolhidos nas atuações do Orfeão Académico, dirigido por António Joyce.",
+    "ru": "Второго апреля школа открывается. Деньги дали слушатели на выступлениях студенческого хора под управлением Антониу Жойсе."
+   }
+  }
+ ],
+ "owners": [],
+ "today": {
+  "year": 2018,
+  "sure": "scholar",
+  "src": [
+   "rodrigues",
+   "acm"
+  ],
+  "text": {
+   "en": "The house is in Alameda Júlio Henriques, beside the arches of the aqueduct. By 2018 the association that began here had forty such schools all over Portugal.",
+   "pt": "A casa fica na Alameda Júlio Henriques, junto aos Arcos do Jardim. Em 2018 a associação que aqui começou tinha quarenta jardins-escolas em todo o país.",
+   "ru": "Дом стоит на аллее Жулиу Энрикеша, у арок акведука. К 2018 году у общества, начавшего отсюда, было сорок таких школ по всей Португалии."
+  }
+ },
+ "tales": [
+  {
+   "sure": "scholar",
+   "src": [
+    "aboim"
+   ],
+   "text": {
+    "en": "There are no corridors inside. The rooms open round one large hall in the middle, called the Museum. João de Deus Ramos liked to say that the main walls are teachers too.",
+    "pt": "Lá dentro não há corredores. As salas abrem-se em volta de um grande espaço central, a que chamam Museu. João de Deus Ramos gostava de dizer que as paredes mestras também são mestras.",
+    "ru": "Внутри нет коридоров. Комнаты выходят в большой зал посередине, который зовут Музеем. Жуан де Деуш Рамуш любил говорить, что стены здесь тоже учителя."
+   }
+  }
+ ],
+ "told": {
+  "en": "João de Deus was a poet who wrote a book that taught Portugal to read. His son, João de Deus Ramos, worried about children too young for school, whom nobody looked after while their parents worked. He had seen schools in Switzerland and Italy, and he asked a young architect, Raul Lino, to draw one that would look Portuguese: low, with a wide tiled roof, a deep round arch for a door and a garden around it. The students of the University had a choir, and the choir gave concerts and collected money for the building. It opened on 2 April 1911, a day when it looked like rain. The old photograph shows a crowd with umbrellas that fills the whole garden. It was the first of its kind. Others followed in Figueira da Foz, in Alcobaça and in Lisbon.",
+  "pt": "João de Deus foi um poeta que escreveu um livro por onde Portugal aprendeu a ler. O filho, João de Deus Ramos, preocupava-se com as crianças que ainda não tinham idade para a escola e de quem ninguém tratava enquanto os pais trabalhavam. Tinha visto escolas na Suíça e em Itália, e pediu a um arquiteto novo, Raul Lino, que desenhasse uma que parecesse portuguesa: baixa, com um telhado largo, um arco redondo e fundo por entrada e um jardim à volta. Os estudantes da Universidade tinham um orfeão, e o orfeão deu concertos e juntou dinheiro para a obra. Abriu a 2 de abril de 1911, num dia que ameaçava chuva. A fotografia antiga mostra uma multidão de guarda-chuvas a encher o jardim. Foi a primeira. Seguiram-se as da Figueira da Foz, de Alcobaça e de Lisboa.",
+  "ru": "Жуан де Деуш был поэтом и написал букварь, по которому Португалия училась читать. Его сын, Жуан де Деуш Рамуш, думал о детях, которым в школу ещё рано и за которыми никто не смотрит, пока родители на работе. Он видел школы в Швейцарии и Италии и попросил молодого архитектора Раула Лину нарисовать такую, чтобы она выглядела по-португальски: низкую, под широкой черепичной крышей, с глубокой круглой аркой вместо двери и садом вокруг. У студентов университета был хор. Он давал концерты и собирал деньги на стройку. Школа открылась второго апреля 1911 года, в день, когда собирался дождь. На старом снимке весь сад заполнен людьми с зонтами. Это была первая такая школа. За ней появились другие, в Фигейра-да-Фош, Алкобасе и Лиссабоне."
+ },
+ "looks": [
+  {
+   "from": 1911,
+   "sure": "document",
+   "src": [
+    "building",
+    "opening"
+   ],
+   "text": "One storey of bare brick on a low base with air gratings; wide hipped tile roof with a lower gabled-hip over the entrance; in the middle a deep porch under a round brick arch, with three or four steps and a white balustrade of crossed bars; over the arch a white panel with the name of the school. Two windows on each side with dark louvred shutters, a white sill band below and a framed white panel above each. Low wall with square white posts and railings to the street."
+  },
+  {
+   "from": 1911,
+   "sure": "scholar",
+   "src": [
+    "aboim"
+   ],
+   "text": "Plan (fig. 4 of the article): rooms round a large central hall, the Museum; the kitchen apart from the dining room; washbasins, lavatories and baths in rooms of their own, not opening straight into the hall."
+  }
+ ],
+ "open": [
+  "The record of the register of monuments (IPA.00016394) could not be opened.",
+  "The jubilee book of 2011 (Rodrigues and Martins, 67 MB, open access at the University library) is not read: it should tell who gave the land and how much the choir paid.",
+  "That the house is still a school was not checked on a page of its own.",
+  "The plans by Raul Lino kept at the Gulbenkian library (world-274) are not compared with the house."
+ ],
+ "pictures": [
+  "alta/c1910-1911-jardim-escola-joao-de-deus-being-built-alta-365.jpg",
+  "alta/1911-opening-of-the-jardim-escola-joao-de-deus-alta-402.jpg"
+ ],
+ "sources": [
+  {
+   "id": "orfeao",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: Orfeão Académico",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171828/https://acercadecoimbra.blogs.sapo.pt/coimbra-orfeao-academico-134722",
+   "read": "pages",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-orfeao-academico-134722.html"
+  },
+  {
+   "id": "acm",
+   "author": "Rodrigues Costa, A'Cerca de Coimbra",
+   "title": "Coimbra: edifício ACM em Coimbra",
+   "url": "https://arquivo.pt/noFrame/replay/20260614171309/https://acercadecoimbra.blogs.sapo.pt/coimbra-edificio-acm-em-coimbra-154454",
+   "read": "pages",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-edificio-acm-em-coimbra-154454.html"
+  },
+  {
+   "id": "aboim",
+   "author": "João Manuel Rato Faria Aboim",
+   "title": "O jardim-escola: a criação de uma tipologia de espaço educacional adaptado à realidade portuguesa do princípio do século 20, Revista História da Educação 16 (37)",
+   "year": 2012,
+   "page": "pp. 95-106",
+   "url": "https://seer.ufrgs.br/index.php/asphe/article/view/28225",
+   "read": "pages",
+   "closed": "open access; read from the journal, no copy is kept in the library yet"
+  },
+  {
+   "id": "rodrigues",
+   "author": "Elsa Rodrigues",
+   "title": "João de Deus Ramos e sua abordagem educativa, Sarmiento 22",
+   "year": 2018,
+   "page": "pp. 153-156",
+   "url": "https://doi.org/10.17979/srgphe.2018.22.0.5485",
+   "read": "pages",
+   "closed": "open access; read from the journal, no copy is kept in the library yet"
+  },
+  {
+   "id": "building",
+   "title": "Jardim Escola João de Deus em construção, photograph, c. 1910-1911",
+   "url": "https://arquivo.pt/noFrame/replay/20260625202509/https://acercadecoimbra.blogs.sapo.pt/coimbra-hino-dos-quintanistas-de-230538",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/alta/c1910-1911-jardim-escola-joao-de-deus-being-built-alta-365.jpg"
+  },
+  {
+   "id": "opening",
+   "title": "Inauguração do 1.º Jardim-Escola João de Deus, photograph, 2 April 1911",
+   "year": 1911,
+   "url": "https://onossoser.blogspot.com/2012/06/coimbra-de-outros-tempos.html",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/alta/1911-opening-of-the-jardim-escola-joao-de-deus-alta-402.jpg"
+  }
+ ]
+}

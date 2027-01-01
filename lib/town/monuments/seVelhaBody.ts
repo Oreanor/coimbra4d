@@ -200,11 +200,35 @@ function sacrament(kit: MeshKit, m: Stones, foot: number, detail: Detail, year: 
 }
 
 export const roofOf = (year: number) => year >= 1950 ? 'tilePale' : 'tileOld';
-/** Low roofs, hardly seen from the street: one gable over all three aisles, the arms hipped; stone gutters behind the merlons, of zinc in our day. */
+/**
+ * Low roofs behind the wall tops, hardly seen from the street: one gable over all three aisles whose slopes run on over both arms (the roof plan of 1962,
+ * DES.00042098). The points of 2024 give the ridge at 18.4, the slopes 16.9 by the aisles' walls and 16.4 by the ends of the arms. Gutters of stone, of metal in our day.
+ */
 function roofs(kit: MeshKit, m: Stones, detail: Detail, year: number) {
-  const tile = roofOf(year); kit.material = year >= 1950 ? 'lead' : 'paving';
-  flat(kit, [-NAVE, -27.9, NAVE, BEHIND], WALL); flat(kit, [-NORTH - 0.3, EAST, SOUTH + 0.45, -27.9], WALL); flat(kit, [-NORTH - 0.3, EAST - 0.3, -11.1, EAST], WALL);
-  const o = { wall: m.wall, over: 0, tile, edge: 0.05 };
-  tiled(kit, [-NAVE + 1, -29.5, NAVE - 1, BEHIND - 0.9], WALL + 0.05, 18.8, 'z', detail, { ...o, ends: ['open', 'gable'] }); tiled(kit, [-NORTH + 0.95, EAST + 0.95, SOUTH - 0.95, -28.75], WALL + 0.05, 18.55, 'x', detail, { ...o, ends: ['hip', 'hip'] });
-  if (detail < 2) { kit.material = m.high; turned(kit, -9.4, -28.9, [[1, WALL], [1, WALL + 1], [1.08, WALL + 1.05], [0, WALL + 1.6]], detail ? 6 : 10); }
+  const tile = roofOf(year), metal = year >= 1950 ? 'lead' : 'paving', RIDGE = 18.4, half = NAVE - 1, FALL = 1.5 / half, at = (x: number) => RIDGE - Math.abs(x) * FALL, nave = 16.8, arm = 16.3, t = 0.45, w0 = -NORTH - 0.3, w1 = SOUTH + 0.45, back = EAST + 1, fore = -28.8;
+  // the tops of the walls and their inner faces down to the gutters
+  const rim = (b: readonly [number, number, number, number], low: number, nx: number, nz: number) => {
+    kit.material = m.wall; flat(kit, [...b], WALL);
+    const [x0, z0, x1, z1] = b, x = nx > 0 ? x1 : x0, z = nz > 0 ? z1 : z0;
+    if (nx) kit.quad(v3(x, low, z0), v3(x, low, z1), v3(x, WALL, z1), v3(x, WALL, z0), v3(nx, 0, 0)); else kit.quad(v3(x0, low, z), v3(x1, low, z), v3(x1, WALL, z), v3(x0, WALL, z), v3(0, 0, nz));
+  };
+  for (const s of [-1, 1]) {
+    const x = (a: number, b: number): [number, number] => a * s < b * s ? [a * s, b * s] : [b * s, a * s], end = s < 0 ? -w0 : w1, [a, b] = x(NAVE - t, NAVE), [c, d] = x(end - t, end), [e, g] = x(NAVE, end);
+    rim([a, -27.9, b, BEHIND], nave, -s, 0); rim([c, EAST, d, -27.9], arm, -s, 0); rim([e, -27.9 - t, g, -27.9], arm, 0, -1);
+    // the inner corner, where the two walls meet
+    kit.quad(v3(a, arm, -27.9), v3(b, arm, -27.9), v3(b, WALL, -27.9), v3(a, WALL, -27.9), v3(0, 0, -1)); kit.quad(v3(s * NAVE, arm, -27.9 - t), v3(s * NAVE, arm, -27.9), v3(s * NAVE, WALL, -27.9), v3(s * NAVE, WALL, -27.9 - t), v3(-s, 0, 0));
+    // the slope over the arm, its open edges closed down to the gutter
+    const near = half * s, far = (end - 0.95) * s, p = (u: number, z: number, y = at(u)) => v3(u, y, z);
+    kit.material = tile; kit.quad(p(near, back), p(far, back), p(far, fore), p(near, fore), v3(s * FALL, 1, 0));
+    kit.material = m.wall; kit.quad(p(far, back), p(far, fore), p(far, fore, arm), p(far, back, arm), v3(s, 0, 0));
+    for (const [z, n] of [[fore, 1], [back, -1]] as const) kit.quad(p(near, z), p(far, z), p(far, z, arm), p(near, z, arm), v3(0, 0, n));
+    // where the gutter of the aisle steps down to that of the arm
+    const [i, j] = x(half, NAVE - t); kit.quad(v3(i, arm, -27.9), v3(j, arm, -27.9), v3(j, nave, -27.9), v3(i, nave, -27.9), v3(0, 0, -1));
+  }
+  rim([w0, EAST - 0.3, -11.1, EAST + t], arm, 0, 1); rim([-11.1, EAST, w1, EAST + t], arm, 0, 1);
+  kit.material = metal; flat(kit, [-NAVE + t, -27.9, NAVE - t, BEHIND], nave); flat(kit, [w0 + t, EAST + t, w1 - t, -27.9 - t], arm); flat(kit, [-NAVE + t, -27.9 - t, NAVE - t, -27.9], arm);
+  tiled(kit, [-half, back, half, BEHIND - 0.9], at(half), RIDGE, 'z', detail, { wall: m.wall, over: 0, tile, edge: 0.05, ends: ['gable', 'gable'] });
+  kit.material = m.wall; for (const [z, n, low] of [[back, -1, arm], [BEHIND - 0.9, 1, nave]] as const) kit.quad(v3(-half, low, z), v3(half, low, z), v3(half, at(half), z), v3(-half, at(half), z), v3(0, 0, n));
+  for (const s of [-1, 1]) kit.quad(v3(s * half, nave, -27.9), v3(s * half, nave, BEHIND - 0.9), v3(s * half, at(half), BEHIND - 0.9), v3(s * half, at(half), -27.9), v3(s, 0, 0));
+  if (detail < 2) { kit.material = m.high; turned(kit, -9.4, -28.9, [[1, arm], [1, WALL + 1], [1.08, WALL + 1.05], [0, WALL + 1.6]], detail ? 6 : 10); }
 }

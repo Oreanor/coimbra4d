@@ -53,3 +53,25 @@ test('they are whole numbers and known materials at every distance', () => {
     assert.ok(n < [15000, 3000, 500][detail], `${id} ${year}, detail ${detail}: ${n} triangles`);
   }
 });
+test('the street front of Espírito Santo stands in one plane, as measured off the photographs', () => {
+  for (const year of [1934, 2026]) {
+    // how far forward a wall of plaster, lime or tile stands at (x, y): the wall itself, not the stone set on it
+    const parts = drawn('espirito-santo', year, 0);
+    const wall = (x: number, y: number) => {
+      let z = -Infinity;
+      for (const [name, g] of parts) if (/^(lime|azulejo)/.test(name)) {
+        const p = g.getAttribute('position');
+        for (let i = 0; i < p.count; i += 3) {
+          const v = [0, 1, 2].map(k => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)]), [a, b, c] = v, q = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+          if (Math.abs(q) < 1e-6) continue;
+          const s = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / q, t = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / q;
+          if (s >= 0 && t >= 0 && s + t <= 1) z = Math.max(z, s * a[2] + t * b[2] + (1 - s - t) * c[2]);
+        }
+      }
+      return z;
+    };
+    for (const [x, y] of [[-13.5, 4.6], [-13.5, 9.5], [-22, 13.6], [-9, 9], [0, 9], [15, 9]]) assert.ok(Math.abs(wall(x, y)) < .05, `${year}: the wall at ${x}, ${y} stands at ${wall(x, y)}`);
+    // the end windows of the arcade: open above their sill, wall below it; the door beside them goes to the ground
+    for (const [x, y, open] of [[-12.35, 1.6, true], [-12.35, .5, false], [-14.7, .5, true], [-31.65, .5, year === 2026]] as const) assert.equal(wall(x, y) < -.1, open, `${year}: ${x}, ${y}`);
+  }
+});

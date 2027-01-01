@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPart, RoofPanel, RoofPlane } from './city.ts';
 import type { Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -84,7 +85,7 @@ function gallery(r:P[]):RoofPart[] {
 
 export function caisSurvey(h:House):House {
   const p=lots.get(h.seed),r=h.outline,old=h.lidar;
-  if(p?.[0]===1574 && r && h.floor===21.42 && !h.front && h.floors===4 &&
+  if(p?.[0]===1574 && r && onFloor(h,21.42) && !h.front && h.floors===4 &&
       old?.eaves===34.82 && old.compound?.caps?.length===1 &&
       old.compound.caps[0].plane[2]===37.4522 && JSON.stringify(r)===JSON.stringify(p[3])) {
     const {box,light,stack,cut}=frame(r);
@@ -98,7 +99,7 @@ export function caisSurvey(h:House):House {
       {ring:box(18.14,7.77,2.65,3.75),plane:[0,0,37.79],finish:'slate',panels:panels(18.67,7.99,1.53)},
     ]}}};
   }
-  if (!p || !r || h.floor!==p[1] || h.floors!==p[2] || JSON.stringify(r)!==JSON.stringify(p[3]) ||
+  if (!p || !r || !onFloor(h,p[1]) || h.floors!==p[2] || JSON.stringify(r)!==JSON.stringify(p[3]) ||
       h.front || h.streetWalls || h.courts || h.towers || h.adjoining ||
       old?.compound || old?.planes || old?.parapets) return h;
   if (p[0]===467 && !old)

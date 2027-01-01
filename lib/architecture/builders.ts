@@ -34,12 +34,15 @@ export interface HouseFeatures {
   apronShare?: number;
   /** Roofs of tiles with lines of mortar down the slope and along the ridge. */
   limedShare?: number;
+  /** Rows of tiles over the ridges, the hips and the open edges of the slopes. */
+  roofCaps?: boolean;
   allowFlat?: boolean;
 }
 
 export function houseLook(profile: FacadeProfile, h: House, features: HouseFeatures = {}, ground?: Ground): Look {
   const look = baseLook(profile, h, features, ground);
   if (/^tile(Old|Pale)?$/.test(look.roof.tile) && dice(h.seed, 307) < (features.limedShare ?? 0)) look.roof.tile = 'tileLimed';
+  if (features.roofCaps) look.roofCaps = true;
   if (features.litWindows) look.candles = { seed: h.seed, rich: false, share: features.litWindows };
   const style = profile.variant;
   if (!style) return look;

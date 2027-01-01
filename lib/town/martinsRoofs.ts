@@ -6,6 +6,10 @@ const row=new Set([1988504841,1340664938,85180057,1279282259,1165255383,83526481
 // Rua Martins de Carvalho, 2026. Street-facing facets and recesses from
 // CMC 2021/24 and DGT. Each plane is relative to the measured first vertex.
 export function martinsPlot(h:House): House {
+  // The survey now brings the two slopes of this house itself. The walls it
+  // shares with the higher neighbours still have to stay without windows.
+  if (h.seed===1279282259 && h.outline?.[0][0]===-261.6 && h.lidar?.planes && !h.adjoining)
+    return {...h,adjoining:[{edge:4,start:0,end:10.95,top:38.22},{edge:2,start:5.72,end:8.65,top:39.66}]};
   if (!row.has(h.seed) || !h.outline || h.streetWalls || h.courts || h.adjoining ||
     h.lidar?.compound || h.lidar?.parts || h.lidar?.planes || h.front?.profile) return h;
   const r=h.outline,[a,b]=r,x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z);
@@ -59,8 +63,12 @@ export function martinsPlot(h:House): House {
       break;
     case 835264811:
       if (a[0]===-241.6 && h.lidar?.eaves===37.2)
-        return surveyed(36.43,39.34,{slopes:[[.1757,.4227,36.3253],[.045,.076,38.53]],
-          groups:[[0,1]],caps:[dormer(2.17,1.95,1.87,3.76,38.96)]});
+        // Ticket 74: the east strip, 1.25 m wide, is the roof of 6281 over the boundary of the map; south of it a slope of this house's own.
+        return surveyed(36.43,39.34,{slopes:[[.1757,.4227,36.3253],[.045,.076,38.53],[.2508,-.0571,40.108]],
+          groups:[[0,1],[0,2]],caps:[dormer(2.17,1.95,1.87,3.76,38.96),
+            // both slopes as on 6281 itself, on either side of its ridge
+            {ring:[a,[-242.8,-183.55],[-240.31,-178.57],[-239.13,-179.06]],plane:[.1976,.4565,39.152],finish:'tile'},
+            {ring:[[-239.13,-179.06],[-240.31,-178.57],[-239,-176.05],[-237.9,-176.6]],plane:[-.0676,-.1747,42.924],finish:'tile'}]});
       break;
     case 617745767:
       if (a[0]===-222 && h.lidar?.eaves===38.4)
@@ -84,6 +92,9 @@ export function martinsPlot(h:House): House {
     case 1865085707:
       if (!h.lidar && a[0]===-235.6 && h.floor>41 && h.floor<41.6)
         return surveyed(44.04,45.55,{slopes:[[.32,.193,45.5469],[-.1798,-.2091,42.6711]],groups:[[0],[1]]},1);
+      // The same two slopes from the corner where the outline starts now.
+      if (h.lidar?.eaves===44 && a[0]===-241.1 && a[1]===-170.8)
+        return surveyed(44.04,45.55,{slopes:[[.32,.193,42.5517],[-.1798,-.2091,44.9982]],groups:[[0],[1]]});
       break;
     case 1590219164:
       if (a[0]===-247.9 && h.lidar?.eaves===37.3)

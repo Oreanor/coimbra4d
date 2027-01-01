@@ -223,3 +223,16 @@ test('the uphill road at Portagem cannot raise half the Metrobus reservation abo
     }
   }
 });
+
+test('a strip of asphalt between unpaved edges goes on over a crossing with a street that has kerbs', () => {
+  const late = (w: Street): Street => ({ ...w, from: 1955 }), ways = [late(way('estrada-da-beira', 10.5, [[-60, 0], [60, 0]])), late(way('rua-de-angola', 9.5, [[0, 0], [0, 60]])), late(way('estrada-de-coselhas', 7, [[-60, -40], [60, -40]], 'road'))];
+  for (const detail of [0, 1] as const) {
+    const faces = draw(ways, detail, 1960);
+    for (let x = -50; x <= 50; x += 1.7) {
+      assert.equal(seen(faces, x, 0.4).name, 'asphalt', `${detail}: ${x}`); assert.equal(seen(faces, x, -2.5).name, 'asphalt', `${detail}: ${x}`);
+      assert.equal(seen(faces, x, -4.4).name, 'gravel', `${detail}: ${x}`); assert.equal(seen(faces, x, 4.4).name, 'gravel', `${detail}: ${x}`);
+      assert.equal(seen(faces, x, -40.3).name, 'gravel'); assert.equal(seen(faces, x, -43).name, 'earth');
+    }
+  }
+  assert.equal(seen(draw(ways, 2, 1960), 20, 0.4).name, 'asphalt');
+});

@@ -9,9 +9,9 @@
     8412
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · №108 · правила v4. sites/coimbra-timeline/dossiers/today/beco-do-loureiro/pass-108.md. Проверить 3114, 5023, 5860, 7884, 8412 и проход с соседями. node sites/coimbra-timeline/dossiers/today/beco-do-loureiro/check-108.mjs",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Beco 108",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №108 · правила v4. sites/coimbra-timeline/dossiers/today/beco-do-loureiro/pass-108.md. Проверить 3114, 5023, 5860, 7884, 8412 и проход с соседями. node sites/coimbra-timeline/dossiers/today/beco-do-loureiro/check-108.mjs",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -39,8 +39,24 @@
       "author": "Claude · исполнитель 4 · дома",
       "date": "2026-12-30T12:21:49.983Z",
       "text": "Исполнитель 4, из №341: этажность по карточкам палаты, модель→карточка. Сверить границы, на контуре несколько карточек или спорный номер: №5023. Перед правкой проверить сторону склона и перестройку. Досье: today/alta-storeys-341/README.md."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:37:21.529Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 5 участков сверху рядом с CMC и лазером: 55 проёмов без пересечений, медианы 0,05–0,15 м, P90 не выше 0,24. Уступ и люк №3114 (0,12/0,23), вальма №5023 (0,12/0,24), светлая кромка №5860 (0,1/0,18) стоят по снимку, проход между №7884 и соседями свободен. Открыто: этажность №5023 по карточке из №341, №8412 по 6 точкам."
+    },
+    {
+      "author": "Codex · Santa Isabel · Beco 108",
+      "date": "2026-12-30T21:51:10.256Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Beco 108",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Beco 108",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №108 · правила v4. sites/coimbra-timeline/dossiers/today/beco-do-loureiro/pass-108.md. Проверить 3114, 5023, 5860, 7884, 8412 и проход с соседями. node sites/coimbra-timeline/dossiers/today/beco-do-loureiro/check-108.mjs",
+    "date": "2026-12-30T21:51:10.256Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

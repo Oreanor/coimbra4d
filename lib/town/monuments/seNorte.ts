@@ -2,6 +2,7 @@
 // existence and order of the openings are documented. The passages
 // through the generated Rua do Norte plot and their levels are inferred.
 import type { P } from '../city.ts';
+import type { GroundCut } from '../groundCut.ts';
 import type { Rect } from './seUpper.ts';
 
 export const nortePlot=1751600970;
@@ -35,8 +36,7 @@ export function norteLevel(l:typeof links[number],i:number,ground?:(x:number,z:n
   return 73.6+i*rise;
 }
 
-export const norteClip=links.map(l=>`
-  if (uCourtYear == 1660.0 && vWorld.y > 72.5) {
-    vec2 p = place - FORUM_AT;
-    if (p.x > ${(l.x-.3).toFixed(4)} && p.x < ${l.end} && abs(p.y - ${l.z}) < ${half+.09}) discard;
-  }`).join('\n');
+export const norteCuts:GroundCut[]=links.map(l=>{
+  const [w,n,e,s]=[l.x-.3,l.z-half-.09,l.end,l.z+half+.09];
+  return {from:norteYear,to:norteYear+1,above:72.5,ring:[[w,n],[e,n],[e,s],[w,s]]};
+});

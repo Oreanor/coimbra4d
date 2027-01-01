@@ -75,7 +75,7 @@ test('doors reach the ground before them, where it lies lower or higher than the
   const door = (id: string, u: number, land: (x: number, z: number) => number, wide = 1.3) => { const m = by(id), kit = new MeshKit(); KINDS[m.kind](kit, m, land, 0, m.from); let low = Infinity; for (const [matter, g] of kit.finish()) if (matter === 'door') { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - u) < wide && p.getZ(i) > -0.9 && p.getZ(i) < 0.3) low = Math.min(low, p.getY(i)); } return low; };
   // measured on the built land: the street before São Domingos (1934, today) lies level with its floor, the square before the Donas falls to the north
   const flat = () => 0, square = (x: number) => x < -8 ? -0.44 + (x + 8) * 0.1 : x < 5 ? -0.4 : -0.45;
-  for (const id of ['sao-domingos-garage', 'sao-domingos']) for (const u of [-3.24, 0.46, 4.16]) assert.ok(Math.abs(door(id, u, flat)) < 0.2, `${id} at ${u}: ${door(id, u, flat)}`);
+  for (const id of ['sao-domingos-garage', 'sao-domingos']) for (const u of [-3.39, 0.46, 4.31]) assert.ok(Math.abs(door(id, u, flat, 1.5)) < 0.2, `${id} at ${u}: ${door(id, u, flat, 1.5)}`); // the middle door is 2.95 m wide
   for (const u of [-13.4, -3.8]) assert.ok(Math.abs(door('donas-convent', u, square) - square(u)) < 0.15, `donas-convent at ${u}: ${door('donas-convent', u, square)}`);
   const falls = (x: number) => -0.4 - (x - 12) * 0.05; for (const u of [12, -6]) assert.ok(Math.abs(door('santa-cruz-guest-house', u, falls, 1.7) - falls(u)) < 0.15, `santa-cruz-guest-house at ${u}: ${door('santa-cruz-guest-house', u, falls, 1.7)}`);
 });

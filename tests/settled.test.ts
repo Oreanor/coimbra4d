@@ -5,8 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { readPlants } from '../lib/plantData.ts';
 import type { House, Monument, Street, Town } from '../lib/town/city.ts';
+import { SPECIES } from '../lib/species.ts';
 import { deckOf } from '../lib/town/ways.ts';
 import { YEARS } from '../lib/town/years.ts';
+import { monumentCourts } from '../scripts/town/courts.mjs';
 import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
 
 // How the town of every year sits on its land, as it was built into public/ (or the folder PUB).
@@ -26,13 +28,17 @@ const OPEN = /garden|sereia|yard|university-ranges|romanForumYard|Fair|cloister|
 for (const { id, year, land, drawn, town } of YEARS_THERE) {
   test(`${year}: nothing grows inside a house or a building`, () => {
     const plants = readPlants(new Uint8Array(gunzipSync(readFileSync(`${pub}${id}/plants.bin.gz`)))), houses = near(town.houses, ringOf), tall = near(town.monuments.filter((m) => !OPEN.test(m.kind + m.id + (m.look?.pad === false ? JSON.stringify(m.look) : ''))) as Monument[], (m) => (m as { outline?: P[] }).outline ?? planOf(m.at, m.turn, m.size[0], m.size[1], 1)), bad: string[] = [];
+    const paved = town.monuments.flatMap((m) => Array.isArray(m.paving) ? m.paving.map((ring) => ({ id: m.id, ring })) : []);
     for (let i = 0; i < plants.count; i++) {
       const x = plants.x[i], z = plants.y[i];
       if (Math.abs(x) > 3200 || Math.abs(z) > 3200) continue;
       for (const { t, r } of houses(x, z)) {
         if (inside(r, x, z) && !t.courts?.rings.some(hole => inside(hole, x, z))) bad.push(`a house at ${r[0].map(Math.round)}`);
       }
-      for (const { t, r } of tall(x, z)) if (inside(r, x, z)) bad.push(t.id);
+      // (on paved ground of its own, a quay or a deck, the trees of the photographs stand, but no reed or bush: Monument.paving)
+      const low = SPECIES[plants.kind[i] >> 3].height < 3;
+      for (const { t, r } of tall(x, z)) if (inside(r, x, z) && (low || !t.paving) && !monumentCourts(t).some((hole: P[]) => inside(hole, x, z))) bad.push(t.id);
+      if (low) for (const { id: whose, ring } of paved) if (inside(ring, x, z)) bad.push(`the paving of ${whose}`);
     }
     assert.deepEqual([...new Set(bad)].slice(0, 12), [], `${bad.length} plants`);
   });

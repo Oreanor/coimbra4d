@@ -261,8 +261,8 @@ test('Santa Cruz by its measured brief: heights, and what stands before its door
   const rows = readCity().monuments, there = (id: string) => [1185, 1500, 1660, 1777, 1873, 1934, 2026].filter((y) => stands(rows.find((m: { id: string }) => m.id === id)!, y));
   assert.deepEqual(there('santa-cruz-arch'), [1873, 1934, 2026]); assert.deepEqual(there('santa-cruz-pit'), [1873, 1934]); assert.deepEqual(there('santa-cruz-hollow'), [2026]);
   assert.deepEqual(there('santa-cruz-walls'), [1185, 1500]); assert.deepEqual(there('santa-cruz-first'), [1185, 1500]);
-  // the little cross on the gate's crown is gone in 2026; the monastery's front lost its porch and columns before the photograph of 1869; its tall block had its eaves near the church's fourth string course
-  assert.ok(Math.abs(top('santaCruzArch', undefined, 1873) - 9.56) < 0.1 && top('santaCruzArch', undefined, 2026) < 9.4);
+  // the little bronze cross stands on the gate's crown in every photograph, of 1869, 2015, 2017, 2018 and 2026; the monastery's front lost its porch and columns before the photograph of 1869; its tall block had its eaves near the church's fourth string course
+  assert.ok(Math.abs(top('santaCruzArch', undefined, 1873) - 9.415) < 0.05 && Math.abs(top('santaCruzArch', undefined, 2026) - 9.415) < 0.05);
   const shafts = (year: number) => drawn(entry('santaCruzRanges', 'santaCruzRanges', undefined), 0, year, flat).all.length; assert.ok(shafts(1873) < shafts(1777)); assert.ok(top('santaCruzRanges', undefined, 1873) > 19.5);
 });
 

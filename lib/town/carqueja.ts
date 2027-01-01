@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
@@ -143,10 +144,10 @@ export function carquejaLook(h:House,look:Look):Look {
       kit.material=saved;
     }};
   }
-  if(h.seed===1753483228 && h.floor===68.12) return cruzes(h,look);
+  if(h.seed===1753483228 && onFloor(h,68.12)) return cruzes(h,look);
   const limits=abutting.get(h.seed);
   if (h.seed===1682984493 || h.seed===1309669539)
-    look={...look,roof:{...look.roof,compound:{...h.lidar.compound,finish:'gravel'}}};
+    look={...look,fixedReturnEntries:true,roof:{...look.roof,compound:{...h.lidar.compound,finish:'gravel'}}};
   if (!limits) return look;
   const result:Look={...look,holes:(s,i,l)=>{
     const row=look.holes(s,i,l), k=s.edge;

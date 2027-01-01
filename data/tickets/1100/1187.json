@@ -1,0 +1,24 @@
+{
+  "id": 1187,
+  "priority": "medium",
+  "title": "1960 · Praça da República: Parque Infantil с бассейном и 11 домов вокруг",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Снимок 27.03.1955 (delcampe-1307604140): вход в Parque Infantil Dr. Oliveira Salazar, три столба и бассейн с фигурой. Найти место парка на плане 1960 года. Дома площади: №5047, 5071, 6938, 1192, 3526, 3308, 1013, 3260, 3445, 1920, 1112. Снимки commons-134, makers-387 и 397. №7229 и 5994 построены в 1980-х, на их месте прежние дома. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:24.121Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:24.121Z",
+      "text": "Снимок 27.03.1955 (delcampe-1307604140): вход в Parque Infantil Dr. Oliveira Salazar, три столба и бассейн с фигурой. Найти место парка на плане 1960 года. Дома площади: №5047, 5071, 6938, 1192, 3526, 3308, 1013, 3260, 3445, 1920, 1112. Снимки commons-134, makers-387 и 397. №7229 и 5994 построены в 1980-х, на их месте прежние дома. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

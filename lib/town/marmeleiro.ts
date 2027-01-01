@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel, RoofPlane } from './city.ts';
 
 // Terreiro do Marmeleiro, 2026. Directions are tied to the current
@@ -19,7 +20,7 @@ export function marmeleiroPlot(h: House): House {
   });
   switch(h.seed) {
     case 1946880628: {
-      if (h.lidar || a[0]!==-362.4 || r.length!==8 || h.floor!==20.04) break;
+      if (h.lidar || a[0]!==-362.4 || r.length!==8 || !onFloor(h,20.04)) break;
       const step:P=[(r[3][0]+r[4][0])/2,(r[3][1]+r[4][1])/2],inner=at(4.79,7.06);
       return {...h,floors:2,adjoining:[{edge:2,start:0,end:3.25,top:29.1},{edge:3,start:0,end:4.57,top:29.1}],
         lidar:{previous:h.floors,eaves:26.62,ridge:28.84,parts:[
@@ -34,9 +35,22 @@ export function marmeleiroPlot(h: House): House {
         return {...h,lidar:{eaves:25.9,ridge:27.41,compound:{
           slopes:[[-.2448,-.1754,25.8635],[.2687,.17,28.8708]],groups:[[0,1]],
           panels:[light(1.6,3.54,.66,.97)],caps:[stack(1.65,6.76,.61,.6,27.61)]}}};
+      // The outline has since moved 20 cm and brought its own two slopes.
+      if (a[0]===-378.8 && h.lidar?.eaves===25.93 && h.lidar.planes?.length===2)
+        return {...h,lidar:{...h.lidar,planes:undefined,compound:{slopes:h.lidar.planes,groups:[[0,1]],
+          panels:[light(1.6,3.54,.66,.97)],caps:[stack(1.65,6.76,.61,.6,27.61)]}}};
       break;
     case 793220435:
-      if (a[0]===-367 && h.lidar?.eaves===27.5 && !h.lidar.planes)
+      // The town now starts this outline at the lower street corner, and its
+      // walls moved. Openings, stacks and the joint keep the surveyed corner,
+      // the two slopes are fitted again to the same survey.
+      if (a[0]===-373.6 && r.length===4) {
+        const seen=marmeleiroPlot({...h,outline:[r[1],r[2],r[3],r[0]]}),roof=seen.lidar?.compound;
+        if (!roof) break;
+        return {...seen,outline:r,adjoining:seen.adjoining?.map(j=>({...j,edge:(j.edge+1)%4})),
+          lidar:{...seen.lidar!,compound:{...roof,slopes:[[-.36,-.358,27.12],[-.3217,.3171,31.3]]}}};
+      }
+      if ((a[0]===-367 || a[0]===-366.8) && h.lidar?.eaves===27.5 && !h.lidar.planes)
         return {...h,adjoining:[{edge:2,start:0,end:3.55,top:29.35}],lidar:{eaves:27.28,ridge:29.72,compound:{
           slopes:[[-.4033,-.4178,27.005],[-.3217,.3171,27.1296]],groups:[[0,1]],
           panels:[light(3.43,7.75,.53,.56)],caps:[stack(4.2,3.8,.52,1,31.08),stack(4.26,7.61,.45,.65,30.61)]}}};

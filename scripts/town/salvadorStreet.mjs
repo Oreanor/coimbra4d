@@ -11,11 +11,11 @@ const rotate=(a,k)=>a.slice(k).concat(a.slice(0,k));
 const lime={wall:'white',frame:'white',band:'stone',shop:'timberDark',rails:'iron',pane:'casement'};
 
 export function salvadorStreet(plots) {
-  function survey(id,edge,original,floors,front,ring=original) {
+  function survey(id,edge,original,floors,front,ring=original,use=undefined) {
     const o=plots[id];
     if(!o || o.front || o.cleared || o.seen ||
        JSON.stringify(rotate(o.ring,edge))!==JSON.stringify(original)) return;
-    plots[id]={...o,ring:rotate(ring,-edge),edge,floors,front:{...lime,...front,from:2026}};
+    plots[id]={...o,...(use ? {use} : {}),ring:rotate(ring,-edge),edge,floors,front:{...lime,...front,from:2026}};
   }
 
   // Rua do Loureiro 21. Match the return of 23 without advancing the wall
@@ -175,8 +175,9 @@ export function salvadorStreet(plots) {
     })
   });
 
-  // Three adjoining south ranges of São Salvador. The church to the north
-  // is a separate monument, not another volume on this plot.
+  // Three adjoining south ranges of São Salvador: the vestry towards the
+  // square, the chapel of the Barros, the second vestry (plan gaps1-520).
+  // The nave is a separate monument, not another volume on this plot.
   const vestry=[[22,-36.7],[43.5,-40.3],[41.6,-47.6],[38.9,-46.7],[39.4,-44],[21.1,-40.3]];
   const [sw,se,ne,j,k,nw]=vestry,p=[27.1,-37.6],q=[35.6,-39],r=[34.8,-43.1],s=[26.5,-41.4];
   const ranges=[sw,p,q,se,ne,j,k,r,s,nw];
@@ -187,19 +188,20 @@ export function salvadorStreet(plots) {
       {ring:[p,q,r,s],edges:[1,-1,7,-1],eaves:100.08,ridge:101.82,planes:[[-.0516,-.4099,100.258]]},
       {ring:[q,se,ne,j,k,r],edges:[2,3,4,5,6,-1],eaves:98.74,ridge:102.22,planes:[[-.0901,-.4448,98.816]]}
     ]}
-  },ranges);
+  },ranges,'church');
+  // The deep chancel and the chapel of São Marcos (plans gaps1-134 and -520).
+  // The end wall is blind. Its two side windows are behind the neighbours.
   const east=[[50.3,-49.9],[48,-57.2],[41.2,-55.4],[40.3,-58.6],[36.6,-57.7],[38.9,-46.7]];
   const join=[37.08091,-55.4];
-  survey(4020,0,east,3,{
-    ground:'ddd',rows:['sss','www'],blindEdges:[1,2,3,5],
-    sides:{4:{ground:'-',rows:['-','w--'],upperWeights:[.62,1.19,1.19]}},
+  survey(4020,0,east,1,{
+    ground:'-',rows:[],blindEdges:[0,1,2,3,4,5],
     profile:{fullDepth:true,eaves:102.12,ridge:103.53,parts:[
       {ring:[east[0],east[1],east[2],join,east[5]],edges:[0,1,-1,4,5],eaves:102.12,ridge:103.53,
        planes:[[.0769,.3389,104.661],[-.1075,-.3315,102.049]]},
       {ring:[east[2],east[3],east[4],join],edges:[2,3,4,-1],eaves:99.92,ridge:100.87,
        planes:[[.0307,.2451,100.8686]]}
     ]}
-  });
+  },east,'church');
   const link=[[38.9,-58.1],[38,-64.5],[33.4,-62.7],[35.3,-57.2]];
   const low=[link[0],[38.5,-61.3],link[1],link[2],[35.2,-57.6],[36.6,-57.7]];
   survey(7605,3,link,1,{

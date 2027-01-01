@@ -95,13 +95,18 @@ function shrine(f: Facade,y:number,detail:Detail,damaged:boolean) {
   const {kit,at}=f;
   const n=detail?8:24;
   kit.material='stoneOld';
-  f.block(-4,4,y+2.10,y+2.21,-.75,.074);
+  // A facade block has no back, and this wall is seen from the garden behind it: each course is closed there.
+  const slab=(l:number,r:number,b:number,t:number,rear:number,face:number)=>{
+    f.block(l,r,b,t,rear,face);
+    kit.quad(at(l,b,rear),at(r,b,rear),at(r,t,rear),at(l,t,rear),v3(0,0,-1));
+  };
+  slab(-4,4,y+2.10,y+2.21,-.75,.074);
   // Pilasters and the actual reveal of the niche. The mantle stands on
   // the sill, inside the opening even when seen from beside a bench.
   const window={u:0,half:.342,y0:y+2.614,spring:y+3.878,rise:.344};
   kit.material='limeSand';
   f.wall(-.72,.72,y+2.21,y+4.49,[window],n,{depth:.47,reveal:'foot',back:'rubbleDark'});
-  f.block(-.72,.72,y+2.21,y+4.49,-.91,-.48);
+  slab(-.72,.72,y+2.21,y+4.49,-.91,-.48);
   kit.material='stone';
   f.surround(window,.065,.052,n);
   f.block(-.446,.446,y+2.545,y+2.625,-.015,.104);
@@ -113,7 +118,7 @@ function shrine(f: Facade,y:number,detail:Detail,damaged:boolean) {
 
   for(const s of [-1,1]) {
     const block=(u:number,w:number,a:number,b:number,d:number,e:number)=>{
-      f.block(s*u-w,s*u+w,y+a,y+b,d,e);
+      slab(s*u-w,s*u+w,y+a,y+b,d,e);
     };
     kit.material='stone';
     block(.603,.111,2.025,4.35,-.85,.115);
@@ -158,9 +163,9 @@ function shrine(f: Facade,y:number,detail:Detail,damaged:boolean) {
     for(let i=0;i<22;i++)kit.beam(curl(i*.414),curl((i+1)*.414),.044,.106,front);
   }
   kit.material='stone';
-  f.block(-.828,.828,y+4.47,y+4.55,-.823,.18);
-  f.block(-.788,.788,y+4.55,y+4.815,-.77,.115);
-  f.block(-.912,.912,y+4.81,y+4.882,-.86,.203);
+  slab(-.828,.828,y+4.47,y+4.55,-.823,.18);
+  slab(-.788,.788,y+4.55,y+4.815,-.77,.115);
+  slab(-.912,.912,y+4.81,y+4.882,-.86,.203);
   const arc={u:0,half:.808,y0:y+4.878,spring:y+4.878,rise:.378};
   kit.material='stoneOld';
   f.fill({...arc,half:.88,rise:.45},.08,n);

@@ -17,7 +17,7 @@ test('the 1934 marble footway has only a kerb at the east exit to the square', (
   const land = (x: number) => 21.1 - .085 * (x + 286);
   const town = { ...t, houses: [], walls: [], monuments: [], streets: [road] };
   const floor = streetFloor(town, land, plotsOf(town));
-  const inside = -286.14, outside = -286.098;
+  const [a, b] = road.line.slice(-2), edge = a[0] + (b[0] - a[0]) * (-185.5 - a[1]) / (b[1] - a[1]) + road.width / 2, inside = edge - .008, outside = edge + .034;
   const height = floor(inside, -185.5);
   assert.ok(height !== null && height - land(inside) > .12 && height - land(outside) < .20);
   assert.equal(floor(outside, -185.5), null);

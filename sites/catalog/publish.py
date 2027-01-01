@@ -1,16 +1,18 @@
 """Publish the offline atlas, plate previews, linked documents and object lists."""
 from crosswalk import H,D,C,read,rows,tsv,flat
+from moved import MANIFEST,acquisitions,place
 import json,re,hashlib
 from collections import Counter,defaultdict
 from urllib.parse import quote
 from pathlib import Path
-R='coimbra-timeline/library/collections/'
+R='coimbra-timeline/library/research-26/'
 files=read(C/'hashes.json')
 items=read(C/'items.json')
-received=read(D/R/'manifest.json')
+received=acquisitions()
 byfile={x[2]:x for x in items if x[2] and x[0]!='Объект'}
 byid={x[9]:x for x in items if x[9]}
 lookup={x['id']:x for x in received}
+delivered={x['file'] for x in received if x['added']}
 def safe(t):
     return flat(str(t or '')).replace('|','&#124;').replace('[','(').replace(']',')') or '—'
 def href(k):
@@ -31,7 +33,7 @@ for row in (H/'plates.txt').read_text('utf8').splitlines():
     if assets and not (D/assets[0]).is_file():
         raise FileNotFoundError(assets[0])
     if p:
-        k=(code[1:] if code.startswith('@') else R+code)+'.pdf'
+        k=place((code[1:] if code.startswith('@') else R+code)+'.pdf')
         target=out/(files[k][2][:14]+'-'+p+'.jpg')
         if not target.exists():
             import pypdfium2 as pdf
@@ -69,9 +71,9 @@ reg=[]
 for x in cmc:
     match=review[x['inventory']]
     desc=' • '.join([x['freguesia'],'CMC '+x['inventory'],'PDF '+x['pdf_page'],match['label'],match['project_ids'].replace(' ',' | ')])
-    reg.append(['Опись CMC',x['place_and_object'],R+'town/cmc-2009-patrimonio-edificado-coimbra-town-cmc.pdf#page='+x['pdf_page'],desc,x['original'],lookup['wt67.pdf']['page'],'','','',x['inventory'],0])
+    reg.append(['Опись CMC',x['place_and_object'],place(R+'town/cmc-2009-patrimonio-edificado-coimbra-town-cmc.pdf')+'#page='+x['pdf_page'],desc,x['original'],lookup['wt67.pdf']['page'],'','','',x['inventory'],0])
 for row in rows('cmc/evidence/SOURCES.tsv'):
-    path='catalog/cmc/evidence/'+row['file']
+    path=place('catalog/cmc/evidence/'+row['file'])
     picture=path.endswith('.jpg')
     reg.append(['Фото' if picture else 'PDF',row['title'],path,'CMC '+row['cmc']+' · '+review[row['cmc']]['place_and_object'],
                 row['use'],row['url'],path if picture else '','','',row['cmc'],0])
@@ -90,11 +92,11 @@ for kind,count in sorted(Counter(v['kind'] for v in objects.values()).items()):
         content.append('| '+' | '.join([label,v['status'],v['cites'],v['pictures'],pos['pdf_matches'],safe(v['owners'])])+' |')
     content.append('')
 save('OBJECTS.md',content)
-rec=['# Проверенные поступления','','[Путеводитель](../CATALOG.md) · [Выбранные листы](PLATES.md) · [JSON с SHA-256 и URL](../'+R+'manifest.json)','',
+rec=['# Проверенные поступления','','[Путеводитель](../CATALOG.md) · [Выбранные листы](PLATES.md) · [JSON с SHA-256 и URL](../'+MANIFEST+')','',
      'Ссылки на уже имеющиеся байтовые копии вынесены в конец. Издание может состоять из нескольких файлов. У блога TXT хранит извлечённый текст, переход к оригиналу ведёт в архив или на сайт. Даты на сайтах могут отражать дату оцифровки. До публикации нужно проверить права по источнику.','']
 group=defaultdict(list)
 for x in received:
-    name=('theatres' if x['file'].startswith('architecture/Aeminium-theatres/') else x['file'][len(R):].split('/')[0]) if x['added'] else 'z'
+    name=('theatres' if x['was'].startswith('architecture/Aeminium-theatres/') else x['was'][len(R):].split('/')[0]) if x['added'] else 'z'
     group[name].append(x)
 sections={'bridge':'Переправа и аналоги','roman':'Aeminium','town':'Город и здания','gardens':'Парки','estates':'Усадьбы, газеты и Celas','conimbriga':'Conímbriga','uc':'Estudo Geral · университет','archive':'Internet Archive','blog':'Блоги, рисунки и фотографии','z':'Совпавшие файлы · новый экземпляр не создавался'}
 sections['theatres']='Театр и амфитеатр · архитектурное досье'
@@ -117,7 +119,7 @@ for x in items:
         v=coverage[x[9]]
         x[3]+=' • PDF по названию '+v['pdf_matches']
         if x[8]=='2026' and not objects[x[9]]['to']:x[8]='…'
-    if x[0]=='PDF' and x[2].startswith(R):x[4]+=' поступления'
+    if x[0]=='PDF' and x[2] in delivered:x[4]+=' поступления'
     if x[0]=='PDF':
         name=Path(x[2]).stem
         if name.startswith('cappelletto-2019-urbanisation'):

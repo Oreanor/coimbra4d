@@ -3,13 +3,17 @@
   "priority": "medium",
   "title": "Fonte da Madalena: фонтан 1729 года · 1777, 1873, 1934, 2026",
   "type": "feature",
-  "state": 0,
-  "owner": "",
+  "state": 1,
+  "owner": "Claude · сверка источников и модели",
   "note": "В модели нет. Сейчас у рынка, место (−13, −304). До 1839 стоял в ограде Санта-Круш, точка неизвестна: для 1777 искать или оставить открытым. Верх XVIII века: две волюты, малый карниз, картуш с гирляндами и надписью. Чаша в виде раковины ниже тротуара, вокруг кованая решётка. Предположение: размеры. Сложную резьбу делает Claude.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170618/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-da-madalena-72492\n• J. M. O. Lemos, Fontes e Chafarizes de Coimbra (CMC, 2004)\n• Património Edificado com Interesse Cultural - Concelho de Coimbra (CMC, 2009), n.º 224 da legenda - https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• SIPA, IPA.00005185 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5185\n• library/coimbra/web/pics-alta/ac/coimbra-a-fonte-da-madalena-72492.html — Lemos 2004, с. 31",
   "moves": [
     {
       "state": 0,
       "date": "2027-01-01T02:57:34.908Z"
+    },
+    {
+      "state": 1,
+      "date": "2027-01-01T05:29:19.425Z"
     }
   ],
   "parent": 343,
@@ -18,6 +22,16 @@
       "author": "Планировщик",
       "date": "2027-01-01T02:57:34.908Z",
       "text": "В модели нет. Сейчас у рынка, место (−13, −304). До 1839 стоял в ограде Санта-Круш, точка неизвестна: для 1777 искать или оставить открытым. Верх XVIII века: две волюты, малый карниз, картуш с гирляндами и надписью. Чаша в виде раковины ниже тротуара, вокруг кованая решётка. Предположение: размеры. Сложную резьбу делает Claude.\nВсе ссылки: sites/coimbra-timeline/review/sources-past-eras.md\nИсточники:\n• A' Cerca de Coimbra (blog, Rodrigues Costa) - https://arquivo.pt/noFrame/replay/20260614170618/https://acercadecoimbra.blogs.sapo.pt/coimbra-a-fonte-da-madalena-72492\n• J. M. O. Lemos, Fontes e Chafarizes de Coimbra (CMC, 2004)\n• Património Edificado com Interesse Cultural - Concelho de Coimbra (CMC, 2009), n.º 224 da legenda - https://silo.tips/download/patrimonio-edificado-com-interesse-cultural-concelho-de-coimbra\n• SIPA, IPA.00005185 - http://www.monumentos.gov.pt/Site/APP_PagesUser/SIPA.aspx?id=5185\n• library/coimbra/web/pics-alta/ac/coimbra-a-fonte-da-madalena-72492.html — Lemos 2004, с. 31"
+    },
+    {
+      "author": "Claude · сверка источников и модели",
+      "date": "2027-01-01T05:29:19.425Z",
+      "text": "Правила v55. Взял. Сначала собираю фото, карточку и прежние места фонтана, затем модель по эпохам."
+    },
+    {
+      "author": "Claude · сверка источников и модели",
+      "date": "2027-01-01T05:52:18.190Z",
+      "text": "Правила v55. Модель, карточка, тест 5/5, досье и журнал готовы. Место: с 1839 года у стены приюта (приходская книга с. 256, план 1856 № 5), до этого в огороде условно. Добавил саму стену террасы. У стены рельеф выше тротуара на 1,4 м: правка на 67 точек в scripts/town/madalenaGround.mjs, годы 1934 и 2026, в land.mjs не вносил. Жду виды и близкие тесты из очереди. Досье: sites/coimbra-timeline/dossiers/fonte-da-madalena.md"
     }
   ],
   "phase": "model"

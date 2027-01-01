@@ -277,8 +277,8 @@
    "sure": "guess",
    "src": [
     "reg"
-   ],
-   "text": "Before the joining and the added floor: a row of separate houses of two or three floors in the same line, the two great portals already there; behind them an inner court with a 16th-century wing and its paired window; gardens on two terraces to the west."
+   , "toponimia"],
+   "text": "Before the added floor: three floors in the same bent line, the two great portals already there, the third row with single balconies; one block on the town plan of 1873-74, and called a palace of the Coutinhos when a printer worked in its ground floor in 1822 (Loureiro). Behind, an inner court with a 16th-century wing and its paired window; gardens on two terraces. Which neighbours were joined to it later, and what the front was before the 18th century, is not known."
   }
  ],
  "open": [
@@ -292,7 +292,7 @@
   "Which Coutinhos had the main house. The council's survey of the street, known to us only from a search engine, says that the street is named after the viscounts of Baía, Coutinho de Seabra, who owned much of it."
  ],
  "sources": [
-  {"id": "toponimia", "author": "José Pinto Loureiro", "title": "Toponímia de Coimbra, volumes I and II", "year": 1964, "page": "I, pp. 276-278", "read": "pages", "file": "newdocs/loureiro.md"},
+  {"id": "toponimia", "author": "José Pinto Loureiro", "title": "Toponímia de Coimbra, volumes I and II", "year": 1964, "page": "I, pp. 274-278", "read": "pages", "file": "newdocs/loureiro.md"},
   {
    "id": "reg",
    "author": "Direção-Geral do Património Cultural / Património Cultural, I.P.",

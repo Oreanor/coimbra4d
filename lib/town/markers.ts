@@ -2,6 +2,7 @@ import type { LngLat } from '../../src/world3d/mercator.ts';
 import type { Trust } from '../../cities/places.ts';
 import type { Kind } from './cards.ts';
 import { nameThen } from './namesThen.ts';
+import { houseModelled } from './cardHouses.ts';
 
 // The places with a story (data/cards) that have no name of their own on the picture: each gets a mark too, so that nothing we can tell of is
 // left to be found by chance. Use the dated card position only when this snapshot has no matching building.
@@ -25,6 +26,44 @@ const ELSEWHERE: Record<string, readonly { from: number; until: number; at?: rea
 };
 export const elsewhere = (id: string, year: number) => Object.hasOwn(ELSEWHERE, id) ? ELSEWHERE[id].find((it) => year >= it.from && year < it.until) : undefined;
 
+/**
+ * What is named from afar: the great buildings one finds one's way by, the most telling first. In a line: the same place in other years.
+ * All else has its plate only when one is near (app/_viewer/markerLayout.ts), or the picture is strewn with them.
+ */
+const LANDMARKS: readonly (readonly string[])[] = [
+  ['university-tower', 'manuel-palace', 'royal-palace', 'royal-palace-first', 'alcacova'],
+  ['se-velha'],
+  ['santa-cruz', 'santa-cruz-first'],
+  ['castle-keep'],
+  ['santa-clara-velha'],
+  ['santa-clara-nova'],
+  ['se-nova', 'se-nova-nave'],
+  ['botanic-garden', 'botanic-garden-first'],
+  ['quinta-das-lagrimas', 'quinta-das-lagrimas-old', 'quinta-das-lagrimas-farm'],
+  ['santo-antonio-dos-olivais', 'olivais-church-old', 'olivais-chapel', 'olivais-chapel-first'],
+  ['city-stadium'],
+  ['celas', 'celas-first'],
+  ['sao-francisco', 'sao-francisco-ponte'],
+  ['arch-of-honour'],
+  ['sao-tiago'],
+  ['forum', 'forum-late', 'forum-ruin'],
+  ['mosque'],
+  ['roman-theatre', 'theatre-late'],
+  ['roman-amphitheatre', 'arena-late'],
+  ['roman-baths', 'banhos'],
+  ['domus-court', 'domus-late'],
+  ['tombs', 'church-late'],
+  ['roman-arch', 'roman-arch-ruin'],
+  ['synagogue'],
+];
+/** so many of them in a year */
+export const MOST_LANDMARKS = 10;
+/** Which of the names of a year are written out from afar. */
+export function landmarksOf(ids: Iterable<string>): Set<string> {
+  const there = new Set(ids);
+  return new Set(LANDMARKS.map((same) => same.find((id) => there.has(id))).filter((id) => id !== undefined).slice(0, MOST_LANDMARKS));
+}
+
 /** Whose card opens at a building in a year. A card tells of its own years only: what stood on the spot before or after it (a Roman house under a college) has words of its own. */
 export function cardOf(list: CardList, v: { id: string; site?: string }, year: number): string | undefined {
   const id = list.of[v.id] ?? (v.site ? list.of[v.site] : undefined), its = id === undefined ? undefined : list.places?.[id];
@@ -46,7 +85,7 @@ export function marksOf(volumes: readonly Volume[], signed: ReadonlySet<string>,
     // As it was called in the year that is shown, not by a later street, tenant or use
     const v = tallest.get(id), name = nameThen(id, year) ?? now, then = elsewhere(id, year);
     if (v) out.push({ id, name, approximate: !sure, needsModel: false, at: v.at, trust: v.trust, source: v.source, top: v.top + 3, base: v.base, wide: v.wide, front: v.front });
-    else if (year >= from && year < (to ?? Infinity) && !(then && !then.at)) out.push({ id, name, approximate: !sure, needsModel: !(then?.in && volumes.some((it) => it.site === then.in)), at: [...(then?.at ?? at)], trust: sure ? 'known' : 'guess', source: '', up: 9, wide: 50 });
+    else if (year >= from && year < (to ?? Infinity) && !(then && !then.at)) out.push({ id, name, approximate: !sure, needsModel: !houseModelled(id, year) && !(then?.in && volumes.some((it) => it.site === then.in)), at: [...(then?.at ?? at)], trust: sure ? 'known' : 'guess', source: '', up: 9, wide: 50 });
   }
   for (const v of volumes) if (!signed.has(v.id) && !card(v) && Object.hasOwn(words, v.id))
     out.push({ id: v.id, name: nameThen(v.id, year) ?? words[v.id].name, approximate: false, needsModel: false, at: v.at, trust: v.trust, source: v.source, top: v.top + 3, base: v.base, wide: v.wide, front: v.front });

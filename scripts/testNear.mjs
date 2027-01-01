@@ -9,7 +9,9 @@ const files = args.filter(a => !a.startsWith('--')).map(a => a.replaceAll('\\', 
 if (!files.length) { console.error('Назови изменённые файлы: npm run test:near -- lib/town/houses.ts'); process.exit(1); }
 const tests = readdirSync('tests').filter(n => n.endsWith('.test.ts')).map(n => 'tests/' + n);
 const reached = new Map(tests.map(t => [t, reach(t)]));
-const chosen = tests.filter(t => files.some(f => reached.get(t).has(f)));
+// These read the code of the town as text, so no import leads from them to the file that was changed.
+const READERS = ['tests/colourNames.test.ts', 'tests/sameFloor.test.ts'];
+const chosen = tests.filter(t => files.some(f => reached.get(t).has(f) || (READERS.includes(t) && /^lib\/town\/.*\.ts$/.test(f))));
 for (const f of files) if (!tests.some(t => reached.get(t).has(f))) console.error('Ни один тест не ведёт к ' + f);
 console.log(`${chosen.length} из ${tests.length} тестов`);
 if (list) console.log(chosen.join('\n'));

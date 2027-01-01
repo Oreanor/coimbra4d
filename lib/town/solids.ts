@@ -1,18 +1,44 @@
+import { JOSE_FLOORS } from './monuments/joseTerrace.ts';
+import { GARDEN_FLOORS } from './monuments/ilhaGarden.ts';
+import { FORUM_BODY, FORUM_FLOORS } from './monuments/forumLane.ts';
+import { SEBASTIAO_BEDS, SEBASTIAO_STEPS } from './monuments/suburbChapels.ts';
+import { MUSEUM_RINGS } from './monuments/museumWing.ts';
 import { REBUILT, ritaRings, ritaTerrace, ritaWalls, TERRACE } from './monuments/santaRitaPlan.ts';
 import { CLOISTER, DOOR, DOOR_HALF, DOOR_SILL, trindadeCeilings, trindadeFloors, trindadePiers, trindadeRings, trindadeWalls, WALK_TOP, WEST, YARD } from './monuments/trindadePlan.ts';
+import * as ARTES from './monuments/artesPlan.ts';
+import { FACE as JERONIMO_FACE, footprint as jeronimoFootprint, SETBACK } from './monuments/jeronimoPlan.ts';
+import { apronAt, apronBoxes, bedRings, bedTop, churchRings, platformRing, REBUILT as CHURCH_REBUILT, SILL, slabRing, stairAt, stairRing, STEPS as CHURCH_STEPS, stepsAt, stepsRing } from './monuments/trindadeChurchPlan.ts';
 import { houseRing } from './footprint.ts';
+import { barnOutline, worksOutline } from './monuments/cruzHouses.ts';
 import { inRing } from '../../src/geometry/planar.ts';
 import { stairRooms, stairFoot, stairHeight, sides as stairSides } from './monuments/seStairs.ts';
 import { court13Level, nurseryLevel, yard13 } from './couracaLevels.ts';
 import { links, norteLevel, nortePath, nortePlot, norteYear } from './monuments/seNorte.ts';
-import { court as upperCourt, deck, pressReturn, flightBox, guards, roof as upperRoof, screens, seFlights, seUpperFloor, type Rect as SeRect } from './monuments/seUpper.ts';
+import { eastFootprints } from './monuments/palaceLines.ts';
+import { PRESS_WALLS } from './monuments/universityPress.ts';
+import { ponteWalls, WEST_END } from './monuments/edificioPonte.ts';
+import { POST_FLOOR, POST_STAIR, POST_WALLS } from './monuments/postOffice.ts';
+import { FOOTBRIDGE, isFootbridge, undercroftOf, undercroftSolids } from './undercroft.ts';
+import { HALL, LODGE, NORTH_END, TANK } from './monuments/gasworks.ts';
+import { BLOCK, RANGE } from './monuments/saoTomas.ts';
+import { terceirosOutline } from './monuments/terceirosPlan.ts';
+import { court as upperCourt, deck, flightBox, guards, roof as upperRoof, screens, seFlights, seUpperFloor, type Rect as SeRect } from './monuments/seUpper.ts';
 import { lateFragments, ruinFragments } from './monuments/forumPlan.ts';
+import { BACK as COURTS_BACK, FRONT as COURTS_FRONT } from './monuments/lawCourts.ts';
+import { YARD_RING, outlines as marianosOutlines, yardAt } from './monuments/marianos.ts';
+import { NOVA_ADDED, NOVA_CHOIR } from './monuments/modernChurches.ts';
+import { isVilaMarini, mariniSolids } from './vilaMarini.ts';
+import { isMercadoLanding, mercadoWalk } from './mercadoLanding.ts';
+import { isWaterTower, waterTowerSolids } from './waterTower.ts';
+import { isHotelCanopy } from './machado529.ts';
+import { isForno534Open } from './forno534.ts';
+import { CEILING, CORREIOS, correiosFloors, correiosWalls, PASSAGE } from './correiosLevels.ts';
 import { privatePlan, type PrivatePlan } from './altaPrivate.ts';
 import { access, sacristyApron, sacristyFoot, sacristyToe, sacristySill, naveSupports, pedreiraLanding, pedreiraLevel, treads } from './monuments/altaAccess.ts';
 import { terrainLevels } from './monuments/collegeLevels.ts';
-import { RETURN_LIMIT, returnDrop, RETURN_RUN, backCourse, returnCourse, returnWidth, greatFoot, STEPS_1934, terraceSteps } from './monuments/seVelhaWalk.ts';
+import { SE_SILL, PORCH_PARAPET, porchReturns, RETURN_LIMIT, returnDrop, RETURN_RUN, backCourse, returnCourse, returnWidth, greatFoot, STEPS_1934, terraceSteps } from './monuments/seVelhaWalk.ts';
 import { castleFlight, castleSideLevel, palaceParts, gateTreads, gateBox, RING as palaceRing } from './monuments/alcacovaWalk.ts';
-import { altaWalk, collegeApron, APRON_COURSES } from './monuments/altaWalk.ts';
+import { VIA_LATINA, altaWalk, collegeApron, APRON_COURSES } from './monuments/altaWalk.ts';
 import type { LngLat } from '../../src/world3d/mercator.ts';
 import { EYE } from '../FreeEye.ts';
 import { townAt } from './coordinates.ts';
@@ -20,12 +46,14 @@ import { steppedCoping } from '../../cities/coimbra/walls.ts';
 import { spansOf } from './aqueduct.ts';
 import type { Gate, House, Monument, P, Town, Wall } from './city.ts';
 import { pathOf } from './wallPath.ts';
-import { altaCourts, aroundCourts, receptionReturn, dormitoryOverlap } from './monuments/altaCourts.ts';
+import { altaCourts, aroundCourts, receptionReturn } from './monuments/altaCourts.ts';
 import { sidePlan } from './monuments/militaresPlan.ts';
 import { castleRings } from './monuments/cruzTowerPlan.ts';
 import { closeSolids } from './monuments/cruzClosePlan.ts';
 import { cuts, stair as cruzStair } from './monuments/cruzAccess.ts';
 import { gateWalks, mangaWalks, openBay, REVEAL, WALK_DEPTH } from './monuments/cruzArcades.ts';
+/** The walled ground before the old cathedral. */
+const SE_TERRACE = SE_SILL - 1.1;
 
 export { houseRing };
 
@@ -74,6 +102,8 @@ const monumentRing = (m: Monument, box?: Footprint): P[] => {
 /** Keep courts and recessed entrances open in the collision mesh. */
 function footprints(m: Monument, year = m.from): P[][] {
   if (m.blocks) return m.blocks.filter(b => b.base === 0).map(b => monumentRing(m, b.bounds));
+  // One passes under the walk over the lane of Forum Coimbra.
+  if (m.kind === 'forumCoimbra') return [FORUM_BODY];
   const boxes = (ox: number, oz: number, parts: Footprint[]) => {
     if (m.kind === 'santaCruz' || m.kind === 'santaCruzCloister' || m.kind === 'santaCruzRanges' || m.kind === 'cityHall') {
       // Split only the occupied rectangles. Keep both jambs and do not
@@ -88,6 +118,7 @@ function footprints(m: Monument, year = m.from): P[][] {
     if (routes.length) parts = parts.flatMap(p=>aroundCourts(p,routes));
     return parts.map(([a, b, c, d]) => monumentRing(m, [a - ox, b - oz, c - ox, d - oz]));
   };
+  if (m.kind === 'museum') return MUSEUM_RINGS.map(ring => ring.map(([x, z]) => monumentPoint(m, x, z)));
   if(year===2026 && m.id==='casa-dos-melos-east')return boxes(0,0,[
     [-9.48,-9.6,18.17,-.48],[15.9,-16.88,21.14,-7.52],
     [-9.59,-23.94,10.64,-23.7],[-9.59,-23.7,-9.3,-13.6]])
@@ -96,16 +127,21 @@ function footprints(m: Monument, year = m.from): P[][] {
   if(year===2026 && m.id==='casa-dos-melos')return boxes(0,0,[[-13.12,-8.68,17.12,-.61],[-9.08,-16.65,16.48,-8.68]]);
   if(year===2026 && m.id==='casa-dos-melos-labs')return boxes(0,0,[[1.6,-8.26,23.46,.06],[-8.97,-8.26,1.6,-2.14],[-21.38,-8.26,-8.97,-1.42]]);
   if (m.kind==='jeronimoDormitory') {
-    const [l,t,r]=dormitoryOverlap;
     const half=m.size[0]/2,d=m.size[1];
-    return boxes(0,0,[[-half,-d,l,0],[r,-d,half,0],[l,-d,r,t]]);
+    return boxes(0,0,[[-half,-d,SETBACK.from,0],[SETBACK.from,-d,half,-SETBACK.deep]]);
   }
-  if (m.id==='university-press') {
-    // modernBlocks.school projects the central bay into Rua da Ilha.
-    const half=m.size[0]/2, mid=Math.min(m.size[0]*.3,14)/2;
-    return boxes(0,0,[[-half,-pressReturn,-half+8,-8],[-half,-8,half,0],[half-8,-m.size[1],half,-8],
-      [-mid,0,mid,1.4],[-1.7,1.4,1.7,1.7]]);
+  if (m.kind==='jeronimoHouse') {
+    const plan=altaWalk(m,year)!;
+    return boxes(0,0,jeronimoFootprint(year).flatMap(p=>aroundCourts(p,[...plan.courts,...plan.galleries,...plan.entrances])));
   }
+  if (m.kind==='edificioPonte') return ponteWalls().map(ring=>ring.map(([x,z])=>monumentPoint(m,x,z)));
+  if (m.kind==='postOffice') return [POST_WALLS.map(([x,z])=>monumentPoint(m,x,z))];
+  if (m.kind==='ponteWestEnd') return [WEST_END.map(([x,z])=>monumentPoint(m,x,z))];
+  if (m.kind==='terceirosCollege') return [terceirosOutline(year).map(([x,z])=>monumentPoint(m,x,z))];
+  if (m.kind==='saoTomas') return boxes(0,0,[[...RANGE],[...BLOCK]]);
+  if (m.kind==='gasworks') return [...boxes(0,0,[[...HALL],[...NORTH_END],[...LODGE]]), Array.from({length:12},(_,i)=>{ const a=i*Math.PI/6; return monumentPoint(m,TANK.x+Math.cos(a)*TANK.r,TANK.z+Math.sin(a)*TANK.r); })];
+  if (m.kind==='tramShed') { const h=m.size[0]/2,d=m.size[1]; return boxes(0,0,[[-h,-d,h,-d+.3],[-h,-d,-h+.3,0],[h-.3,-d,h,0]]); }
+  if (m.id==='university-press') return [PRESS_WALLS.map(([x,z]) => monumentPoint(m,x,z))];
   if (m.id === 'natural-history' && year<2026) {
     // At ground level the reception gallery lines the back of this range.
     const [l,r]=receptionReturn, half=m.size[0]/2,d=m.size[1];
@@ -124,7 +160,10 @@ function footprints(m: Monument, year = m.from): P[][] {
     return boxes(0,0,nave);
   }
   if (m.id === 'via-latina') return [];
+  if (m.id === 'trindade-church') return churchRings().map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
   if (m.id === 'trindade') return trindadeRings().map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
+  if (m.id === 'law-courts') return [monumentRing(m,COURTS_FRONT),monumentRing(m,COURTS_BACK)];
+  if (m.id === 'marianos') return marianosOutlines(year).map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
   if (m.id === 'santa-rita') return ritaRings(year).map(r => r.map(([x,z]) => monumentPoint(m,x,z)));
   if (m.id === 'se-velha-wax-house') {
     // Polygon of the rounded house plus the narrower passage to the choir.
@@ -149,6 +188,8 @@ function footprints(m: Monument, year = m.from): P[][] {
         edge([9.57,-19.64],[33.86,-20.63],[34.99,-1.34],[12.92,2.52],[9.57,0]),
         edge([6.17,-4.22],[12.92,2.52],[12.49,8.17],[7.73,7.08])];
     }
+    if (m.id==='artes-1911') return [...boxes(0,0,ARTES.bodies(year).flatMap(p=>aroundCourts(p,[...plan.courts,...plan.galleries,...plan.entrances]))),
+      ARTES.BLOCK.map(([x,z])=>monumentPoint(m,x,z))];
     const [w,d] = m.size;
     return boxes(0, 0, aroundCourts([-w/2,-d,w/2,0], [...plan.courts, ...plan.galleries, ...plan.entrances,...(m.id==='se-velha-cloister'&&year===norteYear?links.map(l=>({box:l.opening,level:0})):[])]));
   }
@@ -162,7 +203,7 @@ function footprints(m: Monument, year = m.from): P[][] {
     [-2.4, -2.2, -2.25, 0], [2.25, -2.2, 4, 0],
     [-2.4, -3.4, -1.2, -2.2], [1.2, -3.4, 4, -2.2], [4, -4.2, 9.2, .8],
   ]);
-  if (m.kind === 'cityHall') return boxes(-32.29,-3.14,[[-57.29,-36.84,-7.29,-3.14]]);
+  if (m.kind === 'cityHall') return boxes(-32.29,-3.14,[[-56.39,-36.84,-10.09,-2.14],[-39.54,-2.14,-25.94,-.54]]);
   if (m.kind === 'santaCruzTower' && m.look?.body === 'castle') return castleRings;
   // Santa Cruz volumes share a frame but their outer rectangles include
   // the courtyards. Only the occupied ranges have a roof under the camera.
@@ -174,12 +215,15 @@ function footprints(m: Monument, year = m.from): P[][] {
   if (m.kind === 'santaCruz') return boxes(0.5, 1.2, [
     [-8.75, -55.8, 9.75, 0], [-8.75, 0, -1.75, 1.2], [1.75, 0, 9.75, 1.2],
   ]);
+  if (m.kind === 'santaCruzWorks') return [worksOutline.map(([x,z]) => monumentPoint(m,x,z))];
+  if (m.id === 'santa-cruz-barn') return [barnOutline(year).map(([x,z]) => monumentPoint(m,x,z))];
   if (m.kind === 'santaCruzCloister') return boxes(-22.4, -35.9, m.look?.state === 'romanesque' ? [
     [-42.4, -68.1, -35, -36.65], [-42.55, -71.8, -6.65, -64.45],
     [-35, -37.2, -7.2, -36.7], [-7.2, -64.45, -6.7, -37.2],
   ] : [
-    [-56.4, -70.1, -43.2, -35.9], [-57.8, -83.5, -8.8, -70.1],
-    [-8.8, -86.7, 13, -71.6], [-43.2, -37.2, -5.8, -36.7],
+    [-56.4, -70.1, -43.2, -35.9], [-43.2, -37.2, -5.8, -36.7],
+    // from 1888 the ranges by the garden are the house santa-cruz-works; this keeps to the inside of its walls
+    ...(year < 1888 ? [[-57.8, -83.5, -8.8, -70.1], [-8.8, -86.7, 13, -71.6]] : [[-54, -82.3, -3.2, -70.1]]) as Footprint[],
   ]);
   if (m.kind === 'santaCruzRanges') return boxes(-31.95, -4, [
     [-57.2, -36.2, -38.5 - WALK_DEPTH, -5.1], [-38.5, -36.2, -21.2, -26.4 - WALK_DEPTH],
@@ -202,12 +246,12 @@ function footprints(m: Monument, year = m.from): P[][] {
     return rings;
   }
   if (m.id === 'university-ranges') return boxes(-11.8, 2.6, [
-    [32.4, -77.4, 45.9, 2.6], [32.4, -114, 47.4, -87.6],
     [-31, -119, 1, -100.4], [1, -116.6, 36, -100.4],
     [-71, -121.2, -31, -105], [-71, -89.6, -31, -62.4],
     [-71, -105, -55, -89.6], [-43.4, -105, -31, -89.6],
-  ]);
-  if (m.id === 'porta-ferrea') return boxes(0, 0, [[-5.2, -13, -1.9, 0], [1.9, -13, 5.2, 0]]);
+  ]).concat([eastFootprints().wing, eastFootprints().pavilion].map(r => r.map(([x, z]) => monumentPoint(m, x + 11.8, z - 2.6))));
+  // its own frame looks to the street from (45.4, -82.5) of the palace's
+  if (m.id === 'porta-ferrea') return eastFootprints().jambs.map(r => r.map(([x, z]) => monumentPoint(m, -82.5 - z, x - 45.4)));
   if (m.id === 'manuel-palace') return boxes(-1.9, 3.4, [
     [-43, -10, -5, 0], [6.4, -13, 32, -2], [15, -84, 38, -12], [-9, -84, 22, -69],
   ]);
@@ -237,7 +281,7 @@ const wallAway = (x: number, z: number, wall: Wall) => {
 const SQUARE = 24;
 const squareOf = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
 
-type Terrace = { replace?:boolean; ring: P[]; height: number; slope?: (x: number,z: number) => number };
+type Terrace = { replace?:boolean; ring: P[]; height: number; slope?: (x: number,z: number,land?: number | null) => number };
 
 /** The volumes of one year. */
 export class Solids {
@@ -287,6 +331,15 @@ export class Solids {
   constructor(town: Pick<Town, 'houses' | 'monuments' | 'walls'> & { year?: number }) {
     const terraces: Terrace[] = [];
     for (const h of town.houses) {
+      if (isFootbridge(h, town.year ?? 2026)) { this.add({ ring: houseRing(h), low: FOOTBRIDGE.low, high: FOOTBRIDGE.top, full: FOOTBRIDGE.top, passage: true, house: h }); continue; }
+      const under = undercroftOf(h, town.year ?? 2026);
+      if (under) {
+        const { standing, over, ceiling, floor } = undercroftSolids(h, under), roof = (h.lidar ?? h.front?.profile)?.ridge ?? h.floor + h.floors * 3.3 + 1.5;
+        for (const ring of standing) this.add({ ring, low: h.foot - 1, high: roof + 1.5, full: roof, house: h });
+        if (floor !== undefined) this.add({ ring: over, low: h.foot - 1, high: floor + .35, full: floor, house: h });
+        this.add({ ring: over, low: ceiling, high: roof + 1.5, full: roof, passage: true, clearance: .05, house: h });
+        continue;
+      }
       if (h.podium != null) {
         this.add({ ring: houseRing(h), low: h.foot - 1, high: h.podium + .35, full: h.podium, house: h });
         for (const t of h.towers ?? []) {
@@ -303,6 +356,33 @@ export class Solids {
       const profile = h.lidar ?? (h.front?.profile?.fullDepth ? h.front.profile : undefined);
       const high = profile ? Math.max(profile.ridge, h.front?.roundBay?.peak ?? 0, h.front?.atticWing?.ridge ?? 0) + 1.5
         : h.floor + h.floors * 4.2 + 6;
+      if(isVilaMarini(h,town.year??2026)) for(const s of mariniSolids(h))
+        this.add({ring:s.ring,low:s.low,high:s.high,full:s.high,house:h,clearance:.1});
+      if(town.year===2026 && isMercadoLanding(h)){
+        // An open canopy: one walks about under it, round the glass of the pit and the stair.
+        const w=mercadoWalk(h);
+        for(const ring of w.floors)terraces.push({ring,height:w.level,replace:true});
+        for(const ring of w.solids)this.add({ring,low:w.low,high:w.high,full:w.high,house:h,clearance:.1});
+        this.add({ring:w.canopy,low:w.soffit,high:w.soffit+.6,full:w.soffit+.3,passage:true,clearance:.05});
+        continue;
+      }
+      if(isForno534Open(h,town.year??2026)) continue;
+      // The hotel canopy hangs from the wall across the street: one walks under it.
+      if(isHotelCanopy(h,town.year??2026)){ this.add({ring:h.outline!,low:h.floor+3.2,high:h.floor+4.2,full:h.floor+4.1,house:h,passage:true,clearance:.05}); continue; }
+      if(isWaterTower(h,town.year??2026)){
+        // An open frame: one passes between the posts, under the deck.
+        const w=waterTowerSolids();
+        for(const ring of w.posts)this.add({ring,low:h.foot-1,high:w.top,full:w.top,house:h,clearance:.1});
+        this.add({ring:w.deck,low:w.soffit,high:w.top+1.5,full:w.top,house:h,passage:true,clearance:.05});
+        continue;
+      }
+      if(h.seed===CORREIOS && (town.year??2026)>=1701 && h.outline?.length===4){
+        // One walks through the gate into the court.
+        for(const f of correiosFloors())terraces.push(f);
+        for(const ring of correiosWalls())this.add({ring,low:h.foot-1,high,full:profile?.eaves??h.floor+h.floors*3.3+1.5,house:h,clearance:.2});
+        this.add({ring:[...PASSAGE],low:CEILING,high,full:CEILING,passage:true,clearance:.05});
+        continue;
+      }
       const route=!h.profile && town.year===2026?privatePlan(h):undefined;
       if(route){
         terraces.push({ring:route.court,height:route.level,replace:true});
@@ -367,10 +447,6 @@ export class Solids {
         for (const step of gateTreads)
           terraces.push({ring:inPalace(gateBox(-step.w,step.w,0,step.d)),height:m.floor+step.y});
       }
-      if(m.kind==='jeronimoDormitory') this.add({
-        ring:monumentRing(m,dormitoryOverlap),low:m.floor+4.55,high:m.floor+m.size[2]+1,
-        full:m.floor+10,passage:true,clearance:.28,
-      });
       const clip = terrainLevels.find(a=>a.id===m.id && (town.year??m.from)>=a.from && (town.year??m.from)<a.to && a.x===m.at[0] && a.z===m.at[1] && a.floor===m.floor && a.turn===m.turn);
       if (clip) this.courts.push(clip);
       if (clip && m.id==='casa-dos-melos-east') {
@@ -384,13 +460,17 @@ export class Solids {
       if (m.id==='se-velha') {
         const year = town.year ?? m.from;
         if(year<1600||year>=1933)this.stairEnds={m,year};
-        if(year<1498)this.earlyPorch=m;
+        if(year<1498) {
+          this.earlyPorch=m;
+          for(let i=0;i<22;i++)this.add({a:monumentPoint(m,-3.26,i?.84+.36*i:0),b:monumentPoint(m,-3.26,1.2+.36*i),half:PORCH_PARAPET.thick/2,/* as high as the eye: nobody walks over it */clearance:BODY,
+            top:SE_SILL-.21*i+EYE+.3,tall:5,gates:[],arches:false,spans:null});
+        }
         else if(year<1933){
-          // The terrace belongs to the cathedral frame (64.50 - 1.10).
+          // The terrace belongs to the cathedral frame (1.10 under its sill).
           // Its own low envelope is deliberately excluded from roofs.
           const end=year<1600?6.3:9.8;
-          terraces.push({ring:monumentRing(m,[-16.9,-21,6.2,end]),height:63.4});
-          terraces.push({ring:monumentRing(m,[-16.55,-21.43,-10.3,-21]),height:63.24});
+          terraces.push({ring:monumentRing(m,[-16.9,-21,6.2,end]),height:SE_TERRACE});
+          terraces.push({ring:monumentRing(m,[-16.55,-21.43,-10.3,-21]),height:SE_TERRACE-.16});
           this.forecourt={church:m,year};
           const rail=(box:Footprint)=>this.add({ring:monumentRing(m,box),low:62.9,high:64.35,full:64.35,clearance:.24});
           rail([-16.9,-21,-16.55,end]);rail([5.85,3.3,6.2,end]);
@@ -402,11 +482,11 @@ export class Solids {
         }
         const steps=year>=1933 ? STEPS_1934.map(([out,y])=>({half:2.35,out,y})) : year>=1498 ? terraceSteps : [];
         for(const {half,out,y} of steps)
-          terraces.push({ring:monumentRing(m,[-half,year>=1498 && year<1933 && half>3.47 ? -2.4 : -.05,half,out]),height:64.5+y});
+          terraces.push({ring:monumentRing(m,[-half,year>=1498 && year<1933 && half>3.47 ? -2.4 : -.05,half,out]),height:SE_SILL+y});
       }
       if (m.id === 'via-latina') for (let i=-2;i<10;i++) {
         const r=5.8-i*.32;
-        const ring=Array.from({length:17},(_,j)=>monumentPoint(m,-2+r*Math.cos(j*Math.PI/16),-.2+r*Math.sin(j*Math.PI/16)));
+        const ring=Array.from({length:17},(_,j)=>monumentPoint(m,VIA_LATINA.cx+r*Math.cos(j*Math.PI/16),-.2+r*Math.sin(j*Math.PI/16)));
         terraces.push({ring,height:m.floor+.17*(i+1)});
       }
       // The separate upper mesh is not a second copy of the ground storey.
@@ -434,6 +514,8 @@ export class Solids {
         if(year<1907)for(const box of aroundCourts(upperRoof,[{box:upperCourt,level:0}]))wall(box,9.45,11.35);
       }
       const routes = access(m.id,town.year ?? m.from);
+      if (m.id === 'se-nova' && (town.year ?? m.from) >= NOVA_CHOIR)
+        this.add({ring:monumentRing(m,NOVA_ADDED.box),low:m.floor+NOVA_ADDED.low,high:m.floor+NOVA_ADDED.high,full:m.floor+NOVA_ADDED.high,passage:true});
       if(m.id==='se-nova-sacristy'){
         const sill=m.floor+sacristySill(town.year??m.from);
         terraces.push({ring:monumentRing(m,sacristyApron),height:sill-.16},
@@ -450,7 +532,7 @@ export class Solids {
         // The south landing runs under the cloister terrace. Its ceiling
         // does not extend to the roof of the cathedral across the walk.
         const landing=m.id==='se-velha' && room.box[0]>=13;
-        const high=landing?m.floor+3.1+deck:m.floor+(isSe?deck:m.size[2]+1);
+        const high=landing?m.floor+3.4+deck:m.floor+(isSe?deck:m.size[2]+1);
         this.add({seShell,ring:monumentRing(m,room.box),low,high,full:low,passage:true,clearance:.18});
         if(room.axis!=='cut') for(const {box,level} of treads(room))
           terraces.push({ring:monumentRing(m,box),height:m.floor+level});
@@ -463,13 +545,33 @@ export class Solids {
       });
       if (m.id==='university-press') {
         const a=m.turn*RAD;
-        this.approaches.push({at:monumentPoint(m,0,1.4),dx:Math.sin(a),dz:-Math.cos(a),
-          top:m.floor+.3,half:2.2,landing:1.4});
+        this.approaches.push({at:monumentPoint(m,0,0),dx:Math.sin(a),dz:-Math.cos(a),
+          top:m.floor+.3,half:1.9,landing:1.4});
+      }
+      if (m.kind === 'postOffice') {
+        // the twelve steps to the doors, and the blocks beside them
+        const {half,up,landing,low,out,block} = POST_STAIR, y = (h: number) => m.floor+h-POST_FLOOR, a = m.turn*RAD;
+        terraces.push({ring:monumentRing(m,[-half,0,half,landing]),height:y(up)},
+          {ring:monumentRing(m,[-half,landing,half,out]),height:y(up),replace:true,slope:(px,pz) => y(up)-(up-low)*Math.max(0,Math.min(1,((px-m.at[0])*Math.sin(a)-(pz-m.at[1])*Math.cos(a)-landing)/(out-landing)))});
+        for (const s of [-1,1]) this.add({ring:monumentRing(m,[Math.min(s*half,s*block.to),0,Math.max(s*half,s*block.to),block.out]),low:m.floor-5,high:y(block.top),full:y(block.top),passage:true,clearance:.15});
       }
       if (m.id === 'santa-rita') {
         const year = town.year ?? m.from, ring = (r: P[]) => r.map(([x,z]) => monumentPoint(m,x,z));
         terraces.push({ring:ring(ritaTerrace(year)),height:m.floor+TERRACE});
         for (const r of ritaWalls(year)) this.add({ring:ring(r),low:m.floor-8,high:m.floor+TERRACE+(year<REBUILT?1.9:1.2),full:m.floor+TERRACE+(year<REBUILT?1.9:.28),passage:true,clearance:.18});
+      }
+      if (m.id === 'trindade-church') {
+        const ring = (r: P[]) => r.map(([x,z]) => monumentPoint(m,x,z)), a = m.turn*RAD;
+        const slope = (h: (x: number, z: number) => number) => (x: number, z: number) => { const e=x-m.at[0], s=z-m.at[1]; return m.floor + h(-e*Math.cos(a)-s*Math.sin(a), e*Math.sin(a)-s*Math.cos(a)); };
+        // (first the steps, then the street before them, which lies lower than the land there)
+        const paved = () => { for (const [x0,z0,x1,z1] of apronBoxes(town.year??m.from)) terraces.push({ring:ring([[x0,z0],[x1,z0],[x1,z1],[x0,z1]]),height:m.floor-1.6,replace:true,
+          slope:(x,z,land) => { const e=x-m.at[0], s=z-m.at[1]; return m.floor+apronAt(-e*Math.cos(a)-s*Math.sin(a), e*Math.sin(a)-s*Math.cos(a), (land??m.floor-1.6)-m.floor, town.year??m.from); }}); };
+        if ((town.year??m.from)<CHURCH_REBUILT) terraces.push({ring:ring(platformRing()),height:m.floor+SILL},{ring:ring(stairRing()),height:m.floor+SILL,slope:slope(stairAt),replace:true});
+        else {
+          terraces.push({ring:ring(stepsRing()),height:m.floor+CHURCH_STEPS.high,slope:slope(stepsAt),replace:true},{ring:ring(slabRing()),height:m.floor+CHURCH_STEPS.low-.02,replace:true});
+          for (const [i,r] of bedRings().entries()) this.add({ring:ring(r),low:m.floor-5,high:m.floor+Math.max(...r.map(([x,z])=>bedTop(i,x,z)))+.5,full:m.floor+Math.min(...r.map(([x,z])=>bedTop(i,x,z))),passage:true,clearance:.15});
+        }
+        paved();
       }
       if (m.id === 'trindade') {
         const ring = (r: P[]) => r.map(([x,z]) => monumentPoint(m,x,z)), wall = (r: P[], low: number, high: number, full = high) => this.add({ring:ring(r),low:m.floor+low,high:m.floor+high,full:m.floor+full,passage:true,clearance:.18});
@@ -494,7 +596,7 @@ export class Solids {
           if (plan.entrances.length === 1 && box === plan.entrances[0].box) {
             const [half,landing] = m.kind === 'artesCollege' ? [2.4,1.4] : m.id === 'se-nova-cloister' ?
               [2.6, (town.year ?? m.from) >= 1777 ? 1 : 2.4] : [1.9,m.kind === 'jeronimoHouse' ? 1 : 1.1];
-            this.approaches.push({at:m.at, dx, dz, top:height, half, landing, apron:m.kind==='college'||m.kind==='jeronimoHouse'?collegeApron(m.id):0});
+            this.approaches.push({at:m.kind==='jeronimoHouse'?monumentPoint(m,0,JERONIMO_FACE):m.at, dx, dz, top:height, half, landing, apron:m.kind==='college'||m.kind==='jeronimoHouse'?collegeApron(m.id):0});
           }
           if (isSe && Number.isFinite(ceiling)){
             for(const strip of aroundCourts(box,shafts))this.add({ring:monumentRing(m,strip),low:m.floor+ceiling,high:m.floor+deck,full:m.floor+ceiling,passage:true,clearance:0});
@@ -509,6 +611,13 @@ export class Solids {
       if (m.id === 'artes' && town.year === 1660) {
         this.add({ ring: monumentRing(m, [-52.55, -67.94, -38, -64.06]), low: m.floor - 5, high: m.floor - 0.35, full: m.floor - 1.32, passage: true });
       }
+      // The terraces and flights before São Sebastião stand up to 3 m over the smooth relief; the porch of Santa Comba has its own floor.
+      if (m.kind === 'sebastiaoChapel' && m.look?.stair) for (const { ring, y } of [...SEBASTIAO_BEDS, ...SEBASTIAO_STEPS])
+        terraces.push({ ring: ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + y });
+      if (m.kind === 'combaChapel') for (const box of [[-2.55, 0, 2.55, 1.64], [-0.85, 1.64, 2.55, 3]] as Footprint[]) terraces.push({ ring: monumentRing(m, box), height: m.floor });
+      if (m.kind === 'forumCoimbra') terraces.push(...FORUM_FLOORS);
+      if (m.kind === 'joseTerrace') for (const f of JOSE_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
+      if (m.kind === 'ilhaGarden') for (const f of GARDEN_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
       // madeGround draws an earth lid 2 cm above its datum, not a roof.
       if (m.kind === 'madeGround' || m.kind === 'corpoApron') terraces.push({ ring: monumentRing(m), height: m.floor + 0.02 });
       else if (m.kind === 'alegriaArch' || m.kind === 'bridgeGate' || m.kind === 'archHouse') {
@@ -547,6 +656,11 @@ export class Solids {
         const footing=m.id==='joanina' ? -Infinity : m.id==='trindade' ? m.floor+CLOISTER-3 : m.floor-2;
         for (const ring of footprints(m, town.year)) this.add({ seShell, ring, low: footing, high, full: m.floor + m.size[2] * 0.6, stair: m.kind === 'wallStair', surface: walkableTop(m),
           clearance: routes.length || plan || m.id==='university-press' || m.id==='se-velha' || ['santaCruz','santaCruzCloister','santaCruzRanges'].includes(m.kind) ? .36 : undefined });
+        // The yard before the church and the stairs up to it.
+        if (m.id === 'marianos') this.add({ ring: monumentRing(m, YARD_RING), low: footing, high: m.floor + 3.05, full: footing, stair: true, surface: (x, z) => {
+          const t = m.turn * RAD, dx = x - m.at[0], dz = z - m.at[1];
+          return m.floor + yardAt(-Math.cos(t) * dx - Math.sin(t) * dz, Math.sin(t) * dx - Math.cos(t) * dz);
+        } });
         const centre = m.kind === 'santaCruz' ? [.5,1.2] : m.kind === 'santaCruzCloister' ? [-22.4,-35.9] :
           m.kind === 'santaCruzRanges' ? [-31.95,-4] : null;
         if (centre) {
@@ -674,7 +788,7 @@ export class Solids {
     }
     for (const w of town.walls) {
       const line = lineOf(w), top = w.level == null ? null : (typeof w.level === 'number' ? w.level : Math.max(...w.level)) + 0.4;
-      const arches = w.kind === 'aqueduct', path = arches ? pathOf(w.line) : null, spans = path && (spansOf(w, path)?.map((o): Span => { const m = path.spot((o.a + o.b) / 2); return { at: [m.x, m.z], along: [m.tx, m.tz], half: (o.b - o.a) / 2, crown: o.crown + 0.4, slant: o.slant ?? 0 }; }) ?? null);
+      const gates = w.gates.filter((g) => !g.shut), arches = w.kind === 'aqueduct', path = arches ? pathOf(w.line) : null, spans = path && (spansOf(w, path)?.map((o): Span => { const m = path.spot((o.a + o.b) / 2); return { at: [m.x, m.z], along: [m.tx, m.tz], half: (o.b - o.a) / 2, crown: o.crown + 0.4, slant: o.slant ?? 0 }; }) ?? null);
       const clearance = w.kind === 'castle' ? 0.35 : BODY;
       for (let i = 1; i < line.length; i++) {
         const a = line[i - 1], b = line[i];
@@ -685,8 +799,8 @@ export class Solids {
           const p = (k: number): P => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
           const h0 = w.level[i - 1], h1 = w.level[i], rise = (h1 - h0) / n;
           for (let k = 0; k < n; k++) this.add({ a: p(k), b: p(k + 1), half: w.thick / 2, clearance,
-            top: h0 + k * rise + Math.max(0, rise) + .4, tall: w.height + .4, gates: w.gates, arches, spans });
-        } else this.add({ a, b, half: w.thick / 2, clearance, top, tall: w.height + .4, gates: w.gates, arches, spans });
+            top: h0 + k * rise + Math.max(0, rise) + .4, tall: w.height + .4, gates, arches, spans });
+        } else this.add({ a, b, half: w.thick / 2, clearance, top, tall: w.height + .4, gates, arches, spans });
       }
     }
     for (const t of terraces) this.index(this.floors, t, t.ring, 0);
@@ -751,7 +865,7 @@ export class Solids {
       if(u>6.2&&u<=8.8&&v>=-3.1&&v<=4.9){
         const edge=ground(...monumentPoint(m,8.8,Math.max(-1.5,Math.min(v,3.3))));
         if(edge!=null){
-          const h=63.4+(Math.min(63.38,edge+.03)-63.4)*(u-6.18)/2.62;
+          const h=SE_TERRACE+(Math.min(SE_TERRACE-.02,edge+.03)-SE_TERRACE)*(u-6.18)/2.62;
           const dist=Math.max(0,v-3.3,-1.5-v);
           const toe=dist?ground(...monumentPoint(m,u,v>3.3?4.9:-3.1)):null;
           raise(toe==null?h:h+(toe-.025-h)*dist/1.6);
@@ -759,16 +873,16 @@ export class Solids {
       }
       if(year<1600&&Math.abs(u)<3.1&&v>=6.3&&v<21){
         const i=Math.max(0,Math.ceil((v-6.6)/.36));
-        if(!i||[-3.1,0,3.1].some(p=>(ground(...monumentPoint(m,p,6.6+.36*i))??Infinity)<63.4-.21*(i-1)))raise(63.4-.21*i);
+        if(!i||[-3.1,0,3.1].some(p=>(ground(...monumentPoint(m,p,6.6+.36*i))??Infinity)<SE_TERRACE-.21*(i-1)))raise(SE_TERRACE-.21*i);
       }
       if(year>=1600&&year<1800&&u>=-12.7&&u<=13.6&&v>=2.3&&v<=20.93)
-        raise(greatFoot(u,v,63.4));
+        raise(greatFoot(u,v,SE_TERRACE));
       if(year>=1600&&year<1800&&v>=9.8&&v<=13.43&&u>=-5.2&&u<=6.2){
-        const low=Math.max(greatFoot(1,13.43,63.4),Math.min(...[-2,1,4].map(p=>ground(...monumentPoint(m,p,13.43))??Infinity)));
+        const low=Math.max(greatFoot(1,13.43,SE_TERRACE),Math.min(...[-2,1,4].map(p=>ground(...monumentPoint(m,p,13.43))??Infinity)));
         if(Number.isFinite(low))for(let i=0;i<11;i++){
           const t=(v-9.75)/(.05+(i+1)*.33);
           if(t<=1 && u>=(-.9-.43*i)*(1-t)+(-.3-.2*i)*t &&
-            u<=Math.min(6.2,5.1+.25*i)*(1-t)+Math.min(6.1,4.7+.2*i)*t)raise(63.4-(63.4-low)*i/11);
+            u<=Math.min(6.2,5.1+.25*i)*(1-t)+Math.min(6.1,4.7+.2*i)*t)raise(SE_TERRACE-(SE_TERRACE-low)*i/11);
         }
       }
     }
@@ -776,13 +890,13 @@ export class Solids {
       const {m,year}=this.stairEnds, a=m.turn*Math.PI/180, c=-Math.cos(a),s=Math.sin(a);
       const u=(x-m.at[0])*c-(z-m.at[1])*s, v=(x-m.at[0])*s+(z-m.at[1])*c;
       const half=year<1498?3.4:year<1600?3.1:2.35;
-      if(Math.abs(u)>half && Math.abs(u)<=half+RETURN_RUN*(RETURN_LIMIT+1) && (v>=0 || ((year<1498 || year>=1933) && v>=-3.78)) && v<21){
+      if(porchReturns(u,year<1498) && Math.abs(u)>half && Math.abs(u)<=half+RETURN_RUN*(RETURN_LIMIT+1) && (v>=0 || ((year<1498 || year>=1933) && v>=-3.78)) && v<21){
         const edge=Math.sign(u)*half;
-        const start=year<1498?1.2:6.6, top=year<1498?64.5:63.4;
+        const start=year<1498?1.2:6.6, top=year<1498?SE_SILL:SE_TERRACE;
         const i=Math.max(1,Math.ceil((v-start)/.36));
         const k=STEPS_1934.findIndex(([d],j)=>j>0 && v<=d);
         const modern=STEPS_1934[k];
-        const d=year<1600?start+i*.36:modern?.[0], y=year<1600?top-i*.21:64.5+(modern?.[1]??0);
+        const d=year<1600?start+i*.36:modern?.[0], y=year<1600?top-i*.21:SE_SILL+(modern?.[1]??0);
         if(d!=null && (year<1498||year>=1933||v>=6.3)){
           const from=year<1600 ? (i===1?(year<1498?0:6.3):start+(i-1)*.36) : (k===1?0:STEPS_1934[k-1][0]);
           const j=v<0 ? backCourse(Math.abs(u)-half,v) : returnCourse(Math.abs(u)-half,v,from,d);
@@ -802,9 +916,9 @@ export class Solids {
         if(i>0) {
           const samples=[-3.4,0,3.4].map(u=>ground(...monumentPoint(porch,u,d)));
           if (samples.some(v=>v==null)) { ready=false; break; }
-          if (Math.min(...samples.map(v=>v!))>=64.5-.21*(i-1)) break;
+          if (Math.min(...samples.map(v=>v!))>=SE_SILL-.21*(i-1)) break;
         }
-        steps.push({ring:monumentRing(porch,[-3.4,-.05,3.4,d]),height:64.5-.21*i});
+        steps.push({ring:monumentRing(porch,[-3.4,-.05,3.4,d]),height:SE_SILL-.21*i});
       }
       if(ready) {
         this.earlyPorch=undefined;
@@ -814,7 +928,7 @@ export class Solids {
     for (const t of this.floors.get(squareOf(Math.floor(x / SQUARE), Math.floor(z / SQUARE))) ?? []) {
       if (!t.replace && land != null && land >= t.height) continue;
       if (!inRing(x, z, t.ring)) continue;
-      if (t.replace) return t.height;
+      if (t.replace) return t.slope?.(x, z, land) ?? t.height;
       land = Math.max(land ?? -Infinity, t.slope?.(x, z) ?? t.height);
     }
     if (ground && this.castleStair) {

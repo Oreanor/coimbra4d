@@ -1,5 +1,8 @@
 # Rua Eduardo Coelho · 2026 · №27
 
+31.12.2026, №402: [цвет стен по снимкам 2025 года](walls.md).
+
+
 ## Перед исправлением · 30.12.2026 · v4
 
 В свежем поиске по названию улицы в библиотеке найдены страницы топонимики Лоурейру, в журнале исторические привязки Almoxarife. Они не устанавливают состояние 2026. Сведены [панорамные описи и границы съёмки](../../../next/codex-centre/seen/rua-eduardo-coelho.json), [CMC 2021](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2021/MapServer), [CMC 2024](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2024/MapServer), [DGT LO-174361](https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/), смежные профили [двора Luz](../../../data-in/luz-court-2026.json). Уличную съёмку нельзя переносить через поворот у Freiria.

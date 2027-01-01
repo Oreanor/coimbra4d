@@ -307,7 +307,7 @@ function wands(s: Species, rnd: () => number, b: Builder, cell: number, level: n
 function palm(s: Species, rnd: () => number, b: Builder, cell: number, level: number, lean: number) {
   const h = s.height, w = h * s.spread / 2, low = h * s.from, head: V = [0, low + 0.2, 0], steps = [6, 3, 1, 1][level];
   const round = (p: V): V => unit([p[0], p[1] - low + w * 0.55, p[2]]), bend = rnd() - 0.5;
-  if (level < 4) b.limb(Array.from({ length: steps + 1 }, (_, i): V => [bend * 0.5 * Math.sin(i / steps * 3.14), -0.35 + (low + 0.65) * i / steps, 0]), (i) => h * (0.034 + 0.012 * Math.exp(-i * 1.6) + (i === steps ? 0.006 : 0)), [9, 6, 4, 3][level], BARK_CELLS.plates, (i) => 0.62 - 0.2 * i / steps);
+  if (level < 4) b.limb(Array.from({ length: steps + 1 }, (_, i): V => [bend * 0.5 * Math.sin(i / steps * 3.14), -0.35 + (low + 0.65) * i / steps, 0]), (i) => h * ((s.stem ?? 0.034) + 0.012 * Math.exp(-i * 1.6) + (i === steps ? 0.006 : 0)), [9, 6, 4, 3][level], BARK_CELLS.plates, (i) => 0.62 - 0.2 * i / steps);
   if (level > 2) { b.lump([0, low + w * 0.12, 0], [w * 0.9, w * 0.56, w * 0.9], 0, 0.3, rnd, (n) => 0.42 + 0.34 * n[1], (n) => unit([n[0], n[1] + 0.4, n[2]]), cell); return b.shape; }
   for (let i = 0, n = [40, 22, 12][level]; i < n; i++) {
     const t = (i + 0.5) / n, a = i * 2.39996 + rnd() * 0.4, up = 1.35 - 1.75 * t ** 0.8, c = Math.cos(a), q = Math.sin(a), long = w * (0.86 + 0.34 * Math.sin(t * 3.14)) * (0.92 + 0.16 * rnd());

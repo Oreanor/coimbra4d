@@ -22,6 +22,7 @@
     "city": "node scripts/city.ts",
     "dev": "next dev --port 3100",
     "status": "node --experimental-strip-types sites/catalog/status/build.mjs",
+    "centre": "node --no-warnings --experimental-strip-types sites/coimbra-timeline/next/codex-centre/progress.mjs",
     "prebuild": "npm run status",
     "build": "next build",
     "build:fast": "node scripts/heavy.mjs -- npm run build:raw",
@@ -35,10 +36,14 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/heavy.mjs --each=0.35 --most=6 -- node --experimental-strip-types --test --test-concurrency={jobs} \"tests/*.test.ts\" \"tests/*.test.mjs\"",
     "test:coverage": "node scripts/heavy.mjs --each=0.35 --most=6 -- node node_modules/c8/bin/c8.js npm test",
+    "types": "node scripts/types.mjs",
     "test:near": "node --experimental-strip-types scripts/testNear.mjs",
     "queue": "node scripts/heavy.mjs --status",
     "houses": "node scripts/heavy.mjs --need=1.5 -- node --experimental-strip-types scripts/town/houseChecks.mjs",
     "house": "node --experimental-strip-types scripts/town/housePacket.mjs",
+    "seams": "node --experimental-strip-types scripts/town/seams.mjs",
+    "alive": "node --experimental-strip-types --no-warnings scripts/town/alive.mjs",
+    "joins": "node --experimental-strip-types sites/coimbra-timeline/review/check-opening-joins.mjs",
     "land": "node --experimental-strip-types scripts/all.mjs"
   },
   "dependencies": {

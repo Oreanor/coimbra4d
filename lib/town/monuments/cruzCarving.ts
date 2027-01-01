@@ -126,22 +126,9 @@ export function canopy(kit: MeshKit, x: number, y0: number, z: number, r: number
   for (let k = 0; k < 4; k++) { const a = (k - 0.5) * Math.PI / 3, f = facade(kit, x + Math.cos(a) * r * 0.72, z + Math.sin(a) * r * 0.72, Math.cos(a), Math.sin(a)); roll(f, [[-r * 0.42, y0], [0, y0 + h * 0.34], [r * 0.42, y0]], r * 0.2, 0, r * 0.26); knob(kit, x + Math.cos(a) * r * 0.5, y0 + h * 0.62, z + Math.sin(a) * r * 0.5, r * 0.17, h * 0.08); }
 }
 
-export type Hat = 'none' | 'mitre' | 'tiara' | 'hood' | 'cap' | 'veil';
-/** A robed figure `h` tall: folds to its feet, shoulders, arms before it, head and what it wears; a mass, not a portrait. */
-export function saint(kit: MeshKit, x: number, y: number, z: number, h: number, near: boolean, face = 0, hat: Hat = 'none', holds: 'book' | 'harp' | 'none' = 'book') {
-  const m = (r: readonly number[]): Ring => [r[0] * h, r[1] * h, r[2] * h, (r[3] ?? 0) * h, r[4]] as const, c = Math.cos(face), s = Math.sin(face), at = (u: number, v: number, w: number) => v3(x + (u * c + w * s) * h, y + v * h, z + (-u * s + w * c) * h);
-  if (!near) { body(kit, x, z, y, [[0, 0.16, 0.13], [0.5, 0.13, 0.11], [0.76, 0.17, 0.1], [0.84, 0.05, 0.05], [0.92, 0.065, 0.065], [1, 0, 0]].map(m), 5, face); return; }
-  body(kit, x, z, y, [[0, 0.17, 0.13, 0, 0.24], [0.12, 0.165, 0.125, 0, 0.26], [0.42, 0.14, 0.12, 0.01, 0.22], [0.6, 0.145, 0.11, 0, 0.12], [0.74, 0.175, 0.105], [0.81, 0.13, 0.085], [0.835, 0.05, 0.05], [0.855, 0.046, 0.05, 0.01]].map(m), 10, face);
-  body(kit, x, z, y, [[0.845, 0.03, 0.035, 0.012], [0.875, 0.058, 0.064, 0.012], [0.93, 0.062, 0.068, 0.012], [0.985, 0.036, 0.04, 0.005], [1, 0, 0]].map(m), 6, face, Math.PI / 6);
-  for (const t of [-1, 1]) { const [p, q, r] = [at(t * 0.155, 0.74, 0), at(t * 0.18, 0.56, 0.06), at(t * 0.05, t < 0 ? 0.57 : 0.63, 0.15)]; kit.beam(p, q, h * 0.085, h * 0.085, v3(s, 0, c)); kit.beam(q, r, h * 0.07, h * 0.08, UP, [true, true]); }
-  // the fall of the cloak across the body
-  { const f = facade(kit, x, z, s, c); roll(f, [[-0.12 * h, y + 0.7 * h], [-0.03 * h, y + 0.5 * h], [0.07 * h, y + 0.3 * h], [0.1 * h, y + 0.05 * h]], h * 0.1, h * 0.07, h * 0.135); if (holds === 'book') f.block(-0.055 * h, 0.05 * h, y + 0.56 * h, y + 0.67 * h, 0.09 * h, 0.17 * h); }
-  if (holds === 'harp') { const f = facade(kit, x + c * h * 0.17, z - s * h * 0.17, s, c); roll(f, [[-0.04 * h, y + 0.3 * h], [0.05 * h, y + 0.34 * h], [0.06 * h, y + 0.52 * h], [-0.03 * h, y + 0.5 * h], [-0.04 * h, y + 0.3 * h]], h * 0.03, 0.02 * h, 0.07 * h); }
-  const top: Record<Hat, readonly number[][]> = {
-    none: [], mitre: [[0.95, 0.066, 0.066, 0.01], [1.02, 0.074, 0.05, 0.01], [1.1, 0.012, 0.012, 0.01]], tiara: [[0.95, 0.066, 0.066, 0.01], [1.0, 0.072, 0.072, 0.01], [1.07, 0.056, 0.056, 0.01], [1.13, 0.012, 0.012, 0.01]],
-    hood: [[0.82, 0.13, 0.1], [0.9, 0.09, 0.085, -0.01], [0.98, 0.075, 0.08, -0.005], [1.02, 0.02, 0.03]], cap: [[0.95, 0.075, 0.08, 0.01], [0.98, 0.07, 0.075, 0.01], [1.05, 0.02, 0.02]], veil: [[0.78, 0.12, 0.085, -0.02], [0.9, 0.08, 0.075, -0.018], [0.98, 0.066, 0.07, -0.01], [1.02, 0.01, 0.01]],
-  };
-  if (top[hat].length) body(kit, x, z, y, top[hat].map(m), 6, face);
+/** The mass of a standing figure for the distance; the figures themselves are carved in cruzFigures.ts. */
+export function saint(kit: MeshKit, x: number, y: number, z: number, h: number, face = 0) {
+  body(kit, x, z, y, [[0, 0.16, 0.13], [0.5, 0.13, 0.11], [0.76, 0.17, 0.1], [0.84, 0.05, 0.05], [0.92, 0.065, 0.065], [1, 0, 0]].map(([v, a, b]): Ring => [v * h, a * h, b * h]), 5, face);
 }
 /** A shield on a wall: `w` across, `h` high, its top at `y`; pointed below, or an oval in leafwork. */
 export function shield(f: Facade, u: number, y: number, w: number, h: number, d0: number, d1: number) {

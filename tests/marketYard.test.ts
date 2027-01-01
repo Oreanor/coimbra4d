@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { Raycaster, Vector3, Mesh, MeshBasicMaterial, DoubleSide } from 'three';
+import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
+import type { Monument, P, Street } from '../lib/town/city.ts';
+import { LEVELS } from '../lib/town/monuments/marketYard.ts';
+import { MONUMENTS } from '../lib/town/monuments/index.ts';
+
+// The market between 1930 and 2000: the archive's plan with its section (Albuquerque 2020, fig. 53), the photograph from the post office (fig. 52), the town plan of 1932-34 and an air photograph of about 1936 (alta-316). Ticket 1101; dossier: sites/coimbra-timeline/dossiers/market-1101/README.md
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../${f}.json`, import.meta.url), 'utf8')), all = read('data/monuments') as Monument[], item = (id: string) => all.find((m) => m.id === id)!;
+const M = 0.12966, place = (u: number, v: number): P => [(v - 447) * M, (201 - u) * M];
+const made = (id: string, detail: 0 | 1 | 2) => { const kit = new MeshKit(), it = item(id); MONUMENTS[it.kind](kit, it, () => -0.4, detail, it.from); return [...kit.finish()]; };
+/** the first thing under the sky at a point of the plan: how high, of what */
+const roofs = (id: string) => { const parts = made(id, 0).map(([name, g]) => { const m = new Mesh(g, new MeshBasicMaterial({ side: DoubleSide })); m.name = name; m.updateMatrixWorld(); return m; }), ray = new Raycaster(); return (u: number, v: number) => { const [x, z] = place(u, v); ray.set(new Vector3(x, 60, z), new Vector3(0, -1, 0)); const hit = ray.intersectObjects(parts)[0]; return hit ? { y: hit.point.y, of: hit.object.name } : { y: -Infinity, of: '' }; }; };
+
+test('the market has one look at a time, and the concrete halls come after the air photograph', () => {
+  const own = all.filter((m) => m.kind === 'market' && m.id !== 'market-fish').sort((a, b) => a.from - b.from);
+  assert.deepEqual(own.map((m) => m.id), ['market-old', 'market-rows-1930', 'market-halls-1940', 'market']);
+  for (let i = 1; i < own.length; i++) assert.ok(own[i - 1].to! <= own[i].from);
+  assert.ok(item('market-rows-1930').from < 1934 && item('market-rows-1930').to! > 1936); assert.ok(item('market-halls-1940').from < 1960);
+});
+test('the halls are where the plan has them and as high as the section and the photograph give', () => {
+  const at = roofs('market-halls-1940');
+  for (const [u, v, low, high, of, what] of [[320, 371, 4.7, 5.4, 'white', 'ridge of the western hall'], [320, 325, 3.4, 3.7, 'lead', 'its side roof'], [320, 308, 3.7, 4, 'lead', 'its turned-up edge'], [826, 371, 5, 5.8, 'white', 'ridge of the eastern hall'], [500, 262, 3, 4, 'tileOld', 'stalls along the street'],
+    [700, 560, LEVELS.gallery + 2.8, LEVELS.gallery + 4.4, 'tileOld', 'roof over the gallery'], [700, 615, LEVELS.terrace + 2.7, LEVELS.terrace + 3.8, 'tileOld', 'stalls on the terrace'], [700, 590, LEVELS.terrace - 0.1, LEVELS.terrace + 0.1, 'paving', 'the terrace'], [953, 610, LEVELS.terrace + 2.5, LEVELS.terrace + 4.1, 'tileOld', 'a booth there'],
+    [1063, 660, LEVELS.terrace - 0.05, LEVELS.terrace + 0.1, 'paving', 'the landing of the stairs on the terrace'], [600, 740, LEVELS.terrace + 7, LEVELS.terrace + 7.3, 'paving', 'the way over its wall'], [765, 700, LEVELS.terrace + 5, LEVELS.terrace + 5.5, 'paving', 'the same, where it climbs'], [540, 710, LEVELS.terrace + 10, LEVELS.terrace + 11.2, 'tileOld', 'the house on its upper end'],
+    [1063, 470, 7.5, 8.2, '', 'the narrow building'], [284, 508, 3.5, 5, 'tileOld', 'the house in the corner'], [700, 480, -0.05, 0.1, 'settsDark', 'the yard'], [830, 480, LEVELS.middle - 0.05, LEVELS.middle + 0.1, 'settsDark', 'the yard, one flight up'], [1000, 480, LEVELS.east - 0.05, LEVELS.east + 0.1, 'settsDark', 'the yard, two flights up']] as const) {
+    const r = at(u, v); assert.ok(r.y >= low && r.y <= high, `${what}: ${r.y.toFixed(2)}, should be ${low}-${high}`); if (of) assert.equal(r.of, of, what);
+  }
+});
+test('before them stand three narrow rows and the old halls, and the slope in the west is free', () => {
+  const at = roofs('market-rows-1930');
+  for (const u of [330, 580]) { for (const v of [341, 396, 436]) assert.ok(at(u, v).y > 3 && at(u, v).y < 4 && at(u, v).of === 'tileOld', `row at ${u}, ${v}`); assert.ok(at(u, 508).y > 5.5, `old hall at ${u}`); }
+  for (const [u, v] of [[457, 400], [580, 368], [850, 400]]) assert.ok(at(u, v).y < 0.6, `open yard at ${u}, ${v}`);
+  // no range of shops yet: the bank under the terrace is bare, and west of it are the trees
+  for (const [u, v] of [[700, 560], [400, 560], [400, 620], [400, 670]]) assert.equal(at(u, v).of, '', `slope at ${u}, ${v}`);
+  assert.ok(Math.abs(at(765, 700).y - LEVELS.terrace - 5.2) < 0.3, 'the way over the terrace'); assert.ok(at(500, 706).y > LEVELS.terrace + 10, 'the low house of the sheet'); assert.equal(at(610, 720).of, 'paving', 'the longer one is not there yet');
+  for (const u of [600, 860]) assert.ok(at(u, 616).y > LEVELS.terrace + 3, `roof of the terrace at ${u}`);
+  for (const [u, v] of [[165, 428], [158, 484]]) assert.equal(at(u, v).of, '', 'the trees stand before the wall');
+});
+test('the plan lies right between the two buildings that still stand', () => {
+  const it = item('market-halls-1940'), a = it.turn * Math.PI / 180, world = (u: number, v: number): P => { const [x, z] = place(u, v); return [it.at[0] - x * Math.cos(a) + z * Math.sin(a), it.at[1] - x * Math.sin(a) - z * Math.cos(a)]; };
+  // corners read off the plan of 1960 and put right by the post office, the Manga and the fish hall
+  for (const [u, v, x, z, what] of [[204, 251, -122, -274.5, 'north-western corner'], [203, 385, -118.7, -256.5, 'southern pier of the gate'], [671, 306, -61.4, -280.5, 'north-eastern corner of the hall'], [671, 437, -57.7, -261.2, 'south-eastern corner of the hall'], [953, 610, -18.4, -247.9, 'booth']] as const) { const p = world(u, v); assert.ok(Math.hypot(p[0] - x, p[1] - z) < 2, `${what}: ${p.map((q) => q.toFixed(1))}, on the plan ${x}, ${z}`); }
+  const hall = item('market-fish'), h = hall.turn * Math.PI / 180, face = [hall.at[0] - Math.sin(h) * hall.size[1], hall.at[1] + Math.cos(h) * hall.size[1]], p = world(1096, 540); assert.ok((face[0] - p[0]) * Math.sin(h) - (face[1] - p[1]) * Math.cos(h) > -0.6, 'the walk ends at the fish hall');
+});
+test('both looks keep to their plot, stand on their floor and stay within the budget', () => {
+  for (const id of ['market-rows-1930', 'market-halls-1940']) for (const [detail, most] of [[0, 8600], [1, 4200], [2, 1500]] as const) {
+    const it = item(id), a = it.turn * Math.PI / 180, own = it.outline!.map(([x, z]) => [-(x - it.at[0]) * Math.cos(a) - (z - it.at[1]) * Math.sin(a), (x - it.at[0]) * Math.sin(a) - (z - it.at[1]) * Math.cos(a)]), lo = [0, 1].map((k) => Math.min(...own.map((q) => q[k]))), hi = [0, 1].map((k) => Math.max(...own.map((q) => q[k]))), box = [Infinity, -Infinity, Infinity, -Infinity, -Infinity]; let n = 0;
+    for (const [, g] of made(id, detail)) { const p = g.getAttribute('position'); n += p.count / 3; for (let i = 0; i < p.count; i++) { assert.ok(Number.isFinite(p.getX(i) + p.getY(i) + p.getZ(i))); box[0] = Math.min(box[0], p.getX(i)); box[1] = Math.max(box[1], p.getX(i)); box[2] = Math.min(box[2], p.getZ(i)); box[3] = Math.max(box[3], p.getZ(i)); box[4] = Math.max(box[4], p.getY(i)); } }
+    assert.ok(n < most, `${id} at detail ${detail}: ${n} triangles`); assert.ok(box[0] > lo[0] - 1 && box[1] < hi[0] + 1 && box[2] > lo[1] - 1 && box[3] < hi[1] + 4.5, `${id}: ${box.map((q) => q.toFixed(1))}`); assert.ok(box[4] < 24);
+  }
+});
+test('the relief has the yard, its steps and the terrace under them', () => {
+  const { laid } = read('scripts/old/levels') as { laid: { what: string; years: number[]; source: string; heights: number[][] }[] }, mine = laid.filter((l) => l.source === 'market1930');
+  for (const year of [1934, 1960]) {
+    const now = mine.filter((l) => l.years[0] <= year && year <= l.years[1]), top = (w: string) => now.filter((l) => l.what.includes(w)).map((l) => l.heights[0][2] - 29.4);
+    assert.equal(now.length, 8, String(year)); assert.deepEqual(top('western yard'), [0]);
+    // the terrace is a slab: the coarse land keeps well under it; the way over its wall lies on the land
+    assert.equal(top('under the fruit terrace').length, 1); assert.ok(top('under the fruit terrace')[0] < LEVELS.terrace - 4);
+    assert.equal(top('The way that climbs').length, 1); assert.ok(Math.abs(top('The way that climbs')[0] - LEVELS.terrace - 7) < 0.3);
+  }
+});
+test('the square before the gate ends at the wall, and the trees of the sheet stand in the open', () => {
+  const streets = read('data/streets') as Street[] | { streets: Street[] }, s = (Array.isArray(streets) ? streets : streets.streets).find((q) => q.id === 'largo-do-mercado-1930')!;
+  const inside = ([x, z]: P, ring: readonly P[]) => ring.reduce((is, [ax, az], i) => { const [bx, bz] = ring[(i + 1) % ring.length]; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !is : is; }, false);
+  for (const p of s.line) assert.ok(!inside(p, item('market-halls-1940').outline!), `${p} is inside the yard`);
+  const greens = read('data/greens') as { id: string; from?: number; to?: number; at?: P[] }[], own = greens.filter((q) => /^market-(gate|slope)/.test(q.id)); assert.equal(own.length, 3);
+  for (const q of own) for (const p of q.at!) assert.ok(!inside(p, item('market-rows-1930').outline!), `${q.id}: ${p} is inside the market`);
+  assert.ok(!inside(greens.find((q) => q.id === 'market-gate-tree')!.at![0], item('market-halls-1940').outline!));
+});

@@ -178,7 +178,7 @@ export function loucaPlot(h:House):House {
   if (h.seed===1930121866 && old?.eaves===23.62 && !old.measured && JSON.stringify(r)==='[[-465,-122.9],[-471.4,-120.2],[-469.1,-112.9],[-462.7,-114.2]]') {
     // Keep the garage lintel above the gate, behind the straight screen wall.
     return measured(22.84,24.14,{slopes:[[.08345,.32216,22.17],[-.07518,-.37816,26.31362],[0,0,22.84]],
-      groups:[[0,1],[2]],finish:'gravel'},[{edge:2,start:0,end:6.7,top:27.66}],{...f,roof:'eaves',frontParapet:.78});
+      groups:[[0,1],[2]]},[{edge:2,start:0,end:6.7,top:27.66}],{...f,roof:'eaves',frontParapet:.78});
   }
   if (h.seed===1534005021 && old?.measured && !old.measured.roof.caps && JSON.stringify(r)==='[[-461.4,-114.2],[-469.1,-112.9],[-467.3,-104.2],[-450.9,-109.7],[-453.2,-117.4]]') {
     const {point}=frame(r);
@@ -207,7 +207,10 @@ export function loucaPlot(h:House):House {
     const {point}=frame(r);
     return measured(30.35,33.18,{slopes:[[-.0812,-.51448,33.11642],[.53906,-.0842,30.352]],groups:[[0,1]],
       caps:[{ring:[point(5.42,4.35),point(3.55,4.35),point(3.55,3.35),point(5.42,3.35)],
-        plane:[0,0,31.5],gable:.29,dormer:true,tiled:true}]},[{edge:2,start:0,end:6.48,top:32.8}]);
+        plane:[0,0,31.5],gable:.29,dormer:true,tiled:true},
+        // The second dormer, over the square: CMC 2024, and a laser point 0.6 m above the slope.
+        {ring:[point(2.6,.35),point(2.6,1.9),point(1.3,1.9),point(1.3,.35)],
+        plane:[0,0,31.42],gable:.28,dormer:true,tiled:true}]},[{edge:2,start:0,end:6.48,top:32.8}]);
   }
   if (h.seed===1195207101 && f.ground==='sssd' && JSON.stringify(r)==='[[-429,-140.7],[-419,-144.8],[-422.6,-153.4],[-424.4,-155.3],[-434,-152.1],[-432.2,-146.2],[-429.9,-147.1]]') {
     return measured(30.03,33.44,{slopes:[[.15737,.39286,36.05102],[-.20849,-.5085,30.02682]],groups:[[0,1]],

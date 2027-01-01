@@ -1,42 +1,42 @@
 ﻿метка	seed	сравнение_100_650	сравнение_650_1000	улица_650	улица_1000	восток_650_1000_м	юг_650_1000_м	азимут_град	ширина_м	глубина_м	тип_100	этажи_100	пол_100_м	тип_650	этажи_650	пол_650_м	тип_1000	этажи_1000	пол_1000_м
-догадка	741481443	фасад	план	decumanus-maximus-west	rua-borges-carneiro-900	-32.22	17.79	177.9	2.99	14.85	taberna	2	73.69	taberna	2	73.7	room	2	73.06
-догадка	1137204501	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-29.02	18.09	191.9	3.47	4.15	taberna	1	74.53	taberna	1	74.54	room	1	73.76
-догадка	1112185968	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-57.88	18.73	177.9	6.48	13.35	taberna	2	70.7	taberna	2	70.75	room	2	70.64
-догадка	1428777411	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-39.81	24.58	357.9	17.07	11.85	taberna	2	72.05	taberna	2	72.07	room	2	71.62
-догадка	1951221947	фасад	план	decumanus-maximus-west	rua-borges-carneiro-900	-27.85	24.98	11.9	7.01	3.6	taberna	2	75.08	taberna	1	75.1	room	1	74.36
-догадка	141511327	план	план	cardo-maximus	rua-de-sao-joao-velha-900	70.4	55.19	259.7	13.46	10.77	domus	2	93.53	domus	2	93.52	court	2	93.37
-догадка	901448413	фасад	план	roman-fernandes-tomas	rua-de-sobre-ribas-900	-224.46	-34.48	77.7	6.03	5.85	taberna	2	52.25	taberna	1	52.25	room	1	52.32
-догадка	357760110	план	план	roman-covas	rua-do-cabido-900	-23.3	-22.54	179.8	5.98	7.35	taberna	2	81.28	taberna	2	81.32	room	2	82
-догадка	346755801	план	план	roman-covas	rua-do-cabido-900	-36.02	-22.5	179.8	9.48	3.6	taberna	1	81.44	taberna	1	81.47	room	2	81.45
+догадка	741481443	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-32.22	17.79	177.9	2.99	14.85	taberna	2	73.69	taberna	2	73.7	room	2	73.05
+догадка	1137204501	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-29.02	18.09	191.9	3.47	4.15	taberna	1	74.53	taberna	1	74.54	room	1	73.75
+догадка	1112185968	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-57.88	18.73	177.9	6.48	13.35	taberna	2	70.69	taberna	2	70.75	room	2	70.64
+догадка	1428777411	план	план	decumanus-maximus-west	rua-borges-carneiro-900	-39.81	24.58	357.9	17.07	11.85	taberna	2	72.04	taberna	2	72.07	room	2	71.6
+догадка	1951221947	фасад	план	decumanus-maximus-west	rua-borges-carneiro-900	-27.85	24.98	11.9	7.01	3.6	taberna	2	75.1	taberna	1	75.1	room	1	74.38
+догадка	141511327	план	план	cardo-maximus	rua-de-sao-joao-velha-900	70.4	55.19	259.7	13.46	10.77	domus	2	93.52	domus	2	93.52	court	2	93.38
+догадка	901448413	фасад	план	roman-fernandes-tomas	rua-de-sobre-ribas-900	-224.46	-34.48	77.7	6.03	5.85	taberna	2	52.25	taberna	1	52.25	room	1	52.33
+догадка	357760110	план	план	roman-covas	rua-do-cabido-900	-23.3	-22.54	179.8	5.98	7.35	taberna	2	81.27	taberna	2	81.32	room	2	82
+догадка	346755801	план	план	roman-covas	rua-do-cabido-900	-36.02	-22.5	179.8	9.48	3.6	taberna	1	81.43	taberna	1	81.47	room	2	81.45
 догадка	1076238114	план	план	roman-covas	rua-do-cabido-900	-72.58	-17.88	359.8	13.94	15.85	taberna	2	75.38	taberna	2	75.38	room	2	75.5
-догадка	1911826689	план	план	roman-loureiro	rua-do-loureiro-900	-120.5	-78.09	182.6	8.53	12.77	taberna	2	75.8	taberna	2	75.79	room	2	76.05
-догадка	523024023	план	план	roman-loureiro	rua-do-loureiro-900	-138.06	-71.77	15.2	8.02	10.87	taberna	1	73.16	taberna	1	73.15	court	1	73.19
-догадка	1877387555	план	план	roman-loureiro	rua-do-loureiro-900	-124.71	-70.28	2.6	5.99	3.6	taberna	2	75.58	taberna	2	75.59	room	1	75.55
-догадка	684492590	план	план	roman-loureiro	rua-do-loureiro-900	-19.49	-60.43	182.2	17.95	11.85	domus	2	92.73	domus	2	92.73	court	2	92.81
-догадка	436642381	фасад	план	roman-north-south	rua-dos-coutinhos-900	-177.71	-65.82	264.1	6.52	3.85	taberna	2	66.52	taberna	2	66.53	room	1	66.34
-догадка	812839248	план	план	roman-north-south	rua-dos-coutinhos-900	-179.4	-38.46	84.1	5.98	12.18	taberna	2	64.71	taberna	1	64.7	room	1	64.65
-догадка	1997312459	план	план	roman-north-south	rua-dos-coutinhos-900	-174.37	-33.63	264.1	8.03	12.85	taberna	2	64.45	taberna	2	64.45	court	2	64.39
-догадка	532076055	план	план	roman-north-south	rua-dos-coutinhos-900	-173.54	-25.64	264.1	8.03	12.35	taberna	2	63.11	taberna	2	63.1	room	2	63.15
-догадка	622692327	план	план	roman-north-south	rua-dos-coutinhos-900	-175.05	-13.77	57.7	7.99	12.51	taberna	1	61.91	taberna	1	61.91	court	1	61.89
-догадка	2054559476	план	план	roman-north-south	rua-dos-coutinhos-900	-163.45	4.61	57.7	9.49	11.35	domus	1	58.37	domus	1	58.31	court	1	58.31
-догадка	463566469	план	план	roman-north-south	rua-dos-coutinhos-900	-158.38	12.63	57.7	9.49	4.05	taberna	2	57.51	taberna	1	57.43	room	1	57.32
-догадка	241611680	план	план	roman-wall-west	rua-fernandes-tomas-900	-246.29	87.88	279.1	8.01	6.85	taberna	2	40.38	taberna	2	40.4	room	2	40.76
+догадка	1911826689	план	план	roman-loureiro	rua-do-loureiro-900	-120.5	-78.09	182.6	8.53	12.77	taberna	2	75.79	taberna	2	75.79	room	2	76.08
+догадка	523024023	план	план	roman-loureiro	rua-do-loureiro-900	-138.06	-71.77	15.2	8.02	10.87	taberna	1	73.17	taberna	1	73.15	court	1	73.2
+догадка	1877387555	план	план	roman-loureiro	rua-do-loureiro-900	-124.71	-70.28	2.6	5.99	3.6	taberna	2	75.59	taberna	2	75.59	room	1	75.53
+догадка	684492590	план	план	roman-loureiro	rua-do-loureiro-900	-19.49	-60.43	182.2	17.95	11.85	domus	2	92.73	domus	2	92.73	court	2	92.83
+догадка	436642381	фасад	план	roman-north-south	rua-dos-coutinhos-900	-177.71	-65.82	264.1	6.52	3.85	taberna	2	66.51	taberna	2	66.53	room	1	66.34
+догадка	812839248	план	план	roman-north-south	rua-dos-coutinhos-900	-179.4	-38.46	84.1	5.98	12.18	taberna	2	64.71	taberna	1	64.7	room	1	64.64
+догадка	1997312459	план	план	roman-north-south	rua-dos-coutinhos-900	-174.37	-33.63	264.1	8.03	12.85	taberna	2	64.48	taberna	2	64.45	court	2	64.41
+догадка	532076055	план	план	roman-north-south	rua-dos-coutinhos-900	-173.54	-25.64	264.1	8.03	12.35	taberna	2	63.1	taberna	2	63.1	room	2	63.16
+догадка	622692327	план	план	roman-north-south	rua-dos-coutinhos-900	-175.05	-13.77	57.7	7.99	12.51	taberna	1	61.93	taberna	1	61.91	court	1	61.9
+догадка	2054559476	план	план	roman-north-south	rua-dos-coutinhos-900	-163.45	4.61	57.7	9.49	11.35	domus	1	58.37	domus	1	58.31	court	1	58.3
+догадка	463566469	план	план	roman-north-south	rua-dos-coutinhos-900	-158.38	12.63	57.7	9.49	4.05	taberna	2	57.49	taberna	1	57.43	room	1	57.32
+догадка	241611680	план	план	roman-wall-west	rua-fernandes-tomas-900	-246.29	87.88	279.1	8.01	6.85	taberna	2	40.4	taberna	2	40.4	room	2	40.75
 догадка	250557825	план	план	roman-wall-west	rua-fernandes-tomas-900	-248.69	102.95	279.1	5.51	7.85	taberna	2	40.83	taberna	2	40.83	room	2	41.01
 догадка	1974216815	план	план	roman-wall-west	rua-fernandes-tomas-900	-250.98	117.29	279.1	7.51	7.85	taberna	2	41.66	taberna	2	41.66	court	2	41.75
-догадка	749535853	без пары	план	roman-wall-west	rua-fernandes-tomas-900	-256.44	162.19	90.4	9.02	5.85				taberna	1	44.22	room	1	44.09
-догадка	101354064	без пары	план	roman-wall-west	rua-fernandes-tomas-900	-252	171.29	270.4	7.51	3.6				taberna	2	45.25	room	2	45.75
-догадка	899552921	без пары	план	roman-wall-west	rua-fernandes-tomas-900	-256.51	171.71	90.4	10.02	6.85				taberna	1	44.26	room	1	44.44
-догадка	1178719208	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-180.72	44.28	123.9	14.95	5.85	taberna	2	55.44	taberna	1	55.43	room	1	55.12
-догадка	791069025	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-175.07	44.84	303.9	7.99	9.85	taberna	2	55.95	taberna	2	55.95	court	2	56.05
-догадка	120881543	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-181.06	53.76	303.9	13.49	9.35	taberna	2	55.81	taberna	2	55.81	court	2	55.88
-догадка	1013730996	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-187.74	63.71	303.9	10.49	8.85	taberna	2	55.94	taberna	2	55.94	room	2	55.68
-догадка	1620575810	фасад	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-229.79	145.62	293.5	11.53	8.85	domus	2	51.67	taberna	2	51.71	court	2	51.39
+догадка	749535853	без пары	план	roman-wall-west	rua-fernandes-tomas-900	-256.44	162.19	90.4	9.02	5.85				taberna	1	44.22	room	1	44.08
+догадка	101354064	без пары	план	roman-wall-west	rua-fernandes-tomas-900	-252	171.29	270.4	7.51	3.6				taberna	2	45.25	room	2	45.76
+догадка	899552921	сдвиг	план	roman-wall-west	rua-fernandes-tomas-900	-256.51	171.71	90.4	10.02	6.85	taberna	2	43.64	taberna	1	44.26	room	1	44.45
+догадка	1178719208	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-180.72	44.28	123.9	14.95	5.85	taberna	2	55.43	taberna	1	55.43	room	1	55.12
+догадка	791069025	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-175.07	44.84	303.9	7.99	9.85	taberna	2	55.95	taberna	2	55.95	court	2	56.03
+догадка	120881543	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-181.06	53.76	303.9	13.49	9.35	taberna	2	55.81	taberna	2	55.81	court	2	55.86
+догадка	1013730996	план	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-187.74	63.71	303.9	10.49	8.85	taberna	2	55.94	taberna	2	55.94	room	2	55.66
+догадка	1620575810	фасад	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-229.79	145.62	293.5	11.53	8.85	domus	2	51.67	taberna	2	51.71	court	2	51.41
 догадка	805481577	без пары	план	roman-joaquim-antonio-aguiar	rua-joaquim-antonio-de-aguiar-900	-235.19	157.77	294.2	15.06	8.35				taberna	3	49.55	court	2	50.34
-догадка	419752146	план	план	roman-south	rua-larga-velha-900	177.02	101.36	166.8	9.99	13.99	taberna	1	104.61	taberna	1	104.63	court	1	104.66
-догадка	285029368	план	план	roman-south	rua-larga-velha-900	39.54	134.38	165.7	10	14.05	domus	1	100.73	domus	1	100.74	court	1	100.66
-догадка	995204909	план	план	roman-south	rua-larga-velha-900	29.85	136.84	165.7	10	13.16	taberna	1	100.43	taberna	1	100.44	room	1	100.17
-догадка	62811229	план	план	decumanus-maximus-east	travessa-do-paco-do-bispo-900	20.71	48.64	338.9	12.03	6.35	taberna	2	83.64	taberna	2	83.65	room	2	82.43
-догадка	1058801287	без пары	план	via-olisipo-bracara--20	via-olisipo-bracara	-338.33	-83.06	254.1	5.97	12.6				taberna	2	17.05	room	1	17.04
-догадка	2113222122	план	план	via-olisipo-bracara--20	via-olisipo-bracara	-340.35	-65.18	83.4	7.52	10.65	taberna	2	16.2	taberna	1	16.65	court	1	16.69
-догадка	626932937	план	план	via-olisipo-bracara--20	via-olisipo-bracara	-336.2	-29.08	83.4	7.02	12.77	taberna	1	17.2	taberna	1	17.59	room	1	17.58
-догадка	829018700	план	план	via-olisipo-bracara--20	via-olisipo-bracara	-335.51	-23.11	83.4	5.01	12.01	taberna	1	17.33	taberna	1	17.72	room	1	17.71
+догадка	419752146	план	план	roman-south	rua-larga-velha-900	177.02	101.36	166.8	9.99	13.99	taberna	1	104.63	taberna	1	104.63	court	1	104.65
+догадка	285029368	план	план	roman-south	rua-larga-velha-900	39.54	134.38	165.7	10	14.05	domus	1	100.74	domus	1	100.74	court	1	100.67
+догадка	995204909	план	план	roman-south	rua-larga-velha-900	29.85	136.84	165.7	10	13.16	taberna	1	100.43	taberna	1	100.44	room	1	100.18
+догадка	62811229	план	план	decumanus-maximus-east	travessa-do-paco-do-bispo-900	20.71	48.64	338.9	12.03	6.35	taberna	2	83.65	taberna	2	83.65	room	2	82.43
+догадка	1058801287	план	план	via-olisipo-bracara--20	via-olisipo-bracara	-338.33	-83.06	254.1	5.97	12.6	taberna	2	16.62	taberna	2	17.05	room	1	17.03
+догадка	2113222122	без пары	план	via-olisipo-bracara--20	via-olisipo-bracara	-340.35	-65.18	83.4	7.52	10.65				taberna	1	16.65	court	1	16.67
+догадка	626932937	без пары	план	via-olisipo-bracara--20	via-olisipo-bracara	-336.2	-29.08	83.4	7.02	12.77				taberna	1	17.59	room	1	17.59
+догадка	829018700	без пары	план	via-olisipo-bracara--20	via-olisipo-bracara	-335.51	-23.11	83.4	5.01	12.01				taberna	1	17.72	room	1	17.72

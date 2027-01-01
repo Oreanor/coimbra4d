@@ -3,6 +3,7 @@ import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House } from './city.ts';
+import { like1934 } from './like1934.ts';
 
 /**
  * The palace of bishop Bastos Pina at the Botanical Garden (1878), later the maternity clinic, now offices.
@@ -14,7 +15,7 @@ import type { Ground, House } from './city.ts';
  */
 const SEED = 173541035, BASE = 93.35, PLINTH = 1.07, BELT = 5.23, UPPER = 5.93, ENTABLATURE = 10.47, CORNICE = 11.5, PARAPET = 12.7;
 const AXES = [6.14, 9.15, 12.16, 15.17], MIDDLE = 2.33, HALF = 4.84;
-export const isBastosPina = (h: House, year: number) => h.seed === SEED && h.outline?.length === 4 && (year === 2026 || year === 1934);
+export const isBastosPina = (h: House, year: number) => h.seed === SEED && h.outline?.length === 4 && (year === 2026 || like1934(year));
 
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0);
 type Kind = 'low' | 'high' | 'door' | 'plain';

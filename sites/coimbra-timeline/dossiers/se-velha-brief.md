@@ -7,7 +7,7 @@ Written 25.12.2026 by brief-se-velha, after every size of `se-velha.md` was meas
 ## 0. Frame, zero, sources
 
 - **Origin** = middle of the west front, on the face of the porch, at the sill of the west door. **+x right** as you stand before the front = south. **+z out of the front** = west. So the nave runs to negative z and the north side is x < 0. All three in metres; "up" = y.
-- **Zero of heights = sill of the west door = 64.5 over the sea** (laser, give or take 0.2; K). The app's floor for the church is 64.2 and is the floor of the nave, so **height in the app = 64.5 + up**, that is 0.3 more than if you count from 64.2.
+- **Zero of heights = sill of the west door = 64.2 over the sea** (corrected 31.12.2026 for ticket 480, K; it was 64.5). The app's floor for the church is 63.9, so **height in the app = 64.2 + up**. The single points of the 2024 survey: landing of the west steps 62.40-62.49 (1.75 under the zero), foot of the steps 61.1-61.3 (3.05 under it), landing of the Porta Especiosa 62.97-63.06 (1.25 under it), tips of the nave's merlons 82.16-82.28 (18.05 over it). The older 64.5 was read off the ground lines at five places on the slope. In code: `SE_SILL` in `seVelhaWalk.ts`.
 - Into the app: `X = -132.9 - 0.9995 z - 0.0314 x`, `Z = 35.4 - 0.0314 z + 0.9995 x`. The church stays where it stands today (turn 271.8).
 - The front is not quite even: north half and south half are mirrored, but the plinth of the south half stands 0.35 higher.
 
@@ -243,18 +243,18 @@ Stands before the third bay of the north side. Its own frame: u along the wall, 
 
 **First storey.**
 - Great arch: outer radius 2.5, centre 3.25 up, crown 5.8. Four rings going in: moulded; wide soffit with two rows of square coffers; flat band with reliefs; plain inner ring.
-- In the tympanum a round frame 1.0 across at 3.9 up: Virgin and Child, a kneeling angel on each side.
+- In the tympanum a round frame 1.0 across at 3.9 up: Virgin and Child, two small angels with her crown, a trumpeting angel on each side (corrected 31.12.2026, see [especiosa-sculpture.md](especiosa-sculpture.md)).
 - Leaf 1.78 x 3.25, two leaves of eight raised panels with studs, #3c3738.
 - Jambs, from outside: a smooth thin column; a fluted pilaster; two small niches one above the other, a saint in the upper one, a carved candelabrum panel below; a plain post.
 - Over the arch, two round medallions with busts, 0.75 across, at u -2.25 and 2.25, 5.6 up.
-- Flanks: shell-headed niche 3.35 to 5.8 up, with a prophet 1.7 high (east a young man, west a bearded man in a turban), over a panelled base.
+- Flanks: shell-headed niche 3.35 to 5.8 up, with a saint 1.98 high (east John the Baptist with the lamb on a book, west a bearded prophet in a turban with a scroll, see [especiosa-sculpture.md](especiosa-sculpture.md)), over a panelled base.
 - Haupt's drawing of 1886 shows carved candelabrum panels on the big corner pilasters; today they are worn smooth.
 
 **Steps.** Four inside the arch, 3.9 wide, tops 0, -0.33, -0.66, -0.95; landing at -1.25, out 1.7 to 3.05; then four long ones, u -3.5 to 3.45, risers at out 3.05, 3.45, 3.8, 4.2, 4.55, tops -1.45, -1.65, -1.85, -2.05; they die into the street at the east. From 1934. Before that five steps down to the level terrace at -1.1.
 
 **Second storey.** Loggia with three openings on two smooth Corinthian columns, u -0.87 and 0.87, 0.3 thick, pale rose stone (#e0cfbd), and two half columns; fluted pilasters outside. Balusters 4 + 4 + 4, fat, 0.8 high, two pedestals under the columns. Back wall about 1.3 behind (G): a small arched door with fanlight, a medallion 0.6 across each side. On each flank a **small round tower**: middle u 3.9, 0.95 across, 8.0 to 11.0 up, two narrow storeys with slits, domed cap, mossy grey.
 
-**Third storey.** Middle: arched niche 1.2 wide, 13.8 to 15.9 up, one cloaked woman in profile left in it; each side a pair of thin columns and a shell niche with a saint, 13.7 to 14.9; outside them half shells like fans falling to an urn on the corner. Above the middle a small pediment, 16.1 to 17.0 (whole until 1890, broken since). High right and left, u 1.9, arched niches 0.7 wide, 15.75 to 16.9, with half figures.
+**Third storey.** Middle: arched niche 1.2 wide, 13.8 to 15.9 up, one cloaked woman in profile left in it; each side a pair of thin columns and a shell niche with a saint, 13.7 to 14.9; outside them half shells like fans falling to an urn on the corner. Above the middle a small pediment, 16.1 to 17.0 (still whole on Biel's plate of about 1900, broken since). High right and left, u 1.9, arched niches 0.7 wide, 15.75 to 16.9, with half figures.
 
 **State.** 1660 and 1777: whole, white, edges sharp, four stumps as small round turrets with caps (L: Haupt draws two on the street side). 1873: whole but cracked, grey; the two prophets stood in glazed wooden cases on brackets; oval windows beside it (below). 1934 and 2026: high relief eaten to a sponge, edges gone. Lead sheet on every cornice in 2026.
 
@@ -320,7 +320,7 @@ Before the 1530s there were three round arches here; the middle one was the door
 - Each side: a pair of windows, middles 1.13 from the axis, light 0.97 wide, 18.4 to 21.3; shafts at 1.95 and at 0.2 each side of a square middle pier; arch in three rolls, outer edge 22.0, hood with small balls; over both a flat relieving arch, crown 22.85, springing at 2.45.
 - One slit in each corner turret, 19.9 to 20.4 up. Gargoyles, 0.5 long, at the corners and in the middle of each side, just under the cornice.
 
-**Dome** (from about 1711).
+**Dome** (from about 1711). Heights below are the first reading. The raw points of 2024 put the dome and the lantern 0.25 lower (50 points, spread 0.1): in the model all of it from the steps up is lowered by 0.25 (31.12.2026).
 - Three round steps, radius 4.0, 3.75, 3.5, from 23.5 to 24.2.
 - Profile (radius, up): (3.32, 24.2) (3.30, 24.9) (3.22, 25.6) (3.0, 26.15) (2.73, 26.7) (2.27, 27.2) (1.50, 27.7). L 0.2.
 - Scale tiles with a point, 0.16 wide, rows 0.18 apart, about 26 rows. **Row about, white and dark blue.** Eight ribs of half-round tile, 0.14 wide, bright yellow-green; one rib in the middle of each side and one on each corner line.
@@ -345,9 +345,9 @@ Before the 1530s there were three round arches here; the middle one was the door
 
 ## 9. Roofs
 
-- Nave: one gable over all three aisles, foot 17.0 a metre behind the merlons, **ridge about 18.8** (L 0.5). From the street nothing of it is seen.
-- Transept arms: the same tile, hipped at the ends, up to the tower's foot at 18.0. Round stair head at (-9.4, -28.9), radius 1.0, about 1.5 high.
-- West porch, turrets and the strip behind the front: flat, stone slabs; grey sheet metal in 2026.
+- Nave: one gable over all three aisles, foot 16.9 a metre behind the merlons, **ridge 18.4** (K, points of 2024; it was 18.8, L 0.5). From the street nothing of it is seen.
+- Transept arms: no ridge of their own. The two slopes of the nave run on over them and fall to 16.4 at the ends (K: roof plan S62, DES.00042098, and the points of 2024; they were drawn hipped before). Round stair head at (-9.4, -28.9), radius 1.0, about 1.5 high.
+- West porch, turrets and the strip behind the front: flat, stone slabs at 17.4, 0.7 under the top of the front (points of 2024); grey sheet metal in 2026.
 - 2026: bright orange-red barrel tiles (#d58865, dark grooves #834826), a grey metal gutter strip 0.9 wide along the walls. 1934 and earlier: old brown-grey tiles with lichen; grass in 1873.
 
 ## 10. South: cloister, gable, bell tower, terrace, sacristy
@@ -446,3 +446,9 @@ View 3 was most likely taken from the platform on the stump of the bell tower, w
 - Shafts of the nave windows 0.5 m from the middle of the light. Four merlons east of the Porta Especiosa, not three. Its round towers stand 0.2 m further in than 3.9.
 - Main apse roof meets the wall 0.55 m higher. South side has no grey upper third: grey merlons only.
 - The bell tower's `at` in the data is the middle of its FRONT; the 52.6, -14.2 of part 10 is the middle of the tower.
+
+## See-through places at the west door · 30.12.2026, ticket 418
+
+The lining of the walkway through the door ran out to the street line and stood in the open porch as thin one-sided sheets. It now begins behind the leaves (`lib/town/monuments/altaDoors.ts`). From a street away the arch springs wider than the jambs stand, so the ledge between the two is drawn (`seVelhaFront.ts`). No see-through places over 1 m² are left in 2026 (levels 0 and 1) or 1500 (level 0). The walkway itself is unchanged.
+
+Second look, 31 December 2026: the cut for the walkway also went through the ends of the imposts and the foot of the arch, and white corners stood open beside them. The cut now keeps under the imposts before the leaves (`altaDoors.ts`, `sill`), so both mouldings are whole and their ends are closed from within. No see-through places in 2026 with the Porta Especiosa and the cloister beside it (level 1: 0.65 m² at the lantern).

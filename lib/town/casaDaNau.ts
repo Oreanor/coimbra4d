@@ -2,6 +2,7 @@ import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { CompoundRoof, House, P } from './city.ts';
+import { archAt, rim } from './glazing.ts';
 import { compoundFaces, elevation, roofHeight, wallProfile } from './roofPlanes.ts';
 
 /**
@@ -46,12 +47,12 @@ export function casaDaNau(kit: MeshKit, h: House, year: number, detail: Detail) 
     if (detail > 0) return;
     if (kind === 'door' || kind === 'low') { kit.material = 'timberDark'; for (let i = 1; i < 5; i++) f.block(u - half + i * half * .4 - .012, u - half + i * half * .4 + .012, y0, spring, D, D + .02); return; }
     if (!glazed) { kit.material = 'timberWorn'; for (const s of [-1, 1]) f.block(u + s * half * .74 - half * .24, u + s * half * .74 + half * .24, y0, spring, D, D + .05); return; }
-    const bar = (a: number, b: number, c: number, d: number, out = .04) => f.block(a, b, c, d, D, D + out), top = spring + rise * .9, mid = (y0 + spring + rise) / 2;
+    const bar = (a: number, b: number, c: number, d: number, out = .04) => f.block(a, b, c, d, D, D + out), mid = (y0 + spring + rise) / 2;
     kit.material = 'white';
     for (const s of [-1, 1]) bar(u + s * (half - .035) - .035, u + s * (half - .035) + .035, y0, spring, .07);
     bar(u - half, u + half, y0, y0 + .07, .07); bar(u - half, u + half, mid - .035, mid + .035, .07);
-    if (!rise) bar(u - half, u + half, spring - .07, spring, .07);
-    for (const s of [-1, 1]) bar(u + s * half / 3 - .013, u + s * half / 3 + .013, y0, top - (rise ? .06 : 0));
+    if (rise) rim(f, o, n, .07, D + .07); else bar(u - half, u + half, spring - .07, spring, .07);
+    for (const s of [-1, 1]) { const at = u + s * half / 3; bar(at - .013, at + .013, y0, archAt(o, n, at)); } // up to the arch as it is drawn
     for (const t of [.25, .75]) { const y = y0 + (spring + rise - y0) * t; if (y < spring) bar(u - half, u + half, y - .013, y + .013); }
   };
   const wall = (f: Facade, l: number, y0: number, y1: number, holes: Hole[], skin = WALL) => {

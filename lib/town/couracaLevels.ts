@@ -1,3 +1,6 @@
+import type { P } from './city.ts';
+import type { GroundCut } from './groundCut.ts';
+
 // The nursery walk and bank, LO-175360 ground returns. The outer strips
 // taper below the coarse terrain outside the two ends of the greenhouse.
 export const nurseryX=[72,76,101.5,104.5];
@@ -44,13 +47,13 @@ export function court13Level(x:number,z:number) {
 
 // The terrain grid interpolates across this enclosed yard. The cut ends
 // under the retaining walls and the top landing, before the public lane.
-export const court13Clip = `
-  if (uCourtYear == 2026.0) {
-    vec2 p13=place-FORUM_AT-vec2(${yard13.x},${yard13.z});
-    if (dot(p13,p13)<54.0) {
-      float a13=dot(p13,vec2(${yard13.c},${yard13.s}));
-      float b13=dot(p13,vec2(${-yard13.s},${yard13.c}));
-      if (b13>0.0 && b13<6.35 && a13 > -2.99+.09*min(b13,4.15)
-          && a13 < (b13<4.09 ? 2.99-.5*b13 : -1.62)) discard;
-    }
-  }`;
+const yardAt=(a:number,b:number):P=>[yard13.x+a*yard13.c-b*yard13.s,yard13.z+a*yard13.s+b*yard13.c];
+// The west wall turns at 4.15 m from the eave, the east one at 4.09.
+const yardStrip=(from:number,to:number,west:P,east:P):GroundCut=>({from:2026,to:2027,above:-1e4,
+  ring:[yardAt(west[0],from),yardAt(east[0],from),yardAt(east[1],to),yardAt(west[1],to)]});
+const cutWest=(b:number)=>-2.99+.09*Math.min(b,4.15), cutEast=(b:number)=>2.99-.5*b;
+export const court13Cuts=[
+  yardStrip(0,4.09,[cutWest(0),cutWest(4.09)],[cutEast(0),cutEast(4.09)]),
+  yardStrip(4.09,4.15,[cutWest(4.09),cutWest(4.15)],[-1.62,-1.62]),
+  yardStrip(4.15,6.35,[cutWest(4.15),cutWest(4.15)],[-1.62,-1.62]),
+];

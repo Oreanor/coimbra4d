@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
@@ -42,11 +43,6 @@ const balcony=(u:number,l:number):Hole=>({...light(u),balcony:'iron',rail:[-.42*
 
 function street(no:number,i:number,l:number):Hole[] | undefined {
   switch (no) {
-    // Flores 18 and probable 20, CMC even side pp. 11–14.
-    case 5240:
-    case 5238: return bays(l,3,(u,j)=>!i && j===1 ?
-      {...door(u,.7),y0:.18,y1:3.58,transom:true} :
-      {...bay(u,.62,i ? .79 : 1.88,i ? 3.04 : 4.12),transom:true,grid:[2,3]});
     // Ilha, the turn across from the cathedral, then the house uphill.
     case 1022: return i ? bays(l,6) : bays(l,4,(u,j)=>j===0 || j===3 ?
       {...door(u,.7),hood:j===3,raisedEntry:!j,y0:j ? 0 : .21} : {...bay(u,.64,1.26,1.87),guard:true});
@@ -57,16 +53,6 @@ function street(no:number,i:number,l:number):Hole[] | undefined {
       {...bay(u,.61,.66,2.65),transom:true}) :
       [...[-.4,-.2,0].map(t=>({...bay(t*l,.57,.37,1.06),guard:true})),
         {...door(.4*l,.68),y1:2.31}];
-    // Flores, ascending towards Largo da Matemática.
-    case 7711: return !i ? bays(l,2,u=>door(u,.40)) : i===1 ? [bay(0)] : [balcony(0,l*.6)];
-    case 6796: return bays(l,2,(u,j)=>!i && j ? door(u) : {...bay(u),apron:i ? 'stone' : undefined});
-    case 5890: return !i ? [{...door(0),y0:.16}] : [bay(-.2*l),bay(.23*l,.28,1.17,2.02)];
-    case 5231: return i ? bays(l,2,u=>({...bay(u),apron:'stone'})) :
-      bays(l,3,(u,j)=>j ? door(u,.43) : {...bay(u,.44),guard:true});
-    case 7057:
-    case 7201: return i ? [{...bay(0),transom:i===1}] :
-      bays(l,2,(u,j)=>j===0 && no===7201 ? {...bay(u,.41),pane:'sash',apron:'stone'} :
-        {...door(u,.4),transom:!j});
     // Coutinhos, odd side from Largo da Sé Velha.
     case 2556: return bays(l,3,(u,j)=>{
       if (!i) return j===0 ? {...door(u,1.02),glazed:true} : j===1 ? door(u) : bay(u);
@@ -106,9 +92,9 @@ function street(no:number,i:number,l:number):Hole[] | undefined {
 
 export function ilha(h:House,look:Look):Look {
   const plot=plots.get(h.seed);
-  if (!plot || !h.outline || h.front || h.streetWalls || h.courts || h.towers || h.lidar?.parts) return look;
+  if (!plot || !h.outline || h.front || h.streetWalls || h.courts || h.towers || (h.lidar?.parts && h.seed!==1320225180)) return look;
   const [no,base,count,ring]=plot;
-  if (h.floor!==base || h.floors!==count || h.outline.length!==ring.length ||
+  if (!onFloor(h,base) || h.floors!==count || h.outline.length!==ring.length ||
     h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
 
   const result:Look={...look,holes(s,i,l) {
@@ -174,8 +160,12 @@ export function ilha(h:House,look:Look):Look {
     result.generatedWindows=false;
     result.dormer=false;
     result.chimneys=0;
-    result.front=(f,levels)=>{
-      for (const u of [-3.02,3.02]) {
+    // At nº 20–22 the moulding follows the street only: the south gable, open since №483, has none.
+    const moulding=east ? undefined : look.cornice;
+    if(moulding) result.cornice=undefined;
+    result.front=(f,levels,top)=>{
+      if(moulding) { const w=Math.hypot(ring[1][0]-ring[0][0],ring[1][1]-ring[0][1])/2; f.kit.material=moulding; f.block(-w,w,top-.2,top-.02,0,.16); }
+      for (const u of east ? [-2.85,2.5] : [-3.35,1.4]) {
         f.kit.material='stone';
         f.block(u-.7,u+.7,levels[0]+.59,levels[0]+1.47,0,.055);
         f.kit.material='glass';
@@ -185,7 +175,7 @@ export function ilha(h:House,look:Look):Look {
       }
       if (east) {
         f.kit.material='tile';
-        f.block(-1,1,levels[0]+4.42,levels[0]+4.55,0,.43);
+        f.block(-1.15,.85,levels[0]+3.62,levels[0]+3.75,0,.5);
       } else {
         // Two pairs of small attic vents follow the measured rear eave.
         const [x,z]=ring[2], [a,b]=ring[3], span=Math.hypot(a-x,b-z);
@@ -196,6 +186,11 @@ export function ilha(h:House,look:Look):Look {
           f.kit.material='dark';
           rear.panel(u-.17,u+.17,eave-.35,eave-.15,.016);
         }
+        // The light of the loft in the south gable, 3.95 m from the rear corner (Street View, March 2022).
+        const [m,n]=ring[0], length=Math.hypot(m-a,n-b), gable=facade(f.kit,(a+m)/2,(b+n)/2,(b-n)/length,(m-a)/length), u=3.95-length/2;
+        f.kit.material='stone'; gable.block(u-.45,u+.45,101.4,102.15,0,.055);
+        f.kit.material='glass'; gable.panel(u-.31,u+.31,101.54,102.01,.06);
+        f.kit.material='rust'; gable.block(u-.02,u+.02,101.54,102.01,.06,.085);
       }
     };
     if (east) result.roofLights={0:[.16,.41,.66]};

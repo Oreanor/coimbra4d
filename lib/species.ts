@@ -20,6 +20,8 @@ export type Species = {
   spread: number;
   /** where the crown begins, of the height */
   from: number;
+  /** half the thickness of a palm's trunk, of the height; 0.034 if not said */
+  stem?: number;
   leaf: keyof typeof LEAF_CELLS;
   /** its bark, furrows if not said */
   plates?: true;

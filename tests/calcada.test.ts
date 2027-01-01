@@ -13,7 +13,7 @@ const read = (id: string) => JSON.parse(gunzipSync(readFileSync(new URL(`../publ
 
 test('the known fronts of Rua Ferreira Borges each find their house', () => {
   for (const [id, year, least] of [['y1934', 1934, 20], ['today', 2026, 20]] as const) {
-    const houses = read(id).houses, known = houses.filter((h) => !h.front && frontOf(h, year)); // (h.front: seen elsewhere on the tour, data-in/seen-2026.json)
+    const houses = read(id).houses, known = houses.filter((h) => !h.front && frontOf(h, year) && !frontOf(h, year)!.whole); // (whole: the palace of Bandeira de Neiva, another street; h.front: seen elsewhere on the tour, data-in/seen-2026.json)
     assert.ok(known.length >= least, `${year}: ${known.length} known fronts`);
     assert.ok(known.every(onCalcada), `${year}: a known front that is not on the main street: ${known.filter((h) => !onCalcada(h)).map((h) => h.at.join())}`);
     assert.equal(new Set(known.map((h) => frontOf(h, year))).size, known.length, `${year}: one front on two houses`);

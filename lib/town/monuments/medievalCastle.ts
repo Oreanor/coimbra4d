@@ -146,6 +146,16 @@ export const castleSouthBlock: Builder = (kit, it, ground, detail, year) => bloc
 /** Houses leaning on the castle's walls: ordinary houses of their time on their true outline. */
 export const castleHouses: Builder = (kit, it, ground, detail, year) => {
   const ring = ringOf(it), floors = Number(it.look?.floors ?? 2), [w, d] = it.size, seed = [...it.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7) >>> 1, front = Math.hypot(ring[1][0] - ring[0][0], ring[1][1] - ring[0][1]);
+  // look.row: so many houses side by side along the front, each on the ground before its own door
+  const row = Number(it.look?.row ?? 0);
+  if (row && ring.length === 4) {
+    const [a, b, c, e] = ring, on = (p: P2, q: P2, t: number): P2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    for (let i = 0; i < row; i++) {
+      const own = [on(a, b, i / row), on(a, b, (i + 1) / row), on(e, c, (i + 1) / row), on(e, c, i / row)], mid = on(own[0], own[1], 0.5), base = ground(mid[0], mid[1] + 0.6);
+      buildHouse(kit, { at: [0, 0], turn: 180, w: front / row, d, floor: base, foot: footOf(own, (x, z) => ground(x, z)), floors, seed: seed + i * 7919, outline: own, kind: 'house' }, year, detail);
+    }
+    return;
+  }
   buildHouse(kit, { at: [0, 0], turn: 180, w: Math.min(w, front), d, floor: 0, foot: footOf(ring, ground), floors, seed, outline: ring, kind: 'house' }, year, detail);
 };
 /** A little chapel over a gate: white, a window, a gable with a cross. */

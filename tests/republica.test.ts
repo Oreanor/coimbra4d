@@ -6,6 +6,7 @@ import { present } from '../scripts/town/present.mjs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
 import { PALETTE } from '../lib/town/palette.ts';
+import { FLOOR_SLACK } from '../lib/town/sameFloor.ts';
 import type { House, Town } from '../lib/town/city.ts';
 
 const read = (file:string) => readFileSync(new URL('../'+file,import.meta.url));
@@ -19,8 +20,9 @@ test('República survey matches the published plots and only their original foot
   assert.equal(new Set(rows.map(r=>r.seed)).size,rows.length);
   const houses=rows.map(({no,outline,floor,front,podium,lidar,streetWalls})=>{
     const h=house(no);
-    assert.deepEqual(h.outline,outline);
-    assert.equal(h.floor,floor);
+    // 11D: once the row has matched, present() moves the street wall a metre out to where the laser has it.
+    assert.deepEqual(h.outline,no===2079 ? [[397.6,150],[405.3,158.6],...outline!.slice(2)] : outline);
+    assert.ok(Math.abs(h.floor-floor!)<FLOOR_SLACK,`${no}: ${h.floor}`);
     if (front) {
       assert.equal(h.front?.from,2026);
       assert.equal(h.front?.ground,front.ground);
@@ -40,6 +42,9 @@ test('República survey matches the published plots and only their original foot
   delete original.front;
   assert.deepEqual(rebake([original],1934),[original]);
   assert.deepEqual(rebake([original]),[house(4190)]);
+  // The ground under a house moves by a centimetre or two from one bake to the next: its record still holds.
+  assert.ok(rebake([{...original,floor:original.floor+.02}])[0].front);
+  assert.equal(rebake([{...original,floor:original.floor+FLOOR_SLACK+.1}])[0].front,undefined);
   original.outline!.reverse();
   assert.deepEqual(rebake([original]),[original]);
 });
@@ -74,8 +79,9 @@ test('the 28 outlying roofs are covered at every distance, with street storeys k
       }
       g.dispose();
     }
-    const bay=house(no).front?.roundBay;
-    if(bay) assert.ok(high>=bay.peak-.01,String(no));
+    // Against the record itself: the slice may be older. The dome of 1977 ends at 96.25, off the laser of 2024 (ticket 560).
+    const bay=rows.find(r=>r.no===no)!.front?.roundBay;
+    if(bay) assert.ok(high>=bay.peak-.01,`${no}: ${high}`);
     const wing=house(no).front?.atticWing;
     if(wing) assert.ok(high>=wing.eaves,String(no));
   }
@@ -87,9 +93,9 @@ test('the slope keeps the recorded openings and the side glazing stays empty',()
   assert.deepEqual(face(651)[0].map(o=>o.pane==='door'),[false,false,false,true,true,false,false,false]);
   assert.deepEqual(face(1112,5)[0].map(o=>o.pane),['door','shop','shop','shop','door','casement']);
   assert.ok(face(1112,5)[0].every(o=>!o.shopfront?.display && !o.awning));
-  assert.deepEqual(face(2209,4).map(r=>r.length),[3,3]);
-  assert.deepEqual(face(1977,4).map(r=>r.length),[3,3]);
-  assert.deepEqual(face(3905)[1].map(o=>o.balcony),['bow',undefined,'bow']);
+  assert.deepEqual(face(2209,4).map(r=>r.length),[0,4,4]); // (ticket 590: four axes over a basement, off the panorama of June 2026)
+  assert.deepEqual(face(1977,4).map(r=>r.length),[4,4]); // (ticket 560: four axes, off the panorama of June 2026)
+  assert.deepEqual(face(3905)[1].map(o=>!!o.glazed),[true,false,true]); // (ticket 560: the two balconies are drawn outside the openings)
   assert.equal(face(3166)[0].length,4);
   assert.equal(face(4128)[0].length,3);
 });
@@ -131,5 +137,12 @@ test('revisited houses preserve the two surveyed wings, the mansard and the rais
   assert.equal(house(2927).front?.profile?.measured?.roof.slopes.length,4);
   assert.equal(face(2927)[0].length,3);
   assert.equal(house(1532).front?.tiers?.filter(t=>t.rails).length,2);
-  assert.ok(face(1532)[0].some(o=>o.pane==='shop' && !o.shopfront?.display && !o.awning));
+  assert.deepEqual(face(1532)[0].map(o=>o.pane==='door' && !o.awning),[true,true]); // (ticket 590: two boarded doors to the pavement)
+});
+
+test('a build that no longer knows the recorded houses again stops instead of losing their fronts', () => {
+  const records=JSON.parse(read('data/republica-2026.json').toString()) as {seed:number;outline:[number,number][];floor:number}[];
+  const bare=(by:number)=>({year:2026,streets:[],houses:records.map(({seed,outline,floor})=>({seed,outline,floor:floor+by,foot:floor+by,floors:2,at:outline[0],turn:0,w:8,d:8,kind:'house'}))});
+  assert.throws(()=>present(bare(1) as never),/не применились/);
+  assert.doesNotThrow(()=>present(bare(.02) as never));
 });

@@ -1,14 +1,34 @@
 import { hiddenByLand, metresFrom, type FreeEye } from '../../lib/FreeEye';
+import { standOff } from '../../lib/Flight';
 import type { Passage } from '../../lib/passage/Passage';
 import type { Named } from './names';
 
 /** a mark farther off than this stays a dot, m: only the great names are written out from afar; and a near mark gives way to a name so much farther */
 const WRITTEN = 260,
   GIVES_WAY = 120;
+/** the plate of what is no landmark is there from so near, m from its walls, and is gone a fifth farther */
+const NEAR = 50,
+  GONE = NEAR * 1.2;
 /** the names of what is new stay lit so long, ms */
 const LIT = 5000;
 const LOOK_INTERVAL = 250;
 const OCCLUSION_BUDGET = 0.6;
+
+/** How much of its plate one sees from where the eye is, 0 … 1. `chosen`: one has flown there, and has it as far as one is set down before it. */
+export function nearness(place: Named, top: number, far: number, altitude: number | null, chosen: boolean) {
+  if (!place.near) return 1;
+  const wide = place.wide ?? 40,
+    // (of what has no model yet the width is only a guess)
+    half = place.base == null ? 10 : wide / 2,
+    from = Math.hypot(Math.max(0, far - half), Math.max(0, (altitude ?? top) - top)),
+    more = chosen
+      ? Math.max(
+          1,
+          (standOff({ at: place.at, base: place.base ?? top - (place.up ?? 10), top, wide }) * 1.35) / NEAR,
+        )
+      : 1;
+  return Math.max(0, Math.min(1, (GONE - from / more) / (GONE - NEAR)));
+}
 
 /** Maintain one set of visibility caches per viewer, outside the React render cycle. */
 export function markerLayout(
@@ -30,7 +50,7 @@ export function markerLayout(
     looked = -Infinity;
   };
 
-  function update(now: number, shown: Named[]) {
+  function update(now: number, shown: Named[], chosen?: string) {
     if (previous !== years.visibleMap) {
       previous = years.visibleMap;
       heights.clear();
@@ -70,7 +90,15 @@ export function markerLayout(
       }
       const top = place.top ?? heights.get(place.id),
         at = top == null ? null : map.project(place.at, top);
-      const seen = !!at && at.x > -200 && at.y > -60 && at.x < clientWidth + 200 && at.y < clientHeight + 60;
+      const far = Math.hypot(...metresFrom(place.at, eye.at)),
+        nigh = top == null ? 0 : nearness(place, top, far, eye.altitude, place.id === chosen);
+      const seen =
+        nigh > 0.02 &&
+        !!at &&
+        at.x > -200 &&
+        at.y > -60 &&
+        at.x < clientWidth + 200 &&
+        at.y < clientHeight + 60;
       if (look && seen && eye.altitude != null)
         hidden[
           hiddenByLand((q) => map.groundAt(q, null), eye.at, eye.altitude, place.at, top!) ? 'add' : 'delete'
@@ -81,8 +109,8 @@ export function markerLayout(
           top: top!,
           x: at.x,
           y: at.y,
-          far: Math.hypot(...metresFrom(place.at, eye.at)),
-          opacity: there === 1 ? 1 : Number(there.toFixed(2)),
+          far,
+          opacity: Number((there * nigh).toFixed(2)),
         });
       else sign.style.visibility = 'hidden';
     }

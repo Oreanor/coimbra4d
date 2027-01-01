@@ -13,8 +13,8 @@
   "Fábrica de faianças de António Augusto Gonçalves (1888)"
  ],
  "at": [
-  -8.4338,
-  40.204
+  -8.43412,
+  40.20314
  ],
  "atSure": "about",
  "stands": "gone",
@@ -147,6 +147,19 @@
     "en": "Vandelli died in Lisbon on 27 June. Six years before, at eighty, he had been called a friend of the French, put on a frigate and sent to the Azores. He was let go to England and came home after the peace.",
     "pt": "Vandelli morreu em Lisboa a 27 de junho. Seis anos antes, com oitenta, fora acusado de afrancesado, metido numa fragata e deportado para os Açores. Deixaram-no ir para Inglaterra, e voltou depois da paz.",
     "ru": "27 июня Ванделли умер в Лиссабоне. За шесть лет до того, в восемьдесят, его назвали другом французов, посадили на фрегат и выслали на Азоры. Ему разрешили уехать в Англию, и домой он вернулся после заключения мира."
+   }
+  },
+  {
+   "year": 1845,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "baptista"
+   ],
+   "text": {
+    "en": "A plan of the town shows a house with a yard at the corner of the common, where the road from the bridge comes in. No name is written by it. It may be the pottery, but this is a guess.",
+    "pt": "Uma planta da cidade mostra uma casa com quintal na esquina do Rossio, onde chega a estrada da ponte. Não tem nome escrito. Pode ser a fábrica, mas é só uma suposição.",
+    "ru": "На плане города на углу выгона, у дороги с моста, показан дом с двором. Названия рядом нет. Возможно, это и есть фабрика, но это только догадка."
    }
   },
   {
@@ -311,7 +324,7 @@
    "src": [
     "queiros"
    ],
-   "text": "No picture and no description of the building are known. What a pottery of this kind needed: a long two-storey house, one or two bottle or square kilns with a chimney, sheds, clay pits or basins, racks for drying in the yard. This is a guess from the trade, not from a source."
+   "text": "No picture or description that names the building is known. The corner house of the plan of 1845 is white, with two storeys and a gable, on a photograph of 1860. What a pottery of this kind needed: a long two-storey house, one or two bottle or square kilns with a chimney, sheds, clay pits or basins, racks for drying in the yard. This is a guess from the trade, not from a source."
   },
   {
    "from": 1784,
@@ -325,7 +338,7 @@
   }
  ],
  "open": [
-  "Where on the common the house stood. The lease of 1788 puts the waste plot between the bridge and the pottery's yard, so the works lay near the old bridge's end; our point is set by that, within about a hundred metres. The third book of Vistorias (fl. 93 v.) in the town's archive, or a plan of before 1888, would tell.",
+  "Which house on the common it was. The lease of 1788 puts the waste plot between the bridge and the pottery's yard. The plan of 1845 has one house with a yard at that corner, at the end of the causeway, and our point is set on it; the row across the lane is the other candidate. No plan or paper names it. The third book of Vistorias (fl. 93 v.) in the town's archive would tell.",
   "Who ran it after Vandelli and when it stopped. Queirós speaks of successors and of a painter, Domingos Brandão, but gives no year.",
   "What happened here in October 1810, when the French sacked the town: not found.",
   "What became of the house after 1889: not found.",
@@ -392,6 +405,15 @@
    "url": "https://arquivo.pt/noFrame/replay/20260614171400/https://acercadecoimbra.blogs.sapo.pt/coimbra-e-sua-ceramica-1-67662",
    "read": "quoted",
    "file": "library/found/pics-alta/ac/coimbra-e-sua-ceramica-1-67662.html"
+  },
+  {
+   "id": "baptista",
+   "author": "Isidoro Emílio Baptista",
+   "title": "Planta de Coimbra",
+   "year": 1845,
+   "page": "the whole plan, left bank",
+   "read": "pages",
+   "file": "library/unknown/images/owner-2026-12-25/plans/plans-1845-baptista-whole-plan.jpg"
   }
  ]
 }

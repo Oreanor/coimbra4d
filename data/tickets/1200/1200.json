@@ -1,0 +1,24 @@
+{
+  "id": 1200,
+  "priority": "low",
+  "title": "1960 · Torre de Anto и дома №734, 1119, 473, 1883, 3731",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Снимки delcampe-301120166, 532893767. Сверить крышу, окна и соседние дома. Записи anto и sub-ripas есть в модели. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:27.406Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:27.406Z",
+      "text": "Снимки delcampe-301120166, 532893767. Сверить крышу, окна и соседние дома. Записи anto и sub-ripas есть в модели. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

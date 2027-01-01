@@ -74,6 +74,6 @@ test('the years are those of the book', () => {
 test('the Arco Pequeno keeps its place and its opening through all its years, and every entry names volume and page', () => {
   const states = all.filter((m) => m.id.startsWith('arco-pequeno')); assert.equal(states.length, 4);
   for (const m of states) { assert.deepEqual(m.at, states[0].at); assert.equal(m.turn, states[0].turn); assert.equal(m.look!.way, states[0].look!.way); assert.equal(m.look!.high, states[0].look!.high); }
-  // (the ruin of the first Sant’Ana only borrows the look of a ruined chapel)
-  for (const m of all) { if (m.id !== 'santa-ana-velha-ruin') assert.match(m.source, /Loureiro.*\b(I|II), 19\d\d, pp?\. \d/, m.id); if (m.sign) assert.ok(PLACES_TEXT[m.id], `${m.id} has a sign and no words`); }
+  // (the ruin of the first Sant’Ana and the old hermitage of the Esperança only borrow the look of a wayside chapel)
+  for (const m of all) { if (m.id !== 'santa-ana-velha-ruin' && m.id !== 'capela-da-esperanca-first' && m.id !== 'ermida-de-santa-comba-first') assert.match(m.source, /Loureiro.*\b(I|II), 19\d\d, pp?\. \d/, m.id); if (m.sign) assert.ok(PLACES_TEXT[m.id], `${m.id} has a sign and no words`); }
 });

@@ -1,0 +1,15 @@
+method	institution	query_or_url	hits	status	sample_or_local_match
+API	OpenAIRE	https://api.openaire.eu/search/publications?title=Coimbra	423	найдено	большая часть уже в каталоге под другими именами
+API	OpenAIRE	https://api.openaire.eu/search/publications?keywords=Coimbra	373	найдено	по описаниям
+OAI	impactum-journals.uc.pt	19 журналов, ListRecords oai_dc	5008	найдено	468 с Коимброй, взято 26; arquivocoimbrao и revcedoua 404
+API	repositorio-aberto.up.pt	12 запросов: Coimbra + архитектура, азулежу, монастырь и др.	1487	найдено	194 с Коимброй, взято 9 файлов
+браузер	e-rara.ch	https://www.e-rara.ch/search/quick?query=Coimbra	534	просмотрен перечень	кроме карты 1866 и листа Хуфнагеля, путешествия и военные книги без видов города; сами книги не открывал
+сайт	portal.ariadne-infrastructure.eu	Coimbra	63	найдено	16 объектов DB-HERITAGE с координатами
+сайт	dbheritage.lnec.pt	поиск		не отвечает	
+сайт	digitalcollections.tcd.ie	10.48495/6682x9474	1	проверка на робота	дневник Синга 1812
+сайт	estudogeral.uc.pt	hdl 10316	12	закрыт для программ	список в сводке
+сайт	scielo.br	organ 2008	1	503	повторить
+сайт	memoriachilena, uchile, dloc, sophia, aucegypt, wits, glasgow, realgabinete	Coimbra	0	200, пусто или нужен скрипт	
+сайт	ufmg, unam, unal, macau, casadevelazquez	Coimbra		404	адрес поиска не найден
+сайт	filo.uba.ar	Coimbra		таймаут	
+сайт	hku, koc, ohm	Coimbra	1, 3, 2	не просмотрено	

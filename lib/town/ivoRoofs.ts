@@ -1,6 +1,6 @@
 import type { House, P, CompoundRoof, RoofPlane } from './city.ts';
 
-const plots=new Set([1296979184,1844320318,371474896,2048647528,1622878528,1056053046,922529703,1028463482,677950426,1507767100,2012369423]);
+const plots=new Set([1296979184,1844320318,371474896,2048647528,1622878528,1056053046,922529703,1028463482,677950426,1507767100,2012369423,1644584227]);
 
 // Rua do Arco do Ivo, 2026. Street measurements are retained below
 // the two recessed storeys. Planes start at the first corner of each roof.
@@ -58,9 +58,23 @@ export function ivoPlot(h:House): House {
       if (h.front?.wall==='wine' && !h.front.profile && a[0]===-388.4)
         return survey(26.42,27.34,{slopes:[[-.0933,-.1026,26.4197],[.1022,.0914,28.1347]],groups:[[0,1]]});
       break;
+    case 1644584227:
+      // 6680 has no roof: a yard behind the old street wall. The strip beside 5993 lies under that house's roof (ticket 34).
+      if (!h.front && r.length===4 && a[0]===-382) {
+        const [,,c]=r, off=(p:P,k:number,m:number):P=>[p[0]-.815*k-.58*m,p[1]-.58*k+.815*m];
+        const p=off(b,.7,0), plane=(dx:number,dz:number,y:number):RoofPlane=>[dx,dz,y+dx*(p[0]+378.8)+dz*(p[1]+276.1)];
+        return {...h,lidar:{eaves:26.8,ridge:26.9,parts:[
+          {ring:[a,b,p,off(a,.7,0)],edges:[0,-1,-1,-1],eaves:26.8,ridge:26.8,planes:[[0,0,26.8]],finish:'gravel'},
+          {ring:[p,c,off(c,0,1.6),off(p,0,1.6)],edges:[-1,-1,-1,-1],eaves:26,ridge:27.4,
+            planes:[plane(-.2477,-.1729,25.94),plane(.2876,.1793,28.92)]},
+        ]}};
+      }
+      break;
     case 2012369423:
       if (!h.front && r.length===4 && a[0]===-369.7)
-        return {...h,adjoining:[{edge:0,start:3.24,end:l,top:24.48}]};
+        // The laser and both CMC photos: a terrace at 30.9 m over the whole plot, not a shed (ticket 34).
+        return {...h,floors:4,adjoining:[{edge:0,start:0,end:l,top:28.4}],lidar:{eaves:30.9,ridge:30.9,
+          compound:{slopes:[[0,0,30.9]],groups:[[0]],finish:'gravel'}}};
       break;
     case 1028463482:
       if (h.front?.profile?.eaves===24.2 && a[0]===-378.4)

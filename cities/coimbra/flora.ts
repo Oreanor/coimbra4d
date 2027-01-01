@@ -40,5 +40,8 @@ export const SPECIES = [
   { id: 'magnolia', latin: 'Magnolia grandiflora', form: 'dome', height: 17, spread: 0.87, from: -0.04, leaf: 'evergreen', spray: 1.2, colour: '#526048', bark: '#7a7268', shapes: 1 },
   // Append only. The index of a species is also its number in the packed plant files.
   { id: 'araucaria', latin: 'Araucaria', form: 'tiers', height: 22, spread: 0.53, from: 0.16, leaf: 'pine', spray: 1.16, colour: '#445c43', bark: '#776455', shapes: 1 },
+  // The palms of Avenida Sá da Bandeira: crowns 9 m wide from the air in 1934 (alta-374), low sagos on thick stems 2.2 m high (delcampe-1708784371).
+  { id: 'canaryPalm', latin: 'Phoenix canariensis', form: 'palm', height: 11, spread: 0.8, from: 0.64, stem: 0.041, leaf: 'willow', plates: true, spray: 3, colour: '#66794f', bark: '#8a7c6c', shapes: 2 },
+  { id: 'sago', latin: 'Cycas revoluta', form: 'palm', height: 2.2, spread: 1.08, from: 0.58, stem: 0.095, leaf: 'willow', plates: true, spray: 1, colour: '#5c7049', bark: '#74685a', shapes: 1 },
 ] as const satisfies readonly Species[];
 export type SpeciesId = typeof SPECIES[number]['id'];

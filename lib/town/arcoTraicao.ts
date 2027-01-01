@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { CompoundRoof, House, P, RoofPlane } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -35,7 +36,7 @@ function gardenRoof([x,z]:P):CompoundRoof {
 // each section can have its own window heads below the stepped eaves.
 export function arcoPlot(h:House):House {
   const r=h.outline,land=h.land;
-  if(h.seed!==1222987841 || h.floor!==84.39 || h.floors!==1 || h.front || h.streetWalls ||
+  if(h.seed!==1222987841 || !onFloor(h,84.39) || h.floors!==1 || h.front || h.streetWalls ||
       h.courts || h.lidar || !r || r.length!==10 || r[4][0]!==142 || r[5][0]!==213.1 ||
       !land || !Array.isArray(land[4])) return h;
   const floor=79.15,shift=(v:number)=>v+h.floor-floor;
@@ -55,7 +56,7 @@ export function arcoPlot(h:House):House {
 }
 
 export function arcoGarden(h:House,look:Look):Look {
-  if(h.seed!==1222987841 || h.floor!==79.15 || h.outline?.length!==17) return look;
+  if(h.seed!==1222987841 || !onFloor(h,79.15) || h.outline?.length!==17) return look;
   const base:Look={...look,holes:()=>[],cornice:undefined,base:undefined,corners:undefined,
     belts:undefined,generatedWindows:false,roof:{...look.roof,tile:'tile'}};
   const raisedEaves:Record<number,number>={};

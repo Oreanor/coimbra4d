@@ -20,6 +20,26 @@ const openGround = new Set([
 ]);
 export const keepPlot1395 = h => !openGround.has(h.seed);
 
+// The new Jewry was one closed street, today's Rua Nova. Loureiro, Toponímia II, pp. 166-171:
+// the Porta Mourisca at its mouth on Rua Direita (deeds of 1322-1513, the last in the past tense)
+// and a gate at the east end towards Santa Justa (1491). Their form is not described anywhere.
+// Metres along the axis of the street from its east end, and across it (the north side is above zero).
+const jewry = (along, across) => [+(-339.6 - .7684*along - .64*across).toFixed(2), +(-272.5 + .64*along - .7684*across).toFixed(2)];
+const JEWRY = 'Loureiro, Toponímia de Coimbra II, pp. 166-171. ';
+const jewryWall = (id, line, height, thick, note, gate) => ({
+  id:'judiaria-nova-'+id, site:'judiaria-nova', kind:'garden', from:1395, to:1396, trust:'guess',
+  line:line.map(p => jewry(...p)), height, thick, teeth:false, face:'white', towers:[],
+  gates: gate === undefined ? [] : [{ id:'judiaria-nova-'+id+'-gate', at:jewry(gate, 0), width:1.9, height:2.6, arch:'round' }],
+  source:JEWRY+note });
+export const jewryWalls1395 = [
+  jewryWall('west', [[43.2,-1.6],[43.2,1.6]], 3.6, .6, 'The Porta Mourisca at the mouth of the street on Rua Direita. Size and form are guesses.', 43.2),
+  jewryWall('east', [[.5,-1.34],[.5,1.6]], 3.4, .6, 'The gate that shut the east end towards Santa Justa, deed of 1491. Size and form are guesses.', .5),
+  // Between the houses the closed quarter needs yard walls: their line follows from the plots alone.
+  ...[[[.5,1.5],[9.7,1.5]], [[17,1],[20.4,1.1]], [[26,.8],[30.7,.7]],
+    [[4.3,-1.5],[12.2,-1.5]], [[16.7,-1.5],[24.6,-1.5],[24.6,-4.3]], [[29.2,-4.3],[29.2,-1.5],[37.6,-1.5]],
+  ].map((line, i) => jewryWall('yard-'+(i+1), line, 2.2, .4, 'The quarter was closed. Walls across the gaps between the houses are a guess.')),
+];
+
 // Use only the gate court beside the arch. The 1373 works order
 // does not describe the entire later circuit or its towers. See O Instituto
 // 88, pp. 213–215, 218. Keep the two dates independent of one another.
@@ -31,9 +51,10 @@ export function gateWalls1395(walls) {
     source:'Dias Urbano, O Instituto 88 pp. 213–215, 217–219. Quadrangular gate court hypothesis. The returns to the inner wall and heights are inferred.',
   });
   return [...walls,
-    // The masonry projects 60 cm past the centre line at the arch.
-    flank('north',[[-256.45,10.6],[-269.6,8.5],[-271.7,17.95]],[38.3,34.4,33.5]),
-    flank('south',[[-271.7,23.95],[-273,33.5],[-262.9,31.9]],[33,33,35.6]),
+    // The front of the court is the barbican itself (data/walls.json): here only its returns.
+    flank('north',[[-256.45,10.6],[-269.6,8.5]],[38.3,34.4]),
+    flank('south',[[-273,33.5],[-262.9,31.9]],[33,35.6]),
+    ...jewryWalls1395,
   ];
 }
 

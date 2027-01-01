@@ -230,6 +230,14 @@
    "text": "N.º 55: wide and high gate with a complicated coat of arms set in its cornice, a balcony window over the gate. Between the gate and the corner of Beco das Cruzes the first floor has two windows with rectangular stone aprons, and over them two balcony windows with cornice lintels and round ringed iron bars. The back looks on Rua Joaquim António de Aguiar. Said to look like a house of the 1720s in spite of changes."
   },
   {
+   "from": 2003,
+   "sure": "document",
+   "src": [
+    "sheet"
+   ],
+   "text": "Three storeys, and a fourth added later over a projecting course with a small tiled eave. Right of the gate a two-leaf door and a shop door; first floor two sash windows with stone aprons; second floor three balconies with iron rails; top floor three two-leaf windows. To Beco das Cruzes two windows on each floor. Court with doors on the ground floor, windows, stone balconies and small round windows."
+  },
+  {
    "from": 2025,
    "sure": "document",
    "src": [
@@ -243,9 +251,9 @@
   "The 160 years are the family’s, not the house’s: the first Zuzarte of the post lived in Rua da Moeda, by Godofredo Ferreira, and only Francisco (from 1701) is known in this house.",
   "Who had the house after 1813. The lawful heir of the family estate was a cousin, D. Antónia Madalena de Quadros e Sousa, mother of the Baron of Tavarede; whether the house went to her is not said.",
   "Who built the house before the Zuzartes, and when: the philatelic section of the students’ union (known to us only through a web search) speaks of a 16th-century palace; Godofredo Ferreira only thinks an older house was adapted. The ringed columns of the gate look older than 1723, but no source we read dates them.",
-  "The municipality’s sheet for n.os 55-59 (site closed to us, seen only in a search) speaks of small oval windows from the 16th century on.",
+  "The top storey is a later addition by the municipality's sheet for n.os 55-59, which gives no year. The same sheet names a stone basin or well in the middle of the court; the photographs of 2025 do not show it.",
   "Our file of house ages gives this outline (3318) 1919 to 1990: a statistical guess that the arms and the sources contradict.",
-  "The house reaches over several outlines (3318, 3162, 779): how much of each was the Zuzartes’ house is not established.",
+  "The gate, the passage and the whole front of n.os 53-59 lie in one outline (3318). House 779 has its own front on the street, and its back is the north side of the court. Whether it or 3162 on the south ever belonged to the Zuzartes is not established.",
   "Godofredo Ferreira’s study of 1966 has three photographs of the house; we know the book only through long quotations."
  ],
  "sources": [
@@ -314,6 +322,16 @@
    "url": "https://commons.wikimedia.org/wiki/File:Rua_Fernandes_Tom%C3%A1s,_Coimbra,_em_Agosto_2025_-_Foto_20.jpg",
    "read": "whole",
    "file": "library/web/commons-wikimedia-org-wiki-file-rua-fernandes-tom-s-coimbra-em-agosto-f56d9b/original.html"
+  },
+  {
+   "id": "sheet",
+   "title": "Fichas de inventário, Rua Fernandes Tomás, lado ímpar: n.os 55-59",
+   "author": "Câmara Municipal de Coimbra",
+   "year": 2008,
+   "page": "PDF pp. 11-13",
+   "url": "",
+   "read": "pages",
+   "file": "library/coimbra/house-inventories/town/cmc-2008-fichas-inventario-rua-fernandes-tomas-lado-impar-doc-6846f5e.pdf"
   }
  ]
 }

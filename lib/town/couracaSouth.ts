@@ -48,10 +48,12 @@ export function couracaSouth(h:House): House {
     }
     case 240575626: {
       if (a[0]!==-59.6 || outline.length!==8) break;
-      const p=mix(d,e,.19),q=local(3.84,11.37),r=mix(a,k,.853);
+      // The step to the low wings follows the edge seen by the laser and in the photo of 2025 (ticket 230).
+      const p=mix(d,e,.19),q:P=[-66,309.3],r=mix(a,k,.91);
       return wings(81.06,82.88,[
         {ring:[a,b,c,d,p,q,r],edges:[0,1,-1,3,-1,-1,7],eaves:81.06,ridge:82.88,
-          planes:[[-.0302,.3109,81.1636],[.0371,-.3165,84.5861]]},
+          // The last plane keeps the flatter south-eastern tail off the northern eave (ticket 1056).
+          planes:[[-.0333,.3047,81.211],[.0442,-.3025,84.569],[0,-.1,82.4],[3,5,45.9]],groups:[[0,1],[2,3]]},
         {ring:[p,e,f,g,q],edges:[3,4,5,-1,-1],eaves:74.42,ridge:75.09,
           planes:[plane(p,[.022,-.1361,76.5816])],panels:[panel(7.96,13.43,1.12,-.94)]},
         {ring:[q,g,k,r],edges:[-1,6,7,-1],eaves:77.33,ridge:77.62,planes:[plane(q,[.0041,-.0969,78.771])]}
@@ -59,14 +61,18 @@ export function couracaSouth(h:House): House {
     }
     case 1493369493:
       if (a[0]===-70.5) return measured(76.45,79.18,{
-        slopes:[[.0105,.5839,76.2908],[.0648,-.5935,82.7991],[.0894,.0107,77.7633],
-          [.004,-.055,76.86],[.53,0,84.82]],groups:[[0,1,4],[2,4],[3]]
+        slopes:[[.0149,.6201,76.355],[.0403,-.5526,82.425],
+          // The western end is a gable wall over a flat strip, laser of 2024 (ticket 1056).
+          [0,0,76.5],[7,0,177.5],
+          // The hip against 2335, off the laser of 2024: 77.3 at 2 m from the wall, 78.8 at 5 m.
+          // The last plane keeps the flat strip at the western end.
+          [-.4995,-.0974,76.779],[-1,0,63.9]],groups:[[0,1,3,4],[2,5]]
       });
       break;
     case 1809117808:
       if (a[0]===-19) return measured(83.93,88.73,{
         slopes:[[.1502,.4615,83.9269],[-.0932,-.3581,92.0254]],groups:[[0,1]],
-        panels:[panel(2.42,3.98,.8,.88)],caps:[stack(1.48,8.43,89.34,.83,.94),stack(12.88,12.96,88.34)]
+        panels:[panel(2.42,3.98,.8,.88)],caps:[stack(1.48,8.43,89.34,.83,.94),stack(14.34,12.42,89.2)]
       });
       break;
     case 2088772404:
@@ -74,8 +80,8 @@ export function couracaSouth(h:House): House {
         slopes:[[.1004,.3957,94.3828],[-.0888,-.3433,100.6876]],groups:[[0,1]],
         panels:[panel(2,6.99),panel(10.43,5.51,.91,1),panel(2,12.42,1.11,-.94),
           panel(8.81,12.44,1.1,-.95),panel(6.36,9.6,.98,-2.6,2),panel(17.39,9.33,1.39,-1.43)],
-        caps:[{ring:box(13.24,11.63,5.94,4.12),plane:[0,0,96.98],tiled:true},
-          stack(4.79,4.43,97.43,1.72,.5),stack(10.39,14.22,97.3)]
+        caps:[{ring:box(13.24,11.63,5.94,2.95),plane:[0,0,96.98],tiled:true},
+          stack(6.28,4.26,98.8,1.72,.5),stack(11.2,14.41,97.1)]
       });
       break;
     case 276284582:
@@ -83,7 +89,7 @@ export function couracaSouth(h:House): House {
         slopes:[[.102,.4068,96.8456],[-.085,-.3377,103.1977]],groups:[[0,1]],
         panels:[panel(11.77,5.59),panel(12.43,10.13,.77,-.94)],
         caps:[{ring:box(1.8,11.87,7.82,2.88),plane:[0,0,97.16],sunken:true},
-          stack(11.45,15.46,98.86,.8,.66)]
+          stack(11.45,15.46,99.5,.8,.66)]
       });
       break;
     case 1910951792:

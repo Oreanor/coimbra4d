@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { Detail } from './build.ts';
 import type { House } from './city.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
@@ -13,7 +14,7 @@ export const CHIADO_STOREYS = [5.05, 3.3, 3.2, 3.2, 1.95] as const;
 export const CHIADO_SPAN = [.175, .825] as const;
 const RECESS = .62, IRON = 'wine';
 
-export const isChiado = (h: House) => h.seed === SEED && h.floor === FLOOR && h.floors === 5 && !h.front &&
+export const isChiado = (h: House) => h.seed === SEED && onFloor(h,FLOOR) && h.floors === 5 && !h.front &&
   h.outline?.length === 5 && h.outline[0][0] === -281.9 && h.outline[0][1] === 42.2 &&
   h.outline[1][0] === -283.7 && h.outline[1][1] === 53.1;
 

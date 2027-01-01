@@ -11,7 +11,7 @@ import { stands, type Street } from '../lib/town/city.ts';
 import { sown, type Green } from '../lib/town/greens.ts';
 import { courtPlantLevel } from '../lib/town/monuments/modernUniversity.ts';
 import { escolas } from '../lib/town/monuments/escolas.ts';
-import { tramRails, tramSection } from '../lib/town/monuments/tram.ts';
+import { tramRails, tramSections } from '../lib/town/monuments/tram.ts';
 import { buildWay, pavingOf } from '../lib/town/ways.ts';
 
 const data = <T>(name: string): T => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'));
@@ -35,7 +35,7 @@ test('the University court has two distinct gardens, then the open terreiro', ()
 
 test('the packed plants include the surveyed trees above the terrace, not buried in the terrain', () => {
   for (const [year, id, n] of [[1873, 'y1873', 57], [1934, 'y1934', 49], [2026, 'today', 16]] as const) {
-    const expected = sown(greens, [], year, 300);
+    const expected = sown(greens, [], year, 300).filter((p) => courtPlantLevel(p.x, p.y, year) !== null); // (of the terrace: the park by the river is counted in cityPark.test.ts)
     assert.equal(expected.filter((p) => p.id !== 'box').length, n);
     assert.equal(expected.filter((p) => p.id === 'araucaria').length, year === 1934 ? 1 : 0);
     const file = join(pub, id, 'plants.bin.gz');
@@ -57,28 +57,13 @@ test('the packed plants include the surveyed trees above the terrace, not buried
   }
 });
 
-test('the 1934 tramway is continuous from Estação Nova to Rua Larga and stops before the gate', () => {
-  const connections = new Map<string, string[]>();
-  for (const way of streets) {
-    const section = tramSection(way);
-    if (!section) continue;
-    const a = section.line[0].join(','), b = section.line.at(-1)!.join(',');
-    for (const [p, q] of [[a, b], [b, a]]) connections.set(p, [...(connections.get(p) ?? []), q]);
-  }
-  const route = new Set<string>();
-  let point = '-525,36';
-  while (point) {
-    assert.ok(!route.has(point));
-    route.add(point);
-    const onward = connections.get(point)!.filter((p) => !route.has(p));
-    assert.ok(onward.length <= 1);
-    if (!onward.length) break;
-    point = onward[0];
-  }
-  assert.equal(route.size, connections.size);
-  assert.ok(route.has('216.5,89')); // under the arch
-  assert.equal(point, '25,141.65');
-  assert.ok(!tramSection(streets.find((s) => s.id === 'patio-das-escolas')!));
+test('the 1934 tramway climbs from Estação Nova to Rua Larga and stops before the gate', () => {
+  const of = (id: string) => tramSections(streets.find((s) => s.id === id && s.from <= 1934 && (s.to ?? Infinity) > 1934)!);
+  // (that all between them hangs together: tests/tramway.test.ts)
+  assert.deepEqual(of('largo-das-ameias')[0].line[0], [-540, 52]);
+  assert.deepEqual(of('largo-do-castelo')[0].line.at(-1), [216.5, 89]); // under the arch
+  assert.deepEqual(of('rua-larga-velha')[0].line[0], [25, 141.65]);
+  assert.equal(tramSections(streets.find((s) => s.id === 'patio-das-escolas')!).length, 0);
 });
 
 test('a metre of clear gauge, no railway sleepers, and no modern tram lines', () => {

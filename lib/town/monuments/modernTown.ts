@@ -2,8 +2,8 @@ import { domDinis } from './domDinis.ts';
 import { joaoIII } from './joaoIII.ts';
 import { universityStadium } from './universityStadium.ts';
 import { coimbraA } from './coimbraA.ts';
-import { pierce, returnStair } from './cruzPassages.ts';
-import { stair } from './cruzAccess.ts';
+import { planasMill } from './planasMill.ts';
+import { soapWorks } from './soapWorks.ts';
 import { portico, swept, turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { balcony, boxFaces, crossOn, facade, finial, footOf, front, ledge, pilaster, portal, rail, round, scroll, shaped, steps, v3, window, wing, type Box, type Detail, type MeshKit, type Row, type Skin } from './modernParts.ts';
@@ -127,46 +127,7 @@ export const hospital: Builder = (kit, it, ground, detail, year) => {
   portal(f, { half: 1.3, top: 3.6, beam: 4.8, y0: 0.3, gable: 'peak' }, 'stone', detail); if (detail < 2) { crossOn(f, 0, top + 2.8, 1.8, 0, detail); steps(f, 0, 2.6, 0.3, ground, detail); }
 };
 
-/** cityHall: Pacos do Concelho beside Santa Cruz (1876-79), off a card of about 1905: ashlar, two storeys, three in its middle, arms over them. */
-export const cityHall: Builder = (kit, it, ground, detail, year) => {
-  // The town hall includes the old passage. Its grid is rotated 1.25°
-  // from the monastery. Match the back of the range at the landing.
-  if (it.id === 'town-hall' && detail < 2) {
-    returnStair(kit,20.8,detail,-32.29,-3.14);
-    pierce(kit,year,20.8,-32.29,-3.14,[stair]);
-  }
-  const [w, d, h] = it.size, mid = Math.min(12, w * 0.27), e = h * 0.68, s = e * 0.5, skin: Skin = { ...STONE, wall: 'plaster', trim: 'stone' };
-  const rows: Row[] = [{ y: 1.5, t: s - 1.2, w: 0.7, rise: 0.35, bars: [2, 3], frame: 0.26 }, { y: s + 1.1, t: e - 1.7, w: 0.72, bars: [2, 3], frame: 0.24, head: 'ledge' }];
-  // Four axes on either side of the three-bay central pavilion (Alvão and June 2026).
-  const surveyed=it.id==='town-hall' && year===2026 && w===50;
-  wing(kit, { box: [-w / 2, -d, w / 2, 0], eaves: e, rise: 2.8, skin, step: 3.7, frontCount:surveyed ? 11 : undefined, rows, bands: [[0, 0.8, 0.12], [s - 0.1, 0.45, 0.22]], quoins: 0.9, leave: (face, u) => face === 'f' && Math.abs(u) < mid / 2 + 0.3 }, ground, detail);
-  const b: Box = [-mid / 2, -Math.min(d, 13), mid / 2, 0.9], f = facade(kit, 0, b[3], 0, 1);
-  wing(kit, { box: b, eaves: h - 1.2, rise: 0, roof: 'flat', parapet: 1.2, skin: { ...skin, wall: 'stone' }, step: mid / 3, bands: [[s - 0.1, 0.45, 0.25], [e - 0.1, 0.4, 0.25]], quoins: 0.7,
-    faces: { f: [{ y: 0.25, t: s - 1.9, w: 0.95, rise: 0.95, back: 'door', frame: 0.3 }, { y: s + 0.5, t: e - 1.6, w: 0.75, bars: [2, 3], head: 'ledge' }, { y: e + 0.6, t: h - 2, w: 0.7, bars: [2, 3], head: 'ledge' }], l: [{ y: e + 0.9, t: h - 2, w: 0.65 }], r: [{ y: e + 0.9, t: h - 2, w: 0.65 }], b: [] } }, ground, detail);
-  if (detail === 2) return;
-  if (surveyed) {
-    const y=s+.4, half=mid/2-.3, bay=(2*half-.42)/3;
-    kit.material='stone';
-    f.block(-half,half,y-.24,y,0,1.1);
-    f.block(-half,half,y,y+.14,.77,1.08);
-    f.block(-half,half,y+.87,y+1.04,.76,1.09);
-    for (const sign of [-1,1]) {
-      const u=sign*(half-.21);
-      f.block(u-.16,u+.16,y,y+.14,0,.91);
-      f.block(u-.16,u+.16,y+.87,y+1.04,0,.91);
-    }
-    for (let i=0;i<4;i++) f.block(-half+i*bay,-half+i*bay+.42,y,y+1.05,.72,1.1);
-    if (!detail) {
-      const spindle=(u:number,d:number)=>turned(kit,u,b[3]+d,
-        [[.105,y+.14],[.105,y+.24],[.065,y+.32],[.125,y+.46],[.06,y+.72],[.1,y+.8],[.1,y+.87]],8);
-      for (let i=0;i<3;i++) for (let j=1;j<=7;j++) spindle(-half+.42+i*bay+j*(bay-.42)/8,.92);
-      for (const sign of [-1,1]) for (const d of [.23,.55]) spindle(sign*(half-.21),d);
-    } else f.block(-half,half,y+.14,y+.87,.84,1);
-  } else if (!detail) balcony(f,0,mid/2-.3,s+.4,'stone',1.1);
-  if (!detail) for (const u of [-1,0,1]) balcony(f,u*mid/3,1.1,e+.5,'stone',.5);
-  const g = facade(kit, 0, 0, 0, 1); for (const q of [-1, 1]) rail(g, q > 0 ? mid / 2 : -w / 2, q > 0 ? w / 2 : -mid / 2, e, 1.05, -0.15, 'stone', detail);
-  kit.material = 'stone'; shaped(f, 0, [[1.9, h], [1.6, h + 0.8], [1.1, h + 1.9], [0.5, h + 2.6], [0.3, h + 3.2]], -0.6, 0.1, true); steps(f, 0, mid / 2, 0.25, ground, detail);
-};
+export { cityHall } from './townHall.ts';
 
 /** A steep roof cut flat on top, as on the pavilions of 1900-1930. */
 function mansard(kit: MeshKit, [x0, z0, x1, z1]: Box, y0: number, y1: number, lean: number, matter: string, top = 'lead') {
@@ -250,6 +211,8 @@ const boilerHall: Builder = (kit, it, ground, detail) => {
 /** factory: sheds of one storey under toothed roofs behind a front of brick or plaster, a boiler's chimney. look.wall, look.chimney. */
 export const factory: Builder = (kit, it, ground, detail, year) => {
   if (it.id === 'caldeiras') return boilerHall(kit, it, ground, detail, year);
+  if (it.id === 'planas-factory') return planasMill(kit, it, ground, detail, year);
+  if (it.id === 'soap-works-martha') return soapWorks(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d, h] = it.size, wall = String(look.wall ?? (year >= 1950 ? 'concrete' : 'plaster')), skin: Skin = { wall, trim: wall === 'brick' ? 'stone' : 'brick', roof: 'tilePale' }, e = h * 0.6, fd = Math.min(9, d * 0.3), n = Math.max(2, Math.round(w / 9)), s = w / n, floors = Math.max(1, Math.round(h / 4.6)), k = h * 0.82 / floors;
   wing(kit, { box: [-w / 2, -fd, w / 2, 0], eaves: h * 0.82, rise: h * 0.18, skin, step: 3.8, rows: Array.from({ length: floors }, (_, i): Row => ({ y: i * k + 1.1, t: i * k + k - 1.3, w: 1.05, rise: 0.3, bars: [4, 4], frame: 0.2 })), leave: (face, u, y) => face === 'f' && Math.abs(u) < 2.4 && y < 3 }, ground, detail);
   kit.material = 'door'; facade(kit, 0, 0, 0, 1).panel(-1.8, 1.8, 0, 3.4, 0.08);
@@ -286,18 +249,6 @@ export const statue: Builder = (kit, it, ground, detail, year) => {
   } else turned(kit, 0, z, [[t * 0.19, b], [t * 0.17, b + t * 0.2], [t * 0.13, b + t * 0.52], [t * 0.17, b + t * 0.76], [t * 0.05, b + t * 0.84]], n);
   turned(kit, 0, z, [[t * 0.045, b + t * 0.83], [t * 0.07, b + t * 0.88], [t * 0.07, b + t * 0.94], [look.robe === false ? 0 : t * 0.075, h]], n - 2);
   for (const s of [-1, 1]) { const a = v3(s * t * 0.15, b + t * 0.76, z), e = v3(s * t * 0.19, b + t * 0.56, z + t * 0.05), g = v3(s * t * 0.05, b + t * 0.58, z + t * 0.16); kit.beam(a, e, t * 0.075, t * 0.075, v3(0, 0, 1), [true, true]); kit.beam(e, g, t * 0.06, t * 0.06, UP, [true, true]); }
-};
-
-/** bandstand: an iron kiosk of eight sides on a stone floor, as in the park by the river (1904). */
-export const bandstand: Builder = (kit, it, ground, detail) => {
-  const [w, d, h] = it.size, r = Math.min(w, d) / 2, z = -d / 2, floor = 1.2, e = h * 0.66, n = 8, a = Math.PI / 8;
-  kit.material = 'stone'; turned(kit, 0, z, [[r, Math.min(0, ground(0, z)) - 1], [r, floor - 0.15], [r + 0.12, floor - 0.12], [r + 0.12, floor]], n, a);
-  const p = (k: number, o: number, y: number) => v3(Math.cos(a + k * Math.PI / 4) * o, y, z + Math.sin(a + k * Math.PI / 4) * o);
-  kit.material = 'green'; for (let k = 0; k < n; k++) { const q = p(k, r * 0.94, 0); if (detail === 2) continue; turned(kit, q.x, q.z, [[0.14, floor], [0.07, floor + 0.7], [0.06, e - 0.5], [0.16, e]], detail ? 4 : 6); }
-  if (detail < 2) { kit.material = 'iron'; for (let k = 0; k < n; k++) { if (k === 1) continue; const A = p(k, r * 0.94, 0), B = p(k + 1, r * 0.94, 0), f = facade(kit, (A.x + B.x) / 2, (A.z + B.z) / 2, Math.cos(a + (k + 0.5) * Math.PI / 4), Math.sin(a + (k + 0.5) * Math.PI / 4)), half = r * 0.94 * Math.sin(a); rail(f, -half, half, floor, 0.95, 0, 'iron', detail, false); if (!detail) f.panel(-half, half, e - 0.45, e, 0.02); } }
-  kit.material = 'slate'; turned(kit, 0, z, [[r * 1.12, e - 0.05], [r * 1.12, e + 0.12], [r * 0.6, e + (h - e) * 0.42], [r * 0.26, e + (h - e) * 0.62]], n, a); kit.material = 'green'; turned(kit, 0, z, [[r * 0.24, e + (h - e) * 0.55], [r * 0.24, e + (h - e) * 0.8], [r * 0.3, e + (h - e) * 0.82], [0, h]], n, a);
-  if (detail === 0) { kit.material = 'timber'; kit.fan(Array.from({ length: n }, (_, k) => p(k, r * 1.1, e - 0.06)), v3(0, -1, 0)); }
-  kit.material = 'stone'; steps(facade(kit, 0, z + r * Math.cos(a), 0, 1), 0, 1.1, floor, ground, detail, { landing: 0.35, run: 0.3, spread: false });
 };
 
 /** stadium: a field with a running track in a ring of stepped stands; look.roof: a roof over the stand at the front; look.open: the stand on the front only. */

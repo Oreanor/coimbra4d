@@ -18,7 +18,9 @@ import { bounds, holes } from './solid.ts';
 const TOWN: Monument[] = JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8'));
 const KINDS = { ...HILL_KINDS, ...JERONIMO_KINDS, ...ARCH_KINDS, artesCollege }, FACULTIES = ['medicine', 'letters', 'general-library'];
 const OURS = TOWN.filter((m) => m.kind in KINDS || FACULTIES.includes(m.id)), MOST = [15000, 3000, 300] as const;
-const shown = (m: Monument) => YEARS.map((y) => y.year).filter((y) => m.from <= y && y < (m.to ?? Infinity));
+// (and in 1960, a year that is being made ready)
+const SHOWN = [...new Set([...YEARS.map((y) => y.year), 1960])];
+const shown = (m: Monument) => SHOWN.filter((y) => m.from <= y && y < (m.to ?? Infinity));
 const byId = (id: string) => { const m = TOWN.find((t) => t.id === id); assert.ok(m, `${id} is not in the town`); return m; };
 
 function drawn(m: Monument, detail: 0 | 1 | 2, year: number, land: (x: number, z: number) => number = () => 0) {
@@ -39,14 +41,14 @@ test('every builder of the hill has a place in the town, and every entry a year 
 });
 
 test('known materials, feet in the ground, no more triangles than its share, within its outline', () => {
-  const slope = (x: number, z: number) => 0.05 * x + 0.03 * z, OUT: Record<string, number> = { jeronimoChurch: 6, /* its five towers down the slope */ jeronimoDormitory: 5, faculty: 8, bishopsHouse: 11, bishopsYard: 6 };
+  const slope = (x: number, z: number) => 0.05 * x + 0.03 * z, OUT: Record<string, number> = { jeronimoChurch: 6, /* its five towers down the slope */ bishopsCorner: 20, /* its arm along the church */ jeronimoDormitory: 5, /* the great stair stands out before the entrance */ jeronimoHouse: 5, /* the block east of it */ artesCollege: 20, faculty: 8, bishopsHouse: 11, bishopsYard: 6 };
   each((m, year, detail, amiss) => {
     const { all, names, n } = drawn(m, detail, year, slope), [w, d, h] = m.size, out = OUT[m.kind] ?? 4, [x0, x1] = bounds(all, 0), [y0, y1] = bounds(all, 1), [z0, z1] = bounds(all, 2);
     if (!(n >= 9 && n <= MOST[detail])) amiss(`${n} triangles`);
     if (!all.every(Number.isFinite)) amiss('a number is none'); for (const name of names) if (!PALETTE[name]) amiss(`made of ${name}`);
     if (y0 > -0.3) amiss(`hangs at ${y0.toFixed(1)}`); if (y1 > h + 2.6 || y1 < h * 0.6) amiss(`${y1.toFixed(1)} high of ${h}`);
-    const left = m.id === 'artes' && year === 1660 ? 14.56 : out; // elevated link over the lane to Jesus
-    if (x0 < -w / 2 - left || x1 > w / 2 + out || z0 < -d - out || z1 > out) amiss(`x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`);
+    const left = m.id === 'artes' && year === 1660 ? 14.56 : m.kind === 'artesCollege' ? 4 : out; // elevated link over the lane to Jesus
+    if (x0 < -w / 2 - left || x1 > w / 2 + out || z0 < -d - Math.min(out, 11) || z1 > Math.min(out, 11)) amiss(`x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`);
   });
 });
 
@@ -67,8 +69,8 @@ test('what stands on the forum stands where its plan has it', () => {
 test('one goes under the bishop’s bridge, and its ends stand in the walls beside it', () => {
   const arch = byId('arco-do-bispo'), palace = byId('bishops-palace-street'), college = byId('se-nova-sacristy'), { all } = drawn(arch, 0, 1934), [w, d] = arch.size;
   // nothing in the way of a tram: 5 m wide, 4 m high in the middle
-  for (let i = 0; i < all.length; i += 9) { const x = (all[i] + all[i + 3] + all[i + 6]) / 3, y = (all[i + 1] + all[i + 4] + all[i + 7]) / 3; assert.ok(!(Math.abs(x - 0.35) < 2.5 && y > 0.1 && y < 4), `something at ${x.toFixed(1)}, ${y.toFixed(1)}`); }
-  const within = (m: Monument, x: number, z: number) => { const p = frameOf([...m.at], m.turn, 0).invert().elements, u = p[0] * x + p[8] * z + p[12], v = p[2] * x + p[10] * z + p[14]; return Math.abs(u) < m.size[0] / 2 && v < 0 && v > -m.size[1]; };
+  for (let i = 0; i < all.length; i += 9) { const x = (all[i] + all[i + 3] + all[i + 6]) / 3, y = (all[i + 1] + all[i + 4] + all[i + 7]) / 3; assert.ok(!(Math.abs(x) < 2.5 && y > 0.1 && y < 4), `something at ${x.toFixed(1)}, ${y.toFixed(1)}`); }
+  const within = (m: Monument, x: number, z: number) => { const p = frameOf([...m.at], m.turn, 0).invert().elements, u = p[0] * x + p[8] * z + p[12], v = p[2] * x + p[10] * z + p[14]; if (m.outline) return m.outline.filter(([ax, az], i, ring) => { const [bx, bz] = ring[(i + 1) % ring.length]; return az > z !== bz > z && x < ax + (bx - ax) * (z - az) / (bz - az); }).length % 2 === 1; return Math.abs(u) < m.size[0] / 2 && v < 0 && v > -m.size[1]; };
   const out = frameOf([...arch.at], arch.turn, 0).elements; for (const z of [0, -d]) for (const [x, m] of [[-w / 2, palace], [w / 2, college]] as const) assert.ok(within(m, out[0] * x + out[8] * z + out[12], out[2] * x + out[10] * z + out[14]), `an end of the bridge is not in ${m.id}`);
 });
 

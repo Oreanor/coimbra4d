@@ -6,6 +6,7 @@ import type { Builder } from '../build.ts';
 import { v3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import { pierce } from './cruzPassages.ts';
 import { altaWalk } from './altaWalk.ts';
+import { LINK } from './jeronimoPlan.ts';
 
 /** Open only modelled front doors and their corresponding inner lining.
  * The short connection between the two is an inferred circulation space. */
@@ -34,7 +35,11 @@ function withCourtDoorsInner(draw: Builder): Builder {
     const routes=detail===2||m.look?.state==='upper'||m.look?.state==='press'?[]:access(m.id,year);
     if (!plan?.entrances.length && !routes.length) return draw(kit, m, ground, detail, year);
     const entries = plan?.entrances ?? [];
-    const restore = pierce(kit, year, 0, 0, 0, [...entries,...routes].map(({box,ceiling}) => [...box,ceiling]));
+    // In the west door of the old cathedral the imposts and the arch stand out into the way. They stay whole: before the leaves
+    // only what is under them is cut.
+    const sill = detail ? -1.94 : -2.34, isPorch = (box: readonly number[]) => m.id === 'se-velha' && box[0] === -1.23;
+    const restore = pierce(kit, year, 0, 0, 0, [...entries,...routes].flatMap(({box,ceiling}): (readonly [number,number,number,number,number])[] =>
+      isPorch(box) ? [[box[0],box[1],box[2],sill,ceiling],[box[0],sill,box[2],box[3],3.74]] : [[box[0],box[1],box[2],box[3],ceiling]]));
     try { draw(kit, m, ground, detail, year); } finally { restore?.(); }
     const up = v3(0,1,0), down = v3(0,-1,0);
     if(m.id==='se-nova-sacristy'){
@@ -51,7 +56,9 @@ function withCourtDoorsInner(draw: Builder): Builder {
     for(const room of routes){
       const {axis,box:[l,t,r,end],ceiling,level}=room;
       // The access envelope extends into the yard. Its lining ends at the facade.
-      const b = m.kind === 'canonsCloister' && axis === 'z' ? Math.min(0, end) : end;
+      // At the old cathedral the open porch has jambs of its own: the lining begins behind the leaves.
+      const porch = isPorch(room.box);
+      const b = m.kind === 'canonsCloister' && axis === 'z' ? Math.min(0, end) : porch ? sill : end;
       if(axis==='cut')continue;
       // Only remove the low breast wall between the existing shafts.
       // No tunnel walls or lintel across the open arcade.
@@ -67,6 +74,9 @@ function withCourtDoorsInner(draw: Builder): Builder {
       const nave=m.id==='se-velha' && l===-8;
       kit.material=m.id==='se-velha'?'stoneOld':'plaster';
       kit.quad(v3(l,ceiling,t),v3(r,ceiling,t),v3(r,ceiling,b),v3(l,ceiling,b),down);
+      // the cut ends of the impost and of the arch, seen from within
+      if(porch)for(const s of [-1,1])for(const [x,y0,y1] of [[detail?1.2:1.05,3.8,4.06],[1.2,4.06,ceiling]])
+        kit.quad(v3(s*x,y0,b),v3(s*1.25,y0,b),v3(s*1.25,y1,b),v3(s*x,y1,b),v3(0,0,-1));
       if(nave){
         const back=facade(kit,0,b,0,-1);
         back.wall(-8,8,level,ceiling,[{u:0,half:1.23,y0:level,spring:4.7,rise:0}],4);
@@ -141,7 +151,7 @@ function withCourtDoorsInner(draw: Builder): Builder {
         const facing = x === l ? 1 : -1;
         const wall = (a: number, z: number) => kit.quad(v3(x,level-.42,a), v3(x,level-.42,z),
           v3(x,ceiling,z), v3(x,ceiling,a), v3(facing,0,0));
-        if (m.kind === 'jeronimoHouse' && facing < 0) wall(-1.1, b);
+        if (m.kind === 'jeronimoHouse' && facing < 0) wall(LINK[3], b);
         else wall(t, b);
       }
       if (m.kind === 'jeronimoHouse')
@@ -149,6 +159,9 @@ function withCourtDoorsInner(draw: Builder): Builder {
       if (m.kind === 'bishopsPalace' && entries[2].box[0] === l && t === -9.6) {
         const [left,,right] = entries[1].box;
         const outerRight = entries[0].box[2];
+        // The ceilings run on under the two gates, a hand past the walls: from above their backs would show there.
+        for (const [a,c,p,q] of [[l,outerRight,-4.21,entries[0].box[3]],[left,right,entries[1].box[1],-10.49]])
+          kit.quad(v3(a,ceiling+.01,p),v3(c,ceiling+.01,p),v3(c,ceiling+.01,q),v3(a,ceiling+.01,q),up);
         kit.quad(v3(l,level,t),v3(left,level,t),v3(left,ceiling,t),v3(l,ceiling,t),v3(0,0,1));
         kit.quad(v3(outerRight,level,b),v3(right,level,b),v3(right,ceiling,b),v3(outerRight,ceiling,b),v3(0,0,-1));
       }

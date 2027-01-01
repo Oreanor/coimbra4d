@@ -32,7 +32,8 @@ test('Pedreira 2026 occupies its east wing and the two shoulders of the recessed
 test('Beco keeps the three street dormers and windows on the open return only',()=>{
   const edges=openings(new MeshKit(),beco,2026);
   assert.equal(edges.find(s=>s.k===3)?.floors.flat().length??0,0);
-  assert.equal(edges.find(s=>s.k===2)?.floors.flat().length,7);
+  // The far end of it meets 3786, 84.5 m high by the laser: three of the seven windows looked into that wall (ticket 1088).
+  assert.equal(edges.find(s=>s.k===2)?.floors.flat().length,4);
   assert.equal(beco.lidar?.compound?.caps?.filter(c=>c.dormer).length,3);
 });
 

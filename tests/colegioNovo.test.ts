@@ -37,6 +37,8 @@ test('within the budget at every distance, on steep land too (the feet and the s
 test('the fronts as measured in 1971 and 1977', () => {
   assert.ok(Math.abs(Math.hypot(PLAN.TIP[0] - PLAN.SE[0], PLAN.TIP[1] - PLAN.SE[1]) - 92.6) < 0.1); assert.deepEqual([EAST.up.length, EAST.blind.length + 1 + EAST.tall.length + EAST.small.length, EAST.low.length + EAST.slits.length], [18, 19, 12]);
   assert.deepEqual([WEST.up.length, WEST.main.length, WEST.cellar.length], [15, 17, 12]); assert.ok(Math.abs(HIGH + 61.5 - 76.4) < 0.2 && Math.abs(LOW + 61.5 - 70.8) < 0.2);
+  // in the middle bay the windows under the gable stand closer together than those of the floors below (DES 40881, photographs of 1973 and 2007)
+  for (const row of [WEST.up, WEST.main, WEST.cellar]) for (const u of [19.5, 14.35, 9.2]) assert.ok(row.some((w) => Math.abs(w - u) < 0.15), `${u}`); assert.deepEqual([...WEST.gable], [18.6, 14.35, 10]); assert.ok(WEST.splay.every((u) => (WEST.main as readonly number[]).includes(u)));
   assert.ok(Math.abs(COURT[2] - COURT[0] - 20.2) < 0.2 && Math.abs(COURT[3] - COURT[1] - 15.1) < 0.2);
 });
 
@@ -58,4 +60,14 @@ test('what the years change', () => {
   const south = row('colegio-novo-south'), tower = (year: number) => top(drawn(south, 0, year), -8, -1, 22, 28.5); assert.ok(tower(1777) < 12 && tower(1873) > 20); // the bell tower of 1859
   assert.deepEqual([1660, 1777, 1873].map((y) => state(y).pyramids), [true, false, true]); assert.ok(state(1660).arch && state(1873).arch && !state(1934).arch);
   const point = row('colegio-novo-point'); assert.ok(top(drawn(point, 0, 1934), 60, 75, 21, 30) > 8 && top(drawn(point, 0, 2026), 62, 75, 21, 30) < 6.5); // kitchen roof and chimneys, then a flat roof
+});
+
+test('balconies of stone, a figure in the gable on the street, and what the works that ended in 1985 opened', () => {
+  const mid = drawn(row('colegio-novo'), 0, 2026), south = (year: number) => drawn(row('colegio-novo-south'), 0, year), near = (all: ReturnType<typeof drawn>, name: string, u: number, v: number, y0: number, y1: number, r = 0.9) => all.filter((c) => c.name === name && Math.hypot(c.p[0] - u, c.p[1] - v) < r && c.p[2] > y0 && c.p[2] < y1).length;
+  for (const u of WEST.balcony) assert.ok(near(mid, 'dark', u, 41.85, 6.3, 6.7) > 10, `no holes under the balcony at ${u}`);
+  for (const v of [-0.2, 41.9]) assert.ok(near(mid, 'marble', 14.35, v, 15.4, 17.6) > 30, `no figure at ${v}`);
+  // the blind wall on the south: 10.4 m with its parapet in 1971; since then the terrace's height by the corner, and between that and the tower a low wall under a railing
+  const wall = (year: number, v0: number, v1: number, iron = true) => top(south(year).filter((c) => iron || c.name !== 'iron'), -6.3, -3.9, v0, v1); assert.ok(wall(1934, 14.2, 15.8) > 10 && wall(1934, 17, 21) > 10);
+  assert.ok(Math.abs(wall(2026, 14.2, 15.8, false) - 5.92) < 0.1 && wall(2026, 14.2, 15.8) < 7, `${wall(2026, 14.2, 15.8)}`); for (const v of [18, 20]) assert.ok(Math.abs(over(south(2026), -11.5 * v / 40.7 + 0.2, v) - 1.72) < 0.1, `${v}: ${over(south(2026), -11.5 * v / 40.7 + 0.2, v)}`);
+  const tower = south(2026); assert.ok(Math.abs(over(tower, -5, 25.5) - 19.95) < 0.1 && Math.abs(top(tower.filter((c) => c.name !== 'iron'), -8, -1, 22, 28.5) - 20.85) < 0.1);
 });

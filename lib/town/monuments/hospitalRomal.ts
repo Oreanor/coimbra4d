@@ -29,6 +29,8 @@ const trimmed: Skin = { ...skin, trim: 'stone' };
 /** Walls up to the lowest of the slopes, with a point where the ridge meets them. */
 function walls(kit: MeshKit, ring: P[], slopes: Slope[], foot: number, skip: readonly number[] = []) {
   const top = (p: P) => Math.min(...slopes.map(s => heightAt(s, p)));
+  // the plans below do not all run the same way round
+  const round = Math.sign(ring.reduce((sum, [x, z], i) => { const [u, v] = ring[(i + 1) % ring.length]; return sum + x * v - u * z; }, 0));
   kit.material = 'white';
   ring.forEach((a, i) => {
     if (skip.includes(i)) return;
@@ -39,7 +41,7 @@ function walls(kit: MeshKit, ring: P[], slopes: Slope[], foot: number, skip: rea
       if (p * q < 0) cuts.push(p / (p - q));
     }
     cuts.sort((p, q) => p - q);
-    const [ax, az] = local(a), [bx, bz] = local(b), out = v3(az - bz, 0, bx - ax).normalize();
+    const [ax, az] = local(a), [bx, bz] = local(b), out = v3(az - bz, 0, bx - ax).normalize().multiplyScalar(-round);
     for (let j = 1; j < cuts.length; j++) {
       const l = at(cuts[j - 1]), r = at(cuts[j]);
       kit.quad(point(l, foot), point(r, foot), point(r, top(r)), point(l, top(l)), out);

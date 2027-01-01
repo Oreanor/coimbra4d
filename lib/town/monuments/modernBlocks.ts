@@ -1,4 +1,3 @@
-import { pressReturn } from './seUpper.ts';
 import { congressHall } from './congressHall.ts';
 import { generalLibrary } from './generalLibrary.ts';
 import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
@@ -6,6 +5,7 @@ import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
 import { physicsRoof } from './altaRoofs.ts';
 import { mathematics } from './mathematics.ts';
+import { medicineFaculty } from './medicineFaculty.ts';
 import { letters } from './letters.ts';
 import { melos } from './melos.ts';
 import { sousaBastos, sousaBastos1914 } from './sousaBastos.ts';
@@ -50,6 +50,7 @@ function rowed(kit: MeshKit, it: { size: readonly [number, number, number] }, ea
 export const faculty: Builder = (kit, it, ground, detail, year) => {
   if (it.id === 'letters' && year === 2026) return letters(kit, it, ground, detail, year);
   if (it.id === 'general-library' && year === 2026) return generalLibrary(kit, it, ground, detail, year);
+  if (it.id === 'medicine') return medicineFaculty(kit, it, ground, detail, year);
   if (it.id === 'mathematics' || it.id === 'mathematics-low') return mathematics(kit, it, ground, detail, year);
   const look = it.look ?? {}, [w, d] = it.size, T = detail === 2; let h = it.size[2];
   if (look.slab) {
@@ -103,7 +104,7 @@ export const faculty: Builder = (kit, it, ground, detail, year) => {
   }
   // the slab of the cornice
   kit.material = PALE.trim; const e = 0.9;
-  for (const { f: g, half } of boxFaces(kit, box[0], box[1], box[2], box[3])) if (!T) { ledge(g, -half - e, half + e, h, h + 0.35, e, detail); }
+  for (const { f: g, half } of boxFaces(kit, box[0], box[1], box[2], box[3])) if (!T) { ledge(g, -half - e, half + e, h, h + 0.35, e, detail); } else g.panel(-half, half, h, h + 0.35, 0);
   kit.material = PALE.roof; kit.quad(v3(box[0], h + 0.35, box[1]), v3(box[2], h + 0.35, box[1]), v3(box[2], h + 0.35, box[3]), v3(box[0], h + 0.35, box[3]), v3(0, 1, 0));
   if (tiles) {
     // set back a little behind the cornice, so that from the street one sees its upper half only
@@ -166,12 +167,11 @@ export const school: Builder = (kit, it, ground, detail, year) => {
   const base = { skin, rows, step: modern ? 3.3 : 3.4, lite: modern, roof: modern ? 'flat' as const : 'hip' as const, bands: modern ? [] : [[s - 0.15, 0.3, 0.14] as const] };
   wing(kit, { ...base, box: [-w / 2, -deep, w / 2, 0], eaves, rise, leave: (face, u, y) => face === 'f' && Math.abs(u) < mid / 2 }, ground, detail);
   if (d > deep + 6) for (const x of [-w / 2, w / 2 - deep]) {
-    const back=it.id==='university-press' && x<0 ? pressReturn : d;
-    wing(kit, { ...base, box: [x, -back, x + deep, -deep + 0.3], eaves: eaves - 0.3, rise, hide: 'f' }, ground, detail);
+    wing(kit, { ...base, box: [x, -d, x + deep, -deep + 0.3], eaves: eaves - 0.3, rise, hide: 'f' }, ground, detail);
   }
   // the middle comes forward with the door
   const f = facade(kit, 0, 1.4, 0, 1), top = h + (modern ? 1.6 : 0.8);
-  wing(kit, { box: [-mid / 2, -deep + 0.5, mid / 2, 1.4], eaves: modern ? top : eaves + 0.9, rise: modern ? 0 : Math.min(rise + 0.6, mid * 0.32), roof: modern ? 'flat' : 'gable', along: 'z', skin, step: mid / 3, rows: modern ? [{ y: 4.4, t: h - 1, w: mid / 9, frame: 0, bars: [2, n * 2] }] : rows.slice(1).map((r) => ({ ...r, w: 0.85, head: 'gable' })), quoins: modern ? 0 : 0.6, hide: 'b' }, ground, detail);
+  wing(kit, { box: [-mid / 2, -deep + 0.5, mid / 2, 1.4], eaves: modern ? top : eaves + 0.9, rise: modern ? 0 : Math.min(rise + 0.6, mid * 0.32), roof: modern ? 'flat' : 'gable', along: 'z', skin, step: mid / 3, rows: modern ? [{ y: 4.4, t: h - 1, w: mid / 9, frame: 0, bars: [2, n * 2] }] : rows.slice(1).map((r) => ({ ...r, w: 0.85, head: 'gable' })), quoins: modern ? 0 : 0.6, faces: { b: [] } }, ground, detail);
   kit.material = 'door'; f.panel(-1.3, 1.3, 0.3, 3.3, 0.08);
   if (detail < 2) { kit.material = skin.trim; f.block(-1.7, -1.3, 0, 3.7, 0, 0.3); f.block(1.3, 1.7, 0, 3.7, 0, 0.3); f.block(-2.1, 2.1, 3.3, 3.8, 0, modern ? 1.6 : 0.5); steps(f, 0, 2.2, 0.3, ground, detail); }
 };

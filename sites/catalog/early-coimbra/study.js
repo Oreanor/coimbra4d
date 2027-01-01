@@ -74,7 +74,8 @@ function markNumber(p,i) {
 function options() {
   const rows=marks.map((p,i)=>({p,i})).filter(({p})=>inSelection(p));
   if (medieval && ['manual','revisit','open'].includes(byId('filter').value))
-    rows.sort((a,b)=>a.p.inspected.individual.n-b.p.inspected.individual.n);
+    // (a house flagged after the reviews has no number of its own: it goes last)
+    rows.sort((a,b)=>(a.p.inspected.individual?.n??1e3)-(b.p.inspected.individual?.n??1e3));
   for (const {p,i} of rows) select.add(new Option(markNumber(p,i) + ' · ' + street(p), i));
 }
 if (medieval) {

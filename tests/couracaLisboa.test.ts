@@ -182,7 +182,7 @@ test('The three adjoining roof surveys retain the stacks and add the measured op
   assert.equal(roof(128661560).panels?.length,1);
   const kit=new MeshKit();
   buildHouse(kit,house(128661560),2026,0);
-  const cover=kit.finish().get('glassRoof')!.getAttribute('position');
+  const cover=kit.finish().get('lead')!.getAttribute('position');
   const heights=Array.from({length:cover.count},(_,i)=>cover.getY(i));
   assert.ok(Math.min(...heights)>92.6 && Math.min(...heights)<92.8);
   assert.ok(Math.max(...heights)>93.6 && Math.max(...heights)<93.7);

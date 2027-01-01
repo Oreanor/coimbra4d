@@ -47,8 +47,8 @@ export type Quarter = Years & Known & {
   /** storeys along single streets (Street.id), where a paper gives them */
   along?: Readonly<Record<string, readonly [number, number]>>;
 };
-export type Tower = Partial<Years> & { at: P; shape: 'round' | 'square' | 'five' | 'half'; /** across, m */ size: number; /** over the wall's top, m */ up: number; id?: string; /** Plain solid turret, flat cover or open enclosure. Suppresses conjectural batter and openings. */ finish?: 'solid' | 'cap' | 'open'; /** its true plan, where that is known: metres from the forum, round it; `shape` and `size` then only say it in words */ outline?: P[]; /** its platform over the SEA, m, where that is known; else `up` */ level?: number; /** false: its teeth are gone, though the wall's stand */ teeth?: false; /** a low roof of tiles in their stead */ roof?: true };
-export type Gate = Partial<Years> & { id: string; at: P; /** the opening, m */ width: number; height: number; /** open: a gap up to the sky, where a street was cut through what is left of the wall */ arch: 'round' | 'horseshoe' | 'pointed' | 'open'; /** how much of its height the curve of its arch takes, m; none: half the opening */ rise?: number; /** Raised masonry gate block with a deeper passage. */ gatehouse?: true; /** towers to its sides, across, m */ towers?: number; /** how much higher than the wall they stand, m */ up?: number; /** false: an arch that was never shut */ leaves?: false };
+export type Tower = Partial<Years> & { at: P; shape: 'round' | 'square' | 'five' | 'half'; /** across, m */ size: number; /** over the wall's top, m */ up: number; id?: string; /** on a wall with a `dress`: a guard’s post (watchPosts.ts), its roof `up` metres over the wall's top */ post?: 'turret' | 'booth' | 'cabin' | 'twin'; /** Plain solid turret, flat cover or open enclosure. Suppresses conjectural batter and openings. */ finish?: 'solid' | 'cap' | 'open'; /** its true plan, where that is known: metres from the forum, round it; `shape` and `size` then only say it in words */ outline?: P[]; /** its platform over the SEA, m, where that is known; else `up` */ level?: number; /** false: its teeth are gone, though the wall's stand */ teeth?: false; /** a low roof of tiles in their stead */ roof?: true };
+export type Gate = Partial<Years> & { id: string; at: P; /** the opening, m */ width: number; height: number; /** open: a gap up to the sky, where a street was cut through what is left of the wall */ arch: 'round' | 'horseshoe' | 'pointed' | 'open'; /** how much of its height the curve of its arch takes, m; none: half the opening */ rise?: number; /** Raised masonry gate block with a deeper passage. */ gatehouse?: true; /** towers to its sides, across, m */ towers?: number; /** how much higher than the wall they stand, m */ up?: number; /** false: an arch that was never shut */ leaves?: false; /** in a wall with a `dress`: no arch, a way between two piers, each so wide, m; its iron leaves stand open */ piers?: { wide: number }; /** in a wall with a `dress`: closed for good, with boarded leaves or with iron bars */ shut?: 'boards' | 'bars'; /** in a wall with a `dress`: the colour of its dressed stones, a name of PALETTE */ stone?: string };
 export type Wall = Years & Known & {
   id: string;
   /** the place it belongs to (Site.id), if it is part of one */
@@ -59,6 +59,12 @@ export type Wall = Years & Known & {
   closed?: boolean;
   /** over the ground, m */
   height: number;
+  /** a garden wall with a `dress`: its height at each point of `line`, m, where that changes */
+  heights?: readonly number[];
+  /** a garden wall that is more than plain (wallDress.ts): small teeth along its outer edge, or a low one of ashlar with plastered panels between posts, or brick on a plastered foot, without a coping */
+  dress?: 'teeth' | 'panels' | 'brick';
+  /** panels: how far along the line the middle of one post stands, m */
+  post?: number;
   /** the walk behind its teeth (without teeth: its top) over the SEA, m, where that is known: one figure, or one for each point of `line`. Then `height` only says it in words of the ground */
   level?: number | readonly number[];
   thick: number;
@@ -69,16 +75,24 @@ export type Wall = Years & Known & {
   teeth: boolean;
   /** the share of its teeth that are broken; none: as its year has it */
   worn?: number;
+  /** the year from which houses stand on it and not only against it (scripts/town/onWall.mjs) */
+  housed?: number;
+  /** lengths of its line under such houses, m from its start: no walk and no teeth there */
+  under?: [number, number][];
   /** which hand of its line is the outside, 1 the right, -1 the left; none: down the hill */
   side?: 1 | -1;
   /** a garden wall's own dress, a name of PALETTE; none: its time's habit */
   face?: string;
+  /** a garden wall without a coping, rounded on top in its own dress */
+  crown?: 'round';
+  /** what is left of a house: an uneven top, no coping */
+  broken?: true;
   /** loopholes, each at its place on the line */
   loops?: P[];
   /** made ground lies behind it up to its top: a wall that holds up a slope */
   holds?: true;
-  /** the grounds of one house or one institution: no ordinary house stands inside it (scripts/town/plots.mjs), however deep it is */
-  shut?: true;
+  /** the grounds of one house or one institution: no ordinary house stands inside it (scripts/town/plots.mjs), however deep it is; points: those grounds, where the line does not go round them */
+  shut?: true | readonly P[];
   towers: Tower[];
   gates: Gate[];
 };
@@ -124,6 +138,8 @@ export type Monument = Years & Known & {
   sign?: number;
   /** what this one has of its kind's own */
   look?: Record<string, string | number | boolean>;
+  /** paved ground of its own, its whole plan or these rings: nothing is sown there by rule, the trees of the photographs stand */
+  paving?: true | P[][];
 };
 export type City = { streets: Street[]; quarters: Quarter[]; walls: Wall[]; monuments: Monument[]; sites?: Site[] };
 
@@ -157,7 +173,7 @@ export type RoofParapet = readonly [edge:number, start:number, end:number, inset
  * A cap has a clockwise footprint and a plane in the same frame as the roof. */
 export type CompoundRoof = {
   /** Uniform finish on sloping sheet roofs as well as terraces. */
-  finish?: 'gravel'|'tile'|'slate'|'white'|'green';
+  finish?: 'gravel'|'tile'|'slate'|'white'|'green'|'red';
   panels?: RoofPanel[];
   slopes: RoofPlane[];
   groups: number[][];
@@ -168,11 +184,15 @@ export type CompoundRoof = {
       hipRise?: number;
       cheeks?: 'slate'|'timberWorn';
       /** A raised cover with a distinct finish from the terrace below. */
-      finish?: 'slate'|'white'|'tile';
+      finish?: 'slate'|'white'|'tile'|'glassRoof'|'red'|'green';
       /** Glazing on this raised plane, independent of the lower roof. */
       panels?: RoofPanel[];
       /** An inset roof terrace, with walls facing the opening. */
       sunken?: boolean;
+      /** A light well that goes on down through the deck of the storey below, so it has no floor here. */
+      through?: boolean;
+      /** A band of windows along each wall of a light well. The number of panes is assumed. */
+      glazed?: boolean;
       /** Fewer than two supporting high returns. Estimated from analogues or shadows. */
       inferred?: boolean;
       /** Rise of a dormer ridge above the plane of its two side lips, in metres. */
@@ -184,7 +204,7 @@ export type CompoundRoof = {
  * original outline, with -1 for a new internal wall between volumes. */
 export type RoofPart = {
   /** Light sheet or terrace surface, distinct from the default clay tiles. */
-  finish?: 'white'|'gravel';
+  finish?: 'white'|'gravel'|'slate';
   ring: P[]; edges: number[]; eaves: number; ridge: number; planes?: RoofPlane[]; panels?: RoofPanel[];
   /** Intersecting ridges within this wing, indexed into its own planes. */
   groups?: CompoundRoof['groups'];
@@ -203,6 +223,11 @@ export type RoofPart = {
    * Edge refers to the original outline. Above is the absolute clearance
    * required under the sill where a lower roof meets the wall. */
   windowSpan?: { edge: number; start: number; end: number; above?: number };
+  /** Sides of this ring that rise over a lower level of the same building: [side of the ring, absolute height of the
+   * roof or the ground below]. The storeys above it have windows; other inner sides stay blind. */
+  over?: [number, number][];
+  /** Absolute level of the lowest storey, where this level goes down the hill below the street door. */
+  base?: number;
 };
 /** An ordinary house, as scripts/town/plots.mjs sets it. Its front is `w` wide and looks to `turn`; `at` is the middle of the front. */
 export type House = {
@@ -212,6 +237,10 @@ export type House = {
   sourceId?: string;
   /** Measured contact with a neighbouring volume, without replacing an existing facade or roof. */
   adjoining?: AdjoiningRoof[];
+  /** The same, found by the build from the models next door (scripts/town/beside.mjs): only the general rule for windows heeds it. */
+  beside?: AdjoiningRoof[];
+  /** What of its back is behind the stones of the town's wall it stands on, this year only (scripts/town/onWall.mjs). */
+  onWall?: AdjoiningRoof[];
   /** Visible walls in the 2026 street survey. Volume zero is the footprint, then towers in order. */
   streetWalls?: import('./streetWalls.ts').StreetVolume[];
   /** Stepped roofs, in world metres. Levels count from the building's base. */
@@ -244,8 +273,14 @@ export type House = {
   joined?: readonly [boolean, boolean];
   /** sides of its plan besides the front that stand free on a street or a square, by their number in the plan (0 is the front); with [number, from, to]: free only so far along it, m, another house stands against the rest */
   open?: (number | readonly [number, number, number])[];
+  /** stretches of the outline with room for tiled eaves over them, found by the build (scripts/town/eaves.mjs): side, from, to, m along it */
+  eaves?: (readonly [number, number, number])[];
+  /** height the wall on the street reaches over the surveyed tiles (data/parapet-fronts.json) */
+  rim?: number;
   /** its face, where it was looked at (sites/coimbra-timeline/data-in/seen-2026.json) */
   front?: HouseFront;
+  /** a round tower or dome a surveyed house draws itself from near: this one stands for it from afar */
+  farBay?: HouseFront['roundBay'];
   /** a house whose real outline is known (from 1873 on: today's map): in place of `w` × `d` */
   outline?: P[];
   /** Open to the sky. Inner rings run the opposite way to the outside walls.
@@ -271,7 +306,7 @@ export type House = {
  */
 export type HouseFront = {
   /** Across the street front from left to right. d door, s glazed shop, p raised display window, g gate, G full gate, A gate with a glazed transom, P car passage, w window, i window with a low guard, h high light, v grille, V high grille in a tall hall, x blocked arch, X brick infill, - solid wall.
-   * Upper rows use w window, t closed shutters, r wide glazing, s individual railing, b curved balcony, l shared balcony,
+   * Upper rows use w window, t closed shutters, r wide glazing, s individual railing, b curved balcony, l shared balcony, L a window with its sill behind that balcony,
    * j Juliet balcony, i low iron guard on the sill, a large arch, n short window, c covered stone balcony, q recessed loggia,
    * Q single loggia, S stair glazing, T curtain glazing, h slit, v ventilation grille, u open structural bay without glass or rail, X brick infill, - blank wall. Repeated l or q marks one span. */
   ground?: string; rows?: readonly string[];
@@ -330,7 +365,7 @@ export type HouseFront = {
    * adjoining street are open behind one pier. Depth is along the return. */
   cornerPassage?: {end:'left'|'right'; depth:number; steps?:number};
   /** Ironwork and visible bearing stones of continuous balconies, by storey. */
-  balconyDetail?: Record<number,{pattern?:'rings'|'ringBand'|'wave'|'scroll'|'lattice'|'uprights'; corbels?:number; paired?:boolean}>;
+  balconyDetail?: Record<number,{pattern?:'rings'|'ringBand'|'wave'|'scroll'|'lattice'|'uprights'|'boards'; corbels?:number; paired?:boolean}>;
   /** Outdoor unit on the street wall. Storey, window number and lower corner. */
   wallUnit?: readonly [number,number,'left'|'right'|'between'];
   /** Columns and rows of glass on a known storey. */
@@ -350,7 +385,20 @@ export type HouseFront = {
     /** A continuous grid follows the arch. A lower louvre replaces only its bottom half. */
     archedGrid?:boolean; lowerLouvre?:boolean;
     fanTracery?:boolean; ogeePair?:boolean; recess?:number;
-    triangularHood?:boolean; transomPanes?:number; transomFinish?:string; stoneCap?:boolean; shutterBox?:string;
+    /** A Manueline lintel of three lobes; a painted surround over the stone; a barred eight-sided light above the door. */
+    cusped?:boolean; painted?:string; octagon?:boolean;
+    /** Rough bossed blocks up both jambs, smooth stone between them. */
+    blocked?:boolean;
+    triangularHood?:boolean;
+    /** A straight-headed door between fluted pilasters, a low round hood over it. */
+    roundHood?:boolean;
+    /** Half-width of a low open pediment over this bay and its neighbours, m. */
+    wideHood?: number;
+    /** Paint of this window alone; its iron guard stands between the jambs and has the same paint. */
+    frame?: string; insetRail?: boolean;
+    /** An open porch behind the arch: a low parapet with ironwork, a timber door on the back wall.
+     * `sill`: height of the parapet over the foot of the opening, m. */
+    porch?: { sill: number; wall: string }; transomPanes?:number; transomFinish?:string; stoneCap?:boolean; shutterBox?:string;
   }>>;
   /** Square ceramic cladding on the masonry between windows, by level. */
   tileRows?:readonly number[];
@@ -421,6 +469,8 @@ export type HouseFront = {
   loggiaFinish?: string;
   /** Raised principal floor above basement lights. Metres above the front pavement. */
   raisedBase?: number;
+  /** Storeys of less than 2.3 m, counted on a photograph and confirmed by the measured eaves. Without it the walls would rise above their roof. */
+  lowStoreys?: boolean;
   /** Raise the window row while keeping the doors on the pavement. */
   sillLift?: number;
   /** The photograph shows its doors going down to the sloping pavement, their heads level, without steps. */
@@ -439,9 +489,11 @@ export type HouseFront = {
    * Rails give edge and start/end fractions on the resulting terrace. */
   /** Where a wing ends, plan replaces the parallel offsets. Each point gives metres along
    * the first edge, metres inward and the original edge for its windows (-1 for a blind wall). */
-  tiers?: readonly { first:number; inset:readonly number[]; plan?:readonly (readonly [number,number,number])[]; wall?:string;
+  tiers?: readonly { first:number; inset:readonly number[]; /** stands out beyond the tier below it */ overhang?:true; /** the same body without the lower pieces at its back, its front goes on through */ cut?:true; plan?:readonly (readonly [number,number,number])[]; wall?:string;
     /** Survey relative to the first vertex of this particular setback. */
     measured?: { outline:P[]; roof:CompoundRoof };
+    /** How far each wall of this outline ends below its eaves, by edge, where the measured roof comes down lower. */
+    drops?: Record<number,number>;
     /** Projecting tiled lips on the specified edges, below the next storey.
      * Planter positions are fractions along a terrace edge. */
     eavesEdges?: readonly number[]; planters?: readonly (readonly [number,number])[];
@@ -456,7 +508,8 @@ export type HouseFront = {
   /** Circular corner bay or lantern. Centre along and inward from the front,
    * cornice, tip and window sills in the same height datum as the survey. */
   roundBay?: { centre:[number,number]; radius:number; top:number; peak:number;
-    sills:number[]; finish:string; dome?:boolean; octagonal?:boolean };
+    sills:number[]; finish:string; dome?:boolean; octagonal?:boolean;
+    /** Only from afar: nearer the house draws its own. */ far?:boolean };
   /** Raised section at the left of the street elevation with its own roof. */
   atticWing?: { width:number; depth:number; eaves:number; ridge:number };
   /** Flat rooftop volumes above an irregular footprint. Boxes are in metres in
@@ -467,14 +520,20 @@ export type HouseFront = {
   /** Detached retaining wall. Local metres from the first corner along the
    * frontage and out towards the pavement. Vertical levels are absolute. */
   gardenWall?: { span:[number,number]; out:number; bottom:number; top:number;
-    finish:string; mesh?:boolean; gates?:[number,number][]; landing?:number };
+    finish:string; mesh?:boolean; gates?:[number,number][]; /** Head of the gates, where the wall runs on over them. */ gateTop?:number; landing?:number };
   /** Wall above the cornice, with an optional raised gable over part of one side. */
   parapetHeight?: number;
+  /** Openwork panels of clay let into that wall, evenly along it. */
+  parapetPanels?: { count: number; finish: string };
+  /** The same rough blocks up both corners of the front, through this many storeys. */
+  blockedCorners?: number;
   pediment?: { edge: number; span: [number,number]; windows: number; eye?: boolean };
   /** Frame of exposed metal along the edge of a flat roof. */
   roofRail?: { edge:number; span:[number,number] };
   /** Projecting glass bay over the entrance of a secondary street wall. Axis counts from one. */
-  glassBay?: { edge:number; axis:number; projection:number };
+  glassBay?: { edge:number; axis:number; projection:number;
+    /** A bay hanging over an open entrance: metres above the pavement of its side where it begins, and above the eaves where it ends. */
+    from?:number; over?:number };
   /** Open iron bars across a recessed balcony. */
   loggiaRails?: boolean;
   /** Round windows by storey (one-based), fraction along the wall and optional street edge. The last fraction sets the centre vertically within the storey. */
@@ -483,8 +542,12 @@ export type HouseFront = {
   roofBalustrade?: boolean;
   /** Carry the base cladding through the low storey above the shop. */
   doubleBase?: boolean;
+  /** Paint of the moving leaves of casements, where the fixed frame round them has another. */
+  leafFinish?: string;
   /** Paint of the exposed roof underside and the metal balcony railings. */
   soffit?: string; railFinish?: string;
+  /** How far the surveyed eaves over an edge lie under those of the street, m. The wall there and its rows of windows end lower. */
+  eavesDrop?: Record<number, number>;
   /** Other street walls, indexed in the outline starting at the main elevation (0). */
   sides?: Record<number, {
     /** A wing with fewer, taller storeys under the same eaves. Split is a fraction
@@ -493,7 +556,9 @@ export type HouseFront = {
     /** Visible part of the free wall, measured from the left. Omitted rows stay automatic. */
     span?: readonly [number,number]; shopfronts?: HouseFront['shopfronts']; paneGrid?: HouseFront['paneGrid'];
     /** One row of shop entrances on a staircase can span several low street levels. */
-    mergeBase?:number; transomRows?:HouseFront['transomRows']; crossedRails?:HouseFront['crossedRails'];
+    mergeBase?:number;
+    /** On a street that falls along the wall, how far its lowest storey begins under the pavement of the middle, m. */
+    lowerBy?:number; transomRows?:HouseFront['transomRows']; crossedRails?:HouseFront['crossedRails'];
     tileRows?:HouseFront['tileRows'];
     bayDetails?:HouseFront['bayDetails'];
     shopGrilles?:HouseFront['shopGrilles']; shopRecess?:HouseFront['shopRecess'];
@@ -541,7 +606,9 @@ export type HouseFront = {
   /** Steep lower roof with dormers on each observed wall. o round, a arched, w rectangular, b crowned with a projecting stone balcony, - blank. */
   mansard?: { finish: string; faces: Record<number, string>; crown?: { rise:number; finish:string };
     /** Include the steep skirt in the measured eaves datum. D is a paired light. */
-    skirt?:number };
+    skirt?:number;
+    /** How much lower the slate band ends over each wall, where the roof behind comes down below it. */
+    drops?:Record<number,number> };
   /** Glazed balconies wrap a bevel on the right, from a fraction of the front to a fraction of the return. */
   cornerBalconies?: { start: number; end: number };
   /** Existing project heights above the terrain datum. Keep the roof line when re-spacing the surveyed floors. */
@@ -561,6 +628,8 @@ export type HouseFront = {
   /** Occupied gable with a raised curved verge or the straight roof line.
    * The attic row stays inside the gable. Consecutive l doors share one balcony. */
   shapedEnd?: { edge: number; row: string; straight?: boolean;
+    /** A triangle in the middle and a shoulder at either end, upright towards it, with a stone ball on the corner. */
+    broken?: boolean;
     /** Painted verge along the roof line. n marks a short light below a low slope. */
     trim?: string; frieze?:string };
   /** Tiled eaves projecting from an edge of a measured roof, with a timber underside. */
@@ -581,6 +650,8 @@ export type HouseFront = {
   /** Horizontal steel ties across a surviving wall. Edge, storey below the tie,
    * fractions from left to right. Ignored for a roofed building. */
   wallTies?: readonly (readonly [number, number, number, number])[];
+  /** Paint of the outer box round sashes of another colour. The rail divides them at a fraction of the height. */
+  casing?: { finish: string; rail?: number };
   frame?: string; band?: string; corners?: string; belts?: string; low?: string;
   /** Party walls identified by the original edge indices after rotating the plan. */
   blindEdges?: readonly number[];
@@ -588,7 +659,7 @@ export type HouseFront = {
   /** A shed roof has a single pitch rising away from the street edge. */
   roof?: 'eaves' | 'gable' | 'hip' | 'shed' | 'flat'; setback?: boolean; terrace?: boolean; end?: 'left' | 'right';
   /** Finish of a pitched roof when the street view shows a different covering. */
-  roofFinish?: 'tile' | 'tileOld' | 'tilePale' | 'slate' | 'lead';
+  roofFinish?: 'tile' | 'tileOld' | 'tilePale' | 'slate' | 'lead' | 'red';
   /** Upper floors behind a lower street wing. Depth is in metres along the sides. */
   setbackLevels?: number; setbackDepth?: number;
   /** A continuous guard in front of the recessed top storey. */
@@ -609,8 +680,12 @@ export type HouseFront = {
   upperTop?: number;
   /** Ground-floor windows can be much narrower than the vehicle gates next to them. */
   windowHalf?: number;
+  /** Sill of the ground-floor windows over the floor, m, where the street view shows them almost down to the pavement (0.85 without it). */
+  groundSill?: number;
+  /** Walls (edges of the outline) that go up to the slanting tiles without a cornice across them. */
+  plainHead?: readonly number[];
   /** A tiled lip along the lower street eaves in front of the upper volume. */
-  ledgeEaves?: boolean;
+  ledgeEaves?: boolean | readonly number[];
   /** Fractions along the street wall occupied by the upper wing. The lower wing
    * to the right can have its own finish. Optional stone rails in front of the exposed roof. */
   setbackStart?: number; setbackEnd?: number; wingWall?: string; ledgeRails?: boolean;

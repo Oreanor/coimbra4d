@@ -93,7 +93,7 @@ const sansao: Builder = (kit, _m, ground, detail, year) => {
 // Here each stream fans into three as it falls into the tazza.
 /** The bowl on a foot of Hoefnagel's V. look.basin: his Q on the market square: the same over a round tank, with three plain jets. */
 const saoJoaoBasin: Builder = (kit, it, ground, detail) => {
-  const n = [32, 10, 8][detail], z = -2.05, tank = it.look?.basin === true, land = Math.max(0, ground(-1.6, z), ground(1.6, z)), y = land + (tank ? 0.3 : 0);
+  const n = [32, 10, 8][detail], z = -2.05, tank = it.look?.basin === true, land = Math.max(0, ...Array.from({ length: 8 }, (_, i) => ground(2.05 * Math.cos(i * Math.PI / 4), z + 2.05 * Math.sin(i * Math.PI / 4)) - 0.1)), y = land + (tank ? 0.3 : 0);
   kit.material = 'stoneDark';
   turned(kit, 0, z, [[2.05, footOf(ground, [-2.05, -4.1, 2.05, 0])], [2.05, land + 0.14]], n);
   if (tank) {

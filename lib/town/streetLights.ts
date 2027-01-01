@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { worldTime, type SimpleLitUniforms } from '../../src/world3d/map/simpleLit.ts';
 import { burner, flameGLSL, lightMap } from './lamplight.ts';
-import { lantern } from './lanterns.ts';
+import { lantern, wiresOf } from './lanterns.ts';
 import type { Lamp } from './lamps.ts';
 
 const common = `
@@ -47,6 +47,7 @@ function fixture(glass: boolean, uniforms: THREE.ShaderMaterial['uniforms']) {
     `,
     fragmentShader: `
       uniform vec3 uSun, uSunColor, uAmbient, uCameraPos;
+      uniform float uKind;
       varying vec4 vTint;
       varying vec3 vNormal, vAt, vLocal;
       varying float vLit;
@@ -65,7 +66,9 @@ function fixture(glass: boolean, uniforms: THREE.ShaderMaterial['uniforms']) {
           vec3 light = uAmbient + uSunColor * 0.66 * max(0.0, dot(n,uSun));
           float d = length(vLocal);
           float warm = (0.22 + 0.78 * max(0.0, dot(n, -vLocal/max(0.01,d)))) / (0.08 + d*d);
-          vec3 colour = vTint.rgb * (light + vec3(1.0,0.36,0.06) * warm * 0.48 * vLit);
+          vec3 colour = vTint.rgb * (light + (uKind > 4.5 ? vec3(1.0,0.72,0.42) * 0.6 : vec3(1.0,0.36,0.06)) * warm * 0.48 * vLit);
+          // milk glass: white by day, lit through at night
+          if (vTint.w > 0.2 && vTint.w < 0.5) colour = mix(colour, vec3(1.9,1.55,1.06), vLit * 0.92);
           if (vTint.w > 0.5) {
             float core = 1.0 - smoothstep(0.01, 0.17, abs(vLocal.y));
             colour = mix(vec3(1.42,0.27,0.02), vec3(2.7,1.36,0.36), core) * vLit;
@@ -87,8 +90,9 @@ function glow(lights: Lamp[], uniforms: THREE.ShaderMaterial['uniforms']) {
     vertexShader: `
       ${common}
       attribute float kind;
-      varying float vLit;
+      varying float vLit, vWhite;
       void main() {
+        vWhite = step(4.5, kind);
         vec4 at = modelMatrix * vec4(position,1.0);
         float d = length(at.xyz - uCameraPos);
         vLit = burning(position, kind) * (1.0 - smoothstep(350.0, 950.0, d));
@@ -97,12 +101,12 @@ function glow(lights: Lamp[], uniforms: THREE.ShaderMaterial['uniforms']) {
       }
     `,
     fragmentShader: `
-      varying float vLit;
+      varying float vLit, vWhite;
       void main() {
         vec2 p = gl_PointCoord * 2.0 - 1.0;
         float r = dot(p,p);
         float alpha = exp(-62.0*r) + 0.23 * exp(-5.3*r);
-        gl_FragColor = vec4(1.0,0.52,0.16,alpha*vLit);
+        gl_FragColor = vec4(mix(vec3(1.0,0.52,0.16), vec3(1.0,0.76,0.46), vWhite),alpha*vLit);
       }
     `,
   });
@@ -120,8 +124,8 @@ export function streetLights(lights: Lamp[], paint: THREE.ShaderMaterial, sky: S
   const points = glow(lights, uniforms);
   const group = new THREE.Group();
   group.add(points);
-  const batches = [...new Set(lights.map(l => l.mount))].map(mount => {
-    const models = lantern(mount), same = lights.filter(l => l.mount === mount);
+  const drawn = lights.filter(l => !l.bare), batches = [...new Set(drawn.map(l => l.mount))].map(mount => {
+    const models = lantern(mount), same = drawn.filter(l => l.mount === mount);
     const poses = same.map(l => new THREE.Matrix4().makeRotationY(Math.atan2(l.nx,l.nz)).setPosition(l.x,l.y,l.z));
     const meshes = [models.body,models.glass].flatMap((geometry,i) => {
       if (!geometry) return [];
@@ -133,6 +137,9 @@ export function streetLights(lights: Lamp[], paint: THREE.ShaderMaterial, sky: S
     });
     return { meshes, poses };
   });
+  // The wires that carry the lamps over the street go from wall to wall, each its own length.
+  const tied = lights.filter(l => l.wire), wires = tied.length ? new THREE.InstancedMesh(wiresOf(tied), fixture(false, { ...uniforms, uKind: { value: 5 } }), 1) : undefined;
+  if (wires) { wires.setMatrixAt(0, new THREE.Matrix4()); wires.frustumCulled = false; group.add(wires); }
   // Only draw the detailed ironwork close by. The lights on the ground and
   // the distant points remain, including in the view from the other bank.
   function choose(eye: THREE.Vector3) {
@@ -151,6 +158,7 @@ export function streetLights(lights: Lamp[], paint: THREE.ShaderMaterial, sky: S
     group.removeFromParent();
     map.dispose();
     points.geometry.dispose(); points.material.dispose();
+    if (wires) { wires.geometry.dispose(); (wires.material as THREE.Material).dispose(); wires.dispose(); }
     for (const { meshes } of batches) for (const mesh of meshes) {
       mesh.geometry.dispose(); mesh.material.dispose(); mesh.dispose();
     }

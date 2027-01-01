@@ -1,6 +1,14 @@
 {
  "note": "Dates of houses of today looked up on 25.12.2026, large buildings on the web and named houses in their cards. [from, to, what the source says, address, how sure, (proof of from|proof of to), (likeliest year)]. A span over twelve years is a bound, not a date. The numbers are those of outlines-base.json.gz, not of the newer data/outlines.json.gz.",
- "houses": {"348": [1944, 1947, "The house to the left of the Hotel Astoria: the insurers A Nacional bought the first Hotel Avenida (no. 21) in 1944 to enlarge the Astoria, the works lasted until about 1947 (S. Silva 2018, pp. 68, 76). Not yet on images/coimbra/c1935-1955-hotel-astoria-coimbra-81.jpg, already on coimbra-131 (trolleybuses run from 1947). Its outline was one with the hotel's until 27.12.2026", "Avenida Emidio Navarro 21", "sure", "B|B", 1946], 
+ "houses": {
+  "564": [1935,2018,"Low flat building in the garden wall behind the theatre of the Cerca de São Bernardo. Nothing stands here on the plan of 1934 (Calmeiro 2015, vol. 2, PDF 95; share 0.001), on OpenStreetMap by 8.11.2018; the survey of 2024 gives one flat roof at 35.0 m, level with the garden. The likeliest year is that of the works for the theatre (trench of its drains, March-April 2004). The census span 1919-1945 was that of the block, ticket 388","library/coimbra/reports/town/cmc-2011-acompanhamento-arqueologico-vala-teatro-cerca-sao-bernardo-doc-ee07262.pdf","fairly","A|A",2004],
+  "290": [
+   1899,
+   1902,
+   "Deed of 3 August 1899: the town gives the old slaughterhouse and its ground for a branch of the Manutenção Militar; a newspaper of 1902 speaks of it at work. Not on the town plan of 1873-75, on that of 1919 with today's outline",
+   "Manutenção Militar, Avenida Sá da Bandeira (Anacleto 2017, library/coimbra/web/acerca-coimbra-manutencao-militar-reintegracao-101293/text.txt)",
+   "sure"
+  ],"348": [1944, 1947, "The house to the left of the Hotel Astoria: the insurers A Nacional bought the first Hotel Avenida (no. 21) in 1944 to enlarge the Astoria, the works lasted until about 1947 (S. Silva 2018, pp. 68, 76). Not yet on images/coimbra/c1935-1955-hotel-astoria-coimbra-81.jpg, already on coimbra-131 (trolleybuses run from 1947). Its outline was one with the hotel's until 27.12.2026", "Avenida Emidio Navarro 21", "sure", "B|B", 1946], 
   "0": [
    2006,
    2006,

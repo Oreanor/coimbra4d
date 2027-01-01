@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { slopesOf } from './roofTop.ts';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {MeshKit} from '../lib/town/build.ts';
@@ -17,7 +18,7 @@ test('Praça 8 de Maio: the three roof surveys reach the rendered mesh',()=>{
     for (const detail of [0,1,2] as const) {
       const kit=new MeshKit();
       buildHouse(kit,h,2026,detail);
-      const top=Math.max(...Array.from(kit.finish().values(),g=>g.boundingBox!.max.y));
+      const top=Math.max(...Array.from(slopesOf(kit),g=>g.boundingBox!.max.y));
       assert.ok(Math.abs(top-expected)<.04,String([seed,detail,top]));
     }
     assert.deepEqual(h,initial);
@@ -41,7 +42,7 @@ test('103 has four upper windows on each side of the central pavilion',()=>{
     const edges=new Set<number>();
     for(let i=0;i<glass.count;i++) {
       const x=sign*glass.getX(i),y=glass.getY(i),z=glass.getZ(i);
-      if(x>6 && y>6 && y<11 && z>=0 && z<.5) edges.add(Math.round(x*100));
+      if(x>6 && y>6 && y<11 && z>.6 && z<1.2) edges.add(Math.round(x*100));
     }
     assert.equal(edges.size,8);
   }

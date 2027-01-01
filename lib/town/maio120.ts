@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, CompoundRoof } from './city.ts';
 
 // Praça 8 de Maio. CMC 2021/24 shows the coverings behind the straight
@@ -5,7 +6,7 @@ import type { House, P, CompoundRoof } from './city.ts';
 export function maioPlot(h: House): House {
   const f=h.front, r=h.outline;
   if (!r || r.length!==4 || !f || f.from!==2026 || f.profile || h.lidar || h.streetWalls) return h;
-  if (h.seed===1178387750 && h.floor===19.75 && f.rows?.join('/')==='ww/ll/ll') {
+  if (h.seed===1178387750 && onFloor(h,19.75) && f.rows?.join('/')==='ww/ll/ll') {
     const roof:CompoundRoof={
       finish:'tile',slopes:[[.23,-.073,32.95]],groups:[[0]],
       caps:[{ring:[r[0],r[1],[-302.29,-223.89],[-305.47,-222.5]],
@@ -15,7 +16,7 @@ export function maioPlot(h: House): House {
       ribbonRows:{3:{0:{span:[.055,.945],panes:4,height:[.16,.83],frame:'white',recess:.07}}},
       profile:{eaves:32.84,ridge:33.59,measured:{outline:r,roof}}}};
   }
-  if (h.seed===1743333451 && h.floor===19.76 && f.rows?.join('/')==='a/ww/ww') {
+  if (h.seed===1743333451 && onFloor(h,19.76) && f.rows?.join('/')==='a/ww/ww') {
     const roof:CompoundRoof={
       finish:'gravel',slopes:[[.39,.025,32.13],[0,-.045,32.31],[0,0,31.42]],
       groups:[[0,1],[2]],
@@ -25,7 +26,7 @@ export function maioPlot(h: House): House {
     };
     return {...h,front:{...f,profile:{eaves:31.39,ridge:32.74,measured:{outline:r,roof}}}};
   }
-  if (h.seed===765011182 && h.floor===20.53 && f.setbackDepth===.58 && !h.adjoining) {
+  if (h.seed===765011182 && onFloor(h,20.53) && f.setbackDepth===.58 && !h.adjoining) {
     const side=f.sides?.[3];
     const sides=side?.ground==='ps' ? {...f.sides,3:{...side,
       shopfronts:{...side.shopfronts,2:{...side.shopfronts?.[2],step:true}}}} : f.sides;

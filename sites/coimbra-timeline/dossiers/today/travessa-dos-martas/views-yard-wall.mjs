@@ -1,0 +1,13 @@
+// The brick yard wall on Rua Carlos Alberto Pinto de Abreu (ticket 1067) from the two panorama points and from its yard, on the ground of the laser survey. BEFORE=1 without the wall; OUT=file.
+import sharp from 'sharp';import {readFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import {MeshKit} from '../../../../../src/world3d/landmarks/meshKit.ts';import {buildHouse} from '../../../../../lib/town/houses.ts';import {buildWall} from '../../../../../lib/town/walls.ts';import {PALETTE} from '../../../../../lib/town/palette.ts';import {camera,rgb} from '../../../../../scripts/town/raster.mjs';
+const bin=readFileSync('node_modules/.cache/coimbra-lidar/ground.bin'),raw=(x,z)=>bin.readUInt16LE(2*((Math.round(z)+3000)*5200+Math.round(x)+2200))/100;
+const ground=(x,z)=>{for(let r=0;r<9;r++)for(const s of x<-846.2?[-1,1]:[1,-1]){const v=raw(x+r*s,z);if(v)return v}return 25};
+const t=JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz'))),lists=[];
+const add=k=>{for(const[key,g]of k.finish()){const q=g.index?g.toNonIndexed():g,p=q.getAttribute('position'),l=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)l.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);lists.push([l,rgb(PALETTE[key]??'#ff00ff')])}};
+for(const h of t.houses.filter(h=>Math.hypot(h.at[0]+835,h.at[1]-812)<60)){const k=new MeshKit();buildHouse(k,h,2026,0);add(k)}
+if(!process.env.BEFORE)for(const w of JSON.parse(readFileSync('data/walls.json')).filter(w=>w.site==='pinto-de-abreu-yard')){const k=new MeshKit();buildWall(k,w,ground,0,2026);add(k)}
+const V={p45:[[-853.9,35.4,824.3],45,0,90],p110:[[-853.9,35.4,824.3],110,0,90],p90:[[-852.2,35,814.4],90,0,90],p25:[[-853.9,35.4,824.3],25,-5,45],yard:[[-838,30.5,829],300,8,80],top:[[-846,62,834],0,-60,55]},out=[],W=760,H=570;
+for(const[n,[eye,yaw,pitch,fov]]of Object.entries(V)){const a=yaw*Math.PI/180,b=pitch*Math.PI/180,c=camera({eye,aim:[eye[0]+Math.sin(a)*Math.cos(b),eye[1]+Math.sin(b),eye[2]-Math.cos(a)*Math.cos(b)],fov,width:W,height:H,haze:1e6});
+ const g=[];for(let x=-875;x<-800;x++)for(let z=770;z<860;z++){const q=(u,v)=>[x+u,ground(x+u,z+v),z+v];g.push(...q(0,0),...q(0,1),...q(1,1),...q(0,0),...q(1,1),...q(1,0))}c.see(g,[150,150,140]);for(const[l,k]of lists)c.see(l,k);
+ out.push(await sharp(Buffer.from(c.pixels.buffer),{raw:{width:W,height:H,channels:3}}).composite([{input:Buffer.from(`<svg width="90" height="30"><text x="4" y="23" font-size="22" fill="red">${n}</text></svg>`),left:0,top:0}]).png().toBuffer())}
+await sharp({create:{width:3*(W+4),height:2*(H+4),channels:3,background:'#fff'}}).composite(out.map((input,i)=>({input,left:(i%3)*(W+4),top:Math.floor(i/3)*(H+4)}))).jpeg({quality:84}).toFile(process.env.OUT??new URL('yard-wall.jpg',import.meta.url).pathname.replace(/^\/(?=\w:)/,''));

@@ -9,6 +9,7 @@ import { withLidar } from '../../../../../scripts/town/lidar.mjs';
 import { cityIn } from '../../../../../lib/town/city.ts';
 import { MeshKit } from '../../../../../lib/town/build.ts';
 import { buildHouse } from '../../../../../lib/town/houses.ts';
+import { wallProfile } from '../../../../../lib/town/roofPlanes.ts';
 import { present } from '../../../../../scripts/town/present.mjs';
 import { checkOpeningJoins } from '../../../review/check-opening-joins.mjs';
 
@@ -38,7 +39,24 @@ for (const no of ids) {
   assert.ok(sizes[no][0]>=sizes[no][2],no);
 }
 assert.deepEqual(ids.map(no=>house(no).floors),[3,3,5,3,3,2,4,3,5,4,3,5,5,5,4,4,4,5,5,3,2,1,2]);
-assert.equal(house(2953).front.sides[7].ground,'-d');
+assert.equal(house(2953).front.sides[7].ground,'--d');
+// Behind, the eaves lie lower than on the street (LiDAR). No window may stand higher than the roof over it.
+for (const no of ids) {
+  const h=house(no), {outline:ring,roof}=h.front.profile.measured ?? {};
+  for (const [edge,drop] of Object.entries(h.front.eavesDrop ?? {})) {
+    const a=ring[edge], b=ring[(+edge+1)%ring.length], l=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/l, uz=(b[1]-a[1])/l;
+    const line=wallProfile(roof.slopes,ring[0],a,b,roof.groups), low=Math.min(...line.map(v=>v[1])), kit=new MeshKit();
+    assert.ok(Math.abs(h.front.profile.eaves-low-drop)<.05,`${no}: the drop is that of the survey`);
+    buildHouse(kit,h,2026,0,ground);
+    for (const [m,g] of kit.finish()) if (/^glass/.test(m)) {
+      const p=g.getAttribute('position');
+      for (let i=0;i<p.count;i++) {
+        const x=p.getX(i)-a[0], z=p.getZ(i)-a[1], t=x*ux+z*uz, out=z*ux-x*uz;
+        if (t>-.1 && t<l+.1 && Math.abs(out)<.4) assert.ok(p.getY(i)<low+.02,`${no}: a window behind reaches over the roof`);
+      }
+    }
+  }
+}
 assert.ok(house(4174).front.profile.measured.roof.caps.some(c=>c.chimney));
 const checks=checkOpeningJoins(all.map(h=>houses.find(b=>b.seed===h.seed)??h),ids.map(seed));
 console.log('ID, checked, skipped, flagged');

@@ -12,7 +12,7 @@
 
 **В первую очередь проверить Prov.-106**. Это коробка со списком зарегистрированных в 1880–1881 годах завещаний. Если секретарь в нём указан, нужны запись и ссылки на наследников. Если завещания нет, отдельный поиск по судебному разделу наследства и описи движимого имущества остаётся необходимым.
 
-| Где искать | [Опись Provedoria](../../output/ctt-family/prov.pdf#page=10) | [Опись Governo Civil](../../output/ctt-family/gcc.pdf#page=154) |
+| Где искать | [Опись Provedoria](../../library/coimbra/archival-inventories/photographers-28/capelo-inventario-provedoria-comarca-coimbra.pdf#page=10) | [Опись Governo Civil](../../library/coimbra/archival-inventories/photographers-28/auc-1996-inventario-governo-civil-coimbra.pdf#page=154) |
 |---|---|---|
 | Список 1880–1881 | [Prov.-106](../../output/ctt-family/prov11.jpg) | Указатель без даты T1/58, охват уточнить |
 | Акты вскрытия и оглашения 1875–1881 | Prov.-87 | [AUC/GCC/P-ACC/E17/T1/39](../../output/ctt-family/auc154.jpg) |

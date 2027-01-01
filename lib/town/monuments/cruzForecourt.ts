@@ -1,3 +1,4 @@
+import { PARTED, partedFrom } from './maioSquare.ts';
 import { SITE } from './cruzClosePlan.ts';
 import { projectFlows, ripple } from '../flow.ts';
 import { frameOf, type Builder, type Detail, type MeshKit } from '../build.ts';
@@ -110,7 +111,7 @@ function pit(kit: MeshKit, land: Land, detail: Detail, year: number) {
     roll(f, [[-w, y + 1.12], [-w * 0.4, y + 1.3], [0, y + 1.48], [w * 0.4, y + 1.3], [w, y + 1.12]], 0.05, -0.02, 0.03);
   }
   // Keep the globe lamp on the church side of the double tram tracks.
-  if (year > 1900 && detail < 2) { const y = land(4, 9.5) - 0.19; kit.material = 'iron'; turned(kit, 4, 9.5, [[0.2, y], [0.2, y + 0.4], [0.09, y + 0.6], [0.06, y + 3.4], [0.12, y + 3.5]], near ? 8 : 5); kit.material = 'white'; turned(kit, 4, 9.5, [[0.08, y + 3.5], [0.21, y + 3.62], [0.23, y + 3.76], [0.16, y + 3.92], [0, y + 3.98]], near ? 10 : 6); }
+  if (year > 1900 && !(year >= PARTED[0] && year <= PARTED[1]) && detail < 2) { const y = land(4, 9.5) - 0.19; kit.material = 'iron'; turned(kit, 4, 9.5, [[0.2, y], [0.2, y + 0.4], [0.09, y + 0.6], [0.06, y + 3.4], [0.12, y + 3.5]], near ? 8 : 5); kit.material = 'white'; turned(kit, 4, 9.5, [[0.08, y + 3.5], [0.21, y + 3.62], [0.23, y + 3.76], [0.16, y + 3.92], [0, y + 3.98]], near ? 10 : 6); }
 }
 /** Plain round bars on a kerb, one rail low and one on top. */
 function rail(kit: MeshKit, a: P2, b: P2, ya: number, yb: number, detail: Detail) {
@@ -140,4 +141,4 @@ export function churchFrame(own: MeshKit, it: Parameters<Builder>[1], ground: Gr
   return { kit, land };
 }
 /** The ground before the church; look.part 'pool': the round pool alone. */
-export const santaCruzForecourt: Builder = (own, it, ground, detail, year) => { const { kit, land } = churchFrame(own, it, ground); if (it.look?.part === 'pool') pool(kit, land, detail); else cruzForecourt(kit, land, detail, year); };
+export const santaCruzForecourt: Builder = (own, it, ground, detail, year) => { const { kit, land } = churchFrame(own, it, partedFrom(it, ground, year)); if (it.look?.part === 'pool') pool(kit, land, detail); else cruzForecourt(kit, land, detail, year); };

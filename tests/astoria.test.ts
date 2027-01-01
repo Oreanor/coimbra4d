@@ -4,16 +4,17 @@ import { readFileSync } from 'node:fs';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument, Street } from '../lib/town/city.ts';
 import { PALETTE } from '../lib/town/palette.ts';
-import { ASTORIA_KINDS } from '../lib/town/monuments/astoria.ts';
+import { ASTORIA_KINDS, GENIUS } from '../lib/town/monuments/astoria.ts';
 import { readOutlines } from '../scripts/town/outlines.mjs';
+import { unpack } from '../lib/town/unpack.ts';
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const it = (read('monuments') as Monument[]).find((m) => m.id === 'astoria')!;
 /** the avenue level, the ground falling to Rua da Sota */
 const land = (_x: number, z: number) => z > -1 ? 0 : (z + 1) * 0.17;
 type Tri = [number, number, number][];
-function drawn(detail: 0 | 1 | 2, year: number) {
-  const kit = new MeshKit(), out: { name: string; tris: Tri[] }[] = []; ASTORIA_KINDS.astoria(kit, it, land, detail, year);
+function drawn(detail: 0 | 1 | 2, year: number, kind = 'astoria') {
+  const kit = new MeshKit(), out: { name: string; tris: Tri[] }[] = []; ASTORIA_KINDS[kind](kit, it, land, detail, year);
   for (const [name, g] of kit.finish()) { const p = g.getAttribute('position'), tris: Tri[] = []; for (let i = 0; i < p.count; i += 3) tris.push([0, 1, 2].map((j) => [p.getX(i + j), p.getY(i + j), p.getZ(i + j)] as [number, number, number])); out.push({ name, tris }); }
   return out;
 }
@@ -32,12 +33,12 @@ test('it stands on its outline, the tower at the point towards the Portagem', ()
 test('its heights are those of the laser survey', () => {
   const top = (hit: (p: number[]) => boolean, name?: string) => most(pointsOf(now, name).filter(hit).map((p) => p[1]));
   assert.ok(Math.abs(top(() => true, 'tile') - 23.4) < 0.3); // ridge
-  assert.ok(Math.abs(top((p) => Math.hypot(p[0] - 10.5, p[2] + 3.5) > 4.2 && Math.hypot(p[0] - 10.5, p[2] + 3.5) < 4.5 && p[0] > 12, 'stone') - 21) < 0.3); // the drum's cornice
+  assert.ok(Math.abs(top((p) => Math.hypot(p[0] - 10.5, p[2] + 3.5) > 4.2 && Math.hypot(p[0] - 10.5, p[2] + 3.5) < 4.5 && p[0] > 12 && Math.abs(p[2] + 3.25) > 1.5, 'stone') - 21) < 0.3); // the drum's cornice, clear of the pedestal that stands on it
   assert.ok(Math.abs(top(() => true) - 29.3) < 0.4); // the tip of the lantern
 });
 
 test('the figure and the name on the rail of 1934, the name on the roof today', () => {
-  assert.ok(pointsOf(near, 'bronze').length > 300); assert.equal(pointsOf(now, 'bronze').length, 0);
+  assert.ok(pointsOf(drawn(1, 1934), 'bronze').length > 100); assert.equal(pointsOf(drawn(1, 2026), 'bronze').length, 0);
   const letters = (parts: ReturnType<typeof drawn>, y: number) => pointsOf(parts, 'white').filter((p) => p[1] > y).length;
   assert.equal(letters(near, 23), 0); assert.ok(letters(now, 23.3) > 500);
   const rail = pointsOf(near, 'white').filter((p) => p[1] > 16.2 && p[1] < 17.6 && Math.hypot(p[0] - 10.5, p[2] + 3.5) > 4.6); assert.ok(rail.length > 300);
@@ -72,4 +73,18 @@ test('known materials, feet in the ground, a share of triangles for each distanc
     for (const p of parts) assert.ok(p.name in PALETTE, p.name); assert.ok(all.flat().every(Number.isFinite));
     assert.ok(n <= [52000, 4500, 720][detail], `${year}, detail ${detail}: ${n}`); assert.ok(least(all.map((p) => p[1])) < land(0, -13) - 0.5);
   }
+});
+
+test('the Genius stands on his pedestal until 2002, as high and as wide as on the photographs', async () => {
+  const town = (year: string) => unpack(readFileSync(new URL(`../public/${year}/town.json.gz`, import.meta.url)));
+  const then = (await town('y1934')).monuments.filter((m) => m.kind === 'astoriaGenius'), host = (await town('y1934')).monuments.find((m) => m.kind === 'astoria')!;
+  assert.equal(then.length, 1); assert.deepEqual([then[0].at, then[0].turn, then[0].floor], [host.at, host.turn, host.floor]);
+  assert.equal((await town('today')).monuments.filter((m) => m.kind === 'astoriaGenius').length, 0);
+  const own = drawn(0, 1934, 'astoriaGenius'), all = pointsOf(own), y = all.map((p) => p[1]), a = GENIUS.bay * Math.PI / 180;
+  assert.deepEqual(own.map((p) => p.name), ['bronze']); assert.ok(all.length / 3 < 50000, String(all.length / 3)); assert.equal(pointsOf(drawn(1, 1934, 'astoriaGenius')).length, 0);
+  const foot = least(y) - GENIUS.top, fist = most(y) - GENIUS.top; assert.ok(foot < 0 && foot > -0.06, String(foot)); assert.ok(Math.abs(fist - 2.6) < 0.15, String(fist));
+  const along = all.map((p) => -(p[0] - 10.5) * Math.sin(a) + (p[2] + 3.5) * Math.cos(a)), wide = most(along) - least(along); assert.ok(Math.abs(wide - 2.05) < 0.15, String(wide));
+  // something of stone under his feet, right up to them
+  const stone = pointsOf(near, 'stone').filter((p) => Math.hypot(p[0] - 10.5 - Math.cos(a) * GENIUS.out, p[2] + 3.5 - Math.sin(a) * GENIUS.out) < 0.8 && p[1] < 24), top = most(stone.map((p) => p[1]));
+  assert.ok(Math.abs(top - GENIUS.top) < 0.01, String(top));
 });

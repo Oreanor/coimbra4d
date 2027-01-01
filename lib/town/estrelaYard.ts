@@ -39,12 +39,13 @@ export function estrelaHouse(kit: MeshKit, h: House, detail: Detail) {
   const up = f.at(1, 0, 0).x > f.at(0, 0, 0).x ? 1 : -1, foot = (u: number) => 38.55 + up * u / half * .5;
   kit.material = 'limeDark'; kit.quad(f.at(-half, 35, .05), f.at(half, 35, .05), f.at(half, foot(half), .05), f.at(-half, foot(-half), .05), f.at(0, 0, 1).sub(f.at(0, 0, 0)));
   if (detail === 2) { kit.material = 'glass'; for (const u of [-3, 0, 3]) f.panel(u - .5, u + .5, 39.35, 41.3, .05); return; }
+  // the tiles go out over the cornice and lie on its edge (photographs 10 and 11)
   kit.material = 'stone';
-  for (const [y0, y1, out] of [[-.95, -.75, .1], [-.75, -.3, .06], [-.3, -.12, .2], [-.12, .02, .32]]) f.block(-half, half, eaves + y0, eaves + y1, 0, out);
+  for (const [y0, y1, out] of [[-1.05, -.9, .1], [-.9, -.55, .06], [-.55, -.41, .2], [-.41, -.29, .32]]) f.block(-half, half, eaves + y0, eaves + y1, 0, out);
   // the corners in dressed blocks one over another, all of one width, with open joints (photographs 04 and 07)
   for (const s of [-1, 1]) {
-    const u0 = s > 0 ? half - .5 : -half, y0 = foot(s * half), rows = Math.round((eaves - .95 - y0) / .42), step = (eaves - .95 - y0) / rows;
-    f.block(u0, u0 + .5, y0, eaves - .95, 0, .055);
+    const u0 = s > 0 ? half - .5 : -half, y0 = foot(s * half), rows = Math.round((eaves - 1.05 - y0) / .42), step = (eaves - 1.05 - y0) / rows;
+    f.block(u0, u0 + .5, y0, eaves - 1.05, 0, .055);
     if (detail === 0) for (let i = 0; i < rows; i++) f.block(u0, u0 + .5, y0 + i * step + .02, y0 + (i + 1) * step - .02, .055, .1);
   }
   for (const u of [-3, 0, 3]) {

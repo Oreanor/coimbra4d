@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P } from './city.ts';
 import type { Look } from './houses.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -69,14 +70,14 @@ const joints = new Map<number,Joint[]>([
 
 export function ferreiraRear(h:House, look:Look):Look {
   // The rear of 5526 is fully backed by the much taller terrace at 2721.
-  if (h.seed===562133784 && h.floor===21.14 && h.lidar?.eaves===26.4 &&
+  if (h.seed===562133784 && onFloor(h,21.14) && h.lidar?.eaves===26.4 &&
       !h.front && !h.streetWalls && !h.lidar.parts && h.outline?.length===4 &&
       h.outline[2][0]===-107.9 && h.outline[2][1]===393.4 &&
       h.outline[3][0]===-98.8 && h.outline[3][1]===401.1)
     return {...look,holes:(s,i,l)=>s.edge===2 ? [] : look.holes(s,i,l)};
   // Nº 348 (formerly roof record 60). Preserve the surveyed front, its
   // two pediments and the reviewed eave and ridge heights.
-  if (h.seed===1634689117 && h.floor===22.85 && h.floors===5 && h.lidar?.eaves===42.3 &&
+  if (h.seed===1634689117 && onFloor(h,22.85) && h.floors===5 && h.lidar?.eaves===42.3 &&
       h.lidar.ridge===46.2 && !h.lidar.parts && !h.lidar.compound && !h.lidar.planes &&
       !h.front && h.streetWalls?.[0]?.walls[0]?.pattern==='navarro' &&
       h.outline?.length===4 && h.outline.every(([x,z],i)=>{
@@ -123,7 +124,7 @@ export function ferreiraRear(h:House, look:Look):Look {
     const dx=h.outline[0][0]+323.6,dz=h.outline[0][1]-143;
     const west:[number,number,number]=[.253,.354,38.73+.253*dx+.354*dz];
     const east:[number,number,number]=[-.356,.287,35.67-.356*dx+.287*dz];
-    if (h.seed===302299788 && h.floor===20.37 && h.floors===4 && h.lidar.eaves===36.2 &&
+    if (h.seed===302299788 && onFloor(h,20.37) && h.floors===4 && h.lidar.eaves===36.2 &&
         same([[-323.6,143],[-327.8,138.4],[-334.6,143.9],[-330,148.5]]))
       return {...look,floors:[4.1,3.72,3.72,3.72],jetty:0,dormer:false,boxDormers:undefined,chimneys:0,tileLip:0,
         roof:{...look.roof,form:'eaves',tile:'tile',compound:{
@@ -132,7 +133,7 @@ export function ferreiraRear(h:House, look:Look):Look {
             plane:[0,0,39.99],chimney:true}],
           panels:[{kind:'skylight',corner:[-330.84,146.31],across:[1.03,-.74],up:[.34,.47]}],
         }}};
-    if (h.seed===883903345 && h.floor===20.8 && h.floors===5 && h.lidar.eaves===36.1 &&
+    if (h.seed===883903345 && onFloor(h,20.8) && h.floors===5 && h.lidar.eaves===36.1 &&
         same([[-320,147.1],[-323.6,143],[-330,148.5],[-328.7,149.8],[-327.8,148.5],[-320.5,153]]))
       return {...look,floors:[3.05,2.92,2.92,2.92,2.92],jetty:0,dormer:false,boxDormers:undefined,chimneys:0,tileLip:0,
         roof:{...look.roof,form:'eaves',tile:'tile',compound:{

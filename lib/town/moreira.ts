@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { CompoundRoof, House, P, RoofPanel } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -6,14 +7,23 @@ import type { Hole, Look } from './houses.ts';
 const plots=new Map<number,[number,number,number,number|null,P[]]>([
   [1888784908, [4777, 72.86, 3, 82.4, [[-163.6,202.3],[-169,198.2],[-177.3,197.7],[-177.7,206.4],[-170,204.6]]]],
   [317081466, [4762, 73.89, 3, 82.8, [[-159.9,207.7],[-163.6,202.3],[-174.1,205.5],[-173.6,210.9],[-169.5,210.9]]]],
-  [289070637, [5096, 75.38, 3, 84.8, [[-157.2,211.4],[-159.9,207.7],[-169.5,210.9],[-173.6,210.9],[-172.7,216.9]]]],
+  [289070637, [5096, 75.38, 3, 84.8, [[-157.2,211.4],[-159.9,207.7],[-169.5,210.9],[-170.2,216.01]]]],
   [856956727, [1307, 76.57, 3, null, [[-149.4,228.7],[-157.2,211.4],[-170,216],[-162.2,234.7]]]],
   [638077276, [2940, 77.04, 3, 87.5, [[-140.1,230],[-149.2,227.7],[-155.8,238.3],[-144.4,245.1]]]],
   [1625591327, [5750, 78.3, 3, 85.87, [[-135.7,231.4],[-140.2,230.5],[-143.1,241.5],[-138,243.8]]]],
   [1313214554, [7737, 77, 1, null, [[-135.8,243.3],[-133.9,231.9],[-135.8,231.9],[-138,242.9]]]],
   [1806676612, [1640, 80.01, 2, 85.58, [[-113.9,235.6],[-133.9,231.9],[-135.8,243.3],[-116.1,247]]]],
-  [818182258, [168, 86.64, 3, null, [[-109.8,179.5],[-126.6,184.5],[-114.8,222.8],[-97.9,217.8],[-97.4,219.6],[-93.9,218.5],[-102,179.7],[-104.3,180.4],[-105.7,176.3],[-110.2,177.2]]]],
+  [818182258, [168, 86.64, 3, null, [[-109.8,179.5],[-126.6,184.5],[-114.8,222.8],[-97.9,217.8],[-97.4,219.6],[-92.9,218.2],[-95.6,207.7],[-89.7,205.9],[-97.9,178.6],[-104.3,180.4],[-105.7,176.3],[-110.2,177.2]]]],
 ]);
+
+// 5096: the plot of the map runs on to 4043, the house stops short of it.
+// CMC 2024 shows an open yard with plants beyond the back wall, and the
+// returns of 2024 fall there from 84.9 to 77.6 m and lower.
+const yardPlot=JSON.stringify([[-157.2,211.4],[-159.9,207.7],[-169.5,210.9],[-173.6,210.9],[-172.7,216.9]]);
+export function moreiraPlot(h:House):House {
+  if (h.seed!==289070637 || h.front || h.courts || JSON.stringify(h.outline)!==yardPlot) return h;
+  return {...h,outline:plots.get(h.seed)![4],d:13.8};
+}
 
 const windowAt=(u:number,half=.48,y0=.86,y1=2.2):Hole=>
   ({u,half,y0,y1,pane:'casement',frame:'stone',grid:[2,3],sill:true});
@@ -76,16 +86,20 @@ function bend(i:number,l:number):Hole[] {
 function frontage(n:number,i:number,l:number):Hole[] | undefined {
   switch(n) {
     case 4777:
-      if (!i) return [{...windowAt(-.23*l,.49,1.29,2.66),pane:'sash',
-        cellarLight:{half:.41,y0:.34,y1:.92}},door(.23*l,.6,2.59)];
-      return [-.23*l,.23*l].map((u,j)=>({...windowAt(u,.5,j===1 && i===1 ? 1.16 : .77,2.31),
-        pane:i===1 && j ? 'casement' : 'sash',apron:i===2 ? 'stone' : undefined}));
+      // The photograph of the inventory card: two tall storeys over a cellar.
+      // On the left its light and two sashes, on the right the door, a small
+      // window right above it, and a sash. Heights are scaled between the
+      // surveyed eaves and the foot of the wall, good to some 0.2 m.
+      if (!i) return [{u:-.23*l,half:.48,y0:.94,y1:1.74,pane:'dark',frame:'stone'},{...door(.23*l,.55,2.8),blind:true,colour:'doorGreen'}];
+      if (i===1) return [{...windowAt(-.23*l,.48,.34,2.14),pane:'sash'},windowAt(.23*l,.37,1.3,1.97)];
+      return [-.23*l,.23*l].map(u=>({...windowAt(u,.48,1.14,2.94),pane:'sash'}));
     case 4762:
-      if (!i) return [{...door(-.33*l,.44),transom:true},windowAt(0),door(.33*l,.44)];
+      // The photographs of cards 2 and 10: the light is over the door next to 4777.
+      if (!i) return [{...door(-.33*l,.44),blind:true,colour:'doorRed'},windowAt(0),{...door(.33*l,.44),transom:true}];
       return [-.23*l,.23*l].map(u=>({...windowAt(u),apron:i===1 ? 'stone' : undefined}));
     case 5096:
       return i ? [windowAt(-.22*l),windowAt(.22*l)] :
-        [{...windowAt(-.22*l,.53,.73,2.36),transom:true},door(.24*l,.45)];
+        [{...windowAt(-.22*l,.53,.73,2.36),transom:true},{...door(.24*l,.45),blind:true,colour:'doorGreen'}];
     case 1307: return palace(i,l);
     case 2940: return bend(i,l);
   }
@@ -96,6 +110,11 @@ function dormer(at:ReturnType<typeof frame>,s:number,width:number,depth:number,y
   const [a,b,c,d]=box.ring;
   return {...box,ring:[b,c,d,a],dormer:true,tiled:true,gable:.36};
 }
+
+// 5096: two pitches across the long walls and a lower roof along the yard.
+// 20 returns on the street side, median 0.05 m, and 11 behind the ridge.
+const yardRoof:CompoundRoof={slopes:[[-.3136,.1268,84.51],[.2828,-.1001,89.49],[2.357,-.834,111.5],
+  [.1885,-.0667,87.63],[-2.357,.834,60.75]],groups:[[0,1,2],[3,4]]};
 
 // Plane gradients along the street and into the plot, relative to vertex 0.
 function localPlane(r:P[]) {
@@ -131,6 +150,9 @@ function campus(ring:P[]):CompoundRoof {
     cap(at,-3.92,12.25,-1.47,27.75,99.91),
     cap(at,-1.47,12.25,5.75,27.75,98.05),
     cap(at,-4.88,9.3,-3.92,27.75,98.62),
+    // The flat deck against the slope on the east, 98.6 m by the laser of 2024, 98.1 m at its north end (ticket 1089).
+    cap(at,-11.55,8.5,-4.88,30.95,98.6),
+    cap(at,-11.55,2.7,-5.75,8.5,98.1),
   ]};
 }
 
@@ -138,7 +160,7 @@ export function moreira(h:House,look:Look):Look {
   const plot=plots.get(h.seed);
   if (!plot || !h.outline || h.front || h.streetWalls || h.courts || h.towers || h.lidar?.parts) return look;
   const [n,y,count,eaves,r]=plot;
-  if (h.floor!==y || h.floors!==count || (h.lidar?.eaves ?? null)!==eaves ||
+  if (!onFloor(h,y) || h.floors!==count || (h.lidar?.eaves ?? null)!==eaves ||
     h.outline.length!==r.length || h.outline.some(([x,z],i)=>r[i][0]!==x || r[i][1]!==z)) return look;
 
   const result:Look={...look,holes(s,i,l) {
@@ -146,21 +168,43 @@ export function moreira(h:House,look:Look):Look {
       const row=frontage(n,i,l);
       if (row) return row;
     }
+    // The lawn on the north side lies at 88.1 m, over the sills of the lowest row.
+    if (n===168 && s.edge===0 && !i) return [];
     const original=look.holes(s,i,l);
-    if (n===4777 && s.edge===2 && !i) return original.map(o=>o.u>3 ? {...o,u:2.68} : o);
+    // Not photographed: the axes are guessed, the windows are those of the front.
+    if (n===4777 && (s.edge===1 || s.edge===2)) return original.map(o=>({
+      ...windowAt(s.edge===2 && !i && o.u>3 ? 2.68 : o.u,.48,i===1 ? .5 : i ? 1.14 : .9,i===1 ? 2.1 : i ? 2.94 : 2.3),pane:'sash'}));
     if (n===4777 && s.edge===3) return original.filter(o=>o.u<0 && i===2);
     if (n===4762 && s.edge===2) {
-      // The middle pair clears the measured slope of Palácios 4043
-      // only at the heads. Keep both short lights and the full top row.
-      if (!i) return [];
-      if (i===1) return original.map(o=>({...o,y0:78.68-y-look.floors[0]}));
+      // The roof of Palácios 4043 comes up to 78.9 m against this wall:
+      // only the top row stands clear of it.
+      if (i<2) return [];
     }
-    if (n===5096 && s.edge===3 && !i) return [];
     if (n===7737 && (s.edge===0 || s.edge===2)) return [];
     return original;
   }};
   if (n===1640) {
-    result.slopePanels=[{kind:'solar',corner:[-127.65,242.63],across:[6.14,1.14],up:[.26,-1.37],count:6}];
+    result.slopePanels=[{kind:'solar',corner:[-129.15,241.8],across:[6.55,1.15],up:[.25,-1.5],count:6}];
+    // CMC 2024: a wide dormer in the middle of the street side, between the
+    // two rows of three, and a wide taller one at the west end of the yard side.
+    // The one to the street has no cheeks: two slopes run from its front corners
+    // into the roof and a hip falls to the window. Ridge 87.65 m by the laser.
+    const roof=result.roof.compound;
+    if (roof && roof.caps?.length===10) {
+      const wide=(at:ReturnType<typeof frame>,s:number,half:number,t0:number,t1:number,lip:number,gable:number):Cap=>
+        ({ring:[at(s+half,t0),at(s+half,t1),at(s-half,t1),at(s-half,t0)],plane:[0,0,lip],dormer:true,tiled:true,gable});
+      const at=frame(r),[u0,u1]=[at(1,0),at(0,1)].map(([x,z])=>[x-r[0][0],z-r[0][1]]);
+      const plane=(s:number,t:number,y:number):[number,number,number]=>[s*u0[0]+t*u1[0],s*u0[1]+t*u1[1],y];
+      const mid=10.05,hip=plane(0,.55,86.41),n=roof.slopes.length;
+      result.roof={...result.roof,compound:{...roof,
+        slopes:[...roof.slopes,plane(-1,0,87.65+mid),plane(1,0,87.65-mid),hip,plane(0,12,77.6),
+          plane(0,-3,100.5)], // the last one ends the little ridge under the street slope, short of the yard side
+        groups:[...roof.groups,[n,n+1,n+2,n+3,n+4]],caps:[...roof.caps,
+        {ring:[at(mid+.8,.68),at(mid+.8,.95),at(mid-.8,.95),at(mid-.8,.68)],plane:hip,dormer:true,tiled:true},
+        wide(frame([r[2],r[3]]),5.5,1.45,.33,2.6,87.6,.65),
+        // the stack at the west gable, 89.5 m by the laser
+        {ring:[[-134.25,234.4],[-133.65,234.5],[-133.85,235.6],[-134.4,235.5]],plane:[0,0,89.5],chimney:true}]}};
+    }
     return result;
   }
   if (n===5750) {
@@ -199,20 +243,25 @@ export function moreira(h:House,look:Look):Look {
     return result;
   }
 
-  Object.assign(result,{wall:n===4762 ? 'plaster' : 'white',low:undefined,
+  Object.assign(result,{wall:'white',low:undefined,
     band:'stone',wide:.115,frame:'white',cornice:'stone',grand:false,
     base:['stoneOld',.31],generatedWindows:false,seenDoors:'pavement'});
   if (n===4777) {
     const side=frame([r[1],r[2]]);
-    result.belts='stone';
+    // the door and the cellar light, what stands above them, and the upper storey
+    result.floors=[3,2.6,3.9];
+    result.base=['limeCream',.5];
+    result.cornice='white';
     result.roof={...look.roof,tile:'tile',compound:{
-      slopes:[[-.26,.34,82.48],[-.022,.38,83.86],[-.106,-.456,82.81],[.39,.015,87.86]],
-      groups:[[0,1,2,3]],caps:[dormer(side,4.41,1.82,3.67,84.12),
+      // Three slopes that meet at the wall of 4762 and 4043 (CMC 2024, laser of 2024: median 0.02 m, 90 % within 0.15).
+      slopes:[[-.1756,.2423,82.17],[-.0363,.2817,83.14],[.3074,.0168,86.92]],
+      groups:[[0,1,2]],caps:[dormer(side,4.41,1.82,3.67,84.12),
         {...cap(frame(r),2.87,1.04,3.91,1.93,85.04),chimney:true}]}};
   }
   if (n===4762 || n===2940) {
     result.roof={...look.roof,tile:'tile',compound:n===4762 ? terraceRoof(r) : bendRoof(r)};
   }
+  if (n===5096) result.roof={...look.roof,tile:'tile',compound:yardRoof};
   if (n===1307) {
     result.floors=[5.62,5.12,5.02];
     result.base=['stone',.16];

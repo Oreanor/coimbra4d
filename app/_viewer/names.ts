@@ -4,7 +4,7 @@ import type { Trust } from '../../cities/places';
 import { project } from '../../cities/project';
 import { SNAPSHOTS } from '../../lib/snapshots';
 import type { TownMap, Sign } from '../../lib/TownMap';
-import { cardOf, marksOf, type CardList } from '../../lib/town/markers';
+import { cardOf, landmarksOf, marksOf, type CardList } from '../../lib/town/markers';
 import { givesWay, nameThen, riverTrust } from '../../lib/town/namesThen';
 import { PLACES_TEXT } from '#city-texts';
 
@@ -21,6 +21,8 @@ export type Named = {
   name?: import('../../src/i18n/languages.ts').Localized;
   approximate?: boolean;
   needsModel?: boolean;
+  /** no landmark: its plate is there only when one is near */
+  near?: boolean;
   /** what it was called in the year that is shown, where that is not what it is called today */
   called?: import('../../src/i18n/languages.ts').Localized;
   /** the building under it, for whoever flies there */
@@ -56,9 +58,10 @@ export const namesOf = (map: TownMap, year: number, list: CardList): Named[] => 
     ...it,
     source: { text: it.source },
   }));
+  const buildings: Named[] = [...signs, ...marks],
+    landmarks = landmarksOf(buildings.map((it) => it.id));
   return [
-    ...signs,
-    ...marks,
+    ...buildings.map((it) => (landmarks.has(it.id) ? it : { ...it, near: true })),
     ...(map.signs.length ? RIVER_NAME : year ? [] : PLACES).map((it) =>
       it.id === 'mondego' ? { ...it, trust: riverTrust(then) } : it,
     ),

@@ -469,7 +469,7 @@ export const hospitalReal: Builder = (kit, _m, ground, detail, year) => {
     } else front(back, -W, -CHAPEL, 7.2, eaves, [window(8, 1.25), window(10.48, 1.2)], skin, detail, { n: 4 });
     kit.material = skin.wall;
     if (year !== 2026) facade(kit,W,0,1,0).panel(7, -COURT, right, eaves, 0);
-    facade(kit, CHAPEL, 0, -1, 0).panel(COURT, 0, chapel, eaves, 0);
+    facade(kit, CHAPEL, 0, -1, 0).panel(returnZ, 0, chapel, eaves, 0);
   }
   for (const sign of [-1, 1]) {
     // 2026: the north side is part of Azeiteiras, the south side of romalRange.

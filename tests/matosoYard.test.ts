@@ -14,9 +14,10 @@ const plot=(seed:number)=>houses.find(h=>h.seed===seed)!;
 test('11D repeats four bays with recessed loggias at the ends facing the yard',()=>{
   const walls=openings(new MeshKit(),plot(2071192388),2026);
   const back=walls.find(w=>w.k===2)!;
-  assert.equal(back.floors.length,6);
-  assert.equal(back.floors[0].length,0);
-  for(const row of back.floors.slice(1)){
+  assert.equal(back.floors.length,7);
+  // The ground floor and the shop mezzanine show no openings to the yard.
+  for(const row of back.floors.slice(0,2))assert.equal(row.length,0);
+  for(const row of back.floors.slice(2)){
     assert.deepEqual(row.map(o=>o.pane),['loggia','plain','plain','loggia']);
     assert.ok(row.every(o=>Math.abs(o.half-row[0].half)<.001));
   }

@@ -8,9 +8,9 @@
     6407
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · №136 · правила v4. Первый обход 4/4, условны. sites/coimbra-timeline/dossiers/today/travessa-da-trindade/pass-136.md, node sites/coimbra-timeline/dossiers/today/travessa-da-trindade/check-136.mjs. Проверить три балкона и западный излом №3528, выступы крыш и входы.",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Trindade 136",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №136 · правила v4. Первый обход 4/4, условны. sites/coimbra-timeline/dossiers/today/travessa-da-trindade/pass-136.md, node sites/coimbra-timeline/dossiers/today/travessa-da-trindade/check-136.mjs. Проверить три балкона и западный излом №3528, выступы крыш и входы.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -33,8 +33,24 @@
       "author": "Codex · Santa Isabel · Trindade 136",
       "date": "2026-12-30T08:21:23.418Z",
       "text": "Сохранил верхнее окно №3528 над №7805, проверил все 34 проёма и ещё 56 соседних, контактов нет. Сохранил 66 видов, свёл 11 записей журнала."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:39:36.439Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 4 участка сверху рядом с CMC и лазером: 34 проёма без пересечений, медианы 0,06–0,14 м. Слуховые окна №6407 (0,14/0,35) и 3528 (0,12/0,75), большой фонарь №5276 (0,09/0,19), две террасы №6193 (0,06/0,8), южная терраса №3528 стоят по снимку. Открыто: западный излом №3528 и балконы без нового вида с улицы."
+    },
+    {
+      "author": "Codex · Santa Isabel · Trindade 136",
+      "date": "2026-12-30T21:51:14.046Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Trindade 136",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Trindade 136",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · №136 · правила v4. Первый обход 4/4, условны. sites/coimbra-timeline/dossiers/today/travessa-da-trindade/pass-136.md, node sites/coimbra-timeline/dossiers/today/travessa-da-trindade/check-136.mjs. Проверить три балкона и западный излом №3528, выступы крыш и входы.",
+    "date": "2026-12-30T21:51:14.046Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

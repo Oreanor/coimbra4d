@@ -10,7 +10,8 @@ export const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z
 const ab = new THREE.Vector3(), ac = new THREE.Vector3(), nn = new THREE.Vector3();
 
 export class MeshKit {
-  private parts = new Map<string, number[]>();
+  /** per material: x, y, z and the normal of each vertex. For tests to read, only the kit writes it. */
+  readonly parts = new Map<string, number[]>();
   /** per material: each vertex's rise with the ground (the iGround attribute), once any is set */
   private lifts = new Map<string, number[]>();
   /** the material later faces go to */
@@ -21,6 +22,15 @@ export class MeshKit {
    * ground, null for none.
    */
   lift: number | ((x: number, z: number) => number) | null = null;
+
+  /**
+   * While set, every flat face passes through it first: the convex pieces of a triangle to keep, or
+   * null for all of it. Walls are cut so under the roof that comes down over them.
+   */
+  trim: ((a: V3, b: V3, c: V3) => V3[][] | null) | null = null;
+
+  /** While set, the corners of a flat face take their normals from here: a bent surface of few faces. */
+  bend: ((p: V3) => V3) | null = null;
 
   private out() {
     let list = this.parts.get(this.material);
@@ -34,7 +44,17 @@ export class MeshKit {
     if (nn.lengthSq() < 1e-12) return;
     if (out && nn.dot(out) < 0) { const t = b; b = c; c = t; nn.negate(); }
     nn.normalize();
-    this.emitTriangle(a, b, c, nn, nn, nn);
+    const pieces = this.trim?.(a, b, c);
+    const emit = (p: V3, q: V3, r: V3) => {
+      if (!this.bend) { this.emitTriangle(p, q, r, nn, nn, nn); return; }
+      const [u, v, w] = [p, q, r].map(this.bend);
+      this.emitTriangle(p, q, r, u, v, w);
+    };
+    if (!pieces) { emit(a, b, c); return; }
+    for (const p of pieces) for (let i = 2; i < p.length; i++) {
+      ab.subVectors(p[i - 1], p[0]); ac.subVectors(p[i], p[0]);
+      if (ab.cross(ac).lengthSq() > 1e-10) emit(p[0], p[i - 1], p[i]);
+    }
   }
 
   /** Already wound and normalised. A streaming builder can consume the three

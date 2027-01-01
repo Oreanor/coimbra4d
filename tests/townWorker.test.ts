@@ -20,6 +20,7 @@ import { buildHouse } from '../lib/town/houses.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { groundOn, reliefOf, TILE, type LandTile, type Water } from '../lib/town/relief.ts';
 import { painted, TOLD } from '../lib/town/paint.ts';
+import { wantsRows, withTiles } from '../lib/town/tiledRoofs.ts';
 import { Builder, isBuilt, keyOf, PAINTS, PART, PARTS, plotsOf, SIDE, whole, type Built } from '../lib/town/squares.ts';
 import { collectFlows, type Flow } from '../lib/town/flow.ts';
 import { buildWall } from '../lib/town/walls.ts';
@@ -104,7 +105,24 @@ function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<s
     }
   };
   const at = (x: number, z: number) => keyOf(detail, Math.floor(x / side), Math.floor(z / side));
-  for (const house of town.houses) { const kit = new MeshKit(); buildHouse(kit, house, town.year, detail, ground); put(kit, null, at(...house.at as [number, number])); }
+  // the rows of tiles over the joints of a roof are bent the same way (lib/town/roofCaps.ts), and tiles lean the way their rows run (roofTiles.ts)
+  const bent = () => new class extends MeshKit {
+    protected override emitTriangle(p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, np: THREE.Vector3, nq: THREE.Vector3, nr: THREE.Vector3) {
+      super.emitTriangle(p, q, r, np, nq, nr);
+      if (this.bend) curved.set([this.material, ...[p, q, r].map((o) => o.toArray().map(Math.fround).join())].join('|'), np.clone());
+    }
+  }();
+  // laid tiles and their rows keep the way they lean (lib/town/tiledRoofs.ts)
+  const laid = (kit: MeshKit) => {
+    for (const [name, list] of kit.parts) if (/^(cap)?tile/i.test(name)) for (let i = 0; i < list.length; i += 18)
+      curved.set([name, ...[0, 6, 12].map((k) => list.slice(i + k, i + k + 3).map(Math.fround).join())].join('|'), new THREE.Vector3().fromArray(list, i + 3));
+    return kit;
+  };
+  for (const house of town.houses) {
+    const kit = bent(); buildHouse(kit, house, town.year, detail, ground);
+    const caps = [...kit.parts.keys()].some((name) => name.startsWith('cap'));
+    put(detail ? kit : laid(withTiles(kit, (held) => wantsRows(held, caps))), null, at(...house.at as [number, number]));
+  }
   for (const it of town.monuments) {
     const a = it.turn * Math.PI / 180, back = it.size[1] / 2;
     const key = at(it.at[0] - Math.sin(a) * back, it.at[1] + Math.cos(a) * back), frame = frameOf(it.at, it.turn, it.floor);
@@ -126,7 +144,10 @@ function plainly(town: TownData, ground: Ground, detail: 0 | 1 | 2, flows: Map<s
       collectFlows(kit, flows.get(key)!, frame);
     }
     try { MONUMENTS[it.kind](kit, it, groundFrom(it.at, it.turn, it.floor, ground), detail, town.year); } catch { /* as far as it came */ }
-    put(kit, frame, key);
+    if (detail) { put(kit, frame, key); continue; }
+    // near the eye the tiles are laid after it is built, in the metres of the town
+    const turn = new THREE.Matrix3().setFromMatrix4(frame);
+    put(laid(withTiles(kit, true, (p) => p.applyMatrix4(frame), (n) => n.applyMatrix3(turn))), null, key);
   }
   for (const it of town.walls) { const kit = new MeshKit(); buildWall(kit, it, ground, detail, town.year); put(kit, null, at); }
   // The top faces of a street share their normals across all its tiles.
@@ -210,7 +231,7 @@ test('the squares hold the very triangles the town was drawn with thing by thing
       const g = new THREE.BufferGeometry(), p = built; g.setAttribute('position', new THREE.BufferAttribute(p.at, 3)); g.computeBoundingBox(); g.computeBoundingSphere();
       if (p.at.length) { assert.deepEqual(p.box, [...g.boundingBox!.min.toArray(), ...g.boundingBox!.max.toArray()]); assert.ok(Math.abs(p.ball[3] - g.boundingSphere!.radius) < 1e-6); }
       let next = 0;
-      for (const [paint, from, count] of p.runs) { assert.equal(from, next); next += count; for (let i = from; i < next; i++) assert.equal(p.out[p.index[i] * 4 + 3], paint); }
+      for (const [paint, from, count] of p.runs) { assert.equal(from, next); next += count; for (let i = from; i < next; i++) assert.equal(p.out[p.index[i] * 4 + 3] & 255, paint); }
       assert.equal(next, p.index.length);
       // no corner twice, none left over, and none under the number that ends a strip
       const corners = new Uint32Array(p.at.buffer), looks = new Uint32Array(p.out.buffer), once = new Set(Array.from(looks, (look, i) => `${corners[i * 3]},${corners[i * 3 + 1]},${corners[i * 3 + 2]},${look}`));
@@ -228,12 +249,15 @@ test('the squares hold the very triangles the town was drawn with thing by thing
         t.a.fromArray(p.at, p.index[i] * 3); t.b.fromArray(p.at, p.index[i + 1] * 3); t.c.fromArray(p.at, p.index[i + 2] * 3);
         if (t.getArea() < 0.02) continue;
         t.getNormal(n);
-        const paint = PAINTS[p.out[p.index[i] * 4 + 3]];
-        const smooth = curved.get([paint, t.a.toArray(), t.b.toArray(), t.c.toArray()].join('|')) ??
-          (n.y >= 0.65 && streetNormals.get(t.a.toArray().join()));
-        if (smooth) n.copy(smooth).normalize();
+        const paint = PAINTS[p.out[p.index[i] * 4 + 3] & 255];
+        const kept = curved.get([paint, t.a.toArray(), t.b.toArray(), t.c.toArray()].join('|'));
+        const smooth = kept ?? (n.y >= 0.65 && streetNormals.get(t.a.toArray().join()));
+        // (a level face may only touch a corner of a graded street: its own direction is right too)
+        const own = n.clone();
+        // (the length of a kept one is told too: a laid tile has a shorter one)
+        if (kept) n.copy(kept); else if (smooth) n.copy(smooth).normalize();
         m.fromArray(p.out, p.index[i] * 4).divideScalar(127);
-        assert.ok(n.distanceTo(m) < 0.02, `${plot.key} ${i}: ${n.toArray()} for ${m.toArray()}`);
+        assert.ok(Math.min(n.distanceTo(m), own.distanceTo(m)) < 0.02, `${plot.key} ${i}: ${n.toArray()} for ${m.toArray()}`);
       }
     }
     assert.equal(sum, [...want.values()].reduce((s, bag) => s + [...bag.values()].reduce((a, b) => a + b, 0), 0), `detail ${d}`);
@@ -246,7 +270,10 @@ test('the engine still tells its material what it is made of in the words the to
   assert.ok(both, `simpleLit has no ${Object.keys(TOLD).join(', ')} of its own any more: every colour is a mesh again, and slow`);
   for (const name of Object.keys(TOLD)) { assert.ok(both[1].includes(`flat varying ${TOLD[name as keyof typeof TOLD]} ${name};`)); assert.doesNotMatch(both[1], new RegExp(`uniform \\w+ ${name}\\b`)); }
   assert.equal(painted(vertexShader, fragmentShader.replace('uniform vec4 uMatter;', '')), null);
-  assert.ok(PAINTS.length <= 128, 'a paint is told by a signed byte: 127 is the last of them');
+  assert.ok(PAINTS.length <= 256, 'a paint is told by one byte: 255 is the last of them');
+  // past 127 the byte reads as a negative number, and the shader has to turn it back
+  assert.ok(both[0].includes('mod(aPaint + 256.0, 256.0)'));
+  for (const n of [0, 127, 128, 200, 255]) assert.equal((new Int8Array([n])[0] + 256) % 256, n);
 });
 
 test('a worker sends the same squares as the builder makes here, and tells what failed', async () => {

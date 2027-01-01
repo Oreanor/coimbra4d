@@ -1,5 +1,7 @@
 # Rua das Rãs · 2026 · №95
 
+31.12.2026, №402: [цвет стен по снимкам 2025 года](walls.md).
+
 ## Перед исправлением · 30.12.2026 · правила v4
 
 В свежем поиске по Rua das Rãs в библиотеке и журнале отдельного вида ряда нет. Для №3033 есть [опись со стороны Rua Adelino Veiga](../../../next/codex-centre/seen/rua-adelino-veiga.json) за 2009 и 2018 годы. Остальные фасады условны. Проверены [DGT LO-174361](https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/), [снимок CMC 2021](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2021/MapServer) и [2024](https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS/ORTOS_2024/MapServer). Обе даты показывают те же крупные детали.

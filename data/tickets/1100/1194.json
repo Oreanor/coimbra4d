@@ -1,0 +1,24 @@
+{
+  "id": 1194,
+  "priority": "low",
+  "title": "1960 · Bairro da Fonte do Castanheiro: 45 домов с воздуха",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Открытка delcampe-542629307. Сверить застройку улицы с данными (№6498, 1747, 5264, 3914 и далее), убрать дома после 1960 года, проверить крыши и участки. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:25.839Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:25.839Z",
+      "text": "Открытка delcampe-542629307. Сверить застройку улицы с данными (№6498, 1747, 5264, 3914 и далее), убрать дома после 1960 года, проверить крыши и участки. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

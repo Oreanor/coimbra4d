@@ -2,11 +2,15 @@ import type { Detail, MeshKit } from '../build.ts';
 import { UP, v3, type V3 } from './medievalKit.ts';
 import { cuts, stair, nave, parlour, porch, portal, rise, side, west, type Cut } from './cruzAccess.ts';
 
+// The last bay of the nave goes in under the lower roof of the east end: its ceiling, and what is cut out for it, keep below that roof and
+// within its north wall, which stands 1.2 m inside that of the nave; only the side door goes through it.
+const END = side[3], LOW = 33, INNER = -5.3;
+
 // Subtract the same doorway from each overlapping skin (exterior, lining,
 // plinth, etc.). Work in the monastery frame before the per-volume rotation.
 export function pierce(kit: MeshKit, year: number, datum: number, dx = 0, dz = 0, rooms = cuts(year), sill = -Infinity) {
   const raw = kit.tri.bind(kit);
-  const boxes = rooms.map(([l,t,r,b,h]) => [l-dx,t-dz,r-dx,b-dz,h-datum] as const);
+  const boxes = rooms.flatMap((c): Cut[] => c === nave ? [[c[0], END, c[2], c[3], c[4]], [INNER, c[1], c[2], END, LOW], [side[2], c[1], INNER, END, side[4]]] : [c]).map(([l,t,r,b,h]) => [l-dx,t-dz,r-dx,b-dz,h-datum] as const);
   if (!boxes.length) return;
   kit.tri = (a,b,c,out) => {
     const clip = (poly: V3[], index: number): void => {
@@ -54,7 +58,8 @@ export function passages(kit: MeshKit, datum: number, detail: Detail, rooms: Cut
       panel(l,t,r,t,floor,top,0,1); panel(l,b,r,b,floor,top,0,-1);
     } else {
       panel(l,room===nave?side[3]:t,l,b,floor-.2,top,1,0);
-      panel(r,t,r,b,floor-.2,top,-1,0);
+      if(room===nave) { panel(r,t,r,END,floor-.2,LOW,-1,0); panel(r,END,r,b,floor-.2,top,-1,0); }
+      else panel(r,t,r,b,floor-.2,top,-1,0);
     }
     if (room===west || room===rise) {
       // Outer cheeks and top are exposed between the independent volumes.
@@ -64,11 +69,13 @@ export function passages(kit: MeshKit, datum: number, detail: Detail, rooms: Cut
       if(room===rise) panel(l,t,r,t,floor-.2,24.075,0,-1);
 
     }
+    if (room===portal) slab(l,t,r,b,top+.02);
     if (room===nave) {
-      panel(l,t,r,t,floor,top,0,1);
+      panel(INNER,t,r,t,floor,LOW,0,1); panel(l,t,INNER,t,floor,side[4],0,1);
+      panel(INNER,END,r,END,LOW,top,0,1); panel(l,END,INNER,END,side[4],top,0,1);
       panel(l,b,portal[0],b,floor,top,0,-1); panel(portal[2],b,r,b,floor,top,0,-1);
       panel(portal[0],b,portal[2],b,portal[4],top,0,-1);
-      panel(l,t,l,side[3],side[4],top,1,0);
+      panel(INNER,t,INNER,END,side[4],LOW,1,0);
       if (!detail) for (let i=0;i<5;i++) {
         const z=-5.4-7.18*i;
         kit.material='stone';
@@ -78,7 +85,8 @@ export function passages(kit: MeshKit, datum: number, detail: Detail, rooms: Cut
       }
     }
     kit.material = room===parlour?'timber':'stoneOld';
-    slab(l,t,r,b,top,true);
+    if(room===nave) { slab(INNER,t,r,END,LOW,true); slab(l,t,INNER,END,side[4],true); slab(l,END,r,b,top,true); }
+    else slab(l,t,r,b,top,true);
     kit.material = 'paving';
     if (room===rise && detail) {
       slab(l,-72.6,r,b,floor);

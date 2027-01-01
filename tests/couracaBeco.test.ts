@@ -24,7 +24,7 @@ test('Couraça 85 and 89 have five tiers, including the shallow upper lights at 
   assert.ok(grey[0][0].transom);
 });
 
-test('Couraça 91 faces downhill on edge four and keeps all seven lights on the short return',()=>{
+test('Couraça 91 faces downhill on edge four and keeps the four free lights on the short return',()=>{
   const side=walls(1731631814).find(s=>s.k===4)!;
   assert.ok(side.levels[0]<-4);
   assert.deepEqual(side.floors.map(a=>a.length),[3,3,3,3]);
@@ -32,7 +32,8 @@ test('Couraça 91 faces downhill on edge four and keeps all seven lights on the 
   assert.ok(side.floors.flat().every(o=>o.rise));
   assert.ok(side.floors[3][0].rail);
   const back=rows(1731631814,2).flat();
-  assert.equal(back.length,7);
+  // By the laser 3786 stands 84.5 m high against the far end: three more lights looked into its wall (ticket 1088).
+  assert.equal(back.length,4);
   assert.ok(back.every(o=>o.u+o.half<1));
 });
 
@@ -82,7 +83,8 @@ test('Couraça 57 to 73 retain the rear lights, entrance pairs and recessed top 
   assert.equal(couracaBeco(bySeed(243075514),{} as Look).setbackDepth,.4);
   assert.deepEqual(rows(2047161869,0)[0].map(o=>o.pane),['door','casement','door']);
   assert.deepEqual(rows(1251275457,0).map(a=>a.length),[4,4,4]);
-  assert.equal(rows(1251275457,2).flat().length,5);
+  // No photograph shows its back. By the laser of 2024 the garden there lies over the eaves, but for a well at the west end (ticket 1089).
+  assert.ok(rows(1251275457,2).flat().length===2 && rows(1251275457,2).flat().every(o=>o.u>2));
 });
 
 test('Couraça 39 to 55 preserve two dormers per slope and leave the shared walls blind',()=>{
@@ -106,10 +108,9 @@ test('Couraça 39 to 55 preserve two dormers per slope and leave the shared wall
   assert.equal(rows(402452983,4).flat().length,0);
   assert.equal(rows(1384031721,2).flat().length,0);
   const side=rows(1384031721,6).flat();
-  // The street end of this wall now follows the measured frontage. Keep
-  // the upper light beyond its middle and clear of the joint with no. 39.
-  const wall=walls(1384031721).find(w=>w.k===6)!.l;
-  assert.ok(side.some(o=>o.u>.19*wall) && side.every(o=>o.u<7));
+  // The lights towards the street stood within 20 cm of no. 39, which rises
+  // over them (ticket 473): only the end behind it keeps one.
+  assert.ok(side.length===1 && side[0].u<0);
 });
 
 test('Couraça 31 to 37 distinguish the two ground floors and roofs',()=>{

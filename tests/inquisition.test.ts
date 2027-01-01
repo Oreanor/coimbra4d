@@ -62,3 +62,9 @@ test('as on its photographs: a balcony over the passage, two doors side by side 
   const walls = (from: number, to: number) => Math.max(...drawn(row('wing'), 0, 1934).filter(({ name, p }) => name === 'white' && Math.abs(p.x - 4.5) < 0.01 && p.z >= from && p.z <= to).map(({ p }) => p.y)) - 29;
   assert.ok(Math.abs(walls(STEP + 0.1, -35) - SOUTH_EAVES) < 0.02); assert.ok(Math.abs(walls(-66, STEP - 0.1) - NORTH_EAVES) < 0.02);
 });
+
+test('the bank of today has the heights of the laser survey: porch, wings, house, tiled storey; the corner of 1934 has none of it', () => {
+  const top = (year: number, x: number, z: number, r = 1.2) => Math.max(...drawn(row('corner'), 1, year).filter(({ p }) => Math.hypot(p.x - x, p.z - z) < r).map(({ p }) => p.y)) - 20.7;
+  for (const [x, z, y] of [[65.6, 19, 11.1], [38.7, 19.8, 14.6], [82.9, -6.7, 14.6], [79.4, -12.3, 15.6], [58.4, 5.4, 19.8], [70.3, -12.7, 19.8]]) assert.ok(Math.abs(top(2026, x, z) - y) < 0.05, `${x} ${z}: ${top(2026, x, z)}`);
+  assert.ok(Math.max(...drawn(row('corner'), 1, 1934).map(({ p }) => p.y)) < 20.7 + 16);
+});

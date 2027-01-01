@@ -1,0 +1,24 @@
+{
+  "id": 1204,
+  "priority": "high",
+  "title": "Monumento ao 25 de Abril, Rua Antero de Quental · 2026",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Владелец спросил о «памятнике гвоздичке» внизу Escadas Monumentais. Автор Ana Rosmaninho, стоит у бывшего отделения PIDE. Металлический шар зажат между двумя высокими изогнутыми пластинами на плитах, сами гвоздики приносят 25 апреля. Фото: library/coimbra/photos/web/monumento-25-abril/. В модели и на доске его не было. Нужны точное место и размеры по ортофото и панорамам, год установки, вид с других сторон. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:28.551Z"
+    }
+  ],
+  "parent": 448,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:28.551Z",
+      "text": "Владелец спросил о «памятнике гвоздичке» внизу Escadas Monumentais. Автор Ana Rosmaninho, стоит у бывшего отделения PIDE. Металлический шар зажат между двумя высокими изогнутыми пластинами на плитах, сами гвоздики приносят 25 апреля. Фото: library/coimbra/photos/web/monumento-25-abril/. В модели и на доске его не было. Нужны точное место и размеры по ортофото и панорамам, год установки, вид с других сторон. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

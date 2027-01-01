@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House } from './city.ts';
 import type { Look } from './houses.ts';
 import { ninetyOne } from './couracaBeco.ts';
@@ -5,7 +6,7 @@ import { ninetyOne } from './couracaBeco.ts';
 // Beco da Pedreira, survey 2852. The long half of the west party wall
 // coincides with 3786. The shorter return still opens into the gap.
 export function becoPedreira(h:House,look:Look):Look {
-  if(h.seed!==1731631814 || h.front || h.streetWalls || h.floor!==76.08 ||
+  if(h.seed!==1731631814 || h.front || h.streetWalls || !onFloor(h,76.08) ||
     h.floors!==4 || h.lidar?.eaves!==86.6 || h.outline?.length!==5 ||
     h.outline[3][0]!==-70.1 || h.outline[3][1]!==283 ||
     h.outline[4][0]!==-72.4 || h.outline[4][1]!==290.3) return look;

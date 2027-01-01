@@ -199,6 +199,7 @@ export function useScene({ entered, onProgress, onFailure, onEnter }: ViewerProp
       names: () => shown,
       year: () => SNAPSHOTS[point].year,
       show,
+      drop,
     });
     onName.current = selection.open;
 
@@ -222,7 +223,7 @@ export function useScene({ entered, onProgress, onFailure, onEnter }: ViewerProp
         drop();
         setHouse(null);
       },
-      pick: selection.pick,
+      touch: selection.touch,
     });
     let frame = 0,
       last = performance.now(),
@@ -237,7 +238,7 @@ export function useScene({ entered, onProgress, onFailure, onEnter }: ViewerProp
       }
       selection.step(now);
       if (ui.hidden || ui.inert || markerLayer.current?.hidden) layout.invalidate();
-      else layout.update(now, shown);
+      else layout.update(now, shown, selection.chosen());
       if (eye.altitude != null && now - heard >= 50) {
         heard = now;
         const [east, north] = metresFrom(eye.at, CITY_ORIGIN);

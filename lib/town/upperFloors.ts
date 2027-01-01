@@ -4,10 +4,14 @@ import { facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House, P, RoofPlane } from './city.ts';
 import { elevation, roofFaces, wallProfile } from './roofPlanes.ts';
+import { drawRoofCaps, roofSeams } from './roofCaps.ts';
+import { layTiles } from './roofTiles.ts';
 import { candleShare } from './palette.ts';
 import { missionChapel } from './missionChapel.ts';
 import { abreuBlocks } from './abreuBlocks.ts';
+import { feitoria617, isFeitoria617 } from './feitoria617.ts';
 import { streetWall } from './streetWalls.ts';
+import { towerRooms550 } from './infante550.ts';
 
 const dice = (seed: number, n: number) => { let h = Math.imul(seed ^ Math.imul(n + 1, 0x9e3779b1), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
@@ -32,6 +36,7 @@ export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Gro
   const podium = h.podium!, towers = h.towers ?? [], first = towers[0]?.way;
   if (h.seed===1417134467 && podium===49.7 && towers.length===4 && towers[2].eaves===69.14)
     return abreuBlocks(kit,h,detail);
+  if (isFeitoria617(h)) return feitoria617(kit,h,detail);
   if (first === 224022534) return missionChapel(kit,detail);
   const hotel = first === 58361075, plaza = first === 778190285;
   const studios = first === 778190293, arnado = first === 248170626;
@@ -41,8 +46,9 @@ export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Gro
     const planes = ridge > top ? hips(ring,top,ridge) : undefined;
     if (planes) {
       kit.material = 'tile';
-      for (const {outline,plane} of roofFaces(ring,planes))
-        kit.fan(outline.map(p=>v3(p[0],elevation(plane,ring[0],p),p[1])),v3(0,1,0));
+      const slopes = roofFaces(ring,planes).map(({outline,plane})=>outline.map(p=>v3(p[0],elevation(plane,ring[0],p),p[1])));
+      for (const slope of slopes) if (detail) kit.fan(slope,v3(0,1,0)); else layTiles(kit,[slope]);
+      if (detail===0) drawRoofCaps(kit,roofSeams(slopes,()=>false));
     } else {
       // On the uphill side open parking meets the slope. Continue the
       // paving over that lip instead of exposing a wedge of bare land.
@@ -191,6 +197,7 @@ export function upperFloors(kit: MeshKit, h: House, detail: Detail, ground?: Gro
   };
   const levels = arnado ? 2 : Math.max(1,Math.round((podium-h.floor)/4.3));
   volume(h.outline!,h.floor,podium,levels,true);
+  towerRooms550(kit,h,towers[0]?.top ?? podium);
   if(first===952507354 && h.streetWalls?.some(v=>v.walls.some(w=>w.pattern==='campus'))) {
     // Engenharia Informática. Two recessed window strips over the glazed
     // gallery, in front of the four surveyed ends (Joule, project 108).

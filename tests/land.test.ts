@@ -145,7 +145,7 @@ test('the ground of the wing is known: the laser reaches over it, and the works 
   const { laser } = JSON.parse(readFileSync(new URL('../scripts/old/levels.json', import.meta.url), 'utf8')), { before } = laser;
   const unpacked = (packed: string, wide: number, high: number) => { const b = gunzipSync(Buffer.from(packed, 'base64')), n = wide * high, out = new Int32Array(n); assert.equal(b.length, 2 * n); for (let k = 0; k < n; k++) out[k] = (k ? out[k % wide ? k - 1 : k - wide] : 0) + ((b[k] | b[n + k] << 8) << 16 >> 16); return out; };
   const heights = unpacked(laser.heights, laser.wide, laser.high), more = unpacked(before.more, before.wide, before.high), east = laser.x + (laser.wide - 1) * laser.cell, south = laser.z + (laser.high - 1) * laser.cell;
-  for (const [x, z] of WING) assert.ok(x > laser.x && x < east + 40 && z > laser.z && z < south + 600, `${x}, ${z}`); // (the fields by the river south of z 2412 have the relief of 30 m only)
+  for (const [x, z] of WING) assert.ok(x > laser.x && x < east + 40 && z > laser.z && z < south, `${x}, ${z}`);
   assert.ok(heights.every((h) => h > 30 && h < 4000));
   assert.ok((before.x - laser.x) % laser.cell === 0 && (before.z - laser.z) % laser.cell === 0 && before.wide <= laser.wide && before.high <= laser.high && before.until === 1945);
   const at = (x: number, z: number) => more[Math.round((z - before.z) / laser.cell) * before.wide + Math.round((x - before.x) / laser.cell)] / 10;
@@ -155,7 +155,12 @@ test('the ground of the wing is known: the laser reaches over it, and the works 
   // the cutting of the ring road in the north is filled, the terrace under it at Santa Teresinha gone
   let most = 0, least = 0; for (let x = 1100; x < 1500; x += 12) for (let z = -2000; z < -1850; z += 12) { most = Math.max(most, at(x, z)); least = Math.min(least, at(x, z)); }
   assert.ok(most - least > 8, `${most}, ${least}`);
-  assert.ok(more.every((h) => Math.abs(h) < 260));
+  assert.ok(more.every((h) => Math.abs(h) < 160));
+  // the survey goes on over the fields and the hills south of z 2412 (sites/coimbra-timeline/fit/laser_south.py), and what is guessed of the time before 1945 has no edge there
+  const now = (x: number, z: number) => heights[Math.round((z - laser.z) / laser.cell) * laser.wide + Math.round((x - laser.x) / laser.cell)] / 10;
+  for (const [x, z, h] of [[744, 2460, 73.5], [1008, 2532, 58.3], [1572, 2484, 69.7], [1800, 2532, 59.5], [2484, 2532, 45]]) assert.ok(Math.abs(now(x, z) - h) < 1.5, `${x}, ${z}: ${now(x, z)}`);
+  for (let x = 900; x < 2700; x += 12) assert.ok(Math.abs(at(x, 2424) - at(x, 2412)) < 8, `${x}`);
+  assert.ok(Math.abs(at(2724, 2412)) < 1);
   // … and the valley under it still falls to the river: no sill across it with a pit behind (where the road stands now the first guess had one of 9 m)
   const old = (x: number, z: number) => heights[Math.round((z - laser.z) / laser.cell) * laser.wide + Math.round((x - laser.x) / laser.cell)] / 10 + at(x, z); let floor = 99;
   for (const [x, z] of [[1296, -1848], [1152, -1850], [984, -1838], [864, -1848], [768, -1776], [672, -1703], [576, -1681], [480, -1680], [384, -1692], [288, -1702], [192, -1656], [96, -1620]]) { const h = old(x, z); assert.ok(h < floor + 1.5 && h > 15, `${x}, ${z}: ${h.toFixed(1)} m after ${floor.toFixed(1)}`); floor = Math.min(floor, h); }

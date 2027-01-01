@@ -81,6 +81,20 @@ test('Coimbra-A of 1934 is already the building of the 1933 bulletin, with the r
   }
 });
 
+// CP bulletin of 1933, pp. 224-225: eleven steps, 1.9 m from the avenue to the floor and 2.3 m from the Largo das Ameias.
+test('before the bridge of 1954 the street lay lower and eleven steps of a like height led up from it', () => {
+  for (const [year, front, side] of [[1934, 1.9, 2.3], [2026, 1, 1.9]] as const) {
+    const kit = build(0, year), top = (x: number, z: number) => 4 - first(kit, new Vector3(x, 4, z), new Vector3(0, -1, 0)).distance; // (from under the canopies)
+    const flight = new Set<string>();
+    for (let z = 4; z < 8.75; z += 0.05) { const y = top(0.35, z); if (Number.isFinite(y)) flight.add(y.toFixed(2)); }
+    assert.equal(flight.size, 11, `${year}: ${[...flight]}`);
+    const heights = [...flight].map(Number), rise = front / 11;
+    assert.ok(Math.abs(Math.max(...heights) - 1) < 0.01 && Math.abs(Math.min(...heights) - (1 - front + rise)) < 0.01, `${year}: ${heights}`);
+    // the flight to the baggage gallery ends one step over its street
+    assert.ok(Math.abs(top(22, -14.1) - (1 - side + side / 15)) < 0.02, `${year}: ${top(22, -14.1)}`);
+  }
+});
+
 test('its roofs lie behind parapets of one height, as the laser survey has them', () => {
   const kit = build(0), roof = (x: number, z: number) => 30 - first(kit, new Vector3(x, 30, z), new Vector3(0, -1, 0)).distance;
   const drum = (side: number, q: number): [number, number] => [(side < 0 ? -13.1 : 13.9) + side * q * Math.cos(0.8), -5.38 + q * Math.sin(0.8)];

@@ -1,0 +1,185 @@
+{
+ "id": "mirante-dos-abreus",
+ "kind": "other",
+ "name": {
+  "en": "Look-out of the Abreus",
+  "pt": "Mirante dos Abreus",
+  "ru": "Смотровая семьи Абреу"
+ },
+ "also": [
+  "Mirante do Fidalgo",
+  "Mirante dos Fidalgos"
+ ],
+ "at": [
+  -8.429796,
+  40.207349
+ ],
+ "atSure": "about",
+ "of": [
+  "mirante-abreus"
+ ],
+ "stands": "gone",
+ "from": 1837,
+ "to": 1875,
+ "short": {
+  "en": "A walled look-out with two terraces at the very end of the old bridge. The Abreu family had it on their house after the town pulled down the bridge tower, where their first look-out had been.",
+  "pt": "Um mirante com dois terraços, mesmo no enfiamento da ponte velha. A família Abreu tinha-o na sua casa depois de a Câmara demolir a torre da ponte, onde ficava o primeiro.",
+  "ru": "Смотровая с двумя террасами точно в конце старого моста. Она стояла при доме семьи Абреу. Первая была на башне моста, но башню город снёс."
+ },
+ "life": [
+  {
+   "year": 1836,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "alarcao"
+   ],
+   "text": {
+    "en": "The council decides to pull down the tower at the town end of the bridge. João Gomes de Abreu e Lima objects: the tower is his, and his look-out is on top of it. In November the council answers that his forebear took what was not his.",
+    "pt": "A Câmara decide demolir a torre à entrada da ponte. João Gomes de Abreu e Lima opõe-se: a torre é sua e tem nela um mirante. Em novembro a Câmara responde que um antepassado dele usurpara o que não lhe pertencia.",
+    "ru": "Управа решает снести башню у въезда на мост. Жуан Гомеш де Абреу-и-Лима возражает: башня его, и на ней его смотровая. В ноябре управа отвечает, что его предок занял чужое."
+   }
+  },
+  {
+   "year": 1837,
+   "about": true,
+   "what": "founded",
+   "sure": "scholar",
+   "src": [
+    "alarcao",
+    "seabra"
+   ],
+   "text": {
+    "en": "The tower is gone. Its carved stone of 1513, the year the bridge was rebuilt, is set into the wall of the family’s look-out, still facing the bridge. When that wall was built is not recorded.",
+    "pt": "A torre desaparece. A sua lápide de 1513, do ano em que a ponte foi refeita, passa para a parede do mirante da família, ainda de frente para a ponte. Não ficou registado quando se fez essa parede.",
+    "ru": "Башни больше нет. Её резную плиту 1513 года, когда перестраивали мост, вставляют в стену семейной смотровой, снова лицом к мосту. Когда построили саму стену, не записано."
+   }
+  },
+  {
+   "year": 1852,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "costa"
+   ],
+   "text": {
+    "en": "The town opens a new street from the end of the bridge. Its line is drawn straight from the corner of the look-out; it is the beginning of today’s Rua da Sota.",
+    "pt": "A Câmara abre uma rua nova a partir da ponte. A linha é tirada a direito da esquina do mirante; é o princípio da atual Rua da Sota.",
+    "ru": "От конца моста прокладывают новую улицу. Её линию ведут прямо от угла смотровой. Это начало нынешней Rua da Sota."
+   }
+  },
+  {
+   "year": 1874,
+   "what": "event",
+   "sure": "scholar",
+   "src": [
+    "loureiro",
+    "alarcao"
+   ],
+   "text": {
+    "en": "The houses between the bridge and the Calçada are bought up and, from December, pulled down to widen the square. The carved stone goes to the museum of the Institute of Coimbra.",
+    "pt": "As casas entre a ponte e a Calçada são compradas e, a partir de dezembro, demolidas para alargar o largo. A lápide vai para o museu do Instituto de Coimbra.",
+    "ru": "Дома между мостом и улицей Калсада выкупают и с декабря сносят, чтобы расширить площадь. Резную плиту забирает музей Коимбрского института."
+   }
+  }
+ ],
+ "owners": [
+  {
+   "from": 1837,
+   "to": 1874,
+   "sure": "scholar",
+   "src": [
+    "alarcao"
+   ],
+   "who": {
+    "en": "The Abreu family",
+    "pt": "A família Abreu",
+    "ru": "Семья Абреу"
+   }
+  }
+ ],
+ "today": {
+  "year": 2026,
+  "sure": "scholar",
+  "src": [
+   "costa"
+  ],
+  "text": {
+   "en": "Nothing is left. The place is open ground of Largo da Portagem.",
+   "pt": "Nada resta. O sítio é hoje chão aberto do Largo da Portagem.",
+   "ru": "Ничего не осталось. На этом месте открытая площадь Портажень."
+  }
+ },
+ "told": {
+  "en": "Anyone walking in over the old bridge had this wall straight ahead: blank below, a gabled room above, a terrace with a balustrade on either side.\n\nThe family had looked at the river from here for a long time, at first from the top of the bridge tower next to their house. A drawing of the 1780s shows the balustrade over the arch. In 1836 the town wanted the tower gone, and its rubble to raise the ground of the square. The owner protested and lost.\n\nThe look-out on the house lasted another generation. Two photographs, of about 1855 and 1860, show it. Then the whole block went, and the square took its place.",
+  "pt": "Quem entrava pela ponte velha tinha esta parede mesmo em frente: cega em baixo, um corpo com empena em cima, um terraço com balaústres de cada lado.\n\nA família olhava daqui o rio havia muito tempo, primeiro do alto da torre da ponte, encostada à casa. Um desenho da década de 1780 mostra os balaústres por cima do arco. Em 1836 a Câmara quis a torre no chão e o entulho para altear o largo. O dono protestou e perdeu.\n\nO mirante da casa durou mais uma geração. Mostram-no duas fotografias, de cerca de 1855 e de 1860. Depois foi abaixo o quarteirão inteiro, e o largo ocupou-lhe o lugar.",
+  "ru": "Кто входил в город по старому мосту, видел прямо перед собой эту стену: внизу глухую, наверху с комнатой под щипцом, по бокам с террасами и балюстрадами.\n\nСемья смотрела отсюда на реку давно. Сначала с верха башни моста, которая примыкала к дому. На рисунке 1780-х годов над аркой видна балюстрада. В 1836 году город решил снести башню, а щебнем поднять площадь. Хозяин возражал и проиграл.\n\nСмотровая на доме простояла ещё одно поколение. Её видно на двух фотографиях, около 1855 и 1860 года. Потом снесли весь квартал, и его место заняла площадь."
+ },
+ "looks": [
+  {
+   "from": 1837,
+   "to": 1875,
+   "sure": "guess",
+   "src": [
+    "seabra",
+    "view1855"
+   ],
+   "text": "Looks known, measures guessed to some 15 % by the storeys of the house beside it: a wall of 11.5 m facing the bridge; a middle part of 5.8 m with white corner strips, a cornice at 7.5 m and a gable to 9.3 m; terraces at 4.9 m with balustrades to 6.1 m. In the upper storey a tall framed stone with a pointed head, which is the stone of 1513. The depth, 3 m, is a guess."
+  }
+ ],
+ "pictures": [],
+ "open": [
+  "What the stone of 1513 shows: it is not to be read on the photographs, so its shield is left plain. The stone itself should be in the Museu Nacional de Machado de Castro.",
+  "When the wall of the look-out was built, and how one got up to it from the house.",
+  "Its exact place: the plan of 1873 is good to some 3 m."
+ ],
+ "sources": [
+  {
+   "id": "alarcao",
+   "author": "Jorge de Alarcão",
+   "title": "As pontes de Coimbra que se afogaram no rio",
+   "year": 2022,
+   "page": "figs. 25-26 and 44, with the text beside them",
+   "url": "",
+   "read": "pages",
+   "file": "library/unknown/images/new/20261228_144203.jpg"
+  },
+  {
+   "id": "seabra",
+   "author": "Antero Frederico de Seabra",
+   "title": "Photograph off the bridge, about 1860 (Alarcão 2022, fig. 29)",
+   "year": 1860,
+   "page": "fig. 29",
+   "url": "",
+   "read": "whole",
+   "file": "library/unknown/images/new/20261228_144221.jpg"
+  },
+  {
+   "id": "view1855",
+   "title": "General view from Santa Clara-a-Nova, 1855-56",
+   "year": 1855,
+   "url": "https://commons.wikimedia.org/wiki/File:Coimbra1855.jpg",
+   "read": "whole",
+   "file": "library/coimbra/photos/images/commons/1855-general-view-from-santa-clara-a-nova-commons-54.jpg"
+  },
+  {
+   "id": "costa",
+   "author": "Rodrigues Costa",
+   "title": "A Rua da Sota e o Mirante do Fidalgo (A'Cerca de Coimbra), with the deed of 8 March 1852 and the Anais do Município, pp. 221, 223",
+   "year": 2016,
+   "url": "https://acercadecoimbra.blogs.sapo.pt/coimbra-a-rua-da-sota-e-o-mirante-do-76647",
+   "read": "whole",
+   "file": "library/coimbra/web/pics-alta/ac/coimbra-a-rua-da-sota-e-o-mirante-do-76647.html"
+  },
+  {
+   "id": "loureiro",
+   "author": "José Pinto Loureiro",
+   "title": "Toponímia de Coimbra, volume II",
+   "year": 1964,
+   "page": "II, pp. 386-387",
+   "url": "",
+   "read": "pages",
+   "file": "newdocs/loureiro.md"
+  }
+ ]
+}

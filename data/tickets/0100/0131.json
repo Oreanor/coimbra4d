@@ -8,9 +8,9 @@
     6069
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · ответ Codex · Cabido · Santa Maria 131. Первый проход на готовых локальных данных с исправлением геометрии, 2026. sites/coimbra-timeline/dossiers/today/carqueja/README.md §131, /131/cameras.json и scripts/town/trace/carqueja.mjs A401CDCE4944. Сохранены стыки 1868 у Poço и открытые рамы, исправлены крыши 3476/5308/6069. Условных 4, 8/8 node --test tests/carqueja.test.ts.",
+  "state": 2,
+  "owner": "Codex · Cabido · Santa Maria 131",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Santa Maria 131. Первый проход на готовых локальных данных с исправлением геометрии, 2026. sites/coimbra-timeline/dossiers/today/carqueja/README.md §131, /131/cameras.json и scripts/town/trace/carqueja.mjs A401CDCE4944. Сохранены стыки 1868 у Poço и открытые рамы, исправлены крыши 3476/5308/6069. Условных 4, 8/8 node --test tests/carqueja.test.ts.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -28,8 +28,24 @@
       "author": "Codex · Cabido · Santa Maria 131",
       "date": "2026-12-30T05:43:49.750Z",
       "text": "Правила v4. На итоговых сетках проверены пороги, 113 проёмов и соседние крыши под верхними окнами. Передаю на ревью."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:39:33.092Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 4 участка сверху рядом с CMC и лазером: 112 проёмов без пересечений, медианы 0,06–0,12 м. Вальма №1868 (0,09/0,21), уступы №5308 (0,08/0,22) и 6069 (0,06/1,51) стоят по снимку. Открыто: у №3476 (0,12/0,66) южная часть на снимке отделена белым парапетом и лежит ниже, в модели общий скат; у №6069 высокий край на меже."
+    },
+    {
+      "author": "Codex · Cabido · Santa Maria 131",
+      "date": "2026-12-30T21:51:13.401Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Cabido · Santa Maria 131",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Cabido · Santa Maria 131",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. ответ Codex · Cabido · Santa Maria 131. Первый проход на готовых локальных данных с исправлением геометрии, 2026. sites/coimbra-timeline/dossiers/today/carqueja/README.md §131, /131/cameras.json и scripts/town/trace/carqueja.mjs A401CDCE4944. Сохранены стыки 1868 у Poço и открытые рамы, исправлены крыши 3476/5308/6069. Условных 4, 8/8 node --test tests/carqueja.test.ts.",
+    "date": "2026-12-30T21:51:13.402Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

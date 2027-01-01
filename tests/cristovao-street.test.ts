@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { slopesOf } from './roofTop.ts';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
@@ -16,7 +17,7 @@ function mesh(h:House) {
   return kit;
 }
 function highest(h:House) {
-  return Math.max(...Array.from(mesh(h).finish().values(),g=>g.boundingBox!.max.y));
+  return Math.max(...slopesOf(mesh(h)).map(g=>g.boundingBox!.max.y));
 }
 
 test('4237 has a gate and a single free side window under the attic',()=>{

@@ -8,11 +8,15 @@ import { rivet, runoff, wornEdge } from './monuments/bridgeWear.ts';
 import { bridgeRelief } from './monuments/bridgeRelief.ts';
 import { isPortela, portela } from './monuments/portela.ts';
 import { isRailway, rails } from './monuments/rails.ts';
-import { tramRails, tramSection } from './monuments/tram.ts';
+import { behindWalls, ON_QUAY } from './monuments/cityParkPlan.ts';
+import { halvesOf, partedLand } from './monuments/maioSquare.ts';
+import { tramRails } from './monuments/tram.ts';
+import { trainsIn, tramsIn } from './monuments/tram1960.ts';
+import { clearOf, FRONTS, tramWires } from './monuments/tramWires.ts';
 import { dinisPaving, monumentalSteps } from './monuments/dinis.ts';
 import { feira1395 } from './monuments/praca1395.ts';
 import { santaAnaClose } from './monuments/santaAnaClose.ts';
-import * as THREE from 'three';
+import { STREETS as BY_TRINITY, streetBed } from './monuments/trindadeChurchPlan.ts';
 import { v3, type MeshKit, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
 import { edges, merlonRow } from '../../src/world3d/landmarks/fortParts.ts';
 import { facade, ngon, swept, turned, type Facade, type Plan, type Profile } from '../../src/world3d/landmarks/parts.ts';
@@ -20,6 +24,7 @@ import type { Detail } from './build.ts';
 import type { Ground, P, Street, Town } from './city.ts';
 import { archHole, chance, clamp, mix, pathOf, pierced, railing, reveal, voussoirs, type Path } from './walls.ts';
 import { junctionsOf } from './junctions.ts';
+import { bedOf, drape, drapedTop } from './draped.ts';
 import { StreetIndex, boxOf, meet, type Box } from './streetIndex.ts';
 import { stairProfile, isStreet, STREET_SKIRT, streetGrade, hillLane } from './streetGrade.ts';
 import { pavingRank, courseOf, roomOf, eased, LIFT, liftOf, pavingOf, pavingsOf, seedOf, type Paving, type Pavings, type Pattern } from './paving.ts';
@@ -53,14 +58,10 @@ function stripsOf(p: Paving, width: number, detail: Detail): Strip[] {
   else if (p.slabs && detail === 0) add(-w, w, 0, p.slabs, 1.1);
   else if (p.middle && detail < 2) { const e = w * p.worn!; add(-w, -e, 0, p.way); add(-e, e, 0, p.middle); add(e, w, 0, p.way); }
   else if (p.way === 'busAsphalt') add(-w, w, 0, p.way, detail === 2 || w < 3 ? w : w/2);
-  else add(-w, w, 0, p.way, detail === 2 ? 8 : 3.2);
+  else add(-w, w, 0, p.middle === 'asphalt' ? p.middle : p.way, detail === 2 ? 8 : 3.2);
   return out;
 }
 
-/** Where a net with meshes of `c` metres must lie so that no ridge of the land comes through it: `low`: how near it may come. */
-function bedOf(ground: Ground, up: number, c: number, low = up * 0.4): Ground {
-  return (x, z) => { const g = ground(x, z); let more = 0; for (const [a, b] of [[c, 0], [0, c], [c, c], [c, -c]]) for (const k of [-1, 1]) more = Math.max(more, (ground(x + a * k / 2, z + b * k / 2) - (g + ground(x + a * k, z + b * k)) / 2) * 1.5 - up + low); return g + up + more; };
-}
 /**
  * Strips laid along a path from `a` to `b`; `y(s, x, z)`: the bed's height; `skirt`: how far its sides go down. `on`: another way's roadway lies here;
  * `under`: another way lies over this one. `fit`: it goes with the land, lifted where a ridge would come through, one length where the land is flat.
@@ -296,7 +297,7 @@ function frayed(kit: MeshKit, path: Path, k: 1 | -1, p: Paving, half: number, be
 }
 /** A street on the land; by the river it is banked up out of the water. */
 function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number, others?: readonly Street[], plan?: Pavings) {
-  const p = plan?.get(way) ?? pavingOf(way, year), up = liftOf(way, detail), dry = waterIn(year) + 0.4, bed: Ground = (x, z) => Math.max(ground(x, z) + up, dry), path = courseOf(way), strips = stripsOf(p, way.width, detail), room = p.side ? null : roomOf(way), { on, under: below, bridged, soft, sharedGrade } = others ? meeting(way, others, ground, plan!) : { on: undefined, under: undefined, bridged: undefined, soft: undefined, sharedGrade: undefined }, seed = seedOf(way.id);
+  const p = plan?.get(way) ?? pavingOf(way, year), up = liftOf(way, detail), dry = waterIn(year) + 0.4, soil = BY_TRINITY.test(way.id) ? streetBed(ground, year) : ground, bed: Ground = (x, z) => Math.max(soil(x, z) + up, dry), path = courseOf(way), strips = stripsOf(p, way.width, detail), room = p.side ? null : roomOf(way), { on, under: below, bridged, soft, sharedGrade } = others ? meeting(way, others, ground, plan!) : { on: undefined, under: undefined, bridged: undefined, soft: undefined, sharedGrade: undefined }, seed = seedOf(way.id);
   // where it meets others they are all laid as one (junctions.ts), and it is a ribbon only between those places
   const bus = p.way === 'busAsphalt';
   const meets = others && p.side && detail < 2 ? junctionsOf(others, ground, detail, year, plan) : null, shared = meets?.parts(way) ?? [], alone: [number, number][] = []; let from = 0;
@@ -305,7 +306,7 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
   // a lane without pavements of its own ends where it comes to such a place: its mouth is laid there with the rest
   const net = others && !p.side && detail < 2 ? junctionsOf(others, ground, detail, year, plan) : null, under = net ? (x: number, z: number) => below!(x, z) || net.covers(x, z) : below;
   const kerb = way.width / 2 - (p.side ?? 0);
-  const grade = isStreet(way) ? streetGrade(way, ground, kerb) : null;
+  const grade = isStreet(way) ? streetGrade(way, soil, kerb) : null;
   const calcada = way.id === 'rua-ferreira-borges-1392' && year >= 1468 && year < 1859;
   const lie = (s: number, x: number, z: number) => {
     if (!grade) return bed(x, z);
@@ -383,16 +384,26 @@ function street(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year:
     kit.material = p.way;
     for (let i = 0; i < n; i++) kit.tri(middle, rim[i], rim[i + 1], UP);
   }
-  const tram = year === 1934 && detail < 2 && tramSection(way);
-  if (tram) tramRails(kit, tram, ground, (x, z) => {
+  // (the upper half of Praça 8 de Maio stood over the land)
+  const trams = detail < 2 ? tramsIn(way, year) : [], raised = trams.length ? partedLand(ground, year) : ground;
+  // the squares the rails run over, as they are paved
+  const squares = !trams.length ? [] : (others ?? []).filter((o) => o.kind === 'square').flatMap((o) => (halvesOf(o.id, ground, year) ?? [{ line: o.line, ground }]).map((q) => ({ line: q.line, top: drapedTop(bedOf(q.ground, liftOf(o, detail), detail ? 8 : 4), detail ? 8 : 4) })));
+  const paved: Ground = (x, z) => {
     const { s, away } = path.nearest([x, z]), m = path.spot(s);
     const u = (x - m.x) * m.nx + (z - m.z) * m.nz;
-    let h = Math.max(bed(x, z), meets?.top(x, z) ?? -Infinity);
+    let h = Math.max(bed(x, z), meets?.top(x, z) ?? -Infinity, raised(x, z));
+    for (const q of squares) if (inRing(x, z, q.line)) h = Math.max(h, q.top(x, z));
     if (away <= kerb && s > 0 && s < path.length) {
       for (const piece of laid) h = Math.max(h, piece(s, u) ?? -Infinity);
     }
     return h;
-  }, detail);
+  };
+  for (const tram of trams) {
+    tramRails(kit, tram, raised, paved, detail);
+    tramWires(kit, tram, paved, { path, kerb, half: way.width / 2, built: way.built, on, fronts: FRONTS.has(way.id), clear: clearOf(others ?? [way], year), year }, detail);
+  }
+  if (isRailway(way.id)) rails(kit, path, paved, detail);
+  if (trams.length) for (const train of trainsIn(way, year)) tramRails(kit, train, ground, paved, detail);
   if (p.pattern && !detail) {
     // two sets of slanting lines through each strip of the street, in short lengths that lie on its paving as it has been laid
     const top = (s: number, u: number) => { for (const f of laid) { const y = f(s, u); if (y !== null) return y; } return null; };
@@ -463,23 +474,13 @@ function steps(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: 
 
 // ── squares ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** What of a convex ring lies on one side of a line of the grid. */
-const cutBy = (ring: P[], axis: 0 | 1, at: number, keep: 1 | -1): P[] => ring.flatMap((p, i) => { const q = ring[(i + 1) % ring.length], a = (p[axis] - at) * keep, b = (q[axis] - at) * keep, out: P[] = a >= 0 ? [p] : []; if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } return out; });
 function square(kit: MeshKit, way: Street, ground: Ground, detail: Detail, year: number) {
   const ring = pathOf(way.line, true).points.slice(0, -1);
   if (ring.length < 3) return;
   const republica = way.id === 'praca-da-republica-hoje';
-  const c = (republica || (way.id.startsWith('largo-da-portagem-') && year < 1859)) && detail < 2 ? 2 : [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c), up = ([x, z]: P) => v3(x, bed(x, z), z), flat = ring.map((p) => new THREE.Vector2(...p));
+  const c = (republica || (way.id.startsWith('largo-da-portagem-') && year < 1859)) && detail < 2 ? 2 : [4, 8, 20][detail], bed = bedOf(ground, liftOf(way, detail), c, undefined, ON_QUAY.has(way.id) ? behindWalls : undefined), up = ([x, z]: P) => v3(x, bed(x, z), z);
   kit.material = pavingOf(way, year).way;
-  for (const face of THREE.ShapeUtils.triangulateShape(flat, [])) {
-    const t = face.map((i) => ring[i]), [x0, x1] = [Math.min(...t.map((p) => p[0])), Math.max(...t.map((p) => p[0]))];
-    for (let i = Math.floor(x0 / c); i * c < x1; i++) {
-      const column = cutBy(cutBy(t, 0, i * c, 1), 0, (i + 1) * c, -1);
-      if (column.length < 3) continue;
-      const z0 = Math.min(...column.map((p) => p[1])), z1 = Math.max(...column.map((p) => p[1]));
-      for (let j = Math.floor(z0 / c); j * c < z1; j++) { const cell = cutBy(cutBy(column, 1, j * c, 1), 1, (j + 1) * c, -1); if (cell.length > 2) kit.fan(cell.map(up), UP); }
-    }
-  }
+  drape(kit, ring, bed, c);
   const edge = pathOf(ring, true), turn = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? -1 : 1, ss = edge.cuts(0, edge.length, c);
   if (republica && detail < 2) {
     // The continuous eight-loop calçada inlay. CMC 2021, before the works.
@@ -1662,6 +1663,13 @@ function slabEdge(kit: MeshKit, b: Span, wide: number, thick: number, material: 
 }
 const santaClaraSpan: ToSpan = (way, ground, others) => {
   if (way.id !== 'ponte-de-santa-clara') return spanOf(way, ground, 23.4, 0.04);
+  // Until the roundabout of today an island with a lawn lay at the head of the bridge, where the mapped line begins: it starts 11 m farther on (plan of 1960, coimbra-46),
+  // as high as the highest of the bank there.
+  if (others?.some(o => o.id === 'largo-da-portagem' && o.from === 1954)) {
+    const p = pathOf(way.line).spot(11), line: P[] = [[p.x, p.z], ...way.line.slice(1)];
+    const bank = [0, 3, 6, 9].flatMap(s => [-6, 0, 6].map(u => ground(p.x + p.tx * s + p.nx * u, p.z + p.tz * s + p.nz * u)));
+    return spanOf({ ...way, line }, ground, 23.4, 0.04, [Math.max(...bank) + 0.09, 23.4]);
+  }
   // The mapped west end is still over water. At the opposite end the
   // cambered carriageway of the roundabout stands above the terrain.
   // Its uphill edge must meet the deck before the street mesh is clipped.
@@ -1683,7 +1691,7 @@ const santaClaraSpan: ToSpan = (way, ground, others) => {
 };
 function santaClara(kit: MeshKit, b: Span, detail: Detail, year: number) {
   // Edgar Cardoso, opened 30.10.1954: five spans, 35 and 40 m, four piers a metre thick, 19.5 m long at the top, 6.5 m high; roadway 12 m, pavements 3 m each (Lopes 2017, p. 28)
-  const W = Math.max(12, b.W), parts = [11.5, 35, 40, 40, 40, 35, 11.5], all = parts.reduce((s, p) => s + p, 0), at = parts.slice(0, -1).reduce((l, p) => [...l, l.at(-1)! + p * b.L / all], [0]).slice(1), wide = { ...b, W };
+  const W = Math.max(12, b.W), parts = [b.L < 205 ? 0.5 : 11.5, 35, 40, 40, 40, 35, 11.5], all = parts.reduce((s, p) => s + p, 0), at = parts.slice(0, -1).reduce((l, p) => [...l, l.at(-1)! + p * b.L / all], [0]).slice(1), wide = { ...b, W };
   for (const s of at.slice(1, -1)) { kit.material = 'concrete'; pier(kit, wide, s, 1.1, W + 1.5, b.deck(s) - 3.1, 'round', detail, 1.6); }
   haunched(kit, b, at, detail < 2 ? [-W * 0.4, -W * 0.14, W * 0.14, W * 0.4] : [-W * 0.4, W * 0.4], 0.6, [3, 0.9], 'concrete', detail);
   for (const [s, t] of [[0, at[0]], [at.at(-1)!, b.L]]) { for (const { f, y0, y1, h } of facesOf(kit, b, s, t, () => W * 0.44)) { const foot = Math.min(b.bed(s), b.bed(t)) - 2; kit.material = 'concrete'; kit.quad(f.at(-h, foot, 0), f.at(h, foot, 0), f.at(h, y1 - 0.1, 0), f.at(-h, y0 - 0.1, 0), f.out); } const e = s ? s : t, k = s ? -1 : 1, p = b.path.spot(e); kit.quad(beside(b, e, b.bed(e) - 2, -W * 0.44), beside(b, e, b.bed(e) - 2, W * 0.44), beside(b, e, b.deck(e) - 0.1, W * 0.44), beside(b, e, b.deck(e) - 0.1, -W * 0.44), v3(p.tx * k, 0, p.tz * k)); }
@@ -2342,12 +2350,19 @@ export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Deta
   if (year === 1873 && way.id === 'alameda-do-jardim-botanico-1790') santaAnaClose(kit, ground, detail);
   if (way.kind === 'bridge') { const { span, draw } = bridgeKind(way); const b = span(way, ground, others); draw(kit, b, detail, year); drawApproaches(kit, b, ground, detail, year, others); }
   else if (way.kind === 'square') {
-    square(kit, way, ground, detail, year);
+    const halves = halvesOf(way.id, ground, year);
+    if (halves) for (const half of halves) square(kit, { ...way, line: half.line }, half.ground, detail, year); else square(kit, way, ground, detail, year);
     if (year === 1395 && way.id === 'praca-do-comercio-1377')
       feira1395(kit, bedOf(ground, liftOf(way, detail), detail ? 8 : 4), detail);
     if (way.id === 'largo-dom-dinis' && !detail) dinisPaving(kit, bedOf(ground, liftOf(way, detail), 4));
-    const tram = year === 1934 && detail < 2 && tramSection(way);
-    if (tram) tramRails(kit, tram, ground, bedOf(ground, liftOf(way, detail), detail ? 8 : 4), detail);
+    if (detail < 2) {
+      const land = halves ? halves[0].ground : ground, paved = drapedTop(bedOf(land, liftOf(way, detail), detail ? 8 : 4), detail ? 8 : 4);
+      for (const tram of tramsIn(way, year)) {
+        tramRails(kit, tram, land, paved, detail);
+        tramWires(kit, tram, paved, tram.beside ? { path: pathOf(tram.line), kerb: 0, half: 0, clear: clearOf(others ?? [way], year), year } : null, detail);
+      }
+      for (const train of trainsIn(way, year)) tramRails(kit, train, land, paved, detail);
+    }
   }
   else if (way.kind === 'steps') {
     // The thin OSM centreline duplicates the full surveyed flight.
@@ -2355,7 +2370,7 @@ export function buildWay(kit: MeshKit, way: Street, ground: Ground, detail: Deta
     if (way.id === 'escadas-monumentais' && detail < 2) monumentalSteps(kit, way, ground, detail);
     else steps(kit, way, ground, detail, year, others);
   }
-  else { street(kit, way, ground, detail, year, others, plan); if (isRailway(way.id)) rails(kit, courseOf(way), (x, z) => ground(x, z) + liftOf(way, detail), detail); }
+  else street(kit, way, ground, detail, year, others, plan);
   if (way.id === 'praca-da-republica-faixa' && others && detail < 2) {
     const junction = junctionsOf(others, ground, detail, year, plan);
     const mark = (x: number, u: number) => {

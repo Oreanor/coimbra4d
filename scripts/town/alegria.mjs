@@ -38,6 +38,15 @@ const footprints = {
   7730: [2,[[10.2,485.9],[6.5,489.1],[9.7,492.8],[13.4,489.6]]],
 };
 
+// Colour of the walls off the street views of June and September 2026, see dossiers/today/rua-da-alegria/walls.md.
+// A second colour is the foot of the wall, where it differs from what is seen by rule.
+const walls = {
+  5986:['limeFaint'], 4008:['yellow','limeSmoke'], 4571:['red'], 3981:['white'], 4152:['pink'], 3608:['yellow'], 3344:['rose'],
+  4474:['limeFaint'], 1971:['limeGrey'], 2355:['limeGrey'], 2054:['white'], 5641:['limeCream'], 4025:['limeTan'],
+  2976:['limeSand','limeSmoke'], 2912:['limeSand'], 2886:['limeSand'], 266:['limeFaint'], 77:['white','limeSmoke'],
+  1021:['ochre'], 2844:['yellow'], 1198:['limeSand'], 1243:['limeTan'],
+};
+
 function frame([[x,z],[a,b]]) {
   const d=Math.hypot(a-x,b-z), dx=(a-x)/d, dz=(b-z)/d;
   const point=(u,v)=>[x+dx*u+dz*v,z+dz*u-dx*v];
@@ -66,7 +75,7 @@ function fit(plots,id,floors,eaves,ridge,slopes,items={}) {
   const profile={eaves,ridge,fullDepth:true};
   if (parts) profile.parts=parts;
   else profile.measured={outline:ring,adjoining,lowerStoreys,roof:{slopes,groups:[slopes.map((_,i)=>i)],...details}};
-  plots[id]={...o,edge,floors,...(lowerOnly?{seen:{...o.seen,up:floors}}:{}),front:{from:2026,profile}};
+  plots[id]={...o,edge,floors,...(lowerOnly?{seen:{...o.seen,up:floors}}:{}),front:{from:2026,...(walls[id]?{wall:walls[id][0],plinth:walls[id][1]??walls[id][0]}:{}),profile}};
 }
 
 function bend(plots) {
@@ -129,7 +138,7 @@ function upper(plots) {
     {panels:[narrow.light(.81,10.43,.57,.87),narrow.light(2.56,11.02,.58,.87)]});
   const lights=frame(outline(3608));
   fit(plots,3608,4,47.79,50.66,[[.1835,-.2438,47.8107],[-.137,.204,52.8361]],
-    {panels:[lights.light(2.76,3.28,.9,1.07),lights.light(5.67,5.26,1.23,1.1),lights.light(2.89,7.18,.74,.98)]});
+    {panels:[lights.light(1.61,2.39,.9,1.07),lights.light(5.85,4.88,1.23,1.1),lights.light(2.71,6.71,.74,.98)]});
   fit(plots,3344,3,44.22,47.14,[[-.3267,.4493,49.272],[.3162,-.4253,44.918]]);
   fit(plots,4474,3,45.58,48.51,[[.1777,-.2374,45.6288]],{panels:[frame(outline(4474)).light(1.43,3.79,.93,1.18)]});
   const west=frame(outline(1971)),east=frame(outline(2355));
@@ -199,7 +208,7 @@ function halls(plots) {
   fit(plots,330,2,29.35,34.46,[[-.5534,.2871,38.2351],[.5617,-.2884,30.4911],
     [-.5565,.2842,45.9306],[.5686,-.2963,22.4122],[.2472,.4774,45.3928],[-.2437,-.4749,23.2011],
     double.slope(-.61,0,42.17)],{groups:[[0,1],[2,3],[4,5,6]],
-    panels:[double.light(17.39,19.92,.56,.67),double.light(20.19,19.76,.51,.66)],
+    panels:[double.light(20.29,19.74,.51,.66),double.light(23.28,19.69,.56,.67)],
     adjoining:[contact(0,0,5.27,29.3),contact(4,0,10.44,36.63)]});
   const north=frame(outline(328));
   const [,,,d,e,f,g,h,i,j]=outline(328);
@@ -246,7 +255,7 @@ function south(plots) {
   const turn=frame(outline(1243));
   const planes=[[-.2551,-.2967,36.01],[.257,.287,36.94],[-.3336,.1676,34.06],[.3489,-.1764,38.93]];
   fit(plots,1243,4,34.03,36.46,planes.map(p=>shift(p,[39.8,508.3],outline(1243)[0])),{groups:[[0,1,2],[0,2,3]],
-      panels:[turn.light(1.08,4.14,.73,.85),turn.light(3.43,3.92,.75,.88)],
+      panels:[turn.light(10.5,7.31,.62,1.25),turn.light(12.47,6.97,.72,1.22)],
       caps:[flue(26.65,512.16,36.66,.68),flue(29.04,510.43,36.75,.65)],adjoining:[contact(4,0,11.28,36.46)]});
 }
 

@@ -1,4 +1,5 @@
 // Fitted to the built ranges. Sources and uncertainties: review/alta-passages.md.
+import { SACRISTY_YARD } from './altaCourts.ts';
 type Box = readonly [number,number,number,number];
 type Room = {box:Box; level:number; ceiling:number; axis:'x'|'z'|'cut'; steps?:number; end?:number};
 // Open landing over the bank. Its outer edge meets the sloping paving.
@@ -27,10 +28,10 @@ export function access(id:string, year:number): Room[] {
     if(year>=1500&&year<1894){
       add([8,z-1.3,11.1,z+1.3],'x',.3,6.35,14,2.8);
       add([11.1,z-1.3,13.1,z+1.3],'x',2.8,6.35);
-      add([13.1,z-1.3,14.55,z+1.3],'x',2.8,6.35,4,3.52);
+      add([13.1,z-1.3,14.55,z+1.3],'x',2.8,6.35,6,3.82);
       add([11.19,z+1.3,13.01,-15.99],'cut',2.8,5.65);
-    }else add([8,z-1.3,landing,z+1.3],'x',.3,6.35,18,3.52);
-    add([landing,z-1.3,16.9,z+1.3],'x',3.52,6.35);
+    }else add([8,z-1.3,landing,z+1.3],'x',.3,6.35,19,3.82);
+    add([landing,z-1.3,16.9,z+1.3],'x',3.82,6.35);
   }
   if(id==='se-velha-cloister'||id==='se-velha-cloister-upper'||id==='se-velha-press'){
     // Two rotated frames. The church builder supplies the landing and stair.
@@ -50,17 +51,17 @@ export function access(id:string, year:number): Room[] {
   if(id==='se-nova-sacristy'){
     // Two runs within the range. Rise from the modelled street, not a
     // documented step count. Retain the storey above the street door.
-    const bottom=sacristySill(year), mid=(bottom+.04)/2, n=year>=2026?9:11;
-    add([-5.4,-20,-3,-10],'z');
-    add([-5.4,-10,-3,-6],'z',.04,3.35,n,mid);
+    const bottom=sacristySill(year), mid=(bottom+SACRISTY_YARD)/2, n=year>=2026?5:7;
+    add([-5.4,-20,-3,-10],'z',SACRISTY_YARD,SACRISTY_YARD+3.45);
+    add([-5.4,-10,-3,-6],'z',SACRISTY_YARD,SACRISTY_YARD+3.35,n,mid);
     add([-5.4,-6,-3,-4.8],'z',mid,mid+3.45);
     add([-5.4,-4.8,-3,-.8],'z',mid,mid+3.45,n,bottom);
-    add([-5.4,-.8,-3,.38],'z',bottom,bottom+3.45);
-    add([-3,-20,-.52,-17.65],'x');
+    add([-5.4,-.8,-3,.38],'z',bottom,bottom+2.75);
+    add([-3,-20,-2.25,-17.65],'x',SACRISTY_YARD,SACRISTY_YARD+3.45);
   }
   if(id==='se-nova-cloister'){
     add([-1.5,-53.55,.72,-51],'z',-.46,3.3,3,.045);
-    add([-1.5,-51,.72,-41.65],'z',.045,3.3);
+    add([-1.5,-51,.72,-37.75],'z',.045,3.3);
   }
   if(id==='jesus-college'){
     add([-23.2,-5.7,19.1,-3],'x');

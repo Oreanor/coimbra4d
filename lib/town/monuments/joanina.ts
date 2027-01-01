@@ -1,5 +1,6 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
-import { facade, finial, footOf, ledge, shaped, steps, window, wing, type Box, type Detail, type Facade, type Ground, type MeshKit } from './modernParts.ts';
+import { facade, finial, footOf, ledge, shaped, steps, v3, window, wing, type Box, type Detail, type Facade, type Ground, type MeshKit } from './modernParts.ts';
+import { steepRoof } from '../../../src/world3d/landmarks/gothic.ts';
 
 // In the frame of the Paço. The frontal elevation (SIPA DES.00041357), Bobone's
 // view from below and Novais's close-up of 1952 are in the Joanina dossier.
@@ -224,15 +225,19 @@ function entrance(f: Facade, low: number, detail: Detail) {
   arms(f, detail);
 }
 
-export function library(kit: MeshKit, ground: Ground, detail: Detail) {
+export function library(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   const foot = footOf(ground, body);
   const light = window(3.08, 6.12, 1.22, { rise: 1.22, frame: 0.24, bars: [4, 7] });
   const rows = [window(-3.16, 1.62, 0.64, { bars: [3, 3] }), window(1.05, 1.24, 0.8, { bars: [4, 3] }), light];
   wing(kit, {
-    box: body, eaves: 12.6, rise: 5.25, foot, over: 0.16, quoins: 1.28, hide: 'r', step: 5.95, cellar: false,
+    box: body, eaves: 12.6, rise: 0, roof: 'none', foot, over: 0.16, quoins: 1.28, hide: 'r', step: 5.95, cellar: false,
     faces: { f: rows, b: rows, l: [{ ...light, back: 'plaster', bars: [1, 1] }] },
     bands: [[0.35, 0.26, 0.16], [11.18, 0.21, 0.16], [11.96, 0.41, 0.48]],
   }, ground, detail);
+  // The slopes start behind a broad gutter on all four sides (laser of 2024: 10.8 m over the palace's floor for 1.7 m, the ridge at 15.5 m).
+  kit.material = 'stone'; kit.quad(v3(body[0], 12.5, body[1]), v3(body[2], 12.5, body[1]), v3(body[2], 12.5, body[3]), v3(body[0], 12.5, body[3]), v3(0, 1, 0));
+  // Glazed by the letter of 1773; clay tiles of Pampilhosa since 1933 (dossiers/joanina.md).
+  kit.material = year < 1933 ? 'tileSheen' : 'tile'; steepRoof(kit, body[0] + 1.7, body[1] + 1.6, body[2] - 1.7, body[3] - 0.7, 12.5, 17.1, 'x', [7, 7]);
   entrance(facade(kit, -30, -25.3, 1, 0), foot, detail);
   // Narrow link to São Miguel behind its turret.
   wing(kit, { box: [-41, -38.6, -30.4, -34.4], eaves: 9.55, rise: 1.25, over: 0.05,

@@ -73,7 +73,7 @@ test('Choir turn, the shared landing and the nine steps belong to different phas
   for(const year of [100,650,1000,1185,1395,1500,1570,1660,1777,1873,1934,2026]){
     const rooms=stairRooms('se-velha',year);
     const stairs=access('se-velha',year);
-    assert.equal(stairs.some(r=>r.steps===4),[1500,1570,1660,1777,1873].includes(year));
+    assert.equal(stairs.some(r=>r.steps===6),[1500,1570,1660,1777,1873].includes(year));
     assert.equal(rooms.some(r=>r.name==='turn'),[1500,1570,1660,1777,1873].includes(year));
     assert.equal(rooms.find(r=>r.name==='nine')?.steps,[1500,1570,1660].includes(year)?9:undefined);
     assert.equal(stairRooms('se-velha-cloister',year).some(r=>r.name==='stone'),[1395,1500,1570,1660].includes(year));
@@ -103,7 +103,7 @@ test('The former ceiling of the lower entrance cannot catch the descent from the
   const ground=()=>65;
   const church=monuments.find(m=>m.id==='se-velha')!;
   const a=church.turn*Math.PI/180;
-  let eye=75.3;
+  let eye=75;
   for(let i=0;i<100;i++){
     const u=12.3-i*.05,v=-17.6;
     const x=church.at[0]-u*Math.cos(a)+v*Math.sin(a),z=church.at[1]-u*Math.sin(a)-v*Math.cos(a);
@@ -116,5 +116,24 @@ test('The former ceiling of the lower entrance cannot catch the descent from the
     assert.equal(s.blocked(p,target,ground),false);
     eye=target;
   }
-  assert.ok(Math.abs(eye-73.68)<.001);
+  assert.ok(Math.abs(eye-73.38)<.001);
+});
+
+test('One walks from the stone stair past the ringer’s room into the bell tower, and nowhere falls or meets a wall',()=>{
+  for(const year of [1395,1500,1570,1660]){
+    const find=(id:string)=>models.find(m=>m.id===id)!;
+    const cloister={...find('se-velha-cloister'),floor:67.6},tower={...find('se-velha-bell-tower'),floor:70};
+    const s=new Solids({year,houses:[],walls:[],monuments:[cloister,tower]}),ground=()=>67.6;
+    const of=(m:Monument,x:number,z:number):[number,number]=>{const a=m.turn*Math.PI/180;return [m.at[0]-Math.cos(a)*x+Math.sin(a)*z,m.at[1]-Math.sin(a)*x-Math.cos(a)*z];};
+    const way=[of(cloister,19.3,-5.2),of(cloister,19.3,-4.1),of(cloister,22.55,-4.1),of(cloister,22.55,-7.4),of(cloister,25.4,-7.4),of(cloister,22.55,-7.4),of(cloister,22.55,-4.1),of(cloister,25.4,-4.1),of(cloister,25.4,-2.9),of(tower,-6.4,-6.81),of(tower,-4.8,-6.81),of(tower,-4.8,-10.44)];
+    let feet=80.4;
+    for(let i=0;i+1<way.length;i++)for(let j=0;j<=60;j++){
+      const x=way[i][0]+(way[i+1][0]-way[i][0])*j/60,z=way[i][1]+(way[i+1][1]-way[i][1])*j/60;
+      const y=s.cloisterFloor(x,z,feet+1.7)??s.raisedFloor(x,z,67.6,ground)!;
+      assert.ok(Math.abs(y-feet)<.36,[year,i,j,y,feet].join(','));
+      assert.equal(s.blocked(toLngLat(x,z),y+1.7,ground),false,[year,i,j,x.toFixed(2),z.toFixed(2),y].join(','));
+      feet=y;
+    }
+    assert.ok(Math.abs(feet-80.4)<.01);
+  }
 });

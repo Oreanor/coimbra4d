@@ -21,8 +21,16 @@ test('Granjo keeps the upper windows above the adjoining single-storey annex',()
   assert.equal(openings(new MeshKit(),annex,2026)[0].floors.length,1);
 });
 
+test('Granjo shows the lights and stacks of the CMC photograph of 2024',()=>{
+  const parts=granjoPlot(hall).lidar!.parts!;
+  assert.deepEqual(parts.map(p=>p.panels?.length ?? 0),[13,0,3,0,0]);
+  assert.deepEqual(parts.map(p=>p.caps?.filter(c=>c.chimney).length ?? 0),[0,1,4,0,0]);
+  // the head over the white roof stands at 42.4-42.5 on the DGT survey of 2024
+  assert.deepEqual(granjoPlot(corner).lidar!.compound!.caps!.map(c=>c.plane[2]),[41.8,42.5,42.4,39.7]);
+});
+
 test('Granjo roof heights survive all detail levels without changing the source houses',()=>{
-  for(const [h,target] of [[hall,36.69],[annex,24.08],[corner,41.8]] as const) {
+  for(const [h,target] of [[hall,36.69],[annex,24.08],[corner,42.5]] as const) {
     const original=structuredClone(h);
     for(const detail of [0,1,2] as const) {
       const kit=new MeshKit();

@@ -10,6 +10,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from moved import place
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent
 ROOT = DOCS.parent
@@ -110,8 +112,8 @@ def inventory():
     deliveries.update(publications())
     files = {r['path']: r for r in rows('files.tsv')}
     for row in rows('cmc/evidence/SOURCES.tsv'):
-        path='catalog/cmc/evidence/'+row['file']
-        files[path]=dict(sha256=row['sha256'],warning='')
+        path=place('catalog/cmc/evidence/'+row['file'])
+        files.setdefault(path,dict(sha256=row['sha256'],warning=''))
         deliveries[path]=row['title'],'','sites/catalog/cmc/evidence/SOURCES.tsv'
     for path in deliveries:
         if path not in files:
@@ -351,9 +353,68 @@ def inventory():
     return sources, lookup
 
 
+# Rows of the shared log that could not be read. One such row must not keep the journal from everybody
+# else: the rest is built, the bad ones are named and the command fails at the end.
+BAD_ROWS = []
+
+
+# A public service written by its name instead of its address. The words of the row stay in its place field.
+LIDAR = 'https://dados.gov.pt/pt/datasets/dados-lidar-de-portugal-continental/'
+SERVICES = [
+    (r'street view', 'https://www.google.com/maps', 'Google Street View'),
+    (r'lidar|лазер', LIDAR, 'LiDAR, DGT'),
+    (r'cmc.*(?:ortofoto|ортофото)', 'https://sig.cm-coimbra.pt/arcgis/rest/services/ORTOS', 'Ортофото, Câmara Municipal de Coimbra'),
+    (r'ortofoto|ортофото', 'https://cartografia.dgterritorio.gov.pt', 'Ортофото, DGT'),
+]
+
+
+def known_source(key, row, sources, lookup):
+    """The key of a log row as the inventory has it. Paths are often written from the root of the project."""
+    if key in lookup or key.startswith('https://'):
+        return key
+    if key.startswith('library/'):
+        key = '../' + key
+    if key in lookup:
+        return key
+    if not key.startswith('../library/'):
+        for pattern, url, title in SERVICES:
+            if re.search(pattern, key, re.I):
+                row['where'] = ' · '.join(filter(None, [key, row['where']]))
+                if url not in lookup:
+                    sources[url] = lookup[url] = dict(key=url, group=PHOTO, title=title, url=url)
+                return url
+        return key
+    # The text of a PDF belongs to the PDF, when only one has that name.
+    if key.endswith('.pdf.txt'):
+        name = posixpath.basename(key).removesuffix('.txt')
+        found = {id(rec): k for k, rec in lookup.items() if posixpath.basename(k) == name}
+        if len(found) == 1:
+            return next(iter(found.values()))
+    path = DOCS / key
+    if path.exists():
+        bare = Path(key).name.split('.')[0] in ('text', 'original', 'index')
+        title = Path(key).parent.name if bare else Path(key).name
+        group = PHOTO if '/orthophotos/' in key or '/photos/' in key else BOOK
+        sources[key] = lookup[key] = dict(key=key, group=group, title=title, files=[key] if path.is_file() else [])
+    return key
+
+
+def known_ref(ref):
+    """The file a conclusion stands in: dossiers are often written from their own folder, or as a folder."""
+    if not ref:
+        return ref
+    for path in (ref, 'sites/coimbra-timeline/' + ref):
+        for full in (path, path.rstrip('/') + '/README.md'):
+            if (ROOT / full).is_file():
+                return full
+    return ref
+
+
 def log_entries(sources, lookup):
+    BAD_ROWS.clear()
     for line, row in enumerate(rows('usage-log.tsv'), 2):
-        key = row.pop('source').removeprefix('sites/')
+        key = known_source(row.pop('source').removeprefix('sites/'), row, sources, lookup)
+        row['ref'] = known_ref(row['ref'])
         if key.startswith('https://') and key not in lookup:
             sources[key] = lookup[key] = dict(key=key, group=PHOTO, title=row['where'], url=key)
         # A delivery note belongs to its inventory, not to each book in the folder.
@@ -361,11 +422,13 @@ def log_entries(sources, lookup):
                 and (DOCS / key).is_file()):
             sources[key] = lookup[key] = dict(key=key, group=BOOK, title=row['object'], files=[key])
         if key not in lookup:
-            raise ValueError(f'usage-log.tsv:{line} — неизвестный источник {key}')
+            BAD_ROWS.append(f'usage-log.tsv:{line} — неизвестный источник {key}')
+            continue
         rec = lookup[key]
         if None in row or None in row.values() or not row['purpose'] or not row['object'] or not (
                 row['result'] or row['next']) or not row['where'] or not row['ref'] or not (ROOT / row['ref']).is_file():
-            raise ValueError(f'usage-log.tsv:{line} — проверьте поля и ссылку на основание')
+            BAD_ROWS.append(f'usage-log.tsv:{line} — проверьте поля и ссылку на основание')
+            continue
         if row['date']:
             date.fromisoformat(row['date'])
         check_page(rec, row['where'])
@@ -502,3 +565,6 @@ if __name__ == '__main__':
                        cwd=ROOT, check=True)
     except (OSError, subprocess.CalledProcessError) as error:
         print('Журнал обновлён. Сохранена предыдущая версия сводки Коимбры.', error)
+    if BAD_ROWS:
+        print('Журнал собран без этих строк, исправьте их:', *BAD_ROWS, sep='\n')
+        sys.exit(1)

@@ -109,9 +109,9 @@ export function storeTrim(k:MeshKit,h:House,d:Detail) {
   }
 }
 
-// 5812 inside CLARA_PART. The now roofless store is the longer of the
+// 5812 in the frame of CLARA. The now roofless store is the longer of the
 // two f buildings on the plan. Datum here is 65.30 m above sea level.
-export function openStore(k:MeshKit) {
+export function openStore(k:MeshKit,detail:Detail=0) {
   const west=-31.51,east=-26.27,south=112.12,north=122.97;
   const base=-5.66,floor=-4.08,top=-.74;
   const block=(x1:number,x2:number,z1:number,z2:number,y1:number,y2:number)=>
@@ -130,6 +130,7 @@ export function openStore(k:MeshKit) {
     }
     block(left,north-.42,z,z+.43,floor,top);
   };
+  if(detail===2){opening(east-.43,[],floor,top);opening(west,[],floor,top);return;} // from afar four walls without their openings
   opening(east-.43,[[117.04,117.98]],floor,-1.89);
   opening(west,[[113.35,114.56],[114.78,115.91],[119.02,120.13],[120.38,121.55]],-3.13,-1.92);
   k.material='stone';

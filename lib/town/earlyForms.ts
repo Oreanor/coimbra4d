@@ -1,6 +1,8 @@
 import type { House } from './city.ts';
 import { v3, type V3 } from '../../src/world3d/landmarks/meshKit.ts';
 import type { MeshKit, Detail } from './build.ts';
+import { drawRoofCaps, roofSeams } from './roofCaps.ts';
+import { layTiles } from './roofTiles.ts';
 
 // Only for unsurveyed houses. See sites/catalog/facts/early-silhouettes.md.
 // The categories describe the means to build, not a census of the residents.
@@ -96,7 +98,7 @@ const up = v3(0,1,0);
  * walls. Its long faces are over real walls, not the edge of the colonnade.
  * The old roof returns under its gables and forms the low porch at the court. */
 export function courtRange(kit: MeshKit, form: NonNullable<EarlyForm['range']>, outside: V3[],
-  inside: V3[], s: number, crest: number, pitch: number, tile: string, wall: string, detail: Detail) {
+  inside: V3[], s: number, crest: number, pitch: number, tile: string, wall: string, detail: Detail, caps = false) {
   const {end,lift,inward} = form;
   const a = outside[end], b = outside[end+1];
   const l = inside[end], r = inside[end+1];
@@ -123,11 +125,9 @@ export function courtRange(kit: MeshKit, form: NonNullable<EarlyForm['range']>, 
   const lip = edge.map((p,i)=>inward
     ? i<2 ? p : p.clone().lerp(edge[3-i],-.17/depth)
     : p.clone().lerp(i===0 || i===3 ? left : right,-.34/depth));
-  if (inward) kit.quad(lip[0],lip[1],lip[2],lip[3],up);
-  else {
-    kit.quad(lip[0],lip[1],right,left,up);
-    kit.quad(left,right,lip[2],lip[3],up);
-  }
+  const slopes = inward ? [lip] : [[lip[0],lip[1],right,left],[left,right,lip[2],lip[3]]];
+  for (const slope of slopes) if (detail) kit.fan(slope,up); else layTiles(kit,[slope]);
+  if (caps && !detail) drawRoofCaps(kit,roofSeams(slopes,()=>true),tile);
   if (detail===2) return;
   // A continuous timber plate at the eave and high ventilation facing the yard.
   kit.material = 'timber';
@@ -154,7 +154,7 @@ export function courtRange(kit: MeshKit, form: NonNullable<EarlyForm['range']>, 
 
 /** A small lean-to on posts, inside a private court. Interpretation of a
  * later parallel at Alfange (p.89); leave room to pass between the supports. */
-export function yardPorch(kit: MeshKit, inner: V3[], wallTop: number, floor: number, tile: string, detail: Detail) {
+export function yardPorch(kit: MeshKit, inner: V3[], wallTop: number, floor: number, tile: string, detail: Detail, caps = false) {
   const a = inner[1], b = inner[2], span = a.distanceTo(b);
   const width = Math.min(inner[0].distanceTo(a),inner[3].distanceTo(b));
   if (span<3.6 || width<3.5 || wallTop-floor<2.27-1e-6) return;
@@ -167,7 +167,9 @@ export function yardPorch(kit: MeshKit, inner: V3[], wallTop: number, floor: num
   const top = [at(.25,back,0),at(span-.25,back,0),at(span-.25,lip,.98),at(.25,lip,.98)];
   const bottom = top.map(p=>p.clone().addScaledVector(up,-.07));
   kit.material = tile;
-  kit.loft(bottom,top,[false,true]);
+  kit.loft(bottom,top);
+  if (detail) kit.fan(top,up); else layTiles(kit,[top]);
+  if (caps && !detail) drawRoofCaps(kit,roofSeams([top],()=>true),tile);
   kit.material = 'timber';
   kit.fan(bottom,v3(0,-1,0));
   kit.beam(at(.25,lip-.085,.84),at(span-.25,lip-.085,.84),.12,.13,up,[true,true]);

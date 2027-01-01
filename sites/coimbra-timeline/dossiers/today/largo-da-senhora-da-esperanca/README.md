@@ -1,4 +1,6 @@
 
+
+[Цвет стен, №402](walls.md)
 # Largo da Senhora da Esperança · 2026 · №73
 
 Первый проход, правила v4. Повторный локальный поиск по Esperança, Santa Clara и Cruzeiro, карточке capela-da-esperanca и журналу. Первичные привязки взяты из [паспорта ансамбля](../../../../../data/monuments.json) и [карточки](../../../../../data/cards/capela-da-esperanca.json). План gaps1-523 подтверждает отделённый от улицы двор. Дальние виды world-208 и portugal-400 позволяют оценить место на склоне, но не устанавливают нынешние пристройки и рисунок рам. Каменный крест на парапете различим на [фото 2023](../../../../../library/coimbra/images/photo-esperanca-2023-cross/photo-esperanca-2023-cross.jpg). Не удваивать уже существующий terraceCross.

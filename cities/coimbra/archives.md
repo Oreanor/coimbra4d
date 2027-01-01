@@ -76,6 +76,21 @@ ID ниже ведут к записям [каталога фотографий]
 | Roger-Viollet, Lucerna / Manchester Geographical Society | 34 карточки и 13 отобранных слайдов соответственно. Проверить ограничения копий и соседние кадры серии |
 | Memòria Digital de Catalunya, IPCE | В каталонской выдаче выделены три стереопары Òscar Torras i Buxeda. Данные IPCE учитывать отдельно |
 | Calisphere / Keystone-Mast | Встречаются уже учтённые негативы. Сравнить инвентарные номера |
+| [Casa Comum](https://casacomum.org/pesqArquivo?termo=Coimbra&facetFilterType=fotografias) | 1006 фотографий. Ценны архив Шико, порталы и алтари двух соборов, и девять видов с воздуха 1990 года. Остальное политика. [Разбор](../../sites/catalog/facts/world-239i.md) |
+| [RTP Arquivos](https://arquivos.rtp.pt/?s=Coimbra&sort=date_asc) | 4393 записи, 24 ролика 1957–1968 годов отобраны, ещё не просмотрены. Кадры без разрешения не публиковать. [Список](../../sites/coimbra-timeline/dossiers/year-1960/photos.md) |
+| [Слайды Флоренс Арквин, FAU](https://omeka.hpc.fau.edu/s/arquinslide) | 159 цветных видов около 1951–1955 годов, 45 наружных [в библиотеке](../../library/coimbra/photos/web/arquin-fau/sources.tsv). Права не определены |
+| [ETH Zürich, E-Pics](https://ba.e-pics.ethz.ch/) | 57 записей, [список](../../sites/catalog/facts/world-239i-eth.tsv): открытки 1904 года, 1927, 1980, 1984. 01.01.2027 снимки всё ещё не грузятся, вернуться позже |
+| [e-rara](https://doi.org/10.3931/e-rara-142751) | Карта окрестностей Коимбры 1866 года, лист 13, общественное достояние. Перечень из 534 записей просмотрен, других видов города по названиям нет. [Разбор](../../sites/catalog/facts/world-239i.md) |
+| [Журналы университета Коимбры](https://impactum-journals.uc.pt/) | Перечни 17 журналов, 5008 статей, снимаются через OAI: `/{журнал}/oai?verb=ListRecords&metadataPrefix=oai_dc`. PDF открыты. [Разбор](../../sites/catalog/facts/world-239j.md) |
+| [Репозиторий университета Порту](https://repositorio-aberto.up.pt/) | 194 работы о Коимбре, взято 14 файлов. Большие тома об азулежу и Селаше получены. [Первый разбор](../../sites/catalog/facts/world-239j.md), [большие тома](../../sites/catalog/facts/world-239k.md) |
+| [Фототека IPCE, Мадрид](https://catalogos.cultura.gob.es/IPCE/cgi-ipce/ipcefototeca) | 56 записей, просмотрены все, 23 новых снимка в библиотеке. Пометки мест бывают ошибочны. [Разбор](../../sites/catalog/facts/world-239l.md) |
+| [Национальный архив, Кью](https://discovery.nationalarchives.gov.uk/) | Военные эскизы окрестностей 1810–1812 годов, план университета 1935. Копий в сети нет, нужен заказ. [Шифры](../../sites/catalog/facts/world-239l.md) |
+| [Alma Mater, Ms. 3377](https://am.uc.pt/item/49244) | Взяты ещё семь листов. Не смотрели пять коробок снимков Ботанического института, [57860](https://am.uc.pt/item/57860). [Разбор](../../sites/catalog/facts/world-239l.md) |
+| [Wellcome, альбом 1907 года](https://wellcomecollection.org/works/xjrq26h7) | Назван Coimbra, в просмотренной части Коимбры нет |
+| Остальные собрания этого прохода | Где пусто, где закрыто для программ: [журнал поиска](../../sites/catalog/facts/world-239l-search.tsv) |
+| [Ariadne](https://portal.ariadne-infrastructure.eu/) | 63 записи, из них 16 зданий базы LNEC с координатами |
+| [OpenAIRE](https://explore.openaire.eu/) | Поиск по названию и описанию работает через API, хорош для проверки, чего у нас нет |
+| [Hungaricana, музей в Серенче](https://gallery.hungaricana.hu/en/SzerencsKepeslap/1365896/) | 9 открыток, номера 1365892–1365900 |
 | Albert-Kahn | По Coimbra и Coïmbre ноль. Следующий запрос — серии Portugal без города |
 | ETH, RGS, BNDigital | Поиск ограничен индексируемыми страницами или доступностью интерфейса. Полный состав не установлен |
 | British Pathé, *Oxford in Portugal* (1941) | В описании конфликт Коимбры и Лиссабона. Географию проверять по кадрам |

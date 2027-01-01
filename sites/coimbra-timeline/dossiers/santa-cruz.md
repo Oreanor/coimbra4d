@@ -326,3 +326,7 @@ Ways used: (a) the straightened photograph of 2026 with its camera worked out (2
 New sources: Paulo B. Lourenco, "Metodologia para conservacao de estruturas de madeira", Seminario Coberturas de Madeira, 2012, pp. 113-115 (`library/lourenco-2012-relicario-roof`, repositorium.uminho.pt; look only): the reliquary hall's inside, its hipped roof with canal tiles, wholly renewed about 2003-04 with a concrete ring beam. The two air photographs above.
 
 The sheet D18 of the bell gable (DES.00049421) is a PROJECT with three arches at the south edge, not what stood in 1936: there one arch with a bell and a cross stands on the point of each gable, east and west. Under the eastern one a small round window, under that the half-round thermal window.
+
+## Reviewer's repair, 30 December 2026
+
+The way into the nave (1876 and later) cut a strip 1.8 m wide and 5.5 m long out of the roof of the east end: the cut ran to z -39.8 under a ceiling of 16.35 m, while the roof there lies at 14.8 to 16.2 m. The last bay now has its own ceiling at 33.0 m over the sea and stays within the north wall of the east end; only the side door goes through that wall (`cruzPassages.ts`, END, LOW, INNER). The glass of the great south window stands 0.6 m deep, before the lining. No plan or height of the church has changed. The see-through places over 2 square metres are gone on the near level; the one of 2.1 left beside it on the middle level belongs to the Town Hall. Tests medieval 12 of 12, baixo 5 of 5.

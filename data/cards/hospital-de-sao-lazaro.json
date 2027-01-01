@@ -9,7 +9,7 @@
   "also": ["Gafaria de Coimbra", "Hospital dos Lázaros (Fora de Portas)"],
   "at": [-8.434968, 40.215835],
   "atSure": "sure",
-  "of": [],
+  "of": ["lazaro-hospital-old", "lazaro-hospital-1505", "lazaro-hospital-1700", "lazaro-hospital-1840", "lazaro-hospital", "lazaro-lourenco"],
   "stands": "gone",
   "from": 1210,
   "to": 2009,

@@ -12,6 +12,8 @@ for (const [n, c] of Object.entries(before)) if (c.was && !O.stood[n]) O.stood[n
 const OTHER = { 1752: 'soap works', 3194: 'soap works', 2962: 'soap works', 3172: 'soap works', 3051: 'soap works', 1711: 'soap works', 8015: 'soap works', 2842: 'another, larger building' };
 // one house of the same row of 1996-2000, on the ground of the soap works too, that the census alone had put in 1798 (the works closed in the 1990s: Gaspar 2013, p. 127)
 { const n = 1748, a = O.ages[n]; O.houses[n][0] = 1997; O.ages[n] = [1991, 2000, 'B', 0, a[4]]; }
+// two small houses by today's gate of the Conchada (ticket 344): in 1934 the wall and the garden before the old gate were there, so they are later
+for (const n of [5554, 8007]) { const a = O.ages[n]; O.houses[n][0] = 1940; O.ages[n] = [1935, 1945, a[2], 0, a[4]]; }
 // read on the sheets themselves by the reviewer: two narrow houses inside a closed row, and three on the sheet of the Alta, read too coarsely to tell a pale roof from a yard
 const NARROW = [5233, 5436], COARSE = [4412, 5633, 5675];
 const size = (f) => { let s = 0; for (let i = 0; i < f.length; i += 2) s += f[i] * f[(i + 3) % f.length] - f[(i + 2) % f.length] * f[i + 1]; return Math.abs(s) / 2; };

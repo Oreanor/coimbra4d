@@ -1,0 +1,24 @@
+{
+  "id": 1179,
+  "priority": "medium",
+  "title": "1960 · Praça 8 de Maio: №4054, 7230, 7432, ратуша и Santa Cruz",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Снимки delcampe-271744327, 395298986, 1011866822, вид сверху 1307604170 (июль 1962), цвет 2684542004, 347458633, 336549789, слайды arquin-24939…24943. Сверить фасады, ступени и уровень перед Santa Cruz. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:22.272Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:22.272Z",
+      "text": "Снимки delcampe-271744327, 395298986, 1011866822, вид сверху 1307604170 (июль 1962), цвет 2684542004, 347458633, 336549789, слайды arquin-24939…24943. Сверить фасады, ступени и уровень перед Santa Cruz. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

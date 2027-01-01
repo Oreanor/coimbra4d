@@ -1,7 +1,7 @@
 {
   "source": "Inner rings of building relations, © OpenStreetMap contributors (ODbL), local extracts 25–26 Dec 2026. Interpreted on OrtoSat 2023, orthophotos 2021 and 2025 and classified LiDAR 2024. Fonte: Direção-Geral do Território (DGT), CC BY 4.0. Crown centres and radii estimated from canopy returns and images, in metres. Only for 2026. See sites/coimbra-timeline/review/lidar.md.",
   "houses": [
-    { "no": 12, "seed": 1239120296, "relation": 15594070, "roof": "tile", "ground": "paved",
+    { "no": 12, "seed": 1239120296, "monument": "colegio-sao-teotonio", "relation": 15594070, "roof": "tile", "ground": "paved",
       "rings": [[[416.9,975.8],[416.9,952.7],[440.3,952.9],[440.4,976]],[[451.4,975.4],[451.1,953],[451.1,948.8],[457.7,948.8],[478.8,948.8],[478.8,975.5]]],
       "crowns": [[422,963.5,2.1],[433.5,963.5,3.8],[459.5,952,2.8],[470.5,952,2.8]] },
     { "no": 56, "seed": 900018585, "relation": 10783826, "roof": "flat", "ground": "unknown",
@@ -19,7 +19,7 @@
     { "no": 197, "seed": 821707056, "relation": 2973756, "roof": "flat", "ground": "green",
       "rings": [[[1414,-677.5],[1429.4,-668.7],[1423.6,-658.6],[1408.2,-667.5]]],
       "crowns": [[1412.5,-670.5,2.3],[1421.5,-671.5,1.9],[1420.5,-662.5,1.8]] },
-    { "no": 265, "seed": 1584936231, "relation": 15185168, "roof": "tile", "ground": "unknown",
+    { "no": 265, "seed": 1584936231, "since": 1777, "relation": 15185168, "roof": "tile", "ground": "unknown",
       "rings": [[[-161.8,-45.6],[-163,-51.9],[-165.9,-51.4],[-164.7,-45]]] },
     { "no": 304, "seed": 1833170678, "relation": 16342300, "roof": "tile", "ground": "unknown",
       "rings": [[[-170.7,135.2],[-168.8,129.1],[-165.6,130.1],[-167.5,136.2]]] },

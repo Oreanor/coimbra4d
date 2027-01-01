@@ -21,7 +21,7 @@ Frame: x along Rua da Sofia to the south-east, z out to the street, zero at the 
 | East range of the court | 5.4 m wide; 13 bays in two rows; two doors side by side, the 8th and 9th from the north, 0.95 m up a flight of steps; a chimney | F (two photographs together: 2 + 11 bays), O 2972 | known today |
 | Cells in the middle of the court | about 6 by 25 m, one row | P1, P2; foundations dug up (Martins fig. 28) | place known, height guess |
 | Yard of São Miguel | about 6 by 18 m, arches on two sides | P1 | place known, look guess |
-| Corner today | O 125; round corner, columns on steps, three rows of windows on the street | O, S, air photograph (Martins fig. 30) | known, sizes guess |
+| Corner today | the bank: see the section of ticket 462 below | laser survey, air photographs, S | known |
 
 **Level of the court: 29.0 m, not 26.9.** The row had no floor of its own, and the ground before its front gave 26.9: that is the slope between the street (21.6) and the court. The laser survey of 2024 gives 28.8-28.9 in the court and about 30.2 in the outer court, 1.2-1.4 higher, as on E (0.9-1.3). The garden side then lies 3-5 m higher, as on W, and the upper cells stand level with the roofs on the street, as on P2. The laser gives the north range roof 38.7 in the middle, the model 37.7: it may be a metre low.
 
@@ -32,3 +32,25 @@ Frame: x along Rua da Sofia to the south-east, z out to the street, zero at the 
 **Mistake in our notes.** The five axes with a long balcony (Street View, outline 1790) are a house on Rua da Sofia at x -25..-9, z 6..20: outside the row `inquisition-north`, which stands behind it. They are not drawn here.
 
 **Checked 26.12.2026.** Six sizes against E, W and the photographs: wing eaves 7.3 and ridge 10.3 m, terrace 5.7 m, tall eaves 14.7 and 13.2 m, ridge 17.45 m, outer court 0.7-1.3 m over the inner. W draws the ridge 1.6 m lower than E; E is followed. E also shows a small turret with a pyramid roof between the north range and the steps: not drawn, its place in depth is not known. In 1660 and 1777 a made-up house stood inside the gabled wing: its own row keeps the ground free and level.
+
+## Южный корпус сегодня, тикет 462, 31.12.2026
+
+Модель банка построена заново в `lib/town/monuments/inquisitionBank.ts`. До 2000 года вид прежний, сетка совпадает байт в байт. Высоты даны над отметкой улицы 20,7 м.
+
+| Часть | Размер | Основание | Статус |
+|---|---|---|---|
+| Два крыла на улицах | парапет 14,6, терраса 14,1; пять и четыре оси, три ряда окон, решётки внизу | лазер 2024, Street View | известно, высота окон на глаз |
+| Скруглённый угол | десять колонн на ступенях, терраса 10,6, парапет 11,1 | лазер, снимки CMC 2021 и 2024, Street View | известно, шаг колонн ровный |
+| Стена за террасами | парапет 15,6, крыша 14,7 | лазер | известно |
+| Сторона переулка | пять узких прорезей, две двери | Street View | известно |
+| Черепичный этаж вокруг двора | карниз 18,3, конёк 19,8 | лазер, снимки CMC | форма известна, окна условны |
+| Двор | пол на 4,5 м | на снимках в тени | догадка |
+| Дом сзади | карниз 18,3, конёк 20,5 | лазер, снимки CMC | форма упрощена, окна условны |
+
+Отклонение от лазера по сетке 2 м: медиана −0,01 м, по модулю 0,11 м (351 ячейка). До правки −2,4 м. Большие отклонения остались только на кромках уступов. Вывески банка не показаны.
+
+Street View, июнь 2026: ruu3yqqr5KFTxtWsuINZ6w (угол), duRKahCf8Jo5fEURWifpWQ (западное крыло), iye8ITfqiYnba63RK35EGA (площадь и переулок).
+
+Виды: [до](inquisition-462-before.jpg), [после](inquisition-462-after.jpg). Проверка: `tests/inquisition.test.ts`.
+
+Ревью 31.12.2026, ревьюер 1: кровли террас сделаны серыми по снимку CMC 2024 года (около rgb 160, 142, 140), были светлыми. Расхождения с лазером остались только по кромкам уступов.

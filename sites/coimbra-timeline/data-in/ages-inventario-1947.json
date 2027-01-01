@@ -1,0 +1,38 @@
+{
+ "note": "Centuries of single houses from the inventory of 1947 (Inventário Artístico de Portugal II, pp. 174-185), ticket 430. Keys are the numbers of data/outlines.json.gz. [from, to, page, what the book says, what the city's card of 2008 says]. The book dates the house it saw in 1947, so walls stood by then; a wholesale rebuilding after 1947 is not excluded. Only houses joined with class A or B in dossiers/inventario-1947-419/table.tsv.",
+ "houses": {
+  "1030": [1501, 1600, 180, "XVI", "Século XVI"],
+  "1765": [1601, 1800, 183, "XVII-XVIII, three of four balconies old, the top floor added later", ""],
+  "1938": [1701, 1800, 175, "XVIII", ""],
+  "2262": [1701, 1800, 183, "XVIII", ""],
+  "2319": [1501, 1600, 181, "XVI", "Séc. XVI"],
+  "3351": [1501, 1600, 180, "XVI", "Século XVI"],
+  "3672": [1501, 1600, 176, "XVI, spoilt", "Séculos XV-XVI / XIX"],
+  "3836": [1601, 1700, 180, "XVII, altered in the XIX", "Século XVII/XIX/XX"],
+  "3868": [1771, 1800, 182, "end of the XVIII", ""],
+  "3936": [1601, 1700, 183, "XVII, spoilt", ""],
+  "4211": [1601, 1700, 178, "XVII", "Século XVI / XVII / XVIII / XIX"],
+  "4837": [1701, 1800, 182, "XVIII", ""],
+  "4845": [1501, 1600, 177, "XVI", ""],
+  "5090": [1601, 1700, 184, "XVII", ""],
+  "5109": [1601, 1700, 176, "XVII", "Século XVII/XIX"],
+  "5249": [1701, 1730, 175, "beginning of the XVIII (nos. 40-42)", "Século XVII/XVIII/XIX"],
+  "5306": [1701, 1800, 179, "XVIII", ""],
+  "5362": [1601, 1700, 176, "XVII, renewed in the XVIII", ""],
+  "5869": [1701, 1800, 181, "XVIII", ""],
+  "5896": [1601, 1700, 181, "XVII", "Século XVII/XIX"],
+  "5952": [1601, 1700, 183, "XVII, altered in the XIX", ""],
+  "6081": [1501, 1600, 182, "XVI, spoilt", ""],
+  "6250": [1701, 1800, 184, "XVIII", ""],
+  "6322": [1501, 1600, 176, "XVI, spoilt", "Séculos XV-XVI / XIX"],
+  "6949": [1601, 1700, 182, "XVII", ""],
+  "7138": [1501, 1600, 181, "XVI", "Séc. XVI"]
+ },
+ "left": {
+  "2806": "The number 7 is on this house in OpenStreetMap, but the card of 2008 for 5-7 goes with 2290.",
+  "3980": "The book says XVII, the card of 2008 XVIII/XIX, and the house was found by a dossier, not by its number.",
+  "6687": "The book says XVI; two cards of 2008 carry the same number, one of the XIX/XX, one of the later XX. Today's house may be a new one.",
+  "4738": "Class C: the house is not identified.",
+  "5671": "Class C: the house is not identified."
+ }
+}

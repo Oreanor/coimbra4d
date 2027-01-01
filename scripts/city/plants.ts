@@ -14,6 +14,7 @@ export function checkSpecies(list: Species[]) {
         (s.flower !== undefined && !colour(s.flower)) || (s.plates !== undefined && s.plates !== true) ||
         ![s.height, s.spread, s.spray].every(n => Number.isFinite(n) && n > 0) ||
         !Number.isFinite(s.from) || s.from < 0 || s.from >= 1 ||
+        (s.stem !== undefined && !(s.stem > 0 && s.stem < 0.5)) ||
         !Number.isInteger(s.shapes) || s.shapes < 1 || s.shapes > 8) throw new Error('Invalid species ' + s?.id);
   }
 }

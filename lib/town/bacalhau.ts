@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, CompoundRoof, RoofPanel } from './city.ts';
 import type { Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -19,7 +20,7 @@ const sites=new Map<number,[number,number,number,P[]]>([
 
 function parcel(h:House) {
   const p=sites.get(h.seed);
-  return p && h.floor===p[1] && p[2]===h.floors && !h.courts && !h.towers && !h.streetWalls &&
+  return p && onFloor(h,p[1]) && p[2]===h.floors && !h.courts && !h.towers && !h.streetWalls &&
     JSON.stringify(h.outline)===JSON.stringify(p[3]) ? p[0] : undefined;
 }
 
@@ -48,7 +49,22 @@ function light(r:P[],u:number,v:number,w:number,d:number):RoofPanel {
   return {kind:'skylight',corner:[x+e*u+s*v,z+s*u-e*v],across:[e*w,s*w],up:[s*d,-e*d]};
 }
 
+/** 4588: the roof has fallen in. Tiles hold on in a strip along the street, the other walls stand round an open plot (CMC 2021/24, DGT 2024; ticket 29). */
+function fallen(h:House):House {
+  const r=h.outline;
+  if(r?.length!==4 || r[0][0]!==-467.8 || h.lidar || h.front?.profile?.eaves!==22.3) return h;
+  const [a,b,c,d]=r, back=(p:P,q:P,k:number):P=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return [p[0]+(q[0]-p[0])*k/l,p[1]+(q[1]-p[1])*k/l];};
+  const e=back(b,c,2.7), f=back(a,d,2.7), m=back(b,c,6), t=.4;
+  const wall=(p:P,q:P,top:number)=>{
+    const l=Math.hypot(q[0]-p[0],q[1]-p[1]),x=t*(p[1]-q[1])/l,z=t*(q[0]-p[0])/l;
+    return {ring:[p,q,[q[0]-x,q[1]-z],[p[0]-x,p[1]-z]] as P[],bottom:h.foot-.4,top};
+  };
+  return {...h,front:{...h.front,profile:undefined,sideGable:undefined,shallowRoof:undefined},lidar:{eaves:21.9,ridge:24.1,parts:[{ring:[a,b,e,f],edges:[0,1,-1,3],eaves:21.9,ridge:24.1,
+    planes:[[.2123,.2529,21.9053]],masonry:[wall(e,m,23.9),wall(m,c,22.3),wall(c,d,22.3),wall(d,f,21.5)]}]}};
+}
+
 export function bacalhauSurvey(h:House):House {
+  if(h.seed===748396808) return fallen(h);
   const n=parcel(h),r=h.outline,old=h.lidar;
   if (!n || !r || h.adjoining || h.front?.profile?.measured || h.front?.profile?.parts ||
       old?.compound || old?.parts || old?.parapets) return h;

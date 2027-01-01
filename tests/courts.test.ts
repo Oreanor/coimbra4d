@@ -7,14 +7,16 @@ import { readPlants } from '../lib/plantData.ts';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { ageMap } from '../lib/town/ages.ts';
 import type { House, P, Town } from '../lib/town/city.ts';
+import { trueNormals } from './roofTop.ts';
 import { buildHouse } from '../lib/town/houses.ts';
 import { isBastosPina } from '../lib/town/bastosPina.ts';
 import { coutinhosParts } from '../lib/town/coutinhos.ts';
 import { ilhaParts } from '../lib/town/ilhaRoofs.ts';
 import { clearanceOf, Solids } from '../lib/town/solids.ts';
 import { yardsOf } from '../lib/town/yards.ts';
-import { courtCrowns, withCourts } from '../scripts/town/courts.mjs';
+import { courtCrowns, monumentCourts, withCourts } from '../scripts/town/courts.mjs';
 import { area, inside, middle } from '../scripts/town/outlines.mjs';
+import { eaveFaces } from './roofMesh.ts';
 import { groundOf, toLngLat } from '../scripts/town/ground.mjs';
 import { agreed, cover, enclosed } from '../scripts/town/trace/yard-cover.mjs';
 
@@ -92,7 +94,7 @@ test('the baked courtyards agree with the survey and keep the marked trees insid
   assert.deepEqual(t.yardCover, expected.yardCover);
   assert.deepEqual(t.houses.map(h => h.courts), expected.houses.map(h => h.courts));
   const plants = readPlants(today('plants.bin.gz')), crowns = courtCrowns(t);
-  const holes = t.houses.flatMap(h => h.courts?.rings ?? []);
+  const holes = [...t.houses.flatMap(h => h.courts?.rings ?? []), ...t.monuments.flatMap(monumentCourts)];
   assert.ok(crowns.length >= 7 * 3);
   for (let j = 0; j < crowns.length; j += 3) {
     const x = crowns[j] / 10, z = crowns[j + 1] / 10;
@@ -116,8 +118,11 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
     // The downstream lean-to is a separate roof below the courtyard landing.
     const parts = ilhaParts(h);
     const measured = coutinhosParts(h);
+    // The two garden chimneys of Coutinhos 16–24 stand through two slopes, 1.21 and 1.32 m² of tiles.
+    const stacks = (measured ?? []).flatMap(w => w.caps ?? []).reduce((s, c) => s + Math.abs(area(c.ring)), 0);
+    if (measured) assert.ok(Math.abs(stacks - 2.53) < .001, String(stacks));
     const expected = Math.abs(area(h.outline!)) - rings.reduce((s, r) => s + area(r), 0)
-      - (parts ? .53 ** 2 : 0);
+      - (parts ? .53 ** 2 : 0) - stacks;
     for (const r of rings) assert.ok(area(r) > 0 && inside(h.outline!, ...middle(r)));
     // The palace draws its own roof: slopes up to 48 degrees, dormers, eaves
     // beyond the wall. bastosPina.test.ts looks down both of its light wells.
@@ -126,7 +131,7 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
         const kit = new MeshKit();
         buildHouse(kit, h, 2026, detail);
         const mesh = kit.finish().get('tile')!;
-        const pos = mesh.getAttribute('position'), normals = mesh.getAttribute('normal');
+        const pos = mesh.getAttribute('position'), normals = trueNormals(kit, 'tile');
         let projected = 0;
         for (let i = 0; i < pos.count; i += 3) {
           assert.ok(normals.getY(i) > .66, 'no folded or near-vertical facets on the palace');
@@ -140,13 +145,14 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
       continue;
     }
     for (const detail of [0, 1, 2] as const) {
-      const kit = new MeshKit();
+      const kit = new MeshKit(), matter = roof === 'flat' ? 'gravel' : 'tile', atEaves = eaveFaces(h, detail, matter);
       buildHouse(kit, h, 2026, detail);
-      const mesh = kit.finish().get(roof === 'flat' ? 'gravel' : 'tile')!;
-      const pos = mesh.getAttribute('position'), normals = mesh.getAttribute('normal');
+      const mesh = kit.finish().get(matter)!;
+      const pos = mesh.getAttribute('position'), normals = trueNormals(kit, matter);
       let projected = 0;
       const surfaces = new Map<number, number>();
       for (let i = 0; i < pos.count; i += 3) {
+        if (atEaves([0, 1, 2].map(k => [pos.getX(i+k), pos.getY(i+k), pos.getZ(i+k)]))) continue;
         const triangle: P[] = [0, 1, 2].map(k => [pos.getX(i+k), pos.getZ(i+k)]);
         const [x, z] = middle(triangle);
         const wing = parts?.find(w => inside(w.ring,x,z));
@@ -187,9 +193,9 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
         assert.equal(h.seed, 1584936231);
         assert.equal(surfaces.size, 11);
         for (const [ny, expectedArea] of [
-          [.7761,94.82], [.8562,74.645], [.9187,26.251], [.922,5.235], [.9317,44.95],
+          [.7761,94.82], [.8562,74.645-1.32], [.9187,26.251], [.922,5.235], [.9317,44.95],
           [.9348,20.31], [.9379,45.788], [.9409,13.031], [.9502,204.323],
-          [.9582,195.563], [.9806,4.924],
+          [.9582,195.563-1.21], [.9806,4.924],
         ]) assert.ok(Math.abs(surfaces.get(ny)! - expectedArea) < .01, 'roof slope ' + ny);
       }
       assert.ok(Math.abs(projected - expected) < 0.1, `${h.seed} at ${detail}: roof ${projected}, expected ${expected}`);

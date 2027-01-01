@@ -36,6 +36,9 @@ export function multipartCast(parts: readonly [string, ...string[], string, stri
   };
 }
 
+/** The bare mesh of a cast, for a builder that sets it out by itself. */
+export const mould = decode;
+
 export function bronze(cast: readonly string[]) {
   const moulds: ReturnType<typeof decode>[] = [];
   return (kit: MeshKit, origin: V3, detail: Detail, material = 'bronze') => {
@@ -50,7 +53,7 @@ export function bronze(cast: readonly string[]) {
     layer(detail, material);
     if (detail === 0 && cast.length === 5) {
       layer(3, 'bronzeShadow');
-      layer(4, 'bronzeWorn');
+      layer(4, material === 'bronzeWarm' ? 'bronzeWarmWorn' : 'bronzeWorn');
     }
   };
 }

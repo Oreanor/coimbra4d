@@ -1,6 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { createHash } from 'node:crypto';
 import { VectorTile } from '@mapbox/vector-tile';
 import { PbfReader } from 'pbf';
 import { fromLngLat, local, tiles } from './inputs.mjs';
@@ -9,6 +8,7 @@ import { YEARS } from '../../../lib/town/years.ts';
 import { PLACES_TEXT } from '../../../lib/town/placeTexts.ts';
 import { evidenceIndex } from '../../../scripts/town/evidence.mjs';
 import { readOutlines } from '../../../scripts/town/outlines.mjs';
+import { holds, stampOfRecord } from '../../../scripts/town/visitStamp.mjs';
 
 export function facadeProgress(year,houses,verified,outlines) {
   const eligible=new Set(), probable=[], checked=[];
@@ -96,8 +96,8 @@ function streetMap(town, audit) {
   const centre = new Map(audit.houses.map(h=>[h.no,h]));
   const models = new Map(town.houses.map(h=>[h.seed,h]));
   const survey = json(timeline+'dossiers/today/facades.json').map(h=>{
-    const version=createHash('sha256').update(JSON.stringify(models.get(h.seed)??null)).digest('hex').slice(0,16);
-    const status=centre.get(h.no)?.status ?? (version===h.version ? h.status : 'stale');
+    const now=stampOfRecord(models.get(h.seed));
+    const status=centre.get(h.no)?.status ?? (holds(h,now) ? h.status : 'stale');
     const outside=!scheduled.has(h.no);
     if (outside && status!=='todo' && inside(h.at)) {
       add(h.no,h.street,status,h.views[0].at.join(','),h.at,true);

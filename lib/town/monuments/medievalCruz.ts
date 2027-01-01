@@ -65,7 +65,7 @@ function nave(kit: MeshKit, foot: number, detail: Detail, year: number) {
     // the one great window anybody has seen above the roofs, in the south wall
     const o: Hole = { u: u(-8.55), half: 2.15, y0: 13.4, spring: 15.2, rise: 2.3 };
     if (s > 0 && detail < 2) {
-      f.wall(-half, half, foot, 17.9, [o], near ? 8 : 4, near ? { depth: 0.8, reveal: 'stoneOld', back: 'glass' } : {}); if (!near) { kit.material = 'glass'; f.fill(o, -0.05, 4); }
+      f.wall(-half, half, foot, 17.9, [o], near ? 8 : 4, near ? { depth: 0.6 /* (before the lining of the nave) */, reveal: 'stoneOld', back: 'glass' } : {}); if (!near) { kit.material = 'glass'; f.fill(o, -0.05, 4); }
       kit.material = m.wall; f.surround(o, 0.3, 0.1, near ? 8 : 4);
       if (near) { const p = f.at(o.u, 0, -0.35); for (let i = 0; i < 6; i++) turned(kit, p.x, p.z, [[0.11, 13.4 + i * 0.55], [0.11, 13.95 + i * 0.55]], 4, i * 0.4); turned(kit, p.x, p.z, [[0.1, 16.6], [0.22, 16.75], [0.24, 16.9], [0.1, 17.1], [0.08, 17.3]], 7); }
     } else f.panel(-half, half, foot, 17.9, 0);
@@ -186,7 +186,9 @@ export const santaCruzCloister: Builder = (own, it, land, detail, year) => {
   }
   // (the refectory's outer wall and eaves by the sheet of about 1935; its windows there are drawn by hand)
   const inner: Range[] = CLOISTER_RANGES.map((r, i) => ({ ...r, ...(i ? {} : { box: [-56.2, r.box[1], r.box[2], r.box[3]] as Range['box'], eaves: 12.35, ridge: 16.2, dress: 'f' }), ends: (['gable gable', 'gable gable', 'gable hip'][i].split(' ')) as unknown as Range['ends'], hide: '' }));
+  // since the street of 1888 one long house stands in place of the two ranges by the garden: santa-cruz-works, cruzHouses.ts
   for (const [i,r] of inner.entries()) {
+    if (i && year >= 1888) continue;
     // The lower lights were set from the range datum. Keep their sills
     // above the higher Manga paving without raising the eaves or upper rows.
     const sill = 24.075 + .8 - 18.3 + Y - r.lift;

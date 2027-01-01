@@ -1,5 +1,5 @@
 import type { Builder } from '../build.ts';
-import { ESPIRITO, espiritoArches } from './espiritoStreet.ts';
+import { ESPIRITO, espiritoStreet } from './espiritoStreet.ts';
 import { tiled } from './medievalParts.ts';
 import { facade, front, paved, v3, window, wing, type Box, type Row, type Skin } from './modernParts.ts';
 
@@ -9,51 +9,29 @@ import { facade, front, paved, v3, window, wing, type Box, type Row, type Skin }
 export const espiritoSantoToday: Builder = (kit, it, ground, detail) => {
   const base = it.floor ?? 21.6;
   const white: Skin = { wall: 'limeFaint', trim: 'stone', roof: 'tile' };
-  const blue: Skin = { ...white, wall: 'azulejo', trim: 'stoneOld' };
   const stone: Skin = { ...white, wall: 'stoneOld' };
   const low = Math.min(-.3, ground(-33, 1), ground(23, .6)) - .25;
   const { left, join, right } = ESPIRITO;
   const top = 34.48 - base;
   const windows = [window(1.3, 1.65, .49), window(5.35, 1.77, .54), window(9.2, 1.72, .54)];
   const range = (box: Box, eave: number, ridge: number, along: 'x' | 'z',
-    hide: string, rows: Row[] = windows, skin = white, leave?: (face: string, u: number, y: number) => boolean) => {
+    hide: string, rows: Row[] = windows, skin = white, leave?: (face: string, u: number, y: number) => boolean, over = .1) => {
     wing(kit, { box, eaves: eave-base, rise: ridge-eave, roof:'gable', along,
-      skin, rows, hide, leave, step: 3.8, over: .1, cellar: false }, ground, detail);
+      skin, rows, hide, leave, step: 3.8, over, cellar: false }, ground, detail);
   };
 
-  espiritoArches(kit, low, top, detail);
+  espiritoStreet(kit, low, top, detail, 2026, 34.11-base);
 
   // Cross-gable on the tall range facing the northern court.
   tiled(kit,[-19.45,-32.24,-15.27,-27.9],39.28-base,41.45-base,'z',detail,
     {ends:['open','gable'],over:0,wall:'limeFaint'});
 
-  // The long stone range has a separate, shallower roof. The archival view
-  // fixes the break between elevations. Unseen axes are approximate.
-  const s=facade(kit,0,0,0,1);
-  const row = [window(.13,2.95,.68,{back:'door',only:i=>i===1 || i===5}),
-    window(1.12,1.8,.53,{only:i=>i!==1 && i!==5}),
-    window(5.27,1.9,.53,{only:i=>i!==1 && i!==6}),
-    window(4.69,2.48,.57,{only:i=>i===1 || i===6,rail:true}),
-    window(9.44,1.65,.53)];
-  // Nonuniform ground openings share one lintel, without overlapping cutouts.
-  const n=10, dx=(right-join)/n;
-  for(let i=0;i<n;i++) {
-    const col = row.filter(r=>!r.only || r.only(i,n)).map(r=>({...r,only:undefined}));
-    front(s,join+i*dx,join+(i+1)*dx,low,34.11-base,col,stone,detail,{n:1,cellar:false});
-  }
-  if(detail<2){
-    kit.material='stone';
-    for(const y of [4.33,8.53,12.28])s.block(join,right,y,y+.16,0,.12);
-    const x=join+dx*1.5;
-    s.block(x-1.11,x+1.11,3.21,3.52,0,.28);
-  }
   // Returns meet the roofs of the court ranges. Only the free parts carry windows.
-  range([left,-12,join,-1],34.48,36.69,'x','flr',windows,blue,(_,u)=>-21.95-u < -24.86);
-  range([join,-9,right,0],34.11,36.16,'x','flr',windows,stone,(_,u,y)=>8.385-u < -.35 || 8.385-u > 17.3 || y<8);
+  range([left,-12,join,0],34.48,36.69,'x','flr',windows,white,(_,u)=>-22.1-u < -24.86,0);
+  range([join+.2,-9,right,0],34.11,36.16,'x','flr',windows,stone,(_,u,y)=>8.335-u < -.35 || 8.335-u > 17.3 || y<8,.4);
   kit.material='stone';
-  facade(kit,join,-.5,-1,0).panel(-.5,.5,low,top,0);
   facade(kit,right,-4.5,1,0).panel(-4.5,4.5,low,34.11-base,0);
-  facade(kit,left,-6.5,-1,0).panel(-5.5,5.5,low,top,0);
+  facade(kit,left,-6,-1,0).panel(-6,6,low,top,0);
   // The adjoining party wall is oblique to the street.
   const seam = (y:number) => [v3(right-.02,y,-.05),v3(25.88,y,-.05),
     v3(26.83,y,-14.32),v3(right-.02,y,-14.32)];
@@ -63,6 +41,8 @@ export const espiritoSantoToday: Builder = (kit, it, ground, detail) => {
   kit.fan(seam(34.02-base),v3(0,1,0));
   // Two independent courtyards, divided by the north-south pair of pitches.
   range([left,-27.9,-24.86,-12],34.17,36.56,'z','fbl');
+  // blind: a gap of 2.5 m parts it from the Carmo church
+  kit.material='limeFaint'; facade(kit,left,-19.95,-1,0).panel(-7.95,7.95,low,34.17-base,0);
   range([join,-27.9,-.35,-9],33.94,36.32,'z','fb',windows,white,(face,u)=>face==='l' && u>6.45);
   range([17.3,-27.9,right,-9],34.05,36.25,'z','fb',windows,white,(face,u)=>face==='r' && u<-.1);
   range([-23.07,-36.57,21.94,-27.9],39.28,41.45,'x','l',

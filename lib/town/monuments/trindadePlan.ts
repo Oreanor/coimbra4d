@@ -5,10 +5,12 @@ export const EAST = -38, WEST = 40.2, NORTH = -8.6, WING = -29.8, WING_END = -30
 /** The yard lies on the hill, the cloister a storey under the street in the north. */
 export const YARD = 0.66, CLOISTER = -5, WALK_TOP = -0.35;
 /** The open court of the cloister, the walks round it, and the smaller well over it since the works of 2010-16. */
-export const court = [20.3, -15.9, 32, -4.2] as const, walks = [17.1, -19, 35.4, -1] as const, well = [21.4, -14.9, 30.8, -5.3] as const;
+export const court = [20.3, -15.9, 32, -4.2] as const, walks = [17.1, -19, 35.4, -1] as const, well = [22, -14, 31.5, -5.1] as const;
 /** The carriage gate through the east wing and the porter's door in the west, by their middle. */
-export const GATE = -18.5, GATE_HALF = 1, DOOR = -17.6, DOOR_HALF = 0.75, DOOR_SILL = -4.75;
-export const LIBRARY = 1700, WALLED = 1850, REBUILT = 2010;
+export const GATE = -18.5, GATE_HALF = 1, DOOR = -17.25, DOOR_HALF = 0.75, DOOR_SILL = -4.75;
+/** Where the street front in the west ends: at the outer wall of the walk, and since there is a church at its corner pier. */
+export const frontEnd = (year: number) => year < CHURCH ? -19.4 : -18.4;
+export const CHURCH = 1580, LIBRARY = 1700, WALLED = 1850, REBUILT = 2010;
 export const southWest: P = [HALL, -36.2], southEast: P = [CROSS, -34.9], yardWall: P[] = [southEast, [-29.4, -31.5], [-30.6, WING_END]];
 const box = (x0: number, z0: number, x1: number, z1: number): P[] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 export const trindadeRings = (): P[][] => [

@@ -1,0 +1,3445 @@
+{
+ "note": "Which of the streets of today stood in 1960: data-in/streets_1960.py",
+ "streets": {
+  "alameda-armando-goncalves": [
+   1995,
+   "by its 4 houses, the oldest of 1998"
+  ],
+  "alameda-armando-goncalves-2": [
+   1975,
+   "by its 3 houses, the oldest of 1975"
+  ],
+  "alameda-pedro-e-ines": [
+   2000,
+   "by its 4 houses, the oldest of 2000"
+  ],
+  "avenida-afonso-romao": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-calouste-gulbenkian": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-calouste-gulbenkian-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-calouste-gulbenkian-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-cidade-aeminium": [
+   1955,
+   "5 of its 7 houses were there by 1960"
+  ],
+  "avenida-cidade-de-aeminium": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-conego-urbano-duarte": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-conego-urbano-duarte-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-conego-urbano-duarte-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-conego-urbano-duarte-4": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-conego-urbano-duarte-5": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-da-lousa": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "avenida-da-quinta-da-nora": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-da-quinta-da-nora-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-de-conimbriga": [
+   1955,
+   "3 of its 8 houses were there by 1960"
+  ],
+  "avenida-doutor-bissaya-barreto": [
+   1955,
+   "18 of its 44 houses were there by 1960"
+  ],
+  "avenida-ines-de-castro": [
+   1955,
+   "4 of its 6 houses were there by 1960"
+  ],
+  "avenida-ines-de-castro-2": [
+   2005,
+   "by its 3 houses, the oldest of 2008"
+  ],
+  "avenida-ines-de-castro-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-4": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-5": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-6": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-jose-bonifacio-de-andrade-e-silva-7": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "azinhaga-da-quinta-do-narigao": [
+   1955,
+   "10 of its 16 houses were there by 1960"
+  ],
+  "azinhaga-dos-alpoes": [
+   1985,
+   "by its 5 houses, the oldest of 1981"
+  ],
+  "azinhaga-dos-lazaros": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "bairro-de-santa-justa": [
+   1955,
+   "3 of its 9 houses were there by 1960"
+  ],
+  "bairro-de-sao-jose-2": [
+   1955,
+   "3 of its 4 houses were there by 1960"
+  ],
+  "bairro-silva-rosas": [
+   1955,
+   "10 of its 10 houses were there by 1960"
+  ],
+  "beco-da-misericordia": [
+   1955,
+   "46 of its 50 houses were there by 1960"
+  ],
+  "beco-da-rua-adelino-veiga": [
+   1955,
+   "9 of its 10 houses were there by 1960"
+  ],
+  "beco-da-travessa-nova": [
+   1955,
+   "4 of its 13 houses were there by 1960"
+  ],
+  "beco-dos-martas": [
+   1955,
+   "9 of its 10 houses were there by 1960"
+  ],
+  "caminho-do-vale-do-inferno": [
+   2000,
+   "by its 2 houses, the oldest of 2003"
+  ],
+  "escadas-da-saragoca": [
+   1955,
+   "6 of its 10 houses were there by 1960"
+  ],
+  "escadas-de-santa-justa": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "escadas-monumentais-hoje": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-das-lagrimas": [
+   1955,
+   "11 of its 18 houses were there by 1960"
+  ],
+  "estrada-velha-de-coselhas": [
+   1955,
+   "21 of its 42 houses were there by 1960"
+  ],
+  "largo-da-conchada": [
+   1955,
+   "6 of its 7 houses were there by 1960"
+  ],
+  "largo-da-conchada-2": [
+   1955,
+   "3 of its 3 houses were there by 1960"
+  ],
+  "largo-da-cruz-de-celas-hoje": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "largo-de-santana": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "largo-de-santana-2": [
+   1955,
+   "7 of its 7 houses were there by 1960"
+  ],
+  "largo-doutor-jose-rodrigues": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "praca-fausto-correia": [
+   1975,
+   "by its 1 houses, the oldest of 1975"
+  ],
+  "praca-joao-paulo-ii": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praceta-padre-jose-anchieta": [
+   1975,
+   "by its 12 houses, the oldest of 1974"
+  ],
+  "quinta-dos-alpoes": [
+   1990,
+   "by its 3 houses, the oldest of 1991"
+  ],
+  "rego-do-bonfim": [
+   1955,
+   "14 of its 27 houses were there by 1960"
+  ],
+  "rua-29-de-julho": [
+   1955,
+   "27 of its 38 houses were there by 1960"
+  ],
+  "rua-abel-dias-urbano": [
+   1965,
+   "by its 4 houses, the oldest of 1964"
+  ],
+  "rua-adolfo-coelho": [
+   1955,
+   "18 of its 46 houses were there by 1960"
+  ],
+  "rua-adolfo-coelho-2": [
+   1955,
+   "4 of its 8 houses were there by 1960"
+  ],
+  "rua-adolfo-loureiro": [
+   1955,
+   "3 of its 16 houses were there by 1960"
+  ],
+  "rua-aires-de-campos": [
+   1955,
+   "7 of its 10 houses were there by 1960"
+  ],
+  "rua-andre-gouveia": [
+   1985,
+   "by its 4 houses, the oldest of 1989"
+  ],
+  "rua-anibal-de-lima": [
+   1975,
+   "by its 9 houses, the oldest of 1950"
+  ],
+  "rua-antonio-feliciano-castilho": [
+   1970,
+   "by its 22 houses, the oldest of 1963"
+  ],
+  "rua-antonio-goncalves": [
+   2005,
+   "by its 9 houses, the oldest of 2003"
+  ],
+  "rua-antonio-granjo": [
+   1955,
+   "3 of its 4 houses were there by 1960"
+  ],
+  "rua-augusto-matos": [
+   1965,
+   "by its 73 houses, the oldest of 1919"
+  ],
+  "rua-cais-da-estacao": [
+   1955,
+   "4 of its 8 houses were there by 1960"
+  ],
+  "rua-camilo-castelo-branco": [
+   1955,
+   "10 of its 13 houses were there by 1960"
+  ],
+  "rua-capitao-salgueiro-maia": [
+   1955,
+   "6 of its 16 houses were there by 1960"
+  ],
+  "rua-carlos-alberto-pinto-de-abreu": [
+   1955,
+   "31 of its 63 houses were there by 1960"
+  ],
+  "rua-carlos-seixas": [
+   1975,
+   "by its 59 houses, the oldest of 1952"
+  ],
+  "rua-central-das-lages": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-cidade-de-fez": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-cidade-de-mindelo": [
+   1985,
+   "by its 17 houses, the oldest of 1964"
+  ],
+  "rua-cidade-de-poitiers": [
+   1980,
+   "by its 2 houses, the oldest of 1983"
+  ],
+  "rua-cidade-de-yaroslav": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-coelho-da-rocha": [
+   1955,
+   "14 of its 58 houses were there by 1960"
+  ],
+  "rua-correia-teles": [
+   1955,
+   "4 of its 10 houses were there by 1960"
+  ],
+  "rua-costa-simoes": [
+   1985,
+   "by its 3 houses, the oldest of 1986"
+  ],
+  "rua-costa-simoes-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-da-coutada": [
+   1955,
+   "10 of its 22 houses were there by 1960"
+  ],
+  "rua-da-cumeada": [
+   1955,
+   "3 of its 6 houses were there by 1960"
+  ],
+  "rua-da-fonte-do-bispo": [
+   1955,
+   "14 of its 20 houses were there by 1960"
+  ],
+  "rua-da-fonte-do-castanheiro": [
+   1955,
+   "46 of its 64 houses were there by 1960"
+  ],
+  "rua-da-misericordia": [
+   1955,
+   "27 of its 31 houses were there by 1960"
+  ],
+  "rua-da-nogueira": [
+   1955,
+   "3 of its 8 houses were there by 1960"
+  ],
+  "rua-da-quinta-da-misericordia": [
+   1955,
+   "17 of its 34 houses were there by 1960"
+  ],
+  "rua-daniel-de-matos": [
+   1955,
+   "19 of its 42 houses were there by 1960"
+  ],
+  "rua-de-angola": [
+   1955,
+   "85 of its 113 houses were there by 1960"
+  ],
+  "rua-de-baixo": [
+   1955,
+   "15 of its 16 houses were there by 1960"
+  ],
+  "rua-de-dom-joao": [
+   1955,
+   "11 of its 23 houses were there by 1960"
+  ],
+  "rua-de-mira": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-de-mocambique": [
+   1955,
+   "99 of its 158 houses were there by 1960"
+  ],
+  "rua-de-olivenca": [
+   1955,
+   "2 of its 4 houses were there by 1960"
+  ],
+  "rua-de-pedro-monteiro": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-de-simoes-de-castro": [
+   1955,
+   "5 of its 13 houses were there by 1960"
+  ],
+  "rua-diogo-castilho": [
+   1955,
+   "15 of its 22 houses were there by 1960"
+  ],
+  "rua-do-alto-da-conchada": [
+   1955,
+   "25 of its 27 houses were there by 1960"
+  ],
+  "rua-do-clube": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-do-coelho-da-rocha": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "rua-do-instituto-maternal": [
+   1955,
+   "2 of its 6 houses were there by 1960"
+  ],
+  "rua-do-modesto": [
+   1985,
+   "by its 4 houses, the oldest of 1987"
+  ],
+  "rua-do-olival-de-sao-domingos": [
+   1955,
+   "6 of its 24 houses were there by 1960"
+  ],
+  "rua-do-padrao": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-do-padrao-2": [
+   2020,
+   "by its 1 houses, the oldest of 2020"
+  ],
+  "rua-do-teodoro": [
+   1955,
+   "34 of its 73 houses were there by 1960"
+  ],
+  "rua-dom-afonso-castelo-branco": [
+   1955,
+   "8 of its 19 houses were there by 1960"
+  ],
+  "rua-dom-joao-iii": [
+   1985,
+   "by its 2 houses, the oldest of 1989"
+  ],
+  "rua-dona-mor-dias": [
+   1985,
+   "by its 5 houses, the oldest of 1984"
+  ],
+  "rua-doutor-alexandre-da-silva": [
+   1965,
+   "by its 13 houses, the oldest of 1968"
+  ],
+  "rua-doutor-manuel-rodrigues": [
+   1955,
+   "13 of its 20 houses were there by 1960"
+  ],
+  "rua-doutor-vitor-feitor-pinto": [
+   1965,
+   "by its 12 houses, the oldest of 1954"
+  ],
+  "rua-edmundo-de-bettencourt": [
+   2000,
+   "by its 16 houses, the oldest of 1750"
+  ],
+  "rua-emanuel": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-fernando-de-melo": [
+   1955,
+   "17 of its 19 houses were there by 1960"
+  ],
+  "rua-fernando-duarte-brito": [
+   2005,
+   "by its 3 houses, the oldest of 2006"
+  ],
+  "rua-filipe-hodart": [
+   1955,
+   "14 of its 19 houses were there by 1960"
+  ],
+  "rua-filipe-simoes": [
+   1955,
+   "18 of its 25 houses were there by 1960"
+  ],
+  "rua-flavio-rodrigues": [
+   1955,
+   "4 of its 16 houses were there by 1960"
+  ],
+  "rua-francisco-sa-carneiro": [
+   1985,
+   "by its 16 houses, the oldest of 1932"
+  ],
+  "rua-frei-tome-de-jesus": [
+   1955,
+   "13 of its 18 houses were there by 1960"
+  ],
+  "rua-general-humberto-delgado": [
+   1955,
+   "3 of its 23 houses were there by 1960"
+  ],
+  "rua-guilherme-gomes-fernandes": [
+   1955,
+   "24 of its 30 houses were there by 1960"
+  ],
+  "rua-helena-carrington": [
+   1955,
+   "2 of its 9 houses were there by 1960"
+  ],
+  "rua-joao-de-ruao": [
+   1955,
+   "15 of its 17 houses were there by 1960"
+  ],
+  "rua-joao-machado": [
+   1955,
+   "10 of its 12 houses were there by 1960"
+  ],
+  "rua-joao-pinto-ribeiro": [
+   1955,
+   "8 of its 12 houses were there by 1960"
+  ],
+  "rua-jorge-mendes": [
+   1980,
+   "by its 3 houses, the oldest of 1983"
+  ],
+  "rua-jose-almeida-balbino": [
+   1965,
+   "by its 6 houses, the oldest of 1964"
+  ],
+  "rua-jose-branquinho-de-carvalho": [
+   1955,
+   "5 of its 29 houses were there by 1960"
+  ],
+  "rua-jose-branquinho-de-carvalho-2": [
+   1975,
+   "by its 1 houses, the oldest of 1977"
+  ],
+  "rua-jose-pinto-loureiro": [
+   1970,
+   "by its 27 houses, the oldest of 1896"
+  ],
+  "rua-jose-santos-bessa": [
+   2000,
+   "by its 24 houses, the oldest of 1700"
+  ],
+  "rua-jose-vilarinho-raposo": [
+   1985,
+   "by its 10 houses, the oldest of 1956"
+  ],
+  "rua-luis-antonio-verney": [
+   1955,
+   "2 of its 4 houses were there by 1960"
+  ],
+  "rua-manuel-da-silva-gaio": [
+   1955,
+   "24 of its 28 houses were there by 1960"
+  ],
+  "rua-marcos-pires": [
+   1955,
+   "3 of its 8 houses were there by 1960"
+  ],
+  "rua-mario-pais": [
+   1955,
+   "10 of its 13 houses were there by 1960"
+  ],
+  "rua-mendes-dos-remedios": [
+   1955,
+   "4 of its 19 houses were there by 1960"
+  ],
+  "rua-miguel-torga": [
+   1975,
+   "by its 24 houses, the oldest of 1939"
+  ],
+  "rua-nicolau-chanterenne": [
+   1955,
+   "34 of its 67 houses were there by 1960"
+  ],
+  "rua-padre-estevao-cabral": [
+   1985,
+   "by its 6 houses, the oldest of 1966"
+  ],
+  "rua-padre-manuel-da-nobrega": [
+   1980,
+   "by its 66 houses, the oldest of 1956"
+  ],
+  "rua-padre-melo": [
+   1955,
+   "28 of its 53 houses were there by 1960"
+  ],
+  "rua-palmira-pedro": [
+   2020,
+   "by its 18 houses, the oldest of 2022"
+  ],
+  "rua-particular-a-ladeira-do-batista": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "rua-particular-a-travessa-de-montarroio": [
+   1955,
+   "23 of its 24 houses were there by 1960"
+  ],
+  "rua-pedro-alvares-cabral": [
+   1955,
+   "31 of its 55 houses were there by 1960"
+  ],
+  "rua-pedro-olaio": [
+   1955,
+   "3 of its 6 houses were there by 1960"
+  ],
+  "rua-raul-dos-reis-carvalheira": [
+   1955,
+   "1 of its 3 houses were there by 1960"
+  ],
+  "rua-rego-do-bonfim": [
+   1955,
+   "2 of its 13 houses were there by 1960"
+  ],
+  "rua-sanches-da-gama": [
+   1955,
+   "16 of its 29 houses were there by 1960"
+  ],
+  "rua-simoes-de-castro": [
+   1955,
+   "7 of its 10 houses were there by 1960"
+  ],
+  "rua-sousa-refoios": [
+   1955,
+   "15 of its 22 houses were there by 1960"
+  ],
+  "rua-teixeira-de-carvalho": [
+   1955,
+   "11 of its 12 houses were there by 1960"
+  ],
+  "rua-tras-do-observatorio": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-trindade-coelho": [
+   1955,
+   "17 of its 36 houses were there by 1960"
+  ],
+  "rua-vandelli": [
+   1955,
+   "5 of its 5 houses were there by 1960"
+  ],
+  "rua-vasco-da-gama": [
+   1955,
+   "57 of its 60 houses were there by 1960"
+  ],
+  "rua-verde-pinho": [
+   1955,
+   "38 of its 67 houses were there by 1960"
+  ],
+  "rua-virgilio-correia": [
+   1975,
+   "by its 26 houses, the oldest of 1975"
+  ],
+  "rua-vitorino-planas": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "travessa-da-clinica-de-santa-isabel": [
+   1955,
+   "4 of its 6 houses were there by 1960"
+  ],
+  "travessa-da-ladeira-do-seminario": [
+   1955,
+   "11 of its 16 houses were there by 1960"
+  ],
+  "travessa-da-rua-de-baixo": [
+   1955,
+   "6 of its 6 houses were there by 1960"
+  ],
+  "travessa-da-rua-feitoria-dos-linhos": [
+   1955,
+   "2 of its 5 houses were there by 1960"
+  ],
+  "travessa-da-rua-padre-manuel-da-nobrega": [
+   1955,
+   "2 of its 4 houses were there by 1960"
+  ],
+  "travessa-da-rua-padre-manuel-da-nobrega-2": [
+   1985,
+   "by its 10 houses, the oldest of 1988"
+  ],
+  "travessa-da-sota": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "travessa-de-santa-isabel": [
+   1955,
+   "5 of its 5 houses were there by 1960"
+  ],
+  "travessa-do-espirito-santo": [
+   1955,
+   "6 of its 6 houses were there by 1960"
+  ],
+  "travessa-do-marco-preto": [
+   1955,
+   "2 of its 10 houses were there by 1960"
+  ],
+  "travessa-do-olimpo": [
+   1955,
+   "13 of its 17 houses were there by 1960"
+  ],
+  "travessa-dom-afonso-castelo-branco": [
+   1955,
+   "5 of its 12 houses were there by 1960"
+  ],
+  "travessa-dos-martas": [
+   1955,
+   "15 of its 17 houses were there by 1960"
+  ],
+  "travessa-guerra-junqueiro": [
+   1955,
+   "4 of its 6 houses were there by 1960"
+  ],
+  "travessa-manuel-da-silva-gaio": [
+   1955,
+   "7 of its 8 houses were there by 1960"
+  ],
+  "travessa-martins-de-carvalho": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "travessa-moura-e-sa": [
+   1955,
+   "14 of its 17 houses were there by 1960"
+  ],
+  "travessa-nova-da-rua-antonio-jose-de-almeida": [
+   1955,
+   "16 of its 22 houses were there by 1960"
+  ],
+  "vale-meao": [
+   1955,
+   "7 of its 15 houses were there by 1960"
+  ],
+  "vila-branca": [
+   1955,
+   "4 of its 6 houses were there by 1960"
+  ],
+  "estrada-do-rio": [
+   1985,
+   "by its 1 houses, the oldest of 1986"
+  ],
+  "avenida-da-boavista": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "avenida-da-boavista-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "avenida-da-boavista-3": [
+   2005,
+   "by its 2 houses, the oldest of 2007"
+  ],
+  "avenida-da-boavista-4": [
+   2010,
+   "by its 2 houses, the oldest of 2010"
+  ],
+  "rua-da-bemposta": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-das-carvalhosas": [
+   1970,
+   "no houses, open ground, joins nothing dated"
+  ],
+  "via-antonio-moreira-circular-externa": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-antonio-moreira-circular-externa-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-17914615": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-augusto-vaz-serra-circular-externa": [
+   2000,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-de-penacova": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "ladeira-do-vale-do-inferno": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "ligacao-57755439": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-professor-gouveia-monteiro-circular-interna-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-57941090": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-antonio-portugal-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-augusto-vaz-serra-circular-externa-3": [
+   2000,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "via-augusto-vaz-serra-circular-externa-4": [
+   1970,
+   "by its 1 houses, the oldest of 1974"
+  ],
+  "rua-doutor-joaquim-de-moura-relvas": [
+   1965,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-do-vale-de-linhares": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-da-beira-2": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "estrada-da-beira-3": [
+   1955,
+   "2 of its 3 houses were there by 1960"
+  ],
+  "rua-pedro-hispano": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "estrada-principal-da-corrente": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-doutor-vitorino-nemesio": [
+   1965,
+   "by its 1 houses, the oldest of 1968"
+  ],
+  "avenida-afonso-romao-circular-interna": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-circular-interna-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-circular-interna-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-elisio-de-moura": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-elisio-de-moura-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-287831389": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-das-lages-de-baixo": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "avenida-elisio-de-moura-circular-externa": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-elisio-de-moura-circular-externa-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-155636104": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-mario-sousa-santos": [
+   1995,
+   "by its 1 houses, the oldest of 1999"
+  ],
+  "ligacao-15520967": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-antonio-ferrer-correia": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-194608073": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-antonio-ferrer-correia-2": [
+   2000,
+   "by its 1 houses, the oldest of 2002"
+  ],
+  "ligacao-95449318": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-813986057": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-do-almegue": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-21109711": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23150519": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "alameda-marquesa-de-pomares": [
+   2020,
+   "by its 1 houses, the oldest of 2023"
+  ],
+  "estrada-de-eiras": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-da-beira-4": [
+   2004,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-da-beira-5": [
+   2004,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-pinto-dos-santos": [
+   1965,
+   "by its 2 houses, the oldest of 1962"
+  ],
+  "avenida-aristides-de-sousa-mendes": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-58868221": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-aristides-de-sousa-mendes-2": [
+   1980,
+   "by its 1 houses, the oldest of 1982"
+  ],
+  "rua-camilo-pessanha": [
+   2005,
+   "by its 1 houses, the oldest of 2009"
+  ],
+  "ligacao-1456382084": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-camilo-pessanha-2": [
+   2010,
+   "by its 1 houses, the oldest of 2013"
+  ],
+  "avenida-fernando-namora-6": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-do-rio-2": [
+   1965,
+   "by its 1 houses, the oldest of 1969"
+  ],
+  "avenida-elisio-de-moura-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-1331904757": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-das-lajes": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-155656260": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-mendes-silva-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-211000288": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868222": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "circular-externa-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-mendes-silva-4": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-quinta-do-seminario": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-174858443": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-princesa-cindazunda-2": [
+   2020,
+   "by its 2 houses, the oldest of 2023"
+  ],
+  "rua-do-observatorio-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "via-antonio-moreira-circular-externa-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-21269377": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-bento-de-jesus-caraca": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-bento-de-jesus-caraca-2": [
+   1970,
+   "by its 2 houses, the oldest of 1972"
+  ],
+  "via-antonio-moreira-circular-externa-4": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-95449324": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-de-pinhal": [
+   1970,
+   "no houses, open ground, joins nothing dated"
+  ],
+  "rua-dom-dinis": [
+   2010,
+   "by its 1 houses, the oldest of 2010"
+  ],
+  "ligacao-58931693": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-da-boavista-5": [
+   1965,
+   "by its 3 houses, the oldest of 1968"
+  ],
+  "rotunda-da-quinta-da-maia": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-1328756359": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-155656270": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-762572933": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-18612444": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-762572934": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-general-humberto-delgado-3": [
+   2025,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-jose-branquinho-de-carvalho-3": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-155637439": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-general-humberto-delgado-4": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "praca-da-quinta-da-malavada": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "rotunda-da-fucoli": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1043478585": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1043478587": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-padre-antonio-nogueira-goncalves": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-155622327": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-via-antonio-moreira-circular-externa": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-155622295": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-642367179": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-circular-interna-4": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praca-da-quinta-da-malavada-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "praca-da-quinta-da-malavada-3": [
+   1975,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "ligacao-1055570988": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1055570988-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "via-antonio-ferrer-correia-3": [
+   2005,
+   "by its 1 houses, the oldest of 2007"
+  ],
+  "praca-general-monteiro-valente": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-do-cedro-2": [
+   1995,
+   "by its 1 houses, the oldest of 1997"
+  ],
+  "ligacao-1044515478": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-642367193": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-279723963": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-95449281": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-manuel-i": [
+   2000,
+   "by its 3 houses, the oldest of 2003"
+  ],
+  "ligacao-115576100": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-15256995": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-1328751292": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-147426817": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-144838428": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-11150717": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-emile-planchard": [
+   1990,
+   "by its 2 houses, the oldest of 1992"
+  ],
+  "rua-vitorino-seica": [
+   1955,
+   "2 of its 4 houses were there by 1960"
+  ],
+  "rua-salvador-dias-arnaut": [
+   2005,
+   "by its 1 houses, the oldest of 2007"
+  ],
+  "rotunda-da-casa-do-sal": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-da-casa-do-sal-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-via-antonio-moreira-circular-externa-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-manuel-da-silva-gaio-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "avenida-afonso-romao-circular-interna-5": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-1327472443": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-afonso-romao-circular-interna-6": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-quinta-do-cedro": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "rua-carmine-nobre": [
+   2000,
+   "by its 2 houses, the oldest of 2002"
+  ],
+  "rua-antonio-leitao": [
+   1965,
+   "by its 2 houses, the oldest of 1963"
+  ],
+  "rotunda-1150312396": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-das-lages": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "praca-professor-carlos-alberto-da-mota-pinto": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "praca-professor-carlos-alberto-da-mota-pinto-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rotunda-dos-quadrilheiros": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-avenida-fernando-namora": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-avenida-fernando-namora-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868229": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praca-da-fonte-da-talha": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "praca-da-fonte-da-talha-2": [
+   1975,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "estrada-de-coselhas-3": [
+   1955,
+   "3 of its 3 houses were there by 1960"
+  ],
+  "rua-jose-almeida-balbino-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-fernando-assis-pacheco": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "estrada-principal-da-corrente-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-144987286": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dos-orfaos": [
+   1955,
+   "3 of its 4 houses were there by 1960"
+  ],
+  "rua-luis-antonio-duarte-santos-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-dom-manuel-i-2": [
+   2005,
+   "by its 1 houses, the oldest of 2009"
+  ],
+  "rotunda-da-acic": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-artur-paredes": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1010080787": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-joao-iii-2": [
+   1955,
+   "1 of its 3 houses were there by 1960"
+  ],
+  "ligacao-639361181": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868231": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-320992613": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-luzeiro": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "rotunda-58336181": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868220": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-15021612": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-1328756362": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868223": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-das-palmeiras": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-364797171": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-quinta-da-malavada": [
+   1990,
+   "by its 2 houses, the oldest of 1994"
+  ],
+  "rua-padre-sebastiao": [
+   2000,
+   "by its 1 houses, the oldest of 2003"
+  ],
+  "ligacao-152957736": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-174739382": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-garcia-da-orta": [
+   1985,
+   "by its 4 houses, the oldest of 1985"
+  ],
+  "ligacao-17912245": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-ultramar": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-144838201": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-393009927": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-699522734": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-avenida-afonso-romao-circular-interna": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-do-curso-medico-1971-1977": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-padrao-3": [
+   1975,
+   "by its 2 houses, the oldest of 1977"
+  ],
+  "rotunda-avenida-mendes-silva": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-estrada-da-beira": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-do-tovim": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58868228": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-belisario-pimenta": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-95449312": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-nunes-vicente": [
+   1980,
+   "by its 4 houses, the oldest of 1983"
+  ],
+  "ligacao-279723958": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1329168017": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-282062893": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23054228": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-19892113": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1489480848": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-jorge-anjinho-2": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-da-quinta-da-malavada-2": [
+   1990,
+   "by its 1 houses, the oldest of 1994"
+  ],
+  "rotunda-rua-da-escola": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-261318146": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-estadio": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-do-estadio-2": [
+   2000,
+   "by its 1 houses, the oldest of 2002"
+  ],
+  "praca-de-sao-jose-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-belisario-pimenta-2": [
+   2000,
+   "by its 2 houses, the oldest of 2002"
+  ],
+  "rua-da-escola-2": [
+   1965,
+   "by its 1 houses, the oldest of 1965"
+  ],
+  "ligacao-58360371": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-20839058": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58360372": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-avenida-calouste-gulbenkian": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23054162": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-19996174": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-fonte-da-cheira-3": [
+   1955,
+   "9 of its 9 houses were there by 1960"
+  ],
+  "rua-jose-augusto-da-silva": [
+   1970,
+   "by its 4 houses, the oldest of 1974"
+  ],
+  "ligacao-1010082272": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praceta-flavio-rodrigues-2": [
+   1990,
+   "by its 2 houses, the oldest of 1992"
+  ],
+  "ligacao-174858393": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-155656255": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-95451384": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-cova-do-portao": [
+   2005,
+   "by its 1 houses, the oldest of 2006"
+  ],
+  "ligacao-58470183": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-355682681": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "caminho-da-casa-do-sal": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rotunda-1044483241": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-rua-dom-pedro-de-cristo": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-luis-reis-santos-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-particular-a": [
+   1965,
+   "by its 2 houses, the oldest of 1968"
+  ],
+  "rua-do-areeiro-4": [
+   2000,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-158017895": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-174514405": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-pedro-de-cristo-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "rua-de-baixo-4": [
+   1955,
+   "3 of its 3 houses were there by 1960"
+  ],
+  "ligacao-579400258": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-francisco-de-almeida-3": [
+   1970,
+   "by its 1 houses, the oldest of 1972"
+  ],
+  "avenida-da-boavista-6": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-58470160": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-162065372": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-pedro-nunes-3": [
+   1990,
+   "by its 1 houses, the oldest of 1994"
+  ],
+  "avenida-da-boavista-7": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "mirante-do-cidral": [
+   1975,
+   "by its 1 houses, the oldest of 1975"
+  ],
+  "avenida-da-boavista-8": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-387956570": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-pedro-de-cristo-3": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-58919623": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23028058": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-quinta-das-barreiras": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-ribeiro-sanches-2": [
+   2000,
+   "by its 1 houses, the oldest of 2002"
+  ],
+  "ligacao-147698236": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-fernando-assis-pacheco-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-cabral-antunes-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-1469130924": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-95511267": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-quinta-das-barreiras-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-58919607": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-143741836": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-arlindo-vicente-2": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-fernando-assis-pacheco-3": [
+   2000,
+   "by its 1 houses, the oldest of 2002"
+  ],
+  "rua-pedro-hispano-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "rotunda-699522735": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58336141": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-pedro-nunes-4": [
+   1975,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "ligacao-824163306": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praceta-robalo-cordeiro": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rotunda-rua-pedro-nunes": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-533557449": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-das-parreiras-3": [
+   1980,
+   "by its 1 houses, the oldest of 1983"
+  ],
+  "ligacao-1550218268": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-doutor-mario-nunes": [
+   2020,
+   "by its 1 houses, the oldest of 2020"
+  ],
+  "ligacao-480219014": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-778989189": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praca-da-quinta-da-malavada-4": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "rua-alvaro-correia-2": [
+   1970,
+   "by its 1 houses, the oldest of 1972"
+  ],
+  "ligacao-1086534729": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23029060": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-111245992": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-110753817": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-bissaya-barretto": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-do-almegue-2": [
+   1965,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "estrada-de-coselhas-4": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-1358352190": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-767740868": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-rua-luis-da-costa-e-almeida": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-931776137": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-cruz-do-chao-do-bispo": [
+   1980,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-pedro-hispano-3": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-pedro-de-alpoim-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-147428465": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-rua-padre-antonio-nogueira-goncalves": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-362807551": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-206974072": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-693485617": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-37143284": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-922943061": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-147698221": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-23029101": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "largo-das-almas-de-freire": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-795923671": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-pedro-hispano-4": [
+   1990,
+   "by its 1 houses, the oldest of 1993"
+  ],
+  "rua-ribeiro-sanches-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-303539047": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1055570991": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-vale-de-figueiras-2": [
+   1965,
+   "by its 1 houses, the oldest of 1967"
+  ],
+  "ligacao-255738378": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-174739465": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "calcada-de-sao-sebastiao-3": [
+   2010,
+   "by its 2 houses, the oldest of 2010"
+  ],
+  "rua-jorge-anjinho-4": [
+   2005,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rotunda-785509174": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-vale-de-figueiras-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "calcada-do-gato-2": [
+   2000,
+   "by its 2 houses, the oldest of 2003"
+  ],
+  "rua-comandante-sacadura-cabral-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-sao-teotonio": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-eduardo-correia-2": [
+   2005,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "travessa-da-rua-da-eira-2": [
+   1965,
+   "no houses, open ground: a country way; not before the ways that lead to it"
+  ],
+  "ligacao-143752411": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "escadas-do-cidral": [
+   1995,
+   "by its 1 houses, the oldest of 1999"
+  ],
+  "rua-central-da-mesura": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-candido-dos-reis-3": [
+   1985,
+   "no houses; the ground round it was built up by 1982; not before the ways that lead to it"
+  ],
+  "rua-flavio-rodrigues-2": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-jeronimo-baia-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-123757545": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-120806347": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-58466469": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-57038399": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-281561904": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-francisco-de-almeida-4": [
+   2000,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-jorge-anjinho-5": [
+   2005,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-principal-da-corrente-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rotunda-rua-francisco-lucas-pires": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1358352184": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1535883018": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-isidoro-baptista-3": [
+   1980,
+   "by its 3 houses, the oldest of 1984"
+  ],
+  "rua-jose-alberto-reis": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-da-quinta-da-portela-3": [
+   2010,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-57038382": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-quinta-da-portela-4": [
+   2010,
+   "by its 1 houses, the oldest of 2010"
+  ],
+  "rua-candido-dos-reis-4": [
+   1975,
+   "by its 1 houses, the oldest of 1975"
+  ],
+  "rua-do-acude": [
+   1970,
+   "no houses, open ground, joins nothing dated"
+  ],
+  "rua-dos-combatentes-da-grande-guerra-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "travessa-da-fonte-da-cheira-2": [
+   1955,
+   "5 of its 7 houses were there by 1960"
+  ],
+  "rua-bernardino-machado-2": [
+   1985,
+   "by its 1 houses, the oldest of 1988"
+  ],
+  "ligacao-147677000": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-pinto-dos-santos-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-67265635": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1209277540": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-jose-alberto-dos-reis-3": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-sacadura-cabral": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-147428447": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-414199465": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-cabral-antunes-3": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "avenida-da-boavista-9": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-1022439216": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "urbanizacao-quinta-da-estrela-3": [
+   1980,
+   "by its 2 houses, the oldest of 1982"
+  ],
+  "ligacao-121178856": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-monsenhor-augusto-nunes-pereira-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-sao-teotonio-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-arlindo-vicente-3": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-cidade-de-santos": [
+   1980,
+   "by its 1 houses, the oldest of 1983"
+  ],
+  "rua-dom-luis-da-cunha-2": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-de-cima-casa-branca": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "rua-afranio-peixoto-4": [
+   1990,
+   "by its 1 houses, the oldest of 1992"
+  ],
+  "rua-teofilo-braga-4": [
+   1985,
+   "by its 2 houses, the oldest of 1987"
+  ],
+  "avenida-da-boavista-10": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rotunda-rua-infanta-dona-maria": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-21342250": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-do-rio-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-afranio-peixoto-5": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-449595775": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-da-boavista-11": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-capitao-salgueiro-maia-3": [
+   1990,
+   "by its 1 houses, the oldest of 1992"
+  ],
+  "estrada-de-coselhas-5": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-152752177": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-387956568": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-beira-9": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-158017883": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-19896358": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-pedro-de-cristo-4": [
+   1985,
+   "by its 1 houses, the oldest of 1987"
+  ],
+  "rua-paulo-quintela-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "estrada-da-beira-10": [
+   2004,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-449595776": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "travessa-visconde-de-montessao": [
+   1955,
+   "9 of its 9 houses were there by 1960"
+  ],
+  "ligacao-1022439215": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-dom-pedro-de-cristo-5": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "calcada-do-gato-3": [
+   2005,
+   "by its 1 houses, the oldest of 2005"
+  ],
+  "estrada-da-beira-11": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-174739192": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-de-cima-casa-branca-2": [
+   1955,
+   "2 of its 3 houses were there by 1960"
+  ],
+  "rotunda-rua-dom-joao-ii": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-pedro-hispano-5": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "estrada-da-beira-12": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-147698238": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-fernandes-martins-2": [
+   2005,
+   "by its 1 houses, the oldest of 2009"
+  ],
+  "rua-monsenhor-augusto-nunes-pereira-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-augusto-da-silva-pinto-2": [
+   2000,
+   "by its 1 houses, the oldest of 2002"
+  ],
+  "rua-fernandes-martins-3": [
+   2005,
+   "by its 1 houses, the oldest of 2009"
+  ],
+  "ligacao-174739193": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-infanta-dona-maria-2": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-da-beira-13": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-paulo-quintela-3": [
+   1985,
+   "by its 1 houses, the oldest of 1986"
+  ],
+  "rua-lucio-almeida-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-almirante-gago-coutinho-2": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-pedro-nunes-5": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-147428469": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-de-coselhas-6": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-do-areeiro-6": [
+   1990,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-rui-braga-carrington-da-costa-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-da-beira-14": [
+   2010,
+   "by its 1 houses, the oldest of 2013"
+  ],
+  "bairro-da-fonte-da-telha-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "mirante-do-cidral-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-jose-alberto-dos-reis-5": [
+   1975,
+   "by its 1 houses, the oldest of 1976"
+  ],
+  "ligacao-95449304": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-beira-15": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-do-lagar-4": [
+   1975,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "ligacao-641678774": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-rui-braga-carrington-da-costa-4": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-almirante-gago-coutinho-3": [
+   1985,
+   "by its 1 houses, the oldest of 1987"
+  ],
+  "rua-lucio-almeida-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-174739305": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1355115057": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-197026086": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-de-penacova-2": [
+   1955,
+   "2 of its 2 houses were there by 1960"
+  ],
+  "ligacao-147428472": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-casa-branca-2": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "ligacao-1482074428": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-areeiro-7": [
+   1990,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-carolina-michaellis-2": [
+   1985,
+   "by its 1 houses, the oldest of 1985"
+  ],
+  "rua-carolina-michaellis-3": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "escadas-do-abide": [
+   1995,
+   "by its 1 houses, the oldest of 1999"
+  ],
+  "ligacao-162065373": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-carolina-michaellis-4": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-762407034": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-beira-16": [
+   2004,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-pedro-nunes-6": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-174739349": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-259426318": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-casa-branca-3": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "rua-pedro-nunes-7": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-dom-luis-da-cunha-3": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-15073433": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1275757069": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-cabral-antunes-4": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-155636122": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-joao-de-deus-ramos-2": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-20129808": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-almirante-gago-coutinho-4": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "estrada-de-eiras-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "praca-25-de-abril": [
+   1975,
+   "no houses; the ground round it was built up by 1982; not before the ways that lead to it"
+  ],
+  "ligacao-762572938": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-estrada-do-rio": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-brasil-4": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "estrada-de-penacova-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-174739292": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-andre-gouveia-2": [
+   1985,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "rua-do-padrao-4": [
+   1975,
+   "by its 1 houses, the oldest of 1977"
+  ],
+  "ligacao-1044483236": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-197026083": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-147698234": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-escola-3": [
+   1965,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "caminho-do-cabeco-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-812577768": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-do-rio-4": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-garcia-da-orta-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-312912017": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "escadas-do-abide-2": [
+   1955,
+   "no houses, open ground: a country way"
+  ],
+  "ligacao-147698233": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-807487317": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-joao-de-deus-ramos-3": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-carolina-michaellis-5": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-1044483237": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-velha-de-coselhas-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-rui-braga-carrington-da-costa-6": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-da-escola-4": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "calcada-de-santo-antonio-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-garcia-da-orta-3": [
+   1985,
+   "by its 1 houses, the oldest of 1989"
+  ],
+  "rua-garcia-da-orta-4": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "caminho-do-cabeco-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "caminho-da-casa-do-sal-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-778753756": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-ines-de-castro-4": [
+   1975,
+   "no houses; the ground round it was built up by 1947; not before the ways that lead to it"
+  ],
+  "ligacao-1187823296": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-121178837": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1044483238": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-do-lagar-5": [
+   2005,
+   "by its 1 houses, the oldest of 2007"
+  ],
+  "largo-padre-estrela-ferraz": [
+   1955,
+   "5 of its 6 houses were there by 1960"
+  ],
+  "ligacao-1315902889": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-beira-17": [
+   1975,
+   "by its 1 houses, the oldest of 1976"
+  ],
+  "caminho-da-casa-do-sal-3": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-1482074429": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-cova-do-portao-2": [
+   2005,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-61235350": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-122720823": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1315902888": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "alameda-infante-dom-pedro-2": [
+   1985,
+   "by its 1 houses, the oldest of 1986"
+  ],
+  "calcada-de-sao-sebastiao-5": [
+   2010,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-1355290417": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "avenida-doutor-bissaya-barreto-3": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-174739367": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-garcia-da-orta-5": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-da-escola-5": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-pedro-nunes-8": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-das-lages-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-da-beira-18": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-joaquim-ferreira-gomes-2": [
+   1995,
+   "by its 1 houses, the oldest of 1995"
+  ],
+  "rotunda-da-casa-do-sal-3": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-206973997": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-da-escola-6": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-759507669": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-143741811": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-de-eiras-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-449595774": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "calcada-de-santo-antonio-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-almirante-gago-coutinho-5": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "rua-cova-do-portao-3": [
+   2005,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-jose-alberto-dos-reis-7": [
+   1970,
+   "no houses; the ground round it was built up by 1982"
+  ],
+  "ligacao-121178862": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "travessa-da-liberdade": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-1-afonso-duarte-2": [
+   1990,
+   "by its 1 houses, the oldest of 1992"
+  ],
+  "rua-das-lages-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-da-beira-19": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "alameda-infante-dom-pedro-3": [
+   1985,
+   "by its 1 houses, the oldest of 1986"
+  ],
+  "ligacao-23294761": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-isidoro-baptista-4": [
+   1990,
+   "by its 2 houses, the oldest of 1993"
+  ],
+  "ligacao-174739326": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "travessa-da-liberdade-2": [
+   1975,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "rua-octaviano-de-sa-2": [
+   1970,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-1278568164": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "praca-fonte-da-talha": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-174739309": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-778173570": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-59524673": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-manuel-de-almeida-e-sousa": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-manuel-de-almeida-e-sousa-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "avenida-de-conimbriga-2": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-320992612": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-arlindo-vicente-4": [
+   1990,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-829970895": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-762572946": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-533557452": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-812577777": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-174739291": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-56997523": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1308910255": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1278568165": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-174739288": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-da-beira-20": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "travessa-dos-combatentes-da-grande-guerra-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "rua-arlindo-vicente-5": [
+   1990,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "ligacao-121419702": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-174739348": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-infanta-dona-maria-3": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "beco-das-lapas-2": [
+   1955,
+   "5 of its 6 houses were there by 1960"
+  ],
+  "ligacao-1358352186": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-533557454": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-320992616": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-759922356": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-762572917": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-armando-de-sousa-2": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "ligacao-1433151826": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-1358352188": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-312912021": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "ligacao-362807549": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-de-mocambique-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "estrada-principal-da-corrente-4": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-365068679": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-principal-da-corrente-5": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-1187824454": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-arlindo-vicente-6": [
+   1985,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "escadas-do-abide-3": [
+   1955,
+   "no houses, open ground: a country way"
+  ],
+  "ligacao-121419687": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "estrada-de-coselhas-7": [
+   1955,
+   "no houses, open ground; as the ways it joins"
+  ],
+  "azinhaga-dos-lazaros-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "escadas-do-abide-4": [
+   1955,
+   "no houses, open ground: a country way"
+  ],
+  "ligacao-61023890": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rua-paulo-quintela-4": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "beco-das-lapas-3": [
+   1955,
+   "4 of its 5 houses were there by 1960"
+  ],
+  "rua-paulo-quintela-5": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "travessa-dos-combatentes-da-grande-guerra-4": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "travessa-de-santa-isabel-2": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-147678450": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "beco-das-lapas-4": [
+   1955,
+   "1 of its 1 houses were there by 1960"
+  ],
+  "rua-armando-de-sousa-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "ligacao-1489103327": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "travessa-de-santa-isabel-3": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "passeio-826783215": [
+   1955,
+   "1 of its 2 houses were there by 1960"
+  ],
+  "acesso-174739282": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-81913029": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-926023622": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1225833599": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-23936474": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-81913079": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-218560650": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-180600384": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-123757548": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-143429656": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-837783837": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1502859207": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-23936582": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-278604030": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "acesso-143754334": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1502859232": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-913002461": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1130763026": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-155636108": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-56997520": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-217983790": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1511461302": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-144838138": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-23936598": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-81913061": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1145023072": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-199417531": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-224036169": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1325481105": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-261167014": [
+   1970,
+   "by its 2 houses, the oldest of 1973"
+  ],
+  "acesso-174739386": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-23936582-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-23936557": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-778173483": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-57765814": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-777166849": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1132029738": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-60786385": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1502859204": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-158014599": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1083558614": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-379863185": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1384193022": [
+   2000,
+   "by its 5 houses, the oldest of 2002"
+  ],
+  "acesso-1117461374": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-218562014": [
+   1990,
+   "no houses; the ground round it was built up by 1999"
+  ],
+  "acesso-199417544": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-111245988": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1108444379": [
+   2005,
+   "by its 1 houses, the oldest of 2008"
+  ],
+  "acesso-1376880118": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-58336144": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-57765814-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-200381992": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1208263590": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-254751846-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-258031449": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-961469423": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-58361028": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1108444379-2": [
+   2005,
+   "by its 2 houses, the oldest of 2007"
+  ],
+  "passeio-278610740": [
+   1955,
+   "no houses; the ground round it was built up by 1947"
+  ],
+  "acesso-1358352195": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-81913061-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1282662793": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "rotunda-143752738": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1132029738-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-259439359": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-938096621": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1533003108": [
+   1955,
+   "no houses, open ground: a country way"
+  ],
+  "acesso-1291624613": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-60809522": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-961469424": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-218560652": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-123652401": [
+   2020,
+   "no houses, open ground: a country way; not before the ways that lead to it"
+  ],
+  "acesso-1420270292": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-23936601": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-174858364": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-784400771": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1192498754": [
+   1985,
+   "by its 1 houses, the oldest of 1986"
+  ],
+  "passeio-1087583834": [
+   1985,
+   "by its 1 houses, the oldest of 1987"
+  ],
+  "acesso-776903685": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1145023071": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-60786385-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1327513574": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-258031449-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-174739296": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-174739350": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1392012121": [
+   1975,
+   "no houses, open ground: a country way; not before the ways that lead to it"
+  ],
+  "acesso-110976423": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-110976435": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-110976437": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "passeio-1384193026": [
+   2000,
+   "by its 3 houses, the oldest of 2002"
+  ],
+  "passeio-778173433": [
+   1980,
+   "by its 1 houses, the oldest of 1984"
+  ],
+  "acesso-1209091289": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-174739315": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-1325481133": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-778173527": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ],
+  "acesso-174739372-2": [
+   1975,
+   "a wide road, a slip road or a roundabout of the years after 1960"
+  ]
+ }
+}

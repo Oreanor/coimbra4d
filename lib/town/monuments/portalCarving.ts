@@ -1,8 +1,10 @@
 import type { Builder } from '../build.ts';
 import { facade, ledge, shaped, v3, type Facade } from './modernParts.ts';
 import { carving, curl, flower, leaf, loft, oval, sweep, type Sculpt } from './carvingTools.ts';
-import { figure } from './portalFigures.ts';
-import { pedroBase, pedroStep, portalStatues } from './portalSites.ts';
+import { bronze } from './bronze.ts';
+import { portalCast } from './portalCast.ts';
+import { atticBend, bent, columnBend, crestBend, entablatureBend, face, friezeBend, nicheBend, type Bend } from './portaFerreaFrame.ts';
+import { pedroBase, pedroGrow, pedroStep, pedroUp, portalStatues } from './portalSites.ts';
 
 /** Five-lobed fronds spreading from the central vein. */
 function acanthus(c: Sculpt, x: number, y: number, z: number, w: number, h: number, side = 1) {
@@ -91,21 +93,44 @@ function shell(c: Sculpt, x: number, y: number, z: number, r: number) {
   leaf(c, [[x - r, y + .03, z, .024], [x, y + .013, z + .02, .032], [x + r, y + .03, z, .024]], .049);
 }
 
+/** Oval moulded foot under a standing figure: two tori with a hollow between them. */
+function plinth(c: Sculpt, x: number, z: number, y0: number, y1: number, w: number, d: number) {
+  const h = y1 - y0;
+  loft(c, ([[0, -.01], [.22, .005], [.42, -.012], [.55, -.034], [.8, 0], [1, -.022]] as const).map(([k, e]) => [y0 + k * h, x, z, w + e, d + e]), 14);
+}
+
+/** The kings stand on an oval drum of acanthus with a round moulding, the one towards the court is twice as high. */
+function drum(f: Facade, c: Sculpt, y0: number, y1: number) {
+  const w = .355, d = .245, z = .84, top = y1 - .14, high = top - y0;
+  loft(c, [[y0, 0, z, w, d], [top - .006, 0, z, w - .004, d - .004], [top + .018, 0, z, w + .036, d + .036],
+    [top + .042, 0, z, w + .004, d + .004], [y1, 0, z, w, d]], 18);
+  const round: Sculpt = { ...c, point: (v, y, k) => f.at(Math.sin(v / .3) * (w + k), y, z + Math.cos(v / .3) * (d + k)) };
+  // Upright leaves with a rib, their tips bend outwards. The second row shows between those of the first.
+  const frond = (v: number, foot: number, h: number) => leaf(round, [[v, foot, .006, .05], [v, foot + h * .45, .014, .058],
+    [v, foot + h * .82, .026, .043], [v, foot + h, .046, .012]], .02);
+  const two = high > .2;
+  if (two) for (let i = -4; i < 4; i++) frond((i + .5) * .125, y0 + high * .4, high * .56);
+  for (let i = -4; i <= 4; i++) frond(i * .125, y0 + .004, high * (two ? .55 : .9));
+}
+
 function gate(f: Facade, street: boolean) {
-  const { kit } = f, c = carving(f), half = street ? 4.4 : 4;
-  kit.material = 'stone';
+  const { half, drawn } = face(street);
+  /** One part of the carving, in the frame it was drawn in. */
+  const part = (bend: Bend, draw: (g: Facade, c: Sculpt) => void) => bent(f, bend, (g) => { g.kit.material = 'stone'; draw(g, carving(g)); });
   for (const s of [-1, 1]) {
     const u = s * (half + 1.91) / 2;
-    shell(c, u, 4.93, .389, .446);
-    if (!street) cartouche(c, u, 5.721, .518, .409, .215);
-    loft(c, [[3.019, u, .642, .326, .285], [3.062, u, .642, .349, .29], [3.098, u, .642, .308, .277]], 12);
-    for (const a of [2.28, half - .36]) {
-      const x = s * a;
+    part(nicheBend(street, s), (_g, c) => {
+      shell(c, u, 4.93, .389, .446);
+      if (!street) cartouche(c, u, 5.721, .518, .409, .215);
+      plinth(c, u, .633, street ? 3.09 : 3.37, street ? 3.272 : 3.512, street ? .35 : .33, .262);
+    });
+    for (const n of [0, 1]) part(columnBend(street, n, s), (g, c) => {
+      const x = s * drawn[n];
       // The drum wraps around a column. Use developed distance around
       // the shaft rather than projecting the decoration onto a flat slab.
       const shaft: Sculpt = { ...c, point: (v, y, d) => {
         const t = v / .324, r = .326 + d;
-        return f.at(x + Math.sin(t) * r, y, .59 + Math.cos(t) * r);
+        return g.at(x + Math.sin(t) * r, y, .59 + Math.cos(t) * r);
       } };
       cherub(shaft, -.054, 2.709, .013, .114);
       oval(shaft, -.054, 2.703, .011, .231, .203, .018, 24);
@@ -131,31 +156,51 @@ function gate(f: Facade, street: boolean) {
       }
       for (const v of [-.227, 0, .227]) acanthus(c, x + v, 6.169, .862, .111, .332);
       flower(c, x, 7.41, 1.134, .308);
-      for (const j of [-1, 1]) f.block(x + .337 * j - .024, x + .337 * j + .024, 7.085, 7.76, 1.12, 1.18);
-    }
-    vine(c, 0, 7.423, .966, .886, s);
-    vine(c, s * .891, 7.423, .966, .918, s);
-    vine(c, s * 2.737, 7.416, .917, half - 3.529, s);
-    for (let i = 0; i < 6; i++) acanthus(c, s * 1.536, 8.856 + .408 * i, .761, .119, .403, 1);
-    flower(c, s * .539, 11.197, .699, .105, 6);
+      for (const j of [-1, 1]) g.block(x + .337 * j - .024, x + .337 * j + .024, 7.085, 7.76, 1.12, 1.18);
+    });
+    part(entablatureBend(street), (_g, c) => {
+      vine(c, 0, 7.423, .966, .886, s);
+      vine(c, s * .891, 7.423, .966, .918, s);
+      vine(c, s * 2.737, 7.416, .917, half - 3.529, s);
+    });
+    // A chain of ovals on each pilaster, one leaf under it and a leafed capital (photograph of 2018, portugal-441).
+    part({ u: (v) => v, y: (v) => v }, (_g, c) => {
+      const x = s * 1.42;
+      if (street) acanthus(c, x, 7.62, .761, .13, .5); else leaf(c, [[x, 7.62, .761, .02], [x, 7.86, .775, .11], [x, 8.1, .785, .03]], .05);
+      for (let i = 0; i < (street ? 9 : 8); i++) oval(c, x, 8.38 + (street ? .195 : .22) * i, .757, .09, street ? .078 : .088, .02, street ? 11 : 8);
+      for (const v of street ? [-.07, .07] : [0]) acanthus(c, x + v, 10.2, .775, street ? .1 : .15, .3);
+      for (const j of [-1, 1]) curl(c, x + j * .13, 10.5, .8, .08, j, 0, street ? 7 : 4);
+    });
+    part(atticBend(street), (_g, c) => flower(c, s * .539, 11.197, .699, .105, 6));
   }
-  for (let i = -10; i <= 10; i++) f.block(i * .176 - .049, i * .176 + .049, 7.728, 7.807, .941, 1.047);
-  cherub(c, 0, 7.446, .975, .184);
-  cherub(c, 0, 11.605, .563, .134);
-  for (const s of [-1, 1]) {
-    vine(c, s * .294, 11.587, .572, .812, s);
-    const x = s * .519;
-    f.block(x - .083, x + .083, 11.307, 11.389, .552, .758);
-    loft(c, [[11.377, x, .662, .061, .061], [11.458, x, .662, .018, .018],
-      [11.501, x, .662, street ? .009 : .041, street ? .009 : .041], [11.543, x, .662, .006, .006]], 8);
-    for (let i = 0; i < 4; i++) {
-      const k = .077 * i;
-      leaf(c, [[s * .167, 11.296, .681, .009], [s * (.33 + k), 11.256, .68, .019],
-        [s * (.49 + k * .46), 11.188 - k, .665, .011], [s * .592, 11.007 - k, .664, .005]], .026);
+  part(entablatureBend(street), (g, c) => {
+    for (let i = -10; i <= 10; i++) g.block(i * .176 - .049, i * .176 + .049, 7.728, 7.807, .941, 1.047);
+    cherub(c, 0, 7.446, .975, .184);
+  });
+  part(friezeBend, (_g, c) => {
+    cherub(c, 0, 11.605, .563, .134);
+    for (const s of [-1, 1]) vine(c, s * .294, 11.587, .572, .812, s);
+  });
+  part(atticBend(street), (g, c) => {
+    for (const s of [-1, 1]) {
+      const x = s * .519;
+      g.block(x - .083, x + .083, 11.307, 11.389, .552, .758);
+      loft(c, [[11.377, x, .662, .061, .061], [11.458, x, .662, .018, .018],
+        [11.501, x, .662, street ? .009 : .041, street ? .009 : .041], [11.543, x, .662, .006, .006]], 8);
+      for (let i = 0; i < 4; i++) {
+        const k = .077 * i;
+        leaf(c, [[s * .167, 11.296, .681, .009], [s * (.33 + k), 11.256, .68, .019],
+          [s * (.49 + k * .46), 11.188 - k, .665, .011], [s * .592, 11.007 - k, .664, .005]], .026);
+      }
     }
-  }
-  shell(c, 0, 10.71, .584, .506);
-  loft(c, [[8.566, 0, .798, .367, .324], [8.764, 0, .798, .38, .344], [8.818, 0, .798, .429, .392]], 14, .053);
+    shell(c, 0, 10.71, .584, .506);
+    drum(g, c, 8.788, street ? 9.092 : 9.272);
+  });
+  part(crestBend, (g, c) => {
+    // The figure on the top has a splayed block and an oval foot.
+    ledge(g, -.41, .41, 12.66, 12.742, 1.05, 0);
+    plinth(c, 0, .765, 12.738, 12.862, .335, .245);
+  });
 }
 
 /** Crown, shield with a raised border and small shields. The charges
@@ -240,7 +285,7 @@ function pedro(f: Facade) {
           [x + j * .168, at(.641 + k * .238), d + .007, .004]], .015);
       }
       for (const j of [-1, 1]) flower(c, x, at(.641 + .339 * j), d + .017, .033, 8);
-      const h = at(3.808);
+      const h = at(x === a ? 3.84 : 3.808);
       loft(c, [[h, x, d - .178, .169, .171], [h + .074, x, d - .178, .172, .173],
         [h + .266, x, d - .178, .224, .226]], 9);
       acanthus(c, x, h, d + .002, .142, .261);
@@ -251,6 +296,8 @@ function pedro(f: Facade) {
     f.block(a - .226, a + .226, at(4.047), at(4.629), .544, .695);
     ledge(f, a - .289, a + .289, at(4.071), at(4.207), .819, 0);
     ledge(f, a - .302, a + .302, at(4.622), cornice + .037, .823, 0);
+    // The same course runs on to the end of the cornice: the pediment and the sitter stand on it.
+    f.block(s * 1.7, s * 2.21, cornice - .01, cornice + .037, 0, .737);
     acanthus(c, b, at(4.119), .545, .158, .373);
     vine(c, s * .5, at(4.333), .556, .697, s);
     curl(c, s * .442, at(4.388), .586, .186, s, -.479, 14);
@@ -268,20 +315,20 @@ function pedro(f: Facade) {
     leaf(c, [[s * .047, at(4.137), .558, .009], [s * .358, at(4.173), .567, .027],
       [s * .504, at(4.284), .566, .039], [s * .695, at(4.495), .562, .02],
       [s * .934, at(4.55), .569, .008]], .042);
-    // Each sitter rests on a quarter of the broken pediment.
-    const start = s * 1.167;
-    f.block(start - .054, start + .054, cornice - .02, cornice + .717, 0, .588);
+    // Each sitter rests on a quarter of the broken pediment, wider than it is high (court photograph of 2015).
+    const start = s * 1.226;
+    f.block(start - .054, start + .054, cornice - .02, cornice + .54, 0, .588);
     for (let i = 0; i < 10; i++) {
-      const p = (k: number, r: number, d: number) => f.at(start + s * r * Math.cos(k * Math.PI / 20),
-        cornice + r * Math.sin(k * Math.PI / 20), d);
+      const p = (k: number, r: number, d: number) => f.at(start + s * r * .8 * Math.cos(k * Math.PI / 20),
+        cornice + .02 + r * .74 * Math.sin(k * Math.PI / 20), d);
       kit.tri(f.at(start, cornice, .535), p(i, .787, .535), p(i + 1, .787, .535), c.out);
       kit.quad(p(i, .619, .53), p(i, .619, .74), p(i + 1, .619, .74), p(i + 1, .619, .53), v3(0, -1, 0));
       kit.quad(p(i, .619, .74), p(i, .836, .74), p(i + 1, .836, .74), p(i + 1, .619, .74), c.out);
       kit.quad(p(i, .836, .26), p(i, .836, .74), p(i + 1, .836, .74), p(i + 1, .836, .26), v3(0, 1, 0));
       kit.beam(p(i, .783, .758), p(i + 1, .783, .758), .082, .09, f.out);
     }
-    curl(c, s * 1.18, cornice + .702, .762, .134, s);
-    curl(c, s * 1.18, cornice + .702, .789, .091, s);
+    curl(c, s * 1.24, cornice + .52, .762, .12, s);
+    curl(c, s * 1.24, cornice + .52, .789, .082, s);
     curl(c, s * .887, cornice + .208, .555, .176, s);
     leaf(c, [[s * .673, cornice + .957, .511, .064], [s * .793, cornice + .596, .549, .083],
       [s * .966, cornice + .363, .563, .047], [s * 1.041, cornice + .227, .587, .009]], .069);
@@ -301,15 +348,17 @@ function pedro(f: Facade) {
   arms(f, c, at(5.808));
 }
 
+const casts: Record<string, ReturnType<typeof bronze>> = {};
 export const portalStatue: Builder = (kit, it, _land, detail) => {
   if (detail) return;
-  const { y, depth, height, subject, side } = portalStatues[it.id];
-  figure(facade(kit, 0, 0, 0, 1), 0, y, depth, height, subject, side);
+  const { y, depth, scale = 1 } = portalStatues[it.id], cast = casts[it.id] ??= bronze([portalCast[it.id.replace(/^\w+-/, '')]]);
+  if (scale === 1) { cast(kit, v3(0, y, depth), 0, 'stone'); return; }
+  bent(facade(kit, 0, 0, 0, 1), { u: (v) => v * scale, y: (v) => y + v * scale, d: (v) => depth + v * scale }, (f) => cast(f.kit, v3(0, 0, 0), 0, 'stone'));
 };
 
 export const portalCarving: Builder = (kit, it, _land, detail) => {
   if (detail) return;
   const f = facade(kit, 0, 0, 0, 1);
-  if (it.id === 'sao-pedro-carving') pedro(f);
+  if (it.id === 'sao-pedro-carving') bent(f, { u: (v) => v * pedroGrow, y: pedroUp, d: (v) => v * 1.1 }, pedro);
   else gate(f, it.id === 'ferrea-street-carving');
 };

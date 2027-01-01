@@ -86,3 +86,26 @@ test('an arched surround continues from the wall plane to its front lip',()=>{
     assert.ok(closed(new Vector3(0,2,depth),new Vector3(Math.cos(a),Math.sin(a),0),1,.012));
   }
 });
+
+test('a flat surround is a plain rectangle with whole upper corners, with and without its jambs',()=>{
+  const half=.5, sill=1, spring=2.4, w=.17, d=.08;
+  for(const legs of [true,false]) {
+    const kit=new MeshKit(), f=facade(kit,0,0,0,1);
+    kit.material='stone';
+    f.surround({u:0,y0:sill,half,spring,rise:0},w,d,2,legs);
+    const hit=surface(kit), front=(u:number,y:number)=>hit(new Vector3(u,y,1),new Vector3(0,0,-1),1-d,.001);
+    for(const s of [-1,1]) {
+      // the slanted cut used to leave the lower outer half of each corner open
+      for(const [a,b] of [[.05,.05],[.5,.5],[.95,.05],[.95,.95]])
+        assert.ok(front(s*(half+a*w),spring+b*w),`corner ${s} ${a} ${b}, legs ${legs}`);
+      assert.equal(!!front(s*(half+w/2),(sill+spring)/2),legs);
+      // the end of the lintel is closed from the side
+      assert.ok(hit(new Vector3(s*2,spring+w/2,d/2),new Vector3(-s,0,0),2-half-w,.001));
+    }
+    assert.ok(front(0,spring+w/2));
+    assert.ok(!front(0,spring-.01));
+    let triangles=0;
+    for(const [,g] of kit.finish()) triangles+=g.getAttribute('position').count/3;
+    assert.equal(triangles,legs?26:10);
+  }
+});

@@ -14,6 +14,7 @@ class Moved extends MeshKit {
   readonly to: MeshKit; readonly by: V3;
   constructor(to: MeshKit, by: V3) { super(); projectFlows(this, to, p => p.clone().add(by)); this.to = to; this.by = by; }
   override tri(a: V3, b: V3, c: V3, out?: V3) { this.to.material = this.material; this.to.tri(a.clone().add(this.by), b.clone().add(this.by), c.clone().add(this.by), out); }
+  override smoothSurface(points: V3[], indices: Uint16Array) { this.to.material = this.material; this.to.smoothSurface(points.map(p => p.clone().add(this.by)), indices); }
 }
 /** The middle of the front on the plane of its towers, at the sill (19.34 m over the sea), in the complex's frame. */
 export { ORIGIN };

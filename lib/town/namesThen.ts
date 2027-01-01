@@ -12,7 +12,7 @@ const THEN: Record<string, Then | readonly Then[]> = {
   'sao-joao-first': { until: Infinity, name: { en: 'São João', pt: 'Igreja de São João', ru: 'Сан-Жуан' } },
   'sao-salvador-first': { until: Infinity, name: { en: 'São Salvador', pt: 'Igreja de São Salvador', ru: 'Сан-Салвадор' } },
   'sao-bartolomeu-first': { until: Infinity, name: { en: 'São Bartolomeu', pt: 'Igreja de São Bartolomeu', ru: 'Сан-Бартоломеу' } },
-  'santa-cruz-bells-jewry': { until: Infinity, name: { en: 'Bell tower of Santa Cruz', pt: 'Torre dos sinos de Santa Cruz', ru: 'Колокольня Санта-Круш' } },
+  'santa-cruz-bells-jewry': { until: 1530, name: { en: 'Bell tower of Santa Cruz', pt: 'Torre dos sinos de Santa Cruz', ru: 'Колокольня Санта-Круш' } },
   'santa-cruz-tower-first': { until: Infinity, name: { en: 'Tower of Santa Cruz', pt: 'Torre de Santa Cruz', ru: 'Башня Санта-Круш' } },
   'sao-jose-first': { until: Infinity, name: { en: 'São José', pt: 'Igreja de São José', ru: 'Сан-Жозе' } },
   'se-nova': { until: 1772, name: { en: 'Church of the Jesuits', pt: 'Igreja dos Jesuítas', ru: 'Церковь иезуитов' } },

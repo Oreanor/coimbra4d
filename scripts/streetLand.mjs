@@ -32,7 +32,7 @@ export function middles(ways, pace = 4) {
 export function levelled(ways, mids, land, free) {
   const all = [], links = [];
   for (const [w, list] of mids.entries()) {
-    const raw = list.map((m) => land(m.x, m.y)), { kind } = ways[w], most = kind === 'steps' ? STAIR : kind === 'bridge' ? DECK : RISE;
+    const raw = list.map((m) => land(m.x, m.y)), { kind } = ways[w], most = kind === 'steps' ? STAIR : kind === 'bridge' ? DECK : ways[w].rise ?? RISE; // (rise: a ramp known to be steeper)
     list.forEach((m, i) => { m.free = free(m.x, m.y); m.h = m.free > 0.5 ? (raw[Math.max(0, i - 1)] + 2 * raw[i] + raw[Math.min(raw.length - 1, i + 1)]) / 4 : raw[i]; m.way = w; if (i) links.push([all.length - 1, all.length, most * (m.s - list[i - 1].s) + 0.01]); all.push(m); });
   }
   // where another way passes or ends; and one that runs close by lies no more above it or below than the land between them can climb

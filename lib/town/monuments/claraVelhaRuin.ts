@@ -209,7 +209,7 @@ function bells(kit: MeshKit, foot: number, detail: Detail, year: number) {
       const [a, b, c, d] = [outer[k - 1], outer[k], inner[k], inner[k - 1]];
       kit.quad(f.at(a[0], a[1], 0), f.at(b[0], b[1], 0), f.at(c[0], c[1], 0), f.at(d[0], d[1], 0), f.out);
     }
-    if (sign > 0 && detail < 2) {
+    if (sign > 0) { // (on every level: without it one looks from far into the hollow tower)
       kit.material = 'stoneDark';
       const under = [[arch.half, arch.y0], ...inner, [-arch.half, arch.y0]];
       for (let k = 1; k < under.length; k++) {
@@ -220,6 +220,7 @@ function bells(kit: MeshKit, foot: number, detail: Detail, year: number) {
     }
     // boarded up on the photographs of the 20th century, open in 1872
     if (sign > 0 && (year >= 1900 || detail === 2)) { kit.material = year >= 1900 ? 'timberWorn' : 'dark'; f.fill(arch, detail ? .03 : -.3, detail ? 5 : 10); }
+    if (sign < 0 && detail === 2) { kit.material = 'dark'; f.fill(arch, -.3, 5); }
     hood(f, arch, .35, .13, detail, 'stone', true);
     string(f, -w, w, 17.24, detail);
     if (detail === 0) string(f, -w - .1, w + .1, top, detail);
@@ -236,10 +237,13 @@ function bells(kit: MeshKit, foot: number, detail: Detail, year: number) {
   for (const [cx, cz, nx, nz, half] of [[x0, (z0 + z1) / 2, -1, 0, (z1 - z0) / 2], [(x0 + x1) / 2, z1, 0, 1, (x1 - x0) / 2], [(x0 + x1) / 2, z0, 0, -1, (x1 - x0) / 2]]) {
     const f = facade(kit, cx, cz, nx, nz);
     kit.material = 'limeGrey'; f.panel(-half, half, EAVES - .4, deck + .35, 0);
+    // the parapet has a thickness: its inner face and its top are seen over the far side
+    const p = f.at(0, 0, -.24), inner = facade(kit, p.x, p.z, -nx, -nz);
+    f.block(-half, half, deck, deck + .35, -.24, 0); inner.panel(-half, half, deck, deck + .35, 0);
     if (detail) continue;
     kit.material = 'stoneOld';
     const n = Math.round(half * 2 / 1.1);
-    for (let k = 0; k <= n; k++) { const u = -half + .12 + (half * 2 - .24) * k / n; f.block(u - .12, u + .12, deck + .35, deck + .75, -.24, 0); }
+    for (let k = 0; k <= n; k++) { const u = -half + .12 + (half * 2 - .24) * k / n; f.block(u - .12, u + .12, deck + .35, deck + .75, -.24, 0); inner.panel(-u - .12, -u + .12, deck + .35, deck + .75, 0); }
   }
   kit.material = 'slabWorn'; flat(kit, [x0, z0, x1, z1], deck + .02);
   if (detail === 2) return;

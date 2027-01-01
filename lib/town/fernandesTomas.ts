@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { CompoundRoof, House, P } from './city.ts';
 
 // Rua Fernandes Tomás, dossier 176. Eaves are absolute, slopes start at vertex 0.
@@ -49,22 +50,22 @@ export function fernandesPlot(h:House): House {
   if (!h.outline || h.lidar || h.streetWalls || h.front?.profile || h.adjoining) return h;
   switch(h.seed) {
     case 1370393091:
-      if (h.outline.length===8 && h.floor===40.72) return {...h,adjoining:[
+      if (h.outline.length===8 && onFloor(h,40.72)) return {...h,adjoining:[
         {edge:6,start:0,end:3.81,top:51.08},{edge:6,start:3.81,end:7.03,top:51.39},
         {edge:7,start:0,end:2.81,top:51.39},{edge:7,start:2.81,end:6.56,top:50.21},
       ]};
       break;
     case 456206461:
-      if (h.outline.length===4 && h.floor===40.73) return {...h,
+      if (h.outline.length===4 && onFloor(h,40.73)) return {...h,
         adjoining:[{edge:2,start:0,end:3.81,top:51.08}]};
       break;
     case 336773321:
-      if (!h.front && h.floors===1 && h.floor===31.01) return {...h,floors:2,
+      if (!h.front && h.floors===1 && onFloor(h,31.01)) return {...h,floors:2,
         adjoining:[{edge:2,start:0,end:5.27,top:37.72}],
         lidar:{eaves:37.9,ridge:39.59,compound:{slopes:[[.2822,.0733,39.582]],groups:[[0]]}}};
       break;
     case 372345766:
-      if (h.front?.bays===2 && h.floor===40.71) return {...h,floors:3,
+      if (h.front?.bays===2 && onFloor(h,40.71)) return {...h,floors:3,
         adjoining:[{edge:2,start:0,end:3.23,top:51.45}],
         lidar:{eaves:49.44,ridge:51.32,compound:{
           slopes:[[.2594,.084,49.444]],groups:[[0]],
@@ -72,7 +73,7 @@ export function fernandesPlot(h:House): House {
         }}};
       break;
     case 1070902167:
-      if (h.front?.bays===3 && h.outline.length===4 && h.floor===38.11) {
+      if (h.front?.bays===3 && h.outline.length===4 && onFloor(h,38.11)) {
         const [a,b,c,d]=h.outline;
         const street:P=[-246.075,70.8], yard:P=[-254.4625,69];
         // The narrow southern wing gets one bay, the wider front the other two.
@@ -86,14 +87,14 @@ export function fernandesPlot(h:House): House {
       }
       break;
     case 774902:
-      if (!h.front && h.floors===1 && h.floor===36.34) return {...h,floors:5,
+      if (!h.front && h.floors===1 && onFloor(h,36.34)) return {...h,floors:5,
         adjoining:[{edge:1,start:0,end:4.14,top:54.71},{edge:0,start:3.74,end:4.14,top:56.7}],
         lidar:{eaves:53.51,ridge:54.95,compound:{
           slopes:[[-.021,.39,55.19],[.045,-.54,54.29],[.57,.07,53.79]],groups:[[0,1,2]],
         }}};
       break;
     case 1746274510:
-      if (!h.front && h.floors===1 && h.floor===36.07 && h.outline.length===6) {
+      if (!h.front && h.floors===1 && onFloor(h,36.07) && h.outline.length===6) {
         const [a,b,c,d,e,f]=h.outline, seam:P=[-261.102,83.7];
         return {...h,floors:4,lidar:{eaves:47.12,ridge:50.58,parts:[
           {ring:[a,seam,d,e,f],edges:[0,-1,-1,-1,-1],eaves:47.12,ridge:49.01,

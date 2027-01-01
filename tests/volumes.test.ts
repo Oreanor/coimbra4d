@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
-import { buildHouse, openings } from '../lib/town/houses.ts';
+import { buildHouse, openings, surveyedPlot } from '../lib/town/houses.ts';
 import { roofHeight } from '../lib/town/roofPlanes.ts';
 import type { House, Town, P } from '../lib/town/city.ts';
 import { Solids } from '../lib/town/solids.ts';
@@ -13,10 +13,13 @@ import { groundOf } from '../scripts/town/ground.mjs';
 import { matches, withVolumes } from '../scripts/town/volumes.mjs';
 import { present } from '../scripts/town/present.mjs';
 import { ruaVelha } from '../scripts/town/trace/rua-velha.mjs';
+import { eaveFaces } from './roofMesh.ts';
 
 const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
 const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());
 const split = town.houses.filter(h => h.lidar?.parts);
+// A roof measured again by hand replaces the one of the snapshot, so the test takes the roof the model builds.
+const built = town.houses.filter(h => h.lidar?.parts).map(h => surveyedPlot(h, 2026)).filter(h => h.lidar?.parts);
 
 test('Visconde da Luz 4221 retains the four surveyed levels above the street and steps up to the courtyard', () => {
   const h = town.houses.find(o=>o.seed===1664146889)!;
@@ -369,7 +372,7 @@ test('the subdivision fits the current footprint only and leaves other years alo
 });
 
 test('each stepped roof covers the whole plot once, with the original entrance and blind party walls', () => {
-  for (const h of split) {
+  for (const h of built) {
     const parts = h.lidar!.parts!;
     assert.equal(h.front,undefined);
     assert.equal(h.courts,undefined);
@@ -390,7 +393,9 @@ test('each stepped roof covers the whole plot once, with the original entrance a
         const p = mesh.getAttribute('position');
         assert.ok(p.array.every(Number.isFinite));
         if (material !== 'tile' && material !== 'gravel' && material !== 'slate') continue;
+        const atEaves = eaveFaces(h,detail,material);
         for (let k=0;k<p.count;k+=3) {
+          if (atEaves([k,k+1,k+2].map(i=>[p.getX(i),p.getY(i),p.getZ(i)]))) continue;
           const triangle: P[] = [k,k+1,k+2].map(i=>[p.getX(i),p.getZ(i)]);
           const a = Math.abs(area(triangle));
           projected += a;

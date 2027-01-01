@@ -1,8 +1,23 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { marksOf, type CardList } from '../lib/town/markers.ts';
 import { YEARS } from '../lib/town/years.ts';
+import { SNAPSHOTS } from '../lib/snapshots.ts';
+import { townAt } from '../lib/town/coordinates.ts';
+import { CARD_HOUSES, houseModelled } from '../lib/town/cardHouses.ts';
+import type { House, Town } from '../lib/town/city.ts';
+import { isBastosPina } from '../lib/town/bastosPina.ts';
+import { isCasaDaNau } from '../lib/town/casaDaNau.ts';
+import { isCasaLimas } from '../lib/town/casaLimas.ts';
+import { isCorreiosMores } from '../lib/town/correiosMores.ts';
+import { isFabricaIdeal } from '../lib/town/fabricaIdeal.ts';
+import { isFabricaMiranda } from '../lib/town/fabricaMiranda.ts';
+import { isManutencaoOld } from '../lib/town/manutencaoMilitar.ts';
+import { isNeiva } from '../lib/town/neiva.ts';
+import { isRaulLino } from '../lib/town/raulLino.ts';
+import { isVilaMarini } from '../lib/town/vilaMarini.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const list = read('../public/cards/index.json') as CardList;
@@ -35,3 +50,24 @@ test('a chapel that was moved is marked where it stood, and a church taken down 
   assert.deepEqual(at('capela-do-tesoureiro', 2026), list.places!['capela-do-tesoureiro'].at); assert.ok(at('old-santa-justa', 2026)); assert.match(nameIn('old-santa-justa', 2026)!, /Restos/);
 });
 function nameIn(id: string, year: number) { return marksOf([], new Set(), { of: {}, places: { [id]: list.places![id] } }, year)[0]?.name.pt; }
+
+/** What the code itself says of these houses. Two are built from their survey, with no such word: the palace of Costa Lobo and, after 1945, the military bakery. */
+const OWN: Record<string, (h: House, year: number) => boolean> = {
+  'paco-episcopal-de-bastos-pina': isBastosPina, 'casas-de-raul-lino': isRaulLino, 'fabrica-miranda': isFabricaMiranda, 'fabrica-ideal': isFabricaIdeal, 'palacete-bandeira-de-neiva': isNeiva,
+  'manutencao-militar': (h, year) => year >= 1945 || isManutencaoOld(h, year), 'casa-dos-limas': isCasaLimas, 'palacio-costa-lobo': () => true, 'casa-da-nau': isCasaDaNau, 'palacio-dos-correios-mores': isCorreiosMores, 'vila-marini': isVilaMarini,
+};
+for (const { id, year } of SNAPSHOTS) test(`${year}: a house with a card is not called missing only if it stands there with its own model`, () => {
+  const { houses } = JSON.parse(gunzipSync(readFileSync(new URL(`../public/${id}/town.json.gz`, import.meta.url))).toString()) as Town;
+  const marks = new Map(marksOf([], new Set(), list, year).map((m) => [m.id, m]));
+  for (const [card, { seed }] of Object.entries(CARD_HOUSES)) {
+    const mark = marks.get(card); assert.ok(list.places![card], card);
+    if (!mark) continue;
+    assert.equal(mark.needsModel, !houseModelled(card, year), card);
+    if (mark.needsModel) continue;
+    const h = houses.find((it) => it.seed === seed); assert.ok(h, `${card}: no house ${seed}`); assert.ok(OWN[card](h, year), `${card}: a plain house`);
+    // and the mark is on it, or by its wall
+    const [x, z] = townAt(mark.at), ring = h.outline!, near = Math.min(...ring.map((a, i) => { const b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(a[0] + t * dx - x, a[1] + t * dz - z); }));
+    const within = ring.reduce((odd, a, i) => { const b = ring[(i + 1) % ring.length]; return (a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0] ? !odd : odd; }, false);
+    assert.ok(within || near < 6, `${card}: the mark is ${near.toFixed(1)} m from the house`);
+  }
+});

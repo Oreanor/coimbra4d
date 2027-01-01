@@ -39,16 +39,18 @@ function route(y){
  }
  const bell=()=>{
    const z=y<1500?-18.35:-15.9
-   const tower=(x,z)=>[-123.9-.83867*x-.54464*z,82.9+.54464*x-.83867*z]
+   const tower=(x,z)=>[-121.28-.87036*x-.49242*z,88.28+.49242*x-.87036*z]
    const points=[],add=(id,p)=>points.push([id,p])
    add('door',world(12.55,z))
    add('jamb',world(16,z))
    add('foot',world(19.3,z))
    add('stone',world(19.3,-10))
-   add('home',world(19.3,-3.9))
-   add('room',world(22.64,-3.9))
-   add('return',world(19.3,-3.9))
-   add('link',world(19.3,-.48))
+   add('home',world(19.3,-4.1))
+   add('hall',world(22.55,-4.1))
+   add('room',world(22.55,-7.4))
+   add('return',world(22.55,-4.1))
+   add('link',world(25.4,-4.1))
+   add('sill',world(25.4,-2.9))
    add('tower',tower(-4.8,-6.81))
    add('first',tower(-4.8,-10.44))
    for(let j=1;j<=2;j++){

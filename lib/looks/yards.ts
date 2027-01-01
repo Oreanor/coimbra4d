@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Yards } from '../town/yards.ts';
+import { cutUniforms, layCuts } from './groundCuts.ts';
 
 // The town's own ground as it is seen: the chart of it (lib/town/yards.ts) for the shaders of the land (ground.ts) and of the meadow. It says how bare a
 // place is trodden and what it is; what there is to be seen comes from the patterns the land has read already, so a yard costs little more than a meadow.
@@ -146,7 +147,7 @@ export class YardLook {
   private readonly none = new THREE.DataTexture(new Uint8Array([0, 128, 255, 0]), 1, 1);
   private chart: THREE.DataTexture | null = null;
   /** the same objects for every material that asks */
-  readonly uniforms = { uCourtYear: { value: 0 }, uYards: { value: this.none as THREE.Texture }, uYardsAt: { value: new THREE.Vector4() }, uYardsHow: { value: new THREE.Vector4(1, 0, 0, 0) }, uYardsTone: { value: new THREE.Vector3(...TONES[1][1]) } };
+  readonly uniforms = { ...cutUniforms(), uYards: { value: this.none as THREE.Texture }, uYardsAt: { value: new THREE.Vector4() }, uYardsHow: { value: new THREE.Vector4(1, 0, 0, 0) }, uYardsTone: { value: new THREE.Vector3(...TONES[1][1]) } };
   /** how many charts there have been: who has made something of one does it anew (meadow.ts) */
   laid = 0;
   /** by squares of so many metres: 1 where anything at all may grow by the chart */
@@ -162,7 +163,7 @@ export class YardLook {
   }
   /** The chart of a year is there. */
   lay({ x0, z0, cell, wide, high, data }: Yards, year: number) {
-    this.uniforms.uCourtYear.value = year;
+    layCuts(this.uniforms, year);
     this.chart?.dispose();
     const chart = this.chart = new THREE.DataTexture(data as Uint8Array<ArrayBuffer>, wide, high);
     chart.magFilter = THREE.LinearFilter; chart.minFilter = THREE.LinearMipmapLinearFilter; chart.generateMipmaps = true;

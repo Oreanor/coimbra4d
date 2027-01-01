@@ -1,3 +1,4 @@
+import { monumentCourts } from './courts.mjs';
 import { roadway } from '../../lib/town/greens.ts';
 import { bySquares, inside2, offLine, piecesBy, planOf } from './landIndex.mjs';
 
@@ -26,7 +27,7 @@ export function plantClearance(town, year) {
       (!m.look?.open && m.look?.clear !== 0 && (m.kind !== 'university' || m.outline)),
   );
   const buildings = bySquares(
-    closed.map((m) => ({ m, ring: planOf(m) })),
+    closed.map((m) => ({ m, ring: planOf(m), courts: monumentCourts(m) })),
     ({ ring }) => {
       const xs = ring.map((p) => p[0]),
         zs = ring.map((p) => p[1]);
@@ -36,7 +37,7 @@ export function plantClearance(town, year) {
   return (x, z) => {
     for (const [a, b, width] of roads(x, z)) if (offLine(x, z, a, b) < width) return 'road';
     for (const [a, b, width] of segments(x, z)) if (offLine(x, z, a, b) < width) return 'wall';
-    for (const { m, ring } of buildings(x, z)) if (inside2(x, z, ring)) return m.id;
+    for (const { m, ring, courts } of buildings(x, z)) if (inside2(x, z, ring) && !courts.some((court) => inside2(x, z, court))) return m.id;
     return null;
   };
 }

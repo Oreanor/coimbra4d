@@ -1,4 +1,4 @@
-3d6613c4f5a2bc9163192304399b7d862ca634e70ed2c7b7605d44b0dfbb8dd5  scripts/town/pintoAbreu.mjs
+3f25cc722c4c89a7cf4dd1d82226e5451fcca3fee605aacd1fb4b44f047e5f89  scripts/town/pintoAbreu.mjs
 7f6087e7df0b2e96f847b4df30012737a6f138f76a7ec33a6da23ac21c52fbcc  lib/town/abreuBlocks.ts
 572c6bd87ff96dd147ae080d0d1134b0e3f1439781e371eb5e6a09ab5fc6d006  lib/town/firstPasso.ts
 75867653b481234049e283ad61cb665c6c7a5a44a5ac6ed9080e5e074617fbe6  scripts/town/present.mjs
@@ -6,7 +6,7 @@
 e35c99cbe8a358798b6a59174caf23076ccb938fbd59445ca17ab0c8dbaaaec5  scripts/town/widths.mjs
 9bfd4160082ab3cbc0a561733d49b9843c743a6741e19883faada8ddd1fa91db  lib/town/upperFloors.ts
 52978f0d4008bdd7672e89823c0e4838a662a7c3ab1c4ffe9acc4ab257279fd2  lib/town/houses.ts
-6829755581df5405f09c7c5ca5e09213127a9f891006b4266f465de478847a4c  tests/pintoAbreu.test.ts
+fcb842867836c0b63250a9edaeba0c569dfc3ade511a153e427e9960e3bf008c  tests/pintoAbreu.test.ts
 5cebeab213d0c343af4e2704e4671d29b8b94c0a9bfd795a9f350ce9c01c5b39  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/after-0.png
 207425af6c35f681830dc331f5e524361e6201a6724b37048e2e05c2203b5298  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/after-1.png
 9d28d34ad180851f0c34703475f6fd54c490c544c27a6b856efaf35cf76e2d40  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/after-10.png
@@ -62,3 +62,12 @@ ddb3f5e247adf6197c5b4dd137a9a5b8a3877f5d2c99ee3c2bba34cb501c482b  sites/coimbra-
 114eebd832934e092da574658d81a6daeffa9821be0b2a87fbe494471110a318  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/street-8.png
 2790c50db69216fce7ba33042d5c859b0c3d9afac13a3867eb3fbd0d06be8d58  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/street-9.png
 87ec63443fb4a93a4d5ae1ed79e61e396dd3e1ef353a654e760738dd58261011  sites/coimbra-timeline/dossiers/today/rua-carlos-alberto-pinto-de-abreu/53/tests.txt
+4494a89d0ee0ab7b6ed11fa1e1de16bf495c76ab293482443d056cf1573d59df  rework-2920-after.jpg
+e633253342d26999a8fb2382d0f070ee8f026a2d8e44084d9c8bac2be7ae109c  rework-2920-before.jpg
+62b7d6839c7b7c922bce60366dad09b4df64ae46e1594797a6fa5f7e83c3acf8  rework-6550-after.jpg
+f14cf0a438cf4be00d0cd6c89b448477928c2e7ae39c884ed1cccfcb6ca36b25  rework-6550-before.jpg
+8eae43b612e484c162dc22310477eb637838a304453f07eb239889a8bc690fda  rework-6625-after.jpg
+9d2d6b159c6b5bbee955b4306f8737f9c7f1b24739340e198adef8482e81a92c  rework-6625-before.jpg
+893ad8d2dec4df902c55a53b1f49c955ba51c932afac07e6142ab2e5a3e4ef28  rework-after.jpg
+84c025ab7c7edc51a2d2a9e5c1047e9badc8c29810c0e0f424fdab1c2c1f851a  rework-before.jpg
+5b2237f7f7caee059a927cdfd1cadcee7b3c027a6c15d8b70663e1005d03fc68  rework-cmc2021.jpg

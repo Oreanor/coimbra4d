@@ -69,11 +69,13 @@ test('The timber shutter at the narrow turn in Alta stays above its counter',asy
   const kit=new MeshKit();
   buildHouse(kit,h,1570,0);
   const p=kit.finish().get('timber')!.getAttribute('position');
+  // (its height is told from the floor: that follows the relief of the year)
   let flap=0;
   for(let i=0;i<p.count;i++){
     const u=((p.getX(i)-x)*(a-x)+(p.getZ(i)-z)*(b-z))/span;
     const out=((p.getZ(i)-z)*(a-x)-(p.getX(i)-x)*(b-z))/span;
-    if(u<3||u>6.8||p.getY(i)<54.85||p.getY(i)>55.8||out<.1)continue;
+    const y=p.getY(i)-h.floor;
+    if(u<3||u>6.8||y<1.82||y>2.77||out<.1)continue;
     assert.ok(out<=.33,'shutter projection '+out);
     flap++;
   }

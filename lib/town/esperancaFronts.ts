@@ -70,7 +70,9 @@ export function esperancaLook(h:House,look:Look):Look{
       }
       if(end)return [windowAt(-2.39,.31,.89,2.13),{u:.9,half:.8,pane:'dark',y0:.07,y1:2.31,recess:.21}];
       if(white){
-        if(i===0)return [entry(-3.04,.63),windowAt(-.99,.35,1.22,1.81,'dark'),windowAt(.97,.56,.67,1.41,'dark'),entry(3.08,.54)];
+        if(i===0)return [entry(-3.04,.63),windowAt(-.99,.35,1.22,1.81,'dark'),windowAt(.97,.56,.67,1.41,'dark'),
+          // The pavement is level, 79.7 m by the laser of 2024. The land drawn in wide cells rises 0.4 m at this corner: the door stands on it (ticket 1089).
+          {...entry(3.08,.54),surveyedEntry:true}];
         return [windowAt(-2.96,.61,.89,2.23,'dark'),windowAt(-.31,.45,.89,2.23,'dark'),windowAt(2.62,.65,.07,2.23,'dark')];
       }
       if(triples){

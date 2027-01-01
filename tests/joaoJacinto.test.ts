@@ -87,7 +87,15 @@ test('Party walls stop at the adjacent roofs on both Loureiro lanes and João Ja
     [1909643153,2,[]],
     [706007128,2,[0,0,0]],
     [41929119,2,[0,0,0]],
-    [1210229718,2,[0,0,0,0,1]],
-    [1636531542,2,[0,0,0,1]],
+    [1210229718,2,[0,0,0,0,0]],
+    // Its one light stood 10 cm from a wall that rises over its head (ticket 473).
+    [1636531542,2,[0,0,0,0]],
   ] as const) assert.deepEqual(rows(seed,k).map(row=>row.length),counts);
+});
+
+// Ticket 401. CMC 2008, São Salvador p. 4: a door between two windows, three rows of three over it,
+// and door 11 one storey up on the short wall beside the terrace.
+test('São Salvador 9-11 has the four storeys of its photograph', () => {
+  assert.deepEqual(rows(1210229718,0).map(row=>row.length),[3,3,3,3]);
+  assert.deepEqual(rows(1210229718,0)[0].map(o=>o.pane==='door'),[false,true,false]);
 });

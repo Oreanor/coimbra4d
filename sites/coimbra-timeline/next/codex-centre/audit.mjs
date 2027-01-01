@@ -2,16 +2,15 @@
 // The dated visits are append-only. A later model revision never inherits an earlier sign-off silently.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { clearedSite, readSeen } from '../../../../scripts/town/seen.mjs';
 import { outlineSeed } from '../../../../scripts/town/plots.mjs';
+import { digest, LEVEL, SHIFTS } from '../../../../scripts/town/visitStamp.mjs';
 import { buildHouse } from '../../../../lib/town/houses.ts';
 import { MeshKit } from '../../../../src/world3d/landmarks/meshKit.ts';
 import { drawNamed } from './named-view.mjs';
 
 const here=name=>new URL(name,import.meta.url);
-const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,16);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const keyByNo=a=>new Map(a.map(r=>[r.no,r]));
 const roofTypes = {shed:'односкатная',eaves:'скаты к улице и двору',gable:'фронтон',hip:'вальмовая',flat:'плоская'};
@@ -33,9 +32,8 @@ const source = h => {
 // Compare the top cover, not windows, railings or the house's position in the array.
 // Normalise the height separately so raising a house does not count as a new roof shape.
 // Shared vertices give the same signature regardless of triangle winding or the diagonal of a quad.
-function topCover(h) {
-  if (!h) return null;
-  const kit=new MeshKit(), points=[], finishes=new Set();
+function coverPoints(h,each) {
+  const kit=new MeshKit(), finishes=new Set();
   buildHouse(kit,h,2026,0);
   // Metal on a measured roof may also be used for a shop fascia or a rail.
   // Unless used on a roof surface, exclude that trim from the roof-only comparison.
@@ -51,9 +49,14 @@ function topCover(h) {
     for (let i=0;i<vertices.length;i+=18) {
       if (vertices[i+4]<.25 || vertices[i+1]<h.floor+2.25) continue;
       finishes.add(material);
-      for (let j=i;j<i+18;j+=6) points.push([vertices[j],vertices[j+1],vertices[j+2]].map(n=>Math.round(n*100)));
+      for (let j=i;j<i+18;j+=6) each(vertices[j],vertices[j+1],vertices[j+2]);
     }
   }
+  return finishes;
+}
+export function topCover(h) {
+  if (!h) return null;
+  const points=[], finishes=coverPoints(h,(...p)=>points.push(p.map(n=>Math.round(n*100))));
   if (!points.length) return null;
   const high=Math.max(...points.map(p=>p[1]));
   return {shape:digest([...new Set(points.map(([x,y,z])=>[x,y-high,z].join(',')))].sort()),high:high/100,finish:[...finishes].sort()};
@@ -65,9 +68,36 @@ function roofDiff(a,b) {
   if (!equal(a.finish,b.finish)) return 'Изменился материал';
   return 'Изменений покрытия не выявлено';
 }
+/** What a visit is signed with: every value to the centimetre, the levels too. */
+export const versionOf=({at,note,h,after,revisions=[],named,mesh})=>digest([at,note??null,h?.outline,h?.floor,h?.floors,h?.front,h?.lidar,after,...revisions,
+  ...(named ? [named.id,named.at,named.turn,named.floor,mesh] : []), ...(h?.streetWalls ? [h.streetWalls,h.podium,h.towers] : [])]);
+/** The highest and the lowest point of the cover over each spot of the plan. */
+function coverHeights(h) {
+  const spots=new Map();
+  coverPoints(h,(x,y,z)=>{ const k=Math.round(x*50)+','+Math.round(z*50), s=spots.get(k); if (s) { s[0]=Math.min(s[0],y); s[1]=Math.max(s[1],y); } else spots.set(k,[y,y]); });
+  return spots;
+}
+/** The cover of a house and of the same house a little higher: nothing gone, nothing further than the allowance. Some houses are known
+ * to their own roof by an exact level, and lose it when the land moves: that is a change of the drawing. */
+export function sameCover(a,b) {
+  const p=coverHeights(a), q=coverHeights(b);
+  return p.size===q.size && [...p].every(([k,s])=>q.has(k) && s.every((y,i)=>Math.abs(y-q.get(k)[i])<=LEVEL+.011));
+}
+const raised=(item,by)=>item && {...item,floor:Math.round((item.floor+by)*100)/100};
+/** A new relief moves a whole house by a centimetre or two, and the front is still the one that was looked at. Put the house back by up to
+ * LEVEL: if it then has the very version of the visit, the visit holds. It is always measured from the level of the visit, so moves do not add up. */
+export function holds(visit,{covered,...now}) {
+  if (!visit) return false;
+  if (visit.version===versionOf(now)) return true;
+  for (const by of SHIFTS) {
+    const h=raised(now.h,by), moved={...now,h,named:raised(now.named,by),after:covered?topCover(h):null};
+    if (visit.version===versionOf(moved)) return !covered || !h || sameCover(now.h,h);
+  }
+  return false;
+}
 const checkKinds = ['cleared','match','adjusted','partial','blocked','ask'];
 const roofKinds = ['full','detail','edge','hidden'];
-export function makeAudit({streets,notes,records,prior,preview,replaced,outlines,town}) {
+export function makeAudit({streets,notes,records,prior,preview,replaced,outlines,town,departed=new Map()}) {
   const pub='public/today/town.json.gz';
   const liveTown=existsSync(pub)?JSON.parse(gunzipSync(readFileSync(pub))):null;
   const live=new Map(liveTown?.houses.map(h=>[h.seed,h]));
@@ -114,15 +144,13 @@ export function makeAudit({streets,notes,records,prior,preview,replaced,outlines
     const named=typeof r?.monument==='string' && town.monuments.find(item=>item.id===r.monument);
     const kit=named && new MeshKit();
     const inspected=kit && drawNamed(kit,named);
-    const signature=inspected ? [named.id,named.at,named.turn,named.floor,digest([...kit.parts])] : [];
     const walls=h?.streetWalls;
-    const version=digest([at,note??null,h?.outline,h?.floor,h?.floors,h?.front,h?.lidar,after,...revisions,...signature,
-      ...(walls?[walls,h.podium,h.towers]:[])]);
-    const stale=!!last && last.version!==version;
+    const now={at,note,h,after,revisions,covered:!!t,...(inspected?{named,mesh:digest([...kit.parts])}:{})}, version=versionOf(now);
+    const stale=!!last && !holds(last,now);
     const exact=!!(t||walls)&&!!p&&p.floors===h.floors&&equal(p.outline,h.outline)&&equal(p.front,h.front)&&equal(p.streetWalls,walls);
     const published=inspected ? 'Именная модель · сравнение с обычными домами не применяется' : cleared ? (p?'Корпус убран в пробной версии':'Корпус отсутствует в обеих версиях') : (t||walls) ? exact ? 'Та же запись в приложении' : 'Только пробная версия' : 'Нет сравнения';
     const status=stale?'stale':last?.face??(cleared?'recorded':r?.skip?'blocked':delegated?'ask':surveyed?'recorded':l?'lead':'todo');
-    const due=stale?['Изменилась версия модели или наблюдения',...revisions.filter(e=>e.priorVersion===last.version).map(e=>e.detail),last?.next].filter(Boolean).join('. '):last ? (last.next??'') :
+    const due=stale?['Изменилась версия модели или наблюдения',departed.has(no)&&'Модель меняли после записи стен',...revisions.filter(e=>e.priorVersion===last.version).map(e=>e.detail),last?.next].filter(Boolean).join('. '):last ? (last.next??'') :
       (r?.skip ? r.note||r.skip : delegated?'Проверить с ведущей':surveyed?'Сверить результат с панорамой по новому журналу':
       l?'Независимо проверить наблюдение ведущей':'Первый осмотр');
     const m=h?.front, describe=k=>k==='mansard' && m.mansard.crown ? 'мансарда с пологим верхним скатом' :
@@ -141,7 +169,7 @@ export function makeAudit({streets,notes,records,prior,preview,replaced,outlines
       floors:{original:a?.floors??null,outline:lot.floors,street:note?.keptFloors?null:note?.streetLevels??note?.floors?.down??(walls && !stale ? last?.modelVisit?.afterFloors : null)??null,other:note?.floors?.up??null,preview:h?.floors??null,app:p?.floors??null},
       model:!!t,cleared,published,exact,roof:{source:inspected?'Именная модель '+named.id:note?.roofBasis??source(h),live:inspected && liveTown?.monuments.some(item=>item.id===named.id)?'Именная модель '+named.id:source(p),type:cleared?'снят объём':m?.retained?'без крыши':m?.profile?.measured?.roof?.groups?.length>1?'составная кровля по профилям проекта':m?.roofWell?'скаты и плоская середина':roofTypes[m?.roof]??'',special,design,
         checked:stale?'pending':last?.roof??'pending',change:lastEdit?.roofChange??'',editDate:lastEdit?.checked,
-        editCurrent:lastEdit?.version===version,observation:note?.attic??null,
+        editCurrent:holds(lastEdit,now),observation:note?.attic??null,
         difference:t?.newHouse?'В исходной модели участка не было отдельной крыши':cleared?'Снят корпус вместе с покрытием':before&&!after&&m?.retained?'Убрана крыша над сохранившимися стенами':t?roofDiff(before,after):'Нет сравнения',before,after,heights:m?.profile??(h?.lidar?{eaves:h.lidar.eaves,ridge:h.lidar.ridge}:null)},
       changes:t?{...(t.newHouse?{newHouse:true}:{}),floors:t.floor,outline:t.restored,orientation:t.k!==0,upper:t.axes,ground:t.ground,finish:t.decoration,openingsBefore:t.before,openingsAfter:t.after,
         cornerErrorBefore:t.newHouse?null:Math.round(t.priorError*100),cornerErrorAfter:Math.round(t.nowError*100)}:null};

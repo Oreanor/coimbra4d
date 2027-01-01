@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -52,7 +53,7 @@ export function quebraLook(h:House,look:Look):Look {
     const same=(points:number[][])=>h.outline!.length===points.length &&
       h.outline!.every(([x,z],i)=>x===points[i][0] && z===points[i][1]);
     // 1897. The shallow east wing crosses the higher hipped roof.
-    if (h.seed===46531562 && h.floor===38.85 && h.lidar.eaves===50.5 &&
+    if (h.seed===46531562 && onFloor(h,38.85) && h.lidar.eaves===50.5 &&
         same([[-231.1,42.2],[-233.8,54.5],[-227.9,56.8],[-227.4,55.4],[-217.4,59.5],
           [-213.7,53.6],[-223.8,50.4],[-221,39.9],[-223.3,37.2]]))
       return {...look,floors:[3.08,2.96,2.51,2.42],jetty:0,dormer:false,chimneys:0,
@@ -77,7 +78,7 @@ export function quebraLook(h:House,look:Look):Look {
         }}};
     // 5891. The broad raised roof on the street slope appears on both
     // municipal flights. Its glazing is an estimate.
-    if (h.seed===1317349432 && h.floor===40.71 && h.lidar.eaves===54 &&
+    if (h.seed===1317349432 && onFloor(h,40.71) && h.lidar.eaves===54 &&
         same([[-217.4,36.3],[-220.1,42.2],[-211.5,44],[-210.5,40.4],[-215.1,34]]))
       return {...look,floors:[3.22,2.93,2.9,2.9],jetty:0,dormer:false,chimneys:0,tileLip:0,
         roof:{...look.roof,form:'eaves',tile:'tile',compound:{

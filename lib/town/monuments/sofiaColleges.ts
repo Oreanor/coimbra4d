@@ -19,6 +19,8 @@ type Range = {
   from?: number; to?: number;
   /** Its street wall is drawn apart, by a photograph. */
   bare?: true;
+  /** How far its eaves reach out, 0.4 m if not said. */
+  over?: number;
 };
 
 const graca: Range[] = [
@@ -61,10 +63,12 @@ const carmo: Range[] = [
 const espirito: Range[] = [
   { box: [-35.15, -37, -5, 0], court: [-25.2, -27.4, -9.8, -11.9], step: 3.9, eaves: 12.7, ridge: 15.2, floors: 3, to: 1900 },
   { box: [-5, -37, 26, 0], court: [-.3, -27.4, 18.4, -9.8], step: 3.7, eaves: 12.7, ridge: 15.2, floors: 3, to: 1900 },
-  // the two parts of the street front, one a metre behind the other
-  { box: [-34.8, -37, -5, -1], court: [-25.2, -27.4, -9.8, -11.9], step: 3.9, eaves: 12.7, ridge: 15.2, floors: 3, from: 1900, bare: true },
-  { box: [-5, -37, 25.87, 0], court: [-.3, -27.4, 18.4, -9.8], step: 3.7, eaves: 12.7, ridge: 15.2, floors: 3, from: 1900, bare: true },
-  { box: [-9.1, -9.8, .2, 0], eaves: 12.7, ridge: 15.2, floors: 0, along: 'x', from: 1900, bare: true },
+  // the two parts of the street front in one plane; the roof towards the street lies over that of the court, at the heights of 2024
+  { box: [-34.8, -37, -5, -1], court: [-25.2, -27.4, -9.8, -11.9], step: 3.9, eaves: 12.7, ridge: 14.85, floors: 3, from: 1900, bare: true },
+  { box: [-34.8, -12, -9.4, 0], eaves: 12.88, ridge: 15.1, floors: 0, along: 'x', from: 1900, bare: true, over: 0 },
+  // (its west wall stands clear of the doors and windows of the front)
+  { box: [-4.8, -37, 25.87, 0], court: [-.3, -27.4, 18.4, -9.8], step: 3.7, eaves: 12.51, ridge: 14.6, floors: 3, from: 1900, bare: true },
+  { box: [-9.2, -9.8, 1.3, 0], eaves: 12.51, ridge: 14.6, floors: 0, along: 'x', from: 1900, bare: true },
   { box: [26, -16, 35.15, 0], eaves: 11.6, ridge: 13.6, floors: 3, along: 'x' },
   // the narrow court behind, with its range of the 18th century
   { box: [-29.5, -53.3, 20, -46.6], eaves: 9.6, ridge: 11.6, floors: 2, along: 'x', from: 1700 },
@@ -111,10 +115,10 @@ export function sofiaCollege(kit: MeshKit, it: Monument, ground: Ground, detail:
     if (r.court) ring(kit, { ...common, court: r.court, inner: detail === 2 ? [] : rows, innerStep: r.step,
       courtFloor: Math.max(0, highOf(ground, r.court, 1.5)),
       arcades: r.step ? [{ step: r.step, w: Math.min(1.3, r.step * .37), spring: Math.min(2.8, s * .52), rise: Math.min(1.3, r.step * .37), top: s, deep: 3.4 }] : [] }, ground, detail);
-    else wing(kit, { ...common, along: r.along, roof: r.roof ?? 'gable', over: .4 }, ground, detail);
+    else wing(kit, { ...common, along: r.along, roof: r.roof ?? 'gable', over: r.over ?? .4 }, ground, detail);
   }
   if (it.id === 'espirito-santo' && year >= 1900) {
-    espiritoStreet(kit, Math.min(-.3, ground(-33, 1), ground(23, .6)) - .25, 12.7, detail);
+    espiritoStreet(kit, Math.min(-.3, ground(-33, 1), ground(23, .6)) - .25, 12.88, detail, year, 12.51);
     return true;
   }
   const f = facade(kit, 0, 0, 0, 1);

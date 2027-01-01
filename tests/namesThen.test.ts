@@ -9,7 +9,8 @@ const TALL = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.m
 
 // (a sign without words is what words.test.ts finds; the 'old studies' were called so already when the university was away in Lisbon)
 test('a place is called the old one only once there is a new one', () => {
-  for (const { year } of YEARS) for (const m of TALL) if (PLACES_TEXT[m.id] && m.id !== 'estudos-velhos' && m.from <= year && year < (m.to ?? Infinity)) {
+  // (the canons had a new bell tower from 1530)
+  for (const { year } of YEARS) for (const m of TALL) if (PLACES_TEXT[m.id] && m.id !== 'estudos-velhos' && !(m.id === 'santa-cruz-bells-jewry' && year >= 1530) && m.from <= year && year < (m.to ?? Infinity)) {
     const name = nameThen(m.id, year) ?? PLACES_TEXT[m.id].name;
     if (year < 1600) for (const [lang, word] of [['en', /^(Old|First) /], ['pt', /-[ao]-Velh|Sé Velha|^Antiga|^Primeir/], ['ru', /^Стар|^Перв/]] as const) assert.doesNotMatch(name[lang], word, `${year}: ${m.id}`);
   }

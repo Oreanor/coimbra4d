@@ -1,0 +1,24 @@
+{
+  "id": 1219,
+  "priority": "medium",
+  "title": "1960 · Тротуары: ромбы Navarro, плитка, мозаика, бордюры",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Тёмные ромбы у гостиниц Navarro (delcampe-2106582951), плитка Praça do Comércio (441546095), плиты Abílio Roque (1307604158), полосы Oliveira Matos (makers-394, тоже в №447), мозаика у словесности (2234126386), кольцо у Cruz de Celas (441037247). Установить шаг и ширину узоров по размеру бордюра и людей. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:51:16.982Z"
+    }
+  ],
+  "parent": 1170,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:51:16.982Z",
+      "text": "Тёмные ромбы у гостиниц Navarro (delcampe-2106582951), плитка Praça do Comércio (441546095), плиты Abílio Roque (1307604158), полосы Oliveira Matos (makers-394, тоже в №447), мозаика у словесности (2234126386), кольцо у Cruz de Celas (441037247). Установить шаг и ширину узоров по размеру бордюра и людей. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

@@ -31,9 +31,12 @@ export function stairRooms(id:string,year:number){
     add('south',[15.48,z-.9,18.4,z+.9],6,6,1,1,[0]);
     add('foot',[18.4,z-.9,20.2,z+.9],6);
     add('stone',[18.4,z+.9,20.2,-5],6,12.8,36,2);
-    add('sineiro',[18.4,-5,20.2,.1],12.8,12.8,1,2,[3]);
-    add('threshold',[20.2,-4.65,21.5,-3.15],12.8);
-    add('house',[21.5,-8.25,23.65,-3.02],12.8);
+    // The laser survey of 2024 puts the tower 6 m farther south than the plan 1:1000 seemed to, so the passage runs on beside its wall to the door.
+    add('sineiro',[18.4,-5,20.2,-3.2],12.8);
+    add('passage',[20.2,-5,24.53,-3.2],12.8);
+    add('door',[24.53,-5,26.33,-1.93],12.8,12.8,1,2,[3]);
+    add('threshold',[21.8,-6.3,23.3,-5],12.8);
+    add('house',[21.3,-8.45,26.53,-6.3],12.8);
   }
   if(id==='se-velha-bell-tower' && hasBells(year)){
     // The survey fixes the shell. The stair winding inside it is conjectural.

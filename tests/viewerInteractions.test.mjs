@@ -7,6 +7,9 @@ import './browserModules.mjs';
 
 const { bindControls } = await import('../app/_viewer/controls.ts');
 const { markerLayout } = await import('../app/_viewer/markerLayout.ts');
+const { placeSelection } = await import('../app/_viewer/placeSelection.ts');
+const { FreeEye, metresFrom, moved } = await import('../lib/FreeEye.ts');
+const { CITY_ORIGIN } = await import('../cities/active.ts');
 const { useStories } = await import('../app/_viewer/useStories.ts');
 const { MapSheet } = await import('../app/MapSheet.tsx');
 const { SNAPSHOTS } = await import('../lib/snapshots.ts');
@@ -26,13 +29,13 @@ test('movement, shortcuts, inspection and dragging only operate in the active vi
   for (const action of ['turn', 'fly', 'glide', 'look', 'show', 'rise', 'hold']) eye[action] = t.mock.fn();
   const setHouse = t.mock.fn(),
     choosePoint = t.mock.fn(),
-    pick = t.mock.fn();
+    touch = t.mock.fn();
   const layerRef = { current: 'trust' };
   const years = {
     visibleMap: {
       houseEvidenceAt: () => ({ trust: 'known' }),
       yearsAt: () => null,
-      pick: () => ({ id: 'm', site: 'church' }),
+      aim: (x, y) => (y < 30 ? null : { id: 'm', site: 'church', x }),
     },
     setHour: t.mock.fn(),
     wishes: { wish: 0 },
@@ -46,7 +49,7 @@ test('movement, shortcuts, inspection and dragging only operate in the active vi
     eye,
     years,
     setHouse,
-    pick,
+    touch,
     choosePoint,
     layerRef,
     hourRef: { current: 23 },
@@ -112,16 +115,16 @@ test('movement, shortcuts, inspection and dragging only operate in the active vi
   pointer('pointerdown', 20);
   pointer('pointerup', 20);
   assert.deepEqual(setHouse.mock.calls[0].arguments[0], { trust: 'known' });
-  assert.equal(pick.mock.callCount(), 0);
+  assert.equal(touch.mock.callCount(), 0);
   layerRef.current = 'age';
   pointer('pointerdown', 20);
   pointer('pointerup', 20);
-  assert.deepEqual(pick.mock.calls[0].arguments, ['m', 'church']);
+  assert.deepEqual(touch.mock.calls[0].arguments, [{ id: 'm', site: 'church', x: 20 }]);
   pointer('pointerdown', 20);
   pointer('pointermove', 60);
   pointer('pointerup', 60);
   assert.deepEqual(eye.look.mock.calls.at(-1).arguments, [-4, 0]);
-  assert.equal(pick.mock.callCount(), 1);
+  assert.equal(touch.mock.callCount(), 1);
   container.dispatchEvent(new w.WheelEvent('wheel', { deltaMode: 1, deltaY: 2 }));
   assert.equal(eye.rise.mock.calls[0].arguments[0], -3.84);
   controls.dispose();
@@ -168,6 +171,145 @@ test('marker layout suppresses collisions, drops stale heights and fades names a
   layout.invalidate();
   layout.update(5301, [{ ...place, gone: true }]);
   assert.equal(a.style.visibility, 'hidden');
+});
+
+test('a landmark is named from afar, all else only from near by or where one was set down', (t) => {
+  openWindow(t);
+  const container = viewport(),
+    eye = { at: CITY_ORIGIN, height: 50, altitude: 30 };
+  const signs = new Map(
+    ['far', 'tower'].map((id) => {
+      const sign = document.createElement('button');
+      sign.append(document.createElement('span'));
+      container.append(sign);
+      return [id, sign];
+    }),
+  );
+  const map = { pictures: 1, groundAt: () => 10, project: (at) => ({ x: at[0] * 1e4, y: 180 }), behindHouses: () => false };
+  const layout = markerLayout(container, eye, { passed: () => 1, visibleMap: map, running: false }, signs);
+  const at = (metres) => ({ at: moved(CITY_ORIGIN, 0, metres), base: 10, top: 30, wide: 20 });
+  map.project = () => ({ x: 400, y: 300 });
+  const sees = (metres, chosen, id = 'far') => {
+    layout.invalidate();
+    map.pictures++;
+    layout.update(map.pictures * 1000, [{ ...at(metres), id, near: id === 'far' }], chosen);
+    const { visibility, opacity } = signs.get(id).style;
+    return visibility === 'visible' ? Number(opacity) : 0;
+  };
+  // ten metres of it are the building's own half
+  assert.equal(sees(58), 1);
+  assert.ok(sees(65) > 0 && sees(65) < 1);
+  assert.equal(sees(75), 0);
+  assert.equal(sees(1500, undefined, 'tower'), 1);
+  // one was set down before it, farther off than that
+  assert.equal(sees(75, 'far'), 1);
+  assert.equal(sees(400, 'far'), 0);
+  eye.altitude = 140;
+  assert.equal(sees(0), 0, 'high over a roof one is not near it');
+});
+
+test('any place touched is flown to, and a building touched again is seen from another side', (t) => {
+  const w = openWindow(t);
+  w.matchMedia ??= () => ({ matches: false });
+  globalThis.matchMedia = () => ({ matches: false });
+  t.after(() => delete globalThis.matchMedia);
+  const eye = new FreeEye();
+  eye.at = moved(CITY_ORIGIN, -300, -200);
+  eye.altitude = 60;
+  const map = {
+    volumes: [],
+    groundAt: () => 20,
+    floorAt: () => 20,
+    topAt: () => null,
+    behindHouses: () => false,
+  };
+  const show = t.mock.fn(),
+    drop = t.mock.fn(),
+    ui = { inert: false };
+  const church = { id: 'church', site: 's', at: CITY_ORIGIN, base: 20, top: 40, wide: 20, front: 180 };
+  const names = [{ ...church, name: { en: 'Church' } }];
+  const selection = placeSelection({
+    eye,
+    years: { visibleMap: map, front: map },
+    ui,
+    names: () => names,
+    year: () => 2026,
+    show,
+    drop,
+  });
+  const land = () => {
+    assert.ok(eye.flight && ui.inert, 'it flies');
+    selection.step(performance.now() + 1e3);
+    eye.glide(60);
+    eye.glide(0.1);
+    selection.step(performance.now() + 1e3);
+    assert.ok(!ui.inert);
+  };
+  const side = () => {
+    const [e, n] = metresFrom(eye.at, CITY_ORIGIN);
+    return (Math.atan2(e, n) * 180) / Math.PI;
+  };
+  const turned = (from) => (((side() - from) % 360) + 360) % 360;
+  selection.touch(church);
+  land();
+  assert.deepEqual(show.mock.calls[0].arguments.slice(0, 3), ['church', 's', 2026]);
+  assert.equal(selection.chosen(), 'church');
+  for (let i = 0; i < 4; i++) {
+    const was = side();
+    // by its walls or by its plate, it is the same building
+    if (i % 2) selection.open('church');
+    else selection.touch(church);
+    land();
+    assert.ok(Math.abs(turned(was) - 90) < 1, `a quarter round: ${turned(was)}`);
+  }
+  // neighbours hide it on the next side: the one after that
+  const was = side();
+  map.behindHouses = (at) => {
+    const [e, n] = metresFrom(at, CITY_ORIGIN);
+    return Math.abs(((((Math.atan2(e, n) * 180) / Math.PI - was + 540) % 360) + 360) % 360 - 180 - 90) < 40;
+  };
+  selection.touch(church);
+  land();
+  assert.ok(Math.abs(turned(was) - 180) < 20, `the side after: ${turned(was)}`);
+  map.behindHouses = () => false;
+
+  assert.equal(drop.mock.callCount(), 0);
+  const house = {};
+  selection.touch({ house, at: moved(CITY_ORIGIN, 200, 0), base: 20, top: 30, wide: 10 });
+  land();
+  assert.equal(drop.mock.callCount(), 1);
+  assert.equal(selection.chosen(), undefined);
+  // a wing without a name of its own belongs to the place one is at, and one goes on round that
+  names.push({ id: 'abbey', site: 'abbey', at: moved(CITY_ORIGIN, 300, -200), base: 20, top: 45, wide: 60 });
+  const abbey = { id: 'abbey', site: 'abbey', at: moved(CITY_ORIGIN, 300, -200), base: 20, top: 45, wide: 60 };
+  selection.touch(abbey);
+  land();
+  const before = metresFrom(eye.at, abbey.at);
+  selection.touch({ id: 'abbey-stores', site: 'abbey', at: moved(CITY_ORIGIN, 330, -230), base: 20, top: 28, wide: 30 });
+  land();
+  const after = metresFrom(eye.at, abbey.at);
+  assert.equal(selection.chosen(), 'abbey');
+  // what stands apart on the same site is another place
+  selection.touch({ id: 'abbey-mill', site: 'abbey', at: moved(CITY_ORIGIN, 420, -200), base: 20, top: 28, wide: 30 });
+  land();
+  assert.equal(selection.chosen(), 'abbey-mill');
+  assert.ok(Math.abs(before[0] * after[0] + before[1] * after[1]) < 0.05 * Math.hypot(...before) * Math.hypot(...after));
+  // a house with a card of its own: the mark over it is all the map knows of that
+  const villa = { at: moved(CITY_ORIGIN, -200, 50), base: 20, top: 30, wide: 20, house: {} };
+  names.push(
+    { id: 'villa', at: moved(CITY_ORIGIN, -204, 53), up: 9, wide: 50, name: { en: 'Villa' }, needsModel: true },
+    { id: 'perhaps', at: villa.at, up: 9, wide: 50, name: { en: 'Somewhere here' }, approximate: true },
+  );
+  selection.touch(villa);
+  land();
+  assert.equal(show.mock.calls.at(-1).arguments[0], 'villa');
+  assert.equal(selection.chosen(), 'villa');
+  const spot = moved(CITY_ORIGIN, 400, 100);
+  selection.touch({ at: spot, base: 20, top: 22, wide: 0 });
+  land();
+  const off = Math.hypot(...metresFrom(eye.at, spot));
+  assert.ok(off > 5 && off < 19, `beside the place: ${off}`);
+  assert.ok(eye.altitude > 21 && eye.altitude < 30);
 });
 
 test('expanded sheet contains focus, zooms and restores focus on Escape', async (t) => {

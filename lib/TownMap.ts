@@ -14,6 +14,7 @@ import { project } from '../cities/project.ts';
 import { gardenLevel } from './town/monuments/gardenPlan.ts';
 import { cruzGallery, cruzInterior, cruzLevel } from './town/monuments/cruzLevels.ts';
 import { Solids } from './town/solids.ts';
+import { aimAlong } from './town/aim.ts';
 import { Crew } from './town/crew.ts';
 import { groundOn, reliefOf, type LandTile, type Relief } from './town/relief.ts';
 import { GRID } from './maps/format.ts';
@@ -34,6 +35,10 @@ export { toLngLat };
 
 /** A building with a name: where the name hangs, m over the sea. */
 export type Sign = Pick<Monument, 'id' | 'trust' | 'source' | 'site'> & { at: LngLat; top: number };
+/** What one has touched: a building by its name, an ordinary house, or (neither) a place on the ground. */
+export type Touched = Pick<Volume, 'at' | 'base' | 'top' | 'wide'> & { id?: string; site?: string; house?: House; front?: number };
+/** The middle of what stands behind its front, `deep` metres. */
+const middle = (at: readonly [number, number], turn: number, deep: number) => { const a = turn * Math.PI / 180, back = deep / 2; return toLngLat(at[0] - Math.sin(a) * back, at[1] + Math.cos(a) * back); };
 /** how high a building is taken for that has no height worth the name (a court, a stair), m */
 const LEAST = 4;
 
@@ -134,9 +139,8 @@ export class TownMap extends PlaceMap {
       const drawing = import('./town/TownView.ts').then(m => m.TownView);
       const [data, drawn, ways] = await Promise.all([file(), drawing, import('./town/ways.ts')]);
       if (this.over) return;
-      const middle = (m: (typeof data.monuments)[number]) => { const a = m.turn * Math.PI / 180, back = m.size[1] / 2; return toLngLat(m.at[0] - Math.sin(a) * back, m.at[1] + Math.cos(a) * back); };
-      this.signs = data.monuments.filter((m) => m.sign != null).map((m) => ({ id: m.id, trust: m.trust, source: m.source, site: m.site, at: middle(m), top: m.floor + m.sign! }));
-      this.volumes = data.monuments.map((m) => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: middle(m), base: m.floor, top: m.floor + Math.max(LEAST, m.size[2]), wide: Math.max(m.size[0], m.size[1]), front: m.turn }));
+      this.signs = data.monuments.filter((m) => m.sign != null).map((m) => ({ id: m.id, trust: m.trust, source: m.source, site: m.site, at: middle(m.at, m.turn, m.size[1]), top: m.floor + m.sign! }));
+      this.volumes = data.monuments.map((m) => ({ id: m.id, site: m.site, trust: m.trust, source: m.source, at: middle(m.at, m.turn, m.size[1]), base: m.floor, top: m.floor + Math.max(LEAST, m.size[2]), wide: Math.max(m.size[0], m.size[1]), front: m.turn }));
       // (the old aqueduct is a wall, not a building: its name hangs over the middle of its arches; the later one has its sign on the arch of honour)
       const old = data.walls.find((w) => w.id === 'aqueduct-old');
       if (typeof old?.level === 'number' && typeof old.height === 'number') {
@@ -239,23 +243,29 @@ export class TownMap extends PlaceMap {
     return location && house ? { location, objectId: house.objectId } : null;
   }
 
-  /** The building under a point of the screen: the first one the look meets, if no hill lies in front of it. */
-  pick(x: number, y: number): Pick<Monument, 'id' | 'site'> | null {
-    const { from, fromAlt, e, n, u, east, north } = this.rayAt(x, y);
-    let near = 4000, found: Monument | null = null;
-    for (const m of this.data?.monuments ?? []) {
-      // in the building's own frame: along its front, and out of it (it lies behind its front)
-      const a = m.turn * Math.PI / 180, s = Math.sin(a), c = Math.cos(a), px = east - m.at[0], pn = north + m.at[1];
-      let t0 = 0, t1 = near;
-      for (const [p, d, lo, hi] of [[px * c - pn * s, e * c - n * s, -m.size[0] / 2, m.size[0] / 2], [px * s + pn * c, e * s + n * c, -m.size[1], 0], [fromAlt, u, m.floor - 4, m.floor + m.size[2]]]) {
-        if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) t1 = -1; continue; }
-        const q = (lo - p) / d, r = (hi - p) / d; t0 = Math.max(t0, Math.min(q, r)); t1 = Math.min(t1, Math.max(q, r));
-      }
-      if (t0 < t1 && t0 < near) { near = t0; found = m; }
+  /** What lies under a point of the screen, be it a building, an ordinary house or the bare ground, and how big it is, for whoever flies there. */
+  aim(x: number, y: number): Touched | null {
+    if (!this.solids || !this.data) return null;
+    const it = aimAlong(this.rayAt(x, y), {
+      monuments: this.data.monuments,
+      met: (x, z, altitude) => this.solids!.met(x, z, altitude),
+      ground: (x, z, above) => {
+        const at = toLngLat(x, z), land = this.groundAt(at, null), water = this.waterLevelAt(at);
+        let height = land == null ? water : water == null ? land : Math.max(land, water);
+        for (const deck of this.bridges) { const h = deck(x, z); if (h != null && above >= h && (height == null || h > height)) height = h; }
+        return height;
+      },
+    });
+    if (!it) return null;
+    const volume = it.monument && this.volumes.find((v) => v.id === it.monument!.id);
+    if (volume) return volume;
+    const house = it.house;
+    if (house) {
+      const at = middle(house.at, house.turn, house.d);
+      return { house, at, base: house.floor, top: this.topAt(at) ?? house.floor + house.floors * 3 + 3, wide: Math.max(house.w, house.d), front: house.turn };
     }
-    if (!found) return null;
-    const far = Math.max(0, near - 6), end: [number, number] = [...toLngLat(east + e * far, -north - n * far)];
-    return this.pickGround([from[0], from[1]], fromAlt, end, fromAlt + u * far) ? null : found;
+    const at = toLngLat(it.x, it.z), base = this.floorAt(at, null) ?? it.height;
+    return { at, base, top: base + 2, wide: 0 };
   }
 
   /** The land first (nine tenths of it all, a third of that already with the first of its tiles), then the town that stands on it. */

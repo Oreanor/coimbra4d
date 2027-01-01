@@ -42,20 +42,20 @@ test('the stonework changes, the bronze lion keeps its profile', () => {
   assert.ok(a.parts.has('lawn') && a.parts.has('pathSand'));
   assert.ok(!b.parts.has('lawn') && !b.parts.has('pathSand'));
   const original = a.parts.get('bronze')!.getAttribute('position');
-  const moved = b.parts.get('bronze')!.getAttribute('position');
+  const moved = b.parts.get('bronzeWarm')!.getAttribute('position');
   assert.equal(original.count, moved.count);
   assert.ok(original.count > 600);
   for (let i=0; i<original.count; i++) {
     assert.equal(original.getX(i), moved.getX(i));
     assert.equal(original.getZ(i), moved.getZ(i));
-    assert.ok(Math.abs(original.getY(i)-moved.getY(i)-.281)<.001);
+    assert.ok(Math.abs(original.getY(i)-moved.getY(i)-.474)<.001);
   }
 });
 
 test('the bronze has an upturned tail, a raised muzzle and four staggered legs', () => {
   const { parts } = draw(old,0);
   const bronze = parts.get('bronze')!;
-  const foot = new Vector3(0,1.294,-.657);
+  const foot = new Vector3(0,1.294,-.612);
   const pos = bronze.getAttribute('position'), normal = bronze.getAttribute('normal');
   const pts = Array.from({length:pos.count}, (_,i) => {
     const n = new Vector3().fromBufferAttribute(normal,i);
@@ -63,22 +63,31 @@ test('the bronze has an upturned tail, a raised muzzle and four staggered legs',
     return new Vector3().fromBufferAttribute(pos,i).sub(foot);
   });
   const legs = pts.filter(p => p.y > .31 && p.y < .44);
-  for (const [x,z] of [[-.62,-.14],[-.41,.14],[.21,-.14],[.43,.14]])
+  for (const [x,z] of [[-.62,-.066],[-.39,.162],[.23,-.066],[.38,.162]])
     assert.ok(legs.some(p => Math.hypot(p.x-x,p.z-z) < .092));
-  assert.ok(pts.some(p => p.x<-.825 && p.y>.315));
+  // The tail falls to the ground behind the far leg, its brush over the edge of the rock.
+  assert.ok(pts.some(p => p.x<-.85 && p.y<.13));
+  assert.ok(!pts.some(p => p.x<-.7 && p.y>.2));
+  // From two street views: nose, crown, withers, the level belly.
+  const near = (x: number,y: number,z: number,r: number) => pts.some(p => Math.hypot(p.x-x,p.y-y,p.z-z)<r);
+  assert.ok(near(.738,1.458,.175,.05) && near(.394,1.562,-.021,.05));
+  assert.ok(!pts.some(p => Math.abs(p.x)<.1 && p.y>1.1) && !pts.some(p => Math.abs(p.x)<.1 && p.y>.25 && p.y<.53));
+  // Thin below the hocks.
+  const shank = pts.filter(p => p.y>.2 && p.y<.28 && p.x<-.25 && p.x>-.48 && p.z>.06);
+  assert.ok(Math.max(...shank.map(p=>p.z))-Math.min(...shank.map(p=>p.z))<.08);
   // Measure the opening of the mouth in the frame of the raised head.
-  const inHead = (p: Vector3) => p.sub(new Vector3(.535,1.382,.046))
-    .applyAxisAngle(new Vector3(0,1,0),-.932).applyAxisAngle(new Vector3(1,0,0),.218);
+  const inHead = (p: Vector3) => p.sub(new Vector3(.574,1.411,.07))
+    .applyAxisAngle(new Vector3(0,1,0),-1.02).applyAxisAngle(new Vector3(1,0,0),.21).divideScalar(.74);
   const snout = pts.map(inHead);
   assert.ok(snout.some(p => p.z>.24 && p.y>0));
-  assert.ok(snout.some(p => p.z>.15 && p.y<-.205));
-  assert.ok(!snout.some(p => p.z>.162 && p.y<-.115 && p.y>-.165 && Math.abs(p.x)<.039));
+  assert.ok(snout.some(p => p.z>.13 && p.y<-.165));
+  assert.ok(!snout.some(p => p.z>.162 && p.y<-.1 && p.y>-.115 && Math.abs(p.x)<.039));
   const enamel = parts.get('bronzeWorn')!.getAttribute('position');
   const teeth = Array.from({length:enamel.count}, (_,i) =>
     inHead(new Vector3().fromBufferAttribute(enamel,i).sub(foot)));
   for (const sign of [-1,1]) {
-    assert.ok(teeth.some(p => sign*p.x>.045 && p.y<-.118 && p.z>.18));
-    assert.ok(teeth.some(p => sign*p.x>.038 && p.y>-.16 && p.z<.18));
+    assert.ok(teeth.some(p => sign*p.x>.045 && p.y<-.08 && p.z>.18));
+    assert.ok(teeth.some(p => sign*p.x>.038 && p.y>-.14 && p.y<-.12 && p.z<.18));
   }
 });
 
@@ -86,7 +95,7 @@ test('an upright open wreath crowns both shafts at every distance', () => {
   for (const m of [old, now]) for (const [detail, max] of [[0,29000],[1,3900],[2,650]] as const) {
     const { pts, parts } = draw(m,detail);
     assert.equal(parts.has('bronzeShadow'), detail === 0);
-    assert.equal(parts.has('bronzeWorn'), detail === 0);
+    assert.equal(parts.has(m === old ? 'bronzeWorn' : 'bronzeWarmWorn'), detail === 0);
     const shaft = parts.get(m === old ? 'marble' : 'limeGrey')!;
     shaft.computeBoundingBox();
     assert.ok(shaft.boundingBox!.max.y > 7);

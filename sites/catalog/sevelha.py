@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FOLDER = 'architecture/sevelha/'
-READER = FOLDER + 'tomo-i.html'
+FOLDER = '../library/coimbra/book-photos/sevelha/'
+READER = 'architecture/sevelha/tomo-i.html'
 TITLE = 'A Sé-Velha de Coimbra'
 CONTENTS = {
     3: 'Folha de rosto', 7: 'Dedicatória', 9: 'Praefatiuncula', 13: 'Epígrafes', 15: 'Exórdio',

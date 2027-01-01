@@ -31,18 +31,22 @@ test('the two crosses mark one site in consecutive snapshots, Aguiar arrives aft
   assert.ok(read('cards/monumento-joaquim-antonio-de-aguiar').of.includes(statue.id));
 });
 
-test('the quill rises from the extended right fist and the paper curves over the left', () => {
+test('the quill rises from the extended right fist and the sheet curves over the left hand', () => {
   const then=draw(statue,1934), now=draw(statue,2026);
-  assert.ok(then.has('iron') && !now.has('iron'));
+  // The iron fence of 1913 still stood in 2020; in 1934 it went round a wider bed, which is an entry of its own.
+  assert.ok(draw(item('portagem-bed-1913'),1934).has('iron') && now.has('iron'));
   const pts=now.get('bronzePatina')!.getAttribute('position');
   assert.equal(pts.count,then.get('bronze')!.getAttribute('position').count);
-  const has=(x:number,y:number,z:number) => {
-    for(let i=0;i<pts.count;i++) if (Math.hypot(pts.getX(i)-x,pts.getY(i)-y,pts.getZ(i)-z)<.035) return true;
-    return false;
-  };
-  assert.ok(has(-.704,6.783,-1.828),'quill tip');
-  assert.ok(has(.664,7.01,-1.54),'paper above the hand');
-  assert.ok(has(.33,6.66,-1.5),'hanging edge of paper');
+  let quill=0, sheet=0, crown=0;
+  for (let i=0;i<pts.count;i++) {
+    const x=pts.getX(i), y=pts.getY(i);
+    if (x<-.8) quill=Math.max(quill,y);
+    if (x>.8) sheet=Math.max(sheet,y);
+    crown=Math.max(crown,y);
+  }
+  assert.ok(quill>8.9 && quill<9.3,`quill ${quill}`);
+  assert.ok(sheet>8.9 && sheet<9.3,`sheet ${sheet}`);
+  assert.ok(crown-quill>1,`crown ${crown}`);
 });
 
 test('only the copy has the third inscription on the step below the base', () => {

@@ -71,11 +71,11 @@ export function altaStations({year,streets,monuments,houses}) {
       station('court',id+'/steps',243.1,117.9,.68);
     }
     if(id==='court-late')rect('/yard',[-31,-27,31,0],5);
-    if(id==='porta-ferrea')loop('gallery',id,[[0,2],[0,-15]].map(world),1,2,false);
+    if(id==='porta-ferrea')loop('gallery',id,[[0,2],[0,0],[-1.4,-13],[-1.4,-15]].map(world),1,2,false);
     if(id==='via-latina'){
       for(const x of [-26.6,26.4])loop('gallery',id+'/end'+x,[[x,-4.7],[x,4]].map(world),.7,1,false);
-      loop('gallery',id+'/fan',[[-2,5.8],[-2,-1.25]].map(world),.7,1,false);
-      for(const x of [-9.55,5.55])loop('gallery',id+'/flight'+x,[[-2,-1.25],[x,-1.25],[x,-4.65]].map(world),.75,1,false);
+      loop('gallery',id+'/fan',[[1.75,5.8],[1.75,-1.25]].map(world),.7,1,false);
+      for(const x of [-6.3,9.8])loop('gallery',id+'/flight'+x,[[1.75,-1.25],[x,-1.25],[x,-4.65]].map(world),.75,1,false);
     }
   }
   for(const h of houses??[]) for(const [i,ring] of h.courts.rings.entries()) {

@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPart, RoofPanel, RoofPlane } from './city.ts';
 import type { Look } from './houses.ts';
 import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
@@ -55,8 +56,7 @@ export function fanadoWing(h:House,look:Look,wing:RoofPart):Look {
 
 function lot(h:House) {
   const p=lots.get(h.seed);
-  // The street in front is fitted anew with every bake, within centimetres.
-  return p && Math.abs(h.floor-p[1])<.03 && h.floors===p[2] && JSON.stringify(h.outline)===JSON.stringify(p[3]) ? p[0] : undefined;
+  return p && onFloor(h,p[1]) && h.floors===p[2] && JSON.stringify(h.outline)===JSON.stringify(p[3]) ? p[0] : undefined;
 }
 
 export function fanadoSurvey(h:House):House {

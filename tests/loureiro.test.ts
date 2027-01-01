@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { loureiroSurvey } from '../lib/town/loureiroSurvey.ts';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
@@ -83,6 +84,16 @@ test('Loureiro shared walls retain the high and laterally exposed bays', () => {
   ] as const) assert.equal(rows(seed,k).flat().length,0);
   assert.deepEqual(rows(677454327,2).map(r=>r.length),[0,0,0,3]);
   const end=rows(1564685402,4);
-  assert.deepEqual(end.map(r=>r.length),[0,2,4]);
+  // 503 ends 1.6 m short of its plot: a low shed stands there (pass-62.md).
+  assert.deepEqual(end.map(r=>r.length),[0,2,3]);
   assert.ok(end[1].every(o=>Math.abs(o.u)>2));
+});
+
+test('Loureiro 503 keeps its west wing, lantern and yard shed',()=>{
+  const h=loureiroSurvey(bySeed(1564685402));
+  const [house,shed]=h.lidar!.parts!;
+  assert.equal(house.groups!.length,5);
+  assert.equal(house.caps!.filter(c=>c.finish==='slate').length,1);
+  assert.equal(house.caps!.filter(c=>c.dormer).length,3);
+  assert.ok(shed.eaves<house.eaves-7);
 });

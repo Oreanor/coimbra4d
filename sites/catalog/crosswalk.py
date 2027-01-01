@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv,gzip,json,sqlite3,unicodedata,re,collections
 from extract import HERE as H, DOCS as D, CACHE as C
+from moved import acquisitions
 def read(p):return json.loads(p.read_text('utf-8-sig'))
 def rows(name):
     with (H/name).open(encoding='utf-8-sig',newline='') as f:
@@ -89,6 +90,7 @@ def search(o,municipal):
     city=collections.Counter(where[i][0] for i, in db.execute("SELECT rowid FROM pages WHERE pages MATCH 'body : (coimbra OR aeminium OR eminium OR qulumriya)'") if i in where)
     tsv('city-pages.tsv','pdf pages',sorted(city.items()))
     evidence=[];coverage=[]
+    delivered={x['file'] for x in acquisitions() if x['added']}
     estate={x['id'] for x in read(D/'coimbra-timeline/cards/list-estates.json')}
     for x in o:
         slug=x['id']
@@ -103,7 +105,7 @@ def search(o,municipal):
                     docs[path].append(p)
         for k,p in sorted(docs.items()):
             evidence.append([slug,k,len(p),','.join(str(v) for v in sorted(p))])
-        new=sum('/collections/' in k for k in docs)
+        new=sum(k in delivered for k in docs)
         coverage.append([slug,x['pt'],x['kind'],x['status'],x['weight'],x['pictures'],x['cites'],len(docs),new,','.join(inventory),' | '.join(phrases)])
     db.close()
     cols='id object kind status priority images cites pdf_matches new_pdf_matches cmc_candidates queries'

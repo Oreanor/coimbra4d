@@ -395,11 +395,11 @@
   "sources": [
    {
     "what": "",
-    "path": "library/coimbra/plans/images/coimbra/1873-1874-goullard-town-plan-upper-town-coimbra-46.png",
-    "note": "план с контуром башни (на деле 1934 или позже)",
+    "path": "library/coimbra/plans/images/coimbra/1960-ascensao-town-plan-upper-town-coimbra-46.png",
+    "note": "план с контуром башни (план 1960 года)",
     "address": "https://ibercarto.ign.es/resources/documentos/encuentros/08/tratamento-e-difusao-da-cartografia-historica-na-camara-municipal-de-coimbra.pdf",
     "free": "ask",
-    "year": 1873
+    "year": 1960
    },
    {
     "what": "",
@@ -3369,7 +3369,7 @@
   ],
   "may": "Большие круглые окна между дорическими пилястрами, фриз с триглифами, балюстрада с урнами, портик из четырёх колонн. С 1890 аттик с надписью и тремя обелисками; до того без фронтона.",
   "plain": "Ничего.",
-  "wrong": "Два состояния (до 1890 и после) одной записью: разделить.",
+  "wrong": "Два состояния (до 1890 и после) одной записью: разделить. Проект большой трубы не построен (Pires 2006, PDF 17), в модель не добавлять.",
   "batch": "E",
   "group": "laboratorio-chimico"
  },
@@ -8645,7 +8645,7 @@
   ],
   "may": "Восьмигранник на чугунных столбах под шатром.",
   "plain": "Узор решётки, если его не видно.",
-  "wrong": "Снимка эстрады в описи нет: сверить не с чем.",
+  "wrong": "Исправлено 31.12.2026: фото 2007 года, LiDAR и место до 1934 года в досье bandstand.md.",
   "batch": "M",
   "group": "bandstand"
  },

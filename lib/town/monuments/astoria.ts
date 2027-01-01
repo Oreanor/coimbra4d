@@ -1,6 +1,8 @@
 import { arcPoints, strip, turned, type Opening } from '../../../src/world3d/landmarks/parts.ts';
 import type { MeshKit, V3 } from '../../../src/world3d/landmarks/meshKit.ts';
 import type { Builder } from '../build.ts';
+import { astoriaCast } from './astoriaCast.ts';
+import { mould } from './bronze.ts';
 import { rim, upright } from '../glazing.ts';
 import { facade, ledge, shaped, round, v3, type Detail, type Facade } from './modernParts.ts';
 
@@ -198,31 +200,26 @@ function letter(f: Facade, c: string, u: number, y: number, wide: number, high: 
   }
 }
 
-/** A tapering limb from one point to another. */
-function limb(kit: MeshKit, a: V3, b: V3, ra: number, rb: number, n = 6) {
-  const t = b.clone().sub(a).normalize(), p = (Math.abs(t.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0)).cross(t).normalize(), q = t.clone().cross(p), at = (o: V3, r: number, k: number) => o.clone().addScaledVector(p, Math.cos(k / n * Math.PI * 2) * r).addScaledVector(q, Math.sin(k / n * Math.PI * 2) * r);
-  for (let k = 0; k < n; k++) { const m = p.clone().multiplyScalar(Math.cos((k + 0.5) / n * Math.PI * 2)).addScaledVector(q, Math.sin((k + 0.5) / n * Math.PI * 2)); kit.quad(at(a, ra, k), at(a, ra, k + 1), at(b, rb, k + 1), at(b, rb, k), m); kit.tri(at(b, rb, k), at(b, rb, k + 1), b, t); }
-}
 /** The winged figure before the dome, the badge of the insurers A Nacional: a bronze after Alberto Nunes's Genius of Independence on the Restauradores in Lisbon,
- * a youth who breaks his chains and carries the flag (R. Anacleto, quoted in data/cards/hotel-astoria.json); its bearing off portugal-905 (1958). */
-function winged(f: Facade, y: number, detail: Detail) {
-  if (detail === 2) return;
-  const { kit, at } = f, near = detail === 0, n = near ? 9 : 5, o = at(0, 0, 0);
-  kit.material = 'bronze';
-  turned(kit, o.x, o.z, [[0.4, y], [0.4, y + 0.1]], n);
-  turned(kit, o.x, o.z, near ? [[0.36, y + 0.1], [0.3, y + 0.35], [0.26, y + 0.9], [0.29, y + 1.25], [0.2, y + 1.5], [0.26, y + 1.85], [0.24, y + 2.02], [0.09, y + 2.12], [0.08, y + 2.2]] : [[0.34, y + 0.1], [0.27, y + 1.2], [0.22, y + 2], [0.08, y + 2.15]], n);
-  turned(kit, o.x, o.z, near ? [[0.05, y + 2.18], [0.13, y + 2.26], [0.15, y + 2.38], [0.12, y + 2.5], [0, y + 2.56]] : [[0.08, y + 2.15], [0.14, y + 2.36], [0, y + 2.55]], n);
-  limb(kit, at(-0.22, y + 1.98, 0), at(-0.4, y + 2.42, 0.12), 0.09, 0.07, n - 3); limb(kit, at(-0.4, y + 2.42, 0.12), at(-0.42, y + 2.88, 0.16), 0.07, 0.05, n - 3);
-  if (near) for (const [a, b] of [[[-0.42, 2.86], [-0.2, 2.62]], [[-0.2, 2.62], [-0.12, 2.36]]]) limb(kit, at(a[0], y + a[1], 0.2), at(b[0], y + b[1], 0.24), 0.03, 0.03, 4); // (the broken chain)
-  limb(kit, at(0.22, y + 1.96, 0), at(0.42, y + 1.55, 0.14), 0.09, 0.07, n - 3); limb(kit, at(0.42, y + 1.55, 0.14), at(0.38, y + 1.3, 0.34), 0.07, 0.05, n - 3);
-  limb(kit, at(0.2, y + 2.1, 0.3), at(1.19, y + 0.79, 0.34), 0.035, 0.035, 4);
-  if (near) for (const [a, b, c] of [[[-0.2, 1.2], [-0.48, 1.25], [-0.42, 0.55]], [[-0.2, 1.2], [-0.42, 0.55], [-0.22, 0.35]]]) for (const d of [-0.1, -0.14]) kit.tri(at(a[0], y + a[1], d), at(b[0], y + b[1], d), at(c[0], y + c[1], d), f.out.clone().multiplyScalar(d > -0.12 ? 1 : -1)); // (the cloth behind it)
-  // the wings: feathers long at the tip, short at the back
-  for (const s of [-1, 1]) {
-    const root = [0.08, 1.92] as const, tips = near ? [[0.3, 2.12], [0.7, 2.3], [1.12, 2.46], [1.06, 2.24], [0.94, 2.12], [0.88, 1.94], [0.74, 1.84], [0.66, 1.68], [0.5, 1.58], [0.4, 1.46], [0.18, 1.4]] : [[0.5, 2.2], [1.12, 2.46], [0.7, 1.75], [0.18, 1.4]], p = ([a, b]: readonly number[], d: number) => at(s * a, y + b, -0.16 - Math.abs(a) * 0.22 + d);
-    for (let i = 0; i + 1 < tips.length; i++) { for (const d of [0.04, -0.04]) kit.tri(p(root, d), p(tips[i], d), p(tips[i + 1], d), f.out.clone().multiplyScalar(d)); if (near) kit.quad(p(tips[i], -0.04), p(tips[i + 1], -0.04), p(tips[i + 1], 0.04), p(tips[i], 0.04), p(tips[i], 0).add(p(tips[i + 1], 0)).multiplyScalar(0.5).sub(p([0.6, 2], 0))); }
-  }
+ * a youth who breaks his chains and carries the flag (R. Anacleto, quoted in data/cards/hotel-astoria.json). 2.2 m to the crown of his head; carved by
+ * scripts/town/astoria-genius.py off the photographs of 1925-1958, see dossiers/astoria-genius.md. Here his mass from across the street; at hand he is astoriaGenius. */
+function winged(f: Facade, y: number) {
+  const { kit, at } = f; kit.material = 'bronze';
+  const o = at(0.02, 0, 0);
+  turned(kit, o.x, o.z, [[0.3, y], [0.25, y + 1.1], [0.22, y + 1.7], [0.1, y + 1.84], [0.15, y + 2.06], [0, y + 2.26]], 5);
+  for (const s of [-1, 1]) kit.quad(at(s * 0.1, y + 1.8, -0.1), at(s * 1, y + 2.38, -0.9), at(s * 0.6, y + 1.5, -0.8), at(s * 0.2, y + 1.2, -0.3), f.out);
+  kit.quad(at(-0.17, y + 1.8, 0.05), at(-0.06, y + 1.8, 0.05), at(-0.2, y + 2.55, 0.42), at(-0.3, y + 2.55, 0.42), f.out); kit.quad(at(-0.1, y + 2.5, -0.1), at(0, y + 2.56, -0.1), at(1.09, y + 0.6, 0.02), at(1.05, y + 0.56, 0.02), f.out);
 }
+let genius: ReturnType<typeof mould>[] | undefined;
+/** Where he stands: how far before the axis of the tower in the bay of its middle window, the top of the pedestal, and how many times the size of a man. */
+export const GENIUS = { bay: EYES[1], out: 3.9, top: 22.5, size: 1.254, until: 2002 } as const;
+/** astoriaGenius: the bronze itself, in the frame of the hotel, at hand only. */
+const astoriaGenius: Builder = (kit, _it, _ground, detail) => {
+  if (detail) return;
+  const a = GENIUS.bay * DEG, [c, s] = [Math.cos(a), Math.sin(a)], f = facade(kit, TX + c * GENIUS.out, TZ + s * GENIUS.out, c, s), k = GENIUS.size;
+  kit.material = 'bronze';
+  for (const { vertices, indices } of genius ??= [mould(astoriaCast.genius), mould(astoriaCast.wings)]) kit.smoothSurface(vertices.map((v) => f.at(v.x * k, GENIUS.top + v.y * k, v.z * k)), indices);
+};
 
 /** The dome's radius at a height: it stands steep on the drum and closes round. */
 const domeAt = (y: number) => { const t = Math.min(1, Math.max(0, (y - 21.4) / 4.9)); return 1.02 + (3.62 - 1.02) * Math.pow(Math.max(0, 1 - t ** 2.15), 0.62); };
@@ -301,7 +298,7 @@ function tower(kit: MeshKit, foot: number, detail: Detail, year: number) {
   if (detail < 2) ring(DRUM, 21.4, 0.02, -0.3, TR - 0.12, ...whole);
   if (near) for (let k = 0; k < 40; k++) on(k * 9, TR - 0.24).block(-0.14, 0.14, 21.4, 21.54, -0.14, 0.13);
 
-  // ---- the dome: ten ribs, an eye in each field but the one where the figure stands ----
+  // ---- the dome: ten ribs, a round window in every other field, the figure before one between ----
   const n = [40, 20, 10][detail], m = [12, 5, 3][detail], line = Array.from({ length: m + 1 }, (_, i): [number, number] => { const y = 21.4 + 4.9 * Math.sin(i / m * Math.PI / 2); return [domeAt(y), y]; });
   kit.material = year < 1935 ? 'stoneOld' : 'stoneDark'; // (light on the pictures of the twenties, dark between its ribs since the war)
   turned(kit, TX, TZ, [[3.62, DRUM], ...line], n, (EYES[1] + 18) * DEG);
@@ -310,7 +307,8 @@ function tower(kit: MeshKit, foot: number, detail: Detail, year: number) {
     const a = (EYES[1] + 18 + k * 36) * DEG, c = Math.cos(a), s = Math.sin(a), p = ([r, y]: [number, number], w: number, o: number) => v3(TX + c * (r + o) - s * w, y + o * 0.35, TZ + s * (r + o) + c * w);
     for (let i = 0; i < m; i++) { const [q, t] = [line[i], line[i + 1]], w0 = 0.17 - 0.07 * i / m, w1 = 0.17 - 0.07 * (i + 1) / m, o = 0.09; kit.quad(p(q, -w0, o), p(q, w0, o), p(t, w1, o), p(t, -w1, o), v3(c, 0.4, s)); if (near) for (const g of [-1, 1]) kit.quad(p(q, g * w0, -0.05), p(q, g * w0, o), p(t, g * w1, o), p(t, g * w1, -0.05), v3(-s * g, 0, c * g)); }
   }
-  if (detail < 2) for (let k = 1; k < 10; k++) {
+  // five round windows, one in every other bay: coimbra-81, portugal-373 and makers-51 show the plain bays between them
+  if (detail < 2) for (let k = 1; k < 10; k += 2) {
     const y = 23.95, f = on(EYES[1] + k * 36, domeAt(y) + 0.2), R = 0.32;
     kit.material = 'stone';
     if (!near) { f.block(-0.4, 0.4, y - 0.5, y + 0.6, -0.8, 0.02); kit.material = 'dark'; f.panel(-0.24, 0.24, y - 0.24, y + 0.24, 0.05); continue; }
@@ -322,19 +320,20 @@ function tower(kit: MeshKit, foot: number, detail: Detail, year: number) {
   }
   // the pedestal between two scrolls, and the figure on it: on the pictures from 1925 to 1958, gone from Street View of 2014; lost in the works of 2002, R. Anacleto supposes (portugal-373 of 1967 does not tell: from there the dome hides it)
   {
-    const f = on(EYES[1], 3.35);
+    const f = on(EYES[1], 4.05), TOP = GENIUS.top;
     kit.material = 'stone';
     if (near) {
-      shaped(f, 0, [[0.62, DRUM], [0.62, 21.3], [0.5, 21.45], [0.46, 22.3], [0.6, 22.45], [0.68, 22.8], [0.68, 23]], -1.1, 0.28); boss(f, 0, 22.62, 0.24, 0.16, 0.1, 6, 0.28);
+      shaped(f, 0, [[0.62, DRUM], [0.62, 21.25], [0.48, 21.35], [0.45, 21.85], [0.52, 21.95], [0.54, 22.14], [0.62, 22.2], [0.62, 22.36], [0.48, 22.37], [0.48, TOP]], -1.8, 0.28); boss(f, 0, 22.05, 0.2, 0.14, 0.1, 12, 0.28);
+      for (const s of [-1, 1]) f.block(s * 0.46 - 0.1, s * 0.46 + 0.1, 21.92, 22.2, 0.28, 0.36);
       // a broken gable at its foot: each half rises in a quarter round and rolls up beside it
       for (const s of [-1, 1]) {
         const p = (k: number, t: number, d: number) => { const a = k / 7 * Math.PI / 2; return f.at(s * (0.72 + Math.cos(a) * (0.68 - t)), DRUM + Math.sin(a) * (0.92 - t), d); }, o = f.at(s * 0.72, DRUM, 0);
         for (let k = 0; k < 7; k++) { const m = p(k + 0.5, 0, 0).sub(o); kit.quad(p(k, 0, 0.3), p(k + 1, 0, 0.3), p(k + 1, 0.2, 0.3), p(k, 0.2, 0.3), f.out); kit.quad(p(k, 0, -1), p(k + 1, 0, -1), p(k + 1, 0, 0.3), p(k, 0, 0.3), m); kit.quad(p(k, 0.2, -1), p(k + 1, 0.2, -1), p(k + 1, 0.2, 0.3), p(k, 0.2, 0.3), m.clone().negate()); }
-        boss(f, s * 0.68, DRUM + 0.8, 0.17, 0.17, 0.12, 8, 0.3);
+        boss(f, s * 0.68, DRUM + 0.8, 0.17, 0.17, 0.12, 14, 0.3);
       }
     }
-    else if (detail === 1) f.block(-0.7, 0.7, DRUM, 23, -1.1, 0.28);
-    if (year < 2002) winged(on(EYES[1], 3.28), 23, detail);
+    else if (detail === 1) f.block(-0.58, 0.58, DRUM, TOP, -1.8, 0.28);
+    if (year < GENIUS.until && detail === 1) winged(on(GENIUS.bay, GENIUS.out), TOP);
   }
   // the lantern: a ring of scrolls round a dark core, a crown, a bulb
   const L = 26.3, sides = [16, 8, 5][detail];
@@ -546,4 +545,4 @@ export const astoria: Builder = (kit, _it, ground, detail, year) => {
   if (year < 1950) terrace(kit, ground, detail);
 };
 
-export const ASTORIA_KINDS: Record<string, Builder> = { astoria };
+export const ASTORIA_KINDS: Record<string, Builder> = { astoria, astoriaGenius };

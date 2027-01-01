@@ -4,18 +4,29 @@
 import { readFileSync } from 'node:fs';
 import { doorOf } from '../../lib/town/houses.ts';
 import { drawnGround } from './ground.mjs';
-import { fitted, throughPortagem } from './widths.mjs';
+import { fitted, footOf, throughPortagem } from './widths.mjs';
 import { detailStreets } from './details1500.mjs';
 import { sampleWalls } from './medievalWalls.mjs';
+import { overlapsPlot } from './earlyPlots.mjs';
 
 export const calcada = JSON.parse(readFileSync(new URL('../../data/calcada-1500.json', import.meta.url), 'utf8'));
 const rear = new Map(calcada.rear.map(h => [h.seed, h]));
+// (the reviewed plots keep their place: data/plots-1500.json)
+const firm = new Set(JSON.parse(readFileSync(new URL('../../data/plots-1500.json', import.meta.url), 'utf8')).houses.map(h => h.seed));
 const added = new Set(calcada.frontages.map(h => h.seed));
 // The 1532 Tombo locates the properties relative to one another. Keep the
 // earlier matched plots available for the archived comparison with 1185.
 export const coruche = JSON.parse(readFileSync(new URL('../../data/coruche-1500.json', import.meta.url), 'utf8'));
 const changes = new Map(coruche.adjustments.map(item=>[item.seed,item]));
 for (const h of coruche.frontages) added.add(h.seed);
+// The four houses of 1532 between the meat hall and the Calçada. Their long plots took in the yard behind the hall; all burnt in 1810.
+export const praca = JSON.parse(readFileSync(new URL('../../data/praca-1532.json', import.meta.url), 'utf8'));
+const behind = new Set([...praca.lots, ...praca.before1570].map((h) => h.seed));
+function behindHall(houses, year, ground) {
+  if (year < praca.from || year >= praca.to) return houses;
+  const drawn = drawnGround(ground);
+  return [...houses.filter((h) => !behind.has(h.seed)), ...praca.lots.map((lot) => frontage({ open: [2], ...lot }, ground, drawn))];
+}
 
 function onCoruche(h, ground, drawn) {
   const change = changes.get(h.seed);
@@ -115,7 +126,9 @@ export function calcadaHouses(houses, year, ground) {
   // A backward pass may bring a rectangular house from 1570 into the gap
   // across from the gate. The trapezoid fitted to both neighbouring plots
   // replaces it. The 1185 survey found no exact match for that older lot.
-  const row = houses.filter(h => h.seed !== 1024903721 && !added.has(h.seed))
+  // So do the other made-up plots on the ground of a front of 1532.
+  const fronts = [...calcada.frontages, ...coruche.frontages].map(lot => lot.outline);
+  const row = houses.filter(h => !added.has(h.seed) && (firm.has(h.seed) || !fronts.some(ring => overlapsPlot(ring, footOf(h)))))
     .map(h => atBarbican(h, drawn));
   const infill = [
     ...calcada.frontages.map(lot=>frontage(lot,ground,drawn)),
@@ -142,13 +155,16 @@ export function calcadaStreets(streets, year) {
 // Do not use the reconstructed stair opening as evidence for older lots.
 export function priorMarketRow(town) {
   if (town?.year !== 1570) return town;
-  return { ...town, houses:town.houses.map(h=>{
+  // (the hall of 1511 and the plots cut for it say nothing of the row before)
+  const houses = town.houses.some(h=>h.seed===praca.lots[0].seed) ? [...town.houses.filter(h=>!behind.has(h.seed)),...praca.before1570] : town.houses;
+  return { ...town, houses:houses.map(h=>{
     const f = coruche.market1570.find(p=>p.seed===h.seed);
     return f ? { ...h,...f.before } : h;
   }) };
 }
 
 export function marketHouses(houses, year, ground) {
+  houses = behindHall(houses, year, ground);
   if (year !== 1570) return calcadaHouses(houses,year,ground);
   // Two wider properties occupy the same interval on the later plan.
   const drawn = drawnGround(ground);

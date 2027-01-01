@@ -1,4 +1,5 @@
 // A picture of triangles without a browser: flat colours, a sun, a depth buffer. For looking at what is built (scripts/town/look.mjs).
+import './turn.mjs';
 import sharp from 'sharp';
 
 const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((c) => c / l); };

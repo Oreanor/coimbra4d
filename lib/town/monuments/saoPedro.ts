@@ -1,6 +1,7 @@
 import { steepRoof } from '../../../src/world3d/landmarks/gothic.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
-import { pedroAxis, pedroBase, pedroStep } from './portalSites.ts';
+import { bent } from './portaFerreaFrame.ts';
+import { pedroAxis, pedroBase, pedroGrow, pedroStep, pedroUp } from './portalSites.ts';
 import {
   PLAIN, facade, finial, footOf, front, ledge, pilaster, portal, scroll, shaped, steps, v3, window, wing,
   type Box, type Detail, type Facade, type Ground, type MeshKit, type Row,
@@ -10,9 +11,13 @@ import {
 // SIPA DES.00041345, 358, 359, 40843 and the detail of the moved door, 41306.
 const range: Box = [32.4, -77.4, 45.9, 2.6];
 const corner: Box = [32.4, -114, 47.4, -87.6];
-const top = 11.6;
+const top = 11.9;
 const high = window(7.5, 2.72, .68, { bars: [4, 5], rail: true, head: 'ledge' });
 
+/** A pilaster that keeps its sides at middle distance: these stand at open corners. */
+function post(f: Facade, u: number, w: number, y0: number, y1: number, d: number, detail: Detail) {
+  if (detail === 1) f.block(u - w, u + w, y0, y1, 0, d); else pilaster(f, u, w, y0, y1, d, detail);
+}
 function bands(f: Facade, a: number, b: number, h: number, detail: Detail) {
   if (detail === 2) return;
   f.kit.material = 'stone';
@@ -42,7 +47,7 @@ function streetSide(kit: MeshKit, land: Ground, detail: Detail, year: number) {
   ledge(f, -2.6, 77.4, top - .38, top, .26, detail);
   if (late) {
     ledge(f, -2.6, 77.4, 7.25, 7.48, .2, detail);
-    for (const u of [-2, 70.7, 76.9]) pilaster(f, u, .4, land(46.1, -u) - .3, top - .32, .16, detail);
+    for (const u of [-2, 70.7, 76.9]) post(f, u, .4, land(46.1, -u) - .3, top - .32, .16, detail);
   }
   if (year >= 1860) {
     portal(f, { u: 74, half: .92, top: 3.1, beam: 3.7, columns: 0 }, 'stone', detail);
@@ -72,7 +77,14 @@ function courtSide(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, yea
     portal(f, { u, y0: yard(32, u) + .1, half: .73, top: 2.28, beam: 2.8, columns: 0, gable: 'none' }, 'stone', detail);
   }
   if (!moved) return;
-  const u = pedroAxis, y = pedroBase;
+  kit.material = 'stone';
+  steps(f, pedroAxis, 3.05, pedroBase, yard, detail, { landing: .9, rise: .15 });
+  bent(f, { u: (v) => pedroAxis + (v - pedroAxis) * pedroGrow, y: pedroUp, d: (v) => v * 1.1 }, (g) => pedroDoor(g, detail));
+}
+
+/** The portal of the college, moved to the court. It grows on its place, see pedroGrow. */
+function pedroDoor(f: Facade, detail: Detail) {
+  const { kit } = f, u = pedroAxis, y = pedroBase;
   // DES.00041306. Four panels per leaf. The flanking figures stand on
   // separate plinths in front of the jambs. Two seated figures above.
   const step = pedroStep, h = y + 7 * step;
@@ -80,7 +92,6 @@ function courtSide(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, yea
   const lintel = at(3.75), cornice = at(4.79);
   portal(f, { u, y0: y, half: .92, top: lintel, beam: at(4.35), columns: 0, out: .28, gable: 'none' }, 'stone', detail);
   kit.material = 'stone';
-  steps(f, u, 2.67, y, yard, detail, { landing: .82, rise: .15 });
   f.block(u - 2.06, u + 2.06, at(4.07), at(4.62), 0, .54);
   ledge(f, u - 2.22, u + 2.22, at(4.61), cornice, .74, detail);
   shaped(f, u, [...scroll(1.7, .74, cornice, at(5.62), 5), [.74, at(6.39)], [.44, at(6.52)], [.14, h]], 0, .36);
@@ -94,7 +105,7 @@ function courtSide(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, yea
       shaped(f, u + s * 1.57, [[.29, cornice], [.186, at(5.96)], [.093, at(6.26)]], 0, .53);
       continue;
     }
-    pilaster(f, b, .115, cornice, at(6.34), .5, detail);
+    post(f, b, .115, cornice, at(6.34), .5, detail);
     f.block(b - .42, b + .42, at(6.29), at(6.43), 0, .62);
   }
   kit.material = 'stoneOld';
@@ -123,10 +134,23 @@ function courtSide(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, yea
   }
 }
 
-function pavilion(kit: MeshKit, land: Ground, detail: Detail) {
-  const low = footOf(land, corner), h = 12.8;
-  wing(kit, { box: corner, eaves: h, rise: 3.6, hide: 'rl', cellar: false,
+export function pavilion(kit: MeshKit, land: Ground, detail: Detail) {
+  const low = footOf(land, corner), h = 12.5;
+  wing(kit, { box: corner, eaves: h, rise: 0, roof: 'none', hide: 'rl', cellar: false,
     faces: { b: [window(.9, 1.55), window(4.05, 1.85), high] }, step: 4.2 }, land, detail);
+  // The laser of 2024 shows two roofs side by side with a valley between them, the one towards the street a little higher.
+  kit.material = 'tile';
+  for (const [x0, r, x1, a, y, b, end] of [[31.95, 37.1, 39.75, h, 15.4, 14.05, -104.5], [38.75, 42.8, 47.85, 13.44, 15.9, h, -114.45]]) {
+    const z = [end, end + 4.2, -91.4, -87.15], q = (x: number, t: number, i: number) => v3(x, t, z[i]);
+    kit.quad(q(x0, a, 0), q(r, y, 1), q(r, y, 2), q(x0, a, 3), v3(-1, 2, 0));
+    kit.quad(q(x1, b, 0), q(r, y, 1), q(r, y, 2), q(x1, b, 3), v3(1, 2, 0));
+    for (const [i, j, s] of [[0, 1, -1], [3, 2, 1]]) { kit.tri(q(x0, a, i), q(r, y, j), q(x1, b, i), v3(0, 2, s)); }
+  }
+  // The foot of that valley, down to the lower roof that meets it from the west, and the bit of wall under its north end.
+  kit.quad(v3(38.75, 11.9, -114.45), v3(38.75, 13.44, -114.45), v3(38.75, 13.44, -103.5), v3(38.75, 11.9, -103.5), v3(-1, 0, 0));
+  kit.tri(v3(38.75, h, -114.45), v3(38.75, 13.44, -114.45), v3(47.85, h, -114.45), v3(0, 0, -1));
+  // Over the head of its walls, where the lower roof of the range beside it comes in.
+  kit.quad(v3(32.4, h - .02, -114), v3(39.75, h - .02, -114), v3(39.75, h - .02, -112.8), v3(32.4, h - .02, -112.8), v3(0, 1, 0));
   // A single bay under each spire frames the four middle bays.
   const street = facade(kit, 47.4, 0, 1, 0), yard = facade(kit, 32.4, 0, -1, 0);
   const rows = [window(.85, 1.53, .62, { bars: [3, 3] }), window(4.08, 1.8, .68), { ...high, t: 10.48 }];
@@ -138,29 +162,33 @@ function pavilion(kit: MeshKit, land: Ground, detail: Detail) {
   front(yard, -100.4, -87.6, low, h, [window(1, .46, .65), rows[1], high], PLAIN, detail, { n: 4, far: 2, cellar: false });
   bands(yard, -100.4, -87.6, h, detail);
   kit.material = 'stone';
-  for (const u of [88.1, 93, 108.6, 113.5]) pilaster(street, u, .43, -.4, h - .36, .18, detail);
-  for (const z of [-111.6, -90]) {
-    kit.material = 'white'; kit.box(45, z, 12.6, 14, 2.4, 2.4);
-    if (detail < 2) { kit.material = 'stone'; turned(kit, 45, z, [[3.35, 13.75], [3.7, 14]], 4, Math.PI / 4); }
-    kit.material = 'tile'; turned(kit, 45, z, [[3.7, 14], [0, 18.6]], 4, Math.PI / 4);
-    kit.material = 'stone'; finial(kit, 45, z, 18.2, 1.6, detail);
+  for (const u of [88.1, 93, 108.6, 113.5]) post(street, u, .43, -.4, h - .36, .18, detail);
+  for (const z of [-109.4, -90.2]) {
+    kit.material = 'white'; kit.box(42.9, z, 12.6, 14, 2.4, 2.4, [false, false]);
+    if (detail < 2) { kit.material = 'stone'; turned(kit, 42.9, z, [[3.35, 13.75], [3.7, 14]], 4, Math.PI / 4); }
+    kit.material = 'tile'; turned(kit, 42.9, z, [[3.7, 14], [0, 18.6]], 4, Math.PI / 4);
+    if (detail < 2) { kit.material = 'stone'; finial(kit, 42.9, z, 18.2, 1.6, detail); }
   }
 }
 
-export function saoPedro(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, year: number) {
-  wing(kit, { box: range, eaves: top, rise: 3, roof: 'none', hide: 'lr', cellar: false,
+export function lawRange(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, year: number) {
+  wing(kit, { box: range, eaves: top, rise: 2.85, roof: 'none', hide: 'lr', cellar: false,
     faces: { f: [window(8.2, 1.82, .62, { head: 'ledge' })] }, step: 7 }, land, detail);
   streetSide(kit, land, detail, year);
   courtSide(kit, land, yard, detail, year);
   // The ridge continues across the gate. There is only one hip, at
   // the river end. Match the gate roof exactly at the shared edge.
   kit.material = 'tile';
-  steepRoof(kit, 31.95, -77.4, 46.35, 3.05, top, top + 3, 'z', [0, 7.2]);
+  steepRoof(kit, 31.95, -77.4, 46.35, 3.05, top, 14.75, 'z', [0, 7.2]);
   kit.material = 'white';
-  kit.tri(v3(32.4, top, -77.4), v3(45.9, top, -77.4), v3(39.15, top + 3, -77.4), v3(0, 0, -1));
+  kit.tri(v3(32.4, top, -77.4), v3(45.9, top, -77.4), v3(39.15, 14.75, -77.4), v3(0, 0, -1));
   if (!detail) {
     kit.material = 'stone';
     kit.quad(v3(31.95, top, -77.4), v3(46.35, top, -77.4), v3(46.35, top, 3.05), v3(31.95, top, 3.05), v3(0, -1, 0));
   }
+}
+/** Both parts in the straight frame, as the measured fronts have them. */
+export function saoPedro(kit: MeshKit, land: Ground, yard: Ground, detail: Detail, year: number) {
+  lawRange(kit, land, yard, detail, year);
   pavilion(kit, land, detail);
 }

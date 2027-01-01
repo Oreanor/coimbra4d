@@ -1,29 +1,38 @@
 // One heavy job at a time for every chat on this machine: builds, whole test runs, checks of all houses.
 //   node scripts/heavy.mjs [--need=2] [--each=1] [--most=4] [--light=--check,--files] -- npm run build:raw
 //   node scripts/heavy.mjs --status
-// Jobs go in the order they came. The first one waits until --need GB of memory are free, ten minutes at most, and then
+// Jobs go in the order they came. The first one waits until --need GB of memory are free, four minutes at most, and then
 // goes on with one worker. {jobs} in the command becomes the number of workers, COIMBRA_JOBS tells it to the scripts.
 // --each: GB for one worker, --most: how many at most. Tests are small, a map is not.
 // --light: with one of these words in the command there is nothing heavy to do, so it does not queue.
 // The type check of the whole project is one for all: everybody who asked for it before it began gets its answer.
-// So are the near tests: the run whose turn has come takes the files of all who wait, each of them gets the answer for its own.
+// So are the near tests: the run whose turn has come takes the files of all who wait, each of them gets the answer for its own
+// as soon as these are done. Workers are added whenever memory becomes free: a run that began with little of it does not stay slow.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
-import { availableParallelism, constants, freemem, setPriority } from 'node:os';
+import { availableParallelism, freemem } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { reach } from './imports.mjs';
 
-const GB = 1024 ** 3, WAIT = 10 * 60e3;
+// Ten minutes before 1 January 2027: with eighteen chats open the memory never came, everybody stood behind the one who waited,
+// and it went on with one worker all the same. Four, as in turn.mjs.
+const GB = 1024 ** 3, WAIT = 4 * 60e3;
 const folder = process.env.COIMBRA_QUEUE ?? 'node_modules/.cache/coimbra-heavy';
 // A job marks its file every BEAT. A file nobody marks for QUIET looks in a row is left over, even if its process number
 // now belongs to another program. Looks are counted, not hours: after the computer slept every file looks old.
 const BEAT = Number(process.env.COIMBRA_QUEUE_BEAT ?? 10e3), LOOK = BEAT / 5, QUIET = 60;
 // Jobs begun before the marks were introduced never mark theirs: an hour for them.
 const PLAIN = 1800;
+// A test takes its memory in so many milliseconds from its start.
+const SETTLED = 8e3;
 
 /** Workers for so much free memory: `each` GB for one, one gigabyte left alone, never more than `most`. */
 export const jobsFor = (free, cores = availableParallelism(), each = 1, most = 4) => Math.max(1, Math.min(most, cores - 1, Math.floor((free / GB - 1) / each)));
+
+/** Whether one more test file may start beside `running` others. `young` of them began just now and have not taken their memory yet. */
+export const roomFor = (free, running, young, cores = availableParallelism(), each = 1, most = 4) =>
+  running < 1 || running < Math.min(most, cores - 1) && free / GB - 1 - young * each >= each;
 
 /** The name of a check that is the same for everybody, or nothing. Only a check that writes no files may be shared. */
 export const common = command => /^(npx tsc|node node_modules\/typescript\/bin\/tsc)( --noEmit| -p \.){1,2}$/.test(command.join(' ')) && command.includes('--noEmit') ? 'types' : '';
@@ -120,27 +129,65 @@ function run(command, jobs, hear) {
   });
 }
 
-/** One run for its own files and those of everybody who waits. Whoever came after `began` waits for the next one. */
-async function runNear(own, name, asked, began, jobs) {
+/** One test file in a program of its own: its code, what it printed and its answer for heavy.mjs, if it has one. */
+function runFile(file, report, jobs, children) {
+  const args = [...TESTS.slice(1, -1), '--test-concurrency=1', '--test-reporter=spec', '--test-reporter-destination=stdout',
+    '--test-reporter=' + REPORTER, '--test-reporter-destination=' + report, file];
+  const child = spawn(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, COIMBRA_HEAVY: '1', COIMBRA_JOBS: String(jobs) } });
+  children.add(child);
+  let printed = '';
+  for (const from of [child.stdout, child.stderr]) from.on('data', part => { printed += part; });
+  return new Promise(done => {
+    const end = code => {
+      children.delete(child);
+      let got = null;
+      try { got = JSON.parse(readFileSync(report, 'utf8')); } catch {}
+      drop(report);
+      done({ file, code, printed, one: got && !got.unsure.length && (code !== 0) === Boolean(got.files[file]?.code) ? got.files[file] : null });
+    };
+    child.once('error', error => { printed += error.message; end(1); });
+    child.once('close', code => end(code ?? 1));
+  });
+}
+
+/** One run for its own files and those of everybody who waits. Whoever came after a file began waits for the next run of it. */
+async function runNear(own, name, asked, began, { each, most, enough }) {
   const all = outcomes(), lacks = (files, since) => { const has = tested(files, since, all); return files.filter(f => !has.has(f)); };
   const missing = lacks(own, asked);
   const others = queue().filter(r => r.name !== name && r.tests && Number(r.name.slice(0, 15)) <= began);
   const files = [...new Set([...missing, ...others.flatMap(r => lacks(r.tests, Number(r.name.slice(0, 15))))])].filter(f => missing.includes(f) || existsSync(f));
   if (others.length) console.error(`Общий прогон: файлов ${files.length}, своих ${missing.length}, вместе с ним ждали ${others.length}`);
-  const report = `${folder}/tests-${process.pid}.part`;
-  const code = await run([...TESTS, '--test-reporter=spec', '--test-reporter-destination=stdout',
-    '--test-reporter=' + REPORTER, '--test-reporter-destination=' + report, ...files], jobs);
-  let got = null;
-  try { got = JSON.parse(readFileSync(report, 'utf8')); } catch {}
-  drop(report);
-  // Stopped halfway, or its parts do not add up to its code: no answer for anybody.
-  if (stopped || !got || (code !== 0) !== (got.unsure.length > 0 || Object.values(got.files).some(f => f.code))) return code || (stopped ? 1 : 0);
-  for (const [f, one] of Object.entries(got.files)) all[f] = { began, ...one, changed: one.code ? changedSince(f, began) : [] };
+  // The long ones first, or the last of them runs alone at the end. One never run before counts as a long one.
+  const left = files.map(f => [f, all[f]?.took ?? 60e3]).sort((a, b) => b[1] - a[1]).map(([f]) => f);
+  const children = new Set(), going = new Map(), failed = new Set();
+  const stop = signal => { stopped = true; for (const child of children) child.kill(signal); };
+  for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => stop(signal));
+  const done = ({ file, printed, one }) => {
+    const { since } = going.get(file);
+    going.delete(file);
+    process.stdout.write(printed);
+    if (stopped) return;
+    if (one) { all[file] = { began: since, took: Date.now() - since, ...one, changed: one.code ? changedSince(file, since) : [] }; keep('tests', all); }
+    else failed.add(file);
+  };
+  for (let count = 0; left.length && !stopped || going.size;) {
+    const now = Date.now(), young = [...going.values()].filter(g => now - g.since < SETTLED).length;
+    // Memory did not come in time: one worker, until there is enough again.
+    if (left.length && !stopped && roomFor(enough() ? freemem() : 0, going.size, young, availableParallelism(), each, most)) {
+      const file = left.shift();
+      going.set(file, { since: now, run: runFile(file, `${folder}/tests-${process.pid}-${count++}.part`, jobsFor(freemem(), availableParallelism(), each, most), children).then(done) });
+      continue;
+    }
+    await Promise.race([...going.values()].map(g => g.run).concat(new Promise(ready => setTimeout(ready, 500))));
+  }
+  if (stopped) return 1;
+  // Files changed later in the run may be the reason too.
+  for (const f of files) if (all[f]?.code && all[f].began >= began) all[f].changed = changedSince(f, all[f].began);
   keep('tests', all);
   const known = tested(own, asked, all);
   if (known.size === own.length) return verdict(own, known);
   console.error('Без ответа: ' + own.filter(f => !known.has(f)).join(' '));
-  return code || 1;
+  return 1;
 }
 
 async function main() {
@@ -148,7 +195,7 @@ async function main() {
   const own = cut < 0 ? words : words.slice(0, cut), command = cut < 0 ? [] : words.slice(cut + 1);
   if (own.includes('--status')) {
     const rows = queue();
-    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : 'работает ') + r.what + ` · ${i ? 'в очереди' : 'идёт'} ${Math.round((Date.now() - (!i && r.began || Number(r.name.slice(0, 15)))) / 60e3)} мин` + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
+    console.log(rows.length ? rows.map((r, i) => (i ? 'ждёт     ' : r.began ? 'работает ' : 'первая, ждёт памяти ') + r.what + ` · ${i || !r.began ? 'в очереди' : 'идёт'} ${Math.round((Date.now() - (!i && r.began || Number(r.name.slice(0, 15)))) / 60e3)} мин` + (r.silent ? ' · давно без отметки, похоже, брошена' : '')).join('\n') : 'Очередь пуста');
     return 0;
   }
   if (!command.length) throw new Error('Expected a command after --');
@@ -196,12 +243,12 @@ async function main() {
     if (message.slice(0, 12) !== told) { console.error(message); told = message.slice(0, 12); }
     await new Promise(done => setTimeout(done, LOOK));
   }
-  // The child takes this over: the editor and the browser stay quick.
-  try { setPriority(constants.priority.PRIORITY_BELOW_NORMAL); } catch {}
+  // The ordinary priority: this is one job for which everybody waits. With a low one the programs outside the queue left it nothing:
+  // on 31 December 2026 a type check got one second of processor in eight minutes. Pictures and searches go lower (scripts/town/turn.mjs).
   began = Date.now();
   enter();
   const workers = freemem() >= need ? jobs() : 1;
-  if (tests) return runNear(tests, name, asked, began, workers);
+  if (tests) return runNear(tests, name, asked, began, { each, most, enough: () => freemem() >= need });
   if (!kind) return run(command, workers);
   let text = '';
   const code = await run(command, workers, part => { text += part; });

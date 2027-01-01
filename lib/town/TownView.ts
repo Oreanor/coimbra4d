@@ -298,7 +298,8 @@ export class TownView {
     }
     geometry.setAttribute('position', corners);
     geometry.setAttribute('normal', new THREE.InterleavedBufferAttribute(faces, 4, 0, true));
-    geometry.setAttribute('aPaint', new THREE.InterleavedBufferAttribute(faces, 1, 3, true));
+    // (a plain number, past 127 a negative one: paint.ts)
+    geometry.setAttribute('aPaint', new THREE.InterleavedBufferAttribute(faces, 1, 3, false));
     geometry.setAttribute('aTrust', tags);
     geometry.setIndex(order);
     if (Array.isArray(this.paint)) for (const [paint, from, count] of runs) geometry.addGroup(from, count, paint);

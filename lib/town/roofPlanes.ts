@@ -83,11 +83,16 @@ export function wallProfile(planes: readonly RoofPlane[], origin: P, p: P, q: P,
     .map(t => [t,roofHeight(planes,origin,at(t),groups)] as const);
 }
 
+/** The parts set into or onto a roof, each with its ring in the one direction the cut and the cheeks are drawn in. A plan given the other way round used to leave
+ * the roof lying over a sunken terrace and to turn the cheeks inside out. */
+export const capsOf = (model?: Pick<CompoundRoof, 'caps'>) => (model?.caps ?? []).map((cap) =>
+  cap.ring.reduce((sum, p, i) => { const q = cap.ring[(i + 1) % cap.ring.length]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? { ...cap, ring: [...cap.ring].reverse() } : cap);
+
 /** Add a branch by keeping the old face wherever ANY new pitch lies
  * below it. On the remainder the new branch wins. The pieces are convex
  * and disjoint, including at a valley or a crossing of several ridges. */
 export function compoundFaces(ring: P[], model: CompoundRoof) {
-  const { slopes, groups, caps } = model;
+  const { slopes, groups } = model, caps = capsOf(model);
   const branch = (indices: number[]) => indices.map(i=>slopes[i]);
   const origin=ring[0];
   let pieces=roofFaces(ring,branch(groups[0]));
@@ -114,7 +119,7 @@ export function compoundFaces(ring: P[], model: CompoundRoof) {
 
   // Cut the actual footprint out of the pitched roof. The vertical
   // reveals are built separately from the roof profile along each edge.
-  for (const cap of caps ?? []) {
+  for (const cap of caps) {
     const out: typeof pieces=[];
     for (const {plane,outline} of pieces) {
       // Avoid slicing distant faces on every successive dormer of a row.
@@ -135,7 +140,14 @@ export function compoundFaces(ring: P[], model: CompoundRoof) {
         if (rest.length<3) break;
       }
     }
-    if (cap.hipRise && cap.ring.length===4) {
+    if (cap.hipRise && cap.ring.length>4) {
+      // A tent over a tower of many sides: every side climbs to one point over the middle.
+      const r=cap.ring,n=r.length,top:P=[r.reduce((s,p)=>s+p[0],0)/n,r.reduce((s,p)=>s+p[1],0)/n];
+      for (const [i,p] of r.entries()) {
+        const q=r[(i+1)%n],x=q[1]-p[1],z=p[0]-q[0],f=cap.hipRise/(x*(top[0]-p[0])+z*(top[1]-p[1]));
+        out.push({outline:[p,q,top],plane:[cap.plane[0]+x*f,cap.plane[1]+z*f,cap.plane[2]+f*(x*(origin[0]-p[0])+z*(origin[1]-p[1]))]});
+      }
+    } else if (cap.hipRise && cap.ring.length===4) {
       // Use the short sides as the two triangular ends. Retain the lower
       // plane at every corner, even on an inclined long dormer.
       const length=(p:P,q:P)=>Math.hypot(p[0]-q[0],p[1]-q[1]);

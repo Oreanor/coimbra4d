@@ -1,5 +1,9 @@
 {
  "id": "capela-de-sao-romao",
+ "of": [
+  "capela-de-sao-romao-house",
+  "capela-de-sao-romao"
+ ],
  "kind": "chapel",
  "name": {
   "en": "Chapel of São Romão",
@@ -109,15 +113,15 @@
   }
  },
  "today": {
-  "year": 2017,
+  "year": 2025,
   "sure": "press",
   "src": [
    "inventario"
   ],
   "text": {
-   "en": "It still stood when a Coimbra blog photographed it in 2017. We could not find who owns the farm now or whether one may go in.",
-   "pt": "Estava ainda de pé quando um blogue de Coimbra a fotografou em 2017. Não conseguimos saber de quem é hoje a quinta nem se se pode entrar.",
-   "ru": "Она ещё стояла, когда её снял коимбрский блог в 2017 году. Чьё имение теперь и можно ли войти, мы не узнали."
+   "en": "It was whole when a Coimbra blog photographed it in 2017, and its round roof is there on the air photograph of 2025. The farm house beside it is a ruin. We could not find who owns the farm now or whether one may go in.",
+   "pt": "Estava inteira quando um blogue de Coimbra a fotografou em 2017, e o telhado redondo vê-se na fotografia aérea de 2025. A casa da quinta, ao lado, está em ruína. Não conseguimos saber de quem é hoje a quinta nem se se pode entrar.",
+   "ru": "Она была цела, когда её снял коимбрский блог в 2017 году, и её круглая крыша видна на аэроснимке 2025 года. Дом имения рядом в развалинах. Чьё имение теперь и можно ли войти, мы не узнали."
   }
  },
  "told": {
@@ -132,7 +136,7 @@
    "src": [
     "inventario"
    ],
-   "text": "Small and round, joined to a plain farm house. A simple door ending in a triangular gable, over it an oval window lying on its side. Inside, a plaster ceiling with plain mouldings and a brick arch that holds the altar. Its width is not given; the wall colour and roof (white, tiled) are our guess after the other chapels of the parish."
+   "text": "Small and round, joined to a plain farm house. A simple door ending in a triangular gable, over it an oval window lying on its side. Inside, a plaster ceiling with plain mouldings and a brick arch that holds the altar. The photograph of 2017 shows it white under a cone of tiles with a stone ball and an iron cross; by the laser of 2024 it is about 5.8 m across and 6 m high."
   }
  ],
  "open": [

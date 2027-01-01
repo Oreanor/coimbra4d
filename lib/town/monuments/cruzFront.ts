@@ -1,6 +1,8 @@
 import type { Detail, MeshKit } from '../build.ts';
-import { along, archLine, body, boss, budded, canopy, course, crocket, disc, drum, knob, leafCorbel, mould, ovalRing, palm, roll, rope, saint, shield, type Hat, type P2 } from './cruzCarving.ts';
+import { along, archLine, body, boss, budded, canopy, course, crocket, disc, drum, knob, leafCorbel, mould, ovalRing, palm, roll, rope, saint, shield, type P2 } from './cruzCarving.ts';
 import { archCurve, boxFaces, DOWN, facade, swept, turned, UP, v3, type Facade, type Hole } from './cruzKit.ts';
+import { ARCH, crownCross, GATE, gateArms, gateKey, gateStone } from './cruzArms.ts';
+import { cruzStone } from './cruzSites.ts';
 
 // The west front of Santa Cruz, 1507-31, in the frame and with the numbers of sites/coimbra-timeline/dossiers/santa-cruz-brief.md, parts 2 to 5:
 // two towers that turn from square to octagon under stone spires, a middle body with its crown, and before the yellow wall a portal of white
@@ -8,6 +10,9 @@ import { archCurve, boxFaces, DOWN, facade, swept, turned, UP, v3, type Facade, 
 
 /** What the front is made of, by year: clean and white when new, grown dark by the photographs, cleaned since. */
 export function stones(year: number) {
+  return { ...fabric(year), niche: cruzStone('virgin', year), doctor: cruzStone('jerome', year), apostle: cruzStone('peter', year) };
+}
+function fabric(year: number) {
   if (year < 1800) return { wall: 'stone', low: 'stone', course: 'stoneOld', top: 'stoneOld', white: 'marble', worn: 'marble', dark: 'stoneOld' };
   if (year < 1990) return { wall: 'stoneOld', low: 'stoneOld', course: 'stoneDark', top: 'stoneDark', white: 'limeGrey', worn: 'limeSmoke', dark: 'lichen' };
   return { wall: 'stone', low: 'dressedPale', course: 'stoneDark', top: 'stoneDark', white: 'marble', worn: 'limeCream', dark: 'lichen' };
@@ -138,10 +143,10 @@ function pier(kit: MeshKit, s: number, foot: number, near: boolean, m: ReturnTyp
   // thin shafts from the ground to the cornices
   if (near) for (const a of [0.12, 1.06, 2.08, 3.02]) { const [x, z] = at(a, 0.96); kit.material = m.white; turned(kit, x, z, [[0.13, 1.5], [0.075, 1.62], [0.075, 7.1]], 5); const [p, q] = at(a, 0.86); turned(kit, p, q, [[0.1, 7.44], [0.06, 7.55], [0.06, 10.1]], 5); }
   for (const [i, a] of three.entries()) {
-    const [x, z] = at(a, 0.86), [cx, cz] = at(a, 0.92);
-    kit.material = m.worn; leafCorbel(kit, cx, 2.66, cz, 0.3, 0.5, near);
-    // two apostles turned outwards on the south pier, the other places empty
-    if (s > 0 && i !== 1) { kit.material = m.white; saint(kit, x, 2.66, z, i ? 1.65 : 1.63, near, look(a), 'none', i ? 'book' : 'none'); }
+    // two apostles on the south pier (near at hand in cruzFigures.ts), the other places empty
+    const own = s > 0 && i !== 1 ? i ? [4.45, 2.75, 0.55] : [6.08, 2.81, 0.53] : undefined, [x, z] = own ? [own[0], own[2]] : at(a, 0.86), [cx, cz] = own ? [x, z] : at(a, 0.92);
+    kit.material = m.worn; leafCorbel(kit, cx, own?.[1] ?? 2.66, cz, 0.3, 0.5, near);
+    if (own && !near) { kit.material = m.apostle; saint(kit, x, own[1], z, 1.6, look(a)); }
     kit.material = m.dark; canopy(kit, x, 4.35, z, 0.36, 1.6, near);
   }
   if (near) for (const a of three) {
@@ -151,8 +156,8 @@ function pier(kit: MeshKit, s: number, foot: number, near: boolean, m: ReturnTyp
     roll(g, [[-0.2, 7.98], [-0.2, 8.55], [0, 8.95], [0.2, 8.55], [0.2, 7.98]], 0.09, 0, 0.08); g.block(-0.28, 0.28, 9.1, 9.17, 0, 0.06); kit.material = m.worn; g.panel(-0.16, 0.16, 7.98, 8.6, 0.012); const p = g.at(0, 0, 0.05); leafCorbel(kit, p.x, 7.98, p.z, 0.17, 0.3, true);
   }
   // the upper places: an apostle outside, an empty white niche inside
-  kit.material = m.worn; for (const a of [1.05, 2.25]) { const [x, z] = at(a, 0.72); leafCorbel(kit, x, 10.62, z, 0.38, 0.66, near); }
-  { const [x, z] = at(1.05, 0.76); kit.material = m.white; saint(kit, x, 10.62, z, s < 0 ? 1.72 : 1.76, near, look(1.05), 'none', 'book'); }
+  kit.material = m.worn; { const [x, z] = at(2.25, 0.72); leafCorbel(kit, x, 10.62, z, 0.38, 0.66, near); leafCorbel(kit, s * 5.66, 10.59, 0.7, 0.38, 0.66, near); }
+  if (!near) { kit.material = m.apostle; saint(kit, s * 5.64, 10.59, 0.72, 1.72, look(1.05)); }
   { const [x, z] = at(2.25, 0.62); kit.material = m.white; body(kit, x, z, 10.62, [[0, 0.42, 0.42], [1.8, 0.42, 0.42]], near ? 10 : 5); }
   kit.material = m.dark; for (const a of near ? [0.4, 1.1, 1.75, 2.4, 3] : [1.1, 2.2]) { const [x, z] = at(a, 0.6); canopy(kit, x, 12.4, z, 0.3, 1.0, near); }
   // the pinnacle with its balls of leaves
@@ -198,18 +203,19 @@ function portal(kit: MeshKit, foot: number, detail: Detail, m: ReturnType<typeof
   if (near) { kit.material = m.dark; for (const [u] of along([[-2.2, 0], [2.2, 0]], 0.36)) boss(P, u, 8.98, 0.13, 0.3, 0.46, Math.PI / 4); }
   kit.material = m.white; for (const u of [-2.0, -0.73, 0.73, 2.0]) { N.block(u - 0.07, u + 0.07, 9.2, 11.36, 0, 0.13); if (near) { N.block(u - 0.12, u + 0.12, 9.2, 9.6, 0, 0.18); N.block(u - 0.12, u + 0.12, 11.16, 11.34, 0, 0.17); } }
   if (near) for (const u of us) { const c = archCurve(0.55, 0.55, 10), low = P.at(u, 10.79, 0.04); c.slice(0, -1).forEach((p, i) => kit.tri(low, P.at(u + p[0], 10.78 + p[1], i % 2 ? 0.1 : 0.04), P.at(u + c[i + 1][0], 10.78 + c[i + 1][1], i % 2 ? 0.04 : 0.1), P.out)); }
-  for (const [i, hat] of (['cap', 'veil', 'cap'] as Hat[]).entries()) saint(kit, us[i], 9.21, 0.6, 1.73, near, 0, hat, i === 2 ? 'harp' : i ? 'none' : 'book');
+  // David, the Virgin and a prophet: near at hand in cruzFigures.ts, here their masses
+  if (!near) { const was = kit.material; kit.material = m.niche; for (const u of us) saint(kit, u, 9.21, 0.6, 1.73); kit.material = was; }
   window(kit, W, near, m, year);
 }
 
 /** Two doctors of the Church on their corbels, a column between them; Gregory and Ambrose on the north, Jerome and Augustine on the south. */
 function doctors(kit: MeshKit, P: Facade, s: number, near: boolean, m: ReturnType<typeof stones>) {
-  const who: [number, number, Hat][] = s < 0 ? [[-3.1, 1.86, 'tiara'], [-4.05, 1.9, 'mitre']] : [[3.1, 1.7, 'hood'], [4.05, 1.75, 'mitre']];
-  for (const [u, h, hat] of who) {
-    kit.material = m.worn; leafCorbel(kit, u, 10.56, 0.55, 0.33, 0.6, near); kit.material = m.white; saint(kit, u, 10.56, 0.58, h, near, 0, hat);
+  // the figures near at hand are in cruzFigures.ts: Gregory outside and Ambrose, Jerome and Augustine outside
+  const who: [number, number][] = s < 0 ? [[-3.085, 1.79], [-4.045, 1.77]] : [[3.03, 1.66], [4.04, 1.76]];
+  for (const [u, h] of who) {
+    kit.material = m.worn; leafCorbel(kit, u, 10.54, 0.55, 0.33, 0.6, near); if (!near) { kit.material = m.doctor; saint(kit, u, 10.54, 0.58, h); }
     if (near) { const c = archCurve(0.4, 0.4, 6), y = 12.16; kit.material = m.worn; roll(P, c.map(([a, b]): P2 => [u + a, y + b]), 0.12, 0, 0.12); kit.material = m.dark; boss(P, u, 12.85, 0.2, 0, 0.14); }
   }
-  if (s > 0 && near) { kit.material = m.white; body(kit, 3.42, 0.72, 10.56, [[0, 0.14, 0.2], [0.2, 0.15, 0.2], [0.34, 0.1, 0.12], [0.42, 0.13, 0.12], [0.52, 0.05, 0.05]], 6); }
   kit.material = m.white; const x = s * 3.55;
   turned(kit, x, 0.5, near ? [[0.02, 9.85], [0.16, 10.05], [0.2, 10.2], [0.13, 10.3], [0.13, 11.3], [0.17, 11.35], [0.13, 11.4], [0.13, 12.05], [0.2, 12.12]] : [[0.02, 9.85], [0.18, 10.15], [0.14, 10.3], [0.14, 12.1]], near ? 8 : 5);
   kit.material = m.dark; body(kit, x, 0.5, 12.05, [[0, 0.14, 0.14], [0.2, 0.26, 0.26, 0, 0.25], [0.36, 0.22, 0.22]], near ? 8 : 5); if (near) boss(P, x, 13.1, 0.2, 0, 0.14);
@@ -292,7 +298,6 @@ export function cruzFront(kit: MeshKit, foot: number, detail: Detail, year: numb
   kit.material = m.worn; P.fill({ u: 0, half: 3.6, y0: 0, spring: 4.6, rise: 3.3 }, 0.05, 5); kit.material = 'dark'; P.panel(-1.65, 1.65, 0, 4.9, 0.1); P.fill({ u: 0, half: 0.95, y0: 12.2, spring: 16, rise: 0.95 }, 0.05, 4);
 }
 
-const GATE = 2.84;
 /** The gate set before the door in 1858-61, free-standing, the same on both faces: aslant piers, a broken pediment of scrolls, angels with trumpets, two shields (brief, part 6). */
 export function cruzArch(kit: MeshKit, detail: Detail, year: number) {
   const near = detail === 0, m = stones(year), stone = year > 1990 ? 'marble' : 'limeGrey', worn = year > 1990 ? 'limeSmoke' : m.dark, n = near ? 16 : 8, faces = [1, -1].map((k) => ({ k, f: facade(kit, 0, GATE + k * 0.39, 0, k) }));
@@ -301,7 +306,7 @@ export function cruzArch(kit: MeshKit, detail: Detail, year: number) {
   if (detail === 2) {
     kit.material = stone; for (const s of [-1, 1]) for (const { f, half } of boxFaces(kit, s * 2.47 - 0.7, GATE - 0.55, s * 2.47 + 0.7, GATE + 0.55)) { f.panel(-half, half, -0.8, 6, 0); }
     for (const { f } of faces) { mould(f, { u: 0, half: 2.42, y0: 4.9, spring: 4.9, rise: 2.3 }, [[0, -0.39], [0, 0], [0.65, 0], [0.65, -0.39]], 5, 1, false); f.block(-0.5, 0.5, 7, 9.1, -0.39, -0.1); for (const s of [-1, 1]) { kit.tri(f.at(s * 3.4, 6, 0.1), f.at(s * 2.2, 6, 0.1), f.at(s * 2.5, 7.3, 0.1), f.out); f.block(s * 1.2 - 0.35, s * 1.2 + 0.35, 6.6, 8.5, -0.39, 0); } }
-    for (const s of [-1, 1]) kit.quad(v3(s * 3.4, 6, GATE - 0.5), v3(s * 3.4, 6, GATE + 0.5), v3(s * 2.5, 7.3, GATE + 0.5), v3(s * 2.5, 7.3, GATE - 0.5), v3(s, 1, 0)), kit.quad(v3(s * 1.77, 6, GATE - 0.55), v3(s * 1.77, 6, GATE + 0.55), v3(s * 3.17, 6, GATE + 0.55), v3(s * 3.17, 6, GATE - 0.55), UP);
+    for (const s of [-1, 1]) kit.quad(v3(s * 3.4, 6, GATE - 0.5), v3(s * 3.4, 6, GATE + 0.5), v3(s * 2.5, 7.3, GATE + 0.5), v3(s * 2.5, 7.3, GATE - 0.5), v3(s, 1, 0)), kit.quad(v3(s * 2.2, 6, GATE - 0.5), v3(s * 2.2, 6, GATE + 0.5), v3(s * 2.5, 7.3, GATE + 0.5), v3(s * 2.5, 7.3, GATE - 0.5), v3(-s, 0.2, 0)), kit.quad(v3(s * 1.77, 6, GATE - 0.55), v3(s * 1.77, 6, GATE + 0.55), v3(s * 3.17, 6, GATE + 0.55), v3(s * 3.17, 6, GATE - 0.55), UP);
     if (year < 1990) { kit.material = 'timber'; for (const { f } of faces) f.fill({ u: 0, half: 1.77, y0: -0.14, spring: 4.9, rise: 1.6 }, -0.35, 5); }
     return;
   }
@@ -335,26 +340,19 @@ export function cruzArch(kit: MeshKit, detail: Detail, year: number) {
     // iron ties to the portal
     kit.material = 'iron'; for (const y of [5.9, 5.0]) kit.beam(v3(s * 2.45, y, GATE - 0.6), v3(s * 2.75, y, 0.3), 0.07, 0.03, UP);
   }
-  // the arch with its band, key and soffit
-  const A: Hole = { u: 0, half: 2.425, y0: 4.9, spring: 4.9, rise: 2.3 };
+  // the arch: a cornice standing 0.27 m out, an ovolo, a fillet, two flat bands, its key and soffit
+  const A: Hole = { u: 0, half: 2.5, y0: 4.9, spring: 4.9, rise: 2.42 };
   kit.material = stone;
-  for (const { f } of faces) mould(f, A, near ? [[0, -0.4], [0, 0.06], [0.05, 0.12], [0.12, 0.1], [0.16, 0.04], [0.46, 0.02], [0.5, 0.07], [0.6, 0.05], [0.65, 0], [0.65, -0.4]] : [[0, -0.4], [0, 0.1], [0.14, 0.08], [0.18, 0.02], [0.65, 0], [0.65, -0.4]], n, 1.06, false);
+  for (const { f } of faces) mould(f, A, near ? [[0, -0.4], ...ARCH, [0.75, -0.4]] : [[0, -0.4], [0, 0.26], [0.11, 0.23], [0.18, 0.13], [0.35, 0.02], [0.75, 0], [0.75, -0.4]], near ? 24 : n, 1.06, false);
   for (const { f, k } of faces) {
-    kit.material = stone; roll(f, [[0, 6.45], [0, 6.85], [0, 7.15]], 0.42, 0, 0.3);
-    // a shield in leafwork under a closed crown
-    const z = GATE + k * 0.42, y = 7.82, e = near ? 14 : 8;
-    ovalRing(f, 0, y, near ? [[0.56, 0.78, -0.3], [0.56, 0.78, 0.02], [0.5, 0.72, 0.16], [0.42, 0.62, 0.1], [0.36, 0.55, 0.16]] : [[0.56, 0.78, -0.3], [0.54, 0.76, 0.1], [0.36, 0.55, 0.14]], e); kit.fan(Array.from({ length: e }, (_, i) => { const t = i / e * Math.PI * 2; return f.at(Math.cos(t) * 0.36, y + Math.sin(t) * 0.55, near ? 0.16 : 0.14); }), f.out);
-    if (near) { for (let i = 0; i < 12; i++) { const t = (i + 0.5) / 12 * Math.PI * 2, p = f.at(Math.cos(t) * 0.58, y + Math.sin(t) * 0.8, 0.04); knob(kit, p.x, p.y, p.z, 0.13); } f.block(-0.03, 0.03, 7.92, 8.28, 0.16, 0.21); f.block(-0.11, 0.11, 8.1, 8.16, 0.16, 0.21); shield(f, 0, 7.84, 0.34, 0.46, 0.16, 0.22); for (const [a, b] of [[0, 7.72], [-0.09, 7.63], [0.09, 7.63], [0, 7.55]]) boss(f, a, b, 0.045, 0.22, 0.26); }
-    kit.material = worn; const c = f.at(0, 0, -0.12); body(kit, c.x, c.z, 8.56, near ? [[0, 0.3, 0.24], [0.1, 0.31, 0.25], [0.2, 0.38, 0.3, 0, 0.3], [0.32, 0.36, 0.28, 0, 0.12], [0.5, 0.26, 0.2, 0, 0.12], [0.62, 0.08, 0.08]] : [[0, 0.3, 0.24], [0.25, 0.37, 0.29], [0.62, 0.06, 0.06]], near ? 12 : 6, k > 0 ? 0 : Math.PI); knob(kit, c.x, 9.2, c.z, 0.08); /* the little cross is not there in 2026 */ if (year < 1990) kit.beam(v3(c.x, 9.28, c.z), v3(c.x, 9.52, c.z), 0.04, 0.04, v3(0, 0, 1), [false, true]); if (year < 1990) kit.beam(v3(c.x - 0.09, 9.43, c.z), v3(c.x + 0.09, 9.43, c.z), 0.04, 0.04, UP, [true, true]);
-    // two angels seated on the arch, their wings spread, each with an iron trumpet
-    for (const s of [-1, 1]) {
-      const x = s * 1.28, zz = GATE + k * 0.3, face = (k > 0 ? 0 : Math.PI) + s * k * 0.35, q = (r: readonly number[]) => r as unknown as [number, number, number, number, number]; kit.material = worn;
-      body(kit, x, zz, 6.85, near ? [[0, 0.3, 0.26, 0.12, 0.2], [0.22, 0.36, 0.34, 0.12, 0.22], [0.5, 0.3, 0.32, 0.12, 0.16], [0.72, 0.21, 0.2, 0.02, 0.1], [1.05, 0.2, 0.15], [1.26, 0.27, 0.16], [1.36, 0.17, 0.12], [1.42, 0.08, 0.08], [1.46, 0.07, 0.07, 0.02]].map(q) : [[0, 0.3, 0.3, 0.1], [0.5, 0.32, 0.32, 0.1], [1.26, 0.25, 0.15], [1.42, 0.07, 0.07]].map(q), near ? 9 : 5, face);
-      body(kit, x, zz, 8.26, [[0, 0.06, 0.06, 0.02], [0.08, 0.12, 0.13, 0.02], [0.22, 0.13, 0.14, 0.02], [0.36, 0.04, 0.05]], near ? 6 : 4, face);
-      const c0 = Math.cos(face), s0 = Math.sin(face), at = (u: number, h: number, w: number) => v3(x + u * c0 + w * s0, h, zz - u * s0 + w * c0);
-      for (const t of [-1, 1]) { const wing = [at(t * 0.1, 8.0, -0.12), at(t * 0.4, 8.45, -0.22), at(t * 0.72, 8.62, -0.28), at(t * 0.82, 8.3, -0.3), at(t * 0.66, 7.8, -0.28), at(t * 0.36, 7.35, -0.2)], back = wing.map((p) => p.clone().add(at(0, 0, -0.06).sub(at(0, 0, 0)))), out = at(0, 0, 1).sub(at(0, 0, 0)); kit.fan(wing, out); kit.fan(back, out.clone().negate()); if (near) { wing.forEach((p, i) => { const j = (i + 1) % 6; kit.quad(p, wing[j], back[j], back[i], p.clone().add(wing[j]).multiplyScalar(0.5).sub(at(t * 0.45, 8.0, -0.2))); }); } }
-      if (near) for (const t of [-1, 1]) { kit.beam(at(t * 0.23, 8.08, 0), at(t * 0.3, 7.8, 0.22), 0.13, 0.13, out0(at)); kit.beam(at(t * 0.3, 7.8, 0.22), t === s * k ? at(t * 0.2, 8.28, 0.3) : at(t * 0.05, 7.6, 0.4), 0.11, 0.11, UP, [true, true]); }
-      kit.material = 'iron'; const mouth = v3(x + s * 0.05, 8.36, zz + k * 0.17), end = v3(x + s * 1.1, 8.12, zz + k * 0.62); kit.beam(mouth, end, 0.045, 0.045, UP, [true, true]); if (near) { const d = end.clone().sub(mouth).normalize(), u = v3(0, 1, 0).addScaledVector(d, -d.y).normalize(), w = d.clone().cross(u), ring = (p: number, r: number) => Array.from({ length: 6 }, (_, i) => end.clone().addScaledVector(d, p).addScaledVector(u, Math.cos(i / 3 * Math.PI) * r).addScaledVector(w, Math.sin(i / 3 * Math.PI) * r)); kit.loft(ring(-0.12, 0.025), ring(0.1, 0.09), [false, true]); }
+    gateKey(f, false, stone, near); /* near at hand the arms are a mesh of their own, gateCarving */ if (near) crownCross(f, true); else gateArms(f, false, stone, gateStone(year).worn);
+    // two angels seated on the arch with iron trumpets: near at hand in cruzFigures.ts, here their masses
+    if (!near) for (const s of [-1, 1]) {
+      const x = s * 1.28, zz = GATE + k * 0.36, face = (k > 0 ? 0 : Math.PI) + s * k * 0.35, c = Math.cos(face), n0 = Math.sin(face), at = (u: number, h: number, w: number) => v3(x + u * c + w * n0, h, zz - u * n0 + w * c);
+      kit.material = cruzStone('angels', year);
+      body(kit, x, zz, 6.75, [[0, 0.3, 0.3, 0.1], [0.5, 0.32, 0.32, 0.1], [1.2, 0.25, 0.15], [1.36, 0.07, 0.07]], 5, face); body(kit, x, zz, 8.1, [[0, 0.06, 0.06, 0.02], [0.2, 0.13, 0.14, 0.02], [0.38, 0.04, 0.05]], 4, face);
+      for (const t of [-1, 1]) { const wing = [at(t * 0.1, 7.9, -0.12), at(t * 0.25, 8.24, -0.16), at(t * 0.47, 8.15, -0.2), at(t * 0.49, 7.3, -0.2), at(t * 0.2, 7.5, -0.18)], out = at(0, 0, 1).sub(at(0, 0, 0)); kit.fan(wing, out); kit.fan(wing.map((p) => p.clone().addScaledVector(out, -0.06)), out.clone().negate()); }
+      kit.material = 'iron'; kit.beam(v3(x, 8.16, zz + k * 0.2), v3(x + s * 0.72, 7.93, zz + k * 0.83), 0.045, 0.045, UP, [true, true]);
     }
   }
   if (year > 1990) return;

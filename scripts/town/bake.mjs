@@ -23,6 +23,10 @@ import { calcadaStreets, marketHouses, priorMarketRow } from './calcada.mjs';
 import { withCourts } from './courts.mjs';
 import { withLidar } from './lidar.mjs';
 import { present } from './present.mjs';
+import { besideNeighbours } from './beside.mjs';
+import { freeEaves } from './eaves.mjs';
+import { onWalls } from './onWall.mjs';
+import { withRuins1395 } from './ruins1395.mjs';
 
 export const readCity = () => Object.fromEntries(['streets', 'quarters', 'walls', 'monuments', 'sites'].map((name) => {
   const file = new URL(`../../data/${name}.json`, import.meta.url);
@@ -45,6 +49,7 @@ function readSnapshot(ref, requiredFor) {
 }
 // Fix the input of the already published 1185 study independently of later revisions.
 // The forward pass in 1500 cannot become evidence for the 1185 plans that produced it.
+const reviewed1500 = JSON.parse(readFileSync(new URL('../../data/plots-1500.json', import.meta.url), 'utf8')).houses;
 const kingdomReference = JSON.parse(readFileSync(new URL('../../data/kingdom-reference.json', import.meta.url), 'utf8'));
 export function referenceTown(year) {
   if (year < 1000) return null;
@@ -60,7 +65,7 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
     : year === 1500 || year === 1395 ? readSnapshot(YEARS.find(y => y.year === 1185), year) : undefined;
   if (year === 1500) previous.houses = previous.houses.map(h => originalHouse(h, 1185));
   if (year === 1500) after = priorMarketRow(after);
-  const lots = setHouses({ ...now, monuments, previous, reference1500: kingdomReference, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
+  const lots = setHouses({ ...now, monuments, previous, reference1500: kingdomReference, reviewed1500, gone: GONE, before: year >= 1560 && year < 1800 ? cityIn(city, 1500).quarters : undefined }, year, ground, ...plan(year), after);
   const plots = detailHouses(fitMedievalWalls(lots, year, ground), year, ground, sampleWalls);
   const houses = year === 1395 ? marketPlots1395(plots, ground) : marketHouses(plots, year, ground);
   const town = { year, streets: ribelaRoad(figueirinhas(calcadaStreets(throughPortagem(detailStreets(fitted(now.streets, houses, year), year, houses), monuments), year), year), now.walls, year), walls: now.walls, monuments, houses, quarters: now.quarters.map(({ id, outline, kind, built }) => ({ id, outline, kind, built })) };
@@ -71,9 +76,13 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
     // Fit the conjectural north landing half a metre farther up the bank.
     const bridge = town.streets.find(s => s.id === 'caminho-de-celas-baixo-ponte');
     if (bridge) bridge.line = [[288.5, -228.9], ...bridge.line.slice(1)];
+    Object.assign(town, withRuins1395(town));
   }
   const result = present(withLidar(withCourts(town, ground), ground, true, fitCompound, fitPhoto, fine, local, repeated, neighbours, shadows, silhouettes, multi));
+  if (year === 2026) result.houses = freeEaves(besideNeighbours(result.houses), result.monuments);
+  onWalls(result, ground);
   const lookup = (evidence ??= evidenceIndex(GONE))(year);
+  if (year === 1934 || year === 1960) result.houses = besideNeighbours(result.houses, year);
   if (year === 1395) result.houses = result.houses.map(besideSantiago1395);
   result.houseEvidence = result.houses.map(h => lookup(h).code);
   return result;

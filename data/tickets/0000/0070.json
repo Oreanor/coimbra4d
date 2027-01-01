@@ -22,9 +22,9 @@
     8269
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · Salvador 70 · правила v4. Первый проход 18/18, условно. sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/pass-70.md содержит версии сеток и виды. Из корня node sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/check-70.mjs. Проверить угловые стыки, дворовые уступы и решётки, соседний №6864. Три теста прошли, общая проверка типов блокируется в чужом lib/town/passos.ts:35.",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Salvador 70",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Salvador 70 · правила v4. Первый проход 18/18, условно. sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/pass-70.md содержит версии сеток и виды. Из корня node sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/check-70.mjs. Проверить угловые стыки, дворовые уступы и решётки, соседний №6864. Три теста прошли, общая проверка типов блокируется в чужом lib/town/passos.ts:35.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -62,8 +62,24 @@
       "author": "Claude · исполнитель 4 · дома",
       "date": "2026-12-30T12:21:46.520Z",
       "text": "Исполнитель 4, из №341: этажность по карточкам палаты, модель→карточка. Сверить границы, на контуре несколько карточек или спорный номер: №4115, №6763. Перед правкой проверить сторону склона и перестройку. Досье: today/alta-storeys-341/README.md."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:32:04.183Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 18 участков сверху рядом с CMC и лазером: 160 проёмов без пересечений, медианы 0,05–0,19 м. У №4134 средняя полоса сходится до 0,4 м, расхождения 1,8–2,6 м только у стены соседа. №7605 со слуховым окном, №6763 и 5187 с окнами в крыше стоят по снимку. Открыто и не мешает первому проходу: этажность №4115 и 6763 по карточкам из №341, у №8269 всего 4 точки."
+    },
+    {
+      "author": "Codex · Santa Isabel · Salvador 70",
+      "date": "2026-12-30T21:51:05.837Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Salvador 70",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Salvador 70",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Salvador 70 · правила v4. Первый проход 18/18, условно. sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/pass-70.md содержит версии сеток и виды. Из корня node sites/coimbra-timeline/dossiers/today/rua-de-sao-salvador/check-70.mjs. Проверить угловые стыки, дворовые уступы и решётки, соседний №6864. Три теста прошли, общая проверка типов блокируется в чужом lib/town/passos.ts:35.",
+    "date": "2026-12-30T21:51:05.837Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

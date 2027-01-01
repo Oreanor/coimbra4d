@@ -16,6 +16,7 @@ import { Solids } from '../lib/town/solids.ts';
 import { plotsOf } from '../lib/town/plots.ts';
 import { stairProfile, streetFloor } from '../lib/town/streetGrade.ts';
 import { streetBand } from '../scripts/town/entrances1500.mjs';
+import { jewryWalls1395 } from '../scripts/town/baixa1395.mjs';
 import { footprint, sharedArea } from '../scripts/town/plotCheck1500.mjs';
 
 const town: Town = JSON.parse(gunzipSync(readFileSync('public/y1395/town.json.gz')).toString());
@@ -86,7 +87,6 @@ test('1395: through house beside the stair has doors one storey apart', async ()
 
 test('1395: yards at the gate leave both flanks of the barbican clear', () => {
   const walls = town.walls.filter(w=>w.id.startsWith('barbican-almedina-'));
-  assert.equal(walls.length,2);
   for (const wall of walls) for (let k=1;k<wall.line.length;k++) {
     const [a,b] = wall.line[k-1], [x,z] = wall.line[k];
     const t = wall.thick*.5/Math.hypot(x-a,z-b), p = t*(z-b), q = t*(x-a);
@@ -95,10 +95,10 @@ test('1395: yards at the gate leave both flanks of the barbican clear', () => {
   }
   const arch = town.monuments.find(m=>m.id==='arco-pequeno-1227');
   assert.ok(arch);
-  for (const wall of walls) {
-    const gap = Math.min(...wall.line.map(p=>Math.abs(p[1]-arch.at[1])))-.6;
-    assert.ok(gap > 1.9 && gap <= arch.size[0]/2);
-  }
+  // (the returns to the town wall end farther off)
+  const gaps = walls.map(w=>Math.min(...w.line.map(p=>Math.abs(p[1]-arch.at[1])))-.6);
+  assert.ok(gaps.every(gap=>gap > 1.9));
+  assert.equal(gaps.filter(gap=>gap <= arch.size[0]/2).length,2);
   assert.ok(!town.houses.some(h=>h.seed===916084493 || h.seed===1996937713));
 });
 
@@ -151,4 +151,19 @@ test('1395: the rear of the Coruche plot clears Santiago’s uncut central apse'
   const dx = q[0]-p[0], dz = q[1]-p[1];
   const t = Math.max(0, Math.min(1, ((x-p[0])*dx+(z-p[1])*dz)/(dx*dx+dz*dz)));
   assert.ok(Math.hypot(p[0]+dx*t-x, p[1]+dz*t-z) > 3.3+.42);
+});
+
+test('1395: the new Jewry is a street shut by a gate at either end', () => {
+  const ways = JSON.parse(readFileSync('data/streets.json', 'utf8'));
+  const list: Street[] = Array.isArray(ways) ? ways : ways.streets;
+  const way = list.find(s => s.id === 'rua-nova-1370');
+  assert.ok(way && way.from <= 1395);
+  const [[ax, az], [bx, bz]] = way.line, length = Math.hypot(bx-ax, bz-az);
+  const gates = jewryWalls1395.flatMap(w => w.gates).map(g => g.at);
+  assert.equal(gates.length, 2);
+  for (const [x, z] of gates) assert.ok(Math.abs((x-ax)*(bz-az)-(z-az)*(bx-ax))/length < .1);
+  const along = gates.map(([x, z]) => ((x-ax)*(bx-ax)+(z-az)*(bz-az))/length).sort((a, b) => a-b);
+  assert.ok(along[0] < 2 && along[1] > length-8);
+  // By 1500 the gates and the yard walls are gone.
+  assert.ok(jewryWalls1395.every(w => w.from === 1395 && w.to === 1396 && w.trust === 'guess'));
 });

@@ -150,15 +150,18 @@ function roof(kit:MeshKit,detail:Detail) {
 function belfry(kit:MeshKit,foot:number,detail:Detail) {
   const z=-17.31,top=20.58,peak=25.91,w=3.14;
   const arch=hole(0,2.1,17.51,21.14,1.48);
+  // The gable keeps under its coping: the coping falls from the peak to top-.25 at 3.58 m from the middle.
+  const under=(u:number)=>peak-(peak+.31-top)*u/3.58,head=top+1.04,shoulder=(peak-head)*3.58/(peak+.31-top);
   // The single through arch opens towards the cloister and the river.
   for(const sign of [-1,1]) {
     const f=facade(kit,sign>0?11.68:9.02,z,sign,0);
     kit.material='stoneOld';
-    f.wall(-w,w,foot,top+1.04,[arch],detail===0?16:6,sign>0?{depth:2.66,reveal:'stoneDark'}:{});
+    f.wall(-shoulder,shoulder,foot,head,[arch],detail===0?16:6,sign>0?{depth:2.66,reveal:'stoneDark'}:{});
     hood(f,arch,.35,.13,detail,'stone',true);
     string(f,-w,w,17.24,detail);
     kit.material='stoneOld';
-    kit.tri(f.at(-w,top+1.04,0),f.at(w,top+1.04,0),f.at(0,peak,0),f.out);
+    kit.tri(f.at(-shoulder,head,0),f.at(shoulder,head,0),f.at(0,peak,0),f.out);
+    for(const s of [-1,1]) kit.quad(f.at(s*shoulder,foot,0),f.at(s*w,foot,0),f.at(s*w,under(w),0),f.at(s*shoulder,head,0),f.out);
     if(sign>0) {
       kit.material='dark';
       f.panel(-.19,.19,8.74,9.98,.025);
@@ -166,10 +169,15 @@ function belfry(kit:MeshKit,foot:number,detail:Detail) {
   }
   for(const sign of [-1,1]) {
     kit.material='stoneOld';
-    facade(kit,10.35,z+sign*w,0,sign).panel(-1.33,1.33,foot,top+1.04,0);
+    facade(kit,10.35,z+sign*w,0,sign).panel(-1.33,1.33,foot,under(w),0);
     kit.material='stone';
-    kit.quad(v3(8.94,top-.25,z+sign*3.58),v3(11.76,top-.25,z+sign*3.58),
-      v3(11.76,peak+.06,z),v3(8.94,peak+.06,z),v3(0,1,sign));
+    // A slab: its upper face, the under face over the wall's edge, and its three rims.
+    const low=(x:number,d=0)=>v3(x,top-.25-d,z+sign*3.58),high=(x:number,d=0)=>v3(x,peak+.06-d,z);
+    kit.quad(low(8.94),low(11.76),high(11.76),high(8.94),v3(0,1,sign));
+    if(detail===2) continue;
+    kit.quad(low(8.94,.16),low(11.76,.16),high(11.76,.16),high(8.94,.16),v3(0,-1,-sign));
+    kit.quad(low(8.94),low(11.76),low(11.76,.16),low(8.94,.16),v3(0,0,sign));
+    for(const [x,out] of [[8.94,-1],[11.76,1]]) kit.quad(low(x),high(x),high(x,.16),low(x,.16),v3(out,0,0));
   }
 }
 
@@ -180,14 +188,17 @@ function openChapels(kit:MeshKit,foot:number) {
     for(let i=1;i<chain.length;i++) {
       const [a,b]=chain[i-1],[u,v]=chain[i],span=Math.hypot(u-a,v-b);
       const f=facade(kit,(a+u)/2,-length-(v+b)/2,(v-b)/span,(u-a)/span);
+      // Open to the sky: the inner face of each piece is seen as well.
+      const inside=f.at(0,0,-.46),inner=facade(kit,inside.x,inside.z,-f.out.x,-f.out.z);
+      const piece=(from:number,to:number,y0:number,y1:number)=>{f.block(from,to,y0,y1,-.46,.46);inner.panel(-to,-from,y0,y1,0);};
       kit.material='stoneOld';
       const sill=i===1||i===5?Math.min(7.43,top):Math.min(5.04,top);
-      f.block(-span/2-.12,span/2+.12,foot,sill,-.46,.46);
+      piece(-span/2-.12,span/2+.12,foot,sill);
       if(sill<top) {
         const opening=i===3?.69:.53;
         const h=i===3?Math.min(top,7.22):Math.min(top,7.48);
-        f.block(-span/2-.12,-opening,sill,h,-.46,.46);
-        f.block(opening,span/2+.12,sill,h,-.46,.46);
+        piece(-span/2-.12,-opening,sill,h);
+        piece(opening,span/2+.12,sill,h);
       }
     }
     if(x===0) {

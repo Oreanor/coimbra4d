@@ -5,7 +5,8 @@ import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse, openings } from '../lib/town/houses.ts';
 import { ilhaAnnex, ilhaParts } from '../lib/town/ilhaRoofs.ts';
-import { privateClip } from '../lib/town/altaPrivate.ts';
+import { privateCuts } from '../lib/town/altaPrivate.ts';
+import { inCut } from '../lib/town/groundCut.ts';
 import type { House } from '../lib/town/city.ts';
 
 const houses: House[] = JSON.parse(gunzipSync(readFileSync('public/today/town.json.gz')).toString()).houses;
@@ -18,10 +19,13 @@ test('Ilha retains the two terrace levels, stair and low annex below the DEM',()
   const wings=ilhaParts(bySeed(1833170678))!;
   assert.equal(wings.length,5);
   assert.equal(wings[4].ring,ilhaAnnex);
-  assert.ok(privateClip.includes('uCourtYear >= 2026.0 && vWorld.y > 72.7'));
+  const cut=privateCuts.find(c=>c.above===72.7)!;
+  assert.deepEqual(cut.ring,ilhaAnnex);
+  const mid=[0,1].map(k=>ilhaAnnex.reduce((sum,p)=>sum+p[k],0)/4);
   for (const [x,z] of ilhaAnnex) {
-    assert.ok(privateClip.includes('q.x-('+x.toFixed(7)+')'));
-    assert.ok(privateClip.includes('q.y-('+z.toFixed(7)+')'));
+    const at=(share:number)=>[mid[0]+(x-mid[0])*share,mid[1]+(z-mid[1])*share] as const;
+    assert.ok(inCut(cut,...at(.99),72.71,2026) && !inCut(cut,...at(1.01),72.71,2026));
+    assert.ok(!inCut(cut,...at(.99),72.69,2026) && !inCut(cut,...at(.99),72.71,2025));
   }
   const h=bySeed(1833170678);
   assert.equal(ilhaParts({...h,outline:h.outline!.slice(1)}),undefined);
@@ -32,6 +36,14 @@ test('Ilha retains the two terrace levels, stair and low annex below the DEM',()
   const short=walls(1832354495).find(s=>Math.abs(s.l-3.493)<.001)!;
   assert.deepEqual(short.floors.map(a=>a.length),[1,1]);
   for (const [o] of short.floors) assert.ok(o.u+short.l/2+o.half+.08 < 2);
+});
+
+test('1801 has three narrow barred lights to the street at their measured heights, wherever its floor comes to lie',()=>{
+  for (const floor of [74.2,74.27,74.61,74.7]) {
+    const own=openings(new MeshKit(),{...bySeed(25493349),floor},2026).flatMap(w=>w.floors.flat().map(o=>({k:w.k,...o})));
+    assert.deepEqual(own.map(o=>[o.k,o.u,o.grille]),[[0,-.93,'bars'],[0,2.78,'bars'],[1,-.95,'bars']]);
+    for (const o of own) { assert.ok(Math.abs(floor+o.y0-76.35)<.001 && Math.abs(floor+o.y1-78.55)<.001); assert.ok(o.half<.25); }
+  }
 });
 
 test('Ilha keeps the raised basement, the two fronts at the bend and the measured dormers',()=>{
@@ -82,8 +94,8 @@ test('Coutinhos keeps the high return over 944, closes the wall against 265 and 
   // The corrected ridge of 265 now buries even the highest window of 734.
   for(const k of [2,4,6,8])assert.deepEqual(rows(478527883,k).map(a=>a.length),[0,0,0]);
   assert.equal(rows(478527883,0)[2].filter(o=>o.balcony).length,3);
-  assert.deepEqual(rows(1132582135,4).map(a=>a.length),[0,1,1,2]);
-  assert.ok(rows(1132582135,4)[1][0].u< -1.8);
+  // 8226 stands against this wall without a gap, its roof at 67.9–69 m by the laser: only the two lights of the attic are free (ticket 1088).
+  assert.deepEqual(rows(1132582135,4).map(a=>a.length),[0,0,0,2]);
   assert.deepEqual(rows(1534861119,0).map(a=>a.length),[8,8,8]);
   assert.deepEqual(rows(1988953499,6).map(a=>a.length),[4,3]);
   assert.deepEqual(rows(1988953499,7).map(a=>a.length),[4,4]);
@@ -98,7 +110,10 @@ test('Flores 18 keeps three dormers on the street slope above a central door',()
     buildHouse(kit,bySeed(seed),2026,0);
     const glass=kit.finish().get('glass')!.getAttribute('position');
     const bays=new Set<number>();
-    for(let i=0;i<glass.count;i++) if(glass.getY(i)>101) {
+    // The loft of nº 20–22 has one light, in the plane of its south gable.
+    const gable=(i:number)=>seed===1883442242 && Math.abs((6.9*(glass.getX(i)+51.8)-4.5*(glass.getZ(i)+121.1))/8.238)<.12;
+    assert.equal(Array.from({length:glass.count},(_,i)=>i).some(i=>glass.getY(i)>101 && gable(i)),seed===1883442242);
+    for(let i=0;i<glass.count;i++) if(glass.getY(i)>101 && !gable(i)) {
       const x=glass.getX(i)+40,z=glass.getZ(i)+120.2;
       assert.ok(Math.abs((8.2*x+5*z)/Math.hypot(8.2,5))<1);
       bays.add(Math.round(((5*x-8.2*z)/(25+8.2**2)-.16)/.25));

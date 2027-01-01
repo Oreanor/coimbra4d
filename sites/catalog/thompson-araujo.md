@@ -16,7 +16,7 @@
 
 ## Вид университетского квартала
 
-Скачана [диссертация Катарины Перейры Пиреш, Авейру, 2006](https://ria.ua.pt/bitstream/10773/8978/1/209477.pdf) · [локальный PDF](../../output/ctt-araujo/pires.pdf#page=246) · [JPEG из PDF](../../output/ctt-araujo/laboratorio.jpg) · [три версии рядом](../../output/ctt-araujo/lab2.jpg).
+Скачана [диссертация Катарины Перейры Пиреш, Авейру, 2006](https://ria.ua.pt/bitstream/10773/8978/1/209477.pdf) · [локальный PDF](../../library/coimbra/dissertations/photographers-28/pires-2006-laboratorio-chimico-universidade-coimbra.pdf#page=246) · [JPEG из PDF](../../output/ctt-araujo/laboratorio.jpg) · [три версии рядом](../../output/ctt-araujo/lab2.jpg).
 
 В указателе на [листе 22](../../output/ctt-araujo/ua22.jpg) и [тексте на листе 245](../../output/ctt-araujo/ua245.jpg) илл. 3.40 отнесена к мастерской Араужу. Кредит Alexandre Ramires указывает, кто предоставил изображение. В [подписи](../../output/ctt-araujo/ua246.jpg) стоит Laboratorio Chimico, 1869. На [вклейке 204](../../output/ctt-araujo/full204.jpg) напечатано Museu da Universidade de Coimbra, в [томе II](../../output/ctt-araujo/v186.jpg) стоит 1872. Совпадают арки слева, силуэт деревьев, ритм проёмов и положение башен Sé Nova. Дату съёмки оставляю открытой. На самой вклейке подписи ателье не видно. Репродукция 1024 × 766 без знака CPF дополняет более крупный portugal-416 (2480 × 1809). Томпсону кадр не приписываю.
 

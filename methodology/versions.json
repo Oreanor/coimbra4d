@@ -1,65 +1,65 @@
 {
-  "version": 12,
+  "version": 59,
   "files": {
     "AGENTS.md": {
-      "version": 8,
-      "hash": "a0fa849afc12cd9b464cf08e52e50681bdadafbe2f1293e62de4e85e30100105"
+      "version": 23,
+      "hash": "10d28c152929487a53b08761c8b00a51f56dc801403292fab2e9b0c3d8f598c7"
     },
     "CLAUDE.md": {
-      "version": 9,
-      "hash": "f613b45c98da0a439787082861d1e06e93a62b5e035e7cfd0a82bb346ef71ff4"
+      "version": 18,
+      "hash": "5ca34f224c1fc4fdf76499a28129c79dda13c79a06bd70b7674c6a2affc84946"
     },
     "README.md": {
-      "version": 1,
-      "hash": "0653809ca172507cb904d3ebc0bc079fd7a757084cc1c3e34e48f6ab1c72bc2c"
+      "version": 52,
+      "hash": "63d0e68f785e600860cd5660dfbc905b9974dbbd5786578cee0d912e33c76218"
     },
     "lib/architecture/README.md": {
       "version": 1,
       "hash": "1476b57ff3432ff5e72ba07b21487e0cbcbdc1a2055ad97d773e915ba5428f23"
     },
     "methodology/01-intake.md": {
-      "version": 1,
-      "hash": "28bf95730e258246dd19b1ee5fa179b3829a38dee6fbc1958a5ab591d8ad404b"
+      "version": 25,
+      "hash": "3c9a91e7b26c2e3ccbe4b86684ac79ed8371ba36d5705b2053bc7c934c6d61aa"
     },
     "methodology/02-source-analysis.md": {
       "version": 1,
       "hash": "c0d5d871fdf8a68ac86ca5236cad23749480239702ca9ec4c032348df73bb8bd"
     },
     "methodology/03-evidence.md": {
-      "version": 1,
-      "hash": "afa14966ef4ffa8f1354492c9ec7b7e9f0a540bcf5286f254a01aee4507b427f"
+      "version": 15,
+      "hash": "61fa23551f265c191fdfec0c1592b439e664923ac3c13ad0272b6df1c444e016"
     },
     "methodology/04-georeferencing.md": {
       "version": 1,
       "hash": "343a0a539b9351132699a2aff29a54d7171e1255525d8d7cd26cd1bb94f6b8cf"
     },
     "methodology/05-building.md": {
-      "version": 10,
-      "hash": "f8665d5595f59296e32aa839d1326e881d069034729495ef3a3c813a71baba48"
+      "version": 58,
+      "hash": "883d1964473d7db1932fcbe2d369e91a1cd73cb7786dcdddc651363cbb6dc2b3"
     },
     "methodology/06-street.md": {
-      "version": 1,
-      "hash": "713dce62629343a46a0bbdda1c43e4714c89ab978c09e584422befa30ed8dd54"
+      "version": 49,
+      "hash": "a7c07fa279af0979738786f0e28546f06ca7ede97ec334e9b38fea0382c57301"
     },
     "methodology/07-historical.md": {
       "version": 1,
       "hash": "f557d890bfcd85f04cf215d003c37393321a56ae32d7cbb5c4cbf8859b7ab3b5"
     },
     "methodology/08-verification.md": {
-      "version": 10,
-      "hash": "2adce339299d8ab637aebb302053e1298bd808742733a54638fc0494bae9c560"
+      "version": 50,
+      "hash": "1ee0be7d26e3067ad24486441c805c1a83f59d7177773d7e0cd9abce2b7114a3"
     },
     "methodology/09-coordination.md": {
-      "version": 12,
-      "hash": "ce6ad67cd4d7e6ba5a8eb1158b9dd8946ff55085eb453c3525366e0d720ba658"
+      "version": 34,
+      "hash": "51bb83d60e9fd2ab7c6c0c8cff8304ccc7b4fd76fd765ad5d52d104cf04df32e"
     },
     "methodology/10-examples.md": {
-      "version": 1,
-      "hash": "a35734fa9c6664ae5e2fb45eebefcc79368335b00db471364e5d192cac8c2989"
+      "version": 18,
+      "hash": "1da9945df3017e3c575d45a65193ddd2c0c8904c900bef488008095a2d85ca58"
     },
     "methodology/11-tools.md": {
-      "version": 11,
-      "hash": "4a8e662e75da29ec66393121dda050173372eb6060560cb8027ea7f928dff744"
+      "version": 59,
+      "hash": "b669663c51d6c17f51e4ceb5c6c0aa5e79c506be2e8217aba40790afed815c52"
     },
     "methodology/README.md": {
       "version": 1,
@@ -82,16 +82,16 @@
       "hash": "1294536bc2102118cc1b928bd9b21a31a732fd1e550f893e6a8dd77db2b111c2"
     },
     "sites/CATALOG.md": {
-      "version": 1,
-      "hash": "d10203a626a34d45334e485057686f0826ee313ddff0cbc558901c8f88f20f07"
+      "version": 14,
+      "hash": "7c2980faa3f0e79a88540245b25042c62f88b550599350f3da252ebe37769ca7"
     },
     "sites/architecture/tz.md": {
       "version": 1,
       "hash": "ff77c5da3a67a9574c2706bbca5ee21511de3f5f0eea8e95a71f8951cb60756f"
     },
     "sites/catalog/USAGE.md": {
-      "version": 1,
-      "hash": "236d14a98c5afec755f8e47c644e95aa30cedbde1e5cb76846d01d71bcd73b29"
+      "version": 51,
+      "hash": "7dbbb11858f0aec89a2a2fefda2c94ff50af35c01d94f350f8014ce9fb873758"
     },
     "sites/coimbra-timeline/MODEL-PLAN.md": {
       "version": 1,

@@ -63,6 +63,8 @@
 
 ### 1. Rua do Brasil, 49 · 180439 · риск анахронизма
 
+**Исправлено в №382.** Модель и год 1963, у Rainha Santa Isabel (180438) — 1941. Портик на фото 61 стоит у соседнего дома 371119435. [Досье](../dossiers/today/colegios-rua-do-brasil/README.md).
+
 [CMC, л. 17](../../../library/coimbra/books/town/cmc-2009-patrimonio-edificado-coimbra-town-cmc.pdf#page=17) · [история São Teotónio](https://steotonio.pt/site/index.php/sao-teotonio-2/319-historia) · [фото 61 справа и карта](../../catalog/cmc/evidence/coimbra-teotonio-112-cmc-180439.jpg) · [Carvalho, 2021, л. 112](../../../library/coimbra/dissertations/uc/carvalho-2021-impacto-do-automovel-na-vivencia-urbana-repensar-o-automovel-uc-99425-1.pdf#page=112) · [ещё один источник, л. 104](../../../library/coimbra/books/uc/oliveira-2015-passado-historico-e-o-presente-turistico-do-mosteiro-de-santa-uc-36006-1.pdf#page=104).
 
 Участок куплен в июле 1963 года. Колледж открылся в октябре того же года. Освящение часовни в 1970 году и кинозал в 1974-м дают дополнительные рубежи. В [современных контурах](../../../data/outlines.json.gz) корпус № 12 с адресом Rua do Brasil 49, центр около (458, 955) в метрах проекта. По [таблице плана 1934](../data-in/round-plan34.json) доля перекрытия всего 0,01. В [готовом срезе 1934](../../../public/y1934/town.json.gz) и [сегодня](../../../public/today/town.json.gz) есть дом с `seed 1239120296`, датой 1930 и оценкой E. Совпало 17 из 19 вершин. Соседний спортивный корпус № 207, `seed 395314992`, получил 1919 год и E.

@@ -85,6 +85,18 @@ function roundHouses(way, path, about, road, isCurrentIsabel=false) {
   return { ...way, line: [...line, way.line.at(-1)] };
 }
 
+// Avenida Fernão de Magalhães, 2026: how far its roadway lies to the right of the traced line, going north, [m along, m aside].
+// Kerbs of the orthophoto of 2025; in the shade of no. 15 Street View of September 2026, scaled by the 19.8 m from wall to wall.
+const MAGALHAES = [[130, 0], [148, -1.7], [192, -1.6], [212, 0], [285, 0], [300, 0.9], [322, 0.9], [330, -0.1], [353, -0.1], [368, 1], [390, 1.6], [425, 1.9], [482, 2], [500, 1.1], [516, 0]];
+export function besideMagalhaes(way, year) {
+  if (year !== 2026 || way.id !== 'avenida-fernao-de-magalhaes' || way.width !== 19.9) return way;
+  const path = courseOf(way), last = MAGALHAES.length - 1;
+  if (Math.abs(path.length - 556) > 6) return way;
+  const aside = (s) => { if (s <= MAGALHAES[0][0] || s >= MAGALHAES[last][0]) return 0; const i = MAGALHAES.findIndex(([at]) => at > s), [a, u] = MAGALHAES[i - 1], [b, v] = MAGALHAES[i]; return u + (v - u) * (s - a) / (b - a); };
+  const round = (n) => Math.round(n * 100) / 100;
+  return { ...way, line: way.line.map((p) => { const { s } = path.nearest(p), u = aside(s), at = path.spot(s); return u ? [round(p[0] + at.nx * u), round(p[1] + at.nz * u)] : p; }) };
+}
+
 export function fitted(streets, houses, year) {
   const cell = 24, grid = new Map(), boxes = houses.map((h) => { const ring = footOf(h), xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { ring, box: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }; });
   for (const b of boxes) for (let i = Math.floor(b.box[0] / cell); i <= b.box[2] / cell; i++) for (let j = Math.floor(b.box[1] / cell); j <= b.box[3] / cell; j++) { const k = `${i}/${j}`; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(b); }
@@ -128,5 +140,5 @@ export function fitted(streets, houses, year) {
     const room = [], put = (i) => room.push(Math.round(path.length * i / n * 10) / 10, Math.round(even[i][0] * 100) / 100, Math.round(even[i][1] * 100) / 100); put(0);
     for (let i = 0; i < n;) { let e = i + 1; while (e < n) { let good = true; for (let m = i + 1; m <= e && good; m++) for (const c of [0, 1]) if (Math.abs(even[i][c] + (even[e + 1][c] - even[i][c]) * (m - i) / (e + 1 - i) - even[m][c]) > 0.08) good = false; if (!good) break; e++; } put(e); i = e; }
     return { ...way, room };
-  });
+  }).map((way) => besideMagalhaes(way, year));
 }

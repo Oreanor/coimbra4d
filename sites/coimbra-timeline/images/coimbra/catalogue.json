@@ -1451,13 +1451,13 @@
  },
  {
   "id": "coimbra-46",
-  "file": "1873-1874-goullard-town-plan-upper-town-coimbra-46.png",
-  "title": "Planta topográfica de Coimbra, 1873/1874, Francisque e César Goullard",
-  "title_en": "Survey of Coimbra 1873-74, sheets joined: upper town and the slope to the lower town",
-  "year_from": 1873,
-  "year_to": 1874,
+  "file": "1960-ascensao-town-plan-upper-town-coimbra-46.png",
+  "title": "Planta Topográfica de Coimbra de 1960, João Marques de Ascensão, 1:1000",
+  "title_en": "Town plan of 1960, sheets joined: upper town and the slope to the lower town",
+  "year_from": 1960,
+  "year_to": 1960,
   "year_sure": true,
-  "author": "Francisque and César Goullard",
+  "author": "João Marques de Ascensão",
   "kind": "plan",
   "shows": [
    "upper-town-demolished",
@@ -1465,6 +1465,7 @@
    "se-nova",
    "se-velha",
    "santa-cruz",
+   "plan-1960",
    "castle",
    "streets",
    "houses",
@@ -1482,11 +1483,11 @@
   "file_url": "https://ibercarto.ign.es/resources/documentos/encuentros/08/tratamento-e-difusao-da-cartografia-historica-na-camara-municipal-de-coimbra.pdf",
   "licence": "none stated in the PDF",
   "paid_app": "ask",
-  "paid_why": "work out of copyright by age; the scan comes from a university publication without a licence, so ask the holder",
+  "paid_why": "municipal plan of 1960, still in copyright; the scan comes from a university publication without a licence, so ask the holder",
   "width": 1040,
   "height": 780,
   "sha1": "933e23680a949c9b218039a1659b55d8c307511b",
-  "notes": "Key plan (1:500): every house of the upper town with colleges and gardens. Only 1040 pixels here; the full sheets are in the municipality's map viewer, which asks for a key. Picture 033 taken out of the PDF."
+  "notes": "The same drawing as alta-2, a wider frame. Until 31 December 2026 it was entered here as the Goullard survey of 1873-74 by mistake: it shows the new faculties, Praça D. Dinis and the head of the Monumental Stairs. Made by air survey ordered in 1956; 83 sheets (Manta, França, Gonçalves, p. 11). Only 1040 pixels here. Picture 033 taken out of the PDF."
  },
  {
   "id": "coimbra-47",

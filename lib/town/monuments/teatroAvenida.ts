@@ -45,7 +45,7 @@ function base(f: Facade, half: number, foot: number, doors: readonly Hole[], win
 
 /** A parapet of balusters between two solid ends. */
 function parapet(f: Facade, half: number, y: number, top: number, end: number, detail: Detail) {
-  if (detail === 2) { f.kit.material = 'stone'; f.panel(-half, half, y, top, 0); return; }
+  if (detail === 2) { f.kit.material = 'stone'; f.panel(-half, half, y, top, 0); f.kit.quad(f.at(-half, y, -0.4), f.at(half, y, -0.4), f.at(half, top, -0.4), f.at(-half, top, -0.4), f.out.clone().negate()); f.kit.quad(f.at(-half, top, 0), f.at(half, top, 0), f.at(half, top, -0.4), f.at(-half, top, -0.4), UP); return; }
   rail(f, -half + end, half - end, y, top - y, -0.2, 'stone', detail);
   f.kit.material = 'stone'; for (const s of [-1, 1]) { const a = s * half, b = s * (half - end); f.block(Math.min(a, b), Math.max(a, b), y, top + 0.05, -0.4, 0); f.kit.quad(f.at(a, y, -0.4), f.at(b, y, -0.4), f.at(b, top + 0.05, -0.4), f.at(a, top + 0.05, -0.4), f.out.clone().negate()); }
 }
@@ -126,6 +126,8 @@ function hall(kit: MeshKit, ground: Ground, detail: Detail) {
   for (let k = 0; k < 12; k += step) { const m = (k + step / 2) * Math.PI / 12; kit.quad(low(k), low(k + step), high(k + step), high(k), v3(Math.cos(m) * 0.35, 1, Math.sin(m) * 0.35)); }
   for (const s of [-1, 1]) kit.quad(v3(s * (R + e), EAVES, HALL), v3(s * (R + e), EAVES, STAGE), v3(s * LAMP, TOP, STAGE), v3(s * LAMP, TOP, HALL), v3(s * 0.4, 1, 0));
   flat(kit, [-LAMP, STAGE, LAMP, HALL], TOP);
+  // the cornice stands out from the cut-off side towards the middle block
+  flat(kit, [-6.6, -6.95, 6.6, -6.5], EAVES);
   if (!detail) for (let k = 0; k <= 12; k += 2) kit.beam(low(k), high(k), 0.12, 0.1, UP);
   // the lantern, twelve sides of glass
   const N = 12, t = Math.PI / 12, c = (r: number, k: number, y: number) => { const a = t + k * 2 * t; return v3(Math.cos(a) * r, y, HALL + Math.sin(a) * r); };
@@ -149,7 +151,8 @@ function behind(kit: MeshKit, ground: Ground, detail: Detail) {
   for (const s of [-1, 1]) { const g = facade(kit, s * SIDE, mz, s, 0); kit.material = 'white'; pierced(g, -long / 2, long / 2, foot, 14.2, detail === 2 ? [] : [vents], detail, { depth: 0.25, back: 'dark', reveal: 'stone' }); }
   const f = facade(kit, 0, STAGE, 0, 1), b = facade(kit, 0, BACK, 0, -1);
   kit.material = 'white'; f.panel(-SIDE, SIDE, EAVES - 1, 14.2, 0); b.panel(-SIDE, SIDE, foot, 14.2, 0);
-  for (const s of [-1, 1]) f.panel(Math.min(s * R, s * SIDE), Math.max(s * R, s * SIDE), foot, EAVES, 0);
+  // the hall is wider than the stage: its back beside it, up to the slope of the roof
+  for (const s of [-1, 1]) { const e = R + 0.62, y = EAVES + (TOP - EAVES) * (e - SIDE) / (e - LAMP); kit.quad(v3(s * SIDE, foot, STAGE), v3(s * R, foot, STAGE), v3(s * R, EAVES, STAGE), v3(s * SIDE, EAVES, STAGE), v3(0, 0, -1)); kit.tri(v3(s * SIDE, EAVES, STAGE), v3(s * e, EAVES, STAGE), v3(s * SIDE, y, STAGE), v3(0, 0, -1)); }
   tiled(kit, [-SIDE, BACK, SIDE, STAGE], 14.2, 18, 'z', detail, { over: 0.45 });
   const r = [WEST + 0.2, -35, -SIDE, -22.4] as const, low = footOf(ground, r), mx = (r[0] + r[2]) / 2, h = (r[2] - r[0]) / 2, free = (-R - r[0]) / 2, w = facade(kit, (r[0] - R) / 2, r[3], 0, 1);
   kit.material = 'white';
@@ -174,6 +177,7 @@ function yards(kit: MeshKit, ground: Ground, detail: Detail) {
   const z0 = -22.8, z1 = -5.6, x = 19.8, foot = footOf(ground, [x, z0, east(z0), z1]), lo = ground(x, -14) + 2.5, hi = lo + 0.8, front = facade(kit, x, (z0 + z1) / 2, -1, 0), h = (z1 - z0) / 2;
   kit.material = 'white'; pierced(front, -h, h, foot, lo, detail === 2 ? [] : [[-5.6, 0, 5.6].map((u) => square(u, 1.2, lo - 2.4, lo - 0.4))], detail, { depth: 0.15, back: 'door', reveal: 'stone' });
   for (const [z, s] of [[z0, -1], [z1, 1]]) kit.quad(v3(x, foot, z), v3(east(z) - 0.2, foot, z), v3(east(z) - 0.2, hi, z), v3(x, lo, z), v3(0, 0, s));
+  kit.quad(v3(east(z0) - 0.2, foot, z0), v3(east(z1) - 0.2, foot, z1), v3(east(z1) - 0.2, hi, z1), v3(east(z0) - 0.2, hi, z0), v3(1, 0, 0));
   kit.material = 'tile'; kit.quad(v3(x - 0.3, lo - 0.05, z0), v3(x - 0.3, lo - 0.05, z1), v3(east(z1), hi, z1), v3(east(z0), hi, z0), UP);
 }
 

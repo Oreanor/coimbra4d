@@ -3,6 +3,7 @@
 // perpendicular to that front, intersecting the actual sides of the plot.
 const banco = [[273.8,44.9],[285.2,-17.5],[276.5,-18.5],[251.4,69.1],[256.4,70],[264.7,42.7]];
 const low = [[336.3,58.2],[336.7,50.4],[330.3,50],[331.2,58.6]];
+const laundry = [[331.2,58.6],[331.7,63.2],[334,62.7],[334.9,70.5],[341.7,70],[340.8,57.7]];
 const untouched = (o,ring) => o && !o.cleared && !o.sure && !o.front && !o.seen &&
   JSON.stringify(o.ring) === JSON.stringify(ring);
 
@@ -45,4 +46,13 @@ export function entreMurosRoofs(plots) {
     plots[6351]={...plots[6351],edge:0,floors:1,front:{from:2026,roof:'flat',blindEdges:[2,3],
       profile:{eaves:75.96,ridge:75.96,fullDepth:true,parts}}};
   }
+  // 4127: ribbon windows under a flat roof, two glazed doors below. Street View, September 2026 (FeQHeurNK5j2Az_8Hw2aXA,
+  // nKCJp29wzi1ySiuV_4piUw, j5EK_e_IRrZzUTsBpdGwww). Lettering left out. Ticket 515.
+  if (untouched(plots[4127],laundry)) plots[4127]={...plots[4127],edge:4,floors:2,front:{from:2026,wall:'limeAsh',
+    ground:'-ss',rows:['rrr'],roof:'flat',plinth:'concrete',plinthHeight:1.2,
+    entryHalf:1.2,entryColours:{2:'lead',3:'lead'},pairedDoors:[2],
+// Sides are counted from the street wall: 1 above the low roof of 6351, 5 on the south.
+    shopCanopies:[[0,2,3,'concrete']],
+    sides:{1:{ground:'---',rows:['-r-']},2:{ground:'-',rows:['-']},3:{ground:'-',rows:['-']},4:{ground:'-',rows:['-']},5:{ground:'--',rows:['-r']}},
+    profile:{eaves:79.6,ridge:79.6,fullDepth:true}}};
 }

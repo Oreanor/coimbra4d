@@ -105,12 +105,21 @@ export function facade(kit: MeshKit, x: number, z: number, nx: number, nz: numbe
   };
   /** A flat band round an opening's head (and down its sides), `w` wide, standing `d` out. */
   const surround = (o: Opening, w: number, d: number, n: number, legs = true) => {
-    const inner = curve(o, n), outer = curve(o, n, w);
+    const l = o.u - o.half, r = o.u + o.half, flat = o.rise <= 0, head = o.spring + (flat ? w : 0);
     if (legs) {
-      // A curved head covers the full top face of each jamb.
-      block(o.u - o.half - w, o.u - o.half, o.y0, o.spring, 0, d, o.rise <= 0);
-      block(o.u + o.half, o.u + o.half + w, o.y0, o.spring, 0, d, o.rise <= 0);
+      // Under a flat head the jambs run up to its top edge. A curved head covers the full top face of each jamb.
+      block(l - w, l, o.y0, head, 0, d, flat);
+      block(r, r + w, o.y0, head, 0, d, flat);
     }
+    if (flat) {
+      if (!legs) { block(l - w, r + w, o.spring, head, 0, d); return; }
+      // The lintel is a plain rectangle between the jambs.
+      panel(l, r, o.spring, head, d);
+      if (d > 0) kit.quad(at(l, o.spring, 0), at(r, o.spring, 0), at(r, o.spring, d), at(l, o.spring, d), DOWN);
+      kit.quad(at(l, head, d), at(r, head, d), at(r, head, 0), at(l, head, 0), UP);
+      return;
+    }
+    const inner = curve(o, n), outer = curve(o, n, w);
     for (let i = 0; i < inner.length - 1; i++) {
       kit.quad(at(...inner[i], d), at(...inner[i + 1], d), at(...outer[i + 1], d), at(...outer[i], d), out);
       // Continue the reveal from the wall plane to the face of the frame.
@@ -303,4 +312,10 @@ export function figure(kit: MeshKit, x: number, z: number, y: number, h: number,
   turned(kit, x, z, detail === 0
     ? [[h * 0.15, y], [h * 0.105, y + h * 0.4], [h * 0.1, y + h * 0.56], [h * 0.135, y + h * 0.72], [h * 0.115, y + h * 0.79], [h * 0.04, y + h * 0.83], [h * 0.062, y + h * 0.88], [h * 0.062, y + h * 0.94], [0, y + h]]
     : [[h * 0.14, y], [h * 0.1, y + h * 0.5], [h * 0.13, y + h * 0.74], [h * 0.045, y + h * 0.83], [h * 0.06, y + h * 0.92], [0, y + h]], detail === 0 ? 8 : 5);
+}
+
+/** A block that stands free, such as a parapet, a coping or a garden wall: `block` leaves out the back, and one would see through it from there. */
+export function thick(f: Facade, u0: number, u1: number, y0: number, y1: number, d0: number, d1: number) {
+  f.block(u0, u1, y0, y1, d0, d1);
+  f.kit.quad(f.at(u1, y0, d0), f.at(u0, y0, d0), f.at(u0, y1, d0), f.at(u1, y1, d0), f.out.clone().negate());
 }

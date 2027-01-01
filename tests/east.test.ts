@@ -41,9 +41,9 @@ function common(a: readonly P[], b: readonly P[]) {
 
 test('Alma, its bridge, the halls, the stadium and ten places more are there, all in reach of the town', () => {
   const { ok, end } = list();
-  for (const id of ['alma-shopping', 'alma-footbridge', 'pavilhao-mario-mexia', 'piscinas-municipais', 'city-stadium', 'city-stadium-field', 'observatorio-meteorologico', 'instituto-geofisico', 'fonte-de-celas', 'fonte-da-cheira', 'capela-remedios-first', 'capela-do-senhor-dos-remedios', 'quinta-da-portela-first', 'palacio-da-portela', 'quinta-das-sete-fontes', 'liceu-infanta-dona-maria', 'escola-avelar-brotero', 'magisterio-primario', 'herois-do-ultramar']) ok(OURS.some((m) => m.id === id), id);
+  for (const id of ['alma-shopping', 'alma-footbridge', 'pavilhao-mario-mexia', 'piscinas-municipais', 'city-stadium', 'city-stadium-field', 'observatorio-meteorologico', 'instituto-geofisico', 'fonte-de-celas', 'fonte-da-cheira', 'capela-remedios-first', 'capela-do-senhor-dos-remedios', 'quinta-da-portela-first', 'palacio-da-portela', 'quinta-das-sete-fontes-first', 'quinta-das-sete-fontes', 'liceu-infanta-dona-maria', 'escola-avelar-brotero', 'magisterio-primario', 'herois-do-ultramar']) ok(OURS.some((m) => m.id === id), id);
   for (const m of OURS) { ok(MONUMENTS[m.kind] === KINDS[m.kind], `${m.id}: ${m.kind} is not in the index`); ok(inReach(m.at[0], m.at[1]) && ringOf(m).every(([x, z]) => inReach(x, z)), `${m.id} is out of reach`); ok(m.source.length > 30, `${m.id}: source`); }
-  end(); assert.equal(OURS.length, 19);
+  end(); assert.equal(OURS.length, 20);
 });
 
 test('each is of known materials, has its feet in the ground, keeps to its outline, its height and its share of triangles', () => {
@@ -80,12 +80,12 @@ test('Alma, the halls and the bridge between them are one place on one ground', 
 });
 
 test('what lasts keeps its place, and nothing is there before its time', () => {
-  for (const [a, b] of [['observatorio-meteorologico', 'instituto-geofisico'], ['capela-remedios-first', 'capela-do-senhor-dos-remedios'], ['quinta-da-portela-first', 'palacio-da-portela']].map((p) => p.map(by))) { assert.equal(a.to, b.from, b.id); assert.deepEqual([a.at, a.turn, a.site], [b.at, b.turn, b.site], b.id); }
+  for (const [a, b] of [['observatorio-meteorologico', 'instituto-geofisico'], ['capela-remedios-first', 'capela-do-senhor-dos-remedios'], ['quinta-da-portela-first', 'palacio-da-portela'], ['quinta-das-sete-fontes-first', 'quinta-das-sete-fontes']].map((p) => p.map(by))) { assert.equal(a.to, b.from, b.id); assert.deepEqual([a.at, a.turn, a.site], [b.at, b.turn, b.site], b.id); }
   const then = (year: number) => OURS.filter((m) => stands(m, year)).map((m) => m.id).sort();
   assert.deepEqual([100, 1000, 1185, 1500].map((y) => then(y).length), [0, 0, 0, 0]);
-  assert.deepEqual(then(1660), ['capela-remedios-first', 'quinta-da-portela-first']);
-  assert.deepEqual(then(1777), ['capela-do-senhor-dos-remedios', 'fonte-de-celas', 'quinta-da-portela-first', 'quinta-das-sete-fontes']);
-  const old = ['capela-do-senhor-dos-remedios', 'fonte-da-cheira', 'fonte-de-celas', 'observatorio-meteorologico', 'palacio-da-portela', 'quinta-das-sete-fontes']; assert.deepEqual(then(1873), old); assert.deepEqual(then(1934), old);
+  assert.deepEqual(then(1660), ['capela-remedios-first', 'quinta-da-portela-first', 'quinta-das-sete-fontes-first']);
+  assert.deepEqual(then(1777), ['capela-do-senhor-dos-remedios', 'fonte-de-celas', 'quinta-da-portela-first', 'quinta-das-sete-fontes-first']);
+  const old = ['capela-do-senhor-dos-remedios', 'fonte-da-cheira', 'fonte-de-celas', 'observatorio-meteorologico', 'palacio-da-portela', 'quinta-das-sete-fontes']; assert.deepEqual(then(1873), old.map((id) => id === 'quinta-das-sete-fontes' ? `${id}-first` : id)); assert.deepEqual(then(1934), old);
   // the other stadium, across the river, is drawn as it was before
   assert.equal(by('university-stadium').kind, 'stadium'); assert.equal(by('city-stadium').from, 2003);
 });
@@ -102,6 +102,19 @@ test('the glass bay on the west side of Alma looks out to the street', () => {
 });
 
 test('the same building twice is the same building', () => { for (const m of OURS.slice(0, 6)) assert.deepEqual(drawn(m, 1).at, drawn(m, 1).at, m.id); });
+
+test('the horseshoe stair of the Seven Springs comes with the front of about 1900, with a basin of water between its arms', () => {
+  const has = (id: string) => drawn(by(id), 0), now = has('quinta-das-sete-fontes'), old = has('quinta-das-sete-fontes-first');
+  assert.ok(now.names.includes('azulejo') && !old.names.includes('azulejo')); assert.ok(now.names.includes('water') && !old.names.includes('water'));
+  const front = (h: typeof now) => Math.max(...h.at.filter((p) => p[1] > 0.5).map((p) => p[2])); assert.ok(front(now) > 5.5 && front(now) < 8.4, `${front(now)}`); assert.ok(front(old) < 1, `${front(old)}`);
+});
+
+test('the roof of the Seven Springs lies where the laser of 2024 has it', () => {
+  const { at } = drawn(by('quinta-das-sete-fontes'), 0);
+  // the highest point of the model over a place, metres over the floor
+  const top = (x: number, z: number) => { let y = -9; for (let i = 0; i < at.length; i += 3) { const [a, b, c] = [at[i], at[i + 1], at[i + 2]], d = (b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2]); if (Math.abs(d) < 1e-9) continue; const u = ((x - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (z - a[2])) / d, v = ((b[0] - a[0]) * (z - a[2]) - (x - a[0]) * (b[2] - a[2])) / d; if (u >= 0 && v >= 0 && u + v <= 1) y = Math.max(y, a[1] + u * (b[1] - a[1]) + v * (c[1] - a[1])); } return y; };
+  for (const [x, z, y] of [[0.3, -9, 12.62], [0.3, -5, 10.31], [0.3, -15, 9.49], [-9.7, -5, 11.35], [10.4, -5, 11.1], [-9.7, -1, 9.32], [-12.8, -5, 12.4], [5.85, -4.5, 12.5], [15.5, -8.5, 7.4], /* the stair: the terrace, its flight, the landing, an arm */ [2, -1, 3.9], [0.3, 1.2, 3.07], [0.3, 4, 2.15], [4.9, 4.4, 1.2]]) assert.ok(Math.abs(top(x, z) - y) < 0.4, `${x}, ${z}: ${top(x, z).toFixed(2)}, laser ${y}`);
+});
 
 test('the stadium and Alma are as high as the laser of 2024 has them', () => {
   const { ok, end } = list(), tops = new Map(['city-stadium', 'alma-shopping'].map((id) => { const m = by(id); return [id, { m, at: drawn(m, 0).at }] as const; }));

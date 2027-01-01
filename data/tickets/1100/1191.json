@@ -1,0 +1,24 @@
+{
+  "id": 1191,
+  "priority": "low",
+  "title": "1960 · Казармы Santa Ana: вид 26 февраля 1961 года",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Снимок delcampe-1307604122 с датой на обороте, Quartel de Infantaria. Сверить ворота, фасад, ограду и площадку. Записи santa-ana-barracks уже есть в модели. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:50:25.037Z"
+    }
+  ],
+  "parent": 1168,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:50:25.037Z",
+      "text": "Снимок delcampe-1307604122 с датой на обороте, Quartel de Infantaria. Сверить ворота, фасад, ограду и площадку. Записи santa-ana-barracks уже есть в модели. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "model"
+}

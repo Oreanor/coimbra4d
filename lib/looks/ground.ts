@@ -1,6 +1,5 @@
 import { CONTACT } from '../../cities/environment.ts';
-import { collegeClip, terrainLevels } from '../town/monuments/collegeLevels.ts';
-import { court13Clip } from '../town/couracaLevels.ts';
+import { CUTS_HEAD, firstCut } from './groundCuts.ts';
 import * as THREE from 'three';
 import type { BaseUniforms } from '../../src/world3d/map/materials.ts';
 import { CITY_ORIGIN, NEAR_ZOOM } from '../../cities/active.ts';
@@ -9,7 +8,6 @@ import { SOWN } from '../reach.ts';
 import { LINES, dried, plainUniform } from '../dryGrass.ts';
 import { by, type Level } from './level.ts';
 import { YARDS_GLSL, YARD_LOOK, YARD_READ, YardLook } from './yards.ts';
-import { cruzGroundClip } from '../town/monuments/cruzLevels.ts';
 
 // The land seen from close by, by any light. The engine paints each kind of land in one colour with a little noise; here
 // that colour only says what the land is (grass, wood, marsh, field, sand), and what is to be seen there comes from
@@ -439,7 +437,6 @@ const GRASS = 'vec3(0.577, 0.761, 0.447)';
 
 const HEAD = /* glsl */ `
   uniform highp sampler2DArray uGrain;
-  uniform float uCourtYear;
   uniform sampler2D uLie;
   uniform sampler2D uKind;
   uniform vec3 uHome;    // the city origin tile's corner in the scene, ground metres to one of the scene's
@@ -462,13 +459,13 @@ const HEAD = /* glsl */ `
   float bedOf(float v) { return (hash1(v) - 0.5) * 0.9 + (hash1(floor(v * 0.29) + 17.0) - 0.5) * 0.9; }
 `;
 
-// The early snapshots share one program. All later ones keep the dynamic
-// year checks so travelling between them does not compile a shader per year.
-const firstCourt = Math.min(1160, ...terrainLevels.map(level => level.from));
+// The early snapshots share one program. All later ones read the cuts of their year
+// from uniforms, so travelling between them does not compile a shader per year.
+const whole = (year?: number) => year != null && year < firstCut;
 const lieFor = (year?: number) => /* glsl */ `
     // the lie of the land here: smooth, where the mesh is in flat faces
     vec2 place = (vWorld.xz - uHome.xy) * uHome.z, onChart = place * uChart.zw + uChart.xy;
-    ${year != null && year < firstCourt ? '' : [cruzGroundClip, collegeClip, court13Clip].join('\n')}
+    ${whole(year) ? '' : 'if (leftOut(place - FORUM_AT, vWorld.y)) discard;'}
     vec4 lie = texture2D(uLie, onChart), kind = texture2D(uKind, onChart);
     // (a step no higher than a foot at the water's edge is a part of the strand, not a cut bank)
     float stepped = cutFace;
@@ -704,7 +701,7 @@ export function dressedGround(source: string, level: Level = 'medium', year?: nu
   const grain = source.indexOf(ANCHORS.grain) + ANCHORS.grain.length, colour = source.indexOf(ANCHORS.colour);
   if (!(main > 0 && grain > main && colour > grain)) return null;
   const look = `\n  #define LAND_LOOK ${by(level, 0, 1, 2)}\n  #define CLOSE ${CLOSE[level].toFixed(3)}\n  #define FORUM_AT vec2(${originOffset.map((v) => v.toFixed(1)).join(', ')})\n  #define PAST_LAST_TREE ${!SOWN.length ? '1e6' : SOWN.map(([x, z, far]) => `length(place - vec2(${(originOffset[0] + x).toFixed(1)}, ${(originOffset[1] + z).toFixed(1)})) - ${far.toFixed(1)}`).reduce((a, b) => `min(${a}, ${b})`)}\n  #define GRAIN ${GRAIN.toFixed(1)}\n  #define HEATH ${HEATH.toFixed(1)}\n  #define HEATH_SHARE ${heathShare(0).toFixed(2)}`;
-  return (source.slice(0, main) + (source.includes('float drySlope(') ? '' : dried()) + look + HEAD + source.slice(main, grain) + '\n    ' + source.slice(colour))
+  return (source.slice(0, main) + (source.includes('float drySlope(') ? '' : dried()) + look + HEAD + (whole(year) ? '' : CUTS_HEAD) + source.slice(main, grain) + '\n    ' + source.slice(colour))
     .replace(ANCHORS.normal, (it) => it + lieFor(year))
     .replace(ANCHORS.colour + added, (it) => it + COLOUR)
     .replace(ANCHORS.bumps, 'sunNormal = mix(normalize(vec3(-landTilt.x, 1.0, -landTilt.y)), sunNormal, cutFace);')

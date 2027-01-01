@@ -1,0 +1,325 @@
+# Опись улиц, Inventário Artístico de Portugal II (1947), с. 174–185. Прочитано глазами по снимкам, тикет 419.
+# страница | улица в книге | улица сейчас (имя в OSM) или - | номера | этажей не меньше | осей на верхнем этаже | коды | приметы
+# Коды: A прямоугольный avental · R фигурный avental · C cachorros у окна · J угловое окно · G водосброс-бомбарда · H выступающий дымоход · M мануэлинский проём · K срезанные или скруглённые рёбра · S балконные двери · V сплошной балкон · F старая решётка · B герб · Z изразцы · P портик или наружная лестница · D портал, дверь
+174|Largo do Castelo|-|1-8|3|8|A|самый большой ряд окон с avental, от угла Лойуш на Rua Larga; 8 окон в двух этажах
+174|Rua do Marco da Feira|-|без номера|3|18|A|продолжение того же ряда Лойуш, 18 окон, затем разрыв в три оси
+174|Rua do Marco da Feira|-|2-4|4|2|A|конец ряда Лойуш, 2 окна в трёх этажах, улица падает
+174|Largo do Castelo|-|19|3|1|A|два окна одно над другим
+174|Rua dos Estudos|-|31-37|2|2|A|два окна
+175|Rua dos Estudos|-|42|2|2|S F|на втором этаже две балконные двери XVIII в. с решётками того времени
+175|Rua dos Estudos|-|38|3|2|S F D|вторая половина XVIII в.; дверь с высоким верхом, две балконные двери на общей плите с cachorros, гнутые решётки, выше простые окна
+175|Rua dos Estudos|-|34-36|||-|дом XVIII–XIX вв.
+175|Rua dos Estudos|-|13-15|3|2|A|два окна в каждом из двух этажей
+175|Rua dos Estudos|-|5-11|3|4|A|четыре окна в двух этажах, верхние переделаны
+175|Rua dos Penedos (Câmara Pestana)|-|3-5|4|2|A|два окна в трёх этажах
+175|Rua dos Penedos (Câmara Pestana)|-|9-13|3|3|A S|два окна в каждом из двух этажей, посередине балконная дверь с карнизом
+175|Rua do Cotovelo|-|16|2|1|A|уцелело одно окно
+175|Largo da Feira|-|10-12|3|3|A S|XVII в.; три окна в двух этажах, среднее верхнее стало балконом с карнизом; тот же дом, что старый Aljube, Largo de S. João 4-9
+175|Largo da Feira|-|33-38|4|6|S C|XVII–XVIII вв.; дорические пилястры по углам, шесть балконов на cachorros, выше два этажа по шесть окон; к Rua dos Penedos одна ось
+175|Largo da Feira|-|40-41|2||A P Z F|угол с Rua dos Penedos; наружная лестница, крест из изразцов, решётка XVIII в., надпись SEE
+175|Largo da Feira|-|42-44|3||V|начало XIX в.; окна второго этажа связаны со сплошным балконом третьего
+175|Largo da Feira|-|45|4|2|A D|три ряда по два окна, дверь XVII в.
+175|Largo da Feira|-|46-47|4|2|A|два окна в трёх этажах
+175|Largo da Feira|-|против клуатра Се|||B D|конец XVIII или начало XIX в.; над воротами овальный щит с пятью полумесяцами
+175|Largo de S. João (Dr. José Rodrigues)|Largo Doutor José Rodrigues|4-9|||-|старый епископский Aljube, переделан в XIX в.
+175|Largo de S. João (Dr. José Rodrigues)|Largo Doutor José Rodrigues|16-17|3|2|A C S|две балконные двери с карнизом и окно с avental и cachorros друг над другом; ещё два окна на Rua do Rego de Água
+175|Largo de S. João (Dr. José Rodrigues)|Largo Doutor José Rodrigues|24-26|2|2|A J|два окна и угловое на Rua de S. João, там ещё два
+175|Rua das Colchas (Guilherme Gomes Fernandes)|-|6-8|3|2|A|два окна в двух этажах
+175|Rua de S. João (Sá de Miranda)|Rua de São João|5-7|3|2|A|два окна в двух этажах
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|9-15|3||A|окна в каждом из двух этажей
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|23-25|4|3|-|XVIII в.; три окна в трёх этажах с дуговым профилированным верхом
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|29-31|2|2|K D|дверь со скруглением в четверть круга, два старых окна
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|18-20|3|4|A K|четыре окна в каждом из двух этажей, у двух срезаны рёбра
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|24|3|1|A|два окна одно над другим
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|26|3|1|A|два окна одно над другим
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|28-32|3|3|A|три окна в двух этажах
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|37-39|4|1|A|три окна одно над другим
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|34-36|4|2|A|два окна в трёх этажах
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|43|3|1|A|два окна одно над другим
+175|Rua das Covas (Borges Carneiro)|Rua Borges Carneiro|40-42|3|1|A|начало XVIII в.; два окна одно над другим, у нижнего avental сужен
+176|Largo do Salvador|Largo de São Salvador|6-9|2||S C A|XVII в.; фасад площади между S. Salvador и Loureiro, балконы на cachorros с карнизами; к Rua de S. Salvador окна с avental
+176|Rua do Cabido|Rua do Cabido|19-21|2|2|A S F|окна с avental и два балкона с карнизом и вырезными решётками
+176|Rua do Cabido|Rua do Cabido|8-10|4|4|S J D|XVI в., искажён; большие ворота с карнизом, четыре балкона, щелевые окна, на последнем этаже балконы и угловая веранда
+176|Rua do Cabido|Rua do Cabido|12|2|1|A|одно окно
+176|Rua do Cabido|Rua do Cabido|31-39|3||A|окна в двух этажах
+176|Rua de S. Salvador|Rua de São Salvador|2|2||D P J|XVII в.; ворота двора с надписью SEE, портик на одной колонне, угловое окно на Rua do Loureiro
+176|Rua de S. Salvador|Rua de São Salvador|7|2||P|XVII в., переделан; во дворе портик на одной колонне
+176|Rua de S. Salvador|Rua de São Salvador|12-16|3||A|окна в двух ярусах, отдельный камень 1738 года
+176|Rua de S. Salvador|Rua de São Salvador|15|3|1|C|два окна одно над другим с cachorros
+176|Rua de S. Salvador|Rua de São Salvador|17-19|2|1|C M|только два мануэлинских cachorros с шаром по бокам окна
+176|Rua de S. Salvador|Rua de São Salvador|24-26|2||A|фасады на улицу и на Travessa do Salvador, окна с avental на обоих
+176|Rua de S. Salvador|Rua de São Salvador|31-35|3||A|угол с Couraça dos Apóstolos, между капеллой и ризницей; окна в двух этажах
+176|Travessa do Cabido|Travessa do Cabido|1-1A|2|1|A|одно окно
+176|Rua do Loureiro|Rua do Loureiro|арка D. Jacinta|2||M S G|над аркой простое мануэлинское окно, к Rua dos Coutinhos балконы XVII в., по углам карниза два водосброса
+176|Rua do Loureiro|Rua do Loureiro|33-37|3||A|два яруса окон
+176|Rua do Loureiro|Rua do Loureiro|48-50|2|2|A|два окна
+176|Rua da Matemática|Rua da Matemática|угол, Couraça dos Apóstolos 122|3|3|V S G J|XVII в., обновлён в XVIII; у башни S. Salvador; шесть водосбросов, остаток углового окна; к Couraça сплошной балкон с тремя дверями и три окна с высоким верхом
+176|Rua da Matemática|Rua da Matemática|46-52|3|4|S F|XVII в.; два ряда по четыре балкона с вырезными решётками, средние сдвинуты вместе
+176|Rua da Matemática|Rua da Matemática|15-17|3||A|два яруса окон
+176|Rua da Matemática|Rua da Matemática|2-8|||-|хозяйственная постройка XVIII в., простые дуговые верхи
+176|Rua da Matemática|Rua da Matemática|3-5|3||A|два яруса окон; дом Maria Marrafa
+176|Rua da Matemática|Rua da Matemática|1|2||A|окна в одном этаже
+176|Travessa da Matemática|Travessa da Matemática|7-9|3||A C|два яруса окон, у верхних круглые подставки для цветов
+176|Beco da Anarda|Beco da Anarda|16|2||K|XVI в.; стоит у Largo da Matemática, двери и окна со срезанными рёбрами
+176|Rua das Flores|Rua das Flores|29-31|3||A H|выступающий дымоход посередине, окна в двух этажах, остатки сграффито
+176|Rua das Flores|Rua das Flores|35-37|3||A|три яруса с окнами с avental
+176|Rua da Esperança (João Jacinto)|Rua João Jacinto|16-18|3|1|A|два окна одно над другим
+176|Rua da Esperança (João Jacinto)|Rua João Jacinto|дом во дворе|2||P|отдельный дом во дворе с боковой лестницей, красный, возможно XVII в.
+177|Rua da Esperança (João Jacinto)|Rua João Jacinto|40|3||A|окна в двух этажах
+177|Beco de S. Marcos|Beco de São Marcos|2-6|2||H K C|XVI в.; остатки выступающего дымохода, срезанные рёбра, круглая подставка для цветов
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|у Colégio Novo|||B|перестроен в XIX в.; герб XVI в. в обрамлении с пилястрами: дерево и два льва
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|угол Beco da Esperança|||-|остатки XVII в.
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|34-40|3||A|окна в двух этажах
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|80|2|1|A|одно окно
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|84-86|3||A|окна в двух этажах
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|98|3|1|A|окно в каждом из двух этажей
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|100-102|3|2|A|два окна в двух этажах
+177|Couraça dos Apóstolos|Couraça dos Apóstolos|122|3|3|V S G J|тот же дом, что угловой на Rua da Matemática
+177|Rua dos Coutinhos|Rua dos Coutinhos|11-13|2|2|A|два окна в одном этаже
+177|Rua dos Coutinhos|Rua dos Coutinhos|19-21|2|1|-|большое окно XVI в. с непрерывным профилем
+177|Rua dos Coutinhos|Rua dos Coutinhos|16-24|||M Z|дворец Costa Lobo, конец XIX в.; во дворе двойное мануэлинское окно и изразцы XVIII в.
+177|Rua dos Coutinhos|Rua dos Coutinhos|34|3||D P|дверь 1817 года; внутри лестница XVI в. с колоннами
+177|Rua de Sobre-Ripas|Rua de Sobre Ribas|12|4|1|A|три окна, по одному на этаж
+177|Rua de Sobre-Ripas|Rua de Sobre Ribas|39-43|||M|Casa de Sub-Ripas
+177|Rua Larga (Cândido dos Reis)|-|7-15|2||K A|XVI в., переделан; окно со срезанными рёбрами и суженным avental
+177|Rua Larga (Cândido dos Reis)|-|16-18|3|3|S A F|начало XVIII в.; две широкие двери со спиралями на цоколях, три балкона на сплошной плите, выше два окна с avental и средний балкон, каменный карниз
+177|Rua Larga (Cândido dos Reis)|-|54-56|2|1|S|балкон с карнизом
+177|Rua do Borralho|-|4-8|2|2|A|уцелели два окна
+177|Rua do Borralho|-|10-16|4|3|A|три окна в трёх ярусах
+177|Rua do Borralho|-|26-28|3|3|A P|три окна, на другом этаже два, крытая наружная лестница
+177|Rua do Borralho|-|7-11|3|4|A D|дверь с карнизом, два ряда по четыре окна
+177|Rua do Borralho|-|32-36|3|3|A|три окна в каждом из двух этажей
+177|Rua do Forno|-|11-15|4|4|A D|XVII–XVIII вв.; три ряда по четыре окна с суженным avental; к Rua do Borralho (№ 30) ещё по два окна на этаж
+177|Rua do Forno|-|26-28|3|2|A|два окна в каждом из двух этажей
+177|Rua do Forno|-|30|3|1|A|два окна одно над другим
+177|Rua do Forno|-|34|3|1|A|два окна одно над другим
+178|Rua dos Anjos|-|9|4|2|A|два окна в трёх этажах
+178|Rua dos Anjos|-|22-26|3|2|A|два окна в каждом из двух этажей
+178|Travessa de S. Pedro|-|5-7|2||A|несколько окон
+178|Travessa de S. Pedro|-|9-11|2||A|окна того же типа
+178|Travessa de S. Pedro|-|13-17|2||A|casa da videira, окна того же типа
+178|Travessa de S. Pedro|-|21|||-|уступ на месте колокольни церкви S. Pedro
+178|Travessa de S. Pedro|-|угол Rua do Borralho|2||M|карниз XVI в., мануэлинское окно
+178|Rua de S. Pedro|-|низ улицы, у Couraça|3|2|A|два окна в каждом из двух этажей
+178|Rua do Norte|Rua do Norte|4|||D|портал S. Miguel, два ангела с картушем, первая половина XVIII в.; это дверь Се, не дом
+178|Rua do Norte|Rua do Norte|34|2|2|A|в изломе улицы, два окна
+178|Rua do Norte|-|снесённая часть, угол Rua do Cosme|2||J M S A|XVI в.; против Casa dos Melos, угловое мануэлинское окно, ренессансный балкон, четыре окна с avental; снесён до 1947
+178|Rua das Cozinhas|-|без номера|||A|несколько домов, улицы уже нет
+178|Rua da Trindade (José Falcão)|Rua José Falcão|44-50|3|3|A|три окна в двух этажах
+178|Rua da Trindade (José Falcão)|Rua José Falcão|54|3|1|A|два окна одно над другим
+178|Rua da Trindade (José Falcão)|Rua José Falcão|60-62|2|2|A Z|изразцовая икона, два окна в одном этаже
+178|Rua da Trindade (José Falcão)|Rua José Falcão|64|3|2|A|одно окно в одном ярусе, два в другом, ещё одно к Rua do Borralho
+178|Rua da Trindade (José Falcão)|Rua José Falcão|68-69|||-|Casa da Ilha, стоит отдельно, переделана
+178|Largo da Pedreira|-|4-6|2|2|R|XVIII в.; два окна с фигурным avental и одно на боковом фасаде
+178|Rua dos Grilos|Rua Doutor Guilherme Moreira|4-8|2|2|A|два окна в одном этаже
+178|Rua da Ilha|Rua da Ilha|2-8|||-|фасад домов капитула, переделан в XVIII или XIX в.
+178|Largo da Sé-Velha|Largo da Sé Velha|27-29|2|4|S|XVII в.; дома капитула, четыре балкона с карнизом, общий карниз
+178|Largo da Sé-Velha|Largo da Sé Velha|30|2|2|S|два балкона с плитами XVII в.
+178|Beco da Carqueja|Beco da Carqueja|2|2|1|A|одно окно на Largo da Sé Velha
+178|Beco da Carqueja|Beco da Carqueja|9|||K D|XVII в.; дверь со скруглением в четверть круга
+178|Rua de S. Cristóvão|Rua de São Cristóvão|1|||D|дверь из остатков пилястр XVI в., дата 1581
+178|Travessa de S. Cristóvão|Travessa de São Cristóvão|1|3|2|S A|балкон с профилем, выше два окна
+178|Palácios Confusos|Palácios Confusos|4|3||H A|поворот к Travessa da Couraça; на углу выступающий дымоход на cachorros, окна в двух этажах
+178|Palácios Confusos|Palácios Confusos|6|2|1|A|одно окно
+178|Palácios Confusos|Palácios Confusos|3-5|4||J H A Z|дом изразцовых крестов; три угловых окна друг над другом, к Esteirinhas выступающий дымоход и окна с avental
+178|Palácios Confusos|Palácios Confusos|9|3|1|A|два окна одно над другим
+178|Palácios Confusos|Palácios Confusos|11|2|1|A|одно окно
+178|Palácios Confusos|Palácios Confusos|13|2|1|K|XVII в.; над дверью окно со скруглением в четверть круга
+178|Palácios Confusos|Palácios Confusos|15|||B|до переделки здесь был герб Melos или Almeidas, XVI в.
+179|Travessa da Couraça|Travessa da Couraça de Lisboa|6-8|3|2|S A|балкон с карнизом, выше два окна
+179|Rua das Esteirinhas|Rua das Esteirinhas|4-6|3||A D G|окна в двух этажах, старая дверь, каменный карниз, на углу водосброс
+179|Rua das Esteirinhas|Rua das Esteirinhas|15|2|2|P K A|маленький портик, окно со срезанными рёбрами и окно с avental
+179|Rua das Esteirinhas|Rua das Esteirinhas|30|2|1|A|окно над дверью
+179|Beco de S. Cristóvão|Beco de São Cristóvão|1|2|1|A|одно окно
+179|Beco de S. Cristóvão|Beco de São Cristóvão|2|||K D|дверь сада со скруглением в четверть круга
+179|Rua dos Militares|-|4-8|4|3|S A|XVII в.; квадратные щели над первым этажом, широкий карниз, три балкона, выше три окна
+179|Rua dos Militares|-|26|2||J A|стоит отдельно, главный фасад на Terreiro da Pela, угловое окно видно у Эльсдена
+179|Rua dos Militares|-|49-50|2|1|A|одно окно, второе на Beco dos Militares
+179|Rua dos Militares|-|37|3|2|A|два окна в двух этажах
+179|Rua dos Militares|-|39-41|3|2|A D|карнизы двух дверей сходятся над средним окном; два окна с avental и карнизом, выше два простых
+179|Rua dos Militares|-|43-47|3|4|A|четыре окна в двух этажах
+179|Couraça de Lisboa|Couraça de Lisboa|35-37|3|2|A|два окна в двух этажах, avental восстановлен раствором
+179|Couraça de Lisboa|Couraça de Lisboa|39|2|2|A|два окна
+179|Couraça de Lisboa|Couraça de Lisboa|41|3|3|A|переделан; три окна на втором ярусе и два на третьем
+179|Couraça de Lisboa|Couraça de Lisboa|51|3||F|на третьем ярусе решётка из круглых прутьев с кольцами
+179|Couraça de Lisboa|Couraça de Lisboa|55|2|2|A|два окна, avental вровень со стеной
+179|Couraça de Lisboa|Couraça de Lisboa|63-65|3|2|A|два окна на третьем ярусе
+179|Couraça de Lisboa|Couraça de Lisboa|6|2|3|A|три окна, avental снизу укорочен
+179|Couraça de Lisboa|Couraça de Lisboa|105|2|1|A C|одно окно, avental сужен, два cachorros
+179|Rua da Alegria|Rua da Alegria|35-39|2|2|S|переделан; два балкона с карнизом
+179|Rua de Quebra-Costas|Rua de Quebra-Costas|Pátio de Castilho|2||D B S F|XVIII в.; портал с дуговым верхом и гладким щитом под короной; к Arco de Almedina балконы с вырезными решётками
+179|Rua de Quebra-Costas|Rua de Quebra-Costas|4-8|3|3|S A F|фасад с изломом к Beco da Imprensa; три балкона и три окна с карнизом, к переулку балкон с окном и ещё два окна
+179|Rua de Quebra-Costas|Rua de Quebra-Costas|57-59|2|2|K A|полузаложенная дверь со срезанными рёбрами, два переделанных окна
+179|Beco de Cima|Beco de Cima|2|3|2|A|два окна в одном этаже, одно в следующем
+179|Beco de Cima|Beco de Cima|6|2|1|K|окно со срезанными рёбрами
+179|Beco da Imprensa|Beco da Imprensa|1|4||A P|на третьем ярусе окно с avental, на последнем открытая веранда в два пролёта с дорической колонной и деревянной балкой
+179|Beco da Imprensa|Beco da Imprensa|12|||M D|мануэлинский верх двери, два цветка и герб Португалии
+179|Arco de Almedina|Arco de Almedina|18-22|3|2|S|два балкона с профилем, выше два переделанных окна
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|2|||D|вход Casa dos Alpoins
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|10-12|4||A|в книге напечатано «10-11»; окна в трёх этажах, число неровное
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|18-26|||-|Casa da Nau
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|9-11|3|3|A G|на третьем ярусе три окна, на углу водосброс
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|между театром и Escadas de S. Cristóvão|3|2|A|два окна в двух этажах
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|30-40|4|2|S F A|XVII в., переделан в XIX; сдвоенные двери и окна в пол, наверху два балкона с решётками XVII в. и окна с avental; похожий фасадик к Escadas de S. Cristóvão
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|42-46|3|2|A|два окна в двух этажах
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|29-35|2|3|A|три окна
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|48-52|3|2|A|два окна в двух этажах
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|39-41|2|2|A|два окна в одном этаже
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|66-68|4|2|A|дом рождения J. A. de Aguiar; два окна в трёх этажах
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|78|2|1|A|одно окно
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|82-84|3|1|A|два окна одно над другим
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|100-104|4|3|S F A|квадратные щели в антресоли, три балкона с вырезными решётками, выше три окна
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|65-67|3|2|A|на каждом этаже два сдвинутых окна; дом смерти A. A. Gonçalves
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|108-110|3|2|A S F|два окна с avental, два простых балкона, у одного вырезная решётка
+180|Rua do Correio (Joaquim António de Aguiar)|Rua Joaquim António de Aguiar|118-120|3|2|A|два окна в двух этажах
+180|Beco das Cruzes|Beco das Cruzes|8|2|1|K|окно со срезанными рёбрами
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|1-9|2|2|S|два балкона с карнизом, плиты переделаны
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|26-28|3|1|A M K C|окно с avental, выше мануэлинское со срезанными рёбрами и двумя cachorros
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|30-38|3|3|M D S F A|мануэлинская дверь № 34, три балкона с вырезными решётками, выше три окна
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|39-41|3||A|окна в двух этажах
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|40-42|3|1|A|два окна одно над другим
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|55|3|3|D B A S F|casa do Correio; ворота с гербом в карнизе, до угла Beco das Cruzes два окна и два балкона с круглыми прутьями, третий балкон над воротами
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|44-52|3|6|M D B S F A K C|мануэлинская дверь № 50, над № 44 (карандашом исправлено на 46) щит XVII в.; шесть балконов, три из них мануэлинские, выше шесть окон с avental и срезанными рёбрами
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|54-56|3|3|S A|три балкона, выше два окна с avental, среднее переделано
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|58-70A|3|10|S G|XVI в.; десять проёмов на втором этаже, окна и балконы чередуются, профилированный пояс, выше семь окон, в карнизе восемь водосбросов
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|72-74|4|3|K C|раннее Возрождение; резной фриз между двумя окнами, выше три окна с профилем, на четвёртом ярусе два со срезанными рёбрами, у одного круглые подставки
+180|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|75|3|1|A|два окна одно над другим
+181|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|79-81|3|3|S A|XVII в.; балкон и два окна, выше два окна с avental
+181|Rua das Fangas (Fernandes Tomás)|Rua Fernandes Tomás|87-91|4|3|S C F|вторая половина XVIII в.; три балкона на двух cachorros, высокие профилированные верхи, выше два этажа простых окон
+181|Largo da Portagem (Miguel Bombarda)|Largo da Portagem|9-11|4|2|V F A|сплошной балкон с вырезной решёткой, выше два этажа по два окна
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|53-55|4|2|V F A|две сдвинутые балконные двери с общим верхом и балконом, выше два этажа по два окна
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|103-111|3||M|с тыла мануэлинское окно и ещё одно через два яруса; напротив дом с двумя арками на восьмигранной колонне, мануэлинская дверь и два окна
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|125-129|4|2|V F A|на третьем ярусе два балкона на общей плите с решёткой XVIII в., выше два окна
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|131-134|4|2|A|два сдвинутых окна на третьем и четвёртом ярусах
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|181-189|4|3|S F A|три щели в антресоли, три балкона с вырезными решётками, выше два окна и балкон
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|88-92|3||R|XVIII в.; на третьем ярусе окна с фигурным avental и гнутым карнизом
+181|Rua da Calçada (Ferreira Borges)|Rua Ferreira Borges|138-148|||-|XIX в. во вкусе XVIII
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|24|3|2|-|XVI в.; два окна с непрерывным профилем в двух этажах
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|43|2|1|G|XVI в.; окно с непрерывным профилем, водосброс на карнизе
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|45|2|1|K D|дверь XVII в. с карнизом и широким скруглением, окно XVI в.
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|47-49|3|6|A G|XVI в.; пояс под вторым этажом, пять окон, у четырёх профиль, выше шесть окон с avental, четыре водосброса
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|56-60|2|1|M|мануэлинское окно с двумя килевидными арками
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|51|||D|дверь с карнизом
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|64|3|1|S F|балкон с вырезной решёткой на третьем ярусе
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|68-68A|3|2|S F|два балкона в двух этажах с вырезными решётками
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|144-146|2|2|K D|две двери с трапециевидным верхом, два окна со скруглением
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|160-162|2|2|A|два окна
+181|Rua do Corpo de Deus (Pedro Cardoso)|Rua do Corpo de Deus|164|2|1|A|одно окно
+181|Praça Velha (do Comércio)|Praça do Comércio|19-31|||-|королевская больница, описана отдельно
+181|Praça Velha (do Comércio)|Praça do Comércio|32-33|4|2|S R|XVIII в., угловой; два балкона с дуговым верхом, выше два этажа по два окна с фигурным avental; к Azeiteiras по окну на этаж
+181|Praça Velha (do Comércio)|Praça do Comércio|34-36|4|2|V F A|сплошной балкон с вырезной решёткой, выше два этажа по два окна
+181|Praça Velha (do Comércio)|Praça do Comércio|37-42|5|6|V F A|XVIII в.; две равные части по три оси, антресоль, сплошной балкон, ещё два этажа, наличники как пилястры; к Rua das Solas по три окна на этаж
+182|Praça Velha (do Comércio)|Praça do Comércio|43-49|3|7|S A C G F|XVII–XVIII вв.; семь осей, балконы связаны на пяти средних, выше окна с филёнчатым avental, карниз с фризом, цилиндрические водосбросы; к Rua das Solas одна ось с решёткой
+182|Praça Velha (do Comércio)|Praça do Comércio|50-53|5|4|V C A|четыре окна антресоли, сплошной балкон на cachorros, выше два этажа по четыре окна
+182|Praça Velha (do Comércio)|Praça do Comércio|68-71|6||-|конец XVIII в.; шесть этажей окон с высоким верхом, последний, возможно, позднее
+182|Praça Velha (do Comércio)|Praça do Comércio|72-73|6||A S F|XVI в., искажён; на третьем, четвёртом и шестом ярусах окна с avental и профилем, на пятом балконы с вырезными решётками
+182|Praça Velha (do Comércio)|Praça do Comércio|94-96|5|3|V F R|XVIII в.; антресоль, сплошной балкон с вырезной решёткой, балкон и два окна с фигурным avental, выше три окна
+182|Praça Velha (do Comércio)|Praça do Comércio|107-108|4|1|A|три окна одно над другим
+182|Praça Velha (do Comércio)|Praça do Comércio|109-111|4|2|A Z|изразцовая икона, два окна в трёх этажах
+182|Rua dos Gatos|Rua dos Gatos|1-3|3|2|A|два окна в двух этажах
+182|Rua do Sargento-mor|Rua do Sargento-Mor|7-11|3|2|A|два окна в каждом из двух этажей
+182|Rua do Sargento-mor|Rua do Sargento-Mor|4-6|3||-|деревянный фасад уступами
+182|Rua do Sargento-mor|Rua do Sargento-Mor|14-18|3|2|S F|XVIII в.; два балкона с гнутыми решётками на третьем ярусе
+182|Adro de Cima|Adro de Cima|1-3|4|3|A C S|угловой; по три окна в трёх этажах, у верхних cachorros; к Travessa dos Gatos, но с № 112 площади, два балкона
+182|Rua dos Esteireiros|Rua dos Esteireiros|12-14|3|2|A|два окна в двух этажах, у нижних розетки XVI в.
+182|Rua dos Esteireiros|Rua dos Esteireiros|16-20|2||A|окна переделаны
+182|Rua dos Esteireiros|Rua dos Esteireiros|36|2|1|A|одно окно
+182|Beco dos Prazeres|Beco dos Prazeres|8|3|2|A|два окна в двух этажах
+182|Largo do Romal|Largo do Romal|угол больницы|||-|угол королевской больницы, XVI в.
+182|Largo do Romal|Largo do Romal|5-9|3|2|A|два окна в двух этажах
+182|Largo do Romal|Largo do Romal|21|2|1|K|XVII в.; окно с широким скруглением
+182|Rua das Azeiteiras|Rua das Azeiteiras|6-8|3|2|A C|два окна в двух этажах, у верхних cachorros
+182|Rua das Rãs|Rua das Rãs|1-3|2|3|A|три окна в одном этаже
+182|Rua das Solas (Adelino Veiga)|Rua Adelino Veiga|16-18|3|2|M S|два мануэлинских окна с цветком, выше поздний балкон
+182|Rua das Solas (Adelino Veiga)|Rua Adelino Veiga|23-25|3|2|A|два окна на третьем ярусе
+182|Rua das Solas (Adelino Veiga)|Rua Adelino Veiga|66|2|2|J C G|Возрождение; пояс, угловое окно с балясинами и фронтоном, два водосброса, один на том же углу
+182|Rua do Paço do Conde|Rua do Paço do Conde|1-11|3|8|A P|гостиница Paço do Conde, разрешена в 1622; на третьем ярусе восемь окон, арка двора в два яруса, во дворе колодец
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|12-14|4|2|A C|два окна на третьем и четвёртом ярусах, у верхних cachorros
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|30|4|1|A|угловой; три окна одно над другим, к Rua das Padeiras два
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|27|3|1|A H K|угловой; два окна одно над другим, к Largo da Freiria (18-21) по два окна на двух этажах и выступающий дымоход на cachorros
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|40-42|||-|XVII в., переделан в XIX
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|50-52|3|2|A|два окна в двух этажах
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|63-67|3|2|A|два окна в двух этажах
+183|Rua dos Sapateiros (Eduardo Coelho)|Rua Eduardo Coelho|80-82|2|2|A C|два окна с cachorros на втором этаже
+183|Rua Velha|Rua Velha|7-8|2||A H|угол Travessa da Rua Velha; искажён, выступающий дымоход на cachorros
+183|Travessa da Rua Velha|Travessa da Rua Velha|3-5|2|2|A|искажён, два окна
+183|Travessa da Rua Velha|Travessa da Rua Velha|10-12|3|2|A|два окна в каждом из двух ярусов
+183|Travessa da Rua Velha|Travessa da Rua Velha|14-16|3|2|A|два окна в двух этажах
+183|Travessa da Rua Velha|Travessa da Rua Velha|11|||M D|широкая мануэлинская дверь с тонкими колонками
+183|Travessa da Rua Velha|Travessa da Rua Velha|13-17|2||A|окна с avental
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|1-7|3|4|A C|четыре окна в двух этажах, у верхних cachorros
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|9-11|3|2|A|два окна в двух этажах
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|13-17|3|2|A|два окна в двух этажах
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|19-21|3|2|A|два окна в двух ярусах
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|8-10|2|2|A|два окна на втором этаже
+183|Rua do Almoxarife (António Augusto dos Santos)|Rua do Almoxarife|12-14|2|2|A|два окна на втором этаже
+183|Rua das Padeiras|Rua das Padeiras|25-29|2|2|K C|два окна со срезанными рёбрами, у одного cachorros и подставка для цветов
+183|Rua das Padeiras|Rua das Padeiras|52-54|3|2|A|два окна в двух этажах
+183|Rua da Gala|Rua da Gala|27-29|3|2|A|два окна на третьем ярусе
+183|Largo de Sansão (Praça 8 de Maio)|Praça 8 de Maio|11-13|4|4|S C|XVII–XVIII вв.; между Visconde da Luz и Corvo, по четыре балкона в двух этажах, верх и фасад к Visconde da Luz прибавлены позднее
+183|Largo de Sansão (Praça 8 de Maio)|Praça 8 de Maio|21-23|3|5|V|XVIII в.; пять балконов с угловатым карнизом на сплошной плите, верх окон третьего яруса переделан
+183|Largo de Sansão (Praça 8 de Maio)|Praça 8 de Maio|31-35|4|2|S F A|угол с Sofia, XVII–XVIII вв.; две оси к Rua Direita и три к Sofia, круглые прутья с кольцами на третьем ярусе, выше филёнчатый avental
+183|Largo de Sansão (Praça 8 de Maio)|Praça 8 de Maio|40-42|4|3|V A|XVII в., искажён; три окна антресоли, два этажа по три балкона, к переулку окна с avental
+184|Largo de Sansão (Praça 8 de Maio)|Praça 8 de Maio|дом за 40-42 в переулке|3|3|A|три окна в двух этажах
+184|Rua das Figueirinhas (Martins de Carvalho)|Rua Martins de Carvalho|10|2|1|V C F|балкон с карнизом на трёх cachorros, вырезная решётка
+184|Rua das Figueirinhas (Martins de Carvalho)|Rua Martins de Carvalho|22-26|3|2|A|два окна в двух этажах
+184|Rua das Figueirinhas (Martins de Carvalho)|Rua Martins de Carvalho|32-34|3|2|A C|два окна в двух этажах, у каждого один cachorro
+184|Rua do Corvo|Rua do Corvo|2-4|2|2|S F|два балкона с профилем и вырезными решётками
+184|Rua do Corvo|Rua do Corvo|6-10|2|3|S F G|три балкона с карнизом и вырезными решётками, два цилиндрических водосброса
+184|Rua do Corvo|Rua do Corvo|13|3|1|S F|XVII в.; два связанных балкона друг над другом
+184|Rua do Corvo|Rua do Corvo|15-17|4|2|-|XVIII в.; три ряда по два окна
+184|Rua do Corvo|Rua do Corvo|18-22|3|2|A|два окна в двух этажах
+184|Rua do Corvo|Rua do Corvo|35-39|2|2|A|два окна
+184|Rua do Corvo|Rua do Corvo|46-48|4|2|A Z|изразцовая икона, два окна на третьем и четвёртом ярусах
+184|Rua do Corvo|Rua do Corvo|49-51|2||A|окна переделаны
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|13-17|3|3|A|три окна в двух этажах, у нижних avental сбит
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|27-31|4|2|A|два окна на третьем и четвёртом ярусах
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|58-60|3|2|A|два сдвинутых окна в двух этажах
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|70-74|3|2|A|два окна в двух этажах
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|88-92|3|3|A|три окна в двух этажах
+184|Rua da Louça (Bordalo Pinheiro)|Rua da Louça|96-98|2|2|A|два окна
+184|Rua da Moeda|Rua da Moeda|5-7|3|2|A|два окна в двух этажах
+184|Rua da Moeda|Rua da Moeda|17|2|1|A|одно окно
+184|Rua da Moeda|Rua da Moeda|24-28|4|2|A|два окна в трёх этажах
+184|Rua da Moeda|Rua da Moeda|44-46|2|2|S F|переделан; два балкона с круглыми прутьями
+184|Rua da Moeda|Rua da Moeda|51-53|2||A K|avental сбит, срезанные рёбра
+184|Rua da Moeda|Rua da Moeda|57-61|2|2|A|два переделанных окна
+184|Rua da Moeda|Rua da Moeda|72|2||F|решётка XVIII в. с гнутыми прутьями
+184|Rua da Moeda|Rua da Moeda|65-71|2|4|A|четыре окна
+184|Rua Direita|Rua Direita|без номера|||A|много рядовых домов с avental, без перечня
+184|Rua de João Cabreira|Rua João Cabreira|14|2||K|окна со срезанными рёбрами
+184|Rua de João Cabreira|Rua João Cabreira|середина улицы|||G|наверху фасада мануэлинский водосброс в виде змея
+184|Rua da Sofia|Rua da Sofia|37-39|2||S C|балконные двери с карнизом на cachorros
+184|Rua da Sofia|Rua da Sofia|65-69|||-|начало XIX в.
+184|Rua da Sofia|Rua da Sofia|64-72|||-|конец нового корпуса инквизиции
+184|Rua da Sofia|Rua da Sofia|32-40|||-|остатки жилых домов Colégio das Artes, потом служителей инквизиции
+184|Ladeira de Santa Justa|Ladeira de Santa Justa|16-20|2|2|A|два окна
+184|Ladeira de Santa Justa|Ladeira de Santa Justa|30-32|2|2|A|два окна
+184|Ladeira de Santa Justa|Ladeira de Santa Justa|38-40|3|2|A|два окна в двух этажах
+184|Rua de Montarroio|Rua de Montarroio|25|2|1|A|окно XVI в., переделано
+184|Rua de Montarroio|Rua de Montarroio|37|2|1|A C H|окно с cachorros, на углу с travessa выступающий дымоход
+184|Rua de Montarroio|Rua de Montarroio|43|2||F|XVIII в.; решётки с встречным рисунком, похожи на балясины
+184|Travessa de Montarroio|Travessa de Montarroio|25-27|2||H|переделан; высокий выступающий дымоход на двух cachorros
+184|Beco de Montarroio|Beco de Montarroio|28|2|2|A|два окна
+185|Bairro de S. Bento|-|1-1A|2|2|A|переделан; два окна, над дверью надпись «N 2 S. JOAO N 128»
+185|Azinhaga do Cidral|Azinhaga do Cidral|Quinta dos Alpões|2||A D B|XVIII в., переделан; дверь с дуговым верхом и гербом
+185|Bairro de Santa Ana|Rua da Infantaria 23|24-26|2|4|A|четыре окна на втором этаже
+185|Estrada da Beira|Rua do Brasil|начало улицы, за парком|3|4|A S F D B|XVIII в.; на втором этаже два окна между двумя балконами, выше четыре окна, на узком торце дверь с гербом
+185|Estrada da Beira|Rua do Brasil|Casa do Baptista|3|4|S D|XVII в.; дверь с карнизом и четыре окна, выше четыре балкона
+185|Estrada da Beira|Rua do Brasil|склад против Casa do Baptista|||M D|мануэлинская дверь
+185|Arregaça|-|ворота усадьбы семинарии|||D|XVIII в.; фронтон с высоким крестом и рельефом Святого Семейства; это ворота, не дом
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|26|2||P S|XVIII в.; угол с наружной лестницей, каменные столбики и решётка
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|32|2|3|A|три окна
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|33|2|1|A|одно окно
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|39-41|2|2|A|два окна
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|61|2|2|A|два окна
+185|Rua Bernardo de Albuquerque (Celas)|Rua Bernardo Albuquerque|63-61|2|2|A C|так напечатано, второе число, видимо, опечатка; окно с cachorros и окно без них
+185|Rua de Manso Preto (Celas)|Rua Manso Preto|14-16|2|3|A C|три окна с cachorros
+185|Rua de Manso Preto (Celas)|Rua Manso Preto|9-11|2|2|A|два окна
+185|Rua de Manso Preto (Celas)|Rua Manso Preto|17|2|1|K D A|дверь со срезанными рёбрами, окно
+185|Rua de Manso Preto (Celas)|Rua Manso Preto|20-22|2|2|A|два окна
+185|Celas, adro|-|гостиничные дома монастыря|||-|описаны в статье о монастыре
+185|Rua das Parreiras (Celas)|Rua das Parreiras|1-5|2|1|A|одно окно
+185|Rua da Saragoça (Santa Clara)|-|угловой дом|3|1|A C|на каждой стороне два окна одно над другим, у верхних cachorros
+185|Olivais do Calhabé|-|против нового лицея|||A|отдельный дом с avental, без адреса
+186|Quintas nos arredores|-|без номера|||A|дома скромных усадеб вокруг города, автор их не перечисляет

@@ -1,0 +1,24 @@
+{
+  "id": 1223,
+  "priority": "medium",
+  "title": "1960 · Газеты и журналы 1958–1962: Diário de Coimbra, Século Ilustrado, Flama, Gazeta dos Caminhos de Ferro, Via Latina",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "У нас подшивки кончаются 1899 годом. Проверить, что открыто в сети. Чего нет, внести в список для городской библиотеки: sites/catalog/pedido-bmc.md, одной строкой с годами и темами (дороги, открытия улиц, стадион, стройка союза). Hemeroteca de Lisboa отвечает нашим программам отказом 403, открывать в браузере. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:51:17.917Z"
+    }
+  ],
+  "parent": 1171,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:51:17.917Z",
+      "text": "У нас подшивки кончаются 1899 годом. Проверить, что открыто в сети. Чего нет, внести в список для городской библиотеки: sites/catalog/pedido-bmc.md, одной строкой с годами и темами (дороги, открытия улиц, стадион, стройка союза). Hemeroteca de Lisboa отвечает нашим программам отказом 403, открывать в браузере. Досье: sites/coimbra-timeline/dossiers/year-1960/photos.md, файлы снимков в photos.tsv."
+    }
+  ],
+  "phase": "materials"
+}

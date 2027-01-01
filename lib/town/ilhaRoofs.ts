@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type {CompoundRoof, House, P, RoofPanel, RoofPart, RoofPlane} from './city.ts';
 import type {Look} from './houses.ts';
 
@@ -47,14 +48,14 @@ export function ilhaRoof(h:House,look:Look):Look {
   const {slope,light,dormer}=frame(ring);
   const fit=(compound:CompoundRoof)=>({...look,roof:{...look.roof,compound},dormer:false,
     chimneys:0,jetty:0,boxDormers:undefined,parapet:false,terrace:false});
-  if (h.seed===1656294171 && h.floor===67.54 && h.floors===2 && !h.lidar?.compound) {
+  if (h.seed===1656294171 && onFloor(h,67.54) && h.floors===2 && !h.lidar?.compound) {
     // At the bend the two street roofs are lower than the west return.
     return fit({slopes:[[-.3211,-.3811,74.03],[.2879,.3165,76.696],[-.4314,.3421,87.985],
       slope(.49,0,63.14),slope(0,-.55,81.79),[-.2927,.2223,80.299],[.2319,-.1976,76.627],
       slope(0,.61,72.34),slope(0,-.42,84.22),[0,0,74.13],slope(0,.5,73.64)],
       groups:[[0,1,2],[2,3,4,10],[5,6,7,8],[9]]});
   }
-  if (h.seed===2052931109 && h.floor===68.51 && h.floors===2) {
+  if (h.seed===2052931109 && onFloor(h,68.51) && h.floors===2) {
     const chimney=h.lidar?.compound?.caps?.find(c=>c.chimney);
     return fit({slopes:[[-.3119,-.3235,77.757],[.3331,.2664,83.172],
       [.2097,.2572,81.222],slope(-1.35,0,97.23),slope(0,-.45,82.18)],
@@ -63,7 +64,7 @@ export function ilhaRoof(h:House,look:Look):Look {
       panels:[light(.48,3.2),light(4.05,3.53),light(7.31,3.5),light(-.85,9.14),
         light(2.94,9.68),light(6.47,10.24),light(11.96,10.17,1.96,1.31)]});
   }
-  if (h.seed===61780326 && h.floor===73.75 && h.floors===1) {
+  if (h.seed===61780326 && onFloor(h,73.75) && h.floors===1) {
     const previous=h.lidar?.compound, caps=previous?.caps;
     if (!previous || !caps || caps.filter(c=>c.dormer).length!==3) return look;
     return fit({...previous,caps:[...caps,
@@ -71,17 +72,25 @@ export function ilhaRoof(h:House,look:Look):Look {
       dormer(5.05,7.81,-2.62,1.26,81.99,.3),dormer(1.82,7.88,-1.92,.74,81.96,.28),
       stack(-179.45,179.37,84.72,.52)],panels:[light(11.22,3.27,.55,.49)]});
   }
-  if (h.seed===237898124 && h.floor===71.85 && !h.lidar?.compound)
+  if (h.seed===237898124 && onFloor(h,71.85) && !h.lidar?.compound)
     return fit({slopes:[[-.3162,.1168,76.435]],groups:[[0]]});
-  if (h.seed===54699545 && h.floor===69.3 && !h.lidar?.compound)
+  if (h.seed===54699545 && onFloor(h,69.3) && !h.lidar?.compound)
     return {...fit({slopes:[[-.182,.0295,74.821]],groups:[[0]]}),floors:[4.71]};
   return look;
+}
+
+/** The street wall of 1801 (view of March 2022, dossiers/today/rua-da-ilha): plaster over a plinth of slabs that keeps one level while the street climbs,
+ * three narrow barred lights without frames, nothing else as far as the gate of Santa Rita. Heights over the sea; they were set out from two places in the street. */
+export function ilhaStreet(h:House,look:Look,eaves:number):Look {
+  const lights:Record<number,readonly number[]>={0:[-.93,2.78],1:[-.95]};
+  return {...look,floors:[eaves-h.floor],jetty:0,wall:'white',low:undefined,corners:undefined,cornice:undefined,belts:undefined,wide:0,deep:.2,base:['slabHoney',76.2-h.floor],baseRound:true,sideBase:undefined,
+    holes:(s)=>(lights[s.edge ?? -1] ?? []).map(u=>({u,half:.23,y0:76.35-h.floor,y1:78.55-h.floor,pane:'plain' as const,grille:'bars' as const,sill:false}))};
 }
 
 export function ilhaParts(h:House):RoofPart[]|undefined {
   const ring=survey(h);
   if (!ring) return;
-  if (h.seed===25493349 && h.floor===75.8 && h.floors===2) {
+  if (h.seed===25493349 && onFloor(h,75.8) && h.floors===2) {
     const [a,b,c,d,e]=ring;
     const north=mix(a,e,.58),south=mix(c,d,.505);
     const terrace=(ring:P[],edges:number[],eaves:number,rims:number[]):RoofPart=>({
@@ -96,7 +105,7 @@ export function ilhaParts(h:House):RoofPart[]|undefined {
     return [terrace([a,b,c,south,north],[0,1,2,-1,4],79.51,[0,1,2,4]),
       terrace([south,d,e,north],[2,3,4,-1],81.43,[0,1,2,3])];
   }
-  if (h.seed===1833170678 && h.floor===75.92 && h.floors===2 && h.courts?.rings.length===1 &&
+  if (h.seed===1833170678 && onFloor(h,75.92) && h.floors===2 && h.courts?.rings.length===1 &&
     same(h.courts.rings[0],courtyard)) {
     const [a,b,c,d,e,f,g,hill,i,j,,l,m,n,o]=ring;
     const [p,q,r,s]=h.courts.rings[0],north=mix(b,c,.138),south=ilhaAnnex[2],step=ilhaAnnex[3];

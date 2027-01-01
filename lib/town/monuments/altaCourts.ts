@@ -1,3 +1,5 @@
+import { YARD } from './artesPlan.ts';
+import { COURT } from './jeronimoPlan.ts';
 import { PORTICO_LEVEL, ruinApproach, ruinTreads } from './forumPlan.ts';
 
 // Local metres, relative to each monument's own entrance, not the
@@ -7,8 +9,10 @@ type Box = readonly [number, number, number, number];
 export const pedreiraCourt: Box = [-.8,-11.2,5.6,-4];
 export const jesusWest: Box = [-32.8, -42, -10.8, -8.7];
 export const jesusEast: Box = [2.4, -42, 31.7, -8.7];
-export const reception: Box = [-10.2, -42, 13.3, -13.8];
-export const sacristy: Box = [-0.9, -26.9, 9.2, -10.6];
+export const reception: Box = [-8.9, -38.1, 12.4, -14.6];
+/** The yard by the sacristy lies this far under the floor of the range (ground returns of 2024). */
+export const SACRISTY_YARD = -1.4;
+export const sacristy: Box = [-2.6, -24.9, 9.2, -11.4];
 export const artesYard = (w: number, d: number, inset: number): Box =>
   [-w / 2 + inset, -d + inset, w / 2 - inset, -inset];
 
@@ -17,11 +21,11 @@ type Court = { box: Box; level: number; centre?: number };
 const layouts: Record<string, Court[]> = {
   'jesus-college': [{ box: jesusWest, level: 0.04 }, { box: jesusEast, level: 0.04 }],
   'se-nova-cloister': [{ box: reception, level: 0.045 }],
-  'se-nova-sacristy': [{ box: sacristy, level: 0.04 }],
+  'se-nova-sacristy': [{ box: sacristy, level: SACRISTY_YARD }],
   'artes': [{ box: artesYard(76, 72, 16.7), level: 0.04 }],
-  'artes-1911': [{ box: artesYard(76, 72, 16.7), level: 0.04 }],
-  'sao-jeronimo': [{ box: [3, -13.6, 16.4, -4], level: 0.04 }],
-  'sao-jeronimo-1720': [{ box: [3, -13.6, 16.4, -4], level: 0.04 }],
+  'artes-1911': [{ box: YARD, level: 0.04 }],
+  'sao-jeronimo': [{ box: COURT, level: 0.04 }],
+  'sao-jeronimo-1720': [{ box: COURT, level: 0.04 }],
   'sao-joao-cloister': [{ box: [-6.1, -16.4, 6.1, -2.7], level: 0.03 }],
   // Offset of the bishop's hall in forumHill.ts is (12.4, 14.6).
   'bishops-palace-old': [{ box: [-12, -36.1, 25.1, -0.3], level: 0.05 }],
@@ -59,8 +63,3 @@ export function aroundCourts(outer: Box, courts: Court[]) {
 // EastRange closes only the stretches outside the six-bay walk.
 // Local x of the natural-history range, including both returns.
 export const receptionReturn = [-44.1,-10] as const;
-
-// The cloister and the dormitory are drawn in frames that differ by
-// 8.1 degrees. The cloister supplies the back wall and ceiling below
-// the floor of the dormitory where the two ranges overlap.
-export const dormitoryOverlap: Box = [20.4,-3.52,40.2,.35];

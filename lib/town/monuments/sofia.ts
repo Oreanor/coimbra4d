@@ -1,8 +1,10 @@
-import { robed } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { MeshKit, type Builder } from '../build.ts';
 import type { Ground } from '../city.ts';
 import { turned } from './medievalKit.ts';
 import { flat, hole, leanTo, pierced, pyramid, tiled, under, type Box, type Hole } from './medievalParts.ts';
+import { aveiroArms, PANEL } from './domingosArms.ts';
+import { gracaChurch } from './gracaChurch.ts';
+import { CARMO, carmoNiche, terceirosNiche } from './sofiaNiches.ts';
 import { balcony, boxFaces, crossOn, facade, finial, front, portal, round, shaped, steps, v3, window, wing, type Detail, type Facade, type Row, type Skin } from './modernParts.ts';
 
 /**
@@ -12,14 +14,14 @@ import { balcony, boxFaces, crossOn, facade, finial, front, portal, round, shape
  * three aisles broken off 3.5 m beyond. Heights over a floor at the street of 1600. The street of 1940 is STREET m higher, and so is the floor
  * of the entries of 'garage' and 'shops': the walls are drawn as much lower over it, and stay where they were.
  *
- * look.state 'head': the wall to the street blind, with the arms of the dukes of Aveiro (Castro 1867: still whole) and a cross; no nave: the
+ * look.state 'head': the wall to the street blind, with the arms of the dukes of Aveiro (Castro 1867: still whole; that they are the frame there now, in its place, is a guess) and a cross; no nave: the
  * transept's arches walled up, with a door (a guess, but the friars used it as their church). 'begun': as on Hoefnagel's view of about 1566:
  * the roofed chancel with its great arch open to the river, no transept yet, two lone pillars before it; their measures are guesses. 'garage': the front as photographed about 1940, three doors and
  * three windows broken through it, a house on each side before the chapels, sheds behind. 'shops': the shopping centre of 1981-89: the
  * same front, the cross put back in 1983, new walls behind it with a gable on Rua João de Ruão.
  */
 type Kit = Parameters<Builder>[0];
-const STONE = 'stone', MID = 0.46, HALF = 7.5, OUT = 16.6, CHAPEL = -3.85, CROSS = -15.55, WEST = -26.5, CORNICE = 18.7, APEX = 23.7, EAVES = 19.9, RIDGE = 22.3, STREET = 1.1;
+const STONE = 'stone', MID = 0.46, HALF = 7.5, OUT = 16.6, CHAPEL = -3.85, CROSS = -15.55, WEST = -26.5, CORNICE = 17.68, APEX = 21.1, EAVES = 18.3, RIDGE = 20.95, STREET = 1.1, /** of the frame with the arms; the openings beside it go 5 cm lower */ SILL = 6.66, BAND = SILL - 0.05;
 const PLASTER: Skin = { wall: 'white', trim: STONE, roof: 'tile' }, ASHLAR: Skin = { wall: STONE, trim: STONE, roof: 'tile' };
 const disc = (f: Facade, u: number, y: number, r: number, d: number, n: number) => f.kit.fan(Array.from({ length: n }, (_, k) => { const t = k / n * Math.PI * 2; return f.at(u + Math.cos(t) * r, y + Math.sin(t) * r, d); }), f.out);
 /** A round window: a ring of stone standing out, the glass deep in it. */
@@ -28,52 +30,85 @@ function eye(f: Facade, u: number, y: number, r: number, detail: Detail, m = STO
   if (detail < 2) { kit.material = m; for (let k = 0; k < n; k++) { const c = q(k + 0.5, 1, 0).sub(at(u, y, 0)); kit.quad(q(k, r * 1.3, 0.12), q(k + 1, r * 1.3, 0.12), q(k + 1, r, 0.12), q(k, r, 0.12), f.out); kit.quad(q(k, r * 1.3, 0), q(k + 1, r * 1.3, 0), q(k + 1, r * 1.3, 0.12), q(k, r * 1.3, 0.12), c); kit.quad(q(k, r, 0.02), q(k + 1, r, 0.02), q(k + 1, r, 0.12), q(k, r, 0.12), c.clone().negate()); } }
   kit.material = 'glass'; disc(f, u, y, r, 0.02, n);
 }
-/** The arms of the dukes of Aveiro: a shield under a coronet. */
-function arms(f: Facade, u: number, y: number, h: number, detail: Detail) {
-  if (detail === 2) return;
-  const { kit } = f; kit.material = STONE;
-  shaped(f, u, [[0.02, y], [h * 0.2, y + h * 0.1], [h * 0.31, y + h * 0.3], [h * 0.31, y + h * 0.72]], 0, 0.24);
-  f.block(u - h * 0.34, u + h * 0.34, y + h * 0.76, y + h * 0.84, 0, 0.3); for (const k of detail ? [0] : [-1, 0, 1]) f.block(u + k * h * 0.22 - h * 0.05, u + k * h * 0.22 + h * 0.05, y + h * 0.84, y + h, 0, 0.26);
-  if (detail) return;
-  kit.material = 'stoneOld'; f.panel(u - h * 0.2, u + h * 0.2, y + h * 0.4, y + h * 0.64, 0.27);
+/** The head of the wall to the street from `y0` up, a round window cut slanting into it: measured on the street views of 2026, as high on SIPA's section. */
+function gableFront(f: Facade, y0: number, detail: Detail) {
+  const { kit, at } = f, u0 = MID - HALF, u1 = MID + HALF, y = 16.72, R = 1.12, r = 0.82, deep = -0.42;
+  kit.material = STONE;
+  if (detail === 2) { f.panel(u0, u1, y0, CORNICE, 0); kit.material = 'glass'; disc(f, MID, y, r, 0.03, 6); return; }
+  const edge: readonly (readonly [number, number])[] = [[u1, y0], [u1, CORNICE], [MID, APEX], [u0, CORNICE], [u0, y0]], n = detail ? 10 : 20, full = Math.PI * 2;
+  const turns = [...Array.from({ length: n }, (_, k) => k / n * full), ...edge.map(([u, v]) => (Math.atan2(v - y, u - MID) + full) % full)].sort((a, b) => a - b).filter((a, i, all) => !i || a - all[i - 1] > 1e-6);
+  /** How far the wall's edge is from the window's middle, that way. */
+  const far = (a: number) => Math.min(...edge.map(([x0, h0], i) => {
+    const [x1, h1] = edge[(i + 1) % edge.length], c = Math.cos(a), q = Math.sin(a), ex = x1 - x0, ey = h1 - h0, den = c * ey - q * ex; if (Math.abs(den) < 1e-9) return Infinity;
+    const t = ((x0 - MID) * ey - (h0 - y) * ex) / den, k = ((x0 - MID) * q - (h0 - y) * c) / den; return t > 0 && k > -1e-6 && k < 1 + 1e-6 ? t : Infinity;
+  }));
+  turns.forEach((a, i) => {
+    const b = turns[(i + 1) % turns.length] + (i === turns.length - 1 ? full : 0), m = (a + b) / 2, q = (t: number, l: number, d: number) => at(MID + Math.cos(t) * l, y + Math.sin(t) * l, d);
+    kit.quad(q(a, R, 0), q(a, far(a), 0), q(b, far(b), 0), q(b, R, 0), f.out); kit.quad(q(a, R, 0), q(b, R, 0), q(b, r, deep), q(a, r, deep), at(-Math.cos(m), -Math.sin(m), 0.5).sub(at(0, 0, 0)));
+  });
+  kit.material = 'glass'; kit.fan(turns.map((t) => at(MID + Math.cos(t) * r, y + Math.sin(t) * r, deep)), f.out);
 }
 /** The wall of the chancel to the street between its two corner piers, and the gable over it. */
 function street(f: Facade, state: string, foot: number, detail: Detail, current = false) {
-  const cornice=current ? 17.68 : CORNICE, apex=current ? 21.1 : APEX;
+  const cornice = CORNICE, apex = APEX, mid = 14;
   const { kit } = f, u0 = MID - HALF, u1 = MID + HALF, T = detail === 2, open = state !== 'head' && state !== 'begun';
   kit.material = STONE;
   if (open) {
-    const g = STREET, doors = [-3.7, 0, 3.7].map((u) => hole(MID + u, 2.5, g, g + (current ? 4.77 : 4))), lights = [-3.7, 0, 3.7].map((u) => hole(MID + u, 1.4, g + 5.4, g + 8.1, 0)), niche = state === 'shops';
-    pierced(f, u0, u1, foot, g + (current ? 5.26 : 4.7), [doors], detail, { back: current ? 'dark' : 'door', reveal: STONE, trim: 'stoneOld', w: 0.24, depth: 0.5 });
-    kit.material = STONE; pierced(f, u0, u1, g + (current ? 5.26 : 4.7), cornice, [niche ? [lights[0], lights[2]] : lights], detail, { back: 'glass', reveal: STONE, trim: 'stoneOld', w: 0.2, depth: 0.35 });
+    // three doors, the middle one wider under a flat arch, and over them three windows: traced on the front view rectified from the street views of 2026
+    const g = STREET, doors = [hole(MID - 3.85, 2.48, g, 5.63), hole(MID, 2.95, g, 5.59, 0.43), hole(MID + 3.85, 2.48, g, 5.63)], lights = [-3.93, 0, 3.93].map((u) => hole(MID + u, u ? 1.28 : 3.08, BAND, 9.3, 0));
+    pierced(f, u0, u1, foot, BAND, [doors], detail, { back: current ? 'dark' : 'door', reveal: STONE, trim: 'stoneOld', w: 0.24, depth: 0.5 });
+    for (const [k, a, b] of [[0, u0, MID - 2], [1, MID - 2, MID + 2], [2, MID + 2, u1]] as const) { kit.material = STONE; pierced(f, a, b, BAND, mid, [[lights[k]]], detail, { back: 'glass', reveal: STONE, trim: k === 1 ? undefined : 'stoneOld', w: 0.2, depth: 0.35 }); }
+    if (T) { kit.material = STONE; f.panel(MID - PANEL.half, MID + PANEL.half, lights[1].y0, lights[1].spring, 0.1); }
     if (!T) {
-      kit.material = STONE; f.block(u0, u1, g + (current ? 5.06 : 4.5), g + (current ? 5.26 : 4.7), 0, 0.14);
-      for (const [i, o] of lights.entries()) { const y = o.spring + 0.35, w = 1.05; kit.material = STONE; f.block(o.u - w, o.u + w, y, y + 0.2, 0, 0.36); shaped(f, o.u, i === 1 ? [[w, y + 0.2], [0, y + 0.95]] : [[w, y + 0.2], ...round(w, y + 0.2, 0.6, detail ? 2 : 6).slice(1)], 0, 0.3); if (i !== 1) { if (current) stoneRail(f,o.u,o.y0,detail); else balcony(f, o.u, 1.05, o.y0, STONE); } }
-      if (current) {
-        kit.material='iron';
-        for(const arch of doors){
-          for(let k=-6;k<=6;k++){
-            const offset=k*.18, top=arch.spring+Math.sqrt(arch.half**2-offset**2);
-            f.block(arch.u+offset-.025,arch.u+offset+.025,g,top-.04,-.2,-.12);
-          }
-          f.block(arch.u-arch.half,arch.u+arch.half,arch.spring-.045,arch.spring+.045,-.2,-.11);
+      kit.material = STONE; f.block(MID - 6.05, MID + 6.05, BAND - 0.15, BAND - 0.07, 0, 0.05); f.block(MID - 6.05, MID + 6.05, BAND - 0.07, BAND - 0.03, 0, 0.075); f.block(MID - 6.05, MID + 6.05, BAND - 0.03, BAND, 0, 0.095);
+      // the middle door in a flat frame under a narrow cornice, imposts to the other two
+      kit.material = 'stoneOld'; for (const s of [-1, 1]) f.block(MID + s * 1.79 - 0.09, MID + s * 1.79 + 0.09, g, 5.9, 0, 0.06); f.block(MID - 1.88, MID + 1.88, 5.84, 5.9, 0, 0.06); f.block(MID - 1.94, MID + 1.94, 5.9, 5.98, 0, 0.15);
+      for (const o of [doors[0], doors[2]]) for (const s of [-1, 1]) { const u = o.u + s * (o.half + 0.125); f.block(u - 0.14, u + 0.14, 4.3, 4.34, 0, 0.11); f.block(u - 0.16, u + 0.16, 4.34, 4.41, 0, 0.14); }
+      // each light: two casements, and over their bar, 2.09 m from the sill, one pane from side to side
+      const casement = (a: number, b: number, o: Hole) => { const t = 0.024, bar = o.y0 + 2.09; kit.material = 'timberDark'; for (const [u, top] of [[a + t, o.spring], [(a + b) / 2, bar], [b - t, o.spring]]) f.block(u - t, u + t, o.y0, top, -0.345, -0.29); for (const q of [o.y0 + 0.03, bar, o.spring - 0.03]) if (q === bar) f.block(a, b, q - 0.037, q + 0.037, -0.345, -0.285); else f.block(a, b, q - 0.03, q + 0.03, -0.345, -0.29); };
+      for (const [i, o] of lights.entries()) {
+        if (i !== 1 && !detail) casement(o.u - o.half, o.u + o.half, o);
+        kit.material = STONE;
+        if (i !== 1) {
+          const y = o.spring + 0.44, w = 0.94, arc = round(w, y + 0.12, 0.38, detail ? 3 : 8); f.block(o.u - w, o.u + w, y, y + 0.1, 0, 0.24); shaped(f, o.u, [[w, y + 0.1], ...round(w, y + 0.1, 0.38, detail ? 2 : 6).slice(1)], 0, 0.1);
+          for (const s of [-1, 1]) for (let k = 0; k < arc.length - 1; k++) kit.beam(f.at(o.u + s * arc[k][0], arc[k][1], 0.15), f.at(o.u + s * arc[k + 1][0], arc[k + 1][1], 0.15), 0.3, 0.13, v3(0, 1, 0)); stoneRail(f, o.u, o.y0, detail); continue;
+        }
+        // the wide one in the middle: its gable open at the foot, and the arms on a pier that leaves a narrow light on each side
+        kit.material = 'stoneOld'; for (const s of [-1, 1]) { f.block(o.u + s * 1.625 - 0.085, o.u + s * 1.625 + 0.085, o.y0, o.spring + 0.13, 0, 0.03); f.block(o.u + s * 1.73 - 0.02, o.u + s * 1.73 + 0.02, o.y0, o.spring + 0.18, 0, 0.055); } f.block(o.u - 1.54, o.u + 1.54, o.spring, o.spring + 0.13, 0, 0.03); f.block(o.u - 1.71, o.u + 1.71, o.spring + 0.13, o.spring + 0.18, 0, 0.055); kit.material = STONE;
+        const y = o.spring + 0.44; shaped(f, o.u, [[1.66, o.spring + 0.18], [1.66, y], [0, y + 0.72]], 0, 0.1);
+        // the thin moulding that closes the gable at the foot, from one end of it to the other: a hollow under a fillet
+        { const q = y - 0.05, l = o.u - 1.6, m = o.u + 1.6; kit.quad(f.at(l, q, 0.1), f.at(m, q, 0.1), f.at(m, q + 0.06, 0.135), f.at(l, q + 0.06, 0.135), f.at(0, -0.035, 0.06).sub(f.at(0, 0, 0))); f.block(l, m, q + 0.06, q + 0.08, 0.1, 0.145); }
+        for (const s of [-1, 1]) { kit.beam(f.at(o.u + s * 1.8, y + 0.07, 0.15), f.at(o.u - s * 0.05, y + 0.82, 0.15), 0.3, 0.16, v3(0, 1, 0)); f.block(o.u + s * 1.68 - 0.17, o.u + s * 1.68 + 0.17, y - 0.04, y + 0.08, 0, 0.27); }
+        f.block(o.u - PANEL.pier, o.u + PANEL.pier, o.y0, o.spring, -0.35, detail ? 0.07 : PANEL.back); f.block(o.u - PANEL.half, o.u + PANEL.half, o.y0, o.spring, PANEL.back, detail ? 0.08 : 0.001);
+        if (detail) continue;
+        for (const s of [-1, 1]) {
+          const a = s < 0 ? o.u - o.half : o.u + PANEL.pier, b = a + o.half - PANEL.pier, h = o.y0 + 0.9; casement(a, b, o);
+          kit.material = 'iron'; for (const q of [h, h - 0.16, o.y0 + 0.08]) f.block(a, b, q - 0.018, q + 0.018, -0.12, -0.08); for (let k = 1; k < 6; k++) { const u = a + (b - a) * k / 6; f.block(u - 0.014, u + 0.014, o.y0, h, -0.114, -0.086); }
         }
       }
-      // the middle one was made into a frame for the arms when the centre was built
-      if (niche) { kit.material = STONE; f.block(lights[1].u - 0.95, lights[1].u + 0.95, lights[1].y0 - 0.2, lights[1].y0, 0, 0.3); arms(f, lights[1].u, lights[1].y0 + 0.1, 2.5, detail); }
-      else balcony(f, lights[1].u, 1.05, lights[1].y0, STONE);
+      if (current) {
+        kit.material = 'iron';
+        for (const o of doors) {
+          const n = Math.round(o.half / 0.19);
+          for (let k = -n; k <= n; k++) { const u = k * o.half / (n + 0.4), top = o.spring + o.rise * Math.sqrt(1 - (u / o.half) ** 2); f.block(o.u + u - 0.025, o.u + u + 0.025, g, top - 0.04, -0.2, -0.12); }
+          f.block(o.u - o.half, o.u + o.half, 4.28, 4.4, -0.2, -0.11);
+        }
+      }
     }
-  } else { f.panel(u0, u1, foot, cornice, 0); arms(f, MID, 10.2, 4.2, detail); if (!T) { kit.material = STONE; f.block(u0, u1, foot, 1.5, 0, 0.18); } }
-  // the gable, its raking moulding, the round window at its foot
-  kit.material = STONE; shaped(f, MID, [[HALF, cornice], [0, apex]], -0.8, 0, true);
-  if (!T) for (const s of [-1, 1]) kit.beam(f.at(MID + s * (HALF - 0.4), cornice + 0.35, -0.3), f.at(MID, apex + 0.12, -0.3), 1.15, 0.34, v3(0, 1, 0));
-  eye(f, MID, current ? 17.96 : cornice - 0.6, current ? .85 : 1.15, detail);
+  } else { f.panel(u0, u1, foot, mid, 0); if (!T) { kit.material = STONE; f.block(u0, u1, foot, 1.5, 0, 0.18); } }
+  gableFront(f, mid, detail);
+  // the gable's back and its raking moulding
+  kit.material = STONE; shaped(f, MID, [[HALF, cornice], [0, apex]], -0.8, T ? 0 : -0.45, true);
+  if (!T) for (const s of [-1, 1]) { kit.beam(f.at(MID + s * (HALF - 0.4), cornice + 0.35, -0.3), f.at(MID, apex + 0.12, -0.3), 1.15, 0.34, v3(0, 1, 0)); kit.quad(f.at(MID + s * HALF, cornice, 0), f.at(MID, apex, 0), f.at(MID, apex, -0.45), f.at(MID + s * HALF, cornice, -0.45), v3(0, 1, 0)); }
   // a pier up each corner, broken forward, with a cornice, a pedestal and a ball
   for (const s of [-1, 1]) {
-    const a = s < 0 ? u0 - 0.12 : u1 - 1.3, b = a + 1.42; kit.material = STONE;
-    if (T) { f.block(a, b, foot, cornice + 0.9, -1.4, 0.2); continue; }
+    const a = s < 0 ? u0 : u1 - 1.48, b = a + 1.48; kit.material = STONE;
+    // its back shows over the roofs behind
+    const rear = (u: number, v: number, y0: number, y1: number, d: number) => kit.quad(f.at(u, y0, d), f.at(v, y0, d), f.at(v, y1, d), f.at(u, y1, d), f.out.clone().negate());
+    if (T) { f.block(a, b, foot, cornice + 0.9, -1.4, 0.2); rear(a, b, mid, cornice + 0.9, -1.4); continue; }
     f.block(a, b, foot, cornice - 1.1, -1.4, 0.2); f.block(a - 0.12, b + 0.12, cornice - 1.1, cornice - 0.85, -1.5, 0.34); f.block(a, b, cornice - 0.85, cornice - 0.4, -1.4, 0.24); f.block(a - 0.42, b + 0.42, cornice - 0.4, cornice, -1.7, 0.62);
     f.block(a + 0.2, b - 0.2, cornice, cornice + 1.5, -1.1, 0); f.block(a + 0.08, b - 0.08, cornice + 1.5, cornice + 1.7, -1.2, 0.1);
+    rear(a, b, mid, cornice - 0.4, -1.4); rear(a - 0.42, b + 0.42, cornice - 0.4, cornice, -1.7); rear(a + 0.2, b - 0.2, cornice, cornice + 1.5, -1.1); rear(a + 0.08, b - 0.08, cornice + 1.5, cornice + 1.7, -1.2);
     const p = f.at((a + b) / 2, 0, -0.55), y = cornice + 1.7, n = detail ? 5 : 9; turned(kit, p.x, p.z, [[0.2, y], [0.16, y + 0.12], [0.36, y + 0.32], [0.45, y + 0.56], [0.34, y + 0.82], [0, y + 0.98]], n);
   }
   if (state !== 'garage') { kit.material = STONE; crossOn(f, MID, apex + 0.2, 1.5, -0.3, detail); }
@@ -85,12 +120,12 @@ function house(kit: Parameters<Builder>[0], box: Box, eaves: number, land: Param
 }
 const head = (kit: Kit, state: string, ground: Parameters<Builder>[2], detail: Detail) => {
   const foot = under(ground, [-OUT, WEST - 3.5, OUT, 0]), T = detail === 2, now = state === 'shops', skin = now ? PLASTER : ASHLAR, x0 = MID - HALF, x1 = MID + HALF;
-  street(facade(kit, 0, 0, 0, 1), state, foot, detail);
+  street(facade(kit, 0, 0, 0, 1), state, foot, detail); if (state === 'begun' || state === 'head') aveiroArms(kit, MID, SILL, detail, STONE);
   // the chancel, its roof running into the transept's behind the gable
   wing(kit, { box: [x0, CROSS, x1, -0.7], eaves: CORNICE - 0.3, rise: 0, roof: 'none', skin: ASHLAR, rows: [], hide: 'fb', cellar: false, foot }, ground, detail);
   if (state !== 'begun') tiled(kit, [x0, CROSS - 5.4, x1, -0.7], CORNICE - 0.3, RIDGE - 0.1, 'z', detail, { ends: ['open', 'open'], wall: STONE, over: 0.3 });
   if (state === 'begun') {
-    const f = facade(kit, 0, CROSS, 0, -1), mid = hole(-MID, 8.7, foot + 0.02, 17.4), n = [12, 8, 5][detail];
+    const f = facade(kit, 0, CROSS, 0, -1), mid = hole(-MID, 8.7, foot + 0.02, 17), n = [12, 8, 5][detail];
     tiled(kit, [x0, CROSS, x1, -0.7], CORNICE - 0.3, RIDGE - 0.1, 'z', detail, { ends: ['gable', 'open'], wall: STONE, over: 0.3 });
     kit.material = STONE; if (T) { f.panel(-x1, -x0, foot, CORNICE - 0.3, 0); kit.material = 'dark'; f.fill(mid, 0.05, 6); } else f.wall(-x1, -x0, foot, CORNICE - 0.3, [mid], detail ? 6 : 12, { depth: 2.4, reveal: STONE, back: 'dark' });
     if (!T) for (const s of [-1, 1]) { kit.material = 'stoneOld'; f.block(-MID + s * 5.1 - 0.55, -MID + s * 5.1 + 0.55, foot, 12.6, 0, 0.5); f.block(-MID + s * 5.1 - 0.7, -MID + s * 5.1 + 0.7, 12.6, 13.2, 0, 0.66); }
@@ -103,7 +138,7 @@ const head = (kit: Kit, state: string, ground: Parameters<Builder>[2], detail: D
     return;
   }
   // the transept: gables to the north and the south with a window high up
-  const tall = [window(16.4, 1.9, 0.6)];
+  const tall = [window(15.8, 1.6, 0.6)];
   wing(kit, { box: [-OUT, WEST, OUT, CROSS], eaves: EAVES, rise: RIDGE - EAVES, along: 'x', roof: 'gable', skin, rows: [], faces: { l: tall, r: now ? [] : tall, f: [], b: [] }, hide: now ? '' : 'b', step: 40, over: 0.3, cellar: false, foot }, ground, detail);
   const back = facade(kit, 0, WEST, 0, -1);
   if (now) {
@@ -112,7 +147,7 @@ const head = (kit: Kit, state: string, ground: Parameters<Builder>[2], detail: D
     if (!T) for (const [u, w, y, h] of [[-1.6, 0.4, 11.6, 3], [0, 0.4, 12.1, 3.2], [1.6, 0.4, 11.6, 3], [0, 1.7, 3.4, 2.6]]) { kit.material = STONE; e.panel(u - w - 0.15, u + w + 0.15, y - 0.15, y + h + 0.15, 0.04); kit.material = 'glass'; e.panel(u - w, u + w, y, y + h, 0.07); }
   } else {
     // the arches to the aisles that were never built, walled up; u runs the other way on this side
-    const arch = (u: number, w: number, y: number, top: number) => hole(u, w, y, top), sides = [arch(-11.15, 5.9, foot + 0.02, 10.95), arch(10.5, 5.9, foot + 0.02, 10.95)], mid = arch(-0.35, 8.7, foot + 0.02, 19.4);
+    const arch = (u: number, w: number, y: number, top: number) => hole(u, w, y, top), sides = [arch(-11.15, 5.9, foot + 0.02, 10.95), arch(10.5, 5.9, foot + 0.02, 10.95)], mid = hole(-0.35, 8.7, foot + 0.02, 18.1, 3.7);
     kit.material = STONE;
     if (!T) back.wall(-OUT, OUT, foot, EAVES, [sides[0], mid, sides[1]], detail ? 6 : 12, { depth: 0.5, reveal: STONE, back: state === 'garage' ? 'plaster' : 'rough' });
     else back.panel(-OUT, OUT, foot, EAVES, 0);
@@ -143,15 +178,20 @@ const head = (kit: Kit, state: string, ground: Parameters<Builder>[2], detail: D
 /** Rua da Sofia, plots 3292 and 362. The 2026 frontage shares the existing
  * monument ID. Local heights are relative to the old floor (20 m ASL).
  * See dossiers/today/rua-da-sofia/domingos.md for measurements and guesses. */
+/** A balcony of the front, measured from both sides of the street: 1.88 m wide, 0.61 m out, its rail 0.77 m over the string course `y`, on two brackets. */
 function stoneRail(f: Facade, x: number, y: number, detail: Detail) {
-  const {kit} = f;
+  const { kit } = f, B = 0.94, D = 0.61;
   kit.material = STONE;
-  for (const h of [0, .9]) f.block(x-1.09, x+1.09, y+h-.12, y+h+.04, 0, .58);
-  for (const s of [-1,1]) f.block(x+s-.09, x+s+.09, y, y+.88, 0, .55);
-  for (let i=-3; i<=3; i++) {
-    const p=f.at(x+i*.255, 0, .44);
-    if (detail === 0) turned(kit, p.x, p.z, [[.09,y],[.065,y+.25],[.095,y+.37],[.052,y+.64],[.08,y+.82]], 6);
-    else f.block(x+i*.255-.05, x+i*.255+.05, y, y+.88, .37, .49);
+  f.block(x - B, x + B, y - 0.19, y - 0.1, 0, D); f.block(x - B + 0.05, x + B - 0.05, y - 0.25, y - 0.19, 0, D - 0.05);
+  for (const [y0, y1] of [[y - 0.1, y - 0.03], [y + 0.69, y + 0.77]]) { f.block(x - B, x + B, y0, y1, D - 0.14, D); for (const s of [-1, 1]) f.block(x + s * (B - 0.07) - 0.07, x + s * (B - 0.07) + 0.07, y0, y1, 0, D - 0.14); }
+  for (const s of [-1, 1]) {
+    f.block(x + s * (B - 0.075) - 0.055, x + s * (B - 0.075) + 0.055, y - 0.03, y + 0.69, D - 0.13, D - 0.02);
+    const line = [[y - 0.25, 0.5], [y - 0.34, 0.5], [y - 0.42, 0.4], [y - 0.52, 0.2], [y - 0.61, 0.06], [y - 0.61, 0]] as const, a = x + s * 0.7 - 0.09, b = a + 0.18;
+    for (let k = 0; k < line.length - 1; k++) { const [h0, d0] = line[k], [h1, d1] = line[k + 1]; kit.quad(f.at(a, h0, d0), f.at(b, h0, d0), f.at(b, h1, d1), f.at(a, h1, d1), f.at(0, -Math.abs(d0 - d1) - 0.01, h0 - h1).sub(f.at(0, 0, 0))); for (const q of [-1, 1]) kit.quad(f.at(q < 0 ? a : b, h0, 0), f.at(q < 0 ? a : b, h0, d0), f.at(q < 0 ? a : b, h1, d1), f.at(q < 0 ? a : b, h1, 0), f.at(q, 0, 0).sub(f.at(0, 0, 0))); }
+  }
+  for (const [u, d] of [...Array.from({ length: 6 }, (_, i) => [(i - 2.5) * 0.245, D - 0.07] as const), ...[-1, 1].flatMap((s) => [[s * (B - 0.07), 0.15], [s * (B - 0.07), 0.33]] as const)]) {
+    const p = f.at(x + u, 0, d);
+    if (detail === 0) turned(kit, p.x, p.z, [[0.068, y - 0.03], [0.045, y + 0.08], [0.08, y + 0.24], [0.042, y + 0.5], [0.066, y + 0.69]], 6); else f.block(x + u - 0.045, x + u + 0.045, y - 0.03, y + 0.69, d - 0.045, d + 0.045);
   }
 }
 
@@ -199,6 +239,7 @@ function todayDominican(kit: Kit, ground: Parameters<Builder>[2], detail: Detail
   leanTo(kit,[-16.53,-2.14,south,-.08],'f',12.05,12.51,detail,{wall:'rose',over:.08});
   blank([-16.53,-5.13,south,-2.14],13.81,'r',pink);
   leanTo(kit,[-16.53,-5.13,south,-2.14],'f',13.81,14.67,detail,{wall:'rose',over:.06});
+  kit.material='rose';facade(kit,0,-5.13,0,-1).panel(-south,16.53,13.81,14.67,0);
   blank([-16.53,-13.95,south,-5.13],11.13,'fr',pink);
   tiled(kit,[-16.53,-13.95,south,-5.13],11.13,12.76,'z',detail,{tile:'gravel',wall:'rose',over:.04});
   if (detail<2) {
@@ -241,6 +282,7 @@ export const dominicanHead: Builder = (kit, it, ground, detail, year) => {
   if (it.id === 'sao-domingos' && year === 2026 && state === 'shops') todayDominican(own,land,detail);
   else head(own,state,land,detail);
   for (const [matter, geometry] of own.finish()) { const p = geometry.getAttribute('position'), at = (i: number) => v3(p.getX(i), p.getY(i) - STREET, p.getZ(i)); kit.material = matter; for (let i = 0; i < p.count; i += 3) kit.tri(at(i), at(i + 1), at(i + 2)); }
+  aveiroArms(kit, MID, SILL - STREET, detail, STONE);
 };
 
 /** A bell tower of a church front: a square box from the ground, its own openings on the front, one arch for a bell on every side. */
@@ -264,6 +306,8 @@ function pier(f: Facade, u: number, w: number, foot: number, base: number, top: 
 function body(kit: Kit, o: { x0: number; x1: number; axis: number; n: number; long: number; eaves: number; ridge: number; side: number; choir: number; from: number; /** where the chapels begin, behind the towers */ flank?: number }, ground: Parameters<Builder>[2], detail: Detail) {
   const { x0, x1, axis: x, n, long, eaves, ridge, side, choir } = o, end = -long * 0.76, foot = under(ground, [x0, -long, x1, 0]), high = Math.min(eaves - 2.6, side + 1.8), rows = [window(Math.min(high + 0.5, eaves - 2.3), 1.7, 0.6)];
   wing(kit, { box: [x - n, end, x + n, -o.from], eaves, rise: ridge - eaves, along: 'z', roof: 'gable', skin: PLASTER, rows, faces: { b: [], f: [] }, step: 5.6, cellar: false, foot }, ground, detail);
+  // the roof goes on to the back of the front's gable
+  if (o.from > 0.85) for (const s of [-1, 1]) { const c = (x1 - x0) / 2 - (o.flank ?? 0), y = ridge - (ridge - eaves) * c / (n + 0.45); kit.material = PLASTER.roof; kit.quad(v3(x + s * c, y, -0.8), v3(x, ridge, -0.8), v3(x, ridge, 0.25 - o.from), v3(x + s * c, y, 0.25 - o.from), v3(s * 0.4, 1, 0)); }
   for (const s of [-1, 1]) {
     const z = -(o.flank ?? o.from), b: Box = s < 0 ? [x0, end, x - n, z] : [x + n, end, x1, z]; if (b[2] - b[0] < 0.6) continue;
     wing(kit, { box: b, eaves: side, rise: 0, roof: 'none', skin: PLASTER, rows: [window(side * 0.55, 1.6, 0.5)], faces: { b: [], f: [] }, hide: s < 0 ? 'r' : 'l', step: 5.6, cellar: false, foot }, ground, detail);
@@ -272,8 +316,14 @@ function body(kit: Kit, o: { x0: number; x1: number; axis: number; n: number; lo
   wing(kit, { box: [x - n * 0.86, -long, x + n * 0.86, end + 0.4], eaves: choir, rise: Math.min(3, n * 0.5), along: 'z', skin: PLASTER, rows: [window(choir * 0.6, 1.8, 0.55)], faces: { b: [] }, hide: 'f', step: 6, cellar: false, foot }, ground, detail);
 }
 /** The gable between the towers, with its raking moulding and a cross. */
-function gable(f: Facade, u: number, half: number, y: number, apex: number, cross: number, detail: Detail) {
-  const { kit, at } = f; kit.material = STONE; shaped(f, u, [[half, y], [0, apex]], -0.8, 0, true);
+function gable(f: Facade, u: number, half: number, y: number, apex: number, cross: number, detail: Detail, niche?: { half: number; sole: number; top: number }) {
+  const { kit, at } = f, w = (h: number) => half * (apex - h) / (apex - y); kit.material = STONE;
+  if (niche && detail === 0) { // the wall stays whole under and over the niche, between them it stands on both its sides
+    const { half: n, sole, top } = niche, [a, b] = [w(sole), w(top)], side = at(1, 0, 0).sub(at(0, 0, 0));
+    shaped(f, u, [[half, y], [a, sole]], -0.8, 0, true); shaped(f, u, [[b, top], [0, apex]], -0.8, 0, true);
+    for (const s of [-1, 1]) { kit.quad(at(u + s * n, sole, 0), at(u + s * a, sole, 0), at(u + s * b, top, 0), at(u + s * n, top, 0), f.out); kit.quad(at(u + s * a, sole, -0.8), at(u + s * a, sole, 0), at(u + s * b, top, 0), at(u + s * b, top, -0.8), side.clone().multiplyScalar(s * (top - sole)).add(v3(0, a - b, 0))); }
+    kit.quad(at(u - a, sole, -0.8), at(u + a, sole, -0.8), at(u + b, top, -0.8), at(u - b, top, -0.8), f.out.clone().negate());
+  } else shaped(f, u, [[half, y], [0, apex]], -0.8, 0, true);
   if (detail < 2) for (const s of [-1, 1]) kit.beam(at(u + s * (half - 0.1), y + 0.22, -0.3), at(u, apex + 0.16, -0.3), 1.1, 0.32, v3(0, 1, 0));
   kit.material = STONE; crossOn(f, u, apex + 0.2, cross, -0.3, detail);
 }
@@ -282,12 +332,6 @@ function lunette(f: Facade, u: number, y: number, r: number, detail: Detail) {
   if (detail === 2) return;
   const o = { u, half: r, y0: y, spring: y + 0.01, rise: r }; f.kit.material = 'glass'; f.fill(o, 0.03, detail ? 4 : 10); f.kit.material = STONE; f.surround(o, 0.2, 0.12, detail ? 4 : 10, true); f.block(u - r - 0.2, u + r + 0.2, y - 0.22, y, 0, 0.16);
   if (detail === 0) for (const s of [-1, 1]) f.block(u + s * r * 0.36 - 0.09, u + s * r * 0.36 + 0.09, y, y + r * 0.9, 0, 0.09);
-}
-/** A saint in a niche. */
-function saint(f: Facade, u: number, y: number, h: number, detail: Detail) {
-  if (detail === 2) return;
-  const { kit } = f; kit.material = 'stoneDark'; f.fill({ u, half: h * 0.3, y0: y, spring: y + h * 0.78, rise: h * 0.3 }, 0.03, detail ? 3 : 7); if (detail) return;
-  kit.material = STONE; f.block(u - h * 0.4, u + h * 0.4, y - 0.2, y, 0, 0.4); const p = f.at(u, 0, 0.2); robed(kit, p.x, p.z, y, h * 0.92, detail);
 }
 const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Parameters<Builder>[2], detail: Detail) => void> = {
   // Carmo, finished in 1597: a tower on each side, between them an open porch with a tall arch and two flat openings, a gable with a niche
@@ -301,13 +345,13 @@ const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Paramete
     kit.material = STONE;
     pierced(f, -C, C, foot, 9.1, [[hole(-4.35, 2.1, y, 6.5, 0), hole(0, 3.7, y, 8.6), hole(4.35, 2.1, y, 6.5, 0)]], detail, { back: 'dark', reveal: STONE, trim: 'stoneOld', w: 0.24, depth: 1 });
     kit.material = STONE; pierced(f, -C, C, 9.1, line, [[hole(-4.2, 1.7, 10.4, 13.4, 0), hole(0, 2.1, 10.2, 13.8, 0), hole(4.2, 1.7, 10.4, 13.4, 0)]], detail, { back: 'glass', reveal: STONE, trim: 'stoneOld', w: 0.22, depth: 0.4 });
-    kit.material = STONE; f.panel(-C, C, line, 17, 0); kit.quad(v3(-C, line, -0.8), v3(C, line, -0.8), v3(C, 17, -0.8), v3(-C, 17, -0.8), v3(0, 0, -1)); gable(f, 0, C, 17, 21.5, 1.9, detail);
+    kit.material = STONE; f.panel(-C, C, line, 17, 0); kit.quad(v3(-C, line, -0.8), v3(C, line, -0.8), v3(C, 17, -0.8), v3(-C, 17, -0.8), v3(0, 0, -1)); gable(f, 0, C, 17, 21.5, 1.9, detail, CARMO);
     if (detail < 2) {
       for (const u of [-2.5, 2.5]) pier(f, u, 0.32, foot, 2.1, 8.7, detail); kit.material = STONE;
       f.block(-C, C, 8.8, 9.2, 0, 0.42); f.block(-H - 0.3, H + 0.3, line - 0.5, line, 0, 0.62);
       for (const s of [-1, 1]) { lunette(f, s * 3.7, 15.9, 1.35, detail); kit.material = 'iron'; for (const u of [s * 4.35]) { f.block(u - 1.05, u + 1.05, y + 0.95, y + 1.02, -0.4, -0.34); if (detail === 0) for (let k = 0; k < 7; k++) f.block(u - 0.9 + k * 0.3, u - 0.87 + k * 0.3, y, y + 0.95, -0.39, -0.36); } }
-      kit.material = 'glass'; f.panel(-0.65, 0.65, 15.7, 17.5, 0.03); kit.material = STONE; for (const [a, b, c, d] of [[-0.85, -0.65, 15.7, 17.7], [0.65, 0.85, 15.7, 17.7], [-0.65, 0.65, 17.5, 17.7]]) f.block(a, b, c, d, 0, 0.12);
-      saint(f, 0, 18.2, 1.9, detail); kit.material = 'paving'; steps(f, 0, 2.3, y, ground, detail, { landing: 0.3 });
+      kit.material = 'glass'; f.panel(-0.88, 0.88, 15.7, 18, 0.03); kit.material = STONE; for (const [a, b, c, d] of [[-1.08, -0.88, 15.7, 18.2], [0.88, 1.08, 15.7, 18.2], [-0.88, 0.88, 18, 18.2]]) f.block(a, b, c, d, 0, 0.12);
+      carmoNiche(f, detail); kit.material = 'paving'; steps(f, 0, 2.3, y, ground, detail, { landing: 0.3 });
     }
   },
   // the Terceiros, first half of the 17th century: narrower, one great arch between two small ones
@@ -315,8 +359,8 @@ const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Paramete
     const H = W / 2, r = 1.95, foot = under(ground, [-H, -long, H, 0]), f = facade(kit, 0, 0, 0, 1), C = H - 2 * r, y = 0.15, line = 11.3;
     body(kit, { x0: -H, x1: H, axis: 0, n: 4.1, long, eaves: 13.2, ridge: 15.8, side: 9.2, choir: 10.6, from: 1.4, flank: 2 * r }, ground, detail);
     for (const s of [-1, 1]) {
-      const u = s * (H - r); bellTower(kit, u, r, foot, 16.2, [[hole(0, 1.8, y, 5.5)], [hole(0, 1.15, 8.5, 10.4, 0)]], hole(0, 1.2, 12.7, 15.2), detail, 'flat', 18.2);
-      const q = facade(kit, u, 0, 0, 1); saint(q, 0, 6.3, 1.6, detail); for (const e of [-1, 1]) pier(q, e * (r - 0.36), 0.33, foot, 2, line - 0.5, detail);
+      const u = s * (H - r); bellTower(kit, u, r, foot, 16.2, [[hole(0, 1.8, y, 5.5)], ...(detail ? [] : [[hole(0, 0.98, 6.2, 7.9, 0)]]), [hole(0, 1.15, 8.5, 10.4, 0)]], hole(0, 1.2, 12.7, 15.2), detail, 'flat', 18.2);
+      const q = facade(kit, u, 0, 0, 1); terceirosNiche(q, 0, detail); for (const e of [-1, 1]) pier(q, e * (r - 0.36), 0.33, foot, 2, line - 0.5, detail);
       if (detail === 0) { kit.material = 'iron'; for (const k of [-0.3, 0, 0.3]) q.block(k - 0.03, k + 0.03, 8.5, 10.4, -0.2, -0.14); }
     }
     kit.material = STONE;
@@ -324,37 +368,14 @@ const FACES: Record<string, (kit: Kit, W: number, long: number, ground: Paramete
     kit.material = STONE; f.panel(-C, C, line, 13.6, 0); kit.quad(v3(-C, line, -0.8), v3(C, line, -0.8), v3(C, 13.6, -0.8), v3(-C, 13.6, -0.8), v3(0, 0, -1)); gable(f, 0, C, 13.6, 16.6, 1.7, detail);
     if (detail < 2) { kit.material = STONE; f.block(-H - 0.3, H + 0.3, line - 0.45, line, 0, 0.55); kit.material = 'glass'; f.panel(-0.62, 0.62, 11.8, 13.5, 0.03); kit.material = STONE; for (const [a, b, c, d] of [[-0.82, -0.62, 11.8, 13.7], [0.62, 0.82, 11.8, 13.7], [-0.62, 0.62, 13.5, 13.7]]) f.block(a, b, c, d, 0, 0.12); }
   },
-  // Graça, done in 1555: smooth stone on a landing of eight steps, a flat belfry of two bells in the plane of the front, on the college's side
-  graca(kit, W, long, ground, detail) {
-    const H = W / 2, foot = under(ground, [-H, -long, H, 3.6]), f = facade(kit, 0, 0, 0, 1), A = 1.15, L = 1.4, B = -H + 5.9, R = A + 7.2, T = detail === 2, line = 8.2;
-    body(kit, { x0: -H, x1: H, axis: A, n: 6.4, long, eaves: 16.4, ridge: 20.6, side: 9.6, choir: 13.4, from: 0.8 }, ground, detail);
-    // the wall under the belfry, a slab as thick as a bell needs
-    const bay = (u0: number, u1: number, y1: number, rows: Hole[][], thick: number, y0 = foot) => { const g = facade(kit, (u0 + u1) / 2, 0, 0, 1), h = (u1 - u0) / 2, o = (q: Hole) => ({ ...q, u: q.u - (u0 + u1) / 2 }); kit.material = STONE; pierced(g, -h, h, y0, y1, rows.map((q) => q.map(o)), detail, { back: 'glass', reveal: STONE, trim: 'stoneOld', w: 0.2, depth: 0.4 }); kit.material = STONE; for (const s of [-1, 1]) kit.quad(v3(s < 0 ? u0 : u1, y0, 0), v3(s < 0 ? u0 : u1, y1, 0), v3(s < 0 ? u0 : u1, y1, -thick), v3(s < 0 ? u0 : u1, y0, -thick), v3(s, 0, 0)); kit.quad(v3(u0, y0, -thick), v3(u1, y0, -thick), v3(u1, y1, -thick), v3(u0, y1, -thick), v3(0, 0, -1)); flat(kit, [u0, -thick, u1, 0], y1); };
-    bay(-H, B, 16.4, [[hole(-H + 2.95, 1.5, L, 6.6, 0)], [hole(-H + 2.95, 1.5, 11.2, 14.8, 0)]], 1.1);
-    // two bells in arches through the wall, a curved gable over them
-    const M = -H + 2.95, b: Hole[] = [-1.3, 1.3].map((u) => hole(u, 1.5, 17.1, 20)), up = 21.2;
-    for (const s of [1, -1]) { const g = facade(kit, M, s > 0 ? 0 : -1.1, 0, s); kit.material = STONE; if (T) g.panel(-2.95, 2.95, 16.4, up, 0); else g.wall(-2.95, 2.95, 16.4, up, b, detail ? 4 : 10, { depth: 0.55, reveal: STONE }); }
-    for (const s of [-1, 1]) kit.quad(v3(M + s * 2.95, 16.4, 0), v3(M + s * 2.95, up, 0), v3(M + s * 2.95, up, -1.1), v3(M + s * 2.95, 16.4, -1.1), v3(s, 0, 0));
-    if (!T) { kit.material = 'iron'; for (const o of b) turned(kit, M + o.u, -0.55, [[0.5, 17.9], [0.42, 18.15], [0.28, 18.7], [0.14, 18.95], [0, 19]], 8); kit.material = 'timber'; for (const o of b) kit.beam(v3(M + o.u - 0.8, 19.05, -0.55), v3(M + o.u + 0.8, 19.05, -0.55), 0.16, 0.16, v3(0, 1, 0)); }
-    kit.material = STONE; const g = facade(kit, M, 0, 0, 1); shaped(g, 0, T ? [[2.95, up], [0, up + 2.2]] : [[3.2, up], [3.2, up + 0.35], [2.2, up + 0.75], [1.3, up + 1.5], [0.7, up + 2.05], [0, up + 2.25]], -1.1, 0, true);
-    // the front itself: the door, its niche and windows, the gable with the king's arms; at its right end the lower wall of the chapels
-    bay(B, R, 16.4, [[hole(A - 4.05, 1.7, 4.2, 7.6, 0), hole(A + 4.05, 1.7, 4.2, 7.6, 0)], [hole(A, 2.2, 11.3, 15.2, 0)]], 0.8);
-    bay(R, H, 12, [[hole(R + 1.25, 1.2, 4.2, 7.6, 0)]], 0.8);
-    kit.material = STONE; shaped(f, (B + R) / 2, [[(R - B) / 2, 16.4], [(R - B) / 2 - 0.02, 16.75]], -0.8, 0, true); gable(f, A, 7.1, 16.75, 21.3, 1.9, detail);
-    if (!T) {
-      portal(f, { u: A, half: 1.25, top: L + 4.2, beam: L + 5.4, y0: L, gable: 'none', columns: 1, out: 0.55 }, STONE, detail); saint(f, A, 8.7, 1.8, detail); arms(f, A, 17.3, 2, detail); finial(kit, R - 0.3, -0.4, 16.8, 1.8, detail); finial(kit, H - 0.45, -0.4, 12, 1.8, detail);
-      kit.material = STONE; f.block(-H, H, line - 0.4, line, 0, 0.36); f.block(B, R, 16.1, 16.5, 0, 0.5); f.block(-H, B, 16.1, 16.5, 0, 0.42); for (const u of [-H + 0.42, B - 0.1, R - 0.45]) pier(f, u, 0.36, L - 0.4, L + 0.9, u < R - 1 ? 16 : 16, detail);
-    }
-    // the landing before it, let into the ground of the street, eight steps cut into its middle
-    const out = 3.5, stair = 1.75; kit.material = 'stoneOld';
-    for (const [x0, x1, z0, z1] of [[-H, A - stair, 0, out], [A + stair, H, 0, out], [A - stair, A + stair, 0, out - 2.5]]) { for (const [i, { f: q, half }] of boxFaces(kit, x0, z0, x1, z1).entries()) if (i !== 2) q.panel(-half, half, foot, L, 0); flat(kit, [x0, z0, x1, z1], L); }
-    if (!T) for (let k = 1; k < 8; k++) f.block(A - stair, A + stair, foot, L - k * L / 8, out - 2.5, out - 2.5 + k * 2.5 / 8);
-  },
+  // Graça, done in 1555: measured anew by the laser survey of 2024, a street panorama and the survey of 2003
+  graca: gracaChurch,
 };
 /**
  * The churches of three colleges in Rua da Sofia as they stand. look.front: 'carmo' | 'terceiros' | 'graca'. Their parts by the heritage
  * sheets (SIPA 4245, 4743, 2714), their proportions by the town's drawing of the whole street of about 1970 (SIPA DES.00008381; 1.2 dots to a
- * metre, so heights are good to about a metre and a half) and, for the Terceiros, a photograph of about 1930. Front of bare stone, the rest plastered.
+ * metre, so heights are good to about a metre and a half) and, for the Terceiros, a photograph of about 1930; Graça's by gracaChurch.ts.
+ * Front of bare stone, the rest plastered.
  */
 export const sofiaChurch: Builder = (kit, it, ground, detail) => FACES[String(it.look?.front ?? 'carmo')](kit, it.size[0], it.size[1], ground, detail);
 
@@ -428,7 +449,7 @@ function infirmaryRoof(kit: MeshKit, ground: Ground, detail: Detail, skin: Skin,
     kit.material=skin.roof;
   }
   wing(kit,{box:[-47.6,-17.2,x0,-11.3],eaves:11.13,rise:1.04,along:'x',skin,
-    rows:rearRows,hide:'fr',step:3.6,over:.14,cellar:false},ground,detail);
+    rows:rearRows,faces:{r:[]},hide:'f',step:3.6,over:.14,cellar:false},ground,detail);
   kit.material='glass';
   kit.box(-44.3,-14.28,11.74,12.23,.84,.83);
 

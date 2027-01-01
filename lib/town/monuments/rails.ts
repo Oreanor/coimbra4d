@@ -36,7 +36,9 @@ export function railHeads(kit: MeshKit, cuts: readonly number[], detail: Detail,
 /** `bed`: how high the gravel lies. */
 export function rails(kit: MeshKit, path: Path, bed: Ground, detail: Detail) {
   if (detail > 1) return;
-  const at = (s: number, d: number, y: number) => { const p = path.spot(s), x = p.x + p.nx * d, z = p.z + p.nz * d; return v3(x, bed(p.x, p.z) + y, z); }, ss = path.cuts(0, path.length, detail ? 10 : 5);
-  if (!detail) { kit.material = 'timberDark'; for (let s = 0.5; s < path.length; s += 0.9) kit.quad(at(s - 0.13, -1.3, 0.05), at(s + 0.13, -1.3, 0.05), at(s + 0.13, 1.3, 0.05), at(s - 0.13, 1.3, 0.05), UP); }
+  // level across the track, on the highest of the gravel under a sleeper: on a side slope the ends would sink into it
+  const high = (x: number, z: number, nx: number, nz: number) => Math.max(...[-1.3, 0, 1.3].map((d) => bed(x + nx * d, z + nz * d)));
+  const at = (s: number, d: number, y: number) => { const p = path.spot(s); return v3(p.x + p.nx * d, high(p.x, p.z, p.nx, p.nz) + y, p.z + p.nz * d); }, ss = path.cuts(0, path.length, detail ? 10 : 5);
+  if (!detail) { kit.material = 'timberDark'; for (let s = 0.5; s < path.length; s += 0.9) kit.quad(at(s - 0.13, -1.3, 0.09), at(s + 0.13, -1.3, 0.09), at(s + 0.13, 1.3, 0.09), at(s - 0.13, 1.3, 0.09), UP); }
   railHeads(kit, ss, detail, at);
 }

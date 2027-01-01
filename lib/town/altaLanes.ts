@@ -14,7 +14,8 @@ export function fitAltaLanes(town: Town) {
     h.d=Math.max(...outline.map(([u,v])=>((u-a)*(z-b)-(v-b)*(x-a))/h.w));
     h.land=land;
   };
-  if (town.year>=1873) {
+  // In 2026 the first keeps its passage (undercroft.ts) and the lane goes round the second (present.mjs).
+  if (town.year>=1873 && town.year!==2026) {
     const index=town.houses.findIndex(o=>o.seed===1564685402);
     const h=town.houses[index];
     const r=h?.outline;

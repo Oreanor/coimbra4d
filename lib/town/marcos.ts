@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel, RoofPlane } from './city.ts';
 import type { Look } from './houses.ts';
 
@@ -29,7 +30,7 @@ function frame(r:P[]) {
 
 export function marcosSurvey(h:House):House {
   const plot=plots.get(h.seed),r=h.outline,old=h.lidar;
-  if(!plot || !r || h.front || old?.compound || old?.parts || h.floor!==plot[1] ||
+  if(!plot || !r || h.front || old?.compound || old?.parts || !onFloor(h,plot[1]) ||
       h.floors!==plot[2] || JSON.stringify(r)!==JSON.stringify(plot[3])) return h;
   const n=plot[0],{solar,stack,cut}=frame(r);
   if(n===3483 && old?.eaves===79.51 && old.planes?.length===2)

@@ -22,7 +22,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const pick = (list: readonly string[], t: number) => list[Math.min(list.length - 1, Math.floor(t * list.length))];
 
 /** The street's line since 1858 and 1883 (data/streets.json). */
-const STREET: readonly P[] = [[-290.4, -187.2], [-284.4, -37.6], [-281, -31], [-285, 0], [-285.8, 33.5], [-300.8, 155.8], [-306, 200]];
+const STREET: readonly P[] = [[-288.1, -187.2], [-284.4, -37.6], [-281, -31], [-285, 0], [-285.8, 33.5], [-300.8, 155.8], [-306, 200]];
 /** The nearest place on the middle of the main street. */
 function onLine([x, z]: P): P {
   let best: P = STREET[0], least = Infinity;
@@ -75,6 +75,10 @@ const FRONTS: readonly Front[] = [
   { at: [-280.4, -2], from: 2026, to: 2027, bays: 2, wall: 'rose', arches:true, ground:'ds',
     groundWeights:[.39,.61], entryHeads:'aa', rows:['ww','ww','ww','ww'], rowRise:[.36,0,0,0], pane:'casement' },
   { at: [-280.4, 1.9], from: 2026, to: 2027, bays: 2, wall: 'white', up:'lw' },
+  // 2841, 4663 and 3313: four floors, the gallery above stands back (borgesGalleries.ts). Street view 04.2014.
+  { at: [-285.6, 69.1], from:2026, to:2027, bays:5, rows:['wwwww','lll','www'], wall:'green', arches:true, rails:'timber' },
+  { at: [-286.8, 76.8], from:2026, to:2027, bays:3, rows:['lll','lll','www'], wall:'concrete' },
+  { at: [-289.2, 89.4], from:2026, to:2027, bays:4, rows:['wwww','wwww','wwww'], wall:'wall' },
   // 4689. The joinery survives the change of use. Keep the displays empty.
   { at: [-290.1, 96.7], from:2026, to:2027, bays:3, up:'wlw', wall:'plaster', rise:.3, arches:true,
     shop:'oxblood', panels:true, ground:'sds', entryHeads:'aaa', groundWeights:[1,.94,1],
@@ -141,7 +145,7 @@ const backOf = (h: Pick<House, 'at'>, year: number): Front | undefined => year <
 const LEAVES = { old: ['door', 'doorGreen', 'timber', 'door', 'oxblood'], mid: ['oxblood', 'timber', 'doorGreen', 'door', 'iron', 'timber'], now: ['iron', 'timber', 'iron', 'white', 'oxblood', 'iron'] };
 const BOARDS = { old: ['timber', 'dark', 'doorGreen'], mid: ['dark', 'oxblood', 'doorGreen', 'white', 'dark', 'timberDark'], now: ['white', 'dark', 'red', 'concrete', 'white', 'iron'] };
 
-const ageOf = (year: number) => year < 1890 ? 'old' : year < 1960 ? 'mid' : 'now';
+const ageOf = (year: number) => year < 1890 ? 'old' : year <= 1960 ? 'mid' : 'now';
 /** The walkable part of one glazed opening may be offset from its centre. */
 export function leafCentre(o: Hole) {
   const limits=o.shopfront?.doorSpan;
@@ -219,12 +223,13 @@ function groundRow(f: HouseFront, length: number, wide: number): Hole[] {
       ...(f.from===2026 && (pane==='door' || pane==='shop') ? {surveyedEntry:true, pedestrian:item==='d' || item==='g'} : {}),
       ...(spec ? {bayDetail:spec,grid:spec.grid} : {}),
       ...(shopfront ? {shopfront, ...(shopfront.leaf && shopfront.leaf!=='panelPair' ? {glazed:true} : {})} : {}),
-      y0: item === 'i' ? .48 : item === 'p' ? 0.65 : item === 'w' ? 0.85 : 0, y1: (f.entryHeights?.[k+1] ?? (high ? item === 'w' ? 4.3 : 5.2 : fanlight || clipped ? 2.73 : pane === 'shop' ? 2.65 : 2.35)) - rise,
+      ...(spec?.frame ? {frame:spec.frame} : {}), ...(spec?.porch ? {recess:1.25} : {}),
+      y0: spec?.porch ? 0 : item === 'i' ? .48 : item === 'p' ? 0.65 : item === 'w' ? f.groundSill ?? 0.85 : 0, y1: (f.entryHeights?.[k+1] ?? (high ? item === 'w' ? 4.3 : 5.2 : fanlight || clipped ? 2.73 : pane === 'shop' ? 2.65 : 2.35)) - rise,
       ...(f.awnings?.[k+1] ? {awning:f.awnings[k+1]} : {}),
       ...(f.shopGrilles?.[k+1] ? {grille:f.shopGrilles[k+1]} : {}),
       ...(item === 'G' && f.foldedGates?.includes(k+1) ? {folded:true} : {}),
       ...(clipped ? { glazed:true, clipped:true } : fanlight ? { fanlight: true, hood: head === 'f' } : double || item === 'd' && f.glazedDoors?.includes(k+1) ? { glazed: true } : {}),
-      colour: f.entryColours?.[k+1] ?? f.shop ?? (pane === 'shop' ? 'iron' : 'door'), sill: item === 'w' || item === 'i', ...(item === 'i' ? { guard:true } : {}), blind: item === 'g' || item === 'G' });
+      colour: f.entryColours?.[k+1] ?? f.shop ?? (pane === 'shop' ? 'iron' : 'door'), sill: item === 'w' || item === 'i', ...(item === 'i' && !spec?.porch ? { guard:true } : {}), blind: item === 'g' || item === 'G' });
   }
   const lift=f.sillLift;
   return dividedLights(lift ? holes.map(o=>o.sill ? {...o,y0:o.y0+lift,y1:o.y1+lift} : o) : holes,wide);
@@ -312,7 +317,7 @@ function facing(at0: P, year: number, known: Front | undefined, wide: number, do
           if (half >= 0.5) holes.push({ u: weights ? centres[first]+width/2 : (first + k + 1 - count) * step / 2, half, pane: 'loggia', y0: 0.04, y1: 2.85, colour: f.wall });
           continue;
         }
-        const shared = opening === 'l', covered = opening === 'c', bow = opening === 'b', juliet = opening === 'j';
+        const behind = opening === 'L', shared = opening === 'l', covered = opening === 'c', bow = opening === 'b', juliet = opening === 'j';
         const balcony = opening === 's' || juliet || bow || shared || covered, arch = opening === 'a', short = opening === 'n';
         const apron = opening === 'w' || opening === 'r' ? f.spandrels?.[opening] : undefined;
         const spec=f.bayDetails?.[i+1]?.[k+1];
@@ -321,28 +326,31 @@ function facing(at0: P, year: number, known: Front | undefined, wide: number, do
         const rise = arch ? Math.min(half,1.3) : f.headRise?.[i+1]?.[k+1] ?? f.rowRise?.[i-1] ?? f.rise ?? 0;
         const infilled = opening === 'X' || opening === 'Y';
         let rail: Hole['rail'];
-        if (row && shared && row[k - 1] !== 'l') {
-          let last = k;
-          while (row[last + 1] === 'l') last++;
-          rail = weights ? [centres[k]+.08,centres[last+1]-.08] : [(k - count/2) * step + 0.08, (last + 1 - count/2) * step - 0.08];
-        }
+        // (the first door of the run carries the whole balcony, past the windows that stand behind it)
+        if (row && shared && !/[l]L*$/.test(row.slice(0, k))) {
+          let first = k, last = k;
+          while (row[first - 1] === 'L') first--;
+          while (/[lL]/.test(row[last + 1] ?? '')) last++;
+          rail = weights ? [centres[first]+.08,centres[last+1]-.08] : [(first - count/2) * step + 0.08, (last + 1 - count/2) * step - 0.08];
+        } else if (juliet && step < 2 * (half + wide) + 0.36) rail = [u - half, u + half]; // doors closer than their rails: each keeps to its own frame
         holes.push({ u, half, rise,
           y0: balcony || opening === 'Y' ? 0.05 : arch ? 0.34 : opening === 'r' ? 1.12 : 0.85,
           y1: (short ? 1.94 : f.upperTop ?? (f.tall && i === 1 ? 3.18 : 2.3)) - rise,
-          pane: balcony ? 'casement' : opening === 't' || infilled ? 'shutter' : f.pane ?? 'sash',
+          pane: balcony || behind ? 'casement' : opening === 't' || infilled ? 'shutter' : f.pane ?? 'sash',
           ...(spec?.grid ? {grid:spec.grid} : f.paneGrid?.[i+1] ? {grid:f.paneGrid[i+1]} : {}),
           ...(spec ? {bayDetail:spec} : {}),
+          ...(spec?.frame ? {frame:spec.frame} : {}),
           ...(spec?.recess && spec.recess>0 ? {recess:Math.min(1.3,spec.recess)} : {}),
           ...(((balcony && f.balconyLights?.includes(i+1)) || f.transomRows?.includes(i+1)) ? {balconyLight:true} : {}),
           ...(infilled ? { colour: f.infill ?? 'brick', blind: true } : {}),
           ...(opening === 't' ? { colour: f.frame ?? 'timber' } : {}),
           ...(covered ? { canopy: Math.min(1.7, step/2 - 0.08) } : {}),
           ...(f.bayParapets && opening === 'r' && i === 1 ? { recess: .84 } : {}),
-          balcony: bow ? 'bow' : (covered || opening === 's' || juliet || rail) ? f.rails ?? 'iron' : undefined, rail,
+          balcony: spec?.insetRail ? undefined : bow ? 'bow' : (covered || opening === 's' || juliet || rail) ? f.balconyDetail?.[i+1]?.pattern==='boards' ? 'timber' : f.rails ?? 'iron' : undefined, rail,
           ...(juliet ? { flush: true } : {}),
           ...(balcony && f.crossedRails?.includes(i) ? {crossed:true} : {}),
           ...(opening==='s' && f.bracketRails?.includes(i+1) ? {bracketed:true} : {}),
-          ...((rail || opening==='s') && f.balconyDetail?.[i+1] ? {ironwork:f.balconyDetail[i+1]} : {}),
+          ...((rail || opening==='s' || juliet || bow && f.balconyDetail?.[i+1]?.pattern==='boards') && f.balconyDetail?.[i+1] ? {ironwork:f.balconyDetail[i+1]} : {}),
           ...(f.wallUnit && f.wallUnit[0]===i+1 && f.wallUnit[1]===k+1 ? {unit:f.wallUnit[2]} : {}),
           sill: !!row && !balcony, guard: opening === 'i', hood: f.hoods?.includes(i), apron });
       }
@@ -386,6 +394,10 @@ function facing(at0: P, year: number, known: Front | undefined, wide: number, do
   };
   return { upper, shops };
 }
+
+/** The paints of a wall's foot that the rules of a style give by lot. */
+const GUESSED_PAINT: readonly string[] = ['red', 'ochre', 'blue'];
+
 /** A look with what is known of its front laid over it; `door`: where along the front the house is entered, m from the middle. */
 export function dressed(look: Look, h: House, year: number, door: number): Look {
   if (year < SINCE) return look;
@@ -410,25 +422,29 @@ export function dressed(look: Look, h: House, year: number, door: number): Look 
     const upper = ledge && profile.eaves-ledge.level >= 2.3 ? profile.eaves-ledge.level : 0;
     if (upper) heights.pop();
     const available = profile.eaves - upper - h.floor - gallery - (known?.mansard?.skirt ?? 0);
-    const min = clamp(available / heights.length, 2.3, 2.45);
+    const min = known?.lowStoreys ? Math.min(2.45, available / heights.length) : clamp(available / heights.length, 2.3, 2.45);
     const free = Math.max(0, available - min * heights.length);
     const extra = heights.map(v => Math.max(0.1, v - min)), sum = extra.reduce((a,b) => a+b, 0);
     for (const [i,v] of extra.entries()) heights[i] = min + free * v / sum;
     const shares = known?.storeyWeights;
     if (!upper && shares?.length === heights.length && shares.every(v=>Number.isFinite(v) && v>0)) {
       const factor = available / shares.reduce((sum,v)=>sum+v,0);
-      if (shares.every(w=>factor*w>=2.3)) for (const [i,w] of shares.entries()) heights[i]=w*factor;
+      // (written down as 2.3 m or more a storey may come out a little lower when the ground is fitted anew: up to 7 % is still the measured house)
+      if (known?.lowStoreys || shares.every(w=>factor*w>=2.2 || w>=2.3 && factor>=.93)) for (const [i,w] of shares.entries()) heights[i]=w*factor;
     }
     if (upper) heights.push(upper);
     heights[heights.length-1] += gallery;
   } else if (surveyed && (known?.atticBays || known?.archedAttic || known?.oculusBelowGable) && heights.length) heights[heights.length-1] += gallery;
+  const painted = known?.wall && year >= (known.paint ?? 1900);
   return {
     ...look, wide, floors: surveyed || profile ? heights : [first, ...look.floors.slice(1)],
-    ...(known ? { jetty: 0, posts: undefined, wall: known.wall && year >= (known.paint ?? 1900) ? known.wall : look.wall, dormer: known.dormer ?? look.dormer } : {}), ...(street ? { base: ['stoneOld', 0.5] as const, low: known?.arches || age === 'old' ? look.low : r(8) < (age === 'now' ? 0.5 : 0.35) ? 'stone' : look.low } : {}),
+    ...(known ? { jetty: 0, posts: undefined, wall: painted ? known.wall : look.wall, dormer: known.dormer ?? look.dormer } : {}),
+    // A photograph that gave the wall would have shown a painted foot: beside it the colour is not guessed.
+    ...(painted && look.base && GUESSED_PAINT.includes(look.base[0]) ? { base: ['stoneOld', look.base[1]] as const } : {}), ...(street ? { base: ['stoneOld', 0.5] as const, low: known?.arches || age === 'old' ? look.low : r(8) < (age === 'now' ? 0.5 : 0.35) ? 'stone' : look.low } : {}),
     ...(surveyed ? {
       // Use the same finer arch for the reveal, frame, glazing and mullions of an observed opening.
       archSegments: known.arches || known.entryHeads || known.rise || known.rowRise?.some(Boolean) || known.rows?.some(r=>r.includes('a')) || Object.values(known.sides ?? {}).some(s=>s.arches || s.entryHeads || s.rows.some(r=>r.includes('a'))) ? 12 : undefined,
-      doubleBase: known.doubleBase, roofBalustrade: known.roofBalustrade, sideBase: known.sides, simpleSash: known.simpleSash,
+      lowStoreys: known.lowStoreys, doubleBase: known.doubleBase, roofBalustrade: known.roofBalustrade, sideBase: known.sides, eavesDrop: known.eavesDrop, simpleSash: known.simpleSash,
       balconyBase: known.balconyBase, balconyApron: known.balconyApron, raisedCoping: known.raisedCoping, scrolls: known.scrolls, topProjection: known.topProjection, wallSection: known.wallSection,
       observedGable: roof === 'gable' || roof === 'shed' || !!known.shapedEnd || known.sideGable, stairScreen: known.stairScreen,
       gableTrim: known.gableTrim, bracketCourses: known.bracketCourses,
@@ -438,16 +454,17 @@ export function dressed(look: Look, h: House, year: number, door: number): Look 
       gableLights:known.gableLights, passage:passageOf(h,known,wide),
       tileRows:known.tileRows, roofLights:known.roofLights, roofStack:known.roofStack, downpipes:known.downpipes, friezePanels:known.friezePanels,
       wrapRails: known.wrapRails, bracedEaves: known.bracedEaves,
-      shapedEnd: known.shapedEnd, tileLip: known.tileLip, partialWindows: known.partialWindows, eavesGallery: known.eavesGallery, galleryWindows:known.galleryWindows,
+      shapedEnd: known.shapedEnd, plainHead: known.plainHead, tileLip: known.tileLip, partialWindows: known.partialWindows, eavesGallery: known.eavesGallery, galleryWindows:known.galleryWindows,
       balconyPlants: known.balconyPlants, ...(known.plinth ? { base: [known.plinth, known.plinthHeight ?? .48] as const } : {}),
       entryLights: known.entryLights, roundLights: known.roundLights, boxDormers: known.boxDormers, dormerSpan: known.dormerSpan, dormerFinish: known.dormerFinish,
-      band: known.band ?? (known.bare ? 'limeAsh' : 'stone'), frame: known.frame ?? 'white',
+      band: known.band ?? (known.bare ? 'limeAsh' : 'stone'), frame: known.frame ?? 'white', casing: known.casing,
       cornice: known.bare ? undefined : 'stone', low: known.low, topWall: known.topWall, corners: known.corners, belts: known.belts,
       archedAttic:known.archedAttic, ceramicCrest:known.ceramicCrest, parapetTeeth:known.parapetTeeth,
       raisedBase: known.from===2026 ? known.raisedBase : undefined, atticBays: known.atticBays, oculusBelowGable: known.oculusBelowGable, parapet: known.frontParapet ? 'front' : false,
       grand: false, dormer: known.dormer ?? false, chimneys: 0, seam: undefined,
       flush: known.flush, piers: known.piers, terrace: known.terrace, setback: known.setback, end: known.end,
       colonnade:known.colonnade, parapetHeight:typeof known.frontParapet==='number' ? known.frontParapet : known.parapetHeight,
+      leafFinish:known.leafFinish, parapetPanels:known.parapetPanels, blockedCorners:known.blockedCorners,
       screenOnly:typeof known.frontParapet==='number', pediment:known.pediment, roofRail:known.roofRail, glassBay:known.glassBay,
       loggiaRails:known.loggiaRails, roofWell:known.roofWell,
       loggiaFinish:known.loggiaFinish, facingPanels:known.facingPanels,
@@ -539,7 +556,7 @@ export function twoFaced(look: Look, h: House, year: number, ring: readonly P[],
       const face = facing(h.at, year, observed, wide, 0);
       const base = s.edge==null ? undefined : primary?.sides?.[s.edge]?.mergeBase;
       const merged=base && base>1 && look.floors.length-base+1===wall.floors ? base : 0;
-      const p = s.f.at(0, 0, 0.5), offset = merged ? 0 : over(p.x, p.z) + 0.09;
+      const p = s.f.at(0, 0, 0.5), offset = merged ? 0 : over(p.x, p.z) + 0.09 - ((s.edge==null ? undefined : primary?.sides?.[s.edge]?.lowerBy) ?? 0);
       const available = look.floors.reduce((a, b) => a + b, 0) - offset;
       const floors = Array<number>(wall.floors).fill(available / wall.floors);
       // A landing on a flight of stairs is neither of the two street datums.

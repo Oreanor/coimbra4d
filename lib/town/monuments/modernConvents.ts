@@ -1,6 +1,7 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder } from '../build.ts';
-import { belfry, crossOn, facade, finial, footOf, front, ledge, paved, pilaster, portal, ring, shaped, steps, v3, walling, window, wing, within, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { belfry, crossOn, facade, finial, footOf, front, ledge, paved, portal, ring, shaped, steps, v3, walling, window, wing, within, type Box, type Detail, type Ground, type MeshKit, type Row, type Skin } from './modernParts.ts';
+import { barracks, parts } from './santaAnaBarracks.ts';
 
 // Convents and barracks that no general kind would do for.
 
@@ -59,11 +60,11 @@ function santaAnaPortalCrown(face: ReturnType<typeof facade>, u: number, detail:
  * old one): 95 by 103 m, two cloisters on the west, two yards of the guest houses on the east. Its north front off a drawing of about 1610, which a
  * photograph of about 1890 bears out: a low wing with the gate, the church with its seven windows, a taller block under a lantern. What the drawing
  * does not show, the other sides and the courts, is a guess. The bell stood where church and block meet (so the photograph).
- * look.state 'barracks': as the army made it over from about 1906: one yard for the two cloisters, a new front to the west with a gable (project
- * of 1909, photograph of 1978); its own front is then that western one.
+ * look.state 'barracks': as the army made it over from about 1906: one yard for the two cloisters, a new front to the north with a gable (project
+ * of 1909, photograph of 1961): santaAnaBarracks.ts. The record's own z = 0 is then the western wall.
  */
 export const santaAna: Builder = (kit, it, ground, detail, year) => {
-  if (it.look?.state === 'barracks') { barracks(kit, it.size[0], it.size[1], ground, detail); return; }
+  if (it.look?.state === 'barracks') { const part = parts[String(it.look.part)]; if (part) part(kit, it, ground, detail, year); else barracks(kit, it.size[0], ground, detail, year); return; }
   const T = detail === 2, X = (u: number) => 47.75 - u, box = (u0: number, v0: number, u1: number, v1: number): Box => [X(u1), -v1, X(u0), -v0], blind = T ? { faces: { l: [], r: [], b: [] } } : {};
   const cells: Row[] = [window(1.3, 1.1, 0.42, { bars: [2, 2], minor: true }), window(6.3, 1.4, 0.5, { bars: [2, 2] })], walk = (n: number) => T ? [] : Array.from({ length: n }, () => ({ step: 4, w: 1.35, spring: 2.8, rise: 1.35, top: 5, deep: 3.4 }));
   // the two cloisters in one block, the choir's block at its corner; the two yards beside them
@@ -277,51 +278,6 @@ export const santaAna: Builder = (kit, it, ground, detail, year) => {
   belfry(kit, X(17.4), -10.6, 1.6, 9.5, 16.6, 19.6, 'pyramid', 1.8, WHITE, detail);
   // piers against the slope on the west, as the survey has them
   if (!T) { const w = facade(kit, X(0), -51.5, 1, 0); kit.material = 'stoneOld'; for (const v of [8.5, 20, 48, 61, 75, 88]) w.block(51.5 - v - 0.8, 51.5 - v + 0.8, -7, 6.5, 0, 1.5); }
-};
-
-/** The barracks: w along their western front, d back. */
-function barracks(kit: MeshKit, w: number, d: number, ground: Ground, detail: Detail) {
-  const T = detail === 2, H = w / 2, rows = [window(1.4, 2.4, 0.62, { bars: [2, 4], frame: 0.2, head: 'ledge' }), window(6.6, 2.4, 0.62, { bars: [2, 4], frame: 0.2, head: 'ledge' })], yard = T ? [] : [{ step: 4.2, w: 1.5, spring: 2.9, rise: 1.5, top: 5.2, deep: 3 }], plain = [window(1.5, 1.8, 0.6), window(6.7, 1.8, 0.6)];
-  const f = facade(kit, 0, 0, 0, 1), near = (u: number) => Math.abs(u) < 3 || Math.abs(Math.abs(u) - H * 0.62) < 2.4;
-  ring(kit, { box: [-H, -53, H, 0], court: [-H + 15, -44.5, H - 18, -17], eaves: 10.6, rise: 3.6, skin: WHITE, step: 4.6, rows: plain, faces: { f: rows }, hide: 'b', arcades: yard, inner: T ? [] : plain, bands: [[5.3, 0.3, 0.12]], quoins: 0.9, far: 4, leave: (face, u, y) => face === 'f' && y < 5 && near(u) }, ground, detail);
-  ring(kit, { box: [-H, -d, H, -53], court: [-H + 15, -d + 7.5, H - 5, -60.5], eaves: 9.6, rise: 2.6, skin: WHITE, step: 4.8, rows: plain, hide: 'f', inner: T ? [] : plain, far: 3 }, ground, detail);
-  // the middle stands forward a little under its gable; an arch for wagons to either side
-  const m = 8.6;
-  if (!T) {
-    kit.material = 'white'; f.block(-m, m, -1, 10.6, 0, 0.45);
-    const n = facade(kit, 0, 0.45, 0, 1); kit.material = 'stone'; for (const u of [-m + 0.5, -3.1, 3.1, m - 0.5]) pilaster(n, u, 0.45, 0, 10, 0.2, detail);
-    for (const u of [-5.9, 0, 5.9]) { kit.material = 'stone'; n.panel(u - 0.9, u + 0.9, 6.3, 9.3, 0.06); kit.material = 'glass'; n.panel(u - 0.65, u + 0.65, 6.6, 9, 0.1); if (u) { kit.material = 'stone'; n.panel(u - 0.9, u + 0.9, 1.1, 4.1, 0.06); kit.material = 'glass'; n.panel(u - 0.65, u + 0.65, 1.4, 3.8, 0.1); } }
-    portal(n, { half: 1.3, top: 3.6, rise: 0.8, beam: 5, y0: 0.1, gable: 'none' }, 'stone', detail);
-    kit.material = 'iron'; n.block(-1.9, 1.9, 6.5, 7.4, 0.1, 0.8);
-    for (const s of [-1, 1]) { const o = { u: s * H * 0.62, half: 1.5, y0: 0, spring: 3, rise: 1.5 }; kit.material = 'stone'; f.fill({ ...o, half: 1.95, rise: 1.95 }, 0.08, detail ? 3 : 8); kit.material = 'door'; f.fill(o, 0.14, detail ? 3 : 8); }
-    kit.material = 'paving'; steps(n, 0, 2.2, 0.1, ground, detail);
-  }
-  kit.material = 'white'; shaped(f, 0, [[m + 0.3, 10.5], [m + 0.3, 11.1], [0, 14.2]], -2.4, 0.5, true);
-  if (!T) { kit.material = 'stone'; const g = f.at(0, 0, 0.52); for (const s of [-1, 1]) kit.beam(v3(g.x + s * (m + 0.4), 11, g.z), v3(g.x, 14.3, g.z), 0.35, 0.35, v3(0, 1, 0)); kit.material = 'tile'; for (const s of [-1, 1]) kit.quad(v3(s * (m + 0.4), 11.16, -2.6), v3(s * (m + 0.4), 11.16, 0.3), v3(0, 14.36, 0.3), v3(0, 14.36, -2.6), v3(s, 2, 0)); kit.material = 'stone'; f.fill({ u: 0, half: 0.9, y0: 12.2, spring: 12.2, rise: 0.9 }, 0.56, detail ? 3 : 7); }
-}
-
-/**
- * celas: the nuns' house on the hill to the north-east, with the round church of 1529 on and the cloister of about 1300. Plan off today's map: the
- * church, eight-sided outside, 12.5 m across; the cloister's court 16.3 by 16 m, askew to the front; the front on its little square off photographs of
- * about 1910 and 1940: a great door under a gable, a gallery of nine openings under the roof, one bell in a small arch on a broad low wall behind it. The wings to the west have today's outline; their look is a guess.
- */
-export const celas: Builder = (kit, _it, ground, detail) => {
-  const T = detail === 2, blind = T ? { faces: { l: [], r: [], b: [] } } : {}, cells = [window(1.3, 1.2, 0.5, { bars: [2, 2] }), window(5.4, 1.5, 0.55, { bars: [2, 2] })];
-  // the front with its gallery
-  const f = facade(kit, 0, 0, 0, 1), F: Box = [-7.3, -13, 7.3, 0];
-  wing(kit, { box: F, eaves: 11.2, rise: 2.6, skin: WHITE, step: 5, rows: [window(5.6, 1.5, 0.55, { bars: [2, 2] })], ...blind, ...(T ? {} : { faces: { f: [] } }) }, ground, detail);
-  if (!T) {
-    kit.material = 'dark'; f.panel(-5.7, 5.7, 8.6, 10.6, 0.03); kit.material = 'stone'; for (let i = 0; i <= 9; i++) f.block(-5.7 + i * 1.267 - 0.12, -5.7 + i * 1.267 + 0.12, 8.6, 10.6, 0.03, 0.2); f.block(-7.3, 7.3, 8.25, 8.6, 0, 0.24); f.block(-7.3, 7.3, 10.6, 10.9, 0, 0.24);
-    portal(f, { u: -2.7, half: 1.35, top: 4, beam: 5.6, y0: 0.3, gable: 'peak' }, 'stone', detail); kit.material = 'door'; f.panel(2, 4.8, 0, 3, 0.05); kit.material = 'stone'; f.panel(2.4, 4, 5.4, 7.4, 0.05); f.panel(-5.7, -4.9, 2, 3.5, 0.05); kit.material = 'glass'; f.panel(2.65, 3.75, 5.65, 7.15, 0.1); kit.material = 'paving'; steps(f, -2.7, 1.9, 0.3, ground, detail);
-  }
-  // the round church, and before it the wall with the bell
-  const [cx, cz] = [3.4, -19.2], n = 8, a = Math.PI / 8; kit.material = 'white'; turned(kit, cx, cz, [[6.7, -2], [6.7, 11.6]], n, a); kit.material = 'stone'; if (!T) turned(kit, cx, cz, [[6.7, 11.2], [7, 11.35], [7, 11.7]], n, a); kit.material = 'tile'; turned(kit, cx, cz, [[7.1, 11.6], [0, 15.4]], n, a);
-  { const g = facade(kit, 1.2, -13.4, 0, 1); kit.material = 'white'; shaped(g, 0, [[2, 10.8], [2, 14.5], [0.6, 14.5], [0.6, 15.7], [0, 16.5]], -0.8, 0, true); if (!T) { kit.material = 'dark'; g.fill({ u: 0, half: 0.32, y0: 14.7, spring: 15.3, rise: 0.32 }, 0.05, 4); kit.material = 'stone'; for (const s of [-1, 1]) finial(kit, 1.2 + s * 1.7, -13.8, 14.45, 1.1, detail, true); crossOn(g, 0, 16.4, 1.1, -0.4, detail); } }
-  // the wings on the west as on today's outline, and the ranges round the cloister in their own direction
-  wing(kit, { box: [-32.4, -20.9, -3.2, -9.9], eaves: 7.6, rise: 2.8, skin: WHITE, step: 4.6, rows: cells, ...blind }, ground, detail);
-  wing(kit, { box: [-24, -29.4, -2.7, -20.9], eaves: 7.2, rise: 2.4, skin: WHITE, step: 4.6, rows: cells, ...blind }, ground, detail);
-  const t = 31 * Math.PI / 180, [c, e, ox, oz] = [Math.cos(t), Math.sin(t), 11, -22.1]; // (the cloister's own frame: how far it is turned from the front's, and where the middle of its near side lies)
-  within(kit, { u: -(ox * c + oz * e), v: ox * e - oz * c, nx: e, nz: c, size: [26, 27, 11] }, ground, (own, land) => ring(own, { box: [-13, -27, 13, 0], court: [-8.1, -21.6, 8.1, -5.6], eaves: 7.4, rise: 1.9, skin: WHITE, innerSkin: { ...WHITE, wall: 'stoneOld' }, step: 4.6, rows: cells, arcades: T ? [] : [{ step: 2.05, w: 0.8, spring: 2.2, rise: 0.8, top: 3.9, deep: 3 }], inner: T ? [] : [window(4.9, 1.3, 0.5)], well: true, far: 2 }, land, detail));
 };
 
 /**

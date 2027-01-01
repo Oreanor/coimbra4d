@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { frameOf, type Builder } from '../build.ts';
 import { flat, leanTo, tiled, type Box, type Hole } from './medievalParts.ts';
+import { inquisitionBank } from './inquisitionBank.ts';
 import { boxFaces, facade, turned, UP, DOWN, v3, type Detail, type Facade, type V3 } from './medievalKit.ts';
 import { balcony, fan, front, MeshKit, paved, rail, walling, type Ground, type Row, type Skin } from './modernParts.ts';
 
@@ -331,11 +332,12 @@ function corner(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   for (const [, { f, half }] of boxFaces(own, ...k).entries()) holed(f, -half, half, 10.4, 14.7, detail < 2 ? rows : [], detail); tiled(own, k, 14.7, 15.9, 'x', detail, { ends: ['hip', 'hip'], tile: TILE });
 }
 
-/** The corner after 1826 on today's outline: its street side, round the corner, up the lane side; and the line of its inner walls. */
+/** The corner between the sale of 1826 and the bank, on today's outline: its street side, round the corner, up the lane side; and the line of its inner walls. */
 export const RING: readonly (readonly [readonly [number, number], readonly [number, number]])[] = [
   [[39, 19.9], [39, 10.4]], [[50.5, 19.7], [50.5, 10.2]], [[62, 19.6], [62, 10.1]], [[68.4, 19.5], [65.2, 10]], [[70.9, 18.6], [65.6, 9.8]], [[72.6, 16.9], [65.9, 9.3]], [[73.6, 14.8], [66.1, 8.7]], [[78.3, 3.9], [69.9, 0.2]], [[83, -7], [72.8, -6.6]], [[78.2, -14.9], [70, -11.7]], [[73.3, -22.9], [66.4, -19.4]]];
 function ringed(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
-  const bank = year > 2000, top = 12, n = RING.length - 1, mid = RING.map(([a, b]): [number, number] => bank ? [a[0] * 0.55 + b[0] * 0.45, a[1] * 0.55 + b[1] * 0.45] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]), p = ([x, z]: readonly [number, number], y: number) => v3(x, y, z), columns = [2, 3, 4, 5, 6]; // (the sides that have the columns)
+  if (year > 2000) return inquisitionBank(kit, ground, detail);
+  const top = 12, n = RING.length - 1, mid = RING.map(([a, b]): [number, number] => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]), p = ([x, z]: readonly [number, number], y: number) => v3(x, y, z);
   // the eaves run round the corner in one line, over the edge of the cornice
   const way = (i: number) => { const [a, b] = [RING[i][0], RING[i + 1][0]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l] as const; };
   /** A corner of the ring moved out by d, on the line that halves the angle; at the ends i0 and i1 of a part, square to its wall. */
@@ -347,42 +349,26 @@ function ringed(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   };
   const edge = RING.map((_, i) => off(i, 0.31));
   if (detail < 2) { kit.material = STONE; band(0, n, top - 0.4, top - 0.02, 0.3); }
-  if (bank && detail < 2) { // tall columns under a beam, on steps
-    const [i0, i1] = [columns[0], columns[columns.length - 1] + 1], low = foot(ground, ...RING.slice(i0, i1 + 1).map(([a]) => a)); kit.material = 'stone'; band(i0, i1, 8.7, 9.6, 0.75); for (let k = 0; k < 3; k++) band(i0, i1, low, 0.95 - k * 0.32, 1 + k * 0.34);
-    for (let i = i0; i <= i1; i++) {
-      const w = way(Math.min(i, i1 - 1)), l = i < i1 ? Math.hypot(RING[i + 1][0][0] - RING[i][0][0], RING[i + 1][0][1] - RING[i][0][1]) : 0, m = i < i1 ? i > 2 && i < 6 ? 1 : Math.round(l / 2.6) : 1, q = off(i, 0.45, i0, i1), shift = i === i0 ? 0.42 : i === i1 ? -0.42 : 0;
-      for (let k = 0; k < m; k++) { const s = k ? k * l / m : shift, [x, z] = k ? [RING[i][0][0] + w[0] * 0.45, RING[i][0][1] + w[1] * 0.45] : q; turned(kit, x + w[1] * s, z - w[0] * s, [[0.42, 0.95], [0.42, 1.2], [0.32, 1.3], [0.28, 8.25], [0.42, 8.45], [0.42, 8.7]], detail === 0 ? 10 : 4); }
-    }
-  }
   for (let i = 0; i < n; i++) {
-    const [a, c] = RING[i], [b, d] = RING[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, f = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, nz), h = l / 2, low = foot(ground, a, b), round = i > 2 && i < 6, open = bank && columns.includes(i), at = Math.max(1, Math.round(l / (bank ? 3 : 3.2)));
-    if (open) { const m = round ? 1 : Math.round(l / 2.6); front(f, -h, h, low, top, [{ y: i === 4 ? 0.97 : 1.5, t: 8, w: 0.62, frame: 0, back: 'glass', deep: true }, { y: 9.9, t: 11.2, w: 0.5, frame: 0.12, bars: [2, 2], deep: true }], { ...skin, trim: 'stone', roof: 'tile' }, detail, { n: m, cellar: false, far: 1 }); }
-    else front(f, -h, h, low, top, bank ? [{ y: 1, t: 2.9, w: 0.6, frame: 0.16, bars: [2, 3] }, { y: 4.8, t: 6.8, w: 0.6, frame: 0.16, bars: [2, 3], deep: true }, { y: 8.6, t: 10.5, w: 0.6, frame: 0.16, bars: [2, 3], deep: true }]
-      : [{ y: 0.05, t: 2.9, w: round ? 0.5 : 0.75, frame: 0.2, back: 'door' }, { y: 4.5, t: 6.9, w: 0.55, frame: 0.18, bars: [2, 4], deep: true }, { y: 8.5, t: 10.4, w: 0.55, frame: 0.18, bars: [2, 3], deep: true }], skin, detail, { n: at, cellar: false, far: 1 });
-    if (open && detail < 2) {
-      const m = round ? 1 : Math.round(l / 2.6);
-      if (i === 4) { kit.material = 'door'; f.panel(-0.62, 0.62, 0.97, 3.6, detail === 0 ? -0.2 : 0.14); } // (its door in the middle of the round corner: a guess)
-      else if (detail === 0) { kit.material = 'iron'; for (let k = 0; k < m; k++) { const u = -h + (k + 0.5) * l / m; for (let r = -2; r <= 2; r++) f.panel(u + r * 0.22 - 0.015, u + r * 0.22 + 0.015, 1.5, 8, -0.06); for (const y of [2.6, 4.2, 5.8, 7.4]) f.panel(u - 0.62, u + 0.62, y - 0.02, y + 0.02, -0.04); } }
-    }
+    const [a, c] = RING[i], [b, d] = RING[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, f = facade(kit, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, nz), h = l / 2, low = foot(ground, a, b), round = i > 2 && i < 6, at = Math.max(1, Math.round(l / 3.2));
+    front(f, -h, h, low, top, [{ y: 0.05, t: 2.9, w: round ? 0.5 : 0.75, frame: 0.2, back: 'door' }, { y: 4.5, t: 6.9, w: 0.55, frame: 0.18, bars: [2, 4], deep: true }, { y: 8.5, t: 10.4, w: 0.55, frame: 0.18, bars: [2, 3], deep: true }], skin, detail, { n: at, cellar: false, far: 1 });
     // a long balcony on the first floor of the corner house: photograph of about 1916 (Silva 2018, fig. 7); on which side is a guess
-    if (year > 1900 && !bank && round && detail < 2) { if (i === 3) { kit.material = STONE; band(3, 6, 4.25, 4.45, 0.7); } const [q, r] = [off(i, 0.66, 3, 6), off(i + 1, 0.66, 3, 6)], w = Math.hypot(r[0] - q[0], r[1] - q[1]) / 2; rail(facade(kit, (q[0] + r[0]) / 2, (q[1] + r[1]) / 2, nx, nz), -w, w, 4.45, 1, 0, 'iron', detail, false); }
-    // roof: tiles to both sides, or on the bank a flat outer strip and tiles to the yard behind it
+    if (year > 1900 && round && detail < 2) { if (i === 3) { kit.material = STONE; band(3, 6, 4.25, 4.45, 0.7); } const [q, r] = [off(i, 0.66, 3, 6), off(i + 1, 0.66, 3, 6)], w = Math.hypot(r[0] - q[0], r[1] - q[1]) / 2; rail(facade(kit, (q[0] + r[0]) / 2, (q[1] + r[1]) / 2, nx, nz), -w, w, 4.45, 1, 0, 'iron', detail, false); }
+    // roof: tiles to both sides
     kit.material = WHITE; const inner = v3(-nx, 0, -nz); kit.quad(p(c, low), p(d, low), p(d, top), p(c, top), inner);
     const [m0, m1] = [mid[i], mid[i + 1]];
-    if (bank) { kit.material = 'concrete'; kit.quad(p(a, top), p(b, top), p(m1, top), p(m0, top), UP); kit.material = WHITE; kit.quad(p(m0, top), p(m1, top), p(m1, 14), p(m0, 14), f.out); kit.material = 'tile'; kit.quad(p(m0, 14), p(m1, 14), p(d, top), p(c, top), UP); }
-    else { kit.material = TILE; kit.quad(p(edge[i], top - 0.02), p(edge[i + 1], top - 0.02), p(m1, 14.4), p(m0, 14.4), UP); kit.quad(p(m0, 14.4), p(m1, 14.4), p(d, top), p(c, top), UP); }
+    kit.material = TILE; kit.quad(p(edge[i], top - 0.02), p(edge[i + 1], top - 0.02), p(m1, 14.4), p(m0, 14.4), UP); kit.quad(p(m0, 14.4), p(m1, 14.4), p(d, top), p(c, top), UP);
   }
   // the two ends, against the neighbours
-  for (const [i, sx, sz] of [[0, -1, 0], [n, -0.45, -0.9]] as const) { const [a, c] = RING[i], y = foot(ground, a, c), s = v3(sx, 0, sz), r = bank ? 14 : 14.4; kit.material = WHITE; kit.quad(p(a, y), p(c, y), p(c, top), p(a, top), s); if (bank) kit.tri(p(mid[i], top), p(mid[i], r), p(c, top), s); else kit.tri(p(a, top), p(mid[i], r), p(c, top), s); }
+  for (const [i, sx, sz] of [[0, -1, 0], [n, -0.45, -0.9]] as const) { const [a, c] = RING[i], y = foot(ground, a, c), s = v3(sx, 0, sz), r = 14.4; kit.material = WHITE; kit.quad(p(a, y), p(c, y), p(c, top), p(a, top), s); kit.tri(p(a, top), p(mid[i], r), p(c, top), s); }
   // rooms on the yard's west side (town plan of 1875-88, today's outline); their look is not known
-  const b: Box = bank ? [38.6, -14, 57, -4.5] : [54, -16.5, 66, -7]; walls(kit, ground, b, 8, 'frbl', detail); tiled(kit, b, 8, 10, 'x', detail, { ends: ['gable', 'gable'], tile: TILE });
-  if (bank) { const w: Box = [38.6, -4.5, 45, 10.3]; walls(kit, ground, w, 8, 'rl', detail); tiled(kit, w, 8, 9.6, 'z', detail, { ends: ['open', 'open'], tile: TILE }); valley(kit, 38.6, 45, 8, 9.6, -4.5, -8.3); }
+  const b: Box = [54, -16.5, 66, -7]; walls(kit, ground, b, 8, 'frbl', detail); tiled(kit, b, 8, 10, 'x', detail, { ends: ['gable', 'gable'], tile: TILE });
 }
 
 const PARTS = { wing: COURT, gable: COURT, court: COURT, street: STREET, yard: STREET, corner: STREET };
 /** `look.part`: wing, gable, court (all stand), street, yard (to 1826), corner. */
 export const inquisition: Builder = (kit, it, ground, detail, year) => {
-  const part = String(it.look?.part ?? 'wing') as keyof typeof PARTS, later = part === 'corner' && year >= SOLD, floor = it.floor ?? PARTS[part], base = later ? floor : PARTS[part];
+  const part = String(it.look?.part ?? 'wing') as keyof typeof PARTS, later = part === 'corner' && year >= SOLD, floor = it.floor ?? PARTS[part], base = later && year <= 2000 ? floor : PARTS[part]; // (the bank is measured over the sea)
   const m = frameOf(it.at, it.turn, floor).invert().multiply(frameOf(HOME.at, HOME.turn, base)), p = v3(0, 0, 0), own = new Turned(kit, m), land: Ground = (x, z) => { p.set(x, 0, z).applyMatrix4(m); return ground(p.x, p.z) + floor - base; };
   if (part === 'wing') wing(own, land, detail, year); else if (part === 'gable') gabled(own, land, detail, year); else if (part === 'court') court(own, land, detail, year); else if (part === 'street') sofia(own, land, detail); else if (part === 'yard') miguel(own, land, detail); else if (later) ringed(own, land, detail, year); else corner(own, land, detail, year);
 };

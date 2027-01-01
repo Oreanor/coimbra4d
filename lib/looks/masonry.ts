@@ -181,7 +181,12 @@ const swap = (text: string | null, from: string, to: string) => text && text.spl
 export function masoned(vertex: string, fragment: string, level: Level): [string, string] | null {
   let v = swap(vertex, 'uGloss = uPaints[paint + 2].xy;', 'uGloss = uPaints[paint + 2].xy; vMason = uPaints[paint + 2].z;');
   v = swap(v, 'attribute float aPaint;', 'attribute float aPaint;\n      flat varying float vMason;');
-  let f = swap(fragment, 'void main() {', `${GLSL(level)}${level === 'high' ? SURFACES : ''}void main() {`);
+  const laid = 'flat varying vec3 vFrom; flat varying float vLaid;'; // where the rows of tiles on a slope begin (lib/town/roofTiles.ts)
+  if (level === 'high') {
+    v = swap(v, 'attribute float aPaint;', `attribute float aPaint;\n      ${laid}`);
+    v = swap(v, 'vMason = uPaints[paint + 2].z;', 'vMason = uPaints[paint + 2].z; vFrom = position; vLaid = dot(normal, normal) < 0.74 ? 2.0 : dot(normal, normal) < 0.91 ? 1.0 : 0.0;');
+  }
+  let f = swap(fragment, 'void main() {', `${GLSL(level)}${level === 'high' ? `${laid} uniform float uFirst;\n${SURFACES}` : ''}void main() {`);
   f = swap(f, 'vec3 light = uAmbient * (0.69 + 0.25 * n.y)', `vec3 mdx = dFdx(vPlan), mdy = dFdy(vPlan);
           Laid laid = Laid(n, vec3(1.0), 0.0, 1.0);
           if (vMason > 0.5) { laid = masonry(n, normalize(vPlanN), mdx, mdy); n = laid.n; sunSeen *= laid.lit; }${level === 'high' ? `
@@ -203,8 +208,26 @@ export function layStones(material: THREE.ShaderMaterial, list: THREE.Vector4[],
     const finish = finishOf(name);
     if (finish) list[i * 3 + 2].z = finish;
     if (finish === -1) list[i * 3 + 1].z = 0; // avoid a second set of tile rows from the atlas
+    if (finish <= -4) { // a row of tiles over a joint is of the clay of the slopes beside it
+      const tile = names.indexOf('tile') * 3, { z } = list[i * 3 + 2];
+      list[i * 3 + 1].copy(list[tile + 1]).z = 0; list[i * 3 + 2].copy(list[tile + 2]).z = z;
+    }
   });
   const four = (x: number, y: number, z: number, w: number) => list[0].clone().set(x, y, z, w);
   material.uniforms.uMasonry = { value: Object.values(MASONRY).flatMap((m) => [four(m.course, m.uneven, m.long, m.ragged), four(m.small, m.joint, m.wear, m.deep), four(m.tones, m.wander, m.swell, m.mortar)]) };
+  if (level === 'high') {
+    // The rows of a slope begin at the first corner of its triangles, and WebGL gives the last one unless it is asked. Where it cannot be, they are counted from the middle of the town.
+    const first = material.uniforms.uFirst = { value: 0 };
+    let asked: unknown;
+    material.onBeforeRender = (renderer) => {
+      const gl = renderer.getContext();
+      if (gl === asked) return;
+      asked = gl;
+      // (as flatFromFirstVertex of the engine does, src/world3d/map/facadeMaterial.ts)
+      const ext = gl.getExtension('WEBGL_provoking_vertex') as { FIRST_VERTEX_CONVENTION_WEBGL: number; provokingVertexWEBGL(mode: number): void } | null;
+      ext?.provokingVertexWEBGL(ext.FIRST_VERTEX_CONVENTION_WEBGL);
+      first.value = ext ? 1 : 0;
+    };
+  }
   return true;
 }

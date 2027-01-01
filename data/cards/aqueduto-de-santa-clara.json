@@ -17,7 +17,7 @@
   40.20008
  ],
  "atSure": "sure",
- "of": "santa-clara-a-nova",
+ "of": ["aqueduto-de-santa-clara-1650", "aqueduto-de-santa-clara-norte", "aqueduto-de-santa-clara-sul", "aqueduto-de-santa-clara-encosta", "aqueduto-de-santa-clara-claraboia"],
  "stands": "part",
  "from": 1650,
  "short": {

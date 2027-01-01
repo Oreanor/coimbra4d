@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { isJson, saveTicket } from '../app/tickets/save.ts';
 import { lock, readTickets, writeTicket } from '../app/tickets/store.ts';
+import { housesToday } from '../scripts/town/houseTickets.mjs';
 
 test('JSON charset is accepted and invalid origins return a response before any write', async () => {
   const env = process.env.NODE_ENV;
@@ -25,11 +26,13 @@ test('JSON charset is accepted and invalid origins return a response before any 
   }
 });
 
-test('Each centre ID belongs to one ticket',async()=>{
+test('Each house of today belongs to one ticket, those of the centre list and all the others',async()=>{
   const rows=await readTickets();
-  const ids=rows.flatMap(row=>row.houses||[]);
+  const ids=rows.flatMap(row=>row.houses||[]), held=new Set(ids);
   const audit=JSON.parse(readFileSync('sites/coimbra-timeline/next/codex-centre/audit.json'));
-  assert.deepEqual(ids.sort(),audit.houses.map(h=>h.no).sort());
+  assert.equal(held.size,ids.length,'a house stands in two tickets');
+  const missing=[...housesToday(),...audit.houses].map(h=>h.no).filter(no=>!held.has(no));
+  assert.deepEqual(missing,[],'run scripts/town/houseTickets.mjs --write');
 });
 
 test('Control opens for all streets together and preserves first reports',async()=>{

@@ -6,7 +6,7 @@
   "at": [-8.422905,40.208641],
   "atSure": "sure",
   "stands": "altered",
-  "of": ["sao-jeronimo","sao-jeronimo-1720","sao-jeronimo-dormitory","sao-jeronimo-dormitory-1920","sao-jeronimo-church","sao-jeronimo-wards","sao-jeronimo-wards-1920"],
+  "of": ["sao-jeronimo-site", "sao-jeronimo-site-range", "sao-jeronimo","sao-jeronimo-1720","sao-jeronimo-dormitory","sao-jeronimo-dormitory-1920","sao-jeronimo-church","sao-jeronimo-wards","sao-jeronimo-wards-1920"],
   "from": 1565,
   "short": {"en":"The Hieronymites built it on the town wall, leaning on the castle gate. Its little cloister is of the 16th century, its great stair of the 18th. For well over a century it was a hospital.","pt":"Os jerónimos fizeram-no em cima da muralha, encostado à porta do castelo. O pequeno claustro é do século XVI, a grande escada do XVIII. Durante bem mais de cem anos foi hospital.","ru":"Иеронимиты построили её на городской стене, вплотную к воротам замка. Маленький клуатр XVI века, парадная лестница XVIII. Больше ста лет здесь была больница."},
   "life": [

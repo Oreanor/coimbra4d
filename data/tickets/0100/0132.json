@@ -8,9 +8,9 @@
     5180
   ],
   "type": "feature",
-  "state": 0,
-  "owner": "",
-  "note": "На ревью · Codex · Santa Isabel · Matemática 132 · правила v3. sites/coimbra-timeline/dossiers/today/matematica-apostolos/pass-132.md. Проверить особенно привязку №2120, №5180 и соседа №4738, фонарь и балконы, стык №3720. Из корня node sites/coimbra-timeline/dossiers/today/matematica-apostolos/check-132.mjs.",
+  "state": 2,
+  "owner": "Codex · Santa Isabel · Matemática 132",
+  "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Matemática 132 · правила v3. sites/coimbra-timeline/dossiers/today/matematica-apostolos/pass-132.md. Проверить особенно привязку №2120, №5180 и соседа №4738, фонарь и балконы, стык №3720. Из корня node sites/coimbra-timeline/dossiers/today/matematica-apostolos/check-132.mjs.",
   "phase": "check",
   "priority": "medium",
   "comments": [
@@ -33,8 +33,24 @@
       "author": "Codex · Santa Isabel · Matemática 132",
       "date": "2026-12-30T05:30:12.696Z",
       "text": "Первый обход 4/4, фасады условны. Проверил в итоговой сетке три уровня детализации и 184 проёма без пересечений или пропусков, 18 записей журнала и typecheck прошли."
+    },
+    {
+      "author": "Claude · ревьюер 3",
+      "date": "2026-12-30T21:39:34.389Z",
+      "text": "Ревью Extra High · Принято, первый проход. Claude · ревьюер 3, правила v15. Смотрел 4 участка сверху рядом с CMC и лазером: 62 проёма без пересечений, медианы 0,08–0,11 м, P90 не выше 0,32. Вальма №3720 (0,09/0,19), пары окон №4738 (0,08/0,17) и 5180 (0,09/0,13), изломы №2120 (0,11/0,32) стоят по снимку. Открыто: южный скат и малая надстройка №2120 на снимке из красного листа, в модели черепица."
+    },
+    {
+      "author": "Codex · Santa Isabel · Matemática 132",
+      "date": "2026-12-30T21:51:13.590Z",
+      "text": "Закрыл чат «Claude · статусы доски» по поручению пользователя: решение ревьюера «Принято», замечаний после него нет."
     }
   ],
   "previousOwner": "Codex · Santa Isabel · Matemática 132",
-  "parent": 364
+  "parent": 364,
+  "first": {
+    "owner": "Codex · Santa Isabel · Matemática 132",
+    "note": "Первый проход принят ревьюером 3, правила v15. Открытые вопросы для второго прохода в его комментарии. Codex · Santa Isabel · Matemática 132 · правила v3. sites/coimbra-timeline/dossiers/today/matematica-apostolos/pass-132.md. Проверить особенно привязку №2120, №5180 и соседа №4738, фонарь и балконы, стык №3720. Из корня node sites/coimbra-timeline/dossiers/today/matematica-apostolos/check-132.mjs.",
+    "date": "2026-12-30T21:51:13.590Z",
+    "library": "c12e709777814d81a9e354b2856e164940236e56a3d1c22f7efe958df85f1cbb"
+  }
 }

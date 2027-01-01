@@ -1,0 +1,24 @@
+{
+  "id": 1171,
+  "priority": "high",
+  "title": "1960 · Источники, которые ещё не смотрели: RTP, фильм 1960 года, серии открыток, газеты, архивы",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "Общий тикет, закрывать после подзадач. Порядок по пользе в photos.md, раздел «Откуда взять ещё». Общий список снимков: sites/coimbra-timeline/dossiers/year-1960/photos.tsv, выводы: photos.md рядом.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T04:49:17.722Z"
+    }
+  ],
+  "parent": 435,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T04:49:17.722Z",
+      "text": "Общий тикет, закрывать после подзадач. Порядок по пользе в photos.md, раздел «Откуда взять ещё». Общий список снимков: sites/coimbra-timeline/dossiers/year-1960/photos.tsv, выводы: photos.md рядом."
+    }
+  ],
+  "phase": "materials"
+}

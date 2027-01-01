@@ -12,13 +12,12 @@ import unicodedata as ud
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote,unquote
 from extract import HERE as H, DOCS as D, CACHE as C
-from usage import publications
+from moved import acquisitions,place,renamed as renames
+from usage import publications,rows as table
 
 T = D/'coimbra-timeline'
-L = T/'library'
-R = L/'collections'
 A = D.parent/'data'
 def read(p):
     return json.loads(p.read_text('utf-8-sig'))
@@ -50,9 +49,7 @@ def compact_json(name,obj):
 def key(p):
     return p.relative_to(D).as_posix()
 files=read(C/'hashes.json')
-with (H/'renames.tsv').open(encoding='utf-8-sig',newline='') as f:
-    renamed={r['old_path'].removeprefix('sites/'):r['new_path'].removeprefix('sites/')
-             for r in csv.DictReader(f,delimiter='\t')}
+renamed=renames()
 previous={new:old for old,new in renamed.items()}
 def current(k):
     return renamed.get(k,k)
@@ -61,7 +58,7 @@ groups=defaultdict(list)
 for k,z in files.items():
     groups[z[2]].append(k)
 pics=read(T/'images/catalogue.json')
-extra=read(R/'manifest.json')
+extra=acquisitions()
 new={x['file']:x for x in extra if x['added']}
 by_sha=defaultdict(list)
 for x in extra:
@@ -74,36 +71,47 @@ for name in ['list-town','list-estates']:
 sites={r['id']:r for r in read(A/'sites.json')}
 book=read(T/'literature/books.json')
 editions={b['file']:b for b in book if b.get('file')}
-deliveries=dict(publications())
+deliveries={r['path']:(r['title'],r['goal'],r['manifest']) for r in table('moved-publications.tsv')}
+deliveries.update(publications())
 objects=sorted(set(listed)|set(cards)|set(sites))
 base=key(T)+'/'
 images=base+'images/'
 subjects=defaultdict(set)
+# Descriptions typed in for PDFs that have no other record. A new delivery can use sources.tsv instead.
+described={r['sha256']:r for r in table('pdf-hand.tsv')}
+for sha,r in described.items():
+    subjects[sha].update(r['objects'].split())
+main={r['sha256']:r['path'] for r in table('pdf.tsv')}
+main.update((sha,r['path']) for sha,r in described.items())
+# How a file arrived. The path stopped showing it after the move into library/.
+roles={r['path']:r['role'] for r in table('files.tsv') if r['path'].startswith('../library/') and '/' not in r['role']}
 cited=defaultdict(list)
 src_rows=[]
 for slug,b in cards.items():
     for s in b.get('sources',[]):
         f=s.get('file') or ''
-        path=posixpath.normpath(base+f) if f else ''
+        path=place(base+f) if f else ''
         if path in files:
             cited[files[path][2]].append(s)
             subjects[files[path][2]].add(slug)
         src_rows.append([slug,s.get('id'),s.get('author'),s.get('year'),s.get('title'),s.get('page'),s.get('url'),s.get('read'),path,('local' if path in files else 'folder' if path in directories else 'path-unresolved' if f else 'no-path')])
     for f in b.get('pictures',[]):
-        if isinstance(f,str) and images+f in files:
-            subjects[files[images+f][2]].add(slug)
+        if isinstance(f,str) and place(images+f) in files:
+            subjects[files[place(images+f)][2]].add(slug)
 write_tsv('card-sources.tsv','id ref author year title pages url read file status',src_rows)
 for x in pics:
-    path=images+(x.get('file') or '')
+    path=place(images+(x.get('file') or ''))
     if path in files:
         subjects[files[path][2]].update(x['shows'])
-sortkey=lambda k:(not k.startswith('coimbra-timeline/library/'),'/web/' in k,'/found/' in k,len(k),k)
+sortkey=lambda k:(not k.startswith('../library/'),'/web/' in k,'/found/' in k,len(k),k)
 def pdf_path(sha):
+    if main.get(sha) in groups[sha]:return main[sha]
     return min((p for p in groups[sha] if p.lower().endswith('.pdf')),key=sortkey)
 def pdf_data(sha):
     with gzip.open(C/(sha+'.json.gz'),'rt',encoding='utf8') as f:
         return json.load(f)
 def role(k):
+    if k in roles:return roles[k]
     if '/images/small/' in k:return 'thumbnail'
     if '/shots/' in k:return 'project-render'
     if re.search(r'/(?:collections|archives|subjects)/',k) or k.startswith('architecture/Aeminium-theatres/'):return 'acquisition'
@@ -168,10 +176,11 @@ def meta(k,sha):
     source=sources.get(k.rsplit('/',1)[0],{})
     linked=cited[sha][0] if cited[sha] else {}
     ext=by_sha[sha][0] if by_sha[sha] else {}
-    title=ext.get('title') or linked.get('title') or source.get('title')
-    author=ext.get('author') or linked.get('author') or source.get('author')
-    year=ext.get('year') or linked.get('year') or source.get('year')
-    url=ext.get('page') or linked.get('url') or source.get('url')
+    own=described.get(sha,{})
+    title=own.get('title') or ext.get('title') or linked.get('title') or source.get('title')
+    author=own.get('author') or ext.get('author') or linked.get('author') or source.get('author')
+    year=own.get('year') or ext.get('year') or linked.get('year') or source.get('year')
+    url=own.get('url') or ext.get('page') or linked.get('url') or source.get('url')
     b=editions.get(k,{})
     return flat(title or b.get('t') or deliveries.get(k, ('',))[0]),flat(author or b.get('a')),flat(year or b.get('y')),flat(url or b.get('l'))
 def line_info(text):
@@ -242,6 +251,10 @@ for i,sha in enumerate(all_pdf):
     layer={'no-text':'Нет текстового слоя','sparse':'Мало текста','text':'','invalid':'Файл без страниц PDF. Проверить загрузку.'}
     add_item('PDF',title,k,' • '.join(x for x in (a,y,str(len(pages))+' с.',note,layer[status]) if x),' '.join([tags,intro,*editions.get(k,{}).get('g',[])]),u,id=new.get(k,{}).get('id',''))
     if i%100==99:print('PDF',i+1,flush=True)
+previous_pdfs={r['sha256']:r for r in table('pdf.tsv')}
+emptied=[(r[0],field) for r in pdfs for field,n in (('author',5),('year',6),('url',8)) if previous_pdfs.get(r[11],{}).get(field) and not r[n]]
+if emptied:print('Перенесите в pdf-hand.tsv, прежняя таблица в .cache/pdf-before.tsv:',emptied)
+(C/'pdf-before.tsv').write_bytes((H/'pdf.tsv').read_bytes())
 write_tsv('pdf.tsv','path pages text_pages layer copies author year title url objects opening sha256',pdfs)
 write_tsv('references.tsv','from_pdf page possible_reference',bib)
 write_tsv('alarcao.tsv','context path page passage',sorted(matches,key=lambda r:(r[0]!='plate?',r[1],r[2])))
@@ -257,15 +270,14 @@ with (H/'photo-links.tsv').open(encoding='utf-8-sig',newline='') as f:
 by_received_path={r['path']:r for r in received.values()}
 for p in pics:
     raw=p.get('file') or ''
-    k=images+raw if raw else ''
+    k=place(images+raw) if raw else ''
     receipt=received.get(p['id'])
     if not raw and receipt:
         k=receipt['path']
-        raw=posixpath.relpath(k,images)
         p=dict(p,width=int(receipt['width']),height=int(receipt['height']),
                file_url=receipt['download'],notes=receipt['note']+' · Прежняя опись · '+(p.get('notes') or ''))
     exists=k in files and k not in bad
-    small=images+(p.get('small') or '')
+    small=place(images+(p.get('small') or ''))
     thumb=small if small in files and small not in bad else k
     flag='local' if exists else 'link' if not k else 'check'
     shows=p.get('shows') or []
@@ -278,7 +290,7 @@ for p in pics:
     image_rows.append([p['id'],flag,k,p.get('kind'),y,z,p.get('year_sure'),title,tags,p.get('author'),p.get('holder'),p.get('width'),p.get('height'),url,p.get('file_url'),p.get('licence'),p.get('paid_app'),p.get('notes')])
     if exists:
         seen_pics.add(files[k][2])
-        for sh in shows:pic_by_tag[sh].add(raw)
+        for sh in shows:pic_by_tag[sh].add(k)
     itemtag=tags+' '+flat(p.get('title_en'))
     cat=kinds.get(p['kind'],'Другое') if exists else 'По ссылке'
     add_item(cat,title,k if exists else '',note[:430],itemtag,url,thumb if exists else '',y,z,p['id'],'interiors' in shows)
@@ -290,15 +302,54 @@ for x in extra:
     k=x['file']
     if not x['added']:continue
     if k.endswith(('.jpg','.png','.gif','.webp')):
-        typ='Графика' if '/bridge/alarcao' in k or '/roman/' in k or '/conimbriga/' in k else 'Иллюстрация'
+        typ='Графика' if '/bridge/alarcao' in x['was'] or '/roman/' in x['was'] or '/conimbriga/' in x['was'] else 'Иллюстрация'
         image_rows.append([x['id'],'local',k,typ,x['year'],'','',x['title'],' '.join(handtags.get(k,[])),x['author'],'',x['width'],x['height'],x['page'],x['download'],x['rights'],'',x['note']])
         seen_pics.add(files[k][2])
-        for slug in handtags.get(k,[]):pic_by_tag[slug].add('../'+k.removeprefix(base))
+        for slug in handtags.get(k,[]):pic_by_tag[slug].add(k)
         st=' • '.join(v for v in [x['author'],x['note'],x['rights']] if v)
-        add_item(typ,x['title'],k,st,'',x['page'],k,x['year'],id=x['id'],private='reconcruz' in k)
+        add_item(typ,x['title'],k,st,'',x['page'],k,x['year'],id=x['id'],private='reconcruz' in x['was'])
         add_search(x['title'],st,k,0,'image')
     if k.endswith('.txt'):
         add_item('Блог',x['title'],k,x['note'],'',x['page'],id=x['id'])
+def photo_sheets():
+    """Photographs described by the sources.tsv next to them."""
+    from PIL import Image
+    for sheet in files:
+        if not re.fullmatch(r'\.\./library/[^/]+/photos/.+/sources\.tsv',sheet):continue
+        folder=sheet.rsplit('/',1)[0]
+        with (D/sheet).open(encoding='utf-8-sig',newline='') as f:
+            described=list(csv.DictReader(f,delimiter='\t'))
+        for r in described:
+            k=folder+'/'+r['file'].rsplit('/',1)[-1]
+            if k not in files or files[k][2]!=r['sha256'].lower() or k in bad:
+                raise ValueError(f'Проверьте файл и контрольную сумму: {k} в {sheet}')
+            if files[k][2] in seen_pics:continue
+            with Image.open(D/k) as picture:
+                width,height=picture.size
+            page=r.get('page') or r.get('url') or ''
+            name=unquote(page.rsplit('/',1)[-1]) if '/wiki/File:' in page else ''
+            title=Path(name.removeprefix('File:').replace('_',' ')).stem if name else Path(k).stem
+            area=folder.rsplit('/',1)[-1]
+            shows=handtags.get(k) or ([area] if area in objects else [])
+            download=r.get('source') or ''
+            year=(r.get('date') or '')[:4]
+            yield [area+'/'+Path(k).stem,'local',k,'photograph',year,year,'',title,' '.join(shows),
+                   r.get('author') or r.get('credit'),'',width,height,page,
+                   download if download.startswith('http') else '',r.get('license') or r.get('rights'),'',r.get('date')]
+# Rows added by hand have the same columns as images.tsv.
+for row in [*photo_sheets(),*([*r.values()] for r in table('images-hand.tsv'))]:
+    code,status,k,kind,y,z,_,title,shows,author,holder,*_,page,_,rights,_,note=row
+    if k not in files or k in bad:raise ValueError(f'Нет изображения {k} из записи {code}')
+    if files[k][2] in seen_pics:continue
+    seen_pics.add(files[k][2])
+    image_rows.append(row)
+    for slug in shows.split():pic_by_tag[slug].add(k)
+    about=' • '.join(flat(v) for v in (author,holder,note,rights) if v)
+    add_item(kinds.get(kind,'Другое'),title,k,about[:430],shows,page,k,y,z,code)
+    add_search(title,shows+' '+about,k,0,'image')
+written={r[0] for r in image_rows}
+stray=[r['id'] for r in table('images.tsv') if r['id'] not in written and r['path'] in files and files[r['path']][2] not in seen_pics]
+if stray:raise ValueError('Перенесите строки в images-hand.tsv, иначе сборка их сотрёт: '+', '.join(stray))
 for k,v in files.items():
     if v[2] in seen_pics or k in bad or not k.endswith(('.jpg','.png','.webp','.gif')):continue
     if not (k.startswith(('conimbriga/','architecture/maps/','architecture/photos/',base+'refs/')) or '/owner-2026' in k or '/ces-santa-cruz/' in k or '/commons-jardim/' in k or '/commons-se-velha/' in k or '/commons-santa-cruz/' in k):continue
@@ -340,19 +391,20 @@ for slug in objects:
     path='../data/cards/'+slug+'.json' if b else base+'cards/'+names[0]+'.json' if names else '../data/sites.json'
     flag='card' if b else 'candidate' if seed else 'site'
     nsrc=len(b.get('sources',[]))
-    pics_exp=set(v for v in b.get('pictures',[]) if isinstance(v,str) and images+v in files and images+v not in bad)
+    pics_exp={place(images+v) for v in b.get('pictures',[]) if isinstance(v,str)}
+    pics_exp={v for v in pics_exp if v in files and v not in bad}
     pictured=sorted(pics_exp | pic_by_tag[slug])
     note=getname(b.get('short')) or seed.get('why') or site.get('story','')
     start=b.get('from',seed.get('from'))
     end=b.get('to',seed.get('to'))
     coord=b.get('at') or [seed.get('lng'),seed.get('lat')]
-    count_local=sum(1 for s in b.get('sources',[]) if isinstance(s.get('file'),str) and posixpath.normpath(base+s['file']) in files)
+    count_local=sum(1 for s in b.get('sources',[]) if isinstance(s.get('file'),str) and place(base+s['file']) in files)
     need='нет карточки' if not b else 'нет прямого снимка' if not pictured else 'мало ссылок' if nsrc<3 else ''
     if need:gaps.append([slug,label,kind,need,nsrc,len(pictured),len(own),seed.get('why'), ' | '.join(hints)])
     places.append([slug,label,ru,' | '.join(also),kind,flag,start,end,seed.get('weight'),coord[0],coord[1],b.get('atSure',seed.get('place_sure')),nsrc,count_local,len(hints),len(pictured),' | '.join(own),path,note,' | '.join(hints),' | '.join(pictured)])
     desc=' • '.join([kind,('карточка' if b else 'упоминание'),f'{nsrc} ист.',f'{len(pictured)} изобр.',note])
     keywords=' '.join([slug,kind,' '.join(also),' '.join(own)])
-    thumb=images+pictured[0] if pictured else ''
+    thumb=pictured[0] if pictured else ''
     add_item('Объект',title,path,desc[:405],keywords,extlinks[0] if extlinks else '',thumb,start,end or ('2026' if start else ''),slug)
     add_search(title,keywords+' '+note+' '+' '.join(hints),path,0,'object')
     for s in b.get('sources',[]):

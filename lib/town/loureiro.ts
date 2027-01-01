@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { CompoundRoof, House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 
@@ -71,7 +72,7 @@ export function loureiro(h:House, look:Look):Look {
   const lot=lots.get(h.seed);
   if (!lot || h.front || h.streetWalls || h.courts || h.towers || !h.outline) return look;
   const [no,base,count,ring]=lot;
-  if (h.floor!==base || h.floors!==count || h.outline.length!==ring.length ||
+  if (!onFloor(h,base) || h.floors!==count || h.outline.length!==ring.length ||
       h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
   const levels=heights.get(no);
   const result:Look={...look,holes(side,i,l) {
@@ -126,7 +127,7 @@ export function loureiro(h:House, look:Look):Look {
 // after the generic LiDAR eave adjustment. Coordinates of lights are absolute.
 export function loureiroRoof(h:House, look:Look):Look {
   const lot=lots.get(h.seed);
-  if (!lot || (lot[0]!==5657 && lot[0]!==6488) || h.floor!==lot[1] ||
+  if (!lot || (lot[0]!==5657 && lot[0]!==6488) || !onFloor(h,lot[1]) ||
       h.floors!==lot[2] || h.front || h.streetWalls || h.courts || h.towers ||
       !h.lidar || h.lidar.planes || h.lidar.compound || h.lidar.parts || h.lidar.parapets ||
       h.outline?.length!==lot[3].length || h.outline.some(([x,z],i)=>

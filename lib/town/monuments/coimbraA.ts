@@ -12,6 +12,9 @@ const skin: Skin = { wall: 'limeCream', trim: 'white', roof: 'tile' };
 // 9.85 at the drums, gallery 1.0. The rest from the elevation, 29.4 px a metre
 // between that gallery and that wall top.
 const floor = 1, top = 10.65, gutter = 10.3, low = 9.85;
+// How far the street lies under the floor before the entrance and before the baggage office. Until the avenue was raised for the bridge of 1954 eleven steps led up
+// (CP bulletin of 1933, p. 224; 1.9 and 2.3 m on its elevation, p. 225). Today by the laser survey of 2024.
+const streetUnder = (year: number) => year < 1955 ? { front: 1.9, side: 2.3 } : { front: 1, side: 1.9 };
 const upper: Row = { y: 6.57, t: 8.1, w: 0.58, bars: [2, 3], frame: 0.15 };
 const lower: Row = { y: 2.2, t: 4.7, w: 0.58, bars: [2, 4], frame: 0.16 };
 const door: Row = { ...lower, y: floor, t: 3.95, bars: [2, 5] };
@@ -88,7 +91,7 @@ function obelisk(kit: MeshKit, x: number, z: number, y: number, detail: Detail) 
   turned(kit, x, z, line.map(([r, h]) => [r, y + h]), 4, Math.PI / 4);
 }
 
-function entrance(kit: MeshKit, detail: Detail) {
+function entrance(kit: MeshKit, detail: Detail, year: number) {
   const f = facade(kit, 0.35, 2, 0, 1);
   const arches: Row[] = [{ y: floor, t: 4.5, w: 1.2, rise: 1.2, frame: 0.23, bars: [4, 6] }];
   const hall: Box = [-7.95, -8.45, 8.65, 2];
@@ -149,12 +152,12 @@ function entrance(kit: MeshKit, detail: Detail) {
   }
   kit.material = 'stoneDark';
   for (const sign of [-1, 1]) f.block(sign * 6.9 - 1, sign * 6.9 + 1, -1.5, floor - 0.1, 0, 6.8);
-  const count = detail ? 4 : 11;
+  const count = detail ? 4 : 11, { front: down } = streetUnder(year);
   kit.material = 'stoneOld';
   for (let i = 0; i < count; i++) {
-    const d = 3.1 + 3.7 * i / count, y = floor * (1 - i / count);
+    const d = 3.1 + 3.7 * i / count, y = floor - down * i / count;
     kit.material = 'stoneOld';
-    f.block(-5.9, 5.9, -1, y, 0, d);
+    f.block(-5.9, 5.9, -down, y, 0, d);
     if (!detail) {
       kit.material = 'stone';
       f.block(-5.9, 5.9, y - 0.045, y, d, d + 0.04);
@@ -204,9 +207,9 @@ function ameias(kit: MeshKit, detail: Detail, year: number) {
   kit.material = 'stoneDark';
   gallery.block(19, 41, -3.2, floor - 0.03, 0, 4.25);
   rail(gallery, 19, 41, floor, 1.04, 4.18, 'iron', detail, false);
-  const count = detail ? 5 : 15;
+  const count = detail ? 5 : 15, { side: down } = streetUnder(year);
   kit.material = 'stoneOld';
-  for (let i = 0; i < count; i++) gallery.block(14 + i * 5 / count, 19, -2, floor - (count - 1 - i) * 1.9 / count, 1.5, 4.23);
+  for (let i = 0; i < count; i++) gallery.block(14 + i * 5 / count, 19, -2, floor - (count - 1 - i) * down / count, 1.5, 4.23);
 }
 
 function platforms(kit: MeshKit, detail: Detail) {
@@ -312,7 +315,7 @@ export const coimbraA: Builder = (kit, _it, ground, detail, year) => {
   // The baggage office stands out from the wing under a higher roof across it.
   wing(kit, { box: [17.6, -37.8, 20.9, -22], roof: 'flat', eaves: gutter, rise: 0, parapet: top - gutter, skin, hide: 'lr' }, ground, detail);
   sunk(kit, [10.1, -37.8, 20.9, -22], 2, detail);
-  entrance(kit, detail);
+  entrance(kit, detail, year);
   ameias(kit, detail, year);
   platforms(kit, detail);
   if (detail === 0) for (const [x, z, top] of [[-13, -25, 12], [12.4, -15, 12], [12.4, -20, 12], [12.4, -26, 12.35], [12.4, -36.5, 13.6]]) {

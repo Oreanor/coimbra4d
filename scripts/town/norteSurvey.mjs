@@ -116,5 +116,64 @@ export function norteSurvey(plots) {
         edges:[-1,-1,-1,-1,-1,-1],eaves:80.55,ridge:82.43,planes:[[.0251,.2807,81.0975]]}
     ]}
   });
-}
 
+  // Rua Borges Carneiro 28-44, ticket 449. CMC 2008 entries 28-32, 34-36, 40-44 and
+  // 46-50 (which shows the corner), DGT cloud LO-175361. See rua-borges-carneiro/pass-449.md.
+  // The map draws 34-36 and the corner of 40-44 as one house. They have two roofs, 2 m apart.
+  const from=(o,slopes)=>slopes.map(([a,b,c])=>[a,b,c+a*o[0]+b*o[1]]);
+  const street=[[-21.7,22.1],[-28.6,21.7],[-28.6,31.7],[-21.7,30.3]];
+  add(5520,[...street.slice(1),street[0]],street,3,4,{
+    lowStoreys:true,wall:'limeOld',pane:'sash',ground:'dwd',rows:['www','www','www'],blindEdges:[1,3],
+    profile:measured(street,85.1,86.86,from(street[0],[[.0059,.3068,78.4493],[.0083,-.2826,94.5434]]))
+  });
+  const seam=[-17.2,22.4],back449=[-17.6,29.5],bend449=[-12.1,28.5];
+  const west=[seam,[-21.7,22.1],[-21.7,30.3],back449];
+  add(5249,[[-11.7,24],[-13.1,22.6],[-21.7,22.1],[-21.7,30.3],[-12.2,28.5]],west,1,4,{
+    lowStoreys:true,storeyWeights:[1.97,1.73,1.73,1.72],wall:'limeOld',plinth:'limeOld',plinthHeight:.05,pane:'sash',ground:'wdd',rows:['ww','www','ww'],blindEdges:[1,2,3],
+    profile:measured(west,85.25,87.95,from(seam,[[.0283,.338,78.362]]))
+  });
+  const corner=[[-13.1,22.6],seam,back449,[-20.4,29.9],[-19.9,33.1],[-11.5,31.3],bend449,[-11.7,24]];
+  add(7651,[[-11.7,31.3],[-12.2,28.5],[-20.4,29.9],[-19.9,33.1]],corner,3,4,{
+    lowStoreys:true,storeyWeights:[2.81,2.1,2.1,2.1],wall:'white',pane:'sash',ground:'wd',rows:['w','w','w'],blindEdges:[1,2,3,4,7],
+    sides:{5:{ground:'dw',rows:['w','w','w']},6:{ground:'dd',rows:['w','w','w']}},
+    profile:{eaves:87.25,ridge:88.25,fullDepth:true,parts:[
+      {ring:[corner[0],seam,back449,bend449,corner[7]],edges:[0,1,-1,6,7],eaves:87.25,ridge:88.25,
+        planes:from(corner[0],[[.3099,.0492,91.5542],[-.3361,-.0191,83.7452],[-.0868,.2771,79.763]])},
+      {ring:[corner[5],bend449,back449,corner[3],corner[4]],edges:[5,-1,2,3,4],eaves:88.2,ridge:90.05,storeys:[2.35,2.35,2.35,3.01],
+        planes:from(corner[0],[[-.3701,.0899,81.0258],[.4006,-.0884,99.4199]])}
+    ]}
+  });
+
+  // Rua do Cabido 37-39, the same ticket. The photographs show two rows of windows over the doors
+  // in 6.3 m of wall. The narrow room behind has a lower, nearly level roof.
+  // The doors are whole on the sloping pavement, so the ground storey is the tallest: with a window
+  // 0.84 m wide the photographs give the same 1.6–1.7 m between the heads above them.
+  const cabido=[[-36.8,-20.7],[-32.7,-20.3],[-32.2,-30.8],[-34.1,-30.8],[-34.5,-28.9],[-36.3,-28.9]];
+  add(6915,[...cabido.slice(1),cabido[0]],cabido,5,3,{
+    lowStoreys:true,storeyWeights:[2.7,1.645,1.645],wall:'ochre',pane:'casement',ground:'dd',groundWeights:[.9,1.1],entryWidths:{1:.95,2:1.35},
+    rows:['-w','-w'],upperWeights:[.9,1.1],blindEdges:[1,4],
+    profile:{eaves:87.65,ridge:89.05,fullDepth:true,
+      measured:{outline:cabido,roof:{slopes:from(cabido[0],[[0.0125, -0.3415, 81.1136], [-0.0681, 0.3488, 95.2174], [0, 0, 87.55]]),groups:[[0,1],[2]],
+        panels:[{kind:'skylight',corner:[-36.18,-23.62],across:[.53,.04],up:[.05,-.71]}]}}}
+  });
+
+  // Bairro Sousa Pinto 19, ticket 401. CMC 2008 p. 8 has two storeys under the cornice, a balcony
+  // over the door. DGT cloud: 7.0 m of wall and two plain slopes.
+  const sousa19=[[361.3,193.2],[369.5,200.4],[379.6,189.5],[371.4,182.2]];
+  add(2631,[...sousa19.slice(2),...sousa19.slice(0,2)],sousa19,2,2,{
+    wall:'white',pane:'casement',ground:'wdw',rows:['wbw'],belts:'stone',
+    profile:measured(sousa19,87.45,90.65,[[.3452,-.381,87.44],[-.3108,.3419,93.57]])
+  });
+
+  // Rua Borges Carneiro 17-21, ticket 401. CMC 2008 p. 3: three doors, two rows of three windows
+  // with stone panels, a belt and a cornice. The top storey is a later addition of which only the
+  // long balcony is described. Two slopes of the DGT cloud, 11 m over the door.
+  // Rough blocks flank every opening and both corners up to the third row (ticket 482).
+  const borges17=[[-59.6,20.3],[-49.1,20.8],[-46.4,7.1],[-49.1,7.1],[-50.5,10.3],[-55,9.4],[-55.9,12.1],[-61,12.1]];
+  add(3336,borges17,borges17,0,4,{
+    lowStoreys:true,storeyWeights:[3.2,2.9,2.75,2.11],wall:'limeCream',pane:'casement',corners:'stone',belts:'stone',
+    ground:'ddd',glazedDoors:[1,2],entryWidths:{1:1.45,2:1.3,3:1.1},rows:['www','www','lll'],blindEdges:[1,2,4,6,7],
+    blockedCorners:3,bayDetails:Object.fromEntries([1,2,3].map(k=>[k,{1:{blocked:true},2:{blocked:true},3:{blocked:true}}])),
+    profile:measured(borges17,81.85,83.83,[[.0226,-.3491,81.8463],[-.0392,.387,86.0408]])
+  });
+}

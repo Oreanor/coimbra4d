@@ -70,7 +70,9 @@ export const militares: Builder = (kit, _it, land, detail, year) => {
     cellar: false, rows: [window(-2.1, 1.19, .45), window(1.58, 1.23, .5)], faces: { l: [] } }, land, detail);
   const yard = facade(kit, 0, -10.25, 0, -1);
   kit.material = 'plaster'; yard.block(-30, -12.5, footOf(land, [12.5, -10.3, 30, -9.7]), 2.6, -.55, 0);
+  facade(kit, 0, -9.7, 0, 1).panel(12.5, 30, footOf(land, [12.5, -10.3, 30, -9.7]), 2.6, 0);
   kit.material = 'stone'; yard.block(-30, -12.5, 2.6, 2.79, -.65, .1);
+  facade(kit, 0, -9.6, 0, 1).panel(12.5, 30, 2.6, 2.79, 0);
 };
 
 /** Separate frame. The long sides are parallel, the street end and the

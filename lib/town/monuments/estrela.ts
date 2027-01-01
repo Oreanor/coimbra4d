@@ -278,7 +278,12 @@ function loggia(kit: MeshKit, ground: Ground, detail: Detail) {
   kit.material = 'white';
   f.block(-13.8, 4.15, y, y + 0.91, -0.27, 0);
   facade(kit, 0, -10.87, 0, -1).panel(-4.15, 13.8, y, y + 0.91, 0);
-  if (detail === 2) return;
+  if (detail === 2) {
+    // From far the terrace keeps its floor, or one looks down into the house.
+    kit.material = 'plaster';
+    kit.quad(v3(-13.8, y, -13.16), v3(4.15, y, -13.16), v3(4.15, y, -10.6), v3(-13.8, y, -10.6), UP);
+    return;
+  }
   kit.material = 'stone';
   f.block(-13.8, 4.15, y + 0.91, y + 1, -0.3, 0.08);
   for (let i = 0; i < 6; i++) {
@@ -391,6 +396,7 @@ function porch(kit: MeshKit, ground: Ground, detail: Detail, turn: number) {
   row([t, 0], [4.8, 0], 3, false, 0.3);
   row([4.8, 0], [4.8, z], 4, false, 0.42);
   row([x, z], [x, -3.27], 3, true, 0.12);
+  if (detail === 2) row([x, -3.27], [x, z], 3, true, 0.12); // (from far it has no thickness: its other face)
   // A low tiled coping, seen end-on above the three open garden bays in fig. 2.16.
   const length = -3.27 - z;
   kit.material = 'tile';
@@ -497,6 +503,10 @@ export function flight(kit: MeshKit, a: P, b: P, bottom: number, top: number, w:
     const normal = f.out.clone().multiplyScalar(s);
     kit.material = 'limeCream';
     kit.quad(pos(0, s*w, -0.3), pos(n, s*w, -0.3), pos(n, s*w, 0.18), pos(0, s*w, 0.18), normal);
+    // the same cheek from the steps: the parapet has two faces and a top
+    const inner = s * (w - 0.1), over = tiles ? 0.82 : 0.18, within = normal.clone().negate();
+    kit.quad(pos(0, inner, -0.1), pos(n, inner, -0.1), pos(n, inner, over), pos(0, inner, over), within);
+    kit.quad(pos(0, s*w, over), pos(n, s*w, over), pos(n, inner, over), pos(0, inner, over), UP);
     if (tiles) {
       kit.material = 'tileGlazed';
       kit.quad(pos(0, s*w, 0.18), pos(n, s*w, 0.18), pos(n, s*w, 0.82), pos(0, s*w, 0.82), normal);
@@ -561,6 +571,7 @@ function lowerHouse(kit: MeshKit, ground: Ground, detail: Detail) {
   for (const [a, b] of [[HOUSE[0], HOUSE[1]], [HOUSE[1], HOUSE[2]], [HOUSE[3], HOUSE[4]], [HOUSE[4], HOUSE[5]]]) {
     const e = faceOf(kit, a, b);
     e.f.panel(-e.half, e.half, lowest(ground, [a, b]), LOW + 0.72, 0);
+    if (detail < 2) { e.f.block(-e.half, e.half, LOW, LOW + 0.72, -0.28, 0); const p = e.f.at(0, 0, -0.28); facade(kit, p.x, p.z, -e.f.out.x, -e.f.out.z).panel(-e.half, e.half, LOW, LOW + 0.72, 0); }
   }
   deck(kit, HOUSE, LOW, 'setts');
 }
@@ -613,11 +624,11 @@ function terraces(kit: MeshKit, ground: Ground, detail: Detail, year: number) {
   // The raised garden to the right of the stair, above the bend in the Couraça.
   const east: P[] = [[12.2,-0.1], [17.3,4.5], [22.4,8.3], [27.7,7.63], [27.6,-4.32], [18,-1.23], [14.5,-4.1]];
   deck(kit, east, HIGH - 0.51, 'lawn');
-  for (let i = 0; i < 4; i++) {
-    const { f, half } = faceOf(kit, east[i], east[i+1]);
+  for (let i = 0; i < east.length; i++) {
+    const { f, half } = faceOf(kit, east[i], east[(i + 1) % east.length]);
     kit.material = 'limeCream';
-    f.panel(-half, half, Math.min(LOW, lowest(ground, east)), HIGH - 0.52, -0.16);
-    if (detail === 2) continue;
+    f.panel(-half, half, Math.min(LOW, lowest(ground, east)), HIGH - 0.51, i < 4 ? -0.16 : 0);
+    if (detail === 2 || i > 3) continue;
     kit.material = 'hedge';
     f.block(-half, half, HIGH - 0.55, HIGH + 0.18, -0.86, -0.41);
   }
@@ -657,8 +668,11 @@ export const estrelaCourtChapel: Builder = (kit, it, ground, detail) => {
   const a = COURT[5], b = COURT[0], e = faceOf(kit, b, a);
   const cellar = Math.min(-3.85, lowest(ground, [a, b]));
   kit.material = 'limeSand';
+  for (const i of [0, 2, 3, 4]) { const side = faceOf(kit, COURT[i + 1], COURT[i]); side.f.panel(-side.half, side.half, Math.min(-0.5, lowest(ground, [COURT[i], COURT[i + 1]])), -0.04, 0); }
   const vaults = [-2.64, 0, 2.64].map(u => ({ u, y0: -3.61, spring: -1.94, rise: 1.04, half: 1.025 }));
   e.f.wall(-e.half, e.half, cellar, 0.9, detail === 2 ? [] : vaults, near ? 10 : 4, { depth: 1.5, reveal: 'brick', back: 'timberDark' });
+  // its parapet from the court
+  { const p = e.f.at(0, 0, near ? -0.32 : 0); kit.material = 'limeSand'; facade(kit, p.x, p.z, -e.f.out.x, -e.f.out.z).panel(-e.half, e.half, -0.04, near ? 1.03 : 0.9, 0); }
   if (near) {
     kit.material = 'stone';
     for (const o of vaults) e.f.surround(o, 0.14, 0.065, 10);

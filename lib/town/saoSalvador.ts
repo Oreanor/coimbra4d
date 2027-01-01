@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { Ground, House, P } from './city.ts';
 import type { Detail, MeshKit } from './build.ts';
 import { archCurve, facade } from '../../src/world3d/landmarks/parts.ts';
@@ -190,7 +191,7 @@ export function salvador(h: House, look: Look): Look {
   const lot = lots.get(h.seed);
   if (!lot || h.front || h.streetWalls || h.courts || h.towers || !h.outline) return look;
   const [no, floor, ring] = lot;
-  if (h.floor!==floor || h.outline.length!==ring.length ||
+  if (!onFloor(h,floor) || h.outline.length!==ring.length ||
       h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
   const dressed = no===4599 || no===5281;
   const result: Look = {...look, holes(s,i,l) {

@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel, RoofPlane } from './city.ts';
 
 // Beco das Cruzes. Surveyed pitches in the frame of the first vertex.
@@ -49,12 +50,12 @@ export function cruzesPlot(h: House): House {
       slopes:[[-.2822,-.1028,58.8438],[.4676,.0031,60.7551]],groups:[[0,1]],
       caps:[stack(3.11,1.83,.76,1.13,62.2)],
     }}};
-  if (h.seed===1522334112 && a[0]===-237.5 && h.floor===48.75 && !h.lidar)
+  if (h.seed===1522334112 && a[0]===-237.5 && onFloor(h,48.75) && !h.lidar)
     return {...h,floors:3,adjoining:[{edge:2,start:0,end:6.17,top:57.88},{edge:3,start:0,end:2.7,top:57.88}],
       lidar:{previous:h.floors,eaves:56.61,ridge:57.88,compound:{
       slopes:[[-.2781,.0075,56.6055]],groups:[[0]],caps:[stack(5.13,1.86,1.07,.75,59.1)],
     }}};
-  if (h.seed===1326236407 && a[0]===-237.5 && h.floor===49.32 && !h.lidar)
+  if (h.seed===1326236407 && a[0]===-237.5 && onFloor(h,49.32) && !h.lidar)
     return {...h,adjoining:[{edge:2,start:0,end:4.1,top:57.88}],lidar:{eaves:58.36,ridge:59.84,planes:[[-.326,-.0132,58.3599]]}};
   return h;
 }

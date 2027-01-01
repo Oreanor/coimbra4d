@@ -1,3 +1,4 @@
+import { onFloor } from './sameFloor.ts';
 import type { House, P, RoofPanel } from './city.ts';
 import { facade } from '../../src/world3d/landmarks/parts.ts';
 import type { Hole, Look } from './houses.ts';
@@ -162,7 +163,7 @@ export function cristovao(h:House,look:Look):Look {
   const lot=lots.get(h.seed);
   if (!lot || !h.outline || h.front || h.streetWalls || h.courts || h.towers || h.lidar?.parts) return look;
   const [no,base,count,ring]=lot;
-  if (h.floor!==base || h.floors!==count || h.outline.length!==ring.length ||
+  if (!onFloor(h,base) || h.floors!==count || h.outline.length!==ring.length ||
       h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
   const result:Look={...look,holes(s,i,l) {
     const k=s.edge;

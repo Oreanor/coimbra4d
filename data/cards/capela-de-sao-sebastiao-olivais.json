@@ -1,5 +1,9 @@
 {
  "id": "capela-de-sao-sebastiao-olivais",
+ "of": [
+  "capela-de-sao-sebastiao-olivais-before",
+  "capela-de-sao-sebastiao-olivais"
+ ],
  "kind": "chapel",
  "name": {
   "en": "Chapel of São Sebastião, Olivais",

@@ -22,6 +22,8 @@ export type Row = {
   frame?: number;
   /** a moulding over it, or a small gable */
   head?: 'ledge' | 'gable';
+  /** the stone under the sill cut to a small drop in the middle and one at each side */
+  apron?: boolean;
   /** glazing: panes across and up */
   bars?: readonly [number, number];
   /** an iron balcony before it */
@@ -183,6 +185,7 @@ export function front(f: Facade, u0: number, u1: number, y0: number, y1: number,
       kit.material = r.back ?? glass;
       if (r.rise) f.fill(hole(r, u), d, 5); else panel(a, b, sill, r.t, d);
     }
+    if (r.apron && fw) { kit.material = skin.trim; const y = sill - fw * 0.8 + 0.005; for (const [c, h, w] of [[a, 0.1, 0.16], [u, 0.2, 0.3], [b, 0.1, 0.16]]) kit.quad(f.at(c - w, y, 0.04), f.at(c - w * 0.3, y - h, 0.04), f.at(c + w * 0.3, y - h, 0.04), f.at(c + w, y, 0.04), f.out); }
     if (r.head && fw) { kit.material = skin.trim; f.block(a - fw - 0.1, b + fw + 0.1, top + fw + 0.12, top + fw + 0.3, 0, 0.24); if (r.head === 'gable') kit.tri(f.at(a - fw - 0.1, top + fw + 0.3, 0.2), f.at(b + fw + 0.1, top + fw + 0.3, 0.2), f.at(u, top + fw + 0.3 + r.w * 0.55, 0.2), f.out); }
     kit.material = 'white';
     for (let i = 1; i < across; i++) upright(f, { u, half: r.w, spring: r.t, rise: r.rise ?? 0 }, deep ? arc : 5, a + (b - a) * i / across - 0.03, a + (b - a) * i / across + 0.03, sill, d + 0.02);
@@ -244,10 +247,25 @@ export function wing(kit: MeshKit, o: Wing, ground: Ground, detail: Detail) {
   steepRoof(kit, X0, Z0, X1, Z1, o.eaves, ridge, alongX ? 'x' : 'z', [hip, hip]);
   if (detail === 0) { kit.material = skin.trim; kit.quad(v3(X0, o.eaves - 0.02, Z0), v3(X1, o.eaves - 0.02, Z0), v3(X1, o.eaves - 0.02, Z1), v3(X0, o.eaves - 0.02, Z1), DOWN); }
   if (gable) {
+    if (detail < 2) { gableEdges(kit, o.box, alongX, o.eaves, ridge, over, e, skin, detail); return; }
     kit.material = skin.wall;
     const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, at = ridge - o.rise * over / (span / 2 + over) * 0.1;
     if (alongX) for (const [x, s] of [[x0, -1], [x1, 1]]) kit.tri(v3(x, o.eaves, z0), v3(x, o.eaves, z1), v3(x, at, mz), v3(s, 0, 0));
     else for (const [z, s] of [[z0, -1], [z1, 1]]) kit.tri(v3(x0, o.eaves, z), v3(x1, o.eaves, z), v3(mx, at, z), v3(0, 0, s));
+  }
+}
+/** Over a gable the slope begins at the eaves' edge, not at the wall: the wall goes up to it, and the roof's end gets the thickness of its tiles. */
+function gableEdges(kit: MeshKit, [x0, z0, x1, z1]: Box, alongX: boolean, eaves: number, ridge: number, over: number, reach: number, skin: Skin, detail: Detail) {
+  const [a0, a1, c0, c1] = alongX ? [x0, x1, z0, z1] : [z0, z1, x0, x1], mid = (c0 + c1) / 2, half = (c1 - c0) / 2, slope = (ridge - eaves) / (half + over), thick = Math.min(0.12, slope * over * 0.6), up = eaves + slope * over;
+  const p = (a: number, c: number, y: number) => alongX ? v3(a, y, mid + c) : v3(mid + c, y, a), way = (a: number, c: number) => p(a, c, 0).sub(p(0, 0, 0));
+  for (const [wall, s] of [[a0, -1], [a1, 1]]) { kit.material = skin.wall; kit.quad(p(wall, -half, eaves), p(wall, half, eaves), p(wall, half, up), p(wall, -half, up), way(s, 0)); kit.tri(p(wall, -half, up), p(wall, half, up), p(wall, 0, ridge), way(s, 0)); }
+  for (const [wall, s] of [[a0, -1], [a1, 1]]) for (const t of [-1, 1]) {
+    const end = wall + s * reach, low = t * (half + over), inner = t * (half + over - thick / slope), out = way(s, 0);
+    kit.material = skin.roof; kit.quad(p(end, low, eaves), p(end, 0, ridge), p(end, 0, ridge - thick), p(end, inner, eaves), out);
+    kit.material = skin.trim; kit.quad(p(end, t * half, up - thick), p(end, 0, ridge - thick), p(wall, 0, ridge - thick), p(wall, t * half, up - thick), DOWN);
+    if (detail > 0) continue;
+    kit.tri(p(end, inner, eaves), p(end, t * half, up - thick), p(end, t * half, eaves), out);
+    kit.quad(p(end, t * half, up - thick), p(wall, t * half, up - thick), p(wall, t * half, eaves), p(end, t * half, eaves), way(0, -t));
   }
 }
 /** The deck behind a parapet, its inner sides and its top. */
@@ -277,7 +295,7 @@ export function courtFaces(kit: MeshKit, [x0, z0, x1, z1]: Box) {
   const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2;
   return [{ f: facade(kit, mx, z0, 0, 1), half: hx }, { f: facade(kit, x1, mz, -1, 0), half: hz }, { f: facade(kit, mx, z1, 0, -1), half: hx }, { f: facade(kit, x0, mz, 1, 0), half: hz }];
 }
-export type Arcade = { step: number; spring: number; rise: number; /** half an opening */ w: number; /** up to the next floor */ top: number; deep: number; /** close view supported by separately modelled shafts */ freeStanding?: boolean; /** columns before its piers, up to the top */ columns?: number };
+export type Arcade = { /** how far its ceiling and its back run on beyond both ends; else as far as it is deep, as round the corner of a court */ past?: number; step: number; spring: number; rise: number; /** half an opening */ w: number; /** up to the next floor */ top: number; deep: number; /** close view supported by separately modelled shafts */ freeStanding?: boolean; /** columns before its piers, up to the top */ columns?: number };
 /** A gallery behind arches on a face, `deep` metres to its own back wall, from y0. */
 export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Skin, detail: Detail, foot = y0) {
   const { kit, panel, at } = f, n = Math.max(1, Math.round(half * 2 / a.step)), s = half * 2 / n;
@@ -293,7 +311,7 @@ export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Ski
   if (foot < y0) panel(-half, half, foot, y0, 0);
   const base = a.freeStanding ? y0 + a.spring : y0;
   f.wall(-half, half, base, y0 + a.top, a.freeStanding ? holes.map(o => ({ ...o, y0: base })) : holes, 8, { depth: 0.45, reveal: skin.trim });
-  const w = half + a.deep, D = -a.deep, high = y0 + Math.min(a.top - 0.1, a.spring + a.rise + 0.3);
+  const w = half + (a.past ?? a.deep), D = -a.deep, high = y0 + Math.min(a.top - 0.1, a.spring + a.rise + 0.3);
   // the back of the arches, the ceiling, the wall behind with a door or two
   kit.material = skin.wall;
   kit.quad(at(-w, high, -0.45), at(w, high, -0.45), at(w, high, D), at(-w, high, D), DOWN);
@@ -306,7 +324,7 @@ export function arcade(f: Facade, half: number, y0: number, a: Arcade, skin: Ski
   }
 }
 
-export type Ring = {
+export type Ring = { /** draws its own roof in place of the even one */ roof?: () => void;
   box: Box; court: Box; eaves: number; rise: number; skin?: Skin; step?: number; rows: readonly Row[]; faces?: Wing['faces']; hide?: string; lite?: boolean;
   /** the court's own rows, and its galleries from the ground up */
   courtFloor?: number; inner?: readonly Row[]; innerStep?: number; arcades?: readonly Arcade[]; innerSkin?: Skin;
@@ -328,7 +346,7 @@ export function ring(kit: MeshKit, o: Ring, ground: Ground, detail: Detail) {
   const g = o.arcades?.length ? o.arcades[0].deep : 0;
   kit.quad(v3(a0 - g, floor + 0.04, b0 - g), v3(a1 + g, floor + 0.04, b0 - g), v3(a1 + g, floor + 0.04, b1 + g), v3(a0 - g, floor + 0.04, b1 + g), UP);
   if (o.well && detail < 2) { kit.material = inside.trim; swept(kit, Array.from({ length: 8 }, (_, k) => { const t = (k + 0.5) * Math.PI / 4; return [(a0 + a1) / 2 + Math.cos(t) * 1.6, (b0 + b1) / 2 + Math.sin(t) * 1.6] as [number, number]; }), [[0.3, floor], [0.3, floor + 0.25], [0, floor + 0.25], [0, floor + 1.05], [-0.3, floor + 1.05]]); }
-  ringRoof(kit, o.box, o.court, o.eaves, o.rise, skin, detail, e);
+  if (o.roof) o.roof(); else ringRoof(kit, o.box, o.court, o.eaves, o.rise, skin, detail, e);
 }
 export function ringRoof(kit: MeshKit, [x0, z0, x1, z1]: Box, [a0, b0, a1, b1]: Box, eaves: number, rise: number, skin: Skin, detail: Detail, e = 0.45) {
   const mid: Box = [(x0 + a0) / 2, (z0 + b0) / 2, (x1 + a1) / 2, (z1 + b1) / 2], O: Box = [x0 - e, z0 - e, x1 + e, z1 + e], I: Box = [a0 + e, b0 + e, a1 - e, b1 - e];
@@ -338,7 +356,7 @@ export function ringRoof(kit: MeshKit, [x0, z0, x1, z1]: Box, [a0, b0, a1, b1]: 
 }
 
 /** An upright slab of any outline the same to both sides of `u`: [half its width, y] from the bottom up; its face, edges, and back if it is seen. */
-export function shaped(f: Facade, u: number, line: readonly (readonly [number, number])[], d0: number, d1: number, back = false) {
+export function shaped(f: Facade, u: number, line: readonly (readonly [number, number])[], d0: number, d1: number, back = d0 < 0 /* what begins behind the wall stands over it by itself, and is seen from behind */) {
   const { kit, at, out } = f, side = at(1, 0, 0).sub(at(0, 0, 0));
   for (let i = 0; i + 1 < line.length; i++) {
     const [a, y0] = line[i], [b, y1] = line[i + 1];
@@ -366,6 +384,9 @@ export function crossOn(f: Facade, u: number, y: number, h: number, d: number, d
   const { kit } = f, w = h * 0.05;
   if (detail === 0) { const p = f.at(u, 0, d); turned(kit, p.x, p.z, [[h * 0.14, y], [h * 0.05, y + h * 0.2]], 4, Math.PI / 4); }
   f.block(u - w, u + w, y, y + h, d - w, d + w); f.block(u - h * 0.28, u + h * 0.28, y + h * 0.62, y + h * 0.62 + w * 2, d - w, d + w);
+  // (a block has no back; a cross on a roof has one)
+  const behind = (l: number, r: number, y0: number, y1: number) => kit.quad(f.at(l, y0, d - w), f.at(r, y0, d - w), f.at(r, y1, d - w), f.at(l, y1, d - w), f.out.clone().negate());
+  behind(u - w, u + w, y, y + h); behind(u - h * 0.28, u + h * 0.28, y + h * 0.62, y + h * 0.62 + w * 2);
 }
 
 export type Cap = 'pyramid' | 'dome' | 'spire' | 'flat';

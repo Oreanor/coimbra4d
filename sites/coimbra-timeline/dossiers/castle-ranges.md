@@ -24,6 +24,10 @@
 
 ## Математический корпус на бывшей территории замка
 
+Размеры кровель и заднее крыло уточнены в [досье факультета](faculty-mathematics.md).
+
+Линии стен дворца, Porta Férrea и Via Latina уточнены в [досье о корпусах Paço das Escolas](palace-lines.md).
+
 ![Площадь, портал, восточный торец и крыши](castle-ranges/mathematics.webp)
 
 На [панораме с площади](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.2082107,-8.4232179&heading=172&pitch=6) насчитываются 32 оси полного ряда. Три ряда выделены общим выступом. Внизу по 12 осей слева и справа от входа. На [торце со стороны Calçada Martim de Freitas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.2076986,-8.4221828&heading=285&pitch=4) различимы только группы по три узких проёма. Нижняя группа длиннее остальных.

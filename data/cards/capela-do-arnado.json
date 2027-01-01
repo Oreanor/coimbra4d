@@ -11,19 +11,39 @@
   "Cruzeiro do Arnado"
  ],
  "at": [
-  -8.4327,
-  40.2107
+  -8.433372,
+  40.21318
  ],
- "atSure": "about",
+ "atSure": "sure",
+ "of": [
+  "arnado-cross-old",
+  "arnado-cross",
+  "arnado-cross-shut",
+  "arnado-chapel-1723",
+  "arnado-chapel"
+ ],
  "stands": "gone",
- "from": 1504,
- "to": 1930,
+ "from": 1482,
+ "to": 1936,
  "short": {
   "en": "A wayside cross at the northern way into town. It was said that the Christ on it had sweated blood, and a chapel was built round it. The chapel is gone; the cross stands in the cloister of the Old Cathedral.",
   "pt": "Um cruzeiro de caminho, à entrada norte da cidade. Constou que o Cristo suara sangue, e à volta dele fez-se uma capela. A capela desapareceu; a cruz está no claustro da Sé Velha.",
   "ru": "Придорожный крест у северного въезда в город. Пошла молва, что Христос на нём источал кровавый пот, и вокруг креста построили капеллу. Капеллы нет, а крест стоит в клуатре Старого собора."
  },
  "life": [
+  {
+   "year": 1482,
+   "what": "event",
+   "sure": "document",
+   "src": [
+    "pinho"
+   ],
+   "text": {
+    "en": "The chapter let out land by “the Christ of the Old Fig Tree”. This is the first we hear of a crucifix here, at the northern way into town.",
+    "pt": "O Cabido deu de emprazamento um prazo junto «ao Christo da Figueyra Velha». É a primeira notícia de um crucifixo aqui, à entrada norte da cidade.",
+    "ru": "Соборный капитул сдал в аренду землю у «Христа Старой Смоковницы». Это первое известие о распятии здесь, у северного въезда в город."
+   }
+  },
   {
    "year": 1504,
    "what": "event",
@@ -118,19 +138,19 @@
    }
   },
   {
-   "year": 1930,
-   "about": true,
+   "year": 1936,
    "what": "pulled-down",
    "patron": "Câmara Municipal de Coimbra",
-   "sure": "scholar",
+   "sure": "document",
    "src": [
+    "pinho",
     "sipa",
     "blog"
    ],
    "text": {
-    "en": "The council took the chapel down when the ground was laid out for building. The cross was carried to the cloister of the Old Cathedral, the tablets with the story to the Machado de Castro museum.",
-    "pt": "A Câmara demoliu a capela quando o sítio foi urbanizado. O cruzeiro foi para o claustro da Sé Velha, as lápides com a história para o Museu Machado de Castro.",
-    "ru": "Городской совет снёс капеллу, когда это место отвели под застройку. Крест перенесли в клуатр Старого собора, а плиты с её историей в музей Машаду де Каштру."
+    "en": "The town council had found the chapel in ruins and needed the ground for a wider avenue. It was pulled down between April and November. The cross went to the cloister of the Old Cathedral, the slabs with its story to the Machado de Castro museum.",
+    "pt": "A Câmara dera a capela por arruinada e queria o terreno para alargar a avenida. Foi demolida entre abril e novembro. A cruz foi para o claustro da Sé Velha; as lápides com a sua história, para o Museu Machado de Castro.",
+    "ru": "Городской совет признал капеллу ветхой, к тому же место понадобилось для расширения проспекта. Её снесли между апрелем и ноябрём. Крест перенесли в клуатр Старого собора, а плиты с её историей в музей Машаду де Каштру."
    }
   }
  ],
@@ -343,6 +363,15 @@
    "url": "https://archive.org/download/inventriodoarc00coimuoft/inventriodoarc00coimuoft_djvu.txt",
    "read": "pages",
    "file": "library/found/castle-words/ia/inventario.txt"
+  },
+  {
+   "id": "pinho",
+   "author": "João Carlos Santos Pinho",
+   "title": "Freguesia de Santa Cruz: História, Memória e Monumentalidade",
+   "year": 2011,
+   "page": "114-115",
+   "read": "pages",
+   "file": "library/coimbra/books/freguesia-santa-cruz-historia-memoria-monumentalidade-doc-43c22a2.pdf"
   }
  ]
 }

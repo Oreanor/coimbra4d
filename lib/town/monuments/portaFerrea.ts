@@ -1,6 +1,7 @@
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import { facade, ledge, pilaster, round, shaped, v3, type MeshKit, type Detail, type Facade } from './modernParts.ts';
 import { carving, curl, leaf, oval } from './carvingTools.ts';
+import { atticBend, bent, columnBend, entablatureBend, face, lightBend, LINTEL, nicheBend, obelisk, OPEN, PASSAGE, pilasterBend } from './portaFerreaFrame.ts';
 
 function silhouette(f: Facade, x: number, y: number, depth: number, h: number) {
   const p = f.at(x, y, depth);
@@ -81,90 +82,120 @@ function tablet(f: Facade, x: number, left: boolean) {
 }
 
 /** Two readings of the same portal (Craveiro & Trindade, 2019, pp. 14–17).
- * The lower pairs and the finials differ from the central royal figures. */
-export function ironGate(kit: MeshKit, x: number, z: number, nx: number, half: number, detail: Detail) {
-  const f = facade(kit, x, z, nx, 0), street = nx > 0;
+ * The lower pairs and the finials differ from the central royal figures.
+ * Sizes: portaFerreaFrame.ts. */
+export function ironGate(kit: MeshKit, x: number, z: number, nx: number, street: boolean, detail: Detail) {
+  const f = facade(kit, x, z, nx, 0), { half, drawn, cols, tip } = face(street), edge = cols[1] + .36;
   kit.material = 'stone';
-  if (detail === 2) { shaped(f, 0, [[half * .7, 6.8], [half * .55, 11.6], [0, 13.2]], 0, .6, true); return; }
+  // The jambs and the head are as thick as the wall before the passage, which is wider.
+  for (const s of [-1, 1]) f.block(Math.min(s * OPEN, s * edge), Math.max(s * OPEN, s * edge), -1, LINTEL + .6, -.65, .36);
+  f.block(-OPEN, OPEN, LINTEL, LINTEL + .6, -.65, .36);
+  // Their backs are seen from within the passage.
+  for (const [a, b, y] of [[-PASSAGE - .1, -OPEN, -1], [OPEN, PASSAGE + .1, -1], [-OPEN, OPEN, LINTEL]])
+    kit.quad(f.at(a, y, -.65), f.at(b, y, -.65), f.at(b, LINTEL + .6, -.65), f.at(a, LINTEL + .6, -.65), f.out.clone().negate());
+  if (detail === 2) { shaped(f, 0, [[tip - .3, LINTEL + .6], [tip - .3, 7.12], [3.5, 9.1], [1.7, 9.9], [1.7, 11.2], [0, 11.86]], 0, .6, true); return; }
+  // Three plain bands frame the opening on both sides and over it.
+  for (const [w, d] of [[.52, .4], [.36, .44], [.18, .47]]) {
+    for (const s of [-1, 1]) f.block(Math.min(s * OPEN, s * (OPEN + w)), Math.max(s * OPEN, s * (OPEN + w)), .3, LINTEL, .36, d);
+    f.block(-OPEN - w, OPEN + w, LINTEL, LINTEL + w * .9, .36, d);
+  }
   for (const s of [-1, 1]) {
-    const a = Math.min(s * 1.91, s * half), b = Math.max(s * 1.91, s * half);
-    f.block(a, b, -1, 6.72, 0, .36);
-    f.block(a - .08, b + .08, -.4, .26, .36, 1.09);
-    f.block(a, b, .26, 1.56, .36, .698);
-    const u = s * (half + 1.91) / 2, niche = { u, half: .461, y0: 2.98, spring: 4.93, rise: .48 };
-    kit.material = 'stoneDark'; f.fill(niche, .375, 9);
-    kit.material = 'stone'; f.surround(niche, .113, .43, 9);
-    const p = f.at(u, 0, .486);
-    turned(kit, p.x, p.z, [[.089, 2.16], [.154, 2.34], [.364, 2.59], [.447, 2.91], [.49, 2.98]], detail ? 5 : 10);
-    if (!detail) {
-      f.block(u - .496, u + .496, 2.922, 3.029, .36, .956);
-      if (street) tablet(f, u, s === -1);
-      else f.block(u - .41, u + .41, 5.58, 5.853, .36, .51);
-      const bowl = carving(f, u, 0, .486);
-      for (let i = -5; i <= 5; i++) {
-        const a = i * .285, r = Math.sin(a), d = Math.cos(a);
-        leaf(bowl, [[.14 * r, 2.305, .14 * d, .009], [.363 * r, 2.572, .363 * d, .039],
-          [.433 * r, 2.786, .433 * d, .049], [.448 * r, 2.88, .448 * d, .025]], .043);
+    const a = Math.min(s * (cols[0] - .37), s * edge), b = Math.max(s * (cols[0] - .37), s * edge);
+    f.block(a - .05, b + .05, -.4, .58, .36, .98);
+    f.block(a, b, .58, 1.76, .36, .67);
+    f.block(a - .03, b + .03, 1.74, 1.86, .36, .76);
+    // The brackets of the two sides stand at one height: the two photographs, each on its own measure, agree to 2 cm.
+    bent(f, nicheBend(street, s), (g) => {
+      const own = g.kit, up = street ? .071 : .351, u = s * (half + 1.91) / 2, niche = { u, half: .461, y0: 2.98 + up, spring: 4.93, rise: .48 };
+      own.material = 'stoneDark'; g.fill(niche, .375, 9);
+      own.material = 'stone'; g.surround(niche, .113, .43, 9);
+      turned(own, u, .486, [[.089, 2.16 + up], [.154, 2.34 + up], [.364, 2.59 + up], [.447, 2.91 + up], [.49, 2.98 + up]], detail ? 5 : 10);
+      if (!detail) {
+        g.block(u - .496, u + .496, 2.922 + up, 3.029 + up, .36, .99);
+        if (street) tablet(g, u, s === -1);
+        else g.block(u - .41, u + .41, 5.58, 5.853, .36, .51);
+        const bowl = carving(g, u, 0, .486);
+        for (let i = -5; i <= 5; i++) {
+          const a = i * .285, r = Math.sin(a), d = Math.cos(a);
+          leaf(bowl, [[.14 * r, 2.305 + up, .14 * d, .009], [.363 * r, 2.572 + up, .363 * d, .039],
+            [.433 * r, 2.786 + up, .433 * d, .049], [.448 * r, 2.88 + up, .448 * d, .025]], .043);
+        }
       }
+      if (detail) silhouette(g, u, 3.029 + up, .633, street ? 1.93 : 1.7);
+    });
+    for (const i of [0, 1]) {
+      bent(f, columnBend(street, i, s), (g) => column(g, s * drawn[i], detail));
+      obelisk(f, s * cols[i], detail);
     }
-    if (detail) silhouette(f, u, 3.03, .578, 1.878);
-    for (const q of [2.28, half - .36]) column(f, s * q, detail);
   }
   kit.material = 'stone';
-  f.block(-half, half, 6.71, 8, 0, .9);
-  f.block(-half - .14, half + .14, 8, 8.29, 0, 1.22);
-  f.block(-2.01, 2.01, 6.2, 6.73, -.2, .55);
-  if (!detail) {
-    ledge(f, -2.04, 2.04, 6.37, 6.53, .673, detail);
-    ledge(f, -half, half, 6.94, 7.08, 1.01, detail);
-    ledge(f, -half, half, 7.79, 7.98, 1.15, detail);
-    kit.material = 'stoneOld'; f.block(-1.91, 1.91, 7.14, 7.71, .9, .955);
-    kit.material = 'stone';
-  }
-  // Broad shoulders behind the two coils. The inner square lights
-  // start above the curve (world-308).
-  const cheek = [[half - .127, 8.29], [half - .194, 9.25], [half - .41, 9.53],
-    [half - .643, 9.61], [2.615, 9.673], [2.265, 9.816], [2.08, 10.062],
-    [2.02, 10.43], [1.736, 10.59]] as const;
-  shaped(f, 0, [...cheek, [1.736, 11.86], [1.96, 11.92], [1.96, 12.06]], 0, .55, true);
-  shaped(f, 0, round(1.96, 12.039, .856, 8), 0, .64, true);
-  const niche = { u: 0, half: .517, y0: 8.767, spring: 10.71, rise: .516 };
-  kit.material = 'stoneDark'; f.fill(niche, .571, 9);
-  kit.material = 'stone'; f.surround(niche, .105, .687, 9);
-  f.block(-.59, .59, 8.457, 8.79, .55, 1.04);
-  if (detail) silhouette(f, 0, 8.795, .803, 2.06);
+  bent(f, entablatureBend(street), (g) => {
+    g.kit.material = 'stone';
+    g.block(-half, half, 6.71, 8, 0, .9);
+    g.block(-half - .14, half + .14, 8, 8.29, 0, 1.22);
+    if (detail) return;
+    ledge(g, -half, half, 6.94, 7.08, 1.01, detail);
+    ledge(g, -half, half, 7.79, 7.98, 1.15, detail);
+    g.kit.material = 'stoneOld'; g.block(-1.75, 1.75, 7.14, 7.71, .9, .955);
+  });
+  kit.material = 'stone';
+  // The sweeping sides of the upper storey, highest at their outer ends and again at the curl by the pilaster.
+  const out = cols[1] + .2, cheek = [[out, 7.12], [out - .02, 7.9], [out - .1, 8.6], [out - .2, 9.12], [out - .36, 9.3], [out - .6, 9.12], [out - .9, 9.07], [out - 1.2, 9.2],
+    [2.2, 9.42], [2.02, 9.68], [1.93, 9.98], [1.66, 10.2]] as const;
+  shaped(f, 0, [...cheek, [1.6, 11], [1.84, 11.06], [1.84, 11.2]], 0, .55, true);
+  // The curved pediment is broken for the figure, plastered wall shows between its two arms (portugal-441, world-308).
+  kit.material = 'white'; shaped(f, 0, round(1.74, 11.19, .6, 8), 0, .43, true); kit.material = 'stone';
+  bent(f, atticBend(street), (g) => {
+    const own = g.kit, niche = { u: 0, half: .517, y0: 8.767, spring: 10.71, rise: .516 };
+    own.material = 'stoneDark'; g.fill(niche, .571, 9);
+    own.material = 'stone'; g.surround(niche, .105, .687, 9);
+    g.block(-.5, .5, 8.65, 8.79, .55, 1.16); g.block(-.4, .4, 8.5, 8.65, .55, 1.02);
+    if (!detail) ledge(g, -1.99, 1.99, 11.81, 12.076, .805, detail);
+  });
+  shaped(f, 0, [[.34, 11.19], [.31, 11.25], [.21, 11.33], [.2, 11.38], [.32, 11.48]], .5, .98);
+  if (!detail) { ledge(f, -.7, .7, 10.02, 10.12, .8, detail); f.block(-.62, .62, 9.94, 10.02, .55, .7); }
+  if (detail) { silhouette(f, 0, 7.9, .847, 1.9); silhouette(f, 0, 11.48, .756, 1.62); }
   for (const s of [-1, 1]) {
-    const u = s * 1.035;
-    kit.material = 'stone'; f.block(u - .314, u + .314, 8.78, 11.078, .55, .641);
-    kit.material = 'glass'; f.panel(u - .226, u + .226, 8.896, 10.981, .653);
+    bent(f, lightBend, (g) => {
+      const own = g.kit, u = s * 1.035;
+      own.material = 'stone'; g.block(u - .314, u + .314, 8.78, 11.078, .55, .641);
+      own.material = 'glass'; g.panel(u - .226, u + .226, 8.896, 10.981, .653);
+      if (detail) return;
+      own.material = 'white'; g.panel(u - .025, u + .025, 8.896, 10.981, .668);
+      for (let j = 1; j < 6; j++) g.panel(u - .226, u + .226, 8.876 + j * .347, 8.916 + j * .347, .667);
+    });
     if (detail) continue;
-    kit.material = 'white'; f.panel(u - .025, u + .025, 8.896, 10.981, .668);
-    for (let j = 1; j < 6; j++) f.panel(u - .226, u + .226, 8.876 + j * .347, 8.916 + j * .347, .667);
+    // The king's niche has its own imposts and a small cornice.
     kit.material = 'stone';
-    pilaster(f, s * 1.546, .163, 8.498, 11.732, .752, detail);
-    for (let i = 1; i < cheek.length; i++) {
+    f.block(Math.min(s * .36, s * .58), Math.max(s * .36, s * .58), 9.44, 9.58, .55, .74);
+    f.block(Math.min(s * .4, s * .54), Math.max(s * .4, s * .54), 7.9, 9.44, .55, .69);
+    bent(f, pilasterBend, (g) => { g.kit.material = 'stone'; pilaster(g, s * 1.546, .163, 8.498, 11.732, .752, detail); });
+    kit.material = 'stone';
+    for (let i = 3; i < cheek.length; i++) {
       const pt = (k: number) => f.at(s * cheek[k][0], cheek[k][1], .572);
-      kit.beam(pt(i - 1), pt(i), .151, .183, f.out);
+      kit.beam(pt(i - 1), pt(i), .14, .18, f.out);
     }
-    volute(f, s * 1.975, 10.412, .634, .223, s);
-    volute(f, s * (half - .689), 8.94, .583, .387, s);
-    const arc = round(1.96, 12.039, .856, 8);
-    for (let i = 1; i < arc.length; i++) {
+    volute(f, s * 1.93, 10, .634, .21, s);
+    // The great scrolls lie on the cornice between the obelisks.
+    const mid = s * (cols[0] + cols[1]) / 2;
+    f.block(mid - .3, mid + .3, 7.12, 7.9, .5, .6);
+    volute(f, mid, 7.52, .6, .34, s);
+    const arc = round(1.84, 11.19, .67, 10);
+    for (let i = 1; i < arc.length - 2; i++) {
       const pt = (k: number) => f.at(s * arc[k][0], arc[k][1], .702);
-      kit.beam(pt(i - 1), pt(i), .136, .214, f.out);
+      kit.beam(pt(i - 1), pt(i), .136, .2, f.out);
     }
   }
-  kit.material = 'stone';
-  ledge(f, -1.99, 1.99, 11.81, 12.076, .805, detail);
-  f.block(-.368, .368, 12.422, 12.859, .568, 1);
-  if (detail) silhouette(f, 0, 12.86, .756, 1.447);
   if (street) {
-    kit.material = 'iron'; f.block(-1.9, 1.9, 4.1, 4.23, .02, .16);
-    for (const u of [-1.88, 1.88]) f.block(u - .042, u + .042, 4.21, 6.2, .025, .154);
-    f.block(-1.9, 1.9, 6.134, 6.2, .02, .16);
-    if (!detail) for (const s of [-1, 1]) for (let i = -10; i <= 5; i++) {
-      const u = i * .35, a = Math.max(-1.9, u), b = Math.min(1.9, u + 2.01);
-      kit.beam(f.at(s * a, 4.2 + a - u, .09), f.at(s * b, 4.2 + b - u, .09), .036, .036, f.out);
+    const w = OPEN - .02;
+    kit.material = 'iron'; f.block(-w, w, 4.08, 4.2, .02, .16);
+    if (detail) kit.quad(f.at(-w, 4.08, .02), f.at(w, 4.08, .02), f.at(w, 4.2, .02), f.at(-w, 4.2, .02), f.out.clone().negate());
+    for (const u of [-w + .03, w - .03]) f.block(u - .03, u + .03, 4.2, LINTEL, .025, .154);
+    f.block(-w, w, LINTEL - .06, LINTEL, .02, .16);
+    const high = LINTEL - .04 - 4.2;
+    if (!detail) for (const s of [-1, 1]) for (let i = -10; i <= 9; i++) {
+      const u = i * .26 - .13, a = Math.max(-w, u), b = Math.min(w, u + high);
+      if (b - a > .05) kit.beam(f.at(s * a, 4.2 + a - u, .09), f.at(s * b, 4.2 + b - u, .09), .03, .03, f.out);
     }
   }
 }

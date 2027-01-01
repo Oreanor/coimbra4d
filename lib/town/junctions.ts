@@ -29,6 +29,8 @@ const NEAR = 3.3;
 const KERB = 0.2, KERB_HIGH = 0.13;
 /** a pavement goes under the edge of a square so far, m */
 const UNDER = 0.15;
+/** a strip down the middle from this share of the width is a roadway and goes on over a crossing; a gutter does not */
+const STRIP = 0.35;
 
 type Way = { n: number; way: Street; path: Path; /** half the roadway, and half of all of it */ road: number; half: number; paving: Paving; /** it has pavements */ paved: boolean; lift: number; rank: number; box: Box };
 /** Only segments touching the block. Each stores x, z, dx, dz and squared length. */
@@ -142,6 +144,7 @@ export class Junctions {
   private readonly ground: Ground;
   private readonly cell: number;
   private readonly kerb: number;
+  private readonly strips: boolean;
   private readonly dry: number;
   private readonly blocks: Plan['blocks'];
   private readonly paved: Plan['paved'];
@@ -150,7 +153,7 @@ export class Junctions {
   private readonly grades = new Map<Street, ReturnType<typeof streetGrade>>();
 
   constructor(streets: readonly Street[], ground: Ground, detail: Detail, year: number, plan = pavingsOf(streets, year)) {
-    this.ground = ground; this.cell = CELL[detail] ?? CELL[1]; this.kerb = detail ? 0 : KERB; this.dry = waterIn(year) + 0.4;
+    this.ground = ground; this.cell = CELL[detail] ?? CELL[1]; this.kerb = detail ? 0 : KERB; this.strips = detail < 2; this.dry = waterIn(year) + 0.4;
     let by = plans.get(plan);
     if (!by) plans.set(plan, by = new Map());
     const key = `${detail}/${year}`, known = by.get(key);
@@ -436,7 +439,7 @@ export class Junctions {
       const step = near.reduce((by, w) => w.paving.way === 'busAsphalt' &&
         toWay(w, x + cell / 2, z + cell / 2) <= w.road + cell * Math.SQRT1_2
         ? Math.min(by, w.road < 3 ? 1 : 2) : by, cell);
-      if (step === cell && lower && upper && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => w.paving.way === me.paving.way || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
+      if (step === cell && lower && upper && knots.every((k) => k.road < 0 && k.out < 0) && near.every((w) => (w.paving.way === me.paving.way && !this.strip(w)) || w.way.kind === 'steps' || knots.every((k) => toWay(w, k.x, k.z) >= w.road))) { plain.add(key); continue; }
       if (lower) this.lay(kit, [knots[0], knots[1], knots[2]], near, me, cell / step);
       if (upper) this.lay(kit, [knots[0], knots[2], knots[3]], near, me, cell / step);
     }
@@ -498,6 +501,9 @@ export class Junctions {
     if (kerb) { flat(cut(walk, 'road', kerb, -1), HIGH, me.paving.kerb!); flat(cut(walk, 'road', kerb, 1), HIGH, me.paving.walk!); } else flat(walk, HIGH, me.paving.walk!);
   }
 
+  /** Half the breadth of a roadway down the middle of a way, 0: none. */
+  private strip(w: Way) { const { middle, worn = 0 } = w.paving; return this.strips && middle && worn >= STRIP ? w.half * worn : 0; }
+
   /** The roadway: of the greatest way that runs here, and where none does, of the nearest. */
   private pave(kit: MeshKit, ring: readonly Knot[], near: readonly Passing[], me: Way) {
     const flat = (r: readonly Knot[], m: string) => { if (r.length < 3) return; kit.material = m; kit.fan(r.map((k) => v3(k.x, k.y, k.z)), UP); };
@@ -508,12 +514,18 @@ export class Junctions {
     // ranking and clipping only when a different surface actually reaches it.
     const reaches = (w: Passing) => w.way.kind !== 'steps' && (w.paved || w.rank > me.rank)
       && ring.some(k => within(w.box, k.x, k.z, 3) && toWay(w, k.x, k.z) < w.road);
-    if (!near.some(w => w.paving.way !== me.paving.way && reaches(w))) return flat(ring, me.paving.way);
+    if (!near.some(w => (w.paving.way !== me.paving.way || this.strip(w)) && reaches(w))) return flat(ring, me.paving.way);
+    // a strip of asphalt or of gravel between unpaved edges keeps its breadth
+    const laid = (r: readonly Knot[], w: Passing) => {
+      const wide = this.strip(w); if (!wide || r.length < 3) return flat(r, w.paving.way);
+      const told = r.map((k) => ({ ...k, off: toWay(w, k.x, k.z) - wide }));
+      flat(cut(told, 'off', 0, -1), w.paving.middle!); flat(cut(told, 'off', 0, 1), w.paving.way);
+    };
     const here = near.filter(reaches).sort((a, b) => b.rank - a.rank || (a.way.id < b.way.id ? -1 : 1));
     let rest = ring;
     for (const w of here) {
       const told = rest.map((k) => ({ ...k, off: toWay(w, k.x, k.z) - w.road }));
-      flat(cut(told, 'off', 0, -1), w.paving.way); rest = cut(told, 'off', 0, 1);
+      laid(cut(told, 'off', 0, -1), w); rest = cut(told, 'off', 0, 1);
       if (rest.length < 3) return;
     }
     flat(rest, me.paving.way);

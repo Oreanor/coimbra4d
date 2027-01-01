@@ -11,6 +11,7 @@ import { PALETTE } from '../lib/town/palette.ts';
 import { todayOutlines } from '../scripts/town/seen.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 import { inside } from '../scripts/town/outlines.mjs';
+import { roofHeight } from '../lib/town/roofPlanes.ts';
 import { readCity } from '../scripts/town/bake.mjs';
 
 const plots=todayOutlines();
@@ -85,6 +86,13 @@ test('Stores 684: Carvalho fig. 166 has two doors and windows on one level, with
   mesh(h,0);
 });
 
+test('Stores 684: the narrow middle body has a ridge of its own between the west gables and the hipped wing',()=>{
+  const h=house(684),{outline,roof}=h.front!.profile!.measured!,[a,b]=[outline[1],outline[2]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  // across the three bodies, 4 m in from the south wall (CMC 2024 and the survey of the same year)
+  const at=(u:number)=>roofHeight(roof.slopes,outline[0],[a[0]+(b[0]-a[0])*u/l+(b[1]-a[1])*4/l,a[1]+(b[1]-a[1])*u/l-(b[0]-a[0])*4/l],roof.groups);
+  for(const [u,y] of [[7,70.1],[9.2,68.5],[10.7,69.4],[15.3,67.4],[19.3,68.7]])assert.ok(Math.abs(at(u)-y)<.25,`${u}: ${at(u)}`);
+});
+
 test('The 2026 monument builders include six roof lights in 24 and the roofless store in 5812',()=>{
   const city=cityIn(readCity() as City,2026);
   const positions=(id:string,key:string)=>{
@@ -99,9 +107,9 @@ test('The 2026 monument builders include six roof lights in 24 and the roofless 
     lights.add(Math.round(roof.getX(i)/8)+','+Math.round(roof.getZ(i)/10));
   }
   assert.equal(lights.size,6);
-  const walls=positions('santa-clara-nova','white');
+  const walls=positions('santa-clara-stores','white');
   let count=0;
-  for(let i=0;i<walls.count;i++)if(walls.getZ(i)<-27 && walls.getZ(i)>-33 &&
-    walls.getX(i)>92 && walls.getX(i)<103 && Math.abs(walls.getY(i)+.74)<.001)count++;
+  for(let i=0;i<walls.count;i++)if(walls.getZ(i)<.5 && walls.getZ(i)>-6 &&
+    walls.getX(i)>58 && walls.getX(i)<70.5 && Math.abs(walls.getY(i)+.74)<.001)count++;
   assert.ok(count>24);
 });
