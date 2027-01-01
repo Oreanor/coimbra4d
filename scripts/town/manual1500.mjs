@@ -16,6 +16,8 @@ export const manual = new Map(readFileSync(file,'utf8').trimEnd().split(/\r?\n/)
     place:+n===33?'Corpo de Deus / Coruche':+n===54?'Santiago / Calçada':place,pages,note:second?.note??note}];
 }));
 assert.equal(manual.size,56);
+/** Reviewed plots that are in 1185 no more: the canons' houses, given or confirmed in 1172, stand on them (ticket 498). Nothing is left to compare; the archives of the review keep their rows. */
+export const withdrawn = new Set([191185938,1948872247]);
 
 export function describeReview(h,g,u,v,changes) {
   const item=manual.get(h.seed);
@@ -44,12 +46,13 @@ export function describeReview(h,g,u,v,changes) {
 }
 
 export function saveManual(review) {
-  assert.equal(review.length,manual.size);
+  const numbers=[...manual].filter(([seed])=>!withdrawn.has(seed)).map(([,m])=>m.n).sort((a,b)=>a-b);
+  assert.equal(review.length,numbers.length);
   const triplet=v=>v.map(t=>t==null?'—':t.toFixed(2).replace('.',',')).join(' / ');
   const yearCols=y=>['улица','прежний_пол_м','нынешний_пол_м','был_контакт_м2','контакт_м2','вход_восток_юг',
     'фасад_три_луча_м','дверь_три_луча_м','угол_град'].map(k=>k+'_'+y);
   const rows=review.sort((a,b)=>a.m.n-b.m.n).map(({m,h,g,outcome,flags,check,a,b},index)=>{
-    assert.equal(m.n,index+1);
+    assert.equal(m.n,numbers[index]);
     const detail=m.traces.flatMap((trace,i)=>[m.streets[i],m.floors[i],(i?g:h).floor,m.contacts[i],(i?b:a).area,
       check.probes[i].from.join(' / '),triplet(trace.rays),triplet(trace.passage),trace.angle??'']);
     return [m.n,h.seed,'догадка',m.place,m.flags,outcome,flags.join(' · '),m.note,m.pages,check.method,

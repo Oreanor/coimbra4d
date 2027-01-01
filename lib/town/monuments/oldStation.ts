@@ -42,7 +42,8 @@ function first(kit: MeshKit, ground: Ground, detail: Detail) {
   pavement(kit, [-HALF - 1, back - 1.6, HALF + 3, 1.6], ground);
   // the far end stands forward to the edge of the lean-to
   wing(kit, { box: [-HALF, back, -14, 0], eaves: 3.7, rise: 2.5, along: 'z', roof: 'gable', skin: SKIN, rows: end, step: 3, over: 0.3, cellar: false }, ground, detail);
-  for (const [x0, x1, hide] of [[-14, -MID, 'lr'], [MID, HALF, 'l']] as const) wing(kit, { box: [x0, back, x1, front], eaves: 4.1, rise: 2.1, along: 'x', roof: 'gable', skin: SKIN, rows: low, faces: { r: end }, hide, step: 2.9, over: 0.3, cellar: false }, ground, detail);
+  // (the first of the two keeps its gable: over the lower roof of the far end one would see into it)
+  for (const [x0, x1, hide] of [[-14, -MID, 'r'], [MID, HALF, 'l']] as const) wing(kit, { box: [x0, back, x1, front], eaves: 4.1, rise: 2.1, along: 'x', roof: 'gable', skin: SKIN, rows: low, faces: { l: [], r: end }, hide, step: 2.9, over: 0.3, cellar: false }, ground, detail);
   wing(kit, { box: [-MID, back - OUT, MID, front - 0.02], eaves: 7.9, rise: 2.3, along: 'x', skin: SKIN, rows: [...low, window(5, 1.6, 0.48)], faces: { l: [window(5, 1.6, 0.4)], r: [window(5, 1.6, 0.4)] }, step: 2.9, over: 0.4, cellar: false }, ground, detail);
   if (detail < 2) for (const x of [-2.6, 2.6]) chimney(kit, x, -6.9, 8.8, 11.2, 0.5);
   // the lean-to along the platform

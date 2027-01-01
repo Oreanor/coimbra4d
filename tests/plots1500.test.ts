@@ -11,7 +11,7 @@ import { priorCalcadaPlots, priorCalcadaTown } from '../scripts/town/calcada.mjs
 import { overlapsPlot } from '../scripts/town/earlyPlots.mjs';
 import { footOf, monumentFeet } from '../scripts/town/widths.mjs';
 import { originalHouse, wallChanges } from '../scripts/town/medievalWalls.mjs';
-import { manual } from '../scripts/town/manual1500.mjs';
+import { manual, withdrawn as underCanons } from '../scripts/town/manual1500.mjs';
 import { revisit, pavingChecks } from '../scripts/town/revisit1500.mjs';
 import { details, beforeDetail } from '../scripts/town/details1500.mjs';
 import { approach, crossCheck, streetBand } from '../scripts/town/entrances1500.mjs';
@@ -25,6 +25,9 @@ const town = (id: string): Town => JSON.parse(gunzipSync(readFileSync(data(id)))
 const built = ['kingdom', 'y1500'].every(id => existsSync(data(id)));
 const table = (id: string) => read('sites/catalog/facts/coimbra-1185-1500-' + id + '.tsv')
   .trimEnd().split(/\r?\n/).slice(1).map(s => s.split('\t'));
+
+// The canons' houses over against the west front of the cathedral, given or confirmed in 1172, stand in 1185 where these two made-up plots had been (ticket 498).
+// (`underCanons`: scripts/town/manual1500.mjs)
 
 test('a contact on the edge of a concave lot is different from an overlap', () => {
   const shape = (outline: number[][]) => footprint({ outline });
@@ -46,7 +49,9 @@ test('reviewing the original 315 retains every link, frontage, doorway and resid
   const map=JSON.parse(doc.slice(doc.indexOf('{'),doc.lastIndexOf('}')+1));
   const ids=new Set(first.map(r=>+r[2]));
   assert.equal(ids.size,315);
-  assert.equal(decisions.length,315);
+  // two of them lie under the canons' houses in 1185: there is nothing to compare
+  for (const seed of underCanons) assert.ok(ids.delete(seed) && !a.has(seed),String(seed));
+  assert.equal(decisions.length,ids.size);
   assert.deepEqual(new Set(decisions.map(r=>+r[1])),ids);
   for (const row of decisions) {
     const h=a.get(+row[1])!,g=b.get(+row[2])!;
@@ -110,14 +115,21 @@ test('adjusting shared walls does not grow the plots or push them into a third h
         }
       }
     }
-    assert.deepEqual(changed,new Set(wallChanges.keys()));
+    const canons=scene.monuments.find(m=>m.id==='casas-dos-conegos');
+    assert.equal(!!canons,scene.year===1185);
+    for (const seed of canons ? underCanons : []) {
+      assert.ok(!scene.houses.some(h=>h.seed===seed),String(seed));
+      const plot=footprint({outline:wallChanges.get(seed)!.after}), row=monumentFeet(canons!).map(outline=>footprint({outline}));
+      assert.ok(row.reduce((n,r)=>n+sharedArea(plot,r),0)>area(wallChanges.get(seed)!.after)*-.25,String(seed));
+    }
+    assert.deepEqual(changed,new Set([...wallChanges.keys()].filter(seed=>!canons || !underCanons.has(seed))));
   }
 });
 
 test('manual cases keep their original keys, sources, measurements and unresolved warnings', {skip:!built}, async () => {
-  const prior=table('56-before'), reviews=table('56');
-  assert.equal(prior.length,56);
-  assert.equal(reviews.length,56);
+  const all=table('56-before'), prior=all.filter(r=>!underCanons.has(+r[1])), reviews=table('56');
+  assert.equal(all.length,56);
+  assert.equal(reviews.length,prior.length);
   const a=town('kingdom'),b=town('y1500');
   const dossier=read('sites/catalog/facts/coimbra-1185-1500-56.md');
   const approaches=await Promise.all([a,b].map(async (scene,k)=>approach(scene,await groundOf(
@@ -128,7 +140,7 @@ test('manual cases keep their original keys, sources, measurements and unresolve
     const seed=+r[1], item=manual.get(seed);
     assert.ok(item);
     assert.deepEqual(r.slice(0,2),prior[j].slice(0,2));
-    assert.equal(+r[0],j+1);
+    assert.equal(+r[0],item.n);
     assert.equal(r[4],item.flags);
     assert.equal(r[7],item.note);
     assert.equal(r[8],item.pages);
@@ -150,10 +162,10 @@ test('manual cases keep their original keys, sources, measurements and unresolve
       }
       return result;
     });
-    if (r[9]==='изгиб') passed.push(j+1);
+    if (r[9]==='изгиб') passed.push(item.n);
     assert.equal(crossCheck(tests[0],tests[1]).method,r[9]);
   }
-  assert.deepEqual(passed,[1,7,14,15,21,22,24,25,33,34,43,44,48,50,54,55]);
+  assert.deepEqual(passed,[1,7,14,15,22,24,25,33,34,43,44,48,50,54,55]);
   assert.deepEqual(reviews.filter(r=>r[9]==='стык улиц').map(r=>+r[0]),[5]);
   assert.deepEqual(reviews.filter(r=>r[6].includes('контакт соседей')),[]);
 });
@@ -278,6 +290,15 @@ test('archive comparisons preserve the 24 prior cases and both sets of measured 
   }
 });
 
+/** The relief was rebuilt under three doors (tickets 1070, 1081): their grade, per cent, and their three rises, m, in the column of 1185 (9) and of 1500 (17). Their distances and widths are the archive's.
+ * Should a later building of the relief move them again, the place has to be looked at before new numbers are written here. */
+const RELAID: Readonly<Record<string, Readonly<Record<number, readonly [grade: string, rises: string]>>>> = {
+  23: { 9: ['16', '0,09 / 0,10 / 0,11'], 17: ['23', '0,09 / 0,08 / 0,07'] },
+  46: { 9: ['40', '0,11 / 0,15 / 0,17'], 17: ['19', '0,33 / 0,35 / 0,37'] },
+  47: { 9: ['36', '-0,01 / 0,04 / 0,09'], 17: ['21', '-0,18 / -0,13 / -0,07'] },
+};
+const sameWalk = (now: string[], then: string[], n: string, k: number) => assert.deepEqual(now, RELAID[n] ? [...then.slice(0,3), ...RELAID[n][k]] : then, n + ' / ' + k);
+
 test('the 17 manuscript reviews retain their original distances across later corrections', {skip:!built}, () => {
   const prior=table('17-before'), current=table('17'), archived=table('24');
   const doc=read('sites/catalog/facts/coimbra-1185-1500-17.md');
@@ -297,9 +318,10 @@ test('the 17 manuscript reviews retain their original distances across later cor
       assert.equal(row[k],previous[k+1]);
       assert.equal(row[k+2],previous[k+3]);
       assert.deepEqual(row.slice(k+3,k+8),updated.slice(k+3,k+8));
-      const changed=['10','14','48'].includes(n) || (k===17 && n==='16') || (k===9 && ['40','41','46','47'].includes(n));
+      // (38, 40, 41: the paving of 1500 is fitted to their rebuilt neighbours and lies up to five centimetres nearer or farther)
+      const changed=['10','14','48'].includes(n) || (k===17 && ['16','38','40','41'].includes(n)) || (k===9 && ['40','41','46','47'].includes(n));
       assert.equal(row[k+2]!==row[k+3],changed);
-      if(!changed && n!=='16') assert.deepEqual(row.slice(k+3,k+8),previous.slice(k+3,k+8));
+      if(!changed && n!=='16') sameWalk(row.slice(k+3,k+8),previous.slice(k+3,k+8),n,k);
     }
   }
 });
@@ -324,7 +346,7 @@ test('1857 review keeps the 14 prior records, two new matches and the adjacent d
       assert.equal(row[k+2],prev[k+3]);
       assert.deepEqual(row.slice(k+3,k+8),updated.slice(k+3,k+8));
       assert.equal(row[k]!==row[k+1],n==='14' && k===17);
-      if(!['10','14','16'].includes(n)) assert.deepEqual(row.slice(k+3,k+8),prev.slice(k+3,k+8));
+      if(!['10','14','16'].includes(n) && !(k===17 && n==='38')) sameWalk(row.slice(k+3,k+8),prev.slice(k+3,k+8),n,k);
     }
     if(n==='16') assert.deepEqual([row[14],row[22]],['3.4','4.5']);
     if(n==='14') assert.deepEqual([row[10],row[18]],['couraca-de-lisboa-1100','couraca-de-lisboa-1400']);
@@ -401,7 +423,10 @@ test('each of the initial 627 keys has an outcome, and both halves are accounted
   const last = new Map(b.houses.map(h => [h.seed, h]));
   const source: House[] = JSON.parse(read('data/kingdom-reference.json')).houses;
   const baseline = source.filter(h => first.has(h.seed));
-  assert.equal(baseline.length, 627);
+  // Of the 627 three lay under the canons' houses, which stand there now: both of `underCanons` and the one between them and the cathedral.
+  const lost = [...underCanons, 1056952377];
+  assert.ok(lost.every(seed => source.some(h => h.seed === seed) && !first.has(seed)));
+  assert.equal(baseline.length, 627 - lost.length);
   const review = table('review'), audit = table('audit'), links = table('plots');
   assert.equal(review.length, first.size);
   assert.deepEqual(new Set(review.map(r => +r[1])), new Set(first.keys()));

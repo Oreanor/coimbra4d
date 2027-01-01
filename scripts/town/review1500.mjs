@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { originalHouse, wallChanges, levelChanges } from './medievalWalls.mjs';
 import { approach, crossCheck } from './entrances1500.mjs';
 import { groundOf } from './ground.mjs';
-import { manual, describeReview, saveManual } from './manual1500.mjs';
+import { manual, withdrawn, describeReview, saveManual } from './manual1500.mjs';
 import { revisit, pavingChecks, checkPassage } from './revisit1500.mjs';
 import { ring, writeTable } from './studyPlans.mjs';
 
@@ -17,6 +17,7 @@ const three=r=>r?.map(v=>v==null?'—':display(v)).join(' / ')??'';
 export async function reviewer(before,now,ground) {
   const cases=new Map(previousCases().map(r=>[+r[2],r]));
   assert.equal(cases.size,315);
+  for (const seed of withdrawn) assert.ok(cases.has(seed) && !before.houses.some(h=>h.seed===seed), 'stands in 1185 '+seed);
   const old=approach(before,await groundOf('public/kingdom/dem/14',1100)), current=approach(now,ground);
   const report=[], hand=[];
   const paving=[before,now].map(pavingChecks);
@@ -80,7 +81,7 @@ export async function reviewer(before,now,ground) {
     return {...check,outcome,adjacent:[a.seed,b.seed]};
   }
   function save() {
-    assert.equal(report.length,cases.size);
+    assert.equal(report.length,cases.size-withdrawn.size);
     saveManual(hand);
     const cols=y=>['вход_восток_юг','до_края_м','три_луча_м','проверка_выхода'].map(k=>k+'_'+y);
     writeTable('coimbra-1185-1500-315', ['метка','ключ_1185','ключ_1500','решение','было','осталось','изменение','обоснование',
