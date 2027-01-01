@@ -95,7 +95,7 @@ const f3734=(h:House)=>sheet(h,[92.7,95.2,97.2],{
 // ---- the sheds ------------------------------------------------------------------------------------------------------
 const garages=(us:readonly number[],top:number,half=1.1):Hole[]=>each(us,u=>boards(u,half,top,'limeSmoke',{y0:-99,walk:'limeAsh'}));
 const leaf=(u:number,top:number,y0=-99)=>boards(u,.42,top,'timberWorn',{y0});
-const shed=(h:House,levels:number[],rows:Record<number,Hole[]>,wall='limeAsh',draw?:Front['draw'])=>sheet(h,levels,{...Object.fromEntries(h.outline!.map((_,k)=>[k,[]])),...rows},{wall,band:wall,wide:.04},draw,{},STREET[h.seed] ?? 0);
+const shed=(h:House,levels:number[],rows:Record<number,Hole[]>,wall='limeAsh',draw?:Parameters<typeof sheet>[4])=>sheet(h,levels,{...Object.fromEntries(h.outline!.map((_,k)=>[k,[]])),...rows},{wall,band:wall,wide:.04},draw,{},STREET[h.seed] ?? 0);
 const SMALL={grid:[2,1] as const,frame:'white'};
 const sheets:Record<number,(h:House)=>Front>={
   1172192134:f3246, 1457103:f3734,

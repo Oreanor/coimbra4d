@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildWall } from '../lib/town/walls.ts';
 import type { House, Wall } from '../lib/town/city.ts';
-// @ts-expect-error -- a script without types
-import { FALLEN, remains, withRuins1395 } from '../scripts/town/ruins1395.mjs';
+import { FALLEN as LIST, remains, withRuins1395 } from '../scripts/town/ruins1395.mjs';
 
+const FALLEN = LIST as unknown as readonly { street: string; about: [number, number]; ruins: number; bare: number }[];
 // Ticket 1141: the crown's list of 1395 has 21 of 24 entries of the old Jewry thrown down or bare.
 const house = (seed: number, x: number, z: number, outline?: [number, number][]) => ({ seed, at: [x, z], turn: 0, w: 5, d: 8, kind: 'house', floors: 2, outline } as unknown as House);
 const inside = ([x, z]: readonly number[], x0: number, x1: number, z0: number, z1: number) => x > x0 && x < x1 && z > z0 && z < z1;
@@ -26,10 +26,10 @@ test('the walls of a fallen house stay within its plot, and the door is a gap of
 });
 
 test('as many houses fall in each street as the list has, the nearest to the chapel first', () => {
-  const streets = FALLEN.map((f: { street: string; about: [number, number] }) => ({ id: f.street + '-1300', line: [f.about, [f.about[0] + 90, f.about[1]]] }));
-  const houses = FALLEN.flatMap((f: { about: [number, number] }, k: number) => Array.from({ length: 30 }, (_, i) => house(100 * (k + 1) + i, f.about[0] + 3 * i, f.about[1] + 4)));
+  const streets = FALLEN.map((f) => ({ id: f.street + '-1300', line: [f.about, [f.about[0] + 90, f.about[1]]] }));
+  const houses = FALLEN.flatMap((f, k) => Array.from({ length: 30 }, (_, i) => house(100 * (k + 1) + i, f.about[0] + 3 * i, f.about[1] + 4)));
   const town = withRuins1395({ streets, houses, walls: [] }) as { houses: House[]; walls: Wall[] }, standing = new Set(town.houses.map(h => h.seed));
-  FALLEN.forEach((f: { ruins: number; bare: number }, k: number) => {
+  FALLEN.forEach((f, k) => {
     const fallen = Array.from({ length: 30 }, (_, i) => 100 * (k + 1) + i).filter(seed => !standing.has(seed));
     assert.deepEqual(fallen, Array.from({ length: f.ruins + f.bare }, (_, i) => 100 * (k + 1) + i));
     assert.equal(town.walls.filter(w => fallen.includes(Number(w.id.split('-').at(-1)))).length, f.ruins);

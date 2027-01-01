@@ -56,14 +56,14 @@ const BLOCKS:Record<number,Block>={
   997894041:{floors:[96.4,99.1,101.85,104.6],tall:2.2,boxes:[[4.7,6.8],[9.2,11.1],[12,13.8],[16.4,18.4]],doors:[[6,.65],[10.2,.7],[13.2,.7],[17.4,.65]],french:[[3.5,.5],[19.8,.5]]},
   2134132884:{floors:[97.85,100.5,103.2,105.9],tall:2.1,boxes:[[2.8,4.5],[6.1,8.05],[8.6,10.6],[12.7,14.4],[17.7,19.5]],doors:[[3.6,.55],[7.1,.65],[9.5,.65],[13.5,.6],[18.6,.6]],french:[[1.25,.5],[16.4,.5]]},
 };
-const block=(h:House,ground:Hole[],draw:Front['draw'],ends:Record<number,Hole[]>)=>{ const b=BLOCKS[h.seed], all=[...b.doors,...b.french].sort((p,q)=>p[0]-q[0]);
+const block=(h:House,ground:Hole[],draw:NonNullable<Parameters<typeof sheet>[4]>,ends:Record<number,Hole[]>)=>{ const b=BLOCKS[h.seed], all=[...b.doors,...b.french].sort((p,q)=>p[0]-q[0]);
   return sheet(h,[...b.floors.map(y=>y-.12),108],{0:[...ground,...all.flatMap(([u,half])=>b.floors.map(y=>w(u,half,y+.06,y+b.tall,ALU)))],...ends},{wall:'limeHeather',band:'limeMint',wide:.02},
     x=>{ const {kit,f,v,detail}=x, E=head(h)!, L=f.l;
       for(const y of b.floors) { kit.material='limeMint'; f.block(0,L,v(y)-.52,v(y)-.02,0,.04); }
       kit.material='limeMint'; for(const [u,half] of all) b.floors.forEach((y,i)=>f.block(u-half-.06,u+half+.06,v(y+b.tall)+.02,i<3 ? v(b.floors[i+1])-.5 : v(E)-.06,0,.03));
       for(const y of b.floors) { for(const [p,q] of b.boxes) box(kit,f,p,q,v(y)-.14,v(y)+.95,1.05,detail); for(const [u,half] of b.french) grille(kit,f,u,half+.05,v(y)+.02,detail); }
       kit.material='white'; f.slab(-.02,L+.02,v(E)-.16,v(E)+.02,-.02,1); // the soffit of the deep eave
-      draw!(x as never); }); };
+      draw(x); }); };
 const f824=(h:House)=>block(h,[...[5.9,10.2,13.2,17.4].map(u=>w(u,.8,94.5,95.75,{grid:[3,1],frame:'white'})),door(8,.5,95.9)],({kit,f,v,detail})=>{
   const b=[7.5,8.5]; kit.material='limeCream'; for(const [p,q] of [[0,b[0]],[b[1],f.l]] as const) { f.block(p,q,v(91),v(94.4),0,.05); f.block(p,q,v(95.95),v(96.26),0,.05); } for(const [p,q] of [[0,5.05],[6.75,7.45],[8.55,9.35],[11.05,12.35],[14.05,16.55],[18.25,f.l]] as const) f.block(p,q,v(94.4),v(95.95),0,.05);
   low(kit,f,0,7.3,v(91),v(94),3,'limeCream'); low(kit,f,8.8,f.l,v(91),v(94.1),3,'limeCream'); kit.material='iron'; if(detail<2) { rails(f,0,7.3,v(94.08),v(94.8),2.88,detail,.14); rails(f,8.8,f.l,v(94.18),v(94.8),2.88,detail,.14); }
@@ -153,6 +153,6 @@ const f1214=(h:House)=>sheet(h,[97.98,100.95,104.9],{
     low(kit,f,-.8,f.l+1,v(93.8),v(95.75),3,'limeSmoke');
   });
 
-const sheets:Record<number,(h:House)=>Front>={997894041:f824,2134132884:f798,2066800671:f1360,1696308120:f3297,180111856:f1809,209828821:f1159,174810265:f1214};
+const sheets:Partial<Record<number,(h:House)=>Front>>={997894041:f824,2134132884:f798,2066800671:f1360,1696308120:f3297,180111856:f1809,209828821:f1159,174810265:f1214};
 export const almeida562FarSeeds=Object.keys(sheets).map(Number);
 export const almeida562Far=(h:House,look:Look):Look=>{ const own=sheets[h.seed]; return own && !h.front && h.lidar?.compound ? {...dress(h,look,own(h)),seam:undefined,parapet:undefined} : look; };

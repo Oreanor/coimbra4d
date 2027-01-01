@@ -173,7 +173,7 @@ export type RoofParapet = readonly [edge:number, start:number, end:number, inset
  * A cap has a clockwise footprint and a plane in the same frame as the roof. */
 export type CompoundRoof = {
   /** Uniform finish on sloping sheet roofs as well as terraces. */
-  finish?: 'gravel'|'tile'|'slate'|'white'|'green'|'red';
+  finish?: 'gravel'|'tile'|'slate'|'white'|'green'|'red'|'limeSmoke';
   panels?: RoofPanel[];
   slopes: RoofPlane[];
   groups: number[][];
@@ -184,7 +184,7 @@ export type CompoundRoof = {
       hipRise?: number;
       cheeks?: 'slate'|'timberWorn';
       /** A raised cover with a distinct finish from the terrace below. */
-      finish?: 'slate'|'white'|'tile'|'glassRoof'|'red'|'green';
+      finish?: 'slate'|'white'|'tile'|'glassRoof'|'red'|'green'|'gravel';
       /** Glazing on this raised plane, independent of the lower roof. */
       panels?: RoofPanel[];
       /** An inset roof terrace, with walls facing the opening. */

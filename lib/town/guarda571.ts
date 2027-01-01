@@ -44,7 +44,7 @@ export function guardaPlot(h: House): House {
     }
     // The top storey stands back from the avenue.
     case COURT: return { ...own, floors: 4, lidar: { eaves: 34, ridge: 37, compound: { slopes: [[0, 0, 37], step([-1114.7, 90.5], [-1121.9, 77.6], [-1126, 86], 34), [0, 0, 34], step([-1123.8, 97], [-1110, 89.2], [-1122, 86], 25), [0, 0, 25]], groups: [[0, 1, 3], [2, 3], [4]], finish: 'gravel',
-      caps: [[[-1132.6, 83.3], [-1125.4, 87.3], [-1127.6, 91.2], [-1134.8, 87.2], 40.3]].map(c => ({ ring: turned(c.slice(0, 4) as P[]), plane: [0, 0, c[4]] as unknown as RoofPlane, finish: 'white' as const })) } } };
+      caps: [[[-1132.6, 83.3], [-1125.4, 87.3], [-1127.6, 91.2], [-1134.8, 87.2], 40.3]].map(c => ({ ring: turned(c.slice(0, 4) as unknown as P[]), plane: [0, 0, c[4]] as unknown as RoofPlane, finish: 'white' as const })) } } };
     // (storeys are counted on the street wall, the one behind the terrace is drawn with its parapet)
     case ROSE_N: case ROSE_S: {
       const k = wallLine(r), yard = step(r[2], r[7], k(10, 5), h.seed === ROSE_S ? 29.2 : 27.6); // (of the wing at the back only the stair head rises to the roof)
@@ -175,7 +175,8 @@ function ochre(h: House): Front {
     more: { 1: [], 2: [2.6, 6, 9.6].flatMap(u => [w(u, .5, 26.3, 27.7, old), w(u, .5, 29.3, 30.7, old)]), 3: [] },
     look: { wall: 'limeOchre', band: 'limeAsh', wide: .1, frame: 'white' },
     draw: ({ kit, f, side }) => {
-      kit.material = 'limeAsh'; f.slab(-.05, L + .05, 31.2, 31.36, -.1, .22); f.slab(-.05, L + .05, 31.36, 31.5, -.1, .34); for (const q of [side(1), side(3)]) q.slab(0, 1.2, 31.2, 31.36, -.1, .1);
+      const e = Math.min(...(h.lidar?.compound?.slopes ?? []).map(p => p[2]), 31.4); // the eave of the laser, at the first corner
+      kit.material = 'limeAsh'; f.slab(-.05, L + .05, e - .32, e - .14, -.1, .22); f.slab(-.05, L + .05, e - .14, e + .02, -.1, .34); for (const q of [side(1), side(3)]) q.slab(0, 1.2, e - .32, e - .14, -.1, .1);
       for (const u of [2.3, 9.65]) for (const y of [26.35, 29.45]) f.slab(u - 1.05, u + 1.05, y - .32, y - .12, 0, .32);
       f.block(.02, .3, 20.6, 31.2, 0, .04); f.block(L - .3, L - .02, 20.6, 31.2, 0, .04);
     } });
