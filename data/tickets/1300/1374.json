@@ -1,0 +1,24 @@
+{
+  "id": 1374,
+  "priority": "medium",
+  "title": "1185, 1395, 1500 · Hospital dos Mirleus: по карте Rocha 2019 стояла у дворца и раньше 1185 года",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Найдено при ревью №1353, место раньше решалось в №371. В модели больница стоит у São Pedro, точка 72; 158, с 1200 года. Rocha 2019, листы 22, 24 и 36: основал Afonso Henriques, значит не позже 1185, место вплотную к королевскому дворцу, точка 32; 170. У São Pedro на её карте другой приют, Santo Isidro. Против: Figueiredo 1886 и Alarcão 2008 ставят больницу напротив São Pedro. Исполнителю: сравнить основания, выбрать место, проверить, что оно не пересекается со Старыми школами и дворцом, начало поставить не позже 1185. Если больница переедет, нынешний дом оставить для Santo Isidro в 1395 году. Вид здания нигде не описан. Файлы: data/monuments.json (hospital-dos-mirleus), lib/town/monuments/mirleus.ts, tests/mirleus.test.ts. Досье: dossiers/hospital-dos-mirleus/README.md, сводка sites/catalog/facts/medieval-city-campos.md.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-01T23:46:21.291Z"
+    }
+  ],
+  "parent": 343,
+  "comments": [
+    {
+      "author": "Планировщик",
+      "date": "2027-01-01T23:46:21.291Z",
+      "text": "Найдено при ревью №1353, место раньше решалось в №371. В модели больница стоит у São Pedro, точка 72; 158, с 1200 года. Rocha 2019, листы 22, 24 и 36: основал Afonso Henriques, значит не позже 1185, место вплотную к королевскому дворцу, точка 32; 170. У São Pedro на её карте другой приют, Santo Isidro. Против: Figueiredo 1886 и Alarcão 2008 ставят больницу напротив São Pedro. Исполнителю: сравнить основания, выбрать место, проверить, что оно не пересекается со Старыми школами и дворцом, начало поставить не позже 1185. Если больница переедет, нынешний дом оставить для Santo Isidro в 1395 году. Вид здания нигде не описан. Файлы: data/monuments.json (hospital-dos-mirleus), lib/town/monuments/mirleus.ts, tests/mirleus.test.ts. Досье: dossiers/hospital-dos-mirleus/README.md, сводка sites/catalog/facts/medieval-city-campos.md."
+    }
+  ],
+  "phase": "model"
+}

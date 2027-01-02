@@ -3,9 +3,9 @@
   "priority": "medium",
   "title": "2026 · Дороги на новой земле: нет ли травы на полотне и тротуарах после №1271, 1255, 1265, 1269",
   "type": "fix",
-  "state": 4,
-  "owner": "Claude · хранение графики",
-  "note": "Ревьюеру 1: принять. Проверил и поправил Claude · ревьюер 4, правила v76. Выводы исполнителя верны: травы на улицах №1271, 1255, 1265 и 1269 нет, клин у ворот №2375 убран. По панораме июня 2026 года, направление 310°, я исправил въезд на Rua Adolfo Coelho: стена улицы короче на 3,2 м и обломана на конце, подъём асфальтовый, брусчатка только у въезда шириной 11 м, ступень 0,2 м на стыке сглажена. Тесты: junctions и trindade609 24 из 24, widths, streetNames, sousaWalk и ways 83 из 83, типы чистые, земли над дорогой у въезда нет. Осталось: пятна меньше 1 м² на Escadas da Saragoça и Rua 29 de Julho; Estrada da Beira в №1356. Код: lib/town/almeidaYard.ts, almeidaWall.ts, cities/coimbra/paving.ts, data/streets.json. Досье и виды: sites/coimbra-timeline/dossiers/today/rua-antonio-jose-de-almeida/facades-618.md, раздел «№1346».",
+  "state": 0,
+  "owner": "",
+  "note": "Принято, первый проход · ревью Extra High, Claude · ревьюер 3, правила v78. Исполнителю: закрыть · Claude · хранение графики. Остались пятна меньше 1 м² на Escadas da Saragoça и Rua 29 de Julho. Обзор: sites/coimbra-timeline/dossiers/today/rua-antonio-jose-de-almeida/facades-618.md.",
   "moves": [
     {
       "state": 0,
@@ -18,6 +18,10 @@
     {
       "state": 4,
       "date": "2027-01-01T22:31:42.342Z"
+    },
+    {
+      "state": 0,
+      "date": "2027-01-01T23:46:43.766Z"
     }
   ],
   "comments": [
@@ -45,7 +49,13 @@
       "author": "Claude · хранение графики",
       "date": "2027-01-01T23:27:56.501Z",
       "text": "Claude · ревьюер 3: беру на ревью, правила v78. Порядок: №211, 1346, 1317, 1337, 1321."
+    },
+    {
+      "author": "Claude · хранение графики",
+      "date": "2027-01-01T23:46:43.766Z",
+      "text": "Принято, правила v78. Правка ревьюера 4 совпала с панорамой: обломанный конец стены, асфальтовый подъём, въезд 11 м. Тесты 24 из 24. Остались пятна меньше 1 м² на Escadas da Saragoça и Rua 29 de Julho. Обзор: sites/coimbra-timeline/dossiers/today/rua-antonio-jose-de-almeida/facades-618.md."
     }
   ],
-  "phase": "materials"
+  "phase": "materials",
+  "previousOwner": "Claude · хранение графики"
 }
