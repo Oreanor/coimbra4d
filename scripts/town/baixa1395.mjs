@@ -59,6 +59,15 @@ export function gateWalls1395(walls) {
   ];
 }
 
+// The row on columns before the churchyard of Santa Cruz (lib/town/anteportas.ts, ticket 1138). Number, width and depth are guesses, so they are written down here:
+// the generator lays the free ground out anew with every change beside it, and the row was lost with its house numbers.
+const rowOnPosts = [
+  { seed:1238690924, kind:'house', at:[-309.16,-199], w:8.05, d:10.04, joined:[false,true], outline:[[-308.73,-195],[-309.6,-203],[-319.57,-201.92],[-318.71,-193.92]] },
+  { seed:1088325872, kind:'shop', at:[-309.84,-205.25], w:4.53, d:8.58, joined:[true,true], outline:[[-309.6,-203],[-310.08,-207.5],[-318.61,-206.57],[-318.13,-202.07]] },
+  { seed:1394900686, kind:'shop', at:[-310.43,-210.75], w:6.54, d:9.55, joined:[true,false], outline:[[-310.08,-207.5],[-310.78,-214],[-320.22,-216.2],[-319.71,-206.46]] },
+].map(h => ({ ...h, turn:83.8, floors:2 }));
+const underRow = new Set([1238690924, 1169395068, 1350655349, 2143089534]);
+
 // 1395 grant + 1444 abuttals (Augusto pp. 96–97, 134, 136). One
 // possible order from north to south: stair, through house, ruined
 // plot, merchant's house. Neither the side nor the widths are recorded.
@@ -78,7 +87,8 @@ export function marketPlots1395(plots, ground) {
     const d = cm(Math.max(...back.map(([x,z])=>(h.at[0]-x)*Math.sin(a)+(z-h.at[1])*Math.cos(a))));
     return sampleWalls({ ...h, outline, d }, drawn);
   }
-  return plots.filter(keepPlot1395).map(h=>{
+  return [...plots.filter(h => keepPlot1395(h) && !underRow.has(h.seed)), ...rowOnPosts].map(h=>{
+    if (rowOnPosts.some(r => r.seed === h.seed)) return seat(h);
     switch (h.seed) {
       case 428547559:
         // The small hypothetical shop faced the gate across the stair.

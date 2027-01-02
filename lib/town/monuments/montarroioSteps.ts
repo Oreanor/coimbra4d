@@ -2,7 +2,7 @@ import type { Builder } from '../build.ts';
 import { MeshKit } from '../../../src/world3d/landmarks/meshKit.ts';
 import { rect, swept, turned, UP, v3, type Detail } from './medievalKit.ts';
 import { azulejos } from './fonteNova.ts';
-import { BACK, BED, BROAD, COURT, FLIGHTS, FLOOR, FRONT, KERB, KERB_AT, pavement, PLATES, SLOPES, treadsOf, WALLS, type Coped, type Rect } from './montarroioStepsPlan.ts';
+import { BACK, BED, BROAD, COURT, FLIGHTS, FLOOR, FRONT, KERB, KERB_AT, pavement, PLATES, localOf, RANGE, rowAt, SLOPES, treadsOf, WALLS, YARD, type Coped, type Rect } from './montarroioStepsPlan.ts';
 
 /*
  * montarroioSteps: the two stairs of 1986 on either side of the Fonte Nova, with their landings, the court, the walls and the planted beds (ticket 1315). The fountain in its
@@ -10,7 +10,8 @@ import { BACK, BED, BROAD, COURT, FLIGHTS, FLOOR, FRONT, KERB, KERB_AT, pavement
  */
 type V3 = ReturnType<typeof v3>;
 const SIDES: Record<string, V3> = { n: v3(0, 0, -1), s: v3(0, 0, 1), w: v3(-1, 0, 0), e: v3(1, 0, 0) };
-const WALL = 'limeButter', STONE = 'stoneSe', TILES = [0.67, 1.96] as const, PIER = 0.6, NICHE = 3.53;
+// the plaster is pale yellow: against the white houses over it, in the same light, the panorama of June 2026 has it as light and far yellower
+const WALL = 'limePrimrose', STONE = 'stoneSe', TILES = [0.67, 1.96] as const, PIER = 0.6, NICHE = 3.53;
 const edgeOf = ([x0, z0, x1, z1]: Rect, side: string): [number, number, number, number] => side === 's' ? [x0, z1, x1, z1] : side === 'n' ? [x0, z0, x1, z0] : side === 'w' ? [x0, z0, x0, z1] : [x1, z0, x1, z1];
 
 /** Hands on what it is given for a wall that faces the street, set against a side wall. */
@@ -75,11 +76,11 @@ function rosette(kit: MeshKit, x: number, y: number, z: number, r: number, high:
   }
 }
 
-export const montarroioSteps: Builder = (kit, _it, _ground, detail) => {
+export const montarroioSteps: Builder = (kit, _it, ground, detail) => {
   const near = detail === 0, rel = (y: number) => y - FLOOR, low = rel(23.6);
   // landings, the terrace, the court
   for (const { box, y, open, rail: rails } of PLATES) {
-    const h = rel(y), court = y === FLOOR; kit.material = court ? 'cobbles' : 'paving'; level(kit, box, h);
+    const h = rel(y), court = y === FLOOR; kit.material = court ? 'setts' : 'paving'; level(kit, box, h);
     for (const s of open) {
       kit.material = WALL; upright(kit, box, s, low, h - 0.1); kit.material = STONE; upright(kit, box, s, h - 0.1, h, detail === 2 ? 0 : 0.03);
       if (rails.includes(s)) { const [a, b, c, d] = edgeOf(box, s), o = SIDES[s]; rail(kit, v3(a - o.x * 0.08, h, b - o.z * 0.08), v3(c - o.x * 0.08, h, d - o.z * 0.08), detail); }
@@ -109,7 +110,14 @@ export const montarroioSteps: Builder = (kit, _it, _ground, detail) => {
   }
   // the pavement before the walls, as the laser has it: the drawn land stood over the lower steps. It runs on under the edge of the land, so that no gap shows from above
   { const xs = detail === 2 ? KERB_AT.filter((_, i) => i % 3 === 0) : KERB_AT, p = (x: number, z: number) => v3(x, rel(pavement(x, z)), z);
-    for (let i = 1; i < xs.length; i++) { const [a, b] = [xs[i - 1], xs[i]]; kit.material = 'cobbles'; kit.quad(p(a, FRONT), p(b, FRONT), p(b, KERB), p(a, KERB), UP); kit.quad(p(a, KERB), p(b, KERB), p(b, KERB + 1.5), p(a, KERB + 1.5), UP); } }
+    for (let i = 1; i < xs.length; i++) { const [a, b] = [xs[i - 1], xs[i]]; kit.material = 'setts'; kit.quad(p(a, FRONT), p(b, FRONT), p(b, KERB), p(a, KERB), UP); } }
+  // from there to the street and along the long range: by the laser at the wall, at the street as high as the street lies on the drawn land
+  for (const [rows, at] of [[YARD, (x: number, z: number) => [x, z] as const], [RANGE, localOf]] as const) {
+    const pace = [2, 4, 12][detail], from = rows[0][0], n = Math.max(1, Math.round((rows.at(-1)![0] - from) / pace)); kit.material = 'setts';
+    const line = Array.from({ length: n + 1 }, (_, i) => { const r = rowAt(rows, from + (rows.at(-1)![0] - from) * i / n), open = rows === RANGE && !i;
+      return [0, 0.5, 1].map((t) => { const [x, z] = at(r[0], r[1] + (r[2] - r[1]) * t); return v3(x, open || t === 1 ? ground(x, z) + 0.14 * t : rel(r[3 + t * 2]), z); }); });
+    for (let i = 1; i <= n; i++) for (const k of [0, 1]) kit.quad(line[i - 1][k], line[i][k], line[i][k + 1], line[i - 1][k + 1], UP);
+  }
   for (const w of WALLS) coped(kit, w, detail);
   // the court: a plinth of stone and a band of tiles round it, piers of ashlar where its sides end, benches by the tiles
   for (const s of [-1, 1]) {

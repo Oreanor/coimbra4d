@@ -1,3 +1,4 @@
+import { frontMoved } from './sameHouse.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import * as THREE from 'three';
@@ -214,7 +215,7 @@ export const coutadaRuin=(kit:MeshKit,h:House)=>{
 /** The house as measured: its plan, floor and roof. */
 export const coutada565House=(h:House):House=>{
   const own=coutada565Plans[h.seed], o=h.outline;
-  if(h.front || !own || !o || o.length!==own.at[0] || Math.hypot(o[0][0]-own.at[1],o[0][1]-own.at[2])>.2) return h;
+  if(h.front || !own || !o || !frontMoved(o,own.at)) return h;
   const floors=fronts.get(h.seed)!.floors, a=own.outline[0], b=own.outline[1], l=Math.hypot(b[0]-a[0],b[1]-a[1]);
   return {...h,outline:own.outline,floor:own.floor,floors:own.floors,land:own.land,beside:undefined,at:[(a[0]+b[0])/2,(a[1]+b[1])/2],w:l,foot:Math.min(h.foot,own.floor-.3),open:undefined,
     lidar:{...own.lidar,openingEaves:own.floor+floors.reduce((t,v)=>t+v,0)}};

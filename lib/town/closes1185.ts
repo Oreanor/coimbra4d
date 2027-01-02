@@ -60,7 +60,7 @@ function cottage(kit: MeshKit, ground: Ground, at: P, turn: number, w: number, d
   const f = D + 0.03, out = way(0, 1), sill = ground(...q(0.6, D + 0.3)); kit.material = 'timber'; kit.quad(p(0.15, f, floor), p(1.1, f, floor), p(1.1, f, floor + 1.85), p(0.15, f, floor + 1.85), out);
   kit.material = 'timberWorn'; kit.beam(p(-0.1, D, floor + 1.94), p(1.35, D, floor + 1.94), 0.18, 0.14, out, [true, true]);
   if (floor - sill > 0.14) { kit.material = 'stoneOld'; block(kit, q(0.62, D + 0.28), -turn * Math.PI / 180, 0.62, 0.28, sill - 0.3, floor - 0.03); }
-  if (!detail) { kit.material = 'shutter'; kit.quad(p(-1.5, f, floor + 1.15), p(-1.05, f, floor + 1.15), p(-1.05, f, floor + 1.7), p(-1.5, f, floor + 1.7), out); }
+  if (!detail) { kit.material = 'timberWorn'; kit.quad(p(-1.5, f, floor + 1.15), p(-1.05, f, floor + 1.15), p(-1.05, f, floor + 1.7), p(-1.5, f, floor + 1.7), out); }
 }
 
 const PARTS: Record<string, Draw> = {

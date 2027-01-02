@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { House, P } from '../lib/town/city.ts';
@@ -12,7 +12,9 @@ const { houses }: { houses: House[] } = JSON.parse(gunzipSync(readFileSync(new U
 type Row = { k: number; l: number; levels: readonly number[]; floors: { u: number; half: number; y0: number; y1: number; pane?: string }[][] };
 const rows = (h: House, year = 2026) => openings(new MeshKit(), h, year) as unknown as Row[];
 const count = (h: House, edge: number, year = 2026) => rows(h, year).find((s) => s.k === edge)?.floors.reduce((n, f) => n + f.length, 0) ?? 0;
-const plain = houses.filter((h) => h.outline?.length === 4 && !h.lidar && !h.front && !h.adjoining && !h.streetWalls && h.floors >= 2 && h.floors <= 4).map(({ beside: _, ...h }) => h as House)
+// (a house drawn from photographs has its windows by its own module, not by the general rule)
+const lib = new URL('../lib/town/', import.meta.url), drawn = new Set(readdirSync(lib).filter((f) => f.endsWith('.ts')).flatMap((f) => readFileSync(new URL(f, lib), 'utf8').match(/\b\d{6,10}\b/g) ?? []).map(Number));
+const plain = houses.filter((h) => !drawn.has(h.seed) && h.outline?.length === 4 && !h.lidar && !h.front && !h.adjoining && !h.streetWalls && h.floors >= 2 && h.floors <= 4).map(({ beside: _, ...h }) => h as House)
   .filter((h) => { const s = rows(h); return s.length === 4 && s.every((r, i) => r.k === i) && count(h, 2) > 1; }).slice(0, 12);
 
 /** A plain house along a whole side of another, so far off and so high over its ground floor. */

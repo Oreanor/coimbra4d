@@ -3,6 +3,7 @@ import { Vector3 } from 'three';
 import type { Hole } from './houses.ts';
 import type { Front } from './castro479.ts';
 import { w } from './flores483.ts';
+import { GARAGE_LANE } from './gableYard.ts';
 import { pane } from './vieira523.ts';
 import { leaf, slab, type Draw } from './queiros596.ts';
 import { post, run, sheet, skin } from './trindade609.ts';
@@ -125,6 +126,9 @@ const round491=(h:House):Front=>{ const b=B491, L=b.east-b.west, W=b.north-b.sou
   const wing=(u:number,i:number,from=0)=>each(from,top,k=>[doors(u,1.3,F+H*k,k+i)]), side=(us:readonly number[],from:number)=>us.flatMap((u,i)=>each(from,top,k=>[w(u,.5,F+H*k+1,F+H*k+2.5,{frame:CASE,grid:[1,1],rollerDrop:BLIND[(k*2+i+1)%7],rollerFinish:'white'})])), c=W/2;
   return sheet(h,storeys(b),{0:[...glass(0),...wing(-16.4+S0,0),...wing(16+S0,1,1)],1:[...[[.45,2.9,3],[3.3,6.5,4],[6.9,W-.45,3]].map(([p,q,n])=>grid(p,q,116.3,118.1,n,3)),...side([2,W-2],1)],2:[...glass(2),...wing(N0+16.4,2),...wing(N0-16,3,1)],3:[...low.holes,...side([1.5,W-1.5],0)]},{wall:TILE,band:'white',wide:.01},d0=>{
     const south=counted(d0,S0,1), north=counted(on(d0,2),N0,-1), west=on(d0,3), east=on(d0,1), pipe='ironGreen', R=b.flat;
+    // The level way before the garages, and the low banks at its two ends (gableYard.ts).
+    { const {kit}=d0, {floor:low,ring:q}=GARAGE_LANE, at=(p:readonly number[],y:number)=>new Vector3(p[0],y,p[1]), up=new Vector3(0,1,0); kit.material='asphalt'; kit.quad(at(q[0],low),at(q[1],low),at(q[2],low),at(q[3],low),up);
+      kit.material='limeGrey'; for(const [w0,w1,s] of [[q[0],q[3],-1],[q[1],q[2],1]] as const) kit.tri(at(w0,low),at(w1,low),at(w0,low+.75),new Vector3(.356*-s,0,.934*s)); }
     for(const [e,out] of [[south,o],[north,oN]] as const) { const back=-(b.north-b.south)/2;
       for(const [s,lowY,n0] of [[-1,F,0],[1,F+H,1]] as const) { const p=s<0 ? -14 : 5.4; bay(e,[[p,134.4],[p+4.3,135.5],[p+8.6,134.4]],lowY,back,out); for(const [x,half,i] of [[-12.6,1.17,1],[-7.3,1.3,4]] as const) column(e,s<0 ? x : -x,half,out,lowY,6-n0,.95,2.9,3,i+n0,true,134);
         const [i,j]=s<0 ? [b.west,-14] : [14,b.east]; tubs(e,i+.02,j,n0,top,F,0,out+.6,s<0 ? [0] : [1],pipe); post(e,'white',i,j,R-.85,R+.06,0,out+.6); post(e,'white',i,j,lowY-.1,lowY+.1,0,out+.6); }
@@ -181,4 +185,6 @@ const fronts:Record<number,(h:House)=>Front>={
 export const narigao671Seeds=Object.keys(fronts).map(Number), narigao671Roofs=Object.keys(roofs).map(Number);
 const measured=roofed(roofs);
 /** No wall here leans on a neighbour: the map calls the stair wall of 1093 and some ends of the terraces shared. */
-export const narigao671House=(h:House):House=>{ const m=measured(h); return m===h ? h : {...m,joined:undefined}; }, narigao671=fronted(fronts,roofs);
+/** Where the way before a row of garages lies, the laser of 2024: wall, height. The land of the app is fitted anew with every bake and came up over the foot of their doors. */
+const ways:Record<number,readonly (readonly [number,number])[]>={470282213:[[3,GARAGE_LANE.floor],[0,GARAGE_LANE.floor]],1892473429:[[0,108.4],[1,108.4]],1676223635:[[0,108.6],[1,108.6]],334848814:[[0,108.7]]};
+export const narigao671House=(h:House):House=>{ const m=measured(h), way=ways[h.seed]; return m===h ? h : {...m,joined:undefined,...(way && m.land && {land:m.land.map((v,k)=>{ const at=way.find(([e])=>e===k); return at ? +(at[1]-m.floor).toFixed(2) : v; })})}; }, narigao671=fronted(fronts,roofs);

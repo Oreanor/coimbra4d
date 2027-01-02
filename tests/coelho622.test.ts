@@ -29,7 +29,7 @@ const top = (no: number, x: number, z: number) => {
 const rows = (no: number, wall: number) => openings(new MeshKit(), house(no), 2026)[wall].floors.map((f) => f.length);
 
 test('the roofs of Rua Adolfo Coelho stand as high as the laser of 2024 has them', () => {
-  for (const [no, x, z, high] of [[188, 740.5, -385.5, 149.4], [188, 726.5, -386.5, 146.3], [188, 760.5, -390.5, 146.3], [188, 744.5, -376.5, 131.3], [188, 755.5, -379.5, 147], [321, 700.5, -345.5, 137.4], [321, 712.5, -346.5, 139.3], [1141, 765.5, -437.5, 150.1], [1141, 776.5, -445.5, 144.2], [1141, 759.5, -434.5, 146], [1238, 735.5, -450.5, 148.7], [1238, 742.5, -452.5, 148.3], [2924, 693.5, -431.5, 145.6], [3012, 779.5, -475.5, 146.7], [3012, 772.5, -470.5, 143.7], [1822, 689.5, -396.5, 145.8], [1822, 697.5, -392.5, 143.8], [4362, 685.5, -425.5, 142.5], [5095, 655.5, -407.5, 134.2], [5646, 785.5, -426.5, 134.4], [5900, 750.5, -511.5, 135.4]] as const) {
+  for (const [no, x, z, high] of [[188, 740.5, -385.5, 149.4], [188, 726.5, -386.5, 146.3], [188, 760.5, -390.5, 146.3], [188, 744.5, -376.5, 131.3], [188, 755.5, -379.5, 147], [321, 700.5, -345.5, 137.4], [321, 712.5, -346.5, 139.3], [1141, 765.5, -437.5, 150.1], [1141, 776.5, -445.5, 144.2], [1141, 759.5, -434.5, 146], [1238, 735.5, -450.5, 148.7], [1238, 742.5, -452.5, 148.3], [2924, 693.5, -431.5, 145.6], [3012, 779.5, -475.5, 146.7], [3012, 772.5, -470.5, 143.7], [1822, 689.5, -396.5, 145.8], [1822, 697.5, -392.5, 143.8], [1822, 689.9, -393, 148.2], [1822, 693.6, -400.2, 149.7], [4362, 685.5, -425.5, 142.5], [5095, 655.5, -407.5, 134.2], [5646, 785.5, -426.5, 134.4], [5900, 750.5, -511.5, 135.4]] as const) {
     const y = top(no, x, z); assert.ok(Math.abs(y - high) < .8, `no. ${no} at ${x}, ${z}: ${y.toFixed(2)}, not ${high}`);
   }
 });
@@ -37,6 +37,16 @@ test('the roofs of Rua Adolfo Coelho stand as high as the laser of 2024 has them
 test('every opening seen in Rua Adolfo Coelho has its place in the wall', () => {
   const sum = (no: number) => openings(new MeshKit(), house(no), 2026).map((w) => w.floors.map((f) => f.length).join(''));
   assert.ok(sum(3810).includes('333')); assert.ok(sum(4435).includes('133')); assert.ok(sum(1559).some((v) => v === '353')); assert.ok(sum(3471).includes('44')); assert.ok(sum(3709).includes('022')); assert.ok(sum(321).filter((v) => v.endsWith('5555')).length >= 2); void rows;
+});
+
+test('the villa of no. 1822 has its door in the garden, its porch on the street and a loggia at two corners', () => {
+  // by the length of the wall: the street, the turret, the front door, the south loggia and its open end, the east side and the corner loggia. Dossier, "Ревью 3"
+  const all = openings(new MeshKit(), house(1822), 2026), wall = (l: number) => { const w = all.find((v) => Math.abs(v.l - l) < .01); assert.ok(w, `a wall of ${l} m`); return w.floors.map((f) => f.map((o) => o.pane[0]).sort().join('')); };
+  assert.deepEqual(wall(11.218), ['d', 'ccd', 'ccd']); assert.deepEqual(wall(5.675), ['', 'c', 'c']); assert.deepEqual(wall(5.1), ['', 'cd', 'cc']); assert.deepEqual(wall(13.005), ['cd', 'cd']); assert.deepEqual(wall(1.3), ['d', 'd']); assert.deepEqual(wall(15.827), ['', 'ccc', 'ccd']); assert.deepEqual(wall(2.354), ['', '', 'd']);
+});
+
+test('no volume has more storeys than its house, or its walls fall back to the windows of the town', () => {
+  for (const no of Object.keys(FLOOR).map(Number)) for (const p of plots[no].front?.profile?.parts ?? []) assert.ok((p.storeys?.length ?? 0) <= plots[no].floors, `no. ${no}: ${p.storeys?.length} storeys in a house of ${plots[no].floors}`);
 });
 
 test('the houses of Rua Adolfo Coelho build at every distance', () => {

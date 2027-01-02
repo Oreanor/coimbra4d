@@ -5,7 +5,7 @@ import { CITY } from './settings.ts';
 export const VIEWS: View[] = [
   { id: 'hill', at: [-8.427253, 40.207294], height: 70, heading: 33, tilt: -22 },
   { id: 'river', at: [-8.431282, 40.207292], height: 36, heading: 70, tilt: -10 },
-  { id: 'farBank', at: [-8.436411, 40.204492], height: 24, heading: 58, tilt: -8 },
+  { id: 'farBank', at: [-8.436423, 40.204495], height: 24, heading: 58, tilt: -8 },
   { id: 'high', at: [-8.434094, 40.201780], height: 300, heading: 38, tilt: -14 },
   { id: 'solum', at: [-8.398568, 40.201905], height: 130, heading: 288, tilt: -7 },
   { id: 'olivaisChurch', at: [-8.404539, 40.217922], height: 4, heading: 73, tilt: 9 },

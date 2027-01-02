@@ -12,7 +12,7 @@ import { shownIn } from './parts.mjs';
 import { view } from './seamsView.mjs';
 import { restore } from '#city-restore';
 
-const YEARS = [650, 1185, 1395, 1500, 1570, 1660, 1777, 1873, 1934, 2026];
+const YEARS = [650, 1185, 1395, 1500, 1570, 1660, 1777, 1873, 1934, 1960, 2026];
 const args = process.argv.slice(2), ids = args.filter((a) => !a.startsWith('--')), option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
 const look = args.includes('--look'), details = (option('detail') ?? '1,2').split(',').map(Number), least = Number(option('least') ?? 0.5);
 /** Bearings of the views, and how far down each looks. */
@@ -28,7 +28,7 @@ let base = chosen[0];
 const ground = await groundOf('public/today/dem/14', 2600), floors = new Map(), floor = (m) => { if (!floors.has(m.id)) floors.set(m.id, settled(m, ground).floor); return floors.get(m.id); };
 
 /** The land and the common houses of an epoch as baked: what hides the foot and the side of a body. */
-const PLACES = { 650: 'y650', 1185: 'kingdom', 1395: 'y1395', 1500: 'y1500', 1570: 'y1570', 1660: 'y1660', 1777: 'y1777', 1873: 'y1873', 1934: 'y1934', 2026: 'today' }, places = new Map();
+const PLACES = { 650: 'y650', 1185: 'kingdom', 1395: 'y1395', 1500: 'y1500', 1570: 'y1570', 1660: 'y1660', 1777: 'y1777', 1873: 'y1873', 1934: 'y1934', 1960: 'y1960', 2026: 'today' }, places = new Map();
 /** The houses, the records of the monuments by id and the parts of each, as the app has them after its own repairs (lib/town/unpack.ts): some move or resize a monument, some add to it. */
 function asShown(baked, year) {
   const town = { streets: [], walls: [], houses: [], ...baked, year }, { shown, parts, lost } = shownIn(all, town, restore);

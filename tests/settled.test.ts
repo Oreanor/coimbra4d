@@ -10,6 +10,8 @@ import { deckOf } from '../lib/town/ways.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { monumentCourts } from '../scripts/town/courts.mjs';
 import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
+import { planted } from '../scripts/town/plantClearance.mjs';
+import { onLineBed } from '../lib/town/monuments/mainLine.ts';
 
 // How the town of every year sits on its land, as it was built into public/ (or the folder PUB).
 type P = [number, number]; type Ground = (x: number, z: number) => number;
@@ -23,15 +25,15 @@ const planOf = (at: readonly number[], turn: number, w: number, d: number, less 
 const ringOf = (h: House) => (h.outline ?? planOf(h.at, h.turn, h.w, h.d)) as P[];
 /** What lies near a place, by squares of 20 m. */
 function near<T>(all: T[], ring: (t: T) => P[]) { const m = new Map<string, { t: T; r: P[] }[]>(); for (const t of all) { const r = ring(t), xs = r.map((p) => Math.floor(p[0] / 20)), zs = r.map((p) => Math.floor(p[1] / 20)); for (let i = Math.min(...xs); i <= Math.max(...xs); i++) for (let j = Math.min(...zs); j <= Math.max(...zs); j++) { const k = `${i}/${j}`; (m.get(k) ?? m.set(k, []).get(k)!).push({ t, r }); } } return (x: number, z: number) => m.get(`${Math.floor(x / 20)}/${Math.floor(z / 20)}`) ?? []; }
-const OPEN = /garden|sereia|yard|university-ranges|romanForumYard|Fair|cloister|court|stadium|terrace|bounds|madeGround|rubble/i;
 
 for (const { id, year, land, drawn, town } of YEARS_THERE) {
   test(`${year}: nothing grows inside a house or a building`, () => {
-    const plants = readPlants(new Uint8Array(gunzipSync(readFileSync(`${pub}${id}/plants.bin.gz`)))), houses = near(town.houses, ringOf), tall = near(town.monuments.filter((m) => !OPEN.test(m.kind + m.id + (m.look?.pad === false ? JSON.stringify(m.look) : ''))) as Monument[], (m) => (m as { outline?: P[] }).outline ?? planOf(m.at, m.turn, m.size[0], m.size[1], 1)), bad: string[] = [];
+    const plants = readPlants(new Uint8Array(gunzipSync(readFileSync(`${pub}${id}/plants.bin.gz`)))), houses = near(town.houses, ringOf), tall = near(town.monuments.filter((m) => !planted(m)) as Monument[], (m) => (m as { outline?: P[] }).outline ?? planOf(m.at, m.turn, m.size[0], m.size[1], 1)), bad: string[] = [];
     const paved = town.monuments.flatMap((m) => Array.isArray(m.paving) ? m.paving.map((ring) => ({ id: m.id, ring })) : []);
     for (let i = 0; i < plants.count; i++) {
       const x = plants.x[i], z = plants.y[i];
       if (Math.abs(x) > 3200 || Math.abs(z) > 3200) continue;
+      if (onLineBed(x, z, year)) bad.push('the bed of the railway');
       for (const { t, r } of houses(x, z)) {
         if (inside(r, x, z) && !t.courts?.rings.some(hole => inside(hole, x, z))) bad.push(`a house at ${r[0].map(Math.round)}`);
       }

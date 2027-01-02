@@ -5,6 +5,7 @@ import type { MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { dress, type Front } from './castro479.ts';
 import { boards, d, roll, w } from './flores483.ts';
 import { bars, box, planes } from './manuel512.ts';
+import { mendesYard, YARD286 } from './mendesYard.ts';
 import { onFloor } from './sameFloor.ts';
 
 // Rua Mendes dos Remédios and the lane below it, 2026: blocks of flats on a steep slope, most with storeys under the street.
@@ -150,15 +151,20 @@ const fronts=new Map<number,Front>([
     }}],
   // 286. Cream, five storeys with two of them under the street: two stacks of solid balconies, stair windows between.
   [1572645769,{parts:true,floors:[3.25,3.2,3.2,3.2,3.25],
-    rows:{0:[0,1,2,3,4].map(i=>[w(3.2,.65,1,2),w(6.2,.42,1,1.75),i===4 ? w(9,.65,.95,2) : roll(9,.65,.95,2,.4),...(i ? [w(11.9,.6,1.7,2.85)] : [door(11.9,.6,2.4,{colour:'dark'})]),w(14.7,.65,.95,2),roll(17.5,.48,1,1.75,i%2 ? 1 : .5),roll(20.5,.65,1,2,.6)])},
+    rows:{0:[0,1,2,3,4].map(i=>[w(3.2,.65,1,2),w(6.2,.42,1,1.75),i===4 ? w(9,.65,.95,2) : roll(9,.65,.95,2,.4),...(i===2 ? [door(11.9,.75,2.15,{colour:'dark'})] : []),w(14.7,.65,.95,2),roll(17.5,.48,1,1.75,i%2 ? 1 : .5),roll(20.5,.65,1,2,.6)])},
     look:{wall:'plaster',band:'limeSand',wide:.05},
     draw:({kit,side,levels,detail})=>{
       const f=side(0);
       levels.slice(2).forEach((at,i)=>{ for(const [a,b] of [[7.8,10.6],[13.2,16.2]]) tray(kit,f,a,b,at,1.2,'plaster','iron',detail);
-        // One balcony on the top floor is glazed in.
-        if(i===2) { kit.material='bronze'; for(const u of [13.2,14.17,15.13,16.1]) f.block(u,u+.1,at+.95,at+2.6,1.08,1.18); for(const v of [.95,1.6,2.5]) f.block(13.2,16.2,at+v,at+v+.1,1.08,1.18);
+        // The balcony to the right is glazed in on the top floor and beside the entrance.
+        if(i!==1) { kit.material='bronze'; for(const u of [13.2,14.17,15.13,16.1]) f.block(u,u+.1,at+.95,at+2.6,1.08,1.18); for(const v of [.95,1.6,2.5]) f.block(13.2,16.2,at+v,at+v+.1,1.08,1.18);
           kit.material='glass'; f.panel(13.25,16.15,at+1.05,at+2.5,1.13); } });
       kit.material='limeSand'; f.block(0,f.l,levels[4]+3,levels[4]+3.2,0,.55);
+      // The lights of the stair stand between the floors; the entrance is a storey and a half under the lower one, at the walk (tickets 518, 1383).
+      for(const at of [levels[2]+2.55,levels[3]+2.55]) { kit.material='glass'; f.panel(11.28,12.52,at,at+1.25,.03); kit.material='bronze';
+        for(const [a,b,c,e] of [[11.28,12.52,0,.06],[11.28,12.52,1.19,1.25],[11.28,11.34,0,1.25],[12.46,12.52,0,1.25]]) f.block(a,b,at+c,at+e,0,.06);
+        if(detail<2) { for(const u of [11.69,12.08]) f.block(u,u+.04,at,at+1.25,0,.05); f.block(11.28,12.52,at+.78,at+.82,0,.05); } }
+      mendesYard(kit,detail,1046.4+11.9,levels[2]);
     }}],
   // 634. Blue patterned tiles between white bands, seven storeys from the lane, five of them over the street; red tiles round the flat roof.
   [1770900348,{floors:[2.3,2.8,2.9,2.95,3,2.95,3.1],
@@ -411,7 +417,8 @@ export const mendes518House=(h:House):House=>{
   // 286: the block, and a broad terrace behind it, fourteen metres over the yard.
   if (h.seed===1572645769 && onFloor(h,71.05) && o.length===11) {
     const p=(u:number,v:number):P=>box(o,u,u+1,v,v+1)[0];
-    return {...h,floors:5,lidar:{eaves:87.1,ridge:90.5,parts:[
+    // Before the front lies the sunken yard (mendesYard.ts), not the slope of the coarse land.
+    return {...h,floors:5,land:h.land && [Array<number>(24).fill(YARD286.floor-71.05),...h.land.slice(1)],lidar:{eaves:87.1,ridge:90.5,parts:[
       {ring:[o[0],o[1],o[2],p(23.6,14.6),p(.3,14.6),o[10]],edges:[0,1,1,5,9,10],eaves:86.9,ridge:90.5,planes:planes(o,[[0,.53,87.15],[0,-.54,94.15]]),
         caps:[[8.5,1.4,89.7],[11.5,1.3,89.7],[15.4,2.2,90.2],[18,1.3,89.7],[16,6.9,92.7]].map(([u,v,top])=>({plane:[0,0,top] as [number,number,number],chimney:true,ring:box(o,u-.4,u+.4,v-.45,v+.45)}))},
       {ring:[o[9],o[10],p(.3,14.6),p(23.6,14.6),p(23.6,18.8),p(-3,18.8)],edges:[9,-1,-1,-1,5,8],eaves:78,ridge:78,planes:[[0,0,78]],finish:'gravel'},

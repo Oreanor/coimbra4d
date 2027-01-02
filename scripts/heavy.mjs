@@ -43,7 +43,7 @@ export function answer(kind, since, dir = folder) {
 }
 
 /** Settings that change what a test looks at. A run with one of them is nobody else's answer. */
-export const SPECIAL = ['TODAY', 'TOWN', 'TOWNS', 'SLICES', 'PUB', 'AFTER', 'LANDS', 'RELIEF', 'ALTA_GRID', 'TEST_ROOT', 'CITY_BUILD', 'NODE_ENV', 'NODE_OPTIONS',
+export const SPECIAL = ['TODAY', 'TOWN', 'TOWN1960', 'TOWN_1960', 'TOWNS', 'SLICES', 'PUB', 'AFTER', 'LANDS', 'RELIEF', 'ALTA_GRID', 'TEST_ROOT', 'CITY_BUILD', 'NODE_ENV', 'NODE_OPTIONS',
   'NEXT_PUBLIC_BASE_PATH', 'NEXT_PUBLIC_CITY_PROJECT', 'NEXT_PUBLIC_COIMBRA_MAPS', 'NEXT_PUBLIC_COIMBRA_RELIEF'];
 const REPORTER = new URL('testAnswers.mjs', import.meta.url).href;
 const TESTS = ['node', '--experimental-strip-types', '--test', '--test-concurrency={jobs}'];

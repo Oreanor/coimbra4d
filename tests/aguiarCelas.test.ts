@@ -11,7 +11,7 @@ import { YEARS } from '../lib/town/years.ts';
 const read = (file: string) => JSON.parse(readFileSync(new URL(`../data/${file}.json`, import.meta.url),'utf8'));
 const items: Monument[] = read('monuments');
 const item = (id: string) => items.find(m => m.id === id)!;
-const old = item('cruz-de-celas-old'), copy = item('cruz-de-celas'), statue = item('aguiar');
+const old = item('cruz-de-celas-old'), tram = item('cruz-de-celas-1956'), copy = item('cruz-de-celas'), statue = item('aguiar');
 
 function draw(m: Monument, year: number, detail: Detail = 0) {
   const kit = new MeshKit();
@@ -20,12 +20,13 @@ function draw(m: Monument, year: number, detail: Detail = 0) {
 }
 
 test('the two crosses mark one site in consecutive snapshots, Aguiar arrives after 1873', () => {
-  const city = { streets: [], quarters: [], walls: [], monuments: [old,copy,statue] };
+  const city = { streets: [], quarters: [], walls: [], monuments: [old,tram,copy,statue] };
   for (const {year} of YEARS) {
     const ids = cityIn(city,year).monuments.map(m=>m.id);
-    assert.deepEqual(ids,year<1623 ? [] : year<1913 ? [old.id] : [year===1934 ? old.id : copy.id,statue.id]);
+    assert.deepEqual(ids,year<1623 ? [] : year<1913 ? [old.id] : [year===1934 ? old.id : year===1960 ? tram.id : copy.id,statue.id]); // (1960: the copy between the tracks of the tram, year-1960/stops.md, ticket 1215)
   }
   assert.equal(old.site,copy.site);
+  assert.equal(tram.site,copy.site);
   assert.equal(old.trust,'guess');
   assert.ok(read('cards/cruz-de-celas').of.includes(old.id));
   assert.ok(read('cards/monumento-joaquim-antonio-de-aguiar').of.includes(statue.id));

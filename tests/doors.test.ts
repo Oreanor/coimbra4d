@@ -33,6 +33,12 @@ test('doors known from a photograph stay doors on a slope, and go down to the pa
 
 const ROOT = process.env.TOWNS ?? new URL('../public', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 const off = (x: number, z: number, a: P, b: P) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); };
+// doorways() gives the doors of the rule. A house drawn by a module of its own has other ones, so what hangs must be a leaf that is drawn: 42 of 77 were not (2.1.2027).
+const leafDrawn = (h: House, year: number, ground: Parameters<typeof buildHouse>[4], d: { x: number; y: number; z: number }) => {
+  const kit = new MeshKit(); buildHouse(kit, h, year, 0, ground);
+  for (const [name, g] of kit.finish()) { if (!/door|dark|glass|leaf|timber|shutter/i.test(name)) continue; const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (Math.hypot(p.getX(i) - d.x, p.getZ(i) - d.z) < 1 && Math.abs(p.getY(i) - d.y) < 0.35) return true; }
+  return false;
+};
 for (const { id, year } of YEARS) {
   const has = existsSync(`${ROOT}/${id}/town.json.gz`) && existsSync(`${ROOT}/${id}/dem/14`);
   test(`no door of ${year} hangs in the air, and no steps shut a street`, { skip: !has }, async () => {
@@ -40,7 +46,7 @@ for (const { id, year } of YEARS) {
     const hang: string[] = [], steep: string[] = [], shut: string[] = []; let doors = 0;
     for (const h of town.houses) for (const d of doorways(new MeshKit(), h, year, ground)) {
       doors++; const drop = d.y - drawn(d.x, d.z), where = `${h.at.map((v) => v.toFixed(0))}: ${drop.toFixed(1)} m`;
-      if (!d.steps) { if (drop > 0.95) hang.push(where); continue; }
+      if (!d.steps) { if (drop > 0.95 && leafDrawn(h, year, ground, d)) hang.push(where); continue; }
       // (where another house stands against the front there is nothing to go down to, nor anybody to see it)
       if (d.steps.rest > 0.45 && (h.room ?? 9) >= 0.3) steep.push(where);
       if (drop > 0.35) { let near = Infinity, width = 0; for (const s of ways) for (let i = 1; i < s.line.length; i++) { const v = off(d.x - d.out[0] * 0.5, d.z - d.out[1] * 0.5, s.line[i - 1], s.line[i]); if (v < near) { near = v; width = s.width; } } if (near < width / 2 + 1.5 && d.steps.out > near + 0.1) shut.push(where); }

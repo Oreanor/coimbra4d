@@ -24,7 +24,7 @@ const byPriority=(a,b)=>rank[priority(a)]-rank[priority(b)]||Number(!!b.first)-N
 const parentOf=t=>tickets.find(p=>p.id===t.parent);
 const childrenOf=(t,list=tickets)=>list.filter(c=>c.parent===t.id);
 const family=(t,list=tickets)=>[t,...childrenOf(t,list).flatMap(c=>family(c,list))];
-// Counters take only the tickets where the work is done, not the ones that organise it.
+// Progress takes only the tickets where the work is done, not the ones that organise it. A board lane counts all its cards.
 const leaves=list=>list.filter(t=>!tickets.some(c=>c.parent===t.id));
 const progress=list=>{
   const own=leaves(list), dropped=own.filter(t=>t.state===3).length;
@@ -199,7 +199,7 @@ function drawBoard(){
   // Cancelled tickets stay off the board until the status filter asks for them.
   columns=order.filter(i=>i!==3||$('ticketState').value==='3').map(i=>({state:i,list:rows.filter(t=>t.state===i)}));
   lanes.innerHTML=columns.map(({state,list},i)=>
-    '<div class="lane"><h3>'+dot(state)+names[state]+'<small>'+leaves(list).length+'</small></h3><div class="ticketList">'+
+    '<div class="lane"><h3>'+dot(state)+names[state]+'<small>'+list.length+'</small></h3><div class="ticketList">'+
       (cards(list.slice(0,Math.max(portion,before[i]?.shown||0)))||'<p class="empty">Нет задач</p>')+'</div></div>').join('');
   before.forEach(({top},i)=>{if(lanes.children[i])lanes.children[i].lastElementChild.scrollTop=top});
 }

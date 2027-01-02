@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { frameOf, MeshKit } from '../lib/town/build.ts';
 import { inRing } from '../src/geometry/planar.ts';
+import { footOf } from '../scripts/town/widths.mjs';
 import { toLngLat } from '../lib/town/coordinates.ts';
 import { Solids } from '../lib/town/solids.ts';
 import { unpack } from '../lib/town/unpack.ts';
@@ -110,9 +111,13 @@ test('Militares replaces the two generated plots, with an open gallery and a cle
     assert.equal(it.site, 'militares');
     assert.equal(it.outline?.length, 4);
     assert.equal(t.houses.length, t.houseEvidence?.length);
-    assert.ok(!t.houses.some(h => h.seed === 1576089662 || h.seed === 592126287));
-    // the plot of 1500 stands till the town plan of 1934, which draws one house over it (place 519, ticket 1073)
-    if (id !== 'y1934') assert.ok(t.houses.some(h => h.seed === 1284855956));
+    // no plot is left under the wing, by place: their seeds changed when the plots after 1500 were laid out anew (ticket 1383)
+    for (const [x, z] of [[190, 171], [190, 164], [198, 170]]) {
+      assert.ok(inRing(x, z, it.outline!), `${x}, ${z} is of the wing`);
+      assert.ok(!t.houses.some(h => inRing(x, z, footOf(h))), `${id}: a house at ${x}, ${z}`);
+    }
+    // the narrow plot beside it stands till the town plan of 1934, which draws one house over it (place 519, ticket 1073)
+    if (id !== 'y1934') assert.ok(t.houses.some(h => inRing(190, 176, footOf(h))), 'the plot beside the wing');
     else assert.ok(t.houses.some(h => h.outline && inRing(190.5, 176.6, h.outline)), 'the house of place 519');
     const solids = new Solids(t), matrix = frameOf(it.at, it.turn, it.floor);
     const hits = (x: number, z: number, y = 5.2) => {
@@ -125,8 +130,13 @@ test('Militares replaces the two generated plots, with an open gallery and a cle
       assert.equal(hits(0, z), true);
     }
     assert.equal(hits(-4.3, -11.25), true);
-    for (let z = 159; z <= 172; z++)
-      assert.equal(solids.blocked(toLngLat(185 + (173 - z) * 2 / 41, z), 105, flat), false, id + ' Rua dos Militares ' + z);
+    // along the street of that year: the town plan of 1934 has it some 6 m further west, with the house of place 519 on the line of before (ticket 1383)
+    const way = t.streets.filter(w => w.id?.startsWith('rua-dos-militares'));
+    assert.equal(way.length, 1, id + ': one Rua dos Militares');
+    for (let z = 159; z <= 172; z++) {
+      const k = way[0].line.findIndex((p, i, l) => i > 0 && l[i - 1][1] <= z && p[1] >= z), [[ax, az], [bx, bz]] = way[0].line.slice(k - 1, k + 1);
+      assert.equal(solids.blocked(toLngLat(ax + (bx - ax) * (z - az) / (bz - az), z), 105, flat), false, id + ' Rua dos Militares ' + z);
+    }
     for (const detail of [0, 1, 2] as const) {
       const kit = new MeshKit();
       MONUMENTS[it.kind](kit, it, () => 3, detail, t.year);

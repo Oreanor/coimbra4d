@@ -5,6 +5,7 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument, Street } from '../lib/town/city.ts';
 import { LOUREIRO as PLACES } from '../lib/town/monuments/loureiroPlaces.ts';
 import { arcoPequeno } from '../lib/town/monuments/arcoPequeno.ts';
+import { MANUELINE_GATE } from '../lib/town/monuments/mondego.ts';
 import { PLACES_TEXT } from '../lib/town/placeTexts.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { bounds } from './solid.ts';
@@ -44,6 +45,8 @@ test('one can walk through every arch: nothing of it stands in the way under its
     }
   }
 });
+
+test('the side exit of the bridge tower stands on the roadway of the bridge', () => { assert.equal(town.find((m) => m.id === 'bridge-gate')!.floor, MANUELINE_GATE.deck); });
 
 test('the street of every arch goes through its opening, in every year it stands', () => {
   const STREET: Record<string, RegExp> = { 'arco-pequeno-1227': /^arco-de-almedina/, 'arco-pequeno-houses': /^arco-de-almedina/, 'arco-pequeno-merlons': /^arco-de-almedina/, 'arco-pequeno': /^arco-de-almedina/, 'dona-filipa-arch': /^rua-dos-coutinhos/, 'deao-velho-arch': /^rua-dos-coutinhos/, 'ivo-arch': /^rua-do-arco-do-ivo/, 'cruzes-arch': /^beco-das-cruzes/, 'bridge-gate': /^ponte-manuelina/ };

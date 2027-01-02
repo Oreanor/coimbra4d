@@ -86,6 +86,8 @@ export function coimbraPaving({ kind, width, id = '', from }: Pick<Street, 'kind
   if (id === 'praca-da-republica-faixa') return { way: 'settsDark', side, walk: 'marble', kerb: 'stone' };
   // asphalt from wall to wall, neither pavements nor lines: panoramas z_sBNR4FdFR0Xwso-MECzw and P41wz6DEY68JFoCpwn_mxg of June 2026 (ticket 692)
   if (id === 'rua-de-dom-joao-2' && year >= 2000) return { way: 'asphalt' };
+  // its pavements differ from side to side and are strips of their own; north of the travessa the asphalt meets the walls on the west: panoramas culdxxWor9_awx4b_whCvw and txEy8nnN1P0ZO1iOrTUqlQ of March 2022 (ticket 1373)
+  if (/^rua-do-milagre-das-rosas(-3)?$/.test(id) && year >= 2000) return { way: 'asphalt' };
   // pale earth along the park: orthophotograph of 2025, panorama of June 2026
   if (id === 'passeio-parque-navarro') return { way: 'gravel' };
   if (id === 'arcos-do-jardim') return { way: 'cobbles' };
@@ -106,7 +108,7 @@ export function coimbraPaving({ kind, width, id = '', from }: Pick<Street, 'kind
 
 const pedestrian = /^(passeio|escadas|cemiterio)-/;
 /** Seen on panoramas: what most streets round them are laid with does not count. */
-const STONE_TODAY = /^rua-(alexandre-herculano|venancio-rodrigues)$/, SEEN_TODAY = /^rua-(alexandre-herculano|venancio-rodrigues|do-arco-da-traicao-2000)$/;
+const STONE_TODAY = /^rua-(alexandre-herculano|venancio-rodrigues)$/, SEEN_TODAY = /^rua-(alexandre-herculano|venancio-rodrigues|do-arco-da-traicao-2000|do-milagre-das-rosas(-3)?)$/;
 const reserved = /^(linha-|metrobus-|rua-larga$|rua-de-sao-bento$)/;
 
 export function coimbraSurfaces(year: number, quarters: Town['quarters']) {
@@ -135,6 +137,9 @@ export function coimbraSurfaces(year: number, quarters: Town['quarters']) {
         };
         if (within(core) || ((p.way === 'gravel' || w.kind === 'lane') && within(inner))) map.set(w, settsOf(p));
       }
+      // A piece of a street that is a track only by the general rule goes on with the setts of its other pieces.
+      const whole = (w: Street) => w.id.replace(/-\d{1,2}$/, ''), set = new Set(run.filter(w => map.get(w)!.way === 'cobbles').map(whole));
+      for (const w of run) if (!w.paving && map.get(w)!.way === 'earth' && map.get(w)!.middle === 'gravel' && set.has(whole(w))) map.set(w, { way: 'cobbles' });
       return;
     }
     const votes = new Map<string, number>();

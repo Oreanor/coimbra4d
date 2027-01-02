@@ -27,7 +27,7 @@ test('the long house of 1960 keeps the roof of the laser without its dormers, an
   assert.ok(a.n > b.n && b.n > c.n && a.n < 6000, `${a.n} ${b.n} ${c.n}`); assert.ok(a.names.has('limePrimrose') && !a.names.has('yellow'));
 });
 test('the years before and after keep their own fronts', () => {
-  for (const year of [1934, 2026]) { assert.ok(look('portagem-tourism', tourismHouse, year, 0).names.has('pink')); assert.ok(look('navarro-yellow-house', navarroHouse, year, 0).names.has(year === 1934 ? 'yellow' : 'limeFaint')); }
+  for (const year of [1934, 2026]) { assert.ok(look('portagem-tourism', tourismHouse, year, 0).names.has(year === 1934 ? 'pink' : 'limeBlush') /* the paint of 2026 by the street views, ticket 1372 */); assert.ok(look('navarro-yellow-house', navarroHouse, year, 0).names.has(year === 1934 ? 'yellow' : 'limeFaint')); }
 });
 test('the pavement of the avenue lies under the floors, and 1934 keeps its quay', () => {
   const [X, Z] = PORTAGEM_BOX, P = 7.296808, at = (x: number, z: number, year = 1960) => { const u = (x - X) / P, v = (z - Z) / P, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, n = (p: number, q: number) => portagemGround(X + p * P, Z + q * P, 30, year); return a + b < 1 ? n(i, j) * (1 - a - b) + n(i + 1, j) * a + n(i, j + 1) * b : n(i + 1, j + 1) * (a + b - 1) + n(i, j + 1) * (1 - a) + n(i + 1, j) * (1 - b); };

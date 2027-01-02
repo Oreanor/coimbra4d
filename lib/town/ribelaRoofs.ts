@@ -1,3 +1,4 @@
+import { frontMoved, roofMoved } from './sameHouse.ts';
 import type { House } from './city.ts';
 
 // Roofs of Rua de Saragoça and Avenida Sá da Bandeira off the laser of 2024: slopes fitted to the cells of 1 x 1 m of each house, 2026.
@@ -116,5 +117,6 @@ const roofs:Record<number,{at:readonly [number,number,number];lidar:NonNullable<
 export const ribelaRoofSeeds=Object.keys(roofs).map(Number);
 export const ribelaRoof=(h:House):House=>{
   const own=roofs[h.seed], o=h.outline;
-  return !own || !o || h.front || o.length!==own.at[0] || Math.hypot(o[0][0]-own.at[1],o[0][1]-own.at[2])>.2 ? h : {...h,lidar:own.lidar};
+  const moved=own && !h.front && frontMoved(o,own.at);
+  return moved ? {...h,lidar:roofMoved(own.lidar,moved)} : h;
 };

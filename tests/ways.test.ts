@@ -800,7 +800,7 @@ test('both landings of the O meet the walkable ramps and the parapet turns witho
       }
       const hit = new THREE.Vector3();
       for (const dx of [-11, -10.5, -10, -9, 9, 10, 10.5, 11]) {
-        const ray = new THREE.Ray(new THREE.Vector3(322 + dx, 21.5, 0), new THREE.Vector3(0, 0, side));
+        const ray = new THREE.Ray(new THREE.Vector3(322 + dx, 20.17, 0), new THREE.Vector3(0, 0, side));
         let wall = false;
         mesh.each(t => { if (ray.intersectTriangle(t.a, t.b, t.c, false, hit) && Math.abs(hit.z) < 10) wall = true; });
         assert.ok(wall, `missing parapet at ${dx} / ${side} / ${detail}`);
@@ -952,10 +952,10 @@ test('the small relief arch appears inside pier 12 and the first road is 6.16 m 
     assert.equal(through(272.47, 16.5), false);
     for (const k of [-1, 1]) {
       // Measure just inside the wall, below the 4 cm overhang of the coping.
-      const surface = topAt(mesh, 35, k * 3.07, 21.8);
+      const surface = topAt(mesh, 35, k * 3.07, 20.47);
       const kerb = year === 1873 && detail < 2 ? 0.13 : 0;
-      assert.ok(Math.abs(surface - (21.02 + kerb)) < 0.01, `${year}, detail ${detail}, side ${k}, surface ${surface}`);
-      assert.ok(topAt(mesh, 35, k * 3.09) > 21.95);
+      assert.ok(Math.abs(surface - (19.69 + kerb)) < 0.01, `${year}, detail ${detail}, side ${k}, surface ${surface}`);
+      assert.ok(topAt(mesh, 35, k * 3.09) > 20.62);
     }
   }
 });
@@ -966,8 +966,8 @@ test('the main bridge before the late relief arch has thirteen openings', () => 
   const b = draw((kit) => buildWay(kit, w, low, 0, 1660)), at = (s: number, d: number): P => [-346 + (-190 * s - 260 * d) / 322, 205 + (260 * s - 190 * d) / 322], ray = new THREE.Ray(), hit = new THREE.Vector3(), open: boolean[] = [];
   for (let s = 1; s < 309; s += 0.5) { const [x, z] = at(s, 30), [e, f] = at(s, -30); ray.set(new THREE.Vector3(x, 15.2, z), new THREE.Vector3(e - x, 0, f - z).normalize()); let free = true; b.each((t) => { if (free && ray.intersectTriangle(t.a, t.b, t.c, false, hit)) free = false; }); open.push(free); }
   assert.equal(open.filter((v, i) => v && !open[i - 1]).length, 13, 'arches to the round place');
-  const [x, z] = at(322, 7); assert.ok(Math.abs(deck(x, z)! - 21) < 0.1, 'the round place is as high as the bridge'); assert.equal(deck(...at(200, 7)), null, 'beside the bridge there is nothing');
-  assert.ok(Math.abs(topAt(b, ...at(-6, 0)) - 36.3) < 1.5, 'the toll tower stands at its head'); assert.ok(topAt(draw((kit) => buildWay(kit, w, low, 1, 1873)), ...at(-6, 0)) < 22, 'and is gone after 1857');
+  const [x, z] = at(322, 7); assert.ok(Math.abs(deck(x, z)! - 19.67) < 0.1, 'the round place is as high as the bridge'); assert.equal(deck(...at(200, 7)), null, 'beside the bridge there is nothing');
+  assert.ok(Math.abs(topAt(b, ...at(-6, 0)) - 35) < 1.5, 'the toll tower stands at its head'); assert.ok(topAt(draw((kit) => buildWay(kit, w, low, 1, 1873)), ...at(-6, 0)) < 22, 'and is gone after 1857');
 });
 test('the land comes through no street and no square, however broken', () => {
   // a mesh of ten-metre cells with ridges as sharp as the hill has

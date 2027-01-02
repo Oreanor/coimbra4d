@@ -31,6 +31,8 @@ export const keyOf = (d: number, i: number, j: number) => `${d}/${i}/${j}`;
 
 /** How far from its line a wall or a way is drawn, m. A bridge goes on over the land until the land has come up to it (ways.ts, levelSpan). */
 const ASIDE = 14, ONWARD = 300;
+/** What Rua da Sofia carries of the tram beyond its own ends in 1960 (monuments/tram1960.ts): the branch to the shed, and the wires by the town hall. */
+const TO_SHED_1960: readonly P[] = [[-650, -575], [-640.5, -568.1], [-603.7, -600.8]], HALL_1960: P = [-208.67, -281.43];
 /** a line is walked in steps of so many metres to see which squares it goes through */
 const PACE = 20;
 
@@ -68,7 +70,10 @@ export function plotsOf(town: TownData): Map<string, Plot> {
   for (const way of town.streets) {
     // The convent enclosure is drawn with the avenue, but extends into the next square.
     const line = town.year === 1873 && way.id === 'alameda-do-jardim-botanico-1790'
-      ? [...way.line, ...santaAnaTrace.slice(2), ...santaAnaCourt] : way.line;
+      ? [...way.line, ...santaAnaTrace.slice(2), ...santaAnaCourt]
+      // The tram of 1960 goes on past both ends of Rua da Sofia, which has its wires, and past Praça 8 de Maio.
+      : town.year === 1960 && way.id === 'rua-da-sofia' ? [...TO_SHED_1960, ...way.line, HALL_1960]
+      : town.year === 1960 && way.id === 'praca-8-de-maio' ? [...way.line, HALL_1960] : way.line;
     along(line, way.kind === 'bridge' ? ONWARD : way.width / 2 + ASIDE, way.kind === 'square' || way.kind === 'bridge');
   }
   return plots;

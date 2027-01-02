@@ -181,6 +181,22 @@ export const YEAR_TEXT: Record<string, { name: Text; note: Text; story: { when: 
       },
     },
   },
+  y1960: {
+    name: { en: 'Coimbra, 1960', pt: 'Coimbra, 1960', ru: 'Коимбра, 1960 год' },
+    note: {
+      en: 'The centre is known from the town plan of 1960 and from photographs of the time. There is no plan of the outskirts: their streets are dated by the houses along them, which is a guess.',
+      pt: 'O centro conhece-se pela planta da cidade de 1960 e por fotografias da época. Dos arredores não há planta: as ruas são datadas pelas casas que as ladeiam, o que é uma suposição.',
+      ru: 'Центр известен по плану города 1960 года и по фотографиям тех лет. Плана окраин нет: годы улиц там взяты по домам вдоль них, это догадка.',
+    },
+    story: {
+      when: { en: '1934 to 1960', pt: '1934 a 1960', ru: '1934–1960 годы' },
+      text: {
+        en: 'From 1943 the state pulled down more than two hundred buildings of the upper town, old colleges and the church of São Pedro among them, and is building the University City in their place. The faculties of Letters and Medicine and the library already stand. In 1954 a concrete bridge replaced the iron one. Trams and trolleybuses run through the town.',
+        pt: 'A partir de 1943, o Estado demoliu mais de duzentos edifícios da Alta, entre eles antigos colégios e a igreja de São Pedro, e constrói no seu lugar a Cidade Universitária. As faculdades de Letras e de Medicina e a biblioteca já estão de pé. Em 1954, uma ponte de betão substituiu a de ferro. Na cidade circulam elétricos e troleicarros.',
+        ru: 'С 1943 года государство снесло больше двухсот зданий верхнего города, в том числе старые коллегии и церковь Сан-Педру, и строит на их месте университетский город. Филологический факультет, медицинский и библиотека уже стоят. В 1954 году железный мост сменили бетонным. По городу ходят трамваи и троллейбусы.',
+      },
+    },
+  },
   today: {
     name: { en: 'Coimbra today', pt: 'Coimbra hoje', ru: 'Коимбра сегодня' },
     note: {
@@ -189,11 +205,11 @@ export const YEAR_TEXT: Record<string, { name: Text; note: Text; story: { when: 
       ru: 'Улицы и контуры домов взяты из OpenStreetMap, рельеф из современных съёмок. Главные здания сделаны по планам и фотографиям. Обычные дома стоят на своих местах, но фасады у них упрощены.',
     },
     story: {
-      when: { en: '1934 to today', pt: '1934 até hoje', ru: 'С 1934 года до наших дней' },
+      when: { en: '1960 to today', pt: '1960 até hoje', ru: 'С 1960 года до наших дней' },
       text: {
-        en: 'From 1943 the state pulled down more than two hundred buildings of the upper town, old colleges and the church of São Pedro among them, to build the University City. The ruins of Santa Clara were dug out of the silt. Since 2013 the University and the Rua da Sofia have been World Heritage.',
-        pt: 'A partir de 1943, o Estado demoliu mais de duzentos edifícios da Alta, entre eles antigos colégios e a igreja de São Pedro, para construir a Cidade Universitária. As ruínas de Santa Clara foram desenterradas do lodo. Desde 2013, a Universidade e a Rua da Sofia são Património Mundial.',
-        ru: 'С 1943 года государство снесло больше двухсот зданий верхнего города, в том числе старые коллегии и церковь Сан-Педру, чтобы построить университетский город. Развалины Санта-Клары откопали из ила. С 2013 года университет и улица Руа-да-София входят в список Всемирного наследия.',
+        en: 'The University City was finished with the buildings of mathematics in 1969 and of physics in 1975. The last trams ran in January 1980. New bridges came in 1981, 2004 and 2006. The ruins of Santa Clara were dug out of the silt. Since 2013 the University and the Rua da Sofia have been World Heritage.',
+        pt: 'A Cidade Universitária ficou completa com os edifícios da Matemática, em 1969, e da Física, em 1975. Os últimos elétricos circularam em janeiro de 1980. Vieram novas pontes em 1981, 2004 e 2006. As ruínas de Santa Clara foram desenterradas do lodo. Desde 2013, a Universidade e a Rua da Sofia são Património Mundial.',
+        ru: 'Университетский город достроили: корпус математики открыли в 1969 году, физики в 1975-м. Последние трамваи прошли в январе 1980 года. Новые мосты появились в 1981, 2004 и 2006 годах. Развалины Санта-Клары откопали из ила. С 2013 года университет и улица Руа-да-София входят в список Всемирного наследия.',
       },
     },
   },
@@ -288,6 +304,14 @@ export const SHEET_NOTE: Record<string, { name: Text; made: Text }> = {
       en: 'Drawn for the app from the same data as the scene. It follows the town plan of 1934 by José Baptista Lopes, Cecílio da Costa’s plan of 1893, and a survey of the upper town’s plots made in 1942, before they were cleared.',
       pt: 'Desenhado para a aplicação a partir dos mesmos dados da cena. Segue a planta da cidade de 1934, de José Baptista Lopes, a de Cecílio da Costa, de 1893, e um levantamento dos lotes da Alta feito em 1942, antes das demolições.',
       ru: 'Нарисована для приложения по тем же данным, что и сцена. В основе план города 1934 года Жозе Баптишты Лопеша, план Сесилиу да Кошты 1893 года и съёмка участков верхнего города, сделанная в 1942 году перед сносом.',
+    },
+  },
+  y1960: {
+    name: OWN,
+    made: {
+      en: 'Drawn for the app from the same data as the scene. The centre follows a town plan of 1960, the left bank and the quays two air photographs of the 1950s. The outskirts are today’s streets and houses without those built later.',
+      pt: 'Desenhado para a aplicação a partir dos mesmos dados da cena. O centro segue uma planta da cidade de 1960; a margem esquerda e os cais, duas fotografias aéreas da década de 1950. Os arredores são as ruas e casas de hoje, sem as construídas depois.',
+      ru: 'Нарисована для приложения по тем же данным, что и сцена. Центр сделан по плану города 1960 года, левый берег и набережные по двум аэроснимкам 1950-х. На окраинах нынешние улицы и дома без тех, что построены позже.',
     },
   },
   today: {

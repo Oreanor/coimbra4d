@@ -1,3 +1,4 @@
+import { frontMoved, roofMoved } from './sameHouse.ts';
 import type { House } from './city.ts';
 import type { Look } from './houses.ts';
 import * as THREE from 'three';
@@ -355,8 +356,8 @@ export const almeida604House=(h:House):House=>{
   if(h.front || !o) return h;
   if(h.seed===652892203 && o.length===9) return almeida604House({...h,...round(h,o)});
   // 2067: the outline takes in a strip of the forecourt. The laser, the orthophoto and the Street View have its wall in one plane with its twin.
-  if(h.seed===1160737588 && Math.hypot(o[0][0]-495.7,o[0][1]+412.8)<.1) return almeida604House({...h,outline:[[496.266,-415.442],[507.254,-412.512],...o.slice(2)]});
-  const lidar=own && o.length===own.at[0] && Math.hypot(o[0][0]-own.at[1],o[0][1]-own.at[2])<.2 ? own.lidar : h.lidar, floors=fronts.get(h.seed)?.floors;
+  if(h.seed===1160737588 && o[0][0]!==496.266) return almeida604House({...h,outline:[[496.266,-415.442],[507.254,-412.512],...o.slice(2)]});
+  const moved=own && frontMoved(o,own.at), lidar=moved ? roofMoved(own.lidar,moved) : h.lidar, floors=fronts.get(h.seed)?.floors;
   return lidar && floors ? {...h,lidar:{...lidar,openingEaves:h.floor+floors.reduce((t,v)=>t+v,0)}} : lidar===h.lidar ? h : {...h,lidar};
 };
 /** Fronts with a slab or a cove of their own for eaves. */

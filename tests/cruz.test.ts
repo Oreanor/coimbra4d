@@ -45,11 +45,13 @@ test('every kind is used, whole, and cheap enough', () => {
 });
 test('it reaches into the ground and keeps to its outline and its height', () => {
   // what stands out before the front on purpose: the landing of Graça, the chapel and the passage of the queen's houses
+  // and the sacristy of the Carmo, measured, which stands out of the width of its front on the side of the lane (ticket 1338)
+  const beside = (m: Monument) => m.id === 'carmo-church' ? 1.1 : 0;
   const front: Record<string, number> = { graca: 4.2, queensPalace: 7.4, queensHospice: 5.5, saoJoaoCruz: 4, dominicanHead: 6, plainRange: 5 };
   each((m, year, detail, t, land) => {
     const [w, d, h] = m.size, [x0, x1] = bounds(t, 0), [y0, y1] = bounds(t, 1), [z0, z1] = bounds(t, 2), out = front[String(m.look?.front ?? '')] ?? front[m.kind] ?? 3;
     if (y0 > -0.3) return `its foot is at ${y0.toFixed(2)}`; if (y1 > h + 3.2) return `${y1.toFixed(1)} high of ${h}`;
-    const side = land === 'flat' ? 1.6 : 4.5; if (x0 < -w / 2 - side || x1 > w / 2 + side || z0 < -d - 1.6 || z1 > out + (land === 'flat' ? 0 : 3)) return `x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`;
+    const side = land === 'flat' ? 1.6 : 4.5; if (x0 < -w / 2 - side || x1 > w / 2 + side + beside(m) || z0 < -d - 1.6 || z1 > out + (land === 'flat' ? 0 : 3)) return `x ${x0.toFixed(1)} … ${x1.toFixed(1)}, z ${z0.toFixed(1)} … ${z1.toFixed(1)} of ${w} × ${d}`;
   });
 });
 test('nobody looks into a building from outside', () => {
@@ -58,9 +60,10 @@ test('nobody looks into a building from outside', () => {
 });
 test('what a building is, year by year', () => {
   const at = (ids: string[], year: number) => ids.filter((id) => by(id) && stands(by(id), year));
+  // (1934 and the map of 1960 both show the garage)
   const saints = ['sao-domingos-begun', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos', 'sao-domingos-friary'];
-  assert.deepEqual(YEARS.map(({ year }) => at(saints, year).join('+')), ['', '', '', '', '', '', 'sao-domingos-begun+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos']);
-  const sick = ['enfermaria-de-santa-cruz-first', 'enfermaria-de-santa-cruz']; assert.deepEqual(YEARS.map(({ year }) => at(sick, year).length), [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]);
+  assert.deepEqual(YEARS.map(({ year }) => at(saints, year).join('+')), ['', '', '', '', '', '', 'sao-domingos-begun+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head+sao-domingos-friary', 'sao-domingos-head', 'sao-domingos-garage', 'sao-domingos-garage', 'sao-domingos']);
+  const sick = ['enfermaria-de-santa-cruz-first', 'enfermaria-de-santa-cruz']; assert.deepEqual(YEARS.map(({ year }) => at(sick, year).length), [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]);
   for (const [id, years] of [['paco-da-rainha', [1395, 1500]], ['hospicio-da-rainha', [1395, 1500]], ['sao-francisco-ponte-church', [1395, 1500, 1570]]] as const) assert.deepEqual(YEARS.filter(({ year }) => stands(by(id), year)).map(({ year }) => year), years, id);
 });
 test('one building keeps its place and its floor through its looks', () => {

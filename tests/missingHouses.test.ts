@@ -6,16 +6,16 @@ import { todayOutlines } from '../scripts/town/seen.mjs';
 type Plot = { ring: [number, number][]; m: [number, number]; floors: number; front?: { profile: { eaves: number; ridge: number } } };
 const fresh = () => { const plots: Plot[] = []; missingHouses(plots); return plots; };
 
-test('four houses of today are added behind the list, and only once', () => {
+test('eight houses of today are added behind the list, and only once', () => {
   const plots = fresh();
-  assert.equal(plots.length, 4);
+  assert.equal(plots.length, 8); // four of ticket 474, four blocks of flats of ticket 1278
   missingHouses(plots);
-  assert.equal(plots.length, 4, 'a second run finds them there');
+  assert.equal(plots.length, 8, 'a second run finds them there');
 });
 
 test('their rings run the way of the map and keep to the measured size', () => {
   const size = (r: [number, number][]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
-  assert.deepEqual(fresh().map(o => Math.round(size(o.ring))), [-145, -81, -96, -23]);
+  assert.deepEqual(fresh().map(o => Math.round(size(o.ring))), [-290, -397, -332, -561, -145, -81, -96, -23]);
 });
 
 test('an outline that is not the known one is left alone', () => {

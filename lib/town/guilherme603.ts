@@ -7,6 +7,7 @@ import { poly, rails } from './bandeira540.ts';
 import { door, fenced, leaves, long, made, pane, post, wall, type Run } from './melo616.ts';
 import { bridge, coat, FRENCH, gateOn, rear, shut, tray, TWO, win } from './nicolau594.ts';
 import { inset, plan } from './surveyKit.ts';
+import { BLUE_YARD } from './gableYard.ts';
 
 // Rua Guilherme Gomes Fernandes: 21 houses, 2026 (ticket 603). Pairs of houses behind garden walls on the west side, a block of flats with a yard for cars, villas under the street on the east side.
 // Panoramas of June and September 2026, orthophoto of 2025, DGT heights of 2024. What was seen from where: sites/coimbra-timeline/dossiers/today/rua-guilherme-gomes-fernandes/README.md
@@ -57,7 +58,7 @@ export function guilherme603House(h: House): House {
   /** Rises like a wall at a distance from an edge. */
   const at = (e: number, d: number, y: number) => over(e, y - STEEP * d, STEEP);
   const floor = FLOORS[h.seed] ?? h.floor, up = (v: number) => Math.round((v + h.floor - floor) * 100) / 100, land0 = h.land?.map(v => Array.isArray(v) ? v.map(up) : up(v)) as House['land'];
-  const first = (v: unknown) => Array.isArray(v) ? v[0] : v, land = land0 && (RECESS[h.seed] || h.seed === BLOCK ? [first(land0[0]), first(land0[0]), first(land0[0]), ...land0.slice(1)] : h.seed === PERGOLA ? [...land0.slice(0, 4), first(land0[0]), first(land0[0])] : land0) as House['land'];
+  const first = (v: unknown) => Array.isArray(v) ? v[0] : v, land = land0 && (RECESS[h.seed] || h.seed === BLOCK ? (d => [d, d, d, ...land0.slice(1)])(h.seed === BLUE ? Math.round((BLUE_YARD.floor - floor) * 100) / 100 : first(land0[0])) : h.seed === PERGOLA ? [...land0.slice(0, 4), first(land0[0]), first(land0[0])] : land0) as House['land'];
   const roof = (eaves: number, ridge: number, sets: RoofPlane[][], more: Partial<CompoundRoof> = {}): House['lidar'] => { let n = 0; return { eaves, ridge, compound: { slopes: sets.flat(), groups: sets.map(s => s.map(() => n++)), ...more } }; };
   const own = (floors: number, lidar: House['lidar']): House => ({ ...h, outline: r, floor, floors, ...(land && { land }), eaves: undefined, lidar });
   /** A chimney, or the head of the stairs, at metres along the front and behind it. */
@@ -415,6 +416,9 @@ function blue(h: House): Front {
       coat(kit, f, 'limeTan', 0, L, 80, 83, holes, .05); b.block(0, R, 80, 83, 0, .05); kit.material = 'limeTan'; s.block(0, s.l, 80, 82.9, 0, .05); kit.material = W; f.slab(L - .8, L - .72, 83, 92.9, 0, .1);
       // The picture of tiles by the balcony of the ground floor: a town under a pale sky, seen only as colours
       kit.material = 'azulejoUmber'; b.block(at(8.15), at(9.2), 85, 85.75, 0, .04); kit.material = 'azulejoSky'; b.block(at(8.2), at(9.15), 85.4, 85.7, .04, .05); kit.material = 'azulejoStraw'; b.block(at(8.35), at(8.95), 85.15, 85.5, .05, .06);
+      // The yard under the pavement: its floor, the wall that holds the walk up, the two ends (gableYard.ts).
+      const [n0, s0, s1, n1] = BLUE_YARD.ring, y0 = BLUE_YARD.floor, up = new THREE.Vector3(0, 1, 0), V = (p: readonly number[], y: number) => new THREE.Vector3(p[0], y, p[1]), held = (p: readonly number[], q: readonly number[], a: number, e: number) => { kit.material = 'limeAsh'; kit.quad(V(p, y0 - .2), V(q, y0 - .2), V(q, e), V(p, a), new THREE.Vector3((n0[0] + s1[0]) / 2 - (p[0] + q[0]) / 2, 0, (n0[1] + s1[1]) / 2 - (p[1] + q[1]) / 2).normalize()); };
+      kit.material = 'paving'; kit.quad(V(n0, y0), V(s0, y0), V(s1, y0), V(n1, y0), up); held(n0, s0, 83.1, 82.5); held(s0, s1, 82.6, 82.3); held(n1, n0, 82.2, 83.1);
       const run: Run = { kit, detail, back: c }, A: P = [-252.2, -695.8], B: P = [-249.9, -686.7], C: P = [-249.5, -685.2], E: P = [-248.5, -682], WW = W; looped(run, A, B, [83, 82.4], [83.95, 83.45], WW, .42, 'iron', 'limeSmoke'); post(run, B, 82.2, 84, 'limeAsh', .18); leaves(run, B, C, 82.6, 83.9, 82.7, 'iron'); post(run, C, 82.1, 84, 'limeAsh', .18); leaves(run, C, E, 82.4, 83.75, 82.5, 'iron'); post(run, E, 82, 83.9, 'limeAsh', .18); bridge(run, [-249.7, -685.9], b.point(R - .4, D + 1.1), .6, 82.6, 83.2, 'limeDark', 'iron');
     } });
 }

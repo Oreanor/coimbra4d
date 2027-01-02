@@ -1,3 +1,4 @@
+import { almeida566Roofs } from '../lib/town/almeida566Roofs.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,13 +18,17 @@ import { misericordia598Seeds } from '../lib/town/misericordia598.ts';
 import { conchada582Seeds } from '../lib/town/conchada582.ts';
 import { henriques621Seeds } from '../lib/town/henriques621.ts';
 import { monteiro612Seeds } from '../lib/town/monteiro612.ts';
+import { augusto581Seeds } from '../lib/town/augusto581.ts';
+import { figueira572Seeds } from '../lib/town/figueira572.ts';
+import { padreMelo580Seeds } from '../lib/town/padreMelo580.ts';
 import { crestCollector, referenceRidge, compareRidge } from '../sites/coimbra-timeline/review/ridges.mjs';
 
 const pub = process.env.PUB ?? fileURLToPath(new URL('../public/', import.meta.url));
 const town: Town = JSON.parse(gunzipSync(readFileSync(pub+'/today/town.json.gz')).toString());
-const fitted = town.houses.filter(h=>h.lidar?.planes || h.lidar?.parts?.some(w=>w.planes));
+// (Rua António José de Almeida: its module lays measured roofs of its own over these, tests/almeida566.test.ts)
+const fitted = town.houses.filter(h=>!almeida566Roofs[h.seed] && (h.lidar?.planes || h.lidar?.parts?.some(w=>w.planes)));
 /** Streets whose modules stand measured volumes in place of the fitted slopes. */
-const resurveyed = new Set([...pita563Seeds,...conchada557Seeds,...misericordia598Seeds,...conchada582Seeds,...henriques621Seeds,...monteiro612Seeds]);
+const resurveyed = new Set([...pita563Seeds,...conchada557Seeds,...misericordia598Seeds,...conchada582Seeds,...henriques621Seeds,...monteiro612Seeds,...augusto581Seeds,...figueira572Seeds,...padreMelo580Seeds]);
 const ring: P[] = [[101,-64],[101,-50],[121,-50],[121,-64]];
 // .4x + .1z = 6 - .3x - .075z, with x,z relative to the first vertex.
 const slopes: RoofPlane[] = [[.4,.1,28],[-.3,-.075,34]];

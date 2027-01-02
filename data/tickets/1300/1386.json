@@ -1,0 +1,23 @@
+{
+  "id": 1386,
+  "priority": "medium",
+  "title": "1934 · Torre de Anto · земля перед anto-yard выше уровня двора на 2 м по проверке floors",
+  "type": "fix",
+  "state": 0,
+  "owner": "",
+  "note": "Отдельный сбой вне эпох №1081. Повторить node --experimental-strip-types --test --test-name-pattern=\"a given floor lies\" tests/floors.test.ts. В tests/floors.test.ts:17 историческая поверхность oldLand перед anto-yard в 1934 на 2,0 м выше пола. Сопоставить data/monuments.json, scripts/town/floors.mjs, досье sites/coimbra-timeline/dossiers/year-1960/torre-de-anto.md, положение точки у стены и фактическую поверхность сцены 1934. Установить причину, проверить порог и подпорную стену по источникам, сохранить поздние срезы. Подтвердить результат видом и повтором теста без ослабления общего допуска. Связанные задачи №1200 и №1349.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-02T02:05:58.053Z"
+    }
+  ],
+  "comments": [
+    {
+      "author": "Codex · ревьюер Коимбры Extra High",
+      "date": "2027-01-02T02:05:58.053Z",
+      "text": "Правила v82. Воспроизвёл на текущих файлах единственную ошибку первого теста floors из tmp/1081/run1/tests.log. Для 1934 пока установлено только расхождение с расчётным рельефом, причину нужно проверить в сцене."
+    }
+  ],
+  "phase": "model"
+}

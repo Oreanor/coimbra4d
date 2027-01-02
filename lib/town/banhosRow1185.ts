@@ -41,8 +41,8 @@ function house(kit: MeshKit, ground: Ground, at: P, turn: number, w: number, d: 
   for (const { side, doors } of fronts) for (const u of doors) {
     const f = side * (D + 0.03), out = way(0, side), sill = Math.max(ground(...q(u - 0.5, side * (D + 0.1))), ground(...q(u + 0.5, side * (D + 0.1)))) + 0.05, hole = (a: number, b: number, y0: number, y1: number, leaf: string) => { kit.material = leaf; kit.quad(p(a, f, y0), p(b, f, y0), p(b, f, y1), p(a, f, y1), out); };
     hole(u - 0.5, u + 0.5, sill, sill + 1.9, 'timber'); kit.material = 'timberWorn'; kit.beam(p(u - 0.72, side * D, sill + 1.99), p(u + 0.72, side * D, sill + 1.99), 0.18, 0.14, out, [true, true]);
-    if (!detail) { const a = u > 0 ? -1.7 : 1.15; hole(u + a, u + a + 0.5, sill + 1.1, sill + 1.65, 'shutter'); }
-    if (floors > 1) for (const c of [-0.95, 0.85]) hole(u + c - 0.34, u + c + 0.34, high + 3.05, high + 3.95, 'shutter');
+    if (!detail) { const a = u > 0 ? -1.7 : 1.15; hole(u + a, u + a + 0.5, sill + 1.1, sill + 1.65, 'timberWorn'); }
+    if (floors > 1) for (const c of [-0.95, 0.85]) hole(u + c - 0.34, u + c + 0.34, high + 3.05, high + 3.95, 'timberWorn');
   }
 }
 export function banhosRow(kit: MeshKit, ground: Ground, move: (p: P) => P, detail: Detail) {

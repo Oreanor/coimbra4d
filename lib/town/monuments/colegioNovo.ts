@@ -94,6 +94,10 @@ function wall(f: Facade, s0: number, s1: number, y0: number, y1: number, all: re
 }
 /** Where a wall ends in the ground. */
 function footOn(f: Facade, len: number, land: Ground, most = 0) { let low = most; for (let i = 0; i <= 8; i++) for (const d of [0.1, 0.9]) { const p = f.at(len * i / 8, 0, d); low = Math.min(low, land(p.x, p.z)); } return low - 1; }
+/** An upright strip on a wall whose ends are out of sight: its front and its two sides, or one of them. */
+function strip(f: Facade, s0: number, s1: number, y0: number, y1: number, d: number, left = true, right = true) {
+  f.panel(s0, s1, y0, y1, d); for (const [s, n] of [[s0, -1], [s1, 1]] as const) if (n < 0 ? left : right) f.kit.quad(f.at(s, y0, 0), f.at(s, y1, 0), f.at(s, y1, d), f.at(s, y0, d), f.at(s + n, 0, 0).sub(f.at(s, 0, 0)));
+}
 /** The cornice of a wall; `a` and `b`: how far it goes round its ends. */
 function cornice(f: Facade, s0: number, s1: number, y: number, detail: Detail, a = 0, b = 0) {
   if (detail === 2) return;
@@ -322,7 +326,13 @@ function middlePart(kit: MeshKit, ground: Ground, detail: Detail, now: ReturnTyp
   slope(kit, [a, d, L], [b, d, L], q3, q2, [C1, 34.5, 11.6], [C1, 31.2, 10.6]); slope(kit, [a, d, L], [a, c, L], [C1, THIN, 10.6], [C1, 31.2, 10.6]); slope(kit, [a, c, L], [b, c, L], [JOG, 10.1, 10.05], [JOG, THIN, 10.6], [C1, THIN, 10.6]);
   slope(kit, [b, c, L], [JOG, 10.1, 10.05], [JOG, c, 10.05]); slope(kit, [b, c, L], [53.2, c, 11.6], q3, [b, d, L]);
   // the north range over what lies lower beyond it
-  const O = run(kit, [NO, DEEP], [PLAN.NW[0], PLAN.NW[1]]); kit.material = 'white'; O.f.panel(0, O.len, FLOOR - 0.6, LOW, 0); cornice(O.f, 0, O.len, LOW, detail);
+  const O = run(kit, [NO, DEEP], [PLAN.NW[0], PLAN.NW[1]]);
+  if (now.rebuilt) { kit.material = 'white'; O.f.panel(0, O.len, FLOOR - 0.6, LOW, 0); cornice(O.f, 0, O.len, LOW, detail); return; }
+  // Before the works that ended in 1985 its end wall looked over the kitchen's roof: a small casement right under thin eaves, a pipe from the gutter, the stone corner of the range
+  // (the photograph of 1973 by its solved camera, good to 0.15 m; ticket 1305). GUESSED: the sill, which the roof hides, and that it was so before 1973. How the wall looks today is not known.
+  const v = (at: number) => at - DEEP; wall(O.f, 0, O.len, FLOOR - 0.6, LOW, detail < 2 ? [{ s: v(32.15), y: 7.3, t: 8.8, w: 0.43, frame: 0.1, bars: [2, 1] }] : [], detail);
+  if (detail < 2) { kit.material = STONE; ledge(O.f, 0, O.len, LOW - 0.24, LOW, 0.42, detail); strip(O.f, O.len - 0.65, O.len, 6.2, LOW - 0.24, 0.1); }
+  if (detail === 0) { kit.material = 'white'; O.f.panel(v(31.72), v(32.58), 8.3, 8.37, -0.21); kit.material = 'lead'; strip(O.f, v(35.25), v(35.35), 6.5, LOW - 0.24, 0.12); }
 }
 /** `point`: the deep length of the street wing, its slanting end, and what lay low in the wedge behind it. */
 function pointPart(kit: MeshKit, ground: Ground, detail: Detail, now: ReturnType<typeof state>) {
@@ -339,29 +349,40 @@ function pointPart(kit: MeshKit, ground: Ground, detail: Detail, now: ReturnType
   crest(kit, [55, 6.2, 17], [82.3, 6.2, 17], detail); crest(kit, [93, -E, H], [82.3, 6.2, 17], detail); crest(kit, [84.8, DEEP + E, H], [82.3, 6.2, 17], detail);
   // ---- the wedge ----
   const A = run(kit, PLAN.N1, PLAN.N2), B = run(kit, PLAN.N2, PLAN.N3), D = run(kit, PLAN.N3, PLAN.NW), deep = Math.min(...[A, B, D].map(({ f, len }) => footOn(f, len, ground, -2))), a = (u: number) => (85 - u) / 7.8 * A.len, b = (u: number) => (77.2 - u) / 10.3 * B.len, c = (u: number) => (66.9 - u) / 7.2 * D.len;
-  const kitchen = [...holes([74.8, 72, 69.3, 67.7].map(b), 0.6, 4.1, 0.5, { bars: [2, 5] })], stores = [...holes([65.3, 63.6, 62, 60.6].map(c), 2.5, 3.7, 0.42), ...holes([65.3, 63.6, 62, 60.6].map(c), -0.75, 0.35, 0.42)], room = [...holes([79.4, 83.2].map(a), 4.1, 5.4, 0.45)];
+  const newKitchen = [...holes([74.8, 72, 69.3, 67.7].map(b), 0.6, 4.1, 0.5, { bars: [2, 5] })], newStores = [...holes([65.3, 63.6, 62, 60.6].map(c), 2.5, 3.7, 0.42), ...holes([65.3, 63.6, 62, 60.6].map(c), -0.75, 0.35, 0.42)], newRoom = [...holes([79.4, 83.2].map(a), 4.1, 5.4, 0.45)];
   if (now.rebuilt) { // a flat roof over all of it since the works that ended in 1985
-    const top = TERRACE + 0.35; wall(A.f, 0, A.len, deep, top, room, detail, ground); wall(B.f, 0, B.len, deep, top, kitchen, detail, ground); wall(D.f, 0, D.len, deep, top, stores, detail, ground);
+    const top = TERRACE + 0.35; wall(A.f, 0, A.len, deep, top, newRoom, detail, ground); wall(B.f, 0, B.len, deep, top, newKitchen, detail, ground); wall(D.f, 0, D.len, deep, top, newStores, detail, ground);
     kit.material = 'paving'; poly(kit, [[NO, DEEP, TERRACE], [84.4, DEEP, TERRACE], PLAN.N1, PLAN.N2, PLAN.N3, [NO, 37.5, TERRACE]].map(([u, v]) => [u, v, TERRACE] as const));
     for (const { f, len } of [A, B, D]) { kit.material = STONE; if (detail < 2) f.block(0, len, top, top + 0.12, -0.3, 0.08); else kit.quad(f.at(0, top, 0), f.at(len, top, 0), f.at(len, top + 0.12, -0.3), f.at(0, top + 0.12, -0.3), UP); kit.material = 'white'; kit.quad(f.at(0, TERRACE, -0.3), f.at(len, TERRACE, -0.3), f.at(len, top + 0.12, -0.3), f.at(0, top + 0.12, -0.3), f.out.clone().negate()); }
     return;
   }
-  // Before: the kitchen under a low hipped roof round its great chimney, a lean-to behind a raised party wall, the higher room by the point under its own hips, a service court
-  // between them and the wing. Roofs and the chimney's place: town plan of 1934, 1:1000; heights, windows and both chimneys: dashed on the front of 1977, photograph of 1973.
-  const K = 6.4, R = 10.8, m = 75.2, mv = 24.95, y = 8.75, top = [65.6, 26] as const, P0 = [70.7, 20.3] as const, P1 = [72.6, 27.2] as const;
-  const old = { room: [...holes([81.4, 79.5].map(a), 7.6, 9.9, 0.45), ...holes([81.4, 79.5].map(a), 4.1, 6.1, 0.45), ...holes([82.5, 80.3].map(a), 1.2, 3.2, 0.45)], kitchen: [...holes([73.4].map(b), 2.6, 4.1, 0.5), ...holes([71.4, 68.2].map(b), 0.4, 4.2, 0.5, { rail: true }), ...holes([71.4].map(b), -1.9, -0.5, 0.45, { bars: [2, 2] })], stores: [...holes([65.5].map(c), 0.4, 4.2, 0.5, { rail: true }), ...holes([62.5].map(c), 2.6, 4.2, 0.5)] };
-  wall(A.f, 0, A.len, deep, R, old.room, detail, ground); wall(B.f, 0, b(m), deep, R, [], detail); wall(B.f, b(m), B.len, deep, K, old.kitchen, detail, ground); wall(D.f, 0, D.len, deep, K, old.stores, detail, ground);
-  const M = run(kit, [m, mv], [m, DEEP]), Q = run(kit, [NO, 20.3], [m, 20.3]), q = P0[0] - NO; kit.material = 'white'; M.f.panel(0, M.len, FLOOR - 0.6, R, 0); wall(Q.f, 0, q, FLOOR - 0.6, K, holes([3, 7.8], 1.6, 3.4, 0.5), detail); wall(Q.f, q, Q.len, FLOOR - 0.6, y, holes([12.6], 1.6, 3.4, 0.5), detail);
-  if (detail < 2) { kit.material = STONE; for (const [f, s0, s1, t] of [[A.f, 0, A.len, R], [B.f, 0, b(m), R], [B.f, b(m), B.len, K], [D.f, 0, D.len, K], [Q.f, 0, q, K], [Q.f, q, Q.len, y], [M.f, 0, M.len, R]] as const) ledge(f, s0, s1, t - 0.25, t, 0.3, detail); }
-  const k = K - 0.02, r = R - 0.02, T = [...top, y + 0.1] as const, G = [NO, 31.7, 7] as const, N = [67.1, 32.5, k] as const, C = [P1[0] - 0.1, 27.5, k] as const, F = [NO, 37.8, k] as const, S = [80, 16.8, 12.4] as const, N2 = [77.4, 23.5, r] as const;
-  for (const t of [[[NO, 20, k], [P0[0], 20, k], T], [[P0[0], 20, k], C, T], [C, N, T], [N, F, T], [F, G, T], [G, [NO, 20, k], T]] as const) slope(kit, ...(t as readonly (readonly [number, number, number])[]));
-  slope(kit, [m, 20, y], [P0[0], 20, y], C, [m, 25.35, k]);
-  for (const t of [[[m, DEEP, r], [84.4, DEEP, r], S], [[84.4, DEEP, r], [85.2, 11.9, r], N2, S], [N2, [m, 25.3, r], S], [[m, 25.3, r], [m, DEEP, r], S]] as const) slope(kit, ...(t as readonly (readonly [number, number, number])[]));
-  if (detail < 2) { const W = run(kit, P0, P1), lo = k - 0.2, h = (s: number) => y + 0.4 - (y - K) * s / W.len; // the party wall, seen over both roofs
-    for (const [d, n] of [[0.17, 1], [-0.17, -1]] as const) { kit.material = 'white'; kit.quad(W.f.at(0, lo, d), W.f.at(W.len, lo, d), W.f.at(W.len, h(W.len), d), W.f.at(0, h(0), d), W.f.out.clone().multiplyScalar(n)); }
-    kit.material = STONE; kit.quad(W.f.at(0, h(0), 0.17), W.f.at(W.len, h(W.len), 0.17), W.f.at(W.len, h(W.len), -0.17), W.f.at(0, h(0), -0.17), UP);
-    for (const [e, n] of [[0, 1], [W.len, -1]] as const) { const o = W.f.at(e + n, 0, 0).sub(W.f.at(e, 0, 0)).negate(); kit.material = 'white'; kit.quad(W.f.at(e, lo, 0.17), W.f.at(e, lo, -0.17), W.f.at(e, h(e), -0.17), W.f.at(e, h(e), 0.17), o); } }
-  stack(kit, top[0], top[1], 0.98, 0.7, 8, 12.2, 13.3, detail, false); stack(kit, 73.5, 21.2, 0.42, 0.4, 7.9, 12.8, 13.3, detail, true);
+  // Before: the kitchen with its great chimney and a service court between it and the wing; a raised party wall; beyond it the same roof rises to the higher room by the point. That room ends short of the
+  // bend of the front: its gable stands along the college, from the front at u 78.7 in to 75.2, and the stone corner of the building comes after it, under the kitchen's eaves. All three sources have it so:
+  // the town plan of 1934, 1:1000; dashed on the front of 1977 (scale by six windows that still stand); the photograph of 1973, whose camera was solved on 25 points. Heights over the kitchen's eaves are the photograph's,
+  // 0.7 m over the dashed lines (ticket 1305, dossiers/novo-brief.md). GUESSED: the side to the court, and that all of it was so before 1934.
+  const K = 6.4, R = 11.6, m = 75.2, END = [78.68, 20.98] as const, v = END[1], Y = 8.75, P0 = [70.7, 20.3] as const, P1 = [72.6, 27.2] as const, e = a(END[0]), k = K - 0.02, r = R - 0.02;
+  const room = [...holes([82.44, 80.47].map(a), 8.6, 10.7, 0.45), ...holes([82.44, 80.47].map(a), 4.7, 6.6, 0.45), ...(detail < 2 ? holes([83.63, 81.35].map(a), 1.2, 3.2, 0.45) : [])], long = { rail: true } as const;
+  const kitchen = [...holes([74.65].map(b), 2.5, 4.13, 0.5), ...holes([72.58, 69.33].map(b), 0.4, 4.2, 0.5, long), ...(detail < 2 ? holes([72.58].map(b), -2.1, -0.5, 0.45, { bars: [2, 2] }) : [])], stores = [...holes([66.2].map(c), 0.4, 4.2, 0.5, long), ...holes([63.63].map(c), 2.6, 4.2, 0.5)];
+  wall(A.f, 0, e, deep, R, room, detail, ground); wall(A.f, e, A.len, deep, K, [], detail); wall(B.f, 0, B.len, deep, K, kitchen, detail, ground); wall(D.f, 0, D.len, deep, K, stores, detail, ground);
+  const M = run(kit, [m, v], [m, DEEP]), Q = run(kit, [NO, 20.3], [m, 20.3]), G = run(kit, END, [m, v]), q = P0[0] - NO, peak = [76.5, v, 13.5] as const; kit.material = 'white';
+  M.f.panel(0, M.len, FLOOR - 0.6, R, 0); kit.fan([[0, K - 0.6], [G.len, K - 0.6], [G.len, R], [END[0] - peak[0], peak[2]], [0, R]].map(([s, h]) => G.f.at(s, h, 0)), G.f.out);
+  const court = (...at: number[]) => detail < 2 ? holes(at, 1.6, 3.4, 0.5, { bars: [2, 2] }) : []; wall(Q.f, 0, q, FLOOR - 0.6, K, court(3, 7.8), detail); wall(Q.f, q, Q.len, FLOOR - 0.6, Y, court(12.6), detail);
+  if (detail < 2) {
+    kit.material = STONE; for (const [f, s0, s1, t] of [[A.f, 0, e, R], [A.f, e, A.len, K], [B.f, 0, B.len, K], [D.f, 0, D.len, K], [Q.f, 0, q, K], [Q.f, q, Q.len, Y], [M.f, 0, M.len, R]] as const) ledge(f, s0, s1, t - 0.25, t, 0.3, detail);
+    // the corner of the building, a string under the long windows, another between the floors of the room
+    kit.material = STONE; A.f.block(a(78), A.len, 0.36, K - 0.25, 0, 0.14); A.f.block(0, e, 7.28, 7.43, 0, 0.1); for (const [f, s0, s1] of [[A.f, a(78), A.len], [B.f, 0, B.len], [D.f, 0, D.len]] as const) f.block(s0, s1, 0.16, 0.36, 0, 0.1);
+    strip(D.f, D.len - 0.8, D.len, deep, K - 0.25, 0.12, detail > 0); if (detail === 0) { kit.material = 'lead'; strip(D.f, D.len - 0.9, D.len - 0.8, deep, K - 0.25, 0.12, true, false); } // the corner of the west range, at which the kitchen ends, and its pipe (1973)
+  }
+  // the roofs: one ridge from the gable to the great chimney; it sweeps up where it meets the gable
+  type Spot = readonly [number, number, number]; const T: Spot = [65.8, 25.2, 9.6], RIDGE: Spot = [71.77, 24.2, 9.7], RIDGE1: Spot = [71.77, 24.2, 9.4], J: Spot = [m, v, 10.3], C: Spot = [72.5, 27.5, k], N: Spot = [67.1, 32.5, k], F: Spot = [NO, 37.8, k], V: Spot = [NO, 31.7, 7], O: Spot = [NO, 20, k], L: Spot = [P0[0], 20, k], S: Spot = [78.3, 15.2, peak[2]], N2: Spot = [77.35, 23.35, k], E1: Spot = [END[0] + 0.15, v, k];
+  const front: Spot = [END[0] + 0.15, v, r], far: Spot = [85.2, 11.9, r], wing: Spot = [84.4, DEEP, r], deepest: Spot = [m, DEEP, r], inner: Spot = [m, v, r];
+  for (const t of [[O, L, T], ...(detail < 2 ? [[L, RIDGE1, T], [RIDGE1, C, T]] : [[L, C, T]]), [C, N, T], [N, F, T], ...(detail < 2 ? [[F, V, T], [V, O, T]] : [[F, O, T]]), [E1, N2, J], [N2, C, RIDGE, J], [J, RIDGE, [P0[0], 20, Y], [m, 20, Y]], [front, far, S], [front, S, peak], [far, wing, S], [wing, deepest, S], [deepest, inner, peak, S]] as readonly (readonly Spot[])[]) slope(kit, ...t);
+  if (detail < 2) { // the party wall, seen over both roofs: up from the front to the ridge, down to the court
+    const W = run(kit, P0, P1), lo = k - 0.2, end = W.len - 0.6, line = [[0, Y + 0.45], [4.05, 10.35], [end, K + 0.75]] as const;
+    for (let i = 1; i < line.length; i++) { const [[s, h], [t, g]] = [line[i - 1], line[i]]; kit.material = 'white'; for (const n of [1, -1]) kit.quad(W.f.at(s, lo, 0.17 * n), W.f.at(t, lo, 0.17 * n), W.f.at(t, g, 0.17 * n), W.f.at(s, h, 0.17 * n), W.f.out.clone().multiplyScalar(n)); kit.material = STONE; kit.quad(W.f.at(s, h, 0.17), W.f.at(t, g, 0.17), W.f.at(t, g, -0.17), W.f.at(s, h, -0.17), UP); }
+    kit.material = 'white'; for (const [s, h, n] of [[0, line[0][1], 1], [end, line[2][1], -1]] as const) { const o = W.f.at(s + n, 0, 0).sub(W.f.at(s, 0, 0)).negate(); kit.quad(W.f.at(s, lo, 0.17), W.f.at(s, lo, -0.17), W.f.at(s, h, -0.17), W.f.at(s, h, 0.17), o); }
+  }
+  stack(kit, T[0], T[1], 0.98, 0.7, 8.4, 12.9, 14, detail, false); stack(kit, 74.7, 21.5, 0.46, 0.44, 8.4, 13.4, 14.1, detail, true);
   kit.material = 'paving'; poly(kit, [[NO, DEEP, FLOOR], [m, DEEP, FLOOR], [m, 20.3, FLOOR], [NO, 20.3, FLOOR]]);
 }
 /** A kitchen chimney: a shaft that draws in, half widths `a` to `b`, a crown on a ledge with a tooth at each corner, a small spire; `orb` sets a ball on it. */
@@ -431,15 +452,15 @@ function southDoor(f: Facade, u: number, ground: Ground, detail: Detail) {
   const g = -1.4; for (const s of [-1, 1]) { const q = (a: number, b: number, y0: number, y1: number, d: number) => f.block(Math.min(u + s * a, u + s * b), Math.max(u + s * a, u + s * b), y0, y1, 0, d); kit.material = STONE; q(1.07, 1.72, g, 3.95, 0.16); if (detail === 0) for (let i = 0; i < 8; i++) { const y = 0.6 + i * 0.4; q(i % 2 ? 1.16 : 1.07, i % 2 ? 1.62 : 1.8, y, y + 0.34, 0.25); } q(1.03, 1.82, g, 0.55, 0.28); }
   f.block(u - 1.72, u + 1.72, 3.72, 4.12, 0, 0.18); ledge(f, u - 1.95, u + 1.95, 4.12, 4.42, 0.42, detail);
   shaped(f, u, [[0.75, 4.42], [0.36, 4.75], [0.42, 5.2], [0.3, 5.5], [0.06, 5.75]], 0, 0.22); if (detail === 0) for (const s of [-1, 1]) ribbon(f, spiral(u + s * 1.15, 4.78, 0.34, Math.PI * 1.5, 0.8, s), 0.13, 0.2);
-  // before it a level platform from the yard of the Torre de Anto to the corner of the bell tower, three steps down round its two free sides: the laser survey of 2024 has it at 61.2 m, the lane
-  // before its east side at 60.75; so it is on two cards of the 1950s and 1960s and in the width on the measured front of 1971, 9.3 m (ticket 1200, dossiers/year-1960/torre-de-anto.md)
+  // before it a level platform from the yard of the Torre de Anto to a metre past the corner of the bell tower, three steps down round its two free sides: the laser survey of 2024 has it at 61.2 m, the lane
+  // before its east side at 60.75; so it is on two cards of the 1950s and 1960s, its far corner solved on both within a metre of the survey (ticket 1200, dossiers/year-1960/torre-de-anto.md)
   const { west, east, deep, top, rise, go } = TERRACE_1859, spots = [[west, deep], [u, deep + 3 * go], [east + 3 * go, deep + 3 * go], [east + 3 * go, 1]] as const;
   const base = Math.min(...spots.map(([s, d]) => { const p = f.at(s, 0, d); return ground(p.x, p.z); }), top - 1) - 0.5; kit.material = STONE;
   for (let i = 0; i < 4; i++) f.block(i ? west + 1.1 : west, east + i * go, i ? base : Math.min(base, top - 1.5), top - i * rise, 0, deep + i * go);
   f.block(u - 1.75, u + 1.75, top, top + 0.17, 0, 0.5);
 }
 /** The platform before the south door, along the front and off it, m; its top over the floor of the college. */
-export const TERRACE_1859 = { west: 7.25, east: 14.6, deep: 3.4, top: -0.25, rise: 0.16, go: 0.34 } as const;
+export const TERRACE_1859 = { west: 7.25, east: 15.7, deep: 3.4, top: -0.25, rise: 0.16, go: 0.34 } as const;
 /** The bell tower of 1859. */
 function bellTower(kit: MeshKit, f: Facade, foot: number, detail: Detail) {
   const s0 = 14.65, s1 = 18.9, at = (s: number, d: number): UV => { const p = f.at(s, 0, d); return [-p.z, -p.x]; }, c = [at(s0, 0.3), at(s1, 0.3), at(s1, -3.95), at(s0, -3.95)], TOP = 18.75;

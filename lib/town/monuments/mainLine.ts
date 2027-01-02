@@ -206,6 +206,16 @@ export const MAIN_LINE_KINDS: Record<string, Builder> = {
   mainLineSouth: part((kit, put, land, detail, year) => { const way = course(SOUTH); bank(kit, way, put, land, detail, () => [BED, BED]); for (const o of offsets(year)) track(kit, way, put, detail, o); wires(kit, way, put, detail, year); }),
 };
 
+/** Whether a place is on the bed of the line, where its tracks lie: nothing grows there (ticket 1383). */
+export function onLineBed(x: number, z: number, year: number) {
+  if (year < 1864) return false;
+  for (const line of [NORTH, MIDDLE, SOUTH]) for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), t = ((x - a[0]) * dx + (z - a[1]) * dz) / l / l;
+    if (t > -0.02 && t < 1.02 && Math.abs((z - a[1]) * dx - (x - a[0]) * dz) / l < BED) return true;
+  }
+  return false;
+}
+
 /** The land under the line, for the relief: never over the bed, and rising from its edges one in one and a half. `h`: as it would else be. */
 export function underLine(x: number, z: number, h: number, year: number) {
   if (year < 1864) return h;

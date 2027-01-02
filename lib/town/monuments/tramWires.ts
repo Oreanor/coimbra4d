@@ -64,12 +64,12 @@ function shoe(kit: MeshKit, [x, z]: P, y: number, r: number, high: number, detai
   const n = detail ? 5 : 10, ring = (h: number, k: number) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return v3(x + Math.cos(a) * k, y + h, z + Math.sin(a) * k); });
   kit.material = 'concrete'; kit.loft(ring(-0.4, r), ring(high * 0.75, r * 0.88)); kit.loft(ring(high * 0.75, r * 0.88), ring(high, r * 0.68), [false, true]); kit.material = paint;
 }
-/** A tall post of four steel tubes, the thickest 0.44 m across, a band of four insulators near its top (slide arquin-24625: its widths there against the men beside it). */
+/** A tall post of four steel tubes, the thickest 0.4 m across, with a sleeve and four insulators near its top (slide arquin-24625: its widths there against the man beside it). */
 function stout(kit: MeshKit, p: P, y: number, high: number, detail: Detail) {
   const [x, z] = p, n = detail ? 5 : 12, ring = (h: number, r: number) => Array.from({ length: n }, (_, i) => { const a = i * 2 * Math.PI / n; return v3(x + Math.cos(a) * r, y + h, z + Math.sin(a) * r); });
-  const rows = ([[-0.4, 0.22], [0.45, 0.21], [0.455, 0.165], [0.75, 0.15], [0.755, 0.13], [0.93, 0.12], [0.935, 0.1], [1, 0.1]] as const).map(([k, r]): [number, number] => [k < 0 ? k : k * high, r]), rough: typeof rows = [[-0.4, 0.22], [high, 0.1]];
+  const rows = ([[-0.4, 0.21], [0.45, 0.2], [0.455, 0.16], [0.71, 0.155], [0.715, 0.12], [0.865, 0.12], [0.87, 0.135], [0.93, 0.135], [0.935, 0.11], [1, 0.11]] as const).map(([k, r]): [number, number] => [k < 0 ? k : k * high, r]), rough: typeof rows = [[-0.4, 0.2], [high, 0.11]];
   kit.material = paint; const all = detail ? rough : rows; for (let i = 1; i < all.length; i++) kit.loft(ring(...all[i - 1]), ring(...all[i]), [false, i === all.length - 1]);
-  shoe(kit, p, y, 0.33, 0.4, detail); if (detail) return;
+  shoe(kit, p, y, 0.31, 0.39, detail); if (detail) return;
   kit.material = 'ironWhite'; for (const h of [0.88, 0.9, 0.92, 0.94]) for (const s of [-1, 1]) kit.box(x + s * 0.17, z, y + h * high, y + h * high + 0.1, 0.035, 0.035); kit.material = paint;
 }
 

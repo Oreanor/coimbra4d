@@ -41,7 +41,7 @@ test('before 1854 there is no stair in the middle and no iron but the bells and 
 });
 
 test('widths and heights keep to the survey of 2012 and the laser of 2024', () => {
-  const now = built(0, 2026), stone = now.filter(t => t.matter === 'stone').flatMap(t => t.p), at = (x: number, y: number) => meets(now, x, y, ['iron']);
+  const now = built(0, 2026), stone = now.filter(t => t.matter === 'limeFaint').flatMap(t => t.p), at = (x: number, y: number) => meets(now, x, y, ['iron']);
   assert.ok(Math.abs(Math.max(...stone.filter(q => q[1] > 15.3 && q[1] < 19 && q[2] > -4.9).map(q => q[0])) - H) < .2);
   for (const s of [-1, 1]) { assert.equal(at(s * 3.8, 11.5).matter === 'glass' || at(s * 3.8, 11.5).matter === 'white', true); assert.ok(at(s * 3.87, 10.4).z > .05, 'the arms'); assert.equal(at(s * TOWER + .3, 17.9).matter, 'dark', 'the bells'); }
   assert.ok(at(0, 15).z > .4, 'the cornice'); assert.ok(at(0, 8.1).z < 0 && at(0, 8.5).z >= 0, 'the crown of the arch');

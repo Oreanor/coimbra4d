@@ -1,3 +1,4 @@
+import { frontMoved } from './sameHouse.ts';
 import { type MeshKit, type V3, v3 } from '../../src/world3d/landmarks/meshKit.ts';
 import type { House } from './city.ts';
 import { ROOF_DETAILS } from './roofDetailsData.ts';
@@ -64,7 +65,7 @@ const split = (poly: V3[], [ax, az]: P, [bx, bz]: P): [V3[], V3[]] => {
  * list needs no knowledge of the way each street describes its roofs. */
 export function withRoofDetails(kit: MeshKit, h: House, detail: 0 | 1 | 2, draw: () => void, drawPanels: DrawPanels) {
   const item = ROOF_DETAILS[h.seed], first = h.outline?.[0];
-  if (!item || !first || Math.hypot(first[0] - item.at[0], first[1] - item.at[1]) > .06) return draw();
+  if (!item || !first || !frontMoved(h.outline, [h.outline!.length, item.at[0], item.at[1]])) return draw();
   const spots = [...item.lights ?? [], ...item.solar ?? [], ...item.flues ?? [], ...item.boxes ?? [], ...item.dormers ?? [], ...item.caps ?? [], ...item.lanterns ?? []].map(([x, z]): P => [x, z]);
   const faces: Face[] = [], tap = kit as unknown as Tap;
   const pits = (item.terraces ?? []).map(({ ring, floor }) => {

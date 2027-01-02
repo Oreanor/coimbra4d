@@ -3,6 +3,7 @@ import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House } from './city.ts';
+import { archAt } from './glazing.ts';
 
 /**
  * Casa dos Limas, Avenida Dias da Silva 165: designed in 1915 by Augusto Silva Pinto, stone by João Machado; the Faculty of Economics since 1975.
@@ -143,7 +144,7 @@ function dress(kit: MeshKit, f: Facade, o: Opening, kind: Kind, trim: string, de
     for (const s of leaves) for (const [a, b] of [[.15, .85], [1, 2.15]]) f.block(u + s * half / 2 - w + .1, u + s * half / 2 + w - .1, y0 + a, y0 + b, -.18, -.14);
     kit.material = 'iron'; if (kind === 'main') for (let i = -3; i <= 3; i++) bar(u + i * .2 - .012, u + i * .2 + .012, spring, spring + rise * Math.sqrt(1 - (i * .2 / half) ** 2)); return;
   }
-  kit.material = 'doorGreen'; for (const s of [-1, 1]) bar(u + s * (half - .035) - .035, u + s * (half - .035) + .035, y0, spring); bar(u - half, u + half, y0, y0 + .06);
+  kit.material = 'doorGreen'; for (const s of [-1, 1]) bar(u + s * (half - .035) - .035, u + s * (half - .035) + .035, y0, archAt(o, n, u + s * (half - .07))); bar(u - half, u + half, y0, y0 + .06); // (up to the arch itself)
   if (narrow) return;
   const lift = spring - (rise > .4 ? 0 : .35); bar(u - half, u + half, lift - .04, lift + .04, -.15);
   kit.material = 'white'; bar(u - .045, u + .045, y0 + .06, lift, -.16); for (const s of [-1, 1]) bar(u + s * (half - .1) - .03, u + s * (half - .1) + .03, y0 + .06, lift);
@@ -222,7 +223,7 @@ function mansard(kit: MeshKit, at: At, detail: Detail, trim: string, front: numb
     f.block(-.8, .8, top, top + .14, -1, .1); for (const v of [-1, 1]) kit.quad(f.at(v * .7, EAVES, 0), f.at(v * .7, top, 0), f.at(v * .7, top, -1), f.at(v * .7, EAVES, -1), f.at(v, 0, 0).sub(f.at(0, 0, 0)));
     if (detail) continue;
     f.surround(o, .14, .06, n); for (const v of [-1, 1]) { f.block(v * .72 - .1, v * .72 + .1, EAVES, EAVES + .35, 0, .12); f.block(v * .62 - .1, v * .62 + .1, top - .25, top + .05, 0, .14); }
-    kit.material = 'white'; f.block(-.035, .035, o.y0, o.spring + .15, -.16, -.1); f.block(-.42, .42, o.y0, o.y0 + .08, -.16, -.1); f.block(-.42, .42, o.spring - .33, o.spring - .27, -.16, -.1);
+    kit.material = 'white'; f.block(-.035, .035, o.y0, archAt(o, n, 0), -.16, -.1); f.block(-.42, .42, o.y0, o.y0 + .08, -.16, -.1); f.block(-.42, .42, o.spring - .33, o.spring - .27, -.16, -.1);
   }
 }
 

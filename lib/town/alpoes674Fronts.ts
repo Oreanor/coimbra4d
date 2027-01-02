@@ -165,8 +165,10 @@ const pavilion: Block = {
     const e = along(w, [971.8, 295], [971.5, 278.8]); e.put('limeSmoke', 0, e.l, 105, 117.8, -.3, 0); const Y = 117.84;
     // pale stone with dark slabs in it, from the pavement of the avenue to the house
     floor(w, 'setts', [[954.2, 270.9], [973, 270.9], [971.8, 295], [955, 296.3]], [Y, Y, Y, Y]); floor(w, 'setts', [[973, 270.9], [972, 278.8], [984.6, 277.5], [984.6, 271.2]], [Y, 117.7, 117.5, 117.4]);
-    const rim: readonly (readonly [P, number, P])[] = [[[954.2, 275], 118.18, [954.5, 275]], [[953.2, 280], 118.12, [954.6, 280]], [[952.5, 285], 118.02, [954.75, 285]], [[951.6, 289], 117.85, [954.9, 289]], [[950.8, 292.6], 117.64, [955, 292.6]]];
+    const rim: readonly (readonly [P, number, P])[] = [[[954.2, 270.9], 118.3, [956, 270.9]], [[954.2, 275], 118.18, [954.5, 275]], [[953.2, 280], 118.12, [954.6, 280]], [[952.5, 285], 118.02, [954.75, 285]], [[951.6, 289], 117.85, [954.9, 289]], [[950.8, 292.6], 117.64, [955, 292.6]]];
     for (let i = 1; i < rim.length; i++) { const [p, g, a] = rim[i - 1], [q, h, b] = rim[i]; floor(w, 'setts', [p, q, b, a], [g, h, Y, Y], .07); } floor(w, 'setts', [[950.8, 292.6], [952.6, 292.9], [955, 296.3], [955, 292.6]], [117.64, 117.64, Y, Y], .07);
+    // The land of the app lies 0.2 to 0.35 m under this edge: a kerb closes it (ticket 674, the town of 02.01.2027).
+    for (let i = 1; i < rim.length; i++) { const [p, g] = rim[i - 1], [q, h] = rim[i], v = ([x, z]: P, y: number) => w.f.out.clone().set(x, y, z); w.kit.material = 'limeSmoke'; w.kit.quad(v(p, g - 1.1), v(q, h - 1.1), v(q, h + .07), v(p, g + .07), w.f.out.clone().set(q[1] - p[1], 0, p[0] - q[0]).multiplyScalar(-1)); }
     if (w.detail < 2) for (const [x, z, len] of SLABS) { const y = Y + .05 - Math.max(0, x - 972) * .033; floor(w, 'settsDark', [[x - .3, z - len / 2], [x + .3, z - len / 2], [x + .3, z + len / 2], [x - .3, z + len / 2]], [y, y, y, y], .1); };
     // the low step at the corner of the pavement and the brown rails of tube on it
     fall(w, 'limeSmoke', undefined, [950.3, 293], [951.9, 288.2], Y - .12, Y + .06, 0, 117.2, 117.2, .25);

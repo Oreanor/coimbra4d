@@ -10,7 +10,8 @@ const up=v3(0,1,0);
 
 // 625. Each bay has its own pair of pitches. The almost flat rear plane
 // in the middle meets its neighbour high above the rear cornice.
-export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail,{wall='yellow',dormers=true,front:street0=true}={}) {
+// `right` draws the gable over the right end itself: places along it with the height of the roof's edge.
+export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail,{wall='yellow',dormers=true,front:street0=true,right}:{wall?:string;dormers?:boolean;front?:boolean;right?:(line:readonly (readonly [u:number,y:number])[])=>void}={}) {
   const [a,b,c,d]=ring, floor=23.4;
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
   const ex=(b[0]-a[0])/len,ez=(b[1]-a[1])/len;
@@ -48,6 +49,7 @@ export function yellowRoof(kit:MeshKit,ring:P[],eave:number,detail:Detail,{wall=
     for (const [j,p] of r.entries()) {
       if (j===0 && !street0) continue; // the wall to the street goes up by itself
       const q=r[(j+1)%4],line=wallProfile(slopes,r[0],p,q,roof.groups);
+      if (i===2 && j===1 && right) { right(line.map(([t,y])=>[t*Math.hypot(q[0]-p[0],q[1]-p[1]),y] as const)); kit.material=wall; continue; }
       const normal=v3(p[1]-q[1],0,q[0]-p[0]).normalize();
       for (let k=1;k<line.length;k++) {
         const [s,y]=line[k-1],[t,z]=line[k],l=mix(p,q,s),w=mix(p,q,t);

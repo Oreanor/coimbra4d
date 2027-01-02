@@ -60,7 +60,7 @@ export const squareLand = (ground: Ground): Ground => {
 export const LAMPS = [LENGTH + 7, 6.8] as const;
 /** The light of the old lamps on the bridge and at its ends: across, down and over the sea. */
 export const LIGHTS: readonly (readonly [number, number, number])[] = [-1.9, 35, 75, 115, 155, LAMPS[0]].flatMap((s) => [-1, 1].map((k) => { const t = Math.min(1, Math.max(0, s / LENGTH)), [x, z] = spot(s, k * LAMPS[1]); return [x, z, WALK + 3.48 * t * (1 - t) + 9.3] as const; }));
-const NEW_QUAY = 2021, BED = 14.5, SHALLOW = 16.9, BEFORE = 25, UP = v3(0, 1, 0);
+const NEW_QUAY = 2021, BED = 13.2, /** just under the river of about 1960 (dossiers/mondego-level.md) */ SHALLOW = 15.6, BEFORE = 25, UP = v3(0, 1, 0);
 
 /** Before the bank the roadway lies level where the relief, seven metres to a step, goes up and down by half a metre: the land is left out under it. */
 export const bridgeWayCuts: GroundCut[] = ([[1954, 2025, -12.1], [2025, 3000, -17.5]] as const).map(([from, to, s]) => ({ from, to, above: -1e4, ring: [spot(s, -5.9), spot(0.6, -5.9), spot(0.6, 5.9), spot(s, 5.9)] as [P, P, P, P] }));

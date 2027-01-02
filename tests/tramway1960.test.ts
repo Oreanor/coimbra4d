@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
-import type { P, Street } from '../lib/town/city.ts';
+import type { P, Street, Town } from '../lib/town/city.ts';
 import { spread, trainSections, tramSections } from '../lib/town/monuments/tram.ts';
 import { trainsIn, tramsIn } from '../lib/town/monuments/tram1960.ts';
 import { clearOf, FRONTS, tramWires } from '../lib/town/monuments/tramWires.ts';
 import { eased, pavingOf } from '../lib/town/paving.ts';
+import { keyOf, plotsOf, SIDE } from '../lib/town/plots.ts';
 import { pathOf } from '../lib/town/walls.ts';
 
 // The network about 1960, ticket 1103; dossier: sites/coimbra-timeline/dossiers/year-1960.md
@@ -92,4 +93,16 @@ test('the trolleybus has its two wires all the way round the lower town (Kers 20
   for (const way of drawn) for (const section of tramsIn(way, 1960)) if (section.bus) { const { line = section.line, off } = section.bus, path = pathOf(eased(line, 10)), [a, b] = [0, path.length].map((s, i): P => { const p = path.spot(s); return [p.x - p.nx * off[i], p.z - p.nz * off[i]]; }); runs.push([a, b]); }
   assert.equal(runs.length, 10);
   for (const [, [x, z]] of runs) assert.equal(runs.filter(([[a, b]]) => Math.hypot(a - x, b - z) < 0.4).length, 1, `after ${x.toFixed(1)}, ${z.toFixed(1)}`);
+});
+
+test('the squares of the map know of every track and wire a street carries, in both years', () => {
+  for (const year of [1934, 1960]) {
+    const streets = at(year), plots = plotsOf({ year, walls: [], houses: [], monuments: [], streets } as unknown as Town), side = SIDE[0];
+    streets.forEach((way, n) => { for (const section of tramsIn(way, year)) {
+      // (the wires and their posts stand up to 9 m aside of a track)
+      const path = pathOf(eased(section.line, 10));
+      for (let s = 0; s <= path.length; s += 5) for (const u of [-9, 0, 9]) { const p = path.spot(s), i = Math.floor((p.x + p.nx * u) / side), j = Math.floor((p.z + p.nz * u) / side);
+        assert.ok(plots.get(keyOf(0, i, j))?.lines.includes(n), `${year} ${way.id}: a track at ${p.x.toFixed(0)}, ${p.z.toFixed(0)} is in no square of the street`); }
+    } });
+  }
 });

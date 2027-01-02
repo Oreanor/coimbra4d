@@ -18,6 +18,7 @@ const blocks = new Map<number,Record<number,number>>([
 
 // CMC inventory, Rua Arco de Almedina 2–8, pp. 1–2. Three bays turn
 // around the corner. The second residential floor has a continuous rail.
+// On the lane the first bay stands .4 m clear of the Arco Pequeno.
 export function corner(edge:number,i:number,length:number,height:number):Hole[] {
   const side = edge === 6;
   const axes = side ? [-.86,1.8,4.46] : [-2.14,0,2.14];
@@ -29,7 +30,7 @@ export function corner(edge:number,i:number,length:number,height:number):Hole[] 
   const rail = i===2, attic = i===4;
   const span: [number,number] = side ? [-1.52,length/2] : [-length/2,3.04];
   return axes.map((u,j) => ({
-    u,half:attic ? .46 : .61,pane:'casement',frame:'stone',grid:[2,attic?1:3],
+    u,beside:side && j===0,half:attic ? .46 : .61,pane:'casement',frame:'stone',grid:[2,attic?1:3],
     y0:rail ? .04 : attic?1.18:.81,y1:Math.min(height-.85,attic?2.16:3.01),
     rise:attic?0:.36,sill:!rail,balcony:rail && j===0?'iron':undefined,rail:rail && j===0?span:undefined
   }));

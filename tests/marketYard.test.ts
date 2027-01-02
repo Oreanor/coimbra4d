@@ -4,7 +4,7 @@ import test from 'node:test';
 import { Raycaster, Vector3, Mesh, MeshBasicMaterial, DoubleSide } from 'three';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import type { Monument, P, Street } from '../lib/town/city.ts';
-import { LEVELS, PLACE, marketCuts } from '../lib/town/monuments/marketYard.ts';
+import { LEVELS, PLACE, marketCuts, marketFloors } from '../lib/town/monuments/marketYard.ts';
 import { inCut } from '../lib/town/groundCut.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 
@@ -44,6 +44,18 @@ test('where the land is left out there is a floor, a roof or the bank, and the t
     const out = (u: number, v: number) => { const [x, z] = place(u, v); return marketCuts.some((c) => inCut(c, it.at[0] - x * Math.cos(a) + z * Math.sin(a), it.at[1] - x * Math.sin(a) - z * Math.cos(a), 30, year)); };
     let n = 0; for (let u = 205; u < 1100; u += 7.3) for (let v = 252; v < 775; v += 7.1) if (out(u, v)) { n++; assert.notEqual(at(u, v).of, '', `${id}: a hole at ${u.toFixed(0)}, ${v.toFixed(0)}`); }
     assert.ok(n > 4000, `${id}: ${n}`); for (const [u, v] of [[600, 590], [700, 675], [850, 640], [1000, 700], [600, 735], [1085, 600]]) assert.ok(out(u, v), `${id}: land over the floor at ${u}, ${v}`);
+  }
+});
+test('the land is closed along the street and round the eastern corner, and one walks on the steps there', () => {
+  const ids = [['market-rows-1930', 1934], ['market-halls-1940', 1960]] as const;
+  for (const [id, year] of ids) {
+    const it = item(id), a = it.turn * Math.PI / 180, kit = new MeshKit(); MONUMENTS[it.kind](kit, it, () => 2.9, 0, it.from);
+    const ray = new Raycaster(), parts = [...kit.finish()].map(([name, g]) => { const m = new Mesh(g, new MeshBasicMaterial({ side: DoubleSide })); m.name = name; m.updateMatrixWorld(); return m; });
+    // from the yard towards the street and towards the upper entrance, a step over the floor: an edge of land 2.9 m high is not seen under
+    for (const [u, v, dx, dz, y] of [[640, 300, -1, 0, 2.2], [820, 300, -1, 0, 2.2], [1000, 340, -1, 0, 1.5], [1087, 380, 0, -1, 2.82], [1060, 428, 0, -1, 1.6]] as const) { const [x, z] = place(u, v); ray.set(new Vector3(x, y, z), new Vector3(dx, 0, dz)); ray.far = 12; assert.ok(ray.intersectObjects(parts).length, `${id}: the sky under the land from ${u}, ${v}`); }
+    const floors = marketFloors(29.4), on = (u: number, v: number) => { const [x, z] = place(u, v), p: P = [it.at[0] - x * Math.cos(a) + z * Math.sin(a), it.at[1] - x * Math.sin(a) - z * Math.cos(a)]; const f = floors.filter(({ ring }) => { let odd = false; ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; if ((q[1] > p[1]) !== (r[1] > p[1]) && p[0] < (r[0] - q[0]) * (p[1] - q[1]) / (r[1] - q[1]) + q[0]) odd = !odd; }); return odd; }).at(-1); return f && (f.slope?.(...p) ?? f.height) - 29.4; };
+    for (const [u, v, y] of [[400, 380, 0.03], [800, 380, 0.34], [1000, 380, 1.03], [1066.5, 380, 1.89], [1087, 380, 2.75], [1087, 428.5, 3.675], [1087, 480, 4.6]] as const) assert.ok(Math.abs((on(u, v) ?? -9) - y) < 0.03, `${id}: one stands ${on(u, v)?.toFixed(2)} high at ${u}, ${v}, not ${y}`);
+    assert.ok(year > it.from);
   }
 });
 test('before them stand three narrow rows and the old halls, and the slope in the west is free', () => {

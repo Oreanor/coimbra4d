@@ -36,6 +36,6 @@ test('Coimbra snapshots keep their historical folder names and order', () => {
   assert.deepEqual(SNAPSHOTS.map(s => [s.id, s.year]), [
     ['aeminium', 100], ['y650', 650], ['qulumriya', 1000], ['kingdom', 1185],
     ['y1395', 1395], ['y1500', 1500], ['y1570', 1570], ['y1660', 1660],
-    ['y1777', 1777], ['y1873', 1873], ['y1934', 1934], ['today', 2026],
+    ['y1777', 1777], ['y1873', 1873], ['y1934', 1934], ['y1960', 1960], ['today', 2026],
   ]);
 });

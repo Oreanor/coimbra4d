@@ -446,7 +446,8 @@ const fronts = new Map<number, Front>([
       1: [[w(6.1, .6, 1.2, 1.7, { grid: [2, 1], ...WHITE })], ...[0, 1, 2, 3].map(() => [w(6.1, .6, 1.1, 1.8, { grid: [2, 1], ...WHITE })])],
       2: [[3, 6.6, 10.2, 20.8, 24.4, 28].map(u => w(u, .6, 1.1, 1.7, { pane: 'plain', ...WHITE })), ...[0, 1, 2, 3].map(i => [3, 6.6, 10.2, 20.8, 24.4, 28].map((u, j) => roll(u, .7, .95, 2.15, drop(i, j), WHITE)))],
       3: [[], ...[0, 1, 2, 3].map(() => [w(6, .6, 1.1, 1.8, { grid: [2, 1], ...WHITE })])] },
-    look: { wall: 'limeSmoke', band: 'limeSmoke', wide: .16, frame: 'white' },
+    // (no storeys by the common rule under the ground floor: the foot is clad all round, and behind it stand the wings)
+    look: { wall: 'limeSmoke', band: 'limeSmoke', wide: .16, frame: 'white', lowerStoreys: 0 },
     draw: ({ kit, side, y, levels, detail }) => {
       const f = side(0), r = side(1), b = side(2), l = side(3);
       kit.material = 'limeOld'; for (const k of [0, 1, 2, 3]) clad(kit, side(k), 188407939, k, levels, y - 2, y + 2.3, .05, 'limeOld', .16);

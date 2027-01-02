@@ -27,7 +27,7 @@ function gardenRoof([x,z]:P):CompoundRoof {
     p(0,.476,85.59),p(0,-.466,88.81),p(.44,0,85.59-.44*50.4),p(-.46,0,85.5+.46*62.8),
     p(0,.414,85.67),p(0,-.415,87.36),p(8,0,85.5-8*57.8),p(-.42,0,85.3+.42*67.7),
     p(0,.358,85.08),p(0,-.311,86.505),p(8,0,85.08-8*65),
-    p(-5,0,85+5*67.7),p(.101,.44,79.23),p(.061,.458,79.78),p(.014,.432,82.55)
+    p(-5,0,85+5*67.7),p(.101,.44,79.38),p(.061,.458,79.93),p(.014,.432,82.7)
   ],groups:[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14,26],[15,16,17,18],
     [19,20,21,22],[23,24,25],[27,28,29]]};
 }
@@ -38,10 +38,10 @@ export function arcoPlot(h:House):House {
   const r=h.outline,land=h.land;
   if(h.seed!==1222987841 || !onFloor(h,84.39) || h.floors!==1 || h.front || h.streetWalls ||
       h.courts || h.lidar || !r || r.length!==10 || r[4][0]!==142 || r[5][0]!==213.1 ||
-      !land || !Array.isArray(land[4])) return h;
+      !land) return h;
   const floor=79.15,shift=(v:number)=>v+h.floor-floor;
   const terrain=land.map(v=>typeof v==='number' ? shift(v) : v.map(shift));
-  const samples=[...land[4],typeof land[5]==='number' ? land[5] : land[5][0]];
+  const samples=[land[4],typeof land[5]==='number' ? land[5] : land[5][0]].flat(); // (one number: the ground runs straight to the next corner)
   const sections=cuts.map((a,i)=>{
     const w=(cuts[i+1]??span)-a,n=Math.ceil(w/2);
     return Array.from({length:n},(_,k)=>{

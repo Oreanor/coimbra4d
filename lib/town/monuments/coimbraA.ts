@@ -96,16 +96,26 @@ function obelisk(kit: MeshKit, x: number, z: number, y: number, detail: Detail) 
 export const STEP_LAMPS = { at: [[0.35 - 6.9, 8.2], [0.35 + 6.9, 8.2]] as const, globes: 3.35, until: 1965 };
 /** A pale post with four globes of milk glass hung from scrolled arms. */
 function stepLamp(kit: MeshKit, x: number, z: number, detail: Detail) {
-  const foot = floor - 0.1, n = detail ? 4 : 9, y = STEP_LAMPS.globes;
+  const foot = floor - 0.1, n = 9, y = STEP_LAMPS.globes;
+  // (from afar a post, one thin plate for each pair of arms and eight faces to a globe)
+  if (detail) {
+    kit.material = 'stone'; turned(kit, x, z, [[0.1, foot], [0, foot + 3.9]], 3);
+    for (const [c, s] of [[1, 0], [0, 1]]) for (const side of [1, -1]) kit.quad(v3(x - c * 0.78, foot + 2.82, z - s * 0.78), v3(x + c * 0.78, foot + 2.82, z + s * 0.78), v3(x + c * 0.78, foot + 2.9, z + s * 0.78), v3(x - c * 0.78, foot + 2.9, z - s * 0.78), v3(-s * side, 0, c * side));
+    kit.material = 'white';
+    for (const [c, s] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const e of [1, -1]) for (const g of [1, -1]) for (const [h, up] of [[0.26, 1], [-0.22, -1]]) {
+      const mx = x + c * 0.78, mz = z + s * 0.78; kit.tri(v3(mx + e * 0.2, y, mz), v3(mx, y, mz + g * 0.2), v3(mx, y + h, mz), v3(e, up, g));
+    }
+    return;
+  }
   kit.material = 'stone';
-  turned(kit, x, z, detail ? [[0.1, foot], [0.05, foot + 3.5]] : [[0.17, foot], [0.17, foot + 0.12], [0.11, foot + 0.2], [0.08, foot + 0.5], [0.05, foot + 2.3], [0.085, foot + 2.38], [0.05, foot + 2.46], [0.045, foot + 3.1], [0.075, foot + 3.2], [0.02, foot + 3.34], [0.006, foot + 3.62]], n);
+  turned(kit, x, z, [[0.17, foot], [0.17, foot + 0.12], [0.11, foot + 0.2], [0.08, foot + 0.5], [0.05, foot + 2.3], [0.085, foot + 2.38], [0.05, foot + 2.46], [0.045, foot + 3.1], [0.075, foot + 3.2], [0.02, foot + 3.34], [0.006, foot + 3.62]], n);
   for (const [c, s] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    const on = (r: number, h: number) => v3(x + c * r, foot + h, z + s * r), bend = detail ? [[0, 2.5], [0.78, 2.86]] : [[0, 2.42], [0.16, 2.72], [0.38, 2.96], [0.6, 3], [0.74, 2.9], [0.78, 2.74]];
+    const on = (r: number, h: number) => v3(x + c * r, foot + h, z + s * r), bend = [[0, 2.42], [0.16, 2.72], [0.38, 2.96], [0.6, 3], [0.74, 2.9], [0.78, 2.74]];
     kit.material = 'stone';
     for (let i = 1; i < bend.length; i++) kit.beam(on(bend[i - 1][0], bend[i - 1][1]), on(bend[i][0], bend[i][1]), 0.04, 0.04, v3(-s, 0, c));
-    if (!detail) kit.beam(on(0.03, 2.9), on(0.4, 2.62), 0.025, 0.025, v3(-s, 0, c));
+    kit.beam(on(0.03, 2.9), on(0.4, 2.62), 0.025, 0.025, v3(-s, 0, c));
     kit.material = 'white';
-    turned(kit, x + c * 0.78, z + s * 0.78, detail ? [[0.05, y - 0.22], [0.2, y], [0.05, y + 0.26]] : [[0.02, y - 0.24], [0.12, y - 0.2], [0.195, y - 0.09], [0.21, y + 0.02], [0.17, y + 0.14], [0.08, y + 0.24], [0.07, y + 0.32]], n);
+    turned(kit, x + c * 0.78, z + s * 0.78, [[0.02, y - 0.24], [0.12, y - 0.2], [0.195, y - 0.09], [0.21, y + 0.02], [0.17, y + 0.14], [0.08, y + 0.24], [0.07, y + 0.32]], n);
   }
 }
 

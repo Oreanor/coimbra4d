@@ -11,30 +11,70 @@ import { boxFaces, facade, finial, footOf, front, ledge, pilaster, steps, v3, wi
  * rooms under lean-to roofs at the foot of the garden front (air photograph of 2018), drawn in the frame of the first.
  */
 const HOME = { at: [256.2, 207.5], turn: 320.4, floor: 90.5 } as const;
-const X0 = -38.9, X1 = 38.9, Z0 = -61.5, EAVES = 14.4, RIDGE = 17.8, S1 = 5.2, S2 = 9.7;
+const X0 = -38.9, X1 = 38.9, Z0 = -61.5, EAVES = 14.4, RIDGE = 17.8, S1 = 5.2, S2 = 9.1;
 /** the three bays at the south-west end of the north-west front stand 3.5 m forward of the rest: the map, Castro PDF 125, the wider bays on alta-43 */
 const STEP = 19.8, SET = -3.5;
 /** the ridges: north-west, south-east, between the courts, south-west, north-east (once there is a range) */
 const RN = -10.5, RS = -54.4, RC = -13, RW = 31.5, RE = -33;
-const BAY = -Z0 / 12, NORTH = (STEP - X0) / 14;
+/** how far the tiles stand out over the wall: 0.85 m at both corners of the side by the aqueduct (panoramas of 2026), about 1 m by the laser */
+const EDGE = 0.83;
+const BAY = -Z0 / 12;
+/**
+ * The bays of the two long fronts, from the corner between them, measured from panoramas of September 2026 (ticket 1358): thirteen on the north-west front, 4.17 m apart; on the side by the
+ * aqueduct nine, two before each pilaster and five between, a door in the second and the last but one. And the three rows of their openings, which the panoramas and the laser agree on to 0.2 m.
+ */
+const NORTH = { first: 4.5, step: 4.17, n: 13 }, EAST = [3.85, 9.6, 17.4, 23.2, 29, 34.8, 40.6, 48.4, 54.15], PIERS = [12.4, 45.6], DOORS = [1, 7];
+const GLASS = 0.65, HIGH = { ground: [1.3, 3.16], low: [0.8, 2.82], first: [6.1, 8.23], second: [10.23, 12.3] } as const;
 const YARD: Box = [-7, -47.3, 24.2, -17.5], WELL = [-2.2, STEP] as const, CHURCH = -12.4;
-const SKIN: Skin = { wall: 'white', trim: 'stoneOld', roof: 'tileOld' }, STONE = 'stoneOld';
+const SKIN: Skin = { wall: 'white', trim: 'base', roof: 'tileOld' }, STONE = 'base';
 /** What the year decides: the mouldings of the 18th century, the range in the cloister's open side (date a guess), the front freed of the church. */
 const state = (year: number) => ({ dressed: year >= 1700, closed: year >= 1880, freed: year >= 1932 });
 const cloisterOf = (closed: boolean): Box => closed ? [-27, -38.5, -19, -26.1] : [-38.1, -42.6, -19, -22];
 
 const tall = (dressed: boolean): Row[] => { const o: Partial<Row> = { frame: 0.2, bars: [2, 4], deep: true, ...(dressed ? { head: 'ledge' } : {}) }; return [window(S1 + 0.75, 2.8, 0.66, o), window(S2 + 0.75, 2.8, 0.66, o)]; };
 const small = (dressed: boolean): Row[] => { const o: Partial<Row> = { frame: 0.2, bars: [3, 3], deep: true, ...(dressed ? { head: 'ledge' } : {}) }; return [window(S1 + 1.25, 1.95, 0.6, o), window(S2 + 1.25, 1.95, 0.6, o)]; };
+const opening = ([y, t]: readonly [number, number], more: Partial<Row> = {}): Row => ({ y, t, w: GLASS, frame: 0.2, bars: [4, 6], deep: true, ...more });
+/** The stone round one window of the 18th century: a cornice on consoles, a strip at each side, a panelled apron down to the floor line. On the ground floor only a frieze, a cornice and a sill. */
+function carved(f: Facade, u: number, [y, t]: readonly [number, number], floor: number | null, detail: Detail, door = false) {
+  const { kit } = f, top = t + (floor === null ? 0.56 : 0.75), wide = floor === null ? 1.2 : floor > 7 ? 1.28 : 1.42, half = floor === null ? 0.91 : 1.08;
+  kit.material = STONE;
+  if (detail === 1) { f.panel(u - wide, u + wide, top, top + 0.26, 0.1); if (floor !== null) f.panel(u - half, u + half, floor, y - 0.1, 0.05); return; }
+  f.panel(u - half, u + half, t + 0.2, top, 0.05); f.block(u - wide, u + wide, top, top + 0.26, 0, floor === null ? 0.28 : 0.36);
+  if (floor === null) { if (!door) f.block(u - 0.98, u + 0.98, y - 0.24, y - 0.16, 0, 0.1); return; }
+  for (const s of [-1, 1]) { const a = u + s * 0.97; f.panel(a - 0.11, a + 0.11, y - 0.06, top - 0.42, 0.07); f.block(a - 0.13, a + 0.13, top - 0.42, top, 0, 0.2); }
+  f.block(u - 1.2, u + 1.2, y - 0.2, y - 0.06, 0, 0.17);
+  // the apron: a border round a panel that lies deeper
+  const [b, c] = [floor, y - 0.2]; f.panel(u - half, u + half, b, c, 0.05); f.block(u - half, u + half, b, b + 0.14, 0, 0.12); f.block(u - half, u - half + 0.24, b + 0.14, c, 0, 0.1); f.block(u + half - 0.24, u + half, b + 0.14, c, 0, 0.1);
+}
+/** One storey over another at these places along a wall: the openings as holes, plain wall between them. What is in the lowest row is said for each place. */
+function storeys(f: Facade, u0: number, u1: number, foot: number, at: readonly number[], low: (i: number) => Row, dressed: boolean, ground: Ground, detail: Detail) {
+  const up = [opening(HIGH.first), opening(HIGH.second)], order = at.map((u, i) => ({ u, i })).sort((a, b) => a.u - b.u);
+  if (detail === 2) { // far off a few dark patches over the whole of it
+    const { kit } = f; kit.material = 'white'; f.panel(u0, u1, foot, EAVES, 0); kit.material = 'glass';
+    for (const [y, t] of [HIGH.first, HIGH.second]) for (let k = 0; k < order.length; k += 2) { const a = order[k].u, b = order[Math.min(k + 1, order.length - 1)].u, m = (a + b) / 2, w = GLASS * (b > a ? 2 : 1); f.panel(m - w, m + w, y, t, 0.12); }
+    return;
+  }
+  let from = u0;
+  for (const { u, i } of order) {
+    const r = low(i), h = 1.3;
+    f.kit.material = 'white'; if (u - h > from + 1e-6) f.panel(from, u - h, foot, EAVES, 0);
+    front(f, u - h, u + h, foot, EAVES, [r, ...up], SKIN, detail, { n: 1, land: ground, cellar: false }); from = u + h;
+    if (dressed) { carved(f, u, [r.y, r.t], null, detail, !!r.back); carved(f, u, HIGH.first, S1 + 0.14, detail); carved(f, u, HIGH.second, HIGH.first[1] + 1.01, detail); }
+  }
+  f.kit.material = 'white'; if (u1 > from + 1e-6) f.panel(from, u1, foot, EAVES, 0);
+}
 const arch = (y: number, only?: Row['only']): Row => ({ y, t: 2.65, w: 1.35, rise: 1.35, frame: 0.22, bars: [4, 5], only });
 
 /** Mouldings of a front from u0 to u1: cornice, string courses, piers up its height with a pinnacle over each. */
-function dress(f: Facade, u0: number, u1: number, foot: number, dressed: boolean, piers: readonly number[], detail: Detail) {
+function dress(f: Facade, u0: number, u1: number, foot: number, dressed: boolean, piers: readonly (number | readonly [number, number])[], detail: Detail, usual = 0.42, turns: readonly [number, number] = [0, 0]) {
   const { kit } = f;
   if (detail === 2) return;
-  kit.material = STONE; ledge(f, u0, u1, EAVES - 0.4, EAVES, 0.42, detail);
+  kit.material = STONE; ledge(f, u0 - turns[0] * EDGE, u1 + turns[1] * EDGE, EAVES - 0.4, EAVES, EDGE + 0.02, detail); // `turns`: the ends where it goes round a corner
   if (!dressed) return;
   for (const y of [S1, S2]) { kit.material = STONE; f.block(u0, u1, y - 0.14, y + 0.14, 0, 0.14); }
-  for (const u of piers) { kit.material = STONE; if (detail === 1) f.panel(u - 0.42, u + 0.42, foot, EAVES - 0.4, 0.09); else f.block(u - 0.42, u + 0.42, foot, EAVES - 0.4, 0, 0.09); }
+  // under the cornice a frieze of stone down to its lowest moulding, which the windows touch
+  f.panel(u0, u1, EAVES - 1.06, EAVES - 0.4, 0.05); if (detail === 0) f.block(u0, u1, EAVES - 1.06, EAVES - 0.94, 0, 0.1);
+  for (const p of piers) { const [u, half] = typeof p === 'number' ? [p, usual] : p; kit.material = STONE; if (detail === 1) f.panel(u - half, u + half, foot, EAVES - 0.4, 0.09); else f.block(u - half, u + half, foot, EAVES - 0.4, 0, 0.09); }
 }
 /** The stone flames along the eaves: a block on the edge of the roof, an urn on it. */
 function flame(kit: MeshKit, x: number, z: number, detail: Detail) {
@@ -47,7 +87,7 @@ function flame(kit: MeshKit, x: number, z: number, detail: Detail) {
 /** One roof over all ranges: straight slopes from the eaves of the outline and of the courts up to ridges of one height. */
 function roofs(kit: MeshKit, { closed, freed }: ReturnType<typeof state>, detail: Detail) {
   // the edge of the tiles lies in the cornice: a roof has no underside, and from below one would look through it
-  const e = 0.4, i = 0.18, c = cloisterOf(closed), y = EAVES - 0.02, hip = -30.4, end = closed ? RE : hip;
+  const e = EDGE, i = 0.18, c = cloisterOf(closed), y = EAVES - 0.02, hip = -30.4, end = closed ? RE : hip;
   const lo = (x: number, z: number) => v3(x, y, z), hi = (x: number, z: number) => v3(x, RIDGE, z), q = (a: V3, b: V3, c: V3, d: V3) => kit.quad(a, b, c, d, UP);
   const [ox0, oz0, ox1, oz1] = [X0 - e, Z0 - e, X1 + e, e], back = SET + e, c0 = closed ? c[0] + i : ox0, cz0 = c[1] + i, cz1 = c[3] - i, c1 = c[2] - i, [yx0, yz0, yx1, yz1] = [YARD[0] + i, YARD[1] + i, YARD[2] - i, YARD[3] - i];
   // the ridge tiles bedded in lime
@@ -97,23 +137,24 @@ export const saoBento: Builder = (kit, _it, ground, detail, year) => {
   const now = state(year), { dressed, closed, freed } = now, foot = footOf(ground, [X0, Z0, X1, 0]), c = cloisterOf(closed);
   // ---- the north-west front ----
   const N = facade(kit, 0, SET, 0, 1), B = facade(kit, 0, 0, 0, 1), low = Math.max(foot, Math.min(-1.5, footOf(ground, [X0, SET - 1, X1, 0]))), up = tall(dressed), head = dressed ? { head: 'ledge' as const } : {};
-  const sill: Row = window(1.7, 2.6, 0.66, { frame: 0.2, bars: [2, 4], ...head }), door: Row = { y: 0.02, t: 3.5, w: 0.85, frame: 0.26, back: 'door', ...head };
+  const sill = opening(HIGH.ground), door: Row = { y: 0.02, t: 3.16, w: 0.85, frame: 0.2, back: 'door' }, places = Array.from({ length: NORTH.n }, (_, i) => X0 + NORTH.first + i * NORTH.step);
   if (freed) {
-    front(N, X0, STEP, low, EAVES, [sill, ...up], SKIN, detail, { n: 14, land: ground, cellar: false, far: 6 }); dress(N, X0, STEP, low, dressed, [X0 + 0.42], detail);
+    // (a door stands in the eleventh today; since when is not known)
+    const way = (i: number): Row => year >= 1990 && i === 10 ? { ...door, w: 0.6, y: ground(places[i], SET + 0.6) + 0.03 } : sill;
+    storeys(N, X0, STEP, low, places, way, dressed, ground, detail); dress(N, X0, STEP, low, dressed, [X0 + 0.65], detail, 0.65, [1, 0]);
     // `front` hands the wall over between rows by height, so a door and windows beside it are drawn as strips of their own
     const w = (X1 - STEP) / 3;
-    for (const [k, r] of [sill, door, sill].entries()) front(B, STEP + k * w, STEP + (k + 1) * w, low, EAVES, [r, ...up], SKIN, detail, { n: 1, land: ground, cellar: false });
-    kit.material = STONE; steps(B, STEP + w * 1.5, 1.3, 0, ground, detail); dress(B, STEP, X1, low, dressed, [STEP + 0.42, X1 - 0.42], detail); flame(kit, STEP + 0.4, -0.1, detail);
+    storeys(B, STEP, X1, low, [0, 1, 2].map((k) => STEP + (k + 0.5) * w), (k) => k === 1 ? door : sill, dressed, ground, detail);
+    kit.material = STONE; steps(B, STEP + w * 1.5, 1.3, 0, ground, detail); dress(B, STEP, X1, low, dressed, [STEP + 0.42, X1 - 0.42], detail, 0.42, [1, 1]); flame(kit, STEP + 0.4, -0.1, detail);
     const side = facade(kit, STEP, SET / 2, -1, 0); kit.material = 'white'; side.panel(SET / 2, -SET / 2, low, EAVES, 0); dress(side, SET / 2, -SET / 2, low, dressed, [], detail);
   } else {
-    // before 1932 the church stood against it: six of the same bays beside it are free
-    const L = X0 + 6 * NORTH;
-    front(N, X0, L, low, EAVES, [sill, ...up], SKIN, detail, { n: 6, land: ground, cellar: false }); kit.material = 'white'; N.panel(L, CHURCH, low, EAVES, 0); dress(N, X0, CHURCH, low, dressed, [X0 + 0.42], detail);
+    // before 1932 the church stood against it: five of the same bays beside it are free, a sixth would touch its wall (no picture shows them)
+    storeys(N, X0, CHURCH, low, places.slice(0, 5), () => sill, dressed, ground, detail); dress(N, X0, CHURCH, low, dressed, [X0 + 0.65], detail, 0.65, [1, 0]);
     // the way into the college, between the church's front and the set-back wall: Castro PDF 125 (its height a guess)
     const G = facade(kit, CHURCH, SET / 2, -1, 0), y = Math.max(0.02, ground(CHURCH - 0.8, SET / 2) + 0.03);
-    front(G, SET / 2, -SET / 2, low, EAVES, [{ ...door, y, t: y + 3, w: 0.95 }], SKIN, detail, { n: 1, cellar: false });
+    front(G, SET / 2, -SET / 2, low, EAVES, [{ ...door, ...head, y, t: y + 3, w: 0.95 }], SKIN, detail, { n: 1, cellar: false });
     if (detail < 2) { kit.material = STONE; ledge(G, SET / 2, -SET / 2, EAVES - 0.4, EAVES, 0.3, detail); }
-    kit.material = 'white'; B.panel(CHURCH, WELL[0], low, EAVES, 0); B.panel(STEP, X1, low, EAVES, 0); dress(B, 26.1, X1, low, dressed, [X1 - 0.42], detail);
+    kit.material = 'white'; B.panel(CHURCH, WELL[0], low, EAVES, 0); B.panel(STEP, X1, low, EAVES, 0); dress(B, 26.1, X1, low, dressed, [X1 - 0.42], detail, 0.42, [0, 1]);
     // the well between church and college
     kit.material = 'white'; facade(kit, 0, RN, 0, 1).panel(WELL[0], WELL[1], -1, RIDGE, 0);
     for (const [x, s] of [[WELL[0], 1], [WELL[1], -1]]) kit.quad(v3(x, -1, 0.5), v3(x, -1, RN), v3(x, RIDGE, RN), v3(x, EAVES + 0.02, 0.5), v3(s, 0, 0));
@@ -123,26 +164,33 @@ export const saoBento: Builder = (kit, _it, ground, detail, year) => {
   const W = facade(kit, X1, Z0 / 2, 1, 0), hw = -Z0 / 2, deep = Math.min(-1.5, footOf(ground, [X1 - 0.5, Z0, X1, 0]));
   front(W, -hw, hw, deep, EAVES, [arch(-0.9), ...small(dressed)], SKIN, detail, { n: 12, cellar: false, far: 6 });
   dress(W, -hw, hw, deep, dressed, [-hw + 0.42, -hw + 2 * BAY, hw - 2 * BAY, hw - 0.42], detail);
-  if (dressed) { for (const z of [-0.1, -2 * BAY, Z0 + 2 * BAY, Z0 + 0.1]) flame(kit, X1 - 0.1, z, detail); flame(kit, X0 + 0.1, SET - 0.1, detail); flame(kit, X0 + 0.1, Z0 + 0.1, detail); }
+  if (dressed) { for (const z of [-0.1, -2 * BAY, Z0 + 2 * BAY, Z0 + 0.1]) flame(kit, X1 - 0.1, z, detail); } // none at the two corners of the side by the aqueduct (panoramas of 2026; alta-43 shows none at the north one)
   if (detail < 2) { kit.material = STONE; W.block(-hw, hw, -1.5, -1.3, 0, 0.16); }
   // ---- the garden front, seen from outside its left end lies to the south-west ----
   const S = facade(kit, 0, Z0, 0, -1), s = X1 / 7.5, a = -X1 + 7 * s, south = Math.min(-1.5, footOf(ground, [X0, Z0, X1, Z0 + 0.5]));
   front(S, -X1, a, south, EAVES, [window(1.2, 2.8, 0.7, { frame: 0.22, bars: [2, 4] }), ...small(dressed)], SKIN, detail, { n: 7, cellar: false, far: 4 });
   front(S, a, X1, south, EAVES, [{ ...arch(0.9), w: 1.1, rise: 1.1, t: 2.8 }, ...small(dressed)], SKIN, detail, { n: 8, cellar: false, far: 4 });
-  dress(S, -X1, X1, south, dressed, [-X1 + 0.42, X1 - 0.42], detail);
+  dress(S, -X1, X1, south, dressed, [-X1 + 0.42, X1 - 0.42], detail, 0.42, [1, 1]);
   if (year >= 1860 && year < 1940) ridgeLantern(kit, 4.5, detail);
   // ---- the side by the aqueduct ----
   if (closed) {
     const h = (SET - Z0) / 2, E = facade(kit, X0, (SET + Z0) / 2, -1, 0), e = Math.min(-1.5, footOf(ground, [X0, Z0, X0 + 0.5, SET]));
-    // today a door stands in the second and in the tenth of its bays (from the north): panoramas KnH6nHf4xz77ILeJKJ1RzA and Y4I8V1uU4SQU6TS7kCDSFw of September 2026,
-    // whose places were found by the arches before it; they differ by 2 m over the first. From when they are is not known. (bairro-sousa-pinto/arcos-1340.md)
-    const bay = 2 * h / 12, way = Math.sign(E.at(1, 0, 0).z - E.at(0, 0, 0).z), doors = year >= 1990 ? [2, 10] : [];
-    for (let i = 0, j = 0; i < 12; i = j) {
-      j = doors.includes(i) ? i + 1 : doors.find((d) => d > i) ?? 12;
-      const [a, b] = [way * (h - i * bay), way * (h - j * bay)].sort((p, q) => p - q), y = ground(X0 - 0.8, SET - (i + 0.5) * bay) + 0.03;
-      front(E, a, b, e, EAVES, [doors.includes(i) ? { ...door, y, t: y + 3.2 } : sill, ...tall(dressed)], SKIN, detail, { n: j - i, land: ground, cellar: false, far: 6 });
+    // panoramas of September 2026 through the arches: Y4I8V1uU4SQU6TS7kCDSFw, KnH6nHf4xz77ILeJKJ1RzA (dossiers/today/bairro-sousa-pinto/sao-bento-1358.md). A door and a low window are on a photograph
+    // of about 1935-50 (alta-95); earlier is a guess. The ground falls to the south-east: only the first bay has its window at the height of the other front
+    const from = Math.sign(E.at(1, 0, 0).z - E.at(0, 0, 0).z), at = (d: number) => from * (h - d), leaf = year >= 1932 ? DOORS : [];
+    const low = (i: number): Row => { const y = ground(X0 - 0.8, SET - EAST[i]) + 0.05; return leaf.includes(i) ? { ...door, w: 0.78, y, t: i === 1 ? 3.16 : 2.95 } : opening(i ? HIGH.low : HIGH.ground); };
+    storeys(E, -h, h, e, EAST.map(at), low, dressed, ground, detail); dress(E, -h, h, e, dressed, [at(0.65), ...PIERS.map(at), [at(57.05), 0.95]], detail, 0.62);
+    if (dressed && detail === 0) { // a plinth that goes down with the ground, and iron before the low windows
+      const cuts = [0, ...DOORS.filter(() => leaf.length).flatMap((i) => [EAST[i] - 0.98, EAST[i] + 0.98]), 2 * h];
+      const top = (d: number) => ground(X0 - 0.8, SET - Math.min(d, 2 * h)) + 0.55;
+      kit.material = STONE;
+      for (let k = 0; k < cuts.length; k += 2) { const n = Math.ceil((cuts[k + 1] - cuts[k]) / 8), s = (cuts[k + 1] - cuts[k]) / n; for (let j = 0; j < n; j++) {
+        const [p, q] = [cuts[k] + j * s, cuts[k] + (j + 1) * s].sort((x, y) => at(x) - at(y)), [A, B, C, D] = [E.at(at(p), e, 0.11), E.at(at(q), e, 0.11), E.at(at(q), top(q), 0.11), E.at(at(p), top(p), 0.11)];
+        kit.quad(A, B, C, D, E.out); kit.quad(D, C, E.at(at(q), top(q), 0), E.at(at(p), top(p), 0), UP);
+      } }
+      kit.material = 'iron';
+      for (const [i, d] of EAST.entries()) if (i && !leaf.includes(i)) { const [y, t] = HIGH.low; for (let j = 0; j < 5; j++) { const u = at(d) + (j - 2) * 0.26; E.panel(u - 0.018, u + 0.018, y, t, 0.02); } for (const v of [0.25, 0.5, 0.75]) E.panel(at(d) - GLASS, at(d) + GLASS, y + (t - y) * v - 0.018, y + (t - y) * v + 0.018, 0.02); }
     }
-    dress(E, -h, h, e, dressed, [-h + 0.42, h - 0.42], detail);
   } else {
     // two dormitories end here, a blind wall of one storey (its height a guess) runs from one to the other
     const e = footOf(ground, [X0, Z0, X0 + 0.5, 0]);

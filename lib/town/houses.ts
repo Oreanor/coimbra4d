@@ -384,7 +384,7 @@ export type Hole = {
   ventedGate?: boolean;
   squareCanopy?: boolean;
   lowTransom?: boolean;
-  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; /** A walk behind an arcade: what its floor is laid with. It runs on between the piers, so no step is set before the opening. */ walk?: string; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** two stones beside it for a lattice to rest on */ rests?: boolean; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
+  u: number; half: number; y0: number; y1: number; raisedEntry?: boolean; /** recorded close beside the building that stands against this wall: only the opening itself has to clear it */ beside?: boolean; rise?: number; pane: Pane; /** Glazing set back behind the shopfront. */ recess?: number; /** A walk behind an arcade: what its floor is laid with. It runs on between the piers, so no step is set before the opening. */ walk?: string; flush?: boolean; colour?: string; balcony?: 'iron' | 'solid' | 'timber' | 'bow'; /** Half-width of a covered stone balcony. */ canopy?: number; sill?: boolean; awning?: string; /** a door of boards to the top: no glass over it */ blind?: boolean; /** a Roman shop's: what it sells, and the seed of how it lies there */ trade?: Trade; seed?: number; /** how high its sill is over the street, m, where one needs steps up to it */ climb?: number; /** the panel under its sill, in the same stone frame carried down: of what */ apron?: string; /** two stones beside it for a lattice to rest on */ rests?: boolean; /** its balcony from here to there along the front, not only before itself */ rail?: readonly [number, number]; /** a pointed hood of stone over it */ hood?: boolean; fanlight?: boolean; glazed?: boolean; guard?: boolean; /** no band round it here: the look draws it by its own hand (Look.front) */ own?: boolean; /** a shop's board over it: of what, from where to where */ board?: readonly [string, number, number] };
 type Face = 'front' | 'back' | 'left' | 'right';
 export type Side = { f: Facade; l: number; face: Face; party: boolean; first: boolean; edge?: number;
   uncut?: { wall: Side; shift: number };
@@ -2874,7 +2874,7 @@ function bossedBlocks(f: Facade, edge: number, way: 1 | -1, wide: number, low: n
   }
 }
 function windowInWall(look: Look, s: Side, o: Hole): Hole | null {
-  if (!look.generatedWindows || o.own || o.through || o.curtain || o.shopfront || (isDoor(o) && !o.balcony)) return o;
+  if (!look.generatedWindows || o.own || o.beside || o.through || o.curtain || o.shopfront || (isDoor(o) && !o.balcony)) return o;
   const left = Math.max(-s.l / 2, s.free?.[0] ?? -Infinity), right = Math.min(s.l / 2, s.free?.[1] ?? Infinity);
   const jamb = look.wide + (look.grand ? 0.1 : o.sill ? 0.05 : 0);
   const pier = look.corners && street(s) ? cornerWidth(look) + 0.1 : 0.32;
@@ -3021,11 +3021,11 @@ function fit(look: Look, s: Side, i: number) {
     const clearance = o.curtain ? .025 : vents ? .84 : s.uncut ? .03 : .16;
     const rise = o.rise ?? 0, y1 = Math.min(o.y1, look.floors[i] - clearance - wide - rise);
     const fitted = windowInWall(look, s, o);
-    if (!fitted || !within(s, fitted, wide + (fitted.balcony ? 0.2 : 0.05))) continue;
+    if (!fitted || !within(s, fitted, fitted.beside ? 0 : wide + (fitted.balcony ? 0.2 : 0.05))) continue;
     o = fitted;
     if (o.u - o.half - wide < from || o.u + o.half + wide > s.l / 2 - 0.04 || y1 < o.y0 + 0.3) continue;
     // A recorded window stays where the ground comes up to its sill: the land is fitted anew with every bake, a few centimetres took such windows away.
-    if (over && own && !isDoor(o) && o.y0 >= 0.3 && !o.raisedEntry && h > o.y0 - 0.15 && h < o.y0 + 0.3) { if (h > o.y0 - 0.03) o = { ...o, y0: h + 0.03 }; }
+    if (over && own && !isDoor(o) && o.y0 >= 0.3 && !o.raisedEntry && h > o.y0 - 0.15 && h < o.y0 + 0.3) { if (h > o.y0 - 0.03) o = { ...o, y0: h + 0.03 }; if (y1 < o.y0 + 0.3) continue; }
     else if (over && h > o.y0 + (o.y0 < 0.3 || o.raisedEntry ? (o === main ? 1.1 : 0.45) : -0.15)) continue;
     if (o.rail && o.balcony==='iron' && look.wrapRails && !o.flush && !look.flush) {
       for (const [level,before,after] of look.wrapRails) {
@@ -3848,7 +3848,10 @@ function raise(kit: MeshKit, h: House, ring: P[], y: number, foot: number, look:
   // The eaves behind can be lower than those of the street. The wall and its rows end under them.
   const dropOf = (edge?: number) => edge == null ? 0 : look.deckDrop ? look.deckDrop[edge] ?? 0 : wing ? look.wingDrop?.[edge] ?? 0 : y !== h.floor ? 0 : look.eavesDrop?.[edge] ?? 0;
   const fullWall = (s: Side, a: number, b: number, from: number, to: number, m: string) => {
-    const drop = dropOf(s.edge), fitted = (v: number) => drop && v > y ? y + (v - y) * (top - drop - y) / (top - y) : v;
+    const drop = dropOf(s.edge);
+    // Under a slope that comes down lower the measured storeys stay at their heights, if the windows of the last one still have their room under it.
+    const still = !!drop && !!look.measuredStoreys && n > 1 && Math.max(0, ...look.holes(s, n - 1, s.l).map(o => o.y1 + (o.rise ?? 0))) + .15 < top - drop - levels[n - 1];
+    const fitted = (v: number) => still ? Math.min(v, top - drop) : drop && v > y ? y + (v - y) * (top - drop - y) / (top - y) : v;
     from = fitted(from); to = fitted(to);
     const observed = !wing && y===h.floor && h.streetWalls?.find(v=>v.volume===0)?.walls.find(w=>w.edges.includes(s.edge!));
     if (observed) {
@@ -5420,7 +5423,11 @@ function housePlan(h: House, year: number, ground?: Ground) {
     const { eaves, ridge } = h.lidar, available = (h.lidar.openingEaves ?? eaves) - h.floor, minimum = 2.45;
     const extra = look.floors.map(f => Math.max(0.1, f - minimum)), total = extra.reduce((a, b) => a + b, 0);
     let floors = extra.map(w => minimum + (available - minimum * extra.length) * w / total);
-    if (look.measuredStoreys) { const sum=look.floors.reduce((a,b)=>a+b,0);floors=look.floors.map(f=>f*available/sum); }
+    if (look.measuredStoreys) {
+      // A wall redrawn a little nearer or farther meets the slope of its roof at another height: the storeys stay where they were measured, the last one takes the difference.
+      const sum=look.floors.reduce((a,b)=>a+b,0), rest=available-sum+look.floors.at(-1)!;
+      floors=Math.abs(available-sum)<.5 && rest>2 ? [...look.floors.slice(0,-1),rest] : look.floors.map(f=>f*available/sum);
+    }
     const walls = h.streetWalls?.find(v=>v.volume===0)?.walls;
     if (walls) {
       const observed = walls.map(w=>({...w,rows:w.rows?.flatMap(r=>Array<typeof r>(r.repeat??1).fill(r))}));

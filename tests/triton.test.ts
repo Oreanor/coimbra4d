@@ -28,7 +28,7 @@ const within = (p: P3[], [x0, x1]: number[], [y0, y1]: number[], [w0, w1]: numbe
 const top = (p: P3[]) => Math.max(...p.map(([, y]) => y));
 
 test('the spring stands where the laser survey and the photographs put it, in every scene with the garden', () => {
-  assert.deepEqual(YEARS.filter((t) => stands(stair, t.year)).map((t) => t.year), [1777, 1873, 1934, 2026]);
+  assert.deepEqual(YEARS.filter((t) => stands(stair, t.year)).map((t) => t.year), [1777, 1873, 1934, 1960, 2026]);
   assert.deepEqual([stair.at, stair.turn, stair.floor, stair.size], [[...SEREIA['sereia-stair'].at], SEREIA['sereia-stair'].turn, SEREIA['sereia-stair'].floor, [...SEREIA['sereia-stair'].size]]);
   const a = stair.turn * Math.PI / 180, wall = [stair.at[0] - 4 * Math.sin(a), stair.at[1] + 4 * Math.cos(a)];
   assert.ok(Math.hypot(wall[0] - 763.31, wall[1] - 70.2) < 0.05, String(wall)); assert.equal(stair.floor, 85.19);

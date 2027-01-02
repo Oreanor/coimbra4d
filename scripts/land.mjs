@@ -43,6 +43,7 @@ import { LOIOS_BOX, loiosGround } from './town/loiosGround.mjs';
 import { MAIAS_BOX, MAIAS_UNTIL, maiasBrook, maiasGround, WEST as MAIAS_WEST, EAST as MAIAS_EAST } from './town/maiasGround.mjs';
 import { cercaGround } from './town/cercaGround.mjs';
 import { MONTARROIO_BOX, montarroioGround } from './town/montarroioGround.mjs';
+import { SOFIA_BOX, SOFIA_FROM, sofiaGround } from './town/sofiaGround.mjs';
 import { MANGA_BOX, MANGA_FROM, mangaGround } from './town/mangaGround.mjs';
 import { JUNQUEIRO_BOX, junqueiroGround } from './town/junqueiroGround.mjs';
 import { ALMEIDA_BOX, almeidaGround } from './town/almeidaGround.mjs';
@@ -71,6 +72,7 @@ import { HOTEL_BOX, hotelGround } from './town/hotelGround.mjs';
 import { COELHO_BOX, coelhoGround } from './town/coelhoGround.mjs';
 import { forumLand } from '../lib/town/monuments/roman.ts';
 import { courtFall, courtPlantLevel } from '../lib/town/monuments/modernUniversity.ts';
+import { antoYardLevel } from '../lib/town/monuments/antoYard.ts';
 import { NOVA_STEPS } from '../lib/town/monuments/modernChurches.ts';
 import { GARDEN_BOX, gardenLevel } from '../lib/town/monuments/gardenPlan.ts';
 import { CASTANHEIRO_BOX, castanheiroFloor } from '../lib/town/monuments/castanheiro.ts';
@@ -433,11 +435,11 @@ old.carry((x, y) => { const u = originTile[0] + x / TILE, v = originTile[1] + y 
 const missing = old.beyond((x, y) => { const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE; return bareAt(x, y, atPixel(smoothHeights, u, v), atPixel(plains, u, v), old.valley(x, y)); });
 for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) {
   const m = j * dw + i, d = offShore[m], x = (X0 + (i + 0.5) / PX - originTile[0]) * TILE, y = (Y0 + (j + 0.5) / PX - originTile[1]) * TILE;
-  const at = old.valley(x, y), town = old.onHill(x, y), level = at.water, spare = Math.min(1, (at.plain - level) / 5);
+  const at = old.valley(x, y), town = old.onHill(x, y), level = at.water, damp = at.damp ?? level, spare = Math.min(1, (at.plain - damp) / 5);
   let h = bareAt(x, y, smoothHeights[m], plains[m], at);
   h = Math.max(h + missing(x, y), Math.min(h, at.plain));
   // the lowest of it is wet, not under water: hollows and swells of a few feet, as a river leaves them
-  const low = level + 0.35 + (0.35 + noise(x, y, 310, 32) * 1.5 + noise(x, y, 95, 33) * 0.6) * spare;
+  const low = damp + 0.35 + (0.35 + noise(x, y, 310, 32) * 1.5 + noise(x, y, 95, 33) * 0.6) * spare;
   if (h < low + 20) h = low + 1.3 * Math.log1p(Math.exp((h - low) / 1.3));
   if (town) h += (old.risen(town.h, at) - h) * town.counts;
   // a pit that pumps keep dry may lie under the plain, and under the river
@@ -621,9 +623,9 @@ if (year >= 1701) {
   pressUnder(dem, { dw, px: PX, step: 1, box: CASTANHEIRO_BOX, at: (x, y) => [(originTile[0] + x / TILE - X0) * PX, (originTile[1] + y / TILE - Y0) * PX],
     floor: (x, y) => castanheiroFloor(x, y, atPixel(was, originTile[0] + x / TILE, originTile[1] + y / TILE)), street: (x, y) => by(x, y).some(([p, q, far]) => offLine(x, y, p, q) < far) });
 }
-{ // the line from Lisbon to Porto, the pavement under the Fonte da Madalena, Largo da Portagem, the garden of the Manga, the stairs of 1950 and 1956, the lane of Sub-Ripas, Rua Castilho by the laser of 2024: each from its own year on
+{ // the line from Lisbon to Porto, Rua da Sofia by the laser of 2024, the pavement under the Fonte da Madalena, Largo da Portagem, the garden of the Manga, the stairs of 1950 and 1956, the lane of Sub-Ripas, Rua Castilho by the laser of 2024: each from its own year on
   const u = (originTile[0] - X0) * PX, v = (originTile[1] - Y0) * PX;
-  for (const [from, [west, north, east, south], level] of [[1864, MAIN_LINE_BOX, mainLineGround], [1934, MADALENA_BOX, madalenaGround], [1934, PORTAGEM_BOX, portagemGround], [1934, HOTEL_BOX, hotelGround], [MANGA_FROM, MANGA_BOX, mangaGround], [1950, MONUMENTAL_BOX, monumentalGround], [1956, SE_NOVA_BOX, seNovaGround], [RIBAS_FROM, RIBAS_BOX, ribasGround], [2026, CASTILHO_BOX, castilhoGround], [2026, COELHO_BOX, coelhoGround]])
+  for (const [from, [west, north, east, south], level] of [[1864, MAIN_LINE_BOX, mainLineGround], [SOFIA_FROM, SOFIA_BOX, sofiaGround], [1934, MADALENA_BOX, madalenaGround], [1934, PORTAGEM_BOX, portagemGround], [1934, HOTEL_BOX, hotelGround], [MANGA_FROM, MANGA_BOX, mangaGround], [1950, MONUMENTAL_BOX, monumentalGround], [1956, SE_NOVA_BOX, seNovaGround], [RIBAS_FROM, RIBAS_BOX, ribasGround], [2026, CASTILHO_BOX, castilhoGround], [2026, COELHO_BOX, coelhoGround]])
     if (year >= from) for (let j = Math.floor(v + north / fall); j <= v + south / fall; j++) for (let i = Math.floor(u + west / fall); i <= u + east / fall; i++) { const k = j * dw + i; dem[k] = level((i + .5 - u) * fall, (j + .5 - v) * fall, dem[k], year); }
 }
 // These measured surfaces, like the garden terraces, cut through the coarse
@@ -892,7 +894,7 @@ const paving = town.monuments.flatMap((m) => m.paving === true ? [planOf(m)] : m
 function plant(id, x, y, size, k, turn, there = isTaken(x, y) || onPaving(x, y), lidar = false) {
   const u = originTile[0] + x / TILE, v = originTile[1] + y / TILE, shapes = SPECIES[kindOf[id]].shapes;
   if (there || !isSown(x, y) || !onNear(u, v)) return;
-  plants.push({ x, y, h: courtPlantLevel(x, y, year) ?? floorAt(x, y) ?? atPixel(dem, u, v), kind: kindOf[id], shape: Math.floor(hash(Math.round(x * 10), Math.round(y * 10), k + 1) * shapes), lidar, size: lidar ? size : size * (0.78 + 0.44 * hash(Math.round(x * 10), Math.round(y * 10), k + 2)),
+  plants.push({ x, y, h: courtPlantLevel(x, y, year) ?? antoYardLevel(x, y, year) ?? floorAt(x, y) ?? atPixel(dem, u, v), kind: kindOf[id], shape: Math.floor(hash(Math.round(x * 10), Math.round(y * 10), k + 1) * shapes), lidar, size: lidar ? size : size * (0.78 + 0.44 * hash(Math.round(x * 10), Math.round(y * 10), k + 2)),
     turn: turn ?? hash(Math.round(x * 10), Math.round(y * 10), k + 3), tone: hash(Math.round(x * 10), Math.round(y * 10), k + 4) });
 }
 const choose = (r, mix) => { let sum = 0; for (const [, n] of mix) sum += n; r *= sum; for (const [id, n] of mix) if ((r -= n) < 0) return id; return mix[0][0]; };
@@ -1008,7 +1010,7 @@ if (year === 2026) console.log('trees fitted to LiDAR:', plants.filter(p => p.li
 const obstacle = plantClearance(town, year);
 let keptCount = 0;
 for (const plant of plants) {
-  if (!obstacle(fileCoordinate(plant.x, PER), fileCoordinate(plant.y, PER))) plants[keptCount++] = plant;
+  if (!obstacle(fileCoordinate(plant.x, PER), fileCoordinate(plant.y, PER), SPECIES[plant.kind].height)) plants[keptCount++] = plant;
 }
 console.log('stems in walls, buildings or roads:', plants.length - keptCount);
 plants.length = keptCount;

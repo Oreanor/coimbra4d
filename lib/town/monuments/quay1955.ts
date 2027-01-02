@@ -20,10 +20,10 @@ export const EDGE: readonly Station[] = [
 /** How far behind the wall the kerb of its walk runs, m. */
 export const WALK = 4.4;
 /** The corner of the wall both flights are measured from, and along it from there: where each begins at the top and ends by the river, m. */
-export const FLIGHTS = { corner: 8, down: [6.2, 26.9], up: [3.6, 25.9], wide: 2.6, top: 22.25, foot: 17.3 } as const;
+export const FLIGHTS = { corner: 8, down: [6.2, 26.9], up: [3.6, 25.9], wide: 2.6, top: 22.25, foot: 16.1, /** in three lengths */ steps: 36 } as const;
 /** The posts of the fence stand so far from one another, one of them `FIRST` from that corner; the lamps too: metres from it up the river. */
 export const POSTS = 5.3, FIRST = -2.9, LAMPS = [-26.6, 15.5] as const;
-const FROM = 1955, TO = 2021, BED = 14.5, /** just under the river */ SHALLOW = 16.9, /** the land is laid level ten metres out (scripts/old/levels.json), and its mesh comes down after that */ BEFORE = 25, COPING = 0.3, FENCE = 1;
+const FROM = 1955, TO = 2021, BED = 13.2, /** just under the river, which falls from 15.85 m by the bridge to 15.4 by the station (dossiers/mondego-level.md) */ shallow = (x: number) => 15.6 - 0.45 * Math.min(1, Math.max(0, (-368 - x) / 205)), /** the land is laid level ten metres out (scripts/old/levels.json), and its mesh comes down after that */ BEFORE = 25, COPING = 0.3, FENCE = 1;
 const UP = v3(0, 1, 0), DOWN = v3(0, -1, 0), mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ahead = (a: readonly number[], b: readonly number[]): P => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
 
@@ -49,7 +49,7 @@ const quay1955: Builder = (kit, it, _ground, detail) => {
   const quad = (matter: string, a: V, b: V, c: V, d: V, n: P | V) => { kit.material = matter; kit.quad(a, b, c, d, 'x' in n ? n : v3(n[0], 0, n[1])); };
   const last = EDGE.length - 1;
   // the bed of the river, where the land is left out
-  for (const [i, { ring }] of quay1955Cuts.entries()) { const [a, b, c, d] = ring.map((p) => at(p, SHALLOW - i * 0.002)); quad('bedEarth', a, b, c, d, UP); }
+  for (const [i, { ring }] of quay1955Cuts.entries()) { const [a, b, c, d] = ring.map((p) => at(p, shallow(p[0]) - i * 0.002)); quad('bedEarth', a, b, c, d, UP); }
   for (let i = 1; i <= last; i++) {
     const [a, b] = [EDGE[i - 1], EDGE[i]], [ux, uz] = ahead(a, b), n: P = [-uz, ux], p = (k: number, d: number) => moved(EDGE, k, d), h = (k: number) => EDGE[k][2];
     quad('stoneOld', at(p(i - 1, 0), BED), at(p(i, 0), BED), at(p(i, 0), h(i) - COPING), at(p(i - 1, 0), h(i - 1) - COPING), n);
@@ -68,7 +68,7 @@ const quay1955: Builder = (kit, it, _ground, detail) => {
     const block = (u0: number, u1: number, y: number) => { quad('stone', L(u0, 0, y), L(u1, 0, y), L(u1, wide, y), L(u0, wide, y), UP); quad('stoneOld', L(u0, wide, BED), L(u1, wide, BED), L(u1, wide, y), L(u0, wide, y), out); };
     // (at the corner the wall turns a little, and the platforms of both lengths lie one in the other)
     block(-0.4, from, top);
-    const each = (to - from - 6) / 3, steps = detail === 2 ? 1 : detail ? 3 : 10;
+    const each = (to - from - 6) / 3, steps = detail === 2 ? 1 : detail ? 4 : FLIGHTS.steps / 3;
     for (let f = 0; f < 3; f++) {
       const u0 = from + f * (each + 3), h0 = mix(top, foot, f / 3), h1 = mix(top, foot, (f + 1) / 3);
       for (let i = 0; i < steps; i++) { const [a, b] = [u0 + each * i / steps, u0 + each * (i + 1) / steps], [y, over] = [mix(h0, h1, (i + 1) / steps), mix(h0, h1, i / steps)]; block(a, b, y); quad('stoneDark', L(a, 0, y), L(a, wide, y), L(a, wide, over), L(a, 0, over), [ux, uz]); }

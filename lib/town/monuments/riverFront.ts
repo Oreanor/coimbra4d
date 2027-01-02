@@ -6,7 +6,7 @@ import { bankHouse } from './bankHouse.ts';
 import { longHouse2026 } from './longHouse2026.ts';
 import { garage1934 } from './portagem1934.ts';
 import { longHouse1960, turismo1960 } from './portagem1960.ts';
-import { pinkDeck } from './portagemRoofs.ts';
+import { tourismBed, turismo2026 } from './turismo2026.ts';
 import { balcony, front, ledge, pilaster, round, v3, window, type MeshKit, type Row, type Skin } from './modernParts.ts';
 
 /**
@@ -34,49 +34,27 @@ function hipped(kit: MeshKit, [a, b, c, d]: readonly P[], y: number, rise: numbe
 /** bermudesBank: the Bank of Portugal's house, 1907-12 (bankHouse.ts). */
 export const bermudesBank: Builder = bankHouse;
 
-/** tourismHouse: the low pink corner at the foot of the Couraca: two floors under a flat roof, tall green glass below. */
+/** tourismHouse: the low pink corner at the foot of the Couraca: two floors under a flat roof, tall green glass below. Measured for 2026 in turismo2026.ts, for 1960 in portagem1960.ts. */
 export const tourismHouse: Builder = (kit, it, ground, detail, year) => {
   if (year===1960 && it.id==='portagem-tourism' && it.outline?.length===6) return turismo1960(kit,it,ground,detail,year);
-  const stepped=year===2026 && it.id==='portagem-tourism' && it.turn===180 && it.floor===24.4 &&
-    JSON.stringify(it.outline)==='[[-297.7,236.9],[-284,249.2],[-280.3,244.2],[-283.5,241.9],[-286.3,237.8],[-295.4,232.8]]';
-  const ring = planOf(it), foot = Math.min(...ring.map(([x, z]) => ground(x, z))) - 1, E = stepped?9.72:9.6, S = 4.7, skin: Skin = { wall: 'pink', trim: 'stone', roof: 'gravel' }, near = detail === 0;
-  if (stepped) {
-    const x=mix(ring[0],ring[1],3.1/Math.hypot(ring[1][0]-ring[0][0],ring[1][1]-ring[0][1]));
-    const z=mix(ring[5],ring[4],.252);
-    const low=[ring[0],x,z,ring[5]];
-    for (const [i,p] of low.entries()) {
-      if (i===1) continue;
-      const {f,half}=faceOf(kit,p,low[(i+1)%low.length]);
-      front(f,-half,half,foot,S,i===0?[{y:.35,t:3.7,w:1.25,frame:.2,back:'doorGreen',deep:true}]:
-        i===3?[{y:.9,t:3.3,w:.6,frame:.2,back:'doorGreen'}]:[],skin,detail,{n:1,land:ground,cellar:false});
-      if (near && i===0) {
-        kit.material='glass';
-        for (const v of [-.62,.62]) f.panel(v-.5,v+.5,.5,3.5,-.15);
-      }
-      if (detail<2) {
-        kit.material='stoneOld';f.block(-half,half,foot,.5,0,.08);
-        kit.material='pink';ledge(f,-half,half,S-.22,S,.14,detail);
-      }
-    }
-    deck(kit,low,S,'gravel');
-    ring[0]=x;ring[5]=z;
-  }
+  if (year===2026 && it.id==='portagem-tourism' && it.turn===180 && it.floor===24.4 &&
+    JSON.stringify(it.outline)==='[[-297.7,236.9],[-284,249.2],[-280.3,244.2],[-283.5,241.9],[-286.3,237.8],[-295.4,232.8]]') return turismo2026(kit,it,ground,detail,year);
+  const ring = planOf(it), foot = Math.min(...ring.map(([x, z]) => ground(x, z))) - 1, E = 9.6, S = 4.7, skin: Skin = { wall: 'pink', trim: 'stone', roof: 'gravel' }, near = detail === 0;
   for (let i = 0; i < ring.length; i++) {
     const { f, half } = faceOf(kit, ring[i], ring[(i + 1) % ring.length]), main = i === 0, end = i === ring.length - 1;
     if (main) {
       // left to right: a tall pane, the door between two, a tall pane, then plain wall with narrow slits
       const Q = 12.4, cut = Q - half, glass: Row = { y: 0.35, t: 3.7, w: 1.25, frame: 0.2, back: 'doorGreen', deep: true };
-      front(f, -half, cut, foot, E, [{...glass,only:k=>!stepped || k<3}, { y: S + 0.9, t: S + 3.4, w: 0.6, frame: 0.22, bars: [2, 3], deep: true, only: (k) => k !== (stepped?0:1) }], skin, detail, { n: 4, land: ground, cellar: false });
+      front(f, -half, cut, foot, E, [glass, { y: S + 0.9, t: S + 3.4, w: 0.6, frame: 0.22, bars: [2, 3], deep: true, only: (k) => k !== 1 }], skin, detail, { n: 4, land: ground, cellar: false });
       front(f, cut, half, foot, E, [{ y: 2.4, t: 4.2, w: 0.25, frame: 0.1, back: 'doorGreen' }], skin, detail, { n: 1, land: ground, cellar: false });
       if (detail < 2) {
-        const s = Q / 4, u = -half + (stepped?.5:1.5) * s; kit.material = 'stone'; f.panel(u - 1.35, u + 1.35, S + 0.1, S + 3.6, 0.04); kit.material = 'glass'; f.panel(u - 1.1, u + 1.1, S + 0.2, S + 3.4, 0.07); balcony(f, u, 1.6, S + 0.2, 'stone', 0.6);
-        if (near) { kit.material = 'glass'; for (let k = 0; k < (stepped?3:4); k++) for (const v of [-0.62, 0.62]) f.panel(-half + (k + 0.5) * s + v - 0.5, -half + (k + 0.5) * s + v + 0.5, 0.5, 3.5, -0.15); }
+        const s = Q / 4, u = -half + 1.5 * s; kit.material = 'stone'; f.panel(u - 1.35, u + 1.35, S + 0.1, S + 3.6, 0.04); kit.material = 'glass'; f.panel(u - 1.1, u + 1.1, S + 0.2, S + 3.4, 0.07); balcony(f, u, 1.6, S + 0.2, 'stone', 0.6);
+        if (near) { kit.material = 'glass'; for (let k = 0; k < 4; k++) for (const v of [-0.62, 0.62]) f.panel(-half + (k + 0.5) * s + v - 0.5, -half + (k + 0.5) * s + v + 0.5, 0.5, 3.5, -0.15); }
       }
-    } else front(f, -half, half, stepped && end ? S : foot, E, end ? [{ y: 0.9, t: 3.3, w: 0.6, frame: 0.2, back: 'doorGreen' }, { y: S + 0.9, t: S + 3.2, w: 1, frame: 0.2, bars: [2, 2], deep: true }] : [], skin, detail, { n: 1, land: ground, cellar: false });
+    } else front(f, -half, half, foot, E, end ? [{ y: 0.9, t: 3.3, w: 0.6, frame: 0.2, back: 'doorGreen' }, { y: S + 0.9, t: S + 3.2, w: 1, frame: 0.2, bars: [2, 2], deep: true }] : [], skin, detail, { n: 1, land: ground, cellar: false });
     if (detail < 2) { kit.material = 'stoneOld'; f.block(-half, half, foot, 0.5, 0, 0.08); kit.material = skin.wall; ledge(f, -half, half, E - 0.35, E + 0.05, 0.3, detail); }
   }
-  if (stepped) pinkDeck(kit,ring,E+.05,detail);
-  else deck(kit, ring, E + 0.05, 'gravel');
+  deck(kit, ring, E + 0.05, 'gravel');
 };
 
 /** navarroHouse: the long pale yellow house beside it: two floors, in threes a window, a wide one with a balcony, a window; tiles over a broad band. */
@@ -100,4 +78,4 @@ export const navarroHouse: Builder = (kit, it, ground, detail, year) => {
   hipped(kit, ring, E, 3.2, 0.45, 'tile');
 };
 
-export const RIVER_FRONT_KINDS: Record<string, Builder> = { bermudesBank, tourismHouse, navarroHouse, roundWindowsHouse: hotelAvenida };
+export const RIVER_FRONT_KINDS: Record<string, Builder> = { bermudesBank, tourismHouse, tourismBed, navarroHouse, roundWindowsHouse: hotelAvenida };

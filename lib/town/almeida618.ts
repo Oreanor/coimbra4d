@@ -1,3 +1,4 @@
+import { frontMoved, roofMoved } from './sameHouse.ts';
 import type { House } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import * as THREE from 'three';
@@ -377,8 +378,8 @@ export const almeida618Seeds=[...fronts.keys()];
 export const almeida618House=(h:House):House=>{
   const own=almeida618Roofs[h.seed], o=h.outline;
   if(h.front || !o) return h;
-  const lidar=own && o.length===own.at[0] && Math.hypot(o[0][0]-own.at[1],o[0][1]-own.at[2])<.2 ? own.lidar : h.lidar, floors=fronts.get(h.seed)?.floors;
-  const plot=own && lidar===own.lidar ? almeida618Plots[h.seed] : undefined; if(plot) h={...h,outline:plot.outline,...(h.land && {land:plot.land(h.land)})};
+  const moved=own && frontMoved(o,own.at), lidar=moved ? roofMoved(own.lidar,moved) : h.lidar, floors=fronts.get(h.seed)?.floors;
+  const plot=moved ? almeida618Plots[h.seed] : undefined; if(plot) h={...h,outline:plot.outline,...(h.land && {land:plot.land(h.land)})};
   return lidar && floors ? {...h,lidar:{...lidar,openingEaves:h.floor+floors.reduce((t,v)=>t+v,0)}} : lidar===h.lidar ? h : {...h,lidar};
 };
 /** Fronts with a board of their own for eaves, or a flat top. */

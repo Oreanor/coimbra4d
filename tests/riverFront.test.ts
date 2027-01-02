@@ -27,7 +27,7 @@ test('known materials, whole numbers, feet in the ground, about the size asked, 
       const kit = new MeshKit(), points: number[] = [], at = `${it.id}, detail ${detail}`; KINDS[it.kind](kit, it, slope, detail, 2026);
       for (const [name, geometry] of kit.finish()) { assert.ok(PALETTE[name], `${at}: no colour ${name}`); const p = geometry.getAttribute('position'); for (let i = 0; i < p.count; i++) points.push(p.getX(i), p.getY(i), p.getZ(i)); } // (its array holds the normals as well)
       assert.ok(points.length && points.every(Number.isFinite), at);
-      const [w, d] = it.size, more = it.kind === 'estrelaCourtChapel' ? 9 : 0; // (the chapel has a court beside it)
+      const [w, d] = it.size, more = it.kind === 'estrelaCourtChapel' ? 9 : it.id === 'navarro-yellow-house' ? 5 : 0; // (the chapel has a court beside it, the yellow house its passage with the paving, the shed and the wall, ticket 1330)
       assert.ok(bounds(points, 1)[0] < -0.3, `${at} hangs`);
       assert.ok(bounds(points, 0).every((x) => Math.abs(x) < w / 2 + 2 + more), `${at} is too wide: ${bounds(points, 0)}`); assert.ok(bounds(points, 2)[0] > -d - 2 - more && bounds(points, 2)[1] < 2.5 + more, `${at} is too deep: ${bounds(points, 2)}`);
       return points.length / 9;

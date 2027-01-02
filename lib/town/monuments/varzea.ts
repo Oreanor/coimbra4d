@@ -1,4 +1,5 @@
 import type { Builder } from '../build.ts';
+import { archAt } from '../glazing.ts';
 import { flight, sash, stack } from './lagrimasParts.ts';
 import { facade, UP, DOWN, v3, type Detail, type Facade, type MeshKit, type V3 } from './medievalKit.ts';
 import { hole, hood, pierced, tiled, type Hole } from './medievalParts.ts';
@@ -111,7 +112,7 @@ function roadFront(kit: MeshKit, ground: Ground, foot: number, look: Look, detai
     f.block(c - 0.46, c + 0.46, foot, 1.05, 0, 0.17); bracket(f, c, 0.49, [[0, 1.05], [0.2, 1.05], [0.2, 1.13], [0.07, 1.24], [0, 1.24]]);
   }
   // the door: two red leaves under a grated light, a hood with its keystone; a step before it
-  kit.material = look.left ? 'doorRed' : 'doorGreen'; f.panel(door.u - 0.51, door.u + 0.51, 0.12, 2.6, -0.14); if (!detail) { kit.material = look.stone; f.block(door.u - 0.51, door.u + 0.51, 2.58, 2.68, -0.2, -0.1); f.panel(door.u - 0.012, door.u + 0.012, 0.12, 2.58, -0.13); kit.material = 'iron'; for (let k = -3; k <= 3; k++) f.panel(door.u + k * 0.13 - 0.01, door.u + k * 0.13 + 0.01, 2.68, 3.1 - Math.abs(k) * 0.05, -0.12); }
+  kit.material = look.left ? 'doorRed' : 'doorGreen'; f.panel(door.u - 0.51, door.u + 0.51, 0.12, 2.6, -0.14); if (!detail) { kit.material = look.stone; f.block(door.u - 0.51, door.u + 0.51, 2.58, 2.68, -0.2, -0.1); f.panel(door.u - 0.012, door.u + 0.012, 0.12, 2.58, -0.13); kit.material = 'iron'; for (let k = -3; k <= 3; k++) f.panel(door.u + k * 0.13 - 0.01, door.u + k * 0.13 + 0.01, 2.68, archAt(door, 8, door.u + k * 0.13) + 0.03, -0.12); }
   hood(f, { ...door, half: door.half + 0.18, rise: door.rise + 0.08, spring: door.spring + 0.02 }, 0.1, 0.17, detail, look.stone);
   kit.material = look.stone; f.block(door.u - 0.11, door.u + 0.11, 3.14, 3.58, 0, 0.24); f.block(door.u - 1, door.u + 1, foot, 0.12, 0, 0.42);
   // (before the river had raised the plain the road lay deeper)

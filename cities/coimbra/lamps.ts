@@ -200,11 +200,11 @@ const glassOf: Record<string, readonly (readonly [number, number, number])[]> = 
   'jardim-sa-da-bandeira-lawns': Array.from({ length: 12 }, (_, i) => [235.7 + 17.6 * i, -223.2 + 13.2 * i, 4.17] as const),
 };
 /** Lamps of 1960 outside the old town, each from a photograph. Praça da República: the white posts with two globes round its garden (alta-68, 1950s; its camera from the colleges on the
- * hill and the kerb of the garden puts the first four to 4 m, makers-387 shows one among the trees of the south side; the rest of the ring at the same distance, a guess); the tall posts with
+ * hill and the kerb of the garden puts the first three to 4 m; a fourth, by the north-east corner, was gone by 1962, when commons-134 shows all that corner with a mast of the trams and no lamp; makers-387 shows one among the trees of the south side; the rest of the ring at the same distance, a guess); the tall posts with
  * one globe on the pavement before the theatre and the students' dining hall (makers-109 and makers-110, by the tram posts to 3 m), on the northern pavement (alta-68) and by the balustrade
  * of the park (portugal-737, to 6 m). */
 export const SQUARE_1960 = {
-  twin: [[508.6, -73.6], [524.7, -75], [533.4, -67.1], [552.5, -79], [541, -50], [541, -33], [532, -20], [516, -18.5], [499, -19.5], [487, -28], [484.5, -44], [485, -61], [492.5, -73]],
+  twin: [[508.6, -73.6], [524.7, -75], [533.4, -67.1], [541, -50], [541, -33], [532, -20], [516, -18.5], [499, -19.5], [487, -28], [484.5, -44], [485, -61], [492.5, -73]],
   tall: [[450.4, -40.8], [419.2, -64.2], [527.5, -90.7], [510.3, -91], [563.2, -71], [572, -82.5]],
 } as const satisfies Record<string, readonly (readonly [number, number])[]>;
 /** A bell on the wooden pole at the corner by the gate of the Olivais (delcampe-174175552, delcampe-1679495929; its camera from the measured gate, to 1 m): the pole, and where the arm points. */

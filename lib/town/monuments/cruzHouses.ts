@@ -1,4 +1,5 @@
-import type { Builder } from '../build.ts';
+import { groundFrom, type Builder } from '../build.ts';
+import { rangeLevel } from './montarroioStepsPlan.ts';
 import { facade, ledge, shaped, v3, type Detail, type Facade, type Ground, type MeshKit } from './modernParts.ts';
 
 // Two houses of the monastery of Santa Cruz that stand today: the canons' barn, later the gaol, and the wing between the two cloisters.
@@ -65,11 +66,13 @@ const under = (kit: MeshKit, line: readonly (readonly [number, number])[], y: nu
  * along; the hipped end, its plain wall and the tall chimney are of the repair. Bars at the windows while it was the gaol, 1856-1936. Before that the same front is taken for granted.
  * x runs to the south, the street; −z to the east.
  */
-export const barn: Builder = (kit, _it, ground, detail, year) => {
+export const barn: Builder = (kit, it, hill, detail, year) => {
+  // since 1986 the pavement before it lies as the laser has it, and the doors open on it (montarroioStepsPlan.ts, ticket 1315)
+  const paved = groundFrom(it.at, it.turn, it.floor ?? 24.3, (x, z) => rangeLevel(x, z) ?? NaN), ground: Ground = (x, z) => { const y = year >= 1986 ? paved(x, z) : NaN; return Number.isNaN(y) ? hill(x, z) : y; };
   const S = 5.9, N = -7.6, W = 4.2, w = -0.3, E = year < 1935 ? -57.8 : -55, RIDGE = 15.4, EAVES = 11.35, axis = -0.95, wall = ['white'];
   const bars = year >= 1856 && year < 1936, late = year >= 1936, L = W - E, over = 0.5;
   const pane = bars ? { bars: [4, 5] as const, iron: true, back: 'dark' } : {};
-  const step = (x: number, z: number) => Math.max(-1.2, ground(x, z)) + 0.04;
+  const step = (x: number, z: number) => Math.max(year >= 1986 ? -1.6 : -1.2, ground(x, z)) + 0.04;
   // the street
   {
     const f = facade(kit, S, (W + E) / 2, 1, 0), at = (s: number) => s - L / 2, foot = lowest(ground, [[S, W], [S, -12], [S, -25], [S, -40], [S, E]]), sill = (s: number) => step(S + 0.5, W - s);

@@ -67,11 +67,14 @@ test('reviewed roofs match their plots, survive a second bake and render at all 
   // The workshop at Combatentes da Grande Guerra was a cleared site by June.
   assert.ok(ids.has(546392410));
   assert.ok(!town.houses.some(h=>h.seed===546392410));
-  assert.equal(houses.length,75);
+  // The garages under Rua de Dom João 120 are a parking deck on a wall, no house (ticket 692).
+  assert.ok(!town.houses.some(h=>h.seed===461770152));
+  assert.equal(houses.length,74);
   assert.deepEqual(present({year:2026,houses:structuredClone(houses),streets:[]}).houses,houses);
   for (const row of rows) {
     assert.ok(ids.delete(row.seed),'unknown or duplicate plot '+row.seed);
     const h = houses.find(h=>h.seed===row.seed)!;
+    if (h.front?.from===2026 && h.front.profile) continue; // its street was surveyed since, and a module draws it with a roof of its own
     assert.deepEqual(h.outline,row.outline);
     if (row.podium != null) {
       assert.equal(h.podium,row.podium);
@@ -105,6 +108,7 @@ test('reviewed roofs match their plots, survive a second bake and render at all 
         assert.ok(Math.abs(high-73.3)<.05,String(high));
         continue;
       }
+      if (h.seed===338786722) continue; // the plant rooms over its roof are measured in tests/infante550.test.ts
       assert.ok(Math.abs(high-top)<2.5,h.seed+' at detail '+detail+' reached '+high+' vs '+top);
     }
   }

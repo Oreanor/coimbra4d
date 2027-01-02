@@ -449,3 +449,7 @@ Ways used: the 1962 sheets read again with metre rulers laid on them; the thesis
 | zero 64.5 (64.36-64.5 at three new places); front 21.4; porch 6.74 and 2.4 out; front in one line at 18.1; nave 17.15; length 28.0 / 37.7 / 45.4; transept 26.2; merlons; tower 9.3 with foot 18.0 and cornice 23.0-23.3; cloister (bays 4.65, walk 4.35, parapet 6.7 over its floor); belfry; barred windows | cornice under the great window 7.9-9.15, was 8.6-9.8; window crown 13.5, was 12.3, and its orders shallower than drawn in the thesis; arches of door and window stilted; steps 4.7 wide all the way, was 4.6 to 7; Porta Especiosa 2.05 out, was 2.4, and its three cornices 0.3 higher; gallery six arches, was seven; middle of the east wall 0.9 forward, not seen before; main apse wall 8.3, was 9.1; windows of the nave 0.45 wide, was 0.66; blind arches by the Santa Clara door 1.5, was 2.2; blind arch of the north arm crown 11.3, was 10 |
 
 What still leans on one source: the spire (Baldi), the bell tower's height (Baldi), the depth of the terrace (Elsden and the texts), the inner depths of the door's orders (Sar p. 51, borne out to 0.15 by one photograph).
+
+## 02.01.2027 · №1287
+
+[Четыре стены, ось, план и переход](se-1287/README.md). Угол северной стены не переносить автоматически на весь собор. Геометрия на контрольной точке прежняя.

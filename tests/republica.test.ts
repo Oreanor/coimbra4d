@@ -81,7 +81,7 @@ test('the 28 outlying roofs are covered at every distance, with street storeys k
     }
     // Against the record itself: the slice may be older. The dome of 1977 ends at 96.25, off the laser of 2024 (ticket 560).
     const bay=rows.find(r=>r.no===no)!.front?.roundBay;
-    if(bay) assert.ok(high>=bay.peak-.01,`${no}: ${high}`);
+    if(bay) assert.ok(high>=bay.peak-(detail===2 ? .35 : .01),`${no}: ${high}`); // (from afar the knob on the dome is left out)
     const wing=house(no).front?.atticWing;
     if(wing) assert.ok(high>=wing.eaves,String(no));
   }

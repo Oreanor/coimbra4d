@@ -95,7 +95,7 @@ export function ilha(h:House,look:Look):Look {
   if (!plot || !h.outline || h.front || h.streetWalls || h.courts || h.towers || (h.lidar?.parts && h.seed!==1320225180)) return look;
   const [no,base,count,ring]=plot;
   if (!onFloor(h,base) || h.floors!==count || h.outline.length!==ring.length ||
-    h.outline.some(([x,z],i)=>x!==ring[i][0] || z!==ring[i][1])) return look;
+    h.outline.some(([x,z],i)=>Math.hypot(x-ring[i][0],z-ring[i][1])>1.5)) return look; // (the plots are cut to the streets anew with every build, by a metre or so)
 
   const result:Look={...look,holes(s,i,l) {
     const k=s.edge;

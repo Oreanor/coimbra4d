@@ -146,7 +146,7 @@ const store: Block = {
   skin: (w) => { if (w.id) return; coat(w, 'limeGrey', 0, 4.3, w.foot, 107.1, .05); w.put('limeCream', 4.45, 6.35, 108.72, 109.3, 0, .1); w.put('limeCream', 4.3, 6.5, 109.3, 109.45, 0, .3); w.put('limeDark', 0, w.l, 109.85, 110.1, -.25, .08); },
 };
 /** From, to, foot, finish, leaves, glass above. */
-const LEAVES: readonly (readonly [number, number, number, string, number, boolean])[] = [[2.4, 4.1, 104.45, 'lead', 2, false], [5.4, 7.2, 104.3, 'doorGreen', 3, true], [8.4, 10.3, 104.05, 'timberHoney', 4, false], [11.4, 13.4, 103.85, 'sheetTar', 2, true]];
+const LEAVES: readonly (readonly [number, number, number, string, number, boolean])[] = [[2.4, 4.1, 104.45, 'lead', 2, false], [5.4, 7.2, 104.3, 'doorGreen', 3, true], [8.4, 10.3, 104.05, 'panelBrown', 4, false], [11.4, 13.4, 103.85, 'bronzeShadow', 2, true]];
 const garages: Block = {
   split: true,
   cuts: { 0: LEAVES.map(([a, b, y]): Cut => [a, b, y, a < 8 ? 106.75 : 106.45, 'dark', { sill: true }]) },

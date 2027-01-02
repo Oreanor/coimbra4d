@@ -9,9 +9,9 @@ import { readOutlines } from '../scripts/town/outlines.mjs';
 import { outlineSeed } from '../scripts/town/plots.mjs';
 
 // No town, as built into public/ (or the folder PUB), has a house or a building younger than itself. A plot that a plan shows built over may keep today's outline without its year
-// (plots.mjs), but before 1873 not that of a house surely later than the plan of about 1880.
+// (plots.mjs), but before 1873 not that of a house surely later than the plan of about 1880, save a narrow plot like the old ones beside it, which goes on (`plot`, ticket 1144).
 const folder = process.env.PUB ?? fileURLToPath(new URL('../public', import.meta.url)), PLAN = 1880;
-const late = new Map(readOutlines().filter((o) => (o.age?.[0] ?? 0) > PLAN).map((o) => [outlineSeed(o.m), o]));
+const late = new Map(readOutlines().filter((o) => (o.age?.[0] ?? 0) > PLAN && !o.plot).map((o) => [outlineSeed(o.m), o]));
 
 for (const { id, year } of YEARS) {
   const file = `${folder}/${id}/town.json.gz`;

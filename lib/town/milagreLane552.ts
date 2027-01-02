@@ -2,6 +2,7 @@ import { Vector3 } from 'three';
 import type { CompoundRoof, House, P } from './city.ts';
 import type { Hole, Look } from './houses.ts';
 import { dress, type Front } from './castro479.ts';
+import { arc, band } from './evenBand.ts';
 import { d, roll, w } from './flores483.ts';
 import { bars, planes } from './manuel512.ts';
 import { yardOf2, yardOf4 } from './milagreYards.ts';
@@ -50,6 +51,39 @@ export const garden = (kit: Kit, line: readonly (readonly [number, number, numbe
 };
 const rack = (kit: Kit, f: Wall, u: number, half: number, y: number, detail: number) => {
   kit.material = 'ironWhite'; f.slab(u - half, u + half, y, y + .02, 0, .22); bars(kit, f, u - half, u + half, y, y + .2, .22, .12, detail);
+};
+/** A white door with a half-round light of four panes like a fan, two narrow lights under it and two raised panels (panorama sj9_9QZS_FyyVOtCkdIU_g of March 2022). */
+const fanDoor = (kit: Kit, f: Wall, u: number, y: number, detail: number) => {
+  if (detail > 1) return;
+  // near by the leaf hangs inside the opening, before the boards of the common door; from farther off it lies on the wall
+  const LEAF = detail ? .02 : -.05;
+  const n = detail ? 4 : 12, foot = y + 1.67, half = (r: number) => arc(u, foot, r, Math.PI, 0, n), flat = half(.22).map(([x]) => [x, foot] as const);
+  kit.material = 'white'; f.block(u - .37, u + .37, y + .02, y + 2.13, LEAF - .02, LEAF);
+  band(kit, f, half(.22), half(.28), LEAF, LEAF + .02); f.block(u - .28, u + .28, foot - .05, foot, LEAF, LEAF + .02);
+  kit.material = 'glass'; band(kit, f, flat, half(.22), LEAF, LEAF + .006, false);
+  kit.material = 'white'; band(kit, f, [[u - .06, foot], [u, foot], [u + .06, foot]], [[u - .06, foot + .001], [u, foot + .07], [u + .06, foot + .001]], LEAF, LEAF + .016);
+  if (!detail) for (const t of [.25, .5, .75]) { const c = Math.cos(Math.PI * t), s = Math.sin(Math.PI * t), q = .014; band(kit, f, [[u + c * .05 - s * q, foot + s * .05 + c * q], [u + c * .22 - s * q, foot + s * .22 + c * q]], [[u + c * .05 + s * q, foot + s * .05 - c * q], [u + c * .22 + s * q, foot + s * .22 - c * q]], LEAF, LEAF + .014); }
+  for (const s of [-1, 1]) {
+    const m = u + s * .18; kit.material = 'white'; f.block(m - .11, m + .11, y + .91, y + 1.51, LEAF, LEAF + .012); f.block(m - .11, m + .11, y + .2, y + .76, LEAF, LEAF + .012);
+    kit.material = 'glass'; f.block(m - .07, m + .07, y + .95, y + 1.47, LEAF + .012, LEAF + .016);
+  }
+  if (!detail) { kit.material = 'sheetGrey'; f.block(u - .34, u - .28, y + .88, y + .94, LEAF, LEAF + .07); }
+};
+/** A small iron lantern on the wall, its foot at `y`. */
+const wallLight = (kit: Kit, f: Wall, u: number, y: number, detail: number) => {
+  if (detail > 1) return;
+  kit.material = 'iron'; f.block(u - .03, u + .03, y, y + .2, 0, .03); f.block(u - .012, u + .012, y + .04, y + .07, .03, .16); f.block(u - .07, u + .07, y + .34, y + .38, .06, .2); f.block(u - .05, u + .05, y + .09, y + .11, .08, .18); f.block(u - .02, u + .02, y + .38, y + .44, .11, .15);
+  kit.material = 'glass'; f.block(u - .05, u + .05, y + .11, y + .34, .08, .18);
+};
+/** Three upright and three level bars crossing before a small window and going on far past it, a scroll in the middle (panorama txEy8nnN1P0ZO1iOrTUqlQ of March 2022). */
+const crossBars = (kit: Kit, f: Wall, u: number, y: number, apart: number, detail: number) => {
+  if (detail > 1) return;
+  kit.material = 'iron'; const t = .011, long = .61;
+  for (const i of [-1, 0, 1]) {
+    const more = i ? 0 : .07; f.slab(u + i * apart - t, u + i * apart + t, y - long - more, y + long + more, .09, .112); f.slab(u - long, u + long, y + i * .14 - t, y + i * .14 + t, .112, .13);
+    if (!detail && i) for (const s of [-1, 1]) f.slab(u + i * apart - t, u + i * apart + t, y + s * .42 - t, y + s * .42 + t, 0, .09);
+  }
+  if (!detail) for (const s of [-1, 1]) for (const k of [-1, 1]) { const a = arc(u + s * apart / 2, y + k * .07, .045, 0, Math.PI * 2, 10), b = arc(u + s * apart / 2, y + k * .07, .062, 0, Math.PI * 2, 10); band(kit, f, a, b, .095, .11, false); }
 };
 const gutter = (kit: Kit, f: Wall, y: number, colour: string) => { kit.material = colour; f.slab(-.05, f.l + .05, y, y + .12, .16, .3); };
 
@@ -137,13 +171,18 @@ const fronts = new Map<number, Front>([
       yard(kit, f, 3.4, y - .1, y + .62, [5.5, 6.5], []); yardOf4(kit, detail);
     } }],
   // 5400. Nº 2 on the corner: the door under a small canopy, flower racks, two barred lights in the gable. The back was painted red in 2019.
-  [56506615, { floors: [3.1], rows: { 0: [[w(.82, .25, .95, 2, { grid: [1, 1] }), d(2.3, .38, 2.15, { colour: 'white' }), w(5.05, .43, .95, 2, { grid: [2, 1] }), w(7.4, .43, .95, 2, { grid: [2, 1] })]], 1: [[w(3.6, .38, 1.65, 2.3, { grille: 'bars' }), w(6.9, .33, 1.65, 2.25, { grille: 'bars' })]], 2: [[w(1.3, .4, 1, 2), w(3.2, .4, 1, 2)]] },
+  [56506615, { floors: [3.1], rows: { 0: [[w(.82, .25, .95, 2, { grid: [1, 1] }), d(2.3, .38, 2.15, { blind: true, colour: 'white' }), w(5.05, .43, .95, 2, { grid: [2, 1] }), w(7.4, .43, .95, 2, { grid: [2, 1] })]], 1: [[w(3.6, .38, 1.65, 2.3), w(6.9, .33, 1.65, 2.25)]], 2: [[w(1.3, .4, 1, 2), w(3.2, .4, 1, 2)]] },
     look: { wall: 'white', band: 'limeSand', wide: .12 },
     draw: ({ kit, side, y, detail }) => {
       const f = side(0), back = side(2); gutter(kit, f, y + 2.96, 'ironGreen'); gutter(kit, back, y + 2.96, 'ironGreen');
       rack(kit, f, 5.05, .65, y + .58, detail); rack(kit, f, 7.4, .65, y + .58, detail);
       kit.material = 'stoneOld'; f.block(1.6, 3, y - .9, y, 0, .6); f.block(1.45, 3.15, y - .9, y - .18, .6, .95); f.block(1.3, 3.3, y - .9, y - .36, .95, 1.3);
+      fanDoor(kit, f, 2.3, y, detail); wallLight(kit, f, 3.84, y + 1.85, detail);
+      // the tile with a saint under the eaves, only as a blue field with a pale middle
+      kit.material = 'azulejo'; f.block(3.72, 3.98, y + 2.4, y + 2.76, 0, .02); if (!detail) { kit.material = 'limeCream'; f.block(3.77, 3.93, y + 2.46, y + 2.7, .02, .026); }
+      crossBars(kit, side(1), 3.6, y + 1.975, .24, detail); crossBars(kit, side(1), 6.9, y + 1.95, .17, detail);
       sheet(kit, f, [[1.15, 0, y + 2.5], [3.1, 0, y + 2.5], [3.1, .85, y + 2.36], [1.15, .85, y + 2.36]], 'white');
+      for (const u of [1.45, 3.05]) sheet(kit, f, [[u - .015, 0, y + 2], [u + .015, 0, y + 2], [u + .015, .7, y + 2.37], [u - .015, .7, y + 2.37]], 'iron');
       yard(kit, f, 3.4, y - .1, y + .62, [1.3, 2.4], [0]); yardOf2(kit, detail);
       // round the corner and down the street to the canopy
       garden(kit, [[-1067.6, 1040.61, 94.72, 92.8], [-1066.5, 1040.25, 94.72, 92.7], [-1065.7, 1039.3, 94.72, 92.6], [-1065.2, 1037.4, 94.7, 92.4], [-1064.75, 1034.9, 94.66, 92.2]]); garden(kit, [[-1064.75, 1034.9, 94.4, 92.2], [-1064.3, 1033, 94.3, 92], [-1063.75, 1030.4, 94.05, 91.7], [-1063.4, 1028, 93.95, 91.5]]);
@@ -174,22 +213,27 @@ const roofs = new Map<number, Roof>([
   [687148750, { was: 94.55, floors: 1, eaves: 96.4, ridge: 96.4, finish: 'gravel', slopes: [[0, 0, 96.4]], groups: [[0]] }],
   // the laser carries the roof to 1036.9, and the front stands in one line with nº 6
   [152093167, { was: 94.84, floor: 95.25, floors: 1, eaves: 97.95, ridge: 100.15, slopes: [[.32, 0, 97.95], [-.33, 0, 102.4]], groups: [[0, 1]], ring: [[-1103, 1024.1], [-1103, 1036.3], [-1096.2, 1036.3], [-1096.2, 1024.1]] }],
-  [1645072306, { was: 94.58, floor: 93.7, floors: 2, eaves: 98.35, ridge: 100.35, slopes: [[0, .55, 98.35], [0, -.56, 102.4]], groups: [[0, 1]] }],
-  [954215795, { was: 94.05, floor: 94.1, floors: 1, eaves: 97.2, ridge: 99.55, slopes: [[0, .5, 97.2], [0, -.5, 101.85]], groups: [[0, 1]] }],
-  [56506615, { was: 93.97, floor: 94.1, floors: 1, eaves: 97.2, ridge: 99.55, slopes: [[0, .5, 97.2], [0, -.5, 101.85]], groups: [[0, 1]] }],
+  // these three end 1.5 m short on the map; the laser has their walls and eaves to 1037. The bake drew them out to the lane until it was put in its own place (ticket 1167)
+  [1645072306, { was: 94.58, floor: 93.7, floors: 2, eaves: 98.35, ridge: 100.35, slopes: [[0, .55, 98.35], [0, -.56, 102.4]], groups: [[0, 1]], ring: [[-1096.2, 1036.6], [-1084.8, 1036.2], [-1085.3, 1028.2], [-1096.2, 1028.6]] }],
+  [954215795, { was: 94.05, floor: 94.1, floors: 1, eaves: 97.2, ridge: 99.55, slopes: [[0, .5, 97.2], [0, -.5, 101.85]], groups: [[0, 1]], ring: [[-1084.8, 1037.3], [-1076.6, 1037.3], [-1076.6, 1028.2], [-1085.3, 1028.2]] }],
+  [56506615, { was: 93.97, floor: 94.1, floors: 1, eaves: 97.2, ridge: 99.55, slopes: [[0, .5, 97.2], [0, -.5, 101.85]], groups: [[0, 1]], ring: [[-1076.6, 1037.3], [-1067.5, 1037.3], [-1067.9, 1028.2], [-1076.6, 1028.2]] }],
   // laser and orthophoto find the shed three metres shorter than the outline
   [794575132, { was: 94.28, floors: 1, eaves: 98.3, ridge: 98.5, slopes: [[.1, 0, 98.27]], groups: [[0]], ring: [[-1084.5, 1045.75], [-1086.92, 1045.2], [-1088.4, 1051], [-1085.7, 1051.4]] }],
   [1966070155, { was: 95.84, floors: 1, eaves: 99.25, ridge: 99.25, finish: 'gravel', slopes: [[0, 0, 99.25]], groups: [[0]] }],
 ]);
 
 export const lane552Seeds = [...fronts.keys()];
+/** The land along the walls of `to`, which has the corners of `from` in the same order but may begin with another: each wall takes what was read at its nearest corner. */
+const landFor = (from: readonly (readonly [number, number])[], land: NonNullable<House['land']>, to: readonly (readonly [number, number])[]): House['land'] =>
+  to.map(([x, z]) => { const away = from.map(([a, b]) => Math.hypot(a - x, b - z)); return land[away.indexOf(Math.min(...away))]; });
 export const lane552House = (h: House): House => {
   const r = roofs.get(h.seed);
   if (!r || !h.outline || h.front || !onFloor(h, r.was)) return h;
   const ring = r.ring ?? [...h.outline];
   // (the shed the map puts against the gable of no 2 is a canopy on posts, milagreYards.ts: it hides none of its two windows)
-  const open: House['open'] = h.seed === 56506615 ? [...(h.open ?? []).filter(o => (typeof o === 'number' ? o : o[0]) !== 1), [1, 0, 9.1]] : h.open;
-  return { ...h, ...(open && { open }), outline: ring, floors: r.floors, floor: r.floor ?? h.floor, lidar: { eaves: r.eaves, ridge: r.ridge, compound: { slopes: planes(ring, r.slopes), groups: r.groups, finish: r.finish } } };
+  // (since the lane moved the bake may begin its outline with another wall: front, neighbours and free gable are given for the ring above)
+  const own: Partial<House> = h.seed === 56506615 ? { at: [-1072.05, 1037.25], turn: 180, w: 9.1, d: 9.05, joined: [true, false], open: [[1, 0, 9.1]], beside: undefined, ...(h.land && { land: landFor(h.outline, h.land, ring) }) } : {};
+  return { ...h, ...own, outline: ring, floors: r.floors, floor: r.floor ?? h.floor, lidar: { eaves: r.eaves, ridge: r.ridge, compound: { slopes: planes(ring, r.slopes), groups: r.groups, finish: r.finish } } };
 };
 export const lane552 = (h: House, look: Look): Look => {
   const r = roofs.get(h.seed), f = fronts.get(h.seed);

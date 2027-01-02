@@ -27,9 +27,13 @@ export const FRONT: readonly (readonly (readonly [u: number, half: number, y0?: 
 /** The fence from the yard of the next house round to the corner by the Rua Venâncio Rodrigues; the gate is between the third and the fourth post. The ground at each. */
 export const POSTS: readonly (readonly [number, number, number])[] = [[368.35, 90.3, 74.95], [369.4, 92.1, 75.05], [370.4, 93.9, 75.15], [371, 95.6, 75.3], [371.75, 97.5, 75.42], [372.45, 99.45, 75.48]];
 const FENCE_ENDS = [[372.45, 86.3, 74.35], [377.7, 99.45, 75.52]] as const;
+/** The last post stands against the corner of the house (oOssIriMEIPngc-uWvk6bg, heading 28). */
+const WALL_POST = [377.45, 99.45, 75.52] as const;
 /** The outer edge of the landing where the steps leave it, and the way they go down to the gate. */
 export const STEPS = { top: [375.85, 92.2] as P, down: [-0.9, 0.436] as P, half: 0.74, run: 4.4, foot: 75.02 } as const;
 const BALCONY = { from: 4.17, to: 3.6, out: 0.9, top: 82.23 } as const;
+/** The balcony over the street is three times as wide as its window (same panorama: 2.5 to 5.75 m along the front). */
+const STREET_BALCONY = { from: 2.5, to: 5.75 } as const;
 
 const known = (h: House) => h.seed === CORNER_HOUSE && h.outline?.length === 8 && h.outline[0][0] === 377.8 && h.outline[7][1] === 91.9;
 /** The fence of the record follows one street only; the whole of it is drawn here. */
@@ -81,6 +85,18 @@ export function balcony(kit: MeshKit, walls: Record<6 | 7, Wall>, detail: number
   }
 }
 
+/** What the common balustrade leaves out over the Rua Venâncio Rodrigues: two scrolled brackets and the solid piers at the ends. */
+function streetBalcony(kit: MeshKit, f: Wall, detail: number) {
+  const { from: a, to: b } = STREET_BALCONY, edge = 0.73, pier = 0.42; kit.material = STONE;
+  for (const u of [a + 0.35, b - 0.35]) bracket(f, u, detail);
+  for (const [u, v] of [[a, a + pier], [b - pier, b]]) f.slab(u, v, UPPER + 0.06, UPPER + 0.98, edge - 0.2, edge);
+}
+
+/** The leaves are of four panes across: the bars the common window leaves out. */
+function panes(kit: MeshKit, f: Wall, [u, half, y0, y1]: Opening, at: number) {
+  const rail = y1 - Math.min(0.45, (y1 - y0) * 0.26); kit.material = 'white'; for (const s of half > 0.4 ? [-half / 2, half / 2] : [0]) f.slab(u + s - 0.017, u + s + 0.017, y0, rail, at, at + 0.012);
+}
+
 /** The landing before both doors, with an arched recess on either side under it, and the steps to the gate between two stone rails. */
 export function stairs(kit: MeshKit, h: House, walls: Record<6 | 7, Wall>, detail: number) {
   const { top: [x, z], down: [dx, dz], half, run, foot } = STEPS, across: P = [-dz, dx], spot = (t: number, s: number): P => [x + dx * t + across[0] * s, z + dz * t + across[1] * s];
@@ -120,8 +136,9 @@ export function fence(kit: MeshKit, h: House, detail: number) {
     const count = Math.round(f.l / (detail ? 0.3 : 0.14)); for (let k = 1; k < count; k++) { const u = f.l * k / count, y = g0 + (g1 - g0) * k / count; f.slab(u - 0.009, u + 0.009, y + base, y + top + (k % 2 ? 0.08 : 0), -0.009, 0.009); }
     if (!detail) for (let k = 0; k < count; k++) { const u = f.l * (k + 0.5) / count, y = g0 + (g1 - g0) * (k + 0.5) / count + top - 0.195, [o, r] = [arc(u, y, 0.07, 0, Math.PI, 5), arc(u, y, 0.052, 0, Math.PI, 5)], [o2, r2] = [arc(u, y, 0.07, 0, -Math.PI, 5), arc(u, y, 0.052, 0, -Math.PI, 5)]; band(kit, f, r, o, -0.008, 0.008, false); band(kit, f, o2, r2, -0.008, 0.008, false); }
   }
-  POSTS.forEach(([x, z, g], i) => {
-    const [p, q] = [line[i], line[i + 2]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), e: P = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], f = wallOf(kit, [[x - e[0] * 0.23, z - e[1] * 0.23], [x + e[0] * 0.23, z + e[1] * 0.23], mid], 0);
+  const stand = [FENCE_ENDS[0], ...POSTS, WALL_POST, FENCE_ENDS[1]];
+  [...POSTS, WALL_POST].forEach(([x, z, g], i) => {
+    const [p, q] = [stand[i], stand[i + 2]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), e: P = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], f = wallOf(kit, [[x - e[0] * 0.23, z - e[1] * 0.23], [x + e[0] * 0.23, z + e[1] * 0.23], mid], 0);
     kit.material = STONE; f.slab(0, f.l, g - 0.6, g + 1.8, -0.21, 0.21); f.slab(-0.03, f.l + 0.03, g + 1.7, g + 1.8, -0.24, 0.24); f.slab(0.05, f.l - 0.05, g + 1.8, g + 1.9, -0.15, 0.15);
     if (!detail) for (const y of [g + 0.95, g + 1.45]) { const ring = (r: number, way: 1 | -1) => arc(f.l / 2, y, r, Math.PI, way < 0 ? Math.PI * 2 : 0, 10); band(kit, f, ring(0.13, 1), ring(0.18, 1), 0.2, 0.25, false); band(kit, f, ring(0.18, -1), ring(0.13, -1), 0.2, 0.25, false); band(kit, f, ring(0.07, -1), ring(0.07, 1), 0.2, 0.25, false); }
   });
@@ -175,7 +192,7 @@ export function redHouse2026(h: House, look: Look): Look {
   const eaves = h.lidar?.openingEaves ?? h.lidar?.eaves ?? 85.2, floors = [UPPER - 0.04 - h.floor, eaves - UPPER + 0.04], base = [h.floor, h.floor + floors[0]], { holes, opposite, front } = look;
   const rows = (k: 6 | 7, i: number, l: number, from = base[i]): Hole[] => LIGHTS[k][i].map(([u, half, y0, y1]) => w(u - l / 2, half, y0 - from, y1 - from, { frame: 'white', bayDetail: { diamondTransom: true } }));
   // what the record gives the front stays as it is: only the places are measured, and the leaves of the door are white boards now
-  const facade = (own: Hole[], i: number, l: number): Hole[] => own.length !== 3 ? own : [...own].sort((a, b) => a.u - b.u).map((o, k) => { const [u, half, y0, y1] = FRONT[i][k]; return { ...o, u: u - l / 2, half, ...(y0 ? { y0: y0 - base[i] } : {}), ...(y1 ? { y1: y1 - base[i] } : {}), ...(o.pane === 'door' && !i ? { colour: 'white', blind: true, glazed: undefined, fanlight: true, entryLeaf: 'lowFanlight' as const } : {}) }; });
+  const facade = (own: Hole[], i: number, l: number): Hole[] => own.length !== 3 ? own : [...own].sort((a, b) => a.u - b.u).map((o, k) => { const [u, half, y0, y1] = FRONT[i][k]; return { ...o, u: u - l / 2, half, ...(y0 ? { y0: y0 - base[i] } : {}), ...(y1 ? { y1: y1 - base[i] } : {}), ...(i && k === 1 ? { bracketed: false, rail: [STREET_BALCONY.from - l / 2, STREET_BALCONY.to - l / 2] as const } : {}), ...(o.pane === 'door' && !i ? { colour: 'white', blind: true, glazed: undefined, fanlight: true, entryLeaf: 'lowFanlight' as const } : {}) }; });
   const white = { corners: undefined, base: undefined, cornice: look.cornice && 'white' } as const;
   const draw = (kit: MeshKit, detail: number) => {
     const walls = { 6: wallOf(kit, h.outline!, LEFT), 7: wallOf(kit, h.outline!, RIGHT) } as const, save = kit.material;
@@ -186,7 +203,9 @@ export function redHouse2026(h: House, look: Look): Look {
       kit.material = 'iron'; if (detail < 2) { const u = k === LEFT ? 0.3 : f.l - 0.4; f.block(u, u + 0.1, h.foot, 85.1, 0.02, 0.12); }
     }
     if (detail < 2) { const f = wallOf(kit, h.outline!, 0); kit.material = STONE; for (const row of FRONT) for (const [u, half, , y1] of row) if (y1) { f.block(u - half - 0.2, u + half + 0.2, y1 + 0.02, y1 + 0.26, 0, 0.07); f.block(u - half - 0.27, u + half + 0.27, y1 + 0.26, y1 + 0.34, 0, 0.15); } }
-    cornice(kit, h.outline!, detail); balcony(kit, walls, detail); stairs(kit, h, walls, detail); fence(kit, h, detail);
+    const street = wallOf(kit, h.outline!, 0), PANE = -0.122;
+    if (!detail) { for (const k of [6, 7] as const) for (const o of LIGHTS[k].flat()) panes(kit, walls[k], o, PANE); for (const row of FRONT) for (const [u, half, y0, y1] of row) if (y1) panes(kit, street, [u, half, y0 ?? UPPER, y1], PANE); }
+    streetBalcony(kit, street, detail); cornice(kit, h.outline!, detail); balcony(kit, walls, detail); stairs(kit, h, walls, detail); fence(kit, h, detail);
     // the dark chimney of 2026 over the slope to the Rua Venâncio Rodrigues
     kit.material = 'iron'; wallOf(kit, [[380.85, 98.1], [382.2, 98.15], [381.5, 90]], 0).slab(0, 1.35, 86, 88.6, -0.75, 0);
     kit.material = save;

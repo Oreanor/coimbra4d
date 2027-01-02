@@ -33,10 +33,10 @@ function lights(f: Facade, u: number, half: number, y0: number, y1: number, cols
   for (let i = 1; i < cols; i++) { const x = u - half + 2 * half * i / cols, t = i * 2 === cols ? .035 : .015; bar(x - t, x + t, y0, y1); }
   for (let i = 1; i < rows; i++) { const y = y0 + (y1 - y0) * i / rows; bar(u - half, u + half, y - .015, y + .015); }
 }
-/** A frame of two steps round a flat opening. */
-function framed(f: Facade, a: number, b: number, c: number, e: number, w: number, d: number, sill = true) {
+/** A frame of two steps round a flat opening; from afar (`fine` false) of one. */
+function framed(f: Facade, a: number, b: number, c: number, e: number, w: number, d: number, sill = true, fine = true) {
   const s = (x0: number, x1: number, y0: number, y1: number, k: number) => f.block(x0, x1, y0, y1, 0, k);
-  s(a - w, a, c, e, d); s(b, b + w, c, e, d); s(a - w, b + w, e, e + w, d); if (sill) s(a - w, b + w, c - w, c, d);
+  s(a - w, a, c, e, d); s(b, b + w, c, e, d); s(a - w, b + w, e, e + w, d); if (sill) s(a - w, b + w, c - w, c, d); if (!fine) return;
   s(a - w, a - w + .07, c, e, d + .04); s(b + w - .07, b + w, c, e, d + .04); s(a - w, b + w, e + w - .07, e + w, d + .04);
 }
 /** Upright iron bars with their rails; `spear` gives them points, `baluster` a turned belly. */
@@ -78,7 +78,7 @@ function gate(f: Facade, y0: number, detail: Detail, d: number) {
 function arms(f: Facade, u: number, detail: Detail) {
   const { kit, at } = f, y = 9.85, top = 10.95; kit.material = STONE;
   f.block(u - .68, u + .68, y, top, 0, .05); if (detail) return;
-  kit.material = OLD; for (const s of [-1, 1]) { f.block(u + s * .56 - .11, u + s * .56 + .11, y + .06, top - .04, .05, .08); for (let k = 0; k < 4; k++) knob(f, u + s * .56, y + .2 + k * .24, .075, .095, .045); }
+  for (const s of [-1, 1]) { f.block(u + s * .56 - .11, u + s * .56 + .11, y + .06, top - .04, .05, .08); for (let k = 0; k < 4; k++) knob(f, u + s * .56, y + .2 + k * .24, .075, .095, .045); }
   kit.material = STONE;
   f.block(u - .3, u + .3, y + .04, y + .2, .05, .09);
   // the shield, rounded below and swelling a little
@@ -119,7 +119,7 @@ function belfry(kit: MeshKit, u: number, detail: Detail) {
   }
   kit.material = STONE; flat(kit, [u - r - .24, mid - r - .24, u + r + .24, mid + r + .24], TOP);
   if (detail === 2) { turned(kit, u, mid, [[1.8, TOP], [1.2, 21.1], [0, 21.9]], 6); return; }
-  turned(kit, u, mid, [[1.78, TOP], [1.78, 20.05], [1.62, 20.6], [1.3, 21.1], [.85, 21.52], [.34, 21.8], [.3, 21.85], [.3, 22.45], [.36, 22.5], [.2, 22.8], [0, 23.05]], detail ? 8 : 16);
+  turned(kit, u, mid, detail ? [[1.78, TOP], [1.78, 20.05], [1.3, 21.1], [.34, 21.8], [.3, 22.45], [0, 23.05]] : [[1.78, TOP], [1.78, 20.05], [1.62, 20.6], [1.3, 21.1], [.85, 21.52], [.34, 21.8], [.3, 21.85], [.3, 22.45], [.36, 22.5], [.2, 22.8], [0, 23.05]], detail ? 8 : 16);
   for (const a of [-1, 1]) for (const b of [-1, 1]) {
     const x = u + a * (r - .32), z = mid + b * (r - .32); kit.box(x, z, TOP, TOP + .75, .3, .3); kit.box(x, z, TOP + .75, TOP + .95, .39, .39); flat(kit, [x - .39, z - .39, x + .39, z + .39], TOP + .95);
     finial(kit, x, z, TOP + .95, 1.15, detail);
@@ -175,7 +175,10 @@ function gallery(f: Facade, a: number, b: number, detail: Detail) {
   if (detail === 2) { kit.material = 'dark'; f.panel(a, b, y0, y1, 0); return; }
   kit.material = 'dark'; f.panel(a, b, y0, y1, -.9); kit.material = OLD; kit.quad(f.at(a, y0, 0), f.at(b, y0, 0), f.at(b, y0, -.9), f.at(a, y0, -.9), UP);
   f.block(a, b, y0 - .1, y0, 0, .06); kit.material = 'timber'; f.block(a, b, y1, y1 + .2, -.1, .05); kit.material = OLD;
-  for (let i = 0; i < 12; i++) { const p = f.at(a + (b - a) * i / 11 + (i ? i === 11 ? -.12 : 0 : .12), 0, -.14); turned(kit, p.x, p.z, [[.14, y0], [.14, y0 + .1], [.09, y0 + .16], [.09, y1 - .16], [.15, y1]], detail ? 4 : 6); }
+  for (let i = 0; i < 12; i++) {
+    const u = a + (b - a) * i / 11 + (i ? i === 11 ? -.12 : 0 : .12), p = f.at(u, 0, -.14); if (detail) { f.block(u - .1, u + .1, y0, y1, -.24, -.04); continue; }
+    turned(kit, p.x, p.z, [[.14, y0], [.14, y0 + .1], [.09, y0 + .16], [.09, y1 - .16], [.15, y1]], 6);
+  }
 }
 /** The bay of five sides on the lane with its barred windows, under a small roof of its own. */
 function bay(kit: MeshKit, foot: number, detail: Detail) {
@@ -259,9 +262,9 @@ export function carmoChurch(kit: MeshKit, _W: number, _long: number, ground: Gro
   for (const s of [-1, 1]) ledge(facade(kit, s * H, -T / 2, s, 0), -T / 2 - .2, T / 2 + .02);
   // frames of arches and windows
   f.surround({ ...MIDDLE, y0: MIDDLE.spring }, .3, .1, near ? 14 : 5, false); for (const q of ENDS) { f.surround({ ...q, y0: q.spring }, .2, .08, near ? 12 : 5, false); for (const s of [-1, 1]) f.block(Math.min(q.u + s * 1, q.u + s * 1.22), Math.max(q.u + s * 1, q.u + s * 1.22), q.spring - .22, q.spring, 0, .17); }
-  framed(f, -.89, .89, 9.9, 12.9, .24, .07); framed(f, -.82, .82, 15.4, 18.05, .22, .07, false);
+  framed(f, -.89, .89, 9.9, 12.9, .24, .07, true, near); framed(f, -.82, .82, 15.4, 18.05, .22, .07, false, near);
   for (const s of [-1, 1]) {
-    const u = s * 3.87; kit.material = STONE; framed(f, u - .68, u + .68, 9.8, 12.2, .18, .06); f.block(u - .74, u + .74, 10.95, 11.05, 0, .16); arms(f, u, detail); framed(f, s * TOWER - .21, s * TOWER + .21, 12.5, 13.3, .2, .05); framed(f, s * 3.7 - .6, s * 3.7 + .6, 15.45, 17.25, .2, .06, false);
+    const u = s * 3.87; kit.material = STONE; framed(f, u - .68, u + .68, 9.8, 12.2, .18, .06, true, near); f.block(u - .74, u + .74, 10.95, 11.05, 0, .16); arms(f, u, detail); framed(f, s * TOWER - .21, s * TOWER + .21, 12.5, 13.3, .2, .05, true, near); framed(f, s * 3.7 - .6, s * 3.7 + .6, 15.45, 17.25, .2, .06, false, near);
     if (near) { lights(f, u, .62, 11.05, 12.2, 4, 3, -.34); lights(f, s * TOWER, .21, 12.5, 13.3, 2, 2, -.34); lune(f, s); }
   }
   if (near) { lights(f, 0, .89, 9.9, 12.9, 6, 8, -.34); lights(f, 0, .82, 15.4, 18.05, 6, 6, -.34); }

@@ -6,20 +6,22 @@ import { v3, type MeshKit } from './modernParts.ts';
 
 // A stop of the Metrobus: a low platform of pale stone with a kerb, a yellow strip for the blind along the side of the buses, and a shelter: a flat roof, a shut cabinet of taupe sheet under it and panes of
 // glass to either side. Measured on "República": its northern platform on panoramas of May 2025 (KtsBiK3bonrdGdmlHCoSpQ, rllnep3VFGQ6-ZOsQMCLtg, mbb7gTAE-9cTM3ltd8JGgg), the one by the theatre of June 2026
-// (F_Fzz81p9IruHlDTAMnpfg, the glass not in yet). Roof 10.1 x 2.6 m, cabinet 3.65 x 1.05 m, good to 0.3 m; along the platform the shelter is placed to 1.5 m. The glass is drawn by its edges alone: one sees
+// (F_Fzz81p9IruHlDTAMnpfg, the glass not in yet). Roof 9.8 x 2.2 m, cabinet 3.65 x 1.05 m in its middle, good to 0.3 m. Both shelters stand by the bearings of their corners
+// from two and three places, to 0.5 m along the platform. The railing and the round end of small stones: September 2026 (wGUpuG5ayYKQxnHtzAZj1Q), to 1 m. The glass is drawn by its edges alone: one sees
 // through it. No signs, no screens. Dossier: sites/coimbra-timeline/dossiers/era-details-2026.md, ticket 1334.
 
-/** The middle line from `a` to `b`, the buses on its right hand going so (x east, z south); `roof`: where the shelter begins; `inset`: how far its roof keeps from the edge by the street; `tip`: so far from `a` it is a pavement of small stones yet; `way`: the street it lies on. */
-export type Stop = { a: P; b: P; half: number; roof: number; inset: number; tip: number; way: string };
+/** The middle line from `a` to `b`, the buses on its right hand going so (x east, z south); `roof`: where the shelter begins; `inset`: how far its roof keeps from the edge by the street; `tip`: so far from `a` it is a pavement of small stones yet; `way`: the street it lies on; `nose`: the edge of an island of small stones beyond `b`, from the side of the buses round to the other (m past `b`, across); `rail`: a railing along the edge by the street, from and to. */
+export type Stop = { a: P; b: P; half: number; roof: number; inset: number; tip: number; way: string; nose?: [number, number][]; rail?: [number, number] };
 export const STOPS: Record<string, Stop> = {
-  'republica-stop-north': { a: [478.5, -87.65], b: [525.2, -85.05], half: 1.55, roof: 30.5, inset: 0.05, tip: 18.5, way: 'praca-da-republica-faixa' },
-  'republica-stop-theatre': { a: [462.15, -41.45], b: [439.65, -58.65], half: 1.57, roof: 13.6, inset: 0.4, tip: 0, way: 'avenida-sa-da-bandeira-sul' },
+  'republica-stop-north': { a: [478.5, -87.65], b: [525.2, -85.05], half: 1.55, roof: 27, inset: 0.15, tip: 18.5, way: 'praca-da-republica-faixa', rail: [39.4, 45.3],
+    nose: [[0, 1.55], [1.3, 1.35], [2.7, 1.05], [3.9, 0.65], [4.7, 0.1], [5, -0.5], [4.9, -1.05], [4.5, -1.45], [3.9, -1.55], [0, -1.55]] },
+  'republica-stop-theatre': { a: [462.15, -41.45], b: [439.65, -58.65], half: 1.57, roof: 11.9, inset: 0.4, tip: 0, way: 'avenida-sa-da-bandeira-sul' },
 };
 /** Over the road: the platform and the pavement before it; how long the slope between them is. */
 export const LEVEL = { high: 0.28, low: 0.13, ramp: 4 } as const;
-export const ROOF = { long: 10.1, deep: 2.6, soffit: 2.45, thick: 0.32 } as const;
+export const ROOF = { long: 9.8, deep: 2.2, soffit: 2.45, thick: 0.32 } as const;
 /** The cabinet: how far from the beginning of the roof, its length, how far from the roof's back edge, its depth. */
-export const CABINET = { from: 2.06, long: 3.65, back: 0.32, deep: 1.05 } as const;
+export const CABINET = { from: 3.07, long: 3.65, back: 0.08, deep: 1.05 } as const;
 const UP = v3(0, 1, 0), EDGE = 0.3, FRONT = 0.45, BLIND = 0.4, SHEET = 'ribAsh', DARK = 'sheetGrey';
 
 /** Where a place along the stop and across it (+ to the buses) lies in the town. */
@@ -45,6 +47,22 @@ const metrobusStop: Builder = (kit, it, ground, detail) => {
     }
   }
   kit.material = detail === 2 ? 'concrete' : 'kerb'; for (const s of [0, L]) kit.quad(at(s, -half, top(s, -half) - 0.6), at(s, half, top(s, half) - 0.6), at(s, half, top(s, half)), at(s, -half, top(s, -half)), dir(s ? 1 : -1, 0));
+  // the island beyond the end: small stones within a kerb
+  if (stop.nose) {
+    const ring = stop.nose, low = (s: number, u: number, e = 0) => at(L + s, u, road(...onStop(stop, L + s, u)) + LEVEL.low + lift + e), within = ring.map(([s, u]): P => { const k = 1 - 0.2 / Math.max(0.6, Math.hypot(s - 1.5, u)); return s ? [1.5 + (s - 1.5) * k, u * k] : [0, u - Math.sign(u) * 0.2]; });
+    for (let i = 0; i + 1 < ring.length; i++) {
+      const [p, q, v, w] = [ring[i], ring[i + 1], within[i], within[i + 1]];
+      kit.material = detail === 2 ? 'concrete' : 'kerb'; kit.quad(low(...p), low(...q), low(...w), low(...v), UP); kit.quad(low(...p, -0.6), low(...q, -0.6), low(...q), low(...p), dir(p[1] - q[1], q[0] - p[0]));
+      kit.material = detail === 2 ? 'concrete' : 'setts'; kit.tri(low(...v), low(...w), low(1.5, 0), UP);
+    }
+    kit.tri(low(...within[0]), low(...within.at(-1)!), low(1.5, 0), UP);
+  }
+  // the railing between people waiting and the cars: a bar at the head and one at the foot, close set slats
+  if (stop.rail && detail < 2) {
+    const [from, to] = stop.rail, u = -half + 0.15, p = (s: number, e: number) => at(s, u, top(s, u) + e), n = detail ? 2 : Math.round((to - from) / 0.12); kit.material = 'iron';
+    kit.beam(p(from, 0.88), p(to, 0.88), 0.05, 0.04, UP); if (!detail) kit.beam(p(from, 0.1), p(to, 0.1), 0.04, 0.03, UP);
+    for (let i = 0; i <= n; i++) { const s = from + (to - from) * i / n, post = i % 12 === 0 || i === n || detail; kit.beam(p(s, post ? -0.05 : 0.1), p(s, 0.88), post ? 0.05 : 0.014, post ? 0.05 : 0.04, dir(1, 0)); }
+  }
   // the shelter
   const r = stop.roof, back = -half + stop.inset, soffit = top(r + ROOF.long / 2, 0) + ROOF.soffit, foot = (s: number, u: number) => top(s, u) - 0.05;
   const box = (s0: number, s1: number, u0: number, u1: number, y0: number | null, y1: number, of: string, caps = true) => {
@@ -70,7 +88,7 @@ const metrobusStop: Builder = (kit, it, ground, detail) => {
   };
   for (const side of [-1, 1]) { face(true, side); face(false, side); }
   // the panes along the back: posts where they meet, a bar at the foot and one at the head
-  for (const [p, q, n] of [[r + 0.12, c0, 2], [c1, end - 0.12, 4]]) {
+  for (const [p, q, n] of [[r + 0.12, c0, 3], [c1, end - 0.12, 3]]) {
     for (let i = 0; i <= n; i++) { const s = p + (q - p) * i / n; if (Math.abs(s - c0) > 0.01 && Math.abs(s - c1) > 0.01) box(s - 0.015, s + 0.015, w0, w0 + 0.03, null, soffit, 'ironPale', false); }
     const line = (s: number, e: number) => at(s, w0 + 0.015, top(s, w0) + e); kit.material = 'ironPale';
     kit.beam(line(p, 0.1), line(q, 0.1), 0.03, 0.05, UP); kit.beam(at(p, w0 + 0.015, soffit - 0.04), at(q, w0 + 0.015, soffit - 0.04), 0.03, 0.05, UP);

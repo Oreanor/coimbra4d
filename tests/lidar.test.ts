@@ -140,8 +140,8 @@ test('the baked survey preserves documented floor counts and bespoke houses', ()
   const fitted = town.houses.filter(h => h.lidar);
   // A house whose front has been written down keeps its survey in the profile of that front.
   // `parts` are left out: they do not always come from the laser.
-  const measured = town.houses.filter(h => h.lidar || h.front?.profile?.measured);
-  assert.ok(measured.length > 9000, String(measured.length));
+  const measured = town.houses.filter(h => h.lidar || h.front?.profile?.measured || (h.front?.profile?.eaves ?? 0) > 0); // (a front drawn by hand has the two heights of the survey, its planes are in its own module)
+  assert.ok(measured.length > 9400, String(measured.length));
   for (const h of fitted) {
     const { eaves, ridge, previous } = h.lidar!;
     assert.ok(ridge >= eaves && eaves >= h.floor + 2.45 * h.floors);

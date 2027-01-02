@@ -31,3 +31,14 @@ test('grilles and green metal belong to today; in 1934 and 1960 the metal is gre
 test('the far level still shows the windows of the front', () => {
   const g = points(built(2026, 2), 'glass'); for (const u of [-1.5, 0.45, 2.4]) assert.ok(g.some(([x, y, z]) => Math.abs(x - u) < 0.7 && y > 6 && z > -0.3), `window at ${u}`);
 });
+// The back and the late range behind it: street views of Rua da Sota (May 2014) and of the avenue (September 2026).
+test('the range on posts stands behind it today only; under it the lane is open', () => {
+  const [old, mid, now] = [1934, 1960, 2026].map((y) => built(y, 0)); for (const g of [old, mid]) { assert.ok(!g.has('oliveGreen') && !g.has('gravel')); assert.ok(points(g).every((p) => p[2] > -24.6)); }
+  const range = points(now).filter((p) => p[2] < -24.3); assert.ok(Math.max(...range.map((p) => p[1])) < 4.7); assert.ok(range.filter((p) => p[1] < -1.75).every(([x]) => x < -6.6 || x > 7), 'only its posts stand on the lane'); assert.ok(points(now, 'oliveGreen').length > 300, 'louvres');
+});
+test('the back has seven upper windows, a pair of arches at each end, in every year', () => {
+  for (const y of [1934, 1960, 2026]) { const g = points(built(y, 0), 'glass').filter((p) => Math.abs(p[2] + 23.46) < 0.02 && p[1] > 4); for (const x of [-6.6, -5, -2.06, 0, 2.06, 5, 6.6]) assert.ok(g.some((p) => Math.abs(p[0] - x) < 0.7), `${y}: ${x}`); assert.ok(!g.some((p) => Math.abs(p[0]) > 2.8 && Math.abs(p[0]) < 4.4)); }
+});
+test('the basement lights stand under the windows, below the ledge', () => {
+  const g = points(built(2026, 0), 'glass').filter((p) => p[0] < -7.5 && p[1] < -2); assert.ok(Math.max(...g.map((p) => p[1])) < -2.4); for (const z of [-20.9, -16.9, -14.1, -11.3]) { const own = g.filter((p) => Math.abs(p[2] - z) < 0.6).map((p) => p[2]); assert.ok(own.length && Math.abs((Math.min(...own) + Math.max(...own)) / 2 - z) < 0.01, `light at ${z}`); }
+});

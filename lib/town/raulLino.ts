@@ -3,6 +3,7 @@ import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
 import type { Detail } from './build.ts';
 import type { Ground, House } from './city.ts';
+import { archAt } from './glazing.ts';
 import { like1934 } from './like1934.ts';
 
 /**
@@ -51,14 +52,15 @@ function horn(kit: MeshKit, x: number, y: number, z: number, dx: number, dz: num
 /** Sash bars inside an opening cut into a wall. */
 function sash(kit: MeshKit, f: Facade, o: Opening, detail: Detail, depth: number, frame: string) {
   if (detail > 0) return;
-  const top = o.spring + o.rise * .92, b = (u0: number, u1: number, y0: number, y1: number, out = .05) => f.block(u0, u1, y0, y1, -depth, -depth + out);
+  // (every upright goes up to the arch as the wall is cut, in ten pieces)
+  const head = (u: number) => archAt(o, 10, u), b = (u0: number, u1: number, y0: number, y1: number, out = .05) => f.block(u0, u1, y0, y1, -depth, -depth + out);
   kit.material = frame;
-  for (const s of [-1, 1]) b(o.u + s * (o.half - .04) - .04, o.u + s * (o.half - .04) + .04, o.y0, o.spring, .08);
+  for (const s of [-1, 1]) b(o.u + s * (o.half - .04) - .04, o.u + s * (o.half - .04) + .04, o.y0, head(o.u + s * (o.half - .08)), .08);
   b(o.u - o.half, o.u + o.half, o.y0, o.y0 + .08, .08);
   if (o.rise === 0) b(o.u - o.half, o.u + o.half, o.spring - .08, o.spring, .08);
   const rail = o.y0 + (o.spring - o.y0) * (o.rise > 0 ? .86 : .68); b(o.u - o.half, o.u + o.half, rail - .04, rail + .04, .08);
-  kit.material = 'white'; b(o.u - .035, o.u + .035, o.y0 + .08, top, .06);
-  for (const s of [-.5, .5]) b(o.u + s * o.half - .014, o.u + s * o.half + .014, rail, o.spring + o.rise * .7);
+  kit.material = 'white'; b(o.u - .035, o.u + .035, o.y0 + .08, head(o.u), .06);
+  for (const s of [-.5, .5]) b(o.u + s * o.half - .014, o.u + s * o.half + .014, rail, head(o.u + s * o.half - Math.sign(s) * .014));
   for (const t of [.33, .66]) { const y = o.y0 + (rail - o.y0) * t; b(o.u - o.half, o.u + o.half, y - .014, y + .014); }
 }
 const flat = (u: number, half: number, y0: number, y1: number): Opening => ({ u, half, y0, spring: y1, rise: 0 });

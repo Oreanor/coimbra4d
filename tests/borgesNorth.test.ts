@@ -4,8 +4,12 @@ import { test } from 'node:test';
 import { borgesNorth, borgesNorthPlot, borgesNorthSeeds, borgesSouth1934Plot, YARD, STEPS } from '../lib/town/borgesNorth.ts';
 import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { buildHouse } from '../lib/town/houses.ts';
-import type { House, P } from '../lib/town/city.ts';
-import { frontFirst, outlineSeed } from '../scripts/town/plots.mjs';
+import type { City, House, P } from '../lib/town/city.ts';
+import { frontFirst, outlineSeed, setHouses } from '../scripts/town/plots.mjs';
+import { seenOutlines, todayOutlines } from '../scripts/town/seen.mjs';
+import { readCity } from '../scripts/town/bake.mjs';
+import { joined } from '../scripts/town/ends.mjs';
+import { cityIn } from '../lib/town/city.ts';
 import { middle } from '../scripts/town/outlines.mjs';
 import { isSame, sameFront, asSurveyed } from '../scripts/town/sameFronts.mjs';
 import { gunzipSync } from 'node:zlib';
@@ -49,6 +53,7 @@ test('the houses that stand today have in 1934 the heights the negative gives, a
   for (const year of [1934, 1960, 2026]) assert.equal(borgesSouth1934Plot(plain, year), plain); // (the whole survey of today in both years: data/same-fronts.json)
   for (const seed of [1525291817, 378681492, 1548500741, 1235434610, 2013709813, 1119010070]) assert.ok(isSame(seed, 1934) && isSame(seed, 1960), String(seed));
   for (const year of [1934, 1960]) assert.deepEqual(borgesSouth1934Plot({ ...plain, seed: 302491255 }, year).tops, [88, 89.8]); // (a storey lower than today)
+  for (const year of [1934, 1960]) assert.deepEqual(borgesSouth1934Plot({ ...plain, seed: 2019154875 }, year).tops, [86.2, 91.5]); // (before the works of 2006)
   const other = { ...plain, seed: 1 }, look = {} as never;
   assert.equal(borgesSouth1934Plot(other, 1934), other);
   assert.equal(borgesNorthPlot(other, 1960), other);
@@ -72,5 +77,16 @@ test('the big roof has four broad windows to the south and two in its wing, and 
     assert.equal(top(0).length, 4); assert.equal(top(1).length, 2); assert.equal(top(7).length, 0);
     const k = new MeshKit(); buildHouse(k, h, year, 0, () => h.floor - .3); const dark = [...k.finish()].find(([n]) => n === 'dark')?.[1].getAttribute('position'); let vents = 0; for (let i = 0; dark && i < dark.count; i++) if (dark.getY(i) > 89 && dark.getY(i) < 89.6 && dark.getX(i) < -40) vents++; assert.ok(vents >= 6, `${vents}`);
     for (const [i, o] of top(0).entries()) assert.ok(Math.abs(o.u + 13.65 / 2 - BIG_WINDOWS[0][i][0]) < .05 && o.y1 - o.y0 > 1.7, `${year} ${o.u} ${o.y0} ${o.y1}`);
+  }
+});
+
+test('A house drawn by the survey of today keeps the plot of that survey in 1934 and 1960', () => {
+  // Nos 5249 and 7651: the survey divides their plots otherwise than the map, and the build of both years dropped it (ticket 1314)
+  const city = readCity() as City, slope = (x: number) => 78 + x / 100, today = [...todayOutlines()].filter((o) => o && [1548500741, 1235434610].includes(outlineSeed(o.m))), old = seenOutlines().filter((o) => o && [1548500741, 1235434610].includes(outlineSeed(o.m)));
+  const bare = (year: number) => { const all = cityIn(city, year); return { ...all, streets: joined(all.streets, year).filter((s: { line: P[] }) => s.line.some(([x, z]) => Math.hypot(x + 20, z - 25) < 90)), monuments: [], walls: [] }; }, now = setHouses(bare(2026), 2026, slope, today) as House[];
+  const both = (L: House[]) => { const own = L.filter((h) => old.some((o) => outlineSeed(o.m) === h.seed)); assert.equal(own.length, 2); return own; };
+  both(now);
+  for (const year of [1934, 1960]) for (const h of both(setHouses(bare(year), year, slope, old, null, { year: 2026, streets: [], houses: now }) as House[])) {
+    const same = now.find((n) => n.seed === h.seed)!; assert.equal(h.drawnAs, 2026, `${h.seed} in ${year}`); assert.ok(h.front); assert.deepEqual(h.outline, same.outline);
   }
 });

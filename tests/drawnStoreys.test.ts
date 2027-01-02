@@ -12,7 +12,7 @@ import { bandeira544, bandeira544Seeds } from '../lib/town/bandeira544.ts';
 import { figueiraFoz538, figueiraFoz538Seeds } from '../lib/town/figueiraFoz538.ts';
 import { azevedo601, azevedo601Seeds } from '../lib/town/azevedo601.ts';
 import { herculano560, herculano560Seeds } from '../lib/town/herculano560.ts';
-import { urbano574, urbano574Seeds } from '../lib/town/urbano574.ts';
+import { urbano574, urbano574House, urbano574Seeds } from '../lib/town/urbano574.ts';
 import { henriques621, henriques621Seeds } from '../lib/town/henriques621.ts';
 import { lane552, lane552House, lane552Seeds } from '../lib/town/milagreLane552.ts';
 import { campos559, campos559House, campos559Seeds } from '../lib/town/camposContente559.ts';
@@ -33,7 +33,7 @@ const town: House[] = JSON.parse(gunzipSync(readFileSync('public/today/town.json
 // Without `measuredStoreys` a storey under 2.45 m is pulled up and the two come apart by up to .6 m.
 test('the storeys of a measured front are built where its drawing expects them', () => {
   for (const [look, seeds] of [[almeida549, almeida549Seeds], [almeida566, almeida566Seeds], [almeida604, almeida604Seeds], [bandeira540, bandeira540Seeds], [bandeira544, bandeira544Seeds], [figueiraFoz538, figueiraFoz538Seeds], [azevedo601, azevedo601Seeds], [herculano560, herculano560Seeds], [urbano574, urbano574Seeds], [henriques621, henriques621Seeds], [lane552, lane552Seeds], [campos559, campos559Seeds], [lousa553, lousa553Seeds], [machado613, machado613Seeds], [camilo651, camilo651Seeds], [marnoco662, marnoco662Seeds], [afonso584, afonsoFronts584Seeds], [nicolau569, nicolauFronts569Seeds], [castilho606, castilhoFronts606Seeds]] as const) for (const seed of seeds) {
-    const found = town.find(q => q.seed === seed), h = found && castilho606House(nicolau569House(afonso584House(marnoco662House(camilo651House(machado613House(lousa553House(campos559House(lane552House(found))))))))); if (!h?.outline) continue; // (the lane and the square also set their floors)
+    const found = town.find(q => q.seed === seed), h = found && urbano574House(castilho606House(nicolau569House(afonso584House(marnoco662House(camilo651House(machado613House(lousa553House(campos559House(lane552House(found)))))))))); if (!h?.outline) continue; // (the lane and the square also set their floors)
     const given = look(h, { floors: [], roof: {}, holes: () => [] } as unknown as Look).floors, [a, b] = h.outline, l = Math.hypot(b[0] - a[0], b[1] - a[1]), built: number[] = [], kit = new MeshKit();
     openingWatch.set(kit, (f, y) => {
       const p = f.at(0, 0, 0), q = f.at(1, 0, 0).sub(p);

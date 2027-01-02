@@ -24,8 +24,8 @@ const shop=(u:number,half:number,y1:number)=>d(u,half,y1,{glazed:true,colour:'ti
 const raised=(u:number,half:number,y0:number,y1:number)=>w(u,half,y0,y1,{pane:'door',colour:'timberDark'});
 
 /** A moulded head over an opening on its frieze. */
-const hood=(f:Wall,u:number,y0:number,y1:number,half=.98)=>{
-  f.kit.material='limeOld';f.block(u-.72,u+.72,y0,y1-.3,0,.05);f.block(u-half+.16,u+half-.16,y1-.3,y1-.16,0,.14);f.block(u-half+.06,u+half-.06,y1-.16,y1-.07,0,.24);
+const hood=(f:Wall,u:number,y0:number,y1:number,half=.98,bare='limeOld')=>{
+  f.kit.material=bare;f.block(u-.72,u+.72,y0,y1-.3,0,.05);f.block(u-half+.16,u+half-.16,y1-.3,y1-.16,0,.14);f.block(u-half+.06,u+half-.06,y1-.16,y1-.07,0,.24);
   f.kit.material='stoneOld';f.block(u-half,u+half,y1-.07,y1,0,.32);
 };
 /** A raised frame of stone round an opening. */
@@ -52,17 +52,17 @@ const sheets:Record<number,(h:House,old?:boolean)=>Sheet>={
       4:[NORTH.map(u=>shop(u,.55,2.58)),along(NORTH,.53,4.22,5.65,leaves),along(NORTH,.53,7.11,8.54,leaves),along(NORTH,.53,9.85,11.37,leaves)]},
     look:{wall:'white',band:'limeOld',wide:.1},
     draw:({kit,wall,y,detail})=>{
-      const f=wall(0),s=wall(1),n=wall(4);
-      for(const u of FRONT) { for(const [a,b] of [[5.66,6.22],[8.49,9.08],[11.21,11.7]] as const) hood(f,u,y+a,y+b);
-        kit.material='limeOld';f.block(u-.72,u+.72,y+6.22,y+7.01,0,.03);f.block(u-.72,u+.72,y+9.08,y+9.79,0,.03);f.block(u-.78,u+.78,y+2.2,y+2.32,0,.1);
+      const f=wall(0),s=wall(1),n=wall(4),bare=old ? 'limeGrey' : 'limeOld';
+      for(const u of FRONT) { for(const [a,b] of [[5.66,6.22],[8.49,9.08],[11.21,11.7]] as const) hood(f,u,y+a,y+b,.98,bare);
+        kit.material=bare;f.block(u-.72,u+.72,y+6.22,y+7.01,0,.03);f.block(u-.72,u+.72,y+9.08,y+9.79,0,.03);f.block(u-.78,u+.78,y+2.2,y+2.32,0,.1);
         kit.material='stoneOld';for(const o of [-.66,.66]) f.block(u+o-.1,u+o+.1,y+2.78,y+3.09,0,.42); }
-      hood(s,1.33,y+5.5,y+6.1,.75);hood(s,1.33,y+8.25,y+8.95,.75);hood(s,1.33,y+10.95,y+11.6,.75);
+      for(const [a,b] of [[5.5,6.1],[8.25,8.95],[10.95,11.6]] as const) hood(s,1.33,y+a,y+b,.75,bare);
       kit.material='stoneOld';f.block(1.24,16.5,y+3.09,y+3.27,0,.58);f.block(0,f.l,y+3.2,y+3.27,0,.05);
       if(old) { rail(f,1.3,16.44,y+3.27,.55,detail);kit.material='stoneOld';f.block(.3,17.2,y-.75,y+.06,0,1.5); }
       else for(const u of FRONT) rail(f,u-1.14,u+1.14,y+3.27,.55,detail);
-      // the corners: painted ashlar on a stone foot, a capital under the eaves
-      for(const [g,a,b] of [[f,0,.86],[f,f.l-1.1,f.l],[n,n.l-.78,n.l],[n,0,.42]] as const) {
-        kit.material='stoneOld';g.block(a,b,y-.6,y+.54,0,.09);kit.material='limeOld';g.block(a,b,y+.54,y+11.38,0,.04);
+      // the corners: ashlar on a stone foot, a capital under the eaves; at the lane they go round the corner (alta-218 and pl. CCVIII), greyer than the wall
+      for(const [g,a,b] of [[f,0,.86],[f,f.l-1.1,f.l],[s,0,.52],[n,n.l-.78,n.l],[n,0,.42]] as const) {
+        kit.material='stoneOld';g.block(a,b,y-.6,y+.54,0,.09);kit.material=old ? 'stoneOld' : 'limeGrey';g.block(a,b,y+.54,y+11.38,0,.04);
         if(b-a>.5) { g.block(a,b,y+11.38,y+11.6,0,.1);g.block(a-.04,b+.04,y+11.6,y+11.95,0,.2);g.block(a-.08,b+.08,y+11.95,y+12.3,0,.32); } }
       kit.material='limeOld';f.block(0,f.l,y+12.08,y+12.3,0,.14);f.block(0,f.l,y+12.3,y+12.48,0,.32);s.block(0,s.l,y+12.3,y+12.48,0,.24);
       for(const u of NORTH) { frame(n,u,.55,y,y+2.58,.2,false);n.block(u-.85,u+.85,y+2.78,y+2.86,0,.1);for(const [a,b] of [[4.22,5.65],[7.11,8.54],[9.85,11.37]] as const) frame(n,u,.53,y+a,y+b); }

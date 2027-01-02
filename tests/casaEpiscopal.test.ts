@@ -13,8 +13,9 @@ const points = (detail: 0 | 1 | 2) => {
   return out;
 };
 
-test('the house opens in 1961 and keeps to its plan', () => {
-  assert.equal(m.from, 1961);
+// (shown from 1960: the town plan of that year, Ascensão's, already has it; the bishop moved in in 1961)
+test('the house stands from the plan of 1960 and keeps to its own plan', () => {
+  assert.equal(m.from, 1960);
   for (const detail of [0, 1, 2] as const) for (const [, x, y, z] of points(detail)) {
     assert.ok(Number.isFinite(x + y + z)); assert.ok(x > -26.5 && x < 31.5 && z < 6.5 && z > -36.6 && y < 17, `${detail}: ${x} ${y} ${z}`);
   }

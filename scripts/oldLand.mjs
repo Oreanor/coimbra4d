@@ -4,7 +4,7 @@
 // Three things have changed the shape of the land since:
 // - The Mondego has laid down some fifteen metres of sand and mud. Its water at Coimbra stood 2–3 m over the sea at the
 //   beginning of our era (Loureiro, after Rossa 2001; here 3.5 m, A CHOICE within the 2 to 6 m that the finds allow, for no deposit of
-//   the river has a date of its own), 11.9 m in 1513 and 17 m in 1872 (Alarcão 2012); the sea came up to about Taveiro.
+//   the river has a date of its own), 9.9 m in 1513 and 15 m in 1872 (Alarcão 2012, p. 90); the sea came up to about Taveiro.
 // - The town has built over its own hill. How that lay without the houses is in Alarcão's plan of the eleventh century (Portvgalia 42,
 //   2021, fig. 5: contours every 5 m), taken off by hand into old/hill.bin.gz. Where the ground is known to have stood in each year, by digs,
 //   old town surveys and today's laser measurement, is in old/levels.json, and puts it right.
@@ -24,13 +24,14 @@ const old = JSON.parse(read('old.json').toString()), table = JSON.parse(read('le
  * the plain today. The town's figures lean on the books: the water a little over Loureiro's 2 to 3 m, the plain the top of the river's own gravel under the convent of
  * S. Domingos, 8.2 to 10.2 m (Almeida, Silva, Dias, Perpétuo 2013, fig. 5; today's street there is at 20). The sea's are nought; between them, and up to the
  * gorge where the bed is rock, A GUESS of even fall.
- * Above the town two more: the summer water just before the weir of 1981, and since. Portela, before: 21 m, off two photographs of its two bridges (1912-40), whose decks the
+ * From the town's weir on, up and down, two more: the summer water about 1934, and since the weir of 1981. At the railway bridge (-1467, -1000) the first is 11.9 m, 3.6 m under the town's: 11 to 11.5 in 1872, 13 in
+ * high water about 1925, off photographs on spans of 43 m (dossiers/mondego-level.md); between the two an even fall, though an older weir stood about there by 1942. Below the weir the second is the laser's. Portela, before: 21 m, off two photographs of its two bridges (1912-40), whose decks the
  * laser of 2024 has at 31.3 and 42.9 m; between it and the town an even fall. Since: the weir's pool, by the laser level to within 0.2 m from the weir to past Portela. Further up A GUESS.
  */
 export const VALLEY = [
   [-8.8557, 40.1460, 0, 0.6, 1.2], [-8.7962, 40.1181, 0, 0.6, 1.5], [-8.7257, 40.1482, 0, 0.7, 2.4], [-8.6838, 40.1500, 0, 0.8, 3], [-8.6509, 40.1605, 0, 1, 4], [-8.6169, 40.1835, 0.05, 1.3, 4],
-  [-8.5880, 40.1912, 0.25, 1.9, 4.8], [-8.5420, 40.2006, 0.8, 3.2, 7], [-8.5120, 40.2126, 1.4, 4.8, 9], [-8.4907, 40.2153, 1.9, 5.8, 10.8], [-8.4648, 40.2198, 2.6, 7, 13], [-8.4536, 40.2201, 2.8, 7.4, 14.6],
-  [-8.4400, 40.2150, 3.2, 8, 16.5], [-8.4325, 40.2070, 3.5, 8.6, 18.5, 17.5, 18], [-8.4242, 40.1957, 4, 9.2, 19.6, 18.6, 18], [-8.4224, 40.1833, 4.7, 10, 21, 19.6, 18], [-8.4144, 40.1783, 5.3, 10.6, 22, 20.3, 18], [-8.4049, 40.1799, 5.9, 11.2, 23, 20.9, 18], [-8.3930, 40.1869, 6.9, 12.4, 23.6, 21.8, 18],
+  [-8.5880, 40.1912, 0.25, 1.9, 4.8], [-8.5420, 40.2006, 0.8, 3.2, 7], [-8.5120, 40.2126, 1.4, 4.8, 9], [-8.4907, 40.2153, 1.9, 5.8, 10.8], [-8.4648, 40.2198, 2.6, 7, 13, 10.6, 10.2], [-8.4536, 40.2201, 2.8, 7.4, 14.6, 11.2, 10.8],
+  [-8.44298, 40.21812, 3, 7.9, 16, 11.9, 12], [-8.4400, 40.2150, 3.2, 8, 16.5, 12.9, 12.4], [-8.4325, 40.2070, 3.5, 8.6, 18.5, 15.5, 18], [-8.4242, 40.1957, 4, 9.2, 19.6, 17.1, 18], [-8.4224, 40.1833, 4.7, 10, 21, 18.6, 18], [-8.4144, 40.1783, 5.3, 10.6, 22, 19.5, 18], [-8.4049, 40.1799, 5.9, 11.2, 23, 20.4, 18], [-8.3930, 40.1869, 6.9, 12.4, 23.6, 21.5, 18],
   [-8.3677, 40.1995, 10.5, 17, 30, 24, 21.5], [-8.3470, 40.2107, 16, 23, 34, 29, 28], [-8.3204, 40.2344, 25, 32, 39], [-8.2795, 40.2552, 31, 37, 39.5], [-8.2747, 40.2689, 34, 40, 40],
 ];
 
@@ -39,6 +40,11 @@ export const VALLEY = [
  * (fig. 1), the northern one is the bed the maps still call Rio Velho, which it follows on his map too. The widths are A GUESS.
  */
 const [, , ...southern] = old.arms.south, [, , ...middle] = old.arms.middle, weir = [-1080, -620];
+/** The weir of 1981, from bank to bank, and how far below it (over 0) or above it a place lies, m. Under it the water stands at 12.4 m and falls 1.35 m in a kilometre, over it at 18 (laser survey of 2024). */
+const DAM = [[-1156, -775], [-1327.5, -642.5]], belowDam = (x, y) => { const [[a, b], [c, d]] = DAM; return ((x - a) * (b - d) + (y - b) * (c - a)) / Math.hypot(c - a, d - b); };
+const dammed = (x, y, water) => { const s = belowDam(x, y); return s > 0 ? Math.min(water, 12.4 - 1.35 * Math.min(1, s / 1000)) : Math.max(water, 18); };
+/** 0..1: where the river of our time runs under the weir between steep banks, as the survey of 2024 has them for 1.5 km down. */
+const walled = (x, y) => { const s = belowDam(x, y); return s > 0 ? 1 - smooth(1500, 2500, s) : 0; };
 /** m round a measured height */
 const DUG_REACH = 26;
 const RIO_VELHO = [[-1637, -1735], [-1779, -1880], [-1931, -2052], [-2145, -2382], [-2298, -2543], [-2447, -2798], [-2561, -2951], [-2733, -3100], [-2971, -3214], [-3323, -3273], [-3640, -3359], [-3824, -3392], [-3940, -3310], [-4092, -3160], [-4280, -2987], [-4434, -2828], [-4704, -2701], [-4933, -2731], [-5187, -2853]];
@@ -54,7 +60,7 @@ const FULLEST = 1934;
 export function oldLand(forum, year = 100) {
   const M = 6_371_008.8 * Math.PI / 180, east = (lng) => (lng - forum[0]) * M * Math.cos(forum[1] * Math.PI / 180), south = (lat) => (forum[1] - lat) * M;
   // (a place every 250 m, so that the nearest ones count together and nothing jumps in the bends)
-  const line = [], wetter = (waterIn(year) - 3.5) / (17.5 - 3.5), higher = (plainIn(year) - 8.6) / (18.5 - 8.6);
+  const line = [], wetter = (waterIn(year) - 3.5) / (15.5 - 3.5), higher = (plainIn(year) - 8.6) / (18.5 - 8.6);
   VALLEY.forEach(([lng, lat, ...rest], i) => {
     // (how far the water and the plain have come from what they were to what they are goes for all the valley as it goes for the town)
     const [water, plain, now, before = Math.max(water, now - 1), pool] = rest, p = [east(lng), south(lat), pool !== undefined && year > 1981 ? pool : mix(water, before, wetter), plain, now, mix(plain, now, higher)], q = line.at(-1);
@@ -78,7 +84,8 @@ export function oldLand(forum, year = 100) {
   function valley(x, y) {
     const near = Math.max(Math.abs(x), Math.abs(y)) < NEAR, cell = near ? 60 : 400, u = x / cell, v = y / cell, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
     five.fill(0); corner(i, j, near, (1 - a) * (1 - b)); corner(i + 1, j, near, a * (1 - b)); corner(i, j + 1, near, (1 - a) * b); corner(i + 1, j + 1, near, a * b);
-    return { away: five[0], water: five[1], first: five[2], today: five[3], plain: five[4] };
+    const below = year > 1981 && near ? walled(x, y) : 0;
+    return { away: five[0], water: year > 1981 && near ? dammed(x, y, five[1]) : five[1], /** the water the land beside is wet from: under the weir the river runs deep between its banks, and they do not go down with it */ damp: below ? mix(five[1], five[4] - 0.66, below) : undefined, first: five[2], today: five[3], plain: five[4] };
   }
   /** How much of today's height the river has laid down since this year: on the plain all it has risen by, on the slopes above it less and less. */
   function since(h, at) {
@@ -267,7 +274,7 @@ export function oldLand(forum, year = 100) {
    * 0..1: where the bank has been measured as it is in our time. Since the weir of 1981 the river is held level through the town, and its banks are walls and short slopes: the survey of
    * 2024 has the ground at 19 to 20 m right up to the edge, and no strand before it.
    */
-  const banked = (x, y) => year >= 1981 ? laserCounts(x, y) : 0;
+  const banked = (x, y) => year >= 1981 ? Math.max(laserCounts(x, y), walled(x, y)) : 0;
   /** What has been dug out and is kept dry (`works` that are `dry`): its ground by the laser, and how surely one is inside it; nothing elsewhere. */
   function pit(x, y) { for (const w of works) if (w.dry && w.years[1] <= year && within(x, y, w.outline)) return { h: ground(x, y), counts: smooth(0, 12, toEdge(x, y, w.outline)) }; }
   /**

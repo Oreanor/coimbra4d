@@ -12,7 +12,7 @@ import { Solids } from '../lib/town/solids.ts';
 import { plotsOf } from '../lib/town/plots.ts';
 import { stairProfile, streetFloor, streetGrade } from '../lib/town/streetGrade.ts';
 import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
-import { calcada, coruche, calcadaHouses, priorCalcadaPlots, storeysWritten } from '../scripts/town/calcada.mjs';
+import { calcada, coruche, calcadaHouses, pracaWest, priorCalcadaPlots, storeysWritten } from '../scripts/town/calcada.mjs';
 import { fitted, throughPortagem, monumentFeet } from '../scripts/town/widths.mjs';
 import { detailStreets } from '../scripts/town/details1500.mjs';
 import { streetBand } from '../scripts/town/entrances1500.mjs';
@@ -39,11 +39,14 @@ test('Calçada uses the same profile with or without the inherited 1570 rectangl
   for(const id of [825587421,1606384158])
     assert.deepEqual(town.houses.find(h=>h.seed===id)!.joined,[true,true]);
   assert.deepEqual(town.houses.find(h=>h.seed===1261539261)!.joined,[true,false]);
-  assert.equal(prior.length,town.houses.length-13-coruche.frontages.length);
+  // (and the west side of the Praça came with ticket 1325)
+  assert.equal(prior.length,town.houses.length-13-coruche.frontages.length-pracaWest.frontages.length);
   assert.ok(!town.houses.some(h=>h.seed===old.seed));
   for (const list of [prior,[...prior,old],town.houses]) {
     const row = calcadaHouses(list,1500,ground);
-    assert.deepEqual(JSON.parse(JSON.stringify(row)),town.houses);
+    // (the mark of a walled yard is laid on the houses after these rows are, by scripts/town/cortinhais.mjs)
+    const unmarked = (all: Town['houses']) => all.map(({ yard, ...h }) => h);
+    assert.deepEqual(unmarked(JSON.parse(JSON.stringify(row))),unmarked(town.houses));
     const [street] = throughPortagem(detailStreets(fitted(axis,row,1500),1500,row),town.monuments);
     assert.deepEqual(street.room,town.streets.find(s=>s.id===route)!.room);
     for(const year of [1185,1570]) assert.equal(calcadaHouses(list,year,ground),list);

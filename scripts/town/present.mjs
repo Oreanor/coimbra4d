@@ -128,6 +128,7 @@ export function present(town) {
   // One house may have been measured anew. Many at once mean that the build no longer knows them again: on 31.12.2026
   // the ground moved by 2 cm and 82 photographed fronts went from the city without a word.
   if (lost.length > 8) throw new Error(`Записи о домах не применились (data/republica-2026.json), домов ${lost.length}: ${lost.slice(0, 12).join(', ')}. Пол или контур разошлись с записью.`);
+  if (lost.length) console.warn(`Записи о домах не применились (data/republica-2026.json): ${lost.join(', ')}. Пол или контур разошлись с записью.`);
   // Castro Matoso 11D (2079): the plan was drawn round its top storey. The street wall below stands
   // a metre further out (laser survey of 2024: 97.3 m there, 99.2 m over the top storey).
   const matoso = lots.get(2071192388);

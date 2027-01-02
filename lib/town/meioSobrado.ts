@@ -6,13 +6,13 @@ import { dice } from './dice.ts';
 // (PDF 72). In the crown's register of 1395 it is 2 of about 87 houses (PDF 152-153; 87 from the shares on p. 126), in the town's of 1532 a house and a stable (PDF 170-171). Houses deeper than 10.5 m have a lower part behind in houses.ts (`cut`);
 // these are the shallower ones, free on both sides, so more of them stand on the edges of the town. The share is a guess by the 2 of 87. Ticket 1137, dossiers/era-details.md.
 type P = readonly [number, number];
-export const SHARE = 0.16;
+export const SHARE = 0.9; // (of the shallow houses free on both sides, 26 to 56 in a town: with it 1 to 2.5 % of all houses are such. It was 0.16 before every party wall was measured, ticket 1244)
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Which room has the upper floor, if this house is one of these. */
 export function halfFloor(h: House, year: number): 'street' | 'behind' | undefined {
   if (year < 1300 || year > 1700 || h.floors !== 2 || (h.kind !== 'house' && h.kind !== 'shop')) return;
-  if (h.open || h.onWall || h.beside || h.joined?.some(Boolean) || h.d < 6.5 || h.d > 10.5 || h.w < 3.4 || (h.outline && h.outline.length !== 4)) return;
+  if (h.open || h.onWall || h.beside || h.joined?.some(Boolean) || h.d < 6 || h.d > 10.5 || h.w < 3 || (h.outline && h.outline.length !== 4)) return;
   if (dice(h.seed, 111) >= SHARE) return;
   return dice(h.seed, 112) < 0.5 ? 'street' : 'behind';
 }

@@ -43,8 +43,13 @@ const EARLY = [
   [,,47.5,49.5,51.4,52.3,],
 ];
 
+// The walled garden across the lane from the Torre de Anto stands on its own wall (lib/town/monuments/antoYard.ts, from 1934: YARD_FROM): under it the land stays as low as the lane at the
+// wall's foot, by the same survey, or it would come out of the ground before the wall (ticket 1200). Row, column, height.
+const YARD_FROM = 1934, YARD = [[3, 4, 60.3], [4, 4, 60.2], [5, 3, 57.2]];
+
 /** The height of the point of the relief at a place in a year, where it would else be `h`. */
 export function ribasGround(x, z, h, year) {
   if (year < RIBAS_FROM) return h;
-  return (year < 1570 ? EARLY : LATE)[Math.round((z - Z) / PACE)]?.[Math.round((x - X) / PACE)] ?? h;
+  const row = Math.round((z - Z) / PACE), column = Math.round((x - X) / PACE), yard = year >= YARD_FROM && YARD.find(([j, i]) => j === row && i === column);
+  return yard ? yard[2] : (year < 1570 ? EARLY : LATE)[row]?.[column] ?? h;
 }

@@ -60,10 +60,30 @@ test('what the years change', () => {
   const south = row('colegio-novo-south'), tower = (year: number) => top(drawn(south, 0, year), -8, -1, 22, 28.5); assert.ok(tower(1777) < 12 && tower(1873) > 20); // the bell tower of 1859
   assert.deepEqual([1660, 1777, 1873].map((y) => state(y).pyramids), [true, false, true]); assert.ok(state(1660).arch && state(1873).arch && !state(1934).arch);
   const point = row('colegio-novo-point'); assert.ok(top(drawn(point, 0, 1934), 60, 75, 21, 30) > 8 && top(drawn(point, 0, 2026), 62, 75, 21, 30) < 6.5); // kitchen roof and chimneys, then a flat roof
-  // the great chimney where the town plan of 1934 has its small square, roofs falling from it on all sides; the room by the point under its own hips, highest inside it; the court open
-  const old = drawn(point, 0, 1934); assert.ok(top(old, 64.4, 66.8, 24.8, 27.2) > 13 && top(old, 60, 64, 20.5, 37) < 9 && top(old, 67, 70.5, 21, 30) < 9);
-  assert.ok(Math.abs(over(old, 80, 16.8) - 12.4) < 0.3 && over(old, 84, 13) < 11.5 && over(old, 77.3, 22.5) < 11.5 && over(old, 66, 16) < 1.5);
+  // the great chimney where the town plan of 1934 has its small square, roofs falling from it to the valley and to the court; the room by the point under its own hips, highest inside it; the court open
+  const old = drawn(point, 0, 1934); assert.ok(top(old, 64.4, 66.8, 24, 26.4) > 14 && top(old, 60, 64, 20.5, 37) < 9.2 && top(old, 67, 70.5, 21, 30) < 9.8);
+  assert.ok(Math.abs(over(old, 78.3, 15.5) - 13.5) < 0.3 && over(old, 84, 13) < 12.2 && over(old, 66, 16) < 1.5);
   assert.ok(over(old, 65.2, 30.5) < over(old, 65.4, 27.6) && over(old, 65.2, 30.5) > 6.4);
+  // the gable of that room stands along the college (plan of 1934, front of 1977, photograph of 1973): over the front it ends at u 78.7, by the wing at 75.2, and what lies before it is the kitchen's roof
+  for (const [u, v] of [[79.3, 19], [77, 20.5], [75.6, 20.5], [75.6, 14]]) assert.ok(over(old, u, v) > 11.5, `no room at ${u}, ${v}: ${over(old, u, v)}`);
+  for (const [u, v, y] of [[78, 21.5, 7.6], [77, 22.6, 7.4], [75.5, 23.5, 8.2], [73, 26, 7.3]]) assert.ok(over(old, u, v) < y && over(old, u, v) > 6.3, `the kitchen's roof at ${u}, ${v}: ${over(old, u, v)}`);
+  // from the corner of the building 4.5 to 5 m of blank wall before the first window, then 2.5 m, 4.3 and 4 to the next ones
+  const glass = old.filter((c) => c.name === 'glass' && c.p[0] < 77 && c.p[0] > 60 && c.p[1] > 22 && c.p[2] > 0.5 && c.p[2] < 4.3).map((c) => c.p[0]);
+  for (const u of [74.65, 72.58, 69.33, 66.2, 63.63]) assert.ok(glass.some((g) => Math.abs(g - u) < 0.5), `no window at ${u}`); assert.ok(Math.max(...glass) < 75.2);
+  const corner = old.filter((c) => c.name === 'stoneOld' && c.p[2] > 0.35 && c.p[2] < 0.4 && c.p[0] > 77 && c.p[0] < 78.4 && c.p[1] > 21.5 && c.p[1] < 23.6); assert.ok(corner.length > 0, 'no stone corner');
+  // no slit: from the valley every level look at the old kitchen and the room meets a wall, at any distance
+  for (const d of [0, 1, 2] as const) { const meshes = (() => { const kit = new MeshKit(); NOVO_KINDS[point.kind](kit, point, () => -1, d, 1934); return [...kit.finish()].map(([, g]) => new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))); })(), ray = new THREE.Raycaster(), to = frameOf([...HOME.at], HOME.turn, HOME.floor), from = frameOf([...point.at], point.turn, point.floor!).invert(), at = (u: number, v: number, y: number) => new THREE.Vector3(-v, y, -u).applyMatrix4(to).applyMatrix4(from);
+    for (let u = 60.2; u < 84.6; u += 0.4) for (let y = 0.6; y < (u > 78.8 ? 11.5 : 6.3); y += 0.45) { const eye = at(u + 20, 60, y), aim = at(u, u > 77.2 ? 11.5 + (85 - u) * 1.5 : 37.5 - (u - 59.7) * 0.817, y), far = eye.distanceTo(aim); ray.set(eye, aim.sub(eye).normalize()); const hit = ray.intersectObjects(meshes)[0]; assert.ok(hit && hit.distance < far + 1.6, `${d}: a slit at ${u.toFixed(1)}, ${y.toFixed(2)}`); } }
+});
+
+test('before the works that ended in 1985 a casement and a pipe look over the kitchen roof under the eaves of the west range (photograph of 1973)', () => {
+  const end = (year: number, name: string) => drawn(row('colegio-novo'), 0, year, -12).filter((c) => c.name === name && c.p[0] > 59.2 && c.p[0] < 59.9 && c.p[1] > 20 && c.p[1] < 36.5 && c.p[2] > 6.4 && c.p[2] < 9.05).map((c) => c.p);
+  for (const year of [1873, 1934, 1960]) {
+    const glass = end(year, 'glass'), [v0, v1] = [Math.min(...glass.map((p) => p[1])), Math.max(...glass.map((p) => p[1]))]; assert.ok(Math.abs((v0 + v1) / 2 - 32.15) < 0.15 && Math.abs(v1 - v0 - 0.86) < 0.15 && Math.abs(Math.max(...glass.map((p) => p[2])) - 8.8) < 0.1, `${year}: ${v0}, ${v1}`);
+    assert.ok(end(year, 'lead').some((p) => Math.abs(p[1] - 35.3) < 0.15), `${year}: no pipe`);
+    const roof = over(drawn(row('colegio-novo-point'), 0, year), 59.75, 32.15); assert.ok(roof > 6.5 && roof < 7.2, `${year}: the roof reaches the sill: ${roof}`);
+  }
+  assert.equal(end(2026, 'glass').length, 0);
 });
 
 test('balconies of stone, a figure in the gable on the street, and what the works that ended in 1985 opened', () => {

@@ -2,7 +2,8 @@
 // Distances run from the tower towards Santa Clara on each period's
 // own mapped alignment. The earlier alignment is conjectural.
 // Mapped river portal, shared with the approach under the quay coping.
-export const MANUELINE_GATE = { x: -359, z: 213, deck: 21, width: 7.70, wall: 0.77 };
+// The roadway: 21.46 m over the datum of Figueira (fig. 6), 1.79 m below mean sea level as for the arches under it.
+export const MANUELINE_GATE = { x: -359, z: 213, deck: 19.67, width: 7.70, wall: 0.77 };
 export type Arch = { s: number; half: number; top: number; radius?: number; stilt?: boolean };
 
 // Fig. 16, lower row: preceding masonry and clear span at the impost.

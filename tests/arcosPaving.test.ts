@@ -91,8 +91,13 @@ test('two paths lead from the end of the balustrade under the arches to the door
     for (let i = 0; a && i < a.count; i++) if (a.getX(i) < -38) { const p = new Vector3(a.getX(i), 0, a.getZ(i)).applyMatrix4(frame); if (!out.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < 4)) out.push([p.x, p.z]); }
     return out;
   };
-  const today = doors(2026); assert.equal(today.length, 2); assert.equal(doors(1960).length, 0);
+  const today = doors(2026); assert.equal(today.length, 2); assert.equal(doors(1900).length, 0);
   const near = (p: P, ring: readonly P[]) => inside(...p, ring) ? 0 : Math.min(...ring.map((a, i) => { const b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz); }));
   for (const door of today) assert.ok(paths.some((s) => near(door, s.line) < 1), `no path to ${door}`);
   for (const s of paths.slice(0, 2)) assert.ok(near([334.9, 206.9], s.line) < 0.1 && pavingOf(s, 2026).way === 'setts', s.id);
+});
+
+test('beyond the survey the square keeps the land, and no point of it is lost', () => {
+  assert.equal(arcosLevel(434, 255), null);
+  for (const detail of [0, 1, 2] as const) for (const [name, geom] of draw(square, land, detail)) assert.ok(geom.getAttribute('position').array.every(Number.isFinite), `${name} at detail ${detail}`);
 });

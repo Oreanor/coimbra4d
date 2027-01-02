@@ -61,7 +61,7 @@ const X = 438, Z = 206, PACE = 8, LEVELS = [
 ] as const;
 export function arcosLevel(x: number, z: number): number | null {
   const a = (x - X) / PACE, b = (z - Z) / PACE, i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, up = LEVELS[j], low = LEVELS[j + 1];
-  return up?.[i + 1] === undefined || low?.[i + 1] === undefined ? null : (up[i] * (1 - u) + up[i + 1] * u) * (1 - v) + (low[i] * (1 - u) + low[i + 1] * u) * v;
+  return i < 0 || up?.[i + 1] === undefined || low?.[i + 1] === undefined ? null : (up[i] * (1 - u) + up[i + 1] * u) * (1 - v) + (low[i] * (1 - u) + low[i + 1] * u) * v;
 }
 /** The land the square and the lane about the lawn lie on: the relief's points are 7 m apart and go in waves of half a metre where the survey has an even slope. */
 export const arcosLand = (ground: Ground): Ground => (x, z) => Math.max(ground(x, z), (arcosLevel(x, z) ?? -Infinity) - 0.05);

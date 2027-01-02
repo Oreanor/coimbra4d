@@ -5,7 +5,7 @@ import { MeshKit } from '../src/world3d/landmarks/meshKit.ts';
 import { inRing } from '../src/geometry/planar.ts';
 import type { P, Street } from '../lib/town/city.ts';
 import { holdsOf, LATTICE, LATTICE_ROAD, mains1960, rowOf, ROWS, SEEN } from '../lib/town/monuments/mains1960.ts';
-import { tramSections1960 } from '../lib/town/monuments/tram1960.ts';
+import { ARCH_POST, tramSections1960, tramsIn } from '../lib/town/monuments/tram1960.ts';
 import { clearOf, tramWires } from '../lib/town/monuments/tramWires.ts';
 import { PALETTE } from '../lib/town/palette.ts';
 import { pathOf } from '../lib/town/walls.ts';
@@ -54,4 +54,21 @@ test('the masts of the tram carry the mains at Celas, on the way to Tovim and in
   const one = (() => { const kit = new MeshKit(); kit.material = 'ironWhite'; kit.box(0, 0, 0, 1, 0.1, 0.1); return kit.finish().get('ironWhite')!.getAttribute('position').count; })();
   assert.equal(insulators('largo-da-cruz-de-celas') / one, 12); assert.ok(insulators('rua-brigadeiro-correia-cardoso-2') / one >= 60); assert.ok(insulators('rua-padre-antonio-vieira-1960') / one >= 120);
   assert.equal(insulators('avenida-dias-da-silva'), 0);
+});
+
+test('the tram poles of 1960 are green, those of the quay white, those of 1934 stay black', () => {
+  /** What the feet of the posts are painted with, those below the ground. */
+  const feet = (year: number, way: Street) => { const out: string[] = []; for (const section of tramsIn(way, year)) { const kit = { material: '', beam() {}, box() {}, loft(ring: { y: number }[]) { if (ring[0].y < -0.3) out.push(this.material); } }; tramWires(kit as unknown as MeshKit, section, () => 0, way.width ? { path: pathOf(way.line), kerb: way.width / 2, half: way.width / 2, clear: clearOf(town, year), year } : null, 0); } return out; };
+  const of60 = town.flatMap((w) => feet(1960, w)), count = (k: string) => of60.filter((m) => m === k).length;
+  assert.deepEqual([...new Set(of60)].sort(), ['bronzePatina', 'concrete', 'white']); assert.ok(count('bronzePatina') > 300 && count('white') > 10 && count('white') < 40, `${count('bronzePatina')} ${count('white')}`);
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(PALETTE.bronzePatina.slice(i, i + 2), 16)); assert.ok(g > r && g > b);
+  const of34 = (JSON.parse(readFileSync(new URL('../data/streets.json', import.meta.url), 'utf8')) as Street[]).filter((w) => w.from <= 1934 && (w.to ?? 9999) > 1934).flatMap((w) => feet(1934, w)); assert.ok(of34.length > 100 && of34.every((m) => m === 'iron' || m === 'white'), [...new Set(of34)].join());
+});
+test('the thick pole before the arch of honour stands on its shoe where the slide shows it (arquin-24625)', () => {
+  // the camera of the slide, from the arches and the round corner of no. 2185: its place, its bearing and its lens in pixels
+  const [x, z] = ARCH_POST.at, turn = 356.5 * Math.PI / 180, dx = x - 495.4, dz = z - 313.1, ahead = dx * Math.sin(turn) - dz * Math.cos(turn), aside = dx * Math.cos(turn) + dz * Math.sin(turn);
+  assert.ok(Math.abs(2209 + 3839 * aside / ahead - 2694) < 25, String(2209 + 3839 * aside / ahead)); assert.ok(Math.abs(ARCH_POST.high * 3839 / ahead - 739) < 30);
+  const way = of('rua-alexandre-herculano'), kit = new MeshKit(), section = tramSections1960(way).find((s) => s.stout)!; tramWires(kit, section, () => 0, null, 0);
+  const wide = (name: string, low: number, high: number) => { const p = kit.parts.get(name)!; let r = 0; for (let i = 0; i < p.length; i += 3) if (p[i + 1] >= low && p[i + 1] <= high && Math.hypot(p[i] - x, p[i + 2] - z) < 1) r = Math.max(r, Math.hypot(p[i] - x, p[i + 2] - z)); return 2 * r; };
+  assert.ok(Math.abs(wide('iron', 0.5, 4.5) - 0.4) < 0.03, String(wide('iron', 0.5, 4.5))); assert.ok(wide('concrete', 0, 0.5) > 0.5);
 });

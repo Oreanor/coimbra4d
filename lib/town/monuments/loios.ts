@@ -3,6 +3,7 @@ import type { Builder } from '../build.ts';
 import { frameOf } from '../build.ts';
 import { courtFaces, facade, turned, UP, DOWN, v3, type Detail, type Facade, type V3 } from './medievalKit.ts';
 import { MeshKit, rail } from './modernParts.ts';
+import { archAt } from '../glazing.ts';
 import { side } from '../../../src/world3d/landmarks/coimbraParts.ts';
 import { figure } from '../../../src/world3d/landmarks/parts.ts';
 
@@ -48,7 +49,7 @@ function wall(f: Facade, u0: number, u1: number, y0: number, y1: number, rows: r
       if (q.as === 'door') { kit.material = 'dark'; f.panel(q.u - 0.02, q.u + 0.02, q.y0, top - 0.05, 0.07 - deep); }
       else if (!q.as && !q.plain) {
         kit.material = WHITE; const bar = (a: number, b: number, c: number, d: number) => f.panel(q.u + a, q.u + b, c, d, 0.05 - deep), h = q.half;
-        bar(-h, 0.05 - h, q.y0, q.spring); bar(h - 0.05, h, q.y0, q.spring); bar(-0.035, 0.035, q.y0, top - 0.02); bar(-h, h, q.y0, q.y0 + 0.07);
+        const side = archAt(q, n, q.u + h - 0.05); bar(-h, 0.05 - h, q.y0, side); bar(h - 0.05, h, q.y0, side); bar(-0.035, 0.035, q.y0, top); bar(-h, h, q.y0, q.y0 + 0.07);
         for (let k = 1, m = Math.max(2, Math.round((q.spring - q.y0) / 0.6)); k <= (q.rise ? m : m - 1); k++) { const v = q.y0 + (q.spring - q.y0) * k / m; bar(-h, h, v - 0.02, v + 0.02); }
         if (!q.rise) bar(-h, h, q.spring - 0.06, q.spring);
       }

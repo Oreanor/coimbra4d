@@ -101,8 +101,15 @@ export function townOf(city, year, ground, after = referenceTown(year), fitCompo
   if (year === 1395) result.houses = result.houses.map(besideSantiago1395);
   cortinhais(result, ground);
   result.houseEvidence = result.houses.map(h => lookup(h).code);
+  if (year > 1500) result.houses = sameNumbers(result.houses, year <= 1934 ? reviewed1500 : [], year === 1934 ? readSnapshot(YEARS.find(y => y.year === 1960))?.houses ?? [] : [], after?.houses ?? []);
   if (unlaid.length) result.unlaid = unlaid;
   return result;
+}
+/** A plot laid anew exactly where one of 1500 or of the year after stands is the same house, and keeps that one's number: whoever goes through the years sees it stay. */
+export function sameNumbers(houses, ...others) {
+  const key = (h) => [...h.at, h.turn, h.w, h.d].map((v) => v.toFixed(1)).join() + '|' + footOf(h).map((p) => p.map((v) => Math.round(v * 10)).join()).sort().join(';'), used = new Set(houses.map((h) => h.seed));
+  const known = new Map(others.reverse().flat().map((h) => [key(h), h]));
+  return houses.map((h) => { const same = known.get(key(h)); if (!same || same.seed === h.seed || used.has(same.seed)) return h; used.add(same.seed); return { ...h, seed: same.seed, kind: same.kind }; });
 }
 /** Only known legacy snapshots may share Aeminium's relief. */
 export function reliefOf(id) {

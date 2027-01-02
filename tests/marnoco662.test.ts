@@ -48,3 +48,10 @@ test('a house whose floor has moved still builds, and the record laid on twice c
     }
   }
 });
+
+test('the roof of the tower of 3054 ends with the tower, and the end of the low roof at its balcony is a white wall', () => {
+  const at = (key: string, test: (x: number, y: number, z: number) => boolean) => { let n = 0; for (const [k, g] of built(of(201651436))) if (k === key) { const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) if (test(p.getX(i), p.getY(i), p.getZ(i))) n++; } return n; };
+  // over the terrace behind the balcony there is open sky: the cornice went on there for two metres
+  for (const key of ['limeOld', 'tile']) assert.equal(at(key, (x, y, z) => y > 131 && x < 850.2 && z < 452), 0, key);
+  assert.ok(at('white', (x, y, z) => y > 129.9 && y < 130.4 && Math.hypot(x - 850.3, z - 452.9) < .5) > 0, 'the wall goes up with the roof');
+});

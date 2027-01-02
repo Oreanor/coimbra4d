@@ -94,6 +94,21 @@ export const KERB = 6.9;
 const KERB_LINE = [[-24, 24.1], [-20, 24.22], [-12, 24.52], [-8, 24.72], [-2, 24.92], [3, 25.15], [8, 25.38], [13, 25.48], [18, 25.72], [22, 25.9]] as const, WALL_LINE = [[-24, 24.3], [-20, 24.38], [-12, 24.55], [-8, 24.8], [-2, 25.05], [3, 25.35], [8, 25.5], [13, 25.55], [18, 25.85], [22, 26.1]] as const;
 export const pavement = (x: number, z: number) => { const t = Math.min(1, Math.max(0, (z - FRONT) / (KERB - FRONT))); return through(WALL_LINE, x) * (1 - t) + through(KERB_LINE, x) * t; };
 export const KERB_AT = KERB_LINE.map(([x]) => x);
+/**
+ * The pavement goes on from there to the street, and along the long range west of the stairs: cut stones all over (the panorama of June 2026, the air photograph of 2025), by the laser
+ * of 2024. The drawn land, in triangles of 15 m, stands up to 1.6 m over it. Each row: where it begins by the wall and ends a little under the edge of the street, and how high it is at its
+ * beginning, halfway and at its end; x and z of RANGE are metres from the forum, those of YARD are of this plan.
+ */
+export type ApronRow = readonly [x: number, near: number, far: number, atNear: number, half: number, atFar: number];
+export const RANGE: readonly ApronRow[] = [[-262, -289.1, -275.9, 22.8, 22.9, 22.15], [-256, -289.1, -276.95, 22.9, 23.05, 22.25], [-248, -289.1, -278.35, 22.97, 23.08, 22.55], [-240, -289.1, -279.7, 23, 23.1, 22.85],
+  [-232, -289.1, -281.1, 23.1, 23.2, 23.15], [-224, -289.1, -282.55, 23.3, 23.5, 23.4], [-216, -289.1, -284, 23.8, 23.78, 23.72], [-208.4, -289.1, -284.95, 24.05, 24.08, 24.02]];
+const ENDS_AT = [10, 9.5, 8.6, 8.1, 8.1, 8.1, 8.2, 8.2, 8.2, 7.8], END_LINE = [24.05, 24.18, 24.4, 24.6, 24.82, 25.05, 25.28, 25.42, 25.68, 25.84];
+export const YARD: readonly ApronRow[] = KERB_LINE.map(([x, y], i) => [x, KERB, ENDS_AT[i], y, (y + END_LINE[i]) / 2, END_LINE[i]]);
+/** A row of its own between two others. */
+export const rowAt = (rows: readonly ApronRow[], x: number): ApronRow => { const k = rows.findIndex((r) => r[0] >= x), i = k < 0 ? rows.length - 1 : Math.max(1, k), [a, b] = [rows[i - 1], rows[i]], t = Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0]))); return a.map((v, j) => v + (b[j] - v) * t) as unknown as ApronRow; };
+const overRow = ([, near, far, a, b, c]: ApronRow, z: number) => { const t = Math.min(1, Math.max(0, (z - near) / (far - near))) * 2; return t < 1 ? a + (b - a) * t : b + (c - b) * (t - 1); };
+/** How high it is before the long range, at a place in metres from the forum; nothing elsewhere. */
+export const rangeLevel = (x: number, z: number) => { if (x < -262 || x > -206.5 || z < -290) return null; const r = rowAt(RANGE, x); return z > r[2] ? null : overRow(r, z); };
 /** The planted slopes: west, the lower and the upper one in the east. `rows`: where their height is given. */
 export const SLOPES: readonly { rows: readonly number[]; from: (z: number) => number; to: (z: number) => number; y: (x: number, z: number) => number }[] = [
   { rows: [STREET, -5.5, -3.5, -2, -0.5, 0.75], from: westAt, to: () => ENDS[0], y: (x, z) => through([[STREET, above(x)], [-5.5, Math.min(above(x), 32.1)], [-3.5, 30.95], [-2, 30.5], [-0.5, 29.9], [0.75, 29.85]], z) },
@@ -109,7 +124,10 @@ const SITE: readonly P[] = [[westAt(STREET), STREET], [eastAt(STREET), STREET], 
 /** The land stays out of it: in triangles of 7 to 15 m it cannot fall six metres behind a wall. */
 export const montarroioStepsCuts: readonly GroundCut[] = [
   { from: 1986, to: 9999, above: 22.5, ring: ringOf(SITE) },
-  { from: 1986, to: 9999, above: 22.5, ring: ringOf([[westAt(FRONT), FRONT - 0.1], [eastAt(FRONT), FRONT - 0.1], [eastAt(FRONT) + 0.6, KERB], [westAt(FRONT), KERB]]) },
+  // the pavement before it and along the range, to a little under the edge of the street
+  { from: 1986, to: 9999, above: 20, ring: ringOf([[westAt(FRONT), FRONT - 0.1], [-7.9, FRONT - 0.1], [-7.9, 7.85], [-24, 9.75]]) },
+  { from: 1986, to: 9999, above: 20, ring: ringOf([[-8.1, FRONT - 0.1], [eastAt(FRONT), FRONT - 0.1], [eastAt(FRONT) + 0.6, 7.55], [-8.1, 7.85]]) },
+  { from: 1986, to: 9999, above: 20, ring: [[-262, -289], [-207, -289], [-206.5, -285.05], [-262, -276.15]] },
 ];
 /** Its outline on the ground, metres from the forum. */
 export const SITE_RING = (): P[] => [[westAt(STREET), STREET], [eastAt(STREET), STREET], [eastAt(FRONT) + 0.6, KERB], [westAt(FRONT), KERB]].map(([x, z]) => placeOf(x, z));
@@ -122,6 +140,8 @@ export const stepsFloors = () => [
   ...FLIGHTS.map((f) => ({ ring: corners(f.along === 'x' ? [Math.min(f.a, f.b), f.side[0], Math.max(f.a, f.b), f.side[1]] : [f.side[0], Math.min(f.a, f.b), f.side[1], Math.max(f.a, f.b)]), y: Math.max(f.from, f.to), at: (x: number, z: number) => heightOn(f, x, z) })),
   { ring: corners(BED.box), y: BED.soil }, ...PLATES.map((p) => ({ ring: corners(p.box), y: p.y })), ...BROAD.map((t) => ({ ring: corners(t.box), y: t.y, at: (x: number, z: number) => Math.max(t.y, pavement(x, z)) })),
   { ring: [[westAt(FRONT), FRONT], [eastAt(FRONT), FRONT], [eastAt(FRONT) + 0.6, KERB], [westAt(FRONT), KERB]] as P[], y: 25, at: pavement },
+  { ring: [[-24, KERB], [22, KERB], [22, 7.8], [18, 8.2], [-8, 8.1], [-24, 10]] as P[], y: 25, at: (x: number, z: number) => overRow(rowAt(YARD, x), z) },
+  { ring: ([[-262, -289.1], [-208.4, -289.1], [-208.4, -284.95], [-262, -275.9]] as P[]).map(([x, z]) => localOf(x, z)), y: 23.5, at: (x: number, z: number) => { const [e, s] = placeOf(x, z); return overRow(rowAt(RANGE, e), s); } },
   ...SLOPES.map((s) => { const a = s.rows[0], b = s.rows.at(-1)!; return { ring: [[s.from(a), a], [s.to(a), a], [s.to(b), b], [s.from(b), b]] as P[], y: s.y(0, a), at: s.y }; }),
 ].map((f) => ({ at: undefined as ((x: number, z: number) => number) | undefined, ...f }));
 /** What stops one: the earth under the stairs, the walls, the rails and the bed. `top`: where it ends for the eye of one who stands by it. */

@@ -44,7 +44,7 @@ const walls = {
   // Largo da Senhora da Esperança, its upper end.
   7721:['white'],
   // Couraça dos Apóstolos, its west side.
-  3414:['white'], 6394:['yellow'], 4179:['white'], 4172:['green'], 6864:['limeOld'],
+  3414:['white'], 6394:['yellow'], 4179:['white'], 6864:['limeOld'],
   // Calcada de Santa Isabel, the upper turn and its end.
   6079:['white'], 6323:['white'], 825:['blue'],
   // The foot of Rua da Figueira da Foz, and one house on Rua Joao de Ruao.

@@ -72,8 +72,8 @@ export const borgesNorth=(h:House,look:Look,year:number):Look=>{
   return {...dressed,chimneys:0,roof:{...look.roof,compound:{slopes:roof.slopes,groups:roof.groups}}};
 };
 /** Houses that stood otherwise on the negative of 1940 than today; when they changed is not known and 1960 keeps the last form seen.
- * №5019: nothing of it rises over the sight line at 87 to 87.7 m, a storey lower then. 302491255, beyond the big roof: its ridge is under 90 m and has 94.8 today. 1401697270 and 1496915840: their west walls go up to 92 m. */
-const THEN:Record<number,[floors:number,eaves:number,ridge:number]>={ 270997285:[2,86,87.3], 302491255:[3,88,89.8], 1401697270:[4,91.6,92.8], 1496915840:[4,91.9,93.5] };
+ * №5019: nothing of it rises over the sight line at 87 to 87.7 m, a storey lower then. 302491255, beyond the big roof: its ridge is under 90 m and has 94.8 today. 1401697270 and 1496915840: their west walls go up to 92 m. 2019154875, nearest to the camera: the end of its ridge is at 91.5 m if it lies over the middle of the house, 2 m lower than since the works of 2006; the eaves are on no picture and follow from the slope of its hip. */
+const THEN:Record<number,[floors:number,eaves:number,ridge:number]>={ 270997285:[2,86,87.3], 302491255:[3,88,89.8], 1401697270:[4,91.6,92.8], 1496915840:[4,91.9,93.5], 2019154875:[4,86.2,91.5] };
 /** The white row over the big roof: windows of its west walls, [metres from the left end, half width], all 89.5 to 91.2 m over the sea. */
 const WEST:Record<number,[number,number][]>={ 1496915840:[[3.2,.5]], 1401697270:[[.75,.42],[3.55,.5],[5.1,.24]] };
 export const borgesSouth1934Plot=(h:House,year:number):House=>{

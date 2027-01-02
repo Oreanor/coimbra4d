@@ -1,9 +1,9 @@
 {
-  "version": 78,
+  "version": 83,
   "files": {
     "AGENTS.md": {
-      "version": 23,
-      "hash": "10d28c152929487a53b08761c8b00a51f56dc801403292fab2e9b0c3d8f598c7"
+      "version": 81,
+      "hash": "182e53f051323ed2fcb130f3433052c1721ca53716688d60ad70ac8ffd9225b4"
     },
     "CLAUDE.md": {
       "version": 18,
@@ -18,8 +18,8 @@
       "hash": "1476b57ff3432ff5e72ba07b21487e0cbcbdc1a2055ad97d773e915ba5428f23"
     },
     "methodology/01-intake.md": {
-      "version": 25,
-      "hash": "3c9a91e7b26c2e3ccbe4b86684ac79ed8371ba36d5705b2053bc7c934c6d61aa"
+      "version": 80,
+      "hash": "c1e414cab5714cd50504613b3fe83344e9a1b90f11b3dba48c194a3558478968"
     },
     "methodology/02-source-analysis.md": {
       "version": 1,
@@ -34,8 +34,8 @@
       "hash": "d89182b2daaff2e776845eade13bf0b153106231af172a5f58c85a46553ac9c0"
     },
     "methodology/05-building.md": {
-      "version": 77,
-      "hash": "046ee8ea19bfab686b2339863bb3d5be662fc5fa44d11c30a3bb38d312b06857"
+      "version": 83,
+      "hash": "c6df8a374f7caa9bc262ec5da722ec4f6cba1aaef733d095c9d0cdddd1d14334"
     },
     "methodology/06-street.md": {
       "version": 49,
@@ -46,12 +46,12 @@
       "hash": "abae5ac1c3ab95871980dc0fbf5654a7e35cc1d909255d033f49522fd5fa2cbd"
     },
     "methodology/08-verification.md": {
-      "version": 50,
-      "hash": "1ee0be7d26e3067ad24486441c805c1a83f59d7177773d7e0cd9abce2b7114a3"
+      "version": 82,
+      "hash": "2f838e03d270a0890251b5a7bc22bc3939a641a1a18bead52393d82838bf230d"
     },
     "methodology/09-coordination.md": {
-      "version": 78,
-      "hash": "943c66beae9f663502f1d491cd86cd633c336d7ba35d390e894596001ced3d55"
+      "version": 81,
+      "hash": "a191e0c2a83ce8527900ff33cb9b39079936d9adb77380b2c7638dc82807ed84"
     },
     "methodology/10-examples.md": {
       "version": 18,

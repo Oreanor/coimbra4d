@@ -14,6 +14,9 @@ import { SNAPSHOTS } from '../lib/snapshots.ts';
 import { TILES_PER_AXIS as N, TILE_METRES as TILE } from '../lib/town/coordinates.ts';
 import { mapFrame, mapTitle, mapWaterLabels, mapPlaceName, mapHouseFill, highlightedStreet, mapMonument } from '../cities/cartography.ts';
 import { MeshKit } from '../lib/town/build.ts';
+import { MONUMENTS } from '../lib/town/monuments/index.ts';
+import { builtPlan } from './town/builtPlan.mjs';
+import { groundOf } from './town/ground.mjs';
 
 const out = process.argv.find((a) => a.startsWith('--to='))?.slice(5) ?? fileURLToPath(new URL('../public', import.meta.url));
 const asked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -82,7 +85,20 @@ function projectedPlan(m, build, year) {
   }
   return faces.map((d, i) => d ? `<path d="${d}" stroke="none" fill="${i ? '#7c2f24' : '#996e54'}"/>` : '').join('');
 }
-function drawTown(file, year) {
+/** Samples of the plan to a pixel of the sheet, each way. */
+const FINE = 2;
+/** The buildings drawn one by one, with a dark line round them: a picture of the size of the sheet. */
+async function buildings(monuments, year, folder) {
+  const w = W * FINE, h = H * FINE, mask = builtPlan(monuments, year, { builders: MONUMENTS, ground: await groundOf(folder), w, h, samples: (FINE / SCALE) ** 2, spot: (p) => spot(p).map((v) => v * FINE) }), ink = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (!mask[i]) continue;
+    const edge = !x || !y || x === w - 1 || y === h - 1 || !mask[i - 1] || !mask[i + 1] || !mask[i - w] || !mask[i + w];
+    ink.set(edge ? [75, 31, 23, 255] : [124, 47, 36, 255], i * 4);
+  }
+  const png = await sharp(ink, { raw: { width: w, height: h, channels: 4 } }).resize(W, H, { kernel: 'cubic' }).png().toBuffer();
+  return `<image width="${W}" height="${H}" href="data:image/png;base64,${png.toString('base64')}"/>`;
+}
+async function drawTown(file, year) {
   if (!existsSync(file)) return { map: '', names: '', any: false };
   const town = JSON.parse(gunzipSync(readFileSync(file)).toString()), taken = [];
   const ways = town.streets.slice().sort((a,b) => Number(highlightedStreet(a.id)) - Number(highlightedStreet(b.id))).map((s) => s.kind === 'square' ? `<path d="${path(s.line, true)}" fill="#f3e9d0"/>` : `<path d="${path(s.line)}" fill="none" stroke="${highlightedStreet(s.id) ? '#b65341' : s.kind === 'bridge' ? '#7d6a50' : '#f3e9d0'}" stroke-width="${Math.max(1.6, s.width / SCALE).toFixed(1)}" stroke-linejoin="round" stroke-linecap="${s.kind === 'bridge' ? 'butt' : 'round'}"/>`).join('');
@@ -93,13 +109,13 @@ function drawTown(file, year) {
   }).join('');
   const walls = town.walls.filter((w) => w.kind !== 'garden').map((w) => `<path d="${path(w.line, w.closed)}" stroke-width="${w.kind === 'aqueduct' ? 1.6 : (6 / SCALE).toFixed(1)}"${w.kind === 'aqueduct' ? ' stroke-dasharray="7 4"' : ''}/>`
     + w.towers.map((t) => { const [x, y] = spot(t.at), r = Math.max(2.5, t.size / SCALE / 2); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#5a4632"/>`; }).join('')).join('');
-  const large = town.monuments.map((m) => {
+  const plain = [], large = town.monuments.map((m) => {
     const { outline, build, fill } = mapMonument(year, m.kind, m.id);
     if (outline) return `<path d="${path(m.outline, true)}" fill="#809768" stroke="#fcf5df"/>`;
     if (build) return projectedPlan(m, build, year);
-    const base = fill ? ` fill="${fill}"` : '';
-    return `<path d="${path(block({ ...m, w: m.size[0], d: m.size[1] }), true)}"${base}/>`;
-  }).join('');
+    if (!fill) { plain.push(m); return ''; }
+    return `<path d="${path(block({ ...m, w: m.size[0], d: m.size[1] }), true)}" fill="${fill}"/>`;
+  }).join('') + (plain.length ? await buildings(plain, year, file.replace(/town\.json\.gz$/, `dem/${Z}`)) : '');
   // names in the language of the land, the larger buildings first, none over another
   const names = town.monuments.filter((m) => m.sign != null && mapPlaceName(m.id)).sort((a, b) => b.size[0] * b.size[1] - a.size[0] * a.size[1]).map((m) => {
     const [x, y] = spot(block({ ...m, w: m.size[0], d: m.size[1] }).reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0])), word = mapPlaceName(m.id), w = word.length * 8.2 + 12;
@@ -116,7 +132,7 @@ for (const snapshot of SNAPSHOTS) {
   const { id, year } = snapshot;
   if (asked.length ? !asked.includes(id) : !existsSync(`${out}/${id}/dem`)) continue;
   frame(snapshot);
-  const ground = await reliefOf(id), town = drawTown(`${out}/${id}/town.json.gz`, year);
+  const ground = await reliefOf(id), town = await drawTown(`${out}/${id}/town.json.gz`, year);
   // ---- what the tiles have --------------------------------------------------
   const shapes = { wood: '', earth: '', marsh: '', water: '' };
   for (let y = Math.floor(v0); y <= v1; y++) for (let x = Math.floor(u0); x <= u1; x++) {

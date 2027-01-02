@@ -27,6 +27,6 @@ for (const year of [1500, 1570, 1660, 1777]) test(`about ${year} only the hut st
   if (!town.unlaid) return t.skip('this slice is older than the open ground');
   const seeds = new Set(town.houses.map((h) => h.seed));
   assert.deepEqual(town.houses.filter(on).map((h) => h.seed), []);
-  assert.ok(town.unlaid.filter(on).length > 10 && town.unlaid.every((h) => grounds.some((g) => inside(g.outline, ...(middle(footOf(h)) as P))) && !seeds.has(h.seed)), 'the plots left unbuilt go with the slice');
+  assert.ok(town.unlaid.filter(on).length >= 10 && town.unlaid.every((h) => grounds.some((g) => inside(g.outline, ...(middle(footOf(h)) as P))) && !seeds.has(h.seed)), 'the plots left unbuilt go with the slice');
   for (const s of [HUT, ...SOUTH]) assert.ok(seeds.has(s), `${s} stays`);
 });

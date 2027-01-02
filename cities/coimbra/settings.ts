@@ -39,6 +39,7 @@ export const CITY = {
     { id: 'y1777', year: 1777 },
     { id: 'y1873', year: 1873 },
     { id: 'y1934', year: 1934 },
+    { id: 'y1960', year: 1960 },
     { id: 'today', year: 2026 },
   ],
 } as const satisfies CitySettings;

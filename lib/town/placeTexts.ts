@@ -2952,6 +2952,19 @@ export const PLACES_TEXT: Record<string, { name: Text; about: Text; today: Text 
       ru: 'Крылья под черепицей это старая школа, плоские крыши появились позже, когда, мы не нашли. План и крыши взяты с карты и аэрофотоснимка 2025 года. На фотографии видна лишь одна сторона, остальные окна предположены нами.',
     },
   },
+  'gasworks-trams': {
+    name: { en: 'Tram sheds', pt: 'Telheiros dos elétricos', ru: 'Трамвайные навесы' },
+    about: {
+      en: 'The town kept its trams under two open timber sheds, three tracks in each. They opened on 28 June 1928 with room for 24 cars, on the side of the old gasworks, and closed in 1972.',
+      pt: 'A cidade guardava os elétricos debaixo de dois telheiros abertos de madeira, com três linhas cada. Abriram a 28 de junho de 1928, com lugar para 24 carros, junto da antiga fábrica do gás, e fecharam em 1972.',
+      ru: 'Город держал трамваи под двумя открытыми деревянными навесами, по три пути в каждом. Их открыли 28 июня 1928 года возле бывшего газового завода. Места хватало на 24 вагона. Закрыли в 1972 году.',
+    },
+    today: {
+      en: 'The sheds follow a photograph of the thirties. Their exact place and depth are our guess.',
+      pt: 'Os telheiros seguem uma fotografia dos anos trinta. O lugar exato e a profundidade são suposição nossa.',
+      ru: 'Навесы сделаны по фотографии тридцатых годов. Точное место и глубина предположены нами.',
+    },
+  },
   'herois-do-ultramar': {
     name: { en: 'Monument to the Overseas Heroes', pt: 'Heróis do Ultramar', ru: 'Памятник героям Заморья' },
     about: {

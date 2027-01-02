@@ -73,7 +73,8 @@ export const urbano574House=(h:House):House=>{
   // What was measured is absolute: the floor goes back to the height the storeys were counted from.
   const floor=b.floor ?? b.was, up=h.floor-floor, outline=moved(h.outline,b.push);
   return {...h,floor,foot:Math.min(h.foot,floor),floors:b.floors.length,outline,
-    ...(h.land && up ? {land:h.land.map(v=>typeof v==='number' ? v+up : v.map(y=>y+up)) as House['land']} : {}),lidar:b.lidar(plan(outline),outline)};
+    // (the street under the ramp lies at 18.3 m by the wall of 1837637521, the laser of 2024; the land of the app is a slope from the ramp there and comes up over its windows)
+    ...(h.land && (up || h.seed===1837637521) ? {land:h.land.map((v,k)=>h.seed===1837637521 && k===1 ? +(18.3-floor).toFixed(2) : typeof v==='number' ? v+up : v.map(y=>y+up)) as House['land']} : {}),lidar:b.lidar(plan(outline),outline)};
 };
 
 const BEAM='limeButter', ROUGH='clayPale', PILLAR='mosaicGrey', ALU='ironWhite', DARK='plasterDark', PITCH=4.255, WIDE=3.56;

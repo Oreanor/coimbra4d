@@ -37,18 +37,21 @@ const town = ([u, v]: UV): P => { const a = PLACE.turn * Math.PI / 180, x = X(v)
 const end = (i: number): UV => [HILL[i][0], HILL[i][1] + HILL[i][2] - 5];
 /** (a hand's breadth short of the floor and the bank, which end at 1095: else the sky is seen in the joint) */
 const CLOSED = 1094;
+/** The eastern corner: broad steps from the yard up to the landing inside the upper entrance, and the steps from it to the walk before the fish hall. The street lies up to 1.7 m over the yard there. */
+const STEPS = { from: 1055, to: 1078, end: 1096, street: 331, hill: 416, walk: 440, high: 2.75 } as const;
+const CORNER: readonly (readonly UV[])[] = [[[1050, 326], [1079, 335.5], [1079, 433], [1050, 433]], [[1078.5, 335.5], [CLOSED, 335.5], [CLOSED, 433], [1078.5, 433]]];
 const YARD: readonly (readonly UV[])[] = [[[717, 257], [929, 289], [929, 534], [717, 534]], [[929, 290], [1052, 326], [1052, 534], [929, 534]], [[1050, 432], [CLOSED, 432], [CLOSED, 577], [1050, 577]], [[852, 577], [CLOSED, 577], [CLOSED, end(6)[1]], end(4)], [[677, 577], [852, 577], end(4), end(3)]];
 const cut = (from: number, to: number, rings: readonly (readonly UV[])[]): GroundCut[] => rings.map((ring) => ({ from, to, above: -1e4, ring: ring.map(town) as [P, P, P, P] }));
 /** The land is left out under the floors of the yard, of the terrace and of the way over it. */
 export const marketCuts: GroundCut[] = [
-  ...cut(1930, 1940, [...YARD, [[207, 256], [717, 254], [717, 385], [207, 385]], [[234, 385], [717, 385], [717, 534], [234, 534]], [[536, 577], [677, 577], end(3), [536, 766]]]),
-  ...cut(1940, 2000, [...YARD, [[206, 256], [717, 254], [717, 487], [206, 487]], [[249, 487], [717, 487], [717, 530], [249, 530]], [[380, 530], [1052, 530], [1052, 577], [380, 577]], [[414, 577], [677, 577], end(3), [414, 766]], [[256, 577], [413, 577], [413, 656], [256, 666]]]),
+  ...cut(1930, 1940, [...YARD, ...CORNER, [[207, 256], [717, 254], [717, 385], [207, 385]], [[234, 385], [717, 385], [717, 534], [234, 534]], [[536, 577], [677, 577], end(3), [536, 766]]]),
+  ...cut(1940, 2000, [...YARD, ...CORNER, [[206, 256], [717, 254], [717, 487], [206, 487]], [[249, 487], [717, 487], [717, 530], [249, 530]], [[380, 530], [1052, 530], [1052, 577], [380, 577]], [[414, 577], [677, 577], end(3), [414, 766]], [[256, 577], [413, 577], [413, 656], [256, 666]]]),
 ];
 
 const floor = (kit: MeshKit, [x0, z0, x1, z1]: Box, y: number, matter: string) => { kit.material = matter; kit.quad(v3(x0, y, z0), v3(x1, y, z0), v3(x1, y, z1), v3(x0, y, z1), UP); };
 /** Four slopes up from the edge of a box to a ridge, or to a point. Their tiles, and the rows over the joints, are laid by the common build (tiledRoofs.ts). */
 const hips = (kit: MeshKit, [x0, z0, x1, z1]: Box, [a0, b0, a1, b1]: Box, y0: number, y1: number) => { const o = [v3(x0, y0, z0), v3(x1, y0, z0), v3(x1, y0, z1), v3(x0, y0, z1)], t = [v3(a0, y1, b0), v3(a1, y1, b0), v3(a1, y1, b1), v3(a0, y1, b1)]; for (let k = 0; k < 4; k++) { const n = (k + 1) % 4; kit.fan(t[n].equals(t[k]) ? [o[k], o[n], t[k]] : [o[k], o[n], t[n], t[k]], UP); } };
-const slab = (kit: MeshKit, [x0, z0, x1, z1]: Box, y0: number, y1: number) => kit.box((x0 + x1) / 2, (z0 + z1) / 2, y0, y1, (x1 - x0) / 2, (z1 - z0) / 2);
+const slab = (kit: MeshKit, [x0, z0, x1, z1]: Box, y0: number, y1: number, under = true) => kit.box((x0 + x1) / 2, (z0 + z1) / 2, y0, y1, (x1 - x0) / 2, (z1 - z0) / 2, [under, true]);
 
 /** Steps that rise from `y0` at the edge (`from`) to `y1` at the other, along the plan's u or v, with level landings where `rests` (parts of the way) say so. */
 function flight(kit: MeshKit, [u0, v0]: UV, [u1, v1]: UV, along: 'u' | 'v', y0: number, y1: number, detail: Detail, rests: readonly UV[] = []) {
@@ -56,7 +59,36 @@ function flight(kit: MeshKit, [u0, v0]: UV, [u1, v1]: UV, along: 'u' | 'v', y0: 
   /** how far along the way a share of the climb is */
   const way = (t: number) => { let at = t * free; for (const [a, b] of rests) if (at > a + 1e-6) at += b - a; return from + (to - from) * at; };
   kit.material = 'stone';
-  for (let i = 0; i < n; i++) { const a = way(i / n), b = i === n - 1 ? to : Math.abs(way((i + 1) / n + 1e-5) - from) > Math.abs(way((i + 1) / n) - from) ? way((i + 1) / n + 1e-5) : way((i + 1) / n), y = y0 + (y1 - y0) * (i + 1) / n, s = along === 'u' ? box(Math.min(a, b), Math.max(a, b), v0, v1) : box(u0, u1, Math.min(a, b), Math.max(a, b)); slab(kit, s, foot, y); }
+  for (let i = 0; i < n; i++) { const a = way(i / n), b = i === n - 1 ? to : Math.abs(way((i + 1) / n + 1e-5) - from) > Math.abs(way((i + 1) / n) - from) ? way((i + 1) / n + 1e-5) : way((i + 1) / n), y = y0 + (y1 - y0) * (i + 1) / n, s = along === 'u' ? box(Math.min(a, b), Math.max(a, b), v0, v1) : box(u0, u1, Math.min(a, b), Math.max(a, b)); slab(kit, s, foot, y, false); }
+}
+
+/** Where the land is left out along a line, its edge is closed: from the floor up to the land, or from the land up to the floor. `yard`: which way the yard lies from there, in the axes of the kit. */
+function shut(kit: MeshKit, ground: Ground, detail: Detail, a: UV, b: UV, low: number, yard: readonly [number, number], matter = 'limeGrey') {
+  const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) * M / [5, 10, 30][detail])), at = Array.from({ length: n + 1 }, (_, i) => { const x = X(a[1] + (b[1] - a[1]) * i / n), z = Z(a[0] + (b[0] - a[0]) * i / n); return { x: x + yard[0] * 0.04, z: z + yard[1] * 0.04, land: ground(x - yard[0] * 0.3, z - yard[1] * 0.3) }; });
+  kit.material = matter;
+  for (let i = 0; i < n; i++) {
+    const [p, q] = [at[i], at[i + 1]], face = (lo: [number, number], hi: [number, number], s: number) => kit.quad(v3(p.x, lo[0], p.z), v3(q.x, lo[1], q.z), v3(q.x, hi[1], q.z), v3(p.x, hi[0], p.z), v3(yard[0] * s, 0, yard[1] * s));
+    if (Math.max(p.land, q.land) > low) face([low - 0.3, low - 0.3], [Math.max(low, p.land + 0.06), Math.max(low, q.land + 0.06)], 1);
+    if (Math.min(p.land, q.land) < low - 0.02) face([Math.min(low, p.land) - 0.5, Math.min(low, q.land) - 0.5], [low, low], -1);
+  }
+}
+
+/** The edges of the land along the street, round the eastern corner and, before the range was built, under the hill behind the old halls. */
+function edges(kit: MeshKit, ground: Ground, detail: Detail, early: boolean) {
+  const south = [1, 0] as const, west = [0, 1] as const, { high, walk } = STEPS;
+  /* (farther west the wall on the street goes down below the yard) */ shut(kit, ground, detail, [870, 280.1], [929, 289], LEVELS.middle, south); shut(kit, ground, detail, [929, 290], [1052, 326], LEVELS.east, south); shut(kit, ground, detail, [1052, 326], [1079, 335.5], LEVELS.east, south);
+  shut(kit, ground, detail, [1079, 335.5], [CLOSED, 335.5], high, south); shut(kit, ground, detail, [CLOSED, 335.5], [CLOSED, walk], high, west); shut(kit, ground, detail, [CLOSED, walk], [CLOSED, 577], LEVELS.fish, west);
+  if (early) { shut(kit, ground, detail, [234, 534], [536, 534], 0.03, [-1, 0], 'earth'); shut(kit, ground, detail, [536, 534], [536, 577], 0.03, [0, -1], 'earth'); }
+}
+
+/** The floors one walks on, over the sea: the three levels of the yard, the broad steps, the landing, the steps from it and the walk before the fish hall. `base`: the floor of the record. */
+export function marketFloors(base: number): { ring: P[]; height: number; slope?: (x: number, z: number) => number }[] {
+  const a = PLACE.turn * Math.PI / 180, { from, to, end: last, street, hill, walk, high } = STEPS, here = (x: number, z: number): UV => { const e = x - PLACE.at[0], s = z - PLACE.at[1]; return [201 - (e * Math.sin(a) - s * Math.cos(a)) / M, 447 + (-e * Math.cos(a) - s * Math.sin(a)) / M]; }, part = (q: number, p0: number, p1: number) => Math.max(0, Math.min(1, (q - p0) / (p1 - p0)));
+  const f = (ring: readonly UV[], y: number, slope?: (p: UV) => number) => ({ ring: ring.map(town), height: base + y, ...(slope && { slope: (x: number, z: number) => base + slope(here(x, z)) }) }), rect = (u0: number, u1: number, v0: number, v1: number): UV[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+  return [
+    f([[207, 256], [717, 254], [717, 484], [207, 484]], 0.03), f([[717, 257], [929, 289], [929, 534], [717, 534]], LEVELS.middle), f([[929, 290], [1052, 326], [from, 328], [from, 515], [929, 515]], LEVELS.east),
+    f(rect(from, to, street, hill), high, ([u]) => LEVELS.east + (high - LEVELS.east) * part(u, from, to)), f(rect(to, last, 334, 417), high), f(rect(to, last, 417, walk), LEVELS.fish, ([, v]) => high + (LEVELS.fish - high) * part(v, 417, walk)), f(rect(1075, last, walk, 557), LEVELS.fish),
+  ];
 }
 
 /** The wall on the street with its flat piers, its dark foot and a coping; the gate of two stone piers with vases, iron leaves and a round flight of steps before it. */
@@ -237,7 +269,7 @@ function behind(kit: MeshKit, u0: number, ground: Ground, detail: Detail, early:
 function terrace(kit: MeshKit, u0: number, ground: Ground, detail: Detail, early = false) {
   const T = detail === 2, y = LEVELS.terrace, x = X(577), f = facade(kit, x, (Z(u0) + Z(TERRACE_END)) / 2, -1, 0), half = (TERRACE_END - u0) * M / 2;
   floor(kit, box(u0, TERRACE_END, 577, SLOPE + 3), y, 'paving');
-  kit.material = 'limeGrey'; f.panel(-half, half, -0.4, y, 0); kit.material = 'white'; f.block(-half, half, y - 0.1, y + 0.12, -0.3, 0.08); f.block(-half, half, y + 0.12, y + 0.85, -0.22, 0); { const inner = facade(kit, x, (Z(u0) + Z(TERRACE_END)) / 2, 1, 0); inner.panel(-half, half, y, y + 0.12, 0.3); inner.panel(-half, half, y + 0.12, y + 0.85, 0.22); } if (detail === 0) for (let u = -half + 0.5; u < half; u += 1.45) f.block(u - 0.09, u + 0.09, y + 0.85, y + 1.12, -0.2, -0.02);
+  kit.material = 'limeGrey'; f.panel(-half, half, -0.4, y, 0); kit.material = 'white'; f.block(-half, half, y - 0.1, y + 0.12, -0.3, 0.08); f.block(-half, half, y + 0.12, y + 0.85, -0.22, 0); { const inner = facade(kit, x, (Z(u0) + Z(TERRACE_END)) / 2, 1, 0); inner.panel(-half, half, y, y + 0.12, 0.3); inner.panel(-half, half, y + 0.12, y + 0.85, 0.22); } if (detail === 0) for (let u = -half + 0.5; u < half; u += 1.45) f.block(u - 0.09, u + 0.09, y + 0.85, y + 1.12, -0.2, -0.02, true, false);
   floor(kit, box(905, TERRACE_END, SLOPE + 3, 715), y, 'paving'); floor(kit, box(TERRACE_END, 1075, 637, 715), y, 'paving');
   for (const [u, v0, v1, s, h] of [[u0, 577, SLOPE, 1, 0], [TERRACE_END, 577, 637, -1, 0.85], [TERRACE_END, 577, 637, 1, 0.85]] as const) { const e = facade(kit, X((v0 + v1) / 2), Z(u), 0, s), w = (v1 - v0) * M / 2; kit.material = 'limeGrey'; e.panel(-w, w, s * (u - TERRACE_END) < 0 || s < 0 ? -0.4 : y, y + h, 0); }
   behind(kit, u0, ground, detail, early);
@@ -251,7 +283,9 @@ function terrace(kit: MeshKit, u0: number, ground: Ground, detail: Detail, early
   flight(kit, [1001, 529], [1051, 557], 'u', LEVELS.east, w, detail, [[0.42, 0.58]]); flight(kit, [1051, 557], [1075, 637], 'v', w, y, detail, [[0.25, 0.375], [0.625, 0.75]]);
   kit.material = 'limeGrey'; for (const [o, s] of [[0, 1], [-0.2, -1]] as const) { const z = Z(1075) + o, q = (v: number, h: number) => v3(X(v), h, z); kit.quad(q(557, w - 0.4), q(637, w - 0.4), q(637, y + 0.9), q(557, w + 0.9), v3(0, 0, s)); kit.quad(q(637, w - 0.4), q(714, w - 0.4), q(714, y + 0.9), q(637, y + 0.9), v3(0, 0, s)); }
   kit.quad(v3(X(557), w + 0.9, Z(1075) - 0.2), v3(X(637), y + 0.9, Z(1075) - 0.2), v3(X(637), y + 0.9, Z(1075)), v3(X(557), w + 0.9, Z(1075)), UP); kit.quad(v3(X(637), y + 0.9, Z(1075) - 0.2), v3(X(714), y + 0.9, Z(1075) - 0.2), v3(X(714), y + 0.9, Z(1075)), v3(X(637), y + 0.9, Z(1075)), UP);
-  const gate = 2.75; flight(kit, [1055, 331], [1078, 416], 'u', LEVELS.east, gate, detail); floor(kit, box(1078, 1096, 334, 417), gate, 'paving'); flight(kit, [1078, 417], [1096, 440], 'v', gate, w, detail);
+  const { from, to, end: last, street, hill, walk, high: gate } = STEPS; flight(kit, [from, street], [to, hill], 'u', LEVELS.east, gate, detail); floor(kit, box(to, last, 334, 417), gate, 'paving'); flight(kit, [to, 417], [last, walk], 'v', gate, w, detail);
+  // the yard goes on under the ends of the broad steps, and a wall stands under the steps to the walk
+  for (const [v0, v1] of [[318, 334], [hill, walk + 1]] as const) floor(kit, box(from, to + 1, v0, v1), LEVELS.east, early ? 'earth' : 'settsDark'); kit.material = 'stone'; facade(kit, X((hill + walk) / 2), Z(to) + 0.01, 0, 1).panel(-(walk - hill) * M / 2, (walk - hill) * M / 2, LEVELS.east - 0.3, gate, 0); kit.material = 'limeGrey'; facade(kit, X(515), (Z(1050) + Z(1075)) / 2, -1, 0).panel(-12.5 * M, 12.5 * M, LEVELS.east - 0.3, w, 0);
   // a narrow building against the wall of the walk, two storeys over the yard (nothing tells of it in the thirties)
   if (!early) wing(kit, { box: box(1052, 1075, 430, 515), eaves: 7.6, rise: 0, roof: 'flat', parapet: 0.45, skin: WHITE, foot: 0.3, step: 2.6, cellar: false, faces: { f: [{ y: LEVELS.east + 0.05, t: LEVELS.east + 2.15, w: 0.45, back: 'door', frame: 0 }, { y: 5.3, t: 6.4, w: 0.5, frame: 0 }] } }, ground, detail);
 }
@@ -277,7 +311,7 @@ function row(kit: MeshKit, b: Box, y: number, detail: Detail, roof = 'tileOld') 
 
 /** The market after the works of 1928-30: a flat canopy of concrete along the wall, three open rows and the old southern halls, each in two lengths, an open yard to the east, and on the slope the eastern part of the terrace. */
 function rows(kit: MeshKit, ground: Ground, detail: Detail) {
-  const T = detail === 2; floor(kit, box(205, 717, 252, 386), 0.03, 'earth'); floor(kit, box(226, 717, 386, 536), 0.03, 'earth'); eastYard(kit, detail, 'earth', 536); floor(kit, box(1050, 1075, 417, 516), LEVELS.east, 'earth');
+  const T = detail === 2; floor(kit, box(205, 717, 252, 386), 0.03, 'earth'); floor(kit, box(226, 717, 386, 536), 0.03, 'earth'); eastYard(kit, detail, 'earth', 536); floor(kit, box(STEPS.from, 1075, STEPS.walk + 1, 516), LEVELS.east, 'earth');
   for (const b of [box(214, 679, 254, 288), box(206, 214, 267, 288), box(206, 225, 288, 350)]) {
     kit.material = 'white'; slab(kit, b, 3.05, 3.25); const [x0, z0, x1, z1] = b, n = Math.max(1, Math.round((z1 - z0) / (detail ? 8 : 4))), m = Math.max(1, Math.round((x1 - x0) / 4));
     if (T || z1 - z0 < 2) continue;
@@ -312,4 +346,4 @@ function halls(kit: MeshKit, ground: Ground, detail: Detail) {
 }
 
 /** marketYard: look.state 'rows', as it stood after the works of 1928-30; 'halls', with the concrete halls. */
-export const marketYard: Builder = (kit, it, ground, detail) => { const early = it.look?.state === 'rows'; enclosure(kit, ground, detail, early ? SOUTH_WEST_1930 : SOUTH_WEST); if (early) rows(kit, ground, detail); else halls(kit, ground, detail); };
+export const marketYard: Builder = (kit, it, ground, detail) => { const early = it.look?.state === 'rows'; enclosure(kit, ground, detail, early ? SOUTH_WEST_1930 : SOUTH_WEST); edges(kit, ground, detail, early); if (early) rows(kit, ground, detail); else halls(kit, ground, detail); };

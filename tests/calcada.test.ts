@@ -22,8 +22,9 @@ test('the known fronts of Rua Ferreira Borges each find their house', () => {
 test('a narrow building that stands alone is a low pavilion, and never a tower', () => {
   const houses = read('today').houses, low = houses.filter((h) => isPavilion(h, 2026));
   assert.ok(low.length > 40, `${low.length} pavilions`); assert.ok(low.every((h) => h.floors === 1));
-  // the one on the quay by the bridge
-  assert.ok(low.some((h) => Math.hypot(h.at[0] + 304, h.at[1] - 288) < 8), 'none by the bridge');
+  // the one on the quay by the bridge is a building of its own now, by the laser and the photographs (ticket 528), and as low
+  const quay = (JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url), 'utf8')) as { id: string; at: [number, number]; size: number[] }[]).find((m) => m.id === 'quay-pavilion')!;
+  assert.ok(quay && Math.hypot(quay.at[0] + 304, quay.at[1] - 288) < 8 && quay.size[2] < 5, 'none by the bridge');
 });
 test('a town is not rebuilt at once: in 1660 some houses of the old quarters keep their old fronts, in 1777 hardly any', () => {
   const plain = (h: House) => !h.built && (h.kind === 'house' || h.kind === 'shop'), share = (id: string) => { const all = read(id).houses.filter(plain); return all.filter((h) => h.old).length / all.length; };

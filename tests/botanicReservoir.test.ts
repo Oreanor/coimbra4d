@@ -60,6 +60,13 @@ test('no land lies over the terrace or the way on the map, nor is there a hole r
       // what the building draws reaches past the cut and up to the land on every side
       const kit = new MeshKit(); MONUMENTS.botanicReservoir(kit, row[0], groundFrom(at, turn, F, land), 0, year);
       const own = [...kit.finish().values()].flatMap((g) => { const p = g.getAttribute('position'); return Array.from({ length: p.count }, (_, i) => [p.getX(i), p.getY(i), p.getZ(i)]); });
+      // the laser of 2024 has the ground level with the way to 5.8 m before the wall: the way must not stand over the land on a step of its own
+      for (const x of [-22.3, 0, 22.3]) {
+        assert.ok(own.some((p) => Math.abs(p[0] - x) < 0.01 && Math.abs(p[2] - 5.8) < 0.01 && Math.abs(p[1] - wayAt(x)) < 0.01), `${id}: no level ground before the way at ${x}`);
+        const foot = own.filter((p) => Math.abs(p[0] - x) < 0.01 && Math.abs(p[2] - 9) < 0.01), e = land(...reservoirPoint(x, 9)) - F;
+        assert.ok(foot.length && foot.every((p) => p[1] < e), `${id}: the bank hangs over the land at ${x}`);
+      }
+      for (const s of [-1, 1]) for (const z of [0, 3.1, 5.8]) { const x = s * (RESERVOIR.half + 4), e = land(...reservoirPoint(x, z)) - F; assert.ok(own.some((p) => Math.abs(p[0] - x) < 0.01 && Math.abs(p[2] - z) < 0.01 && p[1] < e), `${id}: the end ${s} of the way hangs at ${z}`); }
       const back = own.filter((p) => Math.abs(p[2] + RESERVOIR.deep + BACK) < 0.01); assert.ok(back.length > 20);
       for (const x of [-22, -14, -5, 3, 12, 22]) { const e = land(...reservoirPoint(x, -RESERVOIR.deep - BACK)) - F; assert.ok(back.some((p) => Math.abs(p[0] - x) < 1.3 && p[1] > e - 0.6), `${id}: behind at ${x}`); }
       for (const s of [-1, 1]) for (const z of [-20, -14, -8, -3]) { const e = land(...reservoirPoint(s * (RESERVOIR.half + 0.05), z)) - F; if (e > 0) assert.ok(own.some((p) => Math.abs(p[0] - s * RESERVOIR.half) < 0.45 && Math.abs(p[2] - z) < 1.6 && p[1] > e - 0.6), `${id}: end ${s} at ${z}`); }

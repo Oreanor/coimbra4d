@@ -4,6 +4,8 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import type { Street } from '../lib/town/city.ts';
 import { inReach } from '../lib/reach.ts';
+import { measuredCourse } from '../lib/town/gardenWalk.ts';
+import { surveyedGrade } from '../lib/town/streetGrade.ts';
 import { YEARS } from '../lib/town/years.ts';
 import { layStreets } from '../scripts/streetLand.mjs';
 import { drawnGround, groundOf } from '../scripts/town/ground.mjs';
@@ -37,6 +39,13 @@ test('a street across a steep hill falls evenly on the drawn land, and a hill wi
   assert.equal(moved, 0);
 });
 
+/** What is walked on: the drawn land, but the Calçada Martim de Freitas of 2026 has its own surface by the laser of 2024, and the land is pressed down under it (scripts/land.mjs, ticket 1326). */
+function paved(way: Street, year: number, drawn: (x: number, z: number) => number) {
+  if (year !== 2026 || way.id !== 'calcada-martim-de-freitas') return drawn;
+  const path = measuredCourse(way);
+  return (x: number, z: number) => { const y = surveyedGrade(path.nearest([x, z]).s); assert.ok(drawn(x, z) < y + 0.05, `the land stands ${(drawn(x, z) - y).toFixed(2)} m over the roadway at ${x.toFixed(0)}, ${z.toFixed(0)}`); return y; };
+}
+
 const ROOT = process.env.TOWNS ?? new URL('../public', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 for (const { id, year } of YEARS) {
   const has = existsSync(`${ROOT}/${id}/town.json.gz`) && existsSync(`${ROOT}/${id}/dem/14`);
@@ -44,8 +53,8 @@ for (const { id, year } of YEARS) {
     const streets = (JSON.parse(gunzipSync(readFileSync(`${ROOT}/${id}/town.json.gz`)).toString()) as { streets: Street[] }).streets.filter((s) => s.kind !== 'square' && s.kind !== 'bridge'), ground = await groundOf(`${ROOT}/${id}/dem/14`), drawn = drawnGround(ground) as (x: number, z: number) => number;
     let far = 0; const worst: string[] = [], waves: string[] = [];
     for (const s of streets) {
-      const line = along(s.line).filter((p) => inReach(p.x, p.z)); if (line.length < 2) continue; const more = against(line, drawn) - against(line, ground); if (more > 2) waves.push(`${s.id}: ${more.toFixed(1)} m`);
-      if (s.kind === 'steps') continue; const it = steep(line, drawn, 0.35); far += it.far; if (it.worst > 0.48) worst.push(`${s.id}: ${(it.worst * 100).toFixed(0)} % at ${it.at}`);
+      const line = along(s.line).filter((p) => inReach(p.x, p.z)); if (line.length < 2) continue; const road = paved(s, year, drawn), more = against(line, road) - against(line, ground); if (more > 2) waves.push(`${s.id}: ${more.toFixed(1)} m`);
+      if (s.kind === 'steps') continue; const it = steep(line, road, 0.35); far += it.far; if (it.worst > 0.48) worst.push(`${s.id}: ${(it.worst * 100).toFixed(0)} % at ${it.at}`);
     }
     assert.deepEqual(waves, [], 'climbs against its fall');
     // (what is left: lanes that run one below the other nearer than a triangle is wide, as at the bend of the Couraça da Estrela; before 1500 the guessed way down from the gate there)

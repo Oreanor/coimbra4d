@@ -185,8 +185,14 @@ export const east = new Map<number, Front>([
       // the upright edge of the roof plane at the corner of the tower would show as a strip of tiles: the wall goes round it
       { const e: P = [-.85, .53], c: P = [851.65, 451.97], q = (u: number, v: number): P => [c[0] + e[0] * u + e[1] * v, c[1] + e[1] * u - e[0] * v]; prism(kit, [q(-.14, -.137), q(.2, -.137), q(.2, .145), q(-.14, .145)], 128.1, 131.3, 'white', 'white', 'white'); }
       // the tower: a cornice, the balcony round its top storey
-      const ring = [4, 5, 6, 7].map(k => side(k).point(0)), all: P[] = [...ring, side(8).point(0), side(8).point(side(8).l * .55)]; eave(kit, all, .4, 131.35, 131.6, 'limeOld'); eave(kit, all, .25, 131.1, 131.35, 'limeOld'); prism(kit, wider(all, .1), 130.81, 131.1, 'white', 'white', 'white'); kit.material = 'white'; side(4).slab(-.05, .36, 130.25, 130.82, -.1, .1); pyramid(kit, all, 131.62, 132.7, 'tile', .3);
+      // eight-sided by the air photograph of 2025; its three sides towards the house stand over the block behind and are a guess
+      const ring = [4, 5, 6, 7].map(k => side(k).point(0)), all: P[] = [...ring, [850.25, 452.68], [849.55, 454.15], [849.9, 455.75], [850.7, 456.5]]; eave(kit, all, .4, 131.35, 131.6, 'limeOld'); eave(kit, all, .25, 131.1, 131.35, 'limeOld'); prism(kit, wider(all, .1), 130.81, 131.1, 'white', 'white', 'white'); kit.material = 'white'; side(4).slab(-.05, .36, 130.25, 130.82, -.1, .1); pyramid(kit, all, 131.62, 132.7, 'tile', .3);
       const edge = wider(all, .75); prism(kit, edge, three - .2, three, 'limeOld', 'limeFaint', 'limeOld'); prism(kit, wider(all, .4), three - .5, three - .2, 'limeOld', 'limeFaint', 'limeOld'); if (detail < 2) for (const i of [0, 1, 2]) upright(kit, edge[i], edge[i + 1], three + .08, three + .95, 'iron', detail);
+      // behind the balcony a white strip of terrace lies before the end of the low roof (air photograph of 2025): that end is a white wall up to its thin edge of tiles. GUESSED: the railing goes on round the strip
+      { const e = side(8), h = (u: number) => 128.18 + .52 * Math.max(0, 4 - u); kit.material = 'white'; band(kit, e, [-.1, 4, e.l + .1].map(u => [u, 128] as const), [-.1, 4, e.l + .1].map(u => [u, h(u)] as const), -.7, -.52); kit.material = 'tile'; band(kit, e, [-.1, 4].map(u => [u, h(u)] as const), [-.1, 4].map(u => [u, h(u) + .09] as const), -1, -.48);
+        if (detail < 2) { const end = e.point(e.l - .06, -.06); for (const [a, b] of [[edge[3], e.point(.25, .1)], [e.point(.25, .1), end], [end, e.point(e.l - .06, -.52)]] as const) upright(kit, a, b, 128.28, three + .95, 'iron', detail); } }
+      // the block between the tower and the house is under tiles too
+      prism(kit, [[851.56, 456.32], [851.6, 451.84], [848.16, 453.98], [850.16, 457.19]], 131.46, 131.58, 'tile', 'tile');
       const door = side(4); steps(kit, door, .7, 1, 0, 3, one + .02, 117.9, 15, 'stone', detail);
       const back = side(10); ironBalcony(kit, back, 9, 10.6, .7, three + .02, detail, { brackets: 2 });
       const A: P = [823, 487], B: P = [858, 467], line = (q: readonly (readonly [number, number, number])[]) => along(A, B, q);

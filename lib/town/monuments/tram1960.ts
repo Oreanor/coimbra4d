@@ -60,12 +60,14 @@ const ISLAND_MAST: P = [-509.5, 84.5];
 const STATION_POSTS: readonly [P, P] = [[-536.4, 58.2], [-519.3, 31.9]];
 /** The post with a lamp in the open ground north of the Arcos do Jardim (commons-14, 1964). Its camera from the edges of four arches, whose places are known, and a lens of 50 mm: the post good to 8 m along the view. */
 const ARCOS_MAST: P = [472.2, 240.4];
+/** A mast of the trams on the sand of the Praça da República, in its north-east corner (commons-134, 1962). */
+export const REPUBLICA_MAST: P = [543.4, -77.7];
 export const ARCOS_HEAD: P = [471.3, 239.6];
 /** The thick post before the arch of honour, on the side of the town (arquin-24625, 1951-53; commons-125, 1964; commons-126, 1968). The camera of the slide from the arches and the round corner of no. 2185: along its
- * ray good to 0.3 m. How far out on it: the men beside its foot and the kerb of Rua Alexandre Herculano behind it give 63 m, good to 4 m, the ray of commons-125 gives 50 m; between them only the fork of the two tracks
- * is clear of both, 57 m out. Nine metres high from there. */
-export const ARCH_POST = { at: [497.3, 261] as P, high: 9 };
-/** The posts of 1960 on the colour slides: dark green (commons-126, 62 79 72 on commons-145). Those of 1934 have no picture in colour. */
+ * ray good to 0.3 m. How far out on it: a man who stands level with its foot is 129 px tall there, 1.68 m, so 50 m, good to 4 m; the ray of commons-125 gives 42 m, good to no more than 20. It stands in the fork of
+ * the two tracks, clear of both. 9.6 m high, by the same man. */
+export const ARCH_POST = { at: [498.6, 262.8] as P, high: 9.6 };
+/** The posts of 1960 on the colour slides: dark green. Against white walls in the same light 83 95 83 (arquin-24625) and 49 94 110 (commons-126); this paint is 75 104 95. Those of 1934 have no picture in colour. */
 const GREEN = 'bronzePatina';
 /** The two posts before the villas of Cruz de Celas: an arm over the roadway and, lower, a globe (delcampe-441037247, Hilda 17; its camera from the corners of the villas and the kerb of the plan of 1960: 3 m). */
 export const CELAS_MASTS: readonly P[] = [[1067.4, -492.6], [1079.3, -513.8]];
@@ -160,7 +162,9 @@ export function tramSections1960({ id, line }: Way): Section[] {
     // as in 1934, but for the pair of posts before the garden of Sá da Bandeira
     case 'avenida-sa-da-bandeira-norte':
       return as(id).map((section) => ({ ...section, twins: undefined }));
-    case 'avenida-sa-da-bandeira-head': case 'avenida-sa-da-bandeira-sul': case 'praca-da-republica':
+    case 'praca-da-republica': // and the dark mast on a block of concrete at the north-east corner of the sand (commons-134, 1962: to 1 m)
+      return as(id).map((section, i) => i === 1 ? { ...section, posts: [...section.posts!, REPUBLICA_MAST], shod: [REPUBLICA_MAST] } : section);
+    case 'avenida-sa-da-bandeira-head': case 'avenida-sa-da-bandeira-sul':
     case 'rua-lourenco-de-almeida-azevedo': case 'caminho-dos-olivais': case 'caminho-dos-olivais-1960':
     case 'rua-da-manutencao-militar': case 'rua-de-saragoca': case 'rua-doutor-antonio-jose-de-almeida': case 'rua-antonio-jose-de-almeida': case 'rua-antonio-jose-de-almeida-2':
     case 'avenida-marnoco-e-sousa': case 'avenida-dias-da-silva':

@@ -1,6 +1,9 @@
+import { TERRACE as ALMEDINA_TERRACE } from './monuments/almedinaTerrace.ts';
 import { JOSE_FLOORS } from './monuments/joseTerrace.ts';
 import { GARDEN_FLOORS } from './monuments/ilhaGarden.ts';
 import { SE_FLOORS } from './monuments/seNovaTerrace.ts';
+import { marketFloors } from './monuments/marketYard.ts';
+import { PASSAGE as LONG_PASSAGE, passageFloor, passageSolids } from './monuments/longHousePassage.ts';
 import { localOf, stepsFloors, stepsSolids } from './monuments/montarroioStepsPlan.ts';
 import { FORUM_BODY, FORUM_FLOORS } from './monuments/forumLane.ts';
 import { SEBASTIAO_BEDS, SEBASTIAO_STEPS } from './monuments/suburbChapels.ts';
@@ -655,12 +658,18 @@ export class Solids {
         terraces.push({ ring: ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + y });
       if (m.kind === 'combaChapel') for (const box of [[-2.55, 0, 2.55, 1.64], [-0.85, 1.64, 2.55, 3]] as Footprint[]) terraces.push({ ring: monumentRing(m, box), height: m.floor });
       if (m.kind === 'forumCoimbra') terraces.push(...FORUM_FLOORS);
+      if (m.kind === 'market' && (m.look?.state === 'rows' || m.look?.state === 'halls')) terraces.push(...marketFloors(m.floor).map((f) => ({ ...f, replace: true })));
+      if (m.kind === 'almedinaTerrace') terraces.push({ ring: ALMEDINA_TERRACE.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor });
       if (m.kind === 'joseTerrace') for (const f of JOSE_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
       if (m.kind === 'seNovaTerrace') for (const f of SE_FLOORS) terraces.push({ ring: monumentRing(m, [...f.box]), height: m.floor + f.y });
       if (m.kind === 'montarroioSteps') {
         const ring = (r: P[]) => r.map(([x, z]) => monumentPoint(m, x, z));
         for (const f of stepsFloors()) terraces.push({ ring: ring(f.ring), height: f.y, replace: true, slope: f.at && ((x, z) => f.at!(...localOf(x, z))) });
         for (const s of stepsSolids()) this.add({ ring: ring(s.ring), low: s.low, high: s.high, full: s.high, passage: true, clearance: 0.15, surface: s.top && ((x, z) => s.top!(...localOf(x, z))) });
+      }
+      if (m.id === 'navarro-yellow-house' && (town.year ?? m.from) >= LONG_PASSAGE.from) {
+        terraces.push({ ...passageFloor(), replace: true });
+        for (const s of passageSolids()) this.add({ ...s, full: s.high, passage: true, clearance: 0.15 });
       }
       if (m.kind === 'ilhaGarden') for (const f of GARDEN_FLOORS) terraces.push({ ring: f.ring.map(([x, z]) => monumentPoint(m, x, z)), height: m.floor + f.y });
       // madeGround draws an earth lid 2 cm above its datum, not a roof.

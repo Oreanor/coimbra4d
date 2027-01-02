@@ -6,7 +6,7 @@ import { MeshKit, type Detail } from '../lib/town/build.ts';
 import type { Monument, P, Street } from '../lib/town/city.ts';
 import { MONUMENTS } from '../lib/town/monuments/index.ts';
 import { ISLAND, PAVED } from '../lib/town/monuments/republicaIsland.ts';
-import { tramsIn } from '../lib/town/monuments/tram1960.ts';
+import { REPUBLICA_MAST, tramsIn } from '../lib/town/monuments/tram1960.ts';
 import { pathOf } from '../lib/town/walls.ts';
 
 // The sandy middle of the Praça da República: sites/coimbra-timeline/dossiers/year-1960/republica.md
@@ -24,8 +24,11 @@ for (const year of [1934, 1960]) test(`the trams of ${year} go round the sand, n
   for (const t of tracks) for (let s = 0; s < t.length; s += 2) assert.ok(!inside(ISLAND, [t.spot(s).x, t.spot(s).z]));
 });
 
-test('the lamps of the middle stand on the sand, one apart from them in the roadway', () => {
-  const out = SQUARE_1960.twin.filter((p) => !inside(ISLAND, [...p] as P)); assert.ok(out.length <= 1, JSON.stringify(out));
+test('the lamps of the middle and the mast at its corner stand on the sand, and no lamp where the photograph of 1962 has none', () => {
+  const out = SQUARE_1960.twin.filter((p) => !inside(ISLAND, [...p] as P)); assert.deepEqual(out, []); assert.ok(inside(ISLAND, REPUBLICA_MAST));
+  // commons-134: from (543.2, -64.4), 46 degrees wide about 20 degrees east of north; nothing but the mast before the houses over the way
+  const seen = ([x, z]: readonly [number, number]) => { const turn = Math.atan2(x - 543.2, -64.4 - z) * 180 / Math.PI; return turn > -3 && turn < 43 && z > -90; };
+  assert.deepEqual([...SQUARE_1960.twin, ...SQUARE_1960.tall].filter(seen), []); assert.ok(seen(REPUBLICA_MAST));
 });
 
 test('the setts of the square reach under every pavement, and the pavements the walls', () => {

@@ -13,7 +13,7 @@ type Edge=readonly [edge:number,height:number,rise:number];
 const STEEP=40;
 
 /** By how much the lowest floor lies under the floor of the map: the north side of the street falls to its yards, 1333 and 5561 stand below the road. */
-export const LOWER606:Readonly<Record<number,number>>={2053739965:3.2,1359023813:3.1,800002080:2.9,70589713:1.7,1001274217:2.8,1933892539:2.7,1312176894:4.65};
+export const LOWER606:Readonly<Record<number,number>>={2053739965:3.2,1359023813:3.6,800002080:2.9,70589713:1.7,1001274217:2.8,1933892539:2.7,1312176894:4.65};
 /** Storeys from the lowest floor, where the map has other numbers. */
 const STOREYS:Readonly<Record<number,number>>={1288778456:1,1088984141:1,953256628:1,1312176894:1};
 

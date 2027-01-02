@@ -55,13 +55,13 @@ test('every window and door stands where it was measured',()=>{
       const p=r[+e],q=r[(+e+1)%r.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/l,(q[1]-p[1])/l];
       // The face of the wall alone: what stands out of it or back from it does not count.
       const wall=all.map(t=>t.map(([x,y,z])=>[(x-p[0])*u[0]+(z-p[1])*u[1],y-h.floor,(z-p[1])*u[0]-(x-p[0])*u[1]]) as T).filter(t=>t.every(v=>Math.abs(v[2])<.008));
-      for(const o of (rows as ({u:number;half:number;y0:number;y1:number;pane?:string}|undefined)[][]).flat()) {
+      for(const o of (rows as ({u:number;half:number;y0:number;y1:number;rise?:number;pane?:string}|undefined)[][]).flat()) {
         if(!o) continue;
         const open=(y:number)=>!wall.some(t=>at(t,0,1,2,o.u+o.half*.55,y)!==undefined),name=`${seed} wall ${e} at ${o.u}, ${o.y0}-${o.y1}`;count++;
         assert.ok(open(o.pane==='door' ? o.y1-.4 : (o.y0+o.y1)/2),`${name} is closed`);
         // Gates run on under the pavement and have leaves of their own.
         if(o.pane==='dark') continue;
-        assert.ok(!open(o.y1+.1),`${name} is too high`);assert.ok(open(o.y1-.15),`${name} is too low`);
+        assert.ok(!open(o.y1+(o.rise ?? 0)+.1),`${name} is too high`);assert.ok(open(o.y1-.15),`${name} is too low`);
         if(o.pane!=='door') { assert.ok(!open(o.y0-.15),`${name} begins too low`);assert.ok(open(o.y0+.15),`${name} begins too high`); }
       }
     }

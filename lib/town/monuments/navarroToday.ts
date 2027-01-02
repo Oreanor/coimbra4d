@@ -1,3 +1,4 @@
+import { inRing } from '../../../src/geometry/planar.ts';
 import { turned } from '../../../src/world3d/landmarks/parts.ts';
 import type { Builder, Detail } from '../build.ts';
 import type { Ground, P } from '../city.ts';
@@ -23,6 +24,8 @@ export const KERB = 4.34;
 export const BAY = { runs: [[73.5, 96], [131.5, 161.7], [179.4, 190.8], [203.3, 254.7], [279.6, 286], [295.6, 343], [396, 434.6], [443.2, 455.9]], deep: 2.3 } as const;
 export const YOUNG = { at: [74.4, 132.3, 143.3, 154.6, 161, 190.1, 204, 220.5, 231.5, 242.7, 254, 285.3, 296.3, 307.5, 318.7, 331.2, 342.3, 422.8, 434, 443.9, 455.2], out: 1.2 } as const;
 export const BINS = { at: [194.3, 196.4, 198.5, 200.6], out: 2.25 } as const;
+/** The pavement between that of the street and the houses, in data/streets.json. (Not the first of them, in the north: there the land behind is the higher one.) */
+const WALKS = new Set(['passeio-navarro-casas-2', 'passeio-navarro-casas-3']);
 /** Paint, along the lanes: where people cross (between two lines), before it the line where the cars stop, and the lengths with an unbroken line; elsewhere 3 m of line and 4 m without. */
 export const PAINT = {
   houses: { cross: [[36.6, 40.9], [163.1, 168.5], [265.8, 271], [387.9, 393.5]], stop: [42.8, 170.5, 273.1, 395.6], whole: [[43, 57], [170.7, 185], [273.3, 287], [371, 387.7], [395.8, 410]], broken: [[60, 162], [187, 265], [288, 370], [412, 455]], from: 318.6 },
@@ -88,6 +91,23 @@ const navarroToday: Builder = (kit, it, ground, detail, year, laid) => {
       kit.quad(low(i), low(i + 1), up(i + 1, -0.06), up(i, -0.06), UP); kit.quad(up(i, -0.06), up(i + 1, -0.06), up(i + 1, 0.07), up(i, 0.07), UP);
     }
     band(lanes, near, a, b, edgeAt(deep), edgeAt(deep + 0.16), bay + 0.07, 'slabGrey', false, drawn ? 0.6 : 0.06);
+  }
+  // the pavement behind that of the street is drawn by itself, off the land, 0.1-0.4 m lower: one even slope goes from the edge of the one to the other before the houses, whose doors stay where they are
+  if (drawn) for (const { id, line } of laid!.streets) if (WALKS.has(id)) {
+    const ends = line.map((p) => lanes.nearest(p).s), from = Math.min(...ends) + 0.3, to = Math.max(...ends) - 0.3, n = Math.ceil((to - from) / step), m = [5, 2][detail];
+    const rows = Array.from({ length: n + 1 }, (_, i) => {
+      const s = from + (to - from) * i / n, p = lanes.spot(s), kerb = kerbAt(s), place = (u: number): P => [p.x + p.nx * k * (kerb + u), p.z + p.nz * k * (kerb + u)], level = (u: number) => drawn(...place(u));
+      let edge = 2.28, wall = 0, most = 0.004; for (let u = 1.8; u < 9; u += 0.05) { if (inRing(...place(u), line)) wall = u; const [y, next] = [level(u), level(u + 0.05)]; if (u < 3.2 && y !== null && next !== null && y - next > most) { edge = u; most = y - next; } }
+      if (wall - edge < 1.2) return null;
+      const last = wall - 0.5, high = level(edge - 0.03), low = level(last); if (high === null || low === null || (level(edge + 0.3) ?? high) > high + 0.02) return null; // (where the land behind is the higher one, it stays as it is)
+      return Array.from({ length: m + 1 }, (_, j) => { const u = edge - 0.03 + (last - edge + 0.03) * j / m, under = level(u) ?? low, [x, z] = place(u); return { top: own(x, Math.max(high + (low - high) * j / m, under) + [0.005, 0.04][detail] - (it.floor ?? 0), z), foot: own(x, Math.min(under, low) - 0.05 - (it.floor ?? 0), z) }; });
+    });
+    kit.material = 'marble';
+    rows.forEach((row, i) => {
+      const next = rows[i + 1], before = rows[i - 1]; if (!row) return;
+      if (next) for (let j = 0; j < m; j++) kit.quad(row[j].top, next[j].top, next[j + 1].top, row[j + 1].top, UP);
+      for (const [gone, e] of [[!before, -1], [!next, 1]] as const) if (gone && (before || next)) { const d = lanes.spot(from + (to - from) * i / n), face = v3(d.nz * e * k, 0, -d.nx * e * k); for (let j = 0; j < m; j++) kit.quad(row[j].foot, row[j + 1].foot, row[j + 1].top, row[j].top, face); }
+    });
   }
   // white paint; from afar it is not seen
   if (detail < 2) {

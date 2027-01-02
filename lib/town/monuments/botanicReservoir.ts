@@ -30,10 +30,16 @@ const hillAt = (x: number, k: 1 | 2) => { const i = Math.max(1, HILL.findIndex((
 export const BACK = 5.4;
 /** The cobbled way at the foot of the wall: it climbs to the east. */
 export const wayAt = (x: number) => -3.43 + 0.0235 * x;
-const WAY = 3.1, TURN = RESERVOIR.turn * Math.PI / 180;
+const WAY = 3.1;
+/** By the laser of 2024 the ground before the cobbles runs on level to here; then it falls away steeply, below the drawn relief by this line. Past both ends it is let down over ASIDE. */
+const LEVEL = 5.8, FOOT = 9, ASIDE = 4;
+const TURN = RESERVOIR.turn * Math.PI / 180;
 export const reservoirPoint = (x: number, z: number): [number, number] => [RESERVOIR.at[0] - Math.cos(TURN) * x + Math.sin(TURN) * z, RESERVOIR.at[1] - Math.sin(TURN) * x - Math.cos(TURN) * z];
 /** The relief is drawn in triangles of 14.6 m: it lay up to 4 m over the back of the terrace. It is left out over the terrace, the foot of the hillside and the way. */
 export const reservoirCuts: readonly GroundCut[] = [{ from: 1889, to: 9999, above: RESERVOIR.floor - 4.35, ring: [reservoirPoint(-W + 0.05, -D - BACK + 0.2), reservoirPoint(W - 0.05, -D - BACK + 0.2), reservoirPoint(W - 0.05, WAY - 0.1), reservoirPoint(-W + 0.05, WAY - 0.1)] }];
+
+/** The way, the level ground before it and the bank: drawn here up to 1.4 m over the relief on which the trees are rooted, so none is planted there (scripts/town/plantClearance.mjs). */
+export const reservoirBank: readonly (readonly [number, number])[] = [reservoirPoint(-W - ASIDE, 0), reservoirPoint(W + ASIDE, 0), reservoirPoint(W + ASIDE, FOOT), reservoirPoint(-W - ASIDE, FOOT)];
 
 const HOUSE = { half: 3.1, long: 5.95, ridge: 4, slope: 0.371, over: 0.4, verge: 0.3, thick: 0.14 } as const;
 const roofAt = (x: number) => HOUSE.ridge - HOUSE.slope * Math.abs(x);
@@ -167,14 +173,32 @@ function hillside(kit: MeshKit, ground: Ground, detail: Detail, foot: number) {
     kit.material = 'pathEarth'; kit.tri(v3(x, foot, -D), v3(x, foot, zt), v3(x, top(x), zt), v3(s, 0, 0)); kit.quad(v3(x, foot, zt), v3(x, foot, back), v3(x, rim(x), back), v3(x, top(x), zt), v3(s, 0, 0));
     for (let i = 0; i < n; i++) {
       const p = back * i / n, q = back * (i + 1) / n, [hp, hq] = [p, q].map((z) => Math.max(low(z), landPast(ground, s, z))); if (hp < 0.02 && hq < 0.02) continue;
-      kit.material = 'plasterDark'; kit.quad(v3(inner, -0.8, p), v3(inner, -0.8, q), v3(inner, hq, q), v3(inner, hp, p), v3(-s, 0, 0)); kit.quad(v3(outer, hp - 1, p), v3(outer, hq - 1, q), v3(outer, hq, q), v3(outer, hp, p), v3(s, 0, 0));
+      kit.material = 'plasterDark'; kit.quad(v3(inner, -0.8, p), v3(inner, -0.8, q), v3(inner, hq, q), v3(inner, hp, p), v3(-s, 0, 0)); const [fp, fq] = [[hp, p], [hq, q]].map(([h, z]) => Math.min(h - 1, landPast(ground, s, z) - 1)); // (the land of the older years lies lower behind the terrace: the wall goes down into it)
+      kit.quad(v3(outer, fp, p), v3(outer, fq, q), v3(outer, hq, q), v3(outer, hp, p), v3(s, 0, 0));
       if (!i) kit.quad(v3(inner, -0.8, 0), v3(outer, -0.8, 0), v3(outer, hp, 0), v3(inner, hp, 0), v3(0, 0, 1));
       kit.material = 'concrete'; kit.quad(v3(inner, hp, p), v3(inner, hq, q), v3(outer, hq, q), v3(outer, hp, p), UP);
     }
     // where the land by the way stands over its cobbles
     const land = (z: number) => Math.max(wayAt(x), ground(x, z) + 0.05); kit.material = 'pathEarth';
     kit.quad(v3(x, wayAt(x) - 0.5, 0), v3(x, wayAt(x) - 0.5, WAY), v3(x, land(WAY), WAY), v3(x, land(0), 0), v3(-s, 0, 0));
-    const under = (z: number) => Math.min(wayAt(x), ground(x, z)) - 0.8; kit.material = 'cobbles'; kit.quad(v3(x, under(0), 0), v3(x, under(WAY), WAY), v3(x, wayAt(x), WAY), v3(x, wayAt(x), 0), v3(s, 0, 0));
+  }
+}
+
+/** The level ground before the cobbles, the bank under it, and its two ends let down to the relief, which lies up to 2.5 m too low there (its points are 7.3 m apart). */
+function bank(kit: MeshKit, ground: Ground, parts: number) {
+  const foot = (x: number) => Math.min(wayAt(x), ground(x, FOOT)) - 0.15;
+  for (let i = 0; i < parts; i++) {
+    const a = -W + 2 * W * i / parts, b = -W + 2 * W * (i + 1) / parts;
+    kit.material = 'pathEarth'; kit.quad(v3(a, wayAt(a), WAY), v3(b, wayAt(b), WAY), v3(b, wayAt(b), LEVEL), v3(a, wayAt(a), LEVEL), UP);
+    kit.material = 'lawn'; kit.quad(v3(a, wayAt(a), LEVEL), v3(b, wayAt(b), LEVEL), v3(b, foot(b), FOOT), v3(a, foot(a), FOOT), v3(0, 1, 1));
+  }
+  for (const s of [-1, 1]) {
+    const x = s * W, far = s * (W + ASIDE), y = wayAt(x), out = (z: number) => Math.min(y, ground(far, z)) - 0.15;
+    kit.material = 'pathEarth'; kit.quad(v3(x, y, 0), v3(far, out(0), 0), v3(far, out(WAY), WAY), v3(x, y, WAY), UP);
+    kit.material = 'lawn'; kit.quad(v3(x, y, WAY), v3(far, out(WAY), WAY), v3(far, out(LEVEL), LEVEL), v3(x, y, LEVEL), UP);
+    kit.tri(v3(x, y, LEVEL), v3(far, out(LEVEL), LEVEL), v3(x, foot(x), FOOT), v3(s, 1, 1));
+    // the side towards the hill, where the relief lies lower than it
+    kit.quad(v3(x, y - 2.5, 0), v3(far, out(0) - 0.5, 0), v3(far, out(0), 0), v3(x, y, 0), v3(0, 0, -1));
   }
 }
 
@@ -212,7 +236,7 @@ const reservoir: Builder = (kit, _it, ground: Ground, detail, year) => {
   for (let i = 0; i < m; i++) {
     const a = -W + 2 * W * i / m, b = -W + 2 * W * (i + 1) / m;
     kit.quad(v3(a, wayAt(a), 0), v3(b, wayAt(b), 0), v3(b, wayAt(b), wide), v3(a, wayAt(a), wide), UP);
-    kit.quad(v3(a, Math.min(ground(a, wide), wayAt(a)) - 0.8, wide), v3(b, Math.min(ground(b, wide), wayAt(b)) - 0.8, wide), v3(b, wayAt(b), wide), v3(a, wayAt(a), wide), v3(0, 0, 1));
   }
+  bank(kit, ground, m);
 };
 export const BOTANIC_RESERVOIR_KINDS = { botanicReservoir: reservoir };

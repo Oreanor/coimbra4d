@@ -19,9 +19,9 @@ export const RAMP = {
   inner: [[-341, 260], [-286.5, 311], [-289.5, 315]] as P[],
   /** behind the steps, the way through left open between the two */
   beyond: [[[-289.5, 315], [-274, 332.5]], [[-269.5, 337.5], [-248, 365], [-252.5, 369]]] as P[][],
-  house: [-363.2, 250.2] as P, head: 24.2, foot: 17.35, water: 17.2,
+  house: [-363.2, 250.2] as P, head: 24.2, foot: 15.8, water: 15.65,
 } as const;
-const { head: HEAD, foot: FOOT } = RAMP, BED = 14.5, UP = v3(0, 1, 0);
+const { head: HEAD, foot: FOOT } = RAMP, BED = 12.9, UP = v3(0, 1, 0);
 /** The street's edge comes down with the river. */
 const LEVELS: [number, number][] = [[-377, 24.2], [-341, 24.2], [-318, 23.6], [-300, 23], [-286, 22.8], [-262, 22.5], [-248, 22.2]];
 export const edgeLevel = (x: number) => { for (let i = 1; i < LEVELS.length; i++) if (x <= LEVELS[i][0]) { const [[a, h], [b, k]] = [LEVELS[i - 1], LEVELS[i]]; return h + (k - h) * Math.max(0, (x - a) / (b - a)); } return LEVELS[LEVELS.length - 1][1]; };
@@ -96,7 +96,7 @@ export const riverRamp: Builder = (kit, it, ground, detail) => {
   flat('stone', [[a1, top], [b0, top], [plus(b0, out), top], [plus(a1, out), top]]);
   { const p = plus(a1, out), q = plus(b0, out), f = side(p, q), l = long(p, q); kit.material = 'rubbleGrey'; f.panel(-l, l, y(BED), y(top), 0); if (detail < 2) rail(f, -l, l, y(top), 0.95, -0.15, 'iron', detail, false); }
   for (const [p, q] of [[a1, [-290.5, 314] as P], [b0, [-253.5, 357.8] as P]] as const) {
-    const [r, w] = [mix(p, q, 0), beside(p === a1 ? q : p, p === a1 ? p : q, W)], N = [26, 9, 1][detail], l = Math.hypot(q[0] - r[0], q[1] - r[1]), dir: P = [(q[0] - r[0]) / l, (q[1] - r[1]) / l], drop = top - RAMP.water + 0.2;
+    const [r, w] = [mix(p, q, 0), beside(p === a1 ? q : p, p === a1 ? p : q, W)], N = [40, 12, 1][detail], l = Math.hypot(q[0] - r[0], q[1] - r[1]), dir: P = [(q[0] - r[0]) / l, (q[1] - r[1]) / l], drop = top - RAMP.water + 0.2;
     const step = (i: number): P => mix(r, q, i / N);
     for (let i = 0; i < N; i++) {
       const [a, b] = [step(i), step(i + 1)], h = top - drop * (i + (detail === 2 ? 0 : 1)) / N, k = detail === 2 ? top - drop : h;

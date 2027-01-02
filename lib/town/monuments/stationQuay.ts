@@ -22,13 +22,13 @@ export const QUAY = {
   /** the edge over the water; it begins where the older quay of the avenue ends (data/walls.json, quay-ameias-1888) */
   face: [[-38.8, 17.9], [-40.5, -9], [-38, -70], [-14.3, -296], [1, -434], [7, -434.6], [13.5, -474]] as P[],
   /** over the avenue at the front of the station, and from the platforms on */
-  crown: { street: 20.2, line: 21, from: -9, to: -80 }, landing: 16.75,
-  /** from its head at the level of the quay to its foot, then level and just under the water (16.6 and 16.2) as far as `end` */
-  ramps: [{ head: -9, foot: -56, end: -69.5, wide: 7.7, low: 16.5 }, { head: -268, foot: -320, end: -330, wide: 6, low: 16.1 }],
+  crown: { street: 20.2, line: 21, from: -9, to: -80 }, landing: 14.95,
+  /** from its head at the level of the quay to its foot by the water of a summer about 1934, 15.0 and 14.4 m over the sea (dossiers/mondego-level.md), then level as far as `end`; the plan has each foot some metres nearer */
+  ramps: [{ head: -9, foot: -63, end: -69.5, wide: 7.7, low: 14.85 }, { head: -268, foot: -329.5, end: -330, wide: 6, low: 14.9 }],
   /** both flights go away from one landing on the quay */
   steps: { top: [-168, -170], foot: [-157, -182], end: [-155, -184], wide: 2.8 },
 } as const;
-const { landing: LOW } = QUAY, BED = 13.8;
+const { landing: LOW } = QUAY, BED = 12.2;
 /** The height of the edge of the quay at a place along it. */
 export const crownAt = (z: number) => { const { street, line, from, to } = QUAY.crown; return street + (line - street) * Math.min(1, Math.max(0, (z - from) / (to - from))); };
 /** How wide a strip behind the wall this draws. The land has a height every 7 m only and turns an upright bank into a slope of some 10 m: that lies hidden under the strip. */
@@ -96,7 +96,7 @@ export const stationQuay: Builder = (kit, it, ground, detail) => {
   const CROWN = crownAt(steps.top[0]);
   flat('stone', steps.top[0], steps.top[1], 0.5, steps.wide + 0.5, CROWN + 0.01);
   for (const k of [0, 1] as const) {
-    const top = steps.top[k], foot = steps.foot[k], end = steps.end[k], N = [22, 8, 1][detail], way = k ? -1 : 1, W = steps.wide, drop = CROWN - LOW;
+    const top = steps.top[k], foot = steps.foot[k], end = steps.end[k], N = [32, 11, 1][detail], way = k ? -1 : 1, W = steps.wide, drop = CROWN - LOW;
     for (let i = 0; i < N; i++) {
       const [z0, z1] = [i, i + 1].map((j) => top + (foot - top) * j / N), h = CROWN - drop * (detail === 2 ? i : i + 1) / N, l = CROWN - drop * (i + 1) / N;
       flat('stone', z0, z1, 0, W, h, l);

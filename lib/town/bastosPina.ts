@@ -1,3 +1,4 @@
+import { archAt } from './glazing.ts';
 import type { Vector3 } from 'three';
 import { v3, type MeshKit } from '../../src/world3d/landmarks/meshKit.ts';
 import { facade, type Facade, type Opening } from '../../src/world3d/landmarks/parts.ts';
@@ -82,14 +83,14 @@ function windowOf(kit: MeshKit, f: Facade, o: Opening, kind: Kind, detail: Detai
   if (kind !== 'door') f.block(o.u - .98, o.u + .98, o.y0 - .16, o.y0, 0, .17);
   f.block(o.u - .13, o.u + .13, o.spring + o.rise - .02, o.spring + o.rise + .34, 0, .13);
   if (detail > 0) return;
-  const top = o.spring + o.rise * .55, lift = kind === 'door' ? o.spring - .02 : o.y0 + (o.spring - o.y0) * .72;
+  const lift = kind === 'door' ? o.spring - .02 : o.y0 + (o.spring - o.y0) * .72;
   kit.material = kind === 'door' ? 'doorGreen' : 'iron';
   if (kind === 'door') {
     f.panel(o.u - o.half, o.u + o.half, o.y0, lift, -.2);
     for (const s of [-1, 1]) for (const [a, b] of [[.12, .9], [1.02, 1.8], [1.92, 2.55]]) f.block(o.u + s * .35 - .24, o.u + s * .35 + .24, o.y0 + a, o.y0 + b, -.2, -.17);
   }
-  for (const s of [-1, 1]) f.block(o.u + s * (o.half - .035) - .035, o.u + s * (o.half - .035) + .035, o.y0, o.spring, -.24, -.17, false, false);
-  f.block(o.u - .05, o.u + .05, o.y0, top + o.rise * .35, -.24, -.16, false, false);
+  for (const s of [-1, 1]) f.block(o.u + s * (o.half - .035) - .035, o.u + s * (o.half - .035) + .035, o.y0, archAt(o, n, o.u + s * (o.half - .07)), -.24, -.17, false, false);
+  f.block(o.u - .05, o.u + .05, o.y0, o.spring + o.rise, -.24, -.16, false, false);
   f.block(o.u - o.half, o.u + o.half, lift - .05, lift + .05, -.24, -.15);
   if (kind === 'door') return;
   f.block(o.u - o.half, o.u + o.half, o.y0, o.y0 + .09, -.24, -.17, true, false);

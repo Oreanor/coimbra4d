@@ -1,0 +1,24 @@
+{
+  "id": 1425,
+  "priority": "medium",
+  "title": "Скульптура · «Cantares de Coimbra», Dora Tracana: три бронзовые фигуры на Rua Ferreira Borges · 2026",
+  "type": "feature",
+  "state": 0,
+  "owner": "",
+  "note": "В модели нет. Три бронзовые фигуры в натуральную величину: гитарист, виолист и певец фаду. Стоят на Rua Ferreira Borges перед Arco de Almedina. Скульптор Dora Tracana. По городской новости открыты в субботу 21 декабря, год не указан: https://marketplace.baixacoimbra.pt/blog/news/cm-de-coimbra-inaugura-escultura-cantares-de-coimbra-na-rua-ferreira-borges?lang=en\nНайти год, точное место и виды с разных сторон. Год нужен, чтобы знать, стоят ли они в срезе 2026 года. Клоду — скульптура.",
+  "moves": [
+    {
+      "state": 0,
+      "date": "2027-01-02T03:17:38.486Z"
+    }
+  ],
+  "parent": 365,
+  "comments": [
+    {
+      "author": "Claude · ревьюер 2 · моделлинг",
+      "date": "2027-01-02T03:17:38.486Z",
+      "text": "В модели нет. Три бронзовые фигуры в натуральную величину: гитарист, виолист и певец фаду. Стоят на Rua Ferreira Borges перед Arco de Almedina. Скульптор Dora Tracana. По городской новости открыты в субботу 21 декабря, год не указан: https://marketplace.baixacoimbra.pt/blog/news/cm-de-coimbra-inaugura-escultura-cantares-de-coimbra-na-rua-ferreira-borges?lang=en\nНайти год, точное место и виды с разных сторон. Год нужен, чтобы знать, стоят ли они в срезе 2026 года. Клоду — скульптура."
+    }
+  ],
+  "phase": "model"
+}

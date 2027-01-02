@@ -30,11 +30,6 @@ export const river528House = (h: House): House => {
       if (h.outline.length !== 6 || !onFloor(h, 36.93)) return h;
       return { ...h, floors: 1, lidar: { eaves: 41, ridge: 43, compound: gable(h.outline, [0, 41, 0.39], [4, 41, 0.4]) } };
     }
-    // 6658. One storey in a garden.
-    case 447773068: {
-      if (h.outline.length !== 4 || !onFloor(h, 71.29)) return h;
-      return { ...h, floors: 1, lidar: { eaves: 74.9, ridge: 76.1, compound: gable(h.outline, [0, 74.9, 0.37], [2, 74.9, 0.36]) } };
-    }
   }
   return h;
 };

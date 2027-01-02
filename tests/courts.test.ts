@@ -144,6 +144,18 @@ test('the mapped inner rings are cut out of every level of roof detail', () => {
       }
       continue;
     }
+    // The garden wing of the hotel (planchard589.ts) and nº 539 (camilo651.ts) have measured roofs of their own: only the eaves, half a metre, reach over a court.
+    if (h.seed === 1364397668 || h.seed === 173007327) {
+      for (const detail of [0, 1, 2] as const) {
+        const kit = new MeshKit(); buildHouse(kit, h, 2026, detail); let tiles = 0;
+        for (const [name, g] of kit.finish()) if (/^tile/.test(name)) for (let i = 0, pos = g.getAttribute('position'); i < pos.count; i += 3) {
+          const [x, z] = middle([0, 1, 2].map(k => [pos.getX(i+k), pos.getZ(i+k)])); tiles++;
+          for (const r of rings) if (inside(r, x, z)) assert.ok(Math.min(...r.map((p, k) => { const q = r[(k+1) % r.length], u = q[0]-p[0], v = q[1]-p[1], t = Math.max(0, Math.min(1, ((x-p[0])*u + (z-p[1])*v) / (u*u + v*v))); return Math.hypot(x-p[0]-t*u, z-p[1]-t*v); })) < .6, `roof over a court of ${h.seed}`);
+        }
+        assert.ok(tiles > 0, String(h.seed));
+      }
+      continue;
+    }
     for (const detail of [0, 1, 2] as const) {
       const kit = new MeshKit(), matter = roof === 'flat' ? 'gravel' : 'tile', atEaves = eaveFaces(h, detail, matter);
       buildHouse(kit, h, 2026, detail);

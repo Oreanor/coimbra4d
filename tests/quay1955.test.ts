@@ -39,7 +39,7 @@ test('the card shows its kerb, its fence and its lamps where they are', () => {
 });
 test('two flights go down to just over the river, step by step', () => {
   assert.ok(FLIGHTS.foot > waterIn(1960) && FLIGHTS.foot < waterIn(1960) + 1);
-  for (const [a, b] of [FLIGHTS.down, FLIGHTS.up]) { const tread = (b - a - 6) / 30, rise = (FLIGHTS.top - FLIGHTS.foot) / 30; assert.ok(tread > 0.3 && tread < 0.6 && rise > 0.13 && rise < 0.2, `${tread} ${rise}`); }
+  for (const [a, b] of [FLIGHTS.down, FLIGHTS.up]) { const tread = (b - a - 6) / FLIGHTS.steps, rise = (FLIGHTS.top - FLIGHTS.foot) / FLIGHTS.steps; assert.ok(tread > 0.3 && tread < 0.6 && rise > 0.13 && rise < 0.2, `${tread} ${rise}`); }
   // (out on the river's side of the wall)
   const low = made(0).filter((t) => t.matter === 'stone').flatMap((t) => t.p).filter((p) => p[1] < 19); assert.ok(low.length); for (const [x, , z] of low) assert.ok(behind(x, z).far < 0.05);
 });

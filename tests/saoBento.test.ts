@@ -72,3 +72,26 @@ test('the college keeps to its outline on today\'s map: 61.5 m deep, three bays 
   for (const x of [-30, 0, 30]) assert.ok(Math.abs(at(-1, x, 9.2) + 61.5) < 0.2, 'the garden front');
   assert.ok(row('sao-bento-wing').from >= 1939, 'the low rooms came after the gallery of 1912'); // it stood where they stand
 });
+test('the two fronts at the north corner have their bays where the panoramas of 2026 show them (ticket 1358)', () => {
+  /** the middles of what is of one material on a front, from the north corner; `w` the axis along it */
+  const spots = (name: string, year: number, w: 0 | 2, y: readonly [number, number], on: (x: number, z: number) => boolean) => {
+    const kit = new MeshKit(), at: number[] = []; BENTO_KINDS[row('sao-bento').kind](kit, row('sao-bento'), (x) => x < -38.9 ? -1 : -0.3, 0, year);
+    const p = kit.finish().get(name)?.getAttribute('position');
+    for (let i = 0; p && i < p.count; i += 3) { const [x, h, z] = [0, 1, 2].map((a) => (p.getComponent(i, a) + p.getComponent(i + 1, a) + p.getComponent(i + 2, a)) / 3); if (h > y[0] && h < y[1] && on(x, z)) at.push(w ? -3.5 - z : x + 38.9); }
+    const groups: number[][] = []; for (const v of at.sort((a, b) => a - b)) { const g = groups.at(-1); if (g && v - g.at(-1)! < 1.6) g.push(v); else groups.push([v]); }
+    return groups.map((g) => (g[0] + g.at(-1)!) / 2);
+  };
+  const aside = (x: number, z: number) => x < -38.2 && z < -4, along = (x: number, z: number) => z > -4.3 && z < -3.2 && x < 19;
+  const bays = spots('glass', 2026, 2, [6, 8.3], aside), front = spots('glass', 2026, 0, [6, 8.3], along);
+  assert.equal(bays.length, 9); assert.equal(front.length, 13);
+  // two bays, a pilaster, five bays, a pilaster, two bays; the same read from either end
+  const gap = bays.slice(1).map((v, i) => v - bays[i]); assert.ok(gap[1] > gap[0] + 1.5 && gap[6] > gap[7] + 1.5 && gap.slice(2, 6).every((v) => Math.abs(v - 5.8) < 0.2), gap.map((v) => v.toFixed(1)).join(' '));
+  for (const [i, v] of bays.entries()) assert.ok(Math.abs(v + bays[8 - i] - 58) < 0.1);
+  for (const v of front.slice(1).map((v, i) => v - front[i])) assert.ok(Math.abs(v - 4.17) < 0.1);
+  // the doors are on a photograph of about 1935-50 (alta-95); before the church was pulled down nothing shows them
+  for (const [year, n] of [[1900, 0], [1940, 2], [1960, 2], [2026, 2]] as const) assert.equal(spots('door', year, 2, [-1, 3.3], aside).length, n, `${year}: doors by the aqueduct`);
+  assert.equal(spots('door', 2026, 0, [-1, 3.3], along).length, 1);
+  // no vase on the two corners of that side, one on each corner of the part that stands forward
+  const { all } = drawn(['sao-bento'], 2026, 1), high = (x: number, z: number) => look(all, 1, 1, x, z).at;
+  assert.ok(high(-38.8, -3.6) < 15 && high(-38.8, -61.4) < 15 && high(20.2, -0.1) > 15.5 && high(38.8, -0.1) > 15.5);
+});

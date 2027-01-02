@@ -1,3 +1,4 @@
+import { frontMoved, roofMoved } from './sameHouse.ts';
 import * as THREE from 'three';
 import type { House } from './city.ts';
 import type { Look } from './houses.ts';
@@ -440,10 +441,10 @@ const eavesOf=(all:NonNullable<House['eaves']>,cut:readonly number[],ring:readon
 };
 export const almeida566House=(h:House):House=>{
   const own=almeida566Roofs[h.seed], o=h.outline;
-  const fit=own && o && !h.front && o.length===own.at[0] && Math.hypot(o[0][0]-own.at[1],o[0][1]-own.at[2])<.2;
+  const fit=own && o && !h.front && frontMoved(o,own.at);
   if(!fit) return h;
   const cut=porches[h.seed], keep=<T,>(list:readonly T[])=>list.filter((_,i)=>!cut?.includes(i));
-  return {...h,...(storeys[h.seed] ? {floors:storeys[h.seed]} : {}),...(cut && {outline:keep(o),...(h.land && {land:keep(h.land)}),...(h.eaves && {eaves:eavesOf(h.eaves,cut,keep(o))})}),lidar:own.lidar};
+  return {...h,...(storeys[h.seed] ? {floors:storeys[h.seed]} : {}),...(cut && {outline:keep(o),...(h.land && {land:keep(h.land)}),...(h.eaves && {eaves:eavesOf(h.eaves,cut,keep(o))})}),lidar:roofMoved(own.lidar,fit)};
 };
 /** Fronts that go up past the eaves, or have a slab of their own for eaves. */
 const browed=new Set([1053475974,115999256,982855059,1943256914,651142827,804685473,1811062062,618373826,995445037,1476336641,186414531,1655100017,68919229,120220934,1478714514,2139030638,1672836561,1579647357,1944232389,723254871,159500172,557053689,259522297,1033416718]);

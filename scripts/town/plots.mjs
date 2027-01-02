@@ -33,6 +33,14 @@ const throwOf = (seed, n) => { let h = Math.imul(seed ^ Math.imul(n + 1, 0x9e377
  * 7195, in the corner under the yard of the old bell tower, is entered from below, but the land is drawn in wide cells and the yard's edge comes over its door; 397 and 168 have a storey
  * under that yard and under the lawn behind Santa Rita; 304 lies past the end of the measured street (tickets 493, 1051, 1060) */
 const HELD = {
+  1006544851: [51.49, 1912], // the house of the merchants: its carving, dormers and vases were measured over this floor (ticket 1131)
+  1331377533: [125.93, 2026], // its front and roof were measured over this floor (ticket 618)
+  964289401: [82.08, 2026], 1837637521: [18.96, 2026], 470282213: [108.28, 2026], 1893511818: [18.87, 2026], // the same (tickets 603, 574, 671 and Rua da Nogueira 107)
+  // Rua Mendes dos Remédios: the street lies by the laser now, 0.4 to 1.9 m over the land of old, but these blocks begin with the storeys behind their sunken front yards (ticket 518);
+  // the last stands by the steps, its door at 75.2 m in the laser (ticket 1383)
+  1572645769: [71.05, 2026], 567262540: [66.87, 2026], 535631701: [65.51, 2026], 1147756097: [76.36, 2026], 278276220: [66.92, 2026], 1165796623: [84.41, 2026], 896236859: [75.95, 2026],
+  // nearer to the laser than the land drawn before them: Rua Olímpio Nicolau Rui Fernandes, Rua da Sota, Praça da República, the Calçada, the yards of the Travessa do Milagre das Rosas
+  147811557: [33.92, 2026], 492993911: [34.32, 2026], 551954765: [20.31, 2026], 388271513: [20.34, 2026], 1071607843: [20.06, 2026], 1995605483: [80.16, 2026], 724762912: [83.48, 2026], 56506615: [93.97, 2026], 794575132: [94.28, 2026], 2136430832: [77.3, 2026], 1672944845: [77.11, 2026], 837466341: [81.15, 2026],
   // Estrada da Beira under the rock: the road is laid by the laser there (beiraRoad.ts), 0.7 to 1.5 m over the land these floors were taken from (ticket 1356)
   299612849: [40.8, 2026], 419530669: [39.1, 2026], 1337949431: [37.6, 2026],
   237898124: [71.85, 1775], 1848802801: [88.72, 2026], 818182258: [86.64, 2026], 1833170678: [75.92, 2026],
@@ -50,7 +58,7 @@ const HELD = {
   1903282570: [117.52, 2026],
   // the same under Rua António José de Almeida and the Travessa Nova (tickets 1152, 1256): heights in these fronts go from the floors the houses had
   693161859: [84.13, 2026], 974337430: [82.93, 2026],
-  1752893477: [85.79, 2026], 1225983078: [83.4, 2026], 517408527: [83.55, 2026], 570684770: [99.92, 2026], 1744824528: [85.66, 2026], 1530620801: [87.29, 2026], 1432058410: [99.88, 2026], 1783175971: [97.61, 2026], 1655100017: [111.85, 2026], 995445037: [107.62, 2026], 838475416: [110.67, 2026], 1078364945: [91.52, 2026], 89911325: [91.07, 2026], 1074954928: [89.87, 2026],
+  1752893477: [85.79, 2026], 1225983078: [83.4, 2026], 517408527: [83.55, 2026], 570684770: [99.92, 2026], 1744824528: [84.7, 2026], 1530620801: [87.29, 2026], 1432058410: [99.88, 2026], 1783175971: [97.61, 2026], 1655100017: [111.85, 2026], 995445037: [107.62, 2026], 838475416: [110.67, 2026], 1078364945: [91.52, 2026], 89911325: [91.07, 2026], 1074954928: [89.87, 2026],
   828133057: [109.01, 2026], 220769942: [105.04, 2026], 120220934: [103.4, 2026], 1478714514: [103.74, 2026], 1571262299: [97.52, 2026], 1672836561: [106.67, 2026], 1113858292: [98.13, 2026], 569671954: [109.62, 2026],
   1697506290: [104.41, 2026], 58196674: [102.07, 2026], 18735325: [97.96, 2026], 186414531: [111.13, 2026], 1628683101: [101.09, 2026], 78457780: [110.67, 2026], 1124770674: [101.49, 2026], 2139030638: [103.7, 2026],
   723254871: [109.06, 2026], 1067546447: [97.54, 2026], 1466364096: [97.72, 2026], 1579647357: [107.42, 2026], 935627327: [99.12, 2026], 1312788068: [110.72, 2026], 2039054743: [100.14, 2026], 1122261766: [98.04, 2026],
@@ -555,9 +563,11 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     const asItWas = (other || o.asBuilt) && o.then?.year === year; if (asItWas) o = { ...o, ring: o.then.ring, edge: undefined };
     const cut = housed.length ? endAtWall(o.ring, housed) : null; if (!cut && housed.length && acrossWall(o.ring, housed)) continue; if (cut) o = { ...o, edge: o.edge == null ? undefined : surveyedEdge(o.ring, cut, o.edge), ring: cut };
     const was = asItWas || cut ? undefined : byOutline.get(seedAt(...o.m, 7));
+    // (two houses whose survey of today divides their plots otherwise: an earlier year that keeps the survey, data/same-fronts.json, keeps its plots too, ticket 1314)
+    if (was && !other && was.outline && was.outline.length !== o.ring.length && isSame(was.seed, year)) o = { ...o, ring: ringOf(was), edge: 0 };
     if (was && (year >= 1873 || was.w * was.d < 520)) {
       const ring = ringOf(was);
-      if (stillFree(was, ring, 0.12) && (year >= 1873 || out || known || facing(was, 2.6))) { const h = carry(was, quarter); if (other) { delete h.built; delete h.age; delete h.manner; delete h.front; } else if (after?.year === 2026 && year >= 1934) h.stands = true; h.floors = Math.min(low, h.floors); settle(h, ring, Math.min(low, Math.max(h.floors, was.floors))); stay(h, was); mark(ring); houses.push(h); if (inside(quarter.outline, ...o.m)) taken[q]++; continue; }
+      if (stillFree(was, ring, 0.12) && (year >= 1873 || out || known || facing(was, 2.6))) { const h = carry(was, quarter); if (other) { delete h.built; delete h.age; delete h.manner; delete h.front; } else if (h.built > year && o.built <= year) { h.built = o.built; if (o.age) h.age = o.age; /* (a plan of this year has it: the later guess came along from the town of 2026) */ } else if (after?.year === 2026 && year >= 1934) h.stands = true; h.floors = Math.min(low, h.floors); settle(h, ring, Math.min(low, Math.max(h.floors, was.floors))); stay(h, was); mark(ring); houses.push(h); if (inside(quarter.outline, ...o.m)) taken[q]++; continue; }
     }
     // from 1873 the outline of a house that stands is surer than the strip kept free round a building, or a street's line and width
     let cells = 0; const on = new Array(10).fill(0), sure = year >= 1873 && (o.built <= year || o.plot), count = () => { cells = 0; on.fill(0); grid.each(o.ring, (k) => { cells++; on[what[k]]++; }); if (sure && on[BUILDING]) { const least = inNamed(o.ring, outlineSeed(o.m) === 1363148558 ? sofiaBoxes : boxes); on[FREE] += on[BUILDING] - least; on[BUILDING] = least; } }; count();
@@ -586,7 +596,8 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     // The low house at the end of the Marianos (2279): the hospital is kept free as a rectangle, wider there than its walls.
     const mariano = year === 2026 && Math.hypot(o.m[0] - 332.05, o.m[1] - 652.44) < 0.1;
     // Rua de Dom João (2671, ticket 692): the street goes through the ground floor of this house.
-    const over = year === 2026 && outlineSeed(o.m) === 1689169890;
+    // The café of Praça da República (2344) stands on the paving laid round it (`praca-da-republica-garden-end`).
+    const over = year === 2026 && [1689169890, 1749045585].includes(outlineSeed(o.m));
     if (!cells || named > cells * (mariano ? 0.35 : 0.25) || (!santaJusta && !marcos && !over && cells - on[FREE] - on[LOW] > cells * (sure ? 0.6 : 0.4)) || wall > cells * (year < 1873 && !known ? 0 : 0.25)) continue;
     if (marcos && !o.front) o = { ...o, edge: 3, front: { from: 2026, wall: 'white', ground: 'd', roof: 'flat',
       sides: Object.fromEntries([1, 2, 3].map(i => [i, { ground: '-', rows: [] }])),
@@ -880,8 +891,11 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
     for (const k of assumedGardens) if (what[k] === FREE) what[k] = FAR;
   }
 
+  /** A square laid as a monument (Praça da República in 2026): no house is put on it, but it lies flat and hides no wall. */
+  const pavings = monuments.filter((m) => m.paving && m.look?.snug && m.outline && m.size[2] <= 0.7).map((m) => m.outline), built = pavings.length ? boxes.filter((b) => !pavings.includes(b)) : boxes;
+  const onPaving = (x, z) => pavings.some((b) => inside(b, x, z)) && !built.some((b) => inside(b, x, z));
   /** The grid as a house there sees it: what is only kept free round a named building, or before a church, is open ground; the building itself is not. */
-  const seenFrom = ([x0, z0]) => { const near = boxes.filter((b) => b.some(([x, z]) => Math.hypot(x - x0, z - z0) < 160)); return { whose: grid.whose, at: (x, z) => { const c = grid.at(x, z); return c === BUILDING && !near.some((b) => inside(b, x, z)) ? FREE : c; } }; };
+  const seenFrom = ([x0, z0]) => { const near = built.filter((b) => b.some(([x, z]) => Math.hypot(x - x0, z - z0) < 160)); return { whose: grid.whose, at: (x, z) => { const c = grid.at(x, z); return c === BUILDING && !near.some((b) => inside(b, x, z)) ? FREE : c; } }; };
   // who stands wall to wall with whom
   for (const [i, h] of houses.entries()) {
     const ring = sidesAsDrawn(h, rings[i]), hand = outwards(ring), a = h.turn * Math.PI / 180, fx = Math.sin(a), fz = -Math.cos(a), seen = [[0, 0], [0, 0]], hard = [0, 0], view = seenFrom(h.at);
@@ -921,7 +935,7 @@ function layOut(now, year, ground, outlines, blocks, after = null, fill = null, 
   // in 1777, when neither the profile of the Couraca de Lisboa (24 houses) nor the drawing of the Praca de Sansao (5) has one. Whoever has it in 1777 had it in 1660.
   const old = (now.before ?? []).filter((q) => q.kind !== 'farms'); if (old.length) for (const h of houses) if (!h.built && (h.kind === 'house' || h.kind === 'shop') && throwOf(h.seed, 97) < (year < 1600 ? 0.7 : year < 1700 ? 0.35 : 0.05) && old.some((q) => inside(q.outline, ...h.at))) h.old = true;
   for (const [i, h] of houses.entries()) {
-    const ring = sidesAsDrawn(h, rings[i]), hand = outwards(ring), other = (x, z) => { const c = grid.at(x, z); return c === BUILDING || c === WALL || (c === HOUSE && grid.whose(x, z) !== i + 1); };
+    const ring = sidesAsDrawn(h, rings[i]), hand = outwards(ring), other = (x, z) => { const c = grid.at(x, z); return (c === BUILDING && !onPaving(x, z)) || c === WALL || (c === HOUSE && grid.whose(x, z) !== i + 1); };
     // at each corner; and where the land between two of them does not run straight, every two metres, half a metre before the wall
     const over = ring.map((p, k) => {
       const q = ring[(k + 1) % ring.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -hand * (q[1] - p[1]) / l, nz = hand * (q[0] - p[0]) / l, n = Math.max(1, Math.round(l / 2)), at = (t, out) => tenth(drawn(p[0] + (q[0] - p[0]) * t + nx * out, p[1] + (q[1] - p[1]) * t + nz * out) - h.floor);

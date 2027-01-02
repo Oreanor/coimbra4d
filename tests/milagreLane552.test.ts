@@ -31,7 +31,8 @@ test('the roofs reach the heights the laser of 2024 found', () => {
 
 test('the houses build at every level within reach of their plots, in colours the palette has', () => {
   for (const seed of lane552Seeds) for (const detail of [0, 1, 2] as const) {
-    const xs = of(seed).outline!.map(p => p[0]), zs = of(seed).outline!.map(p => p[1]), reach = seed === 794575132 ? 18 : 4.5; // the shed carries the garden wall
+    // (the outline as the house is built, by the laser: since ticket 1167 the map's own ends 1.5 m short of three of the walls)
+    const plot = lane552House(of(seed)).outline!, xs = plot.map(p => p[0]), zs = plot.map(p => p[1]), reach = seed === 794575132 ? 18 : 4.5; // the shed carries the garden wall
     for (const [key, g] of built(of(seed), detail)) {
       assert.ok(key in PALETTE, `${seed} ${key}`);
       const p = g.getAttribute('position');

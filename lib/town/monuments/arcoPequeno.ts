@@ -179,7 +179,7 @@ function ringStones(f: Facade, line: readonly P2[], half: number, foot: number, 
 }
 
 export const arcoPequeno: Builder = (kit: MeshKit, it, ground, detail, year) => {
-  const [w, d, h] = it.size, W = w / 2, look = it.look ?? {}, half = Number(look.way) / 2, crown = Number(look.high), rise = Number(look.rise), state = String(look.state ?? 'now'), near = detail === 0;
+  const [w, d, h] = it.size, W = w / 2, look = it.look ?? {}, half = Number(look.way ?? 3.85) / 2, crown = Number(look.high ?? 4.45), rise = Number(look.rise ?? 2.2), state = String(look.state ?? 'now'), near = detail === 0;
   const foot = under(ground, [-W, -d, W, 0]), line = opening(half, crown, rise, foot, detail === 2 ? 2 : 1), wall = 'clayPale';
   // where the wall of one piece ends: under the merlons, under the two low floors of before 1922, or at the flat top of today
   const top = state === 'houses' ? CORNICE + 0.42 : state === 'merlons' ? h - 1.3 : h - 0.05;

@@ -56,6 +56,7 @@ test('street wall observations are guarded by exact rings and generate finite ge
   for (const change of changes) {
     const h=lots.get(change.seed);
     if (change.cleared) {assert.ok(!h); continue;}
+    if (h?.front?.from===2026 && h.front.profile) continue; // drawn whole by the module of its street since (tests/magalhaes532.test.ts)
     assert.ok(h?.streetWalls && h.outline);
     assert.deepEqual(h.streetWalls,change.volumes);
     const used=new Set<string>();
@@ -120,10 +121,15 @@ test('street thresholds follow the rendered slope on all three grids, including 
       assert.equal(doors.length,count,String(n));
       const kit=new MeshKit();
       buildHouse(kit,h,2026,0,ground);
-      const positions=Array.from(kit.finish().values(),g=>g.getAttribute('position'));
+      const parts=kit.finish(), positions=Array.from(parts.values(),g=>g.getAttribute('position'));
       for (const d of doors) {
         const margin=d.y-ground(d.x,d.z);
         assert.ok(margin>=.06 && margin<.95,n+' / '+cells+' gap '+margin);
+        // 41 is drawn by a model of its own (feitoria617.ts, ticket 509): its wine-red gate runs down into the ground and has no sill.
+        if(n===41) {
+          const gate=parts.get('wine')!; gate.computeBoundingBox();
+          assert.ok(gate.boundingBox!.min.y<ground(d.x,d.z)-.3 && gate.boundingBox!.max.y>ground(d.x,d.z)+1.8,'gate of 41 / '+cells); continue;
+        }
         // Inspect the actual sill in the mesh, including walls off the main front.
         const [nx,nz]=d.out;
         const found=positions.some(p=>{

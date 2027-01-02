@@ -65,7 +65,7 @@ test('no street of its years runs through the houses, the dovecote or the spring
 test('the level places lie under what stands on them', () => {
   const inside = (x: number, z: number, o: number[][]) => o.reduce((is, [a, b], i) => { const [c, e] = o[(i + o.length - 1) % o.length]; return (b > z) !== (e > z) && x < (c - a) * (z - b) / (e - b) + a ? !is : is; }, false);
   const laid = (read('scripts/old/levels').laid as { what: string; outline?: number[][]; heights?: number[][] }[]).filter((l) => l.what.includes('Quinta das Lágrimas') && l.outline);
-  assert.equal(laid.length, 2);
+  assert.equal(laid.length, 3); // the springs, the house, and since 2004 the wing of the hotel
   for (const [id, x, z] of [['fonte-das-lagrimas', 0, 2], ['fonte-dos-amores', 0, 1.5], ['quinta-das-lagrimas', 0, 5], ['quinta-das-lagrimas', 0, -20], ['quinta-das-lagrimas-old', 0, -8]] as const) assert.ok(laid.some((l) => inside(...to(one(id), x, z), l.outline!)), id);
   for (const l of laid) for (const [, , h] of l.heights!) assert.ok(h > 21 && h < 28);
 });
